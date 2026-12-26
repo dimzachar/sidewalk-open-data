@@ -98,8 +98,8 @@ def test_a_school_is_shown_on_the_map_and_leaves_with_the_view(visit):
 def test_the_list_is_fetched_only_with_the_view_and_may_fail_alone(visit):
     page = visit(block='-near-ramps.json'); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
     page.goto('about:blank'); page.goto(page.site + '#athens-3'); page.wait_for_function("document.querySelector('#part')?.value === '3'"); ready(page)
-    assert 'athens-near-ramps.json' not in asked
-    page.click('#m-steps'); page.get_by_text('The list of schools did not load').wait_for()
+    assert not {'athens-near-ramps.json', 'near-ramps.js'} & set(asked)
+    page.click('#m-steps'); page.locator('#near-ramps').get_by_text('did not load').wait_for()
     assert 'athens-near-ramps.json' in asked and 'drew' in page.inner_text('#few')
 
 @pytest.mark.parametrize('width', [360, 1280])

@@ -1,5 +1,5 @@
 /* The list under "Crossings, ramps" of the schools with no recorded ramp nearby. scripts/near_ramps.py works it out with every build, in
-   <town>-near-ramps.json, because a school at the edge of a district also needs the crossings of the next one. It is fetched with the view. */
+   <town>-near-ramps.json, because a school at the edge of a district also needs the crossings of the next one. It is fetched with the view, and so are this script and its texts, which come in the same file. */
 const NearRamps = (() => {
   const STATES = { none: 'near-ramps.none', blank: 'near-ramps.blank', no_crossing: 'near-ramps.no_crossing' }, files = {};
   let at, now, marks, chosen, pane;
@@ -49,7 +49,7 @@ const NearRamps = (() => {
       const key = file && `${file} ${part}`; if (key !== at) { chosen = null; clear(); box.innerHTML = ''; }
       at = key; box.hidden = !file; if (!file) return;
       if (!files[file]) {
-        try { files[file] = await get(`${file}-near-ramps.json`); } catch (e) { fault(e, 'loading near ramps'); if (at === key) box.innerHTML = `<p class="s">${T('near-ramps.not_loaded')}</p>`; return; }
+        try { const d = await get(`${file}-near-ramps.json`); Object.assign(TEXT, d.text); files[file] = d; } catch (e) { fault(e, 'loading near ramps'); if (at === key) box.innerHTML = `<p class="s">${T('not_loaded')}</p>`; return; }
         if (at !== key) return;
       }
       now = { file, part }; show();

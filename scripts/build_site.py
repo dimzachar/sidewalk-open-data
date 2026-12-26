@@ -46,7 +46,7 @@ for town,t in towns.items():
     if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
     if 'places' in t:shutil.copyfile(f"{DATA}/places/{t['file']}.json",f"{OUT}/{t['places']}.json")      # loaded with the view "Fix first", and never joined to the widths here
-    if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A)      # schools without a recorded ramp nearby
+    if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools without a recorded ramp nearby
     if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
 search.save(OUT)
@@ -58,7 +58,7 @@ head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).s
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
 own={k for x in about.values() for k in x['text']}       # these come with the town
-text=json.dumps({k:v for k,v in T.items() if (k=='compare.link' or not k.startswith(('open.','compare.','preview.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if (k=='compare.link' or not k.startswith(('open.','compare.','preview.','near-ramps.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""

@@ -54,9 +54,5 @@
  "near-ramps.method": {
   "en": "Schools and kindergartens come from OpenStreetMap, read on {date}, which may lack some or list other kinds of school. Schools on the same grounds count once. The distance is a straight line from the edge of the grounds, or from the school’s point where no grounds are drawn.",
   "el": "Τα σχολεία και τα νηπιαγωγεία προέρχονται από το OpenStreetMap, με ανάγνωση στις {date}. Μπορεί να λείπουν κάποια ή να υπάρχουν και σχολές άλλου είδους. Σχολεία στον ίδιο χώρο μετρούν μία φορά. Η απόσταση είναι ευθεία από το όριο του χώρου ή, όπου δεν έχει σχεδιαστεί χώρος, από το σημείο του σχολείου."
- },
- "near-ramps.not_loaded": {
-  "en": "The list of schools did not load. Reload the page to try again.",
-  "el": "Η λίστα των σχολείων δεν φορτώθηκε. Φορτώστε ξανά τη σελίδα για να δοκιμάσετε πάλι."
  }
 }

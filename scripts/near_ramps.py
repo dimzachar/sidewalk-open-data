@@ -66,6 +66,6 @@ def find(places, streets, access, kinds=KINDS):
     listed.sort(key=lambda o: (o['kind'], o['part'] or '', order.index(o['state']), -o['crossings'], o['name'] or '~'))
     return {'read_on': places['read_on'], 'near_m': NEAR, 'count': count, 'places': listed}
 
-def write(path, places, streets, access):
+def write(path, places, streets, access, text):
     if not any('ramps' in x['properties'] for x in access): return      # the survey rates ramps but does not say which crossings lack one
-    with open(path, 'w', encoding='utf8') as f: json.dump(find(places, streets, access), f, ensure_ascii=False, separators=(',', ':'))
+    with open(path, 'w', encoding='utf8') as f: json.dump({**find(places, streets, access), 'text': text}, f, ensure_ascii=False, separators=(',', ':'))
