@@ -7,6 +7,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
+| `data/athens-access.geojson` | Crossings and kerb ramps in Athens |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
 | `data/published_widths.json` | Exact figures found in text sources, with links. Edit this to add figures, with each title, extent and note also in Greek (`_el`) |
@@ -158,10 +159,14 @@ The page scores a stretch as `need_level` plus 2 for a school, 2 for a health se
 - `road_class`: the survey's kind of street. `more_lanes` is what it calls more than three lanes; the page says more than two, because the survey has no class for exactly three.
 - `district`, `neighbourhood`: the survey's own. A street name is the OpenStreetMap name beside at least 60% of the stretch.
 - The survey describes sides of blocks. A side of a street has a class when block sides run along at least half of it and 60% of their length agrees. Otherwise it is blank. Pedestrian streets and steps get no sidewalk class.
+- `survey_sidewalk_*_condition`: `poor`, `fair`, `good` or `works` (under works when the images were taken), the survey's mean for the block side. It is matched to streets by the same rule as the width class. It is blank where there is no sidewalk, and where the survey says nothing.
+- `data/athens-access.geojson` holds 16,914 places to cross and 6,245 kerb ramps, as the survey drew them. `ramps` and `markings` are `none` only where the survey says there is none. Where it recorded nothing they are blank, which means unknown. `turning_space` is the survey's judgement, from images, of whether a wheelchair can turn beside the ramp. `stretches` is the street a crossing crosses, within 10 m of its middle; 678 crossings match none.
+- The survey contradicts itself on ramps. Its strategy says 41% are in good condition, but its map files mark 41% as poor and 59% as good. The map files are followed: the nearest block side is in poor condition for 50% of the ramps marked poor, and 30% of those marked good.
+- Condition, crossings and ramps show 2022. Nothing newer was found.
 - `clear_passage_m` is empty here too. The survey notes obstacles, but does not measure the space between them.
 - The project's strategy reports 1,918 km of sidewalk. The same lines measure 1,509 km on the ground, and 1,917 km on the web map projection they are stored in, which stretches lengths by 27% at this latitude. Shares are not affected.
 
-On the page, `data/towns.json` says that Athens has only the sidewalk and road views. The browser loads one municipal district at a time. The survey also holds crossings, kerb ramps and sidewalk condition, which are not used yet.
+On the page, `data/towns.json` says that Athens has only the sidewalk, condition, crossing and road views. The browser loads one municipal district at a time, and its crossings and ramps only when that view is opened.
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 

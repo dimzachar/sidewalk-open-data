@@ -10,12 +10,12 @@ f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_cr
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(PAGE, OUT)
 def packed(x):
-    """A stretch as the page reads it: what is known, its line, and a line for each sidewalk that has a width."""
+    """A stretch as the page reads it: what is known, its line, and a line for each sidewalk that has a width or a condition."""
     p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date')}
     xy=x['geometry']['coordinates'];p['xy']=xy
     l=LineString([f(*c) for c in xy])
     for s,k in((1,'left'),(-1,'right')):
-        if p.get(f'survey_sidewalk_{k}_class_m'):
+        if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'survey_sidewalk_{k}_condition'):
             q=l.offset_curve(3.4*s)
             q=max(getattr(q,'geoms',[q]),key=lambda a:a.length)
             if not q.is_empty: p['x'+k[0]]=[[round(v,6) for v in g(*c)] for c in q.simplify(.2).coords]
@@ -29,14 +29,16 @@ S=load('segments');save('segments.json',map(packed,S));known=[x['properties']['i
 towns=json.load(open(f'{DATA}/towns.json',encoding='utf8'))
 for t in towns.values():
     if 'file' not in t:continue
-    F=load(t['file']);known+=[x['properties']['id'] for x in F];where={}
+    F=load(t['file']);known+=[x['properties']['id'] for x in F];where={};A=load(t['access']) if 'access' in t else []
     for part in t.get('parts') or [None]:
         rows=[x for x in F if part is None or x['properties']['district']==part]
         save(t['file']+(f'-{part}' if part else '')+'.json',map(packed,rows))
+        if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':x['geometry']['coordinates']}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
         for x in rows:
             if part and x['properties']['street_name']:where.setdefault(x['properties']['street_name'],{}).setdefault(part)
     if where:                # so that a street can be found from any part
         with open(f"{OUT}/{t['file']}-streets.json",'w',encoding='utf8') as o:json.dump({n:''.join(where[n]) for n in sorted(where)},o,ensure_ascii=False,separators=(',',':'))
+    if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
 
 # every text is in text.json: the page carries it in both languages, and starts out in English for readers without scripts
