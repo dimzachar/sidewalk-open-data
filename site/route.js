@@ -229,8 +229,8 @@ const Walk = (() => {
 
   /** The panel and the map layer. `roads(town)` gives the data of a town when it is first needed:
       {stretches, footpaths, places, crossings} for Agios Nikolaos and Elounda, {stretches, footpaths, legend, read, ramps} for the others.
-      `open(p)` shows the card of a stretch. */
-  function panel({ map, roads, town, open, esc, plain, fault, T }) {
+      `open(p)` shows the card of a stretch, and `miss(kind)` counts what was not found (misses.js). */
+  function panel({ map, miss, roads, town, open, esc, plain, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
     const round = m => Math.round(m / 10) * 10, metres = m => (m && round(m) === 0 ? T('route.under') : T('m', { w: round(m) }));
     const ENDS = ['from', 'to'], at = {}, marks = {};
@@ -281,7 +281,9 @@ const Walk = (() => {
       const q = plain($(`wk-${which}`).value.trim());
       if (q.length < 3 || !net()) return; // start() looks again at what was typed before the streets were there
       const hit = names.get(q) || [...names].find(([n]) => n.includes(q))?.[1];
-      hit ? set(which, hit.c, hit.name) : say('route.not_found');
+      if (hit) return set(which, hit.c, hit.name);
+      say('route.not_found');
+      miss('search');
     }
 
     function work(fit) {
@@ -292,7 +294,10 @@ const Walk = (() => {
       const noSteps = on('steps'), avoidUnknown = on('unknown'), avoidRamps = on('ramps');
       const [A, B] = ENDS.map(k => snap(net(), at[k].c, noSteps)), o = { noSteps, avoidUnknown };
       const short = A && B && find(net(), A, B, o);
-      if (!short) return noSteps ? say('route.no_way_steps') : say('route.no_way');
+      if (!short) {
+        miss('route');
+        return noSteps ? say('route.no_way_steps') : say('route.no_way');
+      }
       if (short.m < 1) return say('route.same_place');
       say();
       const more = find(net(), A, B, { ...o, sidewalk: true, avoidRamps });
