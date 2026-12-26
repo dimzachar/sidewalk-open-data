@@ -111,6 +111,15 @@ Leave out `order`: the town then goes last in each list. A kind of width, class 
 - There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. That is Lamia today. `not stated` means that the source says nothing, not that the use is allowed.
 - Sums and differences made here (`today_street_width_*`, `plan_gap_*`) and the ranking are not in it.
 
+## Comparing towns
+
+`scripts/build_compare.py` writes [`/compare`](https://sidewalk-map.q2wz0v.workers.dev/compare) with every build: which towns have the largest share of street sides without a sidewalk, or with one that is too narrow. The rules are at the start of the script.
+
+- **Only towns measured in the same way are ranked together**: a survey of today's widths, of a whole town or of a centre, with at least 10 km of streets and half of the street sides read, in classes that split at the limit. Every other town is listed with the reason, never with a figure.
+- The limit is 1.5 m. A second list at 1.0 m is there for towns, such as Athens, whose classes do not split at 1.5 m.
+- Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
+- A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
+
 ## Reading another study
 
 `scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF. When they are vector drawings, it finds the pages, reads the legend (colours, thicknesses, classes, scale, date) itself. It places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.

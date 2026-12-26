@@ -8,6 +8,8 @@ about      the texts below the map, by key: "from" for where the widths come fro
            Left out when the town shares the section of another, as map.about says: "crete" and "planned" are in site/index.html
 sources    the documents the page links to, by the name that map.source uses
 open_data  what the open dataset says about it: coverage, terms, credit, and which source each kind of width comes from; and those sources
+compare    how the page that ranks towns takes it (scripts/build_compare.py). "area" is what the survey covers, "whole" or "centre"; "why" in both languages keeps the
+           town out of the ranking. Without it, a town "described" as "whole" counts as whole, and any other is listed as measured in part
 pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
 order      where the town stands in lists: "list", "title" and "described". Without it, a town goes last, by name
 described  its place in the page's description for search engines: in is "whole", "part", "crete" or "planned", and the words in both languages
