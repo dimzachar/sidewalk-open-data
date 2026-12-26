@@ -1,0 +1,5 @@
+{"type": "FeatureCollection", "features": [
+{"type": "Feature", "properties": {"id": "way/25729827", "settlement": "acharnes", "kind": "path", "name": "Ηρώων Πολυτεχνείου", "source": "osm", "date": "2021-12-28", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[23.735665, 38.080582], [23.73562, 38.080734], [23.735604, 38.080788], [23.735595, 38.080856], [23.73557, 38.081057], [23.735553, 38.081187], [23.735488, 38.08162], [23.735421, 38.081681], [23.735404, 38.081753]]}},
+{"type": "Feature", "properties": {"id": "way/337460805", "settlement": "acharnes", "kind": "path", "name": null, "source": "osm", "date": "2015-04-08", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[23.736614, 38.080786], [23.736676, 38.080737]]}},
+{"type": "Feature", "properties": {"id": "way/653002191", "settlement": "acharnes", "kind": "path", "name": null, "source": "osm", "date": "2024-07-23", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[23.737365, 38.083856], [23.737399, 38.083841], [23.737519, 38.083789], [23.737499, 38.083705]]}}
+]}

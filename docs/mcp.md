@@ -27,6 +27,7 @@ claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.de
 | `list_towns` | Which towns there are, which widths each has, and the credit and terms of each |
 | `streets_in_area` | Stretches within 225 m of a point, nearest first, and the street length by kind of sidewalk. Can list only those without a sidewalk, or with one narrower than you say |
 | `find_street` | One street by its Greek name, with or without accents |
+| `narrowest_streets` | The narrowest streets of one town, by sidewalk, road or whole street, in the town's own width classes |
 | `find_places` | Schools, health services and bus stops, for Agios Nikolaos and Elounda only |
 | `street_model` | Street lines in metres with road, left and right sidewalk widths, for games and 3D models. At most 450 by 450 m at a time |
 
@@ -37,6 +38,19 @@ claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.de
 - `state` `planned` is a plan, and `kind` `estimated` is an estimate. Neither is the street today.
 - No source measures the clear passage. Nothing here says that a street is accessible.
 - `conditions` gives the credit and terms of every town in the answer. **You have to pass them on**, and they differ. Lamia is for non-commercial use only.
+
+## The narrowest streets
+
+Ask, for example:
+
+> Which streets of Lamia have the narrowest sidewalks?
+
+- A list comes from one kind of source: a survey, a study, an outline from a map, or a plan. They are never mixed. Plans come only when `kind` asks for them (`city_plan` or `proposal`), and the answer says that they are not the streets of today. Estimates and OpenStreetMap are not ranked.
+- `typical` is the width that places the street: half of the metres read are as narrow or narrower. For a sidewalk, both sides count. `narrowest` is the smallest figure anywhere on the street, so it can be a single short piece.
+- Many streets have the same `place`, because many towns publish classes only. In Athens more than 1,500 streets are typically in the class under 1 m, and nothing says which of them is the narrowest. The one with more metres in that class comes first.
+- A missing sidewalk has no width, so it is not ranked. `missing_m` counts its metres, and `unread_m` those about which the source says nothing.
+- Places of different towns cannot be compared, because their classes and methods differ.
+- Left out: pedestrian streets and steps, streets without a name and those with under 100 m read. Streets of the same name in one town count as one. A list has 200 streets at most.
 
 ## Building streets: one block in Athens
 

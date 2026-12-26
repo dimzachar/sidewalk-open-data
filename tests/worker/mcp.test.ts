@@ -49,6 +49,12 @@ interface Answer {
 	parts: number;
 	stretches_in_all: number;
 	places: Array<object>;
+	list: string;
+	important: string;
+	streets_ranked: number;
+	lists_there_are: Array<string>;
+	streets_by_typical_class: Array<{ min_m: number | null; max_m: number | null; streets: number }>;
+	streets: Array<{ place: number; street_name: string | null; typical: object; read_m: number; missing_m: number; unread_m: number }>;
 }
 async function ask(name: string, args: object = {}) {
 	const { content, isError } = await client.callTool({ name, arguments: { ...args } });
@@ -68,7 +74,14 @@ describe("the protocol", () => {
 	it.each(["legacy", "auto"] as const)("serves a real client, %s", async (mode) => {
 		const other = await connect(mode);
 		const { tools } = await other.listTools();
-		expect(tools.map(({ name }) => name)).toEqual(["list_towns", "streets_in_area", "find_street", "find_places", "street_model"]);
+		expect(tools.map(({ name }) => name)).toEqual([
+			"list_towns",
+			"streets_in_area",
+			"find_street",
+			"narrowest_streets",
+			"find_places",
+			"street_model",
+		]);
 		expect(tools.every(({ annotations }) => annotations?.readOnlyHint)).toBe(true);
 		expect(other.getInstructions()).toContain("Never report unknown as missing");
 		await other.close();
@@ -160,6 +173,37 @@ describe("the answers", () => {
 			isError: true,
 			text: expect.stringContaining("athens"),
 		});
+	});
+
+	it("rank the streets of a town in its own classes, and share a place where the classes do", async () => {
+		const first = (await ask("narrowest_streets", { town: "athens", limit: 5 })).body;
+		const next = (await ask("narrowest_streets", { town: "athens", limit: 5, offset: first.next_offset })).body;
+		expect(first.list).toBe("existing sidewalk, surveyed");
+		expect(new Set([...first.streets, ...next.streets].map(({ street_name }) => street_name)).size).toBe(10);
+		for (const street of first.streets) {
+			expect(street).toMatchObject({ place: 1, typical: { min_m: null, max_m: 1 } });
+			expect(street.read_m).toBeGreaterThanOrEqual(100);
+		}
+		expect(first.streets_by_typical_class.map(({ max_m }) => max_m)).toEqual([1, 2, null]);
+		expect(first.streets_by_typical_class.reduce((sum, { streets }) => sum + streets, 0)).toBe(first.streets_ranked);
+		expect(Object.keys(first.sources)).toHaveLength(1);
+	});
+
+	it("rank plans only when asked, and say that they are plans", async () => {
+		const today = (await ask("narrowest_streets", { town: "heraklion", part: "street" })).body;
+		expect(today.streets).toBeUndefined();
+		expect(today.note).toContain("not a finding");
+		expect(today.lists_there_are).toEqual(["planned street, city_plan"]);
+		const plan = (await ask("narrowest_streets", { town: "heraklion", part: "street", kind: "city_plan" })).body;
+		expect(plan.important).toContain("not the streets of today");
+		expect(plan.streets.length).toBeGreaterThan(0);
+	});
+
+	it("name the streets of Lamia, whose names are kept apart, with its terms", async () => {
+		const { body } = await ask("narrowest_streets", { town: "lamia" });
+		expect(body.conditions[0]).toMatchObject({ town: "lamia", commercial_use: "no" });
+		expect(body.streets.every(({ street_name }) => street_name)).toBe(true);
+		expect((await ask("narrowest_streets", { town: "sparta" })).isError).toBe(true);
 	});
 
 	it("list schools", async () => {
