@@ -68,6 +68,8 @@ def test_a_view_that_does_not_load_is_said_beside_the_lists(visit):
 def test_it_is_greek_and_fits_and_the_opened_list_is_in_sight(visit, width):
     page = opened(visit(width, 780, locale='el-GR'), 'athens-1'); counted(page, 'find-ends', 'broken-narrow', 'near-bus_stop')
     assert 'Προβλήματα σε αυτόν τον χάρτη' in page.inner_text('#problems') and re.search(r'\d+ δρόμοι', page.inner_text('#broken-narrow')) and not english(page) - {'Walkable', 'Athens'}
+    page.add_style_tag(content='body{font-family:monospace!important}')     # also in a wider font than the page's own
+    assert page.evaluate("[...document.querySelectorAll('#problems summary')].filter(e => e.scrollWidth > e.clientWidth).map(e => e.textContent)") == []
     page.click('#broken-wide summary'); page.wait_for_selector('#broken-wide .rk'); page.wait_for_timeout(200)
     top = page.locator('#broken-wide summary').bounding_box()['y']; assert (780 * .42 if width < 680 else 0) <= top < 400
     assert page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems
