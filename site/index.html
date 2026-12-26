@@ -74,7 +74,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 #near{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;line-height:1.35;margin:0 0 18px}#near-msg{grid-column:1/3;margin:8px 0 0}#near-msg:empty{display:none}.way{width:16px;border-top:5px solid var(--soft)}#town-list li[aria-selected=true] .way{border-color:currentColor}
 .you{border-radius:50%;background:var(--planned);border:3px solid var(--land);box-shadow:0 0 0 2px var(--planned)}
 /* sharing a street */
-.share{margin:6px 0 0}#send{margin:0 0 16px}#send[hidden]{display:none}#send .f{margin-top:14px}#send .pick{margin-bottom:8px}#send img{display:block;width:100%;height:auto;margin:10px 0 0;border:1px solid var(--line)}
+.share{margin:6px 0 0}#send{margin:0 0 16px}#send[hidden]{display:none}#send .f{margin-top:14px}#send .pick,#wk-way .pick{margin-bottom:8px}#send img{display:block;width:100%;height:auto;margin:10px 0 0;border:1px solid var(--line)}
 </style></head><body>
 <div id="maps"><div id="map" role="application" data-t-aria-label="map"></div>
 <section id="greece" data-t-aria-label="town.map" hidden><div id="greece-map"></div><div class="b"><button id="greece-close" data-t="town.close"></button><button id="greece-all" data-t="town.whole"></button></div><p class="s"><span><i class="mark today"></i><span data-t="town.today"></span></span><span><i class="mark planned"></i><span data-t="town.whole_only"></span></span><span><i class="mark many">2</i><span data-t="town.several"></span></span></p></section></div>
@@ -89,6 +89,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p><a href="stops" data-t="stops.link"></a></p>
 <p><a href="compare" data-t="compare.link"></a></p>
 <p><a href="coverage" data-t="coverage.link"></a> · <a href="news" data-t="news.link"></a></p>
+<p><a href="space" data-t="space.link"></a></p>
 <p id="msg" class="s" role="status" data-t="loading"></p>
 <details id="sum"><summary data-t="sum.title"></summary><div id="sum-text"></div><button id="sum-print" data-t="sum.print"></button></details>
 <div class="seg views" role="group" data-t-aria-label="mode"><button id="m-walk" aria-pressed="true" data-t="mode.walk"></button><button id="m-cond" aria-pressed="false" data-t="mode.cond" hidden></button><button id="m-fix" aria-pressed="false" data-t="mode.fix"></button><button id="m-road" aria-pressed="false" data-t="mode.road"></button><button id="m-plan" aria-pressed="false" data-t="mode.plan"></button><button id="m-src" aria-pressed="false" data-t="mode.src"></button><button id="m-steps" aria-pressed="false" data-t="mode.steps"></button><button id="m-obstacles" aria-pressed="false" data-t="mode.obstacles"></button></div>
@@ -123,6 +124,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <div class="un" data-t="route.limits"></div>
 <table id="wk-tab"></table>
 <div id="wk-which" class="seg two" role="group" data-t-aria-label="route.shown"><button id="wk-more" aria-pressed="true" data-t="route.more"></button><button id="wk-short" aria-pressed="false" data-t="route.short"></button></div>
+<button class="share" id="wk-share" aria-expanded="false" aria-controls="wk-way" data-t="route.link"></button><div id="wk-way" hidden></div>
 <ol id="wk-list" data-t-aria-label="route.streets"></ol></div>
 <p class="s" style="margin-top:12px"><span data-t="route.method"></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span></p><!-- /later --><p id="wk-load" class="s" role="status"></p></details>
 <div id="finds">
@@ -432,16 +434,17 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  // the lists of streets under the map. Their scripts and texts are fetched when a visitor opens the first of them
  let finds,listed,fetching;const lists=(...a)=>{listed=a;$('finds').hidden=a[3];finds?.town(...a)},folds=[...document.querySelectorAll('#finds .find')];
  // the walking routes: their script, texts and form are fetched when a visitor first opens them. After that the panel follows the fold-out by itself
- let walk,walking;$('walk').ontoggle=()=>{if(walk||!$('walk').open)return;$('wk-load').textContent=T('loading');walking||=(async()=>{const[x]=await Promise.all([get('later-walk.json'),script('route.js')]);Object.assign(TEXT,x.text);$('wk-load').outerHTML=x.html;fill($('walk'));
-  walk=Walk.panel({map,miss:kind=>script('misses.js').then(()=>Misses.count(kind,area)).catch(()=>{}),roads,town:area,esc,plain:nm,fault,T,open:async p=>{const at=()=>segs.find(s=>s.p.id===p.id)?.p;if(at()||await go(p.settlement,1,p.district)){show(at());$('card').scrollIntoView()}}});if($('walk').open)$('walk').ontoggle()})().catch(e=>{walking=null;fault(e,'loading the walking routes');$('wk-load').textContent=T('not_loaded')})};
+ let walk,walking,way;$('walk').ontoggle=()=>{if(walk||!$('walk').open)return;$('wk-load').textContent=T('loading');walking||=(async()=>{const[x]=await Promise.all([get('later-walk.json'),script('route.js')]);Object.assign(TEXT,x.text);$('wk-load').outerHTML=x.html;fill($('walk'));
+  walk=Walk.panel({map,miss:kind=>script('misses.js').then(()=>Misses.count(kind,area)).catch(()=>{}),roads,town:area,part:()=>part,way,esc,plain:nm,fault,T,open:async p=>{const at=()=>segs.find(s=>s.p.id===p.id)?.p;if(at()||await go(p.settlement,1,p.district)){show(at());$('card').scrollIntoView()}}});if($('walk').open)$('walk').ontoggle()})().catch(e=>{walking=null;fault(e,'loading the walking routes');$('wk-load').textContent=T('not_loaded')})};
  for(const e of folds)e.addEventListener('toggle',()=>{if(finds||!e.open)return;fetching||=(async()=>{const[t]=await Promise.all([get('lists.json'),script('finds.js')]);Object.assign(TEXT,t);await Promise.all(folds.map(e=>script(e.id.slice(5)+'.js')));
   finds=Finds.panel({map,T,num,esc,nice,sides:newest,onFoot,thick,open:(p,whole)=>{show(p,whole);$('card').scrollIntoView()}});if(listed)finds.town(...listed)})().catch(x=>{fetching=null;fault(x,'loading the lists');for(const e of folds)if(e.open)e.lastElementChild.textContent=T('not_loaded')})});
  features=Features.panel({map,towns,T,num,esc,nice,get,fault,sides:newest,onFoot,thick,open:(p,whole)=>{show(p,whole);$('card').scrollIntoView()}});
  relabel=()=>{zoomer();if(!sel)return choose.relabel();dress();head();sum();keys();rank();gaps();pub();show(sel);walk?.relabel();finds?.relabel();features.relabel();choose.relabel();near?.()};
- const street=Share.read(location.hash)?.street; // read first, because opening the town changes the address
+ const street=Share.read(location.hash)?.street,trip=/\/route\/([-\d.,]+)\/([a-z-]*)$/.exec(location.hash); // read first, because opening the town changes the address
  const home=()=>go('agios-nikolaos',0,null,1),linked=towns[LINK[1]]&&LINK[1]!='agios-nikolaos';
  if(!linked)await home();
  else if(!await go(LINK[1],0,LINK[2])&&set===null&&asked===1&&await home())say('not_loaded'); // a link to a town, or to one part of it
+ if(trip&&area===LINK[1]&&can('routes')){way=trip.slice(1);$('walk').open=true} // the link of a route
  if(street&&area===LINK[1]){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));show(p,2);$('card').scrollIntoView()}else say('sharing.gone')}
  }catch(e){console.error(e);fault(e,'loading the map');say('not_loaded')}
 })();
