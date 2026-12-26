@@ -40,6 +40,10 @@ def limit_of(stretches):
     classes = {(w['min_m'], w['max_m']) for s in stretches for side in OTHER for w in [width(s, side)] if w and w['figure'] == 'class'}
     return LIMITS[1] if any((low or 0) < LIMITS[0] and (high is None or high > LIMITS[0]) for low, high in classes) else LIMITS[0]
 
+def says_none(stretches):
+    """Whether the town's source says anywhere that a sidewalk is missing."""
+    return any((w := width(s, side)) and w['figure'] == 'none' for s in stretches for side in OTHER)
+
 class Streets:
     """The stretches of a town, to ask which are near a point and what lies on both sides there."""
     def __init__(self, stretches, limit):
@@ -94,10 +98,10 @@ def town_stops(stretches, stops):
         count[state] += 1
         if state == 'listed': listed.append({'name': p['name'], 'xy': p['xy'], 'stretch': s, 'sides': sides, 'missing': sum(v == 'none' for _, v, _ in sides)})
     listed.sort(key=lambda x: (-x['missing'], x['stretch']['street_name'] or '~', x['name'] or '~', x['xy']))
-    return {'limit': limit, 'count': count, 'listed': listed, 'says_none': any((w := width(s, side)) and w['figure'] == 'none' for s in stretches for side in OTHER)}
+    return {'limit': limit, 'count': count, 'listed': listed}
 
-def load(data, out):
-    """(towns, names of those left out for their terms, the day OpenStreetMap was read)."""
+def load(data, out, kind='bus_stop', find=town_stops):
+    """What find(stretches, places of this kind) says about each town: (towns, names of those left out for their terms, the day OpenStreetMap was read)."""
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: index = json.load(f)
     towns, closed, days = {}, [], set()
     for n, t in town_files.files(data).items():
@@ -106,10 +110,10 @@ def load(data, out):
         if not i['in_combined_file']: closed.append(n); continue
         with open(path, encoding='utf8') as f: places = json.load(f)
         if file: days.add(places['read_on']); places = places['places']
-        # the older file of Agios Nikolaos and Elounda calls a stop without a name "Bus stop"
-        stops = [{**p, 'name': None if p['name'] == 'Bus stop' else p['name']} for p in places if p['kind'] == 'bus_stop']
+        # the older file of Agios Nikolaos and Elounda gives a place without a name one of these
+        places = [{'osm': None, **p, 'name': None if p['name'] in ('Bus stop', 'School or kindergarten') else p['name']} for p in places if p['kind'] == kind]
         with open(f'{out}/data/v1/towns/{n}.json', encoding='utf8') as f: S = json.load(f)['stretches']
-        found = town_stops(S, stops)
+        found = {**find(S, places), 'says_none': says_none(S)}
         if t['map'].get('parts'):
             with open(f'{data}/{file}.geojson', encoding='utf8') as f: found['part'] = {x['properties']['id']: x['properties']['district'] for x in json.load(f)['features']}
         used = sorted({w['source'] for s in S for side in OTHER for w in [width(s, side)] if w})
@@ -122,24 +126,32 @@ def address(town, t, s):
     return f"./#{town}{part}/{urllib.parse.quote(s['id'], safe='')}/{lat:.5f},{lon:.5f}"
 
 def build(data, page, out):
-    towns, closed, day, read_on = load(data, out); texts = town_files.texts(data, page)
-    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, towns, closed, l, day, read_on)}</main>\n' for l in ('en', 'el'))
+    write(page, out, 'stops', town_files.texts(data, page), content, load(data, out))
+
+def write(page, out, name, texts, content, found):
+    """<name>.html from site/stops.html, with the texts that start with the name of the page."""
+    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, l, *found)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/stops.html', encoding='utf8') as f: template = f.read()
-    fill = {'TITLE': texts['stops.title']['en'], 'DESCRIPTION': texts['stops.lead']['en'], 'SITE': SITE, 'CONTENT': main, 'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
-    with open(f'{out}/stops.html', 'w', encoding='utf8') as f:
+    fill = {'TITLE': texts[f'{name}.title']['en'], 'DESCRIPTION': texts[f'{name}.lead']['en'], 'PAGE': name, 'SITE': SITE, 'CONTENT': main, 'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
+    with open(f'{out}/{name}.html', 'w', encoding='utf8') as f:
         f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
 
-def content(texts, towns, closed, lang, day, read_on):
-    esc = html.escape
-    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'stops.{key}'][lang])
+def words(texts, name, lang):
+    """T for the texts of a page, and how it writes a number, a day and a width."""
+    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'{name}.{key}'][lang])
     num = lambda v, d=1: f'{v:.{d}f}'.replace('.', ',' if lang == 'el' else '.')
     date = lambda d: '/'.join(reversed(d.split('-'))) if lang == 'el' else d
-    link = lambda n, name: f'<a href="./#{n}">{esc(name[lang])}</a>'
     def size(w):
         low, high = w['min_m'], w['max_m']; whole = lambda v: num(v, 2 if round(v, 1) != v else 1)
-        if w['figure'] == 'none': return T('none')
-        if (w['as_published'] or '').startswith('≤'): return T('up_to', w=whole(high))
-        return T('under', w=whole(high)) if low is None else T('wide', w=whole(low)) if low == high else T('between', a=whole(low), b=whole(high))
+        if w['figure'] == 'none': return S('none')
+        if (w['as_published'] or '').startswith('≤'): return S('up_to', w=whole(high))
+        return S('under', w=whole(high)) if low is None else S('wide', w=whole(low)) if low == high else S('between', a=whole(low), b=whole(high))
+    S = T if name == 'stops' else words(texts, 'stops', lang)[0]
+    return T, num, date, lambda sides: ' · '.join(f'{S("side." + c)}: {size(w)}' for c, _, w in sides)
+
+def content(texts, lang, towns, closed, day, read_on):
+    esc = html.escape; T, num, date, both = words(texts, 'stops', lang)
+    link = lambda n, name: f'<a href="./#{n}">{esc(name[lang])}</a>'
     order = sorted(towns, key=lambda n: (-towns[n]['count']['listed'], towns[n]['name'][lang])); found = [n for n in order if towns[n]['listed']]
     judged = lambda t: t['count']['listed'] + t['count']['fine']
     out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
@@ -152,8 +164,8 @@ def content(texts, towns, closed, lang, day, read_on):
                    f'<p>{esc(T("town", n=len(t["listed"]), all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}'
                    + (f' {esc(T("coarse", first=num(LIMITS[0]), limit=num(t["limit"])))}' if t['limit'] != LIMITS[0] else '') + (f' {esc(t["why"][lang])}' if t['why'] else '') + ('' if t['says_none'] else f' {esc(T("no_none"))}') + f'</p><p class="s">{esc(T("source", year=year))} {source}</p><ul>')
         for x in t['listed']:
-            s = x['stretch']; sides = ' · '.join(f'{T("side." + c)}: {size(w)}' for c, _, w in x['sides'])
-            out.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b>{esc(x["name"] or T("unnamed"))}</b><span>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(sides)}</p></li>')
+            s = x['stretch']
+            out.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b>{esc(x["name"] or T("unnamed"))}</b><span>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p></li>')
         out.append('</ul></section>')
     out.append(f'<h2>{esc(T("read_title"))}</h2><ul class="notes">' + ''.join(f'<li>{esc(T("note." + k, reach=REACH, day=date(read_on)))}</li>' for k in ('osm', 'unknown', 'corner', 'clear', 'ramps')) + '</ul>')
     rest = [n for n in order if not towns[n]['listed']]
