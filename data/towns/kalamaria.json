@@ -27,7 +27,7 @@
    "walk",
    "road"
   ],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "outline",
   "about": "kalamaria",
   "source": "kalamaria",
@@ -67,8 +67,8 @@
    "el": "<b>Μια πλευρά χωρίς πλάτος είναι άγνωστη.</b> Δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο."
   },
   "read.kalamaria_missing": {
-   "en": "<b>Not on the map yet for Kalamaria:</b> the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Καλαμαριά:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Not on the map yet for Kalamaria:</b> the city plan, crossings and ramps.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Καλαμαριά:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.kalamaria": {
    "en": "Widths: measured on the map layers of the Municipality of Kalamaria. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

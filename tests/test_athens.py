@@ -1,5 +1,5 @@
 """Athens: what the survey says and nothing more, and a page that loads one district at a time."""
-from conftest import choose, views
+from conftest import choose, find, views
 import csv, json, re
 import town_files
 from collections import Counter
@@ -99,7 +99,7 @@ def test_a_visitor_opens_athens_and_changes_district(visit):
     first = [p for p in ROWS if p['district'] == '1']
     assert f'{share(first)}%' in page.inner_text('#ttl') and colours(page) > 4
     assert {'walk', 'cond', 'fix', 'road', 'steps'} <= views(page) and page.inner_text('#m-steps') == 'Crossings, ramps'
-    assert page.locator('#walk').is_hidden() and page.locator('#about-crete').is_hidden()
+    assert page.locator('#walk').is_visible() and page.locator('#about-crete').is_hidden()
     card = page.inner_text('#card')
     assert 'Surveyed from street images, 2022' in card and 'kerb to kerb' in card and 'April 2020' not in card and 'not measured' in card
     page.click('#m-road')
@@ -144,12 +144,11 @@ def test_crossings_that_do_not_load_leave_the_view_as_it_was(visit):
 
 def test_a_street_is_found_in_any_district_and_town(visit):
     page = ready(visit())
-    find = lambda q: (page.fill('#q', q), page.press('#q', 'Enter'))
-    find('Φωκίωνος Νέγρη'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Φωκίωνος Νέγρη')")
+    find(page, 'Φωκίωνος Νέγρη'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Φωκίωνος Νέγρη')")
     assert page.input_value('#part') == '6'
-    find('Κυδαθηναίων'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κυδαθηναίων')")
-    find('Πλαστήρα'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Πλαστήρα')")
-    find('Εργατικής Εστίας'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Εργατικής Εστίας')")
+    find(page, 'Κυδαθηναίων'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κυδαθηναίων')")
+    find(page, 'Πλαστήρα'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Πλαστήρα')")
+    find(page, 'Εργατικής Εστίας'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Εργατικής Εστίας')")
     assert page.get_attribute('#town', 'data-town') == 'agios-nikolaos' and not page.problems
 
 def test_a_link_opens_a_district_and_the_downloads_are_the_athens_data(visit):

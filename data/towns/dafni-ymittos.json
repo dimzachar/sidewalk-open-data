@@ -27,7 +27,7 @@
    "walk",
    "road"
   ],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "measured",
   "about": "dafni-ymittos",
   "source": "dafni-ymittos",
@@ -68,8 +68,8 @@
    "el": "<b>Κάθε πλευρά έχει μία τιμή για όλο το τμήμα.</b> Ο πίνακας δεν λέει σε ποιο σημείο του δρόμου μετρήθηκε, άρα κάποια σημεία μπορεί να είναι στενότερα."
   },
   "read.dafni-ymittos_missing": {
-   "en": "<b>Unknown for Dafni-Ymittos on this map:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για τη Δάφνη-Υμηττό σε αυτόν τον χάρτη:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Dafni-Ymittos on this map:</b> the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για τη Δάφνη-Υμηττό σε αυτόν τον χάρτη:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.dafni-ymittos": {
    "en": "Widths: Municipality of Dafni-Ymittos, mobility plan, February 2021. The municipality’s <a href=\"https://www.dafni-ymittos.gov.gr/oroi-chrisis/\">terms</a> apply to them. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

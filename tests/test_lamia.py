@@ -1,5 +1,5 @@
 """Lamia: the classes of the accessibility plan on the right side of each street, and nothing the plan does not say."""
-from conftest import choose, views
+from conftest import choose, find, views
 import csv, json
 import town_files
 from collections import Counter
@@ -88,7 +88,7 @@ def test_a_visitor_opens_lamia(visit):
 
 def test_a_street_of_lamia_is_found_by_name(visit):
     page = open_lamia(ready(visit()))
-    page.fill('#q', 'Αγίας Παρασκευής'); page.press('#q', 'Enter')
+    find(page, 'Αγίας Παρασκευής')
     page.wait_for_function("document.querySelector('#card h3').textContent.includes('Αγίας Παρασκευής')")
     assert not page.problems
 
