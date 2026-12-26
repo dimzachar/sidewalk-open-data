@@ -131,6 +131,12 @@
  "key.walk.1.6_to_2": {
   "en": "1.6–2.0 m",
   "el": "1,6–2,0 μ."},
+ "key.walk.1.5_to_2.05": {
+  "en": "1.5–2.05 m",
+  "el": "1,5–2,05 μ."},
+ "key.walk.over_2.05": {
+  "en": "Over 2.05 m",
+  "el": "Πάνω από 2,05 μ."},
  "key.walk.over_2": {
   "en": "Over 2 m",
   "el": "Πάνω από 2 μ."},
@@ -791,6 +797,9 @@
  "survey.2023.access": {
   "en": "Surveyed on site for the plan of June 2023",
   "el": "Αυτοψία για το σχέδιο του Ιουνίου 2023"},
+ "survey.2023.wide": {
+  "en": "Accessibility plan, 2023",
+  "el": "Σχέδιο Αστικής Προσβασιμότητας, 2023"},
  "survey.2021.measured": {
   "en": "Mobility plan, February 2021",
   "el": "ΣΒΑΚ, Φεβρουάριος 2021"},
