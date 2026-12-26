@@ -12,7 +12,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
-| `site/` | The map page. `text.json` holds all its text, in English and Greek, `base.json` the building and water shapes, and `summary.js` works out the town summaries and what is printed |
+| `site/` | The map page. `text.json` holds all its text, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, and `summary.js` the town summaries and what is printed |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups |
 | `scripts/` | Everything that makes the dataset and the site, and puts it online |
 | `tests/` | The data rules, and tests of the map, the Worker and the deploy |
@@ -123,6 +123,16 @@ The page scores a stretch as `need_level` plus 2 for a school, 2 for a health se
 - The five streets to look at first come from the ranking above, with every reason switched on.
 - A sidewalk under 1.5 m in total cannot meet the 1.50 m rule. The summary never says that a street meets it.
 - Repair costs are left out, because no source here gives them.
+
+## Walking routes
+
+"Compare two walking routes" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
+
+- For the second route, each metre with no sidewalk, each metre of steps and each unknown metre counts as three. With "Avoid unknown streets" off, unknown metres count as one. The number three is a choice made for this map.
+- A stretch counts as having a sidewalk when the 2020 survey or the 2021 study shows one on at least one side, whatever its width. If one side has none and the other could not be read, the stretch is unknown. OpenStreetMap sidewalk tags are not used.
+- Streets connect where their drawn lines share a point. Stretch ends less than 1 m apart are treated as one junction.
+- Footpaths are not in the dataset, so a shorter way may exist. The route does not say where to cross. The table counts the OpenStreetMap crossings within 3 m of the route's line, and there may be more.
+- No route is called safe or wheelchair accessible, because clear passage, kerbs and slope are not measured.
 
 ## Checked without result
 
