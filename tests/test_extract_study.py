@@ -116,7 +116,7 @@ def test_a_picture_is_traced_with_the_right_classes(tmp_path, town):
     (tmp_path / 'set.json').write_text(json.dumps({'1': as_picture(tmp_path, 130, print_over=True)}))
     r, out = run(tmp_path, '--settings', str(tmp_path / 'set.json'))
     assert r.returncode == 0, r.stdout + r.stderr
-    assert {f['properties']['drawing'] for f in out} == {'picture'}
+    assert {f['properties']['drawing'] for f in out} == {'picture'} and 'INCOMPLETE' in r.stdout
     metres = lambda f: np.column_stack(study.fwd.transform(*np.array(f['geometry']['coordinates']).T))
     for c in CLASSES:
         true = study.dense([l for k, l in town if k == c], 2)

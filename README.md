@@ -73,7 +73,14 @@ Tried on 2026-12-26:
 
 Only Agios Nikolaos and Elounda are on the map. Another town is a new data source, and its terms need checking first.
 
-A street map that is a picture can be traced once a settings file says where its legend samples are. Do not treat the result as complete:
+A street map that is a picture can be read in part. Someone has to set it up first: save the picture, look up the pixel of each legend sample in it, and write those in a settings file.
+
+```
+python scripts/extract_study.py picture study.pdf 29 map.png
+python scripts/extract_study.py extract study.pdf streets.geojson widths.geojson --pages 29 --settings settings.json
+```
+
+Do not treat the result as complete. Against the study's own table, 26% of the road length is missing:
 
 | Class | Study's table | Traced |
 |---|---|---|

@@ -24,7 +24,8 @@ kind is carriageway, sidewalk or street (a "street width" whose legend does not 
 A map that is a picture needs the place of each legend sample, in pixels of the saved picture, because its text cannot be read:
 {"29": {"kind": "carriageway", "samples": {"<5,5": [70, 1595], ">11": [70, 1757]}, "skip": [[30, 1445, 335, 1840]]}}
 skip lists the boxes that are not map: legend, scale bar. Lines must be at least 2 pixels thick, in colours that are not tints of
-each other. Sidewalks are refused: the two sides of a street lie too close together in a picture. A dual carriageway may come out as one line.
+each other. Sidewalks are refused: the two sides of a street lie too close together in a picture. The result is incomplete:
+in the one study with printed totals, 26% of the road length was missing.
 
 It cannot read DWG files, maps turned away from north, or widths written as text beside a street.
 """
@@ -359,7 +360,8 @@ def extract(a):
                   f"scale 1:{fit['scale']:.0f}, printed {'1:' + str(s['scale']) if s['scale'] else 'not found'}; turned {fit['turn']:.2f} deg")
             if not fit['ok']: print('    REFUSED: not a clear fit, nothing extracted from this page'); refused += 1; continue
             placed.append((P, fit, s['page']))
-        if 'traced' in l: print('    read from a picture: streets under black print, such as a boundary, are missing, and the two sides of a divided road can be one line')
+        if 'traced' in l: print('    INCOMPLETE: read from a picture. In the one study with printed totals, 26% of the road length was missing: '
+                                  'roads under black print, such as a boundary, and the second side of divided roads')
         A = fit['A']
         for e, p in lines:
             xy = np.column_stack(inv.transform(*(p @ A[:2] + A[2]).T)).round(6).tolist()
