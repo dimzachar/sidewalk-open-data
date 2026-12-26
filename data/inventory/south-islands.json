@@ -170,7 +170,7 @@
     "date": "2022-05",
     "terms": "none found",
     "checked": "opened",
-    "note": "Page 104 carriageway (1489 x 787 pixels; under 6, 6.1-9, 9.1-12, over 12 m). Page 105 sidewalks (1487 x 1053; none, up to 1.5, 1.5-2.1, 2.1-3, over 3 m). Repeated on pages 125 and 126."
+    "note": "Page 104 carriageway (1489 x 787 pixels; under 6, 6.1-9, 9.1-12, over 12 m). Page 105 sidewalks (1487 x 1053; none, up to 1.5, 1.5-2.1, 2.1-3, over 3 m). Repeated on pages 125 and 126. Not used: one line per street, and it often disagrees with the accessibility plan."
    },
    {
     "title": "Mobility plan, stage 2: carriageway widths",
@@ -184,7 +184,7 @@
     "date": "2021-11",
     "terms": "none found",
     "checked": "opened",
-    "note": "Measured by the study, without the Old Town. Map 11 is 1158 x 612 pixels. A table of lengths can check a picture reader: under 6 m 21,476 m; 6.1-9 m 33,087 m; 9.1-12 m 7,201 m; over 12 m 7,379 m."
+    "note": "Measured by the study, without the Old Town. Map 11 is 1158 x 612 pixels. A table of lengths can check a picture reader: under 6 m 21,476 m; 6.1-9 m 33,087 m; 9.1-12 m 7,201 m; over 12 m 7,379 m. On the map since 2026-12-26, read with scripts/build_picture_towns.py: see docs/towns/rethymno.md."
    },
    {
     "title": "Accessibility plan, deliverable 1a: sidewalk widths per side",
@@ -198,7 +198,7 @@
     "date": "2023-11",
     "terms": "none found",
     "checked": "opened",
-    "note": "Recorded on site, accessibility routes only. Map X.25 is 1490 x 1053 pixels; none, 1-1.65, 1.65-2.05, over 2.05 m. The next pages show the smaller settlements."
+    "note": "Recorded on site, accessibility routes only. Map X.25 is 1490 x 1053 pixels; none, 1-1.65, 1.65-2.05, over 2.05 m. The next pages show the smaller settlements, not read yet. On the map since 2026-12-26, read with scripts/build_picture_towns.py: see docs/towns/rethymno.md."
    },
    {
     "title": "Road network layer",
@@ -245,7 +245,7 @@
     "date": "2021-12",
     "terms": "none in the document; site footer: All Rights Reserved",
     "checked": "opened",
-    "note": "Figure 40, 1269 x 897 pixels; under 5.5, 5.5-7.5, 7.5-11, over 11 m. The text gives shares of 94.6%, 5.3%, 0.1% and 0%, so nearly every street is in one class."
+    "note": "Figure 40, 1269 x 897 pixels; under 5.5, 5.5-7.5, 7.5-11, over 11 m. The text gives shares of 94.6%, 5.3%, 0.1% and 0%, so nearly every street is in one class. On the map since 2026-12-26, read with scripts/build_picture_towns.py: see docs/towns/argos.md."
    }
   ],
   "looked_at": [
@@ -302,7 +302,7 @@
     "date": "2021-10",
     "terms": "none found",
     "checked": "opened",
-    "note": "Figure 13, 1379 x 975 pixels, measured by the study; under 5.5, 5.5-7.5, 7.5-11, over 11 m with shares 69.29%, 12.53%, 18.18% and none. Sidewalks are only described in words, along a few routes."
+    "note": "Figure 13, 1379 x 975 pixels, measured by the study; under 5.5, 5.5-7.5, 7.5-11, over 11 m with shares 69.29%, 12.53%, 18.18% and none. Sidewalks are only described in words, along a few routes. On the map since 2026-12-26, read with scripts/build_picture_towns.py: see docs/towns/lemnos.md."
    }
   ],
   "looked_at": [

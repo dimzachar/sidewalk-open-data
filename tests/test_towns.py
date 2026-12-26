@@ -8,7 +8,7 @@ from test_map import TEXT, english, ready
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
-PLANNED = {a for a, t in TOWNS.items() if 'walk' not in t['views']}
+PLANNED = {a for a, t in TOWNS.items() if 'plan' in t['views'] and 'walk' not in t['views']}
 shown = lambda page: page.evaluate("[...document.querySelectorAll('#town-list li')].map(e => e.dataset.town)")
 opened = lambda page, town: page.wait_for_function(f"document.getElementById('town').dataset.town == '{town}' && !document.getElementById('msg').dataset.t")
 

@@ -1,6 +1,8 @@
-"""Build the towns whose sidewalk widths come from a map in a mobility plan that is a picture: Rafina, Acharnes centre, Elefsina and Chaidari.
+"""Build the towns whose widths come from a map in a mobility plan that is a picture: Rafina, Acharnes centre,
+Elefsina, Chaidari, Agioi Anargyroi-Kamatero, Elliniko-Argyroupoli, Rethymno, Argos (roads) and Myrina on Lemnos (roads).
 
-The maps lie on top of OpenStreetMap and draw one line per side of a street, coloured by width class. read_sides.py places each
+The maps lie on top of OpenStreetMap and draw one line per side of a street, coloured by width class. A map of road widths draws one line
+along the middle of each street, and has "within", half the width of that line in metres. read_sides.py places each
 picture on today's OpenStreetMap streets and reads the colour beside them. A side that shows no clear colour stays blank.
 
 Usage : python scripts/build_picture_towns.py <cache_dir> <data_dir> [town ...]
@@ -9,12 +11,15 @@ Output: one .csv and one .geojson for each town. Prints how well each picture fi
 
 The colours are those of the legend samples as the picture shows them. "start" is a first placing, found by trying every position at many
 scales; align() corrects it. In Chaidari's picture the lines of the two sides are so thin that their colours mix. There "apart" and "wide"
-(metres) say how the lines are drawn, and compare() draws every possible answer and keeps the nearest one. Rafina's picture is turned a quarter and pressed together by 7% in the study.
+(metres) say how the lines are drawn, and compare() draws every possible answer and keeps the nearest one. Rafina's picture is turned a quarter and
+pressed together by 7% in the study. Rethymno's sidewalks and Lemnos are drawn in degrees, so those pictures are pressed together from east to west.
+"ground" is False for a map on an aerial photo. "area" is the outline, in pixels, of the only part of the picture that has widths.
 """
 import io, os, sys, urllib.request, xml.etree.ElementTree as ET, zipfile
-from collections import Counter, defaultdict
+from collections import defaultdict
 import numpy as np, pymupdf
 from PIL import Image, JpegImagePlugin
+from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 import extract_study, map_layer, read_sides
@@ -22,6 +27,13 @@ import extract_study, map_layer, read_sides
 FILES = 'https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf'
 YELLOW = [('<1.5', (226, 250, 50)), ('<1.5', (236, 252, 100))]       # a thin yellow line comes out paler on a white street
 ELEFSINA = [('≥1.5', (16, 112, 40)), *YELLOW, ('none', (210, 10, 25)), (None, (20, 70, 230))]      # blue is the island between two carriageways
+ROADS = [(None, (247, 250, 191)), (None, (252, 214, 164)), (None, (232, 146, 162)), (None, (249, 178, 156))]      # OpenStreetMap's own main roads
+NATURE = [(None, (170, 211, 223)), (None, (200, 250, 204)), (None, (173, 209, 158))]                              # its water and parks
+AGAN, AGAN_BOX = 'https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf', (23.675, 38.0, 23.76, 38.09)
+AGAN_AREA = [(22, 185), (55, 150), (100, 143), (195, 188), (290, 203), (418, 118), (480, 153), (570, 146), (640, 120), (697, 122), (732, 256), (805, 279), (822, 240), (945, 330), (1002, 408), (1002, 437),
+             (1035, 442), (1026, 518), (1148, 570), (1146, 660), (1125, 725), (1142, 765), (1135, 870), (1090, 945), (1050, 1000), (1027, 1100), (990, 1170), (960, 1260), (905, 1345), (858, 1443), (815, 1445),
+             (805, 1480), (815, 1530), (780, 1620), (730, 1580), (627, 1515), (645, 1430), (640, 1390), (675, 1270), (678, 1197), (755, 1133), (752, 1075), (850, 1090), (1015, 710), (922, 675), (920, 625),
+             (808, 603), (735, 640), (732, 695), (685, 692), (678, 722), (605, 725), (490, 715), (395, 665), (290, 612), (255, 642), (195, 588), (140, 580)]
 WALKERS = 'pedestrian street'                                          # a colour that is no width: the whole street is for walking
 TOWNS = {
     'rafina': dict(prefix='raf', date='2021-09', maps=[dict(
@@ -43,13 +55,41 @@ TOWNS = {
         url='https://www.haidari.gr/wp-content/uploads/2023/04/%CE%A02-%CE%A3%CE%92%CE%91%CE%9A-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%A7%CE%B1%CF%8A%CE%B4%CE%B1%CF%81%CE%AF%CE%BF%CF%85.pdf',
         page=21, width=605, box=(23.625, 37.995, 23.695, 38.035), start=[[4.917, .0067], [-.001, 4.9209], [468449.37, 4207746.83]],
         colours=[('none', (170, 30, 35)), ('<1.0', (250, 0, 68)), ('1.0-1.5', (255, 118, 0)), ('1.6-2.0', (116, 230, 0)), ('>2.0', (30, 30, 140)), (WALKERS, (255, 242, 23))],
-        apart=1.8, wide=8.7, near=9, block=130, reach=14, skip=[(490, 305, 605, 428), (0, 400, 125, 428)])])}
+        apart=1.8, wide=8.7, near=9, block=130, reach=14, skip=[(490, 305, 605, 428), (0, 400, 125, 428)])]),
+    'agioi-anargyroi-kamatero': dict(prefix='aak', date='2022-11', maps=[
+        dict(url=AGAN, page=31, width=1329, box=AGAN_BOX, start=[[3.9493, .00037], [-.00045, 3.95164], [472041.059, 4213437.88]], area=AGAN_AREA, colours=[('none', (205, 125, 215)), ('1.6-2.0', (200, 36, 40)), ('1.0-1.5', (245, 215, 50)), ('<1.0', (50, 145, 45)), ('>2.0', (45, 135, 155)), *ROADS, *NATURE],
+             window=(3, 12), block=250, reach=20, skip=[(30, 1475, 375, 1850)]),
+        dict(url=AGAN, page=29, width=1332, box=AGAN_BOX, start=[[3.94064, .0008], [.00001, 3.94273], [472041.497, 4213437.607]], area=AGAN_AREA, colours=[('<5.5', (66, 150, 60)), ('5.5-7.5', (228, 135, 38)), ('7.5-11', (200, 40, 48)), ('>11', (118, 42, 48)), *ROADS],
+             within=3, block=250, reach=20, skip=[(30, 1445, 335, 1840)])]),
+    'elliniko-argyroupoli': dict(prefix='ear', date='2023-11', maps=[dict(
+        url='https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf',
+        page=42, width=1489, box=(23.705, 37.87, 23.78, 37.925), start=[[3.39612, .00211], [.00009, 3.39066], [475393.006, 4196596.765]],
+        colours=[('>2.1', (35, 184, 232)), ('1.5-2.1', (155, 252, 50)), ('<1.5', (250, 150, 152)), ('none', (225, 25, 32)), ROADS[0]],
+        window=(3, 11), block=200, reach=20, least=12, skip=[(0, 620, 365, 1053), (1172, 0, 1489, 1053), (0, 0, 370, 70)])]),
+    'rethymno': dict(prefix='ret', date='2023-11', road_date='2021-11', maps=[
+        dict(url='https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf', page=412, width=1490, box=(24.42, 35.335, 24.55, 35.385), ground=False,
+             start=[[5.37726, .02788], [-.02762, 6.55845], [540836.6, 3917238.178]],
+             colours=[('none', (115, 15, 18)), ('1.0-1.65', (222, 30, 38)), ('1.65-2.05', (45, 35, 190)), ('>2.05', (75, 150, 55))],
+             apart=4.5, wide=9, near=12, block=130, reach=14, skip=[(965, 0, 1490, 1053), (0, 0, 965, 440)]),
+        dict(url='https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf', page=63, width=1158, box=(24.42, 35.335, 24.55, 35.385),
+             start=[[4.80812, .02786], [-.01569, 4.81183], [541124.307, 3914839.096]],
+             colours=[('<6.0', (250, 130, 15)), ('6.1-9.0', (5, 5, 240)), ('9.1-12.0', (55, 165, 50)), ('>12.0', (242, 20, 35)), *ROADS],
+             within=3, block=180, reach=16, skip=[(785, 390, 1158, 612), (0, 0, 90, 110)])]),
+    'argos': dict(prefix='arg', date='2021-12', maps=[dict(
+        url='https://www.sustainable-city.gr/uploads/6/5/4/7/65470187/p1.2_energeies_anaptiksis_sump_argos.pdf', page=90, width=1269, box=(22.695, 37.61, 22.755, 37.655),
+        start=[[2.698, .00017], [-.00001, 2.69667], [386171.558, 4167092.228]], colours=[('<5.5', (28, 138, 75)), ('5.5-7.5', (62, 238, 35)), ('7.5-11', (238, 130, 25)), *ROADS, *NATURE[1:]],
+        within=2.5, block=200, reach=20, skip=[(1010, 690, 1245, 882), (100, 20, 170, 95), (110, 830, 460, 880)])]),
+    'lemnos': dict(prefix='lem', date='2021-10', maps=[dict(
+        url='https://limnos.gov.gr/wp-content/uploads/2021/10/%CE%A3BAK2%CE%A0%CE%952-%CE%9B%CE%AE%CE%BC%CE%BD%CE%BF%CF%82.pdf', page=78, width=1379, box=(25.03, 39.855, 25.10, 39.895),
+        start=[[1.87692, .02198], [-.02887, 2.43551], [589765.67, 4415702.4]], colours=[('<5.5', (218, 22, 34)), ('5.5-7.5', (253, 200, 125)), ('7.5-11', (196, 232, 166)), ROADS[0]],
+        within=2, block=200, reach=24, skip=[(1140, 750, 1360, 960), (95, 920, 560, 975), (90, 35, 150, 105)])])}
 SHORT = 15      # metres: too little of a shorter stretch is left between two junctions to compare drawings
+EDGE = 6        # pixels that a street may reach over the outline of the part with widths
 CLOSE = 60      # metres: a street that nothing was read on is listed as unknown when streets that were read lie all around it
 
-def study(url, folder):
+def study(url, folder, number=0):
     os.makedirs(folder, exist_ok=True)
-    f = f'{folder}/study' + os.path.splitext(url)[1]
+    f = f"{folder}/study{f'-{number + 1}' if number else ''}" + os.path.splitext(url)[1]
     if not os.path.exists(f):
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'street-width-extractor/1'}), timeout=300) as r, open(f + '.part', 'wb') as o: o.write(r.read())
         os.replace(f + '.part', f)
@@ -79,52 +119,68 @@ def streets(folder, box):
         ET.ElementTree(all_).write(f'{folder}/osm.xml')
     return map_layer.osm_streets(folder, box)
 
+def outside(q, m, size):
+    """Whether a street, in pixels, leaves the picture or the part of it that has widths, or touches a legend."""
+    if (q < 0).any() or (q >= size).any() or any(((q >= [x0, y0]) & (q < [x1, y1])).all(1).any() for x0, y0, x1, y1 in m['skip']): return True
+    return 'area' in m and not Polygon(m['area']).buffer(EDGE).contains(LineString(q))
+
 def read(town, t, m, folder):
-    """The stretches inside the picture, each with its two classes."""
-    rgb, stored = picture(study(m['url'], folder), m['page'], m['width'], m.get('turn', 0))
-    S, names, colours = streets(f"{folder}/{m['page']}", m['box']), [c for c, _ in m['colours']], [c for _, c in m['colours']]
+    """The stretches inside the picture, each with its classes: 1 for the left side, -1 for the right side, 0 for the road."""
+    urls = list(dict.fromkeys(x['url'] for x in t['maps'])); page = next(x['page'] for x in t['maps'] if x['box'] == m['box'])
+    rgb, stored = picture(study(m['url'], folder, urls.index(m['url'])), m['page'], m['width'], m.get('turn', 0))
+    S, names, colours = streets(f'{folder}/{page}', m['box']), [c for c, _ in m['colours']], [c for _, c in m['colours']]
     lines = [s[4] for s in S]; tree = STRtree(lines)
-    A, off, fit, blocks = read_sides.align(rgb, colours, m['skip'], [np.array(l.coords)[:, :2] for l in lines], m['start'], m['block'], m['reach'])
+    A, off, fit, blocks = read_sides.align(rgb, colours, m['skip'], [np.array(l.coords)[:, :2] for l in lines], m['start'], m['block'], m['reach'],
+                                           half=.1 if 'within' in m else read_sides.HALF, ground=m.get('ground', True))
     print(f"{town}, page {m['page']}: {fit} of {blocks} blocks of the picture fit the streets, {off:.1f} m off (median)")
-    H, W = rgb.shape[:2]; inside = []
-    for i, line in enumerate(lines):
-        q = read_sides.pixels(np.array(line.coords)[:, :2], A)
-        if not ((q < 0).any() or (q >= [W, H]).any() or any(((q >= [x0, y0]) & (q < [x1, y1])).all(1).any() for x0, y0, x1, y1 in m['skip'])): inside.append(i)
-    if 'apart' in m:
+    inside = [i for i, l in enumerate(lines) if not outside(read_sides.pixels(np.array(l.coords)[:, :2], A), m, rgb.shape[1::-1])]
+    # two colours can stand for one class: settle on the class, and only then drop what is no width
+    first = {n: k for k, n in reversed(list(enumerate(names)))}; found = {}
+    def one(readings):
+        k = read_sides.settle([None if r is None else first[names[r]] for r in readings])
+        return None if k is None else names[k]
+    if 'within' in m: found = {i: {0: one(read_sides.middle(rgb, colours, A, lines[i], m['within']))} for i in inside}
+    elif 'apart' in m:
         drawn = [i for i in inside if lines[i].length >= SHORT and read_sides.lined(rgb, colours, A, lines[i])]
         answers, _ = read_sides.compare(rgb, dict(m['colours']), A, [lines[i] for i in drawn], m['apart'], m['wide'], m['near'], stored, both=(WALKERS,))
         answers = dict(zip(drawn, answers)); found = {i: dict(zip((1, -1), answers.get(i, (None, None)))) for i in inside}
     else:
-        # two colours can stand for one class: settle on the class, and only then drop what is no width
-        first = {n: k for k, n in reversed(list(enumerate(names)))}; found = {}
         for i in inside:
             blocked = lambda ray: any(j != i for j in tree.query(ray, 'intersects'))
-            got = read_sides.sides(rgb, colours, A, lines[i], m['window'], m.get('faint'), blocked)
-            got = {s: read_sides.settle([None if r is None else first[names[r]] for r in v]) for s, v in got.items()}
-            found[i] = {s: None if k is None else names[k] for s, k in got.items()}
+            got = read_sides.sides(rgb, colours, A, lines[i], m['window'], m.get('faint'), blocked) if lines[i].length >= m.get('least', 0) else {1: [], -1: []}
+            found[i] = {s: one(v) for s, v in got.items()}
     out = [(*S[i], found[i]) for i in inside]
     area = unary_union([l.buffer(CLOSE) for *_, l, got in out if any(got.values())]).buffer(5 - CLOSE)
     return [r for r in out if any(r[5].values()) or area.contains(r[4])]
 
 def build(town, cache, data):
-    t, rows, seen = TOWNS[town], [], set()
+    t, rows, all_ = TOWNS[town], [], {}
+    walks, roads = (any(('within' in m) == road for m in t['maps']) for road in (False, True))
     for m in t['maps']:
         for way, tags, edited, count, line, got in read(town, t, m, f'{cache}/{town}'):
-            name = f"{t['prefix']}-{way}-{count}"; known = any(got.values())
-            if name in seen: raise SystemExit(f'{name} is on two maps')
-            seen.add(name); walkers = {'survey_pedestrian_street': True if WALKERS in got.values() else None} if WALKERS in dict(m['colours']) else {}
-            got = {s: None if k == WALKERS else k for s, k in got.items()}
-            rows.append(map_layer.feature(dict(
-                id=name, settlement=town, osm_way=int(way), street_name=tags.get('name'), road_class=tags['highway'].removesuffix('_link'), length_m=round(line.length, 1),
-                left_side_is=map_layer.side(line, 1), right_side_is=map_layer.side(line, -1), survey_date=t['date'] if known else None,
-                survey_sidewalk_left_class_m=got[1], survey_sidewalk_right_class_m=got[-1], **walkers, clear_passage_m=None, osm_last_edit=edited,
-                best_evidence='survey' if known else 'unknown', confidence='medium' if known else None), line))
-    map_layer.write(data, town, rows)
-    km = defaultdict(float)
-    for r in rows:
-        for k in ('left', 'right'): km[r['properties'][f'survey_sidewalk_{k}_class_m']] += r['properties']['length_m'] / 1000
-    all_, known = sum(km.values()), sum(v for k, v in km.items() if k)
-    print(f'{len(rows)} stretches, {all_ / 2:.1f} km; {known:.1f} of {all_:.1f} km of street sides read:', ', '.join(f'{k} {v:.1f} km ({v / known:.1%})' for k, v in sorted(km.items(), key=str) if k))
+            name = f"{t['prefix']}-{way}-{count}"; have = all_.setdefault(name, (way, tags, edited, line, {}))[4]
+            if have.keys() & got.keys(): raise SystemExit(f'{name} is on two maps')
+            have.update(got)
+    walkable = any(WALKERS in dict(m['colours']) for m in t['maps'])
+    for name, (way, tags, edited, line, got) in all_.items():
+        walked, road = got.get(1) or got.get(-1), got.get(0); known = bool(walked or road); columns = {}
+        if walks:
+            columns = {f'survey_sidewalk_{k}_class_m': None if got.get(s) == WALKERS else got.get(s) for s, k in ((1, 'left'), (-1, 'right'))}
+            if walkable: columns['survey_pedestrian_street'] = True if WALKERS in got.values() else None
+        if roads: columns['survey_road_class_m'] = road
+        if 'road_date' in t: columns['survey_road_date'] = t['road_date'] if road else None
+        dated = walked if 'road_date' in t else known
+        rows.append(map_layer.feature(dict(
+            id=name, settlement=town, osm_way=int(way), street_name=tags.get('name'), road_class=tags['highway'].removesuffix('_link'), length_m=round(line.length, 1),
+            left_side_is=map_layer.side(line, 1), right_side_is=map_layer.side(line, -1), survey_date=t['date'] if dated else None, **columns, clear_passage_m=None,
+            osm_last_edit=edited, best_evidence='survey' if known else 'unknown', confidence='medium' if known else None), line))
+    map_layer.write(data, town, rows); print(f"{len(rows)} stretches, {sum(r['properties']['length_m'] for r in rows) / 1000:.1f} km")
+    for what, keys in (('street sides', ['survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m'] * walks), ('roads', ['survey_road_class_m'] * roads)):
+        km = defaultdict(float)
+        for r in rows:
+            for k in keys: km[r['properties'][k]] += r['properties']['length_m'] / 1000
+        known = sum(v for k, v in km.items() if k)
+        if keys: print(f'{known:.1f} of {sum(km.values()):.1f} km of {what} read:', ', '.join(f'{k} {v:.1f} km ({v / known:.1%})' for k, v in sorted(km.items(), key=str) if k))
 
 if __name__ == '__main__':
     for town in sys.argv[3:] or TOWNS: build(town, *sys.argv[1:3])

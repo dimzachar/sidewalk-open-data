@@ -65,6 +65,9 @@
  "share.narrow": {
   "en": "On {n}%, neither sidewalk reaches 1.5 m.",
   "el": "Στο {n}%, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ."},
+ "share.roads": {
+  "en": "The {n}% is of the {read} km of streets whose road width could be read, out of {all} km. No sidewalk widths were found.",
+  "el": "Το {n}% αφορά τα {read} χλμ. δρόμων όπου διαβάστηκε το πλάτος του οδοστρώματος, από τα {all} χλμ. Δεν βρέθηκαν πλάτη πεζοδρομίων."},
  "share.sides": {
   "en": "The {n}% is of the {read} km of street sides that could be read, out of {all} km, without pedestrian streets and steps.",
   "el": "Το {n}% αφορά τα {read} χλμ. πλευρών δρόμου που διαβάστηκαν, από τα {all} χλμ., χωρίς πεζοδρόμους και σκαλοπάτια."},
@@ -128,6 +131,15 @@
  "key.walk.1_to_2": {
   "en": "1–2 m",
   "el": "1–2 μ."},
+ "key.walk.1_to_1.65": {
+  "en": "1.0–1.65 m",
+  "el": "1,0–1,65 μ."},
+ "key.walk.1.65_to_2.05": {
+  "en": "1.65–2.05 m",
+  "el": "1,65–2,05 μ."},
+ "key.walk.over_2.05": {
+  "en": "Over 2.05 m",
+  "el": "Πάνω από 2,05 μ."},
  "key.walk.1.6_to_2": {
   "en": "1.6–2.0 m",
   "el": "1,6–2,0 μ."},
@@ -149,6 +161,18 @@
  "key.walk.unknown": {
   "en": "Not surveyed or unclear",
   "el": "Δεν αποτυπώθηκε ή είναι ασαφές"},
+ "key.road.under_6": {
+  "en": "Under 6 m",
+  "el": "Κάτω από 6 μ."},
+ "key.road.6_to_9": {
+  "en": "6.1–9 m",
+  "el": "6,1–9 μ."},
+ "key.road.9_to_12": {
+  "en": "9.1–12 m",
+  "el": "9,1–12 μ."},
+ "key.road.over_12": {
+  "en": "Over 12 m",
+  "el": "Πάνω από 12 μ."},
  "key.road.under_5.5": {
   "en": "Under 5.5 m",
   "el": "Κάτω από 5,5 μ."},
@@ -746,6 +770,21 @@
  "survey.2021.access": {
   "en": "Mobility plan of September 2021",
   "el": "ΣΒΑΚ, Σεπτέμβριος 2021"},
+ "survey.2022.half": {
+  "en": "Mobility plan, file of November 2022",
+  "el": "ΣΒΑΚ, αρχείο του Νοεμβρίου 2022"},
+ "survey.2023-11.access": {
+  "en": "Accessibility plan, file of November 2023",
+  "el": "Σχέδιο αστικής προσβασιμότητας, αρχείο του Νοεμβρίου 2023"},
+ "survey.2023.from_165": {
+  "en": "Accessibility plan of 2023 for sidewalks, mobility plan of 2021 for the road",
+  "el": "Σχέδιο αστικής προσβασιμότητας του 2023 για τα πεζοδρόμια, ΣΒΑΚ του 2021 για το οδόστρωμα"},
+ "survey.2021.road": {
+  "en": "Mobility plan of 2021",
+  "el": "ΣΒΑΚ του 2021"},
+ "survey.2020.road": {
+  "en": "Mobility plan of 2020",
+  "el": "ΣΒΑΚ του 2020"},
  "survey.2023.half": {
   "en": "Mobility plan, file of January 2023",
   "el": "ΣΒΑΚ, αρχείο του Ιανουαρίου 2023"},
