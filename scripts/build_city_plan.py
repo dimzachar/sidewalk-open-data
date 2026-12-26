@@ -28,7 +28,8 @@ TOWNS = {
     'heraklion': ('her', (25.098, 35.298, 25.187, 35.348), (5, 4), 'http://services.heraklion.gr' + WFS + 'herakliovect:tsp_pol_ot'),
     'patras': ('pat', (21.655, 38.155, 21.825, 38.312), (12, 12), PATRAS),
     'agrinio': ('agr', (21.352, 38.574, 21.462, 38.686), (6, 6), 'https://gis.agrinio.gov.gr' + WFS + 'agriniovec:tsp_pol_ot'),
-    'messolonghi': ('mes', (21.240, 38.353, 21.446, 38.512), (10, 8), 'https://gis.messolonghi.gov.gr' + WFS + 'mesvec:tsp_pol_ot')}
+    'messolonghi': ('mes', (21.240, 38.353, 21.446, 38.512), (10, 8), 'https://gis.messolonghi.gov.gr' + WFS + 'mesvec:tsp_pol_ot'),
+    'kalamata': ('kal', (22.038, 36.991, 22.164, 37.086), (9, 8), 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot')}
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}
 STEP, END, REACH, FEWEST = 4.0, 6.0, 25.0, 3      # metres between readings, left out at each end, looked each way; readings needed
