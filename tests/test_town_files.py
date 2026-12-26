@@ -5,12 +5,12 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parent.parent
-FILES = town_files.files(ROOT / 'data')
+FILES = {town: t for town, t in town_files.files(ROOT / 'data').items() if 'order' in t}          # towns without a place of their own in the lists would stand among the one added here
 
 @pytest.fixture
 def data(tmp_path):
     (tmp_path / 'towns').mkdir()
-    for f in (ROOT / 'data/towns').glob('*.json'): shutil.copy(f, tmp_path / 'towns')
+    for town in FILES: shutil.copy(ROOT / f'data/towns/{town}.json', tmp_path / 'towns')
     for f in ('published_widths.json', 'open_data_sources.json'): shutil.copy(ROOT / 'data' / f, tmp_path)
     return tmp_path
 

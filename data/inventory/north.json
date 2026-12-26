@@ -165,9 +165,9 @@
     ],
     "form": "data",
     "date": null,
-    "terms": "Creative Commons Attribution 4.0 (as listed on data.europa.eu), seen for another layer of the same service",
+    "terms": "Creative Commons Attribution 4.0 (catalogue page of this layer on data.europa.eu)",
     "checked": "opened",
-    "note": "1,844 blocks in EPSG:2100, 283 of them in the Sindos layer v_tsp_pol_ot_sindos. The gap between facing blocks is the planned whole-street width, not today's width. All 1,844 were downloaded; no width was measured yet."
+    "note": "1,844 blocks in EPSG:2100, 283 of them in the Sindos layer v_tsp_pol_ot_sindos. The gap between facing blocks is the planned whole-street width, not today's width. On the map since 2026-12-26: 167 of 260 km. 509 blocks come from land distributions of 1949 to 1973."
    },
    {
     "title": "Οδικό Δίκτυο ΔΜΕΟ",
