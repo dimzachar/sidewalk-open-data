@@ -1,0 +1,311 @@
+"""Write the open dataset for all towns: <out_dir>/data/v1/, and the page that describes it, <out_dir>/data.html.
+Usage : python scripts/build_open_data.py <data_dir> <page_dir> <out_dir>     (scripts/build_site.py runs it too)
+
+It reads the towns from data/towns.json, so a new town comes along by itself. It stops, and says what is missing, when
+- the town has no entry in data/open_data.json (what it covers, terms, credit, sources), or
+- one of its columns in metres is neither in WIDTHS nor in LEFT_OUT below.
+The addresses and columns under data/v1/ are a promise to other people's programs. Add to them; never rename, remove or reuse one.
+"""
+import csv, datetime, html, io, json, math, os, re, sys, zipfile
+
+VERSION, ZOOM = 'v1', 16
+LARGEST = 25 * 1024 * 1024                    # what Cloudflare takes for one file
+SIDES = ('left', 'right')
+STRETCH = ['town', 'id', 'street_name', 'road_class', 'on_foot', 'length_m', 'left_faces', 'right_faces', 'sidewalk_left', 'sidewalk_right', 'road', 'planned']
+WIDTH = ['part', 'side', 'state', 'kind', 'figure', 'min_m', 'max_m', 'as_published', 'date', 'confidence', 'source']
+STRETCH_TABLE = STRETCH + ['lat', 'lon']
+WIDTH_TABLE = ['town', 'stretch_id', 'street_name', 'length_m', 'part', 'side', 'side_faces', *WIDTH[2:], 'note', 'note_el', 'lat', 'lon']
+
+# column, or first and last column of a range, with {} for left and right: part, state, kind, and the town's source for it
+WIDTHS = {
+    ('survey_road_class_m',): ('road', 'existing', 'surveyed', 'survey'),
+    ('survey_road_width_m',): ('road', 'existing', 'surveyed', 'survey'),
+    ('survey_road_width_min_m', 'survey_road_width_max_m'): ('road', 'existing', 'surveyed', 'survey'),
+    ('survey_sidewalk_{}_class_m',): ('sidewalk', 'existing', 'surveyed', 'survey'),
+    ('survey_sidewalk_{}_min_m', 'survey_sidewalk_{}_max_m'): ('sidewalk', 'existing', 'surveyed', 'survey'),
+    ('survey_at_obstacles_{}_m',): ('sidewalk_at_obstacles', 'existing', 'surveyed', 'survey'),
+    ('existing_road_width_min_m', 'existing_road_width_max_m'): ('road', 'existing', 'study', 'existing_source'),
+    ('existing_sidewalk_{}_min_m', 'existing_sidewalk_{}_max_m'): ('sidewalk', 'existing', 'study', 'existing_source'),
+    ('existing_plan_line_width_min_m', 'existing_plan_line_width_max_m'): ('street', 'existing', 'study', 'existing_source'),
+    ('outline_road_width_m',): ('road', 'existing', 'outline', 'outline'),
+    ('outline_sidewalk_{}_width_m',): ('sidewalk', 'existing', 'outline', 'outline'),
+    ('thesis_2009_road_width_m',): ('road', 'existing', 'study', 'thesis'),
+    ('osm_width_m',): ('road', 'existing', 'openstreetmap', 'openstreetmap'),
+    ('estimated_frontage_gap_median_m',): ('between_buildings', 'existing', 'estimated', 'buildings'),
+    ('city_plan_street_width_m',): ('street', 'planned', 'city_plan', 'city_plan'),
+    ('planned_road_width_min_m', 'planned_road_width_max_m'): ('road', 'planned', 'proposal', 'planned_source'),
+    ('planned_sidewalk_{}_min_m', 'planned_sidewalk_{}_max_m'): ('sidewalk', 'planned', 'proposal', 'planned_source'),
+    ('planned_plan_line_width_min_m', 'planned_plan_line_width_max_m'): ('street', 'planned', 'proposal', 'planned_source'),
+}
+LEFT_OUT = {
+    'length_m': 'not a width',
+    'clear_passage_m': 'always empty: no source measures it',
+    'near_school_m': 'not a width', 'near_health_m': 'not a width', 'near_bus_stop_m': 'not a width',
+    'today_street_width_min_m': 'a sum of widths that are here', 'today_street_width_max_m': 'a sum of widths that are here',
+    'plan_gap_min_m': 'a difference of widths that are here', 'plan_gap_max_m': 'a difference of widths that are here',
+    'estimated_frontage_gap_narrowest_m': 'the same estimate at one point',
+    'outline_sidewalk_left_widest_m': 'one point, which would hide narrow stretches', 'outline_sidewalk_right_widest_m': 'one point, which would hide narrow stretches',
+}
+COLUMNS = {c.format(s) for cs in WIDTHS for c in cs for s in SIDES} | set(LEFT_OUT)
+
+
+def ends(c):
+    """A printed class as its two ends. An open end is None, never 0."""
+    if c == 'none': return 0, 0
+    if c[0] == '<': return None, float(c[1:])
+    if c[0] == '>': return float(c[1:]), None
+    a, b = c.split('-')
+    return float(a), float(b)
+
+def recorded_on(p, column, kind):
+    if column.startswith('survey_'): return p.get('survey_date')
+    if column.startswith('thesis_2009'): return '2009-10'
+    return {'study': p.get('existing_date'), 'proposal': p.get('planned_date'), 'openstreetmap': p.get('osm_last_edit')}.get(kind)
+
+def trust(p, column, kind):
+    if kind in ('openstreetmap', 'estimated') or column.startswith('thesis'): return 'low'
+    if column == 'outline_road_width_m': return 'medium' if p['outline_check'] in ('agrees', 'not surveyed') else 'low'
+    if column.startswith('survey_road') and p.get('confidence') == 'low': return 'low'
+    return 'medium'
+
+def note(p, part, kind, side, greek):
+    if kind in ('study', 'proposal'):
+        text = p.get('existing_note' if kind == 'study' else 'planned_note')
+        return (text, greek[text]) if text else None
+    block = side and part.startswith('sidewalk') and p.get(f'survey_block_{side}')
+    return block and (f"Block: {block}. PDF page {p[f'survey_page_{side}']}.", f"Τετράγωνο: {block}. Σελίδα {p[f'survey_page_{side}']} του PDF.")
+
+def widths(p, sources, public, greek):
+    out = []
+    for columns, (part, state, kind, slot) in WIDTHS.items():
+        for side in SIDES if '{}' in columns[0] else (None,):
+            names = [c.format(side) for c in columns]
+            values = [p.get(c) for c in names]
+            if all(v in (None, '') for v in values): continue
+            printed = values[0] if isinstance(values[0], str) else None
+            low, high = ends(printed) if printed else (values[0], values[-1])
+            missing = part == 'sidewalk' and low == high == 0
+            w = dict(part=part, side=side, state=state, kind=kind, figure='none' if missing else 'class' if printed else 'single' if low == high else 'span',
+                     min_m=low, max_m=high, as_published=printed, date=recorded_on(p, names[0], kind), confidence=trust(p, names[0], kind),
+                     source=public[p[slot]] if slot.endswith('_source') else sources[slot])
+            n = note(p, part, kind, side, greek)
+            if n: w['note'], w['note_el'] = n
+            out.append(w)
+    return out
+
+def stretch(town, x, sources, public, greek):
+    p = x['properties']
+    found = widths(p, sources, public, greek)
+    on_foot = 'steps' if p.get('survey_steps') or p.get('road_class') == 'steps' else 'pedestrian street' if p.get('survey_pedestrian_street') or p.get('road_class') == 'pedestrian' else None
+    def known(part, side=None):
+        """What is known today. A volunteer's tag or an estimate is not enough."""
+        w = [w for w in found if (w['part'], w['side'], w['state']) == (part, side, 'existing') and w['kind'] not in ('openstreetmap', 'estimated')]
+        if any(v['figure'] != 'none' for v in w): return 'known'
+        return 'none' if w else 'not applicable' if on_foot and part == 'sidewalk' else 'unknown'
+    return dict(town=town, id=p['id'], street_name=p.get('street_name'), road_class=p.get('road_class'), on_foot=on_foot, length_m=p['length_m'],
+                left_faces=p['left_side_is'], right_faces=p['right_side_is'], sidewalk_left=known('sidewalk', 'left'), sidewalk_right=known('sidewalk', 'right'),
+                road=known('road'), planned='known' if any(w['state'] == 'planned' for w in found) else 'unknown', line=x['geometry']['coordinates'], widths=found)
+
+def tiles(line, zoom=ZOOM):
+    """Every map square that the line touches, as (x, y)."""
+    n = 2 ** zoom
+    at = [((lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n) for lon, lat in line]
+    found = {(int(x), int(y)) for x, y in at}
+    for a, b in zip(at, at[1:]):
+        cuts = {0, 1}
+        for i in (0, 1):
+            low, high = sorted((a[i], b[i]))
+            cuts |= {(k - a[i]) / (b[i] - a[i]) for k in range(math.ceil(low), math.floor(high) + 1) if high > low}
+        cuts = sorted(cuts)
+        found |= {tuple(int(a[i] + (b[i] - a[i]) * (s + t) / 2) for i in (0, 1)) for s, t in zip(cuts, cuts[1:])}
+    return found
+
+def middle(line):
+    """The point halfway along the line, near enough for a street."""
+    k = math.cos(math.radians(line[0][1]))
+    steps = [math.hypot((b[0] - a[0]) * k, b[1] - a[1]) for a, b in zip(line, line[1:])]
+    left = sum(steps) / 2
+    for a, b, s in zip(line, line[1:], steps):
+        if s and left <= s: return round(a[1] + (b[1] - a[1]) * left / s, 6), round(a[0] + (b[0] - a[0]) * left / s, 6)
+        left -= s
+    return line[-1][1], line[-1][0]
+
+def tables(stretches):
+    """The same stretches as two tables, ready for a spreadsheet: (stretches.csv, widths.csv)."""
+    def write(columns, rows):
+        f = io.StringIO(); w = csv.DictWriter(f, columns, extrasaction='ignore', lineterminator='\r\n'); w.writeheader(); w.writerows(rows)
+        return '\ufeff' + f.getvalue()
+    places = [{**s, **dict(zip(('lat', 'lon'), middle(s['line'])))} for s in stretches]
+    return write(STRETCH_TABLE, places), write(WIDTH_TABLE, ({**w, **{k: s[k] for k in ('town', 'street_name', 'length_m', 'lat', 'lon')}, 'stretch_id': s['id'], 'side_faces': s.get(f"{w['side']}_faces")} for s in places for w in s['widths']))
+
+compact = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+rows = lambda key, items: f'{{"{key}":[\n' + ',\n'.join(map(compact, items)) + '\n]}'
+km = lambda stretches: round(sum(s['length_m'] for s in stretches) / 1000, 1)
+
+def load(data, page):
+    """All towns with their stretches, and the sources they use."""
+    read = lambda name: json.load(open(f'{data}/{name}', encoding='utf8'))
+    texts, towns, about, published = json.load(open(f'{page}/text.json', encoding='utf8')), read('towns.json'), read('open_data.json'), read('published_widths.json')
+    greek = {w['note']: w['note_el'] for w in published['widths'] if w.get('note')}
+    public = {s['from']: name for name, s in about['sources'].items() if 'from' in s and not name.endswith('-city-plan')}
+    files, out = {}, {}
+    for town, t in towns.items():
+        file = t.get('file', 'segments')
+        a = about['towns'].get(town)
+        if not a: sys.exit(f'{town} is on the map but not in data/open_data.json. Add what it covers, its terms, its credit and its sources there.')
+        features = files.setdefault(file, None) or read(f'{file}.geojson')['features']
+        files[file] = features
+        F = [x for x in features if x['properties']['settlement'] == town] if file == 'segments' else features
+        new = {k for x in F for k in x['properties'] if k.endswith('_m')} - COLUMNS
+        if new: sys.exit(f'{town} has columns that the open dataset does not know: {", ".join(sorted(new))}. Add them to WIDTHS or LEFT_OUT in scripts/build_open_data.py.')
+        if any(x['properties'].get('clear_passage_m') is not None for x in F): sys.exit(f'{town} has a clear passage. The open dataset says that nobody measures it: change its texts first.')
+        try: S = [stretch(town, x, a['sources'], public, greek) for x in F]
+        except KeyError as e: sys.exit(f'{town} has a width whose source, {e}, is not in data/open_data.json.')
+        out[town] = {**a, 'name': texts[f'area.{town}'], 'bounds': t['bounds'], 'stretches': S, 'names': read(f"{t['names']}.json") if 'names' in t else None}
+    sources = {}
+    for name in sorted({w['source'] for t in out.values() for s in t['stretches'] for w in s['widths']}):
+        s = dict(about['sources'][name])
+        sources[name] = {**{k: v for k, v in published['sources'].get(s.pop('from', None), {}).items()}, **s}
+        assert sources[name]['title'] and sources[name]['url'], name
+    return texts, out, sources
+
+def build(data, page, out):
+    texts, towns, sources = load(data, page)
+    base = f'{out}/data/{VERSION}'
+    def save(name, text):
+        body = text if isinstance(text, bytes) else text.encode('utf8')
+        if len(body) > LARGEST: sys.exit(f'data/{VERSION}/{name} is {len(body) / 1e6:.0f} MB, and Cloudflare takes 25 MiB a file. Split it.')
+        os.makedirs(os.path.dirname(f'{base}/{name}'), exist_ok=True)
+        with open(f'{base}/{name}', 'wb') as f: f.write(body)
+        return body
+    packed, squares, listed = {}, {}, {}
+    for town, t in towns.items():
+        S, streets = t['stretches'], {}
+        save(f'towns/{town}.json', rows('stretches', S))
+        t['tables'] = tables(S)
+        for name, table in zip(('stretches', 'widths'), t['tables']): save(f'towns/{town}-{name}.csv', table)
+        for s in S:
+            touched = sorted(tiles(s['line']))
+            for square in touched: squares.setdefault(square, []).append(s)
+            name = s['street_name'] or (t['names'] or {}).get(s['id'])
+            if name:
+                e = streets.setdefault(name, {'tiles': {}, 'ids': []}); e['ids'].append(s['id'])
+                e['tiles'].update(dict.fromkeys(f'{x}/{y}' for x, y in touched))
+        save(f'streets/{town}.json', compact({n: {'tiles': list(e['tiles']), 'ids': e['ids']} for n, e in sorted(streets.items())}))
+        kinds = {}
+        for s in S:
+            for w in s['widths']: kinds.setdefault((w['part'], w['state'], w['kind']), set()).add(s['id'])
+        listed[town] = {
+            'name': t['name'], 'bounds': t['bounds'], 'coverage': t['coverage'], 'stretches': len(S), 'length_km': km(S),
+            'known_km': {'sidewalk_on_a_side': km(s for s in S if {s['sidewalk_left'], s['sidewalk_right']} & {'known', 'none'}), 'road': km(s for s in S if s['road'] == 'known'), 'planned': km(s for s in S if s['planned'] == 'known')},
+            'widths': [{'part': p, 'state': st, 'kind': k, 'stretches': len(ids)} for (p, st, k), ids in sorted(kinds.items())],
+            **{k: t[k] for k in ('licence', 'commercial_use', 'changes_allowed', 'terms', 'terms_url', 'credit', 'openstreetmap', 'in_combined_file')},
+            'sources': sorted({w['source'] for s in S for w in s['widths']}),
+            'files': {'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json'}}
+    for (x, y), S in squares.items(): save(f'tiles/{ZOOM}/{x}/{y}.json', rows('stretches', S))
+    save(f'tiles/{ZOOM}/index.json', compact({'zoom': ZOOM, 'tiles': [f'{x}/{y}' for x, y in sorted(squares)]}))
+
+    together = [s for t in towns.values() if t['in_combined_file'] for s in t['stretches']]
+    describe = lambda lang: described(texts, listed, sources, lang)
+    for lang, name in (('en', 'README.md'), ('el', 'README.el.md')): packed[name] = f"# {texts['open.title'][lang]}\n\n{texts['open.lead'][lang]}\n\n{texts['open.excel'][lang]}\n\n" + markdown(describe(lang))
+    packed['stretches.csv'], packed['widths.csv'] = tables(together)
+    packed['towns-and-sources.json'] = json.dumps({'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1)
+    for town, t in towns.items():
+        folder = '' if t['in_combined_file'] else f'non-commercial-only/{town}/'
+        if folder:
+            packed[f'{folder}stretches.csv'], packed[f'{folder}widths.csv'] = t['tables']
+            packed[f'{folder}TERMS.txt'] = '\n\n'.join(f"{t['name'][l]}. {t['terms'][l]}\n{t['credit'][l]}." for l in ('en', 'el')) + f"\n\n{t['terms_url']}\n"
+            if t['names']: packed[f'street-names-{town}.json'] = compact(t['names'])       # OpenStreetMap's, so not in that folder
+        packed[f"{folder or 'lines/'}{town}.geojson"] = '{"type":"FeatureCollection","features":[\n' + ',\n'.join(
+            compact({'type': 'Feature', 'properties': {k: s[k] for k in STRETCH}, 'geometry': {'type': 'LineString', 'coordinates': s['line']}}) for s in t['stretches']) + '\n]}'
+    body = io.BytesIO()
+    with zipfile.ZipFile(body, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for name, text in packed.items(): z.writestr(zipfile.ZipInfo(f'greece-street-widths/{name}'), text, zipfile.ZIP_DEFLATED, 9)
+    archive = save('greece-street-widths.zip', body.getvalue())
+
+    today = datetime.date.today().isoformat()
+    words = {}
+    for k in texts:
+        if k.startswith('open.value.'): group, word = k[len('open.value.'):].split('.', 1); words.setdefault(group, {})[word] = texts[k]
+    save('index.json', json.dumps({
+        'version': VERSION, 'built_on': today, 'title': texts['open.title'], 'description': '/data', 'download': 'greece-street-widths.zip',
+        'tiles': {'zoom': ZOOM, 'list': f'tiles/{ZOOM}/index.json', 'address': f'tiles/{ZOOM}/{{x}}/{{y}}.json'},
+        'fields': {'stretch': [*STRETCH, 'line', 'widths'], 'width': [*WIDTH, 'note', 'note_el'], 'meaning': {k[len('open.field.'):]: v for k, v in texts.items() if k.startswith('open.field.')}, 'values': words},
+        'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1))
+    with open(f'{out}/_headers', 'w') as f: f.write(f'/data/{VERSION}/*\n  Access-Control-Allow-Origin: *\n')
+
+    template = open(f'{page}/data.html', encoding='utf8').read()
+    head = {'mb': max(1, round(len(archive) / 1e6)), 'day': today}
+    parts = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{page_html(texts, describe(l), l, head)}</main>\n' for l in ('en', 'el'))
+    with open(f'{out}/data.html', 'w', encoding='utf8') as f: f.write(template.replace('__TITLE__', html.escape(texts['open.title']['en'])).replace('__CONTENT__', parts)
+                .replace('__OTHER_EN__', texts['language.other']['en']).replace('__OTHER_EL__', texts['language.other']['el']))
+
+
+# --- the description, once as blocks, then as a page and as the README in the download
+
+def described(texts, towns, sources, lang):
+    T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'open.{key}'][lang])
+    n = lambda v: str(v).replace('.', ',') if lang == 'el' else str(v)
+    link = lambda text, url: ('link', text, url)
+    fields = lambda columns: ('table', [T('field'), T('meaning')], [[('code', c), T(f'field.{c}')] for c in columns])
+    words = lambda group: [[('code', k.split('.', 3)[3]), T(k[5:])] for k in texts if k.startswith(f'open.value.{group}.')]
+    odbl = 'Open Database License (ODbL)'
+    before, after = texts['open.terms'][lang].split('{odbl}')
+    yield 'h2', T('rules')
+    yield 'list', [[T(f'rule.{k}')] for k in ('unknown', 'planned', 'compare', 'passage', 'share')]
+    yield 'h2', T('towns')
+    yield 'p', [before, link(odbl, 'https://opendatacommons.org/licenses/odbl/1-0/'), after]
+    for town, t in towns.items():
+        yield 'h3', t['name'][lang]
+        yield 'p', [T('town.stretches', n=t['stretches'], km=n(t['length_km'])) + '. ' + T('town.known', walk=n(t['known_km']['sidewalk_on_a_side']), road=n(t['known_km']['road']), planned=n(t['known_km']['planned']))]
+        yield 'p', [('b', T('town.covers')), ' ' + t['coverage'][lang]]
+        yield 'p', [('b', T('town.licence')), f" {t['licence'] or T('town.no_licence')}. ", ('b', T('town.commercial')), f" {T('answer.' + t['commercial_use'])}. ", ('b', T('town.terms')), f" {t['terms'][lang]}"] + ([' (', link(T('town.terms_link'), t['terms_url']), ')'] if t['terms_url'] else [])
+        yield 'p', [('b', T('town.credit')), f" {t['credit'][lang]}"]
+        yield 'files', [(T('town.widths'), t['files']['widths_csv']), (T('town.stretch_table'), t['files']['stretches_csv']), (T('town.names'), t['files']['streets'])]
+    yield 'h2', T('widths')
+    yield 'p', [T('widths.lead')]
+    yield fields(WIDTH_TABLE)
+    yield 'h2', T('stretches')
+    yield 'p', [T('stretches.lead')]
+    yield fields(STRETCH_TABLE)
+    yield 'h2', T('values')
+    for group, column in (('part', 'part'), ('kind', 'kind'), ('figure', 'figure'), ('known', 'sidewalk_left, sidewalk_right, road, planned')):
+        yield 'h3', ('code', column)
+        yield 'table', [T('value'), T('meaning')], words(group)
+    yield 'h2', T('sources')
+    yield 'list', [[link(s['title' if lang == 'en' else 'title_el'], s['url']), ' (', ('code', name), f"). {s['method'][lang]}"] for name, s in sources.items()]
+    yield 'h2', T('api')
+    yield 'p', [T('api.lead')]
+    yield 'table', ['URL', T('meaning')], [[('code', f'/data/{VERSION}/{path}'), T(f'api.{key}')] for path, key in (
+        ('index.json', 'index'), ('towns/{town}.json', 'town'), (f'tiles/{ZOOM}/{{x}}/{{y}}.json', 'tile'), (f'tiles/{ZOOM}/index.json', 'tiles'), ('streets/{town}.json', 'streets'))]
+    yield 'p', [T('api.versions')]
+
+def inline(x, h):
+    if isinstance(x, list): return ''.join(inline(y, h) for y in x)
+    if isinstance(x, str): return html.escape(x) if h else x
+    kind, text = x[:2]
+    if kind == 'link': return f'<a href="{html.escape(x[2])}">{html.escape(text)}</a>' if h else f'[{text}]({x[2]})'
+    return f'<{kind}>{html.escape(text)}</{kind}>' if h else {'b': '**', 'code': '`'}[kind] + text + {'b': '**', 'code': '`'}[kind]
+
+def page_html(texts, blocks, lang, head):
+    T = lambda key: html.escape(texts[f'open.{key}'][lang])
+    mb = T('save').replace('{mb}', str(head['mb']))
+    out = [f'<p><a href="./">{T("back")}</a></p><h1>{T("title")}</h1><p>{T("lead")}</p><p><a class="bt" href="data/{VERSION}/greece-street-widths.zip" download>{mb}</a></p><p class="s">{T("inside")}</p><p class="s">{T("excel")}</p>']
+    for kind, first, *rest in blocks:
+        if kind == 'list': out.append('<ul>' + ''.join(f'<li>{inline(x, True)}</li>' for x in first) + '</ul>')
+        elif kind == 'table': out.append('<table><thead><tr>' + ''.join(f'<th scope="col">{inline(c, True)}</th>' for c in first) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{inline(a, True)}</th><td>{inline(b, True)}</td></tr>' for a, b in rest[0]) + '</tbody></table>')
+        elif kind == 'files': out.append('<p class="b">' + ''.join(f'<a class="bt" href="data/{VERSION}/{url}" download>{html.escape(name)}</a>' for name, url in first) + '</p>')
+        else: out.append(f'<{kind}>{inline(first, True)}</{kind}>')
+    out.append(f'<p class="s">{T("built").replace("{day}", head["day"])}</p>')
+    return '\n'.join(out)
+
+def markdown(blocks):
+    out = []
+    for kind, first, *rest in blocks:
+        if kind == 'list': out.append('\n'.join(f'- {inline(x, False)}' for x in first))
+        elif kind == 'table': out.append('\n'.join([f'| {first[0]} | {first[1]} |', '|---|---|', *(f'| {inline(a, False)} | {inline(b, False)} |' for a, b in rest[0])]))
+        elif kind == 'files': continue
+        else: out.append({'h2': '## ', 'h3': '### ', 'p': ''}[kind] + inline(first, False))
+    return '\n\n'.join(out) + '\n'
+
+if __name__ == '__main__': build(*sys.argv[1:4])

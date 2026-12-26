@@ -14,6 +14,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/chalandri.csv`, `data/chalandri.geojson` | The Chalandri dataset, 53 city blocks of Kato Chalandri |
 | `data/chania.csv`, `data/chania.geojson` | The Chania dataset, see "Chania" |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
+| `data/open_data.json` | What each town covers, its terms, credit and sources, for the [open dataset](#one-open-dataset) |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
 | `data/published_widths.json` | Exact figures found in text sources, with links. Edit this to add figures, with each title, extent and note also in Greek (`_el`) |
 | `data/osm_tags.json` | OpenStreetMap lane, sidewalk and width tags used |
@@ -71,6 +72,25 @@ Each night GitHub also prints the new reports, recent faults and changed checks 
 For Athens, see the usage at the top of `scripts/build_athens.py`. For Lamia, run `scripts/build_lamia.py` and then `scripts/fetch_lamia_names.py`. For Agios Nikolaos and Elounda:
 
 Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` download the municipal layers themselves. `fetch_access.py` makes `access.geojson` and can be run on its own at any time.
+
+## One open dataset
+
+`scripts/build_open_data.py` puts the widths of all towns in one format, for researchers, journalists and other programs. It runs with every build, so the files are always those of the map. The page [`/data`](https://sidewalk-map.q2wz0v.workers.dev/data) describes every column and word in Greek and English, and links the download.
+
+| Address | What it is |
+|---|---|
+| `/data/v1/greece-street-widths.zip` | Everything: `widths.csv`, `stretches.csv`, the street lines and the description |
+| `/data/v1/index.json` | Towns with their terms, sources, columns and all addresses |
+| `/data/v1/towns/<town>.json`, `-widths.csv`, `-stretches.csv` | One town |
+| `/data/v1/tiles/16/<x>/<y>.json`, `/data/v1/tiles/16/index.json` | The stretches in one web map square, and the list of squares |
+| `/data/v1/streets/<town>.json` | Street names, with their squares and ids |
+
+- They are plain files, so they cost nothing on Cloudflare's free plan however often they are read. A file may be 25 MiB at most; the build stops above that.
+- **`v1` is a promise.** Columns and words may be added, never renamed, removed or given another meaning. Such a change goes to `/data/v2/`, and `v1` stays.
+- A stretch without a width says `unknown`. `none` means that a source says there is no sidewalk. Planned widths have `state` `planned`. A range keeps its open end blank.
+- **A new town needs an entry in `data/open_data.json`**: what it covers, its terms in both languages, its credit, and which source each kind of width comes from. Without it the build stops, so no town goes online without terms. A new width column needs a line in `WIDTHS` or `LEFT_OUT` in the script.
+- There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. That is Lamia today. `not stated` means that the source says nothing, not that the use is allowed.
+- Sums and differences made here (`today_street_width_*`, `plan_gap_*`) and the ranking are not in it.
 
 ## Reading another study
 

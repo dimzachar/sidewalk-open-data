@@ -10,6 +10,8 @@ Read `README.md` first: it explains the data, the sources and how changes go onl
 - Nothing says a street meets the 1.50 m clear passage rule, because no source measures clear passage.
 - The MCP server (`worker/mcp.ts`) is public. It reads only the published files, and keeps suggested widths in `suggested`, apart from the data.
 
+A new town needs an entry in `data/open_data.json`, and a new width column a line in `scripts/build_open_data.py`: the build stops without them. Never rename or remove a column under `/data/v1/`.
+
 A new width column needs its own source test. Do not loosen a test to make a change pass.
 
 ## Text on the page
