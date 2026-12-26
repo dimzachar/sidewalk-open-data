@@ -1,0 +1,24 @@
+{
+  "narrow-plan.title": {"en": "Narrowest planned streets", "el": "Οι στενότεροι δρόμοι στο σχέδιο πόλης"},
+  "narrow-plan.planned": {
+    "en": "<b>These are planned widths, not today’s.</b> The street may be wider or narrower than its plan, or not built yet.",
+    "el": "<b>Είναι προβλεπόμενα πλάτη, όχι τα σημερινά.</b> Ο δρόμος μπορεί να είναι φαρδύτερος ή στενότερος από το σχέδιό του, ή να μην έχει γίνει ακόμη."
+  },
+  "narrow-plan.intro": {
+    "en": "The city plan gives these streets less than 6 m in all, from the blocks on one side to those on the other. Road and sidewalks have to share it. The number on the right is the mean planned width.",
+    "el": "Το σχέδιο πόλης δίνει σε αυτούς τους δρόμους λιγότερα από 6 μ. συνολικά, από τα οικοδομικά τετράγωνα της μίας πλευράς ως της άλλης. Εκεί πρέπει να χωρέσουν οδόστρωμα και πεζοδρόμια. Δεξιά είναι το μέσο προβλεπόμενο πλάτος."
+  },
+  "narrow-plan.count": {
+    "en": "marks them on the map: <b>{km} km</b> planned under 6 m, of {all} km with a planned width.",
+    "el": "τους δείχνει στον χάρτη: <b>{km} χλμ.</b> με προβλεπόμενο πλάτος κάτω από 6 μ., από {all} χλμ. με γνωστό προβλεπόμενο πλάτος."
+  },
+  "narrow-plan.row": {"en": "Planned {w} m, along {n} m", "el": "Προβλέπονται {w} μ., σε {n} μ."},
+  "narrow-plan.list": {
+    "en": "The narrowest come first. The list has streets with a name and at least 50 m planned this narrow. Pedestrian streets and steps are left out.",
+    "el": "Πρώτοι είναι οι στενότεροι. Η λίστα έχει δρόμους με όνομα και τουλάχιστον 50 μ. με τόσο στενό προβλεπόμενο πλάτος. Δεν περιλαμβάνει πεζόδρομους και σκαλοπάτια."
+  },
+  "narrow-plan.unknown": {
+    "en": "Where the planned width is not clear it stays unknown, so there may be more. This town has no data on how wide its sidewalks are today.",
+    "el": "Όπου το προβλεπόμενο πλάτος δεν είναι σαφές μένει άγνωστο, άρα ίσως υπάρχουν κι άλλοι. Για αυτή την πόλη δεν υπάρχουν στοιχεία για το σημερινό πλάτος των πεζοδρομίων."
+  }
+}

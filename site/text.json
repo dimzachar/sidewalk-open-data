@@ -1,7 +1,7 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: {towns}",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: {towns}"},
+  "en": "Street and sidewalk widths",
+  "el": "Πλάτη δρόμων και πεζοδρομίων"},
  "description": {
   "en": "Map of street and sidewalk widths in {whole} and parts of {part}, and in {crete}, Crete, and of planned street widths in {planned}, with the source of every width.",
   "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων {whole}, σε μέρος {part}, και {crete} Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων {planned}, με την πηγή για κάθε πλάτος."},
@@ -878,6 +878,9 @@
  "survey.2022.enough": {
   "en": "Survey for the mobility plan, 2022",
   "el": "Απογραφή για το ΣΒΑΚ, 2022"},
+ "survey.undated.to_165": {
+  "en": "Site survey for the accessibility plan of August 2023, day not stated",
+  "el": "Επιτόπια αποτύπωση για το ΣΑΠ του Αυγούστου 2023, η ημέρα δεν αναφέρεται"},
  "survey.undated.enough": {
   "en": "Survey for the mobility plan, date not stated",
   "el": "Απογραφή για το ΣΒΑΚ, η ημερομηνία δεν αναφέρεται"},

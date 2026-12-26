@@ -37,7 +37,8 @@ const Towns = (() => {
     const choose = o => (o.missing ? toCoverage() : o.street ? toStreet(o) : pick(o.town));
     const toCoverage = () => { misses?.leave(); location.href = 'coverage'; }; // the town was looked for in vain, so it counts
     const toStreet = async o => { misses?.chose(); shut(); close(); box.blur(); await openStreet(o); label(); };
-    const label = () => { box.dataset.town = current(); if (document.activeElement !== box || list.hidden) box.value = name(current()); };
+    // the town comes first in the title, because a tab or a bookmark shows only its start
+    const label = () => { box.dataset.town = current(); document.title = `${name(current())} | ${T('title')}`; if (document.activeElement !== box || list.hidden) box.value = name(current()); };
 
     // what is looked for in vain is counted by misses.js, which comes with the first letter typed
     let misses;
