@@ -152,3 +152,16 @@ def test_a_number_that_is_part_of_a_name_stays(visit):
     for typed in ('28 Οκτωβρίου', '28 Οκτ', '3ης Σεπτεμβρίου', 'Πέλοπος 45'):
         assert look(page, typed) and 'house numbers' not in page.inner_text('#town-list'), typed
     assert look(page, 'Qwrtzp 12') == [] and page.inner_text('#town-none') == TEXT['town.none']['en']
+
+def test_a_street_opened_by_its_name_is_shown_whole_and_marked(visit):
+    """Solonos in Athens is over a kilometre long, and one stretch of it cannot be seen on a phone when the whole street is on the map."""
+    page = ready(visit(390, 760, town='athens'))
+    page.evaluate("() => { const s = Draw.Streets.prototype.style; Draw.Streets.prototype.style = function (...a) { self.drawn = this; s.apply(this, a); }; }")
+    # the line that lies under both sidewalks of a stretch: its width in pixels, how dark it is, and whether the stretch is on the screen
+    under = lambda: {i: (width, dark, seen) for i, width, dark, seen in page.evaluate("""() => { const z = drawn._map.getZoom(), box = drawn._map.getBounds();
+        return drawn._stretches.flatMap(({p}, i) => { const k = drawn._looks[3 * i]; return k && (drawn.has(i, 1) || drawn.has(i, 2)) ? [[p.id, k[1] * drawn._thickness(z), k[2], p.xy.every(c => box.contains([c[1], c[0]]))]] : []; }); }""")}
+    want = {p['id'] for p in rows('athens') if p['street_name'] == 'Σόλωνος' and p['district'] == '1'}
+    find(page, 'Σόλωνος'); page.wait_for_function('!drawn._map._animatingZoom'); page.wait_for_timeout(600); lines = under()
+    assert len(want) > 10 and set(lines) == want and all(width >= 10 and seen for width, _, seen in lines.values())
+    assert sorted(dark for _, dark, _ in lines.values())[-2:] == [.35, .7]      # the stretch in the card is the darker one
+    find(page, 'Ακαδημίας'); assert not want & set(under()) and not page.problems
