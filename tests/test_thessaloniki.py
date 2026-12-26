@@ -45,7 +45,7 @@ def test_it_is_never_called_a_survey_and_unknown_stays_blank():
     assert not bad(lambda p: (p['best_evidence'], p['confidence']) == (('basemap', 'medium') if any(p[k] for k in WIDTHS) else ('unknown', None)))
     assert not bad(lambda p: not any(v in ('', 0, '?', 'none') for v in p.values()))         # nothing says that a sidewalk is missing
     assert not bad(lambda p: p['road_class'] not in ('pedestrian', 'steps') or not any(p[k] for k in WIDTHS))
-    assert 'surveyed' not in TOWN and TOWN['tools'] == [] and 'plan' not in TOWN['views']
+    assert 'surveyed' not in TOWN and TOWN['tools'] == ['routes'] and 'plan' not in TOWN['views']
 
 STREET = LineString([(0, 0), (60, 0)])
 def measure(*drawn, streets=(STREET,), beside=()):
@@ -85,7 +85,8 @@ def test_a_visitor_sees_measured_widths_and_how_much_is_unknown(visit):
     assert f'{read / 1000:.1f} km' in page.inner_text('#share') and f'{sum(m for m, _ in sides) / 1000:.1f} km' in page.inner_text('#share')
     assert 'not a survey' in page.inner_text('#lead') and colours(page) > 4
     assert {'walk', 'fix', 'road'} <= views(page) and 'No sidewalk' not in page.inner_text('#keys')
-    for hidden in ('#sum', '#walk', '#about-crete', '#about-chalandri', '#parts'): assert page.locator(hidden).is_hidden(), hidden
+    for hidden in ('#sum', '#about-crete', '#about-chalandri', '#parts'): assert page.locator(hidden).is_hidden(), hidden
+    assert page.locator('#walk').is_visible()
     card = page.inner_text('#card')
     assert 'Measured on the municipal base map, undated' in card and 'kerb to' in card and 'undefined' not in card and '{' not in card
     page.click('#m-road')

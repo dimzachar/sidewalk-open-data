@@ -27,7 +27,7 @@
    "walk",
    "road"
   ],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "outline",
   "about": "stavroupoli",
   "source": "stavroupoli",
@@ -67,8 +67,8 @@
    "el": "<b>Μια πλευρά χωρίς πλάτος είναι άγνωστη.</b> Δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο."
   },
   "read.stavroupoli_missing": {
-   "en": "<b>Not on the map yet for Stavroupoli:</b> the city plan, crossings and ramps, and walking routes. Polichni and Efkarpia are not covered.",
-   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την περιοχή:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια. Η Πολίχνη και η Ευκαρπία δεν καλύπτονται."
+   "en": "<b>Not on the map yet for Stavroupoli:</b> the city plan, crossings and ramps. Polichni and Efkarpia are not covered.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την περιοχή:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες. Η Πολίχνη και η Ευκαρπία δεν καλύπτονται."
   },
   "take.credits.stavroupoli": {
    "en": "Widths: measured on the map layers of the Municipality of Pavlos Melas. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

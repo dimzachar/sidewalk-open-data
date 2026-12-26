@@ -105,7 +105,7 @@ A town is a few files of its own. The site's shared files stay as they are, so s
 
 A town with sidewalk widths gets the "Fix first" view by itself, whatever its width classes. Run `python scripts/fetch_town_places.py <town>` after its dataset is written, so that the list also counts schools, health services and bus stops. Until then the page says that they were not looked up.
 
-Leave out `order`: the town then goes last in each list. A kind of width, class or view that no town has yet also needs its colours and texts in `site/`.
+Leave out `order`: the town then goes last in each list. A town with today's sidewalks on streets that join each other also gets `"tools": ["routes"]`, see [Walking routes](#walking-routes). A kind of width, class or view that no town has yet also needs its colours and texts in `site/`.
 
 ## One open dataset
 
@@ -263,12 +263,23 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 
 "Compare two walking routes" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
 
+A town has it when `tools` in its file holds `routes`. It needs today's sidewalks, never planned widths, and streets that join each other. Lamia and Piraeus have no routes, because their lines do not join.
+
 - For the second route, each metre with no sidewalk, each metre of steps and each unknown metre counts as three. With "Avoid unknown streets" off, unknown metres count as one. The number three is a choice made for this map.
-- A stretch counts as having a sidewalk when the 2020 survey or the 2021 study shows one on at least one side, whatever its width. If one side has none and the other could not be read, the stretch is unknown. OpenStreetMap sidewalk tags are not used.
+- "Leave out steps" removes every stretch that the data marks as steps. A town whose data marks none has no such button, and the page says that there may be steps on the way.
+- In Agios Nikolaos and Elounda a stretch counts as having a sidewalk when the 2020 survey or the 2021 study shows one on at least one side, whatever its width. If one side has none and the other could not be read, the stretch is unknown. OpenStreetMap sidewalk tags are not used. The other towns follow the same rule with their own width classes, and the better known side counts.
 - Streets connect where their drawn lines share a point. Stretch ends less than 1 m apart are treated as one junction.
-- Footpaths come from OpenStreetMap (`data/footpaths.geojson`, made by `fetch_footpaths.py`, which can be run on its own at any time) and count as ordinary metres. They are labelled as footpaths, never as a street with a sidewalk, and are in no width figure or ranking. Pedestrian streets were already in the dataset. Left out: sidewalks and crossings drawn as separate lines, paths closed to the public or for customers only, squares drawn as an area, and paths that no mapped street leads to.
-- The route does not say where to cross. The table counts the OpenStreetMap crossings within 3 m of the route's line, and there may be more.
-- No route is called safe or wheelchair accessible, because clear passage, kerbs and slope are not measured.
+- Footpaths are in the routes of Agios Nikolaos and Elounda only. They come from OpenStreetMap (`data/footpaths.geojson`, made by `fetch_footpaths.py`, which can be run on its own at any time) and count as ordinary metres. They are labelled as footpaths, never as a street with a sidewalk, and are in no width figure or ranking. Pedestrian streets were already in the dataset. Left out: sidewalks and crossings drawn as separate lines, paths closed to the public or for customers only, squares drawn as an area, and paths that no mapped street leads to. The page says where footpaths are missing.
+- No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
+
+**Athens and Chania** also have ramps. There a route follows one side of each street, goes round corners freely, and changes sides only by crossing at a junction. `scripts/build_walk.py` finds what the source says about crossing at each end of each stretch: the ramps of the crossing in Athens, the rating of the ramps on both sides in Chania. The worse record counts where two differ, and no record means unknown.
+
+- In the second route each crossing counts as 10 m. With "Avoid crossings without ramps" on, it counts as 150 m more without a ramp or with one rated not adequate, 100 m with a ramp at one end only, and 75 m when unknown. These numbers are choices of this map too.
+- It is a preference, not a promise: the route can still have such crossings. The page counts them, marks them on the map and names the streets.
+- A pedestrian street has no crossings to count. A footbridge in Athens is not taken for a crossing, and neither are the few crossings in the middle of a block.
+- The browser gets all of Athens in one file of about 350 KB, `athens-walk.json`, when a visitor opens the routes, so a walk can go from one municipal district to another.
+
+In the other towns the route does not say where to cross. In Agios Nikolaos and Elounda the table counts the OpenStreetMap crossings within 3 m of the route's line, and there may be more.
 
 ## Sources for other Greek towns
 
