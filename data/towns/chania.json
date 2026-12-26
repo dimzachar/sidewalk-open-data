@@ -85,8 +85,8 @@
    "el": "<b>Η πηγή δεν εξηγεί τις στήλες της.</b> Το νόημά τους προέκυψε από σύγκριση με την καταγραφή κρασπέδων και τα οικοδομικά τετράγωνα του δήμου. Η βεβαιότητα είναι χαμηλή όπου το πλάτος οδοστρώματος διαφέρει από την καταγραφή κρασπέδων περισσότερο από 2 μ."
   },
   "read.chania_missing": {
-   "en": "<b>Not on the map yet for Chania:</b> which streets to fix first, crossings, and walking routes.",
-   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τα Χανιά:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, οι διαβάσεις και οι διαδρομές με τα πόδια."
+   "en": "<b>Not on the map yet for Chania:</b> crossings.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τα Χανιά:</b> οι διαβάσεις."
   },
   "read.chania_colours": {
    "en": "<b>Colours show the narrowest point.</b> Select a street to see the widest point too. In Agios Nikolaos and Elounda the survey gives only ranges.",

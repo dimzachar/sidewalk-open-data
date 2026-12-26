@@ -1,0 +1,139 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Stavroupoli, Pavlos Melas",
+  "el": "της Σταυρούπολης Παύλου Μελά"
+ },
+ "map": {
+  "file": "stavroupoli",
+  "start": [
+   [
+    40.669,
+    22.933
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    40.652,
+    22.916
+   ],
+   [
+    40.691,
+    22.948
+   ]
+  ],
+  "views": [
+   "walk",
+   "road"
+  ],
+  "tools": ["routes"],
+  "walk_classes": "outline",
+  "about": "stavroupoli",
+  "source": "stavroupoli",
+  "download": "stavroupoli"
+ },
+ "text": {
+  "area.stavroupoli": {
+   "en": "Stavroupoli, Pavlos Melas",
+   "el": "Σταυρούπολη Παύλου Μελά"
+  },
+  "headline.stavroupoli": {
+   "en": "In Stavroupoli, Pavlos Melas, {n}% of the sidewalks that could be measured are under 1.5 m wide",
+   "el": "Στη Σταυρούπολη Παύλου Μελά, το {n}% των πεζοδρομίων που μπόρεσαν να μετρηθούν έχει πλάτος κάτω από 1,5 μ."
+  },
+  "lead.stavroupoli": {
+   "en": "The widths were measured for this map on the municipality’s drawing of kerbs, fences and buildings. They are not a survey of widths. The drawing was put online in August 2016 and does not say when it was surveyed. The road is known on almost half of the streets, but the sidewalk on only about 5% of the street sides.",
+   "el": "Τα πλάτη μετρήθηκαν για αυτόν τον χάρτη πάνω στο σχέδιο του δήμου με τα κράσπεδα, τις περιφράξεις και τα κτίρια. Δεν είναι αποτύπωση πλατών. Το σχέδιο αναρτήθηκε τον Αύγουστο του 2016 και δεν λέει πότε έγινε η αποτύπωσή του. Το οδόστρωμα είναι γνωστό σχεδόν στους μισούς δρόμους, αλλά το πεζοδρόμιο μόνο στο 5% περίπου των πλευρών."
+  },
+  "from.stavroupoli": {
+   "en": "<b><a href=\"https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer\">Map layers of Stavroupoli</a>, Municipality of Pavlos Melas.</b> It is on the municipality’s public map server. It has no width numbers.",
+   "el": "<b><a href=\"https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer\">Σταυρούπολη Γενικά</a>, Δήμος Παύλου Μελά.</b> Βρίσκεται στον δημόσιο διακομιστή χαρτών του δήμου. Δεν περιέχει αριθμούς πλατών."
+  },
+  "from.stavroupoli_streets": {
+   "en": "<b>Street lines, names and types</b> come from OpenStreetMap. No width comes from it.",
+   "el": "<b>Οι γραμμές, τα ονόματα και τα είδη των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."
+  },
+  "read.stavroupoli_measured": {
+   "en": "<b>How it was measured.</b> Every 4 m along a street: the road from kerb to kerb, and each sidewalk from the kerb to the first wall, fence or building. The width shown is the middle value.",
+   "el": "<b>Πώς μετρήθηκε.</b> Ανά 4 μ. κατά μήκος του δρόμου: το οδόστρωμα από κράσπεδο σε κράσπεδο, και κάθε πεζοδρόμιο από το κράσπεδο ως τον πρώτο τοίχο, περίφραξη ή κτίριο. Το πλάτος που φαίνεται είναι η διάμεσος."
+  },
+  "read.stavroupoli_yards": {
+   "en": "<b>Open front yards are left out.</b> A building counts as the end of a sidewalk only where it stands on the line of its city block. Behind that line there may be a yard, so the sidewalk stays unknown.",
+   "el": "<b>Οι ανοιχτές πρασιές εξαιρούνται.</b> Ένα κτίριο μετράει ως όριο του πεζοδρομίου μόνο όπου βρίσκεται πάνω στη γραμμή του οικοδομικού του τετραγώνου. Πίσω από αυτή τη γραμμή μπορεί να υπάρχει αυλή, οπότε το πεζοδρόμιο μένει άγνωστο."
+  },
+  "read.stavroupoli_blank": {
+   "en": "<b>A side without a width is unknown.</b> It does not mean that there is no sidewalk.",
+   "el": "<b>Μια πλευρά χωρίς πλάτος είναι άγνωστη.</b> Δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο."
+  },
+  "read.stavroupoli_missing": {
+   "en": "<b>Not on the map yet for Stavroupoli:</b> the city plan, crossings and ramps. Polichni and Efkarpia are not covered.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την περιοχή:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες. Η Πολίχνη και η Ευκαρπία δεν καλύπτονται."
+  },
+  "take.credits.stavroupoli": {
+   "en": "Widths: measured on the map layers of the Municipality of Pavlos Melas. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: μετρήθηκαν στα επίπεδα χάρτη του Δήμου Παύλου Μελά. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.stavroupoli",
+   "from.stavroupoli_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.stavroupoli_measured",
+   "read.stavroupoli_yards",
+   "read.stavroupoli_blank",
+   "read.stavroupoli_missing"
+  ]
+ },
+ "sources": {
+  "stavroupoli": {
+   "title": "Map layers of Stavroupoli, Municipality of Pavlos Melas",
+   "title_el": "Σταυρούπολη Γενικά, Δήμος Παύλου Μελά",
+   "url": "https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer",
+   "published": "2016-08"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Stavroupoli, one part of the Municipality of Pavlos Melas. The sidewalk is known on about 5% of the street sides.",
+    "el": "Η Σταυρούπολη, ένα τμήμα του Δήμου Παύλου Μελά. Το πεζοδρόμιο είναι γνωστό περίπου στο 5% των πλευρών των δρόμων."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The map service states no reuse terms. The widths were measured on its lines, with credit.",
+    "el": "Η υπηρεσία χαρτών δεν αναφέρει όρους χρήσης. Τα πλάτη μετρήθηκαν πάνω στις γραμμές της, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: measured on the map layers of the Municipality of Pavlos Melas. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν στα επίπεδα χάρτη του Δήμου Παύλου Μελά. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "outline": "stavroupoli-basemap"
+   }
+  },
+  "sources": {
+   "stavroupoli-basemap": {
+    "from": "stavroupoli",
+    "method": {
+     "en": "Measured for this dataset every 4 m on the kerbs, walls and buildings of the municipality’s map: roads from kerb to kerb, sidewalks from the kerb to the first wall or fence, or to a building that stands on the line of its city block. The figure is the middle reading. The drawing does not say when it was surveyed.",
+     "el": "Μετρήθηκε για αυτά τα δεδομένα ανά 4 μ., στα κράσπεδα, τους τοίχους και τα κτίρια του χάρτη του δήμου: το οδόστρωμα από κράσπεδο σε κράσπεδο, τα πεζοδρόμια από το κράσπεδο ως τον πρώτο τοίχο ή περίφραξη, ή ως κτίριο που βρίσκεται πάνω στη γραμμή του οικοδομικού του τετραγώνου. Η τιμή είναι η μεσαία μέτρηση. Το σχέδιο δεν λέει πότε έγινε η αποτύπωσή του."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Stavroupoli, Pavlos Melas map service": "https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer"
+ }
+}

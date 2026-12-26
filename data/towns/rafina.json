@@ -47,8 +47,8 @@
    "el": "<b>Τα ποσοστά του ίδιου του σχεδίου διαφέρουν από αυτά.</b> Μετρά 53% του δικτύου χωρίς πεζοδρόμιο, 34% κάτω από 1,5 μ. και 12% φαρδύτερα. Τα μήκη που διαβάστηκαν εδώ δίνουν 65%, 26% και 9%. Οι δρόμοι που δεν διαβάστηκαν δεν εξηγούν τη διαφορά. Αν μετρηθούν μόνο οι χρωματιστές γραμμές της εικόνας του σχεδίου, χωρίς τους δικούς μας δρόμους, περίπου το 70% δεν έχει πεζοδρόμιο. Άρα ο πίνακας του σχεδίου δεν ταιριάζει με τον δικό του χάρτη, και το σχέδιο δεν λέει πώς μέτρησε. Στους δρόμους που έχουν πεζοδρόμιο, τα δύο συμφωνούν περισσότερο."
   },
   "read.rafina_missing": {
-   "en": "<b>Unknown for Rafina and Pikermi:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για τη Ραφήνα και το Πικέρμι:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Rafina and Pikermi:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για τη Ραφήνα και το Πικέρμι:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.rafina": {
    "en": "Widths: Municipality of Rafina-Pikermi, mobility plan, 2021, by VMC Techniki, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

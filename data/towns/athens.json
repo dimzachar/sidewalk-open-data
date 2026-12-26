@@ -124,8 +124,8 @@
    "el": "<b>Τα δημοσιευμένα μήκη διαφέρουν.</b> Το έργο αναφέρει 1.918 χλμ. πεζοδρομίων. Οι ίδιες γραμμές έχουν μήκος 1.509 χλμ. στο έδαφος. Ο μεγαλύτερος αριθμός ταιριάζει με το μήκος τους σε διαδικτυακό χάρτη, που στην Αθήνα μεγαλώνει τις αποστάσεις κατά 27%. Τα ποσοστά δεν επηρεάζονται."
   },
   "read.athens_missing": {
-   "en": "<b>Not on the map for Athens:</b> which streets to fix first, the city plan, and walking routes.",
-   "el": "<b>Δεν υπάρχουν στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης και οι διαδρομές με τα πόδια."
+   "en": "<b>Not on the map for Athens:</b> the city plan.",
+   "el": "<b>Δεν υπάρχει στον χάρτη για την Αθήνα:</b> το σχέδιο πόλης."
   },
   "take.credits.athens": {
    "en": "Widths and street lines: Walkable Athens, Municipality of Athens and NTUA. Street names: © OpenStreetMap contributors, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a> for the names. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

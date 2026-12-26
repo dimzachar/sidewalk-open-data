@@ -59,8 +59,8 @@
    "el": "<b>Τα πλάτη διαβάστηκαν από μικρή εικόνα.</b> Κάθε εικονοστοιχείο της είναι 5 μ., γι’ αυτό τα χρώματα των δύο πλευρών ανακατεύονται. Σε κάθε δρόμο σχεδιάστηκαν όλα τα πιθανά ζεύγη κατηγοριών, και κρατήθηκε το πιο κοντινό στην εικόνα όταν ήταν καθαρά το καλύτερο. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 97% των αναγνώσεων ήταν σωστό. Εδώ τα λάθη μπορεί να είναι περισσότερα, γιατί η πραγματική εικόνα είναι λιγότερο καθαρή."
   },
   "read.chaidari_missing": {
-   "en": "<b>Unknown for Chaidari:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για το Χαϊδάρι:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Chaidari:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για το Χαϊδάρι:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.chaidari": {
    "en": "Widths: Municipality of Chaidari, mobility plan, stage 2, by LEVER Development Consultants, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

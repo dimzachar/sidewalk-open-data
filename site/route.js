@@ -51,8 +51,9 @@ const Walk = (() => {
   /** Streets as a network: they meet wherever they share a drawn point. With `ramps` (what is known about crossing each end of a stretch)
       a walker is on one side of a street, goes round corners freely, and changes sides only by crossing at a junction. */
   function network(stretches, { kinds = p => [kindOf(p), kindOf(p)], ramps = null } = {}) {
-    const scale = flat(stretches[0].xy[0]), seen = new Map(), key = c => c.join();
-    for (const p of stretches) p.xy.forEach((c, i) => seen.set(key(c), (seen.get(key(c)) || 0) + (i && i < p.xy.length - 1 ? 1 : 2)));
+    const seen = new Map(), key = c => c.join();
+    const drawn = stretches.map(p => p.xy), scale = flat(drawn[0][0]); // read once, because a packed row makes its line each time
+    for (const xy of drawn) xy.forEach((c, i) => seen.set(key(c), (seen.get(key(c)) || 0) + (i && i < xy.length - 1 ? 1 : 2)));
     const nodes = [], ids = new Map(), grid = new Map();
     const node = c => {
       if (!ids.has(key(c))) {
@@ -69,12 +70,12 @@ const Walk = (() => {
       return ids.get(key(c));
     };
     const edges = [];
-    for (const p of stretches) {
-      const last = p.xy.length - 1, both = kinds(p), known = ramps?.[p.id] || [];
+    for (const [n, p] of stretches.entries()) {
+      const whole = drawn[n], last = whole.length - 1, both = kinds(p), known = ramps?.[p.id] || [];
       let from = 0;
       for (let i = 1; i <= last; i++) {
-        if (i < last && seen.get(key(p.xy[i])) < 2) continue;
-        const xy = p.xy.slice(from, i + 1), at = [0];
+        if (i < last && seen.get(key(whole[i])) < 2) continue;
+        const xy = whole.slice(from, i + 1), at = [0];
         for (let j = 1; j < xy.length; j++) at.push(at[j - 1] + apart(xy[j - 1], xy[j], scale));
         edges.push({ p, kinds: both, xy, at, m: at[at.length - 1], a: node(xy[0]), b: node(xy[xy.length - 1]), cross: [(!from && known[0]) || 'unknown', (i === last && known[1]) || 'unknown'], corners: [[], []] });
         from = i;

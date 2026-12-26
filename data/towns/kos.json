@@ -58,8 +58,8 @@
    "el": "<b>Ο χάρτης δεν έχει κατηγορία για πεζοδρόμιο που λείπει.</b> Μια πλευρά χωρίς χρώμα είναι εδώ άγνωστη, και μπορεί να μην έχει πεζοδρόμιο."
   },
   "read.kos_missing": {
-   "en": "<b>Unknown for Kos:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για την Κω:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Kos:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για την Κω:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.kos": {
    "en": "Widths: Municipality of Kos, mobility plan, stage 2. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

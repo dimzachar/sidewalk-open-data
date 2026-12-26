@@ -1,0 +1,17 @@
+{"read_on": "2026-12-26", "places": [
+{"kind": "health", "name": null, "osm": "node/10083208017", "xy": [27.291915, 36.891989]},
+{"kind": "bus_stop", "name": "City Tour", "osm": "node/432473432", "xy": [27.289456, 36.89455]},
+{"kind": "health", "name": "HIPPOCRATES KOS HOSPITAL", "osm": "node/4394408389", "xy": [27.291493, 36.892244]},
+{"kind": "bus_stop", "name": "Akteon (Center)", "osm": "node/507621526", "xy": [27.292977, 36.894051]},
+{"kind": "bus_stop", "name": "Definia", "osm": "node/8951116792", "xy": [27.285813, 36.895838]},
+{"kind": "bus_stop", "name": "Athokipos", "osm": "node/8953648733", "xy": [27.285992, 36.89473]},
+{"kind": "bus_stop", "name": "Oscar Hotel", "osm": "node/8953648734", "xy": [27.284719, 36.89347]},
+{"kind": "bus_stop", "name": "Delfina Bus Terminal", "osm": "node/8953846766", "xy": [27.28621, 36.896137]},
+{"kind": "bus_stop", "name": "Triton Hotel", "osm": "node/8953907453", "xy": [27.294138, 36.892873]},
+{"kind": "bus_stop", "name": null, "osm": "node/8996360518", "xy": [27.288135, 36.89144]},
+{"kind": "bus_stop", "name": null, "osm": "node/8996360817", "xy": [27.287992, 36.89155]},
+{"kind": "bus_stop", "name": null, "osm": "node/8996361017", "xy": [27.28766, 36.891462]},
+{"kind": "bus_stop", "name": "ΚΤΕΛ ΚΩ Intercity Info", "osm": "node/8996361117", "xy": [27.287787, 36.891301]},
+{"kind": "bus_stop", "name": null, "osm": "node/9766275417", "xy": [27.287993, 36.891581]},
+{"kind": "bus_stop", "name": "Akteon (Center)", "osm": "way/967830239", "xy": [27.29299, 36.894047], "outline": [[27.29295, 36.89406], [27.29298, 36.89408], [27.29303, 36.89404], [27.293, 36.89402], [27.29295, 36.89406]]}
+]}
