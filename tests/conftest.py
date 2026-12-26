@@ -13,6 +13,14 @@ def choose(page, town):
     """Open a town as a visitor does, from the list under the search box."""
     page.click('#town'); page.click(f'#a-{town}')
 
+def find(page, street):
+    """Open a street as a visitor does: type it in the search box and press Enter on the first street in the list."""
+    page.fill('#town', street); first = page.locator('#town-list li[data-street]').first; first.wait_for()
+    at = page.evaluate("[...document.querySelectorAll('#town-list li')].findIndex(e => e.dataset.street)"); name = first.get_attribute('data-street')
+    for _ in range(at): page.press('#town', 'ArrowDown')
+    page.press('#town', 'Enter')
+    page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
+
 class Site:
     def __init__(self, url): self.url = url
 

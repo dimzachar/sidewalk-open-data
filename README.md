@@ -16,7 +16,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/footpaths.geojson` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
-| `site/` | The map page. `text.json` holds the text that towns share, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, `summary.js` the town summaries and what is printed, and `towns.js` the town search and the map of Greece |
+| `site/` | The map page. `text.json` holds the text that towns share, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, `summary.js` the town summaries and what is printed, `towns.js` the search box and the map of Greece, and `find.js` finds streets by name or near the visitor |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
 | `docs/towns/`, `docs/planned-widths.md` | A page about each town, and one for what towns with only planned widths share |
 | `docs/mcp.md` | How to ask the data from Claude or from a program, with an example for a block in Athens |
@@ -203,6 +203,16 @@ The page scores a stretch as `need_level` plus 2 for a school, 2 for a health se
 - The five streets to look at first come from the ranking above, with every reason switched on.
 - A sidewalk under 1.5 m in total cannot meet the 1.50 m rule. The summary never says that a street meets it.
 - Repair costs are left out, because no source here gives them.
+
+## Finding a street
+
+The search box finds towns and streets. "Streets near me" opens the street nearest to the visitor. `scripts/build_search.py` makes the two files behind them, `street-names.json` and `street-squares.json`, from every town's dataset, so a new town needs nothing here.
+
+- The street names load when somebody starts to type, not with the page.
+- Names are compared by sound, as for towns: "ermou" finds Ερμού. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
+- The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
+- A street counts as near up to 150 m. Further away, the page says which town on the map is nearest. A location vaguer than 1 km is not used, and one vaguer than 40 m comes with a warning.
+- The nearest street on the map may not be the visitor's street, because some streets are not in the dataset. The card gives the distance, and says so when the street has no width or only a planned one.
 
 ## Walking routes
 

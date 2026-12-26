@@ -24,8 +24,8 @@
   "en": "{w} km",
   "el": "{w} χλμ."},
  "area": {
-  "en": "Town",
-  "el": "Πόλη ή οικισμός"},
+  "en": "Town or street",
+  "el": "Πόλη ή δρόμος"},
  "town.map": {
   "en": "Map of Greece",
   "el": "Χάρτης Ελλάδας"},
@@ -48,8 +48,8 @@
   "en": "{n} towns, zoom in: {names}",
   "el": "{n} πόλεις, μεγέθυνση: {names}"},
  "town.none": {
-  "en": "No town with that name is on the map.",
-  "el": "Καμία πόλη με αυτό το όνομα δεν υπάρχει στον χάρτη."},
+  "en": "No town or street with that name is on the map.",
+  "el": "Δεν υπάρχει πόλη ή δρόμος με αυτό το όνομα στον χάρτη."},
  "part": {
   "en": "District",
   "el": "Δημοτική κοινότητα"},
@@ -584,15 +584,54 @@
  "found.none": {
   "en": "Nothing recorded on this stretch. That means unknown, not that there is nothing.",
   "el": "Δεν έχει καταγραφεί τίποτα σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει τίποτα."},
- "find": {
-  "en": "Find a street",
-  "el": "Βρείτε έναν δρόμο"},
- "find.example": {
-  "en": "e.g. Πλαστήρα",
-  "el": "π.χ. Πλαστήρα"},
- "find.none": {
-  "en": "No street with that name on the map.",
-  "el": "Δεν υπάρχει δρόμος με αυτό το όνομα στον χάρτη."},
+ "near": {
+  "en": "Streets near me",
+  "el": "Δρόμοι κοντά μου"},
+ "near.private": {
+  "en": "Your location stays on your device. It is not sent or stored.",
+  "el": "Η τοποθεσία σας μένει στη συσκευή σας. Δεν στέλνεται ούτε αποθηκεύεται."},
+ "near.looking": {
+  "en": "Finding where you are…",
+  "el": "Εντοπισμός της θέσης σας…"},
+ "near.refused": {
+  "en": "Your device did not share its location. Allow it for this site, or type the name of the street.",
+  "el": "Η συσκευή σας δεν έδωσε την τοποθεσία της. Επιτρέψτε την για αυτόν τον ιστότοπο ή γράψτε το όνομα του δρόμου."},
+ "near.unknown": {
+  "en": "Your device could not find its location. Type the name of the street instead.",
+  "el": "Η συσκευή σας δεν βρήκε την τοποθεσία της. Γράψτε το όνομα του δρόμου."},
+ "near.too_rough": {
+  "en": "Your device knows its location only to within {km} km, which is not enough to find your street. Type its name instead.",
+  "el": "Η συσκευή σας γνωρίζει την τοποθεσία της μόνο με ακρίβεια {km} χλμ., που δεν αρκεί για να βρεθεί ο δρόμος σας. Γράψτε το όνομά του."},
+ "near.not_loaded": {
+  "en": "The streets around you did not load. Try again.",
+  "el": "Οι δρόμοι γύρω σας δεν φορτώθηκαν. Δοκιμάστε ξανά."},
+ "near.none": {
+  "en": "This map has no street within {reach} m of you. The nearest town on it is {town}, about {km} km away.",
+  "el": "Ο χάρτης δεν έχει δρόμο σε απόσταση {reach} μ. από εσάς. Η πιο κοντινή πόλη σε αυτόν: {town}, περίπου {km} χλμ. μακριά."},
+ "near.found": {
+  "en": "This is the nearest street on the map, about {n} m from you.",
+  "el": "Αυτός είναι ο πιο κοντινός δρόμος στον χάρτη, περίπου {n} μ. από εσάς."},
+ "near.unknown_width": {
+  "en": "There is no width data for it.",
+  "el": "Δεν υπάρχουν στοιχεία για το πλάτος του."},
+ "near.planned": {
+  "en": "Only its planned width is known, not its width today.",
+  "el": "Είναι γνωστό μόνο το προβλεπόμενο πλάτος του, όχι το σημερινό."},
+ "near.unmeasured": {
+  "en": "Its width was not surveyed: there is only an estimate or an OpenStreetMap tag.",
+  "el": "Το πλάτος του δεν έχει αποτυπωθεί: υπάρχει μόνο εκτίμηση ή ετικέτα του OpenStreetMap."},
+ "near.rough": {
+  "en": "Your device knows its location only to within {n} m, so you may be on another street.",
+  "el": "Η συσκευή σας γνωρίζει την τοποθεσία της μόνο με ακρίβεια {n} μ., οπότε μπορεί να βρίσκεστε σε άλλον δρόμο."},
+ "street.loading": {
+  "en": "Loading the street names…",
+  "el": "Φόρτωση των ονομάτων των δρόμων…"},
+ "street.not_loaded": {
+  "en": "The street names did not load, so only towns are listed.",
+  "el": "Τα ονόματα των δρόμων δεν φορτώθηκαν, οπότε εμφανίζονται μόνο πόλεις."},
+ "street.more": {
+  "en": "Streets not listed: {n}. Type more of the name, or add the town.",
+  "el": "Δρόμοι που δεν εμφανίζονται: {n}. Γράψτε περισσότερα γράμματα ή προσθέστε την πόλη."},
  "card.unnamed": {
   "en": "Unnamed street",
   "el": "Δρόμος χωρίς όνομα"},
