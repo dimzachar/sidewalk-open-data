@@ -1,5 +1,23 @@
 {
  "sources": {
+  "patras": {
+   "title": "Legal city blocks, Municipality of Patras",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Πατρέων",
+   "url": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/",
+   "published": "2025"
+  },
+  "agrinio": {
+   "title": "Legal city blocks, Municipality of Agrinio",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αγρινίου",
+   "url": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",
+   "published": "2026-11-26"
+  },
+  "messolonghi": {
+   "title": "Legal city blocks, Municipality of Messolonghi",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Μεσολογγίου",
+   "url": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot",
+   "published": "2026-11-26"
+  },
   "heraklion": {
    "title": "Legal city blocks, Municipality of Heraklion",
    "title_el": "Οικοδομικά τετράγωνα, Δήμος Ηρακλείου",

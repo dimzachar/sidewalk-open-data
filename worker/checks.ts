@@ -16,6 +16,9 @@ export const PAGES = {
 	"mobility plan": "https://www.agiosnikolaos.gr/svak-agiou-nikolaou/",
 	"Walkable Athens": "https://walkable.cityofathens.gr/",
 	"Heraklion city blocks": "https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot",
+	"Patras city blocks": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/",
+	"Agrinio city blocks": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",
+	"Messolonghi city blocks": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot",
 	"NTUA thesis": "https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323",
 };
 

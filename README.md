@@ -1,11 +1,12 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens and Heraklion
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Heraklion, Patras, Agrinio and Messolonghi
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens), and so has Heraklion, with planned widths only, under [Heraklion](#heraklion).
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens), and so has Heraklion, with planned widths only, under [Heraklion](#heraklion). Patras, Agrinio and Messolonghi work the same way: see [below](#patras-agrinio-and-messolonghi).
 
 | Path | What it is |
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
+| `data/patras.*`, `data/agrinio.*`, `data/messolonghi.*` | Planned street widths only, see "Patras, Agrinio and Messolonghi" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
@@ -128,10 +129,24 @@ Krousta street has planned widths but is unnamed in OpenStreetMap, so it is only
 
 What they do have is `city_plan_street_width_m`: the distance between the legal city blocks on each side, which is the whole street as planned, sidewalks included. It may not be built that way.
 
-- Source: layer `tsp_pol_ot` (legal city blocks) of the municipality's map server. `python scripts/build_heraklion.py <cache_dir> data` downloads it with the OpenStreetMap street lines and writes both files.
+- Source: layer `tsp_pol_ot` (legal city blocks) of the municipality's map server. `python scripts/build_city_plan.py heraklion <cache_dir> data` downloads it with the OpenStreetMap street lines and writes both files.
 - A width is kept only where the blocks run along the street on both sides, no other street line lies between them, and at least three readings and half of the stretch agree. That gives 287 of 421 km. Divided avenues, squares and streets with a block on one side only stay blank.
 - The page shows Heraklion in the "plan" view only, coloured by planned width instead of by the difference from today. It has no summary, routes or ranking, because those need a survey.
 - Looked for on 2026-12-26 without result: the municipality's map server has no sidewalk layer and no width in its road layers. The mobility plan's files are no longer on its website. The accessibility plan approved in 2025 is described there, but its maps are not published. The Municipality of Heraklion holds both plans.
+
+## Patras, Agrinio and Messolonghi
+
+Planned street widths only, made and shown the same way as [Heraklion](#heraklion)'s. `python scripts/build_city_plan.py <town> <cache_dir> data` writes both files of a town. A new town of this kind needs a line in `TOWNS` there, an entry in `data/towns.json` and its texts.
+
+| Town | City blocks | Planned width for |
+|---|---|---|
+| Patras | [Open geodata page](https://gissrvweb.geopatras.gr/webapps/g-opengeodata/), 2025 version, row 43 | 425 of 621 km |
+| Agrinio, with the villages next to it | [`agriniovec:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot) | 204 of 304 km |
+| Messolonghi, Aitoliko, Neochori and Katochi | [`mesvec:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot) | 73 of 125 km |
+
+- **Patras is approximate.** The municipality says its blocks suit scales of 1:5,000 or smaller. As a check, 58% of the length has a planned width under 10 m; an earlier traffic study, quoted in the municipality's [charging plan](https://e-patras.gr/sites/default/files/2022-03/%CE%A0%CE%AC%CF%84%CF%81%CE%B1%20-%20%CE%A0%CE%B1%CF%81%CE%B1%CE%B4%CE%BF%CF%84%CE%AD%CE%BF%201%CE%B1.pdf) (page 92), gives 56% of its network.
+- Polygons that the Patras file marks as traffic islands are left out, because the street goes on past them.
+- What else exists for these towns, and why it is not used, is in `data/inventory/central-west.json`.
 
 ## Steps, crossings and kerbs
 
@@ -204,6 +219,8 @@ Athens widths and street lines: Walkable Athens, Municipality of Athens and Nati
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
 
 Heraklion planned widths: Municipality of Heraklion, layer [`herakliovect:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
+
+Patras, Agrinio and Messolonghi planned widths: the municipalities' city blocks, linked above, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as listed on [data.europa.eu](https://data.europa.eu/data/datasets/e1283d0c-7bff-4d6b-9d8b-109fc9aab476). Changed in the same way.
 
 Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16, under the Open Database License (ODbL). A database derived from them must be shared under the same licence.
 

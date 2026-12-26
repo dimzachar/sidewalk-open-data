@@ -10,5 +10,8 @@
    "6": [[38.0010, 23.7370], 16],
    "7": [[37.9925, 23.7560], 16]},
   "bounds": [[37.935, 23.67], [38.045, 23.80]], "views": ["walk", "road"], "tools": [], "walk_classes": "metre", "about": "athens", "source": "athens", "surveyed": "2022", "download": "athens"},
- "heraklion": {"file": "heraklion", "start": [[35.3385, 25.1330], 16], "bounds": [[35.28, 25.07], [35.37, 25.21]], "views": ["plan"], "tools": [], "about": "heraklion", "source": "heraklion", "download": "heraklion"}
+ "heraklion": {"file": "heraklion", "start": [[35.3385, 25.1330], 16], "bounds": [[35.28, 25.07], [35.37, 25.21]], "views": ["plan"], "tools": [], "about": "heraklion", "source": "heraklion", "download": "heraklion"},
+ "patras": {"file": "patras", "start": [[38.2466, 21.7346], 16], "bounds": [[38.14, 21.63], [38.33, 21.85]], "views": ["plan"], "tools": [], "about": "planned", "source": "patras", "download": "patras"},
+ "agrinio": {"file": "agrinio", "start": [[38.6243, 21.4095], 16], "bounds": [[38.56, 21.33], [38.7, 21.48]], "views": ["plan"], "tools": [], "about": "planned", "source": "agrinio", "download": "agrinio"},
+ "messolonghi": {"file": "messolonghi", "start": [[38.3705, 21.43], 16], "bounds": [[38.335, 21.22], [38.53, 21.47]], "views": ["plan"], "tools": [], "about": "planned", "source": "messolonghi", "download": "messolonghi"}
 }

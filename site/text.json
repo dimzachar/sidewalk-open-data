@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Heraklion, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Ηράκλειο, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Patras, Heraklion, Agrinio, Messolonghi, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Πάτρα, Ηράκλειο, Αγρίνιο, Μεσολόγγι, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, and in Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, and in Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Patras, Agrinio and Messolonghi, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -1207,5 +1207,38 @@
   "el": "<b>Κάποιοι δρόμοι δεν έχουν σαφές προβλεπόμενο πλάτος.</b> Είναι κυρίως λεωφόροι με νησίδα, πλατείες, διασταυρώσεις και δρόμοι με οικοδομικό τετράγωνο μόνο στη μία πλευρά."},
  "take.credits.heraklion": {
   "en": "Planned widths: measured from the city blocks of the Municipality of Heraklion, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-  "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Ηρακλείου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."}
+  "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Ηρακλείου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "area.patras": {
+  "en": "Patras",
+  "el": "Πάτρα"},
+ "area.agrinio": {
+  "en": "Agrinio",
+  "el": "Αγρίνιο"},
+ "area.messolonghi": {
+  "en": "Messolonghi",
+  "el": "Μεσολόγγι"},
+ "headline.patras": {
+  "en": "For Patras, the map has only planned street widths",
+  "el": "Για την Πάτρα ο χάρτης έχει μόνο προβλεπόμενα πλάτη δρόμων"},
+ "headline.agrinio": {
+  "en": "For Agrinio, only planned street widths were found",
+  "el": "Για το Αγρίνιο βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"},
+ "headline.messolonghi": {
+  "en": "For Messolonghi, only planned street widths were found",
+  "el": "Για το Μεσολόγγι βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"},
+ "lead.planned": {
+  "en": "The widths are the whole street as the city plan sets it, sidewalks included. A street may not be built that way. The map has no width of a road or a sidewalk as it is today here.",
+  "el": "Τα πλάτη αφορούν όλον τον δρόμο όπως τον ορίζει το σχέδιο πόλης, μαζί με τα πεζοδρόμια. Ένας δρόμος μπορεί να μην έχει κατασκευαστεί έτσι. Ο χάρτης δεν έχει εδώ σημερινό πλάτος για οδόστρωμα ή πεζοδρόμιο."},
+ "from.planned": {
+  "en": "<b>Legal city blocks of the Municipalities of <a href=\"https://gissrvweb.geopatras.gr/webapps/g-opengeodata/\">Patras</a> (2025), <a href=\"https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot\">Agrinio</a> and <a href=\"https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot\">Messolonghi</a>.</b> The planned width is the distance between the blocks on the two sides of a street, measured for this map every 4 m. The data are free to reuse with credit, under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
+  "el": "<b>Οικοδομικά τετράγωνα των Δήμων <a href=\"https://gissrvweb.geopatras.gr/webapps/g-opengeodata/\">Πατρέων</a> (2025), <a href=\"https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot\">Αγρινίου</a> και <a href=\"https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot\">Μεσολογγίου</a>.</b> Το προβλεπόμενο πλάτος είναι η απόσταση ανάμεσα στα τετράγωνα στις δύο πλευρές του δρόμου, μετρημένη για αυτόν τον χάρτη κάθε 4 μ. Τα δεδομένα διατίθενται ελεύθερα με αναφορά στην πηγή, με <a href=\"https://creativecommons.org/licenses/by/4.0/\">άδεια CC BY 4.0</a>."},
+ "from.planned_missing": {
+  "en": "Patras: two studies of the municipality show sidewalk widths, but only as pictures, and its website does not allow changed copies. Agrinio and Messolonghi: the road layers of their map systems have no width.",
+  "el": "Πάτρα: δύο μελέτες του δήμου δείχνουν πλάτη πεζοδρομίων, αλλά μόνο ως εικόνες, και ο ιστότοπός του δεν επιτρέπει τροποποιημένα αντίγραφα. Αγρίνιο και Μεσολόγγι: τα επίπεδα δρόμων στα συστήματα χαρτών τους δεν έχουν πλάτος."},
+ "read.planned_scale": {
+  "en": "<b>In Patras the widths are approximate.</b> The municipality says that its blocks suit maps at 1:5000 or smaller scales.",
+  "el": "<b>Στην Πάτρα τα πλάτη είναι κατά προσέγγιση.</b> Ο δήμος αναφέρει ότι τα τετράγωνά του είναι κατάλληλα για χάρτες κλίμακας 1:5000 ή μικρότερης."},
+ "take.credits.planned": {
+  "en": "Planned widths: measured from the city blocks of the Municipalities of Patras, Agrinio and Messolonghi, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα των Δήμων Πατρέων, Αγρινίου και Μεσολογγίου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."}
 }
