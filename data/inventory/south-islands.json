@@ -273,7 +273,7 @@
     "date": "2023-12",
     "terms": "none found",
     "checked": "opened",
-    "note": "Figure 7, only 795 x 557 pixels, main roads of the whole island; under 5.5, 5.5-7.5, 7.5-11, over 11 m with shares 28.91%, 23.42%, 31.13% and 16.54%. A few sidewalk widths are in the route descriptions, about pages 108-116."
+    "note": "Figure 7, only 795 x 557 pixels, main roads of the whole island; under 5.5, 5.5-7.5, 7.5-11, over 11 m with shares 28.91%, 23.42%, 31.13% and 16.54%. A few sidewalk widths are in the route descriptions, about pages 108-116. On the map since 2026-12-26, read with scripts/build_picture_towns.py: see docs/towns/mykonos.md."
    }
   ],
   "looked_at": [
