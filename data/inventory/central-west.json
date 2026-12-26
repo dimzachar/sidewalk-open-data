@@ -48,7 +48,7 @@
   "municipality_el": "Θηβαίων",
   "regional_unit": "Viotia",
   "population_2021": 32521,
-  "status": "ready",
+  "status": "official data found, reuse not allowed",
   "sources": [
    {
     "title": "Mobility plan, stage A, second deliverable: appendix VI, road network characteristics of sample areas",
@@ -61,7 +61,7 @@
     ],
     "form": "text",
     "date": "2021-08",
-    "terms": "none found",
+    "terms": "Site copyright page: reuse with attribution and a link is allowed; «Απαγορεύεται η χρήση του προαναφερόμενου υλικού για εμπορικούς σκοπούς, καθώς και η ανάμειξη, τροποποίηση και δημιουργία πάνω στο υλικό» (no commercial use, no mixing, changing or building on it)",
     "checked": "opened",
     "note": "Table with street, from, to, length, street width and sidewalk width in metres for each side. About 130 rows on about 39 streets; about 112 have a sidewalk width, and about half of those are a range such as 0.8 to 1.7. Sidewalk widths were recorded on site on 17 June 2021."
    },
@@ -76,7 +76,7 @@
     ],
     "form": "vector",
     "date": "2021-08",
-    "terms": "none found",
+    "terms": "Site copyright page: reuse with attribution and a link is allowed; «Απαγορεύεται η χρήση του προαναφερόμενου υλικού για εμπορικούς σκοπούς, καθώς και η ανάμειξη, τροποποίηση και δημιουργία πάνω στο υλικό» (no commercial use, no mixing, changing or building on it)",
     "checked": "opened",
     "note": "Vector CAD sheet, 1:4,000, with carriageway and sidewalk widths written as text at each street. Sample areas only (Pyri, Kadmeia, Kolonaki); most streets have no figure. Use it to place the rows of the report's table."
    },
@@ -98,7 +98,8 @@
    }
   ],
   "looked_at": [
-   "https://thiva.gr/category/sap/ (accessibility plan finished in 2024, no document linked)"
+   "https://thiva.gr/category/sap/ (accessibility plan finished in 2024, no document linked)",
+   "https://thiva.sump.gr/copyright/"
   ],
   "needs_host": [
    "thiva.gr"
@@ -110,7 +111,7 @@
   "municipality_el": "Πατρέων",
   "regional_unit": "Achaia",
   "population_2021": 211593,
-  "status": "picture",
+  "status": "planned only",
   "sources": [
    {
     "title": "Charging plan, deliverable 1a",
@@ -142,38 +143,38 @@
     "note": "Sidewalk from kerb to street line in five classes, 33.11 km of main streets, length per class on page 93. Carriageway of the main network in four classes; the legend colours do not match the map for 6 to 12 m. Pictures of 700 x 991 and 841 x 1187 pixels."
    },
    {
-    "title": "City blocks and street lines of the city plan, 2025",
-    "url": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/",
-    "page": "rows 43 and 35",
+    "title": "City blocks of the city plan, 2025",
+    "url": "https://portal.gispatras.gr/public_rasters/publish/OpenGeodata/ΟΙΚΟΔΟΜΙΚΑ ΤΕΤΡΑΓΩΝΑ ΣΧΕΔΙΟΥ ΠΟΛΕΩΣ_v2025.zip",
+    "page": null,
     "kind": "city plan",
     "covers": [
      "planned street"
     ],
     "form": "data",
     "date": "2025",
-    "terms": "none found on the page",
-    "checked": "page read",
-    "note": "The page warns that positions suit 1:5,000 or smaller scales, so planned widths measured from them are rough. The download is on portal.gispatras.gr, not opened."
+    "terms": "Creative Commons Attribution 4.0 (as listed on data.europa.eu)",
+    "checked": "opened",
+    "note": "7,800 polygons in EGSA 87. The municipality warns that positions suit 1:5,000 or smaller scales. Gives planned street widths only."
    },
    {
     "title": "Road network of the Municipality of Patras, 2025",
-    "url": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/",
+    "url": "https://portal.gispatras.gr/public_rasters/publish/OpenGeodata/ΟΔΙΚΟ ΔΙΚΤΥΟ ΔΗΜΟΥ ΠΑΤΡΕΩΝ_v2025.zip",
     "page": null,
     "kind": "open data",
     "covers": [],
     "form": "data",
     "date": null,
     "terms": "CC BY 4.0, in the European data catalogue (data.europa.eu)",
-    "checked": "page read",
-    "note": "The description names speed, road class, number of lanes and opened or unopened streets, but no width. The download is on portal.gispatras.gr, not opened."
+    "checked": "opened",
+    "note": "26,631 lines. Fields for speed, lanes, class and opened or unopened streets, but none for width."
    }
   ],
   "looked_at": [
-   "search: Σχέδιο Αστικής Προσβασιμότητας Δήμου Πατρέων Π1 Π2"
+   "search: Σχέδιο Αστικής Προσβασιμότητας Δήμου Πατρέων Π1 Π2",
+   "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/ (all 40 datasets listed)",
+   "https://e-patras.gr/el/oroi-hrisis (site terms)"
   ],
-  "needs_host": [
-   "portal.gispatras.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -295,22 +296,22 @@
   "municipality_el": "Βόλου",
   "regional_unit": "Magnisia",
   "population_2021": 138865,
-  "status": "to open",
+  "status": "nothing found",
   "sources": [
    {
     "title": "Mobility plan, deliverable 5: existing traffic conditions and GIS maps",
     "url": "https://svak.dimosvolos.gr/wp-content/uploads/2023/11/Π5.pdf",
-    "page": "40",
+    "page": "39, 412",
     "kind": "mobility plan",
     "covers": [
      "carriageway",
      "sidewalk"
     ],
-    "form": "unknown",
+    "form": "text",
     "date": "2021-08",
     "terms": "none found",
-    "checked": "page read",
-    "note": "Page 40 lists lane, sidewalk and median width among the recorded attributes. No measured values in the text read; the maps are not seen yet."
+    "checked": "opened",
+    "note": "All 451 pages downloaded. Page 39 says lane and sidewalk widths were recorded on the main streets, and other pages mention maps that go with the report, but no values and no maps are published."
    }
   ],
   "looked_at": [
@@ -319,11 +320,11 @@
    "https://svak.dimosvolos.gr/wp-content/uploads/2023/08/Π6.pdf",
    "https://svak.dimosvolos.gr/wp-content/uploads/2023/08/Π10.pdf",
    "search: Σχέδιο Αστικής Προσβασιμότητας Δήμου Βόλου Π.1",
-   "https://svak.dimosvolos.gr/wp-content/uploads/2023/08/Π12.pdf (final scenarios, no widths per street)"
+   "https://svak.dimosvolos.gr/wp-content/uploads/2023/08/Π12.pdf (final scenarios, no widths per street)",
+   "https://svak.dimosvolos.gr/ (deliverables page: Π2, Π4, Π5, Π6, Π10, Π13, Π16; no maps)",
+   "Π13_3.pdf and Π16_4.pdf (proposed widths and targets only)"
   ],
-  "needs_host": [
-   "svak.dimosvolos.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
