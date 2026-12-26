@@ -82,7 +82,7 @@ A street map that is a picture can be traced once a settings file says where its
 | 7.5-11 m | 13.0 km, 31.0% | 9.4 km, 30.2% |
 | over 11 m | 2.2 km, 5.3% | 2.1 km, 6.7% |
 
-The table counts each direction of a divided road, which the picture often shows as one line; counting both gives 35.2 km. Roads under the black municipal boundary cannot be seen. On pictures made from the Agios Nikolaos and Elounda road drawings, where the answer is known, 99% of the traced length had the right class. Sidewalk pictures are refused, because the two sides of a street run together, and so are legends in which one colour is a tint of another.
+The study measured each direction of a divided road, so its table probably counts both, while the picture often shows one line; counting both gives 35.2 km. The tracing was adjusted on this same map, so this is not a blind check. Roads under the black municipal boundary cannot be seen. On pictures made from the Agios Nikolaos and Elounda road drawings, where the answer is known, 99% of the traced length had the right class. Sidewalk pictures are refused, because the two sides of a street run together, and so are legends in which one colour is a tint of another.
 
 Not read: DWG files, maps turned away from north, and widths written as text beside a street. A legend that is not readable text can be described in a settings file; the script's first lines say how.
 
