@@ -1,64 +1,5 @@
 [
  {
-  "municipality": "Kavala",
-  "municipality_el": "Καβάλα",
-  "regional_unit": "Kavala",
-  "population_2021": 65857,
-  "status": "ready",
-  "sources": [
-   {
-    "title": "ΣΒΑΚ Στάδιο 2, Πίνακας 23 Ανάλυση οδικού δικτύου",
-    "url": "https://kavala.sump.gr/wp-content/uploads/2018/01/stadio-2_10-3-2022.pdf",
-    "page": "112-114",
-    "kind": "mobility plan",
-    "covers": [
-     "carriageway",
-     "sidewalk"
-    ],
-    "form": "data",
-    "date": "2022-03",
-    "terms": "Site copyright page: reuse with attribution and a link is allowed; «Απαγορεύεται η χρήση του προαναφερόμενου υλικού για εμπορικούς σκοπούς, καθώς και η ανάμειξη, τροποποίηση και δημιουργία πάνω στο υλικό.»",
-    "checked": "opened",
-    "note": "A table with readable text, 123 street sections (street, from, to): carriageway width in metres, median, lanes and sidewalk width, often as a range. Main and collector roads only. The study calls the sidewalk width estimated (εκτιμώμενο), so keep it apart from surveyed widths. No coordinates: match sections by street names. PDF pages 112-114, printed 111-113."
-   },
-   {
-    "title": "ΣΒΑΚ Στάδιο 2, Εικόνα 40 Μεικτό πλάτος πεζοδρομίου",
-    "url": "https://kavala.sump.gr/wp-content/uploads/2018/01/stadio-2_10-3-2022.pdf",
-    "page": "74",
-    "kind": "mobility plan",
-    "covers": [
-     "sidewalk"
-    ],
-    "form": "picture",
-    "date": "2022-03",
-    "terms": "Site copyright page: reuse with attribution and a link is allowed; «Απαγορεύεται η χρήση του προαναφερόμενου υλικού για εμπορικούς σκοπούς, καθώς και η ανάμειξη, τροποποίηση και δημιουργία πάνω στο υλικό.»",
-    "checked": "opened",
-    "note": "Sidewalk width per side in five classes (0, 0.1-1.0, 1.1-1.5, 1.6-2.0, over 2.0 m) on the audited axes, kerb to building line. Picture stored in strips at 75 dots per inch."
-   },
-   {
-    "title": "Σχέδιο Αστικής Προσβασιμότητας, consultation text",
-    "url": "https://kavala.gov.gr/getattachment/kavala-simera/anakoinwseis/Deltia-Tipou/2023/diavoulefsi-sxedio-astikis-prosvasimotitas/Διαβουλευση-ΣΑΠ-Δ-Καβαλας-v4.pdf",
-    "page": null,
-    "kind": "accessibility plan",
-    "covers": [],
-    "form": "text",
-    "date": "2023-11",
-    "terms": "none found",
-    "checked": "page read",
-    "note": "List of network streets without widths."
-   }
-  ],
-  "looked_at": [
-   "https://kavala.sump.gr/",
-   "https://kavala.sump.gr/copyright/",
-   "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
-  ],
-  "needs_host": [
-   "kavala.gov.gr"
-  ],
-  "checked_on": "2026-12-26"
- },
- {
   "municipality": "Kozani",
   "municipality_el": "Κοζάνη",
   "regional_unit": "Kozani",
@@ -142,6 +83,65 @@
   ],
   "needs_host": [
    "thermaikosgis.open1.eu"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Kavala",
+  "municipality_el": "Καβάλα",
+  "regional_unit": "Kavala",
+  "population_2021": 65857,
+  "status": "official data found, reuse not allowed",
+  "sources": [
+   {
+    "title": "ΣΒΑΚ Στάδιο 2, Πίνακας 23 Ανάλυση οδικού δικτύου",
+    "url": "https://kavala.sump.gr/wp-content/uploads/2018/01/stadio-2_10-3-2022.pdf",
+    "page": "112-114",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "data",
+    "date": "2022-03",
+    "terms": "Site copyright page: reuse with attribution and a link is allowed; «Απαγορεύεται η χρήση του προαναφερόμενου υλικού για εμπορικούς σκοπούς, καθώς και η ανάμειξη, τροποποίηση και δημιουργία πάνω στο υλικό.»",
+    "checked": "opened",
+    "note": "A table with readable text, 123 street sections (street, from, to): carriageway width in metres, median, lanes and sidewalk width, often as a range. Main and collector roads only. The study calls the sidewalk width estimated (εκτιμώμενο), so keep it apart from surveyed widths. No coordinates: match sections by street names. PDF pages 112-114, printed 111-113."
+   },
+   {
+    "title": "ΣΒΑΚ Στάδιο 2, Εικόνα 40 Μεικτό πλάτος πεζοδρομίου",
+    "url": "https://kavala.sump.gr/wp-content/uploads/2018/01/stadio-2_10-3-2022.pdf",
+    "page": "74",
+    "kind": "mobility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "picture",
+    "date": "2022-03",
+    "terms": "Site copyright page: reuse with attribution and a link is allowed; «Απαγορεύεται η χρήση του προαναφερόμενου υλικού για εμπορικούς σκοπούς, καθώς και η ανάμειξη, τροποποίηση και δημιουργία πάνω στο υλικό.»",
+    "checked": "opened",
+    "note": "Sidewalk width per side in five classes (0, 0.1-1.0, 1.1-1.5, 1.6-2.0, over 2.0 m) on the audited axes, kerb to building line. Picture stored in strips at 75 dots per inch."
+   },
+   {
+    "title": "Σχέδιο Αστικής Προσβασιμότητας, consultation text",
+    "url": "https://kavala.gov.gr/getattachment/kavala-simera/anakoinwseis/Deltia-Tipou/2023/diavoulefsi-sxedio-astikis-prosvasimotitas/Διαβουλευση-ΣΑΠ-Δ-Καβαλας-v4.pdf",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "text",
+    "date": "2023-11",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "List of network streets without widths."
+   }
+  ],
+  "looked_at": [
+   "https://kavala.sump.gr/",
+   "https://kavala.sump.gr/copyright/",
+   "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
+  ],
+  "needs_host": [
+   "kavala.gov.gr"
   ],
   "checked_on": "2026-12-26"
  },
