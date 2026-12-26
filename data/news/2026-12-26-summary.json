@@ -1,0 +1,9 @@
+{
+ "kind": "feature",
+ "towns": [
+  "agios-nikolaos",
+  "elounda"
+ ],
+ "en": "A summary of the town’s sidewalks to quote or print, and a page to print for each street.",
+ "el": "Σύνοψη για τα πεζοδρόμια της πόλης, για παράθεση ή εκτύπωση, και μια σελίδα προς εκτύπωση για κάθε δρόμο."
+}
