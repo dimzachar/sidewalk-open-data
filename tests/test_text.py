@@ -69,7 +69,8 @@ def test_every_value_in_the_data_has_a_text():
 def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     html = set(re.findall(r'data-t(?:-[a-z-]+)?="([^"$]+)"', SCRIPTS))
     assert not (html | set(re.findall(r"\b(?:T|say)\('([^']+)'[,)]", SCRIPTS))) - set(TEXT)
-    starts = tuple(re.findall(r"'([a-z_.]+\.)'\+", SCRIPTS)) + ('key.', 'open.', 'compare.', 'coverage.', 'preview.', 'list.')     # T('start.'+value); test_open_data.py, test_compare.py, test_coverage.py, test_share.py and test_streets.py look after the last five
+    starts = tuple(re.findall(r"'([a-z_.]+\.)'\+", SCRIPTS)) + ('key.', 'open.', 'compare.', 'coverage.', 'news.', 'preview.')     # T('start.'+value); test_open_data.py, test_compare.py, test_coverage.py, test_news.py and test_share.py look after the last five
+    starts += ('list.',)      # test_streets.py looks after these
     titles = {k for f, _ in town_files.features(ROOT / 'data', ROOT / 'site').values() for k in f['text']}      # features.js asks for these
     assert [k for k in TEXT if k not in html | titles and f"'{k}'" not in SCRIPTS and not k.startswith(starts)] == []
 
