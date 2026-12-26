@@ -250,7 +250,7 @@
   "municipality_el": "Σέρρες",
   "regional_unit": "Serres",
   "population_2021": 73847,
-  "status": "official data found, reuse not allowed",
+  "status": "ready",
   "sources": [
    {
     "title": "Σχέδιο Αστικής Προσβασιμότητας, Π2",
@@ -260,11 +260,11 @@
     "covers": [
      "sidewalk"
     ],
-    "form": "text",
+    "form": "data",
     "date": "2023",
     "terms": "https://www.serres.gr/oroi-chrisis/ : personal use only; copying, changing, derived works and databases need the written consent of the municipality",
     "checked": "opened",
-    "note": "Written sidewalk width classes (up to 1.5, 1.5-2.05, over 2.05 m) for the streets of the accessibility routes, about 25 streets, often by side and with end points. No drawing."
+    "note": "Written sidewalk width classes (up to 1.5, 1.5-2.05, over 2.05 m) for the streets of the accessibility routes, about 25 streets, often by side and with end points. No drawing. On the map since 2026-12-26: 34 street sections, 10 km, read by hand."
    },
    {
     "title": "SUMP Serres",
