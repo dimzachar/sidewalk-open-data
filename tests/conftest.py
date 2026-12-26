@@ -110,3 +110,8 @@ def pytest_collection_modifyitems(items):
     """SHARD=2/3 runs the second of three equal parts, so that GitHub can share the tests between machines."""
     if os.environ.get('SHARD'):
         part, parts = map(int, os.environ['SHARD'].split('/')); items[:] = items[part - 1::parts]
+
+def with_routes(page):
+    """Load the script of the walking routes, which the page fetches when a visitor opens them."""
+    page.add_script_tag(url=page.site + 'route.js')
+    return page

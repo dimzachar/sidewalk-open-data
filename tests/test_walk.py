@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from shapely.geometry import LineString, Point
 import build_walk, town_files
-from conftest import choose
+from conftest import choose, with_routes
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -26,7 +26,7 @@ ATHENS = """async trips => {const w = await (await fetch('athens-walk.json')).js
 
 @pytest.fixture
 def small(visit):
-    page = ready(visit())
+    page = with_routes(ready(visit()))
     return lambda **o: page.evaluate(SMALL, o)
 
 def test_a_walker_goes_round_corners_and_crosses_only_at_junctions(small):
@@ -53,7 +53,7 @@ def test_a_side_without_a_sidewalk_is_not_mixed_up_with_the_other_side(small):
     assert small(ramps={}, kinds={'south': ['steps', 'steps'], 'round': ['steps', 'steps']}, noSteps=True, **way)['by'] == pytest.approx({'w': 90})      # it starts at the nearest street without steps
 
 def test_what_a_town_does_not_know_stays_unknown(visit):
-    page = ready(visit())
+    page = with_routes(ready(visit()))
     kinds = lambda sided: page.evaluate("""sided => {const of = Walk.kindsOf([['w0', 'none', ['none']], ['w1', 'a', ['<1.0']], ['w2', 'b', ['1.0-2.0']], ['unknown', 'unknown', ['?']]], p => p.v, sided);
         return [[null, null], ['none', null], ['none', 'none'], ['<1.0', '1.0-2.0'], ['<1.0', null], ['something new', null]].map(v => of({v}))}""", sided)
     assert kinds(False) == [[k, k] for k in ('unknown', 'unknown', 'none', 'b', 'a', 'unknown')]
@@ -92,7 +92,7 @@ def test_only_towns_with_known_sidewalks_and_joined_streets_have_routes():
         F = rows(TOWNS[name]['file']); assert len(together(F)) > .7 * len(F), f'the streets of {name} do not join, so a route would fail'
 
 def test_the_file_for_athens_says_what_the_dataset_says(visit):
-    page = ready(visit())
+    page = with_routes(ready(visit()))
     got = {p['id']: p for p in page.evaluate("async () => Walk.unpack((await (await fetch('athens-walk.json')).json()).streets, 'athens')")}
     F = rows('athens'); assert len(got) == len(F)
     for f in F:
@@ -123,7 +123,7 @@ def test_routes_in_athens_are_the_shortest_and_the_choices_do_what_they_say(visi
             seen.add(p)
             for q, m in links[p]: heapq.heappush(heap, (d + m, q))
     trips = [(lines[i * 397 % len(lines)][0], lines[(i * 397 + 211) % len(lines)][0]) for i in range(40)]
-    page = ready(visit()); go = lambda **o: page.evaluate(ATHENS, [[*t, o] for t in trips])
+    page = with_routes(ready(visit())); go = lambda **o: page.evaluate(ATHENS, [[*t, o] for t in trips])
     short, more, ramps, flat = go(), go(sidewalk=True), go(sidewalk=True, avoidRamps=True), go(sidewalk=True, noSteps=True)
     found = [i for i, r in enumerate(short) if r]; assert len(found) > 30
     for i in range(len(trips)):
@@ -197,7 +197,7 @@ def test_footpaths_join_the_streets_have_a_source_and_say_nothing_about_widths(n
     assert not left
 
 def test_a_footpath_that_meets_the_middle_of_a_street_is_joined_there(visit):
-    page = ready(visit())
+    page = with_routes(ready(visit()))
     r = page.evaluate("""() => {const at = (x, y) => [23.7 + x / 87720, 38 + y / 110950], street = {id: 's', xy: [at(0, 0), at(100, 0)]};
         const path = {id: 'p', footpath: true, kind: 'path', joins: [['s', 0], ['s', 2]], xy: [at(60, 0), at(60, 50), at(20, 0)]};
         return [null, {}].map(ramps => {const net = Walk.network([street, path], {ramps}), r = Walk.find(net, Walk.snap(net, at(0, 0)), Walk.snap(net, at(60, 50)), {});
@@ -205,7 +205,7 @@ def test_a_footpath_that_meets_the_middle_of_a_street_is_joined_there(visit):
     assert r == [[84, ['unknown', 'path'], 2]] * 2       # 20 m of street, then the diagonal of 40 and 50 m; the street itself is not changed
 
 def test_footpaths_make_no_route_in_athens_longer(visit):
-    page = ready(visit()); F = rows('athens'); at = [f['geometry']['coordinates'][0] for f in F]
+    page = with_routes(ready(visit())); F = rows('athens'); at = [f['geometry']['coordinates'][0] for f in F]
     trips = [(at[i * 397 % len(at)], at[(i * 397 + 211) % len(at)]) for i in range(40)]
     got = page.evaluate("""async trips => {const get = async f => (await fetch(f)).json(), w = await get('athens-walk.json'), streets = Walk.unpack(w.streets, 'athens');
         const paths = Data.unpack(await get('athens-paths.json')).map(p => Object.assign(p, {footpath: true}));

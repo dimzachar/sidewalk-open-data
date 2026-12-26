@@ -68,6 +68,8 @@ for n,(_,x) in features.items():save(f'features/{n}.json',x)
 # the lists under the map take their texts from a file of their own when the first is opened; only their titles are in the page
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
+# so do the walking routes, except for the texts that their panel has before its script comes
+asked={'route.loading',*re.findall(r'data-t(?:-[a-z-]+)?="(route\.[^"]+)"',head)};ways={k:v for k,v in T.items() if k.startswith('route.') and k not in asked and k not in own};save('route.json',ways);later.update(ways)
 text=json.dumps({k:v for k,v in T.items() if k not in later and (k=='compare.link' or not k.startswith(('open.','compare.','preview.','near-ramps.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about):
@@ -86,8 +88,8 @@ for a,t in towns.items():
     with open(f'{OUT}/{a}.html','w',encoding='utf8') as o:o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">
 {preview(title,both(f'preview.text.{kind}'))}<script>
-const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at');
-location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
+const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at'),route=q.get('route'),choices=q.get('with')||'';
+location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))

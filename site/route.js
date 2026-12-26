@@ -229,15 +229,17 @@ const Walk = (() => {
 
   /** The panel and the map layer. `roads(town)` gives the data of a town when it is first needed:
       {stretches, footpaths, places, crossings} for Agios Nikolaos and Elounda, {stretches, footpaths, legend, read, ramps} for the others.
-      `open(p)` shows the card of a stretch. */
-  function panel({ map, roads, town, open, esc, plain, fault, T }) {
+      `open(p)` shows the card of a stretch. `part()` is the open part of the town, and `way` the route of a link that the visitor followed:
+      its two points as lat,lon,lat,lon, and the choices that are on. */
+  function panel({ map, roads, town, part, way, open, esc, plain, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
     const round = m => Math.round(m / 10) * 10, metres = m => (m && round(m) === 0 ? T('route.under') : T('m', { w: round(m) }));
-    const ENDS = ['from', 'to'], at = {}, marks = {};
+    const CHOICES = ['unknown', 'steps', 'ramps'], ENDS = ['from', 'to'], at = {}, marks = {};
     let area = town, picking = null, routes = null, shown = 'more', names = new Map();
     for (const [n, z] of [['route', 450], ['pick', 660]]) map.createPane(n).style.zIndex = z;
     const lines = L.svg({ pane: 'route', padding: 0.4 });
     const cover = L.rectangle([[34, 19], [42, 30]], { pane: 'pick', renderer: L.svg({ pane: 'pick' }), stroke: false, fillOpacity: 0, bubblingMouseEvents: false, className: 'wk-pick' });
+    let linked = false; // whether the address of the page is that of a route
     const net = () => nets[area], on = k => !$(`wk-${k}`).hidden && $(`wk-${k}`).getAttribute('aria-pressed') === 'true';
     let said = null;
     const say = key => ((said = key), ($('wk-msg').textContent = key ? T(key) : ''));
@@ -246,6 +248,32 @@ const Walk = (() => {
     const many = () => net().footpaths.length > 300; // these would slow a phone as a line each, and from far away they would cover the streets
     const showPaths = () => $('walk').open && net() && (many() && map.getZoom() < 15 ? paths.remove() : paths.addTo(map));
     map.on('zoomend', showPaths);
+
+    /** The two points of the route, and the choices that are on, as a link says them. */
+    const trip = () => [ENDS.flatMap(k => [at[k].c[1], at[k].c[0]]).map(v => +v.toFixed(6)).join(), [...CHOICES.filter(on), ...(shown === 'short' ? ['short'] : [])].join('-')];
+    function address() {
+      const [points, chosen] = trip();
+      return `${location.origin}/${area}?route=${points}&with=${chosen}${part() ? '&part=' + part() : ''}`;
+    }
+    const home = () => `#${area}${part() ? '-' + part() : ''}`;
+    /** The link under the route. It changes with the route while it is open. */
+    function offer() {
+      if (!$('wk-way').hidden) Share.offer($('wk-way'), { T, esc }, address(), 'wk', T('route.link_field'));
+    }
+    /** Shows the route of a link. A point of a street or place that the panel knows gets its name again. */
+    function follow([points, chosen]) {
+      const v = points.split(',').map(Number), now = chosen.split('-');
+      if (v.length !== 4 || !v.every(Number.isFinite)) return pick('from');
+      for (const k of CHOICES) $(`wk-${k}`).setAttribute('aria-pressed', now.includes(k));
+      linked = true;
+      shown = now.includes('short') ? 'short' : 'more';
+      ENDS.forEach((k, i) => {
+        const c = [v[2 * i + 1], v[2 * i]], known = [...names.values()].find(o => apart(o.c, c, net().scale) < 0.5);
+        set(k, known?.c || c, known?.name);
+      });
+      if (!at.from || !at.to) pick(null), say('route.too_far');
+      $('walk').scrollIntoView();
+    }
 
     /** The network of a town, with the rows of its table. */
     function prepare({ stretches, legend, read, ramps, footpaths = [], places = [], crossings }) {
@@ -343,11 +371,15 @@ const Walk = (() => {
       $('wk-list').innerHTML = list.map((s, i) => `<li>${s.top.p.footpath ? '<div class="go">' : `<button class="go" data-i="${i}">`}<b>${esc(s.name)}</b>, ${metres(s.m)}<br><span class="s">${tell(s)}${s.top.p.footpath ? `. <a href="https://www.openstreetmap.org/${esc(s.top.p.id)}">OpenStreetMap</a>, ${esc(s.top.p.date)}` : ''}</span>${s.top.p.footpath ? '</div>' : '</button>'}</li>`).join('');
       $('wk-list').querySelectorAll('button').forEach(b => (b.onclick = () => open(list[b.dataset.i].top.p)));
       $('wk-out').hidden = false;
+      offer();
+      if (linked) history.replaceState(null, '', `${home()}/route/${trip().join('/')}`);
     }
 
     function clear() {
       for (const k of ENDS) delete at[k], marks[k]?.remove(), delete marks[k], ($(`wk-${k}`).value = '');
       shown = 'more', pick(null), say(), work();
+      linked = false, ($('wk-way').hidden = true), $('wk-share').setAttribute('aria-expanded', 'false');
+      if (location.hash.includes('/route/')) history.replaceState(null, '', home());
     }
     function list() {
       const { stretches, footpaths, places, scale } = net(), streets = new Map();
@@ -375,6 +407,7 @@ const Walk = (() => {
     /** Runs when the panel opens and when the town changes while it is open. */
     async function start() {
       const a = area;
+      if (!a) return;
       if (!nets[a]) {
         say('route.loading');
         try {
@@ -388,6 +421,11 @@ const Walk = (() => {
         say();
       }
       dress(), list();
+      if (way) {
+        const link = way;
+        way = null;
+        return follow(link);
+      }
       for (const k of ENDS) if (!at[k]) named(k);
       at.from || pick('from');
     }
@@ -396,10 +434,12 @@ const Walk = (() => {
       $(`wk-${k}`).onchange = () => named(k);
       $(`wk-pick-${k}`).onclick = () => (pick(picking === k ? null : k), picking || say());
     }
-    for (const k of ['steps', 'unknown', 'ramps']) $(`wk-${k}`).onclick = e => (e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'), work());
+    for (const k of CHOICES) $(`wk-${k}`).onclick = e => (e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'), work());
     for (const k of ['more', 'short']) $(`wk-${k}`).onclick = () => ((shown = k), draw());
+    $('wk-share').onclick = () => (($('wk-way').hidden = !$('wk-way').hidden), $('wk-share').setAttribute('aria-expanded', !$('wk-way').hidden), offer());
     $('wk-clear').onclick = () => (clear(), pick('from'));
     $('walk').ontoggle = () => ($('walk').open ? start() : (paths.remove(), clear()));
+    if ($('walk').open) start();
     return {
       relabel() {
         for (const k of ENDS) if (at[k]) $(`wk-${k}`).value = at[k].label();

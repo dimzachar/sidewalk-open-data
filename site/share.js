@@ -21,6 +21,17 @@ const Share = (() => {
     return best && best[0] <= NEAR ? best[1] : null;
   }
 
+  /** Fills a box with a link, and a button that copies it. Gives back what writes the line under them. */
+  function offer(box, { T, esc }, url, id, label) {
+    box.innerHTML = `<label class="f" for="${id}-link">${label}</label><div class="pick"><input id="${id}-link" readonly value="${esc(url)}"><button id="${id}-copy">${T('sharing.copy')}</button></div><p id="${id}-msg" class="s" role="status"></p>`;
+    const field = box.querySelector('input'), line = box.querySelector('.s'), say = text => (line.textContent = text);
+    field.onfocus = () => field.select();
+    box.querySelector('button').onclick = async () => {
+      try { await navigator.clipboard.writeText(url); say(T('sharing.copied')); } catch { field.focus(); field.select(); say(T('sharing.copy_by_hand')); }
+    };
+    return say;
+  }
+
   // ---- the card's button, and what it opens
   let last, script;
   /** picture.js draws. It is fetched when the first visitor asks for a picture. */
@@ -32,12 +43,8 @@ const Share = (() => {
     if (!box.hidden) { box.hidden = true; b.setAttribute('aria-expanded', 'false'); return; }
     const url = link(p, t.part);
     box.hidden = false; b.setAttribute('aria-expanded', 'true');
-    box.innerHTML = `<label class="f" for="share-link">${T('sharing.link')}</label><div class="pick"><input id="share-link" readonly value="${esc(url)}"><button id="share-copy">${T('sharing.copy')}</button></div><p id="share-msg" class="s" role="status">${T('sharing.drawing')}</p><div id="share-pic"></div>`;
-    const say = text => { const e = box.querySelector('#share-msg'); if (e) e.textContent = text; }, field = box.querySelector('#share-link');
-    field.onfocus = () => field.select();
-    box.querySelector('#share-copy').onclick = async () => {
-      try { await navigator.clipboard.writeText(url); say(T('sharing.copied')); } catch { field.focus(); field.select(); say(T('sharing.copy_by_hand')); }
-    };
+    const say = offer(box, t, url, 'share', T('sharing.link'));
+    say(T('sharing.drawing')); box.insertAdjacentHTML('beforeend', '<div id="share-pic"></div>');
     let made;
     try { await drawer(); made = await Picture.make(t, p); } catch (e) { t.fault(e, 'drawing a street'); say(T('sharing.failed')); return; }
     const pic = box.querySelector('#share-pic');
@@ -50,5 +57,5 @@ const Share = (() => {
     const go = pic.querySelector('#share-send');
     if (go) go.onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') say(T('sharing.not_sent')); });
   }
-  return { hash, link, read, find, button, open };
+  return { hash, link, read, find, offer, button, open };
 })();
