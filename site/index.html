@@ -254,7 +254,7 @@ map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.ope
 L.control.scale({imperial:false}).addTo(map);
 for(const [n,z] of [['base',300],['roads',400],['names',460]]){map.createPane(n).style.zIndex=z}
 const rb=new Draw.Shapes({pane:'base',padding:.4}).addTo(map),rr=new Draw.Streets({pane:'roads',padding:.4,tolerance:7}).addTo(map),names=new Names({pane:'names',padding:.4}).addTo(map);map.getPane('names').style.pointerEvents='none';
-const off=new Set;let segs=[],sel,src={},greek={};
+const off=new Set;let segs=[],sel,opened=new Set,src={},greek={};
 const rg=(a,b)=>a==null?null:m(a===b?num(a,2):`${num(a,2)}–${num(b,2)}`);
 let zoom;const zoomer=()=>{zoom?.remove();zoom=L.control.zoom({zoomInTitle:T('zoom.in'),zoomOutTitle:T('zoom.out')}).addTo(map)};zoomer();
 const say=k=>{const e=$('msg');if(k){e.dataset.t=k;e.textContent=T(k)}else{delete e.dataset.t;e.textContent=''}};
@@ -269,10 +269,10 @@ let acc=[],spots=[];function paint(){const c={};for(const n of ['ink','sea','bld
  spots.forEach(({m,o})=>{if(mode!='fix'||skip.has(o.kind))return m.remove();m.addTo(map).setStyle({radius:o.kind=='bus_stop'?4:7,color:land,weight:2,fillColor:o.kind=='bus_stop'?c.planned:o.kind=='school'?ink:c.ped,opacity:1,fillOpacity:1})});
  rb.style({water:c.sea,pier:land,buildings:c.bld});
  // three lines for each stretch: the street, and its left and right sidewalk
- const key=new Map(M[mode].flatMap(k=>k[2].map(v=>[v,k[0]]))),at=v=>key.get(v??'?'),halves=sided(),looks=[],look={},as=(n,w,o=1)=>look[n+w+o]||=[c[n],w,o];
+ const key=new Map(M[mode].flatMap(k=>k[2].map(v=>[v,k[0]]))),at=v=>key.get(v??'?'),halves=sided(),looks=[],look={},as=(n,w,o=1)=>look[n+w+o]||=[c[n],w,o],band=Math.max(9,11/f); // 11 pixels at least, so that a long street can still be made out
  segs.forEach(({p},i)=>{const s=p===sel,two=halves&&(rr.has(i,1)||rr.has(i,2)),v=two?sides(p):[];
-  if(two)looks.push(s?as('ink',9,.35):null);
-  else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',7):off.has(k)||mode=='cond'&&self.Broken?.hides(p)?null:as(k,k=='unknown'?1.5:4))}
+  if(two)looks.push(s?as('ink',band,.7):opened.has(p)?as('ink',band,.35):null);
+  else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',7):off.has(k)||mode=='cond'&&self.Broken?.hides(p)?null:as(k,(k=='unknown'?1.5:4)*(opened.has(p)?2:1)))}
   for(const d of [0,1])looks.push(two&&rr.has(i,d+1)&&!off.has(at(v[d]))&&!(mode=='cond'&&self.Broken?.hides(p,d))?as(at(v[d]),s?3.4:2.3):null)});
  rr.style(looks,thick);names.style(ink,land)}
 const blocks=t=>{const S=src[t.source];return S?`<a href="${esc(S.url)}">${esc(el(S.title))}</a>`:''};
@@ -330,7 +330,10 @@ function show(p,fly){const f=p===sel&&$('card').querySelector('form'),typed=f&&f
  +(p.best_evidence=='unknown'?`<div class="un">${(town(p.settlement).partly?T('card.not_held'):T('card.nothing'))}</div>`:'')
  +`<dl><dt>${T('clear')}</dt><dd>${T(left(p).some(w=>w!=null)?'clear.obstacles':'clear.none')}</dd><dt>${T('confidence')}</dt><dd>${T('confidence.'+(p.confidence||'none'))}</dd>${p.osm_way?`<dt>${T('osm.line')}</dt><dd><a href="https://www.openstreetmap.org/way/${esc(p.osm_way)}">OpenStreetMap</a>${p.osm_last_edit?', '+T('osm.edited',{date:esc(p.osm_last_edit)}):''}</dd>`:''}</dl>`+report(p)+`${can('summary')?`<button id="street-print">${T(p.street_name?'paper.print':'paper.print_one')}</button>`:''}`;
  if(typed){const f=$('card').querySelector('form');[f.part.value,f.width.value,f.note.value,f.parentNode.open]=typed}
- if(fly){const all=segs.filter(s=>fly===2?s.p===p:s.p.street_name===p.street_name&&s.p.settlement===p.settlement);map.fitBounds(L.latLngBounds(all.flatMap(s=>s.p.xy.map(c=>[c[1],c[0]]))).pad(.4),{maxZoom:18.5})}
+ // a street opened by its name is shown whole and stays marked until another street is chosen
+ const all=fly?fly===2?[p]:segs.map(s=>s.p).filter(o=>o.street_name===p.street_name&&o.settlement===p.settlement):[];
+ if(fly||!opened.has(p))opened=new Set(all.length>1?all:[]);
+ if(fly)map.fitBounds(L.latLngBounds(all.flatMap(o=>o.xy.map(c=>[c[1],c[0]]))).pad(fly===2?.4:.1),{maxZoom:18.5});
  if(location.hash.includes('/'))history.replaceState(null,'',Share.hash(p,part)); // the address of a street follows the street
  features.street(p);paint()}
 const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));if(!r.ok)throw Error(u);return Data.unpack(await r.json())};
