@@ -60,6 +60,7 @@ def test_every_value_in_the_data_has_a_text():
     needed |= {f'{start}.{name}' for name in TOWNS for start in ('area', 'headline')}
     needed |= {f'part.{name}.{part}' for name, t in TOWNS.items() for part in t.get('parts', ())}
     needed |= {f"{start}.{t['about']}" for t in TOWNS.values() for start in ('lead', 'take.credits')}
+    needed |= {f'note.{name}' for name, t in TOWNS.items() if t['about'] == 'planned'}
     needed |= {f"place_name.{o['name']}" for o in PLACES if o['name'].isascii()}
     needed |= {f'{k}.{o[k]}' for o in ACCESS for k in ('markings', 'kerb', 'ramp', 'handrail') if o[k]}
     needed |= {f"condition.{p[f'survey_sidewalk_{k}_condition']}" for p in ATHENS for k in ('left', 'right') if p[f'survey_sidewalk_{k}_condition']}
