@@ -18,6 +18,7 @@ for binding in REPORTS BACKUPS; do
   fi
   [ -n "$id" ] || { echo "::error::There is no database $name"; exit 1; }
   cf d1 migrations apply "$id" --dir "migrations/${name#sidewalk-}"
+  [ "$binding" != REPORTS ] || reports=$id
   jq --arg id "$id" ".env.$binding.id = \$id" "$config" > "$config.new" && mv "$config.new" "$config"
 done
 jq --arg v "$sha" '.env.VERSION.value = $v' "$config" > "$config.new" && mv "$config.new" "$config"
@@ -44,8 +45,17 @@ healthy() {
     curl -fsS -m 30 "$url/" | grep -q 'vendor/leaflet/leaflet.js' &&
     [ "$(curl -fsS -m 60 "$url/segments.json" | jq length)" -gt 2000 ]
 }
+# send a report as a visitor would, find it in the database, and take it out again
+saves_reports() {
+  local note="deploy check $sha" segment
+  segment=$(curl -fsS -m 60 "$url/segments.json" | jq -r '.[0].id')
+  curl -fsS -m 20 -H "Origin: $url" -H 'Content-Type: application/json' -o /dev/null \
+    -d "$(jq -nc --arg s "$segment" --arg n "$note" '{segment: $s, part: "other", width: null, note: $n}')" "$url/api/report" || return 1
+  cf d1 query "$reports" --sql "DELETE FROM reports WHERE note = '$note' RETURNING 'found' AS row" | grep -q found
+}
 for _ in $(seq "${TRIES:-24}"); do
   if healthy 2>/dev/null; then
+    saves_reports || { echo "::error::The report form does not save"; break; }
     echo "$url is online with $sha"
     [ -z "${GITHUB_OUTPUT:-}" ] || echo "url=$url" >> "$GITHUB_OUTPUT"
     exit 0
