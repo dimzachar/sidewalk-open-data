@@ -2,7 +2,7 @@ import { env, exports } from "cloudflare:workers";
 import { applyD1Migrations } from "cloudflare:test";
 import { afterEach, beforeAll, beforeEach, expect, inject, it, vi } from "vite-plus/test";
 import { copyAndRestore } from "../../worker/backup.ts";
-import { LAYERS, note, PAGES, runChecks, TOWN_LAYERS } from "../../worker/checks.ts";
+import { LAYERS, note, PAGES, runChecks } from "../../worker/checks.ts";
 import ids from "../../worker/segment-ids.json" with { type: "json" };
 
 const SITE = "https://map.example";
@@ -89,7 +89,7 @@ it("notices a change in the municipality's data, but not in an outage", async ()
 	expect(await schools()).toMatchObject({ value: "35 features", previous: "33 features", failing_since: null, problem: null });
 	expect((await schools())?.changed_at).not.toBeNull();
 	const { results } = await env.REPORTS.prepare("SELECT name FROM checks").all();
-	expect(results.length).toBe(LAYERS.length + Object.keys(TOWN_LAYERS).length + Object.keys(PAGES).length);
+	expect(results.length).toBe(LAYERS.length + 2 + Object.keys(PAGES).length);
 });
 
 it("backs up every report and proves that the copy can be restored", async () => {

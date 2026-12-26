@@ -1,5 +1,11 @@
 {
  "sources": {
+  "chania": {
+   "title": "Street network of the mobility plan, Municipality of Chania",
+   "title_el": "Οδικό δίκτυο του ΣΒΑΚ, Δήμος Χανίων",
+   "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en",
+   "published": "2026-05-21"
+  },
   "heraklion": {
    "title": "Legal city blocks, Municipality of Heraklion",
    "title_el": "Οικοδομικά τετράγωνα, Δήμος Ηρακλείου",
@@ -11,12 +17,6 @@
    "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων",
    "url": "https://walkable.cityofathens.gr/",
    "published": "2024-03"
-  },
-  "chania": {
-   "title": "Street network of the mobility plan, Municipality of Chania",
-   "title_el": "Οδικό δίκτυο του ΣΒΑΚ, Δήμος Χανίων",
-   "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en",
-  "published": "2026-05-21"
   },
   "plastira": {
    "title": "Plastira street redevelopment study, as published by CNA",

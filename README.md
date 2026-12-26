@@ -1,13 +1,14 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Heraklion and Chania
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Heraklion, Chania and part of Chalandri
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens). So have [Chania](#chania) and, with planned widths only, [Heraklion](#heraklion).
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens), and so has Heraklion, with planned widths only, under [Heraklion](#heraklion).
 
 | Path | What it is |
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
-| `data/chania.csv`, `data/chania.geojson` | The Chania dataset |
+| `data/chalandri.csv`, `data/chalandri.geojson` | The Chalandri dataset, 53 city blocks of Kato Chalandri |
+| `data/chania.csv`, `data/chania.geojson` | The Chania dataset, see "Chania" |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
 | `data/published_widths.json` | Exact figures found in text sources, with links. Edit this to add figures, with each title, extent and note also in Greek (`_el`) |
@@ -53,7 +54,7 @@ Each night GitHub also prints the new reports, recent faults and changed checks 
 
 ## Rebuilding the dataset
 
-For Athens and Chania, see the usage at the top of `scripts/build_athens.py` and `scripts/build_chania.py`. For Agios Nikolaos and Elounda:
+For Athens, see the usage at the top of `scripts/build_athens.py`. For Agios Nikolaos and Elounda:
 
 Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` download the municipal layers themselves. `fetch_access.py` makes `access.geojson` and can be run on its own at any time.
 
@@ -166,6 +167,18 @@ On the page, `data/towns.json` says that Athens has only the sidewalk and road v
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 
+## Chalandri
+
+`python scripts/build_chalandri.py <cache_dir> data` makes one record per street stretch, 301 in all (12.3 km), from the layer `sw_walkability` ("Βαδισιμότητα") on the municipality's map server, services.chalandri.gr. **The layer covers 53 city blocks of Kato Chalandri. The centre and every other neighbourhood are unknown.** Both sidewalks have a width on 8.6 km and one on 3.2 km, mostly along the edge of the area, where only the inner side was mapped.
+
+- `outline_sidewalk_*_width_m`: the usual width in metres. It is the median of readings every 2 m across the sidewalk outline, kept only where they cover half of the stretch. The map is coloured by it.
+- `outline_sidewalk_*_widest_m`: the layer's own `a2_width_m`. For 583 of 586 outlines it equals, within 5 cm, the widest circle that fits inside, so it is the width at the widest point. Taken as the width of the street side, it would hide narrow stretches.
+- A blank side means that no outline lies beside it. The layer never says that a sidewalk is missing. Two outlines that it marks as not being a sidewalk are left out.
+- The layer has no survey date and does not say how the outlines were drawn. The municipality put the project on its committee's agenda for 2 April 2026, so the layer is probably from that year, but the data does not say so.
+- The layer's crossings, ramps and benches are not used: every row says there are none.
+
+`scripts/map_layer.py` holds the steps that towns with a map server share.
+
 ## Chania
 
 `scripts/build_chania.py` makes one record per street stretch, 3,110 in all, from layers of the municipality's map server, `gisservices.chania.gr`. Widths come from the street network of its mobility plan (`svak_lin_net_road_study_area`). They cover 820 stretches of main street, about 45 km. The other 125 km of streets are drawn with unknown widths. Streets that the layer calls unopened are left out.
@@ -232,9 +245,13 @@ Chania widths and street lines: Municipality of Chania, layers `svak_lin_net_roa
 
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
 
+Chalandri sidewalk outlines: Municipality of Chalandri, layer `sw_walkability`. The service states no fees and no access constraints. The national open data catalogue offers the same map server under CC BY 4.0 in its entries for the municipality's other layers, such as `gis-chalandri-wms-pezodromos`; it has no entry for this layer. Changed here: widths were read across the outlines and joined to OpenStreetMap streets.
+
 Heraklion planned widths: Municipality of Heraklion, layer [`herakliovect:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
 
 Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16, under the Open Database License (ODbL). A database derived from them must be shared under the same licence.
+
+Chalandri streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
 
 Steps, crossings, kerbs and bus stops: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
 
