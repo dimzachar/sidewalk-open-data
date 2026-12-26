@@ -165,6 +165,13 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - Narrow means under 1.5 m, or under 1.0 m where the town's own classes do not split at 1.5 m. Missing counts only where the source says so.
 - A new town needs only `data/places/<town>.json`. A town with `in_combined_file` `false` stays out, because the page joins widths to OpenStreetMap's stops.
 
+## Schools
+
+`scripts/build_schools.py` writes [`/schools`](https://sidewalk-map.q2wz0v.workers.dev/schools) in the same way: the schools where every street beside them has narrow or missing sidewalks on both sides.
+
+- All streets beside the grounds count, because nobody recorded where the gate is. The nearest street alone would list about twice as many, with schools that have a wide sidewalk or a pedestrian street on another side.
+- A school with one unknown street beside it, and no good one, is counted as unknown.
+
 ## Reading another study
 
 `scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF. When they are vector drawings, it finds the pages, reads the legend (colours, thicknesses, classes, scale, date) itself. It places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
