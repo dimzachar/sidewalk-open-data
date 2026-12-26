@@ -79,12 +79,13 @@ def limited(folder):
 
 def gaps(data=DATA, features=FEATURES):
     """(kind, where, what) for each gap."""
-    towns = {n[:-5]: read(f'{data}/towns/{n}')['map'] for n in sorted(os.listdir(f'{data}/towns'))}
+    all_of = {n[:-5]: read(f'{data}/towns/{n}') for n in sorted(os.listdir(f'{data}/towns'))}; towns = {t: x['map'] for t, x in all_of.items()}
     walk = [t for t, m in towns.items() if 'walk' in m['views']]
     tools = sorted({tool for m in towns.values() for tool in m.get('tools', []) if tool not in LONGER})
     for tool in tools:
-        without = [t for t in walk if tool not in towns[t].get('tools', [])]
-        if without: yield 'feature', tool, f'{len(walk) - len(without)} of {len(walk)} towns with sidewalk widths have it. Not yet: {", ".join(without)}'
+        without = [t for t in walk if tool not in towns[t].get('tools', []) and tool not in all_of[t].get('lacks', {})]      # `lacks` says why a town cannot have it
+        have = sum(tool in towns[t].get('tools', []) for t in walk)
+        if without: yield 'feature', tool, f'{have} of {len(walk)} towns with sidewalk widths have it. Not yet: {", ".join(without)}'
     for name, where in limited(features).items():
         could = [t for t, m in towns.items() if 'view' not in where or where['view'] in m['views']]; without = [t for t in could if t not in where['towns']]
         if without: yield 'feature', name, f'written for {", ".join(where["towns"])} only. Check which of these have what it reads: {", ".join(without)}'
