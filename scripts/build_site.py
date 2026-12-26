@@ -1,6 +1,7 @@
 """Build the published site: the page from site/ plus its data files made from the dataset.
 Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replaces out_dir)
-Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
+Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, worker/town-pages.json, and
+worker/miss-places.json with the only names that worker/misses.ts may count.
 """
 import html, json, os, re, shutil, sys
 import build_open_data, town_files
@@ -66,4 +67,8 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.js
     json.dump(town_files.pages(DATA), f)      # what the nightly checks open
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
+greece=town_files.municipalities(DATA)
+with open(f'{OUT}/greece-towns.json','w',encoding='utf8') as f:json.dump(greece,f,ensure_ascii=False,separators=(',',':'))      # what site/misses.js knows a missing town by
+with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.json'), 'w') as f:
+    json.dump({'municipalities':list(greece),'towns':list(towns)}, f)
 build_open_data.build(DATA, PAGE, OUT)      # the same widths for every town in one format, for other people's programs

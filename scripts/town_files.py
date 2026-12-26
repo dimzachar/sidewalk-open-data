@@ -63,6 +63,17 @@ def pages(data):
     """The pages that the nightly checks open for the towns."""
     return _joined({}, ((n, t.get('pages', {})) for n, t in files(data).items()), 'page')
 
+def municipalities(data):
+    """The names, in English and Greek, of every municipality whose sources were looked for (data/inventory/), on the map or not."""
+    found = {}
+    for n in sorted(os.listdir(f'{data}/inventory')):
+        if not n.endswith('.json'): continue
+        for m in _json(f'{data}/inventory/{n}'):
+            town = re.sub('[^a-z]+', '-', m['municipality'].lower()).strip('-')
+            if town in found: sys.exit(f'data/inventory/ has {m["municipality"]} twice.')
+            found[town] = [m['municipality'], m['municipality_el']]
+    return found
+
 def _features(page):
     """The texts of each feature that has a file of its own, site/text/<feature>.json. Every key starts with the feature's name, so two features never use the same one."""
     found = {}
