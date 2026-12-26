@@ -1,5 +1,11 @@
 {
  "sources": {
+  "nikaia-rentis": {
+   "title": "Legal city blocks, Municipality of Nikaia-Agios Ioannis Rentis",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη",
+   "url": "https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa",
+   "published": "2026-05-06"
+  },
   "piraeus": {
    "title": "Accessibility plan of the Municipality of Piraeus, deliverable 2, February 2024",
    "title_el": "Σχέδιο Αστικής Προσβασιμότητας Δήμου Πειραιά, παραδοτέο 2, Φεβρουάριος 2024",
@@ -18,6 +24,30 @@
    "url": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",
    "published": "2026-11-26"
   },
+  "ilion": {
+   "title": "Legal city blocks, Municipality of Ilion",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Ιλίου",
+   "url": "https://data.europa.eu/data/datasets/gis-ilion-wms-ilionvec-tsp_pol_oikodomika_tetragona",
+   "published": "2026-11-26"
+  },
+  "egaleo": {
+   "title": "Legal city blocks, Municipality of Egaleo",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αιγάλεω",
+   "url": "https://data.europa.eu/data/datasets/gis-egaleo-wms-gis-tsp_pol_ot",
+   "published": "2026-11-26"
+  },
+  "agia-paraskevi": {
+   "title": "Legal city blocks, Municipality of Agia Paraskevi",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αγίας Παρασκευής",
+   "url": "https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex",
+   "published": "2026-11-26"
+  },
+  "kalamata": {
+   "title": "Legal city blocks, Municipality of Kalamata",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Καλαμάτας",
+   "url": "https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot",
+   "published": "2026-11-26"
+  },
   "messolonghi": {
    "title": "Legal city blocks, Municipality of Messolonghi",
    "title_el": "Οικοδομικά τετράγωνα, Δήμος Μεσολογγίου",
@@ -29,12 +59,6 @@
    "title_el": "Οδικό δίκτυο του ΣΒΑΚ, Δήμος Χανίων",
    "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en",
    "published": "2026-05-21"
-  },
-  "kalamata": {
-   "title": "Legal city blocks, Municipality of Kalamata",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Καλαμάτας",
-   "url": "https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot",
-   "published": "2026-11-26"
   },
   "lamia": {
    "title": "Accessibility plan of the Municipality of Lamia, deliverable 1, map 10 (PDF page 152)",
@@ -83,6 +107,12 @@
    "title_el": "Σχέδιο Βιώσιμης Αστικής Κινητικότητας, παραδοτέο 2, σχέδια Χ.6 και Χ.7",
    "url": "https://www.agiosnikolaos.gr/svak-agiou-nikolaou/",
    "published": "2020-04"
+  },
+  "thessaloniki": {
+   "title": "Indicative topographic base map, Municipality of Thessaloniki",
+   "title_el": "Ενδεικτικό τοπογραφικό υπόβαθρο, Δήμος Θεσσαλονίκης",
+   "url": "https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb",
+   "published": "2026-03-04"
   }
  },
  "widths": [

@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { backUp } from "./backup.ts";
 import { runChecks } from "./checks.ts";
+import { serveMcp } from "./mcp.ts";
 import { addFault, addReport, recordFault } from "./visitors.ts";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -8,6 +9,9 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 /** The files of the map are served before this runs. Only what is not a file arrives here. */
 async function answer(request: Request): Promise<Response> {
 	const { pathname } = new URL(request.url);
+	if (pathname === "/mcp") {
+		return serveMcp(request);
+	}
 	if (pathname === "/api/health" && request.method === "GET") {
 		return health();
 	}
