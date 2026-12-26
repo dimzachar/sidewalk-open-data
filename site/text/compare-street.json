@@ -1,0 +1,37 @@
+{
+  "compare-street.street": {"en": "Compared with the rest of the town", "el": "Σε σύγκριση με την υπόλοιπη πόλη"},
+  "compare-street.walk": {
+    "en": "{w}. Of the sidewalks that are known here, {less} are in a narrower class and {more} in a wider one.",
+    "el": "{w}, με {less} των γνωστών πεζοδρομίων εδώ σε στενότερη κατηγορία και {more} σε φαρδύτερη."
+  },
+  "compare-street.plan": {
+    "en": "Width of the whole street, from the drawings and not from today’s sidewalks: <b>{w}</b>. Of the streets where it is known, {less} are in a narrower class and {more} in a wider one.",
+    "el": "Πλάτος όλου του δρόμου, από τα σχέδια και όχι από τα σημερινά πεζοδρόμια: <b>{w}</b>, με {less} των δρόμων όπου είναι γνωστό σε στενότερη κατηγορία και {more} σε φαρδύτερη."
+  },
+  "compare-street.road": {
+    "en": "Width of the road: <b>{w}</b>. Of the roads that are known here, {less} are in a narrower class and {more} in a wider one.",
+    "el": "Πλάτος οδοστρώματος: <b>{w}</b>, με {less} των γνωστών οδοστρωμάτων εδώ σε στενότερη κατηγορία και {more} σε φαρδύτερη."
+  },
+  "compare-street.under_1": {"en": "under 1%", "el": "κάτω από 1%"},
+  "compare-street.here": {"en": "this street", "el": "αυτός ο δρόμος"},
+  "compare-street.unknown": {"en": "The width is unknown, so it cannot be compared. The list shows the rest.", "el": "Το πλάτος είναι άγνωστο, οπότε δεν μπορεί να συγκριθεί. Η λίστα δείχνει τα υπόλοιπα."},
+  "compare-street.foot": {"en": "This is a pedestrian street or steps, so it has no sidewalk to compare.", "el": "Είναι πεζόδρομος ή σκαλοπάτια, οπότε δεν έχει πεζοδρόμιο για σύγκριση."},
+  "compare-street.nothing": {"en": "The map has no widths here to compare.", "el": "Ο χάρτης δεν έχει εδώ πλάτη για σύγκριση."},
+  "compare-street.known.walk": {"en": "The shares are by length: {n} of {all} km of street sides are known.", "el": "Τα ποσοστά είναι κατά μήκος: είναι γνωστά {n} από {all} χλμ. πλευρών δρόμου."},
+  "compare-street.known.plan": {"en": "The shares are by length: the width is known for {n} of {all} km of streets.", "el": "Τα ποσοστά είναι κατά μήκος: το πλάτος είναι γνωστό σε {n} από {all} χλμ. δρόμων."},
+  "compare-street.known.road": {"en": "The shares are by length: the width is known for {n} of {all} km of roads.", "el": "Τα ποσοστά είναι κατά μήκος: το πλάτος είναι γνωστό σε {n} από {all} χλμ. δρόμων."},
+  "compare-street.town": {"en": "Compared with the whole of this town’s map.", "el": "Η σύγκριση είναι με όλον τον χάρτη αυτής της πόλης."},
+  "compare-street.district": {"en": "Compared with the district on the map.", "el": "Η σύγκριση είναι με τη δημοτική κοινότητα του χάρτη."},
+  "compare-street.note.walk": {
+    "en": "These are total widths, not clear passage. A wider class than most does not mean that the sidewalk is wide enough.",
+    "el": "Είναι συνολικά πλάτη, όχι η ελεύθερη ζώνη όδευσης. Μια κατηγορία φαρδύτερη από τις περισσότερες δεν σημαίνει ότι το πεζοδρόμιο έχει αρκετό πλάτος."
+  },
+  "compare-street.note.plan": {
+    "en": "The street today may be wider or narrower. This town has no data here on how wide its sidewalks are.",
+    "el": "Ο δρόμος σήμερα μπορεί να είναι φαρδύτερος ή στενότερος. Για αυτή την πόλη δεν υπάρχουν εδώ στοιχεία για το πλάτος των πεζοδρομίων."
+  },
+  "compare-street.note.road": {
+    "en": "This is the road between the sidewalks. This town has no data here on how wide its sidewalks are.",
+    "el": "Είναι το οδόστρωμα ανάμεσα στα πεζοδρόμια. Για αυτή την πόλη δεν υπάρχουν εδώ στοιχεία για το πλάτος των πεζοδρομίων."
+  }
+}

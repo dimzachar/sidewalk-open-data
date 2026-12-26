@@ -8,8 +8,8 @@
    tests/test_whole_street.py works the same out again from the data. */
 const GAP = 300, SAY = 30, APART = 50; // metres: between pieces of one street, a gap worth saying, and between two carriageways
 const NORTH = 110950, SIDES = ['left', 'right'];
-const least = c => (c === 'none' ? -1 : '<≤'.includes(c[0]) ? 0 : parseFloat(c.replace(/[>≥]/, '')) + (c[0] === '>' ? 0.01 : 0));
-const inClass = w => (w === 0 ? 'none' : w < 1 ? '<1.0' : w < 1.5 ? '1.0-1.5' : w <= 2.1 ? '1.5-2.1' : w <= 3 ? '2.1-3.0' : '>3.0'); // as the map colours a width in metres
+export const least = c => (c === 'none' ? -1 : '<≤'.includes(c[0]) ? 0 : parseFloat(c.replace(/[>≥]/, '')) + (c[0] === '>' ? 0.01 : 0));
+export const inClass = w => (w === 0 ? 'none' : w < 1 ? '<1.0' : w < 1.5 ? '1.0-1.5' : w <= 2.1 ? '1.5-2.1' : w <= 3 ? '2.1-3.0' : '>3.0'); // as the map colours a width in metres
 const key = c => c.map(v => v.toFixed(5)).join(), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), metres = all => all.reduce((sum, s) => sum + s.m, 0);
 
 function toLine(p, [a, b]) {
