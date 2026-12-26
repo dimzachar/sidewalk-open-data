@@ -3,6 +3,7 @@ import { backUp } from "./backup.ts";
 import { runChecks } from "./checks.ts";
 import { visitorOf } from "./limits.ts";
 import { serveMcp } from "./mcp.ts";
+import { addMiss } from "./misses.ts";
 import { addFault, addReport, recordFault } from "./visitors.ts";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -18,6 +19,9 @@ async function answer(request: Request): Promise<Response> {
 	}
 	if (pathname === "/api/fault" && request.method === "POST") {
 		return addFault(request);
+	}
+	if (pathname === "/api/miss" && request.method === "POST") {
+		return addMiss(request);
 	}
 	const job = pathname === "/api/nightly/checks" ? "checks" : pathname === "/api/nightly/backup" ? "backup" : undefined;
 	const asksHealth = pathname === "/api/health" && request.method === "GET";

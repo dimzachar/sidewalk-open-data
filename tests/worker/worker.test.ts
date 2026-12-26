@@ -32,7 +32,7 @@ beforeAll(async () => {
 });
 beforeEach(async () => {
 	visitor += 1; // each test is another visitor, so the limit per minute starts again
-	await env.REPORTS.batch(["reports", "faults", "checks"].map((t) => env.REPORTS.prepare(`DELETE FROM ${t}`)));
+	await env.REPORTS.batch(["reports", "faults", "checks", "misses"].map((t) => env.REPORTS.prepare(`DELETE FROM ${t}`)));
 	await env.BACKUPS.batch(["backups", "restore_test"].map((t) => env.BACKUPS.prepare(`DELETE FROM ${t}`)));
 });
 afterEach(() => vi.restoreAllMocks());
@@ -147,6 +147,43 @@ it("runs each nightly job once a day, and says so when the backup fails", async 
 	vi.spyOn(crypto.subtle, "digest").mockImplementation(async () => crypto.getRandomValues(new Uint8Array(32)).buffer);
 	expect(await nightlyBackup()).toEqual([500, true]);
 	expect(await nightlyBackup()).toEqual([500, false]);
+});
+
+it("adds up what visitors look for in vain, one total a day for each place", async () => {
+	for (const body of [
+		{ kind: "town", place: "kavala" },
+		{ kind: "town", place: "kavala" },
+		{ kind: "search", place: "athens" },
+		{ kind: "route", place: "athens" },
+	]) {
+		expect((await post("miss", body)).status).toBe(204);
+	}
+	const { results } = await env.REPORTS.prepare("SELECT * FROM misses ORDER BY kind, place").all();
+	const day = new Date().toISOString().slice(0, 10);
+	expect(results).toEqual([
+		{ day, kind: "route", place: "athens", count: 1 },
+		{ day, kind: "search", place: "athens", count: 1 },
+		{ day, kind: "town", place: "kavala", count: 2 },
+	]);
+});
+
+it.each([
+	["typed text", { kind: "search", place: "Ermou 12" }],
+	["a town of the map as a missing one", { kind: "town", place: "athens" }],
+	["a kind that does not exist", { kind: "visitor", place: "athens" }],
+	["a place that is not text", { kind: "town", place: ["kavala"] }],
+	["nothing", {}],
+])("never counts %s", async (_, body) => {
+	expect((await post("miss", body)).status).toBe(400);
+	expect(await env.REPORTS.prepare("SELECT count(*) AS n FROM misses").first("n")).toBe(0);
+});
+
+it("counts nothing for other sites, and only ten a minute for one visitor", async () => {
+	const miss = { kind: "town", place: "kavala" };
+	expect((await post("miss", miss, { Origin: "https://elsewhere.example" })).status).toBe(403);
+	const answers = await Promise.all(Array.from({ length: 14 }, async () => (await post("miss", miss)).status));
+	expect(answers.filter((status) => status === 204).length).toBe(10);
+	expect(await env.REPORTS.prepare("SELECT count FROM misses").first("count")).toBe(10);
 });
 
 // last, because the Worker remembers for the rest of the day that it is full
