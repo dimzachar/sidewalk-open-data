@@ -430,9 +430,9 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  const choose=Towns.panel({script,towns,current:()=>area,planned:alone,T,both:k=>Object.values(TEXT[k]||{}),esc,get,fault:(e,at,told)=>{fault(e,at);if(!told)say('not_loaded')},open:go,openStreet:o=>land(o.town,o.part,()=>{const v=segs.map(s=>s.p).filter(p=>p.street_name===o.street&&p.settlement===o.town);return v.find(today)||v.find(plannedOnly)||v[0]},1)});$('part').onchange=e=>go(area,0,e.target.value);
 
  const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
- // a street found by name or by location: its place is opened first, then its card
+ // a street found by name or by location: its place is opened first, then its card. The address names a street that was looked up, for a reload or a copy, and never one found by location
  const today=p=>(p.best_evidence||'unknown')!='unknown',plannedOnly=p=>whole(p)||p.planned_source;
- const land=async(a,n,pick,fly)=>{if((set===null||a!==area||(n||null)!==part)&&!await go(a,1,n,fly===2))return;const p=pick();if(!p)return;show(p,fly);$('card').scrollIntoView();return p};
+ const land=async(a,n,pick,fly)=>{if((set===null||a!==area||(n||null)!==part)&&!await go(a,1,n,fly===2))return;const p=pick();if(!p)return;history.replaceState(null,'',fly===1?Share.hash(p,part):location.pathname);show(p,fly);$('card').scrollIntoView();return p};
  let you;const near=Find.locator({button:$('near-go'),status:$('near-msg'),T,get,fault,where:()=>[asked,sel?.id].join(),rows:async(a,n)=>sets[await open(a,n)].map(s=>s.p||s),open:async(n,at,rough)=>{const p=await land(n.town,n.part,()=>segs.find(s=>s.p.id===n.p.id)?.p,2);if(!p)return;
   you?.remove();you=L.marker([at[1],at[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'you',iconSize:[18,18]})}).addTo(map);map.fitBounds(L.latLngBounds(p.xy.map(c=>[c[1],c[0]])).extend(you.getLatLng()).pad(.4),{maxZoom:18.5});
   const text=[T('near.found',{n:Math.round(n.d)}),today(p)?['osm','estimated'].includes(p.best_evidence)&&T('near.unmeasured'):T(plannedOnly(p)?'near.planned':'near.unknown_width'),rough&&T('near.rough',{n:rough})].filter(Boolean).join(' ');
