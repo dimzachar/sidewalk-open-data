@@ -11,6 +11,13 @@ Read `README.md` first: it explains the data, the sources and how changes go onl
 
 A new width column needs its own source test. Do not loosen a test to make a change pass.
 
+## Text on the page
+
+The page is in Greek and English. Every text is in `site/text.json`, never in `site/index.html`. HTML asks for it with `data-t="key"`, scripts with `T('key', {n: 3})`. Write both languages, with the same figures. `tests/test_text.py` finds what is missing.
+
+- Greek terms: πεζοδρόμιο, οδόστρωμα, αποτύπωση (survey). Clear passage is always ελεύθερη ζώνη όδευσης, never the width of the sidewalk.
+- A new value in the data that the page shows, such as a surface, needs its own text.
+
 ## Changes
 
 - Work on a branch and open a pull request. Merging to `master` puts the change online.

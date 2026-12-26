@@ -1,35 +1,12 @@
 """Open the built site in a browser and use it."""
-import json, os
+import json, re
 from pathlib import Path
-import pytest
-from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).parent.parent / '_site'
-
-@pytest.fixture(scope='session')
-def browser():
-    with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
-        yield b
-        b.close()
-
-@pytest.fixture
-def visit(browser, site):
-    """Open the page. Only the site's own files may load, so the test proves that the map needs nobody else's server."""
-    contexts, url = [], site.url
-    def go(width=1280, height=800, block=None):
-        c = browser.new_context(viewport={'width': width, 'height': height}); contexts.append(c)
-        page = c.new_page(); page.problems = []
-        page.on('pageerror', lambda e: page.problems.append(str(e)))
-        page.on('response', lambda r: r.status >= 400 and page.problems.append(f'{r.status} {r.url}'))
-        page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) and not (block and block in r.request.url) else r.abort())
-        page.goto(url)
-        return page
-    yield go
-    for c in contexts: c.close()
+TEXT = json.loads((SITE.parent / 'site/text.json').read_text(encoding='utf8'))
 
 def ready(page):
-    page.wait_for_function("document.getElementById('msg').textContent !== 'Loading the map…'", timeout=30000)
+    page.wait_for_function("!document.getElementById('msg').dataset.t", timeout=30000)
     assert page.inner_text('#msg') == ''
     return page
 
@@ -60,7 +37,7 @@ def test_every_view_works_in_both_towns(visit):
     page = ready(visit())
     for town in ('elounda', 'agios-nikolaos'):
         page.click(f'#a-{town}')
-        for mode in ('walk', 'fix', 'road', 'src', 'steps'):
+        for mode in ('walk', 'fix', 'road', 'plan', 'src', 'steps'):
             page.click(f'#m-{mode}')
             assert page.locator('#keys .k').count() >= 5
             assert page.locator('#rank .rk').first.is_visible() == (mode == 'fix')
@@ -142,3 +119,68 @@ def test_a_broken_map_leaves_a_fault_to_read(visit, site):
 def test_the_nightly_backup_runs_and_restores(site):
     assert json.load(site.post('api/nightly/backup'))['ok']
     assert site.sql('reports', "SELECT value, problem FROM checks WHERE name = 'backup'") == [{'value': 'restored and compared', 'problem': None}]
+
+# --- Greek
+
+LATIN = re.compile(r"[A-Za-z]{2,}")
+NAMES = {'OpenStreetMap', 'Overture', 'Maps', 'Microsoft', 'GitHub', 'CSV', 'GeoJSON', 'CNA', 'poleodomia', 'drone', 'Open', 'Database', 'License', 'ODbL', 'English'}
+
+def english(page):
+    """Latin words the page shows, also in texts only read aloud, that are not a name."""
+    text = page.evaluate("""() => document.title + ' ' + document.querySelector('aside').innerText + ' ' +
+        [...document.querySelectorAll('[aria-label],[title],[placeholder]')].flatMap(e => ['aria-label', 'title', 'placeholder'].map(a => e.getAttribute(a) || '')).join(' ')""")
+    return set(LATIN.findall(text)) - NAMES
+
+def test_a_greek_browser_gets_everything_in_greek(visit):
+    page = ready(visit(locale='el-GR'))
+    assert page.get_attribute('html', 'lang') == 'el'
+    page.click('.rep summary')
+    assert '0,55' in page.inner_text('#card') and not english(page)
+    page.click('.rep form button')
+    assert page.inner_text('.rep form [role=status]') == TEXT['refused.empty']['el']
+    for town in ('elounda', 'agios-nikolaos'):
+        page.click(f'#a-{town}')
+        for mode in ('walk', 'fix', 'road', 'plan', 'src', 'steps'):
+            page.click(f'#m-{mode}')
+            assert not english(page), (town, mode)
+    page.click('#m-fix')
+    for i in range(0, 12, 2):
+        page.locator('#rank .rk').nth(i).click()
+        assert not english(page), i
+    page.click('#m-plan')
+    for i in range(0, 12, 3):
+        page.locator('#gaps .rk').nth(i).click()
+        assert not english(page), i
+    page.click('#m-steps')
+    for name in ('Βιτσίου', 'Παπανδρέου', 'Κούνδουρου'):
+        page.fill('#q', name); page.press('#q', 'Enter')
+        assert not english(page), name
+    for b in page.locator('#pub button:enabled').all():
+        b.click()
+        assert not english(page)
+    assert not page.problems
+
+def test_the_choice_of_language_is_remembered_and_keeps_your_place(visit):
+    page = ready(visit(locale='el-GR'))
+    page.click('#m-fix'); page.click('.rep summary'); page.fill('#rn', 'Στενό')
+    street = page.inner_text('#card h3')
+    page.click('#lang')
+    assert 'Where to fix first' in page.inner_text('#fix') and page.title() == TEXT['title']['en']
+    assert (page.inner_text('#card h3'), page.input_value('#rn')) == (street, 'Στενό')
+    page.reload(); ready(page)
+    assert page.get_attribute('html', 'lang') == 'en' and page.inner_text('#lang') == 'Ελληνικά'
+    assert not page.problems
+
+def test_greek_fits_on_a_phone(visit):
+    page = ready(visit(360, 780, locale='el-GR'))
+    for mode in ('fix', 'road', 'plan', 'src', 'steps', 'walk'):
+        page.click(f'#m-{mode}')
+        assert page.evaluate('document.documentElement.scrollWidth') <= 360
+        assert page.evaluate("[...document.querySelectorAll('aside button, dt')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.innerText)") == []
+
+def test_a_refused_report_is_explained_in_greek(visit):
+    page = ready(visit(locale='el-GR'))
+    page.click('.rep summary'); page.fill('#rn', 'x')
+    page.evaluate("document.querySelector('.rep form').dataset.id = 'nowhere'")
+    page.click('.rep form button')
+    page.get_by_text(TEXT['refused.street']['el']).wait_for()

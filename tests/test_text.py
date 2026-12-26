@@ -1,0 +1,77 @@
+"""The page's text: all of it in site/text.json, all of it in both languages, saying the same."""
+import json, re
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).parent.parent
+TEXT = json.loads((ROOT / 'site/text.json').read_text(encoding='utf8'), object_pairs_hook=lambda pairs: pairs)
+KEYS = [k for k, _ in TEXT]
+TEXT = {k: dict(v) for k, v in TEXT}
+PAGE = (ROOT / 'site/index.html').read_text(encoding='utf8')
+SCRIPTS = PAGE + ''.join(f.read_text(encoding='utf8') for f in sorted((ROOT / 'site').glob('*.js')))
+PUBLISHED = json.loads((ROOT / 'data/published_widths.json').read_text(encoding='utf8'))
+ROWS = [f['properties'] for f in json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']]
+ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/access.geojson').read_text(encoding='utf8'))['features']]
+PLACES = json.loads((ROOT / 'data/places.json').read_text(encoding='utf8'))
+# texts chosen by a value in the data, as T('start.' + value)
+FROM_DATA = {'class': 'road_class', 'surface': 'surface', 'outline': 'outline_check', 'thesis_note': 'thesis_2009_note', 'confidence': 'confidence', 'walk': 'left_side_is',
+             'plan': 'plan_state', 'today': 'today_basis'}
+
+numbers = lambda t: sorted(n.replace(',', '.') for n in re.findall(r'\d+(?:[.,]\d+)*', re.sub(r'<[^>]*>', '', t)))
+tags = lambda t: sorted(re.findall(r'<[^>]*>', t))
+holes = lambda t: sorted(re.findall(r'\{\w+\}', t))
+
+def same(en, el, where):
+    """Both languages are there, with the same figures, links and places to fill in."""
+    assert en and en.strip(), f'{where} has no English text'
+    assert el and el.strip(), f'{where} has no Greek text'
+    assert (numbers(en), tags(en), holes(en)) == (numbers(el), tags(el), holes(el)), where
+
+def test_every_text_is_in_both_languages_and_says_the_same():
+    assert len(KEYS) == len(set(KEYS)), 'a key is there twice'
+    for k, v in TEXT.items():
+        assert set(v) == {'en', 'el'}, k
+        same(v['en'], v['el'], k)
+        assert k == 'language.other' or v['en'] in ('{w} m',) or re.search('[α-ωά-ώ]', v['el'], re.I), f'{k} is not Greek'
+
+def test_published_figures_are_described_in_both_languages():
+    for name, s in PUBLISHED['sources'].items():
+        same(s['title'], s.get('title_el'), name)
+    for w in PUBLISHED['widths']:
+        for k in ('extent', 'note'):
+            if w.get(k):
+                same(w[k], w.get(f'{k}_el'), (w['street'], w['status'], k))
+    # the page finds the Greek of a note in the dataset by its English
+    notes = {w['note'] for w in PUBLISHED['widths']}
+    assert not {p[k] for p in ROWS for k in ('existing_note', 'planned_note') if p[k]} - notes
+
+def test_every_value_in_the_data_has_a_text():
+    needed = {f'{start}.{p[column]}' for p in ROWS for start, column in FROM_DATA.items() if p[column]}
+    needed |= {f"walk.{p['right_side_is']}" for p in ROWS}
+    needed |= {f"place_name.{o['name']}" for o in PLACES if o['name'].isascii()}
+    needed |= {f'{k}.{o[k]}' for o in ACCESS for k in ('markings', 'kerb', 'ramp', 'handrail') if o[k]}
+    assert not needed - set(TEXT)
+
+def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
+    html = set(re.findall(r'data-t(?:-[a-z-]+)?="([^"$]+)"', SCRIPTS))
+    assert not (html | set(re.findall(r"\b(?:T|say)\('([^']+)'[,)]", SCRIPTS))) - set(TEXT)
+    starts = tuple(re.findall(r"'([a-z_.]+\.)'\+", SCRIPTS)) + ('key.',)     # T('start.'+value)
+    assert [k for k in TEXT if k not in html and f"'{k}'" not in SCRIPTS and not k.startswith(starts)] == []
+
+def test_the_page_itself_holds_no_text():
+    found = []
+    class Page(HTMLParser):
+        code = False
+        def handle_starttag(self, tag, attrs):
+            self.code = tag in ('script', 'style')
+            found.extend(v for k, v in attrs if k in ('aria-label', 'title', 'placeholder', 'alt') and v)
+        def handle_endtag(self, tag): self.code = False
+        def handle_data(self, data):
+            if not self.code and re.search(r'[^\W\d_]', data): found.append(data.strip())
+    Page().feed(PAGE)
+    assert found == [], 'move this text to site/text.json'
+
+def test_the_worker_refuses_with_reasons_the_page_can_explain():
+    given = re.findall(r'reply\(\s*"(\w+)",\s*"([^"]+)"', (ROOT / 'worker/visitors.ts').read_text(encoding='utf8'))
+    given = {code: text for code, text in given if code != 'nothing'}     # only a fault is refused like this, and nobody sees it
+    assert given == {k.removeprefix('refused.'): v['en'] for k, v in TEXT.items() if k.startswith('refused.')}

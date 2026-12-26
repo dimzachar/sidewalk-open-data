@@ -178,8 +178,12 @@ def test_clear_passage_is_never_filled_in():
     assert not bad(lambda p: 'clear_passage_m' in p and p['clear_passage_m'] is None)
 
 def test_no_text_claims_the_clear_passage_rule_is_met():
-    texts = [(ROOT / 'site/index.html').read_text(encoding='utf8')] + [str(v) for p in ROWS for k, v in p.items() if k.endswith('_note') and v]
+    texts = [t for both in load('../site/text.json').values() for t in both.values()]
+    texts += [str(v) for p in ROWS for k, v in p.items() if k.endswith('_note') and v]
+    texts += [v for x in (*PUBLISHED['widths'], *PUBLISHED['sources'].values()) for k, v in x.items() if k.startswith(('note', 'title', 'extent'))]
+    rule = r'clear.passage|1\.50? m rule|ελεύθερη ζώνη|ελεύθερης ζώνης|κανόνα'
+    met = r'\b(meets?|pass(es)?|compl(y|ies|iant)|satisf(y|ies)|fulfils?|τηρ(εί|ούν)|πληρ(οί|ούν)|ικανοποι(εί|ούν)|συμμορφών\w+|καλύπτ(ει|ουν)|περν(ά|άει|ούν))\b'
     for t in texts:
-        for s in re.split(r'(?<=[.!?])\s|</p>|\n', re.sub(r'</?b>|<a [^>]*>|</a>', '', t)):
-            if re.search(r'clear.passage|1\.50? m rule', s, re.I) and re.search(r'\b(meets?|pass(es)?|compl(y|ies|iant)|satisf(y|ies)|fulfils?)\b', s, re.I):
-                assert re.search(r'\b(not|no|never|neither)\b', s, re.I), s
+        for s in re.split(r'(?<=[.!?])(?<!\bμ\.)\s|</p>|\n', re.sub(r'</?b>|<a [^>]*>|</a>', '', t)):
+            if re.search(rule, s, re.I) and re.search(met, s, re.I):
+                assert re.search(r'\b(not|no|never|neither|δεν|όχι|ούτε|κανένα)\b', s, re.I), s
