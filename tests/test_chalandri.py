@@ -1,5 +1,5 @@
 """Chalandri: widths read from the municipality's sidewalk outlines, for one part of the municipality only."""
-from conftest import choose
+from conftest import choose, views
 import csv, json
 import town_files
 from pathlib import Path
@@ -51,7 +51,7 @@ def test_the_page_says_that_this_is_one_part_of_chalandri(visit):
     share = round(100 * sum(m for m, w in sides if w < 1.5) / sum(m for m, _ in sides))
     assert page.inner_text('#ttl').startswith(f'In Kato Chalandri, {share}%') and colours(page) > 4
     assert 'the rest of the municipality are unknown' in page.inner_text('#lead')
-    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Fix first']
+    assert {'walk', 'fix'} <= views(page)
     for hidden in ('#sum', '#walk', '#about-crete', '#about-athens', '#parts'): assert page.locator(hidden).is_hidden()
     keys = page.inner_text('#keys')
     assert '1.5–2.1 m' in keys and 'No sidewalk' not in keys

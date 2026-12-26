@@ -14,6 +14,8 @@ A new town gets files of its own and changes no shared one: see "Adding a town" 
 
 A new width column needs its own source test. Do not loosen a test to make a change pass.
 
+A test of one town or feature never lists everything the page has, such as all its views or towns, because the next pull request adds one. Ask only for what the test is about, as in `{'walk', 'fix'} <= views(page)`.
+
 ## Text on the page
 
 The page is in Greek and English. A new feature puts its texts in a file of its own, `site/text/<feature>.json`, with keys that start with `<feature>.`, so that pull requests made at the same time never meet. A text about one town is in `data/towns/<town>.json`. `site/text.json` holds the older texts and those that features share. No text is in `site/index.html`. HTML asks for it with `data-t="key"`, scripts with `T('key', {n: 3})`. Write both languages, with the same figures. `tests/test_text.py` finds what is missing.
@@ -23,7 +25,7 @@ The page is in Greek and English. A new feature puts its texts in a file of its 
 
 ## Changes
 
-- Work on a branch and open a pull request. A branch is tested only through its pull request. Merging to `master` puts the change online.
+- Work on a branch and open a pull request. A branch is tested only through its pull request. GitHub refuses the merge until the check `test` is green and the branch holds the newest `master`. Merging to `master` puts the change online.
 - Run the build and the tests from `README.md` before pushing. In a cloud session with a browser already installed, set `CHROMIUM_PATH=/opt/pw-browsers/chromium` instead of running `playwright install`.
 - Do not edit `_site/` or `.cloudflare/`. Change `site/`, `data/`, `scripts/` or `worker/`.
 - `data/segments.csv` and `data/segments.geojson` hold the same data. Let the scripts write both.
