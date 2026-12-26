@@ -24,7 +24,7 @@ def deploy(tmp_path):
         def log_message(self, *a): pass
         def do_GET(self):
             self.send_response(200); self.end_headers()
-            body = {'/api/health': json.dumps(live), '/': '<script src="vendor/leaflet/leaflet.js">\n' + 'text\n' * 15000, '/segments.json': json.dumps([{'id': 'x-0000'}] * 2460)}[self.path].encode()
+            body = {'/api/health': json.dumps(live), '/': '<script src="vendor/leaflet/leaflet.js">\n' + 'text\n' * 15000, '/segments.json': json.dumps({'n': 2460, 'cols': {'id': ['x-0000'] * 2460}})}[self.path].encode()
             for i in range(0, len(body), 16384):        # in pieces, as over a real connection
                 self.wfile.write(body[i:i + 16384]); self.wfile.flush(); time.sleep(.02)
         def do_POST(self):

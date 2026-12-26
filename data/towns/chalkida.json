@@ -4,6 +4,7 @@
   "en": "Chalkida",
   "el": "της Χαλκίδας"
  },
+ "compare": {"area": "centre"},
  "map": {
   "file": "chalkida",
   "start": [

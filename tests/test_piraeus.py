@@ -1,5 +1,5 @@
 """Piraeus: the plan's own readings on the blocks it inspected, and a page that never turns them into more than that."""
-from conftest import choose
+from conftest import choose, find, views
 import csv, json
 import town_files
 from pathlib import Path
@@ -62,7 +62,7 @@ def opened(page, name='Piraeus'):
 def test_a_visitor_sees_the_width_left_at_obstacles(visit):
     page = opened(ready(visit()))
     assert page.get_attribute('#m-obstacles', 'aria-pressed') == 'true'
-    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Roads', 'At obstacles']
+    assert {'walk', 'fix', 'road', 'obstacles'} <= views(page)
     assert page.inner_text('#ttl') == f'In Piraeus, {sum(w < 1.5 for w in MEASURED)} of {len(MEASURED)} measured sidewalks narrow to under 1.5 m at an obstacle'
     assert f'On {MEASURED.count(0)} of them' in page.inner_text('#share') and 'rest of Piraeus is unknown' in page.inner_text('#share')
     assert page.locator('#keys .k').count() == 5 and colours(page) > 4
@@ -70,16 +70,16 @@ def test_a_visitor_sees_the_width_left_at_obstacles(visit):
     for mode in ('walk', 'road'):
         page.click(f'#m-{mode}'); assert colours(page) > 2, mode
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m wide')")
-    assert page.locator('.views button:visible').count() == 6 and not page.problems
+    assert {'walk', 'fix', 'road', 'plan', 'src', 'steps'} <= views(page) and not page.problems
 
 def test_a_card_keeps_total_width_and_width_at_obstacles_apart(visit):
     page = opened(ready(visit()))
-    page.fill('#q', 'Ξενοκράτους'); page.press('#q', 'Enter')
+    find(page, 'Ξενοκράτους')
     page.wait_for_function("document.querySelector('#card h3').textContent.includes('Ξενοκράτους')")
     card = page.inner_text('#card')
     assert 'Total width' in card and 'nothing left' in card and '0.8 m' in card and 'PDF page 175' in card
     assert page.locator('#card dt:text-is("Clear passage") + dd').inner_text() == 'measured only at the obstacles above, not along the whole block'
-    page.fill('#q', 'Ηρώων Πολυτεχνείου'); page.press('#q', 'Enter')
+    find(page, 'Ηρώων Πολυτεχνείου')
     page.wait_for_function("document.querySelector('#card h3').textContent.includes('Ηρώων')")
     assert 'does not mean no obstacle' in page.inner_text('#card') and not page.problems
 

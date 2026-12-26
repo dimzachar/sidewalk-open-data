@@ -1,5 +1,5 @@
 """Lamia: the classes of the accessibility plan on the right side of each street, and nothing the plan does not say."""
-from conftest import choose
+from conftest import choose, find, views
 import csv, json
 import town_files
 from collections import Counter
@@ -77,18 +77,18 @@ def test_a_visitor_opens_lamia(visit):
     page = open_lamia(ready(visit()))
     km = metres(); poor = km['none'] + km['<1.5']
     assert f"{round(100 * poor / sum(v for k, v in km.items() if k not in (None, 'pedestrian')))}%" in page.inner_text('#ttl')
-    assert colours(page) > 4 and page.locator('.views button:visible').count() == 0      # its only view needs no choice
+    assert colours(page) > 4 and {'walk', 'fix'} <= views(page)
     for part in ('#sum', '#walk', '#parts', '#about-athens', '#about-crete'): assert page.locator(part).is_hidden()
     assert page.locator('#about-lamia').is_visible() and 'non-commercial' in page.inner_text('#credits')
     card = page.inner_text('#card')
     assert 'plan of June 2023' in card and 'not measured' in card and page.locator('#card a[href*="lamia.gr"]').count() == 1
     assert page.locator('#card dt:text-is("Road") + dd').inner_text() == 'No width found'
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
-    assert page.locator('.views button:visible').count() == 6 and not page.problems
+    assert {'walk', 'fix', 'road', 'plan', 'src', 'steps'} <= views(page) and not page.problems
 
 def test_a_street_of_lamia_is_found_by_name(visit):
     page = open_lamia(ready(visit()))
-    page.fill('#q', 'Αγίας Παρασκευής'); page.press('#q', 'Enter')
+    find(page, 'Αγίας Παρασκευής')
     page.wait_for_function("document.querySelector('#card h3').textContent.includes('Αγίας Παρασκευής')")
     assert not page.problems
 
