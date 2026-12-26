@@ -1,5 +1,11 @@
 {
  "sources": {
+  "heraklion": {
+   "title": "Legal city blocks, Municipality of Heraklion",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Ηρακλείου",
+   "url": "https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot",
+   "published": "2026-05-21"
+  },
   "athens": {
    "title": "Walkable Athens, survey by NTUA for the Municipality of Athens",
    "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων",
