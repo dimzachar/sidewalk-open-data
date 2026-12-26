@@ -11,6 +11,7 @@ shift 2; echo "$*" >> calls
 case "$*" in
   "d1 list"*) cat databases.json ;;
   "d1 create"*) echo "[{\\"name\\":\\"$4\\",\\"uuid\\":\\"id-$4\\"}]" > databases.json ;;
+  "d1 query"*) [ ! -f reported ] || echo '[{"results":[{"row":"found"}]}]' ;;
   "workers deployments list"*) cat deployments.json ;;
   "deploy"*) [ ! -f refuse ] || exit 1; [ ! -f partly ] || { echo '[{"versions":[{"version_id":"new","percentage":100}]}]' > deployments.json; exit 1; }; echo "Deployed https://sidewalk-map.example.workers.dev" ;;
 esac
@@ -23,7 +24,12 @@ def deploy(tmp_path):
         def log_message(self, *a): pass
         def do_GET(self):
             self.send_response(200); self.end_headers()
-            self.wfile.write({'/api/health': json.dumps(live), '/': '<script src="vendor/leaflet/leaflet.js">', '/segments.json': json.dumps([0] * 2460)}[self.path].encode())
+            self.wfile.write({'/api/health': json.dumps(live), '/': '<script src="vendor/leaflet/leaflet.js">', '/segments.json': json.dumps([{'id': 'x-0000'}] * 2460)}[self.path].encode())
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+            ok = self.path == '/api/report' and body['segment'] == 'x-0000' and SHA in body['note'] and not (tmp_path / 'full').exists()
+            if ok: (tmp_path / 'reported').touch()
+            self.send_response(201 if ok else 500); self.end_headers()
     server = http.server.HTTPServer(('127.0.0.1', 0), Live); threading.Thread(target=server.serve_forever, daemon=True).start()
     (tmp_path / CONFIG).parent.mkdir(parents=True)
     (tmp_path / CONFIG).write_text(json.dumps({'env': {'VERSION': {'value': 'dev'}, 'REPORTS': {'name': 'sidewalk-reports'}, 'BACKUPS': {'name': 'sidewalk-backups'}}}))
@@ -65,3 +71,8 @@ def test_a_half_finished_upload_is_rolled_back(deploy):
     (deploy.dir / 'partly').touch()
     code, log, calls = deploy(ok=True, version=SHA)
     assert code == 1 and 'Went back' in log and f'"version_id":"{OLD}"' in calls
+
+def test_a_version_that_cannot_save_reports_is_rolled_back(deploy):
+    (deploy.dir / 'full').touch()
+    code, log, calls = deploy(ok=True, version=SHA)
+    assert code == 1 and 'does not save' in log and 'deployments create' in calls
