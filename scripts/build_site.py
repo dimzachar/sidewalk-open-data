@@ -15,7 +15,7 @@ def packed(x):
     xy=x['geometry']['coordinates'];p['xy']=xy
     l=LineString([f(*c) for c in xy])
     for s,k in((1,'left'),(-1,'right')):
-        if p.get(f'survey_sidewalk_{k}_class_m') or f'survey_sidewalk_{k}_min_m' in p:
+        if p.get(f'survey_sidewalk_{k}_class_m') or f'survey_sidewalk_{k}_min_m' in p or p.get(f'outline_sidewalk_{k}_width_m'):
             q=l.offset_curve(3.4*s)
             q=max(getattr(q,'geoms',[q]),key=lambda a:a.length)
             if not q.is_empty: p['x'+k[0]]=[[round(v,6) for v in g(*c)] for c in q.simplify(.2).coords]

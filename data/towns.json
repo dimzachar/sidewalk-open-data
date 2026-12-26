@@ -10,6 +10,7 @@
    "6": [[38.0010, 23.7370], 16],
    "7": [[37.9925, 23.7560], 16]},
   "bounds": [[37.935, 23.67], [38.045, 23.80]], "views": ["walk", "road"], "tools": [], "walk_classes": "metre", "about": "athens", "source": "athens", "surveyed": "2022", "download": "athens"},
+ "chalandri": {"file": "chalandri", "start": [[38.0143, 23.7955], 16], "bounds": [[37.995, 23.77], [38.035, 23.82]], "views": ["walk"], "tools": [], "walk_classes": "outline", "about": "chalandri", "layer": "https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&request=GetCapabilities&version=2.0.0", "download": "chalandri"},
  "heraklion": {"file": "heraklion", "start": [[35.3385, 25.1330], 16], "bounds": [[35.28, 25.07], [35.37, 25.21]], "views": ["plan"], "tools": [], "about": "heraklion", "source": "heraklion", "download": "heraklion"},
  "piraeus": {"file": "piraeus", "start": [[37.9475, 23.6460], 14], "bounds": [[37.92, 23.61], [37.97, 23.68]], "views": ["obstacles", "walk", "road"], "tools": [], "walk_classes": "exact", "about": "piraeus", "source": "piraeus", "surveyed": "2023", "download": "piraeus"}
 }
