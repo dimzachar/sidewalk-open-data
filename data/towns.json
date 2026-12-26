@@ -9,5 +9,6 @@
    "5": [[38.0190, 23.7345], 16],
    "6": [[38.0010, 23.7370], 16],
    "7": [[37.9925, 23.7560], 16]},
-  "bounds": [[37.935, 23.67], [38.045, 23.80]], "views": ["walk", "road"], "tools": [], "walk_classes": "metre", "about": "athens", "source": "athens", "surveyed": "2022", "download": "athens"}
+  "bounds": [[37.935, 23.67], [38.045, 23.80]], "views": ["walk", "road"], "tools": [], "walk_classes": "metre", "about": "athens", "source": "athens", "surveyed": "2022", "download": "athens"},
+ "lamia": {"file": "lamia", "names": "lamia-names", "start": [[38.8985, 22.4330], 16], "bounds": [[38.872, 22.40], [38.932, 22.47]], "views": ["walk"], "tools": [], "walk_classes": "access", "about": "lamia", "source": "lamia", "surveyed": "2023", "download": "lamia"}
 }
