@@ -20,14 +20,14 @@ env:
   CF_SEND_TELEMETRY: 'false'
 
 jobs:
-  # The page is tested on three machines at the same time, a third of the tests on each
+  # The page is tested on six machines at the same time, a sixth of the tests on each
   part:
-    name: test ${{ matrix.part }}/3
+    name: test ${{ matrix.part }}/6
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       matrix:
-        part: [1, 2, 3]
+        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -48,7 +48,7 @@ jobs:
         run: npm test
       - run: python -m pytest -q --durations=10
         env:
-          SHARD: ${{ matrix.part }}/3
+          SHARD: ${{ matrix.part }}/6
       # a tested build itself is what goes online
       - if: github.ref == 'refs/heads/master' && matrix.part == 1
         uses: actions/upload-artifact@v7
