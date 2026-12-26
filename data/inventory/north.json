@@ -250,7 +250,7 @@
   "municipality_el": "Σέρρες",
   "regional_unit": "Serres",
   "population_2021": 73847,
-  "status": "summary only",
+  "status": "official data found, reuse not allowed",
   "sources": [
    {
     "title": "Σχέδιο Αστικής Προσβασιμότητας, Π2",
@@ -261,10 +261,10 @@
      "sidewalk"
     ],
     "form": "text",
-    "date": null,
-    "terms": "none found",
-    "checked": "page read",
-    "note": "Written sidewalk width classes (up to 1.5, 1.5-2.05, over 2.05 m) for the streets of the accessibility routes, about 25 streets, some with end points. No drawing seen. The best text source in the region if a few streets are worth adding by hand."
+    "date": "2023",
+    "terms": "https://www.serres.gr/oroi-chrisis/ : personal use only; copying, changing, derived works and databases need the written consent of the municipality",
+    "checked": "opened",
+    "note": "Written sidewalk width classes (up to 1.5, 1.5-2.05, over 2.05 m) for the streets of the accessibility routes, about 25 streets, often by side and with end points. No drawing."
    },
    {
     "title": "SUMP Serres",
@@ -276,7 +276,7 @@
     ],
     "form": "text",
     "date": "2020-01",
-    "terms": "none found",
+    "terms": "https://www.serres.gr/oroi-chrisis/ : personal use only; copying, changing, derived works and databases need the written consent of the municipality",
     "checked": "page read",
     "note": "23.1% of sidewalks have a gross width that meets the specifications."
    }
@@ -284,10 +284,7 @@
   "looked_at": [
    "https://www.serres.gr/svak/"
   ],
-  "needs_host": [
-   "serres.gr",
-   "www.serres.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -563,7 +560,7 @@
     "date": null,
     "terms": "none found",
     "checked": "search result only",
-    "note": "The volume on existing conditions, linked from the municipality's own mobility plan page. Not opened: the web reader failed on it."
+    "note": "The volume on existing conditions, linked from the municipality's own mobility plan page. The host's robots rules refuse automated reading, so it was left alone. A person can download it."
    }
   ],
   "looked_at": [
@@ -571,9 +568,7 @@
    "search: Βέροια ΣΒΑΚ Π.2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης veria.gr Svak",
    "https://www.veria.gr/σβακ-δήμου-βέροιας/ (links the plan's nine files)"
   ],
-  "needs_host": [
-   "dimosverias.spaints.xyz"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -581,28 +576,27 @@
   "municipality_el": "Πέλλα (Γιαννιτσά)",
   "regional_unit": "Pella",
   "population_2021": 56918,
-  "status": "unreachable",
+  "status": "summary only",
   "sources": [
    {
     "title": "Mobility plan site",
-    "url": "https://svak.giannitsa.gr/home/",
+    "url": "https://svak.giannitsa.gr/?page_id=152",
     "page": null,
     "kind": "mobility plan",
     "covers": [],
-    "form": "unknown",
+    "form": "text",
     "date": null,
     "terms": "none found",
-    "checked": "search result only",
-    "note": "The site did not answer the web reader."
+    "checked": "opened",
+    "note": "17 files opened. Only a pie chart of pedestrian street widths for the whole town, and target widths in the action plan."
    }
   ],
   "looked_at": [
    "search: ΣΒΑΚ Έδεσσα Γιαννιτσά Πέλλα Νάουσα Αλεξάνδρεια Κιλκίς Πολύγυρος παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης",
-   "search: Δήμος Πέλλας Γιαννιτσά ΣΒΑΚ παραδοτέο πεζοδρόμια πλάτος giannitsa.gr"
+   "search: Δήμος Πέλλας Γιαννιτσά ΣΒΑΚ παραδοτέο πεζοδρόμια πλάτος giannitsa.gr",
+   "https://svak.giannitsa.gr/ (all pages and documents)"
   ],
-  "needs_host": [
-   "svak.giannitsa.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -624,7 +618,7 @@
     "date": null,
     "terms": "none found",
     "checked": "search result only",
-    "note": "Layers v_tsp_pol_ot, v_tsp_lin_ot_oikodomiki and roa_lin_odiko_diktyo_gps_2024 are listed on data.europa.eu. The first would give planned whole-street width. The service was allowed here but answered 504 (gateway time-out)."
+    "note": "Layers v_tsp_pol_ot, v_tsp_lin_ot_oikodomiki and roa_lin_odiko_diktyo_gps_2024 are listed on data.europa.eu. The first would give planned whole-street width. The service was allowed here but answered with error 502 or 504 on every try."
    }
   ],
   "looked_at": [
@@ -678,16 +672,14 @@
     "date": null,
     "terms": "none found",
     "checked": "search result only",
-    "note": "The site did not answer the web reader."
+    "note": "The site shows a check for robots before every page, so it was left alone. A person can look at the page."
    }
   ],
   "looked_at": [
    "https://edessaiki.gr/archives/7793 (no widths)",
    "search: ΣΒΑΚ Έδεσσα Γιαννιτσά Πέλλα Νάουσα Αλεξάνδρεια Κιλκίς Πολύγυρος παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης"
   ],
-  "needs_host": [
-   "www.dimosedessas.gov.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
