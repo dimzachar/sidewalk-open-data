@@ -26,7 +26,7 @@ def counted(page, n=1):
         page.wait_for_timeout(100)
     return [json.loads(s) for s in page.sent]
 
-@pytest.mark.parametrize('typed, town', [('Καβάλα', 'kavala'), ('kavala', 'kavala'), ('ΚΑΒΑΛΑ', 'kavala'), ('Nea Smyrni', 'nea-smyrni')])
+@pytest.mark.parametrize('typed, town', [('Καβάλα', 'kavala'), ('kavala', 'kavala'), ('ΚΑΒΑΛΑ', 'kavala'), ('Nea Smyrni', 'nea-smyrni'), ('Ermou Kavala', 'kavala')])
 def test_a_town_that_is_not_on_the_map_is_counted_by_its_name_in_our_list(counting, typed, town):
     page = counting(); page.fill('#town', typed); page.press('#town', 'Tab')
     assert counted(page) == [{'kind': 'town', 'place': town}] and not page.problems

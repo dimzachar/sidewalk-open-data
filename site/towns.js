@@ -44,8 +44,11 @@ const Towns = (() => {
 
     // what is looked for in vain is counted by misses.js, which comes with the first letter typed
     let misses;
-    const watch = () => (misses ? misses.type(box.value) : script('misses.js').then(() => { misses ||= Misses.search({ current: () => current() || 'greece', result: typed => streets.ready() && {
-      towns: all().filter(a => matches(typed, titles(a))).length, streets: streets.search(typed, current(), titles).streets.length, missing: streets.missing(typed)?.id } }); misses.type(box.value); }).catch(() => {}));
+    const watch = () => (misses ? misses.type(box.value) : script('misses.js').then(() => { misses ||= Misses.search({ current: () => current() || 'greece', result: typed => {
+      if (!streets.ready()) return null;
+      const towns = all().filter(a => matches(typed, titles(a))).length, found = streets.search(typed, current(), titles).streets.length;
+      return { towns, streets: found, missing: streets.missing(typed, !found)?.id };
+    } }); misses.type(box.value); }).catch(() => {}));
 
     // the search box, as a combobox: the arrow keys move in the list and the text field keeps the focus
     let found = [], active = -1, missing = false, waiting = false;
@@ -62,7 +65,7 @@ const Towns = (() => {
       const numbered = number && hits[0]; // the first street says that the house number was left out
       const cities = all().filter(a => matches(typed, titles(a))).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
       // a whole name goes before the start of one
-      const lost = asked.length > 2 && !cities.length && streets.missing(asked); // before the streets, because many are named after a town
+      const lost = asked.length > 2 && !cities.length && streets.missing(asked, !hits.length); // before the streets, because many are named after a town
       found = [...(lost ? [{ missing: lost }] : []), ...cities.filter(sure), ...hits.filter(s => s.sure), ...cities.filter(c => !sure(c)), ...hits.filter(s => !s.sure)];
       list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="a-missing" data-missing="${o.missing.id}" aria-selected="false"><i></i><span>${T('street.town_missing', { town: esc(o.missing.names[+(document.documentElement.lang === 'el')]) })}<br><u class="s">${T('street.town_why')}</u></span></li>` : o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${esc(o.street)}<br><span class="s">${esc(name(o.town))}${o.part ? ', ' + T(`part.${o.town}.${o.part}`) : ''}${o === numbered ? `<br>${T('street.number', { number: esc(number) })}` : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
       list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);

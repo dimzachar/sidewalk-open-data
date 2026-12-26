@@ -116,7 +116,8 @@ def test_the_list_fits_in_greek(visit, size):
 
 MISSING = load('missing-towns.json')
 
-@pytest.mark.parametrize('typed, town', [('Glyfada', 'glyfada'), ('Γλυφάδα', 'glyfada'), ('kifisia', 'kifisia'), ('Βέροια', 'veria'), ('Ioannina', 'ioannina')])
+@pytest.mark.parametrize('typed, town', [('Glyfada', 'glyfada'), ('Γλυφάδα', 'glyfada'), ('kifisia', 'kifisia'), ('Βέροια', 'veria'), ('Ioannina', 'ioannina'),
+    ('Ermou Glyfada', 'glyfada'), ('Ερμού 10, Γλυφάδα', 'glyfada'), ('Glyfada 5', 'glyfada'), ('Ermou Nea Smyrni', 'nea-smyrni')])
 def test_a_town_that_is_not_on_the_map_is_said_before_the_streets(visit, typed, town):
     if town not in MISSING: pytest.skip(f'{town} is on the map now')
     for locale, n in (('en-GB', 0), ('el-GR', 1)):
@@ -129,7 +130,7 @@ def test_a_town_that_is_not_on_the_map_is_said_before_the_streets(visit, typed, 
 def test_a_missing_town_does_not_hide_streets_or_towns_that_are_here(visit):
     page = ready(visit()); missing = page.locator('#town-list [data-missing]')
     assert any('Γλυφάδας' in s for s, _, _ in look(page, 'Γλυφάδα')) or 'glyfada' not in MISSING
-    for typed in ('Κηφισίας', 'kifisias', 'Χανιά', 'Pikermi', 'Ερμού'):      # Pikermi is a part of a municipality that is on the map
+    for typed in ('Κηφισίας', 'kifisias', 'Χανιά', 'Pikermi', 'Ερμού', 'Ερμού Πάτρα', 'Qwrtzp'):      # Pikermi is a part of a municipality that is on the map
         look(page, typed); assert missing.count() == 0, typed
 
 def test_the_list_of_missing_towns_holds_no_town_of_the_map():
