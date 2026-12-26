@@ -1,6 +1,6 @@
 /* Walking routes inside one town: the shortest way, and a way that trades extra metres for recorded sidewalk and, where the source
-   recorded ramps, for better crossings. Everything is worked out in the page: from the streets it has already loaded, footpaths.geojson for the
-   footpaths between them, and <town>-walk.json (scripts/build_walk.py) for crossings, or for a town that the page loads in parts.
+   recorded ramps, for better crossings. Everything is worked out in the page: from the streets it has already loaded, footpaths.geojson or
+   <town>-paths.json for the footpaths between them, and <town>-walk.json (scripts/build_walk.py) for crossings, or for a town that the page loads in parts.
    No route is ever called safe or accessible: clear passage, kerb heights and slope are not in the data, and steps may be missing from it. */
 const Walk = (() => {
   // Metres on a flat plane, which is close enough inside one town.
@@ -27,6 +27,7 @@ const Walk = (() => {
   function kindsOf(legend, read, sided) {
     const rows = legend.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([, name, v]) => ({ name, v }));
     return p => {
+      if (p.footpath) return [kindOf(p), kindOf(p)];
       if (p.survey_steps || p.road_class === 'steps') return ['steps', 'steps'];
       if (p.survey_pedestrian_street || p.road_class === 'pedestrian') return ['ped', 'ped'];
       const at = read(p).map(v => (v === 'none' ? 'none' : rows.findIndex(r => r.v.includes(v)))), name = i => (i === 'none' ? i : rows[i]?.name || 'unknown');
@@ -48,11 +49,25 @@ const Walk = (() => {
     });
   }
 
+  /** A footpath may meet a street where the street has no drawn point (`joins`, see scripts/fetch_town_footpaths.py). Such a point is added to the street. */
+  function meetInside(stretches, drawn, scale) {
+    const nth = new Map(stretches.map((p, i) => [p.id, i]));
+    stretches.forEach((p, i) => {
+      for (const [id, k] of p.joins || []) {
+        const c = drawn[i][k], line = drawn[nth.get(id)], off = [];
+        if (!line || line.some(o => o[0] === c[0] && o[1] === c[1])) continue;
+        for (let j = 1; j < line.length; j++) off.push(apart(line[j - 1], c, scale) + apart(c, line[j], scale) - apart(line[j - 1], line[j], scale)); // 0 on the line between the two
+        line.splice(off.indexOf(Math.min(...off)) + 1, 0, c);
+      }
+    });
+  }
+
   /** Streets as a network: they meet wherever they share a drawn point. With `ramps` (what is known about crossing each end of a stretch)
       a walker is on one side of a street, goes round corners freely, and changes sides only by crossing at a junction. */
   function network(stretches, { kinds = p => [kindOf(p), kindOf(p)], ramps = null } = {}) {
     const seen = new Map(), key = c => c.join();
-    const drawn = stretches.map(p => p.xy), scale = flat(drawn[0][0]); // read once, because a packed row makes its line each time
+    const drawn = stretches.map(p => [...p.xy]), scale = flat(drawn[0][0]); // read once, because a packed row makes its line each time
+    meetInside(stretches, drawn, scale);
     for (const xy of drawn) xy.forEach((c, i) => seen.set(key(c), (seen.get(key(c)) || 0) + (i && i < xy.length - 1 ? 1 : 2)));
     const nodes = [], ids = new Map(), grid = new Map();
     const node = c => {
@@ -135,7 +150,7 @@ const Walk = (() => {
 
   /** The cheapest way from A to B (both from snap), or null when the mapped streets do not connect them. */
   function find(net, A, B, { sidewalk = false, avoidUnknown = true, noSteps = false, avoidRamps = false } = {}) {
-    const foot = e => e.kinds[0] === 'ped' || e.kinds[0] === 'steps'; // crossing one of these is not crossing traffic, and is not counted
+    const foot = e => ['ped', 'steps', 'path'].includes(e.kinds[0]); // crossing one of these is not crossing traffic, and is not counted
     // between ways of the same length, the tiny amounts choose the one with more sidewalk and fewer crossings
     const price = (e, side) => {
       const k = e.kinds[side], bad = k === 'none' || k === 'steps' || (avoidUnknown && k === 'unknown');
@@ -213,7 +228,7 @@ const Walk = (() => {
   const DASH = { steps: '2 3', path: '12 3', unknown: '6 5' };
 
   /** The panel and the map layer. `roads(town)` gives the data of a town when it is first needed:
-      {stretches, footpaths, places, crossings} for Agios Nikolaos and Elounda, {stretches, legend, read, ramps} for the others.
+      {stretches, footpaths, places, crossings} for Agios Nikolaos and Elounda, {stretches, footpaths, legend, read, ramps} for the others.
       `open(p)` shows the card of a stretch, and `miss(kind)` counts what was not found (misses.js). */
   function panel({ map, miss, roads, town, open, esc, plain, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
@@ -228,6 +243,9 @@ const Walk = (() => {
     const say = key => ((said = key), ($('wk-msg').textContent = key ? T(key) : ''));
     const road = p => p.street_name || (p.footpath ? T('route.path_unnamed') : T('card.unnamed'));
     const paths = L.layerGroup(); // thin lines, so that a visitor sees where footpaths are
+    const many = () => net().footpaths.length > 300; // these would slow a phone as a line each, and from far away they would cover the streets
+    const showPaths = () => $('walk').open && net() && (many() && map.getZoom() < 15 ? paths.remove() : paths.addTo(map));
+    map.on('zoomend', showPaths);
 
     /** The network of a town, with the rows of its table. */
     function prepare({ stretches, legend, read, ramps, footpaths = [], places = [], crossings }) {
@@ -235,8 +253,8 @@ const Walk = (() => {
       const row = (k, c) => [k, c, () => T('route.kind.'+(k === 'none' && ramps ? 'none_here' : k))];
       const small = t => t[0].toLowerCase() + t.slice(1);
       const widths = legend?.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([c, k]) => [k, c, () => T('route.sidewalk', { w: small(T('key.walk.'+k)) })]).reverse();
-      const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
-      return { ...made, stretches, footpaths, places, crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
+      const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
+      return { ...made, legend: !!legend, stretches, footpaths, places, crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
     }
 
     function pick(which) {
@@ -325,7 +343,7 @@ const Walk = (() => {
       const tell = s => {
         const p = s.top.p, here = bad(r).filter(c => c.leg > s.first - (s.first === 0) && c.leg <= s.last + 1).length;
         const kinds = rows.filter(([k]) => s.by[k]).map(([k, , label]) => (Object.keys(s.by).length > 1 ? `${label()}: ${metres(s.by[k])}` : label()));
-        return [ramps && !['ped', 'steps'].includes(s.top.kind) && T('route.side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
+        return [ramps && !['ped', 'steps', 'path'].includes(s.top.kind) && T('route.side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
       };
       $('wk-list').innerHTML = list.map((s, i) => `<li>${s.top.p.footpath ? '<div class="go">' : `<button class="go" data-i="${i}">`}<b>${esc(s.name)}</b>, ${metres(s.m)}<br><span class="s">${tell(s)}${s.top.p.footpath ? `. <a href="https://www.openstreetmap.org/${esc(s.top.p.id)}">OpenStreetMap</a>, ${esc(s.top.p.date)}` : ''}</span>${s.top.p.footpath ? '</div>' : '</button>'}</li>`).join('');
       $('wk-list').querySelectorAll('button').forEach(b => (b.onclick = () => open(list[b.dataset.i].top.p)));
@@ -346,16 +364,18 @@ const Walk = (() => {
         names.set(plain(name), { name, c: pts.reduce((a, c) => (apart(c, mid, scale) < apart(a, mid, scale) ? c : a)) });
       }
       paths.clearLayers();
-      for (const p of footpaths) L.polyline(p.xy.map(c => [c[1], c[0]]), { renderer: lines, pane: 'route', interactive: false, weight: 2, dashArray: '4 3', className: 'wk-line wk-osm' }).addTo(paths);
-      paths.addTo(map);
+      const thin = footpaths.map(p => p.xy.map(c => [c[1], c[0]]));
+      for (const line of many() ? [thin] : thin) L.polyline(line, {
+        renderer: lines, pane: 'route', interactive: false, weight: 2, dashArray: '4 3', className: 'wk-line wk-osm' }).addTo(paths);
+      showPaths();
       $('wk-names').innerHTML = [...names.values()].map(o => o.name).sort((a, b) => a.localeCompare(b, 'el')).map(n => `<option value="${esc(n)}">`).join('');
     }
     /** What the panel offers and explains depends on what the town's data holds. */
     function dress() {
-      const { ramps, steps, footpaths } = net(), put = (i, show, key) => (($(i).hidden = !show), show && key && (($(i).dataset.t = key), ($(i).innerHTML = T(key))));
-      put('wk-steps', steps), put('wk-ramps', !!ramps, 'route.avoid_ramps.'+area), put('wk-dashed', footpaths.length);
-      put('wk-how', true, ramps ? 'route.method.'+area : footpaths.length ? 'route.method_paths' : 'route.method_better');
-      put('wk-only', !footpaths.length);
+      const { ramps, steps, footpaths, legend } = net(), put = (i, show, key) => (($(i).hidden = !show), show && key && (($(i).dataset.t = key), ($(i).innerHTML = T(key))));
+      put('wk-steps', steps), put('wk-ramps', !!ramps, 'route.avoid_ramps.'+area), put('wk-dashed', footpaths.length, many() ? 'route.dashed_near' : 'route.dashed');
+      put('wk-how', true, ramps ? 'route.method.'+area : legend ? 'route.method_better' : 'route.method_paths');
+      put('wk-only', legend, footpaths.length ? 'route.method_osm' : 'route.method_mapped');
     }
     /** Runs when the panel opens and when the town changes while it is open. */
     async function start() {

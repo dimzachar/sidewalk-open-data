@@ -1,0 +1,29 @@
+{
+  "unread.title": {"en": "Not measured yet", "el": "Δεν έχει μετρηθεί ακόμη"},
+  "unread.intro": {
+    "en": "On these long streets the source tells us about the sidewalk on one side only. The number is how many metres have a side still to be measured.",
+    "el": "Σε αυτούς τους μεγάλους δρόμους η πηγή μάς λέει για το πεζοδρόμιο μόνο στη μία πλευρά. Ο αριθμός λέει σε πόσα μέτρα μένει να μετρηθεί μια πλευρά."
+  },
+  "unread.count": {
+    "en": "marks these parts. Streets with 300 m or more: <b>{streets}</b>, <b>{km} km</b> in all.",
+    "el": "δείχνει αυτά τα κομμάτια. Δρόμοι με 300 μ. ή περισσότερα: <b>{streets}</b>, συνολικά <b>{km} χλμ.</b>"
+  },
+  "unread.row": {"en": "Unknown: {sides}", "el": "Άγνωστο: {sides}"},
+  "unread.all": {"en": "The street is {n} m long on this map", "el": "Ο δρόμος έχει μήκος {n} μ. σε αυτόν τον χάρτη"},
+  "unread.nothing": {
+    "en": "No street here has 300 m or more with only one side known. Streets with both sides unknown are thin grey lines on the map.",
+    "el": "Κανένας δρόμος εδώ δεν έχει 300 μ. ή περισσότερα με γνωστή μόνο τη μία πλευρά. Οι δρόμοι με άγνωστες και τις δύο πλευρές είναι λεπτές γκρι γραμμές στον χάρτη."
+  },
+  "unread.unknown": {
+    "en": "Unknown does not mean that there is no sidewalk. Where the source says that there is none, the side counts as known.",
+    "el": "Το άγνωστο δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο. Όπου η πηγή λέει ότι δεν υπάρχει, η πλευρά μετρά ως γνωστή."
+  },
+  "unread.maybe_none": {
+    "en": "This town’s source never says that a sidewalk is missing. An unknown side may have a sidewalk that was not recorded, or none at all.",
+    "el": "Η πηγή αυτής της πόλης δεν λέει ποτέ ότι λείπει πεζοδρόμιο. Μια άγνωστη πλευρά μπορεί να έχει πεζοδρόμιο που δεν καταγράφηκε ή να μην έχει καθόλου."
+  },
+  "unread.divided": {
+    "en": "A side that faces the other carriageway of a divided road is left out, because it is the middle of the road. A few may remain where the map does not show that the two belong together.",
+    "el": "Μια πλευρά που βλέπει στο άλλο ρεύμα ενός δρόμου με νησίδα δεν μετρά, γιατί είναι η μέση του δρόμου. Ίσως μένουν μερικές, όπου ο χάρτης δεν δείχνει ότι τα δύο ρεύματα είναι ο ίδιος δρόμος."
+  }
+}

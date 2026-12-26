@@ -16,6 +16,21 @@ A new width column needs its own source test. Do not loosen a test to make a cha
 
 A test of one town or feature never lists everything the page has, such as all its views or towns, because the next pull request adds one. Ask only for what the test is about, as in `{'walk', 'fix'} <= views(page)`.
 
+## A new feature on the page
+
+Give it a file of its own, `site/features/<name>.js`, and its texts in `site/text/<name>.json`. Do not edit `site/index.html`: the build finds the file and gives it a fold-out on the page.
+
+```js
+// {"on": ["town"], "view": "walk", "towns": ["athens"]}
+export default {
+  town(box, { rows, T }) { box.innerHTML = `<p>${T('<name>.count', { n: rows.length })}</p>`; },
+};
+```
+
+- `on` is `"town"` (under the map, title `<name>.title`), `"street"` (under the card of the chosen street, title `<name>.street`) or both, with a function for each. `view` and `towns` limit where it shows, and may be left out.
+- The function runs when a visitor opens the fold-out, and again when the town, the street or the language changes. The file and its texts are fetched only then, so the first download does not grow.
+- The start of `site/features.js` lists what the function gets, such as the stretches, a layer for marks on the map and `open(stretch)`.
+
 ## Text on the page
 
 The page is in Greek and English. A new feature puts its texts in a file of its own, `site/text/<feature>.json`, with keys that start with `<feature>.`, so that pull requests made at the same time never meet. A text about one town is in `data/towns/<town>.json`. `site/text.json` holds the older texts and those that features share. No text is in `site/index.html`. HTML asks for it with `data-t="key"`, scripts with `T('key', {n: 3})`. Write both languages, with the same figures. `tests/test_text.py` finds what is missing.

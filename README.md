@@ -15,7 +15,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
 | `data/places/<town>.json` | The same for each other town, from OpenStreetMap only, for its "Fix first" view |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
-| `data/footpaths.geojson` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
+| `data/footpaths.geojson`, `data/footpaths/` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
 | `site/` | The map page. Each script says at its top what it does. `text/<feature>.json` holds the text of one feature, in English and Greek, and `text.json` what features share |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
@@ -107,7 +107,7 @@ A town is a few files of its own. The site's shared files stay as they are, so s
 
 A town with sidewalk widths gets the "Fix first" view by itself, whatever its width classes. Run `python scripts/fetch_town_places.py <town>` after its dataset is written, so that the list also counts schools, health services and bus stops. Until then the page says that they were not looked up.
 
-Leave out `order`: the town then goes last in each list. A town with today's sidewalks on streets that join each other also gets `"tools": ["routes"]`, see [Walking routes](#walking-routes). A kind of width, class or view that no town has yet also needs its colours and texts in `site/`.
+Leave out `order`: the town then goes last in each list. A town with today's sidewalks on streets that join each other also gets `"tools": ["routes"]`, after `python scripts/fetch_town_footpaths.py <town>`, see [Walking routes](#walking-routes). A kind of width, class or view that no town has yet also needs its colours and texts in `site/`.
 
 ## One open dataset
 
@@ -120,6 +120,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 | `/data/v1/towns/<town>.json`, `-widths.csv`, `-stretches.csv` | One town |
 | `/data/v1/tiles/16/<x>/<y>.json`, `/data/v1/tiles/16/index.json` | The stretches in one web map square, and the list of squares |
 | `/data/v1/streets/<town>.json` | Street names, with their squares and ids |
+| `/data/v1/narrowest/<town>.json` | Streets from the narrowest, one list for each kind of width and source. The rules are at the start of `scripts/build_narrowest.py` |
 
 - They are plain files, so they cost nothing on Cloudflare's free plan however often they are read. A file may be 25 MiB at most; the build stops above that.
 - **`v1` is a promise.** Columns and words may be added, never renamed, removed or given another meaning. Such a change goes to `/data/v2/`, and `v1` stays.
@@ -271,7 +272,10 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 - "Leave out steps" removes every stretch that the data marks as steps. A town whose data marks none has no such button, and the page says that there may be steps on the way.
 - In Agios Nikolaos and Elounda a stretch counts as having a sidewalk when the 2020 survey or the 2021 study shows one on at least one side, whatever its width. If one side has none and the other could not be read, the stretch is unknown. OpenStreetMap sidewalk tags are not used. The other towns follow the same rule with their own width classes, and the better known side counts.
 - Streets connect where their drawn lines share a point. Stretch ends less than 1 m apart are treated as one junction.
-- Footpaths are in the routes of Agios Nikolaos and Elounda only. They come from OpenStreetMap (`data/footpaths.geojson`, made by `fetch_footpaths.py`, which can be run on its own at any time) and count as ordinary metres. They are labelled as footpaths, never as a street with a sidewalk, and are in no width figure or ranking. Pedestrian streets were already in the dataset. Left out: sidewalks and crossings drawn as separate lines, paths closed to the public or for customers only, squares drawn as an area, and paths that no mapped street leads to. The page says where footpaths are missing.
+- Footpaths and steps between the streets come from OpenStreetMap and are used by the routes only. They count as ordinary metres, are labelled as footpaths, never as a street with a sidewalk, and are in no width figure or ranking. Left out: sidewalks and crossings drawn as separate lines, paths closed to the public or for customers only, squares drawn as an area, and paths that no mapped street leads to.
+  - `data/footpaths.geojson` is for Agios Nikolaos and Elounda (`fetch_footpaths.py`), `data/footpaths/<town>.geojson` for every other town with routes (`fetch_town_footpaths.py <town>`). Both can be run again at any time.
+  - In the other towns a path that runs along a mapped street is left out too, because it is nearly always the street's sidewalk without the tag that says so.
+  - Athens and Chania drew their own street lines. A path that meets an OpenStreetMap street there is led to the nearest mapped line within 8 m, so its last metres are approximate.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
 
 **Athens and Chania** also have ramps. There a route follows one side of each street, goes round corners freely, and changes sides only by crossing at a junction. `scripts/build_walk.py` finds what the source says about crossing at each end of each stretch: the ramps of the crossing in Athens, the rating of the ramps on both sides in Chania. The worse record counts where two differ, and no record means unknown.
