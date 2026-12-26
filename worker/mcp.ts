@@ -3,6 +3,7 @@ import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import type { Metres } from "./geometry.ts";
 import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
+import { visitorOf } from "./limits.ts";
 import type { Stretch, Town, Width } from "./open-data.ts";
 import { readBox, readIndex, readPlaces, readStreets, readTiles, tileOf } from "./open-data.ts";
 
@@ -220,7 +221,9 @@ function buildServer(): McpServer {
 			}
 			const streets = await readStreets(town);
 			const wanted = plain(name);
-			const names = Object.keys(streets).filter((n) => plain(n).includes(wanted));
+			const all = Object.keys(streets);
+			const simple = plain(all.join("\n")).split("\n"); // in one go: name by name takes most of the 10 ms in a city
+			const names = all.filter((_, i) => simple[i].includes(wanted));
 			const chosen = names.find((n) => n === name) ?? names.find((n) => plain(n) === wanted) ?? (names.length === 1 ? names[0] : undefined);
 			if (!chosen) {
 				return names.length
@@ -376,6 +379,18 @@ const CORS = {
 const problem = (status: number, code: number, message: string, headers = {}) =>
 	Response.json({ jsonrpc: "2.0", id: null, error: { code, message } }, { status, headers: { ...CORS, ...headers } });
 
+/** Several questions in one request would count as one, and together need more than the 10 ms. The start of the body tells. */
+async function isBatch(request: Request): Promise<boolean> {
+	const body: ReadableStream<Uint8Array> | null = request.clone().body;
+	const reader = body?.getReader();
+	if (!reader) {
+		return false;
+	}
+	const { value } = await reader.read();
+	reader.cancel().catch(() => undefined);
+	return /^\s*(?:\[|$)/.test(new TextDecoder().decode(value));
+}
+
 /** A page of any site may ask, because the data is public and nobody signs in. What is not a site is refused. */
 function comesFromASite(origin: string | null): boolean {
 	return origin === null || /^https?:$/.test(URL.parse(origin)?.protocol ?? "");
@@ -392,11 +407,14 @@ export async function serveMcp(request: Request): Promise<Response> {
 		return problem(403, -32_000, "This Origin is not allowed.");
 	}
 	// the address is only counted for a minute, never stored
-	const { success } = await env.ASKS.limit({ key: request.headers.get("CF-Connecting-IP") ?? "unknown" });
+	const { success } = await env.ASKS.limit({ key: visitorOf(request) });
 	if (!success) {
 		return problem(429, -32_000, `Too many requests. Wait a minute, or read the files under /data/v1/, which have no limit: ${GUIDE}`, {
 			"Retry-After": "60",
 		});
+	}
+	if (await isBatch(request)) {
+		return problem(400, -32_600, "Send one question in each request.");
 	}
 	const response = await handler.fetch(request);
 	const headers = new Headers(response.headers);

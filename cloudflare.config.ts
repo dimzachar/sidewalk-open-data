@@ -7,6 +7,10 @@ export default defineConfig({
 		compatibilityDate: "2026-12-17",
 		entrypoint,
 		workersDev: true,
+		previewUrls: false, // else every older version stays reachable, with the limits it had and the same databases
+		// Only the Worker's requests count towards the 100,000 a day. A file that does not exist would start it too,
+		// such as a map square without streets, so these paths are answered without it.
+		assets: { runWorkerFirst: ["/api/*", "/mcp", "!/data/*", "!/vendor/*", "!/favicon.ico", "!/robots.txt", "!/.*", "!/wp-*", "!/*.php"] },
 		observability: {
 			enabled: true,
 			logs: { enabled: true },
@@ -19,7 +23,9 @@ export default defineConfig({
 			BACKUPS: bindings.d1({ name: "sidewalk-backups" }),
 			ASSETS: bindings.assets(), // the published files, for worker/open-data.ts
 			ASKS: bindings.rateLimit({ namespace: "4102", simple: { limit: 120, period: 60 } }), // questions to the MCP server
-			WRITES: bindings.rateLimit({ namespace: "4101", simple: { limit: 10, period: 60 } }),
+			WRITES: bindings.rateLimit({ namespace: "4101", simple: { limit: 10, period: 60 } }), // messages of one visitor
+			ALL_WRITES: bindings.rateLimit({ namespace: "4103", simple: { limit: 30, period: 60 } }), // messages of all visitors together
+			STATUS: bindings.rateLimit({ namespace: "4104", simple: { limit: 30, period: 60 } }), // health and the nightly jobs
 		},
 	},
 });

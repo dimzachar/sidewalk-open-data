@@ -87,6 +87,12 @@ describe("the protocol", () => {
 		expect(response.headers.get("Location")).toContain("docs/mcp.md");
 	});
 
+	it("refuses several questions in one request", async () => {
+		const question = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_towns", arguments: {} } };
+		expect((await post(JSON.stringify(question))).status).toBe(200);
+		expect((await post(`\n ${JSON.stringify([question, question])}`)).status).toBe(400);
+	});
+
 	it("refuses long messages, and floods with a time to wait", async () => {
 		expect((await post(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "x".repeat(9000) }))).status).toBe(413);
 		const answers = await Promise.all(Array.from({ length: 150 }, () => post("{}")));
