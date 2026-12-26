@@ -140,6 +140,15 @@
  "key.walk.from_1.5": {
   "en": "1.5 m or more",
   "el": "1,5 μ. και πάνω"},
+ "key.walk.under_0.8": {
+  "en": "Under 0.8 m",
+  "el": "Κάτω από 0,8 μ."},
+ "key.walk.0.8_to_1.5": {
+  "en": "0.8–1.5 m",
+  "el": "0,8–1,5 μ."},
+ "key.walk.over_1.5": {
+  "en": "Over 1.5 m",
+  "el": "Πάνω από 1,5 μ."},
  "key.walk.pedestrian": {
   "en": "Pedestrian street",
   "el": "Πεζόδρομος"},
@@ -755,6 +764,9 @@
  "survey.2022.enough": {
   "en": "Survey for the mobility plan, 2022",
   "el": "Απογραφή για το ΣΒΑΚ, 2022"},
+ "survey.2022.letters": {
+  "en": "Mobility plan of November 2022",
+  "el": "ΣΒΑΚ, Νοέμβριος 2022"},
  "survey.mean": {
   "en": "{w} m on average, kerb to kerb",
   "el": "{w} μ. κατά μέσο όρο, από κράσπεδο σε κράσπεδο"},
