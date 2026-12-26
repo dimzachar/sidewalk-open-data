@@ -391,9 +391,9 @@
     ],
     "form": "picture",
     "date": "2023-01 (file date)",
-    "terms": "none found",
+    "terms": "Site terms (https://www.haidari.gr/politiki-aporitou/): the whole content of the site is offered under Creative Commons Attribution 3.0 Greece (CC BY 3.0), unless stated otherwise",
     "checked": "opened",
-    "note": "About 20 streets, one line per street, not per side. 605 x 428 pixels."
+    "note": "About 20 streets, two thin lines per street, one for each side. 605 x 428 pixels, so their colours mix. On the map since 2026-12-26, read with scripts/build_picture_towns.py."
    }
   ],
   "looked_at": [
@@ -407,7 +407,7 @@
   "municipality_el": "Σπάτα-Αρτέμιδα",
   "regional_unit": "East Attica",
   "population_2021": 34053,
-  "status": "picture",
+  "status": "official data found, reuse not allowed",
   "sources": [
    {
     "title": "Accessibility plan, deliverable 1, figures 16 to 19: sidewalk widths",
@@ -419,7 +419,7 @@
     ],
     "form": "picture",
     "date": "2023-03 (mobility plan)",
-    "terms": "Site terms (spata-artemis.gr/oroi-xrhseis): all content is the intellectual property of the municipality and protected by law",
+    "terms": "Site terms (https://spata-artemis.gr/oroi-xrhseis): copying the content or making derived works from it is forbidden, and any reuse needs written permission from the municipality",
     "checked": "opened",
     "note": "Four maps of selected streets, per side, classes of half a metre up to 2 m. About 715 x 508 pixels each."
    }
