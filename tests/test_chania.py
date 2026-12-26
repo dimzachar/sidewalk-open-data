@@ -11,7 +11,7 @@ from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-import build_chania as build, map_layer as ml
+import build_chania as build, map_layer as ml, pack
 
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('chania.geojson')['features']

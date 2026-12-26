@@ -11,6 +11,7 @@ SITE = ROOT / '_site'
 TOWNS = town_files.towns(ROOT / 'data')
 # Kilobytes after compression. On a slow mobile connection 200 KB take about a second.
 PAGE = 140      # the page itself: its texts, scripts and styles, which every visitor needs
+HOME = 180      # the streets of Agios Nikolaos and Elounda, where the page starts
 TOWN = 330      # the streets of a town, or of one part of it, with everything that comes with them
 REST = 75       # the buildings, which come once the map can be used
 
@@ -18,6 +19,7 @@ def size(name): return len(gzip.compress((SITE / name).read_bytes(), 6)) / 1000
 
 def asked(page, link=''):
     """The site's files that a first visit to this address fetches."""
+    ready(page); page.wait_for_load_state('networkidle')      # the visit before this one is over
     names = []; page.on('request', lambda r: names.append(r.url.split('#')[0][len(page.site):] or 'index.html') if r.url.startswith(page.site) else None)
     page.goto('about:blank'); page.goto(page.site + link); ready(page); page.wait_for_timeout(300)
     assert len(names) == len(set(names)), 'a file is fetched twice'
@@ -28,7 +30,7 @@ def test_the_first_visit_stays_small(visit):
     assert 'segments.json' in town and 'vendor/leaflet/leaflet.js' in page and names[-1] == 'base.json'        # the streets go before the buildings
     sizes = {n: round(size(n), 1) for n in names}
     assert sum(size(n) for n in page) <= PAGE, f'load something later, when the visitor asks for it: {sizes}'
-    assert sum(size(n) for n in town) <= TOWN, sizes
+    assert sum(size(n) for n in town) <= HOME, sizes
     assert size('base.json') <= REST
 
 @pytest.mark.parametrize('town', [t for t in TOWNS if 'file' in TOWNS[t]])
