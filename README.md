@@ -96,6 +96,7 @@ Scripts that only towns with a file of their own need, `priority.js` and `brief.
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
 - Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
+- In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.
 - A town with too many streets for one file gets `parts`, as Athens has.
 
 ## Adding a town
@@ -140,13 +141,14 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
 - A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
 
-## Road or sidewalk
+## The streets as text
 
-`scripts/build_space.py` writes [`/space`](https://sidewalk-map.q2wz0v.workers.dev/space) with every build: how much of the street's width is sidewalk and how much is road. The rules are at the start of the script.
+`scripts/build_streets.py` writes [`/streets`](https://sidewalk-map.q2wz0v.workers.dev/streets) with every build: the widths of every town in tables, for people who cannot read the map, and for search engines. Its rules are at the start of the script. A new town is there by itself.
 
-- A street counts only where the road and both sidewalks have exact widths from the same kind of source. A town whose sidewalks are given in ranges has no figure, because there only "no sidewalk" is exact, and the share would always be 0%.
-- It is not a ranking. A survey, main streets only and distances on a drawing are not alike, so towns are listed by name under the way they were measured.
-- A new town is on the page by itself, with a figure from 10 km. `"space": {"note": ...}` in `data/towns/<town>.json` holds what a reader must know about its figure, as in Larissa.
+- `/streets/<en|el>/<town>` says how to read the tables, and which page has which streets. Each page has about 200 rows, at most 15 KB after compression. Cloudflare's free plan takes 20,000 files for the whole site, so a street has no page of its own.
+- A row joins stretches that follow each other and have the same widths on the same sides. Nothing is averaged. Every width says where it comes from, and what no source describes says unknown.
+- The names of Lamia's streets have other terms than its widths, so the visitor's browser adds them.
+- `tests/test_streets.py` runs the accessibility checker axe on the pages. It cannot replace somebody who uses a screen reader.
 
 ## Which towns are here
 
