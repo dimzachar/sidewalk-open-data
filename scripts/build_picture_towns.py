@@ -1,4 +1,4 @@
-"""Build the towns whose sidewalk widths come from a map in a mobility plan that is a picture: Rafina, Acharnes centre, Elefsina and Chaidari.
+"""Build the towns whose sidewalk widths come from a map in a mobility plan that is a picture: Rafina, Acharnes centre, Elefsina, Chaidari, Chalkida and Kos.
 
 The maps lie on top of OpenStreetMap and draw one line per side of a street, coloured by width class. read_sides.py places each
 picture on today's OpenStreetMap streets and reads the colour beside them. A side that shows no clear colour stays blank.
@@ -39,6 +39,14 @@ TOWNS = {
              colours=ELEFSINA, window=(2, 8), block=200, reach=25, skip=[(0, 700, 300, 869)]),
         dict(url=FILES, page=47, width=1241, box=(23.515, 38.06, 23.55, 38.085), start=[[1.081, 0], [.0043, 1.0785], [457259.09, 4214693.0]],
              colours=ELEFSINA[:-1], window=(2, 9), block=250, reach=25, skip=[(0, 735, 330, 878)])]),
+    'chalkida': dict(prefix='chk', date=None, maps=[dict(
+        url='https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf',
+        page=66, width=1787, box=(23.570, 38.450, 23.612, 38.475), start=[[1.1719, -.0055], [.0056, 1.1669], [463056.1, 4257696.5]],
+        colours=[('≥1.5', (50, 104, 30)), ('<1.5', (239, 243, 102)), ('<1.5', (250, 250, 160)), ('none', (176, 36, 40)), ('none', (235, 20, 20))],
+        window=(2, 9), block=300, reach=40, half=8, skip=[(0, 1040, 455, 1263)])]),
+    'kos': dict(prefix='kos', date=None, maps=[dict(
+        url='https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf', page=32, only=1, light=224, width=1269, box=(27.278, 36.885, 27.302, 36.901), start=[[.7873, .0272], [-.0272, .787], [792500.9, 4088162.4]],
+        colours=[('≥1.5', (63, 153, 55)), ('<1.5', (195, 17, 14))], window=(2, 8), block=200, reach=60, half=5, skip=[(995, 0, 1269, 200)])]),
     'chaidari': dict(prefix='cha', date='2023-01', maps=[dict(
         url='https://www.haidari.gr/wp-content/uploads/2023/04/%CE%A02-%CE%A3%CE%92%CE%91%CE%9A-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%A7%CE%B1%CF%8A%CE%B4%CE%B1%CF%81%CE%AF%CE%BF%CF%85.pdf',
         page=21, width=605, box=(23.625, 37.995, 23.695, 38.035), start=[[4.917, .0067], [-.001, 4.9209], [468449.37, 4207746.83]],
@@ -56,9 +64,11 @@ def study(url, folder):
     if not f.endswith('.zip'): return pymupdf.open(f)
     with zipfile.ZipFile(f) as z: return pymupdf.open('pdf', z.read(sorted(n for n in z.namelist() if n.lower().endswith('.pdf'))[0]))
 
-def picture(doc, page, width, turn=0):
-    """The map of a page, and how it is stored. A large one is stored as strips, put together here from the top down."""
+def picture(doc, page, width, turn=0, only=None):
+    """The map of a page, and how it is stored. A large one is stored as strips, put together here from the top down.
+    only: which one, on a page with several maps of the same width."""
     strips = sorted((i for i in doc[page - 1].get_image_info(xrefs=True) if i['width'] == width), key=lambda i: i['bbox'][1])
+    if only is not None: strips = strips[only:only + 1]
     parts = []
     for i in strips:
         p = pymupdf.Pixmap(doc, i['xref'])
@@ -81,10 +91,10 @@ def streets(folder, box):
 
 def read(town, t, m, folder):
     """The stretches inside the picture, each with its two classes."""
-    rgb, stored = picture(study(m['url'], folder), m['page'], m['width'], m.get('turn', 0))
+    rgb, stored = picture(study(m['url'], folder), m['page'], m['width'], m.get('turn', 0), m.get('only'))
     S, names, colours = streets(f"{folder}/{m['page']}", m['box']), [c for c, _ in m['colours']], [c for _, c in m['colours']]
     lines = [s[4] for s in S]; tree = STRtree(lines)
-    A, off, fit, blocks = read_sides.align(rgb, colours, m['skip'], [np.array(l.coords)[:, :2] for l in lines], m['start'], m['block'], m['reach'])
+    A, off, fit, blocks = read_sides.align(rgb, colours, m['skip'], [np.array(l.coords)[:, :2] for l in lines], m['start'], m['block'], m['reach'], light=m.get('light', 251), half=m.get('half', read_sides.HALF))
     print(f"{town}, page {m['page']}: {fit} of {blocks} blocks of the picture fit the streets, {off:.1f} m off (median)")
     H, W = rgb.shape[:2]; inside = []
     for i, line in enumerate(lines):
