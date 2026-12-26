@@ -58,11 +58,16 @@ const Find = (() => {
       return { number, streets: all.slice(0, SHOWN), more: Math.max(0, all.length - SHOWN) };
     }
     /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names}, or null when none or several have.
-        Only whole words count: "Kifisia" is a town, and "Kifisias" a street that several towns have. */
-    function missing(typed) {
-      const ways = [typed, typed.replace(/x/gi, 'h')].map(t => words(t).map(hear)).filter(q => q.length);
-      const fits = Object.keys(absent).filter(id => absent[id].some(n => { const own = words(n).map(hear); return ways.some(q => q.every(w => own.includes(w))); }));
-      return fits.length === 1 ? { id: fits[0], names: absent[fits[0]] } : null;
+        Only whole words count: "Kifisia" is a town, and "Kifisias" a street that several towns have.
+        When nothing was found, the town may also stand beside other words, as in "Ermou Glyfada". The longest name counts then. */
+    function missing(typed, nothing) {
+      const ways = [typed, typed.replace(/x/gi, 'h')].map(t => words(t).filter(w => !HOUSE.test(plain(w))).map(hear)).filter(q => q.length);
+      const names = Object.keys(absent).flatMap(id => absent[id].map(n => ({ id, own: words(n).map(hear) })));
+      const only = fits => (new Set(fits.map(f => f.id)).size === 1 ? { id: fits[0].id, names: absent[fits[0].id] } : null);
+      const alone = names.filter(n => ways.some(q => q.every(w => n.own.includes(w))));
+      if (alone.length || !nothing) return only(alone);
+      const beside = names.filter(n => ways.some(q => n.own.every(w => q.includes(w)))), most = Math.max(...beside.map(n => n.own.length));
+      return only(beside.filter(n => n.own.length === most));
     }
     return { load, search, missing, ready: () => !!index };
   }
