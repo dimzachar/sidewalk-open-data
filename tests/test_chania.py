@@ -169,7 +169,8 @@ def test_a_card_says_where_left_and_right_are_not_confirmed(visit):
     for state in ('contradicted', 'unchecked', 'agrees', None):
         kept.append(next(p for p in ROWS if p['side_check'] == state and p['survey_road_width_m'] and p['street_name'] and p['street_name'] not in [k['street_name'] for k in kept]))
     ids = {p['id'] for p in kept}       # only these four are sent, so that a search opens the right stretch of a long street
-    page.route('**/chania.json', lambda r: r.fulfill(json=[p for p in r.fetch().json() if p['id'] in ids]))
+    few = [{**{k: v for k, v in f['properties'].items() if v is not None}, 'xy': f['geometry']['coordinates']} for f in json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features'] if f['properties']['id'] in ids]
+    page.route('**/chania.json', lambda r: r.fulfill(json=pack.rows(few)))
     choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
     for p, words in zip(kept, ('The two sides may be swapped here', 'Which side is which is not confirmed', None, None)):
         card = street(page, p['street_name'])
