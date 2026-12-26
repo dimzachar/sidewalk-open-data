@@ -263,7 +263,9 @@ const Walk = (() => {
       const q = plain($(`wk-${which}`).value.trim());
       if (q.length < 3 || !net()) return; // start() looks again at what was typed before the streets were there
       const hit = names.get(q) || [...names].find(([n]) => n.includes(q))?.[1];
-      hit ? set(which, hit.c, hit.name) : say('route.not_found');
+      if (hit) return set(which, hit.c, hit.name);
+      say('route.not_found');
+      Misses.count('search', area);
     }
 
     function work(fit) {
@@ -274,7 +276,10 @@ const Walk = (() => {
       const noSteps = on('steps'), avoidUnknown = on('unknown'), avoidRamps = on('ramps');
       const [A, B] = ENDS.map(k => snap(net(), at[k].c, noSteps)), o = { noSteps, avoidUnknown };
       const short = A && B && find(net(), A, B, o);
-      if (!short) return noSteps ? say('route.no_way_steps') : say('route.no_way');
+      if (!short) {
+        Misses.count('route', area);
+        return noSteps ? say('route.no_way_steps') : say('route.no_way');
+      }
       if (short.m < 1) return say('route.same_place');
       say();
       const more = find(net(), A, B, { ...o, sidewalk: true, avoidRamps });

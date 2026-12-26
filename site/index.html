@@ -151,6 +151,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <h2 data-t="take.title"></h2><div class="b"><a class="bt" id="csv" href="segments.csv" download="agios-nikolaos-widths.csv" data-t="take.csv"></a><a class="bt" id="geo" href="segments.geojson" download="agios-nikolaos-widths.geojson" data-t="take.geojson"></a></div>
 <p style="margin-top:12px"><a href="data" data-t="take.all"></a></p>
 <p class="s" id="credits" data-t="take.credits.crete"></p>
+<p class="s" data-t="misses.note"></p>
 </aside>
 <section id="paper"></section>
 <script>
@@ -172,6 +173,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="draw.js"></script>
+<script src="misses.js"></script>
 <script src="route.js"></script>
 <script src="summary.js"></script>
 <script src="find.js"></script>

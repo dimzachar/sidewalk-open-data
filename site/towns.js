@@ -31,12 +31,15 @@ const Towns = (() => {
     const $ = i => document.getElementById(i), box = $('town'), list = $('town-list');
     const name = a => T('area.'+a), kind = a => (planned(a) ? 'planned' : 'today');
     const all = () => Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang));
-    const pick = async a => { shut(); close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
+    const pick = async a => { misses.chose(); shut(); close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
       box.value = name(a); await open(a); label(); };
     const streets = Find.names({ get, plain, sound, words }), titles = a => both('area.'+a);
     const choose = o => (o.street ? toStreet(o) : pick(o.town));
-    const toStreet = async o => { shut(); close(); box.blur(); await openStreet(o); label(); };
+    const toStreet = async o => { misses.chose(); shut(); close(); box.blur(); await openStreet(o); label(); };
     const label = () => { box.dataset.town = current(); if (document.activeElement !== box || list.hidden) box.value = name(current()); };
+
+    const misses = Misses.search({ get, sound, words, current, result: typed => streets.ready() && {
+      towns: all().filter(a => matches(typed, titles(a))).length, streets: streets.search(typed, current(), titles).streets.length } });
 
     // the search box, as a combobox: the arrow keys move in the list and the text field keeps the focus
     let found = [], active = -1, missing = false, waiting = false;
@@ -73,8 +76,8 @@ const Towns = (() => {
     }
     box.onfocus = () => box.select();
     box.onclick = () => { if (list.hidden) { box.select(); offer(''); } };
-    box.oninput = () => { waiting = false; type(); };
-    box.onblur = () => { shut(); label(); };
+    box.oninput = () => { waiting = false; misses.type(box.value); type(); };
+    box.onblur = () => { misses.leave(); shut(); label(); };
     box.onkeydown = e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
