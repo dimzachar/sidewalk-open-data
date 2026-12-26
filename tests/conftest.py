@@ -2,6 +2,7 @@
 import json, os, shutil, signal, socket, subprocess, time, urllib.request
 from pathlib import Path
 import pytest
+from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parent.parent
 DATABASES = {'reports': 'REPORTS-sidewalk-map', 'backups': 'BACKUPS-sidewalk-map'}
@@ -44,3 +45,25 @@ def site(tmp_path_factory):
         yield site
     finally:
         if p.poll() is None: os.killpg(p.pid, signal.SIGTERM)
+
+@pytest.fixture(scope='session')
+def browser():
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
+        yield b
+        b.close()
+
+@pytest.fixture
+def visit(browser, site):
+    """Open the page. Only the site's own files may load, so the test proves that the map needs nobody else's server."""
+    contexts, url = [], site.url
+    def go(width=1280, height=800, block=None, locale='en-GB'):
+        c = browser.new_context(viewport={'width': width, 'height': height}, locale=locale); contexts.append(c)
+        page = c.new_page(); page.problems = []
+        page.on('pageerror', lambda e: page.problems.append(str(e)))
+        page.on('response', lambda r: r.status >= 400 and page.problems.append(f'{r.status} {r.url}'))
+        page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) and not (block and block in r.request.url) else r.abort())
+        page.goto(url)
+        return page
+    yield go
+    for c in contexts: c.close()

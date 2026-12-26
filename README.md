@@ -12,7 +12,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
-| `site/` | The map page. `text.json` holds all its text, in English and Greek, and `base.json` the building and water shapes |
+| `site/` | The map page. `text.json` holds all its text, in English and Greek, `base.json` the building and water shapes, and `summary.js` works out the town summaries and what is printed |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups |
 | `scripts/` | Everything that makes the dataset and the site, and puts it online |
 | `tests/` | The data rules, and tests of the map, the Worker and the deploy |
@@ -112,6 +112,17 @@ Slope is left out. OpenStreetMap gives a percentage on three paths only, and the
 ## Where to fix first
 
 The page scores a stretch as `need_level` plus 2 for a school, 2 for a health service, 1 for a bus stop and 1 for a main road. A stretch with `need_level` 0 scores 0. A street's score is the average over its judged length, and streets with under 100 m judged are not listed. These points are a choice made for this map, not an official method, and a score of 0 does not mean a street meets the 1.50 m clear-passage rule.
+
+## Town summaries and printing
+
+"Summary to quote or print" gives a few figures for each town. "Print this street" prints one street with every stretch.
+
+- The figures use the April 2020 survey only, and only stretches where both sidewalks could be read. Pedestrian streets and steps are left out. The headline at the top of the page uses the same figures.
+- A share is of the length that could be read, never of the town. The unknown length stands beside every figure, and no share is given when under 1 km could be read.
+- "At least" holds because the unknown streets can only add to a length.
+- The five streets to look at first come from the ranking above, with every reason switched on.
+- A sidewalk under 1.5 m in total cannot meet the 1.50 m rule. The summary never says that a street meets it.
+- Repair costs are left out, because no source here gives them.
 
 ## Checked without result
 
