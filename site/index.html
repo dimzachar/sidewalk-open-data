@@ -47,15 +47,15 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 .rk{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:0 8px}.rk>span:last-child{font-weight:800;font-variant-numeric:tabular-nums}
 .b{display:flex;gap:10px;flex-wrap:wrap}.leaflet-container a{color:var(--ink)}.leaflet-control-attribution{background:var(--land)!important;color:var(--ink);font-size:13px}
 .leaflet-bar a{background:var(--land)!important;color:var(--ink)!important}.leaflet-control-scale-line{background:var(--land)!important;color:var(--ink)!important;text-shadow:none!important}#card{scroll-margin-top:12px}
-.leaflet-tooltip{font:600 14px Commissioner,sans-serif}
-@media(max-width:680px){html,body{height:auto}body{display:block}#maps{height:42vh;position:sticky;top:0;z-index:2}#card{scroll-margin-top:calc(42vh + 12px)}aside{height:auto;border:0;border-top:1px solid var(--line);padding:20px 16px 40px}h1{font-size:30px}}
+.find{scroll-margin-top:12px}.leaflet-tooltip{font:600 14px Commissioner,sans-serif}
+@media(max-width:680px){html,body{height:auto}body{display:block}#maps{height:42vh;position:sticky;top:0;z-index:2}#card,.find{scroll-margin-top:calc(42vh + 12px)}aside{height:auto;border:0;border-top:1px solid var(--line);padding:20px 16px 40px}h1{font-size:30px}}
 #walk{margin-top:18px;border-block:1px solid var(--line)}#walk summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}#walk ol{list-style:none;margin:0;padding:0}
 .wk-end{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.wk-end button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}
 #wk-tab{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;margin:12px 0}#wk-tab th{text-align:left;font-weight:400;padding:7px 8px 7px 0}#wk-tab td,#wk-tab thead th+th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:8px}#wk-tab thead th+th{white-space:normal;width:29%;font-size:13px;padding-left:4px;hyphens:auto}#wk-tab .cr td{white-space:normal}#wk-tab th,#wk-tab .cr td{overflow-wrap:anywhere}#wk-tab tr{border-bottom:1px solid var(--line)}#wk-tab thead th,#wk-tab .sum>*{font-weight:600}
 .wk-key{display:inline-block;width:16px;border-top:5px solid var(--c);margin-right:8px;vertical-align:3px}.un-key{width:22px;border-top-style:dashed}.st-key{border-top-style:dotted}
 .wk-line{fill:none}.wk-ink{stroke:var(--ink)}.wk-land{stroke:var(--land)}.wk-w0{stroke:var(--w0)}.wk-w1{stroke:var(--w1)}.wk-w2{stroke:var(--w2)}.wk-w3{stroke:var(--w3)}.wk-w4{stroke:var(--w4)}.wk-dot{fill:var(--land);fill-opacity:1}#wk-tab .dot{margin-right:11px;margin-left:1px}.wk-ped{stroke:var(--ped)}.wk-outline{stroke:var(--outline)}.wk-osm{stroke:var(--osm)}.wk-unknown{stroke:var(--unknown)}.wk-pick{cursor:crosshair}
 .wk-mark{display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--land);border:2px solid var(--land);font:800 14px Commissioner,sans-serif}
-.find{border-bottom:1px solid var(--line)}.find summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}.find .more{margin:12px 0}.find .s{margin-top:8px}.find-mark{fill:var(--w0);stroke:var(--land)}.find-dot{background:var(--w0)}.find-band{stroke:var(--ink);stroke-opacity:.28;fill:none}.find-key{display:inline-block;width:26px;height:11px;margin-right:8px;background:var(--ink);opacity:.28}
+.find{border-bottom:1px solid var(--line)}.find summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:12px}.find summary span{text-decoration:underline}.find summary .n{flex:none;margin-left:auto;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.find.none,#problems:not(:has(.find:not([hidden],.none))){display:none}.find .more{margin:12px 0}.find .s{margin-top:8px}.find-mark{fill:var(--w0);stroke:var(--land)}.find-dot{background:var(--w0)}.find-band{stroke:var(--ink);stroke-opacity:.28;fill:none}.find-key{display:inline-block;width:26px;height:11px;margin-right:8px;background:var(--ink);opacity:.28}
 #paper{display:none}
 @media print{html.paper{color-scheme:light!important}.paper body{display:block;background:#fff}.paper body>*{display:none}.paper #paper{display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:14px}.paper,.paper body{height:auto}
 #paper table{width:100%;border-collapse:collapse;font-size:12px;margin:14px 0 8px}#paper th,#paper td{text-align:left;vertical-align:top;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}#paper tr,#paper li,#paper .x{break-inside:avoid}#paper li{margin-bottom:6px}#paper a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}@page{margin:16mm}}
@@ -101,24 +101,30 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <div class="seg views" role="group" data-t-aria-label="mode"><button id="m-walk" aria-pressed="true" data-t="mode.walk"></button><button id="m-cond" aria-pressed="false" data-t="mode.cond" hidden></button><button id="m-fix" aria-pressed="false" data-t="mode.fix"></button><button id="m-road" aria-pressed="false" data-t="mode.road"></button><button id="m-plan" aria-pressed="false" data-t="mode.plan"></button><button id="m-src" aria-pressed="false" data-t="mode.src"></button><button id="m-steps" aria-pressed="false" data-t="mode.steps"></button><button id="m-obstacles" aria-pressed="false" data-t="mode.obstacles"></button></div>
 <div id="keys"></div>
 <p id="no-fix" class="s" data-t="fix.planned" hidden></p>
-<section id="fix" hidden><h2 data-t="fix.title"></h2>
-<p data-t="fix.intro"></p>
-<p class="s"><i class="dot" style="background:var(--ink)"></i><span data-t="place.school"></span> <i class="dot" style="background:var(--ped)"></i><span data-t="place.health"></span> <i class="dot" style="background:var(--planned);width:8px;height:8px"></i><span data-t="place.bus_stop"></span></p>
-<div class="b tg" role="group" data-t-aria-label="fix.reasons"><button id="r-school" aria-pressed="true" data-t="fix.school"></button><button id="r-health" aria-pressed="true" data-t="fix.health"></button><button id="r-bus_stop" aria-pressed="true" data-t="fix.bus_stop"></button><button id="r-main" aria-pressed="true" data-t="fix.main"></button></div>
-<div id="rank" style="margin-top:12px"></div><p id="left" class="s" style="margin-top:12px"></p>
-<div id="fix-notes"></div></section>
-<section id="plan" hidden><h2 data-t="plan.title"></h2>
-<p id="pl-lead"></p><div id="gaps"></div>
-<p class="s" style="margin-top:12px" data-t="plan.method"></p>
-<p class="s" data-t="plan.caution"></p></section>
 <section id="cond" hidden><h2 data-t="cond.title"></h2>
-<p data-t="cond.how"></p>
-<div id="broken"></div></section>
+<p data-t="cond.how"></p></section>
 <section id="steps" hidden><h2 id="steps-title" data-t="steps.title.crete"></h2>
 <p id="few"></p>
 <p id="steps-unknown" data-t="steps.unknown.crete"></p>
 <p class="s"><span id="steps-from" data-t="steps.from.crete"></span> <a id="steps-save" href="access.geojson" download="agios-nikolaos-steps-crossings.geojson" data-t="steps.save"></a></p></section>
-<section id="near-ramps" hidden></section>
+<section id="problems"><h2 data-t="problems.title"></h2><p id="problems-msg" class="s" role="status"></p>
+<details class="find" id="fix" data-view="fix" data-own><summary><span data-t="fix.title"></span><b class="n"></b></summary><div><p data-t="fix.intro"></p>
+<p class="s"><i class="dot" style="background:var(--ink)"></i><span data-t="place.school"></span> <i class="dot" style="background:var(--ped)"></i><span data-t="place.health"></span> <i class="dot" style="background:var(--planned);width:8px;height:8px"></i><span data-t="place.bus_stop"></span></p>
+<div class="b tg" role="group" data-t-aria-label="fix.reasons"><button id="r-school" aria-pressed="true" data-t="fix.school"></button><button id="r-health" aria-pressed="true" data-t="fix.health"></button><button id="r-bus_stop" aria-pressed="true" data-t="fix.bus_stop"></button><button id="r-main" aria-pressed="true" data-t="fix.main"></button></div>
+<div id="rank" style="margin-top:12px"></div><p id="left" class="s" style="margin-top:12px"></p>
+<div id="fix-notes"></div></div></details>
+<details class="find" id="find-ends" data-view="walk" data-needs="none" data-streets><summary><span data-t="ends.title"></span><b class="n"></b></summary><div></div></details>
+<details class="find" id="find-oneside" data-view="walk" data-needs="none" data-streets><summary><span data-t="oneside.title"></span><b class="n"></b></summary><div></div></details>
+<details class="find" id="broken-narrow" data-view="cond" data-streets><summary><span data-t="broken.title.narrow"></span><b class="n"></b></summary><div></div></details>
+<details class="find" id="broken-wide" data-view="cond" data-streets><summary><span data-t="broken.title.wide"></span><b class="n"></b></summary><div></div></details>
+<div id="features-problem"></div>
+<details class="find" id="near-school" data-view="steps" data-marks="athens"><summary><span data-t="near-ramps.title"></span><b class="n"></b></summary><div></div></details>
+<details class="find" id="near-bus_stop" data-view="steps" data-marks="athens"><summary><span data-t="near-ramps.stops_title"></span><b class="n"></b></summary><div></div></details>
+<details class="find" id="plan" data-view="plan" data-own data-streets><summary><span data-t="plan.title"></span><b class="n"></b></summary><div><p id="pl-lead"></p><div id="gaps"></div>
+<p class="s" style="margin-top:12px" data-t="plan.method"></p>
+<p class="s" data-t="plan.caution"></p></div></details>
+<details class="find" id="find-unread" data-view="walk" data-streets><summary><span data-t="unread.title"></span><b class="n"></b></summary><div></div></details>
+</section>
 <details id="walk"><summary data-t="route.title"></summary><!-- later walk -->
 <p><span data-t="route.intro"></span> <span id="wk-dashed" data-t="route.dashed"></span></p>
 <label class="f" for="wk-from" data-t="route.from"></label><div class="wk-end"><input id="wk-from" list="wk-names" data-t-placeholder="route.example" autocomplete="off"><button id="wk-pick-from" aria-pressed="false" data-t="route.pick" data-t-aria-label="route.pick_from"></button></div>
@@ -133,11 +139,6 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <button class="share" id="wk-share" aria-expanded="false" aria-controls="wk-way" data-t="route.link"></button><div id="wk-way" hidden></div>
 <ol id="wk-list" data-t-aria-label="route.streets"></ol></div>
 <p class="s" style="margin-top:12px"><span data-t="route.method"></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span></p><!-- /later --><p id="wk-load" class="s" role="status"></p></details>
-<div id="finds">
-<details class="find" id="find-ends"><summary data-t="ends.title"></summary><div></div></details>
-<details class="find" id="find-oneside"><summary data-t="oneside.title"></summary><div></div></details>
-<details class="find" id="find-unread"><summary data-t="unread.title"></summary><div></div></details>
-</div>
 <div id="features-town"></div>
 <section id="card" aria-live="polite"></section>
 <div id="features-street"></div>
@@ -200,6 +201,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="find.js"></script>
 <script src="towns.js"></script>
 <script src="share.js"></script>
+<script src="problems.js"></script>
 <script src="features.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -320,7 +322,7 @@ $('card').addEventListener('submit',async e=>{e.preventDefault();const f=e.targe
  if(!w&&!f.note.value.trim()){s.textContent=T('refused.empty');return}b.disabled=true;s.textContent=T('report.sending');
  try{const r=await fetch('api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({segment:f.dataset.id,part:f.part.value,width:w?+w:null,note:f.note.value})}),a=await r.json().catch(()=>({}));
   if(r.ok){f.innerHTML=`<p role="status">${T('report.thanks')}</p>`;return}s.textContent=T(TEXT['refused.'+a.code]?'refused.'+a.code:'report.failed')}catch{s.textContent=T('report.offline')}b.disabled=false});
-let go=()=>{},features;
+let go=()=>{},features,problems;
 function show(p,fly){const f=p===sel&&$('card').querySelector('form'),typed=f&&f.part?[f.part.value,f.width.value,f.note.value,f.parentNode.open]:null; // the same street again keeps what the visitor wrote
  sel=p;if(p.settlement!==area)go(p.settlement,1);const g=p.estimated_frontage_gap_median_m;
  const conflict=g&&p.osm_width_m>g?`<div class="un">${T('gap.conflict')}</div>`:'';
@@ -355,7 +357,6 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
     if(!k)settle(got);sets[k]=got.rows}}
   if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
   if(mode=='fix'&&t.file&&!placed[k]){const near=t.places?await get(t.places+'.json'):null;placed[k]=Priority.prepare(sets[k].map(s=>s.p||s),near,{sides:walks,onFoot});dots[k]=dotted(placed[k].spots)}
-  if(mode=='cond'&&!self.Broken)await new Promise((done,fail)=>document.head.append(Object.assign(document.createElement('script'),{src:'broken.js',onload:done,onerror:()=>fail(Error('broken.js'))}))); // few visitors open this view
   return k};
  const settle=({rows,places,access,footpaths})=>{crete.rows.push(...rows);crete.places.push(...places);crete.footpaths.push(...footpaths.features.map(f=>({...f.properties,street_name:f.properties.name,footpath:true,xy:f.geometry.coordinates})));
   crete.crossings.push(...access.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates));marked['']=marks(access.features);
@@ -387,9 +388,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  const order=(rows,off)=>{const g=new Map;for(const p of rows)if(p.street_name)(g.get(p.street_name)||g.set(p.street_name,[]).get(p.street_name)).push(p);
   const R=[];let out=0;for(const [n,v] of g){const r=v.filter(p=>p.need_state=='ranked'),l=len(r);if(l<100){out++;continue}R.push({n,r,l,all:len(v.filter(p=>p.need_state!='not applicable')),s:r.reduce((s,p)=>s+pts(p,off)*p.length_m,0)/l})}
   R.sort((a,b)=>b.s-a.s||b.l-a.l);return{R,out}};
- // the script and the texts of this list come only when somebody opens the view
- let ramps;const nearRamps=async(...at)=>{if(at[0]||ramps)try{ramps??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='near-ramps.js';s.onload=()=>ok(NearRamps.panel({map,T,esc,get,fault}));s.onerror=()=>no(Error('near-ramps.js'));document.head.append(s)});(await ramps)(...at)}catch(e){ramps=null;fault(e,'loading near ramps');say('not_loaded')}};
- let full=false;const rank=()=>{$('fix').hidden=mode!='fix';$('cond').hidden=mode!='cond';if(mode=='cond')self.Broken?.fill($('broken'),{rows:here.filter(p=>!onFoot(p)),area,T,num,esc,paint,open:p=>{show(p,1);$('card').scrollIntoView()}});$('steps').hidden=mode!='steps';nearRamps(mode=='steps'&&marksOf(area)=='athens'?town(area).file:null,part);if(mode=='steps'&&marksOf(area)=='chania'){const bad=acc.filter(a=>a.o.rating=='not_adequate').length;if(acc.length)$('few').textContent=T('few.'+area,{all:acc.length,bad,n:Math.round(100*bad/acc.length)})}else if(mode=='steps'&&town(area).access){const q=acc.map(a=>a.o).filter(o=>o.kind=='crossing'),pc=(k,f)=>{const r=q.filter(o=>o[k]);return Math.round(100*r.filter(f).length/r.length)};if(q.length)$('few').textContent=T('few.'+area,{part,all:q.length,none:pc('ramps',o=>o.ramps=='none'),zebra:pc('markings',o=>o.markings=='clear')})}else if(mode=='steps'){const n=k=>acc.filter(a=>a.o.settlement===area&&a.o.kind===k).length;$('few').textContent=T('few.'+area,{steps:n('steps'),crossings:n('crossing'),kerbs:n('kerb')})}if(mode!='fix')return;const{R,out}=order(here,skip);const top=R.slice(0,full?60:12),info=placed[set];for(const k in WHY)$('r-'+k).hidden=!!info&&(k=='main'?!info.main:!info.read_on);$('fix-notes').innerHTML=info?Priority.notes(info,widths(area),{T,num,nice,part}):`<p class="s">${T('fix.method')}</p>`;
+ let full=false;const rank=()=>{$('cond').hidden=mode!='cond';$('steps').hidden=mode!='steps';if(mode=='steps'&&marksOf(area)=='chania'){const bad=acc.filter(a=>a.o.rating=='not_adequate').length;if(acc.length)$('few').textContent=T('few.'+area,{all:acc.length,bad,n:Math.round(100*bad/acc.length)})}else if(mode=='steps'&&town(area).access){const q=acc.map(a=>a.o).filter(o=>o.kind=='crossing'),pc=(k,f)=>{const r=q.filter(o=>o[k]);return Math.round(100*r.filter(f).length/r.length)};if(q.length)$('few').textContent=T('few.'+area,{part,all:q.length,none:pc('ramps',o=>o.ramps=='none'),zebra:pc('markings',o=>o.markings=='clear')})}else if(mode=='steps'){const n=k=>acc.filter(a=>a.o.settlement===area&&a.o.kind===k).length;$('few').textContent=T('few.'+area,{steps:n('steps'),crossings:n('crossing'),kerbs:n('kerb')})}if(mode!='fix')return;const{R,out}=order(here,skip);const top=R.slice(0,full?60:12),info=placed[set];for(const k in WHY)$('r-'+k).hidden=!!info&&(k=='main'?!info.main:!info.read_on);$('fix-notes').innerHTML=info?Priority.notes(info,widths(area),{T,num,nice,part}):`<p class="s">${T('fix.method')}</p>`;
   $('rank').innerHTML=top.map((x,i)=>{const bad=x.r.filter(p=>p.need_level),mt=n=>Math.round(len(x.r.filter(p=>p.need_level===n)));
    const w=Object.keys(WHY).filter(k=>!skip.has(k)).map(k=>{const q=bad.length?len(bad.filter(p=>has(p,k)))/len(bad):0;return q?q<.9?T('why.partly',{why:T('why.'+k)}):T('why.'+k):''}).filter(Boolean).join(', ');
    const c=[3,2,1,0].filter(mt).map(n=>fixRow(n)[5]?.(mt(n))||T('rank.'+n,{n:mt(n)})).join(', ');
@@ -397,15 +396,17 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   $('rank').querySelectorAll('.rk').forEach(b=>b.onclick=()=>{const v=segs.filter(s=>s.p.street_name===b.dataset.n&&s.p.settlement===area&&s.p.need_state=='ranked').sort((a,b)=>pts(b.p)-pts(a.p)||b.p.length_m-a.p.length_m)[0];show(v.p,1);$('card').scrollIntoView()});
   if($('more'))$('more').onclick=()=>{full=!full;rank()};
   $('left').textContent=T('rank.left',{out,unknown:num(km(p=>p.need_state=='unknown'),1),all:num(km(()=>1),1)})};
- let allGaps=false;const gaps=()=>{$('plan').hidden=mode!='plan'||bare(area);if($('plan').hidden)return;const cmp=here.filter(p=>p.today_basis),nar=cmp.filter(p=>p.plan_state=='narrower'),k=v=>num(len(v)/1000,1),g=new Map;
-  $('pl-lead').textContent=cmp.length?T('plan.lead',{n:k(nar),all:k(cmp)}):T('plan.none');
+ let allGaps=false;const gapRows=()=>{const cmp=here.filter(p=>p.today_basis),nar=cmp.filter(p=>p.plan_state=='narrower'),g=new Map;
   for(const p of cmp)if(p.street_name)(g.get(p.street_name)||g.set(p.street_name,[]).get(p.street_name)).push(p);
-  const R=[...g].map(([n,v])=>{const x=v.filter(p=>p.plan_state=='narrower');return{n,x,l:len(v),s:x.reduce((s,p)=>s+p.plan_gap_min_m*p.length_m,0)/len(x)}}).filter(o=>o.l>=100&&o.x.length).sort((a,b)=>b.s*len(b.x)/b.l-a.s*len(a.x)/a.l);
+  const R=[...g].map(([n,v])=>{const x=v.filter(p=>p.plan_state=='narrower');return{n,x,l:len(v),s:x.reduce((s,p)=>s+p.plan_gap_min_m*p.length_m,0)/len(x)}}).filter(o=>o.l>=100&&o.x.length).sort((a,b)=>b.s*len(b.x)/b.l-a.s*len(a.x)/a.l);return{cmp,nar,R}};
+ const gaps=()=>{if(mode!='plan'||bare(area))return;const{cmp,nar,R}=gapRows(),k=v=>num(len(v)/1000,1);
+  $('pl-lead').textContent=cmp.length?T('plan.lead',{n:k(nar),all:k(cmp)}):T('plan.none');
   $('gaps').innerHTML=(R.length?`<p class="s">${T('plan.list')}</p>`:'')+(allGaps?R:R.slice(0,12)).map((o,i)=>`<button class="go rk" data-n="${esc(o.n)}"><span>${i+1}</span><span><b>${esc(o.n)}</b><br><span class="s">${T('plan.along',{n:Math.round(len(o.x)),all:Math.round(o.l)})}</span></span><span>${m(num(o.s,1))}</span></button>`).join('')+(R.length>12?`<button id="moregaps" style="margin-top:12px">${allGaps?T('rank.first'):T('rank.all',{n:R.length})}</button>`:'');
   $('gaps').querySelectorAll('.rk').forEach(b=>b.onclick=()=>{show(nar.filter(p=>p.street_name===b.dataset.n).sort((a,b)=>b.plan_gap_min_m-a.plan_gap_min_m)[0],1);$('card').scrollIntoView()});
   if($('moregaps'))$('moregaps').onclick=()=>{allGaps=!allGaps;gaps()}};
  for(const k in WHY)$('r-'+k).onclick=e=>{skip.has(k)?skip.delete(k):skip.add(k);e.currentTarget.setAttribute('aria-pressed',!skip.has(k));if(sel){rank();show(sel)}};
- for(const m in M)$('m-'+m).onclick=async()=>{if(set===null)return;const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]||m=='fix'&&town(area).file&&!placed[set]||m=='cond'&&!self.Broken){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,m=='fix'?'loading places':m=='cond'?'loading broken.js':'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded')}return}if(mode!=m||set!=at)return;say('')}ownMarks();off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();show(sel)};
+ const view=async(m,chosen)=>{if(set===null||m==mode&&!chosen)return;const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]||m=='fix'&&town(area).file&&!placed[set]){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,m=='fix'?'loading places':'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded');return false}return}if(mode!=m||set!=at)return;say('')}ownMarks();off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();problems.view(m,chosen);show(sel);return true};
+ for(const m in M)$('m-'+m).onclick=()=>view(m,1);
  const tools={T,num,esc,nice,cross,road,place,outline:good,top:rows=>order(rows,new Set).R},brief=()=>{const t=town(area),drawn=outlined({settlement:area});return Brief.town({...tools,sides:walks,area,part,drawn,narrow:NARROW[t.walk_classes],classes:widths(area),mark:`survey.${t.surveyed}.${t.views.includes('obstacles')?'blocks':t.walk_classes}`,source:blocks(t)||`<a href="${esc(t.layer)}">${T('edges.source')}</a>`},here.filter(walked))};
  // every town with sidewalk widths has a summary: two have the longer one of summary.js
  const summary=()=>can('summary')?Summary.town(tools,area,here):brief(),sum=()=>{$('sum').hidden=!town(area).views.includes('walk');$('sum-text').innerHTML=$('sum').hidden?'':summary()};
@@ -423,7 +424,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   let k;try{do k=await open(a,n);while(mode=='fix'&&t.file&&!placed[k])}catch(e){fault(e,'loading '+a);if(turn===asked){say('not_loaded');if(town(area).parts)$('part').value=part}return false}
   if(turn!==asked)return false; // the visitor chose another place meanwhile
   say('');if(!area){atStart(false);choose.close();map.invalidateSize(false);scrollTo(0,0)}if(!near)try{localStorage.setItem('town',a+(n?'-'+n:''))}catch{} // for the next visit. A town found by location is not kept, as the page promises
-  const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk?.town(a);dress();full=allGaps=false;off.clear();head();lists(here,widths(a),n,alone(a));features.town({town:a,part:n,rows:here});sum();keys();rank();gaps();
+  const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk?.town(a);dress();full=allGaps=false;off.clear();head();lists(here,widths(a),n);features.town({town:a,part:n,rows:here});sum();keys();rank();gaps();problems.view(mode);problems.count();
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
   if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.settlement===a&&s.p.id.startsWith('0f377263'))?.p||segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&whole(s.p)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&s.p.survey_road_class_m&&inside(s.p))?.p||here[0]);else paint()}else paint();return true};
  const asking={},script=u=>asking[u]||=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();delete asking[u];no(Error(u+' did not load'))};document.head.append(e)});
@@ -443,15 +444,25 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  const roads=async a=>{const t=town(a);if(!t.file)return{...crete,stretches:crete.rows.filter(p=>p.settlement===a),footpaths:crete.footpaths.filter(p=>p.settlement===a)};
   const [w,on]=await Promise.all([t.parts||t.access?get(t.file+'-walk.json'):{},get(t.file+'-paths.json')]);return{footpaths:on.map(p=>Object.assign(p,{street_name:p.name,footpath:true})),stretches:w.streets?Walk.unpack(w.streets,a):sets[setOf(a)].map(s=>s.p||s),legend:WALK[t.walk_classes],read:walks,ramps:w.crossings}};
  const newest=p=>sd(p).map((c,i)=>{const[a,b]=['min','max'].map(k=>p[`existing_sidewalk_${known[i]}_${k}_m`]);return a==null?c:a==0&&b?'<1.0':inClass(a)}); // the 2021 study is newer than the survey, as in the ranking
- // the lists of streets under the map. Their scripts and texts are fetched when a visitor opens the first of them
- let finds,listed,fetching;const lists=(...a)=>{listed=a;$('finds').hidden=a[3];finds?.town(...a)},folds=[...document.querySelectorAll('#finds .find')];
+ // the lists under "Problems on this map" (problems.js). Their scripts and texts are fetched when a visitor comes near them, or opens one
+ let finds,listed,fetching,rampPanel;const PROBLEMS=[...document.querySelectorAll('#problems>.find')],folds=PROBLEMS.filter(e=>e.id.startsWith('find-')),ofKind=k=>PROBLEMS.filter(e=>e.id.startsWith(k)).map(e=>[e.id.slice(k.length),e]);
+ const lists=(...a)=>{listed=a;for(const e of PROBLEMS)e.hidden=!sees(area,e.dataset.view)||e.id=='plan'&&bare(area)||e.dataset.needs&&!a[1].includes(e.dataset.needs)||e.dataset.marks&&marksOf(area)!=e.dataset.marks||false;finds?.town(...a);broken();ramps()};
+ const goTo=(p,whole)=>{show(p,whole);$('card').scrollIntoView()};
+ // Fills the open ones of a kind. loaded() gives what fills them
+ const fillOpen=(kind,loaded,put)=>{const open=ofKind(kind).filter(([,e])=>e.open&&!e.hidden);if(open.length)loaded().then(x=>{for(const [k,e] of open)if(e.open&&!e.hidden)put(x,k,e.lastElementChild)}).catch(x=>{fault(x,'loading '+kind);for(const [,e] of open)e.lastElementChild.textContent=T('not_loaded')})};
+ const broken=()=>fillOpen('broken-',()=>script('broken.js'),(_,k,box)=>Broken.fill(box,k,{rows:here.filter(p=>!onFoot(p)),area,T,num,esc,paint,open:p=>goTo(p,1)}));
+ const rampLists=()=>rampPanel||=script('near-ramps.js').then(()=>NearRamps.panel({map,T,esc,get})).catch(e=>{rampPanel=null;throw e}),ramps=()=>{const at=[town(area).file,part];rampPanel?.then(x=>x.clear()).catch(()=>{});fillOpen('near-',()=>rampLists().then(async x=>(await x.load(at[0]),x)),(x,k,box)=>at[1]===part&&x.fill(k,box,...at))};
+ for(const [k,e] of ofKind('broken-'))e.ontoggle=()=>{if(e.open)broken();else if(self.Broken?.close(k))paint()};
+ for(const [k,e] of ofKind('near-'))e.ontoggle=()=>{if(e.open)ramps();else rampPanel?.then(x=>x.clear(k)).catch(()=>{})};
  // the walking routes: their script, texts and form are fetched when a visitor first opens them. After that the panel follows the fold-out by itself
  let walk,walking,way;$('walk').ontoggle=()=>{if(walk||!$('walk').open)return;$('wk-load').textContent=T('loading');walking||=(async()=>{const[x]=await Promise.all([get('later-walk.json'),script('route.js')]);Object.assign(TEXT,x.text);$('wk-load').outerHTML=x.html;fill($('walk'));
   walk=Walk.panel({map,miss:kind=>script('misses.js').then(()=>Misses.count(kind,area)).catch(()=>{}),roads,town:area,part:()=>part,way,esc,plain:nm,fault,T,open:async p=>{const at=()=>segs.find(s=>s.p.id===p.id)?.p;if(at()||await go(p.settlement,1,p.district)){show(at());$('card').scrollIntoView()}}});if($('walk').open)$('walk').ontoggle()})().catch(e=>{walking=null;fault(e,'loading the walking routes');$('wk-load').textContent=T('not_loaded')})};
- for(const e of folds)e.addEventListener('toggle',()=>{if(finds||!e.open)return;fetching||=(async()=>{const[t]=await Promise.all([get('lists.json'),script('finds.js')]);Object.assign(TEXT,t);await Promise.all(folds.map(e=>script(e.id.slice(5)+'.js')));
-  finds=Finds.panel({map,T,num,esc,nice,sides:newest,onFoot,thick,open:(p,whole)=>{show(p,whole);$('card').scrollIntoView()}});if(listed)finds.town(...listed)})().catch(x=>{fetching=null;fault(x,'loading the lists');for(const e of folds)if(e.open)e.lastElementChild.textContent=T('not_loaded')})});
- features=Features.panel({map,towns,T,num,esc,nice,get,fault,sides:newest,onFoot,thick,open:(p,whole)=>{show(p,whole);$('card').scrollIntoView()}});
- relabel=()=>{zoomer();if(!sel){choose.relabel();near?.();return}dress();head();sum();keys();rank();gaps();pub();show(sel);walk?.relabel();finds?.relabel();features.relabel();choose.relabel();near?.()};
+ const findLists=()=>fetching||=(async()=>{const[t]=await Promise.all([get('lists.json'),script('finds.js')]);Object.assign(TEXT,t);await Promise.all(folds.map(e=>script(e.id.slice(5)+'.js')));
+  finds=Finds.panel({map,T,num,esc,nice,sides:newest,onFoot,thick,open:goTo});if(listed)finds.town(...listed)})().catch(x=>{fetching=null;throw x});
+ for(const e of folds)e.addEventListener('toggle',()=>{if(!finds&&e.open)findLists().catch(x=>{fault(x,'loading the lists');if(e.open)e.lastElementChild.textContent=T('not_loaded')})});
+ features=Features.panel({map,towns,T,num,esc,nice,get,fault,sides:newest,onFoot,thick,open:goTo});
+ problems=Problems.panel({T,view,fault,counters:{plan:()=>gapRows().R.length,...Object.fromEntries(folds.map(e=>[e.id,()=>findLists().then(()=>finds.count(e.id.slice(5)))])),...Object.fromEntries(ofKind('broken-').map(([k,e])=>[e.id,()=>script('broken.js').then(()=>Broken.count(here.filter(p=>!onFoot(p)),k))])),...Object.fromEntries(ofKind('near-').map(([k,e])=>[e.id,()=>{const at=[town(area).file,part];return rampLists().then(x=>x.count(k,...at))}])),...features.counters}});
+ relabel=()=>{zoomer();if(!sel){choose.relabel();near?.();return}dress();head();sum();keys();rank();gaps();pub();show(sel);walk?.relabel();finds?.relabel();broken();ramps();features.relabel();problems.relabel();choose.relabel();near?.()};
  const to=townIn(location.hash)?.[1],street=Share.read(location.hash)?.street,trip=/\/route\/([-\d.,]+)\/([a-z-]*)$/.exec(location.hash); // read first, because opening the town changes the address
  if(!LINK[1]){say('');await choose.start()}
  else if(!await go(LINK[1],0,LINK[2])&&!area&&asked===1){atStart(true);await choose.start()} // the town did not load, and the page says so

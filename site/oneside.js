@@ -6,7 +6,7 @@
   const single = (s, street) => s.sides.includes('none') && walk(s) >= 0 && !Finds.divided(s, s.sides.indexOf('none'), street);
 
   Finds.add({
-    id: 'oneside', needs: 'none',
+    id: 'oneside',
     find(streets, tools) {
       const { T, num, all } = tools, found = all.filter(s => !s.p.street_name && single(s, [])), list = [];
       for (const [name, street] of streets) {

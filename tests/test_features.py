@@ -78,6 +78,20 @@ def test_a_feature_stays_away_where_it_does_not_belong(probe):
         choose(page, town); page.wait_for_function('t => document.getElementById("town").dataset.town === t', arg=town); ready(page)
         assert at.is_visible() == there, town
 
+def test_a_list_of_problems_lands_under_the_heading_with_its_count_and_its_view(visit, folder):
+    page = visit(); head = {**HEAD, 'on': ['problem']}
+    script = SCRIPT.replace(json.dumps(HEAD), json.dumps(head)).replace('town(box', 'count: ({ town }) => (town === "lamia" ? 0 : 7), problem(box')
+    (folder / 'features/probe.js').write_text(script, encoding='utf8'); head, texts = town_files.features(ROOT / 'data', folder)['probe']
+    loader = (ROOT / 'site/features.js').read_text(encoding='utf8').replace('__FEATURES__', json.dumps({'probe': head}))
+    page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
+    page.route('**/features/probe*', lambda r: r.fulfill(body=script, content_type='text/javascript') if '.js?' in r.request.url or r.request.url.endswith('.js') else r.fulfill(body=json.dumps(texts), content_type='application/json'))
+    page.goto('about:blank'); page.goto(page.site); ready(page); at = page.locator('#problems #feature-problem-probe'); at.scroll_into_view_if_needed()
+    page.wait_for_function("document.querySelector('#feature-problem-probe .n').textContent === '7 streets'")
+    page.click('#m-road'); at.locator('summary').click(); page.wait_for_selector('.probe-mark', state='attached')
+    assert page.get_attribute('#m-walk', 'aria-pressed') == 'true' and at.evaluate('e => e.open')
+    page.click('#m-road'); page.wait_for_function("!document.querySelector('.probe-mark')"); assert not at.evaluate('e => e.open')
+    choose(page, 'lamia'); page.wait_for_function("document.getElementById('feature-problem-probe').classList.contains('none')"); assert at.is_hidden() and not page.problems
+
 def test_a_feature_that_does_not_load_can_be_tried_again(probe):
     page = probe(); page.broken = True; at = page.locator('#feature-town-probe'); at.locator('summary').click()
     page.wait_for_function("document.querySelector('#feature-town-probe div').textContent.includes('did not load')")

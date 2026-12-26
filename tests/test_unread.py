@@ -31,7 +31,7 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
     assert len(shown) == min(60, len(want)) and all(abs(m - want[n]) <= .51 for n, m in shown) and [m for _, m in shown] == sorted((m for _, m in shown), reverse=True)
     assert page.locator('path.find-band').count() > 0 and not page.problems
 
-@pytest.mark.parametrize('town, says', [('thessaloniki', 'never says that a sidewalk is missing'), ('athens', 'does not mean that there is no sidewalk'), ('florina', 'No street here has 300 m')])
+@pytest.mark.parametrize('town, says', [('thessaloniki', 'never says that a sidewalk is missing'), ('athens', 'does not mean that there is no sidewalk')])
 def test_unknown_is_not_called_missing(visit, town, says):
     assert says in opened(ready(visit()), town).inner_text('#find-unread')
 

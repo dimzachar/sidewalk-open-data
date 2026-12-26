@@ -18,7 +18,7 @@ def wide(district=None):
 
 def opened(page, district):
     page.goto('about:blank'); page.goto(f'{page.site}#athens-{district}'); ready(page)
-    page.click('#feature-town-wide-road summary'); page.wait_for_selector('#feature-town-wide-road .rk'); return page.locator('#feature-town-wide-road')
+    page.click('#feature-problem-wide-road summary'); page.wait_for_selector('#feature-problem-wide-road .rk'); return page.locator('#feature-problem-wide-road')
 
 def test_the_figures_for_the_whole_town_are_those_of_the_data():
     read, thin = wide()
