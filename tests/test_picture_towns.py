@@ -130,7 +130,8 @@ def test_too_few_or_mixed_readings_are_no_class():
 def test_a_visitor_opens_the_town(visit, town):
     page = ready(visit()); name = town_files.texts(ROOT / 'data', ROOT / 'site')[f'area.{town}']['en']
     choose(page, town); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')"); ready(page)
-    assert f"{round(share(town, 'none', '<1.5'))}%" in page.inner_text('#ttl') and colours(page) > 2
+    sides = [(p['length_m'], p[k]) for p in ROWS[town] if p['road_class'] not in ('pedestrian', 'steps') for k in WALKS if p[k]]      # as the page says under it
+    assert f"{round(100 * sum(n for n, c in sides if c in ('none', '<1.5')) / sum(n for n, _ in sides))}%" in page.inner_text('#ttl') and colours(page) > 2
     assert page.locator(f'#about-{town}').is_visible() and page.locator('#about-crete').is_hidden()
     assert 'not clear passage' in page.inner_text(f'#about-{town}') and 'could be read' in page.inner_text(f'#about-{town}')
     card = page.inner_text('#card')

@@ -72,6 +72,7 @@ Then:
 - Check on GitHub that no open pull request already does it.
 - The first lines of a pull request say what was seen, with its number, and then what changes. "18 towns have sidewalk widths and 16 show no summary" is a reason. "It would be nice" is not.
 - One thing a visitor can notice in each pull request. A second idea that comes up on the way becomes its own.
+- A new town, or a feature that a visitor can see, brings a file of its own in `data/news/` for the page `/news`: `<date>-<name>.json`, in Greek and English. The start of `scripts/build_news.py` says what goes in it.
 - Prefer new files over `site/index.html`, `site/text.json` and `README.md`, which nearly every pull request touches.
 - When the work is finished, name up to three next things that you saw on the way, each with its number.
 

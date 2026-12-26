@@ -1,0 +1,8 @@
+{
+ "kind": "town",
+ "towns": [
+  "piraeus"
+ ],
+ "en": "The width left for walking at obstacles, on 72 stretches of walking routes.",
+ "el": "Το πλάτος που μένει για τους πεζούς στα εμπόδια, σε 72 τμήματα διαδρομών πεζών."
+}

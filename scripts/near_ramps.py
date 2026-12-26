@@ -1,4 +1,4 @@
-"""Which schools of a town have no recorded ramp nearby, for the list in the view "Crossings, ramps". The build runs it, and nothing is stored in data/.
+"""Which schools and bus stops of a town have no recorded ramp nearby, for the lists in the view "Crossings, ramps". The build runs it, and nothing is stored in data/.
 
 It needs a town whose survey says for each crossing whether it has ramps, and data/places/<town>.json. That is Athens today.
 Within NEAR metres of a place, in a straight line and from the edge of its grounds where OpenStreetMap draws them:
@@ -16,7 +16,8 @@ from pyproj import Transformer
 from shapely import STRtree, transform, union_all
 from shapely.geometry import LineString, Point, Polygon
 
-NEAR, KINDS = 100, ('school',)
+NEAR, KINDS = 100, ('school', 'bus_stop')
+TWICE = 5       # metres. Two bus stops this near with the same name are one, mapped twice: those on the two sides of a street are further apart
 GAP = 150       # metres. Ground this close to surveyed streets on all sides, such as a large block, counts as surveyed
 BORDER = 25     # metres. A place on the outer side of the last surveyed street still counts
 _m = Transformer.from_crs(4326, 2100, always_xy=True).transform
@@ -27,10 +28,15 @@ def _ring(g):
     return [[round(v, 5) for v in _deg(*c)] for c in g.exterior.coords]
 
 def sites(places, kind):
-    """OpenStreetMap often has a school twice, as its grounds and as a point for each school in them. Those are one place here."""
+    """OpenStreetMap often has a school twice, as its grounds and as a point for each school in them. Those are one place here, and so is a bus stop that was mapped twice."""
     found = [(o, metres(Polygon(o['outline']).buffer(0) if 'outline' in o else Point(o['xy']))) for o in places if o['kind'] == kind]
     grounds = [i for i, (_, g) in enumerate(found) if g.geom_type != 'Point']; tree = STRtree([found[i][1] for i in grounds]) if grounds else None
     groups = {i: [i] for i in range(len(found))}
+    if kind == 'bus_stop':
+        stops = STRtree([g for _, g in found])
+        for i, (o, g) in enumerate(found):
+            same = [j for j in stops.query(g, 'dwithin', TWICE) if j < i and j in groups and o['name'] and found[j][0]['name'] == o['name']]
+            if same: groups[min(same)].append(i); del groups[i]
     for i, (_, g) in enumerate(found):
         if g.geom_type != 'Point' or not grounds: continue
         at = tree.query(g, 'dwithin', 1)
@@ -61,7 +67,7 @@ def find(places, streets, access, kinds=KINDS):
             listed.append({'kind': k, 'part': part, 'state': state, **o, 'street': streets[named[near_name.nearest(g)]]['properties']['street_name'],
                            'crossings': len(ramps), 'blank': ramps.count(None),
                            'edge': reach.difference(surveyed).area > .05 * reach.area,      # part of what is near lies outside the survey
-                           'reach': _ring(reach.simplify(1)), **({'outline': _ring(g)} if g.geom_type == 'Polygon' else {})})
+                           **({'reach': _ring(reach.simplify(1)), 'outline': _ring(g)} if g.geom_type == 'Polygon' else {})})
     order = ('none', 'blank', 'no_crossing')
     listed.sort(key=lambda o: (o['kind'], o['part'] or '', order.index(o['state']), -o['crossings'], o['name'] or '~'))
     return {'read_on': places['read_on'], 'near_m': NEAR, 'count': count, 'places': listed}

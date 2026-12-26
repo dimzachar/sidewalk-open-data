@@ -17,7 +17,7 @@ def test_known_streets_have_their_class():
     assert TOWN.main_class(ROADS, 'Δημητρίου Γούναρη') == '7.5-11'
 
 def test_a_visitor_opens_the_town(visit):
-    page = TOWN.visit(visit, TOWN.share(WALKS, 'none', '<1.0', '1.0-1.5'))
+    page = TOWN.visit(visit, TOWN.narrow('none', '<1.0', '1.0-1.5'))
     assert '1.6–2.0 m' in page.inner_text('#keys') and 'not clear passage' in page.inner_text('#about-agioi-anargyroi-kamatero')
     page.click('#m-road'); assert '7.5–11 m' in page.inner_text('#keys') and not page.problems
 
