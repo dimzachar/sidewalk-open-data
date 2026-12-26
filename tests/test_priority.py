@@ -49,7 +49,7 @@ def opened(page, town):
     choose(page, town); page.wait_for_function("t => location.hash.startsWith('#' + t)", arg=town); ready(page)
     page.click('#m-fix'); page.wait_for_selector('#rank .rk'); return page
 
-@pytest.mark.parametrize('town, district', [('athens', '1'), ('lamia', None), ('thessaloniki', None), ('chania', None), ('piraeus', None), ('rafina', None), ('lykovrysi-pefki', None)])
+@pytest.mark.parametrize('town, district', [('athens', '1'), ('lamia', None), ('thessaloniki', None), ('chania', None), ('piraeus', None), ('rafina', None), ('lykovrysi-pefki', None), ('dafni-ymittos', None), ('florina', None)])
 def test_the_list_is_what_the_data_gives(visit, town, district):
     page = opened(ready(visit()), town); (least, want, most) = (ranking(town, district, m) for m in (149.8, 150, 150.2))
     if page.locator('#more').count(): page.click('#more')
