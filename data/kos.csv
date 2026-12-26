@@ -1,0 +1,119 @@
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,clear_passage_m,osm_last_edit,best_evidence,confidence
+kos-9728358-0,kos,9728358,Αδαμάντιου Κοραή,residential,52.2,south-east,north-west,,≥1.5,≥1.5,,2025-05-27,survey,medium
+kos-9728358-1,kos,9728358,Αδαμάντιου Κοραή,residential,46.8,south-east,north-west,,≥1.5,≥1.5,,2025-05-27,survey,medium
+kos-9728358-2,kos,9728358,Αδαμάντιου Κοραή,residential,46.8,east,west,,≥1.5,≥1.5,,2025-05-27,survey,medium
+kos-9728361-0,kos,9728361,Ακτή Μιαούλη,secondary,54.8,south-west,north-east,,<1.5,≥1.5,,2025-10-21,survey,medium
+kos-9728361-1,kos,9728361,Ακτή Μιαούλη,secondary,54.8,south-west,north-east,,<1.5,≥1.5,,2025-10-21,survey,medium
+kos-9728362-0,kos,9728362,Βασιλέως Γεωργίου,secondary,36.6,north-east,south-west,,≥1.5,≥1.5,,2023-07-23,survey,medium
+kos-9728362-1,kos,9728362,Βασιλέως Γεωργίου,secondary,36.6,north-east,south-west,,≥1.5,≥1.5,,2023-07-23,survey,medium
+kos-9782797-0,kos,9782797,Ακτή Κουντουριώτη,secondary,46.9,south,north,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-9782797-1,kos,9782797,Ακτή Κουντουριώτη,secondary,46.9,south,north,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-9782797-2,kos,9782797,Ακτή Κουντουριώτη,secondary,46.9,south-east,north-west,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-9782797-3,kos,9782797,Ακτή Κουντουριώτη,secondary,46.9,south-east,north-west,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-9782797-4,kos,9782797,Ακτή Κουντουριώτη,secondary,43.7,south,north,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-9782797-5,kos,9782797,Ακτή Κουντουριώτη,secondary,13.6,south,north,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-9782797-6,kos,9782797,Ακτή Κουντουριώτη,secondary,59.9,south,north,,≥1.5,,,2025-10-18,survey,medium
+kos-9782797-7,kos,9782797,Ακτή Κουντουριώτη,secondary,47.9,south,north,,≥1.5,,,2025-10-18,survey,medium
+kos-9782797-8,kos,9782797,Ακτή Κουντουριώτη,secondary,47.9,south-west,north-east,,≥1.5,,,2025-10-18,survey,medium
+kos-9782797-9,kos,9782797,Ακτή Κουντουριώτη,secondary,47.9,south-west,north-east,,≥1.5,,,2025-10-18,survey,medium
+kos-9782797-10,kos,9782797,Ακτή Κουντουριώτη,secondary,48.1,south-west,north-east,,≥1.5,,,2025-10-18,survey,medium
+kos-10578205-0,kos,10578205,Ιπποκράτους,residential,39.0,north,south,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-10578205-1,kos,10578205,Ιπποκράτους,residential,39.6,north,south,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-10578205-2,kos,10578205,Ιπποκράτους,residential,42.5,north,south,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-10578205-3,kos,10578205,Ιπποκράτους,residential,36.6,north,south,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-10578205-4,kos,10578205,Ιπποκράτους,residential,36.6,north,south,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-10578205-5,kos,10578205,Ιπποκράτους,residential,47.3,north,south,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-10578205-6,kos,10578205,Ιπποκράτους,residential,47.3,north-west,south-east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-10578205-7,kos,10578205,Ιπποκράτους,residential,47.3,north-west,south-east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-10578205-8,kos,10578205,Ιπποκράτους,residential,47.3,north-west,south-east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-10578626-0,kos,10578626,Μεγάλου Αλεξανδρου,secondary,37.7,south-east,north-west,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-10578626-1,kos,10578626,Μεγάλου Αλεξανδρου,secondary,37.7,south-east,north-west,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-10578626-2,kos,10578626,Μεγάλου Αλεξανδρου,secondary,37.3,south-east,north-west,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-10578626-3,kos,10578626,Μεγάλου Αλεξανδρου,secondary,50.8,south-east,north-west,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-10578626-4,kos,10578626,Μεγάλου Αλεξανδρου,secondary,35.2,south-east,north-west,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-10578626-5,kos,10578626,Μεγάλου Αλεξανδρου,secondary,46.3,south-east,north-west,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-10578626-6,kos,10578626,Μεγάλου Αλεξανδρου,secondary,46.3,south-east,north-west,,≥1.5,≥1.5,,2025-10-18,survey,medium
+kos-10580387-0,kos,10580387,Αρτεμισίας,residential,38.0,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-10580387-1,kos,10580387,Αρτεμισίας,residential,38.0,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-10580387-2,kos,10580387,Αρτεμισίας,residential,30.7,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-10580387-3,kos,10580387,Αρτεμισίας,residential,30.7,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-10580387-4,kos,10580387,Αρτεμισίας,residential,19.3,north,south,,≥1.5,,,2025-10-23,survey,medium
+kos-37133696-0,kos,37133696,25 Μαρτιου,residential,18.8,south,north,,≥1.5,≥1.5,,2026-03-09,survey,medium
+kos-37133704-0,kos,37133704,Λορδου Βύρωνος,residential,40.3,east,west,,≥1.5,≥1.5,,2025-10-08,survey,medium
+kos-37133704-1,kos,37133704,Λορδου Βύρωνος,residential,47.9,east,west,,≥1.5,≥1.5,,2025-10-08,survey,medium
+kos-41480187-6,kos,41480187,ΧΑΛΚΩΝΟΣ,residential,34.7,south-west,north-east,,≥1.5,≥1.5,,2025-05-27,survey,medium
+kos-41480187-7,kos,41480187,ΧΑΛΚΩΝΟΣ,residential,34.7,south-west,north-east,,≥1.5,≥1.5,,2025-05-27,survey,medium
+kos-41480187-8,kos,41480187,ΧΑΛΚΩΝΟΣ,residential,38.7,south-west,north-east,,≥1.5,≥1.5,,2025-05-27,survey,medium
+kos-41480187-9,kos,41480187,ΧΑΛΚΩΝΟΣ,residential,38.7,south-west,north-east,,≥1.5,≥1.5,,2025-05-27,survey,medium
+kos-41480846-0,kos,41480846,Αρσενίου,residential,32.0,west,east,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-41480846-1,kos,41480846,Αρσενίου,residential,32.0,west,east,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-41480846-2,kos,41480846,Αρσενίου,residential,52.2,west,east,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-191372175-0,kos,191372175,,pedestrian,46.8,east,west,,,,,2012-11-18,unknown,
+kos-191372178-0,kos,191372178,,pedestrian,50.8,east,west,,,,,2012-11-18,unknown,
+kos-191372181-0,kos,191372181,,pedestrian,30.2,east,west,,,,,2012-11-18,unknown,
+kos-191372181-1,kos,191372181,,pedestrian,30.2,east,west,,,,,2012-11-18,unknown,
+kos-192622895-0,kos,192622895,,pedestrian,38.3,north,south,,,,,2017-02-13,unknown,
+kos-192622895-1,kos,192622895,,pedestrian,19.9,north,south,,,,,2017-02-13,unknown,
+kos-192622895-2,kos,192622895,,pedestrian,18.8,north,south,,,,,2017-02-13,unknown,
+kos-192622895-3,kos,192622895,,pedestrian,41.7,north,south,,,,,2017-02-13,unknown,
+kos-302740871-0,kos,302740871,Επιχάρμου,residential,37.3,north-west,south-east,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-302740871-1,kos,302740871,Επιχάρμου,residential,37.3,north-west,south-east,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-302740871-2,kos,302740871,Επιχάρμου,residential,44.2,west,east,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-366017104-0,kos,366017104,Ακτή Μιαούλη,secondary,46.5,south-west,north-east,,<1.5,≥1.5,,2025-10-21,survey,medium
+kos-366131484-0,kos,366131484,25 Μαρτιου,residential,30.3,north,south,,≥1.5,≥1.5,,2026-03-09,survey,medium
+kos-366131484-1,kos,366131484,25 Μαρτιου,residential,30.3,north,south,,≥1.5,≥1.5,,2026-03-09,survey,medium
+kos-366131484-2,kos,366131484,25 Μαρτιου,residential,3.2,north,south,,,,,2026-03-09,unknown,
+kos-366131484-3,kos,366131484,25 Μαρτιου,residential,19.8,north,south,,,≥1.5,,2026-03-09,survey,medium
+kos-366131484-4,kos,366131484,25 Μαρτιου,residential,8.8,north,south,,,,,2026-03-09,unknown,
+kos-366131487-0,kos,366131487,Γαλλίας,residential,17.2,north,south,,<1.5,<1.5,,2026-03-09,survey,medium
+kos-366131487-1,kos,366131487,Γαλλίας,residential,22.9,north,south,,<1.5,<1.5,,2026-03-09,survey,medium
+kos-366131488-0,kos,366131488,,residential,29.0,south-east,north-west,,<1.5,<1.5,,2015-08-17,survey,medium
+kos-414217271-9,kos,414217271,Ελευθερίου Βενιζέλου,residential,43.4,north,south,,≥1.5,≥1.5,,2025-05-29,survey,medium
+kos-414217271-10,kos,414217271,Ελευθερίου Βενιζέλου,residential,43.4,north,south,,≥1.5,≥1.5,,2025-05-29,survey,medium
+kos-414217271-11,kos,414217271,Ελευθερίου Βενιζέλου,residential,56.5,north,south,,≥1.5,≥1.5,,2025-05-29,survey,medium
+kos-414217271-12,kos,414217271,Ελευθερίου Βενιζέλου,residential,36.8,north,south,,≥1.5,≥1.5,,2025-05-29,survey,medium
+kos-414217271-13,kos,414217271,Ελευθερίου Βενιζέλου,residential,52.8,north,south,,≥1.5,≥1.5,,2025-05-29,survey,medium
+kos-414217271-14,kos,414217271,Ελευθερίου Βενιζέλου,residential,52.8,north,south,,≥1.5,≥1.5,,2025-05-29,survey,medium
+kos-414217271-15,kos,414217271,Ελευθερίου Βενιζέλου,residential,47.0,north,south,,≥1.5,≥1.5,,2025-05-29,survey,medium
+kos-414217271-16,kos,414217271,Ελευθερίου Βενιζέλου,residential,37.9,north,south,,≥1.5,≥1.5,,2025-05-29,survey,medium
+kos-414217271-17,kos,414217271,Ελευθερίου Βενιζέλου,residential,37.9,north,south,,≥1.5,≥1.5,,2025-05-29,survey,medium
+kos-427008576-0,kos,427008576,,residential,37.5,east,west,,<1.5,<1.5,,2023-07-19,survey,medium
+kos-427008576-1,kos,427008576,,residential,37.5,east,west,,<1.5,<1.5,,2023-07-19,survey,medium
+kos-432575198-0,kos,432575198,Κρεκουκiα,residential,37.3,west,east,,<1.5,<1.5,,2026-03-09,survey,medium
+kos-432575198-1,kos,432575198,Κρεκουκiα,residential,37.3,west,east,,<1.5,<1.5,,2026-03-09,survey,medium
+kos-458113088-0,kos,458113088,Κολοκοτρώνη,residential,44.9,north-west,south-east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-458113088-1,kos,458113088,Κολοκοτρώνη,residential,33.3,north-west,south-east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-458113088-2,kos,458113088,Κολοκοτρώνη,residential,33.3,north-west,south-east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-458113355-2,kos,458113355,Παναγή Τσαλδάρη,residential,44.2,west,east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-458113355-3,kos,458113355,Παναγή Τσαλδάρη,residential,55.3,west,east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-458113355-4,kos,458113355,Παναγή Τσαλδάρη,residential,48.0,west,east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-458113355-5,kos,458113355,Παναγή Τσαλδάρη,residential,41.6,north-west,south-east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-458113355-6,kos,458113355,Παναγή Τσαλδάρη,residential,41.6,north-west,south-east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-458113355-7,kos,458113355,Παναγή Τσαλδάρη,residential,41.6,north-west,south-east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-466874372-0,kos,466874372,Γαλλίας,residential,56.1,south-west,north-east,,<1.5,<1.5,,2026-03-09,survey,medium
+kos-466874533-0,kos,466874533,,residential,10.6,south-west,north-east,,<1.5,<1.5,,2017-01-18,survey,medium
+kos-474237185-0,kos,474237185,Βασιλέως Γεωργίου,secondary,38.0,north-east,south-west,,≥1.5,≥1.5,,2025-10-08,survey,medium
+kos-474237185-1,kos,474237185,Βασιλέως Γεωργίου,secondary,38.0,north-east,south-west,,≥1.5,≥1.5,,2025-10-08,survey,medium
+kos-474237185-2,kos,474237185,Βασιλέως Γεωργίου,secondary,32.2,north,south,,≥1.5,<1.5,,2025-10-08,survey,medium
+kos-474237185-3,kos,474237185,Βασιλέως Γεωργίου,secondary,32.2,north,south,,≥1.5,<1.5,,2025-10-08,survey,medium
+kos-475481842-0,kos,475481842,Βερροιοπούλου,residential,13.6,south-west,north-east,,,≥1.5,,2025-10-21,survey,medium
+kos-475481842-1,kos,475481842,Βερροιοπούλου,residential,35.3,south-west,north-east,,<1.5,≥1.5,,2025-10-21,survey,medium
+kos-475481842-2,kos,475481842,Βερροιοπούλου,residential,35.3,south-west,north-east,,<1.5,≥1.5,,2025-10-21,survey,medium
+kos-475481842-3,kos,475481842,Βερροιοπούλου,residential,50.6,south-west,north-east,,<1.5,<1.5,,2025-10-21,survey,medium
+kos-481085092-0,kos,481085092,,residential,12.9,north-west,south-east,,≥1.5,,,2023-07-19,survey,medium
+kos-567196862-0,kos,567196862,Ελευθερίου Βενιζέλου,residential,58.0,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196862-1,kos,567196862,Ελευθερίου Βενιζέλου,residential,30.2,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196862-2,kos,567196862,Ελευθερίου Βενιζέλου,residential,30.2,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196862-3,kos,567196862,Ελευθερίου Βενιζέλου,residential,38.1,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196862-4,kos,567196862,Ελευθερίου Βενιζέλου,residential,38.1,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196862-5,kos,567196862,Ελευθερίου Βενιζέλου,residential,49.0,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196862-6,kos,567196862,Ελευθερίου Βενιζέλου,residential,49.0,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196862-7,kos,567196862,Ελευθερίου Βενιζέλου,residential,49.0,north,south,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196876-0,kos,567196876,Βασιλέως Παύλου,residential,49.4,west,east,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196876-1,kos,567196876,Βασιλέως Παύλου,residential,28.5,west,east,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-567196876-2,kos,567196876,Βασιλέως Παύλου,residential,33.3,west,east,,≥1.5,≥1.5,,2025-10-23,survey,medium
+kos-967879816-0,kos,967879816,Ακτή Μιαούλη,secondary,39.1,west,east,,<1.5,≥1.5,,2025-10-21,survey,medium
+kos-1106367159-0,kos,1106367159,,steps,7.8,north-east,south-west,,,,,2022-10-23,unknown,
+kos-1191547581-0,kos,1191547581,Μητροπόλεως,residential,43.5,west,east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-1191547581-1,kos,1191547581,Μητροπόλεως,residential,43.5,west,east,,≥1.5,≥1.5,,2025-09-30,survey,medium
+kos-1443757394-0,kos,1443757394,Βερροιοπούλου,residential,14.7,south-west,north-east,,,≥1.5,,2025-10-21,survey,medium
