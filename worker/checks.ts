@@ -14,9 +14,9 @@ export const LAYERS = [
 /** The layer of another town, counted the same way. */
 export const CHALANDRI =
 	"https://services.chalandri.gr/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&resultType=hits&typeName=Dimos_Chalandriou:sw_walkability";
-/** The street layer of Chania. */
+/** The street and ramp layers of Chania. */
 export const CHANIA =
-	"https://gisservices.chania.gr/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&resultType=hits&typeName=chaniavec:svak_lin_net_road_study_area";
+	"https://gisservices.chania.gr/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&resultType=hits&typeName=chaniavec:";
 /** Pages the map sends its readers to. */
 export const PAGES = {
 	"mobility plan": "https://www.agiosnikolaos.gr/svak-agiou-nikolaou/",
@@ -29,6 +29,7 @@ export const PAGES = {
 	"Egaleo city blocks": "https://data.europa.eu/data/datasets/gis-egaleo-wms-gis-tsp_pol_ot",
 	"Agia Paraskevi city blocks": "https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex",
 	"Agrinio city blocks": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",
+	"Kalamata city blocks": "https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot",
 	"Messolonghi city blocks": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot",
 	"Nikaia city blocks": "https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa",
 	"Rentis city blocks": "https://data.europa.eu/data/datasets/a44eae5a-ffcf-4c45-bb74-dfc1134dfb91",
@@ -82,7 +83,8 @@ export async function runChecks(): Promise<void> {
 	await Promise.all([
 		...LAYERS.map((layer) => note(`layer ${layer}`, () => count(CITY + layer))),
 		note("layer Chalandri sw_walkability", () => count(CHALANDRI)),
-		note("layer Chania streets", () => count(CHANIA)),
+		note("layer Chania streets", () => count(`${CHANIA}svak_lin_net_road_study_area`)),
+		note("layer Chania ramps", () => count(`${CHANIA}svak_lin_rampes_amea`)),
 		...Object.entries(PAGES).map(([name, url]) => note(`page ${name}`, () => open(url))),
 	]);
 }
