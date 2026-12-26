@@ -57,6 +57,12 @@ head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).s
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
 own={k for x in about.values() for k in x['text']}       # these come with the town
+# the features in site/features/: features.js knows where each belongs, and fetches it with its texts when a visitor opens it
+features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for k in {**f['text'],**x}}
+with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=i.read().split('*/\n',1)[1]      # without the explanation at its top, because every visitor downloads it
+assert loader.count('__FEATURES__')==1
+with open(f'{OUT}/features.js','w',encoding='utf8') as o:o.write(loader.replace('__FEATURES__',json.dumps({n:f for n,(f,_) in features.items()},ensure_ascii=False,separators=(',',':'))))
+for n,(_,x) in features.items():save(f'features/{n}.json',x)
 text=json.dumps({k:v for k,v in T.items() if (k=='compare.link' or not k.startswith(('open.','compare.','preview.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about):

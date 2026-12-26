@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')      # stops when a key is there twice
 PAGE = town_files.page(ROOT / 'data', ROOT / 'site')
-SCRIPTS = PAGE + ''.join(f.read_text(encoding='utf8') for f in sorted((ROOT / 'site').glob('*.js')))
+SCRIPTS = PAGE + ''.join(f.read_text(encoding='utf8') for f in sorted([*(ROOT / 'site').glob('*.js'), *(ROOT / 'site/features').glob('*.js')]))
 PUBLISHED = town_files.published(ROOT / 'data')
 ROWS = [f['properties'] for f in json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']]
 ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/access.geojson').read_text(encoding='utf8'))['features']]
@@ -70,7 +70,8 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     html = set(re.findall(r'data-t(?:-[a-z-]+)?="([^"$]+)"', SCRIPTS))
     assert not (html | set(re.findall(r"\b(?:T|say)\('([^']+)'[,)]", SCRIPTS))) - set(TEXT)
     starts = tuple(re.findall(r"'([a-z_.]+\.)'\+", SCRIPTS)) + ('key.', 'open.', 'compare.', 'preview.')     # T('start.'+value); test_open_data.py, test_compare.py and test_share.py look after the last three
-    assert [k for k in TEXT if k not in html and f"'{k}'" not in SCRIPTS and not k.startswith(starts)] == []
+    titles = {k for f, _ in town_files.features(ROOT / 'data', ROOT / 'site').values() for k in f['text']}      # features.js asks for these
+    assert [k for k in TEXT if k not in html | titles and f"'{k}'" not in SCRIPTS and not k.startswith(starts)] == []
 
 def test_the_page_itself_holds_no_text():
     found = []
