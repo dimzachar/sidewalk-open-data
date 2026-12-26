@@ -3,7 +3,7 @@ Usage : python scripts/build_sitemap.py <data_dir> <out_dir>
 `npm run site` runs it after build_site.py, because it lists the pages that are there then. A new page is in it by itself.
 
 - A page with a file for each language, as /streets/en/athens and /streets/el/athens, names both. Pages that hold both languages in one file name none.
-- Left out: /<town>, which only leads on to the map.
+- Left out: /<town>, which only leads on to the map, and every page that asks search engines to stay out, as /404 does.
 - No dates: a build does not know when a page last changed, and a wrong date is worse than none.
 """
 import os, sys
@@ -12,6 +12,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 LANGS = ('en', 'el')
+NOINDEX = '<meta name="robots" content="noindex">'
 MOST = 50000      # addresses that one sitemap may have
 
 def pages(out, towns):
@@ -20,7 +21,9 @@ def pages(out, towns):
     for folder, _, files in os.walk(out):
         for f in files:
             path = os.path.relpath(os.path.join(folder, f), out).replace(os.sep, '/')
-            if path.endswith('.html') and path[:-5] not in towns: found.append('' if path == 'index.html' else path[:-5])
+            if not path.endswith('.html') or path[:-5] in towns: continue
+            with open(f'{out}/{path}', encoding='utf8') as page:
+                if NOINDEX not in page.read(): found.append('' if path == 'index.html' else path[:-5])
     return sorted(found)
 
 def versions(path, known):

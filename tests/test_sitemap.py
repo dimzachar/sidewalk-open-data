@@ -13,9 +13,9 @@ file = lambda url: SITE / f"{url.removeprefix(B.SITE + '/') or 'index'}.html"
 
 def test_every_page_is_listed_and_every_address_is_a_page():
     listed = [file(u) for u in ROWS]
-    pages = {f for f in SITE.rglob('*.html') if 'location.replace(' not in f.read_text(encoding='utf8')}      # the others only lead on to the map
+    pages = {f for f in SITE.rglob('*.html') if not re.search(r'location\.replace\(|noindex', f.read_text(encoding='utf8'))}      # the others only lead on to the map, or ask to stay out
     assert len(listed) == len(set(listed)) and set(listed) == pages
-    assert {f'{B.SITE}/', f'{B.SITE}/compare', f'{B.SITE}/streets', f'{B.SITE}/streets/el/athens'} <= set(ROWS)
+    assert f'{B.SITE}/404' not in ROWS and {f'{B.SITE}/', f'{B.SITE}/compare', f'{B.SITE}/streets', f'{B.SITE}/streets/el/athens'} <= set(ROWS)
 
 def test_greek_and_english_pages_name_each_other_as_the_pages_themselves_do():
     for url, other in ROWS.items():
