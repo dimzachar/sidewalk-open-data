@@ -3,7 +3,7 @@ Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replac
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
 """
 import html, json, multiprocessing, os, re, shutil, sys
-import build_compare, build_open_data, build_search, build_walk, pack, town_files
+import build_compare, build_news, build_open_data, build_search, build_walk, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
@@ -57,7 +57,7 @@ head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).s
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
 own={k for x in about.values() for k in x['text']}       # these come with the town
-text=json.dumps({k:v for k,v in T.items() if (k=='compare.link' or not k.startswith(('open.','compare.','preview.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if (k in('compare.link','news.link') or not k.startswith(('open.','compare.','news.','preview.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
@@ -94,3 +94,4 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.j
 open_data.join()
 if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
+build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new
