@@ -403,7 +403,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  pw.widths.forEach((w,i)=>$('p'+i).onclick=()=>{const s=segs.find(s=>w.segments.some(x=>s.p.id.startsWith(x.slice(0,8))));if(s){show(s.p,2);$('card').scrollIntoView()}})};pub();
  // the streets of a town for its walking routes, when a visitor first opens them there
  const roads=async a=>{const t=town(a);if(!t.file)return{...crete,stretches:crete.rows.filter(p=>p.settlement===a),footpaths:crete.footpaths.filter(p=>p.settlement===a)};
-  const w=t.parts||t.access?await get(t.file+'-walk.json'):{};return{stretches:w.streets?Walk.unpack(w.streets,a):sets[setOf(a)].map(s=>s.p||s),legend:WALK[t.walk_classes],read:sd,ramps:w.crossings}};
+  const [w,on]=await Promise.all([t.parts||t.access?get(t.file+'-walk.json'):{},get(t.file+'-paths.json')]);return{footpaths:on.map(p=>Object.assign(p,{street_name:p.name,footpath:true})),stretches:w.streets?Walk.unpack(w.streets,a):sets[setOf(a)].map(s=>s.p||s),legend:WALK[t.walk_classes],read:sd,ramps:w.crossings}};
  const walk=Walk.panel({map,roads,town:area,esc,plain:nm,fault,T,open:async p=>{const at=()=>segs.find(s=>s.p.id===p.id)?.p;if(at()||await go(p.settlement,1,p.district)){show(at());$('card').scrollIntoView()}}});
  relabel=()=>{zoomer();if(!sel)return choose.relabel();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel();choose.relabel();near?.()};
  const street=Share.read(location.hash)?.street; // read first, because opening the town changes the address

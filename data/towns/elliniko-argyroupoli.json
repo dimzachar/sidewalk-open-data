@@ -28,7 +28,7 @@
   ],
   "walk_classes": "access",
   "surveyed": "2023-11",
-  "tools": [],
+  "tools": ["routes"],
   "about": "elliniko-argyroupoli",
   "source": "elliniko-argyroupoli",
   "download": "elliniko-argyroupoli"
@@ -59,8 +59,8 @@
    "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα</b> από πρόγραμμα που συγκρίνει χρώματα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Ό,τι δεν μπόρεσε να διαβαστεί είναι άγνωστο."
   },
   "read.elliniko-argyroupoli_missing": {
-   "en": "<b>Unknown for Elliniko-Argyroupoli:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για το Ελληνικό-Αργυρούπολη:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Elliniko-Argyroupoli:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για το Ελληνικό-Αργυρούπολη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.elliniko-argyroupoli": {
    "en": "Widths: Municipality of Elliniko-Argyroupoli, accessibility plan, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
