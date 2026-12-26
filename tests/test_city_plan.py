@@ -21,7 +21,7 @@ towns = pytest.mark.parametrize('town', build.TOWNS)
 
 def test_every_town_with_planned_widths_only_is_built_by_the_script():
     listed = town_files.towns(ROOT / 'data')
-    assert {t for t, v in listed.items() if v['views'] == ['plan']} == set(build.TOWNS)
+    assert {t for t, v in listed.items() if v['views'] == ['plan'] and not v.get('property_lines')} == set(build.TOWNS)
 
 @towns
 def test_ids_are_unique_and_places_are_inside_the_town(town):

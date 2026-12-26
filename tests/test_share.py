@@ -71,8 +71,10 @@ def test_the_sentence_and_the_widths_of_every_stretch_hold(visit):
             walks = [s['sidewalk_left'], s['sidewalk_right']]
             unsided = sorted((w for w in s['widths'] if w['part'] == 'sidewalk' and not w['side']), key=lambda w: w['min_m'])      # Larissa does not say which side these are on
             if unsided and not s['on_foot']: assert walks == ['unknown', 'unknown']; walks = ['known', 'known']; s = {**s, 'widths': [w for w in s['widths'] if w not in unsided] + [{**w, 'side': d} for w, d in zip(unsided, ('left', 'right'), strict=True)]}
-            assert all(k in KINDS and st == state for st, k in used), s['id']
             known = [w for w in s['widths'] if w['kind'] in KINDS and w['state'] == 'existing' and w['part'] != 'street' and (w['part'] == 'road' or not s['on_foot'])]
+            if s['town'] == 'corfu':      # its only widths are between property lines
+                assert used == [['existing', 'property_lines']] * len(s['widths']) and say == ('property' if s['widths'] else 'unknown' if not s['on_foot'] else say), s['id']; continue
+            assert all(k in KINDS and st == state for st, k in used), s['id']
             if state == 'planned': assert not known and say in ('whole', 'planned', 'steps', 'pedestrian'), s['id']
             else: assert bool(known) == bool(used), s['id']
             if s['on_foot']: assert say in ('steps', 'pedestrian', 'whole'), s['id']; continue
