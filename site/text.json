@@ -95,6 +95,10 @@
  "mode.road": {
   "en": "Roads",
   "el": "Δρόμοι"},
+ "mode.planned": {
+  "en": "Planned widths",
+  "el": "Προβλεπόμενα πλάτη"
+ },
  "mode.plan": {
   "en": "Against the plan",
   "el": "Σε σχέση με το σχέδιο"},
