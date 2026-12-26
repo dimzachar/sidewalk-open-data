@@ -166,3 +166,11 @@ def test_a_street_opened_by_its_name_is_shown_whole_and_marked(visit):
     assert len(want) > 10 and set(lines) == want and all(width >= 10 and seen for width, _, seen in lines.values())
     assert sorted(dark for _, dark, _ in lines.values())[-2:] == [.35, .7]      # the stretch in the card is the darker one
     find(page, 'Ακαδημίας'); assert not want & set(under()) and not page.problems
+
+def test_the_address_names_a_street_that_was_looked_up_and_never_one_found_by_location(visit):
+    page = ready(visit(locale='el-GR', town='athens')); page.fill('#town', 'Καποδιστρίου Λαμία'); page.locator('#town-list li[data-in=lamia]').first.click()
+    page.wait_for_function("location.hash.startsWith('#lamia/')"); address, card = page.url, page.inner_text('#card')
+    page.goto('about:blank'); page.goto(address); page.wait_for_function("document.querySelector('#card h3')?.textContent === 'Καποδιστρίου'")
+    assert page.inner_text('#card') == card and page.url == address
+    stand(page, middle(next(p for p in rows('chania') if p['street_name'] and p['best_evidence'] == 'survey'))); page.click('#near-go'); page.locator('#near-note').wait_for()
+    assert page.get_attribute('#town', 'data-town') == 'chania' and page.url == page.site and not page.problems
