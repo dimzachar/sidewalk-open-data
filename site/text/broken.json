@@ -8,6 +8,18 @@
  "broken.town.narrow.athens": {
   "en": "In all seven districts of Athens it is 377 of 932 km.",
   "el": "Και στις επτά κοινότητες της Αθήνας είναι 377 από τα 932 χλμ."},
+ "broken.which": {
+  "en": "Which sidewalks in poor condition",
+  "el": "Ποια πεζοδρόμια σε κακή κατάσταση"},
+ "broken.title.wide": {
+  "en": "Wide but broken",
+  "el": "Πλατιά αλλά χαλασμένα"},
+ "broken.lead.wide": {
+  "en": "On at least {n} km of the {all} km of streets here, both sidewalks are over 2 m wide and one or both are in poor condition. There the width exists, and the surface needs repair.",
+  "el": "Σε τουλάχιστον {n} από τα {all} χλμ. δρόμων εδώ, και τα δύο πεζοδρόμια είναι πάνω από 2 μ. και το ένα ή και τα δύο είναι σε κακή κατάσταση. Εκεί το πλάτος υπάρχει, και η επιφάνεια χρειάζεται επισκευή."},
+ "broken.town.wide.athens": {
+  "en": "In all seven districts of Athens it is 23 of 932 km.",
+  "el": "Και στις επτά κοινότητες της Αθήνας είναι 23 από τα 932 χλμ."},
  "broken.only": {
   "en": "Show only these on the map",
   "el": "Μόνο αυτά στον χάρτη"},

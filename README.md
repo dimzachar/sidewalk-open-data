@@ -136,6 +136,13 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
 - A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
 
+## Which towns are here
+
+`scripts/build_coverage.py` writes [`/coverage`](https://sidewalk-map.q2wz0v.workers.dev/coverage) with every build: every municipality in `data/inventory/`, with what the map has for it or the reason it is missing.
+
+- What a town has is read from its widths, so a new town moves to the right place by itself. If its name is not in the name of its municipality, add `"municipality"` to `data/towns/<town>.json`, as for Stavroupoli.
+- The reason comes from `status` in `data/inventory/`. The notes, terms and addresses there are not shown.
+
 ## Bus stops
 
 `scripts/build_stops.py` writes [`/stops`](https://sidewalk-map.q2wz0v.workers.dev/stops) with every build: the bus stops where the sidewalks on both sides are narrow or missing. The rules are at the start of the script.
