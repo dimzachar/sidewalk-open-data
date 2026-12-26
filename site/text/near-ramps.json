@@ -1,0 +1,62 @@
+{
+ "near-ramps.title": {
+  "en": "Schools with no recorded ramp nearby",
+  "el": "Σχολεία χωρίς καταγεγραμμένη ράμπα κοντά"
+ },
+ "near-ramps.lead": {
+  "en": "Of the {all} schools in or beside district {part}, {n} have crossings within 100 m and no recorded ramp at any of them. In all of Athens it is {town} of {of}.",
+  "el": "Από τα {all} σχολεία μέσα ή δίπλα στην {part}η κοινότητα, {n} έχουν διαβάσεις σε απόσταση έως 100 μ. και καμία καταγεγραμμένη ράμπα σε αυτές. Σε όλη την Αθήνα είναι {town} από τα {of}."
+ },
+ "near-ramps.none": {
+  "en": "No crossing has a ramp in the survey",
+  "el": "Καμία διάβαση δεν έχει ράμπα στην αποτύπωση"
+ },
+ "near-ramps.blank": {
+  "en": "No recorded ramp, but some crossings were left blank",
+  "el": "Καμία καταγεγραμμένη ράμπα, αλλά κάποιες διαβάσεις έμειναν κενές"
+ },
+ "near-ramps.no_crossing": {
+  "en": "No crossing is recorded",
+  "el": "Δεν έχει καταγραφεί διάβαση"
+ },
+ "near-ramps.unnamed": {
+  "en": "School without a name on the map",
+  "el": "Σχολείο χωρίς όνομα στον χάρτη"
+ },
+ "near-ramps.street": {
+  "en": "Nearest named street: {street}",
+  "el": "Πλησιέστερος δρόμος με όνομα: {street}"
+ },
+ "near-ramps.crossing": {
+  "en": "1 crossing within 100 m",
+  "el": "1 διάβαση έως 100 μ."
+ },
+ "near-ramps.crossings": {
+  "en": "{n} crossings within 100 m",
+  "el": "{n} διαβάσεις έως 100 μ."
+ },
+ "near-ramps.of_them_blank": {
+  "en": ", ramps left blank at {n}",
+  "el": ", με κενό για τις ράμπες σε {n}"
+ },
+ "near-ramps.edge": {
+  "en": "Part of these 100 m is outside the survey.",
+  "el": "Μέρος αυτών των 100 μ. είναι έξω από την αποτύπωση."
+ },
+ "near-ramps.source": {
+  "en": "The school on",
+  "el": "Το σχολείο στο"
+ },
+ "near-ramps.unknown": {
+  "en": "A ramp or crossing that is not recorded may still exist. The survey read street images of 2022, and a blank means that it recorded nothing. A school that is not listed has at least one recorded ramp nearby, which does not mean that a wheelchair can reach it.",
+  "el": "Μια ράμπα ή διάβαση που δεν έχει καταγραφεί μπορεί να υπάρχει. Η αποτύπωση διάβασε εικόνες δρόμων του 2022, και το κενό σημαίνει ότι δεν κατέγραψε τίποτα. Ένα σχολείο που λείπει από τη λίστα έχει τουλάχιστον μία καταγεγραμμένη ράμπα κοντά, κάτι που δεν σημαίνει ότι φτάνει εκεί ένα αναπηρικό αμαξίδιο."
+ },
+ "near-ramps.method": {
+  "en": "Schools and kindergartens come from OpenStreetMap, read on {date}, which may lack some or list other kinds of school. Schools on the same grounds count once. The distance is a straight line from the edge of the grounds, or from the school’s point where no grounds are drawn.",
+  "el": "Τα σχολεία και τα νηπιαγωγεία προέρχονται από το OpenStreetMap, με ανάγνωση στις {date}. Μπορεί να λείπουν κάποια ή να υπάρχουν και σχολές άλλου είδους. Σχολεία στον ίδιο χώρο μετρούν μία φορά. Η απόσταση είναι ευθεία από το όριο του χώρου ή, όπου δεν έχει σχεδιαστεί χώρος, από το σημείο του σχολείου."
+ },
+ "near-ramps.not_loaded": {
+  "en": "The list of schools did not load. Reload the page to try again.",
+  "el": "Η λίστα των σχολείων δεν φορτώθηκε. Φορτώστε ξανά τη σελίδα για να δοκιμάσετε πάλι."
+ }
+}
