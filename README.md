@@ -47,11 +47,11 @@ Each night GitHub also prints the new reports, recent faults and changed checks 
 
 ## Rebuilding the dataset
 
-Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py` and `add_priority.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py` and `add_priority.py` download the municipal layers themselves.
+Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` download the municipal layers themselves.
 
 ## Reading another study
 
-`scripts/extract_study.py` reads the width maps of any municipal study in PDF, if they are vector drawings. It finds the pages, reads the legend (colours, thicknesses, classes, scale, date) and places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
+`scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF, when they are vector drawings. It finds the pages, reads the legend (colours, thicknesses, classes, scale, date) and places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
 
 ```
 python scripts/extract_study.py scan study.pdf
@@ -79,6 +79,9 @@ Not read: scanned or picture maps, DWG files, maps turned away from north, and w
 - `existing_*`: exact widths from a study published January 2021.
 - `outline_road_width_m`: road width in metres, measured every 4 m across the road outlines in the municipality's map system (gis.dimosagn.gr). Undated, and missing on the main avenues. `outline_check` compares it with the survey: use values marked `agrees` or `not surveyed`; treat `differs` and `may include sidewalks` with care.
 - `city_plan_street_width_m`: distance between the legal street lines in the same system. It is the whole street as planned, sidewalks included, and may not be built. Agios Nikolaos only.
+- `plan_state`: `city_plan_street_width_m` against the street today. `narrower` and `wider` hold for every value in today's range; `overlap` means no difference can be shown; `unknown` means a part of today's width is missing or its sources disagree; `unclear` means the legal lines do not frame the stretch, as at squares and junctions. Pedestrian streets and steps are not compared.
+- `today_street_width_*`: road plus both sidewalks. `today_basis` says from what: the 2021 `study`, the road `outline` (give or take 0.5 m) with surveyed sidewalks, or the `survey` alone. Open ground beyond the sidewalk is not counted.
+- `plan_gap_min_m`, `plan_gap_max_m`: planned minus today. A blank end is open. A gap does not say why it exists.
 - `thesis_2009_road_width_m`: from an NTUA thesis. Against the outlines it matched on 6 of 11 stretches and was 2.5 to 5 m too wide on 5.
 - `planned_*`: a proposal, tender or city-plan width.
 - `osm_width_m`, `lanes`, `osm_sidewalk`: OpenStreetMap tags, method not recorded.
