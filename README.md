@@ -118,6 +118,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 | `/data/v1/towns/<town>.json`, `-widths.csv`, `-stretches.csv` | One town |
 | `/data/v1/tiles/16/<x>/<y>.json`, `/data/v1/tiles/16/index.json` | The stretches in one web map square, and the list of squares |
 | `/data/v1/streets/<town>.json` | Street names, with their squares and ids |
+| `/data/v1/narrowest/<town>.json` | Streets from the narrowest, one list for each kind of width and source. The rules are at the start of `scripts/build_narrowest.py` |
 
 - They are plain files, so they cost nothing on Cloudflare's free plan however often they are read. A file may be 25 MiB at most; the build stops above that.
 - **`v1` is a promise.** Columns and words may be added, never renamed, removed or given another meaning. Such a change goes to `/data/v2/`, and `v1` stays.
