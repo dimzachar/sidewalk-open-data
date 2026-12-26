@@ -11,6 +11,11 @@ export const LAYERS = [
 	"cprot_las_choroi_parochis_ygeias",
 	"ugs_lin_diadromi_tyflon",
 ];
+/** The same for towns with a map server of their own, by the name the check is kept under. */
+export const TOWN_LAYERS = {
+	"Chania streets":
+		"https://gisservices.chania.gr/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&resultType=hits&typeName=chaniavec:svak_lin_net_road_study_area",
+};
 /** Pages the map sends its readers to. */
 export const PAGES = {
 	"mobility plan": "https://www.agiosnikolaos.gr/svak-agiou-nikolaou/",
@@ -27,8 +32,8 @@ async function get(url: string): Promise<Response> {
 	throw new Error(`answered ${response.status}`);
 }
 
-async function count(layer: string): Promise<string> {
-	const found = /numberOfFeatures="(\d+)"/.exec(await (await get(CITY + layer)).text());
+async function count(url: string): Promise<string> {
+	const found = /numberOfFeatures="(\d+)"/.exec(await (await get(url)).text());
 	if (!found?.[1]) {
 		throw new Error("gave no count");
 	}
@@ -63,7 +68,8 @@ export async function note(name: string, look: () => Promise<string>): Promise<v
 
 export async function runChecks(): Promise<void> {
 	await Promise.all([
-		...LAYERS.map((layer) => note(`layer ${layer}`, () => count(layer))),
+		...LAYERS.map((layer) => note(`layer ${layer}`, () => count(CITY + layer))),
+		...Object.entries(TOWN_LAYERS).map(([name, url]) => note(`layer ${name}`, () => count(url))),
 		...Object.entries(PAGES).map(([name, url]) => note(`page ${name}`, () => open(url))),
 	]);
 }
