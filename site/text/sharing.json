@@ -80,6 +80,9 @@
  "sharing.say.whole": {
   "en": "How wide the city plan makes it",
   "el": "Πόσο φαρδύς είναι στο σχέδιο πόλης"},
+ "sharing.say.property": {
+  "en": "How wide it is between property lines",
+  "el": "Πόσο φαρδύς είναι ανάμεσα στα όρια ιδιοκτησιών"},
  "sharing.say.planned": {
   "en": "What is planned for it",
   "el": "Τι προβλέπεται για αυτόν"},

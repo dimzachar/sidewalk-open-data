@@ -20,8 +20,9 @@ from build_open_data import middle
 ROWS = 200
 LANGS = ('en', 'el')
 SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
-KINDS = ('surveyed', 'study', 'outline', 'city_plan', 'proposal', 'openstreetmap', 'estimated')
-COLUMNS = ('sidewalk', 'road', 'planned', 'estimated')
+KINDS = ('surveyed', 'study', 'outline', 'property_lines', 'city_plan', 'proposal', 'openstreetmap', 'estimated')
+COLUMNS = ('sidewalk', 'road', 'street', 'planned', 'estimated')
+COLUMN = {'sidewalk': 'sidewalk', 'sidewalk_at_obstacles': 'sidewalk', 'road': 'road', 'street': 'street', 'between_buildings': 'estimated'}      # a new part stops the build here
 NAMES = '''<script>
 // these names have terms of their own, so they are fetched beside the widths and never stored with them
 fetch('/__FILE__.json').then(r=>r.json()).then(n=>{for(const a of document.querySelectorAll('a[data-id]'))if(n[a.dataset.id]){const s=document.createElement('span');s.lang='el';s.textContent=n[a.dataset.id];a.append(', ',s)}}).catch(()=>{})
@@ -29,8 +30,7 @@ fetch('/__FILE__.json').then(r=>r.json()).then(n=>{for(const a of document.query
 
 def column(w):
     """Which column a width belongs to. A planned width never stands beside today's."""
-    if w['state'] == 'planned': return 'planned'
-    return 'estimated' if w['part'] == 'between_buildings' else 'road' if w['part'] == 'road' else 'sidewalk' if w['part'].startswith('sidewalk') else None
+    return 'planned' if w['state'] == 'planned' else COLUMN[w['part']]
 
 def said(s):
     """What the sources say about a stretch, by compass side, so that it does not matter which way its line is drawn."""
@@ -232,4 +232,4 @@ def one_town(town, t, index, data, out, words, save):
                  f'{switch(p)}<main><p><a href="/{path(lang)}">{esc(T("town", town=name))}</a></p><h1 id="top">{esc(about)}: {span(p, True)}</h1>'
                  f'<p><a href="/{path(lang)}#how">{esc(T("guide"))}</a></p>\n' + '\n'.join(shown)
                  + (f'<nav aria-label="{esc(T("pages"))}"><ul>{"".join(near)}</ul></nav>' if near else '') + f'<p class="s">{esc(info["credit"][lang])}.</p></main>', both(p), NAMES.replace('__FILE__', t['names']) if apart else '')
-    return len({s['street_name'] for s in S} - {None}), bool(has & {'sidewalk', 'road'})
+    return len({s['street_name'] for s in S} - {None}), bool(has & {'sidewalk', 'road', 'street'})

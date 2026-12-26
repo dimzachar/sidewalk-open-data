@@ -69,6 +69,8 @@ def test_a_cell_says_what_the_source_says_and_no_more():
     assert cell('sidewalk', on_foot='steps') == ['Steps']
     plan = width(12, 12, part='street', side=None, state='planned', kind='city_plan', figure='single')
     assert cell('planned', plan) == ['Whole street 12 m, planned, city plan'] and cell('road', plan) == cell('sidewalk', plan) == ['unknown']
+    lines = width(9, 9, part='street', side=None, kind='property_lines', figure='single')
+    assert cell('street', lines) == ['9 m, between property lines'] and cell('road', lines) == cell('planned', lines) == ['unknown']
     assert cell('road', width(7.5, 11, part='road', side=None, printed='7.5-11'), T=EL) == ['7,5 έως 11 μ., από αποτύπωση']
 
 def test_a_row_joins_only_stretches_that_follow_each_other_and_say_the_same():
