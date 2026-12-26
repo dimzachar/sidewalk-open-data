@@ -3,7 +3,7 @@ Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replac
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
 """
 import html, json, os, re, shutil, sys
-import build_open_data, build_search, pack, town_files
+import build_compare, build_open_data, build_search, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 from pyproj import Transformer
 from shapely.geometry import LineString
@@ -53,7 +53,7 @@ head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).s
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
 own={k for x in about.values() for k in x['text']}       # these come with the town
-text=json.dumps({k:v for k,v in T.items() if not k.startswith('open.') and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if (k=='compare.link' or not k.startswith(('open.','compare.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')
@@ -68,3 +68,4 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.js
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
 build_open_data.build(DATA, PAGE, OUT)      # the same widths for every town in one format, for other people's programs
+build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared

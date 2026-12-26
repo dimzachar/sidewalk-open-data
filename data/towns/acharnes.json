@@ -9,6 +9,7 @@
   "en": "Acharnes",
   "el": "των Αχαρνών"
  },
+ "compare": {"area": "centre"},
  "map": {
   "file": "acharnes",
   "start": [[38.083, 23.74], 16],

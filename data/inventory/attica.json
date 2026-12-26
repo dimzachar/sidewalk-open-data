@@ -927,8 +927,23 @@
   "municipality_el": "Περιστέρι",
   "regional_unit": "West Athens",
   "population_2021": 132123,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "Streets layer «Οδοί» of the municipal map server, with a width per street",
+    "url": "https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found. Use with credit approved by the project owner on 2026-12-26",
+    "checked": "opened",
+    "note": "1,545 street lines, 1,467 with a width. The layer does not say what the width is: it matches the distance between the legal blocks within 0.5 m on 94% of the stretches compared. On the map since 2026-12-26, built with scripts/build_city_plan.py. The server leaves out a certificate, see docs/towns/peristeri.md."
+   }
+  ],
   "looked_at": [
    "search: Δήμος Περιστερίου ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "mobility plan, final report, February 2023, read as text: no widths",
@@ -1089,7 +1104,7 @@
   "municipality_el": "Φυλή",
   "regional_unit": "West Attica",
   "population_2021": 48255,
-  "status": "to open",
+  "status": "unreachable",
   "sources": [
    {
     "title": "Table of roads, project «Διανοίξεις νέων οδών», study 213/2020",
@@ -1104,7 +1119,7 @@
     "date": "2021-07",
     "terms": "none found",
     "checked": "page read",
-    "note": "192 streets with length, street width, carriageway width and asphalt width. These are design widths of streets still to be opened, so they would count as planned, not as today's widths. The date is the upload folder's. File not opened here."
+    "note": "192 streets with length, street width, carriageway width and asphalt width. These are design widths of streets still to be opened, so they would count as planned, not as today's widths. The date is the upload folder's. File not opened here. On 2026-12-26 the site answered every download with a check for browsers, so the file could not be opened."
    }
   ],
   "looked_at": [
@@ -1113,9 +1128,7 @@
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
   ],
-  "needs_host": [
-   "fyli.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {

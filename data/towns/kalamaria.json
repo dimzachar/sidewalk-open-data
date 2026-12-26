@@ -1,0 +1,139 @@
+{
+ "described": {
+  "in": "whole",
+  "en": "Kalamaria",
+  "el": "στην Καλαμαριά"
+ },
+ "map": {
+  "file": "kalamaria",
+  "start": [
+   [
+    40.579,
+    22.956
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    40.557,
+    22.932
+   ],
+   [
+    40.597,
+    22.98
+   ]
+  ],
+  "views": [
+   "walk",
+   "road"
+  ],
+  "tools": [],
+  "walk_classes": "outline",
+  "about": "kalamaria",
+  "source": "kalamaria",
+  "download": "kalamaria"
+ },
+ "text": {
+  "area.kalamaria": {
+   "en": "Kalamaria",
+   "el": "Καλαμαριά"
+  },
+  "headline.kalamaria": {
+   "en": "In Kalamaria, {n}% of the sidewalks that could be measured are under 1.5 m wide",
+   "el": "Στην Καλαμαριά, το {n}% των πεζοδρομίων που μπόρεσαν να μετρηθούν έχει πλάτος κάτω από 1,5 μ."
+  },
+  "lead.kalamaria": {
+   "en": "The widths were measured for this map on the municipality’s topographic base map, which draws the kerbs, yard walls and buildings. They are not a survey of widths. The base map was put online in June 2020 and does not say when it was surveyed. Most sidewalks are still unknown.",
+   "el": "Τα πλάτη μετρήθηκαν για αυτόν τον χάρτη πάνω στο τοπογραφικό υπόβαθρο του δήμου, που σχεδιάζει τα κράσπεδα, τους μαντρότοιχους και τα κτίρια. Δεν είναι αποτύπωση πλατών. Το υπόβαθρο αναρτήθηκε τον Ιούνιο του 2020 και δεν λέει πότε έγινε η αποτύπωσή του. Τα περισσότερα πεζοδρόμια παραμένουν άγνωστα."
+  },
+  "from.kalamaria": {
+   "en": "<b><a href=\"https://services8.arcgis.com/5IrPMaiHYysccvch/arcgis/rest/services/%CE%A4%CE%BF%CF%80%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8C_%CE%A5%CF%80%CF%8C%CE%B2%CE%B1%CE%B8%CF%81%CE%BF/FeatureServer\">Topographic base map</a>, Municipality of Kalamaria.</b> The municipality’s map service offers it for free use. It has no width numbers.",
+   "el": "<b><a href=\"https://services8.arcgis.com/5IrPMaiHYysccvch/arcgis/rest/services/%CE%A4%CE%BF%CF%80%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8C_%CE%A5%CF%80%CF%8C%CE%B2%CE%B1%CE%B8%CF%81%CE%BF/FeatureServer\">Τοπογραφικό Υπόβαθρο</a>, Δήμος Καλαμαριάς.</b> Η υπηρεσία χαρτών του δήμου αναφέρει ότι η χρήση της είναι δωρεάν και ελεύθερη. Δεν περιέχει αριθμούς πλατών."
+  },
+  "from.kalamaria_streets": {
+   "en": "<b>Street lines, names and types</b> come from OpenStreetMap. No width comes from it.",
+   "el": "<b>Οι γραμμές, τα ονόματα και τα είδη των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."
+  },
+  "read.kalamaria_measured": {
+   "en": "<b>How it was measured.</b> Every 4 m along a street: the road from kerb to kerb, and each sidewalk from the kerb to the first wall, fence or building. The width shown is the middle value.",
+   "el": "<b>Πώς μετρήθηκε.</b> Ανά 4 μ. κατά μήκος του δρόμου: το οδόστρωμα από κράσπεδο σε κράσπεδο, και κάθε πεζοδρόμιο από το κράσπεδο ως τον πρώτο τοίχο, περίφραξη ή κτίριο. Το πλάτος που φαίνεται είναι η διάμεσος."
+  },
+  "read.kalamaria_yards": {
+   "en": "<b>Open front yards are left out.</b> A building counts as the end of a sidewalk only where it stands on the line of its city block. Behind that line there may be a yard, so the sidewalk stays unknown.",
+   "el": "<b>Οι ανοιχτές πρασιές εξαιρούνται.</b> Ένα κτίριο μετράει ως όριο του πεζοδρομίου μόνο όπου βρίσκεται πάνω στη γραμμή του οικοδομικού του τετραγώνου. Πίσω από αυτή τη γραμμή μπορεί να υπάρχει αυλή, οπότε το πεζοδρόμιο μένει άγνωστο."
+  },
+  "read.kalamaria_blank": {
+   "en": "<b>A side without a width is unknown.</b> It does not mean that there is no sidewalk.",
+   "el": "<b>Μια πλευρά χωρίς πλάτος είναι άγνωστη.</b> Δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο."
+  },
+  "read.kalamaria_missing": {
+   "en": "<b>Not on the map yet for Kalamaria:</b> the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Καλαμαριά:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.kalamaria": {
+   "en": "Widths: measured on the map layers of the Municipality of Kalamaria. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: μετρήθηκαν στα επίπεδα χάρτη του Δήμου Καλαμαριάς. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.kalamaria",
+   "from.kalamaria_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.kalamaria_measured",
+   "read.kalamaria_yards",
+   "read.kalamaria_blank",
+   "read.kalamaria_missing"
+  ]
+ },
+ "sources": {
+  "kalamaria": {
+   "title": "Topographic base map, Municipality of Kalamaria",
+   "title_el": "Τοπογραφικό Υπόβαθρο, Δήμος Καλαμαριάς",
+   "url": "https://services8.arcgis.com/5IrPMaiHYysccvch/arcgis/rest/services/%CE%A4%CE%BF%CF%80%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8C_%CE%A5%CF%80%CF%8C%CE%B2%CE%B1%CE%B8%CF%81%CE%BF/FeatureServer",
+   "published": "2020-06"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The Municipality of Kalamaria. More than two thirds of the sidewalks are unknown.",
+    "el": "Ο Δήμος Καλαμαριάς. Περισσότερα από τα δύο τρίτα των πεζοδρομίων είναι άγνωστα."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The municipality’s map service says that its use is free. It names no licence and says that its maps are not for official use. The widths were measured on the base map, with credit.",
+    "el": "Η υπηρεσία χαρτών του δήμου αναφέρει ότι η χρήση της είναι δωρεάν και ελεύθερη. Δεν κατονομάζει άδεια και σημειώνει ότι οι χάρτες της δεν προορίζονται για επίσημη χρήση. Τα πλάτη μετρήθηκαν στο υπόβαθρο, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: measured on the map layers of the Municipality of Kalamaria. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν στα επίπεδα χάρτη του Δήμου Καλαμαριάς. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "outline": "kalamaria-basemap"
+   }
+  },
+  "sources": {
+   "kalamaria-basemap": {
+    "from": "kalamaria",
+    "method": {
+     "en": "Measured for this dataset every 4 m on the kerbs, walls and buildings of the municipality’s map: roads from kerb to kerb, sidewalks from the kerb to the first wall or fence, or to a building that stands on the line of its city block. The figure is the middle reading. The drawing does not say when it was surveyed.",
+     "el": "Μετρήθηκε για αυτά τα δεδομένα ανά 4 μ., στα κράσπεδα, τους τοίχους και τα κτίρια του χάρτη του δήμου: το οδόστρωμα από κράσπεδο σε κράσπεδο, τα πεζοδρόμια από το κράσπεδο ως τον πρώτο τοίχο ή περίφραξη, ή ως κτίριο που βρίσκεται πάνω στη γραμμή του οικοδομικού του τετραγώνου. Η τιμή είναι η μεσαία μέτρηση. Το σχέδιο δεν λέει πότε έγινε η αποτύπωσή του."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Kalamaria map service": "https://services8.arcgis.com/5IrPMaiHYysccvch/arcgis/rest/services/%CE%A4%CE%BF%CF%80%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8C_%CE%A5%CF%80%CF%8C%CE%B2%CE%B1%CE%B8%CF%81%CE%BF/FeatureServer"
+ }
+}

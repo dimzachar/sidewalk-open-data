@@ -9,6 +9,7 @@
   "en": "Elefsina",
   "el": "της Ελευσίνας"
  },
+ "compare": {"area": "centre", "why": {"en": "Its plan maps “usable width” and does not say how obstacles were counted. The other surveys give the width of the whole sidewalk.", "el": "Το σχέδιο δείχνει «ωφέλιμο πλάτος» και δεν λέει πώς μετρήθηκαν τα εμπόδια. Οι άλλες αποτυπώσεις δίνουν όλο το πλάτος του πεζοδρομίου."}},
  "map": {
   "file": "elefsina",
   "start": [[38.0425, 23.542], 16],
