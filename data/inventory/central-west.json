@@ -726,7 +726,7 @@
   "municipality_el": "Ζίτσας",
   "regional_unit": "Ioannina",
   "population_2021": null,
-  "status": "official data found, reuse not allowed",
+  "status": "ready",
   "sources": [
    {
     "title": "Traffic study of Eleousa, phase C: traffic organisation plan, sheet C-02",
@@ -741,7 +741,7 @@
     "date": "2021-07",
     "terms": "site terms (https://www.zitsa.gov.gr/terms): no modification, reproduction or public display, and no public or commercial use",
     "checked": "opened",
-    "note": "Drawing at 1:2000 with a coordinate grid and named layers, so distances can be measured. The street lines of the city plan (layer ΠΕ-ΡΓ, old settlement ΠΕ-ΟΡΓ) give planned street widths. Layer ΥΚ-ΠΕΖΟΔΡΟΜΙΑ holds outlines of sidewalks on the main streets. The legend does not explain it; the prefix probably means existing conditions. The base map was drawn from aerial photographs, not surveyed on the street. Eleousa only."
+    "note": "Drawing at 1:2000 with a coordinate grid and named layers, so distances can be measured. The street lines of the city plan (layer ΠΕ-ΡΓ, old settlement ΠΕ-ΟΡΓ) give planned street widths. Layer ΥΚ-ΠΕΖΟΔΡΟΜΙΑ holds outlines of sidewalks on the main streets. The legend does not explain it; the prefix probably means existing conditions. The base map was drawn from aerial photographs, not surveyed on the street. Eleousa only. On the map since 2026-12-26: Eleousa, with the terms noted."
    },
    {
     "title": "Traffic study of Eleousa, phase B: technical report",

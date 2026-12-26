@@ -3,6 +3,7 @@
 A new town adds its own file and changes no shared one, so two towns can be added at the same time.
 
 map        what the page does with the town: where it starts, which views it has data for, which file it loads (see README, "Adding a town")
+           plan_alone: planned widths are shown by themselves although the town has sidewalk widths too, because nothing says how wide the whole street is today
 text       its texts in both languages. Every key holds the town's name, as in area.<town> and headline.<town>
 about      the texts below the map, by key: "from" for where the widths come from, "read" for how to read them. "small" lists those in small print.
            Left out when the town shares the section of another, as map.about says: "crete" and "planned" are in site/index.html
