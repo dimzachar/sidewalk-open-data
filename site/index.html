@@ -413,20 +413,20 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   $('walk').hidden=!can('routes');if(!can('routes'))$('walk').open=false;
   $('parts').hidden=!t.parts;if(t.parts)$('part').innerHTML=Object.keys(t.parts).map(n=>`<option value="${n}"${n===part?' selected':''}>${T('part.'+area+'.'+n)}</option>`).join('')};
  const inside=p=>{const b=map.getBounds();return p.xy.every(c=>b.contains([c[1],c[0]]))};
- let asked=0;go=async(a,stay,n)=>{const t=town(a),turn=++asked;n=partOf(a,t.parts?.[n]?n:a===area&&part);if(!sets[setOf(a,n)])say('loading');
+ let asked=0;go=async(a,stay,n,near)=>{const t=town(a),turn=++asked;n=partOf(a,t.parts?.[n]?n:a===area&&part);if(!sets[setOf(a,n)])say('loading');
   let k;try{do k=await open(a,n);while(mode=='fix'&&t.file&&!placed[k])}catch(e){fault(e,'loading '+a);if(turn===asked){say('not_loaded');if(town(area).parts)$('part').value=part}return false}
   if(turn!==asked)return false; // the visitor chose another place meanwhile
-  say('');if(!area){atStart(false);choose.close();map.invalidateSize(false);scrollTo(0,0)}try{localStorage.setItem('town',a+(n?'-'+n:''))}catch{} // stays in the browser, for the next visit
+  say('');if(!area){atStart(false);choose.close();map.invalidateSize(false);scrollTo(0,0)}if(!near)try{localStorage.setItem('town',a+(n?'-'+n:''))}catch{} // for the next visit. A town found by location is not kept, as the page promises
   const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk?.town(a);dress();full=allGaps=false;off.clear();head();lists(here,widths(a),n,alone(a));features.town({town:a,part:n,rows:here});sum();keys();rank();gaps();
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
-  if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&whole(s.p)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&s.p.survey_road_class_m&&inside(s.p))?.p||here[0]);else paint()}else paint();return true};
+  if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.settlement===a&&s.p.id.startsWith('0f377263'))?.p||segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&whole(s.p)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&s.p.survey_road_class_m&&inside(s.p))?.p||here[0]);else paint()}else paint();return true};
  const asking={},script=u=>asking[u]||=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();delete asking[u];no(Error(u+' did not load'))};document.head.append(e)});
  const choose=Towns.panel({script,towns,current:()=>area,planned:alone,T,both:k=>Object.values(TEXT[k]||{}),esc,get,fault:(e,at,told)=>{fault(e,at);if(!told)say('not_loaded')},open:go,openStreet:o=>land(o.town,o.part,()=>{const v=segs.map(s=>s.p).filter(p=>p.street_name===o.street&&p.settlement===o.town);return v.find(today)||v.find(plannedOnly)||v[0]},1)});$('part').onchange=e=>go(area,0,e.target.value);
 
  const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
  // a street found by name or by location: its place is opened first, then its card
  const today=p=>(p.best_evidence||'unknown')!='unknown',plannedOnly=p=>whole(p)||p.planned_source;
- const land=async(a,n,pick,fly)=>{if((set===null||a!==area||(n||null)!==part)&&!await go(a,1,n))return;const p=pick();if(!p)return;show(p,fly);$('card').scrollIntoView();return p};
+ const land=async(a,n,pick,fly)=>{if((set===null||a!==area||(n||null)!==part)&&!await go(a,1,n,fly===2))return;const p=pick();if(!p)return;show(p,fly);$('card').scrollIntoView();return p};
  let you;const near=Find.locator({button:$('near-go'),status:$('near-msg'),T,get,fault,where:()=>[asked,sel?.id].join(),rows:async(a,n)=>sets[await open(a,n)].map(s=>s.p||s),open:async(n,at,rough)=>{const p=await land(n.town,n.part,()=>segs.find(s=>s.p.id===n.p.id)?.p,2);if(!p)return;
   you?.remove();you=L.marker([at[1],at[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'you',iconSize:[18,18]})}).addTo(map);map.fitBounds(L.latLngBounds(p.xy.map(c=>[c[1],c[0]])).extend(you.getLatLng()).pad(.4),{maxZoom:18.5});
   const text=[T('near.found',{n:Math.round(n.d)}),today(p)?['osm','estimated'].includes(p.best_evidence)&&T('near.unmeasured'):T(plannedOnly(p)?'near.planned':'near.unknown_width'),rough&&T('near.rough',{n:rough})].filter(Boolean).join(' ');
