@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Piraeus, Patras, Heraklion, Chalandri, Rafina, Acharnes, Elefsina, Chania, Lamia, Agrinio, Messolonghi, Nikaia-Rentis, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Ραφήνα, Αχαρνές, Ελευσίνα, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Νίκαια-Ρέντης, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Thessaloniki, Piraeus, Patras, Heraklion, Chalandri, Rafina, Acharnes, Elefsina, Chania, Lamia, Agrinio, Messolonghi, Nikaia-Rentis, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Θεσσαλονίκη, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Ραφήνα, Αχαρνές, Ελευσίνα, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Νίκαια-Ρέντης, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, Lamia, Rafina and parts of Piraeus, Chalandri, Acharnes and Elefsina, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Nikaia-Rentis, Patras, Agrinio and Messolonghi, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Λαμία, στη Ραφήνα, σε μέρος του Πειραιά, του Χαλανδρίου, των Αχαρνών και της Ελευσίνας, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, Thessaloniki, Lamia, Rafina and parts of Piraeus, Chalandri, Acharnes and Elefsina, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Nikaia-Rentis, Patras, Agrinio and Messolonghi, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Θεσσαλονίκη, στη Λαμία, στη Ραφήνα, σε μέρος του Πειραιά, του Χαλανδρίου, των Αχαρνών και της Ελευσίνας, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -1667,6 +1667,54 @@
  "take.credits.heraklion": {
   "en": "Planned widths: measured from the city blocks of the Municipality of Heraklion, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Ηρακλείου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "area.thessaloniki": {
+  "en": "Thessaloniki",
+  "el": "Θεσσαλονίκη"},
+ "headline.thessaloniki": {
+  "en": "In Thessaloniki, {n}% of the sidewalks that could be measured are under 1.5 m wide",
+  "el": "Στη Θεσσαλονίκη, το {n}% των πεζοδρομίων που μπόρεσαν να μετρηθούν έχει πλάτος κάτω από 1,5 μ."},
+ "lead.thessaloniki": {
+  "en": "The widths were measured for this map on the municipality’s topographic base map, which draws the kerbs, walls and buildings. They are not a survey of widths, and the base map gives no date. More than half of the sidewalks are unknown.",
+  "el": "Τα πλάτη μετρήθηκαν για αυτόν τον χάρτη πάνω στο τοπογραφικό υπόβαθρο του δήμου, που σχεδιάζει τα κράσπεδα, τους τοίχους και τα κτίρια. Δεν είναι αποτύπωση πλατών, και το υπόβαθρο δεν δίνει ημερομηνία. Περισσότερα από τα μισά πεζοδρόμια είναι άγνωστα."},
+ "from.thessaloniki": {
+  "en": "<b><a href=\"https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb\">Indicative topographic base map</a>, Municipality of Thessaloniki.</b> Its geospatial department offers it for reuse with credit, under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. It has no width numbers and does not say when it was surveyed.",
+  "el": "<b><a href=\"https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb\">Ενδεικτικό τοπογραφικό υπόβαθρο</a>, Δήμος Θεσσαλονίκης.</b> Το Τμήμα Γεωχωρικών Πληροφοριών του δήμου το διαθέτει για επανάχρηση με αναφορά στην πηγή, με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δεν περιέχει αριθμούς πλατών και δεν λέει πότε έγινε η αποτύπωσή του."},
+ "from.thessaloniki_streets": {
+  "en": "<b>Street lines, names and types</b> come from OpenStreetMap. No width comes from it.",
+  "el": "<b>Οι γραμμές, τα ονόματα και τα είδη των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."},
+ "from.thessaloniki_nothing": {
+  "en": "Looked for without result: no published survey of sidewalk or road widths was found for the municipality, so these measurements could not be checked against one.",
+  "el": "Αναζητήθηκε χωρίς αποτέλεσμα: δεν βρέθηκε δημοσιευμένη αποτύπωση με πλάτη πεζοδρομίων ή οδοστρώματος για τον δήμο, άρα οι μετρήσεις δεν μπόρεσαν να ελεγχθούν με βάση κάποια."},
+ "read.thessaloniki_measured": {
+  "en": "<b>How it was measured.</b> Every 4 m along a street: the road from kerb to kerb, and each sidewalk from the kerb to the first wall, fence or building. The width shown is the middle value.",
+  "el": "<b>Πώς μετρήθηκε.</b> Ανά 4 μ. κατά μήκος του δρόμου: το οδόστρωμα από κράσπεδο σε κράσπεδο, και κάθε πεζοδρόμιο από το κράσπεδο ως τον πρώτο τοίχο, περίφραξη ή κτίριο. Το πλάτος που φαίνεται είναι η διάμεσος."},
+ "read.thessaloniki_yards": {
+  "en": "<b>Some widths may include an open front yard.</b> Where the base map draws no wall in front of a building, the property line is not visible. Buildings set back behind a neighbouring wall were left out, and so was anything over 6 m, but some may remain.",
+  "el": "<b>Κάποια πλάτη μπορεί να περιλαμβάνουν ανοιχτή πρασιά.</b> Όπου το υπόβαθρο δεν σχεδιάζει τοίχο μπροστά από ένα κτίριο, το όριο της ιδιοκτησίας δεν φαίνεται. Τα κτίρια που βρίσκονται πιο πίσω από έναν γειτονικό τοίχο εξαιρέθηκαν, όπως και ό,τι ξεπερνά τα 6 μ., αλλά μπορεί να έχουν μείνει κάποια."},
+ "read.thessaloniki_blank": {
+  "en": "<b>A side without a width is unknown.</b> The kerb may be missing from the base map, a planted bed or square may lie behind it, or the readings may disagree. It does not mean that there is no sidewalk.",
+  "el": "<b>Μια πλευρά χωρίς πλάτος είναι άγνωστη.</b> Μπορεί να λείπει το κράσπεδο από το υπόβαθρο, να υπάρχει πίσω του παρτέρι ή πλατεία, ή οι μετρήσεις να διαφωνούν. Δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο."},
+ "read.thessaloniki_missing": {
+  "en": "<b>Not on the map yet for Thessaloniki:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes. Neighbouring municipalities are not included.",
+  "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τη Θεσσαλονίκη:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια. Οι γειτονικοί δήμοι δεν περιλαμβάνονται."},
+ "take.credits.thessaloniki": {
+  "en": "Widths: measured from the topographic base map of the Municipality of Thessaloniki, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Πλάτη: μετρήθηκαν από το τοπογραφικό υπόβαθρο του Δήμου Θεσσαλονίκης, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "basemap": {
+  "en": "Measured on the municipal base map, undated",
+  "el": "Μετρήθηκε στο υπόβαθρο του δήμου, χωρίς ημερομηνία"},
+ "basemap.to.wall": {
+  "en": "{w} m, kerb to wall or fence",
+  "el": "{w} μ., από το κράσπεδο ως τον τοίχο ή την περίφραξη"},
+ "basemap.to.building": {
+  "en": "{w} m, kerb to building",
+  "el": "{w} μ., από το κράσπεδο ως το κτίριο"},
+ "basemap.road": {
+  "en": "{w} m, kerb to kerb",
+  "el": "{w} μ., από κράσπεδο σε κράσπεδο"},
+ "basemap.unclear": {
+  "en": "Not clear on the base map",
+  "el": "Δεν διακρίνεται στο υπόβαθρο"},
  "area.piraeus": {
   "en": "Piraeus",
   "el": "Πειραιάς"},

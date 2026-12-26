@@ -29,6 +29,10 @@ def deploy(tmp_path):
                 self.wfile.write(body[i:i + 16384]); self.wfile.flush(); time.sleep(.02)
         def do_POST(self):
             body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+            if self.path == '/mcp':
+                self.send_response(200); self.end_headers()
+                text = 'Something went wrong' if (tmp_path / 'speechless').exists() else json.dumps({'stretches': [{'id': 'ath-0'}]}, separators=(',', ':'))
+                return self.wfile.write(json.dumps({'result': {'content': [{'type': 'text', 'text': text}]}}).encode())
             ok = self.path == '/api/report' and body['segment'] == 'x-0000' and SHA in body['note'] and not (tmp_path / 'full').exists()
             if ok: (tmp_path / 'reported').touch()
             self.send_response(201 if ok else 500); self.end_headers()
@@ -78,3 +82,8 @@ def test_a_version_that_cannot_save_reports_is_rolled_back(deploy):
     (deploy.dir / 'full').touch()
     code, log, calls = deploy(ok=True, version=SHA)
     assert code == 1 and 'does not save' in log and 'deployments create' in calls
+
+def test_a_version_whose_mcp_server_does_not_answer_is_rolled_back(deploy):
+    (deploy.dir / 'speechless').touch()
+    code, log, calls = deploy(ok=True, version=SHA)
+    assert code == 1 and 'does not answer' in log and 'deployments create' in calls
