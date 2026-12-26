@@ -2,26 +2,31 @@
  "sources": {
   "plastira": {
    "title": "Plastira street redevelopment study, as published by CNA",
+   "title_el": "Μελέτη ανάπλασης της οδού Πλαστήρα, όπως δημοσιεύτηκε από το CNA",
    "url": "https://www.cna.gr/cna-thema/agios-nikolaos-i-analytiki-meleti-tis-anaplasis-tmimaton-kai-toy-parkoy-tis-odoy-plastira/",
    "published": "2021-01-21"
   },
   "seafront": {
    "title": "Municipality consultation on the seafront road",
+   "title_el": "Διαβούλευση του δήμου για τον παραλιακό δρόμο",
    "url": "https://www.agiosnikolaos.gr/2025/11/12/symmetochi-sti-dimosia-diavoulefsi-gia-proteinomenes-kykloforiakes-rythmiseis-kai-paremvaseis-ston-paraliako-dromo-kai-gia-tin-pezodromisi-tmimatos-plateias-el-venizelou/",
    "published": "2025-11-12"
   },
   "krousta": {
    "title": "Municipality tender for Krousta street",
+   "title_el": "Δημοπράτηση του δήμου για την οδό Κρούστα",
    "url": "https://www.agiosnikolaos.gr/2026/12/14/o-dimos-agiou-nikolaou-dimopratei-ti-diamorfosi-tis-odou-krousta-ergo-185-000-evro-gia-tin-odiki-asfaleia-kai-tin-prosvasimotita-stin-poli-tou-agiou-nikolaou/",
    "published": "2026-12-14"
   },
   "ntua": {
    "title": "NTUA diploma thesis on a cycling network for Agios Nikolaos",
+   "title_el": "Διπλωματική εργασία ΕΜΠ για δίκτυο ποδηλάτου στον Άγιο Νικόλαο",
    "url": "https://dspace.lib.ntua.gr/xmlui/bitstream/handle/123456789/3323/goniotakisk_bicycle.pdf?seque=",
    "published": "2009-10"
   },
   "survey": {
    "title": "Sustainable mobility plan, deliverable 2, drawings X.6 and X.7",
+   "title_el": "Σχέδιο Βιώσιμης Αστικής Κινητικότητας, παραδοτέο 2, σχέδια Χ.6 και Χ.7",
    "url": "https://www.agiosnikolaos.gr/svak-agiou-nikolaou/",
    "published": "2020-04"
   }
@@ -30,6 +35,7 @@
   {
    "street": "Νικολάου Πλαστήρα",
    "extent": "Solomou to R. Koundourou",
+   "extent_el": "Σολωμού έως Ρ. Κούνδουρου",
    "status": "existing",
    "date": "2021-01",
    "source": "plastira",
@@ -46,6 +52,7 @@
     1.7
    ],
    "note": "Carriageway widens to 7.30 m and 11.85 m at the lake-side recesses.",
+   "note_el": "Το οδόστρωμα διευρύνεται σε 7,30 μ. και 11,85 μ. στις εσοχές από την πλευρά της λίμνης.",
    "segments": [
     "f8decf77-0985-4c70-8ca4-f37c43c0c741",
     "c69535b7-171a-4fe7-b43d-fa045b2bfc11",
@@ -57,6 +64,7 @@
   {
    "street": "Νικολάου Πλαστήρα",
    "extent": "Solomou to R. Koundourou",
+   "extent_el": "Σολωμού έως Ρ. Κούνδουρου",
    "status": "planned",
    "date": "2021-01",
    "source": "plastira",
@@ -73,6 +81,7 @@
     2.3
    ],
    "note": "",
+   "note_el": "",
    "segments": [
     "f8decf77-0985-4c70-8ca4-f37c43c0c741",
     "c69535b7-171a-4fe7-b43d-fa045b2bfc11",
@@ -84,6 +93,7 @@
   {
    "street": "Διονυσίου Σολωμού",
    "extent": "V. Kornarou to N. Plastira",
+   "extent_el": "Β. Κορνάρου έως Ν. Πλαστήρα",
    "status": "existing",
    "date": "2021-01",
    "source": "plastira",
@@ -100,6 +110,7 @@
     0
    ],
    "note": "Carriageway 7.25 m at points. The study records no left sidewalk. The study does not say which way traffic ran, so the sides assume today’s one-way direction.",
+   "note_el": "Οδόστρωμα 7,25 μ. σε ορισμένα σημεία. Η μελέτη δεν καταγράφει αριστερό πεζοδρόμιο. Η μελέτη δεν αναφέρει προς ποια κατεύθυνση κινούνταν τα οχήματα, οπότε οι πλευρές προϋποθέτουν τη σημερινή μονοδρόμηση.",
    "segments": [
     "0f377263-71bc-4a8c-8203-8d1c73108c3c"
    ],
@@ -108,6 +119,7 @@
   {
    "street": "Διονυσίου Σολωμού",
    "extent": "V. Kornarou to N. Plastira",
+   "extent_el": "Β. Κορνάρου έως Ν. Πλαστήρα",
    "status": "planned",
    "date": "2021-01",
    "source": "plastira",
@@ -124,6 +136,7 @@
     1.75
    ],
    "note": "The study does not say which way traffic ran, so the sides assume today’s one-way direction.",
+   "note_el": "Η μελέτη δεν αναφέρει προς ποια κατεύθυνση κινούνταν τα οχήματα, οπότε οι πλευρές προϋποθέτουν τη σημερινή μονοδρόμηση.",
    "segments": [
     "0f377263-71bc-4a8c-8203-8d1c73108c3c"
    ],
@@ -132,6 +145,7 @@
   {
    "street": "Φιλελλήνων",
    "extent": "Arkadiou to N. Plastira",
+   "extent_el": "Αρκαδίου έως Ν. Πλαστήρα",
    "status": "existing",
    "date": "2021-01",
    "source": "plastira",
@@ -148,6 +162,7 @@
     2.3
    ],
    "note": "",
+   "note_el": "",
    "segments": [
     "7734b6ba-cbf5-460f-b5fd-021aec0296e9"
    ],
@@ -156,6 +171,7 @@
   {
    "street": "Φιλελλήνων",
    "extent": "Arkadiou to N. Plastira",
+   "extent_el": "Αρκαδίου έως Ν. Πλαστήρα",
    "status": "planned",
    "date": "2021-01",
    "source": "plastira",
@@ -172,6 +188,7 @@
     2.3
    ],
    "note": "Widths unchanged; street becomes two-way.",
+   "note_el": "Τα πλάτη δεν αλλάζουν· ο δρόμος γίνεται διπλής κατεύθυνσης.",
    "segments": [
     "7734b6ba-cbf5-460f-b5fd-021aec0296e9"
    ],
@@ -180,6 +197,7 @@
   {
    "street": "Φιλελλήνων",
    "extent": "Gavriil to Arkadiou",
+   "extent_el": "Γαβριήλ έως Αρκαδίου",
    "status": "existing",
    "date": "2021-01",
    "source": "plastira",
@@ -196,6 +214,7 @@
     2.25
    ],
    "note": "",
+   "note_el": "",
    "segments": [
     "c2255c3d-6989-4fd6-ae46-9abaaa411944"
    ],
@@ -204,6 +223,7 @@
   {
    "street": "Φιλελλήνων",
    "extent": "Gavriil to Arkadiou",
+   "extent_el": "Γαβριήλ έως Αρκαδίου",
    "status": "planned",
    "date": "2021-01",
    "source": "plastira",
@@ -220,6 +240,7 @@
     2.25
    ],
    "note": "Sidewalk extensions on the left form one parking recess.",
+   "note_el": "Οι διαπλατύνσεις του αριστερού πεζοδρομίου σχηματίζουν μία εσοχή στάθμευσης.",
    "segments": [
     "c2255c3d-6989-4fd6-ae46-9abaaa411944"
    ],
@@ -228,6 +249,7 @@
   {
    "street": "Ακτή Κούνδουρου",
    "extent": "Bridge to Ammoudi",
+   "extent_el": "Γέφυρα έως Αμμούδι",
    "status": "planned",
    "date": "2025-11",
    "source": "seafront",
@@ -236,6 +258,7 @@
     6.5
    ],
    "note": "Two 3.25 m lanes; narrows from 6.50 m to 6.00 m between the Agios Georgios bend and the bridge. No sidewalk width is stated.",
+   "note_el": "Δύο λωρίδες των 3,25 μ.· στενεύει από 6,50 μ. σε 6,00 μ. ανάμεσα στη στροφή του Αγίου Γεωργίου και τη γέφυρα. Δεν αναφέρεται πλάτος πεζοδρομίου.",
    "segments": [
     "9b8e4bc1-13ed-4aab-8a43-6621281f2556",
     "8879af26-5352-445c-a4ef-18145bfa9d17",
@@ -246,6 +269,7 @@
   {
    "street": "Γνώσεως",
    "extent": "Not stated; applied to the whole mapped street",
+   "extent_el": "Δεν αναφέρεται· εφαρμόστηκε σε όλο τον δρόμο του χάρτη",
    "status": "planned",
    "date": "2009-10",
    "source": "ntua",
@@ -254,6 +278,7 @@
     17
    ],
    "note": "City-plan width quoted in the thesis, sidewalks included. The street lines in the municipality’s own map system are about 12 m apart here.",
+   "note_el": "Πλάτος σχεδίου πόλης που αναφέρει η διπλωματική εργασία, μαζί με τα πεζοδρόμια. Στο σύστημα χαρτών του δήμου οι γραμμές του δρόμου απέχουν εδώ περίπου 12 μ.",
    "segments": [
     "91aa1e95-958b-4a05-b8a1-6ed991fb0c1b",
     "74c98f2b-608e-4a68-9795-cbad4bd3b84e"
@@ -262,6 +287,7 @@
   {
    "street": "Κρούστα",
    "extent": "59 m, meets Karamanli",
+   "extent_el": "59 μ., συναντά την Καραμανλή",
    "status": "planned",
    "date": "2026-12",
    "source": "krousta",
@@ -278,6 +304,7 @@
     2.05
    ],
    "note": "No sidewalks exist today. The street has no name in OpenStreetMap, so it is listed but not placed on the map.",
+   "note_el": "Σήμερα δεν υπάρχουν πεζοδρόμια. Ο δρόμος δεν έχει όνομα στο OpenStreetMap, γι’ αυτό είναι στη λίστα αλλά όχι στον χάρτη.",
    "segments": []
   }
  ]

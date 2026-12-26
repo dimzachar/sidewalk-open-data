@@ -6,13 +6,13 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
-| `data/published_widths.json` | Exact figures found in text sources, with links. Edit this to add figures |
+| `data/published_widths.json` | Exact figures found in text sources, with links. Edit this to add figures, with each title, extent and note also in Greek (`_el`) |
 | `data/osm_tags.json` | OpenStreetMap lane, sidewalk and width tags used |
 | `data/thesis_2009.json` | Road widths at 30 cross-sections in the NTUA thesis, with page numbers |
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
-| `site/` | The map page. `base.json` holds the building and water shapes |
+| `site/` | The map page. `text.json` holds all its text, in English and Greek, and `base.json` the building and water shapes |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups |
 | `scripts/` | Everything that makes the dataset and the site, and puts it online |
 | `tests/` | The data rules, and tests of the map, the Worker and the deploy |
