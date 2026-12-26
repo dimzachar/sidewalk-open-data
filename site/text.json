@@ -884,6 +884,9 @@
  "city_maps": {
   "en": "Municipal map system",
   "el": "Σύστημα χαρτών του δήμου"},
+ "city_layer": {
+  "en": "Streets layer of the municipality’s map server, undated",
+  "el": "Επίπεδο οδών της υπηρεσίας χαρτών του δήμου, χωρίς ημερομηνία"},
  "city_plan": {
   "en": "City plan, planned",
   "el": "Σχέδιο πόλης, προβλεπόμενο"},
