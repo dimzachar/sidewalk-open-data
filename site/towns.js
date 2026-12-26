@@ -36,7 +36,8 @@ const Towns = (() => {
     const streets = Find.names({ get, plain, sound, words }), titles = a => both('area.'+a);
     const choose = o => (o.street ? toStreet(o) : pick(o.town));
     const toStreet = async o => { misses?.chose(); shut(); close(); box.blur(); await openStreet(o); label(); };
-    const label = () => { box.dataset.town = current(); if (document.activeElement !== box || list.hidden) box.value = name(current()); };
+    // the town comes first in the title, because a tab or a bookmark shows only its start
+    const label = () => { box.dataset.town = current(); document.title = `${name(current())} | ${T('title')}`; if (document.activeElement !== box || list.hidden) box.value = name(current()); };
 
     // what is looked for in vain is counted by misses.js, which comes with the first letter typed
     let misses;

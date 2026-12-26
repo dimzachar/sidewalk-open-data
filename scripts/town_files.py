@@ -13,7 +13,7 @@ compare    how the page that ranks towns takes it (scripts/build_compare.py). "a
 municipality  the name in data/inventory/ of the municipality the town is in, only when the two names differ, as for Stavroupoli in Pavlos Melas. The page
            that says which towns are here (scripts/build_coverage.py) would otherwise list that municipality as missing
 pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
-order      where the town stands in lists: "list", "title" and "described". Without it, a town goes last, by name
+order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the page's description for search engines: in is "whole", "part", "crete" or "planned", and the words in both languages
 """
 import json, os, re, sys
@@ -114,7 +114,7 @@ def features(data, page):
     return found
 
 def texts(data, page):
-    """All the page's texts. The title and the description name every town."""
+    """All the page's texts. The description names every town."""
     shared = _json(f'{page}/text.json'); own = _features(page); twice = sorted(set(shared) & set(own))
     if twice: sys.exit(f'site/text.json and site/text/ both have the text {twice[0]}.')
     F = files(data); T = _joined({**shared, **own}, ((n, t['text']) for n, t in F.items()), 'text')
@@ -124,7 +124,6 @@ def texts(data, page):
         if group == 'whole' or len(found) < 2: return ', '.join(found)
         return ', '.join(found[:-1]) + {'en': ' and ', 'el': ' και '}[lang] + found[-1]
     fill = lambda key, words: {lang: re.sub(r'\{(\w+)\}', lambda m: words(m[1], lang), t) for lang, t in T[key].items()}
-    T['title'] = fill('title', lambda _, lang: ', '.join(T[f'area.{n}'][lang] for n in _by(F, 'title')))
     T['description'] = fill('description', names)
     return T
 
