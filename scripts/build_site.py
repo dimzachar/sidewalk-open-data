@@ -3,7 +3,7 @@ Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replac
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
 """
 import html, json, multiprocessing, os, re, shutil, sys
-import build_compare, build_news, build_open_data, build_search, build_walk, near_ramps, pack, town_files
+import build_compare, build_coverage, build_news, build_open_data, build_search, build_walk, near_ramps, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
@@ -68,7 +68,7 @@ for n,(_,x) in features.items():save(f'features/{n}.json',x)
 # the lists under the map take their texts from a file of their own when the first is opened; only their titles are in the page
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
-text=json.dumps({k:v for k,v in T.items() if k not in later and (k in('compare.link','news.link') or not k.startswith(('open.','compare.','news.','preview.','near-ramps.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if k not in later and (k in('compare.link','coverage.link','news.link') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
@@ -106,3 +106,4 @@ open_data.join()
 if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new
+build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are here, and why the others are not
