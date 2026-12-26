@@ -85,26 +85,15 @@ with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure
 for k in [k for k in T if k.startswith('list.') and k!='list.link']:del T[k]      # for the pages of build_streets.py only
 text=json.dumps({k:v for k,v in T.items() if k not in later and (k in('compare.link','coverage.link','news.link') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.','notfound.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
-def preview(title,about):
+def preview(title,about,picture={'file':'share.png','alt':''}):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
     q=lambda v:html.escape(v)
     return f'''<meta property="og:title" content="{q(title)}"><meta property="og:description" content="{q(about)}"><meta property="og:type" content="website"><meta property="og:locale" content="el_GR">
-<meta property="og:image" content="{SITE}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{SITE}/{picture['file']}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{'<meta property="og:image:alt" content="'+q(picture['alt'])+'">' if picture['alt'] else ''}<meta name="twitter:card" content="summary_large_image">
 '''
 both=lambda k:f"{T[k]['el']} {T[k]['en']}"
 assert head.count('<style>')==1
 head=head.replace('<style>',preview(T['preview.site']['el'],both('preview.text.today'))+'<style>')
-# The address of a town to send to people, /<town>?street=...: apps read its preview, and a browser goes on to the map. A file, so it never starts the Worker.
-for a,t in towns.items():
-    kind='today' if 'walk' in t['views'] else 'planned' if 'plan' in t['views'] else 'roads';title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
-    assert not os.path.exists(f'{OUT}/{a}.html'),a
-    with open(f'{OUT}/{a}.html','w',encoding='utf8') as o:o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">
-{preview(title,both(f'preview.text.{kind}'))}<script>
-const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at'),route=q.get('route'),choices=q.get('with')||'';
-location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
-</script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
-''')
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')
 save('base.json',pack.shapes(json.load(open(f'{PAGE}/base.json',encoding='utf8'))))
@@ -122,6 +111,18 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.j
     json.dump({'municipalities':list(greece),'towns':list(towns)}, f)
 open_data.join()
 if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
+import build_town_pictures;pictures=build_town_pictures.build(DATA,PAGE,OUT,SITE)
+# The address of a town to send to people, /<town>?street=...: apps read its preview, and a browser goes on to the map. A file, so it never starts the Worker.
+for a,t in towns.items():
+    kind='today' if 'walk' in t['views'] else 'planned' if 'plan' in t['views'] else 'roads';title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
+    assert not os.path.exists(f'{OUT}/{a}.html'),a
+    with open(f'{OUT}/{a}.html','w',encoding='utf8') as o:o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">
+{preview(title,both(f'preview.text.{kind}'),pictures[a])}<script>
+const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at'),route=q.get('route'),choices=q.get('with')||'';
+location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
+</script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
+''')
 build_streets.build(DATA, PAGE, OUT)        # the streets as text, for people who cannot read the map
 import build_schools,build_stops;build_stops.build(DATA, PAGE, OUT);build_schools.build(DATA, PAGE, OUT)        # the pages of the bus stops and schools with narrow or missing sidewalks
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared

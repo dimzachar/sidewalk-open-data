@@ -19,6 +19,7 @@ export default defineConfig({
 				"!/streets/*",
 				"!/vendor/*",
 				"!/features/*",
+				"!/pictures/*",
 				"!/favicon.ico",
 				"!/robots.txt",
 				"!/.*",
