@@ -2,7 +2,7 @@
 
 The tests run side by side (see pytest.ini). Each process starts a site of its own, with databases of its own.
 """
-import json, os, shutil, signal, socket, subprocess, sys, time, urllib.request
+import fcntl, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
@@ -16,6 +16,9 @@ def _link(a, b):
     """The same file under a second name, so that no copy is made. Only possible on the same disk."""
     try: os.link(a, b)
     except OSError: shutil.copy2(a, b)
+
+def _free(port):
+    with socket.socket() as s: return s.connect_ex(('127.0.0.1', port)) != 0
 
 def choose(page, town):
     """Open a town as a visitor does, from the list under the search box."""
@@ -46,17 +49,21 @@ def site(tmp_path_factory):
     for f in ROOT.iterdir():
         if f.name not in ('.cloudflare', '.git'): (home / f.name).symlink_to(f)
     shutil.copytree(ROOT / '.cloudflare/output', home / '.cloudflare/output', copy_function=_link)      # Cloudflare's tool refuses a symbolic link here
-    with socket.socket() as s:
-        s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]
     log = tmp_path_factory.mktemp('site') / 'log'
-    p = subprocess.Popen(['npx', '--no-install', 'vp', 'preview', '--host', '127.0.0.1', '--port', str(port), '--strictPort'], cwd=home,
-                         stdout=log.open('w'), stderr=subprocess.STDOUT, start_new_session=True)
-    try:
+    # the sites start one after the other, because each looks for free ports, also one for its debugger. A list of running sites of its own keeps their databases apart
+    with open(Path(tempfile.gettempdir()) / 'sidewalk-tests.lock', 'w') as turn:
+        fcntl.flock(turn, fcntl.LOCK_EX)
+        port = next(n for n in range(8700, 9200) if _free(n))
+        p = subprocess.Popen(['npx', '--no-install', 'vp', 'preview', '--host', '127.0.0.1', '--port', str(port), '--strictPort'], cwd=home,
+                             env={**os.environ, 'CLOUDFLARE_DEV_REGISTRY_PATH': str(home / 'registry')},
+                             stdout=log.open('w'), stderr=subprocess.STDOUT, start_new_session=True)
         site = Site(f'http://127.0.0.1:{port}/')
         for _ in range(120):
             try: site.get(''); break
-            except OSError: time.sleep(.5)
-            assert p.poll() is None, log.read_text()
+            except OSError: time.sleep(.25)
+            if p.poll() is not None: break
+    try:
+        assert p.poll() is None, log.read_text()
         for name in DATABASES:
             for f in sorted((ROOT / 'migrations' / name).glob('*.sql')): site.sql(name, f.read_text(encoding='utf8'))
         yield site
