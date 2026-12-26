@@ -97,7 +97,7 @@ Scripts that only towns with a file of their own need, `priority.js` and `brief.
 
 - `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
-- `site/names.js` writes the street names, on a canvas of its own above the streets. They are placed again only when the map stops moving. A name is written as the data has it, in both languages of the page.
+- `site/names.js` writes the street names, on a canvas of its own above the streets. They are placed again only when the map stops moving. A name is written as the data has it, and on the English page in Latin letters by ELOT 743 (`site/latin.js`). The card and the search list show both there. Larissa's capitals stay in Greek, because small letters would need accents that the source does not have.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
 - Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
 - In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.
@@ -299,7 +299,7 @@ Agios Nikolaos and Elounda have a longer summary (`site/summary.js`), and there 
 The search box finds towns and streets. "Streets near me" opens the street nearest to the visitor. `scripts/build_search.py` makes the two files behind them, `street-names.json` and `street-squares.json`, from every town's dataset, so a new town needs nothing here.
 
 - The street names load when somebody starts to type, not with the page.
-- Names are compared by sound, as for towns: "ermou" finds Ερμού. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
+- Names are compared by sound, as for towns: "ermou" finds Ερμού, and so does every name as `site/latin.js` writes it. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
 - The dataset has no house numbers. A number after the name is left out when no street has it, and the first street in the list says so. A number that comes first is part of the name, as in "28 Οκτωβρίου".
 - A municipality that was checked but is not on the map comes first in the list, and opens `/coverage`. Its name must be typed whole, so that "Kifisias" still finds the street. The names are in `missing-towns.json`, which `scripts/build_coverage.py` writes.
 - The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.

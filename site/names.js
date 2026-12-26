@@ -1,5 +1,5 @@
 /* Writes the street names along the streets, on a canvas of their own above them.
-   The names are those of the data, as on the card of a street. They are placed again only when the map has stopped moving:
+   The names are those of the data, and on the English page the same in Latin letters (latin.js). They are placed again only when the map has stopped moving:
    main streets first, then the longer ones, and a name that would touch another or bend too much is left out. */
 const Names = (() => {
   // From which zoom a kind of street is named. Anything else is a small street
@@ -64,7 +64,7 @@ const Names = (() => {
       this._lines = null; clearTimeout(this._soon);
       this._soon = setTimeout(() => { this._lines = join(stretches, plan); this.redraw(); }, 60);
     },
-    style(ink, land) { this._ink = ink; this._land = land; this.redraw(); },
+    style(ink, land, spell) { this._ink = ink; this._land = land; this._spell = spell; this.redraw(); },
     /** How far each letter ends from the start of the name, in pixels. */
     _ends(ctx, name, font) {
       const key = font + name; let w = this._widths.get(key);
@@ -81,7 +81,7 @@ const Names = (() => {
         const b = line.box;
         if (b[0] > view[2] || b[2] < view[0] || b[1] > view[3] || b[3] < view[1]) continue;
         const font = line.main ? BIG : FONT; ctx.font = font;
-        const { letters, ends } = this._ends(ctx, line.name, font), w = ends.at(-1);
+        const text = this._spell(line.name), { letters, ends } = this._ends(ctx, text, font), w = ends.at(-1);
         if (Math.hypot(b[2] - b[0], b[3] - b[1]) * scale < w) continue;
         // the line on the screen, and how far each point lies along it
         const xs = [], ys = [], far = []; let all = 0;
@@ -99,12 +99,12 @@ const Names = (() => {
           for (let t = 0; t <= 2 * tries; t++) {
             const middle = (k + 0.5) * slot + (tries ? (room / tries) * Math.ceil(t / 2) * (t % 2 ? 1 : -1) : 0);
             if (middle - w / 2 < 0 || middle + w / 2 > all) continue;
-            if (this._write(ctx, { line, letters, ends, w, point, middle, taken, at, middles, scale, view, o })) break;
+            if (this._write(ctx, { line, text, letters, ends, w, point, middle, taken, at, middles, scale, view, o })) break;
           }
         }
       }
     },
-    _write(ctx, { line, letters, ends, w, point, middle, taken, at, middles, scale, view, o }) {
+    _write(ctx, { line, text, letters, ends, w, point, middle, taken, at, middles, scale, view, o }) {
       const [mx, my] = point(middle), wx = (mx + o.x) / scale, wy = (my + o.y) / scale;
       if (wx < view[0] || wx > view[2] || wy < view[1] || wy > view[3]) return false;
       const others = middles.get(line.name) || [];
@@ -130,10 +130,10 @@ const Names = (() => {
           if (last !== null && Math.abs(Math.atan2(Math.sin(angle - last), Math.cos(angle - last))) > 0.4) return false;
           last = angle; put.push([letters[i], near(0), angle, half]);
         }
-      } else put.push([line.name, [(a[0] + z[0]) / 2, (a[1] + z[1]) / 2], Math.atan2(z[1] - a[1], z[0] - a[0]), w / 2]);
+      } else put.push([text, [(a[0] + z[0]) / 2, (a[1] + z[1]) / 2], Math.atan2(z[1] - a[1], z[0] - a[0]), w / 2]);
       for (const c of cells) taken.add(c);
-      others.push([mx, my]); middles.set(line.name, others); this.shown.push({ name: line.name, points });
-      for (const way of ['strokeText', 'fillText']) for (const [text, [x, y], angle, half] of put) { ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx[way](text, -half, 0); ctx.restore(); }
+      others.push([mx, my]); middles.set(line.name, others); this.shown.push({ name: line.name, text, points });
+      for (const way of ['strokeText', 'fillText']) for (const [part, [x, y], angle, half] of put) { ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx[way](part, -half, 0); ctx.restore(); }
       return true;
     },
   });
