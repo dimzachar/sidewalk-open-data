@@ -29,6 +29,8 @@ NIKAIA = 'https://gis.nikaia-rentis.gov.gr' + WFS + 'geonode:'
 VOLOS = 'https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22/query?where=1%3D1&outFields=*&outSR=2100&orderByFields=OBJECTID_1&f=geojson&resultRecordCount=1000&resultOffset='
 PERISTERI = ('https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=2100&f=json'
              '&orderByFields=objectid&resultRecordCount=1000')
+PENTELI = 'https://services8.arcgis.com/2AXUGa0qHeEhhaKS/ArcGIS/rest/services/POLEODOMIKA_STOIXEIA_1_12_2023/FeatureServer/'
+PENTELI_LINES = PENTELI + '3/query?where=1%3D1&outFields=*&outSR=2100&f=json&orderByFields=OBJECTID&resultRecordCount=1000'
 # town: start of the ids, area covered, tiles it is asked for in (the street API limits each answer), city blocks (one layer or several)
 TOWNS = {
     'heraklion': ('her', (25.098, 35.298, 25.187, 35.348), (5, 4), 'http://services.heraklion.gr' + WFS + 'herakliovect:tsp_pol_ot'),
@@ -44,16 +46,20 @@ TOWNS = {
     'maroussi': ('mar', (23.774, 38.024, 23.832, 38.068), (5, 4), 'https://gis.maroussi.gr' + WFS + 'maroussi:mar_ot_pl_geom_new_kxkf_v2'),
     'delta': ('del', (22.634, 40.601, 22.868, 40.702), (13, 6), 'https://gis.dimosdelta.gr' + WFS + 'delta_vec:tsp_pol_ot'),
     'syros-ermoupoli': ('syr', (24.902, 37.427, 24.949, 37.453), (4, 3), 'https://syros.getmap.gr' + WFS + 'syros:tsp_pol_ot'),
+    'katerini': ('kat', (22.420, 40.232, 22.590, 40.328), (9, 8), 'http://giskaterini.infodim.gr:8091' + WFS + 'Polites:xaraktirismoi_ot'),
+    'penteli': ('pen', (23.810, 38.020, 23.905, 38.075), (6, 5), tuple(PENTELI_LINES + f'&resultOffset={n}' for n in range(0, 11000, 1000))),
     'volos': ('vol', (22.910, 39.346, 22.980, 39.395), (8, 6), tuple(f'{VOLOS}{n}' for n in range(0, 5000, 1000))),        # the server gives 1,000 blocks at a time
     'peristeri': ('per', (23.668, 37.992, 23.719, 38.036), (4, 4), tuple(PERISTERI + f'&resultOffset={n}' for n in (0, 1000))),
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
 # a layer of streets that carries their planned width, instead of blocks to measure between: the field, and the one with remarks
 STATED = {'peristeri': ('width', 'notes')}
+DRAWN = {'penteli'}                                        # a layer of the lines between blocks and streets, not of whole blocks
 BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
 # where a block counts only if it has a number, in this field: nothing says that the others are in the plan
 NUMBER = {'volos': 'arithmos_O'}
 # where another layer of the municipality says which plans were annulled
-ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_rymotomika_oria_final'}
+ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_rymotomika_oria_final',
+            'penteli': PENTELI + '0/query?where=1%3D1&outFields=RefName&outSR=2100&f=geojson'}
 # what a layer writes beside a block whose plan was annulled or never made, unless it was approved again ("εκτός σχεδίου περιοχή" is where a local plan was approved, in Delta)
 NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|κατ[έε]πεσ|εκτός\s+σχεδίου(?!\s+περιοχή)|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
 NOT_ONE_WIDTH = re.compile(r'πλάτο|εγκεκριμ|ιδιωτικ|καταργο', re.I)      # a width that varies, an unapproved or private street, one to be abolished
@@ -94,15 +100,24 @@ def without_a_plan(file):
     return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']
             and any(isinstance(v, str) and NO_PLAN.search(v) and not AGAIN.search(v) for v in f['properties'].values())]
 
+def arcgis(files):
+    """All features of a layer that an ArcGIS server sends in parts."""
+    answers = [json.load(open(f, encoding='utf8')) for f in files]
+    if answers[-1].get('exceededTransferLimit') or any('features' not in a for a in answers): raise SystemExit('the layer did not send all its lines')
+    return [f for a in answers for f in a['features'] if f.get('geometry')]
+
+def drawn(files):
+    """The street lines of the plan, and the blocks they close. Some lines do not close, so there are fewer blocks than in the plan."""
+    lines = [LineString(p) for f in arcgis(files) for p in f['geometry']['paths'] if len(p) > 1]
+    return lines, list(polygonize(unary_union(lines)))
+
 def without_a_number(file, field):
     return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry'] and not (f['properties'][field] or '').strip()]
 
 def stated(files, width, remarks):
     """[(line, planned width or None)] from a layer of streets. A remark that says there is no single approved width makes it None."""
-    answers = [json.load(open(f, encoding='utf8')) for f in files]
-    if answers[-1].get('exceededTransferLimit') or any('features' not in a for a in answers): raise SystemExit('the layer did not send all its streets')
     return [(LineString(path), None if NOT_ONE_WIDTH.search(f['attributes'][remarks] or '') else f['attributes'][width] or None)
-            for a in answers for f in a['features'] if f.get('geometry') for path in f['geometry']['paths'] if len(path) > 1]
+            for f in arcgis(files) for path in f['geometry']['paths'] if len(path) > 1]
 
 def alongside(line, lines, widths, tree):
     """The width stated beside a stretch, every 4 m, from the nearest line that runs the same way; and how many places were tried."""
@@ -190,11 +205,12 @@ def main(town, cache, data):
     known = stated(files, *STATED[town]) if town in STATED else None
     unsure = [b for f in files for b in without_a_number(f, NUMBER[town])] if town in NUMBER else []
     if known: blocks, void = [l for l, _ in known], STRtree([]); own_lines, own_widths = zip(*known)
+    elif town in DRAWN: own_lines, blocks = drawn(files); void = STRtree([b for f in said[len(files):] for b in without_a_plan(f)])
     else: blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in said for b in without_a_plan(f)] + unsure)
     left_out = {b.wkb for b in unsure}; near = STRtree([b for b in blocks if b.wkb not in left_out])
     own = inside(fetch(cache, 'boundary', BOUNDARY[town])) if town in BOUNDARY else None
     btree = STRtree(blocks)
-    rings = [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]
+    rings = own_lines if town in DRAWN else [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]
     edges = [LineString(c) for r in rings for c in zip(r.coords, r.coords[1:]) if c[0] != c[1]]; legal = STRtree(edges)
     cut = list(pieces(*streets(cache, area, grid, near))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
     for i, (way, t, date, k, line) in enumerate(cut):

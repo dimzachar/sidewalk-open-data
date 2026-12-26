@@ -26,7 +26,7 @@
   }
 
   Finds.add({
-    id: 'ends', needs: 'none', title: T => T('ends.title'),
+    id: 'ends', needs: 'none',
     find(streets, { T, num, nice }) {
       const list = [];
       for (const [name, street] of streets) {
