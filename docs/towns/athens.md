@@ -18,6 +18,8 @@
 
 On the page, `data/towns/athens.json` says that Athens has only the sidewalk, condition, crossing and road views, and [walking routes](../../README.md#walking-routes). The browser loads one municipal district at a time, and its crossings and ramps only when that view is opened.
 
+[`/athens-districts`](https://sidewalk-map.q2wz0v.workers.dev/athens-districts) compares the seven districts by the share of street length where both sides are under 1 m or have no sidewalk, out of the length where both sides were read. `scripts/build_districts.py` writes it with every build.
+
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 
 ## Schools and bus stops with no recorded ramp nearby
