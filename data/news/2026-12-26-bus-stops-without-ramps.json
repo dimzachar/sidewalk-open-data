@@ -1,0 +1,8 @@
+{
+ "kind": "feature",
+ "towns": [
+  "athens"
+ ],
+ "en": "See which bus stops in Athens have no recorded ramp nearby.",
+ "el": "Δείτε ποιες στάσεις λεωφορείων της Αθήνας δεν έχουν καταγεγραμμένη ράμπα κοντά."
+}
