@@ -318,6 +318,8 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
   - Athens and Chania drew their own street lines. A path that meets an OpenStreetMap street there is led to the nearest mapped line within 8 m, so its last metres are approximate.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
 
+**A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.
+
 **Athens and Chania** also have ramps. There a route follows one side of each street, goes round corners freely, and changes sides only by crossing at a junction. `scripts/build_walk.py` finds what the source says about crossing at each end of each stretch: the ramps of the crossing in Athens, the rating of the ramps on both sides in Chania. The worse record counts where two differ, and no record means unknown.
 
 - In the second route each crossing counts as 10 m. With "Avoid crossings without ramps" on, it counts as 150 m more without a ramp or with one rated not adequate, 100 m with a ramp at one end only, and 75 m when unknown. These numbers are choices of this map too.

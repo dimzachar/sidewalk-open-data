@@ -77,6 +77,7 @@ with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=i.read().split('*/\
 assert loader.count('__FEATURES__')==1
 with open(f'{OUT}/features.js','w',encoding='utf8') as o:o.write(loader.replace('__FEATURES__',json.dumps({n:f for n,(f,_) in features.items()},ensure_ascii=False,separators=(',',':'))))
 for n,(_,x) in features.items():save(f'features/{n}.json',x)
+for k in [k for k in T if k.startswith('space.') and k!='space.link']:del T[k]      # for the page of build_space.py only
 build_districts.build(DATA, PAGE, OUT)      # the page that compares the districts of Athens
 # the lists under the map take their texts from a file of their own when the first is opened; only their titles are in the page
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
@@ -100,8 +101,8 @@ for a,t in towns.items():
     with open(f'{OUT}/{a}.html','w',encoding='utf8') as o:o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">
 {preview(title,both(f'preview.text.{kind}'))}<script>
-const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at');
-location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
+const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at'),route=q.get('route'),choices=q.get('with')||'';
+location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
@@ -127,3 +128,5 @@ import build_stops;build_stops.build(DATA, PAGE, OUT)        # the page of the b
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new
 build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are here, and why the others are not
+import build_space
+build_space.build(DATA, PAGE, OUT)          # the page that shows how streets are shared between road and sidewalk
