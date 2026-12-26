@@ -1,0 +1,140 @@
+{
+ "described": {
+  "in": "whole",
+  "en": "Dafni-Ymittos",
+  "el": "στη Δάφνη-Υμηττό"
+ },
+ "map": {
+  "file": "dafni-ymittos",
+  "start": [
+   [
+    37.9492,
+    23.7372
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    37.93,
+    23.71
+   ],
+   [
+    37.97,
+    23.77
+   ]
+  ],
+  "views": [
+   "walk",
+   "road"
+  ],
+  "tools": [],
+  "walk_classes": "measured",
+  "about": "dafni-ymittos",
+  "source": "dafni-ymittos",
+  "surveyed": "2021",
+  "download": "dafni-ymittos"
+ },
+ "text": {
+  "area.dafni-ymittos": {
+   "en": "Dafni-Ymittos",
+   "el": "Δάφνη-Υμηττός"
+  },
+  "headline.dafni-ymittos": {
+   "en": "In Dafni-Ymittos, {n}% of measured sidewalks are under 1.5 m wide or missing",
+   "el": "Στη Δάφνη-Υμηττό, το {n}% των πεζοδρομίων που μετρήθηκαν είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.dafni-ymittos": {
+   "en": "The widths come from the municipality’s mobility plan of February 2021, which lists almost every street in metres, side by side. 881 of its 1,187 street sections could be placed on the map. The others are not drawn.",
+   "el": "Τα πλάτη προέρχονται από το Σχέδιο Βιώσιμης Αστικής Κινητικότητας (ΣΒΑΚ) του δήμου, Φεβρουάριος 2021, που καταγράφει σχεδόν όλους τους δρόμους σε μέτρα, για κάθε πλευρά. Στον χάρτη τοποθετήθηκαν 881 από τα 1.187 οδικά τμήματά του. Τα υπόλοιπα δεν εμφανίζονται."
+  },
+  "from.dafni-ymittos": {
+   "en": "<b><a href=\"https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf\">Mobility plan, stage A</a>, Municipality of Dafni-Ymittos, February 2021.</b> Appendix II (PDF pages 169 to 212) is a table of street sections: from which street to which, length, road width, and the width of the sidewalk on each side.",
+   "el": "<b><a href=\"https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf\">ΣΒΑΚ, στάδιο Α</a>, Δήμος Δάφνης-Υμηττού, Φεβρουάριος 2021.</b> Το Παράρτημα ΙΙ (σελίδες 169 έως 212 του PDF) είναι πίνακας οδικών τμημάτων: από ποιον δρόμο έως ποιον, μήκος, πλάτος οδού και πλάτος πεζοδρομίου σε κάθε πλευρά."
+  },
+  "from.dafni-ymittos_streets": {
+   "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
+   "el": "<b>Οι γραμμές και τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."
+  },
+  "read.dafni-ymittos_place": {
+   "en": "<b>The table has no coordinates.</b> A section was placed where OpenStreetMap has the same street between the same two cross streets, at about the same length. A section that did not fit, or fitted twice, was left out.",
+   "el": "<b>Ο πίνακας δεν έχει συντεταγμένες.</b> Ένα τμήμα τοποθετήθηκε όπου το OpenStreetMap έχει τον ίδιο δρόμο ανάμεσα στους ίδιους δύο κάθετους, με περίπου ίδιο μήκος. Όποιο τμήμα δεν ταίριαξε, ή ταίριαξε δύο φορές, έμεινε έξω."
+  },
+  "read.dafni-ymittos_check": {
+   "en": "<b>The plan’s <a href=\"https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/Xartes_Stadio-A.pdf\">own map</a> was used as a check.</b> It shows the same figure on the same side for 95% of the sidewalks and 99% of the roads where it could be read. Where it shows another figure, the width stays unknown here.",
+   "el": "<b>Ο <a href=\"https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/Xartes_Stadio-A.pdf\">χάρτης του ίδιου του σχεδίου</a> χρησιμοποιήθηκε για έλεγχο.</b> Δείχνει το ίδιο πλάτος στην ίδια πλευρά για το 95% των πεζοδρομίων και το 99% των οδοστρωμάτων όπου μπόρεσε να διαβαστεί. Όπου δείχνει άλλο πλάτος, εδώ το πλάτος μένει άγνωστο."
+  },
+  "read.dafni-ymittos_one": {
+   "en": "<b>Each side has one figure for a whole section.</b> The table does not say where along the street it was measured, so some points may be narrower.",
+   "el": "<b>Κάθε πλευρά έχει μία τιμή για όλο το τμήμα.</b> Ο πίνακας δεν λέει σε ποιο σημείο του δρόμου μετρήθηκε, άρα κάποια σημεία μπορεί να είναι στενότερα."
+  },
+  "read.dafni-ymittos_missing": {
+   "en": "<b>Unknown for Dafni-Ymittos on this map:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για τη Δάφνη-Υμηττό σε αυτόν τον χάρτη:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.dafni-ymittos": {
+   "en": "Widths: Municipality of Dafni-Ymittos, mobility plan, February 2021. The municipality’s <a href=\"https://www.dafni-ymittos.gov.gr/oroi-chrisis/\">terms</a> apply to them. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Δάφνης-Υμηττού, ΣΒΑΚ, Φεβρουάριος 2021. Ισχύουν οι <a href=\"https://www.dafni-ymittos.gov.gr/oroi-chrisis/\">όροι χρήσης</a> του δήμου. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.dafni-ymittos",
+   "from.dafni-ymittos_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.dafni-ymittos_place",
+   "read.dafni-ymittos_check",
+   "read.dafni-ymittos_one",
+   "read.dafni-ymittos_missing"
+  ]
+ },
+ "sources": {
+  "dafni-ymittos": {
+   "title": "Mobility plan of the Municipality of Dafni-Ymittos, stage A, appendix II (PDF pages 169-212)",
+   "title_el": "ΣΒΑΚ Δήμου Δάφνης-Υμηττού, στάδιο Α, Παράρτημα ΙΙ (σελίδες 169-212 του PDF)",
+   "url": "https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf",
+   "published": "2021-02"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "881 of the 1,187 street sections in the plan’s table, about 56 km. The others could not be placed.",
+    "el": "881 από τα 1.187 οδικά τμήματα του πίνακα του σχεδίου, περίπου 56 χλμ. Τα υπόλοιπα δεν μπόρεσαν να τοποθετηθούν."
+   },
+   "licence": null,
+   "terms_url": "https://www.dafni-ymittos.gov.gr/oroi-chrisis/",
+   "commercial_use": "no",
+   "changes_allowed": "no",
+   "terms": {
+    "en": "The widths are for personal, non-commercial use. The municipality’s website does not allow its content to be changed, sold or exploited. These rows are kept apart from the common tables.",
+    "el": "Τα πλάτη είναι για προσωπική, μη εμπορική χρήση. Ο ιστότοπος του δήμου δεν επιτρέπει την τροποποίηση, την πώληση ή την εκμετάλλευση του περιεχομένου του. Αυτές οι γραμμές μένουν ξεχωριστά από τους κοινούς πίνακες."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Dafni-Ymittos, mobility plan, stage A, February 2021. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Δάφνης-Υμηττού, ΣΒΑΚ, στάδιο Α, Φεβρουάριος 2021. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": false,
+   "sources": {
+    "survey": "dafni-ymittos-survey"
+   }
+  },
+  "sources": {
+   "dafni-ymittos-survey": {
+    "from": "dafni-ymittos",
+    "method": {
+     "en": "Metres from the table of street sections in the mobility plan, one figure for each side of a section. Placed by street names, cross streets and length. Widths that the plan’s own map contradicts were left out. The date is the plan’s.",
+     "el": "Μέτρα από τον πίνακα οδικών τμημάτων του ΣΒΑΚ, μία τιμή για κάθε πλευρά ενός τμήματος. Τοποθετήθηκαν με τα ονόματα των δρόμων, τους κάθετους δρόμους και το μήκος. Πλάτη που τα διαψεύδει ο χάρτης του ίδιου του σχεδίου παραλείφθηκαν. Η ημερομηνία είναι του σχεδίου."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Dafni-Ymittos mobility plan": "https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf"
+ }
+}

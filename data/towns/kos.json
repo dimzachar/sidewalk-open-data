@@ -1,0 +1,131 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Kos",
+  "el": "της Κω"
+ },
+ "map": {
+  "file": "kos",
+  "start": [
+   [36.8932, 27.2895],
+   16
+  ],
+  "bounds": [
+   [36.8911, 27.284],
+   [36.8957, 27.2954]
+  ],
+  "views": [
+   "walk"
+  ],
+  "tools": [],
+  "walk_classes": "enough",
+  "about": "kos",
+  "source": "kos",
+  "surveyed": "undated",
+  "download": "kos"
+ },
+ "text": {
+  "area.kos": {
+   "en": "Kos",
+   "el": "Κως"
+  },
+  "headline.kos": {
+   "en": "In central Kos town, {n}% of sidewalks are under 1.5 m wide",
+   "el": "Στο κέντρο της πόλης της Κω, το {n}% των πεζοδρομίων έχει πλάτος κάτω από 1,5 μ."
+  },
+  "lead.kos": {
+   "en": "The widths come from a map in the municipality’s mobility plan, for a small area behind the harbour. They say whether a sidewalk reaches 1.5 m, and give no road widths.",
+   "el": "Τα πλάτη προέρχονται από έναν χάρτη του ΣΒΑΚ του δήμου, για μια μικρή περιοχή πίσω από το λιμάνι. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."
+  },
+  "from.kos": {
+   "en": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">Mobility plan, Municipality of Kos</a>, stage 2.</b> Figure 29, on PDF page 32, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes are used.",
+   "el": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">ΣΒΑΚ, Δήμος Κω</a>, στάδιο 2.</b> Η εικόνα 29, στη σελίδα 32 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους."
+  },
+  "read.kos_part": {
+   "en": "<b>Only the area around the harbour and Eleftheriou Venizelou was surveyed,</b> about 4.5 km of streets. The rest of the island is unknown. The plan gives no day for this survey. Its traffic counts are from February 2022.",
+   "el": "<b>Απογράφηκε μόνο η περιοχή γύρω από το λιμάνι και την Ελευθερίου Βενιζέλου,</b> περίπου 4,5 χλμ. δρόμων. Το υπόλοιπο νησί είναι άγνωστο. Το σχέδιο δεν δίνει ημερομηνία για αυτή την απογραφή. Οι μετρήσεις κυκλοφορίας έγιναν τον Φεβρουάριο του 2022."
+  },
+  "read.kos_total": {
+   "en": "<b>This is the total width, with obstacles.</b> The plan itself says that trees and other obstacles leave less than 1.5 m on some shopping streets. A class of 1.5 m or more is therefore not clear passage.",
+   "el": "<b>Αυτό είναι το συνολικό πλάτος, μαζί με τα εμπόδια.</b> Το ίδιο το σχέδιο λέει ότι δέντρα και άλλα εμπόδια αφήνουν λιγότερο από 1,5 μ. σε ορισμένους εμπορικούς δρόμους. Η κατηγορία του 1,5 μ. και πάνω δεν είναι λοιπόν ελεύθερη ζώνη όδευσης."
+  },
+  "read.kos_picture": {
+   "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On a test map drawn on the same streets, where the answer was known, 99% or more of the readings were right. The real picture is less clean, so expect somewhat less. Here 89% of the street sides could be read. The rest are unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικό χάρτη στους ίδιους δρόμους, όπου η απάντηση ήταν γνωστή, τουλάχιστον το 99% των αναγνώσεων ήταν σωστό. Η πραγματική εικόνα είναι λιγότερο καθαρή, άρα περιμένετε κάπως λιγότερο. Εδώ διαβάστηκε το 89% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
+  },
+  "read.kos_absent": {
+   "en": "<b>The map has no class for a missing sidewalk.</b> A side without a colour is unknown here, and may have no sidewalk.",
+   "el": "<b>Ο χάρτης δεν έχει κατηγορία για πεζοδρόμιο που λείπει.</b> Μια πλευρά χωρίς χρώμα είναι εδώ άγνωστη, και μπορεί να μην έχει πεζοδρόμιο."
+  },
+  "read.kos_missing": {
+   "en": "<b>Unknown for Kos:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για την Κω:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.kos": {
+   "en": "Widths: Municipality of Kos, mobility plan, stage 2. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Κω, ΣΒΑΚ, στάδιο 2. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.kos",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.kos_part",
+   "read.kos_total",
+   "read.kos_picture",
+   "read.kos_absent",
+   "read.kos_missing"
+  ]
+ },
+ "sources": {
+  "kos": {
+   "title": "Mobility plan of the Municipality of Kos, stage 2, figure 29 (PDF page 32)",
+   "title_el": "ΣΒΑΚ Δήμου Κω, στάδιο 2, εικόνα 29 (σελίδα 32 του PDF)",
+   "url": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf",
+   "published": "2024-03"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "A small area in the centre of Kos town, by the harbour. Sidewalks only, no road widths.",
+    "el": "Μια μικρή περιοχή στο κέντρο της πόλης της Κω, δίπλα στο λιμάνι. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The plan states no reuse terms. The foot of the municipality’s site says “© 2022. All Rights Reserved”. Only the width classes are used, with credit.",
+    "el": "Το σχέδιο δεν αναφέρει όρους χρήσης. Στο κάτω μέρος του ιστότοπου του δήμου γράφει «© 2022. All Rights Reserved». Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Kos, mobility plan, stage 2. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Κω, ΣΒΑΚ, στάδιο 2. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "kos-survey"
+   }
+  },
+  "sources": {
+   "kos-survey": {
+    "from": "kos",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. At least 99% of the readings were right on a test map with known answers. A side that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Τουλάχιστον το 99% των αναγνώσεων ήταν σωστό σε δοκιμαστικό χάρτη με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Kos mobility plan": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf"
+ }
+}
