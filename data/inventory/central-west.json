@@ -468,7 +468,7 @@
   "municipality_el": "Λαρισαίων",
   "regional_unit": "Larissa",
   "population_2021": 164381,
-  "status": "nothing found",
+  "status": "ready",
   "sources": [
    {
     "title": "Accessibility plan, consultation notice",
@@ -484,6 +484,21 @@
     "terms": "none found",
     "checked": "page read",
     "note": "Says sidewalk and carriageway widths are recorded at chosen points on the main walking routes. The study itself was not found online."
+   },
+   {
+    "title": "Streets («ΟΔΟΙ»), municipal map server",
+    "url": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2",
+    "page": null,
+    "kind": "map layer",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "personal and non-commercial use; written consent for other use (https://www.larissa.gov.gr/en/terms-of-use/)",
+    "checked": "opened",
+    "note": "Road width on 262 km, both sidewalks on 231 km, of which 105 km are also marked as having no sidewalk. No description, no survey date, and no word on which sidewalk is on which side. On the map since 2026-12-26, built with scripts/build_larissa.py."
    }
   ],
   "looked_at": [
@@ -497,9 +512,7 @@
    "council decisions DS-0526-2018 and DE-0749-2024 on www.larissa-dimos.gr: the site could not be read",
    "second search: Λαρισαίων ΣΑΠ ανάδοχος παραδοτέο Π1; ΣΑΠ έγκριση δημοτική επιτροπή; Λάρισα ΣΒΑΚ πλάτος πεζοδρομίου; Λάρισα gis ρυμοτομικό οικοδομικά τετράγωνα"
   ],
-  "needs_host": [
-   "larissa.gov.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {

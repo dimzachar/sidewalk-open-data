@@ -108,7 +108,7 @@ Leave out `order`: the town then goes last in each list. A kind of width, class 
 - **`v1` is a promise.** Columns and words may be added, never renamed, removed or given another meaning. Such a change goes to `/data/v2/`, and `v1` stays.
 - A stretch without a width says `unknown`. `none` means that a source says there is no sidewalk. Planned widths have `state` `planned`. A range keeps its open end blank.
 - **A new town needs `open_data` in its file**: what it covers, its terms in both languages, its credit, and which source each kind of width comes from. Without it the build stops, so no town goes online without terms. A new width column needs a line in `WIDTHS` or `LEFT_OUT` in the script.
-- There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. That is Lamia today. `not stated` means that the source says nothing, not that the use is allowed.
+- There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. That is Lamia and Larissa today. `not stated` means that the source says nothing, not that the use is allowed.
 - Sums and differences made here (`today_street_width_*`, `plan_gap_*`) and the ranking are not in it.
 
 ## Reading another study
@@ -227,7 +227,7 @@ The geoportal's own width fields (`platos_odou`, `platos_pezodromoy`) are empty.
 
 ## Licence
 
-The dataset, except the [Lamia widths](docs/towns/lamia.md#terms), is under the [Open Database License](LICENSE-DATA.txt), because it is derived from OpenStreetMap. If you use it, credit the sources below and those on the page of each town in [`docs/towns/`](docs/towns). Leaflet, in `site/vendor/leaflet`, keeps its own BSD licence. The outline in `site/greece.json` is from Natural Earth (public domain) and is only a backdrop: `scripts/build_greece.py` makes it.
+The dataset, except the widths of [Lamia](docs/towns/lamia.md#terms) and [Larissa](docs/towns/larissa.md#terms), is under the [Open Database License](LICENSE-DATA.txt), because it is derived from OpenStreetMap. If you use it, credit the sources below and those on the page of each town in [`docs/towns/`](docs/towns). Leaflet, in `site/vendor/leaflet`, keeps its own BSD licence. The outline in `site/greece.json` is from Natural Earth (public domain) and is only a backdrop: `scripts/build_greece.py` makes it.
 
 Width classes: Municipality of Agios Nikolaos, sustainable mobility plan, deliverable 2, drawings X.6.1, X.6.2, X.7.1 and X.7.2.
 

@@ -1,0 +1,123 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Larissa",
+  "el": "της Λάρισας"
+ },
+ "map": {
+  "file": "larissa",
+  "start": [
+   [39.6385, 22.418],
+   16
+  ],
+  "bounds": [
+   [39.555, 22.28],
+   [39.73, 22.47]
+  ],
+  "views": [
+   "walk",
+   "road"
+  ],
+  "tools": [],
+  "walk_classes": "exact",
+  "about": "larissa",
+  "source": "larissa",
+  "surveyed": "map",
+  "download": "larissa"
+ },
+ "text": {
+  "area.larissa": {
+   "en": "Larissa",
+   "el": "Λάρισα"
+  },
+  "headline.larissa": {
+   "en": "In Larissa, {n}% of the sidewalks with a known width are under 1.5 m wide or missing",
+   "el": "Στη Λάρισα, το {n}% των πεζοδρομίων με γνωστό πλάτος είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.larissa": {
+   "en": "The widths come from the municipality’s own street map, in metres, for roads and sidewalks. The map does not state when they were measured.",
+   "el": "Τα πλάτη προέρχονται από τον χάρτη δρόμων του ίδιου του δήμου, σε μέτρα, για οδοστρώματα και πεζοδρόμια. Ο χάρτης δεν αναφέρει πότε μετρήθηκαν."
+  },
+  "from.larissa": {
+   "en": "<b><a href=\"https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2\">Street layer of the map server</a>, Municipality of Larissa.</b> Road width for 260 km of streets, and both sidewalks for 125 km. The site’s <a href=\"https://www.larissa.gov.gr/en/terms-of-use/\">terms of use</a> are for personal and non-commercial use, and ask for the municipality’s written consent for other use.",
+   "el": "<b><a href=\"https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2\">Επίπεδο δρόμων του διακομιστή χαρτών</a>, Δήμος Λαρισαίων.</b> Πλάτος οδοστρώματος για 260 χλμ. δρόμων, και τα δύο πεζοδρόμια για 125 χλμ. Οι <a href=\"https://www.larissa.gov.gr/en/terms-of-use/\">όροι χρήσης</a> του ιστότοπου αφορούν προσωπική και μη εμπορική χρήση, και ζητούν τη γραπτή συγκατάθεση του δήμου για άλλη χρήση."
+  },
+  "read.larissa_sides": {
+   "en": "<b>The source does not say which sidewalk is on which side.</b> Where the two differ, on 65 km, the street’s card gives both widths without a side. Such a street has a colour only when both widths fall in the same class. Otherwise it is drawn as unclear, but its widths count in the percentages.",
+   "el": "<b>Η πηγή δεν λέει ποιο πεζοδρόμιο είναι σε ποια πλευρά.</b> Όπου τα δύο διαφέρουν, σε 65 χλμ., η καρτέλα του δρόμου δίνει και τα δύο πλάτη χωρίς πλευρά. Ένας τέτοιος δρόμος έχει χρώμα μόνο όταν τα δύο πλάτη ανήκουν στην ίδια κατηγορία. Αλλιώς σχεδιάζεται ως ασαφής, αλλά τα πλάτη του μετρούν στα ποσοστά."
+  },
+  "read.larissa_missing_walk": {
+   "en": "<b>Contradictions stay unknown.</b> On about 105 km the layer gives sidewalk widths and also says that the sidewalk does not exist. Those sidewalks are left unknown. So the percentage covers only the streets with a clear answer.",
+   "el": "<b>Οι αντιφάσεις μένουν άγνωστες.</b> Σε περίπου 105 χλμ. το επίπεδο δίνει πλάτη πεζοδρομίων και λέει επίσης ότι το πεζοδρόμιο δεν υπάρχει. Αυτά τα πεζοδρόμια μένουν άγνωστα. Έτσι το ποσοστό αφορά μόνο τους δρόμους με σαφή απάντηση."
+  },
+  "read.larissa_columns": {
+   "en": "<b>The source does not explain its columns.</b> The road and both sidewalks together were compared with the distance between the city blocks: 54% of the streets checked agree within 0.5 m. Impossible values, such as a sidewalk of 200 m, are left out and not corrected.",
+   "el": "<b>Η πηγή δεν εξηγεί τις στήλες της.</b> Το οδόστρωμα μαζί με τα δύο πεζοδρόμια συγκρίθηκε με την απόσταση ανάμεσα στα οικοδομικά τετράγωνα: το 54% των δρόμων που ελέγχθηκαν συμφωνεί με διαφορά έως 0,5 μ. Αδύνατες τιμές, όπως πεζοδρόμιο 200 μ., παραλείπονται και δεν διορθώνονται."
+  },
+  "read.larissa_missing": {
+   "en": "<b>Not on the map yet for Larissa:</b> the city plan, which streets to fix first, crossings and ramps, and walking routes.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τη Λάρισα:</b> το σχέδιο πόλης, ποιοι δρόμοι χρειάζονται έργα πρώτα, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.larissa": {
+   "en": "Widths, street lines and names: Municipality of Larissa, map server. Non-commercial use only, see its <a href=\"https://www.larissa.gov.gr/en/terms-of-use/\">terms of use</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη, γραμμές και ονόματα δρόμων: Δήμος Λαρισαίων, διακομιστής χαρτών. Μόνο για μη εμπορική χρήση, δείτε τους <a href=\"https://www.larissa.gov.gr/en/terms-of-use/\">όρους χρήσης</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.larissa"
+  ],
+  "read": [
+   "read.clear",
+   "read.larissa_columns",
+   "read.larissa_sides",
+   "read.larissa_missing_walk",
+   "read.larissa_missing"
+  ]
+ },
+ "sources": {
+  "larissa": {
+   "title": "Streets («ΟΔΟΙ»), map server of the Municipality of Larissa, as served on 26 December 2026",
+   "title_el": "Οδοί, διακομιστής χαρτών του Δήμου Λαρισαίων, όπως ήταν στις 26 Δεκεμβρίου 2026",
+   "url": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2",
+   "published": "2026-12-26"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Road widths for 260 km of streets and both sidewalks for 125 km. The other streets around them are listed as unknown.",
+    "el": "Πλάτη οδοστρώματος για 260 χλμ. δρόμων και τα δύο πεζοδρόμια για 125 χλμ. Οι υπόλοιποι δρόμοι γύρω τους αναφέρονται ως άγνωστοι."
+   },
+   "licence": null,
+   "terms_url": "https://www.larissa.gov.gr/en/terms-of-use/",
+   "commercial_use": "no",
+   "changes_allowed": "no",
+   "terms": {
+    "en": "The site’s terms of use are for personal and non-commercial use. Copying, changing or publishing its content needs the municipality’s written consent. These rows are not under the Open Database License.",
+    "el": "Οι όροι χρήσης του ιστότοπου αφορούν προσωπική και μη εμπορική χρήση. Η αντιγραφή, η αλλαγή ή η δημοσίευση του περιεχομένου του χρειάζεται τη γραπτή συγκατάθεση του δήμου. Αυτές οι γραμμές δεν διατίθενται με την Open Database License."
+   },
+   "credit": {
+    "en": "Widths, street lines and names: Municipality of Larissa, map server",
+    "el": "Πλάτη, γραμμές και ονόματα δρόμων: Δήμος Λαρισαίων, διακομιστής χαρτών"
+   },
+   "openstreetmap": [],
+   "in_combined_file": false,
+   "sources": {
+    "survey": "larissa-streets"
+   }
+  },
+  "sources": {
+   "larissa-streets": {
+    "from": "larissa",
+    "method": {
+     "en": "Widths in metres typed into the municipality’s street layer. The layer does not say who measured them, when, or which sidewalk is on which side.",
+     "el": "Πλάτη σε μέτρα, καταχωρισμένα στο επίπεδο δρόμων του δήμου. Το επίπεδο δεν λέει ποιος τα μέτρησε, πότε, ούτε ποιο πεζοδρόμιο είναι σε ποια πλευρά."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Larissa street layer": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2"
+ }
+}
