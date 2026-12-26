@@ -8,6 +8,7 @@ Read `README.md` first: it explains the data, the sources and how changes go onl
 - Unknown stays blank. Never fill a gap with an assumption, a default or a zero.
 - Surveyed, study, planned, outline, OpenStreetMap and estimated widths stay in separate columns. Planned and estimated widths never feed the "fix first" ranking.
 - Nothing says a street meets the 1.50 m clear passage rule, because no source measures clear passage.
+- The MCP server (`worker/mcp.ts`) is public. It reads only the published files, and keeps suggested widths in `suggested`, apart from the data.
 
 A new width column needs its own source test. Do not loosen a test to make a change pass.
 

@@ -17,6 +17,8 @@ export default defineConfig({
 			// scripts/deploy.sh creates both databases and fills in their ids
 			REPORTS: bindings.d1({ name: "sidewalk-reports" }),
 			BACKUPS: bindings.d1({ name: "sidewalk-backups" }),
+			ASSETS: bindings.assets(), // the published files, for worker/open-data.ts
+			ASKS: bindings.rateLimit({ namespace: "4102", simple: { limit: 120, period: 60 } }), // questions to the MCP server
 			WRITES: bindings.rateLimit({ namespace: "4101", simple: { limit: 10, period: 60 } }),
 		},
 	},

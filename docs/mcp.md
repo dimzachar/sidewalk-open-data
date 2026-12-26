@@ -1,0 +1,78 @@
+# Ask the street and sidewalk widths from Claude, or from your own program
+
+The map's data can be read through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP), at
+
+```
+https://sidewalk-map.q2wz0v.workers.dev/mcp
+```
+
+It is free, read-only and needs no account. It answers from the same published files as the [open dataset](../README.md), and it cannot reach the messages that visitors of the map send.
+
+## In Claude
+
+**Claude on the web, desktop or phone.** On the [connectors page](https://claude.ai/customize/connectors), choose *Add*, then *Add custom connector*, paste the address above and choose *No sign-in* if you are asked. In a Team or Enterprise organisation an owner adds it first, under *Organization settings > Connectors*. In a chat, switch it on under *+ > Connectors*. Then ask, for example:
+
+> Which streets within 200 m of the school at 37.9868, 23.7343 in Athens have no sidewalk, or one under a metre?
+
+**Claude Code.**
+
+```
+claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.dev/mcp
+```
+
+## The tools
+
+| Tool | What it answers |
+|---|---|
+| `list_towns` | Which towns there are, which widths each has, and the credit and terms of each |
+| `streets_in_area` | Stretches within 225 m of a point, nearest first, and the street length by kind of sidewalk. Can list only those without a sidewalk, or with one narrower than you say |
+| `find_street` | One street by its Greek name, with or without accents |
+| `find_places` | Schools, health services and bus stops, for Agios Nikolaos and Elounda only |
+| `street_model` | Street lines in metres with road, left and right sidewalk widths, for games and 3D models. At most 450 by 450 m at a time |
+
+## Reading an answer
+
+- `none` means that a source recorded that there is no sidewalk. `unknown` means that no source says. They are not the same.
+- Many widths are ranges. In Athens a sidewalk is under 1 m, 1 to 2 m, or over 2 m. A blank end (`null`) is open.
+- `state` `planned` is a plan, and `kind` `estimated` is an estimate. Neither is the street today.
+- No source measures the clear passage. Nothing here says that a street is accessible.
+- `conditions` gives the credit and terms of every town in the answer. **You have to pass them on**, and they differ. Lamia is for non-commercial use only.
+
+## Building streets: one block in Athens
+
+This asks for the streets beside Exarcheia square, such as Στουρνάρη, Σολωμού and Ανδρέα Μεταξά:
+
+```js
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"; // npm install @modelcontextprotocol/client
+
+const client = new Client({ name: "my-game", version: "1.0.0" });
+await client.connect(new StreamableHTTPClientTransport(new URL("https://sidewalk-map.q2wz0v.workers.dev/mcp")));
+const result = await client.callTool({
+	name: "street_model",
+	arguments: { south: 37.9855, west: 23.7325, north: 37.988, east: 23.736, origin_lat: 37.9755, origin_lon: 23.7348 },
+});
+const block = JSON.parse(result.content[0].text);
+```
+
+One of its stretches, shortened:
+
+```json
+@@EXAMPLE@@
+```
+
+- `line` is the middle of the street in metres from your origin: x runs east, z runs south, y is up, as in three.js. For a program in which z runs north, change its sign. Here the origin is Syntagma square. Give the same origin with every box, and the pieces fit together.
+- For a step (dx, dz) along the line, left is towards (dz, -dx). So the left kerb is `road_m / 2` that way, and the houses begin `sidewalk_left_m` further.
+- `recorded` is the data. `suggested` is one width to draw, and `because` says where it comes from: `one figure`, `figure inside range`, `middle of range`, `open range` (half a metre beyond the known limit), `copied from other side`, `none recorded`, `on foot` or `no data`. **A suggestion is a choice made by this server, not a measurement.** Do not publish it as the width of a real street.
+- Where nothing is known the suggestion is `null`. Decide yourself, for example from the space between the houses in your own map.
+- Lines are never cut at the edge of a box, so boxes beside each other repeat some stretches. Keep each `id` once. If there is a `next_offset`, ask again with it as `offset`.
+- The street lines come from the survey, not from OpenStreetMap. To put the widths on streets that you already have, match them by place and direction. Side matters: if your line runs the other way, swap left and right.
+
+For a whole town, download the files of the dataset instead. They have the same stretches, in longitude and latitude, and no limit.
+
+## Limits
+
+- 120 requests a minute from one address. After that the answer is status 429 with `Retry-After: 60`.
+- All visitors together share the 100,000 requests a day of a free Cloudflare account. When they are used up, the server answers with an error until midnight UTC. The map and the dataset files are served separately and keep working.
+- There is no promise that it is always online. A game should build from a copy of the data, not ask while people play.
+
+It follows the MCP specification of 2026-07-28 over Streamable HTTP, and still serves clients of the versions before it. Each answer is JSON in one text block. Found a wrong width? Report it on [the map](https://sidewalk-map.q2wz0v.workers.dev).
