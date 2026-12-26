@@ -1,16 +1,16 @@
 {
  "title": {
-  "en": "Agios Nikolaos street widths",
-  "el": "Πλάτη δρόμων και πεζοδρομίων στον Άγιο Νικόλαο"},
+  "en": "Street and sidewalk widths: Athens, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Agios Nikolaos and Elounda, Crete, with the source and date of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στον Άγιο Νικόλαο και την Ελούντα Κρήτης, με πηγή και ημερομηνία για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, and in Agios Nikolaos and Elounda, Crete, with the source and date of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, με πηγή και ημερομηνία για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
  "map": {
-  "en": "Map of streets in Agios Nikolaos and Elounda",
-  "el": "Χάρτης δρόμων του Αγίου Νικολάου και της Ελούντας"},
+  "en": "Map of streets",
+  "el": "Χάρτης δρόμων"},
  "zoom.in": {
   "en": "Zoom in",
   "el": "Μεγέθυνση"},
@@ -23,7 +23,6 @@
  "km": {
   "en": "{w} km",
   "el": "{w} χλμ."},
-
  "area": {
   "en": "Settlement",
   "el": "Οικισμός"},
@@ -33,6 +32,33 @@
  "area.elounda": {
   "en": "Elounda",
   "el": "Ελούντα"},
+ "area.athens": {
+  "en": "Athens",
+  "el": "Αθήνα"},
+ "part": {
+  "en": "District",
+  "el": "Δημοτική κοινότητα"},
+ "part.athens.1": {
+  "en": "1: Plaka, Kolonaki, Exarchia, Koukaki",
+  "el": "1η: Πλάκα, Κολωνάκι, Εξάρχεια, Κουκάκι"},
+ "part.athens.2": {
+  "en": "2: Neos Kosmos, Mets, Gouva",
+  "el": "2η: Νέος Κόσμος, Μετς, Γούβα"},
+ "part.athens.3": {
+  "en": "3: Thiseio, Kerameikos, Metaxourgeio",
+  "el": "3η: Θησείο, Κεραμεικός, Μεταξουργείο"},
+ "part.athens.4": {
+  "en": "4: Kolonos, Sepolia, Akadimia Platonos",
+  "el": "4η: Κολωνός, Σεπόλια, Ακαδημία Πλάτωνος"},
+ "part.athens.5": {
+  "en": "5: Lamprini, Rizoupoli, Treis Gefyres",
+  "el": "5η: Λαμπρινή, Ριζούπολη, Τρεις Γέφυρες"},
+ "part.athens.6": {
+  "en": "6: Kypseli, Plateia Viktorias, Plateia Amerikis",
+  "el": "6η: Κυψέλη, Πλατεία Βικτωρίας, Πλατεία Αμερικής"},
+ "part.athens.7": {
+  "en": "7: Ampelokipoi, Gkyzi, Polygono",
+  "el": "7η: Αμπελόκηποι, Γκύζη, Πολύγωνο"},
  "headline": {
   "en": "Most surveyed streets have no sidewalk of 1.5 m",
   "el": "Οι περισσότεροι δρόμοι που αποτυπώθηκαν δεν έχουν πεζοδρόμιο 1,5 μ."},
@@ -42,22 +68,30 @@
  "headline.elounda": {
   "en": "In Elounda, {n}% of surveyed streets have no sidewalk at all",
   "el": "Στην Ελούντα, το {n}% των δρόμων που αποτυπώθηκαν δεν έχει καθόλου πεζοδρόμιο"},
- "lead": {
+ "headline.athens": {
+  "en": "In district {part} of Athens, {n}% of sidewalks are under 1 m wide or missing",
+  "el": "Στην {part}η κοινότητα της Αθήνας, το {n}% των πεζοδρομίων είναι κάτω από 1 μ. ή λείπει"},
+ "lead.crete": {
   "en": "Sidewalk widths come from the municipality’s April 2020 survey. Road widths come from that survey and, in metres, from the road outlines in the municipality’s own map system. Select a street to see each source.",
   "el": "Τα πλάτη των πεζοδρομίων προέρχονται από την αποτύπωση του δήμου, Απρίλιος 2020. Τα πλάτη του οδοστρώματος προέρχονται από την ίδια αποτύπωση και, σε μέτρα, από τα περιγράμματα δρόμων στο σύστημα χαρτών του δήμου. Επιλέξτε έναν δρόμο για να δείτε κάθε πηγή."},
+ "lead.athens": {
+  "en": "The widths come from Walkable Athens, the survey that NTUA made for the municipality from street images of 2022. It has sidewalks in three classes and roads in metres. Only sidewalk and road widths are on this map for Athens so far.",
+  "el": "Τα πλάτη προέρχονται από το Walkable Athens, την αποτύπωση που έκανε το ΕΜΠ για τον δήμο από εικόνες δρόμων του 2022. Έχει τα πεζοδρόμια σε τρεις κατηγορίες και το οδόστρωμα σε μέτρα. Για την Αθήνα, ο χάρτης έχει προς το παρόν μόνο πλάτη πεζοδρομίων και οδοστρώματος."},
  "share": {
   "en": "The {n}% is of the {both} km where both sides could be read, out of {all} km mapped, without pedestrian streets and steps.",
   "el": "Το {n}% αφορά τα {both} χλμ. όπου διαβάστηκαν και οι δύο πλευρές, από τα {all} χλμ. του χάρτη, χωρίς πεζοδρόμους και σκαλοπάτια."},
  "share.narrow": {
   "en": "On {n}%, neither sidewalk reaches 1.5 m.",
   "el": "Στο {n}%, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ."},
+ "share.sides": {
+  "en": "The {n}% is of the {read} km of street sides that could be read, out of {all} km, without pedestrian streets and steps.",
+  "el": "Το {n}% αφορά τα {read} χλμ. πλευρών δρόμου που διαβάστηκαν, από τα {all} χλμ., χωρίς πεζοδρόμους και σκαλοπάτια."},
  "loading": {
   "en": "Loading the map…",
   "el": "Ο χάρτης φορτώνει…"},
  "not_loaded": {
   "en": "The map data did not load. Reload the page to try again.",
   "el": "Τα δεδομένα του χάρτη δεν φορτώθηκαν. Φορτώστε ξανά τη σελίδα για να δοκιμάσετε πάλι."},
-
  "mode": {
   "en": "Colour the map by",
   "el": "Χρωματισμός του χάρτη"},
@@ -100,9 +134,18 @@
  "key.walk.over_2.1": {
   "en": "Over 2.1 m",
   "el": "Πάνω από 2,1 μ."},
+ "key.walk.1_to_2": {
+  "en": "1–2 m",
+  "el": "1–2 μ."},
+ "key.walk.over_2": {
+  "en": "Over 2 m",
+  "el": "Πάνω από 2 μ."},
  "key.walk.pedestrian": {
   "en": "Pedestrian street",
   "el": "Πεζόδρομος"},
+ "key.walk.pedestrian_steps": {
+  "en": "Pedestrian street or steps",
+  "el": "Πεζόδρομος ή σκαλοπάτια"},
  "key.walk.unknown": {
   "en": "Not surveyed or unclear",
   "el": "Δεν αποτυπώθηκε ή είναι ασαφές"},
@@ -199,7 +242,6 @@
  "key.fix.unknown": {
   "en": "Unknown, not ranked",
   "el": "Άγνωστο, εκτός κατάταξης"},
-
  "fix.title": {
   "en": "Where to fix first",
   "el": "Πού χρειάζονται έργα πρώτα"},
@@ -281,7 +323,6 @@
  "rank.left": {
   "en": "{out} named streets are not in the list because less than 100 m of them could be judged. Unnamed streets are only on the map. In all, {unknown} of {all} km is unknown.",
   "el": "{out} δρόμοι με όνομα δεν είναι στη λίστα, γιατί μπορούσαν να κριθούν λιγότερα από 100 μ. τους. Οι δρόμοι χωρίς όνομα φαίνονται μόνο στον χάρτη. Συνολικά, {unknown} από {all} χλμ. είναι άγνωστα."},
-
  "plan.title": {
   "en": "Planned and actual width",
   "el": "Προβλεπόμενο και σημερινό πλάτος"},
@@ -429,7 +470,6 @@
  "find.none": {
   "en": "No street with that name on the map.",
   "el": "Δεν υπάρχει δρόμος με αυτό το όνομα στον χάρτη."},
-
  "card.unnamed": {
   "en": "Unnamed street",
   "el": "Δρόμος χωρίς όνομα"},
@@ -472,6 +512,21 @@
  "class.steps": {
   "en": "steps",
   "el": "σκαλοπάτια"},
+ "class.one_lane": {
+  "en": "one traffic lane",
+  "el": "μία λωρίδα κυκλοφορίας"},
+ "class.two_lanes": {
+  "en": "two traffic lanes",
+  "el": "δύο λωρίδες κυκλοφορίας"},
+ "class.more_lanes": {
+  "en": "more than two traffic lanes",
+  "el": "περισσότερες από δύο λωρίδες κυκλοφορίας"},
+ "class.calmed": {
+  "en": "traffic-calmed street",
+  "el": "δρόμος ήπιας κυκλοφορίας"},
+ "class.dirt": {
+  "en": "dirt road",
+  "el": "χωματόδρομος"},
  "surface.paved": {
   "en": "paved",
   "el": "στρωμένη επιφάνεια"},
@@ -550,9 +605,15 @@
  "study.building_lines": {
   "en": "Between building lines",
   "el": "Πλάτος σχεδίου πόλης"},
- "survey": {
+ "survey.2020": {
   "en": "Surveyed, April 2020",
   "el": "Αποτύπωση, Απρίλιος 2020"},
+ "survey.2022.metre": {
+  "en": "Surveyed from street images, 2022",
+  "el": "Αποτύπωση από εικόνες δρόμων, 2022"},
+ "survey.mean": {
+  "en": "{w} m on average, kerb to kerb",
+  "el": "{w} μ. κατά μέσο όρο, από κράσπεδο σε κράσπεδο"},
  "survey.type": {
   "en": "Type",
   "el": "Είδος"},
@@ -560,8 +621,8 @@
   "en": "pedestrian street",
   "el": "πεζόδρομος"},
  "survey.neither": {
-  "en": "<b>Neither sidewalk reaches 1.50 m</b> in the 2020 survey, before counting any obstacle.",
-  "el": "<b>Κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b> στην αποτύπωση του 2020, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
+  "en": "<b>Neither sidewalk reaches 1.50 m</b> in the {year} survey, before counting any obstacle.",
+  "el": "<b>Κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b> στην αποτύπωση του {year}, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
  "outline": {
   "en": "Municipal road outline, undated",
   "el": "Περίγραμμα δρόμου του δήμου, χωρίς ημερομηνία"},
@@ -667,7 +728,6 @@
  "confidence.none": {
   "en": "none",
   "el": "καμία"},
-
  "report": {
   "en": "Report a wrong width",
   "el": "Αναφορά λάθους πλάτους"},
@@ -731,7 +791,6 @@
  "refused.today": {
   "en": "Too many reports today. Please try again tomorrow.",
   "el": "Πάρα πολλές αναφορές σήμερα. Δοκιμάστε ξανά αύριο."},
-
  "pub.title": {
   "en": "Streets with exact published figures",
   "el": "Δρόμοι με ακριβή δημοσιευμένα πλάτη"},
@@ -759,7 +818,6 @@
  "pub.off_map": {
   "en": "Not on the map: the street is unnamed in OpenStreetMap",
   "el": "Δεν είναι στον χάρτη: ο δρόμος δεν έχει όνομα στο OpenStreetMap"},
-
  "from.title": {
   "en": "Where the widths come from",
   "el": "Από πού προέρχονται τα πλάτη"},
@@ -790,7 +848,12 @@
  "from.nothing": {
   "en": "Checked without result: the municipality’s 2023 accessibility plan page has only a press release. The national planning portal (e-poleodomia) and the cadastre’s photo service did not respond.",
   "el": "Ελέγχθηκαν χωρίς αποτέλεσμα: η σελίδα του δήμου για το Σχέδιο Αστικής Προσβασιμότητας του 2023 έχει μόνο ένα δελτίο τύπου. Η εθνική πύλη πολεοδομίας (e-poleodomia) και η υπηρεσία φωτογραφιών του Κτηματολογίου δεν απάντησαν."},
-
+ "from.athens": {
+  "en": "<b><a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>, Municipality of Athens and NTUA.</b> A survey of every street and block side from 360-degree street images assessed in 2022, finished in March 2024. Its report describes the data as open and meant for new applications. No named licence was found.",
+  "el": "<b><a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>, Δήμος Αθηναίων και ΕΜΠ.</b> Αποτύπωση κάθε δρόμου και κάθε πλευράς οικοδομικού τετραγώνου από πανοραμικές εικόνες 360 μοιρών που αξιολογήθηκαν το 2022. Ολοκληρώθηκε τον Μάρτιο του 2024. Η έκθεσή της περιγράφει τα δεδομένα ως ανοιχτά και κατάλληλα για νέες εφαρμογές. Δεν βρέθηκε κατονομασμένη άδεια."},
+ "from.athens_names": {
+  "en": "<b>Street names</b> come from OpenStreetMap, because the survey has none. No width comes from it.",
+  "el": "<b>Τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap, γιατί η αποτύπωση δεν έχει ονόματα. Κανένα πλάτος δεν προέρχεται από αυτό."},
  "read.title": {
   "en": "How to read the numbers",
   "el": "Πώς διαβάζονται οι αριθμοί"},
@@ -815,7 +878,18 @@
  "read.planned": {
   "en": "<b>Planned</b> widths are proposals. No confirmation was found that they were built. Seafront works were announced for November 2026.",
   "el": "Τα <b>προτεινόμενα</b> πλάτη είναι προτάσεις. Δεν βρέθηκε επιβεβαίωση ότι κατασκευάστηκαν. Τα έργα στον παραλιακό δρόμο είχαν ανακοινωθεί για τον Νοέμβριο του 2026."},
-
+ "read.athens_classes": {
+  "en": "<b>Sidewalk classes were judged by eye.</b> The survey sorted them by how many people fit side by side: up to about 1 m, 1 to about 2 m, and over 2 m. A sidewalk of 1–2 m may or may not reach 1.5 m.",
+  "el": "<b>Οι κατηγορίες των πεζοδρομίων εκτιμήθηκαν με το μάτι.</b> Η αποτύπωση τα χώρισε ανάλογα με το πόσα άτομα χωρούν δίπλα δίπλα: έως περίπου 1 μ., από 1 έως περίπου 2 μ. και πάνω από 2 μ. Ένα πεζοδρόμιο 1–2 μ. μπορεί να φτάνει ή να μη φτάνει το 1,5 μ."},
+ "read.athens_sides": {
+  "en": "<b>The survey describes sides of blocks, and this map shows streets.</b> Each block side was matched to the street beside it. Where the block sides along a street disagree, or do not cover half of it, the side stays unknown.",
+  "el": "<b>Η αποτύπωση περιγράφει πλευρές οικοδομικών τετραγώνων, και ο χάρτης δείχνει δρόμους.</b> Κάθε πλευρά αντιστοιχίστηκε στον δρόμο δίπλα της. Όπου οι πλευρές κατά μήκος ενός δρόμου διαφωνούν ή δεν καλύπτουν τον μισό, η πλευρά μένει άγνωστη."},
+ "read.athens_length": {
+  "en": "<b>Published lengths differ.</b> The project reports 1,918 km of sidewalk. The same lines measure 1,509 km on the ground. The larger figure matches their length on a web map, which stretches distances by 27% at Athens. Shares are not affected.",
+  "el": "<b>Τα δημοσιευμένα μήκη διαφέρουν.</b> Το έργο αναφέρει 1.918 χλμ. πεζοδρομίων. Οι ίδιες γραμμές έχουν μήκος 1.509 χλμ. στο έδαφος. Ο μεγαλύτερος αριθμός ταιριάζει με το μήκος τους σε διαδικτυακό χάρτη, που στην Αθήνα μεγαλώνει τις αποστάσεις κατά 27%. Τα ποσοστά δεν επηρεάζονται."},
+ "read.athens_missing": {
+  "en": "<b>Not on the map yet for Athens:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+  "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
  "take.title": {
   "en": "Take the data",
   "el": "Πάρτε τα δεδομένα"},
@@ -825,10 +899,12 @@
  "take.geojson": {
   "en": "Save GeoJSON",
   "el": "Λήψη GeoJSON"},
- "take.credits": {
+ "take.credits.crete": {
   "en": "Widths: Municipality of Agios Nikolaos, mobility plan and geoportal; NTUA thesis by K. Goniotakis. Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη: Δήμος Αγίου Νικολάου, ΣΒΑΚ και γεωπύλη· διπλωματική εργασία του Κ. Γωνιωτάκη, ΕΜΠ. Δρόμοι και κτίρια: © συνεισφέροντες του OpenStreetMap και περιγράμματα κτιρίων της Microsoft, μέσω του Overture Maps, έκδοση 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
-
+ "take.credits.athens": {
+  "en": "Widths and street lines: Walkable Athens, Municipality of Athens and NTUA. Street names: © OpenStreetMap contributors, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a> for the names. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Πλάτη και γραμμές δρόμων: Walkable Athens, Δήμος Αθηναίων και ΕΜΠ. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, μέσω του Overture Maps, έκδοση 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a> για τα ονόματα. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
  "route.title": {
   "en": "Compare two walking routes",
   "el": "Σύγκριση δύο διαδρομών με τα πόδια"},

@@ -59,7 +59,7 @@ def visit(browser, site):
     contexts, url = [], site.url
     def go(width=1280, height=800, block=None, locale='en-GB'):
         c = browser.new_context(viewport={'width': width, 'height': height}, locale=locale); contexts.append(c)
-        page = c.new_page(); page.problems = []
+        page = c.new_page(); page.problems = []; page.site = url
         page.on('pageerror', lambda e: page.problems.append(str(e)))
         page.on('response', lambda r: r.status >= 400 and page.problems.append(f'{r.status} {r.url}'))
         page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) and not (block and block in r.request.url) else r.abort())

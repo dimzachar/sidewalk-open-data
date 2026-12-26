@@ -1,0 +1,13 @@
+{
+ "agios-nikolaos": {"start": [[35.1903, 25.7163], 17], "bounds": [[35.165, 25.68], [35.285, 25.76]], "views": ["walk", "fix", "road", "plan", "src", "steps"], "tools": ["summary", "routes"], "about": "crete", "source": "survey", "surveyed": "2020", "download": "segments"},
+ "elounda": {"start": [[35.2612, 25.7230], 16], "bounds": [[35.165, 25.68], [35.285, 25.76]], "views": ["walk", "fix", "road", "plan", "src", "steps"], "tools": ["summary", "routes"], "about": "crete", "source": "survey", "surveyed": "2020", "download": "segments"},
+ "athens": {"file": "athens", "parts": {
+   "1": [[37.9795, 23.7345], 16],
+   "2": [[37.9625, 23.7330], 16],
+   "3": [[37.9765, 23.7110], 16],
+   "4": [[37.9985, 23.7150], 16],
+   "5": [[38.0190, 23.7345], 16],
+   "6": [[38.0010, 23.7370], 16],
+   "7": [[37.9925, 23.7560], 16]},
+  "bounds": [[37.935, 23.67], [38.045, 23.80]], "views": ["walk", "road"], "tools": [], "walk_classes": "metre", "about": "athens", "source": "athens", "surveyed": "2022", "download": "athens"}
+}
