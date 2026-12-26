@@ -18,7 +18,7 @@ input,button,select,textarea{font:inherit;color:inherit;background:transparent;b
 .bt{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:0 12px}.bt:hover{border-color:var(--ink)}input,select,textarea{width:100%}textarea{padding:10px 12px;display:block}option{background:var(--land)}.rep{margin-top:18px}.rep summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}.rep label.f{margin-top:12px}.rep .s{margin-top:10px}button{cursor:pointer}button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
 label.f{display:block;font-weight:600;margin:20px 0 6px}
 .k{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
-.k i{height:0;border-top:5px solid}.k .s{grid-column:2/4}.k[aria-pressed=false]{opacity:.42}.k b:last-of-type{font-variant-numeric:tabular-nums}
+.on{margin:4px 0 6px;padding-left:18px;font-size:15px}.k i{height:0;border-top:5px solid}.k .s{grid-column:2/4}.k[aria-pressed=false]{opacity:.42}.k b:last-of-type{font-variant-numeric:tabular-nums}
 #card{border-block:2px solid var(--ink);padding:16px 0;margin-top:22px}
 .x{display:flex;height:42px;margin:6px 0 4px;align-items:flex-end}
 .x>div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
@@ -29,7 +29,8 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 .go{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;line-height:1.35}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 4px}.seg button{border-radius:0;margin-left:-1px;padding:0 4px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}
 .two{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px}
-.five{grid-template-columns:repeat(6,minmax(0,1fr));font-size:15px}.five button{grid-column:span 2;margin-top:-1px}.five button:nth-child(n+4){grid-column:span 3}
+.views{font-size:15px}.views button{margin-top:-1px}
+.k i.pt{height:14px;width:14px;border:3px solid;border-radius:50%;justify-self:center}
 .dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 6px 0 0;vertical-align:-1px}.dot:not(:first-child){margin-left:14px}
 .tg button{min-height:44px}.tg button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}.tg button[aria-pressed=false]{color:var(--soft)}
 .rk{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:0 8px}.rk>span:last-child{font-weight:800;font-variant-numeric:tabular-nums}
@@ -45,8 +46,12 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <h1 id="ttl">Most surveyed streets have no sidewalk of 1.5 m</h1>
 <p id="lead">Sidewalk widths come from the municipality’s April 2020 survey. Road widths come from that survey and, in metres, from the road outlines in the municipality’s own map system. Select a street to see each source. <span id="share"></span></p>
 <p id="msg" class="s" role="status">Loading the map…</p>
-<div class="seg five" role="group" aria-label="Colour the map by"><button id="m-walk" aria-pressed="true">Sidewalks</button><button id="m-fix" aria-pressed="false">Fix first</button><button id="m-road" aria-pressed="false">Roads</button><button id="m-plan" aria-pressed="false">Against the plan</button><button id="m-src" aria-pressed="false">Source</button></div>
+<div class="seg views" role="group" aria-label="Colour the map by"><button id="m-walk" aria-pressed="true">Sidewalks</button><button id="m-fix" aria-pressed="false">Fix first</button><button id="m-road" aria-pressed="false">Roads</button><button id="m-plan" aria-pressed="false">Against the plan</button><button id="m-src" aria-pressed="false">Source</button><button id="m-steps" aria-pressed="false">Steps, crossings</button></div>
 <div id="keys"></div>
+<section id="steps" hidden><h2>Steps, crossings and kerbs</h2>
+<p id="few"></p>
+<p><b>Nothing marked means unknown.</b> It does not mean that a street has no ramp, crossing or step. This view does not show which streets a wheelchair can use, because clear passage and slope were not measured.</p>
+<p class="s">Steps, crossings and kerbs are from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, added by volunteers. The guide path for blind people is from the <a href="https://gis.dimosagn.gr/">municipal map system</a>, dated December 2019. Its present condition was not checked. <a href="access.geojson" download="agios-nikolaos-steps-crossings.geojson">Save this layer</a></p></section>
 <section id="fix" hidden><h2>Where to fix first</h2>
 <p>Each street gets points for how little sidewalk it has and for what is nearby. Turn a reason off to see the order change.</p>
 <p class="s"><i class="dot" style="background:var(--ink)"></i>School <i class="dot" style="background:var(--ped)"></i>Health service <i class="dot" style="background:var(--planned);width:8px;height:8px"></i>Bus stop</p>
@@ -67,6 +72,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p><b><a href="https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323">NTUA thesis, 2009</a>.</b> Road width at 30 cross-sections, including the main avenues.</p>
 <p><b>Studies and tenders, 2021 to 2026.</b> Exact figures for the few streets listed above.</p>
 <p><b>Schools, health services and bus stops.</b> Schools and the hospital come from the <a href="https://gis.dimosagn.gr/">municipal map system</a>. OpenStreetMap adds the bus stops and a few schools and care homes. Its bus stops may be incomplete, and doctors’ offices and pharmacies are not counted.</p>
+<p><b>Steps, crossings and kerbs.</b> From OpenStreetMap, where kerbs are hardly recorded yet. The guide path for blind people is a layer of the <a href="https://gis.dimosagn.gr/">municipal map system</a>. Slope is not on the map: neither source holds it for these streets.</p>
 <p class="s">Tried and left out: sidewalk widths measured from the municipality’s drone photo. Only 33 of 51 test readings landed within 0.3 m of the 2020 survey, because roofs, awnings, trees and parked cars hide the sidewalk’s edges.</p>
 <p class="s">Checked without result: the municipality’s 2023 accessibility plan page has only a press release. The national planning portal (e-poleodomia) and the cadastre’s photo service did not respond.</p>
 <h2>How to read the numbers</h2>
@@ -93,6 +99,7 @@ const M={walk:[['w0','No sidewalk',['none']],['w1','Under 1.0 m',['<1.0']],['w2'
 road:[['w1','Under 5.5 m',['<5.5']],['w2','5.5–7.5 m',['5.5-7.5']],['w3','7.5–11 m',['7.5-11']],['w4','Over 11 m',['>11']],['unknown','No width found',['?']]],
 src:[['existing','Exact widths, 2021 study',['existing']],['survey','Width range, 2020 survey',['survey']],['outline','Road outline only',['outline']],['osm','OpenStreetMap tag only',['osm']],['estimated','Building gap only',['estimated']],['unknown','Nothing found',['unknown']]]};
 M.fix=[['w0','No sidewalk on either side',['3']],['w1','Better side under 1.0 m',['2']],['w2','Better side 1.0–1.5 m',['1']],['w3','1.5 m or more on one side',['0']],['ped','Pedestrian street or steps, not ranked',['na']],['unknown','Unknown, not ranked',['?']]];
+M.steps=[['w0','Steps',['steps']],['w4','Crossing with markings',['marked'],'pt'],['w3','Crossing, markings not clear or none',['crossing'],'pt'],['ped','Lowered, level or no kerb',['low'],'pt'],['w2','Raised kerb',['raised'],'pt'],['w1','Guide path for blind people',['guide_path']],['unknown','Other streets: unknown',['?']]];
 M.plan=[['w0','Narrower by at least 2 m',['n2']],['w1','Narrower by at least 1 m',['n1']],['w2','Narrower, maybe by under 1 m',['n0']],['w3','No clear difference',['same']],['w4','Wider than planned',['wider']],['ped','Pedestrian street or steps, not compared',['na']],['unknown','Unknown, or no planned width',['?']]];
 const gap=p=>({narrower:p.plan_gap_min_m>=2?'n2':p.plan_gap_min_m>=1?'n1':'n0',overlap:'same',wider:'wider',pedestrian:'na'})[p.plan_state];
 const span=(a,b)=>a==null?`under ${b.toFixed(1)} m`:b==null?`over ${a.toFixed(1)} m`:a.toFixed(1)==b.toFixed(1)?`${a.toFixed(1)} m`:`${a.toFixed(1)}–${b.toFixed(1)} m`;
@@ -109,12 +116,16 @@ for(const [n,z] of [['base',300],['roads',400]]){map.createPane(n).style.zIndex=
 const rb=L.canvas({pane:'base',padding:.4}),rr=L.canvas({pane:'roads',padding:.4,tolerance:7});
 const off=new Set;let segs=[],base=[],sel,src={};
 const rg=(a,b)=>a==null?null:a===b?`${a.toFixed(2)} m`:`${a.toFixed(2)}–${b.toFixed(2)} m`;
-const keyOf=v=>M[mode].find(k=>k[2].includes(v??'?'))[0];
-let spots=[];function paint(){const c={};for(const k of M[mode])c[k[0]]=css(k[0]);const ink=css('ink'),sea=css('sea'),bl=css('bld'),land=css('land');
+const keyOf2=o=>M.steps.find(k=>k[2].includes(what(o)))[0];const keyOf=v=>M[mode].find(k=>k[2].includes(v??'?'))[0];
+const what=o=>o.kind=='crossing'?o.markings=='marked'?'marked':'crossing':o.kind=='kerb'?o.kerb=='raised'?'raised':'low':o.kind;
+const KERB={lowered:'Lowered kerb',flush:'Kerb level with the road',raised:'Raised kerb',none:'No kerb'};
+const tell=o=>({steps:()=>['Steps',o.step_count&&`${o.step_count} steps`,o.handrail&&{yes:'handrail',no:'no handrail',partial:'handrail on part'}[o.handrail],o.ramp&&{yes:'with a ramp',no:'no ramp'}[o.ramp]],crossing:()=>['Crossing',{marked:'with markings',unmarked:'without markings'}[o.markings]||'markings not clear'],kerb:()=>[KERB[o.kerb]],guide_path:()=>['Guide path for blind people']})[o.kind]().filter(Boolean).join(', ');
+let acc=[],spots=[];function paint(){const c={};for(const k of M[mode])c[k[0]]=css(k[0]);const ink=css('ink'),sea=css('sea'),bl=css('bld'),land=css('land');
  spots.forEach(({m,o})=>{const on=mode=='fix'&&!skip.has(o.kind);m.setStyle({radius:o.kind=='bus_stop'?4:7,color:land,weight:2,fillColor:o.kind=='bus_stop'?css('planned'):o.kind=='school'?ink:css('ped'),opacity:on?1:0,fillOpacity:on?1:0});if(!on)m.closeTooltip()});
+ acc.forEach(({o,l})=>{const k=keyOf2(o),on=mode=='steps'&&!off.has(k),pt=l instanceof L.CircleMarker,ring=o.kind=='kerb';if(!on)return l.remove();l.addTo(map).setStyle({color:css(k),opacity:1,weight:pt?3:o.kind=='steps'?6:2.5,...(pt?{fillColor:k=='w4'?css(k):land,fillOpacity:ring?0:1}:{})})});
  base.forEach(l=>l.setStyle({fillColor:l.k=='water'?sea:l.k=='pier'?land:bl}));
  const f=Math.max(.55,Math.min(2.2,(map.getZoom()-12.5)/4));
- segs.forEach(({p,l,a,b})=>{const s=p===sel,two=mode=='walk'&&(a||b),k=keyOf(mode=='fix'?need(p):mode=='plan'?gap(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):p.survey_pedestrian_street?'ped':null);
+ segs.forEach(({p,l,a,b})=>{const s=p===sel,two=mode=='walk'&&(a||b),k=mode=='steps'?'unknown':keyOf(mode=='fix'?need(p):mode=='plan'?gap(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):p.survey_pedestrian_street?'ped':null);
   const show=s||(!two&&!off.has(k));
   l.setStyle({color:s?ink:two?land:c[k],opacity:s?(two?.35:1):two?.01:show?1:0,weight:(s?(two?9:7):two?7:k=='unknown'?1.5:4)*f});
   for(const [x,v] of [[a,sd(p)[0]],[b,sd(p)[1]]])if(x){const q=mode=='walk'?keyOf(v):'';x.setStyle({color:c[q]||ink,opacity:mode=='walk'&&!off.has(q)?1:0,weight:(s?3.4:2.3)*f})}})}
@@ -138,6 +149,8 @@ function city(p){const w=p.outline_road_width_m,c=p.city_plan_street_width_m,h=p
 function why(p){const N={school:'School',health:'Health service',bus_stop:'Bus stop'},near=Object.keys(N).filter(k=>p['near_'+k]).map(k=>`<dt>${N[k]}</dt><dd>${esc(p['near_'+k])}, ${p[`near_${k}_m`]<5?'on this stretch':`about ${p[`near_${k}_m`]} m away`}</dd>`).join('');
  if(mode!='fix')return'';const t=p.need_state=='ranked'?M.fix.find(k=>k[2][0]==String(p.need_level))[1]:p.need_state=='unknown'?'Unknown: too little of the sidewalk could be read to judge this stretch':'Pedestrian street or steps, not ranked';
  return `<div style="--c:var(--${keyOf(need(p))})"><p class="t">${t}</p>${near||p.main_road?`<dl style="margin-top:4px">${near}${p.main_road?'<dt>Main road</dt><dd>yes</dd>':''}</dl>`:''}${p.need_state=='ranked'?`<p class="s">This stretch scores ${pts(p)}.</p>`:''}</div>`}
+function found(p){if(mode!='steps')return'';const v=acc.filter(a=>a.o.stretches.includes(p.id)).map(a=>a.o);
+ return `<p class="t" style="--c:var(--ink)">Steps, crossings and kerbs here</p>`+(v.length?`<ul class="on">${v.map(o=>`<li>${tell(o)}. <a href="${o.source=='osm'?'https://www.openstreetmap.org/'+esc(o.source_id):'https://gis.dimosagn.gr/'}">${o.source=='osm'?'OpenStreetMap':'Municipal map system'}</a>, ${o.source=='osm'?'edited':'dated'} ${esc(o.date)}</li>`).join('')}</ul><p class="s">There may be more that nobody has recorded.</p>`:'<div class="un">Nothing recorded on this stretch. That means unknown, not that there is nothing.</div>')}
 const report=p=>`<details class="rep"><summary>Report a wrong width</summary><form data-id="${esc(p.id)}">
  <label class="f" for="rp">What is wrong?</label><select id="rp" name="part"><option value="left">${Cap(p.left_side_is)} sidewalk</option><option value="right">${Cap(p.right_side_is)} sidewalk</option><option value="road">Road</option><option value="other">Something else</option></select>
  <label class="f" for="rw">Right width in metres, if you know it</label><input id="rw" name="width" type="number" min="0" max="60" step="0.01" inputmode="decimal">
@@ -152,7 +165,7 @@ function show(p,fly){sel=p;if(p.settlement!==area)go(p.settlement,1);const g=p.e
  const conflict=g&&p.osm_width_m>g?`<div class="un">These disagree: the tagged width is larger than the gap between the buildings. One of them is wrong.</div>`:'';
  const ok=sd(p).every(Boolean)&&sd(p).every(x=>W.indexOf(x)<3)?'<p><b>Neither sidewalk reaches 1.50 m</b> in the 2020 survey, before counting any obstacle.</p>':'';
  $('card').innerHTML=`<h3>${esc(p.street_name||'Unnamed street')}</h3><p class="s">${esc(p.road_class.replace('_',' '))}, ${Math.round(p.length_m)} m stretch${p.oneway?', one-way':''}${p.lanes?`, ${esc(p.lanes)} lane${p.lanes=='1'?'':'s'}`:''}${p.surface?', '+esc(p.surface):''}</p>`
- +why(p)+ok+survey(p)+city(p)+cross(p,'existing')+cross(p,'planned')
+ +why(p)+found(p)+ok+survey(p)+city(p)+cross(p,'existing')+cross(p,'planned')
  +(p.osm_width_m||g?`<dl>${p.osm_width_m?`<dt>OpenStreetMap tag</dt><dd>${p.osm_width_m} m, method unknown</dd>`:''}${g?`<dt>Gap between buildings</dt><dd>about ${g} m, ${p.estimated_frontage_gap_narrowest_m} m near its narrowest (estimated, ${p.estimate_transects} checks)</dd>`:''}</dl>`:'')+conflict
  +(p.best_evidence=='unknown'?'<div class="un">No current road or sidewalk width found for this stretch.</div>':'')
  +`<dl><dt>Clear passage</dt><dd>not measured</dd><dt>Confidence</dt><dd>${esc(p.confidence||'none')}</dd>${p.osm_way?`<dt>Street outline</dt><dd><a href="https://www.openstreetmap.org/way/${esc(p.osm_way)}">OpenStreetMap</a>${p.osm_last_edit?', edited '+esc(p.osm_last_edit):''}</dd>`:''}</dl>`+report(p);
@@ -160,18 +173,20 @@ function show(p,fly){sel=p;if(p.settlement!==area)go(p.settlement,1);const g=p.e
  paint()}
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
 (async()=>{try{
- const [b,d,pw,pl]=await Promise.all(['base.json','segments.json','published_widths.json','places.json'].map(get));src=pw.sources;
+ const [b,d,pw,pl,ac]=await Promise.all(['base.json','segments.json','published_widths.json','places.json','access.geojson'].map(get));src=pw.sources;
  base=b.map(o=>{const l=L.geoJSON(o.g,{pane:'base',renderer:rb,interactive:false,style:{stroke:false,fillOpacity:1}}).addTo(map);l.k=o.k;return l});
  segs=d.map(p=>{const ln=(xy,o)=>L.polyline(xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',lineCap:'butt',...o}).addTo(map),l=ln(p.xy,{});l.on('click',()=>{show(p);$('card').scrollIntoView()});l.bindTooltip(()=>esc(p.street_name||'Unnamed street'),{sticky:true});return{p,l,a:p.xl&&ln(p.xl,{interactive:false}),b:p.xr&&ln(p.xr,{interactive:false})}});
  spots=pl.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'}).addTo(map);m.bindTooltip(()=>mode=='fix'&&!skip.has(o.kind)?esc(o.name):'');return{m,o}});
+ acc=ac.features.map(({properties:o,geometry:g})=>{const st={renderer:rr,pane:'roads'},l=(g.type=='Point'?L.circleMarker([g.coordinates[1],g.coordinates[0]],{...st,radius:o.kind=='kerb'?9:5}):L.polyline(L.GeoJSON.coordsToLatLngs(g.coordinates,g.type=='LineString'?0:1),{...st,lineCap:'butt'}));
+  l.bindTooltip(()=>tell(o),{sticky:true});l.on('click',()=>{const s=segs.find(s=>s.p.id===o.stretches[0]);if(s){show(s.p);$('card').scrollIntoView()}});return{o,l}});
  const len=a=>a.reduce((s,p)=>s+p.length_m,0);let here=[];const km=f=>len(here.filter(f))/1000;
  const head=()=>{here=d.filter(p=>p.settlement===area);const both=here.filter(p=>sd(p).every(Boolean)),pc=f=>Math.round(100*len(both.filter(f))/len(both)),none=pc(p=>sd(p).every(x=>x==='none')),nar=pc(p=>sd(p).every(x=>W.indexOf(x)<3)),el=area==='elounda';
   $('ttl').textContent=el?`In Elounda, ${none}% of surveyed streets have no sidewalk at all`:`On ${nar}% of surveyed streets, neither sidewalk is 1.5 m wide`;
   $('share').textContent=`The ${el?none:nar}% is of the ${(len(both)/1000).toFixed(el?1:0)} km where both sides could be read, out of ${Math.round(km(()=>1))} km mapped.${el?` On ${nar}%, neither sidewalk reaches 1.5 m.`:''}`};
  const kmOf=k=>mode=='fix'?km(p=>k[2].includes(need(p)??'?')):mode=='plan'?km(p=>k[2].includes(gap(p)??'?')):mode=='src'?km(p=>k[2].includes(p.best_evidence)):mode=='road'?km(p=>k[2].includes(rw(p)??'?')):k[0]=='ped'?km(p=>p.survey_pedestrian_street):here.reduce((s,p)=>s+(p.survey_pedestrian_street?0:sd(p).filter(v=>k[2].includes(v??'?')).length*p.length_m/2),0)/1000;
- const keys=()=>{off.clear();$('keys').innerHTML=M[mode].map(k=>`<button class="k" id="k-${k[0]}" aria-pressed="true"><i style="border-color:var(--${k[0]});${k[0]=='unknown'?'border-top-width:2px':''}"></i><b>${k[1]}</b><b>${kmOf(k).toFixed(1)} km</b></button>`).join('')+`<p class="s" style="margin-top:8px">${mode=='walk'?'Each side counts as half its street’s length. ':''}Press a row to hide or show it.</p>`;
+ const num=k=>acc.filter(a=>a.o.settlement===area&&k[2].includes(what(a.o))).length;const keys=()=>{off.clear();$('keys').innerHTML=M[mode].map(k=>`<button class="k" id="k-${k[0]}" aria-pressed="true"><i class="${k[3]||''}" style="border-color:var(--${k[0]});${k[0]=='unknown'?'border-top-width:2px':k[0]=='w4'&&k[3]?'background:var(--w4)':''}"></i><b>${k[1]}</b><b>${mode!='steps'?kmOf(k).toFixed(1)+' km':k[0]=='unknown'?'':k[0]=='w1'?num(k)?'':'none found':num(k)}</b></button>`).join('')+`<p class="s" style="margin-top:8px">${mode=='walk'?'Each side counts as half its street’s length. ':''}Press a row to hide or show it.</p>`;
   for(const [k] of M[mode])$('k-'+k).onclick=e=>{off.has(k)?off.delete(k):off.add(k);e.currentTarget.setAttribute('aria-pressed',!off.has(k));paint()}};
- let full=false;const rank=()=>{$('fix').hidden=mode!='fix';if(mode!='fix')return;const g=new Map;for(const p of here)if(p.street_name)(g.get(p.street_name)||g.set(p.street_name,[]).get(p.street_name)).push(p);
+ let full=false;const rank=()=>{$('fix').hidden=mode!='fix';$('steps').hidden=mode!='steps';if(mode=='steps'){const n=k=>acc.filter(a=>a.o.settlement===area&&a.o.kind===k).length;$('few').textContent=area=='elounda'?`In Elounda, volunteers have recorded ${n('steps')} flights of steps near the mapped streets, and no crossing or kerb.`:`In Agios Nikolaos, ${n('steps')} flights of steps and ${n('crossing')} crossings are recorded, but only ${n('kerb')} kerbs. No flight of steps is recorded with a ramp.`}if(mode!='fix')return;const g=new Map;for(const p of here)if(p.street_name)(g.get(p.street_name)||g.set(p.street_name,[]).get(p.street_name)).push(p);
   const R=[];let out=0;for(const [n,v] of g){const r=v.filter(p=>p.need_state=='ranked'),l=len(r);if(l<100){out++;continue}R.push({n,r,l,all:len(v.filter(p=>p.need_state!='not applicable')),s:r.reduce((s,p)=>s+pts(p)*p.length_m,0)/l})}
   R.sort((a,b)=>b.s-a.s||b.l-a.l);const top=full?R:R.slice(0,12);
   $('rank').innerHTML=top.map((x,i)=>{const bad=x.r.filter(p=>p.need_level),mt=n=>Math.round(len(x.r.filter(p=>p.need_level===n)));
