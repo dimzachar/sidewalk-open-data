@@ -1,0 +1,302 @@
+﻿id,settlement,osm_way,street_name,road_class,length_m,oneway,left_side_is,right_side_is,outline_sidewalk_left_width_m,outline_sidewalk_right_width_m,outline_sidewalk_left_widest_m,outline_sidewalk_right_widest_m,clear_passage_m,osm_last_edit,best_evidence,confidence
+chal-16945471-0,chalandri,16945471,Παπανικολή,secondary,39.9,forward,north-east,south-west,,3.54,,5.93,,2026-08-28,outline,medium
+chal-16945471-1,chalandri,16945471,Παπανικολή,secondary,39.9,forward,north-east,south-west,,3.65,,3.88,,2026-08-28,outline,medium
+chal-16945471-2,chalandri,16945471,Παπανικολή,secondary,49.3,forward,north,south,,3.78,,4.03,,2026-08-28,outline,medium
+chal-16945471-3,chalandri,16945471,Παπανικολή,secondary,49.3,forward,north,south,,3.62,,4.03,,2026-08-28,outline,medium
+chal-16945471-4,chalandri,16945471,Παπανικολή,secondary,44.9,forward,north,south,,2.86,,3.11,,2026-08-28,outline,medium
+chal-16945471-5,chalandri,16945471,Παπανικολή,secondary,44.9,forward,north,south,,2.87,,3.11,,2026-08-28,outline,medium
+chal-16945471-6,chalandri,16945471,Παπανικολή,secondary,44.9,forward,north,south,,2.76,,3.97,,2026-08-28,outline,medium
+chal-31254964-0,chalandri,31254964,Ιωάννου Αποστολόπουλου,tertiary,54.4,,south-east,north-west,2.91,,3.29,,,2026-04-17,outline,medium
+chal-31254964-1,chalandri,31254964,Ιωάννου Αποστολόπουλου,tertiary,54.4,,south-east,north-west,2.8,,2.85,,,2026-04-17,outline,medium
+chal-31568810-0,chalandri,31568810,Παναγίας Μαρμαριώτισας,residential,30.4,forward,south,north,2.29,1.88,2.9,2.4,,2025-02-13,outline,medium
+chal-31568810-1,chalandri,31568810,Παναγίας Μαρμαριώτισας,residential,30.4,forward,south,north,2.11,1.92,2.17,1.94,,2025-02-13,outline,medium
+chal-31568810-2,chalandri,31568810,Παναγίας Μαρμαριώτισας,residential,49.3,forward,south,north,1.87,1.98,2.28,2.19,,2025-02-13,outline,medium
+chal-31568810-3,chalandri,31568810,Παναγίας Μαρμαριώτισας,residential,49.3,forward,south,north,1.89,2.12,2.02,2.19,,2025-02-13,outline,medium
+chal-31568810-4,chalandri,31568810,Παναγίας Μαρμαριώτισας,residential,41.1,forward,south-west,north-east,1.52,2.21,2.1,2.32,,2025-02-13,outline,medium
+chal-31568810-5,chalandri,31568810,Παναγίας Μαρμαριώτισας,residential,41.1,forward,south-west,north-east,1.88,2.17,2.11,2.32,,2025-02-13,outline,medium
+chal-31568810-6,chalandri,31568810,Παναγίας Μαρμαριώτισας,residential,30.8,forward,south-west,north-east,2.22,1.61,2.33,1.71,,2025-02-13,outline,medium
+chal-31568810-7,chalandri,31568810,Παναγίας Μαρμαριώτισας,residential,30.8,forward,south-west,north-east,1.86,1.68,2.33,1.71,,2025-02-13,outline,medium
+chal-32117816-0,chalandri,32117816,Χίου,residential,41.0,forward,north,south,2.27,,3.35,,,2026-06-11,outline,medium
+chal-32117816-1,chalandri,32117816,Χίου,residential,41.0,forward,north,south,2.47,,3.35,,,2026-06-11,outline,medium
+chal-32117816-2,chalandri,32117816,Χίου,residential,53.9,forward,north-east,south-west,1.8,,2.27,,,2026-06-11,outline,medium
+chal-32117816-3,chalandri,32117816,Χίου,residential,47.3,forward,north-east,south-west,2.42,,2.59,,,2026-06-11,outline,medium
+chal-32117816-4,chalandri,32117816,Χίου,residential,36.4,forward,north-east,south-west,2.34,,2.53,,,2026-06-11,outline,medium
+chal-32117816-5,chalandri,32117816,Χίου,residential,36.4,forward,north-east,south-west,2.71,,2.85,,,2026-06-11,outline,medium
+chal-32117832-0,chalandri,32117832,Νιρβάνα,residential,16.5,forward,south-west,north-east,0.98,,1.02,,,2019-01-06,outline,medium
+chal-32117832-1,chalandri,32117832,Νιρβάνα,residential,35.2,forward,south-west,north-east,1.0,0.79,1.06,1.05,,2019-01-06,outline,medium
+chal-32117832-2,chalandri,32117832,Νιρβάνα,residential,17.3,forward,south-west,north-east,1.04,0.91,1.06,1.95,,2019-01-06,outline,medium
+chal-32117832-3,chalandri,32117832,Νιρβάνα,residential,47.4,forward,south-west,north-east,1.07,1.04,1.1,1.95,,2019-01-06,outline,medium
+chal-32117832-4,chalandri,32117832,Νιρβάνα,residential,31.4,forward,south-west,north-east,1.08,0.89,1.2,1.95,,2019-01-06,outline,medium
+chal-32117832-5,chalandri,32117832,Νιρβάνα,residential,45.8,forward,south-west,north-east,1.21,0.95,1.21,1.95,,2019-01-06,outline,medium
+chal-32117832-6,chalandri,32117832,Νιρβάνα,residential,45.8,forward,south-west,north-east,1.2,1.06,1.88,1.95,,2019-01-06,outline,medium
+chal-32117832-7,chalandri,32117832,Νιρβάνα,residential,41.9,forward,south-west,north-east,0.95,1.07,1,1.07,,2019-01-06,outline,medium
+chal-32117832-8,chalandri,32117832,Νιρβάνα,residential,41.9,forward,south-west,north-east,0.76,1.07,0.94,1.07,,2019-01-06,outline,medium
+chal-32117832-9,chalandri,32117832,Νιρβάνα,residential,42.1,forward,south-west,north-east,1.17,1.46,1.25,2.11,,2019-01-06,outline,medium
+chal-32117832-10,chalandri,32117832,Νιρβάνα,residential,55.2,forward,south-west,north-east,0.93,1.36,0.96,1.54,,2019-01-06,outline,medium
+chal-32117834-0,chalandri,32117834,Καρδίτσας,residential,45.4,forward,south-east,north-west,1.12,0.87,1.39,1.93,,2026-06-22,outline,medium
+chal-32117834-1,chalandri,32117834,Καρδίτσας,residential,45.4,forward,south-east,north-west,0.9,0.82,1.39,1.93,,2026-06-22,outline,medium
+chal-32117834-2,chalandri,32117834,Καρδίτσας,residential,45.4,forward,south-east,north-west,0.73,0.76,0.92,0.8,,2026-06-22,outline,medium
+chal-32117834-3,chalandri,32117834,Καρδίτσας,residential,58.8,forward,south-east,north-west,1.01,0.97,1.23,0.97,,2026-06-22,outline,medium
+chal-32117834-4,chalandri,32117834,Καρδίτσας,residential,58.5,forward,south-east,north-west,1.16,0.96,1.17,0.97,,2026-06-22,outline,medium
+chal-32117834-5,chalandri,32117834,Καρδίτσας,residential,58.5,forward,south-east,north-west,1.18,0.96,2.27,1.13,,2026-06-22,outline,medium
+chal-32117872-0,chalandri,32117872,Κεφαλληνίας,residential,33.8,forward,west,east,1.58,0.97,1.79,2.47,,2019-01-11,outline,medium
+chal-32117872-1,chalandri,32117872,Κεφαλληνίας,residential,34.5,forward,north-west,south-east,,1.1,,1.43,,2019-01-11,outline,medium
+chal-32117872-2,chalandri,32117872,Κεφαλληνίας,residential,34.5,forward,north-west,south-east,1.15,1.32,1.16,1.43,,2019-01-11,outline,medium
+chal-32117872-3,chalandri,32117872,Κεφαλληνίας,residential,43.6,forward,north-west,south-east,0.98,1.16,1.15,1.16,,2019-01-11,outline,medium
+chal-32117872-4,chalandri,32117872,Κεφαλληνίας,residential,43.6,forward,north-west,south-east,1.05,1.16,1.15,1.16,,2019-01-11,outline,medium
+chal-32117872-5,chalandri,32117872,Κεφαλληνίας,residential,43.6,forward,north-west,south-east,1.14,1.16,1.18,1.16,,2019-01-11,outline,medium
+chal-32117873-0,chalandri,32117873,Παξών,residential,38.3,,south-west,north-east,0.88,0.96,0.88,1.36,,2019-01-11,outline,medium
+chal-32117873-1,chalandri,32117873,Παξών,residential,38.3,,south-west,north-east,0.89,0.9,0.89,1.05,,2019-01-11,outline,medium
+chal-32117887-0,chalandri,32117887,Κύθνου,residential,53.8,forward,south-east,north-west,0.69,1.14,1.14,2.31,,2019-01-14,outline,medium
+chal-32117887-1,chalandri,32117887,Κύθνου,residential,53.8,forward,south-east,north-west,0.9,1.14,1.08,1.15,,2019-01-14,outline,medium
+chal-32117887-2,chalandri,32117887,Κύθνου,residential,53.8,forward,south-east,north-west,1.13,1.14,1.35,1.14,,2019-01-14,outline,medium
+chal-32117887-3,chalandri,32117887,Κύθνου,residential,54.8,forward,south-east,north-west,1.02,1.04,1.05,1.04,,2019-01-14,outline,medium
+chal-32117887-4,chalandri,32117887,Κύθνου,residential,54.8,forward,south-east,north-west,0.96,1.04,1,1.04,,2019-01-14,outline,medium
+chal-32118195-0,chalandri,32118195,Ζωοδόχου Πηγής,tertiary,55.4,forward,east,west,,,,,,2026-04-17,unknown,
+chal-32118265-0,chalandri,32118265,Αριστοφάνους,tertiary,35.3,forward,west,east,1.83,2.01,2.26,2.04,,2026-02-20,outline,medium
+chal-32118265-1,chalandri,32118265,Αριστοφάνους,tertiary,35.3,forward,west,east,2.11,2.05,2.26,2.07,,2026-02-20,outline,medium
+chal-32118265-2,chalandri,32118265,Αριστοφάνους,tertiary,44.4,forward,west,east,2.0,1.97,2.43,2,,2026-02-20,outline,medium
+chal-32118265-3,chalandri,32118265,Αριστοφάνους,tertiary,44.4,forward,west,east,2.24,1.91,3.97,2,,2026-02-20,outline,medium
+chal-32118272-0,chalandri,32118272,Σαχτούρη,residential,41.3,forward,north-east,south-west,1.92,1.66,1.97,1.79,,2019-01-15,outline,medium
+chal-32118272-1,chalandri,32118272,Σαχτούρη,residential,41.3,forward,north-east,south-west,1.85,1.77,2,1.79,,2019-01-15,outline,medium
+chal-32118272-2,chalandri,32118272,Σαχτούρη,residential,41.3,forward,north-east,south-west,2.13,1.72,2.32,1.79,,2019-01-15,outline,medium
+chal-32118272-3,chalandri,32118272,Σαχτούρη,residential,51.7,forward,north-east,south-west,2.02,1.61,2.19,1.96,,2019-01-15,outline,medium
+chal-32118272-4,chalandri,32118272,Σαχτούρη,residential,51.7,forward,north-east,south-west,1.91,1.9,2.19,1.96,,2019-01-15,outline,medium
+chal-32118272-5,chalandri,32118272,Σαχτούρη,residential,48.4,forward,north-east,south-west,1.97,1.85,2.14,2.25,,2019-01-15,outline,medium
+chal-32118272-6,chalandri,32118272,Σαχτούρη,residential,57.7,forward,north-east,south-west,2.14,1.75,2.52,1.96,,2019-01-15,outline,medium
+chal-32118295-0,chalandri,32118295,Γιαννιτσών,residential,30.1,,south-east,north-west,1.44,1.37,2.13,1.49,,2019-01-09,outline,medium
+chal-32118295-1,chalandri,32118295,Γιαννιτσών,residential,30.1,,south-east,north-west,1.71,1.59,1.83,2.59,,2019-01-09,outline,medium
+chal-32118469-0,chalandri,32118469,Σαρανταπόρου,residential,32.7,forward,north-east,south-west,1.2,1.42,2.11,1.95,,2022-02-12,outline,medium
+chal-32118469-1,chalandri,32118469,Σαρανταπόρου,residential,32.7,forward,north-east,south-west,1.2,1.23,1.77,1.95,,2022-02-12,outline,medium
+chal-32118469-2,chalandri,32118469,Σαρανταπόρου,residential,42.9,forward,north-east,south-west,1.15,1.1,1.54,1.95,,2022-02-12,outline,medium
+chal-32118469-3,chalandri,32118469,Σαρανταπόρου,residential,42.9,forward,north,south,1.14,1.24,1.39,1.95,,2022-02-12,outline,medium
+chal-32118469-4,chalandri,32118469,Σαρανταπόρου,residential,42.9,forward,north,south,1.13,1.05,1.39,2.45,,2022-02-12,outline,medium
+chal-32118469-5,chalandri,32118469,Σαρανταπόρου,residential,17.5,forward,north,south,1.24,,1.39,,,2022-02-12,outline,medium
+chal-32118469-6,chalandri,32118469,Σαρανταπόρου,residential,50.4,forward,north,south,1.39,1.39,2.57,3.09,,2022-02-12,outline,medium
+chal-32118469-7,chalandri,32118469,Σαρανταπόρου,residential,50.4,forward,north-west,south-east,0.89,2.29,2.09,3.09,,2022-02-12,outline,medium
+chal-32118493-0,chalandri,32118493,Κιλκίς,residential,37.8,,north-west,south-east,1.85,1.97,2.52,2.05,,2019-01-15,outline,medium
+chal-32118493-1,chalandri,32118493,Κιλκίς,residential,37.8,,north-west,south-east,1.9,2.03,2.26,2.05,,2019-01-15,outline,medium
+chal-32118493-2,chalandri,32118493,Κιλκίς,residential,49.2,,north-west,south-east,2.18,2.07,2.27,2.19,,2019-01-15,outline,medium
+chal-32118493-3,chalandri,32118493,Κιλκίς,residential,49.2,,north-west,south-east,2.23,1.82,2.28,2.17,,2019-01-15,outline,medium
+chal-32118521-0,chalandri,32118521,Ρήγα Φεραίου,residential,40.5,,north-west,south-east,2.28,1.91,2.42,1.94,,2021-12-23,outline,medium
+chal-32118521-1,chalandri,32118521,Ρήγα Φεραίου,residential,40.5,,north-west,south-east,2.26,1.88,2.42,1.94,,2021-12-23,outline,medium
+chal-32118521-2,chalandri,32118521,Ρήγα Φεραίου,residential,36.5,,north-west,south-east,2.02,2.05,2.25,2.11,,2021-12-23,outline,medium
+chal-32118521-3,chalandri,32118521,Ρήγα Φεραίου,residential,36.5,,north-west,south-east,1.75,1.94,2.16,2.11,,2021-12-23,outline,medium
+chal-32118521-4,chalandri,32118521,Ρήγα Φεραίου,residential,41.9,,north-west,south-east,1.44,2.04,1.71,2.08,,2021-12-23,outline,medium
+chal-32118521-5,chalandri,32118521,Ρήγα Φεραίου,residential,41.9,,north-west,south-east,1.85,1.99,2.22,2.07,,2021-12-23,outline,medium
+chal-32134315-0,chalandri,32134315,Σαλαμίνας,residential,49.5,forward,north-east,south-west,2.09,2.24,3.09,2.48,,2019-02-15,outline,medium
+chal-32134315-1,chalandri,32134315,Σαλαμίνας,residential,49.5,forward,north-east,south-west,2.11,2.6,2.12,2.77,,2019-02-15,outline,medium
+chal-32134315-2,chalandri,32134315,Σαλαμίνας,residential,43.1,forward,north-east,south-west,1.97,1.75,2.1,1.99,,2019-02-15,outline,medium
+chal-32134315-3,chalandri,32134315,Σαλαμίνας,residential,43.1,forward,north-east,south-west,2.06,1.93,2.1,1.99,,2019-02-15,outline,medium
+chal-32134315-4,chalandri,32134315,Σαλαμίνας,residential,50.7,forward,north-east,south-west,2.11,2.05,2.26,2.1,,2019-02-15,outline,medium
+chal-32134315-5,chalandri,32134315,Σαλαμίνας,residential,50.7,forward,north-east,south-west,2.24,2.11,2.47,2.13,,2019-02-15,outline,medium
+chal-32134315-6,chalandri,32134315,Σαλαμίνας,residential,53.8,forward,north,south,2.22,1.73,2.76,1.84,,2019-02-15,outline,medium
+chal-32134315-7,chalandri,32134315,Σαλαμίνας,residential,53.8,forward,north,south,2.55,1.46,2.76,1.84,,2019-02-15,outline,medium
+chal-32134315-8,chalandri,32134315,Σαλαμίνας,residential,42.6,forward,north,south,2.26,2.26,2.74,2.26,,2019-02-15,outline,medium
+chal-32134315-9,chalandri,32134315,Σαλαμίνας,residential,42.6,forward,north,south,2.49,2.22,2.74,2.25,,2019-02-15,outline,medium
+chal-32491970-3,chalandri,32491970,Νεφέλης,residential,35.5,forward,south,north,1.94,1.85,4.97,4.82,,2022-04-30,outline,medium
+chal-32491970-4,chalandri,32491970,Νεφέλης,residential,41.8,forward,south,north,2.0,1.91,2.06,1.94,,2022-04-30,outline,medium
+chal-32491970-5,chalandri,32491970,Νεφέλης,residential,41.8,forward,south,north,2.02,1.85,2.11,1.93,,2022-04-30,outline,medium
+chal-32491970-6,chalandri,32491970,Νεφέλης,residential,41.8,forward,south,north,2.06,1.89,2.11,1.94,,2022-04-30,outline,medium
+chal-32491970-7,chalandri,32491970,Νεφέλης,residential,47.7,forward,south,north,2.19,2.06,2.31,2.52,,2022-04-30,outline,medium
+chal-32491970-8,chalandri,32491970,Νεφέλης,residential,54.7,forward,south,north,1.42,,2.24,,,2022-04-30,outline,medium
+chal-56253639-0,chalandri,56253639,Πανδώρας,residential,58.1,forward,north,south,,,,,,2026-09-09,unknown,
+chal-56253639-1,chalandri,56253639,Πανδώρας,residential,58.1,forward,north,south,,,,,,2026-09-09,unknown,
+chal-56253639-2,chalandri,56253639,Πανδώρας,residential,42.6,forward,north,south,0.61,1.07,3.68,2.35,,2026-09-09,outline,medium
+chal-56253639-3,chalandri,56253639,Πανδώρας,residential,42.6,forward,north,south,0.25,1.09,2.35,2.35,,2026-09-09,outline,medium
+chal-56253639-4,chalandri,56253639,Πανδώρας,residential,54.7,forward,north,south,1.76,1.47,4.13,1.54,,2026-09-09,outline,medium
+chal-56253789-0,chalandri,56253789,Βραχείας,residential,56.7,,north-east,south-west,,,,,,2019-01-15,unknown,
+chal-56253792-0,chalandri,56253792,Φρύνης,residential,53.4,,north-west,south-east,0.68,1.38,2.13,2.13,,2019-01-06,outline,medium
+chal-56253792-1,chalandri,56253792,Φρύνης,residential,40.6,,north-west,south-east,1.11,0.85,1.4,1.16,,2019-01-06,outline,medium
+chal-56253792-2,chalandri,56253792,Φρύνης,residential,40.6,,north-west,south-east,1.23,0.89,1.29,0.99,,2019-01-06,outline,medium
+chal-56253795-0,chalandri,56253795,Πάροδος,residential,54.4,,east,west,0.71,0.76,0.8,2.05,,2024-06-22,outline,medium
+chal-56253796-0,chalandri,56253796,Λαχανά,residential,39.1,,south-east,north-west,0.53,1.85,1.96,2.25,,2019-01-11,outline,medium
+chal-56253796-1,chalandri,56253796,Λαχανά,residential,39.1,,south-east,north-west,0.49,1.32,2.02,1.7,,2019-01-11,outline,medium
+chal-56253796-2,chalandri,56253796,Λαχανά,residential,44.2,,south-east,north-west,,1.2,,2.33,,2019-01-11,outline,medium
+chal-56253796-3,chalandri,56253796,Λαχανά,residential,44.2,,south-east,north-west,,0.88,,1.03,,2019-01-11,outline,medium
+chal-56253796-4,chalandri,56253796,Λαχανά,residential,42.8,,south-east,north-west,1.15,1.12,1.46,1.38,,2019-01-11,outline,medium
+chal-56253796-5,chalandri,56253796,Λαχανά,residential,42.8,,south-east,north-west,1.16,1.14,1.54,1.77,,2019-01-11,outline,medium
+chal-56253829-1,chalandri,56253829,Σαρανταπόρου,tertiary,41.9,forward,north,south,,,,,,2019-06-17,unknown,
+chal-56383635-0,chalandri,56383635,Λαμίας,pedestrian,41.7,,north-west,south-east,,,,,,2011-02-07,unknown,
+chal-56383635-2,chalandri,56383635,Λαμίας,pedestrian,41.7,,north-west,south-east,,,,,,2011-02-07,unknown,
+chal-56383636-2,chalandri,56383636,Αιγίου,pedestrian,45.2,,north-west,south-east,,,,,,2011-02-07,unknown,
+chal-56383637-0,chalandri,56383637,Κερκύρας,residential,44.1,forward,south,north,0.94,1.45,1.47,2.11,,2026-06-27,outline,medium
+chal-56383637-1,chalandri,56383637,Κερκύρας,residential,44.1,forward,south-east,north-west,0.84,0.81,1.38,0.81,,2026-06-27,outline,medium
+chal-56383637-2,chalandri,56383637,Κερκύρας,residential,48.7,forward,south-east,north-west,1.14,0.81,1.27,0.81,,2026-06-27,outline,medium
+chal-56383638-0,chalandri,56383638,Κερκύρας,residential,21.7,forward,north-east,south-west,1.37,1.32,1.38,1.34,,2026-10-08,outline,medium
+chal-56383641-0,chalandri,56383641,Σαρανταπόρου,residential,18.7,,north-east,south-west,1.03,1.14,1.14,1.13,,2021-08-16,outline,medium
+chal-98638873-0,chalandri,98638873,Μπιζανίου,residential,51.6,forward,south,north,1.42,1.49,2.09,1.52,,2022-02-12,outline,medium
+chal-98638873-1,chalandri,98638873,Μπιζανίου,residential,51.6,forward,south,north,1.37,1.29,1.44,1.52,,2022-02-12,outline,medium
+chal-98638873-2,chalandri,98638873,Μπιζανίου,residential,51.6,forward,south,north,1.31,1.54,1.46,1.8,,2022-02-12,outline,medium
+chal-98638873-3,chalandri,98638873,Μπιζανίου,residential,51.6,forward,south-west,north-east,1.46,1.56,1.46,1.8,,2022-02-12,outline,medium
+chal-98638873-4,chalandri,98638873,Μπιζανίου,residential,51.3,forward,south-west,north-east,1.38,1.71,1.38,1.77,,2022-02-12,outline,medium
+chal-98649887-0,chalandri,98649887,Κύμης,residential,44.6,,north-west,south-east,0.47,0.39,0.47,0.39,,2019-01-11,outline,medium
+chal-98649887-1,chalandri,98649887,Κύμης,residential,44.6,,north-west,south-east,0.47,0.39,1.34,1.13,,2019-01-11,outline,medium
+chal-107543882-0,chalandri,107543882,Αριστοτέλους,tertiary,43.2,,east,west,,2.04,,2.83,,2026-01-09,outline,medium
+chal-107543882-1,chalandri,107543882,Αριστοτέλους,tertiary,43.2,,east,west,,1.66,,2.22,,2026-01-09,outline,medium
+chal-107543882-2,chalandri,107543882,Αριστοτέλους,tertiary,40.1,,east,west,,2.68,,2.98,,2026-01-09,outline,medium
+chal-107543882-3,chalandri,107543882,Αριστοτέλους,tertiary,40.1,,east,west,,2.7,,2.73,,2026-01-09,outline,medium
+chal-107543882-4,chalandri,107543882,Αριστοτέλους,tertiary,58.5,,east,west,,2.72,,4.13,,2026-01-09,outline,medium
+chal-107543882-5,chalandri,107543882,Αριστοτέλους,tertiary,33.1,,east,west,,2.21,,2.3,,2026-01-09,outline,medium
+chal-107543882-6,chalandri,107543882,Αριστοτέλους,tertiary,33.1,,east,west,,2.25,,2.3,,2026-01-09,outline,medium
+chal-107543882-7,chalandri,107543882,Αριστοτέλους,tertiary,40.3,,east,west,,2.12,,4.97,,2026-01-09,outline,medium
+chal-107543882-8,chalandri,107543882,Αριστοτέλους,tertiary,40.3,,east,west,,1.73,,4.97,,2026-01-09,outline,medium
+chal-107543882-9,chalandri,107543882,Αριστοτέλους,tertiary,32.3,,east,west,,2.0,,2.14,,2026-01-09,outline,medium
+chal-107543882-10,chalandri,107543882,Αριστοτέλους,tertiary,41.1,,east,west,,2.01,,2.14,,2026-01-09,outline,medium
+chal-107543882-11,chalandri,107543882,Αριστοτέλους,tertiary,41.1,,east,west,,1.88,,2.14,,2026-01-09,outline,medium
+chal-107667652-0,chalandri,107667652,Ψαρών,tertiary,45.5,forward,north-east,south-west,1.8,2.03,1.84,2.22,,2020-10-31,outline,medium
+chal-107667652-1,chalandri,107667652,Ψαρών,tertiary,39.2,forward,north-east,south-west,1.85,1.89,1.89,1.91,,2020-10-31,outline,medium
+chal-107667652-2,chalandri,107667652,Ψαρών,tertiary,39.2,forward,north-east,south-west,1.9,1.9,1.95,1.91,,2020-10-31,outline,medium
+chal-107667775-0,chalandri,107667775,Ζωοδόχου Πηγής,tertiary,13.3,,west,east,,,,,,2019-01-08,unknown,
+chal-107667945-0,chalandri,107667945,Σοφοκλή Βενιζέλου,tertiary,27.2,forward,east,west,1.95,2.04,2.1,2.19,,2025-07-31,outline,medium
+chal-107667945-1,chalandri,107667945,Σοφοκλή Βενιζέλου,tertiary,46.5,forward,east,west,1.9,1.97,2,2.4,,2025-07-31,outline,medium
+chal-107667945-2,chalandri,107667945,Σοφοκλή Βενιζέλου,tertiary,33.5,forward,east,west,,3.55,,3.93,,2025-07-31,outline,medium
+chal-107667945-3,chalandri,107667945,Σοφοκλή Βενιζέλου,tertiary,40.1,forward,east,west,2.05,1.69,2.19,1.87,,2025-07-31,outline,medium
+chal-107667945-4,chalandri,107667945,Σοφοκλή Βενιζέλου,tertiary,40.1,forward,east,west,2.08,1.34,2.74,2.66,,2025-07-31,outline,medium
+chal-107667945-5,chalandri,107667945,Σοφοκλή Βενιζέλου,tertiary,31.7,forward,east,west,1.75,2.05,1.83,2.34,,2025-07-31,outline,medium
+chal-107667945-6,chalandri,107667945,Σοφοκλή Βενιζέλου,tertiary,31.7,forward,east,west,1.8,2.14,1.83,2.34,,2025-07-31,outline,medium
+chal-107668042-1,chalandri,107668042,Παναγίας Μαρμαριώτισας,residential,41.5,,east,west,,,,,,2021-03-19,unknown,
+chal-107668226-0,chalandri,107668226,Σαρανταπόρου,residential,32.7,forward,north,south,2.67,2.48,2.76,2.56,,2021-12-27,outline,medium
+chal-107668226-1,chalandri,107668226,Σαρανταπόρου,residential,32.7,forward,north,south,2.41,2.3,2.59,2.56,,2021-12-27,outline,medium
+chal-107668226-2,chalandri,107668226,Σαρανταπόρου,residential,22.5,forward,north-east,south-west,2.07,2.24,2.59,2.31,,2021-12-27,outline,medium
+chal-107668226-3,chalandri,107668226,Σαρανταπόρου,residential,53.5,forward,east,west,1.52,0.46,1.68,2.31,,2021-12-27,outline,medium
+chal-135783562-0,chalandri,135783562,Περικλέους,residential,40.6,forward,north-west,south-east,1.92,1.88,1.92,2.26,,2019-01-11,outline,medium
+chal-135783562-1,chalandri,135783562,Περικλέους,residential,54.8,forward,north-west,south-east,1.88,1.79,1.89,1.88,,2019-01-11,outline,medium
+chal-135783562-2,chalandri,135783562,Περικλέους,residential,56.4,forward,north-west,south-east,2.09,1.93,2.2,1.95,,2019-01-11,outline,medium
+chal-135783562-3,chalandri,135783562,Περικλέους,residential,56.4,forward,north-west,south-east,2.19,1.87,2.26,1.95,,2019-01-11,outline,medium
+chal-135783563-0,chalandri,135783563,Περικλέους,residential,43.2,forward,north-west,south-east,2.35,1.92,2.48,1.96,,2025-09-15,outline,medium
+chal-135783563-1,chalandri,135783563,Περικλέους,residential,43.2,forward,north-west,south-east,2.25,1.92,2.48,1.96,,2025-09-15,outline,medium
+chal-135783563-2,chalandri,135783563,Περικλέους,residential,39.1,forward,north-west,south-east,2.28,1.82,2.39,2.28,,2025-09-15,outline,medium
+chal-135783563-3,chalandri,135783563,Περικλέους,residential,39.1,forward,north-west,south-east,2.35,2.04,2.39,2.12,,2025-09-15,outline,medium
+chal-135783563-4,chalandri,135783563,Περικλέους,residential,36.8,forward,north-west,south-east,2.02,2.26,2.12,2.37,,2025-09-15,outline,medium
+chal-135783563-5,chalandri,135783563,Περικλέους,residential,36.8,forward,north-west,south-east,1.87,2.26,2.12,2.37,,2025-09-15,outline,medium
+chal-135783563-6,chalandri,135783563,Περικλέους,residential,43.5,forward,north-west,south-east,2.06,1.94,2.1,1.94,,2025-09-15,outline,medium
+chal-135783563-7,chalandri,135783563,Περικλέους,residential,43.5,forward,north-west,south-east,2.09,1.94,2.1,2.02,,2025-09-15,outline,medium
+chal-135783563-8,chalandri,135783563,Περικλέους,residential,34.5,forward,north-west,south-east,2.02,1.69,2.07,2.05,,2025-09-15,outline,medium
+chal-135783563-9,chalandri,135783563,Περικλέους,residential,34.5,forward,north-west,south-east,1.99,1.53,2.02,1.72,,2025-09-15,outline,medium
+chal-135783563-10,chalandri,135783563,Περικλέους,residential,40.0,forward,north-west,south-east,1.87,2.19,2.47,2.29,,2025-09-15,outline,medium
+chal-135783563-11,chalandri,135783563,Περικλέους,residential,40.0,forward,north-west,south-east,1.86,2.28,2.47,2.29,,2025-09-15,outline,medium
+chal-135783627-0,chalandri,135783627,Περικλέους,residential,30.2,forward,south-east,north-west,2.0,2.04,2.11,2.71,,2021-03-19,outline,medium
+chal-135783627-1,chalandri,135783627,Περικλέους,residential,30.2,forward,south-east,north-west,2.08,1.94,2.11,2.71,,2021-03-19,outline,medium
+chal-135783732-0,chalandri,135783732,Σοφοκλή Βενιζέλου,tertiary,21.7,,north-west,south-east,1.31,,1.45,,,2026-04-17,outline,medium
+chal-135783732-1,chalandri,135783732,Σοφοκλή Βενιζέλου,tertiary,32.2,,north-west,south-east,0.81,,1.18,,,2026-04-17,outline,medium
+chal-135783732-2,chalandri,135783732,Σοφοκλή Βενιζέλου,tertiary,32.2,,north-west,south-east,0.85,,1.63,,,2026-04-17,outline,medium
+chal-135783732-3,chalandri,135783732,Σοφοκλή Βενιζέλου,tertiary,31.3,,north-west,south-east,1.97,,2.11,,,2026-04-17,outline,medium
+chal-135783732-4,chalandri,135783732,Σοφοκλή Βενιζέλου,tertiary,31.3,,north-west,south-east,1.6,,2.64,,,2026-04-17,outline,medium
+chal-135783732-5,chalandri,135783732,Σοφοκλή Βενιζέλου,tertiary,43.4,,north-west,south-east,1.38,,2.64,,,2026-04-17,outline,medium
+chal-305446705-11,chalandri,305446705,Ψαρών,tertiary,38.2,forward,south,north,2.18,1.94,2.21,1.95,,2024-11-04,outline,medium
+chal-305446705-12,chalandri,305446705,Ψαρών,tertiary,38.2,forward,south,north,2.1,1.97,2.14,2.03,,2024-11-04,outline,medium
+chal-305446705-13,chalandri,305446705,Ψαρών,tertiary,51.9,forward,south,north,2.0,2.01,2.05,2.03,,2024-11-04,outline,medium
+chal-305446705-14,chalandri,305446705,Ψαρών,tertiary,41.5,forward,south,north,1.8,2.04,2.34,2.22,,2024-11-04,outline,medium
+chal-305446705-15,chalandri,305446705,Ψαρών,tertiary,41.5,forward,south,north,1.87,1.89,2.29,2.22,,2024-11-04,outline,medium
+chal-305446705-16,chalandri,305446705,Ψαρών,tertiary,41.5,forward,south,north,2.06,2.07,2.29,2.18,,2024-11-04,outline,medium
+chal-364904405-0,chalandri,364904405,Χίου,residential,28.3,,north-east,south-west,2.69,,2.9,,,2019-09-26,outline,medium
+chal-364904405-1,chalandri,364904405,Χίου,residential,59.6,,north,south,2.66,,2.9,,,2019-09-26,outline,medium
+chal-364904405-2,chalandri,364904405,Χίου,residential,30.0,,north,south,2.18,,2.47,,,2019-09-26,outline,medium
+chal-365103625-0,chalandri,365103625,Σαλαμίνας,residential,51.8,forward,north-east,south-west,2.2,2.14,4.97,2.17,,2026-09-09,outline,medium
+chal-365103626-0,chalandri,365103626,Νίκης,residential,36.6,,west,east,3.57,3.63,4.97,4.97,,2019-01-11,outline,medium
+chal-365103626-1,chalandri,365103626,Νίκης,residential,36.6,,west,east,3.5,3.52,4.97,4.97,,2019-01-11,outline,medium
+chal-415354145-0,chalandri,415354145,Νίκης,residential,43.6,forward,south-east,north-west,,1.57,,1.62,,2019-01-15,outline,medium
+chal-415354145-1,chalandri,415354145,Νίκης,residential,40.3,forward,south-east,north-west,1.38,1.53,1.5,1.58,,2019-01-15,outline,medium
+chal-415354145-2,chalandri,415354145,Νίκης,residential,40.3,forward,south-east,north-west,1.49,1.48,1.55,1.64,,2019-01-15,outline,medium
+chal-415354146-0,chalandri,415354146,Σαρανταπόρου,tertiary,45.1,forward,south,north,,1.85,,2.08,,2019-01-08,outline,medium
+chal-415354146-1,chalandri,415354146,Σαρανταπόρου,tertiary,45.1,forward,south-east,north-west,,1.88,,2.08,,2019-01-08,outline,medium
+chal-415354146-2,chalandri,415354146,Σαρανταπόρου,tertiary,22.3,forward,south-east,north-west,,1.99,,2.08,,2019-01-08,outline,medium
+chal-415354146-3,chalandri,415354146,Σαρανταπόρου,tertiary,51.3,forward,south-east,north-west,,1.79,,2.68,,2019-01-08,outline,medium
+chal-415354146-4,chalandri,415354146,Σαρανταπόρου,tertiary,32.8,forward,south,north,,1.73,,2.13,,2019-01-08,outline,medium
+chal-415354149-0,chalandri,415354149,Σαρανταπόρου,tertiary,15.6,forward,south-west,north-east,,1.58,,2.13,,2019-01-08,outline,medium
+chal-415354149-1,chalandri,415354149,Σαρανταπόρου,tertiary,31.2,forward,south-west,north-east,,1.61,,1.94,,2019-01-08,outline,medium
+chal-415354152-0,chalandri,415354152,Σαρανταπόρου,tertiary,43.5,forward,south,north,,1.25,,1.48,,2019-01-08,outline,medium
+chal-415354152-1,chalandri,415354152,Σαρανταπόρου,tertiary,43.5,forward,south,north,,1.4,,1.9,,2019-01-08,outline,medium
+chal-415824838-0,chalandri,415824838,Ιωάννου Αποστολόπουλου,tertiary,22.6,forward,east,west,,,,,,2021-03-19,unknown,
+chal-415824841-0,chalandri,415824841,Ιωάννου Αποστολόπουλου,tertiary,30.7,forward,north-west,south-east,,2.25,,2.46,,2019-01-09,outline,medium
+chal-416782958-0,chalandri,416782958,Σαρανταπόρου,residential,56.3,,north-east,south-west,1.28,0.91,2.77,1.38,,2021-03-19,outline,medium
+chal-416782958-1,chalandri,416782958,Σαρανταπόρου,residential,38.1,,north-east,south-west,0.87,1.28,1.34,1.34,,2021-03-19,outline,medium
+chal-427579362-0,chalandri,427579362,Παπανικολή,secondary,41.0,forward,north,south,,2.71,,2.97,,2026-09-15,outline,medium
+chal-427579362-1,chalandri,427579362,Παπανικολή,secondary,41.0,forward,north,south,,2.78,,2.97,,2026-09-15,outline,medium
+chal-427579362-2,chalandri,427579362,Παπανικολή,secondary,41.0,forward,north,south,,2.91,,2.97,,2026-09-15,outline,medium
+chal-427579363-0,chalandri,427579363,Αριστοτέλους,tertiary,18.0,,east,west,,,,,,2024-06-12,unknown,
+chal-464316101-0,chalandri,464316101,Εθνικής Αντιστάσεως,secondary,47.2,,south-east,north-west,1.5,,1.71,,,2019-05-11,outline,medium
+chal-464316102-0,chalandri,464316102,Εθνικής Αντιστάσεως,secondary,28.8,,south-east,north-west,1.78,,1.9,,,2020-07-09,outline,medium
+chal-464316103-0,chalandri,464316103,Εθνικής Αντιστάσεως,secondary,35.5,,south-east,north-west,1.36,,3,,,2025-08-26,outline,medium
+chal-464316103-1,chalandri,464316103,Εθνικής Αντιστάσεως,secondary,35.5,,south-east,north-west,1.42,,1.8,,,2025-08-26,outline,medium
+chal-464316104-0,chalandri,464316104,Παπανικολή,secondary,28.3,forward,north-east,south-west,,5.1,,5.93,,2024-08-06,outline,medium
+chal-638130174-0,chalandri,638130174,Μπιζανίου,residential,48.4,forward,north-east,south-west,1.37,1.22,1.45,2.77,,2020-10-31,outline,medium
+chal-638130174-1,chalandri,638130174,Μπιζανίου,residential,48.4,forward,north-east,south-west,1.29,1.22,1.66,1.22,,2020-10-31,outline,medium
+chal-638130174-2,chalandri,638130174,Μπιζανίου,residential,48.4,forward,north-east,south-west,1.5,1.22,1.66,1.69,,2020-10-31,outline,medium
+chal-660659141-0,chalandri,660659141,Εθνικής Αντιστάσεως,secondary,51.5,,south-east,north-west,1.06,,2.54,,,2020-03-06,outline,medium
+chal-661560885-0,chalandri,661560885,Ιωάννου Αποστολόπουλου,tertiary,30.3,,south-east,north-west,2.4,,2.4,,,2019-01-22,outline,medium
+chal-661560886-0,chalandri,661560886,Ιωάννου Αποστολόπουλου,tertiary,11.2,,south-east,north-west,2.74,,2.85,,,2022-02-09,outline,medium
+chal-661560886-1,chalandri,661560886,Ιωάννου Αποστολόπουλου,tertiary,31.9,,south-east,north-west,2.3,,2.36,,,2022-02-09,outline,medium
+chal-661560886-2,chalandri,661560886,Ιωάννου Αποστολόπουλου,tertiary,31.9,,south-east,north-west,2.39,,2.4,,,2022-02-09,outline,medium
+chal-661560886-3,chalandri,661560886,Ιωάννου Αποστολόπουλου,tertiary,45.2,,south-east,north-west,2.4,,2.4,,,2022-02-09,outline,medium
+chal-661560886-4,chalandri,661560886,Ιωάννου Αποστολόπουλου,tertiary,45.2,,south-east,north-west,2.4,,2.4,,,2022-02-09,outline,medium
+chal-661849911-0,chalandri,661849911,Εθνικής Αντιστάσεως,secondary,43.3,,south-east,north-west,1.43,,2.1,,,2026-03-26,outline,medium
+chal-661849911-1,chalandri,661849911,Εθνικής Αντιστάσεως,secondary,43.3,,south-east,north-west,1.03,,3.09,,,2026-03-26,outline,medium
+chal-661849911-2,chalandri,661849911,Εθνικής Αντιστάσεως,secondary,40.4,,south-east,north-west,2.12,,2.38,,,2026-03-26,outline,medium
+chal-661849911-3,chalandri,661849911,Εθνικής Αντιστάσεως,secondary,40.4,,south-east,north-west,1.53,,2.38,,,2026-03-26,outline,medium
+chal-661849911-4,chalandri,661849911,Εθνικής Αντιστάσεως,secondary,27.7,,south-east,north-west,1.18,,1.24,,,2026-03-26,outline,medium
+chal-663540049-0,chalandri,663540049,Νίκης,residential,39.8,forward,south-east,north-west,1.4,1.45,2.68,1.52,,2019-01-15,outline,medium
+chal-663540051-0,chalandri,663540051,Νίκης,residential,33.5,forward,south-east,north-west,,,,,,2019-01-15,unknown,
+chal-663540051-1,chalandri,663540051,Νίκης,residential,33.5,forward,south-east,north-west,1.38,1.37,1.44,1.46,,2019-01-15,outline,medium
+chal-663540052-0,chalandri,663540052,Σαλαμίνας,residential,42.5,forward,north,south,0.85,1.06,2.39,2.07,,2019-05-11,outline,medium
+chal-663540052-1,chalandri,663540052,Σαλαμίνας,residential,42.5,forward,north,south,2.36,2.05,2.65,2.07,,2019-05-11,outline,medium
+chal-663540052-2,chalandri,663540052,Σαλαμίνας,residential,42.5,forward,north,south,2.52,2.06,2.65,2.07,,2019-05-11,outline,medium
+chal-663540054-0,chalandri,663540054,Φιλικής Εταιρείας,residential,30.5,forward,south-west,north-east,1.51,1.31,2.68,1.78,,2020-09-15,outline,medium
+chal-663540054-1,chalandri,663540054,Φιλικής Εταιρείας,residential,45.8,forward,south-west,north-east,1.37,1.26,1.73,1.28,,2020-09-15,outline,medium
+chal-663540054-2,chalandri,663540054,Φιλικής Εταιρείας,residential,37.8,forward,south,north,1.62,1.49,1.68,1.6,,2020-09-15,outline,medium
+chal-663540054-3,chalandri,663540054,Φιλικής Εταιρείας,residential,34.4,forward,south,north,1.64,1.19,1.81,1.4,,2020-09-15,outline,medium
+chal-663540054-4,chalandri,663540054,Φιλικής Εταιρείας,residential,34.4,forward,south,north,1.39,1.21,1.81,1.4,,2020-09-15,outline,medium
+chal-663540054-5,chalandri,663540054,Φιλικής Εταιρείας,residential,53.3,forward,south-west,north-east,1.97,1.89,2.07,2.01,,2020-09-15,outline,medium
+chal-663540054-6,chalandri,663540054,Φιλικής Εταιρείας,residential,53.3,forward,south-west,north-east,2.07,1.83,2.07,2.07,,2020-09-15,outline,medium
+chal-663540054-7,chalandri,663540054,Φιλικής Εταιρείας,residential,53.3,forward,south-west,north-east,2.06,2.03,2.07,2.07,,2020-09-15,outline,medium
+chal-663540054-8,chalandri,663540054,Φιλικής Εταιρείας,residential,53.3,forward,south-west,north-east,2.05,2.03,2.25,2.07,,2020-09-15,outline,medium
+chal-663540054-9,chalandri,663540054,Φιλικής Εταιρείας,residential,49.4,forward,south-west,north-east,2.13,2.2,2.33,2.28,,2020-09-15,outline,medium
+chal-663540054-10,chalandri,663540054,Φιλικής Εταιρείας,residential,57.0,forward,south-west,north-east,2.04,2.19,2.15,2.21,,2020-09-15,outline,medium
+chal-663540054-11,chalandri,663540054,Φιλικής Εταιρείας,residential,57.0,forward,south-west,north-east,2.06,2.2,2.15,2.43,,2020-09-15,outline,medium
+chal-663540054-12,chalandri,663540054,Φιλικής Εταιρείας,residential,57.0,forward,south-west,north-east,1.99,2.08,2.15,2.43,,2020-09-15,outline,medium
+chal-663540054-13,chalandri,663540054,Φιλικής Εταιρείας,residential,50.6,forward,south-west,north-east,1.99,2.64,2.43,2.94,,2020-09-15,outline,medium
+chal-663540054-14,chalandri,663540054,Φιλικής Εταιρείας,residential,50.6,forward,south-west,north-east,1.67,2.74,1.91,2.94,,2020-09-15,outline,medium
+chal-663540056-0,chalandri,663540056,Σαχτούρη,residential,47.6,forward,north,south,1.72,1.66,1.89,1.96,,2019-02-15,outline,medium
+chal-663540056-1,chalandri,663540056,Σαχτούρη,residential,47.6,forward,north,south,1.64,1.5,1.89,1.63,,2019-02-15,outline,medium
+chal-663540056-2,chalandri,663540056,Σαχτούρη,residential,47.6,forward,north,south,1.41,1.37,2.22,1.73,,2019-02-15,outline,medium
+chal-663540057-0,chalandri,663540057,Σαχτούρη,residential,32.9,forward,north,south,1.7,1.76,1.78,1.99,,2026-09-09,outline,medium
+chal-663540057-1,chalandri,663540057,Σαχτούρη,residential,32.9,forward,north,south,1.79,1.91,1.85,1.99,,2026-09-09,outline,medium
+chal-663540057-2,chalandri,663540057,Σαχτούρη,residential,50.7,forward,north-east,south-west,1.69,1.54,1.89,1.57,,2026-09-09,outline,medium
+chal-663540057-3,chalandri,663540057,Σαχτούρη,residential,51.1,forward,north-east,south-west,1.88,1.24,1.89,1.43,,2026-09-09,outline,medium
+chal-670787571-0,chalandri,670787571,Σοφοκλή Βενιζέλου,tertiary,18.3,forward,east,west,1.84,,1.86,,,2025-07-31,outline,medium
+chal-670787571-1,chalandri,670787571,Σοφοκλή Βενιζέλου,tertiary,40.9,forward,east,west,1.97,1.85,2.28,1.86,,2025-07-31,outline,medium
+chal-670787571-2,chalandri,670787571,Σοφοκλή Βενιζέλου,tertiary,40.9,forward,east,west,1.9,1.84,2.12,1.86,,2025-07-31,outline,medium
+chal-670787574-0,chalandri,670787574,Σοφοκλή Βενιζέλου,tertiary,41.8,forward,south-east,north-west,1.65,2.19,1.7,2.23,,2025-07-31,outline,medium
+chal-670787574-1,chalandri,670787574,Σοφοκλή Βενιζέλου,tertiary,41.8,forward,south-east,north-west,1.69,2.06,2,2.23,,2025-07-31,outline,medium
+chal-701034603-0,chalandri,701034603,Εθνικής Αντιστάσεως,secondary,11.3,,south-east,north-west,1.71,,1.78,,,2019-07-02,outline,medium
+chal-728877601-0,chalandri,728877601,Χίου,residential,56.8,,north-east,south-west,2.36,,2.57,,,2019-09-26,outline,medium
+chal-728877601-1,chalandri,728877601,Χίου,residential,21.6,,north-east,south-west,2.53,,2.57,,,2019-09-26,outline,medium
+chal-728877601-2,chalandri,728877601,Χίου,residential,23.9,,north-east,south-west,2.6,,2.79,,,2019-09-26,outline,medium
+chal-728877602-0,chalandri,728877602,Ιθώμης,residential,44.2,forward,north-west,south-east,1.25,1.65,1.31,1.84,,2019-09-26,outline,medium
+chal-728877602-1,chalandri,728877602,Ιθώμης,residential,44.2,forward,north-west,south-east,1.13,1.26,1.2,1.59,,2019-09-26,outline,medium
+chal-728877604-0,chalandri,728877604,Σοφοκλή Βενιζέλου,tertiary,15.6,forward,east,west,1.75,,1.75,,,2025-07-31,outline,medium
+chal-728877604-1,chalandri,728877604,Σοφοκλή Βενιζέλου,tertiary,39.1,forward,east,west,2.36,2.09,3.11,2.15,,2025-07-31,outline,medium
+chal-728877604-2,chalandri,728877604,Σοφοκλή Βενιζέλου,tertiary,39.1,forward,east,west,2.24,2.0,2.34,2.15,,2025-07-31,outline,medium
+chal-728877605-0,chalandri,728877605,Ψαρών,tertiary,43.0,forward,south,north,2.16,2.12,2.33,2.44,,2019-09-26,outline,medium
+chal-728877605-1,chalandri,728877605,Ψαρών,tertiary,43.0,forward,south,north,2.0,1.97,2.33,2.44,,2019-09-26,outline,medium
+chal-728877605-2,chalandri,728877605,Ψαρών,tertiary,43.0,forward,south,north,1.74,2.01,2.33,2.2,,2019-09-26,outline,medium
+chal-1029660709-0,chalandri,1029660709,Ιωάννου Αποστολόπουλου,tertiary,53.7,,south-east,north-west,2.36,,2.76,,,2022-02-09,outline,medium
+chal-1029660709-1,chalandri,1029660709,Ιωάννου Αποστολόπουλου,tertiary,15.6,,south-east,north-west,3.13,,3.29,,,2022-02-09,outline,medium
+chal-1030811264-0,chalandri,1030811264,Μπιζανίου,residential,9.7,,south,north,,0.93,,1.52,,2022-02-12,outline,medium
+chal-1367066931-0,chalandri,1367066931,Αριστοφάνους,tertiary,48.9,forward,west,east,1.83,1.68,2.21,1.76,,2025-03-13,outline,medium
+chal-1367066931-1,chalandri,1367066931,Αριστοφάνους,tertiary,42.5,forward,west,east,1.5,0.85,1.8,1.58,,2025-03-13,outline,medium
+chal-1367066931-2,chalandri,1367066931,Αριστοφάνους,tertiary,42.5,forward,west,east,1.61,1.99,1.63,2.23,,2025-03-13,outline,medium
+chal-1367066931-3,chalandri,1367066931,Αριστοφάνους,tertiary,44.1,forward,west,east,1.98,1.91,2.21,2.08,,2025-03-13,outline,medium
+chal-1367066931-4,chalandri,1367066931,Αριστοφάνους,tertiary,33.6,forward,west,east,1.73,2.08,1.95,2.39,,2025-03-13,outline,medium
+chal-1367066932-0,chalandri,1367066932,Αριστοφάνους,tertiary,4.2,forward,west,east,,,,,,2025-03-13,unknown,
+chal-1367066932-1,chalandri,1367066932,Αριστοφάνους,tertiary,44.6,forward,west,east,2.01,2.03,2.02,2.39,,2025-03-13,outline,medium
+chal-1367066932-2,chalandri,1367066932,Αριστοφάνους,tertiary,44.6,forward,west,east,1.93,2.03,2.05,2.2,,2025-03-13,outline,medium
+chal-1367066932-3,chalandri,1367066932,Αριστοφάνους,tertiary,30.4,forward,west,east,2.36,1.9,2.56,3.68,,2025-03-13,outline,medium
+chal-1367066932-4,chalandri,1367066932,Αριστοφάνους,tertiary,30.4,forward,west,east,2.03,2.39,2.36,3.68,,2025-03-13,outline,medium
+chal-1500287581-0,chalandri,1500287581,Σοφοκλή Βενιζέλου,tertiary,31.5,,north-west,south-east,2.2,,2.47,,,2026-04-17,outline,medium
+chal-1500287581-1,chalandri,1500287581,Σοφοκλή Βενιζέλου,tertiary,34.6,,north-west,south-east,,,,,,2026-04-17,unknown,
+chal-1500287581-2,chalandri,1500287581,Σοφοκλή Βενιζέλου,tertiary,26.4,,north-west,south-east,1.32,,1.4,,,2026-04-17,outline,medium
+chal-1528452450-0,chalandri,1528452450,Χίου,residential,6.3,,north-east,south-west,,,,,,2026-06-11,unknown,
+chal-1561983250-0,chalandri,1561983250,Λευκάδος,residential,33.8,forward,north,south,0.5,1.0,0.93,1.34,,2026-09-24,outline,medium
+chal-1561983250-1,chalandri,1561983250,Λευκάδος,residential,33.8,forward,north,south,0.79,0.85,0.93,1.34,,2026-09-24,outline,medium

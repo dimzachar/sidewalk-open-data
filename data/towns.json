@@ -9,5 +9,6 @@
    "5": [[38.0190, 23.7345], 16],
    "6": [[38.0010, 23.7370], 16],
    "7": [[37.9925, 23.7560], 16]},
-  "bounds": [[37.935, 23.67], [38.045, 23.80]], "views": ["walk", "road"], "tools": [], "walk_classes": "metre", "about": "athens", "source": "athens", "surveyed": "2022", "download": "athens"}
+  "bounds": [[37.935, 23.67], [38.045, 23.80]], "views": ["walk", "road"], "tools": [], "walk_classes": "metre", "about": "athens", "source": "athens", "surveyed": "2022", "download": "athens"},
+ "chalandri": {"file": "chalandri", "start": [[38.0143, 23.7955], 16], "bounds": [[37.995, 23.77], [38.035, 23.82]], "views": ["walk"], "tools": [], "walk_classes": "outline", "about": "chalandri", "layer": "https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&request=GetCapabilities&version=2.0.0", "download": "chalandri"}
 }
