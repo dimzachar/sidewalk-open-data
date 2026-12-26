@@ -1,7 +1,7 @@
 [
  {
   "municipality": "Chania",
-  "municipality_el": "Χανίων",
+  "municipality_el": "Χανιά",
   "regional_unit": "Chania",
   "population_2021": 110646,
   "status": "ready",
@@ -62,7 +62,7 @@
  },
  {
   "municipality": "Central Corfu and Diapontia Islands",
-  "municipality_el": "Κεντρικής Κέρκυρας και Διαποντίων Νήσων",
+  "municipality_el": "Κεντρική Κέρκυρα και Διαπόντια Νησιά",
   "regional_unit": "Corfu",
   "population_2021": 65237,
   "status": "ready",
@@ -138,7 +138,7 @@
  },
  {
   "municipality": "Agios Nikolaos",
-  "municipality_el": "Αγίου Νικολάου",
+  "municipality_el": "Άγιος Νικόλαος",
   "regional_unit": "Lasithi",
   "population_2021": 26937,
   "status": "ready",
@@ -167,7 +167,7 @@
  },
  {
   "municipality": "Rethymno",
-  "municipality_el": "Ρεθύμνης",
+  "municipality_el": "Ρέθυμνο",
   "regional_unit": "Rethymno",
   "population_2021": 55636,
   "status": "picture",
@@ -243,7 +243,7 @@
  },
  {
   "municipality": "Argos-Mykines",
-  "municipality_el": "Άργους-Μυκηνών",
+  "municipality_el": "Άργος-Μυκήνες",
   "regional_unit": "Argolida",
   "population_2021": 40009,
   "status": "picture",
@@ -272,7 +272,7 @@
  },
  {
   "municipality": "Mykonos",
-  "municipality_el": "Μυκόνου",
+  "municipality_el": "Μύκονος",
   "regional_unit": "Mykonos",
   "population_2021": 9802,
   "status": "picture",
@@ -302,7 +302,7 @@
  },
  {
   "municipality": "Lemnos",
-  "municipality_el": "Λήμνου",
+  "municipality_el": "Λήμνος",
   "regional_unit": "Lemnos",
   "population_2021": 16458,
   "status": "picture",
@@ -331,7 +331,7 @@
  },
  {
   "municipality": "Kalamata",
-  "municipality_el": "Καλαμάτας",
+  "municipality_el": "Καλαμάτα",
   "regional_unit": "Messinia",
   "population_2021": 71894,
   "status": "planned only",
@@ -377,7 +377,7 @@
  },
  {
   "municipality": "Naxos and Small Cyclades",
-  "municipality_el": "Νάξου και Μικρών Κυκλάδων",
+  "municipality_el": "Νάξος και Μικρές Κυκλάδες",
   "regional_unit": "Naxos",
   "population_2021": 19812,
   "status": "summary only",
@@ -435,7 +435,7 @@
  },
  {
   "municipality": "West Lesvos",
-  "municipality_el": "Δυτικής Λέσβου",
+  "municipality_el": "Δυτική Λέσβος",
   "regional_unit": "Lesvos",
   "population_2021": 24783,
   "status": "unreachable",
@@ -465,7 +465,7 @@
  },
  {
   "municipality": "Corinth",
-  "municipality_el": "Κορινθίων",
+  "municipality_el": "Κόρινθος",
   "regional_unit": "Corinthia",
   "population_2021": 56437,
   "status": "unreachable",
@@ -508,7 +508,7 @@
  },
  {
   "municipality": "Chios",
-  "municipality_el": "Χίου",
+  "municipality_el": "Χίος",
   "regional_unit": "Chios",
   "population_2021": 50483,
   "status": "unreachable",
@@ -537,7 +537,7 @@
  },
  {
   "municipality": "Kalymnos",
-  "municipality_el": "Καλυμνίων",
+  "municipality_el": "Κάλυμνος",
   "regional_unit": "Kalymnos",
   "population_2021": 17797,
   "status": "unreachable",
@@ -569,7 +569,7 @@
  },
  {
   "municipality": "Syros-Ermoupoli",
-  "municipality_el": "Σύρου-Ερμούπολης",
+  "municipality_el": "Σύρος-Ερμούπολη",
   "regional_unit": "Syros",
   "population_2021": 20791,
   "status": "planned only",
@@ -613,7 +613,7 @@
  },
  {
   "municipality": "Sparta",
-  "municipality_el": "Σπάρτης",
+  "municipality_el": "Σπάρτη",
   "regional_unit": "Laconia",
   "population_2021": 32918,
   "status": "summary only",
@@ -643,7 +643,7 @@
  },
  {
   "municipality": "Rhodes",
-  "municipality_el": "Ρόδου",
+  "municipality_el": "Ρόδος",
   "regional_unit": "Rhodes",
   "population_2021": 124851,
   "status": "nothing found",
@@ -664,7 +664,7 @@
  },
  {
   "municipality": "Mytilene",
-  "municipality_el": "Μυτιλήνης",
+  "municipality_el": "Μυτιλήνη",
   "regional_unit": "Lesvos",
   "population_2021": 58285,
   "status": "unreachable",
@@ -686,7 +686,7 @@
  },
  {
   "municipality": "Tripoli",
-  "municipality_el": "Τρίπολης",
+  "municipality_el": "Τρίπολη",
   "regional_unit": "Arcadia",
   "population_2021": 43944,
   "status": "nothing found",
@@ -707,7 +707,7 @@
  },
  {
   "municipality": "Zakynthos",
-  "municipality_el": "Ζακύνθου",
+  "municipality_el": "Ζάκυνθος",
   "regional_unit": "Zakynthos",
   "population_2021": 40508,
   "status": "nothing found",
@@ -727,7 +727,7 @@
  },
  {
   "municipality": "Kos",
-  "municipality_el": "Κω",
+  "municipality_el": "Κως",
   "regional_unit": "Kos",
   "population_2021": 36986,
   "status": "picture",
@@ -763,7 +763,7 @@
  },
  {
   "municipality": "Nafplio",
-  "municipality_el": "Ναυπλιέων",
+  "municipality_el": "Ναύπλιο",
   "regional_unit": "Argolida",
   "population_2021": 32586,
   "status": "nothing found",
@@ -781,7 +781,7 @@
  },
  {
   "municipality": "Argostoli",
-  "municipality_el": "Αργοστολίου",
+  "municipality_el": "Αργοστόλι",
   "regional_unit": "Kefalonia",
   "population_2021": 22388,
   "status": "nothing found",
@@ -800,7 +800,7 @@
  },
  {
   "municipality": "Lefkada",
-  "municipality_el": "Λευκάδας",
+  "municipality_el": "Λευκάδα",
   "regional_unit": "Lefkada",
   "population_2021": 21759,
   "status": "nothing found",
@@ -819,7 +819,7 @@
  },
  {
   "municipality": "Ithaca",
-  "municipality_el": "Ιθάκης",
+  "municipality_el": "Ιθάκη",
   "regional_unit": "Ithaca",
   "population_2021": 2774,
   "status": "nothing found",
@@ -838,7 +838,7 @@
  },
  {
   "municipality": "East Samos",
-  "municipality_el": "Ανατολικής Σάμου",
+  "municipality_el": "Ανατολική Σάμος",
   "regional_unit": "Samos",
   "population_2021": 20025,
   "status": "nothing found",
@@ -860,7 +860,7 @@
  },
  {
   "municipality": "Ikaria",
-  "municipality_el": "Ικαρίας",
+  "municipality_el": "Ικαρία",
   "regional_unit": "Ikaria",
   "population_2021": 8555,
   "status": "nothing found",
@@ -879,7 +879,7 @@
  },
  {
   "municipality": "Tinos",
-  "municipality_el": "Τήνου",
+  "municipality_el": "Τήνος",
   "regional_unit": "Tinos",
   "population_2021": 8611,
   "status": "nothing found",
@@ -896,8 +896,8 @@
   "checked_on": "2026-12-26"
  },
  {
-  "municipality": "Thira",
-  "municipality_el": "Θήρας",
+  "municipality": "Thira (Santorini)",
+  "municipality_el": "Θήρα (Σαντορίνη)",
   "regional_unit": "Thira",
   "population_2021": 15457,
   "status": "nothing found",
@@ -915,7 +915,7 @@
  },
  {
   "municipality": "Paros",
-  "municipality_el": "Πάρου",
+  "municipality_el": "Πάρος",
   "regional_unit": "Paros",
   "population_2021": 14290,
   "status": "nothing found",
@@ -934,7 +934,7 @@
  },
  {
   "municipality": "Andros",
-  "municipality_el": "Άνδρου",
+  "municipality_el": "Άνδρος",
   "regional_unit": "Andros",
   "population_2021": 8883,
   "status": "nothing found",
@@ -951,7 +951,7 @@
  },
  {
   "municipality": "Karpathos",
-  "municipality_el": "Καρπάθου",
+  "municipality_el": "Κάρπαθος",
   "regional_unit": "Karpathos",
   "population_2021": 6416,
   "status": "nothing found",
@@ -968,7 +968,7 @@
  },
  {
   "municipality": "Milos",
-  "municipality_el": "Μήλου",
+  "municipality_el": "Μήλος",
   "regional_unit": "Milos",
   "population_2021": 5193,
   "status": "nothing found",
@@ -986,7 +986,7 @@
  },
  {
   "municipality": "Kea",
-  "municipality_el": "Κέας",
+  "municipality_el": "Κέα",
   "regional_unit": "Kea-Kythnos",
   "population_2021": 2394,
   "status": "nothing found",

@@ -1,7 +1,7 @@
 [
  {
   "municipality": "Lamia",
-  "municipality_el": "Λαμιέων",
+  "municipality_el": "Λαμία",
   "regional_unit": "Fthiotida",
   "population_2021": 66472,
   "status": "ready",
@@ -45,7 +45,7 @@
  },
  {
   "municipality": "Thiva",
-  "municipality_el": "Θηβαίων",
+  "municipality_el": "Θήβα",
   "regional_unit": "Viotia",
   "population_2021": 32521,
   "status": "official data found, reuse not allowed",
@@ -109,7 +109,7 @@
  },
  {
   "municipality": "Patras",
-  "municipality_el": "Πατρέων",
+  "municipality_el": "Πάτρα",
   "regional_unit": "Achaia",
   "population_2021": 211593,
   "status": "planned only",
@@ -180,7 +180,7 @@
  },
  {
   "municipality": "Agrinio",
-  "municipality_el": "Αγρινίου",
+  "municipality_el": "Αγρίνιο",
   "regional_unit": "Aitoloakarnania",
   "population_2021": 88971,
   "status": "planned only",
@@ -234,7 +234,7 @@
  },
  {
   "municipality": "Messolonghi",
-  "municipality_el": "Ιεράς Πόλεως Μεσολογγίου",
+  "municipality_el": "Μεσολόγγι",
   "regional_unit": "Aitoloakarnania",
   "population_2021": 31944,
   "status": "planned only",
@@ -294,7 +294,7 @@
  },
  {
   "municipality": "Volos",
-  "municipality_el": "Βόλου",
+  "municipality_el": "Βόλος",
   "regional_unit": "Magnisia",
   "population_2021": 138865,
   "status": "planned only",
@@ -362,7 +362,7 @@
  },
  {
   "municipality": "Arta",
-  "municipality_el": "Αρταίων",
+  "municipality_el": "Άρτα",
   "regional_unit": "Arta",
   "population_2021": 41633,
   "status": "summary only",
@@ -393,7 +393,7 @@
  },
  {
   "municipality": "Ioannina",
-  "municipality_el": "Ιωαννιτών",
+  "municipality_el": "Ιωάννινα",
   "regional_unit": "Ioannina",
   "population_2021": 113094,
   "status": "summary only",
@@ -440,7 +440,7 @@
  },
  {
   "municipality": "Karditsa",
-  "municipality_el": "Καρδίτσας",
+  "municipality_el": "Καρδίτσα",
   "regional_unit": "Karditsa",
   "population_2021": 56641,
   "status": "unreachable",
@@ -470,7 +470,7 @@
  },
  {
   "municipality": "Larissa",
-  "municipality_el": "Λαρισαίων",
+  "municipality_el": "Λάρισα",
   "regional_unit": "Larissa",
   "population_2021": 164381,
   "status": "ready",
@@ -523,7 +523,7 @@
  },
  {
   "municipality": "Chalkida",
-  "municipality_el": "Χαλκιδέων",
+  "municipality_el": "Χαλκίδα",
   "regional_unit": "Evia",
   "population_2021": 108313,
   "status": "picture",
@@ -569,7 +569,7 @@
  },
  {
   "municipality": "Trikala",
-  "municipality_el": "Τρικκαίων",
+  "municipality_el": "Τρίκαλα",
   "regional_unit": "Trikala",
   "population_2021": 78508,
   "status": "nothing found",
@@ -588,8 +588,8 @@
   "checked_on": "2026-12-26"
  },
  {
-  "municipality": "Aigialeia",
-  "municipality_el": "Αιγιαλείας",
+  "municipality": "Aigialeia (Aigio)",
+  "municipality_el": "Αιγιάλεια (Αίγιο)",
   "regional_unit": "Achaia",
   "population_2021": 47225,
   "status": "nothing found",
@@ -607,7 +607,7 @@
  },
  {
   "municipality": "Pyrgos",
-  "municipality_el": "Πύργου",
+  "municipality_el": "Πύργος",
   "regional_unit": "Ileia",
   "population_2021": 44482,
   "status": "nothing found",
@@ -625,7 +625,7 @@
  },
  {
   "municipality": "Preveza",
-  "municipality_el": "Πρέβεζας",
+  "municipality_el": "Πρέβεζα",
   "regional_unit": "Preveza",
   "population_2021": 30893,
   "status": "nothing found",
@@ -645,7 +645,7 @@
  },
  {
   "municipality": "Livadeia",
-  "municipality_el": "Λεβαδέων",
+  "municipality_el": "Λιβαδειά",
   "regional_unit": "Viotia",
   "population_2021": 29393,
   "status": "nothing found",
@@ -664,7 +664,7 @@
  },
  {
   "municipality": "Igoumenitsa",
-  "municipality_el": "Ηγουμενίτσας",
+  "municipality_el": "Ηγουμενίτσα",
   "regional_unit": "Thesprotia",
   "population_2021": 25709,
   "status": "unreachable",
@@ -683,7 +683,7 @@
  },
  {
   "municipality": "Delphi (Amfissa)",
-  "municipality_el": "Δελφών",
+  "municipality_el": "Δελφοί (Άμφισσα)",
   "regional_unit": "Fokida",
   "population_2021": 24160,
   "status": "nothing found",
@@ -705,7 +705,7 @@
  },
  {
   "municipality": "Karpenisi",
-  "municipality_el": "Καρπενησίου",
+  "municipality_el": "Καρπενήσι",
   "regional_unit": "Evrytania",
   "population_2021": 11477,
   "status": "nothing found",
