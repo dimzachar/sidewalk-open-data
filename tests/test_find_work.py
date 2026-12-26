@@ -61,6 +61,12 @@ def test_a_closed_gap_is_gone(data):
     assert {kind for kind, _, _ in gaps(data)} == {'unread side', 'source'}
 
 
+def test_a_tool_that_a_town_cannot_have_is_no_gap(data):
+    town = data / 'towns' / 'beta.json'; x = json.loads(town.read_text())
+    town.write_text(json.dumps({**x, 'lacks': {'routes': 'Its lines do not join.'}}))
+    assert ('feature', 'routes') not in {(kind, where) for kind, where, _ in gaps(data)}
+
+
 def test_it_reads_the_real_data():
     assert all(kind and where and what for kind, where, what in find_work.gaps())
 

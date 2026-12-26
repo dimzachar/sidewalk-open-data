@@ -84,12 +84,28 @@ def together(F):
     for f in F: groups[top(tuple(f['geometry']['coordinates'][0]))].append(f)
     return max(groups.values(), key=len)
 
-def test_only_towns_with_known_sidewalks_and_joined_streets_have_routes():
+# the share of a town's street length in the largest group that joins, as the page joins them. Footpaths do not count
+JOINED = """async ([url, town]) => {const rows = town === 'athens' ? Walk.unpack((await (await fetch('athens-walk.json')).json()).streets, town) : Data.unpack(await (await fetch(url)).json());
+  const net = Walk.network(rows, {}), up = {}, sum = {}, top = n => {while ((up[n] ??= n) !== n) n = up[n]; return n}; let all = 0;
+  for (const e of net.edges) up[top(e.a)] = top(e.b);
+  for (const e of net.edges) {const m = e.at.at(-1); all += m; sum[top(e.a)] = (sum[top(e.a)] || 0) + m}
+  return Math.max(...Object.values(sum)) / all}"""
+
+def test_only_towns_with_known_sidewalks_and_joined_streets_have_routes(visit):
+    page = with_routes(ready(visit())); files = town_files.files(ROOT / 'data'); joined = lambda name: page.evaluate(JOINED, [TOWNS[name]['file'] + '.json', name])
     for name, t in TOWNS.items():
         if 'routes' in t['tools']: assert 'walk' in t['views'], f'{name} has only planned widths'
-    assert {'athens', 'chania'} <= set(WITH) and not {'lamia', 'piraeus'} & set(WITH)
-    for name in WITH:
-        F = rows(TOWNS[name]['file']); assert len(together(F)) > .7 * len(F), f'the streets of {name} do not join, so a route would fail'
+    assert {'athens', 'chania', 'larissa'} <= set(WITH)
+    for name in WITH: assert joined(name) > .7, f'the streets of {name} do not join, so a route would fail'
+    lacks = [n for n, t in files.items() if 'routes' in t.get('lacks', {})]; assert {'lamia', 'piraeus'} <= set(lacks) and not set(lacks) & set(WITH)
+    for name in lacks: assert joined(name) <= .7, f'the streets of {name} join now, so it can have routes'
+
+def test_a_town_that_does_not_name_the_sides_still_tells_what_is_known(visit):
+    page = ready(visit()); choose(page, 'larissa'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Larissa')")
+    p = max((f['properties'] for f in together(rows('larissa')) if f['properties'].get('survey_sidewalk_narrower_m') and f['properties']['street_name']), key=lambda p: p['length_m'])
+    xy = next(f['geometry']['coordinates'] for f in rows('larissa') if f['properties']['id'] == p['id'])
+    page.goto('about:blank'); page.goto(f"{page.site}larissa?route={xy[0][1]},{xy[0][0]},{xy[-1][1]},{xy[-1][0]}&with=unknown"); page.wait_for_url('**/#larissa*'); page.locator('#wk-out').wait_for()
+    assert 'Sidewalk, ' in page.inner_text('#wk-tab') and not page.problems
 
 def test_the_file_for_athens_says_what_the_dataset_says(visit):
     page = with_routes(ready(visit()))

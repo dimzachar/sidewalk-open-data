@@ -18,7 +18,7 @@
    "walk",
    "road"
   ],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "exact",
   "about": "larissa",
   "source": "larissa",
@@ -55,8 +55,8 @@
    "el": "<b>Η πηγή δεν εξηγεί τις στήλες της.</b> Το οδόστρωμα μαζί με τα δύο πεζοδρόμια συγκρίθηκε με την απόσταση ανάμεσα στα οικοδομικά τετράγωνα: το 54% των δρόμων που ελέγχθηκαν συμφωνεί με διαφορά έως 0,5 μ. Αδύνατες τιμές, όπως πεζοδρόμιο 200 μ., παραλείπονται και δεν διορθώνονται."
   },
   "read.larissa_missing": {
-   "en": "<b>Not on the map yet for Larissa:</b> the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τη Λάρισα:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Not on the map yet for Larissa:</b> the city plan, crossings and ramps.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τη Λάρισα:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.larissa": {
    "en": "Widths, street lines and names: Municipality of Larissa, map server. Non-commercial use only, see its <a href=\"https://www.larissa.gov.gr/en/terms-of-use/\">terms of use</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
