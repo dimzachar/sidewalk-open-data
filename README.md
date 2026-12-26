@@ -135,7 +135,7 @@ Tried on 2026-12-26:
 | Agioi Anargyroi-Kamatero, stage 2, road widths (a picture) | Part of the map: 31.2 of the 42.1 km in the study's own table. See below |
 | Agioi Anargyroi-Kamatero, stage 2, sidewalk widths (a picture) | Refused |
 
-None of the other studies in this table is on the map. `scripts/read_sides.py` reads sidewalk pictures in another way, for [Rafina, Acharnes and Elefsina](docs/towns/rafina-acharnes-elefsina.md) and [Chaidari](docs/towns/chaidari.md). Another town is a new data source, and its terms need checking first.
+None of the other studies in this table is on the map. `scripts/read_sides.py` reads sidewalk pictures in another way, for [Rafina, Acharnes and Elefsina](docs/towns/rafina-acharnes-elefsina.md) and [Chaidari](docs/towns/chaidari.md), and `scripts/build_florina.py` reads [Florina](docs/towns/florina.md). Another town is a new data source, and its terms need checking first.
 
 A street map that is a picture can be read in part. Someone has to set it up first: save the picture, look up the pixel of each legend sample in it, and write those in a settings file.
 

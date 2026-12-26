@@ -720,7 +720,7 @@
   "municipality_el": "Δάφνη-Υμηττός",
   "regional_unit": "Central Athens",
   "population_2021": 33850,
-  "status": "official data found, reuse not allowed",
+  "status": "ready",
   "sources": [
    {
     "title": "Mobility plan, stage A",
@@ -731,11 +731,11 @@
      "street",
      "sidewalk"
     ],
-    "form": "text",
+    "form": "data",
     "date": "2021-02",
     "terms": "https://www.dafni-ymittos.gov.gr/oroi-chrisis/ : the content may not be changed, sold or exploited; one personal copy is allowed",
     "checked": "opened",
-    "note": "Appendix II is a table of street sections: from, to, length, street width, side, sidewalk width in metres and condition. Best measured source in Attica that is not on the map."
+    "note": "Appendix II is a table of street sections: from, to, length, street width, side, sidewalk width in metres and condition. On the map since 2026-12-26: 881 of 1,187 sections, 56 km."
    },
    {
     "title": "Mobility plan, stage A: maps",
