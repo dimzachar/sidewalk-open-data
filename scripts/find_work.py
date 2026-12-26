@@ -1,6 +1,7 @@
 """What could be built or fixed next, worked out from the data itself, so that the list is never out of date.
 
-Usage : python scripts/find_work.py            (reads data/, changes nothing)
+Usage : python scripts/find_work.py [signals]  (reads data/, changes nothing)
+        signals: the decrypted rows of scripts/signals.sh. What visitors looked for in vain in the last 7 days then comes first.
 
 Each line is a gap that is there today, with its size: a view that a town has the data for but does not show, places that were
 not looked up, long streets with one side unread, and municipalities that are not on
@@ -59,6 +60,13 @@ def gaps(data=DATA):
     for status, why in LEADS.items():
         if leads[status]: yield 'source', status, f'{why}: {", ".join(sorted(leads[status]))}'
 
+MISSES = {'town': 'searched for, and not on the map', 'search': 'searches here that found nothing', 'route': 'routes here that no mapped street allows'}
+
+def wanted(signals):
+    """(kind, where, what) for each total of what visitors looked for in vain, the largest first. Nothing else in the signals is shown."""
+    rows = [r for answer in read(signals) for r in answer['results'] if r.get('kind') in MISSES and 'place' in r]
+    for r in sorted(rows, key=lambda r: -r['count']): yield 'in vain', r['place'], f"{r['count']} time(s) on {r['days']} day(s): {MISSES[r['kind']]}"
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf8')
-    for kind, where, what in gaps(): print(f'{kind:12}{where}: {what}')
+    for kind, where, what in [*(wanted(sys.argv[1]) if len(sys.argv) > 1 else ()), *gaps()]: print(f'{kind:12}{where}: {what}')

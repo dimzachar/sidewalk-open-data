@@ -52,3 +52,12 @@ def test_a_closed_gap_is_gone(data):
 
 def test_it_reads_the_real_data():
     assert all(kind and where and what for kind, where, what in find_work.gaps())
+
+
+def test_what_visitors_looked_for_in_vain_comes_first_and_their_reports_stay_out(tmp_path):
+    rows = [{'results': [{'id': 1, 'note': 'a visitor wrote this'}]}, {'results': [{'name': 'backup', 'value': 'ok'}]},
+            {'results': [{'kind': 'route', 'place': 'athens', 'count': 2, 'days': 1}, {'kind': 'town', 'place': 'kavala', 'count': 9, 'days': 3}]}]
+    (tmp_path / 'signals.json').write_text(json.dumps(rows))
+    found = list(find_work.wanted(str(tmp_path / 'signals.json')))
+    assert [where for _, where, _ in found] == ['kavala', 'athens'] and found[0][2].startswith('9 time(s) on 3 day(s)')
+    assert 'visitor wrote' not in str(found)
