@@ -1,0 +1,5 @@
+{
+ "problems.title": {"en": "Problems on this map", "el": "Προβλήματα σε αυτόν τον χάρτη"},
+ "problems.street": {"en": "{n} street", "el": "{n} δρόμος"},
+ "problems.streets": {"en": "{n} streets", "el": "{n} δρόμοι"}
+}

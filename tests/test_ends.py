@@ -76,8 +76,8 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
 
 @pytest.mark.parametrize('town', ['thessaloniki', 'chalandri'])
 def test_a_source_that_never_says_none_gets_no_list(visit, town):
-    page = opened(ready(visit()), town)
-    assert 'does not say where a sidewalk is missing' in page.inner_text('#find-ends') and page.locator('#find-ends .rk, path.find-mark').count() == 0
+    page = ready(visit()); choose(page, town); page.wait_for_function("t => document.getElementById('town').dataset.town === t", arg=town); ready(page)
+    assert page.locator('#find-ends').is_hidden() and page.locator('#find-unread').is_visible() and not page.problems
 
 def test_a_row_opens_the_street_and_the_marks_go_with_the_list(visit):
     page = opened(ready(visit(width=390, height=800, locale='el-GR')), 'agios-nikolaos'); row = page.locator('#find-ends .rk').first; name = row.locator('b').inner_text()
@@ -85,7 +85,7 @@ def test_a_row_opens_the_street_and_the_marks_go_with_the_list(visit):
     assert page.inner_text('#card h3') == name and page.inner_text('#card').count('χωρίς πεζοδρόμιο') >= 2
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('#find-ends summary'); page.wait_for_function("!document.querySelector('path.find-mark')")
-    choose(page, 'heraklion'); page.wait_for_function("location.hash === '#heraklion'"); assert page.locator('#finds').is_hidden() and not page.problems
+    choose(page, 'heraklion'); page.wait_for_function("location.hash === '#heraklion'"); assert page.locator('#problems').is_hidden() and not page.problems
 
 def test_an_unknown_side_is_never_an_end():
     line = lambda a, b: [[25 + a / 1e3, 35], [25 + b / 1e3, 35]]; some, none, half = ({'some'}, 50, line(0, 1)), ({'none'}, 50, line(1, 2)), ({'none', None}, 50, line(1, 2))

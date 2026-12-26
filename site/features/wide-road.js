@@ -1,4 +1,4 @@
-// {"on": ["town"], "view": "walk", "towns": ["athens"]}
+// {"on": ["problem"], "view": "walk", "towns": ["athens"]}
 /* "Wide road, thin sidewalk": streets where the road is at least 8 m wide from kerb to kerb, and the sidewalk on each side is under 1 m or missing.
    A stretch counts only when the source read the road and both sides. Athens has no class that splits at 1.5 m, so nothing is said about that limit.
    The whole town's figures are in the text wide-road.town, because the page has one district at a time. tests/test_wide_road.py checks them. */
@@ -6,14 +6,19 @@ const WIDE = 8, THIN = ['none', '<1.0'], FIRST = 12, MOST = 60;
 const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0), longest = rows => rows.reduce((a, p) => (p.length_m > a.length_m ? p : a));
 let all = false, place, shaded, weight;
 
+/** The wide streets that the source read, those of them with thin sidewalks, and the named ones by street with the longest first. */
+function find({ rows, sides, onFoot }) {
+  const read = rows.filter(p => !onFoot(p) && p.survey_road_width_m >= WIDE && sides(p).every(Boolean)), found = read.filter(p => sides(p).every(c => THIN.includes(c))), by = new Map();
+  for (const p of found) if (p.street_name) by.has(p.street_name) ? by.get(p.street_name).push(p) : by.set(p.street_name, [p]);
+  return { read, found, streets: [...by].map(([name, on]) => ({ name, on, m: metres(on) })).sort((a, b) => b.m - a.m || a.name.localeCompare(b.name, 'el')) };
+}
+
 export default {
-  town(box, app) {
-    const { town, part, rows, sides, onFoot, open, map, marks, thick, T, num, esc } = app;
+  count: app => find(app).streets.length,
+  problem(box, app) {
+    const { town, part, sides, open, map, marks, thick, T, num, esc } = app;
     if (place !== (place = `${town} ${part}`)) all = false;
-    const read = rows.filter(p => !onFoot(p) && p.survey_road_width_m >= WIDE && sides(p).every(Boolean)), found = read.filter(p => sides(p).every(c => THIN.includes(c)));
-    const by = new Map(), km = r => num(metres(r) / 1000, 1), m = v => T('m', { w: num(Math.round(v)) });
-    for (const p of found) if (p.street_name) by.has(p.street_name) ? by.get(p.street_name).push(p) : by.set(p.street_name, [p]);
-    const streets = [...by].map(([name, on]) => ({ name, on, m: metres(on) })).sort((a, b) => b.m - a.m || a.name.localeCompare(b.name, 'el')), shown = streets.slice(0, all ? MOST : FIRST);
+    const { read, found, streets } = find(app), km = r => num(metres(r) / 1000, 1), m = v => T('m', { w: num(Math.round(v)) }), shown = streets.slice(0, all ? MOST : FIRST);
 
     const row = ({ name, on, m: long }, i) => {
       const w = on.map(p => p.survey_road_width_m), least = Math.min(...w), most = Math.max(...w), bare = metres(on.filter(p => sides(p).every(c => c === 'none')));
@@ -26,7 +31,7 @@ export default {
       + ['wide-road.width', 'wide-road.unknown'].map(k => `<p class="s">${T(k)}</p>`).join('');
     box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(longest(shown[i].on), 1)));
     const button = box.querySelector('.more');
-    if (button) button.onclick = () => { all = !all; marks.clearLayers(); this.town(box, app); box.querySelector('.more').focus(); };
+    if (button) button.onclick = () => { all = !all; marks.clearLayers(); this.problem(box, app); box.querySelector('.more').focus(); };
 
     // the streets are shaded from below, so that the colours of the sidewalks stay as they are
     if (!map.getPane('wide-road')) {

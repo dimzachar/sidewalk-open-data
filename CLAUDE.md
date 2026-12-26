@@ -27,8 +27,8 @@ export default {
 };
 ```
 
-- `on` is `"town"` (under the map, title `<name>.title`), `"street"` (under the card of the chosen street, title `<name>.street`) or both, with a function for each. `view` and `towns` limit where it shows, and may be left out.
-- The function runs when a visitor opens the fold-out, and again when the town, the street or the language changes. The file and its texts are fetched only then, so the first download does not grow.
+- `on` is `"problem"` for a list of what is wrong in the town: it lands by itself under the heading "Problems on this map" (title `<name>.title`, function `problem`), and opening it switches the map to its `view`. Give it `count(app)` too, the number of its streets: it is shown beside the title, and with 0 the list is left out. The other places are `"town"` (under the map, title `<name>.title`, for what is not a problem), `"street"` (under the card of the chosen street, title `<name>.street`) and a feature can be in several, with a function for each. `view` and `towns` limit where it shows, and may be left out.
+- The function runs when a visitor opens the fold-out, and again when the town, the street or the language changes. The file and its texts are fetched only then, or for the count when the visitor comes near the heading, so the first download does not grow.
 - The start of `site/features.js` lists what the function gets, such as the stretches, a layer for marks on the map and `open(stretch)`.
 
 ## Text on the page

@@ -1,8 +1,4 @@
 {
-  "finds.no_none": {
-    "en": "This town’s source does not say where a sidewalk is missing. Those streets are unknown, so there is nothing to list here.",
-    "el": "Η πηγή αυτής της πόλης δεν λέει πού λείπει πεζοδρόμιο. Αυτοί οι δρόμοι είναι άγνωστοι, οπότε δεν υπάρχει κάτι να δείξουμε εδώ."
-  },
   "finds.side.other": {
     "en": "other sides",
     "el": "άλλες πλευρές"

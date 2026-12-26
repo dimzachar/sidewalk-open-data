@@ -42,8 +42,8 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
     assert not page.problems
 
 def test_a_side_that_is_not_known_is_not_called_missing(visit):
-    page = opened(ready(visit()), 'thessaloniki')
-    assert 'does not say where a sidewalk is missing' in page.inner_text('#find-oneside') and page.locator('#find-oneside .rk, path.find-band').count() == 0
+    page = ready(visit()); choose(page, 'thessaloniki'); page.wait_for_function("document.getElementById('town').dataset.town === 'thessaloniki'"); ready(page)
+    assert page.locator('#find-oneside').is_hidden() and page.locator('#find-unread').is_visible()
 
 def test_a_row_opens_the_whole_street_on_a_phone(visit):
     page = opened(ready(visit(width=390, height=800, locale='el-GR')), 'agios-nikolaos'); row = page.locator('#find-oneside .rk').first; name = row.locator('b').inner_text()
@@ -52,9 +52,9 @@ def test_a_row_opens_the_whole_street_on_a_phone(visit):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('#find-oneside summary'); page.wait_for_function("!document.querySelector('path.find-band')"); assert not page.problems
 
-def test_the_lists_are_fetched_when_the_first_is_opened(visit):
-    """They keep the page small for the many who never open one, and a failure says so and can be tried again."""
-    page = visit(); names = []; page.on('request', lambda r: names.append(r.url.split('/')[-1])); ready(page); page.wait_for_load_state('networkidle')
+def test_the_lists_are_fetched_when_a_visitor_comes_near(visit):
+    """They keep the page small for the many who never look at one, and a failure says so and can be tried again."""
+    page = visit(height=500); names = []; page.on('request', lambda r: names.append(r.url.split('/')[-1])); ready(page); page.wait_for_load_state('networkidle')
     late = {'finds.js', 'ends.js', 'oneside.js', 'lists.json'}
     assert not late & set(page.evaluate("performance.getEntriesByType('resource').map(r => r.name.split('/').pop())"))
     page.click('#find-ends summary'); page.wait_for_selector('#find-ends .rk'); page.click('#find-oneside summary'); page.wait_for_selector('#find-oneside .rk')

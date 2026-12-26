@@ -76,7 +76,7 @@ def test_the_plan_view_shows_how_much_narrower_a_street_is(visit):
     choose(page, 'elounda')
     assert 'cannot be compared' in page.inner_text('#pl-lead') and page.locator('#gaps .rk').count() == 0
     page.click('#m-walk')
-    assert page.locator('#plan').is_hidden() and not page.problems
+    assert page.locator('#pl-lead').is_hidden() and not page.problems
 
 def test_downloads_are_the_dataset(visit):
     page = ready(visit())
