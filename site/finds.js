@@ -3,6 +3,7 @@
    Everything is worked out in the page from the town that is open. */
 const Finds = (() => {
   const kinds = [], JOIN = 1; // stretch ends closer than this many metres are one point, as for the walking routes
+  const APART = 50; // the two carriageways of a divided road are at most this many metres apart
   /** {id, needs, title(T), find(streets, tools)}. needs: "none" when the source must say where a sidewalk is missing.
       find gives {html, list, notes}. A row of the list is {p, name, text, value, marks}, with marks as [longitude, latitude]. */
   const add = kind => kinds.push(kind);
@@ -16,6 +17,29 @@ const Finds = (() => {
       if ((q[0] - p[0]) * (s[0] - r[0]) * k * k + (q[1] - p[1]) * (s[1] - r[1]) < 0) return p;
     }
     return null;
+  }
+
+  /** Whether the other carriageway of a divided road lies on this side of stretch s, 0 for left and 1 for right. That side is then the
+      middle of the road, not a missing or unread sidewalk. It is a line of the same street, beside the middle of s and nearly parallel. */
+  function divided(s, side, street) {
+    const xy = s.xy, east = 111320 * Math.cos((xy[0][1] * Math.PI) / 180), at = xy.map(c => [c[0] * east, c[1] * 110950]);
+    let rest = at.slice(1).reduce((sum, b, i) => sum + Math.hypot(b[0] - at[i][0], b[1] - at[i][1]), 0) / 2, i = 0, long;
+    while ((long = Math.hypot(at[i + 1][0] - at[i][0], at[i + 1][1] - at[i][1])) < rest && i < at.length - 2) rest -= long, i++;
+    if (!long) return false;
+    const u = (at[i + 1][0] - at[i][0]) / long, v = (at[i + 1][1] - at[i][1]) / long, x = at[i][0] + u * rest, y = at[i][1] + v * rest;
+    return street.some(o => {
+      if (o === s) return false;
+      let a; // along s and away from it, in metres
+      for (const c of o.xy) {
+        const dx = c[0] * east - x, dy = c[1] * 110950 - y, b = [dx * u + dy * v, (dy * u - dx * v) * (side ? -1 : 1)];
+        if (a && a[0] !== b[0] && a[0] * b[0] <= 0 && Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1])) {
+          const away = a[1] - ((b[1] - a[1]) * a[0]) / (b[0] - a[0]);
+          if (away > 2 && away <= APART) return true;
+        }
+        a = b;
+      }
+      return false;
+    });
   }
 
   /** The named streets, each with its stretches as {p, xy, sides, m}. Pedestrian streets and steps need no sidewalk and are left out. */
@@ -61,5 +85,5 @@ const Finds = (() => {
       relabel() { parts.forEach(fill); },
     };
   }
-  return { add, follows, streets, panel };
+  return { add, follows, divided, panel };
 })();

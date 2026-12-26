@@ -3,6 +3,7 @@ from collections import defaultdict
 import json, math, re
 from pathlib import Path
 import pytest
+from shapely.geometry import LineString
 import town_files
 from conftest import choose
 from test_map import ready
@@ -36,9 +37,20 @@ def meet(a, b):
         for r, s in ((b[0], b[1]), (b[-1], b[-2])):
             if math.hypot((p[0] - r[0]) * k * 111320, (p[1] - r[1]) * 110950) <= 1 and (q[0] - p[0]) * (s[0] - r[0]) * k * k + (q[1] - p[1]) * (s[1] - r[1]) < 0: return tuple(p)
 
+def divided(line, side, others):
+    """Whether another line of the same street runs beside the middle of this one, at most 50 m away on this side."""
+    k = math.cos(math.radians(line[0][1])) * 111320; flat = lambda l: LineString([(x * k, y * 110950) for x, y in l])
+    a = flat(line); m = a.interpolate(a.length / 2); p, q = a.interpolate(a.length / 2 - .01), a.interpolate(a.length / 2 + .01); u, v = (q.x - p.x) / .02, (q.y - p.y) / .02
+    n = (-v, u) if side == 'left' else (v, -u); ray = LineString([(m.x + n[0] * d, m.y + n[1] * d) for d in (2, 50)])
+    for o in map(flat, others):
+        for c, d in zip(o.coords, o.coords[1:]):
+            along = abs((d[0] - c[0]) * u + (d[1] - c[1]) * v); off = abs((d[0] - c[0]) * n[0] + (d[1] - c[1]) * n[1])
+            if along > off and ray.distance(LineString([c, d])) < 1e-6: return True
+    return False
+
 def ends(street):
     """(longest bare piece that a sidewalk leads to, number of places where one ends), or None."""
-    bare = [x for x in street if x[0] == {'none'}]; walks = [x for x in street if 'some' in x[0]]; longest, places = 0, 0
+    bare = [x for x in street if x[0] == {'none'} and not any(divided(x[2], s, [y[2] for y in street if y is not x]) for s in ('left', 'right'))]; walks = [x for x in street if 'some' in x[0]]; longest, places = 0, 0
     while bare:
         piece = [bare.pop()]
         for a in piece:
@@ -77,4 +89,6 @@ def test_a_row_opens_the_street_and_the_marks_go_with_the_list(visit):
 
 def test_an_unknown_side_is_never_an_end():
     line = lambda a, b: [[25 + a / 1e3, 35], [25 + b / 1e3, 35]]; some, none, half = ({'some'}, 50, line(0, 1)), ({'none'}, 50, line(1, 2)), ({'none', None}, 50, line(1, 2))
-    assert ends([some, none]) == (50, 1) and ends([some, half]) is None and ends([none]) is None
+    assert ends([some, none]) == (50, 1)
+    assert ends([some, none, ({'some'}, 50, [[25.002, 35.0002], [25.001, 35.0002]])]) is None      # the other carriageway, 22 m away, has a sidewalk
+    assert ends([some, half]) is None and ends([none]) is None

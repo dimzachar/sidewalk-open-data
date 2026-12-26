@@ -1,5 +1,6 @@
 /* "Where the sidewalk ends": one stretch of a street has a sidewalk, and the next one has none on either side.
-   Only the source's own "none" counts. A side that could not be read is unknown, so an end next to it is not listed. */
+   Only the source's own "none" counts. A side that could not be read is unknown, so an end next to it is not listed.
+   On a divided road the other carriageway may have a sidewalk, so its bare carriageways are left out. */
 (() => {
   const SHORT = 30; // a shorter piece without a sidewalk is often only the mouth of a side street
   const least = c => (c[0] === '<' ? 0 : parseFloat(c.replace(/[>≥]/, ''))) + (c[0] === '>' ? 0.01 : 0);
@@ -7,7 +8,7 @@
 
   /** The bare pieces of a street that a sidewalk leads to, the longest first: {m, ends: [{at, width, p}]}. */
   function pieces(street) {
-    const left = new Set(street.filter(bare)), walks = street.filter(some), out = [];
+    const left = new Set(street.filter(s => bare(s) && ![0, 1].some(d => Finds.divided(s, d, street)))), walks = street.filter(some), out = [];
     if (!walks.length) return out;
     for (const first of left) {
       const piece = [first]; left.delete(first);
