@@ -34,8 +34,8 @@ const Share = (() => {
 
   // ---- the card's button, and what it opens
   let last, script;
-  /** picture.js draws. It is fetched when the first visitor asks for a picture. */
-  const drawer = () => script ||= new Promise((done, fail) => { const e = document.createElement('script'); e.src = 'picture.js'; e.onload = done; e.onerror = () => { script = null; e.remove(); fail(Error('picture.js did not load')); }; document.head.append(e); });
+  /** picture.js draws. It is fetched with its texts when a visitor first asks for a picture. */
+  const drawer = get => script ||= Promise.all([get('later-picture.json').then(x => Object.assign(TEXT, x.text)), new Promise((done, fail) => { const e = document.createElement('script'); e.src = 'picture.js'; e.onload = done; e.onerror = () => { e.remove(); fail(Error('picture.js did not load')); }; document.head.append(e); })]).catch(e => { script = null; throw e; });
   const button = T => `<button class="share" id="street-share" aria-expanded="false" aria-controls="send">${T('sharing.button')}</button><div id="send" hidden></div>`;
   /** t: what the page already has (T, num, lang, esc, get, fault, name, part) */
   async function open(t, p) {
@@ -46,7 +46,7 @@ const Share = (() => {
     const say = offer(box, t, url, 'share', T('sharing.link'));
     say(T('sharing.drawing')); box.insertAdjacentHTML('beforeend', '<div id="share-pic"></div>');
     let made;
-    try { await drawer(); made = await Picture.make(t, p); } catch (e) { t.fault(e, 'drawing a street'); say(T('sharing.failed')); return; }
+    try { await drawer(t.get); made = await Picture.make(t, p); } catch (e) { t.fault(e, 'drawing a street'); say(T('sharing.failed')); return; }
     const pic = box.querySelector('#share-pic');
     if (!pic.isConnected) return; // the visitor went on to another street
     const { x, file } = made, send = { files: [file], text: `${x.name}, ${T('area.' + p.settlement)}. ${x.say}${x.plan ? ` (${x.plan})` : ''}\n${url}` };

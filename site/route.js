@@ -412,7 +412,6 @@ const Walk = (() => {
     /** Runs when the panel opens and when the town changes while it is open. */
     async function start() {
       const a = area;
-      if (!a) return;
       if (!nets[a]) {
         say('route.loading');
         try {
@@ -444,7 +443,6 @@ const Walk = (() => {
     $('wk-share').onclick = () => (($('wk-way').hidden = !$('wk-way').hidden), $('wk-share').setAttribute('aria-expanded', !$('wk-way').hidden), offer());
     $('wk-clear').onclick = () => (clear(), pick('from'));
     $('walk').ontoggle = () => ($('walk').open ? start() : (paths.remove(), clear()));
-    if ($('walk').open) start();
     return {
       relabel() {
         for (const k of ENDS) if (at[k]) $(`wk-${k}`).value = at[k].label();

@@ -175,7 +175,7 @@ def test_every_town_with_routes_finds_one(visit, name):
 
 def test_a_town_whose_streets_do_not_load_says_so(visit):
     page = ready(visit(block='athens-walk.json')); choose(page, 'athens'); page.wait_for_function("location.hash.startsWith('#athens')")
-    page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-msg').textContent.includes('not')")
+    page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-msg')?.textContent.includes('not')")
     assert page.locator('#wk-out').is_hidden()
 
 PATHS = {name: rows(f'footpaths/{name}') for name in WITH}

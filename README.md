@@ -96,6 +96,7 @@ Scripts that only towns with a file of their own need, `priority.js` and `brief.
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
 - Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
+- In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.
 - A town with too many streets for one file gets `parts`, as Athens has.
 
 ## Adding a town
@@ -146,6 +147,14 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 
 - What a town has is read from its widths, so a new town moves to the right place by itself. If its name is not in the name of its municipality, add `"municipality"` to `data/towns/<town>.json`, as for Stavroupoli.
 - The reason comes from `status` in `data/inventory/`. The notes, terms and addresses there are not shown.
+
+## Bus stops
+
+`scripts/build_stops.py` writes [`/stops`](https://sidewalk-map.q2wz0v.workers.dev/stops) with every build: the bus stops where the sidewalks on both sides are narrow or missing. The rules are at the start of the script.
+
+- A stop belongs to the nearest street within 15 m, read or not. Taking the nearest street that was read instead moves stops to a side street, and doubles the number in Athens.
+- Narrow means under 1.5 m, or under 1.0 m where the town's own classes do not split at 1.5 m. Missing counts only where the source says so.
+- A new town needs only `data/places/<town>.json`. A town with `in_combined_file` `false` stays out, because the page joins widths to OpenStreetMap's stops.
 
 ## Reading another study
 
@@ -299,8 +308,6 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
 
 **A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.
-
-The page fetches `site/route.js` and `route.json`, its texts, when a visitor opens the routes or follows such a link.
 
 **Athens and Chania** also have ramps. There a route follows one side of each street, goes round corners freely, and changes sides only by crossing at a junction. `scripts/build_walk.py` finds what the source says about crossing at each end of each stretch: the ramps of the crossing in Athens, the rating of the ramps on both sides in Chania. The worse record counts where two differ, and no record means unknown.
 

@@ -58,9 +58,9 @@ def test_a_link_that_leads_nowhere_says_so_and_harms_nothing(visit):
 
 def test_the_routes_are_fetched_only_when_they_are_opened_and_again_after_a_failure(visit):
     page = visit(); asked = []; page.on('request', lambda r: asked.append(r.url.rsplit('/', 1)[-1])); page.reload(); ready(page)
-    assert not {'route.js', 'route.json'} & set(asked)
+    assert not {'route.js', 'later-walk.json'} & set(asked)
     page.route('**/route.js', lambda r: r.abort()); page.click('#walk summary')
-    page.wait_for_function('t => document.getElementById("wk-msg").textContent === t', arg=TEXT['not_loaded']['en'])
+    page.wait_for_function('t => document.getElementById("wk-load").textContent === t', arg=TEXT['not_loaded']['en'])
     page.unroute('**/route.js'); page.click('#walk summary'); page.wait_for_timeout(200); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
     assert page.inner_text('#wk-how') == TEXT['route.method_paths']['en']
 

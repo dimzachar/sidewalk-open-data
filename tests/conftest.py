@@ -37,6 +37,10 @@ def views(page):
     test_towns.py checks that every town offers exactly the views it has data for."""
     return set(page.locator('.views button:visible').evaluate_all('v => v.map(b => b.id.slice(2))'))
 
+def with_routes(page):
+    """The page with Walk, whose script is otherwise fetched when a visitor opens the walking routes."""
+    page.add_script_tag(url=page.site + 'route.js'); return page
+
 class Site:
     def __init__(self, url): self.url = url
 
@@ -110,8 +114,3 @@ def pytest_collection_modifyitems(items):
     """SHARD=2/3 runs the second of three equal parts, so that GitHub can share the tests between machines."""
     if os.environ.get('SHARD'):
         part, parts = map(int, os.environ['SHARD'].split('/')); items[:] = items[part - 1::parts]
-
-def with_routes(page):
-    """Load the script of the walking routes, which the page fetches when a visitor opens them."""
-    page.add_script_tag(url=page.site + 'route.js')
-    return page
