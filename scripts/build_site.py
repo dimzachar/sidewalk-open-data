@@ -1,6 +1,7 @@
 """Build the published site: the page from site/ plus its data files made from the dataset.
 Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replaces out_dir)
-Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
+Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, worker/town-pages.json, and
+worker/miss-places.json with the only names that worker/misses.ts may count.
 """
 import html, json, multiprocessing, os, re, shutil, sys
 import build_compare, build_coverage, build_news, build_open_data, build_search, build_walk, near_ramps, pack, town_files
@@ -62,6 +63,7 @@ head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escap
 own={k for x in about.values() for k in x['text']}       # these come with the town
 # the features in site/features/: features.js knows where each belongs, and fetches it with its texts when a visitor opens it
 features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for k in {**f['text'],**x}}
+own|={k for k in T if k.startswith('stops.') and k!='stops.link'}       # these are only on the page /stops
 with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=i.read().split('*/\n',1)[1]      # without the explanation at its top, because every visitor downloads it
 assert loader.count('__FEATURES__')==1
 with open(f'{OUT}/features.js','w',encoding='utf8') as o:o.write(loader.replace('__FEATURES__',json.dumps({n:f for n,(f,_) in features.items()},ensure_ascii=False,separators=(',',':'))))
@@ -104,8 +106,13 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.js
     json.dump(town_files.pages(DATA), f)      # what the nightly checks open
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
+greece=town_files.municipalities(DATA)
+with open(f'{OUT}/greece-towns.json','w',encoding='utf8') as f:json.dump(greece,f,ensure_ascii=False,separators=(',',':'))      # what site/misses.js knows a missing town by
+with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.json'), 'w') as f:
+    json.dump({'municipalities':list(greece),'towns':list(towns)}, f)
 open_data.join()
 if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
+import build_stops;build_stops.build(DATA, PAGE, OUT)        # the page of the bus stops with narrow or missing sidewalks
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new
 build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are here, and why the others are not

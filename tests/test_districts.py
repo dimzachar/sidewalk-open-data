@@ -33,7 +33,7 @@ def test_a_street_counts_only_when_both_sides_were_read_and_are_narrow():
 def test_the_page_says_what_it_does_not_know_and_every_text_is_used():
     assert '{' not in re.sub(r'(?s)<(style|script)>.*?</\1>', '', PAGE) and 'None' not in PAGE and 'images of 2022' in PAGE
     assert 'does not mean that a district is accessible' in PAGE and 'cannot be split at 1.5 m' in PAGE and '/athens-districts"' in PAGE
-    script = (ROOT / 'scripts/build_districts.py').read_text(encoding='utf8') + (ROOT / 'site/features/districts.js').read_text(encoding='utf8').replace('districts.', '')
+    script = (ROOT / 'scripts/build_districts.py').read_text(encoding='utf8') + (ROOT / 'site/features/districts.js').read_text(encoding='utf8')
     for k in TEXT:
         if k.startswith('districts.') and k != 'districts.title': assert f'"{k[10:]}"' in script or f"'{k.split('.')[-1]}'" in script, k
 

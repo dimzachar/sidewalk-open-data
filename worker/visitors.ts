@@ -13,7 +13,7 @@ const noRoom = () => reply("today", "Too many reports today. Please try again to
 const MAX_BYTES = 4000;
 
 /** The map shows the text `refused.<code>` from site/text.json, in the language of the visitor. */
-const reply = (code: string, error: string, status: number) => Response.json({ code, error }, { status });
+export const reply = (code: string, error: string, status: number) => Response.json({ code, error }, { status });
 const clean = (value: unknown, length: number) =>
 	typeof value === "string"
 		? value
@@ -30,10 +30,11 @@ interface Message {
 	note?: unknown;
 	message?: unknown;
 	place?: unknown;
+	kind?: unknown;
 }
 
 /** Hand the message on to `save`, or say why it is refused. */
-async function read(request: Request, cost: number, save: (body: Message) => Promise<Response>): Promise<Response> {
+export async function read(request: Request, cost: number, save: (body: Message) => Promise<Response>): Promise<Response> {
 	if (request.headers.get("Origin") !== new URL(request.url).origin) {
 		return reply("elsewhere", "Only the map itself can send this.", 403);
 	}

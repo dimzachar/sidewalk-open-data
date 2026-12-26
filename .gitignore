@@ -1,6 +1,7 @@
 _site/
 worker/segment-ids.json
 worker/town-pages.json
+worker/miss-places.json
 __pycache__/
 .pytest_cache/
 test-results/

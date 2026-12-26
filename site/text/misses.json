@@ -1,0 +1,6 @@
+{
+ "misses.note": {
+  "en": "When a search or a route finds nothing, the page adds one to a daily total for that town. What you typed and who you are is not sent with it or stored.",
+  "el": "Όταν μια αναζήτηση ή μια διαδρομή δεν βρίσκει τίποτα, η σελίδα προσθέτει ένα στο ημερήσιο σύνολο για εκείνη την πόλη. Τι γράψατε και ποιοι είστε δεν στέλνεται μαζί ούτε αποθηκεύεται."
+ }
+}
