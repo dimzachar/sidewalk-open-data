@@ -41,8 +41,11 @@ def fetch(folder, name, url):
     return f
 
 def legal_blocks(file):
-    """The city blocks, from a GeoJSON file or a zipped shapefile. Traffic islands are left out: a street goes on past them."""
-    if not zipfile.is_zipfile(file): return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']]
+    """The city blocks, from a GeoJSON file or a zipped shapefile, without the repealed ones (Agrinio marks them) and
+    without traffic islands (Patras marks them): a street goes on past an island."""
+    if not zipfile.is_zipfile(file):
+        found = [f for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']]
+        return [make_valid(shape(f['geometry'])) for f in found if (f.get('properties') or {}).get('isxys_ot') != 'Κατεργηθέν']
     with zipfile.ZipFile(file) as z: shp, dbf = (z.read(next(n for n in z.namelist() if n.endswith(e))) for e in ('.shp', '.dbf'))
     count, head, size = struct.unpack('<IHH', dbf[4:12]); at, names = 1, {}
     for k in range(32, head - 1, 32): names[dbf[k:k + 11].split(b'\0')[0].decode('utf8')] = (at, at + dbf[k + 16]); at += dbf[k + 16]
