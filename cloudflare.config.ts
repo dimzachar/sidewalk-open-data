@@ -15,6 +15,7 @@ export default defineConfig({
 				"/api/*",
 				"/mcp",
 				"!/data/*",
+				"!/streets/*",
 				"!/vendor/*",
 				"!/features/*",
 				"!/favicon.ico",

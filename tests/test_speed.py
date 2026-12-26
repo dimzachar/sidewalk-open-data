@@ -8,7 +8,7 @@ from test_map import ready
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
-TOWNS = town_files.towns(ROOT / 'data')
+TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', SITE.parent / 'site')
 # Kilobytes after compression. On a slow mobile connection 200 KB take about a second.
 PAGE = 140      # the page itself: its texts, scripts and styles, which every visitor needs
 HOME = 180      # the streets of Agios Nikolaos and Elounda, where the page starts
@@ -46,6 +46,15 @@ def test_a_link_to_a_town_fetches_only_that_town(visit):
     assert page.locator('#about-athens').is_visible() and page.inner_text('#about-athens h2')
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('surveyed streets')")
     assert page.locator('#about-athens').is_hidden() and page.locator('#walk').is_visible() and not page.problems
+
+def test_the_walking_routes_come_when_they_are_opened(visit):
+    page = visit(); names = asked(page); assert not {'route.js', 'later-walk.json', 'picture.js', 'later-picture.json'} & set(names)
+    broken = lambda r: r.abort(); page.route('**/route.js', broken); page.click('#walk summary')
+    page.wait_for_function("document.getElementById('walk').innerText.includes('did not load')")
+    page.unroute('**/route.js', broken); page.click('#walk summary'); page.click('#walk summary')        # opening it again tries again
+    page.wait_for_function("document.getElementById('wk-names')?.children.length > 100")
+    assert page.get_attribute('#wk-pick-from', 'aria-label') and 'did not load' not in page.inner_text('#walk')
+    page.click('#lang'); assert page.inner_text('#wk-clear') == TEXT['route.clear']['el']
 
 def test_a_link_to_a_town_that_does_not_load_opens_the_first_town(visit):
     page = visit(block='lamia.json'); page.goto('about:blank'); page.goto(page.site + '#lamia')

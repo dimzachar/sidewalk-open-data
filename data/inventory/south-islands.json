@@ -1002,5 +1002,95 @@
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Hersonissos",
+  "municipality_el": "Χερσονήσου",
+  "regional_unit": "Heraklion",
+  "population_2021": null,
+  "status": "picture",
+  "sources": [
+   {
+    "title": "Mobility plan, second consultation: existing conditions",
+    "url": "https://www.hersonisos.gr/files/items/8/8219/02_-_simerini_katastasi.pdf?rnd=1582698967",
+    "page": "11, 12 (carriageway), 13, 14 (sidewalk)",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "picture",
+    "date": "2020-02-25",
+    "terms": "site footer: all rights reserved",
+    "checked": "opened",
+    "note": "Carriageway and sidewalk width classes for Limenas Hersonissou, Malia, Stalida, Gouves, Kokkini Hani and Gournes. Sidewalk classes: none, 0.1-1.6, 1.6-2.1, 2.1-3.0, over 3.0 m. The pictures are only 422 to 716 pixels wide, more than 10 m a pixel, so the two sides run together and \"none\" and \"0.1-1.6\" have nearly the same colour. Too coarse to read safely. The full-size maps are not on the site."
+   }
+  ],
+  "looked_at": [
+   "second search: all files of the three mobility plan consultations on www.hersonisos.gr; the measures report (65 pages) has no widths",
+   "http://svak-hersonisos.eu, the plan's own site, no longer exists",
+   "data.europa.eu: legal plans of Limenas Hersonissou as scanned sheets on gis.heraklion.gr, not opened"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Xylokastro-Evrostini",
+  "municipality_el": "Ξυλοκάστρου-Ευρωστίνης",
+  "regional_unit": "Corinthia",
+  "population_2021": null,
+  "status": "summary only",
+  "sources": [
+   {
+    "title": "Accessibility plan, deliverable 1: existing conditions",
+    "url": "https://www.xylokastro-evrostini.gov.gr/images/files/2024/p1.pdf",
+    "page": "30 (printed 29)",
+    "kind": "accessibility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2024",
+    "terms": "none stated on the page",
+    "checked": "opened",
+    "note": "Names the streets of Xylokastro whose sidewalks are \"mainly\" wider than 1.5 m, without lengths or figures. The maps show blocks and uses, not widths."
+   },
+   {
+    "title": "Accessibility plan, deliverable 2: proposal",
+    "url": "https://www.xylokastro-evrostini.gov.gr/images/files/2024/p2.pdf",
+    "page": "28 (printed 27)",
+    "kind": "accessibility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2024",
+    "terms": "none stated on the page",
+    "checked": "opened",
+    "note": "Repeats which streets are over 1.5 m and which do not meet the conditions."
+   }
+  ],
+  "looked_at": [
+   "second search: the 10 maps published with the plan (Xylokastro, Sykia, Derveni, Mesaia and Kato Trikala), none shows widths",
+   "data.europa.eu: all datasets that name the municipality, none with streets or widths"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Ios",
+  "municipality_el": "Ιητών",
+  "regional_unit": "Thira",
+  "population_2021": null,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "mobility plan, existing conditions (https://www.ios.gr/wp-content/uploads/2022/09/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F-2-%CE%91%CE%9D%CE%91%CE%9B%CE%A5%CE%A3%CE%97-%CE%A5%CE%A6%CE%99%CE%A3%CE%A4%CE%91%CE%9C%CE%95%CE%9D%CE%97%CE%A3-%CE%9A%CE%91%CE%A4%CE%91%CE%A3%CE%A4%CE%91%CE%A3%CE%97%CE%A3.pdf): 46 pages, no widths",
+   "mobility plan, final (68 pages): only a proposed minimum of 1.5 m",
+   "second search: all pages of www.ios.gr on the mobility and accessibility plans",
+   "data.europa.eu: all datasets that name the municipality, none with streets or widths"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
  }
 ]

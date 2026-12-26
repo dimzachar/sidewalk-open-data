@@ -1,0 +1,74 @@
+{
+ "districts.title": {
+  "en": "Compare the seven districts",
+  "el": "Σύγκριση των επτά κοινοτήτων"
+ },
+ "districts.here": {
+  "en": "In this district, {n}% of the street length has a sidewalk under 1 m or none on both sides. That is of the {read} km where the survey of 2022 describes both.",
+  "el": "Σε αυτή την κοινότητα, το {n}% του μήκους των δρόμων έχει και στις δύο πλευρές πεζοδρόμιο κάτω από 1 μ. ή κανένα. Αυτό αφορά τα {read} χλμ. όπου η αποτύπωση του 2022 περιγράφει και τις δύο."
+ },
+ "districts.link": {
+  "en": "See all seven, side by side",
+  "el": "Δείτε και τις επτά μαζί"
+ },
+ "districts.heading": {
+  "en": "Narrow sidewalks: the seven districts of Athens compared",
+  "el": "Στενά πεζοδρόμια: σύγκριση των επτά κοινοτήτων της Αθήνας"
+ },
+ "districts.lead": {
+  "en": "How much of each district has streets where neither side has a sidewalk of 1 m or more: on both sides it is narrower or missing.",
+  "el": "Σε πόσο μέρος κάθε κοινότητας καμία πλευρά του δρόμου δεν έχει πεζοδρόμιο από 1 μ. και πάνω: και στις δύο είναι στενότερο ή λείπει."
+ },
+ "districts.key": {
+  "en": "Both sides under 1 m or without a sidewalk",
+  "el": "Και οι δύο πλευρές κάτω από 1 μ. ή χωρίς πεζοδρόμιο"
+ },
+ "districts.name": {
+  "en": "District {n}",
+  "el": "{n}η κοινότητα"
+ },
+ "districts.read": {
+  "en": "{narrow} km of the {read} km of streets where both sides were read. {all} km in all, so {unknown}% is unknown.",
+  "el": "{narrow} από τα {read} χλμ. δρόμων όπου διαβάστηκαν και οι δύο πλευρές. Συνολικά {all} χλμ., άρα το {unknown}% είναι άγνωστο."
+ },
+ "districts.broken": {
+  "en": "In poor condition: a sidewalk under 1 m wide on at least {narrow} km, and streets with over 2 m on both sides on at least {wide} km.",
+  "el": "Σε κακή κατάσταση: πεζοδρόμιο κάτω από 1 μ. σε τουλάχιστον {narrow} χλμ. και δρόμοι με πάνω από 2 μ. και στις δύο πλευρές σε τουλάχιστον {wide} χλμ."
+ },
+ "districts.total": {
+  "en": "In the whole municipality it is {share}%: {narrow} of the {read} km read.",
+  "el": "Σε όλο τον δήμο είναι {share}%: {narrow} από τα {read} χλμ. που διαβάστηκαν."
+ },
+ "districts.notes": {
+  "en": "How to read this",
+  "el": "Πώς διαβάζεται"
+ },
+ "districts.note.share": {
+  "en": "The share is of the streets where the survey describes both sides, not of the whole district. Pedestrian streets and steps are left out.",
+  "el": "Το ποσοστό αφορά τους δρόμους όπου η αποτύπωση περιγράφει και τις δύο πλευρές, όχι όλη την κοινότητα. Δεν περιλαμβάνονται πεζόδρομοι και σκάλες."
+ },
+ "districts.note.limit": {
+  "en": "The limit is 1 m because the survey sorts sidewalks as under 1 m, 1 to 2 m and over 2 m, judged by eye. It cannot be split at 1.5 m.",
+  "el": "Το όριο είναι 1 μ. γιατί η αποτύπωση χωρίζει τα πεζοδρόμια σε κάτω από 1 μ., 1 έως 2 μ. και πάνω από 2 μ., με το μάτι. Δεν μπορεί να χωριστεί στο 1,5 μ."
+ },
+ "districts.note.clear": {
+  "en": "This is the width of the sidewalk, not the clear passage (ελεύθερη ζώνη όδευσης) between obstacles, which nobody measured. A low share does not mean that a district is accessible.",
+  "el": "Αυτό είναι το πλάτος του πεζοδρομίου, όχι η ελεύθερη ζώνη όδευσης ανάμεσα στα εμπόδια, που δεν μετρήθηκε. Χαμηλό ποσοστό δεν σημαίνει ότι μια κοινότητα είναι προσβάσιμη."
+ },
+ "districts.note.margin": {
+  "en": "Districts that differ by {n} points or less share a place.",
+  "el": "Κοινότητες που διαφέρουν έως {n} μονάδες μοιράζονται την ίδια θέση."
+ },
+ "districts.note.date": {
+  "en": "Widths and condition were judged from street images of 2022. Later works are not counted.",
+  "el": "Τα πλάτη και η κατάσταση εκτιμήθηκαν από εικόνες δρόμων του 2022. Νεότερα έργα δεν μετρούν."
+ },
+ "districts.source": {
+  "en": "Source:",
+  "el": "Πηγή:"
+ },
+ "districts.towns": {
+  "en": "Compare Greek towns",
+  "el": "Σύγκριση ελληνικών πόλεων"
+ }
+}
