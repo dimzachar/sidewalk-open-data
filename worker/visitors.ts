@@ -1,10 +1,15 @@
 import { env } from "cloudflare:workers";
+import { visitorOf } from "./limits.ts";
 import segmentIds from "./segment-ids.json" with { type: "json" };
 
 const known = new Set<string>(segmentIds);
 const PARTS = new Set(["road", "left", "right", "other"]);
 const REPORTS_A_DAY = 300;
-const FAULTS_A_DAY = 200;
+const FAULTS_A_DAY = 50; // each fault reads the rows of its day, and the free plan has 5 million rows a day
+/** The day on which there was no room left. It saves counting the rows again for every refusal. */
+const full = { reports: "", faults: "" };
+const today = () => new Date().toISOString().slice(0, 10);
+const noRoom = () => reply("today", "Too many reports today. Please try again tomorrow.", 429);
 const MAX_BYTES = 4000;
 
 /** The map shows the text `refused.<code>` from site/text.json, in the language of the visitor. */
@@ -28,7 +33,7 @@ interface Message {
 }
 
 /** Hand the message on to `save`, or say why it is refused. */
-async function read(request: Request, save: (body: Message) => Promise<Response>): Promise<Response> {
+async function read(request: Request, cost: number, save: (body: Message) => Promise<Response>): Promise<Response> {
 	if (request.headers.get("Origin") !== new URL(request.url).origin) {
 		return reply("elsewhere", "Only the map itself can send this.", 403);
 	}
@@ -36,7 +41,7 @@ async function read(request: Request, save: (body: Message) => Promise<Response>
 		return reply("long", "That is too long.", 413);
 	}
 	// the visitor's address is only counted for a minute, never stored
-	const { success } = await env.WRITES.limit({ key: request.headers.get("CF-Connecting-IP") ?? "unknown" });
+	const { success } = await env.WRITES.limit({ key: visitorOf(request), delta: cost });
 	if (!success) {
 		return reply("minute", "Too many messages. Please wait a minute.", 429);
 	}
@@ -46,8 +51,8 @@ async function read(request: Request, save: (body: Message) => Promise<Response>
 		: reply("unreadable", "That could not be read.", 400);
 }
 
-export const addReport = (request: Request): Promise<Response> => read(request, saveReport);
-export const addFault = (request: Request): Promise<Response> => read(request, saveFault);
+export const addReport = (request: Request): Promise<Response> => read(request, 2, saveReport);
+export const addFault = (request: Request): Promise<Response> => read(request, 1, saveFault);
 
 async function saveReport(body: Message): Promise<Response> {
 	const segment = clean(body.segment, 20);
@@ -66,15 +71,25 @@ async function saveReport(body: Message): Promise<Response> {
 	if (width === null && !note) {
 		return reply("empty", "Give the right width or a note.", 400);
 	}
+	if (full.reports === today()) {
+		return noRoom();
+	}
+	if (!(await env.ALL_WRITES.limit({ key: "report" })).success) {
+		return reply("minute", "Too many messages. Please wait a minute.", 429);
+	}
+	const same = "SELECT 1 FROM reports WHERE created_at >= date('now') AND segment_id = ?1 AND part = ?2 AND width_m IS ?3 AND note = ?4";
 	const added = await env.REPORTS.prepare(
 		`INSERT INTO reports (segment_id, part, width_m, note, version) SELECT ?1, ?2, ?3, ?4, ?5
-		 WHERE (SELECT count(*) FROM reports WHERE created_at >= date('now')) < ?6`,
+		 WHERE (SELECT count(*) FROM reports WHERE created_at >= date('now')) < ?6 AND NOT EXISTS (${same})`,
 	)
 		.bind(segment, part, width, note, env.VERSION, REPORTS_A_DAY)
 		.run();
-	return added.meta.changes
-		? Response.json({ ok: true }, { status: 201 })
-		: reply("today", "Too many reports today. Please try again tomorrow.", 429);
+	// the same report twice is kept once, and the visitor need not know
+	if (added.meta.changes || (await env.REPORTS.prepare(same).bind(segment, part, width, note).first())) {
+		return Response.json({ ok: true }, { status: 201 });
+	}
+	full.reports = today();
+	return noRoom();
 }
 
 async function saveFault(body: Message): Promise<Response> {
@@ -87,11 +102,17 @@ async function saveFault(body: Message): Promise<Response> {
 }
 
 export async function recordFault(source: "page" | "worker", message: string, place: string): Promise<void> {
-	await env.REPORTS.prepare(
+	if (full.faults === today() || !(await env.ALL_WRITES.limit({ key: "fault" })).success) {
+		return;
+	}
+	const added = await env.REPORTS.prepare(
 		`INSERT INTO faults (source, message, place, version) SELECT ?1, ?2, ?3, ?4
 		 WHERE (SELECT count(*) FROM faults WHERE day = date('now')) < ?5
 		 ON CONFLICT DO UPDATE SET count = count + 1, last_at = excluded.last_at`,
 	)
 		.bind(source, message.slice(0, 300), place, env.VERSION, FAULTS_A_DAY)
 		.run();
+	if (!added.meta.changes) {
+		full.faults = today();
+	}
 }
