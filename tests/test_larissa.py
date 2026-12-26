@@ -4,12 +4,12 @@ from collections import Counter
 from pathlib import Path
 import pytest
 import town_files
-from conftest import choose
+from conftest import choose, views
 from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-import build_larissa as L
+import build_larissa as L, pack
 
 FEATURES = json.loads((ROOT / 'data/larissa.geojson').read_text(encoding='utf8'))['features']
 ROWS = [f['properties'] for f in FEATURES]
@@ -91,8 +91,9 @@ def first(test):
 
 def only(visit, *rows, **options):
     """The page with a few stretches of Larissa on the map. The first one is selected, so its card is open and it is drawn in black."""
-    drawn = {r['id']: r for r in json.loads((ROOT / '_site/larissa.json').read_text(encoding='utf8'))}
-    page = visit(**options); page.route('**/larissa.json', lambda r: r.fulfill(json=[drawn[p['id']] for p in rows]))
+    page = visit(**options)
+    drawn = page.evaluate("async () => Object.fromEntries(Data.unpack(await (await fetch('larissa.json')).json()).map(p => [p.id, {...p, xy: p.xy, xl: p.xl, xr: p.xr}]))")
+    page.route('**/larissa.json', lambda r: r.fulfill(json=pack.rows([{k: v for k, v in drawn[p['id']].items() if v is not None} for p in rows])))
     return open_larissa(ready(page))
 
 def test_a_visitor_opens_larissa(visit):
@@ -102,7 +103,7 @@ def test_a_visitor_opens_larissa(visit):
         for w in both(p): km[None if w is None else w < 1.5] += p['length_m']
     assert f'{round(100 * km[True] / (km[True] + km[False]))}%' in page.inner_text('#ttl')
     assert colours(page) > 4 and 'non-commercial' in page.inner_text('#credits').lower() and page.locator('#about-larissa').is_visible()
-    assert not page.problems
+    assert {'walk', 'road', 'fix'} <= views(page) and not page.problems
 
 @pytest.mark.parametrize('test, named, neither', [(lambda p: pair(p)[0] and pair(p)[1] < 1.5, False, True), (lambda p: pair(p)[0] and pair(p)[0] < 1.5 < pair(p)[1], False, False),
                                                   (lambda p: p[SIDES[0]] == 1, True, True)])

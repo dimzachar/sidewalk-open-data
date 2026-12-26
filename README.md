@@ -13,10 +13,11 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/osm_tags.json` | OpenStreetMap lane, sidewalk and width tags used |
 | `data/thesis_2009.json` | Road widths at 30 cross-sections in the NTUA thesis, with page numbers |
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
+| `data/places/<town>.json` | The same for each other town, from OpenStreetMap only, for its "Fix first" view |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/footpaths.geojson` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
-| `site/` | The map page. `text.json` holds the text that towns share, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, `summary.js` the town summaries and what is printed, and `towns.js` the town search and the map of Greece |
+| `site/` | The map page. Each script says at its top what it does. `text/<feature>.json` holds the text of one feature, in English and Greek, and `text.json` what features share |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
 | `docs/towns/`, `docs/planned-widths.md` | A page about each town, and one for what towns with only planned widths share |
 | `docs/mcp.md` | How to ask the data from Claude or from a program, with an example for a block in Athens |
@@ -25,7 +26,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 
 ## How a change goes online
 
-1. Each change is a pull request. GitHub builds the site and runs all the tests.
+1. Each change is a pull request. GitHub joins it with `master` as it is at that moment, builds the site and runs all the tests. A branch without a pull request is not tested.
 2. After a merge into `master` the tests run again, and only then does that same build go to Cloudflare. If a test fails or does not run, the site stays as it was.
 3. The deploy checks the live site, asks the MCP server for a street, and sends a test report, which it then deletes. If the new version is not healthy, it puts the version before it back.
 
@@ -39,6 +40,8 @@ playwright install chromium
 npm run build && npm run check && npm test && python -m pytest
 npm run dev
 ```
+
+The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares them between three machines (`SHARD=1/3`).
 
 ## What the live site tells us
 
@@ -81,6 +84,16 @@ For Athens, see the usage at the top of `scripts/build_athens.py`. For Lamia, ru
 
 Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` download the municipal layers themselves. `fetch_access.py` makes `access.geojson` and can be run on its own at any time.
 
+## Fast on a phone
+
+Most visitors have a phone and a mobile connection, so the page fetches only the town that is opened. `tests/test_speed.py` fails when the first download grows past its limits.
+
+- `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
+- `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
+- The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
+- Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
+- A town with too many streets for one file gets `parts`, as Athens has.
+
 ## Adding a town
 
 A town is a few files of its own. The site's shared files stay as they are, so several towns can be added at the same time.
@@ -89,6 +102,8 @@ A town is a few files of its own. The site's shared files stay as they are, so s
 2. `data/towns/<town>.json`. The start of `scripts/town_files.py` explains each part. The build joins these files into the page, its title and description, the town search, the map of Greece, the open dataset and the nightly checks. It stops when a part is missing or a key is there twice.
 3. `docs/towns/<town>.md`: the source, what the columns mean, what was checked, what is missing, and the terms.
 4. `tests/test_<town>.py`, with a source test for every width column. A town with [planned widths only](docs/planned-widths.md) has no test of its own: it gets a line in `TOWNS` of `scripts/build_city_plan.py` and in `tests/test_city_plan.py`.
+
+A town with sidewalk widths gets the "Fix first" view by itself, whatever its width classes. Run `python scripts/fetch_town_places.py <town>` after its dataset is written, so that the list also counts schools, health services and bus stops. Until then the page says that they were not looked up.
 
 Leave out `order`: the town then goes last in each list. A kind of width, class or view that no town has yet also needs its colours and texts in `site/`.
 
@@ -110,6 +125,15 @@ Leave out `order`: the town then goes last in each list. A kind of width, class 
 - **A new town needs `open_data` in its file**: what it covers, its terms in both languages, its credit, and which source each kind of width comes from. Without it the build stops, so no town goes online without terms. A new width column needs a line in `WIDTHS` or `LEFT_OUT` in the script.
 - There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. That is Lamia and Larissa today. `not stated` means that the source says nothing, not that the use is allowed.
 - Sums and differences made here (`today_street_width_*`, `plan_gap_*`) and the ranking are not in it.
+
+## Comparing towns
+
+`scripts/build_compare.py` writes [`/compare`](https://sidewalk-map.q2wz0v.workers.dev/compare) with every build: which towns have the largest share of street sides without a sidewalk, or with one that is too narrow. The rules are at the start of the script.
+
+- **Only towns measured in the same way are ranked together**: a survey of today's widths, of a whole town or of a centre, with at least 10 km of streets and half of the street sides read, in classes that split at the limit. Every other town is listed with the reason, never with a figure.
+- The limit is 1.5 m. A second list at 1.0 m is there for towns, such as Athens, whose classes do not split at 1.5 m.
+- Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
+- A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
 
 ## Reading another study
 
@@ -193,6 +217,16 @@ Slope is left out. OpenStreetMap gives a percentage on three paths only, and the
 
 The page scores a stretch as `need_level` plus 2 for a school, 2 for a health service, 1 for a bus stop and 1 for a main road. A stretch with `need_level` 0 scores 0. A street's score is the average over its judged length, and streets with under 100 m judged are not listed. These points are a choice made for this map, not an official method, and a score of 0 does not mean a street meets the 1.50 m clear-passage rule.
 
+In every other town with sidewalk widths, `site/priority.js` works the same score out in the browser when the view is opened. Nothing is added to the datasets, and nothing is stored with the widths of Lamia, whose terms differ.
+
+- The points follow the town's own classes, and a class gets only what it is sure to deserve. "Under 1.5 m" gets 1, although it may be under 1.0 m. Athens' "1-2 m" gets 0, although it may be under 1.5 m. The page says so.
+- The sources of Thessaloniki and Chalandri do not say where a sidewalk is missing, so such streets are unknown there, not first in the list.
+- Schools, health services and bus stops come from OpenStreetMap (`data/places/`, made by `scripts/fetch_town_places.py`), and the distance is to the edge of a school's grounds where they are drawn. Overture Maps was not used, because it leaves out places mapped as a point: about a third of the schools.
+- OpenStreetMap may lack a school, and its street then stands too low. The page gives the numbers found, and a warning where there is less than one school for 10 km of judged streets, a rule of thumb. That is Rafina today.
+- Athens and Lamia do not say which streets are main roads, so that reason is left out there. The Athens list is for one district at a time.
+- The list shows 12 streets, and 60 at most.
+- A town with planned widths only has no such view, because a plan does not show today's sidewalks.
+
 ## Town summaries and printing
 
 "Summary to quote or print" gives a few figures for each town. "Print this street" prints one street with every stretch.
@@ -203,6 +237,27 @@ The page scores a stretch as `need_level` plus 2 for a school, 2 for a health se
 - The five streets to look at first come from the ranking above, with every reason switched on.
 - A sidewalk under 1.5 m in total cannot meet the 1.50 m rule. The summary never says that a street meets it.
 - Repair costs are left out, because no source here gives them.
+
+## Finding a street
+
+The search box finds towns and streets. "Streets near me" opens the street nearest to the visitor. `scripts/build_search.py` makes the two files behind them, `street-names.json` and `street-squares.json`, from every town's dataset, so a new town needs nothing here.
+
+- The street names load when somebody starts to type, not with the page.
+- Names are compared by sound, as for towns: "ermou" finds Ερμού. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
+- The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
+- A street counts as near up to 150 m. Further away, the page says which town on the map is nearest. A location vaguer than 1 km is not used, and one vaguer than 40 m comes with a warning.
+- The nearest street on the map may not be the visitor's street, because some streets are not in the dataset. The card gives the distance, and says so when the street has no width or only a planned one.
+
+## Sharing a street
+
+"Share this street" on a street's card gives a link to it and a picture of it, drawn to scale. Both are made in the visitor's browser by `site/share.js` and `site/picture.js`, from the files of the [open dataset](#one-open-dataset), so a new town needs nothing for it.
+
+- The link is `/<town>?street=<id>&at=<lat>,<lon>`, and `&part=<n>` in a town with parts. `/<town>` is a small static page with the town's title for social apps, which leads on to `/#<town>-<part>/<id>/<lat>,<lon>`. Apps do not see what follows a `#`. The page is a file, so opening a link never starts the Worker.
+- A rebuild of a town can give a stretch another id. So an id counts only within 60 m of the place in the link. Otherwise the nearest stretch opens, and with none near, the town.
+- The town pages have no `og:url`: Facebook would send everybody there instead of to the street. All previews share `site/share.png`, drawn by `scripts/draw_preview.py`.
+- The picture is of one stretch and uses one width for each part: a study before a survey, and a survey before outlines. OpenStreetMap widths and estimates are never drawn. Planned widths are used only where nothing is known about today, and are marked as planned.
+- An unknown part is a dashed box with "?". A range is solid up to its lower end and striped to its upper end. The source and its date are always in the picture.
+- The person with a pram is there for size. They stand on the narrower sidewalk only where every reading is at least 0.9 m, and otherwise in the road beside it. The picture never says that a street can be passed.
 
 ## Walking routes
 

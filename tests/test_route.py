@@ -9,7 +9,7 @@ from test_map import english, ready
 ROOT = Path(__file__).parent.parent
 FOOTPATHS = json.loads((ROOT / 'data/footpaths.geojson').read_text(encoding='utf8'))['features']
 SEGMENTS = json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']
-TRIPS = """async trips => {const d = await (await fetch('segments.json')).json(), nets = {};
+TRIPS = """async trips => {const d = Data.unpack(await (await fetch('segments.json')).json()), nets = {};
   for (const f of (await (await fetch('footpaths.geojson')).json()).features) d.push({...f.properties, footpath: true, xy: f.geometry.coordinates});
   return trips.map(([town, a, b, o]) => {const n = nets[town] ||= Walk.network(d.filter(p => p.settlement === town));
     const [A, B] = [a, b].map(c => Walk.snap(n, c, o.noSteps)), r = A && B && Walk.find(n, A, B, o);
@@ -78,7 +78,7 @@ def test_leaving_out_steps_leaves_them_out(routes):
 
 def test_what_is_not_known_stays_unknown(visit):
     page = ready(visit())
-    kinds = page.evaluate("async () => (await (await fetch('segments.json')).json()).map(p => [p.id, Walk.kindOf(p)])")
+    kinds = page.evaluate("async () => Data.unpack(await (await fetch('segments.json')).json()).map(p => [p.id, Walk.kindOf(p)])")
     props = {f['properties']['id']: f['properties'] for f in SEGMENTS}
     for i, kind in kinds:
         p = props[i]; side = [p[f'survey_sidewalk_{s}_class_m'] for s in ('left', 'right')]

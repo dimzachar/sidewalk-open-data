@@ -1,0 +1,41 @@
+{
+ "near.go": {
+  "en": "Streets near me",
+  "el": "Δρόμοι κοντά μου"},
+ "near.private": {
+  "en": "Your location stays on your device. It is not sent or stored.",
+  "el": "Η τοποθεσία σας μένει στη συσκευή σας. Δεν στέλνεται ούτε αποθηκεύεται."},
+ "near.looking": {
+  "en": "Finding where you are…",
+  "el": "Εντοπισμός της θέσης σας…"},
+ "near.refused": {
+  "en": "Your device did not share its location. Allow it for this site, or type the name of the street.",
+  "el": "Η συσκευή σας δεν έδωσε την τοποθεσία της. Επιτρέψτε την για αυτόν τον ιστότοπο ή γράψτε το όνομα του δρόμου."},
+ "near.unknown": {
+  "en": "Your device could not find its location. Type the name of the street instead.",
+  "el": "Η συσκευή σας δεν βρήκε την τοποθεσία της. Γράψτε το όνομα του δρόμου."},
+ "near.too_rough": {
+  "en": "Your device knows its location only to within {km} km, which is not enough to find your street. Type its name instead.",
+  "el": "Η συσκευή σας γνωρίζει την τοποθεσία της μόνο με ακρίβεια {km} χλμ., που δεν αρκεί για να βρεθεί ο δρόμος σας. Γράψτε το όνομά του."},
+ "near.not_loaded": {
+  "en": "The streets around you did not load. Try again.",
+  "el": "Οι δρόμοι γύρω σας δεν φορτώθηκαν. Δοκιμάστε ξανά."},
+ "near.none": {
+  "en": "This map has no street within {reach} m of you. The nearest town on it is {town}, about {km} km away.",
+  "el": "Ο χάρτης δεν έχει δρόμο σε απόσταση {reach} μ. από εσάς. Η πιο κοντινή πόλη σε αυτόν: {town}, περίπου {km} χλμ. μακριά."},
+ "near.found": {
+  "en": "This is the nearest street on the map, about {n} m from you.",
+  "el": "Αυτός είναι ο πιο κοντινός δρόμος στον χάρτη, περίπου {n} μ. από εσάς."},
+ "near.unknown_width": {
+  "en": "There is no width data for it.",
+  "el": "Δεν υπάρχουν στοιχεία για το πλάτος του."},
+ "near.planned": {
+  "en": "Only its planned width is known, not its width today.",
+  "el": "Είναι γνωστό μόνο το προβλεπόμενο πλάτος του, όχι το σημερινό."},
+ "near.unmeasured": {
+  "en": "Its width was not surveyed: there is only an estimate or an OpenStreetMap tag.",
+  "el": "Το πλάτος του δεν έχει αποτυπωθεί: υπάρχει μόνο εκτίμηση ή ετικέτα του OpenStreetMap."},
+ "near.rough": {
+  "en": "Your device knows its location only to within {n} m, so you may be on another street.",
+  "el": "Η συσκευή σας γνωρίζει την τοποθεσία της μόνο με ακρίβεια {n} μ., οπότε μπορεί να βρίσκεστε σε άλλον δρόμο."}
+}

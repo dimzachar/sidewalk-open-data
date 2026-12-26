@@ -1,0 +1,122 @@
+{
+ "sharing.button": {
+  "en": "Share this street",
+  "el": "Κοινοποίηση αυτού του δρόμου"},
+ "sharing.link": {
+  "en": "Link to this street",
+  "el": "Σύνδεσμος προς αυτόν τον δρόμο"},
+ "sharing.copy": {
+  "en": "Copy",
+  "el": "Αντιγραφή"},
+ "sharing.copied": {
+  "en": "Link copied.",
+  "el": "Ο σύνδεσμος αντιγράφηκε."},
+ "sharing.copy_by_hand": {
+  "en": "The link is selected. Copy it from here.",
+  "el": "Ο σύνδεσμος είναι επιλεγμένος. Αντιγράψτε τον από εδώ."},
+ "sharing.drawing": {
+  "en": "Drawing the picture…",
+  "el": "Σχεδιάζεται η εικόνα…"},
+ "sharing.failed": {
+  "en": "The picture could not be made. The link works.",
+  "el": "Η εικόνα δεν δημιουργήθηκε. Ο σύνδεσμος λειτουργεί."},
+ "sharing.send": {
+  "en": "Send picture and link",
+  "el": "Αποστολή εικόνας και συνδέσμου"},
+ "sharing.not_sent": {
+  "en": "It was not sent. Save the picture and send it yourself.",
+  "el": "Δεν στάλθηκε. Αποθηκεύστε την εικόνα και στείλτε την εσείς."},
+ "sharing.save": {
+  "en": "Save picture",
+  "el": "Αποθήκευση εικόνας"},
+ "sharing.gone": {
+  "en": "The street of this link is no longer on the map. This is its town.",
+  "el": "Ο δρόμος αυτού του συνδέσμου δεν υπάρχει πια στον χάρτη. Αυτή είναι η πόλη του."},
+ "sharing.planned": {
+  "en": "Planned, not today’s width",
+  "el": "Προβλεπόμενο, όχι σημερινό πλάτος"},
+ "sharing.whole": {
+  "en": "Whole street, sidewalks included",
+  "el": "Όλος ο δρόμος, μαζί με τα πεζοδρόμια"},
+ "sharing.unknown": {
+  "en": "unknown",
+  "el": "άγνωστο"},
+ "sharing.say.none": {
+  "en": "No sidewalk on either side",
+  "el": "Χωρίς πεζοδρόμιο και στις δύο πλευρές"},
+ "sharing.say.none_one": {
+  "en": "No sidewalk on one side",
+  "el": "Χωρίς πεζοδρόμιο στη μία πλευρά"},
+ "sharing.say.one_side": {
+  "en": "A sidewalk on one side only",
+  "el": "Πεζοδρόμιο μόνο στη μία πλευρά"},
+ "sharing.say.blocked": {
+  "en": "An obstacle takes up the whole sidewalk",
+  "el": "Ένα εμπόδιο πιάνει όλο το πεζοδρόμιο"},
+ "sharing.say.obstacle": {
+  "en": "An obstacle leaves {w} m of sidewalk",
+  "el": "Ένα εμπόδιο αφήνει {w} μ. πεζοδρόμιο"},
+ "sharing.say.both_under": {
+  "en": "Both sidewalks measure under {w} m",
+  "el": "Και τα δύο πεζοδρόμια είναι κάτω από {w} μ."},
+ "sharing.say.narrows": {
+  "en": "A sidewalk narrows to {w} m",
+  "el": "Ένα πεζοδρόμιο στενεύει σε {w} μ."},
+ "sharing.at_obstacle": {
+  "en": "{w} m left at an obstacle",
+  "el": "{w} μ. σε εμπόδιο"},
+ "sharing.say.one_under": {
+  "en": "One sidewalk measures under {w} m",
+  "el": "Το ένα πεζοδρόμιο είναι κάτω από {w} μ."},
+ "sharing.say.widths": {
+  "en": "How wide its sidewalks are",
+  "el": "Πόσο φαρδιά είναι τα πεζοδρόμιά του"},
+ "sharing.say.one_known": {
+  "en": "How wide one of its sidewalks is",
+  "el": "Πόσο φαρδύ είναι το ένα του πεζοδρόμιο"},
+ "sharing.say.unknown": {
+  "en": "No sidewalk width found",
+  "el": "Δεν βρέθηκε πλάτος πεζοδρομίου"},
+ "sharing.say.whole": {
+  "en": "How wide the city plan makes it",
+  "el": "Πόσο φαρδύς είναι στο σχέδιο πόλης"},
+ "sharing.say.planned": {
+  "en": "What is planned for it",
+  "el": "Τι προβλέπεται για αυτόν"},
+ "sharing.say.pedestrian": {
+  "en": "Pedestrian street",
+  "el": "Πεζόδρομος"},
+ "sharing.say.steps": {
+  "en": "Steps",
+  "el": "Σκαλοπάτια"},
+ "sharing.size": {
+  "en": "Person with pram, 0.6 m wide, for size.",
+  "el": "Άτομο με καροτσάκι, πλάτος 0,6 μ., για σύγκριση."},
+ "sharing.total": {
+  "en": "Total widths, obstacles not counted.",
+  "el": "Συνολικά πλάτη, χωρίς να υπολογίζονται τα εμπόδια."},
+ "sharing.unsided": {
+  "en": "The source does not say which side each sidewalk is on.",
+  "el": "Η πηγή δεν λέει σε ποια πλευρά είναι το κάθε πεζοδρόμιο."},
+ "sharing.range": {
+  "en": "Striped: the source gives a range.",
+  "el": "Με ρίγες: η πηγή δίνει εύρος."},
+ "sharing.not_to_scale": {
+  "en": "“?” is unknown and not to scale.",
+  "el": "Το «?» είναι άγνωστο και όχι σε κλίμακα."},
+ "sharing.recorded": {
+  "en": "recorded {date}",
+  "el": "καταγραφή {date}"},
+ "sharing.published": {
+  "en": "published {date}",
+  "el": "δημοσίευση {date}"},
+ "sharing.undated": {
+  "en": "undated",
+  "el": "χωρίς ημερομηνία"},
+ "sharing.no_source": {
+  "en": "No source with a width was found.",
+  "el": "Δεν βρέθηκε πηγή με πλάτος."},
+ "sharing.osm": {
+  "en": "Streets: © OpenStreetMap contributors",
+  "el": "Δρόμοι: © συνεισφέροντες του OpenStreetMap"}
+}

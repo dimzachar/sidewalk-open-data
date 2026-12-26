@@ -1,5 +1,5 @@
 """The town summaries and the printed pages: every figure recomputed from the dataset, with its unknown part beside it."""
-from conftest import choose
+from conftest import choose, find
 import json, re
 from pathlib import Path
 import pytest
@@ -66,7 +66,7 @@ def test_the_summary_prints_alone_and_switched_off_reasons_do_not_change_it(visi
 
 def test_a_street_prints_every_stretch_with_its_unknown_part(visit):
     page = ready(visit())
-    page.fill('#q', 'Πλαστήρα'); page.press('#q', 'Enter')
+    find(page, 'Πλαστήρα')
     name = page.inner_text('#card h3')
     paper = printed(page, '#street-print')
     rows = [p for p in ROWS if p['street_name'] == name and p['settlement'] == 'agios-nikolaos']
@@ -82,7 +82,7 @@ def test_a_street_that_was_not_surveyed_prints_as_unknown(visit):
     name = next(n for n in sorted({p['street_name'] for p in streets('agios-nikolaos') if p['street_name']})
                 if not any(any(sides(p)) or p['survey_pedestrian_street'] or p['road_class'] in ('steps', 'pedestrian') for p in ROWS if p['street_name'] == n))
     page = ready(visit())
-    page.fill('#q', name); page.press('#q', 'Enter')
+    find(page, name)
     assert page.inner_text('#card h3') == name
     paper = printed(page, '#street-print')
     assert 'its sidewalks are unknown' in paper and 'Neither sidewalk' not in paper
