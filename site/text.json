@@ -41,6 +41,12 @@
  "town.planned": {
   "en": "Planned widths only",
   "el": "Μόνο προβλεπόμενα πλάτη"},
+ "town.property": {
+  "en": "Only widths between property lines",
+  "el": "Μόνο πλάτη ανάμεσα σε όρια ιδιοκτησιών"},
+ "town.whole_only": {
+  "en": "Only the whole street: planned, or between property lines",
+  "el": "Μόνο όλος ο δρόμος: προβλεπόμενα πλάτη ή πλάτη ανάμεσα σε όρια ιδιοκτησιών"},
  "town.several": {
   "en": "Several towns: press to zoom in",
   "el": "Πολλές πόλεις: πατήστε για μεγέθυνση"},
@@ -945,11 +951,17 @@
   "en": "Municipal map system",
   "el": "Σύστημα χαρτών του δήμου"},
  "city_layer": {
-  "en": "Streets layer of the municipality’s map server, undated",
-  "el": "Επίπεδο οδών της υπηρεσίας χαρτών του δήμου, χωρίς ημερομηνία"},
+  "en": "Layer on the municipality’s map server, undated",
+  "el": "Επίπεδο της υπηρεσίας χαρτών του δήμου, χωρίς ημερομηνία"},
  "city_plan": {
   "en": "City plan, planned",
   "el": "Σχέδιο πόλης, προβλεπόμενο"},
+ "property": {
+  "en": "Between property lines",
+  "el": "Ανάμεσα στα όρια των ιδιοκτησιών"},
+ "property.note": {
+  "en": "Measured on registered property lines. It is not a measured road or sidewalk.",
+  "el": "Μετρήθηκε στα καταχωρισμένα όρια ιδιοκτησιών. Δεν είναι μετρημένο οδόστρωμα ή πεζοδρόμιο."},
  "city_plan.whole": {
   "en": "Whole street",
   "el": "Όλος ο δρόμος"},
@@ -1278,6 +1290,7 @@
  "open.value.kind.study": {"en": "A figure printed in a study or a thesis.", "el": "Τιμή που δίνει μια μελέτη ή μια διπλωματική εργασία."},
  "open.value.kind.outline": {"en": "Measured for this dataset on outlines that a municipality drew.", "el": "Μετρήθηκε για αυτά τα δεδομένα σε περιγράμματα που σχεδίασε ο δήμος."},
  "open.value.kind.city_plan": {"en": "The legal width in the city plan. Always planned.", "el": "Το θεσμοθετημένο πλάτος στο σχέδιο πόλης. Πάντα planned."},
+ "open.value.kind.property_lines": {"en": "Distance between the registered property lines on the two sides of the street. Not a measured road or sidewalk.", "el": "Απόσταση ανάμεσα στα καταχωρισμένα όρια ιδιοκτησιών στις δύο πλευρές του δρόμου. Δεν είναι μετρημένο οδόστρωμα ή πεζοδρόμιο."},
  "open.value.kind.proposal": {"en": "A width proposed by a study, a tender or a consultation. Always planned.", "el": "Πλάτος που προτείνει μια μελέτη, μια δημοπράτηση ή μια διαβούλευση. Πάντα planned."},
  "open.value.kind.openstreetmap": {"en": "A tag by a volunteer, method not recorded.", "el": "Ετικέτα εθελοντή, χωρίς αναφορά στη μέθοδο."},
  "open.value.kind.estimated": {"en": "Our estimate from building outlines.", "el": "Δική μας εκτίμηση από περιγράμματα κτιρίων."},
@@ -1406,6 +1419,24 @@
  "paper.study": {
   "en": "The figures from this study are for these stretches in the table: {list}.",
   "el": "Τα στοιχεία αυτής της μελέτης αφορούν αυτά τα τμήματα του πίνακα: {list}."},
+ "share.property": {
+  "en": "{n} of the {all} km mapped has a clear width between property lines.",
+  "el": "Από τα {all} χλμ. του χάρτη, τα {n} έχουν σαφές πλάτος ανάμεσα στα όρια των ιδιοκτησιών."},
+ "key.plan.whole_under_6": {
+  "en": "Under 6 m",
+  "el": "Κάτω από 6 μ."},
+ "key.plan.whole_6_to_9": {
+  "en": "6 to under 9 m",
+  "el": "6 έως κάτω από 9 μ."},
+ "key.plan.whole_9_to_13": {
+  "en": "9 to 13 m",
+  "el": "9 έως 13 μ."},
+ "key.plan.whole_over_13": {
+  "en": "Over 13 m",
+  "el": "Πάνω από 13 μ."},
+ "key.plan.whole_unknown": {
+  "en": "No clear width",
+  "el": "Χωρίς σαφές πλάτος"},
  "share.planned": {
   "en": "{n} of the {all} km mapped has a planned width.",
   "el": "Από τα {all} χλμ. του χάρτη, τα {n} έχουν προβλεπόμενο πλάτος."},

@@ -1,0 +1,9 @@
+{
+ "kind": "town",
+ "towns": [
+  "katerini",
+  "penteli"
+ ],
+ "en": "Planned street widths, from the city plans. They are not the widths of today.",
+ "el": "Προβλεπόμενα πλάτη δρόμων, από τα σχέδια πόλης. Δεν είναι τα σημερινά πλάτη."
+}
