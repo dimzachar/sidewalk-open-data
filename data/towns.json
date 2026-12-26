@@ -23,5 +23,8 @@
  "nikaia-rentis": {"file": "nikaia-rentis", "start": [[37.9660, 23.6470], 16], "bounds": [[37.935, 23.59], [38.015, 23.71]], "views": ["plan"], "tools": [], "partly": true, "about": "nikaia-rentis", "source": "nikaia-rentis", "download": "nikaia-rentis"},
  "ilion": {"file": "ilion", "start": [[38.0330, 23.7050], 16], "bounds": [[38.0, 23.665], [38.068, 23.75]], "views": ["plan"], "tools": [], "about": "planned", "source": "ilion", "download": "ilion"},
  "egaleo": {"file": "egaleo", "start": [[37.9920, 23.6800], 16], "bounds": [[37.96, 23.645], [38.025, 23.72]], "views": ["plan"], "tools": [], "about": "planned", "source": "egaleo", "download": "egaleo"},
- "agia-paraskevi": {"file": "agia-paraskevi", "start": [[38.0170, 23.8300], 16], "bounds": [[37.98, 23.785], [38.04, 23.87]], "views": ["plan"], "tools": [], "about": "planned", "source": "agia-paraskevi", "download": "agia-paraskevi"}
+ "agia-paraskevi": {"file": "agia-paraskevi", "start": [[38.0170, 23.8300], 16], "bounds": [[37.98, 23.785], [38.04, 23.87]], "views": ["plan"], "tools": [], "about": "planned", "source": "agia-paraskevi", "download": "agia-paraskevi"},
+ "rafina": {"file": "rafina", "start": [[38.0225, 24.006], 16], "bounds": [[37.988, 23.925], [38.048, 24.029]], "views": ["walk"], "tools": [], "walk_classes": "access", "about": "rafina", "source": "rafina", "surveyed": "2021", "download": "rafina"},
+ "acharnes": {"file": "acharnes", "start": [[38.083, 23.74], 16], "bounds": [[38.068, 23.727], [38.096, 23.749]], "views": ["walk"], "tools": [], "walk_classes": "enough", "about": "acharnes", "source": "acharnes", "surveyed": "2022", "download": "acharnes"},
+ "elefsina": {"file": "elefsina", "start": [[38.0425, 23.542], 16], "bounds": [[38.029, 23.511], [38.086, 23.552]], "views": ["walk"], "tools": [], "walk_classes": "enough", "about": "elefsina", "source": "elefsina", "surveyed": "2022", "download": "elefsina"}
 }
