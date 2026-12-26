@@ -64,8 +64,8 @@
    "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα</b> από πρόγραμμα που συγκρίνει χρώματα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, πάνω από το 97% των αναγνώσεων ήταν σωστό. Ό,τι δεν μπόρεσε να διαβαστεί είναι άγνωστο."
   },
   "read.agioi-anargyroi-kamatero_missing": {
-   "en": "<b>Unknown for Agioi Anargyroi-Kamatero:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για τους Αγίους Αναργύρους-Καματερό:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Agioi Anargyroi-Kamatero:</b> the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για τους Αγίους Αναργύρους-Καματερό:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
   },
   "take.credits.agioi-anargyroi-kamatero": {
    "en": "Widths: Municipality of Agioi Anargyroi-Kamatero, mobility plan, stage 2, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
