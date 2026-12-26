@@ -13,7 +13,7 @@ import build_city_plan as build
 from test_map import colours, english, ready
 
 DATA = {t: json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features'] for t in build.TOWNS}
-KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135}         # planned widths in each are at least this long
+KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160}         # planned widths in each are at least this long
 ROWS = {t: [f['properties'] for f in fs] for t, fs in DATA.items()}
 WIDTHS = {'survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'city_plan_street_width_m'}
 bad = lambda town, test: [p['id'] for p in ROWS[town] if not test(p)][:10]
@@ -70,9 +70,10 @@ def test_reads_blocks_from_a_shapefile_without_the_traffic_islands(tmp_path):
 
 def test_a_block_without_a_plan_in_force_is_found_by_what_the_layer_says(tmp_path):
     square = {'type': 'Polygon', 'coordinates': [[[0, 0], [9, 0], [9, 9], [0, 9], [0, 0]]]}
-    said = ['Άκυρο ΣτΕ', 'Κατέπεσε στο ΣΤΕ', 'Ακύρωση με την 3562/2015 Απόφαση ΣτΕ', 'ΕΚΤΟΣ  ΣΧΕΔΙΟΥ', None, 'Τροποποίηση', 'Ακυρώθηκε με 3727/80 αποφ. Επανεγκρίθηκε με ΦΕΚ.400/8']
+    said = ['Άκυρο ΣτΕ', 'Κατέπεσε στο ΣΤΕ', 'Ακύρωση με την 3562/2015 Απόφαση ΣτΕ', 'ΕΚΤΟΣ  ΣΧΕΔΙΟΥ', None, 'Τροποποίηση', 'Ακυρώθηκε με 3727/80 αποφ. Επανεγκρίθηκε με ΦΕΚ.400/8',
+            'Έγκριση τοπικού ρυμοτομικού σχεδίου στην εκτός σχεδίου περιοχή κοινότητας Καλοχωρίου']
     (tmp_path / 'blocks').write_text(json.dumps({'features': [{'properties': {'note': s, 'id': 1}, 'geometry': square} for s in said]}), encoding='utf8')
-    assert len(build.without_a_plan(tmp_path / 'blocks')) == 4 and len(build.legal_blocks(tmp_path / 'blocks')) == 7
+    assert len(build.without_a_plan(tmp_path / 'blocks')) == 4 and len(build.legal_blocks(tmp_path / 'blocks')) == 8
 
 def test_kalamata_has_no_planned_width_where_the_plan_was_annulled():
     """Paralia Vergas, along the coast to the south-east: only another layer of the municipality says so."""
@@ -114,7 +115,7 @@ def opened(page, town='heraklion', name='Heraklion'):
 NOT_HELD = {'nikaia-rentis', 'keratsini-drapetsona', 'maroussi'}           # some of today's widths exist there but are not used here, so the page must not say none was found
 PLACES = [('nikaia-rentis', 'Nikaia-Rentis', 'a55eca78-e69f-426d-9c64-78f3478587aa'), ('heraklion', 'Heraklion', 'tsp_pol_ot'), ('patras', 'Patras', 'gissrvweb.geopatras.gr/webapps/g-opengeodata/'), ('agrinio', 'Agrinio', 'agriniovec-tsp_pol_ot'), ('messolonghi', 'Messolonghi', 'mesvec-tsp_pol_ot'), ('kalamata', 'Kalamata', 'klmtvec-tsp_pol_ot'),
           ('ilion', 'Ilion', 'ilionvec-tsp_pol_oikodomika_tetragona'), ('egaleo', 'Egaleo', 'gis-tsp_pol_ot'), ('agia-paraskevi', 'Agia Paraskevi', 'vec-tsp_pol_ot_xoris_tropop_ex'),
-          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2')]
+          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2'), ('delta', 'Delta', 'delta_vec-tsp_pol_ot')]
 
 @pytest.mark.parametrize('town, name, source', PLACES)
 def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, name, source):
