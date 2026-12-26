@@ -1,5 +1,5 @@
 /* Choosing a town: a search box, and a map of Greece with a mark for every town.
-   Both are made from towns.json and the town's name in text.json (area.<town>), so a new town needs nothing here. */
+   Both are made from data/towns/<town>.json, so a new town needs nothing here. */
 const Towns = (() => {
   const GREEK = 'αβγδεζηικλμνξοπρστυφω', LATIN = 'avgdeziiklmnxoprstyfo';
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ');

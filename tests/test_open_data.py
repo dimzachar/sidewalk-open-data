@@ -1,5 +1,6 @@
 """The open dataset for other people's programs: every town in it, nothing lost, nothing made up, and no kind passed off as another."""
 import csv, io, json, re, shutil, subprocess, sys, zipfile
+import town_files
 from collections import Counter
 from pathlib import Path
 import pytest
@@ -11,7 +12,7 @@ import build_open_data as B
 
 V1 = ROOT / '_site/data/v1'
 read = lambda f: json.loads(Path(f).read_text(encoding='utf8'))
-INDEX, TOWNS, ABOUT, TEXT = read(V1 / 'index.json'), read(ROOT / 'data/towns.json'), read(ROOT / 'data/open_data.json'), read(ROOT / 'site/text.json')
+INDEX, TOWNS, ABOUT, TEXT = read(V1 / 'index.json'), town_files.towns(ROOT / 'data'), town_files.open_data(ROOT / 'data'), town_files.texts(ROOT / 'data', ROOT / 'site')
 STRETCHES = {t: read(V1 / f'towns/{t}.json')['stretches'] for t in INDEX['towns']}
 ALL = [s for S in STRETCHES.values() for s in S]
 table = lambda text: list(csv.DictReader(io.StringIO(text.removeprefix('\ufeff'), newline='')))
@@ -115,14 +116,14 @@ def test_files_are_small_enough_for_cloudflare():
     files = [f for f in (ROOT / '_site').rglob('*') if f.is_file()]
     assert len(files) < 20000 and max(f.stat().st_size for f in files) <= B.LARGEST
 
-@pytest.mark.parametrize('change, says', [('town', 'not in data/open_data.json'), ('column', 'does not know: new_width_m'), ('source', "its source|source, 'survey'")])
+@pytest.mark.parametrize('change, says', [('town', 'lamia.json has no "open_data"'), ('column', 'does not know: new_width_m'), ('source', "its source|source, 'survey'")])
 def test_a_new_town_or_column_cannot_slip_in_unexplained(tmp_path, change, says):
     shutil.copytree(ROOT / 'data', tmp_path / 'data')
-    about, lamia = read(tmp_path / 'data/open_data.json'), read(tmp_path / 'data/lamia.geojson')
-    if change == 'town': del about['towns']['lamia']
-    if change == 'source': about['towns']['lamia']['sources'] = {}
+    about, lamia = read(tmp_path / 'data/towns/lamia.json'), read(tmp_path / 'data/lamia.geojson')
+    if change == 'town': del about['open_data']
+    if change == 'source': about['open_data']['town']['sources'] = {}
     if change == 'column': lamia['features'][0]['properties']['new_width_m'] = 2
-    (tmp_path / 'data/open_data.json').write_text(json.dumps(about), encoding='utf8'); (tmp_path / 'data/lamia.geojson').write_text(json.dumps(lamia), encoding='utf8')
+    (tmp_path / 'data/towns/lamia.json').write_text(json.dumps(about), encoding='utf8'); (tmp_path / 'data/lamia.geojson').write_text(json.dumps(lamia), encoding='utf8')
     r = subprocess.run([sys.executable, ROOT / 'scripts/build_open_data.py', tmp_path / 'data', ROOT / 'site', tmp_path / 'out'], capture_output=True, text=True)
     assert r.returncode and re.search(says, r.stderr), r.stderr
 

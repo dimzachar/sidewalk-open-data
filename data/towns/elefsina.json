@@ -1,0 +1,115 @@
+{
+ "order": {
+  "list": 20,
+  "title": 9,
+  "described": 8
+ },
+ "described": {
+  "in": "part",
+  "en": "Elefsina",
+  "el": "της Ελευσίνας"
+ },
+ "map": {
+  "file": "elefsina",
+  "start": [[38.0425, 23.542], 16],
+  "bounds": [[38.029, 23.511], [38.086, 23.552]],
+  "views": ["walk"],
+  "tools": [],
+  "walk_classes": "enough",
+  "about": "elefsina",
+  "source": "elefsina",
+  "surveyed": "2022",
+  "download": "elefsina"
+ },
+ "text": {
+  "area.elefsina": {
+   "en": "Elefsina",
+   "el": "Ελευσίνα"
+  },
+  "headline.elefsina": {
+   "en": "In central Elefsina and Magoula, {n}% of sidewalks are under 1.5 m wide or missing",
+   "el": "Στο κέντρο της Ελευσίνας και της Μαγούλας, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.elefsina": {
+   "en": "The widths come from two maps in the municipality’s mobility plan, from a survey of 2022 in the central areas of Elefsina and Magoula. They say whether a sidewalk reaches 1.5 m, and give no road widths.",
+   "el": "Τα πλάτη προέρχονται από δύο χάρτες του ΣΒΑΚ του δήμου, από απογραφή του 2022 στις κεντρικές περιοχές της Ελευσίνας και της Μαγούλας. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."
+  },
+  "from.elefsina": {
+   "en": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Elefsina</a>, stage 2.</b> Figures 17 and 18, on PDF pages 46 and 47, show whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes are used.",
+   "el": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Ελευσίνας</a>, στάδιο 2.</b> Οι εικόνες 17 και 18, στις σελίδες 46 και 47 του PDF, δείχνουν αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους."
+  },
+  "read.elefsina_part": {
+   "en": "<b>Only the central areas of Elefsina and Magoula were surveyed.</b> The rest of the municipality is unknown. The island between two carriageways is not counted as a sidewalk.",
+   "el": "<b>Απογράφηκαν μόνο οι κεντρικές περιοχές της Ελευσίνας και της Μαγούλας.</b> Ο υπόλοιπος δήμος είναι άγνωστος. Η νησίδα ανάμεσα σε δύο οδοστρώματα δεν μετρά ως πεζοδρόμιο."
+  },
+  "read.elefsina_usable": {
+   "en": "<b>The maps are titled “usable sidewalk width”.</b> The plan does not say how obstacles were taken into account, so a class of 1.5 m or more is not shown as clear passage.",
+   "el": "<b>Οι χάρτες έχουν τίτλο «Ωφέλιμο πλάτος πεζοδρομίων».</b> Το σχέδιο δεν λέει πώς υπολογίστηκαν τα εμπόδια, γι’ αυτό η κατηγορία του 1,5 μ. και πάνω δεν εμφανίζεται ως ελεύθερη ζώνη όδευσης."
+  },
+  "read.elefsina_picture": {
+   "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On test maps drawn the same way, where the answer was known, about 97% of the readings were right. Here 89% of the street sides could be read. The rest are unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 97% των αναγνώσεων ήταν σωστό. Εδώ διαβάστηκε το 89% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
+  },
+  "read.elefsina_shares": {
+   "en": "<b>The plan says</b> that only 10% of the sidewalks it surveyed are wide enough. By length, 9% of those read here are in its class of 1.5 m or more.",
+   "el": "<b>Το σχέδιο λέει</b> ότι μόλις το 10% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 9% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία του 1,5 μ. και πάνω."
+  },
+  "read.elefsina_missing": {
+   "en": "<b>Unknown for Elefsina:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για την Ελευσίνα:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.elefsina": {
+   "en": "Widths: Municipality of Elefsina, mobility plan, stage 2, survey of 2022. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Ελευσίνας, ΣΒΑΚ, στάδιο 2, απογραφή του 2022. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": ["from.elefsina", "from.osm_streets"],
+  "read": ["read.clear", "read.elefsina_part", "read.elefsina_usable", "read.elefsina_picture", "read.elefsina_shares", "read.elefsina_missing"]
+ },
+ "sources": {
+  "elefsina": {
+   "title": "Mobility plan of the Municipality of Elefsina, stage 2, figures 17 and 18 (PDF pages 46 and 47)",
+   "title_el": "ΣΒΑΚ Δήμου Ελευσίνας, στάδιο 2, εικόνες 17 και 18 (σελίδες 46 και 47 του PDF)",
+   "url": "https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf",
+   "published": "2023-07"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The central areas of Elefsina and Magoula. Sidewalks only, no road widths.",
+    "el": "Οι κεντρικές περιοχές της Ελευσίνας και της Μαγούλας. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site and the plan state no reuse terms. Only the width classes are used, with credit.",
+    "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Elefsina, mobility plan, stage 2, survey of 2022. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Ελευσίνας, ΣΒΑΚ, στάδιο 2, απογραφή του 2022. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": ["lines", "names"],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "elefsina-survey"
+   }
+  },
+  "sources": {
+   "elefsina-survey": {
+    "from": "elefsina",
+    "method": {
+     "en": "Width classes read by program from the plan’s two maps, which are pictures. About 97% of the readings were right on test maps with known answers. A side that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τους δύο χάρτες του σχεδίου, που είναι εικόνες. Περίπου το 97% των αναγνώσεων ήταν σωστό σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Elefsina mobility plan": "https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf"
+ }
+}

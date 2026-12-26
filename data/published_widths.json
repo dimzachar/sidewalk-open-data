@@ -1,113 +1,5 @@
 {
  "sources": {
-  "rafina": {
-   "title": "Mobility plan of the Municipality of Rafina-Pikermi, chapter 8, map on PDF page 7",
-   "title_el": "ΣΒΑΚ Δήμου Ραφήνας - Πικερμίου, κεφάλαιο 8, χάρτης στη σελίδα 7 του PDF",
-   "url": "https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf",
-   "published": "2021-09"
-  },
-  "acharnes": {
-   "title": "Mobility plan of the Municipality of Acharnes, deliverable B, figure 49 (PDF page 120)",
-   "title_el": "ΣΒΑΚ Δήμου Αχαρνών, παραδοτέο Β, εικόνα 49 (σελίδα 120 του PDF)",
-   "url": "https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip",
-   "published": "2022"
-  },
-  "elefsina": {
-   "title": "Mobility plan of the Municipality of Elefsina, stage 2, figures 17 and 18 (PDF pages 46 and 47)",
-   "title_el": "ΣΒΑΚ Δήμου Ελευσίνας, στάδιο 2, εικόνες 17 και 18 (σελίδες 46 και 47 του PDF)",
-   "url": "https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf",
-   "published": "2023-07"
-  },
-  "nikaia-rentis": {
-   "title": "Legal city blocks, Municipality of Nikaia-Agios Ioannis Rentis",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη",
-   "url": "https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa",
-   "published": "2026-05-06"
-  },
-  "piraeus": {
-   "title": "Accessibility plan of the Municipality of Piraeus, deliverable 2, February 2024",
-   "title_el": "Σχέδιο Αστικής Προσβασιμότητας Δήμου Πειραιά, παραδοτέο 2, Φεβρουάριος 2024",
-   "url": "https://piraeus.gov.gr/wp-content/uploads/2024/09/sap-dimou-peiraia-paradoteo-p2.pdf",
-   "published": "2024-02"
-  },
-  "patras": {
-   "title": "Legal city blocks, Municipality of Patras",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Πατρέων",
-   "url": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/",
-   "published": "2025"
-  },
-  "agrinio": {
-   "title": "Legal city blocks, Municipality of Agrinio",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αγρινίου",
-   "url": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",
-   "published": "2026-11-26"
-  },
-  "ilion": {
-   "title": "Legal city blocks, Municipality of Ilion",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Ιλίου",
-   "url": "https://data.europa.eu/data/datasets/gis-ilion-wms-ilionvec-tsp_pol_oikodomika_tetragona",
-   "published": "2026-11-26"
-  },
-  "egaleo": {
-   "title": "Legal city blocks, Municipality of Egaleo",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αιγάλεω",
-   "url": "https://data.europa.eu/data/datasets/gis-egaleo-wms-gis-tsp_pol_ot",
-   "published": "2026-11-26"
-  },
-  "agia-paraskevi": {
-   "title": "Legal city blocks, Municipality of Agia Paraskevi",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αγίας Παρασκευής",
-   "url": "https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex",
-   "published": "2026-11-26"
-  },
-  "kalamata": {
-   "title": "Legal city blocks, Municipality of Kalamata",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Καλαμάτας",
-   "url": "https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot",
-   "published": "2026-11-26"
-  },
-  "keratsini-drapetsona": {
-   "title": "Legal city blocks, Municipality of Keratsini-Drapetsona",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Κερατσινίου-Δραπετσώνας",
-   "url": "https://data.europa.eu/data/datasets/gis-keratsini-drapetsona-wms-vec-ydom_pol_ot",
-   "published": "2026-11-26"
-  },
-  "maroussi": {
-   "title": "Legal city blocks, Municipality of Maroussi",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αμαρουσίου",
-   "url": "https://data.europa.eu/data/datasets/gis-maroussi-wms-maroussi-mar_ot_pl_geom_new_kxkf_v2",
-   "published": "2026-11-26"
-  },
-  "messolonghi": {
-   "title": "Legal city blocks, Municipality of Messolonghi",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Μεσολογγίου",
-   "url": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot",
-   "published": "2026-11-26"
-  },
-  "chania": {
-   "title": "Street network of the mobility plan, Municipality of Chania",
-   "title_el": "Οδικό δίκτυο του ΣΒΑΚ, Δήμος Χανίων",
-   "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en",
-   "published": "2026-05-21"
-  },
-  "lamia": {
-   "title": "Accessibility plan of the Municipality of Lamia, deliverable 1, map 10 (PDF page 152)",
-   "title_el": "Σχέδιο Αστικής Προσβασιμότητας Δήμου Λαμιέων, παραδοτέο Π.1, χάρτης 10 (σελίδα 152 του PDF)",
-   "url": "https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf",
-   "published": "2023-06"
-  },
-  "heraklion": {
-   "title": "Legal city blocks, Municipality of Heraklion",
-   "title_el": "Οικοδομικά τετράγωνα, Δήμος Ηρακλείου",
-   "url": "https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot",
-   "published": "2026-05-21"
-  },
-  "athens": {
-   "title": "Walkable Athens, survey by NTUA for the Municipality of Athens",
-   "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων",
-   "url": "https://walkable.cityofathens.gr/",
-   "published": "2024-03"
-  },
   "plastira": {
    "title": "Plastira street redevelopment study, as published by CNA",
    "title_el": "Μελέτη ανάπλασης της οδού Πλαστήρα, όπως δημοσιεύτηκε από το CNA",
@@ -137,12 +29,6 @@
    "title_el": "Σχέδιο Βιώσιμης Αστικής Κινητικότητας, παραδοτέο 2, σχέδια Χ.6 και Χ.7",
    "url": "https://www.agiosnikolaos.gr/svak-agiou-nikolaou/",
    "published": "2020-04"
-  },
-  "thessaloniki": {
-   "title": "Indicative topographic base map, Municipality of Thessaloniki",
-   "title_el": "Ενδεικτικό τοπογραφικό υπόβαθρο, Δήμος Θεσσαλονίκης",
-   "url": "https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb",
-   "published": "2026-03-04"
   }
  },
  "widths": [

@@ -1,0 +1,111 @@
+{
+ "order": {
+  "list": 19,
+  "title": 8,
+  "described": 7
+ },
+ "described": {
+  "in": "part",
+  "en": "Acharnes",
+  "el": "των Αχαρνών"
+ },
+ "map": {
+  "file": "acharnes",
+  "start": [[38.083, 23.74], 16],
+  "bounds": [[38.068, 23.727], [38.096, 23.749]],
+  "views": ["walk"],
+  "tools": [],
+  "walk_classes": "enough",
+  "about": "acharnes",
+  "source": "acharnes",
+  "surveyed": "2022",
+  "download": "acharnes"
+ },
+ "text": {
+  "area.acharnes": {
+   "en": "Acharnes",
+   "el": "Αχαρνές"
+  },
+  "headline.acharnes": {
+   "en": "In central Acharnes, {n}% of sidewalks are under 1.5 m wide or missing",
+   "el": "Στο κέντρο των Αχαρνών, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.acharnes": {
+   "en": "The widths come from a map in the municipality’s mobility plan of 2022, which covers only the centre. It says whether a sidewalk reaches 1.5 m, and gives no road widths.",
+   "el": "Τα πλάτη προέρχονται από χάρτη του ΣΒΑΚ του δήμου, 2022, που καλύπτει μόνο το κέντρο. Λέει αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνει πλάτη οδοστρώματος."
+  },
+  "from.acharnes": {
+   "en": "<b><a href=\"https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip\">Mobility plan, Municipality of Acharnes</a>, deliverable B, 2022.</b> Figure 49, on PDF page 120 of the first file in the archive, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes are used.",
+   "el": "<b><a href=\"https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip\">ΣΒΑΚ, Δήμος Αχαρνών</a>, παραδοτέο Β, 2022.</b> Η εικόνα 49, στη σελίδα 120 του πρώτου PDF μέσα στο αρχείο, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους."
+  },
+  "read.acharnes_part": {
+   "en": "<b>Only the centre of Acharnes was surveyed.</b> The rest of the municipality is unknown.",
+   "el": "<b>Αποτυπώθηκε μόνο το κέντρο των Αχαρνών.</b> Ο υπόλοιπος δήμος είναι άγνωστος."
+  },
+  "read.acharnes_picture": {
+   "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On test maps drawn the same way, where the answer was known, about 99% of the readings were right. Here 89% of the street sides could be read. The rest are unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Εδώ διαβάστηκε το 89% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
+  },
+  "read.acharnes_shares": {
+   "en": "<b>The plan says</b> that about 21% of the sidewalks it surveyed are wide enough. By length, 17% of those read here are in its class of 1.5 m or more.",
+   "el": "<b>Το σχέδιο λέει</b> ότι περίπου το 21% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 17% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία του 1,5 μ. και πάνω."
+  },
+  "read.acharnes_missing": {
+   "en": "<b>Unknown for Acharnes:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για τις Αχαρνές:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.acharnes": {
+   "en": "Widths: Municipality of Acharnes, mobility plan, deliverable B, 2022. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Αχαρνών, ΣΒΑΚ, παραδοτέο Β, 2022. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": ["from.acharnes", "from.osm_streets"],
+  "read": ["read.clear", "read.acharnes_part", "read.acharnes_picture", "read.acharnes_shares", "read.acharnes_missing"]
+ },
+ "sources": {
+  "acharnes": {
+   "title": "Mobility plan of the Municipality of Acharnes, deliverable B, figure 49 (PDF page 120)",
+   "title_el": "ΣΒΑΚ Δήμου Αχαρνών, παραδοτέο Β, εικόνα 49 (σελίδα 120 του PDF)",
+   "url": "https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip",
+   "published": "2022"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The centre only. Sidewalks only, no road widths.",
+    "el": "Μόνο το κέντρο. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site and the plan state no reuse terms. Only the width classes are used, with credit.",
+    "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Acharnes, mobility plan, deliverable B, 2022. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Αχαρνών, ΣΒΑΚ, παραδοτέο Β, 2022. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": ["lines", "names"],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "acharnes-survey"
+   }
+  },
+  "sources": {
+   "acharnes-survey": {
+    "from": "acharnes",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. About 99% of the readings were right on test maps with known answers. A side that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Περίπου το 99% των αναγνώσεων ήταν σωστό σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Acharnes mobility plan": "https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip"
+ }
+}

@@ -1,9 +1,9 @@
 """Build the published site: the page from site/ plus its data files made from the dataset.
 Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replaces out_dir)
-Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused.
+Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
 """
 import html, json, os, re, shutil, sys
-import build_open_data
+import build_open_data, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 from pyproj import Transformer
 from shapely.geometry import LineString
@@ -31,7 +31,7 @@ def spot(x):
     xy=x['geometry']['coordinates'];return xy[len(xy)//2] if x['properties']['kind']=='ramp' and x['geometry']['type']=='LineString' else xy
 
 # a town with a file of its own is loaded only when a visitor opens it, one part at a time when it has parts
-towns=json.load(open(f'{DATA}/towns.json',encoding='utf8'))
+towns=town_files.towns(DATA)
 for t in towns.values():
     if 'file' not in t:continue
     F=load(t['file']);known+=[x['properties']['id'] for x in F];where={};A=load(t['access']) if 'access' in t else []
@@ -47,8 +47,8 @@ for t in towns.values():
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
     if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
-# every text is in text.json: the page carries it in both languages, and starts out in English for readers without scripts
-T=json.load(open(f'{PAGE}/text.json',encoding='utf8'));page=open(f'{PAGE}/index.html',encoding='utf8').read()
+# every text is in text.json or in the file of a town: the page carries it in both languages, and starts out in English for readers without scripts
+T=town_files.texts(DATA,PAGE);page=town_files.page(DATA,PAGE)
 head,script=page.split('<script>',1)
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
@@ -57,8 +57,12 @@ assert '__TEXT__' in script
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')
 
-for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'footpaths.geojson', 'places.json', 'published_widths.json', 'towns.json'):
+for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'footpaths.geojson', 'places.json'):
     shutil.copyfile(f'{DATA}/{name}', f'{OUT}/{name}')
+for name, x in (('towns.json', towns), ('published_widths.json', town_files.published(DATA))):
+    with open(f'{OUT}/{name}', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
+with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.json'), 'w') as f:
+    json.dump(town_files.pages(DATA), f)      # what the nightly checks open
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
 build_open_data.build(DATA, PAGE, OUT)      # the same widths for every town in one format, for other people's programs

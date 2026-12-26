@@ -1,6 +1,7 @@
 """Thessaloniki: widths measured on the municipality's base map, which is neither a survey of widths nor dated."""
 from conftest import choose
 import csv, json, sys
+import town_files
 from pathlib import Path
 import pytest
 from shapely.geometry import LineString
@@ -14,7 +15,7 @@ from test_map import colours, english, ready
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('thessaloniki.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
-TOWN = load('towns.json')['thessaloniki']
+TOWN = town_files.towns(ROOT / 'data')['thessaloniki']
 WALKS = ('basemap_sidewalk_left', 'basemap_sidewalk_right')
 WIDTHS = ('basemap_road_width_m', *(f'{k}_m' for k in WALKS))
 bad = lambda test: [p['id'] for p in ROWS if not test(p)][:10]
@@ -31,7 +32,7 @@ def test_csv_and_geojson_hold_the_same_data():
 def test_every_width_is_from_the_base_map_and_has_enough_readings():
     """A new *_m column fails here until it gets a source of its own."""
     assert {k for p in ROWS for k in p if k.endswith('_m')} == {*WIDTHS, 'length_m', 'clear_passage_m'}
-    source = load('published_widths.json')['sources'][TOWN['source']]
+    source = town_files.published(ROOT / 'data')['sources'][TOWN['source']]
     assert source['url'].startswith('https://data.europa.eu/data/datasets/')
     road = lambda p: (p['basemap_road_width_m'] is None) == (p['basemap_road_readings'] is None) and (p['basemap_road_width_m'] is None or build.NARROWEST <= p['basemap_road_width_m'] <= 2 * build.REACH and p['basemap_road_readings'] >= build.FEWEST)
     assert not bad(road)

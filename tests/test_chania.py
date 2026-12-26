@@ -1,6 +1,7 @@
 """Chania: exact widths from the municipality's mobility plan, checked against its other layers, and a page that shows them as such."""
 from conftest import choose
 import csv, json, re, sys
+import town_files
 from collections import Counter
 from pathlib import Path
 import pytest
@@ -16,8 +17,8 @@ load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('chania.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
 RAMPS = [f['properties'] for f in load('chania-access.geojson')['features']]
-TEXT = json.loads((ROOT / 'site/text.json').read_text(encoding='utf8'))
-TOWN = load('towns.json')['chania']
+TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
+TOWN = town_files.towns(ROOT / 'data')['chania']
 SIDES = [(f'survey_sidewalk_{s}_min_m', f'survey_sidewalk_{s}_max_m') for s in ('left', 'right')]
 WIDTHS = ['survey_road_width_m', *(k for s in SIDES for k in s)]
 bad = lambda test: [p['id'] for p in ROWS if not test(p)][:10]
@@ -42,7 +43,7 @@ def test_stretches_are_inside_the_town_and_their_ids_are_unique():
 def test_every_width_has_a_source_and_a_new_one_needs_its_own_test():
     today = {'today_street_width_min_m', 'today_street_width_max_m', 'plan_gap_min_m', 'plan_gap_max_m'}
     assert {k for p in ROWS for k in p if k.endswith('_m')} == {'length_m', 'clear_passage_m', 'city_plan_street_width_m', *WIDTHS, *today}
-    assert load('published_widths.json')['sources'][TOWN['source']]['url'].startswith('https://data.europa.eu/data/datasets/gis-chania-')
+    assert town_files.published(ROOT / 'data')['sources'][TOWN['source']]['url'].startswith('https://data.europa.eu/data/datasets/gis-chania-')
     assert not bad(lambda p: p['clear_passage_m'] is None and p['survey_date'] is None)       # the source states no date
 
 def test_widths_are_possible_and_unknown_stays_blank():

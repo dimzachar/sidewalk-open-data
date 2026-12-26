@@ -1,5 +1,6 @@
 """Rafina, Acharnes and Elefsina: classes read from maps that are pictures, on the right side of each street, and blank where the picture is not clear."""
 import csv, io, json, random, sys
+import town_files
 from collections import Counter
 from pathlib import Path
 import numpy as np
@@ -16,7 +17,7 @@ import read_sides
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = {t: load(f'{t}.geojson')['features'] for t in ('rafina', 'acharnes', 'elefsina')}
 ROWS = {t: [f['properties'] for f in F] for t, F in FEATURES.items()}
-TOWNS = load('towns.json')
+TOWNS = town_files.towns(ROOT / 'data')
 WALKS = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
 CLASSES = {'rafina': {'none', '<1.5', '1.5-2.1', '2.1-3.0', '>3.0'}, 'acharnes': {'none', '<1.5', '≥1.5'}, 'elefsina': {'none', '<1.5', '≥1.5'}}
 towns = pytest.mark.parametrize('town', FEATURES)
@@ -45,7 +46,7 @@ def test_the_plan_gives_its_own_sidewalk_classes_and_no_other_width(town):
     assert {k for p in rows for k in p if k.endswith('_m')} == {'length_m', *WALKS, 'clear_passage_m'}
     assert {p[k] for p in rows for k in WALKS} == CLASSES[town] | {None}
     assert all(p['clear_passage_m'] is None for p in rows)
-    source = load('published_widths.json')['sources'][TOWNS[town]['source']]
+    source = town_files.published(ROOT / 'data')['sources'][TOWNS[town]['source']]
     assert source['url'].startswith('https://') and 'PDF' in source['title']
 
 @towns
@@ -122,7 +123,7 @@ def test_too_few_or_mixed_readings_are_no_class():
 
 @towns
 def test_a_visitor_opens_the_town(visit, town):
-    page = ready(visit()); name = load('../site/text.json')[f'area.{town}']['en']
+    page = ready(visit()); name = town_files.texts(ROOT / 'data', ROOT / 'site')[f'area.{town}']['en']
     choose(page, town); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')"); ready(page)
     assert f"{round(share(town, 'none', '<1.5'))}%" in page.inner_text('#ttl') and colours(page) > 2
     assert page.locator(f'#about-{town}').is_visible() and page.locator('#about-crete').is_hidden()
@@ -132,7 +133,7 @@ def test_a_visitor_opens_the_town(visit, town):
 
 @towns
 def test_the_town_is_all_greek_on_a_phone(visit, town):
-    page = ready(visit(360, 780, locale='el-GR')); name = load('../site/text.json')[f'headline.{town}']['el'].split('{n}')[0]
+    page = ready(visit(360, 780, locale='el-GR')); name = town_files.texts(ROOT / 'data', ROOT / 'site')[f'headline.{town}']['el'].split('{n}')[0]
     choose(page, town); page.wait_for_function(f"document.getElementById('ttl').textContent.startsWith('{name}')"); ready(page)
     assert not english(page) - {'PDF', 'VMC', 'CC', 'BY'}, english(page)
     assert page.evaluate('document.documentElement.scrollWidth') <= 360 and not page.problems

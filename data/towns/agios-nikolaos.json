@@ -1,0 +1,70 @@
+{
+ "order": {
+  "list": 1,
+  "title": 21,
+  "described": 10
+ },
+ "described": {
+  "in": "crete",
+  "en": "Agios Nikolaos",
+  "el": "τον Άγιο Νικόλαο"
+ },
+ "map": {
+  "start": [[35.1903, 25.7163], 17],
+  "bounds": [[35.165, 25.68], [35.285, 25.76]],
+  "views": ["walk", "fix", "road", "plan", "src", "steps"],
+  "tools": ["summary", "routes"],
+  "about": "crete",
+  "source": "survey",
+  "surveyed": "2020",
+  "download": "segments"
+ },
+ "text": {
+  "area.agios-nikolaos": {
+   "en": "Agios Nikolaos",
+   "el": "Άγιος Νικόλαος"
+  },
+  "headline.agios-nikolaos": {
+   "en": "On {n}% of surveyed streets, neither sidewalk is 1.5 m wide",
+   "el": "Στο {n}% των δρόμων που αποτυπώθηκαν, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ."
+  },
+  "few.agios-nikolaos": {
+   "en": "In Agios Nikolaos, {steps} flights of steps and {crossings} crossings are recorded, but only {kerbs} kerbs. No flight of steps is recorded with a ramp.",
+   "el": "Στον Άγιο Νικόλαο έχουν καταγραφεί {steps} σκάλες και {crossings} διαβάσεις, αλλά μόνο {kerbs} κράσπεδα. Καμία σκάλα δεν έχει καταγραφεί με ράμπα."
+  },
+  "sum.town.agios-nikolaos": {
+   "en": "Sidewalks in Agios Nikolaos: what is known",
+   "el": "Τα πεζοδρόμια στον Άγιο Νικόλαο: τι είναι γνωστό"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Most streets of the town.",
+    "el": "Οι περισσότεροι δρόμοι της πόλης."
+   },
+   "licence": null,
+   "terms_url": "https://gis.dimosagn.gr/",
+   "commercial_use": "not stated",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The map system’s terms of March 2020 offer its data free of charge, for use and further processing, as is. They name no licence. No terms were found for the mobility plan, the studies or the thesis; their figures are used with credit.",
+    "el": "Οι όροι του συστήματος χαρτών, από τον Μάρτιο 2020, διαθέτουν τα δεδομένα δωρεάν, για χρήση και περαιτέρω επεξεργασία, ως έχουν. Δεν ονομάζουν άδεια. Για το ΣΒΑΚ, τις μελέτες και τη διπλωματική δεν βρέθηκαν όροι· οι τιμές τους χρησιμοποιούνται με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Agios Nikolaos, mobility plan and map system; NTUA thesis by K. Goniotakis. Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps",
+    "el": "Πλάτη: Δήμος Αγίου Νικολάου, ΣΒΑΚ και σύστημα χαρτών· διπλωματική εργασία ΕΜΠ του Κ. Γωνιωτάκη. Δρόμοι και κτίρια: © συνεισφέροντες του OpenStreetMap και περιγράμματα κτιρίων της Microsoft, μέσω του Overture Maps"
+   },
+   "openstreetmap": ["lines", "names"],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "agios-nikolaos-survey",
+    "outline": "agios-nikolaos-outlines",
+    "city_plan": "agios-nikolaos-city-plan",
+    "thesis": "agios-nikolaos-thesis",
+    "openstreetmap": "openstreetmap",
+    "buildings": "building-outlines"
+   }
+  }
+ }
+}

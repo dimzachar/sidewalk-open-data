@@ -1,12 +1,13 @@
 """Choosing a town: the search box and the map of Greece."""
 import json
+import town_files
 from pathlib import Path
 import pytest
 from conftest import choose
 from test_map import TEXT, english, ready
 
 ROOT = Path(__file__).parent.parent
-TOWNS = json.loads((ROOT / 'data/towns.json').read_text(encoding='utf8'))
+TOWNS = town_files.towns(ROOT / 'data')
 PLANNED = {a for a, t in TOWNS.items() if 'walk' not in t['views']}
 shown = lambda page: page.evaluate("[...document.querySelectorAll('#town-list li')].map(e => e.dataset.town)")
 opened = lambda page, town: page.wait_for_function(f"document.getElementById('town').dataset.town == '{town}' && !document.getElementById('msg').dataset.t")

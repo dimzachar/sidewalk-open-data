@@ -1,0 +1,7 @@
+# Towns with planned widths only
+
+For these towns no width of a road or a sidewalk as it is today is used. They have the width of the whole street in the city plan, made and shown the same way as [Heraklion](towns/heraklion.md)'s. `python scripts/build_city_plan.py <town> <cache_dir> data` writes both files of a town. What is special about a town is on its own page in [`towns/`](towns).
+
+A new town of this kind needs a line in `TOWNS` in that script and [its own files](../README.md#adding-a-town), with `"about": "planned"` under `map` and a text `note.<town>`.
+
+A block whose plan was annulled does not count: `NO_PLAN` in the script holds the words it looks for. A block that was approved again counts.

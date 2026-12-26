@@ -1,0 +1,158 @@
+{
+ "order": {
+  "list": 9,
+  "title": 10,
+  "described": 9
+ },
+ "described": {
+  "in": "crete",
+  "en": "Chania",
+  "el": "στα Χανιά"
+ },
+ "map": {
+  "file": "chania",
+  "start": [[35.5125, 24.019], 16],
+  "bounds": [[35.495, 23.985], [35.535, 24.07]],
+  "views": ["walk", "steps", "road", "plan"],
+  "tools": [],
+  "access": "chania-access",
+  "walk_classes": "exact",
+  "about": "chania",
+  "source": "chania",
+  "surveyed": "undated",
+  "download": "chania",
+  "maps": "https://gis.chania.gr/"
+ },
+ "text": {
+  "area.chania": {
+   "en": "Chania",
+   "el": "Χανιά"
+  },
+  "headline.chania": {
+   "en": "In Chania, {n}% of measured sidewalks narrow to under 1.5 m or are missing",
+   "el": "Στα Χανιά, το {n}% των πεζοδρομίων που μετρήθηκαν στενεύει κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.chania": {
+   "en": "The widths come from the municipality’s mobility plan, in metres, and cover the main streets. The source does not state when they were measured. The other streets are drawn, but their widths are unknown.",
+   "el": "Τα πλάτη προέρχονται από το Σχέδιο Βιώσιμης Αστικής Κινητικότητας (ΣΒΑΚ) του δήμου, σε μέτρα, και αφορούν τους κύριους δρόμους. Η πηγή δεν αναφέρει πότε μετρήθηκαν. Οι υπόλοιποι δρόμοι φαίνονται στον χάρτη, αλλά τα πλάτη τους είναι άγνωστα."
+  },
+  "steps.title.chania": {
+   "en": "Wheelchair ramps",
+   "el": "Ράμπες για αναπηρικά αμαξίδια"
+  },
+  "few.chania": {
+   "en": "The municipality’s mobility plan marks ramps at {all} places, mostly at street corners. It rates {bad} of them, {n}%, as not adequate.",
+   "el": "Το ΣΒΑΚ του δήμου σημειώνει ράμπες σε {all} σημεία, κυρίως σε γωνίες δρόμων. Χαρακτηρίζει μη επαρκείς τις {bad}, δηλαδή το {n}%."
+  },
+  "steps.unknown.chania": {
+   "en": "<b>An adequate ramp does not mean that the street is accessible.</b> This view does not show which streets a wheelchair can use, because clear passage and slope were not measured. <b>No ramp drawn means unknown,</b> not that there is none.",
+   "el": "<b>Μια επαρκής ράμπα δεν σημαίνει ότι ο δρόμος είναι προσβάσιμος.</b> Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν. <b>Όπου δεν υπάρχει ράμπα στον χάρτη, είναι άγνωστο,</b> όχι ότι δεν υπάρχει."
+  },
+  "steps.from.chania": {
+   "en": "The ratings are from the <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">mobility plan of the Municipality of Chania</a>. It does not state who made them, when, or what counts as adequate.",
+   "el": "Οι χαρακτηρισμοί προέρχονται από το <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">ΣΒΑΚ του Δήμου Χανίων</a>. Δεν αναφέρει ποιος τους έκανε, πότε, ούτε τι θεωρείται επαρκές."
+  },
+  "found.here.chania": {
+   "en": "Ramps here",
+   "el": "Ράμπες εδώ"
+  },
+  "found.none_here.chania": {
+   "en": "No ramp of the mobility plan was matched to this stretch. That means unknown, not that there is none.",
+   "el": "Καμία ράμπα του ΣΒΑΚ δεν αντιστοιχίστηκε σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει."
+  },
+  "from.chania": {
+   "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en\">Street network of the mobility plan</a>, Municipality of Chania.</b> Road width and the narrowest and widest point of each sidewalk, for 45 km of main streets. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no survey date.",
+   "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en\">Οδικό δίκτυο του ΣΒΑΚ</a>, Δήμος Χανίων.</b> Πλάτος οδοστρώματος και το στενότερο και φαρδύτερο σημείο κάθε πεζοδρομίου, για 45 χλμ. κύριων δρόμων. Δημοσιεύεται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, χωρίς ημερομηνία αποτύπωσης."
+  },
+  "from.chania_plan": {
+   "en": "<b>Planned width</b> of the whole street comes from the same network. It is shown unless the blocks of the approved city plan contradict it.",
+   "el": "<b>Το προβλεπόμενο πλάτος</b> όλου του δρόμου προέρχεται από το ίδιο δίκτυο. Εμφανίζεται εκτός αν το διαψεύδουν τα οικοδομικά τετράγωνα του εγκεκριμένου σχεδίου πόλης."
+  },
+  "from.chania_ramps": {
+   "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ramps of the mobility plan</a>, Municipality of Chania.</b> 870 places with a ramp, each rated adequate or not adequate. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no date.",
+   "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ράμπες του ΣΒΑΚ</a>, Δήμος Χανίων.</b> 870 σημεία με ράμπα, που χαρακτηρίζονται επαρκή ή μη επαρκή. Δημοσιεύονται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, χωρίς ημερομηνία."
+  },
+  "read.chania_sides": {
+   "en": "<b>Left and right may be swapped on some streets.</b> On 623 stretches the two sides differ. The municipality’s other maps confirm the sides on 48 of them, contradict them on 13, and cannot settle the other 562. A street’s card says so where its sides are not confirmed.",
+   "el": "<b>Σε κάποιους δρόμους οι δύο πλευρές μπορεί να είναι αντίστροφα.</b> Σε 623 τμήματα οι δύο πλευρές διαφέρουν. Οι άλλοι χάρτες του δήμου επιβεβαιώνουν τις πλευρές σε 48 από αυτά, τις διαψεύδουν σε 13 και δεν δίνουν απάντηση για τα άλλα 562. Η καρτέλα του δρόμου το αναφέρει όπου οι πλευρές δεν έχουν επιβεβαιωθεί."
+  },
+  "read.chania_ramps": {
+   "en": "<b>The ramp ratings are the plan’s own.</b> It does not state who made them, when, or what counts as adequate. An adequate ramp does not mean that the street is accessible.",
+   "el": "<b>Οι χαρακτηρισμοί για τις ράμπες είναι του ΣΒΑΚ.</b> Δεν αναφέρει ποιος τους έκανε, πότε, ούτε τι θεωρείται επαρκές. Μια επαρκής ράμπα δεν σημαίνει ότι ο δρόμος είναι προσβάσιμος."
+  },
+  "read.chania_columns": {
+   "en": "<b>The source does not explain its columns.</b> Their meaning was worked out by comparing them with the municipality’s kerb survey and city plan blocks. Confidence is low where the road width differs from the kerb survey by more than 2 m.",
+   "el": "<b>Η πηγή δεν εξηγεί τις στήλες της.</b> Το νόημά τους προέκυψε από σύγκριση με την καταγραφή κρασπέδων και τα οικοδομικά τετράγωνα του δήμου. Η βεβαιότητα είναι χαμηλή όπου το πλάτος οδοστρώματος διαφέρει από την καταγραφή κρασπέδων περισσότερο από 2 μ."
+  },
+  "read.chania_missing": {
+   "en": "<b>Not on the map yet for Chania:</b> which streets to fix first, crossings, and walking routes.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τα Χανιά:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, οι διαβάσεις και οι διαδρομές με τα πόδια."
+  },
+  "read.chania_colours": {
+   "en": "<b>Colours show the narrowest point.</b> Select a street to see the widest point too. In Agios Nikolaos and Elounda the survey gives only ranges.",
+   "el": "<b>Τα χρώματα δείχνουν το στενότερο σημείο.</b> Επιλέξτε έναν δρόμο για να δείτε και το φαρδύτερο. Στον Άγιο Νικόλαο και την Ελούντα η αποτύπωση δίνει μόνο εύρη."
+  },
+  "read.chania_blank": {
+   "en": "<b>Contradictions stay unknown.</b> 98 street sides have a value that cannot be right, or a width where the same plan marks no sidewalk. A zero counts as no sidewalk only where the plan also marks it so.",
+   "el": "<b>Οι αντιφάσεις μένουν άγνωστες.</b> 98 πλευρές δρόμων έχουν τιμή που δεν μπορεί να ισχύει, ή πλάτος εκεί όπου το ίδιο σχέδιο σημειώνει ότι δεν υπάρχει πεζοδρόμιο. Το μηδέν σημαίνει χωρίς πεζοδρόμιο μόνο όπου το σημειώνει και το σχέδιο."
+  },
+  "take.credits.chania": {
+   "en": "Widths, ramps and street lines: Municipality of Chania, mobility plan and map server, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, adapted. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη, ράμπες και γραμμές δρόμων: Δήμος Χανίων, ΣΒΑΚ και διακομιστής χαρτών, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, με προσαρμογές. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": ["from.chania", "from.chania_plan", "from.chania_ramps"],
+  "read": ["read.clear", "read.chania_columns", "read.chania_colours", "read.chania_blank", "read.chania_sides", "read.chania_ramps", "read.chania_missing"]
+ },
+ "sources": {
+  "chania": {
+   "title": "Street network of the mobility plan, Municipality of Chania",
+   "title_el": "Οδικό δίκτυο του ΣΒΑΚ, Δήμος Χανίων",
+   "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en",
+   "published": "2026-05-21"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Main streets, about 45 of 170 km. The other streets are listed as unknown.",
+    "el": "Οι κύριοι δρόμοι, περίπου 45 από τα 170 χλμ. Οι άλλοι δρόμοι αναφέρονται ως άγνωστοι."
+   },
+   "licence": "CC-BY-4.0",
+   "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+   "commercial_use": "yes",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "Creative Commons Attribution 4.0. Changed here: contradictory widths were left out.",
+    "el": "Άδεια Creative Commons Αναφορά Δημιουργού 4.0. Αλλαγή εδώ: πλάτη που αντιφάσκουν παραλείφθηκαν."
+   },
+   "credit": {
+    "en": "Widths and street lines: Municipality of Chania",
+    "el": "Πλάτη και γραμμές δρόμων: Δήμος Χανίων"
+   },
+   "openstreetmap": [],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "chania-survey",
+    "city_plan": "chania-city-plan"
+   }
+  },
+  "sources": {
+   "chania-survey": {
+    "from": "chania",
+    "method": {
+     "en": "Metres from the street network of the mobility plan: the road, and the narrowest and widest point of each sidewalk. The layer has no survey date and no description of its columns, so each was checked against another municipal layer. Left and right may be swapped on some streets.",
+     "el": "Μέτρα από το οδικό δίκτυο του ΣΒΑΚ: το οδόστρωμα, και το στενότερο και πλατύτερο σημείο κάθε πεζοδρομίου. Το επίπεδο δεν έχει ημερομηνία αποτύπωσης ούτε περιγραφή των στηλών του, γι’ αυτό καθεμία ελέγχθηκε με άλλο επίπεδο του δήμου. Σε κάποιους δρόμους το αριστερά και το δεξιά μπορεί να είναι ανάποδα."
+    }
+   },
+   "chania-city-plan": {
+    "from": "chania",
+    "method": {
+     "en": "Whole width of the street in the city plan, as entered in the same layer. It may not be built that way.",
+     "el": "Όλο το πλάτος του δρόμου στο σχέδιο πόλης, όπως καταχωρίστηκε στο ίδιο επίπεδο. Μπορεί να μην έχει υλοποιηθεί έτσι."
+    }
+   }
+  }
+ }
+}

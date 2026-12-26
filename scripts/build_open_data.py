@@ -1,12 +1,13 @@
 """Write the open dataset for all towns: <out_dir>/data/v1/, and the page that describes it, <out_dir>/data.html.
 Usage : python scripts/build_open_data.py <data_dir> <page_dir> <out_dir>     (scripts/build_site.py runs it too)
 
-It reads the towns from data/towns.json, so a new town comes along by itself. It stops, and says what is missing, when
-- the town has no entry in data/open_data.json (what it covers, terms, credit, sources), or
+It reads the towns from data/towns/, so a new town comes along by itself. It stops, and says what is missing, when
+- the town's file in data/towns/ has no "open_data" (what it covers, terms, credit, sources), or
 - one of its columns in metres is neither in WIDTHS nor in LEFT_OUT below.
 The addresses and columns under data/v1/ are a promise to other people's programs. Add to them; never rename, remove or reuse one.
 """
 import csv, datetime, html, io, json, math, os, re, sys, zipfile
+import town_files
 
 VERSION, ZOOM = 'v1', 16
 LARGEST = 25 * 1024 * 1024                    # what Cloudflare takes for one file
@@ -147,14 +148,13 @@ km = lambda stretches: round(sum(s['length_m'] for s in stretches) / 1000, 1)
 def load(data, page):
     """All towns with their stretches, and the sources they use."""
     read = lambda name: json.load(open(f'{data}/{name}', encoding='utf8'))
-    texts, towns, about, published = json.load(open(f'{page}/text.json', encoding='utf8')), read('towns.json'), read('open_data.json'), read('published_widths.json')
+    texts, towns, about, published = town_files.texts(data, page), town_files.towns(data), town_files.open_data(data), town_files.published(data)
     greek = {w['note']: w['note_el'] for w in published['widths'] if w.get('note')}
     public = {s['from']: name for name, s in about['sources'].items() if 'from' in s and not name.endswith('-city-plan')}
     files, out = {}, {}
     for town, t in towns.items():
         file = t.get('file', 'segments')
-        a = about['towns'].get(town)
-        if not a: sys.exit(f'{town} is on the map but not in data/open_data.json. Add what it covers, its terms, its credit and its sources there.')
+        a = about['towns'][town]
         features = files.setdefault(file, None) or read(f'{file}.geojson')['features']
         files[file] = features
         F = [x for x in features if x['properties']['settlement'] == town] if file == 'segments' else features
@@ -162,7 +162,7 @@ def load(data, page):
         if new: sys.exit(f'{town} has columns that the open dataset does not know: {", ".join(sorted(new))}. Add them to WIDTHS or LEFT_OUT in scripts/build_open_data.py.')
         if any(x['properties'].get('clear_passage_m') is not None for x in F): sys.exit(f'{town} has a clear passage. The open dataset says that nobody measures it: change its texts first.')
         try: S = [stretch(town, x, a['sources'], public, greek) for x in F]
-        except KeyError as e: sys.exit(f'{town} has a width whose source, {e}, is not in data/open_data.json.')
+        except KeyError as e: sys.exit(f'{town} has a width whose source, {e}, is not under "open_data" in data/towns/{town}.json.')
         out[town] = {**a, 'name': texts[f'area.{town}'], 'bounds': t['bounds'], 'stretches': S, 'names': read(f"{t['names']}.json") if 'names' in t else None}
     sources = {}
     for name in sorted({w['source'] for t in out.values() for s in t['stretches'] for w in s['widths']}):

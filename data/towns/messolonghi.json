@@ -1,0 +1,81 @@
+{
+ "order": {
+  "list": 13,
+  "title": 13,
+  "described": 21
+ },
+ "described": {
+  "in": "planned",
+  "en": "Messolonghi",
+  "el": "το Μεσολόγγι"
+ },
+ "map": {
+  "file": "messolonghi",
+  "start": [[38.3705, 21.43], 16],
+  "bounds": [[38.335, 21.22], [38.53, 21.47]],
+  "views": ["plan"],
+  "tools": [],
+  "about": "planned",
+  "source": "messolonghi",
+  "download": "messolonghi"
+ },
+ "text": {
+  "area.messolonghi": {
+   "en": "Messolonghi",
+   "el": "Μεσολόγγι"
+  },
+  "headline.messolonghi": {
+   "en": "For Messolonghi, only planned street widths were found",
+   "el": "Για το Μεσολόγγι βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"
+  },
+  "note.messolonghi": {
+   "en": "The road layers of the municipality’s map system have no width.",
+   "el": "Τα επίπεδα δρόμων στο σύστημα χαρτών του δήμου δεν έχουν πλάτος."
+  }
+ },
+ "sources": {
+  "messolonghi": {
+   "title": "Legal city blocks, Municipality of Messolonghi",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Μεσολογγίου",
+   "url": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot",
+   "published": "2026-11-26"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Planned street widths only. No width of a road or sidewalk as it is today.",
+    "el": "Μόνο προβλεπόμενα πλάτη δρόμων. Κανένα πλάτος οδοστρώματος ή πεζοδρομίου όπως είναι σήμερα."
+   },
+   "licence": "CC-BY-4.0",
+   "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+   "commercial_use": "yes",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The city blocks are under Creative Commons Attribution 4.0. The widths were measured from them, which is a change to the original.",
+    "el": "Τα οικοδομικά τετράγωνα διατίθενται με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Τα πλάτη μετρήθηκαν από αυτά, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
+   },
+   "credit": {
+    "en": "Widths: measured from the city blocks of the Municipality of Messolonghi. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Μεσολογγίου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": ["lines", "names"],
+   "in_combined_file": true,
+   "sources": {
+    "city_plan": "messolonghi-city-plan"
+   }
+  },
+  "sources": {
+   "messolonghi-city-plan": {
+    "from": "messolonghi",
+    "method": {
+     "en": "Distance between the legal city blocks on the two sides of a street, measured for this dataset every few metres. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way.",
+     "el": "Απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Messolonghi city blocks": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot"
+ }
+}
