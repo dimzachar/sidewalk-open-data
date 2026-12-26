@@ -55,7 +55,7 @@ head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).s
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
 own={k for x in about.values() for k in x['text']}       # these come with the town
-text=json.dumps({k:v for k,v in T.items() if not k.startswith(('open.','compare.')) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if (k=='compare.link' or not k.startswith(('open.','compare.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')

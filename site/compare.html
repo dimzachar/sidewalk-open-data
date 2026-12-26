@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;background:none;border:1px solid var(--soft);b
 </style></head><body>
 <button id="lang" hidden data-en="__OTHER_EN__" data-el="__OTHER_EL__"></button>
 __CONTENT__<script>
-// scripts/build_compare.py writes the content, in both languages, from the open dataset and text.json
+// scripts/build_compare.py writes the content, in both languages, from the open dataset and text/compare.json
 const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
 let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
 b.hidden=false;show(l);

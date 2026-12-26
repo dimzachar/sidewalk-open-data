@@ -70,7 +70,7 @@ def test_a_width_counts_as_narrow_only_when_that_is_certain():
 def test_every_text_of_the_page_is_used():
     script = (ROOT / 'scripts/build_compare.py').read_text(encoding='utf8')
     for k in TEXT:
-        if k.startswith('compare.'): assert k.removeprefix('compare.') in script or k.split('.')[1] in ('quote', 'note', 'why') and f"'{k.split('.')[2]}'" in script, k
+        if k.startswith('compare.') and k != 'compare.link': assert k.removeprefix('compare.') in script or k.split('.')[1] in ('quote', 'note', 'why') and f"'{k.split('.')[2]}'" in script, k
 
 def test_a_town_says_which_area_it_covers_in_known_words():
     for n, t in FILES.items():
@@ -80,7 +80,7 @@ def test_a_town_says_which_area_it_covers_in_known_words():
 @pytest.mark.parametrize('locale, title, width', [('en-GB', 'Greek towns compared', 1280), ('el-GR', 'σύγκριση', 390)])
 def test_visitors_reach_it_from_the_map_and_can_quote_it(visit, locale, title, width):
     page = visit(locale=locale, width=width)
-    page.click('a[data-t="take.compare"]'); page.wait_for_selector('main:visible h1')
+    page.click('a[data-t="compare.link"]'); page.wait_for_selector('main:visible h1')
     assert title in page.locator('main:visible h1').inner_text() and page.locator('main:visible').count() == 1
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
