@@ -5,6 +5,7 @@ Also writes worker/segment-ids.json, so that a report about a stretch that does 
 import html, json, os, re, shutil, sys
 import build_compare, build_open_data, build_search, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
+SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
 from shapely.geometry import LineString
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
@@ -53,8 +54,28 @@ head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).s
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
 own={k for x in about.values() for k in x['text']}       # these come with the town
-text=json.dumps({k:v for k,v in T.items() if (k=='compare.link' or not k.startswith(('open.','compare.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if (k=='compare.link' or not k.startswith(('open.','compare.','preview.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
+def preview(title,about):
+    """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
+    q=lambda v:html.escape(v)
+    return f'''<meta property="og:title" content="{q(title)}"><meta property="og:description" content="{q(about)}"><meta property="og:type" content="website"><meta property="og:locale" content="el_GR">
+<meta property="og:image" content="{SITE}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+'''
+both=lambda k:f"{T[k]['el']} {T[k]['en']}"
+assert head.count('<style>')==1
+head=head.replace('<style>',preview(T['preview.site']['el'],both('preview.text.today'))+'<style>')
+# The address of a town to send to people, /<town>?street=...: apps read its preview, and a browser goes on to the map. A file, so it never starts the Worker.
+for a,t in towns.items():
+    kind='today' if 'walk' in t['views'] else 'planned';title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
+    assert not os.path.exists(f'{OUT}/{a}.html'),a
+    with open(f'{OUT}/{a}.html','w',encoding='utf8') as o:o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">
+{preview(title,both(f'preview.text.{kind}'))}<script>
+const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at');
+location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
+</script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
+''')
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')
 save('base.json',pack.shapes(json.load(open(f'{PAGE}/base.json',encoding='utf8'))))
