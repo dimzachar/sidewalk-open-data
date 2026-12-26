@@ -84,6 +84,16 @@ For Athens, see the usage at the top of `scripts/build_athens.py`. For Lamia, ru
 
 Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` download the municipal layers themselves. `fetch_access.py` makes `access.geojson` and can be run on its own at any time.
 
+## Fast on a phone
+
+Most visitors have a phone and a mobile connection, so the page fetches only the town that is opened. `tests/test_speed.py` fails when the first download grows past its limits.
+
+- `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
+- `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
+- The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
+- Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
+- A town with too many streets for one file gets `parts`, as Athens has.
+
 ## Adding a town
 
 A town is a few files of its own. The site's shared files stay as they are, so several towns can be added at the same time.

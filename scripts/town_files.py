@@ -94,11 +94,25 @@ def texts(data, page):
     T['description'] = fill('description', names)
     return T
 
-def page(data, page_dir):
-    """index.html with the section about each town in its place."""
-    def section(town, about):
-        small = about.get('small', []); line = lambda k: f'<p{" class=" + chr(34) + "s" + chr(34) if k in small else ""} data-t="{k}"></p>'
-        return f'<div id="about-{town}" hidden>' + '\n'.join(x for part in ('from', 'read') for x in [f'<h2 data-t="{part}.title"></h2>', *map(line, about[part])]) + '</div>\n'
+def _section(town, about):
+    small = about.get('small', []); line = lambda k: f'<p{" class=" + chr(34) + "s" + chr(34) if k in small else ""} data-t="{k}"></p>'
+    return f'<div id="about-{town}" hidden>' + '\n'.join(x for part in ('from', 'read') for x in [f'<h2 data-t="{part}.title"></h2>', *map(line, about[part])]) + '</div>\n'
+
+def _html(page_dir, sections):
     with open(f'{page_dir}/index.html', encoding='utf8') as f: html = f.read()
     assert html.count('<!-- towns -->\n') == 1
-    return html.replace('<!-- towns -->\n', ''.join(section(n, t['about']) for n, t in files(data).items() if 'about' in t))
+    return html.replace('<!-- towns -->\n', sections)
+
+def page(data, page_dir):
+    """index.html with the section about each town in its place."""
+    return _html(page_dir, ''.join(_section(n, t['about']) for n, t in files(data).items() if 'about' in t))
+
+def split(data, page_dir):
+    """index.html without what only one town needs, and that for each town: its texts and its section. The page fetches them with the town."""
+    F = files(data); T = texts(data, page_dir); shared = _json(f'{page_dir}/text.json'); own = {}
+    for town, t in F.items():
+        if 'file' not in t['map']: continue            # the page opens with these
+        about = t['map']['about']; html = _section(about, F[about]['about']) if about in F and 'about' in F[about] else ''
+        keys = {k for n in {town, about} & set(F) for k in F[n]['text']} | set(re.findall('data-t="([^"]+)"', html))
+        own[town] = {'about': about, 'html': html, 'text': {k: T[k] for k in sorted(keys - set(shared))}}
+    return _html(page_dir, ''), own
