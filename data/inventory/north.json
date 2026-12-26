@@ -208,7 +208,7 @@
   "municipality_el": "Κορδελιό-Εύοσμος",
   "regional_unit": "Thessaloniki",
   "population_2021": 105426,
-  "status": "to open",
+  "status": "official data found, reuse not allowed",
   "sources": [
    {
     "title": "ΣΒΑΚ Στάδιο 4, Πίνακας 2.3 Προτεινόμενα πλάτη (τυπικές διατομές) των οδών",
@@ -216,13 +216,14 @@
     "page": "75",
     "kind": "mobility plan",
     "covers": [
+     "street",
      "planned street"
     ],
-    "form": "unknown",
+    "form": "data",
     "date": null,
-    "terms": "none found",
-    "checked": "page read",
-    "note": "Named only in the list of contents: proposed widths, not today's. The web reader did not show the table. Table 2.1 on page 46 is a general guide, not street by street."
+    "terms": "Site terms of use (www.kordelio-evosmos.gr/oroi-chrisis/): «κανένα εξ αυτών δε δύναται να αποτελέσει εν όλω ή εν μέρει αντικείμενο τροποποίησης, πώλησης ή με οποιοδήποτε τρόπο εκμετάλλευσης.» One copy for personal, not public, use is allowed.",
+    "checked": "opened",
+    "note": "Readable table of 16 streets or street sections: total street width, then proposed lane, parking, sidewalk and cycle lane widths. The total width was read from the drawing of the 2019 city plan revision. The sidewalk widths are proposals, not today's."
    },
    {
     "title": "ΣΒΑΚ Στάδιο 1",
@@ -232,17 +233,16 @@
     "covers": [],
     "form": "text",
     "date": "2022-08",
-    "terms": "none found",
-    "checked": "page read",
-    "note": "No street widths in the first 100,000 characters."
+    "terms": "Site terms of use (www.kordelio-evosmos.gr/oroi-chrisis/): «κανένα εξ αυτών δε δύναται να αποτελέσει εν όλω ή εν μέρει αντικείμενο τροποποίησης, πώλησης ή με οποιοδήποτε τρόπο εκμετάλλευσης.» One copy for personal, not public, use is allowed.",
+    "checked": "opened",
+    "note": "No street widths in the 73 pages."
    }
   ],
   "looked_at": [
-   "search: Κορδελιό-Εύοσμος ΣΒΑΚ Στάδιο 2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης kordelio-evosmos.gr (Stage 2 not found)"
+   "search: Κορδελιό-Εύοσμος ΣΒΑΚ Στάδιο 2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης kordelio-evosmos.gr (Stage 2 not found)",
+   "https://www.kordelio-evosmos.gr/oroi-chrisis/"
   ],
-  "needs_host": [
-   "www.kordelio-evosmos.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -539,7 +539,7 @@
     "date": null,
     "terms": "none found",
     "checked": "search result only",
-    "note": "The web reader failed on the file."
+    "note": "The file now asks for a login (error 401), as do the older mobility plan files."
    },
    {
     "title": "ΣΒΑΚ Π.3",
@@ -552,14 +552,27 @@
     "terms": "none found",
     "checked": "page read",
     "note": "Only target sidewalk widths."
+   },
+   {
+    "title": "ΣΒΑΚ Π.2 Δεδομένα, όραμα, στόχοι",
+    "url": "https://dimosverias.spaints.xyz/wp-content/uploads/2024/04/Π.2.-ΔΕΔΟΜΕΝΑ-ΟΡΑΜΑ-ΣΤΟΧΟΙ-v.6.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "The volume on existing conditions, linked from the municipality's own mobility plan page. Not opened: the web reader failed on it."
    }
   ],
   "looked_at": [
    "https://www.veria.gr/new/files/Svak/Π.1.%20ΠΡΟΕΤΟΙΜΑΣΙΑ%20ΣΒΑΚ%20v.2.pdf (no widths)",
-   "search: Βέροια ΣΒΑΚ Π.2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης veria.gr Svak"
+   "search: Βέροια ΣΒΑΚ Π.2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης veria.gr Svak",
+   "https://www.veria.gr/σβακ-δήμου-βέροιας/ (links the plan's nine files)"
   ],
   "needs_host": [
-   "www.veria.gr"
+   "dimosverias.spaints.xyz"
   ],
   "checked_on": "2026-12-26"
  },
@@ -682,8 +695,23 @@
   "municipality_el": "Θεσσαλονίκη",
   "regional_unit": "Thessaloniki",
   "population_2021": 317778,
-  "status": "nothing found",
+  "status": "ready",
   "sources": [
+   {
+    "title": "Ενδεικτικό Τοπογραφικό Υπόβαθρο",
+    "url": "https://maps.thessaloniki.gr/server/rest/services/Hosted/ypovathro_No_Astikos/VectorTileServer",
+    "page": null,
+    "kind": "municipal GIS",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": null,
+    "terms": "Creative Commons Attribution 4.0, set by the municipality's geospatial department (data.europa.eu, dataset 19fc9e2c-7ebd-40a3-8158-f925c5226ffb)",
+    "checked": "opened",
+    "note": "Topographic base map as vector tiles, down to level 16 with steps of about 1 cm. It has kerb lines (ΚΡΑΣΠΕΔΑ), building outlines, walls and fences, city blocks, street axes and street names. It holds no width numbers: carriageway width can be measured kerb to kerb, and sidewalk width from kerb to building or wall. The municipality calls it indicative. Survey date not stated; the dataset was listed in 2026-03. The gap to a building set back behind a yard is not a sidewalk, so such places need care."
+   },
    {
     "title": "Οικοδομικά Τετράγωνα (ΕΣΥΕ)",
     "url": "https://sdi.thessaloniki.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=saloniki%3Atsp_pol_ot_esye&outputFormat=application%2Fjson",
@@ -695,18 +723,6 @@
     "terms": "none found",
     "checked": "opened",
     "note": "Statistical blocks, not legal ones, so the gap between them is not a street width. No width field."
-   },
-   {
-    "title": "Ενδεικτικό Τοπογραφικό Υπόβαθρο",
-    "url": "https://maps.thessaloniki.gr/server/rest/services/Hosted/ypovathro_No_Astikos/VectorTileServer",
-    "page": null,
-    "kind": "municipal GIS",
-    "covers": [],
-    "form": "unknown",
-    "date": null,
-    "terms": "Creative Commons Attribution 4.0 (as listed on data.europa.eu)",
-    "checked": "search result only",
-    "note": "Topographic base map as vector tiles, listed on data.europa.eu. If it draws kerbs, both widths could be measured from it. The best lead for the city, still to be opened."
    }
   ],
   "looked_at": [
@@ -714,10 +730,10 @@
    "https://sdi.thessaloniki.gr/geoserver/wms (first part of the layer list, no road layer)",
    "data.europa.eu search API, all Greek municipal map layers (no width layer for this municipality)",
    "search: Δήμος Θεσσαλονίκης ΣΒΑΚ τελικό παραδοτέο πεζοδρόμια πλάτος μικρότερο 1,5 μέτρα χάρτης οδών thessaloniki.gr svak",
-   "search: Δήμος Θεσσαλονίκης Σχέδιο Αστικής Προσβασιμότητας πεζοδρόμια πλάτος παραδοτέο Π1 thessaloniki.gr"
+   "search: Δήμος Θεσσαλονίκης Σχέδιο Αστικής Προσβασιμότητας πεζοδρόμια πλάτος παραδοτέο Π1 thessaloniki.gr",
+   "https://maps.thessaloniki.gr/server/rest/services?f=json (28 map services, none named for street or sidewalk widths)"
   ],
   "needs_host": [
-   "maps.thessaloniki.gr",
    "sdi.thessaloniki.gr",
    "opendata.thessaloniki.gr",
    "thessaloniki.gr"
