@@ -134,7 +134,7 @@ def test_other_sites_may_read_it(site):
 @pytest.mark.parametrize('locale, title, width', [('en-GB', 'open dataset', 1280), ('el-GR', 'ανοικτά δεδομένα', 390)])
 def test_the_page_describes_it_in_the_readers_language(visit, locale, title, width):
     page = visit(locale=locale, width=width)
-    page.click('a[data-t="take.all"]')
+    page.click('#g-sources > summary'); page.click('a[data-t="take.all"]')
     assert title in page.locator('main:visible h1').inner_text() and page.locator('main:visible').count() == 1
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     for url in set(page.eval_on_selector_all('main a[download]', 'a => a.map(x => x.href)')): assert page.request.head(url).ok, url

@@ -21,7 +21,7 @@ def test_every_group_opens_and_fits(visit, size):
     page = ready(visit(*size, locale='el-GR', town='athens-1'), False)
     for g in GROUPS:
         fold = page.locator(f'#{g}'); fold.locator('> summary').click(); page.wait_for_function('g => document.getElementById(g).open', arg=g)
-        assert fold.locator('> :not(summary)').first.is_visible(), g
+        fold.locator('> :not(summary):visible').first.wait_for()       # the routes are fetched first
     page.wait_for_function("document.querySelector('#wk-names option')"); page.add_style_tag(content='body{font-family:monospace!important}')
     assert page.evaluate('document.documentElement.scrollWidth') <= size[0] and not page.problems
 
