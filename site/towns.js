@@ -1,4 +1,4 @@
-/* Choosing a town: a search box, and a map of Greece with a mark for every town.
+/* Choosing a town: a search box, which also finds streets (find.js), and a map of Greece with a mark for every town.
    Both are made from data/towns/<town>.json, so a new town needs nothing here. */
 const Towns = (() => {
   const GREEK = 'αβγδεζηικλμνξοπρστυφω', LATIN = 'avgdeziiklmnxoprstyfo';
@@ -27,16 +27,19 @@ const Towns = (() => {
     return out;
   }
 
-  function panel({ towns, current, planned, T, both, esc, get, fault, open }) {
+  function panel({ towns, current, planned, T, both, esc, get, fault, open, openStreet }) {
     const $ = i => document.getElementById(i), box = $('town'), list = $('town-list');
     const name = a => T('area.'+a), kind = a => (planned(a) ? 'planned' : 'today');
     const all = () => Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang));
     const pick = async a => { shut(); close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
       box.value = name(a); await open(a); label(); };
+    const streets = Find.names({ get, plain, sound, words }), titles = a => both('area.'+a);
+    const choose = o => (o.street ? toStreet(o) : pick(o.town));
+    const toStreet = async o => { shut(); close(); box.blur(); await openStreet(o); label(); };
     const label = () => { box.dataset.town = current(); if (document.activeElement !== box || list.hidden) box.value = name(current()); };
 
     // the search box, as a combobox: the arrow keys move in the list and the text field keeps the focus
-    let found = [], active = -1;
+    let found = [], active = -1, missing = false, waiting = false;
     function shut() { list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); $('town-none').textContent = ''; }
     function mark(i) {
       active = i;
@@ -45,15 +48,32 @@ const Towns = (() => {
       box.setAttribute('aria-activedescendant', list.children[i].id); list.children[i].scrollIntoView({ block: 'nearest' });
     }
     function offer(typed) {
-      found = all().filter(a => matches(typed, both('area.'+a)));
-      list.innerHTML = found.map(a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${T('town.planned')}</span>` : ''}</span></li>`).join('');
+      const asked = typed.trim(), known = streets.ready(), is = list => list.some(n => sound(n) === sound(asked));
+      const { streets: hits, more } = asked.length > 1 && known ? streets.search(typed, current(), titles) : { streets: [], more: 0 };
+      const cities = all().filter(a => matches(typed, titles(a))).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
+      // a whole name goes before the start of one
+      found = [...cities.filter(sure), ...hits.filter(s => s.sure), ...cities.filter(c => !sure(c)), ...hits.filter(s => !s.sure)];
+      list.innerHTML = found.map((o, i) => o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${esc(o.street)}<br><span class="s">${esc(name(o.town))}${o.part ? ', ' + T(`part.${o.town}.${o.part}`) : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${T('town.planned')}</span>` : ''}</span></li>`)(o.town)).join('');
       list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
-      $('town-none').textContent = found.length ? '' : T('town.none');
-      mark(typed.trim() && found.length ? 0 : -1);
+      $('town-none').textContent = asked.length > 1 && !known ? T(missing ? 'street.not_loaded' : 'street.loading') : more ? T('street.more', { n: more }) : found.length ? '' : T('town.none');
+      mark(asked && found.length ? 0 : -1);
+    }
+    /** The street names come with the first letters typed, not with the page. */
+    function type() {
+      offer(box.value);
+      if (streets.ready() || box.value.trim().length < 2) return;
+      const again = () => {
+        const go = waiting, at = active > 0 && found[active].town; waiting = false;
+        if (document.activeElement !== box || (list.hidden && !$('town-none').textContent)) return; // the visitor has left the search
+        offer(box.value);
+        if (at) mark(found.findIndex(o => !o.street && o.town === at));
+        if (go && found.length) choose(found[Math.max(active, 0)]);
+      };
+      missing = false; streets.load().then(again, e => { missing = true; fault(e, 'loading the street names', true); again(); });
     }
     box.onfocus = () => box.select();
     box.onclick = () => { if (list.hidden) { box.select(); offer(''); } };
-    box.oninput = () => offer(box.value);
+    box.oninput = () => { waiting = false; type(); };
     box.onblur = () => { shut(); label(); };
     box.onkeydown = e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -61,11 +81,12 @@ const Towns = (() => {
         if (list.hidden) return offer('');
         const n = found.length, by = e.key === 'ArrowDown' ? 1 : -1;
         mark(active < 0 ? (by > 0 ? 0 : n - 1) : (active + by + n) % n);
-      } else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(found[active]); }
+      } else if (e.key === 'Enter' && box.value.trim().length > 1 && !streets.ready() && !missing && active < 1) { e.preventDefault(); waiting = true; } // the street that was typed may be on its way
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); choose(found[active]); }
       else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); shut(); box.value = name(current()); }
     };
     list.onmousedown = e => e.preventDefault(); // the field keeps the focus, so the list is still there for the click
-    list.onclick = e => { const o = e.target.closest('[data-town]'); if (o) pick(o.dataset.town); };
+    list.onclick = e => { const o = e.target.closest('li'); if (o) choose(found[[...list.children].indexOf(o)]); };
 
     // the map of Greece lies over the street map while it is open
     const HOME = [[34.8, 19.6], [41.8, 28.3]], REACH = matchMedia('(pointer:coarse)').matches ? 40 : 28; // a finger needs more room than a mouse

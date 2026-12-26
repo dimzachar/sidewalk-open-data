@@ -238,6 +238,16 @@ In every other town with sidewalk widths, `site/priority.js` works the same scor
 - A sidewalk under 1.5 m in total cannot meet the 1.50 m rule. The summary never says that a street meets it.
 - Repair costs are left out, because no source here gives them.
 
+## Finding a street
+
+The search box finds towns and streets. "Streets near me" opens the street nearest to the visitor. `scripts/build_search.py` makes the two files behind them, `street-names.json` and `street-squares.json`, from every town's dataset, so a new town needs nothing here.
+
+- The street names load when somebody starts to type, not with the page.
+- Names are compared by sound, as for towns: "ermou" finds Ερμού. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
+- The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
+- A street counts as near up to 150 m. Further away, the page says which town on the map is nearest. A location vaguer than 1 km is not used, and one vaguer than 40 m comes with a warning.
+- The nearest street on the map may not be the visitor's street, because some streets are not in the dataset. The card gives the distance, and says so when the street has no width or only a planned one.
+
 ## Walking routes
 
 "Compare two walking routes" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.

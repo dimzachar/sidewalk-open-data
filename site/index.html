@@ -6,7 +6,7 @@
 const TOWNS=__TOWNS__,LINK=/^#([a-z-]+?)(?:-(\d+))?(?:\/.*)?$/.exec(location.hash)||[],early={};
 const partOf=(a,n)=>{const p=TOWNS[a].parts;return p?p[n]?n:Object.keys(p)[0]:null};
 // the files of a town, or of one part of it
-const filesOf=(a,n)=>{const t=TOWNS[a];return t.file?{rows:t.file+(n?'-'+n:'')+'.json',text:`about-${a}.json`,...(n&&{streets:t.file+'-streets.json'}),...(t.names&&{names:t.names+'.json'})}:{rows:'segments.json',places:'places.json',access:'access.geojson',footpaths:'footpaths.geojson'}};
+const filesOf=(a,n)=>{const t=TOWNS[a];return t.file?{rows:t.file+(n?'-'+n:'')+'.json',text:`about-${a}.json`,...(t.names&&{names:t.names+'.json'})}:{rows:'segments.json',places:'places.json',access:'access.geojson',footpaths:'footpaths.geojson'}};
 {const a=TOWNS[LINK[1]]?LINK[1]:'agios-nikolaos';for(const u of ['published_widths.json',...Object.values(filesOf(a,partOf(a,LINK[2])))])(early[u]=fetch(u)).catch(()=>{})}
 </script>
 <link rel="preload" href="vendor/leaflet/leaflet.js" as="script">
@@ -69,12 +69,16 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 .spot{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:0;border:0;color:var(--ink)}.spot span{position:absolute;white-space:nowrap;font-weight:600;font-size:14px;line-height:1.4;padding:0 3px;border-radius:3px;text-shadow:0 0 2px var(--land),0 0 3px var(--land),0 0 4px var(--land)}.spot[aria-current] span{text-decoration:underline}
 .spot.right span,.spot.hush span{left:calc(50% + 12px)}.spot.left span{right:calc(50% + 12px)}.spot.below span{top:calc(50% + 13px)}.spot.above span{bottom:calc(50% + 13px)}.spot.hush span{visibility:hidden;background:var(--land)}.spot.hush:is(:hover,:focus-visible) span{visibility:visible}.leaflet-marker-icon:has(.spot:is(:hover,:focus-visible)){z-index:999!important}
 @media(max-width:680px){#maps:has(#greece:not([hidden])){height:82vh}#greece>p{gap:4px 14px;font-size:13px}}
+/* finding a street */
+#near{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;line-height:1.35;margin:0 0 18px}#near-msg{grid-column:1/3;margin:8px 0 0}#near-msg:empty{display:none}.way{width:16px;border-top:5px solid var(--soft)}#town-list li[aria-selected=true] .way{border-color:currentColor}
+.you{border-radius:50%;background:var(--planned);border:3px solid var(--land);box-shadow:0 0 0 2px var(--planned)}
 </style></head><body>
 <div id="maps"><div id="map" role="application" data-t-aria-label="map"></div>
 <section id="greece" data-t-aria-label="town.map" hidden><div id="greece-map"></div><div class="b"><button id="greece-close" data-t="town.close"></button><button id="greece-all" data-t="town.whole"></button></div><p class="s"><span><i class="mark today"></i><span data-t="town.today"></span></span><span><i class="mark planned"></i><span data-t="town.planned"></span></span><span><i class="mark many">2</i><span data-t="town.several"></span></span></p></section></div>
 <aside>
 <button id="lang" data-t="language.other"></button>
 <label class="f" for="town" data-t="area"></label><div class="pick"><input id="town" role="combobox" aria-expanded="false" aria-controls="town-list" aria-autocomplete="list" autocomplete="off" spellcheck="false"><button id="town-map" aria-expanded="false" aria-controls="greece" data-t="town.map"></button><ul id="town-list" role="listbox" data-t-aria-label="area" hidden></ul></div><p id="town-none" class="s" role="status"></p>
+<div id="near"><button id="near-go" aria-describedby="near-private" data-t="near.go"></button> <span id="near-private" class="s" data-t="near.private"></span><p id="near-msg" class="s" role="status"></p></div>
 <div id="parts" hidden><label class="f" for="part" data-t="part"></label><select id="part"></select></div>
 <h1 id="ttl" data-t="headline"></h1>
 <p><span id="lead" data-t="lead.crete"></span> <span id="share"></span></p>
@@ -112,7 +116,6 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <div id="wk-which" class="seg two" role="group" data-t-aria-label="route.shown"><button id="wk-more" aria-pressed="true" data-t="route.more"></button><button id="wk-short" aria-pressed="false" data-t="route.short"></button></div>
 <ol id="wk-list" data-t-aria-label="route.streets"></ol></div>
 <p class="s" style="margin-top:12px" data-t="route.method"></p></details>
-<label class="f" for="q" data-t="find"></label><input id="q" list="names" data-t-placeholder="find.example" autocomplete="off"><datalist id="names"></datalist>
 <section id="card" aria-live="polite"></section>
 <div id="about-crete"><h2 data-t="pub.title"></h2><p class="s" data-t="pub.intro"></p><div id="pub"></div>
 <h2 data-t="from.title"></h2>
@@ -168,6 +171,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="draw.js"></script>
 <script src="route.js"></script>
 <script src="summary.js"></script>
+<script src="find.js"></script>
 <script src="towns.js"></script>
 <script src="priority.js"></script>
 <script>{
@@ -302,12 +306,12 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  const crete={rows:[],footpaths:[],places:[],crossings:[]}; // filled when Agios Nikolaos or Elounda is opened
  // a stretch and its Leaflet layer. A town has thousands, so ask for l only of the few that need one
  class Stretch{#l;constructor(p){this.p=p}get l(){if(!this.#l){const p=this.p;this.#l=L.polyline(p.xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',opacity:0}).on('click',()=>{show(p);$('card').scrollIntoView()}).bindTooltip(()=>road(p),{sticky:true})}return this.#l}}
- const sets={};let set=null,streets={};
+ const sets={};let set=null;
  // only the town that is open is on the map, and each file is fetched when it is first needed
  const setOf=(a,n)=>town(a).file?town(a).file+(n?'-'+n:''):'';
  const learn=x=>{Object.assign(TEXT,x.text);if(x.html&&!$('about-'+x.about)){$('about-planned').insertAdjacentHTML('beforebegin',x.html);fill($('about-'+x.about))}};
- const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const u=filesOf(a,n),got={};if(streets[a])delete u.streets;await Promise.all(Object.keys(u).map(async w=>{got[w]=await get(u[w])}));
-   if(!sets[k]){if(got.text)learn(got.text);if(got.streets)streets[a]=got.streets;if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
+ const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const u=filesOf(a,n),got={};await Promise.all(Object.keys(u).map(async w=>{got[w]=await get(u[w])}));
+   if(!sets[k]){if(got.text)learn(got.text);if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
     if(!k)settle(got);sets[k]=got.rows}}
   if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
   if(mode=='fix'&&t.file&&!placed[k]){const near=t.places?await get(t.places+'.json'):null;placed[k]=Priority.prepare(sets[k].map(s=>s.p||s),near,{sides:sd,onFoot});dots[k]=dotted(placed[k].spots)}
@@ -316,7 +320,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   crete.crossings.push(...access.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates));marked['']=marks(access.features);
   dots['']=dotted(places);
   setTimeout(async()=>{try{rb.put(await get('base.json'));paint()}catch(e){fault(e,'loading the map')}},0)}; // the buildings are a backdrop, so the streets go first
- const swap=k=>{if(k===set)return;set=k;segs=sets[k]=sets[k][0]?.p?sets[k]:sets[k].map(p=>new Stretch(p));rr.put(segs);ownMarks();names()};
+ const swap=k=>{if(k===set)return;set=k;segs=sets[k]=sets[k][0]?.p?sets[k]:sets[k].map(p=>new Stretch(p));rr.put(segs);ownMarks()};
  const placed={},dots={},dotted=a=>a.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'});m.bindTooltip(()=>esc(place(o.name)));return{m,o}});
  const ownMarks=()=>{const near=dots[set]||[];if(near!==spots){for(const {m} of spots)m.remove();spots=near}const now=marked[set]||[];if(now===acc)return;for(const a of acc)if(a.made)a.l.remove();acc=now};
  // the crossings, steps and ramps, each with a layer made when it is first shown
@@ -375,21 +379,20 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
   if(home)show(segs.find(s=>s.p.id.startsWith('0f377263')).p);
   else if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&s.p.city_plan_street_width_m&&inside(s.p))?.p||here[0]);else paint()}else paint();return true};
- const choose=Towns.panel({towns,current:()=>area,planned:alone,T,both:k=>Object.values(TEXT[k]||{}),esc,get,fault:(e,at)=>{fault(e,at);say('not_loaded')},open:go});$('part').onchange=e=>go(area,0,e.target.value);
+ const choose=Towns.panel({towns,current:()=>area,planned:alone,T,both:k=>Object.values(TEXT[k]||{}),esc,get,fault:(e,at,told)=>{fault(e,at);if(!told)say('not_loaded')},open:go,openStreet:o=>land(o.town,o.part,()=>{const v=segs.map(s=>s.p).filter(p=>p.street_name===o.street&&p.settlement===o.town);return v.find(today)||v.find(plannedOnly)||v[0]},1)});$('part').onchange=e=>go(area,0,e.target.value);
 
- const names=()=>{const all=town(area).parts?Object.keys(streets[area]||{}):segs.map(s=>s.p.street_name).filter(Boolean);$('names').innerHTML=[...new Set(all)].sort((a,b)=>a.localeCompare(b,'el')).map(n=>`<option value="${esc(n)}">`).join('')};names();
  const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
- // here first, then the other parts of this town, then the other towns
- const find=async()=>{const q=nm($('q').value.trim());if(q.length<3)return;const at=()=>{const hs=segs.filter(s=>s.p.street_name&&nm(s.p.street_name).includes(q));return hs.find(s=>nm(s.p.street_name)===q&&s.p.settlement===area)||hs.find(s=>s.p.settlement===area)||hs[0]};
-  let h=at();for(const a of [area,...Object.keys(towns).filter(a=>a!==area)]){if(h)break;const t=town(a);
-   if(t.parts){try{streets[a]||=await get(t.file+'-streets.json')}catch(e){fault(e,'loading the streets of '+a);continue}const all=Object.keys(streets[a]),n=all.find(n=>nm(n)===q)||all.find(n=>nm(n).includes(q));if(n&&await go(a,1,streets[a][n][0]))h=at()}
-   else if(!t.file&&!sets['']){try{await open(a)}catch(e){fault(e,'loading '+a);continue}}
-   if(!t.parts&&setOf(a)!==set&&(sets[setOf(a)]||[]).some(s=>nm((s.p||s).street_name||'').includes(q))&&await go(a,1))h=at()}
-  say(h?'':'find.none');if(h){show(h.p,1);$('card').scrollIntoView()}};$('q').onchange=find;$('q').onkeydown=e=>{if(e.key=='Enter')find()};
+ // a street found by name or by location: its place is opened first, then its card
+ const today=p=>(p.best_evidence||'unknown')!='unknown',plannedOnly=p=>p.city_plan_street_width_m||p.planned_source;
+ const land=async(a,n,pick,fly)=>{if((set===null||a!==area||(n||null)!==part)&&!await go(a,1,n))return;const p=pick();if(!p)return;show(p,fly);$('card').scrollIntoView();return p};
+ let you;const near=Find.locator({button:$('near-go'),status:$('near-msg'),T,get,fault,where:()=>[asked,sel?.id].join(),rows:async(a,n)=>sets[await open(a,n)].map(s=>s.p||s),open:async(n,at,rough)=>{const p=await land(n.town,n.part,()=>segs.find(s=>s.p.id===n.p.id)?.p,2);if(!p)return;
+  you?.remove();you=L.marker([at[1],at[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'you',iconSize:[18,18]})}).addTo(map);map.fitBounds(L.latLngBounds(p.xy.map(c=>[c[1],c[0]])).extend(you.getLatLng()).pad(.4),{maxZoom:18.5});
+  const text=[T('near.found',{n:Math.round(n.d)}),today(p)?['osm','estimated'].includes(p.best_evidence)&&T('near.unmeasured'):T(plannedOnly(p)?'near.planned':'near.unknown_width'),rough&&T('near.rough',{n:rough})].filter(Boolean).join(' ');
+  $('card').querySelector('h3+p').insertAdjacentHTML('afterend',`<div class="un" id="near-note">${text}</div>`)}});
  const pub=()=>{$('pub').innerHTML=pw.widths.map((w,i)=>`<button class="go" id="p${i}" ${w.segments.length?'':'disabled'}><b>${esc(w.street)}</b>, <span style="color:var(--${w.status});font-weight:600">${T('pub.'+w.status)}</span> <span class="s">${esc(w.date)}</span><br>${[w.road_width&&T('pub.road',{w:rg(...w.road_width)}),w.plan_line_width&&T('pub.building_lines',{w:rg(...w.plan_line_width)}),w.sidewalk_left&&T('pub.walks',{a:w.sidewalk_left[1]===0?T('pub.none'):rg(...w.sidewalk_left),b:rg(...w.sidewalk_right)})].filter(Boolean).join(', ')}<br><span class="s">${esc(el(w.extent))}${w.segments.length?'':'. '+T('pub.off_map')}</span></button>`).join('');
  pw.widths.forEach((w,i)=>$('p'+i).onclick=()=>{const s=segs.find(s=>w.segments.some(x=>s.p.id.startsWith(x.slice(0,8))));if(s){show(s.p,2);$('card').scrollIntoView()}})};pub();
  const walk=Walk.panel({map,stretches:crete.rows,footpaths:crete.footpaths,places:crete.places,crossings:crete.crossings,town:area,esc,plain:nm,T,open:p=>{show(p);$('card').scrollIntoView()}});
- relabel=()=>{zoomer();if(!sel)return choose.relabel();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel();choose.relabel()};
+ relabel=()=>{zoomer();if(!sel)return choose.relabel();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel();choose.relabel();near?.()};
  const home=()=>go('agios-nikolaos',0,null,1),linked=towns[LINK[1]]&&LINK[1]!='agios-nikolaos';
  if(!linked)await home();
  else if(!await go(LINK[1],0,LINK[2])&&set===null&&asked===1&&await home())say('not_loaded'); // a link to a town, or to one part of it

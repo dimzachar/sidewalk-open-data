@@ -1,0 +1,105 @@
+/* Finding a street: by its name in any town, or the one nearest to the visitor.
+   scripts/build_search.py makes the two files this reads. Nothing that is typed and no location leaves the browser. */
+const Find = (() => {
+  const REACH = 150;            // metres: a street further away is not the one a visitor stands on
+  const TOO_ROUGH = 1000, ROUGH = 40;  // metres: how vague a location may be before it is refused, and before the card warns
+  const SHOWN = 30;
+  const EXTRA = new Set(['οδοσ', 'odos', 'street', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue']); // often typed, or left out, or shortened
+
+  const COMING = { o: ['u', 'i'], e: ['i'], a: ['e'] }; // "ermo" is on its way to "ermou", which sounds different
+
+  /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
+  function names({ get, plain, sound, words }) {
+    let index, loading;
+    const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w));
+    const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return own.length ? own : all; };
+    const load = () => loading ||= get('street-names.json').then(({ places, names }) => {
+      index = Object.entries(names).map(([name, at]) => { const w = read(name); return { name, at: at.map(i => places[i]), plain: w, sound: w.map(hear) }; });
+    }).catch(e => { loading = null; throw e; });
+    /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results. */
+    function look(typed, here, titles) {
+      const heardAs = read(typed).map(hear), last = heardAs.at(-1) || '', out = [], towns = {};
+      const ways = [['plain', read(typed)], ['sound', heardAs], ['sound', read(typed.replace(/x/gi, 'h')).map(hear)],
+        ...(last.length > 2 && COMING[last.at(-1)] || []).map(c => ['sound', [...heardAs.slice(0, -1), last.slice(0, -1) + c]])];
+      if (!ways[0][1].length) return out;
+      const of = (town, way) => (towns[town + way] ||= titles(town).flatMap(t => words(plain(t))).map(w => (way === 'plain' ? w : hear(w))));
+      for (const s of index) for (const [town, part] of s.at) {
+        let best = 0;
+        for (const [way, q] of ways) {
+          const own = q.filter(w => s[way].some(o => o.startsWith(w)));
+          if (!own.length || (own.length < q.length && !q.every(w => own.includes(w) || of(town, way).some(o => o.startsWith(w))))) continue;
+          // people often leave out a first name, so whole words are enough in the town that is open
+          const whole = town === here && own.every(w => s[way].includes(w));
+          best = Math.max(best, whole ? 4 : s[way].every(o => q.includes(o)) ? 3 : s[way][0].startsWith(q[0]) ? 2 : 1);
+        }
+        if (best) out.push({ street: s.name, town, part, sure: best > 2, rank: best + (town === here ? 0.5 : 0) });
+      }
+      return out.sort((a, b) => b.rank - a.rank || a.street.localeCompare(b.street, 'el') || titles(a.town)[0].localeCompare(titles(b.town)[0]) || (a.part || 0) - (b.part || 0));
+    }
+    function search(typed, here, titles) {
+      const all = look(typed, here, titles);
+      return { streets: all.slice(0, SHOWN), more: Math.max(0, all.length - SHOWN) };
+    }
+    return { load, search, ready: () => !!index };
+  }
+
+  const EARTH = 111320; // metres in a degree of latitude
+  /** Metres from a point to a line, both as [lon, lat]. */
+  function away([lon, lat], line) {
+    const k = Math.cos(lat * Math.PI / 180), at = line.map(c => [(c[0] - lon) * k * EARTH, (c[1] - lat) * EARTH]);
+    let least = Math.hypot(...at[0]);
+    for (let i = 1; i < at.length; i++) {
+      const [x, y] = at[i - 1], dx = at[i][0] - x, dy = at[i][1] - y, long = dx * dx + dy * dy;
+      const t = long ? Math.max(0, Math.min(1, -(x * dx + y * dy) / long)) : 0;
+      least = Math.min(least, Math.hypot(x + t * dx, y + t * dy));
+    }
+    return least;
+  }
+  /** Metres from a point to the nearest edge of a web map square, 0 inside it. */
+  function toSquare([lon, lat], key, zoom) {
+    const [x, y] = key.split('/').map(Number), n = 2 ** zoom, west = x / n * 360 - 180, east = (x + 1) / n * 360 - 180;
+    const [north, south] = [y, y + 1].map(y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI);
+    return away([lon, lat], [[Math.max(west, Math.min(east, lon)), Math.max(south, Math.min(north, lat))]]);
+  }
+  /** The stretch nearest to a point, or the nearest town when none is within reach. It loads only the towns that could hold it. */
+  async function nearest(at, { zoom, places, squares }, rows) {
+    const from = places.map(() => Infinity);
+    for (const key in squares) { const d = toSquare(at, key, zoom); for (const i of squares[key]) from[i] = Math.min(from[i], d); }
+    const order = places.map((p, i) => ({ town: p[0], part: p[1], d: from[i] })).sort((a, b) => a.d - b.d);
+    let best;
+    for (const { town, part, d } of order) {
+      if (d > (best ? best.d : REACH)) break;
+      for (const p of await rows(town, part)) {
+        const m = p.settlement === town ? away(at, p.xy) : Infinity;
+        if (m <= REACH && (!best || m < best.d)) best = { p, d: m, town, part };
+      }
+    }
+    return best || { town: order[0].town, d: order[0].d, none: true };
+  }
+
+  /** The "Streets near me" button. where() changes when the visitor moves on, and then a late answer is dropped. */
+  function locator({ button, status, T, get, rows, where, open, fault }) {
+    if (!navigator.geolocation) return button.parentNode.remove();
+    let squares, said;
+    const say = (key, v) => { said = key && [key, v]; status.textContent = key ? T(key, v) : ''; };
+    const town = (key, v) => say(key, { ...v, get town() { return T('area.' + v.a); } });
+    async function found({ coords: c }, was) {
+      if (c.accuracy > TOO_ROUGH) return say('near.too_rough', { km: Math.round(c.accuracy / 1000) });
+      const at = [c.longitude, c.latitude], n = await nearest(at, squares ||= await get('street-squares.json'), rows);
+      if (where() !== was) return say();
+      if (n.none) return town('near.none', { a: n.town, reach: REACH, km: Math.max(1, Math.round(n.d / 1000)) });
+      say();
+      await open(n, at, c.accuracy > ROUGH ? Math.round(c.accuracy) : null);
+    }
+    button.onclick = () => {
+      const was = where(); say('near.looking'); button.disabled = true;
+      const done = () => { button.disabled = false; };
+      navigator.geolocation.getCurrentPosition(
+        at => found(at, was).catch(e => { fault(e, 'finding the nearest street'); say('near.not_loaded'); }).finally(done),
+        e => { say(e.code === 1 ? 'near.refused' : 'near.unknown'); done(); },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    };
+    return () => { if (said) say(...said); };
+  }
+  return { names, away, nearest, locator };
+})();

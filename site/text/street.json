@@ -1,0 +1,11 @@
+{
+ "street.loading": {
+  "en": "Loading the street names…",
+  "el": "Φόρτωση των ονομάτων των δρόμων…"},
+ "street.not_loaded": {
+  "en": "The street names did not load, so only towns are listed.",
+  "el": "Τα ονόματα των δρόμων δεν φορτώθηκαν, οπότε εμφανίζονται μόνο πόλεις."},
+ "street.more": {
+  "en": "Streets not listed: {n}. Type more of the name, or add the town.",
+  "el": "Δρόμοι που δεν εμφανίζονται: {n}. Γράψτε περισσότερα γράμματα ή προσθέστε την πόλη."}
+}
