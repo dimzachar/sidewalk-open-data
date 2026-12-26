@@ -37,6 +37,7 @@ WIDTHS = {
     ('thesis_2009_road_width_m',): ('road', 'existing', 'study', 'thesis'),
     ('osm_width_m',): ('road', 'existing', 'openstreetmap', 'openstreetmap'),
     ('estimated_frontage_gap_median_m',): ('between_buildings', 'existing', 'estimated', 'buildings'),
+    ('property_line_street_width_m',): ('street', 'existing', 'property_lines', 'property_lines'),
     ('city_plan_street_width_m',): ('street', 'planned', 'city_plan', 'city_plan'),
     ('planned_road_width_min_m', 'planned_road_width_max_m'): ('road', 'planned', 'proposal', 'planned_source'),
     ('planned_sidewalk_{}_min_m', 'planned_sidewalk_{}_max_m'): ('sidewalk', 'planned', 'proposal', 'planned_source'),

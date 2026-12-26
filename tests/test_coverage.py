@@ -29,7 +29,7 @@ def test_a_municipality_is_missing_only_when_none_of_its_towns_is_on_the_map():
 
 def test_what_a_town_has_is_in_its_own_file():
     """Read again from the columns of the dataset, not through the open dataset."""
-    columns = {'sidewalk': r'(survey|existing|outline|basemap)_(sidewalk|at_obstacles)_.*_m$', 'road': r'(survey|existing|outline|basemap|thesis_2009)_road_(class|width)(_min|_max)?_m$', 'planned': r'(city_plan|planned)_.*_m$'}
+    columns = {'sidewalk': r'(survey|existing|outline|basemap)_(sidewalk|at_obstacles)_.*_m$', 'road': r'(survey|existing|outline|basemap|thesis_2009)_road_(class|width)(_min|_max)?_m$', 'street': r'(existing_plan_line|property_line)_.*_m$', 'planned': r'(city_plan|planned)_.*_m$'}
     for n, t in town_files.files(ROOT / 'data').items():
         rows = [f['properties'] for f in json.loads((ROOT / f"data/{t['map'].get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']]
         known = {k for p in rows if p['settlement'] == n for k, v in p.items() if v not in (None, '')}

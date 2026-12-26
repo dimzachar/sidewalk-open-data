@@ -115,7 +115,7 @@
     "title": "Outlines of city blocks (Περιγράμματα ΟΤ)",
     "url": "https://services.opendatacorfu.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=corfu:BLOCKS_CORFU&outputFormat=application/json",
     "page": null,
-    "kind": "city plan",
+    "kind": "municipal GIS",
     "covers": [
      "street"
     ],
@@ -123,7 +123,7 @@
     "date": null,
     "terms": "none found. The service states no access limits",
     "checked": "opened",
-    "note": "906 blocks. Nothing says if they are the legal plan or property lines; the code on them looks like a land registry code. The gaps between them would give the width of the whole street. The road layer CORFU_ROADS has names but no widths."
+    "note": "906 blocks. They are land registry blocks, not the legal plan: their code is the first nine digits of the land registry number of 1,892 of the 1,897 properties compared. On the map since 2026-12-26 as widths between property lines, 67 of 180 km, built with scripts/build_corfu.py. The road layer CORFU_ROADS has names but no widths."
    }
   ],
   "looked_at": [

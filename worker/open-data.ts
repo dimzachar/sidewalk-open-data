@@ -16,7 +16,7 @@ export interface Width {
 	part: "sidewalk" | "sidewalk_at_obstacles" | "road" | "street" | "between_buildings";
 	side?: Side | null;
 	state: "existing" | "planned";
-	kind: "surveyed" | "study" | "outline" | "city_plan" | "proposal" | "openstreetmap" | "estimated";
+	kind: "surveyed" | "study" | "outline" | "property_lines" | "city_plan" | "proposal" | "openstreetmap" | "estimated";
 	figure: "single" | "span" | "class" | "none";
 	min_m?: number | null;
 	max_m?: number | null;

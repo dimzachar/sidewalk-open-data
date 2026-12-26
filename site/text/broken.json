@@ -1,0 +1,32 @@
+{
+ "broken.title.narrow": {
+  "en": "Narrow and broken",
+  "el": "Στενά και χαλασμένα"},
+ "broken.lead.narrow": {
+  "en": "On at least {n} km of the {all} km of streets here, a sidewalk is both under 1 m wide and in poor condition.",
+  "el": "Σε τουλάχιστον {n} από τα {all} χλμ. δρόμων εδώ, ένα πεζοδρόμιο είναι και κάτω από 1 μ. και σε κακή κατάσταση."},
+ "broken.town.narrow.athens": {
+  "en": "In all seven districts of Athens it is 377 of 932 km.",
+  "el": "Και στις επτά κοινότητες της Αθήνας είναι 377 από τα 932 χλμ."},
+ "broken.only": {
+  "en": "Show only these on the map",
+  "el": "Μόνο αυτά στον χάρτη"},
+ "broken.both": {
+  "en": "both sides",
+  "el": "και οι δύο πλευρές"},
+ "broken.partly": {
+  "en": "{n} m of it on both sides",
+  "el": "τα {n} μ. και στις δύο πλευρές"},
+ "broken.one": {
+  "en": "one side",
+  "el": "η μία πλευρά"},
+ "broken.nameless": {
+  "en": "Another {n} km is on streets without a name in the data.",
+  "el": "Άλλα {n} χλμ. είναι σε δρόμους χωρίς όνομα στα δεδομένα."},
+ "broken.unknown": {
+  "en": "The longest come first. Sides that the survey did not describe are unknown and not counted, so the real length can only be greater.",
+  "el": "Πρώτα τα μεγαλύτερα μήκη. Οι πλευρές που δεν περιγράφει η αποτύπωση είναι άγνωστες και δεν μετρούν, άρα το πραγματικό μήκος μπορεί μόνο να είναι μεγαλύτερο."},
+ "broken.limits": {
+  "en": "Pedestrian streets and steps are left out. A street that is not in the list is not necessarily good or accessible.",
+  "el": "Δεν περιλαμβάνονται πεζόδρομοι και σκάλες. Ένας δρόμος που λείπει από τη λίστα δεν είναι απαραίτητα καλός ή προσβάσιμος."}
+}
