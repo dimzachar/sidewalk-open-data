@@ -254,9 +254,9 @@
     ],
     "form": "picture",
     "date": "2020-05 (file date)",
-    "terms": "none found",
+    "terms": "none stated; the site (https://ilioupoli.gr) has only a copyright line",
     "checked": "opened",
-    "note": "Two maps of the whole town, sidewalks per side in five classes. Only about 520 x 700 pixels each, too small for most streets. The map says it shows full width, not clear passage. Linked from https://ilioupoli.gr/index.php/svak/"
+    "note": "Two maps of the whole town, sidewalks per side in five classes. About 520 x 700 pixels each. The sidewalk map is on the map since 2026-12-26, read with scripts/build_picture_towns.py: see docs/towns/ilioupoli.md. The road map is not read yet. The map says it shows full width, not clear passage. Linked from https://ilioupoli.gr/index.php/svak/"
    }
   ],
   "looked_at": [],

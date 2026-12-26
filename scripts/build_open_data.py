@@ -55,7 +55,7 @@ COLUMNS = {c.format(s) for cs in WIDTHS for c in cs for s in SIDES} | set(LEFT_O
 def ends(c):
     """A printed class as its two ends. An open end is None, never 0."""
     if c == 'none': return 0, 0
-    if c[0] == '<': return None, float(c[1:])
+    if c[0] in '<≤': return None, float(c[1:])
     if c[0] in '>≥': return float(c[1:]), None
     a, b = c.split('-')
     return float(a), float(b)

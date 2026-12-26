@@ -140,6 +140,18 @@
  "key.walk.over_2.05": {
   "en": "Over 2.05 m",
   "el": "Πάνω από 2,05 μ."},
+ "key.walk.up_to_0.6": {
+  "en": "Up to 0.6 m",
+  "el": "Έως 0,6 μ."},
+ "key.walk.0.65_to_1.5": {
+  "en": "0.65–1.5 m",
+  "el": "0,65–1,5 μ."},
+ "key.walk.1.55_to_2": {
+  "en": "1.55–2.0 m",
+  "el": "1,55–2,0 μ."},
+ "key.walk.from_2.05": {
+  "en": "2.05 m or more",
+  "el": "2,05 μ. ή περισσότερο"},
  "key.walk.1.6_to_2": {
   "en": "1.6–2.0 m",
   "el": "1,6–2,0 μ."},
@@ -728,6 +740,9 @@
  "width.over": {
   "en": "over {w} m",
   "el": "πάνω από {w} μ."},
+ "width.up_to": {
+  "en": "up to {w} m",
+  "el": "έως {w} μ."},
  "width.from": {
   "en": "{w} m or more",
   "el": "{w} μ. και πάνω"},
@@ -785,6 +800,9 @@
  "survey.2020.road": {
   "en": "Mobility plan of 2020",
   "el": "ΣΒΑΚ του 2020"},
+ "survey.2020.to_06": {
+  "en": "Mobility plan, file of May 2020",
+  "el": "ΣΒΑΚ, αρχείο του Μαΐου 2020"},
  "survey.2023.half": {
   "en": "Mobility plan, file of January 2023",
   "el": "ΣΒΑΚ, αρχείο του Ιανουαρίου 2023"},

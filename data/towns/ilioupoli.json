@@ -1,0 +1,135 @@
+{
+ "described": {
+  "in": "whole",
+  "en": "Ilioupoli",
+  "el": "στην Ηλιούπολη"
+ },
+ "map": {
+  "file": "ilioupoli",
+  "start": [
+   [
+    37.9353,
+    23.7553
+   ],
+   15
+  ],
+  "bounds": [
+   [
+    37.916,
+    23.739
+   ],
+   [
+    37.951,
+    23.771
+   ]
+  ],
+  "views": [
+   "walk"
+  ],
+  "walk_classes": "to_06",
+  "surveyed": "2020",
+  "tools": [],
+  "about": "ilioupoli",
+  "source": "ilioupoli",
+  "download": "ilioupoli"
+ },
+ "text": {
+  "area.ilioupoli": {
+   "en": "Ilioupoli",
+   "el": "Ηλιούπολη"
+  },
+  "headline.ilioupoli": {
+   "en": "In Ilioupoli, {n}% of sidewalks are 1.5 m wide or less",
+   "el": "Στην Ηλιούπολη, το {n}% των πεζοδρομίων έχει πλάτος έως 1,5 μ."
+  },
+  "lead.ilioupoli": {
+   "en": "The widths come from a map in the slides of the municipality’s mobility plan, in a file of May 2020. It gives the full width of sidewalks in classes, on each side of the street. The map is a small picture, so about a third of the sides could not be read and are unknown.",
+   "el": "Τα πλάτη προέρχονται από χάρτη στην παρουσίαση του ΣΒΑΚ του δήμου, σε αρχείο του Μαΐου 2020. Δίνει το συνολικό πλάτος των πεζοδρομίων σε κατηγορίες, σε κάθε πλευρά του δρόμου. Ο χάρτης είναι μικρή εικόνα, γι’ αυτό περίπου το ένα τρίτο των πλευρών δεν μπόρεσε να διαβαστεί και είναι άγνωστο."
+  },
+  "from.ilioupoli": {
+   "en": "<b><a href=\"https://drive.google.com/file/d/1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs/view\">Mobility plan, Municipality of Ilioupoli</a>, analysis of the existing situation.</b> The map on PDF page 5 shows the sidewalk width class on each side of a street. The site has a copyright line and names no licence for its content.",
+   "el": "<b><a href=\"https://drive.google.com/file/d/1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs/view\">ΣΒΑΚ, Δήμος Ηλιούπολης</a>, ανάλυση υφιστάμενης κατάστασης.</b> Ο χάρτης στη σελίδα 5 του PDF δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά του δρόμου. Ο ιστότοπος έχει γραμμή copyright και δεν αναφέρει άδεια για το περιεχόμενό του."
+  },
+  "read.ilioupoli_full": {
+   "en": "<b>The study itself warns about obstacles.</b> It gives the full width, and says that signs, lamps, planters, benches and trees usually block people walking there.",
+   "el": "<b>Η ίδια η μελέτη προειδοποιεί για τα εμπόδια.</b> Δίνει το συνολικό πλάτος, και γράφει ότι σήμανση, φωτιστικά, παρτέρια, παγκάκια και δέντρα κατά κανόνα εμποδίζουν τους πεζούς."
+  },
+  "read.ilioupoli_none": {
+   "en": "<b>The map has no class for a missing sidewalk.</b> A street without one can be in the class up to 0.6 m, or be unknown.",
+   "el": "<b>Ο χάρτης δεν έχει κατηγορία για πεζοδρόμιο που λείπει.</b> Ένας δρόμος χωρίς πεζοδρόμιο μπορεί να είναι στην κατηγορία έως 0,6 μ. ή να είναι άγνωστος."
+  },
+  "read.ilioupoli_picture": {
+   "en": "<b>The widths were read from a picture</b> by a program that compares colours. On test maps drawn the same way, where the answer was known, about 99% of the readings were right. What could not be read is unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα</b> από πρόγραμμα που συγκρίνει χρώματα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Ό,τι δεν μπόρεσε να διαβαστεί είναι άγνωστο."
+  },
+  "read.ilioupoli_missing": {
+   "en": "<b>Unknown for Ilioupoli:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για την Ηλιούπολη:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.ilioupoli": {
+   "en": "Widths: Municipality of Ilioupoli, mobility plan, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Ηλιούπολης, ΣΒΑΚ, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.ilioupoli",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.ilioupoli_full",
+   "read.ilioupoli_none",
+   "read.ilioupoli_picture",
+   "read.ilioupoli_missing"
+  ]
+ },
+ "sources": {
+  "ilioupoli": {
+   "title": "Mobility plan of the Municipality of Ilioupoli, analysis of the existing situation (PDF page 5)",
+   "title_el": "ΣΒΑΚ Δήμου Ηλιούπολης, ανάλυση υφιστάμενης κατάστασης (σελίδα 5 του PDF)",
+   "url": "https://drive.google.com/file/d/1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs/view",
+   "published": "2020-05"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The whole town of Ilioupoli. Sidewalks only, no road widths.",
+    "el": "Όλη η Ηλιούπολη. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site names no licence. Only the width classes are used, with credit to the municipality.",
+    "el": "Ο ιστότοπος δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Ilioupoli, mobility plan. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Ηλιούπολης, ΣΒΑΚ. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "ilioupoli-survey"
+   }
+  },
+  "sources": {
+   "ilioupoli-survey": {
+    "from": "ilioupoli",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. On test maps with known answers, about 99% of the readings were right. A street that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, περίπου το 99% των αναγνώσεων ήταν σωστό. Ένας δρόμος που δεν μπόρεσε να διαβαστεί είναι άγνωστος."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Ilioupoli mobility plan": "https://drive.google.com/file/d/1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs/view"
+ }
+}

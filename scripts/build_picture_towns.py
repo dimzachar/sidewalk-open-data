@@ -1,5 +1,5 @@
 """Build the towns whose widths come from a map in a mobility plan that is a picture: Rafina, Acharnes centre,
-Elefsina, Chaidari, Agioi Anargyroi-Kamatero, Elliniko-Argyroupoli, Rethymno, and for roads only Argos, Myrina on Lemnos and Mykonos.
+Elefsina, Chaidari, Agioi Anargyroi-Kamatero, Elliniko-Argyroupoli, Rethymno, and for roads only Argos, Myrina on Lemnos and Mykonos. Ilioupoli has sidewalks only.
 
 The maps lie on top of OpenStreetMap and draw one line per side of a street, coloured by width class. A map of road widths draws one line
 along the middle of each street, and has "within", half the width of that line in metres. read_sides.py places each
@@ -13,7 +13,7 @@ The colours are those of the legend samples as the picture shows them. "start" i
 scales; align() corrects it. In Chaidari's picture the lines of the two sides are so thin that their colours mix. There "apart" and "wide"
 (metres) say how the lines are drawn, and compare() draws every possible answer and keeps the nearest one. Rafina's picture is turned a quarter and
 pressed together by 7% in the study. Rethymno's sidewalks and Lemnos are drawn in degrees, so those pictures are pressed together from east to west.
-"ground" is False for a map on an aerial photo. "only" names the kinds of street that the map can show.
+"ground" is False for a map on an aerial photo. "kinds" names the kinds of street that the map can show.
 "pale" are colours for reading only: so near the ground that they would spoil the placing.
 "pool" is for a map whose pixels are larger than a road: a stretch is then read together with the rest of its street that near, in metres.
 "area" is the outline, in pixels, of the only part of the picture that has widths.
@@ -88,9 +88,14 @@ TOWNS = {
         within=2, block=200, reach=24, skip=[(1140, 750, 1360, 960), (95, 920, 560, 975), (90, 35, 150, 105)])]),
     'mykonos': dict(prefix='myk', date='2020', maps=[dict(
         url='https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf', page=78, width=795, box=(25.28, 37.40, 25.48, 37.50),
-        start=[[21.74819, -.00936], [-.01125, 21.69339], [612710.453, 4151465.48]], ground=False, only=('primary', 'secondary', 'tertiary'),
+        start=[[21.74819, -.00936], [-.01125, 21.69339], [612710.453, 4151465.48]], ground=False, kinds=('primary', 'secondary', 'tertiary'),
         colours=[('<5.5', (35, 115, 35)), ('<5.5', (110, 150, 105)), ('5.5-7.5', (165, 212, 130)), ('7.5-11', (238, 132, 30)), ('>11', (200, 28, 38))], pale=[('5.5-7.5', (196, 224, 172))],
-        within=28, end=1, share=.3, pool=60, block=160, reach=8, skip=[(620, 420, 795, 557), (20, 30, 50, 65)])])}
+        within=28, end=1, share=.3, pool=60, block=160, reach=8, skip=[(620, 420, 795, 557), (20, 30, 50, 65)])]),
+    'ilioupoli': dict(prefix='ili', date='2020-05', maps=[dict(
+        url='https://drive.google.com/uc?export=download&id=1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs', page=5, width=516, box=(23.73, 37.912, 23.79, 37.955), ground=False,
+        start=[[5.36085, .00055], [-.00016, 5.35212], [476964.317, 4200033.056]],
+        colours=[('≤0.6', (210, 25, 35)), ('0.65-1.5', (250, 190, 30)), ('0.65-1.5', (255, 225, 110)), ('1.55-2.0', (70, 155, 35)), ('2.05-3.7', (85, 185, 225)), ('≥3.7', (40, 30, 190))],
+        window=(3, 12), block=130, reach=14, skip=[(385, 390, 516, 510), (0, 680, 516, 711)])])}
 SHORT = 15      # metres: too little of a shorter stretch is left between two junctions to compare drawings
 EDGE = 6        # pixels that a street may reach over the outline of the part with widths
 CLOSE = 60      # metres: a street that nothing was read on is listed as unknown when streets that were read lie all around it
@@ -141,7 +146,7 @@ def read(town, t, m, folder):
     A, off, fit, blocks = read_sides.align(rgb, colours[:len(m['colours'])], m['skip'], [np.array(l.coords)[:, :2] for l in lines], m['start'], m['block'], m['reach'],
                                            half=.1 if 'within' in m else read_sides.HALF, ground=m.get('ground', True))
     print(f"{town}, page {m['page']}: {fit} of {blocks} blocks of the picture fit the streets, {off:.1f} m off (median)")
-    inside = [i for i, l in enumerate(lines) if S[i][1]['highway'].removesuffix('_link') in m.get('only', map_layer.STREETS) and not outside(read_sides.pixels(np.array(l.coords)[:, :2], A), m, rgb.shape[1::-1])]
+    inside = [i for i, l in enumerate(lines) if S[i][1]['highway'].removesuffix('_link') in m.get('kinds', map_layer.STREETS) and not outside(read_sides.pixels(np.array(l.coords)[:, :2], A), m, rgb.shape[1::-1])]
     # two colours can stand for one class: settle on the class, and only then drop what is no width
     first = {n: k for k, n in reversed(list(enumerate(names)))}; found = {}
     def one(readings):
