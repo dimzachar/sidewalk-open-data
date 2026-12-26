@@ -1,0 +1,114 @@
+{
+ "described": {
+  "in": "planned",
+  "en": "Peristeri",
+  "el": "τον Δήμο Περιστερίου"
+ },
+ "map": {
+  "file": "peristeri",
+  "start": [
+   [
+    38.0135,
+    23.692
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    37.985,
+    23.655
+   ],
+   [
+    38.043,
+    23.73
+   ]
+  ],
+  "views": [
+   "plan"
+  ],
+  "tools": [],
+  "about": "peristeri",
+  "layer": "https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0",
+  "download": "peristeri"
+ },
+ "text": {
+  "area.peristeri": {
+   "en": "Peristeri",
+   "el": "Περιστέρι"
+  },
+  "headline.peristeri": {
+   "en": "For Peristeri, only planned street widths were found",
+   "el": "Για το Περιστέρι βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"
+  },
+  "lead.peristeri": {
+   "en": "The widths are the whole street as the city plan sets it, sidewalks included. A street may not be built that way. How wide roads and sidewalks are today is not shown.",
+   "el": "Τα πλάτη αφορούν όλον τον δρόμο όπως τον ορίζει το σχέδιο πόλης, μαζί με τα πεζοδρόμια. Ένας δρόμος μπορεί να μην έχει κατασκευαστεί έτσι. Το σημερινό πλάτος σε οδοστρώματα και πεζοδρόμια δεν εμφανίζεται."
+  },
+  "from.peristeri": {
+   "en": "<b><a href=\"https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0\">Streets layer, Municipality of Peristeri</a>.</b> The municipality’s map server gives one width for each street. The layer has no date and does not say what the width is. It matches the distance between the city blocks of the city plan, within half a metre on 94% of the stretches compared, so it is shown here as the planned width of the whole street. No reuse terms are stated, so the source is credited and only the widths are used.",
+   "el": "<b><a href=\"https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0\">Επίπεδο «Οδοί», Δήμος Περιστερίου</a>.</b> Η υπηρεσία χαρτών του δήμου δίνει ένα πλάτος για κάθε δρόμο. Το επίπεδο δεν έχει ημερομηνία και δεν αναφέρει τι ακριβώς είναι αυτό το πλάτος. Συμφωνεί με την απόσταση ανάμεσα στα οικοδομικά τετράγωνα του σχεδίου πόλης, με διαφορά έως μισό μέτρο στο 94% των τμημάτων που συγκρίθηκαν, γι’ αυτό εμφανίζεται εδώ ως το προβλεπόμενο πλάτος όλου του δρόμου. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+  },
+  "read.peristeri_blank": {
+   "en": "<b>Some streets have no planned width.</b> The layer gives none for them, says that the width varies, or marks the street as private, not approved or to be abolished. Small streets missing from the layer are blank too.",
+   "el": "<b>Κάποιοι δρόμοι δεν έχουν προβλεπόμενο πλάτος.</b> Το επίπεδο δεν δίνει πλάτος για αυτούς, αναφέρει ότι το πλάτος κυμαίνεται, ή σημειώνει τον δρόμο ως ιδιωτικό, μη εγκεκριμένο ή καταργούμενο. Κενοί είναι και μικροί δρόμοι που λείπουν από το επίπεδο."
+  },
+  "take.credits.peristeri": {
+   "en": "Planned widths: Municipality of Peristeri, streets layer of its map server. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Προβλεπόμενα πλάτη: Δήμος Περιστερίου, επίπεδο «Οδοί» της υπηρεσίας χαρτών του. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.peristeri",
+   "from.heraklion_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.heraklion_plan",
+   "read.peristeri_blank"
+  ]
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Planned street widths only. No width of a road or sidewalk as it is today.",
+    "el": "Μόνο προβλεπόμενα πλάτη δρόμων. Κανένα πλάτος οδοστρώματος ή πεζοδρομίου όπως είναι σήμερα."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The map server states no reuse terms. Only the widths are used, with credit.",
+    "el": "Η υπηρεσία χαρτών δεν αναφέρει όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Peristeri, streets layer of its map server. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Περιστερίου, επίπεδο «Οδοί» της υπηρεσίας χαρτών του. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "city_plan": "peristeri-city-plan"
+   }
+  },
+  "sources": {
+   "peristeri-city-plan": {
+    "title": "Streets layer with widths, map server of the Municipality of Peristeri",
+    "title_el": "Επίπεδο «Οδοί» με πλάτη, υπηρεσία χαρτών του Δήμου Περιστερίου",
+    "url": "https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0",
+    "published": null,
+    "method": {
+     "en": "The width that the municipality’s own streets layer gives, joined to the street beside it. The layer does not say what the width is. It has no date. It matches the distance between the city blocks of the plan, so it is taken as the whole street as planned, sidewalks included. It may not be built that way.",
+     "el": "Το πλάτος που δίνει το επίπεδο οδών του ίδιου του δήμου, ενωμένο με τον δρόμο δίπλα του. Το επίπεδο δεν αναφέρει τι είναι το πλάτος και δεν έχει ημερομηνία. Συμφωνεί με την απόσταση ανάμεσα στα οικοδομικά τετράγωνα του σχεδίου, γι’ αυτό θεωρείται όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια. Μπορεί να μην έχει υλοποιηθεί έτσι."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Peristeri streets layer": "https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0"
+ }
+}

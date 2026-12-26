@@ -104,11 +104,11 @@ def sides(rgb, colours, A, line, window, faint=None, blocked=None, end=8.0):
         if blocked: out[s] = [None if blocked(LineString([a, a + s * v * (window[1] + 4)])) else r for a, v, r in zip(p, n, out[s])]
     return out
 
-def middle(rgb, colours, A, line, within, end=8.0):
-    """At each place, the colour that most of the strip `within` metres of the middle shows, as its number, or None."""
+def middle(rgb, colours, A, line, within, end=8.0, share=.5):
+    """At each place, the colour that most of the strip `within` metres of the middle shows, as its number, or None. It must fill `share` of the strip."""
     p, n = places(line, end); offs = np.arange(-within, within + .01, min(.5, within / 4))
     d, ink = trace_picture.classify(look(rgb, A, p[:, None] + n[:, None] * offs[None, :, None]), colours); k = d.argmin(0)
-    return [common(r[m], len(offs) / 2) for r, m in zip(k, ink)]
+    return [common(r[m], len(offs) * share) for r, m in zip(k, ink)]
 
 VIVID, SPAN = 90, .6             # difference between the strongest and weakest of red, green and blue in a drawn line; share of a street it must cover
 
@@ -134,7 +134,8 @@ def redraw(ground, classes, A, lines, answers, apart, wide, stored, shifts=None,
 
 def around(line, A, size, reach, end=8.0):
     """The pixels within `reach` metres of a street, without its ends."""
-    end = min(end, line.length / 4); q = pixels(np.array(substring(line, end, line.length - end).buffer(reach, cap_style='flat').exterior.coords), A)
+    end = min(end, line.length / 4); area = substring(line, end, line.length - end).buffer(reach, cap_style='flat')
+    q = pixels(np.array(max(getattr(area, 'geoms', [area]), key=lambda a: a.area).exterior.coords), A)
     lo = np.floor(q.min(0)).astype(int) - 1; im = Image.new('L', tuple(int(v) for v in np.ceil(q.max(0)).astype(int) + 2 - lo))
     ImageDraw.Draw(im).polygon([tuple(v) for v in q - lo], fill=1); r, c = np.nonzero(np.array(im)); r, c = r + lo[1], c + lo[0]
     ok = (r >= 0) & (r < size[0]) & (c >= 0) & (c < size[1])

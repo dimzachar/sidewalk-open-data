@@ -4,6 +4,7 @@
   "en": "Chalkida",
   "el": "της Χαλκίδας"
  },
+ "compare": {"area": "centre"},
  "map": {
   "file": "chalkida",
   "start": [
@@ -17,7 +18,7 @@
   "views": [
    "walk"
   ],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "enough",
   "about": "chalkida",
   "source": "chalkida",
@@ -58,8 +59,8 @@
    "el": "<b>Το σχέδιο λέει</b> ότι περίπου το 30% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 27% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία πάνω από 1,5 μ."
   },
   "read.chalkida_missing": {
-   "en": "<b>Unknown for Chalkida:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για τη Χαλκίδα:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Chalkida:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για τη Χαλκίδα:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.chalkida": {
    "en": "Widths: Municipality of Chalkida, mobility plan, stage 2. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

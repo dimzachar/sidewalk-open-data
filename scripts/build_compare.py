@@ -1,0 +1,131 @@
+"""Write the page that compares towns, <out_dir>/compare.html, from the open dataset that build_open_data.py has just written.
+scripts/build_site.py runs it, so a new town is on the page by itself: ranked when it can be compared, else listed with the reason.
+
+A town is ranked only against towns where the same thing was measured:
+- its widths come from a survey, not from planned lines or from distances measured on a drawing;
+- the survey covers the same kind of area: "whole" or "centre". A town's file says which in "compare", see town_files.py;
+- at least LEAST km of streets were read, and at least HALF of the length of its street sides;
+- its classes say on which side of the limit every width is. A class of 1.0-2.0 m says nothing about 1.5 m.
+Shares are of the length of street sides that were read, never of the town. Pedestrian streets and steps need no sidewalk and are left out.
+Towns that differ by MARGIN points or less share a place: read again from their own plans, the same towns differ by about 4 points.
+"""
+import html, json, re
+import town_files
+
+LIMITS, LEAST, HALF, MARGIN = (1.5, 1.0), 10, .5, 5
+AREAS = ('whole', 'centre')
+SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
+
+def measure(stretches):
+    """Metres of street sides: all, read, without a sidewalk, and for each limit those under it and those that a class leaves open."""
+    m = {'all': 0, 'read': 0, 'none': 0, 'roads': 0, 'under': dict.fromkeys(LIMITS, 0), 'open': dict.fromkeys(LIMITS, 0), 'other': 0, 'sources': set()}
+    for s in stretches:
+        if s['on_foot']: continue
+        if any((w['part'], w['state']) == ('road', 'existing') for w in s['widths']): m['roads'] += s['length_m']
+        for side in ('left', 'right'):
+            n = s['length_m']; m['all'] += n
+            found = [w for w in s['widths'] if (w['part'], w['side'], w['state']) == ('sidewalk', side, 'existing')]
+            w = next((w for w in found if w['kind'] == 'surveyed'), None)
+            if not w:
+                m['other'] += n if found else 0
+                continue
+            m['read'] += n; m['sources'].add(w['source'])
+            if w['figure'] == 'none': m['none'] += n; continue
+            low, high = w['min_m'], w['max_m']
+            for limit in LIMITS:
+                # a class ends just below its upper end, a figure in metres is the width itself
+                if high is not None and (high < limit or high == limit and w['figure'] == 'class'): m['under'][limit] += n
+                elif low is None or low < limit: m['open'][limit] += n
+    return m
+
+def why_not(m, area, own):
+    """Why a town is in no ranking whatever the limit: the key of a text, or None."""
+    if not m['read']: return 'drawing' if m['other'] else 'roads' if m['roads'] else 'planned'
+    if own: return 'own'
+    if area not in AREAS: return 'part'
+    if m['read'] / 2000 < LEAST: return 'little'
+    if m['read'] / m['all'] < HALF: return 'unread'
+
+def places(shares):
+    """A town's place is one more than the number of towns that are clearly worse."""
+    return [1 + sum(other - s > MARGIN for other in shares) for s in shares]
+
+def rank(towns):
+    """(rankings, reasons). towns: by name, with "m" from measure(), "area" and "own", the town's own reason to stay out."""
+    reasons = {n: why_not(t['m'], t['area'], t['own']) for n, t in towns.items()}
+    fit = {n: t for n, t in towns.items() if not reasons[n]}
+    lists, ranked = [], set()
+    for limit in LIMITS:
+        for area in AREAS:
+            clear = {n: t for n, t in fit.items() if t['area'] == area and t['m']['open'][limit] < .01 * t['m']['read']}
+            # the second limit is for towns that the first cannot take
+            if len(clear) < 2 or limit != LIMITS[0] and set(clear) <= ranked: continue
+            share = {n: 100 * (t['m']['none'] + t['m']['under'][limit]) / t['m']['read'] for n, t in clear.items()}
+            order = sorted(clear, key=lambda n: (-share[n], n))
+            lists.append({'limit': limit, 'area': area, 'towns': [{'town': n, 'share': share[n], 'none': 100 * clear[n]['m']['none'] / clear[n]['m']['read'], 'place': p} for n, p in zip(order, places([share[n] for n in order]))]})
+            ranked |= set(clear)
+    for n, t in fit.items():
+        if n not in ranked: reasons[n] = 'classes' if t['m']['open'][LIMITS[0]] >= .01 * t['m']['read'] else 'alone'
+    return lists, {n: r for n, r in reasons.items() if r}
+
+def load(data, out):
+    base, files = f'{out}/data/v1', town_files.files(data)
+    with open(f'{base}/index.json', encoding='utf8') as f: index = json.load(f)
+    towns = {}
+    for n, t in files.items():
+        with open(f'{base}/towns/{n}.json', encoding='utf8') as f: m = measure(json.load(f)['stretches'])
+        c = t.get('compare', {})
+        towns[n] = {'m': m, 'area': c.get('area', 'whole' if t['described']['in'] == 'whole' else 'part'), 'own': c.get('why'), 'year': t['map'].get('surveyed'),
+                    'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'], 'sources': [index['sources'][s] for s in sorted(m['sources'])]}
+    return towns, index['built_on']
+
+def build(data, page, out):
+    towns, day = load(data, out)
+    texts = town_files.texts(data, page)
+    lists, reasons = rank(towns)
+    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, towns, lists, reasons, l, day)}</main>\n' for l in ('en', 'el'))
+    with open(f'{page}/compare.html', encoding='utf8') as f: template = f.read()
+    fill = {'TITLE': texts['compare.title']['en'], 'DESCRIPTION': texts['compare.lead']['en'], 'SITE': SITE, 'CONTENT': main,
+            'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
+    with open(f'{out}/compare.html', 'w', encoding='utf8') as f:
+        f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
+
+def content(texts, towns, lists, reasons, lang, day):
+    esc = html.escape
+    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'compare.{key}'][lang])
+    num = lambda v, d=0: f'{v:.{d}f}'.replace('.', ',' if lang == 'el' else '.')
+    name = lambda n: towns[n]['name'][lang]
+    link = lambda n: f'<a href="./#{n}">{esc(name(n))}</a>'
+    today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
+    ranked = {t['town'] for l in lists for t in l['towns']}
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
+           f'<p>{esc(T("count", n=len(ranked), all=len(towns)))}</p>']
+    for l in lists:
+        limit, at = num(l['limit'], 1), f"{l['area']}-{num(l['limit'], 1).replace(',', '.')}"
+        out.append(f'<section><h2 id="{at}-{lang}">{esc(T(l["area"], limit=limit))}</h2>')
+        if l['limit'] != LIMITS[0]:
+            late = [n for n in (t['town'] for t in l['towns']) if towns[n]['m']['open'][LIMITS[0]] >= .01 * towns[n]['m']['read']]
+            out.append(f'<p>{esc(T("second", towns=", ".join(map(name, late)), first=num(LIMITS[0], 1), limit=limit))}</p>')
+        out.append(f'<p class="s key"><span><i class="none"></i>{esc(T("none"))}</span><span><i class="under"></i>{esc(T("under", limit=limit))}</span><span><i></i>{esc(T("wider", limit=limit))}</span></p><ol>')
+        for r in l['towns']:
+            t = towns[r['town']]; m = t['m']; total, none = round(r['share']), round(r['none'])
+            shares = T('shares', none=none, under=total - none, wider=100 - total, limit=limit)
+            source = ', '.join(f'<a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a>' for s in t['sources'])
+            out.append(f'<li data-town="{r["town"]}"><span class="place">{r["place"]}</span><div><h3>{link(r["town"])}<b>{num(total)}%</b></h3>'
+                       f'<div class="bar" aria-hidden="true"><i class="none" style="width:{none}%"></i><i class="under" style="width:{total - none}%"></i></div>'
+                       f'<p>{esc(shares)}</p><p class="s">{esc(t["coverage"][lang])} {esc(T("read", read=num(m["read"] / 1000, 1), all=num(m["all"] / 1000, 1), share=round(100 * m["read"] / m["all"]), year=t["year"] if (t["year"] or "").isdigit() else T("undated")))} {source}</p></div></li>')
+        out.append('</ol>')
+        if len({r['place'] for r in l['towns']}) < len(l['towns']): out.append(f'<p class="s">{esc(T("shared", n=MARGIN))}</p>')
+        quote = T('quote.' + l['area'], limit=limit, towns=', '.join(f"{name(r['town'])} {round(r['share'])}%" for r in l['towns']))
+        out.append(f'<blockquote><p>{esc(quote)}</p><p class="s">{esc(T("credit", day=today))} {SITE}/compare</p></blockquote><button class="copy" data-done="{esc(T("copied"))}" data-failed="{esc(T("failed"))}">{esc(T("copy"))}</button></section>')
+    out.append(f'<h2>{esc(T("read_title"))}</h2><ul>' + ''.join(f'<li>{esc(T("note." + k, n=MARGIN))}</li>' for k in ('share', 'unknown', 'clear', 'method', 'margin')) + '</ul>')
+    out.append(f'<h2>{esc(T("out"))}</h2><p>{esc(T("out_lead"))}</p><dl>')
+    for n, r in reasons.items():
+        if r == 'planned': continue
+        text = towns[n]['own'][lang] if r == 'own' else T('why.' + r, least=LEAST, first=num(LIMITS[0], 1))
+        out.append(f'<dt>{link(n)}</dt><dd data-town="{n}">{esc(text)} <span class="s">{esc(towns[n]["coverage"][lang])}</span></dd>')
+    out.append('</dl>')
+    planned = [n for n, r in reasons.items() if r == 'planned']
+    if planned: out.append(f'<h3>{esc(T("planned"))}</h3><p>{esc(T("why.planned"))}</p><p id="planned-{lang}">{", ".join(map(link, planned))}</p>')
+    out.append(f'<p class="s">{esc(T("built", day=today))} <a href="data">{esc(texts["take.all"][lang])}</a></p>')
+    return '\n'.join(out)

@@ -4,8 +4,9 @@ Also writes worker/segment-ids.json, so that a report about a stretch that does 
 worker/miss-places.json with the only names that worker/misses.ts may count.
 """
 import html, json, os, re, shutil, sys
-import build_open_data, pack, town_files
+import build_compare, build_open_data, build_search, build_walk, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
+SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
 from shapely.geometry import LineString
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
@@ -32,22 +33,21 @@ def spot(x):
     xy=x['geometry']['coordinates'];return xy[len(xy)//2] if x['properties']['kind']=='ramp' and x['geometry']['type']=='LineString' else xy
 
 # a town with a file of its own is loaded only when a visitor opens it, one part at a time when it has parts
-towns=town_files.towns(DATA)
-for t in towns.values():
-    if 'file' not in t:continue
-    F=load(t['file']);known+=[x['properties']['id'] for x in F];where={};A=load(t['access']) if 'access' in t else []
+towns=town_files.towns(DATA);search=build_search.Search()
+for town,t in towns.items():
+    if 'file' not in t:search.add(town,None,[x for x in S if x['properties']['settlement']==town]);continue
+    F=load(t['file']);known+=[x['properties']['id'] for x in F];N=json.load(open(f"{DATA}/{t['names']}.json",encoding='utf8')) if 'names' in t else None;A=load(t['access']) if 'access' in t else []
     for part in t.get('parts') or [None]:
         rows=[x for x in F if part is None or x['properties']['district']==part]
-        save(t['file']+(f'-{part}' if part else '')+'.json',pack.rows([packed(x) for x in rows]))
+        save(t['file']+(f'-{part}' if part else '')+'.json',pack.rows([packed(x) for x in rows]));search.add(town,part,rows,N)
         if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
-        for x in rows:
-            if part and x['properties'].get('street_name'):where.setdefault(x['properties']['street_name'],{}).setdefault(part)
-    if where:                # so that a street can be found from any part
-        with open(f"{OUT}/{t['file']}-streets.json",'w',encoding='utf8') as o:json.dump({n:''.join(where[n]) for n in sorted(where)},o,ensure_ascii=False,separators=(',',':'))
+    if W:=build_walk.build(t,F,A):save(t['file']+'-walk.json',W)      # for the walking routes
     if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
     if 'places' in t:shutil.copyfile(f"{DATA}/places/{t['file']}.json",f"{OUT}/{t['places']}.json")      # loaded with the view "Fix first", and never joined to the widths here
     if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
+
+search.save(OUT)
 
 # every text is in text.json or in the file of a town, in both languages. The page carries those that every visitor needs, and starts out in English for readers without scripts
 T=town_files.texts(DATA,PAGE);page,about=town_files.split(DATA,PAGE)
@@ -56,8 +56,28 @@ head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).s
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
 own={k for x in about.values() for k in x['text']}       # these come with the town
-text=json.dumps({k:v for k,v in T.items() if not k.startswith('open.') and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if (k=='compare.link' or not k.startswith(('open.','compare.','preview.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
+def preview(title,about):
+    """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
+    q=lambda v:html.escape(v)
+    return f'''<meta property="og:title" content="{q(title)}"><meta property="og:description" content="{q(about)}"><meta property="og:type" content="website"><meta property="og:locale" content="el_GR">
+<meta property="og:image" content="{SITE}/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+'''
+both=lambda k:f"{T[k]['el']} {T[k]['en']}"
+assert head.count('<style>')==1
+head=head.replace('<style>',preview(T['preview.site']['el'],both('preview.text.today'))+'<style>')
+# The address of a town to send to people, /<town>?street=...: apps read its preview, and a browser goes on to the map. A file, so it never starts the Worker.
+for a,t in towns.items():
+    kind='today' if 'walk' in t['views'] else 'planned' if 'plan' in t['views'] else 'roads';title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
+    assert not os.path.exists(f'{OUT}/{a}.html'),a
+    with open(f'{OUT}/{a}.html','w',encoding='utf8') as o:o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">
+{preview(title,both(f'preview.text.{kind}'))}<script>
+const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at');
+location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
+</script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
+''')
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')
 save('base.json',pack.shapes(json.load(open(f'{PAGE}/base.json',encoding='utf8'))))
@@ -75,3 +95,4 @@ with open(f'{OUT}/greece-towns.json','w',encoding='utf8') as f:json.dump(greece,
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.json'), 'w') as f:
     json.dump({'municipalities':list(greece),'towns':list(towns)}, f)
 build_open_data.build(DATA, PAGE, OUT)      # the same widths for every town in one format, for other people's programs
+build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
