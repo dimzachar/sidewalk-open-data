@@ -62,7 +62,7 @@ def opened(page, name='Piraeus'):
 def test_a_visitor_sees_the_width_left_at_obstacles(visit):
     page = opened(ready(visit()))
     assert page.get_attribute('#m-obstacles', 'aria-pressed') == 'true'
-    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Roads', 'At obstacles']
+    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Fix first', 'Roads', 'At obstacles']
     assert page.inner_text('#ttl') == f'In Piraeus, {sum(w < 1.5 for w in MEASURED)} of {len(MEASURED)} measured sidewalks narrow to under 1.5 m at an obstacle'
     assert f'On {MEASURED.count(0)} of them' in page.inner_text('#share') and 'rest of Piraeus is unknown' in page.inner_text('#share')
     assert page.locator('#keys .k').count() == 5 and colours(page) > 4
