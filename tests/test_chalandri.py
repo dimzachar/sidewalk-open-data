@@ -1,5 +1,5 @@
 """Chalandri: widths read from the municipality's sidewalk outlines, for one part of the municipality only."""
-from conftest import choose, views
+from conftest import choose, find, views
 import csv, json
 import town_files
 from pathlib import Path
@@ -59,7 +59,7 @@ def test_the_page_says_that_this_is_one_part_of_chalandri(visit):
     assert not page.problems
 
 def test_a_card_shows_the_usual_and_the_widest_width_and_no_date(visit):
-    page = opened(visit); page.fill('#q', 'Μπιζανίου'); page.press('#q', 'Enter')
+    page = opened(visit); find(page, 'Μπιζανίου')
     page.wait_for_function("document.querySelector('#card h3').textContent.includes('Μπιζανίου')")
     card = page.inner_text('#card')
     assert 'Municipal sidewalk outlines, undated' in card and 'at the widest point' in card and 'not measured' in card

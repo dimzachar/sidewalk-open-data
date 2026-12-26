@@ -320,7 +320,7 @@ const Walk = (() => {
       const tell = s => {
         const p = s.top.p, here = bad(r).filter(c => c.leg > s.first - (s.first === 0) && c.leg <= s.last + 1).length;
         const kinds = rows.filter(([k]) => s.by[k]).map(([k, , label]) => (Object.keys(s.by).length > 1 ? `${label()}: ${metres(s.by[k])}` : label()));
-        return [ramps && !['ped', 'steps'].includes(s.top.kind) && T('side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
+        return [ramps && !['ped', 'steps'].includes(s.top.kind) && T('route.side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
       };
       $('wk-list').innerHTML = list.map((s, i) => `<li>${s.top.p.footpath ? '<div class="go">' : `<button class="go" data-i="${i}">`}<b>${esc(s.name)}</b>, ${metres(s.m)}<br><span class="s">${tell(s)}${s.top.p.footpath ? `. <a href="https://www.openstreetmap.org/${esc(s.top.p.id)}">OpenStreetMap</a>, ${esc(s.top.p.date)}` : ''}</span>${s.top.p.footpath ? '</div>' : '</button>'}</li>`).join('');
       $('wk-list').querySelectorAll('button').forEach(b => (b.onclick = () => open(list[b.dataset.i].top.p)));
