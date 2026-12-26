@@ -1,13 +1,15 @@
 """Walking routes: checked against a separate shortest-path search over the dataset, and used in the browser."""
-import heapq, json, math
+import heapq, json, math, re
 from collections import defaultdict
 from pathlib import Path
 import pytest
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
+FOOTPATHS = json.loads((ROOT / 'data/footpaths.geojson').read_text(encoding='utf8'))['features']
 SEGMENTS = json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']
 TRIPS = """async trips => {const d = await (await fetch('segments.json')).json(), nets = {};
+  for (const f of (await (await fetch('footpaths.geojson')).json()).features) d.push({...f.properties, footpath: true, xy: f.geometry.coordinates});
   return trips.map(([town, a, b, o]) => {const n = nets[town] ||= Walk.network(d.filter(p => p.settlement === town));
     const [A, B] = [a, b].map(c => Walk.snap(n, c, o.noSteps)), r = A && B && Walk.find(n, A, B, o);
     return r && {m: r.m, by: r.by, legs: r.legs.map(l => ({id: l.p.id, kind: l.kind, xy: l.xy}))}})}"""
@@ -17,7 +19,7 @@ def metres(a, b): return math.hypot((a[0] - b[0]) * 111320 * math.cos(math.radia
 def shortest(town, a, b):
     """Dijkstra from drawn point to drawn point, with points under 1 m apart at stretch ends treated as one."""
     links, ends = defaultdict(list), set()
-    for f in SEGMENTS:
+    for f in SEGMENTS + FOOTPATHS:
         if f['properties']['settlement'] != town: continue
         xy = [tuple(c) for c in f['geometry']['coordinates']]; ends |= {xy[0], xy[-1]}
         for p, q in zip(xy, xy[1:]): links[p].append((q, metres(p, q))); links[q].append((p, metres(p, q)))
@@ -62,7 +64,7 @@ def test_the_other_route_has_less_without_sidewalk_and_is_never_shorter(routes):
     assert better > 10
 
 def test_routes_are_unbroken_and_stay_in_one_town(routes):
-    town = {f['properties']['id']: f['properties']['settlement'] for f in SEGMENTS}
+    town = {f['properties']['id']: f['properties']['settlement'] for f in SEGMENTS + FOOTPATHS}
     trips = pairs('agios-nikolaos')
     for r in filter(None, routes(trips, sidewalk=True)):
         assert all(metres(a['xy'][-1], b['xy'][0]) < 2 for a, b in zip(r['legs'], r['legs'][1:]))
@@ -131,3 +133,34 @@ def test_only_crossings_on_the_route_are_counted(visit):
     count = page.evaluate("""() => {const legs = [{xy: [[25.71, 35.19], [25.712, 35.19]]}, {xy: [[25.712, 35.19], [25.712, 35.192]]}];
         return Walk.passed({legs}, [[25.711, 35.19], [25.712, 35.19], [25.711, 35.1901], [25.72, 35.19]])}""")
     assert count == 2
+
+def test_every_footpath_joins_the_streets_and_has_a_source():
+    streets = {f['properties']['osm_way'] for f in SEGMENTS}
+    reached = {tuple(c) for f in SEGMENTS for c in f['geometry']['coordinates']}
+    left = list(FOOTPATHS)
+    assert len(left) > 50 and len({f['properties']['id'] for f in left}) == len(left)
+    for f in left:
+        p = f['properties']
+        assert re.fullmatch(r'way/\d+', p['id']) and p['source'] == 'osm' and re.fullmatch(r'\d{4}-\d\d-\d\d', p['date']), p
+        assert p['kind'] in ('path', 'steps', 'pedestrian') and p['id'][4:] not in streets, p
+        assert not [k for k in p if re.search('width|sidewalk|need|wheelchair', k)]
+    while more := [f for f in left if reached & {tuple(c) for c in f['geometry']['coordinates']}]:
+        left = [f for f in left if f not in more]; reached |= {tuple(c) for f in more for c in f['geometry']['coordinates']}
+    assert not left
+
+def test_routes_use_footpaths_and_call_them_footpaths(routes):
+    ids = {f['properties']['id'] for f in FOOTPATHS}; kinds = set()
+    trips = [('agios-nikolaos', f['geometry']['coordinates'][0], f['geometry']['coordinates'][-1]) for f in FOOTPATHS if f['properties']['settlement'] == 'agios-nikolaos']
+    for r in filter(None, routes(trips)): kinds |= {l['kind'] for l in r['legs'] if l['id'] in ids}
+    assert kinds == {'path', 'steps'}
+
+def test_a_footpath_on_a_route_links_to_its_source(visit):
+    page = ready(visit(360, 780, locale='el-GR'))
+    page.click('#walk summary'); page.wait_for_selector('.wk-osm', state='attached')
+    for box, name in (('#wk-from', 'Αγίων Πάντων'), ('#wk-to', 'Γεώργιου Σεφέρη')): page.fill(box, name); page.press(box, 'Enter')
+    page.locator('#wk-out').wait_for(); page.click('#wk-short')
+    path = page.locator('#wk-list div.go').first
+    assert 'Πεζοδιαδρομή, άγνωστο πλάτος' in page.inner_text('#wk-tab')
+    assert path.locator('a').get_attribute('href').startswith('https://www.openstreetmap.org/way/') and not english(page)
+    page.click('#walk summary'); page.wait_for_function("!document.querySelector('.wk-line')")
+    assert not page.problems

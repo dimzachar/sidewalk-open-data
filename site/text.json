@@ -833,8 +833,8 @@
   "en": "Compare two walking routes",
   "el": "Σύγκριση δύο διαδρομών με τα πόδια"},
  "route.intro": {
-  "en": "See the shortest way between two points, and a way with more sidewalk.",
-  "el": "Δείτε τη συντομότερη διαδρομή ανάμεσα σε δύο σημεία και μία με περισσότερο πεζοδρόμιο."},
+  "en": "See the shortest way between two points, and a way with more sidewalk. The thin dashed lines are footpaths.",
+  "el": "Δείτε τη συντομότερη διαδρομή ανάμεσα σε δύο σημεία και μία με περισσότερο πεζοδρόμιο. Οι λεπτές διακεκομμένες γραμμές είναι μονοπάτια και πεζοδιαδρομές."},
  "route.from": {
   "en": "From",
   "el": "Από"},
@@ -892,6 +892,12 @@
  "route.near_unnamed": {
   "en": "Near an unnamed street",
   "el": "Κοντά σε δρόμο χωρίς όνομα"},
+ "route.near_path": {
+  "en": "Near a footpath",
+  "el": "Κοντά σε πεζοδιαδρομή"},
+ "route.path_unnamed": {
+  "en": "Footpath",
+  "el": "Πεζοδιαδρομή"},
  "route.under": {
   "en": "under 10 m",
   "el": "κάτω από 10 μ."},
@@ -946,6 +952,9 @@
  "route.kind.ped": {
   "en": "Pedestrian street",
   "el": "Πεζόδρομος"},
+ "route.kind.path": {
+  "en": "Footpath, width not recorded",
+  "el": "Πεζοδιαδρομή, άγνωστο πλάτος"},
  "route.kind.steps": {
   "en": "Steps",
   "el": "Σκαλοπάτια"},
@@ -956,6 +965,6 @@
   "en": "Unknown",
   "el": "Άγνωστο"},
  "route.method": {
-  "en": "For the route with more sidewalk, each metre with no sidewalk and each metre of steps counts as three, so it accepts a detour. Unknown streets count the same way. Turn off “Avoid unknown streets” and they count as ordinary metres. That rule is this map’s own choice. A street name stands for the middle of that street. Footpaths are not on this map, so a shorter way may exist, and the route does not say where to cross the road. There may be more crossings than the ones recorded.",
-  "el": "Στη διαδρομή με περισσότερο πεζοδρόμιο, κάθε μέτρο χωρίς πεζοδρόμιο και κάθε μέτρο με σκαλοπάτια μετρά για τρία, άρα δέχεται παράκαμψη. Οι άγνωστοι δρόμοι μετρούν με τον ίδιο τρόπο. Αν απενεργοποιήσετε την «Αποφυγή άγνωστων δρόμων», μετρούν ως απλά μέτρα. Ο κανόνας αυτός είναι επιλογή αυτού του χάρτη. Το όνομα ενός δρόμου αντιστοιχεί στο μέσο του. Τα μονοπάτια δεν υπάρχουν στον χάρτη, άρα μπορεί να υπάρχει συντομότερος δρόμος, και η διαδρομή δεν δείχνει πού να διασχίσετε τον δρόμο. Μπορεί να υπάρχουν περισσότερες διαβάσεις από τις καταγεγραμμένες."}
+  "en": "For the route with more sidewalk, each metre with no sidewalk and each metre of steps counts as three, so it accepts a detour. Unknown streets count the same way. Turn off “Avoid unknown streets” and they count as ordinary metres. That rule is this map’s own choice. A street name stands for the middle of that street. Footpaths count as ordinary metres. They come from OpenStreetMap, which may miss some, and their width and condition were not checked. The route does not say where to cross the road. There may be more crossings than the ones recorded.",
+  "el": "Στη διαδρομή με περισσότερο πεζοδρόμιο, κάθε μέτρο χωρίς πεζοδρόμιο και κάθε μέτρο με σκαλοπάτια μετρά για τρία, άρα δέχεται παράκαμψη. Οι άγνωστοι δρόμοι μετρούν με τον ίδιο τρόπο. Αν απενεργοποιήσετε την «Αποφυγή άγνωστων δρόμων», μετρούν ως απλά μέτρα. Ο κανόνας αυτός είναι επιλογή αυτού του χάρτη. Το όνομα ενός δρόμου αντιστοιχεί στο μέσο του. Οι πεζοδιαδρομές μετρούν ως απλά μέτρα. Προέρχονται από το OpenStreetMap, από το οποίο μπορεί να λείπουν κάποιες, και το πλάτος και η κατάστασή τους δεν ελέγχθηκαν. Η διαδρομή δεν δείχνει πού να διασχίσετε τον δρόμο. Μπορεί να υπάρχουν περισσότερες διαβάσεις από τις καταγεγραμμένες."}
 }

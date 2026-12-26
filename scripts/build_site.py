@@ -32,7 +32,7 @@ assert '__TEXT__' in script
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')
 
-for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'places.json', 'published_widths.json'):
+for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'footpaths.geojson', 'places.json', 'published_widths.json'):
     shutil.copyfile(f'{DATA}/{name}', f'{OUT}/{name}')
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump([x['properties']['id'] for x in S], f)
