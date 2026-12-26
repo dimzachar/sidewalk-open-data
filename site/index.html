@@ -2,12 +2,14 @@
 <title data-t="title"></title>
 <meta name="description" data-t-content="description">
 <script>
-// Starts fetching the town in the address at once, while the rest of the page is still on its way. scripts/build_site.py puts the towns here.
-const TOWNS=__TOWNS__,LINK=/^#([a-z-]+?)(?:-(\d+))?(?:\/.*)?$/.exec(location.hash)||[],early={};
+// Starts fetching the town at once, while the rest of the page is still on its way. scripts/build_site.py puts the towns here.
+// LINK is the town in the address, or else the one this browser opened last. With neither, the page starts on the map of Greece.
+const TOWNS=__TOWNS__,early={},townIn=s=>{const m=/^#([a-z-]+?)(?:-(\d+))?(?:\/.*)?$/.exec(s);return m&&Object.hasOwn(TOWNS,m[1])?m:null};
+const LINK=townIn(location.hash)||(()=>{try{return townIn('#'+localStorage.getItem('town'))}catch{}})()||[],atStart=on=>document.documentElement.classList.toggle('start',on);atStart(!LINK[1]);
 const partOf=(a,n)=>{const p=TOWNS[a].parts;return p?p[n]?n:Object.keys(p)[0]:null};
 // the files of a town, or of one part of it
 const filesOf=(a,n)=>{const t=TOWNS[a];return t.file?{rows:t.file+(n?'-'+n:'')+'.json',text:`about-${a}.json`,...(t.names&&{names:t.names+'.json'})}:{rows:'segments.json',text:'about-crete.json',places:'places.json',access:'access.geojson',footpaths:'footpaths.geojson'}};
-{const a=TOWNS[LINK[1]]?LINK[1]:'agios-nikolaos';for(const u of ['published_widths.json',...Object.values(filesOf(a,partOf(a,LINK[2])))])(early[u]=fetch(u)).catch(()=>{})}
+{const a=LINK[1];for(const u of ['published_widths.json',...a?Object.values(filesOf(a,partOf(a,LINK[2]))):['greece.json']])(early[u]=fetch(u)).catch(()=>{})}
 </script>
 <link rel="preload" href="vendor/leaflet/leaflet.js" as="script">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
@@ -70,6 +72,10 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 .spot{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:0;border:0;color:var(--ink)}.spot span{position:absolute;white-space:nowrap;font-weight:600;font-size:14px;line-height:1.4;padding:0 3px;border-radius:3px;text-shadow:0 0 2px var(--land),0 0 3px var(--land),0 0 4px var(--land)}.spot[aria-current] span{text-decoration:underline}
 .spot.right span,.spot.hush span{left:calc(50% + 12px)}.spot.left span{right:calc(50% + 12px)}.spot.below span{top:calc(50% + 13px)}.spot.above span{bottom:calc(50% + 13px)}.spot.hush span{visibility:hidden;background:var(--land)}.spot.hush:is(:hover,:focus-visible) span{visibility:visible}.leaflet-marker-icon:has(.spot:is(:hover,:focus-visible)){z-index:999!important}
 @media(max-width:680px){#maps:has(#greece:not([hidden])){height:82vh}#greece>p{gap:4px 14px;font-size:13px}}
+/* no town is open yet: only the search, the map of Greece and the links. #msg is the last of them in the page */
+.start #msg~*,.start #greece-close,.start:has(#greece:not([hidden])) #town-map{display:none}.start:has(#greece:not([hidden])) .pick{grid-template-columns:minmax(0,1fr)}
+.start aside{display:flex;flex-direction:column}.start :is(#lang,#ttl,#ttl+p){order:-1}.start #ttl+p~p:not(#msg){order:2}.start #town{min-height:52px;border:2px solid var(--ink);font-size:18px}.start label[for=town]{font-size:18px}
+@media(max-width:680px){.start body{display:flex;flex-direction:column}.start aside{display:contents}.start :is(#x,aside>*){margin-inline:16px}.start #lang{margin:12px 16px 0 auto}.start #near{margin-bottom:14px}.start #maps:has(#greece){order:1;position:relative;height:66vh;margin-bottom:16px}}
 /* finding a street */
 #near{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;line-height:1.35;margin:0 0 18px}#near-msg{grid-column:1/3;margin:8px 0 0}#near-msg:empty{display:none}.way{width:16px;border-top:5px solid var(--soft)}#town-list li[aria-selected=true] .way{border-color:currentColor}
 .you{border-radius:50%;background:var(--planned);border:3px solid var(--land);box-shadow:0 0 0 2px var(--planned)}
@@ -80,11 +86,11 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <section id="greece" data-t-aria-label="town.map" hidden><div id="greece-map"></div><div class="b"><button id="greece-close" data-t="town.close"></button><button id="greece-all" data-t="town.whole"></button></div><p class="s"><span><i class="mark today"></i><span data-t="town.today"></span></span><span><i class="mark planned"></i><span data-t="town.whole_only"></span></span><span><i class="mark many">2</i><span data-t="town.several"></span></span></p></section></div>
 <aside>
 <button id="lang" data-t="language.other"></button>
-<label class="f" for="town" data-t="area"></label><div class="pick"><input id="town" role="combobox" aria-expanded="false" aria-controls="town-list" aria-autocomplete="list" autocomplete="off" spellcheck="false"><button id="town-map" aria-expanded="false" aria-controls="greece" data-t="town.map"></button><ul id="town-list" role="listbox" data-t-aria-label="area" hidden></ul></div><p id="town-none" class="s" role="status"></p>
+<label class="f" for="town" data-t="area"></label><div class="pick"><input id="town" role="combobox" aria-expanded="false" aria-controls="town-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" data-t-placeholder="start.example"><button id="town-map" aria-expanded="false" aria-controls="greece" data-t="town.map"></button><ul id="town-list" role="listbox" data-t-aria-label="area" hidden></ul></div><p id="town-none" class="s" role="status"></p>
 <div id="near"><button id="near-go" aria-describedby="near-private" data-t="near.go"></button> <span id="near-private" class="s" data-t="near.private"></span><p id="near-msg" class="s" role="status"></p></div>
 <div id="parts" hidden><label class="f" for="part" data-t="part"></label><select id="part"></select></div>
-<h1 id="ttl" data-t="headline"></h1>
-<p><span id="lead" data-t="lead.crete"></span> <span id="share"></span></p>
+<h1 id="ttl" data-t="start.title"></h1>
+<p><span id="lead" data-t="start.lead"></span> <span id="share"></span></p>
 <p><a href="streets" data-t="list.link"></a></p>
 <p><a href="stops" data-t="stops.link"></a> · <a href="schools" data-t="schools.link"></a></p>
 <p><a href="compare" data-t="compare.link"></a></p>
@@ -241,7 +247,7 @@ const span=(a,b)=>a==null?T('width.under',{w:num(b,1)}):b==null?T('width.over',{
 const WHY={school:2,health:2,bus_stop:1,main:1},skip=new Set,has=(p,k)=>k=='main'?p.main_road:p['near_'+k];
 const pts=(p,off=skip)=>p.need_level?p.need_level+Object.keys(WHY).reduce((s,k)=>s+(!off.has(k)&&has(p,k)?WHY[k]:0),0):0;
 const good=p=>p.outline_road_width_m&&['agrees','not surveyed'].includes(p.outline_check);const rw=p=>{const w=good(p)?p.outline_road_width_m:p.survey_road_width_m||p.basemap_road_width_m;const c=w=>w<5.5?'<5.5':w<=7.5?'5.5-7.5':w<=11?'7.5-11':'>11',a=p.survey_road_width_min_m,b=p.survey_road_width_max_m;return w?c(w):a&&c(a)==c(b)?c(a):p.survey_road_class_m};
-let mode='walk',area='agios-nikolaos',part=null;const towns=TOWNS;const town=a=>towns[a]||{},can=t=>(town(area).tools||[]).includes(t);
+let mode='walk',area=null,part=null;const towns=TOWNS;const town=a=>towns[a]||{},can=t=>(town(area).tools||[]).includes(t);
 const css=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 const map=L.map('map',{zoomControl:false,preferCanvas:true,zoomSnap:.5,minZoom:13,maxZoom:20}).setView([35.1903,25.7163],17);
 map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Overture Maps');
@@ -409,20 +415,20 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   $('walk').hidden=!can('routes');if(!can('routes'))$('walk').open=false;
   $('parts').hidden=!t.parts;if(t.parts)$('part').innerHTML=Object.keys(t.parts).map(n=>`<option value="${n}"${n===part?' selected':''}>${T('part.'+area+'.'+n)}</option>`).join('')};
  const inside=p=>{const b=map.getBounds();return p.xy.every(c=>b.contains([c[1],c[0]]))};
- let asked=0;go=async(a,stay,n,home)=>{const t=town(a),turn=++asked;n=partOf(a,t.parts?.[n]?n:a===area&&part);if(!sets[setOf(a,n)])say('loading');
+ let asked=0;go=async(a,stay,n,near)=>{const t=town(a),turn=++asked;n=partOf(a,t.parts?.[n]?n:a===area&&part);if(!sets[setOf(a,n)])say('loading');
   let k;try{do k=await open(a,n);while(mode=='fix'&&t.file&&!placed[k])}catch(e){fault(e,'loading '+a);if(turn===asked){say('not_loaded');if(town(area).parts)$('part').value=part}return false}
   if(turn!==asked)return false; // the visitor chose another place meanwhile
-  say('');const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk?.town(a);dress();full=allGaps=false;off.clear();head();lists(here,widths(a),n,alone(a));features.town({town:a,part:n,rows:here});sum();keys();rank();gaps();
+  say('');if(!area){atStart(false);choose.close();map.invalidateSize(false);scrollTo(0,0)}if(!near)try{localStorage.setItem('town',a+(n?'-'+n:''))}catch{} // for the next visit. A town found by location is not kept, as the page promises
+  const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk?.town(a);dress();full=allGaps=false;off.clear();head();lists(here,widths(a),n,alone(a));features.town({town:a,part:n,rows:here});sum();keys();rank();gaps();
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
-  if(home)show(segs.find(s=>s.p.id.startsWith('0f377263')).p);
-  else if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&whole(s.p)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&s.p.survey_road_class_m&&inside(s.p))?.p||here[0]);else paint()}else paint();return true};
+  if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.settlement===a&&s.p.id.startsWith('0f377263'))?.p||segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&whole(s.p)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&s.p.survey_road_class_m&&inside(s.p))?.p||here[0]);else paint()}else paint();return true};
  const asking={},script=u=>asking[u]||=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();delete asking[u];no(Error(u+' did not load'))};document.head.append(e)});
  const choose=Towns.panel({script,towns,current:()=>area,planned:alone,T,both:k=>Object.values(TEXT[k]||{}),esc,get,fault:(e,at,told)=>{fault(e,at);if(!told)say('not_loaded')},open:go,openStreet:o=>land(o.town,o.part,()=>{const v=segs.map(s=>s.p).filter(p=>p.street_name===o.street&&p.settlement===o.town);return v.find(today)||v.find(plannedOnly)||v[0]},1)});$('part').onchange=e=>go(area,0,e.target.value);
 
  const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
  // a street found by name or by location: its place is opened first, then its card
  const today=p=>(p.best_evidence||'unknown')!='unknown',plannedOnly=p=>whole(p)||p.planned_source;
- const land=async(a,n,pick,fly)=>{if((set===null||a!==area||(n||null)!==part)&&!await go(a,1,n))return;const p=pick();if(!p)return;show(p,fly);$('card').scrollIntoView();return p};
+ const land=async(a,n,pick,fly)=>{if((set===null||a!==area||(n||null)!==part)&&!await go(a,1,n,fly===2))return;const p=pick();if(!p)return;show(p,fly);$('card').scrollIntoView();return p};
  let you;const near=Find.locator({button:$('near-go'),status:$('near-msg'),T,get,fault,where:()=>[asked,sel?.id].join(),rows:async(a,n)=>sets[await open(a,n)].map(s=>s.p||s),open:async(n,at,rough)=>{const p=await land(n.town,n.part,()=>segs.find(s=>s.p.id===n.p.id)?.p,2);if(!p)return;
   you?.remove();you=L.marker([at[1],at[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'you',iconSize:[18,18]})}).addTo(map);map.fitBounds(L.latLngBounds(p.xy.map(c=>[c[1],c[0]])).extend(you.getLatLng()).pad(.4),{maxZoom:18.5});
   const text=[T('near.found',{n:Math.round(n.d)}),today(p)?['osm','estimated'].includes(p.best_evidence)&&T('near.unmeasured'):T(plannedOnly(p)?'near.planned':'near.unknown_width'),rough&&T('near.rough',{n:rough})].filter(Boolean).join(' ');
@@ -441,13 +447,12 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  for(const e of folds)e.addEventListener('toggle',()=>{if(finds||!e.open)return;fetching||=(async()=>{const[t]=await Promise.all([get('lists.json'),script('finds.js')]);Object.assign(TEXT,t);await Promise.all(folds.map(e=>script(e.id.slice(5)+'.js')));
   finds=Finds.panel({map,T,num,esc,nice,sides:newest,onFoot,thick,open:(p,whole)=>{show(p,whole);$('card').scrollIntoView()}});if(listed)finds.town(...listed)})().catch(x=>{fetching=null;fault(x,'loading the lists');for(const e of folds)if(e.open)e.lastElementChild.textContent=T('not_loaded')})});
  features=Features.panel({map,towns,T,num,esc,nice,get,fault,sides:newest,onFoot,thick,open:(p,whole)=>{show(p,whole);$('card').scrollIntoView()}});
- relabel=()=>{zoomer();if(!sel)return choose.relabel();dress();head();sum();keys();rank();gaps();pub();show(sel);walk?.relabel();finds?.relabel();features.relabel();choose.relabel();near?.()};
- const street=Share.read(location.hash)?.street,trip=/\/route\/([-\d.,]+)\/([a-z-]*)$/.exec(location.hash); // read first, because opening the town changes the address
- const home=()=>go('agios-nikolaos',0,null,1),linked=towns[LINK[1]]&&LINK[1]!='agios-nikolaos';
- if(!linked)await home();
- else if(!await go(LINK[1],0,LINK[2])&&set===null&&asked===1&&await home())say('not_loaded'); // a link to a town, or to one part of it
- if(trip&&area===LINK[1]&&can('routes')){way=trip.slice(1);$('walk').open=true} // the link of a route
- if(street&&area===LINK[1]){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));show(p,2);$('card').scrollIntoView()}else say('sharing.gone')}
+ relabel=()=>{zoomer();if(!sel){choose.relabel();near?.();return}dress();head();sum();keys();rank();gaps();pub();show(sel);walk?.relabel();finds?.relabel();features.relabel();choose.relabel();near?.()};
+ const to=townIn(location.hash)?.[1],street=Share.read(location.hash)?.street,trip=/\/route\/([-\d.,]+)\/([a-z-]*)$/.exec(location.hash); // read first, because opening the town changes the address
+ if(!LINK[1]){say('');await choose.start()}
+ else if(!await go(LINK[1],0,LINK[2])&&!area&&asked===1){atStart(true);await choose.start()} // the town did not load, and the page says so
+ if(trip&&area===to&&can('routes')){way=trip.slice(1);$('walk').open=true} // the link of a route
+ if(street&&area===to){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));show(p,2);$('card').scrollIntoView()}else say('sharing.gone')}
  }catch(e){console.error(e);fault(e,'loading the map');say('not_loaded')}
 })();
 map.on('zoomend',paint);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

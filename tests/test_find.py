@@ -76,7 +76,7 @@ def test_towns_are_found_when_the_street_names_do_not_load(visit):
 @pytest.mark.parametrize('town', ['agios-nikolaos', 'athens', 'lamia', 'chania'])
 def test_the_nearest_street_opens_and_the_location_is_not_sent(visit, town):
     p = next(p for p in rows(town) if p['street_name'] and p['best_evidence'] == 'survey'); at = middle(p)
-    page = ready(visit()); sent = []; page.on('request', lambda r: sent.append(r.url + (r.post_data or '')))
+    page = ready(visit()); before = page.evaluate('JSON.stringify(localStorage)'); sent = []; page.on('request', lambda r: sent.append(r.url + (r.post_data or '')))
     stand(page, at); page.click('#near-go'); page.locator('#near-note').wait_for()
     assert page.get_attribute('#town', 'data-town') == town
     assert 'nearest street on the map' in page.inner_text('#near-note') and TEXT['near.unknown_width']['en'] not in page.inner_text('#near-note')
@@ -84,7 +84,7 @@ def test_the_nearest_street_opens_and_the_location_is_not_sent(visit, town):
     assert page.locator('.you').count() == 1 and page.is_enabled('#near-go')
     files = {f"{TOWNS[t].get('file', '-')}{e}.json" for t in TOWNS for e in ['', '-names', *(f'-{n}' for n in TOWNS[t].get('parts', ()))]} | {f'about-{t}.json' for t in TOWNS} | {'street-squares.json', 'base.json', 'priority.js', 'brief.js'}
     assert {u.removeprefix(page.site) for u in sent} <= files       # whole towns only: no coordinate, and no square of the map
-    assert not page.evaluate("Object.keys(localStorage).length") and not page.problems
+    assert page.evaluate('JSON.stringify(localStorage)') == before and not page.problems
 
 @pytest.mark.parametrize('town, wanted, text', [
     ('thessaloniki', lambda p: p['best_evidence'] == 'unknown', 'near.unknown_width'),

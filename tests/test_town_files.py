@@ -31,7 +31,7 @@ def test_a_new_file_is_enough_for_a_new_town(data):
 
 @pytest.mark.parametrize('change, says', [
     (lambda t: t.pop('text'), 'no "text"'), (lambda t: t.pop('described'), 'no "described"'), (lambda t: t.pop('open_data'), 'no "open_data"'),
-    (lambda t: t['text'].update({'headline': {'en': 'x', 'el': 'x'}}), 'without the name of the town'),
+    (lambda t: t['text'].update({'area': {'en': 'x', 'el': 'x'}}), 'without the name of the town'),
     (lambda t: t['sources'].update({'athens': {}}), 'the source athens, which is somewhere else too')])
 def test_a_mistake_in_a_file_stops_the_build(data, change, says):
     t = corfu(); change(t); write(data, 'corfu', t)

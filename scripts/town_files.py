@@ -117,7 +117,7 @@ def features(data, page):
     return found
 
 def texts(data, page):
-    """All the page's texts. The description names every town."""
+    """All the page's texts. The description names every town, and the start page counts them."""
     shared = _json(f'{page}/text.json'); own = _features(page); twice = sorted(set(shared) & set(own))
     if twice: sys.exit(f'site/text.json and site/text/ both have the text {twice[0]}.')
     F = files(data); T = _joined({**shared, **own}, ((n, t['text']) for n, t in F.items()), 'text')
@@ -128,6 +128,7 @@ def texts(data, page):
         return ', '.join(found[:-1]) + {'en': ' and ', 'el': ' και '}[lang] + found[-1]
     fill = lambda key, words: {lang: re.sub(r'\{(\w+)\}', lambda m: words(m[1], lang), t) for lang, t in T[key].items()}
     T['description'] = fill('description', names)
+    if 'start.lead' in T: T['start.lead'] = fill('start.lead', lambda _, lang: str(len(F)))
     return T
 
 def _section(town, about):
