@@ -1,0 +1,130 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Chaidari",
+  "el": "του Χαϊδαρίου"
+ },
+ "map": {
+  "file": "chaidari",
+  "start": [
+   [
+    38.0095,
+    23.6575
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    37.999,
+    23.643
+   ],
+   [
+    38.021,
+    23.668
+   ]
+  ],
+  "views": [
+   "walk"
+  ],
+  "walk_classes": "half",
+  "surveyed": "2023",
+  "tools": [],
+  "about": "chaidari",
+  "source": "chaidari",
+  "download": "chaidari"
+ },
+ "text": {
+  "area.chaidari": {
+   "en": "Chaidari",
+   "el": "Χαϊδάρι"
+  },
+  "headline.chaidari": {
+   "en": "On the main streets surveyed in Chaidari, {n}% of sidewalks are under 1.5 m wide or missing",
+   "el": "Στους κεντρικούς δρόμους του Χαϊδαρίου που αποτυπώθηκαν, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.chaidari": {
+   "en": "The widths come from a small map in the municipality’s mobility plan, in a file of January 2023. It covers about 20 streets in the centre and around schools, gives sidewalk widths in classes, and no road widths. The map is a picture, so some sides could not be read and are unknown.",
+   "el": "Τα πλάτη προέρχονται από μικρό χάρτη του ΣΒΑΚ του δήμου, σε αρχείο του Ιανουαρίου 2023. Καλύπτει περίπου 20 δρόμους στο κέντρο και γύρω από σχολεία, δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα, γι’ αυτό μερικές πλευρές δεν μπόρεσαν να διαβαστούν και είναι άγνωστες."
+  },
+  "from.chaidari": {
+   "en": "<b><a href=\"https://www.haidari.gr/wp-content/uploads/2023/04/%CE%A02-%CE%A3%CE%92%CE%91%CE%9A-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%A7%CE%B1%CF%8A%CE%B4%CE%B1%CF%81%CE%AF%CE%BF%CF%85.pdf\">Mobility plan, Municipality of Chaidari</a>, stage 2.</b> Figure 11, on PDF page 21, shows the sidewalk width class on each side of the streets that were surveyed. By LEVER Development Consultants for the municipality. The site offers its content under <a href=\"https://www.haidari.gr/politiki-aporitou/\">CC BY 3.0</a>.",
+   "el": "<b><a href=\"https://www.haidari.gr/wp-content/uploads/2023/04/%CE%A02-%CE%A3%CE%92%CE%91%CE%9A-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%A7%CE%B1%CF%8A%CE%B4%CE%B1%CF%81%CE%AF%CE%BF%CF%85.pdf\">ΣΒΑΚ, Δήμος Χαϊδαρίου</a>, στάδιο 2.</b> Η εικόνα 11, στη σελίδα 21 του PDF, δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά των δρόμων που αποτυπώθηκαν. Από τη Lever Σύμβουλοι Ανάπτυξης για τον δήμο. Ο ιστότοπος διαθέτει το περιεχόμενό του με άδεια <a href=\"https://www.haidari.gr/politiki-aporitou/\">CC BY 3.0</a>."
+  },
+  "read.chaidari_part": {
+   "en": "<b>Only about 20 streets were surveyed</b>, in the centre and around schools. The rest of Chaidari is unknown.",
+   "el": "<b>Αποτυπώθηκαν μόνο περίπου 20 δρόμοι</b>, στο κέντρο και γύρω από σχολεία. Το υπόλοιπο Χαϊδάρι είναι άγνωστο."
+  },
+  "read.chaidari_picture": {
+   "en": "<b>The widths were read from a small picture.</b> One of its pixels is 5 m, so the colours of the two sides mix. Every possible pair of classes was drawn on each street, and the pair nearest to the picture was kept when it was clearly the best. On test maps drawn the same way, where the answer was known, about 97% of the readings were right. Expect more errors here, because the real picture is less clean.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από μικρή εικόνα.</b> Κάθε εικονοστοιχείο της είναι 5 μ., γι’ αυτό τα χρώματα των δύο πλευρών ανακατεύονται. Σε κάθε δρόμο σχεδιάστηκαν όλα τα πιθανά ζεύγη κατηγοριών, και κρατήθηκε το πιο κοντινό στην εικόνα όταν ήταν καθαρά το καλύτερο. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 97% των αναγνώσεων ήταν σωστό. Εδώ τα λάθη μπορεί να είναι περισσότερα, γιατί η πραγματική εικόνα είναι λιγότερο καθαρή."
+  },
+  "read.chaidari_missing": {
+   "en": "<b>Unknown for Chaidari:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για το Χαϊδάρι:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.chaidari": {
+   "en": "Widths: Municipality of Chaidari, mobility plan, stage 2, by LEVER Development Consultants, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Χαϊδαρίου, ΣΒΑΚ, στάδιο 2, από τη Lever Σύμβουλοι Ανάπτυξης, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.chaidari",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.chaidari_part",
+   "read.chaidari_picture",
+   "read.chaidari_missing"
+  ]
+ },
+ "sources": {
+  "chaidari": {
+   "title": "Mobility plan of the Municipality of Chaidari, stage 2, figure 11 (PDF page 21)",
+   "title_el": "ΣΒΑΚ Δήμου Χαϊδαρίου, στάδιο 2, εικόνα 11 (σελίδα 21 του PDF)",
+   "url": "https://www.haidari.gr/wp-content/uploads/2023/04/%CE%A02-%CE%A3%CE%92%CE%91%CE%9A-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%A7%CE%B1%CF%8A%CE%B4%CE%B1%CF%81%CE%AF%CE%BF%CF%85.pdf",
+   "published": "2023-01"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "About 20 streets of Chaidari, in the centre and around schools. Sidewalks only, no road widths.",
+    "el": "Περίπου 20 δρόμοι του Χαϊδαρίου, στο κέντρο και γύρω από σχολεία. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": "CC-BY-3.0-GR",
+   "terms_url": "https://www.haidari.gr/politiki-aporitou/",
+   "commercial_use": "yes",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The municipality offers the content of its site under CC BY 3.0. Name it as the source and say that the widths were changed: they were read from a map and joined to streets.",
+    "el": "Ο δήμος διαθέτει το περιεχόμενο του ιστοτόπου του με άδεια CC BY 3.0. Αναφέρετε τον δήμο ως πηγή και ότι τα πλάτη άλλαξαν: διαβάστηκαν από χάρτη και ενώθηκαν με δρόμους."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Chaidari, mobility plan, stage 2, by LEVER Development Consultants. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Χαϊδαρίου, ΣΒΑΚ, στάδιο 2, από τη Lever Σύμβουλοι Ανάπτυξης. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "chaidari-survey"
+   }
+  },
+  "sources": {
+   "chaidari-survey": {
+    "from": "chaidari",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a small picture. About 97% of the readings were right on test maps with known answers. A side that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι μικρή εικόνα. Περίπου το 97% των αναγνώσεων ήταν σωστό σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Chaidari mobility plan": "https://www.haidari.gr/wp-content/uploads/2023/04/%CE%A02-%CE%A3%CE%92%CE%91%CE%9A-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%A7%CE%B1%CF%8A%CE%B4%CE%B1%CF%81%CE%AF%CE%BF%CF%85.pdf"
+ }
+}

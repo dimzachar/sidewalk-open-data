@@ -550,8 +550,22 @@
   "municipality_el": "Σύρου-Ερμούπολης",
   "regional_unit": "Syros",
   "population_2021": 20791,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "Οικοδομικά Τετράγωνα (legal city blocks)",
+    "url": "https://syros.getmap.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=syros%3Atsp_pol_ot&outputFormat=application%2Fjson",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "Creative Commons Attribution 4.0 International (catalogue page on data.europa.eu)",
+    "checked": "opened",
+    "note": "225 blocks, parts of Ermoupoli only. On the map since 2026-12-26: 4.1 of 15.8 km. 51 blocks name no decree."
+   },
    {
     "title": "Notable historic streets",
     "url": "https://syros.getmap.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=syros%3Atrn_lin_p4_axiologa_axiologa_dromoi&outputFormat=application%2Fjson",
@@ -569,11 +583,10 @@
   ],
   "looked_at": [
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town",
-   "syros.getmap.gr: blocks and pedestrian streets, no width fields; no mobility plan with widths found"
+   "syros.getmap.gr: no width fields filled in; no mobility plan with widths found",
+   "syros:tsp_lin_p1_rymotomiko_final_rymotomia, 279 street lines: nothing says whether that plan is in force"
   ],
-  "needs_host": [
-   "syros.getmap.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -599,11 +612,10 @@
    }
   ],
   "looked_at": [
-   "Mobility plan files of October 2020 and May 2022"
+   "Mobility plan files of October 2020 and May 2022",
+   "the action plan of May 2022: no widths by street"
   ],
-  "needs_host": [
-   "sparti.gov.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {

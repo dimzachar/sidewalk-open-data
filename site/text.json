@@ -128,6 +128,9 @@
  "key.walk.1_to_2": {
   "en": "1–2 m",
   "el": "1–2 μ."},
+ "key.walk.1.6_to_2": {
+  "en": "1.6–2.0 m",
+  "el": "1,6–2,0 μ."},
  "key.walk.over_2": {
   "en": "Over 2 m",
   "el": "Πάνω από 2 μ."},
@@ -752,6 +755,9 @@
  "survey.2021.access": {
   "en": "Mobility plan of September 2021",
   "el": "ΣΒΑΚ, Σεπτέμβριος 2021"},
+ "survey.2023.half": {
+  "en": "Mobility plan, file of January 2023",
+  "el": "ΣΒΑΚ, αρχείο του Ιανουαρίου 2023"},
  "survey.2022.enough": {
   "en": "Survey for the mobility plan, 2022",
   "el": "Απογραφή για το ΣΒΑΚ, 2022"},
