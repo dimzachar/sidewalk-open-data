@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Heraklion, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Ηράκλειο, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Chalandri, Heraklion, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Χαλάνδρι, Ηράκλειο, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, and in Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, part of Chalandri, and in Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, σε μέρος του Χαλανδρίου, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -35,6 +35,9 @@
  "area.athens": {
   "en": "Athens",
   "el": "Αθήνα"},
+ "area.chalandri": {
+  "en": "Chalandri",
+  "el": "Χαλάνδρι"},
  "part": {
   "en": "District",
   "el": "Δημοτική κοινότητα"},
@@ -71,12 +74,18 @@
  "headline.athens": {
   "en": "In district {part} of Athens, {n}% of sidewalks are under 1 m wide or missing",
   "el": "Στην {part}η κοινότητα της Αθήνας, το {n}% των πεζοδρομίων είναι κάτω από 1 μ. ή λείπει"},
+ "headline.chalandri": {
+  "en": "In Kato Chalandri, {n}% of mapped sidewalks are usually under 1.5 m wide",
+  "el": "Στο Κάτω Χαλάνδρι, το {n}% των πεζοδρομίων που χαρτογραφήθηκαν έχει συνήθως πλάτος κάτω από 1,5 μ."},
  "lead.crete": {
   "en": "Sidewalk widths come from the municipality’s April 2020 survey. Road widths come from that survey and, in metres, from the road outlines in the municipality’s own map system. Select a street to see each source.",
   "el": "Τα πλάτη των πεζοδρομίων προέρχονται από την αποτύπωση του δήμου, Απρίλιος 2020. Τα πλάτη του οδοστρώματος προέρχονται από την ίδια αποτύπωση και, σε μέτρα, από τα περιγράμματα δρόμων στο σύστημα χαρτών του δήμου. Επιλέξτε έναν δρόμο για να δείτε κάθε πηγή."},
  "lead.athens": {
   "en": "The widths come from Walkable Athens, the survey that NTUA made for the municipality from street images of 2022. It has sidewalks in three classes and roads in metres. Only sidewalk and road widths are on this map for Athens so far.",
   "el": "Τα πλάτη προέρχονται από το Walkable Athens, την αποτύπωση που έκανε το ΕΜΠ για τον δήμο από εικόνες δρόμων του 2022. Έχει τα πεζοδρόμια σε τρεις κατηγορίες και το οδόστρωμα σε μέτρα. Για την Αθήνα, ο χάρτης έχει προς το παρόν μόνο πλάτη πεζοδρομίων και οδοστρώματος."},
+ "lead.chalandri": {
+  "en": "Only 53 city blocks of Kato Chalandri are on this map. The centre and the rest of the municipality are unknown. The widths are measured across the sidewalk outlines in the municipality’s map system, which gives no survey date.",
+  "el": "Στον χάρτη υπάρχουν μόνο 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου. Το κέντρο και ο υπόλοιπος δήμος είναι άγνωστα. Τα πλάτη μετρήθηκαν πάνω στα περιγράμματα των πεζοδρομίων στο σύστημα χαρτών του δήμου, που δεν δίνει ημερομηνία αποτύπωσης."},
  "share": {
   "en": "The {n}% is of the {both} km where both sides could be read, out of {all} km mapped, without pedestrian streets and steps.",
   "el": "Το {n}% αφορά τα {both} χλμ. όπου διαβάστηκαν και οι δύο πλευρές, από τα {all} χλμ. του χάρτη, χωρίς πεζοδρόμους και σκαλοπάτια."},
@@ -626,6 +635,18 @@
  "outline": {
   "en": "Municipal road outline, undated",
   "el": "Περίγραμμα δρόμου του δήμου, χωρίς ημερομηνία"},
+ "edges": {
+  "en": "Municipal sidewalk outlines, undated",
+  "el": "Περιγράμματα πεζοδρομίων του δήμου, χωρίς ημερομηνία"},
+ "edges.source": {
+  "en": "Walkability layer, Municipality of Chalandri map server",
+  "el": "Επίπεδο «Βαδισιμότητα», υπηρεσία χαρτών του Δήμου Χαλανδρίου"},
+ "edges.width": {
+  "en": "usually {w} m, {most} m at the widest point",
+  "el": "συνήθως {w} μ., {most} μ. στο πιο φαρδύ σημείο"},
+ "edges.neither": {
+  "en": "<b>Neither sidewalk reaches 1.50 m</b>, even at its widest point, before counting any obstacle.",
+  "el": "<b>Κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b>, ούτε στο πιο φαρδύ σημείο του, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
  "outline.agrees": {
   "en": "Fits the 2020 survey range.",
   "el": "Συμφωνεί με το εύρος της αποτύπωσης του 2020."},
@@ -854,6 +875,12 @@
  "from.athens_names": {
   "en": "<b>Street names</b> come from OpenStreetMap, because the survey has none. No width comes from it.",
   "el": "<b>Τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap, γιατί η αποτύπωση δεν έχει ονόματα. Κανένα πλάτος δεν προέρχεται από αυτό."},
+ "from.chalandri": {
+  "en": "<b>Walkability layer (Βαδισιμότητα), <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">map server of the Municipality of Chalandri</a>.</b> Made in a municipal project within URBACT Hydro-Heritage Cities. It gives no survey date and does not say how the outlines were drawn. The national catalogue offers this map server under CC BY 4.0, but has no entry of its own for this layer.",
+  "el": "<b>Επίπεδο «Βαδισιμότητα», <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">υπηρεσία χαρτών του Δήμου Χαλανδρίου</a>.</b> Έγινε σε έργο του δήμου στο πλαίσιο του URBACT Hydro-Heritage Cities. Δεν δίνει ημερομηνία αποτύπωσης ούτε λέει πώς σχεδιάστηκαν τα περιγράμματα. Ο εθνικός κατάλογος διαθέτει αυτή την υπηρεσία χαρτών με άδεια CC BY 4.0, αλλά δεν έχει ξεχωριστή καταχώριση για αυτό το επίπεδο."},
+ "from.chalandri_streets": {
+  "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
+  "el": "<b>Οι γραμμές και τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."},
  "read.title": {
   "en": "How to read the numbers",
   "el": "Πώς διαβάζονται οι αριθμοί"},
@@ -890,6 +917,18 @@
  "read.athens_missing": {
   "en": "<b>Not on the map yet for Athens:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
+ "read.chalandri_area": {
+  "en": "<b>This is one part of Chalandri.</b> The figures say nothing about the centre or any other neighbourhood.",
+  "el": "<b>Αυτό είναι ένα μέρος του Χαλανδρίου.</b> Οι αριθμοί δεν λένε τίποτα για το κέντρο ή για άλλη γειτονιά."},
+ "read.chalandri_width": {
+  "en": "<b>The map is coloured by the usual width.</b> It is the middle value of readings every 2 m across the outline. The width that the municipality’s layer gives is the one at the widest point, so it is shown apart.",
+  "el": "<b>Ο χάρτης χρωματίζεται με το συνηθισμένο πλάτος.</b> Είναι η διάμεσος μετρήσεων ανά 2 μ. κατά πλάτος του περιγράμματος. Το πλάτος που δίνει το επίπεδο του δήμου είναι εκείνο στο πιο φαρδύ σημείο, γι’ αυτό εμφανίζεται ξεχωριστά."},
+ "read.chalandri_sides": {
+  "en": "<b>A side without an outline is unknown.</b> The layer does not say that a sidewalk is missing there. Along the edge of the area, only the inner side of the street was mapped.",
+  "el": "<b>Μια πλευρά χωρίς περίγραμμα είναι άγνωστη.</b> Το επίπεδο δεν λέει ότι λείπει πεζοδρόμιο εκεί. Στα όρια της περιοχής χαρτογραφήθηκε μόνο η εσωτερική πλευρά του δρόμου."},
+ "read.chalandri_missing": {
+  "en": "<b>Unknown for Chalandri on this map:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+  "el": "<b>Άγνωστα για το Χαλάνδρι σε αυτόν τον χάρτη:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
  "take.title": {
   "en": "Take the data",
   "el": "Πάρτε τα δεδομένα"},
@@ -905,6 +944,9 @@
  "take.credits.athens": {
   "en": "Widths and street lines: Walkable Athens, Municipality of Athens and NTUA. Street names: © OpenStreetMap contributors, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a> for the names. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη και γραμμές δρόμων: Walkable Athens, Δήμος Αθηναίων και ΕΜΠ. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, μέσω του Overture Maps, έκδοση 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a> για τα ονόματα. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "take.credits.chalandri": {
+  "en": "Widths: Municipality of Chalandri, walkability layer. Streets: © OpenStreetMap contributors. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Πλάτη: Δήμος Χαλανδρίου, επίπεδο «Βαδισιμότητα». Δρόμοι: © συνεισφέροντες του OpenStreetMap. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
  "route.title": {
   "en": "Compare two walking routes",
   "el": "Σύγκριση δύο διαδρομών με τα πόδια"},
