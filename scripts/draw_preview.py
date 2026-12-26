@@ -6,9 +6,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parent.parent
-TEXT = json.loads((ROOT / 'site/text.json').read_text(encoding='utf8'))['preview.site']
+TEXT = json.loads((ROOT / 'site/text/preview.json').read_text(encoding='utf8'))['preview.site']
 DRAW = """async text => {
-  const { palette, building, pram, car, write, font } = Share.drawing, C = palette(), W = 1200, H = 630, G = 520, m = 92;
+  const { palette, building, pram, car, write, font } = Picture.drawing, C = palette(), W = 1200, H = 630, G = 520, m = 92;
   for (const w of [600, 800]) if (!(await document.fonts.load(font(w, 40), 'Αα Aa')).length) throw Error('the font did not load');
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
   const c = canvas.getContext('2d'), fill = (color, ...at) => { c.fillStyle = color; c.fillRect(...at); };
@@ -30,4 +30,5 @@ if __name__ == '__main__':
     with sync_playwright() as p:
         page = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH')).new_page(ignore_https_errors=False)
         page.goto(f'http://127.0.0.1:{server.server_port}/')
+        page.add_script_tag(url='picture.js')
         (ROOT / 'site/share.png').write_bytes(base64.b64decode(page.evaluate(DRAW, TEXT)))

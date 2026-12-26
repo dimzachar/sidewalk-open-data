@@ -62,10 +62,10 @@ def test_the_address_follows_the_street_only_after_a_link_to_one(visit):
 
 def test_the_sentence_and_the_widths_of_every_stretch_hold(visit):
     """For every stretch of every town: which sentence the picture gets, and which widths it draws, against the dataset."""
-    page = ready(visit()); said = Counter()
+    page = ready(visit()); page.add_script_tag(url='picture.js'); said = Counter()
     for town in TOWNS:
-        got = page.evaluate("""async town => (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => {const f = Share.facts(s);
-            return [Share.message(f), f.state, [f.left, f.right, f.road, f.whole, ...f.least].filter(Boolean).map(w => [w.state, w.kind])]})""", town)
+        got = page.evaluate("""async town => (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => {const f = Picture.facts(s);
+            return [Picture.message(f), f.state, [f.left, f.right, f.road, f.whole, ...f.least].filter(Boolean).map(w => [w.state, w.kind])]})""", town)
         for s, ((say, *n), state, used) in zip(stretches(town), got, strict=True):
             say = say.removeprefix('street.say.'); said[say] += 1
             walks = [s['sidewalk_left'], s['sidewalk_right']]
