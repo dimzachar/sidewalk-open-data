@@ -87,6 +87,18 @@ def test_steps_and_crossings_never_present_a_gap_as_an_answer(visit):
     assert not page.locator('#steps').is_visible() and 'That means unknown' not in page.inner_text('#card')
     assert not page.problems
 
+def test_the_plan_view_shows_how_much_narrower_a_street_is(visit):
+    page = ready(visit())
+    page.click('#m-plan')
+    assert page.locator('#keys .k').count() == 7 and colours(page) > 4
+    first = page.locator('#gaps .rk').first; name = first.locator('b').inner_text(); first.click()
+    card = page.locator('#card')
+    assert name == card.locator('h3').inner_text() and 'narrower than planned' in card.inner_text() and 'Street today' in card.inner_text()
+    page.click('#a-elounda')
+    assert 'cannot be compared' in page.inner_text('#pl-lead') and page.locator('#gaps .rk').count() == 0
+    page.click('#m-walk')
+    assert page.locator('#plan').is_hidden() and not page.problems
+
 def test_downloads_are_the_dataset(visit):
     page = ready(visit())
     for button, name in (('#csv', 'segments.csv'), ('#geo', 'segments.geojson')):
