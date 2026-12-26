@@ -1,0 +1,6 @@
+{
+ "kind": "feature",
+ "page": ".",
+ "en": "The search box now says when a town is not on the map yet, and links to the reason.",
+ "el": "Το πεδίο αναζήτησης λέει πλέον πότε μια πόλη δεν υπάρχει ακόμη στον χάρτη και οδηγεί στον λόγο."
+}

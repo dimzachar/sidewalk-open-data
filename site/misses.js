@@ -12,31 +12,23 @@ const Misses = (() => {
     fetch('api/miss', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, place }) }).catch(() => {});
   }
 
-  /** The one municipality with every typed word in its name, whichever alphabet was used, or nothing when none or several have. */
-  function named(typed, all, { sound, words }) {
-    const asked = words(typed).map(sound);
-    const fits = asked.length ? Object.keys(all).filter(id => all[id].some(n => { const own = words(n).map(sound); return asked.every(w => own.includes(w)); })) : [];
-    return fits.length === 1 ? fits[0] : null;
-  }
-
-  /** Watches the search box. result() says what the box shows for a text: how many towns and streets, or null while it is still loading. */
-  function search({ get, sound, words, current, result }) {
-    let typed = '', timer, all;
+  /** Watches the search box. result() says what the box shows for a text: how many towns and streets, and the id of a
+      town that is not on the map, or null while it is still loading. */
+  function search({ current, result }) {
+    let typed = '', timer;
     /** Streets can share the name of a missing town, so with streets in the list only a visitor who leaves without choosing counts. */
-    async function look(left) {
+    function look(left) {
       clearTimeout(timer);
       const text = typed.trim(), r = text.length > 2 && result(text), at = current();
       if (!r || r.towns || (r.streets && !left)) return;
       typed = '';
-      const town = named(text, await (all ||= get('greece-towns.json')), { sound, words });
-      if (town) count('town', town); else if (!r.streets) count('search', at);
+      if (r.missing) count('town', r.missing); else if (!r.streets) count('search', at);
     }
-    const quietly = left => look(left).catch(() => { all = null; }); // a total that is one too low is no fault to report
     return {
-      type(text) { typed = text; clearTimeout(timer); timer = setTimeout(quietly, PAUSE, false); },
+      type(text) { typed = text; clearTimeout(timer); timer = setTimeout(look, PAUSE, false); },
       chose() { typed = ''; clearTimeout(timer); },
-      leave() { quietly(true); },
+      leave() { look(true); },
     };
   }
-  return { count, named, search };
+  return { count, search };
 })();
