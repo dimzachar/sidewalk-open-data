@@ -1,10 +1,11 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Chania and Athens
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Heraklion and Chania
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens), and so has [Chania](#chania).
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens). So have [Chania](#chania) and, with planned widths only, [Heraklion](#heraklion).
 
 | Path | What it is |
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
+| `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
 | `data/chania.csv`, `data/chania.geojson` | The Chania dataset |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
@@ -122,6 +123,17 @@ Blank means unknown. Nothing has been filled in by assumption.
 
 Krousta street has planned widths but is unnamed in OpenStreetMap, so it is only in `published_widths.json`.
 
+## Heraklion
+
+**No official width of a road or a sidewalk as it is today was found for Heraklion.** Its records say `best_evidence` `unknown`, and `survey_*` and `clear_passage_m` are blank.
+
+What they do have is `city_plan_street_width_m`: the distance between the legal city blocks on each side, which is the whole street as planned, sidewalks included. It may not be built that way.
+
+- Source: layer `tsp_pol_ot` (legal city blocks) of the municipality's map server. `python scripts/build_heraklion.py <cache_dir> data` downloads it with the OpenStreetMap street lines and writes both files.
+- A width is kept only where the blocks run along the street on both sides, no other street line lies between them, and at least three readings and half of the stretch agree. That gives 287 of 421 km. Divided avenues, squares and streets with a block on one side only stay blank.
+- The page shows Heraklion in the "plan" view only, coloured by planned width instead of by the difference from today. It has no summary, routes or ranking, because those need a survey.
+- Looked for on 2026-12-26 without result: the municipality's map server has no sidewalk layer and no width in its road layers. The mobility plan's files are no longer on its website. The accessibility plan approved in 2025 is described there, but its maps are not published. The Municipality of Heraklion holds both plans.
+
 ## Steps, crossings and kerbs
 
 `data/access.geojson` has one record per thing that a source records, kept out of `segments.csv` because nobody has mapped them all. **A street with nothing here is unknown. It does not mean there is no ramp, crossing or step.** Nothing in it says that a street is wheelchair accessible.
@@ -219,6 +231,8 @@ Athens widths and street lines: Walkable Athens, Municipality of Athens and Nati
 Chania widths and street lines: Municipality of Chania, layers `svak_lin_net_road_study_area`, `mbm_lin_kraspedo`, `svak_lin_empodia_grammika` and `v6_ot_egkekrimenosxedio_praxeisefarmogis`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted here.
 
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
+
+Heraklion planned widths: Municipality of Heraklion, layer [`herakliovect:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
 
 Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16, under the Open Database License (ODbL). A database derived from them must be shared under the same licence.
 
