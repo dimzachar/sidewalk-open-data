@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Thessaloniki, Piraeus, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Kalamata, Nikaia-Rentis, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona, Maroussi, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Θεσσαλονίκη, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Καλαμάτα, Νίκαια-Ρέντης, Ίλιον, Αιγάλεω, Αγία Παρασκευή, Κερατσίνι-Δραπετσώνα, Μαρούσι, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Thessaloniki, Piraeus, Patras, Heraklion, Chalandri, Rafina, Acharnes, Elefsina, Chania, Lamia, Agrinio, Messolonghi, Kalamata, Nikaia-Rentis, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona, Maroussi, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Θεσσαλονίκη, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Ραφήνα, Αχαρνές, Ελευσίνα, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Καλαμάτα, Νίκαια-Ρέντης, Ίλιον, Αιγάλεω, Αγία Παρασκευή, Κερατσίνι-Δραπετσώνα, Μαρούσι, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, Thessaloniki, Lamia and parts of Piraeus and Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona, Maroussi, Nikaia-Rentis, Patras, Agrinio, Messolonghi and Kalamata, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Θεσσαλονίκη, στη Λαμία, σε μέρος του Πειραιά και του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, το Ίλιον, το Αιγάλεω, την Αγία Παρασκευή, το Κερατσίνι και τη Δραπετσώνα, το Μαρούσι, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο, το Μεσολόγγι και την Καλαμάτα, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, Thessaloniki, Lamia, Rafina and parts of Piraeus, Chalandri, Acharnes and Elefsina, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona, Maroussi, Nikaia-Rentis, Patras, Agrinio, Messolonghi and Kalamata, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Θεσσαλονίκη, στη Λαμία, στη Ραφήνα, σε μέρος του Πειραιά, του Χαλανδρίου, των Αχαρνών και της Ελευσίνας, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, το Ίλιον, το Αιγάλεω, την Αγία Παρασκευή, το Κερατσίνι και τη Δραπετσώνα, το Μαρούσι, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο, το Μεσολόγγι και την Καλαμάτα, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -65,6 +65,15 @@
  "area.lamia": {
   "en": "Lamia",
   "el": "Λαμία"},
+ "area.rafina": {
+  "en": "Rafina",
+  "el": "Ραφήνα"},
+ "area.acharnes": {
+  "en": "Acharnes",
+  "el": "Αχαρνές"},
+ "area.elefsina": {
+  "en": "Elefsina",
+  "el": "Ελευσίνα"},
  "area.chalandri": {
   "en": "Chalandri",
   "el": "Χαλάνδρι"},
@@ -110,6 +119,15 @@
  "headline.lamia": {
   "en": "In central Lamia, {n}% of sidewalks are under 1.5 m wide or missing",
   "el": "Στο κέντρο της Λαμίας, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"},
+ "headline.rafina": {
+  "en": "In Rafina and Pikermi, {n}% of sidewalks are under 1.5 m wide or missing",
+  "el": "Στη Ραφήνα και το Πικέρμι, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"},
+ "headline.acharnes": {
+  "en": "In central Acharnes, {n}% of sidewalks are under 1.5 m wide or missing",
+  "el": "Στο κέντρο των Αχαρνών, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"},
+ "headline.elefsina": {
+  "en": "In central Elefsina and Magoula, {n}% of sidewalks are under 1.5 m wide or missing",
+  "el": "Στο κέντρο της Ελευσίνας και της Μαγούλας, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"},
  "headline.chalandri": {
   "en": "In Kato Chalandri, {n}% of mapped sidewalks are usually under 1.5 m wide",
   "el": "Στο Κάτω Χαλάνδρι, το {n}% των πεζοδρομίων που χαρτογραφήθηκαν έχει συνήθως πλάτος κάτω από 1,5 μ."},
@@ -125,6 +143,15 @@
  "lead.lamia": {
   "en": "The widths come from the municipality’s accessibility plan of June 2023, which covers the centre and the main axes leading to it. It gives sidewalk widths in classes, and no road widths.",
   "el": "Τα πλάτη προέρχονται από το Σχέδιο Αστικής Προσβασιμότητας του δήμου, Ιούνιος 2023, που καλύπτει το κέντρο και τους βασικούς άξονες προς αυτό. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος."},
+ "lead.rafina": {
+  "en": "The widths come from a map in the municipality’s mobility plan of September 2021. It gives sidewalk widths in classes, and no road widths. The map is a picture, so some streets could not be read and are unknown.",
+  "el": "Τα πλάτη προέρχονται από χάρτη του ΣΒΑΚ του δήμου, Σεπτέμβριος 2021. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα, γι’ αυτό μερικοί δρόμοι δεν μπόρεσαν να διαβαστούν και είναι άγνωστοι."},
+ "lead.acharnes": {
+  "en": "The widths come from a map in the municipality’s mobility plan of 2022, which covers only the centre. It says whether a sidewalk reaches 1.5 m, and gives no road widths.",
+  "el": "Τα πλάτη προέρχονται από χάρτη του ΣΒΑΚ του δήμου, 2022, που καλύπτει μόνο το κέντρο. Λέει αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνει πλάτη οδοστρώματος."},
+ "lead.elefsina": {
+  "en": "The widths come from two maps in the municipality’s mobility plan, from a survey of 2022 in the central areas of Elefsina and Magoula. They say whether a sidewalk reaches 1.5 m, and give no road widths.",
+  "el": "Τα πλάτη προέρχονται από δύο χάρτες του ΣΒΑΚ του δήμου, από απογραφή του 2022 στις κεντρικές περιοχές της Ελευσίνας και της Μαγούλας. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."},
  "lead.chalandri": {
   "en": "Only 53 city blocks of Kato Chalandri are on this map. The centre and the rest of the municipality are unknown. The widths are measured across the sidewalk outlines in the municipality’s map system, which gives no survey date.",
   "el": "Στον χάρτη υπάρχουν μόνο 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου. Το κέντρο και ο υπόλοιπος δήμος είναι άγνωστα. Τα πλάτη μετρήθηκαν πάνω στα περιγράμματα των πεζοδρομίων στο σύστημα χαρτών του δήμου, που δεν δίνει ημερομηνία αποτύπωσης."},
@@ -203,6 +230,9 @@
  "key.walk.under_1.5": {
   "en": "Under 1.5 m",
   "el": "Κάτω από 1,5 μ."},
+ "key.walk.from_1.5": {
+  "en": "1.5 m or more",
+  "el": "1,5 μ. και πάνω"},
  "key.walk.pedestrian": {
   "en": "Pedestrian street",
   "el": "Πεζόδρομος"},
@@ -809,6 +839,9 @@
  "width.over": {
   "en": "over {w} m",
   "el": "πάνω από {w} μ."},
+ "width.from": {
+  "en": "{w} m or more",
+  "el": "{w} μ. και πάνω"},
  "width.not_stated": {
   "en": "not stated",
   "el": "δεν αναφέρεται"},
@@ -845,6 +878,12 @@
  "survey.2023.access": {
   "en": "Surveyed on site for the plan of June 2023",
   "el": "Αυτοψία για το σχέδιο του Ιουνίου 2023"},
+ "survey.2021.access": {
+  "en": "Mobility plan of September 2021",
+  "el": "ΣΒΑΚ, Σεπτέμβριος 2021"},
+ "survey.2022.enough": {
+  "en": "Survey for the mobility plan, 2022",
+  "el": "Απογραφή για το ΣΒΑΚ, 2022"},
  "survey.mean": {
   "en": "{w} m on average, kerb to kerb",
   "el": "{w} μ. κατά μέσο όρο, από κράσπεδο σε κράσπεδο"},
@@ -1127,6 +1166,18 @@
  "from.lamia_names": {
   "en": "<b>Street names</b> come from OpenStreetMap, because the map has none. No width comes from it. They are in <a href=\"lamia-names.json\">a file of their own</a>.",
   "el": "<b>Τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap, γιατί ο χάρτης του σχεδίου δεν έχει ονόματα. Κανένα πλάτος δεν προέρχεται από αυτό. Βρίσκονται σε <a href=\"lamia-names.json\">ξεχωριστό αρχείο</a>."},
+ "from.rafina": {
+  "en": "<b><a href=\"https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf\">Mobility plan, Municipality of Rafina-Pikermi</a>, chapter 8, September 2021.</b> The map on PDF page 7 shows the sidewalk width class of each side of a street in Rafina and Pikermi. By VMC Techniki for the municipality. The site offers its content under <a href=\"https://rafina-pikermi.gr/oroi-chrisis/\">CC BY 3.0</a>.",
+  "el": "<b><a href=\"https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf\">ΣΒΑΚ, Δήμος Ραφήνας - Πικερμίου</a>, κεφάλαιο 8, Σεπτέμβριος 2021.</b> Ο χάρτης στη σελίδα 7 του PDF δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά του δρόμου, στη Ραφήνα και το Πικέρμι. Από τη VMC Τεχνική για τον δήμο. Ο ιστότοπος διαθέτει το περιεχόμενό του με άδεια <a href=\"https://rafina-pikermi.gr/oroi-chrisis/\">CC BY 3.0</a>."},
+ "from.acharnes": {
+  "en": "<b><a href=\"https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip\">Mobility plan, Municipality of Acharnes</a>, deliverable B, 2022.</b> Figure 49, on PDF page 120 of the first file in the archive, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes are used.",
+  "el": "<b><a href=\"https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip\">ΣΒΑΚ, Δήμος Αχαρνών</a>, παραδοτέο Β, 2022.</b> Η εικόνα 49, στη σελίδα 120 του πρώτου PDF μέσα στο αρχείο, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους."},
+ "from.elefsina": {
+  "en": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Elefsina</a>, stage 2.</b> Figures 17 and 18, on PDF pages 46 and 47, show whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes are used.",
+  "el": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Ελευσίνας</a>, στάδιο 2.</b> Οι εικόνες 17 και 18, στις σελίδες 46 και 47 του PDF, δείχνουν αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους."},
+ "from.osm_streets": {
+  "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
+  "el": "<b>Οι γραμμές και τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."},
  "from.chalandri": {
   "en": "<b>Walkability layer (Βαδισιμότητα), <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">map server of the Municipality of Chalandri</a>.</b> Made in a municipal project within URBACT Hydro-Heritage Cities. It gives no survey date and does not say how the outlines were drawn. The national catalogue offers this map server under CC BY 4.0, but has no entry of its own for this layer.",
   "el": "<b>Επίπεδο «Βαδισιμότητα», <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">υπηρεσία χαρτών του Δήμου Χαλανδρίου</a>.</b> Έγινε σε έργο του δήμου στο πλαίσιο του URBACT Hydro-Heritage Cities. Δεν δίνει ημερομηνία αποτύπωσης ούτε λέει πώς σχεδιάστηκαν τα περιγράμματα. Ο εθνικός κατάλογος διαθέτει αυτή την υπηρεσία χαρτών με άδεια CC BY 4.0, αλλά δεν έχει ξεχωριστή καταχώριση για αυτό το επίπεδο."},
@@ -1205,6 +1256,42 @@
  "read.lamia_missing": {
   "en": "<b>Unknown for Lamia:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
   "el": "<b>Άγνωστα για τη Λαμία:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
+ "read.rafina_picture": {
+  "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On test maps drawn the same way, where the answer was known, about 97% of the readings were right. Here 79% of the street sides could be read. The rest are unknown.",
+  "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 97% των αναγνώσεων ήταν σωστό. Εδώ διαβάστηκε το 79% των πλευρών. Οι υπόλοιπες είναι άγνωστες."},
+ "read.rafina_shares": {
+  "en": "<b>The plan’s own shares differ from these.</b> It counts 53% of the network with no sidewalk, 34% under 1.5 m and 12% wider. The lengths read here give 65%, 26% and 9%. The streets that could not be read do not explain it. Counting only the coloured lines in the plan’s picture, without our streets, gives about 70% with no sidewalk. So the plan’s table does not match its own map, and the plan does not say how it counted. Among the streets that have a sidewalk, the two agree more closely.",
+  "el": "<b>Τα ποσοστά του ίδιου του σχεδίου διαφέρουν από αυτά.</b> Μετρά 53% του δικτύου χωρίς πεζοδρόμιο, 34% κάτω από 1,5 μ. και 12% φαρδύτερα. Τα μήκη που διαβάστηκαν εδώ δίνουν 65%, 26% και 9%. Οι δρόμοι που δεν διαβάστηκαν δεν εξηγούν τη διαφορά. Αν μετρηθούν μόνο οι χρωματιστές γραμμές της εικόνας του σχεδίου, χωρίς τους δικούς μας δρόμους, περίπου το 70% δεν έχει πεζοδρόμιο. Άρα ο πίνακας του σχεδίου δεν ταιριάζει με τον δικό του χάρτη, και το σχέδιο δεν λέει πώς μέτρησε. Στους δρόμους που έχουν πεζοδρόμιο, τα δύο συμφωνούν περισσότερο."},
+ "read.rafina_missing": {
+  "en": "<b>Unknown for Rafina and Pikermi:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+  "el": "<b>Άγνωστα για τη Ραφήνα και το Πικέρμι:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
+ "read.acharnes_part": {
+  "en": "<b>Only the centre of Acharnes was surveyed.</b> The rest of the municipality is unknown.",
+  "el": "<b>Αποτυπώθηκε μόνο το κέντρο των Αχαρνών.</b> Ο υπόλοιπος δήμος είναι άγνωστος."},
+ "read.acharnes_picture": {
+  "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On test maps drawn the same way, where the answer was known, about 99% of the readings were right. Here 89% of the street sides could be read. The rest are unknown.",
+  "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Εδώ διαβάστηκε το 89% των πλευρών. Οι υπόλοιπες είναι άγνωστες."},
+ "read.acharnes_shares": {
+  "en": "<b>The plan says</b> that about 21% of the sidewalks it surveyed are wide enough. By length, 17% of those read here are in its class of 1.5 m or more.",
+  "el": "<b>Το σχέδιο λέει</b> ότι περίπου το 21% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 17% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία του 1,5 μ. και πάνω."},
+ "read.acharnes_missing": {
+  "en": "<b>Unknown for Acharnes:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+  "el": "<b>Άγνωστα για τις Αχαρνές:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
+ "read.elefsina_part": {
+  "en": "<b>Only the central areas of Elefsina and Magoula were surveyed.</b> The rest of the municipality is unknown. The island between two carriageways is not counted as a sidewalk.",
+  "el": "<b>Απογράφηκαν μόνο οι κεντρικές περιοχές της Ελευσίνας και της Μαγούλας.</b> Ο υπόλοιπος δήμος είναι άγνωστος. Η νησίδα ανάμεσα σε δύο οδοστρώματα δεν μετρά ως πεζοδρόμιο."},
+ "read.elefsina_usable": {
+  "en": "<b>The maps are titled “usable sidewalk width”.</b> The plan does not say how obstacles were taken into account, so a class of 1.5 m or more is not shown as clear passage.",
+  "el": "<b>Οι χάρτες έχουν τίτλο «Ωφέλιμο πλάτος πεζοδρομίων».</b> Το σχέδιο δεν λέει πώς υπολογίστηκαν τα εμπόδια, γι’ αυτό η κατηγορία του 1,5 μ. και πάνω δεν εμφανίζεται ως ελεύθερη ζώνη όδευσης."},
+ "read.elefsina_picture": {
+  "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On test maps drawn the same way, where the answer was known, about 97% of the readings were right. Here 89% of the street sides could be read. The rest are unknown.",
+  "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 97% των αναγνώσεων ήταν σωστό. Εδώ διαβάστηκε το 89% των πλευρών. Οι υπόλοιπες είναι άγνωστες."},
+ "read.elefsina_shares": {
+  "en": "<b>The plan says</b> that only 10% of the sidewalks it surveyed are wide enough. By length, 9% of those read here are in its class of 1.5 m or more.",
+  "el": "<b>Το σχέδιο λέει</b> ότι μόλις το 10% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 9% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία του 1,5 μ. και πάνω."},
+ "read.elefsina_missing": {
+  "en": "<b>Unknown for Elefsina:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+  "el": "<b>Άγνωστα για την Ελευσίνα:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
  "read.chalandri_area": {
   "en": "<b>This is one part of Chalandri.</b> The figures say nothing about the centre or any other neighbourhood.",
   "el": "<b>Αυτό είναι ένα μέρος του Χαλανδρίου.</b> Οι αριθμοί δεν λένε τίποτα για το κέντρο ή για άλλη γειτονιά."},
@@ -1337,6 +1424,15 @@
  "take.credits.lamia": {
   "en": "Widths and street lines: Municipality of Lamia, accessibility plan, June 2023. Its <a href=\"https://www.lamia.gr/basiki-selida/oroi-hrisis-prostasia-prosopikon-dedomenon\">terms</a> allow non-commercial reuse when the result is freely available online and names the source. Street names: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη και γραμμές δρόμων: Δήμος Λαμιέων, Σχέδιο Αστικής Προσβασιμότητας, Ιούνιος 2023. Οι <a href=\"https://www.lamia.gr/basiki-selida/oroi-hrisis-prostasia-prosopikon-dedomenon\">όροι του</a> επιτρέπουν τη μη εμπορική χρήση, εφόσον το αποτέλεσμα είναι ελεύθερα διαθέσιμο στο διαδίκτυο και αναφέρει την πηγή. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "take.credits.rafina": {
+  "en": "Widths: Municipality of Rafina-Pikermi, mobility plan, 2021, by VMC Techniki, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Πλάτη: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, 2021, από τη VMC Τεχνική, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "take.credits.acharnes": {
+  "en": "Widths: Municipality of Acharnes, mobility plan, deliverable B, 2022. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Πλάτη: Δήμος Αχαρνών, ΣΒΑΚ, παραδοτέο Β, 2022. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "take.credits.elefsina": {
+  "en": "Widths: Municipality of Elefsina, mobility plan, stage 2, survey of 2022. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Πλάτη: Δήμος Ελευσίνας, ΣΒΑΚ, στάδιο 2, απογραφή του 2022. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
  "take.credits.chalandri": {
   "en": "Widths: Municipality of Chalandri, walkability layer. Streets: © OpenStreetMap contributors. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη: Δήμος Χαλανδρίου, επίπεδο «Βαδισιμότητα». Δρόμοι: © συνεισφέροντες του OpenStreetMap. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},

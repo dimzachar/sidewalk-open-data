@@ -183,6 +183,27 @@
     "el": "Απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι."
    }
   },
+  "rafina-survey": {
+   "from": "rafina",
+   "method": {
+    "en": "Width classes read by program from the plan’s map, which is a picture. About 97% of the readings were right on test maps with known answers. A side that could not be read is unknown.",
+    "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Περίπου το 97% των αναγνώσεων ήταν σωστό σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+   }
+  },
+  "acharnes-survey": {
+   "from": "acharnes",
+   "method": {
+    "en": "Width classes read by program from the plan’s map, which is a picture. About 99% of the readings were right on test maps with known answers. A side that could not be read is unknown.",
+    "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Περίπου το 99% των αναγνώσεων ήταν σωστό σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+   }
+  },
+  "elefsina-survey": {
+   "from": "elefsina",
+   "method": {
+    "en": "Width classes read by program from the plan’s two maps, which are pictures. About 97% of the readings were right on test maps with known answers. A side that could not be read is unknown.",
+    "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τους δύο χάρτες του σχεδίου, που είναι εικόνες. Περίπου το 97% των αναγνώσεων ήταν σωστό σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+   }
+  },
   "keratsini-drapetsona-city-plan": {
    "from": "keratsini-drapetsona",
    "method": {
@@ -643,6 +664,84 @@
    "in_combined_file": true,
    "sources": {
     "city_plan": "agia-paraskevi-city-plan"
+   }
+  },
+  "rafina": {
+   "coverage": {
+    "en": "Rafina and Pikermi. Sidewalks only, no road widths. Streets that could not be read on the plan’s map are unknown.",
+    "el": "Ραφήνα και Πικέρμι. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος. Οι δρόμοι που δεν μπόρεσαν να διαβαστούν στον χάρτη του σχεδίου είναι άγνωστοι."
+   },
+   "licence": "CC-BY-3.0-GR",
+   "terms_url": "https://rafina-pikermi.gr/oroi-chrisis/",
+   "commercial_use": "yes",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The municipality offers the content of its site under CC BY 3.0. Name it as the source and say that the widths were changed: they were read from a map and joined to streets.",
+    "el": "Ο δήμος διαθέτει το περιεχόμενο του ιστοτόπου του με άδεια CC BY 3.0. Αναφέρετε τον δήμο ως πηγή και ότι τα πλάτη άλλαξαν: διαβάστηκαν από χάρτη και ενώθηκαν με δρόμους."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Rafina-Pikermi, mobility plan, chapter 8, September 2021, by VMC Techniki. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, κεφάλαιο 8, Σεπτέμβριος 2021, VMC Techniki. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "rafina-survey"
+   }
+  },
+  "acharnes": {
+   "coverage": {
+    "en": "The centre only. Sidewalks only, no road widths.",
+    "el": "Μόνο το κέντρο. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site and the plan state no reuse terms. Only the width classes are used, with credit.",
+    "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Acharnes, mobility plan, deliverable B, 2022. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Αχαρνών, ΣΒΑΚ, παραδοτέο Β, 2022. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "acharnes-survey"
+   }
+  },
+  "elefsina": {
+   "coverage": {
+    "en": "The central areas of Elefsina and Magoula. Sidewalks only, no road widths.",
+    "el": "Οι κεντρικές περιοχές της Ελευσίνας και της Μαγούλας. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site and the plan state no reuse terms. Only the width classes are used, with credit.",
+    "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Elefsina, mobility plan, stage 2, survey of 2022. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Ελευσίνας, ΣΒΑΚ, στάδιο 2, απογραφή του 2022. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "elefsina-survey"
    }
   },
   "keratsini-drapetsona": {

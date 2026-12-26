@@ -227,7 +227,7 @@
     "date": "2022-06 (file date)",
     "terms": "none found",
     "checked": "opened",
-    "note": "Centre only, per side, three classes: 1.5 m and more, under 1.5, no sidewalk. Sharp picture, about 3507 pixels wide, stored in strips."
+    "note": "Centre only, per side, three classes: 1.5 m and more, under 1.5, no sidewalk. Sharp picture, about 3507 pixels wide, stored in strips. On the map since 2026-12-26, read with scripts/build_picture_towns.py."
    }
   ],
   "looked_at": [
@@ -447,7 +447,7 @@
     "date": "2022-04 (survey)",
     "terms": "none found",
     "checked": "opened",
-    "note": "One line per side for Elefsina (1229 x 869 pixels) and Magoula (1241 x 878), in three classes: 1.5 m and more, under 1.5, no sidewalk. The table per block is in annex 7 of deliverable 1, which was not found online."
+    "note": "One line per side for Elefsina (1229 x 869 pixels) and Magoula (1241 x 878), in three classes: 1.5 m and more, under 1.5, no sidewalk. The table per block is in annex 7 of deliverable 1, which was not found online. On the map since 2026-12-26, read with scripts/build_picture_towns.py."
    }
   ],
   "looked_at": [
@@ -473,9 +473,9 @@
     ],
     "form": "picture",
     "date": "2021-09",
-    "terms": "Site terms (rafina-pikermi.gr/oroi-chrisis) do not mention reuse of files",
+    "terms": "Site terms (https://rafina-pikermi.gr/oroi-chrisis/): the whole content of the site is offered under Creative Commons Attribution 3.0 Greece (CC BY 3.0)",
     "checked": "opened",
-    "note": "Full-page map of both settlements, 1520 x 2009 pixels, classes: none, unformed, under 1.5, 1.5-2.10, 2.10-3.0, over 3.0 m. Page 6 gives the share of each class to check a reading against. Below the size rule, listed because the source is good."
+    "note": "Full-page map of both settlements, 1520 x 2009 pixels, classes: none, unformed, under 1.5, 1.5-2.10, 2.10-3.0, over 3.0 m. Page 6 gives the share of each class to check a reading against. Below the size rule, listed because the source is good. On the map since 2026-12-26, read with scripts/build_picture_towns.py."
    }
   ],
   "looked_at": [],

@@ -1,4 +1,4 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Thessaloniki, Lamia, Chania, Heraklion, Nikaia-Rentis, Patras, Agrinio, Messolonghi, Kalamata, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona, Maroussi, and parts of Piraeus and Chalandri
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Thessaloniki, Lamia, Chania, Heraklion, Nikaia-Rentis, Patras, Agrinio, Messolonghi, Kalamata, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona, Maroussi, Rafina, and parts of Piraeus, Chalandri, Acharnes and Elefsina
 
 One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Thessaloniki, Piraeus, Lamia, Chania, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Thessaloniki](#thessaloniki), [Piraeus](#piraeus), [Lamia](#lamia), [Chania](#chania), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only. So do Patras, Agrinio, Messolonghi, Kalamata, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona and Maroussi: see [below](#towns-with-planned-widths-only).
 
@@ -17,6 +17,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/lamia-names.json` | OpenStreetMap street names for the Lamia stretches, by id |
 | `data/chalandri.csv`, `data/chalandri.geojson` | The Chalandri dataset, 53 city blocks of Kato Chalandri |
 | `data/chania.csv`, `data/chania.geojson` | The Chania dataset, see "Chania" |
+| `data/rafina.*`, `data/acharnes.*`, `data/elefsina.*` | Sidewalk classes read from maps that are pictures, see "Rafina, Acharnes and Elefsina" |
 | `data/chania-access.geojson` | Ramps in Chania, with the rating of the mobility plan |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads. The town search and the map of Greece are made from it, with the names `area.<town>` in `site/text.json` |
 | `data/open_data.json` | What each town covers, its terms, credit and sources, for the [open dataset](#one-open-dataset) |
@@ -132,7 +133,7 @@ Tried on 2026-12-26:
 | Agioi Anargyroi-Kamatero, stage 2, road widths (a picture) | Part of the map: 31.2 of the 42.1 km in the study's own table. See below |
 | Agioi Anargyroi-Kamatero, stage 2, sidewalk widths (a picture) | Refused |
 
-None of the other studies in this table is on the map. Another town is a new data source, and its terms need checking first.
+None of the other studies in this table is on the map. `scripts/read_sides.py` reads sidewalk pictures in another way, for the towns under "Rafina, Acharnes and Elefsina". Another town is a new data source, and its terms need checking first.
 
 A street map that is a picture can be read in part. Someone has to set it up first: save the picture, look up the pixel of each legend sample in it, and write those in a settings file.
 
@@ -276,6 +277,24 @@ The project's deliverables 4 and 5 describe the data on the platform as open dat
 - Three rows are not on the map: Dilaveri street, whose block is too short to find and whose sidewalk width (6.8 m) looks like the road's, and both sides of Dafniou from Gravias to Dragatsaniou, which do not meet in OpenStreetMap.
 - No reuse terms were found for the plan. The site's rules turn several automated readers away, so the scripts and nightly checks do not fetch from it. To check a figure, open the PDF yourself.
 
+## Rafina, Acharnes and Elefsina
+
+`python scripts/build_picture_towns.py <cache_dir> data` reads the sidewalk maps in three mobility plans. They are pictures, drawn on top of OpenStreetMap, with one coloured line per side of a street. The script lays each picture on today's OpenStreetMap streets and reads the colour beside them, every 3 m on each side. It keeps a class when at least half of the places show one and 70% of those agree. Everything else is blank.
+
+| | Source | Streets | Sides with a class | Misfit (median) | Right on test maps |
+|---|---|---|---|---|---|
+| Rafina and Pikermi | [Chapter 8](https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf), September 2021, PDF page 7 | 214.5 km | 79% | 0.5 m | 97% |
+| Acharnes, centre | [Deliverable B](https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip), 2022, figure 49, PDF page 120 | 17.7 km | 89% | 0.4 m | 99% |
+| Elefsina and Magoula, centres | [Stage 2](https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf), survey of 2022, figures 17 and 18, PDF pages 46 and 47 | 38.3 km | 89% | 0.4 m and 0.2 m | 98% and 97% |
+
+- **Right on test maps**: maps drawn on the same streets with made-up classes, then stored at the same size with the same loss of quality, and read back. They are cleaner than the real pictures, so take the figure as a best case.
+- Rafina's plan prints its own shares: 52.92% with no sidewalk, 34.46% under 1.5 m, 7.74% from 1.5 to 2.1 m, 2.81% from 2.1 to 3 m and 1.71% over 3 m. The lengths read here give 65.1%, 26.4%, 4.7%, 3.0% and 0.9%. Taken only among the streets that have a sidewalk, under 1.5 m is 74% in the plan and 76% here.
+- The difference in Rafina was checked and does not come from the reading. The picture alone, counting coloured pixels and dividing by the width of the lines, gives about 70% with no sidewalk. Unread sides would raise the share, not lower it: most lie opposite a wide line, which hides the thin grey line for no sidewalk. Counting blocks between junctions instead of metres gives 59 to 61%, which is part of the way. The plan does not say what it counted.
+- Acharnes' plan says that about 21% of the sidewalks are wide enough, and Elefsina's says 10%. Here 17.3% and 9.0% of the length read is in the class of 1.5 m or more.
+- In Rafina's picture one pixel is 4.4 m and the lines of the two sides run together. Only the outer edge of a side is read, and a missing sidewalk opposite a wide line often stays blank. The plan's class for an unformed sidewalk (0.36%) is left blank too.
+- Elefsina's maps are titled "usable width" (ωφέλιμο πλάτος). The plan does not say how obstacles were counted, so it is stored as a sidewalk class and never as clear passage. The island between two carriageways is left out.
+- A street without any class is listed as unknown when streets that were read lie around it. Farther out, streets are not in the files.
+
 ## Lamia
 
 `scripts/build_lamia.py` makes one record per street stretch, 400 in all (18.5 km), from the municipality's [accessibility plan](https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf) (deliverable 1, June 2023, map 10 on PDF page 152). It covers the centre and the main axes leading to it, not the whole town.
@@ -371,6 +390,10 @@ Width classes: Municipality of Agios Nikolaos, sustainable mobility plan, delive
 Athens widths and street lines: Walkable Athens, Municipality of Athens and National Technical University of Athens (NTUA), 2024.
 
 Lamia widths and street lines (`data/lamia.csv`, `data/lamia.geojson`): Municipality of Lamia, accessibility plan, deliverable 1, June 2023, by Com&Com. They are not under the Open Database License. The [municipality's terms](https://www.lamia.gr/basiki-selida/oroi-hrisis-prostasia-prosopikon-dedomenon) allow non-commercial use and reproduction when the result is freely available online and names the source; any other use needs its written permission. Nothing in these two files comes from OpenStreetMap. The names in `data/lamia-names.json` do, and are under the ODbL.
+
+Rafina widths: Municipality of Rafina-Pikermi, mobility plan, chapter 8, September 2021, by VMC Techniki. The [site's terms](https://rafina-pikermi.gr/oroi-chrisis/) offer its content under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/gr/). Changed here: read from a map and joined to OpenStreetMap streets.
+
+Acharnes widths: Municipality of Acharnes, mobility plan, deliverable B, 2022. Elefsina widths: Municipality of Elefsina, mobility plan, stage 2. Neither the sites nor the plans state reuse terms; only the width classes are taken from them. Streets of all three towns: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
 
 Chania widths, ramps and street lines: Municipality of Chania, layers `svak_lin_net_road_study_area`, `svak_lin_rampes_amea`, `svak_pol_pezodromia`, `mbm_lin_kraspedo`, `svak_lin_empodia_grammika` and `v6_ot_egkekrimenosxedio_praxeisefarmogis`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted here.
 
