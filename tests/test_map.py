@@ -1,5 +1,5 @@
 """Open the built site in a browser and use it."""
-from conftest import choose
+from conftest import choose, find
 import json, re
 import town_files
 from pathlib import Path
@@ -26,7 +26,7 @@ def test_map_loads_and_draws_the_streets(visit):
 
 def test_a_street_shows_its_widths_with_source_and_no_clear_passage(visit):
     page = ready(visit())
-    page.fill('#q', 'Πλαστήρα'); page.press('#q', 'Enter')
+    find(page, 'Πλαστήρα')
     card = page.locator('#card')
     assert 'Πλαστήρα' in card.locator('h3').inner_text()
     text = card.inner_text()
@@ -56,11 +56,11 @@ def test_steps_and_crossings_never_present_a_gap_as_an_answer(visit):
     assert f"{count('agios-nikolaos', 'steps')} flights of steps" in note and f"{count('agios-nikolaos', 'kerb')} kerbs" in note
     assert not any(p['ramp'] == 'yes' for p in access) and 'No flight of steps is recorded with a ramp' in note
     assert page.locator('#k-w0 b').last.inner_text() == str(count('agios-nikolaos', 'steps'))
-    page.fill('#q', 'Βιτσίου'); page.press('#q', 'Enter')
+    find(page, 'Βιτσίου')
     assert page.locator('#card .on a[href^="https://www.openstreetmap.org/way/"]').count() and 'no ramp' in page.inner_text('#card .on')
     choose(page, 'elounda')
     assert not count('elounda', 'crossing') and not count('elounda', 'kerb') and 'no crossing or kerb' in page.inner_text('#few')
-    page.fill('#q', 'Παπανδρέου'); page.press('#q', 'Enter')
+    find(page, 'Παπανδρέου')
     assert 'That means unknown' in page.inner_text('#card')
     page.click('#m-walk')
     assert not page.locator('#steps').is_visible() and 'That means unknown' not in page.inner_text('#card')
@@ -155,7 +155,7 @@ def test_a_greek_browser_gets_everything_in_greek(visit):
         assert not english(page), i
     page.click('#m-steps')
     for name in ('Βιτσίου', 'Παπανδρέου', 'Κούνδουρου'):
-        page.fill('#q', name); page.press('#q', 'Enter')
+        find(page, name)
         assert not english(page), name
     for b in page.locator('#pub button:enabled').all():
         b.click()

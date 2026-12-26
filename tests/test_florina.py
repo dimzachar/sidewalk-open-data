@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
-from conftest import choose
+from conftest import choose, find
 from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -101,7 +101,7 @@ def test_a_visitor_opens_the_town(visit):
 
 def test_a_street_with_two_narrow_sides_says_so_without_a_year(visit):
     page = ready(visit()); choose(page, 'florina'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Florina')"); ready(page)
-    page.fill('#q', 'Ταγματάρχη Ναούμ'); page.press('#q', 'Enter')
+    find(page, 'Ταγματάρχη Ναούμ')
     page.wait_for_function("document.getElementById('card').textContent.includes('Neither sidewalk is wider than 1.5 m')")
     assert 'undated' not in page.inner_text('#card') and not page.problems
 

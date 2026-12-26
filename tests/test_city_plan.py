@@ -1,5 +1,5 @@
 """The data rules for the towns whose widths come only from the city plan: planned, never as the street is today."""
-from conftest import choose
+from conftest import choose, find, views
 import csv, json, struct, sys, zipfile
 import town_files
 from pathlib import Path
@@ -13,7 +13,7 @@ import build_city_plan as build
 from test_map import colours, english, ready
 
 DATA = {t: json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features'] for t in build.TOWNS}
-KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'syros-ermoupoli': 3.9}         # planned widths in each are at least this long
+KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'syros-ermoupoli': 3.9, 'peristeri': 280, 'volos': 165}         # planned widths in each are at least this long
 ROWS = {t: [f['properties'] for f in fs] for t, fs in DATA.items()}
 WIDTHS = {'survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'city_plan_street_width_m'}
 bad = lambda town, test: [p['id'] for p in ROWS[town] if not test(p)][:10]
@@ -75,6 +75,11 @@ def test_a_block_without_a_plan_in_force_is_found_by_what_the_layer_says(tmp_pat
     (tmp_path / 'blocks').write_text(json.dumps({'features': [{'properties': {'note': s, 'id': 1}, 'geometry': square} for s in said]}), encoding='utf8')
     assert len(build.without_a_plan(tmp_path / 'blocks')) == 4 and len(build.legal_blocks(tmp_path / 'blocks')) == 8
 
+def test_a_block_without_a_number_is_found_where_only_numbered_blocks_count(tmp_path):
+    square = {'type': 'Polygon', 'coordinates': [[[0, 0], [9, 0], [9, 9], [0, 9], [0, 0]]]}
+    (tmp_path / 'blocks').write_text(json.dumps({'features': [{'properties': {'arithmos_O': n}, 'geometry': square} for n in ('253', ' ', None, '116Α')]}), encoding='utf8')
+    assert len(build.without_a_number(tmp_path / 'blocks', build.NUMBER['volos'])) == 2
+
 def test_kalamata_has_no_planned_width_where_the_plan_was_annulled():
     """Paralia Vergas, along the coast to the south-east: only another layer of the municipality says so."""
     there = [f['properties'] for f in DATA['kalamata'] if f['geometry']['coordinates'][0][0] > 22.146 and f['geometry']['coordinates'][0][1] < 37.0225]
@@ -106,6 +111,26 @@ def test_leaves_unclear_places_blank():
     assert measure([SOUTH, NORTH], STREET, [(0, 3), (60, 3)]) == (None, None)             # a divided road: two lines between the blocks
     assert measure([SOUTH, NORTH, Polygon([(0, -2), (60, -2), (60, 2), (0, 2)])], STREET) == (None, None)     # the line runs over a block
 
+# --- a layer of streets that states the width itself (Peristeri)
+
+def test_a_street_without_one_approved_width_has_none(tmp_path):
+    said = [(8.0, None), (8.0, 'Πεζόδρομος'), (8.0, 'Μη Εγκεκριμένη Οδός'), (8.0, 'Ιδιωτική Οδός'), (8.0, 'Κυμαινόμενο Πλάτος 7,15-8μ'), (8.0, 'Καταργούμενη'), (0.0, None), (None, None)]
+    layer = {'features': [{'attributes': {'width': w, 'notes': n}, 'geometry': {'paths': [[[0, 0], [9, 0]]]}} for w, n in said]}
+    (tmp_path / 'streets').write_text(json.dumps(layer), encoding='utf8')
+    assert [w for _, w in build.stated([tmp_path / 'streets'], 'width', 'notes')] == [8.0, 8.0] + [None] * 6
+    (tmp_path / 'streets').write_text(json.dumps({**layer, 'exceededTransferLimit': True}), encoding='utf8')
+    with pytest.raises(SystemExit): build.stated([tmp_path / 'streets'], 'width', 'notes')
+
+def beside(*streets, line=((0, 0), (60, 0))):
+    lines, widths = zip(*((LineString(c), w) for c, w in streets))
+    return build.agreed(*build.alongside(LineString(line), lines, widths, STRtree(lines)))
+
+def test_a_stretch_takes_the_width_stated_beside_it():
+    assert beside(([(-20, 2), (80, 2)], 8.0), ([(30, -40), (30, 40)], 12.0)) == (8.0, 13)     # the street that crosses does not count
+    assert beside(([(-20, 9), (80, 9)], 8.0)) == (None, None)                                 # too far off
+    assert beside(([(0, 1), (30, 1)], 8.0), ([(30, 1), (60, 1)], 10.0)) == (None, None)       # two widths along one stretch
+    assert beside(([(0, 1), (60, 1)], None), ([(0, 5), (60, 5)], 10.0)) == (None, None)       # the nearest line has none: the next street says nothing about it
+
 # --- the page
 
 def opened(page, town='heraklion', name='Heraklion'):
@@ -115,7 +140,7 @@ def opened(page, town='heraklion', name='Heraklion'):
 NOT_HELD = {'nikaia-rentis', 'keratsini-drapetsona', 'maroussi'}           # some of today's widths exist there but are not used here, so the page must not say none was found
 PLACES = [('nikaia-rentis', 'Nikaia-Rentis', 'a55eca78-e69f-426d-9c64-78f3478587aa'), ('heraklion', 'Heraklion', 'tsp_pol_ot'), ('patras', 'Patras', 'gissrvweb.geopatras.gr/webapps/g-opengeodata/'), ('agrinio', 'Agrinio', 'agriniovec-tsp_pol_ot'), ('messolonghi', 'Messolonghi', 'mesvec-tsp_pol_ot'), ('kalamata', 'Kalamata', 'klmtvec-tsp_pol_ot'),
           ('ilion', 'Ilion', 'ilionvec-tsp_pol_oikodomika_tetragona'), ('egaleo', 'Egaleo', 'gis-tsp_pol_ot'), ('agia-paraskevi', 'Agia Paraskevi', 'vec-tsp_pol_ot_xoris_tropop_ex'),
-          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2'), ('delta', 'Delta', 'delta_vec-tsp_pol_ot'), ('syros-ermoupoli', 'Syros-Ermoupoli', 'syros-tsp_pol_ot')]
+          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2'), ('delta', 'Delta', 'delta_vec-tsp_pol_ot'), ('syros-ermoupoli', 'Syros-Ermoupoli', 'syros-tsp_pol_ot'), ('peristeri', 'Peristeri', 'YpovathroNew/FeatureServer/0')]
 
 @pytest.mark.parametrize('town, name, source', PLACES)
 def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, name, source):
@@ -134,7 +159,7 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
         assert about.locator(f'a[href$="{source}"]').count() == 1 and name in about.inner_text() and '{' not in about.inner_text() + page.inner_text('#credits')
         assert not [n for t, n, _ in PLACES if t != town and n in about.inner_text()]
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
-    assert page.locator('.views button:visible').count() == 6
+    assert {'walk', 'fix', 'road', 'plan', 'src', 'steps'} <= views(page)
     page.click('#m-plan')
     assert 'Wider than planned' in page.inner_text('#keys') and page.locator('#plan').is_visible() and not page.problems
 
@@ -142,7 +167,7 @@ def test_a_link_opens_heraklion_and_a_street_is_found(visit):
     page = ready(visit())
     page.goto('about:blank'); page.goto(page.site + '#heraklion')
     page.wait_for_function("document.getElementById('ttl').textContent.includes('Heraklion')")
-    page.fill('#q', 'Κονδυλάκη'); page.press('#q', 'Enter')
+    find(page, 'Κονδυλάκη')
     page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κονδυλάκη')")
     with page.expect_download() as d: page.click('#csv')
     assert Path(d.value.path()).read_bytes() == (ROOT / 'data/heraklion.csv').read_bytes() and not page.problems

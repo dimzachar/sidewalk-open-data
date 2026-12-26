@@ -3,13 +3,13 @@ import json
 import town_files
 from pathlib import Path
 import pytest
-from conftest import choose
+from conftest import choose, views
 from test_map import TEXT, english, ready
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
-PLANNED = {a for a, t in TOWNS.items() if 'walk' not in t['views']}
-shown = lambda page: page.evaluate("[...document.querySelectorAll('#town-list li')].map(e => e.dataset.town)")
+PLANNED = {a for a, t in TOWNS.items() if 'plan' in t['views'] and 'walk' not in t['views']}
+shown = lambda page: page.evaluate("[...document.querySelectorAll('#town-list li[data-town]')].map(e => e.dataset.town)")
 opened = lambda page, town: page.wait_for_function(f"document.getElementById('town').dataset.town == '{town}' && !document.getElementById('msg').dataset.t")
 
 def open_greece(page):
@@ -73,11 +73,12 @@ def test_the_map_of_greece_works_by_keyboard_and_gives_the_streets_back(visit):
     assert page.input_value('#town') == 'Chania' and page.url.endswith('#chania') and not page.problems
     assert len(fetched) == 1       # opening it again is immediate, so the focus stays where the visitor puts it
 
-def test_links_to_a_town_still_open_it(visit):
+def test_links_to_a_town_still_open_it_with_the_views_it_has_data_for(visit):
     page = ready(visit())
     for link, town in [(a, a) for a in TOWNS if a != 'agios-nikolaos'] + [('athens-3', 'athens')]:
         page.goto('about:blank'); page.goto(f'{page.site}#{link}'); opened(page, town)
         assert page.input_value('#town') == TEXT[f'area.{town}']['en']
+        if len(TOWNS[town]['views']) > 1: assert views(page) == set(TOWNS[town]['views']), town        # no view without data
     assert page.input_value('#part') == '3' and not page.problems
 
 def test_a_map_of_greece_that_does_not_load_leaves_the_streets(visit):

@@ -22,7 +22,7 @@ MAIN = ('trunk', 'primary', 'secondary', 'tertiary')
 def level(p, side):
     """The fewest points this side can deserve, or None when it is unknown."""
     c = p.get(f'survey_sidewalk_{side}_class_m')
-    if c: return {'none': 3, '<0.8': 2, '<1.0': 2, '<1.5': 1, '0.8-1.5': 1, '1.0-1.5': 1}.get(c, 0)      # the other classes reach 1.5 m or may reach it
+    if c: return {'none': 3, '<0.8': 2, '≤0.6': 2, '<1.0': 2, '<1.5': 1, '0.8-1.5': 1, '0.65-1.5': 1, '1.0-1.5': 1}.get(c, 0)      # the other classes reach 1.5 m or may reach it
     w = next((p[k] for k in (f'outline_sidewalk_{side}_width_m', f'basemap_sidewalk_{side}_m', f'survey_sidewalk_{side}_min_m') if p.get(k) is not None), None)
     if w is None: return None
     if w == 0 and not p.get(f'survey_sidewalk_{side}_max_m'): return 3
@@ -94,8 +94,7 @@ def test_every_town_with_sidewalk_widths_has_the_view_even_before_its_places_are
     assert 'fix' in t['views'] and 'places' not in t
 
 def test_the_view_works_without_places(visit):
-    page = visit(); page.route('**/towns.json', lambda r: r.fulfill(json={n: {k: v for k, v in t.items() if k != 'places'} for n, t in TOWNS.items()}))
-    page.reload(); opened(ready(page), 'lamia')
+    page = ready(visit()); page.evaluate('delete TOWNS.lamia.places'); opened(page, 'lamia')
     assert 'have not been looked up' in page.inner_text('#fix-notes') and page.locator('#r-school').is_hidden() and 'near' not in page.inner_text('#rank').lower()
     assert not page.problems
 

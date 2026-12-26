@@ -1,5 +1,5 @@
 """Chania: exact widths from the municipality's mobility plan, checked against its other layers, and a page that shows them as such."""
-from conftest import choose
+from conftest import choose, find, views
 import csv, json, re, sys
 import town_files
 from collections import Counter
@@ -11,7 +11,7 @@ from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-import build_chania as build, map_layer as ml
+import build_chania as build, map_layer as ml, pack
 
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('chania.geojson')['features']
@@ -118,8 +118,8 @@ def test_a_visitor_opens_chania(visit):
     page = ready(visit()); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
     choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')"); ready(page)
     assert 'chania.json' in asked and f'{share()}%' in page.inner_text('#ttl') and colours(page) > 4
-    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Fix first', 'Roads', 'Against the plan', 'Ramps']
-    assert page.locator('#sum').is_hidden() and page.locator('#walk').is_hidden() and page.locator('#about-chania').is_visible() and page.locator('#about-athens').is_hidden()
+    assert {'walk', 'fix', 'road', 'plan', 'steps'} <= views(page) and page.inner_text('#m-steps') == 'Ramps'
+    assert page.locator('#sum').is_hidden() and page.locator('#walk').is_visible() and page.locator('#about-chania').is_visible() and page.locator('#about-athens').is_hidden()
     page.click('#m-road'); assert colours(page) > 2
     page.click('#m-plan'); assert colours(page) > 2 and 'km that could be compared' in page.inner_text('#pl-lead')
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('surveyed streets')")
@@ -128,7 +128,7 @@ def test_a_visitor_opens_chania(visit):
 def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit):
     p = next(p for p in ROWS if p['id'] == 'cha-2')
     page = ready(visit()); choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
-    page.fill('#q', p['street_name']); page.press('#q', 'Enter')
+    find(page, p['street_name'])
     page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=p['street_name'])
     card = page.inner_text('#card')
     assert 'survey date not stated' in card and '9 m, kerb to kerb' in card and 'on average' not in card and '2020' not in card
@@ -142,7 +142,7 @@ def opened(visit):
     return page
 
 def street(page, name):
-    page.fill('#q', name); page.press('#q', 'Enter'); page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
+    find(page, name); page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
     return page.inner_text('#card')
 
 def test_ramps_show_the_rating_and_that_it_does_not_make_a_street_accessible(visit):
@@ -169,7 +169,8 @@ def test_a_card_says_where_left_and_right_are_not_confirmed(visit):
     for state in ('contradicted', 'unchecked', 'agrees', None):
         kept.append(next(p for p in ROWS if p['side_check'] == state and p['survey_road_width_m'] and p['street_name'] and p['street_name'] not in [k['street_name'] for k in kept]))
     ids = {p['id'] for p in kept}       # only these four are sent, so that a search opens the right stretch of a long street
-    page.route('**/chania.json', lambda r: r.fulfill(json=[p for p in r.fetch().json() if p['id'] in ids]))
+    few = [{**{k: v for k, v in f['properties'].items() if v is not None}, 'xy': f['geometry']['coordinates']} for f in json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features'] if f['properties']['id'] in ids]
+    page.route('**/chania.json', lambda r: r.fulfill(json=pack.rows(few)))
     choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
     for p, words in zip(kept, ('The two sides may be swapped here', 'Which side is which is not confirmed', None, None)):
         card = street(page, p['street_name'])

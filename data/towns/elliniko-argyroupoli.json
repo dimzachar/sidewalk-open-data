@@ -1,0 +1,130 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Elliniko-Argyroupoli",
+  "el": "του Ελληνικού-Αργυρούπολης"
+ },
+ "map": {
+  "file": "elliniko-argyroupoli",
+  "start": [
+   [
+    37.9057,
+    23.7504
+   ],
+   15
+  ],
+  "bounds": [
+   [
+    37.887,
+    23.739
+   ],
+   [
+    37.919,
+    23.762
+   ]
+  ],
+  "views": [
+   "walk"
+  ],
+  "walk_classes": "access",
+  "surveyed": "2023-11",
+  "tools": [],
+  "about": "elliniko-argyroupoli",
+  "source": "elliniko-argyroupoli",
+  "download": "elliniko-argyroupoli"
+ },
+ "text": {
+  "area.elliniko-argyroupoli": {
+   "en": "Elliniko-Argyroupoli",
+   "el": "Ελληνικό-Αργυρούπολη"
+  },
+  "headline.elliniko-argyroupoli": {
+   "en": "On the accessible route chosen in Elliniko-Argyroupoli, {n}% of sidewalks are under 1.5 m wide or missing",
+   "el": "Στην προσβάσιμη διαδρομή που επιλέχθηκε στο Ελληνικό-Αργυρούπολη, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.elliniko-argyroupoli": {
+   "en": "The widths come from a map in the municipality’s accessibility plan, in a file of November 2023. It covers the streets chosen for an accessible route, gives sidewalk widths in classes, and no road widths. The map is a picture, so some sides could not be read and are unknown.",
+   "el": "Τα πλάτη προέρχονται από χάρτη του σχεδίου αστικής προσβασιμότητας του δήμου, σε αρχείο του Νοεμβρίου 2023. Καλύπτει τους δρόμους που επιλέχθηκαν για προσβάσιμη διαδρομή, δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα, γι’ αυτό μερικές πλευρές δεν μπόρεσαν να διαβαστούν και είναι άγνωστες."
+  },
+  "from.elliniko-argyroupoli": {
+   "en": "<b><a href=\"https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf\">Accessibility plan, Municipality of Elliniko-Argyroupoli</a>, network of proposed routes.</b> The map on PDF page 42 shows the sidewalk width class on each side of the chosen streets. The site says “all rights reserved” and names no licence.",
+   "el": "<b><a href=\"https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf\">Σχέδιο αστικής προσβασιμότητας, Δήμος Ελληνικού-Αργυρούπολης</a>, δίκτυο προτεινόμενων διαδρομών.</b> Ο χάρτης στη σελίδα 42 του PDF δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά των δρόμων που επιλέχθηκαν. Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια."
+  },
+  "read.elliniko-argyroupoli_part": {
+   "en": "<b>Only the streets of the proposed accessible route were recorded.</b> They were chosen for walking, so the other streets may be worse. Those are unknown.",
+   "el": "<b>Καταγράφηκαν μόνο οι δρόμοι της προτεινόμενης προσβάσιμης διαδρομής.</b> Επιλέχθηκαν για περπάτημα, γι’ αυτό οι άλλοι δρόμοι μπορεί να είναι χειρότεροι. Εκείνοι είναι άγνωστοι."
+  },
+  "read.elliniko-argyroupoli_picture": {
+   "en": "<b>The widths were read from a picture</b> by a program that compares colours. On test maps drawn the same way, where the answer was known, about 99% of the readings were right. What could not be read is unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα</b> από πρόγραμμα που συγκρίνει χρώματα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Ό,τι δεν μπόρεσε να διαβαστεί είναι άγνωστο."
+  },
+  "read.elliniko-argyroupoli_missing": {
+   "en": "<b>Unknown for Elliniko-Argyroupoli:</b> road widths, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για το Ελληνικό-Αργυρούπολη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.elliniko-argyroupoli": {
+   "en": "Widths: Municipality of Elliniko-Argyroupoli, accessibility plan, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Ελληνικού-Αργυρούπολης, σχέδιο αστικής προσβασιμότητας, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.elliniko-argyroupoli",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.elliniko-argyroupoli_part",
+   "read.elliniko-argyroupoli_picture",
+   "read.elliniko-argyroupoli_missing"
+  ]
+ },
+ "sources": {
+  "elliniko-argyroupoli": {
+   "title": "Accessibility plan of the Municipality of Elliniko-Argyroupoli, network of proposed routes, PDF page 42",
+   "title_el": "Σχέδιο αστικής προσβασιμότητας Δήμου Ελληνικού-Αργυρούπολης, δίκτυο προτεινόμενων διαδρομών, σελίδα 42 του PDF",
+   "url": "https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf",
+   "published": "2023-11"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Streets of the proposed accessible route in Elliniko-Argyroupoli. Sidewalks only, no road widths.",
+    "el": "Δρόμοι της προτεινόμενης προσβάσιμης διαδρομής στο Ελληνικό-Αργυρούπολη. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site says “all rights reserved” and names no licence. Only the width classes are used, with credit to the municipality.",
+    "el": "Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Elliniko-Argyroupoli, accessibility plan. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Ελληνικού-Αργυρούπολης, σχέδιο αστικής προσβασιμότητας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "elliniko-argyroupoli-survey"
+   }
+  },
+  "sources": {
+   "elliniko-argyroupoli-survey": {
+    "from": "elliniko-argyroupoli",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. On test maps with known answers, about 99% of the readings were right. A street that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, περίπου το 99% των αναγνώσεων ήταν σωστό. Ένας δρόμος που δεν μπόρεσε να διαβαστεί είναι άγνωστος."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Elliniko-Argyroupoli accessibility plan": "https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf"
+ }
+}

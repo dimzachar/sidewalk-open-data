@@ -3,10 +3,12 @@
 Usage : python scripts/build_city_plan.py <town> <cache_dir> <data_dir>     (writes <town>.geojson and <town>.csv; the towns are in TOWNS)
 Downloads into <cache_dir> if missing: the street lines (OpenStreetMap) and the legal city blocks, which each municipality
 publishes under CC BY 4.0. Heraklion's server is asked over plain http, the address the national catalogue gives, because
-its https leaves out a certificate.
+its https leaves out a certificate. Peristeri's server leaves one out too, and has no http: give curl a bundle with the missing
+certificate (docs/towns/peristeri.md) in CURL_CA_BUNDLE.
 
 city_plan_street_width_m  distance between the facing legal blocks: the whole street, sidewalks included, AS PLANNED.
                           Median of readings every 4 m, kept only where at least 3 readings and half of the stretch agree.
+                          In the towns in STATED it is the figure that the municipality's own layer of streets gives.
 plan_readings             how many readings that is
 plan_state                unknown (nothing says how wide the street is today) or pedestrian (pedestrian streets and steps)
 No official source found gives the road or the sidewalks as they are, so survey_* and clear_passage_m stay blank and
@@ -24,6 +26,9 @@ from map_layer import feature, side, write
 WFS = '/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&srsName=EPSG:2100&outputFormat=application/json&typeNames='
 PATRAS = 'https://portal.gispatras.gr/public_rasters/publish/OpenGeodata/%CE%9F%CE%99%CE%9A%CE%9F%CE%94%CE%9F%CE%9C%CE%99%CE%9A%CE%91%20%CE%A4%CE%95%CE%A4%CE%A1%CE%91%CE%93%CE%A9%CE%9D%CE%91%20%CE%A3%CE%A7%CE%95%CE%94%CE%99%CE%9F%CE%A5%20%CE%A0%CE%9F%CE%9B%CE%95%CE%A9%CE%A3_v2025.zip'
 NIKAIA = 'https://gis.nikaia-rentis.gov.gr' + WFS + 'geonode:'
+VOLOS = 'https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22/query?where=1%3D1&outFields=*&outSR=2100&orderByFields=OBJECTID_1&f=geojson&resultRecordCount=1000&resultOffset='
+PERISTERI = ('https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=2100&f=json'
+             '&orderByFields=objectid&resultRecordCount=1000')
 # town: start of the ids, area covered, tiles it is asked for in (the street API limits each answer), city blocks (one layer or several)
 TOWNS = {
     'heraklion': ('her', (25.098, 35.298, 25.187, 35.348), (5, 4), 'http://services.heraklion.gr' + WFS + 'herakliovect:tsp_pol_ot'),
@@ -39,15 +44,23 @@ TOWNS = {
     'maroussi': ('mar', (23.774, 38.024, 23.832, 38.068), (5, 4), 'https://gis.maroussi.gr' + WFS + 'maroussi:mar_ot_pl_geom_new_kxkf_v2'),
     'delta': ('del', (22.634, 40.601, 22.868, 40.702), (13, 6), 'https://gis.dimosdelta.gr' + WFS + 'delta_vec:tsp_pol_ot'),
     'syros-ermoupoli': ('syr', (24.902, 37.427, 24.949, 37.453), (4, 3), 'https://syros.getmap.gr' + WFS + 'syros:tsp_pol_ot'),
+    'volos': ('vol', (22.910, 39.346, 22.980, 39.395), (8, 6), tuple(f'{VOLOS}{n}' for n in range(0, 5000, 1000))),        # the server gives 1,000 blocks at a time
+    'peristeri': ('per', (23.668, 37.992, 23.719, 38.036), (4, 4), tuple(PERISTERI + f'&resultOffset={n}' for n in (0, 1000))),
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
+# a layer of streets that carries their planned width, instead of blocks to measure between: the field, and the one with remarks
+STATED = {'peristeri': ('width', 'notes')}
 BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
+# where a block counts only if it has a number, in this field: nothing says that the others are in the plan
+NUMBER = {'volos': 'arithmos_O'}
 # where another layer of the municipality says which plans were annulled
 ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_rymotomika_oria_final'}
 # what a layer writes beside a block whose plan was annulled or never made, unless it was approved again ("εκτός σχεδίου περιοχή" is where a local plan was approved, in Delta)
 NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|κατ[έε]πεσ|εκτός\s+σχεδίου(?!\s+περιοχή)|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
+NOT_ONE_WIDTH = re.compile(r'πλάτο|εγκεκριμ|ιδιωτικ|καταργο', re.I)      # a width that varies, an unapproved or private street, one to be abolished
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}
 STEP, END, REACH, FEWEST = 4.0, 6.0, 25.0, 3      # metres between readings, left out at each end, looked each way; readings needed
+BESIDE = 6.0                                      # metres from a street to the line that states its width
 PARALLEL, MAX_SPREAD, NEAR = 20, 1.5, 15          # degrees, metres, metres from a block for a street to count as inside the plan
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 
@@ -80,6 +93,35 @@ def without_a_plan(file):
     if zipfile.is_zipfile(file): return []
     return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']
             and any(isinstance(v, str) and NO_PLAN.search(v) and not AGAIN.search(v) for v in f['properties'].values())]
+
+def without_a_number(file, field):
+    return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry'] and not (f['properties'][field] or '').strip()]
+
+def stated(files, width, remarks):
+    """[(line, planned width or None)] from a layer of streets. A remark that says there is no single approved width makes it None."""
+    answers = [json.load(open(f, encoding='utf8')) for f in files]
+    if answers[-1].get('exceededTransferLimit') or any('features' not in a for a in answers): raise SystemExit('the layer did not send all its streets')
+    return [(LineString(path), None if NOT_ONE_WIDTH.search(f['attributes'][remarks] or '') else f['attributes'][width] or None)
+            for a in answers for f in a['features'] if f.get('geometry') for path in f['geometry']['paths'] if len(path) > 1]
+
+def alongside(line, lines, widths, tree):
+    """The width stated beside a stretch, every 4 m, from the nearest line that runs the same way; and how many places were tried."""
+    good, n, d = [], 0, min(END, line.length / 4)
+    stop = line.length - d
+    while d <= stop:
+        p, a, b = line.interpolate(d), line.interpolate(max(0, d - 1)), line.interpolate(min(line.length, d + 1)); d += STEP; n += 1
+        best = None
+        for i in tree.query(p.buffer(BESIDE)):
+            off, at = lines[i].distance(p), lines[i].project(p); u, v = lines[i].interpolate(max(0, at - 1)), lines[i].interpolate(at + 1)
+            h = math.hypot(b.x - a.x, b.y - a.y) * math.hypot(v.x - u.x, v.y - u.y)
+            if off <= BESIDE and h and abs((b.x - a.x) * (v.x - u.x) + (b.y - a.y) * (v.y - u.y)) / h > math.cos(math.radians(PARALLEL)) and (best is None or off < best[0]): best = off, widths[i]
+        if best: good.append(best[1])
+    return good, n
+
+def agreed(v, n):
+    """The one width that most of a stretch has, or None. A place without a width counts against it."""
+    w, m = Counter(v).most_common(1)[0] if v else (None, 0)
+    return (w, m) if w and m >= max(FEWEST, .7 * n) else (None, None)
 
 def inside(file):
     """The area a municipality's boundary, published as a line, goes around."""
@@ -145,16 +187,20 @@ def main(town, cache, data):
     layers = [source] if isinstance(source, str) else source
     files = [fetch(cache, f'blocks{n or ""}', url) for n, url in enumerate(layers)]
     said = files + ([fetch(cache, 'annulled', ANNULLED[town])] if town in ANNULLED else [])
-    blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in said for b in without_a_plan(f)])
+    known = stated(files, *STATED[town]) if town in STATED else None
+    unsure = [b for f in files for b in without_a_number(f, NUMBER[town])] if town in NUMBER else []
+    if known: blocks, void = [l for l, _ in known], STRtree([]); own_lines, own_widths = zip(*known)
+    else: blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in said for b in without_a_plan(f)] + unsure)
+    left_out = {b.wkb for b in unsure}; near = STRtree([b for b in blocks if b.wkb not in left_out])
     own = inside(fetch(cache, 'boundary', BOUNDARY[town])) if town in BOUNDARY else None
     btree = STRtree(blocks)
     rings = [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]
     edges = [LineString(c) for r in rings for c in zip(r.coords, r.coords[1:]) if c[0] != c[1]]; legal = STRtree(edges)
-    cut = list(pieces(*streets(cache, area, grid, btree))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
+    cut = list(pieces(*streets(cache, area, grid, near))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
     for i, (way, t, date, k, line) in enumerate(cut):
         middle = line.interpolate(line.length / 2)
-        if not len(btree.query(middle.buffer(NEAR), 'intersects')) or own and not own.contains(middle): continue
-        plan, n = settle(*readings(line, i, lines, network, edges, legal, blocks, btree)); kind = t['highway'].removesuffix('_link')
+        if not len(near.query(middle.buffer(NEAR), 'intersects')) or own and not own.contains(middle): continue
+        plan, n = agreed(*alongside(line, own_lines, own_widths, btree)) if known else settle(*readings(line, i, lines, network, edges, legal, blocks, btree)); kind = t['highway'].removesuffix('_link')
         if plan and len(void.query(line.buffer(plan, cap_style='flat'), 'intersects')): plan = n = None
         walk = kind in ('pedestrian', 'steps')
         feats.append(feature(dict(

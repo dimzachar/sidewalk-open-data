@@ -98,6 +98,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://thiva.gr/category/sap/ (accessibility plan finished in 2024, no document linked)",
    "https://thiva.sump.gr/copyright/"
   ],
@@ -296,7 +297,7 @@
   "municipality_el": "Βόλου",
   "regional_unit": "Magnisia",
   "population_2021": 138865,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
    {
     "title": "Mobility plan, deliverable 5: existing traffic conditions and GIS maps",
@@ -327,9 +328,24 @@
     "terms": "none found",
     "checked": "page read",
     "note": "Existing widths in words for a few streets of the Palaia district only, mostly as ranges: Mitropolitou Grigoriou, Melounas, Sarantaporou, Almyrou and Papakyriazi. The works that followed may have changed them."
+   },
+   {
+    "title": "City blocks of Volos and Nea Ionia, municipal map service, layer 22",
+    "url": "https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": "2018 (last change)",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "4,093 blocks, 2,376 with a number. Only those give planned widths. On the map since 2026-12-26, built with scripts/build_city_plan.py. The street layers of the service have no width."
    }
   ],
   "looked_at": [
+   "own GIS site: public ArcGIS account minaspol",
    "https://svak.dimosvolos.gr/wp-content/uploads/2023/11/Π2.pdf",
    "https://svak.dimosvolos.gr/wp-content/uploads/2023/11/Π4.pdf",
    "https://svak.dimosvolos.gr/wp-content/uploads/2023/08/Π6.pdf",
@@ -367,6 +383,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.arta.gr/diavoulefsi-sap/",
    "https://www.arta.gr/wp-content/uploads/2023/11/231_Π1_Arta_f.pdf (all 202 pages: photos)",
    "https://www.arta.gr/wp-content/uploads/2023/11/Π2_ΣΑΠ_Arta.pdf (all 244 pages: ramp and crossing standards)"
@@ -412,6 +429,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://ioannina.gr/ page 'Κινητικότητα στην πόλη μας' (all documents listed)",
    "search: ΣΒΑΚ Ιωάννινα χάρτης πλάτη πεζοδρομίων τεχνική έκθεση Α"
   ],
@@ -441,6 +459,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "https://spatialdatadhmoskarditsas.nextgis.com/ (refuses automated reading; the catalogue lists crossings and pedestrian streets, no widths)",
    "search: ΣΒΑΚ Δήμου Καρδίτσας ΣΤΑΔΙΟ 2 πλάτη πεζοδρομίων",
    "https://dimoskarditsas.gov.gr/ (three direct tries, the site closed the connection each time)",
@@ -454,7 +473,7 @@
   "municipality_el": "Λαρισαίων",
   "regional_unit": "Larissa",
   "population_2021": 164381,
-  "status": "nothing found",
+  "status": "ready",
   "sources": [
    {
     "title": "Accessibility plan, consultation notice",
@@ -470,9 +489,25 @@
     "terms": "none found",
     "checked": "page read",
     "note": "Says sidewalk and carriageway widths are recorded at chosen points on the main walking routes. The study itself was not found online."
+   },
+   {
+    "title": "Streets («ΟΔΟΙ»), municipal map server",
+    "url": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2",
+    "page": null,
+    "kind": "map layer",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "personal and non-commercial use; written consent for other use (https://www.larissa.gov.gr/en/terms-of-use/)",
+    "checked": "opened",
+    "note": "Road width on 262 km, both sidewalks on 231 km, of which 105 km are also marked as having no sidewalk. No description, no survey date, and no word on which sidewalk is on which side. On the map since 2026-12-26, built with scripts/build_larissa.py."
    }
   ],
   "looked_at": [
+   "own GIS site: http://gis.larissa-dimos.gr/poleodom/",
    "https://www.larissa.gov.gr/images/dataold/pdf/fakeloskyklof_meleth.pdf (2016 study brief, no widths)",
    "http://gis.larissa-dimos.gr/poleodom/ (city plan viewer behind a terms page, no widths seen)",
    "search: ΣΒΑΚ Λάρισας πλάτη πεζοδρομίων",
@@ -483,9 +518,7 @@
    "council decisions DS-0526-2018 and DE-0749-2024 on www.larissa-dimos.gr: the site could not be read",
    "second search: Λαρισαίων ΣΑΠ ανάδοχος παραδοτέο Π1; ΣΑΠ έγκριση δημοτική επιτροπή; Λάρισα ΣΒΑΚ πλάτος πεζοδρομίου; Λάρισα gis ρυμοτομικό οικοδομικά τετράγωνα"
   ],
-  "needs_host": [
-   "larissa.gov.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -523,6 +556,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://dimoschalkideon.gr/wp-content/uploads/2024/07/Site-Παραδοτέο-Π2.pdf (smart crossings, no widths)",
    "search: ΣΒΑΚ Χαλκίδας παραδοτέο 2 πλάτη πεζοδρομίων",
    "search: Σχέδιο Αστικής Προσβασιμότητας Χαλκιδέων",
@@ -541,6 +575,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: public ArcGIS account of the municipality, but the layers need a login: left alone",
    "https://trikalacity.gr/wp-content/uploads/2023/10/Διαβούλευση_2023_HQ.pdf (no widths)",
    "https://dialogos.trikalacity.gr/wp-content/uploads/2019/07/Teuxos_Diavouleusis_Final.pdf (no widths)",
    "search: ΣΒΑΚ Τρίκαλα ανάλυση υφιστάμενης κατάστασης",
@@ -560,6 +595,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (links on aigialeia.eu and the public ArcGIS catalogue)",
    "https://gnomip.gr/ news of 2025-06-25: accessibility plan finished, reports sidewalk condition shares, no widths, no document",
    "search: ΣΒΑΚ Αιγιαλείας",
    "search: Σχέδιο Αστικής Προσβασιμότητας Αιγιαλείας Π.1",
@@ -577,6 +613,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://cityofpyrgos.gr/dimos-pyrgoy-schedio-astikis-prosvasimotitas-sap-pes-ti-gnomi-soy/ (questionnaire only)",
    "search: ΣΒΑΚ Δήμου Πύργου πλάτη πεζοδρομίων (city plan chapter A10 appeared, not read)",
    "cityofpyrgos.gr: local plan, chapter A10, 2024 (whole text read, no widths)",
@@ -594,6 +631,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://preveza.gr/wp-content/uploads/2024/02/ATT00032.pdf (regional road works budget, no widths)",
    "European catalogue: 'Ρυμοτομικό Σχέδιο Δήμου Πρέβεζας', a zip on data.gov.gr, CC BY 4.0, not opened because that site refuses automated reading",
    "search: Πρέβεζα ΣΒΑΚ ΣΑΠ πλάτος πεζοδρομίων",
@@ -613,6 +651,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: http://79.129.79.97/webgis/ (linked from the homepage; could not be reached from here)",
    "search: ΣΒΑΚ Λεβαδέων πλάτος πεζοδρομίων",
    "search: Λεβαδέων Σχέδιο Αστικής Προσβασιμότητας",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
@@ -631,6 +670,7 @@
   "status": "unreachable",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://igoumenitsa.gr/sxedio-astikis-prosvasimotitas-dimou-igoumenitsas/ (accessibility plan notice, no documents)",
    "search: ΣΒΑΚ Ηγουμενίτσας (a study of the 6th planning unit appeared, not read)",
    "igoumenitsa.gr: strategic study of the 6th planning unit, 2025 (whole text read, no widths)",
@@ -649,6 +689,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://kede.gr/oloklirothike-to-schedio-astikis-prosvasimotitas-tou-dimou-delfon/ (accessibility plan finished, no document linked)",
    "search: Άμφισσα ΣΑΠ Π1 Π2 ΣΒΑΚ (an Amfissa traffic study presentation on old.dimosdelfon.gr appeared, not read)",
    "old.dimosdelfon.gr: summary of the traffic study for Amfissa (rules by width, no widths per street)",
@@ -670,6 +711,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: ΣΒΑΚ Καρπενησίου",
    "search: Καρπενησίου Σχέδιο Αστικής Προσβασιμότητας",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",

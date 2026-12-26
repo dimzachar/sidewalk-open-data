@@ -1,0 +1,136 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Agioi Anargyroi-Kamatero",
+  "el": "των Αγίων Αναργύρων-Καματερού"
+ },
+ "map": {
+  "file": "agioi-anargyroi-kamatero",
+  "start": [
+   [
+    38.0478,
+    23.7179
+   ],
+   14
+  ],
+  "bounds": [
+   [
+    38.012,
+    23.692
+   ],
+   [
+    38.069,
+    23.736
+   ]
+  ],
+  "views": [
+   "walk",
+   "road"
+  ],
+  "walk_classes": "half",
+  "surveyed": "2022",
+  "tools": [],
+  "about": "agioi-anargyroi-kamatero",
+  "source": "agioi-anargyroi-kamatero",
+  "download": "agioi-anargyroi-kamatero"
+ },
+ "text": {
+  "area.agioi-anargyroi-kamatero": {
+   "en": "Agioi Anargyroi-Kamatero",
+   "el": "Άγιοι Ανάργυροι-Καματερό"
+  },
+  "headline.agioi-anargyroi-kamatero": {
+   "en": "On the streets surveyed in Agioi Anargyroi-Kamatero, {n}% of sidewalks are under 1.5 m wide or missing",
+   "el": "Στους δρόμους των Αγίων Αναργύρων-Καματερού που αποτυπώθηκαν, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.agioi-anargyroi-kamatero": {
+   "en": "The widths come from two maps in the municipality’s mobility plan, in a file of November 2022. Road widths cover the main streets. Sidewalk widths cover only a few chosen streets. Both are given in classes. The maps are pictures, so some streets could not be read and are unknown.",
+   "el": "Τα πλάτη προέρχονται από δύο χάρτες του ΣΒΑΚ του δήμου, σε αρχείο του Νοεμβρίου 2022. Τα πλάτη οδοστρώματος καλύπτουν τους κεντρικούς δρόμους. Τα πλάτη πεζοδρομίων καλύπτουν μόνο λίγους επιλεγμένους δρόμους. Όλα δίνονται σε κατηγορίες. Οι χάρτες είναι εικόνες, γι’ αυτό μερικοί δρόμοι δεν μπόρεσαν να διαβαστούν και είναι άγνωστοι."
+  },
+  "from.agioi-anargyroi-kamatero": {
+   "en": "<b><a href=\"https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf\">Mobility plan, Municipality of Agioi Anargyroi-Kamatero</a>, stage 2.</b> The map on PDF page 29 shows the road width class of the main streets, and the map on page 31 the sidewalk width class on each side of chosen streets. The site says “all rights reserved” and names no licence.",
+   "el": "<b><a href=\"https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf\">ΣΒΑΚ, Δήμος Αγίων Αναργύρων-Καματερού</a>, στάδιο 2.</b> Ο χάρτης στη σελίδα 29 του PDF δείχνει την κατηγορία πλάτους οδοστρώματος των κεντρικών δρόμων, και ο χάρτης στη σελίδα 31 την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά επιλεγμένων δρόμων. Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια."
+  },
+  "read.agioi-anargyroi-kamatero_part": {
+   "en": "<b>Only chosen streets were measured.</b> Sidewalks were measured on a few of them, mainly around the centre of Kamatero and on main roads. All other sidewalks are unknown.",
+   "el": "<b>Μετρήθηκαν μόνο επιλεγμένοι δρόμοι.</b> Πεζοδρόμια μετρήθηκαν σε λίγους από αυτούς, κυρίως γύρω από το κέντρο του Καματερού και σε κεντρικούς δρόμους. Όλα τα άλλα πεζοδρόμια είναι άγνωστα."
+  },
+  "read.agioi-anargyroi-kamatero_island": {
+   "en": "<b>Where an island divides the road, the plan gives the width of each direction</b>, not of the two together. This holds for long parts of Dimokratias, Filis and Thivon avenues and Georgiou Papandreou street.",
+   "el": "<b>Όπου υπάρχει διαχωριστική νησίδα, το σχέδιο δίνει το πλάτος κάθε κατεύθυνσης</b>, όχι και των δύο μαζί. Αυτό ισχύει σε μεγάλα τμήματα των λεωφόρων Δημοκρατίας, Φυλής και Θηβών και της οδού Γεωργίου Παπανδρέου."
+  },
+  "read.agioi-anargyroi-kamatero_picture": {
+   "en": "<b>The widths were read from a picture</b> by a program that compares colours. On test maps drawn the same way, where the answer was known, more than 97% of the readings were right. What could not be read is unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα</b> από πρόγραμμα που συγκρίνει χρώματα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, πάνω από το 97% των αναγνώσεων ήταν σωστό. Ό,τι δεν μπόρεσε να διαβαστεί είναι άγνωστο."
+  },
+  "read.agioi-anargyroi-kamatero_missing": {
+   "en": "<b>Unknown for Agioi Anargyroi-Kamatero:</b> the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για τους Αγίους Αναργύρους-Καματερό:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.agioi-anargyroi-kamatero": {
+   "en": "Widths: Municipality of Agioi Anargyroi-Kamatero, mobility plan, stage 2, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Αγίων Αναργύρων-Καματερού, ΣΒΑΚ, στάδιο 2, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.agioi-anargyroi-kamatero",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.agioi-anargyroi-kamatero_part",
+   "read.agioi-anargyroi-kamatero_island",
+   "read.agioi-anargyroi-kamatero_picture",
+   "read.agioi-anargyroi-kamatero_missing"
+  ]
+ },
+ "sources": {
+  "agioi-anargyroi-kamatero": {
+   "title": "Mobility plan of the Municipality of Agioi Anargyroi-Kamatero, stage 2, maps 6 and 7 (PDF pages 29 and 31)",
+   "title_el": "ΣΒΑΚ Δήμου Αγίων Αναργύρων-Καματερού, στάδιο 2, χάρτες 6 και 7 (σελίδες 29 και 31 του PDF)",
+   "url": "https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf",
+   "published": "2022-11"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Main streets of Agioi Anargyroi-Kamatero. Road widths on most of them, sidewalk widths on a few chosen streets.",
+    "el": "Κεντρικοί δρόμοι των Αγίων Αναργύρων-Καματερού. Πλάτη οδοστρώματος στους περισσότερους, πλάτη πεζοδρομίων σε λίγους επιλεγμένους δρόμους."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site says “all rights reserved” and names no licence. Only the width classes are used, with credit to the municipality.",
+    "el": "Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Agioi Anargyroi-Kamatero, mobility plan, stage 2. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Αγίων Αναργύρων-Καματερού, ΣΒΑΚ, στάδιο 2. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "agioi-anargyroi-kamatero-survey"
+   }
+  },
+  "sources": {
+   "agioi-anargyroi-kamatero-survey": {
+    "from": "agioi-anargyroi-kamatero",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. On test maps with known answers, more than 97% of the readings were right. A street that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, πάνω από το 97% των αναγνώσεων ήταν σωστό. Ένας δρόμος που δεν μπόρεσε να διαβαστεί είναι άγνωστος."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Agioi Anargyroi-Kamatero mobility plan": "https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf"
+ }
+}
