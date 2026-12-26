@@ -82,7 +82,7 @@ def test_the_nearest_street_opens_and_the_location_is_not_sent(visit, town):
     assert 'nearest street on the map' in page.inner_text('#near-note') and TEXT['near.unknown_width']['en'] not in page.inner_text('#near-note')
     assert int(re.search(r'about (\d+) m', page.inner_text('#near-note'))[1]) <= 1
     assert page.locator('.you').count() == 1 and page.is_enabled('#near-go')
-    files = {f"{TOWNS[t].get('file', '-')}{e}.json" for t in TOWNS for e in ['', '-names', *(f'-{n}' for n in TOWNS[t].get('parts', ()))]} | {'street-squares.json'}
+    files = {f"{TOWNS[t].get('file', '-')}{e}.json" for t in TOWNS for e in ['', '-names', *(f'-{n}' for n in TOWNS[t].get('parts', ()))]} | {f'about-{t}.json' for t in TOWNS} | {'street-squares.json', 'base.json'}
     assert {u.removeprefix(page.site) for u in sent} <= files       # whole towns only: no coordinate, and no square of the map
     assert not page.evaluate("Object.keys(localStorage).length") and not page.problems
 

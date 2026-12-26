@@ -1,5 +1,8 @@
-"""Run the built site as Cloudflare would: the real Worker and local databases. Build first with `npm run build`."""
-import json, os, shutil, signal, socket, subprocess, sys, time, urllib.request
+"""Run the built site as Cloudflare would: the real Worker and local databases. Build first with `npm run build`.
+
+The tests run side by side (see pytest.ini). Each process starts a site of its own, with databases of its own.
+"""
+import fcntl, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
@@ -8,6 +11,14 @@ ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))      # so that every test can import them, such as town_files
 DATABASES = {'reports': 'REPORTS-sidewalk-map', 'backups': 'BACKUPS-sidewalk-map'}
 _direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+def _link(a, b):
+    """The same file under a second name, so that no copy is made. Only possible on the same disk."""
+    try: os.link(a, b)
+    except OSError: shutil.copy2(a, b)
+
+def _free(port):
+    with socket.socket() as s: return s.connect_ex(('127.0.0.1', port)) != 0
 
 def choose(page, town):
     """Open a town as a visitor does, from the list under the search box."""
@@ -20,6 +31,11 @@ def find(page, street):
     for _ in range(at): page.press('#town', 'ArrowDown')
     page.press('#town', 'Enter')
     page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
+
+def views(page):
+    """The views the page offers, by the names in the "views" of a town. Ask with <=, as in {'walk', 'fix'} <= views(page), so that a later view breaks nothing.
+    test_towns.py checks that every town offers exactly the views it has data for."""
+    return set(page.locator('.views button:visible').evaluate_all('v => v.map(b => b.id.slice(2))'))
 
 class Site:
     def __init__(self, url): self.url = url
@@ -41,23 +57,32 @@ class Site:
 @pytest.fixture(scope='session')
 def site(tmp_path_factory):
     assert (ROOT / '.cloudflare/output').exists(), 'run `npm run build` first'
-    shutil.rmtree(ROOT / '.cloudflare/state', ignore_errors=True)      # start with empty local databases
-    with socket.socket() as s:
-        s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]
+    # a folder that looks like this one, but with empty local databases: a second site in the same folder would share them
+    home = tmp_path_factory.mktemp('home'); (home / '.cloudflare').mkdir()
+    for f in ROOT.iterdir():
+        if f.name not in ('.cloudflare', '.git'): (home / f.name).symlink_to(f)
+    shutil.copytree(ROOT / '.cloudflare/output', home / '.cloudflare/output', copy_function=_link)      # Cloudflare's tool refuses a symbolic link here
     log = tmp_path_factory.mktemp('site') / 'log'
-    p = subprocess.Popen(['npx', '--no-install', 'vp', 'preview', '--host', '127.0.0.1', '--port', str(port), '--strictPort'], cwd=ROOT,
-                         stdout=log.open('w'), stderr=subprocess.STDOUT, start_new_session=True)
-    try:
+    # the sites start one after the other, because each looks for free ports, also one for its debugger. A list of running sites of its own keeps their databases apart
+    with open(Path(tempfile.gettempdir()) / 'sidewalk-tests.lock', 'w') as turn:
+        fcntl.flock(turn, fcntl.LOCK_EX)
+        port = next(n for n in range(8700, 9200) if _free(n))
+        p = subprocess.Popen(['npx', '--no-install', 'vp', 'preview', '--host', '127.0.0.1', '--port', str(port), '--strictPort'], cwd=home,
+                             env={**os.environ, 'CLOUDFLARE_DEV_REGISTRY_PATH': str(home / 'registry')},
+                             stdout=log.open('w'), stderr=subprocess.STDOUT, start_new_session=True)
         site = Site(f'http://127.0.0.1:{port}/')
         for _ in range(120):
             try: site.get(''); break
-            except OSError: time.sleep(.5)
-            assert p.poll() is None, log.read_text()
+            except OSError: time.sleep(.25)
+            if p.poll() is not None: break
+    try:
+        assert p.poll() is None, log.read_text()
         for name in DATABASES:
             for f in sorted((ROOT / 'migrations' / name).glob('*.sql')): site.sql(name, f.read_text(encoding='utf8'))
         yield site
     finally:
-        if p.poll() is None: os.killpg(p.pid, signal.SIGTERM)
+        if p.poll() is None: os.killpg(p.pid, signal.SIGTERM); p.wait()
+        shutil.rmtree(home)      # removes the links, never what they point to
 
 @pytest.fixture(scope='session')
 def browser():
@@ -80,3 +105,8 @@ def visit(browser, site):
         return page
     yield go
     for c in contexts: c.close()
+
+def pytest_collection_modifyitems(items):
+    """SHARD=2/3 runs the second of three equal parts, so that GitHub can share the tests between machines."""
+    if os.environ.get('SHARD'):
+        part, parts = map(int, os.environ['SHARD'].split('/')); items[:] = items[part - 1::parts]
