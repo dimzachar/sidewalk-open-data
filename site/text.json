@@ -749,6 +749,12 @@
  "surface.unknown": {
   "en": "unknown surface",
   "el": "άγνωστη επιφάνεια"},
+ "walk.one": {
+  "en": "One sidewalk",
+  "el": "Ένα πεζοδρόμιο"},
+ "walk.other": {
+  "en": "The other sidewalk",
+  "el": "Το άλλο πεζοδρόμιο"},
  "walk.north": {
   "en": "North sidewalk",
   "el": "Βόρειο πεζοδρόμιο"},
@@ -872,6 +878,12 @@
  "survey.2022.letters": {
   "en": "Mobility plan of November 2022",
   "el": "ΣΒΑΚ, Νοέμβριος 2022"},
+ "survey.map.exact": {
+  "en": "The municipality’s own map, survey date not stated",
+  "el": "Χάρτης του δήμου, η ημερομηνία αποτύπωσης δεν αναφέρεται"},
+ "survey.neither_map": {
+  "en": "<b>Neither sidewalk reaches 1.50 m</b> in the municipality’s map, before counting any obstacle.",
+  "el": "<b>Κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b> στον χάρτη του δήμου, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
  "survey.mean": {
   "en": "{w} m on average, kerb to kerb",
   "el": "{w} μ. κατά μέσο όρο, από κράσπεδο σε κράσπεδο"},
@@ -896,6 +908,9 @@
  "side_check.contradicted": {
   "en": "<b>The two sides may be swapped here.</b> The municipality’s maps of kerbs, sidewalks and city blocks show the wider sidewalk on the other side.",
   "el": "<b>Οι δύο πλευρές μπορεί εδώ να είναι αντίστροφα.</b> Οι χάρτες του δήμου για κράσπεδα, πεζοδρόμια και οικοδομικά τετράγωνα δείχνουν το φαρδύτερο πεζοδρόμιο στην άλλη πλευρά."},
+ "side_check.not_stated": {
+  "en": "<b>The source does not say which side each sidewalk is on.</b>",
+  "el": "<b>Η πηγή δεν λέει σε ποια πλευρά είναι το κάθε πεζοδρόμιο.</b>"},
  "side_check.unchecked": {
   "en": "<b>Which side is which is not confirmed.</b> The two widths may be swapped: no other map could show it for this stretch.",
   "el": "<b>Δεν έχει επιβεβαιωθεί ποια πλευρά είναι ποια.</b> Τα δύο πλάτη μπορεί να είναι αντίστροφα: κανένας άλλος χάρτης δεν μπόρεσε να το δείξει για αυτό το τμήμα."},
@@ -1241,7 +1256,7 @@
  "open.field.lon": {"en": "Longitude of the middle of the stretch.", "el": "Γεωγραφικό μήκος του μέσου του τμήματος."},
  "open.field.stretch_id": {"en": "The id of the stretch in the other table.", "el": "Το id του τμήματος στον άλλο πίνακα."},
  "open.field.part": {"en": "What was measured. Never mix parts in one average.", "el": "Τι μετρήθηκε. Μην ανακατεύετε διαφορετικά μέρη στον ίδιο μέσο όρο."},
- "open.field.side": {"en": "left or right, for sidewalks only.", "el": "left (αριστερά) ή right (δεξιά), μόνο για πεζοδρόμια."},
+ "open.field.side": {"en": "left or right, for sidewalks only. Blank for a sidewalk when the source does not say which side it is on.", "el": "left (αριστερά) ή right (δεξιά), μόνο για πεζοδρόμια. Κενό για πεζοδρόμιο όταν η πηγή δεν λέει σε ποια πλευρά είναι."},
  "open.field.side_faces": {"en": "Compass side of that sidewalk.", "el": "Προς ποιο σημείο του ορίζοντα είναι αυτό το πεζοδρόμιο."},
  "open.field.state": {"en": "existing is the street as it was on the date. planned is a proposal or a legal line that may never be built.", "el": "existing: ο δρόμος όπως ήταν στην ημερομηνία. planned: πρόταση ή θεσμοθετημένη γραμμή που μπορεί να μην υλοποιηθεί ποτέ."},
  "open.field.kind": {"en": "How the figure came about. Compare towns only within one kind.", "el": "Πώς προέκυψε η τιμή. Συγκρίνετε πόλεις μόνο μέσα στο ίδιο είδος."},
