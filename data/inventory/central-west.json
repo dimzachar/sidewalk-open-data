@@ -1,0 +1,600 @@
+[
+ {
+  "municipality": "Lamia",
+  "municipality_el": "Λαμιέων",
+  "regional_unit": "Fthiotida",
+  "population_2021": 66472,
+  "status": "ready",
+  "sources": [
+   {
+    "title": "Accessibility plan, deliverable 1, map 10: sidewalk widths in the intervention area",
+    "url": "https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf",
+    "page": "152 (PDF)",
+    "kind": "accessibility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "2023-06",
+    "terms": "Site terms: non-commercial use and reproduction allowed if the result is freely available and names the source; other use needs written permission",
+    "checked": "opened",
+    "note": "One line per block side, about 39 km, in classes: none, under 1.5, 1.5-2.1, 2.1-3, over 3 m, and pedestrian streets. Printed EGSA '87 grid, scale 1:15,000. Central Lamia and the axes to it, not the whole town. scripts/extract_study.py finds the map but misses the two middle classes."
+   },
+   {
+    "title": "Accessibility plan, deliverable 2: proposed sidewalks by street and side",
+    "url": "https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%202_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf",
+    "page": "21-92 (PDF)",
+    "kind": "accessibility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2023-09",
+    "terms": "Same site terms",
+    "checked": "opened",
+    "note": "Proposed widths only, in tables per route, street, side and from/to street."
+   }
+  ],
+  "looked_at": [
+   "https://svak.lamia-city.gr/ (mobility plan site: no deliverables)",
+   "search: ΣΒΑΚ Δήμου Λαμιέων παραδοτέα",
+   "search: Λαμία ΣΑΠ Παράρτημα Χαρτών"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Thiva",
+  "municipality_el": "Θηβαίων",
+  "regional_unit": "Viotia",
+  "population_2021": 32521,
+  "status": "to open",
+  "sources": [
+   {
+    "title": "Mobility plan, maps, sheet X.5: road network characteristics of sample areas",
+    "url": "https://thiva.sump.gr/wp-content/uploads/2018/01/ilovepdf_merged.pdf",
+    "page": "sheet X.5",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "unknown",
+    "date": "2021-08",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Legend has carriageway width and sidewalk width, with example values 5.70 and 1.00 written as numbers. Scale 1:4,000. Sample areas only. Vector or picture not yet known."
+   },
+   {
+    "title": "Mobility plan, technical report: table 3-9 sidewalk widths, appendix VI",
+    "url": "https://thiva.sump.gr/wp-content/uploads/2018/01/ilovepdf_merged-1.pdf",
+    "page": "51, 92",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "unknown",
+    "date": "2021-08",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "The text reader stops before the values."
+   },
+   {
+    "title": "Architectural competition, information booklet",
+    "url": "https://thiva.gr/wp-content/uploads/2022/07/Bteyxos.pdf",
+    "page": "24-26",
+    "kind": "other study",
+    "covers": [
+     "street",
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2022-03",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Rounded widths of about seven streets in the south entrance area."
+   }
+  ],
+  "looked_at": [
+   "https://thiva.gr/category/sap/ (accessibility plan finished in 2024, no document linked)"
+  ],
+  "needs_host": [
+   "thiva.sump.gr",
+   "thiva.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Agrinio",
+  "municipality_el": "Αγρινίου",
+  "regional_unit": "Aitoloakarnania",
+  "population_2021": 88971,
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks",
+    "url": "https://gis.agrinio.gov.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=agriniovec%3Atsp_pol_ot&outputFormat=csv",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "CC BY 4.0, in the European data catalogue (data.europa.eu)",
+    "checked": "opened",
+    "note": "3,617 blocks. Rough test: blocks stand on both sides of about 175 km of streets, median distance 9.5 m. Planned, not today's width."
+   },
+   {
+    "title": "Legal street and building lines",
+    "url": "https://gis.agrinio.gov.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=agriniovec%3Atsp_pol_poleodomiki_grammi&outputFormat=csv",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "CC BY 4.0, in the European data catalogue (data.europa.eu)",
+    "checked": "opened",
+    "note": "21,596 lines."
+   },
+   {
+    "title": "Mobility plan, deliverables",
+    "url": "https://1n2web.gr/svak/2021/07/29/%ce%b4%ce%b7%ce%bc%ce%bf%cf%83%ce%af%ce%b5%cf%85%cf%83%ce%b7-%ce%b1-%cf%80%ce%b1%cf%81%ce%b1%ce%b4%ce%bf%cf%84%ce%ad%ce%bf%cf%85-%cf%83%ce%b2%ce%b1%ce%ba-%ce%b4%ce%ae%ce%bc%ce%bf%cf%85-%ce%b1%ce%b3/",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "text",
+    "date": "2021",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "No width table or width map found in the text read of the report, its annexes and drawings Y-1 and Y-2. The report's last part was not read."
+   }
+  ],
+  "looked_at": [
+   "https://gis.agrinio.gov.gr/geoserver/ road layers: no width field in v_roa_lin_odiko_diktyo_agrinio, roa_lin_odiko_diktyo_dmeo, roa_lin_diaplatynsi_yfistameni"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Messolonghi",
+  "municipality_el": "Ιεράς Πόλεως Μεσολογγίου",
+  "regional_unit": "Aitoloakarnania",
+  "population_2021": 31944,
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks",
+    "url": "https://gis.messolonghi.gov.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mesvec%3Atsp_pol_ot&outputFormat=csv",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "CC BY 4.0, in the European data catalogue (data.europa.eu)",
+    "checked": "opened",
+    "note": "1,279 blocks, Messolonghi, Aitoliko and other settlements. Rough test: blocks stand on both sides of about 66 km of streets, median distance 9.9 m. Planned, not today's width."
+   },
+   {
+    "title": "Legal street lines, Aitoliko",
+    "url": "https://gis.messolonghi.gov.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mesvec%3Atsp_lin_rymotomikes_grammes&outputFormat=csv",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "CC BY 4.0, in the European data catalogue (data.europa.eu)",
+    "checked": "opened",
+    "note": "361 lines, Aitoliko only."
+   },
+   {
+    "title": "Mobility plan, presentation of measures",
+    "url": "https://messolonghi.gov.gr/wp-content/uploads/2020/07/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%9C%CE%AD%CF%84%CF%81%CE%B1-%CE%9C%CE%B5%CF%83%CE%BF%CE%BB%CF%8C%CE%B3%CE%B3%CE%B9.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2020-04",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Lane and sidewalk widths along the Nafpaktou-Papadiamantopoulou axis, under proposed measures."
+   }
+  ],
+  "looked_at": [
+   "https://messolonghi.gov.gr/ accessibility plan notice, 2023: links only a questionnaire",
+   "https://gis.messolonghi.gov.gr/geoserver/ roa_lin_odiko_diktyo: no width field"
+  ],
+  "needs_host": [
+   "messolonghi.gov.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Volos",
+  "municipality_el": "Βόλου",
+  "regional_unit": "Magnisia",
+  "population_2021": 138865,
+  "status": "to open",
+  "sources": [
+   {
+    "title": "Mobility plan, deliverable 5: existing traffic conditions and GIS maps",
+    "url": "https://svak.dimosvolos.gr/wp-content/uploads/2023/11/Π5.pdf",
+    "page": "40",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "unknown",
+    "date": "2021-08",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Page 40 lists lane, sidewalk and median width among the recorded attributes. No measured values in the text read; the maps are not seen yet."
+   }
+  ],
+  "looked_at": [
+   "https://svak.dimosvolos.gr/wp-content/uploads/2023/11/Π2.pdf",
+   "https://svak.dimosvolos.gr/wp-content/uploads/2023/11/Π4.pdf",
+   "https://svak.dimosvolos.gr/wp-content/uploads/2023/08/Π6.pdf",
+   "https://svak.dimosvolos.gr/wp-content/uploads/2023/08/Π10.pdf",
+   "search: Σχέδιο Αστικής Προσβασιμότητας Δήμου Βόλου Π.1"
+  ],
+  "needs_host": [
+   "svak.dimosvolos.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Arta",
+  "municipality_el": "Αρταίων",
+  "regional_unit": "Arta",
+  "population_2021": 41633,
+  "status": "to open",
+  "sources": [
+   {
+    "title": "Accessibility plan, deliverable 1",
+    "url": "https://www.arta.gr/wp-content/uploads/2023/11/1_Π1_Arta_f.pdf",
+    "page": "79, 104",
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": "2023-07",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Road network at p.79 and site surveys from p.104 are past the text reader's limit. No width is named in the part read."
+   }
+  ],
+  "looked_at": [
+   "https://www.arta.gr/diavoulefsi-sap/",
+   "https://www.arta.gr/wp-content/uploads/2023/11/231_Π1_Arta_f.pdf (photos)",
+   "https://www.arta.gr/wp-content/uploads/2023/11/Π2_ΣΑΠ_Arta.pdf (first part: ramp and crossing standards)"
+  ],
+  "needs_host": [
+   "www.arta.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Ioannina",
+  "municipality_el": "Ιωαννιτών",
+  "regional_unit": "Ioannina",
+  "population_2021": 113094,
+  "status": "summary only",
+  "sources": [
+   {
+    "title": "Mobility plan, final version",
+    "url": "https://www.ioannina.gr/old/wp-content/uploads/2019/07/ΤΕΛΙΚΗ-ΕΚΔΟΣΗ-ΣΒΑΚ.pdf",
+    "page": "16",
+    "kind": "mobility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2019",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "One total: 9 km of sidewalks of adequate width."
+   },
+   {
+    "title": "Mobility plan, technical specification",
+    "url": "https://typos-i.gr/storage/app/media/uploaded-files/SVAK.pdf",
+    "page": "26-27",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2017-04",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Asks for map A-2 with street and sidewalk widths. The map itself was not found online."
+   }
+  ],
+  "looked_at": [
+   "https://ioannina.gr/ page 'Κινητικότητα στην πόλη μας' (all documents listed)",
+   "search: ΣΒΑΚ Ιωάννινα χάρτης πλάτη πεζοδρομίων τεχνική έκθεση Α"
+  ],
+  "needs_host": [
+   "www.ioannina.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Patras",
+  "municipality_el": "Πατρέων",
+  "regional_unit": "Achaia",
+  "population_2021": 211593,
+  "status": "unreachable",
+  "sources": [
+   {
+    "title": "Road network of the Municipality of Patras (2023 and later)",
+    "url": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/",
+    "page": null,
+    "kind": "open data",
+    "covers": [],
+    "form": "data",
+    "date": null,
+    "terms": "CC BY 4.0, in the European data catalogue (data.europa.eu)",
+    "checked": "search result only",
+    "note": "The service did not answer the web reader. The European catalogue lists GeoJSON files, last changed November 2026, but links only to data.gov.gr, which refuses automated reading. Whether it has a width field is unknown."
+   },
+   {
+    "title": "Mobility plan, stage 2: existing conditions",
+    "url": "https://e-patras.gr/sites/default/files/2025-07/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202.%20%CE%91%CE%BD%CE%AC%CE%BB%CF%85%CF%83%CE%B7%20%CF%84%CE%B7%CF%82%20%CF%85%CF%86%CE%B9%CF%83%CF%84%CE%AC%CE%BC%CE%B5%CE%BD%CE%B7%CF%82%20%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7%CF%82%20%CE%BA%CE%B1%CE%B9%20%CE%BA%CE%B1%CF%84%CE%AC%CF%81%CF%84%CE%B9%CF%83%CE%B7%20%CF%83%CE%B5%CE%BD%CE%B1%CF%81%CE%AF%CF%89%CE%BD.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": "2024",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "No widths in pages 1-80; the rest is past the text reader's limit."
+   },
+   {
+    "title": "Charging plan, deliverable 1a",
+    "url": "https://e-patras.gr/sites/default/files/2022-03/%CE%A0%CE%AC%CF%84%CF%81%CE%B1%20-%20%CE%A0%CE%B1%CF%81%CE%B1%CE%B4%CE%BF%CF%84%CE%AD%CE%BF%201%CE%B1.pdf",
+    "page": "168-175",
+    "kind": "other study",
+    "covers": [],
+    "form": "unknown",
+    "date": "2022-02",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Chapters on the road network (p.168) and on walking (p.171) not read yet."
+   }
+  ],
+  "looked_at": [
+   "search: Σχέδιο Αστικής Προσβασιμότητας Δήμου Πατρέων Π1 Π2"
+  ],
+  "needs_host": [
+   "gissrvweb.geopatras.gr",
+   "e-patras.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Karditsa",
+  "municipality_el": "Καρδίτσας",
+  "regional_unit": "Karditsa",
+  "population_2021": 56641,
+  "status": "unreachable",
+  "sources": [
+   {
+    "title": "Mobility plan, stage 4",
+    "url": "https://dimoskarditsas.gov.gr/wp-content/uploads/2021/01/%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F-4_%CE%A3%CE%92%CE%91%CE%9A-%CE%94%CE%97%CE%9C%CE%9F%CE%A5-%CE%9A%CE%91%CE%A1%CE%94%CE%99%CE%A4%CE%A3%CE%91%CE%A3.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "The site did not answer the web reader. An earlier stage with existing conditions was not found."
+   }
+  ],
+  "looked_at": [
+   "https://spatialdatadhmoskarditsas.nextgis.com/ (refuses automated reading; the catalogue lists crossings and pedestrian streets, no widths)",
+   "search: ΣΒΑΚ Δήμου Καρδίτσας ΣΤΑΔΙΟ 2 πλάτη πεζοδρομίων"
+  ],
+  "needs_host": [
+   "dimoskarditsas.gov.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Larissa",
+  "municipality_el": "Λαρισαίων",
+  "regional_unit": "Larissa",
+  "population_2021": 164381,
+  "status": "nothing found",
+  "sources": [
+   {
+    "title": "Accessibility plan, consultation notice",
+    "url": "https://larissa.gov.gr/images/data_new/DELTIA_TYPOY/2024/241121-diavouleysi-sap.pdf",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2024-11",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Says sidewalk and carriageway widths are recorded at chosen points on the main walking routes. The study itself was not found online."
+   }
+  ],
+  "looked_at": [
+   "https://www.larissa.gov.gr/images/dataold/pdf/fakeloskyklof_meleth.pdf (2016 study brief, no widths)",
+   "http://gis.larissa-dimos.gr/poleodom/ (city plan viewer behind a terms page, no widths seen)",
+   "search: ΣΒΑΚ Λάρισας πλάτη πεζοδρομίων",
+   "search: Λάρισα ΣΑΠ παραδοτέο Π.1 Π.2"
+  ],
+  "needs_host": [
+   "larissa.gov.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Chalkida",
+  "municipality_el": "Χαλκιδέων",
+  "regional_unit": "Evia",
+  "population_2021": 108313,
+  "status": "nothing found",
+  "sources": [
+   {
+    "title": "Mobility plan, action plan",
+    "url": "https://dimoschalkideon.gr/wp-content/uploads/2026/02/Σχέδιο-Δράσης_ΣΒΑΚ-Δημου-ΧΑΛΚΙΔΕΩΝ-1.pdf",
+    "page": "28",
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "text",
+    "date": null,
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Width targets only. It cites deliverable 2, existing conditions, which was not found online."
+   }
+  ],
+  "looked_at": [
+   "https://dimoschalkideon.gr/wp-content/uploads/2024/07/Site-Παραδοτέο-Π2.pdf (smart crossings, no widths)",
+   "search: ΣΒΑΚ Χαλκίδας παραδοτέο 2 πλάτη πεζοδρομίων",
+   "search: Σχέδιο Αστικής Προσβασιμότητας Χαλκιδέων"
+  ],
+  "needs_host": [
+   "dimoschalkideon.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Trikala",
+  "municipality_el": "Τρικκαίων",
+  "regional_unit": "Trikala",
+  "population_2021": 78508,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://trikalacity.gr/wp-content/uploads/2023/10/Διαβούλευση_2023_HQ.pdf (no widths)",
+   "https://dialogos.trikalacity.gr/wp-content/uploads/2019/07/Teuxos_Diavouleusis_Final.pdf (no widths)",
+   "search: ΣΒΑΚ Τρίκαλα ανάλυση υφιστάμενης κατάστασης",
+   "search: Τρικκαίων ΣΑΠ Π1 (consultations in the news, no document)"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Aigialeia",
+  "municipality_el": "Αιγιαλείας",
+  "regional_unit": "Achaia",
+  "population_2021": 47225,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://gnomip.gr/ news of 2025-06-25: accessibility plan finished, reports sidewalk condition shares, no widths, no document",
+   "search: ΣΒΑΚ Αιγιαλείας",
+   "search: Σχέδιο Αστικής Προσβασιμότητας Αιγιαλείας Π.1"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Pyrgos",
+  "municipality_el": "Πύργου",
+  "regional_unit": "Ileia",
+  "population_2021": 44482,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://cityofpyrgos.gr/dimos-pyrgoy-schedio-astikis-prosvasimotitas-sap-pes-ti-gnomi-soy/ (questionnaire only)",
+   "search: ΣΒΑΚ Δήμου Πύργου πλάτη πεζοδρομίων (city plan chapter A10 appeared, not read)"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Preveza",
+  "municipality_el": "Πρέβεζας",
+  "regional_unit": "Preveza",
+  "population_2021": 30893,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://preveza.gr/wp-content/uploads/2024/02/ATT00032.pdf (regional road works budget, no widths)",
+   "European catalogue: 'Ρυμοτομικό Σχέδιο Δήμου Πρέβεζας', a zip on data.gov.gr, CC BY 4.0, not opened because that site refuses automated reading",
+   "search: Πρέβεζα ΣΒΑΚ ΣΑΠ πλάτος πεζοδρομίων"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Livadeia",
+  "municipality_el": "Λεβαδέων",
+  "regional_unit": "Viotia",
+  "population_2021": 29393,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "search: ΣΒΑΚ Λεβαδέων πλάτος πεζοδρομίων",
+   "search: Λεβαδέων Σχέδιο Αστικής Προσβασιμότητας"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Igoumenitsa",
+  "municipality_el": "Ηγουμενίτσας",
+  "regional_unit": "Thesprotia",
+  "population_2021": 25709,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://igoumenitsa.gr/sxedio-astikis-prosvasimotitas-dimou-igoumenitsas/ (accessibility plan notice, no documents)",
+   "search: ΣΒΑΚ Ηγουμενίτσας (a study of the 6th planning unit appeared, not read)"
+  ],
+  "needs_host": [
+   "igoumenitsa.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Delphi (Amfissa)",
+  "municipality_el": "Δελφών",
+  "regional_unit": "Fokida",
+  "population_2021": 24160,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://kede.gr/oloklirothike-to-schedio-astikis-prosvasimotitas-tou-dimou-delfon/ (accessibility plan finished, no document linked)",
+   "search: Άμφισσα ΣΑΠ Π1 Π2 ΣΒΑΚ (an Amfissa traffic study presentation on old.dimosdelfon.gr appeared, not read)"
+  ],
+  "needs_host": [
+   "old.dimosdelfon.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Karpenisi",
+  "municipality_el": "Καρπενησίου",
+  "regional_unit": "Evrytania",
+  "population_2021": 11477,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "search: ΣΒΑΚ Καρπενησίου",
+   "search: Καρπενησίου Σχέδιο Αστικής Προσβασιμότητας"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ }
+]
