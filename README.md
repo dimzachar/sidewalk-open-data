@@ -157,6 +157,10 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - What a town has is read from its widths, so a new town moves to the right place by itself. If its name is not in the name of its municipality, add `"municipality"` to `data/towns/<town>.json`, as for Stavroupoli.
 - The reason comes from `status` in `data/inventory/`. The notes, terms and addresses there are not shown.
 
+## For search engines
+
+`scripts/build_sitemap.py` lists every page in `/sitemap.xml`, which `/robots.txt` names, and pairs the Greek and the English file of a page. It runs last in the build, so a new page is in it by itself.
+
 ## Bus stops
 
 `scripts/build_stops.py` writes [`/stops`](https://sidewalk-map.q2wz0v.workers.dev/stops) with every build: the bus stops where the sidewalks on both sides are narrow or missing. The rules are at the start of the script.

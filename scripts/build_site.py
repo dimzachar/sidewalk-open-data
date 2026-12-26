@@ -127,3 +127,4 @@ import build_stops;build_stops.build(DATA, PAGE, OUT)        # the page of the b
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new
 build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are here, and why the others are not
+import build_sitemap;build_sitemap.build(OUT, towns)        # last, because it lists all the pages above
