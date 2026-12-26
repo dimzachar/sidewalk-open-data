@@ -9,7 +9,7 @@ from pyproj import Transformer
 from shapely.geometry import LineString
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
-shutil.copytree(PAGE, OUT)
+shutil.copytree(PAGE, OUT, ignore=shutil.ignore_patterns('text'))      # the texts go into the page
 def packed(x):
     """A stretch as the page reads it: what is known, its line, and a line for each sidewalk that has a width or a condition."""
     p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date') and not re.fullmatch('basemap_.*_readings',k)}
