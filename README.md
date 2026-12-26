@@ -47,7 +47,31 @@ Each night GitHub also prints the new reports, recent faults and changed checks 
 
 ## Rebuilding the dataset
 
-Run `fetch_osm_places.py`, `extract_mobility_plan.py`, `build_dataset.py`, `add_city_gis.py` and `add_priority.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py` and `add_priority.py` download the municipal layers themselves.
+Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py` and `add_priority.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py` and `add_priority.py` download the municipal layers themselves.
+
+## Reading another study
+
+`scripts/extract_study.py` reads the width maps of any municipal study in PDF, if they are vector drawings. It finds the pages, reads the legend (colours, thicknesses, classes, scale, date) and places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
+
+```
+python scripts/extract_study.py scan study.pdf
+python scripts/extract_study.py streets 25.70,35.165,25.74,35.285 streets.geojson
+python scripts/extract_study.py extract study.pdf streets.geojson widths.geojson
+```
+
+`data/mobility_plan_2020.geojson` comes from the third command with `--pages 250,251,252,253 --name 250,252=agios-nikolaos --name 251,253=elounda`.
+
+Tried on 2026-12-26:
+
+| Study | Result |
+|---|---|
+| Agios Nikolaos, deliverable 2 | Same 2,771 lines and classes as the script written for it alone, at most 2.3 m apart |
+| Agios Dimitrios (Athens), existing situation maps, drawing 9 | 4,744 pieces in 7 classes, 99% within 5 m of a street. 639 of 697 street names printed on it lie beside the same street in OpenStreetMap |
+| Agioi Anargyroi-Kamatero, stage 2 | Nothing. Its two width maps are pictures inside a Word document |
+
+Only Agios Nikolaos and Elounda are on the map. Another town is a new data source, and its terms need checking first.
+
+Not read: scanned or picture maps, DWG files, maps turned away from north, and widths written as text beside a street. A legend that is not readable text can be described in a settings file; the script's first lines say how.
 
 ## Reading a record
 
