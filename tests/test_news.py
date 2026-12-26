@@ -42,7 +42,7 @@ def test_a_mistake_in_an_item_stops_the_build(tmp_path, name, change, says):
 @pytest.mark.parametrize('locale, lang, width', [('en-GB', 'en', 1280), ('el-GR', 'el', 360)])
 def test_visitors_reach_it_from_the_map_and_go_on_to_a_town(visit, locale, lang, width):
     page = visit(locale=locale, width=width)
-    page.click('a[href="news"]'); page.wait_for_url('**/news')
+    page.click('#g-pages > summary'); page.click('a[href="news"]'); page.wait_for_url('**/news')
     assert page.inner_text('main:visible h1') == TEXT['news.title'][lang] == page.title()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('#lang'); other = {'en': 'el', 'el': 'en'}[lang]

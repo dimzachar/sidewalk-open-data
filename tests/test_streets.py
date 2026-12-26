@@ -133,7 +133,7 @@ def test_the_accessibility_checker_finds_nothing(visit, path, scheme):
 
 def test_a_visitor_goes_from_the_map_to_a_street_as_text_and_back(visit):
     page = visit(locale='el-GR', width=390)
-    page.click('a[data-t="list.link"]'); page.wait_for_selector('main:visible h1')
+    page.click('#g-pages > summary'); page.click('a[data-t="list.link"]'); page.wait_for_selector('main:visible h1')
     assert page.get_attribute('html', 'lang') == 'el' and page.locator('main:visible').count() == 1
     page.get_by_role('link', name='Αθήνα', exact=True).click(); page.wait_for_url('**/streets/el/athens')
     page.locator('main ul a').first.click(); page.wait_for_selector('main table')
