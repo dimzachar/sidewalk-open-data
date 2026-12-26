@@ -1,5 +1,5 @@
 """Thessaloniki: widths measured on the municipality's base map, which is neither a survey of widths nor dated."""
-from conftest import choose
+from conftest import choose, views
 import csv, json, sys
 import town_files
 from pathlib import Path
@@ -84,7 +84,7 @@ def test_a_visitor_sees_measured_widths_and_how_much_is_unknown(visit):
     assert f'{share}%' in page.inner_text('#ttl') and 'could be measured' in page.inner_text('#ttl')
     assert f'{read / 1000:.1f} km' in page.inner_text('#share') and f'{sum(m for m, _ in sides) / 1000:.1f} km' in page.inner_text('#share')
     assert 'not a survey' in page.inner_text('#lead') and colours(page) > 4
-    assert page.locator('.views button:visible').count() == 3 and 'No sidewalk' not in page.inner_text('#keys')
+    assert {'walk', 'fix', 'road'} <= views(page) and 'No sidewalk' not in page.inner_text('#keys')
     for hidden in ('#sum', '#walk', '#about-crete', '#about-chalandri', '#parts'): assert page.locator(hidden).is_hidden(), hidden
     card = page.inner_text('#card')
     assert 'Measured on the municipal base map, undated' in card and 'kerb to' in card and 'undefined' not in card and '{' not in card

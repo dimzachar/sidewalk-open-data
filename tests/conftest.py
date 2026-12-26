@@ -24,6 +24,11 @@ def choose(page, town):
     """Open a town as a visitor does, from the list under the search box."""
     page.click('#town'); page.click(f'#a-{town}')
 
+def views(page):
+    """The views the page offers, by the names in the "views" of a town. Ask with <=, as in {'walk', 'fix'} <= views(page), so that a later view breaks nothing.
+    test_towns.py checks that every town offers exactly the views it has data for."""
+    return set(page.locator('.views button:visible').evaluate_all('v => v.map(b => b.id.slice(2))'))
+
 class Site:
     def __init__(self, url): self.url = url
 

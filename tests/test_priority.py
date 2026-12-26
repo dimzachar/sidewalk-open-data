@@ -94,8 +94,7 @@ def test_every_town_with_sidewalk_widths_has_the_view_even_before_its_places_are
     assert 'fix' in t['views'] and 'places' not in t
 
 def test_the_view_works_without_places(visit):
-    page = visit(); page.route('**/towns.json', lambda r: r.fulfill(json={n: {k: v for k, v in t.items() if k != 'places'} for n, t in TOWNS.items()}))
-    page.reload(); opened(ready(page), 'lamia')
+    page = ready(visit()); page.evaluate('delete TOWNS.lamia.places'); opened(page, 'lamia')
     assert 'have not been looked up' in page.inner_text('#fix-notes') and page.locator('#r-school').is_hidden() and 'near' not in page.inner_text('#rank').lower()
     assert not page.problems
 

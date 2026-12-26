@@ -17,7 +17,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/footpaths.geojson` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
-| `site/` | The map page. `text.json` holds the text that towns share, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, `priority.js` the "Fix first" list of the towns outside Agios Nikolaos, `summary.js` the town summaries and what is printed, and `towns.js` the town search and the map of Greece |
+| `site/` | The map page. Each script says at its top what it does. `text/<feature>.json` holds the text of one feature, in English and Greek, and `text.json` what features share |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
 | `docs/towns/`, `docs/planned-widths.md` | A page about each town, and one for what towns with only planned widths share |
 | `docs/mcp.md` | How to ask the data from Claude or from a program, with an example for a block in Athens |
@@ -83,6 +83,16 @@ Each night GitHub also prints the new reports, recent faults and changed checks 
 For Athens, see the usage at the top of `scripts/build_athens.py`. For Lamia, run `scripts/build_lamia.py` and then `scripts/fetch_lamia_names.py`. For Agios Nikolaos and Elounda:
 
 Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` download the municipal layers themselves. `fetch_access.py` makes `access.geojson` and can be run on its own at any time.
+
+## Fast on a phone
+
+Most visitors have a phone and a mobile connection, so the page fetches only the town that is opened. `tests/test_speed.py` fails when the first download grows past its limits.
+
+- `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
+- `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
+- The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
+- Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
+- A town with too many streets for one file gets `parts`, as Athens has.
 
 ## Adding a town
 
