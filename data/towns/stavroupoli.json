@@ -43,8 +43,8 @@
    "el": "Στη Σταυρούπολη Παύλου Μελά, το {n}% των πεζοδρομίων που μπόρεσαν να μετρηθούν έχει πλάτος κάτω από 1,5 μ."
   },
   "lead.stavroupoli": {
-   "en": "The widths were measured for this map on the municipality’s drawing of kerbs, fences and buildings. They are not a survey of widths, and the drawing has no date. The road is known on almost half of the streets, but the sidewalk on only about 5% of the street sides.",
-   "el": "Τα πλάτη μετρήθηκαν για αυτόν τον χάρτη πάνω στο σχέδιο του δήμου με τα κράσπεδα, τις περιφράξεις και τα κτίρια. Δεν είναι αποτύπωση πλατών, και το σχέδιο δεν έχει ημερομηνία. Το οδόστρωμα είναι γνωστό σχεδόν στους μισούς δρόμους, αλλά το πεζοδρόμιο μόνο στο 5% περίπου των πλευρών."
+   "en": "The widths were measured for this map on the municipality’s drawing of kerbs, fences and buildings. They are not a survey of widths. The drawing was put online in August 2016 and does not say when it was surveyed. The road is known on almost half of the streets, but the sidewalk on only about 5% of the street sides.",
+   "el": "Τα πλάτη μετρήθηκαν για αυτόν τον χάρτη πάνω στο σχέδιο του δήμου με τα κράσπεδα, τις περιφράξεις και τα κτίρια. Δεν είναι αποτύπωση πλατών. Το σχέδιο αναρτήθηκε τον Αύγουστο του 2016 και δεν λέει πότε έγινε η αποτύπωσή του. Το οδόστρωμα είναι γνωστό σχεδόν στους μισούς δρόμους, αλλά το πεζοδρόμιο μόνο στο 5% περίπου των πλευρών."
   },
   "from.stavroupoli": {
    "en": "<b><a href=\"https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer\">Map layers of Stavroupoli</a>, Municipality of Pavlos Melas.</b> It is on the municipality’s public map server. It has no width numbers.",
@@ -92,7 +92,8 @@
   "stavroupoli": {
    "title": "Map layers of Stavroupoli, Municipality of Pavlos Melas",
    "title_el": "Σταυρούπολη Γενικά, Δήμος Παύλου Μελά",
-   "url": "https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer"
+   "url": "https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer",
+   "published": "2016-08"
   }
  },
  "open_data": {
