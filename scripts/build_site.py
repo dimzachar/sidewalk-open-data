@@ -8,6 +8,7 @@ import build_compare, build_coverage, build_news, build_open_data, build_search,
 DATA, PAGE, OUT = sys.argv[1:4]
 SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
+import build_streets
 from shapely.geometry import LineString
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -78,6 +79,7 @@ for n,(_,x) in features.items():save(f'features/{n}.json',x)
 # the lists under the map take their texts from a file of their own when the first is opened; only their titles are in the page
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
+for k in [k for k in T if k.startswith('list.') and k!='list.link']:del T[k]      # for the pages of build_streets.py only
 text=json.dumps({k:v for k,v in T.items() if k not in later and (k in('compare.link','coverage.link','news.link') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about):
@@ -118,6 +120,7 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.j
     json.dump({'municipalities':list(greece),'towns':list(towns)}, f)
 open_data.join()
 if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
+build_streets.build(DATA, PAGE, OUT)        # the streets as text, for people who cannot read the map
 import build_stops;build_stops.build(DATA, PAGE, OUT)        # the page of the bus stops with narrow or missing sidewalks
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new

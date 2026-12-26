@@ -141,6 +141,15 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
 - A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
 
+## The streets as text
+
+`scripts/build_streets.py` writes [`/streets`](https://sidewalk-map.q2wz0v.workers.dev/streets) with every build: the widths of every town in tables, for people who cannot read the map, and for search engines. Its rules are at the start of the script. A new town is there by itself.
+
+- `/streets/<en|el>/<town>` says how to read the tables, and which page has which streets. Each page has about 200 rows, at most 15 KB after compression. Cloudflare's free plan takes 20,000 files for the whole site, so a street has no page of its own.
+- A row joins stretches that follow each other and have the same widths on the same sides. Nothing is averaged. Every width says where it comes from, and what no source describes says unknown.
+- The names of Lamia's streets have other terms than its widths, so the visitor's browser adds them.
+- `tests/test_streets.py` runs the accessibility checker axe on the pages. It cannot replace somebody who uses a screen reader.
+
 ## Which towns are here
 
 `scripts/build_coverage.py` writes [`/coverage`](https://sidewalk-map.q2wz0v.workers.dev/coverage) with every build: every municipality in `data/inventory/`, with what the map has for it or the reason it is missing.
