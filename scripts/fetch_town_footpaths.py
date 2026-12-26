@@ -8,7 +8,7 @@ joins  where the path meets the inside of a mapped stretch, at a place where tha
 Left out: sidewalks, crossings and traffic islands drawn as separate lines, since they belong to a street and its own sources; escalators; ways closed to
           the public or for customers only; ways that run along a mapped street, which are nearly always its sidewalk without the tag that says so; ways inside buildings; squares drawn as an area; anything that no mapped street leads to.
 
-Where a town's streets are OpenStreetMap's, a path meets them at the point they share. Athens and Chania drew their own lines. There a path that shares a point
+Where a town's streets are OpenStreetMap's, a path meets them at the point they share. Athens, Chania and Larissa drew their own lines. There a path that shares a point
 with an OpenStreetMap street is led to the nearest mapped line within 8 m, so its last metres are approximate.
 A footpath has no width here and says nothing about a sidewalk, so it never enters a town's dataset.
 """

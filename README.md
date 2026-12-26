@@ -318,7 +318,7 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 
 "Compare two walking routes" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
 
-A town has it when `tools` in its file holds `routes`. It needs today's sidewalks, never planned widths, and streets that join each other. Lamia and Piraeus have no routes, because their lines do not join.
+A town has it when `tools` in its file holds `routes`. It needs today's sidewalks, never planned widths, and streets that join each other: over 70% of their length in one group, counting ends less than 1 m apart as joined, as the page does. Agioi Anargyroi-Kamatero, Lamia, Orestiada, Piraeus and Serres have none, because their sources cover scattered streets. The reason is under `lacks` in the file of each, and `tests/test_walk.py` fails once it is no longer true.
 
 - For the second route, each metre with no sidewalk, each metre of steps and each unknown metre counts as three. With "Avoid unknown streets" off, unknown metres count as one. The number three is a choice made for this map.
 - "Leave out steps" removes every stretch that the data marks as steps. A town whose data marks none has no such button, and the page says that there may be steps on the way.
@@ -327,7 +327,7 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 - Footpaths and steps between the streets come from OpenStreetMap and are used by the routes only. They count as ordinary metres, are labelled as footpaths, never as a street with a sidewalk, and are in no width figure or ranking. Left out: sidewalks and crossings drawn as separate lines, paths closed to the public or for customers only, squares drawn as an area, and paths that no mapped street leads to.
   - `data/footpaths.geojson` is for Agios Nikolaos and Elounda (`fetch_footpaths.py`), `data/footpaths/<town>.geojson` for every other town with routes (`fetch_town_footpaths.py <town>`). Both can be run again at any time.
   - In the other towns a path that runs along a mapped street is left out too, because it is nearly always the street's sidewalk without the tag that says so.
-  - Athens and Chania drew their own street lines. A path that meets an OpenStreetMap street there is led to the nearest mapped line within 8 m, so its last metres are approximate.
+  - Athens, Chania and Larissa drew their own street lines. A path that meets an OpenStreetMap street there is led to the nearest mapped line within 8 m, so its last metres are approximate.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
 
 **A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.

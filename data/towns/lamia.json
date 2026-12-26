@@ -1,4 +1,7 @@
 {
+ "lacks": {
+  "routes": "The plan draws each sidewalk apart, so almost no two lines join."
+ },
  "order": {
   "list": 8,
   "described": 3
