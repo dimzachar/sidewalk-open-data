@@ -1,0 +1,6 @@
+{"type": "FeatureCollection", "features": [
+{"type": "Feature", "properties": {"id": "way/56253794", "settlement": "chalandri", "kind": "path", "name": null, "source": "osm", "date": "2024-11-04", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[23.799959, 38.016652], [23.800145, 38.017436]]}},
+{"type": "Feature", "properties": {"id": "way/415354205", "settlement": "chalandri", "kind": "path", "name": null, "source": "osm", "date": "2026-06-27", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[23.799094, 38.012469], [23.79907, 38.012495], [23.799016, 38.012555], [23.799004, 38.012573]]}},
+{"type": "Feature", "properties": {"id": "way/568200326", "settlement": "chalandri", "kind": "path", "name": null, "source": "osm", "date": "2026-06-27", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[23.798439, 38.012425], [23.798506, 38.012546]]}},
+{"type": "Feature", "properties": {"id": "way/663540050", "settlement": "chalandri", "kind": "path", "name": "Βραχείας", "source": "osm", "date": "2025-05-07", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[23.799774, 38.013844], [23.800201, 38.013672], [23.800256, 38.013659], [23.800318, 38.013653], [23.800591, 38.013639]]}}
+]}
