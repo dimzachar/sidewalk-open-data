@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title><meta name="description" content="__DESCRIPTION__">
+<meta property="og:title" content="__TITLE__"><meta property="og:description" content="__DESCRIPTION__"><meta property="og:type" content="article"><meta property="og:url" content="__SITE__/space">
+<meta property="og:image" content="__SITE__/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--land:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#eaf2f0);--soft:light-dark(#4d5f69,#a5b8bf);--line:light-dark(#cfd3c8,#2b434e);--walk:light-dark(#0b7a5c,#4fd1a5);--planned:light-dark(#1b4fc4,#86a9ff)}
+*{box-sizing:border-box;min-width:0}body{margin:0 auto;max-width:760px;padding:24px 22px 60px;background:var(--land);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow-wrap:break-word}
+h1{font-size:32px;line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}h2{font-size:22px;line-height:1.2;font-weight:800;margin:44px 0 8px;text-wrap:balance}h3{font-size:18px;line-height:1.3;font-weight:800;margin:20px 0 0}
+p{margin:0 0 10px}a{color:inherit}.s{color:var(--soft);font-size:14px}li{margin-bottom:8px}ul{padding-left:20px}
+ol{list-style:none;margin:0;padding:0}ol li{margin:0;padding:16px 0 28px;border-top:1px solid var(--line)}
+ol h3{display:flex;margin:0;justify-content:space-between;align-items:baseline;gap:12px}ol h3 b{font-size:22px;line-height:1.1}ol p{margin:0 0 6px}
+.bar{display:flex;gap:2px;height:14px;margin:8px 0;background:var(--line);border-radius:0 4px 4px 0;overflow:hidden}.bar i{height:100%}.walk{background:var(--walk)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px}.key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;background:var(--line)}.key .walk{background:var(--walk)}
+blockquote{margin:16px 0 10px;padding:14px 0 4px;border-block:1px solid var(--ink)}blockquote p{margin:0 0 8px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:0 12px;cursor:pointer}button:hover{border-color:var(--ink)}
+#lang{display:block;margin:0 0 0 auto;border:0;padding:0;text-decoration:underline}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
+@media(forced-colors:active){.bar,.key i{forced-color-adjust:none}}@media print{button{display:none!important}.bar,.key i{print-color-adjust:exact;-webkit-print-color-adjust:exact}li,blockquote{break-inside:avoid}}
+</style></head><body>
+<button id="lang" hidden data-en="__OTHER_EN__" data-el="__OTHER_EL__"></button>
+__CONTENT__<script>
+// scripts/build_space.py writes the content, in both languages, from the open dataset and text/space.json
+const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
+let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
+b.hidden=false;show(l);
+// a link to one town, /space#larissa, opens it in the visitor's language
+const open=()=>{const id=location.hash.slice(1);if(id)document.getElementById(`${id}-${document.documentElement.lang}`)?.scrollIntoView()};addEventListener('hashchange',open);open();
+for(const c of document.querySelectorAll('.copy')){const says=c.textContent;c.onclick=async()=>{try{await navigator.clipboard.writeText([...c.previousElementSibling.children].map(p=>p.textContent).join('\n'));c.textContent=c.dataset.done}catch{c.textContent=c.dataset.failed}setTimeout(()=>c.textContent=says,2500)}}
+</script></body></html>

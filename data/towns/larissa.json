@@ -117,6 +117,12 @@
    }
   }
  },
+ "space": {
+  "note": {
+   "en": "On about 105 km more, the source gives sidewalk widths and also says that the sidewalk does not exist. Those streets are left out. If they have no sidewalk, its share is lower.",
+   "el": "Σε περίπου 105 χλμ. ακόμη, η πηγή δίνει πλάτη πεζοδρομίων και λέει επίσης ότι το πεζοδρόμιο δεν υπάρχει. Αυτοί οι δρόμοι δεν μετρούν εδώ. Αν δεν έχουν πεζοδρόμιο, το μερίδιό του είναι μικρότερο."
+  }
+ },
  "pages": {
   "Larissa street layer": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2"
  }

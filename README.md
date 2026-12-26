@@ -135,6 +135,14 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
 - A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
 
+## Road or sidewalk
+
+`scripts/build_space.py` writes [`/space`](https://sidewalk-map.q2wz0v.workers.dev/space) with every build: how much of the street's width is sidewalk and how much is road. The rules are at the start of the script.
+
+- A street counts only where the road and both sidewalks have exact widths from the same kind of source. A town whose sidewalks are given in ranges has no figure, because there only "no sidewalk" is exact, and the share would always be 0%.
+- It is not a ranking. A survey, main streets only and distances on a drawing are not alike, so towns are listed by name under the way they were measured.
+- A new town is on the page by itself, with a figure from 10 km. `"space": {"note": ...}` in `data/towns/<town>.json` holds what a reader must know about its figure, as in Larissa.
+
 ## Reading another study
 
 `scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF. When they are vector drawings, it finds the pages, reads the legend (colours, thicknesses, classes, scale, date) itself. It places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
