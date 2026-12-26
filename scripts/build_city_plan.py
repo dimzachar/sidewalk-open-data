@@ -12,13 +12,14 @@ plan_state                unknown (nothing says how wide the street is today) or
 No official source found gives the road or the sidewalks as they are, so survey_* and clear_passage_m stay blank and
 best_evidence is unknown: a plan is not evidence of the street today.
 """
-import csv, io, json, math, os, statistics as st, struct, subprocess, sys, xml.etree.ElementTree as ET, zipfile
+import io, json, math, os, statistics as st, struct, subprocess, sys, xml.etree.ElementTree as ET, zipfile
 from collections import Counter
 from pyproj import Transformer
 from shapely import make_valid
-from shapely.geometry import LineString, Polygon, box, mapping, shape
+from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import substring, transform
 from shapely.strtree import STRtree
+from map_layer import feature, side, write
 
 WFS = '/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&srsName=EPSG:2100&outputFormat=application/json&typeNames='
 PATRAS = 'https://portal.gispatras.gr/public_rasters/publish/OpenGeodata/%CE%9F%CE%99%CE%9A%CE%9F%CE%94%CE%9F%CE%9C%CE%99%CE%9A%CE%91%20%CE%A4%CE%95%CE%A4%CE%A1%CE%91%CE%93%CE%A9%CE%9D%CE%91%20%CE%A3%CE%A7%CE%95%CE%94%CE%99%CE%9F%CE%A5%20%CE%A0%CE%9F%CE%9B%CE%95%CE%A9%CE%A3_v2025.zip'
@@ -32,9 +33,7 @@ OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}
 STEP, END, REACH, FEWEST = 4.0, 6.0, 25.0, 3      # metres between readings, left out at each end, looked each way; readings needed
 PARALLEL, MAX_SPREAD, NEAR = 20, 1.5, 15          # degrees, metres, metres from a block for a street to count as inside the plan
-COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west']
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
-to_ll = Transformer.from_crs(2100, 4326, always_xy=True).transform
 
 def fetch(folder, name, url):
     f = os.path.join(folder, name)
@@ -112,10 +111,6 @@ def settle(v, n):
     q = st.quantiles(v, n=4)
     return (round(st.median(v), 1), len(v)) if q[2] - q[0] < MAX_SPREAD else (None, None)
 
-def side(line, s):            # compass side of "left" (1) and "right" (-1)
-    a, b = line.coords[0], line.coords[-1]
-    return COMPASS[round((math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) - 90 * s) / 45) % 8]
-
 def main(town, cache, data):
     start, area, grid, source = TOWNS[town]; os.makedirs(cache, exist_ok=True)
     blocks = legal_blocks(fetch(cache, 'blocks', source))
@@ -127,17 +122,13 @@ def main(town, cache, data):
         if not len(btree.query(line.interpolate(line.length / 2).buffer(NEAR), 'intersects')): continue
         plan, n = settle(*readings(line, i, lines, network, edges, legal, blocks, btree)); kind = t['highway'].removesuffix('_link')
         walk = kind in ('pedestrian', 'steps')
-        feats.append(dict(type='Feature', properties=dict(
+        feats.append(feature(dict(
             id=f'{start}-{way}-{k}', settlement=town, osm_way=way, street_name=t.get('name'), road_class=kind, length_m=round(line.length, 1),
             oneway={'yes': 'forward', '-1': 'backward'}.get(t.get('oneway')), left_side_is=side(line, 1), right_side_is=side(line, -1),
             survey_pedestrian_street=None, survey_road_class_m=None, survey_sidewalk_left_class_m=None, survey_sidewalk_right_class_m=None, survey_date=None,
             clear_passage_m=None, city_plan_street_width_m=plan, plan_state=None if plan is None else 'pedestrian' if walk else 'unknown',
-            plan_readings=n, osm_last_edit=date, best_evidence='unknown', confidence=None),
-            geometry=mapping(transform(lambda x, y: tuple(round(v, 6) for v in to_ll(x, y)), line))))
-    with open(f'{data}/{town}.geojson', 'w', encoding='utf8') as f:
-        f.write('{"type": "FeatureCollection", "features": [\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in feats) + '\n]}\n')
-    with open(f'{data}/{town}.csv', 'w', newline='', encoding='utf-8-sig') as f:
-        w = csv.DictWriter(f, list(feats[0]['properties'])); w.writeheader(); w.writerows(x['properties'] for x in feats)
+            plan_readings=n, osm_last_edit=date, best_evidence='unknown', confidence=None), line))
+    write(data, town, feats)
     km = lambda test: round(sum(f['properties']['length_m'] for f in feats if test(f['properties'])) / 1000, 1)
     print(len(feats), 'stretches', km(lambda p: 1), 'km, planned width for', km(lambda p: p['city_plan_street_width_m']), 'km')
 
