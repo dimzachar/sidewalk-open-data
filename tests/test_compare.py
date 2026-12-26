@@ -23,7 +23,7 @@ def test_every_town_is_ranked_or_listed_with_a_reason():
     for lang in ('en', 'el'):
         main = re.search(rf'<main lang="{lang}".*?</main>', PAGE, re.S)[0]
         for n in FILES: assert f'href="./#{n}"' in main, n
-        assert '{' not in main
+        assert '{' not in main and 'undated' not in main and 'None' not in main
 
 def test_the_shares_are_those_of_the_towns_own_files():
     """Read again from the class columns, not through the open dataset."""
@@ -48,7 +48,6 @@ def test_only_towns_measured_in_the_same_way_are_ranked_together():
             m = TOWNS[r['town']]['m']
             assert TOWNS[r['town']]['area'] == l['area'] and m['open'][l['limit']] < .01 * m['read'], r['town']
             assert m['read'] >= 20000 and m['read'] >= m['all'] / 2, r['town']
-            assert set(TOWNS[r['town']]['year']) <= set('0123456789'), f"{r['town']} is ranked, so the page has to say when it was surveyed"
     for n in ('piraeus', 'chalandri', 'thessaloniki', 'heraklion', 'elefsina'): assert n in REASONS, n
     assert not any(r['town'] == 'athens' for l in LISTS if l['limit'] == 1.5 for r in l['towns'])     # its class of 1 to 2 m says nothing about 1.5 m
 

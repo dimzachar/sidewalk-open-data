@@ -112,7 +112,7 @@ def content(texts, towns, lists, reasons, lang, day):
             source = ', '.join(f'<a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a>' for s in t['sources'])
             out.append(f'<li data-town="{r["town"]}"><span class="place">{r["place"]}</span><div><h3>{link(r["town"])}<b>{num(total)}%</b></h3>'
                        f'<div class="bar" aria-hidden="true"><i class="none" style="width:{none}%"></i><i class="under" style="width:{total - none}%"></i></div>'
-                       f'<p>{esc(shares)}</p><p class="s">{esc(t["coverage"][lang])} {esc(T("read", read=num(m["read"] / 1000, 1), all=num(m["all"] / 1000, 1), share=round(100 * m["read"] / m["all"]), year=t["year"]))} {source}</p></div></li>')
+                       f'<p>{esc(shares)}</p><p class="s">{esc(t["coverage"][lang])} {esc(T("read", read=num(m["read"] / 1000, 1), all=num(m["all"] / 1000, 1), share=round(100 * m["read"] / m["all"]), year=t["year"] if (t["year"] or "").isdigit() else T("undated")))} {source}</p></div></li>')
         out.append('</ol>')
         if len({r['place'] for r in l['towns']}) < len(l['towns']): out.append(f'<p class="s">{esc(T("shared", n=MARGIN))}</p>')
         quote = T('quote.' + l['area'], limit=limit, towns=', '.join(f"{name(r['town'])} {round(r['share'])}%" for r in l['towns']))

@@ -1086,6 +1086,7 @@
  "compare.wider": {"en": "{limit} m or wider", "el": "{limit} μ. ή περισσότερο"},
  "compare.shares": {"en": "No sidewalk {none}%, under {limit} m {under}%, wider {wider}%.", "el": "Χωρίς πεζοδρόμιο {none}%, κάτω από {limit} μ. {under}%, φαρδύτερο {wider}%."},
  "compare.read": {"en": "Measured: {read} of {all} km of street sides ({share}%), {year}. The rest is unknown. Source:", "el": "Μετρήθηκαν {read} από τα {all} χλμ. πλευρών δρόμου ({share}%), {year}. Τα υπόλοιπα είναι άγνωστα. Πηγή:"},
+ "compare.undated": {"en": "year not stated", "el": "χωρίς αναφορά έτους"},
  "compare.shared": {"en": "Towns that differ by {n} points or less share a place.", "el": "Πόλεις που διαφέρουν έως {n} μονάδες μοιράζονται την ίδια θέση."},
  "compare.quote.whole": {"en": "Street sides with no sidewalk, or one under {limit} m, as a share of those measured across the town: {towns}.", "el": "Πλευρές δρόμων χωρίς πεζοδρόμιο ή με πεζοδρόμιο κάτω από {limit} μ., ως ποσοστό όσων μετρήθηκαν σε όλη την πόλη: {towns}."},
  "compare.quote.centre": {"en": "Street sides with no sidewalk, or one under {limit} m, as a share of those measured in the town centre: {towns}.", "el": "Πλευρές δρόμων χωρίς πεζοδρόμιο ή με πεζοδρόμιο κάτω από {limit} μ., ως ποσοστό όσων μετρήθηκαν στο κέντρο της πόλης: {towns}."},
