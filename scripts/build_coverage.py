@@ -1,4 +1,5 @@
-"""Write the page that says which towns are on the map and why the others are not, <out_dir>/coverage.html.
+"""Write the page that says which towns are on the map and why the others are not, <out_dir>/coverage.html,
+and the names of those that are not, <out_dir>/missing-towns.json, so that the search box can say so (site/find.js).
 scripts/build_site.py runs it after the open dataset, so the page is right again with every build.
 
 The unit is the municipality. Those that were checked are in data/inventory/. A town on the map belongs to
@@ -71,6 +72,8 @@ def load(data, out):
 
 def build(data, page, out):
     places, towns, day = load(data, out)
+    with open(f'{out}/missing-towns.json', 'w', encoding='utf8') as f:
+        json.dump({town_files.municipality_id(m['name']['en']): [m['name']['en'], m['name']['el']] for m in places if m['reason']}, f, ensure_ascii=False, separators=(',', ':'))
     texts = town_files.texts(data, page)
     main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, places, towns, l, day)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/coverage.html', encoding='utf8') as f: template = f.read()

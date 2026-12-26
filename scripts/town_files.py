@@ -73,13 +73,15 @@ def pages(data):
     """The pages that the nightly checks open for the towns."""
     return _joined({}, ((n, t.get('pages', {})) for n, t in files(data).items()), 'page')
 
+def municipality_id(name): return re.sub('[^a-z]+', '-', name.lower()).strip('-')
+
 def municipalities(data):
     """The names, in English and Greek, of every municipality whose sources were looked for (data/inventory/), on the map or not."""
     found = {}
     for n in sorted(os.listdir(f'{data}/inventory')):
         if not n.endswith('.json'): continue
         for m in _json(f'{data}/inventory/{n}'):
-            town = re.sub('[^a-z]+', '-', m['municipality'].lower()).strip('-')
+            town = municipality_id(m['municipality'])
             if town in found: sys.exit(f'data/inventory/ has {m["municipality"]} twice.')
             found[town] = [m['municipality'], m['municipality_el']]
     return found

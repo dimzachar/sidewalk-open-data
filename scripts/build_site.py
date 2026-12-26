@@ -115,7 +115,6 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.js
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
 greece=town_files.municipalities(DATA)
-with open(f'{OUT}/greece-towns.json','w',encoding='utf8') as f:json.dump(greece,f,ensure_ascii=False,separators=(',',':'))      # what site/misses.js knows a missing town by
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.json'), 'w') as f:
     json.dump({'municipalities':list(greece),'towns':list(towns)}, f)
 open_data.join()
