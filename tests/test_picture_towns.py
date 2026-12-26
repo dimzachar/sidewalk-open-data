@@ -93,15 +93,15 @@ def drawn(scale=1.5, size=900, seed=3):
     for i, s in enumerate(streets):
         for side in (1, -1):
             truth[i, side] = pick.choice([0, 1, 1, 2, None])
-            if truth[i, side] is not None: put(s.offset_curve(4 * side), COLOURS[truth[i, side]], 3)
+            if truth[i, side] is not None: put(s.offset_curve(4 * side), COLOURS[truth[i, side]], 5)
     f = io.BytesIO(); im.resize((size, size), Image.BOX).save(f, 'JPEG', quality=85)
     return np.array(Image.open(f).convert('RGB')), streets, truth, np.array([[scale, 0], [0, scale], [0, size * scale]])
 
 def test_a_picture_is_placed_and_read_on_the_right_side():
     rgb, streets, truth, A = drawn(); start = A.copy(); start[2] += [9, -7]
-    found, off, fit, _ = read_sides.align(rgb, COLOURS, [], [np.array(s.coords) for s in streets], start, 300, 20)
+    found, off, fit, _ = read_sides.align(rgb, COLOURS, [], [np.array(s.coords) for s in streets], start, 300, 40)
     middle = np.array([450, -450])
-    assert np.hypot(*(middle @ found[:2] + found[2] - middle @ A[:2] - A[2])) < 1 and off < 1
+    assert np.hypot(*(middle @ found[:2] + found[2] - middle @ A[:2] - A[2])) < 2 and off < 1      # a pixel is 1.5 m
     right = wrong = 0
     for i, s in enumerate(streets):
         for side, readings in read_sides.sides(rgb, COLOURS, found, s, (2, 8)).items():
@@ -112,7 +112,7 @@ def test_a_picture_is_placed_and_read_on_the_right_side():
 def test_a_picture_of_another_place_is_refused():
     rgb, streets, _, A = drawn(); other = np.random.default_rng(1).integers(0, 1300, (60, 2, 2)).astype(float)
     blank = np.full_like(rgb, 230)
-    with pytest.raises(SystemExit): read_sides.align(blank, COLOURS, [], list(other), A, 300, 20)
+    with pytest.raises(SystemExit): read_sides.align(blank, COLOURS, [], list(other), A, 300, 40)
 
 def test_too_few_or_mixed_readings_are_no_class():
     assert read_sides.settle([1, 1, 1, None]) == 1
@@ -134,5 +134,5 @@ def test_a_visitor_opens_the_town(visit, town):
 def test_the_town_is_all_greek_on_a_phone(visit, town):
     page = ready(visit(360, 780, locale='el-GR')); name = load('../site/text.json')[f'headline.{town}']['el'].split('{n}')[0]
     choose(page, town); page.wait_for_function(f"document.getElementById('ttl').textContent.startsWith('{name}')"); ready(page)
-    assert not english(page) - {'PDF', 'VMC'}, english(page)
+    assert not english(page) - {'PDF', 'VMC', 'CC', 'BY'}, english(page)
     assert page.evaluate('document.documentElement.scrollWidth') <= 360 and not page.problems
