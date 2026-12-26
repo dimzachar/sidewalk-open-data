@@ -135,3 +135,19 @@ def test_a_missing_town_does_not_hide_streets_or_towns_that_are_here(visit):
 def test_the_list_of_missing_towns_holds_no_town_of_the_map():
     names = {n for t in TOWNS for n in TEXT[f'area.{t}'].values()}
     assert MISSING and not {n for v in MISSING.values() for n in v} & names
+
+@pytest.mark.parametrize('typed, street, town, number', [
+    ('Akadimias 5', 'Ακαδημίας', 'athens', '5'), ('Ακαδημίας 5', 'Ακαδημίας', 'athens', '5'), ('Ακαδημίας 52Α, Αθήνα', 'Ακαδημίας', 'athens', '52Α'),
+    ('Ermou 10 Athina 10563', 'Ερμού', 'athens', '10 10563'), ('28 Οκτωβρίου 7', '28ης Οκτωβρίου', 'agios-nikolaos', '7')])
+def test_a_house_number_is_left_out_and_the_list_says_so(visit, typed, street, town, number):
+    page = ready(visit()); got = look(page, typed)
+    assert any(s == street and t == town for s, t, _ in got), got[:5]
+    first = page.locator('#town-list li[data-street]').first
+    assert TEXT['street.number']['en'].replace('{number}', number) in first.inner_text() and page.inner_text('#town-list').count('house numbers') == 1
+    assert not page.problems
+
+def test_a_number_that_is_part_of_a_name_stays(visit):
+    page = ready(visit())
+    for typed in ('28 Οκτωβρίου', '28 Οκτ', '3ης Σεπτεμβρίου', 'Πέλοπος 45'):
+        assert look(page, typed) and 'house numbers' not in page.inner_text('#town-list'), typed
+    assert look(page, 'Qwrtzp 12') == [] and page.inner_text('#town-none') == TEXT['town.none']['en']

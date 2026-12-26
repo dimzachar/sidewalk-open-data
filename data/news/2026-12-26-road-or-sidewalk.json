@@ -1,6 +1,6 @@
 {
  "kind": "feature",
  "page": "space",
- "en": "See how the width of the street is shared between the road and the sidewalks, in five towns.",
- "el": "Δείτε πώς μοιράζεται το πλάτος του δρόμου ανάμεσα στο οδόστρωμα και τα πεζοδρόμια, σε πέντε πόλεις."
+ "en": "See how much of the street’s width is sidewalk and how much is road, in the towns where both have exact widths.",
+ "el": "Δείτε πόσο από το πλάτος του δρόμου είναι πεζοδρόμιο και πόσο οδόστρωμα, στις πόλεις όπου και τα δύο έχουν ακριβή πλάτη."
 }
