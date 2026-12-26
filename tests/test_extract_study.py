@@ -101,6 +101,37 @@ def test_settings_describe_an_unreadable_legend(tmp_path, town):
     assert r.returncode == 0, r.stdout + r.stderr
     check(out, town)
 
+def as_picture(tmp_path, dpi, print_over=False):
+    """Turn the drawing into a JPEG on a page. Returns the settings that describe its legend."""
+    page = pymupdf.open(tmp_path / 's.pdf')[0]
+    if print_over: page.draw_line((40, 500), (900, 520), color=(0, 0, 0), width=2, dashes='[12 6] 0')
+    pix = page.get_pixmap(dpi=dpi)
+    doc = pymupdf.open(); doc.new_page(width=600, height=600).insert_image(pymupdf.Rect(50, 50, 550, 50 + 500 * pix.height / pix.width), stream=pix.tobytes('jpeg', jpg_quality=85))
+    doc.save(tmp_path / 'p.pdf'); (tmp_path / 'p.pdf').replace(tmp_path / 's.pdf')
+    k = dpi / 72
+    return dict(kind='carriageway', samples={t: [967 * k, (86 + 26 * i) * k] for i, t in enumerate(LABELS)}, skip=[[940 * k, 0, 1190 * k, 842 * k]])
+
+def test_a_picture_is_traced_with_the_right_classes(tmp_path, town):
+    write_streets(tmp_path / 'streets.geojson', town); draw(tmp_path / 's.pdf', town)
+    (tmp_path / 'set.json').write_text(json.dumps({'1': as_picture(tmp_path, 130, print_over=True)}))
+    r, out = run(tmp_path, '--settings', str(tmp_path / 'set.json'))
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert {f['properties']['drawing'] for f in out} == {'picture'}
+    metres = lambda f: np.column_stack(study.fwd.transform(*np.array(f['geometry']['coordinates']).T))
+    for c in CLASSES:
+        true = study.dense([l for k, l in town if k == c], 2)
+        got = study.dense([metres(f) for f in out if f['properties']['width_class_m'] == c], 2)
+        assert np.mean(study.cKDTree(true).query(got)[0] < 6) > .97      # what is read is right
+        assert np.mean(study.cKDTree(got).query(true)[0] < 6) > .93      # and little is missed
+
+def test_pictures_that_cannot_be_read_are_refused(tmp_path, town):
+    write_streets(tmp_path / 'streets.geojson', town); draw(tmp_path / 's.pdf', town)
+    setting = as_picture(tmp_path, 130)
+    (tmp_path / 'set.json').write_text(json.dumps({'1': dict(setting, kind='sidewalk')}))
+    r = subprocess.run([sys.executable, ROOT / 'scripts/extract_study.py', 'scan', tmp_path / 's.pdf', '--settings', tmp_path / 'set.json'], capture_output=True, text=True)
+    assert r.returncode and 'sidewalks cannot be read' in r.stderr
+    assert study.trace_picture.tints([(255, 191, 127), (255, 127, 0), (0, 0, 255)]) == [(0, 1)]
+
 @pytest.mark.parametrize('label, kind, expected', [
     ('< 5,5 ', 'carriageway', ('<5.5', 0, 5.5)), ('7,5 - 11,0', 'carriageway', ('7.5-11', 7.5, 11)), ('> 11,0', 'carriageway', ('>11', 11, None)),
     ('2.1 - 3.0', 'sidewalk', ('2.1-3.0', 2.1, 3)), ('5,5 – 7,5 μ.', 'carriageway', ('5.5-7.5', 5.5, 7.5)), ('Απουσία πεζοδρομίου', 'sidewalk', ('none', 0, 0)),

@@ -52,7 +52,7 @@ Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_
 
 ## Reading another study
 
-`scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF, when they are vector drawings. It finds the pages, reads the legend (colours, thicknesses, classes, scale, date) and places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
+`scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF. When they are vector drawings, it finds the pages, reads the legend (colours, thicknesses, classes, scale, date) itself. It places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
 
 ```
 python scripts/extract_study.py scan study.pdf
@@ -68,11 +68,23 @@ Tried on 2026-12-26:
 |---|---|
 | Agios Nikolaos, deliverable 2 | Same 2,771 lines and classes as the script written for it alone, at most 2.3 m apart |
 | Agios Dimitrios (Athens), existing situation maps, drawing 9 | 4,744 pieces in 7 classes, 99% within 5 m of a street. 639 of 697 street names printed on it lie beside the same street in OpenStreetMap |
-| Agioi Anargyroi-Kamatero, stage 2 | Nothing. Its two width maps are pictures inside a Word document |
+| Agioi Anargyroi-Kamatero, stage 2, road widths (a picture) | Part of the map: 31.2 of the 42.1 km in the study's own table. See below |
+| Agioi Anargyroi-Kamatero, stage 2, sidewalk widths (a picture) | Refused |
 
 Only Agios Nikolaos and Elounda are on the map. Another town is a new data source, and its terms need checking first.
 
-Not read: scanned or picture maps, DWG files, maps turned away from north, and widths written as text beside a street. A legend that is not readable text can be described in a settings file; the script's first lines say how.
+A street map that is a picture can be traced once a settings file says where its legend samples are. Do not treat the result as complete:
+
+| Class | Study's table | Traced |
+|---|---|---|
+| under 5.5 m | 5.2 km, 12.2% | 3.4 km, 11.0% |
+| 5.5-7.5 m | 21.7 km, 51.5% | 16.2 km, 52.0% |
+| 7.5-11 m | 13.0 km, 31.0% | 9.4 km, 30.2% |
+| over 11 m | 2.2 km, 5.3% | 2.1 km, 6.7% |
+
+The table counts each direction of a divided road, which the picture often shows as one line; counting both gives 35.2 km. Roads under the black municipal boundary cannot be seen. On pictures made from the Agios Nikolaos and Elounda road drawings, where the answer is known, 99% of the traced length had the right class. Sidewalk pictures are refused, because the two sides of a street run together, and so are legends in which one colour is a tint of another.
+
+Not read: DWG files, maps turned away from north, and widths written as text beside a street. A legend that is not readable text can be described in a settings file; the script's first lines say how.
 
 ## Reading a record
 
