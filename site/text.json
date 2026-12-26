@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Thessaloniki, Piraeus, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Nikaia-Rentis, Ilion, Egaleo, Agia Paraskevi, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Θεσσαλονίκη, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Νίκαια-Ρέντης, Ίλιον, Αιγάλεω, Αγία Παρασκευή, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Thessaloniki, Piraeus, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Kalamata, Nikaia-Rentis, Ilion, Egaleo, Agia Paraskevi, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Θεσσαλονίκη, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Καλαμάτα, Νίκαια-Ρέντης, Ίλιον, Αιγάλεω, Αγία Παρασκευή, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, Thessaloniki, Lamia and parts of Piraeus and Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Ilion, Egaleo, Agia Paraskevi, Nikaia-Rentis, Patras, Agrinio and Messolonghi, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Θεσσαλονίκη, στη Λαμία, σε μέρος του Πειραιά και του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, το Ίλιον, το Αιγάλεω, την Αγία Παρασκευή, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, Thessaloniki, Lamia and parts of Piraeus and Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Ilion, Egaleo, Agia Paraskevi, Nikaia-Rentis, Patras, Agrinio, Messolonghi and Kalamata, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Θεσσαλονίκη, στη Λαμία, σε μέρος του Πειραιά και του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, το Ίλιον, το Αιγάλεω, την Αγία Παρασκευή, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο, το Μεσολόγγι και την Καλαμάτα, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -1706,6 +1706,15 @@
  "area.agrinio": {
   "en": "Agrinio",
   "el": "Αγρίνιο"},
+ "area.kalamata": {
+  "en": "Kalamata",
+  "el": "Καλαμάτα"},
+ "headline.kalamata": {
+  "en": "For Kalamata, only planned street widths were found",
+  "el": "Για την Καλαμάτα βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"},
+ "note.kalamata": {
+  "en": "In Paralia Vergas, <a href=\"https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot_rymotomika_oria_final\">another layer</a> of the municipality says that the plan was struck down at the Council of State. Streets there have no planned width here. The road layers have no width for the streets of the town.",
+  "el": "Στην Παραλία Βέργας, <a href=\"https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot_rymotomika_oria_final\">άλλο επίπεδο</a> του δήμου αναφέρει ότι το σχέδιο κατέπεσε στο Συμβούλιο της Επικρατείας. Οι δρόμοι εκεί δεν έχουν εδώ προβλεπόμενο πλάτος. Τα επίπεδα δρόμων δεν έχουν πλάτος για τους δρόμους της πόλης."},
  "area.messolonghi": {
   "en": "Messolonghi",
   "el": "Μεσολόγγι"},

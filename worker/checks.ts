@@ -29,6 +29,7 @@ export const PAGES = {
 	"Egaleo city blocks": "https://data.europa.eu/data/datasets/gis-egaleo-wms-gis-tsp_pol_ot",
 	"Agia Paraskevi city blocks": "https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex",
 	"Agrinio city blocks": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",
+	"Kalamata city blocks": "https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot",
 	"Messolonghi city blocks": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot",
 	"Nikaia city blocks": "https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa",
 	"Rentis city blocks": "https://data.europa.eu/data/datasets/a44eae5a-ffcf-4c45-bb74-dfc1134dfb91",

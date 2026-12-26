@@ -30,14 +30,17 @@ TOWNS = {
     'patras': ('pat', (21.655, 38.155, 21.825, 38.312), (12, 12), PATRAS),
     'agrinio': ('agr', (21.352, 38.574, 21.462, 38.686), (6, 6), 'https://gis.agrinio.gov.gr' + WFS + 'agriniovec:tsp_pol_ot'),
     'messolonghi': ('mes', (21.240, 38.353, 21.446, 38.512), (10, 8), 'https://gis.messolonghi.gov.gr' + WFS + 'mesvec:tsp_pol_ot'),
+    'kalamata': ('kal', (22.038, 36.991, 22.164, 37.086), (9, 8), 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot'),
     'ilion': ('ili', (23.683, 38.015, 23.730, 38.053), (4, 4), 'https://gis.ilion.gr' + WFS + 'ilionvec:tsp_pol_oikodomika_tetragona'),
     'egaleo': ('ega', (23.665, 37.976, 23.698, 38.010), (4, 4), 'https://gis.egaleo.gr' + WFS + 'gis:tsp_pol_ot'),
     'agia-paraskevi': ('agp', (23.805, 37.996, 23.849, 38.024), (4, 3), ('https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_xoris_tropop_ex',
                                                                       'https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_tropop_ex')),
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
 BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
+# where another layer of the municipality says which plans were annulled
+ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_rymotomika_oria_final'}
 # what a layer writes beside a block whose plan was annulled or never made, unless it was approved again
-NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|εκτός\s+σχεδίου|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
+NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|κατ[έε]πεσ|εκτός\s+σχεδίου|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}
 STEP, END, REACH, FEWEST = 4.0, 6.0, 25.0, 3      # metres between readings, left out at each end, looked each way; readings needed
@@ -137,7 +140,8 @@ def main(town, cache, data):
     start, area, grid, source = TOWNS[town]; os.makedirs(cache, exist_ok=True)
     layers = [source] if isinstance(source, str) else source
     files = [fetch(cache, f'blocks{n or ""}', url) for n, url in enumerate(layers)]
-    blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in files for b in without_a_plan(f)])
+    said = files + ([fetch(cache, 'annulled', ANNULLED[town])] if town in ANNULLED else [])
+    blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in said for b in without_a_plan(f)])
     own = inside(fetch(cache, 'boundary', BOUNDARY[town])) if town in BOUNDARY else None
     btree = STRtree(blocks)
     rings = [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]

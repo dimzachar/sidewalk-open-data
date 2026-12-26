@@ -42,6 +42,12 @@
    "url": "https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex",
    "published": "2026-11-26"
   },
+  "kalamata": {
+   "title": "Legal city blocks, Municipality of Kalamata",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Καλαμάτας",
+   "url": "https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot",
+   "published": "2026-11-26"
+  },
   "messolonghi": {
    "title": "Legal city blocks, Municipality of Messolonghi",
    "title_el": "Οικοδομικά τετράγωνα, Δήμος Μεσολογγίου",
