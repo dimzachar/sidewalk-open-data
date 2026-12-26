@@ -4,8 +4,8 @@ import { z } from "zod";
 import type { Metres } from "./geometry.ts";
 import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
 import { visitorOf } from "./limits.ts";
-import type { Stretch, Town, Width } from "./open-data.ts";
-import { readBox, readIndex, readPlaces, readStreets, readTiles, tileOf } from "./open-data.ts";
+import type { Ranking, Stretch, Town, Width } from "./open-data.ts";
+import { readBox, readIndex, readPlaces, readRankings, readStreets, readTiles, tileOf } from "./open-data.ts";
 
 // A tile is at least 455 m wide in Greece, so such an area lies in four at most. Reading more would not fit in the 10 ms of the free plan.
 const MAX_RADIUS = 225;
@@ -21,6 +21,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - state "planned" is a plan, and kind "estimated" is an estimate. Neither is the street today.
 - No source measures clear passage, so never say that a street is accessible or meets the 1.50 m rule. A sidewalk narrower than 1.5 m in total cannot meet it.
 - part "sidewalk_at_obstacles" is the width left beside single obstacles. Under 1.5 m shows a problem, more proves nothing.
+- narrowest_streets ranks the streets of one town by one kind of width. Never merge its lists, and never compare places between towns: their classes differ.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
 - Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so.
 - Street names are in Greek.`;
@@ -53,7 +54,7 @@ const conditions = (key: string, town: Town) => ({
 });
 
 /** The conditions of every town in an answer, and where its figures come from. */
-async function origin(stretches: Array<Stretch>, widths: Array<Width>) {
+async function origin(stretches: Array<Pick<Stretch, "town">>, widths: Array<Pick<Width, "source">>) {
 	const { towns, sources } = await readIndex();
 	return {
 		conditions: [...new Set(stretches.map(({ town }) => town))].map((key) => conditions(key, towns[key])),
@@ -113,6 +114,26 @@ const page = (total: number, offset: number, shown: number) => ({
 
 /** Names are Greek with accents. People leave those out, and capitals have none. */
 const plain = (text: string) => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase().replaceAll("ς", "σ").trim();
+
+const called = ({ state, part, kind }: Pick<Ranking, "part" | "state" | "kind">) => `${state} ${part}, ${kind}`;
+const noTown = (town: string, towns: Record<string, Town>) =>
+	refuse(`There is no town "${town}". Known: ${Object.keys(towns).join(", ")}.`);
+
+/** Names whose terms keep them apart from the widths are only joined in the answer. */
+async function named(town: string, streets: Ranking["streets"]) {
+	const lacking = new Set(streets.filter(({ street_name }) => street_name === null).map(({ id }) => id));
+	const names = new Map<string, string>();
+	if (lacking.size) {
+		for (const [name, { ids }] of Object.entries(await readStreets(town))) {
+			for (const id of ids) {
+				if (lacking.has(id)) {
+					names.set(id, name);
+				}
+			}
+		}
+	}
+	return streets.map((street) => ({ ...street, street_name: street.street_name ?? names.get(street.id) ?? null }));
+}
 
 function buildServer(): McpServer {
 	const server = new McpServer(
@@ -217,7 +238,7 @@ function buildServer(): McpServer {
 		async ({ town, name, part }) => {
 			const { towns } = await readIndex();
 			if (!Object.hasOwn(towns, town)) {
-				return refuse(`There is no town "${town}". Known: ${Object.keys(towns).join(", ")}.`);
+				return noTown(town, towns);
 			}
 			const streets = await readStreets(town);
 			const wanted = plain(name);
@@ -254,6 +275,65 @@ function buildServer(): McpServer {
 				...(from + TILES_A_PAGE < tiles.length ? { next_part: part + 1 } : null),
 				metres_in_this_part: lengths(stretches),
 				stretches: stretches.map(told),
+			});
+		},
+	);
+
+	server.registerTool(
+		"narrowest_streets",
+		{
+			title: "The narrowest streets of a town",
+			description:
+				"Streets of one town, narrowest first, by the width of the sidewalk, the road or the whole street. One list comes from one kind of source, and planned widths only come when you ask for that kind. " +
+				"A street stands where its typical width puts it: half of the metres read are as narrow or narrower. " +
+				"Many towns have classes only, so many streets share a place: say so, and do not call one of them the narrowest. " +
+				"Within a place, the street with more metres that narrow comes first. A missing sidewalk is not ranked but counted in missing_m; unread_m is unknown.",
+			inputSchema: z.object({
+				town: z.string().max(40).describe("key of the town, from list_towns"),
+				part: z.enum(["sidewalk", "road", "street"]).default("sidewalk").describe('"street" is the whole width between the building lines'),
+				kind: z
+					.enum(["surveyed", "study", "outline", "city_plan", "proposal"])
+					.optional()
+					.describe(
+						"Kind of source. city_plan and proposal are planned widths, not the street today. Without it, the first there is of surveyed, study and outline",
+					),
+				offset: paging.offset,
+				limit: z.number().int().min(1).max(50).default(15),
+			}),
+			annotations: readOnly,
+		},
+		async ({ town, part, kind, offset, limit }) => {
+			const { towns } = await readIndex();
+			if (!Object.hasOwn(towns, town)) {
+				return noTown(town, towns);
+			}
+			const { least_read_m, lists } = await readRankings(town);
+			// the file has the survey first, which covers most streets. A plan never stands in for today
+			const list = lists.find((one) => one.part === part && (kind ? one.kind === kind : one.state === "existing"));
+			const others = lists.filter((one) => one !== list).map(called);
+			if (!list) {
+				return answer({
+					note: `No ${kind ?? "present-day"} ${part} widths to rank in ${town}. That is not a finding about its streets.`,
+					lists_there_are: others,
+				});
+			}
+			const { streets, streets_ranked, streets_only_missing, classes, sources } = list;
+			const shown = await named(town, streets.slice(offset, offset + limit));
+			return answer({
+				...(await origin(
+					[{ town }],
+					sources.map((source) => ({ source })),
+				)),
+				list: called(list),
+				...(list.state === "planned" ? { important: "These are planned widths, not the streets of today." } : null),
+				other_lists: others,
+				left_out: `Streets without a name, with under ${least_read_m} m read, pedestrian streets and steps, estimates and figures of low confidence. Streets with the same name count as one.`,
+				streets_ranked,
+				...(part === "sidewalk" ? { streets_not_ranked_because_every_sidewalk_read_is_missing: streets_only_missing } : null),
+				...(classes.length ? { streets_by_typical_class: classes } : null),
+				...page(streets.length, offset, shown.length),
+				...(streets.length < streets_ranked ? { note: `Only the first ${streets.length} can be listed.` } : null),
+				streets: shown,
 			});
 		},
 	);
