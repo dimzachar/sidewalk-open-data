@@ -470,8 +470,23 @@
   "municipality_el": "Παύλος Μελάς",
   "regional_unit": "Thessaloniki",
   "population_2021": 99969,
-  "status": "unreachable",
+  "status": "ready",
   "sources": [
+   {
+    "title": "Σταυρούπολη Γενικά, Δήμος Παύλου Μελά",
+    "url": "https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer",
+    "page": null,
+    "kind": "base map",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "2016-08",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "Stavroupoli only. Kerbs, a few fences, buildings and city blocks as lines, no width numbers. Widths were measured on them. On the map since 2026-12-26: 99 km of streets, road width on 45 km, a sidewalk on 9.3 km of street sides."
+   },
    {
     "title": "Παραδοτέο Π.2, Σχέδιο Αστικής Προσβασιμότητας",
     "url": "https://pavlosmelas.gr/paradoteo-sap-pavlosmelas/",
@@ -497,8 +512,23 @@
   "municipality_el": "Καλαμαριά",
   "regional_unit": "Thessaloniki",
   "population_2021": 92238,
-  "status": "unreachable",
+  "status": "ready",
   "sources": [
+   {
+    "title": "Τοπογραφικό Υπόβαθρο, Δήμος Καλαμαριάς",
+    "url": "https://services8.arcgis.com/5IrPMaiHYysccvch/arcgis/rest/services/%CE%A4%CE%BF%CF%80%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8C_%CE%A5%CF%80%CF%8C%CE%B2%CE%B1%CE%B8%CF%81%CE%BF/FeatureServer",
+    "page": null,
+    "kind": "base map",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "2020-06",
+    "terms": "free to use, no licence named",
+    "checked": "opened",
+    "note": "Kerbs, yard walls and buildings as lines, no width numbers. Widths were measured on them. On the map since 2026-12-26: 152 km of streets, road width on 92 km, a sidewalk on 81.5 km of street sides."
+   },
    {
     "title": "Σχέδιο Αστικής Προσβασιμότητας, completed 2026",
     "url": "https://kalamaria.gr/oloklirosi_sap_26/",

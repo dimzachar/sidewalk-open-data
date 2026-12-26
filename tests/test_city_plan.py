@@ -1,5 +1,5 @@
 """The data rules for the towns whose widths come only from the city plan: planned, never as the street is today."""
-from conftest import choose
+from conftest import choose, views
 import csv, json, struct, sys, zipfile
 import town_files
 from pathlib import Path
@@ -163,7 +163,7 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
         assert about.locator(f'a[href$="{source}"]').count() == 1 and name in about.inner_text() and '{' not in about.inner_text() + page.inner_text('#credits')
         assert not [n for t, n, _ in PLACES if t != town and n in about.inner_text()]
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
-    assert page.locator('.views button:visible').count() == 6
+    assert {'walk', 'fix', 'road', 'plan', 'src', 'steps'} <= views(page)
     page.click('#m-plan')
     assert 'Wider than planned' in page.inner_text('#keys') and page.locator('#plan').is_visible() and not page.problems
 

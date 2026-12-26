@@ -42,6 +42,15 @@ def test_a_key_that_is_there_twice_stops_the_build(data):
     (data / 'towns/corfu.json').write_text('{"map": {}, "map": {}}', encoding='utf8')
     with pytest.raises(SystemExit, match='key twice'): town_files.files(data)
 
+@pytest.mark.parametrize('name, key, says', [('bridges', 'bridges.title', None), ('bridges', 'title.bridges', 'does not start with "bridges."'), ('town', 'town.map', 'both have the text town.map')])
+def test_a_feature_brings_its_texts_in_a_file_of_its_own(tmp_path, name, key, says):
+    (tmp_path / 'text').mkdir(); shutil.copy(ROOT / 'site/text.json', tmp_path)
+    (tmp_path / f'text/{name}.json').write_text(json.dumps({key: {'en': 'Bridges', 'el': 'Γέφυρες'}}), encoding='utf8')
+    if not says:
+        assert town_files.texts(ROOT / 'data', tmp_path)[key]['el'] == 'Γέφυρες'
+        return
+    with pytest.raises(SystemExit, match=says): town_files.texts(ROOT / 'data', tmp_path)
+
 def test_every_town_has_a_page_about_it():
     pages = {f.stem: f.read_text(encoding='utf8') for f in (ROOT / 'docs/towns').glob('*.md')}
     together = {'agios-nikolaos', 'elounda'} | set(re.findall('rafina|acharnes|elefsina', 'rafina-acharnes-elefsina'))       # the first two are in README.md
