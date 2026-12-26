@@ -2,15 +2,18 @@
 
    The first line of site/features/<name>.js says where it belongs:
      // {"on": ["town"], "view": "walk", "towns": ["athens"]}
-   on     "town" for a fold-out under the map, "street" for one under the card of the street, or both
+   on     "problem" for a list of what is wrong in the town: a fold-out under "Problems on this map", which switches the map to the view of the list,
+         "town" for anything else as a fold-out under the map, "street" for one under the card of the street, or more than one of these
    view   only for towns that offer this view, such as "walk" for those with sidewalk widths. May be left out
    towns  only for these towns. May be left out
-   Its texts are in site/text/<name>.json. <name>.title names the fold-out under the map, and <name>.street the one under a street.
+   Its texts are in site/text/<name>.json. <name>.title names the fold-out under the map or in the list of problems, and <name>.street the one under a street.
 
    The file exports what fills them, for the place it says it is on:
-     export default { town(box, app) {}, street(box, app) {} };
+     export default { problem(box, app) {}, town(box, app) {}, street(box, app) {} };
    They are called when the visitor opens the fold-out, and again when another town, part, street or language is chosen while it is open.
    box is empty each time. The file and its texts are fetched the first time, so nobody downloads a feature they do not open.
+   A list of problems can also have count(app), which gives the number of its streets, shown beside its title. With 0 the list is left out in this town.
+   For that the file, not its texts, is fetched when a visitor comes near the list. app then has no marks.
    app has the tools that index.html hands to Features.panel(), and:
      town, part  what is open. part is null for a town without parts
      rows        the stretches of the town, or of its open part, as in the dataset
@@ -21,14 +24,16 @@ const Features = (() => {
   const all = __FEATURES__, files = {}, tries = {};
   for (const f of Object.values(all)) Object.assign(TEXT, f.text);
 
-  const load = (name, get) => (files[name] ||= (async () => {
+  const texts = {};
+  // a file of a feature that did not load is asked for again the next time
+  const script = name => (files[name] ||= (async () => {
     // a browser may remember that a file did not load, so another try gets another address
     const again = tries[name] ? `?try=${tries[name]}` : '';
     tries[name] = (tries[name] || 0) + 1;
-    const [text, file] = await Promise.all([get(`features/${name}.json`), import(`./features/${name}.js${again}`)]);
-    Object.assign(TEXT, text);
-    return file.default;
+    return (await import(`./features/${name}.js${again}`)).default;
   })().catch(e => { delete files[name]; throw e; }));
+  const words = (name, get) => (texts[name] ||= get(`features/${name}.json`).then(t => Object.assign(TEXT, t)).catch(e => { delete texts[name]; throw e; }));
+  const load = async (name, get) => (await Promise.all([script(name), words(name, get)]))[0];
 
   function panel({ map, towns, ...tools }) {
     const { T, get, fault } = tools, folds = [];
@@ -36,7 +41,8 @@ const Features = (() => {
     for (const [name, feature] of Object.entries(all)) for (const on of feature.on) {
       const e = document.createElement('details');
       e.className = 'find'; e.id = `feature-${on}-${name}`; e.hidden = true;
-      e.append(document.createElement('summary'), document.createElement('div'));
+      if (on === 'problem') { e.dataset.streets = ''; if (feature.view) e.dataset.view = feature.view; }
+      e.innerHTML = '<summary><span></span><b class="n"></b></summary><div></div>';
       document.getElementById(`features-${on}`).append(e);
       const fold = { name, on, e, feature, marks: null };
       e.ontoggle = () => fill(fold);
@@ -46,7 +52,7 @@ const Features = (() => {
     async function fill(fold) {
       const { name, on, e, feature } = fold, at = now[on];
       fold.marks?.remove();
-      e.firstElementChild.innerHTML = T(`${name}.${on === 'town' ? 'title' : 'street'}`);
+      e.querySelector('span').innerHTML = T(`${name}.${on === 'street' ? 'street' : 'title'}`);
       e.hidden = !at || (feature.towns && !feature.towns.includes(at.town)) || (feature.view && !towns[at.town].views.includes(feature.view)) || false;
       // a box and marks of its own for each call: what an earlier one still adds is not on the page any more
       const box = document.createElement('div'), marks = (fold.marks = L.layerGroup());
@@ -65,8 +71,11 @@ const Features = (() => {
     // a street of another town is chosen before that town is open, and then has to wait for it
     const street = p => open('street', now.town?.town === p.settlement ? { ...now.town, street: p } : null);
     let chosen;
+    // the numbers beside the lists of problems, for problems.js
+    const counters = Object.fromEntries(folds.filter(f => f.on === 'problem').map(({ name, e }) => [e.id, async () => (await script(name)).count?.({ ...tools, ...now.problem, map }) ?? null]));
     return {
-      town(at) { open('town', at); if (chosen?.settlement === at.town) street(chosen); },
+      counters,
+      town(at) { open('problem', at); open('town', at); if (chosen?.settlement === at.town) street(chosen); },
       street(p) { chosen = p; street(p); },
       relabel: () => folds.forEach(fill),
     };

@@ -89,48 +89,49 @@ def test_a_blank_and_a_missing_crossing_are_told_apart_from_no_ramp():
 
 # --- the page
 
-def opened(page, part='1'):
+def opened(page, part='1', kind='school'):
     page.goto('about:blank'); page.goto(f'{page.site}#athens-{part}'); page.wait_for_function("p => document.querySelector('#part')?.value === p", arg=part); ready(page)
-    page.click('#m-steps'); page.wait_for_selector('#near-ramps [data-kind]'); return page
+    page.click(f'#near-{kind} summary'); page.wait_for_selector(f'#near-{kind} .go'); return page
 
 @pytest.mark.parametrize('part', ['2', '5'])
 def test_the_page_lists_the_schools_of_the_district(visit, part):
-    page = opened(visit(), part); here, c = [o for o in LISTED if o['part'] == part], COUNT[part]; text = page.inner_text('#near-ramps')
+    page = opened(visit(), part); here, c = [o for o in LISTED if o['part'] == part], COUNT[part]; text = page.inner_text('#near-school')
     assert f"Of the {sum(c.values())} schools in or beside district {part}, {len(here)} have" in text and '43 of 245' in text
     assert f"No crossing has a ramp in the survey ({c['none']})" in text and f"some crossings were left blank ({c['blank']})" in text
-    assert page.locator('#near-ramps .go b').all_inner_texts() == [o['name'] or 'School without a name on the map' for o in here]
+    assert page.locator('#near-school .go b').all_inner_texts() == [o['name'] or 'School without a name on the map' for o in here]
     assert 'may still exist' in text and 'does not mean that a wheelchair can reach it' in text and '{' not in text and 'accessible' not in text
     assert page.locator('.leaflet-near-pane path').count() == len(here) and not page.problems
 
 def test_a_school_is_shown_on_the_map_and_leaves_with_the_view(visit):
-    page = opened(visit(), '5'); row = page.locator('#near-ramps .go').first; before = page.locator('.leaflet-near-pane path').count()
+    page = opened(visit(), '5'); row = page.locator('#near-school .go').first; before = page.locator('.leaflet-near-pane path').count()
     row.click(); assert row.get_attribute('aria-pressed') == 'true' and page.locator('.leaflet-near-pane path').count() == before + 2       # its grounds, and the line around them
-    assert page.locator('#near-ramps a').first.get_attribute('href') == 'https://www.openstreetmap.org/' + next(o for o in LISTED if o['part'] == '5')['osm'][0]
+    assert page.locator('#near-school a').first.get_attribute('href') == 'https://www.openstreetmap.org/' + next(o for o in LISTED if o['part'] == '5')['osm'][0]
     row.click(); assert row.get_attribute('aria-pressed') == 'false' and page.locator('.leaflet-near-pane path').count() == before
-    page.click('#m-walk'); assert page.locator('.leaflet-near-pane path').count() == 0 and page.locator('#near-ramps').is_hidden()
-    page.click('#m-steps'); page.wait_for_selector('#near-ramps .go'); choose(page, 'agios-nikolaos'); page.wait_for_function("location.hash === '#agios-nikolaos'"); ready(page)
-    assert page.locator('#near-ramps').is_hidden() and page.locator('.leaflet-near-pane path').count() == 0 and not page.problems
+    page.click('#m-walk'); page.wait_for_function("!document.querySelector('.leaflet-near-pane path')"); assert not row.is_visible()
+    page.click('#near-school summary'); row.wait_for(); choose(page, 'agios-nikolaos'); page.wait_for_function("location.hash === '#agios-nikolaos'"); ready(page)
+    assert page.locator('#near-school').is_hidden() and page.locator('.leaflet-near-pane path').count() == 0 and not page.problems
 
 def test_the_bus_stops_have_a_list_of_their_own(visit):
-    page = opened(visit(), '3'); page.click('#near-ramps [data-kind=bus_stop]'); here, c = [o for o in STOPS if o['part'] == '3'], STOP_COUNT['3']; text = page.inner_text('#near-ramps')
+    page = opened(visit(), '3', 'bus_stop'); here, c = [o for o in STOPS if o['part'] == '3'], STOP_COUNT['3']; text = page.inner_text('#near-bus_stop')
     assert f"Of the {sum(c.values())} bus stops in or beside district 3, {c['none'] + c['blank']} have" in text and '152 of 952' in text and f"No crossing is recorded ({c['no_crossing']})" in text and '{' not in text and 'chool' not in text.split('Of the', 1)[1]
-    assert page.locator('#near-ramps .go b').all_inner_texts() == [o['name'] or 'Bus stop without a name on the map' for o in here]
+    assert page.locator('#near-bus_stop .go b').all_inner_texts() == [o['name'] or 'Bus stop without a name on the map' for o in here]
     before = page.locator('.leaflet-near-pane path').count(); assert before == len(here)
-    page.locator('#near-ramps .go').first.click(); assert page.locator('.leaflet-near-pane path').count() == before + 1       # the circle
-    page.select_option('#part', '5'); page.get_by_text('bus stops in or beside district 5').wait_for()       # the choice stays
-    page.click('#near-ramps [data-kind=school]'); assert page.locator('#near-ramps .go').count() == sum(o['part'] == '5' for o in LISTED) and not page.problems
+    page.locator('#near-bus_stop .go').first.click(); assert page.locator('.leaflet-near-pane path').count() == before + 1       # the circle
+    page.select_option('#part', '5'); page.get_by_text('bus stops in or beside district 5').wait_for()       # the list stays open
+    page.click('#near-school summary'); page.wait_for_selector('#near-school .go'); assert page.locator('#near-school .go').count() == sum(o['part'] == '5' for o in LISTED)
+    both = page.locator('.leaflet-near-pane path').count(); page.click('#near-bus_stop summary'); page.wait_for_function('n => document.querySelectorAll(".leaflet-near-pane path").length < n', arg=both)       # each takes its own marks along
+    assert page.locator('.leaflet-near-pane path').count() == sum(o['part'] == '5' for o in LISTED) and not page.problems
 
-def test_the_list_is_fetched_only_with_the_view_and_may_fail_alone(visit):
-    page = visit(block='-near-ramps.json'); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
+def test_the_list_is_fetched_late_and_may_fail_alone(visit):
+    page = visit(block='-near-ramps.json', height=400); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
     page.goto('about:blank'); page.goto(page.site + '#athens-3'); page.wait_for_function("document.querySelector('#part')?.value === '3'"); ready(page)
     assert not {'athens-near-ramps.json', 'near-ramps.js'} & set(asked)
-    page.click('#m-steps'); page.locator('#near-ramps').get_by_text('did not load').wait_for()
+    page.click('#near-school summary'); page.locator('#near-school').get_by_text('did not load').wait_for()
     assert 'athens-near-ramps.json' in asked and 'drew' in page.inner_text('#few')
 
 @pytest.mark.parametrize('width', [360, 1280])
 def test_it_is_greek_and_fits(visit, width):
-    page = opened(visit(width, 780, locale='el-GR'), '4'); page.locator('#near-ramps .go').first.click()
-    page.click('#near-ramps [data-kind=bus_stop]'); assert 'Στάσεις χωρίς καταγεγραμμένη ράμπα κοντά' in page.inner_text('#near-ramps') and not english(page) - {'Walkable', 'Athens'}
-    page.click('#near-ramps [data-kind=school]')
-    assert 'Σχολεία χωρίς καταγεγραμμένη ράμπα κοντά' in page.inner_text('#near-ramps') and not english(page) - {'Walkable', 'Athens'}
+    page = opened(visit(width, 780, locale='el-GR'), '4'); page.locator('#near-school .go').first.click()
+    page.click('#near-bus_stop summary'); page.wait_for_selector('#near-bus_stop .go'); assert 'Στάσεις χωρίς καταγεγραμμένη ράμπα κοντά' in page.inner_text('#near-bus_stop')
+    assert 'Σχολεία χωρίς καταγεγραμμένη ράμπα κοντά' in page.inner_text('#near-school') and not english(page) - {'Walkable', 'Athens'}
     assert page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems

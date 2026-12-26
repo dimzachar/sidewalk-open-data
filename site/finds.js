@@ -1,11 +1,11 @@
 /* Lists of streets that the widths on the map point at, such as where the sidewalk ends. Each kind of list is a file of its own,
-   which hands itself in with Finds.add(), and has a line in index.html, <details id="find-…">. The page fetches
-   all of it, with the texts (lists.json), when a visitor opens the first list. Here is what they share: the fold-out under the map, the list and the marks.
+   which hands itself in with Finds.add(), and has a line in index.html, <details id="find-…"> under "Problems on this map" (problems.js). The page fetches
+   all of it, with the texts (lists.json), when a visitor comes near that heading or opens the first list. Here is what they share: the fold-out under the map, the list and the marks.
    Everything is worked out in the page from the town that is open. */
 const Finds = (() => {
   const kinds = [], JOIN = 1; // stretch ends closer than this many metres are one point, as for the walking routes
   const APART = 50; // the two carriageways of a divided road are at most this many metres apart
-  /** {id, needs, find(streets, tools)}. needs: "none" when the source must say where a sidewalk is missing.
+  /** {id, find(streets, tools)}. A list that needs a source which says where a sidewalk is missing has data-needs="none" in index.html.
       tools.all has every stretch, also those without a name, and tools.classes the width classes of the source.
       find gives {html, list, notes}, and bands: lines to shade under the streets. A row of the list is {p, name, text, value, marks},
       with marks as [longitude, latitude]. A row without marks opens the whole street. */
@@ -75,13 +75,16 @@ const Finds = (() => {
     map.on('zoomend', () => parts.forEach(p => p.marks.eachLayer(l => l.options.pane === 'bands' && l.setStyle({ weight: band() }))));
     const parts = kinds.map(kind => ({ kind, e: document.getElementById('find-' + kind.id), marks: L.layerGroup().addTo(map), full: false }));
 
+    // what a list says about the town that is open: worked out once, for its count and for the list itself
+    function found(kind) {
+      now.all ||= stretches(now.rows, { sides, onFoot });
+      return (now.found[kind.id] ||= kind.find((now.streets ||= streets(now.all)), { ...tools, all: now.all, classes: now.classes }));
+    }
     function fill(part) {
       const { kind, e, marks } = part, body = e.lastElementChild;
       marks.clearLayers();
-      if (!e.open || !now) return (body.innerHTML = '');
-      if (kind.needs && !now.classes.includes(kind.needs)) return (body.innerHTML = `<div class="un">${T('finds.no_none')}</div>`);
-      now.all ||= stretches(now.rows, { sides, onFoot });
-      const { html, list, notes, bands = [] } = kind.find((now.streets ||= streets(now.all)), { ...tools, all: now.all, classes: now.classes }), shown = list.slice(0, part.full ? MOST : FIRST);
+      if (!e.open || e.hidden || !now) return (body.innerHTML = '');
+      const { html, list, notes, bands = [] } = found(kind), shown = list.slice(0, part.full ? MOST : FIRST);
       const more = list.length <= FIRST ? '' : part.full ? T('rank.first') : list.length > MOST ? T('rank.more', { n: MOST, all: list.length }) : T('rank.all', { n: list.length });
       body.innerHTML = html + shown.map((o, i) => `<button class="go rk"><span>${i + 1}</span><span><b>${esc(o.name)}</b><br>${o.text}</span><span>${o.value}</span></button>`).join('')
         + (more ? `<button class="more">${more}</button>` : '') + [...notes, ...(now.part ? [T('fix.part')] : [])].map(t => `<p class="s">${t}</p>`).join('');
@@ -95,9 +98,11 @@ const Finds = (() => {
     }
     for (const part of parts) part.e.ontoggle = () => fill(part);
     return {
-      /** The town that is open now: its stretches, the classes its source uses, and the part of it. Without sidewalk widths there is nothing to list. */
-      town(rows, classes, part, hidden) { now = hidden ? null : { rows, classes, part }; for (const p of parts) { p.full = false; fill(p); } },
-      relabel() { parts.forEach(fill); },
+      /** The town that is open now: its stretches, the classes its source uses, and the part of it. */
+      town(rows, classes, part) { now = { rows, classes, part, found: {} }; for (const p of parts) { p.full = false; fill(p); } },
+      relabel() { if (now) now.found = {}; parts.forEach(fill); },
+      /** How many streets a list has. null when it only has some without a name, which it shows on the map. */
+      count(id) { const { list, bands = [] } = found(kinds.find(k => k.id === id)); return list.length || (bands.length ? null : 0); },
     };
   }
   return { add, follows, divided, metres, compass, panel };
