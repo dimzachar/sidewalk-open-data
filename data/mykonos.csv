@@ -1,0 +1,616 @@
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_road_class_m,clear_passage_m,osm_last_edit,best_evidence,confidence
+myk-33635497-0,mykonos,33635497,,tertiary,26.8,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-1,mykonos,33635497,,tertiary,50.9,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-2,mykonos,33635497,,tertiary,50.9,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-3,mykonos,33635497,,tertiary,50.9,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-4,mykonos,33635497,,tertiary,56.4,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-5,mykonos,33635497,,tertiary,56.4,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-6,mykonos,33635497,,tertiary,56.4,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-8,mykonos,33635497,,tertiary,44.8,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-9,mykonos,33635497,,tertiary,44.8,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-10,mykonos,33635497,,tertiary,44.8,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-11,mykonos,33635497,,tertiary,8.4,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-12,mykonos,33635497,,tertiary,44.3,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-13,mykonos,33635497,,tertiary,44.3,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-14,mykonos,33635497,,tertiary,44.3,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-15,mykonos,33635497,,tertiary,58.5,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-16,mykonos,33635497,,tertiary,58.5,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-17,mykonos,33635497,,tertiary,53.9,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-18,mykonos,33635497,,tertiary,53.9,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-19,mykonos,33635497,,tertiary,53.9,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-20,mykonos,33635497,,tertiary,41.7,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-21,mykonos,33635497,,tertiary,50.5,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-22,mykonos,33635497,,tertiary,50.5,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-23,mykonos,33635497,,tertiary,50.5,north-east,south-west,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-24,mykonos,33635497,,tertiary,50.5,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-25,mykonos,33635497,,tertiary,50.5,north,south,2020,7.5-11,,2024-06-20,survey,medium
+myk-33635497-28,mykonos,33635497,,tertiary,35.5,north,south,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-29,mykonos,33635497,,tertiary,59.8,north-east,south-west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-34,mykonos,33635497,,tertiary,59.8,north-east,south-west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-35,mykonos,33635497,,tertiary,48.1,north,south,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-36,mykonos,33635497,,tertiary,48.1,east,west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-37,mykonos,33635497,,tertiary,48.1,east,west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-38,mykonos,33635497,,tertiary,48.1,east,west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-39,mykonos,33635497,,tertiary,48.1,east,west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-40,mykonos,33635497,,tertiary,58.9,east,west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-41,mykonos,33635497,,tertiary,58.9,east,west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-42,mykonos,33635497,,tertiary,58.9,east,west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-43,mykonos,33635497,,tertiary,58.9,east,west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-44,mykonos,33635497,,tertiary,58.9,east,west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-45,mykonos,33635497,,tertiary,58.9,north-east,south-west,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-46,mykonos,33635497,,tertiary,57.7,north,south,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-47,mykonos,33635497,,tertiary,57.7,north-west,south-east,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-48,mykonos,33635497,,tertiary,57.7,north,south,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-49,mykonos,33635497,,tertiary,57.7,north,south,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635497-50,mykonos,33635497,,tertiary,57.7,west,east,2020,5.5-7.5,,2024-06-20,survey,medium
+myk-33635499-0,mykonos,33635499,,tertiary,51.2,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-1,mykonos,33635499,,tertiary,51.2,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-2,mykonos,33635499,,tertiary,51.2,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-3,mykonos,33635499,,tertiary,51.2,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-4,mykonos,33635499,,tertiary,51.2,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-5,mykonos,33635499,,tertiary,52.8,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-6,mykonos,33635499,,tertiary,52.8,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-7,mykonos,33635499,,tertiary,52.8,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-8,mykonos,33635499,,tertiary,52.8,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-9,mykonos,33635499,,tertiary,53.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-10,mykonos,33635499,,tertiary,53.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-11,mykonos,33635499,,tertiary,53.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-12,mykonos,33635499,,tertiary,53.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-13,mykonos,33635499,,tertiary,53.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-14,mykonos,33635499,,tertiary,53.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-15,mykonos,33635499,,tertiary,54.5,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-16,mykonos,33635499,,tertiary,54.5,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-17,mykonos,33635499,,tertiary,57.0,north-east,south-west,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-18,mykonos,33635499,,tertiary,57.0,north-east,south-west,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-19,mykonos,33635499,,tertiary,57.0,north-east,south-west,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-20,mykonos,33635499,,tertiary,57.0,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-21,mykonos,33635499,,tertiary,56.0,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-22,mykonos,33635499,,tertiary,56.0,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-23,mykonos,33635499,,tertiary,56.0,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-24,mykonos,33635499,,tertiary,56.0,north-east,south-west,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-25,mykonos,33635499,,tertiary,56.0,north-east,south-west,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-26,mykonos,33635499,,tertiary,50.8,north,south,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-27,mykonos,33635499,,tertiary,50.8,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-28,mykonos,33635499,,tertiary,50.8,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-29,mykonos,33635499,,tertiary,50.8,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-30,mykonos,33635499,,tertiary,51.1,north,south,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-31,mykonos,33635499,,tertiary,51.1,north,south,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-32,mykonos,33635499,,tertiary,33.5,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-33,mykonos,33635499,,tertiary,33.5,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-34,mykonos,33635499,,tertiary,55.7,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-35,mykonos,33635499,,tertiary,53.7,north,south,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-36,mykonos,33635499,,tertiary,53.7,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-37,mykonos,33635499,,tertiary,32.9,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-38,mykonos,33635499,,tertiary,44.1,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-39,mykonos,33635499,,tertiary,44.1,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-40,mykonos,33635499,,tertiary,44.1,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-41,mykonos,33635499,,tertiary,46.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-42,mykonos,33635499,,tertiary,46.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-43,mykonos,33635499,,tertiary,46.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-44,mykonos,33635499,,tertiary,31.9,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-45,mykonos,33635499,,tertiary,31.9,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-46,mykonos,33635499,,tertiary,32.2,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-47,mykonos,33635499,,tertiary,32.2,south-west,north-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-48,mykonos,33635499,,tertiary,49.5,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-49,mykonos,33635499,,tertiary,49.5,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-50,mykonos,33635499,,tertiary,51.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-51,mykonos,33635499,,tertiary,51.6,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-52,mykonos,33635499,,tertiary,55.9,north-west,south-east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-53,mykonos,33635499,,tertiary,55.9,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-54,mykonos,33635499,,tertiary,55.9,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635499-55,mykonos,33635499,,tertiary,32.6,west,east,2020,<5.5,,2021-08-11,survey,medium
+myk-33635500-0,mykonos,33635500,,tertiary,47.9,north,south,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-33635500-1,mykonos,33635500,,tertiary,59.9,north-west,south-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-33635500-2,mykonos,33635500,,tertiary,4.2,north-west,south-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-33635500-3,mykonos,33635500,,tertiary,39.7,north-west,south-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-33635500-4,mykonos,33635500,,tertiary,39.7,north-west,south-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-34062433-0,mykonos,34062433,Μύκονος - Άνω Μεριά,secondary,6.1,north-east,south-west,,,,2023-09-19,unknown,
+myk-53718026-0,mykonos,53718026,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,53.8,east,west,2020,>11,,2023-06-20,survey,medium
+myk-53718026-1,mykonos,53718026,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,53.8,east,west,2020,>11,,2023-06-20,survey,medium
+myk-53718026-2,mykonos,53718026,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,53.8,east,west,2020,>11,,2023-06-20,survey,medium
+myk-53718026-3,mykonos,53718026,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,53.8,north-east,south-west,2020,>11,,2023-06-20,survey,medium
+myk-53718026-4,mykonos,53718026,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,16.7,north-east,south-west,2020,>11,,2023-06-20,survey,medium
+myk-53718026-9,mykonos,53718026,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,40.1,south-east,north-west,2020,>11,,2023-06-20,survey,medium
+myk-53718026-10,mykonos,53718026,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,40.1,south-east,north-west,2020,>11,,2023-06-20,survey,medium
+myk-75612327-0,mykonos,75612327,,tertiary,50.8,north-east,south-west,2020,<5.5,,2020-01-06,survey,medium
+myk-75612327-1,mykonos,75612327,,tertiary,50.8,east,west,2020,<5.5,,2020-01-06,survey,medium
+myk-75612327-2,mykonos,75612327,,tertiary,53.4,north,south,2020,<5.5,,2020-01-06,survey,medium
+myk-75612327-3,mykonos,75612327,,tertiary,53.4,north,south,2020,<5.5,,2020-01-06,survey,medium
+myk-75612327-4,mykonos,75612327,,tertiary,53.4,north,south,2020,<5.5,,2020-01-06,survey,medium
+myk-75612327-5,mykonos,75612327,,tertiary,53.4,north-east,south-west,2020,<5.5,,2020-01-06,survey,medium
+myk-75612327-6,mykonos,75612327,,tertiary,49.4,north,south,2020,<5.5,,2020-01-06,survey,medium
+myk-75612327-7,mykonos,75612327,,tertiary,49.4,north,south,2020,<5.5,,2020-01-06,survey,medium
+myk-75612327-8,mykonos,75612327,,tertiary,49.4,north,south,2020,<5.5,,2020-01-06,survey,medium
+myk-75612327-9,mykonos,75612327,,tertiary,49.4,north-west,south-east,2020,<5.5,,2020-01-06,survey,medium
+myk-75612338-0,mykonos,75612338,,tertiary,46.1,south-east,north-west,2020,5.5-7.5,,2026-09-19,survey,medium
+myk-100552333-0,mykonos,100552333,,tertiary,51.2,south-west,north-east,2020,5.5-7.5,,2019-12-10,survey,medium
+myk-100552333-1,mykonos,100552333,,tertiary,51.2,south-west,north-east,2020,5.5-7.5,,2019-12-10,survey,medium
+myk-100871575-0,mykonos,100871575,,tertiary,53.6,north-east,south-west,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-1,mykonos,100871575,,tertiary,53.6,north-east,south-west,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-2,mykonos,100871575,,tertiary,59.7,north,south,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-3,mykonos,100871575,,tertiary,59.7,north,south,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-4,mykonos,100871575,,tertiary,59.7,north,south,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-5,mykonos,100871575,,tertiary,59.7,north,south,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-6,mykonos,100871575,,tertiary,54.3,north,south,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-7,mykonos,100871575,,tertiary,54.3,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-8,mykonos,100871575,,tertiary,45.1,west,east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-9,mykonos,100871575,,tertiary,45.1,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-10,mykonos,100871575,,tertiary,45.1,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-11,mykonos,100871575,,tertiary,45.1,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-12,mykonos,100871575,,tertiary,45.2,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-13,mykonos,100871575,,tertiary,45.2,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-14,mykonos,100871575,,tertiary,45.2,west,east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-15,mykonos,100871575,,tertiary,45.2,west,east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-16,mykonos,100871575,,tertiary,54.0,north,south,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-17,mykonos,100871575,,tertiary,54.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-18,mykonos,100871575,,tertiary,54.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-19,mykonos,100871575,,tertiary,54.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-20,mykonos,100871575,,tertiary,56.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-21,mykonos,100871575,,tertiary,56.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-22,mykonos,100871575,,tertiary,56.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-23,mykonos,100871575,,tertiary,56.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-24,mykonos,100871575,,tertiary,56.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-25,mykonos,100871575,,tertiary,56.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-26,mykonos,100871575,,tertiary,56.0,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-27,mykonos,100871575,,tertiary,57.7,north,south,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-28,mykonos,100871575,,tertiary,57.7,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-29,mykonos,100871575,,tertiary,57.7,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-30,mykonos,100871575,,tertiary,55.1,north-west,south-east,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-31,mykonos,100871575,,tertiary,55.1,north,south,2020,<5.5,,2025-10-02,survey,medium
+myk-100871575-32,mykonos,100871575,,tertiary,55.1,north,south,2020,<5.5,,2025-10-02,survey,medium
+myk-100871604-0,mykonos,100871604,,tertiary,41.8,south-west,north-east,,,,2021-05-03,unknown,
+myk-100871604-1,mykonos,100871604,,tertiary,41.8,south,north,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-125608985-0,mykonos,125608985,,tertiary,40.6,north-east,south-west,2020,<5.5,,2021-05-03,survey,medium
+myk-125608985-1,mykonos,125608985,,tertiary,51.2,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-125608985-2,mykonos,125608985,,tertiary,51.2,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-125608985-3,mykonos,125608985,,tertiary,51.2,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-125608985-4,mykonos,125608985,,tertiary,51.2,north-east,south-west,2020,<5.5,,2021-05-03,survey,medium
+myk-125608985-5,mykonos,125608985,,tertiary,49.4,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-125608985-6,mykonos,125608985,,tertiary,49.4,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-125608985-7,mykonos,125608985,,tertiary,49.4,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-366235081-1,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.3,north-east,south-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-2,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.3,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-3,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.3,south-east,north-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-4,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.3,south-east,north-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-5,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.0,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-6,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.0,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-7,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.0,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-8,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,51.6,south-east,north-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-9,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,51.6,south,north,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-10,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,south,north,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-11,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,south,north,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-12,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,south-east,north-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-13,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-14,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-15,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,north-east,south-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-16,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,north-east,south-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-17,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,north-east,south-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-18,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-19,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.2,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-20,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.4,south-east,north-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-21,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.4,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-22,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.4,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-23,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.4,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-24,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.4,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-25,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.4,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-26,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-27,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-28,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-29,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-30,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-31,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,south-east,north-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-32,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-33,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-34,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,east,west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-35,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,south-east,north-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-36,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,south-east,north-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366235081-37,mykonos,366235081,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.5,south-east,north-west,2020,7.5-11,,2025-10-11,survey,medium
+myk-366320155-1,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,59.3,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-2,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.7,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-3,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.7,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-4,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.7,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-5,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,55.7,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-6,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,36.7,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-7,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,36.7,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-8,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.8,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-9,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.8,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-10,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.3,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-11,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.3,north-east,south-west,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-12,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.3,north-east,south-west,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-13,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.3,north-east,south-west,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-14,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.3,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-15,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,32.8,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-16,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,32.8,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-17,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,50.5,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-18,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,50.5,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-19,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.7,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-20,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.7,north,south,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-21,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.7,north-east,south-west,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-22,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.7,north-east,south-west,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-23,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.7,north-east,south-west,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-24,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.7,north-east,south-west,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-25,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,57.7,west,east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-26,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,58.0,west,east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-27,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,58.0,west,east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-28,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,58.0,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-29,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,58.0,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-30,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,4.6,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-31,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.3,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-32,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.3,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-33,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.3,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-34,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,9.3,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-35,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,58.6,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-36,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,43.7,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-37,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,43.7,north-west,south-east,2020,<5.5,,2023-04-13,survey,medium
+myk-366320155-38,mykonos,366320155,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,31.8,north-west,south-east,,,,2023-04-13,unknown,
+myk-366448903-0,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,26.0,north-east,south-west,2020,7.5-11,,2025-06-29,survey,medium
+myk-366448903-1,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,47.7,north,south,2020,7.5-11,,2025-06-29,survey,medium
+myk-366448903-2,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,47.7,north-west,south-east,2020,7.5-11,,2025-06-29,survey,medium
+myk-366448903-3,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,47.7,north-west,south-east,2020,7.5-11,,2025-06-29,survey,medium
+myk-366448903-12,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-13,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,north-west,south-east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-14,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,57.2,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-15,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,57.2,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-16,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,57.2,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-17,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,57.2,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-18,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,57.2,north-west,south-east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-19,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,57.2,north-west,south-east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-20,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,58.2,north-west,south-east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-21,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,58.2,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-22,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,58.2,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-23,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,58.2,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-24,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,58.2,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-25,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,58.2,north-west,south-east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-26,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,58.2,north-west,south-east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-27,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,46.1,north,south,2020,>11,,2025-06-29,survey,medium
+myk-366448903-28,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,50.9,north-west,south-east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-29,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,50.9,north-west,south-east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-30,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,50.9,north-west,south-east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-31,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,4.8,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-32,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,31.6,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-33,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,31.6,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-34,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,56.4,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-35,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,56.4,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448903-36,mykonos,366448903,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,35.3,west,east,2020,>11,,2025-06-29,survey,medium
+myk-366448904-0,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.1,south,north,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-1,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.1,south-east,north-west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-2,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.1,south-east,north-west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-3,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.7,south-east,north-west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-4,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.7,south-east,north-west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-5,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.7,south-east,north-west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-6,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.7,east,west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-7,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.7,east,west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-8,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.7,east,west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-9,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.4,east,west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-10,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.4,east,west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-11,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.4,east,west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-12,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,46.3,east,west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-13,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,46.3,south-east,north-west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-14,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,51.8,south,north,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-15,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,51.8,south,north,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-16,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,51.8,south,north,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-17,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,51.8,south,north,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-18,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,51.8,south,north,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-19,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,51.8,south,north,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-20,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,56.4,south-east,north-west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-21,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,56.4,south-east,north-west,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-28,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,56.4,south,north,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-29,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,56.4,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-30,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,46.3,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-31,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,46.3,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-32,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,46.3,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-33,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,17.6,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-34,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,51.4,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-35,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,51.4,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-36,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.8,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-37,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.8,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-38,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.8,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-39,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.8,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-40,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.8,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-41,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.8,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-42,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,52.8,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-43,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,57.9,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-44,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,40.3,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-45,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,40.3,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-46,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,40.3,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-47,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.4,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-48,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,53.4,north-west,south-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-49,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,30.4,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-50,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,55.6,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-51,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,55.6,west,east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-52,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,55.6,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-53,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,55.6,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-54,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,55.6,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-55,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,55.6,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-56,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,55.6,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-57,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,55.6,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-58,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,40.6,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366448904-59,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,40.6,south-west,north-east,,,,2021-08-09,unknown,
+myk-366448904-60,mykonos,366448904,Άνω Μεριά - Καλαφάτης,tertiary,40.6,south-west,north-east,2020,5.5-7.5,,2021-08-09,survey,medium
+myk-366512927-0,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,54.2,north-east,south-west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-1,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,54.2,north-east,south-west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-2,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,54.2,north-east,south-west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-3,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,54.2,north-east,south-west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-4,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,54.2,north-east,south-west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-5,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,36.7,east,west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-6,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,36.7,south-east,north-west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-7,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,45.6,south-east,north-west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-8,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,45.6,south-east,north-west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-9,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,57.2,east,west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-10,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,25.2,east,west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512927-11,mykonos,366512927,Μυκόνου - Αγίου Στεφάνου,tertiary,49.0,east,west,2020,<5.5,,2021-08-20,survey,medium
+myk-366512935-0,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,5.5-7.5,,2025-07-02,survey,medium
+myk-366512935-1,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,5.5-7.5,,2025-07-02,survey,medium
+myk-366512935-2,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,5.5-7.5,,2025-07-02,survey,medium
+myk-366512935-3,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,5.5-7.5,,2025-07-02,survey,medium
+myk-366512935-4,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,5.5-7.5,,2025-07-02,survey,medium
+myk-366512935-5,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,5.5-7.5,,2025-07-02,survey,medium
+myk-366512935-6,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,5.5-7.5,,2025-07-02,survey,medium
+myk-366512935-9,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366512935-10,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366512935-11,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366512935-12,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,north-west,south-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366512935-13,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366512935-14,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366512935-15,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366512935-16,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366512935-17,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,56.8,west,east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366512935-18,mykonos,366512935,Μυκόνου - Αγίου Στεφάνου,tertiary,44.2,north-west,south-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-366519025-0,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,59.5,south-east,north-west,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-1,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,59.5,south-east,north-west,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-2,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,59.5,south-east,north-west,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-3,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,59.5,south-east,north-west,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-4,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,16.9,south-east,north-west,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-5,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,49.6,south-east,north-west,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-6,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,59.6,south-east,north-west,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-7,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,59.6,south-east,north-west,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-8,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,59.6,south-east,north-west,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-9,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,59.6,south,north,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-10,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,46.4,south,north,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-11,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,46.4,south,north,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-12,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,46.4,south,north,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-13,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,46.4,south,north,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-14,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,20.0,south,north,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-15,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,28.2,south,north,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-23,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,56.5,south-west,north-east,2020,7.5-11,,2023-06-20,survey,medium
+myk-366519025-24,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,57.0,south-west,north-east,2020,7.5-11,,2023-06-20,survey,medium
+myk-366519025-25,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,57.0,south,north,2020,7.5-11,,2023-06-20,survey,medium
+myk-366519025-26,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,57.0,south,north,2020,7.5-11,,2023-06-20,survey,medium
+myk-366519025-27,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,38.1,south-west,north-east,2020,7.5-11,,2023-06-20,survey,medium
+myk-366519025-28,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,46.0,west,east,2020,7.5-11,,2023-06-20,survey,medium
+myk-366519025-29,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,46.0,south-west,north-east,2020,7.5-11,,2023-06-20,survey,medium
+myk-366519025-30,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,46.0,south-west,north-east,2020,7.5-11,,2023-06-20,survey,medium
+myk-366519025-32,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,43.2,south-west,north-east,,,,2023-06-20,unknown,
+myk-366519025-33,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,43.2,south-west,north-east,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-34,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,43.2,south-west,north-east,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-35,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,17.4,south-west,north-east,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519025-36,mykonos,366519025,Μύκονος - Άνω Μεριά,secondary,8.3,south-west,north-east,2020,5.5-7.5,,2023-06-20,survey,medium
+myk-366519029-0,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,37.6,east,west,,,,2026-06-25,unknown,
+myk-366519029-1,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,37.6,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-2,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,48.8,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-3,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,48.8,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-4,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,48.8,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-5,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,48.8,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-6,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,48.8,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-7,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,11.4,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-8,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-9,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-10,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-11,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-12,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-13,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-14,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-15,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-16,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.9,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-17,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,34.6,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-18,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,34.6,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-19,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,49.4,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-20,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,49.4,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-21,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,49.4,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-22,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,49.4,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-23,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,41.2,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-24,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,41.2,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-25,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,50.5,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-26,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,50.5,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-27,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,50.5,north-east,south-west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-28,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,50.5,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-29,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,50.5,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-30,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,50.5,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-31,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,40.0,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-32,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,49.7,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-33,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,49.7,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-34,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,48.7,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366519029-35,mykonos,366519029,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,48.7,east,west,2020,>11,,2026-06-25,survey,medium
+myk-366880282-0,mykonos,366880282,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,14.9,east,west,2020,<5.5,,2025-10-12,survey,medium
+myk-366880283-0,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,48.2,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-1,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,48.2,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-2,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,48.2,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-3,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,5.3,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-4,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.7,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-5,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.4,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-6,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,54.4,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-7,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,50.2,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-8,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.6,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-9,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.6,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-366880283-10,mykonos,366880283,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,56.6,south-east,north-west,2020,<5.5,,2021-05-03,survey,medium
+myk-367680812-3,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,51.4,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-4,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,28.6,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-5,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,32.1,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-6,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,44.3,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-7,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,42.5,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-8,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,42.5,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-9,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,56.7,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-10,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,56.7,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-11,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,56.7,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-12,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,56.7,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-13,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,56.7,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-14,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,56.7,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-15,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,56.7,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-16,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,56.7,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-17,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.4,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-18,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.4,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-19,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.4,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-20,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.4,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-21,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.4,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-22,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.4,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-23,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-24,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-25,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-26,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-27,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,58.0,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-28,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,58.0,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-29,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,58.0,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-30,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,49.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-31,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,49.3,east,west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-32,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,49.3,east,west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-33,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.4,east,west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-34,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.4,east,west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-35,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.4,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-36,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,51.1,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-37,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,51.1,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-38,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,51.1,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-39,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,45.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-40,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,45.3,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-41,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.2,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-42,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.2,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-43,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.2,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-44,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-45,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-46,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-47,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-48,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-49,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,55.9,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-54,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,59.8,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-55,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,59.8,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-56,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,59.8,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-57,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-58,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-59,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-60,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-61,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.9,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-62,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.9,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-63,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.9,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-64,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,54.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-65,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,40.0,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-66,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,40.0,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-67,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,48.0,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-68,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,30.5,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-69,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,30.5,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-70,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,44.5,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-71,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,44.5,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-72,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,44.5,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-73,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,40.0,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-74,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,40.0,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-75,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,59.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-76,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,59.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-77,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,59.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-78,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,59.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-79,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,57.6,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-80,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,27.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-81,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,46.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-82,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,46.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-83,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,46.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-84,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,46.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-85,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,58.3,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-86,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,43.4,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-87,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,43.4,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-88,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,26.3,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-89,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,50.4,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-90,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,50.4,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-91,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,50.4,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-92,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,50.4,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-93,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,4.6,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-94,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,5.4,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-98,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,43.1,east,west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-99,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,43.1,east,west,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-100,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,41.5,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-367680812-101,mykonos,367680812,Μύκονος - Άνω Μεριά,secondary,41.5,south-west,north-east,2020,7.5-11,,2025-07-02,survey,medium
+myk-605649658-0,mykonos,605649658,,secondary,35.2,north-east,south-west,,,,2023-09-22,unknown,
+myk-605649658-1,mykonos,605649658,,secondary,35.2,north-east,south-west,,,,2023-09-22,unknown,
+myk-754282072-3,mykonos,754282072,Μυκόνου - Αγίου Στεφάνου,tertiary,41.9,north-east,south-west,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-754282073-0,mykonos,754282073,Μυκόνου - Αγίου Στεφάνου,tertiary,59.5,south-west,north-east,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-754282073-1,mykonos,754282073,Μυκόνου - Αγίου Στεφάνου,tertiary,59.5,south-west,north-east,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-754282073-2,mykonos,754282073,Μυκόνου - Αγίου Στεφάνου,tertiary,37.3,south-west,north-east,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-754286769-0,mykonos,754286769,,tertiary,51.6,west,east,2020,5.5-7.5,,2019-12-10,survey,medium
+myk-754286769-1,mykonos,754286769,,tertiary,51.6,west,east,2020,5.5-7.5,,2019-12-10,survey,medium
+myk-925291095-0,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,36.0,north-east,south-west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-1,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,36.0,north-east,south-west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-2,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,37.5,north-east,south-west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-3,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,37.5,east,west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-4,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,41.5,east,west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-5,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,41.5,east,west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-6,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,41.5,east,west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-7,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,53.9,east,west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-8,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,53.9,east,west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-9,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,53.9,east,west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-10,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,53.9,east,west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-11,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,50.6,east,west,2020,5.5-7.5,,2023-04-13,survey,medium
+myk-925291095-12,mykonos,925291095,Μυκόνου - Αγίου Στεφάνου,tertiary,22.9,east,west,,,,2023-04-13,unknown,
+myk-937890918-0,mykonos,937890918,Μύκονος - Άνω Μεριά,secondary,4.7,south-west,north-east,,,,2023-09-19,unknown,
+myk-937890919-0,mykonos,937890919,Μύκονος - Άνω Μεριά,secondary,6.7,north-east,south-west,,,,2023-09-19,unknown,
+myk-937890919-1,mykonos,937890919,Μύκονος - Άνω Μεριά,secondary,10.0,north,south,,,,2023-09-19,unknown,
+myk-937890920-0,mykonos,937890920,Μύκονος - Άνω Μεριά,secondary,6.8,south,north,,,,2023-09-19,unknown,
+myk-937890921-0,mykonos,937890921,Μύκονος - Άνω Μεριά,secondary,10.8,south-east,north-west,,,,2023-09-19,unknown,
+myk-937890921-1,mykonos,937890921,Μύκονος - Άνω Μεριά,secondary,3.6,east,west,,,,2023-09-19,unknown,
+myk-937890922-0,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,52.9,south-east,north-west,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-1,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,52.9,east,west,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-2,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,47.9,south-east,north-west,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-3,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,32.8,south-east,north-west,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-4,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,32.8,south-west,north-east,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-5,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,55.4,west,east,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-6,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,55.4,south-west,north-east,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-7,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,55.4,south-west,north-east,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-8,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,55.4,south-west,north-east,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-9,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,55.4,east,west,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-10,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,55.4,north-east,south-west,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-11,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,55.4,east,west,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-12,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,55.4,south-west,north-east,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-13,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,23.6,south-west,north-east,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890922-14,mykonos,937890922,Επαρχιακη Οδος Μυκόνου - Μύκονος - Άνω Μεριά,secondary,37.6,south-west,north-east,2020,7.5-11,,2024-04-25,survey,medium
+myk-937890923-0,mykonos,937890923,Μύκονος - Άνω Μεριά,secondary,3.9,north-west,south-east,,,,2023-09-19,unknown,
+myk-937890924-0,mykonos,937890924,Μύκονος - Άνω Μεριά,secondary,5.7,west,east,,,,2023-09-19,unknown,
+myk-937890925-0,mykonos,937890925,Μύκονος - Άνω Μεριά,secondary,7.0,south-west,north-east,,,,2023-09-19,unknown,
+myk-938596713-0,mykonos,938596713,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,36.6,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-938596713-1,mykonos,938596713,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,45.1,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-938596713-2,mykonos,938596713,Όρμου Αγίου Ιωάννου - Μυκόνου,tertiary,45.3,east,west,2020,<5.5,,2021-05-03,survey,medium
+myk-938603587-0,mykonos,938603587,,tertiary,54.9,south-west,north-east,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-938603587-1,mykonos,938603587,,tertiary,54.9,south-west,north-east,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-938603587-2,mykonos,938603587,,tertiary,54.9,south-west,north-east,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-938603587-3,mykonos,938603587,,tertiary,54.9,west,east,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-938603587-4,mykonos,938603587,,tertiary,54.9,west,east,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-938603587-5,mykonos,938603587,,tertiary,53.8,west,east,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-938603587-6,mykonos,938603587,,tertiary,53.8,south-west,north-east,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-938603587-7,mykonos,938603587,,tertiary,53.8,west,east,2020,5.5-7.5,,2021-05-03,survey,medium
+myk-938607575-0,mykonos,938607575,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,14.4,west,east,2020,>11,,2023-06-20,survey,medium
+myk-938607575-1,mykonos,938607575,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,21.1,south,north,2020,>11,,2023-06-20,survey,medium
+myk-938607575-2,mykonos,938607575,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,24.3,east,west,2020,>11,,2023-06-20,survey,medium
+myk-938607575-3,mykonos,938607575,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,12.5,north,south,2020,>11,,2023-06-20,survey,medium
+myk-987810363-2,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,26.8,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-3,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,58.7,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-4,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,50.4,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-5,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,25.5,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-6,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,38.2,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-7,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,38.2,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-8,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,57.0,south-east,north-west,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-9,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,57.0,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-10,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,57.0,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-11,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,57.0,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-12,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,59.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-13,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,59.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-14,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,17.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-15,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,47.6,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-16,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,47.6,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-17,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,47.6,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-18,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,47.6,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-19,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,41.8,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-20,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,33.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810363-21,mykonos,987810363,Μύκονος - Άνω Μεριά,secondary,33.9,south,north,2020,7.5-11,,2025-07-02,survey,medium
+myk-987810364-0,mykonos,987810364,Μύκονος - Άνω Μεριά,secondary,52.9,south,north,2020,7.5-11,,2023-06-20,survey,medium
+myk-987810370-0,mykonos,987810370,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,45.2,south-east,north-west,2020,>11,,2025-07-02,survey,medium
+myk-987810370-1,mykonos,987810370,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,45.2,south-east,north-west,2020,>11,,2025-07-02,survey,medium
+myk-987810370-9,mykonos,987810370,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,54.8,north-east,south-west,2020,>11,,2025-07-02,survey,medium
+myk-987810370-10,mykonos,987810370,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,31.0,east,west,2020,>11,,2025-07-02,survey,medium
+myk-987810370-11,mykonos,987810370,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,51.8,east,west,2020,>11,,2025-07-02,survey,medium
+myk-987810370-12,mykonos,987810370,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,51.8,east,west,2020,>11,,2025-07-02,survey,medium
+myk-987810372-0,mykonos,987810372,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,11.5,south-east,north-west,,,,2023-06-20,unknown,
+myk-987810373-0,mykonos,987810373,Άγιος Ιωάννης - Μύκονος - Άγιος Στέφανος,secondary,23.5,south-east,north-west,,,,2023-06-20,unknown,

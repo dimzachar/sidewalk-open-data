@@ -37,7 +37,7 @@ def test_every_width_is_there_once_with_the_figure_of_the_town_file():
                 high = p[k.replace('_min_m', '_max_m')]
                 if isinstance(v, str):
                     n = [float(x) for x in re.findall(r'[\d.]+', v)]
-                    v, high = (0, 0) if v == 'none' else (None, n[0]) if v[0] == '<' else (n[0], None) if v[0] in '>≥' else n
+                    v, high = (0, 0) if v == 'none' else (None, n[0]) if v[0] in '<≤' else (n[0], None) if v[0] in '>≥' else n
                 want[v, high, 'left' if 'left' in k else 'right' if 'right' in k else None, 'planned' if 'plan' in k and not k.startswith('existing') else 'existing'] += 1
             assert Counter((w['min_m'], w['max_m'], w['side'], w['state']) for w in s['widths']) == want, s['id']
 

@@ -1,0 +1,133 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Lemnos",
+  "el": "της Λήμνου"
+ },
+ "map": {
+  "file": "lemnos",
+  "start": [
+   [
+    39.8773,
+    25.065
+   ],
+   15
+  ],
+  "bounds": [
+   [
+    39.867,
+    25.054
+   ],
+   [
+    39.891,
+    25.084
+   ]
+  ],
+  "views": [
+   "road"
+  ],
+  "surveyed": "2021",
+  "tools": [],
+  "about": "lemnos",
+  "source": "lemnos",
+  "download": "lemnos"
+ },
+ "text": {
+  "area.lemnos": {
+   "en": "Lemnos (Myrina)",
+   "el": "Λήμνος (Μύρινα)"
+  },
+  "headline.lemnos": {
+   "en": "In Myrina on Lemnos, {n}% of streets have a road under 5.5 m wide",
+   "el": "Στη Μύρινα της Λήμνου, το {n}% των δρόμων έχει οδόστρωμα στενότερο από 5,5 μ."
+  },
+  "lead.lemnos": {
+   "en": "The road widths come from a map in the municipality’s mobility plan of October 2021. It covers the town of Myrina and gives them in classes. The rest of the island is unknown, and no widths were found for its sidewalks.",
+   "el": "Τα πλάτη του οδοστρώματος προέρχονται από χάρτη του ΣΒΑΚ του δήμου, Οκτώβριος 2021. Καλύπτει την πόλη της Μύρινας και τα δίνει σε κατηγορίες. Το υπόλοιπο νησί είναι άγνωστο, και δεν βρέθηκαν πλάτη για τα πεζοδρόμια."
+  },
+  "from.lemnos": {
+   "en": "<b><a href=\"https://limnos.gov.gr/wp-content/uploads/2021/10/%CE%A3BAK2%CE%A0%CE%952-%CE%9B%CE%AE%CE%BC%CE%BD%CE%BF%CF%82.pdf\">Mobility plan, Municipality of Lemnos</a>, deliverable B, October 2021.</b> The map on PDF page 78 shows the road width class of the streets of Myrina. By Diadikasia Business Consulting for the municipality. The site names no licence.",
+   "el": "<b><a href=\"https://limnos.gov.gr/wp-content/uploads/2021/10/%CE%A3BAK2%CE%A0%CE%952-%CE%9B%CE%AE%CE%BC%CE%BD%CE%BF%CF%82.pdf\">ΣΒΑΚ, Δήμος Λήμνου</a>, παραδοτέο Β, Οκτώβριος 2021.</b> Ο χάρτης στη σελίδα 78 του PDF δείχνει την κατηγορία πλάτους οδοστρώματος των δρόμων της Μύρινας. Από τη Διαδικασία Σύμβουλοι Επιχειρήσεων για τον δήμο. Ο ιστότοπος δεν αναφέρει άδεια."
+  },
+  "read.lemnos_measured": {
+   "en": "<b>The study measured on a screen, not on the street.</b> It used the measuring tool of Google Maps and checked the images of Street View.",
+   "el": "<b>Η μελέτη μέτρησε στην οθόνη, όχι στον δρόμο.</b> Χρησιμοποίησε το εργαλείο μέτρησης του Google Maps και έλεγξε τις εικόνες του Street View."
+  },
+  "read.lemnos_sidewalk": {
+   "en": "<b>Sidewalk widths are unknown.</b> The study maps only the width of the road, from edge to edge.",
+   "el": "<b>Τα πλάτη των πεζοδρομίων είναι άγνωστα.</b> Η μελέτη χαρτογραφεί μόνο το πλάτος του οδοστρώματος, από άκρη σε άκρη."
+  },
+  "read.lemnos_picture": {
+   "en": "<b>The widths were read from a picture</b> by a program that compares colours. On test maps drawn the same way, where the answer was known, about 99% of the readings were right. What could not be read is unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα</b> από πρόγραμμα που συγκρίνει χρώματα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Ό,τι δεν μπόρεσε να διαβαστεί είναι άγνωστο."
+  },
+  "read.lemnos_missing": {
+   "en": "<b>Unknown for Lemnos:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για τη Λήμνο:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.lemnos": {
+   "en": "Widths: Municipality of Lemnos, mobility plan, deliverable B, by Diadikasia Business Consulting, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Λήμνου, ΣΒΑΚ, παραδοτέο Β, από τη Διαδικασία Σύμβουλοι Επιχειρήσεων, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.lemnos",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.lemnos_measured",
+   "read.lemnos_sidewalk",
+   "read.lemnos_picture",
+   "read.lemnos_missing"
+  ]
+ },
+ "sources": {
+  "lemnos": {
+   "title": "Mobility plan of the Municipality of Lemnos, deliverable B, figure 13 (PDF page 78)",
+   "title_el": "ΣΒΑΚ Δήμου Λήμνου, παραδοτέο Β, εικόνα 13 (σελίδα 78 του PDF)",
+   "url": "https://limnos.gov.gr/wp-content/uploads/2021/10/%CE%A3BAK2%CE%A0%CE%952-%CE%9B%CE%AE%CE%BC%CE%BD%CE%BF%CF%82.pdf",
+   "published": "2021-10"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The town of Myrina on Lemnos. Road widths only, no sidewalks.",
+    "el": "Η πόλη της Μύρινας στη Λήμνο. Μόνο πλάτη οδοστρώματος, χωρίς πεζοδρόμια."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site names no licence. Only the width classes are used, with credit to the municipality.",
+    "el": "Ο ιστότοπος δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Lemnos, mobility plan, deliverable B, by Diadikasia Business Consulting. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Λήμνου, ΣΒΑΚ, παραδοτέο Β, από τη Διαδικασία Σύμβουλοι Επιχειρήσεων. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "lemnos-survey"
+   }
+  },
+  "sources": {
+   "lemnos-survey": {
+    "from": "lemnos",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. On test maps with known answers, about 99% of the readings were right. A street that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, περίπου το 99% των αναγνώσεων ήταν σωστό. Ένας δρόμος που δεν μπόρεσε να διαβαστεί είναι άγνωστος."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Lemnos mobility plan": "https://limnos.gov.gr/wp-content/uploads/2021/10/%CE%A3BAK2%CE%A0%CE%952-%CE%9B%CE%AE%CE%BC%CE%BD%CE%BF%CF%82.pdf"
+ }
+}

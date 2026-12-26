@@ -1,0 +1,153 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Rethymno",
+  "el": "του Ρεθύμνου"
+ },
+ "map": {
+  "file": "rethymno",
+  "start": [
+   [
+    35.3645,
+    24.4772
+   ],
+   15
+  ],
+  "bounds": [
+   [
+    35.345,
+    24.45
+   ],
+   [
+    35.376,
+    24.513
+   ]
+  ],
+  "views": [
+   "walk",
+   "road"
+  ],
+  "walk_classes": "from_165",
+  "surveyed": "2023",
+  "road_classes": "from_6",
+  "tools": [],
+  "about": "rethymno",
+  "source": "rethymno",
+  "download": "rethymno",
+  "road_source": "rethymno-roads"
+ },
+ "text": {
+  "area.rethymno": {
+   "en": "Rethymno",
+   "el": "Ρέθυμνο"
+  },
+  "headline.rethymno": {
+   "en": "On the walking routes surveyed in Rethymno, {n}% of sidewalks are 1.65 m wide or less, or missing",
+   "el": "Στις διαδρομές του Ρεθύμνου που αποτυπώθηκαν, το {n}% των πεζοδρομίων έχει πλάτος έως 1,65 μ. ή λείπει"
+  },
+  "lead.rethymno": {
+   "en": "Sidewalk widths come from the municipality’s accessibility plan, recorded in November 2023 on chosen routes. Road widths come from its mobility plan of November 2021 and leave out the Old Town. Both are given in classes. The maps are pictures, so many sidewalks could not be read and are unknown.",
+   "el": "Τα πλάτη των πεζοδρομίων προέρχονται από το σχέδιο αστικής προσβασιμότητας του δήμου, με καταγραφή τον Νοέμβριο του 2023 σε επιλεγμένες διαδρομές. Τα πλάτη του οδοστρώματος προέρχονται από το ΣΒΑΚ του Νοεμβρίου 2021, χωρίς την Παλιά Πόλη. Όλα δίνονται σε κατηγορίες. Οι χάρτες είναι εικόνες, γι’ αυτό πολλά πεζοδρόμια δεν μπόρεσαν να διαβαστούν και είναι άγνωστα."
+  },
+  "from.rethymno": {
+   "en": "<b>Sidewalks: <a href=\"https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf\">accessibility plan, Municipality of Rethymno</a>, deliverable 1a.</b> The map on PDF page 412 shows the width class on each side of the chosen routes. <b>Roads: <a href=\"https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf\">mobility plan</a>, stage 2.</b> The map on PDF page 63 shows the width class of the streets of the town. The site names no licence.",
+   "el": "<b>Πεζοδρόμια: <a href=\"https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf\">σχέδιο αστικής προσβασιμότητας, Δήμος Ρεθύμνης</a>, παραδοτέο Π.1.α.</b> Ο χάρτης στη σελίδα 412 του PDF δείχνει την κατηγορία πλάτους σε κάθε πλευρά των διαδρομών που επιλέχθηκαν. <b>Οδόστρωμα: <a href=\"https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf\">ΣΒΑΚ</a>, στάδιο 2.</b> Ο χάρτης στη σελίδα 63 του PDF δείχνει την κατηγορία πλάτους των δρόμων της πόλης. Ο ιστότοπος δεν αναφέρει άδεια."
+  },
+  "read.rethymno_classes": {
+   "en": "<b>The plan’s class 1–1.65 m has 1.50 m inside it.</b> A sidewalk of that class can be under or over 1.50 m wide.",
+   "el": "<b>Η κατηγορία 1–1,65 μ. του σχεδίου περιέχει το 1,50 μ.</b> Ένα πεζοδρόμιο αυτής της κατηγορίας μπορεί να έχει πλάτος κάτω ή πάνω από 1,50 μ."
+  },
+  "read.rethymno_picture": {
+   "en": "<b>The widths were read from pictures</b> by a program that compares colours. The two sidewalks of a street are so close on the map that their colours mix, so every possible pair of classes was drawn and the nearest one kept when it was clearly the best. On test maps with known answers, about 96% of the sidewalk readings and 99% of the road readings were right. Streets with a different class on each side are harder to read, so more of them are unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνες</b> από πρόγραμμα που συγκρίνει χρώματα. Τα δύο πεζοδρόμια ενός δρόμου είναι τόσο κοντά στον χάρτη που τα χρώματά τους ανακατεύονται, γι’ αυτό σχεδιάστηκαν όλα τα πιθανά ζεύγη κατηγοριών και κρατήθηκε το πιο κοντινό όταν ήταν καθαρά το καλύτερο. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, περίπου το 96% των αναγνώσεων για τα πεζοδρόμια και το 99% για το οδόστρωμα ήταν σωστό. Οι δρόμοι με διαφορετική κατηγορία σε κάθε πλευρά διαβάζονται πιο δύσκολα, γι’ αυτό περισσότεροι από αυτούς είναι άγνωστοι."
+  },
+  "read.rethymno_other": {
+   "en": "<b>Another map is left out.</b> The municipality’s charging plan of 2022 also has a map of sidewalk widths, with one class per street. It often disagrees with the later one, which was recorded on site for each side.",
+   "el": "<b>Ένας άλλος χάρτης έμεινε έξω.</b> Το σχέδιο φόρτισης του δήμου, του 2022, έχει επίσης χάρτη με πλάτη πεζοδρομίων, με μία κατηγορία ανά δρόμο. Συχνά διαφωνεί με τον νεότερο, που έγινε με καταγραφή επί τόπου για κάθε πλευρά."
+  },
+  "read.rethymno_missing": {
+   "en": "<b>Unknown for Rethymno:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για το Ρέθυμνο:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.rethymno": {
+   "en": "Widths: Municipality of Rethymno, accessibility plan (sidewalks) and mobility plan (roads), read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Ρεθύμνης, σχέδιο αστικής προσβασιμότητας (πεζοδρόμια) και ΣΒΑΚ (οδόστρωμα), διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.rethymno",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.rethymno_classes",
+   "read.rethymno_picture",
+   "read.rethymno_other",
+   "read.rethymno_missing"
+  ]
+ },
+ "sources": {
+  "rethymno": {
+   "title": "Accessibility plan of the Municipality of Rethymno, deliverable 1a, map X.25 (PDF page 412)",
+   "title_el": "Σχέδιο αστικής προσβασιμότητας Δήμου Ρεθύμνης, παραδοτέο Π.1.α, χάρτης Χ.25 (σελίδα 412 του PDF)",
+   "url": "https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf",
+   "published": "2024-02"
+  },
+  "rethymno-roads": {
+   "title": "Mobility plan of the Municipality of Rethymno, stage 2, map 11 (PDF page 63)",
+   "title_el": "ΣΒΑΚ Δήμου Ρεθύμνης, στάδιο 2, χάρτης 11 (σελίδα 63 του PDF)",
+   "url": "https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf",
+   "published": "2021-11"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The town of Rethymno. Road widths without the Old Town, sidewalk widths on chosen routes.",
+    "el": "Η πόλη του Ρεθύμνου. Πλάτη οδοστρώματος χωρίς την Παλιά Πόλη, πλάτη πεζοδρομίων σε επιλεγμένες διαδρομές."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site names no licence. Only the width classes are used, with credit to the municipality.",
+    "el": "Ο ιστότοπος δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Rethymno, accessibility plan (sidewalks) and mobility plan (roads). Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Ρεθύμνης, σχέδιο αστικής προσβασιμότητας (πεζοδρόμια) και ΣΒΑΚ (οδόστρωμα). Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "rethymno-survey",
+    "survey_road": "rethymno-roads"
+   }
+  },
+  "sources": {
+   "rethymno-survey": {
+    "from": "rethymno",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. On test maps with known answers, about 96% of the readings were right. A street that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, περίπου το 96% των αναγνώσεων ήταν σωστό. Ένας δρόμος που δεν μπόρεσε να διαβαστεί είναι άγνωστος."
+    }
+   },
+   "rethymno-roads": {
+    "from": "rethymno-roads",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. On test maps with known answers, about 99% of the readings were right. A street that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, περίπου το 99% των αναγνώσεων ήταν σωστό. Ένας δρόμος που δεν μπόρεσε να διαβαστεί είναι άγνωστος."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Rethymno accessibility plan": "https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf",
+  "Rethymno mobility plan": "https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf"
+ }
+}

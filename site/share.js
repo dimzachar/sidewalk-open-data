@@ -1,0 +1,54 @@
+/* Sharing one street: a link that opens it, and the button that makes its picture with picture.js. */
+const Share = (() => {
+  const NEAR = 60; // metres: a stretch further than this from where the link points is not the same one
+  const at = p => { const [x, y] = Summary.middle(p.xy); return [y, x].map(v => v.toFixed(5)).join(); };
+  /** The address of a stretch inside the page, and the one to send to people. /<town> is a small page with the town's preview for social apps. */
+  const hash = (p, part) => `#${p.settlement}${part ? '-' + part : ''}/${encodeURIComponent(p.id)}/${at(p)}`;
+  const link = (p, part) => `${location.origin}/${p.settlement}?street=${encodeURIComponent(p.id)}&at=${at(p)}${part ? '&part=' + part : ''}`;
+  function read(address) {
+    const m = /^#([a-z-]+?)(?:-(\d+))?(?:\/([^/]+)\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(address);
+    if (!m) return null;
+    let id = m[3];
+    try { id = id && decodeURIComponent(id); } catch { /* a damaged id: the place still finds the stretch */ }
+    return { town: m[1], part: m[2], street: id && { id, lat: +m[4], lon: +m[5] } };
+  }
+  /** The stretch that a link means. A rebuild of the data can number the stretches anew, so an id counts only at its place. */
+  function find(rows, { id, lat, lon }) {
+    const far = p => { const [x, y] = Summary.middle(p.xy); return Math.hypot((x - lon) * Math.cos(lat * Math.PI / 180), y - lat) * 111195; };
+    const same = rows.find(p => p.id === id);
+    if (same && far(same) <= NEAR) return same;
+    const [best] = rows.map(p => [far(p), p]).sort((a, b) => a[0] - b[0]);
+    return best && best[0] <= NEAR ? best[1] : null;
+  }
+
+  // ---- the card's button, and what it opens
+  let last, script;
+  /** picture.js draws. It is fetched when the first visitor asks for a picture. */
+  const drawer = () => script ||= new Promise((done, fail) => { const e = document.createElement('script'); e.src = 'picture.js'; e.onload = done; e.onerror = () => { script = null; e.remove(); fail(Error('picture.js did not load')); }; document.head.append(e); });
+  const button = T => `<button class="share" id="street-share" aria-expanded="false" aria-controls="send">${T('sharing.button')}</button><div id="send" hidden></div>`;
+  /** t: what the page already has (T, num, lang, esc, get, fault, name, part) */
+  async function open(t, p) {
+    const { T, esc } = t, box = document.getElementById('send'), b = document.getElementById('street-share');
+    if (!box.hidden) { box.hidden = true; b.setAttribute('aria-expanded', 'false'); return; }
+    const url = link(p, t.part);
+    box.hidden = false; b.setAttribute('aria-expanded', 'true');
+    box.innerHTML = `<label class="f" for="share-link">${T('sharing.link')}</label><div class="pick"><input id="share-link" readonly value="${esc(url)}"><button id="share-copy">${T('sharing.copy')}</button></div><p id="share-msg" class="s" role="status">${T('sharing.drawing')}</p><div id="share-pic"></div>`;
+    const say = text => { const e = box.querySelector('#share-msg'); if (e) e.textContent = text; }, field = box.querySelector('#share-link');
+    field.onfocus = () => field.select();
+    box.querySelector('#share-copy').onclick = async () => {
+      try { await navigator.clipboard.writeText(url); say(T('sharing.copied')); } catch { field.focus(); field.select(); say(T('sharing.copy_by_hand')); }
+    };
+    let made;
+    try { await drawer(); made = await Picture.make(t, p); } catch (e) { t.fault(e, 'drawing a street'); say(T('sharing.failed')); return; }
+    const pic = box.querySelector('#share-pic');
+    if (!pic.isConnected) return; // the visitor went on to another street
+    const { x, file } = made, send = { files: [file], text: `${x.name}, ${T('area.' + p.settlement)}. ${x.say}${x.plan ? ` (${x.plan})` : ''}\n${url}` };
+    if (last) URL.revokeObjectURL(last);
+    last = URL.createObjectURL(file); say('');
+    const spoken = [x.name, x.where, x.plan, x.say, ...x.labels.map(l => l.join(': ')), x.sources].filter(Boolean).join('. ').replace(/\.\./g, '.');
+    pic.innerHTML = `<div class="b">${navigator.canShare?.(send) ? `<button id="share-send">${T('sharing.send')}</button>` : ''}<a class="bt" id="share-save" href="${last}" download="${esc(file.name)}">${T('sharing.save')}</a></div><img src="${last}" width="1080" height="1350" alt="${esc(spoken)}">`;
+    const go = pic.querySelector('#share-send');
+    if (go) go.onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') say(T('sharing.not_sent')); });
+  }
+  return { hash, link, read, find, button, open };
+})();

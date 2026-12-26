@@ -9,12 +9,13 @@
   "en": "Acharnes",
   "el": "των Αχαρνών"
  },
+ "compare": {"area": "centre"},
  "map": {
   "file": "acharnes",
   "start": [[38.083, 23.74], 16],
   "bounds": [[38.068, 23.727], [38.096, 23.749]],
   "views": ["walk"],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "enough",
   "about": "acharnes",
   "source": "acharnes",
@@ -51,8 +52,8 @@
    "el": "<b>Το σχέδιο λέει</b> ότι περίπου το 21% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 17% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία του 1,5 μ. και πάνω."
   },
   "read.acharnes_missing": {
-   "en": "<b>Unknown for Acharnes:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για τις Αχαρνές:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Acharnes:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για τις Αχαρνές:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.acharnes": {
    "en": "Widths: Municipality of Acharnes, mobility plan, deliverable B, 2022. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
