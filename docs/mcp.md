@@ -82,7 +82,7 @@ For a whole town, download the files of the dataset instead. They have the same 
 
 ## Limits
 
-- 120 requests a minute from one address. After that the answer is status 429 with `Retry-After: 60`.
+- 120 requests a minute from one address, with one question in each. After that the answer is status 429 with `Retry-After: 60`.
 - All visitors together share the 100,000 requests a day of a free Cloudflare account. When they are used up, the server answers with an error until midnight UTC. The map and the dataset files are served separately and keep working.
 - There is no promise that it is always online. A game should build from a copy of the data, not ask while people play.
 

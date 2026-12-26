@@ -62,6 +62,20 @@ Each night GitHub also prints the new reports, recent faults and changed checks 
 
 `sidewalk-backups` gets a copy of the reports each night. The copy is restored and compared with the original every time, and the result is the `backup` row in `checks`. Copies are kept for 30 days.
 
+## Limits against floods and spam
+
+| What | Limit |
+|---|---|
+| Map and dataset files | None. Cloudflare serves them free without the Worker, also when the Worker's day is used up |
+| `/mcp` | 120 requests a minute per visitor |
+| Reports | 5 a minute per visitor, 30 a minute from everybody, 300 a day. The same report on the same day is kept once |
+| Faults | 10 a minute per visitor, 30 a minute from everybody, 50 different ones a day |
+| `/api/health`, `/api/nightly/*` | 30 a minute per visitor. Each nightly job runs once a day |
+
+- A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. The limits a minute are approximate, and each Cloudflare location counts for itself.
+- `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there.
+- What the free plan cannot stop: a flood of requests from many addresses uses up the 100,000 a day, which all Workers of the account share. A program can also imitate the page and send reports until the 300 of the day are full. They are never shown on the site.
+
 ## The MCP server
 
 `/mcp` answers questions about the widths for Claude and for other programs. [docs/mcp.md](docs/mcp.md) says how to connect.
@@ -69,7 +83,7 @@ Each night GitHub also prints the new reports, recent faults and changed checks 
 - `worker/open-data.ts` reads the published files under `/data/v1/`, `worker/geometry.ts` turns lines into metres and suggests widths, and `worker/mcp.ts` holds the tools. None of them may use the databases, because everybody can ask.
 - What a source recorded and what is suggested for drawing stay in separate fields. A suggestion is never data.
 - An area is at most 450 m wide, so that it lies in four tiles. Reading more would not fit in the 10 ms of processor time that a free Worker has.
-- One address may ask 120 times a minute. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but reports, the nightly jobs and a deploy fail until midnight UTC.
+- One address may ask 120 times a minute, one question in each request. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but reports, the nightly jobs and a deploy fail until midnight UTC.
 
 ## Rebuilding the dataset
 
