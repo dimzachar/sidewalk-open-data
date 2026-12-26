@@ -53,7 +53,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 .wk-key{display:inline-block;width:16px;border-top:5px solid var(--c);margin-right:8px;vertical-align:3px}.un-key{width:22px;border-top-style:dashed}.st-key{border-top-style:dotted}
 .wk-line{fill:none}.wk-ink{stroke:var(--ink)}.wk-land{stroke:var(--land)}.wk-w0{stroke:var(--w0)}.wk-w1{stroke:var(--w1)}.wk-w2{stroke:var(--w2)}.wk-w3{stroke:var(--w3)}.wk-w4{stroke:var(--w4)}.wk-dot{fill:var(--land);fill-opacity:1}#wk-tab .dot{margin-right:11px;margin-left:1px}.wk-ped{stroke:var(--ped)}.wk-outline{stroke:var(--outline)}.wk-osm{stroke:var(--osm)}.wk-unknown{stroke:var(--unknown)}.wk-pick{cursor:crosshair}
 .wk-mark{display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--land);border:2px solid var(--land);font:800 14px Commissioner,sans-serif}
-.find{border-bottom:1px solid var(--line)}.find summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}.find .more{margin:12px 0}.find .s{margin-top:8px}.find-mark{fill:var(--w0);stroke:var(--land)}.find-dot{background:var(--w0)}
+.find{border-bottom:1px solid var(--line)}.find summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}.find .more{margin:12px 0}.find .s{margin-top:8px}.find-mark{fill:var(--w0);stroke:var(--land)}.find-dot{background:var(--w0)}.find-band{stroke:var(--ink);stroke-opacity:.28;fill:none}.find-key{display:inline-block;width:26px;height:11px;margin-right:8px;background:var(--ink);opacity:.28}
 #paper{display:none}
 @media print{html.paper{color-scheme:light!important}.paper body{display:block;background:#fff}.paper body>*{display:none}.paper #paper{display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:14px}.paper,.paper body{height:auto}
 #paper table{width:100%;border-collapse:collapse;font-size:12px;margin:14px 0 8px}#paper th,#paper td{text-align:left;vertical-align:top;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}#paper tr,#paper li,#paper .x{break-inside:avoid}#paper li{margin-bottom:6px}#paper a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}@page{margin:16mm}}
@@ -121,7 +121,11 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <div id="wk-which" class="seg two" role="group" data-t-aria-label="route.shown"><button id="wk-more" aria-pressed="true" data-t="route.more"></button><button id="wk-short" aria-pressed="false" data-t="route.short"></button></div>
 <ol id="wk-list" data-t-aria-label="route.streets"></ol></div>
 <p class="s" style="margin-top:12px"><span data-t="route.method"></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span></p></details>
-<div id="finds"></div>
+<div id="finds">
+<details class="find" id="find-ends"><summary data-t="ends.title"></summary><div></div></details>
+<details class="find" id="find-oneside"><summary data-t="oneside.title"></summary><div></div></details>
+<details class="find" id="find-unread"><summary data-t="unread.title"></summary><div></div></details>
+</div>
 <div id="features-town"></div>
 <section id="card" aria-live="polite"></section>
 <div id="features-street"></div>
@@ -184,8 +188,6 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="priority.js"></script>
 <script src="broken.js"></script>
 <script src="share.js"></script>
-<script src="finds.js"></script>
-<script src="ends.js"></script>
 <script src="features.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -396,7 +398,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  let asked=0;go=async(a,stay,n,home)=>{const t=town(a),turn=++asked;n=partOf(a,t.parts?.[n]?n:a===area&&part);if(!sets[setOf(a,n)])say('loading');
   let k;try{do k=await open(a,n);while(mode=='fix'&&t.file&&!placed[k])}catch(e){fault(e,'loading '+a);if(turn===asked){say('not_loaded');if(town(area).parts)$('part').value=part}return false}
   if(turn!==asked)return false; // the visitor chose another place meanwhile
-  say('');const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk.town(a);dress();full=allGaps=false;off.clear();head();finds.town(here,widths(a),n,alone(a));features.town({town:a,part:n,rows:here});sum();keys();rank();gaps();
+  say('');const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk.town(a);dress();full=allGaps=false;off.clear();head();lists(here,widths(a),n,alone(a));features.town({town:a,part:n,rows:here});sum();keys();rank();gaps();
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
   if(home)show(segs.find(s=>s.p.id.startsWith('0f377263')).p);
   else if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&whole(s.p)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&s.p.survey_road_class_m&&inside(s.p))?.p||here[0]);else paint()}else paint();return true};
@@ -417,9 +419,13 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   const w=t.parts||t.access?await get(t.file+'-walk.json'):{};return{stretches:w.streets?Walk.unpack(w.streets,a):sets[setOf(a)].map(s=>s.p||s),legend:WALK[t.walk_classes],read:sd,ramps:w.crossings}};
  const walk=Walk.panel({map,roads,town:area,esc,plain:nm,fault,T,open:async p=>{const at=()=>segs.find(s=>s.p.id===p.id)?.p;if(at()||await go(p.settlement,1,p.district)){show(at());$('card').scrollIntoView()}}});
  const newest=p=>sd(p).map((c,i)=>{const[a,b]=['min','max'].map(k=>p[`existing_sidewalk_${known[i]}_${k}_m`]);return a==null?c:a==0&&b?'<1.0':inClass(a)}); // the 2021 study is newer than the survey, as in the ranking
- const finds=Finds.panel({map,T,num,esc,nice,sides:newest,onFoot,open:p=>{show(p);$('card').scrollIntoView()}});
+ // the lists of streets under the map. Their scripts and texts are fetched when a visitor opens the first of them
+ let finds,listed,fetching;const lists=(...a)=>{listed=a;$('finds').hidden=a[3];finds?.town(...a)},folds=[...document.querySelectorAll('#finds .find')];
+ const asking={},script=u=>asking[u]||=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();delete asking[u];no(Error(u+' did not load'))};document.head.append(e)});
+ for(const e of folds)e.addEventListener('toggle',()=>{if(finds||!e.open)return;fetching||=(async()=>{const[t]=await Promise.all([get('lists.json'),script('finds.js')]);Object.assign(TEXT,t);await Promise.all(folds.map(e=>script(e.id.slice(5)+'.js')));
+  finds=Finds.panel({map,T,num,esc,nice,sides:newest,onFoot,thick,open:(p,whole)=>{show(p,whole);$('card').scrollIntoView()}});if(listed)finds.town(...listed)})().catch(x=>{fetching=null;fault(x,'loading the lists');for(const e of folds)if(e.open)e.lastElementChild.textContent=T('not_loaded')})});
  features=Features.panel({map,towns,T,num,esc,nice,get,fault,sides:newest,onFoot,thick,open:(p,whole)=>{show(p,whole);$('card').scrollIntoView()}});
- relabel=()=>{zoomer();if(!sel)return choose.relabel();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel();finds.relabel();features.relabel();choose.relabel();near?.()};
+ relabel=()=>{zoomer();if(!sel)return choose.relabel();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel();finds?.relabel();features.relabel();choose.relabel();near?.()};
  const street=Share.read(location.hash)?.street; // read first, because opening the town changes the address
  const home=()=>go('agios-nikolaos',0,null,1),linked=towns[LINK[1]]&&LINK[1]!='agios-nikolaos';
  if(!linked)await home();

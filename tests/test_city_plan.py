@@ -13,7 +13,7 @@ import build_city_plan as build
 from test_map import colours, english, ready
 
 DATA = {t: json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features'] for t in build.TOWNS}
-KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'syros-ermoupoli': 3.9, 'peristeri': 280, 'volos': 165}         # planned widths in each are at least this long
+KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'syros-ermoupoli': 3.9, 'peristeri': 280, 'katerini': 195, 'penteli': 95, 'volos': 165}         # planned widths in each are at least this long
 ROWS = {t: [f['properties'] for f in fs] for t, fs in DATA.items()}
 WIDTHS = {'survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'city_plan_street_width_m'}
 bad = lambda town, test: [p['id'] for p in ROWS[town] if not test(p)][:10]
@@ -121,6 +121,15 @@ def test_a_street_without_one_approved_width_has_none(tmp_path):
     (tmp_path / 'streets').write_text(json.dumps({**layer, 'exceededTransferLimit': True}), encoding='utf8')
     with pytest.raises(SystemExit): build.stated([tmp_path / 'streets'], 'width', 'notes')
 
+def test_street_lines_make_blocks_where_they_close(tmp_path):
+    """Penteli: a width can be measured to a line that closes no block, but only inside a closed one is a street known to run over a block."""
+    path = lambda *c: {'geometry': {'paths': [list(map(list, c))]}}
+    square = [path((0, -30), (60, -30)), path((60, -30), (60, -4)), path((60, -4), (0, -4)), path((0, -4), (0, -30))]
+    (tmp_path / 'lines').write_text(json.dumps({'features': [*square, path((0, 6), (60, 6)), {'attributes': {}}]}), encoding='utf8')
+    lines, blocks = build.drawn([tmp_path / 'lines']); edges = [LineString(l.coords) for l in lines]; street = LineString(STREET)
+    assert len(lines) == 5 and [b.area for b in blocks] == [60 * 26]
+    assert build.settle(*build.readings(street, 0, [street], STRtree([street]), edges, STRtree(edges), blocks, STRtree(blocks))) == (10.0, 13)
+
 def beside(*streets, line=((0, 0), (60, 0))):
     lines, widths = zip(*((LineString(c), w) for c, w in streets))
     return build.agreed(*build.alongside(LineString(line), lines, widths, STRtree(lines)))
@@ -140,7 +149,7 @@ def opened(page, town='heraklion', name='Heraklion'):
 NOT_HELD = {'nikaia-rentis', 'keratsini-drapetsona', 'maroussi'}           # some of today's widths exist there but are not used here, so the page must not say none was found
 PLACES = [('nikaia-rentis', 'Nikaia-Rentis', 'a55eca78-e69f-426d-9c64-78f3478587aa'), ('heraklion', 'Heraklion', 'tsp_pol_ot'), ('patras', 'Patras', 'gissrvweb.geopatras.gr/webapps/g-opengeodata/'), ('agrinio', 'Agrinio', 'agriniovec-tsp_pol_ot'), ('messolonghi', 'Messolonghi', 'mesvec-tsp_pol_ot'), ('kalamata', 'Kalamata', 'klmtvec-tsp_pol_ot'),
           ('ilion', 'Ilion', 'ilionvec-tsp_pol_oikodomika_tetragona'), ('egaleo', 'Egaleo', 'gis-tsp_pol_ot'), ('agia-paraskevi', 'Agia Paraskevi', 'vec-tsp_pol_ot_xoris_tropop_ex'),
-          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2'), ('delta', 'Delta', 'delta_vec-tsp_pol_ot'), ('syros-ermoupoli', 'Syros-Ermoupoli', 'syros-tsp_pol_ot'), ('peristeri', 'Peristeri', 'YpovathroNew/FeatureServer/0')]
+          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2'), ('delta', 'Delta', 'delta_vec-tsp_pol_ot'), ('syros-ermoupoli', 'Syros-Ermoupoli', 'syros-tsp_pol_ot'), ('peristeri', 'Peristeri', 'YpovathroNew/FeatureServer/0'), ('katerini', 'Katerini', '?page_id=29784'), ('penteli', 'Penteli', '%CE%B3%CE%B5%CF%89%CF%80%CF%8D%CE%BB%CE%B7/')]
 
 @pytest.mark.parametrize('town, name, source', PLACES)
 def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, name, source):
