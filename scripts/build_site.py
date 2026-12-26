@@ -36,7 +36,7 @@ for t in towns.values():
         for x in rows:
             if part and x['properties']['street_name']:where.setdefault(x['properties']['street_name'],{}).setdefault(part)
     if where:                # so that a street can be found from any part
-        with open(f"{OUT}/{t['file']}-streets.json",'w',encoding='utf8') as f:json.dump({n:''.join(where[n]) for n in sorted(where)},f,ensure_ascii=False,separators=(',',':'))
+        with open(f"{OUT}/{t['file']}-streets.json",'w',encoding='utf8') as o:json.dump({n:''.join(where[n]) for n in sorted(where)},o,ensure_ascii=False,separators=(',',':'))
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
 
 # every text is in text.json: the page carries it in both languages, and starts out in English for readers without scripts
