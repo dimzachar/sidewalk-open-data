@@ -27,7 +27,8 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/footpaths.geojson` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
 | `site/` | The map page. `text.json` holds all its text, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, and `summary.js` the town summaries and what is printed |
-| `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups |
+| `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
+| `docs/mcp.md` | How to ask the data from Claude or from a program, with an example for a block in Athens |
 | `scripts/` | Everything that makes the dataset and the site, and puts it online |
 | `tests/` | The data rules, and tests of the map, the Worker and the deploy |
 
@@ -59,6 +60,15 @@ The database `sidewalk-reports` holds:
 Each night GitHub also prints the new reports, recent faults and changed checks in its log, encrypted because that log is public (`scripts/signals.sh`).
 
 `sidewalk-backups` gets a copy of the reports each night. The copy is restored and compared with the original every time, and the result is the `backup` row in `checks`. Copies are kept for 30 days.
+
+## The MCP server
+
+`/mcp` answers questions about the widths for Claude and for other programs. [docs/mcp.md](docs/mcp.md) says how to connect.
+
+- `worker/open-data.ts` reads the published files under `/data/v1/`, `worker/geometry.ts` turns lines into metres and suggests widths, and `worker/mcp.ts` holds the tools. None of them may use the databases, because everybody can ask.
+- What a source recorded and what is suggested for drawing stay in separate fields. A suggestion is never data.
+- An area is at most 450 m wide, so that it lies in four tiles. Reading more would not fit in the 10 ms of processor time that a free Worker has.
+- One address may ask 120 times a minute. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but reports, the nightly jobs and a deploy fail until midnight UTC.
 
 ## Rebuilding the dataset
 
