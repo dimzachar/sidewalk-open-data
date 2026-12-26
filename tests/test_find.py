@@ -113,3 +113,25 @@ def test_the_list_fits_in_greek(visit, size):
     assert not english(page) and page.evaluate('document.documentElement.scrollWidth') <= size[0] and 'δεν εμφανίζονται' in page.inner_text('#town-none')
     find(page, 'Φωκίωνος Νέγρη'); assert page.input_value('#part') == '6'
     assert not page.problems
+
+MISSING = load('missing-towns.json')
+
+@pytest.mark.parametrize('typed, town', [('Glyfada', 'glyfada'), ('Γλυφάδα', 'glyfada'), ('kifisia', 'kifisia'), ('Βέροια', 'veria'), ('Ioannina', 'ioannina')])
+def test_a_town_that_is_not_on_the_map_is_said_before_the_streets(visit, typed, town):
+    if town not in MISSING: pytest.skip(f'{town} is on the map now')
+    for locale, n in (('en-GB', 0), ('el-GR', 1)):
+        page = ready(visit(360, 780, locale=locale)); look(page, typed); first = page.locator('#town-list li').first
+        assert first.get_attribute('data-missing') == town and first.get_attribute('aria-selected') == 'true' and MISSING[town][n] in first.inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth') <= 360 and (n == 0 or not english(page))
+    page.press('#town', 'Enter'); page.wait_for_url('**/coverage')      # and not a street in another town
+    assert not page.problems
+
+def test_a_missing_town_does_not_hide_streets_or_towns_that_are_here(visit):
+    page = ready(visit()); missing = page.locator('#town-list [data-missing]')
+    assert any('Γλυφάδας' in s for s, _, _ in look(page, 'Γλυφάδα')) or 'glyfada' not in MISSING
+    for typed in ('Κηφισίας', 'kifisias', 'Χανιά', 'Pikermi', 'Ερμού'):      # Pikermi is a part of a municipality that is on the map
+        look(page, typed); assert missing.count() == 0, typed
+
+def test_the_list_of_missing_towns_holds_no_town_of_the_map():
+    names = {n for t in TOWNS for n in TEXT[f'area.{t}'].values()}
+    assert MISSING and not {n for v in MISSING.values() for n in v} & names
