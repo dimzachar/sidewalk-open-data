@@ -116,6 +116,7 @@ def test_routes_are_in_greek_too_and_survive_a_change_of_language(visit):
     for box, name in (('#wk-from', 'Εργατικής Εστίας'), ('#wk-to', 'Πλαστήρα')): page.fill(box, name); page.press(box, 'Enter')
     page.locator('#wk-out').wait_for()
     assert not english(page) and page.evaluate('document.documentElement.scrollWidth') <= 360
+    assert '..' not in page.inner_text('#wk-sum')
     fits = "(() => {const t = document.getElementById('wk-tab'); return t.scrollWidth <= t.parentElement.clientWidth && document.querySelector('aside').scrollWidth <= innerWidth})()"
     assert page.evaluate(fits)
     page.add_style_tag(content='body{font-family:monospace!important}')     # also in a wider font than the page's own

@@ -182,7 +182,8 @@ const Walk = (() => {
       for (const l of r.legs) l.kind === 'unknown' || l.kind === 'steps' ? (line(l.xy, 'land', 7), line(l.xy, KINDS.find(k => k[0] === l.kind)[1], 7, l.kind === 'steps' ? '2 3' : '6 5')) : line(l.xy, KINDS.find(k => k[0] === l.kind)[1], 7);
       const cols = same ? [short] : [more, short], none = x => (x.by.none || 0) + (x.by.steps || 0), dark = x => x.by.unknown || 0, longer = round(more.m) - round(short.m);
       const parts = { bare: metres(none(more)), bare2: metres(none(short)), dark: metres(dark(more)), dark2: metres(dark(short)) };
-      $('wk-sum').textContent = same ? T('route.sum.same', { ...parts, m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { ...parts, m: metres(longer) }) : T('route.sum.equal', parts);
+      const sum = same ? T('route.sum.same', { ...parts, m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { ...parts, m: metres(longer) }) : T('route.sum.equal', parts);
+      $('wk-sum').textContent = sum.replace(/\.\.(?= |$)/g, '.'); // the Greek for metres ends in a full stop
       $('wk-tab').innerHTML = `<thead><tr><th scope="col">${T('route.along')}</th>${same ? '' : `<th scope="col">${T('route.more')}</th>`}<th scope="col">${T('route.short')}</th></tr></thead><tbody>${KINDS.filter(([k]) => cols.some(x => x.by[k])).map(([k, c]) => `<tr><th scope="row"><i class="wk-key${k === 'unknown' ? ' un-key' : k === 'steps' ? ' st-key' : ''}" style="--c:var(--${c})"></i>${kind(k)}</th>${cols.map(x => `<td>${metres(x.by[k] || 0)}</td>`).join('')}</tr>`).join('')}<tr class="sum"><th scope="row">${T('route.whole')}</th>${cols.map(x => `<td>${metres(x.m)}</td>`).join('')}</tr><tr class="cr"><th scope="row">${T('route.crossings')}</th>${cols.map(x => `<td>${passed(x, crossings) || T('route.none_recorded')}</td>`).join('')}</tr></tbody>`;
       $('wk-which').hidden = same;
       for (const k of ['more', 'short']) $(`wk-${k}`).setAttribute('aria-pressed', k === shown);
