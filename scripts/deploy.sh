@@ -47,16 +47,24 @@ healthy() {
     page=$(curl -fsS -m 30 "$url/") && [[ $page == *vendor/leaflet/leaflet.js* ]] &&
     [ "$(curl -fsS -m 60 "$url/segments.json" | jq length)" -gt 2000 ]
 }
-# send a report as a visitor would, find it in the database, and take it out again
+# send a report as a visitor would, find it in the database, and take it out again. A day that is full of reports is no fault of this version.
 saves_reports() {
-  local note="deploy check $sha" segment deleted
+  local note="deploy check $sha" segment deleted answer
   segment=$(curl -fsS -m 60 "$url/segments.json" | jq -r '.[0].id')
-  curl -fsS -m 20 -H "Origin: $url" -H 'Content-Type: application/json' -o /dev/null \
-    -d "$(jq -nc --arg s "$segment" --arg n "$note" '{segment: $s, part: "other", width: null, note: $n}')" "$url/api/report" || return 1
+  answer=$(curl --fail-with-body -sS -m 20 --retry 2 --retry-delay "$((${WAIT:-5} * 6))" -H "Origin: $url" -H 'Content-Type: application/json' \
+    -d "$(jq -nc --arg s "$segment" --arg n "$note" '{segment: $s, part: "other", width: null, note: $n}')" "$url/api/report") || { [[ $answer == *'"code":"today"'* ]]; return; }
   deleted=$(cf d1 query "$reports" --sql "DELETE FROM reports WHERE note = '$note' RETURNING 'found' AS row") && [[ $deleted == *found* ]]
+}
+# ask the MCP server for a street, as somebody's Claude would
+answers_questions() {
+  local answer
+  answer=$(curl -fsS -m 20 --retry 3 -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"find_street","arguments":{"town":"athens","name":"Αβέρωφ"}}}' "$url/mcp") &&
+    [[ $answer == *'"id\":\"ath-'* ]]
 }
 for _ in $(seq "${TRIES:-24}"); do
   if healthy 2>/dev/null; then
+    answers_questions || { echo "::error::The MCP server does not answer"; break; }
     saves_reports || { echo "::error::The report form does not save"; break; }
     echo "$url is online with $sha"
     [ -z "${GITHUB_OUTPUT:-}" ] || echo "url=$url" >> "$GITHUB_OUTPUT"

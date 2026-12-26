@@ -1,0 +1,290 @@
+import { exports } from "cloudflare:workers";
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
+import { flat, middle, suggestions, touches } from "../../worker/geometry.ts";
+import type { Side, Stretch, Width } from "../../worker/open-data.ts";
+
+const SITE = "https://map.example";
+// a block beside Plateia Exarcheion in Athens, the example of docs/mcp.md
+const BLOCK = { south: 37.9855, west: 23.7325, north: 37.988, east: 23.736 };
+let visitor = 0;
+let client: Client;
+
+const send = (request: Request | string | URL, init?: RequestInit) => {
+	const asked = new Request(request, init);
+	asked.headers.set("CF-Connecting-IP", `198.51.100.${visitor}`);
+	return exports.default.fetch(asked);
+};
+const post = (body: string, headers: Record<string, string> = {}) =>
+	send(`${SITE}/mcp`, {
+		method: "POST",
+		body,
+		headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", ...headers },
+	});
+async function connect(mode: "legacy" | "auto") {
+	const made = new Client({ name: "test", version: "1" }, { versionNegotiation: { mode } });
+	await made.connect(new StreamableHTTPClientTransport(new URL(`${SITE}/mcp`), { fetch: send }));
+	return made;
+}
+interface Told extends Stretch {
+	distance_m: number;
+	recorded: Record<"road" | "sidewalk_left" | "sidewalk_right", string>;
+	suggested: {
+		sidewalk_left_m: number | null;
+		sidewalk_right_m: number | null;
+		because: Record<"sidewalk_left" | "sidewalk_right", string>;
+	};
+}
+/** Every field of every tool. The tests look at those that the tool gives. */
+interface Answer {
+	towns: Array<{ town: string; credit: { en: string }; commercial_use: string }>;
+	conditions: Array<object>;
+	sources: Record<string, { title: string }>;
+	stretches: Array<Told>;
+	metres_of_street_in_the_area: object;
+	next_offset: number;
+	note: string;
+	street: string;
+	names: Array<string>;
+	parts: number;
+	stretches_in_all: number;
+	places: Array<object>;
+}
+async function ask(name: string, args: object = {}) {
+	const { content, isError } = await client.callTool({ name, arguments: { ...args } });
+	const [part] = content;
+	const text = part.type === "text" ? part.text : "";
+	const body: Answer = isError ? {} : JSON.parse(text);
+	return { text, isError: isError ?? false, body };
+}
+
+beforeEach(async () => {
+	visitor += 1;
+	client = await connect("auto");
+});
+afterEach(() => client.close());
+
+describe("the protocol", () => {
+	it.each(["legacy", "auto"] as const)("serves a real client, %s", async (mode) => {
+		const other = await connect(mode);
+		const { tools } = await other.listTools();
+		expect(tools.map(({ name }) => name)).toEqual(["list_towns", "streets_in_area", "find_street", "find_places", "street_model"]);
+		expect(tools.every(({ annotations }) => annotations?.readOnlyHint)).toBe(true);
+		expect(other.getInstructions()).toContain("Never report unknown as missing");
+		await other.close();
+	});
+
+	it("lets pages of other sites ask, and refuses what is not a site", async () => {
+		const allowed = await post("{}", { Origin: "https://game.example" });
+		expect(allowed.status).not.toBe(403);
+		expect(allowed.headers.get("Access-Control-Allow-Origin")).toBe("*");
+		expect((await post("{}", { Origin: "null" })).status).toBe(403);
+		expect((await send(`${SITE}/mcp`, { method: "OPTIONS" })).status).toBe(204);
+	});
+
+	it("sends a person with a browser to the guide", async () => {
+		const response = await send(`${SITE}/mcp`, { headers: { Accept: "text/html" }, redirect: "manual" });
+		expect(response.headers.get("Location")).toContain("docs/mcp.md");
+	});
+
+	it("refuses several questions in one request", async () => {
+		const question = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_towns", arguments: {} } };
+		expect((await post(JSON.stringify(question))).status).toBe(200);
+		expect((await post(`\n ${JSON.stringify([question, question])}`)).status).toBe(400);
+	});
+
+	it("refuses long messages, and floods with a time to wait", async () => {
+		expect((await post(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "x".repeat(9000) }))).status).toBe(413);
+		const answers = await Promise.all(Array.from({ length: 150 }, () => post("{}")));
+		const refused = answers.find(({ status }) => status === 429);
+		expect(refused?.headers.get("Retry-After")).toBe("60");
+		expect(await refused?.text()).toContain("/data/v1/");
+	});
+});
+
+describe("the answers", () => {
+	it("name the source, credit and terms of every town", async () => {
+		const { body } = await ask("list_towns");
+		expect(body.towns.length).toBeGreaterThan(4);
+		for (const town of body.towns) {
+			expect(town.credit.en, town.town).toBeTruthy();
+			expect(["yes", "no", "not stated"]).toContain(town.commercial_use);
+		}
+		const lamia = (await ask("streets_in_area", { lat: 38.8985, lon: 22.433, limit: 5 })).body;
+		expect(lamia.conditions[0]).toMatchObject({
+			town: "lamia",
+			commercial_use: "no",
+			important: expect.stringContaining("non-commercial"),
+		});
+		for (const { widths } of lamia.stretches) {
+			expect(widths.every(({ source }) => source in lamia.sources)).toBe(true);
+		}
+	});
+
+	it("find the streets around a point, nearest first, and read on", async () => {
+		const place = { lat: 37.9868, lon: 23.7343, radius_m: 200 };
+		const first = (await ask("streets_in_area", { ...place, limit: 5 })).body;
+		const next = (await ask("streets_in_area", { ...place, limit: 5, offset: first.next_offset })).body;
+		const both = [...first.stretches, ...next.stretches];
+		expect(new Set(both.map(({ id }) => id)).size).toBe(10);
+		const away = both.map(({ distance_m }) => distance_m);
+		expect(away).toEqual(away.toSorted((a, b) => a - b));
+		expect(first.metres_of_street_in_the_area).toEqual(next.metres_of_street_in_the_area);
+	});
+
+	it("tell a missing sidewalk from an unknown one", async () => {
+		const place = { lat: 38.0, lon: 23.76, radius_m: 225, limit: 100 };
+		const missing = (await ask("streets_in_area", { ...place, sidewalk: "missing" })).body.stretches;
+		const unknown = (await ask("streets_in_area", { ...place, sidewalk: "not fully known" })).body.stretches;
+		expect(missing.length + unknown.length).toBeGreaterThan(0);
+		expect(missing.every((s) => [s.sidewalk_left, s.sidewalk_right].includes("none"))).toBe(true);
+		expect(unknown.some((s) => [s.sidewalk_left, s.sidewalk_right].includes("none"))).toBe(false);
+	});
+
+	it("do not take an empty place for a finding", async () => {
+		expect((await ask("streets_in_area", { lat: 36, lon: 25 })).body.note).toContain("not a finding");
+	});
+
+	it("find a street without its accents, in parts that do not repeat", async () => {
+		const one = (await ask("find_street", { town: "athens", name: "ΠΑΤΗΣΙΩΝ" })).body;
+		expect(one.street).toBe("Πατησίων");
+		const seen: Array<string> = [];
+		for (let part = 1; part <= one.parts; part += 1) {
+			const { stretches } = (await ask("find_street", { town: "athens", name: "Πατησίων", part })).body;
+			seen.push(...stretches.map(({ id }) => id));
+		}
+		expect(new Set(seen).size).toBe(seen.length);
+		expect(seen.length).toBe(one.stretches_in_all);
+		expect((await ask("find_street", { town: "athens", name: "αγιου" })).body.names.length).toBeGreaterThan(1);
+		expect(await ask("find_street", { town: "sparta", name: "αγιου" })).toMatchObject({
+			isError: true,
+			text: expect.stringContaining("athens"),
+		});
+	});
+
+	it("list schools", async () => {
+		const { places } = (await ask("find_places", { kind: "school" })).body;
+		expect(places[0]).toMatchObject({ kind: "school", lat: expect.any(Number), lon: expect.any(Number) });
+	});
+
+	it("give a block of Athens in metres, with data and suggestions apart", async () => {
+		const { body } = await ask("street_model", BLOCK);
+		expect(body.stretches.length).toBeGreaterThan(5);
+		// the stretch that docs/mcp.md shows
+		expect(body.stretches.find(({ id }) => id === "ath-1316")?.suggested).toMatchObject({
+			road_m: 7,
+			sidewalk_left_m: 1.5,
+			sidewalk_right_m: 0.5,
+		});
+		for (const { line, recorded, suggested } of body.stretches) {
+			expect(line.flat().every((n) => Math.abs(n) < 1000)).toBe(true);
+			for (const side of ["left", "right"] as const) {
+				const width = suggested[`sidewalk_${side}_m`];
+				if (recorded[`sidewalk_${side}`] === "none") {
+					expect(width).toBe(0);
+				}
+				if (recorded[`sidewalk_${side}`] === "unknown" && width !== null) {
+					expect(suggested.because[`sidewalk_${side}`]).toBe("copied from other side");
+				}
+			}
+		}
+	});
+
+	it("stay in place when boxes share an origin", async () => {
+		const origin = { origin_lat: 37.98, origin_lon: 23.73 };
+		const lines = async (box: typeof BLOCK) =>
+			new Map((await ask("street_model", { ...box, ...origin })).body.stretches.map((s) => [s.id, s.line]));
+		const [here, beside] = [await lines(BLOCK), await lines({ ...BLOCK, west: 23.736, east: 23.7395 })];
+		const shared = [...here].filter(([id]) => beside.has(id));
+		expect(shared.length).toBeGreaterThan(0);
+		for (const [id, line] of shared) {
+			expect(beside.get(id)).toEqual(line);
+		}
+	});
+
+	it("refuse a box that is too large or upside down", async () => {
+		expect((await ask("street_model", { ...BLOCK, south: 37.9 })).text).toContain("at most 450 by 450 m");
+		expect((await ask("street_model", { ...BLOCK, south: 38 })).isError).toBe(true);
+	});
+});
+
+const width = (part: Width["part"], min_m: number | null, max_m: number | null, more: Partial<Width> = {}): Width => ({
+	part,
+	side: null,
+	state: "existing",
+	kind: "surveyed",
+	figure: min_m === max_m ? "single" : "class",
+	min_m,
+	max_m,
+	source: "x",
+	...more,
+});
+const stretch = (...widths: Array<Width>): Stretch => ({
+	id: "a",
+	town: "t",
+	length_m: 10,
+	sidewalk_left: "unknown",
+	sidewalk_right: "unknown",
+	road: "unknown",
+	planned: "unknown",
+	line: [
+		[23.7, 38],
+		[23.8, 38],
+	],
+	widths,
+});
+const sidewalk = (side: Side, min: number | null, max: number | null) => width("sidewalk", min, max, { side });
+
+describe("suggested widths", () => {
+	it.each([
+		["a figure", [width("road", 6, 6)], 6, "one figure"],
+		["a range", [width("road", 5.5, 7.5)], 6.5, "middle of range"],
+		["a finer figure inside it", [width("road", 5.5, 7.5), width("road", 6.1, 6.1, { kind: "outline" })], 6.1, "figure inside range"],
+		["a finer figure outside it", [width("road", 5.5, 7.5), width("road", 9, 9, { kind: "outline" })], 6.5, "middle of range"],
+		["an open top", [width("road", 11, null)], 11.5, "open range"],
+		["an open bottom", [width("road", null, 5.5)], 5, "open range"],
+		["a plan", [width("road", 8, 8, { state: "planned", kind: "proposal" })], null, "no data"],
+		["an estimate", [width("road", 8, 8, { kind: "estimated" })], null, "no data"],
+		["nothing", [], null, "no data"],
+	])("from %s", (_, widths, width_m, because) => {
+		expect(suggestions(stretch(...widths)).road).toEqual({ width_m, because });
+	});
+
+	it("copy a sidewalk only to an unknown side", () => {
+		expect(suggestions(stretch(sidewalk("left", 1, 2)))).toMatchObject({
+			left: { width_m: 1.5 },
+			right: { width_m: 1.5, because: "copied from other side" },
+		});
+		expect(suggestions(stretch(sidewalk("left", 1, 2), { ...sidewalk("right", 0, 0), figure: "none" })).right).toEqual({
+			width_m: 0,
+			because: "none recorded",
+		});
+	});
+});
+
+it("measures in metres, x east and z south", () => {
+	const [, [x, z]] = flat(
+		[
+			[23.73, 37.98],
+			[23.74, 37.97],
+		],
+		{ lat: 37.98, lon: 23.73 },
+	);
+	expect(x).toBeCloseTo(878.5, 0);
+	expect(z).toBeCloseTo(1109.9, 0);
+	expect(
+		middle([
+			[23.73, 37.98],
+			[23.74, 37.98],
+		]),
+	).toEqual([23.735, 37.98]);
+});
+
+it("keeps a street that only crosses the box", () => {
+	const box = { south: 1, north: 2, west: 1, east: 2 };
+	const crosses = (line: Array<[number, number]>) => touches(line, box);
+	expect(crosses([[0, 1.5], [3, 1.5]])).toBe(true); // prettier-ignore
+	expect(crosses([[0, 0], [3, 0.5]])).toBe(false); // prettier-ignore
+	expect(crosses([[0, 2.5], [2.5, 0]])).toBe(true); // prettier-ignore
+	expect(crosses([[1.5, 1.5], [1.6, 1.6]])).toBe(true); // prettier-ignore
+});

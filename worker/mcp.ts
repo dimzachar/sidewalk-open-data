@@ -1,0 +1,425 @@
+import { env } from "cloudflare:workers";
+import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
+import { z } from "zod";
+import type { Metres } from "./geometry.ts";
+import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
+import { visitorOf } from "./limits.ts";
+import type { Stretch, Town, Width } from "./open-data.ts";
+import { readBox, readIndex, readPlaces, readStreets, readTiles, tileOf } from "./open-data.ts";
+
+// A tile is at least 455 m wide in Greece, so such an area lies in four at most. Reading more would not fit in the 10 ms of the free plan.
+const MAX_RADIUS = 225;
+const MAX_SIDE = 450;
+const TILES_A_PAGE = 3;
+const MAX_BODY = 8192;
+const GUIDE = "https://github.com/dimzachar/sidewalk-open-data/blob/master/docs/mcp.md";
+
+const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official sources, one record per street stretch. Read-only.
+- Call list_towns first: it says which towns there are and which widths each has. A place outside them has no data here.
+- A state "none" means that a source recorded that there is no sidewalk. "unknown" means that no source says. Never report unknown as missing, or as zero.
+- Many widths are classes: min_m 1 and max_m 2 is "between 1 and 2 m", and a null end is open. Give the range, not an exact figure.
+- state "planned" is a plan, and kind "estimated" is an estimate. Neither is the street today.
+- No source measures clear passage, so never say that a street is accessible or meets the 1.50 m rule. A sidewalk narrower than 1.5 m in total cannot meet it.
+- part "sidewalk_at_obstacles" is the width left beside single obstacles. Under 1.5 m shows a problem, more proves nothing.
+- Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
+- Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so.
+- Street names are in Greek.`;
+
+const point = {
+	lat: z.number().min(34).max(42).describe("Latitude of the middle, WGS 84"),
+	lon: z.number().min(19).max(30).describe("Longitude of the middle, WGS 84"),
+};
+const paging = {
+	offset: z.number().int().min(0).default(0).describe("next_offset of the answer before, to read on"),
+	limit: z.number().int().min(1).max(100).default(30),
+};
+const radius = z.number().min(10).max(MAX_RADIUS).default(150).describe(`Metres, at most ${MAX_RADIUS}`);
+
+const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+const answer = (body: object) => ({ content: [{ type: "text" as const, text: JSON.stringify(body) }] });
+const refuse = (text: string) => ({ content: [{ type: "text" as const, text }], isError: true });
+
+/** What whoever uses a town has to know and pass on. */
+const conditions = (key: string, town: Town) => ({
+	town: key,
+	name: town.name.en,
+	credit: town.credit,
+	licence: town.licence ?? "none named",
+	commercial_use: town.commercial_use,
+	changes_allowed: town.changes_allowed,
+	terms: town.terms.en,
+	terms_url: town.terms_url,
+	...(town.commercial_use === "no" ? { important: `${town.name.en}: non-commercial use only, and the source must be named.` } : null),
+});
+
+/** The conditions of every town in an answer, and where its figures come from. */
+async function origin(stretches: Array<Stretch>, widths: Array<Width>) {
+	const { towns, sources } = await readIndex();
+	return {
+		conditions: [...new Set(stretches.map(({ town }) => town))].map((key) => conditions(key, towns[key])),
+		sources: Object.fromEntries(
+			[...new Set(widths.map(({ source }) => source))].map((id) => {
+				const { title, url, published, method } = sources[id];
+				return [id, { title, url, published, method: method.en }];
+			}),
+		),
+	};
+}
+
+type Sidewalks = "none on both sides" | "none on one side" | "on both sides" | "not fully known" | "pedestrian street or steps";
+function sidewalks({ on_foot, sidewalk_left: left, sidewalk_right: right }: Stretch): Sidewalks {
+	if (on_foot || left === "not applicable" || right === "not applicable") {
+		return "pedestrian street or steps";
+	}
+	if (left === "none" && right === "none") {
+		return "none on both sides";
+	}
+	if (left === "none" || right === "none") {
+		return "none on one side"; // the other side can be unknown
+	}
+	return left === "known" && right === "known" ? "on both sides" : "not fully known";
+}
+
+const certainlyUnder = (stretch: Stretch, metres: number) =>
+	today(stretch, "sidewalk").some(
+		({ min_m, max_m }) => typeof max_m === "number" && (max_m < metres || (max_m === metres && min_m !== max_m)),
+	);
+
+/** What is blank is left out, except an open end of a range. */
+const filled = (record: object) =>
+	Object.fromEntries(Object.entries(record).filter(([key, value]) => value !== null || key === "min_m" || key === "max_m"));
+
+/** A stretch as a reader needs it: where it is and what is recorded, without its line. */
+function told(stretch: Stretch) {
+	const { line, widths, ...rest } = stretch;
+	const [lon, lat] = middle(line);
+	return { ...filled(rest), sidewalks: sidewalks(stretch), middle: { lat, lon }, widths: widths.map(filled) };
+}
+
+function lengths(stretches: Array<Stretch>) {
+	const sum: Partial<Record<Sidewalks, number>> = {};
+	for (const stretch of stretches) {
+		const kind = sidewalks(stretch);
+		sum[kind] = Math.round((sum[kind] ?? 0) + stretch.length_m);
+	}
+	return sum;
+}
+
+const page = (total: number, offset: number, shown: number) => ({
+	total,
+	shown,
+	...(offset + shown < total ? { next_offset: offset + shown } : null),
+});
+
+/** Names are Greek with accents. People leave those out, and capitals have none. */
+const plain = (text: string) => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase().replaceAll("ς", "σ").trim();
+
+function buildServer(): McpServer {
+	const server = new McpServer(
+		{ name: "greek-sidewalk-widths", title: "Greek street and sidewalk widths", version: "1.0.0", websiteUrl: GUIDE },
+		{ instructions: INSTRUCTIONS },
+	);
+
+	server.registerTool(
+		"list_towns",
+		{
+			title: "Towns with data",
+			description: "Which Greek towns have data, which kinds of width each has, and the credit and terms of each. Start here.",
+			annotations: readOnly,
+		},
+		async () => {
+			const { towns } = await readIndex();
+			return answer({
+				whole_dataset: "The address of this server with /data in place of /mcp",
+				towns: Object.entries(towns).map(([key, town]) => ({
+					...conditions(key, town),
+					covers: town.coverage.en,
+					bounds: town.bounds,
+					stretches: town.stretches,
+					length_km: town.length_km,
+					known_km: town.known_km,
+					widths: town.widths.map(({ part, state, kind, stretches }) => `${state} ${part}, ${kind}: ${stretches} stretches`),
+				})),
+			});
+		},
+	);
+
+	server.registerTool(
+		"streets_in_area",
+		{
+			title: "Streets around a point",
+			description:
+				"Road and sidewalk widths of the street stretches within a radius of a point, nearest first, with the total length by kind of sidewalk. " +
+				"Use it for questions such as which streets near a school have no sidewalk. The totals count the whole area, not only this page.",
+			inputSchema: z.object({
+				...point,
+				radius_m: radius,
+				sidewalk: z
+					.enum(["any", "missing", "missing on both sides", "not fully known"])
+					.default("any")
+					.describe('Which stretches to list. "missing" is a recorded absence on at least one side'),
+				narrower_than_m: z
+					.number()
+					.positive()
+					.max(10)
+					.optional()
+					.describe("Only stretches with a sidewalk that is certainly narrower, or absent"),
+				...paging,
+			}),
+			annotations: readOnly,
+		},
+		async ({ lat, lon, radius_m, sidewalk, narrower_than_m, offset, limit }) => {
+			const near = (await readBox(boxAround(lat, lon, radius_m)))
+				.map((stretch) => ({ stretch, away: distance(flat(stretch.line, { lat, lon })) }))
+				.filter(({ away }) => away <= radius_m)
+				.toSorted((a, b) => a.away - b.away || (a.stretch.id < b.stretch.id ? -1 : 1));
+			const wanted = near.filter(({ stretch }) => {
+				const kind = sidewalks(stretch);
+				return (
+					(sidewalk === "any" ||
+						(sidewalk === "missing" && kind.startsWith("none on")) ||
+						(sidewalk === "missing on both sides" && kind === "none on both sides") ||
+						kind === sidewalk) &&
+					(narrower_than_m === undefined || certainlyUnder(stretch, narrower_than_m))
+				);
+			});
+			const shown = wanted.slice(offset, offset + limit);
+			const all = near.map(({ stretch }) => stretch);
+			const some = shown.map(({ stretch }) => stretch);
+			return answer({
+				...(await origin(
+					all,
+					some.flatMap(({ widths }) => widths),
+				)),
+				...(all.length
+					? null
+					: { note: "No street in the dataset here. That is not a finding about the streets: see list_towns for the places covered." }),
+				metres_of_street_in_the_area: lengths(all),
+				...page(wanted.length, offset, shown.length),
+				stretches: shown.map(({ stretch, away }) => ({ ...told(stretch), distance_m: Math.round(away) })),
+			});
+		},
+	);
+
+	server.registerTool(
+		"find_street",
+		{
+			title: "A street by name",
+			description:
+				"Widths along one street, by its Greek name. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
+			inputSchema: z.object({
+				town: z.string().max(40).describe("key of the town, from list_towns"),
+				name: z.string().min(2).max(80).describe("Name in Greek, for example Αβέρωφ"),
+				part: z.number().int().min(1).default(1).describe("next_part of the answer before, to read on"),
+			}),
+			annotations: readOnly,
+		},
+		async ({ town, name, part }) => {
+			const { towns } = await readIndex();
+			if (!Object.hasOwn(towns, town)) {
+				return refuse(`There is no town "${town}". Known: ${Object.keys(towns).join(", ")}.`);
+			}
+			const streets = await readStreets(town);
+			const wanted = plain(name);
+			const all = Object.keys(streets);
+			const simple = plain(all.join("\n")).split("\n"); // in one go: name by name takes most of the 10 ms in a city
+			const names = all.filter((_, i) => simple[i].includes(wanted));
+			const chosen = names.find((n) => n === name) ?? names.find((n) => plain(n) === wanted) ?? (names.length === 1 ? names[0] : undefined);
+			if (!chosen) {
+				return names.length
+					? answer({
+							note: "Several streets fit. Ask again with one of these names.",
+							names: names.slice(0, 40),
+							names_found: names.length,
+						})
+					: refuse(
+							`No street in ${town} has "${name}" in its name. Names are in Greek, and some stretches have no name: streets_in_area finds those.`,
+						);
+			}
+			const { tiles, ids } = streets[chosen];
+			const from = (part - 1) * TILES_A_PAGE;
+			const here = tiles.slice(from, from + TILES_A_PAGE);
+			const own = new Set(ids);
+			// a stretch lies in every tile that it touches: count it in the one where it begins
+			const found = (await readTiles(here)).filter(({ id, line }) => own.has(id) && here.includes(tileOf(line[0])));
+			const stretches = [...new Map(found.map((stretch) => [stretch.id, stretch])).values()];
+			return answer({
+				...(await origin(
+					stretches,
+					stretches.flatMap(({ widths }) => widths),
+				)),
+				street: chosen,
+				stretches_in_all: ids.length,
+				parts: Math.ceil(tiles.length / TILES_A_PAGE),
+				...(from + TILES_A_PAGE < tiles.length ? { next_part: part + 1 } : null),
+				metres_in_this_part: lengths(stretches),
+				stretches: stretches.map(told),
+			});
+		},
+	);
+
+	server.registerTool(
+		"find_places",
+		{
+			title: "Schools, health services and bus stops",
+			description:
+				"Places to use as the middle of streets_in_area. Only Agios Nikolaos and Elounda have them, and the list may not be complete. For other towns find the coordinates elsewhere.",
+			inputSchema: z.object({ kind: z.enum(["school", "health", "bus_stop"]).optional(), ...paging }),
+			annotations: readOnly,
+		},
+		async ({ kind, offset, limit }) => {
+			const places = (await readPlaces()).filter((place) => !kind || place.kind === kind);
+			const shown = places.slice(offset, offset + limit);
+			return answer({
+				credit: "Municipality of Agios Nikolaos; © OpenStreetMap contributors (ODbL)",
+				...page(places.length, offset, shown.length),
+				places: shown.map(({ xy: [lon, lat], ...place }) => ({ ...place, lat, lon })),
+			});
+		},
+	);
+
+	server.registerTool(
+		"street_model",
+		{
+			title: "Streets to build in 3D",
+			description:
+				`Street lines in local metres with road, left and right sidewalk widths, for games and 3D models. The box can be up to ${MAX_SIDE} by ${MAX_SIDE} m. ` +
+				"x runs east and z south (y up). Give the same origin for every box so that they fit together. Lines are never cut at the edge of the box, so neighbouring boxes repeat some: use the id. " +
+				'"recorded" is the data, with ranges and gaps as they are. "suggested" is one width to draw and is not data.',
+			inputSchema: z.object({
+				south: point.lat.describe("Southern edge, latitude"),
+				west: point.lon.describe("Western edge, longitude"),
+				north: point.lat.describe("Northern edge, latitude"),
+				east: point.lon.describe("Eastern edge, longitude"),
+				origin_lat: point.lat.optional().describe("Latitude of x = 0, z = 0. Without it, the middle of the box"),
+				origin_lon: point.lon.optional().describe("Longitude of x = 0, z = 0"),
+				offset: paging.offset,
+				limit: z.number().int().min(1).max(250).default(40),
+			}),
+			annotations: readOnly,
+		},
+		async ({ south, west, north, east, origin_lat, origin_lon, offset, limit }) => {
+			const box = { south, west, north, east };
+			const zero = { lat: origin_lat ?? (south + north) / 2, lon: origin_lon ?? (west + east) / 2 };
+			const here = scale((south + north) / 2);
+			const [wide, high] = [(east - west) * here.lon, (north - south) * here.lat];
+			if (!(wide > 0 && high > 0)) {
+				return refuse("north must be above south, and east to the right of west.");
+			}
+			if (wide > MAX_SIDE + 1 || high > MAX_SIDE + 1) {
+				return refuse(
+					`That box is ${Math.round(wide)} by ${Math.round(high)} m. Ask for at most ${MAX_SIDE} by ${MAX_SIDE} m at a time, with the same origin.`,
+				);
+			}
+			const inside = (await readBox(box)).filter(({ line }) => touches(line, box)).toSorted((a, b) => (a.id < b.id ? -1 : 1));
+			const shown = inside.slice(offset, offset + limit);
+			const metres = scale(zero.lat);
+			return answer({
+				...(await origin(
+					inside,
+					shown.flatMap(({ widths }) => widths),
+				)),
+				...(inside.length ? null : { note: "No street in the dataset here. That does not mean that there is none." }),
+				coordinates: {
+					origin: zero,
+					metres_per_degree: metres,
+					x: "(lon - origin.lon) * metres_per_degree.lon, east",
+					z: "(origin.lat - lat) * metres_per_degree.lat, south",
+					left_of_line: "for a step (dx, dz) along the line, left is towards (dz, -dx)",
+				},
+				suggested_widths: RULES,
+				...page(inside.length, offset, shown.length),
+				stretches: shown.map(model(zero)),
+			});
+		},
+	);
+	return server;
+}
+
+/** A stretch as a builder needs it. */
+function model(zero: { lat: number; lon: number }) {
+	return (stretch: Stretch) => {
+		const { road, left, right } = suggestions(stretch);
+		const line: Array<Metres> = flat(stretch.line, zero);
+		return {
+			id: stretch.id,
+			town: stretch.town,
+			...filled({ street_name: stretch.street_name, road_class: stretch.road_class, on_foot: stretch.on_foot }),
+			line,
+			recorded: {
+				road: stretch.road,
+				sidewalk_left: stretch.sidewalk_left,
+				sidewalk_right: stretch.sidewalk_right,
+				planned: stretch.planned,
+				widths: stretch.widths.map(filled),
+			},
+			suggested: {
+				road_m: road.width_m,
+				sidewalk_left_m: left.width_m,
+				sidewalk_right_m: right.width_m,
+				because: { road: road.because, sidewalk_left: left.because, sidewalk_right: right.because },
+			},
+		};
+	};
+}
+
+const handler = createMcpHandler(buildServer, {
+	responseMode: "json",
+	maxRequestBodySize: MAX_BODY,
+	onerror: (error) => console.warn(JSON.stringify({ message: error.message, place: "/mcp" })),
+});
+
+const CORS = {
+	"Access-Control-Allow-Origin": "*",
+	"Access-Control-Allow-Methods": "POST, OPTIONS",
+	"Access-Control-Allow-Headers": "Content-Type, Accept, MCP-Protocol-Version, Mcp-Method, Mcp-Name, Mcp-Session-Id",
+	"Access-Control-Expose-Headers": "Retry-After, MCP-Protocol-Version",
+	"Access-Control-Max-Age": "86400",
+};
+const problem = (status: number, code: number, message: string, headers = {}) =>
+	Response.json({ jsonrpc: "2.0", id: null, error: { code, message } }, { status, headers: { ...CORS, ...headers } });
+
+/** Several questions in one request would count as one, and together need more than the 10 ms. The start of the body tells. */
+async function isBatch(request: Request): Promise<boolean> {
+	const body: ReadableStream<Uint8Array> | null = request.clone().body;
+	const reader = body?.getReader();
+	if (!reader) {
+		return false;
+	}
+	const { value } = await reader.read();
+	reader.cancel().catch(() => undefined);
+	return /^\s*(?:\[|$)/.test(new TextDecoder().decode(value));
+}
+
+/** A page of any site may ask, because the data is public and nobody signs in. What is not a site is refused. */
+function comesFromASite(origin: string | null): boolean {
+	return origin === null || /^https?:$/.test(URL.parse(origin)?.protocol ?? "");
+}
+
+export async function serveMcp(request: Request): Promise<Response> {
+	if (request.method === "OPTIONS") {
+		return new Response(null, { status: 204, headers: CORS });
+	}
+	if (request.method === "GET" && request.headers.get("Accept")?.includes("text/html")) {
+		return Response.redirect(GUIDE, 302); // somebody opened the address in a browser
+	}
+	if (!comesFromASite(request.headers.get("Origin"))) {
+		return problem(403, -32_000, "This Origin is not allowed.");
+	}
+	// the address is only counted for a minute, never stored
+	const { success } = await env.ASKS.limit({ key: visitorOf(request) });
+	if (!success) {
+		return problem(429, -32_000, `Too many requests. Wait a minute, or read the files under /data/v1/, which have no limit: ${GUIDE}`, {
+			"Retry-After": "60",
+		});
+	}
+	if (await isBatch(request)) {
+		return problem(400, -32_600, "Send one question in each request.");
+	}
+	const response = await handler.fetch(request);
+	const headers = new Headers(response.headers);
+	for (const [name, value] of Object.entries(CORS)) {
+		headers.set(name, value);
+	}
+	return new Response(response.body, { status: response.status, headers });
+}
