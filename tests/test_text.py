@@ -15,6 +15,7 @@ ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/access.geojson').rea
 ATHENS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']]
 CHALANDRI = [f['properties'] for f in json.loads((ROOT / 'data/chalandri.geojson').read_text(encoding='utf8'))['features']]
 HERAKLION = [f['properties'] for f in json.loads((ROOT / 'data/heraklion.geojson').read_text(encoding='utf8'))['features']]
+CHANIA = [f['properties'] for f in json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features']]
 TOWNS = json.loads((ROOT / 'data/towns.json').read_text(encoding='utf8'))
 PLACES = json.loads((ROOT / 'data/places.json').read_text(encoding='utf8'))
 # texts chosen by a value in the data, as T('start.' + value)
@@ -50,7 +51,7 @@ def test_published_figures_are_described_in_both_languages():
     assert not {p[k] for p in ROWS for k in ('existing_note', 'planned_note') if p[k]} - notes
 
 def test_every_value_in_the_data_has_a_text():
-    needed = {f'{start}.{p[column]}' for p in ROWS for start, column in FROM_DATA.items() if p[column]}
+    needed = {f'{start}.{p[column]}' for p in ROWS + CHANIA for start, column in FROM_DATA.items() if p.get(column)}
     needed |= {f"walk.{p['right_side_is']}" for p in ROWS}
     needed |= {f"class.{p['road_class']}" for p in ATHENS + HERAKLION + CHALANDRI if p['road_class']}
     needed |= {f'{start}.{name}' for name in TOWNS for start in ('area', 'headline')}
