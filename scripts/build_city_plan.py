@@ -38,6 +38,7 @@ TOWNS = {
     'keratsini-drapetsona': ('ker', (23.607, 37.943, 23.636, 37.980), (3, 4), 'https://services.keratsini-drapetsona.gr' + WFS + 'vec:ydom_pol_ot'),
     'maroussi': ('mar', (23.774, 38.024, 23.832, 38.068), (5, 4), 'https://gis.maroussi.gr' + WFS + 'maroussi:mar_ot_pl_geom_new_kxkf_v2'),
     'delta': ('del', (22.634, 40.601, 22.868, 40.702), (13, 6), 'https://gis.dimosdelta.gr' + WFS + 'delta_vec:tsp_pol_ot'),
+    'syros-ermoupoli': ('syr', (24.902, 37.427, 24.949, 37.453), (4, 3), 'https://syros.getmap.gr' + WFS + 'syros:tsp_pol_ot'),
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
 BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
 # where another layer of the municipality says which plans were annulled

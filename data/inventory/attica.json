@@ -614,7 +614,7 @@
    {
     "title": "Accessibility plan as approved by the council, pages 1 to 170",
     "url": "https://www.vrilissia.gr/images/%CE%91%CE%94%CE%A3_14_2024_%CE%91%CE%94%CE%91_6387%CE%A99%CE%A1-%CE%A1%CE%A70_compressed-1-170.pdf",
-    "page": "58 and 83 (PDF)",
+    "page": "83-94 and part 2, 70-92 (PDF)",
     "kind": "accessibility plan",
     "covers": [
      "sidewalk"
@@ -623,11 +623,12 @@
     "date": "2024",
     "terms": "none found",
     "checked": "opened",
-    "note": "Says sidewalk widths fall short on many streets, with no figures per street. The rest of the document, after page 170, was not found."
+    "note": "Says sidewalk widths fall short on many streets, with no figures per street. Read in full with its second part, pages 171 to 270: 187 places scored for access, some with the remark that the sidewalk is too narrow, no widths."
    }
   ],
   "looked_at": [
-   "search: Δήμος Βριλησσίων ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf"
+   "search: Δήμος Βριλησσίων ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
+   "https://vrilissia.gr/apofaseis-dimotikou-symvouliou/ads-14-2024/ (both parts of the plan)"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -637,7 +638,7 @@
   "municipality_el": "Νέα Ιωνία",
   "regional_unit": "Central Athens",
   "population_2021": 64107,
-  "status": "to open",
+  "status": "summary only",
   "sources": [
    {
     "title": "Accessibility network slides",
@@ -647,17 +648,17 @@
     "covers": [
      "sidewalk"
     ],
-    "form": "unknown",
+    "form": "text",
     "date": "2024-05",
     "terms": "none found",
-    "checked": "page read",
-    "note": "Widths were assessed; no figures in the text. The same consultant's slides for Elliniko have a width map."
+    "checked": "opened",
+    "note": "Slides on the accessibility network, with no width map or figures. The online map they link to (slide 28) is not public any more."
    }
   ],
-  "looked_at": [],
-  "needs_host": [
-   "neaionia.gr"
+  "looked_at": [
+   "https://neaionia.gr/dimosieuseis/se-dimosia-diavoulefsi-to-schedio-astikis-prosvasimotitas-s-a-p-tou-dimou-neas-ionias (two files and the online map, which answers 404)"
   ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -665,27 +666,25 @@
   "municipality_el": "Κορυδαλλός",
   "regional_unit": "Piraeus",
   "population_2021": 61247,
-  "status": "to open",
+  "status": "summary only",
   "sources": [
    {
     "title": "Mobility plan, second consultation slides",
     "url": "https://korydallos.gr/wp-content/uploads/2021/09/%CE%A3%CE%92%CE%91%CE%9A-%CE%9A%CE%9F%CE%A1%CE%A5%CE%94%CE%91%CE%9B%CE%9B%CE%9F%CE%A5_%CE%A0%CE%91%CE%A1%CE%9F%CE%A5%CE%A3%CE%99%CE%91%CE%A3%CE%97-2%CE%97%CE%A3-%CE%94%CE%99%CE%91%CE%92%CE%9F%CE%A5%CE%9B%CE%95%CE%A5%CE%A3%CE%97%CE%A3_%CE%91-%CE%9C%CE%95%CE%A1%CE%9F%CE%A3.pdf",
-    "page": null,
+    "page": "24",
     "kind": "mobility plan",
     "covers": [
      "street"
     ],
-    "form": "unknown",
+    "form": "text",
     "date": "2021-09",
     "terms": "none found",
-    "checked": "page read",
-    "note": "Says cross-section widths were collected for the main roads. No figures in the text."
+    "checked": "opened",
+    "note": "Says cross-section widths were collected for the main roads. Slide 24 shows the drawing as a small picture that cannot be read. The drawing itself is not online."
    }
   ],
   "looked_at": [],
-  "needs_host": [
-   "korydallos.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -693,7 +692,7 @@
   "municipality_el": "Πετρούπολη",
   "regional_unit": "West Athens",
   "population_2021": 60166,
-  "status": "to open",
+  "status": "summary only",
   "sources": [
    {
     "title": "Accessibility plan slides",
@@ -703,14 +702,16 @@
     "covers": [
      "sidewalk"
     ],
-    "form": "unknown",
+    "form": "text",
     "date": "2024-07",
     "terms": "none found",
     "checked": "opened",
     "note": "27 pages. Page 26 says sidewalk widths were assessed on site, with no figures or map. The full study was not found online."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "all files on petroupoli.gov.gr: the full study is not there"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -719,21 +720,37 @@
   "municipality_el": "Δάφνη-Υμηττός",
   "regional_unit": "Central Athens",
   "population_2021": 33850,
-  "status": "to open",
+  "status": "official data found, reuse not allowed",
   "sources": [
    {
     "title": "Mobility plan, stage A",
-    "url": "https://www.dafni-ymittos.gov.gr/wp-content/uploads/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf",
-    "page": "122-125",
+    "url": "https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf",
+    "page": "169-212 (PDF)",
     "kind": "mobility plan",
     "covers": [
+     "street",
      "sidewalk"
     ],
     "form": "text",
     "date": "2021-02",
-    "terms": "none found",
-    "checked": "page read",
-    "note": "Totals per class only in the text. It lists maps X.7 and X.8.1 to X.8.3, \"Χαρακτηριστικά Οδικού Δικτύου\", at 1:1,500. The site now answers 404 for the file; only a stored text copy could be read."
+    "terms": "https://www.dafni-ymittos.gov.gr/oroi-chrisis/ : the content may not be changed, sold or exploited; one personal copy is allowed",
+    "checked": "opened",
+    "note": "Appendix II is a table of street sections: from, to, length, street width, side, sidewalk width in metres and condition. Best measured source in Attica that is not on the map."
+   },
+   {
+    "title": "Mobility plan, stage A: maps",
+    "url": "https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/Xartes_Stadio-A.pdf",
+    "page": "14-16",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "2021-02",
+    "terms": "https://www.dafni-ymittos.gov.gr/oroi-chrisis/ : the content may not be changed, sold or exploited; one personal copy is allowed",
+    "checked": "opened",
+    "note": "Vector drawings of carriageway and sidewalk widths."
    }
   ],
   "looked_at": [],
@@ -745,7 +762,7 @@
   "municipality_el": "Μαραθώνας",
   "regional_unit": "East Attica",
   "population_2021": 31448,
-  "status": "to open",
+  "status": "summary only",
   "sources": [
    {
     "title": "Mobility plan, deliverable Π.Α.2: road network survey",
@@ -756,7 +773,7 @@
      "carriageway",
      "sidewalk"
     ],
-    "form": "unknown",
+    "form": "text",
     "date": "2019-11",
     "terms": "none found",
     "checked": "opened",
@@ -765,7 +782,8 @@
   ],
   "looked_at": [
    "https://svak.marathon.gr/ (all 12 files listed)",
-   "Π.Α.1 and Π.Α.3, 12 pages each: no width map"
+   "Π.Α.1 and Π.Α.3, 12 pages each: no width map",
+   "all files on svak.marathon.gr: drawings A-1 and A-2 are not there"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -789,15 +807,13 @@
     "date": null,
     "terms": "none found",
     "checked": "search result only",
-    "note": "Same consultant and chapters as Rafina, where chapter 8 has a full width map. The files are gone from glyfada.gr (404) and the old site did not answer."
+    "note": "Same consultant and chapters as Rafina, where chapter 8 has a full width map. The files are gone from glyfada.gr (404), and the old site has a certificate for another name, so it could not be opened safely."
    }
   ],
   "looked_at": [
    "search: Δήμος Γλυφάδας ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf"
   ],
-  "needs_host": [
-   "glyfada-old.evolution-isa.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -873,7 +889,7 @@
     "date": null,
     "terms": "CC BY 4.0 in the European catalogue",
     "checked": "search result only",
-    "note": "Listed in the European catalogue. The server did not answer within 60 seconds on two tries."
+    "note": "Listed in the European catalogue. The server gave a gateway time-out on every try. Layers to try: papxol_vec:v_sx_ot_revision_fek_active, with v_sx_ot_revision_fek_katapesei for the annulled blocks."
    }
   ],
   "looked_at": [],
@@ -885,21 +901,19 @@
   "municipality_el": "Ωρωπός",
   "regional_unit": "East Attica",
   "population_2021": 33977,
-  "status": "unreachable",
+  "status": "summary only",
   "sources": [
    {
     "title": "Mobility plan slides and action plan",
     "url": "http://svakoropou.gr/sxediodrasis.pdf",
     "page": null,
     "kind": "mobility plan",
-    "covers": [
-     "sidewalk"
-    ],
-    "form": "unknown",
+    "covers": [],
+    "form": "text",
     "date": null,
     "terms": "none found",
-    "checked": "search result only",
-    "note": "The site was allowed but could not be opened: its certificate does not match and plain http failed."
+    "checked": "opened",
+    "note": "The site opens over plain http. Drawings of proposals, slides and an action plan: proposed widths for a few streets, none of today."
    }
   ],
   "looked_at": [

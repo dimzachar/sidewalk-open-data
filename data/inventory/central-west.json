@@ -443,7 +443,8 @@
   "looked_at": [
    "https://spatialdatadhmoskarditsas.nextgis.com/ (refuses automated reading; the catalogue lists crossings and pedestrian streets, no widths)",
    "search: ΣΒΑΚ Δήμου Καρδίτσας ΣΤΑΔΙΟ 2 πλάτη πεζοδρομίων",
-   "https://dimoskarditsas.gov.gr/ (three direct tries, the site closed the connection each time)"
+   "https://dimoskarditsas.gov.gr/ (three direct tries, the site closed the connection each time)",
+   "another try later the same day: no answer"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
