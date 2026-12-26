@@ -110,9 +110,24 @@
     "terms": "Site terms (corfu.gr/oroi-xrhshs-istotopoy/): «κανένα εξ αυτών δε δύναται να αποτελέσει εν όλω ή εν μέρει αντικείμενο τροποποίησης, πώλησης ή με οποιοδήποτε τρόπο εκμετάλλευσης», except one copy for personal use",
     "checked": "opened",
     "note": "Inspected on site in September 2024, about 26.8 km. Street descriptions give classes per side for many streets: under 1.50, 1.50-2.10, 2.10-3.00, over 3.00 m. No width map and no table."
+   },
+   {
+    "title": "Outlines of city blocks (Περιγράμματα ΟΤ)",
+    "url": "https://services.opendatacorfu.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=corfu:BLOCKS_CORFU&outputFormat=application/json",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "street"
+    ],
+    "form": "vector",
+    "date": null,
+    "terms": "none found. The service states no access limits",
+    "checked": "opened",
+    "note": "906 blocks. Nothing says if they are the legal plan or property lines; the code on them looks like a land registry code. The gaps between them would give the width of the whole street. The road layer CORFU_ROADS has names but no widths."
    }
   ],
   "looked_at": [
+   "own GIS site: https://gis.opendatacorfu.gr",
    "https://corfu.gr/2h-diaboyleysh-sbak/ (links the drawings)",
    "https://corfu.gr/dhmosia-diaboyleysh-sxetika-me-th-meleth-poy-ekponhthhke-gia-to-sxedio-astikhs-prosbasimothtas-s-a-p-gia-thn-polh-ths-kerkyras/",
    "Accessibility plan deliverable 2 (March 2025): streets that need sidewalks, no widths",
@@ -249,6 +264,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.sustainable-city.gr/ (city network that ran the plan)"
   ],
   "needs_host": [],
@@ -277,6 +293,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://mykonos.gr/homepage-dimotis/sxedio-viosimis-astikis-kinitikotitas/: no documents of the original mobility plan",
    "mykonos.gr media library, search ΣΒΑΚ: one picture only"
   ],
@@ -306,6 +323,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "limnos.gov.gr, searches ΣΒΑΚ and ΣΑΠ: accessibility plan completed in 2024, only the announcement is published"
   ],
   "needs_host": [],
@@ -438,6 +456,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: https://gis.mwlesvos.gr: error 502 again",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town",
    "gis.mwlesvos.gr, tried several times on 2026-12-26"
   ],
@@ -481,6 +500,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "korinthos.gr and newsite.korinthos.gr: both close the connection on every try"
   ],
   "needs_host": [],
@@ -509,6 +529,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "www.chios.gov.gr answers with error 522 on every try"
   ],
   "needs_host": [],
@@ -537,6 +558,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "oldsite.kalymnos.gov.gr: two files could not be read"
   ],
   "needs_host": [
@@ -612,6 +634,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Mobility plan files of October 2020 and May 2022",
    "the action plan of May 2022: no widths by street"
   ],
@@ -626,6 +649,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: planning data archive on the municipality site (dedomena_nisou_rodou.rar): the server refuses the download",
    "Mobility plan presentation of 2026: no widths; its first deliverable was not found",
    "Accessibility plan files are in a Google Drive folder that could not be read",
    "Search: Δήμος Ρόδου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας Π1 υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης pdf",
@@ -646,6 +670,7 @@
   "status": "unreachable",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Charging plan deliverable 1a: text read, no widths",
    "Accessibility plan page: no documents",
    "Mobility plan is still under way",
@@ -667,6 +692,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.anagnostis.org/2024/08/27/nea-epochi-stin-tripoli-oloklirothike-to-schedio-astikis-prosvasimotitas-gia-mia-pio-prosvasimi-poli/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Τρίπολης Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -687,6 +713,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.zakynthos.gov.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-sto-dimo-zakynthou/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Ζακύνθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο Π1 πλάτος πεζοδρομίων pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -721,6 +748,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Traffic study presentation on kos.gov.gr: proposed cross-sections only",
    "Accessibility plan announcement mentions map files but links none",
    "Search: Δήμος Κω ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας Π1 πλάτος πεζοδρομίων οδοστρώματος pdf",
@@ -741,6 +769,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "oldsite.nafplio.gr: older technical description of a cycle route, seen in search, not opened: the site answers 403",
    "Search: Δήμος Ναυπλιέων ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -758,6 +787,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Search: Δήμος Αργοστολίου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
@@ -776,6 +806,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Charging plan deliverable 3, p3_sfio_leykadasteliko.pdf: seen in search, not opened",
    "Search: Δήμος Λευκάδας ΣΒΑΚ ΣΑΠ ΣΦΗΟ παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -794,6 +825,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Accessibility plan: announcement and questionnaire only",
    "Search: Δήμος Ικαρίας Ιθάκης Τήνου Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -812,6 +844,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "https://islandofsamos.gr/sxdeio-astikis-prosvasimotitas/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Ανατολικής Σάμου ΣΒΑΚ ΣΑΠ παραδοτέο Π1 πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -833,6 +866,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "ikaria.gov.gr: a tender for a study only",
    "Search: Δήμος Ικαρίας Ιθάκης Τήνου Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -851,6 +885,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "https://dimostinou.gr/oloklirothike-to-schedio-astikis-prosv/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Ικαρίας Ιθάκης Τήνου Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -868,6 +903,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: https://thira.gr (link to the GI-Polis app only)",
    "Search: Δήμος Θήρας ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
@@ -885,6 +921,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Search: Δήμος Πάρου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
@@ -903,6 +940,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
@@ -919,6 +957,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
@@ -935,6 +974,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
@@ -952,6 +992,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
