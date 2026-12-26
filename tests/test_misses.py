@@ -56,7 +56,7 @@ def test_a_route_that_no_street_allows_is_counted(counting):
 
 def test_the_site_adds_the_totals_up(visit, site):
     page = ready(visit()); total = lambda: sum(r['count'] for r in site.sql('reports', "SELECT count FROM misses WHERE kind = 'town' AND place = 'kavala'"))
-    before = total(); page.evaluate("Misses.count('town', 'kavala')")
+    before = total(); page.add_script_tag(url='misses.js'); page.evaluate("Misses.count('town', 'kavala')")
     for _ in range(50):
         if total() > before: break
         page.wait_for_timeout(100)
