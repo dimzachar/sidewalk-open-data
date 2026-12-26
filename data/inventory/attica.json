@@ -1104,7 +1104,7 @@
   "municipality_el": "Φυλή",
   "regional_unit": "West Attica",
   "population_2021": 48255,
-  "status": "to open",
+  "status": "unreachable",
   "sources": [
    {
     "title": "Table of roads, project «Διανοίξεις νέων οδών», study 213/2020",
@@ -1119,7 +1119,7 @@
     "date": "2021-07",
     "terms": "none found",
     "checked": "page read",
-    "note": "192 streets with length, street width, carriageway width and asphalt width. These are design widths of streets still to be opened, so they would count as planned, not as today's widths. The date is the upload folder's. File not opened here."
+    "note": "192 streets with length, street width, carriageway width and asphalt width. These are design widths of streets still to be opened, so they would count as planned, not as today's widths. The date is the upload folder's. File not opened here. On 2026-12-26 the site answered every download with a check for browsers, so the file could not be opened."
    }
   ],
   "looked_at": [
@@ -1128,9 +1128,7 @@
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
   ],
-  "needs_host": [
-   "fyli.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
