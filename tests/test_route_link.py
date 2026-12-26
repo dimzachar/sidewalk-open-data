@@ -1,5 +1,5 @@
 """A link to a walking route: it opens the same two routes with the same choices, and the routes are fetched only when they are asked for."""
-import re
+import re, time
 import pytest
 import town_files
 from pathlib import Path
@@ -49,8 +49,9 @@ def test_a_link_to_points_picked_on_the_map(visit, town, a, b):
 
 def test_a_link_that_leads_nowhere_says_so_and_harms_nothing(visit):
     page = ready(visit())
+    page.route('**/later-walk.json', lambda r: (time.sleep(1), r.continue_()))             # the panel comes a moment after the town
     follow(page, page.site + 'athens?route=10,10,10.001,10&with=unknown&part=1')
-    page.wait_for_function('t => document.getElementById("wk-msg").textContent === t', arg=TEXT['route.too_far']['en'])
+    page.wait_for_function('t => document.getElementById("wk-msg")?.textContent === t', arg=TEXT['route.too_far']['en'])
     for bad in ('athens?route=37.9,23.7&with=unknown', 'athens?route=<b>,1,2,3&with=x', 'lamia?route=38.9,22.4,38.91,22.4&with=unknown'):
         follow(page, page.site + bad); ready(page)
         assert page.locator('#wk-out').is_hidden() and page.input_value('#town') in ('Athens', 'Lamia')
