@@ -1,11 +1,12 @@
 # Street and sidewalk widths: Agios Nikolaos, Elounda, Athens and Heraklion
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens), and so has Heraklion, with planned widths only, under [Heraklion](#heraklion).
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens), and so has Heraklion, with planned widths only, under [Heraklion](#heraklion), and [Nikaia-Rentis](#nikaia-rentis).
 
 | Path | What it is |
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
+| `data/nikaia-rentis.csv`, `data/nikaia-rentis.geojson` | Nikaia-Rentis: planned street widths only, see "Nikaia-Rentis" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
@@ -133,6 +134,13 @@ What they do have is `city_plan_street_width_m`: the distance between the legal 
 - The page shows Heraklion in the "plan" view only, coloured by planned width instead of by the difference from today. It has no summary, routes or ranking, because those need a survey.
 - Looked for on 2026-12-26 without result: the municipality's map server has no sidewalk layer and no width in its road layers. The mobility plan's files are no longer on its website. The accessibility plan approved in 2025 is described there, but its maps are not published. The Municipality of Heraklion holds both plans.
 
+## Nikaia-Rentis
+
+Planned widths only, measured and shown exactly as for Heraklion: `city_plan_street_width_m` is the whole street as planned, sidewalks included, `best_evidence` is `unknown`, and `survey_*` and `clear_passage_m` are blank. `python scripts/build_nikaia_rentis.py <cache_dir> data` writes both files.
+
+- Source: layers `ot_polygon_NIKAIA` and `ot_polygon_RENTI` (legal city blocks) of the municipality's map server. Streets outside its boundary, layer `orio_dimou`, are left out. A width was clear for 166.6 of 238.0 km.
+- **Not used:** the municipality's mobility plan has tables of road and sidewalk widths for some streets. [Its website](https://nikaia-rentis.sump.gr/copyright/) allows reuse with credit but not new works made from the material, so none of its figures are here. The map server's own road layer has no width.
+
 ## Steps, crossings and kerbs
 
 `data/access.geojson` has one record per thing that a source records, kept out of `segments.csv` because nobody has mapped them all. **A street with nothing here is unknown. It does not mean there is no ramp, crossing or step.** Nothing in it says that a street is wheelchair accessible.
@@ -204,6 +212,8 @@ Athens widths and street lines: Walkable Athens, Municipality of Athens and Nati
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
 
 Heraklion planned widths: Municipality of Heraklion, layer [`herakliovect:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
+
+Nikaia-Rentis planned widths: Municipality of Nikaia-Agios Ioannis Rentis, layers [`ot_polygon_NIKAIA`](https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa) and [`ot_polygon_RENTI`](https://data.europa.eu/data/datasets/a44eae5a-ffcf-4c45-bb74-dfc1134dfb91), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here in the same way.
 
 Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16, under the Open Database License (ODbL). A database derived from them must be shared under the same licence.
 

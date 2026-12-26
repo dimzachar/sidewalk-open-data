@@ -1,5 +1,11 @@
 {
  "sources": {
+  "nikaia-rentis": {
+   "title": "Legal city blocks, Municipality of Nikaia-Agios Ioannis Rentis",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη",
+   "url": "https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa",
+   "published": "2026-05-06"
+  },
   "heraklion": {
    "title": "Legal city blocks, Municipality of Heraklion",
    "title_el": "Οικοδομικά τετράγωνα, Δήμος Ηρακλείου",

@@ -35,9 +35,9 @@ def fetch(folder, name, url):
     if not os.path.exists(f): subprocess.run(['curl', '-sSf', '--proxytunnel', '-m', '120', '-o', f, url], check=True)
     return f
 
-def streets(folder):
+def streets(folder, box=BOX, grid=GRID):
     """OpenStreetMap streets in metres: {way: (tags, date, node ids)}, {node: point}"""
-    (x0, y0, x1, y1), (nx, ny), where, ways = BOX, GRID, {}, {}
+    (x0, y0, x1, y1), (nx, ny), where, ways = box, grid, {}, {}
     for i in range(nx):
         for j in range(ny):
             b = (x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny, x0 + (x1 - x0) * (i + 1) / nx, y0 + (y1 - y0) * (j + 1) / ny)
@@ -93,29 +93,36 @@ def side(line, s):            # compass side of "left" (1) and "right" (-1)
     a, b = line.coords[0], line.coords[-1]
     return COMPASS[round((math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) - 90 * s) / 45) % 8]
 
-def main(cache, data):
-    os.makedirs(cache, exist_ok=True)
-    blocks = [make_valid(shape(f['geometry'])) for f in json.load(open(fetch(cache, 'blocks.json', BLOCKS), encoding='utf8'))['features'] if f['geometry']]
+def polygons(*files):
+    return [make_valid(shape(f['geometry'])) for name in files for f in json.load(open(name, encoding='utf8'))['features'] if f['geometry']]
+
+def build(cache, data, town, prefix, blocks, box=BOX, grid=GRID, inside=None):
+    """Writes <town>.geojson and <town>.csv: streets near a block, and whose middle is inside the area if one is given."""
     btree = STRtree(blocks)
     rings = [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]
     edges = [LineString(c) for r in rings for c in zip(r.coords, r.coords[1:]) if c[0] != c[1]]; legal = STRtree(edges)
-    cut = list(pieces(*streets(cache))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
+    cut = list(pieces(*streets(cache, box, grid))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
     for i, (way, t, date, k, line) in enumerate(cut):
-        if not len(btree.query(line.interpolate(line.length / 2).buffer(NEAR), 'intersects')): continue
+        middle = line.interpolate(line.length / 2)
+        if not len(btree.query(middle.buffer(NEAR), 'intersects')) or (inside and not inside.contains(middle)): continue
         plan, n = settle(*readings(line, i, lines, network, edges, legal, blocks, btree)); kind = t['highway'].removesuffix('_link')
         walk = kind in ('pedestrian', 'steps')
         feats.append(dict(type='Feature', properties=dict(
-            id=f'her-{way}-{k}', settlement=TOWN, osm_way=way, street_name=t.get('name'), road_class=kind, length_m=round(line.length, 1),
+            id=f'{prefix}-{way}-{k}', settlement=town, osm_way=way, street_name=t.get('name'), road_class=kind, length_m=round(line.length, 1),
             oneway={'yes': 'forward', '-1': 'backward'}.get(t.get('oneway')), left_side_is=side(line, 1), right_side_is=side(line, -1),
             survey_pedestrian_street=None, survey_road_class_m=None, survey_sidewalk_left_class_m=None, survey_sidewalk_right_class_m=None, survey_date=None,
             clear_passage_m=None, city_plan_street_width_m=plan, plan_state=None if plan is None else 'pedestrian' if walk else 'unknown',
             plan_readings=n, osm_last_edit=date, best_evidence='unknown', confidence=None),
             geometry=mapping(transform(lambda x, y: tuple(round(v, 6) for v in to_ll(x, y)), line))))
-    with open(f'{data}/{TOWN}.geojson', 'w', encoding='utf8') as f:
+    with open(f'{data}/{town}.geojson', 'w', encoding='utf8') as f:
         f.write('{"type": "FeatureCollection", "features": [\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in feats) + '\n]}\n')
-    with open(f'{data}/{TOWN}.csv', 'w', newline='', encoding='utf-8-sig') as f:
+    with open(f'{data}/{town}.csv', 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.DictWriter(f, list(feats[0]['properties'])); w.writeheader(); w.writerows(x['properties'] for x in feats)
     km = lambda test: round(sum(f['properties']['length_m'] for f in feats if test(f['properties'])) / 1000, 1)
     print(len(feats), 'stretches', km(lambda p: 1), 'km, planned width for', km(lambda p: p['city_plan_street_width_m']), 'km')
+
+def main(cache, data):
+    os.makedirs(cache, exist_ok=True)
+    build(cache, data, TOWN, 'her', polygons(fetch(cache, 'blocks.json', BLOCKS)))
 
 if __name__ == '__main__': main(*sys.argv[1:3])

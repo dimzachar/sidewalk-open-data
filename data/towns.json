@@ -10,5 +10,6 @@
    "6": [[38.0010, 23.7370], 16],
    "7": [[37.9925, 23.7560], 16]},
   "bounds": [[37.935, 23.67], [38.045, 23.80]], "views": ["walk", "road"], "tools": [], "walk_classes": "metre", "about": "athens", "source": "athens", "surveyed": "2022", "download": "athens"},
- "heraklion": {"file": "heraklion", "start": [[35.3385, 25.1330], 16], "bounds": [[35.28, 25.07], [35.37, 25.21]], "views": ["plan"], "tools": [], "about": "heraklion", "source": "heraklion", "download": "heraklion"}
+ "heraklion": {"file": "heraklion", "start": [[35.3385, 25.1330], 16], "bounds": [[35.28, 25.07], [35.37, 25.21]], "views": ["plan"], "tools": [], "about": "heraklion", "source": "heraklion", "download": "heraklion"},
+ "nikaia-rentis": {"file": "nikaia-rentis", "start": [[37.9660, 23.6470], 16], "bounds": [[37.935, 23.59], [38.015, 23.71]], "views": ["plan"], "tools": [], "partly": true, "about": "nikaia-rentis", "source": "nikaia-rentis", "download": "nikaia-rentis"}
 }
