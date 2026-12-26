@@ -1,4 +1,5 @@
 """Chania: exact widths from the municipality's mobility plan, checked against its other layers, and a page that shows them as such."""
+from conftest import choose
 import csv, json, sys
 from pathlib import Path
 import pytest
@@ -88,18 +89,18 @@ def test_the_distance_between_facing_lines():
 
 def test_a_visitor_opens_chania(visit):
     page = ready(visit()); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
-    page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')"); ready(page)
+    choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')"); ready(page)
     assert 'chania.json' in asked and f'{share()}%' in page.inner_text('#ttl') and colours(page) > 4
     assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Roads', 'Against the plan']
     assert page.locator('#sum').is_hidden() and page.locator('#walk').is_hidden() and page.locator('#about-chania').is_visible() and page.locator('#about-athens').is_hidden()
     page.click('#m-road'); assert colours(page) > 2
     page.click('#m-plan'); assert colours(page) > 2 and 'km that could be compared' in page.inner_text('#pl-lead')
-    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('surveyed streets')")
+    choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('surveyed streets')")
     assert page.locator('#about-chania').is_hidden() and not page.problems
 
 def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit):
     p = next(p for p in ROWS if p['id'] == 'cha-2')
-    page = ready(visit()); page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
+    page = ready(visit()); choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
     page.fill('#q', p['street_name']); page.press('#q', 'Enter')
     page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=p['street_name'])
     card = page.inner_text('#card')
@@ -112,7 +113,7 @@ def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit
 @pytest.mark.parametrize('width', [360, 1280])
 def test_chania_is_all_greek_and_fits(visit, width):
     page = ready(visit(width, 780, locale='el-GR'))
-    page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Χανιά')")
+    choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Χανιά')")
     for mode in ('road', 'plan', 'walk'):
         page.click(f'#m-{mode}')
         assert not english(page) - {'CC', 'BY'}

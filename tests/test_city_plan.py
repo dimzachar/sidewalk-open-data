@@ -1,4 +1,5 @@
 """The data rules for the towns whose widths come only from the city plan: planned, never as the street is today."""
+from conftest import choose
 import csv, json, struct, sys, zipfile
 from pathlib import Path
 import pytest
@@ -86,7 +87,7 @@ def test_leaves_unclear_places_blank():
 # --- the page
 
 def opened(page, town='heraklion', name='Heraklion'):
-    page.click(f'#a-{town}'); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
+    choose(page, town); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
     return ready(page)
 
 PLACES = [('heraklion', 'Heraklion', 'tsp_pol_ot'), ('patras', 'Patras', 'gissrvweb.geopatras.gr/webapps/g-opengeodata/'), ('agrinio', 'Agrinio', 'agriniovec-tsp_pol_ot'), ('messolonghi', 'Messolonghi', 'mesvec-tsp_pol_ot')]
@@ -103,7 +104,7 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
     assert 'City plan, planned' in card and 'sidewalks included' in card and 'No current road or sidewalk width found' in card
     assert 'survey' not in card.lower() and 'Difference' not in card
     assert page.locator(f'#card a[href$="{source}"]').count() == 1 and page.locator('#card a[href*="dimosagn"]').count() == 0
-    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
+    choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
     assert page.locator('.views button:visible').count() == 6
     page.click('#m-plan')
     assert 'Wider than planned' in page.inner_text('#keys') and page.locator('#plan').is_visible() and not page.problems

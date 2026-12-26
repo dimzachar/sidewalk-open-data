@@ -24,8 +24,32 @@
   "en": "{w} km",
   "el": "{w} χλμ."},
  "area": {
-  "en": "Settlement",
-  "el": "Οικισμός"},
+  "en": "Town",
+  "el": "Πόλη ή οικισμός"},
+ "town.map": {
+  "en": "Map of Greece",
+  "el": "Χάρτης Ελλάδας"},
+ "town.close": {
+  "en": "Back to the streets",
+  "el": "Πίσω στους δρόμους"},
+ "town.whole": {
+  "en": "All of Greece",
+  "el": "Όλη η Ελλάδα"},
+ "town.today": {
+  "en": "Measured or surveyed widths",
+  "el": "Πλάτη από μέτρηση ή αποτύπωση"},
+ "town.planned": {
+  "en": "Planned widths only",
+  "el": "Μόνο προβλεπόμενα πλάτη"},
+ "town.several": {
+  "en": "Several towns: press to zoom in",
+  "el": "Πολλές πόλεις: πατήστε για μεγέθυνση"},
+ "town.many": {
+  "en": "{n} towns, zoom in: {names}",
+  "el": "{n} πόλεις, μεγέθυνση: {names}"},
+ "town.none": {
+  "en": "No town with that name is on the map.",
+  "el": "Καμία πόλη με αυτό το όνομα δεν υπάρχει στον χάρτη."},
  "area.agios-nikolaos": {
   "en": "Agios Nikolaos",
   "el": "Άγιος Νικόλαος"},

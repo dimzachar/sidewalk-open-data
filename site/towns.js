@@ -1,0 +1,138 @@
+/* Choosing a town: a search box, and a map of Greece with a mark for every town.
+   Both are made from towns.json and the town's name in text.json (area.<town>), so a new town needs nothing here. */
+const Towns = (() => {
+  const GREEK = 'αβγδεζηικλμνξοπρστυφω', LATIN = 'avgdeziiklmnxoprstyfo';
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ');
+  /** How a name sounds, so that Χανιά, Chania and Hania are one name, and so are Αιγάλεω, Aigaleo and Egaleo. */
+  const sound = s => plain(s).replace(/θ/g, 'th').replace(/χ/g, 'h').replace(/ψ/g, 'ps').replace(/[α-ω]/g, c => LATIN[GREEK.indexOf(c)]).replace(/ch/g, 'h').replace(/ph/g, 'f').replace(/ks/g, 'x').replace(/o[uy]/g, 'u')
+    .replace(/([ae])[uy]/g, '$1v').replace(/ai/g, 'e').replace(/[eo]i/g, 'i').replace(/y/g, 'i').replace(/nt/g, 'd').replace(/mp/g, 'b').replace(/gk/g, 'g').replace(/w/g, 'o').replace(/v/g, 'f').replace(/([a-z])\1+/g, '$1');
+  const words = s => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  /** Whether each typed word starts a word of one of the names. x is also a common way to type χ. */
+  function matches(typed, names) {
+    const starts = (q, n) => words(q).every(w => words(n).some(o => o.startsWith(w) || (w.length > 4 && o === w.replace(/n$/, '')))); // Iraklion is also Iraklio
+    return names.some(n => starts(plain(typed), plain(n)) || starts(sound(typed), sound(n)) || starts(sound(typed.replace(/x/gi, 'h')), sound(n)));
+  }
+  /** Where a town's mark goes: where its map starts, or the middle of its parts. */
+  function spot(t) {
+    const at = t.parts ? Object.values(t.parts).map(p => p[0]) : [t.start[0]];
+    return [0, 1].map(i => at.reduce((s, p) => s + p[i], 0) / at.length);
+  }
+  /** Marks closer than this many pixels become one, at the place of the first, so that every mark can be pressed. */
+  function groups(points, reach) {
+    const out = [];
+    for (const p of points) {
+      const g = out.find(g => Math.hypot(g[0].x - p.x, g[0].y - p.y) < reach);
+      if (g) g.push(p); else out.push([p]);
+    }
+    return out;
+  }
+
+  function panel({ towns, current, planned, T, both, esc, get, fault, open }) {
+    const $ = i => document.getElementById(i), box = $('town'), list = $('town-list');
+    const name = a => T('area.'+a), kind = a => (planned(a) ? 'planned' : 'today');
+    const all = () => Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang));
+    const pick = async a => { shut(); close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
+      box.value = name(a); await open(a); label(); };
+    const label = () => { box.dataset.town = current(); if (document.activeElement !== box || list.hidden) box.value = name(current()); };
+
+    // the search box, as a combobox: the arrow keys move in the list and the text field keeps the focus
+    let found = [], active = -1;
+    function shut() { list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); $('town-none').textContent = ''; }
+    function mark(i) {
+      active = i;
+      [...list.children].forEach((e, n) => e.setAttribute('aria-selected', n === i));
+      if (i < 0) return box.removeAttribute('aria-activedescendant');
+      box.setAttribute('aria-activedescendant', list.children[i].id); list.children[i].scrollIntoView({ block: 'nearest' });
+    }
+    function offer(typed) {
+      found = all().filter(a => matches(typed, both('area.'+a)));
+      list.innerHTML = found.map(a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${T('town.planned')}</span>` : ''}</span></li>`).join('');
+      list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
+      $('town-none').textContent = found.length ? '' : T('town.none');
+      mark(typed.trim() && found.length ? 0 : -1);
+    }
+    box.onfocus = () => box.select();
+    box.onclick = () => { if (list.hidden) { box.select(); offer(''); } };
+    box.oninput = () => offer(box.value);
+    box.onblur = () => { shut(); label(); };
+    box.onkeydown = e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (list.hidden) return offer('');
+        const n = found.length, by = e.key === 'ArrowDown' ? 1 : -1;
+        mark(active < 0 ? (by > 0 ? 0 : n - 1) : (active + by + n) % n);
+      } else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(found[active]); }
+      else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); shut(); box.value = name(current()); }
+    };
+    list.onmousedown = e => e.preventDefault(); // the field keeps the focus, so the list is still there for the click
+    list.onclick = e => { const o = e.target.closest('[data-town]'); if (o) pick(o.dataset.town); };
+
+    // the map of Greece lies over the street map while it is open
+    const HOME = [[34.8, 19.6], [41.8, 28.3]], REACH = matchMedia('(pointer:coarse)').matches ? 40 : 28; // a finger needs more room than a mouse
+    let map, marks, zoom;
+    function draw() {
+      const had = $('greece-map').contains(document.activeElement);
+      marks.clearLayers();
+      const points = all().map(a => ({ a, ...map.latLngToContainerPoint(spot(towns[a])) })), taken = [];
+      const sets = groups(points, REACH).map(g => ({ g, x: g[0].x, y: g[0].y }));
+      const hits = r => taken.some(o => r[0] < o[2] && o[0] < r[2] && r[1] < o[3] && o[1] < r[3]);
+      for (const s of sets) taken.push([s.x - 14, s.y - 14, s.x + 14, s.y + 14]);
+      for (const { g, x, y } of sets) {
+        const b = document.createElement('button'), one = g.length === 1, here = g.some(p => p.a === current());
+        b.className = 'spot'; if (here) b.setAttribute('aria-current', 'true');
+        if (one) {
+          b.dataset.town = g[0].a;
+          b.innerHTML = `<i class="mark ${kind(g[0].a)}"></i><span>${esc(name(g[0].a))}</span>`;
+          b.setAttribute('aria-label', name(g[0].a) + (planned(g[0].a) ? ', ' + T('town.planned') : ''));
+          b.onclick = () => pick(g[0].a);
+        } else {
+          b.innerHTML = `<i class="mark many">${g.length}</i>`;
+          b.setAttribute('aria-label', T('town.many', { n: g.length, names: g.map(p => name(p.a)).join(', ') }));
+          b.title = g.map(p => name(p.a)).join(', ');
+          b.onclick = () => map.fitBounds(g.map(p => spot(towns[p.a])), { padding: [70, 40], animate: false });
+        }
+        L.marker(map.containerPointToLatLng([x, y]), { keyboard: false, icon: L.divIcon({ html: b, className: '', iconSize: [REACH, REACH] }) }).addTo(marks);
+        // a name is written where it covers no other mark or name, and otherwise shows when the mark is pointed at
+        const text = b.querySelector('span');
+        if (text) {
+          const w = text.offsetWidth, size = map.getSize();
+          const sides = { right: [x + 15, y - 11, x + 17 + w, y + 11], left: [x - 17 - w, y - 11, x - 15, y + 11], below: [x - w / 2, y + 15, x + w / 2, y + 36], above: [x - w / 2, y - 36, x + w / 2, y - 15] };
+          const free = Object.keys(sides).find(k => { const r = sides[k]; return r[0] > 0 && r[2] < size.x && !hits(r); });
+          if (free) taken.push(sides[free]);
+          b.classList.add(free || 'hush');
+        }
+      }
+      if (had && !$('greece-map').contains(document.activeElement)) ($('greece-map').querySelector('.spot[aria-current]') || $('greece-map').querySelector('.spot'))?.focus();
+    }
+    const zoomer = () => { zoom?.remove(); zoom = L.control.zoom({ zoomInTitle: T('zoom.in'), zoomOutTitle: T('zoom.out') }).addTo(map); };
+    async function make() {
+      const shapes = await get('greece.json');
+      if (map) return;
+      map = L.map('greece-map', { zoomControl: false, zoomSnap: 0, zoomDelta: 1, zoomAnimation: false, maxZoom: 12, maxBounds: [[32, 16], [44, 32]], keyboard: false });
+      map.attributionControl.setPrefix('').addAttribution('Natural Earth');
+      marks = L.layerGroup().addTo(map); zoomer();
+      for (const o of shapes) L.geoJSON(o.g, { interactive: false, style: { className: 'land-' + o.k } }).addTo(map);
+      map.on('zoomend resize', draw);
+    }
+    function close(back) {
+      if ($('greece').hidden) return;
+      $('greece').hidden = true; $('map').inert = false; $('town-map').setAttribute('aria-expanded', 'false');
+      if (back) $('town-map').focus();
+    }
+    const whole = () => { map.setMinZoom(0); map.fitBounds(HOME, { animate: false }); map.setMinZoom(map.getZoom()); draw(); };
+    async function show() {
+      $('greece').hidden = false; $('map').inert = true; $('town-map').setAttribute('aria-expanded', 'true');
+      try { await make(); } catch (e) { fault(e, 'loading the map of Greece'); return close(true); }
+      if ($('greece').hidden) return;
+      map.invalidateSize(false); whole();
+      ($('greece-map').querySelector('.spot[aria-current]') || $('greece-map').querySelector('.spot')).focus();
+    }
+    $('town-map').onclick = () => ($('greece').hidden ? show() : close(true));
+    $('greece-close').onclick = () => close(true);
+    $('greece-all').onclick = whole;
+    $('greece').addEventListener('keydown', e => { if (e.key === 'Escape') close(true); });
+    label();
+    return { label, relabel() { label(); if (map) { zoomer(); if (!$('greece').hidden) draw(); } } };
+  }
+  return { matches, spot, groups, panel };
+})();

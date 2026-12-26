@@ -1,4 +1,5 @@
 """Chalandri: widths read from the municipality's sidewalk outlines, for one part of the municipality only."""
+from conftest import choose
 import csv, json
 from pathlib import Path
 import pytest
@@ -39,8 +40,8 @@ def test_unknown_stays_unknown():
     assert 'surveyed' not in TOWN and TOWN['views'] == ['walk'] and TOWN['tools'] == []
 
 def opened(visit, *size, **more):
-    page = ready(visit(*size, **more)); page.click('#a-chalandri')
-    page.wait_for_function("document.querySelector('#a-chalandri').getAttribute('aria-pressed') == 'true'")
+    page = ready(visit(*size, **more)); choose(page, 'chalandri')
+    page.wait_for_function("document.getElementById('town').dataset.town == 'chalandri'")
     return ready(page)
 
 def test_the_page_says_that_this_is_one_part_of_chalandri(visit):
