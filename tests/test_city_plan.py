@@ -1,4 +1,5 @@
 """The data rules for the towns whose widths come only from the city plan: planned, never as the street is today."""
+from conftest import choose
 import csv, json, struct, sys, zipfile
 from pathlib import Path
 import pytest
@@ -106,7 +107,7 @@ def test_leaves_unclear_places_blank():
 # --- the page
 
 def opened(page, town='heraklion', name='Heraklion'):
-    page.click(f'#a-{town}'); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
+    choose(page, town); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
     return ready(page)
 
 NOT_HELD = {'nikaia-rentis'}           # today's widths exist there, but their terms do not allow this use, so the page must not say none was found
@@ -129,7 +130,7 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
         about = page.locator('#about-planned')
         assert about.locator(f'a[href$="{source}"]').count() == 1 and name in about.inner_text() and '{' not in about.inner_text() + page.inner_text('#credits')
         assert not [n for t, n, _ in PLACES if t != town and n in about.inner_text()]
-    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
+    choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
     assert page.locator('.views button:visible').count() == 6
     page.click('#m-plan')
     assert 'Wider than planned' in page.inner_text('#keys') and page.locator('#plan').is_visible() and not page.problems

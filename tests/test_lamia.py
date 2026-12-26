@@ -1,4 +1,5 @@
 """Lamia: the classes of the accessibility plan on the right side of each street, and nothing the plan does not say."""
+from conftest import choose
 import csv, json
 from collections import Counter
 from pathlib import Path
@@ -68,7 +69,7 @@ def test_the_names_are_kept_apart_from_the_widths():
 # --- the page
 
 def open_lamia(page):
-    page.click('#a-lamia'); page.wait_for_function("/Lamia|Λαμίας/.test(document.getElementById('ttl').textContent)")
+    choose(page, 'lamia'); page.wait_for_function("/Lamia|Λαμίας/.test(document.getElementById('ttl').textContent)")
     return ready(page)
 
 def test_a_visitor_opens_lamia(visit):
@@ -81,7 +82,7 @@ def test_a_visitor_opens_lamia(visit):
     card = page.inner_text('#card')
     assert 'plan of June 2023' in card and 'not measured' in card and page.locator('#card a[href*="lamia.gr"]').count() == 1
     assert page.locator('#card dt:text-is("Road") + dd').inner_text() == 'No width found'
-    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
+    choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
     assert page.locator('.views button:visible').count() == 6 and not page.problems
 
 def test_a_street_of_lamia_is_found_by_name(visit):

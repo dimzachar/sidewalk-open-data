@@ -1,4 +1,5 @@
 """Athens: what the survey says and nothing more, and a page that loads one district at a time."""
+from conftest import choose
 import csv, json, re
 from collections import Counter
 from pathlib import Path
@@ -91,7 +92,7 @@ def test_a_blank_in_the_survey_is_not_a_missing_ramp_or_zebra():
 def test_a_visitor_opens_athens_and_changes_district(visit):
     page = ready(visit())
     asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
-    page.click('#a-athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
+    choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
     ready(page)
     assert 'athens-1.json' in asked and not [u for u in asked if re.match(r'athens-[2-7]|athens\.', u)]
     first = [p for p in ROWS if p['district'] == '1']
@@ -104,14 +105,14 @@ def test_a_visitor_opens_athens_and_changes_district(visit):
     assert page.locator('#keys .k').count() == 5 and colours(page) > 2
     page.select_option('#part', '6'); page.wait_for_function("document.getElementById('ttl').textContent.includes('district 6')")
     assert f"{share([p for p in ROWS if p['district'] == '6'])}%" in page.inner_text('#ttl') and page.url.endswith('#athens-6')
-    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
+    choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
     assert page.locator('.views button:visible').count() == 6 and page.locator('#sum').is_visible() and page.locator('#parts').is_hidden()
     assert not page.problems
 
 def test_condition_and_crossings_show_2022_and_leave_gaps_unknown(visit):
     page = ready(visit())
     asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
-    page.click('#a-athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
+    choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
     page.click('#m-cond')
     assert page.locator('#keys .k').count() == 7 and colours(page) > 4 and 'images of 2022' in page.inner_text('#cond')
     assert 'poor condition' in page.inner_text('#card') or 'fair condition' in page.inner_text('#card') or 'good condition' in page.inner_text('#card') or 'under works' in page.inner_text('#card')
@@ -130,13 +131,13 @@ def test_condition_and_crossings_show_2022_and_leave_gaps_unknown(visit):
     assert asked.count('athens-1-access.json') == 1 and asked.count('athens-3-access.json') == 1
     with page.expect_download() as d: page.click('#steps-save')
     assert Path(d.value.path()).read_bytes() == (ROOT / 'data/athens-access.geojson').read_bytes()
-    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('few').textContent.includes('Agios Nikolaos')")
+    choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('few').textContent.includes('Agios Nikolaos')")
     assert 'OpenStreetMap' in page.inner_text('#steps') and page.inner_text('#m-steps') == 'Steps, crossings' and page.locator('#m-cond').is_hidden()
     assert not page.problems
 
 def test_crossings_that_do_not_load_leave_the_view_as_it_was(visit):
     page = ready(visit(block='-access.json'))
-    page.click('#a-athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
+    choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
     page.click('#m-steps'); page.wait_for_function("document.getElementById('msg').textContent.includes('did not load')")
     assert page.get_attribute('#m-walk', 'aria-pressed') == 'true' and page.locator('#steps').is_hidden()
 
@@ -148,7 +149,7 @@ def test_a_street_is_found_in_any_district_and_town(visit):
     find('Κυδαθηναίων'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κυδαθηναίων')")
     find('Πλαστήρα'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Πλαστήρα')")
     find('Εργατικής Εστίας'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Εργατικής Εστίας')")
-    assert page.get_attribute('#a-agios-nikolaos', 'aria-pressed') == 'true' and not page.problems
+    assert page.get_attribute('#town', 'data-town') == 'agios-nikolaos' and not page.problems
 
 def test_a_link_opens_a_district_and_the_downloads_are_the_athens_data(visit):
     page = ready(visit())
@@ -160,13 +161,13 @@ def test_a_link_opens_a_district_and_the_downloads_are_the_athens_data(visit):
 
 def test_a_district_that_does_not_load_leaves_the_map_as_it_was(visit):
     page = ready(visit(block='athens-1.json'))
-    title = page.inner_text('#ttl'); page.click('#a-athens')
+    title = page.inner_text('#ttl'); choose(page, 'athens')
     page.wait_for_function("document.getElementById('msg').textContent.includes('did not load')")
-    assert page.inner_text('#ttl') == title and page.get_attribute('#a-agios-nikolaos', 'aria-pressed') == 'true'
+    assert page.inner_text('#ttl') == title and page.get_attribute('#town', 'data-town') == 'agios-nikolaos'
 
 def test_a_visitor_can_report_a_width_in_athens(visit, site):
     page = ready(visit(390, 844))
-    page.click('#a-athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
+    choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
     page.click('.rep summary'); page.fill('#rn', 'Athens test'); page.click('.rep form button')
     page.get_by_text('The report is saved').wait_for()
     assert site.sql('reports', "SELECT segment_id FROM reports WHERE note = 'Athens test'")[0]['segment_id'].startswith('ath-')
@@ -174,7 +175,7 @@ def test_a_visitor_can_report_a_width_in_athens(visit, site):
 @pytest.mark.parametrize('width', [360, 1280])
 def test_athens_is_all_greek_and_fits(visit, width):
     page = ready(visit(width, 780, locale='el-GR'))
-    page.click('#a-athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Αθήνας')")
+    choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Αθήνας')")
     for mode in ('road', 'cond', 'steps', 'walk'):
         page.click(f'#m-{mode}'); page.wait_for_function(f"document.getElementById('m-{mode}').getAttribute('aria-pressed') == 'true'"); ready(page)
         assert not english(page) - {'Walkable', 'Athens'}

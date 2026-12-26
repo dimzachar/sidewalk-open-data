@@ -1,4 +1,5 @@
 """Chania: exact widths from the municipality's mobility plan, checked against its other layers, and a page that shows them as such."""
+from conftest import choose
 import csv, json, re, sys
 from collections import Counter
 from pathlib import Path
@@ -114,18 +115,18 @@ def test_the_distance_between_facing_lines():
 
 def test_a_visitor_opens_chania(visit):
     page = ready(visit()); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
-    page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')"); ready(page)
+    choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')"); ready(page)
     assert 'chania.json' in asked and f'{share()}%' in page.inner_text('#ttl') and colours(page) > 4
     assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Roads', 'Against the plan', 'Ramps']
     assert page.locator('#sum').is_hidden() and page.locator('#walk').is_hidden() and page.locator('#about-chania').is_visible() and page.locator('#about-athens').is_hidden()
     page.click('#m-road'); assert colours(page) > 2
     page.click('#m-plan'); assert colours(page) > 2 and 'km that could be compared' in page.inner_text('#pl-lead')
-    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('surveyed streets')")
+    choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('surveyed streets')")
     assert page.locator('#about-chania').is_hidden() and not page.problems
 
 def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit):
     p = next(p for p in ROWS if p['id'] == 'cha-2')
-    page = ready(visit()); page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
+    page = ready(visit()); choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
     page.fill('#q', p['street_name']); page.press('#q', 'Enter')
     page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=p['street_name'])
     card = page.inner_text('#card')
@@ -136,10 +137,10 @@ def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit
     assert (f'{a:.2f} m' if a == b else f'{a:.2f}–{b:.2f} m') in card
 
 def opened(visit):
-    page = ready(visit()); page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
+    page = ready(visit()); choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
     return page
 
-def choose(page, name):
+def street(page, name):
     page.fill('#q', name); page.press('#q', 'Enter'); page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
     return page.inner_text('#card')
 
@@ -153,13 +154,13 @@ def test_ramps_show_the_rating_and_that_it_does_not_make_a_street_accessible(vis
     first = {}
     for p in ROWS: first.setdefault(p['street_name'], p['id'])
     with_adequate = {i for o in RAMPS if o['rating'] == 'adequate' for i in o['stretches']}
-    card = choose(page, next(s for s, i in first.items() if s and i in with_adequate))
+    card = street(page, next(s for s, i in first.items() if s and i in with_adequate))
     assert 'Ramp, rated adequate by the mobility plan' in card and 'does not mean that this street is accessible' in card
     any_ramp = {i for o in RAMPS for i in o['stretches']}
-    assert 'means unknown, not that there is none' in choose(page, next(s for s, i in first.items() if s and i not in any_ramp))
+    assert 'means unknown, not that there is none' in street(page, next(s for s, i in first.items() if s and i not in any_ramp))
     with page.expect_download() as d: page.click('#steps-save')
     assert Path(d.value.path()).read_bytes() == (ROOT / 'data/chania-access.geojson').read_bytes()
-    page.click('#a-athens'); page.wait_for_function("document.getElementById('few').textContent.includes('places to cross')")
+    choose(page, 'athens'); page.wait_for_function("document.getElementById('few').textContent.includes('places to cross')")
     assert page.inner_text('#steps-title') == 'Crossings and ramps' and 'Ramp in good condition' in page.inner_text('#keys') and not page.problems
 
 def test_a_card_says_where_left_and_right_are_not_confirmed(visit):
@@ -168,15 +169,15 @@ def test_a_card_says_where_left_and_right_are_not_confirmed(visit):
         kept.append(next(p for p in ROWS if p['side_check'] == state and p['survey_road_width_m'] and p['street_name'] and p['street_name'] not in [k['street_name'] for k in kept]))
     ids = {p['id'] for p in kept}       # only these four are sent, so that a search opens the right stretch of a long street
     page.route('**/chania.json', lambda r: r.fulfill(json=[p for p in r.fetch().json() if p['id'] in ids]))
-    page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
+    choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
     for p, words in zip(kept, ('The two sides may be swapped here', 'Which side is which is not confirmed', None, None)):
-        card = choose(page, p['street_name'])
+        card = street(page, p['street_name'])
         assert words in card if words else 'swapped' not in card, (p['id'], card)
 
 @pytest.mark.parametrize('width', [360, 1280])
 def test_chania_is_all_greek_and_fits(visit, width):
     page = ready(visit(width, 780, locale='el-GR'))
-    page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Χανιά')")
+    choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Χανιά')")
     for mode in ('road', 'plan', 'steps', 'walk'):
         page.click(f'#m-{mode}'); page.wait_for_function(f"document.getElementById('m-{mode}').getAttribute('aria-pressed') == 'true'"); ready(page)
         assert not english(page) - {'CC', 'BY'}

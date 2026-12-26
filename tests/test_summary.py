@@ -1,4 +1,5 @@
 """The town summaries and the printed pages: every figure recomputed from the dataset, with its unknown part beside it."""
+from conftest import choose
 import json, re
 from pathlib import Path
 import pytest
@@ -25,7 +26,7 @@ def printed(page, button):
 @pytest.mark.parametrize('town', ['agios-nikolaos', 'elounda'])
 def test_each_figure_is_of_what_was_read_and_shows_what_was_not(visit, town):
     page = ready(visit())
-    page.click(f'#a-{town}'); page.click('#sum summary')
+    choose(page, town); page.click('#sum summary')
     narrow, none, walks, school = page.locator('#sum-text ul.on > li').all_inner_texts()
     every = streets(town)
     for text, rows, bad in ((narrow, every, NARROW), (none, every, {'none'}), (school, [p for p in every if p['near_school']], NARROW)):
@@ -89,7 +90,7 @@ def test_a_street_that_was_not_surveyed_prints_as_unknown(visit):
 @pytest.mark.parametrize('town', ['agios-nikolaos', 'elounda'])
 def test_summary_and_paper_are_all_greek(visit, town):
     page = ready(visit(360, 780, locale='el-GR'))
-    page.click(f'#a-{town}'); page.click('#sum summary')
+    choose(page, town); page.click('#sum summary')
     assert not english(page) and page.evaluate('document.documentElement.scrollWidth') <= 360
     for button in ('#sum-print', '#street-print'):
         page.emulate_media(media='screen')

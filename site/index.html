@@ -9,7 +9,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--land);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px)}
-#map{height:100%;background:var(--land);z-index:0;font:inherit}
+#maps{height:100%;position:relative;z-index:0}#map{height:100%;background:var(--land);z-index:0;font:inherit}
 aside{height:100%;overflow-y:auto;padding:24px 22px 40px;border-left:1px solid var(--line)}
 h1{font-size:32px;line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}
 h2{font-size:20px;line-height:1.2;font-weight:800;margin:32px 0 8px}h3{font-size:22px;font-weight:800;line-height:1.15;margin:0}
@@ -28,7 +28,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 .un{border:1px dashed var(--soft);padding:10px 12px;margin:12px 0 0;font-size:15px}
 .go{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;line-height:1.35}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 4px}.seg button{border-radius:0;margin-left:-1px;padding:0 4px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}
-.views[hidden]{display:none}.towns{margin:0 0 18px}#parts .f{margin-top:0}#parts{margin-bottom:18px}.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px}
+.views[hidden]{display:none}#parts .f{margin-top:0}#parts{margin-bottom:18px}.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px}
 .views{font-size:15px}.views button{margin-top:-1px}
 .k i.pt{height:14px;width:14px;border:3px solid;border-radius:50%;justify-self:center}
 .dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 6px 0 0;vertical-align:-1px}.dot:not(:first-child){margin-left:14px}
@@ -37,7 +37,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 .b{display:flex;gap:10px;flex-wrap:wrap}.leaflet-container a{color:var(--ink)}.leaflet-control-attribution{background:var(--land)!important;color:var(--ink);font-size:13px}
 .leaflet-bar a{background:var(--land)!important;color:var(--ink)!important}.leaflet-control-scale-line{background:var(--land)!important;color:var(--ink)!important;text-shadow:none!important}#card{scroll-margin-top:12px}
 .leaflet-tooltip{font:600 14px Commissioner,sans-serif}
-@media(max-width:680px){html,body{height:auto}body{display:block}#map{height:42vh;position:sticky;top:0;z-index:2}#card{scroll-margin-top:calc(42vh + 12px)}aside{height:auto;border:0;border-top:1px solid var(--line);padding:20px 16px 40px}h1{font-size:30px}}
+@media(max-width:680px){html,body{height:auto}body{display:block}#maps{height:42vh;position:sticky;top:0;z-index:2}#card{scroll-margin-top:calc(42vh + 12px)}aside{height:auto;border:0;border-top:1px solid var(--line);padding:20px 16px 40px}h1{font-size:30px}}
 #walk{margin-top:18px;border-block:1px solid var(--line)}#walk summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}#walk ol{list-style:none;margin:0;padding:0}
 .wk-end{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.wk-end button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}
 #wk-tab{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;margin:12px 0}#wk-tab th{text-align:left;font-weight:400;padding:7px 8px 7px 0}#wk-tab td,#wk-tab thead th+th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:8px}#wk-tab thead th+th{white-space:normal;width:29%;font-size:13px;padding-left:4px;hyphens:auto}#wk-tab .cr td{white-space:normal}#wk-tab th,#wk-tab .cr td{overflow-wrap:anywhere}#wk-tab tr{border-bottom:1px solid var(--line)}#wk-tab thead th,#wk-tab .sum>*{font-weight:600}
@@ -49,11 +49,23 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 #paper table{width:100%;border-collapse:collapse;font-size:12px;margin:14px 0 8px}#paper th,#paper td{text-align:left;vertical-align:top;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}#paper tr,#paper li,#paper .x{break-inside:avoid}#paper li{margin-bottom:6px}#paper a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}@page{margin:16mm}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #lang{display:block;margin:-8px 0 8px auto;border:0;padding:0;text-decoration:underline}
+/* choosing a town */
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;position:relative}.pick+.s{margin:6px 0 12px}label[for=town]{margin-top:0}
+#town{font-weight:600}#town-list{position:absolute;z-index:3;top:calc(100% + 4px);left:0;right:0;max-height:min(340px,46vh);overflow-y:auto;margin:0;padding:4px 0;list-style:none;background:var(--land);border:1px solid var(--ink);border-radius:4px}#town-list[hidden]{display:none}
+#town-list li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 10px;align-items:center;min-height:44px;padding:5px 12px;line-height:1.3;cursor:pointer}#town-list li:hover{background:var(--bld)}#town-list li[aria-selected=true]{background:var(--ink);color:var(--land)}#town-list li[aria-selected=true] :is(.s,.mark){color:inherit}
+.mark{display:inline-grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;border:4px solid var(--ink);font:800 13px/1 Commissioner,sans-serif}.mark.today{background:currentColor;border-color:currentColor}.mark.planned{color:var(--planned);border-color:currentColor;background:var(--land)}.mark.many{width:26px;height:26px;border:2px solid var(--ink);border-radius:5px;background:var(--land);color:var(--ink)}
+#greece{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;background:var(--land)}#greece[hidden]{display:none}#greece-map{flex:1;min-height:0;z-index:0;background:var(--sea);font:inherit}
+#greece>.b{order:-1;padding:10px;gap:8px}#greece>p{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:10px;color:var(--ink)}#greece>p>span{display:inline-flex;align-items:center;gap:8px}#greece>p .many{width:20px;height:20px}
+.land-greece{fill:var(--land);fill-opacity:1;stroke:var(--soft);stroke-width:1}.land-around{fill:var(--bld);fill-opacity:.6;stroke:none}
+.spot{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:0;border:0;color:var(--ink)}.spot span{position:absolute;white-space:nowrap;font-weight:600;font-size:14px;line-height:1.4;padding:0 3px;border-radius:3px;text-shadow:0 0 2px var(--land),0 0 3px var(--land),0 0 4px var(--land)}.spot[aria-current] span{text-decoration:underline}
+.spot.right span,.spot.hush span{left:calc(50% + 12px)}.spot.left span{right:calc(50% + 12px)}.spot.below span{top:calc(50% + 13px)}.spot.above span{bottom:calc(50% + 13px)}.spot.hush span{visibility:hidden;background:var(--land)}.spot.hush:is(:hover,:focus-visible) span{visibility:visible}.leaflet-marker-icon:has(.spot:is(:hover,:focus-visible)){z-index:999!important}
+@media(max-width:680px){#maps:has(#greece:not([hidden])){height:82vh}#greece>p{gap:4px 14px;font-size:13px}}
 </style></head><body>
-<div id="map" role="application" data-t-aria-label="map"></div>
+<div id="maps"><div id="map" role="application" data-t-aria-label="map"></div>
+<section id="greece" data-t-aria-label="town.map" hidden><div id="greece-map"></div><div class="b"><button id="greece-close" data-t="town.close"></button><button id="greece-all" data-t="town.whole"></button></div><p class="s"><span><i class="mark today"></i><span data-t="town.today"></span></span><span><i class="mark planned"></i><span data-t="town.planned"></span></span><span><i class="mark many">2</i><span data-t="town.several"></span></span></p></section></div>
 <aside>
 <button id="lang" data-t="language.other"></button>
-<div class="seg towns" role="group" data-t-aria-label="area"><button id="a-agios-nikolaos" aria-pressed="true" data-t="area.agios-nikolaos"></button><button id="a-elounda" aria-pressed="false" data-t="area.elounda"></button><button id="a-athens" aria-pressed="false" data-t="area.athens"></button><button id="a-thessaloniki" aria-pressed="false" data-t="area.thessaloniki"></button><button id="a-piraeus" aria-pressed="false" data-t="area.piraeus"></button><button id="a-heraklion" aria-pressed="false" data-t="area.heraklion"></button><button id="a-chania" aria-pressed="false" data-t="area.chania"></button><button id="a-chalandri" aria-pressed="false" data-t="area.chalandri"></button><button id="a-lamia" aria-pressed="false" data-t="area.lamia"></button><button id="a-patras" aria-pressed="false" data-t="area.patras"></button><button id="a-agrinio" aria-pressed="false" data-t="area.agrinio"></button><button id="a-messolonghi" aria-pressed="false" data-t="area.messolonghi"></button><button id="a-kalamata" aria-pressed="false" data-t="area.kalamata"></button><button id="a-nikaia-rentis" aria-pressed="false" data-t="area.nikaia-rentis"></button><button id="a-ilion" aria-pressed="false" data-t="area.ilion"></button><button id="a-egaleo" aria-pressed="false" data-t="area.egaleo"></button><button id="a-agia-paraskevi" aria-pressed="false" data-t="area.agia-paraskevi"></button></div>
+<label class="f" for="town" data-t="area"></label><div class="pick"><input id="town" role="combobox" aria-expanded="false" aria-controls="town-list" aria-autocomplete="list" autocomplete="off" spellcheck="false"><button id="town-map" aria-expanded="false" aria-controls="greece" data-t="town.map"></button><ul id="town-list" role="listbox" data-t-aria-label="area" hidden></ul></div><p id="town-none" class="s" role="status"></p>
 <div id="parts" hidden><label class="f" for="part" data-t="part"></label><select id="part"></select></div>
 <h1 id="ttl" data-t="headline"></h1>
 <p><span id="lead" data-t="lead.crete"></span> <span id="share"></span></p>
@@ -217,6 +229,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="route.js"></script>
 <script src="summary.js"></script>
+<script src="towns.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
@@ -386,7 +399,7 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
  // what the page offers and says depends on what the town has data for
  const dress=()=>{const t=town(area);M.walk=WALK[t.walk_classes||'range'];M.plan=PLAN[alone(area)?'alone':'compared'];const at=marksOf(area);M.steps=ACCESS[at];$('m-steps').dataset.t=SEEN[at];$('m-steps').innerHTML=T($('m-steps').dataset.t);
   for(const n of ['title','unknown','from']){const e=$('steps-'+n);e.dataset.t='steps.'+n+'.'+at;e.innerHTML=T(e.dataset.t)}$('steps-save').href=(t.access||'access')+'.geojson';$('steps-save').download=t.access?t.access+'.geojson':'agios-nikolaos-steps-crossings.geojson';$('m-walk').parentNode.hidden=t.views.length<2;$('m-walk').parentNode.style.gridTemplateColumns=t.views.length%3?'repeat(2,minmax(0,1fr))':'';if(!t.views.includes(mode)){mode=t.views[0];for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==mode)}
-  for(const n in M)$('m-'+n).hidden=!t.views.includes(n);for(const n in towns){$('a-'+n).setAttribute('aria-pressed',n===area);$('about-'+towns[n].about).hidden=towns[n].about!==t.about}
+  for(const n in M)$('m-'+n).hidden=!t.views.includes(n);for(const n in towns)$('about-'+towns[n].about).hidden=towns[n].about!==t.about;choose.label();
   $('lead').dataset.t='lead.'+t.about;$('lead').innerHTML=T('lead.'+t.about);$('credits').dataset.t='take.credits.'+t.about;$('credits').innerHTML=T('take.credits.'+t.about,{blocks:blocks(t)});if(t.about=='planned'){$('from-planned').innerHTML=T('from.planned',{blocks:blocks(t)});$('note-planned').innerHTML=T('note.'+area)}
   for(const [i,e] of [['csv','csv'],['geo','geojson']]){$(i).href=`${t.download}.${e}`;$(i).download=`${t.file||'agios-nikolaos'}-widths.${e}`}
   $('walk').hidden=!can('routes');if(!can('routes'))$('walk').open=false;
@@ -397,7 +410,7 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
   say('');const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk.town(a);dress();full=allGaps=false;off.clear();head();sum();keys();rank();gaps();
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
   if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&map.getBounds().contains(s.l.getBounds()))?.p||segs.find(s=>s.p.street_name&&s.p.city_plan_street_width_m&&map.getBounds().contains(s.l.getBounds()))?.p||here[0]);else paint()}else paint();return true};
- for(const n in towns)$('a-'+n).onclick=()=>go(n);$('part').onchange=e=>go(area,0,e.target.value);
+ const choose=Towns.panel({towns,current:()=>area,planned:alone,T,both:k=>Object.values(TEXT[k]||{}),esc,get,fault:(e,at)=>{fault(e,at);say('not_loaded')},open:go});$('part').onchange=e=>go(area,0,e.target.value);
 
  const names=()=>{const all=town(area).parts?Object.keys(streets[area]||{}):segs.map(s=>s.p.street_name).filter(Boolean);$('names').innerHTML=[...new Set(all)].sort((a,b)=>a.localeCompare(b,'el')).map(n=>`<option value="${esc(n)}">`).join('')};names();
  const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');
@@ -410,7 +423,7 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
  const pub=()=>{$('pub').innerHTML=pw.widths.map((w,i)=>`<button class="go" id="p${i}" ${w.segments.length?'':'disabled'}><b>${esc(w.street)}</b>, <span style="color:var(--${w.status});font-weight:600">${T('pub.'+w.status)}</span> <span class="s">${esc(w.date)}</span><br>${[w.road_width&&T('pub.road',{w:rg(...w.road_width)}),w.plan_line_width&&T('pub.building_lines',{w:rg(...w.plan_line_width)}),w.sidewalk_left&&T('pub.walks',{a:w.sidewalk_left[1]===0?T('pub.none'):rg(...w.sidewalk_left),b:rg(...w.sidewalk_right)})].filter(Boolean).join(', ')}<br><span class="s">${esc(el(w.extent))}${w.segments.length?'':'. '+T('pub.off_map')}</span></button>`).join('');
  pw.widths.forEach((w,i)=>$('p'+i).onclick=()=>{const s=segs.find(s=>w.segments.some(x=>s.p.id.startsWith(x.slice(0,8))));if(s){show(s.p,2);$('card').scrollIntoView()}})};pub();
  const walk=Walk.panel({map,stretches:d,footpaths:fp.features.map(f=>({...f.properties,street_name:f.properties.name,footpath:true,xy:f.geometry.coordinates})),places:pl,crossings:ac.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates),town:area,esc,plain:nm,T,open:p=>{show(p);$('card').scrollIntoView()}});
- relabel=()=>{zoomer();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel()};
+ relabel=()=>{zoomer();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel();choose.relabel()};
  dress();map.setMaxBounds(town(area).bounds);say('');show(segs.find(s=>s.p.id.startsWith('0f377263')).p);
  const linked=/^#([a-z-]+?)(?:-(\d+))?$/.exec(location.hash);if(linked&&towns[linked[1]])await go(linked[1],0,linked[2]); // a link to a town, or to one part of it
  }catch(e){console.error(e);fault(e,'loading the map');say('not_loaded')}
