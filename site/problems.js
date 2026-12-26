@@ -29,8 +29,9 @@ const Problems = (() => {
           const n = await counters[e.id]();
           if (now !== turn) return; // another town meanwhile
           counts.set(e, n); draw(e);
-        } catch (x) { fault(x, 'counting ' + e.id); if (now !== turn) return; } // the list is still there, without a number
+        } catch (x) { if (now !== turn) return; fault(x, 'counting ' + e.id); } // the list is still there, without a number
         await new Promise(r => setTimeout(r)); // the map stays usable in between
+        if (now !== turn) return;
       }
     }
     // "toggle" does not bubble, so it is caught on its way down

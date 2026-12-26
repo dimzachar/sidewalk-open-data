@@ -46,6 +46,13 @@ def test_a_list_with_nothing_in_it_is_left_out(visit):
     choose(page, 'heraklion'); page.wait_for_function("document.getElementById('town').dataset.town === 'heraklion'"); ready(page)
     assert page.locator('#problems').is_hidden() and not page.problems       # planned widths only: no heading without a list
 
+def test_leaving_a_town_while_its_lists_are_counted_mixes_nothing_up(visit):
+    page = visit(); held = []; page.route('**/near-ramps.js', held.append); opened(page, 'athens-1')
+    while not held: page.wait_for_timeout(50)       # the count of Athens has come to the schools
+    choose(page, 'rafina'); page.wait_for_function("document.getElementById('town').dataset.town === 'rafina'"); ready(page); want = counted(page, 'find-ends')
+    held[0].continue_(); page.wait_for_timeout(500)
+    assert want['find-ends'] == '148 streets' == page.locator('#find-ends .n').text_content() and page.locator('#near-school').is_hidden() and not page.problems
+
 def test_a_view_that_is_a_list_opens_it_and_what_is_no_problem_stays_apart(visit):
     page = ready(visit())
     for view in ('fix', 'plan'): page.click(f'#m-{view}'); page.wait_for_function(f"v => {OPEN}.join() === v", arg=view); assert page.locator(f'#{view} .rk').first.is_visible()
