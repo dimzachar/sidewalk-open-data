@@ -17,7 +17,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/footpaths.geojson` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
-| `site/` | The map page. `text.json` holds the text that towns share, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, `priority.js` the "Fix first" list of the towns outside Agios Nikolaos, `summary.js` the town summaries and what is printed, and `towns.js` the town search and the map of Greece |
+| `site/` | The map page. Each script says at its top what it does. `text/<feature>.json` holds the text of one feature, in English and Greek, and `text.json` what features share |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
 | `docs/towns/`, `docs/planned-widths.md` | A page about each town, and one for what towns with only planned widths share |
 | `docs/mcp.md` | How to ask the data from Claude or from a program, with an example for a block in Athens |
@@ -26,7 +26,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 
 ## How a change goes online
 
-1. Each change is a pull request. GitHub builds the site and runs all the tests.
+1. Each change is a pull request. GitHub joins it with `master` as it is at that moment, builds the site and runs all the tests. A branch without a pull request is not tested.
 2. After a merge into `master` the tests run again, and only then does that same build go to Cloudflare. If a test fails or does not run, the site stays as it was.
 3. The deploy checks the live site, asks the MCP server for a street, and sends a test report, which it then deletes. If the new version is not healthy, it puts the version before it back.
 
@@ -40,6 +40,8 @@ playwright install chromium
 npm run build && npm run check && npm test && python -m pytest
 npm run dev
 ```
+
+The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares them between three machines (`SHARD=1/3`).
 
 ## What the live site tells us
 
@@ -82,6 +84,16 @@ For Athens, see the usage at the top of `scripts/build_athens.py`. For Lamia, ru
 
 Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` download the municipal layers themselves. `fetch_access.py` makes `access.geojson` and can be run on its own at any time.
 
+## Fast on a phone
+
+Most visitors have a phone and a mobile connection, so the page fetches only the town that is opened. `tests/test_speed.py` fails when the first download grows past its limits.
+
+- `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
+- `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
+- The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
+- Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
+- A town with too many streets for one file gets `parts`, as Athens has.
+
 ## Adding a town
 
 A town is a few files of its own. The site's shared files stay as they are, so several towns can be added at the same time.
@@ -113,6 +125,15 @@ Leave out `order`: the town then goes last in each list. A kind of width, class 
 - **A new town needs `open_data` in its file**: what it covers, its terms in both languages, its credit, and which source each kind of width comes from. Without it the build stops, so no town goes online without terms. A new width column needs a line in `WIDTHS` or `LEFT_OUT` in the script.
 - There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. That is Lamia today. `not stated` means that the source says nothing, not that the use is allowed.
 - Sums and differences made here (`today_street_width_*`, `plan_gap_*`) and the ranking are not in it.
+
+## Comparing towns
+
+`scripts/build_compare.py` writes [`/compare`](https://sidewalk-map.q2wz0v.workers.dev/compare) with every build: which towns have the largest share of street sides without a sidewalk, or with one that is too narrow. The rules are at the start of the script.
+
+- **Only towns measured in the same way are ranked together**: a survey of today's widths, of a whole town or of a centre, with at least 10 km of streets and half of the street sides read, in classes that split at the limit. Every other town is listed with the reason, never with a figure.
+- The limit is 1.5 m. A second list at 1.0 m is there for towns, such as Athens, whose classes do not split at 1.5 m.
+- Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
+- A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
 
 ## Reading another study
 

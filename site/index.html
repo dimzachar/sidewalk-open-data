@@ -1,7 +1,16 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-t="title"></title>
 <meta name="description" data-t-content="description">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap">
+<script>
+// Starts fetching the town in the address at once, while the rest of the page is still on its way. scripts/build_site.py puts the towns here.
+const TOWNS=__TOWNS__,LINK=/^#([a-z-]+?)(?:-(\d+))?(?:\/.*)?$/.exec(location.hash)||[],early={};
+const partOf=(a,n)=>{const p=TOWNS[a].parts;return p?p[n]?n:Object.keys(p)[0]:null};
+// the files of a town, or of one part of it
+const filesOf=(a,n)=>{const t=TOWNS[a];return t.file?{rows:t.file+(n?'-'+n:'')+'.json',text:`about-${a}.json`,...(n&&{streets:t.file+'-streets.json'}),...(t.names&&{names:t.names+'.json'})}:{rows:'segments.json',places:'places.json',access:'access.geojson',footpaths:'footpaths.geojson'}};
+{const a=TOWNS[LINK[1]]?LINK[1]:'agios-nikolaos';for(const u of ['published_widths.json',...Object.values(filesOf(a,partOf(a,LINK[2])))])(early[u]=fetch(u)).catch(()=>{})}
+</script>
+<link rel="preload" href="vendor/leaflet/leaflet.js" as="script">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
 :root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#12303c);--land:light-dark(#fbfbf2,#0d1c24);--bld:light-dark(#e6e2d3,#1d333d);--ink:light-dark(#13242e,#eaf2f0);--soft:light-dark(#4d5f69,#a5b8bf);--line:light-dark(#cfd3c8,#2b434e);
@@ -69,6 +78,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <div id="parts" hidden><label class="f" for="part" data-t="part"></label><select id="part"></select></div>
 <h1 id="ttl" data-t="headline"></h1>
 <p><span id="lead" data-t="lead.crete"></span> <span id="share"></span></p>
+<p><a href="compare" data-t="compare.link"></a></p>
 <p id="msg" class="s" role="status" data-t="loading"></p>
 <details id="sum"><summary data-t="sum.title"></summary><div id="sum-text"></div><button id="sum-print" data-t="sum.print"></button></details>
 <div class="seg views" role="group" data-t-aria-label="mode"><button id="m-walk" aria-pressed="true" data-t="mode.walk"></button><button id="m-cond" aria-pressed="false" data-t="mode.cond" hidden></button><button id="m-fix" aria-pressed="false" data-t="mode.fix"></button><button id="m-road" aria-pressed="false" data-t="mode.road"></button><button id="m-plan" aria-pressed="false" data-t="mode.plan"></button><button id="m-src" aria-pressed="false" data-t="mode.src"></button><button id="m-steps" aria-pressed="false" data-t="mode.steps"></button><button id="m-obstacles" aria-pressed="false" data-t="mode.obstacles"></button></div>
@@ -139,20 +149,23 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <section id="paper"></section>
 <script>
 const told=new Set,fault=(message,place)=>{message=String(message).slice(0,300);if(told.has(message)||told.size>4)return;told.add(message);fetch('api/fault',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({message,place})}).catch(()=>{})};
-addEventListener('error',e=>fault(e.message||'could not load '+(e.target.src||e.target.href),e.filename?`${e.filename.split('/').pop()||'page'}:${e.lineno}`:''),true);addEventListener('unhandledrejection',e=>fault(e.reason,'promise'));
+addEventListener('error',e=>e.target.rel=='stylesheet'&&e.target.media=='print'||fault(e.message||'could not load '+(e.target.src||e.target.href),e.filename?`${e.filename.split('/').pop()||'page'}:${e.lineno}`:''),true);addEventListener('unhandledrejection',e=>fault(e.reason,'promise'));
 </script>
 <script>
 // Every text is in text.json, in English and Greek. scripts/build_site.py puts that file here, and the English text in the page.
+// The texts of one town, except its name, come with the town, in about-<town>.json.
 const TEXT=__TEXT__;
 let lang=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en',relabel=()=>{};
 try{const l=localStorage.getItem('lang');if(l=='el'||l=='en')lang=l}catch{}
 const num=(v,d)=>{const s=d==null?String(v):v.toFixed(d);return lang=='el'?s.replace('.',','):s};
 const T=(key,v={})=>{const t=TEXT[key];if(!t){fault('no text for '+key,'text');return key.slice(key.indexOf('.')+1)}return t[lang].replace(/\{(\w+)\}/g,(_,k)=>typeof v[k]=='number'?num(v[k]):v[k])};
-const label=()=>{document.documentElement.lang=lang;document.getElementById('lang').lang=lang=='el'?'en':'el';for(const e of document.querySelectorAll('[data-t]'))e.innerHTML=T(e.dataset.t);
+const fill=at=>{for(const e of at.querySelectorAll('[data-t]'))e.innerHTML=T(e.dataset.t)},label=()=>{document.documentElement.lang=lang;document.getElementById('lang').lang=lang=='el'?'en':'el';fill(document);
  for(const a of ['aria-label','placeholder','content'])for(const e of document.querySelectorAll(`[data-t-${a}]`))e.setAttribute(a,T(e.getAttribute('data-t-'+a)))};label();
 document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{localStorage.setItem('lang',lang)}catch{}label();relabel()};
 </script>
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="draw.js"></script>
 <script src="route.js"></script>
 <script src="summary.js"></script>
 <script src="towns.js"></script>
@@ -161,8 +174,8 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),c.length>4?2:1)}):c[0]=='≥'?T('width.from',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
 const inClass=w=>w==null?null:w==0?'none':w<1?'<1.0':w<1.5?'1.0-1.5':w<=2.1?'1.5-2.1':w<=3?'2.1-3.0':'>3.0'; // a width measured in metres is coloured by the class it falls in
-const exact=(p,d)=>[p[`survey_sidewalk_${d}_min_m`],p[`survey_sidewalk_${d}_max_m`]]; // the narrowest and the widest point, and the narrowest gives the colour
-const sd=p=>['left','right'].map(d=>p[`survey_sidewalk_${d}_class_m`]??(exact(p,d)[0]===0&&exact(p,d)[1]?'<1.0':inClass(p[`outline_sidewalk_${d}_width_m`]??p[`basemap_sidewalk_${d}_m`]??exact(p,d)[0]))); // a sidewalk that is missing only in places is not "none"
+const ENDS={left:['survey_sidewalk_left_min_m','survey_sidewalk_left_max_m'],right:['survey_sidewalk_right_min_m','survey_sidewalk_right_max_m']},exact=(p,d)=>[p[ENDS[d][0]],p[ENDS[d][1]]]; // the narrowest and the widest point, and the narrowest gives the colour
+const sideOf=(p,c,o,b,d)=>{if(p[c]!=null)return p[c];const [least,most]=exact(p,d);return least===0&&most?'<1.0':inClass(p[o]??p[b]??least)},sd=p=>[sideOf(p,'survey_sidewalk_left_class_m','outline_sidewalk_left_width_m','basemap_sidewalk_left_m','left'),sideOf(p,'survey_sidewalk_right_class_m','outline_sidewalk_right_width_m','basemap_sidewalk_right_m','right')]; // a sidewalk that is missing only in places is not "none"
 // the width left at the narrowest obstacle on each side, where the source measured it
 const left=p=>['left','right'].map(d=>p[`survey_at_obstacles_${d}_m`]),atObstacle=w=>w==null?w:w==0?'0':w<1?'<1.0':w<1.5?'1.0-1.5':'>=1.5';
 const states=p=>[p.survey_sidewalk_left_condition,p.survey_sidewalk_right_condition];
@@ -197,14 +210,14 @@ const span=(a,b)=>a==null?T('width.under',{w:num(b,1)}):b==null?T('width.over',{
 const WHY={school:2,health:2,bus_stop:1,main:1},skip=new Set,has=(p,k)=>k=='main'?p.main_road:p['near_'+k];
 const pts=(p,off=skip)=>p.need_level?p.need_level+Object.keys(WHY).reduce((s,k)=>s+(!off.has(k)&&has(p,k)?WHY[k]:0),0):0;
 const good=p=>p.outline_road_width_m&&['agrees','not surveyed'].includes(p.outline_check);const rw=p=>{const w=good(p)?p.outline_road_width_m:p.survey_road_width_m||p.basemap_road_width_m;const c=w=>w<5.5?'<5.5':w<=7.5?'5.5-7.5':w<=11?'7.5-11':'>11',a=p.survey_road_width_min_m,b=p.survey_road_width_max_m;return w?c(w):a&&c(a)==c(b)?c(a):p.survey_road_class_m};
-let mode='walk',area='agios-nikolaos',towns={},part=null;const town=a=>towns[a]||{},can=t=>(town(area).tools||[]).includes(t);
+let mode='walk',area='agios-nikolaos',part=null;const towns=TOWNS;const town=a=>towns[a]||{},can=t=>(town(area).tools||[]).includes(t);
 const css=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 const map=L.map('map',{zoomControl:false,preferCanvas:true,zoomSnap:.5,minZoom:13,maxZoom:20}).setView([35.1903,25.7163],17);
 map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Overture Maps');
 L.control.scale({imperial:false}).addTo(map);
 for(const [n,z] of [['base',300],['roads',400]]){map.createPane(n).style.zIndex=z}
-const rb=L.canvas({pane:'base',padding:.4}),rr=L.canvas({pane:'roads',padding:.4,tolerance:7});
-const off=new Set;let segs=[],base=[],sel,src={},greek={};
+const rb=new Draw.Shapes({pane:'base',padding:.4}).addTo(map),rr=new Draw.Streets({pane:'roads',padding:.4,tolerance:7}).addTo(map);
+const off=new Set;let segs=[],sel,src={},greek={};
 const rg=(a,b)=>a==null?null:m(a===b?num(a,2):`${num(a,2)}–${num(b,2)}`);
 let zoom;const zoomer=()=>{zoom?.remove();zoom=L.control.zoom({zoomInTitle:T('zoom.in'),zoomOutTitle:T('zoom.out')}).addTo(map)};zoomer();
 const say=k=>{const e=$('msg');if(k){e.dataset.t=k;e.textContent=T(k)}else{delete e.dataset.t;e.textContent=''}};
@@ -212,14 +225,19 @@ const el=t=>lang=='el'&&greek[t]||t,road=p=>esc(p.street_name||T('card.unnamed')
 const keyOf=v=>M[mode].find(k=>k[2].includes(v??'?'))[0];
 const what=o=>o.rating?'ramp_'+o.rating:o.source=='athens'?o.kind=='ramp'?'ramp_'+o.condition:'ramps_'+(o.ramps||'unknown'):o.kind=='crossing'?o.markings=='marked'?'marked':'crossing':o.kind=='kerb'?o.kerb=='raised'?'raised':'low':o.kind,keyOf2=o=>M.steps.find(k=>k[2].includes(what(o)))[0];
 const tell=o=>(o.rating?[T('tell.ramp'),T('ramp_rating.'+o.rating)]:o.source=='athens'?o.kind=='ramp'?[T('tell.ramp'),T('ramp_state.'+o.condition),o.turning_space&&T('turning.'+o.turning_space)]:[T('place_kind.'+o.place),T('ramps.'+(o.ramps||'unknown')),T('zebra.'+(o.markings||'unknown'))]:o.kind=='steps'?[T('tell.steps'),o.step_count&&T('tell.count',{n:o.step_count}),o.handrail&&T('handrail.'+o.handrail),o.ramp&&T('ramp.'+o.ramp)]:o.kind=='crossing'?[T('tell.crossing'),T('markings.'+(o.markings||'unclear'))]:[o.kind=='kerb'?T('kerb.'+o.kerb):T('tell.guide_path')]).filter(Boolean).join(', ');
-let acc=[],spots=[];function paint(){const c={};for(const k of M[mode])c[k[0]]=css(k[0]);const ink=css('ink'),sea=css('sea'),bl=css('bld'),land=css('land'),f=Math.max(.55,Math.min(2.2,(map.getZoom()-12.5)/4)); // lines grow with the zoom
- acc.forEach(({o,l})=>{const k=keyOf2(o),on=mode=='steps'&&!off.has(k),pt=l instanceof L.CircleMarker,ring=o.kind=='kerb'||o.kind=='ramp';if(!on)return l.remove();l.addTo(map).setStyle({color:css(k),opacity:1,weight:o.kind=='ramp'?1.8*f:pt?3:o.kind=='steps'||o.source=='athens'&&k!='unknown'?6:2.5,...(pt?{fillColor:k=='w4'?css(k):land,fillOpacity:ring?0:1,...(o.kind=='ramp'?{radius:2.2*f}:{})}:{})})});
- spots.forEach(({m,o})=>{const on=mode=='fix'&&!skip.has(o.kind);m.setStyle({radius:o.kind=='bus_stop'?4:7,color:land,weight:2,fillColor:o.kind=='bus_stop'?css('planned'):o.kind=='school'?ink:css('ped'),opacity:on?1:0,fillOpacity:on?1:0});if(!on)m.closeTooltip()});
- base.forEach(l=>l.setStyle({fillColor:l.k=='water'?sea:l.k=='pier'?land:bl}));
- segs.forEach(({p,l,a,b})=>{const s=p===sel,two=sided()&&(a||b),k=mode=='steps'?'unknown':keyOf(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);
-  const show=s||(!two&&!off.has(k));
-  l.setStyle({color:s?ink:two?land:c[k],opacity:s?(two?.35:1):two?.01:show?1:0,weight:(s?(two?9:7):two?7:k=='unknown'?1.5:4)*f});
-  for(const [x,v] of [[a,sides(p)[0]],[b,sides(p)[1]]])if(x){const q=sided()?keyOf(v):'';x.setStyle({color:c[q]||ink,opacity:sided()&&!off.has(q)?1:0,weight:(s?3.4:2.3)*f})}})}
+// lines grow with the zoom
+const thick=z=>Math.max(.55,Math.min(2.2,(z-12.5)/4));
+let acc=[],spots=[];function paint(){const c={};for(const n of ['ink','sea','bld','land','planned','ped',...M[mode].map(k=>k[0]),...M.steps.map(k=>k[0])])c[n]??=css(n);const {ink,land}=c,f=thick(map.getZoom());
+ acc.forEach(a=>{const {o}=a,k=keyOf2(o),on=mode=='steps'&&!off.has(k);if(!on){if(a.made)a.l.remove();return}const l=a.l,pt=l instanceof L.CircleMarker,ring=o.kind=='kerb'||o.kind=='ramp';l.addTo(map).setStyle({color:c[k],opacity:1,weight:o.kind=='ramp'?1.8*f:pt?3:o.kind=='steps'||o.source=='athens'&&k!='unknown'?6:2.5,...(pt?{fillColor:k=='w4'?c[k]:land,fillOpacity:ring?0:1,...(o.kind=='ramp'?{radius:2.2*f}:{})}:{})})});
+ spots.forEach(({m,o})=>{if(mode!='fix'||skip.has(o.kind))return m.remove();m.addTo(map).setStyle({radius:o.kind=='bus_stop'?4:7,color:land,weight:2,fillColor:o.kind=='bus_stop'?c.planned:o.kind=='school'?ink:c.ped,opacity:1,fillOpacity:1})});
+ rb.style({water:c.sea,pier:land,buildings:c.bld});
+ // three lines for each stretch: the street, and its left and right sidewalk
+ const key=new Map(M[mode].flatMap(k=>k[2].map(v=>[v,k[0]]))),at=v=>key.get(v??'?'),halves=sided(),looks=[],look={},as=(n,w,o=1)=>look[n+w+o]||=[c[n],w,o];
+ segs.forEach(({p},i)=>{const s=p===sel,two=halves&&(rr.has(i,1)||rr.has(i,2)),v=two?sides(p):[];
+  if(two)looks.push(s?as('ink',9,.35):null);
+  else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',7):off.has(k)?null:as(k,k=='unknown'?1.5:4))}
+  for(const d of [0,1])looks.push(two&&rr.has(i,d+1)&&!off.has(at(v[d]))?as(at(v[d]),s?3.4:2.3):null)});
+ rr.style(looks,thick)}
 const blocks=t=>{const S=src[t.source];return S?`<a href="${esc(S.url)}">${esc(el(S.title))}</a>`:''};
 const from=S=>`${T('source')} <a href="${esc(S.url)}">${esc(el(S.title))}</a>`;
 function cross(p,k){const g=f=>[p[`${k}_${f}_min_m`],p[`${k}_${f}_max_m`]],r=g('road_width'),a=g('sidewalk_left'),b=g('sidewalk_right'),pl=g('plan_line_width');
@@ -246,7 +264,7 @@ function survey(p){if(outlined(p))return basemap(p)||edges(p);if(p.survey_road_w
 function against(p){const a=p.plan_gap_min_m,b=p.plan_gap_max_m,d=(a,b)=>b==null?T('plan.at_least',{w:num(a,1)}):span(a,b),s=p.plan_state;
  const t=s=='narrower'?T('plan.narrower',{w:d(a,b)}):s=='wider'?T('plan.wider',{w:d(-b,a==null?null:-a)}):T('plan.'+s);
  return `${p.today_basis?`<dt>${T('plan.today')}</dt><dd>${span(p.today_street_width_min_m,p.today_street_width_max_m)} (${T('today.'+p.today_basis)})</dd>`:''}<dt>${T('plan.difference')}</dt><dd>${t}</dd>`}
-function city(p){const w=p.outline_road_width_m,c=p.city_plan_street_width_m,h=p.thesis_2009_road_width_m,own=alone(p.settlement),maps=own?from(src[town(p.settlement).source]):`<a href="${esc(town(p.settlement).maps||'https://gis.dimosagn.gr/')}">${T('city_maps')}</a>`;
+function city(p){const w=p.outline_road_width_m,c=p.city_plan_street_width_m,h=p.thesis_2009_road_width_m,own=alone(p.settlement),maps=own?from(src[town(p.settlement).source]||{url:town(p.settlement).layer,title:T('city_layer')}):`<a href="${esc(town(p.settlement).maps||'https://gis.dimosagn.gr/')}">${T('city_maps')}</a>`;
  return (w?`<div style="--c:var(--outline)"><p class="t">${T('outline')}</p><dl style="margin-top:4px"><dt>${T('road')}</dt><dd>${m(num(w,1))}</dd></dl><p class="s">${T('outline.'+p.outline_check)} ${maps}</p></div>`:'')
  +(c?`<div style="--c:var(--planned)"><p class="t">${T('city_plan')}</p><dl style="margin-top:4px"><dt>${T('city_plan.whole')}</dt><dd>${T('city_plan.width',{w:num(c,1)})}</dd>${own?'':against(p)}</dl><p class="s">${T('city_plan.note')} ${maps}</p></div>`:'')
  +(h?`<div style="--c:var(--osm)"><p class="t">${T('thesis')}</p><dl style="margin-top:4px"><dt>${T('road')}</dt><dd>${m(num(h,1))}${p.thesis_2009_note?', '+T('thesis_note.'+p.thesis_2009_note):''}</dd></dl><p class="s"><a href="https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323">${T('thesis.link')}</a>. ${T('thesis.wide')}</p></div>`:'')}
@@ -275,26 +293,37 @@ function show(p,fly){const f=p===sel&&$('card').querySelector('form'),typed=f&&f
  +(p.best_evidence=='unknown'?`<div class="un">${(town(p.settlement).partly?T('card.not_held'):T('card.nothing'))}</div>`:'')
  +`<dl><dt>${T('clear')}</dt><dd>${T(left(p).some(w=>w!=null)?'clear.obstacles':'clear.none')}</dd><dt>${T('confidence')}</dt><dd>${T('confidence.'+(p.confidence||'none'))}</dd>${p.osm_way?`<dt>${T('osm.line')}</dt><dd><a href="https://www.openstreetmap.org/way/${esc(p.osm_way)}">OpenStreetMap</a>${p.osm_last_edit?', '+T('osm.edited',{date:esc(p.osm_last_edit)}):''}</dd>`:''}</dl>`+report(p)+`${can('summary')?`<button id="street-print">${T(p.street_name?'paper.print':'paper.print_one')}</button>`:''}`;
  if(typed){const f=$('card').querySelector('form');[f.part.value,f.width.value,f.note.value,f.parentNode.open]=typed}
- if(fly){const all=segs.filter(s=>fly===2?s.p===p:s.p.street_name===p.street_name&&s.p.settlement===p.settlement);map.fitBounds(L.featureGroup(all.map(s=>s.l)).getBounds().pad(.4),{maxZoom:18.5})}
+ if(fly){const all=segs.filter(s=>fly===2?s.p===p:s.p.street_name===p.street_name&&s.p.settlement===p.settlement);map.fitBounds(L.latLngBounds(all.flatMap(s=>s.p.xy.map(c=>[c[1],c[0]]))).pad(.4),{maxZoom:18.5})}
  paint()}
-const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
+const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));if(!r.ok)throw Error(u);return Data.unpack(await r.json())};
 (async()=>{try{
- const [b,d,pw,pl,ac,fp,tw]=await Promise.all(['base.json','segments.json','published_widths.json','places.json','access.geojson','footpaths.geojson','towns.json'].map(get));src=pw.sources;towns=tw;
+ const pw=await get('published_widths.json');src=pw.sources;
  greek=Object.fromEntries([...Object.values(src).map(s=>[s.title,s.title_el]),...pw.widths.flatMap(w=>[[w.note,w.note_el],[w.extent,w.extent_el]])]);
- base=b.map(o=>{const l=L.geoJSON(o.g,{pane:'base',renderer:rb,interactive:false,style:{stroke:false,fillOpacity:1}}).addTo(map);l.k=o.k;return l});
- const drawn=rows=>rows.map(p=>{const ln=(xy,o)=>L.polyline(xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',lineCap:'butt',...o}).addTo(map),l=ln(p.xy,{});l.on('click',()=>{show(p);$('card').scrollIntoView()});l.bindTooltip(()=>road(p),{sticky:true});return{p,l,a:p.xl&&ln(p.xl,{interactive:false}),b:p.xr&&ln(p.xr,{interactive:false})}});segs=drawn(d);const sets={'':segs};let set='',streets={};
- // a town with its own file is fetched when it is opened, and only what is open stays on the map
+ const crete={rows:[],footpaths:[],places:[],crossings:[]}; // filled when Agios Nikolaos or Elounda is opened
+ // a stretch and its Leaflet layer. A town has thousands, so ask for l only of the few that need one
+ class Stretch{#l;constructor(p){this.p=p}get l(){if(!this.#l){const p=this.p;this.#l=L.polyline(p.xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',opacity:0}).on('click',()=>{show(p);$('card').scrollIntoView()}).bindTooltip(()=>road(p),{sticky:true})}return this.#l}}
+ const sets={};let set=null,streets={};
+ // only the town that is open is on the map, and each file is fetched when it is first needed
  const setOf=(a,n)=>town(a).file?town(a).file+(n?'-'+n:''):'';
- const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const got=await Promise.all([get(k+'.json'),n&&!streets[a]&&get(t.file+'-streets.json'),t.names&&get(t.names+'.json')]);if(got[1])streets[a]=got[1];if(got[2])for(const p of got[0])p.street_name=got[2][p.id];sets[k]||=got[0]} // some towns keep the names in a file of their own
+ const learn=x=>{Object.assign(TEXT,x.text);if(x.html&&!$('about-'+x.about)){$('about-planned').insertAdjacentHTML('beforebegin',x.html);fill($('about-'+x.about))}};
+ const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const u=filesOf(a,n),got={};if(streets[a])delete u.streets;await Promise.all(Object.keys(u).map(async w=>{got[w]=await get(u[w])}));
+   if(!sets[k]){if(got.text)learn(got.text);if(got.streets)streets[a]=got.streets;if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
+    if(!k)settle(got);sets[k]=got.rows}}
   if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
   if(mode=='fix'&&t.file&&!placed[k]){const near=t.places?await get(t.places+'.json'):null;placed[k]=Priority.prepare(sets[k].map(s=>s.p||s),near,{sides:sd,onFoot});dots[k]=dotted(placed[k].spots)}
   return k};
- const swap=k=>{if(k===set)return;for(const s of segs)for(const l of [s.l,s.a,s.b])l?.remove();set=k;segs=sets[k]=sets[k][0]?.l?sets[k]:drawn(sets[k]);for(const s of segs)for(const l of [s.l,s.a,s.b])l?.addTo(map);ownMarks();names()};
- const placed={},ownMarks=()=>{const near=dots[set]||[];if(near!==spots){for(const{m}of spots)m.remove();spots=near;for(const{m}of spots)m.addTo(map)}const now=marked[set]||[];if(now===acc)return;for(const {l} of acc)l.remove();acc=now};
- const marks=F=>F.map(({properties:o,geometry:g})=>{const st={renderer:rr,pane:'roads'},l=(g.type=='Point'?L.circleMarker([g.coordinates[1],g.coordinates[0]],{...st,radius:o.kind=='kerb'?9:o.kind=='ramp'?4:5}):L.polyline(L.GeoJSON.coordsToLatLngs(g.coordinates,g.type=='LineString'?0:1),{...st,lineCap:'butt'}));
-  l.bindTooltip(()=>tell(o),{sticky:true});l.on('click',()=>{const s=segs.find(s=>s.p.id===o.stretches[0]);if(s){show(s.p);$('card').scrollIntoView()}});return{o,l}});
- const marked={'':acc=marks(ac.features)};
- const dotted=a=>a.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'});m.bindTooltip(()=>mode=='fix'&&!skip.has(o.kind)?esc(place(o.name)):'');return{m,o}}),dots={'':dotted(pl)};spots=dots[''];for(const{m}of spots)m.addTo(map);
+ const settle=({rows,places,access,footpaths})=>{crete.rows.push(...rows);crete.places.push(...places);crete.footpaths.push(...footpaths.features.map(f=>({...f.properties,street_name:f.properties.name,footpath:true,xy:f.geometry.coordinates})));
+  crete.crossings.push(...access.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates));marked['']=marks(access.features);
+  dots['']=dotted(places);
+  setTimeout(async()=>{try{rb.put(await get('base.json'));paint()}catch(e){fault(e,'loading the map')}},0)}; // the buildings are a backdrop, so the streets go first
+ const swap=k=>{if(k===set)return;set=k;segs=sets[k]=sets[k][0]?.p?sets[k]:sets[k].map(p=>new Stretch(p));rr.put(segs);ownMarks();names()};
+ const placed={},dots={},dotted=a=>a.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'});m.bindTooltip(()=>esc(place(o.name)));return{m,o}});
+ const ownMarks=()=>{const near=dots[set]||[];if(near!==spots){for(const {m} of spots)m.remove();spots=near}const now=marked[set]||[];if(now===acc)return;for(const a of acc)if(a.made)a.l.remove();acc=now};
+ // the crossings, steps and ramps, each with a layer made when it is first shown
+ const marks=F=>F.map(({properties:o,geometry:g})=>({o,made:null,get l(){return this.made||=mark(o,g)}}));
+ const mark=(o,g)=>{const st={renderer:rr,pane:'roads'},l=(g.type=='Point'?L.circleMarker([g.coordinates[1],g.coordinates[0]],{...st,radius:o.kind=='kerb'?9:o.kind=='ramp'?4:5}):L.polyline(L.GeoJSON.coordsToLatLngs(g.coordinates,g.type=='LineString'?0:1),{...st,lineCap:'butt'}));
+  l.bindTooltip(()=>tell(o),{sticky:true});l.on('click',()=>{const s=segs.find(s=>s.p.id===o.stretches[0]);if(s){show(s.p);$('card').scrollIntoView()}});return l};
+ const marked={};
  const len=a=>a.reduce((s,p)=>s+p.length_m,0);let here=[];const km=f=>len(here.filter(f))/1000;
  const head=()=>{here=segs.map(s=>s.p).filter(p=>p.settlement===area);
   if(alone(area)){$('ttl').textContent=T('headline.'+area);$('share').textContent=T('share.planned',{n:num(km(p=>p.city_plan_street_width_m),1),all:num(km(()=>1),1)});return}
@@ -326,24 +355,26 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
   $('gaps').innerHTML=(R.length?`<p class="s">${T('plan.list')}</p>`:'')+(allGaps?R:R.slice(0,12)).map((o,i)=>`<button class="go rk" data-n="${esc(o.n)}"><span>${i+1}</span><span><b>${esc(o.n)}</b><br><span class="s">${T('plan.along',{n:Math.round(len(o.x)),all:Math.round(o.l)})}</span></span><span>${m(num(o.s,1))}</span></button>`).join('')+(R.length>12?`<button id="moregaps" style="margin-top:12px">${allGaps?T('rank.first'):T('rank.all',{n:R.length})}</button>`:'');
   $('gaps').querySelectorAll('.rk').forEach(b=>b.onclick=()=>{show(nar.filter(p=>p.street_name===b.dataset.n).sort((a,b)=>b.plan_gap_min_m-a.plan_gap_min_m)[0],1);$('card').scrollIntoView()});
   if($('moregaps'))$('moregaps').onclick=()=>{allGaps=!allGaps;gaps()}};
- for(const k in WHY)$('r-'+k).onclick=e=>{skip.has(k)?skip.delete(k):skip.add(k);e.currentTarget.setAttribute('aria-pressed',!skip.has(k));rank();show(sel)};
- for(const m in M)$('m-'+m).onclick=async()=>{const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]||m=='fix'&&town(area).file&&!placed[set]){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,m=='fix'?'loading places':'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded')}return}if(mode!=m||set!=at)return;say('')}ownMarks();off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();show(sel)};head();keys();
- const tools={T,num,esc,nice,cross,road,place,outline:good,top:rows=>order(rows,new Set).R},sum=()=>{$('sum').hidden=!can('summary');if(can('summary'))$('sum-text').innerHTML=Summary.town(tools,area,here)};sum();
- $('sum-print').onclick=()=>Summary.print(tools,Summary.town(tools,area,here));$('card').addEventListener('click',e=>{if(e.target.id=='street-print')Summary.print(tools,Summary.street(tools,sel,d))});
+ for(const k in WHY)$('r-'+k).onclick=e=>{skip.has(k)?skip.delete(k):skip.add(k);e.currentTarget.setAttribute('aria-pressed',!skip.has(k));if(sel){rank();show(sel)}};
+ for(const m in M)$('m-'+m).onclick=async()=>{if(set===null)return;const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]||m=='fix'&&town(area).file&&!placed[set]){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,m=='fix'?'loading places':'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded')}return}if(mode!=m||set!=at)return;say('')}ownMarks();off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();show(sel)};
+ const tools={T,num,esc,nice,cross,road,place,outline:good,top:rows=>order(rows,new Set).R},sum=()=>{$('sum').hidden=!can('summary');if(can('summary'))$('sum-text').innerHTML=Summary.town(tools,area,here)};
+ $('sum-print').onclick=()=>Summary.print(tools,Summary.town(tools,area,here));$('card').addEventListener('click',e=>{if(e.target.id=='street-print')Summary.print(tools,Summary.street(tools,sel,crete.rows))});
  // what the page offers and says depends on what the town has data for
  const dress=()=>{const t=town(area);M.walk=WALK[t.walk_classes||'range'];M.plan=PLAN[alone(area)?'alone':'compared'];const at=marksOf(area);M.steps=ACCESS[at];M.fix=t.file?Priority.keys(widths(area),{T,nice}):FIX;$('no-fix').hidden=!alone(area);$('m-steps').dataset.t=SEEN[at];$('m-steps').innerHTML=T($('m-steps').dataset.t);
   for(const n of ['title','unknown','from']){const e=$('steps-'+n);e.dataset.t='steps.'+n+'.'+at;e.innerHTML=T(e.dataset.t)}$('steps-save').href=(t.access||'access')+'.geojson';$('steps-save').download=t.access?t.access+'.geojson':'agios-nikolaos-steps-crossings.geojson';$('m-walk').parentNode.hidden=t.views.length<2;$('m-walk').parentNode.style.gridTemplateColumns=t.views.length%3?'repeat(2,minmax(0,1fr))':'';if(!t.views.includes(mode)){mode=t.views[0];for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==mode)}
-  for(const n in M)$('m-'+n).hidden=!t.views.includes(n);for(const n in towns)$('about-'+towns[n].about).hidden=towns[n].about!==t.about;choose.label();
+  for(const n in M)$('m-'+n).hidden=!t.views.includes(n);for(const n in towns){const e=$('about-'+towns[n].about);if(e)e.hidden=towns[n].about!==t.about}choose.label();
   $('lead').dataset.t='lead.'+t.about;$('lead').innerHTML=T('lead.'+t.about);$('credits').dataset.t='take.credits.'+t.about;$('credits').innerHTML=T('take.credits.'+t.about,{blocks:blocks(t)});if(t.about=='planned'){$('from-planned').innerHTML=T('from.planned',{blocks:blocks(t)});$('note-planned').innerHTML=T('note.'+area)}
   for(const [i,e] of [['csv','csv'],['geo','geojson']]){$(i).href=`${t.download}.${e}`;$(i).download=`${t.file||'agios-nikolaos'}-widths.${e}`}
   $('walk').hidden=!can('routes');if(!can('routes'))$('walk').open=false;
   $('parts').hidden=!t.parts;if(t.parts)$('part').innerHTML=Object.keys(t.parts).map(n=>`<option value="${n}"${n===part?' selected':''}>${T('part.'+area+'.'+n)}</option>`).join('')};
- let asked=0;go=async(a,stay,n)=>{const t=town(a),turn=++asked;n=t.parts?t.parts[n]?n:(a===area&&part)||Object.keys(t.parts)[0]:null;if(!sets[setOf(a,n)])say('loading');
+ const inside=p=>{const b=map.getBounds();return p.xy.every(c=>b.contains([c[1],c[0]]))};
+ let asked=0;go=async(a,stay,n,home)=>{const t=town(a),turn=++asked;n=partOf(a,t.parts?.[n]?n:a===area&&part);if(!sets[setOf(a,n)])say('loading');
   let k;try{do k=await open(a,n);while(mode=='fix'&&t.file&&!placed[k])}catch(e){fault(e,'loading '+a);if(turn===asked){say('not_loaded');if(town(area).parts)$('part').value=part}return false}
   if(turn!==asked)return false; // the visitor chose another place meanwhile
   say('');const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk.town(a);dress();full=allGaps=false;off.clear();head();sum();keys();rank();gaps();
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
-  if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&map.getBounds().contains(s.l.getBounds()))?.p||segs.find(s=>s.p.street_name&&s.p.city_plan_street_width_m&&map.getBounds().contains(s.l.getBounds()))?.p||here[0]);else paint()}else paint();return true};
+  if(home)show(segs.find(s=>s.p.id.startsWith('0f377263')).p);
+  else if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));if(moved)show(segs.find(s=>s.p.street_name&&s.p.settlement===a&&sd(s.p).every(Boolean)&&inside(s.p))?.p||segs.find(s=>s.p.street_name&&s.p.city_plan_street_width_m&&inside(s.p))?.p||here[0]);else paint()}else paint();return true};
  const choose=Towns.panel({towns,current:()=>area,planned:alone,T,both:k=>Object.values(TEXT[k]||{}),esc,get,fault:(e,at)=>{fault(e,at);say('not_loaded')},open:go});$('part').onchange=e=>go(area,0,e.target.value);
 
  const names=()=>{const all=town(area).parts?Object.keys(streets[area]||{}):segs.map(s=>s.p.street_name).filter(Boolean);$('names').innerHTML=[...new Set(all)].sort((a,b)=>a.localeCompare(b,'el')).map(n=>`<option value="${esc(n)}">`).join('')};names();
@@ -352,14 +383,16 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
  const find=async()=>{const q=nm($('q').value.trim());if(q.length<3)return;const at=()=>{const hs=segs.filter(s=>s.p.street_name&&nm(s.p.street_name).includes(q));return hs.find(s=>nm(s.p.street_name)===q&&s.p.settlement===area)||hs.find(s=>s.p.settlement===area)||hs[0]};
   let h=at();for(const a of [area,...Object.keys(towns).filter(a=>a!==area)]){if(h)break;const t=town(a);
    if(t.parts){try{streets[a]||=await get(t.file+'-streets.json')}catch(e){fault(e,'loading the streets of '+a);continue}const all=Object.keys(streets[a]),n=all.find(n=>nm(n)===q)||all.find(n=>nm(n).includes(q));if(n&&await go(a,1,streets[a][n][0]))h=at()}
-   else if(setOf(a)!==set&&(sets[setOf(a)]||[]).some(s=>nm((s.p||s).street_name||'').includes(q))&&await go(a,1))h=at()}
+   else if(!t.file&&!sets['']){try{await open(a)}catch(e){fault(e,'loading '+a);continue}}
+   if(!t.parts&&setOf(a)!==set&&(sets[setOf(a)]||[]).some(s=>nm((s.p||s).street_name||'').includes(q))&&await go(a,1))h=at()}
   say(h?'':'find.none');if(h){show(h.p,1);$('card').scrollIntoView()}};$('q').onchange=find;$('q').onkeydown=e=>{if(e.key=='Enter')find()};
  const pub=()=>{$('pub').innerHTML=pw.widths.map((w,i)=>`<button class="go" id="p${i}" ${w.segments.length?'':'disabled'}><b>${esc(w.street)}</b>, <span style="color:var(--${w.status});font-weight:600">${T('pub.'+w.status)}</span> <span class="s">${esc(w.date)}</span><br>${[w.road_width&&T('pub.road',{w:rg(...w.road_width)}),w.plan_line_width&&T('pub.building_lines',{w:rg(...w.plan_line_width)}),w.sidewalk_left&&T('pub.walks',{a:w.sidewalk_left[1]===0?T('pub.none'):rg(...w.sidewalk_left),b:rg(...w.sidewalk_right)})].filter(Boolean).join(', ')}<br><span class="s">${esc(el(w.extent))}${w.segments.length?'':'. '+T('pub.off_map')}</span></button>`).join('');
  pw.widths.forEach((w,i)=>$('p'+i).onclick=()=>{const s=segs.find(s=>w.segments.some(x=>s.p.id.startsWith(x.slice(0,8))));if(s){show(s.p,2);$('card').scrollIntoView()}})};pub();
- const walk=Walk.panel({map,stretches:d,footpaths:fp.features.map(f=>({...f.properties,street_name:f.properties.name,footpath:true,xy:f.geometry.coordinates})),places:pl,crossings:ac.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates),town:area,esc,plain:nm,T,open:p=>{show(p);$('card').scrollIntoView()}});
- relabel=()=>{zoomer();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel();choose.relabel()};
- dress();map.setMaxBounds(town(area).bounds);say('');show(segs.find(s=>s.p.id.startsWith('0f377263')).p);
- const linked=/^#([a-z-]+?)(?:-(\d+))?$/.exec(location.hash);if(linked&&towns[linked[1]])await go(linked[1],0,linked[2]); // a link to a town, or to one part of it
+ const walk=Walk.panel({map,stretches:crete.rows,footpaths:crete.footpaths,places:crete.places,crossings:crete.crossings,town:area,esc,plain:nm,T,open:p=>{show(p);$('card').scrollIntoView()}});
+ relabel=()=>{zoomer();if(!sel)return choose.relabel();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel();choose.relabel()};
+ const home=()=>go('agios-nikolaos',0,null,1),linked=towns[LINK[1]]&&LINK[1]!='agios-nikolaos';
+ if(!linked)await home();
+ else if(!await go(LINK[1],0,LINK[2])&&set===null&&asked===1&&await home())say('not_loaded'); // a link to a town, or to one part of it
  }catch(e){console.error(e);fault(e,'loading the map');say('not_loaded')}
 })();
 map.on('zoomend',paint);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

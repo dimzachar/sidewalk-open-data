@@ -480,8 +480,23 @@
   "municipality_el": "Παύλος Μελάς",
   "regional_unit": "Thessaloniki",
   "population_2021": 99969,
-  "status": "unreachable",
+  "status": "ready",
   "sources": [
+   {
+    "title": "Σταυρούπολη Γενικά, Δήμος Παύλου Μελά",
+    "url": "https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer",
+    "page": null,
+    "kind": "base map",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "2016-08",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "Stavroupoli only. Kerbs, a few fences, buildings and city blocks as lines, no width numbers. Widths were measured on them. On the map since 2026-12-26: 99 km of streets, road width on 45 km, a sidewalk on 9.3 km of street sides."
+   },
    {
     "title": "Παραδοτέο Π.2, Σχέδιο Αστικής Προσβασιμότητας",
     "url": "https://pavlosmelas.gr/paradoteo-sap-pavlosmelas/",
@@ -508,8 +523,23 @@
   "municipality_el": "Καλαμαριά",
   "regional_unit": "Thessaloniki",
   "population_2021": 92238,
-  "status": "unreachable",
+  "status": "ready",
   "sources": [
+   {
+    "title": "Τοπογραφικό Υπόβαθρο, Δήμος Καλαμαριάς",
+    "url": "https://services8.arcgis.com/5IrPMaiHYysccvch/arcgis/rest/services/%CE%A4%CE%BF%CF%80%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8C_%CE%A5%CF%80%CF%8C%CE%B2%CE%B1%CE%B8%CF%81%CE%BF/FeatureServer",
+    "page": null,
+    "kind": "base map",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "2020-06",
+    "terms": "free to use, no licence named",
+    "checked": "opened",
+    "note": "Kerbs, yard walls and buildings as lines, no width numbers. Widths were measured on them. On the map since 2026-12-26: 152 km of streets, road width on 92 km, a sidewalk on 81.5 km of street sides."
+   },
    {
     "title": "Σχέδιο Αστικής Προσβασιμότητας, completed 2026",
     "url": "https://kalamaria.gr/oloklirosi_sap_26/",
@@ -958,10 +988,12 @@
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
-   "traffic study data of 18-5-2020 and sidewalk quantities of 2018 on www.orestiada.gr (both failed to open)",
+   "traffic study data of 18-5-2020 and sidewalk quantities of 2018: www.orestiada.gr sends both to orestiada.gr, which this search could not open",
    "sidewalk regulation, read as text: no measured widths"
   ],
-  "needs_host": [],
+  "needs_host": [
+   "orestiada.gr"
+  ],
   "checked_on": "2026-12-26"
  },
  {
@@ -1002,22 +1034,22 @@
   "municipality_el": "Γρεβενά",
   "regional_unit": "Grevena",
   "population_2021": 21440,
-  "status": "to open",
+  "status": "summary only",
   "sources": [
    {
     "title": "Mobility plan, Π.2 «Ανάλυση υφιστάμενης κατάστασης», v.4",
     "url": "https://dimosgrevenon.gr/attachments/article/2566/Π.2.%20ΑΝΑΛΥΣΗ%20ΥΦΙΣΤΑΜΕΝΗΣ%20ΚΑΤΑΣΤΑΣΗΣ%20v.4.pdf",
-    "page": "41-43, 71, 77-79",
+    "page": "40-43, 70, 77-79",
     "kind": "mobility plan",
     "covers": [
      "carriageway",
      "sidewalk"
     ],
-    "form": "unknown",
+    "form": "text",
     "date": "2019-11",
     "terms": "none found",
-    "checked": "page read",
-    "note": "Table 8, pages 41-43: 41 street sections with a carriageway class (over 12 m, 6 to 12 m, under 6 m). Map 10, page 71: sidewalks and pedestrian streets. Page 77: 65% of sidewalks up to 1.5 m, 29% from 1.5 to 2.05 m, 6% wider. By Project4. File not opened here."
+    "checked": "opened",
+    "note": "Table 8, pages 41-43: 41 street sections with one of three road classes (over 12 m, 6 to 12 m, under 6 m). Page 40 calls it a macroscopic look at the network, so nothing was measured. Map 10, page 70, shows only which streets were walked, with no widths. Page 78: 65% of sidewalks up to 1.5 m, 29% from 1.5 to 2.05 m, 6% wider, for the whole centre and not per street. By Project4. Not on the map: no street has a sidewalk width."
    }
   ],
   "looked_at": [
@@ -1028,10 +1060,7 @@
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
   ],
-  "needs_host": [
-   "dimosgrevenon.gr",
-   "www.dimosgrevenon.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
