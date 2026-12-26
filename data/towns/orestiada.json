@@ -1,0 +1,135 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Orestiada",
+  "el": "της Ορεστιάδας"
+ },
+ "map": {
+  "file": "orestiada",
+  "start": [
+   [
+    41.503,
+    26.53
+   ],
+   15
+  ],
+  "bounds": [
+   [
+    41.48,
+    26.508
+   ],
+   [
+    41.52,
+    26.548
+   ]
+  ],
+  "views": [
+   "walk"
+  ],
+  "walk_classes": "to_165",
+  "surveyed": "undated",
+  "tools": [],
+  "about": "orestiada",
+  "source": "orestiada",
+  "download": "orestiada"
+ },
+ "text": {
+  "area.orestiada": {
+   "en": "Orestiada",
+   "el": "Ορεστιάδα"
+  },
+  "headline.orestiada": {
+   "en": "On the routes surveyed in Orestiada, {n}% of sidewalks are 1.65 m wide or less, or missing",
+   "el": "Στις διαδρομές της Ορεστιάδας που αποτυπώθηκαν, το {n}% των πεζοδρομίων έχει πλάτος έως 1,65 μ. ή λείπει"
+  },
+  "lead.orestiada": {
+   "en": "The widths come from the site survey for the municipality’s accessibility plan of 2023. It covers the walking routes the plan proposes, not the whole town, and mostly one side of each street. Expect other streets to be narrower.",
+   "el": "Τα πλάτη προέρχονται από την επιτόπια αποτύπωση για το Σχέδιο Αστικής Προσβασιμότητας (ΣΑΠ) του δήμου, του 2023. Καλύπτει τις διαδρομές που προτείνει το σχέδιο και όχι όλη την πόλη, και κυρίως τη μία πλευρά κάθε δρόμου. Οι υπόλοιποι δρόμοι είναι πιθανό να έχουν στενότερα πεζοδρόμια."
+  },
+  "from.orestiada": {
+   "en": "<b><a href=\"https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf\">Accessibility plan, Municipality of Orestiada</a>, August 2023, by Lever Development Consultants.</b> The last page links to <a href=\"https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I\">the map of the survey</a>, which has one line for each sidewalk, with its width class. No reuse terms are stated, so the source is credited and only the widths are used.",
+   "el": "<b><a href=\"https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf\">ΣΑΠ Δήμου Ορεστιάδας</a>, Αύγουστος 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε.</b> Η τελευταία σελίδα οδηγεί στον <a href=\"https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I\">χάρτη της αποτύπωσης</a>, που έχει μία γραμμή για κάθε πεζοδρόμιο, με την κατηγορία πλάτους του. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+  },
+  "read.orestiada_part": {
+   "en": "<b>Only the plan’s routes were surveyed</b>, about 11 km of sidewalks. A sidewalk without a class here is unknown, not missing.",
+   "el": "<b>Αποτυπώθηκαν μόνο οι διαδρομές του σχεδίου</b>, περίπου 11 χλμ. πεζοδρομίων. Ένα πεζοδρόμιο χωρίς κατηγορία εδώ είναι άγνωστο, δεν σημαίνει ότι λείπει."
+  },
+  "read.orestiada_classes": {
+   "en": "<b>The class 1–1.65 m has 1.50 m inside it.</b> A sidewalk of that class can be under or over 1.50 m wide.",
+   "el": "<b>Η κατηγορία 1–1,65 μ. περιέχει το 1,50 μ.</b> Ένα πεζοδρόμιο αυτής της κατηγορίας μπορεί να έχει πλάτος κάτω ή πάνω από 1,50 μ."
+  },
+  "read.orestiada_side": {
+   "en": "<b>The side of the street comes from the map.</b> Each line of the survey runs a few metres to one side of a street, and its class was given to that side.",
+   "el": "<b>Η πλευρά του δρόμου προκύπτει από τον χάρτη.</b> Κάθε γραμμή της αποτύπωσης βρίσκεται λίγα μέτρα στη μία πλευρά ενός δρόμου, και η κατηγορία της δόθηκε σε αυτή την πλευρά."
+  },
+  "read.orestiada_missing": {
+   "en": "<b>Unknown for Orestiada on this map:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για την Ορεστιάδα σε αυτόν τον χάρτη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
+  },
+  "take.credits.orestiada": {
+   "en": "Widths: Municipality of Orestiada, accessibility plan, 2023, by Lever Development Consultants, joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Ορεστιάδας, ΣΑΠ, 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε., ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.orestiada",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.orestiada_part",
+   "read.orestiada_classes",
+   "read.orestiada_side",
+   "read.orestiada_missing"
+  ]
+ },
+ "sources": {
+  "orestiada": {
+   "title": "Accessibility plan of the Municipality of Orestiada, map of the site survey",
+   "title_el": "ΣΑΠ Δήμου Ορεστιάδας, χάρτης της επιτόπιας αποτύπωσης",
+   "url": "https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I",
+   "published": "2023-08"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The walking routes of the plan, about 11 km of sidewalks, mostly one side of each street. The rest of the town is not covered.",
+    "el": "Οι διαδρομές του σχεδίου, περίπου 11 χλμ. πεζοδρομίων, κυρίως στη μία πλευρά κάθε δρόμου. Η υπόλοιπη πόλη δεν καλύπτεται."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The map, the plan and the site state no reuse terms. Only the width classes are used, with credit.",
+    "el": "Ο χάρτης, το σχέδιο και ο ιστότοπος δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Orestiada, accessibility plan, 2023, by Lever Development Consultants. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Ορεστιάδας, ΣΑΠ, 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "orestiada-survey"
+   }
+  },
+  "sources": {
+   "orestiada-survey": {
+    "from": "orestiada",
+    "method": {
+     "en": "Width classes from the map of the plan’s site survey, one line per sidewalk, given to the side of the street each line lies on. The day of the survey is not stated.",
+     "el": "Κατηγορίες πλάτους από τον χάρτη της επιτόπιας αποτύπωσης του σχεδίου, με μία γραμμή ανά πεζοδρόμιο, που δόθηκαν στην πλευρά του δρόμου όπου βρίσκεται κάθε γραμμή. Η ημέρα της αποτύπωσης δεν αναφέρεται."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Orestiada accessibility plan": "https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf"
+ }
+}

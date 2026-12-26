@@ -979,8 +979,37 @@
   "municipality_el": "Ορεστιάδα",
   "regional_unit": "Evros",
   "population_2021": 31694,
-  "status": "nothing found",
-  "sources": [],
+  "status": "ready",
+  "sources": [
+   {
+    "title": "Accessibility plan 2023: map of the site survey, linked from the presentation of the proposed routes",
+    "url": "https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I",
+    "page": "link on PDF page 24 of old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf",
+    "kind": "accessibility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "data",
+    "date": "2023-08",
+    "terms": "none stated",
+    "checked": "opened",
+    "note": "289 lines, one per surveyed sidewalk; 168 have a width class: none, 0-1, 1-1.65, 1.65-2.05 or over 2.05 m. Also condition of the paving, ramps, and whether street furniture gets in the way."
+   },
+   {
+    "title": "Quantities for building sidewalks, 2018",
+    "url": "https://old.orestiada.gr/wp-content/uploads/2019/08/08PrometriseisPezodromia2018_signed.pdf",
+    "page": "1-67",
+    "kind": "other",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2018",
+    "terms": "none stated",
+    "checked": "opened",
+    "note": "Length and width in metres of about 60 short stretches, mostly 10 to 60 m, to be repaved or built, named by block and streets. Not used: it is a building project, and the stretches are too short for a street."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.orestiada.gr/notices/diavoulefsi-gia-tin-ekponisi-tou-sxediou-astikis-prosvasimotitas-s-a-p-tou-dimou-mas/ (says sidewalk widths were recorded in the field; values not published there)",
@@ -988,12 +1017,11 @@
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
-   "traffic study data of 18-5-2020 and sidewalk quantities of 2018: www.orestiada.gr sends both to orestiada.gr, which this search could not open",
-   "sidewalk regulation, read as text: no measured widths"
+   "sidewalk regulation, read as text: no measured widths",
+   "traffic study data of 18-5-2020 on old.orestiada.gr: a call for tenders, asks for sidewalk widths and gives none",
+   "design of 2026 for Vasileos Konstantinou, Evripidou and Konstantinoupoleos: new sidewalks of about 3.5 m, planned"
   ],
-  "needs_host": [
-   "orestiada.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
