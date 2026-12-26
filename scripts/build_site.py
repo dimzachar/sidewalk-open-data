@@ -2,7 +2,7 @@
 Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replaces out_dir)
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
 """
-import html, json, os, re, shutil, sys
+import html, json, multiprocessing, os, re, shutil, sys
 import build_compare, build_open_data, build_search, build_walk, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
@@ -11,6 +11,8 @@ from shapely.geometry import LineString
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(PAGE, OUT, ignore=shutil.ignore_patterns('text'))      # the texts go into the page
+# the same widths for every town in one format, for other people's programs. It takes as long as all the rest, so it runs beside it
+open_data=multiprocessing.get_context('fork').Process(target=build_open_data.build,args=(DATA,PAGE,OUT));open_data.start()
 def packed(x):
     """A stretch as the page reads it: what is known, its line, and a line for each sidewalk that has a width or a condition."""
     p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date') and not re.fullmatch('basemap_.*_readings',k)}
@@ -89,5 +91,6 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.js
     json.dump(town_files.pages(DATA), f)      # what the nightly checks open
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
-build_open_data.build(DATA, PAGE, OUT)      # the same widths for every town in one format, for other people's programs
+open_data.join()
+if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
