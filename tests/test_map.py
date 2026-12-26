@@ -1,33 +1,9 @@
 """Open the built site in a browser and use it."""
-import json, os, re
+import json, re
 from pathlib import Path
-import pytest
-from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).parent.parent / '_site'
 TEXT = json.loads((SITE.parent / 'site/text.json').read_text(encoding='utf8'))
-
-@pytest.fixture(scope='session')
-def browser():
-    with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
-        yield b
-        b.close()
-
-@pytest.fixture
-def visit(browser, site):
-    """Open the page. Only the site's own files may load, so the test proves that the map needs nobody else's server."""
-    contexts, url = [], site.url
-    def go(width=1280, height=800, block=None, locale='en-GB'):
-        c = browser.new_context(viewport={'width': width, 'height': height}, locale=locale); contexts.append(c)
-        page = c.new_page(); page.problems = []
-        page.on('pageerror', lambda e: page.problems.append(str(e)))
-        page.on('response', lambda r: r.status >= 400 and page.problems.append(f'{r.status} {r.url}'))
-        page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) and not (block and block in r.request.url) else r.abort())
-        page.goto(url)
-        return page
-    yield go
-    for c in contexts: c.close()
 
 def ready(page):
     page.wait_for_function("!document.getElementById('msg').dataset.t", timeout=30000)
