@@ -1,5 +1,5 @@
 """Athens: what the survey says and nothing more, and a page that loads one district at a time."""
-from conftest import choose, find, views
+from conftest import choose, find, views, details, tap
 import csv, json, re
 import town_files
 from collections import Counter
@@ -100,7 +100,7 @@ def test_a_visitor_opens_athens_and_changes_district(visit):
     assert f'{share(first)}%' in page.inner_text('#ttl') and colours(page) > 4
     assert {'walk', 'cond', 'fix', 'road', 'steps'} <= views(page) and page.inner_text('#m-steps') == 'Crossings, ramps'
     assert page.locator('#walk').is_visible() and page.locator('#about-crete').is_hidden()
-    card = page.inner_text('#card')
+    card = details(page)
     assert 'Surveyed from street images, 2022' in card and 'kerb to kerb' in card and 'April 2020' not in card and 'not measured' in card
     page.click('#m-road')
     assert page.locator('#keys .k').count() == 5 and colours(page) > 2
@@ -116,7 +116,7 @@ def test_condition_and_crossings_show_2022_and_leave_gaps_unknown(visit):
     choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
     page.click('#m-cond'); ready(page)
     assert page.locator('#keys .k').count() == 7 and colours(page) > 4 and 'images of 2022' in page.inner_text('#cond')
-    assert 'poor condition' in page.inner_text('#card') or 'fair condition' in page.inner_text('#card') or 'good condition' in page.inner_text('#card') or 'under works' in page.inner_text('#card')
+    assert 'poor condition' in details(page) or 'fair condition' in details(page) or 'good condition' in details(page) or 'under works' in details(page)
     assert not [u for u in asked if 'access' in u]          # crossings are fetched only by a visitor who asks for them
     def shows(part):
         page.wait_for_function(f"document.getElementById('few').textContent.includes('district {part}')"); ready(page)
@@ -144,17 +144,18 @@ def test_crossings_that_do_not_load_leave_the_view_as_it_was(visit):
 
 def test_a_street_is_found_in_any_district_and_town(visit):
     page = ready(visit())
-    find(page, 'Φωκίωνος Νέγρη'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Φωκίωνος Νέγρη')")
+    find(page, 'Φωκίωνος Νέγρη'); page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Φωκίωνος Νέγρη')")
     assert page.input_value('#part') == '6'
-    find(page, 'Κυδαθηναίων'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κυδαθηναίων')")
-    find(page, 'Πλαστήρα'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Πλαστήρα')")
-    find(page, 'Εργατικής Εστίας'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Εργατικής Εστίας')")
+    find(page, 'Κυδαθηναίων'); page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Κυδαθηναίων')")
+    find(page, 'Πλαστήρα'); page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Πλαστήρα')")
+    find(page, 'Εργατικής Εστίας'); page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Εργατικής Εστίας')")
     assert page.get_attribute('#town', 'data-town') == 'agios-nikolaos' and not page.problems
 
 def test_a_link_opens_a_district_and_the_downloads_are_the_athens_data(visit):
     page = ready(visit())
     page.goto('about:blank'); page.goto(page.site + '#athens-4')
     page.wait_for_function("document.getElementById('ttl').textContent.includes('district 4')")
+    page.click('#g-sources > summary')
     for button, name in (('#csv', 'athens.csv'), ('#geo', 'athens.geojson')):
         with page.expect_download() as d: page.click(button)
         assert Path(d.value.path()).read_bytes() == (ROOT / 'data' / name).read_bytes()
@@ -168,7 +169,7 @@ def test_a_district_that_does_not_load_leaves_the_map_as_it_was(visit):
 def test_a_visitor_can_report_a_width_in_athens(visit, site):
     page = ready(visit(390, 844))
     choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
-    page.click('.rep summary'); page.fill('#rn', 'Athens test'); page.click('.rep form button')
+    tap(page); page.click('.rep summary'); page.fill('#rn', 'Athens test'); page.click('.rep form button')
     page.get_by_text('The report is saved').wait_for()
     assert site.sql('reports', "SELECT segment_id FROM reports WHERE note = 'Athens test'")[0]['segment_id'].startswith('ath-')
 

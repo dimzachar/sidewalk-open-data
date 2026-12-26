@@ -1,5 +1,5 @@
 """Walking routes: checked against a separate shortest-path search over the dataset, and used in the browser."""
-from conftest import choose, with_routes
+from conftest import choose, with_routes, tap
 import heapq, json, math, re
 from collections import defaultdict
 from pathlib import Path
@@ -106,7 +106,7 @@ def test_a_visitor_compares_two_routes(visit):
 
 def test_a_route_can_be_picked_on_the_map(visit):
     page = ready(visit())
-    page.click('#walk summary')
+    tap(page); page.click('#walk summary')
     card = page.inner_text('#card h3')
     page.get_by_text('Press the map where the walk starts.').wait_for(); page.mouse.click(300, 200)
     page.get_by_text('Press the map where the walk ends.').wait_for(); page.mouse.click(420, 560)

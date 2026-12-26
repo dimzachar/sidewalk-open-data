@@ -3,7 +3,7 @@ import csv, json, sys
 from pathlib import Path
 import pytest
 import town_files
-from conftest import choose
+from conftest import choose, details
 from shapely.geometry import LineString
 from test_map import colours, english, ready
 
@@ -72,7 +72,7 @@ def test_a_visitor_sees_measured_widths_and_how_much_is_unknown(visit, town):
     sides = [(p['length_m'], p[f'{k}_m']) for p in ROWS[town] if p['road_class'] not in ('pedestrian', 'steps') for k in WALKS]
     read = sum(m for m, w in sides if w); share = round(100 * sum(m for m, w in sides if w and w < 1.5) / read)
     assert f'{share}%' in page.inner_text('#ttl') and f'{read / 1000:.1f} km' in page.inner_text('#share') and 'not a survey' in page.inner_text('#lead')
-    assert colours(page) > 3 and 'undefined' not in page.inner_text('#card') and '{' not in page.inner_text('#card')
+    assert colours(page) > 3 and 'undefined' not in details(page) and '{' not in details(page)
     page.click('#m-road'); assert colours(page) > 3 and not page.problems
 
 @towns

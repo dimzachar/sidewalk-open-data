@@ -1,5 +1,5 @@
 """Chalandri: widths read from the municipality's sidewalk outlines, for one part of the municipality only."""
-from conftest import choose, find, views
+from conftest import choose, find, views, details
 import csv, json
 import town_files
 from pathlib import Path
@@ -60,8 +60,8 @@ def test_the_page_says_that_this_is_one_part_of_chalandri(visit):
 
 def test_a_card_shows_the_usual_and_the_widest_width_and_no_date(visit):
     page = opened(visit); find(page, 'Μπιζανίου')
-    page.wait_for_function("document.querySelector('#card h3').textContent.includes('Μπιζανίου')")
-    card = page.inner_text('#card')
+    page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Μπιζανίου')")
+    card = details(page)
     assert 'Municipal sidewalk outlines, undated' in card and 'at the widest point' in card and 'not measured' in card
     assert page.get_attribute('#card a[href*="services.chalandri.gr"]', 'href') == TOWN['layer']
     assert '2020' not in card and 'undefined' not in card and '{' not in card
@@ -69,6 +69,7 @@ def test_a_card_shows_the_usual_and_the_widest_width_and_no_date(visit):
 def test_a_link_opens_chalandri_and_the_downloads_are_its_data(visit):
     page = ready(visit()); page.goto('about:blank'); page.goto(page.site + '#chalandri')
     page.wait_for_function("document.getElementById('ttl').textContent.includes('Chalandri')")
+    page.click('#g-sources > summary')
     for button, name in (('#csv', 'chalandri.csv'), ('#geo', 'chalandri.geojson')):
         with page.expect_download() as d: page.click(button)
         assert Path(d.value.path()).read_bytes() == (ROOT / 'data' / name).read_bytes()

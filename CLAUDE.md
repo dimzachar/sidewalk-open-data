@@ -28,8 +28,10 @@ export default {
 ```
 
 - `on` is `"problem"` for a list of what is wrong in the town: it lands by itself under the heading "Problems on this map" (title `<name>.title`, function `problem`), and opening it switches the map to its `view`. Give it `count(app)` too, the number of its streets: it is shown beside the title, and with 0 the list is left out. The other places are `"town"` (under the map, title `<name>.title`, for what is not a problem), `"street"` (under the card of the chosen street, title `<name>.street`) and a feature can be in several, with a function for each. `view` and `towns` limit where it shows, and may be left out.
-- The function runs when a visitor opens the fold-out, and again when the town, the street or the language changes. The file and its texts are fetched only then, or for the count when the visitor comes near the heading, so the first download does not grow.
+- The function runs when a visitor opens the fold-out, and again when the town, the street or the language changes. The file and its texts are fetched only then, or for the count when the visitor opens the group, so the first download does not grow.
 - The start of `site/features.js` lists what the function gets, such as the stretches, a layer for marks on the map and `open(stretch)`.
+
+The panel stays short on purpose: headline, colours, views, and five groups (`details.group`) that are closed when a town opens. A feature lands in a group or under the card by itself, so never add a paragraph, link or button outside them. `tests/test_panel.py` fails when a town shows more than 180 words or 26 choices, or when the colours do not fit on a phone's first screen. In tests, `ready(page)` opens the groups and `ready(page, False)` leaves the page as visitors find it. No street is chosen at first: `tap(page)` presses one.
 
 ## Text on the page
 

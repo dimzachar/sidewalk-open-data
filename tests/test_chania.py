@@ -1,5 +1,5 @@
 """Chania: exact widths from the municipality's mobility plan, checked against its other layers, and a page that shows them as such."""
-from conftest import choose, find, views
+from conftest import choose, find, views, details
 import csv, json, re, sys
 import town_files
 from collections import Counter
@@ -129,8 +129,8 @@ def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit
     p = next(p for p in ROWS if p['id'] == 'cha-2')
     page = ready(visit()); choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
     find(page, p['street_name'])
-    page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=p['street_name'])
-    card = page.inner_text('#card')
+    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=p['street_name'])
+    card = details(page)
     assert 'survey date not stated' in card and '9 m, kerb to kerb' in card and 'on average' not in card and '2020' not in card
     assert page.locator('#card a[href*="gis.dimosagn.gr"]').count() == 0 and page.locator('#card a[href*="gis-chania-wms"]').count() == 1
     first = next(r for r in ROWS if r['street_name'] == p['street_name'])
@@ -142,8 +142,8 @@ def opened(visit):
     return page
 
 def street(page, name):
-    find(page, name); page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
-    return page.inner_text('#card')
+    find(page, name); page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=name)
+    return details(page)
 
 def test_ramps_show_the_rating_and_that_it_does_not_make_a_street_accessible(visit):
     page = opened(visit); page.click('#m-steps'); page.wait_for_function("document.getElementById('few').textContent.includes('mobility plan')")

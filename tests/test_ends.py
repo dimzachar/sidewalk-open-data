@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from shapely.geometry import LineString
 import town_files
-from conftest import choose
+from conftest import choose, details
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -82,7 +82,7 @@ def test_a_source_that_never_says_none_gets_no_list(visit, town):
 def test_a_row_opens_the_street_and_the_marks_go_with_the_list(visit):
     page = opened(ready(visit(width=390, height=800, locale='el-GR')), 'agios-nikolaos'); row = page.locator('#find-ends .rk').first; name = row.locator('b').inner_text()
     assert 'μετά κανένα σε καμία πλευρά' in row.inner_text(); row.click()
-    assert page.inner_text('#card h3') == name and page.inner_text('#card').count('χωρίς πεζοδρόμιο') >= 2
+    assert page.inner_text('#card h3') == name and details(page).count('χωρίς πεζοδρόμιο') >= 2
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('#find-ends summary'); page.wait_for_function("!document.querySelector('path.find-mark')")
     choose(page, 'heraklion'); page.wait_for_function("location.hash === '#heraklion'"); assert page.locator('#problems').is_hidden() and not page.problems

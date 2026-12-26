@@ -1,5 +1,5 @@
 """Open the built site in a browser and use it."""
-from conftest import choose, find
+from conftest import choose, find, details, tap
 import json, re
 import town_files
 from pathlib import Path
@@ -7,9 +7,12 @@ from pathlib import Path
 SITE = Path(__file__).parent.parent / '_site'
 TEXT = town_files.texts(SITE.parent / 'data', SITE.parent / 'site')
 
-def ready(page):
+def ready(page, groups=True):
+    """Wait until the town is there. Then open the groups of the panel, except the walking routes, so that a test can use what is in them.
+    groups=False leaves the page as a visitor finds it. tests/test_panel.py says what that is."""
     page.wait_for_function("!document.getElementById('msg').dataset.t", timeout=30000)
     assert page.inner_text('#msg') == ''
+    if groups and not page.locator('html.start').count(): page.evaluate("document.querySelectorAll('.group:not(#walk)').forEach(e => e.open = true)")
     return page
 
 def colours(page):
@@ -29,7 +32,7 @@ def test_a_street_shows_its_widths_with_source_and_no_clear_passage(visit):
     find(page, 'Πλαστήρα')
     card = page.locator('#card')
     assert 'Πλαστήρα' in card.locator('h3').inner_text()
-    text = card.inner_text()
+    text = details(page)
     assert 'Existing, 2021-01' in text and 'Planned, 2021-01' in text and 'Surveyed, April 2020' in text
     assert card.locator('a[href^="https://www.cna.gr/"]').count() == 2
     assert card.locator('dt:text-is("Clear passage") + dd').inner_text() == 'not measured'
@@ -61,9 +64,9 @@ def test_steps_and_crossings_never_present_a_gap_as_an_answer(visit):
     choose(page, 'elounda')
     assert not count('elounda', 'crossing') and not count('elounda', 'kerb') and 'no crossing or kerb' in page.inner_text('#few')
     find(page, 'Παπανδρέου')
-    assert 'That means unknown' in page.inner_text('#card')
+    assert 'That means unknown' in details(page)
     page.click('#m-walk')
-    assert not page.locator('#steps').is_visible() and 'That means unknown' not in page.inner_text('#card')
+    assert not page.locator('#steps').is_visible() and 'That means unknown' not in details(page)
     assert not page.problems
 
 def test_the_plan_view_shows_how_much_narrower_a_street_is(visit):
@@ -72,7 +75,7 @@ def test_the_plan_view_shows_how_much_narrower_a_street_is(visit):
     assert page.locator('#keys .k').count() == 7 and colours(page) > 4
     first = page.locator('#gaps .rk').first; name = first.locator('b').inner_text(); first.click()
     card = page.locator('#card')
-    assert name == card.locator('h3').inner_text() and 'narrower than planned' in card.inner_text() and 'Street today' in card.inner_text()
+    assert name == card.locator('h3').inner_text() and 'narrower than planned' in card.inner_text() and 'Street today' in card.inner_text()      # this view is about the plan, so the card shows it at once
     choose(page, 'elounda')
     assert 'cannot be compared' in page.inner_text('#pl-lead') and page.locator('#gaps .rk').count() == 0
     page.click('#m-walk')
@@ -95,8 +98,8 @@ def test_missing_data_is_reported_to_the_visitor(visit):
 
 def test_a_visitor_can_report_a_wrong_width(visit, site):
     page = ready(visit(390, 844))
-    page.click('.rep summary')
-    form = page.locator('.rep form')
+    tap(page); page.click('.rep summary')
+    form = page.locator('.rep form'); stretch = form.get_attribute('data-id')
     form.locator('button').click()
     assert 'Give the right width or a note' in form.locator('[role=status]').inner_text()
     page.select_option('#rp', 'road'); page.fill('#rw', '4.35'); page.fill('#rn', 'Μέτρηση με <b>μετροταινία</b>')
@@ -104,11 +107,11 @@ def test_a_visitor_can_report_a_wrong_width(visit, site):
     page.get_by_text('The report is saved').wait_for()
     row = site.sql('reports', 'SELECT * FROM reports')[-1]
     assert (row['part'], row['width_m'], row['note'], row['status']) == ('road', 4.35, 'Μέτρηση με <b>μετροταινία</b>', 'new')
-    assert row['segment_id'].startswith('0f377263') and not page.problems
+    assert row['segment_id'] == stretch and not page.problems
 
 def test_a_refused_report_says_why_and_keeps_the_text(visit):
     page = ready(visit(block='api/report'))
-    page.click('.rep summary'); page.fill('#rn', 'Too narrow'); page.click('.rep form button')
+    tap(page); page.click('.rep summary'); page.fill('#rn', 'Too narrow'); page.click('.rep form button')
     page.get_by_text('The report was not saved').wait_for()
     assert page.input_value('#rn') == 'Too narrow' and page.locator('.rep form button').is_enabled()
 
@@ -136,8 +139,8 @@ def english(page):
 def test_a_greek_browser_gets_everything_in_greek(visit):
     page = ready(visit(locale='el-GR'))
     assert page.get_attribute('html', 'lang') == 'el'
-    page.click('.rep summary')
-    assert '0,55' in page.inner_text('#card') and not english(page)
+    find(page, 'Πλαστήρα'); page.click('.rep summary')
+    assert '0,80' in details(page) and not english(page)
     page.click('.rep form button')
     assert page.inner_text('.rep form [role=status]') == TEXT['refused.empty']['el']
     for town in ('elounda', 'agios-nikolaos'):
@@ -164,7 +167,7 @@ def test_a_greek_browser_gets_everything_in_greek(visit):
 
 def test_the_choice_of_language_is_remembered_and_keeps_your_place(visit):
     page = ready(visit(locale='el-GR'))
-    page.click('#m-fix'); page.click('.rep summary'); page.fill('#rn', 'Στενό')
+    page.click('#m-fix'); tap(page); page.click('.rep summary'); page.fill('#rn', 'Στενό')
     street = page.inner_text('#card h3')
     page.click('#lang')
     assert 'Where to fix first' in page.inner_text('#fix') and page.title() == 'Agios Nikolaos | Street and sidewalk widths'
@@ -182,7 +185,7 @@ def test_greek_fits_on_a_phone(visit):
 
 def test_a_refused_report_is_explained_in_greek(visit):
     page = ready(visit(locale='el-GR'))
-    page.click('.rep summary'); page.fill('#rn', 'x')
+    tap(page); page.click('.rep summary'); page.fill('#rn', 'x')
     page.evaluate("document.querySelector('.rep form').dataset.id = 'nowhere'")
     page.click('.rep form button')
     page.get_by_text(TEXT['refused.street']['el']).wait_for()

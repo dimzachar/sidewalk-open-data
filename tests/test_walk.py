@@ -165,7 +165,7 @@ def test_a_visitor_avoids_crossings_without_ramps_across_athens(visit):
     assert english(page) <= {'Walkable', 'Athens'} and page.evaluate('document.documentElement.scrollWidth') <= 360 and '..' not in out
     page.click('#lang'); assert 'Missing a ramp at one or both ends' in page.inner_text('#wk-note')
     street = page.locator('#wk-list button').first; name = street.locator('b').inner_text(); street.click()      # a street in a part that is not open
-    page.wait_for_function('name => document.querySelector("#card h3").textContent === name', arg=name)
+    page.wait_for_function('name => document.querySelector("#card h3")?.textContent === name', arg=name)
     assert page.locator('#wk-out').is_visible() and not page.problems
 
 def test_steps_can_be_left_out_only_where_the_data_marks_them(visit):

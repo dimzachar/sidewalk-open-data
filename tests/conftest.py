@@ -30,7 +30,28 @@ def find(page, street):
     at = page.evaluate("[...document.querySelectorAll('#town-list li')].findIndex(e => e.dataset.street)"); name = first.get_attribute('data-street')
     for _ in range(at): page.press('#town', 'ArrowDown')
     page.press('#town', 'Enter')
-    page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
+    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=name)
+
+def tap(page, says=''):
+    """Open a street with press(), and give its card with all sources and details open."""
+    press(page, says); return details(page)
+
+def press(page, says=''):
+    """Open a street as a visitor does who presses the map: the first one with a name, from the middle outwards. says is what its card must say."""
+    box = page.locator('#map').bounding_box(); x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+    for r in range(0, 300, 6):
+        for dx, dy in ((r, 0), (0, r), (-r, 0), (0, -r)) if r else ((0, 0),):
+            if abs(dy) > box['height'] / 2 - 40 or abs(dx) > box['width'] / 2 - 60: continue
+            page.mouse.click(x + dx, y + dy)
+            if page.locator('#card h3').count() and 'nnamed' not in page.inner_text('#card h3') and 'νυμος' not in page.inner_text('#card h3') and says in page.inner_text('#card'): return
+    raise AssertionError('no street near the middle of the map')
+
+def details(page):
+    """Everything the card says, with its fold-out open. The next street is then shown the same way. When no street is chosen yet, one is."""
+    if not page.locator('#card h3').count(): return tap(page)
+    fold = page.locator('#card .rest')
+    if fold.get_attribute('open') is None: fold.locator('summary').click()
+    return page.inner_text('#card')
 
 def views(page):
     """The views the page offers, by the names in the "views" of a town. Ask with <=, as in {'walk', 'fix'} <= views(page), so that a later view breaks nothing.

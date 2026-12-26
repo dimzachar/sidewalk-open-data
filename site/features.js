@@ -13,7 +13,7 @@
    They are called when the visitor opens the fold-out, and again when another town, part, street or language is chosen while it is open.
    box is empty each time. The file and its texts are fetched the first time, so nobody downloads a feature they do not open.
    A list of problems can also have count(app), which gives the number of its streets, shown beside its title. With 0 the list is left out in this town.
-   For that the file, not its texts, is fetched when a visitor comes near the list. app then has no marks.
+   For that the file, not its texts, is fetched when a visitor opens the group. app then has no marks.
    app has the tools that index.html hands to Features.panel(), and:
      town, part  what is open. part is null for a town without parts
      rows        the stretches of the town, or of its open part, as in the dataset
@@ -69,7 +69,7 @@ const Features = (() => {
     }
     const open = (on, at) => { now[on] = at; for (const f of folds) if (f.on === on) fill(f); };
     // a street of another town is chosen before that town is open, and then has to wait for it
-    const street = p => open('street', now.town?.town === p.settlement ? { ...now.town, street: p } : null);
+    const street = p => open('street', p && now.town?.town === p.settlement ? { ...now.town, street: p } : null);
     let chosen;
     // the numbers beside the lists of problems, for problems.js
     const counters = Object.fromEntries(folds.filter(f => f.on === 'problem').map(({ name, e }) => [e.id, async () => (await script(name)).count?.({ ...tools, ...now.problem, map }) ?? null]));

@@ -5,13 +5,14 @@
      data-own   the view is there for this list, so choosing the view opens the list
    data-streets  its count is of streets
    Whoever fills a list also says when a town has no use for it, with hidden. A list that turns out to be empty is left out too, unless it is open.
-   The counts need the scripts of the lists, so they are worked out only when a visitor comes near the heading. */
+   The counts need the scripts of the lists, so they are worked out only when a visitor opens the group. */
 const Problems = (() => {
   /** counters: {id of a fold-out: () => how many streets or places it lists, null when it cannot say}. view(name) shows a view, and gives false when it did not load. */
   function panel({ T, view, counters, fault }) {
     const box = document.getElementById('problems'), msg = document.getElementById('problems-msg'), counts = new Map();
     const folds = () => [...box.querySelectorAll('details.find')];
-    let near = false, turn = 0, watch;
+    const group = document.getElementById('g-problems');
+    let turn = 0;
 
     function draw(e) {
       const n = counts.get(e);
@@ -20,9 +21,7 @@ const Problems = (() => {
     }
     async function count() {
       const now = ++turn; counts.clear(); folds().forEach(draw);
-      // from the first town on, because before it the page is short and the heading always near
-      watch ||= new IntersectionObserver(([seen]) => { if (seen.isIntersecting) { watch.disconnect(); near = true; count(); } }, { rootMargin: '200px', scrollMargin: '200px' });
-      if (!near) return watch.observe(box);
+      if (!group.open) return;
       for (const e of folds()) {
         if (e.hidden || !counters[e.id]) continue;
         try {
@@ -34,6 +33,7 @@ const Problems = (() => {
         if (now !== turn) return;
       }
     }
+    group.addEventListener('toggle', e => { if (e.target === group && group.open) count(); });
     // "toggle" does not bubble, so it is caught on its way down
     box.addEventListener('toggle', async ({ target: e }) => {
       if (!e.matches('.find')) return;
@@ -50,7 +50,7 @@ const Problems = (() => {
         msg.textContent = '';
         for (const e of folds()) {
           if (e.open && e.dataset.view && e.dataset.view !== name) e.open = false;
-          if (chosen && 'own' in e.dataset && e.dataset.view === name) e.open = true;
+          if (chosen && 'own' in e.dataset && e.dataset.view === name) group.open = e.open = true;
         }
       },
       count, relabel: () => folds().forEach(draw),

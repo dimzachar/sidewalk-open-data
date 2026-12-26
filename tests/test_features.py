@@ -1,7 +1,7 @@
 """A feature is a file in site/features/, and changes no shared file. Tried here with one that is not on the site."""
 import json, re, shutil
 import town_files
-from conftest import choose, find
+from conftest import choose, find, tap
 from test_map import ready
 from pathlib import Path
 import pytest
@@ -62,13 +62,14 @@ def probe(visit, folder):
 
 def test_a_feature_is_fetched_when_it_is_opened_and_follows_the_visitor(probe):
     page = probe(); town, street = page.locator('#feature-town-probe'), page.locator('#feature-street-probe')
-    assert town.inner_text() == 'Probe' and street.inner_text() == 'Probe of a street' and page.asked == []
+    assert town.inner_text() == 'Probe' and street.is_hidden() and page.asked == []      # no street is chosen yet
+    tap(page); assert street.inner_text() == 'Probe of a street' and page.asked == []
     town.locator('summary').click(); page.wait_for_selector('.probe-mark', state='attached')
     n = page.evaluate("fetch('segments.json').then(r => r.json()).then(d => Data.unpack(d).filter(p => p.settlement === 'agios-nikolaos').length)")
     assert town.locator('div').inner_text() == f'agios-nikolaos Stretches: {n}' and sorted(page.asked) == ['probe.js', 'probe.json']
     street.locator('summary').click(); find(page, 'Πλαστήρα'); assert 'Πλαστήρα' in street.locator('div').inner_text()
     choose(page, 'lamia'); page.wait_for_function("document.querySelector('#feature-town-probe div').textContent.startsWith('lamia ')")
-    page.click('#lang'); page.wait_for_function("document.querySelector('#feature-town-probe').innerText.includes('Τμήματα')"); assert town.locator('summary').inner_text() == 'Δοκιμή'
+    page.click('#lang'); page.wait_for_function("document.querySelector('#feature-town-probe').innerText.includes('Τμήματα')"); assert street.is_hidden() and town.locator('summary').inner_text() == 'Δοκιμή'
     town.locator('summary').click(); page.wait_for_function("!document.querySelector('.probe-mark')")
     assert len(page.asked) == 2 and not page.problems
 
@@ -96,4 +97,4 @@ def test_a_feature_that_does_not_load_can_be_tried_again(probe):
     page = probe(); page.broken = True; at = page.locator('#feature-town-probe'); at.locator('summary').click()
     page.wait_for_function("document.querySelector('#feature-town-probe div').textContent.includes('did not load')")
     page.broken = False; at.locator('summary').click(); at.locator('summary').click(); page.wait_for_selector('.probe-mark', state='attached')
-    assert 'Stretches' in at.locator('div').inner_text() and page.locator('#card h3').is_visible()
+    assert 'Stretches' in at.locator('div').inner_text() and not page.locator('#keys').is_hidden()

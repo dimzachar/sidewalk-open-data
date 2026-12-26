@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 import pytest
 import town_files
-from conftest import choose, views
+from conftest import choose, views, details, find
 from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -108,7 +108,7 @@ def test_a_visitor_opens_larissa(visit):
 @pytest.mark.parametrize('test, named, neither', [(lambda p: pair(p)[0] and pair(p)[1] < 1.5, False, True), (lambda p: pair(p)[0] and pair(p)[0] < 1.5 < pair(p)[1], False, False),
                                                   (lambda p: p[SIDES[0]] == 1, True, True)])
 def test_the_card_names_a_side_only_when_it_is_known(visit, test, named, neither):
-    p = first(test); page = only(visit, p); text = page.inner_text('#card')
+    p = first(lambda p: p['street_name'] and test(p)); page = only(visit, p); find(page, p['street_name']); text = details(page)
     assert 'date not stated' in text and all(f'{w:g} m' in text or f'{w:.1f} m' in text or f'{w:.2f} m' in text for w in both(p))
     assert ('does not say which side' in text) != named and ('Neither sidewalk reaches' in text) == neither
     assert (page.locator('#card dt:text-is("One sidewalk")').count() == 1) != named and not page.problems
@@ -127,5 +127,5 @@ def test_larissa_is_all_greek_and_fits(visit, width):
     assert page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems
 
 def test_the_card_of_two_different_sidewalks_is_all_greek(visit):
-    page = only(visit, first(lambda p: pair(p)[0]), locale='el-GR')
-    assert 'Το άλλο πεζοδρόμιο' in page.inner_text('#card') and not english(page) - {'PDF'} and not page.problems
+    page = only(visit, p := first(lambda p: p['street_name'] and pair(p)[0]), locale='el-GR'); find(page, p['street_name'])
+    assert 'Το άλλο πεζοδρόμιο' in details(page) and not english(page) - {'PDF'} and not page.problems

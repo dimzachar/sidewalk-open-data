@@ -40,7 +40,7 @@ def test_the_page_says_what_it_does_not_know_and_every_text_is_used():
 @pytest.mark.parametrize('locale, title, width', [('en-GB', 'districts of Athens', 1280), ('el-GR', 'κοινοτήτων της Αθήνας', 360)])
 def test_visitors_reach_it_from_the_map_and_go_back_to_a_district(visit, locale, title, width):
     page = visit(locale=locale, width=width); page.goto('about:blank'); page.goto(page.site + '#athens-1')
-    page.click('#feature-town-districts summary'); page.wait_for_selector('#feature-town-districts a')
+    page.click('#g-town > summary'); page.click('#feature-town-districts summary'); page.wait_for_selector('#feature-town-districts a')
     assert f"{again('1')}%" in page.inner_text('#feature-town-districts p')
     page.click('#feature-town-districts a'); page.wait_for_selector('main:visible h1')
     assert title in page.inner_text('main:visible h1') and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
