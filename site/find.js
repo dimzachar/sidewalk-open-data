@@ -34,7 +34,7 @@ const Find = (() => {
         }
         if (best) out.push({ street: s.name, town, part, sure: best > 2, rank: best + (town === here ? 0.5 : 0) });
       }
-      return out.sort((a, b) => b.rank - a.rank || a.street.localeCompare(b.street, 'el') || titles(a.town)[0].localeCompare(titles(b.town)[0]) || (a.part || 0) - (b.part || 0));
+      return out.sort((a, b) => b.rank - a.rank || a.street.localeCompare(b.street, 'el', { sensitivity: 'base' }) || titles(a.town)[0].localeCompare(titles(b.town)[0]) || (a.part || 0) - (b.part || 0));
     }
     function search(typed, here, titles) {
       const all = look(typed, here, titles);

@@ -1,0 +1,96 @@
+{
+ "described": {
+  "in": "planned",
+  "en": "Volos",
+  "el": "τον Βόλο"
+ },
+ "map": {
+  "file": "volos",
+  "start": [
+   [
+    39.364,
+    22.948
+   ],
+   15
+  ],
+  "bounds": [
+   [
+    39.33,
+    22.89
+   ],
+   [
+    39.41,
+    23.0
+   ]
+  ],
+  "views": [
+   "plan"
+  ],
+  "tools": [],
+  "about": "planned",
+  "source": "volos",
+  "download": "volos"
+ },
+ "text": {
+  "area.volos": {
+   "en": "Volos",
+   "el": "Βόλος"
+  },
+  "headline.volos": {
+   "en": "For Volos, only planned street widths were found",
+   "el": "Για τον Βόλο βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"
+  },
+  "note.volos": {
+   "en": "The data covers Volos and Nea Ionia, where the municipality’s layer gives a block number. Another 1,717 of its 4,093 blocks have no number, and nothing confirms that they are in the town plan. Streets beside them have no width here. The layer comes from a pilot of the town planning department, last changed in 2018, so later changes to the plan are missing.",
+   "el": "Τα δεδομένα καλύπτουν τον Βόλο και τη Νέα Ιωνία, όπου το επίπεδο του δήμου δίνει αριθμό τετραγώνου. Άλλα 1.717 από τα 4.093 τετράγωνά του δεν έχουν αριθμό, και τίποτα δεν επιβεβαιώνει ότι ανήκουν στο σχέδιο πόλης. Οι δρόμοι δίπλα τους δεν έχουν πλάτος εδώ. Το επίπεδο προέρχεται από πιλοτική εφαρμογή της πολεοδομίας, με τελευταία αλλαγή το 2018, άρα λείπουν οι νεότερες αλλαγές του σχεδίου."
+  }
+ },
+ "sources": {
+  "volos": {
+   "title": "City blocks of Volos and Nea Ionia, Municipality of Volos",
+   "title_el": "Οικοδομικά τετράγωνα Βόλου και Νέας Ιωνίας, Δήμος Βόλου",
+   "url": "https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22",
+   "published": "2018"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Planned street widths only. No width of a road or sidewalk as it is today.",
+    "el": "Μόνο προβλεπόμενα πλάτη δρόμων. Κανένα πλάτος οδοστρώματος ή πεζοδρομίου όπως είναι σήμερα."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The municipality’s map service states no reuse terms. Only distances measured between its blocks are used, with credit.",
+    "el": "Η υπηρεσία χαρτών του δήμου δεν αναφέρει όρους χρήσης. Χρησιμοποιούνται μόνο αποστάσεις που μετρήθηκαν ανάμεσα στα τετράγωνά της, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: measured from the city blocks of the Municipality of Volos, Building Services Directorate, Urban Planning Department, GIS Office. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Βόλου, Διεύθυνση Υπηρεσίας Δόμησης, Τμήμα Πολεοδομικού Σχεδιασμού, Γραφείο GIS. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "city_plan": "volos-city-plan"
+   }
+  },
+  "sources": {
+   "volos-city-plan": {
+    "from": "volos",
+    "method": {
+     "en": "Distance between the legal city blocks on the two sides of a street, measured for this dataset every few metres. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way.",
+     "el": "Απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Volos city blocks": "https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22"
+ }
+}
