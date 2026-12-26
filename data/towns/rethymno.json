@@ -66,8 +66,8 @@
    "el": "<b>Ένας άλλος χάρτης έμεινε έξω.</b> Το σχέδιο φόρτισης του δήμου, του 2022, έχει επίσης χάρτη με πλάτη πεζοδρομίων, με μία κατηγορία ανά δρόμο. Συχνά διαφωνεί με τον νεότερο, που έγινε με καταγραφή επί τόπου για κάθε πλευρά."
   },
   "read.rethymno_missing": {
-   "en": "<b>Unknown for Rethymno:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για το Ρέθυμνο:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Rethymno:</b> the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για το Ρέθυμνο:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
   },
   "take.credits.rethymno": {
    "en": "Widths: Municipality of Rethymno, accessibility plan (sidewalks) and mobility plan (roads), read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

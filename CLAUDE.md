@@ -25,7 +25,7 @@ The page is in Greek and English. A new feature puts its texts in a file of its 
 
 ## Changes
 
-- Work on a branch and open a pull request. A branch is tested only through its pull request. GitHub refuses the merge until the check `test` is green and the branch holds the newest `master`. Merging to `master` puts the change online.
+- Work on a branch and open a pull request. A branch is tested only through its pull request. GitHub refuses the merge until the check `test` is green. It does not ask for the newest `master`, so two green pull requests can still clash there: bring `master` in when yours conflicts with it, and look at the run on `master` after merging. While that run is red nothing goes online, so fix or revert at once, and merge nothing else. Merging to `master` puts the change online.
 - Run the build and the tests from `README.md` before pushing. In a cloud session with a browser already installed, set `CHROMIUM_PATH=/opt/pw-browsers/chromium` instead of running `playwright install`.
 - Do not edit `_site/` or `.cloudflare/`. Change `site/`, `data/`, `scripts/` or `worker/`.
 - `data/segments.csv` and `data/segments.geojson` hold the same data. Let the scripts write both.
