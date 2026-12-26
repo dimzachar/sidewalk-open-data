@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Lamia, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Λαμία, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Heraklion, Lamia, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Ηράκλειο, Λαμία, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens and Lamia, and in Agios Nikolaos and Elounda, Crete, with the source and date of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα και τη Λαμία, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, με πηγή και ημερομηνία για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens and Lamia, and in Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα και τη Λαμία, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -1198,5 +1198,50 @@
   "el": "Εκτυπώθηκε στις {day} από: {site}."},
  "paper.study": {
   "en": "The figures from this study are for these stretches in the table: {list}.",
-  "el": "Τα στοιχεία αυτής της μελέτης αφορούν αυτά τα τμήματα του πίνακα: {list}."}
+  "el": "Τα στοιχεία αυτής της μελέτης αφορούν αυτά τα τμήματα του πίνακα: {list}."},
+ "area.heraklion": {
+  "en": "Heraklion",
+  "el": "Ηράκλειο"},
+ "headline.heraklion": {
+  "en": "For Heraklion, only planned street widths were found",
+  "el": "Για το Ηράκλειο βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"},
+ "lead.heraklion": {
+  "en": "The widths are the whole street as the city plan sets it, sidewalks included. A street may not be built that way. No official width of a road or a sidewalk as it is today was found.",
+  "el": "Τα πλάτη αφορούν όλον τον δρόμο όπως τον ορίζει το σχέδιο πόλης, μαζί με τα πεζοδρόμια. Ένας δρόμος μπορεί να μην έχει κατασκευαστεί έτσι. Δεν βρέθηκε επίσημο σημερινό πλάτος για οδόστρωμα ή πεζοδρόμιο."},
+ "share.planned": {
+  "en": "{n} of the {all} km mapped has a planned width.",
+  "el": "Από τα {all} χλμ. του χάρτη, τα {n} έχουν προβλεπόμενο πλάτος."},
+ "key.plan.width_under_6": {
+  "en": "Planned under 6 m",
+  "el": "Προβλέπεται κάτω από 6 μ."},
+ "key.plan.width_6_to_9": {
+  "en": "Planned 6 to under 9 m",
+  "el": "Προβλέπεται από 6 έως κάτω από 9 μ."},
+ "key.plan.width_9_to_13": {
+  "en": "Planned 9–13 m",
+  "el": "Προβλέπεται 9–13 μ."},
+ "key.plan.width_over_13": {
+  "en": "Planned over 13 m",
+  "el": "Προβλέπεται πάνω από 13 μ."},
+ "key.plan.width_unknown": {
+  "en": "No clear planned width",
+  "el": "Χωρίς σαφές προβλεπόμενο πλάτος"},
+ "from.heraklion": {
+  "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot\">Legal city blocks</a>, Municipality of Heraklion.</b> The planned width is the distance between the blocks on the two sides of a street, measured for this map every 4 m. The layer is free to reuse with credit, under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
+  "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot\">Οικοδομικά τετράγωνα</a>, Δήμος Ηρακλείου.</b> Το προβλεπόμενο πλάτος είναι η απόσταση ανάμεσα στα τετράγωνα στις δύο πλευρές του δρόμου, μετρημένη για αυτόν τον χάρτη κάθε 4 μ. Τα δεδομένα διατίθενται ελεύθερα με αναφορά στην πηγή, με <a href=\"https://creativecommons.org/licenses/by/4.0/\">άδεια CC BY 4.0</a>."},
+ "from.heraklion_streets": {
+  "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
+  "el": "<b>Οι γραμμές και τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."},
+ "from.heraklion_nothing": {
+  "en": "Looked for without result: the municipality’s map system has no sidewalk layer. The files of its mobility plan are no longer on its website, and the maps of its accessibility plan are not published.",
+  "el": "Αναζητήθηκαν χωρίς αποτέλεσμα: το σύστημα χαρτών του δήμου δεν έχει επίπεδο πεζοδρομίων. Τα αρχεία του ΣΒΑΚ δεν υπάρχουν πια στον ιστότοπό του και οι χάρτες του Σχεδίου Αστικής Προσβασιμότητας δεν έχουν δημοσιευτεί."},
+ "read.heraklion_plan": {
+  "en": "<b>A planned width says nothing about today.</b> It does not say how wide the road or each sidewalk is, or whether there is a sidewalk.",
+  "el": "<b>Το προβλεπόμενο πλάτος δεν λέει τίποτα για το σήμερα.</b> Δεν λέει πόσο πλατύ είναι το οδόστρωμα ή κάθε πεζοδρόμιο, ούτε αν υπάρχει πεζοδρόμιο."},
+ "read.heraklion_blank": {
+  "en": "<b>Some streets have no clear planned width.</b> These are mostly divided avenues, squares, junctions and streets with a block on one side only.",
+  "el": "<b>Κάποιοι δρόμοι δεν έχουν σαφές προβλεπόμενο πλάτος.</b> Είναι κυρίως λεωφόροι με νησίδα, πλατείες, διασταυρώσεις και δρόμοι με οικοδομικό τετράγωνο μόνο στη μία πλευρά."},
+ "take.credits.heraklion": {
+  "en": "Planned widths: measured from the city blocks of the Municipality of Heraklion, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Ηρακλείου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."}
 }

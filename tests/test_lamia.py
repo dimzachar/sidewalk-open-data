@@ -75,7 +75,7 @@ def test_a_visitor_opens_lamia(visit):
     page = open_lamia(ready(visit()))
     km = metres(); poor = km['none'] + km['<1.5']
     assert f"{round(100 * poor / sum(v for k, v in km.items() if k not in (None, 'pedestrian')))}%" in page.inner_text('#ttl')
-    assert colours(page) > 4 and page.locator('.views button:visible').all_inner_texts() == ['Sidewalks']
+    assert colours(page) > 4 and page.locator('.views button:visible').count() == 0      # its only view needs no choice
     for part in ('#sum', '#walk', '#parts', '#about-athens', '#about-crete'): assert page.locator(part).is_hidden()
     assert page.locator('#about-lamia').is_visible() and 'non-commercial' in page.inner_text('#credits')
     card = page.inner_text('#card')

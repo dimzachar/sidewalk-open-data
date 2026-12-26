@@ -1,0 +1,930 @@
+[
+ {
+  "municipality": "Kozani",
+  "municipality_el": "Κοζάνη",
+  "regional_unit": "Kozani",
+  "population_2021": 67161,
+  "status": "official data found, reuse not allowed",
+  "sources": [
+   {
+    "title": "ΣΒΑΚ, 2. Αποτελέσματα υφιστάμενης κατάστασης",
+    "url": "https://cityofkozani.gov.gr/documents/10182/561372/2.+%CE%91%CF%80%CE%BF%CF%84%CE%B5%CE%BB%CE%AD%CF%83%CE%BC%CE%B1%CF%84%CE%B1+%CF%85%CF%86%CE%B9%CF%83%CF%84%CE%AC%CE%BC%CE%B5%CE%BD%CE%B7%CF%82+%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7%CF%82.pdf/8d2fc011-ab8d-42dd-a2fe-a9c9a6a5f091",
+    "page": "9-10",
+    "kind": "mobility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "picture",
+    "date": "2020-02 (file date)",
+    "terms": "Site terms of use (cityofkozani.gov.gr/oroi-chreses), covering all files on the site and its subdomains: «απαγορεύεται ρητά η αναπαραγωγή, αναδημοσίευση, αντιγραφή, αποθήκευση, πώληση, μετάδοση, διανομή, έκδοση, εκτέλεση, \"φόρτωση (download)\", μετάφραση, τροποποίηση με οποιονδήποτε τρόπο, τμηματικά η περιληπτικά χωρίς τη ρητή προηγούμενη έγγραφη συναίνεση του Δικαιούχου.»",
+    "checked": "opened",
+    "note": "Sidewalk width map of the whole town, drawn per side, in three classes (under 1, 1-2, over 2 m), picture of 1229 x 1078 pixels. Page 9 gives lengths per class to check a reading against: 77.9 km at 0-1 m, 48.9 km at 1-2 m, 11.7 km at 2-3 m, 3.3 km at 3-4 m, 1.3 km over 4 m. The 0-1 m class includes streets with no sidewalk."
+   },
+   {
+    "title": "ΣΒΑΚ, street widths",
+    "url": "https://cityofkozani.gov.gr/documents/10182/561372/2.+%CE%91%CF%80%CE%BF%CF%84%CE%B5%CE%BB%CE%AD%CF%83%CE%BC%CE%B1%CF%84%CE%B1+%CF%85%CF%86%CE%B9%CF%83%CF%84%CE%AC%CE%BC%CE%B5%CE%BD%CE%B7%CF%82+%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7%CF%82.pdf/8d2fc011-ab8d-42dd-a2fe-a9c9a6a5f091",
+    "page": "7-8",
+    "kind": "mobility plan",
+    "covers": [
+     "street"
+    ],
+    "form": "text",
+    "date": "2020-02 (file date)",
+    "terms": "Site terms of use (cityofkozani.gov.gr/oroi-chreses), covering all files on the site and its subdomains: «απαγορεύεται ρητά η αναπαραγωγή, αναδημοσίευση, αντιγραφή, αποθήκευση, πώληση, μετάδοση, διανομή, έκδοση, εκτέλεση, \"φόρτωση (download)\", μετάφραση, τροποποίηση με οποιονδήποτε τρόπο, τμηματικά η περιληπτικά χωρίς τη ρητή προηγούμενη έγγραφη συναίνεση του Δικαιούχου.»",
+    "checked": "opened",
+    "note": "Street length per width class only, building line to building line. The map beside it shows one-way streets, not widths."
+   }
+  ],
+  "looked_at": [
+   "https://www.kozanilife.gr/2026/03/20/sxedio-astikis-prosvasimotitas-kozanis/ (accessibility plan 2026, links a Google map)",
+   "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf",
+   "https://cityofkozani.gov.gr/oroi-chreses"
+  ],
+  "needs_host": [
+   "svak.cityofkozani.gov.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Thermaikos",
+  "municipality_el": "Θερμαϊκός",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 45450,
+  "status": "picture",
+  "sources": [
+   {
+    "title": "ΣΒΑΚ Παραδοτέο Στάδιο 2, Σχήμα 7.1 Μεικτό πλάτος",
+    "url": "https://www.thermaikos.gr/thermaikos_media/2024/11/Παραδοτέο_Στάδιο_2.pdf",
+    "page": "160",
+    "kind": "mobility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "picture",
+    "date": "2024-11 (file date)",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "Sidewalk width in three classes (up to 1.5, 1.5-2.05, over 2.05 m) on sampled sections in six settlements, all in one picture of 776 x 548 pixels: small for reliable reading."
+   },
+   {
+    "title": "Πολεοδομικές Γραμμές and Οικοδομικά Τετράγωνα",
+    "url": "https://thermaikosgis.open1.eu/mapserver/mapserv?map=C%3A%5CConsortis%5Cdata%5Cthermaikos-postgres_evrymap2.map&service=WFS&request=GetCapabilities&version=2.0.0",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "unknown",
+    "date": null,
+    "terms": "Creative Commons Attribution 4.0 (as listed on data.europa.eu)",
+    "checked": "search result only",
+    "note": "Listed on data.europa.eu. Would give planned whole-street width. The service did not answer the web reader."
+   }
+  ],
+  "looked_at": [
+   "https://www.thermaikos.gr/svak-dimou-thermaikou/"
+  ],
+  "needs_host": [
+   "thermaikosgis.open1.eu"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Kavala",
+  "municipality_el": "Καβάλα",
+  "regional_unit": "Kavala",
+  "population_2021": 65857,
+  "status": "official data found, reuse not allowed",
+  "sources": [
+   {
+    "title": "ΣΒΑΚ Στάδιο 2, Πίνακας 23 Ανάλυση οδικού δικτύου",
+    "url": "https://kavala.sump.gr/wp-content/uploads/2018/01/stadio-2_10-3-2022.pdf",
+    "page": "112-114",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "data",
+    "date": "2022-03",
+    "terms": "Site copyright page: reuse with attribution and a link is allowed; «Απαγορεύεται η χρήση του προαναφερόμενου υλικού για εμπορικούς σκοπούς, καθώς και η ανάμειξη, τροποποίηση και δημιουργία πάνω στο υλικό.»",
+    "checked": "opened",
+    "note": "A table with readable text, 123 street sections (street, from, to): carriageway width in metres, median, lanes and sidewalk width, often as a range. Main and collector roads only. The study calls the sidewalk width estimated (εκτιμώμενο), so keep it apart from surveyed widths. No coordinates: match sections by street names. PDF pages 112-114, printed 111-113."
+   },
+   {
+    "title": "ΣΒΑΚ Στάδιο 2, Εικόνα 40 Μεικτό πλάτος πεζοδρομίου",
+    "url": "https://kavala.sump.gr/wp-content/uploads/2018/01/stadio-2_10-3-2022.pdf",
+    "page": "74",
+    "kind": "mobility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "picture",
+    "date": "2022-03",
+    "terms": "Site copyright page: reuse with attribution and a link is allowed; «Απαγορεύεται η χρήση του προαναφερόμενου υλικού για εμπορικούς σκοπούς, καθώς και η ανάμειξη, τροποποίηση και δημιουργία πάνω στο υλικό.»",
+    "checked": "opened",
+    "note": "Sidewalk width per side in five classes (0, 0.1-1.0, 1.1-1.5, 1.6-2.0, over 2.0 m) on the audited axes, kerb to building line. Picture stored in strips at 75 dots per inch."
+   },
+   {
+    "title": "Σχέδιο Αστικής Προσβασιμότητας, consultation text",
+    "url": "https://kavala.gov.gr/getattachment/kavala-simera/anakoinwseis/Deltia-Tipou/2023/diavoulefsi-sxedio-astikis-prosvasimotitas/Διαβουλευση-ΣΑΠ-Δ-Καβαλας-v4.pdf",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "text",
+    "date": "2023-11",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "List of network streets without widths."
+   }
+  ],
+  "looked_at": [
+   "https://kavala.sump.gr/",
+   "https://kavala.sump.gr/copyright/",
+   "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
+  ],
+  "needs_host": [
+   "kavala.gov.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Delta",
+  "municipality_el": "Δέλτα",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 45628,
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "Οικοδομικά Τετράγωνα (legal city blocks)",
+    "url": "https://gis.dimosdelta.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=delta_vec%3Atsp_pol_ot&outputFormat=application%2Fjson",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "Creative Commons Attribution 4.0 (as listed on data.europa.eu), seen for another layer of the same service",
+    "checked": "opened",
+    "note": "1,844 blocks in EPSG:2100, 283 of them in the Sindos layer v_tsp_pol_ot_sindos. The gap between facing blocks is the planned whole-street width, not today's width. All 1,844 were downloaded; no width was measured yet."
+   },
+   {
+    "title": "Οδικό Δίκτυο ΔΜΕΟ",
+    "url": "https://gis.dimosdelta.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=delta_vec%3Aroa_lin_dmeo&outputFormat=csv",
+    "page": null,
+    "kind": "municipal GIS",
+    "covers": [],
+    "form": "data",
+    "date": null,
+    "terms": "Creative Commons Attribution 4.0 (as listed on data.europa.eu)",
+    "checked": "opened",
+    "note": "Road classes only, no width column."
+   },
+   {
+    "title": "Σχέδιο Βιώσιμης Αστικής Κινητικότητας, project file 06/2020",
+    "url": "https://www.dimosdelta.gr/wp-content/uploads/2023/02/Sxedio_Biosimis_Astikis_Kinitikotitas.pdf",
+    "page": "19, 25-27",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2020-07",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "The specification of the mobility plan. It requires a table of existing carriageway and sidewalk widths and a 1:2,000 drawing. The finished plan was not found."
+   }
+  ],
+  "looked_at": [
+   "search: Δήμος Δέλτα Σίνδος ΣΒΑΚ ΣΑΠ παραδοτέο πλάτος πεζοδρομίων dimosdelta.gr"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Kordelio-Evosmos",
+  "municipality_el": "Κορδελιό-Εύοσμος",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 105426,
+  "status": "to open",
+  "sources": [
+   {
+    "title": "ΣΒΑΚ Στάδιο 4, Πίνακας 2.3 Προτεινόμενα πλάτη (τυπικές διατομές) των οδών",
+    "url": "https://www.kordelio-evosmos.gr/wp-content/uploads/2020/07/Στάδιο-4_compressed.pdf",
+    "page": "75",
+    "kind": "mobility plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Named only in the list of contents: proposed widths, not today's. The web reader did not show the table. Table 2.1 on page 46 is a general guide, not street by street."
+   },
+   {
+    "title": "ΣΒΑΚ Στάδιο 1",
+    "url": "https://www.kordelio-evosmos.gr/wp-content/uploads/2020/07/Στάδιο-1.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "text",
+    "date": "2022-08",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "No street widths in the first 100,000 characters."
+   }
+  ],
+  "looked_at": [
+   "search: Κορδελιό-Εύοσμος ΣΒΑΚ Στάδιο 2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης kordelio-evosmos.gr (Stage 2 not found)"
+  ],
+  "needs_host": [
+   "www.kordelio-evosmos.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Serres",
+  "municipality_el": "Σέρρες",
+  "regional_unit": "Serres",
+  "population_2021": 73847,
+  "status": "summary only",
+  "sources": [
+   {
+    "title": "Σχέδιο Αστικής Προσβασιμότητας, Π2",
+    "url": "https://serres.gr/wp-content/uploads/2024/11/Π2_ΣΑΠ-Δ.-ΣΕΡΡΩΝ_v5.pdf",
+    "page": "17-55",
+    "kind": "accessibility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": null,
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Written sidewalk width classes (up to 1.5, 1.5-2.05, over 2.05 m) for the streets of the accessibility routes, about 25 streets, some with end points. No drawing seen. The best text source in the region if a few streets are worth adding by hand."
+   },
+   {
+    "title": "SUMP Serres",
+    "url": "https://serres.gr/svak/library/SUMP-Serres.pdf",
+    "page": "18, 24",
+    "kind": "mobility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2020-01",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "23.1% of sidewalks have a gross width that meets the specifications."
+   }
+  ],
+  "looked_at": [
+   "https://www.serres.gr/svak/"
+  ],
+  "needs_host": [
+   "serres.gr",
+   "www.serres.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Alexandroupoli",
+  "municipality_el": "Αλεξανδρούπολη",
+  "regional_unit": "Evros",
+  "population_2021": 71601,
+  "status": "summary only",
+  "sources": [
+   {
+    "title": "Κυκλοφοριακή Μελέτη Αλεξανδρούπολης, Α Φάση, summary",
+    "url": "https://www.pamemprosta.org/Files/Articles/20150211.Kykloforiaki.Meleti.A.Fasi-Diavoulefsi/kikloforiaki_diavoulefsi_A_fasi.pdf",
+    "page": "66-67",
+    "kind": "other study",
+    "covers": [
+     "carriageway"
+    ],
+    "form": "text",
+    "date": "2015-02-09",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Municipal traffic study on a third party's site. Proposed widths for two avenues only. First 100,000 characters read."
+   }
+  ],
+  "looked_at": [
+   "https://alexpolis.gr/σχέδιο-αστικής-προσβασιμότητας-δήμο/ (no files linked)",
+   "search: ΣΒΑΚ Αλεξανδρούπολης παραδοτέο ανάλυση υφιστάμενης κατάστασης πλάτη οδών πεζοδρόμια χάρτες pdf",
+   "search: Δήμος Αλεξανδρούπολης ΣΒΑΚ svak alexandroupoli παραδοτέα στάδιο 2"
+  ],
+  "needs_host": [
+   "alexpolis.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Komotini",
+  "municipality_el": "Κομοτηνή",
+  "regional_unit": "Rhodope",
+  "population_2021": 65107,
+  "status": "summary only",
+  "sources": [
+   {
+    "title": "ΣΒΑΚ Στάδιο 2 (336 pages)",
+    "url": "https://svak.komotini.gr/sites/default/files/svak/materials-8e9f22cc7c33/stage-2.pdf",
+    "page": "181-186",
+    "kind": "mobility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2026-07 (file date)",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "Gross sidewalk width was scored on 300 sections, but only the shares are published: 42% up to 1.5 m, 38% between, 20% at least 2.05 m. The section scores are not in the file."
+   }
+  ],
+  "looked_at": [
+   "https://svak.komotini.gr/",
+   "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Drama",
+  "municipality_el": "Δράμα",
+  "regional_unit": "Drama",
+  "population_2021": 55593,
+  "status": "summary only",
+  "sources": [
+   {
+    "title": "Σχέδιο Αστικής Προσβασιμότητας, γραμμικές διαδρομές",
+    "url": "https://dimos-dramas.gr/wp-content/uploads/2024/12/ΓΡΑΜΜΙΚΕΣ-ΔΙΑΔΡΟΜΕΣ-ΔΡΑΜΑ.pdf",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": null,
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Ten routes with streets, sides and interventions. Only target widths, not today's."
+   },
+   {
+    "title": "Proinos Typos on the plan's findings",
+    "url": "https://www.proinos-typos.gr/se-kaki-katastasi-ta-pezodromia-stin-poli-tis-dramas-me-dyskolies-prosvasimotitas-kai-empodia-apogoiteytika-ta-stoicheia-apo-to-schedio-astikis-prosvasimotitas/",
+    "page": null,
+    "kind": "other study",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2025-06-28",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Newspaper report, not an official file: 29% of sidewalks under 1.5 m, no sidewalk on 6% of road sections. The street-by-street record behind it was not found."
+   }
+  ],
+  "looked_at": [
+   "https://dimos-dramas.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-ston-dimo-dramas/",
+   "https://dimos-dramas.gr/wp-content/uploads/2024/12/ΟΔΗΓΙΕΣ-ΧΡΗΣΗΣ-ΔΙΑΔΡΑΣΤΙΚΟΥ-ΧΑΡΤΗ.pdf (interactive map: no width field)"
+  ],
+  "needs_host": [
+   "dimos-dramas.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Thermi",
+  "municipality_el": "Θέρμη",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 55238,
+  "status": "summary only",
+  "sources": [
+   {
+    "title": "Σύνοψη έκθεσης σταδίων 1-2, mobility plan review",
+    "url": "https://thermi.gov.gr/wp-content//2026/11/ΣΥΝΟΨΗ-ΕΚΘΕΣΗΣ-ΣΤΑΔΙΩΝ-1-2_04112026.pdf",
+    "page": "12",
+    "kind": "mobility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": "2026-10",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "34% of main roads in settlements have sidewalks wider than 1.65 m. The full report behind it was not found."
+   },
+   {
+    "title": "Σύνοψη ΣΒΑΚ",
+    "url": "https://thermi.gov.gr/wp-content//2025/03/ΣΥΝΟΨΗ-ΣΒΑΚ-ΔΗΜΟΥ-ΘΕΡΜΗΣ.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "text",
+    "date": "2016-02",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "No measured widths."
+   }
+  ],
+  "looked_at": [
+   "search: Δήμος Θέρμης ΣΒΑΚ αναθεώρηση παραδοτέο ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων thermi.gov.gr"
+  ],
+  "needs_host": [
+   "thermi.gov.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Ampelokipoi-Menemeni",
+  "municipality_el": "Αμπελόκηποι-Μενεμένη",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 49674,
+  "status": "summary only",
+  "sources": [
+   {
+    "title": "Παραδοτέο D5.3, Προκαταρκτική Πρόταση ΣΒΑΚ",
+    "url": "https://www.ampelokipi-menemeni.gr/wp-content/uploads/2021/03/paradoteo_d5.3.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway"
+    ],
+    "form": "text",
+    "date": "2018-11",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Carriageway widths after works for about six streets, no sidewalk widths by street, no width map."
+   }
+  ],
+  "looked_at": [
+   "search: Δήμος Αμπελοκήπων-Μενεμένης ΣΒΑΚ πλάτος πεζοδρομίων χάρτης παραδοτέο"
+  ],
+  "needs_host": [
+   "www.ampelokipi-menemeni.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Pavlos Melas",
+  "municipality_el": "Παύλος Μελάς",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 99969,
+  "status": "unreachable",
+  "sources": [
+   {
+    "title": "Παραδοτέο Π.2, Σχέδιο Αστικής Προσβασιμότητας",
+    "url": "https://pavlosmelas.gr/paradoteo-sap-pavlosmelas/",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "The site's robots rules refuse automated reading, so it was left alone. A person can look at the page."
+   }
+  ],
+  "looked_at": [
+   "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
+   "search: Δήμος Παύλου Μελά ΣΒΑΚ παραδοτέο ανάλυση πεζοδρόμια πλάτος χάρτης pavlosmelas.gr"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Kalamaria",
+  "municipality_el": "Καλαμαριά",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 92238,
+  "status": "unreachable",
+  "sources": [
+   {
+    "title": "Σχέδιο Αστικής Προσβασιμότητας, completed 2026",
+    "url": "https://kalamaria.gr/oloklirosi_sap_26/",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "The site's robots rules refuse automated reading, so it was left alone. A person can look at the page."
+   }
+  ],
+  "looked_at": [
+   "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
+   "search: Δήμος Καλαμαριάς Σχέδιο Βιώσιμης Αστικής Κινητικότητας παραδοτέο ανάλυση πεζοδρόμια πλάτος στάδιο 2 pdf"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Veria",
+  "municipality_el": "Βέροια",
+  "regional_unit": "Imathia",
+  "population_2021": 62064,
+  "status": "unreachable",
+  "sources": [
+   {
+    "title": "Σχέδιο Αστικής Προσβασιμότητας",
+    "url": "https://www.veria.gr/new/attachments/article/3340/ΣΑΠ ΔΗΜΟΥ ΒΕΡΟΙΑΣ.pdf",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "The web reader failed on the file."
+   },
+   {
+    "title": "ΣΒΑΚ Π.3",
+    "url": "https://www.veria.gr/new/files/Svak/Π.3.%20ΤΕΥΧΟΣ%20ΣΒΑΚ%20v.2.pdf",
+    "page": "10, 47",
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "text",
+    "date": null,
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Only target sidewalk widths."
+   }
+  ],
+  "looked_at": [
+   "https://www.veria.gr/new/files/Svak/Π.1.%20ΠΡΟΕΤΟΙΜΑΣΙΑ%20ΣΒΑΚ%20v.2.pdf (no widths)",
+   "search: Βέροια ΣΒΑΚ Π.2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης veria.gr Svak"
+  ],
+  "needs_host": [
+   "www.veria.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Pella (Giannitsa)",
+  "municipality_el": "Πέλλα (Γιαννιτσά)",
+  "regional_unit": "Pella",
+  "population_2021": 56918,
+  "status": "unreachable",
+  "sources": [
+   {
+    "title": "Mobility plan site",
+    "url": "https://svak.giannitsa.gr/home/",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "The site did not answer the web reader."
+   }
+  ],
+  "looked_at": [
+   "search: ΣΒΑΚ Έδεσσα Γιαννιτσά Πέλλα Νάουσα Αλεξάνδρεια Κιλκίς Πολύγυρος παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης",
+   "search: Δήμος Πέλλας Γιαννιτσά ΣΒΑΚ παραδοτέο πεζοδρόμια πλάτος giannitsa.gr"
+  ],
+  "needs_host": [
+   "svak.giannitsa.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Oraiokastro",
+  "municipality_el": "Ωραιόκαστρο",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 40114,
+  "status": "unreachable",
+  "sources": [
+   {
+    "title": "Οικοδομικά τετράγωνα, Οικοδομική γραμμή, Οδικό Δίκτυο (ΓΠΣ 2024)",
+    "url": "https://gis.oraiokastro.gr/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "Layers v_tsp_pol_ot, v_tsp_lin_ot_oikodomiki and roa_lin_odiko_diktyo_gps_2024 are listed on data.europa.eu. The first would give planned whole-street width. The service was allowed here but answered 504 (gateway time-out)."
+   }
+  ],
+  "looked_at": [
+   "search: Δήμος Ωραιοκάστρου ΣΒΑΚ παραδοτέο στάδιο 2 υφιστάμενη κατάσταση πεζοδρόμια πλάτος oraiokastro.gr"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Alexandreia",
+  "municipality_el": "Αλεξάνδρεια",
+  "regional_unit": "Imathia",
+  "population_2021": 38293,
+  "status": "unreachable",
+  "sources": [
+   {
+    "title": "Σχέδιο Αστικής Προσβασιμότητας, Π1 with maps",
+    "url": "https://app.box.com/s/qj7oqwf2a8tjp01mx7y8hye8dle7v5ab",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "Linked from the municipality's own page, which was read. The file itself was not opened."
+   }
+  ],
+  "looked_at": [
+   "https://www.alexandria.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-ston-dimo-aleksandreias/"
+  ],
+  "needs_host": [
+   "app.box.com"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Edessa",
+  "municipality_el": "Έδεσσα",
+  "regional_unit": "Pella",
+  "population_2021": 26336,
+  "status": "unreachable",
+  "sources": [
+   {
+    "title": "Accessibility plan consultation page",
+    "url": "http://www.dimosedessas.gov.gr/el/content/diavouleusi-sto-sxedio-ekponisis-tou-Sxediou-Astikis",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "The site did not answer the web reader."
+   }
+  ],
+  "looked_at": [
+   "https://edessaiki.gr/archives/7793 (no widths)",
+   "search: ΣΒΑΚ Έδεσσα Γιαννιτσά Πέλλα Νάουσα Αλεξάνδρεια Κιλκίς Πολύγυρος παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης"
+  ],
+  "needs_host": [
+   "www.dimosedessas.gov.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Thessaloniki",
+  "municipality_el": "Θεσσαλονίκη",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 317778,
+  "status": "nothing found",
+  "sources": [
+   {
+    "title": "Οικοδομικά Τετράγωνα (ΕΣΥΕ)",
+    "url": "https://sdi.thessaloniki.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=saloniki%3Atsp_pol_ot_esye&outputFormat=application%2Fjson",
+    "page": null,
+    "kind": "municipal GIS",
+    "covers": [],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "Statistical blocks, not legal ones, so the gap between them is not a street width. No width field."
+   },
+   {
+    "title": "Ενδεικτικό Τοπογραφικό Υπόβαθρο",
+    "url": "https://maps.thessaloniki.gr/server/rest/services/Hosted/ypovathro_No_Astikos/VectorTileServer",
+    "page": null,
+    "kind": "municipal GIS",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "Creative Commons Attribution 4.0 (as listed on data.europa.eu)",
+    "checked": "search result only",
+    "note": "Topographic base map as vector tiles, listed on data.europa.eu. If it draws kerbs, both widths could be measured from it. The best lead for the city, still to be opened."
+   }
+  ],
+  "looked_at": [
+   "https://opendata.thessaloniki.gr/en/dataset (page came back empty)",
+   "https://sdi.thessaloniki.gr/geoserver/wms (first part of the layer list, no road layer)",
+   "data.europa.eu search API, all Greek municipal map layers (no width layer for this municipality)",
+   "search: Δήμος Θεσσαλονίκης ΣΒΑΚ τελικό παραδοτέο πεζοδρόμια πλάτος μικρότερο 1,5 μέτρα χάρτης οδών thessaloniki.gr svak",
+   "search: Δήμος Θεσσαλονίκης Σχέδιο Αστικής Προσβασιμότητας πεζοδρόμια πλάτος παραδοτέο Π1 thessaloniki.gr"
+  ],
+  "needs_host": [
+   "maps.thessaloniki.gr",
+   "sdi.thessaloniki.gr",
+   "opendata.thessaloniki.gr",
+   "thessaloniki.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Katerini",
+  "municipality_el": "Κατερίνη",
+  "regional_unit": "Pieria",
+  "population_2021": 82971,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "search: ΣΒΑΚ Κατερίνη παραδοτέο υφιστάμενη κατάσταση πεζοδρόμια πλάτος katerini.gr pdf",
+   "search: Δήμος Κατερίνης Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο Π1 pdf πεζοδρόμια πλάτος katerini.gr"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Neapoli-Sykies",
+  "municipality_el": "Νεάπολη-Συκιές",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 80851,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://www.dimosneapolis-sykeon.gr/δημος/σχεδια-δρασης/σαπ (only a questionnaire)",
+   "https://svakneapolis-sykeon.gr/ (the plan's old address now shows gambling adverts: do not link it)",
+   "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Pylaia-Chortiatis",
+  "municipality_el": "Πυλαία-Χορτιάτης",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 72223,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
+   "search: Δήμος Πυλαίας-Χορτιάτη ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πεζοδρόμια πλάτος"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Xanthi",
+  "municipality_el": "Ξάνθη",
+  "regional_unit": "Xanthi",
+  "population_2021": 66162,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://www.cityofxanthi.gr/enimerosi/nea/press/oloklerose-schediou-astikes-prosbasimotetas-demou-xanthes (no plan files linked)",
+   "search: Δήμος Ξάνθης ΣΒΑΚ παραδοτέο στάδιο ανάλυση υφιστάμενης κατάστασης cityofxanthi.gr katevasma svak pdf",
+   "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Kilkis",
+  "municipality_el": "Κιλκίς",
+  "regional_unit": "Kilkis",
+  "population_2021": 45489,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://www.e-kilkis.gr/index.php/oloklirothike-to-schedio-astikis-prosvasimotitas-s-a-p-tou-dimou-kilkis/ (press release only)",
+   "https://www.e-kilkis.gr/index.php/schedio-astikis-prosvasimotitas-s-a-p/ (failed to open)",
+   "search: Δήμος Κιλκίς ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων οδοστρώματος"
+  ],
+  "needs_host": [
+   "www.e-kilkis.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Eordaia (Ptolemaida)",
+  "municipality_el": "Εορδαία (Πτολεμαΐδα)",
+  "regional_unit": "Kozani",
+  "population_2021": 42414,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://www.eordaia.gov.gr/wp-content/uploads/2020/07/svak-p2.pdf (read, no width map; says width measurements exist for some areas in earlier deliverables)",
+   "https://www.eordaia.gov.gr/wp-content/uploads/2020/07/svak-p3.pdf (read, no widths)",
+   "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf"
+  ],
+  "needs_host": [
+   "www.eordaia.gov.gr"
+  ],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Lagkadas",
+  "municipality_el": "Λαγκαδάς",
+  "regional_unit": "Thessaloniki",
+  "population_2021": 37072,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "search: Δήμος Λαγκαδά ΣΒΑΚ παραδοτέο στάδιο 2 πλάτος πεζοδρομίων",
+   "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Nea Propontida",
+  "municipality_el": "Νέα Προποντίδα",
+  "regional_unit": "Chalkidiki",
+  "population_2021": 34391,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://svak-nea-propontida.gr/σβακ-δήμου/ (only a brochure published)",
+   "search: Νέα Προποντίδα ΣΒΑΚ παραδοτέο ανάλυση υφιστάμενης κατάστασης nea-propontida.gr πλάτος οδών πεζοδρομίων pdf"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Kastoria",
+  "municipality_el": "Καστοριά",
+  "regional_unit": "Kastoria",
+  "population_2021": 33227,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://kastoria.gov.gr/schedio-viosimis-astikis-kinitikotitas/stadia-exelixis-svak-dimou-kastorias/ (no files published)",
+   "search: Δήμος Καστοριάς Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων kastoria.gr"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Orestiada",
+  "municipality_el": "Ορεστιάδα",
+  "regional_unit": "Evros",
+  "population_2021": 31694,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://www.orestiada.gr/notices/diavoulefsi-gia-tin-ekponisi-tou-sxediou-astikis-prosvasimotitas-s-a-p-tou-dimou-mas/ (says sidewalk widths were recorded in the field; values not published there)",
+   "search: Δήμος Ορεστιάδας ΣΑΠ ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων χάρτης pdf"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Florina",
+  "municipality_el": "Φλώρινα",
+  "regional_unit": "Florina",
+  "population_2021": 29611,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://cityoflorina.gr/wp-content/uploads/2026/08/Ανακοίνωση-ΣΑΠ.pdf (read: only minimum widths; says a geospatial database was built but does not link it)",
+   "search: Δήμος Φλώρινας Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων cityoflorina.gr"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Grevena",
+  "municipality_el": "Γρεβενά",
+  "regional_unit": "Grevena",
+  "population_2021": 21440,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://www.dimosgrevenon.gr/attachments/article/2406/ΠΑΡΟΥΣΙΑΣΗ%20Π.2.pdf (slides of the existing-conditions stage, read, no widths)",
+   "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Polygyros",
+  "municipality_el": "Πολύγυρος",
+  "regional_unit": "Chalkidiki",
+  "population_2021": 21350,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "https://polygyros.gr/schedio-astikis-prosvasimotitas-dimoy-polygyroy/ (no measured widths)",
+   "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Thasos",
+  "municipality_el": "Θάσος",
+  "regional_unit": "Thasos",
+  "population_2021": 13055,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "search: Δήμος Θάσου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας πλάτος πεζοδρομίων thassos.gr παραδοτέο"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ }
+]

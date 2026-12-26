@@ -22,7 +22,6 @@ from extract_study import drawn_lines, read_page
 PAGE = 152
 KM_X, KM_Y = 363000, 4309000                # the grid line nearest the top left corner of the map, as printed on its frame
 MAP_RIGHT = 870                             # the map ends here (points); the legend and the small map are to its right
-LEGEND = {'#d7191c': 'none', '#f07c4a': '<1,5', '#ffffc0': '1,5-2,1', '#b2df8a': '2,1-3', '#1a9641': '>3', '#fff201': 'pedestrian street'}
 STEP, REACH, TURN, SQUARE = 2.0, 36.0, 30, 20    # metres between readings, how far the facing side may be, and degrees it may turn and be out of square
 SHORT, GAP = 10.0, 15.0                     # a shorter pair is left out, and a shorter break in a pair is bridged (m)
 CORNER = 15.0                               # a side reaches further into a junction than the one facing it: shorter ends are left out (m)
@@ -48,7 +47,7 @@ def apart(a, b, whole):
     """The smallest angle between two directions, in degrees; whole is pi when a line and its reverse are the same."""
     return math.degrees(abs((a - b + whole / 2) % whole - whole / 2))
 
-sheet = read_page(pymupdf.open(sys.argv[1])[PAGE - 1], dict(kind='sidewalk', legend=LEGEND))
+sheet = read_page(pymupdf.open(sys.argv[1])[PAGE - 1])
 place = grid(sheet['drawings'])
 sides = [(e['class'], LineString(place(p))) for e, p in drawn_lines(sheet, sheet['legends'][0])[0] if p[:, 0].max() < MAP_RIGHT]        # the legend's own samples are to the right
 lines = [l for _, l in sides]; tree = STRtree(lines); foot = [c == 'pedestrian street' for c, _ in sides]
