@@ -11,7 +11,7 @@ import build_city_plan as build
 from test_map import colours, english, ready
 
 DATA = {t: json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features'] for t in build.TOWNS}
-KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65}         # planned widths in each are at least this long
+KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90}         # planned widths in each are at least this long
 ROWS = {t: [f['properties'] for f in fs] for t, fs in DATA.items()}
 WIDTHS = {'survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'city_plan_street_width_m'}
 bad = lambda town, test: [p['id'] for p in ROWS[town] if not test(p)][:10]
@@ -23,7 +23,7 @@ def test_every_town_with_planned_widths_only_is_built_by_the_script():
 
 @towns
 def test_ids_are_unique_and_places_are_inside_the_town(town):
-    start, (x0, y0, x1, y1), _, _ = build.TOWNS[town]; rows = ROWS[town]
+    start, (x0, y0, x1, y1), *_ = build.TOWNS[town]; rows = ROWS[town]
     assert len({p['id'] for p in rows}) == len(rows) and sum(p['length_m'] for p in rows if p['city_plan_street_width_m']) / 1000 > KM[town]
     assert not bad(town, lambda p: p['id'].startswith(f"{start}-{p['osm_way']}-") and len(p['id']) <= 20 and p['settlement'] == town)
     assert not [f['properties']['id'] for f in DATA[town] for x, y in f['geometry']['coordinates'] if not (x0 - .02 < x < x1 + .02 and y0 - .02 < y < y1 + .02)]
@@ -66,6 +66,26 @@ def test_reads_blocks_from_a_shapefile_without_the_traffic_islands(tmp_path):
     with zipfile.ZipFile(tmp_path / 'blocks', 'w') as z: z.writestr('a.shp', shapes); z.writestr('a.dbf', table)
     assert [b.area for b in build.legal_blocks(tmp_path / 'blocks')] == [81 - 4]
 
+def test_a_block_without_a_plan_in_force_is_found_by_what_the_layer_says(tmp_path):
+    square = {'type': 'Polygon', 'coordinates': [[[0, 0], [9, 0], [9, 9], [0, 9], [0, 0]]]}
+    said = ['Άκυρο ΣτΕ', 'Κατέπεσε στο ΣΤΕ', 'Ακύρωση με την 3562/2015 Απόφαση ΣτΕ', 'ΕΚΤΟΣ  ΣΧΕΔΙΟΥ', None, 'Τροποποίηση', 'Ακυρώθηκε με 3727/80 αποφ. Επανεγκρίθηκε με ΦΕΚ.400/8']
+    (tmp_path / 'blocks').write_text(json.dumps({'features': [{'properties': {'note': s, 'id': 1}, 'geometry': square} for s in said]}), encoding='utf8')
+    assert len(build.without_a_plan(tmp_path / 'blocks')) == 4 and len(build.legal_blocks(tmp_path / 'blocks')) == 7
+
+def test_kalamata_has_no_planned_width_where_the_plan_was_annulled():
+    """Paralia Vergas, along the coast to the south-east: only another layer of the municipality says so."""
+    there = [f['properties'] for f in DATA['kalamata'] if f['geometry']['coordinates'][0][0] > 22.146 and f['geometry']['coordinates'][0][1] < 37.0225]
+    assert len(there) > 100 and not [p['id'] for p in there if p['city_plan_street_width_m']]
+
+def test_reads_the_area_inside_a_boundary_line(tmp_path):
+    lines = [[(0, 0), (9, 0), (9, 9)], [(9, 9), (0, 9), (0, 0)]]
+    (tmp_path / 'line').write_text(json.dumps({'features': [{'geometry': {'type': 'LineString', 'coordinates': c}} for c in lines]}))
+    assert build.inside(tmp_path / 'line').area == 81
+
+def test_nikaia_rentis_says_which_widths_it_leaves_out(visit):
+    page = opened(ready(visit()), 'nikaia-rentis', 'Nikaia-Rentis'); about = page.locator('#about-nikaia-rentis')
+    assert 'Not used' in about.inner_text() and about.locator('a[href="https://nikaia-rentis.sump.gr/copyright/"]').count() == 1
+
 def measure(blocks, *streets):
     edges = [LineString(c) for b in blocks for c in zip(b.exterior.coords, b.exterior.coords[1:])]; lines = [LineString(s) for s in streets]
     return build.settle(*build.readings(lines[0], 0, lines, STRtree(lines), edges, STRtree(edges), blocks, STRtree(blocks)))
@@ -89,7 +109,9 @@ def opened(page, town='heraklion', name='Heraklion'):
     page.click(f'#a-{town}'); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
     return ready(page)
 
-PLACES = [('heraklion', 'Heraklion', 'tsp_pol_ot'), ('patras', 'Patras', 'gissrvweb.geopatras.gr/webapps/g-opengeodata/'), ('agrinio', 'Agrinio', 'agriniovec-tsp_pol_ot'), ('messolonghi', 'Messolonghi', 'mesvec-tsp_pol_ot')]
+NOT_HELD = {'nikaia-rentis'}           # today's widths exist there, but their terms do not allow this use, so the page must not say none was found
+PLACES = [('nikaia-rentis', 'Nikaia-Rentis', 'a55eca78-e69f-426d-9c64-78f3478587aa'), ('heraklion', 'Heraklion', 'tsp_pol_ot'), ('patras', 'Patras', 'gissrvweb.geopatras.gr/webapps/g-opengeodata/'), ('agrinio', 'Agrinio', 'agriniovec-tsp_pol_ot'), ('messolonghi', 'Messolonghi', 'mesvec-tsp_pol_ot'), ('kalamata', 'Kalamata', 'klmtvec-tsp_pol_ot'),
+          ('ilion', 'Ilion', 'ilionvec-tsp_pol_oikodomika_tetragona'), ('egaleo', 'Egaleo', 'gis-tsp_pol_ot'), ('agia-paraskevi', 'Agia Paraskevi', 'vec-tsp_pol_ot_xoris_tropop_ex')]
 
 @pytest.mark.parametrize('town, name, source', PLACES)
 def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, name, source):
@@ -100,9 +122,13 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
     for part in ('.views', '#plan', '#sum', '#walk', '#about-crete', '#about-athens', '#parts'):
         assert page.locator(part).is_hidden(), part
     card = page.inner_text('#card')
-    assert 'City plan, planned' in card and 'sidewalks included' in card and 'No current road or sidewalk width found' in card
+    assert 'City plan, planned' in card and 'sidewalks included' in card and ('This map has no current road or sidewalk width' if town in NOT_HELD else 'No current road or sidewalk width found') in card
     assert 'survey' not in card.lower() and 'Difference' not in card
     assert page.locator(f'#card a[href$="{source}"]').count() == 1 and page.locator('#card a[href*="dimosagn"]').count() == 0
+    if json.loads((ROOT / 'data/towns.json').read_text(encoding='utf8'))[town]['about'] == 'planned':       # what it says about the source is about this town alone
+        about = page.locator('#about-planned')
+        assert about.locator(f'a[href$="{source}"]').count() == 1 and name in about.inner_text() and '{' not in about.inner_text() + page.inner_text('#credits')
+        assert not [n for t, n, _ in PLACES if t != town and n in about.inner_text()]
     page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
     assert page.locator('.views button:visible').count() == 6
     page.click('#m-plan')
@@ -118,7 +144,7 @@ def test_a_link_opens_heraklion_and_a_street_is_found(visit):
     assert Path(d.value.path()).read_bytes() == (ROOT / 'data/heraklion.csv').read_bytes() and not page.problems
 
 @pytest.mark.parametrize('width', [360, 1280])
-@pytest.mark.parametrize('town, name', [('heraklion', 'Ηράκλειο'), ('patras', 'Πάτρα')])
+@pytest.mark.parametrize('town, name', [('heraklion', 'Ηράκλειο'), ('patras', 'Πάτρα'), ('nikaia-rentis', 'Νίκαια'), ('ilion', 'Ίλιον')])
 def test_it_is_all_greek_and_fits(visit, width, town, name):
     page = opened(ready(visit(width, 780, locale='el-GR')), town, name)
     assert not english(page) - {'CC', 'BY'} and page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems

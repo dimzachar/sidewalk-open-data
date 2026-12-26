@@ -3,6 +3,7 @@ import { applyD1Migrations } from "cloudflare:test";
 import { afterEach, beforeAll, beforeEach, expect, inject, it, vi } from "vite-plus/test";
 import { copyAndRestore } from "../../worker/backup.ts";
 import { LAYERS, note, PAGES, runChecks } from "../../worker/checks.ts";
+import { visitorOf } from "../../worker/limits.ts";
 import ids from "../../worker/segment-ids.json" with { type: "json" };
 
 const SITE = "https://map.example";
@@ -21,6 +22,9 @@ const nightlyBackup = async () => {
 	const body: { ran: boolean } = await response.json();
 	return [response.status, body.ran];
 };
+
+const of = (address: string) => visitorOf(new Request(SITE, { headers: { "CF-Connecting-IP": address } }));
+const health = async () => (await exports.default.fetch(`${SITE}/api/health`, { headers: { "CF-Connecting-IP": "203.0.113.1" } })).status;
 
 beforeAll(async () => {
 	await applyD1Migrations(env.REPORTS, inject("reports"));
@@ -60,9 +64,29 @@ it.each([
 it("refuses other sites, long messages and floods", async () => {
 	expect((await post("report", good, { Origin: "https://elsewhere.example" })).status).toBe(403);
 	expect((await post("report", { ...good, note: "x".repeat(5000) })).status).toBe(413);
-	const answers = await Promise.all(Array.from({ length: 14 }, async () => (await post("report", good)).status));
+	const answers = await Promise.all(Array.from({ length: 14 }, async (_, i) => (await post("report", { ...good, width: i })).status));
 	expect(answers).toContain(429);
-	expect((await reports()).length).toBeLessThanOrEqual(10);
+	expect((await reports()).length).toBe(5);
+});
+
+it("keeps the same report once, and thanks for both", async () => {
+	expect((await post("report", { ...good, width: null })).status).toBe(201);
+	expect((await post("report", { ...good, width: null })).status).toBe(201);
+	expect((await post("report", { ...good, part: "right" })).status).toBe(201);
+	expect((await reports()).length).toBe(2);
+});
+
+it("counts one IPv6 connection as one visitor", () => {
+	expect(of("2001:db8:0:7::1")).toBe(of("2001:0db8::7:a:b:c:d"));
+	expect(of("2001:db8:0:7::1")).not.toBe(of("2001:db8:0:8::1"));
+	expect(of("::1")).toBe("0:0:0:0::/64");
+	expect(of("192.0.2.1")).toBe("192.0.2.1");
+});
+
+it("limits the paths that read the database without a message", async () => {
+	const answers = await Promise.all(Array.from({ length: 35 }, health));
+	expect(answers.filter((status) => status === 200).length).toBe(30);
+	expect(answers.filter((status) => status === 429).length).toBe(5);
 });
 
 it("counts the same fault once a day", async () => {
@@ -123,4 +147,22 @@ it("runs each nightly job once a day, and says so when the backup fails", async 
 	vi.spyOn(crypto.subtle, "digest").mockImplementation(async () => crypto.getRandomValues(new Uint8Array(32)).buffer);
 	expect(await nightlyBackup()).toEqual([500, true]);
 	expect(await nightlyBackup()).toEqual([500, false]);
+});
+
+// last, because the Worker remembers for the rest of the day that it is full
+it("stops at the daily number of reports and faults", async () => {
+	await env.REPORTS.prepare(
+		`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 300)
+		 INSERT INTO reports (segment_id, part, note, version) SELECT 'x', 'road', i, 'v' FROM n`,
+	).run();
+	const answer = await post("report", good);
+	expect(answer.status).toBe(429);
+	expect(await answer.json()).toMatchObject({ code: "today" });
+	expect((await reports()).length).toBe(300);
+	await env.REPORTS.prepare(
+		`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 50)
+		 INSERT INTO faults (source, message, version) SELECT 'page', i, 'v' FROM n`,
+	).run();
+	expect((await post("fault", { message: "one more" })).status).toBe(204);
+	expect(await env.REPORTS.prepare("SELECT count(*) AS n FROM faults").first("n")).toBe(50);
 });

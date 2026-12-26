@@ -1,6 +1,8 @@
 import { env } from "cloudflare:workers";
 import { backUp } from "./backup.ts";
 import { runChecks } from "./checks.ts";
+import { visitorOf } from "./limits.ts";
+import { serveMcp } from "./mcp.ts";
 import { addFault, addReport, recordFault } from "./visitors.ts";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -8,8 +10,8 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 /** The files of the map are served before this runs. Only what is not a file arrives here. */
 async function answer(request: Request): Promise<Response> {
 	const { pathname } = new URL(request.url);
-	if (pathname === "/api/health" && request.method === "GET") {
-		return health();
+	if (pathname === "/mcp") {
+		return serveMcp(request);
 	}
 	if (pathname === "/api/report" && request.method === "POST") {
 		return addReport(request);
@@ -18,8 +20,14 @@ async function answer(request: Request): Promise<Response> {
 		return addFault(request);
 	}
 	const job = pathname === "/api/nightly/checks" ? "checks" : pathname === "/api/nightly/backup" ? "backup" : undefined;
-	if (job && request.method === "POST") {
-		return nightly(job);
+	const asksHealth = pathname === "/api/health" && request.method === "GET";
+	if (asksHealth || (job && request.method === "POST")) {
+		// both read the database, whose free allowance is shared with the reports
+		const { success } = await env.STATUS.limit({ key: visitorOf(request) });
+		if (!success) {
+			return Response.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
+		}
+		return job ? nightly(job) : health();
 	}
 	return pathname.startsWith("/api/") ? json({ error: "Not found" }, 404) : new Response("Not found", { status: 404 });
 }
@@ -41,11 +49,11 @@ async function nightly(job: "checks" | "backup"): Promise<Response> {
 	return json({ ok, ran: claimed.meta.changes > 0, results }, ok ? 200 : 500);
 }
 
-/** scripts/deploy.sh rolls back unless this says ok. */
+/** scripts/deploy.sh rolls back unless this says ok. It reads one row of each database, however large they grow. */
 async function health(): Promise<Response> {
 	const [reports, backups] = await Promise.all([
-		env.REPORTS.prepare("SELECT count(*) AS n FROM checks").first("n"),
-		env.BACKUPS.prepare("SELECT count(*) AS n FROM restore_test").first("n"),
+		env.REPORTS.prepare("SELECT EXISTS (SELECT 1 FROM checks) AS n").first("n"),
+		env.BACKUPS.prepare("SELECT EXISTS (SELECT 1 FROM restore_test) AS n").first("n"),
 	]);
 	const ok = reports !== null && backups !== null;
 	return json({ ok, version: env.VERSION }, ok ? 200 : 503);
