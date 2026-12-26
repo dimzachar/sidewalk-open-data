@@ -1,0 +1,114 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Corfu",
+  "el": "της Κέρκυρας"
+ },
+ "map": {
+  "file": "corfu",
+  "start": [
+   [39.6225, 19.918],
+   16
+  ],
+  "bounds": [
+   [39.57, 19.82],
+   [39.665, 19.965]
+  ],
+  "views": [
+   "plan"
+  ],
+  "property_lines": true,
+  "tools": [],
+  "about": "corfu",
+  "source": "corfu",
+  "download": "corfu"
+ },
+ "text": {
+  "area.corfu": {
+   "en": "Corfu town",
+   "el": "Κέρκυρα"
+  },
+  "headline.corfu": {
+   "en": "For Corfu town, only the width between property lines was found",
+   "el": "Για την πόλη της Κέρκυρας βρέθηκε μόνο το πλάτος ανάμεσα στα όρια των ιδιοκτησιών"
+  },
+  "lead.corfu": {
+   "en": "The widths are the whole street between the properties on its two sides, with its sidewalks and any other public strip. The map has no width of a road or a sidewalk by itself here.",
+   "el": "Τα πλάτη αφορούν όλον τον δρόμο ανάμεσα στις ιδιοκτησίες των δύο πλευρών, μαζί με τα πεζοδρόμια και κάθε άλλη κοινόχρηστη λωρίδα. Ο χάρτης δεν έχει εδώ χωριστό πλάτος για οδόστρωμα ή πεζοδρόμιο."
+  },
+  "from.corfu": {
+   "en": "<b><a href=\"https://services.opendatacorfu.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=corfu:BLOCKS_CORFU&outputFormat=application/json&count=1\">Block outlines</a>, open data server of the Municipality of Central Corfu and Diapontia Islands.</b> The width is the distance between the blocks on the two sides of a street, measured for this map every 4 m. The server asks for no fee and states no limits on use.",
+   "el": "<b><a href=\"https://services.opendatacorfu.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=corfu:BLOCKS_CORFU&outputFormat=application/json&count=1\">Περιγράμματα οικοδομικών τετραγώνων</a>, διακομιστής ανοικτών δεδομένων του Δήμου Κεντρικής Κέρκυρας και Διαποντίων Νήσων.</b> Το πλάτος είναι η απόσταση ανάμεσα στα τετράγωνα στις δύο πλευρές του δρόμου, μετρημένη για αυτόν τον χάρτη κάθε 4 μ. Ο διακομιστής δεν ζητά αμοιβή και δεν αναφέρει περιορισμούς χρήσης."
+  },
+  "read.corfu_lines": {
+   "en": "<b>These are property lines, not the city plan.</b> The server does not say what the blocks are. Their codes match the land registry numbers of 1,892 of the 1,897 properties compared, so they were read as land registry blocks. Property lines can differ from the walls and kerbs on the street.",
+   "el": "<b>Είναι όρια ιδιοκτησιών, όχι το σχέδιο πόλης.</b> Ο διακομιστής δεν λέει τι είναι τα τετράγωνα. Οι κωδικοί τους συμφωνούν με τους αριθμούς κτηματολογίου 1.892 από τις 1.897 ιδιοκτησίες που συγκρίθηκαν, άρα διαβάστηκαν ως τετράγωνα του κτηματολογίου. Τα όρια ιδιοκτησιών μπορεί να διαφέρουν από τους τοίχους και τα κράσπεδα στον δρόμο."
+  },
+  "read.corfu_missing": {
+   "en": "<b>Not on the map yet for Corfu town:</b> widths of roads and sidewalks. The mobility plan has some, but the terms of its site do not allow changes to its content.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την πόλη της Κέρκυρας:</b> πλάτη οδοστρωμάτων και πεζοδρομίων. Το ΣΒΑΚ έχει μερικά, αλλά οι όροι του ιστοτόπου του δεν επιτρέπουν αλλαγές στο περιεχόμενό του."
+  },
+  "take.credits.corfu": {
+   "en": "Widths measured from: block outlines, Municipality of Central Corfu and Diapontia Islands. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη που μετρήθηκαν από: περιγράμματα οικοδομικών τετραγώνων, Δήμος Κεντρικής Κέρκυρας και Διαποντίων Νήσων. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.corfu"
+  ],
+  "read": [
+   "read.clear",
+   "read.corfu_lines",
+   "read.corfu_missing"
+  ]
+ },
+ "sources": {
+  "corfu": {
+   "title": "Block outlines («Περιγράμματα ΟΤ»), open data server of the Municipality of Central Corfu, as served on 26 December 2026",
+   "title_el": "Περιγράμματα ΟΤ, διακομιστής ανοικτών δεδομένων του Δήμου Κεντρικής Κέρκυρας, όπως ήταν στις 26 Δεκεμβρίου 2026",
+   "url": "https://services.opendatacorfu.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=corfu:BLOCKS_CORFU&outputFormat=application/json&count=1",
+   "published": "2026-12-26"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Corfu town and the suburbs next to it: the width between property lines for 67 of 180 km. No width of a road or sidewalk by itself.",
+    "el": "Η πόλη της Κέρκυρας και τα διπλανά προάστια: πλάτος ανάμεσα στα όρια ιδιοκτησιών για 67 από τα 180 χλμ. Κανένα χωριστό πλάτος οδοστρώματος ή πεζοδρομίου."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The server lists no fees and no access limits, and names no licence. Only distances measured between its blocks are used, with credit.",
+    "el": "Ο διακομιστής δεν αναφέρει χρεώσεις ή περιορισμούς πρόσβασης, ούτε άδεια χρήσης. Χρησιμοποιούνται μόνο αποστάσεις που μετρήθηκαν ανάμεσα στα τετράγωνά του, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: measured from block outlines of the Municipality of Central Corfu and Diapontia Islands. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν από περιγράμματα οικοδομικών τετραγώνων του Δήμου Κεντρικής Κέρκυρας και Διαποντίων Νήσων. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "property_lines": "corfu-property-lines"
+   }
+  },
+  "sources": {
+   "corfu-property-lines": {
+    "from": "corfu",
+    "method": {
+     "en": "Distance between the land registry blocks on the two sides of a street, measured for this dataset every few metres. The figure is the middle reading. It is the whole street between properties, sidewalks included.",
+     "el": "Απόσταση ανάμεσα στα τετράγωνα του κτηματολογίου στις δύο πλευρές του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλος ο δρόμος ανάμεσα στις ιδιοκτησίες, μαζί με τα πεζοδρόμια."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Corfu block outlines": "https://services.opendatacorfu.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=corfu:BLOCKS_CORFU&outputFormat=application/json&count=1"
+ }
+}
