@@ -13,10 +13,11 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/osm_tags.json` | OpenStreetMap lane, sidewalk and width tags used |
 | `data/thesis_2009.json` | Road widths at 30 cross-sections in the NTUA thesis, with page numbers |
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
+| `data/places/<town>.json` | The same for each other town, from OpenStreetMap only, for its "Fix first" view |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/footpaths.geojson` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
-| `site/` | The map page. `text.json` holds the text that towns share, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, `summary.js` the town summaries and what is printed, and `towns.js` the town search and the map of Greece |
+| `site/` | The map page. `text.json` holds the text that towns share, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, `priority.js` the "Fix first" list of the towns outside Agios Nikolaos, `summary.js` the town summaries and what is printed, and `towns.js` the town search and the map of Greece |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
 | `docs/towns/`, `docs/planned-widths.md` | A page about each town, and one for what towns with only planned widths share |
 | `docs/mcp.md` | How to ask the data from Claude or from a program, with an example for a block in Athens |
@@ -25,7 +26,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 
 ## How a change goes online
 
-1. Each change is a pull request. GitHub builds the site and runs all the tests.
+1. Each change is a pull request. GitHub joins it with `master` as it is at that moment, builds the site and runs all the tests. A branch without a pull request is not tested.
 2. After a merge into `master` the tests run again, and only then does that same build go to Cloudflare. If a test fails or does not run, the site stays as it was.
 3. The deploy checks the live site, asks the MCP server for a street, and sends a test report, which it then deletes. If the new version is not healthy, it puts the version before it back.
 
@@ -39,6 +40,8 @@ playwright install chromium
 npm run build && npm run check && npm test && python -m pytest
 npm run dev
 ```
+
+The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares them between three machines (`SHARD=1/3`).
 
 ## What the live site tells us
 
@@ -89,6 +92,8 @@ A town is a few files of its own. The site's shared files stay as they are, so s
 2. `data/towns/<town>.json`. The start of `scripts/town_files.py` explains each part. The build joins these files into the page, its title and description, the town search, the map of Greece, the open dataset and the nightly checks. It stops when a part is missing or a key is there twice.
 3. `docs/towns/<town>.md`: the source, what the columns mean, what was checked, what is missing, and the terms.
 4. `tests/test_<town>.py`, with a source test for every width column. A town with [planned widths only](docs/planned-widths.md) has no test of its own: it gets a line in `TOWNS` of `scripts/build_city_plan.py` and in `tests/test_city_plan.py`.
+
+A town with sidewalk widths gets the "Fix first" view by itself, whatever its width classes. Run `python scripts/fetch_town_places.py <town>` after its dataset is written, so that the list also counts schools, health services and bus stops. Until then the page says that they were not looked up.
 
 Leave out `order`: the town then goes last in each list. A kind of width, class or view that no town has yet also needs its colours and texts in `site/`.
 
@@ -192,6 +197,16 @@ Slope is left out. OpenStreetMap gives a percentage on three paths only, and the
 ## Where to fix first
 
 The page scores a stretch as `need_level` plus 2 for a school, 2 for a health service, 1 for a bus stop and 1 for a main road. A stretch with `need_level` 0 scores 0. A street's score is the average over its judged length, and streets with under 100 m judged are not listed. These points are a choice made for this map, not an official method, and a score of 0 does not mean a street meets the 1.50 m clear-passage rule.
+
+In every other town with sidewalk widths, `site/priority.js` works the same score out in the browser when the view is opened. Nothing is added to the datasets, and nothing is stored with the widths of Lamia, whose terms differ.
+
+- The points follow the town's own classes, and a class gets only what it is sure to deserve. "Under 1.5 m" gets 1, although it may be under 1.0 m. Athens' "1-2 m" gets 0, although it may be under 1.5 m. The page says so.
+- The sources of Thessaloniki and Chalandri do not say where a sidewalk is missing, so such streets are unknown there, not first in the list.
+- Schools, health services and bus stops come from OpenStreetMap (`data/places/`, made by `scripts/fetch_town_places.py`), and the distance is to the edge of a school's grounds where they are drawn. Overture Maps was not used, because it leaves out places mapped as a point: about a third of the schools.
+- OpenStreetMap may lack a school, and its street then stands too low. The page gives the numbers found, and a warning where there is less than one school for 10 km of judged streets, a rule of thumb. That is Rafina today.
+- Athens and Lamia do not say which streets are main roads, so that reason is left out there. The Athens list is for one district at a time.
+- The list shows 12 streets, and 60 at most.
+- A town with planned widths only has no such view, because a plan does not show today's sidewalks.
 
 ## Town summaries and printing
 

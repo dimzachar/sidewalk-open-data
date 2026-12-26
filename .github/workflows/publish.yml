@@ -2,8 +2,10 @@
 # the publish job needs the test job, so a failed, cancelled or missing test publishes nothing.
 name: Test and publish
 
+# A pull request is tested as it would be after the merge: together with master as it is at that moment.
 on:
   push:
+    branches: [master]
   pull_request:
   workflow_dispatch:
 
@@ -18,9 +20,14 @@ env:
   CF_SEND_TELEMETRY: 'false'
 
 jobs:
-  test:
+  # The page is tested on three machines at the same time, a third of the tests on each
+  part:
+    name: test ${{ matrix.part }}/3
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      matrix:
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -33,13 +40,17 @@ jobs:
           cache: npm
       - run: pip install -r requirements.txt
       - run: npm ci
-      - run: playwright install --with-deps chromium
+      - run: playwright install --only-shell chromium      # what it needs from the system is already on GitHub's machines
       - run: npm run build
-      - run: npm run check
-      - run: npm test
-      - run: python -m pytest -q
-      # the tested build itself is what goes online
-      - if: github.ref == 'refs/heads/master'
+      - if: matrix.part == 1
+        run: npm run check
+      - if: matrix.part == 1
+        run: npm test
+      - run: python -m pytest -q --durations=10
+        env:
+          SHARD: ${{ matrix.part }}/3
+      # a tested build itself is what goes online
+      - if: github.ref == 'refs/heads/master' && matrix.part == 1
         uses: actions/upload-artifact@v7
         with:
           name: build
@@ -47,6 +58,15 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+
+  # one result for all the parts: green only when every one of them passed
+  test:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: '[ "${{ needs.part.result }}" = success ]'
 
   publish:
     needs: test
