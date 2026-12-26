@@ -1,4 +1,4 @@
-"""Schools of Athens with no recorded ramp nearby: worked out again here, by plain arithmetic, and compared with what the build writes and the page shows."""
+"""Schools and bus stops of Athens with no recorded ramp nearby: worked out again here, by plain arithmetic, and compared with what the build writes and the page shows."""
 import json, math
 from collections import Counter
 from pathlib import Path
@@ -11,7 +11,8 @@ ROOT = Path(__file__).parent.parent
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 PLACES, ACCESS, STREETS = load('places/athens.json'), load('athens-access.geojson')['features'], load('athens.geojson')['features']
 FOUND = near_ramps.find(PLACES, STREETS, ACCESS)
-LISTED, COUNT = FOUND['places'], FOUND['count']['school']
+LISTED, STOPS = ([o for o in FOUND['places'] if o['kind'] == k] for k in ('school', 'bus_stop'))
+COUNT, STOP_COUNT = FOUND['count']['school'], FOUND['count']['bus_stop']
 KX, KY = 111412.88 * math.cos(math.radians(37.99)) - 93.5 * math.cos(3 * math.radians(37.99)), 111132.95 - 559.85 * math.cos(2 * math.radians(37.99))
 flat = lambda c: (c[0] * KX, c[1] * KY)
 
@@ -36,9 +37,9 @@ def around(o, metres):
     shape = [flat(c) for c in o.get('outline', [o['xy']])]; x, y = flat(o['xy']); far = max(math.dist((x, y), c) for c in shape) + metres + 100
     return [p for p, line in MARKS if abs(line[0][0] - x) < far and abs(line[0][1] - y) < far and distance(shape, line) <= metres]
 
-def test_no_listed_school_has_a_recorded_ramp_nearby_and_the_reason_is_right():
-    assert len(LISTED) == 43
-    for o in LISTED:
+def test_no_listed_place_has_a_recorded_ramp_nearby_and_the_reason_is_right():
+    assert (len(LISTED), len(STOPS)) == (43, 167)
+    for o in LISTED + STOPS:
         near = around(BY_ID[o['osm'][0]], 99.5); wide = around(BY_ID[o['osm'][0]], 100.5)       # the outlines are rounded to about a metre
         assert not [p for p in near if p['kind'] == 'ramp' or p['ramps'] in ('one_end', 'both_ends')], o['name']
         assert len(near) <= o['crossings'] <= len(wide) and sum(p['ramps'] is None for p in near) <= o['blank'] <= sum(p['kind'] == 'crossing' and p['ramps'] is None for p in wide)
@@ -58,6 +59,21 @@ def test_the_counts():
     assert Counter((o['part'], o['state']) for o in LISTED) == Counter({(p, s): n for p, c in COUNT.items() for s, n in c.items() if s != 'ramp'})
     ids = [i for o in LISTED for i in o['osm']]; assert len(set(ids)) == len(ids) and set(ids) <= {o['osm'] for o in PLACES['places'] if o['kind'] == 'school'}
 
+def test_the_counts_of_the_bus_stops():
+    """152 of 952 have crossings but no recorded ramp, and 15 have no recorded crossing."""
+    assert sum(STOP_COUNT.values(), Counter()) == {'ramp': 785, 'none': 105, 'blank': 47, 'no_crossing': 15}
+    assert Counter((o['part'], o['state']) for o in STOPS) == Counter({(p, s): n for p, c in STOP_COUNT.items() for s, n in c.items() if s != 'ramp'})
+
+def test_a_bus_stop_left_out_of_the_list_has_a_recorded_ramp_or_lies_outside_the_survey():
+    listed, points = {i for o in STOPS for i in o['osm']}, [flat(c) for x in STREETS for c in x['geometry']['coordinates']]
+    left = [o for o in PLACES['places'] if o['kind'] == 'bus_stop' and o['osm'] not in listed and not [p for p in around(o, 100.5) if p['kind'] == 'ramp' or p['ramps'] in ('one_end', 'both_ends')]]
+    assert not [o['name'] for o in left if min(math.dist(flat(o['xy']), p) for p in points) <= near_ramps.BORDER]
+
+def test_a_bus_stop_mapped_twice_counts_once_but_the_two_sides_of_a_street_are_two():
+    stop = lambda name, i, metres: {'kind': 'bus_stop', 'name': name, 'osm': f'node/{i}', 'xy': [23.73, 37.98 + metres / KY]}
+    found = [o['osm'] for o, _ in near_ramps.sites([stop('A', 1, 0), stop('A', 2, 3), stop('A', 3, 12), stop('B', 4, 1), stop(None, 5, 0), stop(None, 6, 1)], 'bus_stop')]
+    assert found == [['node/1', 'node/2'], ['node/3'], ['node/4'], ['node/5'], ['node/6']]
+
 def test_schools_on_one_site_count_once():
     square = [[23.73, 37.98], [23.731, 37.98], [23.731, 37.981], [23.73, 37.981], [23.73, 37.98]]
     school = lambda name, osm, xy, **more: {'kind': 'school', 'name': name, 'osm': osm, 'xy': xy, **more}
@@ -75,7 +91,7 @@ def test_a_blank_and_a_missing_crossing_are_told_apart_from_no_ramp():
 
 def opened(page, part='1'):
     page.goto('about:blank'); page.goto(f'{page.site}#athens-{part}'); page.wait_for_function("p => document.querySelector('#part')?.value === p", arg=part); ready(page)
-    page.click('#m-steps'); page.wait_for_selector('#near-ramps .go'); return page
+    page.click('#m-steps'); page.wait_for_selector('#near-ramps [data-kind]'); return page
 
 @pytest.mark.parametrize('part', ['2', '5'])
 def test_the_page_lists_the_schools_of_the_district(visit, part):
@@ -95,6 +111,15 @@ def test_a_school_is_shown_on_the_map_and_leaves_with_the_view(visit):
     page.click('#m-steps'); page.wait_for_selector('#near-ramps .go'); choose(page, 'agios-nikolaos'); page.wait_for_function("location.hash === '#agios-nikolaos'"); ready(page)
     assert page.locator('#near-ramps').is_hidden() and page.locator('.leaflet-near-pane path').count() == 0 and not page.problems
 
+def test_the_bus_stops_have_a_list_of_their_own(visit):
+    page = opened(visit(), '3'); page.click('#near-ramps [data-kind=bus_stop]'); here, c = [o for o in STOPS if o['part'] == '3'], STOP_COUNT['3']; text = page.inner_text('#near-ramps')
+    assert f"Of the {sum(c.values())} bus stops in or beside district 3, {c['none'] + c['blank']} have" in text and '152 of 952' in text and f"No crossing is recorded ({c['no_crossing']})" in text and '{' not in text and 'chool' not in text.split('Of the', 1)[1]
+    assert page.locator('#near-ramps .go b').all_inner_texts() == [o['name'] or 'Bus stop without a name on the map' for o in here]
+    before = page.locator('.leaflet-near-pane path').count(); assert before == len(here)
+    page.locator('#near-ramps .go').first.click(); assert page.locator('.leaflet-near-pane path').count() == before + 1       # the circle
+    page.select_option('#part', '5'); page.get_by_text('bus stops in or beside district 5').wait_for()       # the choice stays
+    page.click('#near-ramps [data-kind=school]'); assert page.locator('#near-ramps .go').count() == sum(o['part'] == '5' for o in LISTED) and not page.problems
+
 def test_the_list_is_fetched_only_with_the_view_and_may_fail_alone(visit):
     page = visit(block='-near-ramps.json'); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
     page.goto('about:blank'); page.goto(page.site + '#athens-3'); page.wait_for_function("document.querySelector('#part')?.value === '3'"); ready(page)
@@ -105,5 +130,7 @@ def test_the_list_is_fetched_only_with_the_view_and_may_fail_alone(visit):
 @pytest.mark.parametrize('width', [360, 1280])
 def test_it_is_greek_and_fits(visit, width):
     page = opened(visit(width, 780, locale='el-GR'), '4'); page.locator('#near-ramps .go').first.click()
+    page.click('#near-ramps [data-kind=bus_stop]'); assert 'Στάσεις χωρίς καταγεγραμμένη ράμπα κοντά' in page.inner_text('#near-ramps') and not english(page) - {'Walkable', 'Athens'}
+    page.click('#near-ramps [data-kind=school]')
     assert 'Σχολεία χωρίς καταγεγραμμένη ράμπα κοντά' in page.inner_text('#near-ramps') and not english(page) - {'Walkable', 'Athens'}
     assert page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems
