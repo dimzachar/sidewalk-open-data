@@ -37,6 +37,10 @@ def views(page):
     test_towns.py checks that every town offers exactly the views it has data for."""
     return set(page.locator('.views button:visible').evaluate_all('v => v.map(b => b.id.slice(2))'))
 
+def with_routes(page):
+    """The page with Walk, whose script is otherwise fetched when a visitor opens the walking routes."""
+    page.add_script_tag(url=page.site + 'route.js'); return page
+
 class Site:
     def __init__(self, url): self.url = url
 

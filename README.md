@@ -96,6 +96,7 @@ Scripts that only towns with a file of their own need, `priority.js` and `brief.
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
 - Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
+- In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.
 - A town with too many streets for one file gets `parts`, as Athens has.
 
 ## Adding a town
@@ -140,12 +141,29 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
 - A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
 
+## The streets as text
+
+`scripts/build_streets.py` writes [`/streets`](https://sidewalk-map.q2wz0v.workers.dev/streets) with every build: the widths of every town in tables, for people who cannot read the map, and for search engines. Its rules are at the start of the script. A new town is there by itself.
+
+- `/streets/<en|el>/<town>` says how to read the tables, and which page has which streets. Each page has about 200 rows, at most 15 KB after compression. Cloudflare's free plan takes 20,000 files for the whole site, so a street has no page of its own.
+- A row joins stretches that follow each other and have the same widths on the same sides. Nothing is averaged. Every width says where it comes from, and what no source describes says unknown.
+- The names of Lamia's streets have other terms than its widths, so the visitor's browser adds them.
+- `tests/test_streets.py` runs the accessibility checker axe on the pages. It cannot replace somebody who uses a screen reader.
+
 ## Which towns are here
 
 `scripts/build_coverage.py` writes [`/coverage`](https://sidewalk-map.q2wz0v.workers.dev/coverage) with every build: every municipality in `data/inventory/`, with what the map has for it or the reason it is missing.
 
 - What a town has is read from its widths, so a new town moves to the right place by itself. If its name is not in the name of its municipality, add `"municipality"` to `data/towns/<town>.json`, as for Stavroupoli.
 - The reason comes from `status` in `data/inventory/`. The notes, terms and addresses there are not shown.
+
+## Bus stops
+
+`scripts/build_stops.py` writes [`/stops`](https://sidewalk-map.q2wz0v.workers.dev/stops) with every build: the bus stops where the sidewalks on both sides are narrow or missing. The rules are at the start of the script.
+
+- A stop belongs to the nearest street within 15 m, read or not. Taking the nearest street that was read instead moves stops to a side street, and doubles the number in Athens.
+- Narrow means under 1.5 m, or under 1.0 m where the town's own classes do not split at 1.5 m. Missing counts only where the source says so.
+- A new town needs only `data/places/<town>.json`. A town with `in_combined_file` `false` stays out, because the page joins widths to OpenStreetMap's stops.
 
 ## Reading another study
 
