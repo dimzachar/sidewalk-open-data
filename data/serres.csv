@@ -1,0 +1,35 @@
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_page,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,clear_passage_m,osm_last_edit,best_evidence,confidence
+ser-17-1,serres,229929485,Δημητρίου Μαρούλη,secondary,350.4,north,south,2023,17,none,>2.05,,2025-08-08,survey,medium
+ser-18-2,serres,182592564,Γεωργίου Καφταντζή,residential,208.6,north-west,south-east,2023,18,,<1.5,,2021-04-02,survey,medium
+ser-19-3,serres,182090019,Νέστορος Φωκά,residential,49.7,west,east,2023,19,1.5-2.05,1.5-2.05,,2021-03-31,survey,medium
+ser-21-4,serres,183486310,Γρηγορίου Ρακιτζή,tertiary,302.2,south,north,2023,21,1.5-2.05,1.5-2.05,,2022-06-04,survey,medium
+ser-21-5,serres,182055673,Μιαούλη,tertiary,69.9,west,east,2023,21,1.5-2.05,1.5-2.05,,2021-03-29,survey,medium
+ser-22-6,serres,181662073,Λεωνίδα Παπαπαύλου,secondary,389.3,south-west,north-east,2023,22,>2.05,>2.05,,2022-08-13,survey,medium
+ser-25-7,serres,182085959,Πάργας,residential,48.9,north-west,south-east,2023,25,1.5-2.05,,,2021-04-01,survey,medium
+ser-25-8,serres,853321963,Παλαιών Πατρών Γερμανού,residential,193.1,south-west,north-east,2023,25,1.5-2.05,1.5-2.05,,2023-05-24,survey,medium
+ser-27-9,serres,1025928763,Ελευθερίου Βενιζέλου,secondary,1459.8,north,south,2023,27,>2.05,>2.05,,2026-11-16,survey,medium
+ser-40-10,serres,853321992,3ου Ιππικού Συντάγματος,tertiary,395.6,north-east,south-west,2023,40,1.5-2.05,,,2022-02-03,survey,medium
+ser-40-11,serres,181662300,Προύσης,secondary,574.2,west,east,2023,40,>2.05,>2.05,,2026-02-25,survey,medium
+ser-42-12,serres,181926315,Τρίγλιας,residential,370.8,north-east,south-west,2023,42,1.5-2.05,1.5-2.05,,2021-03-30,survey,medium
+ser-43-13,serres,431359820,Νικομηδείας,residential,500.9,north-west,south-east,2023,43,>2.05,>2.05,,2024-06-27,survey,medium
+ser-43-14,serres,730888578,Αντισμηνάρχου Στέλιου Συμεωνίδη,residential,164.7,south-west,north-east,2023,43,>2.05,,,2026-01-12,survey,medium
+ser-47-15,serres,997436669,Μεραρχίας,secondary,1556.9,north-west,south-east,2023,47,>2.05,>2.05,,2026-10-16,survey,medium
+ser-50-16,serres,181633533,Δημητρίου Χόνδρου,residential,171.2,south,north,2023,50,1.5-2.05,1.5-2.05,,2021-04-02,survey,medium
+ser-51-17,serres,229830484,Μακεδονομάχων,residential,80.0,north,south,2023,51,>2.05,>2.05,,2021-03-30,survey,medium
+ser-51-18,serres,343227002,Μακεδονομάχων,residential,46.7,north,south,2023,51,none,>2.05,,2025-06-18,survey,medium
+ser-53-19,serres,853321990,Δορυλαίου,tertiary,127.6,west,east,2023,53,1.5-2.05,1.5-2.05,,2026-11-16,survey,medium
+ser-53-20,serres,853321990,Δορυλαίου,tertiary,115.4,north-west,south-east,2023,53,1.5-2.05,1.5-2.05,,2026-11-16,survey,medium
+ser-53-21,serres,853321989,Βαλκανιονίκη Μπεκιάρη,residential,184.8,north,south,2023,53,1.5-2.05,1.5-2.05,,2026-11-16,survey,medium
+ser-55-22,serres,181620787,Ραιδεστού,secondary,154.0,north-west,south-east,2023,55,1.5-2.05,1.5-2.05,,2024-07-27,survey,medium
+ser-55-23,serres,181620787,Ραιδεστού,secondary,93.9,north-west,south-east,2023,55,>2.05,1.5-2.05,,2024-07-27,survey,medium
+ser-55-24,serres,181620787,Ραιδεστού,secondary,162.3,north-west,south-east,2023,55,>2.05,1.5-2.05,,2024-07-27,survey,medium
+ser-57-25,serres,181622234,Κερασούντος,residential,71.5,north-east,south-west,2023,57,1.5-2.05,,,2021-03-29,survey,medium
+ser-61-26,serres,852783048,Βαλτετσίου,tertiary,397.6,east,west,2023,61,none,>2.05,,2025-07-30,survey,medium
+ser-63-27,serres,181926317,Στρυμώνος,residential,85.8,south-west,north-east,2023,63,,1.5-2.05,,2021-03-30,survey,medium
+ser-63-28,serres,181926317,Στρυμώνος,residential,198.5,south-west,north-east,2023,63,1.5-2.05,1.5-2.05,,2021-03-30,survey,medium
+ser-66-29,serres,229882993,Κιλκίς,secondary,207.1,south-west,north-east,2023,66,>2.05,>2.05,,2026-01-23,survey,medium
+ser-66-30,serres,181668141,Κιλκίς,secondary,156.7,south-west,north-east,2023,66,1.5-2.05,1.5-2.05,,2026-01-23,survey,medium
+ser-66-31,serres,181631982,Κιλκίς,residential,233.2,south-west,north-east,2023,66,>2.05,>2.05,,2021-03-30,survey,medium
+ser-68-32,serres,182081302,Κιθαιρώνος,residential,177.9,west,east,2023,68,1.5-2.05,1.5-2.05,,2020-12-03,survey,medium
+ser-69-33,serres,188837037,Ολυμπίου,residential,307.8,north-east,south-west,2023,69,>2.05,,,2022-08-22,survey,medium
+ser-70-34,serres,181670952,Κισσάβου,residential,119.2,north-west,south-east,2023,70,>2.05,<1.5,,2021-03-29,survey,medium
