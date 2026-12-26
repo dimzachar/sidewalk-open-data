@@ -86,7 +86,7 @@ def test_a_street_is_named_and_opened_on_the_map(visit):
         page.mouse.move(x + dx, y); page.wait_for_timeout(45)
         if page.locator('.leaflet-tooltip').count(): name = page.inner_text('.leaflet-tooltip'); break
     assert name
-    page.mouse.click(x + dx, y); assert page.inner_text('#card h3') == name and not page.problems
+    page.mouse.click(x + dx, y); assert page.inner_text('#card h3') == name.split('\n')[0] and not page.problems      # the English page adds the name in Latin letters
 
 def test_every_town_brings_its_texts(visit):
     page = ready(visit())
