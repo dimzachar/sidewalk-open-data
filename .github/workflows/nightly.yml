@@ -1,0 +1,20 @@
+# Ask the live site to check its sources and to back up the reports. The site itself makes sure each runs once a day.
+name: Nightly checks and backup
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://sidewalk-map.q2wz0v.workers.dev
+    steps:
+      - run: curl -sS --fail-with-body --retry 3 -m 60 -X POST "$SITE/api/nightly/checks"
+      - if: always()
+        run: curl -sS --fail-with-body -m 60 -X POST "$SITE/api/nightly/backup"

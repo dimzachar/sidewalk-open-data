@@ -21,6 +21,9 @@ class Site:
     def get(self, path):
         return _direct.open(self.url + path, timeout=20)
 
+    def post(self, path):
+        return _direct.open(urllib.request.Request(self.url + path, b''), timeout=20)
+
 @pytest.fixture(scope='session')
 def site(tmp_path_factory):
     assert (ROOT / '.cloudflare/output').exists(), 'run `npm run build` first'

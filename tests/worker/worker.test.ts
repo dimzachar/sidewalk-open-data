@@ -16,6 +16,11 @@ const post = (path: string, body: unknown, headers: Record<string, string> = {})
 const good = { segment: ids[0], part: "left", width: 0.8, note: "Measured with a tape" };
 const reports = async () => (await env.REPORTS.prepare("SELECT * FROM reports ORDER BY id").all()).results;
 const schools = () => env.REPORTS.prepare("SELECT * FROM checks WHERE name = 'layer edu_poi_scholikes_monades'").first();
+const nightlyBackup = async () => {
+	const response = await exports.default.fetch(`${SITE}/api/nightly/backup`, { method: "POST" });
+	const body: { ran: boolean } = await response.json();
+	return [response.status, body.ran];
+};
 
 beforeAll(async () => {
 	await applyD1Migrations(env.REPORTS, inject("reports"));
@@ -108,4 +113,14 @@ it("keeps old backups until the new one restores, and reports the failure", asyn
 	digest.mockRestore();
 	await copyAndRestore();
 	expect(await env.BACKUPS.prepare("SELECT count(*) AS n FROM backups WHERE day = '2020-01-01'").first("n")).toBe(0);
+});
+
+it("runs each nightly job once a day, and says so when the backup fails", async () => {
+	expect(await nightlyBackup()).toEqual([200, true]);
+	expect(await nightlyBackup()).toEqual([200, false]);
+	await env.REPORTS.prepare("UPDATE checks SET value = '2020-01-01' WHERE name = 'run backup'").run();
+	await post("report", good);
+	vi.spyOn(crypto.subtle, "digest").mockImplementation(async () => crypto.getRandomValues(new Uint8Array(32)).buffer);
+	expect(await nightlyBackup()).toEqual([500, true]);
+	expect(await nightlyBackup()).toEqual([500, false]);
 });

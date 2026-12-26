@@ -17,7 +17,28 @@ async function answer(request: Request): Promise<Response> {
 	if (pathname === "/api/fault" && request.method === "POST") {
 		return addFault(request);
 	}
+	const job = pathname === "/api/nightly/checks" ? "checks" : pathname === "/api/nightly/backup" ? "backup" : undefined;
+	if (job && request.method === "POST") {
+		return nightly(job);
+	}
 	return pathname.startsWith("/api/") ? json({ error: "Not found" }, 404) : new Response("Not found", { status: 404 });
+}
+
+/** .github/workflows/nightly.yml asks for each job once a day. Anyone may ask, but a job runs only once a day. */
+async function nightly(job: "checks" | "backup"): Promise<Response> {
+	const now = new Date().toISOString();
+	const claimed = await env.REPORTS.prepare(
+		"INSERT INTO checks (name, value, checked_at) VALUES (?1, ?2, ?3) ON CONFLICT DO UPDATE SET value = ?2, checked_at = ?3 WHERE value <> ?2",
+	)
+		.bind(`run ${job}`, now.slice(0, 10), now)
+		.run();
+	if (claimed.meta.changes) {
+		await (job === "backup" ? backUp() : runChecks());
+	}
+	const { results } = await env.REPORTS.prepare("SELECT name, value, problem FROM checks WHERE name NOT LIKE 'run %' ORDER BY name").all();
+	// a source that is down is worth knowing; a backup that cannot be restored is a failure
+	const ok = job === "checks" || results.some(({ name, value, problem }) => name === "backup" && value !== null && problem === null);
+	return json({ ok, ran: claimed.meta.changes > 0, results }, ok ? 200 : 500);
 }
 
 /** scripts/deploy.sh rolls back unless this says ok. */
@@ -41,16 +62,6 @@ export default {
 			console.error(JSON.stringify({ message: describe(error), place }));
 			await recordFault("worker", describe(error), place).catch(() => undefined); // the log above still has it
 			return json({ error: "Something went wrong. Please try again." }, 500);
-		}
-	},
-	async scheduled(controller) {
-		const job = controller.cron === "37 3 * * *" ? backUp : runChecks;
-		try {
-			await job();
-		} catch (error) {
-			console.error(JSON.stringify({ message: describe(error), place: controller.cron }));
-			await recordFault("worker", describe(error), `schedule ${controller.cron}`);
-			throw error;
 		}
 	},
 } satisfies ExportedHandler;

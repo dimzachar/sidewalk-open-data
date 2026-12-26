@@ -22,7 +22,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 2. After a merge into `master` the tests run again, and only then does that same build go to Cloudflare. If a test fails or does not run, the site stays as it was.
 3. The deploy checks the live site. If the new version is not healthy, it puts the version before it back.
 
-It needs one repository secret, `CLOUDFLARE_API_TOKEN`, with permission to edit Workers Scripts and D1 and to read Account Settings. Everything fits Cloudflare's free plan.
+It needs one repository secret, `CLOUDFLARE_API_TOKEN`, with permission to edit Workers Scripts and D1 and to read Account Settings. Everything fits Cloudflare's free plan. The nightly jobs are started by GitHub (`.github/workflows/nightly.yml`), because a free Cloudflare account has only five schedules for all its sites together.
 
 To try it locally:
 

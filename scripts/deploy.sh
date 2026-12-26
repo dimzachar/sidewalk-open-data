@@ -23,9 +23,19 @@ done
 jq --arg v "$sha" '.env.VERSION.value = $v' "$config" > "$config.new" && mv "$config.new" "$config"
 
 # the version to go back to; empty the first time
-before=$(cf workers deployments list --worker "$worker" 2>/dev/null | jq -r 'if type == "array" then . else .deployments // .result // [] end | .[0].versions // [] | max_by(.percentage) | .version_id // empty' || true)
+online() { cf workers deployments list --worker "$worker" 2>/dev/null | jq -r 'if type == "array" then . else .deployments // .result // [] end | .[0].versions // [] | max_by(.percentage) | .version_id // empty' || true; }
+before=$(online)
+back() {
+  [ -n "$before" ] || return 0
+  cf workers deployments create --worker "$worker" --strategy percentage --versions "[{\"version_id\":\"$before\",\"percentage\":100}]"
+  echo "::error::Went back to the version before it, $before"
+}
 
-cf deploy --prebuilt --message "$sha" 2>&1 | tee deploy.log
+cf deploy --prebuilt --message "$sha" 2>&1 | tee deploy.log || {
+  echo "::error::Cloudflare did not accept all of $sha"
+  [ "$(online)" = "$before" ] || back         # part of it can be online already
+  exit 1
+}
 url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1 || true)
 [ -n "$url" ] || { echo "::error::Cloudflare gave no address for the site"; exit 1; }
 
@@ -44,8 +54,5 @@ for _ in $(seq "${TRIES:-24}"); do
 done
 
 echo "::error::$sha is not healthy at $url"
-if [ -n "$before" ]; then
-  cf workers deployments create --worker "$worker" --strategy percentage --versions "[{\"version_id\":\"$before\",\"percentage\":100}]"
-  echo "::error::Went back to the version before it, $before"
-fi
+back
 exit 1
