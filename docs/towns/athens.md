@@ -19,6 +19,16 @@ On the page, `data/towns/athens.json` says that Athens has only the sidewalk, co
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 
+## Schools with no recorded ramp nearby
+
+The view "Crossings, ramps" lists the schools that have crossings within 100 m and no recorded ramp at any of them: 43 of 245. `scripts/near_ramps.py` works the list out with every build, from `data/athens-access.geojson` and `data/places/athens.json`.
+
+- At 19 of them the survey says of every crossing that it has no ramp. At 24 it left at least one crossing blank, so those are listed apart. A school with no recorded crossing would have a group of its own; there is none today.
+- "Recorded" matters: a ramp that the survey missed, or that was built after 2022, is not in the data. A recorded ramp does not make a school accessible, and the page does not say so.
+- The distance is a straight line from the edge of the grounds in OpenStreetMap, or from the point of the school where no grounds are drawn. A crossing counts when any part of it is that near.
+- OpenStreetMap often has the grounds and a point for each school in them. Those count as one, so its 326 entries are 266 schools, and 245 of them lie in or beside the surveyed streets. Some belong to the next municipality. Where part of the 100 m lies outside the survey, the page says so.
+- Kindergartens and a few private schools are included, as OpenStreetMap has them.
+
 ## Terms
 
 Athens widths and street lines: Walkable Athens, Municipality of Athens and National Technical University of Athens (NTUA), 2024.

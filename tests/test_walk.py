@@ -1,8 +1,9 @@
 """Walking routes in the towns whose sidewalks are known today: crossings and ramps, sides of a street, and what is said about gaps."""
-import heapq, json, math
+import heapq, json, math, re
 from collections import defaultdict
 from pathlib import Path
 import pytest
+from shapely.geometry import LineString, Point
 import build_walk, town_files
 from conftest import choose
 from test_map import english, ready
@@ -151,11 +152,15 @@ def test_a_visitor_avoids_crossings_without_ramps_across_athens(visit):
     page.wait_for_function('name => document.querySelector("#card h3").textContent === name', arg=name)
     assert page.locator('#wk-out').is_visible() and not page.problems
 
-def test_chania_says_that_steps_are_not_marked(visit):
+def test_steps_can_be_left_out_only_where_the_data_marks_them(visit):
     page = ready(visit()); choose(page, 'chania'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Chania')")
     ask(page, 'Μπότσαρη Μάρκου', 'Μαργουνίου')
-    assert 'does not mark steps' in page.inner_text('#wk-note') and page.locator('#wk-steps').is_hidden()
-    assert page.inner_text('#wk-ramps') == 'Avoid ramps rated not adequate' and not page.problems
+    assert page.locator('#wk-steps').is_visible() and 'does not mark steps' not in page.inner_text('#wk-note')          # OpenStreetMap has some there
+    assert page.inner_text('#wk-ramps') == 'Avoid ramps rated not adequate'
+    choose(page, 'elefsina'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Elefsina')"); page.wait_for_function("document.querySelector('#wk-names option')")
+    assert not any('steps' in (f['properties'].get('road_class'), f['properties'].get('kind')) for f in rows('elefsina') + rows('footpaths/elefsina'))
+    page.fill('#wk-from', 'Ελευθερίου Βενιζέλου'); page.press('#wk-from', 'Enter'); page.fill('#wk-to', 'Ηρώων Πολυτεχνείου'); page.press('#wk-to', 'Enter'); page.locator('#wk-out').wait_for()
+    assert 'does not mark steps' in page.inner_text('#wk-note') and page.locator('#wk-steps').is_hidden() and not page.problems
 
 @pytest.mark.parametrize('name', WITH)
 def test_every_town_with_routes_finds_one(visit, name):
@@ -166,9 +171,58 @@ def test_every_town_with_routes_finds_one(visit, name):
     ask(page, a, b)
     text = page.inner_text('#walk')
     assert page.locator('#wk-tab tr').count() > 2 and 'does not say that a route is safe' in text and '{' not in text
-    assert page.locator('#wk-dashed').is_hidden() and page.locator('#wk-ramps').is_visible() == ('access' in TOWNS[name]) and not page.problems
+    assert page.locator('#wk-dashed').is_visible() and 'come from OpenStreetMap' in text and page.locator('#wk-ramps').is_visible() == ('access' in TOWNS[name]) and not page.problems
 
 def test_a_town_whose_streets_do_not_load_says_so(visit):
     page = ready(visit(block='athens-walk.json')); choose(page, 'athens'); page.wait_for_function("location.hash.startsWith('#athens')")
     page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-msg').textContent.includes('not')")
     assert page.locator('#wk-out').is_hidden()
+
+PATHS = {name: rows(f'footpaths/{name}') for name in WITH}
+
+@pytest.mark.parametrize('name', WITH)
+def test_footpaths_join_the_streets_have_a_source_and_say_nothing_about_widths(name):
+    F = PATHS[name]; assert F and len({f['properties']['id'] for f in F}) == len(F)
+    S = {f['properties']['id']: [tuple(c) for c in f['geometry']['coordinates']] for f in rows(TOWNS[name]['file'])}; ways = {str(f['properties'].get('osm_way')) for f in rows(TOWNS[name]['file'])}
+    reached = {c for xy in S.values() for c in xy}; to_m = build_walk.to_metres
+    for f in F:
+        p, xy = f['properties'], f['geometry']['coordinates']
+        assert re.fullmatch(r'way/\d+', p['id']) and p['id'][4:] not in ways and p['source'] == 'osm' and re.fullmatch(r'\d{4}-\d\d-\d\d', p['date']) and p['settlement'] == name
+        assert p['kind'] in ('path', 'steps', 'pedestrian') and not [k for k in p if re.search('width|sidewalk|need|wheelchair', k)]
+        for i, k in p['joins'] or []:                                                       # it meets that very stretch
+            assert LineString([to_m(*c) for c in S[i]]).distance(Point(to_m(*xy[k]))) < .3; reached.add(tuple(xy[k]))
+    left = list(F)
+    while more := [f for f in left if reached & {tuple(c) for c in f['geometry']['coordinates']}]:
+        left = [f for f in left if f not in more]; reached |= {tuple(c) for f in more for c in f['geometry']['coordinates']}
+    assert not left
+
+def test_a_footpath_that_meets_the_middle_of_a_street_is_joined_there(visit):
+    page = ready(visit())
+    r = page.evaluate("""() => {const at = (x, y) => [23.7 + x / 87720, 38 + y / 110950], street = {id: 's', xy: [at(0, 0), at(100, 0)]};
+        const path = {id: 'p', footpath: true, kind: 'path', joins: [['s', 0], ['s', 2]], xy: [at(60, 0), at(60, 50), at(20, 0)]};
+        return [null, {}].map(ramps => {const net = Walk.network([street, path], {ramps}), r = Walk.find(net, Walk.snap(net, at(0, 0)), Walk.snap(net, at(60, 50)), {});
+            return [Math.round(r.m), r.legs.map(l => l.kind), street.xy.length]})}""")
+    assert r == [[84, ['unknown', 'path'], 2]] * 2       # 20 m of street, then the diagonal of 40 and 50 m; the street itself is not changed
+
+def test_footpaths_make_no_route_in_athens_longer(visit):
+    page = ready(visit()); F = rows('athens'); at = [f['geometry']['coordinates'][0] for f in F]
+    trips = [(at[i * 397 % len(at)], at[(i * 397 + 211) % len(at)]) for i in range(40)]
+    got = page.evaluate("""async trips => {const get = async f => (await fetch(f)).json(), w = await get('athens-walk.json'), streets = Walk.unpack(w.streets, 'athens');
+        const paths = Data.unpack(await get('athens-paths.json')).map(p => Object.assign(p, {footpath: true}));
+        const nets = [streets, [...streets, ...paths]].map(s => Walk.network(s, {ramps: w.crossings, kinds: Walk.kindsOf([], () => [null, null], true)}));
+        return trips.map(([a, b]) => nets.map(n => {const r = Walk.find(n, ...[a, b].map(c => Walk.snap(n, c)), {}); return r && [r.m, r.by.path || 0]}))}""", trips)
+    both = [(a, b) for a, b in got if a]
+    assert len(both) > 30 and all(b and b[0] <= a[0] + .1 for a, b in both) and any(b[1] > 50 for _, b in both)
+
+def test_many_footpaths_are_drawn_only_from_near_by(visit):
+    page = ready(visit()); drawn = page.locator('.wk-osm')
+    def zoom(way, n):
+        for _ in range(8):
+            if drawn.count() == n: return
+            page.click(f'.leaflet-control-zoom-{way}'); page.wait_for_timeout(400)
+        assert drawn.count() == n
+    choose(page, 'thessaloniki'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Thessaloniki')"); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
+    assert len(PATHS['thessaloniki']) > 300 and 'zoom in' in page.inner_text('#wk-dashed')
+    zoom('in', 1); zoom('out', 0); zoom('in', 1)                                             # one line for all of them
+    choose(page, 'elefsina'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Elefsina')"); page.wait_for_function('n => document.querySelectorAll(".wk-osm").length === n', arg=len(PATHS['elefsina']))
+    assert 'zoom in' not in page.inner_text('#wk-dashed') and not page.problems
