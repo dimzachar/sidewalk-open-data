@@ -103,8 +103,8 @@
    "elefsina-survey": {
     "from": "elefsina",
     "method": {
-     "en": "Width classes read by program from the plan’s two maps, which are pictures. About 97% of the readings were right on test maps with known answers. A side that could not be read is unknown.",
-     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τους δύο χάρτες του σχεδίου, που είναι εικόνες. Περίπου το 97% των αναγνώσεων ήταν σωστό σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+     "en": "Width classes read by program from the plan’s two maps, which are pictures. They show “usable width” and do not say how obstacles were counted. About 97% of the readings were right on test maps with known answers. A side that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τους δύο χάρτες του σχεδίου, που είναι εικόνες. Δείχνουν «ωφέλιμο πλάτος» και δεν λένε πώς μετρήθηκαν τα εμπόδια. Περίπου το 97% των αναγνώσεων ήταν σωστό σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
     }
    }
   }

@@ -29,7 +29,13 @@ def files(data):
             if part not in t: sys.exit(f'data/towns/{town}.json has no "{part}".')
         stray = [k for k in t['text'] if not re.search(rf'(^|[._]){re.escape(town)}($|[._])', k)]
         if stray: sys.exit(f'data/towns/{town}.json has a text without the name of the town in its key: {stray[0]}')
+        if 'file' in t['map'] and 'walk' in t['map']['views']: t['text'].update(_brief(town, t['open_data']))
     return {town: found[town] for town in _by(found, 'list')}
+
+def _brief(town, o):
+    """What the summary of a town (site/brief.js) says about its source: the words of the open dataset, so nobody writes them twice."""
+    used = o['town']['sources']; source = o.get('sources', {}).get(used.get('survey') or used.get('outline'))
+    return {f'brief.covers.{town}': o['town']['coverage'], f'brief.method.{town}': source['method']} if source else {}      # build_open_data.py stops without it
 
 def _by(found, which):
     return sorted(found, key=lambda town: (found[town].get('order', {}).get(which, 10**6), town))

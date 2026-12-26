@@ -210,7 +210,18 @@ In every other town with sidewalk widths, `site/priority.js` works the same scor
 
 ## Town summaries and printing
 
-"Summary to quote or print" gives a few figures for each town. "Print this street" prints one street with every stretch.
+"Summary to quote or print" gives a few figures for each town with sidewalk widths. A town with planned widths only has none.
+
+A town with a file of its own gets its summary by itself (`site/brief.js`), from its widths and from `open_data` in `data/towns/<town>.json`:
+
+- `coverage` and the `method` of its source are printed with the figures. **Whatever a reader must know before quoting the town belongs there**, such as that the plan mostly picked wide sidewalks.
+- The first figure is the town's headline, which names the part of the town it is about. The others count streets where both sides could be read.
+- The limit is the widest class that the headline counts. Athens has no class that ends at 1.5 m, so its limit is 1.0 m, and the summary says so.
+- Widths measured on a drawing are called that beside every figure. A source that marks no missing sidewalk is said not to.
+- A share is of the length that could be read, with the unknown length beside it, and none is given when under 1 km could be read.
+- Schools and the streets to fix first are in the view "Fix first" of these towns, not in the summary.
+
+Agios Nikolaos and Elounda have a longer summary (`site/summary.js`), and there "Print this street" prints one street with every stretch:
 
 - The figures use the April 2020 survey only, and only stretches where both sidewalks could be read. Pedestrian streets and steps are left out. The headline at the top of the page uses the same figures.
 - A share is of the length that could be read, never of the town. The unknown length stands beside every figure, and no share is given when under 1 km could be read.

@@ -66,7 +66,7 @@ def test_a_visitor_sees_the_width_left_at_obstacles(visit):
     assert page.inner_text('#ttl') == f'In Piraeus, {sum(w < 1.5 for w in MEASURED)} of {len(MEASURED)} measured sidewalks narrow to under 1.5 m at an obstacle'
     assert f'On {MEASURED.count(0)} of them' in page.inner_text('#share') and 'rest of Piraeus is unknown' in page.inner_text('#share')
     assert page.locator('#keys .k').count() == 5 and colours(page) > 4
-    for part in ('#sum', '#walk', '#about-crete', '#about-athens', '#parts'): assert page.locator(part).is_hidden(), part
+    for part in ('#walk', '#about-crete', '#about-athens', '#parts'): assert page.locator(part).is_hidden(), part
     for mode in ('walk', 'road'):
         page.click(f'#m-{mode}'); assert colours(page) > 2, mode
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m wide')")

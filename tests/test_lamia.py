@@ -78,7 +78,7 @@ def test_a_visitor_opens_lamia(visit):
     km = metres(); poor = km['none'] + km['<1.5']
     assert f"{round(100 * poor / sum(v for k, v in km.items() if k not in (None, 'pedestrian')))}%" in page.inner_text('#ttl')
     assert colours(page) > 4 and {'walk', 'fix'} <= views(page)
-    for part in ('#sum', '#walk', '#parts', '#about-athens', '#about-crete'): assert page.locator(part).is_hidden()
+    for part in ('#walk', '#parts', '#about-athens', '#about-crete'): assert page.locator(part).is_hidden()
     assert page.locator('#about-lamia').is_visible() and 'non-commercial' in page.inner_text('#credits')
     card = page.inner_text('#card')
     assert 'plan of June 2023' in card and 'not measured' in card and page.locator('#card a[href*="lamia.gr"]').count() == 1
