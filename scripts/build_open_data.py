@@ -257,10 +257,10 @@ def described(texts, towns, sources, lang):
     yield 'p', [before, link(odbl, 'https://opendatacommons.org/licenses/odbl/1-0/'), after]
     for town, t in towns.items():
         yield 'h3', t['name'][lang]
-        yield 'p', [T('town.stretches', n=t['stretches'], km=n(t['length_km'])) + '. ' + T('town.known', walk=n(t['known_km']['sidewalk_on_a_side']), road=n(t['known_km']['road']), planned=n(t['known_km']['planned']))]
+        yield 'p', [T('town.stretches', n=t['stretches'], km=n(t['length_km'])).rstrip('.') + '. ' + T('town.known', walk=n(t['known_km']['sidewalk_on_a_side']), road=n(t['known_km']['road']), planned=n(t['known_km']['planned']))]
         yield 'p', [('b', T('town.covers')), ' ' + t['coverage'][lang]]
         yield 'p', [('b', T('town.licence')), f" {t['licence'] or T('town.no_licence')}. ", ('b', T('town.commercial')), f" {T('answer.' + t['commercial_use'])}. ", ('b', T('town.terms')), f" {t['terms'][lang]}"] + ([' (', link(T('town.terms_link'), t['terms_url']), ')'] if t['terms_url'] else [])
-        yield 'p', [('b', T('town.credit')), f" {t['credit'][lang]}"]
+        yield 'p', [('b', T('town.credit')), f" {t['credit'][lang]}."]
         yield 'files', [(T('town.widths'), t['files']['widths_csv']), (T('town.stretch_table'), t['files']['stretches_csv']), (T('town.names'), t['files']['streets'])]
     yield 'h2', T('widths')
     yield 'p', [T('widths.lead')]
