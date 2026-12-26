@@ -118,6 +118,8 @@ def test_routes_are_in_greek_too_and_survive_a_change_of_language(visit):
     assert not english(page) and page.evaluate('document.documentElement.scrollWidth') <= 360
     fits = "(() => {const t = document.getElementById('wk-tab'); return t.scrollWidth <= t.parentElement.clientWidth && document.querySelector('aside').scrollWidth <= innerWidth})()"
     assert page.evaluate(fits)
+    page.add_style_tag(content='body{font-family:monospace!important}')     # also in a wider font than the page's own
+    assert page.evaluate(fits)
     rows = page.locator('#wk-tab tr').count()
     page.click('#lang')
     assert 'longer than the shortest' in page.inner_text('#wk-sum') and page.locator('#wk-tab tr').count() == rows

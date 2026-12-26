@@ -150,6 +150,7 @@ const Walk = (() => {
     function named(which) {
       const q = plain($(`wk-${which}`).value.trim());
       if (q.length < 3) return;
+      if (!names.size) list(); // a name typed before the panel has finished opening
       const hit = names.get(q) || [...names].find(([n]) => n.includes(q))?.[1];
       hit ? set(which, hit.c, hit.name) : say('route.not_found');
     }
