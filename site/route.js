@@ -346,8 +346,10 @@ const Walk = (() => {
       for (const l of r.legs) DASH[l.kind] ? (line(l.xy, 'land', 7), line(l.xy, color(l.kind), 7, DASH[l.kind])) : line(l.xy, color(l.kind), 7);
       for (const { c, state } of bad(r)) L.circleMarker([c[1], c[0]], { renderer: lines, pane: 'route', interactive: false, radius: 6, weight: 3, className: `wk-dot wk-${OVER.find(o => o[0] === state)[1]}` }).addTo(group);
       const cols = same ? [short] : [more, short], none = x => (x.by.none || 0) + (x.by.steps || 0), dark = x => x.by.unknown || 0, longer = round(more.m) - round(short.m);
-      const parts = { bare: metres(none(more)), bare2: metres(none(short)), dark: metres(dark(more)), dark2: metres(dark(short)), name: avoidRamps ? T('route.name.chosen') : T('route.name.more') };
-      const sum = same ? T('route.sum.same', { ...parts, m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { ...parts, m: metres(longer) }) : T('route.sum.equal', parts);
+      const name = avoidRamps ? T('route.name.chosen') : T('route.name.more');
+      // two figures that read the same are said once: "0 m instead of 0 m" tells nobody anything
+      const both = f => { const [n, n2] = [metres(f(more)), metres(f(short))]; return same ? n2 : T(n === n2 ? 'route.sum.both' : 'route.sum.instead', { n, n2 }); };
+      const sum = [same ? T('route.sum.same', { m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { name, m: metres(longer) }) : T('route.sum.equal', { name }), T('route.sum.bare', { n: both(none) }), T('route.sum.dark', { n: both(dark) })].join(' ');
       $('wk-sum').textContent = sum.replace(/\.\.(?= |$)/g, '.'); // the Greek for metres ends in a full stop
       const head = avoidRamps ? T('route.chosen') : T('route.more');
       $('wk-more').textContent = head;

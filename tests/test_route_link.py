@@ -73,3 +73,9 @@ def test_the_link_is_in_greek_too(visit):
     assert page.inner_text('#wk-share') == TEXT['route.link']['el'] and TEXT['route.link_field']['el'] in page.inner_text('#wk-way')
     assert page.evaluate('document.documentElement.scrollWidth') == 360 and page.evaluate('[...told]') == []
     page.click('#lang'); assert TEXT['route.link_field']['en'] in page.inner_text('#wk-way') and not page.problems
+
+def test_two_figures_that_are_the_same_are_said_once(visit):
+    """"0 m instead of 0 m" was said about 34 of 60 routes tried in the centre of Athens."""
+    page = ready(visit(town='athens-1/route/37.962875,23.718167,37.960911,23.720380/unknown')); page.locator('#wk-out').wait_for()
+    said = page.inner_text('#wk-sum'); assert 'No sidewalk or steps: 0 m on both routes.' in said and re.search(r'Unknown: \d+ m instead of \d+ m\.', said), said
+    page.click('#lang'); said = page.inner_text('#wk-sum'); assert '0 μ. και στις δύο διαδρομές' in said and 'αντί για' in said and '..' not in said and not page.problems
