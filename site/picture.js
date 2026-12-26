@@ -9,6 +9,9 @@ const Picture = (() => {
     const all = state => ({ state, left: s.on_foot ? null : best('sidewalk', 'left', state), right: s.on_foot ? null : best('sidewalk', 'right', state), road: best('road', null, state),
       whole: best('street', null, state), foot: s.on_foot });
     const today = all('existing');
+    // two sidewalks whose sides the source does not state, the narrower first
+    const unsided = s.on_foot ? [] : s.widths.filter(w => w.part === 'sidewalk' && !w.side && w.state === 'existing' && KINDS.includes(w.kind)).sort((a, b) => a.min_m - b.min_m);
+    if (unsided.length === 2 && !today.left && !today.right) { [today.left, today.right] = unsided; today.unsided = true; }
     if (today.left || today.right || today.road) return { ...today, whole: null, least: ['left', 'right'].map(d => s.on_foot ? null : best('sidewalk_at_obstacles', d, 'existing')) };
     const plan = all('planned');
     return plan.left || plan.right || plan.road ? { ...plan, whole: null, least: [] } : plan.whole ? { ...plan, least: [] } : { ...today, whole: null, least: [] };
@@ -153,11 +156,11 @@ const Picture = (() => {
     const used = [...new Map([f.whole, f.left, f.right, f.road, ...f.least].filter(Boolean).map(w => [w.source, w])).values()];
     const least = i => f.least[i] && f.least[i].min_m < 1.5 ? `, ${T('sharing.at_obstacle', { w: num(f.least[i].min_m) })}` : '';
     const labels = f.whole ? [[T('sharing.whole'), words(t, f.whole)]] : f.foot ? [[T('sharing.say.' + (f.foot === 'steps' ? 'steps' : 'pedestrian')), words(t, f.road)]]
-      : [[T('walk.' + s.left_faces) + least(0), words(t, f.left)], [T('road'), words(t, f.road)], [T('walk.' + s.right_faces) + least(1), words(t, f.right)]];
+      : [[T(f.unsided ? 'walk.one' : 'walk.' + s.left_faces) + least(0), words(t, f.left)], [T('road'), words(t, f.road)], [T(f.unsided ? 'walk.other' : 'walk.' + s.right_faces) + least(1), words(t, f.right)]];
     return {
       name: t.name, where: `${T('area.' + s.town)}, ${T('card.stretch', { n: Math.round(s.length_m) })}`, say: T(say, { w: n == null ? '' : num(n) }), labels,
       plan: f.state === 'planned' ? T('sharing.planned') : '',
-      notes: [T('sharing.size'), f.state === 'existing' && [f.left, f.right].some(w => w && w.figure !== 'none') && T('sharing.total'), [f.left, f.right, f.road].some(w => w && w.min_m !== w.max_m) && T('sharing.range'), !(f.whole || f.road && (f.foot || f.left && f.right)) && T('sharing.not_to_scale')].filter(Boolean).join(' '),
+      notes: [T('sharing.size'), f.unsided && T('sharing.unsided'), f.state === 'existing' && [f.left, f.right].some(w => w && w.figure !== 'none') && T('sharing.total'), [f.left, f.right, f.road].some(w => w && w.min_m !== w.max_m) && T('sharing.range'), !(f.whole || f.road && (f.foot || f.left && f.right)) && T('sharing.not_to_scale')].filter(Boolean).join(' '),
       sources: [used.length ? used.map(w => { const S = index.sources[w.source]; return `${T('source')} ${lang === 'el' ? S.title_el : S.title}, ${w.date ? T('sharing.recorded', { date: day(w.date, lang) }) : S.published ? T('sharing.published', { date: day(S.published, lang) }) : T('sharing.undated')}.`; }).join(' ') : T('sharing.no_source'),
         [used.length && town.licence, town.openstreetmap?.length && T('sharing.osm')].filter(Boolean).join('. ')].filter(Boolean).join(' '),
       site: `${location.host}/${s.town}`,
