@@ -558,7 +558,7 @@
    }
   ],
   "looked_at": [
-   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
+   "own GIS site: https://kalymnos.gr/erga-se-charti/, a map of municipal projects only (page not opened)",
    "oldsite.kalymnos.gov.gr: two files could not be read"
   ],
   "needs_host": [
@@ -844,7 +844,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
-   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
+   "own GIS site: none found (links on islandofsamos.gr and the public ArcGIS catalogue)",
    "https://islandofsamos.gr/sxdeio-astikis-prosvasimotitas/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Ανατολικής Σάμου ΣΒΑΚ ΣΑΠ παραδοτέο Π1 πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -885,7 +885,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
-   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
+   "own GIS site: none found (links on dimostinou.gr and the public ArcGIS catalogue)",
    "https://dimostinou.gr/oloklirothike-to-schedio-astikis-prosv/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Ικαρίας Ιθάκης Τήνου Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
@@ -940,7 +940,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
-   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
+   "own GIS site: none found (andros.gr has only a political map and a beach map; none in the public ArcGIS catalogue)",
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
