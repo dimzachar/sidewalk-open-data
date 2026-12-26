@@ -22,5 +22,7 @@
  "nikaia-rentis": {"file": "nikaia-rentis", "start": [[37.9660, 23.6470], 16], "bounds": [[37.935, 23.59], [38.015, 23.71]], "views": ["plan"], "tools": [], "partly": true, "about": "nikaia-rentis", "source": "nikaia-rentis", "download": "nikaia-rentis"},
  "ilion": {"file": "ilion", "start": [[38.0330, 23.7050], 16], "bounds": [[38.0, 23.665], [38.068, 23.75]], "views": ["plan"], "tools": [], "about": "planned", "source": "ilion", "download": "ilion"},
  "egaleo": {"file": "egaleo", "start": [[37.9920, 23.6800], 16], "bounds": [[37.96, 23.645], [38.025, 23.72]], "views": ["plan"], "tools": [], "about": "planned", "source": "egaleo", "download": "egaleo"},
- "agia-paraskevi": {"file": "agia-paraskevi", "start": [[38.0170, 23.8300], 16], "bounds": [[37.98, 23.785], [38.04, 23.87]], "views": ["plan"], "tools": [], "about": "planned", "source": "agia-paraskevi", "download": "agia-paraskevi"}
+ "agia-paraskevi": {"file": "agia-paraskevi", "start": [[38.0170, 23.8300], 16], "bounds": [[37.98, 23.785], [38.04, 23.87]], "views": ["plan"], "tools": [], "about": "planned", "source": "agia-paraskevi", "download": "agia-paraskevi"},
+ "keratsini-drapetsona": {"file": "keratsini-drapetsona", "start": [[37.9627, 23.6197], 16], "bounds": [[37.93, 23.59], [37.995, 23.655]], "views": ["plan"], "tools": [], "partly": true, "about": "planned", "source": "keratsini-drapetsona", "download": "keratsini-drapetsona"},
+ "maroussi": {"file": "maroussi", "start": [[38.0510, 23.8050], 16], "bounds": [[38.01, 23.755], [38.083, 23.852]], "views": ["plan"], "tools": [], "partly": true, "about": "planned", "source": "maroussi", "download": "maroussi"}
 }

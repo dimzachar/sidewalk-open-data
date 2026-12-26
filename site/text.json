@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Thessaloniki, Piraeus, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Nikaia-Rentis, Ilion, Egaleo, Agia Paraskevi, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Θεσσαλονίκη, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Νίκαια-Ρέντης, Ίλιον, Αιγάλεω, Αγία Παρασκευή, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Thessaloniki, Piraeus, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Nikaia-Rentis, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona, Maroussi, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Θεσσαλονίκη, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Νίκαια-Ρέντης, Ίλιον, Αιγάλεω, Αγία Παρασκευή, Κερατσίνι-Δραπετσώνα, Μαρούσι, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, Thessaloniki, Lamia and parts of Piraeus and Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Ilion, Egaleo, Agia Paraskevi, Nikaia-Rentis, Patras, Agrinio and Messolonghi, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Θεσσαλονίκη, στη Λαμία, σε μέρος του Πειραιά και του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, το Ίλιον, το Αιγάλεω, την Αγία Παρασκευή, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, Thessaloniki, Lamia and parts of Piraeus and Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona, Maroussi, Nikaia-Rentis, Patras, Agrinio and Messolonghi, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Θεσσαλονίκη, στη Λαμία, σε μέρος του Πειραιά και του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, το Ίλιον, το Αιγάλεω, την Αγία Παρασκευή, το Κερατσίνι και τη Δραπετσώνα, το Μαρούσι, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -1783,5 +1783,23 @@
   "el": "Για το Ίλιον ο χάρτης έχει μόνο προβλεπόμενα πλάτη δρόμων"},
  "headline.agia-paraskevi": {
   "en": "For Agia Paraskevi, the map has only planned street widths",
-  "el": "Για την Αγία Παρασκευή ο χάρτης έχει μόνο προβλεπόμενα πλάτη δρόμων"}
+  "el": "Για την Αγία Παρασκευή ο χάρτης έχει μόνο προβλεπόμενα πλάτη δρόμων"},
+ "note.keratsini-drapetsona": {
+  "en": "The municipality’s road layer has a field for the street width, but it is empty. Its mobility plan gives sidewalk widths only as totals for a sample area, not street by street.",
+  "el": "Το επίπεδο δρόμων του δήμου έχει πεδίο για το πλάτος του δρόμου, αλλά είναι κενό. Το ΣΒΑΚ του δίνει πλάτη πεζοδρομίων μόνο ως σύνολα για μια περιοχή δείγματος, όχι ανά δρόμο."},
+ "area.keratsini-drapetsona": {
+  "en": "Keratsini-Drapetsona",
+  "el": "Κερατσίνι-Δραπετσώνα"},
+ "headline.keratsini-drapetsona": {
+  "en": "For Keratsini-Drapetsona, the map has only planned street widths",
+  "el": "Για το Κερατσίνι και τη Δραπετσώνα ο χάρτης έχει μόνο προβλεπόμενα πλάτη δρόμων"},
+ "note.maroussi": {
+  "en": "Streets beside blocks that the municipality’s layer marks as annulled or outside the plan have no planned width here. The municipality’s mobility plan shows the widths of main roads and their sidewalks only as pictures, so they are not on this map.",
+  "el": "Οι δρόμοι δίπλα σε τετράγωνα που το επίπεδο του δήμου σημειώνει ως ακυρωμένα ή εκτός σχεδίου δεν έχουν εδώ προβλεπόμενο πλάτος. Το ΣΒΑΚ του δήμου δείχνει τα πλάτη των κύριων δρόμων και των πεζοδρομίων τους μόνο σε εικόνες, γι’ αυτό δεν είναι στον χάρτη."},
+ "area.maroussi": {
+  "en": "Maroussi",
+  "el": "Μαρούσι"},
+ "headline.maroussi": {
+  "en": "For Maroussi, the map has only planned street widths",
+  "el": "Για το Μαρούσι ο χάρτης έχει μόνο προβλεπόμενα πλάτη δρόμων"}
 }

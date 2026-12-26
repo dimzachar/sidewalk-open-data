@@ -34,6 +34,8 @@ TOWNS = {
     'egaleo': ('ega', (23.665, 37.976, 23.698, 38.010), (4, 4), 'https://gis.egaleo.gr' + WFS + 'gis:tsp_pol_ot'),
     'agia-paraskevi': ('agp', (23.805, 37.996, 23.849, 38.024), (4, 3), ('https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_xoris_tropop_ex',
                                                                       'https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_tropop_ex')),
+    'keratsini-drapetsona': ('ker', (23.607, 37.943, 23.636, 37.980), (3, 4), 'https://services.keratsini-drapetsona.gr' + WFS + 'vec:ydom_pol_ot'),
+    'maroussi': ('mar', (23.774, 38.024, 23.832, 38.068), (5, 4), 'https://gis.maroussi.gr' + WFS + 'maroussi:mar_ot_pl_geom_new_kxkf_v2'),
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
 BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
 # what a layer writes beside a block whose plan was annulled or never made, unless it was approved again
