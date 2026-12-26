@@ -3,9 +3,8 @@
 Usage : python scripts/find_work.py [signals]  (reads data/, changes nothing)
         signals: the decrypted rows of scripts/signals.sh. What visitors looked for in vain in the last 7 days then comes first.
 
-Each line is a gap that is there today, with its size: a view that a town has the data for but does not show, places that were
-not looked up, long streets with one side unread, and municipalities that are not on
-the map although something was found.
+Each line is a gap that is there today, with its size: a tool or feature that only some towns have, places that were not
+looked up, long streets with one side unread, and municipalities that are not on the map although something was found.
 A gap is a reason to look, not a decision: CLAUDE.md, "Finding the next thing to build", says what needs a yes first.
 What visitors report and which errors they meet is not in here, because it is not public: see "Signals to act on" there.
 """
@@ -13,6 +12,8 @@ import json, math, os, sys
 from collections import defaultdict
 
 DATA = os.path.join(os.path.dirname(__file__), '..', 'data')
+FEATURES = os.path.join(os.path.dirname(__file__), '..', 'site', 'features')
+LONGER = ('summary',)      # a tool that only makes something longer: every town with sidewalk widths has a summary, from site/brief.js
 SIDES = ('left', 'right')
 LONG = 300      # metres of one street with exactly one side unread, from which it is worth a line
 APART = 50      # metres between the two carriageways of a divided road, at most
@@ -67,14 +68,26 @@ def half_read(rows):
         if m >= LONG: out[key] = m
     return out
 
-def gaps(data=DATA):
+def limited(folder):
+    """The features that name their towns, in the first line of their file (site/features.js explains it): {name: that line}."""
+    found = {}
+    for n in sorted(os.listdir(folder)):
+        if not n.endswith('.js'): continue
+        with open(f'{folder}/{n}', encoding='utf-8') as f: where = json.loads(f.readline().removeprefix('//'))
+        if 'towns' in where: found[n[:-3]] = where
+    return found
+
+def gaps(data=DATA, features=FEATURES):
     """(kind, where, what) for each gap."""
     towns = {n[:-5]: read(f'{data}/towns/{n}')['map'] for n in sorted(os.listdir(f'{data}/towns'))}
     walk = [t for t, m in towns.items() if 'walk' in m['views']]
-    tools = sorted({tool for m in towns.values() for tool in m.get('tools', [])})
+    tools = sorted({tool for m in towns.values() for tool in m.get('tools', []) if tool not in LONGER})
     for tool in tools:
         without = [t for t in walk if tool not in towns[t].get('tools', [])]
         if without: yield 'feature', tool, f'{len(walk) - len(without)} of {len(walk)} towns with sidewalk widths have it. Not yet: {", ".join(without)}'
+    for name, where in limited(features).items():
+        could = [t for t, m in towns.items() if 'view' not in where or where['view'] in m['views']]; without = [t for t in could if t not in where['towns']]
+        if without: yield 'feature', name, f'written for {", ".join(where["towns"])} only. Check which of these have what it reads: {", ".join(without)}'
     for town in walk:      # Agios Nikolaos and Elounda share segments.geojson, which has its places inside
         if 'file' in towns[town] and not os.path.exists(f'{data}/places/{town}.json'): yield 'places', town, f'run scripts/fetch_town_places.py {town}'
         found = half_read(rows(data, town, towns[town]))
