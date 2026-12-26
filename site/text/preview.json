@@ -1,0 +1,26 @@
+{
+ "preview.title.today": {
+  "en": "{town}: how wide are the sidewalks?",
+  "el": "{town}: πόσο φαρδιά είναι τα πεζοδρόμια;"},
+ "preview.title.planned": {
+  "en": "{town}: how wide does the city plan make the streets?",
+  "el": "{town}: πόσο φαρδιούς θέλει τους δρόμους το σχέδιο πόλης;"},
+ "preview.title.roads": {
+  "en": "{town}: how wide are the streets?",
+  "el": "{town}: πόσο φαρδιοί είναι οι δρόμοι;"},
+ "preview.text.today": {
+  "en": "Street and sidewalk widths, street by street, each with its source.",
+  "el": "Πλάτη δρόμων και πεζοδρομίων, δρόμο προς δρόμο, το καθένα με την πηγή του."},
+ "preview.text.roads": {
+  "en": "Road widths, street by street, with their source. Sidewalks are not included.",
+  "el": "Πλάτη οδοστρώματος, δρόμο προς δρόμο, με την πηγή τους. Δεν περιλαμβάνονται πεζοδρόμια."},
+ "preview.text.planned": {
+  "en": "Planned street widths, street by street, with their source. Not today’s widths.",
+  "el": "Προβλεπόμενα πλάτη δρόμων, δρόμο προς δρόμο, με την πηγή τους. Όχι τα σημερινά."},
+ "preview.site": {
+  "en": "How wide is your sidewalk?",
+  "el": "Πόσο φαρδύ είναι το πεζοδρόμιό σου;"},
+ "preview.open": {
+  "en": "Open the map",
+  "el": "Άνοιγμα του χάρτη"}
+}

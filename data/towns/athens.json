@@ -22,7 +22,7 @@
   },
   "bounds": [[37.935, 23.67], [38.045, 23.8]],
   "views": ["walk", "cond", "steps", "road"],
-  "tools": [],
+  "tools": ["routes"],
   "access": "athens-access",
   "walk_classes": "metre",
   "about": "athens",
@@ -124,12 +124,28 @@
    "el": "<b>Τα δημοσιευμένα μήκη διαφέρουν.</b> Το έργο αναφέρει 1.918 χλμ. πεζοδρομίων. Οι ίδιες γραμμές έχουν μήκος 1.509 χλμ. στο έδαφος. Ο μεγαλύτερος αριθμός ταιριάζει με το μήκος τους σε διαδικτυακό χάρτη, που στην Αθήνα μεγαλώνει τις αποστάσεις κατά 27%. Τα ποσοστά δεν επηρεάζονται."
   },
   "read.athens_missing": {
-   "en": "<b>Not on the map for Athens:</b> which streets to fix first, the city plan, and walking routes.",
-   "el": "<b>Δεν υπάρχουν στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης και οι διαδρομές με τα πόδια."
+   "en": "<b>Not on the map for Athens:</b> the city plan.",
+   "el": "<b>Δεν υπάρχει στον χάρτη για την Αθήνα:</b> το σχέδιο πόλης."
   },
   "take.credits.athens": {
    "en": "Widths and street lines: Walkable Athens, Municipality of Athens and NTUA. Street names: © OpenStreetMap contributors, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a> for the names. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
    "el": "Πλάτη και γραμμές δρόμων: Walkable Athens, Δήμος Αθηναίων και ΕΜΠ. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, μέσω του Overture Maps, έκδοση 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a> για τα ονόματα. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  },
+  "route.avoid_ramps.athens": {
+   "en": "Avoid crossings without ramps",
+   "el": "Αποφυγή διασχίσεων χωρίς ράμπες"
+  },
+  "route.over.athens": {
+   "en": "Street crossings on the route shown: {all}. Missing a ramp at one or both ends: {bad}. Ramps not recorded: {dark}.",
+   "el": "Διασχίσεις δρόμων στη διαδρομή που φαίνεται: {all}. Χωρίς ράμπα στη μία ή και στις δύο άκρες: {bad}. Χωρίς στοιχεία για ράμπες: {dark}."
+  },
+  "route.here.athens": {
+   "en": "Crossings missing a ramp at one or both ends: {n}",
+   "el": "Διασχίσεις χωρίς ράμπα στη μία ή και στις δύο άκρες: {n}"
+  },
+  "route.method.athens": {
+   "en": "A route follows one side of each street and changes sides only at a junction, where each crossing counts as 10 more metres. With “Avoid crossings without ramps” on, a crossing with no ramp counts as 150 metres more, one with a ramp at one end as 100, and one without a ramp record as 75. So it avoids them where the detour is short, and some can remain. The survey judged the ramps from street images of 2022, and a ramp can be in poor condition. Crossing a pedestrian street is not counted.",
+   "el": "Η διαδρομή ακολουθεί μία πλευρά κάθε δρόμου και αλλάζει πλευρά μόνο σε διασταύρωση, όπου κάθε διάσχιση μετρά για 10 μέτρα επιπλέον. Με την «Αποφυγή διασχίσεων χωρίς ράμπες», μια διάσχιση χωρίς καμία ράμπα μετρά για 150 μέτρα ακόμη, με ράμπα στη μία άκρη για 100 και χωρίς στοιχεία για ράμπες για 75. Έτσι τις αποφεύγει όπου η παράκαμψη είναι μικρή, και κάποιες μπορεί να μένουν. Η έρευνα έκρινε τις ράμπες από εικόνες δρόμων του 2022, και μια ράμπα μπορεί να είναι σε κακή κατάσταση. Η διάσχιση πεζοδρόμου δεν μετρά."
   }
  },
  "about": {
