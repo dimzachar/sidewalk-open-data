@@ -1,5 +1,5 @@
 """Chania: exact widths from the municipality's mobility plan, checked against its other layers, and a page that shows them as such."""
-from conftest import choose, views
+from conftest import choose, find, views
 import csv, json, re, sys
 import town_files
 from collections import Counter
@@ -119,7 +119,7 @@ def test_a_visitor_opens_chania(visit):
     choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')"); ready(page)
     assert 'chania.json' in asked and f'{share()}%' in page.inner_text('#ttl') and colours(page) > 4
     assert {'walk', 'fix', 'road', 'plan', 'steps'} <= views(page) and page.inner_text('#m-steps') == 'Ramps'
-    assert page.locator('#sum').is_hidden() and page.locator('#walk').is_hidden() and page.locator('#about-chania').is_visible() and page.locator('#about-athens').is_hidden()
+    assert page.locator('#sum').is_hidden() and page.locator('#walk').is_visible() and page.locator('#about-chania').is_visible() and page.locator('#about-athens').is_hidden()
     page.click('#m-road'); assert colours(page) > 2
     page.click('#m-plan'); assert colours(page) > 2 and 'km that could be compared' in page.inner_text('#pl-lead')
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('surveyed streets')")
@@ -128,7 +128,7 @@ def test_a_visitor_opens_chania(visit):
 def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit):
     p = next(p for p in ROWS if p['id'] == 'cha-2')
     page = ready(visit()); choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
-    page.fill('#q', p['street_name']); page.press('#q', 'Enter')
+    find(page, p['street_name'])
     page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=p['street_name'])
     card = page.inner_text('#card')
     assert 'survey date not stated' in card and '9 m, kerb to kerb' in card and 'on average' not in card and '2020' not in card
@@ -142,7 +142,7 @@ def opened(visit):
     return page
 
 def street(page, name):
-    page.fill('#q', name); page.press('#q', 'Enter'); page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
+    find(page, name); page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
     return page.inner_text('#card')
 
 def test_ramps_show_the_rating_and_that_it_does_not_make_a_street_accessible(visit):

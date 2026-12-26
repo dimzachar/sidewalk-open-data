@@ -1,0 +1,128 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Argos",
+  "el": "του Άργους"
+ },
+ "map": {
+  "file": "argos",
+  "start": [
+   [
+    37.6348,
+    22.7291
+   ],
+   15
+  ],
+  "bounds": [
+   [
+    37.623,
+    22.712
+   ],
+   [
+    37.648,
+    22.741
+   ]
+  ],
+  "views": [
+   "road"
+  ],
+  "surveyed": "2021",
+  "tools": [],
+  "about": "argos",
+  "source": "argos",
+  "download": "argos"
+ },
+ "text": {
+  "area.argos": {
+   "en": "Argos",
+   "el": "Άργος"
+  },
+  "headline.argos": {
+   "en": "In Argos, {n}% of streets have a road under 5.5 m wide",
+   "el": "Στο Άργος, το {n}% των δρόμων έχει οδόστρωμα στενότερο από 5,5 μ."
+  },
+  "lead.argos": {
+   "en": "The road widths come from a map in the mobility plan of December 2021. It covers the town of Argos and gives them in classes. No source was found for its sidewalks. The map is a picture, so some streets could not be read and are unknown.",
+   "el": "Τα πλάτη του οδοστρώματος προέρχονται από χάρτη του ΣΒΑΚ του Δεκεμβρίου 2021. Καλύπτει την πόλη του Άργους και τα δίνει σε κατηγορίες. Για τα πεζοδρόμια δεν βρέθηκε πηγή. Ο χάρτης είναι εικόνα, γι’ αυτό μερικοί δρόμοι δεν μπόρεσαν να διαβαστούν και είναι άγνωστοι."
+  },
+  "from.argos": {
+   "en": "<b><a href=\"https://www.sustainable-city.gr/uploads/6/5/4/7/65470187/p1.2_energeies_anaptiksis_sump_argos.pdf\">Mobility plan of Argos</a>, deliverable 1.2, December 2021.</b> The map on PDF page 90 shows the road width class of the streets of the town. The site that publishes it says “all rights reserved” and names no licence.",
+   "el": "<b><a href=\"https://www.sustainable-city.gr/uploads/6/5/4/7/65470187/p1.2_energeies_anaptiksis_sump_argos.pdf\">ΣΒΑΚ Άργους</a>, παραδοτέο 1.2, Δεκέμβριος 2021.</b> Ο χάρτης στη σελίδα 90 του PDF δείχνει την κατηγορία πλάτους οδοστρώματος των δρόμων της πόλης. Ο ιστότοπος που το δημοσιεύει γράφει «all rights reserved» και δεν αναφέρει άδεια."
+  },
+  "read.argos_sidewalk": {
+   "en": "<b>Sidewalk widths are unknown.</b> The study maps only the width of the road, from edge to edge.",
+   "el": "<b>Τα πλάτη των πεζοδρομίων είναι άγνωστα.</b> Η μελέτη χαρτογραφεί μόνο το πλάτος του οδοστρώματος, από άκρη σε άκρη."
+  },
+  "read.argos_picture": {
+   "en": "<b>The widths were read from a picture</b> by a program that compares colours. On test maps drawn the same way, where the answer was known, about 99% of the readings were right. What could not be read is unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα</b> από πρόγραμμα που συγκρίνει χρώματα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Ό,τι δεν μπόρεσε να διαβαστεί είναι άγνωστο."
+  },
+  "read.argos_missing": {
+   "en": "<b>Unknown for Argos:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για το Άργος:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.argos": {
+   "en": "Widths: Municipality of Argos-Mykines, mobility plan, deliverable 1.2, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Άργους-Μυκηνών, ΣΒΑΚ, παραδοτέο 1.2, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.argos",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.argos_sidewalk",
+   "read.argos_picture",
+   "read.argos_missing"
+  ]
+ },
+ "sources": {
+  "argos": {
+   "title": "Mobility plan of Argos, deliverable 1.2, figure 40 (PDF page 90)",
+   "title_el": "ΣΒΑΚ Άργους, παραδοτέο 1.2, εικόνα 40 (σελίδα 90 του PDF)",
+   "url": "https://www.sustainable-city.gr/uploads/6/5/4/7/65470187/p1.2_energeies_anaptiksis_sump_argos.pdf",
+   "published": "2021-12"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The town of Argos. Road widths only, no sidewalks.",
+    "el": "Η πόλη του Άργους. Μόνο πλάτη οδοστρώματος, χωρίς πεζοδρόμια."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site says “all rights reserved” and names no licence. Only the width classes are used, with credit to the municipality.",
+    "el": "Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Argos-Mykines, mobility plan, deliverable 1.2. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Άργους-Μυκηνών, ΣΒΑΚ, παραδοτέο 1.2. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "argos-survey"
+   }
+  },
+  "sources": {
+   "argos-survey": {
+    "from": "argos",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. On test maps with known answers, about 99% of the readings were right. A street that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, περίπου το 99% των αναγνώσεων ήταν σωστό. Ένας δρόμος που δεν μπόρεσε να διαβαστεί είναι άγνωστος."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Argos mobility plan": "https://www.sustainable-city.gr/uploads/6/5/4/7/65470187/p1.2_energeies_anaptiksis_sump_argos.pdf"
+ }
+}

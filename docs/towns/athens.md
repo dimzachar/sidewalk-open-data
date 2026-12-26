@@ -15,7 +15,7 @@
 - `clear_passage_m` is empty here too. The survey notes obstacles, but does not measure the space between them.
 - The project's strategy reports 1,918 km of sidewalk. The same lines measure 1,509 km on the ground, and 1,917 km on the web map projection they are stored in, which stretches lengths by 27% at this latitude. Shares are not affected.
 
-On the page, `data/towns/athens.json` says that Athens has only the sidewalk, condition, crossing and road views. The browser loads one municipal district at a time, and its crossings and ramps only when that view is opened.
+On the page, `data/towns/athens.json` says that Athens has only the sidewalk, condition, crossing and road views, and [walking routes](../../README.md#walking-routes). The browser loads one municipal district at a time, and its crossings and ramps only when that view is opened.
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 
