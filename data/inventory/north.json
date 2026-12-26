@@ -36,6 +36,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: gis.cityofkozani.gov.gr and public ArcGIS account adminkozani: events, places and pedestrian streets, no widths",
    "https://www.kozanilife.gr/2026/03/20/sxedio-astikis-prosvasimotitas-kozanis/ (accessibility plan 2026, links a Google map)",
    "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf",
    "https://cityofkozani.gov.gr/oroi-chreses"
@@ -82,6 +83,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: https://thermaikos-evrymap.consortis.gr/map/thermaikos (city blocks and plan lines; not reached from here)",
    "https://www.thermaikos.gr/svak-dimou-thermaikou/"
   ],
   "needs_host": [
@@ -139,6 +141,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: public ArcGIS account Dimos_Kavalas: layers with plan areas and building terms, no widths, blocks not tested",
    "https://kavala.sump.gr/",
    "https://kavala.sump.gr/copyright/",
    "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
@@ -239,6 +242,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Κορδελιό-Εύοσμος ΣΒΑΚ Στάδιο 2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης kordelio-evosmos.gr (Stage 2 not found)",
    "https://www.kordelio-evosmos.gr/oroi-chrisis/"
   ],
@@ -282,6 +286,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: https://www.serres.gr/gis (viewer on geocloud.infodim.gr, which could not be reached from here)",
    "https://www.serres.gr/svak/"
   ],
   "needs_host": [],
@@ -310,6 +315,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://alexpolis.gr/σχέδιο-αστικής-προσβασιμότητας-δήμο/ (no files linked)",
    "search: ΣΒΑΚ Αλεξανδρούπολης παραδοτέο ανάλυση υφιστάμενης κατάστασης πλάτη οδών πεζοδρόμια χάρτες pdf",
    "search: Δήμος Αλεξανδρούπολης ΣΒΑΚ svak alexandroupoli παραδοτέα στάδιο 2"
@@ -342,6 +348,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://svak.komotini.gr/",
    "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
   ],
@@ -385,6 +392,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://dimos-dramas.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-ston-dimo-dramas/",
    "https://dimos-dramas.gr/wp-content/uploads/2024/12/ΟΔΗΓΙΕΣ-ΧΡΗΣΗΣ-ΔΙΑΔΡΑΣΤΙΚΟΥ-ΧΑΡΤΗ.pdf (interactive map: no width field)"
   ],
@@ -428,6 +436,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Θέρμης ΣΒΑΚ αναθεώρηση παραδοτέο ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων thermi.gov.gr"
   ],
   "needs_host": [
@@ -458,6 +467,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: survey drawings as PDF on the municipality site, in a folder its robots rules close: not opened",
    "search: Δήμος Αμπελοκήπων-Μενεμένης ΣΒΑΚ πλάτος πεζοδρομίων χάρτης παραδοτέο"
   ],
   "needs_host": [
@@ -486,6 +496,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: public ArcGIS account DIMOSPAVLOUMELA",
    "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
    "search: Δήμος Παύλου Μελά ΣΒΑΚ παραδοτέο ανάλυση πεζοδρόμια πλάτος χάρτης pavlosmelas.gr"
   ],
@@ -513,6 +524,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: public ArcGIS account gisKalamaria",
    "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
    "search: Δήμος Καλαμαριάς Σχέδιο Βιώσιμης Αστικής Κινητικότητας παραδοτέο ανάλυση πεζοδρόμια πλάτος στάδιο 2 pdf"
   ],
@@ -564,6 +576,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.veria.gr/new/files/Svak/Π.1.%20ΠΡΟΕΤΟΙΜΑΣΙΑ%20ΣΒΑΚ%20v.2.pdf (no widths)",
    "search: Βέροια ΣΒΑΚ Π.2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης veria.gr Svak",
    "https://www.veria.gr/σβακ-δήμου-βέροιας/ (links the plan's nine files)"
@@ -592,6 +605,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: ΣΒΑΚ Έδεσσα Γιαννιτσά Πέλλα Νάουσα Αλεξάνδρεια Κιλκίς Πολύγυρος παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης",
    "search: Δήμος Πέλλας Γιαννιτσά ΣΒΑΚ παραδοτέο πεζοδρόμια πλάτος giannitsa.gr",
    "https://svak.giannitsa.gr/ (all pages and documents)"
@@ -622,6 +636,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: https://gis.oraiokastro.gr: timed out again",
    "search: Δήμος Ωραιοκάστρου ΣΒΑΚ παραδοτέο στάδιο 2 υφιστάμενη κατάσταση πεζοδρόμια πλάτος oraiokastro.gr"
   ],
   "needs_host": [],
@@ -648,6 +663,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: page for topographic maps says they are coming soon",
    "https://www.alexandria.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-ston-dimo-aleksandreias/"
   ],
   "needs_host": [
@@ -676,6 +692,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://edessaiki.gr/archives/7793 (no widths)",
    "search: ΣΒΑΚ Έδεσσα Γιαννιτσά Πέλλα Νάουσα Αλεξάνδρεια Κιλκίς Πολύγυρος παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης"
   ],
@@ -737,9 +754,25 @@
   "municipality_el": "Κατερίνη",
   "regional_unit": "Pieria",
   "population_2021": 82971,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks (Οικοδομικά Τετράγωνα)",
+    "url": "http://giskaterini.infodim.gr:8091/geoserver/Polites/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=Polites:xaraktirismoi_ot&outputFormat=application/json",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "vector",
+    "date": null,
+    "terms": "none found. The service states no access limits",
+    "checked": "opened",
+    "note": "2,172 blocks, 8.7 km2. The gaps between them come out at round plan widths (5, 7, 10, 12, 15 m)."
+   }
+  ],
   "looked_at": [
+   "own GIS site: https://katerini.gr/?page_id=29784 (map for citizens, no login)",
    "search: ΣΒΑΚ Κατερίνη παραδοτέο υφιστάμενη κατάσταση πεζοδρόμια πλάτος katerini.gr pdf",
    "search: Δήμος Κατερίνης Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο Π1 pdf πεζοδρόμια πλάτος katerini.gr",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -758,6 +791,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: poleodomia.dimosneapolis-sykeon.gr: search of building permits only",
    "https://www.dimosneapolis-sykeon.gr/δημος/σχεδια-δρασης/σαπ (only a questionnaire)",
    "https://svakneapolis-sykeon.gr/ (the plan's old address now shows gambling adverts: do not link it)",
    "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
@@ -777,6 +811,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
    "search: Δήμος Πυλαίας-Χορτιάτη ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πεζοδρόμια πλάτος",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -795,6 +830,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.cityofxanthi.gr/enimerosi/nea/press/oloklerose-schediou-astikes-prosbasimotetas-demou-xanthes (no plan files linked)",
    "search: Δήμος Ξάνθης ΣΒΑΚ παραδοτέο στάδιο ανάλυση υφιστάμενης κατάστασης cityofxanthi.gr katevasma svak pdf",
    "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf",
@@ -814,6 +850,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.e-kilkis.gr/index.php/oloklirothike-to-schedio-astikis-prosvasimotitas-s-a-p-tou-dimou-kilkis/ (press release only)",
    "https://www.e-kilkis.gr/index.php/schedio-astikis-prosvasimotitas-s-a-p/ (failed to open)",
    "search: Δήμος Κιλκίς ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων οδοστρώματος",
@@ -835,6 +872,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.eordaia.gov.gr/wp-content/uploads/2020/07/svak-p2.pdf (read, no width map; says width measurements exist for some areas in earlier deliverables)",
    "https://www.eordaia.gov.gr/wp-content/uploads/2020/07/svak-p3.pdf (read, no widths)",
    "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf",
@@ -857,6 +895,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Λαγκαδά ΣΒΑΚ παραδοτέο στάδιο 2 πλάτος πεζοδρομίων",
    "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -875,6 +914,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://svak-nea-propontida.gr/σβακ-δήμου/ (only a brochure published)",
    "search: Νέα Προποντίδα ΣΒΑΚ παραδοτέο ανάλυση υφιστάμενης κατάστασης nea-propontida.gr πλάτος οδών πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -893,6 +933,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://kastoria.gov.gr/schedio-viosimis-astikis-kinitikotitas/stadia-exelixis-svak-dimou-kastorias/ (no files published)",
    "search: Δήμος Καστοριάς Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων kastoria.gr",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -911,6 +952,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.orestiada.gr/notices/diavoulefsi-gia-tin-ekponisi-tou-sxediou-astikis-prosvasimotitas-s-a-p-tou-dimou-mas/ (says sidewalk widths were recorded in the field; values not published there)",
    "search: Δήμος Ορεστιάδας ΣΑΠ ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων χάρτης pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -945,6 +987,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://cityoflorina.gr/wp-content/uploads/2026/08/Ανακοίνωση-ΣΑΠ.pdf (read: only minimum widths; says a geospatial database was built but does not link it)",
    "search: Δήμος Φλώρινας Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων cityoflorina.gr",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -978,6 +1021,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.dimosgrevenon.gr/attachments/article/2406/ΠΑΡΟΥΣΙΑΣΗ%20Π.2.pdf (slides of the existing-conditions stage, read, no widths)",
    "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -998,6 +1042,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://polygyros.gr/schedio-astikis-prosvasimotitas-dimoy-polygyroy/ (no measured widths)",
    "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -1015,6 +1060,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Θάσου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας πλάτος πεζοδρομίων thassos.gr παραδοτέο",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
