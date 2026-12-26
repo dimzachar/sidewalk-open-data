@@ -41,6 +41,8 @@ The database `sidewalk-reports` holds:
 - `faults`: errors in the page or the Worker, one row per fault per day with a count.
 - `checks`: every night, whether the municipality's layers have a new number of features and whether the source pages are still online. A new `changed_at` means there is newer data to fetch.
 
+Each night GitHub also prints the new reports, recent faults and changed checks in its log, encrypted because that log is public (`scripts/signals.sh`).
+
 `sidewalk-backups` gets a copy of the reports each night. The copy is restored and compared with the original every time, and the result is the `backup` row in `checks`. Copies are kept for 30 days.
 
 ## Rebuilding the dataset

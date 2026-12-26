@@ -1,12 +1,23 @@
 # Ask the live site to check its sources and to back up the reports. The site itself makes sure each runs once a day.
+# Then print the signals of CLAUDE.md, encrypted because this log is public. Started by hand, it can also answer one report.
 name: Nightly checks and backup
 
 on:
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
+    inputs:
+      report:
+        description: Id of a report to answer. Leave empty to only read the signals.
+      status:
+        description: What became of that report
+        type: choice
+        options: [fixed, declined]
+      answer:
+        description: Why. This is public, so never quote the visitor.
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   nightly:
@@ -18,3 +29,26 @@ jobs:
       - run: curl -sS --fail-with-body --retry 3 -m 60 -X POST "$SITE/api/nightly/checks"
       - if: always()
         run: curl -sS --fail-with-body -m 60 -X POST "$SITE/api/nightly/backup"
+
+  signals:
+    needs: nightly
+    if: always() && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_SEND_TELEMETRY: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - if: inputs.report != ''
+        env:
+          REPORT: ${{ inputs.report }}
+          STATUS: ${{ inputs.status }}
+          ANSWER: ${{ inputs.answer }}
+        run: scripts/signals.sh answer "$REPORT" "$STATUS" "$ANSWER"
+      - run: scripts/signals.sh read
