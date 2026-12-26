@@ -13,7 +13,9 @@ ROWS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_
 STREETS = [p for p in ROWS if not p['survey_pedestrian_street'] and not p['survey_steps']]
 sides = lambda p: [(p[f'survey_sidewalk_{d}_class_m'], p[f'survey_sidewalk_{d}_condition']) for d in ('left', 'right')]
 km = lambda rows: sum(p['length_m'] for p in rows) / 1000
-KINDS = {'narrow': lambda p: ('<1.0', 'poor') in sides(p)}
+KINDS = {'narrow': lambda p: ('<1.0', 'poor') in sides(p), 'wide': lambda p: all(w == '>2.0' for w, _ in sides(p)) and any(c == 'poor' for _, c in sides(p))}
+
+PAINTED = """() => {let n=0;for(const c of document.querySelectorAll('.leaflet-roads-pane canvas')){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i]>250)n++}return n}"""
 
 def opened(visit, part='4', **how):
     page = visit(**how); page.goto('about:blank'); page.goto(page.site + f'#athens-{part}')
@@ -38,7 +40,7 @@ def test_no_text_promises_a_passable_street_or_a_limit_the_survey_does_not_have(
 
 @pytest.mark.parametrize('kind', KINDS)
 def test_the_list_and_its_length_are_those_of_the_dataset(visit, kind):
-    page = opened(visit); here = [p for p in STREETS if p['district'] == '4']; found = [p for p in here if KINDS[kind](p)]
+    page = opened(visit); page.click(f'#broken-{kind}'); here = [p for p in STREETS if p['district'] == '4']; found = [p for p in here if KINDS[kind](p)]
     assert f'at least {km(found):.1f} km of the {km(here):.1f} km' in page.inner_text('#broken-lead')
     length = defaultdict(float)
     for p in found:
@@ -55,6 +57,8 @@ def test_only_those_sides_stay_on_the_map(visit):
     page = opened(visit); before = colours(page)
     page.click('#broken-only'); page.wait_for_timeout(300)
     assert page.get_attribute('#broken-only', 'aria-pressed') == 'true' and colours(page) < before
+    narrow = page.evaluate(PAINTED); page.click('#broken-wide'); page.wait_for_timeout(300)
+    assert 0 < page.evaluate(PAINTED) < narrow       # far fewer streets, and the map follows the list
     page.click('#m-walk'); page.wait_for_timeout(300)
     assert page.locator('#broken').is_hidden() and colours(page) > 4        # the other views show every street
     assert page.problems == []
@@ -65,6 +69,8 @@ def test_a_side_counts_only_when_the_survey_says_both_of_that_side(visit):
     page = visit()
     assert count('narrow', ('<1.0', 'poor'), (None, None)) == 1
     for s in ((('<1.0', 'good'), ('>2.0', 'poor')), (('1.0-2.0', 'poor'),) * 2, (('<1.0', None), (None, 'poor')), (('none', None),) * 2): assert count('narrow', *s) == 0, s
+    assert count('wide', ('>2.0', 'good'), ('>2.0', 'poor')) == 1
+    for s in ((('>2.0', 'poor'), (None, None)), (('>2.0', 'poor'), ('1.0-2.0', 'poor')), (('>2.0', 'good'),) * 2, (('>2.0', None),) * 2): assert count('wide', *s) == 0, s
 
 @pytest.mark.parametrize('width', [360, 1280])
 def test_it_is_all_greek_and_fits(visit, width):
