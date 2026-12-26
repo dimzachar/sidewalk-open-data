@@ -2,7 +2,7 @@
 Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replaces out_dir)
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused.
 """
-import json, os, shutil, sys
+import html, json, os, re, shutil, sys
 DATA, PAGE, OUT = sys.argv[1:4]
 from pyproj import Transformer
 from shapely.geometry import LineString
@@ -21,6 +21,16 @@ for x in S:
             if not q.is_empty: p['x'+k[0]]=[[round(v,6) for v in g(*c)] for c in q.simplify(.2).coords]
     o.append(json.dumps(p,ensure_ascii=False,separators=(',',':')))
 open(f'{OUT}/segments.json','w',encoding='utf8').write('[\n'+',\n'.join(o)+'\n]')
+
+# every text is in text.json: the page carries it in both languages, and starts out in English for readers without scripts
+T=json.load(open(f'{PAGE}/text.json',encoding='utf8'));page=open(f'{PAGE}/index.html',encoding='utf8').read()
+head,script=page.split('<script>',1)
+head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
+head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
+text=json.dumps(T,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+assert '__TEXT__' in script
+open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
+os.remove(f'{OUT}/text.json')
 
 for name in ('segments.csv', 'segments.geojson', 'places.json', 'published_widths.json'):
     shutil.copyfile(f'{DATA}/{name}', f'{OUT}/{name}')

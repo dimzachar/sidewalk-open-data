@@ -7,7 +7,8 @@ const REPORTS_A_DAY = 300;
 const FAULTS_A_DAY = 200;
 const MAX_BYTES = 4000;
 
-const reply = (error: string, status: number) => Response.json({ error }, { status });
+/** The map shows the text `refused.<code>` from site/text.json, in the language of the visitor. */
+const reply = (code: string, error: string, status: number) => Response.json({ code, error }, { status });
 const clean = (value: unknown, length: number) =>
 	typeof value === "string"
 		? value
@@ -29,18 +30,20 @@ interface Message {
 /** Hand the message on to `save`, or say why it is refused. */
 async function read(request: Request, save: (body: Message) => Promise<Response>): Promise<Response> {
 	if (request.headers.get("Origin") !== new URL(request.url).origin) {
-		return reply("Only the map itself can send this.", 403);
+		return reply("elsewhere", "Only the map itself can send this.", 403);
 	}
 	if (Number(request.headers.get("Content-Length") ?? MAX_BYTES + 1) > MAX_BYTES) {
-		return reply("That is too long.", 413);
+		return reply("long", "That is too long.", 413);
 	}
 	// the visitor's address is only counted for a minute, never stored
 	const { success } = await env.WRITES.limit({ key: request.headers.get("CF-Connecting-IP") ?? "unknown" });
 	if (!success) {
-		return reply("Too many messages. Please wait a minute.", 429);
+		return reply("minute", "Too many messages. Please wait a minute.", 429);
 	}
 	const body: unknown = await request.json().catch(() => null);
-	return typeof body === "object" && body !== null && !Array.isArray(body) ? save(body) : reply("That could not be read.", 400);
+	return typeof body === "object" && body !== null && !Array.isArray(body)
+		? save(body)
+		: reply("unreadable", "That could not be read.", 400);
 }
 
 export const addReport = (request: Request): Promise<Response> => read(request, saveReport);
@@ -52,16 +55,16 @@ async function saveReport(body: Message): Promise<Response> {
 	const note = clean(body.note, 500);
 	const width = body.width ?? null;
 	if (!known.has(segment)) {
-		return reply("Pick a street first.", 400);
+		return reply("street", "Pick a street first.", 400);
 	}
 	if (!PARTS.has(part)) {
-		return reply("Say which width is wrong.", 400);
+		return reply("part", "Say which width is wrong.", 400);
 	}
 	if (width !== null && (typeof width !== "number" || !(width >= 0 && width <= 60))) {
-		return reply("The width must be between 0 and 60 m.", 400);
+		return reply("width", "The width must be between 0 and 60 m.", 400);
 	}
 	if (width === null && !note) {
-		return reply("Give the right width or a note.", 400);
+		return reply("empty", "Give the right width or a note.", 400);
 	}
 	const added = await env.REPORTS.prepare(
 		`INSERT INTO reports (segment_id, part, width_m, note, version) SELECT ?1, ?2, ?3, ?4, ?5
@@ -71,13 +74,13 @@ async function saveReport(body: Message): Promise<Response> {
 		.run();
 	return added.meta.changes
 		? Response.json({ ok: true }, { status: 201 })
-		: reply("Too many reports today. Please try again tomorrow.", 429);
+		: reply("today", "Too many reports today. Please try again tomorrow.", 429);
 }
 
 async function saveFault(body: Message): Promise<Response> {
 	const message = clean(body.message, 300);
 	if (!message) {
-		return reply("Nothing to record.", 400);
+		return reply("nothing", "Nothing to record.", 400);
 	}
 	await recordFault("page", message, clean(body.place, 200));
 	return new Response(null, { status: 204 });
