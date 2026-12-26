@@ -22,7 +22,7 @@ for x in S:
     o.append(json.dumps(p,ensure_ascii=False,separators=(',',':')))
 open(f'{OUT}/segments.json','w',encoding='utf8').write('[\n'+',\n'.join(o)+'\n]')
 
-for name in ('segments.csv', 'segments.geojson', 'places.json', 'published_widths.json'):
+for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'places.json', 'published_widths.json'):
     shutil.copyfile(f'{DATA}/{name}', f'{OUT}/{name}')
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump([x['properties']['id'] for x in S], f)

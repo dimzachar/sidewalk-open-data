@@ -10,6 +10,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/osm_tags.json` | OpenStreetMap lane, sidewalk and width tags used |
 | `data/thesis_2009.json` | Road widths at 30 cross-sections in the NTUA thesis, with page numbers |
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
+| `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
 | `site/` | The map page. `base.json` holds the building and water shapes |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups |
@@ -47,7 +48,7 @@ Each night GitHub also prints the new reports, recent faults and changed checks 
 
 ## Rebuilding the dataset
 
-Run `fetch_osm_places.py`, `extract_mobility_plan.py`, `build_dataset.py`, `add_city_gis.py` and `add_priority.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py` and `add_priority.py` download the municipal layers themselves.
+Run `fetch_osm_places.py`, `extract_mobility_plan.py`, `build_dataset.py`, `add_city_gis.py` and `add_priority.py` in that order. Each file starts with its usage. `fetch_access.py` then makes `access.geojson` and can be run on its own at any time. The first five need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py` and `add_priority.py` download the municipal layers themselves.
 
 ## Reading a record
 
@@ -69,6 +70,18 @@ Blank means unknown. Nothing has been filled in by assumption.
 
 Krousta street has planned widths but is unnamed in OpenStreetMap, so it is only in `published_widths.json`.
 
+## Steps, crossings and kerbs
+
+`data/access.geojson` has one record per thing that a source records, kept out of `segments.csv` because nobody has mapped them all. **A street with nothing here is unknown. It does not mean there is no ramp, crossing or step.** Nothing in it says that a street is wheelchair accessible.
+
+- `steps`, `crossing`, `kerb`: OpenStreetMap, with the element and the date it was last edited. Crossings are far more complete than kerbs: fewer than a dozen kerbs are recorded, all in Agios Nikolaos.
+- `markings`: blank when OpenStreetMap does not say, or when its tags contradict each other.
+- `ramp`: whether a flight of steps has a ramp. OpenStreetMap says `no` for some flights, and has no flight with one.
+- `guide_path`: the "Διαδρομή Τυφλών" layer of the municipality's geoportal, dated 20 December 2019 in its metadata, Agios Nikolaos only. Its lines are the edges of the paving strip. The layer does not say what condition the strip is in, and this was not checked on the ground.
+- `stretches`: the ids in `segments.csv` that it lies on.
+
+Slope is left out. OpenStreetMap gives a percentage on three paths only, and the geoportal has no heights for these two towns. It would take an elevation model, which is a new source. One line in OpenStreetMap tagged only `ramp=yes` (way 1501666111) is left out too, because nothing says what kind of ramp it is.
+
 ## Where to fix first
 
 The page scores a stretch as `need_level` plus 2 for a school, 2 for a health service, 1 for a bus stop and 1 for a main road. A stretch with `need_level` 0 scores 0. A street's score is the average over its judged length, and streets with under 100 m judged are not listed. These points are a choice made for this map, not an official method, and a score of 0 does not mean a street meets the 1.50 m clear-passage rule.
@@ -85,8 +98,10 @@ The dataset is under the [Open Database License](LICENSE-DATA.txt), because it i
 
 Width classes: Municipality of Agios Nikolaos, sustainable mobility plan, deliverable 2, drawings X.6.1, X.6.2, X.7.1 and X.7.2.
 
-Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades` and `cprot_las_choroi_parochis_ygeias`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
+Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
 
 Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16, under the Open Database License (ODbL). A database derived from them must be shared under the same licence.
+
+Steps, crossings, kerbs and bus stops: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
 
 Road widths at 30 cross-sections: K. Goniotakis, NTUA diploma thesis, 2009, quoted with page numbers. No reuse terms were found for the thesis itself, and only these figures are taken from it.
