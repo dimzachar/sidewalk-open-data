@@ -1,0 +1,25 @@
+{
+  "ends.title": {"en": "Where the sidewalk ends", "el": "Πού σταματά το πεζοδρόμιο"},
+  "ends.intro": {
+    "en": "On these streets one stretch has a sidewalk, and the next has none on either side. The number is the length of the longest piece without a sidewalk.",
+    "el": "Σε αυτούς τους δρόμους ένα τμήμα έχει πεζοδρόμιο και το επόμενο δεν έχει σε καμία πλευρά. Ο αριθμός είναι το μήκος του μεγαλύτερου κομματιού χωρίς πεζοδρόμιο."
+  },
+  "ends.count": {
+    "en": "marks each such place. Streets: <b>{streets}</b>. Places: <b>{places}</b>.",
+    "el": "δείχνει κάθε τέτοιο σημείο. Δρόμοι: <b>{streets}</b>. Σημεία: <b>{places}</b>."
+  },
+  "ends.row": {"en": "Sidewalk {w}, then none on either side", "el": "Πεζοδρόμιο {w}, μετά κανένα σε καμία πλευρά"},
+  "ends.places": {"en": "It ends in {n} places on this street", "el": "Σταματά σε {n} σημεία αυτού του δρόμου"},
+  "ends.nothing": {
+    "en": "No such place was found among the streets that could be read.",
+    "el": "Δεν βρέθηκε τέτοιο σημείο στους δρόμους που μπορούσαν να διαβαστούν."
+  },
+  "ends.unknown": {
+    "en": "A side that could not be read is unknown and never counts as missing, so there may be more such places. Streets without a name and pieces under 30 m are left out.",
+    "el": "Μια πλευρά που δεν μπορούσε να διαβαστεί είναι άγνωστη και δεν μετρά ποτέ ως έλλειψη, άρα ίσως υπάρχουν κι άλλα τέτοια σημεία. Δεν περιλαμβάνονται δρόμοι χωρίς όνομα και κομμάτια κάτω από 30 μ."
+  },
+  "ends.exact": {
+    "en": "The mark is where two stretches of the map meet. A stretch is up to 60 m long, so the sidewalk may end some metres before or after it. The width is the total width, not clear passage.",
+    "el": "Το σημάδι μπαίνει εκεί όπου συναντιούνται δύο τμήματα του χάρτη. Ένα τμήμα έχει μήκος έως 60 μ., άρα το πεζοδρόμιο μπορεί να σταματά λίγα μέτρα πριν ή μετά. Το πλάτος είναι το συνολικό, όχι η ελεύθερη ζώνη όδευσης."
+  }
+}

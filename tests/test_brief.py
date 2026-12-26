@@ -19,6 +19,7 @@ def widest(town, p, side):
     """The most a sidewalk can measure where the source is narrowest, 0 for none, None for unknown; and whether the source allows exactly that."""
     c = p.get(f'survey_sidewalk_{side}_class_m')
     if c: return (0, True) if c == 'none' else (float(c[1:]), c[0] == '≤') if c[0] in '<≤' else (99, True) if c[0] in '>≥' else (float(c.split('-')[1]), False)
+    if p.get('survey_sidewalk_narrower_m') is not None: return p[f"survey_sidewalk_{'narrower' if side == 'left' else 'wider'}_m"], True      # which is on which side does not matter here
     low, high = p.get(f'survey_sidewalk_{side}_min_m'), p.get(f'survey_sidewalk_{side}_max_m')
     w = next((w for w in (p.get(f'outline_sidewalk_{side}_width_m'), p.get(f'basemap_sidewalk_{side}_m'), low) if w is not None), None)
     return None if w is None else (0.001 if w == 0 and high else w, True)
@@ -85,6 +86,7 @@ def test_what_only_some_sources_need_said(visit):
     assert 'A sidewalk in its class 1.0–2.0 m may or may not reach 1.5 m' in whole and 'this district only' in whole and 'under 1.5 m wide' not in whole
     page.select_option('#part', '3'); page.wait_for_function("document.getElementById('sum-text').innerText.includes('Thiseio')")
     assert 'In district 3 of Athens' in page.inner_text('#sum-text')
+    whole, _ = summary(page, 'rethymno'); assert 'up to 1.65 m wide' in whole and 'may or may not reach 1.5 m' in whole
     whole, _ = summary(page, 'florina'); assert 'up to 1.5 m wide' in whole          # its class "1.1-1.5" holds sidewalks of exactly 1.5 m
     whole, _ = summary(page, 'chania'); assert 'narrows to under 1.5 m' in whole     # the source gives the narrowest point
     whole, _ = summary(page, 'elefsina'); assert 'usable width' in whole

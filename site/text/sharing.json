@@ -95,6 +95,9 @@
  "sharing.total": {
   "en": "Total widths, obstacles not counted.",
   "el": "Συνολικά πλάτη, χωρίς να υπολογίζονται τα εμπόδια."},
+ "sharing.unsided": {
+  "en": "The source does not say which side each sidewalk is on.",
+  "el": "Η πηγή δεν λέει σε ποια πλευρά είναι το κάθε πεζοδρόμιο."},
  "sharing.range": {
   "en": "Striped: the source gives a range.",
   "el": "Με ρίγες: η πηγή δίνει εύρος."},

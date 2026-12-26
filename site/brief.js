@@ -7,10 +7,10 @@ const Brief = (() => {
   const most = (c) => (c === 'none' ? 0 : /^[<≤]/.test(c) ? +c.slice(1) : /^[>≥]/.test(c) ? Infinity : +c.split('-')[1]);
 
   /* What the town's classes can say. narrow: those that the headline counts, all: every class of the town.
-     at: the limit they reach. upTo: whether a sidewalk exactly that wide is among them. vague: a class that may or may not reach 1.5 m. */
+     at: the limit they reach. upTo: whether a sidewalk exactly that wide is, or may be, among them. vague: a class that may or may not reach 1.5 m. */
   function limit(narrow, all) {
     const at = Math.max(...narrow.map(most));
-    return { at, upTo: !narrow.includes('<' + at.toFixed(1)) && !all.some((c) => !narrow.includes(c) && c[0] !== '>' && least(c) === at), vague: all.find((c) => least(c) < 1.5 && most(c) > 1.5) };
+    return { at, upTo: at > 1.5 || !narrow.includes('<' + at.toFixed(1)) && !all.some((c) => !narrow.includes(c) && c[0] !== '>' && least(c) === at), vague: all.find((c) => least(c) < 1.5 && most(c) > 1.5) };
   }
 
   // metres of street, and of street sides: all, read, and with the problem. rows: without pedestrian streets and steps
@@ -34,7 +34,8 @@ const Brief = (() => {
     const { T, num, area, part } = t, F = figures(rows, t.sides, t.narrow), L = limit(t.narrow, t.classes), O = obstacles(rows);
     const size = (v) => (v < 1000 ? T('m', { w: num(Math.round(v)) }) : T('km', { w: num(v / 1000, 1) })), share = (f) => Math.round((100 * f.bad) / f.read);
     const ranged = rows.some((p) => ['left', 'right'].some((d) => p[`survey_sidewalk_${d}_min_m`] < p[`survey_sidewalk_${d}_max_m`]));
-    const w = T(t.drawn ? 'brief.usually' : ranged ? 'brief.narrows' : L.upTo ? 'brief.up_to' : 'brief.under', { w: num(L.at, 1) });
+    const at = num(L.at, L.at * 10 === Math.round(L.at * 10) ? 1 : 2);
+    const w = T(t.drawn ? 'brief.usually' : ranged ? 'brief.narrows' : L.upTo ? 'brief.up_to' : 'brief.under', { w: at });
     const from = T(t.drawn ? 'brief.drawn' : t.mark), basis = (k, f) => T(k, { read: size(f.read), all: size(f.all), unknown: size(f.all - f.read) }) + ` ${from}.`;
     const line = (bold, small) => `<li><b>${bold}</b><br><span class="s">${small}</span></li>`;
     const of = (f) => T(f.read < SURE ? 'brief.few' : f.bad && !share(f) ? 'brief.share_small' : 'brief.share', { n: share(f), read: size(f.read) });
@@ -46,7 +47,7 @@ const Brief = (() => {
     if (!F.missing) list.push(`<li>${T('brief.not_marked')}</li>`);
     else if (F.none.bad) list.push(line(`${T('brief.none', { bad: size(F.none.bad) })} ${of(F.none)}`, basis('brief.basis', F.none)));
     else if (F.narrow.bad) list.push(line(T('brief.none_zero'), basis('brief.basis', F.none)));
-    const vague = L.at < 1.5 && L.vague ? `<p>${T('brief.vague', { w: t.nice(L.vague), limit: num(L.at, 1) })}</p>` : '';
+    const vague = L.at !== 1.5 && L.vague ? `<p>${T('brief.vague', { w: t.nice(L.vague), limit: at })}</p>` : '';
     const page = `<h3>${T('area.' + area)}${part ? ', ' + T(`part.${area}.${part}`) : ''}</h3><p><b>${T('brief.covers')}</b> ${T('brief.covers.'+area)}${part ? ' ' + T('brief.part') : ''}</p>
   <ul class="on">${list.join('')}</ul>${vague}<p>${T('brief.whole')}</p><p>${T('brief.clear')}</p>
   <p class="s"><b>${T('brief.how')}</b> ${T('brief.method.'+area)} ${T('source')} ${t.source}.</p>`;

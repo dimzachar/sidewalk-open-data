@@ -1,5 +1,5 @@
 """Ilioupoli: sidewalk classes of the whole town, read from a small map on an aerial photo."""
-from picture_town import WALKS, Town
+from picture_town import ROOT, WALKS, Town
 
 TOWN = Town('ilioupoli')
 
@@ -27,3 +27,7 @@ def test_a_visitor_opens_the_town(visit):
 
 def test_the_town_is_all_greek_on_a_phone(visit):
     TOWN.check_greek(visit)
+
+def test_the_town_is_not_ranked_because_its_map_has_no_class_for_a_missing_sidewalk():
+    import build_compare
+    towns, _ = build_compare.load(ROOT / 'data', ROOT / '_site'); assert build_compare.rank(towns)[1]['ilioupoli'] == 'own'
