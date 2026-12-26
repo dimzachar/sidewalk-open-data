@@ -1,0 +1,136 @@
+{
+ "described": {
+  "in": "whole",
+  "en": "Lykovrysi-Pefki",
+  "el": "της Λυκόβρυσης-Πεύκης"
+ },
+ "map": {
+  "file": "lykovrysi-pefki",
+  "start": [
+   [
+    38.0635,
+    23.7905
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    38.047,
+    23.772
+   ],
+   [
+    38.078,
+    23.804
+   ]
+  ],
+  "views": [
+   "walk",
+   "road"
+  ],
+  "tools": [],
+  "walk_classes": "letters",
+  "about": "lykovrysi-pefki",
+  "source": "lykovrysi-pefki",
+  "surveyed": "2022",
+  "download": "lykovrysi-pefki"
+ },
+ "text": {
+  "area.lykovrysi-pefki": {
+   "en": "Lykovrysi-Pefki",
+   "el": "Λυκόβρυση-Πεύκη"
+  },
+  "headline.lykovrysi-pefki": {
+   "en": "In Lykovrysi-Pefki, {n}% of sidewalks are 1.5 m wide or less, or missing",
+   "el": "Στη Λυκόβρυση-Πεύκη, το {n}% των πεζοδρομίων έχει πλάτος έως 1,5 μ. ή λείπει"
+  },
+  "lead.lykovrysi-pefki": {
+   "en": "The widths come from two drawings in the municipality’s mobility plan, dated November 2022. They give the road in metres and a class for each sidewalk, for most streets of the municipality.",
+   "el": "Τα πλάτη προέρχονται από δύο σχέδια του ΣΒΑΚ του δήμου, με ημερομηνία Νοέμβριος 2022. Δίνουν το οδόστρωμα σε μέτρα και μια κατηγορία για κάθε πεζοδρόμιο, για τους περισσότερους δρόμους του δήμου."
+  },
+  "from.lykovrysi-pefki": {
+   "en": "<b><a href=\"https://likovrisipefki.gr/polites/sxediou-viosimis-astikis-kinitikotitas-svak.html\">Mobility plan, Municipality of Lykovrysi-Pefki</a>, drawing Χ.4.</b> <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_1.pdf\">Sheet 1</a> and <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_2.pdf\">sheet 2</a>, by A. & I. Presvelos & Co. and IRIS, show the width of the road and the class of each sidewalk. No reuse terms are stated, so the source is credited and only the widths are used.",
+   "el": "<b><a href=\"https://likovrisipefki.gr/polites/sxediou-viosimis-astikis-kinitikotitas-svak.html\">ΣΒΑΚ, Δήμος Λυκόβρυσης-Πεύκης</a>, σχέδιο Χ.4.</b> Το <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_1.pdf\">φύλλο 1</a> και το <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_2.pdf\">φύλλο 2</a>, των Α.&Ι. Πρέσβελος και ΣΙΑ ΟΕ και ΙΡΙΣ ΟΕ, δείχνουν το πλάτος του οδοστρώματος και την κατηγορία κάθε πεζοδρομίου. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+  },
+  "read.lykovrysi-pefki_block": {
+   "en": "<b>The plan gives one cross-section per block, not the narrowest point.</b> It is shown here for the block it stands on, up to 100 m away. The street may be narrower or wider elsewhere.",
+   "el": "<b>Το σχέδιο δίνει μία διατομή ανά τετράγωνο, όχι το στενότερο σημείο.</b> Εδώ εμφανίζεται για το τμήμα του δρόμου όπου βρίσκεται, έως 100 μ. μακριά. Αλλού ο δρόμος μπορεί να είναι στενότερος ή φαρδύτερος."
+  },
+  "read.lykovrysi-pefki_classes": {
+   "en": "<b>The sidewalk classes are the plan’s own:</b> none, up to 0.80 m, 0.80 to 1.50 m, and over 1.50 m. They are the width of the sidewalk, not clear passage.",
+   "el": "<b>Οι κατηγορίες των πεζοδρομίων είναι του σχεδίου:</b> χωρίς πεζοδρόμιο, έως 0,80 μ., 0,80 έως 1,50 μ. και πάνω από 1,50 μ. Αφορούν το πλάτος του πεζοδρομίου, όχι την ελεύθερη ζώνη όδευσης."
+  },
+  "read.lykovrysi-pefki_placed": {
+   "en": "<b>The drawings carry no coordinates.</b> They were laid on today’s streets, and half of the cross-sections lie within 1 m of the middle of their street. Of 958 cross-sections, 904 stand on a street of the map. The rest are left out.",
+   "el": "<b>Τα σχέδια δεν έχουν συντεταγμένες.</b> Τοποθετήθηκαν πάνω στους σημερινούς δρόμους, και οι μισές διατομές βρίσκονται έως 1 μ. από τη μέση του δρόμου τους. Από τις 958 διατομές, οι 904 αντιστοιχούν σε δρόμο του χάρτη. Οι υπόλοιπες παραλείπονται."
+  },
+  "read.lykovrysi-pefki_missing": {
+   "en": "<b>Unknown for Lykovrysi-Pefki:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για τη Λυκόβρυση-Πεύκη:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.lykovrysi-pefki": {
+   "en": "Widths: Municipality of Lykovrysi-Pefki, mobility plan, drawing Χ.4, November 2022. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Λυκόβρυσης-Πεύκης, ΣΒΑΚ, σχέδιο Χ.4, Νοέμβριος 2022. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.lykovrysi-pefki",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.lykovrysi-pefki_classes",
+   "read.lykovrysi-pefki_block",
+   "read.lykovrysi-pefki_placed",
+   "read.lykovrysi-pefki_missing"
+  ]
+ },
+ "sources": {
+  "lykovrysi-pefki": {
+   "title": "Mobility plan of the Municipality of Lykovrysi-Pefki, phase A, drawing Χ.4, geometric characteristics of the streets, two sheets",
+   "title_el": "ΣΒΑΚ Δήμου Λυκόβρυσης-Πεύκης, Α΄ φάση, σχέδιο Χ.4, γεωμετρικά χαρακτηριστικά οδών, δύο φύλλα",
+   "url": "https://likovrisipefki.gr/polites/sxediou-viosimis-astikis-kinitikotitas-svak.html",
+   "published": "2022-11"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Most streets of the municipality: the road in metres and a class for each sidewalk, from one cross-section per block.",
+    "el": "Οι περισσότεροι δρόμοι του δήμου: το οδόστρωμα σε μέτρα και μια κλάση για κάθε πεζοδρόμιο, από μία διατομή ανά τετράγωνο."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site and the drawings state no reuse terms. Only the widths are used, with credit.",
+    "el": "Ο ιστότοπος και τα σχέδια δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Lykovrysi-Pefki, mobility plan, drawing Χ.4, November 2022. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Λυκόβρυσης-Πεύκης, ΣΒΑΚ, σχέδιο Χ.4, Νοέμβριος 2022. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "lykovrysi-pefki-survey"
+   }
+  },
+  "sources": {
+   "lykovrysi-pefki-survey": {
+    "from": "lykovrysi-pefki",
+    "method": {
+     "en": "Read by program from the text and lines of the plan’s two drawings, which were laid on OpenStreetMap streets. Each cross-section stands for its block, up to 100 m away.",
+     "el": "Διαβάστηκαν με πρόγραμμα από το κείμενο και τις γραμμές των δύο σχεδίων, που τοποθετήθηκαν πάνω στους δρόμους του OpenStreetMap. Κάθε διατομή ισχύει για το τετράγωνό της, έως 100 μ. μακριά."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Lykovrysi-Pefki mobility plan": "https://likovrisipefki.gr/polites/sxediou-viosimis-astikis-kinitikotitas-svak.html"
+ }
+}
