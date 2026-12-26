@@ -10,6 +10,8 @@ sources    the documents the page links to, by the name that map.source uses
 open_data  what the open dataset says about it: coverage, terms, credit, and which source each kind of width comes from; and those sources
 compare    how the page that ranks towns takes it (scripts/build_compare.py). "area" is what the survey covers, "whole" or "centre"; "why" in both languages keeps the
            town out of the ranking. Without it, a town "described" as "whole" counts as whole, and any other is listed as measured in part
+municipality  the name in data/inventory/ of the municipality the town is in, only when the two names differ, as for Stavroupoli in Pavlos Melas. The page
+           that says which towns are here (scripts/build_coverage.py) would otherwise list that municipality as missing
 pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
 order      where the town stands in lists: "list", "title" and "described". Without it, a town goes last, by name
 described  its place in the page's description for search engines: in is "whole", "part", "crete" or "planned", and the words in both languages
@@ -79,6 +81,25 @@ def _features(page):
         T = _json(f'{page}/text/{n}'); stray = [k for k in T if not k.startswith(n[:-5] + '.')]
         if stray: sys.exit(f'site/text/{n} has a text that does not start with "{n[:-5]}.": {stray[0]}')
         found.update(T)
+    return found
+
+def features(data, page):
+    """The features in site/features/, by name, as the first line of each file describes them (see site/features.js), and the texts of each."""
+    found, words = {}, _features(page); known = files(data); views = {v for t in towns(data).values() for v in t['views']}
+    for n in sorted(os.listdir(f'{page}/features')) if os.path.isdir(f'{page}/features') else []:
+        name, where = n[:-3], f'site/features/{n}'
+        if not n.endswith('.js'): sys.exit(f'{where} is not a script.')
+        with open(f'{page}/features/{n}', encoding='utf8') as f: first = f.readline()
+        try: f = json.loads(first.removeprefix('//'))
+        except ValueError: f = None
+        if not isinstance(f, dict) or not first.startswith('//'): sys.exit(f'{where} does not say in its first line where it belongs. The start of site/features.js explains it.')
+        if set(f) - {'on', 'view', 'towns'} or not isinstance(f.get('on'), list) or not f['on'] or set(f['on']) - {'town', 'street'}: sys.exit(f'{where} has a first line that site/features.js does not know: {first.strip()}')
+        if 'view' in f and f['view'] not in views: sys.exit(f'{where} asks for the view {f["view"]}, which no town has.')
+        if 'towns' in f and (not isinstance(f['towns'], list) or set(f['towns']) - set(known)): sys.exit(f'{where} names a town that is not on the map.')
+        text = {k: v for k, v in words.items() if k.startswith(name + '.')}; titles = [name + {'town': '.title', 'street': '.street'}[on] for on in f['on']]
+        for k in titles:
+            if k not in text: sys.exit(f'{where} needs the text {k} in site/text/{name}.json.')
+        found[name] = {**f, 'text': {k: text[k] for k in titles}}, {k: v for k, v in text.items() if k not in titles}
     return found
 
 def texts(data, page):
