@@ -15,7 +15,7 @@ def packed(x):
     xy=x['geometry']['coordinates'];p['xy']=xy
     l=LineString([f(*c) for c in xy])
     for s,k in((1,'left'),(-1,'right')):
-        if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'survey_sidewalk_{k}_condition') or p.get(f'outline_sidewalk_{k}_width_m'):
+        if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'survey_sidewalk_{k}_condition') or p.get(f'outline_sidewalk_{k}_width_m') or f'survey_sidewalk_{k}_min_m' in p:
             q=l.offset_curve(3.4*s)
             q=max(getattr(q,'geoms',[q]),key=lambda a:a.length)
             if not q.is_empty: p['x'+k[0]]=[[round(v,6) for v in g(*c)] for c in q.simplify(.2).coords]
@@ -35,11 +35,12 @@ for t in towns.values():
         save(t['file']+(f'-{part}' if part else '')+'.json',map(packed,rows))
         if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':x['geometry']['coordinates']}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
         for x in rows:
-            if part and x['properties']['street_name']:where.setdefault(x['properties']['street_name'],{}).setdefault(part)
+            if part and x['properties'].get('street_name'):where.setdefault(x['properties']['street_name'],{}).setdefault(part)
     if where:                # so that a street can be found from any part
         with open(f"{OUT}/{t['file']}-streets.json",'w',encoding='utf8') as o:json.dump({n:''.join(where[n]) for n in sorted(where)},o,ensure_ascii=False,separators=(',',':'))
     if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
+    if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
 # every text is in text.json: the page carries it in both languages, and starts out in English for readers without scripts
 T=json.load(open(f'{PAGE}/text.json',encoding='utf8'));page=open(f'{PAGE}/index.html',encoding='utf8').read()

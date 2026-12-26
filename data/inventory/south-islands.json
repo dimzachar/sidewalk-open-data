@@ -212,7 +212,7 @@
     "date": null,
     "terms": "Creative Commons Attribution 4.0 International (catalogue page on data.europa.eu)",
     "checked": "search result only",
-    "note": "Seen in the catalogue. Not known whether it has a width field. The legal city blocks (epo_pol_ot) are listed too and could give planned widths."
+    "note": "The server timed out (error 504) on every try. Not known whether it has a width field. The legal city blocks (epo_pol_ot) are listed too and could give planned widths."
    }
   ],
   "looked_at": [
@@ -222,7 +222,6 @@
    "rethymno.gr home page: no terms of use found"
   ],
   "needs_host": [
-   "gis.rethymno.gr",
    "destinations.rethymno.gr"
   ],
   "checked_on": "2026-12-26"
@@ -285,25 +284,99 @@
   "checked_on": "2026-12-26"
  },
  {
+  "municipality": "Lemnos",
+  "municipality_el": "Λήμνου",
+  "regional_unit": "Lemnos",
+  "population_2021": 16458,
+  "status": "picture",
+  "sources": [
+   {
+    "title": "Mobility plan, deliverable 2: carriageway width map of Myrina",
+    "url": "https://limnos.gov.gr/wp-content/uploads/2021/10/%CE%A3BAK2%CE%A0%CE%952-%CE%9B%CE%AE%CE%BC%CE%BD%CE%BF%CF%82.pdf",
+    "page": "78 (PDF)",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway"
+    ],
+    "form": "picture",
+    "date": "2021-10",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "Figure 13, 1379 x 975 pixels, measured by the study; under 5.5, 5.5-7.5, 7.5-11, over 11 m with shares 69.29%, 12.53%, 18.18% and none. Sidewalks are only described in words, along a few routes."
+   }
+  ],
+  "looked_at": [
+   "limnos.gov.gr, searches ΣΒΑΚ and ΣΑΠ: accessibility plan completed in 2024, only the announcement is published"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Kalamata",
+  "municipality_el": "Καλαμάτας",
+  "regional_unit": "Messinia",
+  "population_2021": 71894,
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "Legal city blocks",
+    "url": "https://gis.kalamata.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=klmtvec%3Atsp_pol_ot&outputFormat=application%2Fjson",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "vector",
+    "date": null,
+    "terms": "Creative Commons Attribution 4.0 International (catalogue page on data.europa.eu)",
+    "checked": "opened",
+    "note": "2,111 blocks, EPSG:2100, no overlaps, median gap to the nearest block 5.0 m. The gaps give the planned width of the whole street, not today's. A second layer, tsp_pol_ot_rymotomika_oria_final, has 2,446 blocks. Dates of the plans are per block."
+   },
+   {
+    "title": "Road network of the Laiika area",
+    "url": "https://gis.kalamata.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=klmtvec%3Aroa_lin_diktyo_kx&outputFormat=application%2Fjson",
+    "page": null,
+    "kind": "municipal GIS",
+    "covers": [
+     "street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "Creative Commons Attribution 4.0 International (catalogue page on data.europa.eu)",
+    "checked": "opened",
+    "note": "One district only, 412 segments with field platos6, in two classes: under 6 m, and 6 m or more."
+   }
+  ],
+  "looked_at": [
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town",
+   "Other road layers of gis.kalamata.gr (roa_lin_roads_messinia, roa_lin_odiko_diktyo_dmeo, roa_lin_gps_vasiko_odiko_diktyo): no width fields",
+   "www.kalamata.gr answers 403 (accessibility plan deliverables 1 and 2)",
+   "Parking study, deliverable 1 (December 2023): no widths",
+   "Traffic study of 2025-26: news reports only"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
   "municipality": "Naxos and Small Cyclades",
   "municipality_el": "Νάξου και Μικρών Κυκλάδων",
   "regional_unit": "Naxos",
   "population_2021": 19812,
-  "status": "to open",
+  "status": "summary only",
   "sources": [
    {
-    "title": "Mobility plan, stage 2",
+    "title": "Mobility plan, stage 2: table 2-39, main pedestrian streets of the Chora",
     "url": "https://e-naxos.eu/wp-content/uploads/2025/07/PB2.pdf",
-    "page": "59",
+    "page": "103-104 (PDF)",
     "kind": "mobility plan",
     "covers": [
      "street"
     ],
-    "form": "unknown",
+    "form": "text",
     "date": "2023-04",
     "terms": "none found",
-    "checked": "page read",
-    "note": "Read up to section 2.5. Section 2.6.1 on the road network, page 59, was not reached."
+    "checked": "opened",
+    "note": "Widths of four pedestrian streets only: 5, 4, 6.5 and 7 m. No width map."
    },
    {
     "title": "Street survey lines, Agios Georgios area",
@@ -316,8 +389,8 @@
     "form": "vector",
     "date": "2006",
     "terms": "Creative Commons Attribution 4.0 International (catalogue page on data.europa.eu)",
-    "checked": "page read",
-    "note": "Survey lines of one area. Widths would have to be measured, and the names of the line types are garbled."
+    "checked": "opened",
+    "note": "1,071 lines of one area. The names of the line types are garbled in the file, so it is not clear which lines are kerbs."
    },
    {
     "title": "Legal street lines",
@@ -327,21 +400,19 @@
     "covers": [
      "planned street"
     ],
-    "form": "unknown",
+    "form": "vector",
     "date": null,
     "terms": "Creative Commons Attribution 4.0 International (catalogue page on data.europa.eu)",
-    "checked": "search result only",
-    "note": "Would give planned widths only."
+    "checked": "opened",
+    "note": "62 lines only. The field road_width is empty on all of them."
    }
   ],
   "looked_at": [
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town",
-   "Road layers of naxos.getmap.gr: no width fields"
+   "trp_lin_odiko_diktyo_updated and trp_lin_odiko_diktyo_naxos_kykloforiaki on naxos.getmap.gr: no width fields",
+   "https://e-naxos.eu/svak-naxos/: the other mobility plan reports (PA, PB1, PB3, PB4, PB5) have no street widths"
   ],
-  "needs_host": [
-   "naxos.getmap.gr",
-   "e-naxos.eu"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -410,12 +481,9 @@
    }
   ],
   "looked_at": [
-   "korinthos.gr and newsite.korinthos.gr: mobility action plan and traffic study not readable"
+   "korinthos.gr and newsite.korinthos.gr: both close the connection on every try"
   ],
-  "needs_host": [
-   "korinthos.gr",
-   "newsite.korinthos.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -441,41 +509,9 @@
    }
   ],
   "looked_at": [
-   "www.chios.gov.gr"
+   "www.chios.gov.gr answers with error 522 on every try"
   ],
-  "needs_host": [
-   "www.chios.gov.gr"
-  ],
-  "checked_on": "2026-12-26"
- },
- {
-  "municipality": "Lemnos",
-  "municipality_el": "Λήμνου",
-  "regional_unit": "Lemnos",
-  "population_2021": 16458,
-  "status": "unreachable",
-  "sources": [
-   {
-    "title": "Mobility plan, deliverable 2",
-    "url": "https://limnos.gov.gr/wp-content/uploads/2021/10/%CE%A3BAK2%CE%A0%CE%952-%CE%9B%CE%AE%CE%BC%CE%BD%CE%BF%CF%82.pdf",
-    "page": null,
-    "kind": "mobility plan",
-    "covers": [
-     "street"
-    ],
-    "form": "unknown",
-    "date": "2021-10",
-    "terms": "none found",
-    "checked": "search result only",
-    "note": "The site could not be read. Date is from the upload folder."
-   }
-  ],
-  "looked_at": [
-   "Search: Δήμος Λήμνου ΣΒΑΚ υφιστάμενη κατάσταση πλάτος οδοστρώματος πεζοδρομίων Μύρινα pdf"
-  ],
-  "needs_host": [
-   "limnos.gov.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -506,53 +542,6 @@
   "needs_host": [
    "kalymnos.gr",
    "oldsite.kalymnos.gov.gr"
-  ],
-  "checked_on": "2026-12-26"
- },
- {
-  "municipality": "Kalamata",
-  "municipality_el": "Καλαμάτας",
-  "regional_unit": "Messinia",
-  "population_2021": 71894,
-  "status": "summary only",
-  "sources": [
-   {
-    "title": "Road network of the Laiika area",
-    "url": "https://gis.kalamata.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=klmtvec%3Aroa_lin_diktyo_kx&outputFormat=application%2Fjson",
-    "page": null,
-    "kind": "municipal GIS",
-    "covers": [
-     "street"
-    ],
-    "form": "data",
-    "date": null,
-    "terms": "Creative Commons Attribution 4.0 International (catalogue page on data.europa.eu)",
-    "checked": "page read",
-    "note": "One district only, in two classes: under 6 m, and 6 m or more."
-   },
-   {
-    "title": "Accessibility plan, deliverable 2",
-    "url": "https://www.kalamata.gr/images/2025/prassino_tameio_19_03/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F_%CE%A02_%CE%A0%CE%A1%CE%9F%CE%A4%CE%91%CE%A3%CE%97.pdf",
-    "page": null,
-    "kind": "accessibility plan",
-    "covers": [
-     "sidewalk"
-    ],
-    "form": "unknown",
-    "date": null,
-    "terms": "none found",
-    "checked": "search result only",
-    "note": "The site refused the reader."
-   }
-  ],
-  "looked_at": [
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town",
-   "Parking study, deliverable 1 (December 2023): no widths",
-   "Traffic study of 2025-26: news reports only"
-  ],
-  "needs_host": [
-   "www.kalamata.gr",
-   "gis.kalamata.gr"
   ],
   "checked_on": "2026-12-26"
  },
@@ -705,13 +694,11 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
-   "oldsite.nafplio.gr: older technical description of a cycle route, seen in search, not opened",
+   "oldsite.nafplio.gr: older technical description of a cycle route, seen in search, not opened: the site answers 403",
    "Search: Δήμος Ναυπλιέων ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
   ],
-  "needs_host": [
-   "oldsite.nafplio.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
