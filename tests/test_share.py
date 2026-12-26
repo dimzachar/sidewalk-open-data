@@ -131,5 +131,5 @@ def test_every_town_has_a_page_for_social_apps():
         kind = 'today' if 'walk' in t['views'] else 'planned' if 'plan' in t['views'] else 'roads'
         assert tag['og:title'] == TEXT[f'preview.title.{kind}']['el'].replace('{town}', TEXT[f'area.{town}']['el'])
         assert ('Planned' in tag['og:description']) == (kind == 'planned')
-        assert tag['og:image'].startswith('https://') and tag['og:image'].endswith('/share.png') and 'og:url' not in tag      # with og:url, Facebook drops the street
+        assert re.fullmatch(rf'https://[^/]+/pictures/{town}-el\.png\?v=\w+', tag['og:image']) and 'og:url' not in tag      # with og:url, Facebook drops the street
     assert Image.open(SITE / 'share.png').size == (1200, 630)

@@ -312,10 +312,19 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 
 - The link is `/<town>?street=<id>&at=<lat>,<lon>`, and `&part=<n>` in a town with parts. `/<town>` is a small static page with the town's title for social apps, which leads on to `/#<town>-<part>/<id>/<lat>,<lon>`. Apps do not see what follows a `#`. The page is a file, so opening a link never starts the Worker.
 - A rebuild of a town can give a stretch another id. So an id counts only within 60 m of the place in the link. Otherwise the nearest stretch opens, and with none near, the town.
-- The town pages have no `og:url`: Facebook would send everybody there instead of to the street. All previews share `site/share.png`, drawn by `scripts/draw_preview.py`.
+- The town pages have no `og:url`: Facebook would send everybody there instead of to the street. The preview of a link to a street is the picture of its town, see below. The site's own is `site/share.png`, drawn by `scripts/draw_preview.py`.
 - The picture is of one stretch and uses one width for each part: a study before a survey, and a survey before outlines. OpenStreetMap widths and estimates are never drawn. Planned widths are used only where nothing is known about today, and are marked as planned.
 - An unknown part is a dashed box with "?". A range is solid up to its lower end and striped to its upper end. The source and its date are always in the picture.
 - The person with a pram is there for size. They stand on the narrower sidewalk only where every reading is at least 0.9 m, and otherwise in the road beside it. The picture never says that a street can be passed.
+
+## The picture of a town
+
+`scripts/build_town_pictures.py` draws a picture of every town with every build, in Greek and English: its name, one figure and its map to scale. Social apps show the Greek one beside a link to `/<town>`, and "Share this town" on the page (`site/features/town-picture.js`) saves or sends the one in the visitor's language. A new town needs nothing here.
+
+- The figure is the headline of the town on the page. `tests/test_town_pictures.py` compares the two for every town. Athens has headlines for its districts only, so `preview.athens` in its file is for the whole town.
+- A town with planned widths only shows the share of its planned streets under 9 m, with the band "Planned, not today's width".
+- The length that could be read, the credit of the source and the site's address are on every picture. The address is `SITE` in `scripts/build_site.py`.
+- The font is in `scripts/fonts/`, under the SIL Open Font License.
 
 ## Walking routes
 

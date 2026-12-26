@@ -62,6 +62,10 @@
    "en": "7: Ampelokipoi, Gkyzi, Polygono",
    "el": "7η: Αμπελόκηποι, Γκύζη, Πολύγωνο"
   },
+  "preview.athens": {
+   "en": "In Athens, {n}% of sidewalks are under 1 m wide or missing",
+   "el": "Στην Αθήνα, το {n}% των πεζοδρομίων είναι κάτω από 1 μ. ή λείπει"
+  },
   "headline.athens": {
    "en": "In district {part} of Athens, {n}% of sidewalks are under 1 m wide or missing",
    "el": "Στην {part}η κοινότητα της Αθήνας, το {n}% των πεζοδρομίων είναι κάτω από 1 μ. ή λείπει"
