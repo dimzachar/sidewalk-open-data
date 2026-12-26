@@ -3,7 +3,7 @@ Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replac
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
 """
 import html, json, multiprocessing, os, re, shutil, sys
-import build_compare, build_open_data, build_search, build_walk, near_ramps, pack, town_files
+import build_compare, build_districts, build_open_data, build_search, build_walk, near_ramps, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
@@ -105,3 +105,4 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.j
 open_data.join()
 if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
+build_districts.build(DATA, PAGE, OUT)      # the page that compares the districts of Athens
