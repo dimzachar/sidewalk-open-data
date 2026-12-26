@@ -177,7 +177,7 @@ The project's deliverables 4 and 5 describe the data on the platform as open dat
 - `survey_block_*`, `survey_page_*`: the block a side's figures cover, and the PDF page. The plan does not say where on the block the narrow point is. A line is cut where the blocks of its two sides end at different places, so one reading can stand on two stretches. Count blocks, not stretches.
 - The plan does not say what the widths were measured with.
 - Three rows are not on the map: Dilaveri street, whose block is too short to find and whose sidewalk width (6.8 m) looks like the road's, and both sides of Dafniou from Gravias to Dragatsaniou, which do not meet in OpenStreetMap.
-- No reuse terms were found for the plan. The site's rules turn Claude's crawler away, so the scripts and nightly checks do not fetch from it. To check a figure, open the PDF yourself.
+- No reuse terms were found for the plan. The site's rules turn several automated readers away, so the scripts and nightly checks do not fetch from it. To check a figure, open the PDF yourself.
 
 ## Town summaries and printing
 
