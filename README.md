@@ -135,6 +135,14 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
 - A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
 
+## Bus stops
+
+`scripts/build_stops.py` writes [`/stops`](https://sidewalk-map.q2wz0v.workers.dev/stops) with every build: the bus stops where the sidewalks on both sides are narrow or missing. The rules are at the start of the script.
+
+- A stop belongs to the nearest street within 15 m, read or not. Taking the nearest street that was read instead moves stops to a side street, and doubles the number in Athens.
+- Narrow means under 1.5 m, or under 1.0 m where the town's own classes do not split at 1.5 m. Missing counts only where the source says so.
+- A new town needs only `data/places/<town>.json`. A town with `in_combined_file` `false` stays out, because the page joins widths to OpenStreetMap's stops.
+
 ## Reading another study
 
 `scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF. When they are vector drawings, it finds the pages, reads the legend (colours, thicknesses, classes, scale, date) itself. It places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
