@@ -18,7 +18,7 @@ input,button,select,textarea{font:inherit;color:inherit;background:transparent;b
 .bt{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:0 12px}.bt:hover{border-color:var(--ink)}input,select,textarea{width:100%}textarea{padding:10px 12px;display:block}option{background:var(--land)}.rep{margin-top:18px}.rep summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}.rep label.f{margin-top:12px}.rep .s{margin-top:10px}button{cursor:pointer}button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
 label.f{display:block;font-weight:600;margin:20px 0 6px}
 .k{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
-.k i{height:0;border-top:5px solid}.k .s{grid-column:2/4}.k[aria-pressed=false]{opacity:.42}.k b:last-of-type{font-variant-numeric:tabular-nums}
+.on{margin:4px 0 6px;padding-left:18px;font-size:15px}.k i{height:0;border-top:5px solid}.k .s{grid-column:2/4}.k[aria-pressed=false]{opacity:.42}.k b:last-of-type{font-variant-numeric:tabular-nums}
 #card{border-block:2px solid var(--ink);padding:16px 0;margin-top:22px}
 .x{display:flex;height:42px;margin:6px 0 4px;align-items:flex-end}
 .x>div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
@@ -29,7 +29,8 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 .go{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;line-height:1.35}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 4px}.seg button{border-radius:0;margin-left:-1px;padding:0 4px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}
 .two{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px}
-.five{grid-template-columns:repeat(6,minmax(0,1fr));font-size:15px}.five button{grid-column:span 2;margin-top:-1px}.five button:nth-child(n+4){grid-column:span 3}
+.views{font-size:15px}.views button{margin-top:-1px}
+.k i.pt{height:14px;width:14px;border:3px solid;border-radius:50%;justify-self:center}
 .dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 6px 0 0;vertical-align:-1px}.dot:not(:first-child){margin-left:14px}
 .tg button{min-height:44px}.tg button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}.tg button[aria-pressed=false]{color:var(--soft)}
 .rk{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:0 8px}.rk>span:last-child{font-weight:800;font-variant-numeric:tabular-nums}
@@ -47,7 +48,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <h1 id="ttl" data-t="headline"></h1>
 <p><span data-t="lead"></span> <span id="share"></span></p>
 <p id="msg" class="s" role="status" data-t="loading"></p>
-<div class="seg five" role="group" data-t-aria-label="mode"><button id="m-walk" aria-pressed="true" data-t="mode.walk"></button><button id="m-fix" aria-pressed="false" data-t="mode.fix"></button><button id="m-road" aria-pressed="false" data-t="mode.road"></button><button id="m-plan" aria-pressed="false" data-t="mode.plan"></button><button id="m-src" aria-pressed="false" data-t="mode.src"></button></div>
+<div class="seg views" role="group" data-t-aria-label="mode"><button id="m-walk" aria-pressed="true" data-t="mode.walk"></button><button id="m-fix" aria-pressed="false" data-t="mode.fix"></button><button id="m-road" aria-pressed="false" data-t="mode.road"></button><button id="m-plan" aria-pressed="false" data-t="mode.plan"></button><button id="m-src" aria-pressed="false" data-t="mode.src"></button><button id="m-steps" aria-pressed="false" data-t="mode.steps"></button></div>
 <div id="keys"></div>
 <section id="fix" hidden><h2 data-t="fix.title"></h2>
 <p data-t="fix.intro"></p>
@@ -59,6 +60,10 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p id="pl-lead"></p><div id="gaps"></div>
 <p class="s" style="margin-top:12px" data-t="plan.method"></p>
 <p class="s" data-t="plan.caution"></p></section>
+<section id="steps" hidden><h2 data-t="steps.title"></h2>
+<p id="few"></p>
+<p data-t="steps.unknown"></p>
+<p class="s"><span data-t="steps.from"></span> <a href="access.geojson" download="agios-nikolaos-steps-crossings.geojson" data-t="steps.save"></a></p></section>
 <label class="f" for="q" data-t="find"></label><input id="q" list="names" data-t-placeholder="find.example" autocomplete="off"><datalist id="names"></datalist>
 <section id="card" aria-live="polite"></section>
 <h2 data-t="pub.title"></h2><p class="s" data-t="pub.intro"></p><div id="pub"></div>
@@ -69,6 +74,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p data-t="from.thesis"></p>
 <p data-t="from.studies"></p>
 <p data-t="from.places"></p>
+<p data-t="from.steps"></p>
 <p class="s" data-t="from.drone"></p>
 <p class="s" data-t="from.nothing"></p>
 <h2 data-t="read.title"></h2>
@@ -107,6 +113,7 @@ const M={walk:[['w0','none',['none']],['w1','under_1',['<1.0']],['w2','1_to_1.5'
 fix:[['w0','3',['3']],['w1','2',['2']],['w2','1',['1']],['w3','0',['0']],['ped','na',['na']],['unknown','unknown',['?']]],
 road:[['w1','under_5.5',['<5.5']],['w2','5.5_to_7.5',['5.5-7.5']],['w3','7.5_to_11',['7.5-11']],['w4','over_11',['>11']],['unknown','unknown',['?']]],
 plan:[['w0','narrower_2',['n2']],['w1','narrower_1',['n1']],['w2','narrower_0',['n0']],['w3','same',['same']],['w4','wider',['wider']],['ped','na',['na']],['unknown','unknown',['?']]],
+steps:[['w0','steps',['steps']],['w4','marked',['marked'],'pt'],['w3','crossing',['crossing'],'pt'],['ped','low',['low'],'pt'],['w2','raised',['raised'],'pt'],['w1','guide_path',['guide_path']],['unknown','unknown',['?']]],
 src:['existing','survey','outline','osm','estimated','unknown'].map(k=>[k,k,[k]])};
 const need=p=>p.need_state=='ranked'?String(p.need_level):p.need_state=='unknown'?null:'na';
 const gap=p=>({narrower:p.plan_gap_min_m>=2?'n2':p.plan_gap_min_m>=1?'n1':'n0',overlap:'same',wider:'wider',pedestrian:'na'})[p.plan_state];
@@ -127,11 +134,14 @@ let zoom;const zoomer=()=>{zoom?.remove();zoom=L.control.zoom({zoomInTitle:T('zo
 const say=k=>{const e=$('msg');if(k){e.dataset.t=k;e.textContent=T(k)}else{delete e.dataset.t;e.textContent=''}};
 const el=t=>lang=='el'&&greek[t]||t,road=p=>esc(p.street_name||T('card.unnamed')),place=n=>TEXT['place_name.'+n]?T('place_name.'+n):n; // names in the data stay as they are
 const keyOf=v=>M[mode].find(k=>k[2].includes(v??'?'))[0];
-let spots=[];function paint(){const c={};for(const k of M[mode])c[k[0]]=css(k[0]);const ink=css('ink'),sea=css('sea'),bl=css('bld'),land=css('land');
+const what=o=>o.kind=='crossing'?o.markings=='marked'?'marked':'crossing':o.kind=='kerb'?o.kerb=='raised'?'raised':'low':o.kind,keyOf2=o=>M.steps.find(k=>k[2].includes(what(o)))[0];
+const tell=o=>(o.kind=='steps'?[T('tell.steps'),o.step_count&&T('tell.count',{n:o.step_count}),o.handrail&&T('handrail.'+o.handrail),o.ramp&&T('ramp.'+o.ramp)]:o.kind=='crossing'?[T('tell.crossing'),T('markings.'+(o.markings||'unclear'))]:[o.kind=='kerb'?T('kerb.'+o.kerb):T('tell.guide_path')]).filter(Boolean).join(', ');
+let acc=[],spots=[];function paint(){const c={};for(const k of M[mode])c[k[0]]=css(k[0]);const ink=css('ink'),sea=css('sea'),bl=css('bld'),land=css('land');
+ acc.forEach(({o,l})=>{const k=keyOf2(o),on=mode=='steps'&&!off.has(k),pt=l instanceof L.CircleMarker,ring=o.kind=='kerb';if(!on)return l.remove();l.addTo(map).setStyle({color:css(k),opacity:1,weight:pt?3:o.kind=='steps'?6:2.5,...(pt?{fillColor:k=='w4'?css(k):land,fillOpacity:ring?0:1}:{})})});
  spots.forEach(({m,o})=>{const on=mode=='fix'&&!skip.has(o.kind);m.setStyle({radius:o.kind=='bus_stop'?4:7,color:land,weight:2,fillColor:o.kind=='bus_stop'?css('planned'):o.kind=='school'?ink:css('ped'),opacity:on?1:0,fillOpacity:on?1:0});if(!on)m.closeTooltip()});
  base.forEach(l=>l.setStyle({fillColor:l.k=='water'?sea:l.k=='pier'?land:bl}));
  const f=Math.max(.55,Math.min(2.2,(map.getZoom()-12.5)/4));
- segs.forEach(({p,l,a,b})=>{const s=p===sel,two=mode=='walk'&&(a||b),k=keyOf(mode=='fix'?need(p):mode=='plan'?gap(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):p.survey_pedestrian_street?'ped':null);
+ segs.forEach(({p,l,a,b})=>{const s=p===sel,two=mode=='walk'&&(a||b),k=mode=='steps'?'unknown':keyOf(mode=='fix'?need(p):mode=='plan'?gap(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):p.survey_pedestrian_street?'ped':null);
   const show=s||(!two&&!off.has(k));
   l.setStyle({color:s?ink:two?land:c[k],opacity:s?(two?.35:1):two?.01:show?1:0,weight:(s?(two?9:7):two?7:k=='unknown'?1.5:4)*f});
   for(const [x,v] of [[a,sd(p)[0]],[b,sd(p)[1]]])if(x){const q=mode=='walk'?keyOf(v):'';x.setStyle({color:c[q]||ink,opacity:mode=='walk'&&!off.has(q)?1:0,weight:(s?3.4:2.3)*f})}})}
@@ -156,6 +166,8 @@ function city(p){const w=p.outline_road_width_m,c=p.city_plan_street_width_m,h=p
 function why(p){if(mode!='fix')return'';const near=['school','health','bus_stop'].filter(k=>p['near_'+k]).map(k=>`<dt>${T('place.'+k)}</dt><dd>${esc(place(p['near_'+k]))}, ${p[`near_${k}_m`]<5?T('need.here'):T('need.away',{n:p[`near_${k}_m`]})}</dd>`).join('');
  const t=p.need_state=='ranked'?T('key.fix.'+p.need_level):p.need_state=='unknown'?T('need.unknown'):T('key.fix.na');
  return `<div style="--c:var(--${keyOf(need(p))})"><p class="t">${t}</p>${near||p.main_road?`<dl style="margin-top:4px">${near}${p.main_road?`<dt>${T('need.main')}</dt><dd>${T('need.yes')}</dd>`:''}</dl>`:''}${p.need_state=='ranked'?`<p class="s">${T('need.score',{n:pts(p)})}</p>`:''}</div>`}
+function found(p){if(mode!='steps')return'';const v=acc.filter(a=>a.o.stretches.includes(p.id)).map(a=>a.o);
+ return `<p class="t" style="--c:var(--ink)">${T('found')}</p>`+(v.length?`<ul class="on">${v.map(o=>{const osm=o.source=='osm';return`<li>${tell(o)}. <a href="${osm?'https://www.openstreetmap.org/'+esc(o.source_id):'https://gis.dimosagn.gr/'}">${osm?'OpenStreetMap':T('city_maps')}</a>, ${T(osm?'osm.edited':'found.dated',{date:esc(o.date)})}</li>`}).join('')}</ul><p class="s">${T('found.more')}</p>`:`<div class="un">${T('found.none')}</div>`)}
 const report=p=>`<details class="rep"><summary>${T('report')}</summary><form data-id="${esc(p.id)}">
  <label class="f" for="rp">${T('report.part')}</label><select id="rp" name="part"><option value="left">${T('walk.'+p.left_side_is)}</option><option value="right">${T('walk.'+p.right_side_is)}</option><option value="road">${T('road')}</option><option value="other">${T('report.other')}</option></select>
  <label class="f" for="rw">${T('report.width')}</label><input id="rw" name="width" type="number" min="0" max="60" step="0.01" inputmode="decimal">
@@ -171,7 +183,7 @@ function show(p,fly){const f=p===sel&&$('card').querySelector('form'),typed=f&&f
  const conflict=g&&p.osm_width_m>g?`<div class="un">${T('gap.conflict')}</div>`:'';
  const ok=sd(p).every(Boolean)&&sd(p).every(x=>W.indexOf(x)<3)?`<p>${T('survey.neither')}</p>`:'';
  $('card').innerHTML=`<h3>${road(p)}</h3><p class="s">${[T('class.'+p.road_class),T('card.stretch',{n:Math.round(p.length_m)}),p.oneway&&T('card.oneway'),p.lanes&&T(p.lanes=='1'?'card.lane':'card.lanes',{n:esc(p.lanes)}),p.surface&&T('surface.'+p.surface)].filter(Boolean).join(', ')}</p>`
- +why(p)+ok+survey(p)+city(p)+cross(p,'existing')+cross(p,'planned')
+ +why(p)+found(p)+ok+survey(p)+city(p)+cross(p,'existing')+cross(p,'planned')
  +(p.osm_width_m||g?`<dl>${p.osm_width_m?`<dt>${T('osm')}</dt><dd>${T('osm.width',{w:p.osm_width_m})}</dd>`:''}${g?`<dt>${T('gap')}</dt><dd>${T('gap.width',{w:g,least:p.estimated_frontage_gap_narrowest_m,n:p.estimate_transects})}</dd>`:''}</dl>`:'')+conflict
  +(p.best_evidence=='unknown'?`<div class="un">${T('card.nothing')}</div>`:'')
  +`<dl><dt>${T('clear')}</dt><dd>${T('clear.none')}</dd><dt>${T('confidence')}</dt><dd>${T('confidence.'+(p.confidence||'none'))}</dd>${p.osm_way?`<dt>${T('osm.line')}</dt><dd><a href="https://www.openstreetmap.org/way/${esc(p.osm_way)}">OpenStreetMap</a>${p.osm_last_edit?', '+T('osm.edited',{date:esc(p.osm_last_edit)}):''}</dd>`:''}</dl>`+report(p);
@@ -180,19 +192,21 @@ function show(p,fly){const f=p===sel&&$('card').querySelector('form'),typed=f&&f
  paint()}
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
 (async()=>{try{
- const [b,d,pw,pl]=await Promise.all(['base.json','segments.json','published_widths.json','places.json'].map(get));src=pw.sources;
+ const [b,d,pw,pl,ac]=await Promise.all(['base.json','segments.json','published_widths.json','places.json','access.geojson'].map(get));src=pw.sources;
  greek=Object.fromEntries([...Object.values(src).map(s=>[s.title,s.title_el]),...pw.widths.flatMap(w=>[[w.note,w.note_el],[w.extent,w.extent_el]])]);
  base=b.map(o=>{const l=L.geoJSON(o.g,{pane:'base',renderer:rb,interactive:false,style:{stroke:false,fillOpacity:1}}).addTo(map);l.k=o.k;return l});
  segs=d.map(p=>{const ln=(xy,o)=>L.polyline(xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',lineCap:'butt',...o}).addTo(map),l=ln(p.xy,{});l.on('click',()=>{show(p);$('card').scrollIntoView()});l.bindTooltip(()=>road(p),{sticky:true});return{p,l,a:p.xl&&ln(p.xl,{interactive:false}),b:p.xr&&ln(p.xr,{interactive:false})}});
+ acc=ac.features.map(({properties:o,geometry:g})=>{const st={renderer:rr,pane:'roads'},l=(g.type=='Point'?L.circleMarker([g.coordinates[1],g.coordinates[0]],{...st,radius:o.kind=='kerb'?9:5}):L.polyline(L.GeoJSON.coordsToLatLngs(g.coordinates,g.type=='LineString'?0:1),{...st,lineCap:'butt'}));
+  l.bindTooltip(()=>tell(o),{sticky:true});l.on('click',()=>{const s=segs.find(s=>s.p.id===o.stretches[0]);if(s){show(s.p);$('card').scrollIntoView()}});return{o,l}});
  spots=pl.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'}).addTo(map);m.bindTooltip(()=>mode=='fix'&&!skip.has(o.kind)?esc(place(o.name)):'');return{m,o}});
  const len=a=>a.reduce((s,p)=>s+p.length_m,0);let here=[];const km=f=>len(here.filter(f))/1000;
  const head=()=>{here=d.filter(p=>p.settlement===area);const both=here.filter(p=>sd(p).every(Boolean)),pc=f=>Math.round(100*len(both.filter(f))/len(both)),none=pc(p=>sd(p).every(x=>x==='none')),nar=pc(p=>sd(p).every(x=>W.indexOf(x)<3)),eld=area==='elounda';
   $('ttl').textContent=T('headline.'+area,{n:eld?none:nar});
   $('share').textContent=T('share',{n:eld?none:nar,both:num(len(both)/1000,eld?1:0),all:Math.round(km(()=>1))})+(eld?' '+T('share.narrow',{n:nar}):'')};
  const kmOf=k=>mode=='fix'?km(p=>k[2].includes(need(p)??'?')):mode=='plan'?km(p=>k[2].includes(gap(p)??'?')):mode=='src'?km(p=>k[2].includes(p.best_evidence)):mode=='road'?km(p=>k[2].includes(rw(p)??'?')):k[0]=='ped'?km(p=>p.survey_pedestrian_street):here.reduce((s,p)=>s+(p.survey_pedestrian_street?0:sd(p).filter(v=>k[2].includes(v??'?')).length*p.length_m/2),0)/1000;
- const keys=()=>{$('keys').innerHTML=M[mode].map(k=>`<button class="k" id="k-${k[0]}" aria-pressed="${!off.has(k[0])}"><i style="border-color:var(--${k[0]});${k[0]=='unknown'?'border-top-width:2px':''}"></i><b>${T(`key.${mode}.${k[1]}`)}</b><b>${T('km',{w:num(kmOf(k),1)})}</b></button>`).join('')+`<p class="s" style="margin-top:8px">${mode=='walk'?T('key.halves')+' ':''}${T('key.hint')}</p>`;
+ const count=k=>acc.filter(a=>a.o.settlement===area&&k[2].includes(what(a.o))).length;const keys=()=>{$('keys').innerHTML=M[mode].map(k=>`<button class="k" id="k-${k[0]}" aria-pressed="${!off.has(k[0])}"><i class="${k[3]||''}" style="border-color:var(--${k[0]});${k[0]=='unknown'?'border-top-width:2px':k[0]=='w4'&&k[3]?'background:var(--w4)':''}"></i><b>${T(`key.${mode}.${k[1]}`)}</b><b>${mode!='steps'?T('km',{w:num(kmOf(k),1)}):k[0]=='unknown'?'':k[0]=='w1'?count(k)?'':T('steps.none'):count(k)}</b></button>`).join('')+`<p class="s" style="margin-top:8px">${mode=='walk'?T('key.halves')+' ':''}${T('key.hint')}</p>`;
   for(const [k] of M[mode])$('k-'+k).onclick=e=>{off.has(k)?off.delete(k):off.add(k);e.currentTarget.setAttribute('aria-pressed',!off.has(k));paint()}};
- let full=false;const rank=()=>{$('fix').hidden=mode!='fix';if(mode!='fix')return;const g=new Map;for(const p of here)if(p.street_name)(g.get(p.street_name)||g.set(p.street_name,[]).get(p.street_name)).push(p);
+ let full=false;const rank=()=>{$('fix').hidden=mode!='fix';$('steps').hidden=mode!='steps';if(mode=='steps'){const n=k=>acc.filter(a=>a.o.settlement===area&&a.o.kind===k).length;$('few').textContent=T('few.'+area,{steps:n('steps'),crossings:n('crossing'),kerbs:n('kerb')})}if(mode!='fix')return;const g=new Map;for(const p of here)if(p.street_name)(g.get(p.street_name)||g.set(p.street_name,[]).get(p.street_name)).push(p);
   const R=[];let out=0;for(const [n,v] of g){const r=v.filter(p=>p.need_state=='ranked'),l=len(r);if(l<100){out++;continue}R.push({n,r,l,all:len(v.filter(p=>p.need_state!='not applicable')),s:r.reduce((s,p)=>s+pts(p)*p.length_m,0)/l})}
   R.sort((a,b)=>b.s-a.s||b.l-a.l);const top=full?R:R.slice(0,12);
   $('rank').innerHTML=top.map((x,i)=>{const bad=x.r.filter(p=>p.need_level),mt=n=>Math.round(len(x.r.filter(p=>p.need_level===n)));

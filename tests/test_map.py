@@ -61,11 +61,31 @@ def test_every_view_works_in_both_towns(visit):
     page = ready(visit())
     for town in ('elounda', 'agios-nikolaos'):
         page.click(f'#a-{town}')
-        for mode in ('walk', 'fix', 'road', 'plan', 'src'):
+        for mode in ('walk', 'fix', 'road', 'plan', 'src', 'steps'):
             page.click(f'#m-{mode}')
             assert page.locator('#keys .k').count() >= 5
             assert page.locator('#rank .rk').first.is_visible() == (mode == 'fix')
             assert colours(page) > 2, (town, mode)
+    assert not page.problems
+
+def test_steps_and_crossings_never_present_a_gap_as_an_answer(visit):
+    page = ready(visit())
+    access = [f['properties'] for f in json.loads((SITE / 'access.geojson').read_text(encoding='utf8'))['features']]
+    count = lambda town, kind: sum(p['settlement'] == town and p['kind'] == kind for p in access)
+    page.click('#m-steps')
+    note = page.inner_text('#steps')
+    assert 'Nothing marked means unknown' in note and 'does not show which streets a wheelchair can use' in note
+    assert f"{count('agios-nikolaos', 'steps')} flights of steps" in note and f"{count('agios-nikolaos', 'kerb')} kerbs" in note
+    assert not any(p['ramp'] == 'yes' for p in access) and 'No flight of steps is recorded with a ramp' in note
+    assert page.locator('#k-w0 b').last.inner_text() == str(count('agios-nikolaos', 'steps'))
+    page.fill('#q', 'Βιτσίου'); page.press('#q', 'Enter')
+    assert page.locator('#card .on a[href^="https://www.openstreetmap.org/way/"]').count() and 'no ramp' in page.inner_text('#card .on')
+    page.click('#a-elounda')
+    assert not count('elounda', 'crossing') and not count('elounda', 'kerb') and 'no crossing or kerb' in page.inner_text('#few')
+    page.fill('#q', 'Παπανδρέου'); page.press('#q', 'Enter')
+    assert 'That means unknown' in page.inner_text('#card')
+    page.click('#m-walk')
+    assert not page.locator('#steps').is_visible() and 'That means unknown' not in page.inner_text('#card')
     assert not page.problems
 
 def test_the_plan_view_shows_how_much_narrower_a_street_is(visit):
@@ -144,7 +164,7 @@ def test_a_greek_browser_gets_everything_in_greek(visit):
     assert page.inner_text('.rep form [role=status]') == TEXT['refused.empty']['el']
     for town in ('elounda', 'agios-nikolaos'):
         page.click(f'#a-{town}')
-        for mode in ('walk', 'fix', 'road', 'plan', 'src'):
+        for mode in ('walk', 'fix', 'road', 'plan', 'src', 'steps'):
             page.click(f'#m-{mode}')
             assert not english(page), (town, mode)
     page.click('#m-fix')
@@ -155,6 +175,10 @@ def test_a_greek_browser_gets_everything_in_greek(visit):
     for i in range(0, 12, 3):
         page.locator('#gaps .rk').nth(i).click()
         assert not english(page), i
+    page.click('#m-steps')
+    for name in ('Βιτσίου', 'Παπανδρέου', 'Κούνδουρου'):
+        page.fill('#q', name); page.press('#q', 'Enter')
+        assert not english(page), name
     for b in page.locator('#pub button:enabled').all():
         b.click()
         assert not english(page)
@@ -173,7 +197,7 @@ def test_the_choice_of_language_is_remembered_and_keeps_your_place(visit):
 
 def test_greek_fits_on_a_phone(visit):
     page = ready(visit(360, 780, locale='el-GR'))
-    for mode in ('fix', 'road', 'plan', 'src', 'walk'):
+    for mode in ('fix', 'road', 'plan', 'src', 'steps', 'walk'):
         page.click(f'#m-{mode}')
         assert page.evaluate('document.documentElement.scrollWidth') <= 360
         assert page.evaluate("[...document.querySelectorAll('aside button, dt')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.innerText)") == []

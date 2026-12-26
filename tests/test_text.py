@@ -10,6 +10,7 @@ TEXT = {k: dict(v) for k, v in TEXT}
 PAGE = (ROOT / 'site/index.html').read_text(encoding='utf8')
 PUBLISHED = json.loads((ROOT / 'data/published_widths.json').read_text(encoding='utf8'))
 ROWS = [f['properties'] for f in json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']]
+ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/access.geojson').read_text(encoding='utf8'))['features']]
 PLACES = json.loads((ROOT / 'data/places.json').read_text(encoding='utf8'))
 # texts chosen by a value in the data, as T('start.' + value)
 FROM_DATA = {'class': 'road_class', 'surface': 'surface', 'outline': 'outline_check', 'thesis_note': 'thesis_2009_note', 'confidence': 'confidence', 'walk': 'left_side_is',
@@ -47,6 +48,7 @@ def test_every_value_in_the_data_has_a_text():
     needed = {f'{start}.{p[column]}' for p in ROWS for start, column in FROM_DATA.items() if p[column]}
     needed |= {f"walk.{p['right_side_is']}" for p in ROWS}
     needed |= {f"place_name.{o['name']}" for o in PLACES if o['name'].isascii()}
+    needed |= {f'{k}.{o[k]}' for o in ACCESS for k in ('markings', 'kerb', 'ramp', 'handrail') if o[k]}
     assert not needed - set(TEXT)
 
 def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():

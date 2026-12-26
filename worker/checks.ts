@@ -9,6 +9,7 @@ export const LAYERS = [
 	"epo_lin_poleodomiki_grammi",
 	"edu_poi_scholikes_monades",
 	"cprot_las_choroi_parochis_ygeias",
+	"ugs_lin_diadromi_tyflon",
 ];
 /** Pages the map sends its readers to. */
 export const PAGES = {

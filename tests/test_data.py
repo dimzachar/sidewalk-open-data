@@ -145,6 +145,32 @@ def test_need_uses_only_surveyed_or_existing_sidewalks():
     assert not bad(lambda p: (p['need_state'], p['need_level']) == expected(p))
 
 
+# --- steps, crossings and kerbs
+
+ACCESS = [f['properties'] for f in load('access.geojson')['features']]
+
+def test_every_step_crossing_and_kerb_has_a_source_that_can_be_followed():
+    assert len({p['id'] for p in ACCESS}) == len(ACCESS) > 200
+    for p in ACCESS:
+        want = ('municipality', r'ugs_lin_diadromi_tyflon/\d+') if p['kind'] == 'guide_path' else ('osm', r'way/\d+' if p['kind'] == 'steps' else r'(node|way)/\d+')
+        assert p['kind'] in ('steps', 'crossing', 'kerb', 'guide_path') and p['source'] == want[0] and re.fullmatch(want[1], p['source_id']), p
+        assert re.fullmatch(r'\d{4}-\d\d-\d\d', p['date']), p
+
+def test_access_records_say_only_what_the_source_says():
+    allowed = {'markings': ('crossing', {'marked', 'unmarked'}), 'kerb': ('kerb', {'lowered', 'flush', 'raised', 'none'}),
+               'ramp': ('steps', {'yes', 'no'}), 'handrail': ('steps', {'yes', 'no', 'partial'})}
+    for p in ACCESS:
+        for k, (kind, values) in allowed.items():
+            assert p[k] is None or p['kind'] == kind and p[k] in values, p
+        assert p['kerb'] or p['kind'] != 'kerb', p
+        assert p['step_count'] is None or p['kind'] == 'steps' and p['step_count'] > 0, p
+        assert not [k for k in p if re.search('wheelchair|accessible|slope', k)]
+
+def test_access_records_point_at_real_stretches():
+    town = {p['id']: p['settlement'] for p in ROWS}
+    assert all(town[s] == p['settlement'] for p in ACCESS for s in p['stretches'])
+
+
 # --- nothing claims to meet the 1.50 m clear passage rule
 
 def test_clear_passage_is_never_filled_in():

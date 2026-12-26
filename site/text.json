@@ -76,6 +76,9 @@
  "mode.src": {
   "en": "Source",
   "el": "Πηγή"},
+ "mode.steps": {
+  "en": "Steps, crossings",
+  "el": "Σκαλιά, διαβάσεις"},
  "key.hint": {
   "en": "Press a row to hide or show it.",
   "el": "Πατήστε μια γραμμή για να την κρύψετε ή να την εμφανίσετε."},
@@ -139,6 +142,27 @@
  "key.plan.unknown": {
   "en": "Unknown, or no planned width",
   "el": "Άγνωστο ή χωρίς προβλεπόμενο πλάτος"},
+ "key.steps.steps": {
+  "en": "Steps",
+  "el": "Σκαλιά"},
+ "key.steps.marked": {
+  "en": "Crossing with markings",
+  "el": "Διάβαση με διαγράμμιση"},
+ "key.steps.crossing": {
+  "en": "Crossing, markings not clear or none",
+  "el": "Διάβαση, διαγράμμιση ασαφής ή ανύπαρκτη"},
+ "key.steps.low": {
+  "en": "Lowered, level or no kerb",
+  "el": "Κράσπεδο χαμηλωμένο, ισόπεδο ή ανύπαρκτο"},
+ "key.steps.raised": {
+  "en": "Raised kerb",
+  "el": "Υπερυψωμένο κράσπεδο"},
+ "key.steps.guide_path": {
+  "en": "Guide path for blind people",
+  "el": "Όδευση τυφλών"},
+ "key.steps.unknown": {
+  "en": "Other streets: unknown",
+  "el": "Άλλοι δρόμοι: άγνωστο"},
  "key.src.existing": {
   "en": "Exact widths, 2021 study",
   "el": "Ακριβή πλάτη, μελέτη 2021"},
@@ -315,6 +339,87 @@
  "today.survey": {
   "en": "2020 survey",
   "el": "αποτύπωση 2020"},
+ "steps.title": {
+  "en": "Steps, crossings and kerbs",
+  "el": "Σκαλιά, διαβάσεις και κράσπεδα"},
+ "few.agios-nikolaos": {
+  "en": "In Agios Nikolaos, {steps} flights of steps and {crossings} crossings are recorded, but only {kerbs} kerbs. No flight of steps is recorded with a ramp.",
+  "el": "Στον Άγιο Νικόλαο έχουν καταγραφεί {steps} σκάλες και {crossings} διαβάσεις, αλλά μόνο {kerbs} κράσπεδα. Καμία σκάλα δεν έχει καταγραφεί με ράμπα."},
+ "few.elounda": {
+  "en": "In Elounda, volunteers have recorded {steps} flights of steps near the mapped streets, and no crossing or kerb.",
+  "el": "Στην Ελούντα, εθελοντές έχουν καταγράψει {steps} σκάλες κοντά στους δρόμους του χάρτη, και καμία διάβαση ή κράσπεδο."},
+ "steps.unknown": {
+  "en": "<b>Nothing marked means unknown.</b> It does not mean that a street has no ramp, crossing or step. This view does not show which streets a wheelchair can use, because clear passage and slope were not measured.",
+  "el": "<b>Όπου δεν υπάρχει σήμανση, είναι άγνωστο.</b> Δεν σημαίνει ότι ο δρόμος δεν έχει ράμπα, διάβαση ή σκαλιά. Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν."},
+ "steps.from": {
+  "en": "Steps, crossings and kerbs are from <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, added by volunteers. The guide path for blind people is from the <a href=\"https://gis.dimosagn.gr/\">municipal map system</a>, dated December 2019. Its present condition was not checked.",
+  "el": "Τα σκαλιά, οι διαβάσεις και τα κράσπεδα προέρχονται από το <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, από εθελοντές. Η όδευση τυφλών προέρχεται από το <a href=\"https://gis.dimosagn.gr/\">σύστημα χαρτών του δήμου</a>, με ημερομηνία Δεκέμβριος 2019. Η σημερινή της κατάσταση δεν ελέγχθηκε."},
+ "steps.save": {
+  "en": "Save this layer",
+  "el": "Λήψη αυτού του επιπέδου"},
+ "steps.none": {
+  "en": "none found",
+  "el": "δεν βρέθηκε"},
+ "tell.steps": {
+  "en": "Steps",
+  "el": "Σκαλιά"},
+ "tell.count": {
+  "en": "{n} steps",
+  "el": "{n} σκαλοπάτια"},
+ "handrail.yes": {
+  "en": "handrail",
+  "el": "με κουπαστή"},
+ "handrail.no": {
+  "en": "no handrail",
+  "el": "χωρίς κουπαστή"},
+ "handrail.partial": {
+  "en": "handrail on part",
+  "el": "κουπαστή σε ένα μέρος"},
+ "ramp.yes": {
+  "en": "with a ramp",
+  "el": "με ράμπα"},
+ "ramp.no": {
+  "en": "no ramp",
+  "el": "χωρίς ράμπα"},
+ "tell.crossing": {
+  "en": "Crossing",
+  "el": "Διάβαση"},
+ "markings.marked": {
+  "en": "with markings",
+  "el": "με διαγράμμιση"},
+ "markings.unmarked": {
+  "en": "without markings",
+  "el": "χωρίς διαγράμμιση"},
+ "markings.unclear": {
+  "en": "markings not clear",
+  "el": "ασαφής διαγράμμιση"},
+ "kerb.lowered": {
+  "en": "Lowered kerb",
+  "el": "Χαμηλωμένο κράσπεδο"},
+ "kerb.flush": {
+  "en": "Kerb level with the road",
+  "el": "Κράσπεδο στο επίπεδο του οδοστρώματος"},
+ "kerb.raised": {
+  "en": "Raised kerb",
+  "el": "Υπερυψωμένο κράσπεδο"},
+ "kerb.none": {
+  "en": "No kerb",
+  "el": "Χωρίς κράσπεδο"},
+ "tell.guide_path": {
+  "en": "Guide path for blind people",
+  "el": "Όδευση τυφλών"},
+ "found": {
+  "en": "Steps, crossings and kerbs here",
+  "el": "Σκαλιά, διαβάσεις και κράσπεδα εδώ"},
+ "found.dated": {
+  "en": "dated {date}",
+  "el": "με ημερομηνία {date}"},
+ "found.more": {
+  "en": "There may be more that nobody has recorded.",
+  "el": "Μπορεί να υπάρχουν κι άλλα που δεν έχουν καταγραφεί."},
+ "found.none": {
+  "en": "Nothing recorded on this stretch. That means unknown, not that there is nothing.",
+  "el": "Δεν έχει καταγραφεί τίποτα σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει τίποτα."},
  "find": {
   "en": "Find a street",
   "el": "Βρείτε έναν δρόμο"},
@@ -676,6 +781,9 @@
  "from.places": {
   "en": "<b>Schools, health services and bus stops.</b> Schools and the hospital come from the <a href=\"https://gis.dimosagn.gr/\">municipal map system</a>. OpenStreetMap adds the bus stops and a few schools and care homes. Its bus stops may be incomplete, and doctors’ offices and pharmacies are not counted.",
   "el": "<b>Σχολεία, μονάδες υγείας και στάσεις.</b> Τα σχολεία και το νοσοκομείο προέρχονται από το <a href=\"https://gis.dimosagn.gr/\">σύστημα χαρτών του δήμου</a>. Το OpenStreetMap προσθέτει τις στάσεις λεωφορείων και λίγα σχολεία και μονάδες φροντίδας. Οι στάσεις του μπορεί να είναι ελλιπείς, και τα ιατρεία και τα φαρμακεία δεν μετρούν."},
+ "from.steps": {
+  "en": "<b>Steps, crossings and kerbs.</b> From OpenStreetMap, where kerbs are hardly recorded yet. The guide path for blind people is a layer of the <a href=\"https://gis.dimosagn.gr/\">municipal map system</a>. Slope is not on the map: neither source holds it for these streets.",
+  "el": "<b>Σκαλιά, διαβάσεις και κράσπεδα.</b> Από το OpenStreetMap, όπου τα κράσπεδα έχουν ελάχιστα καταγραφεί. Η όδευση τυφλών είναι επίπεδο του <a href=\"https://gis.dimosagn.gr/\">συστήματος χαρτών του δήμου</a>. Η κλίση δεν είναι στον χάρτη: καμία από τις δύο πηγές δεν την έχει για αυτούς τους δρόμους."},
  "from.drone": {
   "en": "Tried and left out: sidewalk widths measured from the municipality’s drone photo. Only 33 of 51 test readings landed within 0.3 m of the 2020 survey, because roofs, awnings, trees and parked cars hide the sidewalk’s edges.",
   "el": "Δοκιμάστηκε και δεν χρησιμοποιήθηκε: πλάτη πεζοδρομίων μετρημένα στην αεροφωτογραφία του δήμου από drone. Μόνο 33 από τις 51 δοκιμαστικές μετρήσεις είχαν απόκλιση έως 0,3 μ. από την αποτύπωση του 2020, γιατί στέγες, τέντες, δέντρα και σταθμευμένα αυτοκίνητα κρύβουν τα όρια του πεζοδρομίου."},
