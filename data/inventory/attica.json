@@ -258,9 +258,9 @@
     ],
     "form": "picture",
     "date": "2020-05 (file date)",
-    "terms": "none found",
+    "terms": "none stated; the site (https://ilioupoli.gr) has only a copyright line",
     "checked": "opened",
-    "note": "Two maps of the whole town, sidewalks per side in five classes. Only about 520 x 700 pixels each, too small for most streets. The map says it shows full width, not clear passage. Linked from https://ilioupoli.gr/index.php/svak/"
+    "note": "Two maps of the whole town, sidewalks per side in five classes. About 520 x 700 pixels each. The sidewalk map is on the map since 2026-12-26, read with scripts/build_picture_towns.py: see docs/towns/ilioupoli.md. The road map is not read yet. The map says it shows full width, not clear passage. Linked from https://ilioupoli.gr/index.php/svak/"
    },
    {
     "title": "City plan lines",
@@ -356,10 +356,10 @@
      "sidewalk"
     ],
     "form": "picture",
-    "date": null,
-    "terms": "none found",
+    "date": "2022-11 (file date)",
+    "terms": "none in the document; site footer: All Rights Reserved",
     "checked": "opened",
-    "note": "Page 30 has the length of each class. The picture reader finds 31.2 of the 42.1 km of carriageway; see the README."
+    "note": "Page 30 has the length of each class. Both maps are on the map since 2026-12-26, read with scripts/build_picture_towns.py: see docs/towns/agioi-anargyroi-kamatero.md."
    }
   ],
   "looked_at": [
@@ -385,9 +385,9 @@
     ],
     "form": "picture",
     "date": "2023-11 (file date)",
-    "terms": "none found",
+    "terms": "none in the document; site footer: All Rights Reserved",
     "checked": "opened",
-    "note": "Chosen routes, classes under 1.50, 1.50-2.10, over 2.10 m, none; 1489 x 1053 pixels. Page 56 gives lengths per proposed action, 77.5 km in total."
+    "note": "Chosen routes, classes under 1.50, 1.50-2.10, over 2.10 m, none; 1489 x 1053 pixels. Page 56 gives lengths per proposed action, 77.5 km in total. On the map since 2026-12-26, read with scripts/build_picture_towns.py: see docs/towns/elliniko-argyroupoli.md."
    }
   ],
   "looked_at": [

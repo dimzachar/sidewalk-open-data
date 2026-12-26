@@ -144,7 +144,7 @@ const Picture = (() => {
   /** A width in words, as the card of the street says it. */
   function words(t, w) {
     const { T, num } = t, n = v => w.figure === 'class' ? num(v, 1) : num(v);
-    return !w ? T('sharing.unknown') : w.figure === 'none' ? T('width.zero') : w.min_m == null ? T('width.under', { w: n(w.max_m) }) : w.max_m == null ? T(w.as_published[0] === '≥' ? 'width.from' : 'width.over', { w: n(w.min_m) })
+    return !w ? T('sharing.unknown') : w.figure === 'none' ? T('width.zero') : w.min_m == null ? T(w.as_published[0] === '≤' ? 'width.up_to' : 'width.under', { w: n(w.max_m) }) : w.max_m == null ? T(w.as_published[0] === '≥' ? 'width.from' : 'width.over', { w: n(w.min_m) })
       : T('m', { w: w.min_m === w.max_m ? n(w.min_m) : `${n(w.min_m)}–${n(w.max_m)}` });
   }
   /** Everything the picture says, also for people who cannot see it. */

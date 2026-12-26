@@ -64,4 +64,4 @@ def test_every_section_and_source_that_a_town_names_exists():
         assert f'<div id="about-{t["map"]["about"]}"' in page, town
         assert t['map'].get('source', 'survey') in sources, town
         assert t['described']['in'] in ('whole', 'part', 'crete', 'planned'), town
-        assert (t['described']['in'] == 'planned') == ('walk' not in t['map']['views']), town
+        assert (t['described']['in'] == 'planned') == ('plan' in t['map']['views'] and 'walk' not in t['map']['views']), town

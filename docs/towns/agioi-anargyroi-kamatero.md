@@ -1,0 +1,19 @@
+# Agioi Anargyroi-Kamatero
+
+`python scripts/build_picture_towns.py <cache_dir> data agioi-anargyroi-kamatero` reads two maps in the municipality's [mobility plan](https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf) (stage 2, file of November 2022). It lays the picture on today's OpenStreetMap streets and reads the colour on each side of a street, or along its middle for roads, every 3 m. A class is kept when at least half of the places show one and 70% of those agree. Everything else is blank.
+
+| | Map | Read | Right on test maps |
+|---|---|---|---|
+| `survey_road_class_m` | Map 6, PDF page 29 | 34.6 of 39.5 km | 97.5% |
+| `survey_sidewalk_*_class_m` | Map 7, PDF page 31 | 10.3 km of street sides | 99.9% |
+
+- **Test maps** are drawn on the same streets with made-up classes, stored with the same loss of quality, and read back. They are cleaner than the real maps, so take the figure as a best case.
+- Sidewalks were measured only on chosen streets. The other streets on the road map have no sidewalk class.
+- The road classes are `<5.5`, `5.5-7.5`, `7.5-11` and `>11`. The plan's table 9 gives 12.24%, 51.51%, 30.99% and 5.25% of 42.1 km. The lengths read here give 13.1%, 50.8%, 25.0% and 11.1%. The plan does not say how it counted avenues with a line for each direction, and 16% of the test maps could not be read, so the shares need not agree better than that.
+- Where an island divides the road, the plan measured each direction by itself.
+- The sidewalk classes are those of the legend: `none`, `<1.0` (printed "0.1-1.0"), `1.0-1.5`, `1.6-2.0` and `>2.0`. The text of the plan speaks of a class of 1.5 to 2.1 m instead.
+- Only streets inside the municipality's boundary are read, because the ground of the map has the same colours outside it.
+
+## Terms
+
+Widths: Municipality of Agioi Anargyroi-Kamatero, mobility plan, stage 2. The site says "all rights reserved" and names no licence. Only the width classes are taken from the plan. Changed here: read from a map and joined to OpenStreetMap streets. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
