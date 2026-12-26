@@ -9,6 +9,7 @@
   "en": "Lamia",
   "el": "στη Λαμία"
  },
+ "compare": {"area": "centre"},
  "map": {
   "file": "lamia",
   "names": "lamia-names",

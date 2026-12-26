@@ -1,4 +1,4 @@
-"""The page's text: all of it in site/text.json and the files of the towns, all of it in both languages, saying the same."""
+"""The page's text: all of it in site/text.json, site/text/ and the files of the towns, all of it in both languages, saying the same."""
 import json, re
 import town_files
 from html.parser import HTMLParser
@@ -69,7 +69,7 @@ def test_every_value_in_the_data_has_a_text():
 def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     html = set(re.findall(r'data-t(?:-[a-z-]+)?="([^"$]+)"', SCRIPTS))
     assert not (html | set(re.findall(r"\b(?:T|say)\('([^']+)'[,)]", SCRIPTS))) - set(TEXT)
-    starts = tuple(re.findall(r"'([a-z_.]+\.)'\+", SCRIPTS)) + ('key.', 'open.')     # T('start.'+value); test_open_data.py looks after open.
+    starts = tuple(re.findall(r"'([a-z_.]+\.)'\+", SCRIPTS)) + ('key.', 'open.', 'compare.')     # T('start.'+value); test_open_data.py and test_compare.py look after the last two
     assert [k for k in TEXT if k not in html and f"'{k}'" not in SCRIPTS and not k.startswith(starts)] == []
 
 def test_the_page_itself_holds_no_text():
@@ -83,7 +83,7 @@ def test_the_page_itself_holds_no_text():
         def handle_data(self, data):
             if not self.code and re.search(r'[^\W\d_]', data): found.append(data.strip())
     Page().feed(PAGE)
-    assert found == [], 'move this text to site/text.json'
+    assert found == [], 'move this text to site/text/<feature>.json'
 
 def test_the_worker_refuses_with_reasons_the_page_can_explain():
     given = re.findall(r'reply\(\s*"(\w+)",\s*"([^"]+)"', (ROOT / 'worker/visitors.ts').read_text(encoding='utf8'))
