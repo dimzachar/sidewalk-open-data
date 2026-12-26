@@ -9,6 +9,8 @@ Read `README.md` first: it explains the data, the sources and how changes go onl
 - Surveyed, study, planned, outline, OpenStreetMap and estimated widths stay in separate columns. Planned and estimated widths never feed the "fix first" ranking.
 - Nothing says a street meets the 1.50 m clear passage rule, because no source measures clear passage along a whole street. The Piraeus plan measures the width left at obstacles: a reading under 1.50 m shows a problem, and a wider one proves nothing.
 
+A new town needs an entry in `data/open_data.json`, and a new width column a line in `scripts/build_open_data.py`: the build stops without them. Never rename or remove a column under `/data/v1/`.
+
 A new width column needs its own source test. Do not loosen a test to make a change pass.
 
 ## Text on the page
