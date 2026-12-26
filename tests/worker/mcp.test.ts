@@ -15,6 +15,12 @@ const send = (request: Request | string | URL, init?: RequestInit) => {
 	asked.headers.set("CF-Connecting-IP", `198.51.100.${visitor}`);
 	return exports.default.fetch(asked);
 };
+const post = (body: string, headers: Record<string, string> = {}) =>
+	send(`${SITE}/mcp`, {
+		method: "POST",
+		body,
+		headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", ...headers },
+	});
 async function connect(mode: "legacy" | "auto") {
 	const made = new Client({ name: "test", version: "1" }, { versionNegotiation: { mode } });
 	await made.connect(new StreamableHTTPClientTransport(new URL(`${SITE}/mcp`), { fetch: send }));
@@ -69,12 +75,10 @@ describe("the protocol", () => {
 	});
 
 	it("lets pages of other sites ask, and refuses what is not a site", async () => {
-		const post = (origin: string) =>
-			send(`${SITE}/mcp`, { method: "POST", body: "{}", headers: { Origin: origin, "Content-Type": "application/json" } });
-		const allowed = await post("https://game.example");
+		const allowed = await post("{}", { Origin: "https://game.example" });
 		expect(allowed.status).not.toBe(403);
 		expect(allowed.headers.get("Access-Control-Allow-Origin")).toBe("*");
-		expect((await post("null")).status).toBe(403);
+		expect((await post("{}", { Origin: "null" })).status).toBe(403);
 		expect((await send(`${SITE}/mcp`, { method: "OPTIONS" })).status).toBe(204);
 	});
 
@@ -84,12 +88,6 @@ describe("the protocol", () => {
 	});
 
 	it("refuses long messages, and floods with a time to wait", async () => {
-		const post = (body: string) =>
-			send(`${SITE}/mcp`, {
-				method: "POST",
-				body,
-				headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
-			});
 		expect((await post(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "x".repeat(9000) }))).status).toBe(413);
 		const answers = await Promise.all(Array.from({ length: 150 }, () => post("{}")));
 		const refused = answers.find(({ status }) => status === 429);
