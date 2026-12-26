@@ -10,6 +10,7 @@ SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview n
 from pyproj import Transformer
 import build_streets
 from shapely.geometry import LineString
+import build_districts
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(PAGE, OUT, ignore=shutil.ignore_patterns('text'))      # the texts go into the page
@@ -76,6 +77,7 @@ with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=i.read().split('*/\
 assert loader.count('__FEATURES__')==1
 with open(f'{OUT}/features.js','w',encoding='utf8') as o:o.write(loader.replace('__FEATURES__',json.dumps({n:f for n,(f,_) in features.items()},ensure_ascii=False,separators=(',',':'))))
 for n,(_,x) in features.items():save(f'features/{n}.json',x)
+build_districts.build(DATA, PAGE, OUT)      # the page that compares the districts of Athens
 # the lists under the map take their texts from a file of their own when the first is opened; only their titles are in the page
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
