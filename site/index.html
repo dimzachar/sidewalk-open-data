@@ -53,7 +53,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <div id="map" role="application" data-t-aria-label="map"></div>
 <aside>
 <button id="lang" data-t="language.other"></button>
-<div class="seg towns" role="group" data-t-aria-label="area"><button id="a-agios-nikolaos" aria-pressed="true" data-t="area.agios-nikolaos"></button><button id="a-elounda" aria-pressed="false" data-t="area.elounda"></button><button id="a-athens" aria-pressed="false" data-t="area.athens"></button><button id="a-heraklion" aria-pressed="false" data-t="area.heraklion"></button><button id="a-chalandri" aria-pressed="false" data-t="area.chalandri"></button><button id="a-patras" aria-pressed="false" data-t="area.patras"></button><button id="a-agrinio" aria-pressed="false" data-t="area.agrinio"></button><button id="a-messolonghi" aria-pressed="false" data-t="area.messolonghi"></button></div>
+<div class="seg towns" role="group" data-t-aria-label="area"><button id="a-agios-nikolaos" aria-pressed="true" data-t="area.agios-nikolaos"></button><button id="a-elounda" aria-pressed="false" data-t="area.elounda"></button><button id="a-athens" aria-pressed="false" data-t="area.athens"></button><button id="a-heraklion" aria-pressed="false" data-t="area.heraklion"></button><button id="a-chalandri" aria-pressed="false" data-t="area.chalandri"></button><button id="a-lamia" aria-pressed="false" data-t="area.lamia"></button><button id="a-patras" aria-pressed="false" data-t="area.patras"></button><button id="a-agrinio" aria-pressed="false" data-t="area.agrinio"></button><button id="a-messolonghi" aria-pressed="false" data-t="area.messolonghi"></button></div>
 <div id="parts" hidden><label class="f" for="part" data-t="part"></label><select id="part"></select></div>
 <h1 id="ttl" data-t="headline"></h1>
 <p><span id="lead" data-t="lead.crete"></span> <span id="share"></span></p>
@@ -108,6 +108,15 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p data-t="read.disagree"></p>
 <p data-t="read.gap"></p>
 <p data-t="read.planned"></p></div>
+<div id="about-lamia" hidden><h2 data-t="from.title"></h2>
+<p data-t="from.lamia"></p>
+<p data-t="from.lamia_names"></p>
+<h2 data-t="read.title"></h2>
+<p data-t="read.clear"></p>
+<p data-t="read.lamia_part"></p>
+<p data-t="read.lamia_sides"></p>
+<p data-t="read.lamia_shares"></p>
+<p data-t="read.lamia_missing"></p></div>
 <div id="about-athens" hidden><h2 data-t="from.title"></h2>
 <p data-t="from.athens"></p>
 <p data-t="from.athens_names"></p>
@@ -177,8 +186,9 @@ road:[['w1','under_5.5',['<5.5']],['w2','5.5_to_7.5',['5.5-7.5']],['w3','7.5_to_
 plan:[['w0','narrower_2',['n2']],['w1','narrower_1',['n1']],['w2','narrower_0',['n0']],['w3','same',['same']],['w4','wider',['wider']],['ped','na',['na']],['unknown','unknown',['?']]],
 steps:[['w0','steps',['steps']],['w4','marked',['marked'],'pt'],['w3','crossing',['crossing'],'pt'],['ped','low',['low'],'pt'],['w2','raised',['raised'],'pt'],['w1','guide_path',['guide_path']],['unknown','unknown',['?']]],
 src:['existing','survey','outline','osm','estimated','unknown'].map(k=>[k,k,[k]])};
-const WALK={range:M.walk,metre:[['w0','none',['none']],['w1','under_1',['<1.0']],['w2','1_to_2',['1.0-2.0']],['w4','over_2',['>2.0']],['ped','pedestrian_steps',['ped']],['unknown','unknown',['?']]],outline:[...M.walk.slice(1,5),['ped','pedestrian_steps',['ped']],M.walk[6]]}; // some surveys use other classes
-const NARROW={metre:['none','<1.0'],outline:['<1.0','1.0-1.5']}; // what the headline counts
+const WALK={range:M.walk,metre:[['w0','none',['none']],['w1','under_1',['<1.0']],['w2','1_to_2',['1.0-2.0']],['w4','over_2',['>2.0']],['ped','pedestrian_steps',['ped']],['unknown','unknown',['?']]],outline:[...M.walk.slice(1,5),['ped','pedestrian_steps',['ped']],M.walk[6]],
+ access:[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w3','1.5_to_2.1',['1.5-2.1']],['w4','over_2.1',['2.1-3.0','>3.0']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]]}; // some surveys use other classes
+const NARROW={metre:['none','<1.0'],access:['none','<1.5'],outline:['<1.0','1.0-1.5']}; // what the headline counts
 const outlined=p=>town(p.settlement).walk_classes=='outline',onFoot=p=>p.survey_pedestrian_street||p.survey_steps||outlined(p)&&['pedestrian','steps'].includes(p.road_class);
 const PLAN={compared:M.plan,alone:[['w1','width_under_6',['<6']],['w2','width_6_to_9',['6-9']],['w3','width_9_to_13',['9-13']],['w4','width_over_13',['>13']],['unknown','width_unknown',['?']]]}; // where nothing says how wide the street is today, the plan is shown by itself
 const need=p=>p.need_state=='ranked'?String(p.need_level):p.need_state=='unknown'?null:'na';
@@ -250,7 +260,7 @@ let go=()=>{};
 function show(p,fly){const f=p===sel&&$('card').querySelector('form'),typed=f&&f.part?[f.part.value,f.width.value,f.note.value,f.parentNode.open]:null; // the same street again keeps what the visitor wrote
  sel=p;if(p.settlement!==area)go(p.settlement,1);const g=p.estimated_frontage_gap_median_m;
  const conflict=g&&p.osm_width_m>g?`<div class="un">${T('gap.conflict')}</div>`:'';
- const ok=!outlined(p)&&sd(p).every(Boolean)&&sd(p).every(x=>['none','<1.0','1.0-1.5'].includes(x))?`<p>${T('survey.neither',{year:town(p.settlement).surveyed})}</p>`:'';
+ const ok=!outlined(p)&&sd(p).every(Boolean)&&sd(p).every(x=>['none','<1.0','1.0-1.5','<1.5'].includes(x))?`<p>${T('survey.neither',{year:town(p.settlement).surveyed})}</p>`:'';
  $('card').innerHTML=`<h3>${road(p)}</h3><p class="s">${[p.road_class&&T('class.'+p.road_class),T('card.stretch',{n:Math.round(p.length_m)}),p.oneway&&T('card.oneway'),p.lanes&&T(p.lanes=='1'?'card.lane':'card.lanes',{n:esc(p.lanes)}),p.surface&&T('surface.'+p.surface)].filter(Boolean).join(', ')}</p>`
  +why(p)+found(p)+ok+survey(p)+city(p)+cross(p,'existing')+cross(p,'planned')
  +(p.osm_width_m||g?`<dl>${p.osm_width_m?`<dt>${T('osm')}</dt><dd>${T('osm.width',{w:p.osm_width_m})}</dd>`:''}${g?`<dt>${T('gap')}</dt><dd>${T('gap.width',{w:g,least:p.estimated_frontage_gap_narrowest_m,n:p.estimate_transects})}</dd>`:''}</dl>`:'')+conflict
@@ -267,7 +277,7 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
  const drawn=rows=>rows.map(p=>{const ln=(xy,o)=>L.polyline(xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',lineCap:'butt',...o}).addTo(map),l=ln(p.xy,{});l.on('click',()=>{show(p);$('card').scrollIntoView()});l.bindTooltip(()=>road(p),{sticky:true});return{p,l,a:p.xl&&ln(p.xl,{interactive:false}),b:p.xr&&ln(p.xr,{interactive:false})}});segs=drawn(d);const sets={'':segs};let set='',streets={};
  // a town with its own file is fetched when it is opened, and only what is open stays on the map
  const setOf=(a,n)=>town(a).file?town(a).file+(n?'-'+n:''):'';
- const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const got=await Promise.all([get(k+'.json'),n&&!streets[a]&&get(t.file+'-streets.json')]);if(got[1])streets[a]=got[1];sets[k]||=got[0]}
+ const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const got=await Promise.all([get(k+'.json'),n&&!streets[a]&&get(t.file+'-streets.json'),t.names&&get(t.names+'.json')]);if(got[1])streets[a]=got[1];if(got[2])for(const p of got[0])p.street_name=got[2][p.id];sets[k]||=got[0]} // some towns keep the names in a file of their own
   return k};
  const swap=k=>{if(k===set)return;for(const s of segs)for(const l of [s.l,s.a,s.b])l?.remove();set=k;segs=sets[k]=sets[k][0]?.l?sets[k]:drawn(sets[k]);for(const s of segs)for(const l of [s.l,s.a,s.b])l?.addTo(map);names()};
  acc=ac.features.map(({properties:o,geometry:g})=>{const st={renderer:rr,pane:'roads'},l=(g.type=='Point'?L.circleMarker([g.coordinates[1],g.coordinates[0]],{...st,radius:o.kind=='kerb'?9:5}):L.polyline(L.GeoJSON.coordsToLatLngs(g.coordinates,g.type=='LineString'?0:1),{...st,lineCap:'butt'}));
