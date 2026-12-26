@@ -122,7 +122,7 @@ const Towns = (() => {
     const whole = () => { map.setMinZoom(0); map.fitBounds(HOME, { animate: false }); map.setMinZoom(map.getZoom()); draw(); };
     async function show() {
       $('greece').hidden = false; $('map').inert = true; $('town-map').setAttribute('aria-expanded', 'true');
-      try { await make(); } catch (e) { fault(e, 'loading the map of Greece'); return close(true); }
+      try { if (!map) await make(); } catch (e) { fault(e, 'loading the map of Greece'); return close(true); }
       if ($('greece').hidden) return;
       map.invalidateSize(false); whole();
       ($('greece-map').querySelector('.spot[aria-current]') || $('greece-map').querySelector('.spot')).focus();

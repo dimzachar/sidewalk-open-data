@@ -61,13 +61,16 @@ def test_the_search_works_by_keyboard(visit):
     assert page.input_value('#town') == 'Lamia' and page.inner_text('#town-none') == '' and not page.problems
 
 def test_the_map_of_greece_works_by_keyboard_and_gives_the_streets_back(visit):
-    page = ready(visit()); page.focus('#town-map'); page.keyboard.press('Enter'); page.locator('.spot').first.wait_for()
+    page = ready(visit()); fetched = []
+    page.route('**/greece.json', lambda r: (fetched.append(1), page.wait_for_timeout(700), r.continue_()))      # a slow connection
+    page.focus('#town-map'); page.keyboard.press('Enter'); page.locator('.spot').first.wait_for()
     page.wait_for_function("document.activeElement.matches('.spot[aria-current]')")
     page.keyboard.press('Escape')
     assert page.locator('#greece').is_hidden() and page.evaluate("document.activeElement.id") == 'town-map'
     page.keyboard.press('Enter'); page.locator('.spot[data-town=chania]').focus(); page.keyboard.press('Enter'); opened(page, 'chania')
     assert page.locator('#greece').is_hidden() and not page.evaluate("document.getElementById('map').inert")
     assert page.input_value('#town') == 'Chania' and page.url.endswith('#chania') and not page.problems
+    assert len(fetched) == 1       # opening it again is immediate, so the focus stays where the visitor puts it
 
 def test_links_to_a_town_still_open_it(visit):
     page = ready(visit())
