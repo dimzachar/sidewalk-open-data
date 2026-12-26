@@ -118,7 +118,7 @@ def test_a_visitor_opens_chania(visit):
     page = ready(visit()); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
     choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')"); ready(page)
     assert 'chania.json' in asked and f'{share()}%' in page.inner_text('#ttl') and colours(page) > 4
-    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Roads', 'Against the plan', 'Ramps']
+    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Fix first', 'Roads', 'Against the plan', 'Ramps']
     assert page.locator('#sum').is_hidden() and page.locator('#walk').is_hidden() and page.locator('#about-chania').is_visible() and page.locator('#about-athens').is_hidden()
     page.click('#m-road'); assert colours(page) > 2
     page.click('#m-plan'); assert colours(page) > 2 and 'km that could be compared' in page.inner_text('#pl-lead')
