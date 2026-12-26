@@ -136,6 +136,8 @@ def test_pictures_that_cannot_be_read_are_refused(tmp_path, town):
     ('< 5,5 ', 'carriageway', ('<5.5', 0, 5.5)), ('7,5 - 11,0', 'carriageway', ('7.5-11', 7.5, 11)), ('> 11,0', 'carriageway', ('>11', 11, None)),
     ('2.1 - 3.0', 'sidewalk', ('2.1-3.0', 2.1, 3)), ('5,5 – 7,5 μ.', 'carriageway', ('5.5-7.5', 5.5, 7.5)), ('Απουσία πεζοδρομίου', 'sidewalk', ('none', 0, 0)),
     ('Πεζόδρομος', 'sidewalk', ('pedestrian street', None, None)), ('Πλάτος οδοστρώματος 3 - 4 μ.', 'carriageway', ('3-4', 3, 4)),
+    ('> 1,5μ. ΕΩΣ 2,1μ.', 'sidewalk', ('1.5-2.1', 1.5, 2.1)), ('> 2,1μ. ΕΩΣ 3μ.', 'sidewalk', ('2.1-3.0', 2.1, 3)), ('EΩΣ 1,5 m', 'sidewalk', ('<1.5', 0, 1.5)),
+    ('από 5,5 μ. έως 7,5 μ.', 'carriageway', ('5.5-7.5', 5.5, 7.5)), ('none', 'sidewalk', ('none', 0, 0)), ('> 3 μηχανές', 'sidewalk', None),
     ('Οικιστικό αποτύπωμα', 'carriageway', None), ('2019 - 2020', 'carriageway', None), ('7,5 - 5,5', 'carriageway', None), ('ΑΠΡΙΛΙΟΣ 2020', 'sidewalk', None)])
 def test_legend_entries(label, kind, expected):
     assert study.read_class(label, kind) == expected

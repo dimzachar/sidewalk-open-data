@@ -50,9 +50,11 @@ MIN_FIT, MIN_ABOVE_CHANCE = .70, .30                     # share of drawn points
 
 # --- reading a page
 
+LOOKALIKES = str.maketrans('ABEHIKMNOPTXYZ', 'ΑΒΕΗΙΚΜΝΟΡΤΧΥΖ')    # Latin letters typed among Greek ones
+
 def plain(s):
-    """Capitals without accents, so that titles and legends compare equal."""
-    return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).upper().strip()
+    """Capitals without accents, in Greek letters where Latin ones look the same, so that titles and legends compare equal."""
+    return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).upper().translate(LOOKALIKES).strip()
 
 def kind_of(text):
     t = plain(text)
@@ -65,9 +67,9 @@ def read_class(label, kind):
     """(class, min, max) of a legend entry such as "5,5 - 7,5", or None if it is not a width."""
     t = re.sub(r'(?<=\d),(?=\d)', '.', plain(label)).replace('–', '-').replace('−', '-')
     t = re.sub(r'^ΠΛΑΤΟΣ\s+(ΟΔΟΣΤΡΩΜΑΤΟΣ|ΠΕΖΟΔΡΟΜΙΟΥ|ΠΕΖΟΔΡΟΜΙΩΝ|ΟΔΟΥ|ΟΔΩΝ)\s*:?\s*', '', t)
-    t = re.sub(r'\s*(ΜΕΤΡΑ|ΜΕΤΡΩΝ|Μ\.?|M\.?)$', '', t).strip()
-    if t == 'NONE' or re.match(r'(ΑΠΟΥΣΙΑ|ΧΩΡΙΣ|ΔΕΝ ΥΠΑΡΧΕΙ|ΑΝΥΠΑΡΚΤ)', t): return 'none', 0, 0
-    if t in ('ΠΕΖΟΔΡΟΜΟΣ', 'ΠΕΖΟΔΡΟΜΟΙ', 'PEDESTRIAN STREET'): return 'pedestrian street', None, None
+    t = re.sub(r'(?<=\d)\s*(ΜΕΤΡΑ|ΜΕΤΡΩΝ|Μ)(?![Α-Ω])\.?', '', t).strip()
+    if t == plain('none') or re.match(r'(ΑΠΟΥΣΙΑ|ΧΩΡΙΣ|ΔΕΝ ΥΠΑΡΧΕΙ|ΑΝΥΠΑΡΚΤ)', t): return 'none', 0, 0
+    if t in ('ΠΕΖΟΔΡΟΜΟΣ', 'ΠΕΖΟΔΡΟΜΟΙ', plain('pedestrian street')): return 'pedestrian street', None, None
     n = r'(\d{1,2}(?:\.\d+)?)'
     short = lambda v: f'{v:g}' if kind != 'sidewalk' else f'{v:.1f}' if round(v, 1) == v else f'{v:g}'
     for pattern, low in ((rf'(?:<=?|≤|ΕΩΣ|ΜΕΧΡΙ|ΚΑΤΩ (?:ΑΠΟ|ΤΩΝ)|ΜΙΚΡΟΤΕΡΟ (?:ΑΠΟ|ΤΩΝ|ΤΟΥ))\s*{n}', False),
@@ -75,7 +77,7 @@ def read_class(label, kind):
         if m := re.fullmatch(pattern, t):
             v = float(m[1])
             return ('>' + short(v), v, None) if low else ('<' + short(v), 0, v)
-    if m := re.fullmatch(rf'(?:ΑΠΟ\s*)?{n}\s*(?:-|ΕΩΣ|ΜΕΧΡΙ)\s*{n}', t):
+    if m := re.fullmatch(rf'(?:ΑΠΟ\s*)?(?:>=?|≥|ΑΝΩ (?:ΑΠΟ|ΤΩΝ))?\s*{n}\s*(?:-|(?:ΚΑΙ\s*)?(?:ΕΩΣ|ΜΕΧΡΙ))\s*(?:<=?|≤)?\s*{n}', t):
         a, b = float(m[1]), float(m[2])
         if a < b: return f'{short(a)}-{short(b)}', a, b
 
