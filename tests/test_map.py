@@ -1,4 +1,5 @@
 """Open the built site in a browser and use it."""
+from conftest import choose
 import json, re
 from pathlib import Path
 
@@ -36,7 +37,7 @@ def test_a_street_shows_its_widths_with_source_and_no_clear_passage(visit):
 def test_every_view_works_in_both_towns(visit):
     page = ready(visit())
     for town in ('elounda', 'agios-nikolaos'):
-        page.click(f'#a-{town}')
+        choose(page, town)
         for mode in ('walk', 'fix', 'road', 'plan', 'src', 'steps'):
             page.click(f'#m-{mode}')
             assert page.locator('#keys .k').count() >= 5
@@ -56,7 +57,7 @@ def test_steps_and_crossings_never_present_a_gap_as_an_answer(visit):
     assert page.locator('#k-w0 b').last.inner_text() == str(count('agios-nikolaos', 'steps'))
     page.fill('#q', 'Βιτσίου'); page.press('#q', 'Enter')
     assert page.locator('#card .on a[href^="https://www.openstreetmap.org/way/"]').count() and 'no ramp' in page.inner_text('#card .on')
-    page.click('#a-elounda')
+    choose(page, 'elounda')
     assert not count('elounda', 'crossing') and not count('elounda', 'kerb') and 'no crossing or kerb' in page.inner_text('#few')
     page.fill('#q', 'Παπανδρέου'); page.press('#q', 'Enter')
     assert 'That means unknown' in page.inner_text('#card')
@@ -71,7 +72,7 @@ def test_the_plan_view_shows_how_much_narrower_a_street_is(visit):
     first = page.locator('#gaps .rk').first; name = first.locator('b').inner_text(); first.click()
     card = page.locator('#card')
     assert name == card.locator('h3').inner_text() and 'narrower than planned' in card.inner_text() and 'Street today' in card.inner_text()
-    page.click('#a-elounda')
+    choose(page, 'elounda')
     assert 'cannot be compared' in page.inner_text('#pl-lead') and page.locator('#gaps .rk').count() == 0
     page.click('#m-walk')
     assert page.locator('#plan').is_hidden() and not page.problems
@@ -139,7 +140,7 @@ def test_a_greek_browser_gets_everything_in_greek(visit):
     page.click('.rep form button')
     assert page.inner_text('.rep form [role=status]') == TEXT['refused.empty']['el']
     for town in ('elounda', 'agios-nikolaos'):
-        page.click(f'#a-{town}')
+        choose(page, town)
         for mode in ('walk', 'fix', 'road', 'plan', 'src', 'steps'):
             page.click(f'#m-{mode}')
             assert not english(page), (town, mode)

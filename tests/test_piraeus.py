@@ -1,4 +1,5 @@
 """Piraeus: the plan's own readings on the blocks it inspected, and a page that never turns them into more than that."""
+from conftest import choose
 import csv, json
 from pathlib import Path
 import pytest
@@ -54,7 +55,7 @@ def test_a_reading_at_an_obstacle_is_not_called_clear_passage():
 # --- the page
 
 def opened(page, name='Piraeus'):
-    page.click('#a-piraeus'); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
+    choose(page, 'piraeus'); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
     return ready(page)
 
 def test_a_visitor_sees_the_width_left_at_obstacles(visit):
@@ -67,7 +68,7 @@ def test_a_visitor_sees_the_width_left_at_obstacles(visit):
     for part in ('#sum', '#walk', '#about-crete', '#about-athens', '#parts'): assert page.locator(part).is_hidden(), part
     for mode in ('walk', 'road'):
         page.click(f'#m-{mode}'); assert colours(page) > 2, mode
-    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m wide')")
+    choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m wide')")
     assert page.locator('.views button:visible').count() == 6 and not page.problems
 
 def test_a_card_keeps_total_width_and_width_at_obstacles_apart(visit):
