@@ -69,6 +69,7 @@ Each night GitHub also prints the new reports, recent faults, changed checks and
 
 - A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. The limits a minute are approximate, and each Cloudflare location counts for itself.
 - `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there.
+- At any other address without a page, visitors get `site/404.html`, which leads back to the map. Cloudflare sends it by itself (`notFoundHandling`), without starting the Worker. The page loads nothing else from the site, and its links start with `/` because the wrong address may be a deep one.
 - What the free plan cannot stop: a flood of requests from many addresses uses up the 100,000 a day, which all Workers of the account share. A program can also imitate the page and send reports until the 300 of the day are full. They are never shown on the site.
 
 ## The MCP server

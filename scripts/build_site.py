@@ -83,7 +83,7 @@ build_districts.build(DATA, PAGE, OUT)      # the page that compares the distric
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
 for k in [k for k in T if k.startswith('list.') and k!='list.link']:del T[k]      # for the pages of build_streets.py only
-text=json.dumps({k:v for k,v in T.items() if k not in later and (k in('compare.link','coverage.link','news.link') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if k not in later and (k in('compare.link','coverage.link','news.link') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.','notfound.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
@@ -130,3 +130,4 @@ build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is 
 build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are here, and why the others are not
 import build_space
 build_space.build(DATA, PAGE, OUT)          # the page that shows how streets are shared between road and sidewalk
+import build_notfound;build_notfound.build(DATA, PAGE, OUT)        # the page for an address that does not exist

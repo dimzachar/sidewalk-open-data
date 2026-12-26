@@ -11,6 +11,7 @@ export default defineConfig({
 		// Only the Worker's requests count towards the 100,000 a day. A file that does not exist would start it too,
 		// such as a map square without streets, so these paths are answered without it.
 		assets: {
+			notFoundHandling: "404-page", // site/404.html answers at a wrong address, without starting the Worker
 			runWorkerFirst: [
 				"/api/*",
 				"/mcp",
