@@ -23,10 +23,12 @@ COVER, AGREE, FEWEST = .5, .7, 3 # share of the places that must show a colour, 
 
 def pixels(xy, A): return (np.asarray(xy) - A[2]) @ np.linalg.inv(A[:2]) * [1, -1]
 
-def align(rgb, colours, skip, streets, start, block, reach, rounds=5):
-    """Shift each block of the picture until its roads lie on the streets, then fit one matrix through all blocks. Blocks that disagree are left out."""
+def align(rgb, colours, skip, streets, start, block, reach, rounds=5, light=251, half=HALF):
+    """Shift each block of the picture until its roads lie on the streets, then fit one matrix through all blocks. Blocks that disagree are left out.
+    light: how bright a pixel must be to count as a road without a line. Lower for a picture whose street map is dimmed.
+    half: half the distance between the two lines of a street, in metres. Too small, and a block can settle on one of the lines."""
     H, W = rgb.shape[:2]
-    road = ((rgb.min(-1) >= 251) | trace_picture.classify(rgb, colours)[1]).astype(np.float32)
+    road = ((rgb.min(-1) >= light) | trace_picture.classify(rgb, colours)[1]).astype(np.float32)
     for x0, y0, x1, y1 in skip: road[y0:y1, x0:x1] = 0
     road -= ndimage.uniform_filter(road, 61)
     A = np.array(start, float)
@@ -39,7 +41,7 @@ def align(rgb, colours, skip, streets, start, block, reach, rounds=5):
                 t = drawn[y:y + block, x:x + block]; y0, x0 = max(0, y - reach), max(0, x - reach)
                 r = road[y0:y + block + reach, x0:x + block + reach]
                 if t.sum() < block or min(r.shape) < block + reach: continue
-                c = ndimage.gaussian_filter(fftconvolve(r, t[::-1, ::-1], mode='valid'), max(.7, HALF / np.linalg.norm(A[0])))
+                c = ndimage.gaussian_filter(fftconvolve(r, t[::-1, ::-1], mode='valid'), max(.7, half / np.linalg.norm(A[0])))
                 j, i = np.unravel_index(c.argmax(), c.shape)
                 if not c.max() - np.median(c) > CLEAR * c.std(): continue
                 middle = np.array([x + block / 2, y + block / 2])

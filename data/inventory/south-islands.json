@@ -638,15 +638,13 @@
    "Accessibility plan page: no documents",
    "Mobility plan is still under way",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
-   "http://mytilene.sbak.gr/ (site of the mobility plan by MSM: could not be read)",
    "https://www.e-pepba.gr/sites/default/files/2022-09/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7%20%CE%A3%CE%92%CE%91%CE%9A.pdf (presentation of the plan: no widths)",
    "https://symmetexo.mytilene.gr/ (the 2026 traffic study is there, only for registered users)",
    "https://www.lesvosnews.net/articles/news-categories/periballon/allazei-o-kykloforiakos-hartis-tis-mytilinis-neos-kombos-dromoi (proposed changes on a few streets)",
-   "second search: Μυτιλήνης ΣΒΑΚ παραδοτέο; κυκλοφοριακή μελέτη Μυτιλήνης; mytilene.sbak.gr Στάδιο 2"
+   "second search: Μυτιλήνης ΣΒΑΚ παραδοτέο; κυκλοφοριακή μελέτη Μυτιλήνης; mytilene.sbak.gr Στάδιο 2",
+   "http://mytilene.sbak.gr/ (site of the mobility plan by MSM: the address no longer exists)"
   ],
-  "needs_host": [
-   "mytilene.sbak.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -693,8 +691,23 @@
   "municipality_el": "Κω",
   "regional_unit": "Kos",
   "population_2021": 36986,
-  "status": "unreachable",
-  "sources": [],
+  "status": "picture",
+  "sources": [
+   {
+    "title": "Mobility plan, stage 2, figure 29: total sidewalk width in the centre of Kos town",
+    "url": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf",
+    "page": "32 (PDF)",
+    "kind": "mobility plan",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "picture",
+    "date": null,
+    "terms": "none in the plan; foot of the site: \"© 2022. All Rights Reserved\"",
+    "checked": "opened",
+    "note": "One line per side, 1269 x 897 pixels: 1.5 m and more, under 1.5 m. A small area by the harbour. On the map since 2026-12-26, read with scripts/build_picture_towns.py."
+   }
+  ],
   "looked_at": [
    "Traffic study presentation on kos.gov.gr: proposed cross-sections only",
    "Accessibility plan announcement mentions map files but links none",
@@ -702,13 +715,10 @@
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
    "https://kos.gov.gr/o-dimos-ko/s-v-a-k/ (all stages of the mobility plan; footer: \"© 2022. All Rights Reserved\")",
-   "https://kos.gov.gr/wp-content/uploads/2021/03/Στάδιο-2.pdf (existing conditions, the likely place for widths: the file could not be opened)",
    "https://kos.gov.gr/wp-content/uploads/2021/03/ΠΑΡΑΔΟΤΕΟ-4oJun_23.pdf (says most sidewalks are too narrow and refers to maps that are not in it)",
    "second search: Κω ΣΒΑΚ ΣΑΠ χάρτες; Κως ΣΒΑΚ Στάδιο 2 πλάτος οδοστρώματος"
   ],
-  "needs_host": [
-   "kos.gov.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -787,22 +797,20 @@
   "municipality_el": "Ανατολικής Σάμου",
   "regional_unit": "Samos",
   "population_2021": 20025,
-  "status": "unreachable",
+  "status": "nothing found",
   "sources": [],
   "looked_at": [
    "https://islandofsamos.gr/sxdeio-astikis-prosvasimotitas/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Ανατολικής Σάμου ΣΒΑΚ ΣΑΠ παραδοτέο Π1 πλάτος πεζοδρομίων οδοστρώματος pdf",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
-   "https://www.google.com/maps/d/u/0/edit?mid=1Og6W6u6gQw_ncktUX99DdjB3XgInXZo (public map of the plan: routes per block side, cross-sections, ramps, crossings; could not be opened, and may hold only proposals)",
    "https://samosvoice.gr/wp-content/uploads/2023/01/ODIGIES_XRHSEIS_SAP.pdf (guide to the map, by the consultant Anaptyxiaki)",
    "https://www.islandofsamos.gr/enhmerwsh/deltia-typou/item/2166-sxedio-satikis-prosvasimotitas (could not be read)",
    "https://polsxedia.ypen.gov.gr/tps_details/%CE%925_137 (local plan: no files offered)",
-   "second search: Ανατολικής Σάμου ΣΑΠ ανάδοχος ΣΒΑΚ"
+   "second search: Ανατολικής Σάμου ΣΑΠ ανάδοχος ΣΒΑΚ",
+   "https://www.google.com/maps/d/u/0/edit?mid=1Og6W6u6gQw_ncktUX99DdjB3XgInXZo (public map of the plan, opened: 201 proposed routes, 6 proposed cross-sections, crossings and ramps; no existing widths)"
   ],
-  "needs_host": [
-   "www.google.com"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {

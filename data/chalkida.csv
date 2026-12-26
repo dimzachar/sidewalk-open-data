@@ -1,0 +1,1003 @@
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,clear_passage_m,osm_last_edit,best_evidence,confidence
+cha-32130850-0,chalkida,32130850,Ελευθερίου Βενιζέλου,tertiary,44.8,north-east,south-west,,,none,,2026-11-15,survey,medium
+cha-32130850-1,chalkida,32130850,Ελευθερίου Βενιζέλου,tertiary,44.8,north-east,south-west,,none,none,,2026-11-15,survey,medium
+cha-32130850-2,chalkida,32130850,Ελευθερίου Βενιζέλου,tertiary,11.0,north-east,south-west,,,,,2026-11-15,unknown,
+cha-32130873-0,chalkida,32130873,Βαρατάση,residential,38.0,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32130873-1,chalkida,32130873,Βαρατάση,residential,41.1,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32130873-2,chalkida,32130873,Βαρατάση,residential,43.3,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32130873-3,chalkida,32130873,Βαρατάση,residential,56.8,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32130873-4,chalkida,32130873,Βαρατάση,residential,31.3,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32130873-5,chalkida,32130873,Βαρατάση,residential,31.3,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32130882-0,chalkida,32130882,Δούνα,residential,23.0,south,north,,<1.5,<1.5,,2021-10-22,survey,medium
+cha-32130882-1,chalkida,32130882,Δούνα,residential,26.1,south-west,north-east,,<1.5,<1.5,,2021-10-22,survey,medium
+cha-32130885-0,chalkida,32130885,Δημητρίου Βασιλείου,residential,46.2,south,north,,<1.5,≥1.5,,2026-10-01,survey,medium
+cha-32130885-1,chalkida,32130885,Δημητρίου Βασιλείου,residential,5.8,south,north,,,,,2026-10-01,unknown,
+cha-32130885-2,chalkida,32130885,Δημητρίου Βασιλείου,residential,31.3,south,north,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32130885-3,chalkida,32130885,Δημητρίου Βασιλείου,residential,31.3,south,north,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32130885-4,chalkida,32130885,Δημητρίου Βασιλείου,residential,23.5,south,north,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32130885-5,chalkida,32130885,Δημητρίου Βασιλείου,residential,18.5,south,north,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32130885-6,chalkida,32130885,Δημητρίου Βασιλείου,residential,30.7,south-west,north-east,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32130885-7,chalkida,32130885,Δημητρίου Βασιλείου,residential,30.7,south-west,north-east,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32130891-0,chalkida,32130891,Φαβιέρου,residential,46.6,north-east,south-west,,≥1.5,≥1.5,,2019-11-11,survey,medium
+cha-32130891-1,chalkida,32130891,Φαβιέρου,residential,46.6,north-east,south-west,,≥1.5,≥1.5,,2019-11-11,survey,medium
+cha-32130891-2,chalkida,32130891,Φαβιέρου,residential,49.2,north-east,south-west,,≥1.5,≥1.5,,2019-11-11,survey,medium
+cha-32130891-3,chalkida,32130891,Φαβιέρου,residential,44.7,north-east,south-west,,≥1.5,≥1.5,,2019-11-11,survey,medium
+cha-32130891-4,chalkida,32130891,Φαβιέρου,residential,43.4,north-east,south-west,,≥1.5,<1.5,,2019-11-11,survey,medium
+cha-32130891-5,chalkida,32130891,Φαβιέρου,residential,43.4,north-east,south-west,,≥1.5,<1.5,,2019-11-11,survey,medium
+cha-32130891-6,chalkida,32130891,Φαβιέρου,residential,37.6,north-east,south-west,,≥1.5,<1.5,,2019-11-11,survey,medium
+cha-32130891-7,chalkida,32130891,Φαβιέρου,residential,37.6,north-east,south-west,,≥1.5,<1.5,,2019-11-11,survey,medium
+cha-32130947-0,chalkida,32130947,Σταμούλη,residential,17.6,south,north,,none,<1.5,,2020-03-12,survey,medium
+cha-32130947-1,chalkida,32130947,Σταμούλη,residential,37.5,south,north,,none,<1.5,,2020-03-12,survey,medium
+cha-32130951-0,chalkida,32130951,Παπίγκη,residential,52.6,south-west,north-east,,<1.5,<1.5,,2020-04-27,survey,medium
+cha-32130951-1,chalkida,32130951,Παπίγκη,residential,44.7,south-west,north-east,,none,<1.5,,2020-04-27,survey,medium
+cha-32130951-2,chalkida,32130951,Παπίγκη,residential,44.7,south-west,north-east,,none,<1.5,,2020-04-27,survey,medium
+cha-32130951-3,chalkida,32130951,Παπίγκη,residential,21.7,south-west,north-east,,<1.5,<1.5,,2020-04-27,survey,medium
+cha-32130966-0,chalkida,32130966,Πολιτικών,residential,53.3,north,south,,none,<1.5,,2022-05-05,survey,medium
+cha-32130966-1,chalkida,32130966,Πολιτικών,residential,53.3,north,south,,none,<1.5,,2022-05-05,survey,medium
+cha-32130980-0,chalkida,32130980,Πάλλα,residential,45.5,north-east,south-west,,<1.5,<1.5,,2020-04-27,survey,medium
+cha-32130980-1,chalkida,32130980,Πάλλα,residential,45.5,north-east,south-west,,<1.5,<1.5,,2020-04-27,survey,medium
+cha-32130983-0,chalkida,32130983,Κωτσόπουλου,residential,40.2,east,west,,<1.5,<1.5,,2019-10-07,survey,medium
+cha-32130983-1,chalkida,32130983,Κωτσόπουλου,residential,40.2,east,west,,<1.5,<1.5,,2019-10-07,survey,medium
+cha-32130984-0,chalkida,32130984,Τζαβάρα,residential,9.4,south-east,north-west,,<1.5,,,2020-08-31,survey,medium
+cha-32130984-1,chalkida,32130984,Τζαβάρα,residential,13.8,south,north,,,<1.5,,2020-08-31,survey,medium
+cha-32130984-2,chalkida,32130984,Τζαβάρα,residential,41.6,south,north,,<1.5,<1.5,,2020-08-31,survey,medium
+cha-32130984-3,chalkida,32130984,Τζαβάρα,residential,41.6,south,north,,<1.5,<1.5,,2020-08-31,survey,medium
+cha-32130984-4,chalkida,32130984,Τζαβάρα,residential,56.0,south,north,,<1.5,none,,2020-08-31,survey,medium
+cha-32130984-5,chalkida,32130984,Τζαβάρα,residential,38.0,south,north,,<1.5,<1.5,,2020-08-31,survey,medium
+cha-32130984-6,chalkida,32130984,Τζαβάρα,residential,35.6,south,north,,<1.5,≥1.5,,2020-08-31,survey,medium
+cha-32130984-7,chalkida,32130984,Τζαβάρα,residential,34.4,south,north,,<1.5,none,,2020-08-31,survey,medium
+cha-32130984-8,chalkida,32130984,Τζαβάρα,residential,18.9,south,north,,<1.5,none,,2020-08-31,survey,medium
+cha-32130984-9,chalkida,32130984,Τζαβάρα,residential,39.2,south,north,,<1.5,<1.5,,2020-08-31,survey,medium
+cha-32130988-0,chalkida,32130988,Ερωτόκριτου,residential,22.6,north,south,,≥1.5,,,2023-08-20,survey,medium
+cha-32130988-1,chalkida,32130988,Ερωτόκριτου,residential,31.7,north,south,,≥1.5,≥1.5,,2023-08-20,survey,medium
+cha-32130988-2,chalkida,32130988,Ερωτόκριτου,residential,12.4,north,south,,≥1.5,<1.5,,2023-08-20,survey,medium
+cha-32130996-0,chalkida,32130996,Σταμάτη,residential,20.4,east,west,,≥1.5,<1.5,,2023-08-20,survey,medium
+cha-32130996-1,chalkida,32130996,Σταμάτη,residential,22.2,east,west,,≥1.5,<1.5,,2023-08-20,survey,medium
+cha-32130996-2,chalkida,32130996,Σταμάτη,residential,12.8,east,west,,,,,2023-08-20,unknown,
+cha-32130996-3,chalkida,32130996,Σταμάτη,residential,24.9,east,west,,<1.5,<1.5,,2023-08-20,survey,medium
+cha-32131005-0,chalkida,32131005,Παύλου Ερίζου,residential,31.3,west,east,,<1.5,<1.5,,2023-05-07,survey,medium
+cha-32131005-1,chalkida,32131005,Παύλου Ερίζου,residential,38.7,west,east,,<1.5,<1.5,,2023-05-07,survey,medium
+cha-32131005-2,chalkida,32131005,Παύλου Ερίζου,residential,38.7,west,east,,<1.5,<1.5,,2023-05-07,survey,medium
+cha-32131005-3,chalkida,32131005,Παύλου Ερίζου,residential,58.8,west,east,,<1.5,<1.5,,2023-05-07,survey,medium
+cha-32131006-0,chalkida,32131006,Καλογεροπούλου,primary,29.4,north,south,,≥1.5,,,2025-06-21,survey,medium
+cha-32131011-0,chalkida,32131011,Παπαλουκά,residential,29.6,south,north,,none,none,,2017-12-05,survey,medium
+cha-32131013-0,chalkida,32131013,Χάρωνδα,residential,30.3,south,north,,<1.5,<1.5,,2019-09-30,survey,medium
+cha-32131013-1,chalkida,32131013,Χάρωνδα,residential,30.3,south,north,,<1.5,<1.5,,2019-09-30,survey,medium
+cha-32131013-2,chalkida,32131013,Χάρωνδα,residential,40.9,south,north,,<1.5,<1.5,,2019-09-30,survey,medium
+cha-32131016-0,chalkida,32131016,Ιουστινιανού,residential,41.6,west,east,,<1.5,<1.5,,2019-08-13,survey,medium
+cha-32131016-1,chalkida,32131016,Ιουστινιανού,residential,41.6,west,east,,<1.5,<1.5,,2019-08-13,survey,medium
+cha-32131018-0,chalkida,32131018,Κριτζάλη,residential,49.6,south-east,north-west,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32131018-1,chalkida,32131018,Κριτζάλη,residential,38.9,east,west,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32131046-0,chalkida,32131046,Πλατανιώτη,residential,41.2,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32131050-0,chalkida,32131050,Ισαίου,residential,44.3,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32131099-0,chalkida,32131099,Σ. Καπνίση,residential,39.0,south-east,north-west,,<1.5,<1.5,,2022-05-05,survey,medium
+cha-32131099-1,chalkida,32131099,Σ. Καπνίση,residential,39.0,south-east,north-west,,<1.5,<1.5,,2022-05-05,survey,medium
+cha-32131122-0,chalkida,32131122,Κ. Σάββα,residential,34.2,north-west,south-east,,<1.5,<1.5,,2014-03-24,survey,medium
+cha-32131122-1,chalkida,32131122,Κ. Σάββα,residential,34.2,north-west,south-east,,<1.5,<1.5,,2014-03-24,survey,medium
+cha-32131122-2,chalkida,32131122,Κ. Σάββα,residential,33.7,north-west,south-east,,<1.5,≥1.5,,2014-03-24,survey,medium
+cha-32131122-3,chalkida,32131122,Κ. Σάββα,residential,33.7,north-west,south-east,,<1.5,≥1.5,,2014-03-24,survey,medium
+cha-32131132-0,chalkida,32131132,Μαυρομιχάλη,residential,39.2,north-west,south-east,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32131132-1,chalkida,32131132,Μαυρομιχάλη,residential,39.2,west,east,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-32131142-0,chalkida,32131142,Κριεζώτου,residential,52.0,south-west,north-east,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-32131142-1,chalkida,32131142,Κριεζώτου,residential,46.9,south-west,north-east,,none,<1.5,,2021-04-28,survey,medium
+cha-32131142-2,chalkida,32131142,Κριεζώτου,residential,44.1,south-west,north-east,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-32131142-3,chalkida,32131142,Κριεζώτου,residential,44.1,south-west,north-east,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-32131142-4,chalkida,32131142,Κριεζώτου,residential,30.0,south-west,north-east,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-32131142-5,chalkida,32131142,Κριεζώτου,residential,33.5,south-west,north-east,,<1.5,none,,2021-04-28,survey,medium
+cha-32131142-6,chalkida,32131142,Κριεζώτου,residential,33.5,south-west,north-east,,<1.5,none,,2021-04-28,survey,medium
+cha-32131142-7,chalkida,32131142,Κριεζώτου,residential,34.4,south-west,north-east,,≥1.5,none,,2021-04-28,survey,medium
+cha-32131142-8,chalkida,32131142,Κριεζώτου,residential,47.2,south-west,north-east,,≥1.5,≥1.5,,2021-04-28,survey,medium
+cha-32131144-0,chalkida,32131144,Ιωαννίδου,residential,43.9,south-west,north-east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-32131144-1,chalkida,32131144,Ιωαννίδου,residential,43.9,south-west,north-east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-32131144-2,chalkida,32131144,Ιωαννίδου,residential,3.6,south-west,north-east,,,,,2023-08-31,unknown,
+cha-32131146-0,chalkida,32131146,Συγγρού,residential,38.6,north-west,south-east,,≥1.5,≥1.5,,2026-11-15,survey,medium
+cha-32131146-1,chalkida,32131146,Συγγρού,residential,29.4,north-west,south-east,,≥1.5,≥1.5,,2026-11-15,survey,medium
+cha-32131158-0,chalkida,32131158,Αντωνίου,residential,32.9,north-east,south-west,,≥1.5,,,2022-01-18,survey,medium
+cha-32131158-1,chalkida,32131158,Αντωνίου,residential,32.9,north-east,south-west,,≥1.5,≥1.5,,2022-01-18,survey,medium
+cha-32131158-2,chalkida,32131158,Αντωνίου,residential,59.4,north-east,south-west,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-32131158-3,chalkida,32131158,Αντωνίου,residential,50.4,north-east,south-west,,<1.5,≥1.5,,2022-01-18,survey,medium
+cha-32131158-4,chalkida,32131158,Αντωνίου,residential,54.3,north,south,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-32131158-5,chalkida,32131158,Αντωνίου,residential,14.8,north,south,,,,,2022-01-18,unknown,
+cha-32131158-6,chalkida,32131158,Αντωνίου,residential,42.2,north,south,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-32131160-0,chalkida,32131160,Ερμού,pedestrian,45.9,south-west,north-east,,,≥1.5,,2019-08-15,survey,medium
+cha-32131160-1,chalkida,32131160,Ερμού,pedestrian,44.0,south-west,north-east,,≥1.5,≥1.5,,2019-08-15,survey,medium
+cha-32131160-2,chalkida,32131160,Ερμού,pedestrian,42.8,south-west,north-east,,≥1.5,≥1.5,,2019-08-15,survey,medium
+cha-32131167-0,chalkida,32131167,Αβάντων,pedestrian,30.1,north-west,south-east,,,≥1.5,,2025-06-23,survey,medium
+cha-32131167-1,chalkida,32131167,Αβάντων,pedestrian,25.3,north-west,south-east,,,≥1.5,,2025-06-23,survey,medium
+cha-32131167-2,chalkida,32131167,Αβάντων,pedestrian,13.8,north-west,south-east,,≥1.5,,,2025-06-23,survey,medium
+cha-32131167-3,chalkida,32131167,Αβάντων,pedestrian,34.3,north-west,south-east,,≥1.5,,,2025-06-23,survey,medium
+cha-32131167-4,chalkida,32131167,Αβάντων,pedestrian,26.4,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32131167-5,chalkida,32131167,Αβάντων,pedestrian,46.0,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32131167-6,chalkida,32131167,Αβάντων,pedestrian,38.4,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32131167-7,chalkida,32131167,Αβάντων,pedestrian,17.7,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32131167-8,chalkida,32131167,Αβάντων,pedestrian,31.8,north-west,south-east,,≥1.5,,,2025-06-23,survey,medium
+cha-32131167-9,chalkida,32131167,Αβάντων,pedestrian,24.4,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32131167-10,chalkida,32131167,Αβάντων,pedestrian,50.6,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32131167-11,chalkida,32131167,Αβάντων,pedestrian,50.6,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32131172-0,chalkida,32131172,Περ. Σταύρου,residential,32.4,south-west,north-east,,<1.5,,,2023-12-19,survey,medium
+cha-32131172-1,chalkida,32131172,Περ. Σταύρου,residential,32.4,south-west,north-east,,<1.5,,,2023-12-19,survey,medium
+cha-32131172-2,chalkida,32131172,Περ. Σταύρου,residential,52.7,south-west,north-east,,<1.5,<1.5,,2023-12-19,survey,medium
+cha-32131172-3,chalkida,32131172,Περ. Σταύρου,residential,25.7,south-west,north-east,,<1.5,<1.5,,2023-12-19,survey,medium
+cha-32131172-4,chalkida,32131172,Περ. Σταύρου,residential,27.1,south-west,north-east,,<1.5,<1.5,,2023-12-19,survey,medium
+cha-32131172-5,chalkida,32131172,Περ. Σταύρου,residential,31.1,south-west,north-east,,<1.5,<1.5,,2023-12-19,survey,medium
+cha-32131172-6,chalkida,32131172,Περ. Σταύρου,residential,31.1,south-west,north-east,,<1.5,<1.5,,2023-12-19,survey,medium
+cha-32131172-7,chalkida,32131172,Περ. Σταύρου,residential,21.0,south-west,north-east,,<1.5,<1.5,,2023-12-19,survey,medium
+cha-32131172-8,chalkida,32131172,Περ. Σταύρου,residential,42.9,south-west,north-east,,<1.5,<1.5,,2023-12-19,survey,medium
+cha-32131172-9,chalkida,32131172,Περ. Σταύρου,residential,42.9,south-west,north-east,,<1.5,<1.5,,2023-12-19,survey,medium
+cha-32131172-10,chalkida,32131172,Περ. Σταύρου,residential,42.9,south-west,north-east,,<1.5,<1.5,,2023-12-19,survey,medium
+cha-32131179-0,chalkida,32131179,Κριεζή,residential,33.6,south-west,north-east,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-32131179-1,chalkida,32131179,Κριεζή,residential,33.6,south-west,north-east,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-32131199-0,chalkida,32131199,Αβάντων,pedestrian,39.9,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32131199-1,chalkida,32131199,Αβάντων,pedestrian,44.1,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32131199-2,chalkida,32131199,Αβάντων,pedestrian,53.0,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-32148361-0,chalkida,32148361,Γαζέπη Ηρακλή,residential,31.1,south,north,,≥1.5,≥1.5,,2023-08-11,survey,medium
+cha-32148361-1,chalkida,32148361,Γαζέπη Ηρακλή,residential,31.1,south,north,,≥1.5,≥1.5,,2023-08-11,survey,medium
+cha-32148361-2,chalkida,32148361,Γαζέπη Ηρακλή,residential,52.3,south,north,,≥1.5,≥1.5,,2023-08-11,survey,medium
+cha-32148361-3,chalkida,32148361,Γαζέπη Ηρακλή,residential,33.7,south-east,north-west,,≥1.5,≥1.5,,2023-08-11,survey,medium
+cha-32148361-4,chalkida,32148361,Γαζέπη Ηρακλή,residential,39.5,south-east,north-west,,≥1.5,≥1.5,,2023-08-11,survey,medium
+cha-32148361-5,chalkida,32148361,Γαζέπη Ηρακλή,residential,39.5,south-east,north-west,,≥1.5,≥1.5,,2023-08-11,survey,medium
+cha-32148361-6,chalkida,32148361,Γαζέπη Ηρακλή,residential,51.9,south-east,north-west,,≥1.5,≥1.5,,2023-08-11,survey,medium
+cha-32148361-7,chalkida,32148361,Γαζέπη Ηρακλή,residential,51.9,south-east,north-west,,≥1.5,≥1.5,,2023-08-11,survey,medium
+cha-32148494-0,chalkida,32148494,Αθ. Γκορτζή,residential,43.8,north-west,south-east,,none,<1.5,,2026-03-09,survey,medium
+cha-32148494-1,chalkida,32148494,Αθ. Γκορτζή,residential,53.4,north-west,south-east,,<1.5,<1.5,,2026-03-09,survey,medium
+cha-32148521-5,chalkida,32148521,Βουδικλάρη,residential,52.0,south-east,north-west,,<1.5,<1.5,,2023-04-17,survey,medium
+cha-32148534-0,chalkida,32148534,Λεμπέση,residential,51.5,north-west,south-east,,<1.5,<1.5,,2023-04-17,survey,medium
+cha-32148575-2,chalkida,32148575,Δ. Δημητρίου,residential,50.0,south-east,north-west,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-32148575-3,chalkida,32148575,Δ. Δημητρίου,residential,42.6,south-east,north-west,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-32148575-4,chalkida,32148575,Δ. Δημητρίου,residential,42.6,south-east,north-west,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-32148575-5,chalkida,32148575,Δ. Δημητρίου,residential,46.2,south-east,north-west,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-32148575-6,chalkida,32148575,Δ. Δημητρίου,residential,46.2,south-east,north-west,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-32148610-5,chalkida,32148610,Μενεδήμου,residential,51.0,south-east,north-west,,<1.5,<1.5,,2019-09-25,survey,medium
+cha-32148610-6,chalkida,32148610,Μενεδήμου,residential,17.3,south-east,north-west,,none,,,2019-09-25,survey,medium
+cha-32199884-1,chalkida,32199884,Εθνάρχου Μακαρίου,tertiary,57.0,south-east,north-west,,≥1.5,≥1.5,,2026-11-06,survey,medium
+cha-32199884-2,chalkida,32199884,Εθνάρχου Μακαρίου,tertiary,57.0,east,west,,≥1.5,,,2026-11-06,survey,medium
+cha-32199884-3,chalkida,32199884,Εθνάρχου Μακαρίου,tertiary,57.0,east,west,,≥1.5,,,2026-11-06,survey,medium
+cha-32199884-4,chalkida,32199884,Εθνάρχου Μακαρίου,tertiary,57.0,east,west,,≥1.5,≥1.5,,2026-11-06,survey,medium
+cha-32199884-5,chalkida,32199884,Εθνάρχου Μακαρίου,tertiary,57.0,east,west,,≥1.5,≥1.5,,2026-11-06,survey,medium
+cha-32199884-6,chalkida,32199884,Εθνάρχου Μακαρίου,tertiary,49.1,east,west,,≥1.5,≥1.5,,2026-11-06,survey,medium
+cha-32199884-7,chalkida,32199884,Εθνάρχου Μακαρίου,tertiary,49.1,east,west,,≥1.5,≥1.5,,2026-11-06,survey,medium
+cha-32199884-8,chalkida,32199884,Εθνάρχου Μακαρίου,tertiary,49.1,east,west,,≥1.5,≥1.5,,2026-11-06,survey,medium
+cha-32199884-9,chalkida,32199884,Εθνάρχου Μακαρίου,tertiary,49.1,east,west,,,≥1.5,,2026-11-06,survey,medium
+cha-32242245-0,chalkida,32242245,Χατζόπουλου Παναγιώτη,residential,49.4,east,west,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32242245-1,chalkida,32242245,Χατζόπουλου Παναγιώτη,residential,48.1,east,west,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32242245-2,chalkida,32242245,Χατζόπουλου Παναγιώτη,residential,46.3,east,west,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32242245-3,chalkida,32242245,Χατζόπουλου Παναγιώτη,residential,33.7,east,west,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32242245-4,chalkida,32242245,Χατζόπουλου Παναγιώτη,residential,58.4,east,west,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32242245-5,chalkida,32242245,Χατζόπουλου Παναγιώτη,residential,31.0,east,west,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32242245-6,chalkida,32242245,Χατζόπουλου Παναγιώτη,residential,31.0,east,west,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32242251-0,chalkida,32242251,Αθ. Δούκα,residential,39.2,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32242251-1,chalkida,32242251,Αθ. Δούκα,residential,51.9,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32242251-2,chalkida,32242251,Αθ. Δούκα,residential,51.9,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32242259-0,chalkida,32242259,Μ. Σαλονικιού,pedestrian,7.5,east,west,,,,,2025-02-21,unknown,
+cha-32242259-1,chalkida,32242259,Μ. Σαλονικιού,pedestrian,31.6,north,south,,≥1.5,≥1.5,,2025-02-21,survey,medium
+cha-32242259-2,chalkida,32242259,Μ. Σαλονικιού,pedestrian,31.6,north,south,,≥1.5,≥1.5,,2025-02-21,survey,medium
+cha-32242259-3,chalkida,32242259,Μ. Σαλονικιού,pedestrian,15.9,north,south,,≥1.5,≥1.5,,2025-02-21,survey,medium
+cha-32242259-4,chalkida,32242259,Μ. Σαλονικιού,pedestrian,39.2,north,south,,≥1.5,≥1.5,,2025-02-21,survey,medium
+cha-32242268-0,chalkida,32242268,Τσιριγώτη,residential,40.1,north-east,south-west,,<1.5,<1.5,,2025-10-22,survey,medium
+cha-32242268-1,chalkida,32242268,Τσιριγώτη,residential,40.1,north-east,south-west,,<1.5,<1.5,,2025-10-22,survey,medium
+cha-32242268-2,chalkida,32242268,Τσιριγώτη,residential,48.3,north-east,south-west,,<1.5,<1.5,,2025-10-22,survey,medium
+cha-32242268-3,chalkida,32242268,Τσιριγώτη,residential,48.3,north-east,south-west,,<1.5,<1.5,,2025-10-22,survey,medium
+cha-32242273-5,chalkida,32242273,Κακαρά Μιχαήλ,tertiary,54.0,south-east,north-west,,<1.5,<1.5,,2023-08-11,survey,medium
+cha-32242273-6,chalkida,32242273,Κακαρά Μιχαήλ,tertiary,44.0,south-east,north-west,,<1.5,<1.5,,2023-08-11,survey,medium
+cha-32242275-0,chalkida,32242275,Αντιόπης,residential,31.1,north-east,south-west,,<1.5,<1.5,,2023-04-17,survey,medium
+cha-32242275-1,chalkida,32242275,Αντιόπης,residential,31.1,north-east,south-west,,<1.5,<1.5,,2023-04-17,survey,medium
+cha-32242286-0,chalkida,32242286,Αγγελάτου,residential,49.1,north-east,south-west,,<1.5,<1.5,,2025-03-14,survey,medium
+cha-32242286-1,chalkida,32242286,Αγγελάτου,residential,49.1,north-east,south-west,,<1.5,<1.5,,2025-03-14,survey,medium
+cha-32243328-0,chalkida,32243328,Τσιριγώτη,residential,14.9,north,south,,,<1.5,,2020-04-29,survey,medium
+cha-32243328-1,chalkida,32243328,Τσιριγώτη,residential,24.5,north,south,,<1.5,<1.5,,2020-04-29,survey,medium
+cha-32243328-2,chalkida,32243328,Τσιριγώτη,residential,25.5,north,south,,<1.5,<1.5,,2020-04-29,survey,medium
+cha-32243328-3,chalkida,32243328,Τσιριγώτη,residential,12.2,north,south,,<1.5,<1.5,,2020-04-29,survey,medium
+cha-32243328-4,chalkida,32243328,Τσιριγώτη,residential,30.9,north,south,,<1.5,<1.5,,2020-04-29,survey,medium
+cha-32243335-0,chalkida,32243335,Ιφιγένειας,residential,38.9,north-east,south-west,,none,none,,2019-11-04,survey,medium
+cha-32243335-1,chalkida,32243335,Ιφιγένειας,residential,38.9,north-east,south-west,,none,none,,2019-11-04,survey,medium
+cha-32243335-2,chalkida,32243335,Ιφιγένειας,residential,48.4,north-east,south-west,,none,<1.5,,2019-11-04,survey,medium
+cha-32243346-0,chalkida,32243346,Χαλκιδικής,pedestrian,25.3,east,west,,none,none,,2026-10-01,survey,medium
+cha-32243346-1,chalkida,32243346,Χαλκιδικής,pedestrian,20.9,east,west,,none,none,,2026-10-01,survey,medium
+cha-32243353-5,chalkida,32243353,Καρακλέων,residential,50.6,south-east,north-west,,none,<1.5,,2022-01-18,survey,medium
+cha-32243377-0,chalkida,32243377,Ιπποβοτών,residential,45.0,west,east,,<1.5,<1.5,,2019-05-31,survey,medium
+cha-32243390-0,chalkida,32243390,Μπαλαλαίων,residential,36.4,west,east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-32243390-1,chalkida,32243390,Μπαλαλαίων,residential,36.4,west,east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-32243398-0,chalkida,32243398,Μπαλαλαίων,residential,53.0,north,south,,<1.5,<1.5,,2025-06-23,survey,medium
+cha-32243398-1,chalkida,32243398,Μπαλαλαίων,residential,31.0,north,south,,<1.5,<1.5,,2025-06-23,survey,medium
+cha-32243398-2,chalkida,32243398,Μπαλαλαίων,residential,31.0,north,south,,<1.5,<1.5,,2025-06-23,survey,medium
+cha-32243398-3,chalkida,32243398,Μπαλαλαίων,residential,3.3,north,south,,,,,2025-06-23,unknown,
+cha-32243398-4,chalkida,32243398,Μπαλαλαίων,residential,23.1,north,south,,<1.5,<1.5,,2025-06-23,survey,medium
+cha-32243401-0,chalkida,32243401,Βύρωνος,residential,31.1,north-west,south-east,,none,<1.5,,2025-10-22,survey,medium
+cha-32243401-1,chalkida,32243401,Βύρωνος,residential,22.1,north-west,south-east,,none,<1.5,,2025-10-22,survey,medium
+cha-32243401-2,chalkida,32243401,Βύρωνος,residential,45.3,north-west,south-east,,<1.5,<1.5,,2025-10-22,survey,medium
+cha-32243401-3,chalkida,32243401,Βύρωνος,residential,53.0,north-west,south-east,,<1.5,<1.5,,2025-10-22,survey,medium
+cha-32243402-0,chalkida,32243402,Μ. Παπαδημητρίου,pedestrian,54.6,north-east,south-west,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-32243402-1,chalkida,32243402,Μ. Παπαδημητρίου,pedestrian,17.5,north-east,south-west,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-32243402-2,chalkida,32243402,Μ. Παπαδημητρίου,pedestrian,28.2,north-east,south-west,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-32243402-3,chalkida,32243402,Μ. Παπαδημητρίου,pedestrian,21.0,north-east,south-west,,<1.5,≥1.5,,2023-04-20,survey,medium
+cha-32243413-0,chalkida,32243413,Μ. Παπαδημητρίου,residential,58.4,south-west,north-east,,≥1.5,≥1.5,,2026-09-22,survey,medium
+cha-32243417-0,chalkida,32243417,Χαραλάμπους,residential,45.3,south,north,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-32243417-1,chalkida,32243417,Χαραλάμπους,residential,45.3,south,north,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-32243417-2,chalkida,32243417,Χαραλάμπους,residential,53.1,south,north,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-32243423-0,chalkida,32243423,Ιωάννου Πήλικα,residential,35.7,west,east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243423-1,chalkida,32243423,Ιωάννου Πήλικα,residential,35.7,west,east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243453-0,chalkida,32243453,Σάμου,residential,45.6,north,south,,<1.5,<1.5,,2012-01-01,survey,medium
+cha-32243453-1,chalkida,32243453,Σάμου,residential,31.7,north,south,,<1.5,<1.5,,2012-01-01,survey,medium
+cha-32243453-2,chalkida,32243453,Σάμου,residential,31.7,north,south,,<1.5,<1.5,,2012-01-01,survey,medium
+cha-32243453-3,chalkida,32243453,Σάμου,residential,38.0,north,south,,<1.5,<1.5,,2012-01-01,survey,medium
+cha-32243453-4,chalkida,32243453,Σάμου,residential,38.0,north,south,,<1.5,<1.5,,2012-01-01,survey,medium
+cha-32243523-7,chalkida,32243523,Κύπρου,residential,39.2,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32243523-8,chalkida,32243523,Κύπρου,residential,39.2,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32243523-9,chalkida,32243523,Κύπρου,residential,31.9,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32243523-10,chalkida,32243523,Κύπρου,residential,31.9,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32243523-11,chalkida,32243523,Κύπρου,residential,42.1,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-32243530-0,chalkida,32243530,Βώκου,residential,30.6,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-1,chalkida,32243530,Βώκου,residential,31.7,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-2,chalkida,32243530,Βώκου,residential,31.7,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-3,chalkida,32243530,Βώκου,residential,41.4,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-4,chalkida,32243530,Βώκου,residential,36.1,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-5,chalkida,32243530,Βώκου,residential,36.1,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-6,chalkida,32243530,Βώκου,residential,55.4,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-7,chalkida,32243530,Βώκου,residential,56.8,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-8,chalkida,32243530,Βώκου,residential,52.2,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-9,chalkida,32243530,Βώκου,residential,32.2,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-10,chalkida,32243530,Βώκου,residential,32.2,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-11,chalkida,32243530,Βώκου,residential,54.0,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-12,chalkida,32243530,Βώκου,residential,51.4,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243530-13,chalkida,32243530,Βώκου,residential,51.4,south-west,north-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-32243545-0,chalkida,32243545,Αποστόλη,residential,56.8,north-east,south-west,,<1.5,<1.5,,2025-01-19,survey,medium
+cha-32243545-1,chalkida,32243545,Αποστόλη,residential,55.4,north-east,south-west,,<1.5,<1.5,,2025-01-19,survey,medium
+cha-32243545-2,chalkida,32243545,Αποστόλη,residential,53.6,north-east,south-west,,<1.5,<1.5,,2025-01-19,survey,medium
+cha-32243629-0,chalkida,32243629,Ν. Πετρογιάννη,residential,36.0,south,north,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32243629-1,chalkida,32243629,Ν. Πετρογιάννη,residential,36.0,south,north,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32243629-2,chalkida,32243629,Ν. Πετρογιάννη,residential,31.5,south,north,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32243629-3,chalkida,32243629,Ν. Πετρογιάννη,residential,31.5,south,north,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32243629-4,chalkida,32243629,Ν. Πετρογιάννη,residential,48.8,south,north,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-32243634-0,chalkida,32243634,Γοργοπόταμου,residential,43.4,west,east,,none,none,,2020-07-23,survey,medium
+cha-32243634-1,chalkida,32243634,Γοργοπόταμου,residential,43.4,west,east,,none,none,,2020-07-23,survey,medium
+cha-32243666-0,chalkida,32243666,Παπαναστασίου,primary,24.0,north-west,south-east,,,<1.5,,2025-06-21,survey,medium
+cha-32243674-0,chalkida,32243674,Αγγελάτου,pedestrian,49.1,north-east,south-west,,<1.5,<1.5,,2023-04-17,survey,medium
+cha-32243674-1,chalkida,32243674,Αγγελάτου,pedestrian,49.1,north-east,south-west,,<1.5,<1.5,,2023-04-17,survey,medium
+cha-32243683-0,chalkida,32243683,Τόλια,residential,55.2,south-west,north-east,,none,none,,2023-04-17,survey,medium
+cha-32243683-1,chalkida,32243683,Τόλια,residential,55.2,south-west,north-east,,none,none,,2023-04-17,survey,medium
+cha-32275468-0,chalkida,32275468,Κωνσταντίνου Καραμανλή,primary,7.5,south-west,north-east,,,,,2025-08-18,unknown,
+cha-32275468-1,chalkida,32275468,Κωνσταντίνου Καραμανλή,primary,47.3,south-west,north-east,,none,none,,2025-08-18,survey,medium
+cha-32275468-2,chalkida,32275468,Κωνσταντίνου Καραμανλή,primary,39.4,south-west,north-east,,none,<1.5,,2025-08-18,survey,medium
+cha-32275468-3,chalkida,32275468,Κωνσταντίνου Καραμανλή,primary,39.4,south-west,north-east,,none,none,,2025-08-18,survey,medium
+cha-51679366-0,chalkida,51679366,Κοτοπούλη,residential,47.2,north,south,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-51679366-1,chalkida,51679366,Κοτοπούλη,residential,47.2,north,south,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-51679366-2,chalkida,51679366,Κοτοπούλη,residential,26.3,north-west,south-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-51679366-3,chalkida,51679366,Κοτοπούλη,residential,41.2,north-west,south-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-51679366-4,chalkida,51679366,Κοτοπούλη,residential,41.2,north-west,south-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-51679366-5,chalkida,51679366,Κοτοπούλη,residential,54.9,north-west,south-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-51679366-6,chalkida,51679366,Κοτοπούλη,residential,54.9,north-west,south-east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-51679367-0,chalkida,51679367,Νεοπτολέμου,residential,53.7,south-west,north-east,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-52431157-0,chalkida,52431157,Αγγελή Γοβιού,primary,33.2,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-52431157-1,chalkida,52431157,Αγγελή Γοβιού,primary,33.2,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-52431157-2,chalkida,52431157,Αγγελή Γοβιού,primary,46.5,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-52431157-3,chalkida,52431157,Αγγελή Γοβιού,primary,28.4,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-52431157-4,chalkida,52431157,Αγγελή Γοβιού,primary,43.3,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-52431157-5,chalkida,52431157,Αγγελή Γοβιού,primary,5.7,south-east,north-west,,,,,2026-11-15,unknown,
+cha-55892819-10,chalkida,55892819,Ελευθερίου Βενιζέλου,tertiary,20.7,west,east,,,<1.5,,2026-11-15,survey,medium
+cha-55892831-0,chalkida,55892831,Ελευθερίου Βενιζέλου,primary,17.2,north-east,south-west,,,,,2026-11-15,unknown,
+cha-55892831-1,chalkida,55892831,Ελευθερίου Βενιζέλου,primary,47.4,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-55892831-2,chalkida,55892831,Ελευθερίου Βενιζέλου,primary,29.2,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-55892831-3,chalkida,55892831,Ελευθερίου Βενιζέλου,primary,24.9,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-55892831-4,chalkida,55892831,Ελευθερίου Βενιζέλου,primary,58.3,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-55892831-5,chalkida,55892831,Ελευθερίου Βενιζέλου,primary,50.8,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-55892831-6,chalkida,55892831,Ελευθερίου Βενιζέλου,primary,50.8,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-55892833-0,chalkida,55892833,Ελευθεριου Βενιζελου Παροδος,residential,12.8,west,east,,,,,2024-03-19,unknown,
+cha-55892833-1,chalkida,55892833,Ελευθεριου Βενιζελου Παροδος,residential,13.5,north-west,south-east,,,<1.5,,2024-03-19,survey,medium
+cha-85984816-0,chalkida,85984816,Κουμελά,residential,38.5,east,west,,<1.5,,,2024-03-19,survey,medium
+cha-85984816-1,chalkida,85984816,Κουμελά,residential,38.5,east,west,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-85984825-0,chalkida,85984825,Αρεθούσης,residential,26.7,north-west,south-east,,<1.5,≥1.5,,2022-02-13,survey,medium
+cha-85984825-1,chalkida,85984825,Αρεθούσης,residential,36.1,north-west,south-east,,<1.5,≥1.5,,2022-02-13,survey,medium
+cha-85984825-2,chalkida,85984825,Αρεθούσης,residential,36.1,north-west,south-east,,≥1.5,≥1.5,,2022-02-13,survey,medium
+cha-85984825-3,chalkida,85984825,Αρεθούσης,residential,50.2,north,south,,none,<1.5,,2022-02-13,survey,medium
+cha-85984825-4,chalkida,85984825,Αρεθούσης,residential,50.2,north,south,,<1.5,<1.5,,2022-02-13,survey,medium
+cha-85984825-5,chalkida,85984825,Αρεθούσης,residential,50.2,north,south,,<1.5,<1.5,,2022-02-13,survey,medium
+cha-85984825-6,chalkida,85984825,Αρεθούσης,residential,50.2,north,south,,<1.5,<1.5,,2022-02-13,survey,medium
+cha-85984825-7,chalkida,85984825,Αρεθούσης,residential,53.3,north,south,,≥1.5,≥1.5,,2022-02-13,survey,medium
+cha-85984825-8,chalkida,85984825,Αρεθούσης,residential,32.1,north,south,,<1.5,<1.5,,2022-02-13,survey,medium
+cha-85984825-9,chalkida,85984825,Αρεθούσης,residential,32.1,north,south,,<1.5,<1.5,,2022-02-13,survey,medium
+cha-85984825-10,chalkida,85984825,Αρεθούσης,residential,40.4,north,south,,≥1.5,≥1.5,,2022-02-13,survey,medium
+cha-85984825-11,chalkida,85984825,Αρεθούσης,residential,40.4,north,south,,≥1.5,≥1.5,,2022-02-13,survey,medium
+cha-85984829-0,chalkida,85984829,Βελισσαρίου,residential,6.1,south-east,north-west,,,,,2026-11-15,unknown,
+cha-85984829-1,chalkida,85984829,Βελισσαρίου,residential,35.7,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-85984829-2,chalkida,85984829,Βελισσαρίου,residential,35.7,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-85984829-3,chalkida,85984829,Βελισσαρίου,residential,33.7,south-east,north-west,,≥1.5,<1.5,,2026-11-15,survey,medium
+cha-85984829-4,chalkida,85984829,Βελισσαρίου,residential,33.7,south-east,north-west,,≥1.5,<1.5,,2026-11-15,survey,medium
+cha-85984853-0,chalkida,85984853,Μενεδήμου,residential,49.4,west,east,,none,none,,2024-03-19,survey,medium
+cha-85984853-1,chalkida,85984853,Μενεδήμου,residential,49.4,west,east,,none,none,,2024-03-19,survey,medium
+cha-85984853-2,chalkida,85984853,Μενεδήμου,residential,49.4,north-west,south-east,,none,none,,2024-03-19,survey,medium
+cha-85984861-0,chalkida,85984861,Λεμπέση,residential,49.2,south-east,north-west,,<1.5,<1.5,,2014-02-26,survey,medium
+cha-85984869-0,chalkida,85984869,Κίτσου Τζαβέλλα,residential,49.4,north-east,south-west,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-85984869-1,chalkida,85984869,Κίτσου Τζαβέλλα,residential,49.4,north,south,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-85984869-2,chalkida,85984869,Κίτσου Τζαβέλλα,residential,9.4,north,south,,,<1.5,,2024-03-19,survey,medium
+cha-85984869-3,chalkida,85984869,Κίτσου Τζαβέλλα,residential,17.1,north,south,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-85984869-4,chalkida,85984869,Κίτσου Τζαβέλλα,residential,15.8,north,south,,none,<1.5,,2024-03-19,survey,medium
+cha-85984869-5,chalkida,85984869,Κίτσου Τζαβέλλα,residential,55.4,north,south,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-85984869-6,chalkida,85984869,Κίτσου Τζαβέλλα,residential,16.4,north,south,,<1.5,,,2024-03-19,survey,medium
+cha-85984869-7,chalkida,85984869,Κίτσου Τζαβέλλα,residential,53.5,north,south,,none,none,,2024-03-19,survey,medium
+cha-85984869-8,chalkida,85984869,Κίτσου Τζαβέλλα,residential,53.5,north,south,,none,none,,2024-03-19,survey,medium
+cha-85984875-0,chalkida,85984875,Β. Κουκούλη,residential,59.3,south,north,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-85984875-1,chalkida,85984875,Β. Κουκούλη,residential,50.7,south,north,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-85984875-2,chalkida,85984875,Β. Κουκούλη,residential,42.1,south,north,,≥1.5,<1.5,,2024-03-19,survey,medium
+cha-143724843-0,chalkida,143724843,Ψαρών,residential,43.6,south,north,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-143724843-1,chalkida,143724843,Ψαρών,residential,43.6,south,north,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-147727649-0,chalkida,147727649,Προύσης,residential,48.6,south-west,north-east,,<1.5,none,,2019-03-26,survey,medium
+cha-147727649-1,chalkida,147727649,Προύσης,residential,48.6,west,east,,,none,,2019-03-26,survey,medium
+cha-147727650-0,chalkida,147727650,Πολιτικών,residential,34.5,west,east,,none,≥1.5,,2018-01-08,survey,medium
+cha-147727650-1,chalkida,147727650,Πολιτικών,residential,34.5,south,north,,none,≥1.5,,2018-01-08,survey,medium
+cha-147727652-0,chalkida,147727652,,residential,41.4,north-east,south-west,,none,none,,2019-09-30,survey,medium
+cha-147727652-1,chalkida,147727652,,residential,41.4,north,south,,none,none,,2019-09-30,survey,medium
+cha-147727943-0,chalkida,147727943,Άνω Πύλης,residential,54.8,east,west,,<1.5,none,,2014-02-25,survey,medium
+cha-147727943-1,chalkida,147727943,Άνω Πύλης,residential,54.8,north,south,,none,<1.5,,2014-02-25,survey,medium
+cha-216902975-0,chalkida,216902975,Λιάσκα,primary,22.3,south-east,north-west,,≥1.5,,,2025-11-29,survey,medium
+cha-216902975-1,chalkida,216902975,Λιάσκα,primary,12.3,south-east,north-west,,≥1.5,,,2025-11-29,survey,medium
+cha-216902976-0,chalkida,216902976,Φαρμακίδου,secondary,16.2,east,west,,≥1.5,,,2025-06-23,survey,medium
+cha-216902976-1,chalkida,216902976,Φαρμακίδου,secondary,17.3,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-216902976-2,chalkida,216902976,Φαρμακίδου,secondary,4.2,east,west,,,,,2025-06-23,unknown,
+cha-216902976-3,chalkida,216902976,Φαρμακίδου,secondary,25.9,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-216902976-4,chalkida,216902976,Φαρμακίδου,secondary,19.0,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-216902976-5,chalkida,216902976,Φαρμακίδου,secondary,18.9,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-216902976-6,chalkida,216902976,Φαρμακίδου,secondary,31.6,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-216902976-7,chalkida,216902976,Φαρμακίδου,secondary,51.0,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-216902976-8,chalkida,216902976,Φαρμακίδου,secondary,31.6,east,west,,≥1.5,<1.5,,2025-06-23,survey,medium
+cha-216902976-9,chalkida,216902976,Φαρμακίδου,secondary,31.6,south-east,north-west,,≥1.5,<1.5,,2025-06-23,survey,medium
+cha-216904155-10,chalkida,216904155,28ης Οκτωβρίου,primary,38.1,south,north,,,≥1.5,,2026-11-15,survey,medium
+cha-216904155-11,chalkida,216904155,28ης Οκτωβρίου,primary,38.1,south,north,,,≥1.5,,2026-11-15,survey,medium
+cha-216904155-12,chalkida,216904155,28ης Οκτωβρίου,primary,34.3,south,north,,,≥1.5,,2026-11-15,survey,medium
+cha-216904155-13,chalkida,216904155,28ης Οκτωβρίου,primary,34.3,south,north,,,≥1.5,,2026-11-15,survey,medium
+cha-243411633-0,chalkida,243411633,Ευρίπου,primary,32.5,east,west,,,,,2025-06-21,unknown,
+cha-263428311-0,chalkida,263428311,Τζιαρντίνι,secondary,35.3,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-263428311-1,chalkida,263428311,Τζιαρντίνι,secondary,35.3,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-263428311-2,chalkida,263428311,Τζιαρντίνι,secondary,35.1,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-263428311-3,chalkida,263428311,Τζιαρντίνι,secondary,35.1,east,west,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-263428311-4,chalkida,263428311,Τζιαρντίνι,secondary,12.0,east,west,,,,,2025-06-23,unknown,
+cha-263432547-0,chalkida,263432547,Καλλία,residential,31.0,north-east,south-west,,<1.5,<1.5,,2018-05-20,survey,medium
+cha-263432547-1,chalkida,263432547,Καλλία,residential,31.0,north-east,south-west,,<1.5,<1.5,,2018-05-20,survey,medium
+cha-263432550-0,chalkida,263432550,,residential,43.4,west,east,,,,,2018-05-21,unknown,
+cha-263435940-0,chalkida,263435940,Ερμού,pedestrian,57.6,east,west,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-263435941-0,chalkida,263435941,Λυκόφρωνος,residential,37.8,south-west,north-east,,<1.5,≥1.5,,2023-05-03,survey,medium
+cha-263435941-1,chalkida,263435941,Λυκόφρωνος,residential,20.8,south-west,north-east,,,≥1.5,,2023-05-03,survey,medium
+cha-263435941-2,chalkida,263435941,Λυκόφρωνος,residential,42.8,south-west,north-east,,<1.5,≥1.5,,2023-05-03,survey,medium
+cha-263435942-0,chalkida,263435942,Καρύδα,pedestrian,37.1,east,west,,≥1.5,≥1.5,,2019-08-15,survey,medium
+cha-263435944-0,chalkida,263435944,28ης Οκτωβρίου,primary,35.5,north,south,,,<1.5,,2026-11-15,survey,medium
+cha-263435944-1,chalkida,263435944,28ης Οκτωβρίου,primary,35.5,north,south,,,<1.5,,2026-11-15,survey,medium
+cha-263435945-0,chalkida,263435945,Τυνίχου,residential,53.7,north,south,,<1.5,<1.5,,2023-05-07,survey,medium
+cha-263435946-0,chalkida,263435946,Αλ. Βάκη,residential,52.3,west,east,,≥1.5,≥1.5,,2021-04-09,survey,medium
+cha-263435946-1,chalkida,263435946,Αλ. Βάκη,residential,19.3,west,east,,<1.5,<1.5,,2021-04-09,survey,medium
+cha-263435946-2,chalkida,263435946,Αλ. Βάκη,residential,48.9,west,east,,<1.5,<1.5,,2021-04-09,survey,medium
+cha-263435946-3,chalkida,263435946,Αλ. Βάκη,residential,41.0,west,east,,<1.5,<1.5,,2021-04-09,survey,medium
+cha-263435946-4,chalkida,263435946,Αλ. Βάκη,residential,48.2,west,east,,<1.5,<1.5,,2021-04-09,survey,medium
+cha-263435947-0,chalkida,263435947,Τιμαγόρα,pedestrian,12.3,north,south,,<1.5,<1.5,,2020-04-26,survey,medium
+cha-263435947-1,chalkida,263435947,Τιμαγόρα,pedestrian,15.3,north,south,,<1.5,<1.5,,2020-04-26,survey,medium
+cha-263435947-2,chalkida,263435947,Τιμαγόρα,pedestrian,17.7,north,south,,<1.5,<1.5,,2020-04-26,survey,medium
+cha-263435948-0,chalkida,263435948,Σκαλκώτα,residential,53.8,north,south,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-263435948-1,chalkida,263435948,Σκαλκώτα,residential,35.2,north,south,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-263435948-2,chalkida,263435948,Σκαλκώτα,residential,35.2,north,south,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-263435948-3,chalkida,263435948,Σκαλκώτα,residential,42.7,north,south,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-263435948-4,chalkida,263435948,Σκαλκώτα,residential,42.7,north-west,south-east,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-263435948-5,chalkida,263435948,Σκαλκώτα,residential,42.7,north-west,south-east,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-263435948-6,chalkida,263435948,Σκαλκώτα,residential,7.6,north-west,south-east,,,,,2024-04-02,unknown,
+cha-263437127-0,chalkida,263437127,Δούνα,residential,18.7,south,north,,<1.5,<1.5,,2018-02-25,survey,medium
+cha-263437129-0,chalkida,263437129,Παπασκιαδά,residential,55.3,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-263437129-1,chalkida,263437129,Παπασκιαδά,residential,45.9,north-west,south-east,,<1.5,≥1.5,,2026-11-15,survey,medium
+cha-263437129-2,chalkida,263437129,Παπασκιαδά,residential,45.9,north-west,south-east,,<1.5,≥1.5,,2026-11-15,survey,medium
+cha-263437129-3,chalkida,263437129,Παπασκιαδά,residential,34.1,north-west,south-east,,<1.5,≥1.5,,2026-11-15,survey,medium
+cha-263437129-4,chalkida,263437129,Παπασκιαδά,residential,34.1,north-west,south-east,,<1.5,≥1.5,,2026-11-15,survey,medium
+cha-263437129-5,chalkida,263437129,Παπασκιαδά,residential,35.6,north-west,south-east,,≥1.5,<1.5,,2026-11-15,survey,medium
+cha-263437129-6,chalkida,263437129,Παπασκιαδά,residential,35.6,north-west,south-east,,≥1.5,<1.5,,2026-11-15,survey,medium
+cha-263437129-7,chalkida,263437129,Παπασκιαδά,residential,6.0,north-west,south-east,,,,,2026-11-15,unknown,
+cha-263437129-8,chalkida,263437129,Παπασκιαδά,residential,35.0,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-263437129-9,chalkida,263437129,Παπασκιαδά,residential,35.0,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-263499800-0,chalkida,263499800,Μ. Φριζή,tertiary,50.0,west,east,,,<1.5,,2023-06-13,survey,medium
+cha-263499801-0,chalkida,263499801,Παπαστρατή,tertiary,58.5,north-east,south-west,,<1.5,<1.5,,2021-04-26,survey,medium
+cha-263499801-1,chalkida,263499801,Παπαστρατή,tertiary,58.5,north,south,,<1.5,<1.5,,2021-04-26,survey,medium
+cha-263499801-2,chalkida,263499801,Παπαστρατή,tertiary,58.5,north,south,,<1.5,<1.5,,2021-04-26,survey,medium
+cha-263499801-3,chalkida,263499801,Παπαστρατή,tertiary,58.5,north,south,,<1.5,<1.5,,2021-04-26,survey,medium
+cha-263499801-4,chalkida,263499801,Παπαστρατή,tertiary,58.5,north,south,,<1.5,,,2021-04-26,survey,medium
+cha-263499801-5,chalkida,263499801,Παπαστρατή,tertiary,58.5,north,south,,<1.5,,,2021-04-26,survey,medium
+cha-263499801-6,chalkida,263499801,Παπαστρατή,tertiary,20.3,north,south,,none,,,2021-04-26,survey,medium
+cha-263499801-7,chalkida,263499801,Παπαστρατή,tertiary,42.7,north,south,,≥1.5,,,2021-04-26,survey,medium
+cha-263499801-8,chalkida,263499801,Παπαστρατή,tertiary,42.7,north,south,,≥1.5,<1.5,,2021-04-26,survey,medium
+cha-263499801-9,chalkida,263499801,Παπαστρατή,tertiary,42.7,north,south,,≥1.5,<1.5,,2021-04-26,survey,medium
+cha-263499801-10,chalkida,263499801,Παπαστρατή,tertiary,43.9,north,south,,≥1.5,<1.5,,2021-04-26,survey,medium
+cha-263499801-11,chalkida,263499801,Παπαστρατή,tertiary,43.9,north,south,,≥1.5,<1.5,,2021-04-26,survey,medium
+cha-263501191-0,chalkida,263501191,Σιώκου,tertiary,50.5,south-west,north-east,,<1.5,<1.5,,2023-06-03,survey,medium
+cha-263501191-1,chalkida,263501191,Σιώκου,tertiary,50.5,south-west,north-east,,<1.5,<1.5,,2023-06-03,survey,medium
+cha-263501191-2,chalkida,263501191,Σιώκου,tertiary,43.3,south-west,north-east,,<1.5,<1.5,,2023-06-03,survey,medium
+cha-263501191-3,chalkida,263501191,Σιώκου,tertiary,43.3,south-west,north-east,,<1.5,<1.5,,2023-06-03,survey,medium
+cha-263501191-4,chalkida,263501191,Σιώκου,tertiary,44.9,south-west,north-east,,<1.5,<1.5,,2023-06-03,survey,medium
+cha-263501191-5,chalkida,263501191,Σιώκου,tertiary,49.2,south-west,north-east,,<1.5,<1.5,,2023-06-03,survey,medium
+cha-263501191-6,chalkida,263501191,Σιώκου,tertiary,47.1,south-west,north-east,,<1.5,<1.5,,2023-06-03,survey,medium
+cha-263505534-3,chalkida,263505534,Ωριώνος,residential,36.9,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-263505534-4,chalkida,263505534,Ωριώνος,residential,36.9,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-263505534-5,chalkida,263505534,Ωριώνος,residential,31.5,south,north,,≥1.5,<1.5,,2026-11-15,survey,medium
+cha-263505534-6,chalkida,263505534,Ωριώνος,residential,31.5,south,north,,≥1.5,<1.5,,2026-11-15,survey,medium
+cha-263505534-7,chalkida,263505534,Ωριώνος,residential,46.8,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-263505534-8,chalkida,263505534,Ωριώνος,residential,39.6,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-263511349-0,chalkida,263511349,Τομαρά,residential,44.7,west,east,,none,none,,2023-04-17,survey,medium
+cha-263511349-1,chalkida,263511349,Τομαρά,residential,44.7,west,east,,none,none,,2023-04-17,survey,medium
+cha-263511349-2,chalkida,263511349,Τομαρά,residential,44.7,west,east,,none,none,,2023-04-17,survey,medium
+cha-263511350-0,chalkida,263511350,Αντιόπης,residential,52.3,north-west,south-east,,<1.5,<1.5,,2023-05-03,survey,medium
+cha-263517817-0,chalkida,263517817,Ερμού,pedestrian,18.1,east,west,,≥1.5,,,2019-10-09,survey,medium
+cha-263517817-1,chalkida,263517817,Ερμού,pedestrian,25.8,east,west,,≥1.5,≥1.5,,2019-10-09,survey,medium
+cha-263517818-0,chalkida,263517818,Πανταζή,pedestrian,26.7,west,east,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-263517818-1,chalkida,263517818,Πανταζή,pedestrian,28.8,west,east,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-263519324-0,chalkida,263519324,Νεοπτολέμου,pedestrian,25.6,north-east,south-west,,≥1.5,,,2023-04-20,survey,medium
+cha-263519326-0,chalkida,263519326,Μητροπόλεως,residential,19.1,east,west,,≥1.5,<1.5,,2023-04-20,survey,medium
+cha-263519326-1,chalkida,263519326,Μητροπόλεως,residential,8.6,south-east,north-west,,,,,2023-04-20,unknown,
+cha-263519326-2,chalkida,263519326,Μητροπόλεως,residential,46.7,south-east,north-west,,none,<1.5,,2023-04-20,survey,medium
+cha-263519326-3,chalkida,263519326,Μητροπόλεως,residential,46.7,south-east,north-west,,none,<1.5,,2023-04-20,survey,medium
+cha-263519328-0,chalkida,263519328,Διονύσου,residential,33.2,north,south,,none,none,,2023-04-20,survey,medium
+cha-263519328-1,chalkida,263519328,Διονύσου,residential,33.2,north,south,,none,,,2023-04-20,survey,medium
+cha-263519582-0,chalkida,263519582,Αρτέμιδος,residential,33.6,north,south,,<1.5,<1.5,,2021-09-27,survey,medium
+cha-263519582-1,chalkida,263519582,Αρτέμιδος,residential,33.6,north,south,,<1.5,<1.5,,2021-09-27,survey,medium
+cha-263547102-0,chalkida,263547102,Προμαχώνος,residential,45.2,north,south,,<1.5,,,2022-05-05,survey,medium
+cha-263547102-1,chalkida,263547102,Προμαχώνος,residential,45.2,north,south,,<1.5,<1.5,,2022-05-05,survey,medium
+cha-263547102-2,chalkida,263547102,Προμαχώνος,residential,45.2,north,south,,<1.5,<1.5,,2022-05-05,survey,medium
+cha-263547103-0,chalkida,263547103,Πολιτικών,residential,40.3,north-west,south-east,,none,≥1.5,,2019-09-30,survey,medium
+cha-263549050-0,chalkida,263549050,,pedestrian,36.2,east,west,,,<1.5,,2018-03-11,survey,medium
+cha-266423170-0,chalkida,266423170,Κώτσου,primary,42.3,south-west,north-east,,≥1.5,<1.5,,2025-06-21,survey,medium
+cha-266423172-0,chalkida,266423172,Λιάσκα,tertiary,35.4,east,west,,,≥1.5,,2023-06-24,survey,medium
+cha-336960079-0,chalkida,336960079,Φαβιέρου,residential,7.1,south-west,north-east,,,,,2026-08-06,unknown,
+cha-336960081-0,chalkida,336960081,Τραπεζουντίου,residential,53.1,south,north,,,<1.5,,2018-05-20,survey,medium
+cha-336960082-0,chalkida,336960082,Ισαίου,residential,42.7,east,west,,,≥1.5,,2018-05-21,survey,medium
+cha-336960083-0,chalkida,336960083,Αθανασίου Φίλωνος,residential,33.2,south-east,north-west,,≥1.5,≥1.5,,2026-11-15,survey,medium
+cha-336960084-0,chalkida,336960084,Καραμουρτζούνη,pedestrian,31.8,south-east,north-west,,≥1.5,≥1.5,,2026-11-15,survey,medium
+cha-336960084-1,chalkida,336960084,Καραμουρτζούνη,pedestrian,31.8,south-east,north-west,,≥1.5,≥1.5,,2026-11-15,survey,medium
+cha-336960085-0,chalkida,336960085,Κριεζώτου,pedestrian,10.8,south-west,north-east,,≥1.5,,,2026-10-01,survey,medium
+cha-336960085-1,chalkida,336960085,Κριεζώτου,pedestrian,11.3,south-west,north-east,,≥1.5,≥1.5,,2026-10-01,survey,medium
+cha-336960085-2,chalkida,336960085,Κριεζώτου,pedestrian,16.4,south-west,north-east,,≥1.5,,,2026-10-01,survey,medium
+cha-336960086-0,chalkida,336960086,Κριεζώτου,residential,8.7,west,east,,,,,2025-06-23,unknown,
+cha-336960087-0,chalkida,336960087,Κριεζώτου,pedestrian,22.4,south-west,north-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-354901304-0,chalkida,354901304,Λιάσκα,tertiary,51.4,east,west,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-354901304-1,chalkida,354901304,Λιάσκα,tertiary,51.4,east,west,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-354901304-2,chalkida,354901304,Λιάσκα,tertiary,51.4,east,west,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-358273220-0,chalkida,358273220,Ν. Καραγιάννη,tertiary,40.1,east,west,,≥1.5,≥1.5,,2022-05-05,survey,medium
+cha-358273220-1,chalkida,358273220,Ν. Καραγιάννη,tertiary,40.1,east,west,,≥1.5,≥1.5,,2022-05-05,survey,medium
+cha-358273221-0,chalkida,358273221,Ερωτόκριτου,residential,30.6,north,south,,<1.5,<1.5,,2018-05-05,survey,medium
+cha-358273221-1,chalkida,358273221,Ερωτόκριτου,residential,30.6,north,south,,<1.5,<1.5,,2018-05-05,survey,medium
+cha-372181534-0,chalkida,372181534,Λιάσκα,primary,23.8,south-east,north-west,,≥1.5,≥1.5,,2025-06-21,survey,medium
+cha-372181534-1,chalkida,372181534,Λιάσκα,primary,28.6,east,west,,≥1.5,≥1.5,,2025-06-21,survey,medium
+cha-372181534-2,chalkida,372181534,Λιάσκα,primary,7.5,east,west,,,,,2025-06-21,unknown,
+cha-372181535-0,chalkida,372181535,Παίδων,pedestrian,40.7,east,west,,,,,2020-02-16,unknown,
+cha-372181535-1,chalkida,372181535,Παίδων,pedestrian,40.7,east,west,,<1.5,,,2020-02-16,survey,medium
+cha-406160690-0,chalkida,406160690,,living_street,37.4,east,west,,<1.5,≥1.5,,2018-03-11,survey,medium
+cha-406160693-0,chalkida,406160693,Μαργαρίτη,living_street,34.5,south,north,,<1.5,none,,2017-12-14,survey,medium
+cha-406160694-0,chalkida,406160694,Μαυρομιχάλη Ηλ.,residential,37.4,east,west,,none,none,,2018-04-28,survey,medium
+cha-422461044-0,chalkida,422461044,Αβάντων,pedestrian,42.2,north-west,south-east,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-422461045-0,chalkida,422461045,Κριεζώτου,tertiary,52.9,south-west,north-east,,≥1.5,≥1.5,,2020-08-31,survey,medium
+cha-422461046-0,chalkida,422461046,Καραμουτζούνη,tertiary,24.0,south-east,north-west,,,≥1.5,,2021-10-22,survey,medium
+cha-422461046-1,chalkida,422461046,Καραμουτζούνη,tertiary,5.7,south-east,north-west,,,,,2021-10-22,unknown,
+cha-422461046-2,chalkida,422461046,Καραμουτζούνη,tertiary,7.5,south-east,north-west,,,,,2021-10-22,unknown,
+cha-422461046-3,chalkida,422461046,Καραμουτζούνη,tertiary,27.6,south-east,north-west,,<1.5,,,2021-10-22,survey,medium
+cha-422461046-4,chalkida,422461046,Καραμουτζούνη,tertiary,25.9,south-east,north-west,,<1.5,≥1.5,,2021-10-22,survey,medium
+cha-422461046-5,chalkida,422461046,Καραμουτζούνη,tertiary,20.1,south-east,north-west,,<1.5,≥1.5,,2021-10-22,survey,medium
+cha-422461046-6,chalkida,422461046,Καραμουτζούνη,tertiary,3.2,south-east,north-west,,,,,2021-10-22,unknown,
+cha-422461046-7,chalkida,422461046,Καραμουτζούνη,tertiary,29.2,south-east,north-west,,<1.5,≥1.5,,2021-10-22,survey,medium
+cha-422461046-8,chalkida,422461046,Καραμουτζούνη,tertiary,32.0,south-east,north-west,,<1.5,≥1.5,,2021-10-22,survey,medium
+cha-422464498-0,chalkida,422464498,Τζιαρντίνι,pedestrian,53.3,west,east,,,,,2024-11-13,unknown,
+cha-422464498-1,chalkida,422464498,Τζιαρντίνι,pedestrian,53.3,west,east,,,,,2024-11-13,unknown,
+cha-422464498-2,chalkida,422464498,Τζιαρντίνι,pedestrian,53.3,west,east,,,,,2024-11-13,unknown,
+cha-463568076-0,chalkida,463568076,Αθηνάς,residential,23.6,west,east,,<1.5,<1.5,,2025-10-24,survey,medium
+cha-463568076-1,chalkida,463568076,Αθηνάς,residential,43.3,north,south,,<1.5,<1.5,,2025-10-24,survey,medium
+cha-463568077-0,chalkida,463568077,,pedestrian,53.7,south-west,north-east,,≥1.5,≥1.5,,2018-08-28,survey,medium
+cha-463568079-0,chalkida,463568079,Ερμού,pedestrian,24.6,north-east,south-west,,≥1.5,≥1.5,,2021-03-26,survey,medium
+cha-463568080-0,chalkida,463568080,,pedestrian,30.0,north-east,south-west,,≥1.5,≥1.5,,2021-03-26,survey,medium
+cha-463568082-0,chalkida,463568082,,pedestrian,18.6,south,north,,,,,2021-03-26,unknown,
+cha-463568083-0,chalkida,463568083,,pedestrian,59.5,west,east,,,≥1.5,,2024-11-13,survey,medium
+cha-463568083-1,chalkida,463568083,,pedestrian,59.5,west,east,,,≥1.5,,2024-11-13,survey,medium
+cha-463568084-0,chalkida,463568084,,pedestrian,30.9,west,east,,,≥1.5,,2021-03-26,survey,medium
+cha-463568084-1,chalkida,463568084,,pedestrian,30.9,west,east,,,≥1.5,,2021-03-26,survey,medium
+cha-519466164-0,chalkida,519466164,,unclassified,21.7,north,south,,,<1.5,,2021-03-02,survey,medium
+cha-520882357-0,chalkida,520882357,,residential,53.8,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-544668226-0,chalkida,544668226,Παπαναστασίου,residential,27.5,south-east,north-west,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-544668226-1,chalkida,544668226,Παπαναστασίου,residential,17.5,south-east,north-west,,,<1.5,,2023-08-31,survey,medium
+cha-544668226-2,chalkida,544668226,Παπαναστασίου,residential,8.6,south-east,north-west,,,,,2023-08-31,unknown,
+cha-544668226-3,chalkida,544668226,Παπαναστασίου,residential,36.5,south-east,north-west,,≥1.5,≥1.5,,2023-08-31,survey,medium
+cha-544668226-4,chalkida,544668226,Παπαναστασίου,residential,42.6,south-east,north-west,,<1.5,≥1.5,,2023-08-31,survey,medium
+cha-544668226-5,chalkida,544668226,Παπαναστασίου,residential,52.8,south-east,north-west,,<1.5,≥1.5,,2023-08-31,survey,medium
+cha-544668227-0,chalkida,544668227,Κριεζώτου,pedestrian,49.3,south-west,north-east,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-544668227-1,chalkida,544668227,Κριεζώτου,pedestrian,31.9,south-west,north-east,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-544668227-2,chalkida,544668227,Κριεζώτου,pedestrian,31.9,south-west,north-east,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-544673951-0,chalkida,544673951,Παπαλουκά,residential,6.2,south,north,,,,,2023-06-03,unknown,
+cha-544673952-0,chalkida,544673952,Παπαλουκά,pedestrian,12.3,south,north,,,,,2023-06-03,unknown,
+cha-544673952-1,chalkida,544673952,Παπαλουκά,pedestrian,14.2,south,north,,,≥1.5,,2023-06-03,survey,medium
+cha-544673952-2,chalkida,544673952,Παπαλουκά,pedestrian,4.7,south,north,,,,,2023-06-03,unknown,
+cha-544673952-3,chalkida,544673952,Παπαλουκά,pedestrian,21.1,south,north,,≥1.5,≥1.5,,2023-06-03,survey,medium
+cha-544673952-4,chalkida,544673952,Παπαλουκά,pedestrian,15.5,south,north,,,,,2023-06-03,unknown,
+cha-544673953-0,chalkida,544673953,,pedestrian,22.8,north-east,south-west,,,,,2024-10-25,unknown,
+cha-544897249-0,chalkida,544897249,,pedestrian,29.1,west,east,,,<1.5,,2018-03-11,survey,medium
+cha-544897249-1,chalkida,544897249,,pedestrian,11.5,west,east,,,<1.5,,2018-03-11,survey,medium
+cha-544897388-0,chalkida,544897388,,pedestrian,15.5,east,west,,<1.5,≥1.5,,2018-03-11,survey,medium
+cha-544897634-0,chalkida,544897634,Ανδρούτσου,residential,28.8,east,west,,<1.5,<1.5,,2019-08-17,survey,medium
+cha-544898499-0,chalkida,544898499,,residential,12.2,south,north,,<1.5,,,2023-06-13,survey,medium
+cha-545367806-0,chalkida,545367806,,steps,5.6,north-east,south-west,,,,,2023-04-25,unknown,
+cha-545951298-0,chalkida,545951298,Λιάσκα,tertiary,24.0,north-west,south-east,,,≥1.5,,2021-10-22,survey,medium
+cha-545951299-0,chalkida,545951299,,tertiary,10.7,north-west,south-east,,,,,2023-06-24,unknown,
+cha-545951300-0,chalkida,545951300,,primary,9.4,south,north,,,≥1.5,,2026-02-19,survey,medium
+cha-545951300-1,chalkida,545951300,,primary,29.1,south,north,,,≥1.5,,2026-02-19,survey,medium
+cha-545951301-0,chalkida,545951301,Αγγελή Γοβιού,primary,26.2,south-east,north-west,,≥1.5,,,2025-06-21,survey,medium
+cha-545951825-0,chalkida,545951825,Κωνσταντίνου Καραμανλή,primary,48.1,south,north,,<1.5,<1.5,,2025-08-06,survey,medium
+cha-545951825-1,chalkida,545951825,Κωνσταντίνου Καραμανλή,primary,48.1,south,north,,<1.5,<1.5,,2025-08-06,survey,medium
+cha-545951825-2,chalkida,545951825,Κωνσταντίνου Καραμανλή,primary,48.1,south,north,,<1.5,<1.5,,2025-08-06,survey,medium
+cha-545951825-3,chalkida,545951825,Κωνσταντίνου Καραμανλή,primary,48.1,south,north,,<1.5,<1.5,,2025-08-06,survey,medium
+cha-545951825-4,chalkida,545951825,Κωνσταντίνου Καραμανλή,primary,48.1,south,north,,<1.5,<1.5,,2025-08-06,survey,medium
+cha-545957326-0,chalkida,545957326,Βουδούρη,pedestrian,20.2,south-east,north-west,,≥1.5,,,2019-08-07,survey,medium
+cha-545957327-0,chalkida,545957327,Βουδούρη,pedestrian,49.7,south-west,north-east,,≥1.5,≥1.5,,2026-02-19,survey,medium
+cha-545957327-1,chalkida,545957327,Βουδούρη,pedestrian,59.3,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-545957327-2,chalkida,545957327,Βουδούρη,pedestrian,50.7,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-545957327-3,chalkida,545957327,Βουδούρη,pedestrian,53.1,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-545957327-4,chalkida,545957327,Βουδούρη,pedestrian,36.0,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-545957327-5,chalkida,545957327,Βουδούρη,pedestrian,36.0,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-545957327-6,chalkida,545957327,Βουδούρη,pedestrian,54.1,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-545957327-7,chalkida,545957327,Βουδούρη,pedestrian,40.8,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-545957327-8,chalkida,545957327,Βουδούρη,pedestrian,40.8,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-545957327-9,chalkida,545957327,Βουδούρη,pedestrian,16.7,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-545957327-10,chalkida,545957327,Βουδούρη,pedestrian,45.3,north-west,south-east,,,≥1.5,,2026-02-19,survey,medium
+cha-546136175-0,chalkida,546136175,,primary,12.2,north-east,south-west,,,,,2026-09-02,unknown,
+cha-546136176-0,chalkida,546136176,,primary,7.3,north-east,south-west,,,,,2025-06-21,unknown,
+cha-546136177-0,chalkida,546136177,,primary,14.0,south,north,,,≥1.5,,2025-06-21,survey,medium
+cha-546826659-0,chalkida,546826659,Κάλλια,residential,45.5,south-west,north-east,,<1.5,none,,2018-05-05,survey,medium
+cha-546826660-0,chalkida,546826660,Τραπεζουντίου,residential,47.0,south-west,north-east,,<1.5,<1.5,,2021-10-22,survey,medium
+cha-546826661-0,chalkida,546826661,Δούνα,residential,39.7,south-west,north-east,,<1.5,<1.5,,2018-05-05,survey,medium
+cha-546826662-0,chalkida,546826662,,pedestrian,38.8,south-west,north-east,,≥1.5,≥1.5,,2021-03-26,survey,medium
+cha-546931973-0,chalkida,546931973,,residential,30.5,east,west,,none,none,,2018-04-28,survey,medium
+cha-546931973-1,chalkida,546931973,,residential,30.5,east,west,,none,none,,2018-04-28,survey,medium
+cha-547158779-0,chalkida,547158779,,pedestrian,46.6,south-west,north-east,,,,,2018-03-15,unknown,
+cha-555997805-0,chalkida,555997805,,pedestrian,35.2,south,north,,≥1.5,≥1.5,,2020-04-29,survey,medium
+cha-555997805-1,chalkida,555997805,,pedestrian,25.5,south,north,,≥1.5,≥1.5,,2020-04-29,survey,medium
+cha-555997805-2,chalkida,555997805,,pedestrian,40.8,south,north,,≥1.5,≥1.5,,2020-04-29,survey,medium
+cha-555999833-0,chalkida,555999833,,pedestrian,7.1,west,east,,,,,2020-07-14,unknown,
+cha-555999833-1,chalkida,555999833,,pedestrian,10.8,west,east,,,,,2020-07-14,unknown,
+cha-555999989-0,chalkida,555999989,,pedestrian,5.8,east,west,,,,,2019-09-16,unknown,
+cha-556355783-0,chalkida,556355783,,pedestrian,6.2,north-east,south-west,,,,,2026-11-15,unknown,
+cha-556359108-0,chalkida,556359108,,residential,41.7,west,east,,,<1.5,,2020-08-31,survey,medium
+cha-556793889-0,chalkida,556793889,,pedestrian,32.5,east,west,,,,,2018-03-11,unknown,
+cha-556793889-1,chalkida,556793889,,pedestrian,8.5,east,west,,,,,2018-03-11,unknown,
+cha-556793889-2,chalkida,556793889,,pedestrian,17.1,east,west,,,,,2018-03-11,unknown,
+cha-556793890-0,chalkida,556793890,,pedestrian,21.3,north,south,,,,,2018-01-29,unknown,
+cha-557323090-0,chalkida,557323090,Κάτω Πύλης,pedestrian,21.7,south-west,north-east,,,,,2021-07-20,unknown,
+cha-557323090-1,chalkida,557323090,Κάτω Πύλης,pedestrian,10.8,south-west,north-east,,,,,2021-07-20,unknown,
+cha-558652305-0,chalkida,558652305,,pedestrian,7.2,west,east,,,,,2020-07-14,unknown,
+cha-558652305-1,chalkida,558652305,,pedestrian,5.2,north,south,,,,,2020-07-14,unknown,
+cha-558652305-2,chalkida,558652305,,pedestrian,8.5,east,west,,,,,2020-07-14,unknown,
+cha-558652305-3,chalkida,558652305,,pedestrian,6.3,south,north,,,,,2020-07-14,unknown,
+cha-558652308-0,chalkida,558652308,,pedestrian,14.9,south,north,,,,,2020-07-14,unknown,
+cha-558652308-1,chalkida,558652308,,pedestrian,18.7,east,west,,,,,2020-07-14,unknown,
+cha-558652308-2,chalkida,558652308,,pedestrian,17.1,north,south,,,,,2020-07-14,unknown,
+cha-558652308-3,chalkida,558652308,,pedestrian,21.3,west,east,,,,,2020-07-14,unknown,
+cha-558652311-0,chalkida,558652311,,pedestrian,13.5,north-west,south-east,,,,,2020-07-14,unknown,
+cha-558652311-1,chalkida,558652311,,pedestrian,7.2,north-west,south-east,,,,,2020-07-14,unknown,
+cha-558652317-0,chalkida,558652317,,pedestrian,7.2,south-west,north-east,,,,,2020-07-14,unknown,
+cha-558653228-0,chalkida,558653228,,pedestrian,21.4,west,east,,,,,2019-09-16,unknown,
+cha-558653228-1,chalkida,558653228,,pedestrian,27.5,west,east,,,,,2019-09-16,unknown,
+cha-558666412-0,chalkida,558666412,,residential,4.4,north,south,,,,,2018-02-05,unknown,
+cha-560600685-0,chalkida,560600685,Παπαλουκά,residential,46.3,south,north,,<1.5,<1.5,,2023-05-07,survey,medium
+cha-560600685-1,chalkida,560600685,Παπαλουκά,residential,38.2,south,north,,<1.5,<1.5,,2023-05-07,survey,medium
+cha-561553992-0,chalkida,561553992,,pedestrian,24.0,east,west,,,,,2020-04-26,unknown,
+cha-561553993-0,chalkida,561553993,,pedestrian,7.3,south-west,north-east,,,,,2019-08-07,unknown,
+cha-561553993-1,chalkida,561553993,,pedestrian,9.1,east,west,,,,,2019-08-07,unknown,
+cha-561553993-2,chalkida,561553993,,pedestrian,8.7,north,south,,,,,2019-08-07,unknown,
+cha-561553994-0,chalkida,561553994,,pedestrian,22.0,north,south,,,≥1.5,,2019-08-07,survey,medium
+cha-561553995-0,chalkida,561553995,,pedestrian,3.7,south-east,north-west,,,,,2019-08-07,unknown,
+cha-561553995-1,chalkida,561553995,,pedestrian,6.5,north,south,,,,,2019-08-07,unknown,
+cha-561553996-0,chalkida,561553996,,pedestrian,15.7,south,north,,,,,2019-08-07,unknown,
+cha-561553997-0,chalkida,561553997,,pedestrian,12.8,north-east,south-west,,,,,2019-08-07,unknown,
+cha-561553998-0,chalkida,561553998,,pedestrian,9.8,north-west,south-east,,,,,2020-04-26,unknown,
+cha-561553998-1,chalkida,561553998,,pedestrian,5.0,north-west,south-east,,,,,2020-04-26,unknown,
+cha-561553998-2,chalkida,561553998,,pedestrian,10.1,north-west,south-east,,,,,2020-04-26,unknown,
+cha-561553999-0,chalkida,561553999,,pedestrian,28.9,south-west,north-east,,,,,2019-08-07,unknown,
+cha-561554000-0,chalkida,561554000,,pedestrian,4.1,south-west,north-east,,,,,2019-08-07,unknown,
+cha-561554000-1,chalkida,561554000,,pedestrian,9.0,north-east,south-west,,,,,2019-08-07,unknown,
+cha-563504496-0,chalkida,563504496,,pedestrian,15.6,north,south,,,,,2020-04-29,unknown,
+cha-563504496-1,chalkida,563504496,,pedestrian,24.5,north,south,,,,,2020-04-29,unknown,
+cha-563504496-2,chalkida,563504496,,pedestrian,25.5,north,south,,,,,2020-04-29,unknown,
+cha-563504496-3,chalkida,563504496,,pedestrian,17.8,north,south,,,,,2020-04-29,unknown,
+cha-564077640-0,chalkida,564077640,Δούνα,residential,24.8,west,east,,<1.5,<1.5,,2018-05-20,survey,medium
+cha-564077640-1,chalkida,564077640,Δούνα,residential,52.7,south-west,north-east,,<1.5,<1.5,,2018-05-20,survey,medium
+cha-564705017-0,chalkida,564705017,Κάτω Πύλης,pedestrian,11.7,north-east,south-west,,,,,2019-08-17,unknown,
+cha-564706582-0,chalkida,564706582,,pedestrian,31.6,north-west,south-east,,,,,2022-02-26,unknown,
+cha-564706582-1,chalkida,564706582,,pedestrian,7.7,north-west,south-east,,,,,2022-02-26,unknown,
+cha-564706582-2,chalkida,564706582,,pedestrian,18.2,north-west,south-east,,,,,2022-02-26,unknown,
+cha-564706584-0,chalkida,564706584,,pedestrian,33.1,north-west,south-east,,<1.5,,,2019-08-07,survey,medium
+cha-564706588-0,chalkida,564706588,,pedestrian,29.8,north-west,south-east,,<1.5,,,2020-04-26,survey,medium
+cha-564706590-0,chalkida,564706590,,pedestrian,13.9,north,south,,,,,2022-02-26,unknown,
+cha-566232763-0,chalkida,566232763,,pedestrian,20.2,south-west,north-east,,,<1.5,,2020-04-26,survey,medium
+cha-568388022-0,chalkida,568388022,Καλογεροπούλου,primary,15.0,north-west,south-east,,,,,2025-06-21,unknown,
+cha-568388022-1,chalkida,568388022,Καλογεροπούλου,primary,38.1,north-west,south-east,,≥1.5,≥1.5,,2025-06-21,survey,medium
+cha-568594945-0,chalkida,568594945,,pedestrian,18.5,south,north,,,,,2018-03-11,unknown,
+cha-569781983-0,chalkida,569781983,Βουδούρη,pedestrian,18.2,east,west,,≥1.5,,,2026-09-02,survey,medium
+cha-569781984-0,chalkida,569781984,,steps,4.5,south-east,north-west,,,,,2021-10-22,unknown,
+cha-569782385-0,chalkida,569782385,Νεοφύτου Λουκά,secondary,49.4,north-west,south-east,,<1.5,none,,2026-11-15,survey,medium
+cha-569782385-1,chalkida,569782385,Νεοφύτου Λουκά,secondary,49.4,north-west,south-east,,<1.5,none,,2026-11-15,survey,medium
+cha-569782385-2,chalkida,569782385,Νεοφύτου Λουκά,secondary,49.2,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-569782385-3,chalkida,569782385,Νεοφύτου Λουκά,secondary,18.0,north-west,south-east,,,<1.5,,2026-11-15,survey,medium
+cha-569782385-4,chalkida,569782385,Νεοφύτου Λουκά,secondary,3.4,north-west,south-east,,,,,2026-11-15,unknown,
+cha-569782385-5,chalkida,569782385,Νεοφύτου Λουκά,secondary,29.0,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-569782385-6,chalkida,569782385,Νεοφύτου Λουκά,secondary,49.8,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-569782385-7,chalkida,569782385,Νεοφύτου Λουκά,secondary,49.8,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-569782385-8,chalkida,569782385,Νεοφύτου Λουκά,secondary,9.5,north-west,south-east,,,<1.5,,2026-11-15,survey,medium
+cha-569782385-9,chalkida,569782385,Νεοφύτου Λουκά,secondary,25.7,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-569782385-10,chalkida,569782385,Νεοφύτου Λουκά,secondary,6.0,north-west,south-east,,,,,2026-11-15,unknown,
+cha-569782385-11,chalkida,569782385,Νεοφύτου Λουκά,secondary,53.8,north-west,south-east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-569782385-12,chalkida,569782385,Νεοφύτου Λουκά,secondary,53.8,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-569782385-13,chalkida,569782385,Νεοφύτου Λουκά,secondary,40.5,west,east,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-569782385-14,chalkida,569782385,Νεοφύτου Λουκά,secondary,37.9,west,east,,≥1.5,none,,2026-11-15,survey,medium
+cha-569782385-15,chalkida,569782385,Νεοφύτου Λουκά,secondary,37.9,north-west,south-east,,≥1.5,none,,2026-11-15,survey,medium
+cha-569782385-16,chalkida,569782385,Νεοφύτου Λουκά,secondary,44.3,north-west,south-east,,<1.5,none,,2026-11-15,survey,medium
+cha-569782385-17,chalkida,569782385,Νεοφύτου Λουκά,secondary,52.4,north-west,south-east,,≥1.5,<1.5,,2026-11-15,survey,medium
+cha-570566702-0,chalkida,570566702,Σ. Καπνίση,residential,59.9,north-west,south-east,,none,none,,2021-02-02,survey,medium
+cha-570566835-0,chalkida,570566835,,pedestrian,10.5,east,west,,,,,2025-06-21,unknown,
+cha-570566837-0,chalkida,570566837,,pedestrian,6.4,south-east,north-west,,,,,2018-03-18,unknown,
+cha-572766791-0,chalkida,572766791,,pedestrian,11.5,north-west,south-east,,,,,2026-11-15,unknown,
+cha-579747332-0,chalkida,579747332,Βουδούρη,pedestrian,20.5,west,east,,,≥1.5,,2025-06-23,survey,medium
+cha-579747332-1,chalkida,579747332,Βουδούρη,pedestrian,26.1,north,south,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-585784075-0,chalkida,585784075,,pedestrian,16.2,east,west,,<1.5,<1.5,,2018-05-04,survey,medium
+cha-585791076-0,chalkida,585791076,Κάλλια,pedestrian,14.7,south-west,north-east,,,,,2018-05-05,unknown,
+cha-585791077-0,chalkida,585791077,Τραπεζούντος,pedestrian,15.7,south-west,north-east,,<1.5,<1.5,,2018-05-05,survey,medium
+cha-585791078-0,chalkida,585791078,Δούνα,pedestrian,14.9,south-west,north-east,,<1.5,,,2018-05-05,survey,medium
+cha-587831743-0,chalkida,587831743,Β. Κουκούλη,residential,37.8,north,south,,<1.5,none,,2023-04-20,survey,medium
+cha-587831743-1,chalkida,587831743,Β. Κουκούλη,residential,37.8,north,south,,<1.5,none,,2023-04-20,survey,medium
+cha-587837890-0,chalkida,587837890,Κριεζή,residential,35.0,north-east,south-west,,<1.5,<1.5,,2025-03-14,survey,medium
+cha-587837890-1,chalkida,587837890,Κριεζή,residential,35.0,north-east,south-west,,<1.5,<1.5,,2025-03-14,survey,medium
+cha-587838098-0,chalkida,587838098,Κριεζή,residential,46.2,north-east,south-west,,<1.5,<1.5,,2025-12-28,survey,medium
+cha-589045519-0,chalkida,589045519,Μπαλαλαίων,residential,30.3,south-west,north-east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-589045519-1,chalkida,589045519,Μπαλαλαίων,residential,33.1,south-west,north-east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-589045519-2,chalkida,589045519,Μπαλαλαίων,residential,33.1,south-west,north-east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-589045519-3,chalkida,589045519,Μπαλαλαίων,residential,43.8,south-west,north-east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-589045519-4,chalkida,589045519,Μπαλαλαίων,residential,15.1,south-west,north-east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-589045519-5,chalkida,589045519,Μπαλαλαίων,residential,34.2,south-west,north-east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-589046176-0,chalkida,589046176,Χατζόπουλου Παναγιώτη,residential,14.5,west,east,,,<1.5,,2024-03-19,survey,medium
+cha-589046176-1,chalkida,589046176,Χατζόπουλου Παναγιώτη,residential,15.6,west,east,,,<1.5,,2024-03-19,survey,medium
+cha-589046176-2,chalkida,589046176,Χατζόπουλου Παναγιώτη,residential,12.3,south-west,north-east,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-589046176-3,chalkida,589046176,Χατζόπουλου Παναγιώτη,residential,34.4,west,east,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-589046176-4,chalkida,589046176,Χατζόπουλου Παναγιώτη,residential,42.9,west,east,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-589046176-5,chalkida,589046176,Χατζόπουλου Παναγιώτη,residential,42.9,west,east,,<1.5,<1.5,,2024-03-19,survey,medium
+cha-589046280-0,chalkida,589046280,Ωριώνος,residential,53.6,north-east,south-west,,<1.5,<1.5,,2022-05-05,survey,medium
+cha-589046280-1,chalkida,589046280,Ωριώνος,residential,53.6,north,south,,<1.5,<1.5,,2022-05-05,survey,medium
+cha-589046322-0,chalkida,589046322,Ωριώνος,residential,45.2,north,south,,none,<1.5,,2023-08-31,survey,medium
+cha-589046322-1,chalkida,589046322,Ωριώνος,residential,45.2,north,south,,none,<1.5,,2023-08-31,survey,medium
+cha-589046868-0,chalkida,589046868,Ιωάννου Πήλικα,tertiary,49.5,east,west,,<1.5,<1.5,,2021-08-08,survey,medium
+cha-589046868-1,chalkida,589046868,Ιωάννου Πήλικα,tertiary,45.9,east,west,,<1.5,≥1.5,,2021-08-08,survey,medium
+cha-589046868-2,chalkida,589046868,Ιωάννου Πήλικα,tertiary,46.2,east,west,,<1.5,<1.5,,2021-08-08,survey,medium
+cha-589046868-3,chalkida,589046868,Ιωάννου Πήλικα,tertiary,35.6,east,west,,≥1.5,<1.5,,2021-08-08,survey,medium
+cha-589046868-4,chalkida,589046868,Ιωάννου Πήλικα,tertiary,55.1,east,west,,≥1.5,<1.5,,2021-08-08,survey,medium
+cha-589759906-0,chalkida,589759906,Τραπεζουντίου,residential,54.3,north-east,south-west,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-589759906-1,chalkida,589759906,Τραπεζουντίου,residential,21.9,north,south,,<1.5,<1.5,,2026-10-01,survey,medium
+cha-589759907-0,chalkida,589759907,,residential,56.2,west,east,,,,,2018-05-21,unknown,
+cha-590885935-0,chalkida,590885935,,pedestrian,27.2,north,south,,,,,2018-05-25,unknown,
+cha-590885935-1,chalkida,590885935,,pedestrian,7.9,west,east,,,,,2018-05-25,unknown,
+cha-590885936-0,chalkida,590885936,,pedestrian,21.7,north,south,,,,,2018-05-25,unknown,
+cha-590885937-0,chalkida,590885937,,pedestrian,7.5,west,east,,,,,2018-05-25,unknown,
+cha-590885938-0,chalkida,590885938,,pedestrian,6.3,north-west,south-east,,,,,2018-05-25,unknown,
+cha-590885946-0,chalkida,590885946,,pedestrian,38.2,north,south,,<1.5,<1.5,,2018-05-25,survey,medium
+cha-593517696-4,chalkida,593517696,,pedestrian,51.0,north-west,south-east,,≥1.5,,,2026-02-19,survey,medium
+cha-593517698-0,chalkida,593517698,,steps,3.1,north-west,south-east,,,,,2018-06-03,unknown,
+cha-593517699-0,chalkida,593517699,,pedestrian,10.6,south-west,north-east,,,,,2018-06-03,unknown,
+cha-597031185-0,chalkida,597031185,,pedestrian,20.5,north-east,south-west,,≥1.5,,,2018-06-12,survey,medium
+cha-597031185-1,chalkida,597031185,,pedestrian,18.8,north-east,south-west,,≥1.5,,,2018-06-12,survey,medium
+cha-597031185-2,chalkida,597031185,,pedestrian,17.6,north-east,south-west,,≥1.5,,,2018-06-12,survey,medium
+cha-597031186-0,chalkida,597031186,,pedestrian,21.2,north-east,south-west,,,≥1.5,,2018-06-12,survey,medium
+cha-597031186-1,chalkida,597031186,,pedestrian,19.7,north-east,south-west,,,≥1.5,,2018-06-12,survey,medium
+cha-597031186-2,chalkida,597031186,,pedestrian,16.4,north-east,south-west,,,≥1.5,,2018-06-12,survey,medium
+cha-597031187-0,chalkida,597031187,,pedestrian,8.9,south-east,north-west,,,,,2023-04-20,unknown,
+cha-597031188-0,chalkida,597031188,,pedestrian,9.2,south-east,north-west,,,,,2023-09-09,unknown,
+cha-597031497-0,chalkida,597031497,,pedestrian,7.0,west,east,,,,,2019-08-07,unknown,
+cha-597031497-1,chalkida,597031497,,pedestrian,4.1,north,south,,,,,2019-08-07,unknown,
+cha-597031497-2,chalkida,597031497,,pedestrian,5.3,north,south,,,,,2019-08-07,unknown,
+cha-597031497-3,chalkida,597031497,,pedestrian,8.3,east,west,,,,,2019-08-07,unknown,
+cha-597031498-0,chalkida,597031498,,pedestrian,4.2,west,east,,,,,2019-08-07,unknown,
+cha-597031498-1,chalkida,597031498,,pedestrian,11.0,north,south,,,,,2019-08-07,unknown,
+cha-597031499-0,chalkida,597031499,,pedestrian,13.3,south,north,,,,,2019-08-07,unknown,
+cha-597031500-0,chalkida,597031500,,pedestrian,12.1,south-east,north-west,,,,,2019-08-07,unknown,
+cha-597031501-0,chalkida,597031501,,pedestrian,22.2,north-west,south-east,,,,,2019-08-07,unknown,
+cha-605749535-0,chalkida,605749535,,pedestrian,4.7,east,west,,,,,2018-07-06,unknown,
+cha-608363773-0,chalkida,608363773,,pedestrian,10.7,east,west,,,,,2019-09-16,unknown,
+cha-608363774-0,chalkida,608363774,,pedestrian,19.6,east,west,,,,,2021-04-21,unknown,
+cha-660609875-0,chalkida,660609875,Λιάσκα,tertiary,31.0,east,west,,≥1.5,,,2023-06-24,survey,medium
+cha-660609875-1,chalkida,660609875,Λιάσκα,tertiary,19.9,east,west,,≥1.5,,,2023-06-24,survey,medium
+cha-663776388-0,chalkida,663776388,Παπαναστασίου,primary,35.7,south-east,north-west,,,≥1.5,,2026-11-15,survey,medium
+cha-663776388-1,chalkida,663776388,Παπαναστασίου,primary,35.7,south-east,north-west,,,≥1.5,,2026-11-15,survey,medium
+cha-663776389-0,chalkida,663776389,Παπαναστασίου,primary,8.3,east,west,,,,,2026-11-15,unknown,
+cha-663776390-0,chalkida,663776390,Ελευθερίου Βενιζέλου,primary,47.9,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-663776390-1,chalkida,663776390,Ελευθερίου Βενιζέλου,primary,47.9,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-663776390-2,chalkida,663776390,Ελευθερίου Βενιζέλου,primary,41.8,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-663776390-3,chalkida,663776390,Ελευθερίου Βενιζέλου,primary,41.8,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-663776393-0,chalkida,663776393,Ελευθερίου Βενιζέλου,primary,15.1,north-east,south-west,,,,,2026-11-15,unknown,
+cha-663776393-1,chalkida,663776393,Ελευθερίου Βενιζέλου,primary,39.4,north-east,south-west,,,<1.5,,2026-11-15,survey,medium
+cha-663776393-2,chalkida,663776393,Ελευθερίου Βενιζέλου,primary,39.4,north-east,south-west,,,,,2026-11-15,unknown,
+cha-663786062-0,chalkida,663786062,Βελισσαρίου,residential,35.0,south-east,north-west,,<1.5,≥1.5,,2019-10-24,survey,medium
+cha-663786062-1,chalkida,663786062,Βελισσαρίου,residential,35.0,south-east,north-west,,<1.5,≥1.5,,2019-10-24,survey,medium
+cha-673511444-0,chalkida,673511444,,pedestrian,7.2,north-east,south-west,,,,,2020-07-14,unknown,
+cha-673511444-1,chalkida,673511444,,pedestrian,20.2,north-east,south-west,,,,,2020-07-14,unknown,
+cha-677336592-0,chalkida,677336592,,pedestrian,26.1,north,south,,,,,2023-08-20,unknown,
+cha-677336641-0,chalkida,677336641,,pedestrian,12.1,north,south,,,,,2023-08-20,unknown,
+cha-677336642-0,chalkida,677336642,,pedestrian,13.8,east,west,,,,,2023-08-20,unknown,
+cha-677336642-1,chalkida,677336642,,pedestrian,22.6,south-west,north-east,,,,,2023-08-20,unknown,
+cha-677336643-0,chalkida,677336643,,pedestrian,17.7,south,north,,,,,2023-08-20,unknown,
+cha-677336643-1,chalkida,677336643,,pedestrian,30.8,south,north,,,,,2023-08-20,unknown,
+cha-677336643-2,chalkida,677336643,,pedestrian,13.7,south,north,,,,,2023-08-20,unknown,
+cha-677336644-0,chalkida,677336644,,pedestrian,18.6,south-east,north-west,,,,,2023-08-20,unknown,
+cha-677336648-0,chalkida,677336648,,pedestrian,37.5,north,south,,,,,2023-08-20,unknown,
+cha-680542483-0,chalkida,680542483,,steps,24.5,south,north,,,,,2025-05-10,unknown,
+cha-689114079-0,chalkida,689114079,Κώτσου,primary,48.1,north,south,,<1.5,<1.5,,2025-08-01,survey,medium
+cha-689114079-1,chalkida,689114079,Κώτσου,primary,15.8,north,south,,<1.5,<1.5,,2025-08-01,survey,medium
+cha-689114079-2,chalkida,689114079,Κώτσου,primary,17.6,north,south,,<1.5,<1.5,,2025-08-01,survey,medium
+cha-689114079-3,chalkida,689114079,Κώτσου,primary,7.9,north,south,,,,,2025-08-01,unknown,
+cha-689114079-4,chalkida,689114079,Κώτσου,primary,40.1,north,south,,<1.5,<1.5,,2025-08-01,survey,medium
+cha-689114079-5,chalkida,689114079,Κώτσου,primary,36.7,north,south,,<1.5,<1.5,,2025-08-01,survey,medium
+cha-689114079-6,chalkida,689114079,Κώτσου,primary,37.9,north,south,,<1.5,<1.5,,2025-08-01,survey,medium
+cha-689114079-7,chalkida,689114079,Κώτσου,primary,26.4,north,south,,<1.5,none,,2025-08-01,survey,medium
+cha-689114079-8,chalkida,689114079,Κώτσου,primary,31.2,north,south,,≥1.5,none,,2025-08-01,survey,medium
+cha-689114079-9,chalkida,689114079,Κώτσου,primary,31.2,north,south,,≥1.5,none,,2025-08-01,survey,medium
+cha-689114131-0,chalkida,689114131,Προμαχώνος,residential,16.2,north-west,south-east,,<1.5,,,2025-05-10,survey,medium
+cha-693836973-1,chalkida,693836973,Ανδρέα Μιαούλη,secondary,55.0,south-east,north-west,,≥1.5,,,2025-06-23,survey,medium
+cha-693837807-0,chalkida,693837807,Σταμούλη,residential,34.8,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-1,chalkida,693837807,Σταμούλη,residential,34.8,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-2,chalkida,693837807,Σταμούλη,residential,47.5,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-3,chalkida,693837807,Σταμούλη,residential,6.0,south-east,north-west,,,,,2026-11-15,unknown,
+cha-693837807-4,chalkida,693837807,Σταμούλη,residential,35.4,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-5,chalkida,693837807,Σταμούλη,residential,35.4,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-6,chalkida,693837807,Σταμούλη,residential,35.0,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-7,chalkida,693837807,Σταμούλη,residential,35.0,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-8,chalkida,693837807,Σταμούλη,residential,47.0,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-9,chalkida,693837807,Σταμούλη,residential,47.0,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-10,chalkida,693837807,Σταμούλη,residential,55.5,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837807-11,chalkida,693837807,Σταμούλη,residential,27.1,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-693837812-0,chalkida,693837812,Ιπποβοτών,residential,57.2,west,east,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693837812-1,chalkida,693837812,Ιπποβοτών,residential,34.4,west,east,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693837812-2,chalkida,693837812,Ιπποβοτών,residential,46.5,west,east,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693837812-3,chalkida,693837812,Ιπποβοτών,residential,46.8,west,east,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693837812-4,chalkida,693837812,Ιπποβοτών,residential,49.5,west,east,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693837812-5,chalkida,693837812,Ιπποβοτών,residential,31.2,west,east,,,<1.5,,2026-08-06,survey,medium
+cha-693837812-6,chalkida,693837812,Ιπποβοτών,residential,31.2,west,east,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693837813-0,chalkida,693837813,Ευάρχου,residential,43.0,east,west,,<1.5,<1.5,,2019-05-31,survey,medium
+cha-693837813-1,chalkida,693837813,Ευάρχου,residential,58.1,east,west,,<1.5,<1.5,,2019-05-31,survey,medium
+cha-693837815-0,chalkida,693837815,Έλλοπος,residential,29.4,south,north,,none,none,,2019-05-31,survey,medium
+cha-693837815-1,chalkida,693837815,Έλλοπος,residential,49.1,south,north,,<1.5,<1.5,,2019-05-31,survey,medium
+cha-693837816-0,chalkida,693837816,Ιπποβοτών,residential,47.2,west,east,,<1.5,<1.5,,2019-09-25,survey,medium
+cha-693837816-1,chalkida,693837816,Ιπποβοτών,residential,49.5,west,east,,<1.5,<1.5,,2019-09-25,survey,medium
+cha-693838968-0,chalkida,693838968,Πανίδου,residential,26.6,west,east,,<1.5,<1.5,,2025-09-13,survey,medium
+cha-693838968-1,chalkida,693838968,Πανίδου,residential,59.7,west,east,,<1.5,<1.5,,2025-09-13,survey,medium
+cha-693838968-2,chalkida,693838968,Πανίδου,residential,33.0,west,east,,<1.5,<1.5,,2025-09-13,survey,medium
+cha-693838968-3,chalkida,693838968,Πανίδου,residential,46.3,west,east,,<1.5,none,,2025-09-13,survey,medium
+cha-693838968-4,chalkida,693838968,Πανίδου,residential,46.4,west,east,,<1.5,<1.5,,2025-09-13,survey,medium
+cha-693838968-5,chalkida,693838968,Πανίδου,residential,20.1,west,east,,,<1.5,,2025-09-13,survey,medium
+cha-693838968-6,chalkida,693838968,Πανίδου,residential,35.0,west,east,,≥1.5,<1.5,,2025-09-13,survey,medium
+cha-693839008-0,chalkida,693839008,Λικαρίου,residential,50.6,north,south,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693839008-1,chalkida,693839008,Λικαρίου,residential,48.0,north,south,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693839008-2,chalkida,693839008,Λικαρίου,residential,49.2,north,south,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693839008-3,chalkida,693839008,Λικαρίου,residential,41.6,north,south,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-693839008-4,chalkida,693839008,Λικαρίου,residential,41.6,north,south,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-706246687-0,chalkida,706246687,Ελληνικού Ερυθρού Σταυρού,residential,49.7,east,west,,<1.5,<1.5,,2019-09-16,survey,medium
+cha-712333125-0,chalkida,712333125,,pedestrian,15.1,west,east,,,,,2020-04-26,unknown,
+cha-712333125-1,chalkida,712333125,,pedestrian,25.3,west,east,,,,,2020-04-26,unknown,
+cha-712333126-0,chalkida,712333126,,pedestrian,19.0,south,north,,,,,2019-08-09,unknown,
+cha-712333126-1,chalkida,712333126,,pedestrian,25.4,west,east,,,,,2019-08-09,unknown,
+cha-712334118-0,chalkida,712334118,Καραολή & Δημητρίου,pedestrian,47.5,north-east,south-west,,≥1.5,≥1.5,,2021-03-30,survey,medium
+cha-712334118-1,chalkida,712334118,Καραολή & Δημητρίου,pedestrian,47.5,north-east,south-west,,≥1.5,≥1.5,,2021-03-30,survey,medium
+cha-712334118-2,chalkida,712334118,Καραολή & Δημητρίου,pedestrian,8.9,north-east,south-west,,,,,2021-03-30,unknown,
+cha-712334119-0,chalkida,712334119,Τζιαρντίνι,pedestrian,48.7,west,east,,,≥1.5,,2021-06-07,survey,medium
+cha-712334119-1,chalkida,712334119,Τζιαρντίνι,pedestrian,48.7,north-west,south-east,,,≥1.5,,2021-06-07,survey,medium
+cha-714717011-0,chalkida,714717011,Ανδρούτσου,residential,33.2,north-east,south-west,,<1.5,<1.5,,2019-08-17,survey,medium
+cha-714717011-1,chalkida,714717011,Ανδρούτσου,residential,29.5,east,west,,<1.5,<1.5,,2019-08-17,survey,medium
+cha-714717012-0,chalkida,714717012,Ιουστινιανού,pedestrian,26.2,south,north,,,<1.5,,2020-02-09,survey,medium
+cha-714717013-0,chalkida,714717013,,pedestrian,36.5,south-east,north-west,,,,,2019-08-17,unknown,
+cha-714717013-1,chalkida,714717013,,pedestrian,36.5,south-east,north-west,,,,,2019-08-17,unknown,
+cha-722718472-0,chalkida,722718472,Επιμενίδου,pedestrian,43.9,north-east,south-west,,≥1.5,≥1.5,,2019-09-07,survey,medium
+cha-722718472-1,chalkida,722718472,Επιμενίδου,pedestrian,43.9,north-east,south-west,,≥1.5,≥1.5,,2019-09-07,survey,medium
+cha-725907081-0,chalkida,725907081,,pedestrian,35.0,north-east,south-west,,,,,2026-10-01,unknown,
+cha-725907081-1,chalkida,725907081,,pedestrian,35.0,north-east,south-west,,,,,2026-10-01,unknown,
+cha-729996534-0,chalkida,729996534,Χάρωνδα,residential,29.3,north,south,,<1.5,<1.5,,2019-09-30,survey,medium
+cha-729996534-1,chalkida,729996534,Χάρωνδα,residential,38.8,north,south,,<1.5,<1.5,,2019-09-30,survey,medium
+cha-729996535-0,chalkida,729996535,Κωτσόπουλου,residential,34.5,east,west,,<1.5,<1.5,,2019-09-30,survey,medium
+cha-729996535-1,chalkida,729996535,Κωτσόπουλου,residential,34.5,east,west,,<1.5,<1.5,,2019-09-30,survey,medium
+cha-729996535-2,chalkida,729996535,Κωτσόπουλου,residential,50.6,east,west,,<1.5,<1.5,,2019-09-30,survey,medium
+cha-729996535-3,chalkida,729996535,Κωτσόπουλου,residential,39.3,east,west,,<1.5,<1.5,,2019-09-30,survey,medium
+cha-733051823-0,chalkida,733051823,Ανδρέα Μιαούλη,secondary,43.0,south,north,,≥1.5,,,2025-06-23,survey,medium
+cha-733051823-1,chalkida,733051823,Ανδρέα Μιαούλη,secondary,35.3,south,north,,≥1.5,,,2025-06-23,survey,medium
+cha-733051823-2,chalkida,733051823,Ανδρέα Μιαούλη,secondary,35.3,south,north,,≥1.5,,,2025-06-23,survey,medium
+cha-733051823-3,chalkida,733051823,Ανδρέα Μιαούλη,secondary,5.5,south,north,,,,,2025-06-23,unknown,
+cha-733051823-4,chalkida,733051823,Ανδρέα Μιαούλη,secondary,19.7,south,north,,≥1.5,,,2025-06-23,survey,medium
+cha-733051823-5,chalkida,733051823,Ανδρέα Μιαούλη,secondary,14.8,south,north,,,≥1.5,,2025-06-23,survey,medium
+cha-733051823-6,chalkida,733051823,Ανδρέα Μιαούλη,secondary,50.8,south,north,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-733051823-7,chalkida,733051823,Ανδρέα Μιαούλη,secondary,50.8,south,north,,≥1.5,≥1.5,,2025-06-23,survey,medium
+cha-733051823-8,chalkida,733051823,Ανδρέα Μιαούλη,secondary,7.0,south-east,north-west,,,,,2025-06-23,unknown,
+cha-733060989-0,chalkida,733060989,Αθανασίου Φίλωνος,residential,43.4,west,east,,≥1.5,<1.5,,2026-02-19,survey,medium
+cha-733069046-0,chalkida,733069046,Αθανασίου Φίλωνος,pedestrian,47.1,east,west,,≥1.5,≥1.5,,2023-08-31,survey,medium
+cha-733069047-0,chalkida,733069047,Κριεζώτου,pedestrian,52.9,south-west,north-east,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-733069048-0,chalkida,733069048,Αθανασίου Φίλωνος,residential,6.2,south-east,north-west,,,,,2026-11-15,unknown,
+cha-733069050-0,chalkida,733069050,Ελευθερίου Βενιζέλου,primary,29.1,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-733069050-1,chalkida,733069050,Ελευθερίου Βενιζέλου,primary,32.4,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-733069050-2,chalkida,733069050,Ελευθερίου Βενιζέλου,primary,32.7,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-733069058-0,chalkida,733069058,Πανταζή,residential,34.4,west,east,,<1.5,<1.5,,2022-05-31,survey,medium
+cha-733069059-0,chalkida,733069059,Μπαλαλαίων,residential,18.6,south-west,north-east,,≥1.5,,,2022-01-18,survey,medium
+cha-733069070-0,chalkida,733069070,Τσιριγώτη,residential,51.6,north,south,,none,none,,2024-04-20,survey,medium
+cha-733069070-1,chalkida,733069070,Τσιριγώτη,residential,15.7,north,south,,,<1.5,,2024-04-20,survey,medium
+cha-733069071-0,chalkida,733069071,Βύρωνος,residential,34.5,north-west,south-east,,<1.5,<1.5,,2021-01-16,survey,medium
+cha-733069071-1,chalkida,733069071,Βύρωνος,residential,53.4,north-west,south-east,,<1.5,<1.5,,2021-01-16,survey,medium
+cha-733069071-2,chalkida,733069071,Βύρωνος,residential,15.1,north-west,south-east,,none,<1.5,,2021-01-16,survey,medium
+cha-733069072-0,chalkida,733069072,Τσιριγώτη,residential,36.6,north-west,south-east,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-733069072-1,chalkida,733069072,Τσιριγώτη,residential,36.6,north-west,south-east,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-738226302-0,chalkida,738226302,Αθανασίου Φίλωνος,pedestrian,38.8,south-east,north-west,,≥1.5,,,2019-10-24,survey,medium
+cha-738226304-0,chalkida,738226304,Ιωαννίδου,residential,40.5,south-west,north-east,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-738226304-1,chalkida,738226304,Ιωαννίδου,residential,40.5,south-west,north-east,,<1.5,<1.5,,2022-01-18,survey,medium
+cha-741770307-0,chalkida,741770307,,pedestrian,35.5,south,north,,,,,2019-11-03,unknown,
+cha-744270750-0,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,56.1,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-744270750-1,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,51.3,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-744270750-2,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,52.9,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-744270750-3,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,42.3,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-744270750-4,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,42.3,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-744270750-5,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,47.1,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-744270750-6,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,47.1,south-west,north-east,,,≥1.5,,2026-11-15,survey,medium
+cha-744270750-7,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,42.6,south-west,north-east,,,<1.5,,2026-11-15,survey,medium
+cha-744270750-8,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,42.6,south-west,north-east,,,<1.5,,2026-11-15,survey,medium
+cha-744270750-9,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,10.9,south-west,north-east,,,,,2026-11-15,unknown,
+cha-744270750-10,chalkida,744270750,Ελευθερίου Βενιζέλου,primary,15.0,south-west,north-east,,,,,2026-11-15,unknown,
+cha-744270751-0,chalkida,744270751,Ελευθερίου Βενιζέλου,primary,9.3,north-east,south-west,,,,,2026-11-15,unknown,
+cha-751261383-0,chalkida,751261383,Μπαλαλαίων,residential,19.5,west,east,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-753061710-0,chalkida,753061710,Ιουστινιανού,residential,34.6,south,north,,<1.5,<1.5,,2019-12-05,survey,medium
+cha-759210595-0,chalkida,759210595,,pedestrian,21.4,west,east,,,,,2020-04-29,unknown,
+cha-759210595-1,chalkida,759210595,,pedestrian,27.2,west,east,,,,,2020-04-29,unknown,
+cha-767990865-0,chalkida,767990865,Κριεζή,residential,53.8,south-west,north-east,,<1.5,<1.5,,2023-08-11,survey,medium
+cha-767990867-0,chalkida,767990867,Βύρωνος,pedestrian,24.4,south-west,north-east,,≥1.5,≥1.5,,2020-03-21,survey,medium
+cha-770942146-0,chalkida,770942146,Ιουστινιανού,residential,11.6,south,north,,<1.5,<1.5,,2020-02-09,survey,medium
+cha-778002259-0,chalkida,778002259,Ψαρών,residential,45.2,south,north,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-778002259-1,chalkida,778002259,Ψαρών,residential,45.2,south,north,,<1.5,<1.5,,2023-08-31,survey,medium
+cha-780444949-0,chalkida,780444949,Αγγελή Γοβιού,primary,6.3,south-east,north-west,,,,,2026-11-15,unknown,
+cha-796482499-0,chalkida,796482499,,pedestrian,10.5,north-east,south-west,,,,,2020-04-26,unknown,
+cha-796482500-0,chalkida,796482500,Τιμαγόρα,steps,6.4,north,south,,,,,2020-04-26,unknown,
+cha-796482502-0,chalkida,796482502,Σταμάτη,residential,33.2,west,east,,<1.5,<1.5,,2020-04-26,survey,medium
+cha-796482502-1,chalkida,796482502,Σταμάτη,residential,42.4,west,east,,<1.5,<1.5,,2020-04-26,survey,medium
+cha-796482502-2,chalkida,796482502,Σταμάτη,residential,37.1,west,east,,<1.5,<1.5,,2020-04-26,survey,medium
+cha-797858445-0,chalkida,797858445,,pedestrian,27.9,west,east,,,,,2020-04-29,unknown,
+cha-797935786-0,chalkida,797935786,,steps,5.7,north-east,south-west,,,,,2025-03-14,unknown,
+cha-797935787-0,chalkida,797935787,,pedestrian,12.2,north-east,south-west,,,,,2020-07-14,unknown,
+cha-799214004-0,chalkida,799214004,Αποστόλη,residential,32.0,north-east,south-west,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-799214004-1,chalkida,799214004,Αποστόλη,residential,32.0,north-east,south-west,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-799214004-2,chalkida,799214004,Αποστόλη,residential,52.6,north-east,south-west,,<1.5,none,,2024-04-20,survey,medium
+cha-799214004-3,chalkida,799214004,Αποστόλη,residential,56.2,north-east,south-west,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-799214004-4,chalkida,799214004,Αποστόλη,residential,54.0,north-east,south-west,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-799214004-5,chalkida,799214004,Αποστόλη,residential,57.2,north-east,south-west,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-799214004-6,chalkida,799214004,Αποστόλη,residential,56.9,north-east,south-west,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-799214004-7,chalkida,799214004,Αποστόλη,residential,55.4,north-east,south-west,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-799214004-8,chalkida,799214004,Αποστόλη,residential,52.6,north-east,south-west,,<1.5,<1.5,,2024-04-20,survey,medium
+cha-831407877-0,chalkida,831407877,,pedestrian,12.6,north,south,,,,,2020-07-28,unknown,
+cha-831690769-0,chalkida,831690769,,steps,7.4,south-east,north-west,,,,,2023-04-23,unknown,
+cha-850780607-0,chalkida,850780607,Κώτσου,primary,22.5,south-west,north-east,,,,,2026-02-19,unknown,
+cha-896903481-0,chalkida,896903481,Ηρακλέους Φίλωνος,living_street,49.4,north-west,south-east,,≥1.5,≥1.5,,2025-06-12,survey,medium
+cha-896904220-0,chalkida,896904220,,pedestrian,38.1,west,east,,≥1.5,≥1.5,,2025-10-22,survey,medium
+cha-896904220-1,chalkida,896904220,,pedestrian,38.1,south-west,north-east,,≥1.5,≥1.5,,2025-10-22,survey,medium
+cha-896904467-0,chalkida,896904467,,pedestrian,44.0,west,east,,none,none,,2021-01-19,survey,medium
+cha-896904467-1,chalkida,896904467,,pedestrian,24.7,north-west,south-east,,,,,2021-01-19,unknown,
+cha-896912196-0,chalkida,896912196,,pedestrian,31.6,north-west,south-east,,≥1.5,≥1.5,,2021-01-19,survey,medium
+cha-896912393-0,chalkida,896912393,,pedestrian,47.7,west,east,,,,,2021-01-19,unknown,
+cha-896912735-0,chalkida,896912735,,pedestrian,54.7,north,south,,none,none,,2021-01-19,survey,medium
+cha-903111036-0,chalkida,903111036,Κακαρά Μιχαήλ,tertiary,45.5,south-east,north-west,,,≥1.5,,2023-08-11,survey,medium
+cha-903111036-1,chalkida,903111036,Κακαρά Μιχαήλ,tertiary,33.5,south-east,north-west,,≥1.5,<1.5,,2023-08-11,survey,medium
+cha-903111036-2,chalkida,903111036,Κακαρά Μιχαήλ,tertiary,51.9,south-east,north-west,,≥1.5,≥1.5,,2023-08-11,survey,medium
+cha-903111036-3,chalkida,903111036,Κακαρά Μιχαήλ,tertiary,31.1,south-east,north-west,,≥1.5,<1.5,,2023-08-11,survey,medium
+cha-903111036-4,chalkida,903111036,Κακαρά Μιχαήλ,tertiary,14.5,south-east,north-west,,≥1.5,,,2023-08-11,survey,medium
+cha-903111036-5,chalkida,903111036,Κακαρά Μιχαήλ,tertiary,29.3,south-east,north-west,,≥1.5,<1.5,,2023-08-11,survey,medium
+cha-903111036-6,chalkida,903111036,Κακαρά Μιχαήλ,tertiary,5.6,south-east,north-west,,,,,2023-08-11,unknown,
+cha-903111036-7,chalkida,903111036,Κακαρά Μιχαήλ,tertiary,48.6,south-east,north-west,,<1.5,≥1.5,,2023-08-11,survey,medium
+cha-903111037-0,chalkida,903111037,Κακαρά Μιχαήλ,tertiary,54.1,south-east,north-west,,<1.5,<1.5,,2023-08-11,survey,medium
+cha-923896212-0,chalkida,923896212,,pedestrian,37.3,south-east,north-west,,,≥1.5,,2023-04-22,survey,medium
+cha-923896212-1,chalkida,923896212,,pedestrian,37.3,south-east,north-west,,,≥1.5,,2023-04-22,survey,medium
+cha-923896213-0,chalkida,923896213,,pedestrian,18.6,south,north,,,,,2023-04-22,unknown,
+cha-923896213-1,chalkida,923896213,,pedestrian,47.0,south,north,,,,,2023-04-22,unknown,
+cha-923896213-2,chalkida,923896213,,pedestrian,47.0,south,north,,,,,2023-04-22,unknown,
+cha-923896213-3,chalkida,923896213,,pedestrian,6.8,south,north,,,,,2023-04-22,unknown,
+cha-923896214-0,chalkida,923896214,,pedestrian,5.1,south-west,north-east,,,,,2023-04-23,unknown,
+cha-923896215-0,chalkida,923896215,,pedestrian,6.0,south-east,north-west,,,,,2023-04-23,unknown,
+cha-923896217-0,chalkida,923896217,,pedestrian,40.3,south,north,,,≥1.5,,2023-04-23,survey,medium
+cha-923896217-1,chalkida,923896217,,pedestrian,4.4,south,north,,,,,2023-04-23,unknown,
+cha-923896219-0,chalkida,923896219,,pedestrian,55.9,south-east,north-west,,,≥1.5,,2023-04-23,survey,medium
+cha-928689469-0,chalkida,928689469,Βορείου Ηπείρου,residential,34.8,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-928689469-1,chalkida,928689469,Βορείου Ηπείρου,residential,34.8,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-928689469-2,chalkida,928689469,Βορείου Ηπείρου,residential,30.9,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-928689469-3,chalkida,928689469,Βορείου Ηπείρου,residential,30.9,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-928689469-4,chalkida,928689469,Βορείου Ηπείρου,residential,51.1,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-928689469-5,chalkida,928689469,Βορείου Ηπείρου,residential,38.1,south,north,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-928689469-6,chalkida,928689469,Βορείου Ηπείρου,residential,34.3,south-east,north-west,,<1.5,<1.5,,2026-11-15,survey,medium
+cha-928692533-0,chalkida,928692533,Γαζέπη Ηρακλή,residential,46.5,south-east,north-west,,<1.5,<1.5,,2026-03-09,survey,medium
+cha-928692533-1,chalkida,928692533,Γαζέπη Ηρακλή,residential,4.9,south-east,north-west,,,,,2026-03-09,unknown,
+cha-928692533-2,chalkida,928692533,Γαζέπη Ηρακλή,residential,46.6,south-east,north-west,,<1.5,<1.5,,2026-03-09,survey,medium
+cha-928692533-3,chalkida,928692533,Γαζέπη Ηρακλή,residential,46.6,south-east,north-west,,<1.5,<1.5,,2026-03-09,survey,medium
+cha-928692533-4,chalkida,928692533,Γαζέπη Ηρακλή,residential,46.6,south-east,north-west,,,<1.5,,2026-03-09,survey,medium
+cha-928692534-0,chalkida,928692534,Πανίδου,residential,43.2,west,east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-928692534-1,chalkida,928692534,Πανίδου,residential,51.1,west,east,,<1.5,<1.5,,2026-09-22,survey,medium
+cha-928692535-0,chalkida,928692535,Χατζόπουλου Παναγιώτη,residential,15.5,east,west,,<1.5,<1.5,,2023-08-11,survey,medium
+cha-928692535-1,chalkida,928692535,Χατζόπουλου Παναγιώτη,residential,47.5,east,west,,<1.5,<1.5,,2023-08-11,survey,medium
+cha-928692535-2,chalkida,928692535,Χατζόπουλου Παναγιώτη,residential,39.9,east,west,,<1.5,<1.5,,2023-08-11,survey,medium
+cha-928692535-3,chalkida,928692535,Χατζόπουλου Παναγιώτη,residential,50.5,east,west,,<1.5,<1.5,,2023-08-11,survey,medium
+cha-928692535-4,chalkida,928692535,Χατζόπουλου Παναγιώτη,residential,41.1,east,west,,<1.5,<1.5,,2023-08-11,survey,medium
+cha-928692535-5,chalkida,928692535,Χατζόπουλου Παναγιώτη,residential,28.7,east,west,,<1.5,,,2023-08-11,survey,medium
+cha-936528031-0,chalkida,936528031,Ιωάννου Πήλικα,tertiary,50.3,east,west,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-936528031-1,chalkida,936528031,Ιωάννου Πήλικα,tertiary,49.4,east,west,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-936528031-2,chalkida,936528031,Ιωάννου Πήλικα,tertiary,35.3,east,west,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-936528031-3,chalkida,936528031,Ιωάννου Πήλικα,tertiary,35.3,east,west,,<1.5,<1.5,,2021-04-28,survey,medium
+cha-936528031-4,chalkida,936528031,Ιωάννου Πήλικα,tertiary,6.1,east,west,,,,,2021-04-28,unknown,
+cha-953580439-0,chalkida,953580439,,pedestrian,39.7,north,south,,,,,2026-10-01,unknown,
+cha-953580439-1,chalkida,953580439,,pedestrian,39.7,south,north,,,,,2026-10-01,unknown,
+cha-963613434-0,chalkida,963613434,Αγγελή Γοβιού,primary,43.4,south-east,north-west,,≥1.5,≥1.5,,2026-02-19,survey,medium
+cha-971335972-0,chalkida,971335972,Ιωάννου Πήλικα,tertiary,5.0,east,west,,,,,2021-08-08,unknown,
+cha-972695610-0,chalkida,972695610,28ης Οκτωβρίου,primary,58.3,north,south,,,none,,2026-11-15,survey,medium
+cha-976145039-0,chalkida,976145039,Κώτσου,primary,11.3,north-east,south-west,,<1.5,<1.5,,2025-06-21,survey,medium
+cha-976145040-0,chalkida,976145040,Καλογεροπούλου,primary,14.5,north-west,south-east,,,<1.5,,2025-06-21,survey,medium
+cha-987307661-0,chalkida,987307661,Ανατολίου,pedestrian,36.0,north,south,,,,,2024-03-19,unknown,
+cha-987310365-0,chalkida,987310365,,pedestrian,43.1,west,east,,none,none,,2021-09-27,survey,medium
+cha-1160371953-0,chalkida,1160371953,Κωνσταντίνου Καραμανλή,primary,4.9,south,north,,,,,2026-11-15,unknown,
+cha-1160371954-0,chalkida,1160371954,Εθνάρχου Μακαρίου,tertiary,17.4,east,west,,,<1.5,,2023-04-18,survey,medium
+cha-1160371956-0,chalkida,1160371956,,primary,13.7,east,west,,,<1.5,,2023-08-21,survey,medium
+cha-1160371958-0,chalkida,1160371958,Εθνάρχου Μακαρίου,tertiary,8.2,north-west,south-east,,,,,2023-06-26,unknown,
+cha-1160371960-0,chalkida,1160371960,Εθνάρχου Μακαρίου,tertiary,16.7,west,east,,,,,2023-04-07,unknown,
+cha-1160371961-0,chalkida,1160371961,Εθνάρχου Μακαρίου,tertiary,8.1,east,west,,,,,2023-06-26,unknown,
+cha-1160371962-0,chalkida,1160371962,Κωνσταντίνου Καραμανλή,primary,32.5,south,north,,,<1.5,,2026-11-15,survey,medium
+cha-1160371962-1,chalkida,1160371962,Κωνσταντίνου Καραμανλή,primary,46.2,south,north,,,≥1.5,,2026-11-15,survey,medium
+cha-1160371963-0,chalkida,1160371963,Κωνσταντίνου Καραμανλή,primary,18.8,north,south,,,,,2026-11-15,unknown,
+cha-1160371964-0,chalkida,1160371964,,residential,23.8,south,north,,,<1.5,,2023-04-07,survey,medium
+cha-1160371964-1,chalkida,1160371964,,residential,17.6,south,north,,,<1.5,,2023-04-07,survey,medium
+cha-1160373561-0,chalkida,1160373561,Κωνσταντίνου Καραμανλή,primary,5.5,north,south,,,,,2026-11-15,unknown,
+cha-1160373563-0,chalkida,1160373563,Κωνσταντίνου Καραμανλή,primary,54.0,north,south,,,<1.5,,2026-11-15,survey,medium
+cha-1164078212-0,chalkida,1164078212,Νεοπτολέμου,pedestrian,59.6,north-east,south-west,,≥1.5,≥1.5,,2023-04-20,survey,medium
+cha-1181685909-0,chalkida,1181685909,Μ. Φριζή,tertiary,7.1,south-west,north-east,,,,,2023-08-21,unknown,
+cha-1181685910-0,chalkida,1181685910,Μ. Φριζή,residential,11.9,east,west,,,,,2023-06-13,unknown,
+cha-1181685911-0,chalkida,1181685911,Μ. Φριζή,tertiary,11.6,west,east,,,<1.5,,2023-06-13,survey,medium
+cha-1181685912-0,chalkida,1181685912,Μ. Φριζή,residential,39.5,east,west,,,≥1.5,,2023-06-13,survey,medium
+cha-1181685912-1,chalkida,1181685912,Μ. Φριζή,residential,39.5,east,west,,<1.5,≥1.5,,2023-06-13,survey,medium
+cha-1181685912-2,chalkida,1181685912,Μ. Φριζή,residential,47.1,east,west,,≥1.5,≥1.5,,2023-06-13,survey,medium
+cha-1181685912-3,chalkida,1181685912,Μ. Φριζή,residential,5.2,east,west,,,,,2023-06-13,unknown,
+cha-1181685912-4,chalkida,1181685912,Μ. Φριζή,residential,25.4,east,west,,<1.5,≥1.5,,2023-06-13,survey,medium
+cha-1181685913-0,chalkida,1181685913,Παπαναστασίου,primary,23.9,south-east,north-west,,,<1.5,,2025-06-21,survey,medium
+cha-1181685914-0,chalkida,1181685914,Φαβιέρου,residential,30.2,south-west,north-east,,≥1.5,≥1.5,,2025-06-30,survey,medium
+cha-1181685914-1,chalkida,1181685914,Φαβιέρου,residential,30.2,south-west,north-east,,≥1.5,≥1.5,,2025-06-30,survey,medium
+cha-1181685914-2,chalkida,1181685914,Φαβιέρου,residential,19.1,south-west,north-east,,≥1.5,≥1.5,,2025-06-30,survey,medium
+cha-1181685915-0,chalkida,1181685915,Παπαναστασίου,primary,35.7,north-west,south-east,,,≥1.5,,2026-11-15,survey,medium
+cha-1181685915-1,chalkida,1181685915,Παπαναστασίου,primary,35.7,north-west,south-east,,,≥1.5,,2026-11-15,survey,medium
+cha-1181685916-0,chalkida,1181685916,Παπαναστασίου,primary,7.3,south-east,north-west,,,,,2025-06-21,unknown,
+cha-1181685917-0,chalkida,1181685917,Κώτσου,primary,10.3,north,south,,,,,2025-06-21,unknown,
+cha-1185104179-0,chalkida,1185104179,Κωνσταντίνου Καραμανλή,primary,34.1,south,north,,<1.5,≥1.5,,2025-06-21,survey,medium
+cha-1185104180-0,chalkida,1185104180,Κωνσταντίνου Καραμανλή,primary,59.1,south,north,,<1.5,<1.5,,2025-06-21,survey,medium
+cha-1185104180-1,chalkida,1185104180,Κωνσταντίνου Καραμανλή,primary,59.1,south,north,,<1.5,<1.5,,2025-06-21,survey,medium
+cha-1185104180-2,chalkida,1185104180,Κωνσταντίνου Καραμανλή,primary,59.1,south,north,,<1.5,<1.5,,2025-06-21,survey,medium
+cha-1185104180-3,chalkida,1185104180,Κωνσταντίνου Καραμανλή,primary,59.1,south,north,,<1.5,none,,2025-06-21,survey,medium
+cha-1185104180-4,chalkida,1185104180,Κωνσταντίνου Καραμανλή,primary,59.1,south,north,,<1.5,none,,2025-06-21,survey,medium
+cha-1185104180-5,chalkida,1185104180,Κωνσταντίνου Καραμανλή,primary,59.1,south,north,,<1.5,none,,2025-06-21,survey,medium
+cha-1185104180-6,chalkida,1185104180,Κωνσταντίνου Καραμανλή,primary,46.9,south-west,north-east,,<1.5,none,,2025-06-21,survey,medium
+cha-1185104180-7,chalkida,1185104180,Κωνσταντίνου Καραμανλή,primary,26.5,south-west,north-east,,,none,,2025-06-21,survey,medium
+cha-1205873568-0,chalkida,1205873568,,pedestrian,7.2,south-east,north-west,,,,,2023-09-07,unknown,
+cha-1264130197-0,chalkida,1264130197,,pedestrian,29.7,north,south,,,,,2024-03-19,unknown,
+cha-1268322370-0,chalkida,1268322370,Σκαλκώτα,residential,37.1,north,south,,,<1.5,,2024-04-02,survey,medium
+cha-1268322370-1,chalkida,1268322370,Σκαλκώτα,residential,37.1,north,south,,<1.5,<1.5,,2024-04-02,survey,medium
+cha-1268322371-0,chalkida,1268322371,Λιάσκα,tertiary,15.9,east,west,,,<1.5,,2024-04-02,survey,medium
+cha-1268322372-0,chalkida,1268322372,Λιάσκα,tertiary,37.1,east,west,,≥1.5,≥1.5,,2024-04-02,survey,medium
+cha-1268322372-1,chalkida,1268322372,Λιάσκα,tertiary,37.1,east,west,,≥1.5,≥1.5,,2024-04-02,survey,medium
+cha-1268322372-2,chalkida,1268322372,Λιάσκα,tertiary,8.1,east,west,,,,,2024-04-02,unknown,
+cha-1268322372-3,chalkida,1268322372,Λιάσκα,tertiary,29.3,east,west,,≥1.5,<1.5,,2024-04-02,survey,medium
+cha-1268322372-4,chalkida,1268322372,Λιάσκα,tertiary,24.1,east,west,,≥1.5,<1.5,,2024-04-02,survey,medium
+cha-1408915733-0,chalkida,1408915733,,pedestrian,20.4,south,north,,,,,2025-06-23,unknown,
+cha-1480453304-0,chalkida,1480453304,,pedestrian,27.0,north-east,south-west,,≥1.5,,,2026-02-19,survey,medium
+cha-1480453304-1,chalkida,1480453304,,pedestrian,4.1,north,south,,,,,2026-02-19,unknown,
+cha-1480453305-0,chalkida,1480453305,,pedestrian,39.0,north,south,,,,,2026-02-19,unknown,
+cha-1480453306-0,chalkida,1480453306,,pedestrian,30.3,south-east,north-west,,≥1.5,,,2026-02-19,survey,medium
+cha-1480453307-0,chalkida,1480453307,,pedestrian,43.8,north-east,south-west,,,≥1.5,,2026-02-19,survey,medium
+cha-1547793849-2,chalkida,1547793849,Έλλοπος,residential,40.8,south,north,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-1547793849-3,chalkida,1547793849,Έλλοπος,residential,40.8,south,north,,<1.5,<1.5,,2026-08-06,survey,medium
+cha-1564186293-0,chalkida,1564186293,Τραπεζουντίου,residential,30.6,north,south,,none,≥1.5,,2026-10-01,survey,medium
+cha-1564186293-1,chalkida,1564186293,Τραπεζουντίου,residential,30.6,north,south,,none,≥1.5,,2026-10-01,survey,medium
+cha-1579648522-0,chalkida,1579648522,Αγγελή Γοβιού,primary,3.6,south-east,north-west,,,,,2026-11-15,unknown,
+cha-1579648523-0,chalkida,1579648523,Συγγρού,residential,6.2,north-west,south-east,,,,,2026-11-15,unknown,
+cha-1579648526-0,chalkida,1579648526,Ελευθερίου Βενιζέλου,primary,10.8,north-east,south-west,,,,,2026-11-15,unknown,
+cha-1579648528-0,chalkida,1579648528,Παπαναστασίου,primary,6.1,north-west,south-east,,,,,2026-11-15,unknown,
+cha-1579648537-0,chalkida,1579648537,Παπαναστασίου,secondary,6.1,north-west,south-east,,,,,2026-11-15,unknown,
+cha-1579648540-0,chalkida,1579648540,Ελευθερίου Βενιζέλου,primary,42.5,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-1579648540-1,chalkida,1579648540,Ελευθερίου Βενιζέλου,primary,42.5,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-1579648540-2,chalkida,1579648540,Ελευθερίου Βενιζέλου,primary,47.1,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-1579648540-3,chalkida,1579648540,Ελευθερίου Βενιζέλου,primary,47.1,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-1579648540-4,chalkida,1579648540,Ελευθερίου Βενιζέλου,primary,42.3,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-1579648540-5,chalkida,1579648540,Ελευθερίου Βενιζέλου,primary,42.3,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-1579648540-6,chalkida,1579648540,Ελευθερίου Βενιζέλου,primary,31.1,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-1579648540-7,chalkida,1579648540,Ελευθερίου Βενιζέλου,primary,31.1,north-east,south-west,,,≥1.5,,2026-11-15,survey,medium
+cha-1579648540-8,chalkida,1579648540,Ελευθερίου Βενιζέλου,primary,7.2,north-east,south-west,,,,,2026-11-15,unknown,
+cha-1579648541-0,chalkida,1579648541,Ελευθερίου Βενιζέλου,tertiary,3.4,east,west,,,,,2026-11-15,unknown,
+cha-1579648542-0,chalkida,1579648542,,steps,9.1,south-east,north-west,,,,,2026-11-15,unknown,
