@@ -78,9 +78,8 @@ const Priority = (() => {
   }
   const PLAIN = { school: 'School or kindergarten', health: 'Health service', bus_stop: 'Bus stop' }; // for a place without a name
 
-  /* The paragraphs under the list. info is null for Agios Nikolaos and Elounda. */
+  // The paragraphs under the list. Agios Nikolaos and Elounda have their own.
   function notes(info, classes, { T, num, nice, part }) {
-    if (!info) return `<p class="s">${T('fix.method')}</p>`;
     const said = [T('fix.points', { list: [3, 2, 1].flatMap((n) => classes.filter((c) => level(c) === n).map((c) => `${nice(c)}: ${n}`)).join(', ') })];
     const vague = classes.find((c) => /^\d/.test(c) && level(c) === 0 && +c.split('-')[0] < 1.5);
     if (!classes.includes('none')) said.push(T('fix.none_missing'));

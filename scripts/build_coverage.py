@@ -1,0 +1,104 @@
+"""Write the page that says which towns are on the map and why the others are not, <out_dir>/coverage.html.
+scripts/build_site.py runs it after the open dataset, so the page is right again with every build.
+
+The unit is the municipality. Those that were checked are in data/inventory/. A town on the map belongs to
+- the municipality that its file names in "municipality" (Stavroupoli is in Pavlos Melas), or
+- the one with the same name, or the only one whose name holds all its words (nikaia-rentis: Nikaia-Agios Ioannis Rentis).
+A town that belongs to none, such as Athens, stands for a municipality of its own.
+
+What a town has is read from its widths, never from a note: a volunteer's tag in OpenStreetMap or an estimate does not count.
+Why a town is missing comes from "status" in data/inventory/, in plain words. The notes and terms there stay off the page.
+"""
+import html, json, os, re, unicodedata
+import town_files
+
+SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
+HAVE = ('sidewalk', 'road', 'street', 'planned')      # a municipality stands under the first that it has
+REASONS = {'found': ('ready', 'planned only', 'to open'), 'picture': ('picture',), 'terms': ('official data found, reuse not allowed',),
+           'totals': ('summary only',), 'closed': ('unreachable',), 'nothing': ('nothing found',)}
+
+def plain(name):
+    """Small letters without accents, for sorting."""
+    return ''.join(c for c in unicodedata.normalize('NFD', name.lower()) if not unicodedata.combining(c))
+
+def words(name): return set(re.findall(r'[a-z]+', plain(name)))
+
+def home(town, named, names):
+    """The municipality of a town, or None."""
+    if named:
+        assert named in names, f'data/towns/{town}.json names the municipality {named}, which is not in data/inventory/'
+        return named
+    same = [n for n in names if words(n) == words(town)]
+    holds = same or [n for n in names if words(town) <= words(n)]
+    return holds[0] if len(holds) == 1 else None
+
+def has(stretches):
+    """Which kinds of width a town has, in the order of HAVE."""
+    found = set()
+    for s in stretches:
+        for w in s['widths']:
+            if w['kind'] in ('openstreetmap', 'estimated'): continue
+            if w['state'] == 'planned': found.add('planned')
+            elif w['part'].startswith('sidewalk'): found.add('sidewalk')
+            elif w['part'] in HAVE: found.add(w['part'])
+    return [k for k in HAVE if k in found]
+
+def reason(status): return next(r for r, statuses in REASONS.items() if status in statuses)
+
+def join(inventory, towns):
+    """Every municipality once: its names, its towns on the map, and the reason if it has none. towns: by id, with "name", "has", "coverage" and "municipality"."""
+    names = [m['municipality'] for m in inventory]; at = {n: home(n, t.get('municipality'), names) for n, t in towns.items()}
+    out = [{'name': {'en': m['municipality'], 'el': m['municipality_el']}, 'also': m['regional_unit'], 'towns': [n for n in towns if at[n] == m['municipality']]} for m in inventory]
+    for m, x in zip(inventory, out): x['reason'] = None if x['towns'] else reason(m['status'])
+    return out + [{'name': t['name'], 'also': '', 'towns': [n], 'reason': None} for n, t in towns.items() if not at[n]]
+
+def group(m, towns):
+    """The heading a municipality stands under."""
+    if m['reason']: return m['reason']
+    return next((k for k in HAVE if any(k in towns[n]['has'] for n in m['towns'])), 'planned')
+
+def load(data, out):
+    base = f'{out}/data/v1'
+    with open(f'{base}/index.json', encoding='utf8') as f: index = json.load(f)
+    towns = {}
+    for n, t in town_files.files(data).items():
+        with open(f'{base}/towns/{n}.json', encoding='utf8') as f: found = has(json.load(f)['stretches'])
+        towns[n] = {'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'], 'has': found, 'municipality': t.get('municipality')}
+    inventory = []
+    for n in sorted(os.listdir(f'{data}/inventory')):
+        with open(f'{data}/inventory/{n}', encoding='utf8') as f: inventory += json.load(f)
+    return join(inventory, towns), towns, index['built_on']
+
+def build(data, page, out):
+    places, towns, day = load(data, out)
+    texts = town_files.texts(data, page)
+    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, places, towns, l, day)}</main>\n' for l in ('en', 'el'))
+    with open(f'{page}/coverage.html', encoding='utf8') as f: template = f.read()
+    fill = {'TITLE': texts['coverage.title']['en'], 'DESCRIPTION': texts['coverage.lead']['en'], 'SITE': SITE, 'CONTENT': main,
+            'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
+    with open(f'{out}/coverage.html', 'w', encoding='utf8') as f:
+        f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
+
+def content(texts, places, towns, lang, day):
+    esc = html.escape
+    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'coverage.{key}'][lang])
+    def find(m): return esc(' '.join([*m['name'].values(), m['also'], *(v for n in m['towns'] for v in towns[n]['name'].values())]))      # a visitor may type any of its names
+    link = lambda n: f'<a href="./#{n}">{esc(towns[n]["name"][lang])}</a>'
+    today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
+    here = sum(not m['reason'] for m in places)
+    label = lambda m: m['name'][lang] if m['reason'] else towns[m['towns'][0]]['name'][lang]
+    groups = {}
+    for m in sorted(places, key=lambda m: plain(label(m))): groups.setdefault(group(m, towns), []).append(m)
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
+           f'<p>{esc(T("count", here=here, all=len(places), missing=len(places) - here))}</p>',
+           f'<label for="find-{lang}">{esc(T("find"))}</label><input id="find-{lang}" type="search" autocomplete="off" spellcheck="false"><p class="none" role="status" data-none="{esc(T("none"))}"></p>']
+    def section(k, rows):
+        head = f'<section data-group="{k}"><h3>{esc(T(k))} <span class="n">{len(rows)}</span></h3><p>{esc(T(k + ".text"))}</p>'
+        if k in REASONS: return head + '<ul>' + ''.join(f'<li data-find="{find(m)}">{esc(m["name"][lang])}</li>' for m in rows) + '</ul></section>'
+        if k == 'planned': return head + '<ul>' + ''.join(f'<li data-find="{find(m)}">{", ".join(map(link, m["towns"]))}</li>' for m in rows) + '</ul></section>'
+        return head + '<dl>' + ''.join(f'<div data-find="{find(m)}">' + ''.join(
+            f'<dt>{link(n)}</dt><dd>{esc(towns[n]["coverage"][lang])} <span class="s">{esc(T("has"))} {esc(", ".join(T("has." + h) for h in towns[n]["has"]))}</span></dd>' for n in m['towns']) + '</div>' for m in rows) + '</dl></section>'
+    for title, kinds in (('here', HAVE), ('missing', REASONS)):
+        out.append(f'<div class="part"><h2>{esc(T(title))}</h2>' + ''.join(section(k, groups[k]) for k in kinds if k in groups) + '</div>')
+    out.append(f'<h2>{esc(T("about"))}</h2><p>{esc(T("scope", all=len(places)))}</p><p>{esc(T("change"))}</p><p class="s">{esc(T("built", day=today))}</p>')
+    return '\n'.join(out)

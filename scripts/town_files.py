@@ -10,6 +10,8 @@ sources    the documents the page links to, by the name that map.source uses
 open_data  what the open dataset says about it: coverage, terms, credit, and which source each kind of width comes from; and those sources
 compare    how the page that ranks towns takes it (scripts/build_compare.py). "area" is what the survey covers, "whole" or "centre"; "why" in both languages keeps the
            town out of the ranking. Without it, a town "described" as "whole" counts as whole, and any other is listed as measured in part
+municipality  the name in data/inventory/ of the municipality the town is in, only when the two names differ, as for Stavroupoli in Pavlos Melas. The page
+           that says which towns are here (scripts/build_coverage.py) would otherwise list that municipality as missing
 pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
 order      where the town stands in lists: "list", "title" and "described". Without it, a town goes last, by name
 described  its place in the page's description for search engines: in is "whole", "part", "crete" or "planned", and the words in both languages
@@ -31,7 +33,13 @@ def files(data):
             if part not in t: sys.exit(f'data/towns/{town}.json has no "{part}".')
         stray = [k for k in t['text'] if not re.search(rf'(^|[._]){re.escape(town)}($|[._])', k)]
         if stray: sys.exit(f'data/towns/{town}.json has a text without the name of the town in its key: {stray[0]}')
+        if 'file' in t['map'] and 'walk' in t['map']['views']: t['text'].update(_brief(town, t['open_data']))
     return {town: found[town] for town in _by(found, 'list')}
+
+def _brief(town, o):
+    """What the summary of a town (site/brief.js) says about its source: the words of the open dataset, so nobody writes them twice."""
+    used = o['town']['sources']; source = o.get('sources', {}).get(used.get('survey') or used.get('outline'))
+    return {f'brief.covers.{town}': o['town']['coverage'], f'brief.method.{town}': source['method']} if source else {}      # build_open_data.py stops without it
 
 def _by(found, which):
     return sorted(found, key=lambda town: (found[town].get('order', {}).get(which, 10**6), town))
@@ -129,5 +137,6 @@ def split(data, page_dir):
         if 'file' not in t['map']: continue            # the page opens with these
         about = t['map']['about']; html = _section(about, F[about]['about']) if about in F and 'about' in F[about] else ''
         keys = {k for n in {town, about} & set(F) for k in F[n]['text']} | set(re.findall('data-t="([^"]+)"', html))
+        if 'walk' in t['map']['views']: keys |= {k for k in T if re.fullmatch(r'brief\.\w+', k)}      # the words of site/brief.js, which comes with the town too
         own[town] = {'about': about, 'html': html, 'text': {k: T[k] for k in sorted(keys - set(shared))}}
     return _html(page_dir, ''), own
