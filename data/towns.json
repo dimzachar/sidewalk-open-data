@@ -12,5 +12,6 @@
   "bounds": [[37.935, 23.67], [38.045, 23.80]], "views": ["walk", "road"], "tools": [], "walk_classes": "metre", "about": "athens", "source": "athens", "surveyed": "2022", "download": "athens"},
  "chalandri": {"file": "chalandri", "start": [[38.0143, 23.7955], 16], "bounds": [[37.995, 23.77], [38.035, 23.82]], "views": ["walk"], "tools": [], "walk_classes": "outline", "about": "chalandri", "layer": "https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&request=GetCapabilities&version=2.0.0", "download": "chalandri"},
  "heraklion": {"file": "heraklion", "start": [[35.3385, 25.1330], 16], "bounds": [[35.28, 25.07], [35.37, 25.21]], "views": ["plan"], "tools": [], "about": "heraklion", "source": "heraklion", "download": "heraklion"},
+ "lamia": {"file": "lamia", "names": "lamia-names", "start": [[38.8985, 22.4330], 16], "bounds": [[38.872, 22.40], [38.932, 22.47]], "views": ["walk"], "tools": [], "walk_classes": "access", "about": "lamia", "source": "lamia", "surveyed": "2023", "download": "lamia"},
  "chania": {"file": "chania", "start": [[35.5125, 24.0190], 16], "bounds": [[35.495, 23.985], [35.535, 24.070]], "views": ["walk", "road", "plan"], "tools": [], "walk_classes": "exact", "about": "chania", "source": "chania", "surveyed": "undated", "download": "chania", "maps": "https://gis.chania.gr/"}
 }

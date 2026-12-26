@@ -6,6 +6,12 @@
    "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en",
    "published": "2026-05-21"
   },
+  "lamia": {
+   "title": "Accessibility plan of the Municipality of Lamia, deliverable 1, map 10 (PDF page 152)",
+   "title_el": "Σχέδιο Αστικής Προσβασιμότητας Δήμου Λαμιέων, παραδοτέο Π.1, χάρτης 10 (σελίδα 152 του PDF)",
+   "url": "https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf",
+   "published": "2023-06"
+  },
   "heraklion": {
    "title": "Legal city blocks, Municipality of Heraklion",
    "title_el": "Οικοδομικά τετράγωνα, Δήμος Ηρακλείου",
