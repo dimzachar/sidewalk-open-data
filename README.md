@@ -95,6 +95,7 @@ Scripts that only towns with a file of their own need, `priority.js` and `brief.
 
 - `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
+- `site/names.js` writes the street names, on a canvas of its own above the streets. They are placed again only when the map stops moving. A name is written as the data has it, in both languages of the page.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
 - Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
 - In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.
