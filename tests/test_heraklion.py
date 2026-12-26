@@ -1,12 +1,14 @@
 """The data rules for Heraklion, where the only official widths found are the planned ones of the city plan."""
 import csv, json, sys
 from pathlib import Path
+import pytest
 from shapely.geometry import LineString, Polygon
 from shapely.strtree import STRtree
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_heraklion as build
+from test_map import colours, english, ready
 
 FEATURES = json.loads((ROOT / 'data/heraklion.geojson').read_text(encoding='utf8'))['features']
 ROWS = [f['properties'] for f in FEATURES]
@@ -52,3 +54,39 @@ def test_leaves_unclear_places_blank():
     assert measure([SOUTH, slanted], STREET) == (None, None)                              # the block does not follow the street
     assert measure([SOUTH, NORTH], STREET, [(0, 3), (60, 3)]) == (None, None)             # a divided road: two lines between the blocks
     assert measure([SOUTH, NORTH, Polygon([(0, -2), (60, -2), (60, 2), (0, 2)])], STREET) == (None, None)     # the line runs over a block
+
+# --- the page
+
+def opened(page, name='Heraklion'):
+    page.click('#a-heraklion'); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
+    return ready(page)
+
+def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit):
+    page = opened(ready(visit()))
+    km = lambda rows: f"{sum(p['length_m'] for p in rows) / 1000:.1f}"
+    assert f"{km([p for p in ROWS if p['city_plan_street_width_m']])} of the {km(ROWS)} km" in page.inner_text('#share')
+    assert page.locator('#keys .k').count() == 5 and colours(page) > 4
+    for part in ('.views', '#plan', '#sum', '#walk', '#about-crete', '#about-athens', '#parts'):
+        assert page.locator(part).is_hidden(), part
+    card = page.inner_text('#card')
+    assert 'City plan, planned' in card and 'sidewalks included' in card and 'No current road or sidewalk width found' in card
+    assert 'survey' not in card.lower() and 'Difference' not in card
+    assert page.get_attribute('#card a[href*="data.europa.eu"]', 'href').endswith('tsp_pol_ot') and page.locator('#card a[href*="dimosagn"]').count() == 0
+    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
+    assert page.locator('.views button:visible').count() == 6
+    page.click('#m-plan')
+    assert 'Wider than planned' in page.inner_text('#keys') and page.locator('#plan').is_visible() and not page.problems
+
+def test_a_link_opens_heraklion_and_a_street_is_found(visit):
+    page = ready(visit())
+    page.goto('about:blank'); page.goto(page.site + '#heraklion')
+    page.wait_for_function("document.getElementById('ttl').textContent.includes('Heraklion')")
+    page.fill('#q', 'Κονδυλάκη'); page.press('#q', 'Enter')
+    page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κονδυλάκη')")
+    with page.expect_download() as d: page.click('#csv')
+    assert Path(d.value.path()).read_bytes() == (ROOT / 'data/heraklion.csv').read_bytes() and not page.problems
+
+@pytest.mark.parametrize('width', [360, 1280])
+def test_heraklion_is_all_greek_and_fits(visit, width):
+    page = opened(ready(visit(width, 780, locale='el-GR')), 'Ηράκλειο')
+    assert not english(page) - {'CC', 'BY'} and page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems
