@@ -63,10 +63,20 @@ def test_only_those_sides_stay_on_the_map(visit):
     assert page.locator('#broken').is_hidden() and colours(page) > 4        # the other views show every street
     assert page.problems == []
 
+def test_the_script_comes_with_the_view_and_its_absence_leaves_the_view_as_it_was(visit):
+    page = visit(); asked = []; page.on('request', lambda q: asked.append(q.url.split('/')[-1]))
+    choose(page, 'athens'); page.wait_for_function("document.getElementById('town').dataset.town === 'athens'"); ready(page)
+    assert 'broken.js' not in asked
+    page.click('#m-cond'); page.wait_for_selector('#broken-list .rk'); page.click('#m-walk'); page.click('#m-cond')
+    assert asked.count('broken.js') == 1 and page.problems == []
+    page = ready(visit(block='broken.js')); choose(page, 'athens'); page.wait_for_function("document.getElementById('town').dataset.town === 'athens'"); ready(page)
+    page.click('#m-cond'); page.wait_for_function("document.getElementById('msg').textContent.includes('did not load')")
+    assert page.get_attribute('#m-walk', 'aria-pressed') == 'true' and page.locator('#cond').is_hidden()
+
 def test_a_side_counts_only_when_the_survey_says_both_of_that_side(visit):
     row = lambda *s: {'length_m': 10, 'street_name': 'A', **{f'survey_sidewalk_{d}_{k}': v for d, x in zip(('left', 'right'), s) for k, v in zip(('class_m', 'condition'), x)}}
     count = lambda kind, *s: ready(page).evaluate('([r, k]) => Broken.find([r], k).found.length', [row(*s), kind])
-    page = visit()
+    page = opened(visit)
     assert count('narrow', ('<1.0', 'poor'), (None, None)) == 1
     for s in ((('<1.0', 'good'), ('>2.0', 'poor')), (('1.0-2.0', 'poor'),) * 2, (('<1.0', None), (None, 'poor')), (('none', None),) * 2): assert count('narrow', *s) == 0, s
     assert count('wide', ('>2.0', 'good'), ('>2.0', 'poor')) == 1

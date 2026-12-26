@@ -1,6 +1,6 @@
 /* Sidewalks in poor condition, by how wide they are: a list of streets under the view "Condition", and the same sides alone on the map.
-   A town with the view gets it by itself, once text/broken.json has its figures for the whole town, as in broken.town.narrow.athens. */
-const Broken = (() => {
+   The page loads this file when the view is first opened. A town with the view gets it by itself, once text/broken.json has its figures for the whole town, as in broken.town.narrow.athens. */
+self.Broken = (() => {
   const SIDES = ['left', 'right'], width = (p, d) => p[`survey_sidewalk_${d}_class_m`], poor = (p, d) => p[`survey_sidewalk_${d}_condition`] === 'poor';
   /* Which sides of a stretch each list is about. A class counts only when every width in it fits: Athens' "1.0-2.0" is neither narrow nor wide. */
   const KINDS = {
