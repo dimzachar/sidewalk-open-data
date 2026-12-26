@@ -36,6 +36,12 @@
    "url": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot",
    "published": "2026-11-26"
   },
+  "chania": {
+   "title": "Street network of the mobility plan, Municipality of Chania",
+   "title_el": "Οδικό δίκτυο του ΣΒΑΚ, Δήμος Χανίων",
+   "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en",
+   "published": "2026-05-21"
+  },
   "lamia": {
    "title": "Accessibility plan of the Municipality of Lamia, deliverable 1, map 10 (PDF page 152)",
    "title_el": "Σχέδιο Αστικής Προσβασιμότητας Δήμου Λαμιέων, παραδοτέο Π.1, χάρτης 10 (σελίδα 152 του PDF)",

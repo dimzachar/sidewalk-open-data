@@ -48,6 +48,11 @@ def test_a_planned_width_has_enough_readings_and_the_rest_is_blank(town):
         return 0 < w <= 2 * build.REACH and p['plan_readings'] >= build.FEWEST and p['plan_state'] == ('pedestrian' if p['road_class'] in ('pedestrian', 'steps') else 'unknown')
     assert not bad(town, ok)
 
+def test_leaves_out_repealed_blocks(tmp_path):
+    block = lambda state, w: {'properties': {'isxys_ot': state}, 'geometry': {'type': 'Polygon', 'coordinates': [[(0, 0), (w, 0), (w, 1), (0, 1), (0, 0)]]}}
+    (tmp_path / 'blocks').write_text(json.dumps({'features': [block('Ισχύοντα', 1), block('Κατεργηθέν', 2), block(None, 3)]}), encoding='utf8')
+    assert [b.area for b in build.legal_blocks(tmp_path / 'blocks')] == [1, 3]
+
 def test_reads_blocks_from_a_shapefile_without_the_traffic_islands(tmp_path):
     square = lambda x: [(x, 0), (x, 9), (x + 9, 9), (x + 9, 0), (x, 0)]
     def record(rings):
