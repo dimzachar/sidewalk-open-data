@@ -61,12 +61,24 @@ def test_every_view_works_in_both_towns(visit):
     page = ready(visit())
     for town in ('elounda', 'agios-nikolaos'):
         page.click(f'#a-{town}')
-        for mode in ('walk', 'fix', 'road', 'src'):
+        for mode in ('walk', 'fix', 'road', 'plan', 'src'):
             page.click(f'#m-{mode}')
             assert page.locator('#keys .k').count() >= 5
             assert page.locator('#rank .rk').first.is_visible() == (mode == 'fix')
             assert colours(page) > 2, (town, mode)
     assert not page.problems
+
+def test_the_plan_view_shows_how_much_narrower_a_street_is(visit):
+    page = ready(visit())
+    page.click('#m-plan')
+    assert page.locator('#keys .k').count() == 7 and colours(page) > 4
+    first = page.locator('#gaps .rk').first; name = first.locator('b').inner_text(); first.click()
+    card = page.locator('#card')
+    assert name == card.locator('h3').inner_text() and 'narrower than planned' in card.inner_text() and 'Street today' in card.inner_text()
+    page.click('#a-elounda')
+    assert 'cannot be compared' in page.inner_text('#pl-lead') and page.locator('#gaps .rk').count() == 0
+    page.click('#m-walk')
+    assert page.locator('#plan').is_hidden() and not page.problems
 
 def test_downloads_are_the_dataset(visit):
     page = ready(visit())
@@ -132,12 +144,16 @@ def test_a_greek_browser_gets_everything_in_greek(visit):
     assert page.inner_text('.rep form [role=status]') == TEXT['refused.empty']['el']
     for town in ('elounda', 'agios-nikolaos'):
         page.click(f'#a-{town}')
-        for mode in ('walk', 'fix', 'road', 'src'):
+        for mode in ('walk', 'fix', 'road', 'plan', 'src'):
             page.click(f'#m-{mode}')
             assert not english(page), (town, mode)
     page.click('#m-fix')
     for i in range(0, 12, 2):
         page.locator('#rank .rk').nth(i).click()
+        assert not english(page), i
+    page.click('#m-plan')
+    for i in range(0, 12, 3):
+        page.locator('#gaps .rk').nth(i).click()
         assert not english(page), i
     for b in page.locator('#pub button:enabled').all():
         b.click()
@@ -157,7 +173,7 @@ def test_the_choice_of_language_is_remembered_and_keeps_your_place(visit):
 
 def test_greek_fits_on_a_phone(visit):
     page = ready(visit(360, 780, locale='el-GR'))
-    for mode in ('fix', 'road', 'src', 'walk'):
+    for mode in ('fix', 'road', 'plan', 'src', 'walk'):
         page.click(f'#m-{mode}')
         assert page.evaluate('document.documentElement.scrollWidth') <= 360
         assert page.evaluate("[...document.querySelectorAll('aside button, dt')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.innerText)") == []

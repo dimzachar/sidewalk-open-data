@@ -12,7 +12,8 @@ PUBLISHED = json.loads((ROOT / 'data/published_widths.json').read_text(encoding=
 ROWS = [f['properties'] for f in json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']]
 PLACES = json.loads((ROOT / 'data/places.json').read_text(encoding='utf8'))
 # texts chosen by a value in the data, as T('start.' + value)
-FROM_DATA = {'class': 'road_class', 'surface': 'surface', 'outline': 'outline_check', 'thesis_note': 'thesis_2009_note', 'confidence': 'confidence', 'walk': 'left_side_is'}
+FROM_DATA = {'class': 'road_class', 'surface': 'surface', 'outline': 'outline_check', 'thesis_note': 'thesis_2009_note', 'confidence': 'confidence', 'walk': 'left_side_is',
+             'plan': 'plan_state', 'today': 'today_basis'}
 
 numbers = lambda t: sorted(n.replace(',', '.') for n in re.findall(r'\d+(?:[.,]\d+)*', re.sub(r'<[^>]*>', '', t)))
 tags = lambda t: sorted(re.findall(r'<[^>]*>', t))

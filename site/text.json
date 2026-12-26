@@ -70,6 +70,9 @@
  "mode.road": {
   "en": "Roads",
   "el": "Δρόμοι"},
+ "mode.plan": {
+  "en": "Against the plan",
+  "el": "Σε σχέση με το σχέδιο"},
  "mode.src": {
   "en": "Source",
   "el": "Πηγή"},
@@ -115,6 +118,27 @@
  "key.road.unknown": {
   "en": "No width found",
   "el": "Δεν βρέθηκε πλάτος"},
+ "key.plan.narrower_2": {
+  "en": "Narrower by at least 2 m",
+  "el": "Στενότερος κατά τουλάχιστον 2 μ."},
+ "key.plan.narrower_1": {
+  "en": "Narrower by at least 1 m",
+  "el": "Στενότερος κατά τουλάχιστον 1 μ."},
+ "key.plan.narrower_0": {
+  "en": "Narrower, maybe by under 1 m",
+  "el": "Στενότερος, ίσως κατά λιγότερο από 1 μ."},
+ "key.plan.same": {
+  "en": "No clear difference",
+  "el": "Χωρίς σαφή διαφορά"},
+ "key.plan.wider": {
+  "en": "Wider than planned",
+  "el": "Φαρδύτερος από το σχέδιο"},
+ "key.plan.na": {
+  "en": "Pedestrian street or steps, not compared",
+  "el": "Πεζόδρομος ή σκαλοπάτια, εκτός σύγκρισης"},
+ "key.plan.unknown": {
+  "en": "Unknown, or no planned width",
+  "el": "Άγνωστο ή χωρίς προβλεπόμενο πλάτος"},
  "key.src.existing": {
   "en": "Exact widths, 2021 study",
   "el": "Ακριβή πλάτη, μελέτη 2021"},
@@ -234,6 +258,63 @@
   "en": "{out} named streets are not in the list because less than 100 m of them could be judged. Unnamed streets are only on the map. In all, {unknown} of {all} km is unknown.",
   "el": "{out} δρόμοι με όνομα δεν είναι στη λίστα, γιατί μπορούσαν να κριθούν λιγότερα από 100 μ. τους. Οι δρόμοι χωρίς όνομα φαίνονται μόνο στον χάρτη. Συνολικά, {unknown} από {all} χλμ. είναι άγνωστα."},
 
+ "plan.title": {
+  "en": "Planned and actual width",
+  "el": "Προβλεπόμενο και σημερινό πλάτος"},
+ "plan.lead": {
+  "en": "{n} of the {all} km that could be compared is narrower than the city plan.",
+  "el": "Από τα {all} χλμ. που μπορούσαν να συγκριθούν, τα {n} είναι στενότερα από το σχέδιο πόλης."},
+ "plan.none": {
+  "en": "No city plan lines were found for Elounda, so its streets cannot be compared.",
+  "el": "Δεν βρέθηκαν γραμμές σχεδίου πόλης για την Ελούντα, οπότε οι δρόμοι της δεν μπορούν να συγκριθούν."},
+ "plan.list": {
+  "en": "Streets with the largest gap along their compared length. Streets with under 100 m compared are not listed.",
+  "el": "Οι δρόμοι με τη μεγαλύτερη διαφορά στο μήκος που συγκρίθηκε. Δρόμοι με λιγότερα από 100 μ. σύγκρισης δεν είναι στη λίστα."},
+ "plan.along": {
+  "en": "Narrower along {n} of {all} m compared, by at least this much on average there",
+  "el": "Στενότερος σε {n} από τα {all} μ. που συγκρίθηκαν, κατά τουλάχιστον τόσο κατά μέσο όρο εκεί"},
+ "plan.method": {
+  "en": "The city plan’s legal lines give the width of the whole street. Today’s width is the road plus both sidewalks. Most of today’s figures are ranges, so the difference is a range too, and the colours use the smallest difference it allows.",
+  "el": "Οι θεσμοθετημένες γραμμές του σχεδίου πόλης δίνουν το πλάτος όλου του δρόμου. Το σημερινό πλάτος είναι το οδόστρωμα μαζί με τα δύο πεζοδρόμια. Τα περισσότερα σημερινά στοιχεία είναι εύρη, οπότε και η διαφορά είναι εύρος, και τα χρώματα δείχνουν τη μικρότερη διαφορά που αυτό επιτρέπει."},
+ "plan.caution": {
+  "en": "Small differences may only reflect how the lines were drawn. A difference does not say why it exists. The plan may not have been carried out yet, and open ground beyond the sidewalk is not counted as street. The plan’s lines do not say how wide each sidewalk should be.",
+  "el": "Οι μικρές διαφορές μπορεί να οφείλονται μόνο στον τρόπο που σχεδιάστηκαν οι γραμμές. Μια διαφορά δεν λέει γιατί υπάρχει. Το σχέδιο ίσως δεν έχει εφαρμοστεί ακόμη, και ο ελεύθερος χώρος πέρα από το πεζοδρόμιο δεν μετρά ως δρόμος. Οι γραμμές του σχεδίου δεν λένε πόσο πλατύ πρέπει να είναι κάθε πεζοδρόμιο."},
+ "plan.today": {
+  "en": "Street today",
+  "el": "Ο δρόμος σήμερα"},
+ "plan.difference": {
+  "en": "Difference",
+  "el": "Διαφορά"},
+ "plan.at_least": {
+  "en": "at least {w} m",
+  "el": "τουλάχιστον {w} μ."},
+ "plan.narrower": {
+  "en": "{w} narrower than planned",
+  "el": "{w} στενότερος από το σχέδιο"},
+ "plan.wider": {
+  "en": "{w} wider than planned",
+  "el": "{w} φαρδύτερος από το σχέδιο"},
+ "plan.overlap": {
+  "en": "none that these figures can show",
+  "el": "καμία που να φαίνεται από αυτά τα στοιχεία"},
+ "plan.unknown": {
+  "en": "unknown, because today’s road or a sidewalk has no reliable figure",
+  "el": "άγνωστη, γιατί το σημερινό οδόστρωμα ή κάποιο πεζοδρόμιο δεν έχει αξιόπιστο στοιχείο"},
+ "plan.unclear": {
+  "en": "unknown, because the plan’s lines do not clearly frame this stretch",
+  "el": "άγνωστη, γιατί οι γραμμές του σχεδίου δεν ορίζουν καθαρά αυτό το τμήμα"},
+ "plan.pedestrian": {
+  "en": "not compared on pedestrian streets and steps",
+  "el": "δεν γίνεται σύγκριση σε πεζοδρόμους και σκαλοπάτια"},
+ "today.study": {
+  "en": "2021 study",
+  "el": "μελέτη 2021"},
+ "today.outline": {
+  "en": "road outline, give or take 0.5 m, plus surveyed sidewalks",
+  "el": "περίγραμμα δρόμου, με απόκλιση 0,5 μ., συν τα πεζοδρόμια της αποτύπωσης"},
+ "today.survey": {
+  "en": "2020 survey",
+  "el": "αποτύπωση 2020"},
  "find": {
   "en": "Find a street",
   "el": "Βρείτε έναν δρόμο"},
@@ -584,8 +665,8 @@
   "en": "<b><a href=\"https://gis.dimosagn.gr/\">Municipal map system: road outlines</a>.</b> The road’s edges, digitised by the municipality. Measured here every 4 m, they give the road in metres. The layer has no date and misses the main avenues.",
   "el": "<b><a href=\"https://gis.dimosagn.gr/\">Σύστημα χαρτών του δήμου: περιγράμματα δρόμων</a>.</b> Τα όρια του οδοστρώματος, ψηφιοποιημένα από τον δήμο. Μετρήθηκαν εδώ κάθε 4 μ. και δίνουν το οδόστρωμα σε μέτρα. Το επίπεδο δεν έχει ημερομηνία και του λείπουν οι κύριες λεωφόροι."},
  "from.city_plan": {
-  "en": "<b><a href=\"https://gis.dimosagn.gr/\">Municipal map system: city plan lines</a>.</b> The legal width of the whole street, sidewalks included, as planned. Agios Nikolaos only.",
-  "el": "<b><a href=\"https://gis.dimosagn.gr/\">Σύστημα χαρτών του δήμου: γραμμές σχεδίου πόλης</a>.</b> Το θεσμοθετημένο πλάτος όλου του δρόμου, μαζί με τα πεζοδρόμια, όπως προβλέπεται. Μόνο για τον Άγιο Νικόλαο."},
+  "en": "<b><a href=\"https://gis.dimosagn.gr/\">Municipal map system: city plan lines</a>.</b> The legal width of the whole street, sidewalks included, as planned. Agios Nikolaos only. Where the lines clearly frame a street, the map compares them with today’s width.",
+  "el": "<b><a href=\"https://gis.dimosagn.gr/\">Σύστημα χαρτών του δήμου: γραμμές σχεδίου πόλης</a>.</b> Το θεσμοθετημένο πλάτος όλου του δρόμου, μαζί με τα πεζοδρόμια, όπως προβλέπεται. Μόνο για τον Άγιο Νικόλαο. Όπου οι γραμμές ορίζουν καθαρά έναν δρόμο, ο χάρτης τις συγκρίνει με το σημερινό πλάτος."},
  "from.thesis": {
   "en": "<b><a href=\"https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323\">NTUA thesis, 2009</a>.</b> Road width at 30 cross-sections, including the main avenues.",
   "el": "<b><a href=\"https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323\">Διπλωματική εργασία ΕΜΠ, 2009</a>.</b> Πλάτος οδοστρώματος σε 30 διατομές, μαζί με τις κύριες λεωφόρους."},
