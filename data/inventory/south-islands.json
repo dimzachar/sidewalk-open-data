@@ -617,11 +617,13 @@
    "Mobility plan presentation of 2026: no widths; its first deliverable was not found",
    "Accessibility plan files are in a Google Drive folder that could not be read",
    "Search: Δήμος Ρόδου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας Π1 υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "The Google Drive folder of the accessibility plan, linked from https://www.rhodes.gr/diavoulefsi-sto-plaisio-ekponisis-tou-schediou-astikis-prosvasimotitas-s-a-p-tou-dimou-rodou/, no longer exists (error 404)",
+   "https://www.dimokratiki.gr/10-03-2026/pragmatopiithike-i-1i-dimosia-diavoulefsi-tou-schediou-viosimis-astikis-kinitikotitas-svak-gia-ton-dimo-rodou/ and two later articles (mobility plan by MSM, first deliverable presented in March 2026: no link, no widths)",
+   "https://www.rhodes.gr/prosklisi-symmetochis-stin-1i-dimosia-diavoulefsi-gia-to-schedio-viosimis-kinitikotitas-svak-dimou-rodou/ (no documents)",
+   "second search: Ρόδου ΣΒΑΚ ανάδοχος παραδοτέο; MSM ΣΒΑΚ Ρόδου 1ο παραδοτέο; Ρόδος gis geoserver ρυμοτομικό"
   ],
-  "needs_host": [
-   "drive.google.com"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -629,15 +631,22 @@
   "municipality_el": "Μυτιλήνης",
   "regional_unit": "Lesvos",
   "population_2021": 58285,
-  "status": "nothing found",
+  "status": "unreachable",
   "sources": [],
   "looked_at": [
    "Charging plan deliverable 1a: text read, no widths",
    "Accessibility plan page: no documents",
    "Mobility plan is still under way",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "http://mytilene.sbak.gr/ (site of the mobility plan by MSM: could not be read)",
+   "https://www.e-pepba.gr/sites/default/files/2022-09/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7%20%CE%A3%CE%92%CE%91%CE%9A.pdf (presentation of the plan: no widths)",
+   "https://symmetexo.mytilene.gr/ (the 2026 traffic study is there, only for registered users)",
+   "https://www.lesvosnews.net/articles/news-categories/periballon/allazei-o-kykloforiakos-hartis-tis-mytilinis-neos-kombos-dromoi (proposed changes on a few streets)",
+   "second search: Μυτιλήνης ΣΒΑΚ παραδοτέο; κυκλοφοριακή μελέτη Μυτιλήνης; mytilene.sbak.gr Στάδιο 2"
   ],
-  "needs_host": [],
+  "needs_host": [
+   "mytilene.sbak.gr"
+  ],
   "checked_on": "2026-12-26"
  },
  {
@@ -650,7 +659,12 @@
   "looked_at": [
    "https://www.anagnostis.org/2024/08/27/nea-epochi-stin-tripoli-oloklirothike-to-schedio-astikis-prosvasimotitas-gia-mia-pio-prosvasimi-poli/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Τρίπολης Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://www.ertnews.gr/perifereiakoi-stathmoi/tripoli/oloklirothike-to-sxedio-astikis-prosvasimotitas-sto-dimo-tis-tripolis/ (no documents)",
+   "https://www.arcadiaportal.gr/news/i-dimotiki-koinotita-tripolis-enekrine-tin-epikairopoiisi-tis-kykloforiakis-meletis-oi-allages and two articles on the traffic study approved in 2026 (no link to the study, no widths)",
+   "https://www.sustainable-city.gr/ (no study documents)",
+   "second search: Τρίπολης ΣΑΠ ανάδοχος Π1 Π2; κυκλοφοριακή μελέτη Τρίπολης πλάτη οδών"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -665,7 +679,11 @@
   "looked_at": [
    "https://www.zakynthos.gov.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-sto-dimo-zakynthou/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Ζακύνθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο Π1 πλάτος πεζοδρομίων pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://www.zakynthos.gov.gr/i-zakynthos-allazei-xekina-i-2i-fasi-efarmogis-tis-neas-kykloforiakis-meletis/ (traffic study in Government Gazette B 1282/2025: study not linked)",
+   "https://www.zakynthos.gov.gr/apokatastaseis-kai-kataskeves-pezodromion-dimou-zakynthou/ (sidewalk repairs: names streets, no widths)",
+   "second search: Ζακύνθου ΣΑΠ ανάδοχος ΣΒΑΚ; κυκλοφοριακή μελέτη Ζακύνθου πλάτος οδοστρώματος"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -675,15 +693,22 @@
   "municipality_el": "Κω",
   "regional_unit": "Kos",
   "population_2021": 36986,
-  "status": "nothing found",
+  "status": "unreachable",
   "sources": [],
   "looked_at": [
    "Traffic study presentation on kos.gov.gr: proposed cross-sections only",
    "Accessibility plan announcement mentions map files but links none",
    "Search: Δήμος Κω ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας Π1 πλάτος πεζοδρομίων οδοστρώματος pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://kos.gov.gr/o-dimos-ko/s-v-a-k/ (all stages of the mobility plan; footer: \"© 2022. All Rights Reserved\")",
+   "https://kos.gov.gr/wp-content/uploads/2021/03/Στάδιο-2.pdf (existing conditions, the likely place for widths: the file could not be opened)",
+   "https://kos.gov.gr/wp-content/uploads/2021/03/ΠΑΡΑΔΟΤΕΟ-4oJun_23.pdf (says most sidewalks are too narrow and refers to maps that are not in it)",
+   "second search: Κω ΣΒΑΚ ΣΑΠ χάρτες; Κως ΣΒΑΚ Στάδιο 2 πλάτος οδοστρώματος"
   ],
-  "needs_host": [],
+  "needs_host": [
+   "kos.gov.gr"
+  ],
   "checked_on": "2026-12-26"
  },
  {
@@ -696,7 +721,9 @@
   "looked_at": [
    "oldsite.nafplio.gr: older technical description of a cycle route, seen in search, not opened: the site answers 403",
    "Search: Δήμος Ναυπλιέων ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "second search: Ναυπλιέων ΣΒΑΚ ΣΑΠ ανάδοχος; Ναύπλιο ΣΑΠ διαβούλευση; Ναύπλιο gis ρυμοτομικό"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -710,7 +737,11 @@
   "sources": [],
   "looked_at": [
    "Search: Δήμος Αργοστολίου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://argostoli.gov.gr/ notice of 2023-05-12 on the traffic study (one-way streets, study not linked)",
+   "https://argostoli.diavouleuseis.gr/ (no traffic or accessibility study listed)",
+   "second search: Αργοστολίου ΣΒΑΚ ΣΑΠ ανάδοχος; κυκλοφοριακή μελέτη Αργοστολίου πλάτος οδών"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -725,7 +756,10 @@
   "looked_at": [
    "Charging plan deliverable 3, p3_sfio_leykadasteliko.pdf: seen in search, not opened",
    "Search: Δήμος Λευκάδας ΣΒΑΚ ΣΑΠ ΣΦΗΟ παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://lefkada.gov.gr/wp-content/uploads/2023/02/2o-paradoteo-_epich.-schediasmos-d.-leykadas_final.pdf (operational plan, first 100,000 characters: no widths)",
+   "second search: Λευκάδας ΣΒΑΚ παραδοτέο ΣΑΠ; Λευκάδα ΣΒΑΚ διαβούλευση μελετητής"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -740,7 +774,10 @@
   "looked_at": [
    "Accessibility plan: announcement and questionnaire only",
    "Search: Δήμος Ικαρίας Ιθάκης Τήνου Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://kefaloniafocus.com/ithaki/2024/12/24045/ (accessibility plan finished: no documents, no consultant)",
+   "second search: Ιθάκης Βαθύ ΣΑΠ παραδοτέο ανάδοχος"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -750,14 +787,22 @@
   "municipality_el": "Ανατολικής Σάμου",
   "regional_unit": "Samos",
   "population_2021": 20025,
-  "status": "nothing found",
+  "status": "unreachable",
   "sources": [],
   "looked_at": [
    "https://islandofsamos.gr/sxdeio-astikis-prosvasimotitas/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Ανατολικής Σάμου ΣΒΑΚ ΣΑΠ παραδοτέο Π1 πλάτος πεζοδρομίων οδοστρώματος pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://www.google.com/maps/d/u/0/edit?mid=1Og6W6u6gQw_ncktUX99DdjB3XgInXZo (public map of the plan: routes per block side, cross-sections, ramps, crossings; could not be opened, and may hold only proposals)",
+   "https://samosvoice.gr/wp-content/uploads/2023/01/ODIGIES_XRHSEIS_SAP.pdf (guide to the map, by the consultant Anaptyxiaki)",
+   "https://www.islandofsamos.gr/enhmerwsh/deltia-typou/item/2166-sxedio-satikis-prosvasimotitas (could not be read)",
+   "https://polsxedia.ypen.gov.gr/tps_details/%CE%925_137 (local plan: no files offered)",
+   "second search: Ανατολικής Σάμου ΣΑΠ ανάδοχος ΣΒΑΚ"
   ],
-  "needs_host": [],
+  "needs_host": [
+   "www.google.com"
+  ],
   "checked_on": "2026-12-26"
  },
  {
@@ -770,7 +815,10 @@
   "looked_at": [
    "ikaria.gov.gr: a tender for a study only",
    "Search: Δήμος Ικαρίας Ιθάκης Τήνου Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://ikaria.gov.gr/index.php?id=1574&option=com_attachments&task=download (brief for the mobility plan: says roads are narrow, no widths)",
+   "second search: Ικαρία Άγιος Κήρυκος ΣΑΠ ΣΒΑΚ παραδοτέο"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -785,7 +833,9 @@
   "looked_at": [
    "https://dimostinou.gr/oloklirothike-to-schedio-astikis-prosv/ (accessibility plan completed, no document linked)",
    "Search: Δήμος Ικαρίας Ιθάκης Τήνου Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "second search: Τήνου ΣΑΠ Π1 πλάτος πεζοδρομίων ανάδοχος"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -799,7 +849,10 @@
   "sources": [],
   "looked_at": [
    "Search: Δήμος Θήρας ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "NTUA thesis on sustainable mobility in Thira, dspace.lib.ntua.gr/xmlui/handle/123456789/54345 (first 100,000 characters: no widths per street)",
+   "second search: Θήρας ΣΒΑΚ κυκλοφοριακή μελέτη Φηρά πλάτος οδών"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -813,7 +866,11 @@
   "sources": [],
   "looked_at": [
    "Search: Δήμος Πάρου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://www.paros.gr/wp-content/uploads/2024/08/B1_STADIO_PAROS_3_11_id1466.pdf (general town plan: no street widths in the text read)",
+   "The mobility plan of Parikia is named in the local press, no document found",
+   "second search: Παροικιά ΣΒΑΚ κυκλοφοριακή μελέτη πλάτος; ΣΒΑΚ Παροικιάς παραδοτέο"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -827,7 +884,9 @@
   "sources": [],
   "looked_at": [
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "second search: Άνδρου ΣΒΑΚ ΣΑΠ Χώρα Γαύριο Μπατσί; Άνδρος κυκλοφοριακή μελέτη πλάτος οδοστρώματος"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -841,7 +900,9 @@
   "sources": [],
   "looked_at": [
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "second search: Καρπάθου Πηγάδια ΣΑΠ ΣΒΑΚ παραδοτέο; Κάρπαθος κυκλοφοριακή μελέτη πλάτος"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -855,7 +916,10 @@
   "sources": [],
   "looked_at": [
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://milos.gr/svak/ (mobility plan page: questionnaires only)",
+   "second search: Μήλου Αδάμαντας ΣΒΑΚ ΣΑΠ παραδοτέο"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -869,7 +933,11 @@
   "sources": [],
   "looked_at": [
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
-   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer"
+   "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
+   "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
+   "https://kea.gr/wp-content/uploads/2024/02/ΤΕΥΧΟΣ_1_signed.pdf (five rural roads, first 100,000 characters: no widths per street)",
+   "https://polsxedia.ypen.gov.gr/tps_details/%CE%925_149 (local plan: no files offered)",
+   "second search: Κέας Ιουλίδα Κορησσία ΣΑΠ ΣΒΑΚ"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
