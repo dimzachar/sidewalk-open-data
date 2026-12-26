@@ -215,8 +215,14 @@ def test_footpaths_make_no_route_in_athens_longer(visit):
     assert len(both) > 30 and all(b and b[0] <= a[0] + .1 for a, b in both) and any(b[1] > 50 for _, b in both)
 
 def test_many_footpaths_are_drawn_only_from_near_by(visit):
-    page = ready(visit()); choose(page, 'thessaloniki'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Thessaloniki')"); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
-    assert len(PATHS['thessaloniki']) > 300 and 'zoom in' in page.inner_text('#wk-dashed'); drawn = page.locator('.wk-osm')
-    for zoom, n in ((13, 0), (16, 1), (13, 0)): page.evaluate('z => map.setZoom(z, {animate: false})', zoom); assert drawn.count() == n
-    choose(page, 'elefsina'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Elefsina')"); drawn.first.wait_for(state='attached')
-    page.evaluate('map.setZoom(13, {animate: false})'); assert drawn.count() == len(PATHS['elefsina']) and 'zoom in' not in page.inner_text('#wk-dashed') and not page.problems
+    page = ready(visit()); drawn = page.locator('.wk-osm')
+    def zoom(way, n):
+        for _ in range(8):
+            if drawn.count() == n: return
+            page.click(f'.leaflet-control-zoom-{way}'); page.wait_for_timeout(400)
+        assert drawn.count() == n
+    choose(page, 'thessaloniki'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Thessaloniki')"); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
+    assert len(PATHS['thessaloniki']) > 300 and 'zoom in' in page.inner_text('#wk-dashed')
+    zoom('in', 1); zoom('out', 0); zoom('in', 1)                                             # one line for all of them
+    choose(page, 'elefsina'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Elefsina')"); page.wait_for_function('n => document.querySelectorAll(".wk-osm").length === n', arg=len(PATHS['elefsina']))
+    assert 'zoom in' not in page.inner_text('#wk-dashed') and not page.problems

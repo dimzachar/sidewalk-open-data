@@ -297,7 +297,7 @@
   "municipality_el": "Βόλου",
   "regional_unit": "Magnisia",
   "population_2021": 138865,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
    {
     "title": "Mobility plan, deliverable 5: existing traffic conditions and GIS maps",
@@ -328,6 +328,20 @@
     "terms": "none found",
     "checked": "page read",
     "note": "Existing widths in words for a few streets of the Palaia district only, mostly as ranges: Mitropolitou Grigoriou, Melounas, Sarantaporou, Almyrou and Papakyriazi. The works that followed may have changed them."
+   },
+   {
+    "title": "City blocks of Volos and Nea Ionia, municipal map service, layer 22",
+    "url": "https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": "2018 (last change)",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "4,093 blocks, 2,376 with a number. Only those give planned widths. On the map since 2026-12-26, built with scripts/build_city_plan.py. The street layers of the service have no width."
    }
   ],
   "looked_at": [
@@ -459,7 +473,7 @@
   "municipality_el": "Λαρισαίων",
   "regional_unit": "Larissa",
   "population_2021": 164381,
-  "status": "nothing found",
+  "status": "ready",
   "sources": [
    {
     "title": "Accessibility plan, consultation notice",
@@ -475,6 +489,21 @@
     "terms": "none found",
     "checked": "page read",
     "note": "Says sidewalk and carriageway widths are recorded at chosen points on the main walking routes. The study itself was not found online."
+   },
+   {
+    "title": "Streets («ΟΔΟΙ»), municipal map server",
+    "url": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2",
+    "page": null,
+    "kind": "map layer",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "personal and non-commercial use; written consent for other use (https://www.larissa.gov.gr/en/terms-of-use/)",
+    "checked": "opened",
+    "note": "Road width on 262 km, both sidewalks on 231 km, of which 105 km are also marked as having no sidewalk. No description, no survey date, and no word on which sidewalk is on which side. On the map since 2026-12-26, built with scripts/build_larissa.py."
    }
   ],
   "looked_at": [
@@ -489,9 +518,7 @@
    "council decisions DS-0526-2018 and DE-0749-2024 on www.larissa-dimos.gr: the site could not be read",
    "second search: Λαρισαίων ΣΑΠ ανάδοχος παραδοτέο Π1; ΣΑΠ έγκριση δημοτική επιτροπή; Λάρισα ΣΒΑΚ πλάτος πεζοδρομίου; Λάρισα gis ρυμοτομικό οικοδομικά τετράγωνα"
   ],
-  "needs_host": [
-   "larissa.gov.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -568,7 +595,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
-   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
+   "own GIS site: none found (links on aigialeia.eu and the public ArcGIS catalogue)",
    "https://gnomip.gr/ news of 2025-06-25: accessibility plan finished, reports sidewalk condition shares, no widths, no document",
    "search: ΣΒΑΚ Αιγιαλείας",
    "search: Σχέδιο Αστικής Προσβασιμότητας Αιγιαλείας Π.1",

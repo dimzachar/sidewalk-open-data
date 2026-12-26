@@ -24,6 +24,8 @@ WIDTHS = {
     ('survey_road_width_min_m', 'survey_road_width_max_m'): ('road', 'existing', 'surveyed', 'survey'),
     ('survey_sidewalk_{}_class_m',): ('sidewalk', 'existing', 'surveyed', 'survey'),
     ('survey_sidewalk_{}_min_m', 'survey_sidewalk_{}_max_m'): ('sidewalk', 'existing', 'surveyed', 'survey'),
+    ('survey_sidewalk_narrower_m',): ('sidewalk', 'existing', 'surveyed', 'survey'),
+    ('survey_sidewalk_wider_m',): ('sidewalk', 'existing', 'surveyed', 'survey'),
     ('survey_at_obstacles_{}_m',): ('sidewalk_at_obstacles', 'existing', 'surveyed', 'survey'),
     ('existing_road_width_min_m', 'existing_road_width_max_m'): ('road', 'existing', 'study', 'existing_source'),
     ('existing_sidewalk_{}_min_m', 'existing_sidewalk_{}_max_m'): ('sidewalk', 'existing', 'study', 'existing_source'),
@@ -76,6 +78,7 @@ def note(p, part, kind, side, greek):
     if kind in ('study', 'proposal'):
         text = p.get('existing_note' if kind == 'study' else 'planned_note')
         return (text, greek[text]) if text else None
+    if part == 'sidewalk' and not side: return 'The source does not say which side of the street this sidewalk is on.', 'Η πηγή δεν λέει σε ποια πλευρά του δρόμου είναι αυτό το πεζοδρόμιο.'
     block = side and part.startswith('sidewalk') and p.get(f'survey_block_{side}')
     return block and (f"Block: {block}. PDF page {p[f'survey_page_{side}']}.", f"Τετράγωνο: {block}. Σελίδα {p[f'survey_page_{side}']} του PDF.")
 

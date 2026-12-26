@@ -4,6 +4,7 @@
   "en": "Ilioupoli",
   "el": "στην Ηλιούπολη"
  },
+ "compare": {"area": "whole", "why": {"en": "Its map has no class for a missing sidewalk, so a street without one can be left out. The other surveys record where a sidewalk is missing.", "el": "Ο χάρτης της δεν έχει κατηγορία για πεζοδρόμιο που λείπει, οπότε ένας δρόμος χωρίς πεζοδρόμιο μπορεί να μη μετρά. Οι άλλες αποτυπώσεις γράφουν πού λείπει."}},
  "map": {
   "file": "ilioupoli",
   "start": [
