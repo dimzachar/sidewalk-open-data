@@ -167,7 +167,7 @@ def test_the_choice_of_language_is_remembered_and_keeps_your_place(visit):
     page.click('#m-fix'); page.click('.rep summary'); page.fill('#rn', 'Στενό')
     street = page.inner_text('#card h3')
     page.click('#lang')
-    assert 'Where to fix first' in page.inner_text('#fix') and page.title() == TEXT['title']['en']
+    assert 'Where to fix first' in page.inner_text('#fix') and page.title() == 'Agios Nikolaos | Street and sidewalk widths'
     assert (page.inner_text('#card h3'), page.input_value('#rn')) == (street, 'Στενό')
     page.reload(); ready(page)
     assert page.get_attribute('html', 'lang') == 'en' and page.inner_text('#lang') == 'Ελληνικά'

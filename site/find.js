@@ -8,12 +8,15 @@ const Find = (() => {
 
   const COMING = { o: ['u', 'i'], e: ['i'], a: ['e'] }; // "ermo" is on its way to "ermou", which sounds different
 
+  const HOUSE = /^\d{1,5}[a-zα-ω]?$/; // a house number such as 5 or 12α, or a postcode
+
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
-    let index, loading;
+    let index, loading, absent = {};
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w));
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return own.length ? own : all; };
-    const load = () => loading ||= get('street-names.json').then(({ places, names }) => {
+    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({}))]).then(([{ places, names }, towns]) => {
+      absent = towns;
       index = Object.entries(names).map(([name, at]) => { const w = read(name); return { name, at: at.map(i => places[i]), plain: w, sound: w.map(hear) }; });
     }).catch(e => { loading = null; throw e; });
     /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results. */
@@ -36,11 +39,32 @@ const Find = (() => {
       }
       return out.sort((a, b) => b.rank - a.rank || a.street.localeCompare(b.street, 'el', { sensitivity: 'base' }) || titles(a.town)[0].localeCompare(titles(b.town)[0]) || (a.part || 0) - (b.part || 0));
     }
-    function search(typed, here, titles) {
-      const all = look(typed, here, titles);
-      return { streets: all.slice(0, SHOWN), more: Math.max(0, all.length - SHOWN) };
+    /** What was typed without its house number, which no street of the map has. A number that comes first is part of a name, as in "28 Οκτωβρίου". */
+    function whole(typed) {
+      const all = words(typed), number = read(typed).slice(1).filter(w => HOUSE.test(w)), is = w => number.includes(plain(w));
+      if (!number.length) return [];
+      const last = is(all.at(-1)) ? [{ text: all.slice(0, -1).join(' '), left: all.at(-1) }] : [];
+      return [...last, { text: all.filter(w => !is(w)).join(' '), left: all.filter(is).join(' ') }];
     }
-    return { load, search, ready: () => !!index };
+    /** number is the house number that was left out, if any. Some streets do have a number in their name, so those that fit it stay in the list. */
+    function search(typed, here, titles) {
+      let all = look(typed, here, titles), number;
+      if (!all.some(s => s.sure)) for (const { text, left } of whole(typed)) {
+        const more = look(text, here, titles), key = s => [s.street, s.town, s.part].join(), had = new Set(all.map(key)), fresh = more.filter(s => !had.has(key(s)));
+        if (!fresh.length) continue;
+        all = [...fresh.filter(s => s.sure), ...all, ...fresh.filter(s => !s.sure)]; number = left;
+        break;
+      }
+      return { number, streets: all.slice(0, SHOWN), more: Math.max(0, all.length - SHOWN) };
+    }
+    /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names}, or null when none or several have.
+        Only whole words count: "Kifisia" is a town, and "Kifisias" a street that several towns have. */
+    function missing(typed) {
+      const ways = [typed, typed.replace(/x/gi, 'h')].map(t => words(t).map(hear)).filter(q => q.length);
+      const fits = Object.keys(absent).filter(id => absent[id].some(n => { const own = words(n).map(hear); return ways.some(q => q.every(w => own.includes(w))); }));
+      return fits.length === 1 ? { id: fits[0], names: absent[fits[0]] } : null;
+    }
+    return { load, search, missing, ready: () => !!index };
   }
 
   const EARTH = 111320; // metres in a degree of latitude

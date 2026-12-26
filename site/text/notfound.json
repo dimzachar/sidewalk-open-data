@@ -1,0 +1,5 @@
+{
+ "notfound.title": {"en": "There is no page at this address", "el": "Δεν υπάρχει σελίδα σε αυτή τη διεύθυνση"},
+ "notfound.lead": {"en": "The address may have a typing mistake. On the map you can search for your town or your street.", "el": "Ίσως η διεύθυνση γράφτηκε λάθος. Στον χάρτη μπορείτε να αναζητήσετε την πόλη ή τον δρόμο σας."},
+ "notfound.map": {"en": "Open the map", "el": "Άνοιγμα του χάρτη"}
+}

@@ -10,10 +10,11 @@ sources    the documents the page links to, by the name that map.source uses
 open_data  what the open dataset says about it: coverage, terms, credit, and which source each kind of width comes from; and those sources
 compare    how the page that ranks towns takes it (scripts/build_compare.py). "area" is what the survey covers, "whole" or "centre"; "why" in both languages keeps the
            town out of the ranking. Without it, a town "described" as "whole" counts as whole, and any other is listed as measured in part
+space      "note" in both languages: what a reader of the page /space must know about the town's figure (scripts/build_space.py)
 municipality  the name in data/inventory/ of the municipality the town is in, only when the two names differ, as for Stavroupoli in Pavlos Melas. The page
            that says which towns are here (scripts/build_coverage.py) would otherwise list that municipality as missing
 pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
-order      where the town stands in lists: "list", "title" and "described". Without it, a town goes last, by name
+order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the page's description for search engines: in is "whole", "part", "crete" or "planned", and the words in both languages
 """
 import json, os, re, sys
@@ -73,13 +74,15 @@ def pages(data):
     """The pages that the nightly checks open for the towns."""
     return _joined({}, ((n, t.get('pages', {})) for n, t in files(data).items()), 'page')
 
+def municipality_id(name): return re.sub('[^a-z]+', '-', name.lower()).strip('-')
+
 def municipalities(data):
     """The names, in English and Greek, of every municipality whose sources were looked for (data/inventory/), on the map or not."""
     found = {}
     for n in sorted(os.listdir(f'{data}/inventory')):
         if not n.endswith('.json'): continue
         for m in _json(f'{data}/inventory/{n}'):
-            town = re.sub('[^a-z]+', '-', m['municipality'].lower()).strip('-')
+            town = municipality_id(m['municipality'])
             if town in found: sys.exit(f'data/inventory/ has {m["municipality"]} twice.')
             found[town] = [m['municipality'], m['municipality_el']]
     return found
@@ -114,7 +117,7 @@ def features(data, page):
     return found
 
 def texts(data, page):
-    """All the page's texts. The title and the description name every town."""
+    """All the page's texts. The description names every town."""
     shared = _json(f'{page}/text.json'); own = _features(page); twice = sorted(set(shared) & set(own))
     if twice: sys.exit(f'site/text.json and site/text/ both have the text {twice[0]}.')
     F = files(data); T = _joined({**shared, **own}, ((n, t['text']) for n, t in F.items()), 'text')
@@ -124,7 +127,6 @@ def texts(data, page):
         if group == 'whole' or len(found) < 2: return ', '.join(found)
         return ', '.join(found[:-1]) + {'en': ' and ', 'el': ' και '}[lang] + found[-1]
     fill = lambda key, words: {lang: re.sub(r'\{(\w+)\}', lambda m: words(m[1], lang), t) for lang, t in T[key].items()}
-    T['title'] = fill('title', lambda _, lang: ', '.join(T[f'area.{n}'][lang] for n in _by(F, 'title')))
     T['description'] = fill('description', names)
     return T
 

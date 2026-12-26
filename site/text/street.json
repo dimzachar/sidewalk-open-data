@@ -7,5 +7,14 @@
   "el": "Τα ονόματα των δρόμων δεν φορτώθηκαν, οπότε εμφανίζονται μόνο πόλεις."},
  "street.more": {
   "en": "Streets not listed: {n}. Type more of the name, or add the town.",
-  "el": "Δρόμοι που δεν εμφανίζονται: {n}. Γράψτε περισσότερα γράμματα ή προσθέστε την πόλη."}
+  "el": "Δρόμοι που δεν εμφανίζονται: {n}. Γράψτε περισσότερα γράμματα ή προσθέστε την πόλη."},
+ "street.town_missing": {
+  "en": "{town} is not on the map",
+  "el": "Δεν υπάρχει στον χάρτη: {town}"},
+ "street.town_why": {
+  "en": "See which towns are, and why others are not",
+  "el": "Δείτε ποιες πόλεις υπάρχουν και γιατί λείπουν οι άλλες"},
+ "street.number": {
+  "en": "The map has no house numbers, so {number} was left out",
+  "el": "Ο χάρτης δεν έχει αριθμούς σπιτιών, οπότε το {number} αγνοήθηκε"}
 }

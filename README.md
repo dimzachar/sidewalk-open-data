@@ -69,6 +69,7 @@ Each night GitHub also prints the new reports, recent faults, changed checks and
 
 - A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. The limits a minute are approximate, and each Cloudflare location counts for itself.
 - `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there.
+- At any other address without a page, visitors get `site/404.html`, which leads back to the map. Cloudflare sends it by itself (`notFoundHandling`), without starting the Worker. The page loads nothing else from the site, and its links start with `/` because the wrong address may be a deep one.
 - What the free plan cannot stop: a flood of requests from many addresses uses up the 100,000 a day, which all Workers of the account share. A program can also imitate the page and send reports until the 300 of the day are full. They are never shown on the site.
 
 ## The MCP server
@@ -157,6 +158,10 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - What a town has is read from its widths, so a new town moves to the right place by itself. If its name is not in the name of its municipality, add `"municipality"` to `data/towns/<town>.json`, as for Stavroupoli.
 - The reason comes from `status` in `data/inventory/`. The notes, terms and addresses there are not shown.
 
+## For search engines
+
+`scripts/build_sitemap.py` lists every page in `/sitemap.xml`, which `/robots.txt` names, and pairs the Greek and the English file of a page. It is the last step of `npm run site`, so a new page is in it by itself.
+
 ## Bus stops
 
 `scripts/build_stops.py` writes [`/stops`](https://sidewalk-map.q2wz0v.workers.dev/stops) with every build: the bus stops where the sidewalks on both sides are narrow or missing. The rules are at the start of the script.
@@ -164,6 +169,13 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - A stop belongs to the nearest street within 15 m, read or not. Taking the nearest street that was read instead moves stops to a side street, and doubles the number in Athens.
 - Narrow means under 1.5 m, or under 1.0 m where the town's own classes do not split at 1.5 m. Missing counts only where the source says so.
 - A new town needs only `data/places/<town>.json`. A town with `in_combined_file` `false` stays out, because the page joins widths to OpenStreetMap's stops.
+
+## Schools
+
+`scripts/build_schools.py` writes [`/schools`](https://sidewalk-map.q2wz0v.workers.dev/schools) in the same way: the schools where every street beside them has narrow or missing sidewalks on both sides.
+
+- All streets beside the grounds count, because nobody recorded where the gate is. The nearest street alone would list about twice as many, with schools that have a wide sidewalk or a pedestrian street on another side.
+- A school with one unknown street beside it, and no good one, is counted as unknown.
 
 ## Reading another study
 
@@ -285,6 +297,8 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 
 - The street names load when somebody starts to type, not with the page.
 - Names are compared by sound, as for towns: "ermou" finds Ερμού. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
+- The dataset has no house numbers. A number after the name is left out when no street has it, and the first street in the list says so. A number that comes first is part of the name, as in "28 Οκτωβρίου".
+- A municipality that was checked but is not on the map comes first in the list, and opens `/coverage`. Its name must be typed whole, so that "Kifisias" still finds the street. The names are in `missing-towns.json`, which `scripts/build_coverage.py` writes.
 - The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
 - A street counts as near up to 150 m. Further away, the page says which town on the map is nearest. A location vaguer than 1 km is not used, and one vaguer than 40 m comes with a warning.
 - The nearest street on the map may not be the visitor's street, because some streets are not in the dataset. The card gives the distance, and says so when the street has no width or only a planned one.
@@ -315,6 +329,8 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
   - In the other towns a path that runs along a mapped street is left out too, because it is nearly always the street's sidewalk without the tag that says so.
   - Athens and Chania drew their own street lines. A path that meets an OpenStreetMap street there is led to the nearest mapped line within 8 m, so its last metres are approximate.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
+
+**A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.
 
 **Athens and Chania** also have ramps. There a route follows one side of each street, goes round corners freely, and changes sides only by crossing at a junction. `scripts/build_walk.py` finds what the source says about crossing at each end of each stretch: the ramps of the crossing in Athens, the rating of the ramps on both sides in Chania. The worse record counts where two differ, and no record means unknown.
 
