@@ -69,7 +69,8 @@ def read_class(label, kind):
     t = re.sub(r'^ΠΛΑΤΟΣ\s+(ΟΔΟΣΤΡΩΜΑΤΟΣ|ΠΕΖΟΔΡΟΜΙΟΥ|ΠΕΖΟΔΡΟΜΙΩΝ|ΟΔΟΥ|ΟΔΩΝ)\s*:?\s*', '', t)
     t = re.sub(r'(?<=\d)\s*(ΜΕΤΡΑ|ΜΕΤΡΩΝ|Μ)(?![Α-Ω])\.?', '', t).strip()
     if t == plain('none') or re.match(r'(ΑΠΟΥΣΙΑ|ΧΩΡΙΣ|ΔΕΝ ΥΠΑΡΧΕΙ|ΑΝΥΠΑΡΚΤ)', t): return 'none', 0, 0
-    if t in ('ΠΕΖΟΔΡΟΜΟΣ', 'ΠΕΖΟΔΡΟΜΟΙ', plain('pedestrian street')): return 'pedestrian street', None, None
+    if t == plain('pedestrian street') or re.fullmatch(
+            r'ΠΕΖΟΔΡΟΜ(ΟΣ|ΟΙ|ΗΜΕΝ(ΟΣ?|ΟΙ|Α|Η|ΕΣ)( (ΤΜΗΜΑ(ΤΑ)?|ΟΔΟ[ΣΙ]|ΔΡΟΜΟ[ΣΙ]))?)', t): return 'pedestrian street', None, None
     n = r'(\d{1,2}(?:\.\d+)?)'
     short = lambda v: f'{v:g}' if kind != 'sidewalk' else f'{v:.1f}' if round(v, 1) == v else f'{v:g}'
     for pattern, low in ((rf'(?:<=?|≤|ΕΩΣ|ΜΕΧΡΙ|ΚΑΤΩ (?:ΑΠΟ|ΤΩΝ)|ΜΙΚΡΟΤΕΡΟ (?:ΑΠΟ|ΤΩΝ|ΤΟΥ))\s*{n}', False),
