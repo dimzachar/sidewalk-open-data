@@ -8,7 +8,14 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent.parent / 'scripts'))
 import find_work
 
-HEAD = 'street_name,length_m,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,planned_sidewalk_right_min_m\n'
+HEAD = 'street_name,road_class,length_m,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,planned_sidewalk_right_min_m\n'
+ROWS = '''Long,residential,200,<1.5,,2.0
+Long,residential,150,,1.5-2.0,
+Short,residential,40,<1.5,,
+Read,residential,900,<1.5,none,
+Blank,residential,900,,,
+Walk,pedestrian,900,<1.5,,
+'''
 
 
 @pytest.fixture
@@ -19,7 +26,7 @@ def data(tmp_path):
     def town(name, views, tools, rows=''):
         (tmp_path / 'towns' / f'{name}.json').write_text(json.dumps({'map': {'file': name, 'views': views, 'tools': tools}}), encoding='utf8')
         (tmp_path / f'{name}.csv').write_text(HEAD + rows, encoding='utf8')
-    town('alpha', ['walk'], ['summary'], 'Long,200,<1.5,,2.0\nLong,150,,1.5-2.0,\nShort,40,<1.5,,\nRead,900,<1.5,<1.5,\nBlank,900,,,\n')
+    town('alpha', ['walk'], ['summary'], ROWS)
     town('beta', ['walk'], [])
     town('gamma', ['plan'], [])
     (tmp_path / 'places' / 'beta.json').write_text('[]')

@@ -24,11 +24,15 @@ def widths(row, side):
     """What the source says about the sidewalk on one side. Planned and estimated widths are not looked at."""
     return [v for k, v in row.items() if v and k.startswith((f'survey_sidewalk_{side}_', f'basemap_sidewalk_{side}_')) and k.endswith('_m')]
 
+def pedestrian(row):
+    return bool(row.get('survey_pedestrian_street')) or row.get('road_class') in ('pedestrian', 'steps')
+
 def half_read(rows):
-    """Metres by street where one side has a width and the other has none."""
+    """Metres by street where one side has a width and the other was not read. It asks only whether there is a width, never how wide:
+    towns have different classes (Athens: under 1 m, 1 to 2 m, over 2 m), so no limit fits them all. Pedestrian streets have no sides to read."""
     out = defaultdict(float)
     for r in rows:
-        if r.get('street_name') and sum(bool(widths(r, s)) for s in SIDES) == 1: out[r['street_name']] += float(r['length_m'] or 0)
+        if r.get('street_name') and not pedestrian(r) and sum(bool(widths(r, s)) for s in SIDES) == 1: out[r['street_name']] += float(r['length_m'] or 0)
     return {name: m for name, m in out.items() if m >= LONG}
 
 def gaps(data=DATA):
