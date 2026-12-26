@@ -14,7 +14,7 @@
   "start": [[35.5125, 24.019], 16],
   "bounds": [[35.495, 23.985], [35.535, 24.07]],
   "views": ["walk", "steps", "road", "plan"],
-  "tools": [],
+  "tools": ["routes"],
   "access": "chania-access",
   "walk_classes": "exact",
   "about": "chania",
@@ -99,6 +99,22 @@
   "take.credits.chania": {
    "en": "Widths, ramps and street lines: Municipality of Chania, mobility plan and map server, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, adapted. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
    "el": "Πλάτη, ράμπες και γραμμές δρόμων: Δήμος Χανίων, ΣΒΑΚ και διακομιστής χαρτών, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, με προσαρμογές. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  },
+  "route.avoid_ramps.chania": {
+   "en": "Avoid ramps rated not adequate",
+   "el": "Αποφυγή ραμπών που κρίθηκαν μη επαρκείς"
+  },
+  "route.over.chania": {
+   "en": "Street crossings on the route shown: {all}. With a ramp rated not adequate: {bad}. Not known on both sides: {dark}.",
+   "el": "Διασχίσεις δρόμων στη διαδρομή που φαίνεται: {all}. Με ράμπα μη επαρκή: {bad}. Χωρίς στοιχεία και για τις δύο πλευρές: {dark}."
+  },
+  "route.here.chania": {
+   "en": "Crossings with a ramp rated not adequate: {n}",
+   "el": "Διασχίσεις με ράμπα μη επαρκή: {n}"
+  },
+  "route.method.chania": {
+   "en": "A route follows one side of each street and changes sides only at a junction, where each crossing counts as 10 more metres. With “Avoid ramps rated not adequate” on, a crossing with such a ramp counts as 150 metres more, and one whose ramps are not known on both sides as 75. So it avoids them where the detour is short, and some can remain. The mobility plan does not say who rated the ramps, when, or what counts as adequate. Most streets have no width in the plan, so much of a route can be unknown. Crossing a pedestrian street is not counted.",
+   "el": "Η διαδρομή ακολουθεί μία πλευρά κάθε δρόμου και αλλάζει πλευρά μόνο σε διασταύρωση, όπου κάθε διάσχιση μετρά για 10 μέτρα επιπλέον. Με την «Αποφυγή ραμπών που κρίθηκαν μη επαρκείς», μια διάσχιση με τέτοια ράμπα μετρά για 150 μέτρα ακόμη, και μία χωρίς στοιχεία για τις ράμπες και των δύο πλευρών για 75. Έτσι τις αποφεύγει όπου η παράκαμψη είναι μικρή, και κάποιες μπορεί να μένουν. Το ΣΒΑΚ δεν λέει ποιος έκρινε τις ράμπες, πότε, ή τι σημαίνει επαρκής. Οι περισσότεροι δρόμοι δεν έχουν πλάτος στο σχέδιο, άρα μεγάλο μέρος μιας διαδρομής μπορεί να είναι άγνωστο. Η διάσχιση πεζοδρόμου δεν μετρά."
   }
  },
  "about": {

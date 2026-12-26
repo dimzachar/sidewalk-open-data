@@ -14,7 +14,7 @@
   "start": [[38.083, 23.74], 16],
   "bounds": [[38.068, 23.727], [38.096, 23.749]],
   "views": ["walk"],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "enough",
   "about": "acharnes",
   "source": "acharnes",

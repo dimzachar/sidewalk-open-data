@@ -38,7 +38,7 @@ def test_unknown_stays_unknown():
     assert not bad(lambda p: p['clear_passage_m'] is None and not any(k.startswith('survey') for k in p))        # nothing says when it was surveyed
     assert not bad(lambda p: not any(v in ('', 0, '?', 'none') for v in p.values()))                            # and nothing says that a sidewalk is missing
     assert not bad(lambda p: p['road_class'] not in ('pedestrian', 'steps') or not known(p))
-    assert 'surveyed' not in TOWN and TOWN['views'] == ['walk'] and TOWN['tools'] == []
+    assert 'surveyed' not in TOWN and TOWN['views'] == ['walk'] and TOWN['tools'] == ['routes']
 
 def opened(visit, *size, **more):
     page = ready(visit(*size, **more)); choose(page, 'chalandri')
@@ -52,7 +52,8 @@ def test_the_page_says_that_this_is_one_part_of_chalandri(visit):
     assert page.inner_text('#ttl').startswith(f'In Kato Chalandri, {share}%') and colours(page) > 4
     assert 'the rest of the municipality are unknown' in page.inner_text('#lead')
     assert page.locator('.views button:visible').count() == 0        # one view, so there is nothing to choose
-    for hidden in ('#sum', '#walk', '#about-crete', '#about-athens', '#parts'): assert page.locator(hidden).is_hidden()
+    for hidden in ('#sum', '#about-crete', '#about-athens', '#parts'): assert page.locator(hidden).is_hidden()
+    assert page.locator('#walk').is_visible()
     keys = page.inner_text('#keys')
     assert '1.5–2.1 m' in keys and 'No sidewalk' not in keys
     assert not page.problems

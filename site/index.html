@@ -42,7 +42,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 .wk-end{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.wk-end button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}
 #wk-tab{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;margin:12px 0}#wk-tab th{text-align:left;font-weight:400;padding:7px 8px 7px 0}#wk-tab td,#wk-tab thead th+th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:8px}#wk-tab thead th+th{white-space:normal;width:29%;font-size:13px;padding-left:4px;hyphens:auto}#wk-tab .cr td{white-space:normal}#wk-tab th,#wk-tab .cr td{overflow-wrap:anywhere}#wk-tab tr{border-bottom:1px solid var(--line)}#wk-tab thead th,#wk-tab .sum>*{font-weight:600}
 .wk-key{display:inline-block;width:16px;border-top:5px solid var(--c);margin-right:8px;vertical-align:3px}.un-key{width:22px;border-top-style:dashed}.st-key{border-top-style:dotted}
-.wk-line{fill:none}.wk-ink{stroke:var(--ink)}.wk-land{stroke:var(--land)}.wk-w0{stroke:var(--w0)}.wk-w1{stroke:var(--w1)}.wk-w2{stroke:var(--w2)}.wk-w3{stroke:var(--w3)}.wk-ped{stroke:var(--ped)}.wk-outline{stroke:var(--outline)}.wk-osm{stroke:var(--osm)}.wk-unknown{stroke:var(--unknown)}.wk-pick{cursor:crosshair}
+.wk-line{fill:none}.wk-ink{stroke:var(--ink)}.wk-land{stroke:var(--land)}.wk-w0{stroke:var(--w0)}.wk-w1{stroke:var(--w1)}.wk-w2{stroke:var(--w2)}.wk-w3{stroke:var(--w3)}.wk-w4{stroke:var(--w4)}.wk-dot{fill:var(--land);fill-opacity:1}#wk-tab .dot{margin-right:11px;margin-left:1px}.wk-ped{stroke:var(--ped)}.wk-outline{stroke:var(--outline)}.wk-osm{stroke:var(--osm)}.wk-unknown{stroke:var(--unknown)}.wk-pick{cursor:crosshair}
 .wk-mark{display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--land);border:2px solid var(--land);font:800 14px Commissioner,sans-serif}
 #paper{display:none}
 @media print{html.paper{color-scheme:light!important}.paper body{display:block;background:#fff}.paper body>*{display:none}.paper #paper{display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:14px}.paper,.paper body{height:auto}
@@ -90,17 +90,18 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p id="steps-unknown" data-t="steps.unknown.crete"></p>
 <p class="s"><span id="steps-from" data-t="steps.from.crete"></span> <a id="steps-save" href="access.geojson" download="agios-nikolaos-steps-crossings.geojson" data-t="steps.save"></a></p></section>
 <details id="walk"><summary data-t="route.title"></summary>
-<p data-t="route.intro"></p>
+<p><span data-t="route.intro"></span> <span id="wk-dashed" data-t="route.dashed"></span></p>
 <label class="f" for="wk-from" data-t="route.from"></label><div class="wk-end"><input id="wk-from" list="wk-names" data-t-placeholder="route.example" autocomplete="off"><button id="wk-pick-from" aria-pressed="false" data-t="route.pick" data-t-aria-label="route.pick_from"></button></div>
 <label class="f" for="wk-to" data-t="route.to"></label><div class="wk-end"><input id="wk-to" list="wk-names" data-t-placeholder="route.example" autocomplete="off"><button id="wk-pick-to" aria-pressed="false" data-t="route.pick" data-t-aria-label="route.pick_to"></button></div><datalist id="wk-names"></datalist>
 <p id="wk-msg" class="s" role="status" style="margin-top:10px"></p>
-<div class="b tg" role="group" data-t-aria-label="route.choices"><button id="wk-unknown" aria-pressed="true" data-t="route.avoid_unknown"></button><button id="wk-steps" aria-pressed="false" data-t="route.no_steps"></button><button id="wk-clear" data-t="route.clear"></button></div>
+<div class="b tg" role="group" data-t-aria-label="route.choices"><button id="wk-unknown" aria-pressed="true" data-t="route.avoid_unknown"></button><button id="wk-steps" aria-pressed="false" data-t="route.no_steps"></button><button id="wk-ramps" aria-pressed="false" hidden></button><button id="wk-clear" data-t="route.clear"></button></div>
 <div id="wk-out" hidden><p id="wk-sum" role="status" style="margin-top:14px"></p>
+<p id="wk-note" class="s"></p>
 <div class="un" data-t="route.limits"></div>
 <table id="wk-tab"></table>
 <div id="wk-which" class="seg two" role="group" data-t-aria-label="route.shown"><button id="wk-more" aria-pressed="true" data-t="route.more"></button><button id="wk-short" aria-pressed="false" data-t="route.short"></button></div>
 <ol id="wk-list" data-t-aria-label="route.streets"></ol></div>
-<p class="s" style="margin-top:12px" data-t="route.method"></p></details>
+<p class="s" style="margin-top:12px" ><span data-t="route.method"></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span></p></details>
 <label class="f" for="q" data-t="find"></label><input id="q" list="names" data-t-placeholder="find.example" autocomplete="off"><datalist id="names"></datalist>
 <section id="card" aria-live="polite"></section>
 <div id="about-crete"><h2 data-t="pub.title"></h2><p class="s" data-t="pub.intro"></p><div id="pub"></div>
@@ -352,7 +353,10 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
   say(h?'':'find.none');if(h){show(h.p,1);$('card').scrollIntoView()}};$('q').onchange=find;$('q').onkeydown=e=>{if(e.key=='Enter')find()};
  const pub=()=>{$('pub').innerHTML=pw.widths.map((w,i)=>`<button class="go" id="p${i}" ${w.segments.length?'':'disabled'}><b>${esc(w.street)}</b>, <span style="color:var(--${w.status});font-weight:600">${T('pub.'+w.status)}</span> <span class="s">${esc(w.date)}</span><br>${[w.road_width&&T('pub.road',{w:rg(...w.road_width)}),w.plan_line_width&&T('pub.building_lines',{w:rg(...w.plan_line_width)}),w.sidewalk_left&&T('pub.walks',{a:w.sidewalk_left[1]===0?T('pub.none'):rg(...w.sidewalk_left),b:rg(...w.sidewalk_right)})].filter(Boolean).join(', ')}<br><span class="s">${esc(el(w.extent))}${w.segments.length?'':'. '+T('pub.off_map')}</span></button>`).join('');
  pw.widths.forEach((w,i)=>$('p'+i).onclick=()=>{const s=segs.find(s=>w.segments.some(x=>s.p.id.startsWith(x.slice(0,8))));if(s){show(s.p,2);$('card').scrollIntoView()}})};pub();
- const walk=Walk.panel({map,stretches:d,footpaths:fp.features.map(f=>({...f.properties,street_name:f.properties.name,footpath:true,xy:f.geometry.coordinates})),places:pl,crossings:ac.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates),town:area,esc,plain:nm,T,open:p=>{show(p);$('card').scrollIntoView()}});
+ // the streets of a town for its walking routes, when a visitor first opens them there
+ const roads=async a=>{const t=town(a);if(!t.file)return{stretches:d.filter(p=>p.settlement===a),footpaths:fp.features.filter(f=>f.properties.settlement===a).map(f=>({...f.properties,street_name:f.properties.name,footpath:true,xy:f.geometry.coordinates})),places:pl,crossings:ac.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates)};
+  const w=t.parts||t.access?await get(t.file+'-walk.json'):{};return{stretches:w.streets?Walk.unpack(w.streets,a):sets[setOf(a)].map(s=>s.p||s),legend:WALK[t.walk_classes],read:sd,ramps:w.crossings}};
+ const walk=Walk.panel({map,roads,town:area,esc,plain:nm,fault,T,open:async p=>{const at=()=>segs.find(s=>s.p.id===p.id)?.p;if(at()||await go(p.settlement,1,p.district)){show(at());$('card').scrollIntoView()}}});
  relabel=()=>{zoomer();dress();head();sum();keys();rank();gaps();pub();show(sel);walk.relabel();choose.relabel()};
  dress();map.setMaxBounds(town(area).bounds);say('');show(segs.find(s=>s.p.id.startsWith('0f377263')).p);
  const linked=/^#([a-z-]+?)(?:-(\d+))?$/.exec(location.hash);if(linked&&towns[linked[1]])await go(linked[1],0,linked[2]); // a link to a town, or to one part of it

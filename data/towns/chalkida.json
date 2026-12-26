@@ -17,7 +17,7 @@
   "views": [
    "walk"
   ],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "enough",
   "about": "chalkida",
   "source": "chalkida",

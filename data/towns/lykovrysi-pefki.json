@@ -27,7 +27,7 @@
    "walk",
    "road"
   ],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "letters",
   "about": "lykovrysi-pefki",
   "source": "lykovrysi-pefki",

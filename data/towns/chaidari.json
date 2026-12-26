@@ -28,7 +28,7 @@
   ],
   "walk_classes": "half",
   "surveyed": "2023",
-  "tools": [],
+  "tools": ["routes"],
   "about": "chaidari",
   "source": "chaidari",
   "download": "chaidari"

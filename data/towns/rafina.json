@@ -14,7 +14,7 @@
   "start": [[38.0225, 24.006], 16],
   "bounds": [[37.988, 23.925], [38.048, 24.029]],
   "views": ["walk"],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "access",
   "about": "rafina",
   "source": "rafina",

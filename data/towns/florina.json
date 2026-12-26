@@ -28,7 +28,7 @@
   ],
   "walk_classes": "half",
   "surveyed": "undated",
-  "tools": [],
+  "tools": ["routes"],
   "about": "florina",
   "source": "florina",
   "download": "florina"

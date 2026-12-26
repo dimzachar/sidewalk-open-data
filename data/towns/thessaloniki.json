@@ -14,7 +14,7 @@
   "start": [[40.633, 22.944], 16],
   "bounds": [[40.57, 22.88], [40.67, 23.01]],
   "views": ["walk", "road"],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "outline",
   "about": "thessaloniki",
   "source": "thessaloniki",

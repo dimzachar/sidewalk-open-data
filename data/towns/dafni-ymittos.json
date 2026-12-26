@@ -27,7 +27,7 @@
    "walk",
    "road"
   ],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "measured",
   "about": "dafni-ymittos",
   "source": "dafni-ymittos",

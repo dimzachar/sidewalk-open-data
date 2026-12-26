@@ -1188,8 +1188,8 @@
   "en": "Compare two walking routes",
   "el": "Σύγκριση δύο διαδρομών με τα πόδια"},
  "route.intro": {
-  "en": "See the shortest way between two points, and a way with more sidewalk. The thin dashed lines are footpaths.",
-  "el": "Δείτε τη συντομότερη διαδρομή ανάμεσα σε δύο σημεία και μία με περισσότερο πεζοδρόμιο. Οι λεπτές διακεκομμένες γραμμές είναι μονοπάτια και πεζοδιαδρομές."},
+  "en": "See the shortest way between two points, and a way with more sidewalk.",
+  "el": "Δείτε τη συντομότερη διαδρομή ανάμεσα σε δύο σημεία και μία με περισσότερο πεζοδρόμιο."},
  "route.from": {
   "en": "From",
   "el": "Από"},
@@ -1257,17 +1257,17 @@
   "en": "under 10 m",
   "el": "κάτω από 10 μ."},
  "route.sum.same": {
-  "en": "The shortest route, about {m}, is also the one chosen for its sidewalk. No sidewalk or steps: {bare}. Unknown: {dark}.",
-  "el": "Η συντομότερη διαδρομή, περίπου {m}, είναι και αυτή που επιλέγεται για το πεζοδρόμιο. Χωρίς πεζοδρόμιο ή με σκαλοπάτια: {bare}. Άγνωστο: {dark}."},
+  "en": "The shortest route, about {m}, is also the best match for your choices. No sidewalk or steps: {bare}. Unknown: {dark}.",
+  "el": "Η συντομότερη διαδρομή, περίπου {m}, ταιριάζει και καλύτερα στις επιλογές σας. Χωρίς πεζοδρόμιο ή με σκαλοπάτια: {bare}. Άγνωστο: {dark}."},
  "route.sum.longer": {
-  "en": "The route with more sidewalk is about {m} longer than the shortest. No sidewalk or steps: {bare} instead of {bare2}. Unknown: {dark} instead of {dark2}.",
-  "el": "Η διαδρομή με περισσότερο πεζοδρόμιο είναι περίπου {m} μακρύτερη από τη συντομότερη. Χωρίς πεζοδρόμιο ή με σκαλοπάτια: {bare} αντί για {bare2}. Άγνωστο: {dark} αντί για {dark2}."},
+  "en": "{name} is about {m} longer than the shortest. No sidewalk or steps: {bare} instead of {bare2}. Unknown: {dark} instead of {dark2}.",
+  "el": "{name} είναι περίπου {m} μακρύτερη από τη συντομότερη. Χωρίς πεζοδρόμιο ή με σκαλοπάτια: {bare} αντί για {bare2}. Άγνωστο: {dark} αντί για {dark2}."},
  "route.sum.equal": {
-  "en": "The route with more sidewalk is about as long as the shortest. No sidewalk or steps: {bare} instead of {bare2}. Unknown: {dark} instead of {dark2}.",
-  "el": "Η διαδρομή με περισσότερο πεζοδρόμιο έχει περίπου το ίδιο μήκος με τη συντομότερη. Χωρίς πεζοδρόμιο ή με σκαλοπάτια: {bare} αντί για {bare2}. Άγνωστο: {dark} αντί για {dark2}."},
+  "en": "{name} is about as long as the shortest. No sidewalk or steps: {bare} instead of {bare2}. Unknown: {dark} instead of {dark2}.",
+  "el": "{name} έχει περίπου το ίδιο μήκος με τη συντομότερη. Χωρίς πεζοδρόμιο ή με σκαλοπάτια: {bare} αντί για {bare2}. Άγνωστο: {dark} αντί για {dark2}."},
  "route.limits": {
-  "en": "<b>This does not say that a route is safe, or that a wheelchair can use it.</b> Clear passage, kerbs and slope were not measured. Unknown means that no source shows whether there is a sidewalk.",
-  "el": "<b>Αυτό δεν σημαίνει ότι μια διαδρομή είναι ασφαλής ή ότι μπορεί να τη χρησιμοποιήσει αμαξίδιο.</b> Η ελεύθερη ζώνη όδευσης, τα κράσπεδα και η κλίση δεν έχουν μετρηθεί. Άγνωστο σημαίνει ότι καμία πηγή δεν δείχνει αν υπάρχει πεζοδρόμιο."},
+  "en": "<b>This does not say that a route is safe, or that a wheelchair can use it.</b> Clear passage, kerb heights and slope were not measured, and the data can miss steps and obstacles. Unknown means that no source shows whether there is a sidewalk.",
+  "el": "<b>Αυτό δεν σημαίνει ότι μια διαδρομή είναι ασφαλής ή ότι μπορεί να τη χρησιμοποιήσει αμαξίδιο.</b> Η ελεύθερη ζώνη όδευσης, το ύψος των κρασπέδων και η κλίση δεν έχουν μετρηθεί, και από τα δεδομένα μπορεί να λείπουν σκαλοπάτια και εμπόδια. Άγνωστο σημαίνει ότι καμία πηγή δεν δείχνει αν υπάρχει πεζοδρόμιο."},
  "route.along": {
   "en": "Along the route",
   "el": "Κατά μήκος της διαδρομής"},
@@ -1320,8 +1320,89 @@
   "en": "Unknown",
   "el": "Άγνωστο"},
  "route.method": {
-  "en": "For the route with more sidewalk, each metre with no sidewalk and each metre of steps counts as three, so it accepts a detour. Unknown streets count the same way. Turn off “Avoid unknown streets” and they count as ordinary metres. That rule is this map’s own choice. A street name stands for the middle of that street. Footpaths count as ordinary metres. They come from OpenStreetMap, which may miss some, and their width and condition were not checked. The route does not say where to cross the road. There may be more crossings than the ones recorded.",
-  "el": "Στη διαδρομή με περισσότερο πεζοδρόμιο, κάθε μέτρο χωρίς πεζοδρόμιο και κάθε μέτρο με σκαλοπάτια μετρά για τρία, άρα δέχεται παράκαμψη. Οι άγνωστοι δρόμοι μετρούν με τον ίδιο τρόπο. Αν απενεργοποιήσετε την «Αποφυγή άγνωστων δρόμων», μετρούν ως απλά μέτρα. Ο κανόνας αυτός είναι επιλογή αυτού του χάρτη. Το όνομα ενός δρόμου αντιστοιχεί στο μέσο του. Οι πεζοδιαδρομές μετρούν ως απλά μέτρα. Προέρχονται από το OpenStreetMap, από το οποίο μπορεί να λείπουν κάποιες, και το πλάτος και η κατάστασή τους δεν ελέγχθηκαν. Η διαδρομή δεν δείχνει πού να διασχίσετε τον δρόμο. Μπορεί να υπάρχουν περισσότερες διαβάσεις από τις καταγεγραμμένες."},
+  "en": "For the route with more sidewalk, each metre with no sidewalk and each metre of steps counts as three, so it accepts a detour. Unknown streets count the same way. Turn off “Avoid unknown streets” and they count as ordinary metres. That rule is this map’s own choice. A street name stands for the middle of that street.",
+  "el": "Στη διαδρομή με περισσότερο πεζοδρόμιο, κάθε μέτρο χωρίς πεζοδρόμιο και κάθε μέτρο με σκαλοπάτια μετρά για τρία, άρα δέχεται παράκαμψη. Οι άγνωστοι δρόμοι μετρούν με τον ίδιο τρόπο. Αν απενεργοποιήσετε την «Αποφυγή άγνωστων δρόμων», μετρούν ως απλά μέτρα. Ο κανόνας αυτός είναι επιλογή αυτού του χάρτη. Το όνομα ενός δρόμου αντιστοιχεί στο μέσο του."},
+ "route.dashed": {
+  "en": "The thin dashed lines are footpaths.",
+  "el": "Οι λεπτές διακεκομμένες γραμμές είναι μονοπάτια και πεζοδιαδρομές."},
+ "route.loading": {
+  "en": "Loading the streets for routes…",
+  "el": "Φορτώνουν οι δρόμοι για τις διαδρομές…"},
+ "route.name.more": {
+  "en": "The route with more sidewalk",
+  "el": "Η διαδρομή με περισσότερο πεζοδρόμιο"},
+ "route.name.chosen": {
+  "en": "The route with your choices",
+  "el": "Η διαδρομή με τις επιλογές σας"},
+ "route.chosen": {
+  "en": "Your choices",
+  "el": "Με τις επιλογές σας"},
+ "route.left_out": {
+  "en": "Left out: the steps that the data marks. It may miss others.",
+  "el": "Εξαιρέθηκαν τα σκαλοπάτια που σημειώνουν τα δεδομένα. Μπορεί να λείπουν άλλα."},
+ "route.no_steps_marked": {
+  "en": "This town’s data does not mark steps, so there may be steps on the way.",
+  "el": "Τα δεδομένα αυτής της πόλης δεν σημειώνουν σκαλοπάτια, άρα μπορεί να υπάρχουν στη διαδρομή."},
+ "route.gap": {
+  "en": "For {n}% of the route shown, no source says whether there is a sidewalk.",
+  "el": "Για το {n}% της διαδρομής που φαίνεται, καμία πηγή δεν λέει αν υπάρχει πεζοδρόμιο."},
+ "route.sidewalk": {
+  "en": "Sidewalk, {w}",
+  "el": "Πεζοδρόμιο, {w}"},
+ "route.kind.none_here": {
+  "en": "No sidewalk on that side",
+  "el": "Χωρίς πεζοδρόμιο σε αυτή την πλευρά"},
+ "route.cross.both_ends": {
+  "en": "Crossings, ramps at both ends",
+  "el": "Διασχίσεις με ράμπες στις δύο άκρες"},
+ "route.cross.one_end": {
+  "en": "Crossings, ramp at one end",
+  "el": "Διασχίσεις με ράμπα στη μία άκρη"},
+ "route.cross.none": {
+  "en": "Crossings, no ramp at either end",
+  "el": "Διασχίσεις χωρίς ράμπα σε καμία άκρη"},
+ "route.cross.adequate": {
+  "en": "Crossings, ramps on both sides rated adequate",
+  "el": "Διασχίσεις με ράμπες επαρκείς και στις δύο πλευρές"},
+ "route.cross.not_adequate": {
+  "en": "Crossings, a ramp rated not adequate",
+  "el": "Διασχίσεις με ράμπα μη επαρκή"},
+ "route.cross.unknown": {
+  "en": "Crossings, ramps not recorded",
+  "el": "Διασχίσεις χωρίς στοιχεία για ράμπες"},
+ "side.north": {
+  "en": "North side",
+  "el": "Βόρεια πλευρά"},
+ "side.north-east": {
+  "en": "North-east side",
+  "el": "Βορειοανατολική πλευρά"},
+ "side.east": {
+  "en": "East side",
+  "el": "Ανατολική πλευρά"},
+ "side.south-east": {
+  "en": "South-east side",
+  "el": "Νοτιοανατολική πλευρά"},
+ "side.south": {
+  "en": "South side",
+  "el": "Νότια πλευρά"},
+ "side.south-west": {
+  "en": "South-west side",
+  "el": "Νοτιοδυτική πλευρά"},
+ "side.west": {
+  "en": "West side",
+  "el": "Δυτική πλευρά"},
+ "side.north-west": {
+  "en": "North-west side",
+  "el": "Βορειοδυτική πλευρά"},
+ "route.method_paths": {
+  "en": "Footpaths count as ordinary metres. They come from OpenStreetMap, which may miss some, and their width and condition were not checked. The route does not say where to cross the road. There may be more crossings than the ones recorded.",
+  "el": "Οι πεζοδιαδρομές μετρούν ως απλά μέτρα. Προέρχονται από το OpenStreetMap, από το οποίο μπορεί να λείπουν κάποιες, και το πλάτος και η κατάστασή τους δεν ελέγχθηκαν. Η διαδρομή δεν δείχνει πού να διασχίσετε τον δρόμο. Μπορεί να υπάρχουν περισσότερες διαβάσεις από τις καταγεγραμμένες."},
+ "route.method_better": {
+  "en": "Where both sides of a street are known, the better one counts. The route does not say where to cross the road, because this town’s data has no crossings.",
+  "el": "Όπου είναι γνωστές και οι δύο πλευρές ενός δρόμου, μετρά η καλύτερη. Η διαδρομή δεν δείχνει πού να διασχίσετε τον δρόμο, επειδή τα δεδομένα αυτής της πόλης δεν έχουν διαβάσεις."},
+ "route.method_mapped": {
+  "en": "Routes use only the streets on this map. Footpaths and shortcuts that it lacks are left out.",
+  "el": "Οι διαδρομές χρησιμοποιούν μόνο τους δρόμους αυτού του χάρτη. Μονοπάτια και περάσματα που του λείπουν δεν υπολογίζονται."},
  "sum.title": {
   "en": "Summary to quote or print",
   "el": "Σύνοψη για παράθεση ή εκτύπωση"},
