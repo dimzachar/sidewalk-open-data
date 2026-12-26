@@ -1,0 +1,24 @@
+{
+  "oneside.title": {"en": "Walk on this side", "el": "Περπατήστε από αυτή την πλευρά"},
+  "oneside.intro": {
+    "en": "These streets have a sidewalk on one side and none on the other. The number is how many metres of the street are like that.",
+    "el": "Αυτοί οι δρόμοι έχουν πεζοδρόμιο στη μία πλευρά και κανένα στην άλλη. Ο αριθμός λέει σε πόσα μέτρα του δρόμου συμβαίνει αυτό."
+  },
+  "oneside.count": {
+    "en": "marks the side with the sidewalk. In all, <b>{km} km</b> of streets, also those without a name.",
+    "el": "δείχνει την πλευρά με το πεζοδρόμιο. Συνολικά <b>{km} χλμ.</b> δρόμων, μαζί με όσους δεν έχουν όνομα."
+  },
+  "oneside.row": {"en": "Sidewalk on: {sides}", "el": "Πεζοδρόμιο: {sides}"},
+  "oneside.nothing": {
+    "en": "No such street was found among those that could be read.",
+    "el": "Δεν βρέθηκε τέτοιος δρόμος ανάμεσα σε όσους μπορούσαν να διαβαστούν."
+  },
+  "oneside.unknown": {
+    "en": "A side that could not be read is unknown and never counts as missing, so there may be more such streets.",
+    "el": "Μια πλευρά που δεν μπορούσε να διαβαστεί είναι άγνωστη και δεν μετρά ποτέ ως έλλειψη, άρα ίσως υπάρχουν κι άλλοι τέτοιοι δρόμοι."
+  },
+  "oneside.caution": {
+    "en": "The sidewalk on that side may still be narrow or blocked. Open the street to see its width, which is the total width, not clear passage.",
+    "el": "Το πεζοδρόμιο σε εκείνη την πλευρά μπορεί και πάλι να είναι στενό ή κλειστό. Ανοίξτε τον δρόμο για να δείτε το πλάτος του, που είναι το συνολικό και όχι η ελεύθερη ζώνη όδευσης."
+  }
+}

@@ -29,7 +29,7 @@ const Towns = (() => {
 
   function panel({ towns, current, planned, T, both, esc, get, fault, open, openStreet }) {
     const $ = i => document.getElementById(i), box = $('town'), list = $('town-list');
-    const name = a => T('area.'+a), kind = a => (planned(a) ? 'planned' : 'today');
+    const name = a => T('area.'+a), kind = a => (planned(a) ? 'planned' : 'today'), only = a => T(towns[a].property_lines ? 'town.property' : 'town.planned');
     const all = () => Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang));
     const pick = async a => { misses.chose(); shut(); close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
       box.value = name(a); await open(a); label(); };
@@ -56,7 +56,7 @@ const Towns = (() => {
       const cities = all().filter(a => matches(typed, titles(a))).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
       // a whole name goes before the start of one
       found = [...cities.filter(sure), ...hits.filter(s => s.sure), ...cities.filter(c => !sure(c)), ...hits.filter(s => !s.sure)];
-      list.innerHTML = found.map((o, i) => o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${esc(o.street)}<br><span class="s">${esc(name(o.town))}${o.part ? ', ' + T(`part.${o.town}.${o.part}`) : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${T('town.planned')}</span>` : ''}</span></li>`)(o.town)).join('');
+      list.innerHTML = found.map((o, i) => o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${esc(o.street)}<br><span class="s">${esc(name(o.town))}${o.part ? ', ' + T(`part.${o.town}.${o.part}`) : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
       list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
       $('town-none').textContent = asked.length > 1 && !known ? T(missing ? 'street.not_loaded' : 'street.loading') : more ? T('street.more', { n: more }) : found.length ? '' : T('town.none');
       mark(asked && found.length ? 0 : -1);
@@ -107,7 +107,7 @@ const Towns = (() => {
         if (one) {
           b.dataset.town = g[0].a;
           b.innerHTML = `<i class="mark ${kind(g[0].a)}"></i><span>${esc(name(g[0].a))}</span>`;
-          b.setAttribute('aria-label', name(g[0].a) + (planned(g[0].a) ? ', ' + T('town.planned') : ''));
+          b.setAttribute('aria-label', name(g[0].a) + (planned(g[0].a) ? ', ' + only(g[0].a) : ''));
           b.onclick = () => pick(g[0].a);
         } else {
           b.innerHTML = `<i class="mark many">${g.length}</i>`;
