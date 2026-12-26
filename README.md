@@ -213,6 +213,10 @@ The project's deliverables 4 and 5 describe the data on the platform as open dat
 - The route does not say where to cross. The table counts the OpenStreetMap crossings within 3 m of the route's line, and there may be more.
 - No route is called safe or wheelchair accessible, because clear passage, kerbs and slope are not measured.
 
+## Sources for other Greek towns
+
+`data/inventory/` lists, region by region, the official width data that was looked for in every regional capital and every municipality with 30,000 or more residents (2021 census). Each entry names the exact file, what it covers, its date, its terms as stated, and whether the file was opened or only seen in a text reader or a search. "Nothing found" lists where the search looked. A town in this list is not on the map until it is added.
+
 ## Checked without result
 
 Drone photo: 33 of 51 sidewalk readings landed within 0.3 m of the 2020 survey, against the 80% set beforehand. Roofs, awnings, trees and parked cars hide the edges.
