@@ -177,7 +177,6 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="draw.js"></script>
 <script src="route.js"></script>
 <script src="summary.js"></script>
-<script src="brief.js"></script>
 <script src="find.js"></script>
 <script src="towns.js"></script>
 <script src="priority.js"></script>
@@ -328,7 +327,9 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  // only the town that is open is on the map, and each file is fetched when it is first needed
  const setOf=(a,n)=>town(a).file?town(a).file+(n?'-'+n:''):'';
  const learn=x=>{Object.assign(TEXT,x.text);if(x.html&&!$('about-'+x.about)){$('about-planned').insertAdjacentHTML('beforebegin',x.html);fill($('about-'+x.about))}};
- const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const u=filesOf(a,n),got={};await Promise.all(Object.keys(u).map(async w=>{got[w]=await get(u[w])}));
+ // a script that only some towns need comes with the first of them
+ const scripts={},later=u=>scripts[u]||=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete scripts[u];no(Error(u))};document.head.append(s)});
+ const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const u=filesOf(a,n),got={};await Promise.all([t.file&&sees(a,'walk')&&later('brief.js'),...Object.keys(u).map(async w=>{got[w]=await get(u[w])})]);
    if(!sets[k]){if(got.text)learn(got.text);if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
     if(!k)settle(got);sets[k]=got.rows}}
   if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
