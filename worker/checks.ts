@@ -31,6 +31,8 @@ export const PAGES = {
 	"Heraklion city blocks": "https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot",
 	"Patras city blocks": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/",
 	"Ilion city blocks": "https://data.europa.eu/data/datasets/gis-ilion-wms-ilionvec-tsp_pol_oikodomika_tetragona",
+	"Keratsini-Drapetsona city blocks": "https://data.europa.eu/data/datasets/gis-keratsini-drapetsona-wms-vec-ydom_pol_ot",
+	"Maroussi city blocks": "https://data.europa.eu/data/datasets/gis-maroussi-wms-maroussi-mar_ot_pl_geom_new_kxkf_v2",
 	"Egaleo city blocks": "https://data.europa.eu/data/datasets/gis-egaleo-wms-gis-tsp_pol_ot",
 	"Agia Paraskevi city blocks": "https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex",
 	"Agrinio city blocks": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",

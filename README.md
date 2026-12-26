@@ -1,12 +1,12 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Thessaloniki, Lamia, Chania, Heraklion, Nikaia-Rentis, Patras, Agrinio, Messolonghi, Kalamata, Ilion, Egaleo, Agia Paraskevi, Rafina, and parts of Piraeus, Chalandri, Acharnes and Elefsina
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Thessaloniki, Lamia, Chania, Heraklion, Nikaia-Rentis, Patras, Agrinio, Messolonghi, Kalamata, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona, Maroussi, Rafina, and parts of Piraeus, Chalandri, Acharnes and Elefsina
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Thessaloniki, Piraeus, Lamia, Chania, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Thessaloniki](#thessaloniki), [Piraeus](#piraeus), [Lamia](#lamia), [Chania](#chania), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only. So do Patras, Agrinio, Messolonghi, Ilion, Egaleo and Agia Paraskevi: see [below](#towns-with-planned-widths-only).
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Thessaloniki, Piraeus, Lamia, Chania, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Thessaloniki](#thessaloniki), [Piraeus](#piraeus), [Lamia](#lamia), [Chania](#chania), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only. So do Patras, Agrinio, Messolonghi, Kalamata, Ilion, Egaleo, Agia Paraskevi, Keratsini-Drapetsona and Maroussi: see [below](#towns-with-planned-widths-only).
 
 | Path | What it is |
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
-| `data/patras.*`, `data/agrinio.*`, `data/messolonghi.*`, `data/kalamata.*`, `data/ilion.*`, `data/egaleo.*`, `data/agia-paraskevi.*` | Planned street widths only, see "Towns with planned widths only" |
+| `data/patras.*`, `data/agrinio.*`, `data/messolonghi.*`, `data/kalamata.*`, `data/ilion.*`, `data/egaleo.*`, `data/agia-paraskevi.*`, `data/keratsini-drapetsona.*`, `data/maroussi.*` | Planned street widths only, see "Towns with planned widths only" |
 | `data/nikaia-rentis.*` | Planned street widths only, see "Nikaia-Rentis" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
 | `data/thessaloniki.csv`, `data/thessaloniki.geojson` | Thessaloniki: widths measured on the municipality's base map, see "Thessaloniki" |
@@ -202,6 +202,8 @@ Planned street widths only, made and shown the same way as [Heraklion](#heraklio
 | Ilion | [`ilionvec:tsp_pol_oikodomika_tetragona`](https://data.europa.eu/data/datasets/gis-ilion-wms-ilionvec-tsp_pol_oikodomika_tetragona) | 100 of 228 km |
 | Egaleo | [`gis:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-egaleo-wms-gis-tsp_pol_ot), titled “approved, not applied” | 119 of 160 km |
 | Agia Paraskevi | [`vec:tsp_pol_ot_xoris_tropop_ex`](https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex) and [`vec:tsp_pol_ot_tropop_ex`](https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_tropop_ex) | 93 of 133 km |
+| Keratsini-Drapetsona | [`vec:ydom_pol_ot`](https://data.europa.eu/data/datasets/gis-keratsini-drapetsona-wms-vec-ydom_pol_ot) | 128 of 185 km |
+| Maroussi | [`maroussi:mar_ot_pl_geom_new_kxkf_v2`](https://data.europa.eu/data/datasets/gis-maroussi-wms-maroussi-mar_ot_pl_geom_new_kxkf_v2) | 143 of 231 km |
 
 - **Patras is approximate.** The municipality says its blocks suit scales of 1:5,000 or smaller. As a check, 58% of the length has a planned width under 10 m; an earlier traffic study, quoted in the municipality's [charging plan](https://e-patras.gr/sites/default/files/2022-03/%CE%A0%CE%AC%CF%84%CF%81%CE%B1%20-%20%CE%A0%CE%B1%CF%81%CE%B1%CE%B4%CE%BF%CF%84%CE%AD%CE%BF%201%CE%B1.pdf) (page 92), gives 56% of its network.
 - Left out: 47 blocks that Agrinio marks as repealed, and the polygons that Patras marks as traffic islands, because the street goes on past them.

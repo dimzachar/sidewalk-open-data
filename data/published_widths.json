@@ -66,6 +66,18 @@
    "url": "https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot",
    "published": "2026-11-26"
   },
+  "keratsini-drapetsona": {
+   "title": "Legal city blocks, Municipality of Keratsini-Drapetsona",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Κερατσινίου-Δραπετσώνας",
+   "url": "https://data.europa.eu/data/datasets/gis-keratsini-drapetsona-wms-vec-ydom_pol_ot",
+   "published": "2026-11-26"
+  },
+  "maroussi": {
+   "title": "Legal city blocks, Municipality of Maroussi",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αμαρουσίου",
+   "url": "https://data.europa.eu/data/datasets/gis-maroussi-wms-maroussi-mar_ot_pl_geom_new_kxkf_v2",
+   "published": "2026-11-26"
+  },
   "messolonghi": {
    "title": "Legal city blocks, Municipality of Messolonghi",
    "title_el": "Οικοδομικά τετράγωνα, Δήμος Μεσολογγίου",
