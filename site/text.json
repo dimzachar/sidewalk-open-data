@@ -1,7 +1,7 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: {towns}",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: {towns}"},
+  "en": "Street and sidewalk widths",
+  "el": "Πλάτη δρόμων και πεζοδρομίων"},
  "description": {
   "en": "Map of street and sidewalk widths in {whole} and parts of {part}, and in {crete}, Crete, and of planned street widths in {planned}, with the source of every width.",
   "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων {whole}, σε μέρος {part}, και {crete} Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων {planned}, με την πηγή για κάθε πλάτος."},

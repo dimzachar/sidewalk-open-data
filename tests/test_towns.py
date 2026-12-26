@@ -78,6 +78,7 @@ def test_links_to_a_town_still_open_it_with_the_views_it_has_data_for(visit):
     for link, town in [(a, a) for a in TOWNS if a != 'agios-nikolaos'] + [('athens-3', 'athens')]:
         page.goto('about:blank'); page.goto(f'{page.site}#{link}'); opened(page, town)
         assert page.input_value('#town') == TEXT[f'area.{town}']['en']
+        assert page.title() == f"{TEXT[f'area.{town}']['en']} | {TEXT['title']['en']}"       # so that tabs and bookmarks can be told apart
         if len(TOWNS[town]['views']) > 1: assert views(page) == set(TOWNS[town]['views']), town        # no view without data
     assert page.input_value('#part') == '3' and not page.problems
 
