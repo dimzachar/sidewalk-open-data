@@ -219,10 +219,11 @@ const WALK={range:M.walk,metre:[['w0','none',['none']],['w1','under_1',['<1.0']]
  half:[['w0','none',['none']],['w1','under_1',['<1.0']],['w2','1_to_1.5',['1.0-1.5']],['w3','1.6_to_2',['1.6-2.0']],['w4','over_2',['>2.0']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]],
  to_06:[['w1','up_to_0.6',['≤0.6']],['w2','0.65_to_1.5',['0.65-1.5']],['w3','1.55_to_2',['1.55-2.0']],['w4','from_2.05',['2.05-3.7','≥3.7']],['unknown','unknown',['?']]],
  from_165:[['w0','none',['none']],['w2','1_to_1.65',['1.0-1.65']],['w3','1.65_to_2.05',['1.65-2.05']],['w4','over_2.05',['>2.05']],['unknown','unknown',['?']]],
+ to_165:[['w0','none',['none']],['w1','under_1',['<1.0']],['w2','1_to_1.65',['1.0-1.65']],['w3','1.65_to_2.05',['1.65-2.05']],['w4','over_2.05',['>2.05']],['unknown','unknown',['?']]],
  enough:[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w4','from_1.5',['≥1.5']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]],
  letters:[['w0','none',['none']],['w1','under_0.8',['<0.8']],['w2','0.8_to_1.5',['0.8-1.5']],['w4','over_1.5',['>1.5']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]]}; // some surveys use other classes
 const ROAD={range:M.road,from_6:[['w1','under_6',['<6.0']],['w2','6_to_9',['6.1-9.0']],['w3','9_to_12',['9.1-12.0']],['w4','over_12',['>12.0']],['unknown','unknown',['?']]]};
-const NARROW={to_06:['≤0.6','0.65-1.5'],from_165:['none','1.0-1.65'],metre:['none','<1.0'],half:['none','<1.0','1.0-1.5'],access:['none','<1.5'],enough:['none','<1.5'],letters:['none','<0.8','0.8-1.5'],outline:['<1.0','1.0-1.5'],exact:['none','<1.0','1.0-1.5']}; // what the headline counts
+const NARROW={to_06:['≤0.6','0.65-1.5'],from_165:['none','1.0-1.65'],to_165:['none','<1.0','1.0-1.65'],metre:['none','<1.0'],half:['none','<1.0','1.0-1.5'],access:['none','<1.5'],enough:['none','<1.5'],letters:['none','<0.8','0.8-1.5'],outline:['<1.0','1.0-1.5'],exact:['none','<1.0','1.0-1.5']}; // what the headline counts
 WALK.measured=M.walk;NARROW.measured=NARROW.exact; // a survey that gives metres is coloured like the outlines
 WALK.wide=[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w3','1.5_to_2.05',['1.5-2.05']],['w4','over_2.05',['>2.05']],['unknown','unknown',['?']]];NARROW.wide=NARROW.access; // the classes of the plan of Serres
 const outlined=p=>town(p.settlement).walk_classes=='outline',onFoot=p=>p.survey_pedestrian_street||p.survey_steps||outlined(p)&&['pedestrian','steps'].includes(p.road_class);
