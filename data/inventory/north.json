@@ -83,7 +83,7 @@
    }
   ],
   "looked_at": [
-   "own GIS site: https://thermaikos-evrymap.consortis.gr/map/thermaikos (city blocks and plan lines; not reached from here)",
+   "own GIS site: https://thermaikos-evrymap.consortis.gr/map/thermaikos (the viewer opens, but its layer server thermaikosgis.open1.eu does not answer)",
    "https://www.thermaikos.gr/svak-dimou-thermaikou/"
   ],
   "needs_host": [
