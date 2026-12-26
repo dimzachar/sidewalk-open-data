@@ -12,6 +12,24 @@
    "url": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",
    "published": "2026-11-26"
   },
+  "ilion": {
+   "title": "Legal city blocks, Municipality of Ilion",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Ιλίου",
+   "url": "https://data.europa.eu/data/datasets/gis-ilion-wms-ilionvec-tsp_pol_oikodomika_tetragona",
+   "published": "2026-11-26"
+  },
+  "egaleo": {
+   "title": "Legal city blocks, Municipality of Egaleo",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αιγάλεω",
+   "url": "https://data.europa.eu/data/datasets/gis-egaleo-wms-gis-tsp_pol_ot",
+   "published": "2026-11-26"
+  },
+  "agia-paraskevi": {
+   "title": "Legal city blocks, Municipality of Agia Paraskevi",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Αγίας Παρασκευής",
+   "url": "https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex",
+   "published": "2026-11-26"
+  },
   "messolonghi": {
    "title": "Legal city blocks, Municipality of Messolonghi",
    "title_el": "Οικοδομικά τετράγωνα, Δήμος Μεσολογγίου",

@@ -12,7 +12,7 @@ plan_state                unknown (nothing says how wide the street is today) or
 No official source found gives the road or the sidewalks as they are, so survey_* and clear_passage_m stay blank and
 best_evidence is unknown: a plan is not evidence of the street today.
 """
-import io, json, math, os, statistics as st, struct, subprocess, sys, xml.etree.ElementTree as ET, zipfile
+import io, json, math, os, re, statistics as st, struct, subprocess, sys, xml.etree.ElementTree as ET, zipfile
 from collections import Counter
 from pyproj import Transformer
 from shapely import make_valid
@@ -23,12 +23,18 @@ from map_layer import feature, side, write
 
 WFS = '/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&srsName=EPSG:2100&outputFormat=application/json&typeNames='
 PATRAS = 'https://portal.gispatras.gr/public_rasters/publish/OpenGeodata/%CE%9F%CE%99%CE%9A%CE%9F%CE%94%CE%9F%CE%9C%CE%99%CE%9A%CE%91%20%CE%A4%CE%95%CE%A4%CE%A1%CE%91%CE%93%CE%A9%CE%9D%CE%91%20%CE%A3%CE%A7%CE%95%CE%94%CE%99%CE%9F%CE%A5%20%CE%A0%CE%9F%CE%9B%CE%95%CE%A9%CE%A3_v2025.zip'
-# town: start of the ids, area covered, tiles it is asked for in (the street API limits each answer), city blocks
+# town: start of the ids, area covered, tiles it is asked for in (the street API limits each answer), one or more layers of city blocks
 TOWNS = {
     'heraklion': ('her', (25.098, 35.298, 25.187, 35.348), (5, 4), 'http://services.heraklion.gr' + WFS + 'herakliovect:tsp_pol_ot'),
     'patras': ('pat', (21.655, 38.155, 21.825, 38.312), (12, 12), PATRAS),
     'agrinio': ('agr', (21.352, 38.574, 21.462, 38.686), (6, 6), 'https://gis.agrinio.gov.gr' + WFS + 'agriniovec:tsp_pol_ot'),
-    'messolonghi': ('mes', (21.240, 38.353, 21.446, 38.512), (10, 8), 'https://gis.messolonghi.gov.gr' + WFS + 'mesvec:tsp_pol_ot')}
+    'messolonghi': ('mes', (21.240, 38.353, 21.446, 38.512), (10, 8), 'https://gis.messolonghi.gov.gr' + WFS + 'mesvec:tsp_pol_ot'),
+    'ilion': ('ili', (23.683, 38.015, 23.730, 38.053), (4, 4), 'https://gis.ilion.gr' + WFS + 'ilionvec:tsp_pol_oikodomika_tetragona'),
+    'egaleo': ('ega', (23.665, 37.976, 23.698, 38.010), (4, 4), 'https://gis.egaleo.gr' + WFS + 'gis:tsp_pol_ot'),
+    'agia-paraskevi': ('agp', (23.805, 37.996, 23.849, 38.024), (4, 3), 'https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_xoris_tropop_ex',
+                       'https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_tropop_ex')}
+# what a layer writes beside a block whose plan was annulled or never made, unless it was approved again
+NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|εκτός\s+σχεδίου|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}
 STEP, END, REACH, FEWEST = 4.0, 6.0, 25.0, 3      # metres between readings, left out at each end, looked each way; readings needed
@@ -55,6 +61,12 @@ def legal_blocks(file):
         if 'ΝΗΣΙΔΑ' in dbf[head + n * size + a:head + n * size + b].decode('utf8', 'ignore'): continue
         rings = [xy[i:j] for i, j in zip(cut, cut[1:])]; found.append(make_valid(Polygon(rings[0], rings[1:])))
     return found
+
+def without_a_plan(file):
+    """The blocks that the layer itself says have no plan in force. A street beside one of them gets no planned width."""
+    if zipfile.is_zipfile(file): return []
+    return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']
+            and any(isinstance(v, str) and NO_PLAN.search(v) and not AGAIN.search(v) for v in f['properties'].values())]
 
 def streets(folder, area, grid, btree):
     """OpenStreetMap streets in metres: {way: (tags, date, node ids)}, {node: point}. Tiles without a city block are not asked for."""
@@ -112,8 +124,9 @@ def settle(v, n):
     return (round(st.median(v), 1), len(v)) if q[2] - q[0] < MAX_SPREAD else (None, None)
 
 def main(town, cache, data):
-    start, area, grid, source = TOWNS[town]; os.makedirs(cache, exist_ok=True)
-    blocks = legal_blocks(fetch(cache, 'blocks', source))
+    start, area, grid, *sources = TOWNS[town]; os.makedirs(cache, exist_ok=True)
+    files = [fetch(cache, f'blocks{i or ""}', source) for i, source in enumerate(sources)]
+    blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in files for b in without_a_plan(f)])
     btree = STRtree(blocks)
     rings = [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]
     edges = [LineString(c) for r in rings for c in zip(r.coords, r.coords[1:]) if c[0] != c[1]]; legal = STRtree(edges)
@@ -121,6 +134,7 @@ def main(town, cache, data):
     for i, (way, t, date, k, line) in enumerate(cut):
         if not len(btree.query(line.interpolate(line.length / 2).buffer(NEAR), 'intersects')): continue
         plan, n = settle(*readings(line, i, lines, network, edges, legal, blocks, btree)); kind = t['highway'].removesuffix('_link')
+        if plan and len(void.query(line.buffer(plan, cap_style='flat'), 'intersects')): plan = n = None
         walk = kind in ('pedestrian', 'steps')
         feats.append(feature(dict(
             id=f'{start}-{way}-{k}', settlement=town, osm_way=way, street_name=t.get('name'), road_class=kind, length_m=round(line.length, 1),
