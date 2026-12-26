@@ -1,0 +1,22 @@
+{
+  "wide-both.title": {"en": "Wide sidewalk on both sides", "el": "Φαρδύ πεζοδρόμιο και στις δύο πλευρές"},
+  "wide-both.intro": {
+    "en": "On these streets the sidewalk on each side is at least 1.5 m wide in all. The longest unbroken piece comes first, and the number is its length.",
+    "el": "Σε αυτούς τους δρόμους το πεζοδρόμιο σε κάθε πλευρά έχει συνολικό πλάτος τουλάχιστον 1,5 μ. Πρώτο είναι το μεγαλύτερο συνεχόμενο κομμάτι, και ο αριθμός είναι το μήκος του."
+  },
+  "wide-both.count": {
+    "en": "marks them on the map: <b>{km} km</b>, of {all} km of streets where both sides are known.",
+    "el": "τους δείχνει στον χάρτη: <b>{km} χλμ.</b>, από {all} χλμ. δρόμων όπου είναι γνωστές και οι δύο πλευρές."
+  },
+  "wide-both.nothing": {"en": "The source shows no such street here.", "el": "Η πηγή δεν δείχνει τέτοιον δρόμο εδώ."},
+  "wide-both.row": {"en": "Narrowest there: {w}", "el": "Το στενότερο εκεί: {w}"},
+  "wide-both.rest": {"en": "Another {n} m of the street, not joined to this piece", "el": "Άλλα {n} μ. του δρόμου, που δεν ενώνονται με αυτό το κομμάτι"},
+  "wide-both.clear": {
+    "en": "This is the total width, not clear passage. Trees, poles, parked vehicles and missing ramps can still block the way, and this map does not measure them along the street.",
+    "el": "Είναι το συνολικό πλάτος, όχι η ελεύθερη ζώνη όδευσης. Δέντρα, στύλοι, σταθμευμένα οχήματα και ράμπες που λείπουν μπορεί να εμποδίζουν, και αυτός ο χάρτης δεν τα μετρά κατά μήκος του δρόμου."
+  },
+  "wide-both.unknown": {
+    "en": "A street with an unknown side is left out, and so is one whose width class starts below 1.5 m, so there may be more. On a divided road the middle counts as unknown. The list has streets with a name and pieces of at least 50 m, without pedestrian streets and steps.",
+    "el": "Ένας δρόμος με άγνωστη πλευρά δεν περιλαμβάνεται, ούτε ένας με κατηγορία πλάτους που αρχίζει κάτω από 1,5 μ., άρα ίσως υπάρχουν κι άλλοι. Σε διπλό δρόμο η μέση μετρά ως άγνωστη. Η λίστα έχει δρόμους με όνομα και κομμάτια τουλάχιστον 50 μ., χωρίς πεζόδρομους και σκαλοπάτια."
+  }
+}
