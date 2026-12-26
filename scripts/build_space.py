@@ -1,0 +1,99 @@
+"""Write the page that shows how streets are shared between road and sidewalk, <out_dir>/space.html, from the open dataset that build_open_data.py has just written.
+scripts/build_site.py runs it, so a new town is on the page by itself: with a figure when it has one, else in the list below.
+
+- A stretch counts only where the road and both sidewalks have exact widths (a figure or its two ends in metres, never a class) from the same kind of source.
+- Where a town's sidewalks are given in classes, the only exact ones are those that do not exist. They would make the share 0%, so that kind of source does not count.
+- Pedestrian streets and steps have no road beside a sidewalk and are left out.
+- The share is sidewalk surface by street surface: the sum of length times width, not the average of the streets' shares.
+- Where the source gives the narrowest and widest point, the share is a range: all sidewalks at their narrowest, and all at their widest.
+- A town has a figure from LEAST km. Nothing is ranked: a survey, a survey of main streets and distances on a drawing are not alike. Towns are listed by name, by kind of source.
+"""
+import html, json, re, unicodedata
+import town_files
+
+KINDS, LEAST = ('surveyed', 'study', 'outline'), 10
+SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
+
+def measure(stretches):
+    """The town's best covered kind of source: metres of street, and surface at the low and the high end. None where no stretch has all three widths."""
+    streets = [s for s in stretches if not s['on_foot']]
+    best = None
+    for kind in KINDS:
+        widths = [[w for w in s['widths'] if (w['state'], w['kind']) == ('existing', kind)] for s in streets]
+        if any(w['part'] == 'sidewalk' and w['figure'] == 'class' for found in widths for w in found): continue
+        m = {'kind': kind, 'all': sum(s['length_m'] for s in streets), 'read': 0, 'walk': [0, 0], 'road': [0, 0], 'sources': set()}
+        for s, found in zip(streets, widths):
+            road, walk = ([w for w in found if w['part'] == part] for part in ('road', 'sidewalk'))
+            if len(road) != 1 or len(walk) != 2 or any(w['figure'] == 'class' or None in (w['min_m'], w['max_m']) for w in road + walk): continue
+            m['read'] += s['length_m']; m['sources'] |= {w['source'] for w in road + walk}
+            for part, ws in (('road', road), ('walk', walk)):
+                for i, end in enumerate(('min_m', 'max_m')): m[part][i] += s['length_m'] * sum(w[end] for w in ws)
+        if m['read'] and (not best or m['read'] > best['read']): best = m
+    return best
+
+def share(m):
+    """The sidewalks' part of the street's width in %, at the low and the high end."""
+    return tuple(100 * m['walk'][i] / (m['walk'][i] + m['road'][1 - i]) for i in (0, 1))
+
+def load(data, out):
+    base, files = f'{out}/data/v1', town_files.files(data)
+    with open(f'{base}/index.json', encoding='utf8') as f: index = json.load(f)
+    towns = {}
+    for n, t in files.items():
+        with open(f'{base}/towns/{n}.json', encoding='utf8') as f: m = measure(json.load(f)['stretches'])
+        towns[n] = {'m': m, 'note': t.get('space', {}).get('note'), 'year': t['map'].get('surveyed') or '', 'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'],
+                    'sources': [index['sources'][s] for s in sorted(m['sources'])] if m else []}
+    return towns, index['built_on']
+
+def has_figure(t): return bool(t['m']) and t['m']['read'] >= LEAST * 1000
+
+def by_name(towns, names, lang):
+    plain = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).casefold()      # Ά sorts with Α
+    return sorted(names, key=lambda n: plain(towns[n]['name'][lang]))
+
+def build(data, page, out):
+    towns, day = load(data, out)
+    texts = town_files.texts(data, page)
+    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, towns, l, day)}</main>\n' for l in ('en', 'el'))
+    with open(f'{page}/space.html', encoding='utf8') as f: template = f.read()
+    fill = {'TITLE': texts['space.title']['en'], 'DESCRIPTION': texts['space.lead']['en'], 'SITE': SITE, 'CONTENT': main,
+            'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
+    with open(f'{out}/space.html', 'w', encoding='utf8') as f:
+        f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
+
+def content(texts, towns, lang, day):
+    esc = html.escape
+    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'space.{key}'][lang])
+    num = lambda v, d=0: f'{v:.{d}f}'.replace('.', ',' if lang == 'el' else '.')
+    def span(low, high, d=0):
+        a, b = num(low, d), num(high, d)
+        return a if a == b else f'{a}–{b}'
+    name = lambda n: towns[n]['name'][lang]
+    link = lambda n: f'<a href="./#{n}">{esc(name(n))}</a>'
+    today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p><p>{esc(T("order"))}</p>',
+           f'<p class="s key"><span><i class="walk"></i>{esc(T("walk"))}</span><span><i></i>{esc(T("road"))}</span></p>']
+    shown = [n for n, t in towns.items() if has_figure(t)]
+    for kind in KINDS:
+        names = by_name(towns, [n for n in shown if towns[n]['m']['kind'] == kind], lang)
+        if not names: continue
+        out.append(f'<section><h2>{esc(T(kind))}</h2><p>{esc(T(kind + ".about"))}</p><ol>')
+        for n in names:
+            t = towns[n]; m = t['m']; low, high = map(round, share(m)); km = m['read'] / 1000; part = round(100 * m['read'] / m['all'])
+            walk = f'{low}' if low == high else f'{low}–{high}'
+            road = f'{100 - low}' if low == high else f'{100 - high}–{100 - low}'
+            source = ', '.join(f'<a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a>' for s in t['sources'])
+            year = t['year'] if t['year'].isdigit() else T('undated')
+            out.append(f'<li id="{n}-{lang}" data-town="{n}"><h3>{link(n)}<b>{walk}%</b></h3><div class="bar" aria-hidden="true"><i class="walk" style="width:{(low + high) / 2:g}%"></i></div>'
+                       f'<p>{esc(T("widths", walk=span(*(v / m["read"] for v in m["walk"]), 1), road=span(*(v / m["read"] for v in m["road"]), 1)))}{" " + esc(T("span")) if low != high else ""}</p>'
+                       + (f'<p>{esc(t["note"][lang])}</p>' if t['note'] else '') +
+                       f'<p class="s">{esc(T("read", read=num(km), all=num(m["all"] / 1000), share=part, year=year))} {esc(t["coverage"][lang])} {esc(T("source"))} {source}</p>'
+                       f'<blockquote><p>{esc(T("quote", town=name(n), read=num(km), share=part, walk=walk, road=road))}</p><p class="s">{esc(T("credit." + kind, day=today))} {SITE}/space#{n}</p></blockquote>'
+                       f'<button class="copy" data-done="{esc(T("copied"))}" data-failed="{esc(T("failed"))}">{esc(T("copy"))}</button></li>')
+        out.append('</ol></section>')
+    out.append(f'<h2>{esc(T("read_title"))}</h2><ul>' + ''.join(f'<li>{esc(T("note." + k))}</li>' for k in ('share', 'streets', 'road', 'clear')) + f'</ul><p><a href="compare">{esc(T("compare"))}</a></p>')
+    out.append(f'<h2>{esc(T("out"))}</h2><p>{esc(T("out_lead"))}</p>')
+    for key, names in (('little', [n for n, t in towns.items() if t['m'] and not has_figure(t)]), ('none', [n for n, t in towns.items() if not t['m']])):
+        if names: out.append(f'<h3>{esc(T(key))}</h3><p>{esc(T(key + ".about", least=LEAST))}</p><p>{", ".join(map(link, by_name(towns, names, lang)))}</p>')
+    out.append(f'<p class="s">{esc(T("built", day=today))} <a href="data">{esc(texts["take.all"][lang])}</a></p>')
+    return '\n'.join(out)

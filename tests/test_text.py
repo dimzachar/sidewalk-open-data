@@ -72,6 +72,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts = tuple(re.findall(r"'([a-z_.]+\.)'\+", SCRIPTS)) + ('key.', 'open.', 'compare.', 'coverage.', 'news.', 'preview.')     # T('start.'+value); test_open_data.py, test_compare.py, test_coverage.py, test_news.py and test_share.py look after the last five
     starts += ('list.',)      # test_streets.py looks after these
     titles = {k for f, _ in town_files.features(ROOT / 'data', ROOT / 'site').values() for k in f['text']}      # features.js asks for these
+    starts += ('space.',)      # test_space.py looks after these
     titles |= {k for k in TEXT if k.startswith(('stops.', 'schools.'))}      # test_stops.py and test_schools.py look after these
     assert [k for k in TEXT if k not in html | titles and f"'{k}'" not in SCRIPTS and not k.startswith(starts)] == []
 
