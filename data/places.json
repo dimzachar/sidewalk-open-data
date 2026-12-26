@@ -1,0 +1,461 @@
+[
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.700348,
+35.182034
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.700408,
+35.181958
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.708747,
+35.177414
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.708891,
+35.177385
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.708968,
+35.18648
+]
+},
+{
+"kind": "bus_stop",
+"name": "ΓΕΦΥΡΑ",
+"source": "OpenStreetMap",
+"xy": [
+25.712105,
+35.186851
+]
+},
+{
+"kind": "bus_stop",
+"name": "ΝΟΣΟΚΟΜΕΙΟ",
+"source": "OpenStreetMap",
+"xy": [
+25.712927,
+35.195532
+]
+},
+{
+"kind": "bus_stop",
+"name": "ΚΤΕΛ - Σταθμός Υπεραστικών Λεωφορείων Νομού Αγίου Νικολάου",
+"source": "OpenStreetMap",
+"xy": [
+25.71195,
+35.193079
+]
+},
+{
+"kind": "bus_stop",
+"name": "ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ",
+"source": "OpenStreetMap",
+"xy": [
+25.711832,
+35.192803
+]
+},
+{
+"kind": "bus_stop",
+"name": "ΝΟΣΟΚΟΜΕΙΟ",
+"source": "OpenStreetMap",
+"xy": [
+25.712833,
+35.194664
+]
+},
+{
+"kind": "bus_stop",
+"name": "ΞΗΡΟΚΑΜΠΟΣ",
+"source": "OpenStreetMap",
+"xy": [
+25.704888,
+35.200822
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.707477,
+35.206763
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.707603,
+35.206717
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.713711,
+35.190104
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.715144,
+35.188397
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.71659,
+35.194932
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.716941,
+35.194371
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.713552,
+35.199957
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.713679,
+35.200037
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.71466,
+35.205359
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.714689,
+35.205148
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.728859,
+35.257121
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.72718,
+35.258834
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.728682,
+35.253662
+]
+},
+{
+"kind": "bus_stop",
+"name": "Bus stop",
+"source": "OpenStreetMap",
+"xy": [
+25.728571,
+35.253622
+]
+},
+{
+"kind": "bus_stop",
+"name": "Elounda",
+"source": "OpenStreetMap",
+"xy": [
+25.722537,
+35.262007
+]
+},
+{
+"kind": "health",
+"name": "Νοσοκομείο Αγίου Νικολάου",
+"source": "municipality",
+"xy": [
+25.713252,
+35.194627
+]
+},
+{
+"kind": "health",
+"name": "Γενικό Νοσοκομείο Αγίου Νικολάου",
+"source": "OpenStreetMap",
+"xy": [
+25.713402,
+35.194352
+]
+},
+{
+"kind": "health",
+"name": "Θεραπευτήριο Χρόνιων Παθήσεων Λασιθίου",
+"source": "OpenStreetMap",
+"xy": [
+25.711232,
+35.194925
+]
+},
+{
+"kind": "health",
+"name": "Μονάδα Φροντίδος Ηλικιωμένων Ενορίας Αγίας Τριάδος",
+"source": "OpenStreetMap",
+"xy": [
+25.710697,
+35.193125
+]
+},
+{
+"kind": "school",
+"name": "ΝΗΠΙΑΓΩΓΕΙΟ ΕΛΟΥΝΤΑΣ",
+"source": "municipality",
+"xy": [
+25.718431,
+35.266225
+]
+},
+{
+"kind": "school",
+"name": "ΔΗΜΟΤΙΚΟ ΕΛΟΥΝΤΑΣ",
+"source": "municipality",
+"xy": [
+25.717943,
+35.265741
+]
+},
+{
+"kind": "school",
+"name": "ΕΕΕΕΚ ΑΓΙΟΥ ΝΙΚΟΛΑΟΥ",
+"source": "municipality",
+"xy": [
+25.707361,
+35.200109
+]
+},
+{
+"kind": "school",
+"name": "ΕΠΑΛ ΑΓΙΟΥ ΝΙΚΟΛΑΟΥ",
+"source": "municipality",
+"xy": [
+25.707594,
+35.20025
+]
+},
+{
+"kind": "school",
+"name": "3ο ΝΗΠΙΑΓΩΓΕΙΟ",
+"source": "municipality",
+"xy": [
+25.709301,
+35.19046
+]
+},
+{
+"kind": "school",
+"name": "5ο ΝΗΠΙΑΓΩΓΕΙΟ",
+"source": "municipality",
+"xy": [
+25.708569,
+35.187658
+]
+},
+{
+"kind": "school",
+"name": "ΕΙΔΙΚΟ ΝΗΠΙΑΓΩΓΕΙΟ-ΔΗΜΟΤΙΚΟ",
+"source": "municipality",
+"xy": [
+25.710646,
+35.198676
+]
+},
+{
+"kind": "school",
+"name": "4ο ΔΗΜΟΤΙΚΟ ΣΧΟΛΕΙΟ",
+"source": "municipality",
+"xy": [
+25.710347,
+35.1989
+]
+},
+{
+"kind": "school",
+"name": "4ο ΝΗΠΙΑΓΩΓΕΙΟ",
+"source": "municipality",
+"xy": [
+25.71,
+35.198844
+]
+},
+{
+"kind": "school",
+"name": "5ο ΔΗΜΟΤΙΚΟ",
+"source": "municipality",
+"xy": [
+25.70646,
+35.187804
+]
+},
+{
+"kind": "school",
+"name": "1ο ΔΗΜΟΤΙΚΟ",
+"source": "municipality",
+"xy": [
+25.716324,
+35.190307
+]
+},
+{
+"kind": "school",
+"name": "2ο ΔΗΜΟΤΙΚΟ",
+"source": "municipality",
+"xy": [
+25.714649,
+35.194261
+]
+},
+{
+"kind": "school",
+"name": "3ο ΔΗΜΟΤΙΚΟ",
+"source": "municipality",
+"xy": [
+25.709382,
+35.190695
+]
+},
+{
+"kind": "school",
+"name": "2ο-3ο ΓΥΜΝΑΣΙΟ",
+"source": "municipality",
+"xy": [
+25.708268,
+35.20048
+]
+},
+{
+"kind": "school",
+"name": "1o ΓΥΜΝΑΣΙΟ ΑΓΙΟΥ ΝΙΚΟΛΑΟΥ",
+"source": "municipality",
+"xy": [
+25.716356,
+35.189803
+]
+},
+{
+"kind": "school",
+"name": "1ο-2ο ΓΕΝΙΚΟ ΛΥΚΕΙΟ",
+"source": "municipality",
+"xy": [
+25.708268,
+35.20048
+]
+},
+{
+"kind": "school",
+"name": "1ο-2ο ΓΕΝΙΚΟ ΛΥΚΕΙΟ",
+"source": "municipality",
+"xy": [
+25.707773,
+35.199852
+]
+},
+{
+"kind": "school",
+"name": "2ο ΝΗΠΙΑΓΩΓΕΙΟ",
+"source": "municipality",
+"xy": [
+25.720178,
+35.190136
+]
+},
+{
+"kind": "school",
+"name": "1o ΝΗΠΙΑΓΩΓΕΙΟ",
+"source": "municipality",
+"xy": [
+25.715857,
+35.191344
+]
+},
+{
+"kind": "school",
+"name": "School or kindergarten",
+"source": "OpenStreetMap",
+"xy": [
+25.708315,
+35.189852
+]
+},
+{
+"kind": "school",
+"name": "School or kindergarten",
+"source": "OpenStreetMap",
+"xy": [
+25.708218,
+35.198849
+]
+}
+]

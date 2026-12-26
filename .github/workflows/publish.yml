@@ -1,0 +1,62 @@
+# Every change is tested. A change on master goes online only after its tests pass:
+# the publish job needs the test job, so a failed, cancelled or missing test publishes nothing.
+name: Test and publish
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: Build the site
+        run: |
+          python scripts/build_site.py data site _site
+          echo "$GITHUB_SHA" > _site/version.txt
+      - run: python -m pytest -q
+      # the tested files themselves are what gets published
+      - if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      - name: Check that this version is online
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          for i in $(seq 20); do
+            [ "$(curl -fsS "${URL}version.txt?$i" || true)" = "$GITHUB_SHA" ] && exit 0
+            sleep 10
+          done
+          echo "::error::$URL is not showing $GITHUB_SHA"; exit 1

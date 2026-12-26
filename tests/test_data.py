@@ -1,0 +1,133 @@
+"""The project's data rules. A width without a source, or two kinds of width mixed together, must not be published."""
+import csv, json, re
+from pathlib import Path
+
+ROOT = Path(__file__).parent.parent
+load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+FEATURES = load('segments.geojson')['features']
+ROWS = [f['properties'] for f in FEATURES]
+PUBLISHED = load('published_widths.json')
+THESIS = {s['segment']: s for s in load('thesis_2009.json')['sections']}
+PARTS = ('road_width', 'sidewalk_left', 'sidewalk_right', 'plan_line_width')
+ROAD_CLASSES = {'<5.5', '5.5-7.5', '7.5-11', '>11'}
+WALK_CLASSES = ['none', '<1.0', '1.0-1.5', '1.5-2.1', '2.1-3.0', '>3.0']
+STUDY = [f'{k}_{w}_{e}_m' for k in ('existing', 'planned') for w in PARTS for e in ('min', 'max')]
+WIDTHS = {'survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'osm_width_m', 'outline_road_width_m',
+          'city_plan_street_width_m', 'thesis_2009_road_width_m', 'estimated_frontage_gap_median_m', 'estimated_frontage_gap_narrowest_m', *STUDY}
+NOT_WIDTHS = {'length_m', 'clear_passage_m', 'near_school_m', 'near_health_m', 'near_bus_stop_m'}
+
+def bad(test):
+    """Ids of the rows that break a rule, so that a failure says where to look."""
+    return [p['id'] for p in ROWS if not test(p)][:10]
+
+def study(p, kind):
+    return any(p[f'{kind}_{w}_min_m'] is not None for w in PARTS)
+
+
+# --- the files
+
+def test_ids_are_unique_and_places_are_inside_the_mapped_area():
+    assert len(ROWS) > 2000 and len({p['id'] for p in ROWS}) == len(ROWS)
+    assert {p['settlement'] for p in ROWS} == {'agios-nikolaos', 'elounda'}
+    out = [f['properties']['id'] for f in FEATURES for x, y in f['geometry']['coordinates'] if not (25.68 < x < 25.76 and 35.165 < y < 35.285)]
+    assert not out
+
+def test_csv_and_geojson_hold_the_same_data():
+    with open(ROOT / 'data/segments.csv', encoding='utf-8-sig', newline='') as f:
+        rows = list(csv.DictReader(f))
+    assert rows == [{k: '' if v is None else str(v) for k, v in p.items()} for p in ROWS]
+
+
+# --- every width has a source
+
+def test_every_width_column_is_covered_by_a_source_rule():
+    """A new *_m column fails here until it is added above together with a test of its source."""
+    assert {k for p in ROWS for k in p if k.endswith('_m')} == WIDTHS | NOT_WIDTHS
+
+def test_published_sources_can_be_followed():
+    for s in PUBLISHED['sources'].values():
+        assert s['title'] and s['url'].startswith('https://') and re.match(r'\d{4}(-\d\d){0,2}$', s['published'])
+    for w in PUBLISHED['widths']:
+        assert w['source'] in PUBLISHED['sources'] and w['date'] and w['status'] in ('existing', 'planned'), w['street']
+        for k in PARTS:
+            assert k not in w or 0 <= w[k][0] <= w[k][1] < 40, (w['street'], k)
+
+def test_survey_widths_use_the_printed_classes_and_date():
+    walks = {None, *WALK_CLASSES}
+    assert not bad(lambda p: p['survey_road_class_m'] in {None, *ROAD_CLASSES})
+    assert not bad(lambda p: p['survey_sidewalk_left_class_m'] in walks and p['survey_sidewalk_right_class_m'] in walks)
+    surveyed = lambda p: any(p[k] for k in ('survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'survey_pedestrian_street'))
+    assert not bad(lambda p: p['survey_date'] == ('2020-04' if surveyed(p) else None))
+
+def test_study_widths_match_a_published_entry_of_the_same_kind():
+    def ok(p, kind):
+        if not study(p, kind):
+            return p[f'{kind}_source'] is None
+        got = [[p[f'{kind}_{w}_min_m'], p[f'{kind}_{w}_max_m']] for w in PARTS]
+        for w in PUBLISHED['widths']:
+            if w['status'] == kind and w['source'] == p[f'{kind}_source'] and w['date'] == p[f'{kind}_date'] and p['overture_id'] in w['segments']:
+                road, left, right, plan = [w.get(k) or [None, None] for k in PARTS]
+                if got in ([road, left, right, plan], [road, right, left, plan]):   # sides follow the drawn direction
+                    return True
+        return False
+    assert not bad(lambda p: ok(p, 'existing'))
+    assert not bad(lambda p: ok(p, 'planned'))
+
+def test_other_widths_carry_their_own_evidence():
+    assert not bad(lambda p: (p['outline_road_width_m'] is None) == (p['outline_readings'] is None) == (p['outline_check'] is None))
+    assert not bad(lambda p: p['outline_road_width_m'] is None or p['outline_readings'] >= 2)
+    assert not bad(lambda p: p['osm_width_m'] is None or p['osm_way'])
+    assert not bad(lambda p: p['estimated_frontage_gap_median_m'] is None or p['estimate_transects'] >= 4)
+    assert not bad(lambda p: p['city_plan_street_width_m'] is None or p['settlement'] == 'agios-nikolaos')
+    assert not bad(lambda p: p['thesis_2009_road_width_m'] == THESIS.get(p['id'], {}).get('road_width_m'))
+    assert all(s['page'] for s in THESIS.values())
+
+
+# --- unknown stays blank, and kinds of evidence stay separate
+
+def test_blanks_are_blank():
+    words = {'', '-', '?', 'n/a', 'na', 'unknown', 'null'}
+    assert not bad(lambda p: not any(isinstance(p[k], str) and p[k].strip().lower() in words for k in WIDTHS))
+    # 0 means "measured, and there is none", which only a study of a sidewalk can say
+    assert not bad(lambda p: not any(p[k] == 0 for k in WIDTHS if not k.startswith(('existing_sidewalk', 'planned_sidewalk'))))
+
+def test_best_evidence_names_the_strongest_source_present():
+    def expected(p):
+        if study(p, 'existing'): return 'existing'
+        if p['survey_date']: return 'survey'
+        if p['outline_check'] in ('agrees', 'not surveyed'): return 'outline'
+        if study(p, 'planned'): return 'planned'
+        if p['osm_width_m']: return 'osm'
+        return 'estimated' if p['estimated_frontage_gap_median_m'] else 'unknown'
+    assert not bad(lambda p: p['best_evidence'] == expected(p))
+    trust = {'existing': 'medium', 'survey': 'medium', 'planned': 'medium', 'outline': 'medium', 'osm': 'low', 'estimated': 'low', 'unknown': None}
+    assert not bad(lambda p: p['confidence'] == trust[p['best_evidence']])
+
+def test_need_uses_only_surveyed_or_existing_sidewalks():
+    """Planned, tagged and estimated widths must never make a street look better or worse than it is known to be."""
+    def side(p, s):
+        w = p[f'existing_sidewalk_{s}_min_m']
+        if w is None:
+            c = p[f'survey_sidewalk_{s}_class_m']
+            return None if c is None else WALK_CLASSES.index(c)
+        return 0 if w == 0 else 1 + sum(w >= x for x in (1, 1.5)) + (w > 2.1) + (w > 3)
+    def expected(p):
+        if p['road_class'] in ('steps', 'pedestrian') or p['survey_pedestrian_street']: return 'not applicable', None
+        known = [x for x in (side(p, 'left'), side(p, 'right')) if x is not None]
+        if known and max(known) >= 3: return 'ranked', 0
+        return ('ranked', 3 - max(known)) if len(known) == 2 else ('unknown', None)
+    assert not bad(lambda p: (p['need_state'], p['need_level']) == expected(p))
+
+
+# --- nothing claims to meet the 1.50 m clear passage rule
+
+def test_clear_passage_is_never_filled_in():
+    """No source measures it. Filling it needs a measured source, and a deliberate change to this test."""
+    assert not bad(lambda p: 'clear_passage_m' in p and p['clear_passage_m'] is None)
+
+def test_no_text_claims_the_clear_passage_rule_is_met():
+    texts = [(ROOT / 'site/index.html').read_text(encoding='utf8')] + [str(v) for p in ROWS for k, v in p.items() if k.endswith('_note') and v]
+    for t in texts:
+        for s in re.split(r'(?<=[.!?])\s|</p>|\n', re.sub(r'</?b>|<a [^>]*>|</a>', '', t)):
+            if re.search(r'clear.passage|1\.50? m rule', s, re.I) and re.search(r'\b(meets?|pass(es)?|compl(y|ies|iant)|satisf(y|ies)|fulfils?)\b', s, re.I):
+                assert re.search(r'\b(not|no|never|neither)\b', s, re.I), s

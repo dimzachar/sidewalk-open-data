@@ -1,0 +1,217 @@
+{
+ "title": "NTUA diploma thesis, cycling network for Agios Nikolaos, October 2009",
+ "url": "https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323",
+ "about": "Existing carriageway width at each cross-section, chapter 7.2.3. Located from map X12, fitted to the street network (typical miss 2 m). Section 9 is left out because its text contradicts itself, and section 1 because its position fell on a parallel lane. Several figures run wider than the kerbs on the drone photo.",
+ "sections": [
+  {
+   "section": "2",
+   "page": 123,
+   "road_width_m": 12,
+   "note": null,
+   "segment": "06bf28e5-5000"
+  },
+  {
+   "section": "3",
+   "page": 123,
+   "road_width_m": 9.5,
+   "note": null,
+   "segment": "50686911-5000"
+  },
+  {
+   "section": "4",
+   "page": 124,
+   "road_width_m": 8.5,
+   "note": "each direction, with a 1 m median",
+   "segment": "bd4cd9c4-0000"
+  },
+  {
+   "section": "5",
+   "page": 125,
+   "road_width_m": 11,
+   "note": null,
+   "segment": "d3c9b983-1667"
+  },
+  {
+   "section": "6",
+   "page": 126,
+   "road_width_m": 8,
+   "note": null,
+   "segment": "368a5845-0000"
+  },
+  {
+   "section": "7",
+   "page": 127,
+   "road_width_m": 8,
+   "note": null,
+   "segment": "acf611b1-0000"
+  },
+  {
+   "section": "8",
+   "page": 128,
+   "road_width_m": 5,
+   "note": null,
+   "segment": "72a3da65-3333"
+  },
+  {
+   "section": "10",
+   "page": 130,
+   "road_width_m": 9.5,
+   "note": null,
+   "segment": "27e8fd00-0000"
+  },
+  {
+   "section": "11",
+   "page": 131,
+   "road_width_m": 5.5,
+   "note": null,
+   "segment": "748de2d5-0000"
+  },
+  {
+   "section": "12",
+   "page": 132,
+   "road_width_m": 8,
+   "note": "pedestrian street, full width",
+   "segment": "f1adb271-2714"
+  },
+  {
+   "section": "13A",
+   "page": 133,
+   "road_width_m": 9,
+   "note": null,
+   "segment": "8879af26-7807"
+  },
+  {
+   "section": "13B",
+   "page": 134,
+   "road_width_m": 11,
+   "note": null,
+   "segment": "ff6fde7c-6014"
+  },
+  {
+   "section": "13C",
+   "page": 135,
+   "road_width_m": 11,
+   "note": null,
+   "segment": "ff6fde7c-1149"
+  },
+  {
+   "section": "13D",
+   "page": 134,
+   "road_width_m": 11,
+   "note": null,
+   "segment": "81c50f8c-4979"
+  },
+  {
+   "section": "13E",
+   "page": 136,
+   "road_width_m": 7.5,
+   "note": null,
+   "segment": "875f4618-0000"
+  },
+  {
+   "section": "14A",
+   "page": 137,
+   "road_width_m": 16,
+   "note": null,
+   "segment": "c2df74b7-0000"
+  },
+  {
+   "section": "14B",
+   "page": 137,
+   "road_width_m": 16,
+   "note": null,
+   "segment": "5ea09e37-0000"
+  },
+  {
+   "section": "15",
+   "page": 138,
+   "road_width_m": 11,
+   "note": null,
+   "segment": "74c98f2b-3333"
+  },
+  {
+   "section": "16",
+   "page": 139,
+   "road_width_m": 5.5,
+   "note": null,
+   "segment": "1e432fff-5000"
+  },
+  {
+   "section": "17A",
+   "page": 140,
+   "road_width_m": 6.5,
+   "note": "each direction, with a 1 m median",
+   "segment": "45a8d837-0000"
+  },
+  {
+   "section": "17B",
+   "page": 141,
+   "road_width_m": 11,
+   "note": null,
+   "segment": "27385ab2-0000"
+  },
+  {
+   "section": "17C",
+   "page": 140,
+   "road_width_m": 6.5,
+   "note": "each direction, with a 1 m median",
+   "segment": "7c927c30-3333"
+  },
+  {
+   "section": "17D",
+   "page": 142,
+   "road_width_m": 11,
+   "note": null,
+   "segment": "3e26accc-0000"
+  },
+  {
+   "section": "18A",
+   "page": 143,
+   "road_width_m": 12,
+   "note": null,
+   "segment": "6ffac186-3035"
+  },
+  {
+   "section": "18B",
+   "page": 143,
+   "road_width_m": 12,
+   "note": null,
+   "segment": "c43cb5d9-4522"
+  },
+  {
+   "section": "19",
+   "page": 144,
+   "road_width_m": 10.5,
+   "note": null,
+   "segment": "f56465ec-0000"
+  },
+  {
+   "section": "20A",
+   "page": 145,
+   "road_width_m": 6,
+   "note": null,
+   "segment": "4c5855bf-0000"
+  },
+  {
+   "section": "20B",
+   "page": 145,
+   "road_width_m": 6,
+   "note": null,
+   "segment": "2b6105a2-3742"
+  },
+  {
+   "section": "21",
+   "page": 145,
+   "road_width_m": 4.5,
+   "note": null,
+   "segment": "021f3152-5000"
+  },
+  {
+   "section": "22",
+   "page": 145,
+   "road_width_m": 5.5,
+   "note": null,
+   "segment": "ee0e27cd-5000"
+  }
+ ]
+}

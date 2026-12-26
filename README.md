@@ -1,0 +1,76 @@
+# Agios Nikolaos street and sidewalk widths
+
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which.
+
+Map: https://dimzachar.github.io/sidewalk-open-data/
+
+| Path | What it is |
+|---|---|
+| `data/segments.csv`, `data/segments.geojson` | The dataset |
+| `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
+| `data/published_widths.json` | Exact figures found in text sources, with links. Edit this to add figures |
+| `data/osm_tags.json` | OpenStreetMap lane, sidewalk and width tags used |
+| `data/thesis_2009.json` | Road widths at 30 cross-sections in the NTUA thesis, with page numbers |
+| `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
+| `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
+| `site/` | The map page. `base.json` holds the building and water shapes |
+| `scripts/` | Everything that makes the dataset and the site |
+| `tests/` | The data rules, and a browser test of the map |
+
+## How a change goes online
+
+Each change is a pull request. GitHub builds the site and runs the tests. When the change is merged into `master`, the tests run again and only then does the same build go online. If a test fails or does not run, the site stays as it was.
+
+To try it locally:
+
+```
+pip install -r requirements.txt
+playwright install chromium
+python scripts/build_site.py data site _site
+python -m pytest
+python -m http.server -d _site
+```
+
+To rebuild the dataset, run `fetch_osm_places.py`, `extract_mobility_plan.py`, `build_dataset.py`, `add_city_gis.py` and `add_priority.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py` and `add_priority.py` download the municipal layers themselves.
+
+## Reading a record
+
+- `survey_*_class_m`: width class (a range) from the municipality's survey, drawings dated April 2020. This covers most of Agios Nikolaos and the centre of Elounda.
+- `existing_*`: exact widths from a study published January 2021.
+- `outline_road_width_m`: road width in metres, measured every 4 m across the road outlines in the municipality's map system (gis.dimosagn.gr). Undated, and missing on the main avenues. `outline_check` compares it with the survey: use values marked `agrees` or `not surveyed`; treat `differs` and `may include sidewalks` with care.
+- `city_plan_street_width_m`: distance between the legal street lines in the same system. It is the whole street as planned, sidewalks included, and may not be built. Agios Nikolaos only.
+- `thesis_2009_road_width_m`: from an NTUA thesis. Against the outlines it matched on 6 of 11 stretches and was 2.5 to 5 m too wide on 5.
+- `planned_*`: a proposal, tender or city-plan width.
+- `osm_width_m`, `lanes`, `osm_sidewalk`: OpenStreetMap tags, method not recorded.
+- `estimated_frontage_gap_*`: distance between facing building outlines. It includes sidewalks and front yards, so it is not a street width.
+- `best_evidence`: the strongest current-state source, or `unknown`.
+- Left and right follow the direction the line is drawn; `left_side_is` and `right_side_is` give the compass side.
+- `need_level`: how little sidewalk the better side has. 3 none, 2 under 1.0 m, 1 1.0-1.5 m, 0 at least 1.5 m on one side. Blank when `need_state` is `unknown` (too little could be read) or `not applicable` (pedestrian streets and steps). The 2021 study is used where it exists, otherwise the 2020 survey.
+- `near_school`, `near_health`, `near_bus_stop`, with `_m`: nearest one within 150 m in a straight line. Schools and the hospital are the municipality's; OpenStreetMap adds bus stops, a few schools and care homes. Its bus stops may be incomplete. Doctors' offices and pharmacies are not counted.
+- `clear_passage_m` is always empty: no source measures it.
+
+Blank means unknown. Nothing has been filled in by assumption.
+
+Krousta street has planned widths but is unnamed in OpenStreetMap, so it is only in `published_widths.json`.
+
+## Where to fix first
+
+The page scores a stretch as `need_level` plus 2 for a school, 2 for a health service, 1 for a bus stop and 1 for a main road. A stretch with `need_level` 0 scores 0. A street's score is the average over its judged length, and streets with under 100 m judged are not listed. These points are a choice made for this map, not an official method, and a score of 0 does not mean a street meets the 1.50 m clear-passage rule.
+
+## Checked without result
+
+Drone photo: 33 of 51 sidewalk readings landed within 0.3 m of the 2020 survey, against the 80% set beforehand. Roofs, awnings, trees and parked cars hide the edges.
+
+The geoportal's own width fields (`platos_odou`, `platos_pezodromoy`) are empty. The 2023 accessibility plan page holds only a press release. e-poleodomia.gov.gr and gis.ktimanet.gr did not respond on 2026-12-26.
+
+## Licence
+
+The dataset is under the [Open Database License](LICENSE-DATA.txt), because it is derived from OpenStreetMap. If you use it, credit the sources below. Leaflet, in `site/vendor/leaflet`, keeps its own BSD licence.
+
+Width classes: Municipality of Agios Nikolaos, sustainable mobility plan, deliverable 2, drawings X.6.1, X.6.2, X.7.1 and X.7.2.
+
+Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades` and `cprot_las_choroi_parochis_ygeias`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
+
+Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16, under the Open Database License (ODbL). A database derived from them must be shared under the same licence.
+
+Road widths at 30 cross-sections: K. Goniotakis, NTUA diploma thesis, 2009, quoted with page numbers. No reuse terms were found for the thesis itself, and only these figures are taken from it.

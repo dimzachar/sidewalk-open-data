@@ -1,0 +1,25 @@
+"""Build the published site: the page from site/ plus its data files made from the dataset.
+Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replaces out_dir)
+"""
+import json, os, shutil, sys
+DATA, PAGE, OUT = sys.argv[1:4]
+from pyproj import Transformer
+from shapely.geometry import LineString
+f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
+if os.path.exists(OUT): shutil.rmtree(OUT)
+shutil.copytree(PAGE, OUT)
+S=json.load(open(f'{DATA}/segments.geojson',encoding='utf8'))['features'];o=[]
+for x in S:
+    p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date')}
+    xy=x['geometry']['coordinates'];p['xy']=xy
+    l=LineString([f(*c) for c in xy])
+    for s,k in((1,'left'),(-1,'right')):
+        if p.get(f'survey_sidewalk_{k}_class_m'):
+            q=l.offset_curve(3.4*s)
+            q=max(getattr(q,'geoms',[q]),key=lambda a:a.length)
+            if not q.is_empty: p['x'+k[0]]=[[round(v,6) for v in g(*c)] for c in q.simplify(.2).coords]
+    o.append(json.dumps(p,ensure_ascii=False,separators=(',',':')))
+open(f'{OUT}/segments.json','w',encoding='utf8').write('[\n'+',\n'.join(o)+'\n]')
+
+for name in ('segments.csv', 'segments.geojson', 'places.json', 'published_widths.json'):
+    shutil.copyfile(f'{DATA}/{name}', f'{OUT}/{name}')
