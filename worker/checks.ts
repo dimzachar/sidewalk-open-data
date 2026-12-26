@@ -14,6 +14,9 @@ export const LAYERS = [
 /** The layer of another town, counted the same way. */
 export const CHALANDRI =
 	"https://services.chalandri.gr/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&resultType=hits&typeName=Dimos_Chalandriou:sw_walkability";
+/** The street layer of Chania. */
+export const CHANIA =
+	"https://gisservices.chania.gr/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&resultType=hits&typeName=chaniavec:svak_lin_net_road_study_area";
 /** Pages the map sends its readers to. */
 export const PAGES = {
 	"mobility plan": "https://www.agiosnikolaos.gr/svak-agiou-nikolaou/",
@@ -21,6 +24,9 @@ export const PAGES = {
 	"Lamia accessibility plan":
 		"https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf",
 	"Heraklion city blocks": "https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot",
+	"Patras city blocks": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/",
+	"Agrinio city blocks": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",
+	"Messolonghi city blocks": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot",
 	"NTUA thesis": "https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323",
 };
 
@@ -71,6 +77,7 @@ export async function runChecks(): Promise<void> {
 	await Promise.all([
 		...LAYERS.map((layer) => note(`layer ${layer}`, () => count(CITY + layer))),
 		note("layer Chalandri sw_walkability", () => count(CHALANDRI)),
+		note("layer Chania streets", () => count(CHANIA)),
 		...Object.entries(PAGES).map(([name, url]) => note(`page ${name}`, () => open(url))),
 	]);
 }

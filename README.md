@@ -1,15 +1,18 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Heraklion, Lamia and part of Chalandri
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, part of Chalandri, Lamia, Chania, Heraklion, Patras, Agrinio and Messolonghi
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Lamia, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Lamia](#lamia), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only.
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Lamia, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Lamia](#lamia), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only. So do Patras, Agrinio and Messolonghi: see [below](#patras-agrinio-and-messolonghi).
 
 | Path | What it is |
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
+| `data/patras.*`, `data/agrinio.*`, `data/messolonghi.*` | Planned street widths only, see "Patras, Agrinio and Messolonghi" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
+| `data/athens-access.geojson` | Crossings and kerb ramps in Athens |
 | `data/lamia.csv`, `data/lamia.geojson` | The Lamia dataset, with [terms of its own](#licence) |
 | `data/lamia-names.json` | OpenStreetMap street names for the Lamia stretches, by id |
 | `data/chalandri.csv`, `data/chalandri.geojson` | The Chalandri dataset, 53 city blocks of Kato Chalandri |
+| `data/chania.csv`, `data/chania.geojson` | The Chania dataset, see "Chania" |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
 | `data/open_data.json` | What each town covers, its terms, credit and sources, for the [open dataset](#one-open-dataset) |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
@@ -151,10 +154,24 @@ Krousta street has planned widths but is unnamed in OpenStreetMap, so it is only
 
 What they do have is `city_plan_street_width_m`: the distance between the legal city blocks on each side, which is the whole street as planned, sidewalks included. It may not be built that way.
 
-- Source: layer `tsp_pol_ot` (legal city blocks) of the municipality's map server. `python scripts/build_heraklion.py <cache_dir> data` downloads it with the OpenStreetMap street lines and writes both files.
+- Source: layer `tsp_pol_ot` (legal city blocks) of the municipality's map server. `python scripts/build_city_plan.py heraklion <cache_dir> data` downloads it with the OpenStreetMap street lines and writes both files.
 - A width is kept only where the blocks run along the street on both sides, no other street line lies between them, and at least three readings and half of the stretch agree. That gives 287 of 421 km. Divided avenues, squares and streets with a block on one side only stay blank.
 - The page shows Heraklion in the "plan" view only, coloured by planned width instead of by the difference from today. It has no summary, routes or ranking, because those need a survey.
 - Looked for on 2026-12-26 without result: the municipality's map server has no sidewalk layer and no width in its road layers. The mobility plan's files are no longer on its website. The accessibility plan approved in 2025 is described there, but its maps are not published. The Municipality of Heraklion holds both plans.
+
+## Patras, Agrinio and Messolonghi
+
+Planned street widths only, made and shown the same way as [Heraklion](#heraklion)'s. `python scripts/build_city_plan.py <town> <cache_dir> data` writes both files of a town. A new town of this kind needs a line in `TOWNS` there, an entry in `data/towns.json` and its texts.
+
+| Town | City blocks | Planned width for |
+|---|---|---|
+| Patras | [Open geodata page](https://gissrvweb.geopatras.gr/webapps/g-opengeodata/), 2025 version, row 43 | 425 of 621 km |
+| Agrinio, with the villages next to it | [`agriniovec:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot) | 204 of 304 km |
+| Messolonghi, Aitoliko, Neochori and Katochi | [`mesvec:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot) | 73 of 125 km |
+
+- **Patras is approximate.** The municipality says its blocks suit scales of 1:5,000 or smaller. As a check, 58% of the length has a planned width under 10 m; an earlier traffic study, quoted in the municipality's [charging plan](https://e-patras.gr/sites/default/files/2022-03/%CE%A0%CE%AC%CF%84%CF%81%CE%B1%20-%20%CE%A0%CE%B1%CF%81%CE%B1%CE%B4%CE%BF%CF%84%CE%AD%CE%BF%201%CE%B1.pdf) (page 92), gives 56% of its network.
+- Left out: 47 blocks that Agrinio marks as repealed, and the polygons that Patras marks as traffic islands, because the street goes on past them.
+- What else exists for these towns, and why it is not used, is in `data/inventory/central-west.json`.
 
 ## Steps, crossings and kerbs
 
@@ -181,10 +198,14 @@ The page scores a stretch as `need_level` plus 2 for a school, 2 for a health se
 - `road_class`: the survey's kind of street. `more_lanes` is what it calls more than three lanes; the page says more than two, because the survey has no class for exactly three.
 - `district`, `neighbourhood`: the survey's own. A street name is the OpenStreetMap name beside at least 60% of the stretch.
 - The survey describes sides of blocks. A side of a street has a class when block sides run along at least half of it and 60% of their length agrees. Otherwise it is blank. Pedestrian streets and steps get no sidewalk class.
+- `survey_sidewalk_*_condition`: `poor`, `fair`, `good` or `works` (under works when the images were taken), the survey's mean for the block side. It is matched to streets by the same rule as the width class. It is blank where there is no sidewalk, and where the survey says nothing.
+- `data/athens-access.geojson` holds 16,914 places to cross and 6,245 kerb ramps, as the survey drew them. `ramps` and `markings` are `none` only where the survey says there is none. Where it recorded nothing they are blank, which means unknown. `turning_space` is the survey's judgement, from images, of whether a wheelchair can turn beside the ramp. `stretches` is the street a crossing crosses, within 10 m of its middle; 678 crossings match none.
+- The survey contradicts itself on ramps. Its strategy says 41% are in good condition, but its map files mark 41% as poor and 59% as good. The map files are followed: the nearest block side is in poor condition for 50% of the ramps marked poor, and 30% of those marked good.
+- Condition, crossings and ramps show 2022. Nothing newer was found.
 - `clear_passage_m` is empty here too. The survey notes obstacles, but does not measure the space between them.
 - The project's strategy reports 1,918 km of sidewalk. The same lines measure 1,509 km on the ground, and 1,917 km on the web map projection they are stored in, which stretches lengths by 27% at this latitude. Shares are not affected.
 
-On the page, `data/towns.json` says that Athens has only the sidewalk and road views. The browser loads one municipal district at a time. The survey also holds crossings, kerb ramps and sidewalk condition, which are not used yet.
+On the page, `data/towns.json` says that Athens has only the sidewalk, condition, crossing and road views. The browser loads one municipal district at a time, and its crossings and ramps only when that view is opened.
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 
@@ -210,6 +231,32 @@ The project's deliverables 4 and 5 describe the data on the platform as open dat
 - The layer's crossings, ramps and benches are not used: every row says there are none.
 
 `scripts/map_layer.py` holds the steps that towns with a map server share.
+
+## Chania
+
+`scripts/build_chania.py` makes one record per street stretch, 3,110 in all, from layers of the municipality's map server, `gisservices.chania.gr`. Widths come from the street network of its mobility plan (`svak_lin_net_road_study_area`). They cover 820 stretches of main street, about 45 km. The other 125 km of streets are drawn with unknown widths. Streets that the layer calls unopened are left out.
+
+The layer has no survey date and no description of its columns. Each was checked against another municipal layer before use:
+
+| Column | Read as | Check |
+|---|---|---|
+| `wid_road` | Road, kerb to kerb: `survey_road_width_m` | Against the kerb survey, on 487 stretches: middle difference 0.02 m, 66% within 1 m |
+| `wid_sxed` | Whole street in the city plan: `city_plan_street_width_m` | Against the plan's blocks, on 559 stretches: 93% within 0.5 m |
+| `pez_l_min`, `pez_l_max`, `pez_r_min`, `pez_r_max` | Narrowest and widest point of each sidewalk: `survey_sidewalk_*_min_m`, `_max_m` | Against the distance from kerb to planned block, which is rougher: about half within 0.5 m |
+
+So a street whose `wid_sxed` is below its road width is not an error. The plan is narrower than the street.
+
+- The sidewalk widths are metres, not the ranges of Agios Nikolaos, and have columns of their own. The page colours a side by its narrowest point.
+- Left and right follow the drawn line. Where the kerbs and blocks show clearly which sidewalk is wider, 30 of 38 stretches agree, so on some the two sides may be swapped.
+- Left blank: 5 sides whose narrowest point is above the widest, 93 sides with a width where the plan's obstacle layer says there is no sidewalk, 75 sides and 2 roads with nothing entered, and 23 planned widths that differ from the blocks by more than 0.5 m.
+- A zero counts as no sidewalk only where the obstacle layer says so too.
+- `confidence` is `low` where the road width is more than 2 m from the kerb survey.
+- `today_basis` is `mobility_plan`: the road, give or take 0.5 m, plus both sidewalks. `plan_state` works as in Agios Nikolaos.
+- `road_class` is a reading of the layer's class numbers, by what OpenStreetMap calls most of the same streets.
+
+The municipality's traffic study of January 2020 gives shares of streets by width (69.7% up to 7 m) that do not match this layer (36%). It does not say which streets it counted, so it neither confirms nor corrects these widths.
+
+`scripts/map_layer.py` holds the steps that another town with a map server can use: download with a count check, distances between facing lines, and writing both files.
 
 ## Town summaries and printing
 
@@ -253,11 +300,15 @@ Athens widths and street lines: Walkable Athens, Municipality of Athens and Nati
 
 Lamia widths and street lines (`data/lamia.csv`, `data/lamia.geojson`): Municipality of Lamia, accessibility plan, deliverable 1, June 2023, by Com&Com. They are not under the Open Database License. The [municipality's terms](https://www.lamia.gr/basiki-selida/oroi-hrisis-prostasia-prosopikon-dedomenon) allow non-commercial use and reproduction when the result is freely available online and names the source; any other use needs its written permission. Nothing in these two files comes from OpenStreetMap. The names in `data/lamia-names.json` do, and are under the ODbL.
 
+Chania widths and street lines: Municipality of Chania, layers `svak_lin_net_road_study_area`, `mbm_lin_kraspedo`, `svak_lin_empodia_grammika` and `v6_ot_egkekrimenosxedio_praxeisefarmogis`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted here.
+
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
 
 Chalandri sidewalk outlines: Municipality of Chalandri, layer `sw_walkability`. The service states no fees and no access constraints. The national open data catalogue offers the same map server under CC BY 4.0 in its entries for the municipality's other layers, such as `gis-chalandri-wms-pezodromos`; it has no entry for this layer. Changed here: widths were read across the outlines and joined to OpenStreetMap streets.
 
 Heraklion planned widths: Municipality of Heraklion, layer [`herakliovect:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
+
+Patras, Agrinio and Messolonghi planned widths: the municipalities' city blocks, linked above, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as listed on [data.europa.eu](https://data.europa.eu/data/datasets/e1283d0c-7bff-4d6b-9d8b-109fc9aab476). Changed in the same way.
 
 Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16, under the Open Database License (ODbL). A database derived from them must be shared under the same licence.
 

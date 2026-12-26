@@ -13,9 +13,11 @@ PUBLISHED = json.loads((ROOT / 'data/published_widths.json').read_text(encoding=
 ROWS = [f['properties'] for f in json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']]
 ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/access.geojson').read_text(encoding='utf8'))['features']]
 ATHENS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']]
+ATHENS_ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/athens-access.geojson').read_text(encoding='utf8'))['features']]
 CHALANDRI = [f['properties'] for f in json.loads((ROOT / 'data/chalandri.geojson').read_text(encoding='utf8'))['features']]
-HERAKLION = [f['properties'] for f in json.loads((ROOT / 'data/heraklion.geojson').read_text(encoding='utf8'))['features']]
+CHANIA = [f['properties'] for f in json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features']]
 TOWNS = json.loads((ROOT / 'data/towns.json').read_text(encoding='utf8'))
+PLANNED = [f['properties'] for t, v in TOWNS.items() if v['views'] == ['plan'] for f in json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features']]
 PLACES = json.loads((ROOT / 'data/places.json').read_text(encoding='utf8'))
 # texts chosen by a value in the data, as T('start.' + value)
 FROM_DATA = {'class': 'road_class', 'surface': 'surface', 'outline': 'outline_check', 'thesis_note': 'thesis_2009_note', 'confidence': 'confidence', 'walk': 'left_side_is',
@@ -50,14 +52,17 @@ def test_published_figures_are_described_in_both_languages():
     assert not {p[k] for p in ROWS for k in ('existing_note', 'planned_note') if p[k]} - notes
 
 def test_every_value_in_the_data_has_a_text():
-    needed = {f'{start}.{p[column]}' for p in ROWS for start, column in FROM_DATA.items() if p[column]}
+    needed = {f'{start}.{p[column]}' for p in ROWS + CHANIA for start, column in FROM_DATA.items() if p.get(column)}
     needed |= {f"walk.{p['right_side_is']}" for p in ROWS}
-    needed |= {f"class.{p['road_class']}" for p in ATHENS + HERAKLION + CHALANDRI if p['road_class']}
+    needed |= {f"class.{p['road_class']}" for p in ATHENS + PLANNED + CHALANDRI if p['road_class']}
     needed |= {f'{start}.{name}' for name in TOWNS for start in ('area', 'headline')}
     needed |= {f'part.{name}.{part}' for name, t in TOWNS.items() for part in t.get('parts', ())}
     needed |= {f"{start}.{t['about']}" for t in TOWNS.values() for start in ('lead', 'take.credits')}
     needed |= {f"place_name.{o['name']}" for o in PLACES if o['name'].isascii()}
     needed |= {f'{k}.{o[k]}' for o in ACCESS for k in ('markings', 'kerb', 'ramp', 'handrail') if o[k]}
+    needed |= {f"condition.{p[f'survey_sidewalk_{k}_condition']}" for p in ATHENS for k in ('left', 'right') if p[f'survey_sidewalk_{k}_condition']}
+    needed |= {f"{start}.{o.get(k) or 'unknown'}" for o in ATHENS_ACCESS if o['kind'] == 'crossing' for start, k in (('place_kind', 'place'), ('ramps', 'ramps'), ('zebra', 'markings'))}
+    needed |= {f'{start}.{o[k]}' for o in ATHENS_ACCESS if o['kind'] == 'ramp' for start, k in (('ramp_state', 'condition'), ('turning', 'turning_space')) if o[k]}
     assert not needed - set(TEXT)
 
 def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():

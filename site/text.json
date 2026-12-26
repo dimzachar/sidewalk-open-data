@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Chalandri, Heraklion, Lamia, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Χαλάνδρι, Ηράκλειο, Λαμία, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, Lamia and part of Chalandri, and in Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Λαμία, σε μέρος του Χαλανδρίου, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, Lamia and part of Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Patras, Agrinio and Messolonghi, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Λαμία, σε μέρος του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -35,6 +35,9 @@
  "area.athens": {
   "en": "Athens",
   "el": "Αθήνα"},
+ "area.chania": {
+  "en": "Chania",
+  "el": "Χανιά"},
  "area.lamia": {
   "en": "Lamia",
   "el": "Λαμία"},
@@ -77,6 +80,9 @@
  "headline.athens": {
   "en": "In district {part} of Athens, {n}% of sidewalks are under 1 m wide or missing",
   "el": "Στην {part}η κοινότητα της Αθήνας, το {n}% των πεζοδρομίων είναι κάτω από 1 μ. ή λείπει"},
+ "headline.chania": {
+  "en": "In Chania, {n}% of measured sidewalks narrow to under 1.5 m or are missing",
+  "el": "Στα Χανιά, το {n}% των πεζοδρομίων που μετρήθηκαν στενεύει κάτω από 1,5 μ. ή λείπει"},
  "headline.lamia": {
   "en": "In central Lamia, {n}% of sidewalks are under 1.5 m wide or missing",
   "el": "Στο κέντρο της Λαμίας, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"},
@@ -87,8 +93,11 @@
   "en": "Sidewalk widths come from the municipality’s April 2020 survey. Road widths come from that survey and, in metres, from the road outlines in the municipality’s own map system. Select a street to see each source.",
   "el": "Τα πλάτη των πεζοδρομίων προέρχονται από την αποτύπωση του δήμου, Απρίλιος 2020. Τα πλάτη του οδοστρώματος προέρχονται από την ίδια αποτύπωση και, σε μέτρα, από τα περιγράμματα δρόμων στο σύστημα χαρτών του δήμου. Επιλέξτε έναν δρόμο για να δείτε κάθε πηγή."},
  "lead.athens": {
-  "en": "The widths come from Walkable Athens, the survey that NTUA made for the municipality from street images of 2022. It has sidewalks in three classes and roads in metres. Only sidewalk and road widths are on this map for Athens so far.",
-  "el": "Τα πλάτη προέρχονται από το Walkable Athens, την αποτύπωση που έκανε το ΕΜΠ για τον δήμο από εικόνες δρόμων του 2022. Έχει τα πεζοδρόμια σε τρεις κατηγορίες και το οδόστρωμα σε μέτρα. Για την Αθήνα, ο χάρτης έχει προς το παρόν μόνο πλάτη πεζοδρομίων και οδοστρώματος."},
+  "en": "Everything here comes from Walkable Athens, the survey that NTUA made for the municipality from street images of 2022. It has sidewalks in three width classes, their condition, crossings, ramps, and road widths in metres.",
+  "el": "Όλα εδώ προέρχονται από το Walkable Athens, την αποτύπωση που έκανε το ΕΜΠ για τον δήμο από εικόνες δρόμων του 2022. Έχει τα πεζοδρόμια σε τρεις κατηγορίες πλάτους, την κατάστασή τους, διαβάσεις, ράμπες και τα πλάτη οδοστρώματος σε μέτρα."},
+ "lead.chania": {
+  "en": "The widths come from the municipality’s mobility plan, in metres, and cover the main streets. The source does not state when they were measured. The other streets are drawn, but their widths are unknown.",
+  "el": "Τα πλάτη προέρχονται από το Σχέδιο Βιώσιμης Αστικής Κινητικότητας (ΣΒΑΚ) του δήμου, σε μέτρα, και αφορούν τους κύριους δρόμους. Η πηγή δεν αναφέρει πότε μετρήθηκαν. Οι υπόλοιποι δρόμοι φαίνονται στον χάρτη, αλλά τα πλάτη τους είναι άγνωστα."},
  "lead.lamia": {
   "en": "The widths come from the municipality’s accessibility plan of June 2023, which covers the centre and the main axes leading to it. It gives sidewalk widths in classes, and no road widths.",
   "el": "Τα πλάτη προέρχονται από το Σχέδιο Αστικής Προσβασιμότητας του δήμου, Ιούνιος 2023, που καλύπτει το κέντρο και τους βασικούς άξονες προς αυτό. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος."},
@@ -131,6 +140,12 @@
  "mode.steps": {
   "en": "Steps, crossings",
   "el": "Σκαλιά, διαβάσεις"},
+ "mode.crossings": {
+  "en": "Crossings, ramps",
+  "el": "Διαβάσεις, ράμπες"},
+ "mode.cond": {
+  "en": "Condition",
+  "el": "Κατάσταση"},
  "key.hint": {
   "en": "Press a row to hide or show it.",
   "el": "Πατήστε μια γραμμή για να την κρύψετε ή να την εμφανίσετε."},
@@ -227,6 +242,63 @@
  "key.steps.unknown": {
   "en": "Other streets: unknown",
   "el": "Άλλοι δρόμοι: άγνωστο"},
+ "key.steps.ramps_none": {
+  "en": "Crossing, no ramp at either end",
+  "el": "Διάβαση χωρίς ράμπα σε καμία άκρη"},
+ "key.steps.ramps_one": {
+  "en": "Crossing, ramp at one end",
+  "el": "Διάβαση με ράμπα στη μία άκρη"},
+ "key.steps.ramps_both": {
+  "en": "Crossing, ramps at both ends",
+  "el": "Διάβαση με ράμπες στις δύο άκρες"},
+ "key.steps.ramps_unknown": {
+  "en": "Crossing with no ramp record, and streets",
+  "el": "Διάβαση χωρίς στοιχεία για ράμπες, και δρόμοι"},
+ "key.steps.ramp_poor": {
+  "en": "Ramp in poor condition or under works",
+  "el": "Ράμπα σε κακή κατάσταση ή με έργα"},
+ "key.steps.ramp_good": {
+  "en": "Ramp in good condition",
+  "el": "Ράμπα σε καλή κατάσταση"},
+ "key.cond.none": {
+  "en": "No sidewalk",
+  "el": "Χωρίς πεζοδρόμιο"},
+ "key.cond.poor": {
+  "en": "Poor",
+  "el": "Κακή"},
+ "key.cond.fair": {
+  "en": "Fair",
+  "el": "Μέτρια"},
+ "key.cond.good": {
+  "en": "Good",
+  "el": "Καλή"},
+ "key.cond.works": {
+  "en": "Under works in 2022",
+  "el": "Με έργα το 2022"},
+ "key.cond.pedestrian_steps": {
+  "en": "Pedestrian street or steps",
+  "el": "Πεζόδρομος ή σκαλοπάτια"},
+ "key.cond.unknown": {
+  "en": "Unknown",
+  "el": "Άγνωστο"},
+ "cond.title": {
+  "en": "Sidewalk condition",
+  "el": "Κατάσταση πεζοδρομίων"},
+ "cond.how": {
+  "en": "Judged from street images of 2022 by <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>: the average for each side of a block, by how much serious damage or bad workmanship is a danger to people walking. A sidewalk may have been repaired or damaged since.",
+  "el": "Εκτιμήθηκε από εικόνες δρόμων του 2022 από το <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>: ο μέσος όρος για κάθε πλευρά οικοδομικού τετραγώνου, ανάλογα με τις σοβαρές φθορές και κακοτεχνίες που είναι επικίνδυνες για τους πεζούς. Ένα πεζοδρόμιο μπορεί να επισκευάστηκε ή να χάλασε από τότε."},
+ "condition.poor": {
+  "en": "poor condition",
+  "el": "κακή κατάσταση"},
+ "condition.fair": {
+  "en": "fair condition",
+  "el": "μέτρια κατάσταση"},
+ "condition.good": {
+  "en": "good condition",
+  "el": "καλή κατάσταση"},
+ "condition.works": {
+  "en": "under works in 2022",
+  "el": "με έργα το 2022"},
  "key.src.existing": {
   "en": "Exact widths, 2021 study",
   "el": "Ακριβή πλάτη, μελέτη 2021"},
@@ -401,21 +473,36 @@
  "today.survey": {
   "en": "2020 survey",
   "el": "αποτύπωση 2020"},
- "steps.title": {
+ "today.mobility_plan": {
+  "en": "mobility plan, road give or take 0.5 m",
+  "el": "ΣΒΑΚ, οδόστρωμα με απόκλιση 0,5 μ."},
+ "steps.title.crete": {
   "en": "Steps, crossings and kerbs",
   "el": "Σκαλιά, διαβάσεις και κράσπεδα"},
+ "steps.title.athens": {
+  "en": "Crossings and ramps",
+  "el": "Διαβάσεις και ράμπες"},
  "few.agios-nikolaos": {
   "en": "In Agios Nikolaos, {steps} flights of steps and {crossings} crossings are recorded, but only {kerbs} kerbs. No flight of steps is recorded with a ramp.",
   "el": "Στον Άγιο Νικόλαο έχουν καταγραφεί {steps} σκάλες και {crossings} διαβάσεις, αλλά μόνο {kerbs} κράσπεδα. Καμία σκάλα δεν έχει καταγραφεί με ράμπα."},
  "few.elounda": {
   "en": "In Elounda, volunteers have recorded {steps} flights of steps near the mapped streets, and no crossing or kerb.",
   "el": "Στην Ελούντα, εθελοντές έχουν καταγράψει {steps} σκάλες κοντά στους δρόμους του χάρτη, και καμία διάβαση ή κράσπεδο."},
- "steps.unknown": {
+ "few.athens": {
+  "en": "In district {part}, the survey drew {all} places to cross. Where it recorded ramps, {none}% have none at either end. Where it recorded markings, {zebra}% have a clear zebra.",
+  "el": "Στην {part}η κοινότητα, η αποτύπωση σχεδίασε {all} σημεία διέλευσης. Όπου κατέγραψε ράμπες, το {none}% δεν έχει σε καμία άκρη. Όπου κατέγραψε διαγράμμιση, το {zebra}% έχει εμφανή διάβαση."},
+ "steps.unknown.crete": {
   "en": "<b>Nothing marked means unknown.</b> It does not mean that a street has no ramp, crossing or step. This view does not show which streets a wheelchair can use, because clear passage and slope were not measured.",
   "el": "<b>Όπου δεν υπάρχει σήμανση, είναι άγνωστο.</b> Δεν σημαίνει ότι ο δρόμος δεν έχει ράμπα, διάβαση ή σκαλιά. Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν."},
- "steps.from": {
+ "steps.unknown.athens": {
+  "en": "<b>What the survey left blank is unknown.</b> A crossing here is any place to cross that the survey drew, with or without a zebra. This view does not show which streets a wheelchair can use, because clear passage and slope were not measured.",
+  "el": "<b>Ό,τι άφησε κενό η αποτύπωση είναι άγνωστο.</b> Διάβαση εδώ είναι κάθε σημείο διέλευσης που σχεδίασε η αποτύπωση, με ή χωρίς λευκή διαγράμμιση. Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν."},
+ "steps.from.crete": {
   "en": "Steps, crossings and kerbs are from <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, added by volunteers. The guide path for blind people is from the <a href=\"https://gis.dimosagn.gr/\">municipal map system</a>, dated December 2019. Its present condition was not checked.",
   "el": "Τα σκαλιά, οι διαβάσεις και τα κράσπεδα προέρχονται από το <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, από εθελοντές. Η όδευση τυφλών προέρχεται από το <a href=\"https://gis.dimosagn.gr/\">σύστημα χαρτών του δήμου</a>, με ημερομηνία Δεκέμβριος 2019. Η σημερινή της κατάσταση δεν ελέγχθηκε."},
+ "steps.from.athens": {
+  "en": "Read from street images of 2022 by <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>. Later works are not on the map.",
+  "el": "Από εικόνες δρόμων του 2022, από το <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>. Νεότερα έργα δεν υπάρχουν στον χάρτη."},
  "steps.save": {
   "en": "Save this layer",
   "el": "Λήψη αυτού του επιπέδου"},
@@ -446,6 +533,60 @@
  "tell.crossing": {
   "en": "Crossing",
   "el": "Διάβαση"},
+ "place_kind.junction": {
+  "en": "Crossing at a junction",
+  "el": "Διάβαση σε διασταύρωση"},
+ "place_kind.pedestrian_street": {
+  "en": "Crossing at a pedestrian street or level surface",
+  "el": "Διάβαση σε πεζόδρομο ή ισόπεδη επιφάνεια"},
+ "place_kind.footbridge": {
+  "en": "Footbridge",
+  "el": "Πεζογέφυρα"},
+ "place_kind.mid_block": {
+  "en": "Crossing between two blocks, away from a junction",
+  "el": "Διάβαση μεταξύ δύο τετραγώνων, εκτός διασταύρωσης"},
+ "ramps.none": {
+  "en": "no ramp at either end",
+  "el": "χωρίς ράμπα σε καμία άκρη"},
+ "ramps.one_end": {
+  "en": "ramp at one end",
+  "el": "ράμπα στη μία άκρη"},
+ "ramps.both_ends": {
+  "en": "ramps at both ends",
+  "el": "ράμπες στις δύο άκρες"},
+ "ramps.unknown": {
+  "en": "ramps not recorded",
+  "el": "χωρίς στοιχεία για ράμπες"},
+ "zebra.none": {
+  "en": "no zebra",
+  "el": "χωρίς λευκή διαγράμμιση"},
+ "zebra.clear": {
+  "en": "clear zebra",
+  "el": "εμφανής λευκή διαγράμμιση"},
+ "zebra.worn": {
+  "en": "worn zebra",
+  "el": "φθαρμένη λευκή διαγράμμιση"},
+ "zebra.unknown": {
+  "en": "zebra not recorded",
+  "el": "χωρίς στοιχεία για διαγράμμιση"},
+ "tell.ramp": {
+  "en": "Ramp",
+  "el": "Ράμπα"},
+ "ramp_state.poor": {
+  "en": "poor condition",
+  "el": "κακή κατάσταση"},
+ "ramp_state.good": {
+  "en": "good condition",
+  "el": "καλή κατάσταση"},
+ "ramp_state.works": {
+  "en": "under works in 2022",
+  "el": "με έργα το 2022"},
+ "turning.yes": {
+  "en": "judged to leave a wheelchair room to turn",
+  "el": "κρίθηκε ότι αφήνει χώρο ελιγμού για αναπηρικό αμαξίδιο"},
+ "turning.no": {
+  "en": "judged too tight for a wheelchair to turn",
+  "el": "κρίθηκε ότι δεν αφήνει χώρο ελιγμού για αναπηρικό αμαξίδιο"},
  "markings.marked": {
   "en": "with markings",
   "el": "με διαγράμμιση"},
@@ -473,6 +614,9 @@
  "found": {
   "en": "Steps, crossings and kerbs here",
   "el": "Σκαλιά, διαβάσεις και κράσπεδα εδώ"},
+ "found.here": {
+  "en": "Crossings and ramps here",
+  "el": "Διαβάσεις και ράμπες εδώ"},
  "found.dated": {
   "en": "dated {date}",
   "el": "με ημερομηνία {date}"},
@@ -482,6 +626,9 @@
  "found.none": {
   "en": "Nothing recorded on this stretch. That means unknown, not that there is nothing.",
   "el": "Δεν έχει καταγραφεί τίποτα σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει τίποτα."},
+ "found.none_here": {
+  "en": "No crossing or ramp of the survey was matched to this stretch. That means unknown, not that there is nothing.",
+  "el": "Καμία διάβαση ή ράμπα της αποτύπωσης δεν αντιστοιχίστηκε σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει τίποτα."},
  "find": {
   "en": "Find a street",
   "el": "Βρείτε έναν δρόμο"},
@@ -632,12 +779,18 @@
  "survey.2022.metre": {
   "en": "Surveyed from street images, 2022",
   "el": "Αποτύπωση από εικόνες δρόμων, 2022"},
+ "survey.undated.exact": {
+  "en": "Mobility plan, survey date not stated",
+  "el": "ΣΒΑΚ, η ημερομηνία αποτύπωσης δεν αναφέρεται"},
  "survey.2023.access": {
   "en": "Surveyed on site for the plan of June 2023",
   "el": "Αυτοψία για το σχέδιο του Ιουνίου 2023"},
  "survey.mean": {
   "en": "{w} m on average, kerb to kerb",
   "el": "{w} μ. κατά μέσο όρο, από κράσπεδο σε κράσπεδο"},
+ "survey.kerbs": {
+  "en": "{w} m, kerb to kerb",
+  "el": "{w} μ., από κράσπεδο σε κράσπεδο"},
  "survey.type": {
   "en": "Type",
   "el": "Είδος"},
@@ -647,6 +800,9 @@
  "survey.neither": {
   "en": "<b>Neither sidewalk reaches 1.50 m</b> in the {year} survey, before counting any obstacle.",
   "el": "<b>Κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b> στην αποτύπωση του {year}, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
+ "survey.neither_exact": {
+  "en": "<b>At its narrowest point, neither sidewalk reaches 1.50 m</b>, before counting any obstacle.",
+  "el": "<b>Στο στενότερο σημείο του, κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b>, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
  "outline": {
   "en": "Municipal road outline, undated",
   "el": "Περίγραμμα δρόμου του δήμου, χωρίς ημερομηνία"},
@@ -887,9 +1043,15 @@
  "from.athens": {
   "en": "<b><a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>, Municipality of Athens and NTUA.</b> A survey of every street and block side from 360-degree street images assessed in 2022, finished in March 2024. Its report describes the data as open and meant for new applications. No named licence was found.",
   "el": "<b><a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>, Δήμος Αθηναίων και ΕΜΠ.</b> Αποτύπωση κάθε δρόμου και κάθε πλευράς οικοδομικού τετραγώνου από πανοραμικές εικόνες 360 μοιρών που αξιολογήθηκαν το 2022. Ολοκληρώθηκε τον Μάρτιο του 2024. Η έκθεσή της περιγράφει τα δεδομένα ως ανοιχτά και κατάλληλα για νέες εφαρμογές. Δεν βρέθηκε κατονομασμένη άδεια."},
+ "from.chania": {
+  "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en\">Street network of the mobility plan</a>, Municipality of Chania.</b> Road width and the narrowest and widest point of each sidewalk, for 45 km of main streets. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no survey date.",
+  "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en\">Οδικό δίκτυο του ΣΒΑΚ</a>, Δήμος Χανίων.</b> Πλάτος οδοστρώματος και το στενότερο και φαρδύτερο σημείο κάθε πεζοδρομίου, για 45 χλμ. κύριων δρόμων. Δημοσιεύεται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, χωρίς ημερομηνία αποτύπωσης."},
  "from.athens_names": {
   "en": "<b>Street names</b> come from OpenStreetMap, because the survey has none. No width comes from it.",
   "el": "<b>Τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap, γιατί η αποτύπωση δεν έχει ονόματα. Κανένα πλάτος δεν προέρχεται από αυτό."},
+ "from.chania_plan": {
+  "en": "<b>Planned width</b> of the whole street comes from the same network. It is shown unless the blocks of the approved city plan contradict it.",
+  "el": "<b>Το προβλεπόμενο πλάτος</b> όλου του δρόμου προέρχεται από το ίδιο δίκτυο. Εμφανίζεται εκτός αν το διαψεύδουν τα οικοδομικά τετράγωνα του εγκεκριμένου σχεδίου πόλης."},
  "from.lamia": {
   "en": "<b><a href=\"https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf\">Accessibility plan</a>, Municipality of Lamia, June 2023.</b> Map 10 (PDF page 152) shows the sidewalk width class of each side of a block, from an on-site survey. The lines were read from the drawing itself and placed by the Greek Grid (EGSA ’87) printed on it.",
   "el": "<b><a href=\"https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf\">Σχέδιο Αστικής Προσβασιμότητας</a>, Δήμος Λαμιέων, Ιούνιος 2023.</b> Ο χάρτης 10 (σελίδα 152 του PDF) δείχνει την κατηγορία πλάτους του πεζοδρομίου για κάθε πλευρά οικοδομικού τετραγώνου, από αυτοψία. Οι γραμμές διαβάστηκαν από το ίδιο το σχέδιο και τοποθετήθηκαν με τον κάνναβο ΕΓΣΑ ’87 που είναι τυπωμένος σε αυτό."},
@@ -932,12 +1094,33 @@
  "read.athens_sides": {
   "en": "<b>The survey describes sides of blocks, and this map shows streets.</b> Each block side was matched to the street beside it. Where the block sides along a street disagree, or do not cover half of it, the side stays unknown.",
   "el": "<b>Η αποτύπωση περιγράφει πλευρές οικοδομικών τετραγώνων, και ο χάρτης δείχνει δρόμους.</b> Κάθε πλευρά αντιστοιχίστηκε στον δρόμο δίπλα της. Όπου οι πλευρές κατά μήκος ενός δρόμου διαφωνούν ή δεν καλύπτουν τον μισό, η πλευρά μένει άγνωστη."},
+ "read.athens_condition": {
+  "en": "<b>Condition, crossings and ramps show 2022.</b> They were judged from street images, not on the spot, and nothing newer was found. A blank in the survey stays unknown here.",
+  "el": "<b>Η κατάσταση, οι διαβάσεις και οι ράμπες δείχνουν το 2022.</b> Κρίθηκαν από εικόνες δρόμων, όχι επιτόπου, και δεν βρέθηκε κάτι νεότερο. Ό,τι είναι κενό στην αποτύπωση μένει άγνωστο εδώ."},
+ "read.athens_ramps": {
+  "en": "<b>The survey contradicts itself on ramps.</b> Its report says that 41% are in good condition. Its own map marks 41% as poor and 59% as good. This map follows the survey’s map: the ramps it marks as poor stand beside poor sidewalks more often, 50% against 30%.",
+  "el": "<b>Η αποτύπωση αντιφάσκει για τις ράμπες.</b> Η έκθεσή της λέει ότι το 41% είναι σε καλή κατάσταση. Ο δικός της χάρτης δείχνει το 41% σε κακή και το 59% σε καλή. Εδώ ακολουθείται ο χάρτης της: οι ράμπες που δείχνει σε κακή κατάσταση είναι συχνότερα δίπλα σε κακά πεζοδρόμια, 50% έναντι 30%."},
+ "read.chania_sides": {
+  "en": "<b>Left and right may be swapped on some streets.</b> Where the kerbs and blocks show which sidewalk is wider, about 4 in 5 stretches agree with the source.",
+  "el": "<b>Σε κάποιους δρόμους οι δύο πλευρές μπορεί να είναι αντίστροφα.</b> Όπου τα κράσπεδα και τα τετράγωνα δείχνουν ποιο πεζοδρόμιο είναι φαρδύτερο, περίπου 4 στα 5 τμήματα συμφωνούν με την πηγή."},
  "read.athens_length": {
   "en": "<b>Published lengths differ.</b> The project reports 1,918 km of sidewalk. The same lines measure 1,509 km on the ground. The larger figure matches their length on a web map, which stretches distances by 27% at Athens. Shares are not affected.",
   "el": "<b>Τα δημοσιευμένα μήκη διαφέρουν.</b> Το έργο αναφέρει 1.918 χλμ. πεζοδρομίων. Οι ίδιες γραμμές έχουν μήκος 1.509 χλμ. στο έδαφος. Ο μεγαλύτερος αριθμός ταιριάζει με το μήκος τους σε διαδικτυακό χάρτη, που στην Αθήνα μεγαλώνει τις αποστάσεις κατά 27%. Τα ποσοστά δεν επηρεάζονται."},
  "read.athens_missing": {
-  "en": "<b>Not on the map yet for Athens:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-  "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
+  "en": "<b>Not on the map for Athens:</b> which streets to fix first, the city plan, and walking routes.",
+  "el": "<b>Δεν υπάρχουν στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης και οι διαδρομές με τα πόδια."},
+ "read.chania_columns": {
+  "en": "<b>The source does not explain its columns.</b> Their meaning was worked out by comparing them with the municipality’s kerb survey and city plan blocks. Confidence is low where the road width differs from the kerb survey by more than 2 m.",
+  "el": "<b>Η πηγή δεν εξηγεί τις στήλες της.</b> Το νόημά τους προέκυψε από σύγκριση με την καταγραφή κρασπέδων και τα οικοδομικά τετράγωνα του δήμου. Η βεβαιότητα είναι χαμηλή όπου το πλάτος οδοστρώματος διαφέρει από την καταγραφή κρασπέδων περισσότερο από 2 μ."},
+ "read.chania_missing": {
+  "en": "<b>Not on the map yet for Chania:</b> which streets to fix first, crossings and ramps, and walking routes.",
+  "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τα Χανιά:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
+ "read.chania_colours": {
+  "en": "<b>Colours show the narrowest point.</b> Select a street to see the widest point too. In Agios Nikolaos and Elounda the survey gives only ranges.",
+  "el": "<b>Τα χρώματα δείχνουν το στενότερο σημείο.</b> Επιλέξτε έναν δρόμο για να δείτε και το φαρδύτερο. Στον Άγιο Νικόλαο και την Ελούντα η αποτύπωση δίνει μόνο εύρη."},
+ "read.chania_blank": {
+  "en": "<b>Contradictions stay unknown.</b> 98 street sides have a value that cannot be right, or a width where the same plan marks no sidewalk. A zero counts as no sidewalk only where the plan also marks it so.",
+  "el": "<b>Οι αντιφάσεις μένουν άγνωστες.</b> 98 πλευρές δρόμων έχουν τιμή που δεν μπορεί να ισχύει, ή πλάτος εκεί όπου το ίδιο σχέδιο σημειώνει ότι δεν υπάρχει πεζοδρόμιο. Το μηδέν σημαίνει χωρίς πεζοδρόμιο μόνο όπου το σημειώνει και το σχέδιο."},
  "read.lamia_part": {
   "en": "<b>Only part of Lamia was surveyed.</b> A street that is not on the map is unknown.",
   "el": "<b>Αποτυπώθηκε μόνο ένα μέρος της Λαμίας.</b> Ένας δρόμος που δεν είναι στον χάρτη είναι άγνωστος."},
@@ -971,12 +1154,112 @@
  "take.geojson": {
   "en": "Save GeoJSON",
   "el": "Λήψη GeoJSON"},
+ "take.all": {"en": "All towns in one format, also for programs", "el": "Όλες οι πόλεις σε μία μορφή, και για προγράμματα"},
+ "open.title": {"en": "Street and sidewalk widths in Greece: open dataset", "el": "Πλάτη δρόμων και πεζοδρομίων στην Ελλάδα: ανοικτά δεδομένα"},
+ "open.lead": {"en": "Every width on the map, for all towns, in one format. New towns are added as soon as they are on the map.", "el": "Όλα τα πλάτη του χάρτη, για όλες τις πόλεις, σε μία μορφή. Κάθε νέα πόλη προστίθεται μόλις μπει στον χάρτη."},
+ "open.back": {"en": "Back to the map", "el": "Πίσω στον χάρτη"},
+ "open.save": {"en": "Save everything (ZIP, {mb} MB)", "el": "Λήψη όλων (ZIP, {mb} MB)"},
+ "open.inside": {"en": "Inside: two common tables of the towns whose terms allow it (widths.csv and stretches.csv), the street lines for mapping programs, this description in both languages, and a separate folder for towns that allow non-commercial use only.", "el": "Περιέχει: δύο κοινούς πίνακες για τις πόλεις που το επιτρέπουν οι όροι τους (widths.csv και stretches.csv), τις γραμμές των δρόμων για προγράμματα χαρτών, αυτή την περιγραφή στις δύο γλώσσες, και ξεχωριστό φάκελο για πόλεις που επιτρέπουν μόνο μη εμπορική χρήση."},
+ "open.excel": {"en": "The files use a decimal point. A Greek Excel can read 1.5 as a date, so open them with Data, From Text/CSV, and choose English as the language of the file.", "el": "Τα αρχεία έχουν τελεία στα δεκαδικά. Ένα ελληνικό Excel μπορεί να διαβάσει το 1.5 ως ημερομηνία, γι’ αυτό ανοίξτε τα από το μενού Δεδομένα, Από κείμενο/CSV, και διαλέξτε αγγλικά ως γλώσσα του αρχείου."},
+ "open.rules": {"en": "Read this before you quote a figure", "el": "Διαβάστε το πριν αναφέρετε κάποιο νούμερο"},
+ "open.rule.unknown": {"en": "Unknown is not zero. A stretch without a width says unknown. Only “none” means that there is no sidewalk.", "el": "Το άγνωστο δεν είναι μηδέν. Ένα τμήμα χωρίς πλάτος γράφει unknown. Μόνο το «none» σημαίνει ότι δεν υπάρχει πεζοδρόμιο."},
+ "open.rule.planned": {"en": "Planned is not built. Keep state = existing when you write about today.", "el": "Το προβλεπόμενο δεν είναι κατασκευασμένο. Κρατήστε μόνο state = existing όταν γράφετε για το σήμερα."},
+ "open.rule.compare": {"en": "Do not rank towns against each other. They were measured in different years, in different ways and with different ranges.", "el": "Μην κατατάσσετε τις πόλεις μεταξύ τους. Μετρήθηκαν σε διαφορετικά έτη, με διαφορετικούς τρόπους και με διαφορετικά εύρη."},
+ "open.rule.passage": {"en": "No figure shows that a street meets the 1.50 m clear passage rule. No source measures clear passage along a street.", "el": "Καμία τιμή δεν δείχνει ότι ένας δρόμος τηρεί τον κανόνα του 1,50 μ. για την ελεύθερη ζώνη όδευσης. Καμία πηγή δεν τη μετρά σε όλο το μήκος ενός δρόμου."},
+ "open.rule.share": {"en": "Give shares of the length that is known, and say how much is unknown.", "el": "Δίνετε ποσοστά επί του μήκους που είναι γνωστό και αναφέρετε πόσο είναι άγνωστο."},
+ "open.towns": {"en": "Towns and their terms", "el": "Πόλεις και όροι χρήσης"},
+ "open.terms": {"en": "There is no single licence for everything. Lines and names from OpenStreetMap are under the {odbl}, and so is the way we joined them to widths: share a changed version of those tables under the same licence. That licence gives no right in a municipality’s figures beyond the terms the municipality gives below. Name the credit of each town you use.", "el": "Δεν υπάρχει μία άδεια για όλα. Οι γραμμές και τα ονόματα από το OpenStreetMap διατίθενται με την {odbl}, όπως και η σύνδεσή τους με τα πλάτη: αν αλλάξετε αυτούς τους πίνακες, μοιραστείτε τους με την ίδια άδεια. Η άδεια αυτή δεν δίνει δικαίωμα στις τιμές ενός δήμου πέρα από τους όρους που δίνει ο δήμος παρακάτω. Αναφέρετε την πηγή κάθε πόλης που χρησιμοποιείτε."},
+ "open.town.stretches": {"en": "{n} stretches, {km} km", "el": "{n} τμήματα, {km} χλμ."},
+ "open.town.known": {"en": "Length where a source says something: sidewalk on at least one side {walk} km, road {road} km, planned {planned} km.", "el": "Μήκος για το οποίο κάποια πηγή λέει κάτι: πεζοδρόμιο σε τουλάχιστον μία πλευρά {walk} χλμ., οδόστρωμα {road} χλμ., προβλεπόμενο {planned} χλμ."},
+ "open.town.covers": {"en": "Covers:", "el": "Καλύπτει:"},
+ "open.town.terms": {"en": "Terms:", "el": "Όροι:"},
+ "open.town.terms_link": {"en": "where they are stated", "el": "πού αναφέρονται"},
+ "open.town.credit": {"en": "Credit:", "el": "Αναφορά πηγής:"},
+ "open.town.licence": {"en": "Licence:", "el": "Άδεια:"},
+ "open.town.no_licence": {"en": "none named", "el": "δεν ονομάζεται"},
+ "open.town.commercial": {"en": "Commercial use:", "el": "Εμπορική χρήση:"},
+ "open.answer.yes": {"en": "allowed", "el": "επιτρέπεται"},
+ "open.answer.no": {"en": "not allowed", "el": "δεν επιτρέπεται"},
+ "open.answer.not stated": {"en": "not stated", "el": "δεν αναφέρεται"},
+ "open.town.widths": {"en": "Widths (CSV)", "el": "Πλάτη (CSV)"},
+ "open.town.stretch_table": {"en": "Stretches (CSV)", "el": "Τμήματα (CSV)"},
+ "open.town.names": {"en": "Street names (JSON)", "el": "Ονόματα δρόμων (JSON)"},
+ "open.widths": {"en": "Table of widths: widths.csv", "el": "Πίνακας πλατών: widths.csv"},
+ "open.widths.lead": {"en": "One row per recorded width. A stretch can have several, from different sources, and they can disagree.", "el": "Μία γραμμή για κάθε καταγεγραμμένο πλάτος. Ένα τμήμα μπορεί να έχει πολλά, από διαφορετικές πηγές, και μπορεί να διαφωνούν."},
+ "open.stretches": {"en": "Table of stretches: stretches.csv", "el": "Πίνακας τμημάτων: stretches.csv"},
+ "open.stretches.lead": {"en": "One row per stretch of street on the map, with or without a width. Use it to see what is unknown.", "el": "Μία γραμμή για κάθε τμήμα δρόμου στον χάρτη, με ή χωρίς πλάτος. Δείχνει τι είναι άγνωστο."},
+ "open.values": {"en": "What the words in the tables mean", "el": "Τι σημαίνουν οι λέξεις στους πίνακες"},
+ "open.field": {"en": "Column", "el": "Στήλη"},
+ "open.value": {"en": "Word", "el": "Λέξη"},
+ "open.meaning": {"en": "Meaning", "el": "Σημασία"},
+ "open.sources": {"en": "Sources and how each was read", "el": "Πηγές και πώς διαβάστηκε η καθεμία"},
+ "open.api": {"en": "For programs", "el": "Για προγράμματα"},
+ "open.api.lead": {"en": "Plain files with fixed addresses, free, without a key, and open to scripts on other sites.", "el": "Απλά αρχεία με σταθερές διευθύνσεις, δωρεάν, χωρίς κλειδί, ανοικτά και σε προγράμματα άλλων ιστοτόπων."},
+ "open.api.index": {"en": "Towns, terms, sources, fields and every address.", "el": "Πόλεις, όροι, πηγές, στήλες και όλες οι διευθύνσεις."},
+ "open.api.town": {"en": "All stretches of a town, each with its line and widths.", "el": "Όλα τα τμήματα μιας πόλης, το καθένα με τη γραμμή και τα πλάτη του."},
+ "open.api.tile": {"en": "The stretches in one map square, in standard web map numbering at zoom 16. A stretch is whole in each square it touches, so remove doubles by id.", "el": "Τα τμήματα σε ένα τετράγωνο του χάρτη, με τη συνηθισμένη αρίθμηση των διαδικτυακών χαρτών σε εστίαση 16. Κάθε τμήμα υπάρχει ολόκληρο σε κάθε τετράγωνο που αγγίζει, οπότε αφαιρέστε τα διπλά με το id."},
+ "open.api.tiles": {"en": "The squares that exist. Look here first, and do not ask for others.", "el": "Τα τετράγωνα που υπάρχουν. Κοιτάξτε εδώ πρώτα και μη ζητάτε άλλα."},
+ "open.api.streets": {"en": "Street names of a town, with the squares and ids of each.", "el": "Ονόματα δρόμων μιας πόλης, με τα τετράγωνα και τα id του καθενός."},
+ "open.api.versions": {"en": "Addresses under /data/v1/ keep their columns and the meaning of each word. The figures change when a source is added or corrected. New columns, words and towns can appear. Any other change gets a new address.", "el": "Οι διευθύνσεις κάτω από το /data/v1/ διατηρούν τις στήλες τους και τη σημασία κάθε λέξης. Οι τιμές αλλάζουν όταν προστίθεται ή διορθώνεται μια πηγή. Μπορεί να εμφανιστούν νέες στήλες, λέξεις και πόλεις. Κάθε άλλη αλλαγή παίρνει νέα διεύθυνση."},
+ "open.built": {"en": "Files made on {day}.", "el": "Τα αρχεία δημιουργήθηκαν στις {day}."},
+ "open.field.town": {"en": "Which town. Its credit and terms are in the towns table.", "el": "Ποια πόλη. Η αναφορά πηγής και οι όροι της είναι στον πίνακα των πόλεων."},
+ "open.field.id": {"en": "The stretch of street. It joins the two tables.", "el": "Το τμήμα του δρόμου. Συνδέει τους δύο πίνακες."},
+ "open.field.street_name": {"en": "Blank when no name is known. Lamia’s names are in a file of their own.", "el": "Κενό όταν δεν υπάρχει γνωστό όνομα. Τα ονόματα της Λαμίας είναι σε ξεχωριστό αρχείο."},
+ "open.field.road_class": {"en": "Kind of street in the words of the town’s source. The words differ between towns.", "el": "Είδος δρόμου με τις λέξεις της πηγής κάθε πόλης. Οι λέξεις διαφέρουν από πόλη σε πόλη."},
+ "open.field.on_foot": {"en": "A pedestrian street or steps. Blank for any other street.", "el": "Πεζόδρομος ή σκαλοπάτια. Κενό για κάθε άλλον δρόμο."},
+ "open.field.length_m": {"en": "Length of the stretch in metres. Weigh averages and shares by it, because stretches differ in length.", "el": "Μήκος του τμήματος σε μέτρα. Σταθμίστε με αυτό τους μέσους όρους και τα ποσοστά, γιατί τα τμήματα έχουν διαφορετικό μήκος."},
+ "open.field.left_faces": {"en": "Compass side of the left sidewalk. Left and right follow the direction the line is drawn, not the traffic.", "el": "Προς ποιο σημείο του ορίζοντα είναι το αριστερό πεζοδρόμιο. Το αριστερά και το δεξιά ακολουθούν τη φορά σχεδίασης της γραμμής, όχι την κυκλοφορία."},
+ "open.field.right_faces": {"en": "The same for the right sidewalk.", "el": "Το ίδιο για το δεξί πεζοδρόμιο."},
+ "open.field.sidewalk_left": {"en": "What is known about today’s left sidewalk: known, none, unknown or not applicable.", "el": "Τι είναι γνωστό για το σημερινό αριστερό πεζοδρόμιο: known, none, unknown ή not applicable."},
+ "open.field.sidewalk_right": {"en": "The same for the right sidewalk.", "el": "Το ίδιο για το δεξί πεζοδρόμιο."},
+ "open.field.road": {"en": "Whether today’s road width is known. A width that only OpenStreetMap gives does not count.", "el": "Αν είναι γνωστό το σημερινό πλάτος του οδοστρώματος. Δεν μετρά πλάτος που δίνει μόνο το OpenStreetMap."},
+ "open.field.planned": {"en": "Whether any planned width is known.", "el": "Αν είναι γνωστό κάποιο προβλεπόμενο πλάτος."},
+ "open.field.lat": {"en": "Latitude of the middle of the stretch.", "el": "Γεωγραφικό πλάτος του μέσου του τμήματος."},
+ "open.field.lon": {"en": "Longitude of the middle of the stretch.", "el": "Γεωγραφικό μήκος του μέσου του τμήματος."},
+ "open.field.stretch_id": {"en": "The id of the stretch in the other table.", "el": "Το id του τμήματος στον άλλο πίνακα."},
+ "open.field.part": {"en": "What was measured. Never mix parts in one average.", "el": "Τι μετρήθηκε. Μην ανακατεύετε διαφορετικά μέρη στον ίδιο μέσο όρο."},
+ "open.field.side": {"en": "left or right, for sidewalks only.", "el": "left (αριστερά) ή right (δεξιά), μόνο για πεζοδρόμια."},
+ "open.field.side_faces": {"en": "Compass side of that sidewalk.", "el": "Προς ποιο σημείο του ορίζοντα είναι αυτό το πεζοδρόμιο."},
+ "open.field.state": {"en": "existing is the street as it was on the date. planned is a proposal or a legal line that may never be built.", "el": "existing: ο δρόμος όπως ήταν στην ημερομηνία. planned: πρόταση ή θεσμοθετημένη γραμμή που μπορεί να μην υλοποιηθεί ποτέ."},
+ "open.field.kind": {"en": "How the figure came about. Compare towns only within one kind.", "el": "Πώς προέκυψε η τιμή. Συγκρίνετε πόλεις μόνο μέσα στο ίδιο είδος."},
+ "open.field.figure": {"en": "What min_m and max_m mean.", "el": "Τι σημαίνουν τα min_m και max_m."},
+ "open.field.min_m": {"en": "Lower end in metres. Blank means that the source sets no lower end, as in “under 1 m”.", "el": "Κάτω όριο σε μέτρα. Κενό σημαίνει ότι η πηγή δεν δίνει κάτω όριο, όπως στο «κάτω από 1 μ.»."},
+ "open.field.max_m": {"en": "Upper end in metres. Blank means that the source sets no upper end, as in “over 3 m”.", "el": "Άνω όριο σε μέτρα. Κενό σημαίνει ότι η πηγή δεν δίνει άνω όριο, όπως στο «πάνω από 3 μ.»."},
+ "open.field.as_published": {"en": "The class as the source prints it. Blank when the source gives metres.", "el": "Η κλάση όπως τη γράφει η πηγή. Κενό όταν η πηγή δίνει μέτρα."},
+ "open.field.date": {"en": "When the width was recorded, as far as the source says. Blank means undated.", "el": "Πότε καταγράφηκε το πλάτος, όσο το λέει η πηγή. Κενό σημαίνει χωρίς ημερομηνία."},
+ "open.field.confidence": {"en": "medium or low. low marks volunteer tags, estimates, and figures that disagree with another source. Nothing is high, because nobody checked the widths on the street.", "el": "medium (μέτρια) ή low (χαμηλή). Το low δείχνει ετικέτες εθελοντών, εκτιμήσεις και τιμές που διαφωνούν με άλλη πηγή. Τίποτα δεν έχει υψηλή αξιοπιστία, γιατί κανείς δεν έλεγξε τα πλάτη στον δρόμο."},
+ "open.field.source": {"en": "Which source, by its name in the sources table.", "el": "Ποια πηγή, με το όνομά της στον πίνακα των πηγών."},
+ "open.field.note": {"en": "A remark about this figure, in English.", "el": "Παρατήρηση για αυτή την τιμή, στα αγγλικά."},
+ "open.field.note_el": {"en": "The same remark in Greek.", "el": "Η ίδια παρατήρηση στα ελληνικά."},
+ "open.value.part.sidewalk": {"en": "Total width of a sidewalk. It is not clear passage.", "el": "Συνολικό πλάτος πεζοδρομίου. Δεν είναι η ελεύθερη ζώνη όδευσης."},
+ "open.value.part.sidewalk_at_obstacles": {"en": "Width left at single obstacles, such as a pole or a tree. Under 1.5 m shows a problem. A larger figure does not show that the rest of the sidewalk is clear.", "el": "Πλάτος που μένει σε μεμονωμένα εμπόδια, όπως μια κολόνα ή ένα δέντρο. Κάτω από 1,5 μ. δείχνει πρόβλημα. Μεγαλύτερη τιμή δεν δείχνει ότι το υπόλοιπο πεζοδρόμιο είναι ελεύθερο."},
+ "open.value.part.road": {"en": "The road between the kerbs, without sidewalks.", "el": "Το οδόστρωμα ανάμεσα στα κράσπεδα, χωρίς τα πεζοδρόμια."},
+ "open.value.part.street": {"en": "The whole street, sidewalks included.", "el": "Όλος ο δρόμος, μαζί με τα πεζοδρόμια."},
+ "open.value.part.between_buildings": {"en": "Distance between facing buildings, front yards included. It is not a street width.", "el": "Απόσταση ανάμεσα σε απέναντι κτίρια, μαζί με τα προκήπια. Δεν είναι πλάτος δρόμου."},
+ "open.value.kind.surveyed": {"en": "An official survey of the street as it is.", "el": "Επίσημη αποτύπωση του δρόμου όπως είναι."},
+ "open.value.kind.study": {"en": "A figure printed in a study or a thesis.", "el": "Τιμή που δίνει μια μελέτη ή μια διπλωματική εργασία."},
+ "open.value.kind.outline": {"en": "Measured for this dataset on outlines that a municipality drew.", "el": "Μετρήθηκε για αυτά τα δεδομένα σε περιγράμματα που σχεδίασε ο δήμος."},
+ "open.value.kind.city_plan": {"en": "The legal width in the city plan. Always planned.", "el": "Το θεσμοθετημένο πλάτος στο σχέδιο πόλης. Πάντα planned."},
+ "open.value.kind.proposal": {"en": "A width proposed by a study, a tender or a consultation. Always planned.", "el": "Πλάτος που προτείνει μια μελέτη, μια δημοπράτηση ή μια διαβούλευση. Πάντα planned."},
+ "open.value.kind.openstreetmap": {"en": "A tag by a volunteer, method not recorded.", "el": "Ετικέτα εθελοντή, χωρίς αναφορά στη μέθοδο."},
+ "open.value.kind.estimated": {"en": "Our estimate from building outlines.", "el": "Δική μας εκτίμηση από περιγράμματα κτιρίων."},
+ "open.value.figure.single": {"en": "One figure for the whole stretch, so both ends are the same. The source’s method says if it is a mean or a middle reading.", "el": "Μία τιμή για όλο το τμήμα, άρα τα δύο όρια είναι ίδια. Η μέθοδος της πηγής λέει αν είναι μέσος όρος ή μεσαία μέτρηση."},
+ "open.value.figure.span": {"en": "The narrowest and the widest point along the stretch.", "el": "Το στενότερο και το πλατύτερο σημείο του τμήματος."},
+ "open.value.figure.class": {"en": "A range that the source uses. The true width is somewhere in it, and the ranges differ between towns.", "el": "Εύρος που χρησιμοποιεί η πηγή. Το πραγματικό πλάτος είναι κάπου μέσα σε αυτό, και τα εύρη διαφέρουν από πόλη σε πόλη."},
+ "open.value.figure.none": {"en": "The source says that there is no sidewalk. Both ends are 0.", "el": "Η πηγή λέει ότι δεν υπάρχει πεζοδρόμιο. Τα δύο όρια είναι 0."},
+ "open.value.known.known": {"en": "A width is recorded.", "el": "Υπάρχει καταγεγραμμένο πλάτος."},
+ "open.value.known.none": {"en": "A source says that there is no sidewalk.", "el": "Μια πηγή λέει ότι δεν υπάρχει πεζοδρόμιο."},
+ "open.value.known.unknown": {"en": "No source says anything. It does not mean that there is no sidewalk.", "el": "Καμία πηγή δεν λέει κάτι. Δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο."},
+ "open.value.known.not applicable": {"en": "A pedestrian street or steps, which have no separate sidewalk.", "el": "Πεζόδρομος ή σκαλοπάτια, που δεν έχουν χωριστό πεζοδρόμιο."},
  "take.credits.crete": {
   "en": "Widths: Municipality of Agios Nikolaos, mobility plan and geoportal; NTUA thesis by K. Goniotakis. Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη: Δήμος Αγίου Νικολάου, ΣΒΑΚ και γεωπύλη· διπλωματική εργασία του Κ. Γωνιωτάκη, ΕΜΠ. Δρόμοι και κτίρια: © συνεισφέροντες του OpenStreetMap και περιγράμματα κτιρίων της Microsoft, μέσω του Overture Maps, έκδοση 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
  "take.credits.athens": {
   "en": "Widths and street lines: Walkable Athens, Municipality of Athens and NTUA. Street names: © OpenStreetMap contributors, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a> for the names. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη και γραμμές δρόμων: Walkable Athens, Δήμος Αθηναίων και ΕΜΠ. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, μέσω του Overture Maps, έκδοση 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a> για τα ονόματα. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "take.credits.chania": {
+  "en": "Widths and street lines: Municipality of Chania, mobility plan and map server, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, adapted. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Πλάτη και γραμμές δρόμων: Δήμος Χανίων, ΣΒΑΚ και διακομιστής χαρτών, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, με προσαρμογές. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
  "take.credits.lamia": {
   "en": "Widths and street lines: Municipality of Lamia, accessibility plan, June 2023. Its <a href=\"https://www.lamia.gr/basiki-selida/oroi-hrisis-prostasia-prosopikon-dedomenon\">terms</a> allow non-commercial reuse when the result is freely available online and names the source. Street names: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη και γραμμές δρόμων: Δήμος Λαμιέων, Σχέδιο Αστικής Προσβασιμότητας, Ιούνιος 2023. Οι <a href=\"https://www.lamia.gr/basiki-selida/oroi-hrisis-prostasia-prosopikon-dedomenon\">όροι του</a> επιτρέπουν τη μη εμπορική χρήση, εφόσον το αποτέλεσμα είναι ελεύθερα διαθέσιμο στο διαδίκτυο και αναφέρει την πηγή. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
@@ -1286,101 +1569,37 @@
  "take.credits.heraklion": {
   "en": "Planned widths: measured from the city blocks of the Municipality of Heraklion, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Ηρακλείου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
- "take.all": {"en": "All towns in one format, also for programs", "el": "Όλες οι πόλεις σε μία μορφή, και για προγράμματα"},
- "open.title": {"en": "Street and sidewalk widths in Greece: open dataset", "el": "Πλάτη δρόμων και πεζοδρομίων στην Ελλάδα: ανοικτά δεδομένα"},
- "open.lead": {"en": "Every width on the map, for all towns, in one format. New towns are added as soon as they are on the map.", "el": "Όλα τα πλάτη του χάρτη, για όλες τις πόλεις, σε μία μορφή. Κάθε νέα πόλη προστίθεται μόλις μπει στον χάρτη."},
- "open.back": {"en": "Back to the map", "el": "Πίσω στον χάρτη"},
- "open.save": {"en": "Save everything (ZIP, {mb} MB)", "el": "Λήψη όλων (ZIP, {mb} MB)"},
- "open.inside": {"en": "Inside: two common tables of the towns whose terms allow it (widths.csv and stretches.csv), the street lines for mapping programs, this description in both languages, and a separate folder for towns that allow non-commercial use only.", "el": "Περιέχει: δύο κοινούς πίνακες για τις πόλεις που το επιτρέπουν οι όροι τους (widths.csv και stretches.csv), τις γραμμές των δρόμων για προγράμματα χαρτών, αυτή την περιγραφή στις δύο γλώσσες, και ξεχωριστό φάκελο για πόλεις που επιτρέπουν μόνο μη εμπορική χρήση."},
- "open.excel": {"en": "The files use a decimal point. A Greek Excel can read 1.5 as a date, so open them with Data, From Text/CSV, and choose English as the language of the file.", "el": "Τα αρχεία έχουν τελεία στα δεκαδικά. Ένα ελληνικό Excel μπορεί να διαβάσει το 1.5 ως ημερομηνία, γι’ αυτό ανοίξτε τα από το μενού Δεδομένα, Από κείμενο/CSV, και διαλέξτε αγγλικά ως γλώσσα του αρχείου."},
- "open.rules": {"en": "Read this before you quote a figure", "el": "Διαβάστε το πριν αναφέρετε κάποιο νούμερο"},
- "open.rule.unknown": {"en": "Unknown is not zero. A stretch without a width says unknown. Only “none” means that there is no sidewalk.", "el": "Το άγνωστο δεν είναι μηδέν. Ένα τμήμα χωρίς πλάτος γράφει unknown. Μόνο το «none» σημαίνει ότι δεν υπάρχει πεζοδρόμιο."},
- "open.rule.planned": {"en": "Planned is not built. Keep state = existing when you write about today.", "el": "Το προβλεπόμενο δεν είναι κατασκευασμένο. Κρατήστε μόνο state = existing όταν γράφετε για το σήμερα."},
- "open.rule.compare": {"en": "Do not rank towns against each other. They were measured in different years, in different ways and with different ranges.", "el": "Μην κατατάσσετε τις πόλεις μεταξύ τους. Μετρήθηκαν σε διαφορετικά έτη, με διαφορετικούς τρόπους και με διαφορετικά εύρη."},
- "open.rule.passage": {"en": "No figure shows that a street meets the 1.50 m clear passage rule. No source measures clear passage along a street.", "el": "Καμία τιμή δεν δείχνει ότι ένας δρόμος τηρεί τον κανόνα του 1,50 μ. για την ελεύθερη ζώνη όδευσης. Καμία πηγή δεν τη μετρά σε όλο το μήκος ενός δρόμου."},
- "open.rule.share": {"en": "Give shares of the length that is known, and say how much is unknown.", "el": "Δίνετε ποσοστά επί του μήκους που είναι γνωστό και αναφέρετε πόσο είναι άγνωστο."},
- "open.towns": {"en": "Towns and their terms", "el": "Πόλεις και όροι χρήσης"},
- "open.terms": {"en": "There is no single licence for everything. Lines and names from OpenStreetMap are under the {odbl}, and so is the way we joined them to widths: share a changed version of those tables under the same licence. That licence gives no right in a municipality’s figures beyond the terms the municipality gives below. Name the credit of each town you use.", "el": "Δεν υπάρχει μία άδεια για όλα. Οι γραμμές και τα ονόματα από το OpenStreetMap διατίθενται με την {odbl}, όπως και η σύνδεσή τους με τα πλάτη: αν αλλάξετε αυτούς τους πίνακες, μοιραστείτε τους με την ίδια άδεια. Η άδεια αυτή δεν δίνει δικαίωμα στις τιμές ενός δήμου πέρα από τους όρους που δίνει ο δήμος παρακάτω. Αναφέρετε την πηγή κάθε πόλης που χρησιμοποιείτε."},
- "open.town.stretches": {"en": "{n} stretches, {km} km", "el": "{n} τμήματα, {km} χλμ."},
- "open.town.known": {"en": "Length where a source says something: sidewalk on at least one side {walk} km, road {road} km, planned {planned} km.", "el": "Μήκος για το οποίο κάποια πηγή λέει κάτι: πεζοδρόμιο σε τουλάχιστον μία πλευρά {walk} χλμ., οδόστρωμα {road} χλμ., προβλεπόμενο {planned} χλμ."},
- "open.town.covers": {"en": "Covers:", "el": "Καλύπτει:"},
- "open.town.terms": {"en": "Terms:", "el": "Όροι:"},
- "open.town.terms_link": {"en": "where they are stated", "el": "πού αναφέρονται"},
- "open.town.credit": {"en": "Credit:", "el": "Αναφορά πηγής:"},
- "open.town.licence": {"en": "Licence:", "el": "Άδεια:"},
- "open.town.no_licence": {"en": "none named", "el": "δεν ονομάζεται"},
- "open.town.commercial": {"en": "Commercial use:", "el": "Εμπορική χρήση:"},
- "open.answer.yes": {"en": "allowed", "el": "επιτρέπεται"},
- "open.answer.no": {"en": "not allowed", "el": "δεν επιτρέπεται"},
- "open.answer.not stated": {"en": "not stated", "el": "δεν αναφέρεται"},
- "open.town.widths": {"en": "Widths (CSV)", "el": "Πλάτη (CSV)"},
- "open.town.stretch_table": {"en": "Stretches (CSV)", "el": "Τμήματα (CSV)"},
- "open.town.names": {"en": "Street names (JSON)", "el": "Ονόματα δρόμων (JSON)"},
- "open.widths": {"en": "Table of widths: widths.csv", "el": "Πίνακας πλατών: widths.csv"},
- "open.widths.lead": {"en": "One row per recorded width. A stretch can have several, from different sources, and they can disagree.", "el": "Μία γραμμή για κάθε καταγεγραμμένο πλάτος. Ένα τμήμα μπορεί να έχει πολλά, από διαφορετικές πηγές, και μπορεί να διαφωνούν."},
- "open.stretches": {"en": "Table of stretches: stretches.csv", "el": "Πίνακας τμημάτων: stretches.csv"},
- "open.stretches.lead": {"en": "One row per stretch of street on the map, with or without a width. Use it to see what is unknown.", "el": "Μία γραμμή για κάθε τμήμα δρόμου στον χάρτη, με ή χωρίς πλάτος. Δείχνει τι είναι άγνωστο."},
- "open.values": {"en": "What the words in the tables mean", "el": "Τι σημαίνουν οι λέξεις στους πίνακες"},
- "open.field": {"en": "Column", "el": "Στήλη"},
- "open.value": {"en": "Word", "el": "Λέξη"},
- "open.meaning": {"en": "Meaning", "el": "Σημασία"},
- "open.sources": {"en": "Sources and how each was read", "el": "Πηγές και πώς διαβάστηκε η καθεμία"},
- "open.api": {"en": "For programs", "el": "Για προγράμματα"},
- "open.api.lead": {"en": "Plain files with fixed addresses, free, without a key, and open to scripts on other sites.", "el": "Απλά αρχεία με σταθερές διευθύνσεις, δωρεάν, χωρίς κλειδί, ανοικτά και σε προγράμματα άλλων ιστοτόπων."},
- "open.api.index": {"en": "Towns, terms, sources, fields and every address.", "el": "Πόλεις, όροι, πηγές, στήλες και όλες οι διευθύνσεις."},
- "open.api.town": {"en": "All stretches of a town, each with its line and widths.", "el": "Όλα τα τμήματα μιας πόλης, το καθένα με τη γραμμή και τα πλάτη του."},
- "open.api.tile": {"en": "The stretches in one map square, in standard web map numbering at zoom 16. A stretch is whole in each square it touches, so remove doubles by id.", "el": "Τα τμήματα σε ένα τετράγωνο του χάρτη, με τη συνηθισμένη αρίθμηση των διαδικτυακών χαρτών σε εστίαση 16. Κάθε τμήμα υπάρχει ολόκληρο σε κάθε τετράγωνο που αγγίζει, οπότε αφαιρέστε τα διπλά με το id."},
- "open.api.tiles": {"en": "The squares that exist. Look here first, and do not ask for others.", "el": "Τα τετράγωνα που υπάρχουν. Κοιτάξτε εδώ πρώτα και μη ζητάτε άλλα."},
- "open.api.streets": {"en": "Street names of a town, with the squares and ids of each.", "el": "Ονόματα δρόμων μιας πόλης, με τα τετράγωνα και τα id του καθενός."},
- "open.api.versions": {"en": "Addresses under /data/v1/ keep their columns and the meaning of each word. The figures change when a source is added or corrected. New columns, words and towns can appear. Any other change gets a new address.", "el": "Οι διευθύνσεις κάτω από το /data/v1/ διατηρούν τις στήλες τους και τη σημασία κάθε λέξης. Οι τιμές αλλάζουν όταν προστίθεται ή διορθώνεται μια πηγή. Μπορεί να εμφανιστούν νέες στήλες, λέξεις και πόλεις. Κάθε άλλη αλλαγή παίρνει νέα διεύθυνση."},
- "open.built": {"en": "Files made on {day}.", "el": "Τα αρχεία δημιουργήθηκαν στις {day}."},
- "open.field.town": {"en": "Which town. Its credit and terms are in the towns table.", "el": "Ποια πόλη. Η αναφορά πηγής και οι όροι της είναι στον πίνακα των πόλεων."},
- "open.field.id": {"en": "The stretch of street. It joins the two tables.", "el": "Το τμήμα του δρόμου. Συνδέει τους δύο πίνακες."},
- "open.field.street_name": {"en": "Blank when no name is known. Lamia’s names are in a file of their own.", "el": "Κενό όταν δεν υπάρχει γνωστό όνομα. Τα ονόματα της Λαμίας είναι σε ξεχωριστό αρχείο."},
- "open.field.road_class": {"en": "Kind of street in the words of the town’s source. The words differ between towns.", "el": "Είδος δρόμου με τις λέξεις της πηγής κάθε πόλης. Οι λέξεις διαφέρουν από πόλη σε πόλη."},
- "open.field.on_foot": {"en": "A pedestrian street or steps. Blank for any other street.", "el": "Πεζόδρομος ή σκαλοπάτια. Κενό για κάθε άλλον δρόμο."},
- "open.field.length_m": {"en": "Length of the stretch in metres. Weigh averages and shares by it, because stretches differ in length.", "el": "Μήκος του τμήματος σε μέτρα. Σταθμίστε με αυτό τους μέσους όρους και τα ποσοστά, γιατί τα τμήματα έχουν διαφορετικό μήκος."},
- "open.field.left_faces": {"en": "Compass side of the left sidewalk. Left and right follow the direction the line is drawn, not the traffic.", "el": "Προς ποιο σημείο του ορίζοντα είναι το αριστερό πεζοδρόμιο. Το αριστερά και το δεξιά ακολουθούν τη φορά σχεδίασης της γραμμής, όχι την κυκλοφορία."},
- "open.field.right_faces": {"en": "The same for the right sidewalk.", "el": "Το ίδιο για το δεξί πεζοδρόμιο."},
- "open.field.sidewalk_left": {"en": "What is known about today’s left sidewalk: known, none, unknown or not applicable.", "el": "Τι είναι γνωστό για το σημερινό αριστερό πεζοδρόμιο: known, none, unknown ή not applicable."},
- "open.field.sidewalk_right": {"en": "The same for the right sidewalk.", "el": "Το ίδιο για το δεξί πεζοδρόμιο."},
- "open.field.road": {"en": "Whether today’s road width is known. A width that only OpenStreetMap gives does not count.", "el": "Αν είναι γνωστό το σημερινό πλάτος του οδοστρώματος. Δεν μετρά πλάτος που δίνει μόνο το OpenStreetMap."},
- "open.field.planned": {"en": "Whether any planned width is known.", "el": "Αν είναι γνωστό κάποιο προβλεπόμενο πλάτος."},
- "open.field.lat": {"en": "Latitude of the middle of the stretch.", "el": "Γεωγραφικό πλάτος του μέσου του τμήματος."},
- "open.field.lon": {"en": "Longitude of the middle of the stretch.", "el": "Γεωγραφικό μήκος του μέσου του τμήματος."},
- "open.field.stretch_id": {"en": "The id of the stretch in the other table.", "el": "Το id του τμήματος στον άλλο πίνακα."},
- "open.field.part": {"en": "What was measured. Never mix parts in one average.", "el": "Τι μετρήθηκε. Μην ανακατεύετε διαφορετικά μέρη στον ίδιο μέσο όρο."},
- "open.field.side": {"en": "left or right, for sidewalks only.", "el": "left (αριστερά) ή right (δεξιά), μόνο για πεζοδρόμια."},
- "open.field.side_faces": {"en": "Compass side of that sidewalk.", "el": "Προς ποιο σημείο του ορίζοντα είναι αυτό το πεζοδρόμιο."},
- "open.field.state": {"en": "existing is the street as it was on the date. planned is a proposal or a legal line that may never be built.", "el": "existing: ο δρόμος όπως ήταν στην ημερομηνία. planned: πρόταση ή θεσμοθετημένη γραμμή που μπορεί να μην υλοποιηθεί ποτέ."},
- "open.field.kind": {"en": "How the figure came about. Compare towns only within one kind.", "el": "Πώς προέκυψε η τιμή. Συγκρίνετε πόλεις μόνο μέσα στο ίδιο είδος."},
- "open.field.figure": {"en": "What min_m and max_m mean.", "el": "Τι σημαίνουν τα min_m και max_m."},
- "open.field.min_m": {"en": "Lower end in metres. Blank means that the source sets no lower end, as in “under 1 m”.", "el": "Κάτω όριο σε μέτρα. Κενό σημαίνει ότι η πηγή δεν δίνει κάτω όριο, όπως στο «κάτω από 1 μ.»."},
- "open.field.max_m": {"en": "Upper end in metres. Blank means that the source sets no upper end, as in “over 3 m”.", "el": "Άνω όριο σε μέτρα. Κενό σημαίνει ότι η πηγή δεν δίνει άνω όριο, όπως στο «πάνω από 3 μ.»."},
- "open.field.as_published": {"en": "The class as the source prints it. Blank when the source gives metres.", "el": "Η κλάση όπως τη γράφει η πηγή. Κενό όταν η πηγή δίνει μέτρα."},
- "open.field.date": {"en": "When the width was recorded, as far as the source says. Blank means undated.", "el": "Πότε καταγράφηκε το πλάτος, όσο το λέει η πηγή. Κενό σημαίνει χωρίς ημερομηνία."},
- "open.field.confidence": {"en": "medium or low. low marks volunteer tags, estimates, and figures that disagree with another source. Nothing is high, because nobody checked the widths on the street.", "el": "medium (μέτρια) ή low (χαμηλή). Το low δείχνει ετικέτες εθελοντών, εκτιμήσεις και τιμές που διαφωνούν με άλλη πηγή. Τίποτα δεν έχει υψηλή αξιοπιστία, γιατί κανείς δεν έλεγξε τα πλάτη στον δρόμο."},
- "open.field.source": {"en": "Which source, by its name in the sources table.", "el": "Ποια πηγή, με το όνομά της στον πίνακα των πηγών."},
- "open.field.note": {"en": "A remark about this figure, in English.", "el": "Παρατήρηση για αυτή την τιμή, στα αγγλικά."},
- "open.field.note_el": {"en": "The same remark in Greek.", "el": "Η ίδια παρατήρηση στα ελληνικά."},
- "open.value.part.sidewalk": {"en": "Total width of a sidewalk. It is not clear passage.", "el": "Συνολικό πλάτος πεζοδρομίου. Δεν είναι η ελεύθερη ζώνη όδευσης."},
- "open.value.part.sidewalk_at_obstacles": {"en": "Width left at single obstacles, such as a pole or a tree. Under 1.5 m shows a problem. A larger figure does not show that the rest of the sidewalk is clear.", "el": "Πλάτος που μένει σε μεμονωμένα εμπόδια, όπως μια κολόνα ή ένα δέντρο. Κάτω από 1,5 μ. δείχνει πρόβλημα. Μεγαλύτερη τιμή δεν δείχνει ότι το υπόλοιπο πεζοδρόμιο είναι ελεύθερο."},
- "open.value.part.road": {"en": "The road between the kerbs, without sidewalks.", "el": "Το οδόστρωμα ανάμεσα στα κράσπεδα, χωρίς τα πεζοδρόμια."},
- "open.value.part.street": {"en": "The whole street, sidewalks included.", "el": "Όλος ο δρόμος, μαζί με τα πεζοδρόμια."},
- "open.value.part.between_buildings": {"en": "Distance between facing buildings, front yards included. It is not a street width.", "el": "Απόσταση ανάμεσα σε απέναντι κτίρια, μαζί με τα προκήπια. Δεν είναι πλάτος δρόμου."},
- "open.value.kind.surveyed": {"en": "An official survey of the street as it is.", "el": "Επίσημη αποτύπωση του δρόμου όπως είναι."},
- "open.value.kind.study": {"en": "A figure printed in a study or a thesis.", "el": "Τιμή που δίνει μια μελέτη ή μια διπλωματική εργασία."},
- "open.value.kind.outline": {"en": "Measured for this dataset on outlines that a municipality drew.", "el": "Μετρήθηκε για αυτά τα δεδομένα σε περιγράμματα που σχεδίασε ο δήμος."},
- "open.value.kind.city_plan": {"en": "The legal width in the city plan. Always planned.", "el": "Το θεσμοθετημένο πλάτος στο σχέδιο πόλης. Πάντα planned."},
- "open.value.kind.proposal": {"en": "A width proposed by a study, a tender or a consultation. Always planned.", "el": "Πλάτος που προτείνει μια μελέτη, μια δημοπράτηση ή μια διαβούλευση. Πάντα planned."},
- "open.value.kind.openstreetmap": {"en": "A tag by a volunteer, method not recorded.", "el": "Ετικέτα εθελοντή, χωρίς αναφορά στη μέθοδο."},
- "open.value.kind.estimated": {"en": "Our estimate from building outlines.", "el": "Δική μας εκτίμηση από περιγράμματα κτιρίων."},
- "open.value.figure.single": {"en": "One figure for the whole stretch, so both ends are the same. The source’s method says if it is a mean or a middle reading.", "el": "Μία τιμή για όλο το τμήμα, άρα τα δύο όρια είναι ίδια. Η μέθοδος της πηγής λέει αν είναι μέσος όρος ή μεσαία μέτρηση."},
- "open.value.figure.span": {"en": "The narrowest and the widest point along the stretch.", "el": "Το στενότερο και το πλατύτερο σημείο του τμήματος."},
- "open.value.figure.class": {"en": "A range that the source uses. The true width is somewhere in it, and the ranges differ between towns.", "el": "Εύρος που χρησιμοποιεί η πηγή. Το πραγματικό πλάτος είναι κάπου μέσα σε αυτό, και τα εύρη διαφέρουν από πόλη σε πόλη."},
- "open.value.figure.none": {"en": "The source says that there is no sidewalk. Both ends are 0.", "el": "Η πηγή λέει ότι δεν υπάρχει πεζοδρόμιο. Τα δύο όρια είναι 0."},
- "open.value.known.known": {"en": "A width is recorded.", "el": "Υπάρχει καταγεγραμμένο πλάτος."},
- "open.value.known.none": {"en": "A source says that there is no sidewalk.", "el": "Μια πηγή λέει ότι δεν υπάρχει πεζοδρόμιο."},
- "open.value.known.unknown": {"en": "No source says anything. It does not mean that there is no sidewalk.", "el": "Καμία πηγή δεν λέει κάτι. Δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο."},
- "open.value.known.not applicable": {"en": "A pedestrian street or steps, which have no separate sidewalk.", "el": "Πεζόδρομος ή σκαλοπάτια, που δεν έχουν χωριστό πεζοδρόμιο."}
+ "area.patras": {
+  "en": "Patras",
+  "el": "Πάτρα"},
+ "area.agrinio": {
+  "en": "Agrinio",
+  "el": "Αγρίνιο"},
+ "area.messolonghi": {
+  "en": "Messolonghi",
+  "el": "Μεσολόγγι"},
+ "headline.patras": {
+  "en": "For Patras, the map has only planned street widths",
+  "el": "Για την Πάτρα ο χάρτης έχει μόνο προβλεπόμενα πλάτη δρόμων"},
+ "headline.agrinio": {
+  "en": "For Agrinio, only planned street widths were found",
+  "el": "Για το Αγρίνιο βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"},
+ "headline.messolonghi": {
+  "en": "For Messolonghi, only planned street widths were found",
+  "el": "Για το Μεσολόγγι βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"},
+ "lead.planned": {
+  "en": "The widths are the whole street as the city plan sets it, sidewalks included. A street may not be built that way. The map has no width of a road or a sidewalk as it is today here.",
+  "el": "Τα πλάτη αφορούν όλον τον δρόμο όπως τον ορίζει το σχέδιο πόλης, μαζί με τα πεζοδρόμια. Ένας δρόμος μπορεί να μην έχει κατασκευαστεί έτσι. Ο χάρτης δεν έχει εδώ σημερινό πλάτος για οδόστρωμα ή πεζοδρόμιο."},
+ "from.planned": {
+  "en": "<b>Legal city blocks of the Municipalities of <a href=\"https://gissrvweb.geopatras.gr/webapps/g-opengeodata/\">Patras</a> (2025), <a href=\"https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot\">Agrinio</a> and <a href=\"https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot\">Messolonghi</a>.</b> The planned width is the distance between the blocks on the two sides of a street, measured for this map every 4 m. The data are free to reuse with credit, under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
+  "el": "<b>Οικοδομικά τετράγωνα των Δήμων <a href=\"https://gissrvweb.geopatras.gr/webapps/g-opengeodata/\">Πατρέων</a> (2025), <a href=\"https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot\">Αγρινίου</a> και <a href=\"https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot\">Μεσολογγίου</a>.</b> Το προβλεπόμενο πλάτος είναι η απόσταση ανάμεσα στα τετράγωνα στις δύο πλευρές του δρόμου, μετρημένη για αυτόν τον χάρτη κάθε 4 μ. Τα δεδομένα διατίθενται ελεύθερα με αναφορά στην πηγή, με <a href=\"https://creativecommons.org/licenses/by/4.0/\">άδεια CC BY 4.0</a>."},
+ "from.planned_missing": {
+  "en": "Patras: two studies of the municipality show sidewalk widths, but only as pictures, and its website does not allow changed copies. Agrinio and Messolonghi: the road layers of their map systems have no width.",
+  "el": "Πάτρα: δύο μελέτες του δήμου δείχνουν πλάτη πεζοδρομίων, αλλά μόνο ως εικόνες, και ο ιστότοπός του δεν επιτρέπει τροποποιημένα αντίγραφα. Αγρίνιο και Μεσολόγγι: τα επίπεδα δρόμων στα συστήματα χαρτών τους δεν έχουν πλάτος."},
+ "read.planned_scale": {
+  "en": "<b>In Patras the widths are approximate.</b> The municipality says that its blocks suit maps at 1:5000 or smaller scales.",
+  "el": "<b>Στην Πάτρα τα πλάτη είναι κατά προσέγγιση.</b> Ο δήμος αναφέρει ότι τα τετράγωνά του είναι κατάλληλα για χάρτες κλίμακας 1:5000 ή μικρότερης."},
+ "take.credits.planned": {
+  "en": "Planned widths: measured from the city blocks of the Municipalities of Patras, Agrinio and Messolonghi, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα των Δήμων Πατρέων, Αγρινίου και Μεσολογγίου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."}
 }
