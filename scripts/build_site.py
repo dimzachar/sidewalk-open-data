@@ -3,6 +3,7 @@ Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replac
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused.
 """
 import html, json, os, re, shutil, sys
+import build_open_data
 DATA, PAGE, OUT = sys.argv[1:4]
 from pyproj import Transformer
 from shapely.geometry import LineString
@@ -10,12 +11,12 @@ f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_cr
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(PAGE, OUT)
 def packed(x):
-    """A stretch as the page reads it: what is known, its line, and a line for each sidewalk that has a width."""
+    """A stretch as the page reads it: what is known, its line, and a line for each sidewalk that has a width or a condition."""
     p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date') and not re.fullmatch('basemap_.*_readings',k)}
     xy=x['geometry']['coordinates'];p['xy']=xy
     l=LineString([f(*c) for c in xy])
     for s,k in((1,'left'),(-1,'right')):
-        if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'outline_sidewalk_{k}_width_m') or f'survey_sidewalk_{k}_min_m' in p or p.get(f'basemap_sidewalk_{k}_m'):
+        if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'survey_sidewalk_{k}_condition') or p.get(f'outline_sidewalk_{k}_width_m') or f'survey_sidewalk_{k}_min_m' in p or p.get(f'basemap_sidewalk_{k}_m'):
             q=l.offset_curve(3.4*s)
             q=max(getattr(q,'geoms',[q]),key=lambda a:a.length)
             if not q.is_empty: p['x'+k[0]]=[[round(v,6) for v in g(*c)] for c in q.simplify(.2).coords]
@@ -29,14 +30,16 @@ S=load('segments');save('segments.json',map(packed,S));known=[x['properties']['i
 towns=json.load(open(f'{DATA}/towns.json',encoding='utf8'))
 for t in towns.values():
     if 'file' not in t:continue
-    F=load(t['file']);known+=[x['properties']['id'] for x in F];where={}
+    F=load(t['file']);known+=[x['properties']['id'] for x in F];where={};A=load(t['access']) if 'access' in t else []
     for part in t.get('parts') or [None]:
         rows=[x for x in F if part is None or x['properties']['district']==part]
         save(t['file']+(f'-{part}' if part else '')+'.json',map(packed,rows))
+        if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':x['geometry']['coordinates']}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
         for x in rows:
             if part and x['properties'].get('street_name'):where.setdefault(x['properties']['street_name'],{}).setdefault(part)
     if where:                # so that a street can be found from any part
         with open(f"{OUT}/{t['file']}-streets.json",'w',encoding='utf8') as o:json.dump({n:''.join(where[n]) for n in sorted(where)},o,ensure_ascii=False,separators=(',',':'))
+    if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
     if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
@@ -45,7 +48,7 @@ T=json.load(open(f'{PAGE}/text.json',encoding='utf8'));page=open(f'{PAGE}/index.
 head,script=page.split('<script>',1)
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
-text=json.dumps(T,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if not k.startswith('open.')},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')
@@ -54,3 +57,4 @@ for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'footpaths.ge
     shutil.copyfile(f'{DATA}/{name}', f'{OUT}/{name}')
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
+build_open_data.build(DATA, PAGE, OUT)      # the same widths for every town in one format, for other people's programs

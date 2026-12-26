@@ -17,7 +17,8 @@ from pyproj import Transformer
 from shapely import make_valid, transform
 from shapely.geometry import LineString, box, mapping, shape
 from shapely.strtree import STRtree
-from build_heraklion import fetch, pieces, side, streets, to_ll
+from build_city_plan import pieces, streets
+from map_layer import side, to_degrees as to_ll
 
 TOWN, BOX, GRID = 'thessaloniki', (22.895, 40.580, 22.995, 40.670), (8, 9)
 TILES, LEVEL = 'https://maps.thessaloniki.gr/server/rest/services/Hosted/ypovathro_No_Astikos/VectorTileServer/tile', 16
@@ -119,7 +120,7 @@ def front(v, n, beside=()):
 def main(cache, data):
     os.makedirs(cache, exist_ok=True)
     found = base_map(cache); edges, kinds = edges_of(found); tree = STRtree(edges); blocks = STRtree(found[OWN])
-    cut = list(pieces(*streets(cache, BOX, GRID))); lines = [c[4] for c in cut]; network = STRtree(lines); feats, read = [], {}
+    cut = list(pieces(*streets(cache, BOX, GRID, blocks))); lines = [c[4] for c in cut]; network = STRtree(lines); feats, read = [], {}
     for i, (way, t, date, k, line) in enumerate(cut):
         if not len(blocks.query(line.interpolate(line.length / 2).buffer(NEAR), 'intersects')): continue
         on_foot = t['highway'] in ('pedestrian', 'steps')           # no kerbs to look for

@@ -1,8 +1,8 @@
-"""Build the Heraklion dataset: the planned width of each street, from the municipality's city plan.
+"""Build the dataset of a town whose only official widths are planned ones: the width of each street in the municipality's city plan.
 
-Usage : python scripts/build_heraklion.py <cache_dir> <data_dir>     (writes heraklion.geojson and heraklion.csv)
-Downloads into <cache_dir> if missing: the street lines (OpenStreetMap) and the legal city blocks (layer tsp_pol_ot of the
-municipality's map server, CC BY 4.0). The server is asked over plain http, the address the national catalogue gives, because
+Usage : python scripts/build_city_plan.py <town> <cache_dir> <data_dir>     (writes <town>.geojson and <town>.csv; the towns are in TOWNS)
+Downloads into <cache_dir> if missing: the street lines (OpenStreetMap) and the legal city blocks, which each municipality
+publishes under CC BY 4.0. Heraklion's server is asked over plain http, the address the national catalogue gives, because
 its https leaves out a certificate.
 
 city_plan_street_width_m  distance between the facing legal blocks: the whole street, sidewalks included, AS PLANNED.
@@ -12,35 +12,67 @@ plan_state                unknown (nothing says how wide the street is today) or
 No official source found gives the road or the sidewalks as they are, so survey_* and clear_passage_m stay blank and
 best_evidence is unknown: a plan is not evidence of the street today.
 """
-import csv, json, math, os, statistics as st, subprocess, sys, xml.etree.ElementTree as ET
+import io, json, math, os, statistics as st, struct, subprocess, sys, xml.etree.ElementTree as ET, zipfile
 from collections import Counter
 from pyproj import Transformer
 from shapely import make_valid
-from shapely.geometry import LineString, mapping, shape
-from shapely.ops import substring, transform
+from shapely.geometry import LineString, Polygon, box, shape
+from shapely.ops import polygonize, substring, transform, unary_union
 from shapely.strtree import STRtree
+from map_layer import feature, side, write
 
-TOWN, BOX, GRID = 'heraklion', (25.098, 35.298, 25.187, 35.348), (5, 4)      # the box is asked for in tiles, as the API limits each answer
+WFS = '/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&srsName=EPSG:2100&outputFormat=application/json&typeNames='
+PATRAS = 'https://portal.gispatras.gr/public_rasters/publish/OpenGeodata/%CE%9F%CE%99%CE%9A%CE%9F%CE%94%CE%9F%CE%9C%CE%99%CE%9A%CE%91%20%CE%A4%CE%95%CE%A4%CE%A1%CE%91%CE%93%CE%A9%CE%9D%CE%91%20%CE%A3%CE%A7%CE%95%CE%94%CE%99%CE%9F%CE%A5%20%CE%A0%CE%9F%CE%9B%CE%95%CE%A9%CE%A3_v2025.zip'
+NIKAIA = 'https://gis.nikaia-rentis.gov.gr' + WFS + 'geonode:'
+# town: start of the ids, area covered, tiles it is asked for in (the street API limits each answer), city blocks (one layer or several)
+TOWNS = {
+    'heraklion': ('her', (25.098, 35.298, 25.187, 35.348), (5, 4), 'http://services.heraklion.gr' + WFS + 'herakliovect:tsp_pol_ot'),
+    'patras': ('pat', (21.655, 38.155, 21.825, 38.312), (12, 12), PATRAS),
+    'agrinio': ('agr', (21.352, 38.574, 21.462, 38.686), (6, 6), 'https://gis.agrinio.gov.gr' + WFS + 'agriniovec:tsp_pol_ot'),
+    'messolonghi': ('mes', (21.240, 38.353, 21.446, 38.512), (10, 8), 'https://gis.messolonghi.gov.gr' + WFS + 'mesvec:tsp_pol_ot'),
+    'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
+BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
-BLOCKS = 'http://services.heraklion.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=herakliovect:tsp_pol_ot&srsName=EPSG:2100&outputFormat=application/json'
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}
 STEP, END, REACH, FEWEST = 4.0, 6.0, 25.0, 3      # metres between readings, left out at each end, looked each way; readings needed
 PARALLEL, MAX_SPREAD, NEAR = 20, 1.5, 15          # degrees, metres, metres from a block for a street to count as inside the plan
-COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west']
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
-to_ll = Transformer.from_crs(2100, 4326, always_xy=True).transform
 
 def fetch(folder, name, url):
     f = os.path.join(folder, name)
     if not os.path.exists(f): subprocess.run(['curl', '-sSf', '--proxytunnel', '-m', '120', '-o', f, url], check=True)
     return f
 
-def streets(folder, box=BOX, grid=GRID):
-    """OpenStreetMap streets in metres: {way: (tags, date, node ids)}, {node: point}"""
-    (x0, y0, x1, y1), (nx, ny), where, ways = box, grid, {}, {}
+def legal_blocks(file):
+    """The city blocks, from a GeoJSON file or a zipped shapefile, without the repealed ones (Agrinio marks them) and
+    without traffic islands (Patras marks them): a street goes on past an island."""
+    if not zipfile.is_zipfile(file):
+        found = [f for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']]
+        return [make_valid(shape(f['geometry'])) for f in found if (f.get('properties') or {}).get('isxys_ot') != 'Κατεργηθέν']
+    with zipfile.ZipFile(file) as z: shp, dbf = (z.read(next(n for n in z.namelist() if n.endswith(e))) for e in ('.shp', '.dbf'))
+    count, head, size = struct.unpack('<IHH', dbf[4:12]); at, names = 1, {}
+    for k in range(32, head - 1, 32): names[dbf[k:k + 11].split(b'\0')[0].decode('utf8')] = (at, at + dbf[k + 16]); at += dbf[k + 16]
+    a, b = names['KOINOXRIST']; found, f = [], io.BytesIO(shp); f.seek(100)
+    for n in range(count):
+        body = f.read(struct.unpack('>2i', f.read(8))[1] * 2)
+        if len(body) < 44 or not struct.unpack('<i', body[36:40])[0]: continue             # a record without a shape
+        parts, points = struct.unpack('<2i', body[36:44]); first = 44 + 4 * parts
+        cut = [*struct.unpack(f'<{parts}i', body[44:first]), points]; xy = list(struct.iter_unpack('<2d', body[first:first + 16 * points]))
+        if 'ΝΗΣΙΔΑ' in dbf[head + n * size + a:head + n * size + b].decode('utf8', 'ignore'): continue
+        rings = [xy[i:j] for i, j in zip(cut, cut[1:])]; found.append(make_valid(Polygon(rings[0], rings[1:])))
+    return found
+
+def inside(file):
+    """The area a municipality's boundary, published as a line, goes around."""
+    return unary_union(list(polygonize(unary_union([shape(f['geometry']) for f in json.load(open(file, encoding='utf8'))['features']]))))
+
+def streets(folder, area, grid, btree):
+    """OpenStreetMap streets in metres: {way: (tags, date, node ids)}, {node: point}. Tiles without a city block are not asked for."""
+    (x0, y0, x1, y1), (nx, ny), where, ways = area, grid, {}, {}
     for i in range(nx):
         for j in range(ny):
             b = (x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny, x0 + (x1 - x0) * (i + 1) / nx, y0 + (y1 - y0) * (j + 1) / ny)
+            if not len(btree.query(transform(to_m, box(*b)).buffer(100), 'intersects')): continue
             root = ET.parse(fetch(folder, f'osm_{i}_{j}.xml', OSM + ','.join(f'{v:.5f}' for v in b))).getroot()
             for n in root.iter('node'): where[n.get('id')] = to_m(float(n.get('lon')), float(n.get('lat')))
             for w in root.iter('way'):
@@ -89,33 +121,28 @@ def settle(v, n):
     q = st.quantiles(v, n=4)
     return (round(st.median(v), 1), len(v)) if q[2] - q[0] < MAX_SPREAD else (None, None)
 
-def side(line, s):            # compass side of "left" (1) and "right" (-1)
-    a, b = line.coords[0], line.coords[-1]
-    return COMPASS[round((math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) - 90 * s) / 45) % 8]
-
-def main(cache, data):
-    os.makedirs(cache, exist_ok=True)
-    blocks = [make_valid(shape(f['geometry'])) for f in json.load(open(fetch(cache, 'blocks.json', BLOCKS), encoding='utf8'))['features'] if f['geometry']]
+def main(town, cache, data):
+    start, area, grid, source = TOWNS[town]; os.makedirs(cache, exist_ok=True)
+    layers = [source] if isinstance(source, str) else source
+    blocks = [b for n, url in enumerate(layers) for b in legal_blocks(fetch(cache, f'blocks{n or ""}', url))]
+    own = inside(fetch(cache, 'boundary', BOUNDARY[town])) if town in BOUNDARY else None
     btree = STRtree(blocks)
     rings = [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]
     edges = [LineString(c) for r in rings for c in zip(r.coords, r.coords[1:]) if c[0] != c[1]]; legal = STRtree(edges)
-    cut = list(pieces(*streets(cache))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
+    cut = list(pieces(*streets(cache, area, grid, btree))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
     for i, (way, t, date, k, line) in enumerate(cut):
-        if not len(btree.query(line.interpolate(line.length / 2).buffer(NEAR), 'intersects')): continue
+        middle = line.interpolate(line.length / 2)
+        if not len(btree.query(middle.buffer(NEAR), 'intersects')) or own and not own.contains(middle): continue
         plan, n = settle(*readings(line, i, lines, network, edges, legal, blocks, btree)); kind = t['highway'].removesuffix('_link')
         walk = kind in ('pedestrian', 'steps')
-        feats.append(dict(type='Feature', properties=dict(
-            id=f'her-{way}-{k}', settlement=TOWN, osm_way=way, street_name=t.get('name'), road_class=kind, length_m=round(line.length, 1),
+        feats.append(feature(dict(
+            id=f'{start}-{way}-{k}', settlement=town, osm_way=way, street_name=t.get('name'), road_class=kind, length_m=round(line.length, 1),
             oneway={'yes': 'forward', '-1': 'backward'}.get(t.get('oneway')), left_side_is=side(line, 1), right_side_is=side(line, -1),
             survey_pedestrian_street=None, survey_road_class_m=None, survey_sidewalk_left_class_m=None, survey_sidewalk_right_class_m=None, survey_date=None,
             clear_passage_m=None, city_plan_street_width_m=plan, plan_state=None if plan is None else 'pedestrian' if walk else 'unknown',
-            plan_readings=n, osm_last_edit=date, best_evidence='unknown', confidence=None),
-            geometry=mapping(transform(lambda x, y: tuple(round(v, 6) for v in to_ll(x, y)), line))))
-    with open(f'{data}/{TOWN}.geojson', 'w', encoding='utf8') as f:
-        f.write('{"type": "FeatureCollection", "features": [\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in feats) + '\n]}\n')
-    with open(f'{data}/{TOWN}.csv', 'w', newline='', encoding='utf-8-sig') as f:
-        w = csv.DictWriter(f, list(feats[0]['properties'])); w.writeheader(); w.writerows(x['properties'] for x in feats)
+            plan_readings=n, osm_last_edit=date, best_evidence='unknown', confidence=None), line))
+    write(data, town, feats)
     km = lambda test: round(sum(f['properties']['length_m'] for f in feats if test(f['properties'])) / 1000, 1)
     print(len(feats), 'stretches', km(lambda p: 1), 'km, planned width for', km(lambda p: p['city_plan_street_width_m']), 'km')
 
-if __name__ == '__main__': main(*sys.argv[1:3])
+if __name__ == '__main__': main(*sys.argv[1:4])
