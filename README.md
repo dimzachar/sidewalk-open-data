@@ -88,6 +88,8 @@ Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_
 
 Most visitors have a phone and a mobile connection, so the page fetches only the town that is opened. `tests/test_speed.py` fails when the first download grows past its limits.
 
+Scripts that only towns with a file of their own need, `priority.js` and `brief.js`, come with the first such town, and so do the words of `brief.js`.
+
 - `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
