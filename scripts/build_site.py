@@ -47,7 +47,7 @@ for town,t in towns.items():
     if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
     if 'places' in t:shutil.copyfile(f"{DATA}/places/{t['file']}.json",f"{OUT}/{t['places']}.json")      # loaded with the view "Fix first", and never joined to the widths here
-    if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools without a recorded ramp nearby
+    if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
     if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
 search.save(OUT)
