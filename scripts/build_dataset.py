@@ -1,7 +1,7 @@
 """Build the Agios Nikolaos street-width dataset.
 
 Input : Overture Maps extracts, <extract_dir>/<settlement>/seg.parquet and bld.parquet; published_widths.json;
-        mobility_plan_2020.geojson (from extract_mobility_plan.py); osm_tags.json (raw tags by way id).
+        mobility_plan_2020.geojson (from extract_study.py); osm_tags.json (raw tags by way id).
 Output: segments.geojson, segments.csv
 Usage : python build_dataset.py <extract_dir> <data_dir> <out_dir>
 
