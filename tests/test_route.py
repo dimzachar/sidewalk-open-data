@@ -98,7 +98,9 @@ def test_a_visitor_compares_two_routes(visit):
     page.locator('#wk-list button').first.click(); assert page.locator('#card h3').inner_text()
     assert page.evaluate('document.documentElement.scrollWidth') <= 390
     page.click('#a-elounda')
-    assert out.is_hidden() and page.input_value('#wk-from') == '' and page.locator('.wk-line').count() == 0
+    assert out.is_hidden() and page.input_value('#wk-from') == ''
+    left = sum(f['properties']['settlement'] == 'elounda' for f in FOOTPATHS)     # only the town's own footpaths stay drawn
+    assert page.locator('.wk-line').count() == page.locator('.wk-osm').count() == left
     assert not page.problems
 
 def test_a_route_can_be_picked_on_the_map(visit):

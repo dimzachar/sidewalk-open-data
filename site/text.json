@@ -46,8 +46,8 @@
   "en": "Sidewalk widths come from the municipality’s April 2020 survey. Road widths come from that survey and, in metres, from the road outlines in the municipality’s own map system. Select a street to see each source.",
   "el": "Τα πλάτη των πεζοδρομίων προέρχονται από την αποτύπωση του δήμου, Απρίλιος 2020. Τα πλάτη του οδοστρώματος προέρχονται από την ίδια αποτύπωση και, σε μέτρα, από τα περιγράμματα δρόμων στο σύστημα χαρτών του δήμου. Επιλέξτε έναν δρόμο για να δείτε κάθε πηγή."},
  "share": {
-  "en": "The {n}% is of the {both} km where both sides could be read, out of {all} km mapped.",
-  "el": "Το {n}% αφορά τα {both} χλμ. όπου διαβάστηκαν και οι δύο πλευρές, από τα {all} χλμ. του χάρτη."},
+  "en": "The {n}% is of the {both} km where both sides could be read, out of {all} km mapped, without pedestrian streets and steps.",
+  "el": "Το {n}% αφορά τα {both} χλμ. όπου διαβάστηκαν και οι δύο πλευρές, από τα {all} χλμ. του χάρτη, χωρίς πεζοδρόμους και σκαλοπάτια."},
  "share.narrow": {
   "en": "On {n}%, neither sidewalk reaches 1.5 m.",
   "el": "Στο {n}%, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ."},
@@ -966,5 +966,125 @@
   "el": "Άγνωστο"},
  "route.method": {
   "en": "For the route with more sidewalk, each metre with no sidewalk and each metre of steps counts as three, so it accepts a detour. Unknown streets count the same way. Turn off “Avoid unknown streets” and they count as ordinary metres. That rule is this map’s own choice. A street name stands for the middle of that street. Footpaths count as ordinary metres. They come from OpenStreetMap, which may miss some, and their width and condition were not checked. The route does not say where to cross the road. There may be more crossings than the ones recorded.",
-  "el": "Στη διαδρομή με περισσότερο πεζοδρόμιο, κάθε μέτρο χωρίς πεζοδρόμιο και κάθε μέτρο με σκαλοπάτια μετρά για τρία, άρα δέχεται παράκαμψη. Οι άγνωστοι δρόμοι μετρούν με τον ίδιο τρόπο. Αν απενεργοποιήσετε την «Αποφυγή άγνωστων δρόμων», μετρούν ως απλά μέτρα. Ο κανόνας αυτός είναι επιλογή αυτού του χάρτη. Το όνομα ενός δρόμου αντιστοιχεί στο μέσο του. Οι πεζοδιαδρομές μετρούν ως απλά μέτρα. Προέρχονται από το OpenStreetMap, από το οποίο μπορεί να λείπουν κάποιες, και το πλάτος και η κατάστασή τους δεν ελέγχθηκαν. Η διαδρομή δεν δείχνει πού να διασχίσετε τον δρόμο. Μπορεί να υπάρχουν περισσότερες διαβάσεις από τις καταγεγραμμένες."}
+  "el": "Στη διαδρομή με περισσότερο πεζοδρόμιο, κάθε μέτρο χωρίς πεζοδρόμιο και κάθε μέτρο με σκαλοπάτια μετρά για τρία, άρα δέχεται παράκαμψη. Οι άγνωστοι δρόμοι μετρούν με τον ίδιο τρόπο. Αν απενεργοποιήσετε την «Αποφυγή άγνωστων δρόμων», μετρούν ως απλά μέτρα. Ο κανόνας αυτός είναι επιλογή αυτού του χάρτη. Το όνομα ενός δρόμου αντιστοιχεί στο μέσο του. Οι πεζοδιαδρομές μετρούν ως απλά μέτρα. Προέρχονται από το OpenStreetMap, από το οποίο μπορεί να λείπουν κάποιες, και το πλάτος και η κατάστασή τους δεν ελέγχθηκαν. Η διαδρομή δεν δείχνει πού να διασχίσετε τον δρόμο. Μπορεί να υπάρχουν περισσότερες διαβάσεις από τις καταγεγραμμένες."},
+ "sum.title": {
+  "en": "Summary to quote or print",
+  "el": "Σύνοψη για παράθεση ή εκτύπωση"},
+ "sum.print": {
+  "en": "Print this summary",
+  "el": "Εκτύπωση της σύνοψης"},
+ "sum.town.agios-nikolaos": {
+  "en": "Sidewalks in Agios Nikolaos: what is known",
+  "el": "Τα πεζοδρόμια στον Άγιο Νικόλαο: τι είναι γνωστό"},
+ "sum.town.elounda": {
+  "en": "Sidewalks in Elounda: what is known",
+  "el": "Τα πεζοδρόμια στην Ελούντα: τι είναι γνωστό"},
+ "sum.narrow": {
+  "en": "On at least {km} km of streets, neither sidewalk is 1.5 m wide. That is {n}% of the {read} km that could be read.",
+  "el": "Σε τουλάχιστον {km} χλμ. δρόμων, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ. Είναι το {n}% των {read} χλμ. που διαβάστηκαν."},
+ "sum.narrow.few": {
+  "en": "On at least {km} km of streets, neither sidewalk is 1.5 m wide. Only {read} km could be read, too little to give a share.",
+  "el": "Σε τουλάχιστον {km} χλμ. δρόμων, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ. Διαβάστηκαν μόνο {read} χλμ., πολύ λίγα για να δοθεί ποσοστό."},
+ "sum.none": {
+  "en": "At least {km} km of streets have no sidewalk on either side. That is {n}% of the {read} km that could be read.",
+  "el": "Τουλάχιστον {km} χλμ. δρόμων δεν έχουν πεζοδρόμιο σε καμία πλευρά. Είναι το {n}% των {read} χλμ. που διαβάστηκαν."},
+ "sum.none.few": {
+  "en": "At least {km} km of streets have no sidewalk on either side. Only {read} km could be read, too little to give a share.",
+  "el": "Τουλάχιστον {km} χλμ. δρόμων δεν έχουν πεζοδρόμιο σε καμία πλευρά. Διαβάστηκαν μόνο {read} χλμ., πολύ λίγα για να δοθεί ποσοστό."},
+ "sum.walks": {
+  "en": "Where a sidewalk exists and could be read, {n}% of its length is narrower than 1.5 m: {km} of {read} km.",
+  "el": "Όπου υπάρχει πεζοδρόμιο και διαβάστηκε, το {n}% του μήκους του είναι στενότερο από 1,5 μ.: {km} από {read} χλμ."},
+ "sum.walks.few": {
+  "en": "Where a sidewalk exists and could be read, {km} of {read} km is narrower than 1.5 m. That is too little to give a share.",
+  "el": "Όπου υπάρχει πεζοδρόμιο και διαβάστηκε, {km} από {read} χλμ. είναι στενότερα από 1,5 μ. Είναι πολύ λίγα για να δοθεί ποσοστό."},
+ "sum.school": {
+  "en": "Within 150 m of a school, neither sidewalk is 1.5 m wide on at least {km} km of streets. That is {n}% of the {read} km that could be read there.",
+  "el": "Σε απόσταση έως 150 μ. από σχολείο, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ. σε τουλάχιστον {km} χλμ. δρόμων. Είναι το {n}% των {read} χλμ. που διαβάστηκαν εκεί."},
+ "sum.school.few": {
+  "en": "Within 150 m of a school, neither sidewalk is 1.5 m wide on at least {km} km of streets. Only {read} km could be read there, too little to give a share.",
+  "el": "Σε απόσταση έως 150 μ. από σχολείο, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ. σε τουλάχιστον {km} χλμ. δρόμων. Διαβάστηκαν εκεί μόνο {read} χλμ., πολύ λίγα για να δοθεί ποσοστό."},
+ "sum.basis": {
+  "en": "Both sides read on {read} of {all} km. Unknown: {unknown} km. Municipal survey, April 2020.",
+  "el": "Διαβάστηκαν και οι δύο πλευρές σε {read} από {all} χλμ. Άγνωστα: {unknown} χλμ. Αποτύπωση του δήμου, Απρίλιος 2020."},
+ "sum.basis_sides": {
+  "en": "Each side of a street counts separately. Unknown: {unknown} km of street sides, with or without a sidewalk. Municipal survey, April 2020.",
+  "el": "Κάθε πλευρά του δρόμου μετρά χωριστά. Άγνωστα: {unknown} χλμ. πλευρών, με ή χωρίς πεζοδρόμιο. Αποτύπωση του δήμου, Απρίλιος 2020."},
+ "sum.basis_school": {
+  "en": "Distance in a straight line. Schools from the municipal map system and OpenStreetMap.",
+  "el": "Απόσταση σε ευθεία γραμμή. Σχολεία από το σύστημα χαρτών του δήμου και το OpenStreetMap."},
+ "sum.share": {
+  "en": "<b>The shares describe only the streets that could be read, not the whole town.</b> The unknown streets may be better or worse. Pedestrian streets and steps are left out.",
+  "el": "<b>Τα ποσοστά αφορούν μόνο τους δρόμους που διαβάστηκαν, όχι όλο τον οικισμό.</b> Οι άγνωστοι δρόμοι μπορεί να είναι καλύτεροι ή χειρότεροι. Οι πεζόδρομοι και τα σκαλοπάτια δεν μετρούν."},
+ "sum.centre": {
+  "en": "In Elounda the survey covers only the centre.",
+  "el": "Στην Ελούντα η αποτύπωση καλύπτει μόνο το κέντρο."},
+ "sum.clear": {
+  "en": "<b>These are total widths, not clear passage.</b> A sidewalk under 1.5 m cannot leave the 1.50 m of clear passage that the rule asks for. A wider one may not either, because poles, trees and steps were not measured. So no street here is shown to meet the rule.",
+  "el": "<b>Είναι συνολικά πλάτη, όχι ελεύθερη ζώνη όδευσης.</b> Ένα πεζοδρόμιο κάτω από 1,5 μ. δεν μπορεί να αφήσει την ελεύθερη ζώνη όδευσης 1,50 μ. που ζητά ο κανόνας. Ένα φαρδύτερο ίσως επίσης να μην την αφήνει, γιατί στύλοι, δέντρα και σκαλοπάτια δεν μετρήθηκαν. Άρα για κανέναν δρόμο εδώ δεν προκύπτει ότι τηρεί τον κανόνα."},
+ "sum.points": {
+  "en": "{n} points",
+  "el": "{n} βαθμοί"},
+ "sum.first": {
+  "en": "Points for how little sidewalk a street has and for schools, health services, bus stops and main roads nearby. They are this map’s own choice, not an official method. Streets with under 100 m judged are not listed. Widths from the April 2020 survey and, where there is one, a 2021 study.",
+  "el": "Βαθμοί για το πόσο λείπει το πεζοδρόμιο και για σχολεία, μονάδες υγείας, στάσεις και κύριους δρόμους κοντά. Είναι επιλογή αυτού του χάρτη, όχι επίσημη μέθοδος. Δρόμοι όπου κρίθηκαν λιγότερα από 100 μ. δεν είναι στη λίστα. Πλάτη από την αποτύπωση του Απριλίου 2020 και, όπου υπάρχει, από μελέτη του 2021."},
+ "paper.print": {
+  "en": "Print this street",
+  "el": "Εκτύπωση αυτού του δρόμου"},
+ "paper.print_one": {
+  "en": "Print this stretch",
+  "el": "Εκτύπωση αυτού του τμήματος"},
+ "paper.length": {
+  "en": "{n} m on the map, in {parts} stretches.",
+  "el": "{n} μ. στον χάρτη, σε {parts} τμήματα."},
+ "paper.length_one": {
+  "en": "One stretch of {n} m.",
+  "el": "Ένα τμήμα {n} μ."},
+ "paper.narrow": {
+  "en": "Neither sidewalk is 1.5 m wide on {n} of the {read} m that could be read. On {none} m there is no sidewalk on either side.",
+  "el": "Κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ. σε {n} από τα {read} μ. που διαβάστηκαν. Σε {none} μ. δεν υπάρχει πεζοδρόμιο σε καμία πλευρά."},
+ "paper.unread": {
+  "en": "Nowhere on this street could both sides be read, so its sidewalks are unknown.",
+  "el": "Πουθενά σε αυτόν τον δρόμο δεν διαβάστηκαν και οι δύο πλευρές, άρα τα πεζοδρόμιά του είναι άγνωστα."},
+ "paper.basis": {
+  "en": "Both sides read on {read} of {all} m. Unknown: {unknown} m. Municipal survey, April 2020.",
+  "el": "Διαβάστηκαν και οι δύο πλευρές σε {read} από {all} μ. Άγνωστα: {unknown} μ. Αποτύπωση του δήμου, Απρίλιος 2020."},
+ "paper.pedestrian": {
+  "en": "Pedestrian street or steps, not counted above: {n} m.",
+  "el": "Πεζόδρομος ή σκαλοπάτια, εκτός του παραπάνω υπολογισμού: {n} μ."},
+ "paper.near": {
+  "en": "{what} within 150 m in a straight line: {name}.",
+  "el": "{what} έως 150 μ. σε ευθεία γραμμή: {name}."},
+ "paper.number": {
+  "en": "No.",
+  "el": "Α/Α"},
+ "paper.where": {
+  "en": "Middle of the stretch (latitude, longitude)",
+  "el": "Μέσο του τμήματος (γεωγραφικό πλάτος, μήκος)"},
+ "paper.length_column": {
+  "en": "Length",
+  "el": "Μήκος"},
+ "paper.walks": {
+  "en": "Sidewalks, April 2020 survey",
+  "el": "Πεζοδρόμια, αποτύπωση Απριλίου 2020"},
+ "paper.road": {
+  "en": "Road, April 2020 survey",
+  "el": "Οδόστρωμα, αποτύπωση Απριλίου 2020"},
+ "paper.outline": {
+  "en": "Road, municipal outlines, undated",
+  "el": "Οδόστρωμα, περιγράμματα του δήμου, χωρίς ημερομηνία"},
+ "paper.unknown": {
+  "en": "unknown",
+  "el": "άγνωστο"},
+ "paper.table": {
+  "en": "“Not clear on the drawing” means unknown. It does not mean that there is no sidewalk. Nobody checked these widths on the street for this page.",
+  "el": "«Δεν διακρίνεται στο σχέδιο» σημαίνει άγνωστο. Δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο. Κανείς δεν έλεγξε αυτά τα πλάτη στον δρόμο για αυτή τη σελίδα."},
+ "paper.sources": {
+  "en": "Survey: <a href=\"https://www.agiosnikolaos.gr/svak-agiou-nikolaou/\">Municipality of Agios Nikolaos, sustainable mobility plan, deliverable 2</a>. Clear passage rule: <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">ministerial decision of 2022</a>. Streets: © OpenStreetMap contributors.",
+  "el": "Αποτύπωση: <a href=\"https://www.agiosnikolaos.gr/svak-agiou-nikolaou/\">Δήμος Αγίου Νικολάου, Σχέδιο Βιώσιμης Αστικής Κινητικότητας, παραδοτέο 2</a>. Κανόνας για την ελεύθερη ζώνη όδευσης: <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">υπουργική απόφαση του 2022</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap."},
+ "paper.from": {
+  "en": "Printed on {day} from {site}.",
+  "el": "Εκτυπώθηκε στις {day} από: {site}."},
+ "paper.study": {
+  "en": "The figures from this study are for these stretches in the table: {list}.",
+  "el": "Τα στοιχεία αυτής της μελέτης αφορούν αυτά τα τμήματα του πίνακα: {list}."}
 }
