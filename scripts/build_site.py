@@ -101,8 +101,8 @@ for a,t in towns.items():
     with open(f'{OUT}/{a}.html','w',encoding='utf8') as o:o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">
 {preview(title,both(f'preview.text.{kind}'))}<script>
-const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at');
-location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
+const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at'),route=q.get('route'),choices=q.get('with')||'';
+location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
