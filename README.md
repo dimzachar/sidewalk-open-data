@@ -297,6 +297,7 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 
 - The street names load when somebody starts to type, not with the page.
 - Names are compared by sound, as for towns: "ermou" finds Ερμού. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
+- The dataset has no house numbers. A number after the name is left out when no street has it, and the first street in the list says so. A number that comes first is part of the name, as in "28 Οκτωβρίου".
 - A municipality that was checked but is not on the map comes first in the list, and opens `/coverage`. Its name must be typed whole, so that "Kifisias" still finds the street. The names are in `missing-towns.json`, which `scripts/build_coverage.py` writes.
 - The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
 - A street counts as near up to 150 m. Further away, the page says which town on the map is nearest. A location vaguer than 1 km is not used, and one vaguer than 40 m comes with a warning.
