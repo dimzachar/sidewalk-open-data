@@ -88,6 +88,8 @@ Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_
 
 Most visitors have a phone and a mobile connection, so the page fetches only the town that is opened. `tests/test_speed.py` fails when the first download grows past its limits.
 
+Scripts that only towns with a file of their own need, `priority.js` and `brief.js`, come with the first such town, and so do the words of `brief.js`.
+
 - `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
@@ -237,7 +239,18 @@ In every other town with sidewalk widths, `site/priority.js` works the same scor
 
 ## Town summaries and printing
 
-"Summary to quote or print" gives a few figures for each town. "Print this street" prints one street with every stretch.
+"Summary to quote or print" gives a few figures for each town with sidewalk widths. A town with planned widths only has none.
+
+A town with a file of its own gets its summary by itself (`site/brief.js`), from its widths and from `open_data` in `data/towns/<town>.json`:
+
+- `coverage` and the `method` of its source are printed with the figures. **Whatever a reader must know before quoting the town belongs there**, such as that the plan mostly picked wide sidewalks.
+- The first figure is the town's headline, which names the part of the town it is about. The others count streets where both sides could be read.
+- The limit is the widest class that the headline counts. Athens and Rethymno have no class that ends at 1.5 m, so their limits are 1.0 and 1.65 m, and the summary says so.
+- Widths measured on a drawing are called that beside every figure. A source that marks no missing sidewalk is said not to.
+- A share is of the length that could be read, with the unknown length beside it, and none is given when under 1 km could be read.
+- Schools and the streets to fix first are in the view "Fix first" of these towns, not in the summary.
+
+Agios Nikolaos and Elounda have a longer summary (`site/summary.js`), and there "Print this street" prints one street with every stretch:
 
 - The figures use the April 2020 survey only, and only stretches where both sidewalks could be read. Pedestrian streets and steps are left out. The headline at the top of the page uses the same figures.
 - A share is of the length that could be read, never of the town. The unknown length stands beside every figure, and no share is given when under 1 km could be read.

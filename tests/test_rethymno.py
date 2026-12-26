@@ -26,7 +26,7 @@ def test_each_width_has_the_date_and_source_of_its_own_study():
     assert sources['rethymno-roads']['url'] != sources['rethymno-survey']['url']
 
 def test_a_visitor_opens_the_town(visit):
-    page = TOWN.visit(visit, TOWN.share(WALKS, 'none', '1.0-1.65'))
+    page = TOWN.visit(visit, TOWN.narrow('none', '1.0-1.65'))
     assert '1.65 m wide or less' in page.inner_text('#ttl') and '1.5' not in page.inner_text('#ttl') and '1.65–2.05 m' in page.inner_text('#keys')
     page.click('#m-road'); assert '6.1–9 m' in page.inner_text('#keys') and not page.problems
 

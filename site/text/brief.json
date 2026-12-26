@@ -1,0 +1,98 @@
+{
+ "brief.covers": {
+  "en": "What the source covers:",
+  "el": "Τι καλύπτει η πηγή:"
+ },
+ "brief.part": {
+  "en": "The figures below are for this district only.",
+  "el": "Τα παρακάτω στοιχεία αφορούν μόνο αυτή την κοινότητα."
+ },
+ "brief.under": {
+  "en": "under {w} m wide",
+  "el": "κάτω από {w} μ."
+ },
+ "brief.up_to": {
+  "en": "up to {w} m wide",
+  "el": "έως {w} μ."
+ },
+ "brief.narrows": {
+  "en": "that narrows to under {w} m",
+  "el": "που στενεύει κάτω από {w} μ."
+ },
+ "brief.usually": {
+  "en": "usually under {w} m wide",
+  "el": "συνήθως κάτω από {w} μ."
+ },
+ "brief.narrow": {
+  "en": "On at least {bad} of streets, both sides have a sidewalk {w} or none at all.",
+  "el": "Σε τουλάχιστον {bad} δρόμων, και οι δύο πλευρές έχουν πεζοδρόμιο {w} ή δεν έχουν καθόλου."
+ },
+ "brief.narrow_only": {
+  "en": "On at least {bad} of streets, both sides have a sidewalk {w}.",
+  "el": "Σε τουλάχιστον {bad} δρόμων, και οι δύο πλευρές έχουν πεζοδρόμιο {w}."
+ },
+ "brief.none": {
+  "en": "At least {bad} of streets have no sidewalk on either side.",
+  "el": "Τουλάχιστον {bad} δρόμων δεν έχουν πεζοδρόμιο σε καμία πλευρά."
+ },
+ "brief.not_marked": {
+  "en": "No missing sidewalk is recorded here. Streets without one may be among the unknown.",
+  "el": "Εδώ δεν έχει καταγραφεί πεζοδρόμιο που λείπει. Δρόμοι χωρίς πεζοδρόμιο μπορεί να είναι ανάμεσα στους άγνωστους."
+ },
+ "brief.share": {
+  "en": "That is {n}% of the {read} where both sides could be read, not of all streets.",
+  "el": "Είναι το {n}% των {read} όπου διαβάστηκαν και οι δύο πλευρές, όχι όλων των δρόμων."
+ },
+ "brief.few": {
+  "en": "Both sides could be read on only {read}, too little to give a share.",
+  "el": "Και οι δύο πλευρές διαβάστηκαν μόνο σε {read}, πολύ λίγα για να δοθεί ποσοστό."
+ },
+ "brief.basis": {
+  "en": "Both sides read on {read} of {all}. Unknown: {unknown}.",
+  "el": "Διαβάστηκαν και οι δύο πλευρές σε {read} από {all}. Άγνωστα: {unknown}."
+ },
+ "brief.basis_sides": {
+  "en": "Each side of a street counts separately. Read: {read} of {all}. Unknown: {unknown}, with or without a sidewalk.",
+  "el": "Κάθε πλευρά του δρόμου μετρά χωριστά. Διαβάστηκαν {read} από {all}. Άγνωστα: {unknown}, με ή χωρίς πεζοδρόμιο."
+ },
+ "brief.obstacles_basis": {
+  "en": "One reading for each side of a block, at its narrowest obstacle. A reading of 1.5 m or more says nothing about the rest of the block.",
+  "el": "Μία μέτρηση για κάθε πλευρά τετραγώνου, στο στενότερο εμπόδιο. Μια μέτρηση από 1,5 μ. και πάνω δεν λέει τίποτα για το υπόλοιπο τετράγωνο."
+ },
+ "brief.drawn": {
+  "en": "Measured for this map on a municipal drawing, not on the street",
+  "el": "Μετρήθηκε για αυτόν τον χάρτη σε σχέδιο του δήμου, όχι στον δρόμο"
+ },
+ "brief.vague": {
+  "en": "This source has no class that ends at 1.5 m, so the limit here is {limit} m. A sidewalk in its class {w} may or may not reach 1.5 m.",
+  "el": "Αυτή η πηγή δεν έχει κατηγορία που να τελειώνει στο 1,5 μ., γι’ αυτό το όριο εδώ είναι {limit} μ. Ένα πεζοδρόμιο της κατηγορίας {w} μπορεί να φτάνει ή να μη φτάνει το 1,5 μ."
+ },
+ "brief.whole": {
+  "en": "<b>The shares describe only the streets that could be read.</b> The unknown streets may be better or worse. Pedestrian streets and steps are left out.",
+  "el": "<b>Τα ποσοστά αφορούν μόνο τους δρόμους που διαβάστηκαν.</b> Οι άγνωστοι δρόμοι μπορεί να είναι καλύτεροι ή χειρότεροι. Οι πεζόδρομοι και τα σκαλοπάτια δεν μετρούν."
+ },
+ "brief.how": {
+  "en": "How the widths were found:",
+  "el": "Πώς βρέθηκαν τα πλάτη:"
+ },
+ "brief.nothing": {
+  "en": "On {n} of them, nothing is left there.",
+  "el": "Σε {n} από αυτά δεν μένει εκεί καθόλου χώρος."
+ },
+ "brief.narrow_zero": {
+  "en": "On no street that could be read do both sides have a sidewalk {w} or none at all.",
+  "el": "Σε κανέναν δρόμο που διαβάστηκε δεν έχουν και οι δύο πλευρές πεζοδρόμιο {w} ή καθόλου πεζοδρόμιο."
+ },
+ "brief.none_zero": {
+  "en": "No street that could be read lacks a sidewalk on both sides. Some lack it on one side.",
+  "el": "Κανένας δρόμος που διαβάστηκε δεν είναι χωρίς πεζοδρόμιο και στις δύο πλευρές. Σε κάποιους λείπει από τη μία."
+ },
+ "brief.share_small": {
+  "en": "That is less than 1% of the {read} where both sides could be read, not of all streets.",
+  "el": "Είναι λιγότερο από το 1% των {read} όπου διαβάστηκαν και οι δύο πλευρές, όχι όλων των δρόμων."
+ },
+ "brief.clear": {
+  "en": "<b>These widths are not clear passage.</b> A sidewalk under 1.5 m cannot leave the 1.50 m that the rule asks for. A wider one may not either, because nobody measured the space free of poles, trees and steps along a whole street. So no street here is shown to meet the rule.",
+  "el": "<b>Αυτά τα πλάτη δεν είναι η ελεύθερη ζώνη όδευσης.</b> Ένα πεζοδρόμιο κάτω από 1,5 μ. δεν μπορεί να αφήσει το 1,50 μ. που ζητά ο κανόνας. Ένα φαρδύτερο ίσως επίσης να μην το αφήνει, γιατί κανείς δεν μέτρησε τον χώρο χωρίς στύλους, δέντρα και σκαλοπάτια σε όλο το μήκος ενός δρόμου. Άρα για κανέναν δρόμο εδώ δεν προκύπτει ότι τηρεί τον κανόνα."
+ }
+}
