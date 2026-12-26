@@ -4,7 +4,7 @@ Also writes worker/segment-ids.json, so that a report about a stretch that does 
 worker/miss-places.json with the only names that worker/misses.ts may count.
 """
 import html, json, os, re, shutil, sys
-import build_open_data, town_files
+import build_open_data, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 from pyproj import Transformer
 from shapely.geometry import LineString
@@ -22,10 +22,10 @@ def packed(x):
             q=max(getattr(q,'geoms',[q]),key=lambda a:a.length)
             if not q.is_empty: p['x'+k[0]]=[[round(v,6) for v in g(*c)] for c in q.simplify(.2).coords]
     return p
-def save(name,rows):
-    with open(f'{OUT}/{name}','w',encoding='utf8') as f:f.write('[\n'+',\n'.join(json.dumps(p,ensure_ascii=False,separators=(',',':')) for p in rows)+'\n]')
+def save(name,x):
+    with open(f'{OUT}/{name}','w',encoding='utf8') as f:json.dump(x,f,ensure_ascii=False,separators=(',',':'))
 def load(name):return json.load(open(f'{DATA}/{name}.geojson',encoding='utf8'))['features']
-S=load('segments');save('segments.json',map(packed,S));known=[x['properties']['id'] for x in S]
+S=load('segments');save('segments.json',pack.rows([packed(x) for x in S]));known=[x['properties']['id'] for x in S]
 
 def spot(x):
     """Where the page marks it. A ramp drawn as a line round a corner gets one mark, at the middle of the line."""
@@ -38,7 +38,7 @@ for t in towns.values():
     F=load(t['file']);known+=[x['properties']['id'] for x in F];where={};A=load(t['access']) if 'access' in t else []
     for part in t.get('parts') or [None]:
         rows=[x for x in F if part is None or x['properties']['district']==part]
-        save(t['file']+(f'-{part}' if part else '')+'.json',map(packed,rows))
+        save(t['file']+(f'-{part}' if part else '')+'.json',pack.rows([packed(x) for x in rows]))
         if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
         for x in rows:
             if part and x['properties'].get('street_name'):where.setdefault(x['properties']['street_name'],{}).setdefault(part)
@@ -49,15 +49,18 @@ for t in towns.values():
     if 'places' in t:shutil.copyfile(f"{DATA}/places/{t['file']}.json",f"{OUT}/{t['places']}.json")      # loaded with the view "Fix first", and never joined to the widths here
     if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
-# every text is in text.json or in the file of a town: the page carries it in both languages, and starts out in English for readers without scripts
-T=town_files.texts(DATA,PAGE);page=town_files.page(DATA,PAGE)
-head,script=page.split('<script>',1)
+# every text is in text.json or in the file of a town, in both languages. The page carries those that every visitor needs, and starts out in English for readers without scripts
+T=town_files.texts(DATA,PAGE);page,about=town_files.split(DATA,PAGE)
+for t,x in about.items():save(f'about-{t}.json',x)
+head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
-text=json.dumps({k:v for k,v in T.items() if not k.startswith('open.')},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+own={k for x in about.values() for k in x['text']}       # these come with the town
+text=json.dumps({k:v for k,v in T.items() if not k.startswith('open.') and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')
+save('base.json',pack.shapes(json.load(open(f'{PAGE}/base.json',encoding='utf8'))))
 
 for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'footpaths.geojson', 'places.json'):
     shutil.copyfile(f'{DATA}/{name}', f'{OUT}/{name}')
