@@ -160,7 +160,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="share.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),1)}):c[0]=='≥'?T('width.from',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
+const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),c.length>4?2:1)}):c[0]=='≥'?T('width.from',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
 const inClass=w=>w==null?null:w==0?'none':w<1?'<1.0':w<1.5?'1.0-1.5':w<=2.1?'1.5-2.1':w<=3?'2.1-3.0':'>3.0'; // a width measured in metres is coloured by the class it falls in
 const exact=(p,d)=>[p[`survey_sidewalk_${d}_min_m`],p[`survey_sidewalk_${d}_max_m`]]; // the narrowest and the widest point, and the narrowest gives the colour
 const sd=p=>['left','right'].map(d=>p[`survey_sidewalk_${d}_class_m`]??(exact(p,d)[0]===0&&exact(p,d)[1]?'<1.0':inClass(p[`outline_sidewalk_${d}_width_m`]??p[`basemap_sidewalk_${d}_m`]??exact(p,d)[0]))); // a sidewalk that is missing only in places is not "none"
@@ -184,6 +184,7 @@ const WALK={range:M.walk,metre:[['w0','none',['none']],['w1','under_1',['<1.0']]
  letters:[['w0','none',['none']],['w1','under_0.8',['<0.8']],['w2','0.8_to_1.5',['0.8-1.5']],['w4','over_1.5',['>1.5']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]]}; // some surveys use other classes
 const NARROW={metre:['none','<1.0'],half:['none','<1.0','1.0-1.5'],access:['none','<1.5'],enough:['none','<1.5'],letters:['none','<0.8','0.8-1.5'],outline:['<1.0','1.0-1.5'],exact:['none','<1.0','1.0-1.5']}; // what the headline counts
 WALK.measured=M.walk;NARROW.measured=NARROW.exact; // a survey that gives metres is coloured like the outlines
+WALK.wide=[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w3','1.5_to_2.05',['1.5-2.05']],['w4','over_2.05',['>2.05']],['unknown','unknown',['?']]];NARROW.wide=NARROW.access; // the classes of the plan of Serres
 const outlined=p=>town(p.settlement).walk_classes=='outline',onFoot=p=>p.survey_pedestrian_street||p.survey_steps||outlined(p)&&['pedestrian','steps'].includes(p.road_class);
 const ACCESS={crete:M.steps,athens:[['w0','ramps_none',['ramps_none']],['w2','ramps_one',['ramps_one_end']],['w4','ramps_both',['ramps_both_ends']],['unknown','ramps_unknown',['?','ramps_unknown']],['w1','ramp_poor',['ramp_poor','ramp_works'],'pt'],['ped','ramp_good',['ramp_good'],'pt']],
  chania:[['w1','ramp_not_adequate',['ramp_not_adequate'],'pt'],['ped','ramp_adequate',['ramp_adequate'],'pt'],['unknown','unknown',['?']]]}; // Chania's source rates its ramps and draws nothing else
