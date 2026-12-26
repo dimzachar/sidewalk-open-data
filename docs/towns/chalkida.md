@@ -1,0 +1,15 @@
+# Chalkida
+
+`python scripts/build_picture_towns.py <cache_dir> data chalkida` reads figure 18 of the [mobility plan, stage 2](https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf), PDF page 66. It is a picture on top of OpenStreetMap, with one line per side of a street: over 1.5 m, under 1.5 m, or no sidewalk. How a picture is placed and read is explained for [Rafina, Acharnes and Elefsina](rafina-acharnes-elefsina.md).
+
+- 33.7 km of streets in the centre. 82% of the street sides have a class: 27.2% over 1.5 m, 63.5% under, 9.2% without a sidewalk. The plan's text (PDF page 64) says about 30% are wide enough.
+- The picture lies 0.7 m (median) off today's streets, with 28 of 30 blocks fitting. The two lines of a street stand about 5 m to each side of its middle, on both sides alike.
+- On a map drawn on the same streets with made-up classes, stored at the same size with loss of quality, 99.8% of the readings were right. That map is cleaner than the real one, so it is a best case.
+- The map's legend says "> 1.5 m". It is stored as `≥1.5`, the class the site already has.
+- The text calls 1.5 m the least clear width, but the map does not say how obstacles were counted. It is stored as a sidewalk class, never as clear passage.
+- `survey_date` is blank. The plan gives no day for the sidewalks: its traffic counts are from 29 September to 2 October 2020 and its parking counts from 4 and 5 November 2020, in the area where the sidewalks were surveyed (PDF pages 20, 40 and 52).
+- Some lines in the picture run around squares, along the seafront and into yards, where there is no street to join them to. They are left out. On Eleftheriou Venizelou each carriageway has a sidewalk on one side only, and the side towards the other carriageway is blank.
+
+## Terms
+
+Municipality of Chalkida, mobility plan, stage 2. Neither the site nor the plan states reuse terms. Only the width classes are taken, with credit. Streets: © OpenStreetMap contributors, ODbL.

@@ -720,7 +720,7 @@
   "municipality_el": "Δάφνη-Υμηττός",
   "regional_unit": "Central Athens",
   "population_2021": 33850,
-  "status": "official data found, reuse not allowed",
+  "status": "ready",
   "sources": [
    {
     "title": "Mobility plan, stage A",
@@ -731,11 +731,11 @@
      "street",
      "sidewalk"
     ],
-    "form": "text",
+    "form": "data",
     "date": "2021-02",
     "terms": "https://www.dafni-ymittos.gov.gr/oroi-chrisis/ : the content may not be changed, sold or exploited; one personal copy is allowed",
     "checked": "opened",
-    "note": "Appendix II is a table of street sections: from, to, length, street width, side, sidewalk width in metres and condition. Best measured source in Attica that is not on the map."
+    "note": "Appendix II is a table of street sections: from, to, length, street width, side, sidewalk width in metres and condition. On the map since 2026-12-26: 881 of 1,187 sections, 56 km."
    },
    {
     "title": "Mobility plan, stage A: maps",
@@ -1277,7 +1277,7 @@
   "municipality_el": "Λυκόβρυση-Πεύκη",
   "regional_unit": "North Athens",
   "population_2021": 30996,
-  "status": "to open",
+  "status": "ready",
   "sources": [
    {
     "title": "Mobility plan, map Χ.4 «ΓΕΩΜΕΤΡΙΚΑ ΧΑΡΑΚΤΗΡΙΣΤΙΚΑ ΟΔΩΝ», sheet 1 of 2, 1:2500",
@@ -1288,11 +1288,11 @@
      "carriageway",
      "sidewalk"
     ],
-    "form": "unknown",
+    "form": "vector",
     "date": "2022-11",
-    "terms": "none found; the site's footer says only © 2026 likovrisipefki.gr",
-    "checked": "page read",
-    "note": "Carriageway width in metres, printed per street. Sidewalk width as a class: Α zero or up to 0.80 m, Β 0.80 to 1.50 m, Γ over 1.50 m. Also islands, parking lanes and pedestrian streets. By Α.&Ι. Πρέσβελος & ΣΙΑ ΟΕ with ΙΡΙΣ ΟΕ. File not opened here, so vector or picture is not known."
+    "terms": "none found; the site's footer says only © 2026 likovrisipefki.gr. Use with credit approved by the project owner on 2026-12-26",
+    "checked": "opened",
+    "note": "CAD drawing with text. One cross-section per block: carriageway width in metres and a sidewalk class per side (none, up to 0.80 m, 0.80 to 1.50 m, over 1.50 m). Also islands, parking lanes and pedestrian streets. By Α.&Ι. Πρέσβελος & ΣΙΑ ΟΕ with ΙΡΙΣ ΟΕ."
    },
    {
     "title": "Mobility plan, map Χ.4 «ΓΕΩΜΕΤΡΙΚΑ ΧΑΡΑΚΤΗΡΙΣΤΙΚΑ ΟΔΩΝ», sheet 2 of 2, 1:2500",
@@ -1303,11 +1303,11 @@
      "carriageway",
      "sidewalk"
     ],
-    "form": "unknown",
+    "form": "vector",
     "date": "2022-11",
-    "terms": "none found; the site's footer says only © 2026 likovrisipefki.gr",
-    "checked": "page read",
-    "note": "Carriageway width in metres, printed per street. Sidewalk width as a class: Α zero or up to 0.80 m, Β 0.80 to 1.50 m, Γ over 1.50 m. Also islands, parking lanes and pedestrian streets. By Α.&Ι. Πρέσβελος & ΣΙΑ ΟΕ with ΙΡΙΣ ΟΕ. File not opened here, so vector or picture is not known."
+    "terms": "none found; the site's footer says only © 2026 likovrisipefki.gr. Use with credit approved by the project owner on 2026-12-26",
+    "checked": "opened",
+    "note": "CAD drawing with text. One cross-section per block: carriageway width in metres and a sidewalk class per side (none, up to 0.80 m, 0.80 to 1.50 m, over 1.50 m). Also islands, parking lanes and pedestrian streets. By Α.&Ι. Πρέσβελος & ΣΙΑ ΟΕ with ΙΡΙΣ ΟΕ."
    }
   ],
   "looked_at": [
@@ -1317,10 +1317,7 @@
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
   ],
-  "needs_host": [
-   "likovrisipefki.gr",
-   "www.likovrisipefki.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {

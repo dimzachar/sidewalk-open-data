@@ -28,12 +28,14 @@ COVER, AGREE, FEWEST = .5, .7, 3 # share of the places that must show a colour, 
 
 def pixels(xy, A): return (np.asarray(xy) - A[2]) @ np.linalg.inv(A[:2]) * [1, -1]
 
-def align(rgb, colours, skip, streets, start, block, reach, rounds=5, half=HALF, ground=True):
+def align(rgb, colours, skip, streets, start, block, reach, rounds=5, half=HALF, ground=True, light=251):
     """Shift each block of the picture until its roads lie on the streets, then fit one matrix through all blocks. Blocks that disagree are left out.
-    ground: whether the white streets under the lines help to place it. False for a map on an aerial photo, where white is roofs."""
+    half: half the distance between the two lines of a street, in metres. Too small, and a block can settle on one of the lines.
+    ground: whether the white streets under the lines help to place it. False for a map on an aerial photo, where white is roofs.
+    light: how bright a pixel must be to count as such a street. Lower for a picture whose street map is dimmed."""
     H, W = rgb.shape[:2]
     road = trace_picture.classify(rgb, colours)[1]
-    if ground: road = road | (rgb.min(-1) >= 251)
+    if ground: road = road | (rgb.min(-1) >= light)
     road = road.astype(np.float32)
     for x0, y0, x1, y1 in skip: road[y0:y1, x0:x1] = 0
     road -= ndimage.uniform_filter(road, 61)
