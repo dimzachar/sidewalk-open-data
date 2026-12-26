@@ -493,7 +493,7 @@
   "municipality_el": "Χαλκιδέων",
   "regional_unit": "Evia",
   "population_2021": 108313,
-  "status": "to open",
+  "status": "picture",
   "sources": [
    {
     "title": "Mobility plan, action plan",
@@ -505,21 +505,21 @@
     "date": null,
     "terms": "none found",
     "checked": "page read",
-    "note": "Width targets only. It cites deliverable 2, existing conditions, which was not found online."
+    "note": "Width targets only. The existing widths are in stage 2, below."
    },
    {
     "title": "Mobility plan, stage 2: existing conditions, figure 18, sidewalk widths in central Chalkida",
     "url": "https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf",
-    "page": "63, 65",
+    "page": "66 (PDF)",
     "kind": "mobility plan",
     "covers": [
      "sidewalk"
     ],
-    "form": "unknown",
+    "form": "picture",
     "date": null,
     "terms": "none found",
-    "checked": "page read",
-    "note": "The text says that sidewalk widths were surveyed in the centre and that about 30% have at least 1.5 m clear. Figure 18 is a map of the widths. Whether it is a drawing or a picture was not seen, because the file could not be downloaded. The drawings A-1 to A-9 it cites are not on the page."
+    "checked": "opened",
+    "note": "One line per side, 1787 x 1263 pixels: over 1.5 m, under 1.5 m, no sidewalk. The text on page 64 says about 30% are wide enough. The drawings A-1 to A-9 it cites are not on the page. On the map since 2026-12-26, read with scripts/build_picture_towns.py."
    }
   ],
   "looked_at": [
@@ -530,9 +530,7 @@
    "https://dimoschalkideon.gr/schedio-viosimis-astikis-kinitikotitas-dimoy-chalkideon/ (all stages of the mobility plan)",
    "second search: Χαλκιδέων ΣΒΑΚ παραδοτέο Π2; ΣΒΑΚ τελικό σχέδιο pdf; Χαλκιδέων ΣΑΠ; Χαλκίδα gis ρυμοτομικό"
   ],
-  "needs_host": [
-   "dimoschalkideon.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
@@ -637,12 +635,10 @@
    "search: ΣΒΑΚ Ηγουμενίτσας (a study of the 6th planning unit appeared, not read)",
    "igoumenitsa.gr: strategic study of the 6th planning unit, 2025 (whole text read, no widths)",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
-   "https://igoumenitsa.gr/sbak/ (offers the final mobility plan with technical report and drawings; the link could not be read and the site could not be opened)",
-   "second search: Ηγουμενίτσας ΣΒΑΚ παραδοτέο πλάτος οδοστρώματος; ΣΒΑΚ τεχνική έκθεση σχέδια pdf"
+   "second search: Ηγουμενίτσας ΣΒΑΚ παραδοτέο πλάτος οδοστρώματος; ΣΒΑΚ τεχνική έκθεση σχέδια pdf",
+   "https://igoumenitsa.gr/sbak/ (offers the final mobility plan with technical report and drawings; the site refuses automated reading, so a person has to download them)"
   ],
-  "needs_host": [
-   "igoumenitsa.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {
