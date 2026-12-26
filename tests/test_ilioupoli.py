@@ -21,7 +21,7 @@ def test_a_class_with_an_upper_end_has_no_lower_one():
     assert build_open_data.ends('≤0.6') == (None, .6) and build_open_data.ends('≥3.7') == (3.7, None)
 
 def test_a_visitor_opens_the_town(visit):
-    page = TOWN.visit(visit, TOWN.share(WALKS, '≤0.6', '0.65-1.5'))
+    page = TOWN.visit(visit, TOWN.narrow('≤0.6', '0.65-1.5'))
     assert 'Up to 0.6 m' in page.inner_text('#keys') and 'usually block people' in page.inner_text('#about-ilioupoli')
     assert 'NaN' not in page.inner_text('#card') and 'obility plan' in page.inner_text('#card')
 

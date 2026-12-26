@@ -720,5 +720,94 @@
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Zitsa",
+  "municipality_el": "Ζίτσας",
+  "regional_unit": "Ioannina",
+  "population_2021": null,
+  "status": "official data found, reuse not allowed",
+  "sources": [
+   {
+    "title": "Traffic study of Eleousa, phase C: traffic organisation plan, sheet C-02",
+    "url": "https://www.zitsa.gov.gr/files/kikloforiaki_meleti/C_FASI_KIKLOFORIAKI_MELETI.pdf",
+    "page": "2",
+    "kind": "other study",
+    "covers": [
+     "planned street",
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "2021-07",
+    "terms": "site terms (https://www.zitsa.gov.gr/terms): no modification, reproduction or public display, and no public or commercial use",
+    "checked": "opened",
+    "note": "Drawing at 1:2000 with a coordinate grid and named layers, so distances can be measured. The street lines of the city plan (layer ΠΕ-ΡΓ, old settlement ΠΕ-ΟΡΓ) give planned street widths. Layer ΥΚ-ΠΕΖΟΔΡΟΜΙΑ holds outlines of sidewalks on the main streets. The legend does not explain it; the prefix probably means existing conditions. The base map was drawn from aerial photographs, not surveyed on the street. Eleousa only."
+   },
+   {
+    "title": "Traffic study of Eleousa, phase B: technical report",
+    "url": "https://www.zitsa.gov.gr/files/kikloforiaki_meleti/B_FASI_TECHNIKI_EKTHESI.pdf",
+    "page": "3 to 8",
+    "kind": "other study",
+    "covers": [],
+    "form": "text",
+    "date": "2021",
+    "terms": "site terms (https://www.zitsa.gov.gr/terms): no modification, reproduction or public display, and no public or commercial use",
+    "checked": "opened",
+    "note": "Proposed cross-sections by class of street, and how the base map was made. No list of streets with widths."
+   }
+  ],
+  "looked_at": [
+   "second search: accessibility plan, only the call to a public consultation is online",
+   "second search: https://www.zitsa.gov.gr links a municipal map at https://zitsa.gis4smart.city, not opened",
+   "data.europa.eu: all datasets that name the municipality, none with streets or widths"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Alonissos",
+  "municipality_el": "Αλοννήσου",
+  "regional_unit": "Sporades",
+  "population_2021": null,
+  "status": "summary only",
+  "sources": [
+   {
+    "title": "Mobility plan, stage 2: existing conditions",
+    "url": "https://alonissos.gov.gr/sbak/images/%CE%A32.pdf",
+    "page": "63 to 65 (carriageway), 138, 139 (sidewalk)",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "text",
+    "date": null,
+    "terms": "none stated on the page",
+    "checked": "opened",
+    "note": "Lengths by width class for the main roads and for Patitiri. Main roads: 88.3% of the length has sidewalks under 1.5 m, in a table that does not list missing ones apart. The street by street map A-2 that the text refers to is not in the file and not on the site."
+   }
+  ],
+  "looked_at": [
+   "second search: all 21 files of https://alonissos.gov.gr/sbak/index.html by name, and the stage 2 to 5 reports, both presentations and the action plan map opened: map A-2 is in none of them",
+   "data.europa.eu: all datasets that name the municipality, none with streets or widths"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
+ },
+ {
+  "municipality": "Mouzaki",
+  "municipality_el": "Μουζακίου",
+  "regional_unit": "Karditsa",
+  "population_2021": null,
+  "status": "nothing found",
+  "sources": [],
+  "looked_at": [
+   "accessibility plan for consultation, https://www.mouzaki.gr/docs/np/diavoulefsi/sap.pdf: 10 pages, no widths",
+   "second search: every page of www.mouzaki.gr found for accessibility, mobility and charging plans",
+   "the full accessibility plan is announced as finished (https://www.mouzaki.gr/index.php/blog/4203-sxedio-astikis-prosvasimotitas-dimou-mouzakiou), only a press release is attached",
+   "data.europa.eu: all datasets that name the municipality, none with streets or widths"
+  ],
+  "needs_host": [],
+  "checked_on": "2026-12-26"
  }
 ]

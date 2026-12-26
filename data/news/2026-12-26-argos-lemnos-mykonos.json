@@ -1,0 +1,10 @@
+{
+ "kind": "town",
+ "towns": [
+  "argos",
+  "lemnos",
+  "mykonos"
+ ],
+ "en": "Road widths. The sidewalks of these places are not known yet.",
+ "el": "Πλάτη οδοστρώματος. Τα πεζοδρόμια σε αυτά τα μέρη δεν είναι ακόμη γνωστά."
+}

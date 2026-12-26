@@ -14,16 +14,20 @@ class Town:
         self.name = name; self.file = json.loads((ROOT / f'data/towns/{name}.json').read_text(encoding='utf8'))
         self.features = json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']; self.rows = [f['properties'] for f in self.features]
 
-    def metres(self, columns, street=None):
+    def metres(self, columns, street=None, rows=None):
         m = Counter()
-        for p in self.rows:
+        for p in self.rows if rows is None else rows:
             if street in (None, p['street_name']):
                 for k in columns: m[p[k]] += p['length_m']
         return m
 
-    def share(self, columns, *classes):
-        m = self.metres(columns); del m[None]
+    def share(self, columns, *classes, rows=None):
+        m = self.metres(columns, rows=rows); del m[None]
         return 100 * sum(m[c] for c in classes) / sum(m.values())
+
+    def narrow(self, *classes):
+        """The share in a headline about sidewalks, which leaves out pedestrian streets and steps, as the page says under it."""
+        return self.share(WALKS, *classes, rows=[p for p in self.rows if p['road_class'] not in ('pedestrian', 'steps')])
 
     def main_class(self, columns, street):
         m = self.metres(columns, street); del m[None]

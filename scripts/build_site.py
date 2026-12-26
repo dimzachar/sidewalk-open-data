@@ -1,9 +1,10 @@
 """Build the published site: the page from site/ plus its data files made from the dataset.
 Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replaces out_dir)
-Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
+Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, worker/town-pages.json, and
+worker/miss-places.json with the only names that worker/misses.ts may count.
 """
 import html, json, multiprocessing, os, re, shutil, sys
-import build_compare, build_coverage, build_open_data, build_search, build_space, build_walk, near_ramps, pack, town_files
+import build_compare, build_coverage, build_news, build_open_data, build_search, build_walk, near_ramps, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
@@ -65,10 +66,11 @@ with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=i.read().split('*/\
 assert loader.count('__FEATURES__')==1
 with open(f'{OUT}/features.js','w',encoding='utf8') as o:o.write(loader.replace('__FEATURES__',json.dumps({n:f for n,(f,_) in features.items()},ensure_ascii=False,separators=(',',':'))))
 for n,(_,x) in features.items():save(f'features/{n}.json',x)
+for k in [k for k in T if k.startswith('space.') and k!='space.link']:del T[k]      # for the page of build_space.py only
 # the lists under the map take their texts from a file of their own when the first is opened; only their titles are in the page
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
-text=json.dumps({k:v for k,v in T.items() if k not in later and (k in('compare.link','coverage.link','space.link') or not k.startswith(('open.','compare.','coverage.','preview.','near-ramps.','space.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if k not in later and (k in('compare.link','coverage.link','news.link') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
@@ -102,8 +104,14 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.js
     json.dump(town_files.pages(DATA), f)      # what the nightly checks open
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
+greece=town_files.municipalities(DATA)
+with open(f'{OUT}/greece-towns.json','w',encoding='utf8') as f:json.dump(greece,f,ensure_ascii=False,separators=(',',':'))      # what site/misses.js knows a missing town by
+with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.json'), 'w') as f:
+    json.dump({'municipalities':list(greece),'towns':list(towns)}, f)
 open_data.join()
 if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
-build_space.build(DATA, PAGE, OUT)          # the page that shows how streets are shared between road and sidewalk
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
+build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new
 build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are here, and why the others are not
+import build_space
+build_space.build(DATA, PAGE, OUT)          # the page that shows how streets are shared between road and sidewalk
