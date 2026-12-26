@@ -69,7 +69,7 @@ def test_every_value_in_the_data_has_a_text():
 def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     html = set(re.findall(r'data-t(?:-[a-z-]+)?="([^"$]+)"', SCRIPTS))
     assert not (html | set(re.findall(r"\b(?:T|say)\('([^']+)'[,)]", SCRIPTS))) - set(TEXT)
-    starts = tuple(re.findall(r"'([a-z_.]+\.)'\+", SCRIPTS)) + ('key.', 'open.')     # T('start.'+value); test_open_data.py looks after open.
+    starts = tuple(re.findall(r"'([a-z_.]+\.)'\+", SCRIPTS)) + ('key.', 'open.', 'preview.')     # T('start.'+value); test_open_data.py looks after open., test_share.py after preview.
     assert [k for k in TEXT if k not in html and f"'{k}'" not in SCRIPTS and not k.startswith(starts)] == []
 
 def test_the_page_itself_holds_no_text():

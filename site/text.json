@@ -596,6 +596,141 @@
  "card.unnamed": {
   "en": "Unnamed street",
   "el": "Δρόμος χωρίς όνομα"},
+ "street.share": {
+  "en": "Share this street",
+  "el": "Κοινοποίηση αυτού του δρόμου"},
+ "street.link": {
+  "en": "Link to this street",
+  "el": "Σύνδεσμος προς αυτόν τον δρόμο"},
+ "street.copy": {
+  "en": "Copy",
+  "el": "Αντιγραφή"},
+ "street.copied": {
+  "en": "Link copied.",
+  "el": "Ο σύνδεσμος αντιγράφηκε."},
+ "street.copy_by_hand": {
+  "en": "The link is selected. Copy it from here.",
+  "el": "Ο σύνδεσμος είναι επιλεγμένος. Αντιγράψτε τον από εδώ."},
+ "street.drawing": {
+  "en": "Drawing the picture…",
+  "el": "Σχεδιάζεται η εικόνα…"},
+ "street.failed": {
+  "en": "The picture could not be made. The link works.",
+  "el": "Η εικόνα δεν δημιουργήθηκε. Ο σύνδεσμος λειτουργεί."},
+ "street.send": {
+  "en": "Send picture and link",
+  "el": "Αποστολή εικόνας και συνδέσμου"},
+ "street.not_sent": {
+  "en": "It was not sent. Save the picture and send it yourself.",
+  "el": "Δεν στάλθηκε. Αποθηκεύστε την εικόνα και στείλτε την εσείς."},
+ "street.save": {
+  "en": "Save picture",
+  "el": "Αποθήκευση εικόνας"},
+ "street.gone": {
+  "en": "The street of this link is no longer on the map. This is its town.",
+  "el": "Ο δρόμος αυτού του συνδέσμου δεν υπάρχει πια στον χάρτη. Αυτή είναι η πόλη του."},
+ "street.planned": {
+  "en": "Planned, not today’s width",
+  "el": "Προβλεπόμενο, όχι σημερινό πλάτος"},
+ "street.whole": {
+  "en": "Whole street, sidewalks included",
+  "el": "Όλος ο δρόμος, μαζί με τα πεζοδρόμια"},
+ "street.unknown": {
+  "en": "unknown",
+  "el": "άγνωστο"},
+ "street.say.none": {
+  "en": "No sidewalk on either side",
+  "el": "Χωρίς πεζοδρόμιο και στις δύο πλευρές"},
+ "street.say.none_one": {
+  "en": "No sidewalk on one side",
+  "el": "Χωρίς πεζοδρόμιο στη μία πλευρά"},
+ "street.say.one_side": {
+  "en": "A sidewalk on one side only",
+  "el": "Πεζοδρόμιο μόνο στη μία πλευρά"},
+ "street.say.blocked": {
+  "en": "An obstacle takes up the whole sidewalk",
+  "el": "Ένα εμπόδιο πιάνει όλο το πεζοδρόμιο"},
+ "street.say.obstacle": {
+  "en": "An obstacle leaves {w} m of sidewalk",
+  "el": "Ένα εμπόδιο αφήνει {w} μ. πεζοδρόμιο"},
+ "street.say.both_under": {
+  "en": "Both sidewalks measure under {w} m",
+  "el": "Και τα δύο πεζοδρόμια είναι κάτω από {w} μ."},
+ "street.say.narrows": {
+  "en": "A sidewalk narrows to {w} m",
+  "el": "Ένα πεζοδρόμιο στενεύει σε {w} μ."},
+ "street.at_obstacle": {
+  "en": "{w} m left at an obstacle",
+  "el": "{w} μ. σε εμπόδιο"},
+ "street.say.one_under": {
+  "en": "One sidewalk measures under {w} m",
+  "el": "Το ένα πεζοδρόμιο είναι κάτω από {w} μ."},
+ "street.say.widths": {
+  "en": "How wide its sidewalks are",
+  "el": "Πόσο φαρδιά είναι τα πεζοδρόμιά του"},
+ "street.say.one_known": {
+  "en": "How wide one of its sidewalks is",
+  "el": "Πόσο φαρδύ είναι το ένα του πεζοδρόμιο"},
+ "street.say.unknown": {
+  "en": "No sidewalk width found",
+  "el": "Δεν βρέθηκε πλάτος πεζοδρομίου"},
+ "street.say.whole": {
+  "en": "How wide the city plan makes it",
+  "el": "Πόσο φαρδύς είναι στο σχέδιο πόλης"},
+ "street.say.planned": {
+  "en": "What is planned for it",
+  "el": "Τι προβλέπεται για αυτόν"},
+ "street.say.pedestrian": {
+  "en": "Pedestrian street",
+  "el": "Πεζόδρομος"},
+ "street.say.steps": {
+  "en": "Steps",
+  "el": "Σκαλοπάτια"},
+ "street.size": {
+  "en": "Person with pram, 0.6 m wide, for size.",
+  "el": "Άτομο με καροτσάκι, πλάτος 0,6 μ., για σύγκριση."},
+ "street.total": {
+  "en": "Total widths, obstacles not counted.",
+  "el": "Συνολικά πλάτη, χωρίς να υπολογίζονται τα εμπόδια."},
+ "street.range": {
+  "en": "Striped: the source gives a range.",
+  "el": "Με ρίγες: η πηγή δίνει εύρος."},
+ "street.not_to_scale": {
+  "en": "“?” is unknown and not to scale.",
+  "el": "Το «?» είναι άγνωστο και όχι σε κλίμακα."},
+ "street.recorded": {
+  "en": "recorded {date}",
+  "el": "καταγραφή {date}"},
+ "street.published": {
+  "en": "published {date}",
+  "el": "δημοσίευση {date}"},
+ "street.undated": {
+  "en": "undated",
+  "el": "χωρίς ημερομηνία"},
+ "street.no_source": {
+  "en": "No source with a width was found.",
+  "el": "Δεν βρέθηκε πηγή με πλάτος."},
+ "street.osm": {
+  "en": "Streets: © OpenStreetMap contributors",
+  "el": "Δρόμοι: © συνεισφέροντες του OpenStreetMap"},
+ "preview.title.today": {
+  "en": "{town}: how wide are the sidewalks?",
+  "el": "{town}: πόσο φαρδιά είναι τα πεζοδρόμια;"},
+ "preview.title.planned": {
+  "en": "{town}: how wide does the city plan make the streets?",
+  "el": "{town}: πόσο φαρδιούς θέλει τους δρόμους το σχέδιο πόλης;"},
+ "preview.text.today": {
+  "en": "Street and sidewalk widths, street by street, each with its source.",
+  "el": "Πλάτη δρόμων και πεζοδρομίων, δρόμο προς δρόμο, το καθένα με την πηγή του."},
+ "preview.text.planned": {
+  "en": "Planned street widths, street by street, with their source. Not today’s widths.",
+  "el": "Προβλεπόμενα πλάτη δρόμων, δρόμο προς δρόμο, με την πηγή τους. Όχι τα σημερινά."},
+ "preview.site": {
+  "en": "How wide is your sidewalk?",
+  "el": "Πόσο φαρδύ είναι το πεζοδρόμιό σου;"},
+ "preview.open": {
+  "en": "Open the map",
+  "el": "Άνοιγμα του χάρτη"},
  "card.stretch": {
   "en": "{n} m stretch",
   "el": "τμήμα {n} μ."},

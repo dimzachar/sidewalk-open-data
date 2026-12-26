@@ -16,7 +16,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/footpaths.geojson` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
-| `site/` | The map page. `text.json` holds the text that towns share, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, `summary.js` the town summaries and what is printed, and `towns.js` the town search and the map of Greece |
+| `site/` | The map page. `text.json` holds the text that towns share, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, `summary.js` the town summaries and what is printed, `share.js` the link to a street and its picture, and `towns.js` the town search and the map of Greece |
 | `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
 | `docs/towns/`, `docs/planned-widths.md` | A page about each town, and one for what towns with only planned widths share |
 | `docs/mcp.md` | How to ask the data from Claude or from a program, with an example for a block in Athens |
@@ -203,6 +203,17 @@ The page scores a stretch as `need_level` plus 2 for a school, 2 for a health se
 - The five streets to look at first come from the ranking above, with every reason switched on.
 - A sidewalk under 1.5 m in total cannot meet the 1.50 m rule. The summary never says that a street meets it.
 - Repair costs are left out, because no source here gives them.
+
+## Sharing a street
+
+"Share this street" on a street's card gives a link to it and a picture of it, drawn to scale. Both are made in the visitor's browser by `site/share.js`, from the files of the [open dataset](#one-open-dataset), so a new town needs nothing for it.
+
+- The link is `/<town>?street=<id>&at=<lat>,<lon>`, and `&part=<n>` in a town with parts. `/<town>` is a small static page with the town's title for social apps, which leads on to `/#<town>-<part>/<id>/<lat>,<lon>`. Apps do not see what follows a `#`. The page is a file, so opening a link never starts the Worker.
+- A rebuild of a town can give a stretch another id. So an id counts only within 60 m of the place in the link. Otherwise the nearest stretch opens, and with none near, the town.
+- The town pages have no `og:url`: Facebook would send everybody there instead of to the street. All previews share `site/share.png`, drawn by `scripts/draw_preview.py`.
+- The picture is of one stretch and uses one width for each part: a study before a survey, and a survey before outlines. OpenStreetMap widths and estimates are never drawn. Planned widths are used only where nothing is known about today, and are marked as planned.
+- An unknown part is a dashed box with "?". A range is solid up to its lower end and striped to its upper end. The source and its date are always in the picture.
+- The person with a pram is there for size. They stand on the narrower sidewalk only where every reading is at least 0.9 m, and otherwise in the road beside it. The picture never says that a street can be passed.
 
 ## Walking routes
 
