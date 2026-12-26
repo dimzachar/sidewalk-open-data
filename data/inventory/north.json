@@ -927,21 +927,21 @@
   "municipality_el": "Φλώρινα",
   "regional_unit": "Florina",
   "population_2021": 29611,
-  "status": "to open",
+  "status": "picture",
   "sources": [
    {
     "title": "Charging point plan, Π1.Α, figure 14: sidewalk width in the centre",
-    "url": "https://cityoflorina.gr/florina_uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf",
+    "url": "https://cityoflorina.gr/wp-content/uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf",
     "page": "50",
     "kind": "other study",
     "covers": [
      "sidewalk"
     ],
-    "form": "unknown",
-    "date": "2021-10",
-    "terms": "none found",
-    "checked": "page read",
-    "note": "Map of the gross sidewalk width in the town centre, taken from an earlier traffic study. No figures in the text. The date is the upload folder's. File not opened here."
+    "form": "picture",
+    "date": "2021-09",
+    "terms": "none found. Use with credit approved by the project owner on 2026-12-26",
+    "checked": "opened",
+    "note": "Map of the gross sidewalk width in the town centre, five classes, one coloured line per side, 1501 pixels wide, taken from an earlier traffic study whose survey date is not stated. On the map since 2026-12-26, read with scripts/build_florina.py."
    }
   ],
   "looked_at": [
@@ -951,9 +951,7 @@
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): 102 blocks, mostly outlines of single decrees, not enough for planned widths"
   ],
-  "needs_host": [
-   "cityoflorina.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-26"
  },
  {

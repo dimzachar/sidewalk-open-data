@@ -1,0 +1,130 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Florina",
+  "el": "της Φλώρινας"
+ },
+ "map": {
+  "file": "florina",
+  "start": [
+   [
+    40.7801,
+    21.4073
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    40.774,
+    21.396
+   ],
+   [
+    40.786,
+    21.419
+   ]
+  ],
+  "views": [
+   "walk"
+  ],
+  "walk_classes": "half",
+  "surveyed": "undated",
+  "tools": [],
+  "about": "florina",
+  "source": "florina",
+  "download": "florina"
+ },
+ "text": {
+  "area.florina": {
+   "en": "Florina",
+   "el": "Φλώρινα"
+  },
+  "headline.florina": {
+   "en": "In the centre of Florina, {n}% of sidewalks are 1.5 m wide or less, or missing",
+   "el": "Στο κέντρο της Φλώρινας, το {n}% των πεζοδρομίων έχει πλάτος έως 1,5 μ. ή λείπει"
+  },
+  "lead.florina": {
+   "en": "The widths come from a map in the municipality’s charging point plan of September 2021. The plan took it from an earlier traffic study and does not say when the streets were surveyed. It covers the town centre, gives sidewalk widths in classes, and no road widths.",
+   "el": "Τα πλάτη προέρχονται από χάρτη στο Σχέδιο Φόρτισης Ηλεκτρικών Οχημάτων του δήμου, του Σεπτεμβρίου 2021. Το σχέδιο τον πήρε από παλαιότερη κυκλοφοριακή μελέτη και δεν λέει πότε αποτυπώθηκαν οι δρόμοι. Καλύπτει το κέντρο της πόλης, δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος."
+  },
+  "from.florina": {
+   "en": "<b><a href=\"https://cityoflorina.gr/wp-content/uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf\">Charging point plan, Municipality of Florina</a>, deliverable Π.1.α.</b> Figure 14, on PDF page 50, shows the width class of the sidewalk on each side of the streets of the centre. By I. Kougianos and Associates, who name the Florina traffic study as the source of the map. No reuse terms are stated, so the source is credited and only the widths are used.",
+   "el": "<b><a href=\"https://cityoflorina.gr/wp-content/uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf\">Σχέδιο Φόρτισης Ηλεκτρικών Οχημάτων, Δήμος Φλώρινας</a>, παραδοτέο Π.1.α.</b> Η εικόνα 14, στη σελίδα 50 του PDF, δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά των δρόμων του κέντρου. Από την Ι. Κουγιανός και Συνεργάτες Ε.Ε., που αναφέρει ως πηγή του χάρτη την κυκλοφοριακή μελέτη Φλώρινας. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+  },
+  "read.florina_part": {
+   "en": "<b>Only the centre was surveyed</b>, about 9 km of streets. The rest of Florina is unknown.",
+   "el": "<b>Αποτυπώθηκε μόνο το κέντρο</b>, περίπου 9 χλμ. δρόμων. Η υπόλοιπη Φλώρινα είναι άγνωστη."
+  },
+  "read.florina_picture": {
+   "en": "<b>The widths were read from a picture.</b> It was laid on today’s streets and the colour on each edge of a street was read by program. On test maps with known answers, over 95% of the readings were right. Expect more errors here, because the real picture is less clean. Where two streets share an edge, or the colour is not clear, the side is unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Τοποθετήθηκε πάνω στους σημερινούς δρόμους και το χρώμα σε κάθε άκρη του δρόμου διαβάστηκε με πρόγραμμα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, πάνω από το 95% των αναγνώσεων ήταν σωστό. Εδώ τα λάθη μπορεί να είναι περισσότερα, γιατί η πραγματική εικόνα είναι λιγότερο καθαρή. Όπου δύο δρόμοι έχουν κοινή άκρη, ή το χρώμα δεν είναι καθαρό, η πλευρά είναι άγνωστη."
+  },
+  "read.florina_missing": {
+   "en": "<b>Unknown for Florina:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για τη Φλώρινα:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.florina": {
+   "en": "Widths: Municipality of Florina, charging point plan, deliverable Π.1.α, September 2021, by I. Kougianos and Associates, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Φλώρινας, Σχέδιο Φόρτισης Ηλεκτρικών Οχημάτων, παραδοτέο Π.1.α, Σεπτέμβριος 2021, από την Ι. Κουγιανός και Συνεργάτες Ε.Ε., διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.florina",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.florina_part",
+   "read.florina_picture",
+   "read.florina_missing"
+  ]
+ },
+ "sources": {
+  "florina": {
+   "title": "Charging point plan of the Municipality of Florina, deliverable Π.1.α, figure 14 (PDF page 50)",
+   "title_el": "Σχέδιο Φόρτισης Ηλεκτρικών Οχημάτων Δήμου Φλώρινας, παραδοτέο Π.1.α, εικόνα 14 (σελίδα 50 του PDF)",
+   "url": "https://cityoflorina.gr/wp-content/uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf",
+   "published": "2021-09"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The town centre, about 9 km of streets. Sidewalks only, no road widths.",
+    "el": "Το κέντρο της πόλης, περίπου 9 χλμ. δρόμων. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site and the plan state no reuse terms. Only the widths are used, with credit.",
+    "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Florina, charging point plan, deliverable Π.1.α, September 2021, by I. Kougianos and Associates. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Φλώρινας, Σχέδιο Φόρτισης Ηλεκτρικών Οχημάτων, παραδοτέο Π.1.α, Σεπτέμβριος 2021, από την Ι. Κουγιανός και Συνεργάτες Ε.Ε. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "florina-survey"
+   }
+  },
+  "sources": {
+   "florina-survey": {
+    "from": "florina",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture taken from an earlier traffic study. The survey date is not stated. A side that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα από παλαιότερη κυκλοφοριακή μελέτη. Η ημερομηνία αποτύπωσης δεν αναφέρεται. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Florina charging point plan": "https://cityoflorina.gr/wp-content/uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf"
+ }
+}

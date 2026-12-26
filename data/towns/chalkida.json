@@ -1,0 +1,131 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Chalkida",
+  "el": "της Χαλκίδας"
+ },
+ "map": {
+  "file": "chalkida",
+  "start": [
+   [38.4632, 23.5925],
+   16
+  ],
+  "bounds": [
+   [38.4569, 23.5783],
+   [38.4694, 23.6021]
+  ],
+  "views": [
+   "walk"
+  ],
+  "tools": [],
+  "walk_classes": "enough",
+  "about": "chalkida",
+  "source": "chalkida",
+  "surveyed": "undated",
+  "download": "chalkida"
+ },
+ "text": {
+  "area.chalkida": {
+   "en": "Chalkida",
+   "el": "Χαλκίδα"
+  },
+  "headline.chalkida": {
+   "en": "In central Chalkida, {n}% of sidewalks are under 1.5 m wide or missing",
+   "el": "Στο κέντρο της Χαλκίδας, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.chalkida": {
+   "en": "The widths come from a map in the municipality’s mobility plan, from its survey of the centre. They say whether a sidewalk reaches 1.5 m, and give no road widths.",
+   "el": "Τα πλάτη προέρχονται από έναν χάρτη του ΣΒΑΚ του δήμου, από την απογραφή του κέντρου. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."
+  },
+  "from.chalkida": {
+   "en": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Chalkida</a>, stage 2.</b> Figure 18, on PDF page 66, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes are used.",
+   "el": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Χαλκιδέων</a>, στάδιο 2.</b> Η εικόνα 18, στη σελίδα 66 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους."
+  },
+  "read.chalkida_part": {
+   "en": "<b>Only the centre of Chalkida was surveyed,</b> and the road to the bridge on the mainland side. The rest of the municipality is unknown. The plan gives no day for this survey. Its traffic and parking counts are from September to November 2020.",
+   "el": "<b>Απογράφηκε μόνο το κέντρο της Χαλκίδας</b> και ο δρόμος προς τη γέφυρα από την πλευρά της Στερεάς. Ο υπόλοιπος δήμος είναι άγνωστος. Το σχέδιο δεν δίνει ημερομηνία για αυτή την απογραφή. Οι μετρήσεις κυκλοφορίας και στάθμευσης έγιναν από τον Σεπτέμβριο ως τον Νοέμβριο του 2020."
+  },
+  "read.chalkida_classes": {
+   "en": "<b>The map’s classes are “over 1.5 m” and “under 1.5 m”.</b> The first is shown here as 1.5 m or more. The map does not say how obstacles were counted, so it is not shown as clear passage.",
+   "el": "<b>Οι κατηγορίες του χάρτη είναι «πάνω από 1,5 μ.» και «κάτω από 1,5 μ.».</b> Η πρώτη εμφανίζεται εδώ ως 1,5 μ. και πάνω. Ο χάρτης δεν λέει πώς υπολογίστηκαν τα εμπόδια, γι’ αυτό δεν εμφανίζεται ως ελεύθερη ζώνη όδευσης."
+  },
+  "read.chalkida_picture": {
+   "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On a test map drawn on the same streets, where the answer was known, 99% or more of the readings were right. The real picture is less clean, so expect somewhat less. Here 82% of the street sides could be read. The rest are unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικό χάρτη στους ίδιους δρόμους, όπου η απάντηση ήταν γνωστή, τουλάχιστον το 99% των αναγνώσεων ήταν σωστό. Η πραγματική εικόνα είναι λιγότερο καθαρή, άρα περιμένετε κάπως λιγότερο. Εδώ διαβάστηκε το 82% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
+  },
+  "read.chalkida_shares": {
+   "en": "<b>The plan says</b> that about 30% of the sidewalks it surveyed are wide enough. By length, 27% of those read here are in its class over 1.5 m.",
+   "el": "<b>Το σχέδιο λέει</b> ότι περίπου το 30% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 27% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία πάνω από 1,5 μ."
+  },
+  "read.chalkida_missing": {
+   "en": "<b>Unknown for Chalkida:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για τη Χαλκίδα:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.chalkida": {
+   "en": "Widths: Municipality of Chalkida, mobility plan, stage 2. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Χαλκιδέων, ΣΒΑΚ, στάδιο 2. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.chalkida",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.chalkida_part",
+   "read.chalkida_classes",
+   "read.chalkida_picture",
+   "read.chalkida_shares",
+   "read.chalkida_missing"
+  ]
+ },
+ "sources": {
+  "chalkida": {
+   "title": "Mobility plan of the Municipality of Chalkida, stage 2, figure 18 (PDF page 66)",
+   "title_el": "ΣΒΑΚ Δήμου Χαλκιδέων, στάδιο 2, εικόνα 18 (σελίδα 66 του PDF)",
+   "url": "https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf",
+   "published": "2022-06"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The centre of Chalkida. Sidewalks only, no road widths.",
+    "el": "Το κέντρο της Χαλκίδας. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site and the plan state no reuse terms. Only the width classes are used, with credit.",
+    "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Chalkida, mobility plan, stage 2. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Χαλκιδέων, ΣΒΑΚ, στάδιο 2. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "chalkida-survey"
+   }
+  },
+  "sources": {
+   "chalkida-survey": {
+    "from": "chalkida",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. At least 99% of the readings were right on a test map with known answers. A side that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Τουλάχιστον το 99% των αναγνώσεων ήταν σωστό σε δοκιμαστικό χάρτη με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Chalkida mobility plan": "https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf"
+ }
+}

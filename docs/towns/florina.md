@@ -1,0 +1,26 @@
+# Florina
+
+`python scripts/build_florina.py <cache_dir> data` reads figure 14 of the municipality's [charging point plan](https://cityoflorina.gr/wp-content/uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf) (deliverable Π.1.α, PDF page 50, September 2021). **It covers the town centre, about 9 km of streets. The rest of Florina is unknown.**
+
+- `survey_sidewalk_*_class_m`: `none`, `<1.0`, `1.0-1.5`, `1.6-2.0` or `>2.0`. The plan words the second and third as "0.1-1.0" and "1.1-1.5".
+- `survey_date` is blank. The plan took the map from an earlier traffic study of Florina and does not say when the streets were surveyed.
+- It is the gross width, from the building line to the kerb, not clear passage.
+- The map gives no road widths.
+
+## How the picture is read
+
+The picture is 1,501 x 972 pixels, and one pixel is 0.76 m. A street is a white strip with a line on each edge, black or in the colour of its class. Its streets follow OpenStreetMap to within a few metres, and the lines are about 6 m from the middle of the street. So the colour at a fixed distance, which works for [Rafina, Acharnes and Elefsina](rafina-acharnes-elefsina.md), would land on the wrong line here.
+
+- The picture is laid on today's OpenStreetMap streets: 39 of 41 parts of it fit, 5.7 m off in the middle case.
+- Each stretch then looks for its own strip, up to 8 m to the left or right, and the colour is read on the two edges of that strip, every 2 m.
+- A side is blank when under half of the places show a colour, when under 80% of them agree, when two streets claim the same edge, or when two lines of OpenStreetMap lie in one strip. 16.2 km of street sides have a class and 1.8 km are blank.
+
+## Checks
+
+- On made-up maps with known classes and strips moved up to 6 m sideways, over 95% of the readings were right. The real picture is less clean, so expect more mistakes here.
+- The plan says in words that Μεγάλου Αλεξάνδρου, Νικολάου Χάσου, 25ης Μαρτίου and Στεφάνου Δραγούμη are mostly over 1.5 m wide, and most other streets of the centre are not. The reading says the same.
+- The plan prints no lengths or shares for the classes, so there is no figure of its own to compare with.
+
+## Terms
+
+The site and the plan state no reuse terms. Only the widths are used, with credit to the Municipality of Florina and to I. Kougianos and Associates, who made the plan. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.

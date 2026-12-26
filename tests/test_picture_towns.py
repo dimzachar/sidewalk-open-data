@@ -1,4 +1,4 @@
-"""Rafina, Acharnes and Elefsina: classes read from maps that are pictures, on the right side of each street, and blank where the picture is not clear."""
+"""Rafina, Acharnes, Elefsina, Chalkida and Kos: classes read from maps that are pictures, on the right side of each street, and blank where the picture is not clear."""
 import csv, io, json, random, sys
 import town_files
 from collections import Counter
@@ -15,11 +15,12 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import read_sides
 
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
-FEATURES = {t: load(f'{t}.geojson')['features'] for t in ('rafina', 'acharnes', 'elefsina')}
+FEATURES = {t: load(f'{t}.geojson')['features'] for t in ('rafina', 'acharnes', 'elefsina', 'chalkida', 'kos')}
 ROWS = {t: [f['properties'] for f in F] for t, F in FEATURES.items()}
 TOWNS = town_files.towns(ROOT / 'data')
 WALKS = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
-CLASSES = {'rafina': {'none', '<1.5', '1.5-2.1', '2.1-3.0', '>3.0'}, 'acharnes': {'none', '<1.5', '≥1.5'}, 'elefsina': {'none', '<1.5', '≥1.5'}}
+CLASSES = {'rafina': {'none', '<1.5', '1.5-2.1', '2.1-3.0', '>3.0'}, 'acharnes': {'none', '<1.5', '≥1.5'}, 'elefsina': {'none', '<1.5', '≥1.5'},
+           'chalkida': {'none', '<1.5', '≥1.5'}, 'kos': {'<1.5', '≥1.5'}}
 towns = pytest.mark.parametrize('town', FEATURES)
 
 def metres(town):
@@ -51,9 +52,10 @@ def test_the_plan_gives_its_own_sidewalk_classes_and_no_other_width(town):
 
 @towns
 def test_a_street_that_could_not_be_read_is_unknown(town):
+    dated = TOWNS[town]['surveyed'] != 'undated'        # the plans of Chalkida and Kos do not say when the sidewalks were surveyed
     for p in ROWS[town]:
         known = any(p[k] for k in WALKS)
-        assert (p['best_evidence'], p['confidence'], bool(p['survey_date'])) == (('survey', 'medium', True) if known else ('unknown', None, False)), p['id']
+        assert (p['best_evidence'], p['confidence'], bool(p['survey_date'])) == (('survey', 'medium', dated) if known else ('unknown', None, False)), p['id']
     assert 0 < metres(town)[None] < .25 * sum(metres(town).values())
 
 @towns
@@ -62,19 +64,22 @@ def test_the_lines_are_in_the_town(town):
     assert not [f['properties']['id'] for f in FEATURES[town] for x, y in f['geometry']['coordinates'] if not (west < x < east and south < y < north)]
 
 def test_the_shares_are_near_those_the_plans_print():
-    """Rafina, page 6, among the streets that have a sidewalk; Acharnes, page 117: about 21% wide enough; Elefsina, page 45: 10%."""
+    """Rafina, page 6, among the streets that have a sidewalk; Acharnes, page 117: about 21% wide enough; Elefsina, page 45: 10%; Chalkida, page 64: about 30%."""
     has = 100 - share('rafina', 'none'); printed = 34.46 + 7.74 + 2.81 + 1.71
     for c, published in (('<1.5', 34.46), ('1.5-2.1', 7.74), ('2.1-3.0', 2.81), ('>3.0', 1.71)):
         assert abs(100 * share('rafina', c) / has - 100 * published / printed) < 4, c
-    assert abs(share('acharnes', '≥1.5') - 21) < 5 and abs(share('elefsina', '≥1.5') - 10) < 2
+    assert abs(share('acharnes', '≥1.5') - 21) < 5 and abs(share('elefsina', '≥1.5') - 10) < 2 and abs(share('chalkida', '≥1.5') - 30) < 5
 
 @pytest.mark.parametrize('town, street, side, expected', [      # read by eye on the maps
-    ('acharnes', 'Δεκελείας', None, '≥1.5'), ('elefsina', 'Ηρώων Πολυτεχνείου', None, '≥1.5')])
+    ('acharnes', 'Δεκελείας', None, '≥1.5'), ('elefsina', 'Ηρώων Πολυτεχνείου', None, '≥1.5'),
+    ('chalkida', 'Αβάντων', None, '≥1.5'), ('chalkida', 'Βώκου', None, '<1.5'), ('kos', 'Ιπποκράτους', None, '≥1.5'),
+    ('kos', 'Ακτή Μιαούλη', 'west', '<1.5'), ('kos', 'Ακτή Μιαούλη', 'east', '≥1.5')])
 def test_known_streets_have_their_class(town, street, side, expected):
     m = Counter()
     for p in ROWS[town]:
         if p['street_name'] == street:
-            for k in WALKS: m[p[k]] += p['length_m']
+            for k, lies in zip(WALKS, ('left_side_is', 'right_side_is')):
+                if side is None or side in p[lies]: m[p[k]] += p['length_m']
     del m[None]
     assert m.most_common(1)[0][0] == expected, m
 
