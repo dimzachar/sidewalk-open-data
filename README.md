@@ -92,6 +92,7 @@ Most visitors have a phone and a mobile connection, so the page fetches only the
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
 - Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
+- In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.
 - A town with too many streets for one file gets `parts`, as Athens has.
 
 ## Adding a town

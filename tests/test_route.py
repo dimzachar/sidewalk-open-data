@@ -1,5 +1,5 @@
 """Walking routes: checked against a separate shortest-path search over the dataset, and used in the browser."""
-from conftest import choose
+from conftest import choose, with_routes
 import heapq, json, math, re
 from collections import defaultdict
 from pathlib import Path
@@ -43,7 +43,7 @@ def pairs(town, n=25):
 
 @pytest.fixture
 def routes(visit):
-    page = ready(visit())
+    page = with_routes(ready(visit()))
     return lambda trips, **o: page.evaluate(TRIPS, [[*t, o] for t in trips])
 
 @pytest.mark.parametrize('town', ['agios-nikolaos', 'elounda'])
@@ -77,7 +77,7 @@ def test_leaving_out_steps_leaves_them_out(routes):
     assert not any('steps' in r['by'] for r in routes(trips, noSteps=True) if r)
 
 def test_what_is_not_known_stays_unknown(visit):
-    page = ready(visit())
+    page = with_routes(ready(visit()))
     kinds = page.evaluate("async () => Data.unpack(await (await fetch('segments.json')).json()).map(p => [p.id, Walk.kindOf(p)])")
     props = {f['properties']['id']: f['properties'] for f in SEGMENTS}
     for i, kind in kinds:
@@ -132,7 +132,7 @@ def test_routes_are_in_greek_too_and_survive_a_change_of_language(visit):
     assert not page.problems
 
 def test_only_crossings_on_the_route_are_counted(visit):
-    page = ready(visit())
+    page = with_routes(ready(visit()))
     count = page.evaluate("""() => {const legs = [{xy: [[25.71, 35.19], [25.712, 35.19]]}, {xy: [[25.712, 35.19], [25.712, 35.192]]}];
         return Walk.passed({legs}, [[25.711, 35.19], [25.712, 35.19], [25.711, 35.1901], [25.72, 35.19]])}""")
     assert count == 2

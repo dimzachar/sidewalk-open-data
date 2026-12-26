@@ -55,10 +55,18 @@ search.save(OUT)
 # every text is in text.json or in the file of a town, in both languages. The page carries those that every visitor needs, and starts out in English for readers without scripts
 T=town_files.texts(DATA,PAGE);page,about=town_files.split(DATA,PAGE)
 for t,x in about.items():save(f'about-{t}.json',x)
+# parts of the page that not every visitor needs: the build takes them out, with the texts that nothing else on the page uses, and the page fetches them
+CUT=r'<!-- later (\w+) -->\n?(.*?)<!-- /later -->';parts=dict(re.findall(CUT,page,re.S));page=re.sub(CUT,'',page,flags=re.S);assert set(parts)=={'walk','crete'} and '<!-- later' not in page
+def alone(starts,part='',script=None):
+    """The texts of a part: those it asks for by data-t and those that start so, except what the rest of the page asks for. script is the file that is fetched with the part."""
+    rest=page+''.join(x['html'] for x in about.values())+''.join(open(f'{PAGE}/{f}',encoding='utf8').read() for f in os.listdir(PAGE) if f.endswith('.js') and f!=script)
+    return {k:v for k,v in T.items() if (k.startswith(starts) or f'"{k}"' in part) and f'"{k}"' not in rest and (f"'{k}'" not in rest or k.startswith('pub.'))}
+fetched={'later-walk':{'html':parts['walk'],'text':alone('route.',parts['walk'],'route.js')},'about-crete':{'about':'crete','html':parts['crete'],'text':alone('pub.',parts['crete'])},'later-picture':{'text':alone('sharing.',script='picture.js')}}
+for n,x in fetched.items():save(n+'.json',x)
 head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
 head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
 head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
-own={k for x in about.values() for k in x['text']}       # these come with the town
+own={k for x in about.values() for k in x['text']}|{k for x in fetched.values() for k in x['text']}       # these come with the town, or with a part that is fetched
 # the features in site/features/: features.js knows where each belongs, and fetches it with its texts when a visitor opens it
 features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for k in {**f['text'],**x}}
 with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=i.read().split('*/\n',1)[1]      # without the explanation at its top, because every visitor downloads it
