@@ -296,7 +296,7 @@
   "municipality_el": "Βόλου",
   "regional_unit": "Magnisia",
   "population_2021": 138865,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
    {
     "title": "Mobility plan, deliverable 5: existing traffic conditions and GIS maps",
@@ -327,6 +327,20 @@
     "terms": "none found",
     "checked": "page read",
     "note": "Existing widths in words for a few streets of the Palaia district only, mostly as ranges: Mitropolitou Grigoriou, Melounas, Sarantaporou, Almyrou and Papakyriazi. The works that followed may have changed them."
+   },
+   {
+    "title": "City blocks of Volos and Nea Ionia, municipal map service, layer 22",
+    "url": "https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": "2018 (last change)",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "4,093 blocks, 2,376 with a number. Only those give planned widths. On the map since 2026-12-26, built with scripts/build_city_plan.py. The street layers of the service have no width."
    }
   ],
   "looked_at": [

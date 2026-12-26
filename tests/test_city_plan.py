@@ -13,7 +13,7 @@ import build_city_plan as build
 from test_map import colours, english, ready
 
 DATA = {t: json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features'] for t in build.TOWNS}
-KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'syros-ermoupoli': 3.9}         # planned widths in each are at least this long
+KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'syros-ermoupoli': 3.9, 'volos': 165}         # planned widths in each are at least this long
 ROWS = {t: [f['properties'] for f in fs] for t, fs in DATA.items()}
 WIDTHS = {'survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'city_plan_street_width_m'}
 bad = lambda town, test: [p['id'] for p in ROWS[town] if not test(p)][:10]
@@ -74,6 +74,11 @@ def test_a_block_without_a_plan_in_force_is_found_by_what_the_layer_says(tmp_pat
             'Έγκριση τοπικού ρυμοτομικού σχεδίου στην εκτός σχεδίου περιοχή κοινότητας Καλοχωρίου']
     (tmp_path / 'blocks').write_text(json.dumps({'features': [{'properties': {'note': s, 'id': 1}, 'geometry': square} for s in said]}), encoding='utf8')
     assert len(build.without_a_plan(tmp_path / 'blocks')) == 4 and len(build.legal_blocks(tmp_path / 'blocks')) == 8
+
+def test_a_block_without_a_number_is_found_where_only_numbered_blocks_count(tmp_path):
+    square = {'type': 'Polygon', 'coordinates': [[[0, 0], [9, 0], [9, 9], [0, 9], [0, 0]]]}
+    (tmp_path / 'blocks').write_text(json.dumps({'features': [{'properties': {'arithmos_O': n}, 'geometry': square} for n in ('253', ' ', None, '116Α')]}), encoding='utf8')
+    assert len(build.without_a_number(tmp_path / 'blocks', build.NUMBER['volos'])) == 2
 
 def test_kalamata_has_no_planned_width_where_the_plan_was_annulled():
     """Paralia Vergas, along the coast to the south-east: only another layer of the municipality says so."""

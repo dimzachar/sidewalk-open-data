@@ -24,6 +24,7 @@ from map_layer import feature, side, write
 WFS = '/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&srsName=EPSG:2100&outputFormat=application/json&typeNames='
 PATRAS = 'https://portal.gispatras.gr/public_rasters/publish/OpenGeodata/%CE%9F%CE%99%CE%9A%CE%9F%CE%94%CE%9F%CE%9C%CE%99%CE%9A%CE%91%20%CE%A4%CE%95%CE%A4%CE%A1%CE%91%CE%93%CE%A9%CE%9D%CE%91%20%CE%A3%CE%A7%CE%95%CE%94%CE%99%CE%9F%CE%A5%20%CE%A0%CE%9F%CE%9B%CE%95%CE%A9%CE%A3_v2025.zip'
 NIKAIA = 'https://gis.nikaia-rentis.gov.gr' + WFS + 'geonode:'
+VOLOS = 'https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22/query?where=1%3D1&outFields=*&outSR=2100&orderByFields=OBJECTID_1&f=geojson&resultRecordCount=1000&resultOffset='
 # town: start of the ids, area covered, tiles it is asked for in (the street API limits each answer), city blocks (one layer or several)
 TOWNS = {
     'heraklion': ('her', (25.098, 35.298, 25.187, 35.348), (5, 4), 'http://services.heraklion.gr' + WFS + 'herakliovect:tsp_pol_ot'),
@@ -39,8 +40,11 @@ TOWNS = {
     'maroussi': ('mar', (23.774, 38.024, 23.832, 38.068), (5, 4), 'https://gis.maroussi.gr' + WFS + 'maroussi:mar_ot_pl_geom_new_kxkf_v2'),
     'delta': ('del', (22.634, 40.601, 22.868, 40.702), (13, 6), 'https://gis.dimosdelta.gr' + WFS + 'delta_vec:tsp_pol_ot'),
     'syros-ermoupoli': ('syr', (24.902, 37.427, 24.949, 37.453), (4, 3), 'https://syros.getmap.gr' + WFS + 'syros:tsp_pol_ot'),
+    'volos': ('vol', (22.910, 39.346, 22.980, 39.395), (8, 6), tuple(f'{VOLOS}{n}' for n in range(0, 5000, 1000))),        # the server gives 1,000 blocks at a time
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
 BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
+# where a block counts only if it has a number, in this field: nothing says that the others are in the plan
+NUMBER = {'volos': 'arithmos_O'}
 # where another layer of the municipality says which plans were annulled
 ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_rymotomika_oria_final'}
 # what a layer writes beside a block whose plan was annulled or never made, unless it was approved again ("εκτός σχεδίου περιοχή" is where a local plan was approved, in Delta)
@@ -80,6 +84,9 @@ def without_a_plan(file):
     if zipfile.is_zipfile(file): return []
     return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']
             and any(isinstance(v, str) and NO_PLAN.search(v) and not AGAIN.search(v) for v in f['properties'].values())]
+
+def without_a_number(file, field):
+    return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry'] and not (f['properties'][field] or '').strip()]
 
 def inside(file):
     """The area a municipality's boundary, published as a line, goes around."""
@@ -145,15 +152,17 @@ def main(town, cache, data):
     layers = [source] if isinstance(source, str) else source
     files = [fetch(cache, f'blocks{n or ""}', url) for n, url in enumerate(layers)]
     said = files + ([fetch(cache, 'annulled', ANNULLED[town])] if town in ANNULLED else [])
-    blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in said for b in without_a_plan(f)])
+    blocks = [b for f in files for b in legal_blocks(f)]; void = [b for f in said for b in without_a_plan(f)]
+    unsure = [b for f in files for b in without_a_number(f, NUMBER[town])] if town in NUMBER else []
+    void = STRtree(void + unsure); sure = set(b.wkb for b in blocks) - set(b.wkb for b in unsure); near = STRtree([b for b in blocks if b.wkb in sure])
     own = inside(fetch(cache, 'boundary', BOUNDARY[town])) if town in BOUNDARY else None
     btree = STRtree(blocks)
     rings = [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]
     edges = [LineString(c) for r in rings for c in zip(r.coords, r.coords[1:]) if c[0] != c[1]]; legal = STRtree(edges)
-    cut = list(pieces(*streets(cache, area, grid, btree))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
+    cut = list(pieces(*streets(cache, area, grid, near))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
     for i, (way, t, date, k, line) in enumerate(cut):
         middle = line.interpolate(line.length / 2)
-        if not len(btree.query(middle.buffer(NEAR), 'intersects')) or own and not own.contains(middle): continue
+        if not len(near.query(middle.buffer(NEAR), 'intersects')) or own and not own.contains(middle): continue
         plan, n = settle(*readings(line, i, lines, network, edges, legal, blocks, btree)); kind = t['highway'].removesuffix('_link')
         if plan and len(void.query(line.buffer(plan, cap_style='flat'), 'intersects')): plan = n = None
         walk = kind in ('pedestrian', 'steps')
