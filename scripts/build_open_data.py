@@ -29,6 +29,8 @@ WIDTHS = {
     ('existing_plan_line_width_min_m', 'existing_plan_line_width_max_m'): ('street', 'existing', 'study', 'existing_source'),
     ('outline_road_width_m',): ('road', 'existing', 'outline', 'outline'),
     ('outline_sidewalk_{}_width_m',): ('sidewalk', 'existing', 'outline', 'outline'),
+    ('basemap_road_width_m',): ('road', 'existing', 'outline', 'outline'),
+    ('basemap_sidewalk_{}_m',): ('sidewalk', 'existing', 'outline', 'outline'),
     ('thesis_2009_road_width_m',): ('road', 'existing', 'study', 'thesis'),
     ('osm_width_m',): ('road', 'existing', 'openstreetmap', 'openstreetmap'),
     ('estimated_frontage_gap_median_m',): ('between_buildings', 'existing', 'estimated', 'buildings'),

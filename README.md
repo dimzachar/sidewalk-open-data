@@ -1,14 +1,15 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Lamia, Chania, Heraklion, Nikaia-Rentis, Patras, Agrinio, Messolonghi, and parts of Piraeus and Chalandri
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Thessaloniki, Lamia, Chania, Heraklion, Nikaia-Rentis, Patras, Agrinio, Messolonghi, Ilion, Egaleo, Agia Paraskevi, and parts of Piraeus and Chalandri
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Piraeus, Lamia, Chania, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Piraeus](#piraeus), [Lamia](#lamia), [Chania](#chania), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only. So do Patras, Agrinio and Messolonghi: see [below](#patras-agrinio-and-messolonghi).
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Thessaloniki, Piraeus, Lamia, Chania, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Thessaloniki](#thessaloniki), [Piraeus](#piraeus), [Lamia](#lamia), [Chania](#chania), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only. So do Patras, Agrinio, Messolonghi, Ilion, Egaleo and Agia Paraskevi: see [below](#towns-with-planned-widths-only).
 
 | Path | What it is |
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
-| `data/patras.*`, `data/agrinio.*`, `data/messolonghi.*` | Planned street widths only, see "Patras, Agrinio and Messolonghi" |
+| `data/patras.*`, `data/agrinio.*`, `data/messolonghi.*`, `data/ilion.*`, `data/egaleo.*`, `data/agia-paraskevi.*` | Planned street widths only, see "Towns with planned widths only" |
 | `data/nikaia-rentis.*` | Planned street widths only, see "Nikaia-Rentis" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
+| `data/thessaloniki.csv`, `data/thessaloniki.geojson` | Thessaloniki: widths measured on the municipality's base map, see "Thessaloniki" |
 | `data/piraeus.csv`, `data/piraeus.geojson` | Piraeus: the blocks its accessibility plan inspected, see "Piraeus" |
 | `data/piraeus_readings.csv` | The rows of that plan's tables, with page numbers |
 | `data/athens-access.geojson` | Crossings and kerb ramps in Athens |
@@ -186,7 +187,7 @@ What they do have is `city_plan_street_width_m`: the distance between the legal 
 - The page shows Heraklion in the "plan" view only, coloured by planned width instead of by the difference from today. It has no summary, routes or ranking, because those need a survey.
 - Looked for on 2026-12-26 without result: the municipality's map server has no sidewalk layer and no width in its road layers. The mobility plan's files are no longer on its website. The accessibility plan approved in 2025 is described there, but its maps are not published. The Municipality of Heraklion holds both plans.
 
-## Patras, Agrinio and Messolonghi
+## Towns with planned widths only
 
 Planned street widths only, made and shown the same way as [Heraklion](#heraklion)'s. `python scripts/build_city_plan.py <town> <cache_dir> data` writes both files of a town. A new town of this kind needs a line in `TOWNS` there, an entry in `data/towns.json` and its texts.
 
@@ -195,10 +196,14 @@ Planned street widths only, made and shown the same way as [Heraklion](#heraklio
 | Patras | [Open geodata page](https://gissrvweb.geopatras.gr/webapps/g-opengeodata/), 2025 version, row 43 | 425 of 621 km |
 | Agrinio, with the villages next to it | [`agriniovec:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot) | 204 of 304 km |
 | Messolonghi, Aitoliko, Neochori and Katochi | [`mesvec:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot) | 73 of 125 km |
+| Ilion | [`ilionvec:tsp_pol_oikodomika_tetragona`](https://data.europa.eu/data/datasets/gis-ilion-wms-ilionvec-tsp_pol_oikodomika_tetragona) | 100 of 228 km |
+| Egaleo | [`gis:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-egaleo-wms-gis-tsp_pol_ot), titled “approved, not applied” | 119 of 160 km |
+| Agia Paraskevi | [`vec:tsp_pol_ot_xoris_tropop_ex`](https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex) and [`vec:tsp_pol_ot_tropop_ex`](https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_tropop_ex) | 93 of 133 km |
 
 - **Patras is approximate.** The municipality says its blocks suit scales of 1:5,000 or smaller. As a check, 58% of the length has a planned width under 10 m; an earlier traffic study, quoted in the municipality's [charging plan](https://e-patras.gr/sites/default/files/2022-03/%CE%A0%CE%AC%CF%84%CF%81%CE%B1%20-%20%CE%A0%CE%B1%CF%81%CE%B1%CE%B4%CE%BF%CF%84%CE%AD%CE%BF%201%CE%B1.pdf) (page 92), gives 56% of its network.
 - Left out: 47 blocks that Agrinio marks as repealed, and the polygons that Patras marks as traffic islands, because the street goes on past them.
-- What else exists for these towns, and why it is not used, is in `data/inventory/central-west.json`.
+- **Annulled plans are left out.** Ilion's layer marks 682 of its 1,670 blocks as annulled, mostly «Άκυρο ΣτΕ» (annulled by the Council of State), or as outside the plan. The measured distance beside them, about 78 km in all, is not published. `NO_PLAN` in the script holds the words it looks for; a block that was approved again counts.
+- What else exists for these towns, and why it is not used, is in `data/inventory/central-west.json` and `data/inventory/attica.json`.
 
 ## Nikaia-Rentis
 
@@ -242,6 +247,18 @@ The page scores a stretch as `need_level` plus 2 for a school, 2 for a health se
 On the page, `data/towns.json` says that Athens has only the sidewalk, condition, crossing and road views. The browser loads one municipal district at a time, and its crossings and ramps only when that view is opened.
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
+
+## Thessaloniki
+
+`python scripts/build_thessaloniki.py <cache_dir> data` makes one record per street stretch, 11,499 in all (441 km), for the whole Municipality of Thessaloniki. It needs `pip install mapbox-vector-tile`. **The municipality publishes no widths. These were measured for this map on its topographic base map, which it calls indicative and gives no survey date for.** So they are in columns of their own, `basemap_*`, and not in `survey_*`.
+
+- `basemap_road_width_m`: from kerb to kerb, for 263 km. On a divided road, each carriageway has its own width.
+- `basemap_sidewalk_left_m`, `basemap_sidewalk_right_m`: from the kerb to the first wall, fence or building behind it. `basemap_sidewalk_*_to` says which. 334 of 819 km of street sides have one.
+- `basemap_*_readings`: how many places, 4 m apart, the width comes from. It is their median, kept only where at least three readings and half of the stretch agree.
+- **A building behind an open front yard reads too wide.** Where a wall and a building-only front followed each other on the same side of a street, the building read over 1 m wider in 25% of 498 cases. Such buildings are now left out, and so is any sidewalk over 6 m. A yard with no wall anywhere near cannot be told apart, so some widths may still be too large.
+- A blank side is unknown. The base map does not say whether a sidewalk is missing or its kerb was not drawn. Nothing here says "no sidewalk".
+- Checks on 2026-12-26: on 12 random stretches the numbers matched the drawing. No published survey was found to compare with. OpenStreetMap gives a road width on 16 of these streets, and 11 are within 1 m of the measured one.
+- The page shows the sidewalk and road views only. No ranking, summary or routes, because the widths are not surveyed.
 
 ## Piraeus
 
@@ -350,13 +367,15 @@ Chania widths and street lines: Municipality of Chania, layers `svak_lin_net_roa
 
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
 
+Thessaloniki widths: Municipality of Thessaloniki, [indicative topographic base map](https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between its lines were measured and joined to OpenStreetMap streets.
+
 Piraeus widths: Municipality of Piraeus, accessibility plan, deliverable 2, February 2024, by VMC Techniki. No reuse terms were found; only the measurements are taken from it. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
 
 Chalandri sidewalk outlines: Municipality of Chalandri, layer `sw_walkability`. The service states no fees and no access constraints. The national open data catalogue offers the same map server under CC BY 4.0 in its entries for the municipality's other layers, such as `gis-chalandri-wms-pezodromos`; it has no entry for this layer. Changed here: widths were read across the outlines and joined to OpenStreetMap streets.
 
 Heraklion planned widths: Municipality of Heraklion, layer [`herakliovect:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
 
-Patras, Agrinio and Messolonghi planned widths: the municipalities' city blocks, linked above, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as listed on [data.europa.eu](https://data.europa.eu/data/datasets/e1283d0c-7bff-4d6b-9d8b-109fc9aab476). Changed in the same way.
+Patras, Agrinio, Messolonghi, Ilion, Egaleo and Agia Paraskevi planned widths: the municipalities' city blocks, linked above, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as listed on [data.europa.eu](https://data.europa.eu/data/datasets/e1283d0c-7bff-4d6b-9d8b-109fc9aab476). Changed in the same way.
 
 Nikaia-Rentis planned widths: Municipality of Nikaia-Agios Ioannis Rentis, layers [`ot_polygon_NIKAIA`](https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa) and [`ot_polygon_RENTI`](https://data.europa.eu/data/datasets/a44eae5a-ffcf-4c45-bb74-dfc1134dfb91), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed in the same way.
 

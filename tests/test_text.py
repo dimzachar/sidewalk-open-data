@@ -16,6 +16,7 @@ ATHENS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').rea
 PIRAEUS = [f['properties'] for f in json.loads((ROOT / 'data/piraeus.geojson').read_text(encoding='utf8'))['features']]
 ATHENS_ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/athens-access.geojson').read_text(encoding='utf8'))['features']]
 CHALANDRI = [f['properties'] for f in json.loads((ROOT / 'data/chalandri.geojson').read_text(encoding='utf8'))['features']]
+THESSALONIKI = [f['properties'] for f in json.loads((ROOT / 'data/thessaloniki.geojson').read_text(encoding='utf8'))['features']]
 CHANIA = [f['properties'] for f in json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features']]
 TOWNS = json.loads((ROOT / 'data/towns.json').read_text(encoding='utf8'))
 PLANNED = [f['properties'] for t, v in TOWNS.items() if v['views'] == ['plan'] for f in json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features']]
@@ -55,10 +56,11 @@ def test_published_figures_are_described_in_both_languages():
 def test_every_value_in_the_data_has_a_text():
     needed = {f'{start}.{p[column]}' for p in ROWS + CHANIA for start, column in FROM_DATA.items() if p.get(column)}
     needed |= {f"walk.{p['right_side_is']}" for p in ROWS}
-    needed |= {f"class.{p['road_class']}" for p in ATHENS + PLANNED + CHALANDRI + PIRAEUS if p['road_class']}
+    needed |= {f"class.{p['road_class']}" for p in ATHENS + THESSALONIKI + PLANNED + CHALANDRI + PIRAEUS if p['road_class']}
     needed |= {f'{start}.{name}' for name in TOWNS for start in ('area', 'headline')}
     needed |= {f'part.{name}.{part}' for name, t in TOWNS.items() for part in t.get('parts', ())}
     needed |= {f"{start}.{t['about']}" for t in TOWNS.values() for start in ('lead', 'take.credits')}
+    needed |= {f'note.{name}' for name, t in TOWNS.items() if t['about'] == 'planned'}
     needed |= {f"place_name.{o['name']}" for o in PLACES if o['name'].isascii()}
     needed |= {f'{k}.{o[k]}' for o in ACCESS for k in ('markings', 'kerb', 'ramp', 'handrail') if o[k]}
     needed |= {f"condition.{p[f'survey_sidewalk_{k}_condition']}" for p in ATHENS for k in ('left', 'right') if p[f'survey_sidewalk_{k}_condition']}

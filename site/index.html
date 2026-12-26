@@ -53,7 +53,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <div id="map" role="application" data-t-aria-label="map"></div>
 <aside>
 <button id="lang" data-t="language.other"></button>
-<div class="seg towns" role="group" data-t-aria-label="area"><button id="a-agios-nikolaos" aria-pressed="true" data-t="area.agios-nikolaos"></button><button id="a-elounda" aria-pressed="false" data-t="area.elounda"></button><button id="a-athens" aria-pressed="false" data-t="area.athens"></button><button id="a-piraeus" aria-pressed="false" data-t="area.piraeus"></button><button id="a-heraklion" aria-pressed="false" data-t="area.heraklion"></button><button id="a-chania" aria-pressed="false" data-t="area.chania"></button><button id="a-chalandri" aria-pressed="false" data-t="area.chalandri"></button><button id="a-lamia" aria-pressed="false" data-t="area.lamia"></button><button id="a-patras" aria-pressed="false" data-t="area.patras"></button><button id="a-agrinio" aria-pressed="false" data-t="area.agrinio"></button><button id="a-messolonghi" aria-pressed="false" data-t="area.messolonghi"></button><button id="a-nikaia-rentis" aria-pressed="false" data-t="area.nikaia-rentis"></button></div>
+<div class="seg towns" role="group" data-t-aria-label="area"><button id="a-agios-nikolaos" aria-pressed="true" data-t="area.agios-nikolaos"></button><button id="a-elounda" aria-pressed="false" data-t="area.elounda"></button><button id="a-athens" aria-pressed="false" data-t="area.athens"></button><button id="a-thessaloniki" aria-pressed="false" data-t="area.thessaloniki"></button><button id="a-piraeus" aria-pressed="false" data-t="area.piraeus"></button><button id="a-heraklion" aria-pressed="false" data-t="area.heraklion"></button><button id="a-chania" aria-pressed="false" data-t="area.chania"></button><button id="a-chalandri" aria-pressed="false" data-t="area.chalandri"></button><button id="a-lamia" aria-pressed="false" data-t="area.lamia"></button><button id="a-patras" aria-pressed="false" data-t="area.patras"></button><button id="a-agrinio" aria-pressed="false" data-t="area.agrinio"></button><button id="a-messolonghi" aria-pressed="false" data-t="area.messolonghi"></button><button id="a-nikaia-rentis" aria-pressed="false" data-t="area.nikaia-rentis"></button><button id="a-ilion" aria-pressed="false" data-t="area.ilion"></button><button id="a-egaleo" aria-pressed="false" data-t="area.egaleo"></button><button id="a-agia-paraskevi" aria-pressed="false" data-t="area.agia-paraskevi"></button></div>
 <div id="parts" hidden><label class="f" for="part" data-t="part"></label><select id="part"></select></div>
 <h1 id="ttl" data-t="headline"></h1>
 <p><span id="lead" data-t="lead.crete"></span> <span id="share"></span></p>
@@ -139,6 +139,16 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p data-t="read.chalandri_width"></p>
 <p data-t="read.chalandri_sides"></p>
 <p data-t="read.chalandri_missing"></p></div>
+<div id="about-thessaloniki" hidden><h2 data-t="from.title"></h2>
+<p data-t="from.thessaloniki"></p>
+<p data-t="from.thessaloniki_streets"></p>
+<p class="s" data-t="from.thessaloniki_nothing"></p>
+<h2 data-t="read.title"></h2>
+<p data-t="read.clear"></p>
+<p data-t="read.thessaloniki_measured"></p>
+<p data-t="read.thessaloniki_yards"></p>
+<p data-t="read.thessaloniki_blank"></p>
+<p data-t="read.thessaloniki_missing"></p></div>
 <div id="about-heraklion" hidden><h2 data-t="from.title"></h2>
 <p data-t="from.heraklion"></p>
 <p data-t="from.heraklion_streets"></p>
@@ -157,14 +167,13 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p data-t="read.piraeus_blank"></p>
 <p data-t="read.piraeus_colours"></p></div>
 <div id="about-planned" hidden><h2 data-t="from.title"></h2>
-<p data-t="from.planned"></p>
+<p id="from-planned"></p>
 <p data-t="from.heraklion_streets"></p>
-<p class="s" data-t="from.planned_missing"></p>
+<p class="s" id="note-planned"></p>
 <h2 data-t="read.title"></h2>
 <p data-t="read.clear"></p>
 <p data-t="read.heraklion_plan"></p>
-<p data-t="read.heraklion_blank"></p>
-<p data-t="read.planned_scale"></p></div>
+<p data-t="read.heraklion_blank"></p></div>
 <div id="about-chania" hidden><h2 data-t="from.title"></h2>
 <p data-t="from.chania"></p>
 <p data-t="from.chania_plan"></p>
@@ -211,7 +220,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
 const inClass=w=>w==null?null:w==0?'none':w<1?'<1.0':w<1.5?'1.0-1.5':w<=2.1?'1.5-2.1':w<=3?'2.1-3.0':'>3.0'; // a width measured in metres is coloured by the class it falls in
 const exact=(p,d)=>[p[`survey_sidewalk_${d}_min_m`],p[`survey_sidewalk_${d}_max_m`]]; // the narrowest and the widest point, and the narrowest gives the colour
-const sd=p=>['left','right'].map(d=>p[`survey_sidewalk_${d}_class_m`]??(exact(p,d)[0]===0&&exact(p,d)[1]?'<1.0':inClass(p[`outline_sidewalk_${d}_width_m`]??exact(p,d)[0]))); // a sidewalk that is missing only in places is not "none"
+const sd=p=>['left','right'].map(d=>p[`survey_sidewalk_${d}_class_m`]??(exact(p,d)[0]===0&&exact(p,d)[1]?'<1.0':inClass(p[`outline_sidewalk_${d}_width_m`]??p[`basemap_sidewalk_${d}_m`]??exact(p,d)[0]))); // a sidewalk that is missing only in places is not "none"
 // the width left at the narrowest obstacle on each side, where the source measured it
 const left=p=>['left','right'].map(d=>p[`survey_at_obstacles_${d}_m`]),atObstacle=w=>w==null?w:w==0?'0':w<1?'<1.0':w<1.5?'1.0-1.5':'>=1.5';
 const states=p=>[p.survey_sidewalk_left_condition,p.survey_sidewalk_right_condition];
@@ -237,7 +246,7 @@ const alone=a=>!town(a).views.includes('walk'),planned=p=>{const w=p.city_plan_s
 const span=(a,b)=>a==null?T('width.under',{w:num(b,1)}):b==null?T('width.over',{w:num(a,1)}):m(a.toFixed(1)==b.toFixed(1)?num(a,1):`${num(a,1)}–${num(b,1)}`);
 const WHY={school:2,health:2,bus_stop:1,main:1},skip=new Set,has=(p,k)=>k=='main'?p.main_road:p['near_'+k];
 const pts=(p,off=skip)=>p.need_level?p.need_level+Object.keys(WHY).reduce((s,k)=>s+(!off.has(k)&&has(p,k)?WHY[k]:0),0):0;
-const good=p=>p.outline_road_width_m&&['agrees','not surveyed'].includes(p.outline_check);const rw=p=>{const w=good(p)?p.outline_road_width_m:p.survey_road_width_m;const c=w=>w<5.5?'<5.5':w<=7.5?'5.5-7.5':w<=11?'7.5-11':'>11',a=p.survey_road_width_min_m,b=p.survey_road_width_max_m;return w?c(w):a&&c(a)==c(b)?c(a):p.survey_road_class_m};
+const good=p=>p.outline_road_width_m&&['agrees','not surveyed'].includes(p.outline_check);const rw=p=>{const w=good(p)?p.outline_road_width_m:p.survey_road_width_m||p.basemap_road_width_m;const c=w=>w<5.5?'<5.5':w<=7.5?'5.5-7.5':w<=11?'7.5-11':'>11',a=p.survey_road_width_min_m,b=p.survey_road_width_max_m;return w?c(w):a&&c(a)==c(b)?c(a):p.survey_road_class_m};
 let mode='walk',area='agios-nikolaos',towns={},part=null;const town=a=>towns[a]||{},can=t=>(town(area).tools||[]).includes(t);
 const css=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 const map=L.map('map',{zoomControl:false,preferCanvas:true,zoomSnap:.5,minZoom:13,maxZoom:20}).setView([35.1903,25.7163],17);
@@ -261,6 +270,7 @@ let acc=[],spots=[];function paint(){const c={};for(const k of M[mode])c[k[0]]=c
   const show=s||(!two&&!off.has(k));
   l.setStyle({color:s?ink:two?land:c[k],opacity:s?(two?.35:1):two?.01:show?1:0,weight:(s?(two?9:7):two?7:k=='unknown'?1.5:4)*f});
   for(const [x,v] of [[a,sides(p)[0]],[b,sides(p)[1]]])if(x){const q=sided()?keyOf(v):'';x.setStyle({color:c[q]||ink,opacity:sided()&&!off.has(q)?1:0,weight:(s?3.4:2.3)*f})}})}
+const blocks=t=>{const S=src[t.source];return S?`<a href="${esc(S.url)}">${esc(el(S.title))}</a>`:''};
 const from=S=>`${T('source')} <a href="${esc(S.url)}">${esc(el(S.title))}</a>`;
 function cross(p,k){const g=f=>[p[`${k}_${f}_min_m`],p[`${k}_${f}_max_m`]],r=g('road_width'),a=g('sidewalk_left'),b=g('sidewalk_right'),pl=g('plan_line_width');
  if(r[0]==null&&pl[0]==null)return'';const mid=v=>(v[0]+v[1])/2,A=13,w=v=>`width:${mid(v)/A*100}%`,S=src[p[k+'_source']]||{};
@@ -279,7 +289,9 @@ function inspected(p){const t=town(p.settlement),a=p.survey_road_width_min_m,b=p
   <dl><dt>${T('road')}</dt><dd>${metres(a,b)}</dd></dl><p class="s">${from(src[t.source])}, ${T('block.pages',{pages:[...new Set(known.map(d=>p[`survey_page_${d}`]).filter(Boolean))].sort((a,b)=>a-b).join(', ')})}</p></div>`}
 function edges(p){const v=['left','right'].map(d=>[p[d+'_side_is'],p[`outline_sidewalk_${d}_width_m`],p[`outline_sidewalk_${d}_widest_m`]]);if(!v.some(x=>x[1]))return'';
  return `${v.every(x=>x[2]<1.5&&x[2])?`<p>${T('edges.neither')}</p>`:''}<div style="--c:var(--outline)"><p class="t">${T('edges')}</p><dl style="margin-top:4px">${v.map(([d,w,most])=>`<dt>${T('walk.'+d)}</dt><dd>${w?T('edges.width',{w:num(w,1),most:num(most,1)}):T('key.walk.unknown')}</dd>`).join('')}<dt>${T('road')}</dt><dd>${T('key.road.unknown')}</dd></dl><p class="s">${T('source')} <a href="${esc(town(p.settlement).layer)}">${T('edges.source')}</a></p></div>`}
-function survey(p){if(outlined(p))return edges(p);if(p.survey_road_width_min_m)return inspected(p);if(!p.survey_road_class_m&&!p.survey_road_width_m&&!onFoot(p)&&!sd(p).some(Boolean)&&!states(p).some(Boolean))return'';const t=town(p.settlement),mark=t.surveyed+(t.walk_classes?'.'+t.walk_classes:'');
+function basemap(p){const w=['left','right'].map(d=>[p[d+'_side_is'],p[`basemap_sidewalk_${d}_m`],p[`basemap_sidewalk_${d}_to`]]),r=p.basemap_road_width_m;if(!r&&!w.some(x=>x[1]))return'';
+ return `<div style="--c:var(--outline)"><p class="t">${T('basemap')}</p><dl style="margin-top:4px">${w.map(([d,v,to])=>`<dt>${T('walk.'+d)}</dt><dd>${v?T('basemap.to.'+to,{w:num(v,1)}):T('basemap.unclear')}</dd>`).join('')}<dt>${T('road')}</dt><dd>${r?T('basemap.road',{w:num(r,1)}):T('key.road.unknown')}</dd></dl><p class="s">${from(src[town(p.settlement).source])}</p></div>`}
+function survey(p){if(outlined(p))return basemap(p)||edges(p);if(p.survey_road_width_min_m)return inspected(p);if(!p.survey_road_class_m&&!p.survey_road_width_m&&!onFoot(p)&&!sd(p).some(Boolean)&&!states(p).some(Boolean))return'';const t=town(p.settlement),mark=t.surveyed+(t.walk_classes?'.'+t.walk_classes:'');
  return `<div style="--c:var(--survey)"><p class="t">${T('survey.'+mark)}</p><dl style="margin-top:4px">${onFoot(p)?`<dt>${T('survey.type')}</dt><dd>${T(p.survey_steps?'class.steps':'survey.pedestrian')}</dd>`:['left','right'].map((d,i)=>`<dt>${T('walk.'+p[d+'_side_is'])}</dt><dd>${exact(p,d)[1]?rg(...exact(p,d)):sd(p)[i]||!t.walk_classes?nice(sd(p)[i]):T('key.walk.unknown')}${states(p)[i]?', '+T('condition.'+states(p)[i]):''}</dd>`).join('')}<dt>${T('road')}</dt><dd>${p.survey_road_width_m?T(t.walk_classes=='exact'?'survey.kerbs':'survey.mean',{w:p.survey_road_width_m}):t.walk_classes?T('key.road.unknown'):nice(p.survey_road_class_m)}</dd></dl><p class="s">${from(src[t.source])}</p></div>`}
 function against(p){const a=p.plan_gap_min_m,b=p.plan_gap_max_m,d=(a,b)=>b==null?T('plan.at_least',{w:num(a,1)}):span(a,b),s=p.plan_state;
  const t=s=='narrower'?T('plan.narrower',{w:d(a,b)}):s=='wider'?T('plan.wider',{w:d(-b,a==null?null:-a)}):T('plan.'+s);
@@ -371,7 +383,7 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
  const dress=()=>{const t=town(area);M.walk=WALK[t.walk_classes||'range'];M.plan=PLAN[alone(area)?'alone':'compared'];M.steps=ACCESS[t.access?'athens':'crete'];$('m-steps').dataset.t=t.access?'mode.crossings':'mode.steps';$('m-steps').innerHTML=T($('m-steps').dataset.t);
   for(const n of ['title','unknown','from']){const e=$('steps-'+n);e.dataset.t='steps.'+n+'.'+(t.access?'athens':'crete');e.innerHTML=T(e.dataset.t)}$('steps-save').href=(t.access||'access')+'.geojson';$('steps-save').download=t.access?t.access+'.geojson':'agios-nikolaos-steps-crossings.geojson';$('m-walk').parentNode.hidden=t.views.length<2;$('m-walk').parentNode.style.gridTemplateColumns=t.views.length%3?'repeat(2,minmax(0,1fr))':'';if(!t.views.includes(mode)){mode=t.views[0];for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==mode)}
   for(const n in M)$('m-'+n).hidden=!t.views.includes(n);for(const n in towns){$('a-'+n).setAttribute('aria-pressed',n===area);$('about-'+towns[n].about).hidden=towns[n].about!==t.about}
-  $('lead').dataset.t='lead.'+t.about;$('lead').innerHTML=T('lead.'+t.about);$('credits').dataset.t='take.credits.'+t.about;$('credits').innerHTML=T('take.credits.'+t.about);
+  $('lead').dataset.t='lead.'+t.about;$('lead').innerHTML=T('lead.'+t.about);$('credits').dataset.t='take.credits.'+t.about;$('credits').innerHTML=T('take.credits.'+t.about,{blocks:blocks(t)});if(t.about=='planned'){$('from-planned').innerHTML=T('from.planned',{blocks:blocks(t)});$('note-planned').innerHTML=T('note.'+area)}
   for(const [i,e] of [['csv','csv'],['geo','geojson']]){$(i).href=`${t.download}.${e}`;$(i).download=`${t.file||'agios-nikolaos'}-widths.${e}`}
   $('walk').hidden=!can('routes');if(!can('routes'))$('walk').open=false;
   $('parts').hidden=!t.parts;if(t.parts)$('part').innerHTML=Object.keys(t.parts).map(n=>`<option value="${n}"${n===part?' selected':''}>${T('part.'+area+'.'+n)}</option>`).join('')};
