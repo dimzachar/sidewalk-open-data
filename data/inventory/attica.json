@@ -75,7 +75,7 @@
     "date": null,
     "terms": "The service states Fees NONE, AccessConstraints NONE; the town's layers in the European catalogue are CC BY 4.0, this one is not listed there",
     "checked": "opened",
-    "note": "588 sidewalk pieces around 53 blocks of the centre, width in metres in a2_width_m (0.09 to 5.93, median 1.87). No survey date or method given."
+    "note": "588 sidewalk pieces around 53 blocks of Kato Chalandri. The width in metres, a2_width_m (0.09 to 5.93, median 1.87), is the width at the widest point of each piece. No survey date or method given."
    },
    {
     "title": "Accessibility plan, deliverable 1, figure 6-2: sidewalk widths of the whole town",
@@ -530,8 +530,8 @@
   "status": "planned only",
   "sources": [
    {
-    "title": "Legal building lines and city blocks",
-    "url": "https://gis.ilion.gr/geoserver/ilionvec/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ilionvec:tsp_lin_poleodomikes_grammes",
+    "title": "Legal city blocks",
+    "url": "https://gis.ilion.gr/geoserver/ilionvec/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ilionvec:tsp_pol_oikodomika_tetragona",
     "page": null,
     "kind": "city plan",
     "covers": [
@@ -541,7 +541,7 @@
     "date": null,
     "terms": "CC BY 4.0 in the European catalogue (data.europa.eu); the service itself states Fees NONE, AccessConstraints NONE",
     "checked": "opened",
-    "note": "16,961 lines and 1,749 blocks. The lines have a street width field, platos_odo, empty in all of them."
+    "note": "1,670 blocks; 682 are marked as annulled, mostly by the Council of State, or as outside the plan. The layer of legal lines, tsp_lin_poleodomikes_grammes (16,961), has a street width field, platos_odo, empty in all of them."
    }
   ],
   "looked_at": [],

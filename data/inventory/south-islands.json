@@ -330,7 +330,7 @@
     "date": null,
     "terms": "Creative Commons Attribution 4.0 International (catalogue page on data.europa.eu)",
     "checked": "opened",
-    "note": "2,111 blocks, EPSG:2100, no overlaps, median gap to the nearest block 5.0 m. The gaps give the planned width of the whole street, not today's. A second layer, tsp_pol_ot_rymotomika_oria_final, has 2,446 blocks. Dates of the plans are per block."
+    "note": "2,111 blocks, EPSG:2100, no overlaps, median gap to the nearest block 5.0 m. The gaps give the planned width of the whole street, not today's. A second layer, tsp_pol_ot_rymotomika_oria_final, says that the plan of Paralia Vergas, 264 of the blocks, was struck down at the Council of State. Dates of the plans are per block."
    },
    {
     "title": "Road network of the Laiika area",

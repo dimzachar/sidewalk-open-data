@@ -1,4 +1,5 @@
 """Thessaloniki: widths measured on the municipality's base map, which is neither a survey of widths nor dated."""
+from conftest import choose
 import csv, json, sys
 from pathlib import Path
 import pytest
@@ -72,7 +73,7 @@ def test_a_building_behind_the_neighbours_wall_is_a_yard():
 # --- the page
 
 def opened(page, name='Thessaloniki'):
-    page.click('#a-thessaloniki'); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
+    choose(page, 'thessaloniki'); page.wait_for_function(f"document.getElementById('ttl').textContent.includes('{name}')")
     return ready(page)
 
 def test_a_visitor_sees_measured_widths_and_how_much_is_unknown(visit):

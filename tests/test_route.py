@@ -1,4 +1,5 @@
 """Walking routes: checked against a separate shortest-path search over the dataset, and used in the browser."""
+from conftest import choose
 import heapq, json, math, re
 from collections import defaultdict
 from pathlib import Path
@@ -97,7 +98,7 @@ def test_a_visitor_compares_two_routes(visit):
     more = page.inner_text('#wk-list'); page.click('#wk-short'); assert page.inner_text('#wk-list') != more
     page.locator('#wk-list button').first.click(); assert page.locator('#card h3').inner_text()
     assert page.evaluate('document.documentElement.scrollWidth') <= 390
-    page.click('#a-elounda')
+    choose(page, 'elounda')
     assert out.is_hidden() and page.input_value('#wk-from') == ''
     left = sum(f['properties']['settlement'] == 'elounda' for f in FOOTPATHS)     # only the town's own footpaths stay drawn
     assert page.locator('.wk-line').count() == page.locator('.wk-osm').count() == left

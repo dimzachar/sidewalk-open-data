@@ -8,6 +8,10 @@ ROOT = Path(__file__).parent.parent
 DATABASES = {'reports': 'REPORTS-sidewalk-map', 'backups': 'BACKUPS-sidewalk-map'}
 _direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
+def choose(page, town):
+    """Open a town as a visitor does, from the list under the search box."""
+    page.click('#town'); page.click(f'#a-{town}')
+
 class Site:
     def __init__(self, url): self.url = url
 
