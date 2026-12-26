@@ -1,4 +1,4 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens and Heraklion
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Piraeus and Heraklion
 
 One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens), and so has Heraklion, with planned widths only, under [Heraklion](#heraklion).
 
@@ -7,6 +7,8 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
+| `data/piraeus.csv`, `data/piraeus.geojson` | Piraeus: the blocks its accessibility plan inspected, see "Piraeus" |
+| `data/piraeus_readings.csv` | The rows of that plan's tables, with page numbers |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
 | `data/published_widths.json` | Exact figures found in text sources, with links. Edit this to add figures, with each title, extent and note also in Greek (`_el`) |
@@ -116,7 +118,7 @@ Not read: DWG files, maps turned away from north, and widths written as text bes
 - Left and right follow the direction the line is drawn; `left_side_is` and `right_side_is` give the compass side.
 - `need_level`: how little sidewalk the better side has. 3 none, 2 under 1.0 m, 1 1.0-1.5 m, 0 at least 1.5 m on one side. Blank when `need_state` is `unknown` (too little could be read) or `not applicable` (pedestrian streets and steps). The 2021 study is used where it exists, otherwise the 2020 survey.
 - `near_school`, `near_health`, `near_bus_stop`, with `_m`: nearest one within 150 m in a straight line. Schools and the hospital are the municipality's; OpenStreetMap adds bus stops, a few schools and care homes. Its bus stops may be incomplete. Doctors' offices and pharmacies are not counted.
-- `clear_passage_m` is always empty: no source measures it.
+- `clear_passage_m` is always empty: no source measures it along a street. For Piraeus, `survey_at_obstacles_*` has the width left at obstacles.
 
 Blank means unknown. Nothing has been filled in by assumption.
 
@@ -165,6 +167,18 @@ On the page, `data/towns.json` says that Athens has only the sidewalk and road v
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 
+## Piraeus
+
+`scripts/build_piraeus.py` makes one record per street stretch, 72 in all and 4.4 km, from the [accessibility plan](https://piraeus.gov.gr/wp-content/uploads/2024/09/sap-dimou-peiraia-paradoteo-p2.pdf) of the Municipality of Piraeus (deliverable 2, February 2024, by VMC Techniki). The plan inspected chosen walking routes on site, and its first deliverable, with those inspections, was submitted in November 2023. **The rest of Piraeus is unknown, and these routes do not represent the city**: they were chosen because they are busy and need work.
+
+- `piraeus_readings.csv` holds the 134 rows of the tables on PDF pages 60 to 181, one per side of a block. `at_obstacles` is the plan's own wording and `narrowest_m` the smallest figure in it. It is 0 where the plan says in words that nothing is left. Street names are spelled as in OpenStreetMap.
+- `survey_sidewalk_*_min_m` and `_max_m`: total sidewalk width. Two equal values are one printed figure.
+- `survey_at_obstacles_*_m`: the plan's column "Πλάτος πεζοδρομίου στα εμπόδια", the width left at poles, trees, steps and shop furniture. The plan's notes call it "ελεύθερη όδευση". It is a reading at single points, so **under 1.50 m shows a problem on the block, and 1.50 m or more does not show that the block meets the rule**. Blank means that the plan gives no reading, not that there is no obstacle. 0 often stands for steps or level changes in the sidewalk.
+- `survey_block_*`, `survey_page_*`: the block a side's figures cover, and the PDF page. The plan does not say where on the block the narrow point is. A line is cut where the blocks of its two sides end at different places, so one reading can stand on two stretches. Count blocks, not stretches.
+- The plan does not say what the widths were measured with.
+- Three rows are not on the map: Dilaveri street, whose block is too short to find and whose sidewalk width (6.8 m) looks like the road's, and both sides of Dafniou from Gravias to Dragatsaniou, which do not meet in OpenStreetMap.
+- No reuse terms were found for the plan. The site's rules turn Claude's crawler away, so the scripts and nightly checks do not fetch from it. To check a figure, open the PDF yourself.
+
 ## Town summaries and printing
 
 "Summary to quote or print" gives a few figures for each town. "Print this street" prints one street with every stretch.
@@ -202,6 +216,8 @@ Width classes: Municipality of Agios Nikolaos, sustainable mobility plan, delive
 Athens widths and street lines: Walkable Athens, Municipality of Athens and National Technical University of Athens (NTUA), 2024.
 
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
+
+Piraeus widths: Municipality of Piraeus, accessibility plan, deliverable 2, February 2024, by VMC Techniki. No reuse terms were found; only the measurements are taken from it. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
 
 Heraklion planned widths: Municipality of Heraklion, layer [`herakliovect:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
 
