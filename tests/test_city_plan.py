@@ -1,5 +1,5 @@
 """The data rules for the towns whose widths come only from the city plan: planned, never as the street is today."""
-from conftest import choose, views
+from conftest import choose, find, views
 import csv, json, struct, sys, zipfile
 import town_files
 from pathlib import Path
@@ -171,7 +171,7 @@ def test_a_link_opens_heraklion_and_a_street_is_found(visit):
     page = ready(visit())
     page.goto('about:blank'); page.goto(page.site + '#heraklion')
     page.wait_for_function("document.getElementById('ttl').textContent.includes('Heraklion')")
-    page.fill('#q', 'Κονδυλάκη'); page.press('#q', 'Enter')
+    find(page, 'Κονδυλάκη')
     page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κονδυλάκη')")
     with page.expect_download() as d: page.click('#csv')
     assert Path(d.value.path()).read_bytes() == (ROOT / 'data/heraklion.csv').read_bytes() and not page.problems

@@ -1,0 +1,761 @@
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_road_class_m,clear_passage_m,osm_last_edit,best_evidence,confidence
+lem-53590555-26,lemnos,53590555,Μύρινα - Κάσπακας,secondary,52.2,east,west,2021-10,7.5-11,,2026-04-20,survey,medium
+lem-53590555-27,lemnos,53590555,Μύρινα - Κάσπακας,secondary,52.2,east,west,2021-10,7.5-11,,2026-04-20,survey,medium
+lem-53590661-0,lemnos,53590661,Παύλου Κουντουριώτη,tertiary,46.4,south-east,north-west,2021-10,5.5-7.5,,2023-05-29,survey,medium
+lem-53590661-1,lemnos,53590661,Παύλου Κουντουριώτη,tertiary,46.4,south-east,north-west,2021-10,5.5-7.5,,2023-05-29,survey,medium
+lem-53590661-2,lemnos,53590661,Παύλου Κουντουριώτη,tertiary,46.4,south-east,north-west,2021-10,5.5-7.5,,2023-05-29,survey,medium
+lem-101310689-0,lemnos,101310689,Δημοκρατίας,secondary,41.8,west,east,2021-10,7.5-11,,2022-07-24,survey,medium
+lem-101310689-1,lemnos,101310689,Δημοκρατίας,secondary,17.9,west,east,2021-10,<5.5,,2022-07-24,survey,medium
+lem-101310689-2,lemnos,101310689,Δημοκρατίας,secondary,36.3,west,east,2021-10,7.5-11,,2022-07-24,survey,medium
+lem-101310689-3,lemnos,101310689,Δημοκρατίας,secondary,36.3,west,east,2021-10,7.5-11,,2022-07-24,survey,medium
+lem-101310689-4,lemnos,101310689,Δημοκρατίας,secondary,39.7,west,east,2021-10,7.5-11,,2022-07-24,survey,medium
+lem-101310689-5,lemnos,101310689,Δημοκρατίας,secondary,33.8,west,east,2021-10,7.5-11,,2022-07-24,survey,medium
+lem-101310689-6,lemnos,101310689,Δημοκρατίας,secondary,53.9,west,east,2021-10,7.5-11,,2022-07-24,survey,medium
+lem-101310689-7,lemnos,101310689,Δημοκρατίας,secondary,53.9,west,east,2021-10,7.5-11,,2022-07-24,survey,medium
+lem-101310689-8,lemnos,101310689,Δημοκρατίας,secondary,53.9,north-west,south-east,2021-10,7.5-11,,2022-07-24,survey,medium
+lem-101310699-17,lemnos,101310699,Περιφερειακή Οδός,secondary,57.2,west,east,2021-10,7.5-11,,2025-02-21,survey,medium
+lem-101310699-24,lemnos,101310699,Περιφερειακή Οδός,secondary,57.2,west,east,2021-10,7.5-11,,2025-02-21,survey,medium
+lem-101310699-31,lemnos,101310699,Περιφερειακή Οδός,secondary,57.2,north-west,south-east,2021-10,7.5-11,,2025-02-21,survey,medium
+lem-102422325-0,lemnos,102422325,,unclassified,59.9,north,south,2021-10,7.5-11,,2021-08-22,survey,medium
+lem-102422946-0,lemnos,102422946,Νέας Μαδύτου,secondary,34.3,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-1,lemnos,102422946,Νέας Μαδύτου,secondary,12.4,south-east,north-west,,,,2023-08-06,unknown,
+lem-102422946-2,lemnos,102422946,Νέας Μαδύτου,secondary,32.2,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-3,lemnos,102422946,Νέας Μαδύτου,secondary,32.2,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-4,lemnos,102422946,Νέας Μαδύτου,secondary,31.3,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-5,lemnos,102422946,Νέας Μαδύτου,secondary,56.7,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-6,lemnos,102422946,Νέας Μαδύτου,secondary,56.7,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-7,lemnos,102422946,Νέας Μαδύτου,secondary,53.1,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-8,lemnos,102422946,Νέας Μαδύτου,secondary,53.1,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-9,lemnos,102422946,Νέας Μαδύτου,secondary,53.1,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-10,lemnos,102422946,Νέας Μαδύτου,secondary,53.1,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-11,lemnos,102422946,Νέας Μαδύτου,secondary,53.1,south,north,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102422946-12,lemnos,102422946,Νέας Μαδύτου,secondary,53.1,south,north,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-102453974-0,lemnos,102453974,Ποσειδώνος,residential,53.3,north-east,south-west,2021-10,<5.5,,2021-12-17,survey,medium
+lem-102453976-0,lemnos,102453976,Μπότσαρη,residential,55.2,north,south,2021-10,7.5-11,,2021-08-24,survey,medium
+lem-102453976-1,lemnos,102453976,Μπότσαρη,residential,55.2,north,south,2021-10,7.5-11,,2021-08-24,survey,medium
+lem-102453976-2,lemnos,102453976,Μπότσαρη,residential,56.5,north,south,2021-10,7.5-11,,2021-08-24,survey,medium
+lem-102453976-3,lemnos,102453976,Μπότσαρη,residential,26.0,north,south,2021-10,7.5-11,,2021-08-24,survey,medium
+lem-102453976-4,lemnos,102453976,Μπότσαρη,residential,58.5,north,south,2021-10,7.5-11,,2021-08-24,survey,medium
+lem-102453976-5,lemnos,102453976,Μπότσαρη,residential,9.6,north-west,south-east,2021-10,<5.5,,2021-08-24,survey,medium
+lem-102453976-6,lemnos,102453976,Μπότσαρη,residential,10.3,north-west,south-east,,,,2021-08-24,unknown,
+lem-102453977-0,lemnos,102453977,,residential,36.1,east,west,2021-10,<5.5,,2012-11-03,survey,medium
+lem-102453977-1,lemnos,102453977,,residential,31.2,east,west,2021-10,<5.5,,2012-11-03,survey,medium
+lem-102453977-2,lemnos,102453977,,residential,31.2,east,west,2021-10,<5.5,,2012-11-03,survey,medium
+lem-102453978-0,lemnos,102453978,Κοραή,residential,54.6,north,south,2021-10,<5.5,,2021-06-10,survey,medium
+lem-102453981-0,lemnos,102453981,Λαπά,residential,34.4,west,east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-102453981-1,lemnos,102453981,Λαπά,residential,34.4,west,east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-102453981-2,lemnos,102453981,Λαπά,residential,48.4,north-west,south-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-102453981-3,lemnos,102453981,Λαπά,residential,48.4,west,east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-102453981-4,lemnos,102453981,Λαπά,residential,48.4,west,east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-102453982-0,lemnos,102453982,Περσέως,residential,58.9,south,north,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-102453982-1,lemnos,102453982,Περσέως,residential,58.9,south-east,north-west,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-102453983-0,lemnos,102453983,Κοιμήσεως Θεοτόκου,tertiary,59.4,north,south,2021-10,5.5-7.5,,2023-10-28,survey,medium
+lem-102453983-1,lemnos,102453983,Κοιμήσεως Θεοτόκου,tertiary,48.3,north-east,south-west,2021-10,5.5-7.5,,2023-10-28,survey,medium
+lem-102482515-0,lemnos,102482515,Μακεδονίας,tertiary,25.8,west,east,,,,2023-05-29,unknown,
+lem-102482516-0,lemnos,102482516,Εθνικής Αντίστασης,tertiary,36.0,west,east,2021-10,5.5-7.5,,2020-10-15,survey,medium
+lem-102482516-1,lemnos,102482516,Εθνικής Αντίστασης,tertiary,36.0,west,east,2021-10,5.5-7.5,,2020-10-15,survey,medium
+lem-102482516-2,lemnos,102482516,Εθνικής Αντίστασης,tertiary,7.7,west,east,,,,2020-10-15,unknown,
+lem-102482516-3,lemnos,102482516,Εθνικής Αντίστασης,tertiary,48.6,west,east,2021-10,5.5-7.5,,2020-10-15,survey,medium
+lem-102482516-4,lemnos,102482516,Εθνικής Αντίστασης,tertiary,49.6,west,east,2021-10,5.5-7.5,,2020-10-15,survey,medium
+lem-102482518-0,lemnos,102482518,Μητροπόλεως,tertiary,52.6,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-1,lemnos,102482518,Μητροπόλεως,tertiary,52.6,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-2,lemnos,102482518,Μητροπόλεως,tertiary,52.6,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-3,lemnos,102482518,Μητροπόλεως,tertiary,40.8,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-4,lemnos,102482518,Μητροπόλεως,tertiary,40.8,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-5,lemnos,102482518,Μητροπόλεως,tertiary,20.0,north-west,south-east,,,,2023-06-13,unknown,
+lem-102482518-6,lemnos,102482518,Μητροπόλεως,tertiary,11.8,north-west,south-east,,,,2023-06-13,unknown,
+lem-102482518-7,lemnos,102482518,Μητροπόλεως,tertiary,45.6,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-8,lemnos,102482518,Μητροπόλεως,tertiary,45.6,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-9,lemnos,102482518,Μητροπόλεως,tertiary,8.9,north,south,,,,2023-06-13,unknown,
+lem-102482518-10,lemnos,102482518,Μητροπόλεως,tertiary,37.9,north-west,south-east,,,,2023-06-13,unknown,
+lem-102482518-11,lemnos,102482518,Μητροπόλεως,tertiary,37.9,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-12,lemnos,102482518,Μητροπόλεως,tertiary,57.7,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-13,lemnos,102482518,Μητροπόλεως,tertiary,57.7,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-14,lemnos,102482518,Μητροπόλεως,tertiary,31.4,north,south,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-15,lemnos,102482518,Μητροπόλεως,tertiary,57.4,north-west,south-east,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102482518-16,lemnos,102482518,Μητροπόλεως,tertiary,57.4,north,south,2021-10,7.5-11,,2023-06-13,survey,medium
+lem-102677814-0,lemnos,102677814,Γεωργίου Σεφέρη,tertiary,30.1,north,south,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-102677814-1,lemnos,102677814,Γεωργίου Σεφέρη,tertiary,30.1,north,south,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-102677814-2,lemnos,102677814,Γεωργίου Σεφέρη,tertiary,44.8,north,south,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-102677814-3,lemnos,102677814,Γεωργίου Σεφέρη,tertiary,37.1,north,south,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-102677814-4,lemnos,102677814,Γεωργίου Σεφέρη,tertiary,37.1,north,south,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-102677814-5,lemnos,102677814,Γεωργίου Σεφέρη,tertiary,34.0,north,south,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-102677816-0,lemnos,102677816,Περιβόλιον Λάρνακας Κύπρου,residential,16.9,south,north,2021-10,<5.5,,2021-08-16,survey,medium
+lem-102677816-1,lemnos,102677816,Περιβόλιον Λάρνακας Κύπρου,residential,55.3,south-west,north-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-102677816-2,lemnos,102677816,Περιβόλιον Λάρνακας Κύπρου,residential,55.3,south-west,north-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-102677816-3,lemnos,102677816,Περιβόλιον Λάρνακας Κύπρου,residential,55.3,south,north,2021-10,<5.5,,2021-08-16,survey,medium
+lem-102677821-0,lemnos,102677821,Λύσης Κύπρου,residential,37.7,north-west,south-east,2021-10,<5.5,,2020-08-11,survey,medium
+lem-102677821-1,lemnos,102677821,Λύσης Κύπρου,residential,37.7,north-west,south-east,2021-10,<5.5,,2020-08-11,survey,medium
+lem-102677824-0,lemnos,102677824,,unclassified,59.9,west,east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-1,lemnos,102677824,,unclassified,59.9,south,north,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-2,lemnos,102677824,,unclassified,59.9,south,north,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-3,lemnos,102677824,,unclassified,59.9,south,north,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-4,lemnos,102677824,,unclassified,54.3,south-west,north-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-5,lemnos,102677824,,unclassified,54.3,south-west,north-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-6,lemnos,102677824,,unclassified,54.3,south-west,north-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-7,lemnos,102677824,,unclassified,54.3,south-west,north-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-8,lemnos,102677824,,unclassified,54.3,south,north,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-9,lemnos,102677824,,unclassified,54.3,south,north,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-10,lemnos,102677824,,unclassified,54.3,south-west,north-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-11,lemnos,102677824,,unclassified,28.7,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-12,lemnos,102677824,,unclassified,54.5,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-13,lemnos,102677824,,unclassified,54.5,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-14,lemnos,102677824,,unclassified,54.5,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-15,lemnos,102677824,,unclassified,58.6,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-16,lemnos,102677824,,unclassified,58.6,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-17,lemnos,102677824,,unclassified,58.6,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-18,lemnos,102677824,,unclassified,50.2,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-19,lemnos,102677824,,unclassified,50.2,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-20,lemnos,102677824,,unclassified,54.8,west,east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-21,lemnos,102677824,,unclassified,54.8,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-22,lemnos,102677824,,unclassified,54.8,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-23,lemnos,102677824,,unclassified,5.7,north-west,south-east,,,,2025-12-02,unknown,
+lem-102677824-24,lemnos,102677824,,unclassified,52.4,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-25,lemnos,102677824,,unclassified,52.4,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-26,lemnos,102677824,,unclassified,52.4,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-27,lemnos,102677824,,unclassified,52.4,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-28,lemnos,102677824,,unclassified,55.0,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-29,lemnos,102677824,,unclassified,55.0,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-30,lemnos,102677824,,unclassified,55.0,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-31,lemnos,102677824,,unclassified,55.0,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-32,lemnos,102677824,,unclassified,35.3,north,south,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-33,lemnos,102677824,,unclassified,35.3,north,south,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-34,lemnos,102677824,,unclassified,50.6,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-35,lemnos,102677824,,unclassified,50.6,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-36,lemnos,102677824,,unclassified,50.6,north,south,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-37,lemnos,102677824,,unclassified,50.6,north,south,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-38,lemnos,102677824,,unclassified,50.6,north-west,south-east,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677824-39,lemnos,102677824,,unclassified,50.6,north,south,2021-10,<5.5,,2025-12-02,survey,medium
+lem-102677826-0,lemnos,102677826,Π. Κυδά,pedestrian,51.7,west,east,2021-10,<5.5,,2023-08-06,survey,medium
+lem-102677826-1,lemnos,102677826,Π. Κυδά,pedestrian,57.9,west,east,2021-10,<5.5,,2023-08-06,survey,medium
+lem-102677826-2,lemnos,102677826,Π. Κυδά,pedestrian,57.9,west,east,2021-10,<5.5,,2023-08-06,survey,medium
+lem-102677826-3,lemnos,102677826,Π. Κυδά,pedestrian,7.0,south-west,north-east,,,,2023-08-06,unknown,
+lem-102677826-4,lemnos,102677826,Π. Κυδά,pedestrian,31.1,south-west,north-east,2021-10,<5.5,,2023-08-06,survey,medium
+lem-102677826-5,lemnos,102677826,Π. Κυδά,pedestrian,38.4,west,east,2021-10,<5.5,,2023-08-06,survey,medium
+lem-114538135-0,lemnos,114538135,Πύρρου,residential,29.9,north,south,2021-10,<5.5,,2021-08-16,survey,medium
+lem-114538135-1,lemnos,114538135,Πύρρου,residential,24.8,north,south,2021-10,<5.5,,2021-08-16,survey,medium
+lem-114538138-0,lemnos,114538138,Εθνικής Αντίστασης,residential,51.1,south-east,north-west,2021-10,5.5-7.5,,2021-08-27,survey,medium
+lem-114538138-1,lemnos,114538138,Εθνικής Αντίστασης,residential,51.1,south-east,north-west,2021-10,5.5-7.5,,2021-08-27,survey,medium
+lem-114538138-2,lemnos,114538138,Εθνικής Αντίστασης,residential,51.1,south-east,north-west,2021-10,5.5-7.5,,2021-08-27,survey,medium
+lem-114538139-0,lemnos,114538139,Μοσχίδη,residential,28.6,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538139-1,lemnos,114538139,Μοσχίδη,residential,29.0,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538139-2,lemnos,114538139,Μοσχίδη,residential,43.4,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538139-3,lemnos,114538139,Μοσχίδη,residential,30.4,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538139-4,lemnos,114538139,Μοσχίδη,residential,30.4,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538139-5,lemnos,114538139,Μοσχίδη,residential,41.6,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538139-6,lemnos,114538139,Μοσχίδη,residential,41.6,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538140-0,lemnos,114538140,Ειρήνης,residential,48.9,south,north,2021-10,<5.5,,2021-08-26,survey,medium
+lem-114538140-1,lemnos,114538140,Ειρήνης,residential,48.9,south,north,2021-10,<5.5,,2021-08-26,survey,medium
+lem-114538140-2,lemnos,114538140,Ειρήνης,residential,50.4,south-west,north-east,2021-10,<5.5,,2021-08-26,survey,medium
+lem-114538140-3,lemnos,114538140,Ειρήνης,residential,50.4,south-west,north-east,2021-10,<5.5,,2021-08-26,survey,medium
+lem-114538141-0,lemnos,114538141,Αγίου Παντελεήμονος,residential,50.1,south,north,2021-10,<5.5,,2021-08-18,survey,medium
+lem-114538141-1,lemnos,114538141,Αγίου Παντελεήμονος,residential,50.1,south,north,2021-10,<5.5,,2021-08-18,survey,medium
+lem-114538141-2,lemnos,114538141,Αγίου Παντελεήμονος,residential,50.1,south,north,2021-10,<5.5,,2021-08-18,survey,medium
+lem-114538141-3,lemnos,114538141,Αγίου Παντελεήμονος,residential,50.1,south,north,2021-10,<5.5,,2021-08-18,survey,medium
+lem-114538141-4,lemnos,114538141,Αγίου Παντελεήμονος,residential,50.1,east,west,2021-10,<5.5,,2021-08-18,survey,medium
+lem-114538143-0,lemnos,114538143,,residential,43.4,south,north,2021-10,<5.5,,2021-08-25,survey,medium
+lem-114538143-1,lemnos,114538143,,residential,43.4,south,north,2021-10,<5.5,,2021-08-25,survey,medium
+lem-114538143-2,lemnos,114538143,,residential,50.1,south,north,2021-10,<5.5,,2021-08-25,survey,medium
+lem-114538143-3,lemnos,114538143,,residential,50.1,south,north,2021-10,<5.5,,2021-08-25,survey,medium
+lem-114538145-2,lemnos,114538145,,unclassified,55.6,south,north,2021-10,7.5-11,,2024-08-23,survey,medium
+lem-114538145-4,lemnos,114538145,,unclassified,55.6,south-west,north-east,2021-10,7.5-11,,2024-08-23,survey,medium
+lem-114538145-8,lemnos,114538145,,unclassified,55.6,south-west,north-east,2021-10,7.5-11,,2024-08-23,survey,medium
+lem-114538145-9,lemnos,114538145,,unclassified,55.6,south,north,2021-10,7.5-11,,2024-08-23,survey,medium
+lem-114538145-11,lemnos,114538145,,unclassified,55.6,south,north,2021-10,7.5-11,,2024-08-23,survey,medium
+lem-114538147-0,lemnos,114538147,Δελμούζου,residential,35.7,south-east,north-west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114538147-1,lemnos,114538147,Δελμούζου,residential,45.4,south-east,north-west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114538147-2,lemnos,114538147,Δελμούζου,residential,45.4,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114538147-3,lemnos,114538147,Δελμούζου,residential,10.1,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114538147-4,lemnos,114538147,Δελμούζου,residential,27.8,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114538147-5,lemnos,114538147,Δελμούζου,residential,31.7,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114538149-0,lemnos,114538149,,secondary,17.5,east,west,,,,2024-08-22,unknown,
+lem-114538149-1,lemnos,114538149,,secondary,43.9,east,west,2021-10,5.5-7.5,,2024-08-22,survey,medium
+lem-114538149-2,lemnos,114538149,,secondary,34.0,south-east,north-west,2021-10,5.5-7.5,,2024-08-22,survey,medium
+lem-114538149-3,lemnos,114538149,,secondary,34.0,south-east,north-west,2021-10,5.5-7.5,,2024-08-22,survey,medium
+lem-114538149-4,lemnos,114538149,,secondary,59.4,south-east,north-west,2021-10,5.5-7.5,,2024-08-22,survey,medium
+lem-114538149-5,lemnos,114538149,,secondary,38.8,south-east,north-west,2021-10,5.5-7.5,,2024-08-22,survey,medium
+lem-114538149-6,lemnos,114538149,,secondary,38.8,south-east,north-west,2021-10,5.5-7.5,,2024-08-22,survey,medium
+lem-114538150-0,lemnos,114538150,Γαρουφαλλίδου,residential,30.1,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538150-1,lemnos,114538150,Γαρουφαλλίδου,residential,30.1,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538150-2,lemnos,114538150,Γαρουφαλλίδου,residential,31.1,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538150-3,lemnos,114538150,Γαρουφαλλίδου,residential,31.1,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538150-4,lemnos,114538150,Γαρουφαλλίδου,residential,42.5,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538150-5,lemnos,114538150,Γαρουφαλλίδου,residential,42.5,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538150-6,lemnos,114538150,Γαρουφαλλίδου,residential,44.3,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538150-7,lemnos,114538150,Γαρουφαλλίδου,residential,48.6,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114538152-0,lemnos,114538152,Ηρακλέους,residential,38.3,south-west,north-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114538152-1,lemnos,114538152,Ηρακλέους,residential,48.3,south-west,north-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114538152-2,lemnos,114538152,Ηρακλέους,residential,35.4,south-west,north-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114538152-3,lemnos,114538152,Ηρακλέους,residential,35.4,west,east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-114578850-0,lemnos,114578850,Φιλίππου,residential,44.5,west,east,2021-10,<5.5,,2021-08-25,survey,medium
+lem-114578850-1,lemnos,114578850,Φιλίππου,residential,44.5,north-west,south-east,2021-10,<5.5,,2021-08-25,survey,medium
+lem-114578850-2,lemnos,114578850,Φιλίππου,residential,17.0,north-west,south-east,2021-10,<5.5,,2021-08-25,survey,medium
+lem-114578850-3,lemnos,114578850,Φιλίππου,residential,26.7,north-west,south-east,2021-10,<5.5,,2021-08-25,survey,medium
+lem-114578856-0,lemnos,114578856,Βλαχάκου,residential,55.0,north-east,south-west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578856-1,lemnos,114578856,Βλαχάκου,residential,50.9,north-east,south-west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578856-2,lemnos,114578856,Βλαχάκου,residential,55.9,north-east,south-west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578864-0,lemnos,114578864,Καραθανάση,residential,56.0,east,west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-114578864-1,lemnos,114578864,Καραθανάση,residential,38.5,east,west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-114578864-2,lemnos,114578864,Καραθανάση,residential,38.5,east,west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-114578864-3,lemnos,114578864,Καραθανάση,residential,38.6,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-114578864-4,lemnos,114578864,Καραθανάση,residential,36.0,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-114578864-5,lemnos,114578864,Καραθανάση,residential,41.0,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-114578864-6,lemnos,114578864,Καραθανάση,residential,41.0,south-east,north-west,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-114578880-0,lemnos,114578880,,residential,49.2,east,west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578880-1,lemnos,114578880,,residential,49.2,east,west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578881-6,lemnos,114578881,,residential,58.7,west,east,2021-10,5.5-7.5,,2020-10-27,survey,medium
+lem-114578881-7,lemnos,114578881,,residential,58.7,south-west,north-east,2021-10,5.5-7.5,,2020-10-27,survey,medium
+lem-114578922-0,lemnos,114578922,Αγίας Τριάδας,residential,55.3,west,east,2021-10,<5.5,,2024-06-22,survey,medium
+lem-114578922-1,lemnos,114578922,Αγίας Τριάδας,residential,55.3,south-west,north-east,2021-10,<5.5,,2024-06-22,survey,medium
+lem-114578922-2,lemnos,114578922,Αγίας Τριάδας,residential,55.3,south-west,north-east,2021-10,<5.5,,2024-06-22,survey,medium
+lem-114578922-3,lemnos,114578922,Αγίας Τριάδας,residential,55.3,south-west,north-east,2021-10,<5.5,,2024-06-22,survey,medium
+lem-114578922-4,lemnos,114578922,Αγίας Τριάδας,residential,55.3,south-west,north-east,2021-10,<5.5,,2024-06-22,survey,medium
+lem-114578923-0,lemnos,114578923,Ιπποκράτους,residential,38.4,north-east,south-west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-114578923-1,lemnos,114578923,Ιπποκράτους,residential,38.4,north-east,south-west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-114578925-0,lemnos,114578925,Σοφοκλέους,residential,33.1,south,north,2021-10,<5.5,,2021-08-16,survey,medium
+lem-114578925-1,lemnos,114578925,Σοφοκλέους,residential,33.1,south,north,2021-10,<5.5,,2021-08-16,survey,medium
+lem-114578925-2,lemnos,114578925,Σοφοκλέους,residential,49.4,south-west,north-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-114578925-3,lemnos,114578925,Σοφοκλέους,residential,49.4,south-east,north-west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-114578925-4,lemnos,114578925,Σοφοκλέους,residential,49.4,east,west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-114578926-0,lemnos,114578926,Οδυσσέα Ελύτη,residential,50.2,south,north,2021-10,<5.5,,2025-05-15,survey,medium
+lem-114578930-0,lemnos,114578930,Θόαντος,residential,32.8,north-west,south-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578930-1,lemnos,114578930,Θόαντος,residential,32.8,north-west,south-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578930-2,lemnos,114578930,Θόαντος,residential,32.4,north-west,south-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578930-3,lemnos,114578930,Θόαντος,residential,32.4,north-west,south-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578930-4,lemnos,114578930,Θόαντος,residential,50.1,north-west,south-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578930-5,lemnos,114578930,Θόαντος,residential,50.1,west,east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578930-6,lemnos,114578930,Θόαντος,residential,32.1,west,east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-114578936-0,lemnos,114578936,Βάρναλη,residential,45.7,east,west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114578936-1,lemnos,114578936,Βάρναλη,residential,45.7,east,west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114578936-2,lemnos,114578936,Βάρναλη,residential,57.0,east,west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-114578940-0,lemnos,114578940,Ορλώφ,residential,58.9,north,south,2021-10,<5.5,,2026-04-16,survey,medium
+lem-114578940-1,lemnos,114578940,Ορλώφ,residential,58.9,north,south,2021-10,<5.5,,2026-04-16,survey,medium
+lem-114578940-2,lemnos,114578940,Ορλώφ,residential,58.9,north,south,2021-10,<5.5,,2026-04-16,survey,medium
+lem-114578940-3,lemnos,114578940,Ορλώφ,residential,58.9,north,south,2021-10,<5.5,,2026-04-16,survey,medium
+lem-114578942-0,lemnos,114578942,,residential,17.6,north,south,2021-10,<5.5,,2020-10-15,survey,medium
+lem-114578942-1,lemnos,114578942,,residential,38.6,north,south,2021-10,<5.5,,2020-10-15,survey,medium
+lem-114578942-2,lemnos,114578942,,residential,38.6,north,south,2021-10,<5.5,,2020-10-15,survey,medium
+lem-114579147-3,lemnos,114579147,,residential,48.7,east,west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-114579150-0,lemnos,114579150,,residential,56.4,north-east,south-west,2021-10,<5.5,,2025-12-04,survey,medium
+lem-114579150-1,lemnos,114579150,,residential,56.4,north-east,south-west,2021-10,<5.5,,2025-12-04,survey,medium
+lem-114579150-2,lemnos,114579150,,residential,56.4,north-east,south-west,2021-10,<5.5,,2025-12-04,survey,medium
+lem-114579150-3,lemnos,114579150,,residential,56.4,north,south,2021-10,<5.5,,2025-12-04,survey,medium
+lem-114579155-0,lemnos,114579155,Ουρανού,residential,46.7,north-west,south-east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-114579155-1,lemnos,114579155,Ουρανού,residential,46.7,north-west,south-east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-114579155-2,lemnos,114579155,Ουρανού,residential,46.7,north-west,south-east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-114579155-3,lemnos,114579155,Ουρανού,residential,46.7,north-west,south-east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-114579157-0,lemnos,114579157,,residential,51.0,south,north,2021-10,<5.5,,2021-08-24,survey,medium
+lem-114579157-1,lemnos,114579157,,residential,51.0,south,north,2021-10,<5.5,,2021-08-24,survey,medium
+lem-114579157-2,lemnos,114579157,,residential,51.0,south,north,2021-10,<5.5,,2021-08-24,survey,medium
+lem-114579157-3,lemnos,114579157,,residential,51.0,south,north,2021-10,<5.5,,2021-08-24,survey,medium
+lem-114579157-4,lemnos,114579157,,residential,51.0,south,north,2021-10,<5.5,,2021-08-24,survey,medium
+lem-114579357-0,lemnos,114579357,Δωριαίων,residential,45.3,south-west,north-east,2021-10,<5.5,,2015-11-15,survey,medium
+lem-114579357-1,lemnos,114579357,Δωριαίων,residential,45.3,south-west,north-east,2021-10,<5.5,,2015-11-15,survey,medium
+lem-114579358-0,lemnos,114579358,Ελευθερίας,residential,9.2,north-east,south-west,2021-10,<5.5,,2020-08-07,survey,medium
+lem-114579358-1,lemnos,114579358,Ελευθερίας,residential,44.2,east,west,2021-10,<5.5,,2020-08-07,survey,medium
+lem-114579358-2,lemnos,114579358,Ελευθερίας,residential,44.2,north-east,south-west,2021-10,<5.5,,2020-08-07,survey,medium
+lem-114579358-3,lemnos,114579358,Ελευθερίας,residential,44.2,north-east,south-west,2021-10,<5.5,,2020-08-07,survey,medium
+lem-114579456-0,lemnos,114579456,,residential,41.6,north-east,south-west,2021-10,<5.5,,2021-08-24,survey,medium
+lem-114579456-1,lemnos,114579456,,residential,41.6,north-east,south-west,2021-10,<5.5,,2021-08-24,survey,medium
+lem-114579456-2,lemnos,114579456,,residential,41.8,north-east,south-west,2021-10,<5.5,,2021-08-24,survey,medium
+lem-114579456-3,lemnos,114579456,,residential,41.8,north-east,south-west,2021-10,<5.5,,2021-08-24,survey,medium
+lem-114579457-0,lemnos,114579457,Σιαλμά,residential,51.4,south-west,north-east,2021-10,<5.5,,2018-10-10,survey,medium
+lem-114579457-1,lemnos,114579457,Σιαλμά,residential,51.4,south-west,north-east,2021-10,<5.5,,2018-10-10,survey,medium
+lem-114579457-2,lemnos,114579457,Σιαλμά,residential,34.6,south-west,north-east,2021-10,<5.5,,2018-10-10,survey,medium
+lem-114579457-3,lemnos,114579457,Σιαλμά,residential,34.6,south-west,north-east,2021-10,<5.5,,2018-10-10,survey,medium
+lem-114579457-4,lemnos,114579457,Σιαλμά,residential,41.4,south-west,north-east,2021-10,<5.5,,2018-10-10,survey,medium
+lem-114579457-5,lemnos,114579457,Σιαλμά,residential,41.4,south-west,north-east,2021-10,<5.5,,2018-10-10,survey,medium
+lem-117518035-0,lemnos,117518035,,residential,49.7,south-west,north-east,2021-10,<5.5,,2015-11-11,survey,medium
+lem-117518035-1,lemnos,117518035,,residential,12.3,south-west,north-east,2021-10,<5.5,,2015-11-11,survey,medium
+lem-117518035-2,lemnos,117518035,,residential,15.2,south-west,north-east,2021-10,<5.5,,2015-11-11,survey,medium
+lem-117518035-3,lemnos,117518035,,residential,9.1,south-west,north-east,2021-10,<5.5,,2015-11-11,survey,medium
+lem-117518037-0,lemnos,117518037,,residential,44.1,south-west,north-east,2021-10,5.5-7.5,,2015-11-14,survey,medium
+lem-122242141-0,lemnos,122242141,,steps,44.7,south-east,north-west,2021-10,<5.5,,2026-09-22,survey,medium
+lem-122242141-1,lemnos,122242141,,steps,44.7,south-west,north-east,2021-10,<5.5,,2026-09-22,survey,medium
+lem-122242141-2,lemnos,122242141,,steps,44.7,south,north,2021-10,<5.5,,2026-09-22,survey,medium
+lem-174309221-0,lemnos,174309221,,residential,57.5,west,east,2021-10,<5.5,,2021-08-25,survey,medium
+lem-174309222-0,lemnos,174309222,Αγίου Νικολάου,residential,21.0,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174309222-1,lemnos,174309222,Αγίου Νικολάου,residential,27.8,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174309222-2,lemnos,174309222,Αγίου Νικολάου,residential,57.9,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174309222-3,lemnos,174309222,Αγίου Νικολάου,residential,57.9,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174309222-4,lemnos,174309222,Αγίου Νικολάου,residential,40.7,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174309222-5,lemnos,174309222,Αγίου Νικολάου,residential,40.7,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174309222-6,lemnos,174309222,Αγίου Νικολάου,residential,43.2,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174309222-7,lemnos,174309222,Αγίου Νικολάου,residential,43.2,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174309224-0,lemnos,174309224,Αφροδίτης,residential,38.2,south-east,north-west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-174309225-0,lemnos,174309225,,residential,47.1,east,west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-174309225-1,lemnos,174309225,,residential,47.1,east,west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-174309226-0,lemnos,174309226,Ράλλη Κοψίδη,residential,55.4,north,south,2021-10,<5.5,,2023-05-29,survey,medium
+lem-174309226-1,lemnos,174309226,Ράλλη Κοψίδη,residential,52.5,north,south,2021-10,<5.5,,2023-05-29,survey,medium
+lem-174309226-2,lemnos,174309226,Ράλλη Κοψίδη,residential,52.5,north-west,south-east,2021-10,<5.5,,2023-05-29,survey,medium
+lem-174309227-0,lemnos,174309227,Δήμητρας,residential,35.0,west,east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-174309228-0,lemnos,174309228,Πολιόχνης,residential,59.7,north-west,south-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-174309229-0,lemnos,174309229,,residential,34.8,west,east,2021-10,<5.5,,2015-11-11,survey,medium
+lem-174359103-0,lemnos,174359103,Πλάτωνος,residential,30.1,south,north,2021-10,<5.5,,2024-06-12,survey,medium
+lem-174359103-1,lemnos,174359103,Πλάτωνος,residential,30.1,south,north,2021-10,<5.5,,2024-06-12,survey,medium
+lem-174362321-0,lemnos,174362321,Αρτέμιδος,residential,50.8,south-east,north-west,2021-10,<5.5,,2020-07-06,survey,medium
+lem-174362322-0,lemnos,174362322,Αποστόλου Καρατζά,residential,29.6,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174362322-1,lemnos,174362322,Αποστόλου Καρατζά,residential,50.9,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174362322-2,lemnos,174362322,Αποστόλου Καρατζά,residential,50.9,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174362322-3,lemnos,174362322,Αποστόλου Καρατζά,residential,50.9,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-174371455-0,lemnos,174371455,Ιπποκράτους,residential,50.7,north-west,south-east,2021-10,<5.5,,2024-06-12,survey,medium
+lem-174371455-1,lemnos,174371455,Ιπποκράτους,residential,50.7,north,south,2021-10,<5.5,,2024-06-12,survey,medium
+lem-174371455-2,lemnos,174371455,Ιπποκράτους,residential,50.7,north,south,2021-10,<5.5,,2024-06-12,survey,medium
+lem-174371459-0,lemnos,174371459,Εμμανουήλ Ρακάκη,residential,31.4,south-west,north-east,2021-10,<5.5,,2023-04-27,survey,medium
+lem-174371459-1,lemnos,174371459,Εμμανουήλ Ρακάκη,residential,31.4,south-west,north-east,2021-10,<5.5,,2023-04-27,survey,medium
+lem-174371461-0,lemnos,174371461,Τενέδου,residential,23.2,west,east,2021-10,<5.5,,2023-04-27,survey,medium
+lem-174371461-1,lemnos,174371461,Τενέδου,residential,59.6,west,east,2021-10,<5.5,,2023-04-27,survey,medium
+lem-174371461-2,lemnos,174371461,Τενέδου,residential,59.6,west,east,2021-10,<5.5,,2023-04-27,survey,medium
+lem-174371463-0,lemnos,174371463,,residential,13.6,south-west,north-east,,,,2024-08-22,unknown,
+lem-174371463-1,lemnos,174371463,,residential,46.7,south-west,north-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-174371463-2,lemnos,174371463,,residential,21.6,south-west,north-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-174372284-0,lemnos,174372284,Ηφαίστου,residential,52.6,south-east,north-west,2021-10,5.5-7.5,,2023-03-20,survey,medium
+lem-174372284-1,lemnos,174372284,Ηφαίστου,residential,52.6,south-east,north-west,2021-10,5.5-7.5,,2023-03-20,survey,medium
+lem-174372285-0,lemnos,174372285,Βούλγαρη,residential,43.3,east,west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-174372285-1,lemnos,174372285,Βούλγαρη,residential,43.3,south-east,north-west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-174377024-0,lemnos,174377024,,residential,17.3,south-east,north-west,2021-10,<5.5,,2023-10-27,survey,medium
+lem-188917991-0,lemnos,188917991,Πλατεία Ελευθερίου Βενιζέλου,residential,47.6,north-east,south-west,2021-10,<5.5,,2023-10-27,survey,medium
+lem-188917991-1,lemnos,188917991,Πλατεία Ελευθερίου Βενιζέλου,residential,33.1,north-east,south-west,2021-10,<5.5,,2023-10-27,survey,medium
+lem-188917991-2,lemnos,188917991,Πλατεία Ελευθερίου Βενιζέλου,residential,33.1,north-east,south-west,2021-10,<5.5,,2023-10-27,survey,medium
+lem-188917996-0,lemnos,188917996,Πλατεία Ελευθερίου Βενιζέλου,residential,34.5,south-west,north-east,2021-10,<5.5,,2023-02-06,survey,medium
+lem-188917996-1,lemnos,188917996,Πλατεία Ελευθερίου Βενιζέλου,residential,34.5,south-west,north-east,2021-10,<5.5,,2023-02-06,survey,medium
+lem-188917996-2,lemnos,188917996,Πλατεία Ελευθερίου Βενιζέλου,residential,41.5,south-west,north-east,2021-10,<5.5,,2023-02-06,survey,medium
+lem-188917998-0,lemnos,188917998,,residential,33.7,west,east,2021-10,<5.5,,2015-11-24,survey,medium
+lem-188917998-1,lemnos,188917998,,residential,33.7,west,east,2021-10,<5.5,,2015-11-24,survey,medium
+lem-188917998-2,lemnos,188917998,,residential,37.4,west,east,2021-10,<5.5,,2015-11-24,survey,medium
+lem-188917998-3,lemnos,188917998,,residential,37.4,west,east,2021-10,<5.5,,2015-11-24,survey,medium
+lem-210921554-0,lemnos,210921554,Γαρουφαλλίδου,residential,32.7,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-210921554-1,lemnos,210921554,Γαρουφαλλίδου,residential,32.7,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-210921554-2,lemnos,210921554,Γαρουφαλλίδου,residential,11.2,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-263538885-0,lemnos,263538885,,residential,50.0,north,south,2021-10,<5.5,,2025-06-30,survey,medium
+lem-263538885-1,lemnos,263538885,,residential,50.0,north,south,2021-10,<5.5,,2025-06-30,survey,medium
+lem-263538885-2,lemnos,263538885,,residential,55.0,north,south,2021-10,<5.5,,2025-06-30,survey,medium
+lem-263538885-3,lemnos,263538885,,residential,55.0,north,south,2021-10,<5.5,,2025-06-30,survey,medium
+lem-263538885-4,lemnos,263538885,,residential,55.0,north,south,2021-10,<5.5,,2025-06-30,survey,medium
+lem-263538885-5,lemnos,263538885,,residential,55.0,north,south,2021-10,<5.5,,2025-06-30,survey,medium
+lem-263538885-6,lemnos,263538885,,residential,55.0,north,south,2021-10,<5.5,,2025-06-30,survey,medium
+lem-263538890-0,lemnos,263538890,,residential,52.5,north,south,2021-10,<5.5,,2021-08-24,survey,medium
+lem-263538890-1,lemnos,263538890,,residential,52.5,north,south,2021-10,<5.5,,2021-08-24,survey,medium
+lem-263538890-2,lemnos,263538890,,residential,52.5,north,south,2021-10,<5.5,,2021-08-24,survey,medium
+lem-263538890-3,lemnos,263538890,,residential,52.5,north,south,2021-10,<5.5,,2021-08-24,survey,medium
+lem-263538890-4,lemnos,263538890,,residential,56.1,north,south,2021-10,<5.5,,2021-08-24,survey,medium
+lem-263538890-5,lemnos,263538890,,residential,56.1,north-east,south-west,2021-10,<5.5,,2021-08-24,survey,medium
+lem-263538892-0,lemnos,263538892,,residential,50.2,west,east,2021-10,<5.5,,2023-05-28,survey,medium
+lem-263538892-1,lemnos,263538892,,residential,50.2,south-west,north-east,2021-10,<5.5,,2023-05-28,survey,medium
+lem-263538892-2,lemnos,263538892,,residential,40.7,south-west,north-east,2021-10,<5.5,,2023-05-28,survey,medium
+lem-263538892-3,lemnos,263538892,,residential,40.7,south-west,north-east,2021-10,<5.5,,2023-05-28,survey,medium
+lem-263538892-4,lemnos,263538892,,residential,40.7,south-west,north-east,2021-10,<5.5,,2023-05-28,survey,medium
+lem-263539343-0,lemnos,263539343,,residential,48.4,west,east,2021-10,<5.5,,2021-08-25,survey,medium
+lem-264687877-0,lemnos,264687877,Κοιμήσεως Θεοτόκου,secondary,44.2,north-east,south-west,2021-10,7.5-11,,2024-08-22,survey,medium
+lem-264687877-1,lemnos,264687877,Κοιμήσεως Θεοτόκου,secondary,13.4,north,south,2021-10,7.5-11,,2024-08-22,survey,medium
+lem-264687877-2,lemnos,264687877,Κοιμήσεως Θεοτόκου,secondary,37.0,north-east,south-west,2021-10,7.5-11,,2024-08-22,survey,medium
+lem-265822260-0,lemnos,265822260,Αχαιών,residential,37.8,south-west,north-east,2021-10,<5.5,,2020-08-07,survey,medium
+lem-265822260-1,lemnos,265822260,Αχαιών,residential,37.8,south-west,north-east,2021-10,<5.5,,2020-08-07,survey,medium
+lem-265822425-0,lemnos,265822425,,residential,27.2,south-east,north-west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-265822433-0,lemnos,265822433,Αχαιών,residential,47.4,south-west,north-east,2021-10,<5.5,,2021-04-03,survey,medium
+lem-265822433-1,lemnos,265822433,Αχαιών,residential,47.4,south,north,2021-10,<5.5,,2021-04-03,survey,medium
+lem-265822498-0,lemnos,265822498,Φειδίου,residential,37.7,south-east,north-west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-265822498-1,lemnos,265822498,Φειδίου,residential,37.7,south,north,2021-10,<5.5,,2021-08-16,survey,medium
+lem-265822498-2,lemnos,265822498,Φειδίου,residential,48.3,south,north,2021-10,<5.5,,2021-08-16,survey,medium
+lem-265822511-0,lemnos,265822511,Τερψιχόρης,residential,49.3,north,south,2021-10,<5.5,,2021-08-16,survey,medium
+lem-265822511-1,lemnos,265822511,Τερψιχόρης,residential,23.4,north-west,south-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-265822631-0,lemnos,265822631,,residential,4.9,south-east,north-west,,,,2021-08-25,unknown,
+lem-265822711-0,lemnos,265822711,Γαίας,residential,39.2,west,east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-265822711-1,lemnos,265822711,Γαίας,residential,39.2,west,east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-265822711-2,lemnos,265822711,Γαίας,residential,52.0,west,east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-265823414-0,lemnos,265823414,,residential,42.7,south-east,north-west,2021-10,<5.5,,2020-03-24,survey,medium
+lem-265823414-1,lemnos,265823414,,residential,42.7,south,north,2021-10,<5.5,,2020-03-24,survey,medium
+lem-265823463-0,lemnos,265823463,Σιντίων,residential,40.5,south-west,north-east,2021-10,<5.5,,2021-08-27,survey,medium
+lem-265823463-1,lemnos,265823463,Σιντίων,residential,40.5,south,north,2021-10,<5.5,,2021-08-27,survey,medium
+lem-265823463-2,lemnos,265823463,Σιντίων,residential,53.7,south,north,2021-10,<5.5,,2021-08-27,survey,medium
+lem-265824677-0,lemnos,265824677,Ε. Παντελίδη,residential,30.2,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-265824677-1,lemnos,265824677,Ε. Παντελίδη,residential,30.2,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-265824677-2,lemnos,265824677,Ε. Παντελίδη,residential,50.8,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-265824678-0,lemnos,265824678,Κοσμά Αιτωλού,residential,39.5,west,east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-265824678-1,lemnos,265824678,Κοσμά Αιτωλού,residential,39.5,west,east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-267613814-0,lemnos,267613814,,residential,48.2,west,east,2021-10,<5.5,,2023-10-28,survey,medium
+lem-267613814-1,lemnos,267613814,,residential,48.2,west,east,,,,2023-10-28,unknown,
+lem-273293228-0,lemnos,273293228,Χρυσής,residential,32.0,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273293228-1,lemnos,273293228,Χρυσής,residential,43.8,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273293228-2,lemnos,273293228,Χρυσής,residential,44.7,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273293228-3,lemnos,273293228,Χρυσής,residential,47.4,east,west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273293229-0,lemnos,273293229,Δασοπάτη Κωνσταντίνου,residential,33.5,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273293229-1,lemnos,273293229,Δασοπάτη Κωνσταντίνου,residential,33.5,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273299210-0,lemnos,273299210,Ηλία Ηλιού,residential,45.2,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273299210-1,lemnos,273299210,Ηλία Ηλιού,residential,45.2,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273302810-0,lemnos,273302810,Μητροπολίτη Ιωακείμ,secondary,58.2,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273302810-1,lemnos,273302810,Μητροπολίτη Ιωακείμ,secondary,58.2,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273302810-2,lemnos,273302810,Μητροπολίτη Ιωακείμ,secondary,58.2,south-west,north-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273315440-0,lemnos,273315440,Αρβανιτάκη,tertiary,53.2,south,north,2021-10,5.5-7.5,,2022-11-01,survey,medium
+lem-273321884-0,lemnos,273321884,,residential,53.6,north,south,2021-10,<5.5,,2014-04-10,survey,medium
+lem-273321884-1,lemnos,273321884,,residential,53.6,north,south,2021-10,<5.5,,2014-04-10,survey,medium
+lem-273321884-2,lemnos,273321884,,residential,53.6,north,south,2021-10,<5.5,,2014-04-10,survey,medium
+lem-273324916-0,lemnos,273324916,Παπουτσίδη,residential,53.7,south,north,2021-10,5.5-7.5,,2022-05-23,survey,medium
+lem-273324917-0,lemnos,273324917,,residential,33.2,south-west,north-east,2021-10,<5.5,,2019-10-30,survey,medium
+lem-273336547-0,lemnos,273336547,Κιλκίς,residential,54.5,south-east,north-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273336548-0,lemnos,273336548,Κορυτσάς,residential,39.9,north-west,south-east,2021-10,<5.5,,2022-01-05,survey,medium
+lem-273336548-1,lemnos,273336548,Κορυτσάς,residential,39.9,west,east,2021-10,<5.5,,2022-01-05,survey,medium
+lem-273343375-0,lemnos,273343375,,steps,35.7,east,west,2021-10,<5.5,,2022-07-17,survey,medium
+lem-273364350-0,lemnos,273364350,,residential,59.4,north-east,south-west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-273364351-0,lemnos,273364351,Θράκης,residential,32.5,south-west,north-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-273364351-1,lemnos,273364351,Θράκης,residential,32.5,south-west,north-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-273364351-2,lemnos,273364351,Θράκης,residential,29.9,south-west,north-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-273364352-0,lemnos,273364352,Δημοκρίτου,residential,32.1,north-west,south-east,2021-10,5.5-7.5,,2021-08-16,survey,medium
+lem-273364352-1,lemnos,273364352,Δημοκρίτου,residential,37.2,north-west,south-east,2021-10,5.5-7.5,,2021-08-16,survey,medium
+lem-273364352-2,lemnos,273364352,Δημοκρίτου,residential,37.2,north-west,south-east,2021-10,5.5-7.5,,2021-08-16,survey,medium
+lem-273373368-0,lemnos,273373368,,tertiary,28.0,south-west,north-east,2021-10,5.5-7.5,,2023-08-08,survey,medium
+lem-273377015-0,lemnos,273377015,Γλαύκων,residential,57.0,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273377016-0,lemnos,273377016,Φαέθοντος,residential,58.7,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-273378031-0,lemnos,273378031,,pedestrian,35.0,east,west,2021-10,<5.5,,2023-08-08,survey,medium
+lem-273378031-1,lemnos,273378031,,pedestrian,35.0,north-east,south-west,2021-10,<5.5,,2023-08-08,survey,medium
+lem-274296303-0,lemnos,274296303,,steps,28.0,north-west,south-east,2021-10,<5.5,,2026-09-22,survey,medium
+lem-287755910-0,lemnos,287755910,,residential,19.5,north-east,south-west,2021-10,<5.5,,2014-06-12,survey,medium
+lem-301487913-0,lemnos,301487913,Καβείρων,residential,58.6,east,west,2021-10,<5.5,,2020-07-05,survey,medium
+lem-301487913-1,lemnos,301487913,Καβείρων,residential,56.3,east,west,2021-10,<5.5,,2020-07-05,survey,medium
+lem-301487991-0,lemnos,301487991,,residential,50.4,west,east,2021-10,5.5-7.5,,2020-07-05,survey,medium
+lem-301488227-0,lemnos,301488227,,residential,32.2,west,east,2021-10,5.5-7.5,,2014-09-02,survey,medium
+lem-301488265-0,lemnos,301488265,Σκουφά,residential,50.6,north,south,2021-10,<5.5,,2015-11-24,survey,medium
+lem-301488265-1,lemnos,301488265,Σκουφά,residential,36.7,north,south,2021-10,<5.5,,2015-11-24,survey,medium
+lem-302933592-0,lemnos,302933592,,steps,15.5,north-east,south-west,2021-10,<5.5,,2020-05-14,survey,medium
+lem-318802820-0,lemnos,318802820,Ομήρου,residential,52.3,east,west,2021-10,<5.5,,2022-07-09,survey,medium
+lem-318802820-1,lemnos,318802820,Ομήρου,residential,37.3,east,west,2021-10,<5.5,,2022-07-09,survey,medium
+lem-318802820-2,lemnos,318802820,Ομήρου,residential,37.3,east,west,2021-10,<5.5,,2022-07-09,survey,medium
+lem-318802820-3,lemnos,318802820,Ομήρου,residential,30.5,east,west,2021-10,<5.5,,2022-07-09,survey,medium
+lem-318802820-4,lemnos,318802820,Ομήρου,residential,16.6,east,west,2021-10,<5.5,,2022-07-09,survey,medium
+lem-321793209-0,lemnos,321793209,Ταξιαρχών,residential,38.3,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-321793209-1,lemnos,321793209,Ταξιαρχών,residential,38.3,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-321793209-2,lemnos,321793209,Ταξιαρχών,residential,42.9,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-321793210-0,lemnos,321793210,Φρύνης,residential,55.3,south-east,north-west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-321793211-0,lemnos,321793211,Γλαύκων,residential,37.7,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-321793211-1,lemnos,321793211,Γλαύκων,residential,37.7,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-378773810-0,lemnos,378773810,Παρισίδη,secondary,51.7,north,south,2021-10,7.5-11,,2021-06-10,survey,medium
+lem-378773810-1,lemnos,378773810,Παρισίδη,secondary,51.7,north,south,2021-10,7.5-11,,2021-06-10,survey,medium
+lem-378773810-2,lemnos,378773810,Παρισίδη,secondary,51.7,north,south,2021-10,7.5-11,,2021-06-10,survey,medium
+lem-379776469-0,lemnos,379776469,Δαρδανελείων,residential,16.1,north,south,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776469-1,lemnos,379776469,Δαρδανελείων,residential,22.5,north-west,south-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776469-2,lemnos,379776469,Δαρδανελείων,residential,37.0,west,east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776469-3,lemnos,379776469,Δαρδανελείων,residential,37.0,south-west,north-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776469-4,lemnos,379776469,Δαρδανελείων,residential,44.0,south-west,north-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776476-0,lemnos,379776476,Θέμιδος,residential,32.9,south-west,north-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776476-1,lemnos,379776476,Θέμιδος,residential,32.9,south-west,north-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776476-2,lemnos,379776476,Θέμιδος,residential,52.2,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776476-3,lemnos,379776476,Θέμιδος,residential,56.6,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776479-0,lemnos,379776479,Θεοδώρας,residential,37.5,west,east,2021-10,<5.5,,2023-04-27,survey,medium
+lem-379776479-1,lemnos,379776479,Θεοδώρας,residential,17.4,west,east,2021-10,<5.5,,2023-04-27,survey,medium
+lem-379776479-2,lemnos,379776479,Θεοδώρας,residential,19.8,west,east,2021-10,<5.5,,2023-04-27,survey,medium
+lem-379776482-0,lemnos,379776482,Ιουστινιανού,residential,10.3,south-east,north-west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-379776482-1,lemnos,379776482,Ιουστινιανού,residential,58.6,south-east,north-west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-379776483-0,lemnos,379776483,Ιπποκράτους,residential,43.6,south-east,north-west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-379776483-1,lemnos,379776483,Ιπποκράτους,residential,36.2,south-east,north-west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-379776483-2,lemnos,379776483,Ιπποκράτους,residential,36.2,south-east,north-west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-379776486-0,lemnos,379776486,Μακρυγιάννη,residential,42.4,south-west,north-east,2021-10,<5.5,,2023-10-28,survey,medium
+lem-379776486-1,lemnos,379776486,Μακρυγιάννη,residential,42.4,south-west,north-east,2021-10,<5.5,,2023-10-28,survey,medium
+lem-379776489-0,lemnos,379776489,Μικράς Ασίας,residential,33.4,north,south,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776489-1,lemnos,379776489,Μικράς Ασίας,residential,33.4,north-west,south-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776492-0,lemnos,379776492,Μοσχονησίων,residential,39.1,north,south,2021-10,<5.5,,2021-08-26,survey,medium
+lem-379776492-1,lemnos,379776492,Μοσχονησίων,residential,52.0,north,south,2021-10,<5.5,,2021-08-26,survey,medium
+lem-379776494-0,lemnos,379776494,Πλούτωνος,secondary,25.6,south-east,north-west,2021-10,<5.5,,2021-04-05,survey,medium
+lem-379776496-0,lemnos,379776496,Πόντου,residential,51.6,north-west,south-east,,,,2021-08-24,unknown,
+lem-379776496-1,lemnos,379776496,Πόντου,residential,51.6,north-west,south-east,,,,2021-08-24,unknown,
+lem-379776498-0,lemnos,379776498,Φροίξου-Έλλης,residential,36.5,south-east,north-west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-379776498-1,lemnos,379776498,Φροίξου-Έλλης,residential,36.5,south-east,north-west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-379776517-0,lemnos,379776517,,residential,37.3,south-east,north-west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-379776519-0,lemnos,379776519,,residential,53.7,south,north,2021-10,<5.5,,2015-11-16,survey,medium
+lem-379776522-0,lemnos,379776522,,residential,33.3,east,west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776522-1,lemnos,379776522,,residential,33.3,south-east,north-west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776528-0,lemnos,379776528,,unclassified,51.8,east,west,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-379776528-1,lemnos,379776528,,unclassified,9.0,east,west,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-379776528-2,lemnos,379776528,,unclassified,33.3,south-east,north-west,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-379776528-3,lemnos,379776528,,unclassified,33.3,south-east,north-west,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-379776531-0,lemnos,379776531,Αρβανιτάκη,residential,40.5,east,west,2021-10,<5.5,,2018-08-16,survey,medium
+lem-379776531-1,lemnos,379776531,Αρβανιτάκη,residential,43.0,south,north,2021-10,<5.5,,2018-08-16,survey,medium
+lem-379776531-2,lemnos,379776531,Αρβανιτάκη,residential,43.0,south,north,2021-10,<5.5,,2018-08-16,survey,medium
+lem-379776533-0,lemnos,379776533,,residential,56.0,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776536-0,lemnos,379776536,Βάκχων,residential,38.5,south-west,north-east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379776536-1,lemnos,379776536,Βάκχων,residential,49.7,west,east,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379779006-0,lemnos,379779006,,residential,39.7,north-east,south-west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379779006-1,lemnos,379779006,,residential,39.7,east,west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379779006-2,lemnos,379779006,,residential,15.0,east,west,,,,2020-10-27,unknown,
+lem-379779006-3,lemnos,379779006,,residential,9.0,east,west,2021-10,<5.5,,2020-10-27,survey,medium
+lem-379997518-0,lemnos,379997518,Βοσπόρου,residential,47.5,south,north,2021-10,<5.5,,2024-08-22,survey,medium
+lem-379997518-1,lemnos,379997518,Βοσπόρου,residential,50.2,south-west,north-east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-380100571-0,lemnos,380100571,Ρίτσου,residential,34.7,east,west,2021-10,<5.5,,2020-08-07,survey,medium
+lem-380100571-1,lemnos,380100571,Ρίτσου,residential,34.7,east,west,2021-10,<5.5,,2020-08-07,survey,medium
+lem-380100571-2,lemnos,380100571,Ρίτσου,residential,58.2,east,west,2021-10,<5.5,,2020-08-07,survey,medium
+lem-380100574-0,lemnos,380100574,Μινύων,residential,41.1,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-380100575-0,lemnos,380100575,,residential,30.1,south,north,2021-10,<5.5,,2020-08-07,survey,medium
+lem-380100575-1,lemnos,380100575,,residential,42.1,south,north,2021-10,<5.5,,2020-08-07,survey,medium
+lem-380100576-0,lemnos,380100576,Κυπρίων Αγωνιστών,residential,48.2,north,south,2021-10,<5.5,,2020-10-15,survey,medium
+lem-380100576-1,lemnos,380100576,Κυπρίων Αγωνιστών,residential,48.2,north,south,2021-10,<5.5,,2020-10-15,survey,medium
+lem-380100576-2,lemnos,380100576,Κυπρίων Αγωνιστών,residential,33.7,north,south,2021-10,<5.5,,2020-10-15,survey,medium
+lem-380260753-0,lemnos,380260753,Λουκάρεως.Κ,secondary,30.9,south-west,north-east,2021-10,<5.5,,2022-05-23,survey,medium
+lem-380260753-1,lemnos,380260753,Λουκάρεως.Κ,secondary,58.3,south-west,north-east,2021-10,<5.5,,2022-05-23,survey,medium
+lem-380260753-2,lemnos,380260753,Λουκάρεως.Κ,secondary,30.8,south,north,2021-10,<5.5,,2022-05-23,survey,medium
+lem-380260753-3,lemnos,380260753,Λουκάρεως.Κ,secondary,30.8,south,north,2021-10,<5.5,,2022-05-23,survey,medium
+lem-380273142-0,lemnos,380273142,,residential,43.0,south,north,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-380273142-1,lemnos,380273142,,residential,43.0,south-east,north-west,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-380273142-2,lemnos,380273142,,residential,43.0,south-east,north-west,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-380373811-0,lemnos,380373811,Γληνού,residential,38.3,north-east,south-west,,,,2021-08-19,unknown,
+lem-380373811-1,lemnos,380373811,Γληνού,residential,38.3,north-east,south-west,,,,2021-08-19,unknown,
+lem-380373812-0,lemnos,380373812,Δάλη,residential,43.6,south-west,north-east,2021-10,<5.5,,2022-07-17,survey,medium
+lem-380373812-1,lemnos,380373812,Δάλη,residential,43.6,south-west,north-east,2021-10,<5.5,,2022-07-17,survey,medium
+lem-380373812-2,lemnos,380373812,Δάλη,residential,43.6,south-west,north-east,2021-10,<5.5,,2022-07-17,survey,medium
+lem-380373815-0,lemnos,380373815,Χριστοδουλίδη,secondary,60.0,south-west,north-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-380373815-1,lemnos,380373815,Χριστοδουλίδη,secondary,60.0,south-west,north-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-380455589-0,lemnos,380455589,Απολλοδώρου,residential,29.7,east,west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-380455592-0,lemnos,380455592,Αργοναυτών,secondary,47.4,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455592-1,lemnos,380455592,Αργοναυτών,secondary,47.4,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455592-2,lemnos,380455592,Αργοναυτών,secondary,47.4,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455592-3,lemnos,380455592,Αργοναυτών,secondary,56.8,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455592-4,lemnos,380455592,Αργοναυτών,secondary,56.8,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455592-5,lemnos,380455592,Αργοναυτών,secondary,53.0,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455592-6,lemnos,380455592,Αργοναυτών,secondary,53.0,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455592-7,lemnos,380455592,Αργοναυτών,secondary,53.0,east,west,,,,2024-07-17,unknown,
+lem-380455592-8,lemnos,380455592,Αργοναυτών,secondary,53.0,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455592-9,lemnos,380455592,Αργοναυτών,secondary,38.1,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455592-10,lemnos,380455592,Αργοναυτών,secondary,38.1,east,west,2021-10,<5.5,,2024-07-17,survey,medium
+lem-380455595-0,lemnos,380455595,Ουρανού,residential,56.6,north-west,south-east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-380455595-1,lemnos,380455595,Ουρανού,residential,56.6,north-west,south-east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-380455595-2,lemnos,380455595,Ουρανού,residential,56.6,north,south,2021-10,<5.5,,2025-02-21,survey,medium
+lem-380455595-3,lemnos,380455595,Ουρανού,residential,43.5,north,south,2021-10,<5.5,,2025-02-21,survey,medium
+lem-380455595-4,lemnos,380455595,Ουρανού,residential,43.5,north,south,2021-10,<5.5,,2025-02-21,survey,medium
+lem-380455595-5,lemnos,380455595,Ουρανού,residential,43.5,north-east,south-west,2021-10,<5.5,,2025-02-21,survey,medium
+lem-380455598-0,lemnos,380455598,Κολχίδος,residential,50.4,north-east,south-west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-380455601-0,lemnos,380455601,Κοτσίνου,residential,30.3,north-west,south-east,2021-10,<5.5,,2021-08-27,survey,medium
+lem-380455601-1,lemnos,380455601,Κοτσίνου,residential,30.3,north-west,south-east,2021-10,<5.5,,2021-08-27,survey,medium
+lem-380455605-0,lemnos,380455605,Πολύμνιας,residential,36.7,north,south,2021-10,<5.5,,2021-08-27,survey,medium
+lem-380455605-1,lemnos,380455605,Πολύμνιας,residential,36.7,north-east,south-west,2021-10,<5.5,,2021-08-27,survey,medium
+lem-380455606-0,lemnos,380455606,Σεμέλης,residential,33.4,north-east,south-west,2021-10,<5.5,,2020-08-07,survey,medium
+lem-380455614-0,lemnos,380455614,Ουρανού,residential,53.4,north,south,2021-10,<5.5,,2025-02-21,survey,medium
+lem-380455614-1,lemnos,380455614,Ουρανού,residential,31.7,north-west,south-east,2021-10,<5.5,,2025-02-21,survey,medium
+lem-381206344-0,lemnos,381206344,Π. Κυδά,residential,27.2,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-381206344-1,lemnos,381206344,Π. Κυδά,residential,4.0,north-west,south-east,,,,2026-03-06,unknown,
+lem-381206344-2,lemnos,381206344,Π. Κυδά,residential,26.2,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-381206344-3,lemnos,381206344,Π. Κυδά,residential,48.4,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-381206344-4,lemnos,381206344,Π. Κυδά,residential,24.1,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-382470794-0,lemnos,382470794,Κοραή,residential,46.1,north,south,2021-10,<5.5,,2021-06-10,survey,medium
+lem-382470794-1,lemnos,382470794,Κοραή,residential,46.1,north-east,south-west,2021-10,<5.5,,2021-06-10,survey,medium
+lem-382470796-0,lemnos,382470796,Ποσειδώνος,tertiary,34.4,west,east,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-382470796-1,lemnos,382470796,Ποσειδώνος,tertiary,34.4,west,east,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-382470796-2,lemnos,382470796,Ποσειδώνος,tertiary,15.8,west,east,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-382470796-3,lemnos,382470796,Ποσειδώνος,tertiary,29.4,south-west,north-east,2021-10,5.5-7.5,,2026-03-06,survey,medium
+lem-382470798-0,lemnos,382470798,Νέας Μαδύτου,secondary,57.2,north-west,south-east,2021-10,7.5-11,,2022-05-23,survey,medium
+lem-382470799-0,lemnos,382470799,,residential,33.4,south,north,2021-10,<5.5,,2015-11-24,survey,medium
+lem-382470799-1,lemnos,382470799,,residential,33.4,south,north,2021-10,<5.5,,2015-11-24,survey,medium
+lem-382482370-0,lemnos,382482370,,steps,16.5,north,south,2021-10,<5.5,,2015-11-24,survey,medium
+lem-382482371-0,lemnos,382482371,,residential,30.7,north-west,south-east,2021-10,7.5-11,,2020-10-27,survey,medium
+lem-382482371-1,lemnos,382482371,,residential,30.7,west,east,2021-10,7.5-11,,2020-10-27,survey,medium
+lem-382556758-0,lemnos,382556758,,tertiary,15.3,north-west,south-east,2021-10,<5.5,,2023-12-25,survey,medium
+lem-382556758-1,lemnos,382556758,,tertiary,33.7,south-east,north-west,2021-10,<5.5,,2023-12-25,survey,medium
+lem-382573433-0,lemnos,382573433,Αντωνιάδου,residential,45.8,north-east,south-west,2021-10,<5.5,,2020-10-15,survey,medium
+lem-382573433-1,lemnos,382573433,Αντωνιάδου,residential,28.2,north-east,south-west,2021-10,<5.5,,2020-10-15,survey,medium
+lem-382573433-2,lemnos,382573433,Αντωνιάδου,residential,17.1,north-east,south-west,2021-10,<5.5,,2020-10-15,survey,medium
+lem-382573433-3,lemnos,382573433,Αντωνιάδου,residential,31.9,north-east,south-west,2021-10,<5.5,,2020-10-15,survey,medium
+lem-382573433-4,lemnos,382573433,Αντωνιάδου,residential,31.9,north-east,south-west,2021-10,<5.5,,2020-10-15,survey,medium
+lem-382573434-0,lemnos,382573434,Ηπείρου,residential,38.4,west,east,2021-10,<5.5,,2015-11-24,survey,medium
+lem-382573434-1,lemnos,382573434,Ηπείρου,residential,38.4,west,east,2021-10,<5.5,,2015-11-24,survey,medium
+lem-382573435-0,lemnos,382573435,Μ.Αλεξάνδρου,residential,47.3,north-west,south-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-382573435-1,lemnos,382573435,Μ.Αλεξάνδρου,residential,47.3,north-west,south-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-382573435-2,lemnos,382573435,Μ.Αλεξάνδρου,residential,26.4,north-west,south-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-382573436-0,lemnos,382573436,Π.Κουντουριώτου,secondary,51.4,east,west,2021-10,5.5-7.5,,2023-10-27,survey,medium
+lem-382573436-1,lemnos,382573436,Π.Κουντουριώτου,secondary,44.7,south-east,north-west,2021-10,5.5-7.5,,2023-10-27,survey,medium
+lem-382573436-2,lemnos,382573436,Π.Κουντουριώτου,secondary,44.7,south-east,north-west,2021-10,5.5-7.5,,2023-10-27,survey,medium
+lem-382573436-3,lemnos,382573436,Π.Κουντουριώτου,secondary,44.7,south-east,north-west,2021-10,5.5-7.5,,2023-10-27,survey,medium
+lem-382573436-4,lemnos,382573436,Π.Κουντουριώτου,secondary,37.6,south-east,north-west,2021-10,5.5-7.5,,2023-10-27,survey,medium
+lem-382573439-0,lemnos,382573439,,residential,41.3,north-east,south-west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-382573440-0,lemnos,382573440,Παύλου Μελά,residential,54.1,south-west,north-east,2021-10,<5.5,,2019-05-21,survey,medium
+lem-382573440-1,lemnos,382573440,Παύλου Μελά,residential,41.6,south-west,north-east,2021-10,<5.5,,2019-05-21,survey,medium
+lem-382573441-0,lemnos,382573441,Πύρρου,residential,43.5,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-382573441-1,lemnos,382573441,Πύρρου,residential,32.4,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-382573441-2,lemnos,382573441,Πύρρου,residential,32.4,south,north,2021-10,<5.5,,2026-03-06,survey,medium
+lem-382573442-0,lemnos,382573442,Ηπείρου,residential,7.9,west,east,,,,2021-08-16,unknown,
+lem-382573442-1,lemnos,382573442,Ηπείρου,residential,48.8,west,east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-382573443-0,lemnos,382573443,,residential,34.1,south-west,north-east,2021-10,<5.5,,2021-08-19,survey,medium
+lem-382575413-0,lemnos,382575413,Αυξεντίου,residential,37.7,north-west,south-east,2021-10,<5.5,,2018-10-26,survey,medium
+lem-382575413-1,lemnos,382575413,Αυξεντίου,residential,31.3,north-west,south-east,2021-10,<5.5,,2018-10-26,survey,medium
+lem-382575414-0,lemnos,382575414,,residential,42.3,south,north,2021-10,<5.5,,2015-11-24,survey,medium
+lem-420628111-0,lemnos,420628111,Εθνικής Αντίστασης,tertiary,32.5,east,west,2021-10,5.5-7.5,,2019-10-08,survey,medium
+lem-443987971-0,lemnos,443987971,Μύρινα - Κοντιάς,secondary,43.4,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-1,lemnos,443987971,Μύρινα - Κοντιάς,secondary,42.6,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-2,lemnos,443987971,Μύρινα - Κοντιάς,secondary,42.6,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-3,lemnos,443987971,Μύρινα - Κοντιάς,secondary,42.6,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-4,lemnos,443987971,Μύρινα - Κοντιάς,secondary,56.3,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-5,lemnos,443987971,Μύρινα - Κοντιάς,secondary,56.3,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-6,lemnos,443987971,Μύρινα - Κοντιάς,secondary,56.3,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-7,lemnos,443987971,Μύρινα - Κοντιάς,secondary,56.3,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-8,lemnos,443987971,Μύρινα - Κοντιάς,secondary,56.3,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-9,lemnos,443987971,Μύρινα - Κοντιάς,secondary,56.3,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987971-10,lemnos,443987971,Μύρινα - Κοντιάς,secondary,56.3,north-east,south-west,2021-10,5.5-7.5,,2026-04-21,survey,medium
+lem-443987976-0,lemnos,443987976,Δημοκρατίας,secondary,48.1,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-1,lemnos,443987976,Δημοκρατίας,secondary,48.1,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-2,lemnos,443987976,Δημοκρατίας,secondary,48.1,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-3,lemnos,443987976,Δημοκρατίας,secondary,42.3,north-west,south-east,,,,2026-03-06,unknown,
+lem-443987976-4,lemnos,443987976,Δημοκρατίας,secondary,42.3,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-5,lemnos,443987976,Δημοκρατίας,secondary,42.3,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-6,lemnos,443987976,Δημοκρατίας,secondary,32.7,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-7,lemnos,443987976,Δημοκρατίας,secondary,46.8,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-8,lemnos,443987976,Δημοκρατίας,secondary,46.8,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-9,lemnos,443987976,Δημοκρατίας,secondary,46.8,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-10,lemnos,443987976,Δημοκρατίας,secondary,39.2,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-11,lemnos,443987976,Δημοκρατίας,secondary,39.1,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-443987976-12,lemnos,443987976,Δημοκρατίας,secondary,25.4,north-west,south-east,2021-10,7.5-11,,2026-03-06,survey,medium
+lem-503630919-0,lemnos,503630919,,tertiary,3.7,south,north,,,,2021-08-25,unknown,
+lem-503630919-1,lemnos,503630919,,tertiary,19.1,south,north,2021-10,5.5-7.5,,2021-08-25,survey,medium
+lem-503630920-0,lemnos,503630920,,residential,22.2,east,west,2021-10,<5.5,,2021-08-26,survey,medium
+lem-503630920-1,lemnos,503630920,,residential,9.2,east,west,2021-10,<5.5,,2021-08-26,survey,medium
+lem-503630922-0,lemnos,503630922,,tertiary,18.4,north,south,2021-10,<5.5,,2021-08-26,survey,medium
+lem-503630922-1,lemnos,503630922,,tertiary,31.6,north,south,2021-10,<5.5,,2021-08-26,survey,medium
+lem-503630922-2,lemnos,503630922,,tertiary,40.9,north,south,2021-10,<5.5,,2021-08-26,survey,medium
+lem-503630925-0,lemnos,503630925,Φιλοστράτων,residential,48.8,north-west,south-east,2021-10,<5.5,,2020-10-15,survey,medium
+lem-503630925-1,lemnos,503630925,Φιλοστράτων,residential,47.9,north-west,south-east,2021-10,<5.5,,2020-10-15,survey,medium
+lem-503630925-2,lemnos,503630925,Φιλοστράτων,residential,41.0,north-west,south-east,2021-10,<5.5,,2020-10-15,survey,medium
+lem-503630925-3,lemnos,503630925,Φιλοστράτων,residential,41.0,north-west,south-east,2021-10,<5.5,,2020-10-15,survey,medium
+lem-503630925-4,lemnos,503630925,Φιλοστράτων,residential,21.2,north-west,south-east,2021-10,<5.5,,2020-10-15,survey,medium
+lem-503630927-0,lemnos,503630927,Νεφέλη,residential,59.0,south-west,north-east,2021-10,<5.5,,2025-05-15,survey,medium
+lem-503630927-1,lemnos,503630927,Νεφέλη,residential,22.3,south-west,north-east,2021-10,<5.5,,2025-05-15,survey,medium
+lem-503630927-2,lemnos,503630927,Νεφέλη,residential,41.3,south-west,north-east,2021-10,<5.5,,2025-05-15,survey,medium
+lem-503630927-3,lemnos,503630927,Νεφέλη,residential,32.0,south-west,north-east,2021-10,<5.5,,2025-05-15,survey,medium
+lem-503630927-4,lemnos,503630927,Νεφέλη,residential,32.0,south-west,north-east,2021-10,<5.5,,2025-05-15,survey,medium
+lem-503630927-5,lemnos,503630927,Νεφέλη,residential,16.6,west,east,2021-10,<5.5,,2025-05-15,survey,medium
+lem-503630927-6,lemnos,503630927,Νεφέλη,residential,34.0,west,east,2021-10,<5.5,,2025-05-15,survey,medium
+lem-503630927-7,lemnos,503630927,Νεφέλη,residential,34.0,west,east,2021-10,<5.5,,2025-05-15,survey,medium
+lem-503630927-8,lemnos,503630927,Νεφέλη,residential,37.3,west,east,2021-10,<5.5,,2025-05-15,survey,medium
+lem-503630930-0,lemnos,503630930,,tertiary,39.5,south,north,2021-10,<5.5,,2021-08-26,survey,medium
+lem-503630930-1,lemnos,503630930,,tertiary,32.4,south,north,2021-10,<5.5,,2021-08-26,survey,medium
+lem-503630930-2,lemnos,503630930,,tertiary,18.0,south,north,2021-10,<5.5,,2021-08-26,survey,medium
+lem-531643840-0,lemnos,531643840,Σωκράτους,residential,46.5,north,south,2021-10,<5.5,,2024-06-22,survey,medium
+lem-531643840-1,lemnos,531643840,Σωκράτους,residential,46.5,north,south,2021-10,<5.5,,2024-06-22,survey,medium
+lem-531643840-2,lemnos,531643840,Σωκράτους,residential,46.5,north-east,south-west,2021-10,<5.5,,2024-06-22,survey,medium
+lem-531646945-0,lemnos,531646945,Ιερέως Αρετού,pedestrian,46.6,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-531646945-1,lemnos,531646945,Ιερέως Αρετού,pedestrian,46.6,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-531646945-2,lemnos,531646945,Ιερέως Αρετού,pedestrian,46.6,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-531646945-3,lemnos,531646945,Ιερέως Αρετού,pedestrian,46.6,south,north,2021-10,<5.5,,2020-10-27,survey,medium
+lem-632428605-0,lemnos,632428605,Δημοκρατίας,secondary,24.7,north-west,south-east,2021-10,7.5-11,,2023-05-29,survey,medium
+lem-632428605-1,lemnos,632428605,Δημοκρατίας,secondary,32.8,north-west,south-east,2021-10,7.5-11,,2023-05-29,survey,medium
+lem-632494284-0,lemnos,632494284,Νίκου Καραβία,living_street,45.5,north-east,south-west,,,,2021-08-19,unknown,
+lem-632495842-0,lemnos,632495842,,residential,27.6,north-west,south-east,2021-10,<5.5,,2018-10-10,survey,medium
+lem-632495843-0,lemnos,632495843,Π. Κυδά,pedestrian,47.9,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-632495843-1,lemnos,632495843,Π. Κυδά,pedestrian,47.9,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-632495843-2,lemnos,632495843,Π. Κυδά,pedestrian,47.9,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-632495844-0,lemnos,632495844,Π. Κυδά,residential,43.9,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-632495844-1,lemnos,632495844,Π. Κυδά,residential,38.6,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-638108359-0,lemnos,638108359,Καϊλή,residential,54.8,south-west,north-east,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-638108359-1,lemnos,638108359,Καϊλή,residential,54.8,south-west,north-east,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-638108359-2,lemnos,638108359,Καϊλή,residential,54.8,south,north,2021-10,5.5-7.5,,2021-08-24,survey,medium
+lem-673941554-0,lemnos,673941554,Αριστοτέλους,residential,29.4,south-east,north-west,2021-10,5.5-7.5,,2024-06-12,survey,medium
+lem-673941554-1,lemnos,673941554,Αριστοτέλους,residential,49.7,south-east,north-west,2021-10,5.5-7.5,,2024-06-12,survey,medium
+lem-690372439-0,lemnos,690372439,Παπαδιαμάντη,residential,42.0,west,east,2021-10,5.5-7.5,,2021-08-16,survey,medium
+lem-709171589-0,lemnos,709171589,,secondary,10.8,south,north,2021-10,<5.5,,2024-08-22,survey,medium
+lem-709171589-1,lemnos,709171589,,secondary,9.6,north-east,south-west,2021-10,<5.5,,2024-08-22,survey,medium
+lem-709171589-2,lemnos,709171589,,secondary,4.8,north,south,,,,2024-08-22,unknown,
+lem-709171589-3,lemnos,709171589,,secondary,12.8,west,east,2021-10,<5.5,,2024-08-22,survey,medium
+lem-784218918-0,lemnos,784218918,Αγίου Παντελεήμονος,residential,45.4,north,south,2021-10,<5.5,,2021-08-25,survey,medium
+lem-784218918-1,lemnos,784218918,Αγίου Παντελεήμονος,residential,45.4,north,south,2021-10,<5.5,,2021-08-25,survey,medium
+lem-784218918-2,lemnos,784218918,Αγίου Παντελεήμονος,residential,45.4,north-west,south-east,2021-10,<5.5,,2021-08-25,survey,medium
+lem-784218918-3,lemnos,784218918,Αγίου Παντελεήμονος,residential,45.4,west,east,2021-10,<5.5,,2021-08-25,survey,medium
+lem-834932873-0,lemnos,834932873,,residential,48.7,west,east,2021-10,7.5-11,,2021-08-26,survey,medium
+lem-835051098-0,lemnos,835051098,,residential,44.6,south-east,north-west,2021-10,<5.5,,2021-08-18,survey,medium
+lem-835051098-1,lemnos,835051098,,residential,44.6,south-east,north-west,2021-10,<5.5,,2021-08-18,survey,medium
+lem-835051100-0,lemnos,835051100,Μητροπόλεως,tertiary,21.5,north-west,south-east,2021-10,7.5-11,,2021-08-31,survey,medium
+lem-835051101-0,lemnos,835051101,Μητροπόλεως,tertiary,36.7,north,south,2021-10,7.5-11,,2021-08-31,survey,medium
+lem-835051102-0,lemnos,835051102,Ελευθερίας,residential,20.1,north-east,south-west,2021-10,<5.5,,2020-08-07,survey,medium
+lem-835051104-0,lemnos,835051104,Αγίου Παντελεήμονος,residential,30.7,north-east,south-west,2021-10,<5.5,,2021-08-27,survey,medium
+lem-835051104-1,lemnos,835051104,Αγίου Παντελεήμονος,residential,30.7,north-east,south-west,2021-10,<5.5,,2021-08-27,survey,medium
+lem-835051104-2,lemnos,835051104,Αγίου Παντελεήμονος,residential,39.5,north-east,south-west,2021-10,<5.5,,2021-08-27,survey,medium
+lem-835051104-3,lemnos,835051104,Αγίου Παντελεήμονος,residential,39.5,north-east,south-west,2021-10,<5.5,,2021-08-27,survey,medium
+lem-835058667-0,lemnos,835058667,,residential,36.9,north-west,south-east,2021-10,<5.5,,2021-08-16,survey,medium
+lem-835235739-0,lemnos,835235739,Καλλικράτη,residential,40.4,north-east,south-west,2021-10,<5.5,,2026-03-06,survey,medium
+lem-835235740-0,lemnos,835235740,Καλλικράτη,residential,39.1,north-west,south-east,2021-10,<5.5,,2026-03-06,survey,medium
+lem-837150154-0,lemnos,837150154,,steps,41.8,north-west,south-east,2021-10,<5.5,,2020-08-14,survey,medium
+lem-864101083-0,lemnos,864101083,Δημοκρατίας,secondary,31.3,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-864101083-1,lemnos,864101083,Δημοκρατίας,secondary,31.3,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-864101083-2,lemnos,864101083,Δημοκρατίας,secondary,23.1,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-864101083-3,lemnos,864101083,Δημοκρατίας,secondary,37.5,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-864120853-0,lemnos,864120853,,residential,54.1,south-east,north-west,2021-10,5.5-7.5,,2023-02-06,survey,medium
+lem-864120853-1,lemnos,864120853,,residential,54.1,south-east,north-west,2021-10,5.5-7.5,,2023-02-06,survey,medium
+lem-882486587-0,lemnos,882486587,Ποσειδώνος,residential,53.2,east,west,2021-10,5.5-7.5,,2023-05-29,survey,medium
+lem-882486587-1,lemnos,882486587,Ποσειδώνος,residential,53.2,east,west,2021-10,5.5-7.5,,2023-05-29,survey,medium
+lem-973547525-0,lemnos,973547525,,residential,29.2,north-east,south-west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-973547526-0,lemnos,973547526,,residential,26.6,north-east,south-west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-973547527-0,lemnos,973547527,,pedestrian,5.0,north-east,south-west,,,,2021-08-16,unknown,
+lem-973582139-0,lemnos,973582139,,steps,34.3,south-east,north-west,2021-10,<5.5,,2021-08-16,survey,medium
+lem-974226770-0,lemnos,974226770,Αγίου Παντελεήμονος,residential,33.8,east,west,2021-10,<5.5,,2021-08-18,survey,medium
+lem-974226770-1,lemnos,974226770,Αγίου Παντελεήμονος,residential,33.8,north-east,south-west,2021-10,<5.5,,2021-08-18,survey,medium
+lem-974226770-2,lemnos,974226770,Αγίου Παντελεήμονος,residential,5.5,east,west,,,,2021-08-18,unknown,
+lem-974676964-0,lemnos,974676964,Αποστόλου Καρατζά,residential,5.6,north-west,south-east,,,,2021-08-24,unknown,
+lem-974676964-1,lemnos,974676964,Αποστόλου Καρατζά,residential,20.0,north-west,south-east,2021-10,<5.5,,2021-08-24,survey,medium
+lem-974676964-2,lemnos,974676964,Αποστόλου Καρατζά,residential,42.3,north-west,south-east,2021-10,<5.5,,2021-08-24,survey,medium
+lem-974676964-3,lemnos,974676964,Αποστόλου Καρατζά,residential,42.3,north-west,south-east,2021-10,<5.5,,2021-08-24,survey,medium
+lem-975416280-0,lemnos,975416280,Καλλικράτη,residential,35.6,north,south,2021-10,<5.5,,2026-03-06,survey,medium
+lem-975416281-0,lemnos,975416281,Μακεδονίας,tertiary,39.9,west,east,2021-10,5.5-7.5,,2022-07-07,survey,medium
+lem-975416281-1,lemnos,975416281,Μακεδονίας,tertiary,47.7,west,east,2021-10,5.5-7.5,,2022-07-07,survey,medium
+lem-975416281-2,lemnos,975416281,Μακεδονίας,tertiary,47.7,west,east,2021-10,5.5-7.5,,2022-07-07,survey,medium
+lem-975416281-3,lemnos,975416281,Μακεδονίας,tertiary,32.5,west,east,2021-10,5.5-7.5,,2022-07-07,survey,medium
+lem-975416285-0,lemnos,975416285,,unclassified,57.2,north,south,2021-10,7.5-11,,2021-08-22,survey,medium
+lem-975987527-0,lemnos,975987527,,unclassified,52.8,south-east,north-west,2021-10,<5.5,,2021-08-24,survey,medium
+lem-975987527-1,lemnos,975987527,,unclassified,52.8,south-east,north-west,2021-10,<5.5,,2021-08-24,survey,medium
+lem-975987527-2,lemnos,975987527,,unclassified,52.8,south,north,2021-10,7.5-11,,2021-08-24,survey,medium
+lem-975987527-3,lemnos,975987527,,unclassified,52.8,south,north,2021-10,7.5-11,,2021-08-24,survey,medium
+lem-975987527-4,lemnos,975987527,,unclassified,52.8,south,north,2021-10,<5.5,,2021-08-24,survey,medium
+lem-975987527-5,lemnos,975987527,,unclassified,52.8,south-east,north-west,2021-10,<5.5,,2021-08-24,survey,medium
+lem-975987527-6,lemnos,975987527,,unclassified,52.8,south-east,north-west,2021-10,<5.5,,2021-08-24,survey,medium
+lem-975987527-7,lemnos,975987527,,unclassified,52.8,south-east,north-west,,,,2021-08-24,unknown,
+lem-975989022-0,lemnos,975989022,Ιπποκράτους,unclassified,55.9,east,west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-976031389-0,lemnos,976031389,Παύλου Κουντουριώτη,tertiary,48.1,south-east,north-west,2021-10,5.5-7.5,,2021-10-10,survey,medium
+lem-976031389-1,lemnos,976031389,Παύλου Κουντουριώτη,tertiary,48.1,south-east,north-west,2021-10,5.5-7.5,,2021-10-10,survey,medium
+lem-976031389-2,lemnos,976031389,Παύλου Κουντουριώτη,tertiary,48.1,south-east,north-west,2021-10,5.5-7.5,,2021-10-10,survey,medium
+lem-976031389-3,lemnos,976031389,Παύλου Κουντουριώτη,tertiary,48.1,south-east,north-west,2021-10,5.5-7.5,,2021-10-10,survey,medium
+lem-976031389-4,lemnos,976031389,Παύλου Κουντουριώτη,tertiary,48.1,south-east,north-west,2021-10,5.5-7.5,,2021-10-10,survey,medium
+lem-976171360-0,lemnos,976171360,,residential,9.8,east,west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-976171361-0,lemnos,976171361,,residential,31.9,north-east,south-west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-976171361-1,lemnos,976171361,,residential,31.9,north-east,south-west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-976174999-0,lemnos,976174999,,residential,55.6,north-west,south-east,2021-10,<5.5,,2025-10-15,survey,medium
+lem-976175000-0,lemnos,976175000,,residential,50.9,west,east,2021-10,<5.5,,2025-06-30,survey,medium
+lem-976175000-1,lemnos,976175000,,residential,50.9,north-west,south-east,2021-10,<5.5,,2025-06-30,survey,medium
+lem-976175000-2,lemnos,976175000,,residential,50.9,north-west,south-east,2021-10,<5.5,,2025-06-30,survey,medium
+lem-976188557-0,lemnos,976188557,Ιπποκράτους,residential,43.7,north-east,south-west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-976188559-0,lemnos,976188559,Ιπποκράτους,residential,41.8,east,west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-976188559-1,lemnos,976188559,Ιπποκράτους,residential,41.8,east,west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-976188559-2,lemnos,976188559,Ιπποκράτους,residential,41.8,east,west,2021-10,<5.5,,2024-06-12,survey,medium
+lem-976188559-3,lemnos,976188559,Ιπποκράτους,residential,7.4,east,west,,,,2024-06-12,unknown,
+lem-976188561-0,lemnos,976188561,,residential,59.2,north-east,south-west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-976188561-1,lemnos,976188561,,residential,59.2,north-east,south-west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-976191454-0,lemnos,976191454,,residential,42.1,east,west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-976191455-0,lemnos,976191455,,residential,38.9,north,south,2021-10,<5.5,,2021-08-25,survey,medium
+lem-976191455-1,lemnos,976191455,,residential,38.9,north-east,south-west,2021-10,<5.5,,2021-08-25,survey,medium
+lem-976191458-0,lemnos,976191458,Δημοκρατίας,secondary,3.0,north-west,south-east,,,,2021-08-25,unknown,
+lem-976191459-0,lemnos,976191459,Δημοκρατίας,secondary,9.9,north-west,south-east,2021-10,7.5-11,,2021-08-25,survey,medium
+lem-976241166-0,lemnos,976241166,,residential,19.9,south,north,2021-10,<5.5,,2021-08-25,survey,medium
+lem-976550785-0,lemnos,976550785,,residential,28.0,north-east,south-west,2021-10,<5.5,,2022-05-23,survey,medium
+lem-976550786-0,lemnos,976550786,,residential,48.7,south-west,north-east,2021-10,<5.5,,2021-08-26,survey,medium
+lem-976550786-1,lemnos,976550786,,residential,48.7,west,east,2021-10,<5.5,,2021-08-26,survey,medium
+lem-976616546-0,lemnos,976616546,,residential,28.7,south,north,2021-10,<5.5,,2021-08-26,survey,medium
+lem-976638822-0,lemnos,976638822,,residential,45.2,south,north,2021-10,<5.5,,2022-07-09,survey,medium
+lem-976638822-1,lemnos,976638822,,residential,45.2,south,north,2021-10,<5.5,,2022-07-09,survey,medium
+lem-976638823-0,lemnos,976638823,,tertiary,6.4,west,east,,,,2021-08-26,unknown,
+lem-976638824-0,lemnos,976638824,,tertiary,7.3,west,east,,,,2021-08-26,unknown,
+lem-1018605242-0,lemnos,1018605242,Φιλελλήνων,residential,27.8,north,south,2021-10,<5.5,,2022-01-05,survey,medium
+lem-1194071338-0,lemnos,1194071338,Κοιμήσεως Θεοτόκου,secondary,20.2,north-east,south-west,2021-10,7.5-11,,2024-08-22,survey,medium
+lem-1194071338-1,lemnos,1194071338,Κοιμήσεως Θεοτόκου,secondary,5.8,north-east,south-west,,,,2024-08-22,unknown,
+lem-1194071338-2,lemnos,1194071338,Κοιμήσεως Θεοτόκου,secondary,48.6,north,south,2021-10,7.5-11,,2024-08-22,survey,medium
+lem-1194071338-3,lemnos,1194071338,Κοιμήσεως Θεοτόκου,secondary,48.6,north,south,2021-10,7.5-11,,2024-08-22,survey,medium
+lem-1194071338-4,lemnos,1194071338,Κοιμήσεως Θεοτόκου,secondary,48.6,north,south,2021-10,7.5-11,,2024-08-22,survey,medium
+lem-1195187219-0,lemnos,1195187219,,tertiary,50.5,south-west,north-east,2021-10,5.5-7.5,,2023-08-06,survey,medium
+lem-1195187219-1,lemnos,1195187219,,tertiary,13.4,south,north,,,,2023-08-06,unknown,
+lem-1195290618-0,lemnos,1195290618,Καλλιπόλεως,residential,55.6,south-west,north-east,,,,2024-07-31,unknown,
+lem-1205128744-0,lemnos,1205128744,Μύρινα - Μούδρος,secondary,56.6,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128744-1,lemnos,1205128744,Μύρινα - Μούδρος,secondary,56.6,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128744-2,lemnos,1205128744,Μύρινα - Μούδρος,secondary,56.6,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128744-3,lemnos,1205128744,Μύρινα - Μούδρος,secondary,56.6,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128744-4,lemnos,1205128744,Μύρινα - Μούδρος,secondary,56.6,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128744-5,lemnos,1205128744,Μύρινα - Μούδρος,secondary,56.6,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128744-6,lemnos,1205128744,Μύρινα - Μούδρος,secondary,56.6,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128744-7,lemnos,1205128744,Μύρινα - Μούδρος,secondary,30.7,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128744-8,lemnos,1205128744,Μύρινα - Μούδρος,secondary,30.7,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128744-16,lemnos,1205128744,Μύρινα - Μούδρος,secondary,33.9,north-west,south-east,2021-10,7.5-11,,2023-10-28,survey,medium
+lem-1205128745-0,lemnos,1205128745,Μύρινα - Μούδρος,secondary,18.0,north-west,south-east,2021-10,7.5-11,,2023-09-05,survey,medium
+lem-1205128746-0,lemnos,1205128746,Μύρινα - Μούδρος,secondary,11.5,north-west,south-east,,,,2023-09-05,unknown,
+lem-1327959832-14,lemnos,1327959832,,tertiary,53.5,west,east,2021-10,5.5-7.5,,2026-04-01,survey,medium
+lem-1327959832-15,lemnos,1327959832,,tertiary,53.5,west,east,2021-10,5.5-7.5,,2026-04-01,survey,medium
+lem-1327959832-16,lemnos,1327959832,,tertiary,53.5,south-west,north-east,2021-10,5.5-7.5,,2026-04-01,survey,medium
+lem-1327959832-18,lemnos,1327959832,,tertiary,53.5,west,east,2021-10,5.5-7.5,,2026-04-01,survey,medium

@@ -45,4 +45,4 @@ const Summary=(()=>{
   document.documentElement.classList.add('paper');window.print()}
  // Afterwards the page prints as usual again. Not on "afterprint": some phones send that before they have drawn the paper.
  for(const e of ['pointerdown','keydown'])addEventListener(e,()=>document.documentElement.classList.remove('paper'),true);
- return{figures,town,street:oneStreet,print}})();
+ return{figures,town,street:oneStreet,print,middle}})();

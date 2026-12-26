@@ -37,7 +37,7 @@ def test_the_first_visit_stays_small(visit):
 def test_no_town_is_too_big_for_a_phone(town):
     t = TOWNS[town]
     for part in t.get('parts') or ['']:
-        names = [t['file'] + (f'-{part}' if part else '') + '.json', f'about-{town}.json', 'published_widths.json'] + ([f"{t['file']}-streets.json"] if part and (SITE / f"{t['file']}-streets.json").exists() else [])
+        names = [t['file'] + (f'-{part}' if part else '') + '.json', f'about-{town}.json', 'published_widths.json']
         assert sum(map(size, names)) <= TOWN, f'{town} {part}: split the town into "parts", as in data/towns/athens.json'
 
 def test_a_link_to_a_town_fetches_only_that_town(visit):

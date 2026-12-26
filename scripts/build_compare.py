@@ -18,9 +18,10 @@ SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 
 def measure(stretches):
     """Metres of street sides: all, read, without a sidewalk, and for each limit those under it and those that a class leaves open."""
-    m = {'all': 0, 'read': 0, 'none': 0, 'under': dict.fromkeys(LIMITS, 0), 'open': dict.fromkeys(LIMITS, 0), 'other': 0, 'sources': set()}
+    m = {'all': 0, 'read': 0, 'none': 0, 'roads': 0, 'under': dict.fromkeys(LIMITS, 0), 'open': dict.fromkeys(LIMITS, 0), 'other': 0, 'sources': set()}
     for s in stretches:
         if s['on_foot']: continue
+        if any((w['part'], w['state']) == ('road', 'existing') for w in s['widths']): m['roads'] += s['length_m']
         for side in ('left', 'right'):
             n = s['length_m']; m['all'] += n
             found = [w for w in s['widths'] if (w['part'], w['side'], w['state']) == ('sidewalk', side, 'existing')]
@@ -39,7 +40,7 @@ def measure(stretches):
 
 def why_not(m, area, own):
     """Why a town is in no ranking whatever the limit: the key of a text, or None."""
-    if not m['read']: return 'drawing' if m['other'] else 'planned'
+    if not m['read']: return 'drawing' if m['other'] else 'roads' if m['roads'] else 'planned'
     if own: return 'own'
     if area not in AREAS: return 'part'
     if m['read'] / 2000 < LEAST: return 'little'

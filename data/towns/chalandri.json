@@ -14,7 +14,7 @@
   "start": [[38.0143, 23.7955], 16],
   "bounds": [[37.995, 23.77], [38.035, 23.82]],
   "views": ["walk"],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "outline",
   "about": "chalandri",
   "layer": "https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&request=GetCapabilities&version=2.0.0",
@@ -54,8 +54,8 @@
    "el": "<b>Μια πλευρά χωρίς περίγραμμα είναι άγνωστη.</b> Το επίπεδο δεν λέει ότι λείπει πεζοδρόμιο εκεί. Στα όρια της περιοχής χαρτογραφήθηκε μόνο η εσωτερική πλευρά του δρόμου."
   },
   "read.chalandri_missing": {
-   "en": "<b>Unknown for Chalandri on this map:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για το Χαλάνδρι σε αυτόν τον χάρτη:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Chalandri on this map:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για το Χαλάνδρι σε αυτόν τον χάρτη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.chalandri": {
    "en": "Widths: Municipality of Chalandri, walkability layer. Streets: © OpenStreetMap contributors. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

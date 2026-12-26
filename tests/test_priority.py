@@ -22,7 +22,7 @@ MAIN = ('trunk', 'primary', 'secondary', 'tertiary')
 def level(p, side):
     """The fewest points this side can deserve, or None when it is unknown."""
     c = p.get(f'survey_sidewalk_{side}_class_m')
-    if c: return {'none': 3, '<0.8': 2, '<1.0': 2, '<1.5': 1, '0.8-1.5': 1, '1.0-1.5': 1}.get(c, 0)      # the other classes reach 1.5 m or may reach it
+    if c: return {'none': 3, '<0.8': 2, '≤0.6': 2, '<1.0': 2, '<1.5': 1, '0.8-1.5': 1, '0.65-1.5': 1, '1.0-1.5': 1}.get(c, 0)      # the other classes reach 1.5 m or may reach it
     w = next((p[k] for k in (f'outline_sidewalk_{side}_width_m', f'basemap_sidewalk_{side}_m', f'survey_sidewalk_{side}_min_m') if p.get(k) is not None), None)
     if w is None: return None
     if w == 0 and not p.get(f'survey_sidewalk_{side}_max_m'): return 3

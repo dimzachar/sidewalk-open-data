@@ -6,7 +6,7 @@ const Priority = (() => {
   // the points a class is sure to deserve: "<1.5" may be under 1.0 m and "1.0-2.0" may be under 1.5 m, but the source does not say so
   function level(c) {
     if (c === 'none') return 3;
-    const top = c[0] === '<' ? +c.slice(1) : c[0] === '>' || c[0] === '≥' ? Infinity : +c.split('-')[1];
+    const top = c[0] === '<' || c[0] === '≤' ? +c.slice(1) : c[0] === '>' || c[0] === '≥' ? Infinity : +c.split('-')[1];
     return top <= 1 ? 2 : top > 1.5 ? 0 : c[0] === '<' ? 1 : +c.split('-')[0] < 1.5 ? 1 : 0;
   }
   // a pedestrian needs one good side, so the better one counts; with one side unknown, only a side that is wide enough settles it
@@ -19,7 +19,7 @@ const Priority = (() => {
   /* The rows of the key, made from the town's own width classes, so a survey with other classes needs nothing here: each has
      a colour, a text and its value, then what the key says and what the list says about n metres of it. */
   function keys(classes, { T, nice }) {
-    const at = (n) => classes.filter((c) => level(c) === n), wide = at(0).map((c) => parseFloat(c.replace(/[<>≥]/, '')));
+    const at = (n) => classes.filter((c) => level(c) === n), wide = at(0).map((c) => parseFloat(c.replace(/[<>≤≥]/, '')));
     const row = (n, colour, width) => [colour, String(n), [String(n)], '', () => T('key.fix.side', { w: width() }), (m) => T('rank.side', { w: width(), n: m })];
     return [
       ...(at(3).length ? [['w0', '3', ['3']]] : []),
