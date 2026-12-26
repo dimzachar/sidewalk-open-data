@@ -1,4 +1,4 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Lamia, Chania, Heraklion, Patras, Agrinio, Messolonghi, and parts of Piraeus and Chalandri
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Lamia, Chania, Heraklion, Nikaia-Rentis, Patras, Agrinio, Messolonghi, and parts of Piraeus and Chalandri
 
 One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Piraeus, Lamia, Chania, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Piraeus](#piraeus), [Lamia](#lamia), [Chania](#chania), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only. So do Patras, Agrinio and Messolonghi: see [below](#patras-agrinio-and-messolonghi).
 
@@ -7,6 +7,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
 | `data/patras.*`, `data/agrinio.*`, `data/messolonghi.*` | Planned street widths only, see "Patras, Agrinio and Messolonghi" |
+| `data/nikaia-rentis.*` | Planned street widths only, see "Nikaia-Rentis" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
 | `data/piraeus.csv`, `data/piraeus.geojson` | Piraeus: the blocks its accessibility plan inspected, see "Piraeus" |
 | `data/piraeus_readings.csv` | The rows of that plan's tables, with page numbers |
@@ -175,6 +176,13 @@ Planned street widths only, made and shown the same way as [Heraklion](#heraklio
 - Left out: 47 blocks that Agrinio marks as repealed, and the polygons that Patras marks as traffic islands, because the street goes on past them.
 - What else exists for these towns, and why it is not used, is in `data/inventory/central-west.json`.
 
+## Nikaia-Rentis
+
+Planned street widths only, made and shown the same way as [Heraklion](#heraklion)'s, with `python scripts/build_city_plan.py nikaia-rentis <cache_dir> data`.
+
+- Source: layers `ot_polygon_NIKAIA` and `ot_polygon_RENTI` (legal city blocks) of the municipality's map server. Streets outside its boundary, layer `orio_dimou`, are left out. A width was clear for 166.6 of 238.0 km.
+- **Not used:** the municipality's mobility plan has tables of road and sidewalk widths for some streets. [Its website](https://nikaia-rentis.sump.gr/copyright/) allows reuse with credit but not new works made from the material, so none of its figures are here. The map server's own road layer has no width.
+
 ## Steps, crossings and kerbs
 
 `data/access.geojson` has one record per thing that a source records, kept out of `segments.csv` because nobody has mapped them all. **A street with nothing here is unknown. It does not mean there is no ramp, crossing or step.** Nothing in it says that a street is wheelchair accessible.
@@ -325,6 +333,8 @@ Chalandri sidewalk outlines: Municipality of Chalandri, layer `sw_walkability`. 
 Heraklion planned widths: Municipality of Heraklion, layer [`herakliovect:tsp_pol_ot`](https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
 
 Patras, Agrinio and Messolonghi planned widths: the municipalities' city blocks, linked above, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as listed on [data.europa.eu](https://data.europa.eu/data/datasets/e1283d0c-7bff-4d6b-9d8b-109fc9aab476). Changed in the same way.
+
+Nikaia-Rentis planned widths: Municipality of Nikaia-Agios Ioannis Rentis, layers [`ot_polygon_NIKAIA`](https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa) and [`ot_polygon_RENTI`](https://data.europa.eu/data/datasets/a44eae5a-ffcf-4c45-bb74-dfc1134dfb91), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed in the same way.
 
 Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16, under the Open Database License (ODbL). A database derived from them must be shared under the same licence.
 

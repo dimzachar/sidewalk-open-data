@@ -27,6 +27,8 @@ export const PAGES = {
 	"Patras city blocks": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/",
 	"Agrinio city blocks": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot",
 	"Messolonghi city blocks": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot",
+	"Nikaia city blocks": "https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa",
+	"Rentis city blocks": "https://data.europa.eu/data/datasets/a44eae5a-ffcf-4c45-bb74-dfc1134dfb91",
 	"NTUA thesis": "https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323",
 };
 

@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Piraeus, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Piraeus, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Nikaia-Rentis, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Νίκαια-Ρέντης, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, Lamia and parts of Piraeus and Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Patras, Agrinio and Messolonghi, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Λαμία, σε μέρος του Πειραιά και του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, Lamia and parts of Piraeus and Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Nikaia-Rentis, Patras, Agrinio and Messolonghi, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Λαμία, σε μέρος του Πειραιά και του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -1682,5 +1682,26 @@
   "el": "<b>Στην Πάτρα τα πλάτη είναι κατά προσέγγιση.</b> Ο δήμος αναφέρει ότι τα τετράγωνά του είναι κατάλληλα για χάρτες κλίμακας 1:5000 ή μικρότερης."},
  "take.credits.planned": {
   "en": "Planned widths: measured from the city blocks of the Municipalities of Patras, Agrinio and Messolonghi, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-  "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα των Δήμων Πατρέων, Αγρινίου και Μεσολογγίου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."}
+  "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα των Δήμων Πατρέων, Αγρινίου και Μεσολογγίου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "area.nikaia-rentis": {
+  "en": "Nikaia-Rentis",
+  "el": "Νίκαια-Ρέντης"},
+ "headline.nikaia-rentis": {
+  "en": "For Nikaia-Rentis, the map has only planned street widths",
+  "el": "Για τη Νίκαια και τον Ρέντη, ο χάρτης έχει μόνο προβλεπόμενα πλάτη δρόμων"},
+ "lead.nikaia-rentis": {
+  "en": "The widths are the whole street as the city plan sets it, sidewalks included. A street may not be built that way. How wide roads and sidewalks are today is not shown.",
+  "el": "Τα πλάτη αφορούν όλον τον δρόμο όπως τον ορίζει το σχέδιο πόλης, μαζί με τα πεζοδρόμια. Ένας δρόμος μπορεί να μην έχει κατασκευαστεί έτσι. Το σημερινό πλάτος σε οδοστρώματα και πεζοδρόμια δεν εμφανίζεται."},
+ "from.nikaia-rentis": {
+  "en": "<b>Legal city blocks of <a href=\"https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa\">Nikaia</a> and <a href=\"https://data.europa.eu/data/datasets/a44eae5a-ffcf-4c45-bb74-dfc1134dfb91\">Rentis</a>, Municipality of Nikaia-Agios Ioannis Rentis.</b> The planned width is the distance between the blocks on the two sides of a street, measured for this map every 4 m. The layers are free to reuse with credit, under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
+  "el": "<b>Οικοδομικά τετράγωνα στη <a href=\"https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa\">Νίκαια</a> και στον <a href=\"https://data.europa.eu/data/datasets/a44eae5a-ffcf-4c45-bb74-dfc1134dfb91\">Ρέντη</a>, Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη.</b> Το προβλεπόμενο πλάτος είναι η απόσταση ανάμεσα στα τετράγωνα στις δύο πλευρές του δρόμου, μετρημένη για αυτόν τον χάρτη κάθε 4 μ. Τα δεδομένα διατίθενται ελεύθερα με αναφορά στην πηγή, με <a href=\"https://creativecommons.org/licenses/by/4.0/\">άδεια CC BY 4.0</a>."},
+ "from.nikaia-rentis_tables": {
+  "en": "Not used: the municipality’s mobility plan has tables of road and sidewalk widths for some streets, but <a href=\"https://nikaia-rentis.sump.gr/copyright/\">the terms of its website</a> do not allow a new work to be made from them.",
+  "el": "Δεν χρησιμοποιήθηκαν: το ΣΒΑΚ του δήμου έχει πίνακες με πλάτη οδοστρωμάτων και πεζοδρομίων για κάποιους δρόμους, αλλά <a href=\"https://nikaia-rentis.sump.gr/copyright/\">οι όροι του ιστότοπού του</a> δεν επιτρέπουν να δημιουργηθεί νέο έργο από αυτούς."},
+ "card.not_held": {
+  "en": "This map has no current road or sidewalk width for this stretch.",
+  "el": "Ο χάρτης δεν έχει σημερινό πλάτος οδοστρώματος ή πεζοδρομίου για αυτό το τμήμα."},
+ "take.credits.nikaia-rentis": {
+  "en": "Planned widths: measured from the city blocks of the Municipality of Nikaia-Agios Ioannis Rentis, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Νίκαιας - Αγίου Ιωάννη Ρέντη, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."}
 }
