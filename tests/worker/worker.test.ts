@@ -113,7 +113,7 @@ it("notices a change in the municipality's data, but not in an outage", async ()
 	expect(await schools()).toMatchObject({ value: "35 features", previous: "33 features", failing_since: null, problem: null });
 	expect((await schools())?.changed_at).not.toBeNull();
 	const { results } = await env.REPORTS.prepare("SELECT name FROM checks").all();
-	expect(results.length).toBe(LAYERS.length + 2 + Object.keys(PAGES).length);
+	expect(results.length).toBe(LAYERS.length + 3 + Object.keys(PAGES).length);
 });
 
 it("backs up every report and proves that the copy can be restored", async () => {
