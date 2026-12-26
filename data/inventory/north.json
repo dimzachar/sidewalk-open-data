@@ -4,7 +4,7 @@
   "municipality_el": "Κοζάνη",
   "regional_unit": "Kozani",
   "population_2021": 67161,
-  "status": "picture",
+  "status": "official data found, reuse not allowed",
   "sources": [
    {
     "title": "ΣΒΑΚ, 2. Αποτελέσματα υφιστάμενης κατάστασης",
@@ -16,7 +16,7 @@
     ],
     "form": "picture",
     "date": "2020-02 (file date)",
-    "terms": "none found",
+    "terms": "Site terms of use (cityofkozani.gov.gr/oroi-chreses), covering all files on the site and its subdomains: «απαγορεύεται ρητά η αναπαραγωγή, αναδημοσίευση, αντιγραφή, αποθήκευση, πώληση, μετάδοση, διανομή, έκδοση, εκτέλεση, \"φόρτωση (download)\", μετάφραση, τροποποίηση με οποιονδήποτε τρόπο, τμηματικά η περιληπτικά χωρίς τη ρητή προηγούμενη έγγραφη συναίνεση του Δικαιούχου.»",
     "checked": "opened",
     "note": "Sidewalk width map of the whole town, drawn per side, in three classes (under 1, 1-2, over 2 m), picture of 1229 x 1078 pixels. Page 9 gives lengths per class to check a reading against: 77.9 km at 0-1 m, 48.9 km at 1-2 m, 11.7 km at 2-3 m, 3.3 km at 3-4 m, 1.3 km over 4 m. The 0-1 m class includes streets with no sidewalk."
    },
@@ -30,16 +30,19 @@
     ],
     "form": "text",
     "date": "2020-02 (file date)",
-    "terms": "none found",
+    "terms": "Site terms of use (cityofkozani.gov.gr/oroi-chreses), covering all files on the site and its subdomains: «απαγορεύεται ρητά η αναπαραγωγή, αναδημοσίευση, αντιγραφή, αποθήκευση, πώληση, μετάδοση, διανομή, έκδοση, εκτέλεση, \"φόρτωση (download)\", μετάφραση, τροποποίηση με οποιονδήποτε τρόπο, τμηματικά η περιληπτικά χωρίς τη ρητή προηγούμενη έγγραφη συναίνεση του Δικαιούχου.»",
     "checked": "opened",
     "note": "Street length per width class only, building line to building line. The map beside it shows one-way streets, not widths."
    }
   ],
   "looked_at": [
    "https://www.kozanilife.gr/2026/03/20/sxedio-astikis-prosvasimotitas-kozanis/ (accessibility plan 2026, links a Google map)",
-   "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf"
+   "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf",
+   "https://cityofkozani.gov.gr/oroi-chreses"
   ],
-  "needs_host": [],
+  "needs_host": [
+   "svak.cityofkozani.gov.gr"
+  ],
   "checked_on": "2026-12-26"
  },
  {
