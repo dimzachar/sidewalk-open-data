@@ -1,6 +1,6 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda and Athens
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens and Heraklion
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens).
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens), and so has Heraklion, with planned widths only, under [Heraklion](#heraklion).
 
 | Path | What it is |
 |---|---|
