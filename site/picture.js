@@ -14,13 +14,13 @@ const Picture = (() => {
     if (unsided.length === 2 && !today.left && !today.right) { [today.left, today.right] = unsided; today.unsided = true; }
     if (today.left || today.right || today.road) return { ...today, whole: null, least: ['left', 'right'].map(d => s.on_foot ? null : best('sidewalk_at_obstacles', d, 'existing')) };
     const plan = all('planned');
-    return plan.left || plan.right || plan.road ? { ...plan, whole: null, least: [] } : plan.whole ? { ...plan, least: [] } : { ...today, whole: null, least: [] };
+    return plan.left || plan.right || plan.road ? { ...plan, whole: null, least: [] } : plan.whole ? { ...plan, least: [] } : { ...today, whole: s.widths.find(w => w.kind === 'property_lines') || null, least: [] };
   }
   const under = (w, most) => w && w.figure !== 'none' && w.max_m != null && (w.figure === 'class' ? w.max_m <= most : w.max_m < most);
   /** The one sentence of the picture: which text, and the figure in it. */
   function message(f) {
     const { left: a, right: b } = f, none = w => w?.figure === 'none', least = f.least.filter(Boolean).map(w => w.min_m);
-    if (f.whole) return ['sharing.say.whole'];
+    if (f.whole) return [f.whole.kind === 'property_lines' ? 'sharing.say.property' : 'sharing.say.whole'];
     if (f.foot) return [f.foot === 'steps' ? 'sharing.say.steps' : 'sharing.say.pedestrian'];
     if (f.state === 'planned') return ['sharing.say.planned'];
     if (none(a) && none(b)) return ['sharing.say.none'];

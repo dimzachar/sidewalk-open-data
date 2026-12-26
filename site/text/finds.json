@@ -1,0 +1,42 @@
+{
+  "finds.no_none": {
+    "en": "This town’s source does not say where a sidewalk is missing. Those streets are unknown, so there is nothing to list here.",
+    "el": "Η πηγή αυτής της πόλης δεν λέει πού λείπει πεζοδρόμιο. Αυτοί οι δρόμοι είναι άγνωστοι, οπότε δεν υπάρχει κάτι να δείξουμε εδώ."
+  },
+  "finds.side.other": {
+    "en": "other sides",
+    "el": "άλλες πλευρές"
+  },
+  "finds.side.north": {
+    "en": "north side",
+    "el": "βόρεια πλευρά"
+  },
+  "finds.side.north-east": {
+    "en": "north-east side",
+    "el": "βορειοανατολική πλευρά"
+  },
+  "finds.side.east": {
+    "en": "east side",
+    "el": "ανατολική πλευρά"
+  },
+  "finds.side.south-east": {
+    "en": "south-east side",
+    "el": "νοτιοανατολική πλευρά"
+  },
+  "finds.side.south": {
+    "en": "south side",
+    "el": "νότια πλευρά"
+  },
+  "finds.side.south-west": {
+    "en": "south-west side",
+    "el": "νοτιοδυτική πλευρά"
+  },
+  "finds.side.west": {
+    "en": "west side",
+    "el": "δυτική πλευρά"
+  },
+  "finds.side.north-west": {
+    "en": "north-west side",
+    "el": "βορειοδυτική πλευρά"
+  }
+}
