@@ -85,7 +85,7 @@ def test_a_list_of_problems_lands_under_the_heading_with_its_count_and_its_view(
     loader = (ROOT / 'site/features.js').read_text(encoding='utf8').replace('__FEATURES__', json.dumps({'probe': head}))
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
     page.route('**/features/probe*', lambda r: r.fulfill(body=script, content_type='text/javascript') if '.js?' in r.request.url or r.request.url.endswith('.js') else r.fulfill(body=json.dumps(texts), content_type='application/json'))
-    page.goto('about:blank'); page.goto(page.site); ready(page); at = page.locator('#problems #feature-problem-probe'); at.scroll_into_view_if_needed()
+    page.goto('about:blank'); page.goto(page.site + '#agios-nikolaos'); ready(page); at = page.locator('#problems #feature-problem-probe'); at.scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('#feature-problem-probe .n').textContent === '7 streets'")
     page.click('#m-road'); at.locator('summary').click(); page.wait_for_selector('.probe-mark', state='attached')
     assert page.get_attribute('#m-walk', 'aria-pressed') == 'true' and at.evaluate('e => e.open')
