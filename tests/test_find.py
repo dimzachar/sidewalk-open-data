@@ -1,0 +1,115 @@
+"""Finding a street by its name, or the one nearest to the visitor."""
+import json, re
+from pathlib import Path
+import pytest
+from conftest import find
+from test_map import TEXT, english, ready
+from test_towns import TOWNS
+
+ROOT = Path(__file__).parent.parent
+SITE = ROOT / '_site'
+streets = lambda page: page.evaluate("[...document.querySelectorAll('#town-list li[data-street]')].map(e => [e.dataset.street, e.dataset.in, e.dataset.part])")
+load = lambda name: json.loads((SITE / name).read_text(encoding='utf8'))
+
+def look(page, typed):
+    page.fill('#town', typed)
+    page.wait_for_function("text => document.getElementById('town-none').textContent !== text", arg=TEXT['street.loading'][page.get_attribute('html', 'lang')])
+    return streets(page)
+
+def rows(town):
+    t = TOWNS[town]; names = json.loads((ROOT / f"data/{t['names']}.json").read_text(encoding='utf8')) if 'names' in t else {}
+    for f in json.loads((ROOT / f"data/{t.get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']:
+        p = f['properties']
+        if p['settlement'] == town: yield {**p, 'street_name': names.get(p['id']) or p.get('street_name'), 'line': f['geometry']['coordinates']}
+
+def middle(p):
+    a, b = p['line'][:2]; return (a[1] + b[1]) / 2, (a[0] + b[0]) / 2
+
+def stand(page, at, accuracy=8):
+    page.context.grant_permissions(['geolocation'])
+    page.context.set_geolocation({'latitude': at[0], 'longitude': at[1], 'accuracy': accuracy})
+
+def test_every_street_name_of_every_town_can_be_found():
+    index = load('street-names.json'); listed = {(name, index['places'][i][0]) for name, at in index['names'].items() for i in at}
+    assert listed == {(p['street_name'], town) for town in TOWNS for p in rows(town) if p['street_name']}
+    assert {p[0] for p in index['places']} == set(TOWNS)
+
+@pytest.mark.parametrize('typed, street, town', [
+    ('Ερμού', 'Ερμού', 'athens'), ('ερμου', 'Ερμού', 'athens'), ('ERMOU', 'Ερμού', 'athens'), ('ermo', 'Ερμού', 'athens'), ('οδός Ερμού', 'Ερμού', 'athens'),
+    ('ermou athina', 'Ερμού', 'athens'), ('Ermou Street, Athens', 'Ερμού', 'athens'), ('fokionos negri', 'Φωκίωνος Νέγρη', 'athens'),
+    ('plastira agios nikolaos', 'Νικολάου Πλαστήρα', 'agios-nikolaos')])
+def test_a_street_is_found_however_it_is_typed(visit, typed, street, town):
+    page = ready(visit()); got = look(page, typed)
+    assert any(s == street and t == town for s, t, _ in got), got[:5]
+    assert not page.problems
+
+def test_the_same_name_shows_each_town_and_the_town_can_be_added(visit):
+    page = ready(visit()); got = look(page, 'Ερμού')
+    exact = {t for s, t, _ in got if s == 'Ερμού'}
+    assert len(exact) > 3 and {'athens', 'patras'} <= exact
+    assert page.locator('#town-list li').first.get_attribute('data-street') == 'Ερμού'      # the whole name goes before Ermoupoli
+    patras = page.locator('#town-list li[data-street="Ερμού"][data-in=patras]')
+    assert 'Patras' in patras.inner_text()
+    assert {t for _, t, _ in look(page, 'Ερμού Πάτρα')} == {'patras'}
+    page.keyboard.press('Enter'); page.wait_for_function("document.getElementById('town').dataset.town == 'patras' && document.querySelector('#card h3').textContent == 'Ερμού'")
+    assert page.input_value('#town') == 'Patras' and page.locator('#town-list').is_hidden() and not page.problems
+
+def test_enter_waits_for_the_street_names(visit):
+    page = ready(visit()); asked = []
+    page.route('**/street-names.json', lambda r: (asked.append(1), page.wait_for_timeout(600), r.continue_()))
+    assert asked == []
+    page.focus('#town'); page.keyboard.type('Ερμού Πάτρα'); page.keyboard.press('Enter')
+    page.wait_for_function("document.getElementById('town').dataset.town == 'patras' && document.querySelector('#card h3').textContent == 'Ερμού'")
+    assert len(asked) == 1 and not page.problems
+
+def test_the_page_does_not_load_street_names_before_they_are_needed(visit):
+    page = visit(); seen = []; page.on('request', lambda r: seen.append(r.url)); page.reload(); ready(page)
+    page.click('#town'); page.fill('#town', 'x')
+    assert not [u for u in seen if 'street-' in u]
+    look(page, 'xan'); assert len([u for u in seen if 'street-names' in u]) == 1
+
+def test_towns_are_found_when_the_street_names_do_not_load(visit):
+    page = ready(visit(block='street-names.json')); page.fill('#town', 'lam')
+    page.wait_for_function("t => document.getElementById('town-none').textContent === t", arg=TEXT['street.not_loaded']['en'])
+    page.keyboard.press('Enter'); page.wait_for_function("document.getElementById('town').dataset.town == 'lamia'")
+
+@pytest.mark.parametrize('town', ['agios-nikolaos', 'athens', 'lamia', 'chania'])
+def test_the_nearest_street_opens_and_the_location_is_not_sent(visit, town):
+    p = next(p for p in rows(town) if p['street_name'] and p['best_evidence'] == 'survey'); at = middle(p)
+    page = ready(visit()); sent = []; page.on('request', lambda r: sent.append(r.url + (r.post_data or '')))
+    stand(page, at); page.click('#near-go'); page.locator('#near-note').wait_for()
+    assert page.get_attribute('#town', 'data-town') == town
+    assert 'nearest street on the map' in page.inner_text('#near-note') and TEXT['near.unknown_width']['en'] not in page.inner_text('#near-note')
+    assert int(re.search(r'about (\d+) m', page.inner_text('#near-note'))[1]) <= 1
+    assert page.locator('.you').count() == 1 and page.is_enabled('#near-go')
+    files = {f"{TOWNS[t].get('file', '-')}{e}.json" for t in TOWNS for e in ['', '-names', *(f'-{n}' for n in TOWNS[t].get('parts', ()))]} | {f'about-{t}.json' for t in TOWNS} | {'street-squares.json', 'base.json'}
+    assert {u.removeprefix(page.site) for u in sent} <= files       # whole towns only: no coordinate, and no square of the map
+    assert not page.evaluate("Object.keys(localStorage).length") and not page.problems
+
+@pytest.mark.parametrize('town, wanted, text', [
+    ('thessaloniki', lambda p: p['best_evidence'] == 'unknown', 'near.unknown_width'),
+    ('heraklion', lambda p: p['city_plan_street_width_m'], 'near.planned')])
+def test_a_street_without_a_width_says_so(visit, town, wanted, text):
+    page = ready(visit())
+    stand(page, middle(next(p for p in rows(town) if wanted(p)))); page.click('#near-go'); page.locator('#near-note').wait_for()
+    assert TEXT[text]['en'] in page.inner_text('#near-note') and not page.problems
+
+def test_far_vague_and_refused_locations_are_told_apart(visit):
+    page = ready(visit(locale='el-GR')); before = page.inner_text('#card h3')
+    page.click('#near-go'); page.wait_for_function("t => document.getElementById('near-msg').textContent === t", arg=TEXT['near.refused']['el'])
+    stand(page, (39.665, 20.854)); page.click('#near-go')       # Ioannina is not on the map
+    page.wait_for_function("document.getElementById('near-msg').textContent.includes('150')")
+    assert not english(page)
+    page.click('#lang'); assert 'no street within 150 m of you' in page.inner_text('#near-msg')
+    at = middle(next(rows('lamia')))
+    stand(page, at, 5000); page.click('#near-go'); page.wait_for_function("document.getElementById('near-msg').textContent.includes('within 5 km')")
+    assert page.inner_text('#card h3') == before
+    stand(page, at, 90); page.click('#near-go'); page.locator('#near-note').wait_for()
+    assert 'within 90 m' in page.inner_text('#near-note') and page.inner_text('#near-msg') == '' and not page.problems
+
+@pytest.mark.parametrize('size', [(360, 780), (1280, 800)])
+def test_the_list_fits_in_greek(visit, size):
+    page = ready(visit(*size, locale='el-GR')); assert len(look(page, 'αγιου')) == 30
+    assert not english(page) and page.evaluate('document.documentElement.scrollWidth') <= size[0] and 'δεν εμφανίζονται' in page.inner_text('#town-none')
+    find(page, 'Φωκίωνος Νέγρη'); assert page.input_value('#part') == '6'
+    assert not page.problems

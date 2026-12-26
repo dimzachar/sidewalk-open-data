@@ -1,5 +1,5 @@
 """Athens: what the survey says and nothing more, and a page that loads one district at a time."""
-from conftest import choose, views
+from conftest import choose, find, views
 import csv, json, re
 import town_files
 from collections import Counter
@@ -144,12 +144,11 @@ def test_crossings_that_do_not_load_leave_the_view_as_it_was(visit):
 
 def test_a_street_is_found_in_any_district_and_town(visit):
     page = ready(visit())
-    find = lambda q: (page.fill('#q', q), page.press('#q', 'Enter'))
-    find('Φωκίωνος Νέγρη'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Φωκίωνος Νέγρη')")
+    find(page, 'Φωκίωνος Νέγρη'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Φωκίωνος Νέγρη')")
     assert page.input_value('#part') == '6'
-    find('Κυδαθηναίων'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κυδαθηναίων')")
-    find('Πλαστήρα'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Πλαστήρα')")
-    find('Εργατικής Εστίας'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Εργατικής Εστίας')")
+    find(page, 'Κυδαθηναίων'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κυδαθηναίων')")
+    find(page, 'Πλαστήρα'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Πλαστήρα')")
+    find(page, 'Εργατικής Εστίας'); page.wait_for_function("document.querySelector('#card h3').textContent.includes('Εργατικής Εστίας')")
     assert page.get_attribute('#town', 'data-town') == 'agios-nikolaos' and not page.problems
 
 def test_a_link_opens_a_district_and_the_downloads_are_the_athens_data(visit):

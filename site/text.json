@@ -24,8 +24,8 @@
   "en": "{w} km",
   "el": "{w} χλμ."},
  "area": {
-  "en": "Town",
-  "el": "Πόλη ή οικισμός"},
+  "en": "Town or street",
+  "el": "Πόλη ή δρόμος"},
  "town.map": {
   "en": "Map of Greece",
   "el": "Χάρτης Ελλάδας"},
@@ -48,8 +48,8 @@
   "en": "{n} towns, zoom in: {names}",
   "el": "{n} πόλεις, μεγέθυνση: {names}"},
  "town.none": {
-  "en": "No town with that name is on the map.",
-  "el": "Καμία πόλη με αυτό το όνομα δεν υπάρχει στον χάρτη."},
+  "en": "No town or street with that name is on the map.",
+  "el": "Δεν υπάρχει πόλη ή δρόμος με αυτό το όνομα στον χάρτη."},
  "part": {
   "en": "District",
   "el": "Δημοτική κοινότητα"},
@@ -644,15 +644,6 @@
  "found.none": {
   "en": "Nothing recorded on this stretch. That means unknown, not that there is nothing.",
   "el": "Δεν έχει καταγραφεί τίποτα σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει τίποτα."},
- "find": {
-  "en": "Find a street",
-  "el": "Βρείτε έναν δρόμο"},
- "find.example": {
-  "en": "e.g. Πλαστήρα",
-  "el": "π.χ. Πλαστήρα"},
- "find.none": {
-  "en": "No street with that name on the map.",
-  "el": "Δεν υπάρχει δρόμος με αυτό το όνομα στον χάρτη."},
  "card.unnamed": {
   "en": "Unnamed street",
   "el": "Δρόμος χωρίς όνομα"},
@@ -884,6 +875,9 @@
  "city_maps": {
   "en": "Municipal map system",
   "el": "Σύστημα χαρτών του δήμου"},
+ "city_layer": {
+  "en": "Streets layer of the municipality’s map server, undated",
+  "el": "Επίπεδο οδών της υπηρεσίας χαρτών του δήμου, χωρίς ημερομηνία"},
  "city_plan": {
   "en": "City plan, planned",
   "el": "Σχέδιο πόλης, προβλεπόμενο"},

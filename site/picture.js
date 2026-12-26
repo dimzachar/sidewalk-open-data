@@ -17,18 +17,18 @@ const Picture = (() => {
   /** The one sentence of the picture: which text, and the figure in it. */
   function message(f) {
     const { left: a, right: b } = f, none = w => w?.figure === 'none', least = f.least.filter(Boolean).map(w => w.min_m);
-    if (f.whole) return ['street.say.whole'];
-    if (f.foot) return [f.foot === 'steps' ? 'street.say.steps' : 'street.say.pedestrian'];
-    if (f.state === 'planned') return ['street.say.planned'];
-    if (none(a) && none(b)) return ['street.say.none'];
-    if (least.length && Math.min(...least) === 0) return ['street.say.blocked'];
-    if (least.length && Math.min(...least) < 1.5) return ['street.say.obstacle', Math.min(...least)];
-    if (none(a) || none(b)) return [a && b ? 'street.say.one_side' : 'street.say.none_one'];
-    for (const most of [1, 1.5]) if (under(a, most) && under(b, most)) return ['street.say.both_under', most];
+    if (f.whole) return ['sharing.say.whole'];
+    if (f.foot) return [f.foot === 'steps' ? 'sharing.say.steps' : 'sharing.say.pedestrian'];
+    if (f.state === 'planned') return ['sharing.say.planned'];
+    if (none(a) && none(b)) return ['sharing.say.none'];
+    if (least.length && Math.min(...least) === 0) return ['sharing.say.blocked'];
+    if (least.length && Math.min(...least) < 1.5) return ['sharing.say.obstacle', Math.min(...least)];
+    if (none(a) || none(b)) return [a && b ? 'sharing.say.one_side' : 'sharing.say.none_one'];
+    for (const most of [1, 1.5]) if (under(a, most) && under(b, most)) return ['sharing.say.both_under', most];
     const thin = [a, b].filter(w => w?.figure === 'span' && w.min_m < 1.5).map(w => w.min_m);
-    if (thin.length) return ['street.say.narrows', Math.min(...thin)];
-    for (const most of [1, 1.5]) if (under(a, most) || under(b, most)) return ['street.say.one_under', most];
-    return [a && b ? 'street.say.widths' : a || b ? 'street.say.one_known' : 'street.say.unknown'];
+    if (thin.length) return ['sharing.say.narrows', Math.min(...thin)];
+    for (const most of [1, 1.5]) if (under(a, most) || under(b, most)) return ['sharing.say.one_under', most];
+    return [a && b ? 'sharing.say.widths' : a || b ? 'sharing.say.one_known' : 'sharing.say.unknown'];
   }
 
   // ---- the picture
@@ -144,22 +144,22 @@ const Picture = (() => {
   /** A width in words, as the card of the street says it. */
   function words(t, w) {
     const { T, num } = t, n = v => w.figure === 'class' ? num(v, 1) : num(v);
-    return !w ? T('street.unknown') : w.figure === 'none' ? T('width.zero') : w.min_m == null ? T('width.under', { w: n(w.max_m) }) : w.max_m == null ? T(w.as_published[0] === '≥' ? 'width.from' : 'width.over', { w: n(w.min_m) })
+    return !w ? T('sharing.unknown') : w.figure === 'none' ? T('width.zero') : w.min_m == null ? T('width.under', { w: n(w.max_m) }) : w.max_m == null ? T(w.as_published[0] === '≥' ? 'width.from' : 'width.over', { w: n(w.min_m) })
       : T('m', { w: w.min_m === w.max_m ? n(w.min_m) : `${n(w.min_m)}–${n(w.max_m)}` });
   }
   /** Everything the picture says, also for people who cannot see it. */
   function texts(t, s, f, index) {
     const { T, num, lang } = t, [say, n] = message(f), town = index.towns[s.town];
     const used = [...new Map([f.whole, f.left, f.right, f.road, ...f.least].filter(Boolean).map(w => [w.source, w])).values()];
-    const least = i => f.least[i] && f.least[i].min_m < 1.5 ? `, ${T('street.at_obstacle', { w: num(f.least[i].min_m) })}` : '';
-    const labels = f.whole ? [[T('street.whole'), words(t, f.whole)]] : f.foot ? [[T('street.say.' + (f.foot === 'steps' ? 'steps' : 'pedestrian')), words(t, f.road)]]
+    const least = i => f.least[i] && f.least[i].min_m < 1.5 ? `, ${T('sharing.at_obstacle', { w: num(f.least[i].min_m) })}` : '';
+    const labels = f.whole ? [[T('sharing.whole'), words(t, f.whole)]] : f.foot ? [[T('sharing.say.' + (f.foot === 'steps' ? 'steps' : 'pedestrian')), words(t, f.road)]]
       : [[T('walk.' + s.left_faces) + least(0), words(t, f.left)], [T('road'), words(t, f.road)], [T('walk.' + s.right_faces) + least(1), words(t, f.right)]];
     return {
       name: t.name, where: `${T('area.' + s.town)}, ${T('card.stretch', { n: Math.round(s.length_m) })}`, say: T(say, { w: n == null ? '' : num(n) }), labels,
-      plan: f.state === 'planned' ? T('street.planned') : '',
-      notes: [T('street.size'), f.state === 'existing' && [f.left, f.right].some(w => w && w.figure !== 'none') && T('street.total'), [f.left, f.right, f.road].some(w => w && w.min_m !== w.max_m) && T('street.range'), !(f.whole || f.road && (f.foot || f.left && f.right)) && T('street.not_to_scale')].filter(Boolean).join(' '),
-      sources: [used.length ? used.map(w => { const S = index.sources[w.source]; return `${T('source')} ${lang === 'el' ? S.title_el : S.title}, ${w.date ? T('street.recorded', { date: day(w.date, lang) }) : S.published ? T('street.published', { date: day(S.published, lang) }) : T('street.undated')}.`; }).join(' ') : T('street.no_source'),
-        [used.length && town.licence, town.openstreetmap?.length && T('street.osm')].filter(Boolean).join('. ')].filter(Boolean).join(' '),
+      plan: f.state === 'planned' ? T('sharing.planned') : '',
+      notes: [T('sharing.size'), f.state === 'existing' && [f.left, f.right].some(w => w && w.figure !== 'none') && T('sharing.total'), [f.left, f.right, f.road].some(w => w && w.min_m !== w.max_m) && T('sharing.range'), !(f.whole || f.road && (f.foot || f.left && f.right)) && T('sharing.not_to_scale')].filter(Boolean).join(' '),
+      sources: [used.length ? used.map(w => { const S = index.sources[w.source]; return `${T('source')} ${lang === 'el' ? S.title_el : S.title}, ${w.date ? T('sharing.recorded', { date: day(w.date, lang) }) : S.published ? T('sharing.published', { date: day(S.published, lang) }) : T('sharing.undated')}.`; }).join(' ') : T('sharing.no_source'),
+        [used.length && town.licence, town.openstreetmap?.length && T('sharing.osm')].filter(Boolean).join('. ')].filter(Boolean).join(' '),
       site: `${location.host}/${s.town}`,
     };
   }

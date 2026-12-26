@@ -126,6 +126,15 @@ Leave out `order`: the town then goes last in each list. A kind of width, class 
 - There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. That is Lamia today. `not stated` means that the source says nothing, not that the use is allowed.
 - Sums and differences made here (`today_street_width_*`, `plan_gap_*`) and the ranking are not in it.
 
+## Comparing towns
+
+`scripts/build_compare.py` writes [`/compare`](https://sidewalk-map.q2wz0v.workers.dev/compare) with every build: which towns have the largest share of street sides without a sidewalk, or with one that is too narrow. The rules are at the start of the script.
+
+- **Only towns measured in the same way are ranked together**: a survey of today's widths, of a whole town or of a centre, with at least 10 km of streets and half of the street sides read, in classes that split at the limit. Every other town is listed with the reason, never with a figure.
+- The limit is 1.5 m. A second list at 1.0 m is there for towns, such as Athens, whose classes do not split at 1.5 m.
+- Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
+- A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
+
 ## Reading another study
 
 `scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF. When they are vector drawings, it finds the pages, reads the legend (colours, thicknesses, classes, scale, date) itself. It places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
@@ -228,6 +237,16 @@ In every other town with sidewalk widths, `site/priority.js` works the same scor
 - The five streets to look at first come from the ranking above, with every reason switched on.
 - A sidewalk under 1.5 m in total cannot meet the 1.50 m rule. The summary never says that a street meets it.
 - Repair costs are left out, because no source here gives them.
+
+## Finding a street
+
+The search box finds towns and streets. "Streets near me" opens the street nearest to the visitor. `scripts/build_search.py` makes the two files behind them, `street-names.json` and `street-squares.json`, from every town's dataset, so a new town needs nothing here.
+
+- The street names load when somebody starts to type, not with the page.
+- Names are compared by sound, as for towns: "ermou" finds Ερμού. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
+- The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
+- A street counts as near up to 150 m. Further away, the page says which town on the map is nearest. A location vaguer than 1 km is not used, and one vaguer than 40 m comes with a warning.
+- The nearest street on the map may not be the visitor's street, because some streets are not in the dataset. The card gives the distance, and says so when the street has no width or only a planned one.
 
 ## Sharing a street
 

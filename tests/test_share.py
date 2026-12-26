@@ -50,7 +50,7 @@ def test_a_link_finds_the_street_by_its_place_when_the_ids_have_moved(visit):
         open_street(page, s, id=id)
         assert f"/{s['id']}/" in page.url
     open_street(page, s, at=(38.95, 22.40))      # nothing is near
-    assert page.inner_text('#msg') == TEXT['street.gone']['en'] and page.input_value('#town') == 'Lamia' and page.url.endswith('#lamia')
+    assert page.inner_text('#msg') == TEXT['sharing.gone']['en'] and page.input_value('#town') == 'Lamia' and page.url.endswith('#lamia')
 
 def test_the_address_follows_the_street_only_after_a_link_to_one(visit):
     page = ready(visit())
@@ -67,7 +67,7 @@ def test_the_sentence_and_the_widths_of_every_stretch_hold(visit):
         got = page.evaluate("""async town => (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => {const f = Picture.facts(s);
             return [Picture.message(f), f.state, [f.left, f.right, f.road, f.whole, ...f.least].filter(Boolean).map(w => [w.state, w.kind])]})""", town)
         for s, ((say, *n), state, used) in zip(stretches(town), got, strict=True):
-            say = say.removeprefix('street.say.'); said[say] += 1
+            say = say.removeprefix('sharing.say.'); said[say] += 1
             walks = [s['sidewalk_left'], s['sidewalk_right']]
             assert all(k in KINDS and st == state for st, k in used), s['id']
             known = [w for w in s['widths'] if w['kind'] in KINDS and w['state'] == 'existing' and w['part'] != 'street' and (w['part'] == 'road' or not s['on_foot'])]

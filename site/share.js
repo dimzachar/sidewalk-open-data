@@ -25,30 +25,30 @@ const Share = (() => {
   let last, script;
   /** picture.js draws. It is fetched when the first visitor asks for a picture. */
   const drawer = () => script ||= new Promise((done, fail) => { const e = document.createElement('script'); e.src = 'picture.js'; e.onload = done; e.onerror = () => { script = null; e.remove(); fail(Error('picture.js did not load')); }; document.head.append(e); });
-  const button = T => `<button class="share" id="street-share" aria-expanded="false" aria-controls="send">${T('street.share')}</button><div id="send" hidden></div>`;
+  const button = T => `<button class="share" id="street-share" aria-expanded="false" aria-controls="send">${T('sharing.button')}</button><div id="send" hidden></div>`;
   /** t: what the page already has (T, num, lang, esc, get, fault, name, part) */
   async function open(t, p) {
     const { T, esc } = t, box = document.getElementById('send'), b = document.getElementById('street-share');
     if (!box.hidden) { box.hidden = true; b.setAttribute('aria-expanded', 'false'); return; }
     const url = link(p, t.part);
     box.hidden = false; b.setAttribute('aria-expanded', 'true');
-    box.innerHTML = `<label class="f" for="share-link">${T('street.link')}</label><div class="pick"><input id="share-link" readonly value="${esc(url)}"><button id="share-copy">${T('street.copy')}</button></div><p id="share-msg" class="s" role="status">${T('street.drawing')}</p><div id="share-pic"></div>`;
+    box.innerHTML = `<label class="f" for="share-link">${T('sharing.link')}</label><div class="pick"><input id="share-link" readonly value="${esc(url)}"><button id="share-copy">${T('sharing.copy')}</button></div><p id="share-msg" class="s" role="status">${T('sharing.drawing')}</p><div id="share-pic"></div>`;
     const say = text => { const e = box.querySelector('#share-msg'); if (e) e.textContent = text; }, field = box.querySelector('#share-link');
     field.onfocus = () => field.select();
     box.querySelector('#share-copy').onclick = async () => {
-      try { await navigator.clipboard.writeText(url); say(T('street.copied')); } catch { field.focus(); field.select(); say(T('street.copy_by_hand')); }
+      try { await navigator.clipboard.writeText(url); say(T('sharing.copied')); } catch { field.focus(); field.select(); say(T('sharing.copy_by_hand')); }
     };
     let made;
-    try { await drawer(); made = await Picture.make(t, p); } catch (e) { t.fault(e, 'drawing a street'); say(T('street.failed')); return; }
+    try { await drawer(); made = await Picture.make(t, p); } catch (e) { t.fault(e, 'drawing a street'); say(T('sharing.failed')); return; }
     const pic = box.querySelector('#share-pic');
     if (!pic.isConnected) return; // the visitor went on to another street
     const { x, file } = made, send = { files: [file], text: `${x.name}, ${T('area.' + p.settlement)}. ${x.say}${x.plan ? ` (${x.plan})` : ''}\n${url}` };
     if (last) URL.revokeObjectURL(last);
     last = URL.createObjectURL(file); say('');
     const spoken = [x.name, x.where, x.plan, x.say, ...x.labels.map(l => l.join(': ')), x.sources].filter(Boolean).join('. ').replace(/\.\./g, '.');
-    pic.innerHTML = `<div class="b">${navigator.canShare?.(send) ? `<button id="share-send">${T('street.send')}</button>` : ''}<a class="bt" id="share-save" href="${last}" download="${esc(file.name)}">${T('street.save')}</a></div><img src="${last}" width="1080" height="1350" alt="${esc(spoken)}">`;
+    pic.innerHTML = `<div class="b">${navigator.canShare?.(send) ? `<button id="share-send">${T('sharing.send')}</button>` : ''}<a class="bt" id="share-save" href="${last}" download="${esc(file.name)}">${T('sharing.save')}</a></div><img src="${last}" width="1080" height="1350" alt="${esc(spoken)}">`;
     const go = pic.querySelector('#share-send');
-    if (go) go.onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') say(T('street.not_sent')); });
+    if (go) go.onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') say(T('sharing.not_sent')); });
   }
   return { hash, link, read, find, button, open };
 })();
