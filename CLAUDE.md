@@ -7,7 +7,7 @@ Read `README.md` first: it explains the data, the sources and how changes go onl
 - Every width has a source that a reader can follow.
 - Unknown stays blank. Never fill a gap with an assumption, a default or a zero.
 - Surveyed, study, planned, outline, OpenStreetMap and estimated widths stay in separate columns. Planned and estimated widths never feed the "fix first" ranking.
-- Nothing says a street meets the 1.50 m clear passage rule, because no source measures clear passage.
+- Nothing says a street meets the 1.50 m clear passage rule, because no source measures clear passage along a whole street. The Piraeus plan measures the width left at obstacles: a reading under 1.50 m shows a problem, and a wider one proves nothing.
 - The MCP server (`worker/mcp.ts`) is public. It reads only the published files, and keeps suggested widths in `suggested`, apart from the data.
 
 A new town needs an entry in `data/open_data.json`, and a new width column a line in `scripts/build_open_data.py`: the build stops without them. Never rename or remove a column under `/data/v1/`.

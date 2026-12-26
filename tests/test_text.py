@@ -13,6 +13,7 @@ PUBLISHED = json.loads((ROOT / 'data/published_widths.json').read_text(encoding=
 ROWS = [f['properties'] for f in json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']]
 ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/access.geojson').read_text(encoding='utf8'))['features']]
 ATHENS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']]
+PIRAEUS = [f['properties'] for f in json.loads((ROOT / 'data/piraeus.geojson').read_text(encoding='utf8'))['features']]
 ATHENS_ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/athens-access.geojson').read_text(encoding='utf8'))['features']]
 CHALANDRI = [f['properties'] for f in json.loads((ROOT / 'data/chalandri.geojson').read_text(encoding='utf8'))['features']]
 CHANIA = [f['properties'] for f in json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features']]
@@ -54,7 +55,7 @@ def test_published_figures_are_described_in_both_languages():
 def test_every_value_in_the_data_has_a_text():
     needed = {f'{start}.{p[column]}' for p in ROWS + CHANIA for start, column in FROM_DATA.items() if p.get(column)}
     needed |= {f"walk.{p['right_side_is']}" for p in ROWS}
-    needed |= {f"class.{p['road_class']}" for p in ATHENS + PLANNED + CHALANDRI if p['road_class']}
+    needed |= {f"class.{p['road_class']}" for p in ATHENS + PLANNED + CHALANDRI + PIRAEUS if p['road_class']}
     needed |= {f'{start}.{name}' for name in TOWNS for start in ('area', 'headline')}
     needed |= {f'part.{name}.{part}' for name, t in TOWNS.items() for part in t.get('parts', ())}
     needed |= {f"{start}.{t['about']}" for t in TOWNS.values() for start in ('lead', 'take.credits')}
