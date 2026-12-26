@@ -1,5 +1,5 @@
 """The town summaries and the printed pages: every figure recomputed from the dataset, with its unknown part beside it."""
-from conftest import choose, find
+from conftest import choose, find, details
 import json, re
 from pathlib import Path
 import pytest
@@ -17,6 +17,7 @@ def streets(town):
 def printed(page, button):
     """What comes out of the printer after pressing the button."""
     page.evaluate('() => { window.asked = 0; window.print = () => { window.asked++ } }')
+    if button == '#street-print': details(page)       # it is in the fold-out of the card
     page.click(button)
     assert page.evaluate('window.asked') == 1
     page.emulate_media(media='print')

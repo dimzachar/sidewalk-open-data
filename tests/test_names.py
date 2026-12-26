@@ -2,7 +2,7 @@
 import csv
 from pathlib import Path
 import pytest
-from conftest import find
+from conftest import find, details
 from test_map import ready
 
 DATA = Path(__file__).parent.parent / 'data'
@@ -37,7 +37,7 @@ def test_a_name_does_not_stand_in_the_way_of_its_street(visit):
         x, y = n['points'][len(n['points']) // 2]
         x, y = page.evaluate("([x,y])=>{const m=document.querySelector('.leaflet-map-pane').getBoundingClientRect();return [m.x+x,m.y+y]}", [x, y])
         if box['x'] + 80 < x < box['x'] + box['width'] - 80 and box['y'] + 80 < y < box['y'] + box['height'] - 80: break
-    page.mouse.click(x, y); page.wait_for_function('n => document.querySelector("#card h3").textContent === n', arg=n['name'])
+    page.mouse.click(x, y); page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=n['name'])
 
 SPELT = {'Ευαγγελιστρίας': 'Evangelistrias', 'Ελευθερίου Βενιζέλου': 'Eleftheriou Venizelou', 'Μπότσαρη Μάρκου': 'Botsari Markou', 'Αγχιάλου': 'Anchialou', 'Λαμπράκη': 'Lampraki', 'Ναυαρίνου': 'Navarinou',
     'Αϋφαντή': 'Ayfanti', 'Μαΐου': 'Maiou', 'Ψαρών': 'Psaron', '25ης Μαρτίου': '25is Martiou', '25ΗΣ ΜΑΡΤΙΟΥ': '25is Martiou', 'ΡΟΥΣΒΕΛΤ ΦΡ.': 'Rousvelt Fr.', 'ΝΒ 6': 'NV 6', 'Α΄ Πάροδος Χίου': "A' Parodos Chiou", 'John Kennedy': 'John Kennedy'}
@@ -56,5 +56,5 @@ def test_a_street_is_found_by_the_spelling_on_the_map_and_by_the_greek_one(visit
     for typed, street in {'Angelou Sikelianou': 'Αγγέλου Σικελιανού', 'Αγγέλου Σικελιανού': 'Αγγέλου Σικελιανού', 'Aggelou Sikelianou': 'Αγγέλου Σικελιανού', 'Eleftheriou Venizelou': 'Ελευθερίου Βενιζέλου'}.items():
         page.fill('#town', typed); page.locator('#town-list li[data-street]').first.wait_for()
         assert street in page.locator('#town-list li[data-street]').evaluate_all('all => all.map(e => e.dataset.street)'), typed
-    find(page, 'Ελευθερίου Βενιζέλου'); assert 'Eleftheriou Venizelou' in page.inner_text('#card h3+p')
-    page.click('#lang'); assert 'Eleftheriou' not in page.inner_text('#card')
+    find(page, 'Ελευθερίου Βενιζέλου'); assert 'Eleftheriou Venizelou' in page.inner_text('#card .top+p')
+    page.click('#lang'); assert 'Eleftheriou' not in details(page)

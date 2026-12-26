@@ -1,5 +1,5 @@
 """Piraeus: the plan's own readings on the blocks it inspected, and a page that never turns them into more than that."""
-from conftest import choose, find, views
+from conftest import choose, find, views, details
 import csv, json
 import town_files
 from pathlib import Path
@@ -75,13 +75,13 @@ def test_a_visitor_sees_the_width_left_at_obstacles(visit):
 def test_a_card_keeps_total_width_and_width_at_obstacles_apart(visit):
     page = opened(ready(visit()))
     find(page, 'Ξενοκράτους')
-    page.wait_for_function("document.querySelector('#card h3').textContent.includes('Ξενοκράτους')")
-    card = page.inner_text('#card')
+    page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Ξενοκράτους')")
+    card = details(page)
     assert 'Total width' in card and 'nothing left' in card and '0.8 m' in card and 'PDF page 175' in card
     assert page.locator('#card dt:text-is("Clear passage") + dd').inner_text() == 'measured only at the obstacles above, not along the whole block'
     find(page, 'Ηρώων Πολυτεχνείου')
-    page.wait_for_function("document.querySelector('#card h3').textContent.includes('Ηρώων')")
-    assert 'does not mean no obstacle' in page.inner_text('#card') and not page.problems
+    page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Ηρώων')")
+    assert 'does not mean no obstacle' in details(page) and not page.problems
 
 def test_a_wide_reading_is_not_presented_as_a_street_that_passes(visit):
     page = opened(ready(visit()))

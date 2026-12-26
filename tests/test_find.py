@@ -2,7 +2,7 @@
 import json, re
 from pathlib import Path
 import pytest
-from conftest import find
+from conftest import find, details, tap
 from test_map import TEXT, english, ready
 from test_towns import TOWNS
 
@@ -51,7 +51,7 @@ def test_the_same_name_shows_each_town_and_the_town_can_be_added(visit):
     patras = page.locator('#town-list li[data-street="Ερμού"][data-in=patras]')
     assert 'Patras' in patras.inner_text()
     assert {t for _, t, _ in look(page, 'Ερμού Πάτρα')} == {'patras'}
-    page.keyboard.press('Enter'); page.wait_for_function("document.getElementById('town').dataset.town == 'patras' && document.querySelector('#card h3').textContent == 'Ερμού'")
+    page.keyboard.press('Enter'); page.wait_for_function("document.getElementById('town').dataset.town == 'patras' && document.querySelector('#card h3')?.textContent == 'Ερμού'")
     assert page.input_value('#town') == 'Patras' and page.locator('#town-list').is_hidden() and not page.problems
 
 def test_enter_waits_for_the_street_names(visit):
@@ -59,7 +59,7 @@ def test_enter_waits_for_the_street_names(visit):
     page.route('**/street-names.json', lambda r: (asked.append(1), page.wait_for_timeout(600), r.continue_()))
     assert asked == []
     page.focus('#town'); page.keyboard.type('Ερμού Πάτρα'); page.keyboard.press('Enter')
-    page.wait_for_function("document.getElementById('town').dataset.town == 'patras' && document.querySelector('#card h3').textContent == 'Ερμού'")
+    page.wait_for_function("document.getElementById('town').dataset.town == 'patras' && document.querySelector('#card h3')?.textContent == 'Ερμού'")
     assert len(asked) == 1 and not page.problems
 
 def test_the_page_does_not_load_street_names_before_they_are_needed(visit):
@@ -96,7 +96,7 @@ def test_a_street_without_a_width_says_so(visit, town, wanted, text):
     assert TEXT[text]['en'] in page.inner_text('#near-note') and not page.problems
 
 def test_far_vague_and_refused_locations_are_told_apart(visit):
-    page = ready(visit(locale='el-GR')); before = page.inner_text('#card h3')
+    page = ready(visit(locale='el-GR')); tap(page); before = page.inner_text('#card h3')
     page.click('#near-go'); page.wait_for_function("t => document.getElementById('near-msg').textContent === t", arg=TEXT['near.refused']['el'])
     stand(page, (39.665, 20.854)); page.click('#near-go')       # Ioannina is not on the map
     page.wait_for_function("document.getElementById('near-msg').textContent.includes('150')")
@@ -169,8 +169,8 @@ def test_a_street_opened_by_its_name_is_shown_whole_and_marked(visit):
 
 def test_the_address_names_a_street_that_was_looked_up_and_never_one_found_by_location(visit):
     page = ready(visit(locale='el-GR', town='athens')); page.fill('#town', 'Καποδιστρίου Λαμία'); page.locator('#town-list li[data-in=lamia]').first.click()
-    page.wait_for_function("location.hash.startsWith('#lamia/')"); address, card = page.url, page.inner_text('#card')
+    page.wait_for_function("location.hash.startsWith('#lamia/')"); address, card = page.url, details(page)
     page.goto('about:blank'); page.goto(address); page.wait_for_function("document.querySelector('#card h3')?.textContent === 'Καποδιστρίου'")
-    assert page.inner_text('#card') == card and page.url == address
+    assert details(page) == card and page.url == address
     stand(page, middle(next(p for p in rows('chania') if p['street_name'] and p['best_evidence'] == 'survey'))); page.click('#near-go'); page.locator('#near-note').wait_for()
     assert page.get_attribute('#town', 'data-town') == 'chania' and page.url == page.site and not page.problems

@@ -65,7 +65,7 @@ def test_every_text_of_the_page_is_used():
 @pytest.mark.parametrize('locale, width, asked', [('en-GB', 1280, 'kavala'), ('el-GR', 390, 'καβαλα')])
 def test_a_visitor_finds_out_why_a_town_is_missing(visit, locale, width, asked):
     page = visit(locale=locale, width=width)
-    page.click('a[data-t="coverage.link"]'); main = page.locator('main:visible'); main.locator('h1').wait_for()
+    page.click('#g-pages > summary'); page.click('a[data-t="coverage.link"]'); main = page.locator('main:visible'); main.locator('h1').wait_for()
     assert main.count() == 1 and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     box = main.locator('input'); box.fill(asked)
     assert main.locator('[data-find]:visible').count() == 1 and main.locator('section:visible').get_attribute('data-group') == next(m['reason'] for m in PLACES if m['name']['en'] == 'Kavala')

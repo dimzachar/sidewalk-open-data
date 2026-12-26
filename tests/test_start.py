@@ -38,7 +38,7 @@ def test_the_start_page_never_asks_where_the_visitor_is(visit):
 def test_a_town_opens_from_the_map_and_the_next_visit_starts_there(visit, size):
     page = at_start(visit(*size, town='')); sent = []; page.on('request', lambda r: sent.append(r.url + (r.post_data or '')))
     mark = page.locator('.spot[data-town]').first; town = mark.get_attribute('data-town'); mark.click(); opened(page, town)      # a mark that stands alone at this size
-    assert '#' + town in page.url and page.locator('#greece').is_hidden() and page.locator('#card h3').is_visible() and not page.evaluate("document.getElementById('map').inert")
+    assert '#' + town in page.url and page.locator('#greece').is_hidden() and page.locator('#card').is_hidden() and page.locator('#keys').is_visible() and not page.evaluate("document.getElementById('map').inert")
     assert page.evaluate("(() => {const m = document.getElementById('map').getBoundingClientRect(), c = document.querySelector('.leaflet-roads-pane canvas').getBoundingClientRect(); return c.width >= m.width && c.height >= m.height})()")
     opened(ready(again(page)), town); assert '#' + town in page.url and page.locator('#greece').is_hidden()
     choose(page, 'lamia'); opened(page, 'lamia'); opened(ready(again(page)), 'lamia')

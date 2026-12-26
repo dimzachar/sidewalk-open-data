@@ -2,7 +2,7 @@
 from collections import defaultdict
 import re
 import pytest
-from conftest import choose
+from conftest import choose, details
 from test_ends import TOWNS, divided, load, side
 from test_map import ready
 
@@ -48,16 +48,16 @@ def test_a_side_that_is_not_known_is_not_called_missing(visit):
 def test_a_row_opens_the_whole_street_on_a_phone(visit):
     page = opened(ready(visit(width=390, height=800, locale='el-GR')), 'agios-nikolaos'); row = page.locator('#find-oneside .rk').first; name = row.locator('b').inner_text()
     assert re.search(r'Πεζοδρόμιο: \S+ πλευρά \d+\sμ\.', row.inner_text()); row.click()
-    assert page.inner_text('#card h3') == name and 'χωρίς πεζοδρόμιο' in page.inner_text('#card')
+    assert page.inner_text('#card h3') == name and 'χωρίς πεζοδρόμιο' in details(page)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('#find-oneside summary'); page.wait_for_function("!document.querySelector('path.find-band')"); assert not page.problems
 
-def test_the_lists_are_fetched_when_a_visitor_comes_near(visit):
+def test_the_lists_are_fetched_when_a_visitor_opens_the_problems(visit):
     """They keep the page small for the many who never look at one, and a failure says so and can be tried again."""
-    page = visit(height=500); names = []; page.on('request', lambda r: names.append(r.url.split('/')[-1])); ready(page); page.wait_for_load_state('networkidle')
+    page = visit(height=500); names = []; page.on('request', lambda r: names.append(r.url.split('/')[-1])); ready(page, False); page.wait_for_load_state('networkidle')
     late = {'finds.js', 'ends.js', 'oneside.js', 'lists.json'}
     assert not late & set(page.evaluate("performance.getEntriesByType('resource').map(r => r.name.split('/').pop())"))
-    page.click('#find-ends summary'); page.wait_for_selector('#find-ends .rk'); page.click('#find-oneside summary'); page.wait_for_selector('#find-oneside .rk')
+    page.click('#g-problems > summary'); page.click('#find-ends summary'); page.wait_for_selector('#find-ends .rk'); page.click('#find-oneside summary'); page.wait_for_selector('#find-oneside .rk')
     assert all(names.count(n) == 1 for n in late)
     page = ready(visit(block='oneside.js')); page.click('#find-ends summary'); page.wait_for_function("document.getElementById('find-ends').innerText.includes('did not load')")
     page.unroute('**/*'); page.click('#find-ends summary'); page.click('#find-ends summary'); page.wait_for_selector('#find-ends .rk')

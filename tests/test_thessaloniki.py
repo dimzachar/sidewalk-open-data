@@ -1,5 +1,5 @@
 """Thessaloniki: widths measured on the municipality's base map, which is neither a survey of widths nor dated."""
-from conftest import choose, views
+from conftest import choose, views, details, find
 import csv, json, sys
 import town_files
 from pathlib import Path
@@ -87,7 +87,7 @@ def test_a_visitor_sees_measured_widths_and_how_much_is_unknown(visit):
     assert {'walk', 'fix', 'road'} <= views(page) and 'No sidewalk' not in page.inner_text('#keys')
     for hidden in ('#about-crete', '#about-chalandri', '#parts'): assert page.locator(hidden).is_hidden(), hidden
     assert page.locator('#walk').is_visible()
-    card = page.inner_text('#card')
+    find(page, 'Τσιμισκή'); card = details(page)
     assert 'Measured on the municipal base map, undated' in card and 'kerb to' in card and 'undefined' not in card and '{' not in card
     page.click('#m-road')
     assert colours(page) > 4 and not page.problems
@@ -95,6 +95,7 @@ def test_a_visitor_sees_measured_widths_and_how_much_is_unknown(visit):
 def test_a_link_opens_thessaloniki_and_the_downloads_are_its_data(visit):
     page = ready(visit()); page.goto('about:blank'); page.goto(page.site + '#thessaloniki')
     page.wait_for_function("document.getElementById('ttl').textContent.includes('Thessaloniki')")
+    page.click('#g-sources > summary')
     for button, name in (('#csv', 'thessaloniki.csv'), ('#geo', 'thessaloniki.geojson')):
         with page.expect_download() as d: page.click(button)
         assert Path(d.value.path()).read_bytes() == (ROOT / 'data' / name).read_bytes()

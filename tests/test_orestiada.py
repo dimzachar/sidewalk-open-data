@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from shapely.geometry import LineString
 from shapely.strtree import STRtree
-from conftest import choose
+from conftest import choose, details
 from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -74,7 +74,7 @@ def test_a_visitor_opens_the_town(visit):
     m = metres(); share = round(100 * (m['none'] + m['<1.0'] + m['1.0-1.65']) / sum(m.values()))
     assert f'{share}%' in page.inner_text('#ttl') and colours(page) > 2
     assert '1.0–1.65 m' in page.inner_text('#keys') and 'not clear passage' in page.inner_text('#about-orestiada')
-    assert 'undated' not in page.inner_text('#card') and not page.problems
+    assert 'undated' not in details(page) and not page.problems
 
 @pytest.mark.parametrize('width', [360, 1280])
 def test_the_page_is_all_greek_and_fits(visit, width):

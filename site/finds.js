@@ -1,6 +1,6 @@
 /* Lists of streets that the widths on the map point at, such as where the sidewalk ends. Each kind of list is a file of its own,
    which hands itself in with Finds.add(), and has a line in index.html, <details id="find-…"> under "Problems on this map" (problems.js). The page fetches
-   all of it, with the texts (lists.json), when a visitor comes near that heading or opens the first list. Here is what they share: the fold-out under the map, the list and the marks.
+   all of it, with the texts (lists.json), when a visitor opens that group. Here is what they share: the fold-out under the map, the list and the marks.
    Everything is worked out in the page from the town that is open. */
 const Finds = (() => {
   const kinds = [], JOIN = 1; // stretch ends closer than this many metres are one point, as for the walking routes

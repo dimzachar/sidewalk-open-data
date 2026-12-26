@@ -1,5 +1,5 @@
 """"Fix first" in the towns with a file of their own: worked out again here, from the data, and compared with the page."""
-from conftest import choose
+from conftest import choose, details
 import json, re, shutil
 from collections import defaultdict
 from pathlib import Path
@@ -81,7 +81,7 @@ def test_a_reason_can_be_switched_off_and_a_street_opened(visit):
     page.click('#r-school'); assert page.inner_text('#rank') != before and 'school' not in page.inner_text('#rank').lower()
     page.click('#r-school'); assert page.inner_text('#rank') == before
     name = page.locator('#rank .rk b').first.inner_text(); page.locator('#rank .rk').first.click()
-    assert page.inner_text('#card h3') == name and 'This stretch scores' in page.inner_text('#card') and not page.problems
+    assert page.inner_text('#card h3') == name and 'This stretch scores' in details(page) and not page.problems
 
 def test_a_town_with_only_planned_widths_says_why_it_has_no_list(visit):
     page = ready(visit()); assert page.locator('#no-fix').is_hidden()

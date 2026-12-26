@@ -1,5 +1,5 @@
 """Dafni-Ymittos: widths from the table of street sections in the municipality's mobility plan, placed by the names of the streets."""
-from conftest import choose, find, views
+from conftest import choose, find, views, details
 import csv, json, sys
 import town_files
 from pathlib import Path
@@ -70,8 +70,8 @@ def test_the_page_shows_metres_and_says_where_they_come_from(visit):
     assert page.inner_text('#ttl').startswith(f'In Dafni-Ymittos, {share}%') and colours(page) > 4
     assert {'walk', 'fix', 'road'} <= views(page)
     find(page, 'Παπαναστασίου')
-    page.wait_for_function("document.querySelector('#card h3').textContent.includes('Παπαναστασίου')")
-    card = page.inner_text('#card')
+    page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Παπαναστασίου')")
+    card = details(page)
     assert 'Mobility plan, February 2021' in card and 'kerb to kerb' in card and 'undefined' not in card and '{' not in card
     page.click('#m-road'); assert '7.5–11 m' in page.inner_text('#keys') and not page.problems
 

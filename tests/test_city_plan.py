@@ -1,5 +1,5 @@
 """The data rules for the towns whose widths come only from the city plan: planned, never as the street is today."""
-from conftest import choose, find, views
+from conftest import choose, find, views, details, tap
 import csv, json, struct, sys, zipfile
 import town_files
 from pathlib import Path
@@ -159,7 +159,7 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
     assert page.locator('#keys .k').count() == 5 and colours(page) > 4
     for part in ('.views', '#plan', '#sum', '#walk', '#about-crete', '#about-athens', '#parts'):
         assert page.locator(part).is_hidden(), part
-    card = page.inner_text('#card')
+    card = tap(page, 'City plan, planned')
     assert 'City plan, planned' in card and 'sidewalks included' in card and ('This map has no current road or sidewalk width' if town in NOT_HELD else 'No current road or sidewalk width found') in card
     assert 'survey' not in card.lower() and 'Difference' not in card
     assert page.locator(f'#card a[href$="{source}"]').count() == 1 and page.locator('#card a[href*="dimosagn"]').count() == 0
@@ -177,7 +177,8 @@ def test_a_link_opens_heraklion_and_a_street_is_found(visit):
     page.goto('about:blank'); page.goto(page.site + '#heraklion')
     page.wait_for_function("document.getElementById('ttl').textContent.includes('Heraklion')")
     find(page, 'Κονδυλάκη')
-    page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κονδυλάκη')")
+    page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Κονδυλάκη')")
+    page.click('#g-sources > summary')
     with page.expect_download() as d: page.click('#csv')
     assert Path(d.value.path()).read_bytes() == (ROOT / 'data/heraklion.csv').read_bytes() and not page.problems
 

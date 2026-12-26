@@ -3,7 +3,7 @@ import csv, json, sys
 import town_files
 from pathlib import Path
 import pytest
-from conftest import choose, views
+from conftest import choose, views, details
 from shapely.geometry import LineString, box
 from test_map import colours, english, ready
 
@@ -66,7 +66,7 @@ def test_the_page_shows_sidewalks_and_the_plan_apart(visit):
     share = round(100 * sum(m for m, w in sides if w < 1.5) / sum(m for m, _ in sides))
     assert f'{share}%' in page.inner_text('#ttl') and 'All other sides are unknown' in page.inner_text('#lead') and {'walk', 'plan'} <= views(page)
     assert colours(page) > 3 and 'No sidewalk' not in page.inner_text('#keys')
-    card = page.inner_text('#card')
+    card = details(page)
     assert 'Sidewalk outlines in the traffic study, July 2021' in card and 'at the widest point' in card and 'undefined' not in card and '{' not in card
     assert page.locator(f'#card a[href="{build.URL}"]').count()
     assert page.inner_text('#m-plan') == 'Planned widths'

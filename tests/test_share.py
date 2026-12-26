@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 import town_files
+from conftest import tap
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -25,7 +26,7 @@ def open_street(page, s, id=None, at=None):
     part = f"&part={DISTRICT[s['id']]}" if s['town'] == 'athens' else ''
     page.goto('about:blank'); page.goto(f"{page.site}{s['town']}?street={id or s['id']}&at={lat:.5f},{lon:.5f}{part}")
     page.wait_for_url(re.compile('/#'))
-    page.wait_for_function("document.getElementById('msg') && !document.getElementById('msg').dataset.t?.startsWith('loading') && document.querySelector('#card h3')")
+    page.wait_for_function("document.getElementById('msg') && !document.getElementById('msg').dataset.t?.startsWith('loading') && (document.querySelector('#card h3') || document.getElementById('msg').textContent)")
 
 def picture(page):
     page.click('#street-share'); page.locator('#send img').wait_for()
@@ -56,7 +57,7 @@ def test_the_address_follows_the_street_only_after_a_link_to_one(visit):
     page = ready(visit())
     page.locator('#pub .go:not([disabled])').first.click()
     assert page.url.endswith('/#agios-nikolaos')
-    s = stretches('agios-nikolaos')[0]; open_street(page, s)
+    s = stretches('agios-nikolaos')[0]; open_street(page, s); page.click('#g-sources > summary')
     page.locator('#pub .go:not([disabled])').first.click()
     assert '/#agios-nikolaos/' in page.url and f"/{s['id']}/" not in page.url
 
@@ -109,7 +110,7 @@ def test_the_picture_names_its_source_and_leaves_the_unknown_unknown(visit, town
 def test_the_picture_can_be_saved_and_sent_with_its_link(visit):
     page = ready(visit(360, 780, locale='el-GR'))
     page.evaluate("() => { window.sent = []; navigator.canShare = d => d.files[0].type == 'image/png'; navigator.share = async d => { sent.push([d.files[0].name, d.text]) } }")
-    picture(page)
+    tap(page); picture(page)
     assert not english(page) and page.evaluate('document.documentElement.scrollWidth') <= 360
     with page.expect_download() as d: page.click('#share-save')
     image = Image.open(io.BytesIO(Path(d.value.path()).read_bytes()))
@@ -120,7 +121,7 @@ def test_the_picture_can_be_saved_and_sent_with_its_link(visit):
     assert page.locator('#send').is_hidden() and not page.problems
 
 def test_the_link_is_there_when_the_picture_cannot_be_made(visit):
-    page = ready(visit(block='/data/v1/tiles/')); page.click('#street-share')
+    page = ready(visit(block='/data/v1/tiles/')); tap(page); page.click('#street-share')
     page.wait_for_function("document.getElementById('share-msg').textContent.includes('could not be made')")
     assert '?street=' in page.input_value('#share-link')
 

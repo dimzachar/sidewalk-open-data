@@ -20,9 +20,9 @@ def size(name): return len(gzip.compress((SITE / name).read_bytes(), 6)) / 1000
 
 def asked(page, link=''):
     """The site's files that a first visit to this address fetches."""
-    ready(page); page.wait_for_load_state('networkidle')      # the visit before this one is over
+    ready(page, False); page.wait_for_load_state('networkidle')      # the visit before this one is over
     names = []; page.on('request', lambda r: names.append(r.url.split('#')[0][len(page.site):] or 'index.html') if r.url.startswith(page.site) else None)
-    page.goto('about:blank'); page.goto(page.site + link); ready(page); page.wait_for_timeout(300)
+    page.goto('about:blank'); page.goto(page.site + link); ready(page, False); page.wait_for_timeout(300)
     assert len(names) == len(set(names)), 'a file is fetched twice'
     return [n for n in names if (SITE / n).is_file()]
 
@@ -49,7 +49,7 @@ def test_no_town_is_too_big_for_a_phone(town):
 def test_a_link_to_a_town_fetches_only_that_town(visit):
     page = visit(); names = asked(page, '#athens-3')
     assert 'athens-3.json' in names and 'about-athens.json' in names and not {'segments.json', 'base.json', 'athens-1.json', 'athens-3-access.json'} & set(names)
-    assert page.locator('#about-athens').is_visible() and page.inner_text('#about-athens h2')
+    ready(page); assert page.locator('#about-athens').is_visible() and page.inner_text('#about-athens h2')
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('surveyed streets')")
     assert page.locator('#about-athens').is_hidden() and page.locator('#walk').is_visible() and not page.problems
 

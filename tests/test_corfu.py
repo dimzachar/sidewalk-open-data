@@ -3,7 +3,7 @@ import csv, json, sys
 from pathlib import Path
 import pytest
 import town_files
-from conftest import choose
+from conftest import choose, details
 from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -42,7 +42,7 @@ def open_corfu(page):
     return ready(page)
 
 def test_a_visitor_opens_corfu(visit):
-    page = open_corfu(ready(visit())); card = page.inner_text('#card')
+    page = open_corfu(ready(visit())); card = details(page)
     km = lambda rows: f"{sum(p['length_m'] for p in rows) / 1000:.1f}"
     assert f"{km([p for p in ROWS if p[WIDTH]])} of the {km(ROWS)} km" in page.inner_text('#share') and colours(page) > 4
     assert 'Between property lines' in card and 'sidewalks included' in card and 'City plan' not in card and 'lanned' not in card

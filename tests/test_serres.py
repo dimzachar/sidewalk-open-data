@@ -3,7 +3,7 @@ import csv, json, sys
 from pathlib import Path
 import pytest
 import town_files
-from conftest import choose, find
+from conftest import choose, find, details
 from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -61,8 +61,8 @@ def test_the_page_shows_the_classes_and_what_the_plan_covers(visit):
     assert page.inner_text('#ttl').startswith(f'In Serres, {share}%') and colours(page) > 2
     assert '1.5–2.05 m' in page.inner_text('#keys') and 'Over 2.05 m' in page.inner_text('#keys')
     find(page, 'Κισσάβου')
-    page.wait_for_function("document.querySelector('#card h3').textContent.includes('Κισσάβου')")
-    card = page.inner_text('#card')
+    page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Κισσάβου')")
+    card = details(page)
     assert 'Accessibility plan, 2023' in card and 'over 2.05 m' in card and 'under 1.5 m' in card and 'undefined' not in card and '{' not in card and not page.problems
 
 @pytest.mark.parametrize('width', [360, 1280])
