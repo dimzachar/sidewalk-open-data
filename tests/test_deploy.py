@@ -1,5 +1,5 @@
 """Try scripts/deploy.sh with stand-ins for Cloudflare's command and for the live site."""
-import http.server, json, os, shutil, subprocess, threading
+import http.server, json, os, shutil, subprocess, threading, time
 from pathlib import Path
 import pytest
 
@@ -24,7 +24,9 @@ def deploy(tmp_path):
         def log_message(self, *a): pass
         def do_GET(self):
             self.send_response(200); self.end_headers()
-            self.wfile.write({'/api/health': json.dumps(live), '/': '<script src="vendor/leaflet/leaflet.js">', '/segments.json': json.dumps([{'id': 'x-0000'}] * 2460)}[self.path].encode())
+            body = {'/api/health': json.dumps(live), '/': '<script src="vendor/leaflet/leaflet.js">\n' + 'text\n' * 15000, '/segments.json': json.dumps([{'id': 'x-0000'}] * 2460)}[self.path].encode()
+            for i in range(0, len(body), 16384):        # in pieces, as over a real connection
+                self.wfile.write(body[i:i + 16384]); self.wfile.flush(); time.sleep(.02)
         def do_POST(self):
             body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
             ok = self.path == '/api/report' and body['segment'] == 'x-0000' and SHA in body['note'] and not (tmp_path / 'full').exists()

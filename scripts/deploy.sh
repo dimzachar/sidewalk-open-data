@@ -40,18 +40,20 @@ cf deploy --prebuilt --message "$sha" 2>&1 | tee deploy.log || {
 url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1 || true)
 [ -n "$url" ] || { echo "::error::Cloudflare gave no address for the site"; exit 1; }
 
+# Read each answer to its end before looking in it: `| grep -q` stops at the match, and curl then reports a failure.
 healthy() {
+  local page
   [ "$(curl -fsS -m 10 "$url/api/health" | jq -r 'select(.ok) | .version')" = "$sha" ] &&
-    curl -fsS -m 30 "$url/" | grep -q 'vendor/leaflet/leaflet.js' &&
+    page=$(curl -fsS -m 30 "$url/") && [[ $page == *vendor/leaflet/leaflet.js* ]] &&
     [ "$(curl -fsS -m 60 "$url/segments.json" | jq length)" -gt 2000 ]
 }
 # send a report as a visitor would, find it in the database, and take it out again
 saves_reports() {
-  local note="deploy check $sha" segment
+  local note="deploy check $sha" segment deleted
   segment=$(curl -fsS -m 60 "$url/segments.json" | jq -r '.[0].id')
   curl -fsS -m 20 -H "Origin: $url" -H 'Content-Type: application/json' -o /dev/null \
     -d "$(jq -nc --arg s "$segment" --arg n "$note" '{segment: $s, part: "other", width: null, note: $n}')" "$url/api/report" || return 1
-  cf d1 query "$reports" --sql "DELETE FROM reports WHERE note = '$note' RETURNING 'found' AS row" | grep -q found
+  deleted=$(cf d1 query "$reports" --sql "DELETE FROM reports WHERE note = '$note' RETURNING 'found' AS row") && [[ $deleted == *found* ]]
 }
 for _ in $(seq "${TRIES:-24}"); do
   if healthy 2>/dev/null; then
