@@ -10,7 +10,20 @@ export default defineConfig({
 		previewUrls: false, // else every older version stays reachable, with the limits it had and the same databases
 		// Only the Worker's requests count towards the 100,000 a day. A file that does not exist would start it too,
 		// such as a map square without streets, so these paths are answered without it.
-		assets: { runWorkerFirst: ["/api/*", "/mcp", "!/data/*", "!/vendor/*", "!/favicon.ico", "!/robots.txt", "!/.*", "!/wp-*", "!/*.php"] },
+		assets: {
+			runWorkerFirst: [
+				"/api/*",
+				"/mcp",
+				"!/data/*",
+				"!/vendor/*",
+				"!/features/*",
+				"!/favicon.ico",
+				"!/robots.txt",
+				"!/.*",
+				"!/wp-*",
+				"!/*.php",
+			],
+		},
 		observability: {
 			enabled: true,
 			logs: { enabled: true },

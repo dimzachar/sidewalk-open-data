@@ -7,7 +7,7 @@ It reads the towns from data/towns/, so a new town comes along by itself. It sto
 The addresses and columns under data/v1/ are a promise to other people's programs. Add to them; never rename, remove or reuse one.
 """
 import csv, datetime, html, io, json, math, os, re, sys, zipfile
-import town_files
+import build_narrowest, town_files
 
 VERSION, ZOOM = 'v1', 16
 LARGEST = 25 * 1024 * 1024                    # what Cloudflare takes for one file
@@ -37,6 +37,7 @@ WIDTHS = {
     ('thesis_2009_road_width_m',): ('road', 'existing', 'study', 'thesis'),
     ('osm_width_m',): ('road', 'existing', 'openstreetmap', 'openstreetmap'),
     ('estimated_frontage_gap_median_m',): ('between_buildings', 'existing', 'estimated', 'buildings'),
+    ('property_line_street_width_m',): ('street', 'existing', 'property_lines', 'property_lines'),
     ('city_plan_street_width_m',): ('street', 'planned', 'city_plan', 'city_plan'),
     ('planned_road_width_min_m', 'planned_road_width_max_m'): ('road', 'planned', 'proposal', 'planned_source'),
     ('planned_sidewalk_{}_min_m', 'planned_sidewalk_{}_max_m'): ('sidewalk', 'planned', 'proposal', 'planned_source'),
@@ -198,6 +199,7 @@ def build(data, page, out):
                 e = streets.setdefault(name, {'tiles': {}, 'ids': []}); e['ids'].append(s['id'])
                 e['tiles'].update(dict.fromkeys(f'{x}/{y}' for x, y in touched))
         save(f'streets/{town}.json', compact({n: {'tiles': list(e['tiles']), 'ids': e['ids']} for n, e in sorted(streets.items())}))
+        save(f'narrowest/{town}.json', compact(build_narrowest.rank(S, t['names'], middle)))
         kinds = {}
         for s in S:
             for w in s['widths']: kinds.setdefault((w['part'], w['state'], w['kind']), set()).add(s['id'])
@@ -207,7 +209,7 @@ def build(data, page, out):
             'widths': [{'part': p, 'state': st, 'kind': k, 'stretches': len(ids)} for (p, st, k), ids in sorted(kinds.items())],
             **{k: t[k] for k in ('licence', 'commercial_use', 'changes_allowed', 'terms', 'terms_url', 'credit', 'openstreetmap', 'in_combined_file')},
             'sources': sorted({w['source'] for s in S for w in s['widths']}),
-            'files': {'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json'}}
+            'files': {'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json', 'narrowest': f'narrowest/{town}.json'}}
     for (x, y), S in squares.items(): save(f'tiles/{ZOOM}/{x}/{y}.json', rows('stretches', S))
     save(f'tiles/{ZOOM}/index.json', compact({'zoom': ZOOM, 'tiles': [f'{x}/{y}' for x, y in sorted(squares)]}))
 
@@ -283,7 +285,7 @@ def described(texts, towns, sources, lang):
     yield 'h2', T('api')
     yield 'p', [T('api.lead')]
     yield 'table', ['URL', T('meaning')], [[('code', f'/data/{VERSION}/{path}'), T(f'api.{key}')] for path, key in (
-        ('index.json', 'index'), ('towns/{town}.json', 'town'), (f'tiles/{ZOOM}/{{x}}/{{y}}.json', 'tile'), (f'tiles/{ZOOM}/index.json', 'tiles'), ('streets/{town}.json', 'streets'))]
+        ('index.json', 'index'), ('towns/{town}.json', 'town'), (f'tiles/{ZOOM}/{{x}}/{{y}}.json', 'tile'), (f'tiles/{ZOOM}/index.json', 'tiles'), ('streets/{town}.json', 'streets'), ('narrowest/{town}.json', 'narrowest'))]
     yield 'p', [T('api.versions')]
     yield 'p', [T('api.mcp') + ' ', ('code', '/mcp'), ' (', link(T('api.guide'), 'https://github.com/dimzachar/sidewalk-open-data/blob/master/docs/mcp.md'), ')']
 

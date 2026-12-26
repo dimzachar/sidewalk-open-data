@@ -16,7 +16,7 @@ export interface Width {
 	part: "sidewalk" | "sidewalk_at_obstacles" | "road" | "street" | "between_buildings";
 	side?: Side | null;
 	state: "existing" | "planned";
-	kind: "surveyed" | "study" | "outline" | "city_plan" | "proposal" | "openstreetmap" | "estimated";
+	kind: "surveyed" | "study" | "outline" | "property_lines" | "city_plan" | "proposal" | "openstreetmap" | "estimated";
 	figure: "single" | "span" | "class" | "none";
 	min_m?: number | null;
 	max_m?: number | null;
@@ -81,6 +81,29 @@ export interface Place {
 	xy: Point;
 }
 
+type Range = Required<Pick<Width, "min_m" | "max_m">>;
+/** The streets of a town by one kind of width, from scripts/build_narrowest.py. */
+export interface Ranking extends Pick<Width, "part" | "state" | "kind"> {
+	sources: Array<string>;
+	streets_ranked: number;
+	streets_only_missing: number;
+	classes: Array<Range & { streets: number }>;
+	streets: Array<{
+		place: number;
+		/** null where the terms of the name keep it apart from the widths. The list of streets has it, by the id. */
+		street_name: string | null;
+		id: string;
+		typical: Range;
+		narrowest: Range;
+		as_narrow_m: number;
+		read_m: number;
+		missing_m: number;
+		unread_m: number;
+		lat: number;
+		lon: number;
+	}>;
+}
+
 async function read<T>(url: string): Promise<T | undefined> {
 	const response = await env.ASSETS.fetch(url);
 	if (response.ok && response.headers.get("Content-Type")?.startsWith("application/json")) {
@@ -107,6 +130,7 @@ function once<T>(): (url: string) => Promise<T | undefined> {
 }
 const indexes = once<Index>();
 const streetLists = once<Streets>();
+const rankings = once<{ least_read_m: number; lists: Array<Ranking> }>();
 const placeLists = once<Array<Place>>();
 
 export async function readIndex(): Promise<Index> {
@@ -118,6 +142,8 @@ export async function readIndex(): Promise<Index> {
 }
 
 export const readStreets = async (town: string): Promise<Streets> => (await streetLists(`${BASE}streets/${town}.json`)) ?? {};
+export const readRankings = async (town: string): Promise<{ least_read_m: number; lists: Array<Ranking> }> =>
+	(await rankings(`${BASE}narrowest/${town}.json`)) ?? { least_read_m: 0, lists: [] };
 export const readPlaces = async (): Promise<Array<Place>> => (await placeLists("https://assets.local/places.json")) ?? [];
 
 const column = (lon: number) => Math.floor(((lon + 180) / 360) * 2 ** ZOOM);
