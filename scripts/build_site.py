@@ -25,6 +25,10 @@ def save(name,rows):
 def load(name):return json.load(open(f'{DATA}/{name}.geojson',encoding='utf8'))['features']
 S=load('segments');save('segments.json',map(packed,S));known=[x['properties']['id'] for x in S]
 
+def spot(x):
+    """Where the page marks it. A ramp drawn as a line round a corner gets one mark, at the middle of the line."""
+    xy=x['geometry']['coordinates'];return xy[len(xy)//2] if x['properties']['kind']=='ramp' and x['geometry']['type']=='LineString' else xy
+
 # a town with a file of its own is loaded only when a visitor opens it, one part at a time when it has parts
 towns=json.load(open(f'{DATA}/towns.json',encoding='utf8'))
 for t in towns.values():
@@ -33,7 +37,7 @@ for t in towns.values():
     for part in t.get('parts') or [None]:
         rows=[x for x in F if part is None or x['properties']['district']==part]
         save(t['file']+(f'-{part}' if part else '')+'.json',map(packed,rows))
-        if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':x['geometry']['coordinates']}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
+        if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
         for x in rows:
             if part and x['properties'].get('street_name'):where.setdefault(x['properties']['street_name'],{}).setdefault(part)
     if where:                # so that a street can be found from any part

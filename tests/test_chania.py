@@ -1,5 +1,6 @@
 """Chania: exact widths from the municipality's mobility plan, checked against its other layers, and a page that shows them as such."""
-import csv, json, sys
+import csv, json, re, sys
+from collections import Counter
 from pathlib import Path
 import pytest
 from shapely.geometry import LineString
@@ -13,6 +14,8 @@ import build_chania as build, map_layer as ml
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('chania.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
+RAMPS = [f['properties'] for f in load('chania-access.geojson')['features']]
+TEXT = json.loads((ROOT / 'site/text.json').read_text(encoding='utf8'))
 TOWN = load('towns.json')['chania']
 SIDES = [(f'survey_sidewalk_{s}_min_m', f'survey_sidewalk_{s}_max_m') for s in ('left', 'right')]
 WIDTHS = ['survey_road_width_m', *(k for s in SIDES for k in s)]
@@ -66,6 +69,29 @@ def test_contradictions_are_left_blank():
     assert build.walk(0, 0, False)[:2] == (None, None)           # a zero alone may mean that nothing was entered
     assert build.walk(0, 0, True) == (0, 0, None)
 
+def test_which_side_is_wider_is_checked_and_never_changed():
+    wide, thin, same = (3, 3), (1, 1), (3, 3)
+    assert build.sides([*wide, *thin], [(3.2, .9)]) == 'agrees'
+    assert build.sides([*wide, *thin], [(.9, 3.2)]) == 'contradicted'
+    assert build.sides([*wide, *thin], [(3.2, .9), (.9, 3.2)]) == 'contradicted'       # one layer against is enough to say so
+    assert build.sides([*wide, *thin], [(1.9, 2.1)]) == build.sides([*wide, *thin], [(9, 3)]) == build.sides([*wide, *thin], []) == 'unchecked'
+    assert build.sides([*wide, None, None], []) == 'unchecked' and build.sides([*wide, 0, 0], []) == 'agrees'
+    assert build.sides([*wide, *same], [(.9, 3.2)]) is build.sides([None] * 4, []) is None
+
+def test_every_stretch_whose_sides_differ_says_whether_they_were_checked():
+    differ = lambda p: not p['survey_pedestrian_street'] and [p[k] for k in SIDES[0]] != [p[k] for k in SIDES[1]]
+    assert not bad(lambda p: (p['side_check'] is not None) == differ(p))
+    n = Counter(p['side_check'] for p in ROWS); told = TEXT['read.chania_sides']['en']
+    assert [int(x) for x in re.findall(r'\d+', told)] == [len(ROWS) - n[None], n['agrees'], n['contradicted'], n['unchecked']]
+
+def test_ramps_keep_the_rating_of_the_plan_and_claim_nothing_more():
+    ids = {p['id'] for p in ROWS}
+    assert len({o['id'] for o in RAMPS}) == len(RAMPS) and f'{len(RAMPS)} places' in TEXT['from.chania_ramps']['en']
+    for o in RAMPS:
+        assert set(o) == {'id', 'kind', 'settlement', 'source', 'date', 'rating', 'stretches'}
+        assert o['rating'] in ('adequate', 'not_adequate') and o['date'] is None and set(o['stretches']) <= ids       # the source states no date
+    assert sum(bool(o['stretches']) for o in RAMPS) > .99 * len(RAMPS)
+
 # --- the shared steps for map servers
 
 def test_a_layer_that_came_only_in_part_is_refused():
@@ -90,7 +116,7 @@ def test_a_visitor_opens_chania(visit):
     page = ready(visit()); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
     page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')"); ready(page)
     assert 'chania.json' in asked and f'{share()}%' in page.inner_text('#ttl') and colours(page) > 4
-    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Roads', 'Against the plan']
+    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Roads', 'Against the plan', 'Ramps']
     assert page.locator('#sum').is_hidden() and page.locator('#walk').is_hidden() and page.locator('#about-chania').is_visible() and page.locator('#about-athens').is_hidden()
     page.click('#m-road'); assert colours(page) > 2
     page.click('#m-plan'); assert colours(page) > 2 and 'km that could be compared' in page.inner_text('#pl-lead')
@@ -109,12 +135,50 @@ def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit
     a, b = (first[k] for k in SIDES[0])
     assert (f'{a:.2f} m' if a == b else f'{a:.2f}–{b:.2f} m') in card
 
+def opened(visit):
+    page = ready(visit()); page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
+    return page
+
+def choose(page, name):
+    page.fill('#q', name); page.press('#q', 'Enter'); page.wait_for_function("n => document.querySelector('#card h3').textContent === n", arg=name)
+    return page.inner_text('#card')
+
+def test_ramps_show_the_rating_and_that_it_does_not_make_a_street_accessible(visit):
+    page = opened(visit); page.click('#m-steps'); page.wait_for_function("document.getElementById('few').textContent.includes('mobility plan')")
+    n = Counter(o['rating'] for o in RAMPS); note = page.inner_text('#steps')
+    assert f"at {len(RAMPS)} places" in note and f"{n['not_adequate']} of them, {round(100 * n['not_adequate'] / len(RAMPS))}%" in note
+    assert 'An adequate ramp does not mean that the street is accessible' in note and 'No ramp drawn means unknown' in note
+    assert 'does not state who made them, when, or what counts as adequate' in note and 'Athens' not in note and 'OpenStreetMap' not in note
+    assert page.locator('#k-ped b').last.inner_text() == str(n['adequate']) and page.locator('#k-w1 b').last.inner_text() == str(n['not_adequate'])
+    first = {}
+    for p in ROWS: first.setdefault(p['street_name'], p['id'])
+    with_adequate = {i for o in RAMPS if o['rating'] == 'adequate' for i in o['stretches']}
+    card = choose(page, next(s for s, i in first.items() if s and i in with_adequate))
+    assert 'Ramp, rated adequate by the mobility plan' in card and 'does not mean that this street is accessible' in card
+    any_ramp = {i for o in RAMPS for i in o['stretches']}
+    assert 'means unknown, not that there is none' in choose(page, next(s for s, i in first.items() if s and i not in any_ramp))
+    with page.expect_download() as d: page.click('#steps-save')
+    assert Path(d.value.path()).read_bytes() == (ROOT / 'data/chania-access.geojson').read_bytes()
+    page.click('#a-athens'); page.wait_for_function("document.getElementById('few').textContent.includes('places to cross')")
+    assert page.inner_text('#steps-title') == 'Crossings and ramps' and 'Ramp in good condition' in page.inner_text('#keys') and not page.problems
+
+def test_a_card_says_where_left_and_right_are_not_confirmed(visit):
+    page = ready(visit()); kept = []
+    for state in ('contradicted', 'unchecked', 'agrees', None):
+        kept.append(next(p for p in ROWS if p['side_check'] == state and p['survey_road_width_m'] and p['street_name'] and p['street_name'] not in [k['street_name'] for k in kept]))
+    ids = {p['id'] for p in kept}       # only these four are sent, so that a search opens the right stretch of a long street
+    page.route('**/chania.json', lambda r: r.fulfill(json=[p for p in r.fetch().json() if p['id'] in ids]))
+    page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
+    for p, words in zip(kept, ('The two sides may be swapped here', 'Which side is which is not confirmed', None, None)):
+        card = choose(page, p['street_name'])
+        assert words in card if words else 'swapped' not in card, (p['id'], card)
+
 @pytest.mark.parametrize('width', [360, 1280])
 def test_chania_is_all_greek_and_fits(visit, width):
     page = ready(visit(width, 780, locale='el-GR'))
     page.click('#a-chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Χανιά')")
-    for mode in ('road', 'plan', 'walk'):
-        page.click(f'#m-{mode}')
+    for mode in ('road', 'plan', 'steps', 'walk'):
+        page.click(f'#m-{mode}'); page.wait_for_function(f"document.getElementById('m-{mode}').getAttribute('aria-pressed') == 'true'"); ready(page)
         assert not english(page) - {'CC', 'BY'}
         assert page.evaluate('document.documentElement.scrollWidth') <= width
     assert not page.problems
