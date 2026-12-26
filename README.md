@@ -145,6 +145,13 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - The names of Lamia's streets have other terms than its widths, so the visitor's browser adds them.
 - `tests/test_streets.py` runs the accessibility checker axe on the pages. It cannot replace somebody who uses a screen reader.
 
+## Which towns are here
+
+`scripts/build_coverage.py` writes [`/coverage`](https://sidewalk-map.q2wz0v.workers.dev/coverage) with every build: every municipality in `data/inventory/`, with what the map has for it or the reason it is missing.
+
+- What a town has is read from its widths, so a new town moves to the right place by itself. If its name is not in the name of its municipality, add `"municipality"` to `data/towns/<town>.json`, as for Stavroupoli.
+- The reason comes from `status` in `data/inventory/`. The notes, terms and addresses there are not shown.
+
 ## Reading another study
 
 `scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF. When they are vector drawings, it finds the pages, reads the legend (colours, thicknesses, classes, scale, date) itself. It places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
