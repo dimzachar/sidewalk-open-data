@@ -8,7 +8,7 @@ TEXT = json.loads((ROOT / 'site/text.json').read_text(encoding='utf8'), object_p
 KEYS = [k for k, _ in TEXT]
 TEXT = {k: dict(v) for k, v in TEXT}
 PAGE = (ROOT / 'site/index.html').read_text(encoding='utf8')
-SCRIPTS = PAGE + (ROOT / 'site/route.js').read_text(encoding='utf8')
+SCRIPTS = PAGE + ''.join(f.read_text(encoding='utf8') for f in sorted((ROOT / 'site').glob('*.js')))
 PUBLISHED = json.loads((ROOT / 'data/published_widths.json').read_text(encoding='utf8'))
 ROWS = [f['properties'] for f in json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']]
 ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/access.geojson').read_text(encoding='utf8'))['features']]
