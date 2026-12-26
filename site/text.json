@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Nikaia-Rentis, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Νίκαια-Ρέντης, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Piraeus, Patras, Heraklion, Chalandri, Chania, Lamia, Agrinio, Messolonghi, Nikaia-Rentis, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Πειραιάς, Πάτρα, Ηράκλειο, Χαλάνδρι, Χανιά, Λαμία, Αγρίνιο, Μεσολόγγι, Νίκαια-Ρέντης, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, Lamia and part of Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Nikaia-Rentis, Patras, Agrinio and Messolonghi, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Λαμία, σε μέρος του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, Lamia and parts of Piraeus and Chalandri, and in Chania, Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, Nikaia-Rentis, Patras, Agrinio and Messolonghi, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Λαμία, σε μέρος του Πειραιά και του Χαλανδρίου, και στα Χανιά, τον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, τον Δήμο Νίκαιας-Ρέντη, την Πάτρα, το Αγρίνιο και το Μεσολόγγι, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -93,8 +93,8 @@
   "en": "Sidewalk widths come from the municipality’s April 2020 survey. Road widths come from that survey and, in metres, from the road outlines in the municipality’s own map system. Select a street to see each source.",
   "el": "Τα πλάτη των πεζοδρομίων προέρχονται από την αποτύπωση του δήμου, Απρίλιος 2020. Τα πλάτη του οδοστρώματος προέρχονται από την ίδια αποτύπωση και, σε μέτρα, από τα περιγράμματα δρόμων στο σύστημα χαρτών του δήμου. Επιλέξτε έναν δρόμο για να δείτε κάθε πηγή."},
  "lead.athens": {
-  "en": "The widths come from Walkable Athens, the survey that NTUA made for the municipality from street images of 2022. It has sidewalks in three classes and roads in metres. Only sidewalk and road widths are on this map for Athens so far.",
-  "el": "Τα πλάτη προέρχονται από το Walkable Athens, την αποτύπωση που έκανε το ΕΜΠ για τον δήμο από εικόνες δρόμων του 2022. Έχει τα πεζοδρόμια σε τρεις κατηγορίες και το οδόστρωμα σε μέτρα. Για την Αθήνα, ο χάρτης έχει προς το παρόν μόνο πλάτη πεζοδρομίων και οδοστρώματος."},
+  "en": "Everything here comes from Walkable Athens, the survey that NTUA made for the municipality from street images of 2022. It has sidewalks in three width classes, their condition, crossings, ramps, and road widths in metres.",
+  "el": "Όλα εδώ προέρχονται από το Walkable Athens, την αποτύπωση που έκανε το ΕΜΠ για τον δήμο από εικόνες δρόμων του 2022. Έχει τα πεζοδρόμια σε τρεις κατηγορίες πλάτους, την κατάστασή τους, διαβάσεις, ράμπες και τα πλάτη οδοστρώματος σε μέτρα."},
  "lead.chania": {
   "en": "The widths come from the municipality’s mobility plan, in metres, and cover the main streets. The source does not state when they were measured. The other streets are drawn, but their widths are unknown.",
   "el": "Τα πλάτη προέρχονται από το Σχέδιο Βιώσιμης Αστικής Κινητικότητας (ΣΒΑΚ) του δήμου, σε μέτρα, και αφορούν τους κύριους δρόμους. Η πηγή δεν αναφέρει πότε μετρήθηκαν. Οι υπόλοιποι δρόμοι φαίνονται στον χάρτη, αλλά τα πλάτη τους είναι άγνωστα."},
@@ -140,6 +140,12 @@
  "mode.steps": {
   "en": "Steps, crossings",
   "el": "Σκαλιά, διαβάσεις"},
+ "mode.crossings": {
+  "en": "Crossings, ramps",
+  "el": "Διαβάσεις, ράμπες"},
+ "mode.cond": {
+  "en": "Condition",
+  "el": "Κατάσταση"},
  "key.hint": {
   "en": "Press a row to hide or show it.",
   "el": "Πατήστε μια γραμμή για να την κρύψετε ή να την εμφανίσετε."},
@@ -236,6 +242,63 @@
  "key.steps.unknown": {
   "en": "Other streets: unknown",
   "el": "Άλλοι δρόμοι: άγνωστο"},
+ "key.steps.ramps_none": {
+  "en": "Crossing, no ramp at either end",
+  "el": "Διάβαση χωρίς ράμπα σε καμία άκρη"},
+ "key.steps.ramps_one": {
+  "en": "Crossing, ramp at one end",
+  "el": "Διάβαση με ράμπα στη μία άκρη"},
+ "key.steps.ramps_both": {
+  "en": "Crossing, ramps at both ends",
+  "el": "Διάβαση με ράμπες στις δύο άκρες"},
+ "key.steps.ramps_unknown": {
+  "en": "Crossing with no ramp record, and streets",
+  "el": "Διάβαση χωρίς στοιχεία για ράμπες, και δρόμοι"},
+ "key.steps.ramp_poor": {
+  "en": "Ramp in poor condition or under works",
+  "el": "Ράμπα σε κακή κατάσταση ή με έργα"},
+ "key.steps.ramp_good": {
+  "en": "Ramp in good condition",
+  "el": "Ράμπα σε καλή κατάσταση"},
+ "key.cond.none": {
+  "en": "No sidewalk",
+  "el": "Χωρίς πεζοδρόμιο"},
+ "key.cond.poor": {
+  "en": "Poor",
+  "el": "Κακή"},
+ "key.cond.fair": {
+  "en": "Fair",
+  "el": "Μέτρια"},
+ "key.cond.good": {
+  "en": "Good",
+  "el": "Καλή"},
+ "key.cond.works": {
+  "en": "Under works in 2022",
+  "el": "Με έργα το 2022"},
+ "key.cond.pedestrian_steps": {
+  "en": "Pedestrian street or steps",
+  "el": "Πεζόδρομος ή σκαλοπάτια"},
+ "key.cond.unknown": {
+  "en": "Unknown",
+  "el": "Άγνωστο"},
+ "cond.title": {
+  "en": "Sidewalk condition",
+  "el": "Κατάσταση πεζοδρομίων"},
+ "cond.how": {
+  "en": "Judged from street images of 2022 by <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>: the average for each side of a block, by how much serious damage or bad workmanship is a danger to people walking. A sidewalk may have been repaired or damaged since.",
+  "el": "Εκτιμήθηκε από εικόνες δρόμων του 2022 από το <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>: ο μέσος όρος για κάθε πλευρά οικοδομικού τετραγώνου, ανάλογα με τις σοβαρές φθορές και κακοτεχνίες που είναι επικίνδυνες για τους πεζούς. Ένα πεζοδρόμιο μπορεί να επισκευάστηκε ή να χάλασε από τότε."},
+ "condition.poor": {
+  "en": "poor condition",
+  "el": "κακή κατάσταση"},
+ "condition.fair": {
+  "en": "fair condition",
+  "el": "μέτρια κατάσταση"},
+ "condition.good": {
+  "en": "good condition",
+  "el": "καλή κατάσταση"},
+ "condition.works": {
+  "en": "under works in 2022",
+  "el": "με έργα το 2022"},
  "key.src.existing": {
   "en": "Exact widths, 2021 study",
   "el": "Ακριβή πλάτη, μελέτη 2021"},
@@ -413,21 +476,33 @@
  "today.mobility_plan": {
   "en": "mobility plan, road give or take 0.5 m",
   "el": "ΣΒΑΚ, οδόστρωμα με απόκλιση 0,5 μ."},
- "steps.title": {
+ "steps.title.crete": {
   "en": "Steps, crossings and kerbs",
   "el": "Σκαλιά, διαβάσεις και κράσπεδα"},
+ "steps.title.athens": {
+  "en": "Crossings and ramps",
+  "el": "Διαβάσεις και ράμπες"},
  "few.agios-nikolaos": {
   "en": "In Agios Nikolaos, {steps} flights of steps and {crossings} crossings are recorded, but only {kerbs} kerbs. No flight of steps is recorded with a ramp.",
   "el": "Στον Άγιο Νικόλαο έχουν καταγραφεί {steps} σκάλες και {crossings} διαβάσεις, αλλά μόνο {kerbs} κράσπεδα. Καμία σκάλα δεν έχει καταγραφεί με ράμπα."},
  "few.elounda": {
   "en": "In Elounda, volunteers have recorded {steps} flights of steps near the mapped streets, and no crossing or kerb.",
   "el": "Στην Ελούντα, εθελοντές έχουν καταγράψει {steps} σκάλες κοντά στους δρόμους του χάρτη, και καμία διάβαση ή κράσπεδο."},
- "steps.unknown": {
+ "few.athens": {
+  "en": "In district {part}, the survey drew {all} places to cross. Where it recorded ramps, {none}% have none at either end. Where it recorded markings, {zebra}% have a clear zebra.",
+  "el": "Στην {part}η κοινότητα, η αποτύπωση σχεδίασε {all} σημεία διέλευσης. Όπου κατέγραψε ράμπες, το {none}% δεν έχει σε καμία άκρη. Όπου κατέγραψε διαγράμμιση, το {zebra}% έχει εμφανή διάβαση."},
+ "steps.unknown.crete": {
   "en": "<b>Nothing marked means unknown.</b> It does not mean that a street has no ramp, crossing or step. This view does not show which streets a wheelchair can use, because clear passage and slope were not measured.",
   "el": "<b>Όπου δεν υπάρχει σήμανση, είναι άγνωστο.</b> Δεν σημαίνει ότι ο δρόμος δεν έχει ράμπα, διάβαση ή σκαλιά. Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν."},
- "steps.from": {
+ "steps.unknown.athens": {
+  "en": "<b>What the survey left blank is unknown.</b> A crossing here is any place to cross that the survey drew, with or without a zebra. This view does not show which streets a wheelchair can use, because clear passage and slope were not measured.",
+  "el": "<b>Ό,τι άφησε κενό η αποτύπωση είναι άγνωστο.</b> Διάβαση εδώ είναι κάθε σημείο διέλευσης που σχεδίασε η αποτύπωση, με ή χωρίς λευκή διαγράμμιση. Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν."},
+ "steps.from.crete": {
   "en": "Steps, crossings and kerbs are from <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, added by volunteers. The guide path for blind people is from the <a href=\"https://gis.dimosagn.gr/\">municipal map system</a>, dated December 2019. Its present condition was not checked.",
   "el": "Τα σκαλιά, οι διαβάσεις και τα κράσπεδα προέρχονται από το <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, από εθελοντές. Η όδευση τυφλών προέρχεται από το <a href=\"https://gis.dimosagn.gr/\">σύστημα χαρτών του δήμου</a>, με ημερομηνία Δεκέμβριος 2019. Η σημερινή της κατάσταση δεν ελέγχθηκε."},
+ "steps.from.athens": {
+  "en": "Read from street images of 2022 by <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>. Later works are not on the map.",
+  "el": "Από εικόνες δρόμων του 2022, από το <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>. Νεότερα έργα δεν υπάρχουν στον χάρτη."},
  "steps.save": {
   "en": "Save this layer",
   "el": "Λήψη αυτού του επιπέδου"},
@@ -458,6 +533,60 @@
  "tell.crossing": {
   "en": "Crossing",
   "el": "Διάβαση"},
+ "place_kind.junction": {
+  "en": "Crossing at a junction",
+  "el": "Διάβαση σε διασταύρωση"},
+ "place_kind.pedestrian_street": {
+  "en": "Crossing at a pedestrian street or level surface",
+  "el": "Διάβαση σε πεζόδρομο ή ισόπεδη επιφάνεια"},
+ "place_kind.footbridge": {
+  "en": "Footbridge",
+  "el": "Πεζογέφυρα"},
+ "place_kind.mid_block": {
+  "en": "Crossing between two blocks, away from a junction",
+  "el": "Διάβαση μεταξύ δύο τετραγώνων, εκτός διασταύρωσης"},
+ "ramps.none": {
+  "en": "no ramp at either end",
+  "el": "χωρίς ράμπα σε καμία άκρη"},
+ "ramps.one_end": {
+  "en": "ramp at one end",
+  "el": "ράμπα στη μία άκρη"},
+ "ramps.both_ends": {
+  "en": "ramps at both ends",
+  "el": "ράμπες στις δύο άκρες"},
+ "ramps.unknown": {
+  "en": "ramps not recorded",
+  "el": "χωρίς στοιχεία για ράμπες"},
+ "zebra.none": {
+  "en": "no zebra",
+  "el": "χωρίς λευκή διαγράμμιση"},
+ "zebra.clear": {
+  "en": "clear zebra",
+  "el": "εμφανής λευκή διαγράμμιση"},
+ "zebra.worn": {
+  "en": "worn zebra",
+  "el": "φθαρμένη λευκή διαγράμμιση"},
+ "zebra.unknown": {
+  "en": "zebra not recorded",
+  "el": "χωρίς στοιχεία για διαγράμμιση"},
+ "tell.ramp": {
+  "en": "Ramp",
+  "el": "Ράμπα"},
+ "ramp_state.poor": {
+  "en": "poor condition",
+  "el": "κακή κατάσταση"},
+ "ramp_state.good": {
+  "en": "good condition",
+  "el": "καλή κατάσταση"},
+ "ramp_state.works": {
+  "en": "under works in 2022",
+  "el": "με έργα το 2022"},
+ "turning.yes": {
+  "en": "judged to leave a wheelchair room to turn",
+  "el": "κρίθηκε ότι αφήνει χώρο ελιγμού για αναπηρικό αμαξίδιο"},
+ "turning.no": {
+  "en": "judged too tight for a wheelchair to turn",
+  "el": "κρίθηκε ότι δεν αφήνει χώρο ελιγμού για αναπηρικό αμαξίδιο"},
  "markings.marked": {
   "en": "with markings",
   "el": "με διαγράμμιση"},
@@ -485,6 +614,9 @@
  "found": {
   "en": "Steps, crossings and kerbs here",
   "el": "Σκαλιά, διαβάσεις και κράσπεδα εδώ"},
+ "found.here": {
+  "en": "Crossings and ramps here",
+  "el": "Διαβάσεις και ράμπες εδώ"},
  "found.dated": {
   "en": "dated {date}",
   "el": "με ημερομηνία {date}"},
@@ -494,6 +626,9 @@
  "found.none": {
   "en": "Nothing recorded on this stretch. That means unknown, not that there is nothing.",
   "el": "Δεν έχει καταγραφεί τίποτα σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει τίποτα."},
+ "found.none_here": {
+  "en": "No crossing or ramp of the survey was matched to this stretch. That means unknown, not that there is nothing.",
+  "el": "Καμία διάβαση ή ράμπα της αποτύπωσης δεν αντιστοιχίστηκε σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει τίποτα."},
  "find": {
   "en": "Find a street",
   "el": "Βρείτε έναν δρόμο"},
@@ -933,8 +1068,8 @@
   "en": "How to read the numbers",
   "el": "Πώς διαβάζονται οι αριθμοί"},
  "read.clear": {
-  "en": "<b>Sidewalk width is not clear passage.</b> The <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">1.50 m rule</a> is about space free of poles, bins, steps and the kerb. No source found measures that, so a wide class here does not mean a street passes.",
-  "el": "<b>Το συνολικό πλάτος του πεζοδρομίου δεν είναι η ελεύθερη ζώνη όδευσης.</b> Ο <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">κανόνας του 1,50 μ.</a> αφορά τον χώρο χωρίς στύλους, κάδους, σκαλοπάτια και το κράσπεδο. Καμία πηγή που βρέθηκε δεν τον μετρά, άρα ένα μεγάλο πλάτος εδώ δεν σημαίνει ότι ο δρόμος τηρεί τον κανόνα."},
+  "en": "<b>Sidewalk width is not clear passage.</b> The <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">1.50 m rule</a> is about space free of poles, bins, steps and the kerb. No source found for this town measures that, so a wide class here does not mean a street passes.",
+  "el": "<b>Το συνολικό πλάτος του πεζοδρομίου δεν είναι η ελεύθερη ζώνη όδευσης.</b> Ο <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">κανόνας του 1,50 μ.</a> αφορά τον χώρο χωρίς στύλους, κάδους, σκαλοπάτια και το κράσπεδο. Καμία πηγή που βρέθηκε για αυτή την περιοχή δεν τον μετρά, άρα ένα μεγάλο πλάτος εδώ δεν σημαίνει ότι ο δρόμος τηρεί τον κανόνα."},
  "read.ranges": {
   "en": "<b>The survey gives ranges, not exact widths</b>, such as 1.0–1.5 m. Its drawings carry no coordinates, so they were fitted onto the street network: the typical street line lands about 1 m from its match. A stretch gets a class only when most of it agrees; otherwise it stays blank.",
   "el": "<b>Η αποτύπωση δίνει εύρη, όχι ακριβή πλάτη</b>, π.χ. 1,0–1,5 μ. Τα σχέδιά της δεν έχουν συντεταγμένες, γι’ αυτό προσαρμόστηκαν στο οδικό δίκτυο: η τυπική γραμμή δρόμου πέφτει περίπου 1 μ. από την αντίστοιχή της. Ένα τμήμα παίρνει κατηγορία μόνο όταν συμφωνεί το μεγαλύτερο μέρος του. Διαφορετικά μένει κενό."},
@@ -959,6 +1094,12 @@
  "read.athens_sides": {
   "en": "<b>The survey describes sides of blocks, and this map shows streets.</b> Each block side was matched to the street beside it. Where the block sides along a street disagree, or do not cover half of it, the side stays unknown.",
   "el": "<b>Η αποτύπωση περιγράφει πλευρές οικοδομικών τετραγώνων, και ο χάρτης δείχνει δρόμους.</b> Κάθε πλευρά αντιστοιχίστηκε στον δρόμο δίπλα της. Όπου οι πλευρές κατά μήκος ενός δρόμου διαφωνούν ή δεν καλύπτουν τον μισό, η πλευρά μένει άγνωστη."},
+ "read.athens_condition": {
+  "en": "<b>Condition, crossings and ramps show 2022.</b> They were judged from street images, not on the spot, and nothing newer was found. A blank in the survey stays unknown here.",
+  "el": "<b>Η κατάσταση, οι διαβάσεις και οι ράμπες δείχνουν το 2022.</b> Κρίθηκαν από εικόνες δρόμων, όχι επιτόπου, και δεν βρέθηκε κάτι νεότερο. Ό,τι είναι κενό στην αποτύπωση μένει άγνωστο εδώ."},
+ "read.athens_ramps": {
+  "en": "<b>The survey contradicts itself on ramps.</b> Its report says that 41% are in good condition. Its own map marks 41% as poor and 59% as good. This map follows the survey’s map: the ramps it marks as poor stand beside poor sidewalks more often, 50% against 30%.",
+  "el": "<b>Η αποτύπωση αντιφάσκει για τις ράμπες.</b> Η έκθεσή της λέει ότι το 41% είναι σε καλή κατάσταση. Ο δικός της χάρτης δείχνει το 41% σε κακή και το 59% σε καλή. Εδώ ακολουθείται ο χάρτης της: οι ράμπες που δείχνει σε κακή κατάσταση είναι συχνότερα δίπλα σε κακά πεζοδρόμια, 50% έναντι 30%."},
  "read.chania_sides": {
   "en": "<b>Left and right may be swapped on some streets.</b> Where the kerbs and blocks show which sidewalk is wider, about 4 in 5 stretches agree with the source.",
   "el": "<b>Σε κάποιους δρόμους οι δύο πλευρές μπορεί να είναι αντίστροφα.</b> Όπου τα κράσπεδα και τα τετράγωνα δείχνουν ποιο πεζοδρόμιο είναι φαρδύτερο, περίπου 4 στα 5 τμήματα συμφωνούν με την πηγή."},
@@ -966,8 +1107,8 @@
   "en": "<b>Published lengths differ.</b> The project reports 1,918 km of sidewalk. The same lines measure 1,509 km on the ground. The larger figure matches their length on a web map, which stretches distances by 27% at Athens. Shares are not affected.",
   "el": "<b>Τα δημοσιευμένα μήκη διαφέρουν.</b> Το έργο αναφέρει 1.918 χλμ. πεζοδρομίων. Οι ίδιες γραμμές έχουν μήκος 1.509 χλμ. στο έδαφος. Ο μεγαλύτερος αριθμός ταιριάζει με το μήκος τους σε διαδικτυακό χάρτη, που στην Αθήνα μεγαλώνει τις αποστάσεις κατά 27%. Τα ποσοστά δεν επηρεάζονται."},
  "read.athens_missing": {
-  "en": "<b>Not on the map yet for Athens:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
-  "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
+  "en": "<b>Not on the map for Athens:</b> which streets to fix first, the city plan, and walking routes.",
+  "el": "<b>Δεν υπάρχουν στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης και οι διαδρομές με τα πόδια."},
  "read.chania_columns": {
   "en": "<b>The source does not explain its columns.</b> Their meaning was worked out by comparing them with the municipality’s kerb survey and city plan blocks. Confidence is low where the road width differs from the kerb survey by more than 2 m.",
   "el": "<b>Η πηγή δεν εξηγεί τις στήλες της.</b> Το νόημά τους προέκυψε από σύγκριση με την καταγραφή κρασπέδων και τα οικοδομικά τετράγωνα του δήμου. Η βεβαιότητα είναι χαμηλή όπου το πλάτος οδοστρώματος διαφέρει από την καταγραφή κρασπέδων περισσότερο από 2 μ."},
@@ -1331,6 +1472,87 @@
  "take.credits.heraklion": {
   "en": "Planned widths: measured from the city blocks of the Municipality of Heraklion, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Ηρακλείου, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "area.piraeus": {
+  "en": "Piraeus",
+  "el": "Πειραιάς"},
+ "headline.piraeus": {
+  "en": "In Piraeus, {n} of {all} measured sidewalks narrow to under 1.5 m at an obstacle",
+  "el": "Στον Πειραιά, {n} από τα {all} πεζοδρόμια που μετρήθηκαν στενεύουν κάτω από 1,5 μ. σε κάποιο εμπόδιο"},
+ "lead.piraeus": {
+  "en": "The municipality’s accessibility plan measured the width left at poles, trees and steps, on a few walking routes it had chosen. Each figure is for one side of one block.",
+  "el": "Το σχέδιο προσβασιμότητας του δήμου μέτρησε το πλάτος που μένει σε κολώνες, δέντρα και σκαλιά, σε λίγες διαδρομές που είχε επιλέξει. Κάθε στοιχείο αφορά τη μία πλευρά ενός οικοδομικού τετραγώνου."},
+ "share.blocks": {
+  "en": "On {n} of them, nothing is left at the narrowest point. The map has {km} km of streets. The rest of Piraeus is unknown.",
+  "el": "Σε {n} από αυτά δεν μένει καθόλου χώρος στο στενότερο σημείο. Ο χάρτης έχει {km} χλμ. δρόμων. Ο υπόλοιπος Πειραιάς είναι άγνωστος."},
+ "mode.obstacles": {
+  "en": "At obstacles",
+  "el": "Στα εμπόδια"},
+ "key.obstacles.none": {
+  "en": "Nothing left at the narrowest obstacle",
+  "el": "Δεν μένει χώρος στο στενότερο εμπόδιο"},
+ "key.obstacles.under_1": {
+  "en": "Under 1.0 m left",
+  "el": "Μένει κάτω από 1,0 μ."},
+ "key.obstacles.1_to_1.5": {
+  "en": "1.0 to under 1.5 m left",
+  "el": "Μένει από 1,0 έως κάτω από 1,5 μ."},
+ "key.obstacles.from_1.5": {
+  "en": "1.5 m or more at each obstacle measured",
+  "el": "1,5 μ. ή περισσότερο σε κάθε εμπόδιο που μετρήθηκε"},
+ "key.obstacles.unknown": {
+  "en": "No obstacle reading",
+  "el": "Χωρίς μέτρηση σε εμπόδιο"},
+ "survey.2023.blocks": {
+  "en": "Inspected on site, 2023",
+  "el": "Αυτοψία, 2023"},
+ "block": {
+  "en": "Block {block}",
+  "el": "Τμήμα {block}"},
+ "block.total": {
+  "en": "Total width",
+  "el": "Συνολικό πλάτος"},
+ "block.least": {
+  "en": "At the narrowest obstacle",
+  "el": "Στο στενότερο εμπόδιο"},
+ "block.nothing_left": {
+  "en": "nothing left",
+  "el": "δεν μένει χώρος"},
+ "block.no_reading": {
+  "en": "no reading, which does not mean no obstacle",
+  "el": "χωρίς μέτρηση, που δεν σημαίνει ότι δεν υπάρχει εμπόδιο"},
+ "block.not_inspected": {
+  "en": "This side is not in the plan’s tables.",
+  "el": "Αυτή η πλευρά δεν υπάρχει στους πίνακες του σχεδίου."},
+ "block.pages": {
+  "en": "PDF page {pages}",
+  "el": "σελίδα PDF {pages}"},
+ "clear.obstacles": {
+  "en": "measured only at the obstacles above, not along the whole block",
+  "el": "μετρήθηκε μόνο στα παραπάνω εμπόδια, όχι σε όλο το μήκος του τμήματος"},
+ "from.piraeus": {
+  "en": "<b><a href=\"https://piraeus.gov.gr/wp-content/uploads/2024/09/sap-dimou-peiraia-paradoteo-p2.pdf\">Accessibility plan, Municipality of Piraeus</a>, February 2024.</b> Tables on PDF pages 60 to 181, from inspections on site by VMC Techniki for the municipality. The inspections were submitted in November 2023. The plan does not say what the widths were measured with. No reuse terms were found, so the source is credited and only the measurements are used.",
+  "el": "<b><a href=\"https://piraeus.gov.gr/wp-content/uploads/2024/09/sap-dimou-peiraia-paradoteo-p2.pdf\">Σχέδιο Αστικής Προσβασιμότητας, Δήμος Πειραιά</a>, Φεβρουάριος 2024.</b> Πίνακες στις σελίδες PDF 60 έως 181, από αυτοψίες της VMC Τεχνική για τον δήμο. Οι αυτοψίες υποβλήθηκαν τον Νοέμβριο του 2023. Το σχέδιο δεν λέει με τι μετρήθηκαν τα πλάτη. Δεν βρέθηκαν όροι περαιτέρω χρήσης, γι’ αυτό αναφέρεται η πηγή και χρησιμοποιούνται μόνο οι μετρήσεις."},
+ "from.piraeus_streets": {
+  "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
+  "el": "<b>Οι γραμμές και τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."},
+ "read.piraeus_obstacles": {
+  "en": "<b>Two widths for each sidewalk.</b> The total width, and the width left beside obstacles such as poles, trees, steps and shop furniture. Where the plan gives several readings, the map shows the smallest. The plan writes 0 where steps, entrances or changes of level cut the sidewalk, even if someone on foot can get by.",
+  "el": "<b>Δύο πλάτη για κάθε πεζοδρόμιο.</b> Το συνολικό πλάτος, και το πλάτος που μένει δίπλα σε εμπόδια όπως κολώνες, δέντρα, σκαλιά και τραπεζοκαθίσματα. Όπου το σχέδιο δίνει πολλές μετρήσεις, ο χάρτης δείχνει τη μικρότερη. Το σχέδιο γράφει 0 όπου σκαλιά, είσοδοι ή αλλαγές στάθμης κόβουν το πεζοδρόμιο, ακόμη κι αν κάποιος πεζός μπορεί να περάσει."},
+ "read.piraeus_rule": {
+  "en": "<b>One narrow point is enough to block a wheelchair.</b> The <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">1.50 m rule</a> is about free space along the whole way. A reading under 1.50 m shows a problem on that block. A reading of 1.50 m or more covers only the obstacles that were measured, so it does not show that the block meets the rule.",
+  "el": "<b>Ένα στενό σημείο αρκεί για να εμποδίσει ένα αμαξίδιο.</b> Ο <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">κανόνας του 1,50 μ.</a> αφορά τον ελεύθερο χώρο σε όλη τη διαδρομή. Μια μέτρηση κάτω από 1,50 μ. δείχνει πρόβλημα στο τμήμα. Μια μέτρηση 1,50 μ. ή μεγαλύτερη αφορά μόνο τα εμπόδια που μετρήθηκαν, άρα δεν δείχνει ότι το τμήμα τηρεί τον κανόνα."},
+ "read.piraeus_blocks": {
+  "en": "<b>The narrow point is somewhere on the block.</b> The tables do not say exactly where, so the whole block has one colour.",
+  "el": "<b>Το στενό σημείο είναι κάπου μέσα στο τμήμα.</b> Οι πίνακες δεν λένε ακριβώς πού, γι’ αυτό όλο το τμήμα έχει ένα χρώμα."},
+ "read.piraeus_blank": {
+  "en": "<b>Only chosen routes were inspected</b>, because they lead to busy places and were due for improvement. They do not represent the whole city. Three table rows are not on the map, because their block could not be placed.",
+  "el": "<b>Ελέγχθηκαν μόνο επιλεγμένες διαδρομές</b>, γιατί οδηγούν σε πολυσύχναστα σημεία και χρειάζονταν βελτίωση. Δεν αντιπροσωπεύουν όλη την πόλη. Τρεις γραμμές των πινάκων δεν είναι στον χάρτη, γιατί το τμήμα τους δεν μπόρεσε να τοποθετηθεί."},
+ "read.piraeus_colours": {
+  "en": "<b>In the sidewalk view</b>, a total width given as a range takes the colour of its smallest figure.",
+  "el": "<b>Στην προβολή των πεζοδρομίων</b>, ένα συνολικό πλάτος που δίνεται ως εύρος παίρνει το χρώμα της μικρότερης τιμής του."},
+ "take.credits.piraeus": {
+  "en": "Widths: Municipality of Piraeus, accessibility plan, deliverable 2, 2024, by VMC Techniki. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Πλάτη: Δήμος Πειραιά, Σχέδιο Αστικής Προσβασιμότητας, παραδοτέο 2, 2024, από τη VMC Τεχνική. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
  "area.patras": {
   "en": "Patras",
   "el": "Πάτρα"},

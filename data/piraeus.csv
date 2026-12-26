@@ -1,0 +1,73 @@
+﻿id,settlement,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_road_width_min_m,survey_road_width_max_m,survey_sidewalk_left_min_m,survey_sidewalk_left_max_m,survey_at_obstacles_left_m,survey_block_left,survey_page_left,survey_sidewalk_right_min_m,survey_sidewalk_right_max_m,survey_at_obstacles_right_m,survey_block_right,survey_page_right,clear_passage_m,best_evidence,confidence
+pir-1,piraeus,Ακτή Θεμιστοκλέους,secondary,525.3,north-east,south-west,2023,7.1,7.1,1.5,1.7,0.72,Αλέξανδρου Ζαΐμη – Αλικαρνασσού,60,,,,,,,survey,medium
+pir-2,piraeus,Γεωργίου Θεοτόκη,secondary,141.9,north,south,2023,7.1,7.1,1.7,5.0,0.68,Αλικαρνασσού – Παπατέστα,60,,,,,,,survey,medium
+pir-3,piraeus,Γεωργίου Θεοτόκη,secondary,40.1,north,south,2023,7.0,7.0,1.8,2.4,0.0,Παπατέστα – Καζανόβα,61,,,,,,,survey,medium
+pir-4,piraeus,Γεωργίου Θεοτόκη,secondary,39.4,north,south,2023,7.0,7.0,1.8,1.8,0.6,Καζανόβα – Ιακώβου Ράλλη,61,,,,,,,survey,medium
+pir-5,piraeus,Ηρώων Πολυτεχνείου,secondary,23.3,north,south,2023,14.0,15.5,2.7,4.5,1.6,Σαχτούρη – Κανθάρου,69,4.5,4.5,,Σαχτούρη – Αφεντούλη,68,,survey,medium
+pir-6,piraeus,Ηρώων Πολυτεχνείου,secondary,63.1,north-west,south-east,2023,14.0,15.5,2.7,4.5,1.6,Σαχτούρη – Κανθάρου,69,4.7,4.7,,Αφεντούλη – Κανθάρου,68,,survey,medium
+pir-7,piraeus,Ηρώων Πολυτεχνείου,secondary,95.2,north-west,south-east,2023,14.0,14.0,5.0,5.0,,Κανθάρου – Χαριλάου Τρικούπη,70,5.0,5.0,,Κανθάρου – Χαριλάου Τρικούπη,69,,survey,medium
+pir-8,piraeus,Τσαμαδού,residential,39.7,north-east,south-west,2023,5.5,6.6,3.2,3.2,1.9,Ηρώων Πολυτεχνείου – Ευριπίδου,78,3.0,3.0,1.0,Ηρώων Πολυτεχνείου – Καραΐσκου,77,,survey,medium
+pir-9,piraeus,Τσαμαδού,residential,40.1,north-east,south-west,2023,5.5,6.6,2.8,2.8,1.3,Ευριπίδου – Καραΐσκου,79,3.0,3.0,1.0,Ηρώων Πολυτεχνείου – Καραΐσκου,77,,survey,medium
+pir-10,piraeus,Τσαμαδού,residential,40.9,north-east,south-west,2023,5.5,5.5,2.8,2.8,1.5,Καραΐσκου – Αλκιβιάδου,80,3.0,3.0,1.7,Καραΐσκου – Αλκιβιάδου,79,,survey,medium
+pir-11,piraeus,Τσαμαδού,residential,43.1,north-east,south-west,2023,5.5,5.5,3.0,3.0,1.3,Αλκιβιάδου – Πραξιτέλους,80,3.0,3.0,1.6,Αλκιβιάδου – Πραξιτέλους,80,,survey,medium
+pir-12,piraeus,Τσαμαδού,residential,40.0,north-east,south-west,2023,5.5,5.5,2.8,2.8,1.5,Πραξιτέλους – Κουντουριώτου,81,3.0,3.0,2.0,Πραξιτέλους – Κουντουριώτου,81,,survey,medium
+pir-13,piraeus,Τσαμαδού,residential,41.4,north-east,south-west,2023,5.5,5.5,2.7,2.7,1.6,Κουντουριώτου – Υψηλάντου,81,2.8,2.8,1.5,Κουντουριώτου – Υψηλάντου,81,,survey,medium
+pir-14,piraeus,Τσαμαδού,residential,40.2,north-east,south-west,2023,5.5,5.5,2.8,2.8,1.8,Υψηλάντου – Οδυσσέα Ανδρούτσου,82,2.5,2.5,0.9,Υψηλάντου – Οδυσσέα Ανδρούτσου,82,,survey,medium
+pir-15,piraeus,Τσαμαδού,residential,43.9,north-east,south-west,2023,5.5,5.5,2.7,2.7,1.2,Οδυσσέα Ανδρούτσου – Γρηγορίου Λαμπράκη,83,2.8,2.8,1.5,Οδυσσέα Ανδρούτσου – Γρηγορίου Λαμπράκη,82,,survey,medium
+pir-16,piraeus,Τσαμαδού,residential,42.9,north-east,south-west,2023,6.0,6.0,2.6,2.6,2.0,Βούλγαρη – Δεληγιώργη,85,2.5,2.5,1.5,Βούλγαρη – Δεληγιώργη,85,,survey,medium
+pir-17,piraeus,Τσαμαδού,living_street,39.4,north-east,south-west,2023,4.0,4.0,1.1,4.0,,Δεληγιώργη – Ζέας,85,2.4,2.4,1.0,Δεληγιώργη – Ζέας,85,,survey,medium
+pir-18,piraeus,Γρηγορίου Λαμπράκη,secondary,31.3,north-west,south-east,2023,9.2,9.2,3.5,3.5,,Γορτυνίας – Τσαμαδού,83,3.0,3.0,,Γορτυνίας – Τσαμαδού,84,,survey,medium
+pir-19,piraeus,Γορτυνίας,residential,32.6,north-east,south-west,2023,5.0,5.0,3.5,3.5,,Γρηγορίου Λαμπράκη – Λουκά Ράλλη,84,1.6,1.6,0.6,Γρηγορίου Λαμπράκη – Λουκά Ράλλη,84,,survey,medium
+pir-20,piraeus,Γορτυνίας,residential,44.6,north-east,south-west,2023,5.0,5.0,1.5,1.5,0.96,Λουκά Ράλλη – Βούλγαρη,84,1.3,1.3,0.6,Λουκά Ράλλη – Βούλγαρη,84,,survey,medium
+pir-21,piraeus,Βούλγαρη,residential,30.8,north-west,south-east,2023,5.5,5.5,0.5,1.65,0.95,Γορτυνίας – Τσαμαδού,85,1.7,1.7,1.1,Γορτυνίας – Τσαμαδού,85,,survey,medium
+pir-22,piraeus,Αγίου Ελευθερίου,residential,60.6,north-west,south-east,2023,6.0,6.0,1.5,1.5,0.5,Υμηττού – Πάρνηθος,111,1.4,1.4,0.5,Υμηττού – Πάρνηθος,111,,survey,medium
+pir-23,piraeus,Αγίου Ελευθερίου,residential,24.8,north-west,south-east,2023,7.0,7.0,1.7,1.7,0.5,Πάρνηθος – Αχαρνών,112,,,,Πάρνηθος – Αχαρνών,112,,survey,medium
+pir-24,piraeus,Αγίου Ελευθερίου,residential,43.0,north-west,south-east,2023,7.0,7.0,,,,Αχαρνών – Κιθαιρώνος,112,1.5,1.5,0.4,Αχαρνών – Κιθαιρώνος,112,,survey,medium
+pir-25,piraeus,Αγίου Ελευθερίου,tertiary,69.6,north-west,south-east,2023,6.0,6.0,1.5,1.5,0.6,Κιθαιρώνος – Ελικώνος,113,1.4,1.4,0.7,Κιθαιρώνος – Ελικώνος,113,,survey,medium
+pir-26,piraeus,Αγίου Ελευθερίου,tertiary,62.2,north-west,south-east,2023,6.2,6.2,1.6,1.6,0.6,Ελικώνος – Δωδεκανήσου,113,1.3,1.3,0.4,Ελικώνος – Δωδεκανήσου,113,,survey,medium
+pir-27,piraeus,Αγίου Ελευθερίου,tertiary,59.8,north-west,south-east,2023,7.0,7.0,2.5,2.5,1.3,Δωδεκανήσου – Σουηδίας,114,2.4,2.4,1.0,Δωδεκανήσου – Σουηδίας,114,,survey,medium
+pir-28,piraeus,Αγίου Ελευθερίου,tertiary,51.4,north-west,south-east,2023,6.5,6.5,2.5,2.5,0.8,Σουηδίας – Κεφαλληνίας,114,2.3,2.3,1.6,Σουηδίας – Κεφαλληνίας,114,,survey,medium
+pir-29,piraeus,Αγίου Ελευθερίου,tertiary,24.6,north-west,south-east,2023,7.0,7.0,2.5,2.5,1.5,Κεφαλληνίας – Σάουμπερτ,115,2.3,2.3,1.1,Κεφαλληνίας – Σάουμπερτ,115,,survey,medium
+pir-30,piraeus,Αγίου Ελευθερίου,tertiary,44.9,north-west,south-east,2023,7.0,7.0,2.5,2.5,1.4,Σάουμπερτ – Λευκάδος,115,2.1,2.1,1.3,Σάουμπερτ – Λευκάδος,115,,survey,medium
+pir-31,piraeus,Αγίου Ελευθερίου,tertiary,48.2,north-west,south-east,2023,7.0,7.0,2.2,2.2,0.6,Λευκάδος – Μαρμαροτούρη,116,2.4,2.4,1.2,Λευκάδος – Μαρμαροτούρη,116,,survey,medium
+pir-32,piraeus,Αγίου Ελευθερίου,tertiary,45.5,north-west,south-east,2023,7.0,7.0,1.8,1.8,1.0,Μαρμαροτούρη – Γεώργιου Κονδύλη,116,2.2,2.2,1.2,Μαρμαροτούρη – Γεώργιου Κονδύλη,116,,survey,medium
+pir-33,piraeus,Αγίου Ελευθερίου,tertiary,27.3,north-west,south-east,2023,7.0,7.0,1.8,1.8,1.0,Γεώργιου Κονδύλη – Χριστοφορίδου,117,1.7,1.7,0.8,Γεώργιου Κονδύλη – Χριστοφορίδου,117,,survey,medium
+pir-34,piraeus,Αγίου Ελευθερίου,tertiary,48.5,north-west,south-east,2023,7.0,7.0,2.0,2.0,0.8,Χριστοφορίδου – Ζαννέτου,117,1.5,1.5,1.0,Χριστοφορίδου – Ζαννέτου,117,,survey,medium
+pir-35,piraeus,Αγίου Ελευθερίου,tertiary,45.7,north-west,south-east,2023,7.0,7.0,2.4,2.4,1.2,Ζαννέτου – Αγγελόπουλου,118,1.8,1.8,0.5,Ζαννέτου – Αγγελόπουλου,118,,survey,medium
+pir-36,piraeus,Αγίου Ελευθερίου,tertiary,97.9,north-west,south-east,2023,6.0,6.0,2.1,2.1,1.0,Αγγελόπουλου – Σάμου,118,1.0,2.0,1.0,Αγγελόπουλου – Σάμου,118,,survey,medium
+pir-37,piraeus,Αγίου Ελευθερίου,tertiary,66.0,north-west,south-east,2023,8.5,8.5,5.0,5.0,1.2,Σερίφου – Αμοργού,119,1.3,2.1,0.4,Σερίφου – Αμοργού,119,,survey,medium
+pir-38,piraeus,Αγίου Ελευθερίου,tertiary,62.4,north-west,south-east,2023,8.0,8.0,5.5,5.5,1.6,Αμοργού – Θήρας,119,1.9,1.9,1.0,Αμοργού – Θήρας,119,,survey,medium
+pir-39,piraeus,Αγίου Ελευθερίου,tertiary,46.1,north-west,south-east,2023,8.0,8.0,5.2,5.2,1.0,Θήρας – Μυκόνου,120,2.5,2.5,1.3,Θήρας – Μυκόνου,120,,survey,medium
+pir-40,piraeus,Αγίου Ελευθερίου,tertiary,37.1,north-west,south-east,2023,8.5,8.5,5.6,5.6,0.8,Μυκόνου – Νάξου,120,1.8,1.8,0.6,Μυκόνου – Νάξου,120,,survey,medium
+pir-41,piraeus,Αγίου Ελευθερίου,tertiary,50.7,north-west,south-east,2023,8.5,8.5,1.0,3.5,0.5,Νάξου – Λαμπελέτ Ρένου,121,1.8,1.8,0.6,Μυκόνου – Νάξου,120,,survey,medium
+pir-42,piraeus,Αγίου Ελευθερίου,tertiary,45.8,north-west,south-east,2023,8.5,8.5,1.0,3.5,0.5,Νάξου – Λαμπελέτ Ρένου,121,1.2,1.2,0.5,Νάξου – Λαμπελέτ Ρένου,121,,survey,medium
+pir-43,piraeus,Αγίου Ελευθερίου,tertiary,68.7,north-west,south-east,2023,9.0,9.0,2.5,2.5,0.5,Λαμπελέτ Ρένου – Βασιλίσσης Σοφίας,121,2.1,2.1,1.0,Λαμπελέτ Ρένου – Γρανικού,121,,survey,medium
+pir-44,piraeus,Αγίου Ελευθερίου,tertiary,18.8,north-west,south-east,2023,9.0,9.0,2.5,2.5,0.5,Λαμπελέτ Ρένου – Βασιλίσσης Σοφίας,121,4.5,4.5,1.2,Γρανικού – Αγίου Ιωάννη Ρέντη,122,,survey,medium
+pir-45,piraeus,Αγίου Ελευθερίου,tertiary,27.3,north-west,south-east,2023,9.0,9.0,1.5,1.5,0.6,Βασιλίσσης Σοφίας – Σπυρίδωνος,122,4.5,4.5,1.2,Γρανικού – Αγίου Ιωάννη Ρέντη,122,,survey,medium
+pir-46,piraeus,Αιτωλικού,tertiary,49.1,west,east,2023,6.0,6.0,2.6,2.6,1.0,Γυθείου – Πετρόμπεη Μαυρομιχάλη,164,3.2,6.0,0.8,Γυθείου – Πετρόμπεη Μαυρομιχάλη,164,,survey,medium
+pir-47,piraeus,Αιτωλικού,tertiary,13.5,west,east,2023,6.0,6.0,2.6,2.6,1.1,Κουμουνδούρου – Γυθείου,165,3.2,6.0,0.8,Γυθείου – Πετρόμπεη Μαυρομιχάλη,164,,survey,medium
+pir-48,piraeus,Αιτωλικού,tertiary,30.4,west,east,2023,6.0,6.0,2.6,2.6,1.1,Κουμουνδούρου – Γυθείου,165,2.9,2.9,2.0,Κουμουνδούρου – Γυθείου,165,,survey,medium
+pir-49,piraeus,Αιτωλικού,tertiary,39.1,west,east,2023,6.0,6.0,2.7,2.7,1.0,Ραιδεστού – Κουμουνδούρου,165,2.6,2.6,1.0,Ραιδεστού – Κουμουνδούρου,165,,survey,medium
+pir-50,piraeus,Ραιδεστού,residential,110.9,north,south,2023,5.5,5.5,1.6,1.6,1.0,Αιτωλικού – Αντιπλοίαρχου Παναγιώτη Βλαχάκου,166,1.0,1.6,0.5,Αιτωλικού – Αντιπλοίαρχου Παναγιώτη Βλαχάκου,166,,survey,medium
+pir-51,piraeus,Ραιδεστού,residential,108.6,north,south,2023,5.0,5.0,1.6,1.6,0.0,Αντιπλοίαρχου Παναγιώτη Βλαχάκου – Λακωνίας,167,0.8,1.6,0.5,Αντιπλοίαρχου Παναγιώτη Βλαχάκου – Λακωνίας,167,,survey,medium
+pir-52,piraeus,Ραιδεστού,residential,125.8,north,south,2023,4.5,4.5,1.7,1.7,0.0,Λακωνίας – Ασκληπιού,168,1.0,1.0,0.0,Λακωνίας – Ασκληπιού,168,,survey,medium
+pir-53,piraeus,Ραιδεστού,residential,120.3,north,south,2023,4.0,4.0,1.3,1.3,0.0,Ασκληπιού – Χαϊδαρίου,169,1.0,1.0,0.0,Ασκληπιού – Χαϊδαρίου,169,,survey,medium
+pir-54,piraeus,Ραιδεστού,residential,34.0,north,south,2023,4.5,4.5,1.0,1.0,0.0,Χαϊδαρίου – Αίμου,170,1.0,1.0,0.0,Χαϊδαρίου – Αίμου,170,,survey,medium
+pir-55,piraeus,Ραιδεστού,residential,74.2,north,south,2023,4.5,4.5,1.0,1.0,0.0,Αίμου – Θράκης,171,0.5,0.5,0.0,Αίμου – Θράκης,171,,survey,medium
+pir-56,piraeus,Χειμάρρας,residential,36.4,north,south,2023,4.5,4.5,1.2,1.2,0.0,Θράκης – Πάροδος Τριπόλεως,172,1.0,1.0,0.0,Θράκης – Πάροδος Τριπόλεως,172,,survey,medium
+pir-57,piraeus,Χειμάρρας,residential,23.3,north,south,2023,4.5,4.5,0.8,0.8,0.0,Πάροδος Τριπόλεως – Τριπόλεως,173,1.1,1.1,0.0,Πάροδος Τριπόλεως – Τριπόλεως,173,,survey,medium
+pir-58,piraeus,Τριπόλεως,residential,52.9,east,west,2023,5.0,5.0,1.0,1.0,0.5,Χειμάρρας – Αγίας Μαρίνας,173,1.3,1.3,0.5,Χειμάρρας – Αγίας Μαρίνας,173,,survey,medium
+pir-59,piraeus,Αγίας Μαρίνας,residential,21.5,south-east,north-west,2023,6.5,6.5,2.2,2.2,0.0,Τριπόλεως – Πλούτωνος,174,1.7,1.7,0.0,Τριπόλεως – Πλούτωνος,174,,survey,medium
+pir-60,piraeus,Πλούτωνος,residential,72.4,north-east,south-west,2023,5.0,5.0,1.7,1.7,0.5,Αγίας Μαρίνας – Αγχιάλου,174,1.7,1.7,0.0,Αγίας Μαρίνας – Αγχιάλου,174,,survey,medium
+pir-61,piraeus,Πλούτωνος,residential,36.5,north-east,south-west,2023,4.7,4.7,1.6,1.6,0.0,Αγχιάλου – Πλούτωνος,175,0.0,1.5,0.0,Αγχιάλου – Πλούτωνος,174,,survey,medium
+pir-62,piraeus,Πλούτωνος,residential,29.5,north-east,south-west,2023,5.0,5.0,1.6,1.6,0.0,Πλούτωνος – Ξενοκράτους,175,1.7,1.7,0.0,Πλούτωνος – Ξενοκράτους,175,,survey,medium
+pir-63,piraeus,Ξενοκράτους,residential,61.1,west,east,2023,5.5,5.5,1.6,1.6,0.0,Πανόρμου – Πλούτωνος,175,1.8,1.8,0.8,Πανόρμου – Πλούτωνος,175,,survey,medium
+pir-64,piraeus,Πανόρμου,residential,22.7,north,south,2023,4.8,4.8,,,,,,2.9,2.9,0.0,Ξενοκράτους – Δηλαβέρη,176,,survey,medium
+pir-65,piraeus,Μακεδονίας,residential,105.1,south-east,north-west,2023,6.8,6.8,3.5,3.5,1.6,Δηλαβέρη – Δαβάκη Πίνδου,176,1.1,1.8,0.0,Δηλαβέρη – Δαβάκη Πίνδου,176,,survey,medium
+pir-66,piraeus,Δαβάκη Πίνδου,residential,34.5,east,west,2023,2.8,2.8,0.5,1.0,0.0,Μακεδονίας – Ταγματάρχου Μαντούβαλου,177,1.1,1.1,0.0,Μακεδονίας – Ταγματάρχου Μαντούβαλου,177,,survey,medium
+pir-67,piraeus,Δαβάκη Πίνδου,residential,153.4,east,west,2023,5.0,5.0,0.7,1.5,0.0,Ταγματάρχου Μαντούβαλου – Παλαμηδίου,177,1.1,1.1,0.0,Ταγματάρχου Μαντούβαλου – Παλαμηδίου,177,,survey,medium
+pir-68,piraeus,Παλαμηδίου,tertiary,45.0,south,north,2023,10.0,10.0,2.1,2.1,2.1,Ρετσίνα – Δαβάκη Πίνδου,178,3.1,3.1,2.5,Ρετσίνα – Δαβάκη Πίνδου,178,,survey,medium
+pir-69,piraeus,Μεθώνης,residential,100.4,south,north,2023,3.5,5.0,0.0,1.5,0.0,Ρετσίνα – Δαφνίου,179,0.0,0.0,,Ρετσίνα – Δαφνίου,179,,survey,medium
+pir-70,piraeus,Δαφνίου,residential,127.8,east,west,2023,5.5,5.5,0.7,0.7,0.0,Μεθώνης – Καλαβρύτων,180,0.7,0.7,0.0,Μεθώνης – Καλαβρύτων,179,,survey,medium
+pir-71,piraeus,Δαφνίου,residential,79.4,east,west,2023,5.2,5.2,1.1,1.1,0.0,Καλαβρύτων – Παπαστράτου,180,0.7,0.7,0.0,Καλαβρύτων – Παπαστράτου,180,,survey,medium
+pir-72,piraeus,Δαφνίου,residential,82.9,east,west,2023,6.0,6.0,0.0,0.0,,Παπαστράτου – Γραβιάς,180,0.7,0.7,0.0,Παπαστράτου – Γραβιάς,180,,survey,medium
