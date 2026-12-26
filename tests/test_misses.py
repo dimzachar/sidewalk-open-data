@@ -37,6 +37,10 @@ def test_a_search_with_no_result_counts_once_and_without_its_text(counting):
     page.wait_for_timeout(500)
     assert counted(page) == [{'kind': 'search', 'place': 'agios-nikolaos'}] and 'wrtzp' not in ''.join(page.sent).lower()
 
+def test_a_search_on_the_start_page_counts_for_no_town(counting):
+    page = counting(town=''); page.fill('#town', 'Qwrtzp'); page.press('#town', 'Tab')
+    assert counted(page) == [{'kind': 'search', 'place': 'greece'}]
+
 def test_a_visitor_who_only_stops_typing_is_counted(counting):
     page = counting(); page.fill('#town', 'Qwrtzp')
     assert counted(page) == [{'kind': 'search', 'place': 'agios-nikolaos'}]

@@ -5,7 +5,7 @@ import { read, reply } from "./visitors.ts";
 /** The places each kind may name. Only a name from these lists is ever stored, so no typed text can get in. */
 const known = new Map([
 	["town", new Set<string>(places.municipalities)],
-	["search", new Set<string>(places.towns)],
+	["search", new Set<string>([...places.towns, "greece"])], // "greece" is the start page, where no town is open,
 	["route", new Set<string>(places.towns)],
 ]);
 

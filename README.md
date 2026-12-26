@@ -49,7 +49,7 @@ The database `sidewalk-reports` holds:
 
 - `reports`: "Report a wrong width" messages from visitors. No name, address or IP address is stored. A report is a lead, not a source: a width changes only when a source for it is recorded.
 - `faults`: errors in the page or the Worker, one row per fault per day with a count.
-- `misses`: what visitors looked for in vain, as one total a day for each kind and place: a `town` that is not on the map, a `search` that found nothing, a `route` that no mapped street allows. Only names from the site's own lists are stored (`worker/misses.ts`), never what was typed and nothing about the visitor. A visit counts each thing once. Towns are recognised when they are in `data/inventory/`.
+- `misses`: what visitors looked for in vain, as one total a day for each kind and place: a `town` that is not on the map, a `search` that found nothing (under `greece` when no town was open), a `route` that no mapped street allows. Only names from the site's own lists are stored (`worker/misses.ts`), never what was typed and nothing about the visitor. A visit counts each thing once. Towns are recognised when they are in `data/inventory/`.
 - `checks`: every night, whether the municipality's layers have a new number of features and whether the source pages are still online. A new `changed_at` means there is newer data to fetch.
 
 Each night GitHub also prints the new reports, recent faults, changed checks and the week's misses in its log, encrypted because that log is public (`scripts/signals.sh`).
@@ -89,6 +89,8 @@ Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_
 ## Fast on a phone
 
 Most visitors have a phone and a mobile connection, so the page fetches only the town that is opened. `tests/test_speed.py` fails when the first download grows past its limits.
+
+A first visit to the address without a town starts on the map of Greece, with the search and no streets. The page keeps the town that was opened last in the browser (`localStorage`, never sent) and starts there the next time. A link to a town, a street or a route comes before both. While no town is open, `area` in `site/index.html` is `null` and the page has the class `start`. In tests, `visit()` opens Agios Nikolaos by its link, and `visit(town='')` the start page.
 
 Scripts that only towns with a file of their own need, `priority.js` and `brief.js`, come with the first such town, and so do the words of `brief.js`.
 
