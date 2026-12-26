@@ -1,10 +1,12 @@
-# Agios Nikolaos street and sidewalk widths
+# Street and sidewalk widths: Agios Nikolaos, Elounda and Athens
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which.
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens).
 
 | Path | What it is |
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
+| `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
+| `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
 | `data/published_widths.json` | Exact figures found in text sources, with links. Edit this to add figures, with each title, extent and note also in Greek (`_el`) |
 | `data/osm_tags.json` | OpenStreetMap lane, sidewalk and width tags used |
@@ -49,6 +51,8 @@ Each night GitHub also prints the new reports, recent faults and changed checks 
 
 ## Rebuilding the dataset
 
+For Athens, see the usage at the top of `scripts/build_athens.py`. For Agios Nikolaos and Elounda:
+
 Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py`, `add_priority.py` and `add_plan_comparison.py` download the municipal layers themselves. `fetch_access.py` makes `access.geojson` and can be run on its own at any time.
 
 ## Reading another study
@@ -72,7 +76,7 @@ Tried on 2026-12-26:
 | Agioi Anargyroi-Kamatero, stage 2, road widths (a picture) | Part of the map: 31.2 of the 42.1 km in the study's own table. See below |
 | Agioi Anargyroi-Kamatero, stage 2, sidewalk widths (a picture) | Refused |
 
-Only Agios Nikolaos and Elounda are on the map. Another town is a new data source, and its terms need checking first.
+None of the other studies in this table is on the map. Another town is a new data source, and its terms need checking first.
 
 A street map that is a picture can be read in part. Someone has to set it up first: save the picture, look up the pixel of each legend sample in it, and write those in a settings file.
 
@@ -133,6 +137,22 @@ Slope is left out. OpenStreetMap gives a percentage on three paths only, and the
 
 The page scores a stretch as `need_level` plus 2 for a school, 2 for a health service, 1 for a bus stop and 1 for a main road. A stretch with `need_level` 0 scores 0. A street's score is the average over its judged length, and streets with under 100 m judged are not listed. These points are a choice made for this map, not an official method, and a score of 0 does not mean a street meets the 1.50 m clear-passage rule.
 
+## Athens
+
+`scripts/build_athens.py` makes one record per street stretch, 16,727 in all, from [Walkable Athens](https://walkable.cityofathens.gr/), the walkability survey that NTUA made for the Municipality of Athens. The images were assessed in 2022 and the project finished in March 2024. It covers the whole municipality, about 1,013 km of streets.
+
+- `survey_sidewalk_*_class_m`: `none`, `<1.0`, `1.0-2.0` or `>2.0`. The survey judged the mean width of each block side by how many people fit side by side, so the limits are approximate. `1.0-2.0` says nothing about 1.5 m.
+- `survey_road_width_m`: mean road width in metres from kerb to kerb, nearly always a whole number. A central island is not taken off. It is the mean of the survey's whole line, also where a line longer than 120 m is cut at its junctions here (ids like `ath-1787.3`).
+- `road_class`: the survey's kind of street. `more_lanes` is what it calls more than three lanes; the page says more than two, because the survey has no class for exactly three.
+- `district`, `neighbourhood`: the survey's own. A street name is the OpenStreetMap name beside at least 60% of the stretch.
+- The survey describes sides of blocks. A side of a street has a class when block sides run along at least half of it and 60% of their length agrees. Otherwise it is blank. Pedestrian streets and steps get no sidewalk class.
+- `clear_passage_m` is empty here too. The survey notes obstacles, but does not measure the space between them.
+- The project's strategy reports 1,918 km of sidewalk. The same lines measure 1,509 km on the ground, and 1,917 km on the web map projection they are stored in, which stretches lengths by 27% at this latitude. Shares are not affected.
+
+On the page, `data/towns.json` says that Athens has only the sidewalk and road views. The browser loads one municipal district at a time. The survey also holds crossings, kerb ramps and sidewalk condition, which are not used yet.
+
+The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
+
 ## Town summaries and printing
 
 "Summary to quote or print" gives a few figures for each town. "Print this street" prints one street with every stretch.
@@ -166,6 +186,8 @@ The geoportal's own width fields (`platos_odou`, `platos_pezodromoy`) are empty.
 The dataset is under the [Open Database License](LICENSE-DATA.txt), because it is derived from OpenStreetMap. If you use it, credit the sources below. Leaflet, in `site/vendor/leaflet`, keeps its own BSD licence.
 
 Width classes: Municipality of Agios Nikolaos, sustainable mobility plan, deliverable 2, drawings X.6.1, X.6.2, X.7.1 and X.7.2.
+
+Athens widths and street lines: Walkable Athens, Municipality of Athens and National Technical University of Athens (NTUA), 2024.
 
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
 

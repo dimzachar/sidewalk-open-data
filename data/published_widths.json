@@ -1,5 +1,11 @@
 {
  "sources": {
+  "athens": {
+   "title": "Walkable Athens, survey by NTUA for the Municipality of Athens",
+   "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων",
+   "url": "https://walkable.cityofathens.gr/",
+   "published": "2024-03"
+  },
   "plastira": {
    "title": "Plastira street redevelopment study, as published by CNA",
    "title_el": "Μελέτη ανάπλασης της οδού Πλαστήρα, όπως δημοσιεύτηκε από το CNA",

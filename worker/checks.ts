@@ -14,6 +14,7 @@ export const LAYERS = [
 /** Pages the map sends its readers to. */
 export const PAGES = {
 	"mobility plan": "https://www.agiosnikolaos.gr/svak-agiou-nikolaou/",
+	"Walkable Athens": "https://walkable.cityofathens.gr/",
 	"NTUA thesis": "https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323",
 };
 
