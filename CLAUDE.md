@@ -10,13 +10,13 @@ Read `README.md` first: it explains the data, the sources and how changes go onl
 - Nothing says a street meets the 1.50 m clear passage rule, because no source measures clear passage along a whole street. The Piraeus plan measures the width left at obstacles: a reading under 1.50 m shows a problem, and a wider one proves nothing.
 - The MCP server (`worker/mcp.ts`) is public. It reads only the published files, and keeps suggested widths in `suggested`, apart from the data.
 
-A new town needs an entry in `data/open_data.json`, and a new width column a line in `scripts/build_open_data.py`: the build stops without them. Never rename or remove a column under `/data/v1/`.
+A new town gets files of its own and changes no shared one: see "Adding a town" in `README.md`. A new width column needs a line in `scripts/build_open_data.py`: the build stops without them. Never rename or remove a column under `/data/v1/`.
 
 A new width column needs its own source test. Do not loosen a test to make a change pass.
 
 ## Text on the page
 
-The page is in Greek and English. Every text is in `site/text.json`, never in `site/index.html`. HTML asks for it with `data-t="key"`, scripts with `T('key', {n: 3})`. Write both languages, with the same figures. `tests/test_text.py` finds what is missing.
+The page is in Greek and English. Every text is in `site/text.json`, or in `data/towns/<town>.json` when it is about one town, never in `site/index.html`. HTML asks for it with `data-t="key"`, scripts with `T('key', {n: 3})`. Write both languages, with the same figures. `tests/test_text.py` finds what is missing.
 
 - Greek terms: πεζοδρόμιο, οδόστρωμα, αποτύπωση (survey). Clear passage is always ελεύθερη ζώνη όδευσης, never the width of the sidewalk.
 - A new value in the data that the page shows, such as a surface, needs its own text.

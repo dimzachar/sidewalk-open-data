@@ -1,6 +1,7 @@
 """The data rules for the towns whose widths come only from the city plan: planned, never as the street is today."""
 from conftest import choose
 import csv, json, struct, sys, zipfile
+import town_files
 from pathlib import Path
 import pytest
 from shapely.geometry import LineString, Polygon
@@ -19,7 +20,7 @@ bad = lambda town, test: [p['id'] for p in ROWS[town] if not test(p)][:10]
 towns = pytest.mark.parametrize('town', build.TOWNS)
 
 def test_every_town_with_planned_widths_only_is_built_by_the_script():
-    listed = json.loads((ROOT / 'data/towns.json').read_text(encoding='utf8'))
+    listed = town_files.towns(ROOT / 'data')
     assert {t for t, v in listed.items() if v['views'] == ['plan']} == set(build.TOWNS)
 
 @towns
@@ -127,7 +128,7 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
     assert 'City plan, planned' in card and 'sidewalks included' in card and ('This map has no current road or sidewalk width' if town in NOT_HELD else 'No current road or sidewalk width found') in card
     assert 'survey' not in card.lower() and 'Difference' not in card
     assert page.locator(f'#card a[href$="{source}"]').count() == 1 and page.locator('#card a[href*="dimosagn"]').count() == 0
-    if json.loads((ROOT / 'data/towns.json').read_text(encoding='utf8'))[town]['about'] == 'planned':       # what it says about the source is about this town alone
+    if town_files.towns(ROOT / 'data')[town]['about'] == 'planned':       # what it says about the source is about this town alone
         about = page.locator('#about-planned')
         assert about.locator(f'a[href$="{source}"]').count() == 1 and name in about.inner_text() and '{' not in about.inner_text() + page.inner_text('#credits')
         assert not [n for t, n, _ in PLACES if t != town and n in about.inner_text()]

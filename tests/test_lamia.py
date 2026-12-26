@@ -1,6 +1,7 @@
 """Lamia: the classes of the accessibility plan on the right side of each street, and nothing the plan does not say."""
 from conftest import choose
 import csv, json
+import town_files
 from collections import Counter
 from pathlib import Path
 import pytest
@@ -11,7 +12,7 @@ ROOT = Path(__file__).parent.parent
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('lamia.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
-TOWN = load('towns.json')['lamia']
+TOWN = town_files.towns(ROOT / 'data')['lamia']
 WALKS = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
 bad = lambda test: [p['id'] for p in ROWS if not test(p)][:10]
 
@@ -41,7 +42,7 @@ def test_the_plan_gives_sidewalk_classes_and_no_other_width():
     assert not bad(lambda p: all(p[k] in (None, 'none', '<1.5', '1.5-2.1', '2.1-3.0', '>3.0') for k in WALKS))
     assert not bad(lambda p: p['clear_passage_m'] is None and p['best_evidence'] == 'survey')
     assert not bad(lambda p: bool(p['survey_pedestrian_street']) != any(p[k] for k in WALKS))       # one or the other, never both
-    source = load('published_widths.json')['sources'][TOWN['source']]
+    source = town_files.published(ROOT / 'data')['sources'][TOWN['source']]
     assert source['url'].startswith('https://www.lamia.gr/') and '152' in source['title']
 
 def test_the_lengths_are_those_drawn_on_the_map():

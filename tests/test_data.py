@@ -1,12 +1,13 @@
 """The project's data rules. A width without a source, or two kinds of width mixed together, must not be published."""
 import csv, json, re
+import town_files
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('segments.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
-PUBLISHED = load('published_widths.json')
+PUBLISHED = town_files.published(ROOT / 'data')
 THESIS = {s['segment']: s for s in load('thesis_2009.json')['sections']}
 PARTS = ('road_width', 'sidewalk_left', 'sidewalk_right', 'plan_line_width')
 ROAD_CLASSES = {'<5.5', '5.5-7.5', '7.5-11', '>11'}
@@ -178,7 +179,7 @@ def test_clear_passage_is_never_filled_in():
     assert not bad(lambda p: 'clear_passage_m' in p and p['clear_passage_m'] is None)
 
 def test_no_text_claims_the_clear_passage_rule_is_met():
-    texts = [t for both in load('../site/text.json').values() for t in both.values()]
+    texts = [t for both in town_files.texts(ROOT / 'data', ROOT / 'site').values() for t in both.values()]
     texts += [str(v) for p in ROWS for k, v in p.items() if k.endswith('_note') and v]
     texts += [v for x in (*PUBLISHED['widths'], *PUBLISHED['sources'].values()) for k, v in x.items() if k.startswith(('note', 'title', 'extent'))]
     rule = r'clear.passage|1\.50? m rule|ελεύθερη ζώνη|ελεύθερης ζώνης|κανόνα'

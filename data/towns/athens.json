@@ -1,0 +1,184 @@
+{
+ "order": {
+  "list": 3,
+  "title": 1,
+  "described": 1
+ },
+ "described": {
+  "in": "whole",
+  "en": "Athens",
+  "el": "στην Αθήνα"
+ },
+ "map": {
+  "file": "athens",
+  "parts": {
+   "1": [[37.9795, 23.7345], 16],
+   "2": [[37.9625, 23.733], 16],
+   "3": [[37.9765, 23.711], 16],
+   "4": [[37.9985, 23.715], 16],
+   "5": [[38.019, 23.7345], 16],
+   "6": [[38.001, 23.737], 16],
+   "7": [[37.9925, 23.756], 16]
+  },
+  "bounds": [[37.935, 23.67], [38.045, 23.8]],
+  "views": ["walk", "cond", "steps", "road"],
+  "tools": [],
+  "access": "athens-access",
+  "walk_classes": "metre",
+  "about": "athens",
+  "source": "athens",
+  "surveyed": "2022",
+  "download": "athens"
+ },
+ "text": {
+  "area.athens": {
+   "en": "Athens",
+   "el": "Αθήνα"
+  },
+  "part.athens.1": {
+   "en": "1: Plaka, Kolonaki, Exarchia, Koukaki",
+   "el": "1η: Πλάκα, Κολωνάκι, Εξάρχεια, Κουκάκι"
+  },
+  "part.athens.2": {
+   "en": "2: Neos Kosmos, Mets, Gouva",
+   "el": "2η: Νέος Κόσμος, Μετς, Γούβα"
+  },
+  "part.athens.3": {
+   "en": "3: Thiseio, Kerameikos, Metaxourgeio",
+   "el": "3η: Θησείο, Κεραμεικός, Μεταξουργείο"
+  },
+  "part.athens.4": {
+   "en": "4: Kolonos, Sepolia, Akadimia Platonos",
+   "el": "4η: Κολωνός, Σεπόλια, Ακαδημία Πλάτωνος"
+  },
+  "part.athens.5": {
+   "en": "5: Lamprini, Rizoupoli, Treis Gefyres",
+   "el": "5η: Λαμπρινή, Ριζούπολη, Τρεις Γέφυρες"
+  },
+  "part.athens.6": {
+   "en": "6: Kypseli, Plateia Viktorias, Plateia Amerikis",
+   "el": "6η: Κυψέλη, Πλατεία Βικτωρίας, Πλατεία Αμερικής"
+  },
+  "part.athens.7": {
+   "en": "7: Ampelokipoi, Gkyzi, Polygono",
+   "el": "7η: Αμπελόκηποι, Γκύζη, Πολύγωνο"
+  },
+  "headline.athens": {
+   "en": "In district {part} of Athens, {n}% of sidewalks are under 1 m wide or missing",
+   "el": "Στην {part}η κοινότητα της Αθήνας, το {n}% των πεζοδρομίων είναι κάτω από 1 μ. ή λείπει"
+  },
+  "lead.athens": {
+   "en": "Everything here comes from Walkable Athens, the survey that NTUA made for the municipality from street images of 2022. It has sidewalks in three width classes, their condition, crossings, ramps, and road widths in metres.",
+   "el": "Όλα εδώ προέρχονται από το Walkable Athens, την αποτύπωση που έκανε το ΕΜΠ για τον δήμο από εικόνες δρόμων του 2022. Έχει τα πεζοδρόμια σε τρεις κατηγορίες πλάτους, την κατάστασή τους, διαβάσεις, ράμπες και τα πλάτη οδοστρώματος σε μέτρα."
+  },
+  "steps.title.athens": {
+   "en": "Crossings and ramps",
+   "el": "Διαβάσεις και ράμπες"
+  },
+  "few.athens": {
+   "en": "In district {part}, the survey drew {all} places to cross. Where it recorded ramps, {none}% have none at either end. Where it recorded markings, {zebra}% have a clear zebra.",
+   "el": "Στην {part}η κοινότητα, η αποτύπωση σχεδίασε {all} σημεία διέλευσης. Όπου κατέγραψε ράμπες, το {none}% δεν έχει σε καμία άκρη. Όπου κατέγραψε διαγράμμιση, το {zebra}% έχει εμφανή διάβαση."
+  },
+  "steps.unknown.athens": {
+   "en": "<b>What the survey left blank is unknown.</b> A crossing here is any place to cross that the survey drew, with or without a zebra. This view does not show which streets a wheelchair can use, because clear passage and slope were not measured.",
+   "el": "<b>Ό,τι άφησε κενό η αποτύπωση είναι άγνωστο.</b> Διάβαση εδώ είναι κάθε σημείο διέλευσης που σχεδίασε η αποτύπωση, με ή χωρίς λευκή διαγράμμιση. Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν."
+  },
+  "steps.from.athens": {
+   "en": "Read from street images of 2022 by <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>. Later works are not on the map.",
+   "el": "Από εικόνες δρόμων του 2022, από το <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>. Νεότερα έργα δεν υπάρχουν στον χάρτη."
+  },
+  "found.here.athens": {
+   "en": "Crossings and ramps here",
+   "el": "Διαβάσεις και ράμπες εδώ"
+  },
+  "found.none_here.athens": {
+   "en": "No crossing or ramp of the survey was matched to this stretch. That means unknown, not that there is nothing.",
+   "el": "Καμία διάβαση ή ράμπα της αποτύπωσης δεν αντιστοιχίστηκε σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει τίποτα."
+  },
+  "from.athens": {
+   "en": "<b><a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>, Municipality of Athens and NTUA.</b> A survey of every street and block side from 360-degree street images assessed in 2022, finished in March 2024. Its report describes the data as open and meant for new applications. No named licence was found.",
+   "el": "<b><a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>, Δήμος Αθηναίων και ΕΜΠ.</b> Αποτύπωση κάθε δρόμου και κάθε πλευράς οικοδομικού τετραγώνου από πανοραμικές εικόνες 360 μοιρών που αξιολογήθηκαν το 2022. Ολοκληρώθηκε τον Μάρτιο του 2024. Η έκθεσή της περιγράφει τα δεδομένα ως ανοιχτά και κατάλληλα για νέες εφαρμογές. Δεν βρέθηκε κατονομασμένη άδεια."
+  },
+  "from.athens_names": {
+   "en": "<b>Street names</b> come from OpenStreetMap, because the survey has none. No width comes from it.",
+   "el": "<b>Τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap, γιατί η αποτύπωση δεν έχει ονόματα. Κανένα πλάτος δεν προέρχεται από αυτό."
+  },
+  "read.athens_classes": {
+   "en": "<b>Sidewalk classes were judged by eye.</b> The survey sorted them by how many people fit side by side: up to about 1 m, 1 to about 2 m, and over 2 m. A sidewalk of 1–2 m may or may not reach 1.5 m.",
+   "el": "<b>Οι κατηγορίες των πεζοδρομίων εκτιμήθηκαν με το μάτι.</b> Η αποτύπωση τα χώρισε ανάλογα με το πόσα άτομα χωρούν δίπλα δίπλα: έως περίπου 1 μ., από 1 έως περίπου 2 μ. και πάνω από 2 μ. Ένα πεζοδρόμιο 1–2 μ. μπορεί να φτάνει ή να μη φτάνει το 1,5 μ."
+  },
+  "read.athens_sides": {
+   "en": "<b>The survey describes sides of blocks, and this map shows streets.</b> Each block side was matched to the street beside it. Where the block sides along a street disagree, or do not cover half of it, the side stays unknown.",
+   "el": "<b>Η αποτύπωση περιγράφει πλευρές οικοδομικών τετραγώνων, και ο χάρτης δείχνει δρόμους.</b> Κάθε πλευρά αντιστοιχίστηκε στον δρόμο δίπλα της. Όπου οι πλευρές κατά μήκος ενός δρόμου διαφωνούν ή δεν καλύπτουν τον μισό, η πλευρά μένει άγνωστη."
+  },
+  "read.athens_condition": {
+   "en": "<b>Condition, crossings and ramps show 2022.</b> They were judged from street images, not on the spot, and nothing newer was found. A blank in the survey stays unknown here.",
+   "el": "<b>Η κατάσταση, οι διαβάσεις και οι ράμπες δείχνουν το 2022.</b> Κρίθηκαν από εικόνες δρόμων, όχι επιτόπου, και δεν βρέθηκε κάτι νεότερο. Ό,τι είναι κενό στην αποτύπωση μένει άγνωστο εδώ."
+  },
+  "read.athens_ramps": {
+   "en": "<b>The survey contradicts itself on ramps.</b> Its report says that 41% are in good condition. Its own map marks 41% as poor and 59% as good. This map follows the survey’s map: the ramps it marks as poor stand beside poor sidewalks more often, 50% against 30%.",
+   "el": "<b>Η αποτύπωση αντιφάσκει για τις ράμπες.</b> Η έκθεσή της λέει ότι το 41% είναι σε καλή κατάσταση. Ο δικός της χάρτης δείχνει το 41% σε κακή και το 59% σε καλή. Εδώ ακολουθείται ο χάρτης της: οι ράμπες που δείχνει σε κακή κατάσταση είναι συχνότερα δίπλα σε κακά πεζοδρόμια, 50% έναντι 30%."
+  },
+  "read.athens_length": {
+   "en": "<b>Published lengths differ.</b> The project reports 1,918 km of sidewalk. The same lines measure 1,509 km on the ground. The larger figure matches their length on a web map, which stretches distances by 27% at Athens. Shares are not affected.",
+   "el": "<b>Τα δημοσιευμένα μήκη διαφέρουν.</b> Το έργο αναφέρει 1.918 χλμ. πεζοδρομίων. Οι ίδιες γραμμές έχουν μήκος 1.509 χλμ. στο έδαφος. Ο μεγαλύτερος αριθμός ταιριάζει με το μήκος τους σε διαδικτυακό χάρτη, που στην Αθήνα μεγαλώνει τις αποστάσεις κατά 27%. Τα ποσοστά δεν επηρεάζονται."
+  },
+  "read.athens_missing": {
+   "en": "<b>Not on the map for Athens:</b> which streets to fix first, the city plan, and walking routes.",
+   "el": "<b>Δεν υπάρχουν στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.athens": {
+   "en": "Widths and street lines: Walkable Athens, Municipality of Athens and NTUA. Street names: © OpenStreetMap contributors, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a> for the names. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη και γραμμές δρόμων: Walkable Athens, Δήμος Αθηναίων και ΕΜΠ. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, μέσω του Overture Maps, έκδοση 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a> για τα ονόματα. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": ["from.athens", "from.athens_names"],
+  "read": ["read.clear", "read.athens_classes", "read.athens_sides", "read.athens_condition", "read.athens_ramps", "read.athens_length", "read.athens_missing"]
+ },
+ "sources": {
+  "athens": {
+   "title": "Walkable Athens, survey by NTUA for the Municipality of Athens",
+   "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων",
+   "url": "https://walkable.cityofathens.gr/",
+   "published": "2024-03"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The whole Municipality of Athens, not the rest of the city.",
+    "el": "Όλος ο Δήμος Αθηναίων, όχι η υπόλοιπη πόλη."
+   },
+   "licence": null,
+   "terms_url": "https://walkable.cityofathens.gr/",
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The project’s reports describe its data as open, for engineers and researchers to build new applications with. They name no licence.",
+    "el": "Οι εκθέσεις του έργου περιγράφουν τα δεδομένα ως ανοικτά, ώστε μηχανικοί και ερευνητές να φτιάξουν νέες εφαρμογές. Δεν ονομάζουν άδεια."
+   },
+   "credit": {
+    "en": "Widths and street lines: Walkable Athens, Municipality of Athens and National Technical University of Athens (NTUA), 2024. Street names: © OpenStreetMap contributors, through Overture Maps",
+    "el": "Πλάτη και γραμμές δρόμων: Walkable Athens, Δήμος Αθηναίων και Εθνικό Μετσόβιο Πολυτεχνείο (ΕΜΠ), 2024. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, μέσω του Overture Maps"
+   },
+   "openstreetmap": ["names"],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "athens-survey"
+   }
+  },
+  "sources": {
+   "athens-survey": {
+    "from": "athens",
+    "method": {
+     "en": "Judged from street images of 2022. The sidewalk class is how many people fit side by side, on average along the side of a block. The road figure is the mean from kerb to kerb, nearly always a whole number of metres.",
+     "el": "Εκτιμήθηκε από εικόνες δρόμου του 2022. Η κλάση του πεζοδρομίου δείχνει πόσα άτομα χωρούν δίπλα δίπλα, κατά μέσο όρο στην πλευρά του τετραγώνου. Η τιμή του οδοστρώματος είναι ο μέσος όρος από κράσπεδο σε κράσπεδο, σχεδόν πάντα σε ακέραια μέτρα."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Walkable Athens": "https://walkable.cityofathens.gr/"
+ }
+}

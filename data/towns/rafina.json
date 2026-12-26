@@ -1,0 +1,107 @@
+{
+ "order": {
+  "list": 18,
+  "title": 7,
+  "described": 4
+ },
+ "described": {
+  "in": "whole",
+  "en": "Rafina",
+  "el": "στη Ραφήνα"
+ },
+ "map": {
+  "file": "rafina",
+  "start": [[38.0225, 24.006], 16],
+  "bounds": [[37.988, 23.925], [38.048, 24.029]],
+  "views": ["walk"],
+  "tools": [],
+  "walk_classes": "access",
+  "about": "rafina",
+  "source": "rafina",
+  "surveyed": "2021",
+  "download": "rafina"
+ },
+ "text": {
+  "area.rafina": {
+   "en": "Rafina",
+   "el": "Ραφήνα"
+  },
+  "headline.rafina": {
+   "en": "In Rafina and Pikermi, {n}% of sidewalks are under 1.5 m wide or missing",
+   "el": "Στη Ραφήνα και το Πικέρμι, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.rafina": {
+   "en": "The widths come from a map in the municipality’s mobility plan of September 2021. It gives sidewalk widths in classes, and no road widths. The map is a picture, so some streets could not be read and are unknown.",
+   "el": "Τα πλάτη προέρχονται από χάρτη του ΣΒΑΚ του δήμου, Σεπτέμβριος 2021. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα, γι’ αυτό μερικοί δρόμοι δεν μπόρεσαν να διαβαστούν και είναι άγνωστοι."
+  },
+  "from.rafina": {
+   "en": "<b><a href=\"https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf\">Mobility plan, Municipality of Rafina-Pikermi</a>, chapter 8, September 2021.</b> The map on PDF page 7 shows the sidewalk width class of each side of a street in Rafina and Pikermi. By VMC Techniki for the municipality. The site offers its content under <a href=\"https://rafina-pikermi.gr/oroi-chrisis/\">CC BY 3.0</a>.",
+   "el": "<b><a href=\"https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf\">ΣΒΑΚ, Δήμος Ραφήνας - Πικερμίου</a>, κεφάλαιο 8, Σεπτέμβριος 2021.</b> Ο χάρτης στη σελίδα 7 του PDF δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά του δρόμου, στη Ραφήνα και το Πικέρμι. Από τη VMC Τεχνική για τον δήμο. Ο ιστότοπος διαθέτει το περιεχόμενό του με άδεια <a href=\"https://rafina-pikermi.gr/oroi-chrisis/\">CC BY 3.0</a>."
+  },
+  "read.rafina_picture": {
+   "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On test maps drawn the same way, where the answer was known, about 97% of the readings were right. Here 79% of the street sides could be read. The rest are unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 97% των αναγνώσεων ήταν σωστό. Εδώ διαβάστηκε το 79% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
+  },
+  "read.rafina_shares": {
+   "en": "<b>The plan’s own shares differ from these.</b> It counts 53% of the network with no sidewalk, 34% under 1.5 m and 12% wider. The lengths read here give 65%, 26% and 9%. The streets that could not be read do not explain it. Counting only the coloured lines in the plan’s picture, without our streets, gives about 70% with no sidewalk. So the plan’s table does not match its own map, and the plan does not say how it counted. Among the streets that have a sidewalk, the two agree more closely.",
+   "el": "<b>Τα ποσοστά του ίδιου του σχεδίου διαφέρουν από αυτά.</b> Μετρά 53% του δικτύου χωρίς πεζοδρόμιο, 34% κάτω από 1,5 μ. και 12% φαρδύτερα. Τα μήκη που διαβάστηκαν εδώ δίνουν 65%, 26% και 9%. Οι δρόμοι που δεν διαβάστηκαν δεν εξηγούν τη διαφορά. Αν μετρηθούν μόνο οι χρωματιστές γραμμές της εικόνας του σχεδίου, χωρίς τους δικούς μας δρόμους, περίπου το 70% δεν έχει πεζοδρόμιο. Άρα ο πίνακας του σχεδίου δεν ταιριάζει με τον δικό του χάρτη, και το σχέδιο δεν λέει πώς μέτρησε. Στους δρόμους που έχουν πεζοδρόμιο, τα δύο συμφωνούν περισσότερο."
+  },
+  "read.rafina_missing": {
+   "en": "<b>Unknown for Rafina and Pikermi:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για τη Ραφήνα και το Πικέρμι:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.rafina": {
+   "en": "Widths: Municipality of Rafina-Pikermi, mobility plan, 2021, by VMC Techniki, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, 2021, από τη VMC Τεχνική, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": ["from.rafina", "from.osm_streets"],
+  "read": ["read.clear", "read.rafina_picture", "read.rafina_shares", "read.rafina_missing"]
+ },
+ "sources": {
+  "rafina": {
+   "title": "Mobility plan of the Municipality of Rafina-Pikermi, chapter 8, map on PDF page 7",
+   "title_el": "ΣΒΑΚ Δήμου Ραφήνας - Πικερμίου, κεφάλαιο 8, χάρτης στη σελίδα 7 του PDF",
+   "url": "https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf",
+   "published": "2021-09"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Rafina and Pikermi. Sidewalks only, no road widths. Streets that could not be read on the plan’s map are unknown.",
+    "el": "Ραφήνα και Πικέρμι. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος. Οι δρόμοι που δεν μπόρεσαν να διαβαστούν στον χάρτη του σχεδίου είναι άγνωστοι."
+   },
+   "licence": "CC-BY-3.0-GR",
+   "terms_url": "https://rafina-pikermi.gr/oroi-chrisis/",
+   "commercial_use": "yes",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The municipality offers the content of its site under CC BY 3.0. Name it as the source and say that the widths were changed: they were read from a map and joined to streets.",
+    "el": "Ο δήμος διαθέτει το περιεχόμενο του ιστοτόπου του με άδεια CC BY 3.0. Αναφέρετε τον δήμο ως πηγή και ότι τα πλάτη άλλαξαν: διαβάστηκαν από χάρτη και ενώθηκαν με δρόμους."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Rafina-Pikermi, mobility plan, chapter 8, September 2021, by VMC Techniki. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, κεφάλαιο 8, Σεπτέμβριος 2021, VMC Techniki. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": ["lines", "names"],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "rafina-survey"
+   }
+  },
+  "sources": {
+   "rafina-survey": {
+    "from": "rafina",
+    "method": {
+     "en": "Width classes read by program from the plan’s map, which is a picture. About 97% of the readings were right on test maps with known answers. A side that could not be read is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Περίπου το 97% των αναγνώσεων ήταν σωστό σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Rafina mobility plan": "https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf"
+ }
+}

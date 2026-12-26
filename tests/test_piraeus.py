@@ -1,6 +1,7 @@
 """Piraeus: the plan's own readings on the blocks it inspected, and a page that never turns them into more than that."""
 from conftest import choose
 import csv, json
+import town_files
 from pathlib import Path
 import pytest
 from test_map import colours, english, ready
@@ -11,7 +12,7 @@ table = lambda n: list(csv.DictReader(open(ROOT / 'data' / n, encoding='utf-8-si
 FEATURES = load('piraeus.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
 READ = table('piraeus_readings.csv')
-TOWN = load('towns.json')['piraeus']
+TOWN = town_files.towns(ROOT / 'data')['piraeus']
 SIDES = ('left', 'right')
 number = lambda s: float(s) if s else None
 key = lambda r: (int(r['page']), r['street'], f"{r['start']} – {r['end']}")
@@ -41,7 +42,7 @@ def test_every_width_is_a_reading_in_the_plan_for_that_block():
     assert len(printed - used) <= 3                 # the rows whose block could not be placed
     assert {k for p in ROWS for k in p if k.endswith('_m')} == {'length_m', 'clear_passage_m', 'survey_road_width_min_m', 'survey_road_width_max_m',
         *(f'survey_{n}_m' for k in SIDES for n in (f'sidewalk_{k}_min', f'sidewalk_{k}_max', f'at_obstacles_{k}'))}
-    assert load('published_widths.json')['sources'][TOWN['source']]['url'].startswith('https://piraeus.gov.gr/')
+    assert town_files.published(ROOT / 'data')['sources'][TOWN['source']]['url'].startswith('https://piraeus.gov.gr/')
 
 def test_a_width_at_an_obstacle_is_only_there_when_the_plan_gives_one():
     for r in READ:

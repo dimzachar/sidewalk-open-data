@@ -1,0 +1,116 @@
+{
+ "order": {
+  "list": 5,
+  "title": 2,
+  "described": 2
+ },
+ "described": {
+  "in": "whole",
+  "en": "Thessaloniki",
+  "el": "στη Θεσσαλονίκη"
+ },
+ "map": {
+  "file": "thessaloniki",
+  "start": [[40.633, 22.944], 16],
+  "bounds": [[40.57, 22.88], [40.67, 23.01]],
+  "views": ["walk", "road"],
+  "tools": [],
+  "walk_classes": "outline",
+  "about": "thessaloniki",
+  "source": "thessaloniki",
+  "download": "thessaloniki"
+ },
+ "text": {
+  "area.thessaloniki": {
+   "en": "Thessaloniki",
+   "el": "Θεσσαλονίκη"
+  },
+  "headline.thessaloniki": {
+   "en": "In Thessaloniki, {n}% of the sidewalks that could be measured are under 1.5 m wide",
+   "el": "Στη Θεσσαλονίκη, το {n}% των πεζοδρομίων που μπόρεσαν να μετρηθούν έχει πλάτος κάτω από 1,5 μ."
+  },
+  "lead.thessaloniki": {
+   "en": "The widths were measured for this map on the municipality’s topographic base map, which draws the kerbs, walls and buildings. They are not a survey of widths, and the base map gives no date. More than half of the sidewalks are unknown.",
+   "el": "Τα πλάτη μετρήθηκαν για αυτόν τον χάρτη πάνω στο τοπογραφικό υπόβαθρο του δήμου, που σχεδιάζει τα κράσπεδα, τους τοίχους και τα κτίρια. Δεν είναι αποτύπωση πλατών, και το υπόβαθρο δεν δίνει ημερομηνία. Περισσότερα από τα μισά πεζοδρόμια είναι άγνωστα."
+  },
+  "from.thessaloniki": {
+   "en": "<b><a href=\"https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb\">Indicative topographic base map</a>, Municipality of Thessaloniki.</b> Its geospatial department offers it for reuse with credit, under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. It has no width numbers and does not say when it was surveyed.",
+   "el": "<b><a href=\"https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb\">Ενδεικτικό τοπογραφικό υπόβαθρο</a>, Δήμος Θεσσαλονίκης.</b> Το Τμήμα Γεωχωρικών Πληροφοριών του δήμου το διαθέτει για επανάχρηση με αναφορά στην πηγή, με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δεν περιέχει αριθμούς πλατών και δεν λέει πότε έγινε η αποτύπωσή του."
+  },
+  "from.thessaloniki_streets": {
+   "en": "<b>Street lines, names and types</b> come from OpenStreetMap. No width comes from it.",
+   "el": "<b>Οι γραμμές, τα ονόματα και τα είδη των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."
+  },
+  "from.thessaloniki_nothing": {
+   "en": "Looked for without result: no published survey of sidewalk or road widths was found for the municipality, so these measurements could not be checked against one.",
+   "el": "Αναζητήθηκε χωρίς αποτέλεσμα: δεν βρέθηκε δημοσιευμένη αποτύπωση με πλάτη πεζοδρομίων ή οδοστρώματος για τον δήμο, άρα οι μετρήσεις δεν μπόρεσαν να ελεγχθούν με βάση κάποια."
+  },
+  "read.thessaloniki_measured": {
+   "en": "<b>How it was measured.</b> Every 4 m along a street: the road from kerb to kerb, and each sidewalk from the kerb to the first wall, fence or building. The width shown is the middle value.",
+   "el": "<b>Πώς μετρήθηκε.</b> Ανά 4 μ. κατά μήκος του δρόμου: το οδόστρωμα από κράσπεδο σε κράσπεδο, και κάθε πεζοδρόμιο από το κράσπεδο ως τον πρώτο τοίχο, περίφραξη ή κτίριο. Το πλάτος που φαίνεται είναι η διάμεσος."
+  },
+  "read.thessaloniki_yards": {
+   "en": "<b>Some widths may include an open front yard.</b> Where the base map draws no wall in front of a building, the property line is not visible. Buildings set back behind a neighbouring wall were left out, and so was anything over 6 m, but some may remain.",
+   "el": "<b>Κάποια πλάτη μπορεί να περιλαμβάνουν ανοιχτή πρασιά.</b> Όπου το υπόβαθρο δεν σχεδιάζει τοίχο μπροστά από ένα κτίριο, το όριο της ιδιοκτησίας δεν φαίνεται. Τα κτίρια που βρίσκονται πιο πίσω από έναν γειτονικό τοίχο εξαιρέθηκαν, όπως και ό,τι ξεπερνά τα 6 μ., αλλά μπορεί να έχουν μείνει κάποια."
+  },
+  "read.thessaloniki_blank": {
+   "en": "<b>A side without a width is unknown.</b> The kerb may be missing from the base map, a planted bed or square may lie behind it, or the readings may disagree. It does not mean that there is no sidewalk.",
+   "el": "<b>Μια πλευρά χωρίς πλάτος είναι άγνωστη.</b> Μπορεί να λείπει το κράσπεδο από το υπόβαθρο, να υπάρχει πίσω του παρτέρι ή πλατεία, ή οι μετρήσεις να διαφωνούν. Δεν σημαίνει ότι δεν υπάρχει πεζοδρόμιο."
+  },
+  "read.thessaloniki_missing": {
+   "en": "<b>Not on the map yet for Thessaloniki:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes. Neighbouring municipalities are not included.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τη Θεσσαλονίκη:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια. Οι γειτονικοί δήμοι δεν περιλαμβάνονται."
+  },
+  "take.credits.thessaloniki": {
+   "en": "Widths: measured from the topographic base map of the Municipality of Thessaloniki, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: μετρήθηκαν από το τοπογραφικό υπόβαθρο του Δήμου Θεσσαλονίκης, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": ["from.thessaloniki", "from.thessaloniki_streets", "from.thessaloniki_nothing"],
+  "read": ["read.clear", "read.thessaloniki_measured", "read.thessaloniki_yards", "read.thessaloniki_blank", "read.thessaloniki_missing"],
+  "small": ["from.thessaloniki_nothing"]
+ },
+ "sources": {
+  "thessaloniki": {
+   "title": "Indicative topographic base map, Municipality of Thessaloniki",
+   "title_el": "Ενδεικτικό τοπογραφικό υπόβαθρο, Δήμος Θεσσαλονίκης",
+   "url": "https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb",
+   "published": "2026-03-04"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The whole Municipality of Thessaloniki, without its neighbours. More than half of the sidewalks are unknown.",
+    "el": "Όλος ο Δήμος Θεσσαλονίκης, χωρίς τους γειτονικούς δήμους. Περισσότερα από τα μισά πεζοδρόμια είναι άγνωστα."
+   },
+   "licence": "CC-BY-4.0",
+   "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+   "commercial_use": "yes",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The topographic base map is under Creative Commons Attribution 4.0. The widths were measured on it, which is a change to the original.",
+    "el": "Το τοπογραφικό υπόβαθρο διατίθεται με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Τα πλάτη μετρήθηκαν πάνω σε αυτό, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
+   },
+   "credit": {
+    "en": "Widths: measured on the topographic base map of the Municipality of Thessaloniki. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν στο τοπογραφικό υπόβαθρο του Δήμου Θεσσαλονίκης. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": ["lines", "names"],
+   "in_combined_file": true,
+   "sources": {
+    "outline": "thessaloniki-basemap"
+   }
+  },
+  "sources": {
+   "thessaloniki-basemap": {
+    "from": "thessaloniki",
+    "method": {
+     "en": "Measured for this dataset every 4 m on the kerbs, walls and buildings of the base map: roads from kerb to kerb, sidewalks from the kerb to the first wall, fence or building. The figure is the middle reading. The base map is undated. Where no wall is drawn, a sidewalk may include an open front yard.",
+     "el": "Μετρήθηκε για αυτά τα δεδομένα ανά 4 μ., στα κράσπεδα, τους τοίχους και τα κτίρια του υποβάθρου: το οδόστρωμα από κράσπεδο σε κράσπεδο, τα πεζοδρόμια από το κράσπεδο ως τον πρώτο τοίχο, περίφραξη ή κτίριο. Η τιμή είναι η μεσαία μέτρηση. Το υπόβαθρο δεν έχει ημερομηνία. Όπου δεν σχεδιάζεται τοίχος, ένα πεζοδρόμιο μπορεί να περιλαμβάνει ανοιχτή πρασιά."
+    }
+   }
+  }
+ }
+}

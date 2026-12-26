@@ -1,0 +1,106 @@
+{
+ "order": {
+  "list": 4,
+  "title": 6,
+  "described": 6
+ },
+ "described": {
+  "in": "part",
+  "en": "Chalandri",
+  "el": "του Χαλανδρίου"
+ },
+ "map": {
+  "file": "chalandri",
+  "start": [[38.0143, 23.7955], 16],
+  "bounds": [[37.995, 23.77], [38.035, 23.82]],
+  "views": ["walk"],
+  "tools": [],
+  "walk_classes": "outline",
+  "about": "chalandri",
+  "layer": "https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+  "download": "chalandri"
+ },
+ "text": {
+  "area.chalandri": {
+   "en": "Chalandri",
+   "el": "Χαλάνδρι"
+  },
+  "headline.chalandri": {
+   "en": "In Kato Chalandri, {n}% of mapped sidewalks are usually under 1.5 m wide",
+   "el": "Στο Κάτω Χαλάνδρι, το {n}% των πεζοδρομίων που χαρτογραφήθηκαν έχει συνήθως πλάτος κάτω από 1,5 μ."
+  },
+  "lead.chalandri": {
+   "en": "Only 53 city blocks of Kato Chalandri are on this map. The centre and the rest of the municipality are unknown. The widths are measured across the sidewalk outlines in the municipality’s map system, which gives no survey date.",
+   "el": "Στον χάρτη υπάρχουν μόνο 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου. Το κέντρο και ο υπόλοιπος δήμος είναι άγνωστα. Τα πλάτη μετρήθηκαν πάνω στα περιγράμματα των πεζοδρομίων στο σύστημα χαρτών του δήμου, που δεν δίνει ημερομηνία αποτύπωσης."
+  },
+  "from.chalandri": {
+   "en": "<b>Walkability layer (Βαδισιμότητα), <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">map server of the Municipality of Chalandri</a>.</b> Made in a municipal project within URBACT Hydro-Heritage Cities. It gives no survey date and does not say how the outlines were drawn. The national catalogue offers this map server under CC BY 4.0, but has no entry of its own for this layer.",
+   "el": "<b>Επίπεδο «Βαδισιμότητα», <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">υπηρεσία χαρτών του Δήμου Χαλανδρίου</a>.</b> Έγινε σε έργο του δήμου στο πλαίσιο του URBACT Hydro-Heritage Cities. Δεν δίνει ημερομηνία αποτύπωσης ούτε λέει πώς σχεδιάστηκαν τα περιγράμματα. Ο εθνικός κατάλογος διαθέτει αυτή την υπηρεσία χαρτών με άδεια CC BY 4.0, αλλά δεν έχει ξεχωριστή καταχώριση για αυτό το επίπεδο."
+  },
+  "from.chalandri_streets": {
+   "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
+   "el": "<b>Οι γραμμές και τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."
+  },
+  "read.chalandri_area": {
+   "en": "<b>This is one part of Chalandri.</b> The figures say nothing about the centre or any other neighbourhood.",
+   "el": "<b>Αυτό είναι ένα μέρος του Χαλανδρίου.</b> Οι αριθμοί δεν λένε τίποτα για το κέντρο ή για άλλη γειτονιά."
+  },
+  "read.chalandri_width": {
+   "en": "<b>The map is coloured by the usual width.</b> It is the middle value of readings every 2 m across the outline. The width that the municipality’s layer gives is the one at the widest point, so it is shown apart.",
+   "el": "<b>Ο χάρτης χρωματίζεται με το συνηθισμένο πλάτος.</b> Είναι η διάμεσος μετρήσεων ανά 2 μ. κατά πλάτος του περιγράμματος. Το πλάτος που δίνει το επίπεδο του δήμου είναι εκείνο στο πιο φαρδύ σημείο, γι’ αυτό εμφανίζεται ξεχωριστά."
+  },
+  "read.chalandri_sides": {
+   "en": "<b>A side without an outline is unknown.</b> The layer does not say that a sidewalk is missing there. Along the edge of the area, only the inner side of the street was mapped.",
+   "el": "<b>Μια πλευρά χωρίς περίγραμμα είναι άγνωστη.</b> Το επίπεδο δεν λέει ότι λείπει πεζοδρόμιο εκεί. Στα όρια της περιοχής χαρτογραφήθηκε μόνο η εσωτερική πλευρά του δρόμου."
+  },
+  "read.chalandri_missing": {
+   "en": "<b>Unknown for Chalandri on this map:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+   "el": "<b>Άγνωστα για το Χαλάνδρι σε αυτόν τον χάρτη:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+  },
+  "take.credits.chalandri": {
+   "en": "Widths: Municipality of Chalandri, walkability layer. Streets: © OpenStreetMap contributors. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Χαλανδρίου, επίπεδο «Βαδισιμότητα». Δρόμοι: © συνεισφέροντες του OpenStreetMap. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": ["from.chalandri", "from.chalandri_streets"],
+  "read": ["read.clear", "read.chalandri_area", "read.chalandri_width", "read.chalandri_sides", "read.chalandri_missing"]
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "53 city blocks of Kato Chalandri. The centre and every other neighbourhood are unknown.",
+    "el": "53 οικοδομικά τετράγωνα στο Κάτω Χαλάνδρι. Το κέντρο και όλες οι άλλες γειτονιές είναι άγνωστα."
+   },
+   "licence": null,
+   "terms_url": "https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The map server states no fees and no access constraints. It names no licence for this layer. The national catalogue offers the municipality’s other layers under CC BY 4.0.",
+    "el": "Η υπηρεσία χαρτών δηλώνει ότι δεν υπάρχουν χρεώσεις ούτε περιορισμοί πρόσβασης. Δεν ονομάζει άδεια για αυτό το επίπεδο. Ο εθνικός κατάλογος διαθέτει τα άλλα επίπεδα του δήμου με άδεια CC BY 4.0."
+   },
+   "credit": {
+    "en": "Widths: measured from the walkability layer of the Municipality of Chalandri. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν από το επίπεδο «Βαδισιμότητα» του Δήμου Χαλανδρίου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": ["lines", "names"],
+   "in_combined_file": true,
+   "sources": {
+    "outline": "chalandri-outlines"
+   }
+  },
+  "sources": {
+   "chalandri-outlines": {
+    "title": "Walkability layer, Municipality of Chalandri map server",
+    "title_el": "Επίπεδο «Βαδισιμότητα», υπηρεσία χαρτών του Δήμου Χαλανδρίου",
+    "url": "https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "published": null,
+    "method": {
+     "en": "Measured for this dataset every 2 m across the sidewalk outlines. The figure is the middle reading, so parts of the sidewalk are narrower. The outlines are undated.",
+     "el": "Μετρήθηκε για αυτά τα δεδομένα ανά 2 μ., από άκρη σε άκρη στα περιγράμματα των πεζοδρομίων. Η τιμή είναι η μεσαία μέτρηση, άρα κάποια σημεία του πεζοδρομίου είναι στενότερα. Τα περιγράμματα δεν έχουν ημερομηνία."
+    }
+   }
+  }
+ }
+}

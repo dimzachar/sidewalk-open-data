@@ -1,0 +1,70 @@
+{
+ "order": {
+  "list": 2,
+  "title": 22,
+  "described": 11
+ },
+ "described": {
+  "in": "crete",
+  "en": "Elounda",
+  "el": "την Ελούντα"
+ },
+ "map": {
+  "start": [[35.2612, 25.723], 16],
+  "bounds": [[35.165, 25.68], [35.285, 25.76]],
+  "views": ["walk", "fix", "road", "plan", "src", "steps"],
+  "tools": ["summary", "routes"],
+  "about": "crete",
+  "source": "survey",
+  "surveyed": "2020",
+  "download": "segments"
+ },
+ "text": {
+  "area.elounda": {
+   "en": "Elounda",
+   "el": "Ελούντα"
+  },
+  "headline.elounda": {
+   "en": "In Elounda, {n}% of surveyed streets have no sidewalk at all",
+   "el": "Στην Ελούντα, το {n}% των δρόμων που αποτυπώθηκαν δεν έχει καθόλου πεζοδρόμιο"
+  },
+  "few.elounda": {
+   "en": "In Elounda, volunteers have recorded {steps} flights of steps near the mapped streets, and no crossing or kerb.",
+   "el": "Στην Ελούντα, εθελοντές έχουν καταγράψει {steps} σκάλες κοντά στους δρόμους του χάρτη, και καμία διάβαση ή κράσπεδο."
+  },
+  "sum.town.elounda": {
+   "en": "Sidewalks in Elounda: what is known",
+   "el": "Τα πεζοδρόμια στην Ελούντα: τι είναι γνωστό"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The settlement. The 2020 survey covers only its centre.",
+    "el": "Ο οικισμός. Η αποτύπωση του 2020 καλύπτει μόνο το κέντρο του."
+   },
+   "licence": null,
+   "terms_url": "https://gis.dimosagn.gr/",
+   "commercial_use": "not stated",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The map system’s terms of March 2020 offer its data free of charge, for use and further processing, as is. They name no licence. No terms were found for the mobility plan, the studies or the thesis; their figures are used with credit.",
+    "el": "Οι όροι του συστήματος χαρτών, από τον Μάρτιο 2020, διαθέτουν τα δεδομένα δωρεάν, για χρήση και περαιτέρω επεξεργασία, ως έχουν. Δεν ονομάζουν άδεια. Για το ΣΒΑΚ, τις μελέτες και τη διπλωματική δεν βρέθηκαν όροι· οι τιμές τους χρησιμοποιούνται με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Agios Nikolaos, mobility plan and map system; NTUA thesis by K. Goniotakis. Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps",
+    "el": "Πλάτη: Δήμος Αγίου Νικολάου, ΣΒΑΚ και σύστημα χαρτών· διπλωματική εργασία ΕΜΠ του Κ. Γωνιωτάκη. Δρόμοι και κτίρια: © συνεισφέροντες του OpenStreetMap και περιγράμματα κτιρίων της Microsoft, μέσω του Overture Maps"
+   },
+   "openstreetmap": ["lines", "names"],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "agios-nikolaos-survey",
+    "outline": "agios-nikolaos-outlines",
+    "city_plan": "agios-nikolaos-city-plan",
+    "thesis": "agios-nikolaos-thesis",
+    "openstreetmap": "openstreetmap",
+    "buildings": "building-outlines"
+   }
+  }
+ }
+}

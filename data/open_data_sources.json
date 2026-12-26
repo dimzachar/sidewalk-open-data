@@ -1,0 +1,70 @@
+{
+ "agios-nikolaos-survey": {
+  "from": "survey",
+  "method": {
+   "en": "Width classes read from four drawings of the mobility plan, dated April 2020.",
+   "el": "Κλάσεις πλάτους από τέσσερα σχέδια του ΣΒΑΚ, με ημερομηνία Απρίλιο 2020."
+  }
+ },
+ "agios-nikolaos-plastira": {
+  "from": "plastira",
+  "method": {
+   "en": "Figures printed in the study, with the narrowest and widest point of each stretch.",
+   "el": "Τιμές που δίνει η μελέτη, με το στενότερο και το πλατύτερο σημείο κάθε τμήματος."
+  }
+ },
+ "agios-nikolaos-seafront": {
+  "from": "seafront",
+  "method": {
+   "en": "Widths proposed in the text of the consultation.",
+   "el": "Πλάτη που προτείνονται στο κείμενο της διαβούλευσης."
+  }
+ },
+ "agios-nikolaos-thesis": {
+  "from": "ntua",
+  "method": {
+   "en": "Road width at 30 cross-sections and a few proposed widths, quoted from the thesis. Against the road outlines, 6 of 11 stretches matched and 5 were 2.5 to 5 m too wide, so confidence is low.",
+   "el": "Πλάτος οδοστρώματος σε 30 διατομές και λίγα προτεινόμενα πλάτη, όπως τα δίνει η διπλωματική. Σε σύγκριση με τα περιγράμματα των δρόμων, 6 από τα 11 τμήματα συμφωνούν και 5 είναι κατά 2,5 έως 5 μ. πλατύτερα, γι’ αυτό η αξιοπιστία είναι χαμηλή."
+  }
+ },
+ "agios-nikolaos-outlines": {
+  "title": "Road outlines, Municipality of Agios Nikolaos map system",
+  "title_el": "Περιγράμματα δρόμων, σύστημα χαρτών του Δήμου Αγίου Νικολάου",
+  "url": "https://gis.dimosagn.gr/",
+  "published": null,
+  "method": {
+   "en": "Measured for this dataset every 4 m across the road outlines. The outlines are undated. Confidence is low where the width differs from the 2020 survey or may include sidewalks.",
+   "el": "Μετρήθηκε για αυτά τα δεδομένα ανά 4 μ., από άκρη σε άκρη στα περιγράμματα των δρόμων. Τα περιγράμματα δεν έχουν ημερομηνία. Η αξιοπιστία είναι χαμηλή όπου το πλάτος διαφέρει από την αποτύπωση του 2020 ή μπορεί να περιλαμβάνει πεζοδρόμια."
+  }
+ },
+ "agios-nikolaos-city-plan": {
+  "title": "City plan lines, Municipality of Agios Nikolaos map system",
+  "title_el": "Γραμμές σχεδίου πόλης, σύστημα χαρτών του Δήμου Αγίου Νικολάου",
+  "url": "https://gis.dimosagn.gr/",
+  "published": null,
+  "method": {
+   "en": "Distance between the legal street lines. It is the whole street as planned, sidewalks included, and may not be built that way.",
+   "el": "Απόσταση ανάμεσα στις θεσμοθετημένες γραμμές του δρόμου. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι."
+  }
+ },
+ "openstreetmap": {
+  "title": "OpenStreetMap, width tag",
+  "title_el": "OpenStreetMap, ετικέτα πλάτους",
+  "url": "https://www.openstreetmap.org/copyright",
+  "published": null,
+  "method": {
+   "en": "Entered by a volunteer. How it was measured is not recorded. The date is the last edit of the street.",
+   "el": "Καταχωρίστηκε από εθελοντή. Δεν αναφέρεται πώς μετρήθηκε. Η ημερομηνία είναι η τελευταία επεξεργασία του δρόμου."
+  }
+ },
+ "building-outlines": {
+  "title": "Building outlines of OpenStreetMap and Microsoft, through Overture Maps",
+  "title_el": "Περιγράμματα κτιρίων του OpenStreetMap και της Microsoft, μέσω του Overture Maps",
+  "url": "https://docs.overturemaps.org/attribution/",
+  "published": "2026-12-16",
+  "method": {
+   "en": "Middle distance between facing buildings. It includes sidewalks and front yards, so it is an estimate and not a street width.",
+   "el": "Μεσαία απόσταση ανάμεσα σε απέναντι κτίρια. Περιλαμβάνει πεζοδρόμια και προκήπια, άρα είναι εκτίμηση και όχι πλάτος δρόμου."
+  }
+ }
+}

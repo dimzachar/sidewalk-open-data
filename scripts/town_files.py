@@ -1,0 +1,82 @@
+"""Everything the site and the open dataset say about a town is in one file, data/towns/<town>.json. This puts the files together.
+
+A new town adds its own file and changes no shared one, so two towns can be added at the same time.
+
+map        what the page does with the town: where it starts, which views it has data for, which file it loads (see README, "Adding a town")
+text       its texts in both languages. Every key holds the town's name, as in area.<town> and headline.<town>
+about      the texts below the map, by key: "from" for where the widths come from, "read" for how to read them. "small" lists those in small print.
+           Left out when the town shares the section of another, as map.about says: "crete" and "planned" are in site/index.html
+sources    the documents the page links to, by the name that map.source uses
+open_data  what the open dataset says about it: coverage, terms, credit, and which source each kind of width comes from; and those sources
+pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
+order      where the town stands in lists: "list", "title" and "described". Without it, a town goes last, by name
+described  its place in the page's description for search engines: in is "whole", "part", "crete" or "planned", and the words in both languages
+"""
+import json, os, re, sys
+
+def _json(path):
+    def once(pairs):
+        d = dict(pairs)
+        if len(d) != len(pairs): sys.exit(f'{path} has a key twice: {[k for k, _ in pairs if [p for p, _ in pairs].count(k) > 1][0]}')
+        return d
+    with open(path, encoding='utf8') as f: return json.load(f, object_pairs_hook=once)
+
+def files(data):
+    """Every town's file by town, in the order of the lists."""
+    found = {n[:-5]: _json(f'{data}/towns/{n}') for n in sorted(os.listdir(f'{data}/towns')) if n.endswith('.json')}
+    for town, t in found.items():
+        for part in ('map', 'text', 'described', 'open_data'):
+            if part not in t: sys.exit(f'data/towns/{town}.json has no "{part}".')
+        stray = [k for k in t['text'] if not re.search(rf'(^|[._]){re.escape(town)}($|[._])', k)]
+        if stray: sys.exit(f'data/towns/{town}.json has a text without the name of the town in its key: {stray[0]}')
+    return {town: found[town] for town in _by(found, 'list')}
+
+def _by(found, which):
+    return sorted(found, key=lambda town: (found[town].get('order', {}).get(which, 10**6), town))
+
+def _joined(shared, parts, what):
+    out = dict(shared)
+    for town, part in parts:
+        for k, v in part.items():
+            if k in out: sys.exit(f'data/towns/{town}.json has the {what} {k}, which is somewhere else too.')
+            out[k] = v
+    return out
+
+def towns(data):
+    """The places on the map, as the page reads them."""
+    return {town: t['map'] for town, t in files(data).items()}
+
+def published(data):
+    """The figures found in text sources, with the documents of every town."""
+    shared = _json(f'{data}/published_widths.json')
+    return {**shared, 'sources': _joined(shared['sources'], ((n, t.get('sources', {})) for n, t in files(data).items()), 'source')}
+
+def open_data(data):
+    F, shared = files(data), _json(f'{data}/open_data_sources.json')
+    return {'sources': _joined(shared, ((n, t['open_data'].get('sources', {})) for n, t in F.items()), 'source'), 'towns': {n: t['open_data']['town'] for n, t in F.items()}}
+
+def pages(data):
+    """The pages that the nightly checks open for the towns."""
+    return _joined({}, ((n, t.get('pages', {})) for n, t in files(data).items()), 'page')
+
+def texts(data, page):
+    """All the page's texts. The title and the description name every town."""
+    F = files(data); T = _joined(_json(f'{page}/text.json'), ((n, t['text']) for n, t in F.items()), 'text')
+    groups = {g: [F[n]['described'] for n in _by(F, 'described') if F[n]['described']['in'] == g] for g in ('whole', 'part', 'crete', 'planned')}
+    def names(group, lang):
+        found = [d[lang] for d in groups[group]]
+        if group == 'whole' or len(found) < 2: return ', '.join(found)
+        return ', '.join(found[:-1]) + {'en': ' and ', 'el': ' και '}[lang] + found[-1]
+    fill = lambda key, words: {lang: re.sub(r'\{(\w+)\}', lambda m: words(m[1], lang), t) for lang, t in T[key].items()}
+    T['title'] = fill('title', lambda _, lang: ', '.join(T[f'area.{n}'][lang] for n in _by(F, 'title')))
+    T['description'] = fill('description', names)
+    return T
+
+def page(data, page_dir):
+    """index.html with the section about each town in its place."""
+    def section(town, about):
+        small = about.get('small', []); line = lambda k: f'<p{" class=" + chr(34) + "s" + chr(34) if k in small else ""} data-t="{k}"></p>'
+        return f'<div id="about-{town}" hidden>' + '\n'.join(x for part in ('from', 'read') for x in [f'<h2 data-t="{part}.title"></h2>', *map(line, about[part])]) + '</div>\n'
+    with open(f'{page_dir}/index.html', encoding='utf8') as f: html = f.read()
+    assert html.count('<!-- towns -->\n') == 1
+    return html.replace('<!-- towns -->\n', ''.join(section(n, t['about']) for n, t in files(data).items() if 'about' in t))

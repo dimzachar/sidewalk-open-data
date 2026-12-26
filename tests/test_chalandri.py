@@ -1,6 +1,7 @@
 """Chalandri: widths read from the municipality's sidewalk outlines, for one part of the municipality only."""
 from conftest import choose
 import csv, json
+import town_files
 from pathlib import Path
 import pytest
 from test_map import colours, english, ready
@@ -9,7 +10,7 @@ ROOT = Path(__file__).parent.parent
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('chalandri.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
-TOWN = load('towns.json')['chalandri']
+TOWN = town_files.towns(ROOT / 'data')['chalandri']
 USUAL = ('outline_sidewalk_left_width_m', 'outline_sidewalk_right_width_m')
 WIDEST = ('outline_sidewalk_left_widest_m', 'outline_sidewalk_right_widest_m')
 bad = lambda test: [p['id'] for p in ROWS if not test(p)][:10]

@@ -1,0 +1,116 @@
+{
+ "order": {
+  "list": 7,
+  "title": 3,
+  "described": 5
+ },
+ "described": {
+  "in": "part",
+  "en": "Piraeus",
+  "el": "του Πειραιά"
+ },
+ "map": {
+  "file": "piraeus",
+  "start": [[37.9475, 23.646], 14],
+  "bounds": [[37.92, 23.61], [37.97, 23.68]],
+  "views": ["obstacles", "walk", "road"],
+  "tools": [],
+  "walk_classes": "exact",
+  "about": "piraeus",
+  "source": "piraeus",
+  "surveyed": "2023",
+  "download": "piraeus"
+ },
+ "text": {
+  "area.piraeus": {
+   "en": "Piraeus",
+   "el": "Πειραιάς"
+  },
+  "headline.piraeus": {
+   "en": "In Piraeus, {n} of {all} measured sidewalks narrow to under 1.5 m at an obstacle",
+   "el": "Στον Πειραιά, {n} από τα {all} πεζοδρόμια που μετρήθηκαν στενεύουν κάτω από 1,5 μ. σε κάποιο εμπόδιο"
+  },
+  "lead.piraeus": {
+   "en": "The municipality’s accessibility plan measured the width left at poles, trees and steps, on a few walking routes it had chosen. Each figure is for one side of one block.",
+   "el": "Το σχέδιο προσβασιμότητας του δήμου μέτρησε το πλάτος που μένει σε κολώνες, δέντρα και σκαλιά, σε λίγες διαδρομές που είχε επιλέξει. Κάθε στοιχείο αφορά τη μία πλευρά ενός οικοδομικού τετραγώνου."
+  },
+  "from.piraeus": {
+   "en": "<b><a href=\"https://piraeus.gov.gr/wp-content/uploads/2024/09/sap-dimou-peiraia-paradoteo-p2.pdf\">Accessibility plan, Municipality of Piraeus</a>, February 2024.</b> Tables on PDF pages 60 to 181, from inspections on site by VMC Techniki for the municipality. The inspections were submitted in November 2023. The plan does not say what the widths were measured with. No reuse terms were found, so the source is credited and only the measurements are used.",
+   "el": "<b><a href=\"https://piraeus.gov.gr/wp-content/uploads/2024/09/sap-dimou-peiraia-paradoteo-p2.pdf\">Σχέδιο Αστικής Προσβασιμότητας, Δήμος Πειραιά</a>, Φεβρουάριος 2024.</b> Πίνακες στις σελίδες PDF 60 έως 181, από αυτοψίες της VMC Τεχνική για τον δήμο. Οι αυτοψίες υποβλήθηκαν τον Νοέμβριο του 2023. Το σχέδιο δεν λέει με τι μετρήθηκαν τα πλάτη. Δεν βρέθηκαν όροι περαιτέρω χρήσης, γι’ αυτό αναφέρεται η πηγή και χρησιμοποιούνται μόνο οι μετρήσεις."
+  },
+  "from.piraeus_streets": {
+   "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
+   "el": "<b>Οι γραμμές και τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."
+  },
+  "read.piraeus_obstacles": {
+   "en": "<b>Two widths for each sidewalk.</b> The total width, and the width left beside obstacles such as poles, trees, steps and shop furniture. Where the plan gives several readings, the map shows the smallest. The plan writes 0 where steps, entrances or changes of level cut the sidewalk, even if someone on foot can get by.",
+   "el": "<b>Δύο πλάτη για κάθε πεζοδρόμιο.</b> Το συνολικό πλάτος, και το πλάτος που μένει δίπλα σε εμπόδια όπως κολώνες, δέντρα, σκαλιά και τραπεζοκαθίσματα. Όπου το σχέδιο δίνει πολλές μετρήσεις, ο χάρτης δείχνει τη μικρότερη. Το σχέδιο γράφει 0 όπου σκαλιά, είσοδοι ή αλλαγές στάθμης κόβουν το πεζοδρόμιο, ακόμη κι αν κάποιος πεζός μπορεί να περάσει."
+  },
+  "read.piraeus_rule": {
+   "en": "<b>One narrow point is enough to block a wheelchair.</b> The <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">1.50 m rule</a> is about free space along the whole way. A reading under 1.50 m shows a problem on that block. A reading of 1.50 m or more covers only the obstacles that were measured, so it does not show that the block meets the rule.",
+   "el": "<b>Ένα στενό σημείο αρκεί για να εμποδίσει ένα αμαξίδιο.</b> Ο <a href=\"https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022\">κανόνας του 1,50 μ.</a> αφορά τον ελεύθερο χώρο σε όλη τη διαδρομή. Μια μέτρηση κάτω από 1,50 μ. δείχνει πρόβλημα στο τμήμα. Μια μέτρηση 1,50 μ. ή μεγαλύτερη αφορά μόνο τα εμπόδια που μετρήθηκαν, άρα δεν δείχνει ότι το τμήμα τηρεί τον κανόνα."
+  },
+  "read.piraeus_blocks": {
+   "en": "<b>The narrow point is somewhere on the block.</b> The tables do not say exactly where, so the whole block has one colour.",
+   "el": "<b>Το στενό σημείο είναι κάπου μέσα στο τμήμα.</b> Οι πίνακες δεν λένε ακριβώς πού, γι’ αυτό όλο το τμήμα έχει ένα χρώμα."
+  },
+  "read.piraeus_blank": {
+   "en": "<b>Only chosen routes were inspected</b>, because they lead to busy places and were due for improvement. They do not represent the whole city. Three table rows are not on the map, because their block could not be placed.",
+   "el": "<b>Ελέγχθηκαν μόνο επιλεγμένες διαδρομές</b>, γιατί οδηγούν σε πολυσύχναστα σημεία και χρειάζονταν βελτίωση. Δεν αντιπροσωπεύουν όλη την πόλη. Τρεις γραμμές των πινάκων δεν είναι στον χάρτη, γιατί το τμήμα τους δεν μπόρεσε να τοποθετηθεί."
+  },
+  "read.piraeus_colours": {
+   "en": "<b>In the sidewalk view</b>, a total width given as a range takes the colour of its smallest figure.",
+   "el": "<b>Στην προβολή των πεζοδρομίων</b>, ένα συνολικό πλάτος που δίνεται ως εύρος παίρνει το χρώμα της μικρότερης τιμής του."
+  },
+  "take.credits.piraeus": {
+   "en": "Widths: Municipality of Piraeus, accessibility plan, deliverable 2, 2024, by VMC Techniki. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Πειραιά, Σχέδιο Αστικής Προσβασιμότητας, παραδοτέο 2, 2024, από τη VMC Τεχνική. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": ["from.piraeus", "from.piraeus_streets"],
+  "read": ["read.piraeus_obstacles", "read.piraeus_rule", "read.piraeus_blocks", "read.piraeus_blank", "read.piraeus_colours"]
+ },
+ "sources": {
+  "piraeus": {
+   "title": "Accessibility plan of the Municipality of Piraeus, deliverable 2, February 2024",
+   "title_el": "Σχέδιο Αστικής Προσβασιμότητας Δήμου Πειραιά, παραδοτέο 2, Φεβρουάριος 2024",
+   "url": "https://piraeus.gov.gr/wp-content/uploads/2024/09/sap-dimou-peiraia-paradoteo-p2.pdf",
+   "published": "2024-02"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "72 stretches on the walking routes that the plan inspected. The rest of the city is unknown, and these routes do not represent it.",
+    "el": "72 τμήματα στις διαδρομές πεζών όπου το σχέδιο έκανε αυτοψία. Η υπόλοιπη πόλη είναι άγνωστη και αυτές οι διαδρομές δεν την αντιπροσωπεύουν."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "No reuse terms were found for the plan. Only its measurements are used, with credit.",
+    "el": "Δεν βρέθηκαν όροι χρήσης για το σχέδιο. Χρησιμοποιούνται μόνο οι μετρήσεις του, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Piraeus, accessibility plan, deliverable 2, February 2024, by VMC Techniki. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Πειραιά, Σχέδιο Αστικής Προσβασιμότητας, παραδοτέο 2, Φεβρουάριος 2024, VMC Techniki. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": ["lines", "names"],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "piraeus-survey"
+   }
+  },
+  "sources": {
+   "piraeus-survey": {
+    "from": "piraeus",
+    "method": {
+     "en": "Metres from the inspection tables on PDF pages 60 to 181, one row per side of a block. The plan does not say what they were measured with. One row can stand on two stretches, so count blocks and not stretches.",
+     "el": "Μέτρα από τους πίνακες αυτοψίας στις σελίδες 60 έως 181 του PDF, μία γραμμή ανά πλευρά τετραγώνου. Το σχέδιο δεν λέει με τι μετρήθηκαν. Μία γραμμή μπορεί να αντιστοιχεί σε δύο τμήματα, άρα μετρήστε τετράγωνα και όχι τμήματα."
+    }
+   }
+  }
+ }
+}

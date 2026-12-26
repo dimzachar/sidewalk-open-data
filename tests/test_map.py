@@ -1,10 +1,11 @@
 """Open the built site in a browser and use it."""
 from conftest import choose
 import json, re
+import town_files
 from pathlib import Path
 
 SITE = Path(__file__).parent.parent / '_site'
-TEXT = json.loads((SITE.parent / 'site/text.json').read_text(encoding='utf8'))
+TEXT = town_files.texts(SITE.parent / 'data', SITE.parent / 'site')
 
 def ready(page):
     page.wait_for_function("!document.getElementById('msg').dataset.t", timeout=30000)

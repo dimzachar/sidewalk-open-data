@@ -1,6 +1,7 @@
 """Athens: what the survey says and nothing more, and a page that loads one district at a time."""
 from conftest import choose
 import csv, json, re
+import town_files
 from collections import Counter
 from pathlib import Path
 import pytest
@@ -10,7 +11,7 @@ ROOT = Path(__file__).parent.parent
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('athens.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
-TOWNS = load('towns.json')
+TOWNS = town_files.towns(ROOT / 'data')
 ACCESS = load('athens-access.geojson')['features']
 CROSSINGS, RAMPS = ([f['properties'] for f in ACCESS if f['properties']['kind'] == k] for k in ('crossing', 'ramp'))
 STATES = ('survey_sidewalk_left_condition', 'survey_sidewalk_right_condition')
@@ -41,7 +42,7 @@ def test_every_width_comes_from_the_survey_in_its_own_classes():
     assert not bad(lambda p: all(p[k] in (None, 'none', '<1.0', '1.0-2.0', '>2.0') for k in WALKS))
     assert not bad(lambda p: p['survey_road_width_m'] is None or 0 < p['survey_road_width_m'] <= 36)      # the largest the survey gives
     assert not bad(lambda p: p['clear_passage_m'] is None)
-    source = load('published_widths.json')['sources'][TOWNS['athens']['source']]
+    source = town_files.published(ROOT / 'data')['sources'][TOWNS['athens']['source']]
     assert source['url'] == 'https://walkable.cityofathens.gr/'
 
 def test_unknown_stays_unknown():

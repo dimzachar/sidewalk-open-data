@@ -1,10 +1,11 @@
 """Run the built site as Cloudflare would: the real Worker and local databases. Build first with `npm run build`."""
-import json, os, shutil, signal, socket, subprocess, time, urllib.request
+import json, os, shutil, signal, socket, subprocess, sys, time, urllib.request
 from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))      # so that every test can import them, such as town_files
 DATABASES = {'reports': 'REPORTS-sidewalk-map', 'backups': 'BACKUPS-sidewalk-map'}
 _direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 

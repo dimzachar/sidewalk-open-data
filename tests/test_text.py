@@ -1,26 +1,22 @@
-"""The page's text: all of it in site/text.json, all of it in both languages, saying the same."""
+"""The page's text: all of it in site/text.json and the files of the towns, all of it in both languages, saying the same."""
 import json, re
+import town_files
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-TEXT = json.loads((ROOT / 'site/text.json').read_text(encoding='utf8'), object_pairs_hook=lambda pairs: pairs)
-KEYS = [k for k, _ in TEXT]
-TEXT = {k: dict(v) for k, v in TEXT}
-PAGE = (ROOT / 'site/index.html').read_text(encoding='utf8')
+TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')      # stops when a key is there twice
+PAGE = town_files.page(ROOT / 'data', ROOT / 'site')
 SCRIPTS = PAGE + ''.join(f.read_text(encoding='utf8') for f in sorted((ROOT / 'site').glob('*.js')))
-PUBLISHED = json.loads((ROOT / 'data/published_widths.json').read_text(encoding='utf8'))
+PUBLISHED = town_files.published(ROOT / 'data')
 ROWS = [f['properties'] for f in json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features']]
 ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/access.geojson').read_text(encoding='utf8'))['features']]
 ATHENS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']]
-PIRAEUS = [f['properties'] for f in json.loads((ROOT / 'data/piraeus.geojson').read_text(encoding='utf8'))['features']]
 ATHENS_ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/athens-access.geojson').read_text(encoding='utf8'))['features']]
-CHALANDRI = [f['properties'] for f in json.loads((ROOT / 'data/chalandri.geojson').read_text(encoding='utf8'))['features']]
-THESSALONIKI = [f['properties'] for f in json.loads((ROOT / 'data/thessaloniki.geojson').read_text(encoding='utf8'))['features']]
 CHANIA = [f['properties'] for f in json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features']]
 CHANIA_ACCESS = [f['properties'] for f in json.loads((ROOT / 'data/chania-access.geojson').read_text(encoding='utf8'))['features']]
-TOWNS = json.loads((ROOT / 'data/towns.json').read_text(encoding='utf8'))
-PLANNED = [f['properties'] for t, v in TOWNS.items() if v['views'] == ['plan'] for f in json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features']]
+TOWNS = town_files.towns(ROOT / 'data')
+EVERYWHERE = [f['properties'] for t in TOWNS.values() if 'file' in t for f in json.loads((ROOT / f"data/{t['file']}.geojson").read_text(encoding='utf8'))['features']]
 PLACES = json.loads((ROOT / 'data/places.json').read_text(encoding='utf8'))
 # texts chosen by a value in the data, as T('start.' + value)
 FROM_DATA = {'class': 'road_class', 'surface': 'surface', 'outline': 'outline_check', 'thesis_note': 'thesis_2009_note', 'confidence': 'confidence', 'walk': 'left_side_is',
@@ -37,7 +33,6 @@ def same(en, el, where):
     assert (numbers(en), tags(en), holes(en)) == (numbers(el), tags(el), holes(el)), where
 
 def test_every_text_is_in_both_languages_and_says_the_same():
-    assert len(KEYS) == len(set(KEYS)), 'a key is there twice'
     for k, v in TEXT.items():
         assert set(v) == {'en', 'el'}, k
         same(v['en'], v['el'], k)
@@ -57,7 +52,7 @@ def test_published_figures_are_described_in_both_languages():
 def test_every_value_in_the_data_has_a_text():
     needed = {f'{start}.{p[column]}' for p in ROWS + CHANIA for start, column in FROM_DATA.items() if p.get(column)}
     needed |= {f"walk.{p['right_side_is']}" for p in ROWS}
-    needed |= {f"class.{p['road_class']}" for p in ATHENS + THESSALONIKI + PLANNED + CHALANDRI + PIRAEUS if p['road_class']}
+    needed |= {f"class.{p['road_class']}" for p in EVERYWHERE if p.get('road_class')}
     needed |= {f'{start}.{name}' for name in TOWNS for start in ('area', 'headline')}
     needed |= {f'part.{name}.{part}' for name, t in TOWNS.items() for part in t.get('parts', ())}
     needed |= {f"{start}.{t['about']}" for t in TOWNS.values() for start in ('lead', 'take.credits')}
