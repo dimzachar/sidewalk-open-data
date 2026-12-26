@@ -749,7 +749,11 @@
   "sources": [],
   "looked_at": [
    "search: ΣΒΑΚ Κατερίνη παραδοτέο υφιστάμενη κατάσταση πεζοδρόμια πλάτος katerini.gr pdf",
-   "search: Δήμος Κατερίνης Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο Π1 pdf πεζοδρόμια πλάτος katerini.gr"
+   "search: Δήμος Κατερίνης Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο Π1 pdf πεζοδρόμια πλάτος katerini.gr",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): 104 blocks, mostly outlines of single decrees, not enough for planned widths",
+   "https://katerini.gr/?p=66286 (traffic study for Paralia; its reports were not opened)"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -764,7 +768,11 @@
   "looked_at": [
    "https://www.dimosneapolis-sykeon.gr/δημος/σχεδια-δρασης/σαπ (only a questionnaire)",
    "https://svakneapolis-sykeon.gr/ (the plan's old address now shows gambling adverts: do not link it)",
-   "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf"
+   "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "mobility, accessibility, charging and general urban plan pages of the municipality: no width files linked"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -778,7 +786,11 @@
   "sources": [],
   "looked_at": [
    "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
-   "search: Δήμος Πυλαίας-Χορτιάτη ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πεζοδρόμια πλάτος"
+   "search: Δήμος Πυλαίας-Χορτιάτη ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πεζοδρόμια πλάτος",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "council decision 435 on traffic rules, January 2025, and a decision of July 2026, both on pilea-hortiatis.gr (failed to open)"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -793,7 +805,11 @@
   "looked_at": [
    "https://www.cityofxanthi.gr/enimerosi/nea/press/oloklerose-schediou-astikes-prosbasimotetas-demou-xanthes (no plan files linked)",
    "search: Δήμος Ξάνθης ΣΒΑΚ παραδοτέο στάδιο ανάλυση υφιστάμενης κατάστασης cityofxanthi.gr katevasma svak pdf",
-   "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
+   "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): 68 blocks, mostly outlines of single decrees, not enough for planned widths",
+   "accessibility plan consultation page: links a map on Google Drive (https://drive.google.com/file/d/1GDgOtpKKcuMYVhdGk_uma-NEkclQb5RP/view), whose content did not load"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -808,7 +824,11 @@
   "looked_at": [
    "https://www.e-kilkis.gr/index.php/oloklirothike-to-schedio-astikis-prosvasimotitas-s-a-p-tou-dimou-kilkis/ (press release only)",
    "https://www.e-kilkis.gr/index.php/schedio-astikis-prosvasimotitas-s-a-p/ (failed to open)",
-   "search: Δήμος Κιλκίς ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων οδοστρώματος"
+   "search: Δήμος Κιλκίς ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων οδοστρώματος",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "urban plan study, stage A10, ypen.gov.gr, read as text: no widths"
   ],
   "needs_host": [
    "www.e-kilkis.gr"
@@ -825,7 +845,12 @@
   "looked_at": [
    "https://www.eordaia.gov.gr/wp-content/uploads/2020/07/svak-p2.pdf (read, no width map; says width measurements exist for some areas in earlier deliverables)",
    "https://www.eordaia.gov.gr/wp-content/uploads/2020/07/svak-p3.pdf (read, no widths)",
-   "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf"
+   "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "mobility plan files svak-p1, svak-p4, svak-p9 and svak-sxedio on www.eordaia.gov.gr, read as text: no widths per street",
+   "accessibility plan map on Google My Maps: ramps, crossings and works, no widths seen"
   ],
   "needs_host": [
    "www.eordaia.gov.gr"
@@ -841,7 +866,11 @@
   "sources": [],
   "looked_at": [
    "search: Δήμος Λαγκαδά ΣΒΑΚ παραδοτέο στάδιο 2 πλάτος πεζοδρομίων",
-   "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf"
+   "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "https://ota365.gr/diavoulefsi-gia-to-schedio-astikis-prosvasimotitas-tou-dimou-lagkada-2/ (accessibility plan consultation: only a questionnaire)"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -855,7 +884,11 @@
   "sources": [],
   "looked_at": [
    "https://svak-nea-propontida.gr/σβακ-δήμου/ (only a brochure published)",
-   "search: Νέα Προποντίδα ΣΒΑΚ παραδοτέο ανάλυση υφιστάμενης κατάστασης nea-propontida.gr πλάτος οδών πεζοδρομίων pdf"
+   "search: Νέα Προποντίδα ΣΒΑΚ παραδοτέο ανάλυση υφιστάμενης κατάστασης nea-propontida.gr πλάτος οδών πεζοδρομίων pdf",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "accessibility plan completion page: no files linked"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -869,7 +902,11 @@
   "sources": [],
   "looked_at": [
    "https://kastoria.gov.gr/schedio-viosimis-astikis-kinitikotitas/stadia-exelixis-svak-dimou-kastorias/ (no files published)",
-   "search: Δήμος Καστοριάς Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων kastoria.gr"
+   "search: Δήμος Καστοριάς Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων kastoria.gr",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "study 23/2019 of the municipality: a gym, no streets"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -883,7 +920,12 @@
   "sources": [],
   "looked_at": [
    "https://www.orestiada.gr/notices/diavoulefsi-gia-tin-ekponisi-tou-sxediou-astikis-prosvasimotitas-s-a-p-tou-dimou-mas/ (says sidewalk widths were recorded in the field; values not published there)",
-   "search: Δήμος Ορεστιάδας ΣΑΠ ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων χάρτης pdf"
+   "search: Δήμος Ορεστιάδας ΣΑΠ ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων χάρτης pdf",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "traffic study data of 18-5-2020 and sidewalk quantities of 2018 on www.orestiada.gr (both failed to open)",
+   "sidewalk regulation, read as text: no measured widths"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -893,13 +935,33 @@
   "municipality_el": "Φλώρινα",
   "regional_unit": "Florina",
   "population_2021": 29611,
-  "status": "nothing found",
-  "sources": [],
+  "status": "to open",
+  "sources": [
+   {
+    "title": "Charging point plan, Π1.Α, figure 14: sidewalk width in the centre",
+    "url": "https://cityoflorina.gr/florina_uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf",
+    "page": "50",
+    "kind": "other study",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "unknown",
+    "date": "2021-10",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Map of the gross sidewalk width in the town centre, taken from an earlier traffic study. No figures in the text. The date is the upload folder's. File not opened here."
+   }
+  ],
   "looked_at": [
    "https://cityoflorina.gr/wp-content/uploads/2026/08/Ανακοίνωση-ΣΑΠ.pdf (read: only minimum widths; says a geospatial database was built but does not link it)",
-   "search: Δήμος Φλώρινας Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων cityoflorina.gr"
+   "search: Δήμος Φλώρινας Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων cityoflorina.gr",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): 102 blocks, mostly outlines of single decrees, not enough for planned widths"
   ],
-  "needs_host": [],
+  "needs_host": [
+   "cityoflorina.gr"
+  ],
   "checked_on": "2026-12-26"
  },
  {
@@ -907,13 +969,35 @@
   "municipality_el": "Γρεβενά",
   "regional_unit": "Grevena",
   "population_2021": 21440,
-  "status": "nothing found",
-  "sources": [],
+  "status": "to open",
+  "sources": [
+   {
+    "title": "Mobility plan, Π.2 «Ανάλυση υφιστάμενης κατάστασης», v.4",
+    "url": "https://dimosgrevenon.gr/attachments/article/2566/Π.2.%20ΑΝΑΛΥΣΗ%20ΥΦΙΣΤΑΜΕΝΗΣ%20ΚΑΤΑΣΤΑΣΗΣ%20v.4.pdf",
+    "page": "41-43, 71, 77-79",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "unknown",
+    "date": "2019-11",
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Table 8, pages 41-43: 41 street sections with a carriageway class (over 12 m, 6 to 12 m, under 6 m). Map 10, page 71: sidewalks and pedestrian streets. Page 77: 65% of sidewalks up to 1.5 m, 29% from 1.5 to 2.05 m, 6% wider. By Project4. File not opened here."
+   }
+  ],
   "looked_at": [
    "https://www.dimosgrevenon.gr/attachments/article/2406/ΠΑΡΟΥΣΙΑΣΗ%20Π.2.pdf (slides of the existing-conditions stage, read, no widths)",
-   "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf"
+   "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
   ],
-  "needs_host": [],
+  "needs_host": [
+   "dimosgrevenon.gr",
+   "www.dimosgrevenon.gr"
+  ],
   "checked_on": "2026-12-26"
  },
  {
@@ -925,7 +1009,10 @@
   "sources": [],
   "looked_at": [
    "https://polygyros.gr/schedio-astikis-prosvasimotitas-dimoy-polygyroy/ (no measured widths)",
-   "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf"
+   "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -938,7 +1025,10 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
-   "search: Δήμος Θάσου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας πλάτος πεζοδρομίων thassos.gr παραδοτέο"
+   "search: Δήμος Θάσου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας πλάτος πεζοδρομίων thassos.gr παραδοτέο",
+   "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
+   "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
