@@ -177,7 +177,9 @@
     "note": "4,744 line pieces in 7 classes, read with scripts/extract_study.py. See \"Reading another study\" in the README."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -204,7 +206,9 @@
     "note": "Table of 151 rows, one per street section and side, about 3.7 km: section length, road width, sidewalk width, condition and street furniture. Three sample areas, not the whole town."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -257,9 +261,25 @@
     "terms": "none found",
     "checked": "opened",
     "note": "Two maps of the whole town, sidewalks per side in five classes. Only about 520 x 700 pixels each, too small for most streets. The map says it shows full width, not clear passage. Linked from https://ilioupoli.gr/index.php/svak/"
+   },
+   {
+    "title": "City plan lines",
+    "url": "https://services5.arcgis.com/kbxYmnhaZjK5d5CK/arcgis/rest/services/Ρυμοτομικό_Σχέδιο/FeatureServer/0",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "vector",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "6,869 lines with a type. They would give the planned width of the whole street."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "own GIS site: public ArcGIS account iliouadmin"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -342,7 +362,9 @@
     "note": "Page 30 has the length of each class. The picture reader finds 31.2 of the 42.1 km of carriageway; see the README."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "own GIS site: public ArcGIS services anarguroi_*: schools, squares and services as points, no streets"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -369,6 +391,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: map of points of interest only",
    "https://dspace.lib.ntua.gr/xmlui/bitstream/handle/123456789/52128/ (student thesis on charging points)"
   ],
   "needs_host": [],
@@ -397,6 +420,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: https://gis-haidari.getmap.gr: error 502",
    "https://www.haidari.gr/paradotea/"
   ],
   "needs_host": [],
@@ -424,7 +448,9 @@
     "note": "Four maps of selected streets, per side, classes of half a metre up to 2 m. About 715 x 508 pixels each."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "own GIS site: page of maps only (https://spata-artemis.gr/municipality/maps/, not opened); no GIS linked from the homepage"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -627,6 +653,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Βριλησσίων ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "https://vrilissia.gr/apofaseis-dimotikou-symvouliou/ads-14-2024/ (both parts of the plan)"
   ],
@@ -656,6 +683,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://neaionia.gr/dimosieuseis/se-dimosia-diavoulefsi-to-schedio-astikis-prosvasimotitas-s-a-p-tou-dimou-neas-ionias (two files and the online map, which answers 404)"
   ],
   "needs_host": [],
@@ -683,7 +711,9 @@
     "note": "Says cross-section widths were collected for the main roads. Slide 24 shows the drawing as a small picture that cannot be read. The drawing itself is not online."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -710,6 +740,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "all files on petroupoli.gov.gr: the full study is not there"
   ],
   "needs_host": [],
@@ -753,7 +784,9 @@
     "note": "Vector drawings of carriageway and sidewalk widths."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -781,6 +814,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "https://svak.marathon.gr/ (all 12 files listed)",
    "Π.Α.1 and Π.Α.3, 12 pages each: no width map",
    "all files on svak.marathon.gr: drawings A-1 and A-2 are not there"
@@ -811,6 +845,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Γλυφάδας ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf"
   ],
   "needs_host": [],
@@ -838,7 +873,9 @@
     "note": "The entry points to a .rar file on data.gov.gr, which does not allow automated reading. A person can download it."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "own GIS site: OpenStreetMap viewer only"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -865,6 +902,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "mobility plan consultation slides: no widths"
   ],
   "needs_host": [],
@@ -892,7 +930,9 @@
     "note": "Listed in the European catalogue. The server gave a gateway time-out on every try. Layers to try: papxol_vec:v_sx_ot_revision_fek_active, with v_sx_ot_revision_fek_katapesei for the annulled blocks."
    }
   ],
-  "looked_at": [],
+  "looked_at": [
+   "own GIS site: https://gis.dpapxol.gov.gr: its map server timed out again"
+  ],
   "needs_host": [],
   "checked_on": "2026-12-26"
  },
@@ -917,6 +957,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Ωρωπού ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf"
   ],
   "needs_host": [],
@@ -945,6 +986,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: https://pgis.peristeri.gr",
    "search: Δήμος Περιστερίου ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "mobility plan, final report, February 2023, read as text: no widths",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -964,6 +1006,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Καλλιθέας ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "consultation slides of 6 July 2023, read as text: no widths",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -982,6 +1025,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Κηφισιάς ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
@@ -1000,6 +1044,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: public ArcGIS account neasmirni: points of interest only",
    "search: Δήμος Νέας Σμύρνης ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "https://neasmyrni.gr/astiki-prosbasimothta/ (no study files linked)",
    "data.europa.eu: \"Οδικό δίκτυο Δ.Ν.Σμύρνης 2009\", file on data.gov.gr, which does not allow automated reading",
@@ -1035,6 +1080,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Ζωγράφου ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "https://www.eoty.gr/schedio-astikis-prosvasimotitas-tou-dimou-zografou/ (search result: plan completed, no files seen)",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -1052,6 +1098,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://palaiofaliro.gr/wp-content/uploads/2023/09/%CE%A3%CE%92%CE%91%CE%9A_1_SBAK_P.Falirou_StadioA1_TE_1.22.pdf (mobility plan stage A1, 107 pages, opened: no width map or table)",
    "search: Δήμος Παλαιού Φαλήρου ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -1070,6 +1117,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: https://pallini.revotech.xyz (viewer of the technical service; its data service does not answer without an app key, so it was left alone)",
    "search: Δήμος Παλλήνης ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
@@ -1088,6 +1136,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "search: Δήμος Γαλατσίου ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "https://www.galatsi.gov.gr/wp-content/uploads/2021/09/%CE%A01%CE%B2_%CE%A3%CE%A6%CE%97%CE%9F_%CE%93%CE%91%CE%9B%CE%91%CE%A4%CE%A3%CE%99%CE%9F%CE%A5.pdf (charging plan Π1β, seen in a search only)",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -1123,6 +1172,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Φυλής ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
@@ -1139,6 +1189,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Αλίμου ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
@@ -1156,6 +1207,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Διονύσου ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
@@ -1174,6 +1226,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Μοσχάτου-Ταύρου ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "https://kede.gr/oloklirothike-to-schedio-astikis-prosvasimotitas-tou-dimou-moschatou-tavrou/ (search result: plan completed, no files seen)",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -1207,6 +1260,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Μεγαρέων ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
@@ -1223,6 +1277,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Σαλαμίνας ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "https://svak.salamina.gov.gr/wp-content/uploads/2023/07/texniki-ekthesi-file-B-1-B-2_v1.pdf (mobility plan stage B, 111 pages, opened: no width map or table)",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -1238,9 +1293,25 @@
   "municipality_el": "Πεντέλη",
   "regional_unit": "North Athens",
   "population_2021": 35439,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "Street lines of the city plan (ρυμοτομικές γραμμές)",
+    "url": "https://services8.arcgis.com/2AXUGa0qHeEhhaKS/arcgis/rest/services/POLEODOMIKA_STOIXEIA_1_12_2023/FeatureServer/3",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "vector",
+    "date": "2023-12 (service name)",
+    "terms": "none found. The page of the geoportal says the lines are for information only",
+    "checked": "opened",
+    "note": "10,107 pieces, 285 km. Closed, they make 682 blocks of 4.4 km2, so some lines do not close. No widths written."
+   }
+  ],
   "looked_at": [
+   "own GIS site: https://penteli.gov.gr/γεωπύλη/ and https://experience.arcgis.com/experience/15f0c49aaae24f8f97136982215890ab",
    "search: Δήμος Πεντέλης ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
@@ -1260,6 +1331,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Νέας Φιλαδέλφειας Νέας Χαλκηδόνας ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
@@ -1277,6 +1349,7 @@
   "status": "nothing found",
   "sources": [],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Ασπροπύργου ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
@@ -1324,6 +1397,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Λυκόβρυσης-Πεύκης ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "mobility plan slides, read as text: no widths",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
@@ -1356,6 +1430,7 @@
    }
   ],
   "looked_at": [
+   "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: Δήμος Μεταμόρφωσης ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "mobility plan progress report, read as text: no widths",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
