@@ -18,5 +18,8 @@
  "patras": {"file": "patras", "start": [[38.2466, 21.7346], 16], "bounds": [[38.14, 21.63], [38.33, 21.85]], "views": ["plan"], "tools": [], "about": "planned", "source": "patras", "download": "patras"},
  "agrinio": {"file": "agrinio", "start": [[38.6243, 21.4095], 16], "bounds": [[38.56, 21.33], [38.7, 21.48]], "views": ["plan"], "tools": [], "about": "planned", "source": "agrinio", "download": "agrinio"},
  "messolonghi": {"file": "messolonghi", "start": [[38.3705, 21.43], 16], "bounds": [[38.335, 21.22], [38.53, 21.47]], "views": ["plan"], "tools": [], "about": "planned", "source": "messolonghi", "download": "messolonghi"},
- "nikaia-rentis": {"file": "nikaia-rentis", "start": [[37.9660, 23.6470], 16], "bounds": [[37.935, 23.59], [38.015, 23.71]], "views": ["plan"], "tools": [], "partly": true, "about": "nikaia-rentis", "source": "nikaia-rentis", "download": "nikaia-rentis"}
+ "nikaia-rentis": {"file": "nikaia-rentis", "start": [[37.9660, 23.6470], 16], "bounds": [[37.935, 23.59], [38.015, 23.71]], "views": ["plan"], "tools": [], "partly": true, "about": "nikaia-rentis", "source": "nikaia-rentis", "download": "nikaia-rentis"},
+ "rafina": {"file": "rafina", "start": [[38.0225, 24.006], 16], "bounds": [[37.988, 23.925], [38.048, 24.029]], "views": ["walk"], "tools": [], "walk_classes": "access", "about": "rafina", "source": "rafina", "surveyed": "2021", "download": "rafina"},
+ "acharnes": {"file": "acharnes", "start": [[38.083, 23.74], 16], "bounds": [[38.068, 23.727], [38.096, 23.749]], "views": ["walk"], "tools": [], "walk_classes": "enough", "about": "acharnes", "source": "acharnes", "surveyed": "2022", "download": "acharnes"},
+ "elefsina": {"file": "elefsina", "start": [[38.0425, 23.542], 16], "bounds": [[38.029, 23.511], [38.086, 23.552]], "views": ["walk"], "tools": [], "walk_classes": "enough", "about": "elefsina", "source": "elefsina", "surveyed": "2022", "download": "elefsina"}
 }

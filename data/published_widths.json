@@ -1,5 +1,23 @@
 {
  "sources": {
+  "rafina": {
+   "title": "Mobility plan of the Municipality of Rafina-Pikermi, chapter 8, map on PDF page 7",
+   "title_el": "ΣΒΑΚ Δήμου Ραφήνας - Πικερμίου, κεφάλαιο 8, χάρτης στη σελίδα 7 του PDF",
+   "url": "https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf",
+   "published": "2021-09"
+  },
+  "acharnes": {
+   "title": "Mobility plan of the Municipality of Acharnes, deliverable B, figure 49 (PDF page 120)",
+   "title_el": "ΣΒΑΚ Δήμου Αχαρνών, παραδοτέο Β, εικόνα 49 (σελίδα 120 του PDF)",
+   "url": "https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip",
+   "published": "2022"
+  },
+  "elefsina": {
+   "title": "Mobility plan of the Municipality of Elefsina, stage 2, figures 17 and 18 (PDF pages 46 and 47)",
+   "title_el": "ΣΒΑΚ Δήμου Ελευσίνας, στάδιο 2, εικόνες 17 και 18 (σελίδες 46 και 47 του PDF)",
+   "url": "https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf",
+   "published": "2023-07"
+  },
   "nikaia-rentis": {
    "title": "Legal city blocks, Municipality of Nikaia-Agios Ioannis Rentis",
    "title_el": "Οικοδομικά τετράγωνα, Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη",

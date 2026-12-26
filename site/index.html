@@ -119,6 +119,33 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p data-t="read.lamia_sides"></p>
 <p data-t="read.lamia_shares"></p>
 <p data-t="read.lamia_missing"></p></div>
+<div id="about-rafina" hidden><h2 data-t="from.title"></h2>
+<p data-t="from.rafina"></p>
+<p data-t="from.osm_streets"></p>
+<h2 data-t="read.title"></h2>
+<p data-t="read.clear"></p>
+<p data-t="read.rafina_picture"></p>
+<p data-t="read.rafina_shares"></p>
+<p data-t="read.rafina_missing"></p></div>
+<div id="about-acharnes" hidden><h2 data-t="from.title"></h2>
+<p data-t="from.acharnes"></p>
+<p data-t="from.osm_streets"></p>
+<h2 data-t="read.title"></h2>
+<p data-t="read.clear"></p>
+<p data-t="read.acharnes_part"></p>
+<p data-t="read.acharnes_picture"></p>
+<p data-t="read.acharnes_shares"></p>
+<p data-t="read.acharnes_missing"></p></div>
+<div id="about-elefsina" hidden><h2 data-t="from.title"></h2>
+<p data-t="from.elefsina"></p>
+<p data-t="from.osm_streets"></p>
+<h2 data-t="read.title"></h2>
+<p data-t="read.clear"></p>
+<p data-t="read.elefsina_part"></p>
+<p data-t="read.elefsina_usable"></p>
+<p data-t="read.elefsina_picture"></p>
+<p data-t="read.elefsina_shares"></p>
+<p data-t="read.elefsina_missing"></p></div>
 <div id="about-athens" hidden><h2 data-t="from.title"></h2>
 <p data-t="from.athens"></p>
 <p data-t="from.athens_names"></p>
@@ -208,7 +235,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="summary.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
+const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),1)}):c[0]=='≥'?T('width.from',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
 const inClass=w=>w==null?null:w==0?'none':w<1?'<1.0':w<1.5?'1.0-1.5':w<=2.1?'1.5-2.1':w<=3?'2.1-3.0':'>3.0'; // a width measured in metres is coloured by the class it falls in
 const exact=(p,d)=>[p[`survey_sidewalk_${d}_min_m`],p[`survey_sidewalk_${d}_max_m`]]; // the narrowest and the widest point, and the narrowest gives the colour
 const sd=p=>['left','right'].map(d=>p[`survey_sidewalk_${d}_class_m`]??(exact(p,d)[0]===0&&exact(p,d)[1]?'<1.0':inClass(p[`outline_sidewalk_${d}_width_m`]??exact(p,d)[0]))); // a sidewalk that is missing only in places is not "none"
@@ -226,8 +253,9 @@ steps:[['w0','steps',['steps']],['w4','marked',['marked'],'pt'],['w3','crossing'
 obstacles:[['w0','none',['0']],['w1','under_1',['<1.0']],['w2','1_to_1.5',['1.0-1.5']],['w3','from_1.5',['>=1.5']],['unknown','unknown',['?']]],
 src:['existing','survey','outline','osm','estimated','unknown'].map(k=>[k,k,[k]])};
 const WALK={range:M.walk,metre:[['w0','none',['none']],['w1','under_1',['<1.0']],['w2','1_to_2',['1.0-2.0']],['w4','over_2',['>2.0']],['ped','pedestrian_steps',['ped']],['unknown','unknown',['?']]],outline:[...M.walk.slice(1,5),['ped','pedestrian_steps',['ped']],M.walk[6]],
- access:[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w3','1.5_to_2.1',['1.5-2.1']],['w4','over_2.1',['2.1-3.0','>3.0']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]],exact:M.walk}; // some surveys use other classes
-const NARROW={metre:['none','<1.0'],access:['none','<1.5'],outline:['<1.0','1.0-1.5'],exact:['none','<1.0','1.0-1.5']}; // what the headline counts
+ access:[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w3','1.5_to_2.1',['1.5-2.1']],['w4','over_2.1',['2.1-3.0','>3.0']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]],exact:M.walk,
+ enough:[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w4','from_1.5',['≥1.5']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]]}; // some surveys use other classes
+const NARROW={metre:['none','<1.0'],access:['none','<1.5'],enough:['none','<1.5'],outline:['<1.0','1.0-1.5'],exact:['none','<1.0','1.0-1.5']}; // what the headline counts
 const outlined=p=>town(p.settlement).walk_classes=='outline',onFoot=p=>p.survey_pedestrian_street||p.survey_steps||outlined(p)&&['pedestrian','steps'].includes(p.road_class);
 const ACCESS={crete:M.steps,athens:[['w0','ramps_none',['ramps_none']],['w2','ramps_one',['ramps_one_end']],['w4','ramps_both',['ramps_both_ends']],['unknown','ramps_unknown',['?','ramps_unknown']],['w1','ramp_poor',['ramp_poor','ramp_works'],'pt'],['ped','ramp_good',['ramp_good'],'pt']]}; // Athens recorded the ramps at every place to cross
 const PLAN={compared:M.plan,alone:[['w1','width_under_6',['<6']],['w2','width_6_to_9',['6-9']],['w3','width_9_to_13',['9-13']],['w4','width_over_13',['>13']],['unknown','width_unknown',['?']]]}; // where nothing says how wide the street is today, the plan is shown by itself

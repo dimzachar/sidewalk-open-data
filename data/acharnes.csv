@@ -1,0 +1,465 @@
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,clear_passage_m,osm_last_edit,best_evidence,confidence
+ach-25649082-0,acharnes,25649082,Δημητρίου Δέδε,tertiary,32.0,north,south,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-25649082-1,acharnes,25649082,Δημητρίου Δέδε,tertiary,32.0,north,south,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-25649082-2,acharnes,25649082,Δημητρίου Δέδε,tertiary,58.5,north,south,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-25649082-3,acharnes,25649082,Δημητρίου Δέδε,tertiary,58.5,north,south,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-25649082-4,acharnes,25649082,Δημητρίου Δέδε,tertiary,13.8,north,south,,,,,2021-03-29,unknown,
+ach-25649082-5,acharnes,25649082,Δημητρίου Δέδε,tertiary,56.6,north,south,2022,,<1.5,,2021-03-29,survey,medium
+ach-25649093-0,acharnes,25649093,Σωκράτους,residential,53.7,north,south,2022,<1.5,,,2025-05-27,survey,medium
+ach-25649093-1,acharnes,25649093,Σωκράτους,residential,53.7,north,south,2022,<1.5,,,2025-05-27,survey,medium
+ach-25649093-2,acharnes,25649093,Σωκράτους,residential,30.8,north,south,2022,<1.5,,,2025-05-27,survey,medium
+ach-25649093-3,acharnes,25649093,Σωκράτους,residential,30.8,north,south,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25649093-4,acharnes,25649093,Σωκράτους,residential,40.6,north,south,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25649093-5,acharnes,25649093,Σωκράτους,residential,40.6,north,south,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25649096-22,acharnes,25649096,Σουλίου,residential,50.2,north,south,2022,<1.5,,,2020-07-09,survey,medium
+ach-25649096-23,acharnes,25649096,Σουλίου,residential,50.2,north,south,2022,<1.5,,,2020-07-09,survey,medium
+ach-25649096-24,acharnes,25649096,Σουλίου,residential,31.0,north,south,2022,<1.5,,,2020-07-09,survey,medium
+ach-25649096-25,acharnes,25649096,Σουλίου,residential,31.0,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649096-26,acharnes,25649096,Σουλίου,residential,36.8,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649096-27,acharnes,25649096,Σουλίου,residential,36.8,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649099-0,acharnes,25649099,Δημοκρίτου,tertiary,40.6,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-1,acharnes,25649099,Δημοκρίτου,tertiary,40.6,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-2,acharnes,25649099,Δημοκρίτου,tertiary,31.8,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-3,acharnes,25649099,Δημοκρίτου,tertiary,31.8,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-4,acharnes,25649099,Δημοκρίτου,tertiary,44.0,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-5,acharnes,25649099,Δημοκρίτου,tertiary,22.1,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-6,acharnes,25649099,Δημοκρίτου,tertiary,42.9,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-7,acharnes,25649099,Δημοκρίτου,tertiary,42.9,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-8,acharnes,25649099,Δημοκρίτου,tertiary,35.6,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-9,acharnes,25649099,Δημοκρίτου,tertiary,35.6,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-10,acharnes,25649099,Δημοκρίτου,tertiary,48.4,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-11,acharnes,25649099,Δημοκρίτου,tertiary,48.4,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649099-12,acharnes,25649099,Δημοκρίτου,tertiary,51.1,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25649140-16,acharnes,25649140,Αγίου Γεωργίου,tertiary,38.3,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649140-17,acharnes,25649140,Αγίου Γεωργίου,tertiary,38.3,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649140-18,acharnes,25649140,Αγίου Γεωργίου,tertiary,32.2,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649140-19,acharnes,25649140,Αγίου Γεωργίου,tertiary,32.2,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649140-20,acharnes,25649140,Αγίου Γεωργίου,tertiary,30.5,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649140-21,acharnes,25649140,Αγίου Γεωργίου,tertiary,30.5,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649147-2,acharnes,25649147,Σπετσών,residential,32.6,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649147-3,acharnes,25649147,Σπετσών,residential,32.6,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649147-4,acharnes,25649147,Σπετσών,residential,31.8,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649147-5,acharnes,25649147,Σπετσών,residential,31.8,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649147-6,acharnes,25649147,Σπετσών,residential,42.6,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649147-7,acharnes,25649147,Σπετσών,residential,42.6,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649168-0,acharnes,25649168,Κολοκοτρώνη,residential,56.7,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649168-1,acharnes,25649168,Κολοκοτρώνη,residential,31.2,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649168-2,acharnes,25649168,Κολοκοτρώνη,residential,31.2,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649168-3,acharnes,25649168,Κολοκοτρώνη,residential,33.9,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25649168-4,acharnes,25649168,Κολοκοτρώνη,residential,33.9,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729184-0,acharnes,25729184,Πάρνηθος,tertiary,58.4,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-1,acharnes,25729184,Πάρνηθος,tertiary,31.9,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-2,acharnes,25729184,Πάρνηθος,tertiary,31.9,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-3,acharnes,25729184,Πάρνηθος,tertiary,38.9,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-4,acharnes,25729184,Πάρνηθος,tertiary,38.9,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-5,acharnes,25729184,Πάρνηθος,tertiary,37.1,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-6,acharnes,25729184,Πάρνηθος,tertiary,37.1,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-7,acharnes,25729184,Πάρνηθος,tertiary,44.1,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-8,acharnes,25729184,Πάρνηθος,tertiary,44.1,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-9,acharnes,25729184,Πάρνηθος,tertiary,46.6,west,east,2022,≥1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-10,acharnes,25729184,Πάρνηθος,tertiary,33.1,west,east,2022,≥1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-11,acharnes,25729184,Πάρνηθος,tertiary,33.1,west,east,2022,≥1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-12,acharnes,25729184,Πάρνηθος,tertiary,37.9,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729184-13,acharnes,25729184,Πάρνηθος,tertiary,37.9,west,east,2022,<1.5,<1.5,,2025-05-27,survey,medium
+ach-25729195-0,acharnes,25729195,Μητρομάρα,residential,40.0,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-1,acharnes,25729195,Μητρομάρα,residential,40.0,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-2,acharnes,25729195,Μητρομάρα,residential,39.7,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-3,acharnes,25729195,Μητρομάρα,residential,39.7,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-4,acharnes,25729195,Μητρομάρα,residential,58.7,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-5,acharnes,25729195,Μητρομάρα,residential,58.7,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-6,acharnes,25729195,Μητρομάρα,residential,41.3,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-7,acharnes,25729195,Μητρομάρα,residential,41.3,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-8,acharnes,25729195,Μητρομάρα,residential,41.0,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-9,acharnes,25729195,Μητρομάρα,residential,41.0,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-10,acharnes,25729195,Μητρομάρα,residential,32.3,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729195-11,acharnes,25729195,Μητρομάρα,residential,32.3,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-0,acharnes,25729212,Αθανάσιου Διάκου,residential,45.2,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-1,acharnes,25729212,Αθανάσιου Διάκου,residential,45.2,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-2,acharnes,25729212,Αθανάσιου Διάκου,residential,37.8,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-3,acharnes,25729212,Αθανάσιου Διάκου,residential,37.8,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-4,acharnes,25729212,Αθανάσιου Διάκου,residential,58.4,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-5,acharnes,25729212,Αθανάσιου Διάκου,residential,58.4,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-6,acharnes,25729212,Αθανάσιου Διάκου,residential,45.5,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-7,acharnes,25729212,Αθανάσιου Διάκου,residential,45.5,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-8,acharnes,25729212,Αθανάσιου Διάκου,residential,38.0,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729212-9,acharnes,25729212,Αθανάσιου Διάκου,residential,38.0,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25729413-0,acharnes,25729413,Μεσολογγίου,residential,36.0,north,south,2022,<1.5,none,,2022-01-01,survey,medium
+ach-25729413-1,acharnes,25729413,Μεσολογγίου,residential,36.0,north,south,2022,<1.5,none,,2022-01-01,survey,medium
+ach-25729444-0,acharnes,25729444,Ψαρών,residential,42.9,north-east,south-west,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-25729444-1,acharnes,25729444,Ψαρών,residential,42.9,north-east,south-west,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-25729534-0,acharnes,25729534,Πάγκαλου,tertiary,36.1,north,south,2022,<1.5,≥1.5,,2020-07-09,survey,medium
+ach-25729534-1,acharnes,25729534,Πάγκαλου,tertiary,36.1,north,south,2022,<1.5,≥1.5,,2020-07-09,survey,medium
+ach-25729534-2,acharnes,25729534,Πάγκαλου,tertiary,44.0,north,south,2022,<1.5,≥1.5,,2020-07-09,survey,medium
+ach-25729534-3,acharnes,25729534,Πάγκαλου,tertiary,29.3,north,south,2022,<1.5,≥1.5,,2020-07-09,survey,medium
+ach-25729534-4,acharnes,25729534,Πάγκαλου,tertiary,35.7,north,south,2022,<1.5,≥1.5,,2020-07-09,survey,medium
+ach-25729534-5,acharnes,25729534,Πάγκαλου,tertiary,35.7,north,south,2022,<1.5,≥1.5,,2020-07-09,survey,medium
+ach-25729584-0,acharnes,25729584,Παύλου Μελά,tertiary,42.4,south-west,north-east,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25729584-1,acharnes,25729584,Παύλου Μελά,tertiary,41.8,west,east,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-25729631-0,acharnes,25729631,Πουραΐμη Παναγιώτη,residential,47.4,west,east,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-25729631-1,acharnes,25729631,Πουραΐμη Παναγιώτη,residential,47.4,west,east,2022,,<1.5,,2025-04-14,survey,medium
+ach-25729637-0,acharnes,25729637,Βίκτωρος Ουγκό,residential,48.1,south,north,2022,,<1.5,,2025-04-28,survey,medium
+ach-25729637-1,acharnes,25729637,Βίκτωρος Ουγκό,residential,48.1,south,north,2022,,<1.5,,2025-04-28,survey,medium
+ach-25729637-2,acharnes,25729637,Βίκτωρος Ουγκό,residential,32.9,south,north,2022,,<1.5,,2025-04-28,survey,medium
+ach-25729637-3,acharnes,25729637,Βίκτωρος Ουγκό,residential,32.9,south,north,2022,<1.5,<1.5,,2025-04-28,survey,medium
+ach-25729657-0,acharnes,25729657,Βίκτωρος Ουγκό,residential,32.0,north,south,2022,<1.5,,,2024-07-23,survey,medium
+ach-25729657-1,acharnes,25729657,Βίκτωρος Ουγκό,residential,49.0,north,south,2022,<1.5,,,2024-07-23,survey,medium
+ach-25729657-2,acharnes,25729657,Βίκτωρος Ουγκό,residential,40.5,north,south,2022,<1.5,,,2024-07-23,survey,medium
+ach-25729657-3,acharnes,25729657,Βίκτωρος Ουγκό,residential,40.5,north,south,2022,<1.5,<1.5,,2024-07-23,survey,medium
+ach-25729657-4,acharnes,25729657,Βίκτωρος Ουγκό,residential,38.8,north,south,2022,<1.5,<1.5,,2024-07-23,survey,medium
+ach-25729657-5,acharnes,25729657,Βίκτωρος Ουγκό,residential,38.8,north,south,2022,<1.5,<1.5,,2024-07-23,survey,medium
+ach-25729676-0,acharnes,25729676,Αναγνώστου Κουρκακιώτου,residential,36.8,north,south,2022,<1.5,,,2025-04-14,survey,medium
+ach-25729676-1,acharnes,25729676,Αναγνώστου Κουρκακιώτου,residential,36.8,north,south,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-25729676-2,acharnes,25729676,Αναγνώστου Κουρκακιώτου,residential,53.3,north,south,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-25729676-3,acharnes,25729676,Αναγνώστου Κουρκακιώτου,residential,42.5,north,south,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-25729676-4,acharnes,25729676,Αναγνώστου Κουρκακιώτου,residential,42.5,north,south,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-25729676-5,acharnes,25729676,Αναγνώστου Κουρκακιώτου,residential,37.7,north,south,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-25729676-6,acharnes,25729676,Αναγνώστου Κουρκακιώτου,residential,37.7,north,south,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-25729731-0,acharnes,25729731,Αρχαίου Θεάτρου,residential,59.4,east,west,2022,<1.5,≥1.5,,2025-01-14,survey,medium
+ach-25729731-1,acharnes,25729731,Αρχαίου Θεάτρου,residential,54.1,east,west,2022,<1.5,≥1.5,,2025-01-14,survey,medium
+ach-25729731-2,acharnes,25729731,Αρχαίου Θεάτρου,residential,41.5,east,west,2022,≥1.5,≥1.5,,2025-01-14,survey,medium
+ach-25729731-3,acharnes,25729731,Αρχαίου Θεάτρου,residential,41.5,east,west,2022,≥1.5,≥1.5,,2025-01-14,survey,medium
+ach-25729731-4,acharnes,25729731,Αρχαίου Θεάτρου,residential,26.4,east,west,2022,≥1.5,≥1.5,,2025-01-14,survey,medium
+ach-25729761-0,acharnes,25729761,Αθανάσιου Χειλίου,residential,45.3,south,north,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-25729761-1,acharnes,25729761,Αθανάσιου Χειλίου,residential,45.3,south,north,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-25729761-2,acharnes,25729761,Αθανάσιου Χειλίου,residential,41.7,south,north,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-25729761-3,acharnes,25729761,Αθανάσιου Χειλίου,residential,41.7,south,north,2022,,<1.5,,2023-06-24,survey,medium
+ach-25729768-2,acharnes,25729768,Πινδάρου,residential,34.7,north,south,2022,none,none,,2018-12-06,survey,medium
+ach-25729768-3,acharnes,25729768,Πινδάρου,residential,34.7,north,south,2022,none,none,,2018-12-06,survey,medium
+ach-25729768-4,acharnes,25729768,Πινδάρου,residential,55.9,north,south,2022,≥1.5,≥1.5,,2018-12-06,survey,medium
+ach-25729768-5,acharnes,25729768,Πινδάρου,residential,55.9,north,south,2022,≥1.5,≥1.5,,2018-12-06,survey,medium
+ach-25729780-0,acharnes,25729780,Κοιμήσεως Θεοτόκου,residential,30.6,west,east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-25729780-1,acharnes,25729780,Κοιμήσεως Θεοτόκου,residential,30.6,west,east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-25729780-2,acharnes,25729780,Κοιμήσεως Θεοτόκου,residential,52.7,west,east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-25729780-3,acharnes,25729780,Κοιμήσεως Θεοτόκου,residential,55.9,west,east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-25729780-4,acharnes,25729780,Κοιμήσεως Θεοτόκου,residential,45.2,west,east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-25729780-5,acharnes,25729780,Κοιμήσεως Θεοτόκου,residential,45.2,west,east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-25729854-0,acharnes,25729854,Αν. Μουστακάτου,residential,54.5,south-west,north-east,2022,<1.5,≥1.5,,2021-12-20,survey,medium
+ach-25729861-0,acharnes,25729861,Καποδιστρίου,pedestrian,59.6,south,north,2022,≥1.5,≥1.5,,2021-12-28,survey,medium
+ach-25729861-1,acharnes,25729861,Καποδιστρίου,pedestrian,59.6,south,north,2022,≥1.5,≥1.5,,2021-12-28,survey,medium
+ach-25729872-0,acharnes,25729872,Βασίλειου Λέκκα,residential,55.0,south,north,2022,<1.5,<1.5,,2018-12-13,survey,medium
+ach-25729884-0,acharnes,25729884,Δημοσθένους,residential,43.4,west,east,2022,≥1.5,<1.5,,2022-01-01,survey,medium
+ach-25729884-1,acharnes,25729884,Δημοσθένους,residential,43.4,west,east,2022,≥1.5,<1.5,,2022-01-01,survey,medium
+ach-25729884-2,acharnes,25729884,Δημοσθένους,residential,31.3,west,east,2022,<1.5,<1.5,,2022-01-01,survey,medium
+ach-25729884-3,acharnes,25729884,Δημοσθένους,residential,31.3,west,east,2022,,<1.5,,2022-01-01,survey,medium
+ach-25729884-4,acharnes,25729884,Δημοσθένους,residential,39.8,west,east,2022,,<1.5,,2022-01-01,survey,medium
+ach-25729884-5,acharnes,25729884,Δημοσθένους,residential,39.8,west,east,2022,,<1.5,,2022-01-01,survey,medium
+ach-25729884-6,acharnes,25729884,Δημοσθένους,residential,46.2,west,east,2022,<1.5,<1.5,,2022-01-01,survey,medium
+ach-25729884-7,acharnes,25729884,Δημοσθένους,residential,46.2,west,east,2022,<1.5,<1.5,,2022-01-01,survey,medium
+ach-25729885-0,acharnes,25729885,Ομήρου,residential,35.8,east,west,2022,<1.5,<1.5,,2018-12-10,survey,medium
+ach-25729885-1,acharnes,25729885,Ομήρου,residential,35.8,east,west,2022,<1.5,<1.5,,2018-12-10,survey,medium
+ach-25729885-2,acharnes,25729885,Ομήρου,residential,32.7,east,west,2022,<1.5,<1.5,,2018-12-10,survey,medium
+ach-25729885-3,acharnes,25729885,Ομήρου,residential,32.7,east,west,2022,<1.5,<1.5,,2018-12-10,survey,medium
+ach-25729894-0,acharnes,25729894,Ξενοφώντος,residential,48.7,west,east,2022,<1.5,<1.5,,2018-12-07,survey,medium
+ach-25729894-1,acharnes,25729894,Ξενοφώντος,residential,32.4,west,east,2022,<1.5,<1.5,,2018-12-07,survey,medium
+ach-25729894-2,acharnes,25729894,Ξενοφώντος,residential,32.4,west,east,2022,<1.5,<1.5,,2018-12-07,survey,medium
+ach-25729894-3,acharnes,25729894,Ξενοφώντος,residential,45.0,west,east,2022,<1.5,none,,2018-12-07,survey,medium
+ach-25729894-4,acharnes,25729894,Ξενοφώντος,residential,45.0,west,east,2022,<1.5,none,,2018-12-07,survey,medium
+ach-25729894-5,acharnes,25729894,Ξενοφώντος,residential,43.2,west,east,2022,<1.5,<1.5,,2018-12-07,survey,medium
+ach-25729894-6,acharnes,25729894,Ξενοφώντος,residential,43.2,west,east,2022,<1.5,<1.5,,2018-12-07,survey,medium
+ach-25729894-7,acharnes,25729894,Ξενοφώντος,residential,43.1,west,east,2022,<1.5,<1.5,,2018-12-07,survey,medium
+ach-25729894-8,acharnes,25729894,Ξενοφώντος,residential,43.1,west,east,2022,<1.5,<1.5,,2018-12-07,survey,medium
+ach-25729902-0,acharnes,25729902,Μεσολογγίου,residential,33.1,north,south,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-25729930-0,acharnes,25729930,Οδυσσέως,residential,39.5,west,east,2022,<1.5,<1.5,,2021-12-20,survey,medium
+ach-25729930-1,acharnes,25729930,Οδυσσέως,residential,39.5,west,east,2022,<1.5,<1.5,,2021-12-20,survey,medium
+ach-25729933-0,acharnes,25729933,Μαρίνου Ι.,living_street,50.4,east,west,2022,<1.5,none,,2021-03-29,survey,medium
+ach-25729933-1,acharnes,25729933,Μαρίνου Ι.,living_street,50.4,east,west,2022,<1.5,none,,2021-03-29,survey,medium
+ach-25729939-0,acharnes,25729939,Αν. Μουστακάτου,residential,40.4,south,north,2022,<1.5,<1.5,,2018-12-13,survey,medium
+ach-25729939-1,acharnes,25729939,Αν. Μουστακάτου,residential,40.4,south,north,2022,,<1.5,,2018-12-13,survey,medium
+ach-25729988-0,acharnes,25729988,Παπαδημητρίου,pedestrian,16.0,north,south,,,,,2020-07-09,unknown,
+ach-25729988-1,acharnes,25729988,Παπαδημητρίου,pedestrian,55.1,north,south,2022,≥1.5,≥1.5,,2020-07-09,survey,medium
+ach-25729988-2,acharnes,25729988,Παπαδημητρίου,pedestrian,49.1,north,south,2022,none,none,,2020-07-09,survey,medium
+ach-25729988-3,acharnes,25729988,Παπαδημητρίου,pedestrian,49.1,north,south,2022,none,none,,2020-07-09,survey,medium
+ach-25730003-0,acharnes,25730003,Ξενοφώντος,residential,47.5,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25730003-1,acharnes,25730003,Ξενοφώντος,residential,47.5,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25730003-2,acharnes,25730003,Ξενοφώντος,residential,39.7,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25730003-3,acharnes,25730003,Ξενοφώντος,residential,39.7,east,west,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25730003-4,acharnes,25730003,Ξενοφώντος,residential,34.3,east,west,2022,<1.5,none,,2020-07-09,survey,medium
+ach-25730114-0,acharnes,25730114,Αθανασίου Μπόσδα,secondary,49.2,north,south,2022,≥1.5,≥1.5,,2025-08-12,survey,medium
+ach-25730114-1,acharnes,25730114,Αθανασίου Μπόσδα,secondary,49.2,north,south,2022,≥1.5,≥1.5,,2025-08-12,survey,medium
+ach-25730114-3,acharnes,25730114,Αθανασίου Μπόσδα,secondary,49.2,north,south,2022,≥1.5,,,2025-08-12,survey,medium
+ach-25730114-4,acharnes,25730114,Αθανασίου Μπόσδα,secondary,50.9,north,south,2022,≥1.5,,,2025-08-12,survey,medium
+ach-25730135-0,acharnes,25730135,Φιλαδελφείας,pedestrian,31.5,east,west,2022,≥1.5,≥1.5,,2021-12-28,survey,medium
+ach-25730135-1,acharnes,25730135,Φιλαδελφείας,pedestrian,29.9,east,west,2022,≥1.5,,,2021-12-28,survey,medium
+ach-25730135-2,acharnes,25730135,Φιλαδελφείας,pedestrian,42.0,north-east,south-west,2022,≥1.5,,,2021-12-28,survey,medium
+ach-25730135-3,acharnes,25730135,Φιλαδελφείας,pedestrian,42.0,north-east,south-west,2022,≥1.5,,,2021-12-28,survey,medium
+ach-25730142-0,acharnes,25730142,Γ. Παπανίκα,residential,40.5,north,south,2022,<1.5,<1.5,,2025-05-02,survey,medium
+ach-25730142-1,acharnes,25730142,Γ. Παπανίκα,residential,40.5,north,south,2022,<1.5,<1.5,,2025-05-02,survey,medium
+ach-25730144-0,acharnes,25730144,Δημήτρη Πουραΐμη,tertiary,40.3,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-25730147-0,acharnes,25730147,Κωσταντίνου Κουμπούρη,tertiary,34.1,south-west,north-east,2022,<1.5,<1.5,,2018-12-03,survey,medium
+ach-25730147-1,acharnes,25730147,Κωσταντίνου Κουμπούρη,tertiary,34.5,south-west,north-east,2022,<1.5,<1.5,,2018-12-03,survey,medium
+ach-25730147-2,acharnes,25730147,Κωσταντίνου Κουμπούρη,tertiary,34.5,south-west,north-east,2022,<1.5,<1.5,,2018-12-03,survey,medium
+ach-25730320-0,acharnes,25730320,Ηροδότου,residential,3.9,south-east,north-west,,,,,2020-07-08,unknown,
+ach-25730328-6,acharnes,25730328,Γ. Παπανίκα,residential,35.0,north,south,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-25730328-7,acharnes,25730328,Γ. Παπανίκα,residential,35.0,north,south,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-25730470-4,acharnes,25730470,Δημήτρη Πουραΐμη,residential,35.7,north,south,2022,<1.5,<1.5,,2021-12-28,survey,medium
+ach-25730470-5,acharnes,25730470,Δημήτρη Πουραΐμη,residential,35.7,north,south,2022,<1.5,<1.5,,2021-12-28,survey,medium
+ach-25730470-6,acharnes,25730470,Δημήτρη Πουραΐμη,residential,48.6,north,south,2022,<1.5,<1.5,,2021-12-28,survey,medium
+ach-25730501-0,acharnes,25730501,Π. Μιχαλάκη,residential,41.9,south-west,north-east,2022,<1.5,<1.5,,2024-03-28,survey,medium
+ach-25730501-1,acharnes,25730501,Π. Μιχαλάκη,residential,41.9,south-west,north-east,2022,<1.5,<1.5,,2024-03-28,survey,medium
+ach-25730501-2,acharnes,25730501,Π. Μιχαλάκη,residential,44.7,south-west,north-east,2022,<1.5,<1.5,,2024-03-28,survey,medium
+ach-25730501-3,acharnes,25730501,Π. Μιχαλάκη,residential,44.7,south-west,north-east,2022,<1.5,<1.5,,2024-03-28,survey,medium
+ach-25730501-4,acharnes,25730501,Π. Μιχαλάκη,residential,32.5,south-west,north-east,2022,<1.5,<1.5,,2024-03-28,survey,medium
+ach-25730501-5,acharnes,25730501,Π. Μιχαλάκη,residential,32.5,south-west,north-east,2022,,<1.5,,2024-03-28,survey,medium
+ach-25730501-6,acharnes,25730501,Π. Μιχαλάκη,residential,31.4,south-west,north-east,2022,≥1.5,≥1.5,,2024-03-28,survey,medium
+ach-25730502-11,acharnes,25730502,Καραολή,residential,35.5,south-east,north-west,2022,<1.5,<1.5,,2026-05-24,survey,medium
+ach-25730502-12,acharnes,25730502,Καραολή,residential,35.5,south-east,north-west,2022,<1.5,<1.5,,2026-05-24,survey,medium
+ach-25730556-0,acharnes,25730556,Προσκόπου Γ. Πατηνιώτη,residential,36.7,south-east,north-west,2022,<1.5,<1.5,,2018-12-03,survey,medium
+ach-25730556-1,acharnes,25730556,Προσκόπου Γ. Πατηνιώτη,residential,36.7,south-east,north-west,2022,<1.5,<1.5,,2018-12-03,survey,medium
+ach-25730556-2,acharnes,25730556,Προσκόπου Γ. Πατηνιώτη,residential,34.8,south-east,north-west,2022,<1.5,<1.5,,2018-12-03,survey,medium
+ach-25730556-3,acharnes,25730556,Προσκόπου Γ. Πατηνιώτη,residential,34.8,south-east,north-west,2022,<1.5,<1.5,,2018-12-03,survey,medium
+ach-25730557-0,acharnes,25730557,Μιαούλη,residential,36.1,north-west,south-east,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-25730557-1,acharnes,25730557,Μιαούλη,residential,36.1,north-west,south-east,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-44049782-0,acharnes,44049782,Μπάτη Πέτρου,residential,44.8,north,south,2022,≥1.5,,,2025-06-02,survey,medium
+ach-44049784-0,acharnes,44049784,Θουκυδίδου,residential,56.3,north,south,2022,≥1.5,≥1.5,,2018-06-19,survey,medium
+ach-44049784-1,acharnes,44049784,Θουκυδίδου,residential,56.3,north,south,2022,≥1.5,≥1.5,,2018-06-19,survey,medium
+ach-44049788-0,acharnes,44049788,Φιλαδελφείας,secondary,28.6,north-east,south-west,,,,,2024-04-03,unknown,
+ach-44049791-0,acharnes,44049791,Αδαμάντιου Κοραή,residential,47.2,north-east,south-west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-44049791-1,acharnes,44049791,Αδαμάντιου Κοραή,residential,47.2,north-east,south-west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-44049794-0,acharnes,44049794,Θεόφραστου,residential,50.0,east,west,,,,,2025-05-29,unknown,
+ach-44049794-1,acharnes,44049794,Θεόφραστου,residential,50.0,east,west,,,,,2025-05-29,unknown,
+ach-44049794-2,acharnes,44049794,Θεόφραστου,residential,36.5,north-east,south-west,2022,<1.5,,,2025-05-29,survey,medium
+ach-44049794-3,acharnes,44049794,Θεόφραστου,residential,36.5,north-east,south-west,2022,<1.5,<1.5,,2025-05-29,survey,medium
+ach-44049796-0,acharnes,44049796,Αριστοφάνους,residential,52.8,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-44049798-0,acharnes,44049798,Θερμοπύλων,residential,18.0,south,north,2022,,<1.5,,2025-01-17,survey,medium
+ach-44049798-1,acharnes,44049798,Θερμοπύλων,residential,26.3,south,north,2022,,<1.5,,2025-01-17,survey,medium
+ach-44049798-2,acharnes,44049798,Θερμοπύλων,residential,52.4,south,north,2022,,<1.5,,2025-01-17,survey,medium
+ach-44049798-3,acharnes,44049798,Θερμοπύλων,residential,15.1,south,north,2022,,<1.5,,2025-01-17,survey,medium
+ach-44049798-4,acharnes,44049798,Θερμοπύλων,residential,53.8,south,north,2022,,<1.5,,2025-01-17,survey,medium
+ach-44049802-0,acharnes,44049802,Λέοντως Σοφού,residential,52.4,north,south,2022,<1.5,<1.5,,2018-12-12,survey,medium
+ach-44049802-1,acharnes,44049802,Λέοντως Σοφού,residential,32.7,north,south,2022,<1.5,<1.5,,2018-12-12,survey,medium
+ach-44049802-2,acharnes,44049802,Λέοντως Σοφού,residential,32.7,north,south,2022,<1.5,<1.5,,2018-12-12,survey,medium
+ach-44049806-0,acharnes,44049806,Παρ. Σακελλαρίου,tertiary,45.2,east,west,2022,,<1.5,,2021-03-29,survey,medium
+ach-44049806-1,acharnes,44049806,Παρ. Σακελλαρίου,tertiary,49.8,east,west,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-44049806-2,acharnes,44049806,Παρ. Σακελλαρίου,tertiary,49.8,east,west,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-44049808-0,acharnes,44049808,Αν. Βρεττού,residential,39.2,south-west,north-east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-44049808-1,acharnes,44049808,Αν. Βρεττού,residential,39.2,south-west,north-east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-44049810-0,acharnes,44049810,Θερμοπύλων,pedestrian,39.3,south,north,2022,≥1.5,≥1.5,,2018-12-13,survey,medium
+ach-44049812-0,acharnes,44049812,Παυσανίου,residential,34.8,east,west,2022,none,,,2025-05-28,survey,medium
+ach-44049812-1,acharnes,44049812,Παυσανίου,residential,34.8,south-east,north-west,,,,,2025-05-28,unknown,
+ach-44049812-2,acharnes,44049812,Παυσανίου,residential,49.6,south-east,north-west,2022,<1.5,none,,2025-05-28,survey,medium
+ach-44049816-0,acharnes,44049816,Οδυσσέως,tertiary,42.0,west,east,2022,<1.5,<1.5,,2020-09-27,survey,medium
+ach-44049816-1,acharnes,44049816,Οδυσσέως,tertiary,42.0,west,east,2022,<1.5,<1.5,,2020-09-27,survey,medium
+ach-44049816-2,acharnes,44049816,Οδυσσέως,tertiary,32.4,west,east,2022,<1.5,<1.5,,2020-09-27,survey,medium
+ach-44049816-3,acharnes,44049816,Οδυσσέως,tertiary,32.4,west,east,2022,<1.5,<1.5,,2020-09-27,survey,medium
+ach-44049817-0,acharnes,44049817,Δημοσθένους,residential,42.9,west,east,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-44049817-1,acharnes,44049817,Δημοσθένους,residential,42.9,west,east,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-44049817-2,acharnes,44049817,Δημοσθένους,residential,46.8,west,east,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-44049817-3,acharnes,44049817,Δημοσθένους,residential,31.4,west,east,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-44049817-4,acharnes,44049817,Δημοσθένους,residential,40.4,west,east,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-44049817-5,acharnes,44049817,Δημοσθένους,residential,40.4,west,east,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-44049818-0,acharnes,44049818,Τσακάλωφ,residential,41.2,north,south,2022,none,none,,2021-03-29,survey,medium
+ach-44049818-1,acharnes,44049818,Τσακάλωφ,residential,41.2,north,south,2022,none,none,,2021-03-29,survey,medium
+ach-48368555-0,acharnes,48368555,Λιοσίων,tertiary,30.5,north-west,south-east,2022,≥1.5,≥1.5,,2023-06-24,survey,medium
+ach-48368555-1,acharnes,48368555,Λιοσίων,tertiary,30.5,north-west,south-east,,,,,2023-06-24,unknown,
+ach-48368555-2,acharnes,48368555,Λιοσίων,tertiary,29.3,north-west,south-east,2022,,<1.5,,2023-06-24,survey,medium
+ach-48368555-3,acharnes,48368555,Λιοσίων,tertiary,28.2,north-west,south-east,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-48368555-4,acharnes,48368555,Λιοσίων,tertiary,42.6,north,south,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-48368555-5,acharnes,48368555,Λιοσίων,tertiary,19.8,north,south,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-48368555-6,acharnes,48368555,Λιοσίων,tertiary,31.3,north,south,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-83175387-0,acharnes,83175387,Δημήτρη Βαρελά,residential,51.3,east,west,2022,≥1.5,,,2020-09-21,survey,medium
+ach-83175388-0,acharnes,83175388,Φιλαδελφείας,secondary,47.0,north-east,south-west,,,,,2025-10-11,unknown,
+ach-83175388-1,acharnes,83175388,Φιλαδελφείας,secondary,47.0,north-east,south-west,2022,≥1.5,≥1.5,,2025-10-11,survey,medium
+ach-83175391-0,acharnes,83175391,Δεκελείας,pedestrian,35.7,north-west,south-east,2022,≥1.5,,,2025-01-17,survey,medium
+ach-83175391-1,acharnes,83175391,Δεκελείας,pedestrian,35.7,north-west,south-east,2022,≥1.5,,,2025-01-17,survey,medium
+ach-83175392-0,acharnes,83175392,Αν. Βρεττού,tertiary,56.0,east,west,,,,,2025-05-28,unknown,
+ach-83175392-1,acharnes,83175392,Αν. Βρεττού,tertiary,54.8,north-east,south-west,2022,<1.5,,,2025-05-28,survey,medium
+ach-83175392-2,acharnes,83175392,Αν. Βρεττού,tertiary,54.8,north-east,south-west,2022,<1.5,,,2025-05-28,survey,medium
+ach-83348280-0,acharnes,83348280,Δημοκρίτου,residential,34.9,west,east,2022,<1.5,<1.5,,2018-12-13,survey,medium
+ach-83385852-0,acharnes,83385852,Φ. Δέδε,secondary,12.7,south-west,north-east,,,,,2026-05-03,unknown,
+ach-83385852-1,acharnes,83385852,Φ. Δέδε,secondary,5.2,south,north,,,,,2026-05-03,unknown,
+ach-83388944-0,acharnes,83388944,Πάρνηθος,tertiary,33.8,west,east,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-83388944-1,acharnes,83388944,Πάρνηθος,tertiary,33.8,west,east,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-83388944-2,acharnes,83388944,Πάρνηθος,tertiary,14.4,north-west,south-east,2022,<1.5,,,2025-04-14,survey,medium
+ach-83388944-3,acharnes,83388944,Πάρνηθος,tertiary,42.9,west,east,2022,<1.5,<1.5,,2025-04-14,survey,medium
+ach-83388947-0,acharnes,83388947,Ιωάννη Θηβαίου,residential,40.0,east,west,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-83388947-1,acharnes,83388947,Ιωάννη Θηβαίου,residential,40.0,east,west,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-83388947-2,acharnes,83388947,Ιωάννη Θηβαίου,residential,39.9,east,west,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-83388947-3,acharnes,83388947,Ιωάννη Θηβαίου,residential,39.9,east,west,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-83388947-4,acharnes,83388947,Ιωάννη Θηβαίου,residential,36.2,east,west,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-83388947-5,acharnes,83388947,Ιωάννη Θηβαίου,residential,36.2,east,west,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-180472958-0,acharnes,180472958,Αναστάσιου Βαρελά,tertiary,40.9,north,south,,,,,2020-07-09,unknown,
+ach-180472958-1,acharnes,180472958,Αναστάσιου Βαρελά,tertiary,40.9,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-180472959-0,acharnes,180472959,Εθνικής Αντιστάσεως,tertiary,16.1,north,south,2022,,<1.5,,2020-07-09,survey,medium
+ach-180472959-1,acharnes,180472959,Εθνικής Αντιστάσεως,tertiary,45.6,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-180472959-2,acharnes,180472959,Εθνικής Αντιστάσεως,tertiary,28.6,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-180472972-3,acharnes,180472972,Αγίου Κωνσταντίνου,secondary,38.4,south,north,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-180472972-4,acharnes,180472972,Αγίου Κωνσταντίνου,secondary,38.4,south,north,2022,<1.5,<1.5,,2021-03-29,survey,medium
+ach-180472975-4,acharnes,180472975,Β. Παγώνα,residential,33.7,east,west,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-180472975-5,acharnes,180472975,Β. Παγώνα,residential,33.7,east,west,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-180472978-0,acharnes,180472978,Δεκελείας,tertiary,37.4,south,north,2022,≥1.5,≥1.5,,2025-05-28,survey,medium
+ach-180472978-1,acharnes,180472978,Δεκελείας,tertiary,37.4,south,north,2022,≥1.5,≥1.5,,2025-05-28,survey,medium
+ach-180472978-2,acharnes,180472978,Δεκελείας,tertiary,40.0,south,north,2022,≥1.5,≥1.5,,2025-05-28,survey,medium
+ach-180472978-3,acharnes,180472978,Δεκελείας,tertiary,40.0,south,north,2022,≥1.5,≥1.5,,2025-05-28,survey,medium
+ach-180472978-4,acharnes,180472978,Δεκελείας,tertiary,41.3,south,north,2022,≥1.5,≥1.5,,2025-05-28,survey,medium
+ach-180472978-5,acharnes,180472978,Δεκελείας,tertiary,32.5,south,north,2022,≥1.5,≥1.5,,2025-05-28,survey,medium
+ach-180472978-6,acharnes,180472978,Δεκελείας,tertiary,32.5,south,north,2022,≥1.5,≥1.5,,2025-05-28,survey,medium
+ach-180472978-7,acharnes,180472978,Δεκελείας,tertiary,58.0,south,north,2022,≥1.5,≥1.5,,2025-05-28,survey,medium
+ach-180730572-0,acharnes,180730572,Δημοκρίτου,residential,43.7,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-1,acharnes,180730572,Δημοκρίτου,residential,43.7,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-2,acharnes,180730572,Δημοκρίτου,residential,45.1,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-3,acharnes,180730572,Δημοκρίτου,residential,45.1,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-4,acharnes,180730572,Δημοκρίτου,residential,31.1,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-5,acharnes,180730572,Δημοκρίτου,residential,31.1,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-6,acharnes,180730572,Δημοκρίτου,residential,33.9,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-7,acharnes,180730572,Δημοκρίτου,residential,33.9,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-8,acharnes,180730572,Δημοκρίτου,residential,43.3,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-9,acharnes,180730572,Δημοκρίτου,residential,43.3,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-10,acharnes,180730572,Δημοκρίτου,residential,37.2,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-11,acharnes,180730572,Δημοκρίτου,residential,37.2,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-12,acharnes,180730572,Δημοκρίτου,residential,33.3,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-180730572-13,acharnes,180730572,Δημοκρίτου,residential,33.3,east,west,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-182462717-0,acharnes,182462717,Δημήτρη Βαρελά,residential,8.0,west,east,,,,,2022-01-01,unknown,
+ach-184278123-0,acharnes,184278123,Εθνικής Αντιστάσεως,tertiary,43.3,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-184278123-1,acharnes,184278123,Εθνικής Αντιστάσεως,tertiary,43.3,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-184278124-0,acharnes,184278124,,secondary,24.8,south,north,2022,,<1.5,,2025-02-16,survey,medium
+ach-184278124-1,acharnes,184278124,,secondary,18.7,south,north,2022,,<1.5,,2025-02-16,survey,medium
+ach-184571272-0,acharnes,184571272,Κωνσταντινουπόλεως,residential,15.6,north,south,,,,,2020-07-09,unknown,
+ach-184571273-0,acharnes,184571273,Κωνσταντινουπόλεως,secondary,19.1,north,south,,,,,2025-01-17,unknown,
+ach-184571273-1,acharnes,184571273,Κωνσταντινουπόλεως,secondary,14.1,north-west,south-east,2022,,≥1.5,,2025-01-17,survey,medium
+ach-184571275-0,acharnes,184571275,Φιλαδελφείας,secondary,18.6,north-east,south-west,2022,≥1.5,,,2025-01-17,survey,medium
+ach-184571275-1,acharnes,184571275,Φιλαδελφείας,secondary,42.9,north-east,south-west,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-184571275-2,acharnes,184571275,Φιλαδελφείας,secondary,42.9,north-east,south-west,2022,,≥1.5,,2025-01-17,survey,medium
+ach-184571275-3,acharnes,184571275,Φιλαδελφείας,secondary,46.3,north-east,south-west,2022,≥1.5,,,2025-01-17,survey,medium
+ach-184571275-4,acharnes,184571275,Φιλαδελφείας,secondary,46.3,east,west,2022,,≥1.5,,2025-01-17,survey,medium
+ach-184571275-5,acharnes,184571275,Φιλαδελφείας,secondary,43.6,east,west,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-184571275-6,acharnes,184571275,Φιλαδελφείας,secondary,43.6,east,west,2022,,≥1.5,,2025-01-17,survey,medium
+ach-184571275-7,acharnes,184571275,Φιλαδελφείας,secondary,20.9,east,west,2022,,≥1.5,,2025-01-17,survey,medium
+ach-184571275-8,acharnes,184571275,Φιλαδελφείας,secondary,31.5,east,west,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-184571275-9,acharnes,184571275,Φιλαδελφείας,secondary,29.0,east,west,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-184571275-10,acharnes,184571275,Φιλαδελφείας,secondary,51.7,east,west,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-184571275-11,acharnes,184571275,Φιλαδελφείας,secondary,44.9,east,west,2022,,≥1.5,,2025-01-17,survey,medium
+ach-184571275-12,acharnes,184571275,Φιλαδελφείας,secondary,44.9,south-east,north-west,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-184571276-0,acharnes,184571276,Φιλαδελφείας,secondary,22.8,west,east,,,,,2025-04-09,unknown,
+ach-184799217-3,acharnes,184799217,Κωνσταντινουπόλεως,residential,55.2,north-west,south-east,2022,<1.5,none,,2020-07-09,survey,medium
+ach-184799217-4,acharnes,184799217,Κωνσταντινουπόλεως,residential,39.7,north-west,south-east,2022,<1.5,none,,2020-07-09,survey,medium
+ach-184799217-5,acharnes,184799217,Κωνσταντινουπόλεως,residential,39.7,north-west,south-east,2022,<1.5,none,,2020-07-09,survey,medium
+ach-184799217-6,acharnes,184799217,Κωνσταντινουπόλεως,residential,33.4,north-west,south-east,2022,<1.5,none,,2020-07-09,survey,medium
+ach-184799217-7,acharnes,184799217,Κωνσταντινουπόλεως,residential,33.4,north-west,south-east,2022,<1.5,,,2020-07-09,survey,medium
+ach-186189409-0,acharnes,186189409,,secondary,18.1,north-west,south-east,2022,≥1.5,,,2018-12-12,survey,medium
+ach-186189413-0,acharnes,186189413,Βύρωνος,pedestrian,44.1,east,west,2022,≥1.5,,,2025-06-02,survey,medium
+ach-186189413-1,acharnes,186189413,Βύρωνος,pedestrian,35.9,east,west,2022,≥1.5,,,2025-06-02,survey,medium
+ach-186189413-2,acharnes,186189413,Βύρωνος,pedestrian,35.9,east,west,2022,≥1.5,≥1.5,,2025-06-02,survey,medium
+ach-188662345-0,acharnes,188662345,Αναστάσιου Βαρελά,residential,32.2,south,north,2022,,<1.5,,2020-07-08,survey,medium
+ach-188662345-1,acharnes,188662345,Αναστάσιου Βαρελά,residential,32.2,south,north,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-188662345-2,acharnes,188662345,Αναστάσιου Βαρελά,residential,45.8,south,north,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-188662345-3,acharnes,188662345,Αναστάσιου Βαρελά,residential,46.5,south,north,2022,<1.5,<1.5,,2020-07-08,survey,medium
+ach-218922857-0,acharnes,218922857,Βασίλειου Λέκκα,residential,30.5,south,north,2022,none,<1.5,,2018-12-13,survey,medium
+ach-218922859-0,acharnes,218922859,Παπαδημητρίου,residential,35.4,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-218922859-1,acharnes,218922859,Παπαδημητρίου,residential,35.4,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-218922859-2,acharnes,218922859,Παπαδημητρίου,residential,37.6,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-218922859-3,acharnes,218922859,Παπαδημητρίου,residential,37.6,north,south,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-222901298-0,acharnes,222901298,Αθηνών,secondary,5.7,north-west,south-east,,,,,2025-02-16,unknown,
+ach-222901298-1,acharnes,222901298,Αθηνών,secondary,26.9,north-west,south-east,2022,,<1.5,,2025-02-16,survey,medium
+ach-222901300-0,acharnes,222901300,Αρχαίου Θεάτρου,secondary,33.9,west,east,2022,<1.5,<1.5,,2020-09-27,survey,medium
+ach-222901300-1,acharnes,222901300,Αρχαίου Θεάτρου,secondary,33.9,west,east,2022,<1.5,<1.5,,2020-09-27,survey,medium
+ach-222901300-2,acharnes,222901300,Αρχαίου Θεάτρου,secondary,22.8,west,east,2022,<1.5,<1.5,,2020-09-27,survey,medium
+ach-232155170-0,acharnes,232155170,Βασίλειου Λέκκα,residential,12.6,north,south,2022,<1.5,none,,2018-12-13,survey,medium
+ach-232155170-1,acharnes,232155170,Βασίλειου Λέκκα,residential,48.9,north,south,2022,<1.5,<1.5,,2018-12-13,survey,medium
+ach-232155170-2,acharnes,232155170,Βασίλειου Λέκκα,residential,43.3,north,south,2022,none,<1.5,,2018-12-13,survey,medium
+ach-232155170-3,acharnes,232155170,Βασίλειου Λέκκα,residential,43.3,north,south,2022,none,<1.5,,2018-12-13,survey,medium
+ach-232155170-4,acharnes,232155170,Βασίλειου Λέκκα,residential,36.2,north,south,2022,<1.5,<1.5,,2018-12-13,survey,medium
+ach-232155170-5,acharnes,232155170,Βασίλειου Λέκκα,residential,36.2,north,south,2022,<1.5,<1.5,,2018-12-13,survey,medium
+ach-252910692-0,acharnes,252910692,Δημοσθένους,living_street,23.5,north,south,,,,,2021-06-11,unknown,
+ach-259190628-0,acharnes,259190628,Αγίου Κωνσταντίνου,living_street,51.7,south-west,north-east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-260994690-0,acharnes,260994690,Δεκελείας,tertiary,18.0,south,north,,,,,2025-01-17,unknown,
+ach-260994690-1,acharnes,260994690,Δεκελείας,tertiary,5.6,west,east,,,,,2025-01-17,unknown,
+ach-275578878-0,acharnes,275578878,Μιαούλη,pedestrian,36.9,south-east,north-west,2022,<1.5,<1.5,,2021-06-11,survey,medium
+ach-275578878-1,acharnes,275578878,Μιαούλη,pedestrian,36.9,south-west,north-east,2022,<1.5,≥1.5,,2021-06-11,survey,medium
+ach-275578879-0,acharnes,275578879,Μιαούλη,residential,28.4,south-east,north-west,2022,<1.5,<1.5,,2021-06-11,survey,medium
+ach-334833438-0,acharnes,334833438,Ηρώων Πολυτεχνείου,residential,42.0,east,west,2022,<1.5,,,2020-07-09,survey,medium
+ach-334833438-1,acharnes,334833438,Ηρώων Πολυτεχνείου,residential,34.8,east,west,2022,≥1.5,,,2020-07-09,survey,medium
+ach-334833438-2,acharnes,334833438,Ηρώων Πολυτεχνείου,residential,34.8,east,west,2022,≥1.5,,,2020-07-09,survey,medium
+ach-337460806-0,acharnes,337460806,Αν. Μουστακάτου,residential,41.5,south,north,2022,<1.5,<1.5,,2022-10-18,survey,medium
+ach-337460806-1,acharnes,337460806,Αν. Μουστακάτου,residential,43.8,south,north,2022,<1.5,<1.5,,2022-10-18,survey,medium
+ach-361500810-0,acharnes,361500810,Αθηνών,secondary,38.9,north-west,south-east,2022,<1.5,<1.5,,2023-02-27,survey,medium
+ach-361500810-1,acharnes,361500810,Αθηνών,secondary,38.9,north-west,south-east,2022,<1.5,<1.5,,2023-02-27,survey,medium
+ach-367815632-25,acharnes,367815632,Ηρώων Πολυτεχνείου,tertiary,58.1,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-367815632-26,acharnes,367815632,Ηρώων Πολυτεχνείου,tertiary,58.1,east,west,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-371353259-0,acharnes,371353259,Δημήτρη Βαρελά,residential,34.0,west,east,2022,none,<1.5,,2025-01-17,survey,medium
+ach-371353259-1,acharnes,371353259,Δημήτρη Βαρελά,residential,34.0,west,east,2022,none,<1.5,,2025-01-17,survey,medium
+ach-371353259-2,acharnes,371353259,Δημήτρη Βαρελά,residential,27.7,west,east,2022,none,<1.5,,2025-01-17,survey,medium
+ach-371353259-3,acharnes,371353259,Δημήτρη Βαρελά,residential,53.4,west,east,2022,none,<1.5,,2025-01-17,survey,medium
+ach-371353262-0,acharnes,371353262,Φ. Δέδε,secondary,43.9,south,north,2022,<1.5,<1.5,,2020-09-27,survey,medium
+ach-371353262-1,acharnes,371353262,Φ. Δέδε,secondary,47.5,south,north,2022,<1.5,<1.5,,2020-09-27,survey,medium
+ach-405117435-0,acharnes,405117435,,pedestrian,36.4,north,south,,,,,2016-03-22,unknown,
+ach-405117436-0,acharnes,405117436,,pedestrian,16.6,south,north,2022,≥1.5,≥1.5,,2016-03-22,survey,medium
+ach-405117437-0,acharnes,405117437,,pedestrian,21.5,north,south,2022,,≥1.5,,2023-09-18,survey,medium
+ach-405117438-0,acharnes,405117438,,steps,13.0,north,south,2022,≥1.5,≥1.5,,2016-03-22,survey,medium
+ach-405117440-0,acharnes,405117440,Δεκελείας,pedestrian,25.7,north,south,2022,≥1.5,,,2025-01-13,survey,medium
+ach-408314366-0,acharnes,408314366,Φιλαδελφείας,pedestrian,7.7,east,west,,,,,2025-01-13,unknown,
+ach-419246862-0,acharnes,419246862,Πάρνηθος,tertiary,42.7,west,east,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-419246862-1,acharnes,419246862,Πάρνηθος,tertiary,11.0,west,east,,,,,2025-01-17,unknown,
+ach-419246862-2,acharnes,419246862,Πάρνηθος,tertiary,43.7,west,east,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-419246862-3,acharnes,419246862,Πάρνηθος,tertiary,43.7,west,east,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-419246862-4,acharnes,419246862,Πάρνηθος,tertiary,58.0,west,east,2022,≥1.5,≥1.5,,2025-01-17,survey,medium
+ach-419246863-0,acharnes,419246863,Παύλου Μελά,tertiary,38.0,east,west,2022,<1.5,<1.5,,2023-09-18,survey,medium
+ach-419246864-0,acharnes,419246864,Παύλου Μελά,tertiary,46.4,east,west,2022,<1.5,<1.5,,2021-12-28,survey,medium
+ach-419246865-0,acharnes,419246865,Πάρνηθος,tertiary,14.1,west,east,,,,,2021-03-29,unknown,
+ach-419246867-0,acharnes,419246867,Κωνσταντινουπόλεως,secondary,43.4,north-west,south-east,2022,<1.5,≥1.5,,2022-05-13,survey,medium
+ach-419246867-1,acharnes,419246867,Κωνσταντινουπόλεως,secondary,43.4,north-west,south-east,2022,<1.5,≥1.5,,2022-05-13,survey,medium
+ach-419246867-2,acharnes,419246867,Κωνσταντινουπόλεως,secondary,31.1,north-west,south-east,2022,<1.5,≥1.5,,2022-05-13,survey,medium
+ach-419246867-3,acharnes,419246867,Κωνσταντινουπόλεως,secondary,31.1,north-west,south-east,2022,<1.5,≥1.5,,2022-05-13,survey,medium
+ach-419246867-4,acharnes,419246867,Κωνσταντινουπόλεως,secondary,42.4,north-west,south-east,2022,<1.5,≥1.5,,2022-05-13,survey,medium
+ach-419246867-5,acharnes,419246867,Κωνσταντινουπόλεως,secondary,42.4,north-west,south-east,2022,<1.5,≥1.5,,2022-05-13,survey,medium
+ach-419246868-0,acharnes,419246868,Αγίου Κωνσταντίνου,secondary,44.3,south-east,north-west,2022,<1.5,<1.5,,2025-10-11,survey,medium
+ach-419246868-1,acharnes,419246868,Αγίου Κωνσταντίνου,secondary,14.1,north-east,south-west,2022,,<1.5,,2025-10-11,survey,medium
+ach-419246869-0,acharnes,419246869,Αρχαίου Θεάτρου,residential,6.5,east,west,,,,,2023-06-24,unknown,
+ach-419246869-1,acharnes,419246869,Αρχαίου Θεάτρου,residential,39.7,east,west,2022,≥1.5,≥1.5,,2023-06-24,survey,medium
+ach-419246869-2,acharnes,419246869,Αρχαίου Θεάτρου,residential,39.7,east,west,2022,≥1.5,≥1.5,,2023-06-24,survey,medium
+ach-424341862-0,acharnes,424341862,Αγίου Κωνσταντίνου,secondary,28.4,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-424341862-1,acharnes,424341862,Αγίου Κωνσταντίνου,secondary,21.9,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-424341863-0,acharnes,424341863,Οδυσσέως,secondary,35.2,west,east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-424341863-1,acharnes,424341863,Οδυσσέως,secondary,39.0,west,east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-424341863-2,acharnes,424341863,Οδυσσέως,secondary,39.0,west,east,2022,<1.5,<1.5,,2018-12-06,survey,medium
+ach-447233090-0,acharnes,447233090,Κωσταντίνου Κουμπούρη,tertiary,38.3,north-east,south-west,2022,<1.5,<1.5,,2022-02-09,survey,medium
+ach-447233090-1,acharnes,447233090,Κωσταντίνου Κουμπούρη,tertiary,38.3,north-east,south-west,2022,<1.5,<1.5,,2022-02-09,survey,medium
+ach-447233090-2,acharnes,447233090,Κωσταντίνου Κουμπούρη,tertiary,43.4,north-east,south-west,2022,<1.5,<1.5,,2022-02-09,survey,medium
+ach-447233090-3,acharnes,447233090,Κωσταντίνου Κουμπούρη,tertiary,43.4,north-east,south-west,2022,<1.5,<1.5,,2022-02-09,survey,medium
+ach-447233090-4,acharnes,447233090,Κωσταντίνου Κουμπούρη,tertiary,42.5,north-east,south-west,2022,<1.5,<1.5,,2022-02-09,survey,medium
+ach-447233090-5,acharnes,447233090,Κωσταντίνου Κουμπούρη,tertiary,42.5,north-east,south-west,2022,<1.5,<1.5,,2022-02-09,survey,medium
+ach-447233090-6,acharnes,447233090,Κωσταντίνου Κουμπούρη,tertiary,49.1,north-east,south-west,2022,<1.5,<1.5,,2022-02-09,survey,medium
+ach-447233090-7,acharnes,447233090,Κωσταντίνου Κουμπούρη,tertiary,49.1,east,west,2022,<1.5,<1.5,,2022-02-09,survey,medium
+ach-630014864-0,acharnes,630014864,Οδυσσέως,residential,43.8,west,east,2022,<1.5,<1.5,,2021-12-20,survey,medium
+ach-637743371-5,acharnes,637743371,Χρίστου Βρεττού,residential,37.1,west,east,2022,<1.5,<1.5,,2021-12-28,survey,medium
+ach-637743371-6,acharnes,637743371,Χρίστου Βρεττού,residential,37.1,west,east,2022,<1.5,<1.5,,2021-12-28,survey,medium
+ach-652559586-0,acharnes,652559586,Πάγκαλου,tertiary,35.6,north,south,2022,<1.5,,,2020-07-09,survey,medium
+ach-652559586-1,acharnes,652559586,Πάγκαλου,tertiary,35.6,north,south,2022,<1.5,≥1.5,,2020-07-09,survey,medium
+ach-653263560-0,acharnes,653263560,Αγίου Κωνσταντίνου,secondary,42.4,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-653263560-1,acharnes,653263560,Αγίου Κωνσταντίνου,secondary,42.4,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-653303447-0,acharnes,653303447,Αγίας Τριάδος,tertiary,30.0,north-west,south-east,2022,,<1.5,,2024-07-23,survey,medium
+ach-653303447-1,acharnes,653303447,Αγίας Τριάδος,tertiary,42.1,north-west,south-east,2022,<1.5,<1.5,,2024-07-23,survey,medium
+ach-653303447-2,acharnes,653303447,Αγίας Τριάδος,tertiary,42.1,north-west,south-east,2022,<1.5,<1.5,,2024-07-23,survey,medium
+ach-653303447-3,acharnes,653303447,Αγίας Τριάδος,tertiary,42.1,north-west,south-east,2022,<1.5,<1.5,,2024-07-23,survey,medium
+ach-653303447-4,acharnes,653303447,Αγίας Τριάδος,tertiary,41.3,north-west,south-east,2022,<1.5,<1.5,,2024-07-23,survey,medium
+ach-653303447-5,acharnes,653303447,Αγίας Τριάδος,tertiary,41.3,north-west,south-east,2022,<1.5,<1.5,,2024-07-23,survey,medium
+ach-653303447-6,acharnes,653303447,Αγίας Τριάδος,tertiary,41.3,north-west,south-east,2022,<1.5,<1.5,,2024-07-23,survey,medium
+ach-653303450-0,acharnes,653303450,Αθηνών,secondary,47.9,north-west,south-east,2022,<1.5,<1.5,,2025-02-16,survey,medium
+ach-653303455-0,acharnes,653303455,Αγίου Κωνσταντίνου,secondary,33.6,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-653303455-1,acharnes,653303455,Αγίου Κωνσταντίνου,secondary,33.6,south,north,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-654020699-0,acharnes,654020699,Μητρομάρα,residential,47.8,south-east,north-west,2022,<1.5,<1.5,,2018-12-13,survey,medium
+ach-654020699-1,acharnes,654020699,Μητρομάρα,residential,47.8,south-east,north-west,2022,<1.5,<1.5,,2018-12-13,survey,medium
+ach-654020699-2,acharnes,654020699,Μητρομάρα,residential,47.8,south-east,north-west,2022,<1.5,<1.5,,2018-12-13,survey,medium
+ach-654586968-0,acharnes,654586968,Αρχαίου Θεάτρου,secondary,21.4,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-654638338-0,acharnes,654638338,Πάρνηθος,tertiary,38.8,west,east,2022,<1.5,≥1.5,,2022-10-18,survey,medium
+ach-654638338-1,acharnes,654638338,Πάρνηθος,tertiary,38.8,west,east,2022,<1.5,≥1.5,,2022-10-18,survey,medium
+ach-678809119-0,acharnes,678809119,Αθηνών,secondary,13.8,north-west,south-east,2022,<1.5,<1.5,,2025-05-28,survey,medium
+ach-678809119-1,acharnes,678809119,Αθηνών,secondary,57.1,north-west,south-east,2022,<1.5,<1.5,,2025-05-28,survey,medium
+ach-722925953-0,acharnes,722925953,Αρχαίου Θεάτρου,secondary,50.8,west,east,2022,<1.5,<1.5,,2020-07-09,survey,medium
+ach-723382331-0,acharnes,723382331,Φιλαδελφείας,secondary,21.8,south-west,north-east,,,,,2022-02-09,unknown,
+ach-1013756878-0,acharnes,1013756878,Παύλου Μελά,tertiary,42.1,east,west,2022,<1.5,≥1.5,,2021-12-28,survey,medium
+ach-1013756878-1,acharnes,1013756878,Παύλου Μελά,tertiary,41.8,east,west,2022,<1.5,<1.5,,2021-12-28,survey,medium
+ach-1017450088-0,acharnes,1017450088,Δημοσθένους,residential,5.2,west,east,,,,,2022-01-01,unknown,
+ach-1017457084-0,acharnes,1017457084,Αριστοτέλους,secondary,30.1,south,north,2022,,≥1.5,,2025-02-16,survey,medium
+ach-1017457090-0,acharnes,1017457090,Αριστοτέλους,secondary,20.3,south,north,2022,,≥1.5,,2024-06-12,survey,medium
+ach-1017457090-1,acharnes,1017457090,Αριστοτέλους,secondary,57.0,south,north,2022,,≥1.5,,2024-06-12,survey,medium
+ach-1017457090-2,acharnes,1017457090,Αριστοτέλους,secondary,51.2,south,north,2022,,≥1.5,,2024-06-12,survey,medium
+ach-1017457091-0,acharnes,1017457091,Αριστοτέλους,secondary,21.1,south,north,2022,,≥1.5,,2024-06-12,survey,medium
+ach-1149908089-0,acharnes,1149908089,Αριστοτέλους,secondary,17.5,south,north,2022,,≥1.5,,2024-06-12,survey,medium
+ach-1184734342-0,acharnes,1184734342,Μαραθώνος,residential,30.2,east,west,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-1184734342-1,acharnes,1184734342,Μαραθώνος,residential,42.1,east,west,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-1184734342-2,acharnes,1184734342,Μαραθώνος,residential,42.1,east,west,2022,<1.5,<1.5,,2023-06-24,survey,medium
+ach-1267068726-0,acharnes,1267068726,Π. Μιχαλάκη,residential,15.3,west,east,,,,,2025-08-12,unknown,
+ach-1267081124-0,acharnes,1267081124,,residential,34.8,east,west,2022,<1.5,<1.5,,2024-03-28,survey,medium
+ach-1267081124-1,acharnes,1267081124,,residential,34.8,east,west,2022,<1.5,<1.5,,2024-03-28,survey,medium
+ach-1268574846-0,acharnes,1268574846,Φιλαδελφείας,secondary,13.2,north-east,south-west,,,,,2024-04-03,unknown,
+ach-1268574846-1,acharnes,1268574846,Φιλαδελφείας,secondary,5.1,north-east,south-west,,,,,2024-04-03,unknown,
