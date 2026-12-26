@@ -32,7 +32,7 @@ def test_the_shares_are_those_of_the_towns_own_files():
             file, read, bad = FILES[r['town']]['map'].get('file', 'segments'), 0, 0
             for f in json.loads((ROOT / f'data/{file}.geojson').read_text(encoding='utf8'))['features']:
                 p = f['properties']
-                if p['settlement'] != r['town'] or p.get('survey_pedestrian_street') or p.get('survey_steps') or p['road_class'] in ('pedestrian', 'steps'): continue
+                if p['settlement'] != r['town'] or p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): continue
                 for side in ('left', 'right'):
                     c, high = p.get(f'survey_sidewalk_{side}_class_m'), p.get(f'survey_sidewalk_{side}_max_m')
                     if not c and high is None: continue
