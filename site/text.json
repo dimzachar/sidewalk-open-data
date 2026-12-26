@@ -758,6 +758,9 @@
  "survey.2023.half": {
   "en": "Mobility plan, file of January 2023",
   "el": "ΣΒΑΚ, αρχείο του Ιανουαρίου 2023"},
+ "survey.undated.half": {
+  "en": "Charging point plan of September 2021, survey date not stated",
+  "el": "Σχέδιο φόρτισης οχημάτων, Σεπτέμβριος 2021. Η ημερομηνία αποτύπωσης δεν αναφέρεται"},
  "survey.2022.enough": {
   "en": "Survey for the mobility plan, 2022",
   "el": "Απογραφή για το ΣΒΑΚ, 2022"},
@@ -782,6 +785,9 @@
  "survey.neither_exact": {
   "en": "<b>At its narrowest point, neither sidewalk reaches 1.50 m</b>, before counting any obstacle.",
   "el": "<b>Στο στενότερο σημείο του, κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b>, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
+ "survey.neither_undated": {
+  "en": "<b>Neither sidewalk is wider than 1.5 m</b> in the plan, before counting any obstacle. It does not say when the street was surveyed.",
+  "el": "<b>Κανένα πεζοδρόμιο δεν είναι φαρδύτερο από 1,5 μ.</b> στο σχέδιο, πριν υπολογιστεί οποιοδήποτε εμπόδιο. Δεν αναφέρεται πότε αποτυπώθηκε ο δρόμος."},
  "side_check.contradicted": {
   "en": "<b>The two sides may be swapped here.</b> The municipality’s maps of kerbs, sidewalks and city blocks show the wider sidewalk on the other side.",
   "el": "<b>Οι δύο πλευρές μπορεί εδώ να είναι αντίστροφα.</b> Οι χάρτες του δήμου για κράσπεδα, πεζοδρόμια και οικοδομικά τετράγωνα δείχνουν το φαρδύτερο πεζοδρόμιο στην άλλη πλευρά."},
