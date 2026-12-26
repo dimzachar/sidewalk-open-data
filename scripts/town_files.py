@@ -63,9 +63,21 @@ def pages(data):
     """The pages that the nightly checks open for the towns."""
     return _joined({}, ((n, t.get('pages', {})) for n, t in files(data).items()), 'page')
 
+def _features(page):
+    """The texts of each feature that has a file of its own, site/text/<feature>.json. Every key starts with the feature's name, so two features never use the same one."""
+    found = {}
+    for n in sorted(os.listdir(f'{page}/text')) if os.path.isdir(f'{page}/text') else []:
+        if not n.endswith('.json'): continue
+        T = _json(f'{page}/text/{n}'); stray = [k for k in T if not k.startswith(n[:-5] + '.')]
+        if stray: sys.exit(f'site/text/{n} has a text that does not start with "{n[:-5]}.": {stray[0]}')
+        found.update(T)
+    return found
+
 def texts(data, page):
     """All the page's texts. The title and the description name every town."""
-    F = files(data); T = _joined(_json(f'{page}/text.json'), ((n, t['text']) for n, t in F.items()), 'text')
+    shared = _json(f'{page}/text.json'); own = _features(page); twice = sorted(set(shared) & set(own))
+    if twice: sys.exit(f'site/text.json and site/text/ both have the text {twice[0]}.')
+    F = files(data); T = _joined({**shared, **own}, ((n, t['text']) for n, t in F.items()), 'text')
     groups = {g: [F[n]['described'] for n in _by(F, 'described') if F[n]['described']['in'] == g] for g in ('whole', 'part', 'crete', 'planned')}
     def names(group, lang):
         found = [d[lang] for d in groups[group]]

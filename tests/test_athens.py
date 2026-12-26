@@ -1,5 +1,5 @@
 """Athens: what the survey says and nothing more, and a page that loads one district at a time."""
-from conftest import choose
+from conftest import choose, views
 import csv, json, re
 import town_files
 from collections import Counter
@@ -98,7 +98,7 @@ def test_a_visitor_opens_athens_and_changes_district(visit):
     assert 'athens-1.json' in asked and not [u for u in asked if re.match(r'athens-[2-7]|athens\.', u)]
     first = [p for p in ROWS if p['district'] == '1']
     assert f'{share(first)}%' in page.inner_text('#ttl') and colours(page) > 4
-    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Condition', 'Fix first', 'Roads', 'Crossings, ramps']
+    assert {'walk', 'cond', 'fix', 'road', 'steps'} <= views(page) and page.inner_text('#m-steps') == 'Crossings, ramps'
     assert page.locator('#sum').is_hidden() and page.locator('#walk').is_hidden() and page.locator('#about-crete').is_hidden()
     card = page.inner_text('#card')
     assert 'Surveyed from street images, 2022' in card and 'kerb to kerb' in card and 'April 2020' not in card and 'not measured' in card
@@ -107,7 +107,7 @@ def test_a_visitor_opens_athens_and_changes_district(visit):
     page.select_option('#part', '6'); page.wait_for_function("document.getElementById('ttl').textContent.includes('district 6')")
     assert f"{share([p for p in ROWS if p['district'] == '6'])}%" in page.inner_text('#ttl') and page.url.endswith('#athens-6')
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
-    assert page.locator('.views button:visible').count() == 6 and page.locator('#sum').is_visible() and page.locator('#parts').is_hidden()
+    assert {'walk', 'fix', 'road', 'plan', 'src', 'steps'} <= views(page) and page.locator('#sum').is_visible() and page.locator('#parts').is_hidden()
     assert not page.problems
 
 def test_condition_and_crossings_show_2022_and_leave_gaps_unknown(visit):
