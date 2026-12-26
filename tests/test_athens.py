@@ -10,6 +10,9 @@ load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('athens.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
 TOWNS = load('towns.json')
+ACCESS = load('athens-access.geojson')['features']
+CROSSINGS, RAMPS = ([f['properties'] for f in ACCESS if f['properties']['kind'] == k] for k in ('crossing', 'ramp'))
+STATES = ('survey_sidewalk_left_condition', 'survey_sidewalk_right_condition')
 WALKS = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
 judged = lambda p: not p['survey_pedestrian_street'] and not p['survey_steps']
 bad = lambda test: [p['id'] for p in ROWS if not test(p)][:10]
@@ -41,7 +44,7 @@ def test_every_width_comes_from_the_survey_in_its_own_classes():
     assert source['url'] == 'https://walkable.cityofathens.gr/'
 
 def test_unknown_stays_unknown():
-    said = lambda p: any(p[k] for k in ('survey_road_width_m', *WALKS, 'survey_pedestrian_street', 'survey_steps'))
+    said = lambda p: any(p[k] for k in ('survey_road_width_m', *WALKS, *STATES, 'survey_pedestrian_street', 'survey_steps'))
     assert not bad(lambda p: (p['best_evidence'], p['confidence'], p['survey_date']) == (('survey', 'medium', '2022') if said(p) else ('unknown', None, None)))
     assert not bad(lambda p: judged(p) or not any(p[k] for k in WALKS))
     assert not bad(lambda p: not any(v in ('', 0, '?', 'unknown') for k, v in p.items() if k != 'best_evidence'))
@@ -55,6 +58,34 @@ def test_the_shares_are_close_to_those_the_project_published():
     for c, published in (('<1.0', 706), ('1.0-2.0', 619), ('>2.0', 476)):
         assert abs(km[c] / total - published / (706 + 619 + 476)) < .08, c
 
+def test_condition_is_the_surveys_and_never_given_without_a_sidewalk():
+    assert not bad(lambda p: all(p[k] in (None, 'poor', 'fair', 'good', 'works') for k in STATES))
+    assert not bad(lambda p: all(p[s] is None or judged(p) and p[w] != 'none' for s, w in zip(STATES, WALKS)))
+    # strategy, 6.2 and table of indicators: 57% of the sidewalks are in poor condition and 13% in good; 4% of the sides have none
+    km = Counter()
+    for p in ROWS:
+        for s, w in zip(STATES, WALKS): km['none' if p[w] == 'none' else p[s]] += p['length_m']
+    total = sum(v for k, v in km.items() if k)
+    for k, published in (('poor', .57), ('good', .13), ('none', .04)): assert abs(km[k] / total - published) < .08, k
+
+def test_crossings_and_ramps_say_only_what_the_survey_says():
+    ids = [p['id'] for p in CROSSINGS + RAMPS]
+    assert len(set(ids)) == len(ids) and not set(ids) & {p['id'] for p in ROWS}
+    everywhere = {'id', 'kind', 'settlement', 'district', 'source', 'date', 'stretches'}
+    allowed = {'crossing': {'place': {'junction', 'pedestrian_street', 'footbridge', 'mid_block'}, 'markings': {None, 'none', 'clear', 'worn'}, 'ramps': {None, 'none', 'one_end', 'both_ends'}},
+               'ramp': {'condition': {'poor', 'works', 'good'}, 'turning_space': {None, 'yes', 'no'}}}
+    real = {p['id'] for p in ROWS}
+    for p in CROSSINGS + RAMPS:
+        assert set(p) == everywhere | set(allowed[p['kind']]) and all(p[k] in v for k, v in allowed[p['kind']].items()), p
+        assert (p['settlement'], p['source'], p['date']) == ('athens', TOWNS['athens']['source'], '2022') and set(p['stretches']) <= real, p
+
+def test_a_blank_in_the_survey_is_not_a_missing_ramp_or_zebra():
+    """The counts of the survey's own files. A 0 there means nothing was recorded, and 1 means there is none."""
+    assert Counter(p['ramps'] for p in CROSSINGS) == {'none': 9927, 'both_ends': 2750, 'one_end': 2158, None: 2079}
+    assert Counter(p['markings'] for p in CROSSINGS) == {'none': 13562, 'worn': 797, 'clear': 655, None: 1900}
+    assert Counter(p['condition'] for p in RAMPS) == {'good': 3693, 'poor': 2535, 'works': 17}
+    assert Counter(p['turning_space'] for p in RAMPS) == {'yes': 5091, 'no': 1140, None: 14}
+
 # --- the page
 
 def test_a_visitor_opens_athens_and_changes_district(visit):
@@ -65,7 +96,7 @@ def test_a_visitor_opens_athens_and_changes_district(visit):
     assert 'athens-1.json' in asked and not [u for u in asked if re.match(r'athens-[2-7]|athens\.', u)]
     first = [p for p in ROWS if p['district'] == '1']
     assert f'{share(first)}%' in page.inner_text('#ttl') and colours(page) > 4
-    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Roads']
+    assert page.locator('.views button:visible').all_inner_texts() == ['Sidewalks', 'Condition', 'Roads', 'Crossings, ramps']
     assert page.locator('#sum').is_hidden() and page.locator('#walk').is_hidden() and page.locator('#about-crete').is_hidden()
     card = page.inner_text('#card')
     assert 'Surveyed from street images, 2022' in card and 'kerb to kerb' in card and 'April 2020' not in card and 'not measured' in card
@@ -76,6 +107,38 @@ def test_a_visitor_opens_athens_and_changes_district(visit):
     page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")
     assert page.locator('.views button:visible').count() == 6 and page.locator('#sum').is_visible() and page.locator('#parts').is_hidden()
     assert not page.problems
+
+def test_condition_and_crossings_show_2022_and_leave_gaps_unknown(visit):
+    page = ready(visit())
+    asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
+    page.click('#a-athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
+    page.click('#m-cond')
+    assert page.locator('#keys .k').count() == 7 and colours(page) > 4 and 'images of 2022' in page.inner_text('#cond')
+    assert 'poor condition' in page.inner_text('#card') or 'fair condition' in page.inner_text('#card') or 'good condition' in page.inner_text('#card') or 'under works' in page.inner_text('#card')
+    assert not [u for u in asked if 'access' in u]          # crossings are fetched only by a visitor who asks for them
+    def shows(part):
+        page.wait_for_function(f"document.getElementById('few').textContent.includes('district {part}')"); ready(page)
+        q = [p for p in CROSSINGS if p['district'] == part]; n = Counter(p['ramps'] for p in q); known = len(q) - n[None]
+        note = page.inner_text('#steps')
+        assert f'drew {len(q)} places' in note and f"{round(100 * n['none'] / known)}% have none at either end" in note
+        assert 'blank is unknown' in note and 'images of 2022' in note and 'OpenStreetMap' not in note and 'does not show which streets a wheelchair can use' in note
+        assert page.locator('#k-w0 b').last.inner_text() == str(n['none']) and page.locator('#k-unknown b').last.inner_text() == ''
+        assert page.locator('#k-ped b').last.inner_text() == str(sum(p['district'] == part and p['condition'] == 'good' for p in RAMPS))
+        assert colours(page) > 4
+    page.click('#m-steps'); shows('1')
+    page.select_option('#part', '3'); shows('3')
+    assert asked.count('athens-1-access.json') == 1 and asked.count('athens-3-access.json') == 1
+    with page.expect_download() as d: page.click('#steps-save')
+    assert Path(d.value.path()).read_bytes() == (ROOT / 'data/athens-access.geojson').read_bytes()
+    page.click('#a-agios-nikolaos'); page.wait_for_function("document.getElementById('few').textContent.includes('Agios Nikolaos')")
+    assert 'OpenStreetMap' in page.inner_text('#steps') and page.inner_text('#m-steps') == 'Steps, crossings' and page.locator('#m-cond').is_hidden()
+    assert not page.problems
+
+def test_crossings_that_do_not_load_leave_the_view_as_it_was(visit):
+    page = ready(visit(block='-access.json'))
+    page.click('#a-athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
+    page.click('#m-steps'); page.wait_for_function("document.getElementById('msg').textContent.includes('did not load')")
+    assert page.get_attribute('#m-walk', 'aria-pressed') == 'true' and page.locator('#steps').is_hidden()
 
 def test_a_street_is_found_in_any_district_and_town(visit):
     page = ready(visit())
@@ -112,8 +175,8 @@ def test_a_visitor_can_report_a_width_in_athens(visit, site):
 def test_athens_is_all_greek_and_fits(visit, width):
     page = ready(visit(width, 780, locale='el-GR'))
     page.click('#a-athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Αθήνας')")
-    for mode in ('road', 'walk'):
-        page.click(f'#m-{mode}')
+    for mode in ('road', 'cond', 'steps', 'walk'):
+        page.click(f'#m-{mode}'); page.wait_for_function(f"document.getElementById('m-{mode}').getAttribute('aria-pressed') == 'true'"); ready(page)
         assert not english(page) - {'Walkable', 'Athens'}
         assert page.evaluate('document.documentElement.scrollWidth') <= width
     assert not page.problems

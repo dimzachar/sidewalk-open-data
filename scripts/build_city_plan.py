@@ -17,13 +17,14 @@ from collections import Counter
 from pyproj import Transformer
 from shapely import make_valid
 from shapely.geometry import LineString, Polygon, box, shape
-from shapely.ops import substring, transform
+from shapely.ops import polygonize, substring, transform, unary_union
 from shapely.strtree import STRtree
 from map_layer import feature, side, write
 
 WFS = '/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&srsName=EPSG:2100&outputFormat=application/json&typeNames='
 PATRAS = 'https://portal.gispatras.gr/public_rasters/publish/OpenGeodata/%CE%9F%CE%99%CE%9A%CE%9F%CE%94%CE%9F%CE%9C%CE%99%CE%9A%CE%91%20%CE%A4%CE%95%CE%A4%CE%A1%CE%91%CE%93%CE%A9%CE%9D%CE%91%20%CE%A3%CE%A7%CE%95%CE%94%CE%99%CE%9F%CE%A5%20%CE%A0%CE%9F%CE%9B%CE%95%CE%A9%CE%A3_v2025.zip'
-# town: start of the ids, area covered, tiles it is asked for in (the street API limits each answer), one or more layers of city blocks
+NIKAIA = 'https://gis.nikaia-rentis.gov.gr' + WFS + 'geonode:'
+# town: start of the ids, area covered, tiles it is asked for in (the street API limits each answer), city blocks (one layer or several)
 TOWNS = {
     'heraklion': ('her', (25.098, 35.298, 25.187, 35.348), (5, 4), 'http://services.heraklion.gr' + WFS + 'herakliovect:tsp_pol_ot'),
     'patras': ('pat', (21.655, 38.155, 21.825, 38.312), (12, 12), PATRAS),
@@ -31,8 +32,10 @@ TOWNS = {
     'messolonghi': ('mes', (21.240, 38.353, 21.446, 38.512), (10, 8), 'https://gis.messolonghi.gov.gr' + WFS + 'mesvec:tsp_pol_ot'),
     'ilion': ('ili', (23.683, 38.015, 23.730, 38.053), (4, 4), 'https://gis.ilion.gr' + WFS + 'ilionvec:tsp_pol_oikodomika_tetragona'),
     'egaleo': ('ega', (23.665, 37.976, 23.698, 38.010), (4, 4), 'https://gis.egaleo.gr' + WFS + 'gis:tsp_pol_ot'),
-    'agia-paraskevi': ('agp', (23.805, 37.996, 23.849, 38.024), (4, 3), 'https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_xoris_tropop_ex',
-                       'https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_tropop_ex')}
+    'agia-paraskevi': ('agp', (23.805, 37.996, 23.849, 38.024), (4, 3), ('https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_xoris_tropop_ex',
+                                                                      'https://gis.agiaparaskevi.gr' + WFS + 'vec:tsp_pol_ot_tropop_ex')),
+    'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
+BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
 # what a layer writes beside a block whose plan was annulled or never made, unless it was approved again
 NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|εκτός\s+σχεδίου|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
@@ -70,6 +73,10 @@ def without_a_plan(file):
     if zipfile.is_zipfile(file): return []
     return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry']
             and any(isinstance(v, str) and NO_PLAN.search(v) and not AGAIN.search(v) for v in f['properties'].values())]
+
+def inside(file):
+    """The area a municipality's boundary, published as a line, goes around."""
+    return unary_union(list(polygonize(unary_union([shape(f['geometry']) for f in json.load(open(file, encoding='utf8'))['features']]))))
 
 def streets(folder, area, grid, btree):
     """OpenStreetMap streets in metres: {way: (tags, date, node ids)}, {node: point}. Tiles without a city block are not asked for."""
@@ -127,15 +134,18 @@ def settle(v, n):
     return (round(st.median(v), 1), len(v)) if q[2] - q[0] < MAX_SPREAD else (None, None)
 
 def main(town, cache, data):
-    start, area, grid, *sources = TOWNS[town]; os.makedirs(cache, exist_ok=True)
-    files = [fetch(cache, f'blocks{i or ""}', source) for i, source in enumerate(sources)]
+    start, area, grid, source = TOWNS[town]; os.makedirs(cache, exist_ok=True)
+    layers = [source] if isinstance(source, str) else source
+    files = [fetch(cache, f'blocks{n or ""}', url) for n, url in enumerate(layers)]
     blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in files for b in without_a_plan(f)])
+    own = inside(fetch(cache, 'boundary', BOUNDARY[town])) if town in BOUNDARY else None
     btree = STRtree(blocks)
     rings = [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]
     edges = [LineString(c) for r in rings for c in zip(r.coords, r.coords[1:]) if c[0] != c[1]]; legal = STRtree(edges)
     cut = list(pieces(*streets(cache, area, grid, btree))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
     for i, (way, t, date, k, line) in enumerate(cut):
-        if not len(btree.query(line.interpolate(line.length / 2).buffer(NEAR), 'intersects')): continue
+        middle = line.interpolate(line.length / 2)
+        if not len(btree.query(middle.buffer(NEAR), 'intersects')) or own and not own.contains(middle): continue
         plan, n = settle(*readings(line, i, lines, network, edges, legal, blocks, btree)); kind = t['highway'].removesuffix('_link')
         if plan and len(void.query(line.buffer(plan, cap_style='flat'), 'intersects')): plan = n = None
         walk = kind in ('pedestrian', 'steps')
