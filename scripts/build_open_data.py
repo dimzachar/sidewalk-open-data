@@ -6,7 +6,7 @@ It reads the towns from data/towns/, so a new town comes along by itself. It sto
 - one of its columns in metres is neither in WIDTHS nor in LEFT_OUT below.
 The addresses and columns under data/v1/ are a promise to other people's programs. Add to them; never rename, remove or reuse one.
 """
-import csv, datetime, html, io, json, math, os, re, sys, zipfile
+import csv, datetime, html, io, json, math, os, re, sys, unicodedata, zipfile
 import build_narrowest, town_files
 
 VERSION, ZOOM = 'v1', 16
@@ -263,8 +263,8 @@ def described(texts, towns, sources, lang):
     yield 'list', [[T(f'rule.{k}')] for k in ('unknown', 'planned', 'compare', 'passage', 'share')]
     yield 'h2', T('towns')
     yield 'p', [before, link(odbl, 'https://opendatacommons.org/licenses/odbl/1-0/'), after]
-    for town, t in towns.items():
-        yield 'h3', t['name'][lang]
+    for t in sorted(towns.values(), key=lambda t: plain(t['name'][lang])):
+        yield 'fold', t['name'][lang]
         yield 'p', [T('town.stretches', n=t['stretches'], km=n(t['length_km'])).rstrip('.') + '. ' + T('town.known', walk=n(t['known_km']['sidewalk_on_a_side']), road=n(t['known_km']['road']), planned=n(t['known_km']['planned']))]
         yield 'p', [('b', T('town.covers')), ' ' + t['coverage'][lang]]
         yield 'p', [('b', T('town.licence')), f" {t['licence'] or T('town.no_licence')}. ", ('b', T('town.commercial')), f" {T('answer.' + t['commercial_use'])}. ", ('b', T('town.terms')), f" {t['terms'][lang]}"] + ([' (', link(T('town.terms_link'), t['terms_url']), ')'] if t['terms_url'] else [])
@@ -281,6 +281,7 @@ def described(texts, towns, sources, lang):
         yield 'h3', ('code', column)
         yield 'table', [T('value'), T('meaning')], words(group)
     yield 'h2', T('sources')
+    yield 'fold', T('sources.all', n=len(sources))
     yield 'list', [[link(s['title' if lang == 'en' else 'title_el'], s['url']), ' (', ('code', name), f"). {s['method'][lang]}"] for name, s in sources.items()]
     yield 'h2', T('api')
     yield 'p', [T('api.lead')]
@@ -288,6 +289,10 @@ def described(texts, towns, sources, lang):
         ('index.json', 'index'), ('towns/{town}.json', 'town'), (f'tiles/{ZOOM}/{{x}}/{{y}}.json', 'tile'), (f'tiles/{ZOOM}/index.json', 'tiles'), ('streets/{town}.json', 'streets'), ('narrowest/{town}.json', 'narrowest'))]
     yield 'p', [T('api.versions')]
     yield 'p', [T('api.mcp') + ' ', ('code', '/mcp'), ' (', link(T('api.guide'), 'https://github.com/dimzachar/sidewalk-open-data/blob/master/docs/mcp.md'), ')']
+
+def plain(name):
+    """For the order of an alphabet: Άργος stands among the names in Α, not before all of them."""
+    return ''.join(c for c in unicodedata.normalize('NFD', name.lower()) if not unicodedata.combining(c))
 
 def inline(x, h):
     if isinstance(x, list): return ''.join(inline(y, h) for y in x)
@@ -300,8 +305,11 @@ def page_html(texts, blocks, lang, head):
     T = lambda key: html.escape(texts[f'open.{key}'][lang])
     mb = T('save').replace('{mb}', str(head['mb']))
     out = [f'<p><a href="./">{T("back")}</a></p><h1>{T("title")}</h1><p>{T("lead")}</p><p><a class="bt" href="data/{VERSION}/greece-street-widths.zip" download>{mb}</a></p><p class="s">{T("inside")}</p><p class="s">{T("excel")}</p>']
+    folded = False                                                                      # a fold holds everything up to the next fold or part
     for kind, first, *rest in blocks:
-        if kind == 'list': out.append('<ul>' + ''.join(f'<li>{inline(x, True)}</li>' for x in first) + '</ul>')
+        if folded and kind in ('fold', 'h2'): out.append('</details>'); folded = False
+        if kind == 'fold': out.append(f'<details><summary><h3>{inline(first, True)}</h3></summary>'); folded = True
+        elif kind == 'list': out.append('<ul>' + ''.join(f'<li>{inline(x, True)}</li>' for x in first) + '</ul>')
         elif kind == 'table': out.append('<table><thead><tr>' + ''.join(f'<th scope="col">{inline(c, True)}</th>' for c in first) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{inline(a, True)}</th><td>{inline(b, True)}</td></tr>' for a, b in rest[0]) + '</tbody></table>')
         elif kind == 'files': out.append('<p class="b">' + ''.join(f'<a class="bt" href="data/{VERSION}/{url}" download>{html.escape(name)}</a>' for name, url in first) + '</p>')
         else: out.append(f'<{kind}>{inline(first, True)}</{kind}>')
@@ -314,7 +322,7 @@ def markdown(blocks):
         if kind == 'list': out.append('\n'.join(f'- {inline(x, False)}' for x in first))
         elif kind == 'table': out.append('\n'.join([f'| {first[0]} | {first[1]} |', '|---|---|', *(f'| {inline(a, False)} | {inline(b, False)} |' for a, b in rest[0])]))
         elif kind == 'files': continue
-        else: out.append({'h2': '## ', 'h3': '### ', 'p': ''}[kind] + inline(first, False))
+        else: out.append({'h2': '## ', 'h3': '### ', 'fold': '### ', 'p': ''}[kind] + inline(first, False))
     return '\n\n'.join(out) + '\n'
 
 if __name__ == '__main__': build(*sys.argv[1:4])

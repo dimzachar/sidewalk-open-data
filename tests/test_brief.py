@@ -45,7 +45,7 @@ def test_each_figure_is_of_what_was_read_and_shows_what_was_not(visit):
     for town, t in TOWNS.items():
         whole, lines = summary(page, town)
         every = streets(town, min(t['parts']) if 'parts' in t else None)
-        limit = 1.0 if t['walk_classes'] == 'metre' else 1.65 if t['walk_classes'] == 'from_165' else 1.5
+        limit = 1.0 if t['walk_classes'] == 'metre' else 1.65 if t['walk_classes'] in ('from_165', 'to_165') else 1.5
         def thin(p, s):
             w = widest(town, p, s)
             return w[0] < limit or w[0] == limit and not w[1]

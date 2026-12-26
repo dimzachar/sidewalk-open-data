@@ -1,0 +1,74 @@
+"""Write the page of the schools that have only narrow or missing sidewalks around them, <out_dir>/schools.html.
+scripts/build_site.py runs it after the open dataset. What narrow, missing and unknown mean, and which towns take part, is as in build_stops.py.
+
+A school often lies between several streets, and nobody recorded where its gate is. So every street beside it counts, not the nearest alone:
+- beside it is a street that runs for ALONG m or more within BESIDE m of the school, or that is at most TIE m further than the nearest one. None is further than REACH m;
+- the school is listed only when all of them have a narrow or missing sidewalk on both sides;
+- one side that is wide enough, or a pedestrian street, is enough to leave it out. Otherwise one unknown street makes the school unknown. Steps are not looked at.
+The distance is from the edge of the grounds, or from the school's point where OpenStreetMap draws no grounds. Schools in the same grounds are one (near_ramps.py).
+"""
+import html
+from shapely.ops import nearest_points
+import build_stops as B, near_ramps, town_files
+
+REACH, BESIDE, TIE, ALONG = 25, 15, 5, 15
+
+def beside(streets, ground):
+    """The stretches beside a school, the nearest first."""
+    near = sorted((ground.distance(streets.lines[i]), int(i)) for i in streets.tree.query(ground, 'dwithin', REACH) if streets.s[i]['on_foot'] != 'steps')
+    if not near: return []
+    reach = max(near[0][0] + TIE, BESIDE); area = ground.buffer(reach)
+    along = [i for d, i in near if d <= reach and streets.lines[i].intersection(area).length >= ALONG]
+    return along or [near[0][1]]
+
+def town_schools(stretches, places):
+    """The schools listed, each with its streets, and how many there are of each kind."""
+    limit = B.limit_of(stretches); streets = B.Streets(stretches, limit); count = dict.fromkeys(('listed', 'fine', 'unknown'), 0); listed = []
+    for school, ground in near_ramps.sites(places, 'school'):
+        found = beside(streets, ground)
+        if not found: continue
+        judged = [(streets.s[i], *(('fine', []) if streets.s[i]['on_foot'] else streets.judge(i, nearest_points(streets.lines[i], ground)[0]))) for i in found]
+        states = {state for _, state, _ in judged}; state = 'fine' if 'fine' in states else 'unknown' if 'unknown' in states else 'listed'
+        count[state] += 1
+        if state != 'listed': continue
+        rows = {}      # several stretches of one street with the same widths are one row
+        for s, _, sides in judged: rows.setdefault((s['street_name'], tuple(sorted(str((w['min_m'], w['max_m'])) for _, _, w in sides))), (s, sides))
+        listed.append({'name': school['name'], 'xy': school['xy'], 'streets': list(rows.values()), 'missing': any(v == 'none' for _, sides in rows.values() for _, v, _ in sides)})
+    listed.sort(key=lambda x: (not x['missing'], x['name'] or '~', x['xy']))
+    return {'limit': limit, 'count': count, 'listed': listed}
+
+def load(data, out): return B.load(data, out, 'school', town_schools)
+
+def build(data, page, out): B.write(page, out, 'schools', town_files.texts(data, page), content, load(data, out))
+
+def content(texts, lang, towns, closed, day, read_on):
+    esc = html.escape; T, num, date, both = B.words(texts, 'schools', lang); S = B.words(texts, 'stops', lang)[0]
+    link = lambda n, name: f'<a href="./#{n}">{esc(name[lang])}</a>'
+    order = sorted((n for n in towns if sum(towns[n]['count'].values())), key=lambda n: (-towns[n]['count']['listed'], towns[n]['name'][lang])); found = [n for n in order if towns[n]['listed']]
+    judged = lambda t: t['count']['listed'] + t['count']['fine']; total = lambda k: sum(towns[n]['count'][k] for n in order)
+    said = lambda t: ('' if t['says_none'] else f' {esc(T("no_none"))}') + (f' {esc(S("drawn"))}' if t['drawn'] else '')
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
+           f'<p>{esc(T("count", n=total("listed"), all=total("listed") + total("fine"), towns=len(found), unknown=total("unknown")))}</p>',
+           '<p class="toc">' + ' '.join(f'<a href="#schools-{n}-{lang}">{esc(towns[n]["name"][lang])} ({len(towns[n]["listed"])})</a>' for n in found) + '</p>']
+    for n in found:
+        t = towns[n]; year = t['year'] if (t['year'] or '')[:4].isdigit() else S('undated')
+        source = ', '.join(f'<a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a>' for s in t['sources'])
+        coarse = f' {esc(S("coarse", first=num(B.LIMITS[0]), limit=num(t["limit"])))}' if t['limit'] != B.LIMITS[0] else ''
+        out.append(f'<section data-town="{n}"><h2 id="schools-{n}-{lang}">{link(n, t["name"])}<b>{len(t["listed"])}</b></h2>'
+                   f'<p>{esc(T("town", n=len(t["listed"]), all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}{coarse}{f" {esc(t["why"][lang])}" if t["why"] else ""}{said(t)}</p>'
+                   f'<p class="s">{esc(S("source", year=year))} {source}</p><ul>')
+        for x in t['listed']:
+            streets = ''.join(f'<p class="s"><a href="{esc(B.address(n, t, s))}">{esc(s["street_name"] or S("street"))}</a> {esc(both(sides))}</p>' for s, sides in x['streets'])
+            out.append(f'<li data-missing="{int(x["missing"])}"><b>{esc(x["name"] or T("unnamed"))}</b>{streets}</li>')
+        out.append('</ul></section>')
+    out.append(f'<h2>{esc(S("read_title"))}</h2><ul class="notes">' + ''.join(f'<li>{esc(T("note." + k, beside=BESIDE, day=date(read_on)))}</li>' for k in ('streets', 'osm', 'unknown', 'clear')) + '</ul>')
+    out.append(f'<h2>{esc(T("near"))}</h2><ul class="notes"><li>{esc(T("near.fix"))} <a href="./">{esc(T("near.map"))}</a></li><li>{esc(T("near.ramps"))} <a href="./#athens">{esc(T("near.athens"))}</a></li>'
+               f'<li><a href="stops">{esc(texts["stops.title"][lang])}</a></li></ul>')
+    rest = [n for n in order if not towns[n]['listed']]
+    if rest: out.append(f'<h2>{esc(T("rest"))}</h2><p>{esc(T("rest_lead"))}</p><dl>')
+    for n in rest:
+        t = towns[n]; out.append(f'<dt>{link(n, t["name"])}</dt><dd data-town="{n}">{esc(T("rest_town", all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}{said(t)}</dd>')
+    if rest: out.append('</dl>')
+    if closed: out.append(f'<h2>{esc(S("closed"))}</h2><p>{esc(S("closed_lead"))} {", ".join(link(n, name) for n, name in closed.items())}</p>')
+    out.append(f'<p class="s">{esc(T("built", day=date(day)))} <a href="https://www.openstreetmap.org/copyright">{esc(S("osm"))}</a>. <a href="data">{esc(texts["take.all"][lang])}</a></p>')
+    return '\n'.join(out)

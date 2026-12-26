@@ -82,3 +82,7 @@ def test_without_the_map_of_greece_the_search_still_works(visit):
 def test_the_start_page_is_left_only_by_choosing(visit):
     page = at_start(visit(town='')); page.locator('.spot').first.focus(); page.keyboard.press('Escape')
     assert page.locator('#greece').is_visible()
+
+def test_a_town_that_is_not_on_the_map_is_named_on_the_start_page(visit):
+    page = at_start(visit(town='')); page.fill('#town', 'Glyfada')
+    page.wait_for_function("document.querySelector('#town-list').innerText.includes('Glyfada')"); assert not page.problems

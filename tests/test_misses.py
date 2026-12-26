@@ -31,6 +31,10 @@ def test_a_town_that_is_not_on_the_map_is_counted_by_its_name_in_our_list(counti
     page = counting(); page.fill('#town', typed); page.press('#town', 'Tab')
     assert counted(page) == [{'kind': 'town', 'place': town}] and not page.problems
 
+def test_a_missing_town_still_counts_when_the_visitor_goes_to_see_why(counting):
+    page = counting(); page.fill('#town', 'Καβάλα'); page.press('#town', 'Enter'); page.wait_for_url('**/coverage')
+    assert counted(page) == [{'kind': 'town', 'place': 'kavala'}]
+
 def test_a_search_with_no_result_counts_once_and_without_its_text(counting):
     page = counting()
     for typed in ('Qwrtzp 12', 'Qwrtzp 13'): page.fill('#town', typed); page.press('#town', 'Tab')

@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"site": "python3 scripts/build_site.py data site _site",
+		"site": "python3 scripts/build_site.py data site _site && python3 scripts/build_sitemap.py data _site",
 		"dev": "npm run site && cf dev",
 		"build": "npm run site && cf build",
 		"check": "cf workers types && vp check",

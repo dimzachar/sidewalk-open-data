@@ -10,10 +10,11 @@ const Find = (() => {
 
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
-    let index, loading;
+    let index, loading, absent = {};
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w));
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return own.length ? own : all; };
-    const load = () => loading ||= get('street-names.json').then(({ places, names }) => {
+    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({}))]).then(([{ places, names }, towns]) => {
+      absent = towns;
       index = Object.entries(names).map(([name, at]) => { const w = read(name); return { name, at: at.map(i => places[i]), plain: w, sound: w.map(hear) }; });
     }).catch(e => { loading = null; throw e; });
     /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results. */
@@ -40,7 +41,14 @@ const Find = (() => {
       const all = look(typed, here, titles);
       return { streets: all.slice(0, SHOWN), more: Math.max(0, all.length - SHOWN) };
     }
-    return { load, search, ready: () => !!index };
+    /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names}, or null when none or several have.
+        Only whole words count: "Kifisia" is a town, and "Kifisias" a street that several towns have. */
+    function missing(typed) {
+      const ways = [typed, typed.replace(/x/gi, 'h')].map(t => words(t).map(hear)).filter(q => q.length);
+      const fits = Object.keys(absent).filter(id => absent[id].some(n => { const own = words(n).map(hear); return ways.some(q => q.every(w => own.includes(w))); }));
+      return fits.length === 1 ? { id: fits[0], names: absent[fits[0]] } : null;
+    }
+    return { load, search, missing, ready: () => !!index };
   }
 
   const EARTH = 111320; // metres in a degree of latitude
