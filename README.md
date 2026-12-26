@@ -1,6 +1,6 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Lamia, Chania, Heraklion, Nikaia-Rentis, Patras, Agrinio, Messolonghi, Ilion, Egaleo, Agia Paraskevi, and parts of Piraeus and Chalandri
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Thessaloniki, Lamia, Chania, Heraklion, Nikaia-Rentis, Patras, Agrinio, Messolonghi, Ilion, Egaleo, Agia Paraskevi, and parts of Piraeus and Chalandri
 
-One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Piraeus, Lamia, Chania, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Piraeus](#piraeus), [Lamia](#lamia), [Chania](#chania), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only. So do Patras, Agrinio, Messolonghi, Ilion, Egaleo and Agia Paraskevi: see [below](#towns-with-planned-widths-only).
+One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens, Thessaloniki, Piraeus, Lamia, Chania, Chalandri and Heraklion have datasets of their own, described under [Athens](#athens), [Thessaloniki](#thessaloniki), [Piraeus](#piraeus), [Lamia](#lamia), [Chania](#chania), [Chalandri](#chalandri) and [Heraklion](#heraklion), which has planned widths only. So do Patras, Agrinio, Messolonghi, Ilion, Egaleo and Agia Paraskevi: see [below](#towns-with-planned-widths-only).
 
 | Path | What it is |
 |---|---|
@@ -9,6 +9,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/patras.*`, `data/agrinio.*`, `data/messolonghi.*`, `data/ilion.*`, `data/egaleo.*`, `data/agia-paraskevi.*` | Planned street widths only, see "Towns with planned widths only" |
 | `data/nikaia-rentis.*` | Planned street widths only, see "Nikaia-Rentis" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
+| `data/thessaloniki.csv`, `data/thessaloniki.geojson` | Thessaloniki: widths measured on the municipality's base map, see "Thessaloniki" |
 | `data/piraeus.csv`, `data/piraeus.geojson` | Piraeus: the blocks its accessibility plan inspected, see "Piraeus" |
 | `data/piraeus_readings.csv` | The rows of that plan's tables, with page numbers |
 | `data/athens-access.geojson` | Crossings and kerb ramps in Athens |
@@ -27,7 +28,8 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/footpaths.geojson` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
 | `site/` | The map page. `text.json` holds all its text, in English and Greek, `base.json` the building and water shapes, `route.js` works out the walking routes, and `summary.js` the town summaries and what is printed |
-| `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups |
+| `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups, and the MCP server |
+| `docs/mcp.md` | How to ask the data from Claude or from a program, with an example for a block in Athens |
 | `scripts/` | Everything that makes the dataset and the site, and puts it online |
 | `tests/` | The data rules, and tests of the map, the Worker and the deploy |
 
@@ -35,7 +37,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 
 1. Each change is a pull request. GitHub builds the site and runs all the tests.
 2. After a merge into `master` the tests run again, and only then does that same build go to Cloudflare. If a test fails or does not run, the site stays as it was.
-3. The deploy checks the live site and sends it a test report, which it then deletes. If the new version is not healthy, it puts the version before it back.
+3. The deploy checks the live site, asks the MCP server for a street, and sends a test report, which it then deletes. If the new version is not healthy, it puts the version before it back.
 
 It needs one repository secret, `CLOUDFLARE_API_TOKEN`, with permission to edit Workers Scripts and D1 and to read Account Settings. Everything fits Cloudflare's free plan. The nightly jobs are started by GitHub (`.github/workflows/nightly.yml`), because a free Cloudflare account has only five schedules for all its sites together.
 
@@ -59,6 +61,15 @@ The database `sidewalk-reports` holds:
 Each night GitHub also prints the new reports, recent faults and changed checks in its log, encrypted because that log is public (`scripts/signals.sh`).
 
 `sidewalk-backups` gets a copy of the reports each night. The copy is restored and compared with the original every time, and the result is the `backup` row in `checks`. Copies are kept for 30 days.
+
+## The MCP server
+
+`/mcp` answers questions about the widths for Claude and for other programs. [docs/mcp.md](docs/mcp.md) says how to connect.
+
+- `worker/open-data.ts` reads the published files under `/data/v1/`, `worker/geometry.ts` turns lines into metres and suggests widths, and `worker/mcp.ts` holds the tools. None of them may use the databases, because everybody can ask.
+- What a source recorded and what is suggested for drawing stay in separate fields. A suggestion is never data.
+- An area is at most 450 m wide, so that it lies in four tiles. Reading more would not fit in the 10 ms of processor time that a free Worker has.
+- One address may ask 120 times a minute. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but reports, the nightly jobs and a deploy fail until midnight UTC.
 
 ## Rebuilding the dataset
 
@@ -223,6 +234,18 @@ On the page, `data/towns.json` says that Athens has only the sidewalk, condition
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 
+## Thessaloniki
+
+`python scripts/build_thessaloniki.py <cache_dir> data` makes one record per street stretch, 11,499 in all (441 km), for the whole Municipality of Thessaloniki. It needs `pip install mapbox-vector-tile`. **The municipality publishes no widths. These were measured for this map on its topographic base map, which it calls indicative and gives no survey date for.** So they are in columns of their own, `basemap_*`, and not in `survey_*`.
+
+- `basemap_road_width_m`: from kerb to kerb, for 263 km. On a divided road, each carriageway has its own width.
+- `basemap_sidewalk_left_m`, `basemap_sidewalk_right_m`: from the kerb to the first wall, fence or building behind it. `basemap_sidewalk_*_to` says which. 334 of 819 km of street sides have one.
+- `basemap_*_readings`: how many places, 4 m apart, the width comes from. It is their median, kept only where at least three readings and half of the stretch agree.
+- **A building behind an open front yard reads too wide.** Where a wall and a building-only front followed each other on the same side of a street, the building read over 1 m wider in 25% of 498 cases. Such buildings are now left out, and so is any sidewalk over 6 m. A yard with no wall anywhere near cannot be told apart, so some widths may still be too large.
+- A blank side is unknown. The base map does not say whether a sidewalk is missing or its kerb was not drawn. Nothing here says "no sidewalk".
+- Checks on 2026-12-26: on 12 random stretches the numbers matched the drawing. No published survey was found to compare with. OpenStreetMap gives a road width on 16 of these streets, and 11 are within 1 m of the measured one.
+- The page shows the sidewalk and road views only. No ranking, summary or routes, because the widths are not surveyed.
+
 ## Piraeus
 
 `scripts/build_piraeus.py` makes one record per street stretch, 72 in all and 4.4 km, from the [accessibility plan](https://piraeus.gov.gr/wp-content/uploads/2024/09/sap-dimou-peiraia-paradoteo-p2.pdf) of the Municipality of Piraeus (deliverable 2, February 2024, by VMC Techniki). The plan inspected chosen walking routes on site, and its first deliverable, with those inspections, was submitted in November 2023. **The rest of Piraeus is unknown, and these routes do not represent the city**: they were chosen because they are busy and need work.
@@ -329,6 +352,8 @@ Lamia widths and street lines (`data/lamia.csv`, `data/lamia.geojson`): Municipa
 Chania widths and street lines: Municipality of Chania, layers `svak_lin_net_road_study_area`, `mbm_lin_kraspedo`, `svak_lin_empodia_grammika` and `v6_ot_egkekrimenosxedio_praxeisefarmogis`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted here.
 
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
+
+Thessaloniki widths: Municipality of Thessaloniki, [indicative topographic base map](https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between its lines were measured and joined to OpenStreetMap streets.
 
 Piraeus widths: Municipality of Piraeus, accessibility plan, deliverable 2, February 2024, by VMC Techniki. No reuse terms were found; only the measurements are taken from it. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
 

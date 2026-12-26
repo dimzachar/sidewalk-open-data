@@ -29,6 +29,8 @@ WIDTHS = {
     ('existing_plan_line_width_min_m', 'existing_plan_line_width_max_m'): ('street', 'existing', 'study', 'existing_source'),
     ('outline_road_width_m',): ('road', 'existing', 'outline', 'outline'),
     ('outline_sidewalk_{}_width_m',): ('sidewalk', 'existing', 'outline', 'outline'),
+    ('basemap_road_width_m',): ('road', 'existing', 'outline', 'outline'),
+    ('basemap_sidewalk_{}_m',): ('sidewalk', 'existing', 'outline', 'outline'),
     ('thesis_2009_road_width_m',): ('road', 'existing', 'study', 'thesis'),
     ('osm_width_m',): ('road', 'existing', 'openstreetmap', 'openstreetmap'),
     ('estimated_frontage_gap_median_m',): ('between_buildings', 'existing', 'estimated', 'buildings'),
@@ -279,6 +281,7 @@ def described(texts, towns, sources, lang):
     yield 'table', ['URL', T('meaning')], [[('code', f'/data/{VERSION}/{path}'), T(f'api.{key}')] for path, key in (
         ('index.json', 'index'), ('towns/{town}.json', 'town'), (f'tiles/{ZOOM}/{{x}}/{{y}}.json', 'tile'), (f'tiles/{ZOOM}/index.json', 'tiles'), ('streets/{town}.json', 'streets'))]
     yield 'p', [T('api.versions')]
+    yield 'p', [T('api.mcp') + ' ', ('code', '/mcp'), ' (', link(T('api.guide'), 'https://github.com/dimzachar/sidewalk-open-data/blob/master/docs/mcp.md'), ')']
 
 def inline(x, h):
     if isinstance(x, list): return ''.join(inline(y, h) for y in x)
