@@ -1,4 +1,4 @@
-"""The page's text: all of it in site/text.json and the files of the towns, all of it in both languages, saying the same."""
+"""The page's text: all of it in site/text.json, site/text/ and the files of the towns, all of it in both languages, saying the same."""
 import json, re
 import town_files
 from html.parser import HTMLParser
@@ -83,7 +83,7 @@ def test_the_page_itself_holds_no_text():
         def handle_data(self, data):
             if not self.code and re.search(r'[^\W\d_]', data): found.append(data.strip())
     Page().feed(PAGE)
-    assert found == [], 'move this text to site/text.json'
+    assert found == [], 'move this text to site/text/<feature>.json'
 
 def test_the_worker_refuses_with_reasons_the_page_can_explain():
     given = re.findall(r'reply\(\s*"(\w+)",\s*"([^"]+)"', (ROOT / 'worker/visitors.ts').read_text(encoding='utf8'))

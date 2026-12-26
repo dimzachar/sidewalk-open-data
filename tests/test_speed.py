@@ -1,0 +1,81 @@
+"""What a phone has to download before it can use the map, and the packed files that keep it small."""
+from conftest import choose
+import gzip, json
+from pathlib import Path
+import pytest
+import town_files
+from test_map import ready
+
+ROOT = Path(__file__).parent.parent
+SITE = ROOT / '_site'
+TOWNS = town_files.towns(ROOT / 'data')
+# Kilobytes after compression. On a slow mobile connection 200 KB take about a second.
+PAGE = 140      # the page itself: its texts, scripts and styles, which every visitor needs
+HOME = 180      # the streets of Agios Nikolaos and Elounda, where the page starts
+TOWN = 330      # the streets of a town, or of one part of it, with everything that comes with them
+REST = 75       # the buildings, which come once the map can be used
+
+def size(name): return len(gzip.compress((SITE / name).read_bytes(), 6)) / 1000
+
+def asked(page, link=''):
+    """The site's files that a first visit to this address fetches."""
+    ready(page); page.wait_for_load_state('networkidle')      # the visit before this one is over
+    names = []; page.on('request', lambda r: names.append(r.url.split('#')[0][len(page.site):] or 'index.html') if r.url.startswith(page.site) else None)
+    page.goto('about:blank'); page.goto(page.site + link); ready(page); page.wait_for_timeout(300)
+    assert len(names) == len(set(names)), 'a file is fetched twice'
+    return [n for n in names if (SITE / n).is_file()]
+
+def test_the_first_visit_stays_small(visit):
+    names = asked(visit()); town = [n for n in names if n.endswith(('json')) and n != 'base.json']; page = [n for n in names if n not in town and n != 'base.json']
+    assert 'segments.json' in town and 'vendor/leaflet/leaflet.js' in page and names[-1] == 'base.json'        # the streets go before the buildings
+    sizes = {n: round(size(n), 1) for n in names}
+    assert sum(size(n) for n in page) <= PAGE, f'load something later, when the visitor asks for it: {sizes}'
+    assert sum(size(n) for n in town) <= HOME, sizes
+    assert size('base.json') <= REST
+
+@pytest.mark.parametrize('town', [t for t in TOWNS if 'file' in TOWNS[t]])
+def test_no_town_is_too_big_for_a_phone(town):
+    t = TOWNS[town]
+    for part in t.get('parts') or ['']:
+        names = [t['file'] + (f'-{part}' if part else '') + '.json', f'about-{town}.json', 'published_widths.json'] + ([f"{t['file']}-streets.json"] if part and (SITE / f"{t['file']}-streets.json").exists() else [])
+        assert sum(map(size, names)) <= TOWN, f'{town} {part}: split the town into "parts", as in data/towns/athens.json'
+
+def test_a_link_to_a_town_fetches_only_that_town(visit):
+    page = visit(); names = asked(page, '#athens-3')
+    assert 'athens-3.json' in names and 'about-athens.json' in names and not {'segments.json', 'base.json', 'athens-1.json', 'athens-3-access.json'} & set(names)
+    assert page.locator('#about-athens').is_visible() and page.inner_text('#about-athens h2')
+    choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('surveyed streets')")
+    assert page.locator('#about-athens').is_hidden() and page.locator('#walk').is_visible() and not page.problems
+
+def test_a_link_to_a_town_that_does_not_load_opens_the_first_town(visit):
+    page = visit(block='lamia.json'); page.goto('about:blank'); page.goto(page.site + '#lamia')
+    page.wait_for_function("document.getElementById('msg').textContent.includes('did not load') && document.querySelector('#card h3')")
+    assert page.get_attribute('#town', 'data-town') == 'agios-nikolaos'
+
+@pytest.mark.parametrize('name, rows', [('segments', 'segments'), ('athens-3', 'athens')])
+def test_packing_changes_no_value(visit, name, rows):
+    page = ready(visit())
+    got = page.evaluate("async n => Data.unpack(await (await fetch(n + '.json')).json()).map(p => ({...p, xy: p.xy, sides: [p.xl, p.xr].map(x => x ? x.length : 0)}))", name)
+    want = [f for f in json.loads((ROOT / f'data/{rows}.geojson').read_text(encoding='utf8'))['features'] if rows != 'athens' or f['properties']['district'] == name[-1]]
+    assert len(got) == len(want) and any(all(g['sides']) for g in got)
+    for g, f in zip(got, want):
+        g.pop('sides'); assert g.pop('xy') == f['geometry']['coordinates']
+        p = {k: v for k, v in f['properties'].items() if v not in (None, '')}
+        assert g == {k: p[k] for k in g} and not {k for k in p.keys() - g.keys() if k not in ('overture_id', 'left_side_is_', 'survey_date') and not k.endswith('_readings')}
+
+def test_a_street_is_named_and_opened_on_the_map(visit):
+    """The streets are drawn without a layer each, so pointing at one has to find it."""
+    page = ready(visit()); page.wait_for_timeout(300)
+    box = page.locator('#map').bounding_box(); x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2; name = None
+    for dx in range(0, 200, 6):
+        page.mouse.move(x + dx, y); page.wait_for_timeout(45)
+        if page.locator('.leaflet-tooltip').count(): name = page.inner_text('.leaflet-tooltip'); break
+    assert name
+    page.mouse.click(x + dx, y); assert page.inner_text('#card h3') == name and not page.problems
+
+def test_every_town_brings_its_texts(visit):
+    page = ready(visit())
+    for town in TOWNS:
+        choose(page, town); page.wait_for_function('t => document.getElementById("town").dataset.town === t', arg=town); ready(page)
+        for b in page.locator('.views button:visible').all(): b.click(); ready(page)
+    assert page.evaluate('[...told]') == []
