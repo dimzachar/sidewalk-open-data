@@ -86,6 +86,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <h1 id="ttl" data-t="headline"></h1>
 <p><span id="lead" data-t="lead.crete"></span> <span id="share"></span></p>
 <p><a href="compare" data-t="compare.link"></a></p>
+<p><a href="coverage" data-t="coverage.link"></a></p>
 <p id="msg" class="s" role="status" data-t="loading"></p>
 <details id="sum"><summary data-t="sum.title"></summary><div id="sum-text"></div><button id="sum-print" data-t="sum.print"></button></details>
 <div class="seg views" role="group" data-t-aria-label="mode"><button id="m-walk" aria-pressed="true" data-t="mode.walk"></button><button id="m-cond" aria-pressed="false" data-t="mode.cond" hidden></button><button id="m-fix" aria-pressed="false" data-t="mode.fix"></button><button id="m-road" aria-pressed="false" data-t="mode.road"></button><button id="m-plan" aria-pressed="false" data-t="mode.plan"></button><button id="m-src" aria-pressed="false" data-t="mode.src"></button><button id="m-steps" aria-pressed="false" data-t="mode.steps"></button><button id="m-obstacles" aria-pressed="false" data-t="mode.obstacles"></button></div>
@@ -187,7 +188,6 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="find.js"></script>
 <script src="towns.js"></script>
 <script src="priority.js"></script>
-<script src="broken.js"></script>
 <script src="share.js"></script>
 <script src="features.js"></script>
 <script>{
@@ -260,8 +260,8 @@ let acc=[],spots=[];function paint(){const c={};for(const n of ['ink','sea','bld
  const key=new Map(M[mode].flatMap(k=>k[2].map(v=>[v,k[0]]))),at=v=>key.get(v??'?'),halves=sided(),looks=[],look={},as=(n,w,o=1)=>look[n+w+o]||=[c[n],w,o];
  segs.forEach(({p},i)=>{const s=p===sel,two=halves&&(rr.has(i,1)||rr.has(i,2)),v=two?sides(p):[];
   if(two)looks.push(s?as('ink',9,.35):null);
-  else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',7):off.has(k)||mode=='cond'&&Broken.hides(p)?null:as(k,k=='unknown'?1.5:4))}
-  for(const d of [0,1])looks.push(two&&rr.has(i,d+1)&&!off.has(at(v[d]))&&!(mode=='cond'&&Broken.hides(p,d))?as(at(v[d]),s?3.4:2.3):null)});
+  else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',7):off.has(k)||mode=='cond'&&self.Broken?.hides(p)?null:as(k,k=='unknown'?1.5:4))}
+  for(const d of [0,1])looks.push(two&&rr.has(i,d+1)&&!off.has(at(v[d]))&&!(mode=='cond'&&self.Broken?.hides(p,d))?as(at(v[d]),s?3.4:2.3):null)});
  rr.style(looks,thick)}
 const blocks=t=>{const S=src[t.source];return S?`<a href="${esc(S.url)}">${esc(el(S.title))}</a>`:''};
 const from=S=>`${T('source')} <a href="${esc(S.url)}">${esc(el(S.title))}</a>`;
@@ -337,6 +337,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
     if(!k)settle(got);sets[k]=got.rows}}
   if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
   if(mode=='fix'&&t.file&&!placed[k]){const near=t.places?await get(t.places+'.json'):null;placed[k]=Priority.prepare(sets[k].map(s=>s.p||s),near,{sides:walks,onFoot});dots[k]=dotted(placed[k].spots)}
+  if(mode=='cond'&&!self.Broken)await new Promise((done,fail)=>document.head.append(Object.assign(document.createElement('script'),{src:'broken.js',onload:done,onerror:()=>fail(Error('broken.js'))}))); // few visitors open this view
   return k};
  const settle=({rows,places,access,footpaths})=>{crete.rows.push(...rows);crete.places.push(...places);crete.footpaths.push(...footpaths.features.map(f=>({...f.properties,street_name:f.properties.name,footpath:true,xy:f.geometry.coordinates})));
   crete.crossings.push(...access.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates));marked['']=marks(access.features);
@@ -370,7 +371,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   R.sort((a,b)=>b.s-a.s||b.l-a.l);return{R,out}};
  // the script and the texts of this list come only when somebody opens the view
  let ramps;const nearRamps=async(...at)=>{if(at[0]||ramps)try{ramps??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='near-ramps.js';s.onload=()=>ok(NearRamps.panel({map,T,esc,get,fault}));s.onerror=()=>no(Error('near-ramps.js'));document.head.append(s)});(await ramps)(...at)}catch(e){ramps=null;fault(e,'loading near ramps');say('not_loaded')}};
- let full=false;const rank=()=>{$('fix').hidden=mode!='fix';$('cond').hidden=mode!='cond';if(mode=='cond')Broken.fill($('broken'),{rows:here.filter(p=>!onFoot(p)),area,T,num,esc,paint,open:p=>{show(p,1);$('card').scrollIntoView()}});$('steps').hidden=mode!='steps';nearRamps(mode=='steps'&&marksOf(area)=='athens'?town(area).file:null,part);if(mode=='steps'&&marksOf(area)=='chania'){const bad=acc.filter(a=>a.o.rating=='not_adequate').length;if(acc.length)$('few').textContent=T('few.'+area,{all:acc.length,bad,n:Math.round(100*bad/acc.length)})}else if(mode=='steps'&&town(area).access){const q=acc.map(a=>a.o).filter(o=>o.kind=='crossing'),pc=(k,f)=>{const r=q.filter(o=>o[k]);return Math.round(100*r.filter(f).length/r.length)};if(q.length)$('few').textContent=T('few.'+area,{part,all:q.length,none:pc('ramps',o=>o.ramps=='none'),zebra:pc('markings',o=>o.markings=='clear')})}else if(mode=='steps'){const n=k=>acc.filter(a=>a.o.settlement===area&&a.o.kind===k).length;$('few').textContent=T('few.'+area,{steps:n('steps'),crossings:n('crossing'),kerbs:n('kerb')})}if(mode!='fix')return;const{R,out}=order(here,skip);const top=R.slice(0,full?60:12),info=placed[set];for(const k in WHY)$('r-'+k).hidden=!!info&&(k=='main'?!info.main:!info.read_on);$('fix-notes').innerHTML=Priority.notes(info,widths(area),{T,num,nice,part});
+ let full=false;const rank=()=>{$('fix').hidden=mode!='fix';$('cond').hidden=mode!='cond';if(mode=='cond')self.Broken?.fill($('broken'),{rows:here.filter(p=>!onFoot(p)),area,T,num,esc,paint,open:p=>{show(p,1);$('card').scrollIntoView()}});$('steps').hidden=mode!='steps';nearRamps(mode=='steps'&&marksOf(area)=='athens'?town(area).file:null,part);if(mode=='steps'&&marksOf(area)=='chania'){const bad=acc.filter(a=>a.o.rating=='not_adequate').length;if(acc.length)$('few').textContent=T('few.'+area,{all:acc.length,bad,n:Math.round(100*bad/acc.length)})}else if(mode=='steps'&&town(area).access){const q=acc.map(a=>a.o).filter(o=>o.kind=='crossing'),pc=(k,f)=>{const r=q.filter(o=>o[k]);return Math.round(100*r.filter(f).length/r.length)};if(q.length)$('few').textContent=T('few.'+area,{part,all:q.length,none:pc('ramps',o=>o.ramps=='none'),zebra:pc('markings',o=>o.markings=='clear')})}else if(mode=='steps'){const n=k=>acc.filter(a=>a.o.settlement===area&&a.o.kind===k).length;$('few').textContent=T('few.'+area,{steps:n('steps'),crossings:n('crossing'),kerbs:n('kerb')})}if(mode!='fix')return;const{R,out}=order(here,skip);const top=R.slice(0,full?60:12),info=placed[set];for(const k in WHY)$('r-'+k).hidden=!!info&&(k=='main'?!info.main:!info.read_on);$('fix-notes').innerHTML=Priority.notes(info,widths(area),{T,num,nice,part});
   $('rank').innerHTML=top.map((x,i)=>{const bad=x.r.filter(p=>p.need_level),mt=n=>Math.round(len(x.r.filter(p=>p.need_level===n)));
    const w=Object.keys(WHY).filter(k=>!skip.has(k)).map(k=>{const q=bad.length?len(bad.filter(p=>has(p,k)))/len(bad):0;return q?q<.9?T('why.partly',{why:T('why.'+k)}):T('why.'+k):''}).filter(Boolean).join(', ');
    const c=[3,2,1,0].filter(mt).map(n=>fixRow(n)[5]?.(mt(n))||T('rank.'+n,{n:mt(n)})).join(', ');
@@ -386,7 +387,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   $('gaps').querySelectorAll('.rk').forEach(b=>b.onclick=()=>{show(nar.filter(p=>p.street_name===b.dataset.n).sort((a,b)=>b.plan_gap_min_m-a.plan_gap_min_m)[0],1);$('card').scrollIntoView()});
   if($('moregaps'))$('moregaps').onclick=()=>{allGaps=!allGaps;gaps()}};
  for(const k in WHY)$('r-'+k).onclick=e=>{skip.has(k)?skip.delete(k):skip.add(k);e.currentTarget.setAttribute('aria-pressed',!skip.has(k));if(sel){rank();show(sel)}};
- for(const m in M)$('m-'+m).onclick=async()=>{if(set===null)return;const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]||m=='fix'&&town(area).file&&!placed[set]){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,m=='fix'?'loading places':'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded')}return}if(mode!=m||set!=at)return;say('')}ownMarks();off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();show(sel)};
+ for(const m in M)$('m-'+m).onclick=async()=>{if(set===null)return;const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]||m=='fix'&&town(area).file&&!placed[set]||m=='cond'&&!self.Broken){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,m=='fix'?'loading places':m=='cond'?'loading broken.js':'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded')}return}if(mode!=m||set!=at)return;say('')}ownMarks();off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();show(sel)};
  const tools={T,num,esc,nice,cross,road,place,outline:good,top:rows=>order(rows,new Set).R},sum=()=>{$('sum').hidden=!can('summary');if(can('summary'))$('sum-text').innerHTML=Summary.town(tools,area,here)};
  $('sum-print').onclick=()=>Summary.print(tools,Summary.town(tools,area,here));$('card').addEventListener('click',e=>{if(e.target.id=='street-print')Summary.print(tools,Summary.street(tools,sel,crete.rows));if(e.target.id=='street-share')Share.open({T,num,lang,esc,get,fault,part,name:sel.street_name||T('card.unnamed')},sel)});
  // what the page offers and says depends on what the town has data for
