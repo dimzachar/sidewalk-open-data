@@ -1,4 +1,4 @@
-# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Heraklion and part of Chalandri
+# Street and sidewalk widths: Agios Nikolaos, Elounda, Athens, Thessaloniki, Heraklion and part of Chalandri
 
 One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which. Athens has a dataset of its own, described under [Athens](#athens), and so has Heraklion, with planned widths only, under [Heraklion](#heraklion).
 
@@ -7,6 +7,7 @@ One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, C
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/heraklion.csv`, `data/heraklion.geojson` | Heraklion: planned street widths only, see "Heraklion" |
 | `data/athens.csv`, `data/athens.geojson` | The Athens dataset |
+| `data/thessaloniki.csv`, `data/thessaloniki.geojson` | Thessaloniki: widths measured on the municipality's base map, see "Thessaloniki" |
 | `data/chalandri.csv`, `data/chalandri.geojson` | The Chalandri dataset, 53 city blocks of Kato Chalandri |
 | `data/towns.json` | The places on the map: where each starts, which views it has data for, and which file it loads |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
@@ -166,6 +167,18 @@ On the page, `data/towns.json` says that Athens has only the sidewalk and road v
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 
+## Thessaloniki
+
+`python scripts/build_thessaloniki.py <cache_dir> data` makes one record per street stretch, 11,499 in all (441 km), for the whole Municipality of Thessaloniki. It needs `pip install mapbox-vector-tile`. **The municipality publishes no widths. These were measured for this map on its topographic base map, which it calls indicative and gives no survey date for.** So they are in columns of their own, `basemap_*`, and not in `survey_*`.
+
+- `basemap_road_width_m`: from kerb to kerb, for 263 km. On a divided road, each carriageway has its own width.
+- `basemap_sidewalk_left_m`, `basemap_sidewalk_right_m`: from the kerb to the first wall, fence or building behind it. `basemap_sidewalk_*_to` says which. 334 of 819 km of street sides have one.
+- `basemap_*_readings`: how many places, 4 m apart, the width comes from. It is their median, kept only where at least three readings and half of the stretch agree.
+- **A building behind an open front yard reads too wide.** Where a wall and a building-only front followed each other on the same side of a street, the building read over 1 m wider in 25% of 498 cases. Such buildings are now left out, and so is any sidewalk over 6 m. A yard with no wall anywhere near cannot be told apart, so some widths may still be too large.
+- A blank side is unknown. The base map does not say whether a sidewalk is missing or its kerb was not drawn. Nothing here says "no sidewalk".
+- Checks on 2026-12-26: on 12 random stretches the numbers matched the drawing. No published survey was found to compare with. OpenStreetMap gives a road width on 16 of these streets, and 11 are within 1 m of the measured one.
+- The page shows the sidewalk and road views only. No ranking, summary or routes, because the widths are not surveyed.
+
 ## Chalandri
 
 `python scripts/build_chalandri.py <cache_dir> data` makes one record per street stretch, 301 in all (12.3 km), from the layer `sw_walkability` ("Βαδισιμότητα") on the municipality's map server, services.chalandri.gr. **The layer covers 53 city blocks of Kato Chalandri. The centre and every other neighbourhood are unknown.** Both sidewalks have a width on 8.6 km and one on 3.2 km, mostly along the edge of the area, where only the inner side was mapped.
@@ -215,6 +228,8 @@ Width classes: Municipality of Agios Nikolaos, sustainable mobility plan, delive
 Athens widths and street lines: Walkable Athens, Municipality of Athens and National Technical University of Athens (NTUA), 2024.
 
 Road outlines and street lines: Municipality of Agios Nikolaos geoportal, layers `roa_pol_odiko_diktyo_entos_oikismon`, `roa_pol_odiko_diktyo_ektos_oikismon`, `roa_pol_pezodromos`, `epo_lin_poleodomiki_grammi`, `edu_poi_scholikes_monades`, `cprot_las_choroi_parochis_ygeias` and `ugs_lin_diadromi_tyflon`. Its terms (March 2020) offer the data free of charge, for use and further processing, as is; a named licence was still to come.
+
+Thessaloniki widths: Municipality of Thessaloniki, [indicative topographic base map](https://data.europa.eu/data/datasets/19fc9e2c-7ebd-40a3-8158-f925c5226ffb), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between its lines were measured and joined to OpenStreetMap streets.
 
 Chalandri sidewalk outlines: Municipality of Chalandri, layer `sw_walkability`. The service states no fees and no access constraints. The national open data catalogue offers the same map server under CC BY 4.0 in its entries for the municipality's other layers, such as `gis-chalandri-wms-pezodromos`; it has no entry for this layer. Changed here: widths were read across the outlines and joined to OpenStreetMap streets.
 

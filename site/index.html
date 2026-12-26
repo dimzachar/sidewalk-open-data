@@ -53,7 +53,7 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <div id="map" role="application" data-t-aria-label="map"></div>
 <aside>
 <button id="lang" data-t="language.other"></button>
-<div class="seg towns" role="group" data-t-aria-label="area"><button id="a-agios-nikolaos" aria-pressed="true" data-t="area.agios-nikolaos"></button><button id="a-elounda" aria-pressed="false" data-t="area.elounda"></button><button id="a-athens" aria-pressed="false" data-t="area.athens"></button><button id="a-heraklion" aria-pressed="false" data-t="area.heraklion"></button><button id="a-chalandri" aria-pressed="false" data-t="area.chalandri"></button></div>
+<div class="seg towns" role="group" data-t-aria-label="area"><button id="a-agios-nikolaos" aria-pressed="true" data-t="area.agios-nikolaos"></button><button id="a-elounda" aria-pressed="false" data-t="area.elounda"></button><button id="a-athens" aria-pressed="false" data-t="area.athens"></button><button id="a-thessaloniki" aria-pressed="false" data-t="area.thessaloniki"></button><button id="a-heraklion" aria-pressed="false" data-t="area.heraklion"></button><button id="a-chalandri" aria-pressed="false" data-t="area.chalandri"></button></div>
 <div id="parts" hidden><label class="f" for="part" data-t="part"></label><select id="part"></select></div>
 <h1 id="ttl" data-t="headline"></h1>
 <p><span id="lead" data-t="lead.crete"></span> <span id="share"></span></p>
@@ -126,6 +126,16 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <p data-t="read.chalandri_width"></p>
 <p data-t="read.chalandri_sides"></p>
 <p data-t="read.chalandri_missing"></p></div>
+<div id="about-thessaloniki" hidden><h2 data-t="from.title"></h2>
+<p data-t="from.thessaloniki"></p>
+<p data-t="from.thessaloniki_streets"></p>
+<p class="s" data-t="from.thessaloniki_nothing"></p>
+<h2 data-t="read.title"></h2>
+<p data-t="read.clear"></p>
+<p data-t="read.thessaloniki_measured"></p>
+<p data-t="read.thessaloniki_yards"></p>
+<p data-t="read.thessaloniki_blank"></p>
+<p data-t="read.thessaloniki_missing"></p></div>
 <div id="about-heraklion" hidden><h2 data-t="from.title"></h2>
 <p data-t="from.heraklion"></p>
 <p data-t="from.heraklion_streets"></p>
@@ -160,7 +170,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
 const inClass=w=>w==null?null:w<1?'<1.0':w<1.5?'1.0-1.5':w<=2.1?'1.5-2.1':w<=3?'2.1-3.0':'>3.0'; // a width measured in metres is coloured by the class it falls in
-const sd=p=>['left','right'].map(d=>p[`survey_sidewalk_${d}_class_m`]??inClass(p[`outline_sidewalk_${d}_width_m`]));
+const sd=p=>['left','right'].map(d=>p[`survey_sidewalk_${d}_class_m`]??inClass(p[`outline_sidewalk_${d}_width_m`]??p[`basemap_sidewalk_${d}_m`]));
 // colour, text and values of each row
 const M={walk:[['w0','none',['none']],['w1','under_1',['<1.0']],['w2','1_to_1.5',['1.0-1.5']],['w3','1.5_to_2.1',['1.5-2.1']],['w4','over_2.1',['2.1-3.0','>3.0']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]],
 fix:[['w0','3',['3']],['w1','2',['2']],['w2','1',['1']],['w3','0',['0']],['ped','na',['na']],['unknown','unknown',['?']]],
@@ -178,7 +188,7 @@ const alone=a=>!town(a).views.includes('walk'),planned=p=>{const w=p.city_plan_s
 const span=(a,b)=>a==null?T('width.under',{w:num(b,1)}):b==null?T('width.over',{w:num(a,1)}):m(a.toFixed(1)==b.toFixed(1)?num(a,1):`${num(a,1)}–${num(b,1)}`);
 const WHY={school:2,health:2,bus_stop:1,main:1},skip=new Set,has=(p,k)=>k=='main'?p.main_road:p['near_'+k];
 const pts=(p,off=skip)=>p.need_level?p.need_level+Object.keys(WHY).reduce((s,k)=>s+(!off.has(k)&&has(p,k)?WHY[k]:0),0):0;
-const good=p=>p.outline_road_width_m&&['agrees','not surveyed'].includes(p.outline_check);const rw=p=>{const w=good(p)?p.outline_road_width_m:p.survey_road_width_m;return w?(w<5.5?'<5.5':w<=7.5?'5.5-7.5':w<=11?'7.5-11':'>11'):p.survey_road_class_m};
+const good=p=>p.outline_road_width_m&&['agrees','not surveyed'].includes(p.outline_check);const rw=p=>{const w=good(p)?p.outline_road_width_m:p.survey_road_width_m||p.basemap_road_width_m;return w?(w<5.5?'<5.5':w<=7.5?'5.5-7.5':w<=11?'7.5-11':'>11'):p.survey_road_class_m};
 let mode='walk',area='agios-nikolaos',towns={},part=null;const town=a=>towns[a]||{},can=t=>(town(area).tools||[]).includes(t);
 const css=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 const map=L.map('map',{zoomControl:false,preferCanvas:true,zoomSnap:.5,minZoom:13,maxZoom:20}).setView([35.1903,25.7163],17);
@@ -214,7 +224,9 @@ function cross(p,k){const g=f=>[p[`${k}_${f}_min_m`],p[`${k}_${f}_max_m`]],r=g('
 const Cap=t=>t[0].toUpperCase()+t.slice(1);
 function edges(p){const v=['left','right'].map(d=>[p[d+'_side_is'],p[`outline_sidewalk_${d}_width_m`],p[`outline_sidewalk_${d}_widest_m`]]);if(!v.some(x=>x[1]))return'';
  return `${v.every(x=>x[2]<1.5&&x[2])?`<p>${T('edges.neither')}</p>`:''}<div style="--c:var(--outline)"><p class="t">${T('edges')}</p><dl style="margin-top:4px">${v.map(([d,w,most])=>`<dt>${T('walk.'+d)}</dt><dd>${w?T('edges.width',{w:num(w,1),most:num(most,1)}):T('key.walk.unknown')}</dd>`).join('')}<dt>${T('road')}</dt><dd>${T('key.road.unknown')}</dd></dl><p class="s">${T('source')} <a href="${esc(town(p.settlement).layer)}">${T('edges.source')}</a></p></div>`}
-function survey(p){if(outlined(p))return edges(p);if(!p.survey_road_class_m&&!p.survey_road_width_m&&!onFoot(p)&&!sd(p).some(Boolean))return'';const t=town(p.settlement),mark=t.surveyed+(t.walk_classes?'.'+t.walk_classes:'');
+function basemap(p){const w=['left','right'].map(d=>[p[d+'_side_is'],p[`basemap_sidewalk_${d}_m`],p[`basemap_sidewalk_${d}_to`]]),r=p.basemap_road_width_m;if(!r&&!w.some(x=>x[1]))return'';
+ return `<div style="--c:var(--outline)"><p class="t">${T('basemap')}</p><dl style="margin-top:4px">${w.map(([d,v,to])=>`<dt>${T('walk.'+d)}</dt><dd>${v?T('basemap.to.'+to,{w:num(v,1)}):T('basemap.unclear')}</dd>`).join('')}<dt>${T('road')}</dt><dd>${r?T('basemap.road',{w:num(r,1)}):T('key.road.unknown')}</dd></dl><p class="s">${from(src[town(p.settlement).source])}</p></div>`}
+function survey(p){if(outlined(p))return basemap(p)||edges(p);if(!p.survey_road_class_m&&!p.survey_road_width_m&&!onFoot(p)&&!sd(p).some(Boolean))return'';const t=town(p.settlement),mark=t.surveyed+(t.walk_classes?'.'+t.walk_classes:'');
  return `<div style="--c:var(--survey)"><p class="t">${T('survey.'+mark)}</p><dl style="margin-top:4px">${onFoot(p)?`<dt>${T('survey.type')}</dt><dd>${T(p.survey_steps?'class.steps':'survey.pedestrian')}</dd>`:['left','right'].map((d,i)=>`<dt>${T('walk.'+p[d+'_side_is'])}</dt><dd>${sd(p)[i]||!t.walk_classes?nice(sd(p)[i]):T('key.walk.unknown')}</dd>`).join('')}<dt>${T('road')}</dt><dd>${p.survey_road_width_m?T('survey.mean',{w:p.survey_road_width_m}):t.walk_classes?T('key.road.unknown'):nice(p.survey_road_class_m)}</dd></dl><p class="s">${from(src[t.source])}</p></div>`}
 function against(p){const a=p.plan_gap_min_m,b=p.plan_gap_max_m,d=(a,b)=>b==null?T('plan.at_least',{w:num(a,1)}):span(a,b),s=p.plan_state;
  const t=s=='narrower'?T('plan.narrower',{w:d(a,b)}):s=='wider'?T('plan.wider',{w:d(-b,a==null?null:-a)}):T('plan.'+s);

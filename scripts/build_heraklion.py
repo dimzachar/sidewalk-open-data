@@ -35,9 +35,9 @@ def fetch(folder, name, url):
     if not os.path.exists(f): subprocess.run(['curl', '-sSf', '--proxytunnel', '-m', '120', '-o', f, url], check=True)
     return f
 
-def streets(folder):
+def streets(folder, box=BOX, grid=GRID):
     """OpenStreetMap streets in metres: {way: (tags, date, node ids)}, {node: point}"""
-    (x0, y0, x1, y1), (nx, ny), where, ways = BOX, GRID, {}, {}
+    (x0, y0, x1, y1), (nx, ny), where, ways = box, grid, {}, {}
     for i in range(nx):
         for j in range(ny):
             b = (x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny, x0 + (x1 - x0) * (i + 1) / nx, y0 + (y1 - y0) * (j + 1) / ny)
