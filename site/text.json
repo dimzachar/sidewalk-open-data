@@ -1,10 +1,10 @@
 {
  "title": {
-  "en": "Street and sidewalk widths: Athens, Thessaloniki, Chalandri, Heraklion, Agios Nikolaos, Elounda",
-  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Θεσσαλονίκη, Χαλάνδρι, Ηράκλειο, Άγιος Νικόλαος, Ελούντα"},
+  "en": "Street and sidewalk widths: Athens, Thessaloniki, Chalandri, Heraklion, Lamia, Agios Nikolaos, Elounda",
+  "el": "Πλάτη δρόμων και πεζοδρομίων: Αθήνα, Θεσσαλονίκη, Χαλάνδρι, Ηράκλειο, Λαμία, Άγιος Νικόλαος, Ελούντα"},
  "description": {
-  "en": "Map of street and sidewalk widths in Athens, Thessaloniki, part of Chalandri, and in Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, with the source of every width.",
-  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Θεσσαλονίκη, σε μέρος του Χαλανδρίου, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, με την πηγή για κάθε πλάτος."},
+  "en": "Map of street and sidewalk widths in Athens, Thessaloniki, Lamia and part of Chalandri, and in Agios Nikolaos and Elounda, Crete, and of planned street widths in Heraklion, with the source of every width.",
+  "el": "Χάρτης με τα πλάτη δρόμων και πεζοδρομίων στην Αθήνα, στη Θεσσαλονίκη, στη Λαμία, σε μέρος του Χαλανδρίου, και στον Άγιο Νικόλαο και την Ελούντα Κρήτης, και με τα προβλεπόμενα πλάτη δρόμων στο Ηράκλειο, με την πηγή για κάθε πλάτος."},
  "language.other": {
   "en": "Ελληνικά",
   "el": "English"},
@@ -35,6 +35,9 @@
  "area.athens": {
   "en": "Athens",
   "el": "Αθήνα"},
+ "area.lamia": {
+  "en": "Lamia",
+  "el": "Λαμία"},
  "area.chalandri": {
   "en": "Chalandri",
   "el": "Χαλάνδρι"},
@@ -74,6 +77,9 @@
  "headline.athens": {
   "en": "In district {part} of Athens, {n}% of sidewalks are under 1 m wide or missing",
   "el": "Στην {part}η κοινότητα της Αθήνας, το {n}% των πεζοδρομίων είναι κάτω από 1 μ. ή λείπει"},
+ "headline.lamia": {
+  "en": "In central Lamia, {n}% of sidewalks are under 1.5 m wide or missing",
+  "el": "Στο κέντρο της Λαμίας, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"},
  "headline.chalandri": {
   "en": "In Kato Chalandri, {n}% of mapped sidewalks are usually under 1.5 m wide",
   "el": "Στο Κάτω Χαλάνδρι, το {n}% των πεζοδρομίων που χαρτογραφήθηκαν έχει συνήθως πλάτος κάτω από 1,5 μ."},
@@ -83,6 +89,9 @@
  "lead.athens": {
   "en": "The widths come from Walkable Athens, the survey that NTUA made for the municipality from street images of 2022. It has sidewalks in three classes and roads in metres. Only sidewalk and road widths are on this map for Athens so far.",
   "el": "Τα πλάτη προέρχονται από το Walkable Athens, την αποτύπωση που έκανε το ΕΜΠ για τον δήμο από εικόνες δρόμων του 2022. Έχει τα πεζοδρόμια σε τρεις κατηγορίες και το οδόστρωμα σε μέτρα. Για την Αθήνα, ο χάρτης έχει προς το παρόν μόνο πλάτη πεζοδρομίων και οδοστρώματος."},
+ "lead.lamia": {
+  "en": "The widths come from the municipality’s accessibility plan of June 2023, which covers the centre and the main axes leading to it. It gives sidewalk widths in classes, and no road widths.",
+  "el": "Τα πλάτη προέρχονται από το Σχέδιο Αστικής Προσβασιμότητας του δήμου, Ιούνιος 2023, που καλύπτει το κέντρο και τους βασικούς άξονες προς αυτό. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος."},
  "lead.chalandri": {
   "en": "Only 53 city blocks of Kato Chalandri are on this map. The centre and the rest of the municipality are unknown. The widths are measured across the sidewalk outlines in the municipality’s map system, which gives no survey date.",
   "el": "Στον χάρτη υπάρχουν μόνο 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου. Το κέντρο και ο υπόλοιπος δήμος είναι άγνωστα. Τα πλάτη μετρήθηκαν πάνω στα περιγράμματα των πεζοδρομίων στο σύστημα χαρτών του δήμου, που δεν δίνει ημερομηνία αποτύπωσης."},
@@ -149,6 +158,9 @@
  "key.walk.over_2": {
   "en": "Over 2 m",
   "el": "Πάνω από 2 μ."},
+ "key.walk.under_1.5": {
+  "en": "Under 1.5 m",
+  "el": "Κάτω από 1,5 μ."},
  "key.walk.pedestrian": {
   "en": "Pedestrian street",
   "el": "Πεζόδρομος"},
@@ -620,6 +632,9 @@
  "survey.2022.metre": {
   "en": "Surveyed from street images, 2022",
   "el": "Αποτύπωση από εικόνες δρόμων, 2022"},
+ "survey.2023.access": {
+  "en": "Surveyed on site for the plan of June 2023",
+  "el": "Αυτοψία για το σχέδιο του Ιουνίου 2023"},
  "survey.mean": {
   "en": "{w} m on average, kerb to kerb",
   "el": "{w} μ. κατά μέσο όρο, από κράσπεδο σε κράσπεδο"},
@@ -875,6 +890,12 @@
  "from.athens_names": {
   "en": "<b>Street names</b> come from OpenStreetMap, because the survey has none. No width comes from it.",
   "el": "<b>Τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap, γιατί η αποτύπωση δεν έχει ονόματα. Κανένα πλάτος δεν προέρχεται από αυτό."},
+ "from.lamia": {
+  "en": "<b><a href=\"https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf\">Accessibility plan</a>, Municipality of Lamia, June 2023.</b> Map 10 (PDF page 152) shows the sidewalk width class of each side of a block, from an on-site survey. The lines were read from the drawing itself and placed by the Greek Grid (EGSA ’87) printed on it.",
+  "el": "<b><a href=\"https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf\">Σχέδιο Αστικής Προσβασιμότητας</a>, Δήμος Λαμιέων, Ιούνιος 2023.</b> Ο χάρτης 10 (σελίδα 152 του PDF) δείχνει την κατηγορία πλάτους του πεζοδρομίου για κάθε πλευρά οικοδομικού τετραγώνου, από αυτοψία. Οι γραμμές διαβάστηκαν από το ίδιο το σχέδιο και τοποθετήθηκαν με τον κάνναβο ΕΓΣΑ ’87 που είναι τυπωμένος σε αυτό."},
+ "from.lamia_names": {
+  "en": "<b>Street names</b> come from OpenStreetMap, because the map has none. No width comes from it. They are in <a href=\"lamia-names.json\">a file of their own</a>.",
+  "el": "<b>Τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap, γιατί ο χάρτης του σχεδίου δεν έχει ονόματα. Κανένα πλάτος δεν προέρχεται από αυτό. Βρίσκονται σε <a href=\"lamia-names.json\">ξεχωριστό αρχείο</a>."},
  "from.chalandri": {
   "en": "<b>Walkability layer (Βαδισιμότητα), <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">map server of the Municipality of Chalandri</a>.</b> Made in a municipal project within URBACT Hydro-Heritage Cities. It gives no survey date and does not say how the outlines were drawn. The national catalogue offers this map server under CC BY 4.0, but has no entry of its own for this layer.",
   "el": "<b>Επίπεδο «Βαδισιμότητα», <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">υπηρεσία χαρτών του Δήμου Χαλανδρίου</a>.</b> Έγινε σε έργο του δήμου στο πλαίσιο του URBACT Hydro-Heritage Cities. Δεν δίνει ημερομηνία αποτύπωσης ούτε λέει πώς σχεδιάστηκαν τα περιγράμματα. Ο εθνικός κατάλογος διαθέτει αυτή την υπηρεσία χαρτών με άδεια CC BY 4.0, αλλά δεν έχει ξεχωριστή καταχώριση για αυτό το επίπεδο."},
@@ -917,6 +938,18 @@
  "read.athens_missing": {
   "en": "<b>Not on the map yet for Athens:</b> which streets to fix first, the city plan, crossings and ramps, and walking routes.",
   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Αθήνα:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
+ "read.lamia_part": {
+  "en": "<b>Only part of Lamia was surveyed.</b> A street that is not on the map is unknown.",
+  "el": "<b>Αποτυπώθηκε μόνο ένα μέρος της Λαμίας.</b> Ένας δρόμος που δεν είναι στον χάρτη είναι άγνωστος."},
+ "read.lamia_sides": {
+  "en": "<b>The plan describes sides of blocks, and this map shows streets.</b> Two sides that face each other were joined into one street. Where nothing faces a side, the other side of the street stays unknown.",
+  "el": "<b>Το σχέδιο περιγράφει πλευρές οικοδομικών τετραγώνων, και ο χάρτης δείχνει δρόμους.</b> Δύο πλευρές που βρίσκονται απέναντι ενώθηκαν σε έναν δρόμο. Όπου δεν υπάρχει απέναντι πλευρά, η άλλη πλευρά του δρόμου μένει άγνωστη."},
+ "read.lamia_shares": {
+  "en": "<b>The plan’s own shares count sides of blocks, not metres:</b> 3% with no sidewalk, 32% under 1.5 m, 25% from 1.5 to 2.1 m, 18% from 2.1 to 3 m, 10% of 3 m or more, and 12% pedestrian streets. The lines read here match each of them to within one point.",
+  "el": "<b>Τα ποσοστά του ίδιου του σχεδίου μετρούν πλευρές, όχι μέτρα:</b> 3% χωρίς πεζοδρόμιο, 32% κάτω από 1,5 μ., 25% από 1,5 έως 2,1 μ., 18% από 2,1 έως 3 μ., 10% από 3 μ. και πάνω, και 12% πεζόδρομοι. Οι γραμμές που διαβάστηκαν εδώ συμφωνούν με το καθένα με διαφορά έως μία μονάδα."},
+ "read.lamia_missing": {
+  "en": "<b>Unknown for Lamia:</b> road widths, which streets to fix first, the city plan, crossings and ramps, and walking routes.",
+  "el": "<b>Άγνωστα για τη Λαμία:</b> τα πλάτη του οδοστρώματος, ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."},
  "read.chalandri_area": {
   "en": "<b>This is one part of Chalandri.</b> The figures say nothing about the centre or any other neighbourhood.",
   "el": "<b>Αυτό είναι ένα μέρος του Χαλανδρίου.</b> Οι αριθμοί δεν λένε τίποτα για το κέντρο ή για άλλη γειτονιά."},
@@ -944,6 +977,9 @@
  "take.credits.athens": {
   "en": "Widths and street lines: Walkable Athens, Municipality of Athens and NTUA. Street names: © OpenStreetMap contributors, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a> for the names. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη και γραμμές δρόμων: Walkable Athens, Δήμος Αθηναίων και ΕΜΠ. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, μέσω του Overture Maps, έκδοση 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a> για τα ονόματα. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
+ "take.credits.lamia": {
+  "en": "Widths and street lines: Municipality of Lamia, accessibility plan, June 2023. Its <a href=\"https://www.lamia.gr/basiki-selida/oroi-hrisis-prostasia-prosopikon-dedomenon\">terms</a> allow non-commercial reuse when the result is freely available online and names the source. Street names: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+  "el": "Πλάτη και γραμμές δρόμων: Δήμος Λαμιέων, Σχέδιο Αστικής Προσβασιμότητας, Ιούνιος 2023. Οι <a href=\"https://www.lamia.gr/basiki-selida/oroi-hrisis-prostasia-prosopikon-dedomenon\">όροι του</a> επιτρέπουν τη μη εμπορική χρήση, εφόσον το αποτέλεσμα είναι ελεύθερα διαθέσιμο στο διαδίκτυο και αναφέρει την πηγή. Ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
  "take.credits.chalandri": {
   "en": "Widths: Municipality of Chalandri, walkability layer. Streets: © OpenStreetMap contributors. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη: Δήμος Χαλανδρίου, επίπεδο «Βαδισιμότητα». Δρόμοι: © συνεισφέροντες του OpenStreetMap. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
