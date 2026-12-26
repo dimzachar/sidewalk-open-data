@@ -1,0 +1,31 @@
+# Dafni-Ymittos
+
+`scripts/build_dafni_ymittos.py` makes one record per street section, 881 in all, 56 km, from [stage A of the municipality's mobility plan](https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf) (February 2021). Appendix II, PDF pages 169 to 212, has two rows for each section, one for each side: street, from, to, length, road width, sidewalk width, condition. The figures are metres.
+
+The table has no coordinates. A section is placed where OpenStreetMap has the same street between the same two cross streets, and the length differs by at most 10 m or 25%.
+
+| What happened to the 1,187 sections | |
+|---|---|
+| On the map | 881 |
+| The two streets do not meet on OpenStreetMap, or have another name there | 134 |
+| Another length | 77 |
+| Lies over another section | 42 |
+| No figure, only a word such as «ήπιας» (traffic calmed) | 45 |
+| Street not found | 8 |
+
+- `survey_road_width_m` is the road from kerb to kerb, as the plan's map draws it. It is blank where the table has two figures, such as 7/7.
+- `survey_sidewalk_*_min_m` and `_max_m` hold the same figure: the table has one for each side. 0 means that there is no sidewalk.
+- Right and left are those of a person walking from the first cross street to the second. The table does not say so. The check below shows it.
+- `survey_page` is the PDF page of the row.
+
+## Check
+
+The plan's [own map](https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/Xartes_Stadio-A.pdf) (pages 14 to 16) prints the widths on the drawing. It was fitted to the streets by the names on it: the typical name lands about 1 m from its street. Where a figure could be read beside a placed section, it is the same on the same side for 1,811 of 1,902 sidewalks, and for 929 of 939 roads. The 101 others are left blank (`CONTRADICTED` in the script). The mean sidewalk is 1.73 m here, and 1.70 m in Ymittos and 1.66 m in Dafni in the plan's text.
+
+## Missing
+
+Clear passage, the city plan, crossings, ramps and routes. The plan's table also has the condition of each sidewalk, trees, bins and ramps, which are not used here.
+
+## Terms
+
+The municipality's [terms of use](https://www.dafni-ymittos.gov.gr/oroi-chrisis/) allow personal use, and do not allow the content of its website to be changed, sold or exploited. The widths are published here with credit to the municipality, and stay out of the common tables of the open dataset. Street lines and names: OpenStreetMap contributors, ODbL.
