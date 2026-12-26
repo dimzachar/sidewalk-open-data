@@ -25,7 +25,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 
 ## How a change goes online
 
-1. Each change is a pull request. GitHub builds the site and runs all the tests.
+1. Each change is a pull request. GitHub joins it with `master` as it is at that moment, builds the site and runs all the tests. A branch without a pull request is not tested.
 2. After a merge into `master` the tests run again, and only then does that same build go to Cloudflare. If a test fails or does not run, the site stays as it was.
 3. The deploy checks the live site, asks the MCP server for a street, and sends a test report, which it then deletes. If the new version is not healthy, it puts the version before it back.
 
@@ -39,6 +39,8 @@ playwright install chromium
 npm run build && npm run check && npm test && python -m pytest
 npm run dev
 ```
+
+The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares them between three machines (`SHARD=1/3`).
 
 ## What the live site tells us
 
