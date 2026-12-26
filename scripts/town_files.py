@@ -77,6 +77,25 @@ def _features(page):
         found.update(T)
     return found
 
+def features(data, page):
+    """The features in site/features/, by name, as the first line of each file describes them (see site/features.js), and the texts of each."""
+    found, words = {}, _features(page); known = files(data); views = {v for t in towns(data).values() for v in t['views']}
+    for n in sorted(os.listdir(f'{page}/features')) if os.path.isdir(f'{page}/features') else []:
+        name, where = n[:-3], f'site/features/{n}'
+        if not n.endswith('.js'): sys.exit(f'{where} is not a script.')
+        with open(f'{page}/features/{n}', encoding='utf8') as f: first = f.readline()
+        try: f = json.loads(first.removeprefix('//'))
+        except ValueError: f = None
+        if not isinstance(f, dict) or not first.startswith('//'): sys.exit(f'{where} does not say in its first line where it belongs. The start of site/features.js explains it.')
+        if set(f) - {'on', 'view', 'towns'} or not isinstance(f.get('on'), list) or not f['on'] or set(f['on']) - {'town', 'street'}: sys.exit(f'{where} has a first line that site/features.js does not know: {first.strip()}')
+        if 'view' in f and f['view'] not in views: sys.exit(f'{where} asks for the view {f["view"]}, which no town has.')
+        if 'towns' in f and (not isinstance(f['towns'], list) or set(f['towns']) - set(known)): sys.exit(f'{where} names a town that is not on the map.')
+        text = {k: v for k, v in words.items() if k.startswith(name + '.')}; titles = [name + {'town': '.title', 'street': '.street'}[on] for on in f['on']]
+        for k in titles:
+            if k not in text: sys.exit(f'{where} needs the text {k} in site/text/{name}.json.')
+        found[name] = {**f, 'text': {k: text[k] for k in titles}}, {k: v for k, v in text.items() if k not in titles}
+    return found
+
 def texts(data, page):
     """All the page's texts. The title and the description name every town."""
     shared = _json(f'{page}/text.json'); own = _features(page); twice = sorted(set(shared) & set(own))
