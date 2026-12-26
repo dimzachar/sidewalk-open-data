@@ -37,7 +37,7 @@ interface Told extends Stretch {
 }
 /** Every field of every tool. The tests look at those that the tool gives. */
 interface Answer {
-	towns: Array<{ key: string; credit: string; commercial_use: string }>;
+	towns: Array<{ town: string; credit: { en: string }; commercial_use: string }>;
 	conditions: Array<object>;
 	sources: Record<string, { title: string }>;
 	stretches: Array<Told>;
@@ -101,7 +101,7 @@ describe("the answers", () => {
 		const { body } = await ask("list_towns");
 		expect(body.towns.length).toBeGreaterThan(4);
 		for (const town of body.towns) {
-			expect(town.credit, town.key).toBeTruthy();
+			expect(town.credit.en, town.town).toBeTruthy();
 			expect(["yes", "no", "not stated"]).toContain(town.commercial_use);
 		}
 		const lamia = (await ask("streets_in_area", { lat: 38.8985, lon: 22.433, limit: 5 })).body;
@@ -164,6 +164,12 @@ describe("the answers", () => {
 	it("give a block of Athens in metres, with data and suggestions apart", async () => {
 		const { body } = await ask("street_model", BLOCK);
 		expect(body.stretches.length).toBeGreaterThan(5);
+		// the stretch that docs/mcp.md shows
+		expect(body.stretches.find(({ id }) => id === "ath-1316")?.suggested).toMatchObject({
+			road_m: 7,
+			sidewalk_left_m: 1.5,
+			sidewalk_right_m: 0.5,
+		});
 		for (const { line, recorded, suggested } of body.stretches) {
 			expect(line.flat().every((n) => Math.abs(n) < 1000)).toBe(true);
 			for (const side of ["left", "right"] as const) {

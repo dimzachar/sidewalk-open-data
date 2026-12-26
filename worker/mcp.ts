@@ -3,7 +3,7 @@ import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import type { Metres } from "./geometry.ts";
 import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
-import type { Stretch, Width } from "./open-data.ts";
+import type { Stretch, Town, Width } from "./open-data.ts";
 import { readBox, readIndex, readPlaces, readStreets, readTiles, tileOf } from "./open-data.ts";
 
 // A tile is at least 455 m wide in Greece, so such an area lies in four at most. Reading more would not fit in the 10 ms of the free plan.
@@ -21,7 +21,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - No source measures clear passage, so never say that a street is accessible or meets the 1.50 m rule. A sidewalk narrower than 1.5 m in total cannot meet it.
 - part "sidewalk_at_obstacles" is the width left beside single obstacles. Under 1.5 m shows a problem, more proves nothing.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
-- Every answer has "conditions" with the credit and terms of each town in it. Pass them on. Lamia is for non-commercial use only.
+- Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so.
 - Street names are in Greek.`;
 
 const point = {
@@ -38,24 +38,30 @@ const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: t
 const answer = (body: object) => ({ content: [{ type: "text" as const, text: JSON.stringify(body) }] });
 const refuse = (text: string) => ({ content: [{ type: "text" as const, text }], isError: true });
 
-/** What whoever uses these stretches has to know and pass on, and where the figures come from. */
+/** What whoever uses a town has to know and pass on. */
+const conditions = (key: string, town: Town) => ({
+	town: key,
+	name: town.name.en,
+	credit: town.credit,
+	licence: town.licence ?? "none named",
+	commercial_use: town.commercial_use,
+	changes_allowed: town.changes_allowed,
+	terms: town.terms.en,
+	terms_url: town.terms_url,
+	...(town.commercial_use === "no" ? { important: `${town.name.en}: non-commercial use only, and the source must be named.` } : null),
+});
+
+/** The conditions of every town in an answer, and where its figures come from. */
 async function origin(stretches: Array<Stretch>, widths: Array<Width>) {
-	const index = await readIndex();
-	const towns = new Set(stretches.map(({ town }) => town));
+	const { towns, sources } = await readIndex();
 	return {
-		conditions: index.towns
-			.filter(({ key }) => towns.has(key))
-			.map(({ key, name, credit, terms, licence, commercial_use, changes_allowed }) => ({
-				town: key,
-				name: name.en,
-				credit,
-				terms,
-				licence,
-				commercial_use,
-				changes_allowed,
-				...(commercial_use === "no" ? { important: `${name.en}: non-commercial use only, and the source must be named.` } : null),
-			})),
-		sources: Object.fromEntries([...new Set(widths.map(({ source }) => source))].map((id) => [id, index.sources[id]])),
+		conditions: [...new Set(stretches.map(({ town }) => town))].map((key) => conditions(key, towns[key])),
+		sources: Object.fromEntries(
+			[...new Set(widths.map(({ source }) => source))].map((id) => {
+				const { title, url, published, method } = sources[id];
+				return [id, { title, url, published, method: method.en }];
+			}),
+		),
 	};
 }
 
@@ -122,7 +128,18 @@ function buildServer(): McpServer {
 		},
 		async () => {
 			const { towns } = await readIndex();
-			return answer({ towns: towns.map(({ files: _, ...town }) => town), whole_dataset: "/data/v1/index.json on this server's address" });
+			return answer({
+				whole_dataset: "The address of this server with /data in place of /mcp",
+				towns: Object.entries(towns).map(([key, town]) => ({
+					...conditions(key, town),
+					covers: town.coverage.en,
+					bounds: town.bounds,
+					stretches: town.stretches,
+					length_km: town.length_km,
+					known_km: town.known_km,
+					widths: town.widths.map(({ part, state, kind, stretches }) => `${state} ${part}, ${kind}: ${stretches} stretches`),
+				})),
+			});
 		},
 	);
 
@@ -198,8 +215,8 @@ function buildServer(): McpServer {
 		},
 		async ({ town, name, part }) => {
 			const { towns } = await readIndex();
-			if (!towns.some(({ key }) => key === town)) {
-				return refuse(`There is no town "${town}". Known: ${towns.map(({ key }) => key).join(", ")}.`);
+			if (!Object.hasOwn(towns, town)) {
+				return refuse(`There is no town "${town}". Known: ${Object.keys(towns).join(", ")}.`);
 			}
 			const streets = await readStreets(town);
 			const wanted = plain(name);

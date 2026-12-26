@@ -40,25 +40,37 @@ export interface Stretch {
 	widths: Array<Width>;
 }
 
-type Json = string | number | boolean | null | Array<Json> | { [key: string]: Json };
+interface Text {
+	en: string;
+	el: string;
+}
 type Allowed = "yes" | "no" | "not stated";
 export interface Town {
-	key: string;
-	name: { en: string; el: string };
-	bounds: Json;
+	name: Text;
+	bounds: [south_west: [number, number], north_east: [number, number]];
+	coverage: Text;
 	stretches: number;
-	km: number;
-	credit: Json;
-	terms: Json;
-	licence: Json;
+	length_km: number;
+	known_km: { sidewalk_on_a_side: number; road: number; planned: number };
+	widths: Array<Pick<Width, "part" | "state" | "kind"> & { stretches: number }>;
+	licence: string | null;
 	commercial_use: Allowed;
 	changes_allowed: Allowed;
-	files?: Json;
+	terms: Text;
+	terms_url: string | null;
+	credit: Text;
+}
+
+export interface Source {
+	title: string;
+	url: string;
+	published: string | null;
+	method: Text;
 }
 
 export interface Index {
-	towns: Array<Town>;
-	sources: Record<string, Json>;
+	towns: Record<string, Town>;
+	sources: Record<string, Source>;
 }
 
 type Streets = Record<string, { tiles: Array<string>; ids: Array<string> }>;

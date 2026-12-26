@@ -57,7 +57,18 @@ const block = JSON.parse(result.content[0].text);
 One of its stretches, shortened:
 
 ```json
-@@EXAMPLE@@
+{
+	"id": "ath-1316", "town": "athens", "street_name": "Ανδρέα Μεταξά", "road_class": "one_lane", "line": [[-28.47, -1188.43], [12.83, -1124.5]],
+	"recorded": {
+		"road": "known", "sidewalk_left": "known", "sidewalk_right": "known", "planned": "unknown",
+		"widths": [
+			{"part": "road", "state": "existing", "kind": "surveyed", "figure": "single", "min_m": 7, "max_m": 7, "date": "2022", "source": "athens-survey"},
+			{"part": "sidewalk", "side": "left", "state": "existing", "kind": "surveyed", "figure": "class", "min_m": 1, "max_m": 2, "date": "2022", "source": "athens-survey"},
+			{"part": "sidewalk", "side": "right", "state": "existing", "kind": "surveyed", "figure": "class", "min_m": null, "max_m": 1, "date": "2022", "source": "athens-survey"}
+		]
+	},
+	"suggested": {"road_m": 7, "sidewalk_left_m": 1.5, "sidewalk_right_m": 0.5, "because": {"road": "one figure", "sidewalk_left": "middle of range", "sidewalk_right": "open range"}}
+}
 ```
 
 - `line` is the middle of the street in metres from your origin: x runs east, z runs south, y is up, as in three.js. For a program in which z runs north, change its sign. Here the origin is Syntagma square. Give the same origin with every box, and the pieces fit together.
