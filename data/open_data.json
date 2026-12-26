@@ -147,6 +147,13 @@
     "en": "Distance between the legal city blocks on the two sides of a street, measured for this dataset every few metres. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way.",
     "el": "Απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι."
    }
+  },
+  "thessaloniki-basemap": {
+   "from": "thessaloniki",
+   "method": {
+    "en": "Measured for this dataset every 4 m on the kerbs, walls and buildings of the base map: roads from kerb to kerb, sidewalks from the kerb to the first wall, fence or building. The figure is the middle reading. The base map is undated. Where no wall is drawn, a sidewalk may include an open front yard.",
+    "el": "Μετρήθηκε για αυτά τα δεδομένα ανά 4 μ., στα κράσπεδα, τους τοίχους και τα κτίρια του υποβάθρου: το οδόστρωμα από κράσπεδο σε κράσπεδο, τα πεζοδρόμια από το κράσπεδο ως τον πρώτο τοίχο, περίφραξη ή κτίριο. Η τιμή είναι η μεσαία μέτρηση. Το υπόβαθρο δεν έχει ημερομηνία. Όπου δεν σχεδιάζεται τοίχος, ένα πεζοδρόμιο μπορεί να περιλαμβάνει ανοιχτή πρασιά."
+   }
   }
  },
  "towns": {
@@ -464,6 +471,32 @@
    "in_combined_file": true,
    "sources": {
     "city_plan": "nikaia-rentis-city-plan"
+   }
+  },
+  "thessaloniki": {
+   "coverage": {
+    "en": "The whole Municipality of Thessaloniki, without its neighbours. More than half of the sidewalks are unknown.",
+    "el": "Όλος ο Δήμος Θεσσαλονίκης, χωρίς τους γειτονικούς δήμους. Περισσότερα από τα μισά πεζοδρόμια είναι άγνωστα."
+   },
+   "licence": "CC-BY-4.0",
+   "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+   "commercial_use": "yes",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The topographic base map is under Creative Commons Attribution 4.0. The widths were measured on it, which is a change to the original.",
+    "el": "Το τοπογραφικό υπόβαθρο διατίθεται με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Τα πλάτη μετρήθηκαν πάνω σε αυτό, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
+   },
+   "credit": {
+    "en": "Widths: measured on the topographic base map of the Municipality of Thessaloniki. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν στο τοπογραφικό υπόβαθρο του Δήμου Θεσσαλονίκης. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "outline": "thessaloniki-basemap"
    }
   }
  }

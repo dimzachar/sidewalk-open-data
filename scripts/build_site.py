@@ -12,11 +12,11 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(PAGE, OUT)
 def packed(x):
     """A stretch as the page reads it: what is known, its line, and a line for each sidewalk that has a width or a condition."""
-    p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date')}
+    p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date') and not re.fullmatch('basemap_.*_readings',k)}
     xy=x['geometry']['coordinates'];p['xy']=xy
     l=LineString([f(*c) for c in xy])
     for s,k in((1,'left'),(-1,'right')):
-        if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'survey_sidewalk_{k}_condition') or p.get(f'outline_sidewalk_{k}_width_m') or f'survey_sidewalk_{k}_min_m' in p:
+        if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'survey_sidewalk_{k}_condition') or p.get(f'outline_sidewalk_{k}_width_m') or f'survey_sidewalk_{k}_min_m' in p or p.get(f'basemap_sidewalk_{k}_m'):
             q=l.offset_curve(3.4*s)
             q=max(getattr(q,'geoms',[q]),key=lambda a:a.length)
             if not q.is_empty: p['x'+k[0]]=[[round(v,6) for v in g(*c)] for c in q.simplify(.2).coords]
