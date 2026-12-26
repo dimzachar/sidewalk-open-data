@@ -82,12 +82,13 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <details id="sum"><summary data-t="sum.title"></summary><div id="sum-text"></div><button id="sum-print" data-t="sum.print"></button></details>
 <div class="seg views" role="group" data-t-aria-label="mode"><button id="m-walk" aria-pressed="true" data-t="mode.walk"></button><button id="m-cond" aria-pressed="false" data-t="mode.cond" hidden></button><button id="m-fix" aria-pressed="false" data-t="mode.fix"></button><button id="m-road" aria-pressed="false" data-t="mode.road"></button><button id="m-plan" aria-pressed="false" data-t="mode.plan"></button><button id="m-src" aria-pressed="false" data-t="mode.src"></button><button id="m-steps" aria-pressed="false" data-t="mode.steps"></button><button id="m-obstacles" aria-pressed="false" data-t="mode.obstacles"></button></div>
 <div id="keys"></div>
+<p id="no-fix" class="s" data-t="fix.planned" hidden></p>
 <section id="fix" hidden><h2 data-t="fix.title"></h2>
 <p data-t="fix.intro"></p>
 <p class="s"><i class="dot" style="background:var(--ink)"></i><span data-t="place.school"></span> <i class="dot" style="background:var(--ped)"></i><span data-t="place.health"></span> <i class="dot" style="background:var(--planned);width:8px;height:8px"></i><span data-t="place.bus_stop"></span></p>
 <div class="b tg" role="group" data-t-aria-label="fix.reasons"><button id="r-school" aria-pressed="true" data-t="fix.school"></button><button id="r-health" aria-pressed="true" data-t="fix.health"></button><button id="r-bus_stop" aria-pressed="true" data-t="fix.bus_stop"></button><button id="r-main" aria-pressed="true" data-t="fix.main"></button></div>
 <div id="rank" style="margin-top:12px"></div><p id="left" class="s" style="margin-top:12px"></p>
-<p class="s" data-t="fix.method"></p></section>
+<div id="fix-notes"></div></section>
 <section id="plan" hidden><h2 data-t="plan.title"></h2>
 <p id="pl-lead"></p><div id="gaps"></div>
 <p class="s" style="margin-top:12px" data-t="plan.method"></p>
@@ -167,6 +168,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="route.js"></script>
 <script src="summary.js"></script>
 <script src="towns.js"></script>
+<script src="priority.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),c.length>4?2:1)}):c[0]=='≥'?T('width.from',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
@@ -197,8 +199,9 @@ WALK.wide=[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w3','1.5_to_2.05
 const outlined=p=>town(p.settlement).walk_classes=='outline',onFoot=p=>p.survey_pedestrian_street||p.survey_steps||outlined(p)&&['pedestrian','steps'].includes(p.road_class);
 const ACCESS={crete:M.steps,athens:[['w0','ramps_none',['ramps_none']],['w2','ramps_one',['ramps_one_end']],['w4','ramps_both',['ramps_both_ends']],['unknown','ramps_unknown',['?','ramps_unknown']],['w1','ramp_poor',['ramp_poor','ramp_works'],'pt'],['ped','ramp_good',['ramp_good'],'pt']],
  chania:[['w1','ramp_not_adequate',['ramp_not_adequate'],'pt'],['ped','ramp_adequate',['ramp_adequate'],'pt'],['unknown','unknown',['?']]]}; // Chania's source rates its ramps and draws nothing else
-const SEEN={crete:'mode.steps',athens:'mode.crossings',chania:'mode.ramps'},marksOf=a=>town(a).access?town(a).about:'crete'; // Athens recorded the ramps at every place to cross
+const FIX=M.fix,SEEN={crete:'mode.steps',athens:'mode.crossings',chania:'mode.ramps'},marksOf=a=>town(a).access?town(a).about:'crete'; // Athens recorded the ramps at every place to cross
 const PLAN={compared:M.plan,alone:[['w1','width_under_6',['<6']],['w2','width_6_to_9',['6-9']],['w3','width_9_to_13',['9-13']],['w4','width_over_13',['>13']],['unknown','width_unknown',['?']]]}; // where nothing says how wide the street is today, the plan is shown by itself
+const fixRow=n=>M.fix.find(k=>k[2][0]==n),widths=a=>WALK[town(a).walk_classes||'range'].flatMap(k=>k[2]).filter(c=>!['ped','?'].includes(c));
 const need=p=>p.need_state=='ranked'?String(p.need_level):p.need_state=='unknown'?null:'na';
 const gap=p=>({narrower:p.plan_gap_min_m>=2?'n2':p.plan_gap_min_m>=1?'n1':'n0',overlap:'same',wider:'wider',pedestrian:'na'})[p.plan_state];
 const alone=a=>!town(a).views.includes('walk'),planned=p=>{const w=p.city_plan_street_width_m;return alone(p.settlement)?w&&(w<6?'<6':w<9?'6-9':w<=13?'9-13':'>13'):gap(p)};
@@ -265,7 +268,7 @@ function city(p){const w=p.outline_road_width_m,c=p.city_plan_street_width_m,h=p
  +(c?`<div style="--c:var(--planned)"><p class="t">${T('city_plan')}</p><dl style="margin-top:4px"><dt>${T('city_plan.whole')}</dt><dd>${T('city_plan.width',{w:num(c,1)})}</dd>${own?'':against(p)}</dl><p class="s">${T('city_plan.note')} ${maps}</p></div>`:'')
  +(h?`<div style="--c:var(--osm)"><p class="t">${T('thesis')}</p><dl style="margin-top:4px"><dt>${T('road')}</dt><dd>${m(num(h,1))}${p.thesis_2009_note?', '+T('thesis_note.'+p.thesis_2009_note):''}</dd></dl><p class="s"><a href="https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323">${T('thesis.link')}</a>. ${T('thesis.wide')}</p></div>`:'')}
 function why(p){if(mode!='fix')return'';const near=['school','health','bus_stop'].filter(k=>p['near_'+k]).map(k=>`<dt>${T('place.'+k)}</dt><dd>${esc(place(p['near_'+k]))}, ${p[`near_${k}_m`]<5?T('need.here'):T('need.away',{n:p[`near_${k}_m`]})}</dd>`).join('');
- const t=p.need_state=='ranked'?T('key.fix.'+p.need_level):p.need_state=='unknown'?T('need.unknown'):T('key.fix.na');
+ const t=p.need_state=='ranked'?fixRow(p.need_level)[4]?.()||T('key.fix.'+p.need_level):p.need_state=='unknown'?T('need.unknown'):T('key.fix.na');
  return `<div style="--c:var(--${keyOf(need(p))})"><p class="t">${t}</p>${near||p.main_road?`<dl style="margin-top:4px">${near}${p.main_road?`<dt>${T('need.main')}</dt><dd>${T('need.yes')}</dd>`:''}</dl>`:''}${p.need_state=='ranked'?`<p class="s">${T('need.score',{n:pts(p)})}</p>`:''}</div>`}
 function found(p){if(mode!='steps')return'';const at=marksOf(p.settlement),own=at!='crete';const v=acc.filter(a=>a.o.stretches.includes(p.id)).map(a=>a.o);
  return `<p class="t" style="--c:var(--ink)">${T(own?'found.here.'+at:'found')}</p>`+(v.length?`<ul class="on">${v.map(o=>{if(own)return`<li>${tell(o)}</li>`;const osm=o.source=='osm';return`<li>${tell(o)}. <a href="${osm?'https://www.openstreetmap.org/'+esc(o.source_id):'https://gis.dimosagn.gr/'}">${osm?'OpenStreetMap':T('city_maps')}</a>, ${T(osm?'osm.edited':'found.dated',{date:esc(o.date)})}</li>`}).join('')}</ul><p class="s">${at=='chania'?T('found.rating'):own?from(src[town(p.settlement).source]):T('found.more')}</p>`:`<div class="un">${T(own?'found.none_here.'+at:'found.none')}</div>`)}
@@ -306,13 +309,15 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
    if(!sets[k]){if(got.text)learn(got.text);if(got.streets)streets[a]=got.streets;if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
     if(!k)settle(got);sets[k]=got.rows}}
   if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
+  if(mode=='fix'&&t.file&&!placed[k]){const near=t.places?await get(t.places+'.json'):null;placed[k]=Priority.prepare(sets[k].map(s=>s.p||s),near,{sides:sd,onFoot});dots[k]=dotted(placed[k].spots)}
   return k};
  const settle=({rows,places,access,footpaths})=>{crete.rows.push(...rows);crete.places.push(...places);crete.footpaths.push(...footpaths.features.map(f=>({...f.properties,street_name:f.properties.name,footpath:true,xy:f.geometry.coordinates})));
   crete.crossings.push(...access.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates));marked['']=marks(access.features);
-  spots=places.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'});m.bindTooltip(()=>esc(place(o.name)));return{m,o}});
+  dots['']=dotted(places);
   setTimeout(async()=>{try{rb.put(await get('base.json'));paint()}catch(e){fault(e,'loading the map')}},0)}; // the buildings are a backdrop, so the streets go first
  const swap=k=>{if(k===set)return;set=k;segs=sets[k]=sets[k][0]?.p?sets[k]:sets[k].map(p=>new Stretch(p));rr.put(segs);ownMarks();names()};
- const ownMarks=()=>{const now=marked[set]||[];if(now===acc)return;for(const a of acc)if(a.made)a.l.remove();acc=now};
+ const placed={},dots={},dotted=a=>a.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'});m.bindTooltip(()=>esc(place(o.name)));return{m,o}});
+ const ownMarks=()=>{const near=dots[set]||[];if(near!==spots){for(const {m} of spots)m.remove();spots=near}const now=marked[set]||[];if(now===acc)return;for(const a of acc)if(a.made)a.l.remove();acc=now};
  // the crossings, steps and ramps, each with a layer made when it is first shown
  const marks=F=>F.map(({properties:o,geometry:g})=>({o,made:null,get l(){return this.made||=mark(o,g)}}));
  const mark=(o,g)=>{const st={renderer:rr,pane:'roads'},l=(g.type=='Point'?L.circleMarker([g.coordinates[1],g.coordinates[0]],{...st,radius:o.kind=='kerb'?9:o.kind=='ramp'?4:5}):L.polyline(L.GeoJSON.coordsToLatLngs(g.coordinates,g.type=='LineString'?0:1),{...st,lineCap:'butt'}));
@@ -329,16 +334,16 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   $('ttl').textContent=T('headline.'+area,{n:eld?none:nar});
   $('share').textContent=T('share',{n:eld?none:nar,both:num(F.none.read/1000,1),all:num(F.none.all/1000,1)})+(eld?' '+T('share.narrow',{n:nar}):'')};
  const kmOf=k=>mode=='fix'?km(p=>k[2].includes(need(p)??'?')):mode=='plan'?km(p=>k[2].includes(planned(p)??'?')):mode=='src'?km(p=>k[2].includes(p.best_evidence)):mode=='road'?km(p=>k[2].includes(rw(p)??'?')):k[0]=='ped'?km(onFoot):here.reduce((s,p)=>s+(onFoot(p)?0:sides(p).filter(v=>k[2].includes(v??'?')).length*p.length_m/2),0)/1000;
- const count=k=>acc.filter(a=>a.o.settlement===area&&k[2].includes(what(a.o))).length;const keys=()=>{$('keys').innerHTML=M[mode].map(k=>`<button class="k" id="k-${k[0]}" aria-pressed="${!off.has(k[0])}"><i class="${k[3]||''}" style="border-color:var(--${k[0]});${k[0]=='unknown'?'border-top-width:2px':k[0]=='w4'&&k[3]?'background:var(--w4)':''}"></i><b>${T(`key.${mode}.${k[1]}`)}</b><b>${mode!='steps'?T('km',{w:num(kmOf(k),1)}):k[0]=='unknown'?'':k[1]=='guide_path'?count(k)?'':T('steps.none'):count(k)}</b></button>`).join('')+`<p class="s" style="margin-top:8px">${sided()?T('key.halves')+' ':''}${T('key.hint')}</p>`;
+ const count=k=>acc.filter(a=>a.o.settlement===area&&k[2].includes(what(a.o))).length;const keys=()=>{$('keys').innerHTML=M[mode].map(k=>`<button class="k" id="k-${k[0]}" aria-pressed="${!off.has(k[0])}"><i class="${k[3]||''}" style="border-color:var(--${k[0]});${k[0]=='unknown'?'border-top-width:2px':k[0]=='w4'&&k[3]?'background:var(--w4)':''}"></i><b>${k[4]?.()||T(`key.${mode}.${k[1]}`)}</b><b>${mode!='steps'?T('km',{w:num(kmOf(k),1)}):k[0]=='unknown'?'':k[1]=='guide_path'?count(k)?'':T('steps.none'):count(k)}</b></button>`).join('')+`<p class="s" style="margin-top:8px">${sided()?T('key.halves')+' ':''}${T('key.hint')}</p>`;
   for(const [k] of M[mode])$('k-'+k).onclick=e=>{off.has(k)?off.delete(k):off.add(k);e.currentTarget.setAttribute('aria-pressed',!off.has(k));paint()}};
  const order=(rows,off)=>{const g=new Map;for(const p of rows)if(p.street_name)(g.get(p.street_name)||g.set(p.street_name,[]).get(p.street_name)).push(p);
   const R=[];let out=0;for(const [n,v] of g){const r=v.filter(p=>p.need_state=='ranked'),l=len(r);if(l<100){out++;continue}R.push({n,r,l,all:len(v.filter(p=>p.need_state!='not applicable')),s:r.reduce((s,p)=>s+pts(p,off)*p.length_m,0)/l})}
   R.sort((a,b)=>b.s-a.s||b.l-a.l);return{R,out}};
- let full=false;const rank=()=>{$('fix').hidden=mode!='fix';$('cond').hidden=mode!='cond';$('steps').hidden=mode!='steps';if(mode=='steps'&&marksOf(area)=='chania'){const bad=acc.filter(a=>a.o.rating=='not_adequate').length;if(acc.length)$('few').textContent=T('few.'+area,{all:acc.length,bad,n:Math.round(100*bad/acc.length)})}else if(mode=='steps'&&town(area).access){const q=acc.map(a=>a.o).filter(o=>o.kind=='crossing'),pc=(k,f)=>{const r=q.filter(o=>o[k]);return Math.round(100*r.filter(f).length/r.length)};if(q.length)$('few').textContent=T('few.'+area,{part,all:q.length,none:pc('ramps',o=>o.ramps=='none'),zebra:pc('markings',o=>o.markings=='clear')})}else if(mode=='steps'){const n=k=>acc.filter(a=>a.o.settlement===area&&a.o.kind===k).length;$('few').textContent=T('few.'+area,{steps:n('steps'),crossings:n('crossing'),kerbs:n('kerb')})}if(mode!='fix')return;const{R,out}=order(here,skip);const top=full?R:R.slice(0,12);
+ let full=false;const rank=()=>{$('fix').hidden=mode!='fix';$('cond').hidden=mode!='cond';$('steps').hidden=mode!='steps';if(mode=='steps'&&marksOf(area)=='chania'){const bad=acc.filter(a=>a.o.rating=='not_adequate').length;if(acc.length)$('few').textContent=T('few.'+area,{all:acc.length,bad,n:Math.round(100*bad/acc.length)})}else if(mode=='steps'&&town(area).access){const q=acc.map(a=>a.o).filter(o=>o.kind=='crossing'),pc=(k,f)=>{const r=q.filter(o=>o[k]);return Math.round(100*r.filter(f).length/r.length)};if(q.length)$('few').textContent=T('few.'+area,{part,all:q.length,none:pc('ramps',o=>o.ramps=='none'),zebra:pc('markings',o=>o.markings=='clear')})}else if(mode=='steps'){const n=k=>acc.filter(a=>a.o.settlement===area&&a.o.kind===k).length;$('few').textContent=T('few.'+area,{steps:n('steps'),crossings:n('crossing'),kerbs:n('kerb')})}if(mode!='fix')return;const{R,out}=order(here,skip);const top=R.slice(0,full?60:12),info=placed[set];for(const k in WHY)$('r-'+k).hidden=!!info&&(k=='main'?!info.main:!info.read_on);$('fix-notes').innerHTML=Priority.notes(info,widths(area),{T,num,nice,part});
   $('rank').innerHTML=top.map((x,i)=>{const bad=x.r.filter(p=>p.need_level),mt=n=>Math.round(len(x.r.filter(p=>p.need_level===n)));
    const w=Object.keys(WHY).filter(k=>!skip.has(k)).map(k=>{const q=bad.length?len(bad.filter(p=>has(p,k)))/len(bad):0;return q?q<.9?T('why.partly',{why:T('why.'+k)}):T('why.'+k):''}).filter(Boolean).join(', ');
-   const c=[3,2,1,0].filter(mt).map(n=>T('rank.'+n,{n:mt(n)})).join(', ');
-   return `<button class="go rk" data-n="${esc(x.n)}"><span>${i+1}</span><span><b>${esc(x.n)}</b><br>${Cap(c)}${w?`<br>${Cap(w)}`:''}<br><span class="s">${T('rank.judged',{n:Math.round(x.l),all:Math.round(x.all)})}</span></span><span>${num(x.s,1)}</span></button>`}).join('')+(R.length>12?`<button id="more" style="margin-top:12px">${full?T('rank.first'):T('rank.all',{n:R.length})}</button>`:'');
+   const c=[3,2,1,0].filter(mt).map(n=>fixRow(n)[5]?.(mt(n))||T('rank.'+n,{n:mt(n)})).join(', ');
+   return `<button class="go rk" data-n="${esc(x.n)}"><span>${i+1}</span><span><b>${esc(x.n)}</b><br>${Cap(c)}${w?`<br>${Cap(w)}`:''}<br><span class="s">${T('rank.judged',{n:Math.round(x.l),all:Math.round(x.all)})}</span></span><span>${num(x.s,1)}</span></button>`}).join('')+(R.length>12?`<button id="more" style="margin-top:12px">${full?T('rank.first'):R.length>60?T('rank.more',{n:60,all:R.length}):T('rank.all',{n:R.length})}</button>`:'');
   $('rank').querySelectorAll('.rk').forEach(b=>b.onclick=()=>{const v=segs.filter(s=>s.p.street_name===b.dataset.n&&s.p.settlement===area&&s.p.need_state=='ranked').sort((a,b)=>pts(b.p)-pts(a.p)||b.p.length_m-a.p.length_m)[0];show(v.p,1);$('card').scrollIntoView()});
   if($('more'))$('more').onclick=()=>{full=!full;rank()};
   $('left').textContent=T('rank.left',{out,unknown:num(km(p=>p.need_state=='unknown'),1),all:num(km(()=>1),1)})};
@@ -350,11 +355,11 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   $('gaps').querySelectorAll('.rk').forEach(b=>b.onclick=()=>{show(nar.filter(p=>p.street_name===b.dataset.n).sort((a,b)=>b.plan_gap_min_m-a.plan_gap_min_m)[0],1);$('card').scrollIntoView()});
   if($('moregaps'))$('moregaps').onclick=()=>{allGaps=!allGaps;gaps()}};
  for(const k in WHY)$('r-'+k).onclick=e=>{skip.has(k)?skip.delete(k):skip.add(k);e.currentTarget.setAttribute('aria-pressed',!skip.has(k));if(sel){rank();show(sel)}};
- for(const m in M)$('m-'+m).onclick=async()=>{if(set===null)return;const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded')}return}if(mode!=m||set!=at)return;say('')}ownMarks();off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();show(sel)};
+ for(const m in M)$('m-'+m).onclick=async()=>{if(set===null)return;const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]||m=='fix'&&town(area).file&&!placed[set]){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,m=='fix'?'loading places':'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded')}return}if(mode!=m||set!=at)return;say('')}ownMarks();off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();show(sel)};
  const tools={T,num,esc,nice,cross,road,place,outline:good,top:rows=>order(rows,new Set).R},sum=()=>{$('sum').hidden=!can('summary');if(can('summary'))$('sum-text').innerHTML=Summary.town(tools,area,here)};
  $('sum-print').onclick=()=>Summary.print(tools,Summary.town(tools,area,here));$('card').addEventListener('click',e=>{if(e.target.id=='street-print')Summary.print(tools,Summary.street(tools,sel,crete.rows))});
  // what the page offers and says depends on what the town has data for
- const dress=()=>{const t=town(area);M.walk=WALK[t.walk_classes||'range'];M.plan=PLAN[alone(area)?'alone':'compared'];const at=marksOf(area);M.steps=ACCESS[at];$('m-steps').dataset.t=SEEN[at];$('m-steps').innerHTML=T($('m-steps').dataset.t);
+ const dress=()=>{const t=town(area);M.walk=WALK[t.walk_classes||'range'];M.plan=PLAN[alone(area)?'alone':'compared'];const at=marksOf(area);M.steps=ACCESS[at];M.fix=t.file?Priority.keys(widths(area),{T,nice}):FIX;$('no-fix').hidden=!alone(area);$('m-steps').dataset.t=SEEN[at];$('m-steps').innerHTML=T($('m-steps').dataset.t);
   for(const n of ['title','unknown','from']){const e=$('steps-'+n);e.dataset.t='steps.'+n+'.'+at;e.innerHTML=T(e.dataset.t)}$('steps-save').href=(t.access||'access')+'.geojson';$('steps-save').download=t.access?t.access+'.geojson':'agios-nikolaos-steps-crossings.geojson';$('m-walk').parentNode.hidden=t.views.length<2;$('m-walk').parentNode.style.gridTemplateColumns=t.views.length%3?'repeat(2,minmax(0,1fr))':'';if(!t.views.includes(mode)){mode=t.views[0];for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==mode)}
   for(const n in M)$('m-'+n).hidden=!t.views.includes(n);for(const n in towns){const e=$('about-'+towns[n].about);if(e)e.hidden=towns[n].about!==t.about}choose.label();
   $('lead').dataset.t='lead.'+t.about;$('lead').innerHTML=T('lead.'+t.about);$('credits').dataset.t='take.credits.'+t.about;$('credits').innerHTML=T('take.credits.'+t.about,{blocks:blocks(t)});if(t.about=='planned'){$('from-planned').innerHTML=T('from.planned',{blocks:blocks(t)});$('note-planned').innerHTML=T('note.'+area)}
@@ -363,7 +368,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   $('parts').hidden=!t.parts;if(t.parts)$('part').innerHTML=Object.keys(t.parts).map(n=>`<option value="${n}"${n===part?' selected':''}>${T('part.'+area+'.'+n)}</option>`).join('')};
  const inside=p=>{const b=map.getBounds();return p.xy.every(c=>b.contains([c[1],c[0]]))};
  let asked=0;go=async(a,stay,n,home)=>{const t=town(a),turn=++asked;n=partOf(a,t.parts?.[n]?n:a===area&&part);if(!sets[setOf(a,n)])say('loading');
-  let k;try{k=await open(a,n)}catch(e){fault(e,'loading '+a);if(turn===asked){say('not_loaded');if(town(area).parts)$('part').value=part}return false}
+  let k;try{do k=await open(a,n);while(mode=='fix'&&t.file&&!placed[k])}catch(e){fault(e,'loading '+a);if(turn===asked){say('not_loaded');if(town(area).parts)$('part').value=part}return false}
   if(turn!==asked)return false; // the visitor chose another place meanwhile
   say('');const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk.town(a);dress();full=allGaps=false;off.clear();head();sum();keys();rank();gaps();
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);

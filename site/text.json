@@ -320,6 +320,9 @@
  "key.fix.unknown": {
   "en": "Unknown, not ranked",
   "el": "Άγνωστο, εκτός κατάταξης"},
+ "key.fix.side": {
+  "en": "Better side: {w}",
+  "el": "Καλύτερη πλευρά: {w}"},
  "fix.title": {
   "en": "Where to fix first",
   "el": "Πού χρειάζονται έργα πρώτα"},
@@ -344,6 +347,39 @@
  "fix.method": {
   "en": "Points for the better side of the street: no sidewalk 3, under 1.0 m 2, 1.0–1.5 m 1. A stretch with 1.5 m or more on one side scores 0. Each reason adds its points within 150 m in a straight line. A street’s score is the average along the part that could be judged. The points are this map’s own choice, not an official method. A score of 0 does not mean the street meets the 1.50 m rule, because clear passage was not measured.",
   "el": "Βαθμοί για την καλύτερη πλευρά του δρόμου: χωρίς πεζοδρόμιο 3, κάτω από 1,0 μ. 2, 1,0–1,5 μ. 1. Ένα τμήμα με 1,5 μ. ή περισσότερο στη μία πλευρά παίρνει 0. Κάθε λόγος προσθέτει τους βαθμούς του σε απόσταση έως 150 μ. σε ευθεία γραμμή. Η βαθμολογία του δρόμου είναι ο μέσος όρος στο μήκος που μπορούσε να κριθεί. Οι βαθμοί είναι επιλογή αυτού του χάρτη, όχι επίσημη μέθοδος. Βαθμολογία 0 δεν σημαίνει ότι ο δρόμος τηρεί τον κανόνα του 1,50 μ., γιατί η ελεύθερη ζώνη όδευσης δεν μετρήθηκε."},
+ "fix.planned": {
+  "en": "There is no “Fix first” list here. The map has only planned widths for this town, and a plan does not show what the sidewalks are like today.",
+  "el": "Εδώ δεν υπάρχει λίστα «Πού πρώτα». Για αυτή την πόλη ο χάρτης έχει μόνο προβλεπόμενα πλάτη, και ένα σχέδιο δεν δείχνει πώς είναι τα πεζοδρόμια σήμερα."},
+ "fix.points": {
+  "en": "Points for the better side of the street, by its width class on this map: {list}. A wider class on one side scores 0.",
+  "el": "Βαθμοί για την καλύτερη πλευρά του δρόμου, με βάση την κατηγορία πλάτους της στον χάρτη: {list}. Μια μεγαλύτερη κατηγορία στη μία πλευρά παίρνει 0."},
+ "fix.none_missing": {
+  "en": "This town’s source does not say where a sidewalk is missing, so those streets are unknown and not in the list.",
+  "el": "Η πηγή αυτής της πόλης δεν λέει πού λείπει πεζοδρόμιο, γι’ αυτό αυτοί οι δρόμοι είναι άγνωστοι και δεν είναι στη λίστα."},
+ "fix.vague": {
+  "en": "One class of this town’s source is {w}, and it scores 0, although some of it may be under 1.5 m.",
+  "el": "Μία κατηγορία της πηγής αυτής της πόλης είναι {w} και παίρνει 0, αν και ένα μέρος της μπορεί να είναι κάτω από 1,5 μ."},
+ "fix.least": {
+  "en": "This town’s source does not split the class “{w}”, so it gets the fewest points it can deserve.",
+  "el": "Η πηγή αυτής της πόλης δεν χωρίζει την κατηγορία «{w}», γι’ αυτό παίρνει τους λιγότερους βαθμούς που της αναλογούν."},
+ "fix.part": {
+  "en": "The list is for the district on the map. A street that goes on into another district counts only up to its edge.",
+  "el": "Η λίστα αφορά το διαμέρισμα που φαίνεται στον χάρτη. Ένας δρόμος που συνεχίζει σε άλλο διαμέρισμα μετρά μόνο ως το όριό του."},
+ "fix.no_main": {
+  "en": "This town’s source does not say which streets are main roads, so that reason is left out.",
+  "el": "Η πηγή αυτής της πόλης δεν λέει ποιοι δρόμοι είναι κύριοι, γι’ αυτό αυτός ο λόγος δεν μετρά."},
+ "fix.rules": {
+  "en": "Each reason adds its points within 150 m in a straight line. A street’s score is the average along the part that could be judged. The points are this map’s own choice, not an official method. A score of 0 does not mean the street meets the 1.50 m rule, because clear passage was not measured along it.",
+  "el": "Κάθε λόγος προσθέτει τους βαθμούς του σε απόσταση έως 150 μ. σε ευθεία γραμμή. Η βαθμολογία του δρόμου είναι ο μέσος όρος στο μήκος που μπορούσε να κριθεί. Οι βαθμοί είναι επιλογή αυτού του χάρτη, όχι επίσημη μέθοδος. Βαθμολογία 0 δεν σημαίνει ότι ο δρόμος τηρεί τον κανόνα του 1,50 μ., γιατί η ελεύθερη ζώνη όδευσης δεν μετρήθηκε κατά μήκος του."},
+ "fix.places": {
+  "en": "Found in OpenStreetMap near the streets judged here, on {date}: schools and kindergartens {school}, health services {health}, bus stops {bus_stop}. It may lack some, and a street near a missing school stands too low in the list. Doctors’ offices and pharmacies are not counted.",
+  "el": "Στο OpenStreetMap βρέθηκαν κοντά στους δρόμους που κρίθηκαν εδώ, στις {date}: σχολεία και νηπιαγωγεία {school}, μονάδες υγείας {health}, στάσεις λεωφορείων {bus_stop}. Μπορεί να λείπουν κάποια, και ένας δρόμος κοντά σε σχολείο που λείπει είναι πιο χαμηλά στη λίστα απ’ όσο πρέπει. Τα ιατρεία και τα φαρμακεία δεν μετρούν."},
+ "fix.no_places": {
+  "en": "Schools, health services and bus stops have not been looked up for this town yet, so the list does not count them.",
+  "el": "Τα σχολεία, οι μονάδες υγείας και οι στάσεις δεν έχουν αναζητηθεί ακόμη για αυτή την πόλη, γι’ αυτό η λίστα δεν τα μετρά."},
+ "fix.thin": {
+  "en": "<b>OpenStreetMap is thin here.</b> Schools and kindergartens found: {n}, for {km} km of streets judged. Some are probably missing, so read this list mostly as where sidewalks are missing or narrow.",
+  "el": "<b>Το OpenStreetMap έχει λίγα στοιχεία εδώ.</b> Σχολεία και νηπιαγωγεία που βρέθηκαν: {n}, για {km} χλμ. δρόμων που κρίθηκαν. Μάλλον λείπουν κάποια, γι’ αυτό διαβάστε τη λίστα κυρίως ως το πού λείπουν ή είναι στενά τα πεζοδρόμια."},
  "place.school": {
   "en": "School",
   "el": "Σχολείο"},
@@ -359,6 +395,9 @@
  "place_name.School or kindergarten": {
   "en": "School or kindergarten",
   "el": "Σχολείο ή νηπιαγωγείο"},
+ "place_name.Health service": {
+  "en": "Health service",
+  "el": "Μονάδα υγείας"},
  "place_name.Elounda": {
   "en": "Elounda",
   "el": "Ελούντα"},
@@ -398,6 +437,12 @@
  "rank.all": {
   "en": "Show all {n} streets",
   "el": "Εμφάνιση και των {n} δρόμων"},
+ "rank.side": {
+  "en": "{w} for {n} m",
+  "el": "{w} σε {n} μ."},
+ "rank.more": {
+  "en": "Show the first {n} of {all} streets",
+  "el": "Εμφάνιση των πρώτων {n} από τους {all} δρόμους"},
  "rank.left": {
   "en": "{out} named streets are not in the list because less than 100 m of them could be judged. Unnamed streets are only on the map. In all, {unknown} of {all} km is unknown.",
   "el": "{out} δρόμοι με όνομα δεν είναι στη λίστα, γιατί μπορούσαν να κριθούν λιγότερα από 100 μ. τους. Οι δρόμοι χωρίς όνομα φαίνονται μόνο στον χάρτη. Συνολικά, {unknown} από {all} χλμ. είναι άγνωστα."},
