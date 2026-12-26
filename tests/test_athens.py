@@ -100,7 +100,7 @@ def test_a_visitor_opens_athens_and_changes_district(visit):
     assert f'{share(first)}%' in page.inner_text('#ttl') and colours(page) > 4
     assert {'walk', 'cond', 'fix', 'road', 'steps'} <= views(page) and page.inner_text('#m-steps') == 'Crossings, ramps'
     assert page.locator('#walk').is_visible() and page.locator('#about-crete').is_hidden()
-    card = details(page)
+    card = details(page, 'kerb to kerb')
     assert 'Surveyed from street images, 2022' in card and 'kerb to kerb' in card and 'April 2020' not in card and 'not measured' in card
     page.click('#m-road')
     assert page.locator('#keys .k').count() == 5 and colours(page) > 2
@@ -116,7 +116,7 @@ def test_condition_and_crossings_show_2022_and_leave_gaps_unknown(visit):
     choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
     page.click('#m-cond'); ready(page)
     assert page.locator('#keys .k').count() == 7 and colours(page) > 4 and 'images of 2022' in page.inner_text('#cond')
-    assert 'poor condition' in details(page) or 'fair condition' in details(page) or 'good condition' in details(page) or 'under works' in details(page)
+    assert 'poor condition' in tap(page, ' condition') or 'fair condition' in details(page) or 'good condition' in details(page) or 'under works' in details(page)
     assert not [u for u in asked if 'access' in u]          # crossings are fetched only by a visitor who asks for them
     def shows(part):
         page.wait_for_function(f"document.getElementById('few').textContent.includes('district {part}')"); ready(page)

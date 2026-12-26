@@ -134,7 +134,7 @@ def test_a_visitor_opens_the_town(visit, town):
     assert f"{round(100 * sum(n for n, c in sides if c in ('none', '<1.5')) / sum(n for n, _ in sides))}%" in page.inner_text('#ttl') and colours(page) > 2
     assert page.locator(f'#about-{town}').is_visible() and page.locator('#about-crete').is_hidden()
     assert 'not clear passage' in page.inner_text(f'#about-{town}') and 'could be read' in page.inner_text(f'#about-{town}')
-    card = details(page)
+    card = details(page, 'obility plan')
     assert 'obility plan' in card and page.locator('#card dt:text-is("Road") + dd').inner_text() == 'No width found' and not page.problems
 
 @towns
