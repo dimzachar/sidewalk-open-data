@@ -13,8 +13,9 @@ ROAD_CLASSES = {'<5.5', '5.5-7.5', '7.5-11', '>11'}
 WALK_CLASSES = ['none', '<1.0', '1.0-1.5', '1.5-2.1', '2.1-3.0', '>3.0']
 STUDY = [f'{k}_{w}_{e}_m' for k in ('existing', 'planned') for w in PARTS for e in ('min', 'max')]
 WIDTHS = {'survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'osm_width_m', 'outline_road_width_m',
-          'city_plan_street_width_m', 'thesis_2009_road_width_m', 'estimated_frontage_gap_median_m', 'estimated_frontage_gap_narrowest_m', *STUDY}
-NOT_WIDTHS = {'length_m', 'clear_passage_m', 'near_school_m', 'near_health_m', 'near_bus_stop_m'}
+          'city_plan_street_width_m', 'thesis_2009_road_width_m', 'estimated_frontage_gap_median_m', 'estimated_frontage_gap_narrowest_m',
+          'today_street_width_min_m', 'today_street_width_max_m', *STUDY}
+NOT_WIDTHS = {'length_m', 'clear_passage_m', 'near_school_m', 'near_health_m', 'near_bus_stop_m', 'plan_gap_min_m', 'plan_gap_max_m'}
 
 def bad(test):
     """Ids of the rows that break a rule, so that a failure says where to look."""
@@ -81,6 +82,31 @@ def test_other_widths_carry_their_own_evidence():
     assert not bad(lambda p: p['city_plan_street_width_m'] is None or p['settlement'] == 'agios-nikolaos')
     assert not bad(lambda p: p['thesis_2009_road_width_m'] == THESIS.get(p['id'], {}).get('road_width_m'))
     assert all(s['page'] for s in THESIS.values())
+
+def test_plan_comparison_adds_up_from_sourced_widths_only():
+    """Today is road plus both sidewalks, each from the study, the outline or the survey. A missing part leaves the comparison blank."""
+    ends = lambda c: (0, 0) if c == 'none' else (0, float(c[1:])) if c[0] == '<' else (float(c[1:]), None) if c[0] == '>' else tuple(map(float, c.split('-')))
+    total = lambda parts, i: None if any(x[i] is None for x in parts) else sum(x[i] for x in parts)
+    near = lambda a, b: a is b is None or None not in (a, b) and abs(a - b) < .011
+    def ok(p):
+        got = [p[k] for k in ('today_street_width_min_m', 'today_street_width_max_m', 'plan_gap_min_m', 'plan_gap_max_m')]
+        basis, plan = p['today_basis'], p['city_plan_street_width_m']
+        if basis is None: return got == [None] * 4 and p['plan_state'] in (None, 'unknown', 'unclear', 'pedestrian') and (p['plan_state'] is None) == (plan is None)
+        if basis == 'study': parts = [(p[f'existing_{k}_min_m'], p[f'existing_{k}_max_m']) for k in PARTS[:3]]
+        else:
+            walks = [p[f'survey_sidewalk_{s}_class_m'] for s in ('left', 'right')]
+            if None in walks: return False
+            w, c = p['outline_road_width_m'], p['survey_road_class_m']
+            if basis == 'outline' and p['outline_check'] not in ('agrees', 'not surveyed'): return False
+            if basis == 'survey' and (w is not None or c is None): return False
+            road = (w - .5, w + .5) if basis == 'outline' else (None, 5.5) if c == '<5.5' else ends(c)
+            parts = [road, *map(ends, walks)]
+        lo, hi = total(parts, 0), total(parts, 1)
+        least, most = None if hi is None else plan - hi, None if lo is None else plan - lo
+        state = 'narrower' if least is not None and least > .005 else 'wider' if most is not None and most < -.005 else 'overlap'
+        return p['plan_readings'] >= 3 and p['plan_state'] == state and all(map(near, got, (lo, hi, least, most)))
+    assert not bad(ok)
+    assert {p['plan_state'] for p in ROWS} == {None, 'narrower', 'overlap', 'wider', 'unknown', 'unclear', 'pedestrian'}
 
 
 # --- unknown stays blank, and kinds of evidence stay separate
