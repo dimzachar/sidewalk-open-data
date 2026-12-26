@@ -1,4 +1,10 @@
 _site/
+worker/segment-ids.json
 __pycache__/
 .pytest_cache/
 test-results/
+node_modules/
+.cloudflare/
+.wrangler/
+.env*
+deploy.log

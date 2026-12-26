@@ -14,8 +14,8 @@ aside{height:100%;overflow-y:auto;padding:24px 22px 40px;border-left:1px solid v
 h1{font-size:32px;line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}
 h2{font-size:20px;line-height:1.2;font-weight:800;margin:32px 0 8px}h3{font-size:22px;font-weight:800;line-height:1.15;margin:0}
 p{margin:0 0 10px}a{color:inherit}.s{color:var(--soft);font-size:14px}
-input,button{font:inherit;color:inherit;background:transparent;border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:0 12px}
-.bt{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:0 12px}.bt:hover{border-color:var(--ink)}input{width:100%}button{cursor:pointer}button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
+input,button,select,textarea{font:inherit;color:inherit;background:transparent;border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:0 12px}
+.bt{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:0 12px}.bt:hover{border-color:var(--ink)}input,select,textarea{width:100%}textarea{padding:10px 12px;display:block}option{background:var(--land)}.rep{margin-top:18px}.rep summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}.rep label.f{margin-top:12px}.rep .s{margin-top:10px}button{cursor:pointer}button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
 label.f{display:block;font-weight:600;margin:20px 0 6px}
 .k{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
 .k i{height:0;border-top:5px solid}.k .s{grid-column:2/4}.k[aria-pressed=false]{opacity:.42}.k b:last-of-type{font-variant-numeric:tabular-nums}
@@ -76,6 +76,10 @@ dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:5px 12px;m
 <h2>Take the data</h2><div class="b"><a class="bt" id="csv" href="segments.csv" download="agios-nikolaos-widths.csv">Save CSV</a><a class="bt" id="geo" href="segments.geojson" download="agios-nikolaos-widths.geojson">Save GeoJSON</a></div>
 <p class="s">Widths: Municipality of Agios Nikolaos, mobility plan and geoportal; NTUA thesis by K. Goniotakis. Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16. <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>. <a href="https://github.com/dimzachar/sidewalk-open-data">Code and data on GitHub</a>.</p>
 </aside>
+<script>
+const told=new Set,fault=(message,place)=>{message=String(message).slice(0,300);if(told.has(message)||told.size>4)return;told.add(message);fetch('api/fault',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({message,place})}).catch(()=>{})};
+addEventListener('error',e=>fault(e.message||'could not load '+(e.target.src||e.target.href),e.filename?`${e.filename.split('/').pop()||'page'}:${e.lineno}`:''),true);addEventListener('unhandledrejection',e=>fault(e.reason,'promise'));
+</script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -124,6 +128,15 @@ function city(p){const w=p.outline_road_width_m,c=p.city_plan_street_width_m,h=p
 function why(p){const N={school:'School',health:'Health service',bus_stop:'Bus stop'},near=Object.keys(N).filter(k=>p['near_'+k]).map(k=>`<dt>${N[k]}</dt><dd>${esc(p['near_'+k])}, ${p[`near_${k}_m`]<5?'on this stretch':`about ${p[`near_${k}_m`]} m away`}</dd>`).join('');
  if(mode!='fix')return'';const t=p.need_state=='ranked'?M.fix.find(k=>k[2][0]==String(p.need_level))[1]:p.need_state=='unknown'?'Unknown: too little of the sidewalk could be read to judge this stretch':'Pedestrian street or steps, not ranked';
  return `<div style="--c:var(--${keyOf(need(p))})"><p class="t">${t}</p>${near||p.main_road?`<dl style="margin-top:4px">${near}${p.main_road?'<dt>Main road</dt><dd>yes</dd>':''}</dl>`:''}${p.need_state=='ranked'?`<p class="s">This stretch scores ${pts(p)}.</p>`:''}</div>`}
+const report=p=>`<details class="rep"><summary>Report a wrong width</summary><form data-id="${esc(p.id)}">
+ <label class="f" for="rp">What is wrong?</label><select id="rp" name="part"><option value="left">${Cap(p.left_side_is)} sidewalk</option><option value="right">${Cap(p.right_side_is)} sidewalk</option><option value="road">Road</option><option value="other">Something else</option></select>
+ <label class="f" for="rw">Right width in metres, if you know it</label><input id="rw" name="width" type="number" min="0" max="60" step="0.01" inputmode="decimal">
+ <label class="f" for="rn">How do you know?</label><textarea id="rn" name="note" rows="3" maxlength="500" placeholder="e.g. Measured with a tape outside no. 12"></textarea>
+ <p class="s">Your report is checked before the map changes. Your name and address are not stored, so please leave them out.</p><button>Send report</button> <span class="s" role="status"></span></form></details>`;
+$('card').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=f.querySelector('[role=status]'),w=f.width.value;
+ if(!w&&!f.note.value.trim()){m.textContent='Give the right width or a note.';return}b.disabled=true;m.textContent='Sending…';
+ try{const r=await fetch('api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({segment:f.dataset.id,part:f.part.value,width:w?+w:null,note:f.note.value})}),a=await r.json().catch(()=>({}));
+  if(r.ok){f.innerHTML='<p role="status"><b>Thank you.</b> The report is saved and will be checked.</p>';return}m.textContent=a.error||'The report was not saved. Please try again.'}catch{m.textContent='The report was not saved. Check your connection and try again.'}b.disabled=false});
 let go=()=>{};
 function show(p,fly){sel=p;if(p.settlement!==area)go(p.settlement,1);const g=p.estimated_frontage_gap_median_m;
  const conflict=g&&p.osm_width_m>g?`<div class="un">These disagree: the tagged width is larger than the gap between the buildings. One of them is wrong.</div>`:'';
@@ -132,7 +145,7 @@ function show(p,fly){sel=p;if(p.settlement!==area)go(p.settlement,1);const g=p.e
  +why(p)+ok+survey(p)+city(p)+cross(p,'existing')+cross(p,'planned')
  +(p.osm_width_m||g?`<dl>${p.osm_width_m?`<dt>OpenStreetMap tag</dt><dd>${p.osm_width_m} m, method unknown</dd>`:''}${g?`<dt>Gap between buildings</dt><dd>about ${g} m, ${p.estimated_frontage_gap_narrowest_m} m near its narrowest (estimated, ${p.estimate_transects} checks)</dd>`:''}</dl>`:'')+conflict
  +(p.best_evidence=='unknown'?'<div class="un">No current road or sidewalk width found for this stretch.</div>':'')
- +`<dl><dt>Clear passage</dt><dd>not measured</dd><dt>Confidence</dt><dd>${esc(p.confidence||'none')}</dd>${p.osm_way?`<dt>Street outline</dt><dd><a href="https://www.openstreetmap.org/way/${esc(p.osm_way)}">OpenStreetMap</a>${p.osm_last_edit?', edited '+esc(p.osm_last_edit):''}</dd>`:''}</dl>`;
+ +`<dl><dt>Clear passage</dt><dd>not measured</dd><dt>Confidence</dt><dd>${esc(p.confidence||'none')}</dd>${p.osm_way?`<dt>Street outline</dt><dd><a href="https://www.openstreetmap.org/way/${esc(p.osm_way)}">OpenStreetMap</a>${p.osm_last_edit?', edited '+esc(p.osm_last_edit):''}</dd>`:''}</dl>`+report(p);
  if(fly){const all=segs.filter(s=>fly===2?s.p===p:s.p.street_name===p.street_name&&s.p.settlement===p.settlement);map.fitBounds(L.featureGroup(all.map(s=>s.l)).getBounds().pad(.4),{maxZoom:18.5})}
  paint()}
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
@@ -170,7 +183,7 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json
  $('pub').innerHTML=pw.widths.map((w,i)=>`<button class="go" id="p${i}" ${w.segments.length?'':'disabled'}><b>${esc(w.street)}</b>, <span style="color:var(--${w.status});font-weight:600">${w.status}</span> <span class="s">${esc(w.date)}</span><br>${w.road_width?`Road ${rg(...w.road_width)}`:''}${w.plan_line_width?`Between building lines ${rg(...w.plan_line_width)}`:''}${w.sidewalk_left?`, sidewalks ${w.sidewalk_left[1]===0?'none':rg(...w.sidewalk_left)} and ${rg(...w.sidewalk_right)}`:''}<br><span class="s">${esc(w.extent)}${w.segments.length?'':'. Not on the map: the street is unnamed in OpenStreetMap'}</span></button>`).join('');
  pw.widths.forEach((w,i)=>$('p'+i).onclick=()=>{const s=segs.find(s=>w.segments.some(x=>s.p.id.startsWith(x.slice(0,8))));if(s){show(s.p,2);$('card').scrollIntoView()}});
  $('msg').textContent='';show(segs.find(s=>s.p.id.startsWith('0f377263')).p);
- }catch(e){console.error(e);$('msg').textContent='The map data did not load. Reload the page to try again.'}
+ }catch(e){console.error(e);fault(e,'loading the map');$('msg').textContent='The map data did not load. Reload the page to try again.'}
 })();
 map.on('zoomend',paint);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }</script></body></html>

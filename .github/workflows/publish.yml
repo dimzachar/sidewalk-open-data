@@ -14,6 +14,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
+env:
+  CF_SEND_TELEMETRY: 'false'
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -24,39 +27,51 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
-      - run: pip install -r requirements.txt
-      - run: playwright install --with-deps chromium
-      - name: Build the site
-        run: |
-          python scripts/build_site.py data site _site
-          echo "$GITHUB_SHA" > _site/version.txt
-      - run: python -m pytest -q
-      # the tested files themselves are what gets published
-      - if: github.ref == 'refs/heads/master'
-        uses: actions/upload-pages-artifact@v5
+      - uses: actions/setup-node@v7
         with:
-          path: _site
+          node-version: 24
+          cache: npm
+      - run: pip install -r requirements.txt
+      - run: npm ci
+      - run: playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run check
+      - run: npm test
+      - run: python -m pytest -q
+      # the tested build itself is what goes online
+      - if: github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: .cloudflare/output
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
 
   publish:
     needs: test
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
     environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      name: live
+      url: ${{ steps.deploy.outputs.url }}
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: .cloudflare/output
       - id: deploy
-        uses: actions/deploy-pages@v5
-      - name: Check that this version is online
         env:
-          URL: ${{ steps.deploy.outputs.page_url }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          for i in $(seq 20); do
-            [ "$(curl -fsS "${URL}version.txt?$i" || true)" = "$GITHUB_SHA" ] && exit 0
-            sleep 10
-          done
-          echo "::error::$URL is not showing $GITHUB_SHA"; exit 1
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::The tests passed, but nothing went online: the repository secret CLOUDFLARE_API_TOKEN is missing."; exit 1
+          fi
+          scripts/deploy.sh "$GITHUB_SHA"

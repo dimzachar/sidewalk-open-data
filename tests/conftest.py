@@ -1,0 +1,43 @@
+"""Run the built site as Cloudflare would: the real Worker and local databases. Build first with `npm run build`."""
+import json, os, shutil, signal, socket, subprocess, time, urllib.request
+from pathlib import Path
+import pytest
+
+ROOT = Path(__file__).parent.parent
+DATABASES = {'reports': 'REPORTS-sidewalk-map', 'backups': 'BACKUPS-sidewalk-map'}
+_direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+class Site:
+    def __init__(self, url): self.url = url
+
+    def tool(self, path, body):
+        r = urllib.request.Request(f'{self.url}cdn-cgi/local/explorer/api/{path}', json.dumps(body).encode(), {'Content-Type': 'application/json'})
+        return json.load(_direct.open(r, timeout=20))
+
+    def sql(self, database, sql):
+        r = self.tool(f'd1/database/{DATABASES[database]}/raw', {'sql': sql})['result'][-1]['results']
+        return [dict(zip(r['columns'], row)) for row in r['rows']]
+
+    def get(self, path):
+        return _direct.open(self.url + path, timeout=20)
+
+@pytest.fixture(scope='session')
+def site(tmp_path_factory):
+    assert (ROOT / '.cloudflare/output').exists(), 'run `npm run build` first'
+    shutil.rmtree(ROOT / '.cloudflare/state', ignore_errors=True)      # start with empty local databases
+    with socket.socket() as s:
+        s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]
+    log = tmp_path_factory.mktemp('site') / 'log'
+    p = subprocess.Popen(['npx', '--no-install', 'vp', 'preview', '--host', '127.0.0.1', '--port', str(port), '--strictPort'], cwd=ROOT,
+                         stdout=log.open('w'), stderr=subprocess.STDOUT, start_new_session=True)
+    try:
+        site = Site(f'http://127.0.0.1:{port}/')
+        for _ in range(120):
+            try: site.get(''); break
+            except OSError: time.sleep(.5)
+            assert p.poll() is None, log.read_text()
+        for name in DATABASES:
+            for f in sorted((ROOT / 'migrations' / name).glob('*.sql')): site.sql(name, f.read_text(encoding='utf8'))
+        yield site
+    finally:
+        if p.poll() is None: os.killpg(p.pid, signal.SIGTERM)

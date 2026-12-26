@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Put the build in .cloudflare/output online, check it there, and go back to the version before it if it is not healthy.
+# Usage: scripts/deploy.sh <commit>     Needs CLOUDFLARE_API_TOKEN. GitHub runs this after the tests passed.
+set -euo pipefail
+sha=$1 worker=sidewalk-map
+config=.cloudflare/output/v1/workers/default/worker.config.json
+cf() { npx --no-install cf "$@"; }
+rows='if type == "array" then . else .result // .items // [] end'     # lists come as an array
+
+# the databases: created once, then only brought up to date. A migration must keep the old version working.
+for binding in REPORTS BACKUPS; do
+  name=$(jq -er ".env.$binding.name" "$config")
+  find_id() { cf d1 list --name "$name" | jq -r --arg n "$name" "$rows | map(select(.name == \$n)) | .[0].uuid // empty"; }
+  id=$(find_id)
+  if [ -z "$id" ]; then
+    cf d1 create --name "$name" --primary-location-hint eeur >/dev/null
+    id=$(find_id)
+  fi
+  [ -n "$id" ] || { echo "::error::There is no database $name"; exit 1; }
+  cf d1 migrations apply "$id" --dir "migrations/${name#sidewalk-}"
+  jq --arg id "$id" ".env.$binding.id = \$id" "$config" > "$config.new" && mv "$config.new" "$config"
+done
+jq --arg v "$sha" '.env.VERSION.value = $v' "$config" > "$config.new" && mv "$config.new" "$config"
+
+# the version to go back to; empty the first time
+before=$(cf workers deployments list --worker "$worker" 2>/dev/null | jq -r 'if type == "array" then . else .deployments // .result // [] end | .[0].versions // [] | max_by(.percentage) | .version_id // empty' || true)
+
+cf deploy --prebuilt --message "$sha" 2>&1 | tee deploy.log
+url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1 || true)
+[ -n "$url" ] || { echo "::error::Cloudflare gave no address for the site"; exit 1; }
+
+healthy() {
+  [ "$(curl -fsS -m 10 "$url/api/health" | jq -r 'select(.ok) | .version')" = "$sha" ] &&
+    curl -fsS -m 30 "$url/" | grep -q 'vendor/leaflet/leaflet.js' &&
+    [ "$(curl -fsS -m 60 "$url/segments.json" | jq length)" -gt 2000 ]
+}
+for _ in $(seq "${TRIES:-24}"); do
+  if healthy 2>/dev/null; then
+    echo "$url is online with $sha"
+    [ -z "${GITHUB_OUTPUT:-}" ] || echo "url=$url" >> "$GITHUB_OUTPUT"
+    exit 0
+  fi
+  sleep "${WAIT:-5}"
+done
+
+echo "::error::$sha is not healthy at $url"
+if [ -n "$before" ]; then
+  cf workers deployments create --worker "$worker" --strategy percentage --versions "[{\"version_id\":\"$before\",\"percentage\":100}]"
+  echo "::error::Went back to the version before it, $before"
+fi
+exit 1

@@ -1,0 +1,111 @@
+import { env, exports } from "cloudflare:workers";
+import { applyD1Migrations } from "cloudflare:test";
+import { afterEach, beforeAll, beforeEach, expect, inject, it, vi } from "vite-plus/test";
+import { copyAndRestore } from "../../worker/backup.ts";
+import { note, runChecks } from "../../worker/checks.ts";
+import ids from "../../worker/segment-ids.json" with { type: "json" };
+
+const SITE = "https://map.example";
+let visitor = 0;
+const post = (path: string, body: unknown, headers: Record<string, string> = {}) =>
+	exports.default.fetch(`${SITE}/api/${path}`, {
+		method: "POST",
+		headers: { Origin: SITE, "CF-Connecting-IP": `192.0.2.${visitor}`, "Content-Type": "application/json", ...headers },
+		body: typeof body === "string" ? body : JSON.stringify(body),
+	});
+const good = { segment: ids[0], part: "left", width: 0.8, note: "Measured with a tape" };
+const reports = async () => (await env.REPORTS.prepare("SELECT * FROM reports ORDER BY id").all()).results;
+const schools = () => env.REPORTS.prepare("SELECT * FROM checks WHERE name = 'layer edu_poi_scholikes_monades'").first();
+
+beforeAll(async () => {
+	await applyD1Migrations(env.REPORTS, inject("reports"));
+	await applyD1Migrations(env.BACKUPS, inject("backups"));
+});
+beforeEach(async () => {
+	visitor += 1; // each test is another visitor, so the limit per minute starts again
+	await env.REPORTS.batch(["reports", "faults", "checks"].map((t) => env.REPORTS.prepare(`DELETE FROM ${t}`)));
+	await env.BACKUPS.batch(["backups", "restore_test"].map((t) => env.BACKUPS.prepare(`DELETE FROM ${t}`)));
+});
+afterEach(() => vi.restoreAllMocks());
+
+it("says it is healthy, and which version it is", async () => {
+	const response = await exports.default.fetch(`${SITE}/api/health`);
+	expect(response.status).toBe(200);
+	expect(await response.json()).toEqual({ ok: true, version: env.VERSION });
+});
+
+it("saves a report", async () => {
+	expect((await post("report", good)).status).toBe(201);
+	expect(await reports()).toMatchObject([{ segment_id: ids[0], part: "left", width_m: 0.8, note: "Measured with a tape", status: "new" }]);
+});
+
+it.each([
+	["an unknown stretch", { ...good, segment: "nowhere-0000" }],
+	["an unknown part", { ...good, part: "roof" }],
+	["an impossible width", { ...good, width: 900 }],
+	["a width that is text", { ...good, width: "0.8" }],
+	["nothing to go on", { ...good, width: null, note: "  " }],
+	["something that is not JSON", "hello"],
+	["a list", [good]],
+])("refuses %s", async (_, body) => {
+	expect((await post("report", body)).status).toBe(400);
+	expect(await reports()).toEqual([]);
+});
+
+it("refuses other sites, long messages and floods", async () => {
+	expect((await post("report", good, { Origin: "https://elsewhere.example" })).status).toBe(403);
+	expect((await post("report", { ...good, note: "x".repeat(5000) })).status).toBe(413);
+	const answers = await Promise.all(Array.from({ length: 14 }, async () => (await post("report", good)).status));
+	expect(answers).toContain(429);
+	expect((await reports()).length).toBeLessThanOrEqual(10);
+});
+
+it("counts the same fault once a day", async () => {
+	for (let i = 0; i < 3; i += 1) {
+		expect((await post("fault", { message: "map broke", place: "index:1" })).status).toBe(204);
+	}
+	const { results } = await env.REPORTS.prepare("SELECT source, message, count FROM faults").all();
+	expect(results).toEqual([{ source: "page", message: "map broke", count: 3 }]);
+});
+
+it("notices a change in the municipality's data, but not in an outage", async () => {
+	const layers = { count: 33, status: 200 };
+	vi.spyOn(globalThis, "fetch").mockImplementation(
+		async () => new Response(`<x numberOfFeatures="${layers.count}"/>`, { status: layers.status }),
+	);
+	await runChecks();
+	expect(await schools()).toMatchObject({ value: "33 features", changed_at: null, failing_since: null });
+	layers.status = 503;
+	await runChecks();
+	expect(await schools()).toMatchObject({ value: "33 features", changed_at: null, problem: "answered 503" });
+	layers.status = 200;
+	layers.count = 35;
+	await runChecks();
+	expect(await schools()).toMatchObject({ value: "35 features", previous: "33 features", failing_since: null, problem: null });
+	expect((await schools())?.changed_at).not.toBeNull();
+	const { results } = await env.REPORTS.prepare("SELECT name FROM checks").all();
+	expect(results.length).toBe(8);
+});
+
+it("backs up every report and proves that the copy can be restored", async () => {
+	const insert = env.REPORTS.prepare("INSERT INTO reports (segment_id, part, width_m, note, version) VALUES (?, 'road', ?, ?, 'v')");
+	await env.REPORTS.batch(
+		Array.from({ length: 1201 }, (_, i) => insert.bind(ids[i % ids.length], i % 2 ? i / 100 : null, `Πλαστήρα "${i}" \\ '`)),
+	);
+	expect(await copyAndRestore()).toBe("restored and compared");
+	const { results } = await env.BACKUPS.prepare("SELECT part, rows FROM backups ORDER BY part").all();
+	expect(results.map((r) => r.rows)).toEqual([500, 500, 201]);
+	expect((await env.BACKUPS.prepare("SELECT * FROM restore_test ORDER BY id").all()).results).toEqual(await reports());
+});
+
+it("keeps old backups until the new one restores, and reports the failure", async () => {
+	await env.BACKUPS.prepare("INSERT INTO backups VALUES ('2020-01-01', 0, 0, '', '[]')").run();
+	const digest = vi.spyOn(crypto.subtle, "digest").mockImplementation(async () => crypto.getRandomValues(new Uint8Array(32)).buffer);
+	await post("report", good);
+	await note("backup", copyAndRestore);
+	expect(await env.REPORTS.prepare("SELECT problem FROM checks WHERE name = 'backup'").first("problem")).toContain("differs");
+	expect(await env.BACKUPS.prepare("SELECT count(*) AS n FROM backups WHERE day = '2020-01-01'").first("n")).toBe(1);
+	digest.mockRestore();
+	await copyAndRestore();
+	expect(await env.BACKUPS.prepare("SELECT count(*) AS n FROM backups WHERE day = '2020-01-01'").first("n")).toBe(0);
+});

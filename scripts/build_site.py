@@ -1,5 +1,6 @@
 """Build the published site: the page from site/ plus its data files made from the dataset.
 Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replaces out_dir)
+Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused.
 """
 import json, os, shutil, sys
 DATA, PAGE, OUT = sys.argv[1:4]
@@ -23,3 +24,5 @@ open(f'{OUT}/segments.json','w',encoding='utf8').write('[\n'+',\n'.join(o)+'\n]'
 
 for name in ('segments.csv', 'segments.geojson', 'places.json', 'published_widths.json'):
     shutil.copyfile(f'{DATA}/{name}', f'{OUT}/{name}')
+with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
+    json.dump([x['properties']['id'] for x in S], f)

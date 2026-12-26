@@ -2,8 +2,6 @@
 
 One record per street stretch of at most 60 m, for Agios Nikolaos and Elounda, Crete (not the whole municipality). The `settlement` column says which.
 
-Map: https://dimzachar.github.io/sidewalk-open-data/
-
 | Path | What it is |
 |---|---|
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
@@ -14,24 +12,40 @@ Map: https://dimzachar.github.io/sidewalk-open-data/
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
 | `site/` | The map page. `base.json` holds the building and water shapes |
-| `scripts/` | Everything that makes the dataset and the site |
-| `tests/` | The data rules, and a browser test of the map |
+| `worker/`, `migrations/`, `cloudflare.config.ts` | The small Cloudflare Worker behind the page: visitor reports, faults, nightly checks and backups |
+| `scripts/` | Everything that makes the dataset and the site, and puts it online |
+| `tests/` | The data rules, and tests of the map, the Worker and the deploy |
 
 ## How a change goes online
 
-Each change is a pull request. GitHub builds the site and runs the tests. When the change is merged into `master`, the tests run again and only then does the same build go online. If a test fails or does not run, the site stays as it was.
+1. Each change is a pull request. GitHub builds the site and runs all the tests.
+2. After a merge into `master` the tests run again, and only then does that same build go to Cloudflare. If a test fails or does not run, the site stays as it was.
+3. The deploy checks the live site. If the new version is not healthy, it puts the version before it back.
+
+It needs one repository secret, `CLOUDFLARE_API_TOKEN`, with permission to edit Workers Scripts and D1 and to read Account Settings. Everything fits Cloudflare's free plan.
 
 To try it locally:
 
 ```
-pip install -r requirements.txt
+pip install -r requirements.txt && npm ci
 playwright install chromium
-python scripts/build_site.py data site _site
-python -m pytest
-python -m http.server -d _site
+npm run build && npm run check && npm test && python -m pytest
+npm run dev
 ```
 
-To rebuild the dataset, run `fetch_osm_places.py`, `extract_mobility_plan.py`, `build_dataset.py`, `add_city_gis.py` and `add_priority.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py` and `add_priority.py` download the municipal layers themselves.
+## What the live site tells us
+
+The database `sidewalk-reports` holds:
+
+- `reports`: "Report a wrong width" messages from visitors. No name, address or IP address is stored. A report is a lead, not a source: a width changes only when a source for it is recorded.
+- `faults`: errors in the page or the Worker, one row per fault per day with a count.
+- `checks`: every night, whether the municipality's layers have a new number of features and whether the source pages are still online. A new `changed_at` means there is newer data to fetch.
+
+`sidewalk-backups` gets a copy of the reports each night. The copy is restored and compared with the original every time, and the result is the `backup` row in `checks`. Copies are kept for 30 days.
+
+## Rebuilding the dataset
+
+Run `fetch_osm_places.py`, `extract_mobility_plan.py`, `build_dataset.py`, `add_city_gis.py` and `add_priority.py` in that order. Each file starts with its usage. They need the mobility plan PDF and Overture Maps extracts, which are too large to keep here, so the finished dataset is stored instead. `add_city_gis.py` and `add_priority.py` download the municipal layers themselves.
 
 ## Reading a record
 

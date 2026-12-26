@@ -1,0 +1,62 @@
+"""Try scripts/deploy.sh with stand-ins for Cloudflare's command and for the live site."""
+import http.server, json, os, shutil, subprocess, threading
+from pathlib import Path
+import pytest
+
+ROOT = Path(__file__).parent.parent
+SHA, OLD = 'a' * 40, '11111111-2222-3333-4444-555555555555'
+CONFIG = '.cloudflare/output/v1/workers/default/worker.config.json'
+FAKE = '''#!/bin/bash
+shift 2; echo "$*" >> calls
+case "$*" in
+  "d1 list"*) cat databases.json ;;
+  "d1 create"*) echo "[{\\"name\\":\\"$4\\",\\"uuid\\":\\"id-$4\\"}]" > databases.json ;;
+  "workers deployments list"*) cat deployments.json ;;
+  "deploy"*) [ ! -f refuse ] || exit 1; echo "Deployed https://sidewalk-map.example.workers.dev" ;;
+esac
+'''
+
+@pytest.fixture
+def deploy(tmp_path):
+    live = {}
+    class Live(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def do_GET(self):
+            self.send_response(200); self.end_headers()
+            self.wfile.write({'/api/health': json.dumps(live), '/': '<script src="vendor/leaflet/leaflet.js">', '/segments.json': json.dumps([0] * 2460)}[self.path].encode())
+    server = http.server.HTTPServer(('127.0.0.1', 0), Live); threading.Thread(target=server.serve_forever, daemon=True).start()
+    (tmp_path / CONFIG).parent.mkdir(parents=True)
+    (tmp_path / CONFIG).write_text(json.dumps({'env': {'VERSION': {'value': 'dev'}, 'REPORTS': {'name': 'sidewalk-reports'}, 'BACKUPS': {'name': 'sidewalk-backups'}}}))
+    (tmp_path / 'databases.json').write_text('[]'); (tmp_path / 'deployments.json').write_text(json.dumps([{'versions': [{'version_id': OLD, 'percentage': 100}]}]))
+    shutil.copytree(ROOT / 'migrations', tmp_path / 'migrations')
+    tools = tmp_path / 'bin'; tools.mkdir()
+    (tools / 'npx').write_text(FAKE)
+    (tools / 'curl').write_text(f'#!/bin/bash\nexec {shutil.which("curl")} --noproxy "*" "${{@/https:\\/\\/sidewalk-map.example.workers.dev/http://127.0.0.1:{server.server_port}}}"\n')
+    for f in tools.iterdir(): f.chmod(0o755)
+    def go(**health):
+        live.clear(); live.update(health)
+        r = subprocess.run([ROOT / 'scripts/deploy.sh', SHA], cwd=tmp_path, capture_output=True, text=True,
+                           env={**os.environ, 'PATH': f'{tools}:{os.environ["PATH"]}', 'TRIES': '2', 'WAIT': '0', 'GITHUB_OUTPUT': str(tmp_path / 'output')})
+        return r.returncode, r.stdout + r.stderr, (tmp_path / 'calls').read_text()
+    go.dir = tmp_path
+    yield go
+    server.shutdown()
+
+def test_a_healthy_version_stays_online(deploy):
+    code, log, calls = deploy(ok=True, version=SHA)
+    assert code == 0, log
+    env = json.loads((deploy.dir / CONFIG).read_text())['env']
+    assert env['VERSION']['value'] == SHA and env['REPORTS']['id'] == 'id-sidewalk-reports' and env['BACKUPS']['id'] == 'id-sidewalk-backups'
+    assert calls.index('d1 migrations apply id-sidewalk-reports --dir migrations/reports') < calls.index('deploy --prebuilt')
+    assert 'workers.dev' in (deploy.dir / 'output').read_text() and 'deployments create' not in calls
+
+@pytest.mark.parametrize('health', [{'ok': False, 'version': SHA}, {'ok': True, 'version': 'older'}, {}], ids=['unhealthy', 'not-this-version', 'no-answer'])
+def test_an_unhealthy_version_is_rolled_back(deploy, health):
+    code, log, calls = deploy(**health)
+    assert code == 1 and 'Went back' in log
+    assert f'workers deployments create --worker sidewalk-map --strategy percentage --versions [{{"version_id":"{OLD}","percentage":100}}]' in calls
+
+def test_a_refused_upload_changes_nothing(deploy):
+    (deploy.dir / 'refuse').touch()
+    code, _, calls = deploy(ok=True, version=SHA)
+    assert code and 'deployments create' not in calls

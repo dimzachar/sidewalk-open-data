@@ -1,0 +1,67 @@
+import { env } from "cloudflare:workers";
+
+const CITY = "https://gis.dimosagn.gr/geoserver/agnvec/wfs?service=WFS&version=1.1.0&request=GetFeature&resultType=hits&typeName=agnvec:";
+/** Municipal layers the dataset is made from. A new count means there is newer data to fetch. */
+export const LAYERS = [
+	"roa_pol_odiko_diktyo_entos_oikismon",
+	"roa_pol_odiko_diktyo_ektos_oikismon",
+	"roa_pol_pezodromos",
+	"epo_lin_poleodomiki_grammi",
+	"edu_poi_scholikes_monades",
+	"cprot_las_choroi_parochis_ygeias",
+];
+/** Pages the map sends its readers to. */
+export const PAGES = {
+	"mobility plan": "https://www.agiosnikolaos.gr/svak-agiou-nikolaou/",
+	"NTUA thesis": "https://dspace.lib.ntua.gr/xmlui/handle/123456789/3323",
+};
+
+async function get(url: string): Promise<Response> {
+	const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+	if (response.ok) {
+		return response;
+	}
+	await response.body?.cancel();
+	throw new Error(`answered ${response.status}`);
+}
+
+async function count(layer: string): Promise<string> {
+	const found = /numberOfFeatures="(\d+)"/.exec(await (await get(CITY + layer)).text());
+	if (!found?.[1]) {
+		throw new Error("gave no count");
+	}
+	return `${found[1]} features`;
+}
+
+async function open(url: string): Promise<string> {
+	await (await get(url)).body?.cancel();
+	return "online";
+}
+
+/** Remember the state of one thing. A failure keeps the last known value, so an outage never looks like a change. */
+export async function note(name: string, look: () => Promise<string>): Promise<void> {
+	let value: string | null = null;
+	let problem: string | null = null;
+	try {
+		value = await look();
+	} catch (error) {
+		problem = error instanceof Error ? error.message : String(error);
+	}
+	await env.REPORTS.prepare(
+		`INSERT INTO checks (name, value, checked_at, failing_since, problem) VALUES (?1, ?2, ?4, iif(?3 IS NULL, NULL, ?4), ?3)
+		 ON CONFLICT DO UPDATE SET checked_at = ?4, problem = ?3,
+			failing_since = iif(?3 IS NULL, NULL, coalesce(failing_since, ?4)),
+			previous = iif(?2 IS NOT NULL AND value IS NOT NULL AND ?2 <> value, value, previous),
+			changed_at = iif(?2 IS NOT NULL AND value IS NOT NULL AND ?2 <> value, ?4, changed_at),
+			value = coalesce(?2, value)`,
+	)
+		.bind(name, value, problem, new Date().toISOString())
+		.run();
+}
+
+export async function runChecks(): Promise<void> {
+	await Promise.all([
+		...LAYERS.map((layer) => note(`layer ${layer}`, () => count(layer))),
+		...Object.entries(PAGES).map(([name, url]) => note(`page ${name}`, () => open(url))),
+	]);
+}

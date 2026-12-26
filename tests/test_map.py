@@ -1,20 +1,10 @@
-"""Open the built site in a browser and use it. Needs `python scripts/build_site.py data site _site` first."""
-import functools, http.server, json, os, threading
+"""Open the built site in a browser and use it."""
+import json, os
 from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).parent.parent / '_site'
-
-@pytest.fixture(scope='session')
-def url():
-    assert (SITE / 'index.html').exists(), 'build the site first'
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a): pass
-    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(SITE)))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    yield f'http://127.0.0.1:{server.server_port}/'
-    server.shutdown()
 
 @pytest.fixture(scope='session')
 def browser():
@@ -24,9 +14,9 @@ def browser():
         b.close()
 
 @pytest.fixture
-def visit(browser, url):
+def visit(browser, site):
     """Open the page. Only the site's own files may load, so the test proves that the map needs nobody else's server."""
-    contexts = []
+    contexts, url = [], site.url
     def go(width=1280, height=800, block=None):
         c = browser.new_context(viewport={'width': width, 'height': height}); contexts.append(c)
         page = c.new_page(); page.problems = []
@@ -91,3 +81,32 @@ def test_phone_layout_does_not_scroll_sideways(visit):
 def test_missing_data_is_reported_to_the_visitor(visit):
     page = visit(block='segments.json')
     page.wait_for_function("document.getElementById('msg').textContent.includes('did not load')")
+
+def test_a_visitor_can_report_a_wrong_width(visit, site):
+    page = ready(visit(390, 844))
+    page.click('.rep summary')
+    form = page.locator('.rep form')
+    form.locator('button').click()
+    assert 'Give the right width or a note' in form.locator('[role=status]').inner_text()
+    page.select_option('#rp', 'road'); page.fill('#rw', '4.35'); page.fill('#rn', 'Μέτρηση με <b>μετροταινία</b>')
+    form.locator('button').click()
+    page.get_by_text('The report is saved').wait_for()
+    row = site.sql('reports', 'SELECT * FROM reports')[-1]
+    assert (row['part'], row['width_m'], row['note'], row['status']) == ('road', 4.35, 'Μέτρηση με <b>μετροταινία</b>', 'new')
+    assert row['segment_id'].startswith('0f377263') and not page.problems
+
+def test_a_refused_report_says_why_and_keeps_the_text(visit):
+    page = ready(visit(block='api/report'))
+    page.click('.rep summary'); page.fill('#rn', 'Too narrow'); page.click('.rep form button')
+    page.get_by_text('The report was not saved').wait_for()
+    assert page.input_value('#rn') == 'Too narrow' and page.locator('.rep form button').is_enabled()
+
+def test_a_broken_map_leaves_a_fault_to_read(visit, site):
+    page = visit(block='base.json')
+    with page.expect_response('**/api/fault') as sent: pass
+    assert sent.value.status == 204
+    assert site.sql('reports', "SELECT count(*) AS n FROM faults WHERE source = 'page' AND place = 'loading the map'")[0]['n'] == 1
+
+def test_the_nightly_backup_runs_on_its_schedule(site):
+    site.tool('local/scheduled?worker=sidewalk-map', {'cron': '37 3 * * *'})
+    assert site.sql('reports', "SELECT value, problem FROM checks WHERE name = 'backup'") == [{'value': 'restored and compared', 'problem': None}]
