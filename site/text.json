@@ -59,9 +59,6 @@
  "part": {
   "en": "District",
   "el": "Δημοτική κοινότητα"},
- "headline": {
-  "en": "Most surveyed streets have no sidewalk of 1.5 m",
-  "el": "Οι περισσότεροι δρόμοι που αποτυπώθηκαν δεν έχουν πεζοδρόμιο 1,5 μ."},
  "lead.crete": {
   "en": "Sidewalk widths come from the municipality’s April 2020 survey. Road widths come from that survey and, in metres, from the road outlines in the municipality’s own map system. Select a street to see each source.",
   "el": "Τα πλάτη των πεζοδρομίων προέρχονται από την αποτύπωση του δήμου, Απρίλιος 2020. Τα πλάτη του οδοστρώματος προέρχονται από την ίδια αποτύπωση και, σε μέτρα, από τα περιγράμματα δρόμων στο σύστημα χαρτών του δήμου. Επιλέξτε έναν δρόμο για να δείτε κάθε πηγή."},
@@ -95,6 +92,10 @@
  "mode.road": {
   "en": "Roads",
   "el": "Δρόμοι"},
+ "mode.planned": {
+  "en": "Planned widths",
+  "el": "Προβλεπόμενα πλάτη"
+ },
  "mode.plan": {
   "en": "Against the plan",
   "el": "Σε σχέση με το σχέδιο"},

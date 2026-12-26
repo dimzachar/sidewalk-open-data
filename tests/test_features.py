@@ -57,7 +57,7 @@ def probe(visit, folder):
             if page.broken: return route.abort()
             route.fulfill(body=SCRIPT if name.endswith('.js') else json.dumps(texts), content_type='text/javascript' if name.endswith('.js') else 'application/json')
         page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript')); page.route('**/features/probe*', answer)
-        page.goto('about:blank'); page.goto(page.site); return ready(page)
+        page.goto('about:blank'); page.goto(page.site + '#agios-nikolaos'); return ready(page)
     return go
 
 def test_a_feature_is_fetched_when_it_is_opened_and_follows_the_visitor(probe):

@@ -1,0 +1,39 @@
+"""The street names on the map."""
+import csv
+from pathlib import Path
+import pytest
+from test_map import ready
+
+DATA = Path(__file__).parent.parent / 'data'
+
+def names(page, zoom):
+    """The names on the map after pressing a zoom button, each with points along it."""
+    page.evaluate("""() => {if(self.wrote===undefined){const under=Names.prototype._under;Names.prototype._under=function(...a){under.apply(this,a);self.wrote=this.shown}}self.wrote=null}""")
+    page.click('.leaflet-control-zoom-' + zoom); page.wait_for_function('self.wrote?.length'); page.wait_for_timeout(400)
+    return page.evaluate('self.wrote')
+
+def opened(visit, town):
+    page = visit(); page.goto('about:blank'); page.goto(page.site + '#' + town); return ready(page)
+
+@pytest.mark.parametrize('town, file', [('athens-1', 'athens'), ('larissa', 'larissa'), ('agios-nikolaos', 'segments')])
+def test_the_map_shows_the_names_of_the_data_and_none_touches_another(visit, town, file):
+    page = opened(visit, town); shown = names(page, 'in')
+    known = {r['street_name'] for r in csv.DictReader((DATA / f'{file}.csv').open(encoding='utf-8-sig'))}
+    assert len(shown) >= 5 and {n['name'] for n in shown} <= known
+    for i, a in enumerate(shown):
+        for b in shown[:i]:
+            assert min(max(abs(x - u), abs(y - v)) for x, y in a['points'] for u, v in b['points']) >= 14, (a['name'], b['name'])
+    assert not page.problems
+
+def test_small_streets_are_named_only_from_near(visit):
+    page = opened(visit, 'athens-1'); near = {n['name'] for n in names(page, 'in')}
+    for _ in range(3): far = {n['name'] for n in names(page, 'out')}
+    assert 'Σταδίου' in near | far and len(far) < len(near)
+
+def test_a_name_does_not_stand_in_the_way_of_its_street(visit):
+    page = opened(visit, 'athens-1'); box = page.locator('#map').bounding_box()
+    for n in names(page, 'in'):
+        x, y = n['points'][len(n['points']) // 2]
+        x, y = page.evaluate("([x,y])=>{const m=document.querySelector('.leaflet-map-pane').getBoundingClientRect();return [m.x+x,m.y+y]}", [x, y])
+        if box['x'] + 80 < x < box['x'] + box['width'] - 80 and box['y'] + 80 < y < box['y'] + box['height'] - 80: break
+    page.mouse.click(x, y); page.wait_for_function('n => document.querySelector("#card h3").textContent === n', arg=n['name'])

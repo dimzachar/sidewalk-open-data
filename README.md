@@ -49,7 +49,7 @@ The database `sidewalk-reports` holds:
 
 - `reports`: "Report a wrong width" messages from visitors. No name, address or IP address is stored. A report is a lead, not a source: a width changes only when a source for it is recorded.
 - `faults`: errors in the page or the Worker, one row per fault per day with a count.
-- `misses`: what visitors looked for in vain, as one total a day for each kind and place: a `town` that is not on the map, a `search` that found nothing, a `route` that no mapped street allows. Only names from the site's own lists are stored (`worker/misses.ts`), never what was typed and nothing about the visitor. A visit counts each thing once. Towns are recognised when they are in `data/inventory/`.
+- `misses`: what visitors looked for in vain, as one total a day for each kind and place: a `town` that is not on the map, a `search` that found nothing (under `greece` when no town was open), a `route` that no mapped street allows. Only names from the site's own lists are stored (`worker/misses.ts`), never what was typed and nothing about the visitor. A visit counts each thing once. Towns are recognised when they are in `data/inventory/`.
 - `checks`: every night, whether the municipality's layers have a new number of features and whether the source pages are still online. A new `changed_at` means there is newer data to fetch.
 
 Each night GitHub also prints the new reports, recent faults, changed checks and the week's misses in its log, encrypted because that log is public (`scripts/signals.sh`).
@@ -91,10 +91,13 @@ Run `fetch_osm_places.py`, `extract_study.py` (below), `build_dataset.py`, `add_
 
 Most visitors have a phone and a mobile connection, so the page fetches only the town that is opened. `tests/test_speed.py` fails when the first download grows past its limits.
 
+A first visit to the address without a town starts on the map of Greece, with the search and no streets. The page keeps the town that was opened last in the browser (`localStorage`, never sent) and starts there the next time. A link to a town, a street or a route comes before both. While no town is open, `area` in `site/index.html` is `null` and the page has the class `start`. In tests, `visit()` opens Agios Nikolaos by its link, and `visit(town='')` the start page.
+
 Scripts that only towns with a file of their own need, `priority.js` and `brief.js`, come with the first such town, and so do the words of `brief.js`.
 
 - `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
+- `site/names.js` writes the street names, on a canvas of its own above the streets. They are placed again only when the map stops moving. A name is written as the data has it, in both languages of the page.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
 - Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
 - In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.

@@ -1,0 +1,158 @@
+{
+ "municipality": "Zitsa",
+ "described": {
+  "in": "part",
+  "en": "Eleousa",
+  "el": "της Ελεούσας"
+ },
+ "map": {
+  "file": "eleousa",
+  "start": [
+   [
+    39.7049,
+    20.7926
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    39.685,
+    20.765
+   ],
+   [
+    39.725,
+    20.825
+   ]
+  ],
+  "views": [
+   "walk",
+   "plan"
+  ],
+  "plan_alone": true,
+  "tools": [],
+  "walk_classes": "outline",
+  "about": "eleousa",
+  "source": "eleousa",
+  "download": "eleousa"
+ },
+ "text": {
+  "area.eleousa": {
+   "en": "Eleousa (Zitsa)",
+   "el": "Ελεούσα (Ζίτσα)"
+  },
+  "headline.eleousa": {
+   "en": "In Eleousa, {n}% of the sidewalks that were drawn are usually under 1.5 m wide",
+   "el": "Στην Ελεούσα, το {n}% των πεζοδρομίων που σχεδιάστηκαν έχει συνήθως πλάτος κάτω από 1,5 μ."
+  },
+  "lead.eleousa": {
+   "en": "The sidewalks are measured on a drawing of the municipality’s traffic study of July 2021, which has them mainly on the central streets. All other sides are unknown. “Planned widths” shows another thing: how wide each whole street is planned to be. A street may not be built that way.",
+   "el": "Τα πεζοδρόμια μετρήθηκαν πάνω σε σχέδιο της κυκλοφοριακής μελέτης του δήμου, Ιούλιος 2021, που τα έχει κυρίως στους κεντρικούς δρόμους. Όλες οι άλλες πλευρές είναι άγνωστες. Τα «Προβλεπόμενα πλάτη» δείχνουν κάτι άλλο: πόσο πλάτος προβλέπεται για όλον τον δρόμο. Ένας δρόμος μπορεί να μην έχει κατασκευαστεί έτσι."
+  },
+  "edges.eleousa": {
+   "en": "Sidewalk outlines in the traffic study, July 2021",
+   "el": "Περιγράμματα πεζοδρομίων στην κυκλοφοριακή μελέτη, Ιούλιος 2021"
+  },
+  "from.eleousa": {
+   "en": "<b><a href=\"https://www.zitsa.gov.gr/files/kikloforiaki_meleti/C_FASI_KIKLOFORIAKI_MELETI.pdf\">Traffic study of Eleousa, phase C</a>, Municipality of Zitsa, July 2021.</b> Sheet Γ-02 is a drawing at 1:2000 with the street lines of the city plan and the outlines of sidewalks. The study says that its base map was made from aerial photographs, not measured on the street. The municipality’s <a href=\"https://www.zitsa.gov.gr/terms\">terms of use</a> apply.",
+   "el": "<b><a href=\"https://www.zitsa.gov.gr/files/kikloforiaki_meleti/C_FASI_KIKLOFORIAKI_MELETI.pdf\">Κυκλοφοριακή μελέτη Ελεούσας, φάση Γ</a>, Δήμος Ζίτσας, Ιούλιος 2021.</b> Το φύλλο Γ-02 είναι σχέδιο κλίμακας 1:2000 με τις ρυμοτομικές γραμμές και τα περιγράμματα των πεζοδρομίων. Η μελέτη λέει ότι το υπόβαθρό της έγινε από αεροφωτογραφίες, όχι με μετρήσεις στον δρόμο. Ισχύουν οι <a href=\"https://www.zitsa.gov.gr/terms\">όροι χρήσης</a> του δήμου."
+  },
+  "from.eleousa_streets": {
+   "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
+   "el": "<b>Οι γραμμές και τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."
+  },
+  "read.eleousa_width": {
+   "en": "<b>A sidewalk is coloured by its usual width.</b> It is the middle value of readings every 2 m across its outline. The widest point beside the street is shown apart.",
+   "el": "<b>Ένα πεζοδρόμιο χρωματίζεται με το συνηθισμένο του πλάτος.</b> Είναι η διάμεσος μετρήσεων ανά 2 μ. κατά πλάτος του περιγράμματος. Το πιο φαρδύ σημείο δίπλα στον δρόμο εμφανίζεται ξεχωριστά."
+  },
+  "read.eleousa_layer": {
+   "en": "<b>The drawing does not explain its sidewalks.</b> Its legend leaves them out. That they are the ones that existed in 2021, and not proposed ones, is a conclusion from the name of their layer.",
+   "el": "<b>Το σχέδιο δεν εξηγεί τα πεζοδρόμιά του.</b> Λείπουν από το υπόμνημά του. Ότι είναι όσα υπήρχαν το 2021, και όχι προτεινόμενα, είναι συμπέρασμα από το όνομα του επιπέδου τους."
+  },
+  "read.eleousa_sides": {
+   "en": "<b>A side without an outline is unknown.</b> The drawing does not say that a sidewalk is missing there.",
+   "el": "<b>Μια πλευρά χωρίς περίγραμμα είναι άγνωστη.</b> Το σχέδιο δεν λέει ότι λείπει πεζοδρόμιο εκεί."
+  },
+  "read.eleousa_plan": {
+   "en": "<b>A planned width says nothing about today.</b> It is the distance between the street lines of the two sides, sidewalks included, measured every 4 m. Squares, junctions and streets with a line on one side only have none.",
+   "el": "<b>Το προβλεπόμενο πλάτος δεν λέει τίποτα για το σήμερα.</b> Είναι η απόσταση ανάμεσα στις ρυμοτομικές γραμμές των δύο πλευρών, μαζί με τα πεζοδρόμια, μετρημένη ανά 4 μ. Πλατείες, διασταυρώσεις και δρόμοι με γραμμή μόνο στη μία πλευρά δεν έχουν."
+  },
+  "read.eleousa_missing": {
+   "en": "<b>Unknown for Eleousa on this map:</b> road widths, crossings and ramps. The other villages of the Municipality of Zitsa are not covered.",
+   "el": "<b>Άγνωστα για την Ελεούσα σε αυτόν τον χάρτη:</b> τα πλάτη του οδοστρώματος, οι διαβάσεις και οι ράμπες. Τα άλλα χωριά του Δήμου Ζίτσας δεν καλύπτονται."
+  },
+  "take.credits.eleousa": {
+   "en": "Widths: measured on the traffic study of Eleousa, Municipality of Zitsa, July 2021. The municipality’s <a href=\"https://www.zitsa.gov.gr/terms\">terms</a> apply to them. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: μετρήθηκαν πάνω στην κυκλοφοριακή μελέτη Ελεούσας, Δήμος Ζίτσας, Ιούλιος 2021. Ισχύουν οι <a href=\"https://www.zitsa.gov.gr/terms\">όροι χρήσης</a> του δήμου. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.eleousa",
+   "from.eleousa_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.eleousa_width",
+   "read.eleousa_layer",
+   "read.eleousa_sides",
+   "read.eleousa_plan",
+   "read.eleousa_missing"
+  ]
+ },
+ "sources": {
+  "eleousa": {
+   "title": "Traffic study of Eleousa, phase C, sheet Γ-02, Municipality of Zitsa",
+   "title_el": "Κυκλοφοριακή μελέτη Ελεούσας, φάση Γ, φύλλο Γ-02, Δήμος Ζίτσας",
+   "url": "https://www.zitsa.gov.gr/files/kikloforiaki_meleti/C_FASI_KIKLOFORIAKI_MELETI.pdf",
+   "published": "2021-07"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Eleousa only, out of the Municipality of Zitsa. Sidewalks mainly on the central streets, and planned widths for most streets.",
+    "el": "Μόνο η Ελεούσα από τον Δήμο Ζίτσας. Πεζοδρόμια κυρίως στους κεντρικούς δρόμους, και προβλεπόμενα πλάτη για τους περισσότερους δρόμους."
+   },
+   "licence": null,
+   "terms_url": "https://www.zitsa.gov.gr/terms",
+   "commercial_use": "no",
+   "changes_allowed": "no",
+   "terms": {
+    "en": "The widths are for personal, non-commercial use. The municipality’s website does not allow its content to be changed, copied, displayed in public or used commercially. These rows are kept apart from the common tables.",
+    "el": "Τα πλάτη είναι για προσωπική, μη εμπορική χρήση. Ο ιστότοπος του δήμου δεν επιτρέπει την τροποποίηση, την αναπαραγωγή, τη δημόσια προβολή ή την εμπορική χρήση του περιεχομένου του. Αυτές οι γραμμές μένουν ξεχωριστά από τους κοινούς πίνακες."
+   },
+   "credit": {
+    "en": "Widths: measured on the traffic study of Eleousa, Municipality of Zitsa, July 2021. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν πάνω στην κυκλοφοριακή μελέτη Ελεούσας, Δήμος Ζίτσας, Ιούλιος 2021. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": false,
+   "sources": {
+    "outline": "eleousa-outlines",
+    "city_plan": "eleousa-city-plan"
+   }
+  },
+  "sources": {
+   "eleousa-outlines": {
+    "from": "eleousa",
+    "method": {
+     "en": "Measured for this dataset every 2 m across the sidewalk outlines of the drawing. The figure is the middle reading, so parts of the sidewalk are narrower. The drawing’s base map was made from aerial photographs. The date is the study’s.",
+     "el": "Μετρήθηκε για αυτά τα δεδομένα ανά 2 μ., από άκρη σε άκρη στα περιγράμματα των πεζοδρομίων του σχεδίου. Η τιμή είναι η μεσαία μέτρηση, άρα κάποια σημεία του πεζοδρομίου είναι στενότερα. Το υπόβαθρο του σχεδίου έγινε από αεροφωτογραφίες. Η ημερομηνία είναι της μελέτης."
+    }
+   },
+   "eleousa-city-plan": {
+    "from": "eleousa",
+    "method": {
+     "en": "Distance between the street lines on the two sides of a street in the drawing, measured for this dataset every 4 m. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way.",
+     "el": "Απόσταση ανάμεσα στις ρυμοτομικές γραμμές των δύο πλευρών του δρόμου στο σχέδιο, μετρημένη για αυτά τα δεδομένα ανά 4 μ. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Eleousa traffic study": "https://www.zitsa.gov.gr/files/kikloforiaki_meleti/C_FASI_KIKLOFORIAKI_MELETI.pdf"
+ }
+}

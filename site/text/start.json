@@ -1,0 +1,11 @@
+{
+ "start.title": {
+  "en": "How wide are the sidewalks in your town?",
+  "el": "Πόσο φαρδιά είναι τα πεζοδρόμια στην πόλη σας;"},
+ "start.lead": {
+  "en": "The map shows street and sidewalk widths in {n} Greek towns, in some only as planned, and where each width comes from.",
+  "el": "Ο χάρτης δείχνει πλάτη δρόμων και πεζοδρομίων σε {n} ελληνικές πόλεις, σε μερικές μόνο όπως προβλέπονται, και από πού προέρχεται κάθε πλάτος."},
+ "start.example": {
+  "en": "Type a town or street",
+  "el": "Γράψτε πόλη ή δρόμο"}
+}

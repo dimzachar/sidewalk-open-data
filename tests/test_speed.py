@@ -11,7 +11,8 @@ SITE = ROOT / '_site'
 TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', SITE.parent / 'site')
 # Kilobytes after compression. On a slow mobile connection 200 KB take about a second.
 PAGE = 140      # the page itself: its texts, scripts and styles, which every visitor needs
-HOME = 180      # the streets of Agios Nikolaos and Elounda, where the page starts
+START = 60      # the map of Greece, where a first visit starts
+HOME = 180      # the streets of Agios Nikolaos and Elounda
 TOWN = 330      # the streets of a town, or of one part of it, with everything that comes with them
 REST = 75       # the buildings, which come once the map can be used
 
@@ -26,7 +27,12 @@ def asked(page, link=''):
     return [n for n in names if (SITE / n).is_file()]
 
 def test_the_first_visit_stays_small(visit):
-    names = asked(visit()); town = [n for n in names if n.endswith(('json')) and n != 'base.json']; page = [n for n in names if n not in town and n != 'base.json']
+    names = asked(visit(town='')); data = [n for n in names if n.endswith('json')]; page = [n for n in names if n not in data]
+    assert sorted(data) == ['greece.json', 'published_widths.json'], 'no town is fetched before one is chosen'
+    assert sum(size(n) for n in page) <= PAGE and sum(size(n) for n in data) <= START, {n: round(size(n), 1) for n in names}
+
+def test_a_visit_to_one_town_stays_small(visit):
+    names = asked(visit(), '#agios-nikolaos'); town = [n for n in names if n.endswith(('json')) and n != 'base.json']; page = [n for n in names if n not in town and n != 'base.json']
     assert 'segments.json' in town and 'vendor/leaflet/leaflet.js' in page and names[-1] == 'base.json'        # the streets go before the buildings
     sizes = {n: round(size(n), 1) for n in names}
     assert sum(size(n) for n in page) <= PAGE, f'load something later, when the visitor asks for it: {sizes}'
@@ -56,10 +62,10 @@ def test_the_walking_routes_come_when_they_are_opened(visit):
     assert page.get_attribute('#wk-pick-from', 'aria-label') and 'did not load' not in page.inner_text('#walk')
     page.click('#lang'); assert page.inner_text('#wk-clear') == TEXT['route.clear']['el']
 
-def test_a_link_to_a_town_that_does_not_load_opens_the_first_town(visit):
-    page = visit(block='lamia.json'); page.goto('about:blank'); page.goto(page.site + '#lamia')
-    page.wait_for_function("document.getElementById('msg').textContent.includes('did not load') && document.querySelector('#card h3')")
-    assert page.get_attribute('#town', 'data-town') == 'agios-nikolaos'
+def test_a_link_to_a_town_that_does_not_load_offers_the_others(visit):
+    page = visit(block='lamia.json', town=''); page.goto('about:blank'); page.goto(page.site + '#lamia')
+    page.wait_for_function("document.getElementById('msg').textContent.includes('did not load') && document.querySelector('.spot')")
+    assert page.get_attribute('#town', 'data-town') == '' and page.locator('#ttl').is_visible()
 
 @pytest.mark.parametrize('name, rows', [('segments', 'segments'), ('athens-3', 'athens')])
 def test_packing_changes_no_value(visit, name, rows):
