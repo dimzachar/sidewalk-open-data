@@ -1,4 +1,4 @@
-"""Read street and sidewalk widths out of a municipal study (PDF) whose width maps are vector drawings.
+"""Read street and sidewalk widths out of a municipal study (PDF): vector drawings, and street maps that are pictures.
 
   scan     list the width maps in a study: page, what is measured, scale, date, legend. Nothing is written.
            python extract_study.py scan <study.pdf>
@@ -9,6 +9,8 @@
                [--pages 250,252]   only these pages (default: every width map found)
                [--name 250,252=agios-nikolaos]   settlement to write on the lines of these pages; repeatable
                [--settings file.json]            what the pages do not say in readable form, see below
+  picture  save the map picture of a page, to read off where its legend samples are.
+           python extract_study.py picture <study.pdf> <page> <map.png>
 
 Nothing about one study is built in. A width map is a page whose legend has a heading with the word "πλάτος" and entries that are
 ranges in metres, each beside a sample line. The sample gives the colour and thickness to look for. The drawings carry no
@@ -19,7 +21,13 @@ Settings, per page number: {"12": {"kind": "sidewalk", "scale": 5000, "area": [0
 area is the part of the page that holds the map (left, top, right, bottom, in points), so that the legend's own samples are not read as streets.
 kind is carriageway, sidewalk or street (a "street width" whose legend does not say if sidewalks are included).
 
-It cannot read scanned or picture maps, DWG files, maps turned away from north, or widths written as text beside a street.
+A map that is a picture needs the place of each legend sample, in pixels of the saved picture, because its text cannot be read:
+{"29": {"kind": "carriageway", "samples": {"<5,5": [70, 1595], ">11": [70, 1757]}, "skip": [[30, 1445, 335, 1840]]}}
+skip lists the boxes that are not map: legend, scale bar. Lines must be at least 2 pixels thick, in colours that are not tints of
+each other. Sidewalks are refused: the two sides of a street lie too close together in a picture. The result is incomplete:
+in the one study with printed totals, 26% of the road length was missing.
+
+It cannot read DWG files, maps turned away from north, or widths written as text beside a street.
 """
 import argparse, json, re, sys, unicodedata, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
@@ -27,6 +35,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, pymupdf
+import trace_picture
 from pyproj import Transformer
 from scipy.signal import fftconvolve
 from scipy.spatial import cKDTree
@@ -132,16 +141,40 @@ def read_legends(texts, drawings):
                                       width=g['rect'].height if filled else g['width'], filled=filled, rect=g['rect']))
     return [l for l in found.values() if sum(e['class'][0] in '<>0123456789' for e in l['entries']) + len(l['unread']) >= 2]
 
+def map_picture(page):
+    """The largest picture on the page as RGB, and the matrix that takes its pixels to the page."""
+    i = max(page.get_images(full=True), key=lambda i: i[2] * i[3], default=None) or sys.exit(f'page {page.number + 1} has no picture')
+    pix = pymupdf.Pixmap(page.parent, i[0])
+    if pix.alpha or pix.n != 3: pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.Pixmap(pix, 0) if pix.alpha else pix)
+    _, to_page = page.get_image_rects(i[0], transform=True)[0]
+    return np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.stride)[:, :pix.width * 3].reshape(pix.height, pix.width, 3), to_page
+
+def picture_legend(page, setting):
+    """A legend whose lines are already traced, from the sample places in the settings."""
+    if setting['kind'] == 'sidewalk': sys.exit(f'page {page.number + 1}: sidewalks cannot be read from a picture, the two sides of a street run together')
+    rgb, m = map_picture(page)
+    colours = [trace_picture.sample_colour(rgb, *at) for at in setting['samples'].values()]
+    labels = list(setting['samples'])
+    if t := trace_picture.tints(colours):
+        sys.exit(f'page {page.number + 1}: ' + ', '.join(f'"{labels[i]}" looks like the edge of "{labels[j]}"' for i, j in t) + '. Their lines cannot be told apart in a picture')
+    entries = [dict(label=v, **dict(zip(('class', 'min', 'max'), read_class(v, setting['kind']) or sys.exit(f'Settings: "{v}" is not a width class'))),
+                    color=tuple(c / 255), width=None, filled=None, rect=None) for v, c in zip(labels, colours)]
+    h, w = rgb.shape[:2]
+    place = lambda p: np.array([(q.x, -q.y) for q in (pymupdf.Point(x / w, y / h) * m for x, y in p)])
+    return dict(kind=setting['kind'], title='picture', entries=entries, unread=[], traced=[(entries[k], place(p)) for k, p in trace_picture.trace(rgb, colours, setting.get('skip', []))])
+
 def read_page(page, setting=None):
     """What the page says about itself, or None if it is not a width map."""
     texts = text_lines(page)
     whole = plain(' '.join(t for t, _ in texts))
     if not setting and 'ΠΛΑΤ' not in whole: return None
-    drawings = page.get_drawings()
+    if setting and 'samples' in setting: legends, drawings = [picture_legend(page, setting)], []
+    else: drawings = page.get_drawings()
     if setting and 'area' in setting:
         area = pymupdf.Rect(setting['area'])
         inside = [g for g in drawings if g['rect'].x1 >= area.x0 and g['rect'].y1 >= area.y0 and g['rect'].x0 <= area.x1 and g['rect'].y0 <= area.y1]
-    if setting and 'legend' in setting:
+    if setting and 'samples' in setting: pass
+    elif setting and 'legend' in setting:
         entries = [dict(label=v, **dict(zip(('class', 'min', 'max'), read_class(v, setting['kind']) or sys.exit(f'Settings: "{v}" is not a width class'))),
                         color=tuple(int(k[i:i + 2], 16) / 255 for i in (1, 3, 5)), width=None, filled=None, rect=None) for k, v in setting['legend'].items()]
         legends = [dict(kind=setting['kind'], title='from settings', entries=entries, unread=[])]
@@ -163,6 +196,7 @@ def drawn_lines(sheet, legend):
 
     Thickness decides between classes that share a colour. Some drawings enlarge the samples, so the enlargement is measured on the
     classes that have a colour of their own."""
+    if 'traced' in legend: return legend['traced'], 0
     samples = [e['rect'] for l in sheet['legends'] for e in l['entries'] if e['rect']]
     found = []
     for g in sheet['drawings']:
@@ -215,13 +249,16 @@ class Streets:
         return self.grid[cell]
 
     def best_shift(self, xy, cell):
-        """Where the drawing covers most street cells, over every possible position: (share, shift)."""
+        """Where the drawing covers most street cells, over every possible position: (how much more it covers than places around it, shift).
+
+        A drawing tried too small covers streets almost anywhere, so the share covered says little by itself."""
         low = xy.min(0)
         ij = np.unique(((xy - low) / cell).astype(int), axis=0)
         d = np.zeros(ij.max(0) + 1, np.float32); d[ij[:, 0], ij[:, 1]] = 1
         c = fftconvolve(self.raster(cell), d[::-1, ::-1])
         at = np.array(np.unravel_index(c.argmax(), c.shape))
-        return c.max() / len(ij), self.origin + (at - np.array(d.shape) + 1 - 1) * cell - low
+        around = c[max(0, at[0] - 15):at[0] + 16, max(0, at[1] - 15):at[1] + 16]
+        return (c.max() - np.median(around)) / len(ij), self.origin + (at - np.array(d.shape) + 1 - 1) * cell - low
 
     def refine(self, P, A):
         for lim in (40, 30, 20, 15, 10, 8, 8, 8, 8, 8):
@@ -241,16 +278,16 @@ class Streets:
         return fit
 
     def place(self, lines, scale):
-        """Fit the drawing at its printed scale. If that fails or is missing, try every scale from 1:1,000 to 1:40,000."""
+        """Fit the drawing at its printed scale. If that fails or is missing, try every scale from 1:1,000 to 1:60,000."""
         best = None
-        for scales in ([scale] if scale else [], 1000 * 1.015 ** np.arange(0, 249)):
+        for scales in ([scale] if scale else [], 1000 * 1.015 ** np.arange(0, 276)):
             tries = []
             for s in scales:
                 P = dense([l * s * POINT for l in lines], 3)
                 if len(P) < 100 or np.any(np.ptp(P, axis=0) > 1.5 * np.ptp(self.points, axis=0) + 500): continue
-                share, shift = self.best_shift(P, 5 if len(scales) == 1 else 10)
-                tries.append((share, s, shift))
-            for share, s, shift in sorted(tries, key=lambda t: -t[0])[:5]:
+                clear, shift = self.best_shift(P, 5 if len(scales) == 1 else 10)
+                tries.append((clear, s, shift))
+            for _, s, shift in sorted(tries, key=lambda t: -t[0])[:5]:
                 P = dense(lines, 1.5)
                 A = self.refine(P, np.array([[s * POINT, 0], [0, s * POINT], shift]))
                 f = self.judge(P, A, s)
@@ -286,7 +323,12 @@ def picture_maps(a):
         for t, _ in text_lines(page):
             if re.match(r'(ΧΑΡΤΗΣ|ΕΙΚΟΝΑ|ΣΧΕΔΙΟ|ΣΧΗΜΑ)\b.*\d', plain(t)) and kind_of(t) \
                     and any(pymupdf.Rect(i['bbox']).get_area() > .25 * page.rect.get_area() for i in page.get_image_info()):
-                print(f'page {n}: "{t}" is a picture, not a vector drawing. This tool cannot read it')
+                print(f'page {n}: "{t}" is a picture: describe its legend with --settings')
+
+def picture(a):
+    rgb, _ = map_picture(pymupdf.open(a.pdf)[int(a.page) - 1])
+    pymupdf.Pixmap(pymupdf.csRGB, rgb.shape[1], rgb.shape[0], rgb.tobytes(), False).save(a.out)
+    print(f'{rgb.shape[1]} x {rgb.shape[0]} pixels')
 
 def scan(a):
     found = 0
@@ -318,11 +360,13 @@ def extract(a):
                   f"scale 1:{fit['scale']:.0f}, printed {'1:' + str(s['scale']) if s['scale'] else 'not found'}; turned {fit['turn']:.2f} deg")
             if not fit['ok']: print('    REFUSED: not a clear fit, nothing extracted from this page'); refused += 1; continue
             placed.append((P, fit, s['page']))
+        if 'traced' in l: print('    INCOMPLETE: read from a picture. In the one study with printed totals, 26% of the road length was missing: '
+                                  'roads under black print, such as a boundary, and the second side of divided roads')
         A = fit['A']
         for e, p in lines:
             xy = np.column_stack(inv.transform(*(p @ A[:2] + A[2]).T)).round(6).tolist()
             features.append(dict(type='Feature', properties=dict(settlement=a.name.get(s['page']), layer=l['kind'], width_class_m=e['class'], width_min_m=e['min'], width_max_m=e['max'],
-                                                                page=s['page'], date=s['date'], status=s['status']), geometry=dict(type='LineString', coordinates=xy)))
+                                                                page=s['page'], date=s['date'], status=s['status'], drawing='picture' if 'traced' in l else 'vector'), geometry=dict(type='LineString', coordinates=xy)))
         print(f'    {len(lines)} lines:', dict(Counter(e['class'] for e, _ in lines)), f'; {unclear} left out as unclear' if unclear else '')
     Path(a.out).write_text(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False), encoding='utf8')
     print(f'{len(features)} lines written, {refused} maps refused')
@@ -359,10 +403,10 @@ if __name__ == '__main__':
     numbers = lambda s: [int(x) for x in s.split(',')]
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(required=True)
-    for f, args in ((scan, ['pdf']), (extract, ['pdf', 'streets', 'out']), (streets, ['bbox', 'out'])):
+    for f, args in ((scan, ['pdf']), (extract, ['pdf', 'streets', 'out']), (streets, ['bbox', 'out']), (picture, ['pdf', 'page', 'out'])):
         p = sub.add_parser(f.__name__); p.set_defaults(run=f)
         for x in args: p.add_argument(x)
-        if f is not streets:
+        if f in (scan, extract):
             p.add_argument('--pages', type=numbers)
             p.add_argument('--settings', type=lambda s: json.loads(Path(s).read_text(encoding='utf8')), default={})
         if f is extract: p.add_argument('--name', action='append', default=[])
