@@ -41,7 +41,7 @@ npm run build && npm run check && npm test && python -m pytest
 npm run dev
 ```
 
-The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares them between three machines (`SHARD=1/3`).
+The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares them between six machines (`SHARD=1/6`).
 
 ## What the live site tells us
 
