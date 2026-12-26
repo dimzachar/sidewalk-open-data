@@ -737,8 +737,23 @@
   "municipality_el": "Κατερίνη",
   "regional_unit": "Pieria",
   "population_2021": 82971,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "Legal city blocks, Polites:xaraktirismoi_ot on the municipal map server",
+    "url": "http://giskaterini.infodim.gr:8091/geoserver/Polites/wfs",
+    "date": null,
+    "terms": "none found; the service states Fees NONE, AccessConstraints NONE. Use with credit approved by the project owner on 2026-12-26",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "checked": "opened",
+    "note": "2,172 legal blocks of the town and its villages. On the map since 2026-12-26, built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "search: ΣΒΑΚ Κατερίνη παραδοτέο υφιστάμενη κατάσταση πεζοδρόμια πλάτος katerini.gr pdf",
    "search: Δήμος Κατερίνης Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο Π1 pdf πεζοδρόμια πλάτος katerini.gr",

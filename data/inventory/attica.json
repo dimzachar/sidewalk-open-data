@@ -1238,8 +1238,23 @@
   "municipality_el": "Πεντέλη",
   "regional_unit": "North Athens",
   "population_2021": 35439,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "Street lines of the city plan, layer 3 of ΠΟΛΕΟΔΟΜΙΚΑ ΣΤΟΙΧΕΙΑ, 1/12/2023",
+    "url": "https://services8.arcgis.com/2AXUGa0qHeEhhaKS/ArcGIS/rest/services/POLEODOMIKA_STOIXEIA_1_12_2023/FeatureServer/3",
+    "date": "2023-12-01",
+    "terms": "none found; the municipality says the lines are for information only and not in detail. Use with credit approved by the project owner on 2026-12-26",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "checked": "opened",
+    "note": "10,106 lines that close about 720 blocks. On the map since 2026-12-26, built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "search: Δήμος Πεντέλης ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
