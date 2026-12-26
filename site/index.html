@@ -186,6 +186,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="draw.js"></script>
+<script src="names.js"></script>
 <script src="summary.js"></script>
 <script src="find.js"></script>
 <script src="towns.js"></script>
@@ -242,8 +243,8 @@ const css=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;do
 const map=L.map('map',{zoomControl:false,preferCanvas:true,zoomSnap:.5,minZoom:13,maxZoom:20}).setView([35.1903,25.7163],17);
 map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Overture Maps');
 L.control.scale({imperial:false}).addTo(map);
-for(const [n,z] of [['base',300],['roads',400]]){map.createPane(n).style.zIndex=z}
-const rb=new Draw.Shapes({pane:'base',padding:.4}).addTo(map),rr=new Draw.Streets({pane:'roads',padding:.4,tolerance:7}).addTo(map);
+for(const [n,z] of [['base',300],['roads',400],['names',460]]){map.createPane(n).style.zIndex=z}
+const rb=new Draw.Shapes({pane:'base',padding:.4}).addTo(map),rr=new Draw.Streets({pane:'roads',padding:.4,tolerance:7}).addTo(map),names=new Names({pane:'names',padding:.4}).addTo(map);map.getPane('names').style.pointerEvents='none';
 const off=new Set;let segs=[],sel,src={},greek={};
 const rg=(a,b)=>a==null?null:m(a===b?num(a,2):`${num(a,2)}–${num(b,2)}`);
 let zoom;const zoomer=()=>{zoom?.remove();zoom=L.control.zoom({zoomInTitle:T('zoom.in'),zoomOutTitle:T('zoom.out')}).addTo(map)};zoomer();
@@ -264,7 +265,7 @@ let acc=[],spots=[];function paint(){const c={};for(const n of ['ink','sea','bld
   if(two)looks.push(s?as('ink',9,.35):null);
   else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',7):off.has(k)||mode=='cond'&&self.Broken?.hides(p)?null:as(k,k=='unknown'?1.5:4))}
   for(const d of [0,1])looks.push(two&&rr.has(i,d+1)&&!off.has(at(v[d]))&&!(mode=='cond'&&self.Broken?.hides(p,d))?as(at(v[d]),s?3.4:2.3):null)});
- rr.style(looks,thick)}
+ rr.style(looks,thick);names.style(ink,land)}
 const blocks=t=>{const S=src[t.source];return S?`<a href="${esc(S.url)}">${esc(el(S.title))}</a>`:''};
 const from=S=>`${T('source')} <a href="${esc(S.url)}">${esc(el(S.title))}</a>`;
 function cross(p,k){const g=f=>[p[`${k}_${f}_min_m`],p[`${k}_${f}_max_m`]],r=g('road_width'),a=g('sidewalk_left'),b=g('sidewalk_right'),pl=g('plan_line_width');
@@ -347,7 +348,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   crete.crossings.push(...access.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates));marked['']=marks(access.features);
   dots['']=dotted(places);
   setTimeout(async()=>{try{rb.put(await get('base.json'));paint()}catch(e){fault(e,'loading the map')}},0)}; // the buildings are a backdrop, so the streets go first
- const swap=k=>{if(k===set)return;set=k;segs=sets[k]=sets[k][0]?.p?sets[k]:sets[k].map(p=>new Stretch(p));rr.put(segs);ownMarks()};
+ const swap=k=>{if(k===set)return;set=k;segs=sets[k]=sets[k][0]?.p?sets[k]:sets[k].map(p=>new Stretch(p));rr.put(segs);names.put(segs,rr._plan);ownMarks()};
  const placed={},dots={},dotted=a=>a.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'});m.bindTooltip(()=>esc(place(o.name)));return{m,o}});
  const ownMarks=()=>{const near=dots[set]||[];if(near!==spots){for(const {m} of spots)m.remove();spots=near}const now=marked[set]||[];if(now===acc)return;for(const a of acc)if(a.made)a.l.remove();acc=now};
  // the crossings, steps and ramps, each with a layer made when it is first shown

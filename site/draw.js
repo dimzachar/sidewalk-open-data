@@ -128,5 +128,5 @@ const Draw = (() => {
     },
   });
 
-  return { Streets, Shapes };
+  return { Canvas, Streets, Shapes };
 })();
