@@ -8,7 +8,7 @@
 - **A building behind an open front yard reads too wide.** Where a wall and a building-only front followed each other on the same side of a street, the building read over 1 m wider in 25% of 498 cases. Such buildings are now left out, and so is any sidewalk over 6 m. A yard with no wall anywhere near cannot be told apart, so some widths may still be too large.
 - A blank side is unknown. The base map does not say whether a sidewalk is missing or its kerb was not drawn. Nothing here says "no sidewalk".
 - Checks on 2026-12-26: on 12 random stretches the numbers matched the drawing. No published survey was found to compare with. OpenStreetMap gives a road width on 16 of these streets, and 11 are within 1 m of the measured one.
-- The page shows the sidewalk and road views only. No ranking, summary or routes, because the widths are not surveyed.
+- The widths are not surveyed, and the summary to quote says so beside each figure. There are no walking routes.
 
 ## Terms
 

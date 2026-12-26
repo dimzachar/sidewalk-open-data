@@ -7,15 +7,18 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / 'scripts'))
 import find_work
+from test_unread import TOWNS, unread
 
-HEAD = 'street_name,road_class,length_m,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,planned_sidewalk_right_min_m\n'
-ROWS = '''Long,residential,200,<1.5,,2.0
-Long,residential,150,,1.5-2.0,
-Short,residential,40,<1.5,,
-Read,residential,900,<1.5,none,
-Blank,residential,900,,,
-Walk,pedestrian,900,<1.5,,
-'''
+# name, class, metres, left, right, a planned width on the right, and the line: west to east at this many metres north
+ROWS = [('Long', 'residential', 200, '<1.5', None, 2.0, 0), ('Long', 'residential', 150, None, '1.5-2.0', None, 500), ('Short', 'residential', 40, '<1.5', None, None, 0),
+        ('Read', 'residential', 900, '<1.5', 'none', None, 0), ('Blank', 'residential', 900, None, None, None, 0), ('Walk', 'pedestrian', 900, '<1.5', None, None, 0),
+        # two carriageways 20 m apart: the unread side of each is the middle of the road
+        ('Avenue', 'primary', 900, None, '<1.5', None, 0), ('Avenue', 'primary', 900, '<1.5', None, None, 20)]
+
+
+def feature(name, kind, m, left, right, planned, north):
+    p = {'street_name': name, 'road_class': kind, 'length_m': m, 'survey_sidewalk_left_class_m': left, 'survey_sidewalk_right_class_m': right, 'planned_sidewalk_right_min_m': planned}
+    return {'type': 'Feature', 'properties': p, 'geometry': {'type': 'LineString', 'coordinates': [[25, 35 + north / 110950], [25.001, 35 + north / 110950]]}}
 
 
 @pytest.fixture
@@ -23,9 +26,9 @@ def data(tmp_path):
     for folder in ('towns', 'inventory', 'places'):
         (tmp_path / folder).mkdir()
 
-    def town(name, views, tools, rows=''):
+    def town(name, views, tools, rows=()):
         (tmp_path / 'towns' / f'{name}.json').write_text(json.dumps({'map': {'file': name, 'views': views, 'tools': tools}}), encoding='utf8')
-        (tmp_path / f'{name}.csv').write_text(HEAD + rows, encoding='utf8')
+        (tmp_path / f'{name}.geojson').write_text(json.dumps({'features': [feature(*r) for r in rows]}), encoding='utf8')
     town('alpha', ['walk'], ['summary'], ROWS)
     town('beta', ['walk'], [])
     town('gamma', ['plan'], [])
@@ -61,3 +64,10 @@ def test_what_visitors_looked_for_in_vain_comes_first_and_their_reports_stay_out
     found = list(find_work.wanted(str(tmp_path / 'signals.json')))
     assert [where for _, where, _ in found] == ['kavala', 'athens'] and found[0][2].startswith('9 time(s) on 3 day(s)')
     assert 'visitor wrote' not in str(found)
+
+
+@pytest.mark.parametrize('town', [t for t, m in TOWNS.items() if 'walk' in m['views']])
+def test_the_unread_streets_are_those_of_the_page(town):
+    """tests/test_unread.py compares the same figures with the list "Not measured yet"."""
+    want = {(part, name): m for part in TOWNS[town].get('parts') or [None] for name, m in unread(town, part).items()}
+    assert find_work.half_read(find_work.rows(find_work.DATA, town, TOWNS[town])) == pytest.approx(want)

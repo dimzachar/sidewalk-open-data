@@ -41,7 +41,7 @@ const Summary=(()=>{
   <table><thead><tr>${['number','where','length_column','walks','road','outline'].map(k=>`<th>${T('paper.'+k)}</th>`).join('')}</tr></thead><tbody>${v.map(row).join('')}</tbody></table><p class="s">${T('paper.table')}</p>${studies}`}
 
  const day=lang=>new Date().toLocaleDateString(lang=='el'?'el-GR':'en-GB',{day:'numeric',month:'long',year:'numeric'});
- function print(t,body){document.getElementById('paper').innerHTML=body+`<p class="s">${t.T('paper.sources')}</p><p class="s">${t.T('paper.from',{day:day(document.documentElement.lang),site:`<a href="${t.esc(location.origin)}/">${t.T('title')}</a>`})}</p>`;
+ function print(t,body,sources=t.T('paper.sources')){document.getElementById('paper').innerHTML=body+`<p class="s">${sources}</p><p class="s">${t.T('paper.from',{day:day(document.documentElement.lang),site:`<a href="${t.esc(location.origin)}/">${t.T('title')}</a>`})}</p>`;
   document.documentElement.classList.add('paper');window.print()}
  // Afterwards the page prints as usual again. Not on "afterprint": some phones send that before they have drawn the paper.
  for(const e of ['pointerdown','keydown'])addEventListener(e,()=>document.documentElement.classList.remove('paper'),true);

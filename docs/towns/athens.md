@@ -8,7 +8,7 @@
 - `district`, `neighbourhood`: the survey's own. A street name is the OpenStreetMap name beside at least 60% of the stretch.
 - The survey describes sides of blocks. A side of a street has a class when block sides run along at least half of it and 60% of their length agrees. Otherwise it is blank. Pedestrian streets and steps get no sidewalk class.
 - `survey_sidewalk_*_condition`: `poor`, `fair`, `good` or `works` (under works when the images were taken), the survey's mean for the block side. It is matched to streets by the same rule as the width class. It is blank where there is no sidewalk, and where the survey says nothing.
-- "Narrow and broken", under the view "Condition", counts a side only when the survey gives it both a class of under 1 m and `poor`. It says nothing about 1.5 m, because the class of 1 to 2 m does not. The code is in `site/broken.js`, and `tests/test_broken.py` checks the figures against the dataset.
+- "Narrow and broken", under the view "Condition", counts a side only when the survey gives it both a class of under 1 m and `poor`. It says nothing about 1.5 m, because the class of 1 to 2 m does not. "Wide but broken" counts a street only when both sides have the class of over 2 m and at least one is `poor`. The code is in `site/broken.js`, and `tests/test_broken.py` checks the figures against the dataset.
 - `data/athens-access.geojson` holds 16,914 places to cross and 6,245 kerb ramps, as the survey drew them. `ramps` and `markings` are `none` only where the survey says there is none. Where it recorded nothing they are blank, which means unknown. `turning_space` is the survey's judgement, from images, of whether a wheelchair can turn beside the ramp. `stretches` is the street a crossing crosses, within 10 m of its middle; 678 crossings match none.
 - The survey contradicts itself on ramps. Its strategy says 41% are in good condition, but its map files mark 41% as poor and 59% as good. The map files are followed: the nearest block side is in poor condition for 50% of the ramps marked poor, and 30% of those marked good.
 - Condition, crossings and ramps show 2022. Nothing newer was found.
@@ -19,7 +19,7 @@ On the page, `data/towns/athens.json` says that Athens has only the sidewalk, co
 
 The project's deliverables 4 and 5 describe the data on the platform as open data, for engineers and researchers to build new applications with, and for citizens. They name no licence. The Athens open data portal has no sidewalk layer, and `gis.cityofathens.gr` did not respond on 2026-12-26.
 
-## Schools with no recorded ramp nearby
+## Schools and bus stops with no recorded ramp nearby
 
 The view "Crossings, ramps" lists the schools that have crossings within 100 m and no recorded ramp at any of them: 43 of 245. `scripts/near_ramps.py` works the list out with every build, from `data/athens-access.geojson` and `data/places/athens.json`.
 
@@ -27,6 +27,7 @@ The view "Crossings, ramps" lists the schools that have crossings within 100 m a
 - "Recorded" matters: a ramp that the survey missed, or that was built after 2022, is not in the data. A recorded ramp does not make a school accessible, and the page does not say so.
 - The distance is a straight line from the edge of the grounds in OpenStreetMap, or from the point of the school where no grounds are drawn. A crossing counts when any part of it is that near.
 - OpenStreetMap often has the grounds and a point for each school in them. Those count as one, so its 326 entries are 266 schools, and 245 of them lie in or beside the surveyed streets. Some belong to the next municipality. Where part of the 100 m lies outside the survey, the page says so.
+- Bus stops are listed in the same way: 152 of 952 have crossings within 100 m and no recorded ramp. At 105 of them the survey says that no crossing has a ramp, and at 47 it left at least one blank. Another 15 have no recorded crossing. The distance is from the stop itself. The two sides of a street often have a stop each, and both count. Stops with the same name within 5 m of each other are one, mapped twice.
 - Kindergartens and a few private schools are included, as OpenStreetMap has them.
 
 ## Terms

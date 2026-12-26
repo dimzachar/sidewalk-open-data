@@ -17,7 +17,7 @@ def test_known_streets_have_their_class():
     assert TOWN.main_class(WALKS, 'Μαρίνου Γερουλάνου') == TOWN.main_class(WALKS, 'Αλεξιουπόλεως') == '>2.1' and TOWN.main_class(WALKS, 'Ροδόπολης') == '<1.5'
 
 def test_a_visitor_opens_the_town(visit):
-    page = TOWN.visit(visit, TOWN.share(WALKS, 'none', '<1.5'))
+    page = TOWN.visit(visit, TOWN.narrow('none', '<1.5'))
     assert 'Over 2.1 m' in page.inner_text('#keys') and 'ccessibility plan' in page.inner_text('#card')
     assert page.locator('#card dt:text-is("Road") + dd').inner_text() == 'No width found'
 

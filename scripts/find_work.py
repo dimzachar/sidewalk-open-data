@@ -9,32 +9,63 @@ the map although something was found.
 A gap is a reason to look, not a decision: CLAUDE.md, "Finding the next thing to build", says what needs a yes first.
 What visitors report and which errors they meet is not in here, because it is not public: see "Signals to act on" there.
 """
-import csv, json, os, sys
+import json, math, os, sys
 from collections import defaultdict
 
 DATA = os.path.join(os.path.dirname(__file__), '..', 'data')
 SIDES = ('left', 'right')
 LONG = 300      # metres of one street with exactly one side unread, from which it is worth a line
+APART = 50      # metres between the two carriageways of a divided road, at most
 LEADS = {'to open': 'a source was found and not opened yet', 'picture': 'the widths are in a picture',
          'unreachable': 'the source did not answer', 'summary only': 'only totals were found, no map'}
 
 def read(path):
-    with open(path, encoding='utf-8-sig', newline='') as f: return json.load(f) if path.endswith('.json') else list(csv.DictReader(f))
+    with open(path, encoding='utf-8') as f: return json.load(f)
 
-def widths(row, side):
-    """What the source says about the sidewalk on one side. Planned and estimated widths are not looked at."""
-    return [v for k, v in row.items() if v and k.startswith((f'survey_sidewalk_{side}_', f'basemap_sidewalk_{side}_')) and k.endswith('_m')]
+def rows(data, town, m):
+    """The stretches of a town with their lines, and with the names that some towns keep in a file of their own."""
+    names = read(f"{data}/{m['names']}.json") if 'names' in m else {}
+    return [{**p, 'street_name': p.get('street_name') or names.get(p.get('id')), 'line': f['geometry']['coordinates']}
+            for f in read(f"{data}/{m.get('file', 'segments')}.geojson")['features'] if (p := f['properties']).get('settlement', town) == town]
+
+def known(row, side):
+    """Whether a source says anything about the sidewalk on one side, also that there is none. Planned and estimated widths are not looked at."""
+    return any(v not in (None, '') and k.endswith('_m') and k.startswith(tuple(f'{source}_sidewalk_{side}_' for source in ('survey', 'existing', 'outline', 'basemap'))) for k, v in row.items())
 
 def pedestrian(row):
-    return bool(row.get('survey_pedestrian_street')) or row.get('road_class') in ('pedestrian', 'steps')
+    return bool(row.get('survey_pedestrian_street') or row.get('survey_steps')) or row.get('road_class') in ('pedestrian', 'steps')
+
+def divided(line, side, others):
+    """Whether the other carriageway of a divided road lies on this side: a line of the same street beside the middle of this one, nearly
+    parallel and at most APART metres away. That side is then the middle of the road, not an unread sidewalk. As Finds.divided in site/finds.js."""
+    east = 111320 * math.cos(math.radians(line[0][1])); at = [(x * east, y * 110950) for x, y in line]
+    rest = sum(map(math.dist, at, at[1:])) / 2
+    for (px, py), (qx, qy) in zip(at, at[1:]):
+        long = math.hypot(qx - px, qy - py)
+        if long and long >= rest: break
+        rest -= long
+    if not long: return False
+    u, v = (qx - px) / long, (qy - py) / long; x, y = px + u * rest, py + v * rest; turn = 1 if side == 'left' else -1
+    for other in others:
+        seen = [((a * east - x) * u + (b * 110950 - y) * v, ((b * 110950 - y) * u - (a * east - x) * v) * turn) for a, b in other]      # along this line, and away from it
+        for (a, off), (b, off2) in zip(seen, seen[1:]):
+            if a != b and a * b <= 0 and abs(b - a) > abs(off2 - off) and 2 < off - (off2 - off) * a / (b - a) <= APART: return True
+    return False
 
 def half_read(rows):
-    """Metres by street where one side has a width and the other was not read. It asks only whether there is a width, never how wide:
-    towns have different classes (Athens: under 1 m, 1 to 2 m, over 2 m), so no limit fits them all. Pedestrian streets have no sides to read."""
-    out = defaultdict(float)
+    """Metres by street where one side is known and the other was not read, as the list "Not measured yet" on the page counts them. It asks only
+    whether something is known, never how wide: towns have different classes (Athens: under 1 m, 1 to 2 m, over 2 m), so no limit fits them all.
+    Pedestrian streets have no sides to read. The key is the district, where a town has them, and the street."""
+    streets, out = defaultdict(list), {}
     for r in rows:
-        if r.get('street_name') and not pedestrian(r) and sum(bool(widths(r, s)) for s in SIDES) == 1: out[r['street_name']] += float(r['length_m'] or 0)
-    return {name: m for name, m in out.items() if m >= LONG}
+        if r.get('street_name') and not pedestrian(r): streets[r.get('district'), r['street_name']].append(r)
+    for key, street in streets.items():
+        m = 0
+        for r in street:
+            blank = [s for s in SIDES if not known(r, s)]
+            if len(blank) == 1 and not divided(r['line'], blank[0], [o['line'] for o in street if o is not r]): m += r['length_m'] or 0
+        if m >= LONG: out[key] = m
+    return out
 
 def gaps(data=DATA):
     """(kind, where, what) for each gap."""
@@ -44,14 +75,12 @@ def gaps(data=DATA):
     for tool in tools:
         without = [t for t in walk if tool not in towns[t].get('tools', [])]
         if without: yield 'feature', tool, f'{len(walk) - len(without)} of {len(walk)} towns with sidewalk widths have it. Not yet: {", ".join(without)}'
-    for town in walk:
-        name = towns[town].get('file')
-        if not name: continue      # Agios Nikolaos and Elounda share segments.csv, which has its places inside
-        if not os.path.exists(f'{data}/places/{town}.json'): yield 'places', town, f'run scripts/fetch_town_places.py {town}'
-        found = half_read(read(f'{data}/{name}.csv'))
+    for town in walk:      # Agios Nikolaos and Elounda share segments.geojson, which has its places inside
+        if 'file' in towns[town] and not os.path.exists(f'{data}/places/{town}.json'): yield 'places', town, f'run scripts/fetch_town_places.py {town}'
+        found = half_read(rows(data, town, towns[town]))
         if found:
             longest = max(found, key=found.get)
-            yield 'unread side', town, f'{len(found)} street(s) with {LONG} m or more that have a width on one side only. Longest: {longest}, {found[longest]:.0f} m'
+            yield 'unread side', town, f'{len(found)} street(s) with {LONG} m or more that have a width on one side only. Longest: {longest[1]}, {found[longest]:.0f} m'
     leads, there = defaultdict(list), set(towns)
     for n in sorted(os.listdir(f'{data}/inventory')):
         for t in read(f'{data}/inventory/{n}'):
