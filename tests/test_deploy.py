@@ -12,7 +12,7 @@ case "$*" in
   "d1 list"*) cat databases.json ;;
   "d1 create"*) echo "[{\\"name\\":\\"$4\\",\\"uuid\\":\\"id-$4\\"}]" > databases.json ;;
   "workers deployments list"*) cat deployments.json ;;
-  "deploy"*) [ ! -f refuse ] || exit 1; echo "Deployed https://sidewalk-map.example.workers.dev" ;;
+  "deploy"*) [ ! -f refuse ] || exit 1; [ ! -f partly ] || { echo '[{"versions":[{"version_id":"new","percentage":100}]}]' > deployments.json; exit 1; }; echo "Deployed https://sidewalk-map.example.workers.dev" ;;
 esac
 '''
 
@@ -60,3 +60,8 @@ def test_a_refused_upload_changes_nothing(deploy):
     (deploy.dir / 'refuse').touch()
     code, _, calls = deploy(ok=True, version=SHA)
     assert code and 'deployments create' not in calls
+
+def test_a_half_finished_upload_is_rolled_back(deploy):
+    (deploy.dir / 'partly').touch()
+    code, log, calls = deploy(ok=True, version=SHA)
+    assert code == 1 and 'Went back' in log and f'"version_id":"{OLD}"' in calls

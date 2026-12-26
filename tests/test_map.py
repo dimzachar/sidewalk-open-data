@@ -107,6 +107,6 @@ def test_a_broken_map_leaves_a_fault_to_read(visit, site):
     assert sent.value.status == 204
     assert site.sql('reports', "SELECT count(*) AS n FROM faults WHERE source = 'page' AND place = 'loading the map'")[0]['n'] == 1
 
-def test_the_nightly_backup_runs_on_its_schedule(site):
-    site.tool('local/scheduled?worker=sidewalk-map', {'cron': '37 3 * * *'})
+def test_the_nightly_backup_runs_and_restores(site):
+    assert json.load(site.post('api/nightly/backup'))['ok']
     assert site.sql('reports', "SELECT value, problem FROM checks WHERE name = 'backup'") == [{'value': 'restored and compared', 'problem': None}]

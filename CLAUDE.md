@@ -17,7 +17,7 @@ A new width column needs its own source test. Do not loosen a test to make a cha
 - Run the build and the tests from `README.md` before pushing. In a cloud session with a browser already installed, set `CHROMIUM_PATH=/opt/pw-browsers/chromium` instead of running `playwright install`.
 - Do not edit `_site/` or `.cloudflare/`. Change `site/`, `data/`, `scripts/` or `worker/`.
 - `data/segments.csv` and `data/segments.geojson` hold the same data. Let the scripts write both.
-- Use the `cf` command, not Wrangler. Stay on Cloudflare's free plan: 10 ms of processor time per request, 5 schedules.
+- Use the `cf` command, not Wrangler. Stay on Cloudflare's free plan: 10 ms of processor time per request, and no schedules, because the account has used all five.
 - A migration must work with the version that is still online, because it runs before the new one takes over.
 
 ## Signals to act on
