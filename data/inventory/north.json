@@ -787,18 +787,18 @@
   "status": "planned only",
   "sources": [
    {
-    "title": "City blocks (Οικοδομικά Τετράγωνα)",
-    "url": "http://giskaterini.infodim.gr:8091/geoserver/Polites/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=Polites:xaraktirismoi_ot&outputFormat=application/json",
+    "title": "Legal city blocks, Polites:xaraktirismoi_ot on the municipal map server",
+    "url": "http://giskaterini.infodim.gr:8091/geoserver/Polites/wfs",
+    "date": null,
+    "terms": "none found; the service states Fees NONE, AccessConstraints NONE. Use with credit approved by the project owner on 2026-12-26",
     "page": null,
     "kind": "city plan",
     "covers": [
      "planned street"
     ],
-    "form": "vector",
-    "date": null,
-    "terms": "none found. The service states no access limits",
+    "form": "data",
     "checked": "opened",
-    "note": "2,172 blocks, 8.7 km2. The gaps between them come out at round plan widths (5, 7, 10, 12, 15 m)."
+    "note": "2,172 legal blocks of the town and its villages. On the map since 2026-12-26, built with scripts/build_city_plan.py."
    }
   ],
   "looked_at": [
