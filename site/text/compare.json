@@ -29,6 +29,7 @@
  "compare.out_lead": {"en": "Being here says nothing good or bad about a town.", "el": "Το ότι μια πόλη είναι εδώ δεν λέει τίποτα καλό ή κακό γι’ αυτήν."},
  "compare.planned": {"en": "Only planned widths", "el": "Μόνο προβλεπόμενα πλάτη"},
  "compare.why.planned": {"en": "For these towns the map has the street widths of the city plan, and no width of a sidewalk as it is today.", "el": "Για αυτές τις πόλεις ο χάρτης έχει τα πλάτη δρόμων του σχεδίου πόλης και κανένα πλάτος πεζοδρομίου όπως είναι σήμερα."},
+ "compare.why.roads": {"en": "Only the widths of the roads were recorded, not those of the sidewalks.", "el": "Καταγράφηκαν μόνο τα πλάτη των οδοστρωμάτων, όχι των πεζοδρομίων."},
  "compare.why.drawing": {"en": "The widths were measured on a drawing, which does not show where a sidewalk is missing. The ranked towns were surveyed.", "el": "Τα πλάτη μετρήθηκαν πάνω σε σχέδιο, που δεν δείχνει πού λείπει το πεζοδρόμιο. Στις πόλεις της κατάταξης έγινε αποτύπωση."},
  "compare.why.part": {"en": "Only some of the streets were measured, and they may not be like the rest.", "el": "Μετρήθηκαν μόνο μερικοί δρόμοι, που ίσως δεν μοιάζουν με τους υπόλοιπους."},
  "compare.why.little": {"en": "Less than {least} km of streets were measured, too little for a fair share.", "el": "Μετρήθηκαν λιγότερα από {least} χλμ. δρόμων, πολύ λίγα για δίκαιο ποσοστό."},

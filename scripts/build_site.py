@@ -3,7 +3,7 @@ Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replac
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, and worker/town-pages.json.
 """
 import html, json, os, re, shutil, sys
-import build_compare, build_open_data, build_search, pack, town_files
+import build_compare, build_open_data, build_search, build_walk, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
@@ -40,6 +40,7 @@ for town,t in towns.items():
         rows=[x for x in F if part is None or x['properties']['district']==part]
         save(t['file']+(f'-{part}' if part else '')+'.json',pack.rows([packed(x) for x in rows]));search.add(town,part,rows,N)
         if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
+    if W:=build_walk.build(t,F,A):save(t['file']+'-walk.json',W)      # for the walking routes
     if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
     if 'places' in t:shutil.copyfile(f"{DATA}/places/{t['file']}.json",f"{OUT}/{t['places']}.json")      # loaded with the view "Fix first", and never joined to the widths here
@@ -67,7 +68,7 @@ assert head.count('<style>')==1
 head=head.replace('<style>',preview(T['preview.site']['el'],both('preview.text.today'))+'<style>')
 # The address of a town to send to people, /<town>?street=...: apps read its preview, and a browser goes on to the map. A file, so it never starts the Worker.
 for a,t in towns.items():
-    kind='today' if 'walk' in t['views'] else 'planned';title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
+    kind='today' if 'walk' in t['views'] else 'planned' if 'plan' in t['views'] else 'roads';title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
     assert not os.path.exists(f'{OUT}/{a}.html'),a
     with open(f'{OUT}/{a}.html','w',encoding='utf8') as o:o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">

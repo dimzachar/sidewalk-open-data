@@ -57,12 +57,13 @@ COLUMNS = {c.format(s) for cs in WIDTHS for c in cs for s in SIDES} | set(LEFT_O
 def ends(c):
     """A printed class as its two ends. An open end is None, never 0."""
     if c == 'none': return 0, 0
-    if c[0] == '<': return None, float(c[1:])
+    if c[0] in '<≤': return None, float(c[1:])
     if c[0] in '>≥': return float(c[1:]), None
     a, b = c.split('-')
     return float(a), float(b)
 
 def recorded_on(p, column, kind):
+    if column.startswith('survey_road') and p.get('survey_road_date'): return p['survey_road_date']      # a town whose roads come from an older study
     if column.startswith('survey_'): return p.get('survey_date')
     if column.startswith('thesis_2009'): return '2009-10'
     return {'study': p.get('existing_date'), 'proposal': p.get('planned_date'), 'openstreetmap': p.get('osm_last_edit')}.get(kind)
@@ -93,7 +94,7 @@ def widths(p, sources, public, greek):
             missing = part == 'sidewalk' and low == high == 0
             w = dict(part=part, side=side, state=state, kind=kind, figure='none' if missing else 'class' if printed else 'single' if low == high else 'span',
                      min_m=low, max_m=high, as_published=printed, date=recorded_on(p, names[0], kind), confidence=trust(p, names[0], kind),
-                     source=public[p[slot]] if slot.endswith('_source') else sources[slot])
+                     source=public[p[slot]] if slot.endswith('_source') else sources['survey_road'] if names[0].startswith('survey_road') and 'survey_road' in sources else sources[slot])
             n = note(p, part, kind, side, greek)
             if n: w['note'], w['note_el'] = n
             out.append(w)

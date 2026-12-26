@@ -126,7 +126,7 @@ def test_every_town_has_a_page_for_social_apps():
     for town, t in TOWNS.items():
         page = (SITE / f'{town}.html').read_text(encoding='utf8')
         tag = dict((k, html.unescape(v)) for k, v in re.findall(r'<meta (?:property|name)="([^"]+)" content="([^"]*)">', page))
-        kind = 'today' if 'walk' in t['views'] else 'planned'
+        kind = 'today' if 'walk' in t['views'] else 'planned' if 'plan' in t['views'] else 'roads'
         assert tag['og:title'] == TEXT[f'preview.title.{kind}']['el'].replace('{town}', TEXT[f'area.{town}']['el'])
         assert ('Planned' in tag['og:description']) == (kind == 'planned')
         assert tag['og:image'].startswith('https://') and tag['og:image'].endswith('/share.png') and 'og:url' not in tag      # with og:url, Facebook drops the street

@@ -11,11 +11,11 @@ FILES, TEXT = town_files.files(ROOT / 'data'), town_files.texts(ROOT / 'data', R
 PAGE = (ROOT / '_site/compare.html').read_text(encoding='utf8')
 RANKED = {t['town'] for l in LISTS for t in l['towns']}
 
-def made(none=0, under=0, open_=0, wide=0, other=0, unread=0, area='whole', own=None):
+def made(none=0, under=0, open_=0, wide=0, other=0, unread=0, roads=0, area='whole', own=None):
     """A town with so many km of street sides of each kind, at 1.5 m. Nothing is known at 1 m."""
-    n = {k: v * 1000 for k, v in dict(none=none, under=under, open=open_, wide=wide, other=other, unread=unread).items()}
+    n = {k: v * 1000 for k, v in dict(none=none, under=under, open=open_, wide=wide, other=other, unread=unread, roads=roads).items()}
     read = n['none'] + n['under'] + n['open'] + n['wide']
-    return {'area': area, 'own': own, 'm': {'all': read + n['other'] + n['unread'], 'read': read, 'none': n['none'], 'other': n['other'], 'sources': set(),
+    return {'area': area, 'own': own, 'm': {'all': read + n['other'] + n['unread'], 'read': read, 'none': n['none'], 'other': n['other'], 'roads': n['roads'], 'sources': set(),
                                            'under': {1.5: n['under'], 1.0: 0}, 'open': {1.5: n['open'], 1.0: n['under'] + n['open']}}}
 
 def test_every_town_is_ranked_or_listed_with_a_reason():
@@ -52,7 +52,7 @@ def test_only_towns_measured_in_the_same_way_are_ranked_together():
     assert not any(r['town'] == 'athens' for l in LISTS if l['limit'] == 1.5 for r in l['towns'])     # its class of 1 to 2 m says nothing about 1.5 m
 
 @pytest.mark.parametrize('town, reason', [
-    (made(), 'planned'), (made(other=50), 'drawing'), (made(under=50, area='part'), 'part'), (made(under=19), 'little'), (made(under=30, unread=31), 'unread'),
+    (made(), 'planned'), (made(roads=50), 'roads'), (made(other=50), 'drawing'), (made(under=50, area='part'), 'part'), (made(under=19), 'little'), (made(under=30, unread=31), 'unread'),
     (made(under=30, open_=5), 'classes'), (made(under=50, own={'en': 'x'}), 'own'), (made(under=50, area='centre'), 'alone')])
 def test_a_town_that_cannot_be_compared_stays_out(town, reason):
     lists, reasons = C.rank({'a': made(under=50), 'b': made(wide=50), 'new': town})
