@@ -27,7 +27,7 @@ def test_the_link_opens_the_same_routes_with_the_same_choices(visit):
     plain = link(page); assert re.fullmatch(re.escape(page.site) + r'athens\?route=(-?[\d.]+,){3}-?[\d.]+&with=unknown&part=2', plain)
     for k in ('unknown', 'steps', 'ramps', 'short'): page.click(f'#wk-{k}')
     sent = link(page); assert sent == plain.replace('with=unknown', 'with=steps-ramps-short')       # the open link follows the choices
-    want = shown(page); assert want[4:6] == ['Αχαρνών', 'Αναγνωστοπούλου'] and '#' not in page.url or '/route/' not in page.url
+    want = shown(page); assert want[4:6] == ['Acharnon', 'Anagnostopoulou'] and '#' not in page.url or '/route/' not in page.url
     for address, choices in ((sent, want), (plain, None)):
         follow(page, address); page.locator('#wk-out').wait_for()
         assert link(page) == address and page.input_value('#part') == '2'
