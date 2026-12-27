@@ -54,16 +54,11 @@ def test_the_headline_and_the_summary_agree(visit):
     share = re.search(r'\d+%', page.inner_text('#ttl'))[0]
     assert share in page.locator('#sum-text li').first.inner_text()
 
-def test_the_summary_prints_alone_and_switched_off_reasons_do_not_change_it(visit):
+def test_switched_off_reasons_do_not_change_the_summary(visit):
     page = ready(visit())
     page.click('#sum summary'); before = page.inner_text('#sum-text ol')
     page.click('#m-fix'); page.click('#r-school')
     assert page.inner_text('#sum-text ol') == before
-    paper = printed(page, '#sum-print')
-    assert before in paper and 'Printed on' in paper and 'Municipality of Agios Nikolaos' in paper
-    page.emulate_media(media='screen'); page.keyboard.press('Control')
-    page.emulate_media(media='print')
-    assert page.locator('#paper').is_hidden() and page.locator('aside').is_visible()      # the page itself can be printed again
 
 def test_a_street_prints_every_stretch_with_its_unknown_part(visit):
     page = ready(visit())
@@ -93,7 +88,5 @@ def test_summary_and_paper_are_all_greek(visit, town):
     page = ready(visit(360, 780, locale='el-GR'))
     choose(page, town); page.click('#sum summary')
     assert not english(page) and page.evaluate('document.documentElement.scrollWidth') <= 360
-    for button in ('#sum-print', '#street-print'):
-        page.emulate_media(media='screen')
-        words = re.sub(r'https?://\S+', '', printed(page, button))
-        assert not re.findall(r'\b(?:the|of|km|road|sidewalk|unknown|Printed|undefined|null)\b', words) and '1,5 μ.' in words
+    words = re.sub(r'https?://\S+', '', printed(page, '#street-print'))      # the report of the town is in test_report.py
+    assert not re.findall(r'\b(?:the|of|km|road|sidewalk|unknown|Printed|undefined|null)\b', words) and '1,5 μ.' in words

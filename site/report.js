@@ -1,0 +1,191 @@
+/* The report of a town: at most four A4 pages to put on the table at a council meeting. index.html fetches this, with its texts (later-council.json),
+   when a visitor asks for the report under "More", and hands over the tools and the streets that the page itself uses.
+   - It counts nothing in a way of its own. The headline is the one on the page, the figures are those of brief.js and summary.js, the streets to look at first are the first ten of
+     "Fix first", the gaps are those of features/short-gaps.js, the unread streets those of unread.js, and the schools and health services come from the pages
+     /schools and /health (scripts/build_report.py). tests/test_report.py compares them.
+   - A section that the town has no data for is left out. A town with planned widths only gets its plan, called that, and never a list of what to fix.
+   - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
+   - Everything is black, white and grey, and is also said in words, because most councils print without colour.
+   - The QR code leads to the site's address in data/site.json, not to the one in the address bar, because paper stays. */
+const Report = (() => {
+  const TOP = 10, GAPS = 6; // rows, so that a big town also fits on four pages. The whole of Athens has long rows, and so fewer of them
+  const places = t => (t.on.parts && !t.part ? 4 : 5), unknowns = t => (t.on.parts && !t.part ? 3 : 4);
+  const WIDE = 178, LEAST = 80, MOST = [84, 110], DOTS = 12; // the map: millimetres, lower where more figures stand under it, and dots to a millimetre, which is 300 to an inch
+  const INK = { bad: ['#000', 1.05], mid: ['#555', .6], ok: ['#8c8c8c', .42], unknown: ['#b4b4b4', .22] }; // grey and millimetres
+  const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
+
+  const STYLE = `@page{size:A4 portrait;margin:13mm 16mm 16mm}
+@media print{.paper #paper{font-size:10pt;line-height:1.42;color:#000}
+#paper h1{font-size:30pt;line-height:1.05;margin:0}#paper h2{font-size:15pt;margin:0 0 2mm}#paper :is(h2,section>p:has(+table),thead,tbody tr:first-child){break-after:avoid}#paper section{margin-top:6mm}#paper section.new{break-before:page;margin-top:0}
+#paper .top{display:grid;grid-template-columns:minmax(0,1fr) 27mm;gap:0 8mm;align-items:start;border-bottom:1.2pt solid #000;padding-bottom:4mm}#paper .top svg{display:block;width:27mm;height:27mm}
+#paper .kind{font-weight:600;margin:0 0 1mm}#paper .kind+h1+p{margin:2mm 0 0}
+#paper .say{font-size:15pt;line-height:1.25;font-weight:600;margin:5mm 0 1mm}#paper .say b{font-size:34pt;line-height:1;font-weight:800}
+#paper .planned{display:inline-block;border:1.2pt solid #000;padding:1mm 3mm;font-weight:800;margin:4mm 0 0}
+#paper figure{margin:4mm 0 4mm;break-inside:avoid}#paper figure img{display:block;width:100%;border:.6pt solid #000}#paper figcaption{display:flex;flex-wrap:wrap;gap:1mm 6mm;margin-top:2mm;font-size:9pt}
+#paper figcaption span{display:inline-flex;align-items:center;gap:2mm}#paper figcaption svg{width:9mm;height:3mm}
+#paper table{font-size:9pt;margin:2mm 0 3mm}#paper th{font-weight:600;border-bottom:1pt solid #000}#paper td{border-bottom:.4pt solid #999;padding:1.2mm 3mm 1.2mm 0}#paper :is(th,td).n{text-align:right;white-space:nowrap;padding-right:0;font-variant-numeric:tabular-nums}#paper td:first-child.i{width:8mm;font-weight:800}
+#paper .s{color:#333;font-size:8pt;line-height:1.35}#paper p{margin:0 0 2mm;break-inside:avoid}#paper ul.on{font-size:10pt;margin:2mm 0;padding-left:5mm}#paper ul.on .s{font-size:8.5pt}#paper .un{border:.8pt solid #000;padding:2mm 3mm;margin:2mm 0}#paper thead{display:table-header-group}
+#paper .s a::after{font-size:7.5pt}}`;
+
+  /** The address of the town, or of its open district, in the language of the report. */
+  const target = ({ site, area, part, lang }) => {
+    const q = [part && `part=${part}`, lang === 'el' && 'lang=el'].filter(Boolean).join('&');
+    return `${site}/${area}${q && '?' + q}`;
+  };
+
+  async function code(text) {
+    const { qrcode } = await import('./vendor/qrcode/qrcode.js'), q = qrcode(0, 'M'); q.addData(text); q.make();
+    const n = q.getModuleCount(); let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" data-link="${text.replace(/&/g, '&amp;')}" aria-hidden="true"><path d="${d}"/></svg>`;
+  }
+
+  // ---- the map
+  /** How a stretch is drawn, and the rows of the key as [ink, text]. The black ones are what the figures above count. */
+  function inks(t) {
+    const { T, num, walks, walked, narrow, sees, wide, road } = t;
+    if (sees('walk')) {
+      const own = Summary.rows, crete = t.can('summary'), sides = crete ? own.sides : walks, needs = crete ? own.street : walked, thin = crete ? own.narrow : p => sides(p).every(c => c && narrow.includes(c));
+      const ink = p => !needs(p) ? 'unknown' : thin(p) ? 'bad' : sides(p).some(c => c && c !== 'none' && !narrow.includes(c)) && !(crete && own.narrow(p)) ? 'ok' : 'unknown';
+      const none = t.classes.includes('none'), limit = num(crete ? 1.5 : Brief.limit(narrow, t.classes).at);
+      return { ink, keys: [['bad', T(none ? 'council.key.bad' : 'council.key.bad_only', { w: limit })], ['ok', T('council.key.ok')], ['unknown', T('council.key.unknown')]] };
+    }
+    if (sees('plan')) return { ink: p => { const w = wide(p); return !w ? 'unknown' : w < 6 ? 'bad' : w < 9 ? 'mid' : 'ok'; }, keys: [['bad', T('council.key.under', { w: 6 })], ['mid', T('council.key.between', { a: 6, b: 9 })], ['ok', T('council.key.from', { w: 9 })], ['unknown', T('council.key.no_width')]] };
+    return { ink: p => { const c = road(p); return !c ? 'unknown' : c === '<5.5' ? 'bad' : 'ok'; }, keys: [['bad', T('council.key.road_under', { w: num(5.5) })], ['ok', T('council.key.road_from', { w: num(5.5) })], ['unknown', T('council.key.no_width')]] };
+  }
+
+  /** The place that is shown, in metres: around the streets with a width, without the few that lie far from the rest. */
+  function extent(points) {
+    return [0, 1].map(k => {
+      const v = points.map(p => p[k]).sort((a, b) => a - b), cut = Math.floor(v.length / 100), low = v[cut], high = v[v.length - 1 - cut];
+      return v.at(-1) - v[0] < 1.3 * (high - low) ? [v[0], v.at(-1)] : [low, high];
+    });
+  }
+
+  /** The streets in grey, with the numbers of the list on them. spots: for each number, the lines where it may stand, the best first. */
+  function map({ rows, T, num, can }, ink, spots) {
+    const [, lat] = rows[0].xy[0], east = 111320 * Math.cos(lat * Math.PI / 180), flat = xy => xy.map(([x, y]) => [x * east, y * 110950]);
+    const lines = rows.map(p => ({ k: ink(p), q: flat(p.xy) })), read = lines.filter(l => l.k !== 'unknown'), [xs, ys] = extent((read.length ? read : lines).flatMap(l => l.q));
+    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1], Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
+    const at = q => q.map(([x, y]) => [WIDE / 2 + (x - (xs[0] + xs[1]) / 2) * k, high / 2 - (y - (ys[0] + ys[1]) / 2) * k]);
+    const canvas = document.createElement('canvas'); canvas.width = WIDE * DOTS; canvas.height = Math.round(high * DOTS);
+    const c = canvas.getContext('2d'); c.scale(DOTS, DOTS); c.fillStyle = '#fff'; c.fillRect(0, 0, WIDE, high); c.lineCap = c.lineJoin = 'round';
+    const thin = Math.min(1, Math.max(.4, k * 35)); // a big town has finer lines
+    for (const which of ['unknown', 'ok', 'mid', 'bad']) {
+      [c.strokeStyle, c.lineWidth] = INK[which]; c.lineWidth *= thin; c.beginPath();
+      for (const l of lines) if (l.k === which) at(l.q).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+      c.stroke();
+    }
+    const font = (weight, size) => `${weight} ${size}px Commissioner, sans-serif`, R = 2.7, taken = [[WIDE - 6, 8]]; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const free = ([x, y]) => x > R + 1 && x < WIDE - R - 1 && y > R + 1 && y < high - R - 8 && taken.every(o => Math.hypot(o[0] - x, o[1] - y) > 2 * R + .6);
+    const set = spots.map((on, i) => {
+      const own = on.map(p => at(flat([Summary.middle(p.xy)]))[0]).filter(([x, y]) => x > 0 && x < WIDE && y > 0 && y < high); if (!own.length) return null;
+      let spot = own.find(free);
+      // no room on the street itself: the number stands beside it, with a line to it
+      for (let r = 2 * R; !spot && r < 40; r += R) for (let a = 0; a < 16 && !spot; a++) { const o = [own[0][0] + r * Math.cos(a * Math.PI / 8), own[0][1] + r * Math.sin(a * Math.PI / 8)]; if (free(o)) spot = o; }
+      if (!spot) return null;
+      taken.push(spot); return { n: i + 1, spot, from: own.includes(spot) ? null : own[0] };
+    }).filter(Boolean);
+    c.strokeStyle = '#000'; c.lineWidth = .35;
+    for (const { spot, from } of set) if (from) { c.beginPath(); c.moveTo(...from); c.lineTo(...spot); c.stroke(); }
+    for (const { n, spot: [x, y] } of set) { c.beginPath(); c.arc(x, y, R, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = .55; c.stroke(); c.fillStyle = '#000'; c.font = font(800, 3.6); c.fillText(n, x, y + .15); }
+    // north, and the scale
+    c.fillStyle = '#fff'; c.fillRect(WIDE - 11, 1, 10, 14); c.fillStyle = '#000'; c.beginPath(); c.moveTo(WIDE - 6, 2); c.lineTo(WIDE - 3.6, 8.4); c.lineTo(WIDE - 6, 7); c.lineTo(WIDE - 8.4, 8.4); c.fill(); c.font = font(800, 4); c.fillText(T('council.north'), WIDE - 6, 11.8);
+    const long = [5000, 2000, 1000, 500, 200, 100, 50].find(m => m * k <= 45) || 50, label = long < 1000 ? T('m', { w: long }) : T('km', { w: num(long / 1000) });
+    c.fillStyle = '#fff'; c.fillRect(1, high - 8, long * k + 6, 7); c.fillStyle = '#000'; c.fillRect(3, high - 3, long * k, .7); c.fillRect(3, high - 4.4, .4, 2.1); c.fillRect(2.6 + long * k, high - 4.4, .4, 2.1); c.font = font(600, 3.2); c.fillText(label, 3 + long * k / 2, high - 5.6);
+    const src = canvas.toDataURL('image/png'); canvas.width = 0; // a phone gets its memory back
+    return { src, numbers: set.map(s => s.n) };
+  }
+
+  // ---- the sections. Each gives HTML, or nothing where the town has no such data
+  const table = (heads, rows) => `<table><thead><tr>${heads.map(([text, c = '']) => `<th class="${c}">${text}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${i ? heads[i][1] || '' : 'i'}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const more = ({ T }, n, all, page) => (all > n ? `<p class="s">${T(page ? 'council.more_page' : 'council.more', { n, all, page })}</p>` : '');
+  const upper = text => text[0].toUpperCase() + text.slice(1);
+
+  function first(t) {
+    const { T, num, spell } = t, { R, out } = t.order(t.rows, new Set()), top = R.filter(x => x.s > 0).slice(0, TOP); if (!top.length) return null;
+    const km = f => num(metres(t.rows.filter(f)) / 1000, 1), { points } = t;
+    const notes = t.about ? Priority.notes(t.about, t.classes, { ...t, part: t.part }) : `<p class="s">${T('fix.method')}</p>`;
+    return {
+      spots: top.map(x => x.r.slice().sort((a, b) => points(b) - points(a) || b.length_m - a.length_m)),
+      html: `<section class="new" id="paper-fix"><h2>${T('council.fix')}</h2><p>${T('council.fix_lead')}</p>`
+        + table([['', 'i'], [T('council.street')], [T('council.why')], [T('council.points'), 'n']], top.map((x, i) => {
+          const [what, near] = t.because(x, new Set());
+          return [i + 1, `<b>${spell(x.n)}</b>`, `${upper(what)}.${near ? ` ${upper(near)}.` : ''}<br><span class="s">${T('rank.judged', { n: Math.round(x.l), all: Math.round(x.all) })}</span>`, num(x.s, 1)];
+        })) + (top.length === TOP ? more(t, TOP, R.length) : '') + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
+    };
+  }
+
+  async function gaps(t) {
+    if (!t.classes.includes('none')) return '';
+    const file = await t.use('short-gaps'); if (!file) return '';
+    const { T, num, spell } = t, streets = file.find({ rows: t.rows, sides: t.newest, onFoot: t.onFoot }), m = v => T('m', { w: num(Math.round(v)) }); if (!streets.length) return '';
+    return `<section id="paper-gaps"><h2>${T('short-gaps.title')}</h2><p>${T('council.gaps_lead')}</p>`
+      + table([['', 'i'], [T('council.street')], [T('council.side')], [T('council.gap'), 'n'], [T('council.joins'), 'n']], streets.slice(0, GAPS).map(({ name, gaps: [g] }, i) => {
+        const [p, d] = file.longest(g); return [i + 1, `<b>${spell(name)}</b>`, T('walk.' + (d ? p.right_side_is : p.left_side_is)), m(g.m), m(g.joins)];
+      })) + more(t, GAPS, streets.length) + `<p class="s">${T('short-gaps.unknown')} ${T('short-gaps.clear')}</p></section>`;
+  }
+
+  async function beside(t) {
+    if (!t.sees('walk')) return '';
+    const pages = ['schools', 'health'], got = await Promise.all(pages.map(k => t.get(`${t.area}-${k}-beside.json`)));
+    if (got[0].closed) return `<section id="paper-closed"><p class="un">${t.T('council.closed')}</p></section>`;
+    const { T, esc, spell, lang } = t;
+    return pages.map((k, n) => {
+      const { about, rows } = got[n]; if (!about) return '';
+      const here = rows.filter(o => !t.part || o.part === t.part), shown = here.slice(0, places(t));
+      return `<section id="paper-${k}"><h2>${T(k + '.title')}</h2><p>${t.part ? `${T('council.district', { n: here.length })} ` : ''}${esc(about[lang])}</p>`
+        + (shown.length ? table([['', 'i'], [T('council.place.'+k)], [T('council.beside')]], shown.map((o, i) => [i + 1, `<b>${o.name ? esc(t.written(o.name)) : T(k + '.unnamed')}</b>`, o.streets.map(([name, w]) => `${name ? spell(name) : T('council.nameless')}. ${esc(w[lang])}`).join('<br>')])) : '')
+        + more(t, places(t), here.length, '/' + k) + '</section>';
+    }).join('').replace(/<\/section>$/, `<p class="s">${T('council.beside_note')}${t.can('summary') ? ' ' + T('council.beside_town') : ''}</p>$&`);
+  }
+
+  async function unread(t) {
+    if (!t.sees('walk') || t.sees('obstacles')) return '';
+    const { T, num, spell } = t, own = Summary.rows, crete = t.can('summary'), sides = crete ? own.sides : t.walks, rows = t.rows.filter(crete ? own.street : t.walked);
+    const km = n => num(metres(rows.filter(p => sides(p).filter(Boolean).length === n)) / 1000, 1), { list } = await t.look('unread', t.rows), shown = list.slice(0, unknowns(t));
+    return `<section id="paper-unread"><h2>${T('council.unread')}</h2><p>${T('council.unread_lead', { one: km(1), none: km(0), all: num(metres(rows) / 1000, 1) })} ${T(t.classes.includes('none') ? 'unread.unknown' : 'unread.maybe_none')}</p>`
+      + (shown.length ? `<p>${T('council.unread_list')}</p>` + table([['', 'i'], [T('council.street')], [T('council.missing')], [T('council.length'), 'n']], shown.map((o, i) => [i + 1, `<b>${spell(o.name)}</b>`, o.text, o.value])) + more(t, unknowns(t), list.length) : '') + '</section>';
+  }
+
+  async function planned(t) {
+    const file = t.sees('plan') && !t.sees('walk') && await t.use('narrow-plan'); if (!file) return '';
+    const { T, num, spell } = t, { read, found, streets } = file.find(t), km = r => num(metres(r) / 1000, 1);
+    return `<section class="new" id="paper-plan"><h2>${T('narrow-plan.title')}</h2><p class="un">${T('narrow-plan.planned')}</p><p>${T('council.plan_lead', { km: km(found), all: km(read) })}</p>`
+      + (streets.length ? table([['', 'i'], [T('council.street')], [T('council.planned')], [T('council.mean'), 'n']], streets.slice(0, TOP).map((o, i) => [i + 1, `<b>${spell(o.name)}</b>`, file.along(o, t), T('m', { w: num(o.w, 1) })])) + more(t, TOP, streets.length) : '')
+      + `<p class="s">${T('narrow-plan.list')} ${T('narrow-plan.unknown')}</p></section>`;
+  }
+
+  async function pages(t) {
+    const { T, area, part, say } = t, walk = t.sees('walk'), where = part ? T(`part.${area}.${part}`) : '', crete = t.can('summary');
+    const said = part || !t.on.parts ? say.ttl : null, words = !walk ? null : crete ? { ...Summary.parts(t, area, t.rows), covers: '', how: '' }
+      : Brief.parts({ ...t, headline: said ? null : n => t.whole[t.lang].replace('{n}', n) }, t.rows.filter(t.walked));
+    const { ink, keys } = inks(t), top = walk ? first(t) : null, picture = map(t, ink, top?.spots || []), link = target(t);
+    const [plan, gap, near, unknown, qr] = await Promise.all([planned(t), walk ? gaps(t) : '', beside(t), unread(t), code(link)]);
+    const headline = said || /<b>(.*?)\.?<\/b>/.exec(words.figures)[1], day = new Date().toLocaleDateString(t.lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    // the headline is the first figure, so its sentence is not repeated in the list. Its basis is
+    const list = document.createElement('div'); list.innerHTML = words?.figures || ''; const lead = list.querySelector('li'); let basis = [say.figure, say.share].filter(Boolean).join(' ');
+    if (lead && !crete && lead.querySelector('b').textContent.startsWith(headline)) { basis = (t.sees('obstacles') ? basis + ' ' : '') + lead.querySelector('.s').innerHTML; lead.remove(); }
+    const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
+    const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
+      ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>
+      <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>1–${top.spots.length}</b> ${T('council.key.numbers')}</span>` : ''}</figcaption></figure>
+      ${walk ? `<h2>${T('council.figures')}</h2>${list.innerHTML}` : ''}${top?.html || ''}${gap}${near}${plan}${unknown}
+      <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;
+    // a figure stays on one line with its unit, and a Greek unit ends in a full stop, as the sentence may
+    return { html: html.replace(/μ\.\./g, 'μ.').replace(/(\d) (?=(?:k?m|χλμ|μ)\b|χλμ\.|μ\.)/g, '$1\u00a0'), name: [T('area.' + area), where].filter(Boolean).join(', ') };
+  }
+
+  /** Makes the report and opens the browser's print window, which can also save it as a PDF. */
+  async function print(t) {
+    const { html, name } = await pages(t), paper = document.getElementById('paper'), style = document.createElement('style'), was = document.title;
+    const foot = JSON.stringify(`${name}. ${t.site.replace('https://', '')}`).replace(/</g, '');
+    style.textContent = STYLE + `@page{@bottom-left{content:${foot};font:8pt Commissioner,sans-serif}@bottom-right{content:counter(page) " / " counter(pages);font:8pt Commissioner,sans-serif}}`;
+    paper.innerHTML = html; await Promise.all([...paper.querySelectorAll('img')].map(i => i.decode())); await document.fonts.ready;
+    document.head.append(style); document.documentElement.classList.add('paper'); document.title = `${t.T('council.file')} ${name}`; // the name of a saved file
+    // not on "afterprint", for the reason that summary.js gives
+    for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { style.remove(); document.title = was; }, { once: true, capture: true });
+    window.print();
+  }
+  return { print };
+})();

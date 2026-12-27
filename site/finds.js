@@ -107,5 +107,7 @@ const Finds = (() => {
       count(id) { const { list, bands = [] } = found(kinds.find(k => k.id === id)); return list.length || (bands.length ? null : 0); },
     };
   }
-  return { add, follows, divided, metres, compass, panel };
+  /** What a list says about any stretches, for the report of a town (report.js). */
+  const look = (id, rows, tools, classes) => { const all = stretches(rows, tools); return kinds.find(k => k.id === id).find(streets(all), { ...tools, all, classes }); };
+  return { add, look, follows, divided, metres, compass, panel };
 })();

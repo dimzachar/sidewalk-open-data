@@ -4,7 +4,6 @@ from pathlib import Path
 import town_files
 from conftest import choose
 from test_map import TEXT, ready
-from test_summary import printed
 
 DATA = Path(__file__).parent.parent / 'data'
 TOWNS = {n: t for n, t in town_files.towns(DATA).items() if 'file' in t and 'walk' in t['views']}
@@ -32,11 +31,11 @@ def summary(page, town):
     if not page.locator('#sum').get_attribute('open') == '': page.click('#sum summary')
     return page.inner_text('#sum-text'), page.locator('#sum-text ul.on > li').all_inner_texts()
 
-def test_every_town_with_sidewalk_widths_has_a_summary_and_no_other(visit):
+def test_every_town_with_sidewalk_widths_has_a_summary_and_the_others_say_that_they_have_none(visit):
     page = ready(visit())
     for town, t in town_files.towns(DATA).items():
         choose(page, town); opened(page, town)
-        assert page.locator('#sum').is_visible() == ('walk' in t['views']), town
+        assert page.locator('#sum').is_visible() and ('No sidewalk widths were found' in page.locator('#sum-text').text_content()) == ('walk' not in t['views']), town
     assert not page.problems
 
 def test_each_figure_is_of_what_was_read_and_shows_what_was_not(visit):
@@ -92,11 +91,6 @@ def test_what_only_some_sources_need_said(visit):
     whole, _ = summary(page, 'serres'); assert 'mostly picked sidewalks over 1.5 m' in whole
     whole, lines = summary(page, 'piraeus'); assert 'nothing is left' in lines[0] and 'says nothing about the rest of the block' in lines[0]
     assert not page.problems
-
-def test_it_prints_alone_with_the_credit_and_terms_of_its_own_town(visit):
-    page = ready(visit()); summary(page, 'lamia'); before = page.locator('#sum-text ul').inner_text()
-    paper = printed(page, '#sum-print')
-    assert before in paper and plain(TEXT['take.credits.lamia']['en']) in paper and 'Printed on' in paper and 'Agios Nikolaos' not in paper.split('Printed on')[0]
 
 def test_all_of_it_is_greek_and_fits_a_phone(visit):
     page = ready(visit(360, 780, locale='el-GR'))

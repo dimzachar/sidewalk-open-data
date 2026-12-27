@@ -1,4 +1,4 @@
-// The short summary of a town. paper.js prints it, or one street, with the same counts.
+// The short summary of a town. report.js prints it with the lists of the town, and paper.js one street, with the same counts.
 // Every share is of the streets that could be read, so the unknown length always goes with it.
 const Summary=(()=>{
  const NARROW=['none','<1.0','1.0-1.5'],SURE=1000; // no share is given for less than 1 km read
@@ -14,11 +14,11 @@ const Summary=(()=>{
    school:of(near,narrow)}}
 
  // t: what the page already has (T, num, esc, el, nice, cross, road, place, placed, outline, top)
- function town(t,area,rows){const F=figures(rows),{T,num}=t,km=v=>num(v/1000,1);
+ function parts(t,area,rows){const F=figures(rows),{T,num}=t,km=v=>num(v/1000,1);
   const line=(k,f)=>`<li><b>${T('sum.'+k+(f.share==null?'.few':''),{n:f.share,km:km(f.bad),read:km(f.read)})}</b><br><span class="s">${T(k=='walks'?'sum.basis_sides':'sum.basis',{read:km(f.read),all:km(f.all),unknown:km(f.unknown)})}${k=='school'?' '+T('sum.basis_school'):''}</span></li>`;
-  const top=t.top(rows).slice(0,5);
-  return `<h3>${T('sum.town.'+area)}</h3><ul class="on">${['narrow','none','walks','school'].map(k=>line(k,F[k])).join('')}</ul>
-  <p>${T('sum.share')}${area=='elounda'?' '+T('sum.centre'):''}</p><p>${T('sum.clear')}</p>
+  return{figures:`<ul class="on">${['narrow','none','walks','school'].map(k=>line(k,F[k])).join('')}</ul>`,read:`<p>${T('sum.share')}${area=='elounda'?' '+T('sum.centre'):''}</p><p>${T('sum.clear')}</p>`}}
+ function town(t,area,rows){const{T,num}=t,p=parts(t,area,rows),top=t.top(rows).slice(0,5);
+  return `<h3>${T('sum.town.'+area)}</h3>${p.figures}${p.read}
   <p class="t" style="--c:var(--ink)">${T('fix.title')}</p><ol class="on">${top.map(x=>`<li><b>${t.spell(x.n)}</b>, ${T('sum.points',{n:num(x.s,1)})}. <span class="s">${T('rank.judged',{n:Math.round(x.l),all:Math.round(x.all)})}</span></li>`).join('')}</ol><p class="s">${T('sum.first')}</p>`}
 
  // the point halfway along a line; a degree of longitude is shorter than one of latitude
@@ -28,4 +28,4 @@ const Summary=(()=>{
 
  // Afterwards the page prints as usual again. Not on "afterprint": some phones send that before they have drawn the paper.
  for(const e of ['pointerdown','keydown'])addEventListener(e,()=>document.documentElement.classList.remove('paper'),true);
- return{figures,town,middle,rows:{len,sides,street,none,narrow,of}}})();
+ return{figures,town,parts,middle,rows:{len,sides,street,none,narrow,of}}})();

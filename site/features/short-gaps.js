@@ -42,7 +42,7 @@ function gapsOf(rows, sides) {
   return out.sort((a, b) => b.joins - a.joins);
 }
 
-/** The streets with gaps, first the one whose gap joins the most sidewalk. */
+/** The streets with gaps, first the one whose gap joins the most sidewalk. The report of a town (report.js) lists them too. */
 function find({ rows, sides, onFoot }) {
   const by = new Map();
   for (const p of rows) if (p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class)) by.has(p.street_name) ? by.get(p.street_name).push(p) : by.set(p.street_name, [p]);
@@ -53,6 +53,7 @@ function find({ rows, sides, onFoot }) {
 const longest = g => g.on.reduce((a, b) => (b[0].length_m > a[0].length_m ? b : a));
 
 export default {
+  find, longest,
   count: app => find(app).length,
   problem(box, app) {
     const { town, part, open, map, marks, thick, keep, T, num, spell } = app, streets = find(app), gaps = streets.flatMap(o => o.gaps);

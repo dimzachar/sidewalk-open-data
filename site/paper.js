@@ -1,4 +1,4 @@
-// What is printed: the summary of a town, or one street with every stretch. The page fetches this, with its texts, when a visitor presses a print button.
+// What is printed of one street, with every stretch. The page fetches this, with its texts, when a visitor presses a print button.
 const Paper=(()=>{
  const{len,sides,street,none,narrow,of}=Summary.rows,{middle}=Summary;
 
@@ -17,6 +17,6 @@ const Paper=(()=>{
   <table><thead><tr>${['number','where','length_column','walks','road','outline'].map(k=>`<th>${T('paper.'+k)}</th>`).join('')}</tr></thead><tbody>${v.map(row).join('')}</tbody></table><p class="s">${T('paper.table')}</p>${studies}`}
 
  const day=lang=>new Date().toLocaleDateString(lang=='el'?'el-GR':'en-GB',{day:'numeric',month:'long',year:'numeric'});
- function print(t,body,sources=t.T('paper.sources')){document.getElementById('paper').innerHTML=body+`<p class="s">${sources}</p><p class="s">${t.T('paper.from',{day:day(document.documentElement.lang),site:`<a href="${t.esc(location.origin)}/">${t.T('title')}</a>`})}</p>`;
+ function print(t,body){document.getElementById('paper').innerHTML=body+`<p class="s">${t.T('paper.sources')}</p><p class="s">${t.T('paper.from',{day:day(document.documentElement.lang),site:`<a href="${t.esc(location.origin)}/">${t.T('title')}</a>`})}</p>`;
   document.documentElement.classList.add('paper');window.print()}
  return{street:oneStreet,print}})();

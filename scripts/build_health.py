@@ -6,7 +6,7 @@ of one doctor or therapist as a clinic. Those are not what this page is about, s
 build_site.py leaves the same ones out of the places that "Fix first" counts. They stay in data/places/.
 """
 import html
-import build_schools, build_stops as B, town_files
+import build_report, build_schools, build_stops as B, town_files
 
 # OpenStreetMap's own name or tags say that this is the practice of one person, for animals, or no health service at all. Read on 2026-12-27
 PRACTICES = {
@@ -29,4 +29,5 @@ def related(texts, lang):
 
 def content(*found): return build_schools.content(*found, page='health', related=related)
 
-def build(data, page, out): B.write(page, out, 'health', town_files.texts(data, page), content, load(data, out))
+def build(data, page, out):
+    texts, found = town_files.texts(data, page), load(data, out); build_report.save(out, 'health', texts, *found[:2]); B.write(page, out, 'health', texts, content, found)

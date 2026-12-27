@@ -16,7 +16,7 @@ import gzip, hashlib, html, json, os, re, sys
 import town_files
 from address import BEFORE, SITE
 
-SHARED = ('published_widths.json', 'greece.json', 'lists.json', 'later-walk.json', 'later-poster.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json')
+SHARED = ('published_widths.json', 'greece.json', 'lists.json', 'later-walk.json', 'later-council.json', 'later-poster.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json')
 CRETE = ('segments.json', 'about-crete.json', 'places.json', 'access.geojson', 'footpaths.geojson', 'base.json')      # Agios Nikolaos and Elounda
 NOT_KEPT = ('sw.js', 'sw-off.js', 'embed.js', 'homes.js', 'picture.js')      # scripts of other pages, or of what needs a connection anyway
 
@@ -35,7 +35,7 @@ def shared(out):
 
 def own(out, town, t, files):
     """What only this town needs. files: the names in out. Another town may have a name that starts the same, so the longest one that fits wins."""
-    names = [town, f'{town}-schools.json', *(CRETE if 'file' not in t else [f'about-{town}.json', *(f"{t[k]}.json" for k in ('names', 'places', 'links') if k in t)])]
+    names = [town, f'{town}-schools.json', f'{town}-schools-beside.json', f'{town}-health-beside.json', *(CRETE if 'file' not in t else [f'about-{town}.json', *(f"{t[k]}.json" for k in ('names', 'places', 'links') if k in t)])]
     if 'file' in t: names += [f for f in files[t['file']]]
     return [n for n in names if os.path.isfile(f"{out}/{n}{'' if '.' in n else '.html'}")]
 

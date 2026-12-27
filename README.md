@@ -332,9 +332,17 @@ In every other town with sidewalk widths, `site/priority.js` works the same scor
 - The list shows 12 streets, and 60 at most.
 - A town with planned widths only has no such view, because a plan does not show today's sidewalks.
 
-## Town summaries and printing
+## Town reports, summaries and printing
 
-"Summary to quote or print" gives a few figures for each town with sidewalk widths. A town with planned widths only has none.
+"Report to quote or print" under "More" gives a few figures for each town with sidewalk widths. Its button makes a report of at most four A4 pages for a council meeting, in black and white (`site/report.js`), which the browser prints or saves as a PDF. A new town needs nothing here.
+
+- The report counts nothing in a way of its own: the figures are those of the summary, and the lists are the first rows of "Fix first", "Short gaps in a sidewalk", `/schools`, `/health` and "Not measured yet". `scripts/build_report.py` keeps what the two pages found for each town. `tests/test_report.py` compares them.
+- A section without data is left out. Streets with 0 points are not listed as streets to look at first.
+- Towns with planned widths only get their plan and its narrowest streets, called planned, and towns with road widths only a map. Both say that nobody here knows today's sidewalks.
+- The towns that `/schools` leaves out for their terms have no schools and health services in the report either.
+- Athens has a report for the open district and one for the whole municipality.
+- It gives no costs and never says that a sidewalk can be made wider.
+- The QR code leads to the town at the address in `data/site.json`, so `/<town>?part=&lang=` must keep its form.
 
 A town with a file of its own gets its summary by itself (`site/brief.js`), from its widths and from `open_data` in `data/towns/<town>.json`:
 
@@ -345,7 +353,7 @@ A town with a file of its own gets its summary by itself (`site/brief.js`), from
 - A share is of the length that could be read, with the unknown length beside it, and none is given when under 1 km could be read.
 - Schools and the streets to fix first are in the view "Fix first" of these towns, not in the summary.
 
-Agios Nikolaos and Elounda have a longer summary (`site/summary.js`, and `site/paper.js` for paper), and there "Print this street" prints one street with every stretch:
+Agios Nikolaos and Elounda have a longer summary (`site/summary.js`), and there "Print this street" prints one street with every stretch (`site/paper.js`):
 
 - The figures use the April 2020 survey only, and only stretches where both sidewalks could be read. Pedestrian streets and steps are left out. The headline at the top of the page uses the same figures.
 - A share is of the length that could be read, never of the town. The unknown length stands beside every figure, and no share is given when under 1 km could be read.
