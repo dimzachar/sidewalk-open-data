@@ -505,8 +505,8 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk?.town(a);dress();full=allGaps=false;off.clear();head();lists(here,widths(a),n);features.town({town:a,part:n,rows:here,narrow:NARROW[t.walk_classes||'exact'],classes:sees(a,'walk')?widths(a):[]});sum();keys();rank();gaps();problems.view(mode);problems.count();
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
   if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));forget()}paint();return true};
- const asking={},script=u=>asking[u]||=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();delete asking[u];no(Error(u+' did not load'))};document.head.append(e)});
- const cant=()=>script('cant-pass.js');numbers=()=>{cant().then(()=>CantPass.start(()=>sel,T)).catch(e=>fault(e,'loading the presses'));self.Sides||script('sides.js').then(()=>Sides.start(map,()=>sel,touched)).catch(e=>fault(e,'loading the numbers of the sides'))};
+ let sent;const asking={},script=u=>asking[u]||=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();delete asking[u];no(Error(u+' did not load'))};document.head.append(e)});
+ const cant=()=>script('cant-pass.js');numbers=()=>{cant().then(()=>CantPass.start(()=>sel,T,()=>part,()=>sent)).catch(e=>fault(e,'loading the presses'));self.Sides||script('sides.js').then(()=>Sides.start(map,()=>sel,touched)).catch(e=>fault(e,'loading the numbers of the sides'))};
  // marks the visitor, or a place that was looked up, beside the street p that is nearest to it, and says so on the card, also when that is written anew for another view or language
  const pinned=(p,at,found,rough,name)=>{unpin();you=L.marker([at[1],at[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'you',iconSize:[18,18]})}).addTo(map);if(name){const below=p.xy.reduce((s,c)=>s+c[1],0)/p.xy.length>at[1];you.bindTooltip(name(),{permanent:true,direction:below?'bottom':'top',offset:[0,below?10:-10],className:'at-place'})} // the name does not cover the street
   map.fitBounds(L.latLngBounds(p.xy.map(c=>[c[1],c[0]])).extend(you.getLatLng()).pad(.4),{maxZoom:18.5});
@@ -556,7 +556,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  if(school&&area===to&&can('routes')){way={school:school[1]||''};$('walk').open=true} // a link of the page /schools
  if(printed&&area===to){$('g-town').open=$('sum').open=true;$('sum-msg').scrollIntoView({block:'end'});$('sum-print').focus({preventScroll:true})} // the link of a town's report. The visitor presses the button, because some phones let no page print by itself
  if(around&&area===to){const o=Find.areaAt(await get('neighbourhoods.json'),area,[+around[1],+around[2]]);if(o)await toArea(o);else say('hood.gone')} // the address of a neighbourhood
- if(street&&area===to){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));show(p,2);$('card').scrollIntoView()}else say('sharing.gone')}
+ if(street&&area===to){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));sent=[p,street.then];show(p,2);$('card').scrollIntoView()}else say('sharing.gone')}
  }catch(e){console.error(e);fault(e,'loading the map');say('not_loaded')}
 })();
 map.on('zoomend',paint);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
