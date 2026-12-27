@@ -73,7 +73,7 @@ export function from(net, point, judge, steps) {
 function ask(map, marks, then) {
   if (!map.getPane('reach-pick')) map.createPane('reach-pick').style.zIndex = 660;
   const cover = L.rectangle([[34, 19], [42, 30]], { pane: 'reach-pick', renderer: L.svg({ pane: 'reach-pick' }), stroke: false, fillOpacity: 0, bubblingMouseEvents: false, className: 'wk-pick' }).addTo(marks);
-  const holder = map.getContainer(), take = c => then([c.lng, c.lat]);
+  const holder = map.getContainer(), take = c => then([c.lng, c.lat].map(v => +v.toFixed(5))); // about a metre, so that a link gives the very same answer
   const key = e => { if (e.key === 'Enter' && e.target === holder) e.stopImmediatePropagation(), take(map.getCenter()); };
   cover.on('click', e => take(e.latlng));
   holder.addEventListener('keydown', key, true);
@@ -81,7 +81,7 @@ function ask(map, marks, then) {
 }
 
 /** Fills the box and the map. `state` is {at}, the point once there is one. again(focus) and back() draw the box anew. */
-export async function show(box, app, { state, judge, steps, again, back }) {
+export async function show(box, app, { state, judge, steps, who, need, again, back }) {
   const { map, marks, T, num, esc, written, roads, town, thick } = app;
   box.innerHTML = '<p role="status"></p><div></div>'; // a screen reader reads what is put into the first
   const [says, rest] = box.children;
@@ -109,8 +109,14 @@ export async function show(box, app, { state, judge, steps, again, back }) {
   const row = (k, v) => `<div class="k" data-reach="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${LOOK[k][1]}px"></i><b>${T(LOOK[k][2])}</b><b>${km(v)}</b></div>`;
   says.innerHTML = `<b>${T(head, { n: share('sure') })}</b> ${T('who-fits.reach.from', { street, all: km(m.foot) })}${unsure >= 50 ? ` ${T('who-fits.reach.most', { n: share('maybe') })}` : ''}`;
   rest.innerHTML = `${row('sure', m.sure)}${row('maybe', unsure)}${row('foot', m.foot - m.maybe)}`
-    + `<div class="un">${T('who-fits.reach.clear')}</div>${buttons()}<details class="rest"><summary>${T('who-fits.reach.how')}</summary><div><p class="s">${T('who-fits.reach.method')}</p><p class="s">${T('who-fits.reach.kinds')}</p></div></details>`;
+    + `<div class="un">${T('who-fits.reach.clear')}</div>${buttons()}<button class="share" data-reach="share" aria-expanded="false">${T('who-fits.reach.share_it')}</button><div hidden></div><details class="rest"><summary>${T('who-fits.reach.how')}</summary><div><p class="s">${T('who-fits.reach.method')}</p><p class="s">${T('who-fits.reach.kinds')}</p></div></details>`;
   wire();
+  const open = rest.querySelector('[data-reach=share]'), sheet = open.nextElementSibling, known = head === 'who-fits.reach.share' || start === 'narrow';
+  open.onclick = async () => {
+    sheet.hidden = !sheet.hidden; open.ariaExpanded = String(!sheet.hidden);
+    if (sheet.hidden) return;
+    try { await (await import('./reach-picture.js')).share(sheet, app, { at: state.at, who, need, m, name: name && written(name), known }); } catch (e) { app.fault(e, 'sharing how far one gets'); sheet.textContent = T('not_loaded'); }
+  };
 
   if (!pane) Object.assign((pane = map.createPane('reach')).style, { zIndex: 411, pointerEvents: 'none' }), (renderer = L.canvas({ pane: 'reach', padding: 0.4 }));
   const colour = k => getComputedStyle(box.querySelector(`.k[data-reach=${k}] i`)).borderTopColor;

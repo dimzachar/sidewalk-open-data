@@ -43,6 +43,8 @@ const judge = (p, need) => { const s = both(p); return s.some(r => r && r[0] >= 
 export default {
   near: NEAR,
   judge,
+  /** The link of an answer (../reach-picture.js) was followed. The page then opens the tool. */
+  start(town, part, [lat, lon], chosen) { if (WHO[chosen]) who = chosen, near = { here: `${town} ${part}`, at: [lon, lat] }; },
   map(box, app) {
     stop(); wheels(who !== 'together');
     // the button to go on with may come with ../reach.js, and then only when nothing else was chosen in the meantime
@@ -65,7 +67,7 @@ export default {
       box.innerHTML = `${choices}<div>${T('loading')}</div>`; choose();
       const under = map.getPane('roads').style, inner = box.lastElementChild, end = () => { stop = () => {}; under.filter = ''; marks.off('remove', end); };
       stop = end; under.filter = 'grayscale(1) opacity(.3)'; marks.on('remove', end);
-      return import('../reach.js').then(x => x.show(inner, app, { state: near, judge: p => judge(p, WHO[who][0]), steps: who === 'together', again, back: () => { near = null; again('[data-reach=ask]'); } }))
+      return import('../reach.js').then(x => x.show(inner, app, { state: near, judge: p => judge(p, WHO[who][0]), steps: who === 'together', who, need: WHO[who][0], again, back: () => { near = null; again('[data-reach=ask]'); } }))
         .catch(e => { app.fault(e, 'how far in 10 minutes'); inner.textContent = T('not_loaded'); });
     }
     const to = can.includes(who) ? who : can[0]; // when the widths here do not answer it for this choice, the button names the one that they do
