@@ -12,8 +12,8 @@
   "en": "{town} is not on the map",
   "el": "Δεν υπάρχει στον χάρτη: {town}"},
  "street.town_why": {
-  "en": "See which towns are, and why others are not",
-  "el": "Δείτε ποιες πόλεις υπάρχουν και γιατί λείπουν οι άλλες"},
+  "en": "More",
+  "el": "Περισσότερα"},
  "street.number": {
   "en": "The map has no house numbers, so {number} was left out",
   "el": "Ο χάρτης δεν έχει αριθμούς σπιτιών, οπότε το {number} αγνοήθηκε"}

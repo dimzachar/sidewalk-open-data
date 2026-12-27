@@ -50,6 +50,14 @@ def test_a_tag_or_an_estimate_is_not_a_width_the_map_has():
     assert C.has([{'widths': [w('street', 'planned', 'city_plan'), w('sidewalk_at_obstacles', 'existing', 'surveyed')]}]) == ['sidewalk', 'planned']
     assert C.has([{'widths': [w('sidewalk', 'planned', 'proposal')]}]) == ['planned']
 
+def test_the_search_says_the_same_reason_as_the_page():
+    file = json.loads((ROOT / '_site/missing-towns.json').read_text(encoding='utf8')); gone = {town_files.municipality_id(m['name']['en']): m for m in PLACES if m['reason']}
+    assert file['reason'] == {n: m['reason'] for n, m in gone.items()} and set(file['names']) == set(gone)
+    for main in MAIN.values():
+        on_page = {n: group for group, rows in re.findall(r'<section data-group="(\w+)">(.*?)</section>', main, re.S) for n in re.findall(r'data-id="([^"]+)"', rows)}
+        assert on_page == file['reason']
+    assert all(len(set(file['why'][r])) == 2 and all(file['why'][r]) for r in file['reason'].values())
+
 def test_every_status_has_one_plain_reason_and_working_notes_stay_off_the_page():
     assert sorted(s for r in C.REASONS.values() for s in r) == sorted(STATUSES)
     for m in INVENTORY:
@@ -59,7 +67,7 @@ def test_every_status_has_one_plain_reason_and_working_notes_stay_off_the_page()
 def test_every_text_of_the_page_is_used():
     script = (ROOT / 'scripts/build_coverage.py').read_text(encoding='utf8')
     for k in json.loads((ROOT / 'site/text/coverage.json').read_text(encoding='utf8')):
-        name = k.removeprefix('coverage.').removesuffix('.text').removeprefix('has.')
+        name = k.removeprefix('coverage.').removesuffix('.text').removesuffix('.short').removeprefix('has.')
         assert name == 'link' or f"'{name}'" in script or f'"{name}"' in script, k
 
 @pytest.mark.parametrize('locale, width, asked', [('en-GB', 1280, 'kavala'), ('el-GR', 390, 'καβαλα')])

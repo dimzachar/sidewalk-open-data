@@ -27,4 +27,6 @@ for(const m of document.querySelectorAll('main')){const box=m.querySelector('inp
 box.oninput=()=>{const q=words(box.value);for(const[e,w]of rows)e.hidden=!q.every(x=>w.some(y=>y.startsWith(x)));
 for(const s of[...m.querySelectorAll('section'),...m.querySelectorAll('.part')])s.hidden=!s.querySelector('[data-find]:not([hidden])');
 for(const n of m.querySelectorAll('.n'))n.hidden=q.length>0;for(const d of m.querySelectorAll('section>details'))d.open=q.length>0;none.textContent=q.length&&rows.every(([e])=>e.hidden)?none.dataset.none:''};if(box.value)box.oninput()}
+// #kavala, from the search on the map, shows that municipality and its reason. The rest is back when the box is emptied
+const at=()=>{const id=decodeURIComponent(location.hash.slice(1));if(id)for(const e of document.querySelectorAll('[data-id]'))if(e.dataset.id===id){const box=e.closest('main').querySelector('input');box.value=e.textContent;box.oninput()}};addEventListener('hashchange',at);at();
 </script></body></html>
