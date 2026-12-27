@@ -63,8 +63,9 @@ def details(page, says=''):
 
 def views(page):
     """The views the page offers, by the names in the "views" of a town. Ask with <=, as in {'walk', 'fix'} <= views(page), so that a later view breaks nothing.
+    Tools that colour the map their own way, as who-fits.js, stand there too and are left out.
     test_towns.py checks that every town offers exactly the views it has data for."""
-    return set(page.locator('.views button:visible').evaluate_all('v => v.map(b => b.id.slice(2))'))
+    return set(page.locator('.views button:not(.tool):visible').evaluate_all('v => v.map(b => b.id.slice(2))'))
 
 def with_routes(page):
     """The page with Walk, whose script is otherwise fetched when a visitor opens the walking routes."""

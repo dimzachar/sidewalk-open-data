@@ -69,7 +69,7 @@ def test_a_card_shows_the_usual_and_the_widest_width_and_no_date(visit):
 def test_a_link_opens_chalandri_and_the_downloads_are_its_data(visit):
     page = ready(visit()); page.goto('about:blank'); page.goto(page.site + '#chalandri')
     page.wait_for_function("document.getElementById('ttl').textContent.includes('Chalandri')")
-    page.click('#g-sources > summary')
+    page.click('#g-town > summary'); page.click('#g-sources > summary')
     for button, name in (('#csv', 'chalandri.csv'), ('#geo', 'chalandri.geojson')):
         with page.expect_download() as d: page.click(button)
         assert Path(d.value.path()).read_bytes() == (ROOT / 'data' / name).read_bytes()

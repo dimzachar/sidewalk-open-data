@@ -31,7 +31,7 @@ def test_the_checker_finds_nothing_on_the_map_page(visit, town, locale, scheme):
     page = visit(390, 844, locale=locale, town=town); page.emulate_media(color_scheme=scheme); ready(page)
     if town:
         page.click('#walk > summary'); page.wait_for_function("document.querySelector('#wk-names option')")
-        page.evaluate("document.querySelector('#feature-town-who-fits').open = true"); page.locator('[data-who]').first.wait_for()
+        page.click('#m-who-fits'); page.locator('[data-who]').first.wait_for()
         find(page, 'Ακαδημίας' if town == 'athens-1' else '28ης Οκτωβρίου')
     check(page, ['#keys'] if town else ['.spot']); assert not page.problems
 
@@ -81,7 +81,7 @@ def test_the_map_never_covers_what_has_the_focus(visit, size):
 
 def test_the_wheelchair_tool_and_a_route_work_with_the_keyboard_alone(visit):
     page = ready(visit(390, 844), False)
-    for fold in ('#g-town', '#feature-town-who-fits'): page.focus(f'{fold} > summary'); page.keyboard.press('Enter')
+    page.focus('#m-who-fits'); page.keyboard.press('Enter')
     page.locator('[data-who=passing]').wait_for(); page.focus('[data-who=passing]'); page.keyboard.press('Enter')
     assert page.evaluate("document.activeElement.dataset.who") == 'passing' and page.get_attribute('[data-who=passing]', 'aria-pressed') == 'true'
     page.focus('#walk > summary'); page.keyboard.press('Enter'); page.wait_for_function("document.querySelector('#wk-names option')")
