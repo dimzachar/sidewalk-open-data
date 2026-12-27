@@ -186,7 +186,7 @@ def test_a_link_opens_heraklion_and_a_street_is_found(visit):
     page.wait_for_function("document.getElementById('ttl').textContent.includes('Heraklion')")
     find(page, 'Κονδυλάκη')
     page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Κονδυλάκη')")
-    page.click('#g-sources > summary')
+    page.click('#g-town > summary'); page.click('#g-sources > summary')
     with page.expect_download() as d: page.click('#csv')
     assert Path(d.value.path()).read_bytes() == (ROOT / 'data/heraklion.csv').read_bytes() and not page.problems
 

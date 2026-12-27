@@ -86,7 +86,7 @@ def test_a_reason_can_be_switched_off_and_a_street_opened(visit):
 def test_a_town_with_only_planned_widths_says_why_it_has_no_list(visit):
     page = ready(visit()); assert page.locator('#no-fix').is_hidden()
     choose(page, 'patras'); page.wait_for_function("location.hash === '#patras'"); ready(page)
-    assert 'only planned widths' in page.inner_text('#no-fix') and page.locator('#m-fix').is_hidden() and not page.problems
+    assert 'Only planned widths' in page.inner_text('#no-fix') and page.locator('#m-fix').is_hidden() and not page.problems
 
 def test_every_town_with_sidewalk_widths_has_the_view_even_before_its_places_are_fetched(tmp_path):
     assert all('fix' in t['views'] for n, t in TOWNS.items() if 'walk' in t['views']) and not [n for n, t in TOWNS.items() if 'walk' not in t['views'] and 'fix' in t['views']]

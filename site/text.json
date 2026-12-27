@@ -388,8 +388,11 @@
   "en": "Points for the better side of the street: no sidewalk 3, under 1.0 m 2, 1.0–1.5 m 1. A stretch with 1.5 m or more on one side scores 0. Each reason adds its points within 150 m in a straight line. A street’s score is the average along the part that could be judged. The points are this map’s own choice, not an official method. A score of 0 does not mean the street meets the 1.50 m rule, because clear passage was not measured.",
   "el": "Βαθμοί για την καλύτερη πλευρά του δρόμου: χωρίς πεζοδρόμιο 3, κάτω από 1,0 μ. 2, 1,0–1,5 μ. 1. Ένα τμήμα με 1,5 μ. ή περισσότερο στη μία πλευρά παίρνει 0. Κάθε λόγος προσθέτει τους βαθμούς του σε απόσταση έως 150 μ. σε ευθεία γραμμή. Η βαθμολογία του δρόμου είναι ο μέσος όρος στο μήκος που μπορούσε να κριθεί. Οι βαθμοί είναι επιλογή αυτού του χάρτη, όχι επίσημη μέθοδος. Βαθμολογία 0 δεν σημαίνει ότι ο δρόμος τηρεί τον κανόνα του 1,50 μ., γιατί η ελεύθερη ζώνη όδευσης δεν μετρήθηκε."},
  "fix.planned": {
-  "en": "There is no “Fix first” list here. The map has only planned widths for this town, and a plan does not show what the sidewalks are like today.",
-  "el": "Εδώ δεν υπάρχει λίστα «Πού πρώτα». Για αυτή την πόλη ο χάρτης έχει μόνο προβλεπόμενα πλάτη, και ένα σχέδιο δεν δείχνει πώς είναι τα πεζοδρόμια σήμερα."},
+  "en": "Only planned widths are known here, not today’s sidewalks, so the map can’t say where a wheelchair fits or what to fix first.",
+  "el": "Εδώ είναι γνωστά μόνο προβλεπόμενα πλάτη, όχι τα σημερινά πεζοδρόμια, γι’ αυτό ο χάρτης δεν μπορεί να πει πού χωράει ένα αμαξίδιο ή τι να φτιαχτεί πρώτα."},
+ "fix.roads": {
+  "en": "Only the width of the road is known here, so the map can’t say where a wheelchair fits or what to fix first.",
+  "el": "Εδώ είναι γνωστό μόνο το πλάτος του οδοστρώματος, γι’ αυτό ο χάρτης δεν μπορεί να πει πού χωράει ένα αμαξίδιο ή τι να φτιαχτεί πρώτα."},
  "fix.points": {
   "en": "Points for the better side of the street, by its width class on this map: {list}. A wider class on one side scores 0.",
   "el": "Βαθμοί για την καλύτερη πλευρά του δρόμου, με βάση την κατηγορία πλάτους της στον χάρτη: {list}. Μια μεγαλύτερη κατηγορία στη μία πλευρά παίρνει 0."},

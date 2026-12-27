@@ -32,6 +32,15 @@ def find(page, street):
     page.press('#town', 'Enter')
     page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=name)
 
+def stretch(page, town, wanted):
+    """Open the first stretch of a town for which wanted(its row in the dataset) holds, by its link. find() opens the narrowest stretch of a street instead.
+    The page starts again, on its first view. Not for a town with districts or with its street names in a file of their own."""
+    import town_files
+    rows = json.loads((ROOT / f"data/{town_files.towns(ROOT / 'data')[town].get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']
+    f = next(f for f in rows if f['properties']['settlement'] == town and wanted(f['properties'])); (a, b), (c, d) = f['geometry']['coordinates'][0], f['geometry']['coordinates'][-1]
+    page.goto('about:blank'); page.goto(f"{page.site}#{town}/{f['properties']['id']}/{(b + d) / 2:.5f},{(a + c) / 2:.5f}")
+    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=f['properties']['street_name'])
+
 def street_of(row):
     """The street of a row in a list, as the data writes it. The English page shows it in Latin letters and has the Greek name as its title."""
     b = row.locator('b').first; greek = b.locator('span[title]'); shown = b.inner_text()
@@ -63,8 +72,9 @@ def details(page, says=''):
 
 def views(page):
     """The views the page offers, by the names in the "views" of a town. Ask with <=, as in {'walk', 'fix'} <= views(page), so that a later view breaks nothing.
+    Tools that colour the map their own way, as who-fits.js, stand there too and are left out.
     test_towns.py checks that every town offers exactly the views it has data for."""
-    return set(page.locator('.views button:visible').evaluate_all('v => v.map(b => b.id.slice(2))'))
+    return set(page.locator('.views button:not(.tool):visible').evaluate_all('v => v.map(b => b.id.slice(2))'))
 
 def with_routes(page):
     """The page with Walk, whose script is otherwise fetched when a visitor opens the walking routes."""

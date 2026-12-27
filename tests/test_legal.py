@@ -26,7 +26,7 @@ def test_every_page_links_both_in_its_own_language():
 @pytest.mark.parametrize('locale, lang', [('en-GB', 'en'), ('el-GR', 'el')])
 @pytest.mark.parametrize('town', ['', 'athens-1'])
 def test_the_home_page_and_a_town_show_both_links_without_opening_anything(visit, size, locale, lang, town):
-    page = ready(visit(*size, locale=locale, town=town), False); assert page.locator('.group[open]').count() == 0
+    page = ready(visit(*size, locale=locale, town=town), False); assert page.locator('.group[open]:not(html.start #g-town)').count() == 0
     if not town: page.locator('.spot').first.wait_for()
     for name in L.OPEN:
         link = page.locator(f'#legal a[href="{name}"]'); assert link.is_visible() and link.inner_text() == says(name, lang) and link.bounding_box()['height'] >= 44

@@ -2,17 +2,19 @@
 
    The first line of site/features/<name>.js says where it belongs:
      // {"on": ["town"], "view": "walk", "towns": ["athens"]}
-   on     "problem" for a list of what is wrong in the town: a fold-out under "Problems on this map", which switches the map to the view of the list,
+   on     "map" for a tool that colours the map its own way: a button beside the views, named <name>.map, which shows it in the place of the colours of the view,
+         "problem" for a list of what is wrong in the town: a fold-out under "Problems on this map", which switches the map to the view of the list,
          "town" for anything else as a fold-out under the map, "street" for one under the card of the street, or more than one of these.
          "area" for what is about a neighbourhood that was looked up: a fold-out in the group of the town, there only while its name is on the map. {name} in its title is that name
    view   only for towns that offer this view, such as "walk" for those with sidewalk widths. May be left out
    towns  only for these towns. May be left out
    needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide. May be left out
+   open   true for what an "area" shows at once, without a press. May be left out
    first  true for a tool that comes before the others in its group. May be left out
    Its texts are in site/text/<name>.json. <name>.title names the fold-out under the map or in the list of problems, and <name>.street the one under a street.
 
    The file exports what fills them, for the place it says it is on:
-     export default { problem(box, app) {}, town(box, app) {}, area(box, app) {}, street(box, app) {} };
+     export default { problem(box, app) {}, map(box, app) {}, town(box, app) {}, area(box, app) {}, street(box, app) {} };
    They are called when the visitor opens the fold-out, and again when another town, part, street or language is chosen while it is open.
    box is empty each time. The file and its texts are fetched the first time, so nobody downloads a feature they do not open.
    A list of problems can also have count(app), which gives the number of its streets, shown beside its title. With 0 the list is left out in this town.
@@ -58,15 +60,26 @@ const Features = (() => {
       e.innerHTML = '<summary><span></span><b class="n"></b></summary><div></div>';
       document.getElementById(`features-${on}`).append(e);
       const fold = { name, on, e, feature, marks: null };
-      e.ontoggle = () => fill(fold);
+      if (on === 'map') {
+        const b = (fold.b = document.createElement('button')); b.id = `m-${name}`; b.className = 'tool'; b.ariaPressed = 'false';
+        document.getElementById('m-walk').after(b);
+        b.onclick = () => { e.open = true; };
+        b.parentNode.addEventListener('click', x => { if (x.target.closest('button') && x.target !== b) e.open = false; });
+      }
+      e.ontoggle = () => { if (fold.b) mark(fold); fill(fold); };
       folds.push(fold);
     }
 
+    function mark({ b, e }) {
+      b.ariaPressed = String(e.open); document.getElementById(`m-${page.mode()}`)?.setAttribute('aria-pressed', !e.open);
+      if (e.open) Folds.bring(e);
+    }
     async function fill(fold) {
       const { name, on, e, feature } = fold, at = now[on];
       fold.marks?.remove();
-      e.querySelector('span').innerHTML = T(`${name}.${on === 'street' ? 'street' : 'title'}`, { name: at?.place?.name });
+      e.querySelector('span').innerHTML = T(`${name}.${{ street: 'street', map: 'map' }[on] || 'title'}`, { name: at?.place?.name });
       e.hidden = !at || (feature.towns && !feature.towns.includes(at.town)) || (feature.view && !towns[at.town].views.includes(feature.view)) || (feature.needs === 'narrow' && !narrow(at.street)) || false;
+      if (fold.b) { fold.b.innerHTML = T(`${name}.map`); fold.b.hidden = e.hidden; if (e.hidden) e.open = false; }
       // a box and marks of its own for each call: what an earlier one still adds is not on the page any more
       const box = document.createElement('div'), marks = (fold.marks = L.layerGroup());
       e.lastElementChild.replaceWith(box);
@@ -84,13 +97,18 @@ const Features = (() => {
     // a street of another town is chosen before that town is open, and then has to wait for it
     const street = p => open('street', p && now.town?.town === p.settlement ? { ...now.town, street: p } : null);
     // a neighbourhood, or nothing when its name leaves the map
-    const area = place => (now.area || place) && open('area', place ? { ...now.town, place } : null);
+    const area = place => {
+      if (place && place.at !== now.area?.place.at) for (const f of folds) if (f.feature.open) f.e.open = true;
+      if (now.area || place) open('area', place ? { ...now.town, place } : null);
+    };
     let chosen;
     // the numbers beside the lists of problems, for problems.js
     const counters = Object.fromEntries(folds.filter(f => f.on === 'problem').map(({ name, e }) => [e.id, async () => (await script(name)).count?.({ ...tools, ...now.problem, map }) ?? null]));
     return {
       counters, area,
-      town(at) { open('problem', at); open('town', at); if (chosen?.settlement === at.town) street(chosen); },
+      // the file of a feature with the page's tools, for what the page itself asks of it. Its texts are there too
+      async use(name) { const file = await load(name, get); return { file, tools }; },
+      town(at) { for (const on of ['problem', 'map', 'town']) open(on, at); if (chosen?.settlement === at.town) street(chosen); },
       street(p) { chosen = p; street(p); },
       relabel: () => folds.forEach(fill),
     };
