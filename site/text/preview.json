@@ -61,5 +61,17 @@
   "el": "Άγνωστο ή πεζόδρομος"},
  "preview.picture.key.no_width": {
   "en": "No clear width",
-  "el": "Χωρίς σαφές πλάτος"}
+  "el": "Χωρίς σαφές πλάτος"},
+ "preview.area.say": {
+  "en": "of the sidewalks within {r} m are {w} or missing",
+  "el": "από τα πεζοδρόμια σε ακτίνα {r} μ. είναι {w} ή λείπουν"},
+ "preview.area.say_only": {
+  "en": "of the sidewalks within {r} m are {w}",
+  "el": "από τα πεζοδρόμια σε ακτίνα {r} μ. είναι {w}"},
+ "preview.area.note": {
+  "en": "Counted in the circle of {r} m, which is no official border. Known: {read} of {all} km of streets, without pedestrian streets and steps. Total widths, not clear passage.",
+  "el": "Μετρά ο κύκλος των {r} μ., που δεν είναι επίσημο όριο. Γνωστά: {read} από {all} χλμ. δρόμων, χωρίς πεζοδρόμους και σκαλοπάτια. Συνολικά πλάτη, όχι ελεύθερη ζώνη όδευσης."},
+ "preview.area.osm": {
+  "en": "Neighbourhood: © OpenStreetMap.",
+  "el": "Γειτονιά: © OpenStreetMap."}
 }

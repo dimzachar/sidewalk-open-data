@@ -38,9 +38,10 @@ export default {
     L.circle([place.at[1], place.at[0]], { radius: RADIUS, interactive: false, fill: false, color: getComputedStyle(document.documentElement).getPropertyValue('--ink'), weight: 2, dashArray: '6 6' }).addTo(marks);
 
     const share = m => { const v = (100 * m) / F.read; return m && v < 1 ? T('around-here.under_1') : `${num(Math.round(v))}%`; };
-    // a class such as "≤0.6", or "0.65-1.5" where the next one begins above 1.5, has its end in it
-    const w = num(Math.max(...narrow.map(end)), 1), reach = classes.some(c => c[0] === '≤') ? 'up_to' : all.some(p => p.outline_sidewalk_left_width_m != null || p.basemap_sidewalk_left_m != null) ? 'usually' : 'under';
-    const limit = { up_to: T('around-here.up_to', { w }), usually: T('around-here.usually', { w }), under: T('around-here.under', { w }) }[reach], missing = classes.includes('none');
+    // "up to" where a sidewalk exactly as wide as the limit counts, as the headline of the town says it.
+    // A class such as "≤0.6", or "0.65-1.5" where the next one begins above 1.5, has its end in it
+    const w = num(Math.max(...narrow.map(end)), 1), upto = classes.some(c => c[0] === '≤') || /or less/.test(TEXT[`headline.${town}`]?.en), reach = upto ? 'up_to' : all.some(p => p.outline_sidewalk_left_width_m != null || p.basemap_sidewalk_left_m != null) ? 'usually' : 'under';
+    const limit = { up_to: T('around-here.up_to', { w }), usually: T('around-here.usually', { w }), under: T('around-here.under', { w }) }[reach], missing = [...rows, ...more].some(p => walks(p).includes('none')); // some sources, as that of Kos, never say that there is no sidewalk
     const enough = F.read >= SURE && F.read >= HALF * F.all;
     const figures = !enough ? `<div class="un">${T('around-here.few')}</div>`
       : `<p style="font-size:18px;line-height:1.4">${T(missing ? 'around-here.share' : 'around-here.share_only', { n: `<b>${share(F.bad)}</b>`, w: limit })}</p>${missing ? `<p>${T('around-here.none', { n: `<b>${share(F.none)}</b>` })}</p>` : ''}`;
