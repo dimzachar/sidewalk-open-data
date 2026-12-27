@@ -41,7 +41,7 @@ def measure(stretches):
 
 def why_not(m, area, own):
     """Why a town is in no ranking whatever the limit: the key of a text, or None."""
-    if not m['read']: return 'drawing' if m['other'] else 'roads' if m['roads'] else 'planned'
+    if not m['read']: return 'drawing' if m['other'] else 'roads' if m['roads'] else 'own' if own else 'planned'
     if own: return 'own'
     if area not in AREAS: return 'part'
     if m['read'] / 2000 < LEAST: return 'little'

@@ -1,5 +1,5 @@
 """Corfu town: the only widths are between property lines. They are never shown as planned, or as a road or a sidewalk."""
-import csv, json, sys
+import csv, json, re, sys
 from pathlib import Path
 import pytest
 import town_files
@@ -36,6 +36,16 @@ def test_the_open_data_does_not_call_it_planned():
     assert len(found) == sum(p[WIDTH] is not None for p in ROWS)
     assert {(w['part'], w['state'], w['kind']) for w in found} == {('street', 'existing', 'property_lines')}
     assert {s['road'] for s in out} | {s['planned'] for s in out} | {s['sidewalk_left'] for s in out} == {'unknown', 'not applicable'}      # no sidewalk is expected on a pedestrian street
+
+def test_links_and_the_town_comparison_never_call_its_property_lines_a_plan():
+    pages = [ROOT / '_site/corfu.html', *(ROOT / '_site/corfu').glob('*.html')]; assert len(pages) > 5
+    for page in pages:
+        text = page.read_text(encoding='utf8')
+        assert 'ανάμεσα στα όρια των ιδιοκτησιών' in text and not re.search('σχέδιο πόλης|Προβλεπόμενα|[Pp]lanned|city plan', text), page.name
+    page = (ROOT / '_site/compare.html').read_text(encoding='utf8')
+    for lang, says in (('en', 'between property lines'), ('el', 'όρια των ιδιοκτησιών')):
+        assert says in re.search(rf'<dd data-town="corfu">([^<]*{says[:5]}[^<]*)', page.split(f'<main lang="{lang}"')[1])[1]
+        assert '#corfu' not in re.search(rf'id="planned-{lang}">(.*?)</p>', page)[1]
 
 def open_corfu(page):
     choose(page, 'corfu'); page.wait_for_function("/Corfu|Κέρκυρας/.test(document.getElementById('ttl').textContent)")
