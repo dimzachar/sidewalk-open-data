@@ -16,7 +16,7 @@ function find({ rows, sides, onFoot }) {
 export default {
   count: app => find(app).streets.length,
   problem(box, app) {
-    const { town, part, sides, open, map, marks, thick, T, num, spell } = app;
+    const { town, part, sides, open, map, marks, thick, keep, T, num, spell } = app;
     if (place !== (place = `${town} ${part}`)) all = false;
     const { read, found, streets } = find(app), km = r => num(metres(r) / 1000, 1), m = v => T('m', { w: num(Math.round(v)) }), shown = streets.slice(0, all ? MOST : FIRST);
 
@@ -32,6 +32,7 @@ export default {
     box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(longest(shown[i].on), 1)));
     const button = box.querySelector('.more');
     if (button) button.onclick = () => { all = !all; marks.clearLayers(); this.problem(box, app); box.querySelector('.more').focus(); };
+    if (button && all) keep(button, streets.length, 'wide-road', () => streets.map((o, i) => ({ name: o.name, p: longest(o.on), html: row(o, i) })));
 
     // the streets are shaded from below, so that the colours of the sidewalks stay as they are
     if (!map.getPane('wide-road')) {
