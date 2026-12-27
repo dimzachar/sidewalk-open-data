@@ -23,6 +23,7 @@ export default defineConfig({
 				"!/pictures/*",
 				"!/embed/*",
 				"!/homes/*",
+				"!/duel/*",
 				"!/kept/*",
 				"!/icons/*",
 				"!/favicon.ico",

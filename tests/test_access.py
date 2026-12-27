@@ -36,7 +36,7 @@ def test_the_checker_finds_nothing_on_the_map_page(visit, town, locale, scheme):
     check(page, ['#keys'] if town else ['.spot']); assert not page.problems
 
 @pytest.mark.parametrize('locale, scheme', [('el-GR', 'light'), ('en-GB', 'dark')])
-@pytest.mark.parametrize('path', ['compare', 'stops', 'schools', 'health', 'homes', 'terms', 'privacy', 'coverage', 'space', 'data', 'news', 'athens-districts'])
+@pytest.mark.parametrize('path', ['compare', 'stops', 'schools', 'health', 'homes', 'duel', 'terms', 'privacy', 'coverage', 'space', 'data', 'news', 'athens-districts'])
 def test_the_checker_finds_nothing_on_the_other_pages(visit, path, locale, scheme):
     page = visit(390, 844, locale=locale); page.emulate_media(color_scheme=scheme); page.goto(page.site + path); page.wait_for_load_state('networkidle')
     page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)"); check(page)

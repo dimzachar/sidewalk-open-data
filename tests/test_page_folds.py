@@ -4,7 +4,7 @@ import pytest
 import town_files
 
 ROOT = Path(__file__).parent.parent
-PAGES = ['stops', 'schools', 'health', 'homes', 'compare', 'space', 'coverage', 'athens-districts', 'data', 'news', 'terms', 'privacy']
+PAGES = ['stops', 'schools', 'health', 'homes', 'duel', 'compare', 'space', 'coverage', 'athens-districts', 'data', 'news', 'terms', 'privacy']
 CHOICES = "[...document.querySelectorAll('main:not([hidden]) :is(a, button, input, summary)')].filter(e => e.checkVisibility()).length"
 
 @pytest.mark.parametrize('name', PAGES)
