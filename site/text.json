@@ -24,8 +24,8 @@
   "en": "{w} km",
   "el": "{w} χλμ."},
  "area": {
-  "en": "Town or street",
-  "el": "Πόλη ή δρόμος"},
+  "en": "Town, street, school or hospital",
+  "el": "Πόλη, δρόμος, σχολείο ή νοσοκομείο"},
  "town.map": {
   "en": "Map of Greece",
   "el": "Χάρτης Ελλάδας"},
@@ -54,8 +54,8 @@
   "en": "{n} towns, zoom in: {names}",
   "el": "{n} πόλεις, μεγέθυνση: {names}"},
  "town.none": {
-  "en": "No town or street with that name is on the map.",
-  "el": "Δεν υπάρχει πόλη ή δρόμος με αυτό το όνομα στον χάρτη."},
+  "en": "No town, street, school or health service with that name is on the map.",
+  "el": "Δεν υπάρχει πόλη, δρόμος, σχολείο ή υπηρεσία υγείας με αυτό το όνομα στον χάρτη."},
  "part": {
   "en": "District",
   "el": "Δημοτική κοινότητα"},

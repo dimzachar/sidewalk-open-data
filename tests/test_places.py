@@ -1,0 +1,63 @@
+"""Finding a school or a health service by typing its name in the search box."""
+import json
+from pathlib import Path
+import pytest
+import build_health, town_files
+from conftest import find
+from test_find import look
+from test_map import TEXT, english, ready
+
+ROOT = Path(__file__).parent.parent
+DATA = json.loads((ROOT / '_site/named-places.json').read_text(encoding='utf8'))
+TOWNS = town_files.towns(ROOT / 'data')
+places = lambda page: page.evaluate("[...document.querySelectorAll('#town-list li[data-place]')].map(e => [e.dataset.place, e.dataset.in])")
+
+def typed(page, text): look(page, text); return places(page)
+
+def test_every_place_is_in_the_source_and_beside_a_street_of_its_town():
+    streets = {f['properties']['id']: f['properties'] for file in {t.get('file', 'segments') for t in TOWNS.values()} for f in json.loads((ROOT / f'data/{file}.geojson').read_text(encoding='utf8'))['features']}
+    source = [p for f in (ROOT / 'data/places').glob('*.json') for p in json.loads(f.read_text(encoding='utf8'))['places']] + json.loads((ROOT / 'data/places.json').read_text(encoding='utf8'))
+    names = {(p['kind'], p['name']) for p in source}; doctors = {p['name'] for p in source if p.get('osm') in build_health.PRACTICES}
+    assert len(DATA['named']) > 800
+    for name, kind, at, lon, lat, street, far in DATA['named']:
+        town, *part = DATA['places'][at]; p = streets[street]
+        assert all((DATA['kinds'][kind], n) in names for n in [name]) or ', ' in name, name
+        assert p['settlement'] == town and 0 <= far <= 100 and (not part or p['district'] == part[0]), name
+    assert not doctors & {p[0] for p in DATA['named']} and len({(p[0], p[3], p[4]) for p in DATA['named']}) == len(DATA['named'])
+
+@pytest.mark.parametrize('text, place, town', [
+    ('Ευαγγελισμός', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"', 'athens'), ('evangelismos hospital', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"', 'athens'),
+    ('74 δημοτικό Αθήνα', '74ο Δημοτικό Σχολείο Αθηνών', 'athens'), ('74th primary school athens', '74ο Δημοτικό Σχολείο Αθηνών', 'athens'),
+    ('5ο νηπιαγωγείο Άγιος Νικόλαος', '5ο ΝΗΠΙΑΓΩΓΕΙΟ', 'agios-nikolaos')])
+def test_a_place_is_found_however_it_is_typed(visit, text, place, town):
+    page = ready(visit(town='')); assert typed(page, text)[0] == [place, town] and not page.problems
+
+def test_a_number_must_be_the_same(visit):
+    page = ready(visit(town='')); got = typed(page, '7 δημοτικό')
+    assert got and all('7' in ''.join(c if c.isdigit() else ' ' for c in name).split() for name, _ in got)
+
+def test_a_street_still_comes_first(visit):
+    page = ready(visit(town='')); kinds = lambda: page.evaluate("[...document.querySelectorAll('#town-list li')].map(e => 'place' in e.dataset)")
+    look(page, 'Αλεξάνδρα'); first = kinds(); assert not any(first[:4]) and 1 <= sum(first) <= 3
+    look(page, 'σχολείο'); assert kinds()[0] and sum(kinds()) == 10 and TEXT['spot.more']['en'].split('{')[0] in page.inner_text('#town-none')
+    assert typed(page, 'Ερμού') == [] and not page.problems
+
+@pytest.mark.parametrize('size', [(360, 780), (1280, 800)])
+def test_choosing_a_place_marks_it_and_opens_the_nearest_street(visit, size):
+    page = ready(visit(*size, locale='el-GR', town='')); look(page, 'Ευαγγελισμός')
+    assert not english(page) and page.evaluate('document.documentElement.scrollWidth') <= size[0]
+    page.press('#town', 'Enter'); page.locator('#near-note').wait_for()
+    row = next(p for p in DATA['named'] if 'Ευαγγελισμός' in p[0])
+    assert 'Ευαγγελισμός' in page.inner_text('#near-note') and 'Ευαγγελισμός' in page.inner_text('.at-place') and page.locator('.you').count() == 1
+    assert page.get_attribute('#town', 'data-town') == 'athens' and page.input_value('#part') == DATA['places'][row[2]][1]
+    street = next(f['properties']['street_name'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'] if f['properties']['id'] == row[5])
+    assert page.inner_text('#card h3') == street and '#athens-' in page.url
+    find(page, 'Ερμού'); assert page.locator('.you').count() == 0 and page.locator('#near-note').count() == 0      # it does not stay beside another street
+    assert not page.problems
+
+def test_streets_are_found_when_the_places_do_not_load(visit):
+    page = ready(visit(block='named-places.json')); assert look(page, 'Ερμού') and typed(page, 'Ευαγγελισμός') == []
+
+def test_a_place_that_was_found_is_not_counted_as_looked_for_in_vain(visit):
+    page = ready(visit(town='')); sent = []; page.on('request', lambda r: sent.append(r.url) if 'api/miss' in r.url else None)
+    assert typed(page, 'Ευαγγελισμός'); page.wait_for_timeout(2500); page.locator('#ttl').click(); assert sent == []
