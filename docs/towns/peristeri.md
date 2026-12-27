@@ -20,6 +20,8 @@ cat <bundle> missing.pem > with-missing.pem
 CURL_CA_BUNDLE=with-missing.pem python scripts/build_city_plan.py peristeri <cache_dir> data
 ```
 
+The nightly checks cannot open the layer for the same reason, so `unchecked` in `data/towns/peristeri.json` says so. Take it out when `curl` opens the layer without help.
+
 ## Terms
 
 The map server states no reuse terms. Only the widths are used, with credit to the Municipality of Peristeri. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.

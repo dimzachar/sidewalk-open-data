@@ -105,7 +105,7 @@ for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'footpaths.ge
 for name, x in (('towns.json', towns), ('published_widths.json', town_files.published(DATA))):
     with open(f'{OUT}/{name}', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.json'), 'w') as f:
-    json.dump(town_files.pages(DATA), f)      # what the nightly checks open
+    json.dump({'pages': town_files.pages(DATA), 'unchecked': town_files.unchecked(DATA)}, f)      # what the nightly checks open
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
 greece=town_files.municipalities(DATA)
