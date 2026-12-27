@@ -343,6 +343,8 @@ In every other town with sidewalk widths, `site/priority.js` works the same scor
 - The towns that `/schools` leaves out for their terms have no schools and health services in the report either.
 - Athens has a report for the open district and one for the whole municipality.
 - It gives no costs and never says that a sidewalk can be made wider.
+- `/<town>?report` opens the town with the report unfolded and its button in view, with `part=` and `lang=el` as in other links.
+- For planned widths, the report and "Narrowest planned streets" leave out pedestrian streets and steps, and the colours of the map count them. Both say so, with the figure of the colours.
 - The QR code leads to the town at the address in `data/site.json`, so `/<town>?part=&lang=` must keep its form.
 
 A town with a file of its own gets its summary by itself (`site/brief.js`), from its widths and from `open_data` in `data/towns/<town>.json`:

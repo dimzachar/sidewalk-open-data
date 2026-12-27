@@ -28,7 +28,7 @@ def test_every_town_has_planned_widths_and_none_of_today(town):
     assert WIDTH in filled and not [key for key in filled if key.startswith('survey')] and planned(town)[1]
 
 def test_every_text_with_a_width_says_that_it_is_planned():
-    for key in ('title', 'planned', 'intro', 'count', 'row', 'list', 'unknown'):
+    for key in ('title', 'planned', 'intro', 'count', 'on_foot', 'row', 'list', 'unknown'):
         said = TEXT[f'narrow-plan.{key}']
         assert 'plan' in said['en'].lower() and re.search('σχέδιο|προβλεπ|προβλέπ', said['el'].lower()), key
 

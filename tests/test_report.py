@@ -4,6 +4,7 @@ from pathlib import Path
 import pymupdf
 import pytest
 from PIL import Image
+from playwright.sync_api import expect
 import town_files, zxingcpp
 from address import SITE as ADDRESS
 from conftest import choose
@@ -52,6 +53,16 @@ def test_every_figure_and_list_is_the_one_on_the_site(visit, town, locale):
         if part: assert here == page.evaluate("async ([kind, town, part]) => (await (await fetch(`${town}-${kind}-beside.json`)).json()).rows.filter(o => o.part === part).length", [kind, name, part[1:]])
     assert not page.problems
 
+def test_the_whole_of_athens_fits_on_four_pages_in_greek(visit): assert len(report(visit(town='athens-1', locale='el-GR'), '#sum-all')) <= 4
+
+@pytest.mark.parametrize('ask, town, title', [('rafina?report', 'rafina', 'Report to quote or print'), ('athens?part=2&report=1&lang=el', 'athens-2', 'Αναφορά')])
+@pytest.mark.parametrize('size', [(390, 800), (1300, 800)])
+def test_a_link_opens_the_report_with_its_button_in_view(visit, ask, town, title, size):
+    page = visit(*size); page.goto('about:blank'); page.goto(page.site + ask); page.wait_for_selector('#sum-print:focus'); page.wait_for_load_state('networkidle')
+    assert page.url.endswith('#' + town) and title in page.inner_text('#sum summary') and page.inner_text('#sum-text').strip()
+    expect(page.locator('#sum-print')).to_be_in_viewport(); assert not page.problems
+    page.evaluate('() => { window.asked = 0; window.print = () => { window.asked++; }; }'); page.keyboard.press('Enter'); page.wait_for_function('window.asked === 1', timeout=60000)
+
 def test_the_whole_of_athens_has_its_own_figures_and_streets(visit):
     page = ready(visit(town='athens-3')); assert len(report(page, '#sum-all')) <= 4
     paper = page.evaluate("document.getElementById('paper').textContent"); share = re.search(r'\d+%', page.inner_text('#figure'))[0]
@@ -78,6 +89,8 @@ def test_every_town_fits_on_four_pages_and_says_what_it_does_not_know(visit, loc
         pdf = report(page); assert 1 <= len(pdf) <= 4, (town, len(pdf)); assert [round(v / 72 * 25.4) for v in pdf[0].rect[2:]] == [210, 297]
         paper = flat(page.evaluate("document.getElementById('paper').textContent")); assert not re.search(r'undefined|null|NaN|\{\w+\}|μ\.\.', paper), town
         assert flat(TEXT['council.not_said'][lang]) in paper and flat(re.sub('<.*?>', '', page.locator('#credits').text_content())) in paper, town
+        if section(page, 'plan').count():       # what the colours of the map count is said beside the figure without pedestrian streets and steps
+            figure = flat(page.locator('#keys .k b+b').first.text_content()).split(' ')[0]; assert figure in re.findall(r'\d+[.,]\d', text(section(page, 'plan').locator('p.s').first)), (town, figure)
         if lang == 'en': assert 'Municipality of Agios Nikolaos' not in paper or town in ('agios-nikolaos', 'elounda'), town      # the source of another town
         if town in WALKED: assert ('no street here is shown to meet the rule' if lang == 'en' else 'για κανέναν δρόμο εδώ δεν προκύπτει ότι τηρεί τον κανόνα') in paper.replace('Άρα', ''), town
         if lang == 'el': assert not re.findall(r'\b(?:the|of|km|road|sidewalk|unknown|widths)\b', re.sub(r'(?:https?://|sidewalk-map)\S+', '', paper)), town
