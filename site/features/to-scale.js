@@ -28,7 +28,7 @@ export function verdict(w, least, need) {
 }
 
 // ---- those who walk, seen from the front. Drawn in metres, with the feet at 0
-function person(c, C) {
+export function person(c, C) {
   c.beginPath(); c.arc(0, -1.57, 0.13, 0, 7); c.fill();
   c.beginPath(); c.roundRect(-0.2, -1.4, 0.4, 0.66, 0.12); c.fill();
   c.lineWidth = 0.1; c.beginPath();
@@ -38,7 +38,7 @@ function person(c, C) {
   for (const s of [-1, 1]) { c.moveTo(s * 0.1, -0.8); c.lineTo(s * 0.1, -0.08); }
   c.stroke();
 }
-function wheelchair(c, C) {
+export function wheelchair(c, C) {
   c.beginPath(); c.arc(0, -1.22, 0.13, 0, 7); c.fill();
   c.beginPath(); c.roundRect(-0.2, -1.05, 0.4, 0.56, 0.12); c.fill();
   c.lineWidth = 0.09; c.beginPath();
