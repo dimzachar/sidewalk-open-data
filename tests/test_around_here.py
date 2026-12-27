@@ -67,3 +67,7 @@ def test_it_is_there_only_for_a_neighbourhood_and_off_the_first_screen(visit):
     choose(page, 'lamia'); page.wait_for_function("document.getElementById('town').dataset.town == 'lamia'"); assert page.locator(FOLD).evaluate('e => e.hidden'); page.locator('.at-place').wait_for(state='detached')
     planned = next(a for a in AREAS if a['town'] == 'heraklion'); page = ready(visit(town=address(planned)), False); page.locator('.at-place').wait_for()
     assert page.locator(FOLD).evaluate('e => e.hidden') and not page.problems      # its sidewalks today are unknown
+
+def test_a_source_that_never_says_missing_is_not_quoted_as_saying_so(visit):
+    a = next(a for a in AREAS if a['town'] == 'kos' and around(a, 1.5)[1] >= 1); text = fold(ready(visit(town=address(a)), False))
+    assert 'under 1.5 m wide.' in text and 'or missing' not in text and 'no sidewalk at all' not in text and 'does not mark where a sidewalk is missing' in text

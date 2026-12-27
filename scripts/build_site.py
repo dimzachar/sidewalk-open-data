@@ -135,6 +135,7 @@ build_streets.build(DATA, PAGE, OUT)        # the streets as text, for people wh
 import build_to_school;build_to_school.build(DATA,OUT,towns)        # the schools for the walking routes, which /schools links to
 import build_places;build_places.build(DATA,OUT,towns)        # the schools and health services that the search box finds by name
 import build_neighbourhoods;build_neighbourhoods.build(DATA,OUT,towns,T)        # the neighbourhoods that the search box finds by name
+import build_area_pages;build_area_pages.build(DATA,PAGE,OUT,SITE,T,preview,pictures)        # an address and a picture for each of them, to send to people
 import build_schools,build_stops;build_stops.build(DATA, PAGE, OUT);build_schools.build(DATA, PAGE, OUT)        # the pages of the bus stops and schools with narrow or missing sidewalks
 build_health.build(DATA, PAGE, OUT)        # the same page for hospitals, health centres and similar services
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
