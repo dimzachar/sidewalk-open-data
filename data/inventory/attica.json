@@ -888,13 +888,11 @@
    }
   ],
   "looked_at": [
-   "own GIS site: OpenStreetMap viewer only",
-   "tried again 2026-12-27: vvv.gov.gr answers and links the accessibility plan and its own GIS, http://vvv.geopolisgis.gr/, which is not in the allowed hosts"
+   "own GIS site: https://vvv.geopolisgis.gr has legal city blocks (layer_ot_voula, _varh, _vouliagmenh) and building lines of Voula, no sidewalk layer",
+   "tried again 2026-12-27: vvv.gov.gr answers and links the accessibility plan and its own GIS, http://vvv.geopolisgis.gr/, which is not in the allowed hosts",
+   "opened 2026-12-27: the map server behind its GIS, geoserver.geopolisgis.gr, answers. Its layer of the streets of Voula has an approved width for 1,227 of 1,633 lines; the blocks of Vari and Vouliagmeni are there too"
   ],
-  "needs_host": [
-   "vvv.gov.gr",
-   "vvv.geopolisgis.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-27"
  },
  {
@@ -978,11 +976,10 @@
   ],
   "looked_at": [
    "own GIS site: https://gis.dpapxol.gov.gr: its map server timed out again",
-   "tried again 2026-12-27: services.dpapxol.gov.gr accepts the connection, then its map server answers 504 after 90 seconds, also for one feature; gis.dpapxol.gov.gr is not in the allowed hosts; the robots rules of www.dpapxol.gov.gr refuse the page of the accessibility plan (decision 26/2023)"
+   "tried again 2026-12-27: services.dpapxol.gov.gr accepts the connection, then its map server answers 504 after 90 seconds, also for one feature; gis.dpapxol.gov.gr is not in the allowed hosts; the robots rules of www.dpapxol.gov.gr refuse the page of the accessibility plan (decision 26/2023)",
+   "opened 2026-12-27: gis.dpapxol.gov.gr shows its page and has no map server of its own (404); services.dpapxol.gov.gr answers 504 after 90 seconds again"
   ],
-  "needs_host": [
-   "gis.dpapxol.gov.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-27"
  },
  {

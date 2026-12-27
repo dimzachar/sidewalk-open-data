@@ -464,7 +464,8 @@
    "search: ΣΒΑΚ Δήμου Καρδίτσας ΣΤΑΔΙΟ 2 πλάτη πεζοδρομίων",
    "https://dimoskarditsas.gov.gr/ (three direct tries, the site closed the connection each time)",
    "another try later the same day: no answer",
-   "tried again 2026-12-27: dimoskarditsas.gov.gr closes the connection before the encryption starts, here and for the web reader. A search limited to the site shows stage 4 and the minutes of a consultation, not the stage on existing conditions"
+   "tried again 2026-12-27: dimoskarditsas.gov.gr closes the connection before the encryption starts, here and for the web reader. A search limited to the site shows stage 4 and the minutes of a consultation, not the stage on existing conditions",
+   "www.dimoskarditsas.gov.gr, 2026-12-27: closes the connection after 13 seconds, as without www"
   ],
   "needs_host": [],
   "checked_on": "2026-12-27"

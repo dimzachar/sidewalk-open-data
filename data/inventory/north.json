@@ -690,19 +690,18 @@
     "covers": [],
     "form": "unknown",
     "date": null,
-    "terms": "none found",
-    "checked": "search result only",
-    "note": "Linked from the municipality's own page, which was read. The file itself was not opened."
+    "terms": "Terms of the website: non-commercial use or reproduction is allowed with the source named; any other use needs written permission",
+    "checked": "page read",
+    "note": "A PDF of 248 MB in Box. The robots rules there allow the page of the file and refuse its download address, so it was not downloaded. A person can download it."
    }
   ],
   "looked_at": [
    "own GIS site: page for topographic maps says they are coming soon",
    "https://www.alexandria.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-ston-dimo-aleksandreias/",
-   "tried again 2026-12-27: the municipality's page also links deliverable 2, https://app.box.com/s/21hqvqvvcmnwe47jdtgzl8u21sv8q4lb, and says that both have maps and shapefiles. app.box.com is still not in the allowed hosts"
+   "tried again 2026-12-27: the municipality's page also links deliverable 2, https://app.box.com/s/21hqvqvvcmnwe47jdtgzl8u21sv8q4lb, and says that both have maps and shapefiles. app.box.com is still not in the allowed hosts",
+   "opened 2026-12-27: both Box pages answer; the terms were read at https://www.alexandria.gr/privacy-policy/"
   ],
-  "needs_host": [
-   "app.box.com"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-27"
  },
  {

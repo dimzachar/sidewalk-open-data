@@ -459,7 +459,8 @@
    "own GIS site: https://gis.mwlesvos.gr: error 502 again",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town",
    "gis.mwlesvos.gr, tried several times on 2026-12-26",
-   "tried again 2026-12-27: gis.mwlesvos.gr answers 502 within 4 seconds, also for its first page. www.mwlesvos.gr says that the accessibility plan is on the site, without a link"
+   "tried again 2026-12-27: gis.mwlesvos.gr answers 502 within 4 seconds, also for its first page. www.mwlesvos.gr says that the accessibility plan is on the site, without a link",
+   "www.mwlesvos.gr, 2026-12-27: its search lists only the notice that the accessibility plan is complete, no file; gis.mwlesvos.gr still 502"
   ],
   "needs_host": [],
   "checked_on": "2026-12-27"
@@ -503,7 +504,8 @@
   "looked_at": [
    "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
    "korinthos.gr and newsite.korinthos.gr: both close the connection on every try",
-   "tried again 2026-12-27: korinthos.gr and newsite.korinthos.gr close the connection before the encryption starts, here and for the web reader"
+   "tried again 2026-12-27: korinthos.gr and newsite.korinthos.gr close the connection before the encryption starts, here and for the web reader",
+   "www.korinthos.gr, 2026-12-27: closes the connection after 13 seconds, as without www"
   ],
   "needs_host": [],
   "checked_on": "2026-12-27"
