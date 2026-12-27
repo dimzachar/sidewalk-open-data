@@ -11,11 +11,11 @@ Towns that differ by MARGIN points or less share a place: read again from their 
 """
 import html, json, re
 import page_folds, town_files
+from address import SITE
 from page_folds import fold, folds
 
 LIMITS, LEAST, HALF, MARGIN = (1.5, 1.0), 10, .5, 5
 AREAS = ('whole', 'centre')
-SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 
 def measure(stretches):
     """Metres of street sides: all, read, without a sidewalk, and for each limit those under it and those that a class leaves open."""

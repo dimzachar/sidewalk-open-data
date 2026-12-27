@@ -31,11 +31,11 @@ export default {
 - The function runs when a visitor opens the fold-out, and again when the town, the street or the language changes. The file and its texts are fetched only then, or for the count when the visitor opens the group, so the first download does not grow.
 - The start of `site/features.js` lists what the function gets, such as the stretches, a layer for marks on the map and `open(stretch)`.
 
-The panel stays short on purpose: headline, colours, views, and five groups (`details.group`) that are closed when a town opens. A feature lands in a group or under the card by itself, so never add a paragraph, link or button outside them. `tests/test_panel.py` fails when a town shows more than 180 words or 26 choices, or when the colours do not fit on a phone's first screen. In tests, `ready(page)` opens the groups and `ready(page, False)` leaves the page as visitors find it. No street is chosen at first: `tap(page)` presses one.
+The panel stays short on purpose: headline, colours, views, and five groups (`details.group`) that are closed when a town opens. A feature lands in a group or under the card by itself, so never add a paragraph, link or button outside them. The one exception is the line with the terms and the privacy page at the end, which Dim wants in sight. `tests/test_panel.py` fails when a town shows more than 180 words or 26 choices, or when the colours do not fit on a phone's first screen. In tests, `ready(page)` opens the groups and `ready(page, False)` leaves the page as visitors find it. No street is chosen at first: `tap(page)` presses one.
 
 ## A page beside the map
 
-The pages such as `/stops` and `/compare` open with their answer. Notes on method, sources and long lists go in folds, never away: build them with `fold()` and `folds()` of `scripts/page_folds.py`, and pass the template through `into()`, which adds the look, links into a fold and paper. `tests/test_page_folds.py` limits what a page shows on opening. Add a new page to its list.
+The pages such as `/stops` and `/compare` open with their answer. Notes on method, sources and long lists go in folds, never away: build them with `fold()` and `folds()` of `scripts/page_folds.py`, and pass the template through `into()`, which adds the look, links into a fold and paper. `tests/test_page_folds.py` limits what a page shows on opening. Add a new page to its list. Its Greek edition, `/el/<page>`, is made by the build (`scripts/for_engines.py`): give the page a description whose Greek text has the same key. Write the site's address nowhere: take `SITE` from `scripts/address.py`.
 
 ## What the site keeps
 

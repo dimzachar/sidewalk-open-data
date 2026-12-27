@@ -609,10 +609,11 @@
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.veria.gr/new/files/Svak/Π.1.%20ΠΡΟΕΤΟΙΜΑΣΙΑ%20ΣΒΑΚ%20v.2.pdf (no widths)",
    "search: Βέροια ΣΒΑΚ Π.2 ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων χάρτης veria.gr Svak",
-   "https://www.veria.gr/σβακ-δήμου-βέροιας/ (links the plan's nine files)"
+   "https://www.veria.gr/σβακ-δήμου-βέροιας/ (links the plan's nine files)",
+   "tried again 2026-12-27: every file of the plan under www.veria.gr/new/ asks for a login (401), also those a search still lists; the robots rules of dimosverias.spaints.xyz still refuse"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Pella (Giannitsa)",
@@ -667,10 +668,12 @@
   ],
   "looked_at": [
    "own GIS site: https://gis.oraiokastro.gr: timed out again",
-   "search: Δήμος Ωραιοκάστρου ΣΒΑΚ παραδοτέο στάδιο 2 υφιστάμενη κατάσταση πεζοδρόμια πλάτος oraiokastro.gr"
+   "search: Δήμος Ωραιοκάστρου ΣΒΑΚ παραδοτέο στάδιο 2 υφιστάμενη κατάσταση πεζοδρόμια πλάτος oraiokastro.gr",
+   "tried again 2026-12-27: the page of gis.oraiokastro.gr answers, but the map server behind it gives 504 after 90 seconds, also for one feature",
+   "tried again 2026-12-27: oraiokastro.gr: the accessibility plan is finished (July 2024), but only press releases are published. Its terms of use bar changes and commercial use"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Alexandreia",
@@ -687,19 +690,19 @@
     "covers": [],
     "form": "unknown",
     "date": null,
-    "terms": "none found",
-    "checked": "search result only",
-    "note": "Linked from the municipality's own page, which was read. The file itself was not opened."
+    "terms": "Terms of the website: non-commercial use or reproduction is allowed with the source named; any other use needs written permission",
+    "checked": "page read",
+    "note": "A PDF of 248 MB in Box. The robots rules there allow the page of the file and refuse its download address, so it was not downloaded. A person can download it."
    }
   ],
   "looked_at": [
    "own GIS site: page for topographic maps says they are coming soon",
-   "https://www.alexandria.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-ston-dimo-aleksandreias/"
+   "https://www.alexandria.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-ston-dimo-aleksandreias/",
+   "tried again 2026-12-27: the municipality's page also links deliverable 2, https://app.box.com/s/21hqvqvvcmnwe47jdtgzl8u21sv8q4lb, and says that both have maps and shapefiles. app.box.com is still not in the allowed hosts",
+   "opened 2026-12-27: both Box pages answer; the terms were read at https://www.alexandria.gr/privacy-policy/"
   ],
-  "needs_host": [
-   "app.box.com"
-  ],
-  "checked_on": "2026-12-26"
+  "needs_host": [],
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Edessa",
@@ -724,10 +727,11 @@
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://edessaiki.gr/archives/7793 (no widths)",
-   "search: ΣΒΑΚ Έδεσσα Γιαννιτσά Πέλλα Νάουσα Αλεξάνδρεια Κιλκίς Πολύγυρος παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης"
+   "search: ΣΒΑΚ Έδεσσα Γιαννιτσά Πέλλα Νάουσα Αλεξάνδρεια Κιλκίς Πολύγυρος παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων χάρτης",
+   "tried again 2026-12-27: the robots rules of www.dimosedessas.gov.gr refuse Claude by name, so nothing was opened"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Thessaloniki",

@@ -196,7 +196,7 @@ def draw(job):
         both[lang] = x
         picture(x, map_, scale, C, T, lang, f'{host}/{town}' if len(host) < 24 else host).save(file)
         with open(file, 'rb') as f: version = hashlib.sha256(f.read()).hexdigest()[:8]      # apps keep a picture by its address, so a new one needs a new address
-        told[lang] = {'file': f'pictures/{town}-{lang}.png?v={version}', 'say': x['say'], 'band': x['band'], 'alt': ' '.join(f"{v.rstrip('.')}." for v in (x['name'], x['band'], x['say'], x['note'], x['credit']) if v)}
+        told[lang] = {'file': f'pictures/{town}-{lang}.png?v={version}', 'say': x['say'], 'band': x['band'], 'note': x['note'], 'alt': ' '.join(f"{v.rstrip('.')}." for v in (x['name'], x['band'], x['say'], x['note'], x['credit']) if v)}
     with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
     build_embed.save(out, town, t, m['lines'], extent(m['lines']), both, C, about, sources)      # the same figure and colours, for other sites
     return town, told['el']
@@ -210,5 +210,5 @@ def build(data, page, out, site):
     with multiprocessing.get_context('fork').Pool() as pool: return dict(pool.imap_unordered(draw, jobs))
 
 if __name__ == '__main__':
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_site.py'), encoding='utf8') as f: site = re.search(r"^SITE='([^']+)'", f.read(), re.M)[1]
-    build(*sys.argv[1:4], site)
+    from address import SITE
+    build(*sys.argv[1:4], SITE)

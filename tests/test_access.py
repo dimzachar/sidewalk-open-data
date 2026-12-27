@@ -1,10 +1,16 @@
 """The map without a mouse, without sight and with an enlarged page. The measure is WCAG 2.2 AA. The tables of streets are in test_streets.py.
 A checker finds only a part of what can go wrong, and none of this replaces somebody who uses a screen reader."""
+import re
+from itertools import combinations
+from pathlib import Path
 import pytest
 from conftest import choose, find
 from test_map import colours, ready, TEXT
 from test_streets import AXE
 
+# how the colours of a screen look with red-green (two kinds) and blue-yellow colour blindness, after Machado and others, 2009
+SIGHT = {'usual': ((1, 0, 0), (0, 1, 0), (0, 0, 1)), 'no red': ((.152286, 1.052583, -.204868), (.114503, .786281, .099216), (-.003882, -.048116, 1.051998)),
+         'no green': ((.367322, .860646, -.227968), (.280085, .672501, .047413), (-.01182, .04294, .968881)), 'no blue': ((1.255528, -.076749, -.178779), (-.078411, .930809, .147602), (.004733, .691367, .3039))}
 RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
 FOCUS = "() => { const e = document.activeElement; return e.id || e.tagName }"
 # whether the middle of what has the focus can be seen, or lies under the map
@@ -27,7 +33,7 @@ def test_the_checker_finds_nothing_on_the_map_page(visit, town, locale, scheme):
         page.click('#walk > summary'); page.wait_for_function("document.querySelector('#wk-names option')")
         page.evaluate("document.querySelector('#feature-town-who-fits').open = true"); page.locator('[data-who]').first.wait_for()
         find(page, 'Ακαδημίας' if town == 'athens-1' else '28ης Οκτωβρίου')
-    check(page, ['#card .t', '#keys'] if town else ['.spot']); assert not page.problems
+    check(page, ['#keys'] if town else ['.spot']); assert not page.problems
 
 @pytest.mark.parametrize('locale, scheme', [('el-GR', 'light'), ('en-GB', 'dark')])
 @pytest.mark.parametrize('path', ['compare', 'stops', 'schools', 'health', 'terms', 'privacy', 'coverage', 'space', 'data', 'news', 'athens-districts'])
@@ -96,3 +102,21 @@ def test_a_list_shown_in_full_keeps_the_focus(visit):
     assert focus(page) == 'more' and page.locator('#rank .rk').count() > 12
     fold = page.locator('#find-ends'); fold.locator('summary').click(); more = fold.locator('.more'); more.wait_for(); more.focus(); page.keyboard.press('Enter')
     assert page.evaluate("document.activeElement.matches('#find-ends .more')") and not page.problems
+
+@pytest.mark.parametrize('scheme', [0, 1], ids=['light', 'dark'])
+def test_colour_blind_visitors_can_tell_the_colours_of_the_map_apart(scheme):
+    style = (Path(__file__).parent.parent / 'site/index.html').read_text(encoding='utf8')
+    colours = {n: c[scheme] for n, *c in re.findall(r'--(\w+):light-dark\((#\w{6}),(#\w{6})\)', style)}
+    times = lambda rows, v: [sum(a * b for a, b in zip(r, v)) for r in rows]
+    def light(name):
+        c = [int(colours[name][i:i + 2], 16) / 255 for i in (1, 3, 5)]; return [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c]
+    def lab(v):
+        xyz = times(((.4124, .3576, .1805), (.2126, .7152, .0722), (.0193, .1192, .9505)), [min(1, max(0, x)) for x in v])
+        x, y, z = [t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116 for t in (xyz[0] / .9505, xyz[1], xyz[2] / 1.089)]; return 116 * y - 16, 500 * (x - y), 200 * (y - z)
+    bright = lambda name: times(((.2126, .7152, .0722),), light(name))[0] + .05
+    shown = ('w0', 'w1', 'w2', 'w3', 'w4', 'ped')
+    for n in shown: assert max(bright(n), bright('land')) / min(bright(n), bright('land')) >= 3, n
+    for sight, rows in SIGHT.items():      # under about 10 two thin lines look the same. The older colours had pairs at 3 and 9
+        for a, b in combinations((*shown, 'unknown'), 2):
+            far = sum((x - y) ** 2 for x, y in zip(lab(times(rows, light(a))), lab(times(rows, light(b))))) ** .5
+            assert far >= (16 if sight == 'no blue' else 23), (sight, a, b, far)

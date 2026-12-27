@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-t="title"></title>
-<meta name="description" data-t-content="description">
+<title data-t="search.title"></title>
+<meta name="description" data-t-content="search.description">
 <script>
 // Starts fetching the town at once, while the rest of the page is still on its way. scripts/build_site.py puts the towns here.
 // LINK is the town in the address, or else the one this browser opened last. With neither, the page starts on the map of Greece.
@@ -16,7 +16,7 @@ const filesOf=(a,n)=>{const t=TOWNS[a];return t.file?{rows:t.file+(n?'-'+n:'')+'
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
 :root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#12303c);--land:light-dark(#fbfbf2,#0d1c24);--bld:light-dark(#e6e2d3,#1d333d);--ink:light-dark(#13242e,#eaf2f0);--soft:light-dark(#4d5f69,#a5b8bf);--line:light-dark(#cfd3c8,#2b434e);
---w0:light-dark(#8c1430,#ff5a4d);--w1:light-dark(#d6127e,#ee9cf0);--w2:light-dark(#d98324,#f5b45f);--w3:light-dark(#1f8fc4,#6cc4f0);--w4:light-dark(#1b3fa0,#9db4ff);--ped:light-dark(#157f74,#4fc4b5);--survey:light-dark(#1f8fc4,#6cc4f0);--existing:light-dark(#d6127e,#ff5fb0);--planned:light-dark(#1b4fc4,#86a9ff);--osm:light-dark(#a8551b,#f0a066);--estimated:light-dark(#157f74,#4fc4b5);--outline:light-dark(#6a7a10,#c8d85e);--unknown:light-dark(#a3aba9,#5b6f77)}
+--w0:light-dark(#880f2d,#ed4c44);--w1:light-dark(#bb0071,#ff66b9);--w2:light-dark(#d17d1e,#ffbc64);--w3:light-dark(#1f8fc4,#76d0fd);--w4:light-dark(#1b3fa0,#7f9bff);--ped:light-dark(#639562,#99e5b9);--survey:light-dark(#1f8fc4,#6cc4f0);--existing:light-dark(#d6127e,#ff5fb0);--planned:light-dark(#1b4fc4,#86a9ff);--osm:light-dark(#a8551b,#f0a066);--estimated:light-dark(#157f74,#4fc4b5);--outline:light-dark(#6a7a10,#c8d85e);--unknown:light-dark(#a3aba9,#5b6f77)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--land);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px)}
@@ -34,7 +34,7 @@ label.f{display:block;font-weight:600;margin:20px 0 6px}
 .x{display:flex;height:42px;margin:6px 0 4px;align-items:flex-end}
 .x>div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
 .walk{height:40px;background:var(--c);color:var(--land)}.road{height:28px;background:var(--ink);color:var(--land)}
-.t{font-weight:800;color:var(--c);margin:14px 0 0}
+.t{font-weight:800;color:color-mix(in oklab,var(--c),var(--ink) 40%);margin:14px 0 0}
 dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:5px 12px;margin:14px 0 0;font-size:15px}dt{color:var(--soft)}dd{margin:0}
 .un{border:1px dashed var(--soft);padding:10px 12px;margin:12px 0 0;font-size:15px}
 .go{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;line-height:1.35}
@@ -75,8 +75,8 @@ dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:5px 12px;
 .spot.right span,.spot.hush span{left:calc(50% + 12px)}.spot.left span{right:calc(50% + 12px)}.spot.below span{top:calc(50% + 13px)}.spot.above span{bottom:calc(50% + 13px)}.spot.hush span{visibility:hidden;background:var(--land)}.spot.hush:is(:hover,:focus-visible) span{visibility:visible}.leaflet-marker-icon:has(.spot:is(:hover,:focus-visible)){z-index:999!important}
 @media(max-width:680px){#maps:has(#greece:not([hidden])){height:82vh}#greece>p{gap:4px 14px;font-size:13px}}
 /* no town is open yet: only the search, the map of Greece and the links to the other pages */
-.start #msg~*:not(#g-pages),.start #greece-close,.start:has(#greece:not([hidden])) #town-map{display:none}
-.start aside{display:flex;flex-direction:column}.start :is(#ttl,#intro){order:-1}.start #g-pages{order:2;margin-bottom:20px}.start #town{min-height:52px;border:2px solid var(--ink);font-size:18px}.start label[for=town]{font-size:18px}
+.start #msg~*:not(#g-pages,#legal),.start #greece-close,.start:has(#greece:not([hidden])) #town-map{display:none}
+.start aside{display:flex;flex-direction:column}.start :is(#ttl,#intro){order:-1}.start #g-pages{order:2;margin-bottom:20px}.start #legal{order:3}.start #town{min-height:52px;border:2px solid var(--ink);font-size:18px}.start label[for=town]{font-size:18px}
 @media(max-width:680px){.start body{display:flex;flex-direction:column}.start aside{display:contents}.start :is(#x,aside>*){margin-inline:16px}.start #ttl{margin-top:20px}.start #near-private{margin-bottom:14px}.start #maps:has(#greece){order:1;position:relative;height:66vh;margin-bottom:16px}}
 /* finding a street */
 html:not(.start) #near-private:has(+#near-msg:empty){display:none}#near-private{margin:0 0 6px}.way{width:16px;border-top:5px solid var(--soft)}#town-list li[aria-selected=true] :is(.way,.spot-at){border-color:currentColor}.spot-at{width:12px;height:12px;margin:0 2px;border-radius:50%;border:3px solid var(--soft);flex:none}.at-place{white-space:normal;width:max-content;max-width:200px}
@@ -87,7 +87,7 @@ html:not(.start) #near-private:has(+#near-msg:empty){display:none}#near-private{
 main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12px 16px;background:var(--ink);color:var(--land)}#skip:not(:focus){clip-path:inset(50%)}:is(#card h3,#ttl):focus{outline:0}
 #map:focus-visible{outline-offset:-3px}#map:focus-visible::after{content:"";position:absolute;z-index:900;top:50%;left:50%;width:34px;height:34px;margin:-17px;border:3px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px var(--land),inset 0 0 0 2px var(--land);pointer-events:none}
 #map-help{display:none}#map:focus-visible~#map-help{display:block;position:absolute;z-index:1;top:10px;left:56px;right:10px;margin:0;padding:8px 12px;background:var(--land);border:1px solid var(--ink);border-radius:4px}
-#g-pages a{padding-block:3px}#wk-sum{margin-top:14px}:is(#wk-sum,.pick+.s,#near-msg):empty{margin:0}
+#g-pages a{padding-block:3px}#legal{margin:12px 0 0}#legal a{display:inline-flex;align-items:center;min-height:44px}#wk-sum{margin-top:14px}:is(#wk-sum,.pick+.s,#near-msg):empty{margin:0}
 @media(max-width:680px){html:not(.start) aside :is(a,button,input,select,textarea,summary){scroll-margin-top:calc(42vh + 12px)}}
 @media(forced-colors:active){:is(#map,.k i,.dot,.mark,.x>div,.wk-key,.find-key,.way){forced-color-adjust:none}button:not(.k)[aria-pressed=true],#town-list li[aria-selected=true]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}}
 </style></head><body><main>
@@ -190,8 +190,8 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 <p><a href="compare" data-t="compare.link"></a></p>
 <p><a href="coverage" data-t="coverage.link"></a> · <a href="news" data-t="news.link"></a></p>
 <p><a href="space" data-t="space.link"></a></p>
-<p><a href="terms" data-t="legal.terms"></a> · <a href="privacy" data-t="legal.privacy"></a></p>
 </div></details>
+<p id="legal"><a href="terms" data-t="legal.terms"></a> · <a href="privacy" data-t="legal.privacy"></a></p>
 </aside></main>
 <section id="paper"></section>
 <script>
@@ -204,11 +204,12 @@ addEventListener('error',e=>e.target.rel=='stylesheet'&&e.target.media=='print'|
 const TEXT=__TEXT__;
 let lang=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en',relabel=()=>{};
 try{const l=localStorage.getItem('lang');if(l=='el'||l=='en')lang=l}catch{}
+if(document.documentElement.lang=='el')lang='el'; // the address /el is this page in Greek, also for a search engine
 const num=(v,d)=>{const s=d==null?String(v):v.toFixed(d);return lang=='el'?s.replace('.',','):s};
 const T=(key,v={})=>{const t=TEXT[key];if(!t){fault('no text for '+key,'text');return key.slice(key.indexOf('.')+1)}return t[lang].replace(/\{(\w+)\}/g,(_,k)=>typeof v[k]=='number'?num(v[k]):v[k])};
 const fill=at=>{for(const e of at.querySelectorAll('[data-t]'))e.innerHTML=T(e.dataset.t);
  for(const a of ['aria-label','placeholder','content'])for(const e of at.querySelectorAll(`[data-t-${a}]`))e.setAttribute(a,T(e.getAttribute('data-t-'+a)))},label=()=>{document.documentElement.lang=lang;document.getElementById('lang').lang=lang=='el'?'en':'el';fill(document)};label();
-document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{localStorage.setItem('lang',lang)}catch{}label();relabel()};
+document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{localStorage.setItem('lang',lang)}catch{}if(location.pathname=='/el')return location.assign('/'+location.hash);label();relabel()};
 </script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js"></script>

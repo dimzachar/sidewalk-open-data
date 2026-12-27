@@ -10,10 +10,10 @@ scripts/build_site.py runs it, so a new town is on the page by itself: with a fi
 """
 import html, json, re, unicodedata
 import page_folds, town_files
+from address import SITE
 from page_folds import fold, folds
 
 KINDS, LEAST = ('surveyed', 'study', 'outline'), 10
-SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 
 def measure(stretches):
     """The town's best covered kind of source: metres of street, and surface at the low and the high end. None where no stretch has all three widths."""

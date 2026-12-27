@@ -463,10 +463,12 @@
    "https://spatialdatadhmoskarditsas.nextgis.com/ (refuses automated reading; the catalogue lists crossings and pedestrian streets, no widths)",
    "search: ΣΒΑΚ Δήμου Καρδίτσας ΣΤΑΔΙΟ 2 πλάτη πεζοδρομίων",
    "https://dimoskarditsas.gov.gr/ (three direct tries, the site closed the connection each time)",
-   "another try later the same day: no answer"
+   "another try later the same day: no answer",
+   "tried again 2026-12-27: dimoskarditsas.gov.gr closes the connection before the encryption starts, here and for the web reader. A search limited to the site shows stage 4 and the minutes of a consultation, not the stage on existing conditions",
+   "www.dimoskarditsas.gov.gr, 2026-12-27: closes the connection after 13 seconds, as without www"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Larissa",
@@ -676,10 +678,11 @@
    "igoumenitsa.gr: strategic study of the 6th planning unit, 2025 (whole text read, no widths)",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
    "second search: Ηγουμενίτσας ΣΒΑΚ παραδοτέο πλάτος οδοστρώματος; ΣΒΑΚ τεχνική έκθεση σχέδια pdf",
-   "https://igoumenitsa.gr/sbak/ (offers the final mobility plan with technical report and drawings; the site refuses automated reading, so a person has to download them)"
+   "https://igoumenitsa.gr/sbak/ (offers the final mobility plan with technical report and drawings; the site refuses automated reading, so a person has to download them)",
+   "tried again 2026-12-27: igoumenitsa.gr answers 403, also for its robots rules"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Delphi (Amfissa)",
