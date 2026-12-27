@@ -4,7 +4,10 @@
   "en": "Chalkida",
   "el": "της Χαλκίδας"
  },
- "compare": {"area": "centre"},
+ "compare": {"area": "centre", "note": {
+  "en": "The plan itself says that about 30% of the sidewalks are wide enough, so about 70% are not. With pedestrian streets counted too, 27% of the lengths read here are wide enough. Such streets are left out of this figure in every town. By the plan’s own 70% the grade would be D.",
+  "el": "Το ίδιο το σχέδιο λέει ότι περίπου το 30% των πεζοδρομίων έχει επαρκές πλάτος, άρα περίπου το 70% δεν έχει. Αν μετρηθούν και οι πεζόδρομοι, επαρκές πλάτος έχει το 27% όσων διαβάστηκαν εδώ. Σε κάθε πόλη οι πεζόδρομοι μένουν έξω από αυτό το ποσοστό. Με το 70% του σχεδίου ο βαθμός θα ήταν D."
+ }},
  "map": {
   "file": "chalkida",
   "start": [
@@ -55,8 +58,8 @@
    "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικό χάρτη στους ίδιους δρόμους, όπου η απάντηση ήταν γνωστή, τουλάχιστον το 99% των αναγνώσεων ήταν σωστό. Η πραγματική εικόνα είναι λιγότερο καθαρή, άρα περιμένετε κάπως λιγότερο. Εδώ διαβάστηκε το 82% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
   },
   "read.chalkida_shares": {
-   "en": "<b>The plan says</b> that about 30% of the sidewalks it surveyed are wide enough. By length, 27% of those read here are in its class over 1.5 m.",
-   "el": "<b>Το σχέδιο λέει</b> ότι περίπου το 30% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 27% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία πάνω από 1,5 μ."
+   "en": "<b>The plan says</b> that about 30% of the sidewalks it surveyed are wide enough. By length, 27% of those read here are in its class over 1.5 m, or 20% without the pedestrian streets, which the figures on this page leave out.",
+   "el": "<b>Το σχέδιο λέει</b> ότι περίπου το 30% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 27% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία πάνω από 1,5 μ., ή το 20% χωρίς τους πεζόδρομους, που δεν μετρούν στα ποσοστά αυτής της σελίδας."
   },
   "read.chalkida_missing": {
    "en": "<b>Unknown for Chalkida:</b> road widths, the city plan, crossings and ramps.",

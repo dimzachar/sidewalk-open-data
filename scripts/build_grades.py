@@ -7,7 +7,7 @@ A is up to 10%, B up to 25%, C up to 50%, D up to 75% and F above that. The shar
   Every other town gets the reason and no letter. Never bend the rule so that the grades come out more evenly, or so that a well-known town gets one.
 - The grade is about widths. It says nothing about obstacles, about the state of the paving, or about who is to blame.
 
-It writes  pictures/<town>-grade.json        {language: {grade, file, say, alt}}, or {language: {why}}, for site/features/town-grade.js
+It writes  pictures/<town>-grade.json        {language: {grade, file, say, alt, note}}, or {language: {why}}, for site/features/town-grade.js
            pictures/<town>-grade-<el|en>.png  the picture
            grade/<town>.html                  the address to send to people: apps read its picture, and a browser goes on to the town's place on /compare
 """
@@ -58,7 +58,7 @@ def build(data, page, out, towns, lists, reasons, preview):
             kept_pictures.save(f'{out}/{file}', lambda: B.picture(x, *B.chart(m['lines'], C), C, units, lang, host), x, m['lines'], C, units, lang, host)
             with open(f'{out}/{file}', 'rb') as f: version = hashlib.sha256(f.read()).hexdigest()[:8]
             title = words(T, lang, 'title', town=x['name'], grade=grade)
-            told[town][lang] = {'grade': grade, 'file': f'{file}?v={version}', 'say': f"{title}. {x['say'].rstrip('.')}.", 'alt': f"{title}. {x['in']}. {x['say'].rstrip('.')}. {rule(T, lang)} {x['note']} {x['credit']}"}
+            told[town][lang] = {'grade': grade, 'file': f'{file}?v={version}', 'say': f"{title}. {x['say'].rstrip('.')}.", 'alt': f"{title}. {x['in']}. {x['say'].rstrip('.')}. {rule(T, lang)} {x['note']} {x['credit']}", **({'note': towns[town]['note'][lang]} if towns[town]['note'] else {})}
         x, title, to = told[town]['el'], words(T, 'el', 'title', town=towns[town]['name']['el'], grade=grade), f'../compare#{town}'
         with open(f'{out}/grade/{town}.html', 'w', encoding='utf8') as o: o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{NOINDEX}
 <meta name="description" content="{html.escape(x['say'])}">

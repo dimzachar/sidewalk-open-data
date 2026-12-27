@@ -4,6 +4,10 @@
   "en": "Lykovrysi-Pefki",
   "el": "στη Λυκόβρυση-Πεύκη"
  },
+ "compare": {"note": {
+  "en": "The plan’s class goes up to 1.50 m, so a sidewalk of exactly 1.50 m counts here as narrow. The plan does not say how many there are.",
+  "el": "Η κατηγορία του σχεδίου φτάνει έως 1,50 μ., οπότε ένα πεζοδρόμιο ακριβώς 1,50 μ. μετρά εδώ ως στενό. Το σχέδιο δεν λέει πόσα είναι."
+ }},
  "map": {
   "file": "lykovrysi-pefki",
   "start": [

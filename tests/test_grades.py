@@ -31,6 +31,20 @@ def test_only_towns_ranked_at_the_limit_have_a_grade_and_the_others_say_why():
             assert x['grade'] == G.letter(ranked[town]) and f"{round(ranked[town])}%" in x['say'], town
             row = re.search(rf'<li data-town="{town}" id="{town}-{lang}">.*?</summary>', PAGE)[0]; assert f'>{x["grade"]}</span>' in row and f'<b>{round(ranked[town])}%</b>' in row, town
 
+def test_a_plan_that_states_another_share_is_quoted_beside_the_grade_with_the_grade_it_gives():
+    for town, own in (('chalkida', 70), ('acharnes', 79), ('rafina', 87)):
+        for x in told(town).values():
+            assert f'{own}%' in x['note'] and x['note'].rstrip('.').endswith(f' {G.letter(own)}' if town == 'chalkida' else (f'{G.letter(own)} too', f'{G.letter(own)}')), town
+            assert C.html.escape(x['note']) in PAGE
+    assert all('1,50' in x['note'] or '1.50' in x['note'] for x in told('lykovrysi-pefki').values()) and 'note' not in told('lamia')['en']
+
+def test_the_plan_s_share_is_repeated_with_and_without_pedestrian_streets():
+    for town in ('chalkida', 'acharnes', 'elefsina'):
+        rows = json.loads((SITE / f'data/v1/towns/{town}.json').read_text(encoding='utf8'))['stretches']
+        def wide(some):
+            read = [(s['length_m'], w) for s in some for w in s['widths'] if w['part'] == 'sidewalk']; return round(100 * sum(m for m, w in read if (w['min_m'] or 0) >= 1.5) / sum(m for m, _ in read))
+        for lang in ('en', 'el'): assert re.findall(r'(\d+)%', TEXT[f'read.{town}_shares'][lang])[1:] == [str(wide(rows)), str(wide([s for s in rows if not s['on_foot']]))], town
+
 def test_athens_has_no_grade_and_says_what_it_could_be():
     """Its class of 1 to 2 m lies on both sides of the limit."""
     low, high = G.shares(TOWNS['athens']['m']); assert G.letter(low) != G.letter(high) and 'athens' not in GRADES

@@ -161,6 +161,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - Only a town that `/compare` ranks at 1.5 m gets one. The others say why not. Athens has none, because its survey has one class for 1 to 2 m: its share lies somewhere between 48% and 81%.
 - The share is the one of the ranking, so the grade and the ranking cannot disagree. It is rounded first, so that anyone can check the letter against the figure beside it.
 - `/grade/<town>` is the address to send to people. Apps show the picture beside it, and a browser goes on to the town on `/compare`. Keep it working, because it stays in posts and articles.
+- Where a plan states a share of its own, `"note"` under `"compare"` in the town's file says it beside the grade, and which grade it would give. For Chalkida that is another one: D by the plan's 70%, F by the 80% counted here without pedestrian streets.
 
 ## The streets as text
 

@@ -75,7 +75,7 @@ def test_every_text_of_the_page_is_used():
 def test_a_town_says_which_area_it_covers_in_known_words():
     for n, t in FILES.items():
         c = t.get('compare', {})
-        assert set(c) <= {'area', 'why'} and c.get('area', 'whole') in C.AREAS and set(c.get('why', {'en', 'el'})) == {'en', 'el'}, n
+        assert set(c) <= {'area', 'why', 'note'} and c.get('area', 'whole') in C.AREAS and all(set(c.get(k, {'en', 'el'})) == {'en', 'el'} for k in ('why', 'note')), n
 
 @pytest.mark.parametrize('locale, title, width', [('en-GB', 'Greek towns compared', 1280), ('el-GR', 'σύγκριση', 390)])
 def test_visitors_reach_it_from_the_map_and_can_quote_it(visit, locale, title, width):
