@@ -14,6 +14,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/thesis_2009.json` | Road widths at 30 cross-sections in the NTUA thesis, with page numbers |
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
 | `data/places/<town>.json` | The same for each other town, from OpenStreetMap only, for its "Fix first" view |
+| `data/neighbourhoods.csv` | Neighbourhoods, squares and villages of Greece as points, from OpenStreetMap, for the search box only |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/links/` | OpenStreetMap streets that lead from one measured street to the next where a source covers few streets, for the walking routes only |
 | `data/footpaths.geojson`, `data/footpaths/` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
@@ -314,7 +315,7 @@ Agios Nikolaos and Elounda have a longer summary (`site/summary.js`), and there 
 
 ## Finding a street
 
-The search box finds towns, streets, schools and health services. "Streets near me" opens the street nearest to the visitor. `scripts/build_search.py` makes the two files behind them, `street-names.json` and `street-squares.json`, from every town's dataset, so a new town needs nothing here.
+The search box finds towns, neighbourhoods, streets, schools and health services. "Streets near me" opens the street nearest to the visitor. `scripts/build_search.py` makes the two files behind them, `street-names.json` and `street-squares.json`, from every town's dataset, so a new town needs nothing here.
 
 - The street names load when somebody starts to type, not with the page.
 - Names are compared by sound, as for towns: "ermou" finds Ερμού, and so does every name as `site/latin.js` writes it. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
@@ -322,6 +323,7 @@ The search box finds towns, streets, schools and health services. "Streets near 
 - Short and whole words find each other: "Ελευθερίου Βενιζέλου" finds a street that a source writes "Ελ. Βενιζέλου", and "αγ δημητριου" finds Αγίου Δημητρίου. Another word must fit as a whole, and the name of a town is never read as the rest of an initial.
 - The dataset has no house numbers. A number after the name is left out when no street has it, and the first street in the list says so. A number that comes first is part of the name, as in "28 Οκτωβρίου".
 - Schools and health services are found by name too, in the towns that have a file in `data/places/`. `scripts/build_places.py` writes them to `named-places.json`. A number must be the same, so "7 δημοτικό" does not find the 74th, and "hospital" also finds νοσοκομείο. With such a word they go before the streets, otherwise up to three come after the first streets. Choosing one marks it on the map and opens the nearest street. Bus stops are left out, because most are named after their street.
+- Neighbourhoods, squares and villages are found by name in every town. `data/neighbourhoods.csv` has all of Greece from OpenStreetMap (`scripts/fetch_neighbourhoods.py`), and the build keeps those with a mapped street within 250 m, so a new town needs nothing for it. With the whole name typed they go before the streets, at most five. Otherwise up to three come after the first streets. Choosing one moves the map there and opens no street, because the source has a point and no borders.
 - A municipality that was checked but is not on the map comes first in the list, and opens `/coverage`. Its name must be typed whole, so that "Kifisias" still finds the street. Beside other words, as in "Ermou Glyfada", it is only looked for when nothing else was found. The names are in `missing-towns.json`, which `scripts/build_coverage.py` writes.
 - The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
 - A street counts as near up to 150 m. Further away, the page says which town on the map is nearest. A location vaguer than 1 km is not used, and one vaguer than 40 m comes with a warning.
