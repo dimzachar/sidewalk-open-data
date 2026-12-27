@@ -101,10 +101,13 @@ def pair(p, h):
         for q in getattr(x, 'geoms', [x]):
             if q.geom_type == 'Point' and parallel(l, q, h): hit.append(((q.x - c.x) * nx + (q.y - c.y) * ny, k))
     road = ROADS[0][min(near)[1]][1] if near else None
-    two = [(abs(a + b) / 2, ka, kb) for a, ka in hit for b, kb in hit if 5 <= a - b <= 7]
-    if two and min(two)[0] <= 6: return road, min(two)[1], min(two)[2]
+    two = [(abs(a + b) / 2, ka, kb, a, b) for a, ka in hit for b, kb in hit if 5 <= a - b <= 7]
     one = lambda s: min(((abs(abs(o) - 3), k) for o, k in hit if o * s > 0 and 1.5 <= abs(o) <= 4.5), default=(0, None))[1]
     walk = [k for o, k in hit if abs(o) < 1.5 and k == 'pedestrian street']
+    if two and min(two)[0] <= 6:
+        off, *both, a, b = min(two); here = (p.x - c.x) * nx + (p.y - c.y) * ny
+        # a pair that has neither line of the street in it belongs to the next street, when the lines in the right place say something else
+        if off <= 4 or b < here < a or not walk and all(one(s) in (None, k) for s, k in zip((1, -1), both)): return road, *both
     return (road, *walk * 2) if walk else (road, one(1), one(-1))
 
 def survey(line):

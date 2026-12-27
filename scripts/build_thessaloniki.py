@@ -85,8 +85,9 @@ def look(p, ux, uy, s, edges, kinds, tree):
         return kerb, *((d - kerb, kind) if kind in (WALL, HOUSE) and along else (None, None))
     return kerb, None, None
 
-def readings(line, me, lines, network, edges, kinds, tree):
-    """(road widths, {1: left fronts, -1: right fronts}, places tried); a front is (width, kind)"""
+def readings(line, me, lines, network, edges, kinds, tree, through=None):
+    """(road widths, {1: left fronts, -1: right fronts}, places tried); a front is (width, kind)
+    through: a function that says whether the way from the street to a kerb leads through a city block, so that the kerb is that of the next street."""
     road, walk, n, d = [], {1: [], -1: []}, 0, min(END, line.length / 4)
     stop = line.length - d
     while d <= stop:
@@ -99,6 +100,7 @@ def readings(line, me, lines, network, edges, kinds, tree):
             if k is None: continue
             end = (p.x - s * uy * k, p.y + s * ux * k)
             if any(i != me and lines[i].distance(p) > .5 for i in network.query(LineString([p, end]), 'intersects')): continue      # another street comes first
+            if through and through(LineString([p, end])): continue
             kerbs[s] = k
             if w is not None: walk[s].append((w, kind))
         if len(kerbs) == 2: road.append(kerbs[1] + kerbs[-1])

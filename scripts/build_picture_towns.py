@@ -16,6 +16,8 @@ scales; align() corrects it. In Chaidari's picture the lines of the two sides ar
 pressed together by 7% in the study. Rethymno's sidewalks and Lemnos are drawn in degrees, so those pictures are pressed together from east to west.
 "ground" is False for a map on an aerial photo. "kinds" names the kinds of street that the map can show.
 "pale" are colours for reading only: so near the ground that they would spoil the placing.
+"fill" is the colour in which OpenStreetMap paints a main road, where it could pass for a pale legend colour. It is painted white before reading.
+"unclear" are stretches, with the side (1 left, -1 right), whose colour belongs to another street when looked at by eye. They stay blank.
 "pool" is for a map whose pixels are larger than a road: a stretch is then read together with the rest of its street that near, in metres.
 "area" is the outline, in pixels, of the only part of the picture that has widths.
 """
@@ -26,7 +28,7 @@ from PIL import Image, JpegImagePlugin
 from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
-import extract_study, map_layer, read_sides
+import extract_study, map_layer, read_sides, trace_picture
 
 FILES = 'https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf'
 YELLOW = [('<1.5', (226, 250, 50)), ('<1.5', (236, 252, 100))]       # a thin yellow line comes out paler on a white street
@@ -59,7 +61,7 @@ TOWNS = {
         url='https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf',
         page=66, width=1787, box=(23.570, 38.450, 23.612, 38.475), start=[[1.1719, -.0055], [.0056, 1.1669], [463056.1, 4257696.5]],
         colours=[('≥1.5', (50, 104, 30)), ('<1.5', (239, 243, 102)), ('<1.5', (250, 250, 160)), ('none', (176, 36, 40)), ('none', (235, 20, 20))],
-        window=(2, 9), block=300, reach=40, half=8, skip=[(0, 1040, 455, 1263)])]),
+        window=(2, 9), block=300, reach=40, half=8, skip=[(0, 1040, 455, 1263)], fill=(253, 212, 172), unclear={'32243402-3': 1})]),
     'kos': dict(prefix='kos', date=None, maps=[dict(
         url='https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf', page=32, only=1, light=224, width=1269, box=(27.278, 36.885, 27.302, 36.901), start=[[.7873, .0272], [-.0272, .787], [792500.9, 4088162.4]],
         colours=[('≥1.5', (63, 153, 55)), ('<1.5', (195, 17, 14))], window=(2, 8), block=200, reach=60, half=5, skip=[(995, 0, 1269, 200)])]),
@@ -148,6 +150,11 @@ def outside(q, m, size):
     if (q < 0).any() or (q >= size).any() or any(((q >= [x0, y0]) & (q < [x1, y1])).all(1).any() for x0, y0, x1, y1 in m['skip']): return True
     return 'area' in m and not Polygon(m['area']).buffer(EDGE).contains(LineString(q))
 
+def without(rgb, colours, fill):
+    """The picture with everything that is nearer to the fill of a road than to a legend colour painted white."""
+    d, ink = trace_picture.classify(rgb, [*colours, fill]); rgb = rgb.copy(); rgb[ink & (d.argmin(0) == len(colours))] = 255
+    return rgb
+
 def read(town, t, m, folder):
     """The stretches inside the picture, each with its classes: 1 for the left side, -1 for the right side, 0 for the road."""
     urls = list(dict.fromkeys(x['url'] for x in t['maps'])); page = next(x['page'] for x in t['maps'] if x['box'] == m['box'])
@@ -157,6 +164,7 @@ def read(town, t, m, folder):
     A, off, fit, blocks = read_sides.align(rgb, colours[:len(m['colours'])], m['skip'], [np.array(l.coords)[:, :2] for l in lines], m['start'], m['block'], m['reach'],
                                            half=m.get('half', .1 if 'within' in m else read_sides.HALF), ground=m.get('ground', True), light=m.get('light', 251))
     print(f"{town}, page {m['page']}: {fit} of {blocks} blocks of the picture fit the streets, {off:.1f} m off (median)")
+    if 'fill' in m: rgb = without(rgb, colours, m['fill'])
     inside = [i for i, l in enumerate(lines) if S[i][1]['highway'].removesuffix('_link') in m.get('kinds', map_layer.STREETS) and not outside(read_sides.pixels(np.array(l.coords)[:, :2], A), m, rgb.shape[1::-1])]
     # two colours can stand for one class: settle on the class, and only then drop what is no width
     first = {n: k for k, n in reversed(list(enumerate(names)))}; found = {}
@@ -175,7 +183,7 @@ def read(town, t, m, folder):
         for i in inside:
             blocked = lambda ray: any(j != i for j in tree.query(ray, 'intersects'))
             got = read_sides.sides(rgb, colours, A, lines[i], m['window'], m.get('faint'), blocked) if lines[i].length >= m.get('least', 0) else {1: [], -1: []}
-            found[i] = {s: one(v) for s, v in got.items()}
+            found[i] = {s: None if m.get('unclear', {}).get(f'{S[i][0]}-{S[i][3]}') == s else one(v) for s, v in got.items()}
     out = [(*S[i], found[i]) for i in inside]
     area = unary_union([l.buffer(CLOSE) for *_, l, got in out if any(got.values())]).buffer(5 - CLOSE)
     return [r for r in out if any(r[5].values()) or area.contains(r[4])]

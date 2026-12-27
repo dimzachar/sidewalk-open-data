@@ -4,8 +4,8 @@
   "el": "Σχολεία χωρίς καταγεγραμμένη ράμπα κοντά"
  },
  "near-ramps.lead": {
-  "en": "Of the {all} schools in or beside district {part}, {n} have crossings within 100 m and no recorded ramp at any of them. In all of Athens it is {town} of {of}.",
-  "el": "Από τα {all} σχολεία μέσα ή δίπλα στην {part}η κοινότητα, {n} έχουν διαβάσεις σε απόσταση έως 100 μ. και καμία καταγεγραμμένη ράμπα σε αυτές. Σε όλη την Αθήνα είναι {town} από τα {of}."
+  "en": "Of the {all} schools in or beside district {part}, {n} have crossings within 100 m and none of them has a recorded ramp or is level with the street. In all of Athens it is {town} of {of}.",
+  "el": "Από τα {all} σχολεία μέσα ή δίπλα στην {part}η κοινότητα, {n} έχουν διαβάσεις σε απόσταση έως 100 μ. και καμία τους δεν έχει καταγεγραμμένη ράμπα ούτε είναι ισόπεδη. Σε όλη την Αθήνα είναι {town} από τα {of}."
  },
  "near-ramps.none": {
   "en": "No crossing has a ramp in the survey",
@@ -18,6 +18,10 @@
  "near-ramps.no_crossing": {
   "en": "No crossing is recorded",
   "el": "Δεν έχει καταγραφεί διάβαση"
+ },
+ "near-ramps.level": {
+  "en": "Crossings that are level with the street or at a pedestrian street need no ramp in the survey, so a place that has one nearby is not listed.",
+  "el": "Οι ισόπεδες διαβάσεις και όσες είναι σε πεζόδρομο δεν χρειάζονται ράμπα κατά την αποτύπωση, γι’ αυτό όποιο σημείο έχει μία κοντά δεν είναι στη λίστα."
  },
  "near-ramps.unnamed": {
   "en": "School without a name on the map",
@@ -48,8 +52,8 @@
   "el": "Το σχολείο στο"
  },
  "near-ramps.unknown": {
-  "en": "A ramp or crossing that is not recorded may still exist. The survey read street images of 2022, and a blank means that it recorded nothing. A place that is not listed has at least one recorded ramp nearby, which does not mean that a wheelchair can reach it.",
-  "el": "Μια ράμπα ή διάβαση που δεν έχει καταγραφεί μπορεί να υπάρχει. Η αποτύπωση διάβασε εικόνες δρόμων του 2022, και το κενό σημαίνει ότι δεν κατέγραψε τίποτα. Ένα σημείο που λείπει από τη λίστα έχει τουλάχιστον μία καταγεγραμμένη ράμπα κοντά, κάτι που δεν σημαίνει ότι φτάνει εκεί ένα αναπηρικό αμαξίδιο."
+  "en": "A ramp or crossing that is not recorded may still exist. The survey read street images of 2022, and a blank means that it recorded nothing. A place that is not listed has at least one recorded ramp or level crossing nearby, which does not mean that a wheelchair can reach it.",
+  "el": "Μια ράμπα ή διάβαση που δεν έχει καταγραφεί μπορεί να υπάρχει. Η αποτύπωση διάβασε εικόνες δρόμων του 2022, και το κενό σημαίνει ότι δεν κατέγραψε τίποτα. Ένα σημείο που λείπει από τη λίστα έχει τουλάχιστον μία καταγεγραμμένη ράμπα ή ισόπεδη διάβαση κοντά, κάτι που δεν σημαίνει ότι φτάνει εκεί ένα αναπηρικό αμαξίδιο."
  },
  "near-ramps.method": {
   "en": "Schools and kindergartens come from OpenStreetMap, read on {date}, which may lack some or list other kinds of school. Schools on the same grounds count once. The distance is a straight line from the edge of the grounds, or from the school’s point where no grounds are drawn.",
@@ -60,8 +64,8 @@
   "el": "Στάσεις χωρίς καταγεγραμμένη ράμπα κοντά"
  },
  "near-ramps.stops_lead": {
-  "en": "Of the {all} bus stops in or beside district {part}, {n} have crossings within 100 m and no recorded ramp at any of them. In all of Athens it is {town} of {of}.",
-  "el": "Από τις {all} στάσεις μέσα ή δίπλα στην {part}η κοινότητα, {n} έχουν διαβάσεις σε απόσταση έως 100 μ. και καμία καταγεγραμμένη ράμπα σε αυτές. Σε όλη την Αθήνα είναι {town} από τις {of}."
+  "en": "Of the {all} bus stops in or beside district {part}, {n} have crossings within 100 m and none of them has a recorded ramp or is level with the street. In all of Athens it is {town} of {of}.",
+  "el": "Από τις {all} στάσεις μέσα ή δίπλα στην {part}η κοινότητα, {n} έχουν διαβάσεις σε απόσταση έως 100 μ. και καμία τους δεν έχει καταγεγραμμένη ράμπα ούτε είναι ισόπεδη. Σε όλη την Αθήνα είναι {town} από τις {of}."
  },
  "near-ramps.stops_unnamed": {
   "en": "Bus stop without a name on the map",
