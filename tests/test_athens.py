@@ -183,7 +183,7 @@ def test_a_district_that_does_not_load_leaves_the_map_as_it_was(visit):
 def test_a_visitor_can_report_a_width_in_athens(visit, site):
     page = ready(visit(390, 844))
     choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
-    tap(page); page.click('.rep summary'); page.fill('#rn', 'Athens test'); page.click('.rep form button')
+    tap(page); page.click('.rep summary'); page.fill('#rn', 'Athens test'); page.check('.rep [value=left]'); page.click('.rep form button')
     page.get_by_text('The report is saved').wait_for()
     assert site.sql('reports', "SELECT segment_id FROM reports WHERE note = 'Athens test'")[0]['segment_id'].startswith('ath-')
 
