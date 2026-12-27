@@ -14,6 +14,12 @@
  "sharing.copy_by_hand": {
   "en": "The link is selected. Copy it from here.",
   "el": "Ο σύνδεσμος είναι επιλεγμένος. Αντιγράψτε τον από εδώ."},
+ "sharing.embed": {
+  "en": "Code that shows this map in an article or on a website",
+  "el": "Κώδικας που δείχνει αυτόν τον χάρτη σε άρθρο ή ιστοσελίδα"},
+ "sharing.embed_copied": {
+  "en": "Code copied.",
+  "el": "Ο κώδικας αντιγράφηκε."},
  "sharing.drawing": {
   "en": "Drawing the picture…",
   "el": "Σχεδιάζεται η εικόνα…"},
