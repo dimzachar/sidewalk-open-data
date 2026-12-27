@@ -93,7 +93,7 @@ def links(out, texts, known, about, C, preview):
         for level in (*(['none'] if t['marks'] else []), *SHARES, 'any'):
             if level == 'none': words = {'share': 100, 'say': T('duel.picture.none')}
             elif level == 'any': words = {'say': T('duel.picture.any')}
-            else: words = {'share': level, 'figure': T('duel.picture.least', n=level) if level < 100 else '100%', 'say': T('duel.picture.of', w=narrow)}
+            else: words = {'share': level, 'figure': T('duel.picture.least', n=level) if level < 100 else '100%', 'say': texts['duel.picture.of']['el'].replace('{w}', narrow)}      # not with T(), which writes the full stop of "μ." as a decimal comma
             title = T('duel.title'); name = t['name']['el']
             claim = f"{name}: {words['figure']} {words['say']}. " if level not in ('none', 'any') else f"{name}: {words['say']}. " if level == 'none' else ''
             write(f'{town}-{level}', title, claim + both('duel.preview.about'), {**words, 'level': level, 'mine': name, 'yours': T('duel.picture.yours'), 'credit': credit if words.get('share') is not None else ''}, ['a'])
