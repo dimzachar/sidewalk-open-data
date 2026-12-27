@@ -1,0 +1,94 @@
+"""The terms and the privacy page: they are on every page, and what they say about the site is true. When one of these fails, change the site or the text, not the test."""
+import json, re
+from pathlib import Path
+import pytest
+import build_legal as L, town_files
+from conftest import choose, find
+from test_map import ready
+
+ROOT = Path(__file__).parent.parent
+SITE = ROOT / '_site'
+TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
+read = lambda path: (ROOT / path).read_text(encoding='utf8')
+says = lambda key, lang='en': TEXT[f'legal.{key}'][lang]
+PAGES = [f for f in SITE.rglob('*.html') if '<main' in f.read_text(encoding='utf8')]
+
+def test_every_page_links_both_in_its_own_language():
+    assert len(PAGES) > 100
+    for f in PAGES:
+        for tag, lang, body in re.findall(r'(<main(?: lang="(\w+)")?[^>]*>)(.*?)</main>', f.read_text(encoding='utf8'), re.S):
+            lang = lang or re.search('<html lang="(..)"', f.read_text(encoding='utf8'))[1]
+            assert all(f'<a href="/{p}">{TEXT[f"legal.{p}"][lang]}</a>' in body for p in L.OPEN), (f, lang)
+
+def test_the_map_and_the_report_form_lead_to_them(visit):
+    page = visit(); ready(page)
+    assert page.get_attribute('#g-pages [data-t="legal.terms"]', 'href') == 'terms' and page.get_attribute('#g-pages [data-t="legal.privacy"]', 'href') == 'privacy'
+    find(page, 'Πλαστήρα'); page.locator('#card a[href="privacy#report"]').wait_for(state='attached')
+    page.goto(page.site + 'privacy#report'); assert page.locator('#report-en').get_attribute('open') is not None and not page.problems
+
+@pytest.mark.parametrize('locale, lang', [('en-GB', 'en'), ('el-GR', 'el')])
+@pytest.mark.parametrize('name', L.OPEN)
+def test_a_page_says_who_runs_the_site_and_leaves_no_gap(visit, name, locale, lang):
+    page = visit(locale=locale); page.goto(page.site + name); main = page.locator('main:visible'); who = L.operator(ROOT / 'data')
+    assert page.title() == main.locator('h1').inner_text() == says(name, lang) and who['name'] in main.inner_text()
+    assert not re.search(r'\{\w+\}|\*\*|\]\(', main.text_content())
+    for a in main.locator('a').evaluate_all('v => v.map(a => a.getAttribute("href"))'):
+        if a.startswith('/'): assert (SITE / a[1:]).is_file() or (SITE / f'{a[1:]}.html').is_file(), a
+
+def test_every_text_is_used():
+    used = {f'legal.{n}.{k}.{x}' for n in L.OPEN for k in (*L.OPEN[n], *L.FOLDED[n]) for x in ('title', 'text')} | {f'legal.{n}{x}' for n in L.OPEN for x in ('', '.lead')}
+    assert {k for k in TEXT if k.startswith('legal.')} == used | {'legal.updated', 'legal.contact.email', 'legal.contact.github', 'legal.contact.issues'}
+
+def test_an_email_and_an_address_replace_the_way_through_github():
+    index = {'towns': {}}; who = {'name': 'A', 'url': None, 'email': 'a@example.org', 'address': 'Street 1'}
+    fill = L.words(TEXT, who, index, 'en'); assert fill['operator'] == 'A, Street 1' and 'mailto:a@example.org' in fill['contact'] and 'issues' not in fill['contact']
+
+# --- what the privacy page says
+
+def test_the_browser_keeps_only_what_the_page_names():
+    code = ''.join(f.read_text(encoding='utf8') for f in [*(ROOT / 'site').rglob('*.js'), *(ROOT / 'site').glob('*.html'), *(ROOT / 'scripts').glob('*.py')] if 'vendor' not in f.parts)
+    named = set(re.findall(r'^- `(\w+)`', says('privacy.browser.text'), re.M))
+    assert set(re.findall(r"localStorage\.setItem\('(\w+)'", code)) == named and code.count('localStorage.setItem(') == len(re.findall(r"localStorage\.setItem\('\w+'", code))
+    assert not re.search(r'document\.cookie|sessionStorage|indexedDB|serviceWorker', code)
+    assert not re.search('Set-Cookie', ''.join(f.read_text(encoding='utf8') for f in (ROOT / 'worker').glob('*.ts')), re.I)
+
+def test_no_other_server_is_asked_and_no_cookie_is_set(visit):
+    page = visit(town=''); asked = set(); page.on('request', lambda r: asked.add(re.sub(r'^(\w+:(?://[^/]+)?).*', r'\1', r.url)))
+    ready(page, False); choose(page, 'athens'); page.wait_for_load_state('networkidle')
+    for name in ('compare', 'data', 'news', 'streets', 'streets/el/athens', 'terms', 'privacy', 'nowhere', 'embed?town=athens&lang=el'): page.goto(page.site + name); page.wait_for_load_state('networkidle')
+    assert asked - {'data:', 'blob:'} == {page.site.rstrip('/')} and page.context.cookies() == []
+    page.goto(page.site); assert set(page.evaluate('Object.keys(localStorage)')) <= {'lang', 'town'}
+
+def test_no_page_loads_a_file_from_another_server():
+    for f in [*SITE.glob('*.html'), *SITE.glob('*.js'), *(SITE / 'vendor').rglob('*.css'), SITE / 'streets/en/athens.html']:
+        text = f.read_text(encoding='utf8')
+        assert not re.search(r'<(?:script|img|iframe|source)[^>]+src="(?:https?:)?//|<link[^>]+rel="(?:stylesheet|preload|preconnect|icon)"[^>]+href="(?:https?:)?//|url\([\'"]?(?:https?:)?//|@import', text), f
+
+def test_the_databases_hold_only_what_the_page_names(site):
+    columns = {t: {c['name'] for c in site.sql('reports', f'PRAGMA table_info({t})')} for t in ('reports', 'faults', 'misses')}
+    assert columns == {'reports': {'id', 'created_at', 'segment_id', 'part', 'width_m', 'note', 'version', 'status', 'answer'},
+                       'faults': {'id', 'day', 'source', 'message', 'place', 'version', 'count', 'last_at'}, 'misses': {'day', 'kind', 'place', 'count'}}
+    tables = {t['name'] for t in site.sql('reports', "SELECT name FROM sqlite_master WHERE type = 'table'")}
+    assert {t for t in tables if not t.startswith(('_', 'sqlite_', 'd1_'))} == {*columns, 'checks'}
+
+def test_the_log_keeps_no_requests_and_the_limits_are_those_of_the_code():
+    config = re.sub(r'//.*', '', read('cloudflare.config.ts')); built = json.loads(read('.cloudflare/output/v1/workers/default/worker.config.json'))['observability']
+    assert re.search(r'invocationLogs: false', config) and re.search(r'traces: \{ enabled: false', config) and 'false' in json.dumps(built)
+    assert re.search(r'KEEP_DAYS = (\d+)', read('worker/backup.ts'))[1] == '30' and '30 days' in says('privacy.report.text')
+    assert re.search(r'ASKS: .*limit: (\d+), period: 60', config)[1] == '120' and '120 requests a minute' in says('terms.programs.text')
+    assert all('period: 60' in line for line in config.splitlines() if 'rateLimit(' in line) and 'for one minute' in says('privacy.ip.text')
+
+# --- what machines read
+
+def test_llms_txt_has_the_form_that_programs_expect_and_every_address_exists(site):
+    text = site.get('llms.txt').read().decode(); lines = text.split('\n')
+    assert lines[0].startswith('# ') and lines[2].startswith('> ') and len(re.findall('^# ', text, re.M)) == 1
+    lists = re.split('^## .*$', text, flags=re.M)[1:]; assert len(lists) == 4
+    for l in ''.join(lists).split('\n'): assert not l or re.fullmatch(r'- \[[^\]]+\]\(https://\S+\): .+', l), l
+    for path in re.findall(rf'{L.SITE}/([^)\s,]+)', text):
+        assert path == 'mcp' or (SITE / path).is_file() or (SITE / f'{path}.html').is_file(), path
+
+def test_llms_txt_names_the_towns_that_rule_out_commercial_use():
+    towns = json.loads((SITE / 'data/v1/index.json').read_text(encoding='utf8'))['towns']; text = (SITE / 'llms.txt').read_text(encoding='utf8'); terms = (SITE / 'terms.html').read_text(encoding='utf8')
+    strict = [t['name'] for t in towns.values() if t['commercial_use'] == 'no']; assert strict
+    assert all(n['en'] in text and n['en'] in terms and n['el'] in terms for n in strict) and f'{len(towns)} Greek towns' in text

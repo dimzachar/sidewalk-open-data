@@ -30,8 +30,11 @@ export default defineConfig({
 		},
 		observability: {
 			enabled: true,
-			logs: { enabled: true },
-			traces: { enabled: true, headSamplingRate: 0.05 },
+			// Only our own messages, such as an error. The log of each request would keep the visitor's address for days, and a trace
+			// their town and browser. The page /privacy says that neither is kept.
+			logs: { enabled: true, invocationLogs: false },
+			traces: { enabled: false },
+			redactQueryString: true,
 		},
 		env: {
 			VERSION: bindings.text("dev"), // scripts/deploy.sh fills in the commit
