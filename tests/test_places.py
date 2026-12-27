@@ -1,5 +1,5 @@
 """Finding a school or a health service by typing its name in the search box."""
-import json
+import json, re
 from pathlib import Path
 import pytest
 import build_health, town_files
@@ -23,12 +23,22 @@ def test_every_place_is_in_the_source_and_beside_a_street_of_its_town():
         town, *part = DATA['places'][at]; p = streets[street]
         assert all((DATA['kinds'][kind], n) in names for n in [name]) or ', ' in name, name
         assert p['settlement'] == town and 0 <= far <= 100 and (not part or p['district'] == part[0]), name
+    assert set(TOWNS) - {t for t, *_ in DATA['places']} <= {'rafina'}, 'OpenStreetMap names a school in every other town'
     assert not doctors & {p[0] for p in DATA['named']} and len({(p[0], p[3], p[4]) for p in DATA['named']}) == len(DATA['named'])
+
+@pytest.mark.parametrize('town', [t for t, m in TOWNS.items() if 'file' in m and 'walk' not in m['views']])
+def test_the_places_of_a_town_without_sidewalk_widths_are_for_the_search_alone(town):
+    d = json.loads((ROOT / f'data/places/{town}.json').read_text(encoding='utf8')); (s, w), (n, e) = TOWNS[town]['bounds']
+    assert re.fullmatch(r'\d{4}-\d\d-\d\d', d['read_on']) and len({o['osm'] for o in d['places']}) == len(d['places']) > 0
+    for o in d['places']:
+        assert o['kind'] in ('school', 'health') and re.fullmatch(r'(node|way|relation)/\d+', o['osm']) and w - .02 < o['xy'][0] < e + .02 and s - .02 < o['xy'][1] < n + .02, o
+    assert 'places' not in TOWNS[town] and not (ROOT / f'_site/{town}-places.json').exists()
 
 @pytest.mark.parametrize('text, place, town', [
     ('Ευαγγελισμός', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"', 'athens'), ('evangelismos hospital', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"', 'athens'),
     ('74 δημοτικό Αθήνα', '74ο Δημοτικό Σχολείο Αθηνών', 'athens'), ('74th primary school athens', '74ο Δημοτικό Σχολείο Αθηνών', 'athens'),
-    ('5ο νηπιαγωγείο Άγιος Νικόλαος', '5ο ΝΗΠΙΑΓΩΓΕΙΟ', 'agios-nikolaos')])
+    ('5ο νηπιαγωγείο Άγιος Νικόλαος', '5ο ΝΗΠΙΑΓΩΓΕΙΟ', 'agios-nikolaos'),
+    ('venizeleio hospital', 'Βενιζέλειο Νοσοκομείο', 'heraklion'), ('νοσοκομείο ΚΑΤ', 'Γενικό Νοσοκομείο Αττικής "ΚΑΤ"', 'maroussi')])
 def test_a_place_is_found_however_it_is_typed(visit, text, place, town):
     page = ready(visit(town='')); assert typed(page, text)[0] == [place, town] and not page.problems
 
@@ -40,7 +50,7 @@ def test_a_street_still_comes_first(visit):
     page = ready(visit(town='')); kinds = lambda: page.evaluate("[...document.querySelectorAll('#town-list li')].map(e => 'place' in e.dataset)")
     look(page, 'Αλεξάνδρα'); first = kinds(); assert not any(first[:4]) and 1 <= sum(first) <= 3
     look(page, 'σχολείο'); assert kinds()[0] and sum(kinds()) == 10 and TEXT['spot.more']['en'].split('{')[0] in page.inner_text('#town-none')
-    assert typed(page, 'Ερμού') == [] and not page.problems
+    assert typed(page, 'Τσιμισκή') == []; look(page, 'Ερμού'); assert not any(kinds()[:4]) and not page.problems      # the schools of Ερμούπολη come after the streets
 
 @pytest.mark.parametrize('size', [(360, 780), (1280, 800)])
 def test_choosing_a_place_marks_it_and_opens_the_nearest_street(visit, size):
@@ -54,6 +64,11 @@ def test_choosing_a_place_marks_it_and_opens_the_nearest_street(visit, size):
     assert page.inner_text('#card h3') == street and '#athens-' in page.url
     find(page, 'Ερμού'); assert page.locator('.you').count() == 0 and page.locator('#near-note').count() == 0      # it does not stay beside another street
     assert not page.problems
+
+def test_a_hospital_in_a_town_with_planned_widths_only_says_that_the_width_is_planned(visit):
+    page = ready(visit(town='')); look(page, 'Ασκληπιείον Κρήτης'); page.press('#town', 'Enter'); page.locator('#near-note').wait_for()
+    assert page.get_attribute('#town', 'data-town') == 'heraklion' and page.locator('.you').count() == 1
+    assert 'planned' in page.inner_text('#card').lower() and not page.problems
 
 def test_streets_are_found_when_the_places_do_not_load(visit):
     page = ready(visit(block='named-places.json')); assert look(page, 'Ερμού') and typed(page, 'Ευαγγελισμός') == []
