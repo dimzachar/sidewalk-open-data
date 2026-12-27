@@ -94,9 +94,11 @@ def test_no_page_loads_a_file_from_another_server():
         assert not re.search(r'<(?:script|img|iframe|source)[^>]+src="(?:https?:)?//|<link[^>]+rel="(?:stylesheet|preload|preconnect|icon)"[^>]+href="(?:https?:)?//|url\([\'"]?(?:https?:)?//|@import', text), f
 
 def test_the_databases_hold_only_what_the_page_names(site):
-    columns = {t: {c['name'] for c in site.sql('reports', f'PRAGMA table_info({t})')} for t in ('reports', 'faults', 'misses')}
+    columns = {t: {c['name'] for c in site.sql('reports', f'PRAGMA table_info({t})')} for t in ('reports', 'faults', 'misses', 'cant_pass', 'cant_pass_days', 'cant_pass_seen', 'cant_pass_salt')}
     assert columns == {'reports': {'id', 'created_at', 'segment_id', 'part', 'width_m', 'note', 'version', 'status', 'answer'},
-                       'faults': {'id', 'day', 'source', 'message', 'place', 'version', 'count', 'last_at'}, 'misses': {'day', 'kind', 'place', 'count'}}
+                       'faults': {'id', 'day', 'source', 'message', 'place', 'version', 'count', 'last_at'}, 'misses': {'day', 'kind', 'place', 'count'},
+                       'cant_pass': {'town', 'street', 'spot', 'count', 'since'}, 'cant_pass_days': {'day', 'town', 'street', 'spot', 'count'},
+                       'cant_pass_seen': {'day', 'who', 'town', 'street', 'spot'}, 'cant_pass_salt': {'day', 'salt'}}
     tables = {t['name'] for t in site.sql('reports', "SELECT name FROM sqlite_master WHERE type = 'table'")}
     assert {t for t in tables if not t.startswith(('_', 'sqlite_', 'd1_'))} == {*columns, 'checks'}
 

@@ -1,0 +1,87 @@
+/* "I can't pass here": a button in "What you can do" on the card of a street, and how often it was pressed for the whole street. The page fetches this file with the first street.
+   - The number is of presses, and is called that everywhere: in a few words on the card, and in full on paper and in the letter. The page lets a browser press once for a street, and worker/cant-pass.ts counts a connection once a day.
+     Nobody checks who presses, and nobody is asked why, or to measure anything.
+   - Under LEAST presses no number is given out, and the button says so. A number is never made up, estimated or carried over from another street.
+   - The number also stands in what a visitor sends or prints: the message of "Share this street", the letter to the municipality, and the report of the town. Nothing is sent from here.
+   - The numbers of a town come in one request, when its first street is opened, because requests to the Worker are limited. When they do not come, the page says nothing about them.
+   scripts/build_cant_pass.py says which stretches are one street. */
+self.CantPass = (() => {
+  const LEAST = 10, ROWS = 5;
+  const card = document.getElementById('card'), numbers = {}, same = {};
+  let street, T;
+  const once = (kept, town, url) => (kept[town] ||= fetch(url).then(r => { if (!r.ok) throw Error(url); return r.json(); }).catch(e => { delete kept[town]; throw e; }));
+  const counts = town => once(numbers, town, `api/cant-pass?town=${town}`), shared = town => once(same, town, `cant-pass/${town}.json`);
+  /** Which of the streets with this name p belongs to. '' when there is only one. */
+  const spot = async p => Object.entries((await shared(p.settlement))[p.street_name] || {}).find(([, ids]) => ids.includes(p.id))?.[0] || '';
+  const say = (key, l, v = {}) => TEXT[key][l].replace(/\{(\w+)\}/g, (_, k) => v[k]);
+  const day = (iso, l) => (l === 'el' ? iso.split('-').reverse().join('/') : new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
+  const lang = () => document.documentElement.lang;
+
+  /** How often it was pressed for the street of p, as a sentence in language l, or '' while there are too few. */
+  async function line(p, l = lang()) {
+    if (!p.street_name) return '';
+    try {
+      const at = await spot(p), row = (await counts(p.settlement)).find(r => r[0] === p.street_name && r[1] === at);
+      return row ? say('cant-pass.line', l, { n: row[2], day: day(row[3], l) }) : '';
+    } catch { return ''; }
+  }
+  /** The same for a letter, with what the number means. */
+  const said = async (p, l) => { const text = await line(p, l); return text && `${text} ${say('cant-pass.means', l)}`; };
+
+  // the streets that were pressed in this browser
+  const pressed = () => { try { return JSON.parse(localStorage.getItem('cannot_pass')) || []; } catch { return []; } };
+  const keep = key => { try { localStorage.setItem('cannot_pass', JSON.stringify([...pressed(), key])); } catch { /* the server still counts a connection once a day */ } };
+
+  async function show() {
+    const p = street(), group = document.getElementById('street-act');
+    if (!p?.street_name || !group || document.getElementById('cant')) return;
+    const box = document.createElement('div'); box.id = 'cant';
+    box.innerHTML = `<button id="cant-press">${T('cant-pass.button')}</button><p id="cant-msg" class="s" style="margin-top:6px" role="status">${T('cant-pass.lead', { n: LEAST })}</p>`;
+    group.lastElementChild.prepend(box);
+    const [b, note] = box.children, tell = key => (note.textContent = T(key, { n: LEAST }));
+    b.onclick = () => press(p, b, tell);
+    const number = await line(p), key = await spot(p).then(at => [p.settlement, p.street_name, at].join('|'), () => null);
+    if (!box.isConnected) return;
+    if (number) tally(number);
+    if (pressed().includes(key)) { b.disabled = true; tell('cant-pass.yours'); }
+  }
+  function tally(text) {
+    const e = document.getElementById('cant-n') || document.createElement('p'); e.id = 'cant-n';
+    e.innerHTML = `<b></b> <span class="s">${T('cant-pass.short')}</span>`; e.firstChild.textContent = text;
+    document.getElementById('street-act').before(e);
+  }
+  async function press(p, b, tell) {
+    b.disabled = true;
+    try {
+      const at = await spot(p);
+      const r = await fetch('api/cant-pass', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ town: p.settlement, street: p.street_name, spot: at }) });
+      const a = await r.json();
+      if (r.ok) {
+        keep([p.settlement, p.street_name, at].join('|')); tell(a.n ? 'cant-pass.thanks' : 'cant-pass.thanks_few');
+        if (a.n) {
+          const rows = await counts(p.settlement).catch(() => []), row = rows.find(o => o[0] === p.street_name && o[1] === at);
+          if (row) row[2] = a.n; else rows.push([p.street_name, at, a.n, a.since]);
+          if (b.isConnected) tally(say('cant-pass.line', lang(), { n: a.n, day: day(a.since, lang()) }));
+        }
+        return;
+      }
+      tell(a.code === 'again' ? 'cant-pass.again' : a.code === 'minute' ? 'refused.minute' : 'cant-pass.failed');
+    } catch { tell('cant-pass.failed'); }
+    b.disabled = false;
+  }
+
+  /** The most pressed streets among these stretches, as a section of the report of a town, or '' when there are none. */
+  async function paper(town, rows, { T, lang, spell, table }) {
+    let all, names;
+    try { [all, names] = await Promise.all([counts(town), shared(town)]); } catch { return ''; }
+    const ids = new Map(); for (const p of rows) if (p.street_name) (ids.get(p.street_name) || ids.set(p.street_name, new Set()).get(p.street_name)).add(p.id);
+    const here = all.filter(([name, at]) => ids.has(name) && (!at || names[name]?.[at]?.some(id => ids.get(name).has(id)))).sort((a, b) => b[2] - a[2]).slice(0, ROWS);
+    return here.length ? `<section id="paper-cant-pass"><h2>${T('cant-pass.paper')}</h2>${table([['', 'i'], [T('cant-pass.street')], [T('cant-pass.since')], [T('cant-pass.presses'), 'n']], here.map(([name, , n, since], i) => [i + 1, `<b>${spell(name)}</b>`, day(since, lang), n]))}<p class="s">${T('cant-pass.means')} ${T('cant-pass.few', { n: LEAST })}</p></section>` : '';
+  }
+
+  return {
+    line, said, paper,
+    /** open() gives the stretch that is open. */
+    start(open, words) { if (street) return; street = open; T = words; new MutationObserver(show).observe(card, { childList: true }); show(); },
+  };
+})();

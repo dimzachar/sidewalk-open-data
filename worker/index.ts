@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { backUp } from "./backup.ts";
 import { BATCHES, runChecks } from "./checks.ts";
+import { addPress, forget, presses } from "./cant-pass.ts";
 import { visitorOf } from "./limits.ts";
 import { serveMcp } from "./mcp.ts";
 import { addMiss } from "./misses.ts";
@@ -22,6 +23,9 @@ async function answer(request: Request): Promise<Response> {
 	}
 	if (pathname === "/api/miss" && request.method === "POST") {
 		return addMiss(request);
+	}
+	if (pathname === "/api/cant-pass" && (request.method === "POST" || request.method === "GET")) {
+		return request.method === "POST" ? addPress(request) : presses(request, searchParams.get("town"));
 	}
 	const job = pathname === "/api/nightly/checks" ? "checks" : pathname === "/api/nightly/backup" ? "backup" : undefined;
 	const asksHealth = pathname === "/api/health" && request.method === "GET";
@@ -52,6 +56,7 @@ async function nightly(job: "checks" | "backup", batch: number): Promise<Respons
 		.bind(job === "checks" ? `run checks ${batch}` : "run backup", now.slice(0, 10), now)
 		.run();
 	if (claimed.meta.changes) {
+		await forget();
 		await (job === "backup" ? backUp() : runChecks(batch));
 	}
 	const { results } = await env.REPORTS.prepare("SELECT name, value, problem FROM checks WHERE name NOT LIKE 'run %' ORDER BY name").all();

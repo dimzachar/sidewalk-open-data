@@ -477,7 +477,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  const sum=()=>{$('sum-text').innerHTML=!sees(area,'walk')?`<p>${T('sum.short')}</p>`:can('summary')?Summary.town(tools,area,here):Brief.town(briefed(),here.filter(walked));$('sum-all').hidden=!part;$('sum-msg').textContent=T('sum.save')};
  const council=async all=>{const a=area,n=part,t=town(a),was=set,tell=k=>{$('sum-msg').textContent=T(k)};tell('loading');try{
   const parts=all?Object.keys(t.parts):[n],ks=[];for(const x of parts){const k=await open(a,x);if(sees(a,'walk'))await judge(k,t);ks.push(k)}
-  const [x]=await Promise.all([get('later-council.json'),script('report.js')]);if(was!==set)return;Object.assign(TEXT,x.text);
+  const [x]=await Promise.all([get('later-council.json'),script('report.js'),cant()]);if(was!==set)return;Object.assign(TEXT,x.text);
   const rows=all?ks.flatMap(k=>sets[k].map(s=>s.p||s)):here,about=sees(a,'walk')&&t.file?all?(await get(t.file+'-city-fix.json')).about:placed[was]:null;
   await Report.print({...briefed(),site:x.site,whole:x.whole[a],part:all?null:n,on:t,lang,rows,walks,walked,onFoot,sees:v=>sees(a,v),can,order,because,points:p=>pts(p,new Set),about,wide:whole,road:rw,get,newest,written,
    say:{ttl:$('ttl').textContent,share:$('share').textContent,figure:TEXT['whole.'+a]&&!t.parts?T('whole.'+a):''},credits:T('take.credits.'+t.about,{blocks:blocks(t)}),
@@ -506,7 +506,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
   if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));forget()}paint();return true};
  const asking={},script=u=>asking[u]||=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();delete asking[u];no(Error(u+' did not load'))};document.head.append(e)});
- numbers=()=>self.Sides||script('sides.js').then(()=>Sides.start(map,()=>sel,touched)).catch(e=>fault(e,'loading the numbers of the sides'));
+ const cant=()=>script('cant-pass.js');numbers=()=>{cant().then(()=>CantPass.start(()=>sel,T)).catch(e=>fault(e,'loading the presses'));self.Sides||script('sides.js').then(()=>Sides.start(map,()=>sel,touched)).catch(e=>fault(e,'loading the numbers of the sides'))};
  // marks the visitor, or a place that was looked up, beside the street p that is nearest to it, and says so on the card, also when that is written anew for another view or language
  const pinned=(p,at,found,rough,name)=>{unpin();you=L.marker([at[1],at[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'you',iconSize:[18,18]})}).addTo(map);if(name){const below=p.xy.reduce((s,c)=>s+c[1],0)/p.xy.length>at[1];you.bindTooltip(name(),{permanent:true,direction:below?'bottom':'top',offset:[0,below?10:-10],className:'at-place'})} // the name does not cover the street
   map.fitBounds(L.latLngBounds(p.xy.map(c=>[c[1],c[0]])).extend(you.getLatLng()).pad(.4),{maxZoom:18.5});

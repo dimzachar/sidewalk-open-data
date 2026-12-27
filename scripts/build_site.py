@@ -78,7 +78,7 @@ fetched['later-council']={'site':SITE,'text':{**alone('council.',script=('report
 fetched['later-poster']={'site':SITE,'text':alone('poster.',script=('poster.js',))}
 for n,x in fetched.items():save(n+'.json',x)
 # a script that is fetched later brings the texts that only it asks for, so the first visit does not carry them. The second part is how the keys begin that it puts together
-WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'city.js':(),'keep.js':(),'paper.js':('paper.',),'priority.js':()}
+WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'cant-pass.js':(),'city.js':(),'keep.js':(),'paper.js':('paper.',),'priority.js':()}
 def brought(script,starts):
     code=open(f'{PAGE}/{script}',encoding='utf8').read();others=''.join(x for f in os.listdir(f'{PAGE}/features') if script not in(x:=open(f'{PAGE}/features/{f}',encoding='utf8').read()))
     rest=page+others+''.join(x['html'] for x in about.values())+''.join(open(f'{PAGE}/{f}',encoding='utf8').read() for f in os.listdir(PAGE) if f.endswith('.js') and f!=script)
@@ -163,6 +163,7 @@ const reach=/^#(-\\d+)?(\\/reach\\/[-\\d.,]+\\/[a-z]+)$/.exec(location.hash); //
 location.replace(reach?'./#{a}'+(reach[1]||'')+reach[2]:(q.get('lang')==='el'?'./el':'./')+'#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:q.has('report')?'/report':''));
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
+import build_cant_pass;build_cant_pass.build(DATA,OUT,towns)        # the streets for which "I can't pass here" can be pressed
 import build_area_pages,build_legal,build_neighbourhoods,build_notfound,build_places,build_schools,build_space,build_stops,build_to_school,side_by_side
 side_by_side.run(
     streets=[lambda:build_streets.build(DATA,PAGE,OUT)],       # the streets as text, for people who cannot read the map

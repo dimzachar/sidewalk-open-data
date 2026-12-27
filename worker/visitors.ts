@@ -31,6 +31,9 @@ interface Message {
 	message?: unknown;
 	place?: unknown;
 	kind?: unknown;
+	town?: unknown;
+	street?: unknown;
+	spot?: unknown;
 }
 
 /** Hand the message on to `save`, or say why it is refused. */
