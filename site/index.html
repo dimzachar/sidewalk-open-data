@@ -390,7 +390,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  greek=Object.fromEntries([...Object.values(src).map(s=>[s.title,s.title_el]),...pw.widths.flatMap(w=>[[w.note,w.note_el],[w.extent,w.extent_el]])]);
  const crete={rows:[],footpaths:[],places:[],crossings:[]}; // filled when Agios Nikolaos or Elounda is opened
  // a stretch and its Leaflet layer. A town has thousands, so ask for l only of the few that need one
- class Stretch{#l;constructor(p){this.p=p}get l(){if(!this.#l){const p=this.p;this.#l=L.polyline(p.xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',opacity:0}).on('click',e=>{touched=[p,e.latlng];self.Sides?.press(...touched)||reach(p)}).bindTooltip(()=>road(p)+(inLatin(p.street_name)&&`<br>${inLatin(p.street_name)}`),{sticky:true})}return this.#l}}
+ class Stretch{#l;constructor(p){this.p=p}get l(){if(!this.#l){const p=this.p;this.#l=L.polyline(p.xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',opacity:0,weight:80}).on('click',e=>{touched=[p,e.latlng];self.Sides?.press(...touched)?setTimeout(()=>e.target.closeTooltip()):reach(p)}).bindTooltip(()=>road(p)+(inLatin(p.street_name)&&`<br>${inLatin(p.street_name)}`),{sticky:true})}return this.#l}}
  const sets={},texted=new Set;let set=null;
  // only the town that is open is on the map, and each file is fetched when it is first needed
  const setOf=(a,n)=>town(a).file?town(a).file+(n?'-'+n:''):'';

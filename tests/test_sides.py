@@ -10,7 +10,7 @@ part = lambda page: page.evaluate("document.querySelector('.rep form').part.valu
 
 def still(page):
     """The numbers are there and the map has stopped moving."""
-    page.locator(MARKS).nth(1).wait_for()
+    page.locator(MARKS).nth(1).wait_for(); page.evaluate('() => { self.wasAt = null }')
     page.wait_for_function("() => {const at = JSON.stringify([...document.querySelectorAll('#map .side')].map(e => e.getBoundingClientRect())), was = self.wasAt; self.wasAt = at; return at === was}", polling=250)
 
 def beside(page, side, far=9):
@@ -19,6 +19,38 @@ def beside(page, side, far=9):
     a, b = ((r['x'] + r['width'] / 2, r['y'] + r['height'] / 2) for r in (a, b)); to = a if side == 'left' else b
     mid = [(p + q) / 2 for p, q in zip(a, b)]; long = sum((t - m) ** 2 for t, m in zip(to, mid)) ** .5
     return [m + (t - m) / long * far for t, m in zip(to, mid)]
+
+def press_street(page, side):
+    """Press the coloured line of a sidewalk of the open street, a little along it, where no number lies over it. The street has to be straight."""
+    (mx, my), (x, y) = beside(page, side, 0), beside(page, side, 1); dx, dy = x - mx, y - my
+    box = page.locator(f'#map .side:has([data-side={side}])').bounding_box()
+    line = ((box['x'] + box['width'] / 2 - mx) ** 2 + (box['y'] + box['height'] / 2 - my) ** 2) ** .5 - 23       # a number stands 23 pixels beyond its line, see place() in sides.js
+    for along in (24, -24, 30, -30, 36, -36):
+        at = [mx + dx * line - dy * along, my + dy * line + dx * along]
+        if page.evaluate("([x, y]) => {const e = document.elementFromPoint(x, y); return !!e?.closest('#map') && !e.closest('.side, .leaflet-control')}", at): break
+    else: raise AssertionError('a number lies over the whole street')
+    name = page.inner_text('#card h3'); page.mouse.click(*at); assert page.inner_text('#card h3') == name, 'another street was pressed'
+
+@pytest.mark.parametrize('size, closer', [((390, 844), 1), ((390, 844), 3), ((1280, 800), 1), ((1280, 800), 3)])
+def test_the_sidewalk_itself_is_pressed(visit, size, closer):
+    page = ready(visit(*size)); find(page, 'Κούνδουρου'); page.click('.rep summary'); still(page); page.fill('#rn', 'kept')
+    for _ in range(closer):
+        if not page.locator('.leaflet-control-zoom-in.leaflet-disabled').count(): page.click('.leaflet-control-zoom-in'); still(page)
+    for side in ('left', 'right', 'left'):
+        press_street(page, side); assert (part(page), on(page), page.input_value('#rn')) == (side, side, 'kept')
+        page.locator('.leaflet-tooltip').wait_for(state='detached', timeout=3000)      # the name of the street fades, or it would lie over the number
+    page.click('.rep summary'); press_street(page, 'right'); page.wait_for_function("document.getElementById('card').dataset.side === 'right'")      # with the form closed the card is written again
+    page.click('.rep summary'); assert part(page) == 'right' and not page.problems
+
+def test_the_form_brings_the_street_into_view_while_the_map_still_moves(visit):
+    page = ready(visit(390, 844)); find(page, 'Πλαστήρα'); page.click('.rep summary'); still(page)
+    box = page.locator('#map').bounding_box(); x, y = beside(page, 'left', 0)
+    assert abs(x - box['x'] - box['width'] / 2) < 3 and abs(y - box['y'] - box['height'] / 2) < 3
+
+def test_a_street_that_is_pressed_open_knows_its_side(visit):
+    page = ready(visit()); find(page, 'Κούνδουρου'); page.click('.rep summary'); still(page)
+    at = beside(page, 'right', 7); page.click('#street-close'); page.wait_for_function("!document.querySelector('#map .side')")
+    page.mouse.click(*at); page.wait_for_function("document.getElementById('card').dataset.side === 'right'"); assert not page.problems
 
 def test_the_numbers_lie_on_the_side_that_the_card_names(visit):
     page = ready(visit()); assert not page.locator(MARKS).count()
