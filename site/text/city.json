@@ -1,0 +1,7 @@
+{
+  "city.which": {"en": "Streets of", "el": "Δρόμοι"},
+  "city.here": {"en": "This district", "el": "Αυτή η κοινότητα"},
+  "city.all": {"en": "All of Athens", "el": "Όλη η Αθήνα"},
+  "city.in": {"en": "District {n}", "el": "Δημοτική κοινότητα {n}"},
+  "city.map": {"en": "The map still shows one district. Press a street to go to its own.", "el": "Ο χάρτης δείχνει ακόμη μία δημοτική κοινότητα. Πατήστε έναν δρόμο για να πάτε στη δική του."}
+}

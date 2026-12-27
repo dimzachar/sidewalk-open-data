@@ -9,6 +9,7 @@ self.Broken = (() => {
     wide: (p) => SIDES.map((d) => SIDES.every((e) => width(p, e) === '>2.0') && poor(p, d)),
   };
   const FIRST = 12, MOST = 60;
+  let city = null; // city.js, for a town that is shown by district
   let only = null; // the list whose sides are alone on the map
   const all = new Set(); // the lists that are shown in full
   const metres = (rows) => rows.reduce((s, r) => s + r.p.length_m, 0);
@@ -29,26 +30,31 @@ self.Broken = (() => {
   const close = (kind) => only === kind && !(only = null);
 
   /** Fills the box of a list. rows are the streets that need a sidewalk; open(p) shows a stretch; paint() draws the map again. */
-  function fill(box, kind, tools) {
-    const { rows, area, T, num, spell, open, paint, keep } = tools, full = all.has(kind);
-    const { found, streets, nameless } = find(rows, kind), km = (m) => num(m / 1000, 1), shown = streets.slice(0, full ? MOST : FIRST);
-    const row = (s, i) => `<button class="go rk" data-n="${i}"><span>${i + 1}</span><span><b>${spell(s.street)}</b><br><span class="s">${s.both ? T(s.both === s.m ? 'broken.both' : 'broken.partly', { n: Math.round(s.both) }) : T('broken.one')}</span></span><span>${T('m', { w: Math.round(s.m) })}</span></button>`;
-    box.innerHTML = `<p class="lead">${T('broken.lead.'+kind, { n: km(metres(found)), all: km(metres(rows.map((p) => ({ p })))) })} ${T('broken.town.'+kind + '.' + area)}</p>
+  async function fill(box, kind, tools) {
+    if (tools.part) city ||= await import('./city.js');
+    draw(box, kind, tools);
+  }
+  function draw(box, kind, tools) {
+    const { rows, area, part, T, num, spell, open, paint, keep } = tools, full = all.has(kind), whole = part && city.city(`poor-${kind}`);
+    const { found, streets: here, nameless } = find(rows, kind), km = (m) => num(m / 1000, 1);
+    // the longest stretch is the one to open: on it the bad side is sure to be seen
+    const streets = whole ? whole.map(({ name, figures: [both], ...s }) => ({ ...s, street: name, both })) : here.map((s) => ({ ...s, p: s.on.reduce((a, r) => (r.p.length_m > a.p.length_m ? r : a)).p })), shown = streets.slice(0, full ? MOST : FIRST);
+    const row = (s, i) => `<button class="go rk" data-n="${i}"><span>${i + 1}</span><span><b>${spell(s.street)}</b><br><span class="s">${s.both ? T(s.both === s.m ? 'broken.both' : 'broken.partly', { n: Math.round(s.both) }) : T('broken.one')}${s.places ? `<br>${T('city.in', { n: s.places })}` : ''}</span></span><span>${T('m', { w: Math.round(s.m) })}</span></button>`;
+    box.innerHTML = `<p class="lead">${T('broken.lead.'+kind, { n: km(metres(found)), all: km(metres(rows.map((p) => ({ p })))) })} ${T('broken.town.'+kind + '.' + area)}${whole ? ` ${T('city.map')}` : ''}</p>
 <div class="b tg"><button class="only" aria-pressed="${only === kind}">${T('broken.only')}</button></div>
 <div style="margin-top:12px">${shown.map(row).join('')}</div>
 ${streets.length > FIRST ? `<button class="more">${full ? T('rank.first') : streets.length > MOST ? T('rank.more', { n: MOST, all: streets.length }) : T('rank.all', { n: streets.length })}</button>` : ''}
 <p class="s" style="margin-top:12px">${nameless ? T('broken.nameless', { n: km(nameless) }) + ' ' : ''}${T('broken.unknown')} ${T('broken.limits')}</p>`;
-    const again = (at) => { fill(box, kind, tools); box.querySelector(at).focus(); };
+    const again = (at) => { draw(box, kind, tools); box.querySelector(at).focus(); };
     box.querySelector('.only').onclick = () => {
       only = only === kind ? null : kind;
       for (const b of document.querySelectorAll('#problems .only')) b.setAttribute('aria-pressed', 'false'); // the other list may be open too
       again('.only'); paint();
     };
     if (streets.length > FIRST) box.querySelector('.more').onclick = () => { full ? all.delete(kind) : all.add(kind); again('.more'); };
-    // the longest stretch, on which the bad side is sure to be seen
-    const best = (s) => s.on.reduce((a, r) => (r.p.length_m > a.p.length_m ? r : a)).p;
-    for (const b of box.querySelectorAll('.rk')) b.onclick = () => open(best(shown[b.dataset.n]));
-    if (full && streets.length > FIRST) keep(box.querySelector('.more'), streets.length, `poor-${kind}`, () => streets.map((s, i) => ({ name: s.street, p: best(s), html: row(s, i) })));
+    for (const b of box.querySelectorAll('.rk')) b.onclick = () => open(shown[b.dataset.n].p);
+    if (full && streets.length > FIRST) keep(box.querySelector('.more'), streets.length, `poor-${kind}`, () => streets.map((s, i) => ({ name: s.street, p: s.p, html: row(s, i) })), whole);
+    if (part) city.choice(box, `poor-${kind}`, { ...tools, town: area }, () => draw(box, kind, tools));
   }
   return { fill, find, count, close, hides };
 })();

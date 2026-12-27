@@ -1,5 +1,5 @@
 /* Finding a street: by its name in any town, by a school or health service beside it, or the one nearest to the visitor.
-   scripts/build_search.py and scripts/build_places.py make the files this reads. Nothing that is typed and no location leaves the browser. */
+   scripts/build_search.py, scripts/build_places.py and scripts/build_neighbourhoods.py make the files this reads. Nothing that is typed and no location leaves the browser. */
 const Find = (() => {
   const REACH = 150;            // metres: a street further away is not the one a visitor stands on
   const TOO_ROUGH = 1000, ROUGH = 40;  // metres: how vague a location may be before it is refused, and before the card warns
@@ -22,7 +22,7 @@ const Find = (() => {
 
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
-    let index, loading, places, absent = {}, gone = {}, spots = [];
+    let index, loading, places, absent = {}, gone = {}, spots = [], areas = [];
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w)), kinds = new Set([...KIND, ...KIND.map(sound)]);
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return own.length ? own : all; };
     /** Which of the words that read() gives are cut short by a full stop, as in "Ελ. Βενιζέλου". A visitor may leave the full stop out, so with loose a short word counts too when another follows. */
@@ -30,8 +30,10 @@ const Find = (() => {
       const all = [...plain(s).matchAll(CUT)].map(([, w, dot]) => ({ w, dot })), own = all.filter(o => !EXTRA.has(o.w)), used = own.length ? own : all;
       return used.map(({ w, dot }, i) => !/\d/.test(w) && w.length <= LONGEST_CUT && (!!dot || (!!loose && i < used.length - 1 && w.length <= SHORT_FIRST)));
     };
-    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({})), get('named-places.json').catch(() => null)]).then(([{ places: all, names, km }, towns, by]) => {
+    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({})), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km }, towns, by, around]) => {
       places = all; absent = towns;
+      if (around) areas = around.named.map(([name, en, big, i, lon, lat]) => ({ area: name, en, big, town: around.places[i][0], part: around.places[i][1], at: [lon, lat], size: km[around.places[i][0]],
+        names: [name, en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far]) => ({ place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: name.split(', ').map(n => words(plain(n)).map(w => [w, hear(w)])) })); // several names on the same grounds are one place
       index = Object.entries(names).map(([name, at]) => { 
@@ -117,6 +119,18 @@ const Find = (() => {
       out.sort((a, b) => (b.town === here) - (a.town === here) || whole(b) - whole(a) || b.size - a.size || a.place.localeCompare(b.place, 'el', { numeric: true }));
       return { places: out.slice(0, PLACES), more: Math.max(0, out.length - PLACES), kind };
     }
+    /** The neighbourhoods, squares and villages with every typed word in their name, or in the name of their town. whole ones have no word more than was typed. */
+    function around(typed, here, titles) {
+      const q = words(plain(typed)).filter(w => !EXTRA.has(w)).map(w => [w, hear(w), hear(w.replace(/x/g, 'h'))]), towns = {}, out = [];
+      const fits = ([w, ...sounds], [p, s]) => p.startsWith(w) || sounds.some(x => s.startsWith(x)), is = ([w, ...sounds], [p, s]) => p === w || sounds.includes(s);
+      if (!q.length) return out;
+      for (const o of areas) {
+        const town = towns[o.town] ||= titles(o.town).flatMap(t => words(plain(t))).map(w => [w, hear(w)]);
+        const own = o.names.filter(name => q.some(w => name.some(n => fits(w, n))) && q.every(w => name.some(n => fits(w, n)) || town.some(n => fits(w, n))));
+        if (own.length) out.push({ ...o, whole: own.some(name => name.every(n => q.some(w => is(w, n)))) });
+      }
+      return out.sort((a, b) => b.whole - a.whole || (b.town === here) - (a.town === here) || b.big - a.big || b.size - a.size);
+    }
     /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names}, or null when none or several have.
         Only whole words count: "Kifisia" is a town, and "Kifisias" a street that several towns have.
         When nothing was found, the town may also stand beside other words, as in "Ermou Glyfada". The longest name counts then. */
@@ -129,7 +143,7 @@ const Find = (() => {
       const beside = names.filter(n => ways.some(q => n.own.every(w => q.includes(w)))), most = Math.max(...beside.map(n => n.own.length));
       return only(beside.filter(n => n.own.length === most));
     }
-    return { load, search, near, missing, ready: () => !!index };
+    return { load, search, near, around, missing, ready: () => !!index };
   }
 
   const EARTH = 111320; // metres in a degree of latitude
