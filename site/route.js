@@ -156,39 +156,66 @@ const Walk = (() => {
     return from > to ? xy.reverse() : xy;
   }
 
+  /** A list that gives back what has the smallest cost first. */
+  function queue() {
+    const heap = [], less = (i, j) => heap[i][0] < heap[j][0], swap = (i, j) => ([heap[i], heap[j]] = [heap[j], heap[i]]);
+    return {
+      get size() { return heap.length; },
+      put(cost, item) {
+        let i = heap.push([cost, item]) - 1;
+        for (let up; i && less(i, (up = (i - 1) >> 1)); i = up) swap(i, up);
+      },
+      next() {
+        const top = heap[0], last = heap.pop();
+        if (heap.length) {
+          heap[0] = last;
+          for (let i = 0, k; (k = 2 * i + 1) < heap.length; i = k) {
+            if (k + 1 < heap.length && less(k + 1, k)) k++;
+            if (!less(k, i)) break;
+            swap(i, k);
+          }
+        }
+        return top;
+      },
+    };
+  }
+
+  const foot = e => ['ped', 'steps', 'path'].includes(e.kinds[0]); // crossing one of these is not crossing traffic, and is not counted
+
+  /** A route as the panel shows it, from its steps along streets and over crossings. */
+  function told(steps) {
+    const legs = [], crossed = [], by = {}, tally = {};
+    for (const { e, side, from, to, end } of steps) {
+      if (end !== undefined) {
+        if (foot(e)) continue;
+        const state = e.cross[end], near = Math.min(6, e.m / 2);
+        crossed.push({ p: e.p, state, c: on(e, end ? e.m - near : near), leg: legs.length }), (tally[state] = (tally[state] || 0) + 1);
+      } else if (Math.abs(to - from) > 0.01) {
+        const l = { p: e.p, kind: e.kinds[side], side, m: Math.abs(to - from), xy: slice({ e, from, to }) };
+        legs.push(l), (by[l.kind] = (by[l.kind] || 0) + l.m);
+      }
+    }
+    return { legs, by, m: legs.reduce((s, l) => s + l.m, 0), crossed, over: tally };
+  }
+
   /** The cheapest way from A to B (both from snap), or null when the mapped streets do not connect them. */
   function find(net, A, B, { sidewalk = false, avoidUnknown = true, noSteps = false, avoidRamps = false } = {}) {
-    const foot = e => ['ped', 'steps', 'path'].includes(e.kinds[0]); // crossing one of these is not crossing traffic, and is not counted
     // between ways of the same length, the tiny amounts choose the one with more sidewalk and fewer crossings
     const price = (e, side) => {
       const k = e.kinds[side], bad = k === 'none' || k === 'steps' || (avoidUnknown && k === 'unknown');
       return noSteps && k === 'steps' ? Infinity : (sidewalk && bad ? EXTRA : 1) + (bad ? 1e-6 : 0);
     };
     const over = ({ e, end }) => (foot(e) ? 0 : sidewalk ? CROSS + (avoidRamps ? DETOUR[e.cross[end]] : 0) : 1e-5);
-    const cost = new Float64Array(net.links.length).fill(Infinity), via = [], heap = [];
-    const less = (i, j) => heap[i][0] < heap[j][0], swap = (i, j) => ([heap[i], heap[j]] = [heap[j], heap[i]]);
+    const cost = new Float64Array(net.links.length).fill(Infinity), via = [], heap = queue();
     const reach = (n, c, step, prev) => {
       if (!(c < cost[n])) return;
       (cost[n] = c), (via[n] = { step, prev });
-      let i = heap.push([c, n]) - 1;
-      for (let up; i && less(i, (up = (i - 1) >> 1)); i = up) swap(i, up);
-    };
-    const next = () => {
-      const top = heap[0], last = heap.pop();
-      if (heap.length) {
-        heap[0] = last;
-        for (let i = 0, k; (k = 2 * i + 1) < heap.length; i = k) {
-          if (k + 1 < heap.length && less(k + 1, k)) k++;
-          if (!less(k, i)) break;
-          swap(i, k);
-        }
-      }
-      return top;
+      heap.put(c, n);
     };
     for (const side of net.sides) for (const end of [0, 1]) reach(A.e.corners[end][side], Math.abs(A.t - end * A.e.m) * price(A.e, side), { e: A.e, side, from: A.t, to: end * A.e.m });
     const last = new Map(net.sides.flatMap(side => [0, 1].map(end => [B.e.corners[end][side], Math.abs(B.t - end * B.e.m) * price(B.e, side)])));
-    for (let best = Infinity; heap.length; ) {
-      const [c, n] = next();
+    for (let best = Infinity; heap.size; ) {
+      const [c, n] = heap.next();
       if (c > best) break; // nothing further out can lead to B for less
       if (c > cost[n]) continue;
       if (last.has(n)) best = Math.min(best, c + last.get(n));
@@ -206,18 +233,7 @@ const Walk = (() => {
     if (!end) return null;
     const steps = [end.step];
     for (let n = end.n; n !== undefined; n = via[n].prev) steps.unshift(via[n].step);
-    const legs = [], crossed = [], by = {}, tally = {};
-    for (const { e, side, from, to, end } of steps) {
-      if (end !== undefined) {
-        if (foot(e)) continue;
-        const state = e.cross[end], near = Math.min(6, e.m / 2);
-        crossed.push({ p: e.p, state, c: on(e, end ? e.m - near : near), leg: legs.length }), (tally[state] = (tally[state] || 0) + 1);
-      } else if (Math.abs(to - from) > 0.01) {
-        const l = { p: e.p, kind: e.kinds[side], side, m: Math.abs(to - from), xy: slice({ e, from, to }) };
-        legs.push(l), (by[l.kind] = (by[l.kind] || 0) + l.m);
-      }
-    }
-    return { legs, by, m: legs.reduce((s, l) => s + l.m, 0), crossed, over: tally };
+    return told(steps);
   }
 
   /** How many of these points lie on the route's own line. */
@@ -240,9 +256,11 @@ const Walk = (() => {
       and between where the source covers only some streets (scripts/fetch_town_links.py).
       `open(p)` shows the card of a stretch, and `miss(kind)` counts what was not found (misses.js). `part()` is the open part of the town, and `way` the route of a link that the visitor followed:
       its two points as lat,lon,lat,lon, and the choices that are on.
+      `script(file)` loads a script, here round.js, and `spot()` is the street or neighbourhood that is open: {name, c}, or null.
+      With six numbers in the link it is a round walk: its start and two junctions on the way (round.js), and its time is among the choices.
       `passes(parts)` draws the streets of these parts of the town as well, and says whether all of them loaded.
       For a walk to a school it is {school}, with the point of the school as lat,lon, or empty when the visitor has yet to choose one. */
-  function panel({ map, miss, roads, town, part, way, passes, open, esc, spell, written, plain, fault, T }) {
+  function panel({ map, miss, roads, town, part, way, passes, open, script, get, spot, esc, spell, written, plain, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
     const round = m => Math.round(m / 10) * 10, metres = m => (m && round(m) === 0 ? T('route.under') : T('m', { w: round(m) }));
     const CHOICES = ['unknown', 'steps', 'ramps'], ENDS = ['from', 'to'], at = {}, marks = {};
@@ -253,8 +271,9 @@ const Walk = (() => {
     let wheels = false, carried = false; // whether the visitor chose "Wheelchair, pram", and whether that is why steps are left out
     let linked = false; // whether the address of the page is that of a route
     const net = () => nets[area], on = k => !$(`wk-${k}`).hidden && $(`wk-${k}`).getAttribute('aria-pressed') === 'true';
-    let said = null;
-    const say = key => ((said = key), ($('wk-msg').textContent = key ? T(key) : ''));
+    let said = [];
+    const say = (key, values) => ((said = [key, values]), ($('wk-msg').textContent = key ? T(key, values) : ''));
+    let loop = false, time = 'thirty', walks = [], nth = 0, asked = 0; // whether a round walk is wanted, how long, those that were found, and which of them is shown
     const road = p => p.street_name || (p.footpath ? T('route.path_unnamed') : T('card.unnamed'));
     const paths = L.layerGroup(); // thin lines, so that a visitor sees where footpaths are
     const many = () => net().footpaths.length > 300; // these would slow a phone as a line each, and from far away they would cover the streets
@@ -262,7 +281,7 @@ const Walk = (() => {
     map.on('zoomend', showPaths);
 
     /** The two points of the route, and the choices that are on, as a link says them. */
-    const trip = () => [ENDS.flatMap(k => [at[k].c[1], at[k].c[0]]).map(v => +v.toFixed(6)).join(), [...CHOICES.filter(on), ...(shown === 'short' ? ['short'] : [])].join('-')];
+    const trip = () => [(loop ? [at.from.c, ...walks[nth].via] : ENDS.map(k => at[k].c)).flatMap(c => [c[1], c[0]]).map(v => +v.toFixed(6)).join(), [...CHOICES.filter(on), ...(loop ? [time] : shown === 'short' ? ['short'] : [])].join('-')];
     function address() {
       const [points, chosen] = trip();
       return `${location.origin}/${area}?route=${points}&with=${chosen}${part() ? '&part=' + part() : ''}`;
@@ -270,19 +289,27 @@ const Walk = (() => {
     const home = () => `#${area}${part() ? '-' + part() : ''}`;
     /** The link under the route. It changes with the route while it is open. */
     function offer() {
-      if (!$('wk-way').hidden) Share.offer($('wk-way'), { T, esc }, address(), 'wk', T('route.link_field'));
+      if (!$('wk-way').hidden) Share.offer($('wk-way'), { T, esc }, address(), 'wk', T(loop ? 'round.link_field' : 'route.link_field'));
     }
     /** Shows the route of a link. A point of a street or place that the panel knows gets its name again. */
     function follow([points, chosen]) {
       const v = points.split(',').map(Number), now = chosen.split('-');
-      if (v.length !== 4 || !v.every(Number.isFinite)) return pick('from');
+      if (![4, 6].includes(v.length) || !v.every(Number.isFinite)) return pick('from');
+      const known = c => [...names.values(), ...net().schools].find(o => apart(o.c, c, net().scale) < 0.5);
+      kind(v.length === 6);
       for (const k of CHOICES) $(`wk-${k}`).setAttribute('aria-pressed', now.includes(k));
       linked = true, carried = false, explain();
       shown = now.includes('short') ? 'short' : 'more';
-      ENDS.forEach((k, i) => {
-        const c = [v[2 * i + 1], v[2 * i]], known = [...names.values(), ...net().schools].find(o => apart(o.c, c, net().scale) < 0.5);
-        set(k, known?.c || c, known);
-      });
+      const stops = v.flatMap((lat, i) => (i % 2 ? [] : [[v[i + 1], lat]]));
+      if (loop) {
+        length(/twenty|forty-five/.exec(chosen)?.[0] || 'thirty');
+        $('walk').scrollIntoView();
+        const o = known(stops[0]);
+        if (put('from', o?.c || stops[0], o)) pick(null), tour(true, stops.slice(1));
+        else pick('from');
+        return;
+      }
+      ENDS.forEach((k, i) => { const o = known(stops[i]); set(k, o?.c || stops[i], o); });
       if (!at.from || !at.to) pick(null), say(net().between.length ? 'route.too_far_measured' : 'route.too_far');
       $('walk').scrollIntoView();
       result();
@@ -297,7 +324,7 @@ const Walk = (() => {
       const small = t => t[0].toLowerCase() + t.slice(1);
       const widths = legend?.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([c, k]) => [k, c, () => T('route.sidewalk', { w: small(T('key.walk.'+k)) })]).reverse();
       const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
-      return { ...made, legend: !!legend, stretches, footpaths, between, places, schools: schools.map(([name, ...c]) => ({ name, c, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
+      return { ...made, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, ...c]) => ({ name, c, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
     }
 
     function pick(which) {
@@ -325,18 +352,21 @@ const Walk = (() => {
       box.innerHTML = `<option value="">${T(!from ? 'route.school_first' : close.length ? 'route.school_choose' : 'route.school_none')}</option>` + close.map(({ s, d }) => `<option value="${schools.indexOf(s)}"${at.to?.known === s ? ' selected' : ''}>${esc(called(s))}, ${metres(d)}</option>`).join('');
     }
 
-    /** known is the street, place or school at this point, when the panel has its name. */
-    function set(which, c, known) {
-      if (!net()) return;
+    /** Puts an end of the route at a point. known is the street, place or school there, when the panel has its name. false when no street is near. */
+    function put(which, c, known) {
       const s = snap(net(), c);
-      if (!s) return say(net().between.length ? 'route.too_far_measured' : 'route.too_far');
+      if (!s) return say(net().between.length ? 'route.too_far_measured' : 'route.too_far'), false;
       at[which] = { c, known, label: () => (known && called(known)) || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : T('route.near_unnamed')) };
       $(`wk-${which}`).value = at[which].label();
       marks[which]?.remove();
       marks[which] = L.marker([c[1], c[0]], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'wk-mark', html: which === 'from' ? 'A' : 'B', iconSize: [28, 28] }) }).addTo(map);
       nearby();
       say();
-      pick(at.from ? (at.to ? null : 'to') : 'from');
+      return true;
+    }
+    function set(which, c, known) {
+      if (!net() || !put(which, c, known)) return;
+      pick(at.from ? (at.to || loop ? null : 'to') : 'from');
       work(true);
       result();
     }
@@ -353,19 +383,96 @@ const Walk = (() => {
       const hit = look(typed) || school || (numbered && look(street));
       if (hit) return set(which, hit.c, hit);
       say('route.not_found');
-      miss('search');
+      quarter(which, typed).then(found => found || miss('search'), e => fault(e, 'loading the neighbourhoods'));
+    }
+    /** Looks for a neighbourhood of that name, once no street or place has it. */
+    async function quarter(which, typed) {
+      const a = area, before = $(`wk-${which}`).value, { places, named } = await get('neighbourhoods.json');
+      const own = named.filter(([, , , i]) => places[i][0] === a), like = ([el, en]) => [plain(el), plain(latin(el)), plain(en || '')];
+      const o = own.find(n => like(n).includes(typed)) || own.find(n => like(n).some(x => x.includes(typed)));
+      if (!o || a !== area || before !== $(`wk-${which}`).value) return !!o;
+      return set(which, [o[4], o[5]], { name: o[0] }), true;
     }
 
     function work(fit) {
+      if (loop) return tour(fit);
       route(fit);
+      through();
+    }
+    function through() {
       // the parts of the town that either route goes through
       const parts = routes ? [...new Set([...routes.more.legs, ...routes.short.legs].map(l => l.p.district).filter(Boolean))] : [], now = routes;
       passes(parts).then(all => all || now !== routes || say('not_loaded'));
     }
-    function route(fit) {
+    function wipe() {
       group.clearLayers(), (routes = null);
       $('wk-out').hidden = true, ($('wk-sum').textContent = '');
       map.getPane('roads').style.opacity = '';
+    }
+    const frame = (...ways) => map.fitBounds(L.latLngBounds(ways.flatMap(r => r.legs).flatMap(l => l.xy.map(c => [c[1], c[0]]))).pad(0.15), { maxZoom: 18 });
+
+    // ---- a round walk
+    /** Switches between a route to another place and a round walk. */
+    function kind(now) {
+      loop = now, asked++;
+      $('wk-there').setAttribute('aria-pressed', !now), $('wk-round').setAttribute('aria-pressed', now);
+      $('wk-end').hidden = now, $('wk-long').hidden = !now, $('wk-how-round').hidden = !now, $('wk-how-routes').hidden = now;
+    }
+    function length(now) {
+      time = now;
+      for (const b of $('wk-long').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.time === now);
+    }
+    const wanted = () => ({ noSteps: on('steps'), avoidUnknown: on('unknown'), avoidRamps: on('ramps') });
+    /** Looks for round walks from the start, or for the one of a link that goes by the junctions `via`. */
+    async function tour(fit, via) {
+      wipe(), (walks = []), (nth = 0);
+      const mine = ++asked;
+      if (!at.from || !net()) return;
+      say('round.looking');
+      try {
+        await script('round.js');
+      } catch (e) {
+        fault(e, 'loading the round walks');
+        return mine === asked && say('not_loaded');
+      }
+      await new Promise(done => setTimeout(done, 30)); // so that the line above is seen first
+      if (mine !== asked) return;
+      const o = wanted(), A = snap(net(), at.from.c, o.noSteps), minutes = Round.MINUTES[time];
+      if (!A) return say('route.no_way_steps');
+      const is = (net().levels ||= Round.levels(net().legend && net().classes));
+      if (via) {
+        const walk = Round.again(net(), is, A, via, minutes, o);
+        if (!walk) return say('round.gone');
+        walks = [walk];
+      } else {
+        const found = Round.suggest(net(), is, A, minutes, o);
+        walks = found.walks;
+        if (!walks.length) return found.best === null ? say('round.none', { n: minutes }) : say('round.none_good', { n: minutes, p: Math.floor(100 * found.best) });
+      }
+      say(), stroll(fit), result();
+    }
+    function stroll(fit) {
+      const walk = walks[nth];
+      routes = { more: walk, short: walk, same: true, avoidRamps: on('ramps'), noSteps: on('steps') };
+      draw(), through();
+      if (fit) frame(walk);
+    }
+    /** The next suggestion. The one of a link came alone, so the others are looked for now. */
+    function another() {
+      const o = wanted(), first = walks[nth];
+      if (walks.length === 1) walks = [first, ...Round.suggest(net(), net().levels, snap(net(), at.from.c, o.noSteps), Round.MINUTES[time], o).walks.filter(w => !Round.same(w, first))];
+      if (walks.length === 1) return say('round.no_other');
+      nth = (nth + 1) % walks.length;
+      say(), stroll(true);
+    }
+    /** What the round walk consists of, in one paragraph. */
+    function tale({ m, levels: v }) {
+      const part = (key, n) => n >= 5 && T(key, { n: metres(n) });
+      return [T('round.sum', { m: metres(m), n: Math.round(m / Round.PACE) }), T('round.good', { n: metres(v.good), p: Math.round((100 * v.good) / m) }), T('round.narrow', { n: metres(v.narrow + v.none) }), part('round.between', v.between), part('round.steps', v.steps), T('route.sum.dark', { n: metres(v.unknown) })].filter(Boolean).join(' ');
+    }
+
+    function route(fit) {
+      wipe();
       if (!at.from || !at.to || !net()) return;
       const noSteps = on('steps'), avoidUnknown = on('unknown'), avoidRamps = on('ramps');
       const A = snap(net(), at.from.c, noSteps), B = snap(net(), at.to.c, noSteps, at.to.known?.school && A ? A.e.group : undefined), o = { noSteps, avoidUnknown };
@@ -380,7 +487,7 @@ const Walk = (() => {
       const alike = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].every(k => Math.abs((a[k] || 0) - (b[k] || 0)) < 1);
       routes = { more, short, avoidRamps, noSteps, same: more.m - short.m < 1 && (!net().ramps || (alike(more.by, short.by) && alike(more.over, short.over))) };
       draw();
-      if (fit) map.fitBounds(L.latLngBounds([...more.legs, ...short.legs].flatMap(l => l.xy.map(c => [c[1], c[0]]))).pad(0.15), { maxZoom: 18 });
+      if (fit) frame(more, short);
     }
 
     function draw() {
@@ -397,18 +504,20 @@ const Walk = (() => {
       const name = avoidRamps ? T('route.name.chosen') : T('route.name.more');
       // two figures that read the same are said once: "0 m instead of 0 m" tells nobody anything
       const both = f => { const [n, n2] = [metres(f(more)), metres(f(short))]; return same ? n2 : T(n === n2 ? 'route.sum.both' : 'route.sum.instead', { n, n2 }); };
-      const sum = [same ? T('route.sum.same', { m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { name, m: metres(longer) }) : T('route.sum.equal', { name }), T('route.sum.walk', { n: both(walk) }), T('route.sum.bare', { n: both(none) }), T('route.sum.dark', { n: both(dark) })].join(' ');
+      const sum = loop ? tale(short) : [same ? T('route.sum.same', { m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { name, m: metres(longer) }) : T('route.sum.equal', { name }), T('route.sum.walk', { n: both(walk) }), T('route.sum.bare', { n: both(none) }), T('route.sum.dark', { n: both(dark) })].join(' ');
       $('wk-sum').textContent = sum.replace(/\.\.(?= |$)/g, '.'); // the Greek for metres ends in a full stop
       const head = avoidRamps ? T('route.chosen') : T('route.more');
       $('wk-more').textContent = head;
-      const middle = ENDS.some(k => at[k].known?.typed), school = at.to.known?.school;
-      $('wk-note').innerHTML = [school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && !wheels && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
+      $('wk-share').textContent = T(loop ? 'round.share' : 'route.link');
+      $('wk-another').hidden = !loop;
+      const middle = ENDS.some(k => at[k]?.known?.typed), school = !loop && at.to.known?.school;
+      $('wk-note').innerHTML = [loop && short.twice * short.m >= 20 && T('round.twice', { n: metres(short.twice * short.m) }), school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && !wheels && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
         dark(r) * 2 >= r.m && `<b>${T('route.mostly_unknown')}</b>`,
         dark(r) >= 5 && T('route.gap', { n: Math.max(1, Math.round((100 * dark(r)) / r.m)) })].filter(Boolean).map(t => `<span>${t}</span>`).join(' ');
       const count = (key, c, label, f) => `<tr class="cr"><th scope="row">${key}${label}</th>${cols.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;
       const over = ramps ? OVER.filter(([k]) => cols.some(x => x.over[k])).map(([k, c]) => count(`<i class="dot" style="background:var(--${c})"></i>`, c, T('route.cross.'+k), x => x.over[k] || 0)).join('')
         : crossings ? count('', '', T('route.crossings'), x => passed(x, crossings) || T('route.none_recorded')) : '';
-      $('wk-tab').innerHTML = `<thead><tr><th scope="col">${T('route.along')}</th>${same ? '' : `<th scope="col">${head}</th>`}<th scope="col">${T('route.short')}</th></tr></thead><tbody>${rows.filter(([k]) => cols.some(x => x.by[k])).map(([k, c, label]) => `<tr><th scope="row"><i class="wk-key${k === 'unknown' || k === 'path' ? ' un-key' : k === 'steps' ? ' st-key' : ''}" style="--c:var(--${c})"></i>${label()}</th>${cols.map(x => `<td>${metres(x.by[k] || 0)}</td>`).join('')}</tr>`).join('')}<tr class="sum"><th scope="row">${T('route.whole')}</th>${cols.map(x => `<td>${metres(x.m)}</td>`).join('')}</tr>${over}</tbody>`;
+      $('wk-tab').innerHTML = `<thead><tr><th scope="col">${T('route.along')}</th>${same ? '' : `<th scope="col">${head}</th>`}<th scope="col">${T(loop ? 'round.column' : 'route.short')}</th></tr></thead><tbody>${rows.filter(([k]) => cols.some(x => x.by[k])).map(([k, c, label]) => `<tr><th scope="row"><i class="wk-key${k === 'unknown' || k === 'path' ? ' un-key' : k === 'steps' ? ' st-key' : ''}" style="--c:var(--${c})"></i>${label()}</th>${cols.map(x => `<td>${metres(x.by[k] || 0)}</td>`).join('')}</tr>`).join('')}<tr class="sum"><th scope="row">${T(loop ? 'round.whole' : 'route.whole')}</th>${cols.map(x => `<td>${metres(x.m)}</td>`).join('')}</tr>${over}</tbody>`;
       $('wk-which').hidden = same;
       for (const k of ['more', 'short']) $(`wk-${k}`).setAttribute('aria-pressed', k === shown);
       // one entry for each street, or for each side of it where the route changes sides
@@ -437,7 +546,7 @@ const Walk = (() => {
     function clear() {
       for (const k of ENDS) delete at[k], marks[k]?.remove(), delete marks[k], ($(`wk-${k}`).value = '');
       net() ? nearby() : ($('wk-school').hidden = true); // the streets of another town are still to come
-      shown = 'more', pick(null), say(), work();
+      shown = 'more', (walks = []), pick(null), say(), work();
       linked = false, ($('wk-way').hidden = true), $('wk-share').setAttribute('aria-expanded', 'false');
       if (location.hash.includes('/route/')) history.replaceState(null, '', home());
     }
@@ -505,7 +614,7 @@ const Walk = (() => {
         way = null;
         return link.school === undefined ? follow(link) : toSchool(link.school);
       }
-      for (const k of ENDS) if (!at[k]) named(k);
+      for (const k of loop ? ['from'] : ENDS) if (!at[k]) named(k);
       at.from || pick('from');
     }
 
@@ -518,6 +627,16 @@ const Walk = (() => {
       if (e.target.value && s) set('to', s.c, s);
     };
     for (const k of CHOICES) $(`wk-${k}`).onclick = e => (e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'), k === 'steps' && ((carried = false), explain()), work());
+    for (const [k, now] of [['there', false], ['round', true]]) $(`wk-${k}`).onclick = () => {
+      if (loop === now) return;
+      kind(now);
+      const here = now && !at.from && net() && spot();
+      if (here && snap(net(), here.c)) return set('from', here.c, here);
+      say(), work(true);
+      pick(!at.from ? 'from' : now || at.to ? null : 'to');
+    };
+    for (const b of $('wk-long').querySelectorAll('button')) b.onclick = () => (length(b.dataset.time), work(true));
+    $('wk-another').onclick = another;
     for (const k of ['more', 'short']) $(`wk-${k}`).onclick = () => ((shown = k), draw());
     $('wk-share').onclick = () => (($('wk-way').hidden = !$('wk-way').hidden), $('wk-share').setAttribute('aria-expanded', !$('wk-way').hidden), offer());
     $('wk-clear').onclick = () => (clear(), pick('from'));
@@ -532,7 +651,7 @@ const Walk = (() => {
       relabel() {
         suggest(), net() && nearby();
         for (const k of ENDS) if (at[k]) $(`wk-${k}`).value = at[k].label();
-        say(said);
+        say(...said);
         if (routes) draw();
       },
       town(a) {
@@ -542,5 +661,5 @@ const Walk = (() => {
       },
     };
   }
-  return { kindOf, kindsOf, unpack, network, snap, slice, find, passed, panel };
+  return { kindOf, kindsOf, unpack, network, snap, slice, find, queue, told, passed, apart, EXTRA, CROSS, DETOUR, foot, panel };
 })();

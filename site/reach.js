@@ -1,6 +1,6 @@
 /* "How far in 10 minutes", in the tool "Wheelchair, pram" (features/who-fits.js), which fetches this file when a visitor presses its button.
    From one point it shows what somebody on foot reaches by any mapped street, and what is left of it on sidewalks that are wide enough for the visitor's choice.
-   - Both move at the same speed, so the difference comes from the sidewalks alone. PACE is the speed that crossing signals are timed for (who-fits.reach.method has the source).
+   - Both move at the same speed, so the difference comes from the sidewalks alone. PACE is the speed that crossing signals in the USA were typically timed for in 2004 (who-fits.reach.method has the source).
    - Each stretch counts by who-fits.js: wide enough, too narrow or unknown. Pedestrian streets are taken as usable, and the page says so. Unknown is never taken as wide enough:
      it has a colour and a figure of its own, for how far one gets if all of it were wide enough. Footpaths, and the streets that only link measured ones, are unknown.
    - Steps are for people on foot only, also for two side by side when they would have to leave the sidewalk: `steps` says whether the choice may take them.
