@@ -1,7 +1,6 @@
 // {"on": ["map"], "view": "walk"}
 /* "Wheelchair, pram", beside the views: the visitor chooses who is walking, and the map shows where the sidewalk of at least one side is wide enough.
-   - A side is wide enough only when all of its width class is: Athens' "1.0-2.0" is not enough for 1.5 m. It is too narrow when the class ends at or under the need.
-     Anything else, and a side without a width, is unknown. A width in metres counts at its narrowest point, where the source gives that.
+   - ../fit.js says when a side is wide enough, too narrow or unknown.
    - One wide side is enough. The street is too narrow only when both sides are known to be. Pedestrian streets have a colour of their own and are not judged. Steps are left out.
    - Only today's widths count. A town without them does not offer this, and says so under its colours (fix.planned and fix.roads).
    - It is the total width, never the clear passage: nothing here says that somebody can pass.
@@ -26,23 +25,9 @@ function wheels(on) {
 }
 document.querySelector('.views').addEventListener('click', ({ target }) => { const b = target.closest('button'); if (b && b.id !== 'm-who-fits') wheels(false); });
 
-/** Where the width of a side begins and ends, in metres. null when it is unknown. */
-function range(p, d) {
-  const c = p[`survey_sidewalk_${d}_class_m`];
-  if (c === 'none') return [0, 0];
-  if (c) { const n = c.replace(/^[<>≤≥]/, '').split('-').map(Number); return /^[<≤]/.test(c) ? [0, n[0]] : /^[>≥]/.test(c) ? [n[0], Infinity] : n; }
-  const w = p[`outline_sidewalk_${d}_width_m`] ?? p[`basemap_sidewalk_${d}_m`] ?? p[`survey_sidewalk_${d}_min_m`];
-  return w == null ? null : [w, w];
-}
-// Larissa gives both widths of some streets without saying which side has which
-const both = p => (p.survey_sidewalk_narrower_m == null ? ['left', 'right'].map(d => range(p, d)) : [p.survey_sidewalk_narrower_m, p.survey_sidewalk_wider_m].map(w => [w, w]));
-// a width that was measured is too narrow only below the need, a class also when it ends there
-const short = ([from, to], need) => to < need || (to === need && from < to);
-const judge = (p, need) => { const s = both(p); return s.some(r => r && r[0] >= need) ? 'fits' : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown'; };
-
 export default {
   near: NEAR,
-  judge,
+  judge: Fit.judge,
   /** The link of an answer (../reach-picture.js) was followed. The page then opens the tool. */
   start(town, part, [lat, lon], chosen) { if (WHO[chosen]) who = chosen, near = { here: `${town} ${part}`, at: [lon, lat] }; },
   map(box, app) {
@@ -56,7 +41,7 @@ export default {
     const { rows, onFoot, map, marks, thick, T, num } = app, streets = rows.filter(p => !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class));
 
     const found = { fits: [], unknown: [], narrow: [], ped: rows.filter(p => !p.survey_steps && p.road_class !== 'steps' && (p.survey_pedestrian_street || p.road_class === 'pedestrian')) }, km = r => num(metres(r) / 1000, 1);
-    for (const p of streets) found[judge(p, WHO[who][0])].push(p);
+    for (const p of streets) found[Fit.judge(p, WHO[who][0])].push(p);
     const choices = `<div class="b tg" role="group" aria-label="${T('who-fits.who')}">${Object.keys(WHO).map(k => `<button data-who="${k}" aria-pressed="${k === who}">${T(WHO[k][1])}</button>`).join('')}</div>`
       + `<p style="margin-top:12px">${T('who-fits.need', { w: num(WHO[who][0], 1) })}</p>`;
     // the point stays while the town and the choice allow it
@@ -67,7 +52,7 @@ export default {
       box.innerHTML = `${choices}<div>${T('loading')}</div>`; choose();
       const under = map.getPane('roads').style, inner = box.lastElementChild, end = () => { stop = () => {}; under.filter = ''; marks.off('remove', end); };
       stop = end; under.filter = 'grayscale(1) opacity(.3)'; marks.on('remove', end);
-      return import('../reach.js').then(x => x.show(inner, app, { state: near, judge: p => judge(p, WHO[who][0]), steps: who === 'together', who, need: WHO[who][0], again, back: () => { near = null; again('[data-reach=ask]'); } }))
+      return import('../reach.js').then(x => x.show(inner, app, { state: near, judge: p => Fit.judge(p, WHO[who][0]), steps: who === 'together', who, need: WHO[who][0], again, back: () => { near = null; again('[data-reach=ask]'); } }))
         .catch(e => { app.fault(e, 'how far in 10 minutes'); inner.textContent = T('not_loaded'); });
     }
     const to = can.includes(who) ? who : can[0]; // when the widths here do not answer it for this choice, the button names the one that they do

@@ -385,6 +385,8 @@ The search box finds towns, neighbourhoods, streets, schools and health services
 
 ## Sharing a street
 
+The card of a street first says whether a sidewalk of the stretch is wide enough for a wheelchair, 0.9 m (`site/fit.js`, by total width, or by what a measured obstacle leaves). Then come the widths, and two closed groups: "What you can do" and "More about this street".
+
 "Share this street" on a street's card gives a link to it and a picture of it, drawn to scale. Both are made in the visitor's browser by `site/share.js` and `site/picture.js`, from the files of the [open dataset](#one-open-dataset), so a new town needs nothing for it.
 
 - The link is `/<town>?street=<id>&at=<lat>,<lon>`, and `&part=<n>` in a town with parts. `/<town>` is a small static page with the town's title for social apps, which leads on to `/#<town>-<part>/<id>/<lat>,<lon>`. Apps do not see what follows a `#`. The page is a file, so opening a link never starts the Worker.

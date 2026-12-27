@@ -9,7 +9,7 @@ from test_walk import ask
 
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
-shown = lambda page: [page.inner_text(i) for i in ('#wk-sum', '#wk-note', '#wk-tab', '#wk-list')] + [page.input_value(i) for i in ('#wk-from', '#wk-to')] + [
+shown = lambda page: [page.text_content(i) for i in ('#wk-sum', '#wk-note', '#wk-tab', '#wk-list')] + [page.input_value(i) for i in ('#wk-from', '#wk-to')] + [
     page.get_attribute(f'#wk-{k}', 'aria-pressed') for k in ('unknown', 'steps', 'ramps', 'more', 'short')]
 
 def link(page):
@@ -34,7 +34,7 @@ def test_the_link_opens_the_same_routes_with_the_same_choices(visit):
         if choices: assert shown(page) == choices
         inside = page.url; assert '#athens-2/route/' in inside
         page.goto('about:blank'); page.goto(inside); page.locator('#wk-out').wait_for(); assert page.url == inside       # so a reload keeps the route
-    page.click('#wk-steps'); assert page.url.endswith('/unknown-steps')                                # the address follows the choices as well
+    assert page.locator('#wk-steps').is_hidden(); page.click('#wk-opts > summary'); page.click('#wk-steps'); assert page.url.endswith('/unknown-steps')                                # the address follows the choices as well
     page.click('#wk-clear'); assert page.url.endswith('#athens-2') and page.locator('#wk-out').is_hidden() and page.locator('#wk-way').is_hidden()
     assert not page.problems
 
@@ -63,7 +63,7 @@ def test_the_routes_are_fetched_only_when_they_are_opened_and_again_after_a_fail
     page.route('**/route.js', lambda r: r.abort()); page.click('#walk summary')
     page.wait_for_function('t => document.getElementById("wk-load").textContent === t', arg=TEXT['not_loaded']['en'])
     page.unroute('**/route.js'); page.click('#walk summary'); page.wait_for_timeout(200); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
-    page.click('#walk .rest > summary'); assert page.inner_text('#wk-how') == TEXT['route.method_paths']['en']
+    page.click('#wk-method > summary'); assert page.inner_text('#wk-how') == TEXT['route.method_paths']['en']
 
 def test_the_link_is_in_greek_too(visit):
     page = ready(visit(360, 780, locale='el-GR')); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
