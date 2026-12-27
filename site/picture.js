@@ -146,7 +146,7 @@ const Picture = (() => {
   const day = (date, lang) => { const [y, m, d] = date.split('-'); return !m ? y : new Date(Date.UTC(y, m - 1, d || 1)).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB', { timeZone: 'UTC', year: 'numeric', month: 'long', ...(d && { day: 'numeric' }) }); };
   /** A width in words, as the card of the street says it. */
   function words(t, w) {
-    const { T, num } = t, n = v => w.figure === 'class' ? num(v, 1) : num(v);
+    const { T, num } = t, n = v => w.figure === 'class' ? num(v, Number.isInteger(+(v * 10).toFixed(6)) ? 1 : 2) : num(v); // 2.0, but 2.05
     return !w ? T('sharing.unknown') : w.figure === 'none' ? T('width.zero') : w.min_m == null ? T(w.as_published[0] === '≤' ? 'width.up_to' : 'width.under', { w: n(w.max_m) }) : w.max_m == null ? T(w.as_published[0] === '≥' ? 'width.from' : 'width.over', { w: n(w.min_m) })
       : T('m', { w: w.min_m === w.max_m ? n(w.min_m) : `${n(w.min_m)}–${n(w.max_m)}` });
   }
