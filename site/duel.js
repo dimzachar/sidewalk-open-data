@@ -244,7 +244,7 @@ function result(a, b) {
 /** The way to the text for the municipality: the card of the worst stretch on the map. */
 function act(o) {
   const says = o.t.widths.map(w => Pick.judge(w, o.t.limit)), bad = r => (r.foot ? 0 : r.sides.filter(w => ['none', 'narrow'].includes(says[w])).length * r.length_m), r = o.rows.reduce((x, y) => (bad(y) > bad(x) ? y : x));
-  const to = `${lang() === 'el' ? '/el' : '/'}#${o.town}${r.part ? `-${r.part}` : ''}/${encodeURIComponent(r.id)}/${middle(r.xy).reverse().join()}`;
+  const to = `${lang() === 'el' ? '/el' : '/'}#${o.town}${r.part ? `-${r.part}` : ''}/${encodeURIComponent(r.id)}/${middle(r.xy).reverse().join()}/write`;
   return `<section class="act"><h2>${W('act')}</h2><p>${W('act.text', { name: named(o) })}</p><a href="${esc(to)}">${W('act.link')}</a></section>`;
 }
 

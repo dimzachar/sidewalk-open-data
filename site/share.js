@@ -2,15 +2,16 @@
 const Share = (() => {
   const NEAR = 60; // metres: a stretch further than this from where the link points is not the same one
   const at = p => { const [x, y] = Summary.middle(p.xy); return [y, x].map(v => v.toFixed(5)).join(); };
-  /** The address of a stretch inside the page, and the one to send to people. /<town> is a small page with the town's preview for social apps. */
+  /** The address of a stretch inside the page, and the one to send to people. /<town> is a small page with the town's preview for social apps.
+      /ask after it asks whoever opens it to press "I can't pass here" too, and /write opens the letter to the municipality (cant-pass.js). */
   const hash = (p, part) => `#${p.settlement}${part ? '-' + part : ''}/${encodeURIComponent(p.id)}/${at(p)}`;
   const link = (p, part) => `${location.origin}/${p.settlement}?street=${encodeURIComponent(p.id)}&at=${at(p)}${part ? '&part=' + part : ''}`;
   function read(address) {
-    const m = /^#([a-z-]+?)(?:-(\d+))?(?:\/([^/]+)\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(address);
+    const m = /^#([a-z-]+?)(?:-(\d+))?(?:\/([^/]+)\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+)(?:\/(ask|write))?)?$/i.exec(address);
     if (!m) return null;
     let id = m[3];
     try { id = id && decodeURIComponent(id); } catch { /* a damaged id: the place still finds the stretch */ }
-    return { town: m[1], part: m[2], street: id && { id, lat: +m[4], lon: +m[5] } };
+    return { town: m[1], part: m[2], street: id && { id, lat: +m[4], lon: +m[5], then: m[6] } };
   }
   /** The stretch that a link means. A rebuild of the data can number the stretches anew, so an id counts only at its place. */
   function find(rows, { id, lat, lon }) {
