@@ -17,6 +17,8 @@
    A list of problems can also have count(app), which gives the number of its streets, shown beside its title. With 0 the list is left out in this town.
    For that the file, not its texts, is fetched when a visitor opens the group. app then has no marks.
    app has the tools that index.html hands to Features.panel(). One is spell(name), which writes a street's name as HTML, in Latin letters on the English page. And it has:
+     keep        keep(button, streets, name, rows) puts a button after another one that saves a list of more than 60 streets as a table (keep.js).
+                 rows() gives {name, p, html} for each street: the stretch to link to, and its row as the list shows it
      town, part  what is open. part is null for a town without parts
      rows        the stretches of the town, or of its open part, as in the dataset
      street      the stretch that the visitor chose, for street()

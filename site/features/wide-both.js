@@ -24,7 +24,7 @@ function pieces(rows) {
 
 export default {
   town(box, app) {
-    const { town, part, rows, sides, onFoot, open, map, marks, thick, T, num, spell, nice } = app;
+    const { town, part, rows, sides, onFoot, open, map, marks, thick, keep, T, num, spell, nice } = app;
     if (place !== (place = `${town} ${part}`)) all = false;
     // some sources give both widths of a street without saying which side has which
     const two = p => p.survey_sidewalk_narrower_m != null, known = p => two(p) || sides(p).every(Boolean);
@@ -46,6 +46,7 @@ export default {
     box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(longest(shown[i].piece), 1)));
     const button = box.querySelector('.more');
     if (button) button.onclick = () => { all = !all; marks.clearLayers(); this.town(box, app); box.querySelector('.more').focus(); };
+    if (button && all) keep(button, streets.length, 'wide-both', () => streets.map((o, i) => ({ name: o.name, p: longest(o.piece), html: row(o, i) })));
 
     // shaded from below, so that the colours of the sidewalks stay as they are
     if (!map.getPane('wide-both')) {
