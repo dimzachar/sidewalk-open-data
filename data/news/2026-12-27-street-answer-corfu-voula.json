@@ -1,0 +1,6 @@
+{
+ "kind": "feature",
+ "towns": ["corfu", "voula"],
+ "en": "Look up a street in Corfu town or Voula and the first lines tell you about all of it: its width between property lines in Corfu, and by the city plan in Voula.",
+ "el": "Αναζητήστε έναν δρόμο στην πόλη της Κέρκυρας ή στη Βούλα και οι πρώτες γραμμές μιλούν για ολόκληρο τον δρόμο: το πλάτος του ανάμεσα στις ιδιοκτησίες στην Κέρκυρα, και στο σχέδιο πόλης στη Βούλα."
+}
