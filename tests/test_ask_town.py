@@ -16,6 +16,8 @@ TOWNS = town_files.towns(ROOT / 'data')
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 SOURCES = load('published_widths.json')['sources']
 BOX = '#feature-street-ask-town'
+LETTERS = town_files.letters(ROOT / 'data')
+GIVEN = ('kos_mayor@kos.gr', 'epikoinonia.ilioupoli.gr@outlook.com')      # what these two websites give as the address of the whole municipality
 
 def tight(c): return c == 'none' or c[0] not in '>≥' and float(c.lstrip('<≤').split('-')[-1]) <= 1.5
 
@@ -89,8 +91,21 @@ def test_the_visitor_copies_or_mails_the_text_and_the_page_sends_nothing(visit):
     page.fill('#ask-body', text + '\nΜαρία & Νίκος'); page.click('#ask-copy'); page.wait_for_function("document.getElementById('ask-msg').textContent === 'Copied.'")
     assert page.evaluate('navigator.clipboard.readText()').replace('\r', '') == text + '\nΜαρία & Νίκος'
     page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#ask-mail'); mail = urlparse(page.get_attribute('#ask-mail', 'href')); q = parse_qs(mail.query)
-    assert mail.scheme == 'mailto' and not mail.path and q['body'][0].replace('\r\n', '\n') == text + '\nΜαρία & Νίκος' and 'Πλαστήρα' in q['subject'][0]
+    assert mail.scheme == 'mailto' and mail.path == LETTERS['agios-nikolaos']['email'] and q['body'][0].replace('\r\n', '\n') == text + '\nΜαρία & Νίκος' and 'Πλαστήρα' in q['subject'][0]
     assert not asked and not page.problems
+
+def test_every_address_is_a_general_one_with_the_page_where_it_stands():
+    for town, x in LETTERS.items():
+        assert set(x) - {'email'} == {'page', 'seen'} and re.fullmatch(r'\d{4}-\d\d-\d\d', x['seen']) and urlparse(x['page']).scheme == 'https' and 'walk' in TOWNS[town]['views'], town
+        if 'email' in x: assert re.fullmatch(r'(proto[ck]oll?o|info|contact|helpdesk|gram|dimos|dserron|zitsa|agankam)@[a-z0-9.-]+\.gr', x['email']) or x['email'] in GIVEN, town       # an office, never a person. A new kind of address is looked at first
+    assert json.loads((ROOT / '_site/letter-to.json').read_text(encoding='utf8')) == LETTERS
+
+def test_the_letter_says_where_it_goes_and_works_where_no_address_is_known(visit):
+    page = ready(visit(town='athens-1', locale='el-GR')); opened(page, 'Σόλωνος'); link = page.locator('#ask-to a'); assert link.get_attribute('href') == LETTERS['athens']['page'] and page.locator('#ask-mail').count() == 0       # Athens takes requests on a page
+    page.click('#lang'); page.wait_for_function("document.querySelector('#ask-to')?.textContent.startsWith('This municipality takes messages')")
+    page = ready(visit()); opened(page, 'Νικολάου Πλαστήρα'); x = LETTERS['agios-nikolaos']; assert x['email'] in page.inner_text('#ask-to') and page.get_attribute('#ask-to a', 'href') == x['page'] and '27/12/2026' in page.inner_text('#ask-to')
+    page = visit(); page.route('**/letter-to.json', lambda r: r.fulfill(json={})); ready(page); opened(page, 'Νικολάου Πλαστήρα'); assert 'own website' in page.inner_text('#ask-to') and page.locator('#ask-to a').count() == 0
+    page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#ask-mail'); assert page.get_attribute('#ask-mail', 'href').startswith('mailto:?subject=') and not page.problems
 
 def test_it_is_offered_only_under_a_street_with_a_narrow_or_missing_sidewalk(visit):
     page = ready(visit()); want = expected('agios-nikolaos'); by = defaultdict(list)

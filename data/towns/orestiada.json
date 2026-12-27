@@ -131,5 +131,6 @@
  },
  "pages": {
   "Orestiada accessibility plan": "https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf"
- }
+ },
+ "letter": {"email": "info@orestiada.gr", "page": "https://orestiada.gr/contact/", "seen": "2026-12-27"}
 }

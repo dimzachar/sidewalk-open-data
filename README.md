@@ -123,6 +123,8 @@ A town is a few files of its own. The site's shared files stay as they are, so s
 
 A town with sidewalk widths gets the "Fix first" view by itself, whatever its width classes. Run `python scripts/fetch_town_places.py <town>` after its dataset is written, so that the list also counts schools, health services and bus stops. Until then the page says that they were not looked up.
 
+`letter` is where the text for the municipality goes: its general email address with the page of its own website where it stands, or the page where it takes requests. Take it from no other place, and leave it out when it is not there.
+
 Leave out `order`: the town then goes last in each list. A town with today's sidewalks on streets that join each other also gets `"tools": ["routes"]`, after `python scripts/fetch_town_footpaths.py <town>`, see [Walking routes](#walking-routes). A kind of width, class or view that no town has yet also needs its colours and texts in `site/`.
 
 ## One open dataset
