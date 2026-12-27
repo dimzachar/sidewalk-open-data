@@ -64,9 +64,10 @@ const Towns = (() => {
       const { streets: hits, more, number } = asked.length > 1 && known ? streets.search(typed, current(), titles) : { streets: [], more: 0 };
       const numbered = number && hits[0]; // the first street says that the house number was left out
       const cities = all().filter(a => matches(typed, titles(a))).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
-      // a whole name goes before the start of one
+      // a whole name goes before the start of one, and a town before a street that has only its last word typed
+      const first = s => s.full || (s.sure && !cities.length);
       const lost = asked.length > 2 && !cities.length && streets.missing(asked, !hits.length); // before the streets, because many are named after a town
-      found = [...(lost ? [{ missing: lost }] : []), ...cities.filter(sure), ...hits.filter(s => s.sure), ...cities.filter(c => !sure(c)), ...hits.filter(s => !s.sure)];
+      found = [...(lost ? [{ missing: lost }] : []), ...cities.filter(sure), ...hits.filter(first), ...cities.filter(c => !sure(c)), ...hits.filter(s => !first(s))];
       list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="a-missing" data-missing="${o.missing.id}" aria-selected="false"><i></i><span>${T('street.town_missing', { town: esc(o.missing.names[+(document.documentElement.lang === 'el')]) })}<br><u class="s">${T('street.town_why')}</u></span></li>` : o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${esc(o.street)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.street) !== o.street ? esc(latin(o.street)) + ', ' : ''}${esc(name(o.town))}${o.part ? ', ' + T(`part.${o.town}.${o.part}`) : ''}${o === numbered ? `<br>${T('street.number', { number: esc(number) })}` : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
       list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
       $('town-none').textContent = asked.length > 1 && !known ? T(missing ? 'street.not_loaded' : 'street.loading') : more ? T('street.more', { n: more }) : found.length ? '' : T('town.none');
