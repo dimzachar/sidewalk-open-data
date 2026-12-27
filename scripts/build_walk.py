@@ -2,7 +2,8 @@
 
 <town>-walk.json, for a town with crossings or ramps of its own, or with parts:
 crossings  {stretch id: [at its start, at its end]}, what the town's source says about crossing the street there, null where it says nothing
-           Athens: both_ends, one_end or none, the kerb ramps of the crossing. Chania: adequate (the ramps on both sides) or not_adequate (a ramp on either side)
+           Athens: both_ends, one_end or none, the kerb ramps of the crossing, or level where it is level with the street or at a pedestrian
+           street and has no ramp record, because the survey asks for no ramp there. Chania: adequate (the ramps on both sides) or not_adequate (a ramp on either side)
 streets    only for a town with parts, because the page loads one part at a time and a walk may cross several.
            names, classes: lists that the rows point into. rows: id, district, name, left and right sidewalk, p for a pedestrian street or s for steps,
            the side of the compass that is on the left, and the line in millionths of a degree: the first point, then the step to each next one
@@ -14,12 +15,13 @@ from collections import defaultdict
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
+from near_ramps import LEVEL
 
 to_metres = Transformer.from_crs(4326, 2100, always_xy=True).transform
 NEAR = 20                      # a crossing or ramp belongs to the end of a stretch that is this near (m), and to neither if it is further along
 TOUCH = 1                      # a street that ends this close to the middle of another meets it there (m)
 POINTS = ('north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west')
-WORST = ('none', 'one_end', 'both_ends')
+WORST = ('none', 'one_end', 'both_ends', 'level')
 
 def _end(line, p):
     """Which end of the line the point is at, 0 or 1, or None."""
@@ -35,10 +37,11 @@ def crossings(rows, access):
     found, sides = defaultdict(list), defaultdict(lambda: defaultdict(list))
     for x in access:
         o = x['properties']; xy = x['geometry']['coordinates']
-        if o['kind'] == 'crossing' and o.get('ramps') and o.get('place') != 'footbridge':          # a footbridge is another way over, usually with steps
+        ramps = o.get('ramps') or ('level' if o.get('place') == LEVEL else None)
+        if o['kind'] == 'crossing' and ramps and o.get('place') != 'footbridge':          # a footbridge is another way over, usually with steps
             p = LineString([to_metres(*c) for c in xy]).interpolate(.5, normalized=True)
             for i in o['stretches']:
-                if (end := _end(lines[i], p)) is not None: found[i, end].append(o['ramps'])
+                if (end := _end(lines[i], p)) is not None: found[i, end].append(ramps)
         if o['kind'] == 'ramp' and o.get('rating'):
             p = Point(to_metres(*xy[len(xy) // 2]))
             for i in o['stretches']:

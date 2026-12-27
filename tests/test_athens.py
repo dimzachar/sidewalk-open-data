@@ -142,6 +142,20 @@ def test_crossings_that_do_not_load_leave_the_view_as_it_was(visit):
     page.click('#m-steps'); page.wait_for_function("document.getElementById('msg').textContent.includes('did not load')")
     assert page.get_attribute('#m-walk', 'aria-pressed') == 'true' and page.locator('#steps').is_hidden()
 
+def test_a_level_crossing_is_not_called_a_gap(visit):
+    page = ready(visit())
+    def card(place):
+        """What the card says in the view of the crossings about a street whose only crossing is of this kind and has no ramp record."""
+        only = Counter(i for p in CROSSINGS for i in p['stretches'])
+        o = next(p for p in CROSSINGS if p['place'] == place and not p['ramps'] and any(only[i] == 1 for i in p['stretches']))
+        i = next(i for i in o['stretches'] if only[i] == 1); xy = next(f for f in FEATURES if f['properties']['id'] == i)['geometry']['coordinates'][0]
+        page.goto('about:blank'); page.goto(f"{page.site}#athens-{o['district']}/{i}/{xy[1]:.5f},{xy[0]:.5f}"); ready(page); page.locator('#card h3').wait_for()
+        page.click('#m-steps'); page.wait_for_function("document.querySelector('#card').textContent.includes('zebra')")
+        return page.inner_text('#card')
+    level, other = card('pedestrian_street'), card('mid_block')
+    assert 'none needed where it is level' in level and 'ramps not recorded' not in level
+    assert 'ramps not recorded' in other and 'none needed' not in other and not page.problems
+
 def test_a_street_is_found_in_any_district_and_town(visit):
     page = ready(visit())
     find(page, 'Φωκίωνος Νέγρη'); page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Φωκίωνος Νέγρη')")
@@ -169,7 +183,7 @@ def test_a_district_that_does_not_load_leaves_the_map_as_it_was(visit):
 def test_a_visitor_can_report_a_width_in_athens(visit, site):
     page = ready(visit(390, 844))
     choose(page, 'athens'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Athens')")
-    tap(page); page.click('.rep summary'); page.fill('#rn', 'Athens test'); page.click('.rep form button')
+    tap(page); page.click('.rep summary'); page.fill('#rn', 'Athens test'); page.check('.rep [value=left]'); page.click('.rep form button')
     page.get_by_text('The report is saved').wait_for()
     assert site.sql('reports', "SELECT segment_id FROM reports WHERE note = 'Athens test'")[0]['segment_id'].startswith('ath-')
 

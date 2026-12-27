@@ -102,7 +102,7 @@ def test_a_visitor_can_report_a_wrong_width(visit, site):
     form = page.locator('.rep form'); stretch = form.get_attribute('data-id')
     form.locator('button').click()
     assert 'Give the right width or a note' in form.locator('[role=status]').inner_text()
-    page.select_option('#rp', 'road'); page.fill('#rw', '4.35'); page.fill('#rn', 'Μέτρηση με <b>μετροταινία</b>')
+    page.check('.rep [value=road]'); page.fill('#rw', '4.35'); page.fill('#rn', 'Μέτρηση με <b>μετροταινία</b>')
     form.locator('button').click()
     page.get_by_text('The report is saved').wait_for()
     row = site.sql('reports', 'SELECT * FROM reports')[-1]
@@ -111,7 +111,7 @@ def test_a_visitor_can_report_a_wrong_width(visit, site):
 
 def test_a_refused_report_says_why_and_keeps_the_text(visit):
     page = ready(visit(block='api/report'))
-    tap(page); page.click('.rep summary'); page.fill('#rn', 'Too narrow'); page.click('.rep form button')
+    tap(page); page.click('.rep summary'); page.fill('#rn', 'Too narrow'); page.check('.rep [value=left]'); page.click('.rep form button')
     page.get_by_text('The report was not saved').wait_for()
     assert page.input_value('#rn') == 'Too narrow' and page.locator('.rep form button').is_enabled()
 
@@ -185,7 +185,7 @@ def test_greek_fits_on_a_phone(visit):
 
 def test_a_refused_report_is_explained_in_greek(visit):
     page = ready(visit(locale='el-GR'))
-    tap(page); page.click('.rep summary'); page.fill('#rn', 'x')
+    tap(page); page.click('.rep summary'); page.fill('#rn', 'x'); page.check('.rep [value=left]')
     page.evaluate("document.querySelector('.rep form').dataset.id = 'nowhere'")
     page.click('.rep form button')
     page.get_by_text(TEXT['refused.street']['el']).wait_for()

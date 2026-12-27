@@ -27,7 +27,7 @@ const Folds = (() => {
   aside.addEventListener('toggle', ({ target: e }) => {
     if (!e.open) { if (e.matches('.group')) for (const f of e.querySelectorAll('.find[open]')) f.open = false; return; }
     if (e.matches(`${TOOLS},${LISTS},#walk`)) for (const f of aside.querySelectorAll(e.matches(TOOLS) ? `${TOOLS},${LISTS}` : TOOLS)) if (f !== e) f.open = false;
-    if (e === pressed && phone.matches && e.matches('.group,.find,#sum')) bring(e);
+    if (e === pressed && phone.matches && e.matches('.group,.find,#sum,.rep')) bring(e);
   }, true);
 
   return {
