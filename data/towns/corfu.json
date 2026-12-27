@@ -32,6 +32,14 @@
    "en": "For Corfu town, only the width between property lines was found",
    "el": "Για την πόλη της Κέρκυρας βρέθηκε μόνο το πλάτος ανάμεσα στα όρια των ιδιοκτησιών"
   },
+  "fix.property.corfu": {
+   "en": "Only the width between property lines is known here, not today’s sidewalks, so the map can’t say where a wheelchair fits or what to fix first.",
+   "el": "Εδώ είναι γνωστό μόνο το πλάτος ανάμεσα στα όρια των ιδιοκτησιών, όχι τα σημερινά πεζοδρόμια, γι’ αυτό ο χάρτης δεν μπορεί να πει πού χωράει ένα αμαξίδιο ή τι να φτιαχτεί πρώτα."
+  },
+  "near.property.corfu": {
+   "en": "Only its width between property lines is known, not that of its road or sidewalks.",
+   "el": "Είναι γνωστό μόνο το πλάτος του ανάμεσα στα όρια των ιδιοκτησιών, όχι του οδοστρώματος ή των πεζοδρομίων."
+  },
   "lead.corfu": {
    "en": "The widths are the whole street between the properties on its two sides, with its sidewalks and any other public strip. The map has no width of a road or a sidewalk by itself here.",
    "el": "Τα πλάτη αφορούν όλον τον δρόμο ανάμεσα στις ιδιοκτησίες των δύο πλευρών, μαζί με τα πεζοδρόμια και κάθε άλλη κοινόχρηστη λωρίδα. Ο χάρτης δεν έχει εδώ χωριστό πλάτος για οδόστρωμα ή πεζοδρόμιο."

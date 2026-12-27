@@ -161,7 +161,7 @@ def test_a_footpath_on_a_route_links_to_its_source(visit):
     page = ready(visit(360, 780, locale='el-GR'))
     page.click('#walk summary'); page.wait_for_selector('.wk-osm', state='attached')
     for box, name in (('#wk-from', 'Αγίων Πάντων'), ('#wk-to', 'Γεώργιου Σεφέρη')): page.fill(box, name); page.press(box, 'Enter')
-    page.locator('#wk-out').wait_for(); page.click('#wk-short')
+    page.locator('#wk-out').wait_for(); assert page.locator('#wk-which').is_hidden()      # both routes are the same here
     path = page.locator('#wk-list div.go').first
     assert 'Πεζοδιαδρομή, άγνωστο πλάτος' in page.inner_text('#wk-tab')
     assert path.locator('a').get_attribute('href').startswith('https://www.openstreetmap.org/way/') and not english(page)

@@ -100,7 +100,7 @@ def content(texts, places, towns, lang, day):
     groups = {}
     for m in sorted(places, key=lambda m: plain(label(m))): groups.setdefault(group(m, towns), []).append(m)
     out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
-           f'<p>{esc(T("count", here=here, all=len(places), missing=len(places) - here))}</p>',
+           f'<p>{esc(T("count", here=here, all=len(places), missing=len(places) - here, towns=sum(len(m["towns"]) for m in places)))}</p>',
            f'<label for="find-{lang}">{esc(T("find"))}</label><input id="find-{lang}" type="search" autocomplete="off" spellcheck="false"><p class="none" role="status" data-none="{esc(T("none"))}"></p>']
     def section(k, rows):
         head, title = f'<p>{esc(T(k + ".text"))}</p>', esc(T(k))
