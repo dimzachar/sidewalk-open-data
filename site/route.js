@@ -11,6 +11,7 @@ const Walk = (() => {
   const DETOUR = { both_ends: 0, adequate: 0, unknown: 75, one_end: 100, none: 150, not_adequate: 150 }; // metres added to a crossing when ramps matter
   const JOIN = 1; // stretch ends closer than this are one junction that the source drew twice
   const SCHOOLS = 12; // so many schools near the start are offered
+  const TWICE = 50; // two schools of one name closer than this are one that OpenStreetMap has twice
   const REACH = 100; // a start or end further than this from every street is refused
 
   /** What the map knows about walking along a stretch. A side that could not be read never counts as "no sidewalk". */
@@ -283,7 +284,10 @@ const Walk = (() => {
       });
       if (!at.from || !at.to) pick(null), say(net().between.length ? 'route.too_far_measured' : 'route.too_far');
       $('walk').scrollIntoView();
+      result();
     }
+    /** The answer is under the choices, which on a phone is below the screen. */
+    const result = () => routes && $('wk-sum').scrollIntoView({ block: 'nearest' });
 
     /** The network of a town, with the rows of its table. */
     function prepare({ stretches, legend, read, ramps, footpaths = [], between = [], places = [], schools = [], crossings }) {
@@ -315,7 +319,7 @@ const Walk = (() => {
       const box = $('wk-near'), { schools, scale } = net(), from = at.from?.c;
       $('wk-school').hidden = !schools.length;
       const close = [], group = from && snap(net(), from).e.group;
-      for (const o of from ? schools.map(s => ({ s, d: apart(s.c, from, scale) })).sort((a, b) => a.d - b.d) : []) if (close.length < SCHOOLS && meets(o.s, group)) close.push(o);
+      for (const o of from ? schools.map(s => ({ s, d: apart(s.c, from, scale) })).sort((a, b) => a.d - b.d) : []) if (close.length < SCHOOLS && !close.some(x => o.s.name && x.s.name === o.s.name && apart(x.s.c, o.s.c, scale) < TWICE) && meets(o.s, group)) close.push(o);
       box.disabled = !close.length;
       box.innerHTML = `<option value="">${T(!from ? 'route.school_first' : close.length ? 'route.school_choose' : 'route.school_none')}</option>` + close.map(({ s, d }) => `<option value="${schools.indexOf(s)}"${at.to?.known === s ? ' selected' : ''}>${esc(called(s))}, ${metres(d)}</option>`).join('');
     }
@@ -333,6 +337,7 @@ const Walk = (() => {
       say();
       pick(at.from ? (at.to ? null : 'to') : 'from');
       work(true);
+      result();
     }
     cover.on('click', e => set(picking, [e.latlng.lng, e.latlng.lat]));
 

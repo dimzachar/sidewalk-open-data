@@ -63,7 +63,7 @@ def test_the_routes_are_fetched_only_when_they_are_opened_and_again_after_a_fail
     page.route('**/route.js', lambda r: r.abort()); page.click('#walk summary')
     page.wait_for_function('t => document.getElementById("wk-load").textContent === t', arg=TEXT['not_loaded']['en'])
     page.unroute('**/route.js'); page.click('#walk summary'); page.wait_for_timeout(200); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
-    assert page.inner_text('#wk-how') == TEXT['route.method_paths']['en']
+    page.click('#walk .rest > summary'); assert page.inner_text('#wk-how') == TEXT['route.method_paths']['en']
 
 def test_the_link_is_in_greek_too(visit):
     page = ready(visit(360, 780, locale='el-GR')); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")

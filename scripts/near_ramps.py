@@ -10,7 +10,7 @@ no_crossing  no crossing and no ramp is recorded
 
 A ramp or crossing that is not recorded may still exist, and a recorded ramp does not make a place accessible.
 """
-import json
+import json, re
 from collections import Counter
 from pyproj import Transformer
 from shapely import STRtree, transform, union_all
@@ -42,8 +42,10 @@ def sites(places, kind):
         at = tree.query(g, 'dwithin', 1)
         if len(at): groups[grounds[min(at)]].append(i); del groups[i]
     for i, members in groups.items():
-        names = dict.fromkeys(found[j][0]['name'] for j in members if found[j][0]['name'])
-        yield {'name': ', '.join(names) or None, 'osm': [found[j][0]['osm'] for j in members], 'xy': found[i][0]['xy']}, found[i][1]
+        names = {}      # one name may be there twice, with and without quotation marks
+        for j in members:
+            if n := found[j][0]['name']: names.setdefault(re.sub('["“”«»]', '', n), n)
+        yield {'name': ', '.join(names.values()) or None, 'osm': [found[j][0]['osm'] for j in members], 'xy': found[i][0]['xy']}, found[i][1]
 
 def find(places, streets, access, kinds=KINDS):
     """places, streets and access as in the data files. Returns the count of each state by part of the town, and every place without a recorded ramp."""

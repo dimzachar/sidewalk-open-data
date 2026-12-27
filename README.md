@@ -360,7 +360,7 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 
 ## Walking routes
 
-"Compare two walking routes" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
+"Walking routes, also to a school" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
 
 A town has it when `tools` in its file holds `routes`. It needs today's sidewalks, never planned widths, and streets that join each other: over 70% of their length in one group, counting ends less than 1 m apart as joined, as the page does. Agioi Anargyroi-Kamatero and Piraeus have none, because most routes there would be mostly unknown. The reason is under `lacks` in the file of each, and `tests/test_walk.py` fails once it is no longer true.
 

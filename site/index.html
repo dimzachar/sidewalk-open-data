@@ -50,7 +50,7 @@ dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:5px 12px;
 .b{display:flex;gap:10px;flex-wrap:wrap}.leaflet-container a{color:var(--ink)}.leaflet-control-attribution{background:var(--land)!important;color:var(--ink);font-size:13px}
 .leaflet-bar a{background:var(--land)!important;color:var(--ink)!important}.leaflet-control-scale-line{background:var(--land)!important;color:var(--ink)!important;text-shadow:none!important}#card{scroll-margin-top:12px}
 .find{scroll-margin-top:12px}.leaflet-tooltip{font:600 14px Commissioner,sans-serif}
-@media(max-width:680px){html,body{height:auto}body{display:block}#maps{height:42vh;position:sticky;top:0;z-index:2}#card,.find,#walk,#walk .f{scroll-margin-top:calc(42vh + 12px)}aside{height:auto;border:0;border-top:1px solid var(--line);padding:8px 16px 40px}#ttl{margin-bottom:4px}h1{font-size:22px}.k{font-size:14px}.start h1{font-size:30px}}
+@media(max-width:680px){html,body{height:auto}body{display:block}#maps{height:42vh;position:sticky;top:0;z-index:2}#card,.find,.group,#sum,#walk .f,.go{scroll-margin-top:calc(42vh + 12px)}aside{height:auto;border:0;border-top:1px solid var(--line);padding:8px 16px 40px}#ttl{margin-bottom:4px}h1{font-size:22px}.k{font-size:14px}.start h1{font-size:30px}}
 #walk ol{list-style:none;margin:0;padding:0}
 .wk-end{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.wk-end button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}
 #wk-tab{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;margin:12px 0}#wk-tab th{text-align:left;font-weight:400;padding:7px 8px 7px 0}#wk-tab td,#wk-tab thead th+th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:8px}#wk-tab thead th+th{white-space:normal;width:29%;font-size:13px;padding-left:4px;hyphens:auto}#wk-tab .cr td{white-space:normal}#wk-tab th,#wk-tab .cr td{overflow-wrap:anywhere}#wk-tab tr{border-bottom:1px solid var(--line)}#wk-tab thead th,#wk-tab .sum>*{font-weight:600}
@@ -138,9 +138,9 @@ html:not(.start) #near-private:has(+#near-msg:empty){display:none}#near-private{
 <div id="wk-which" class="seg two" role="group" data-t-aria-label="route.shown"><button id="wk-more" aria-pressed="true" data-t="route.more"></button><button id="wk-short" aria-pressed="false" data-t="route.short"></button></div>
 <button class="share" id="wk-share" aria-expanded="false" aria-controls="wk-way" data-t="route.link"></button><div id="wk-way" hidden></div>
 <ol id="wk-list" data-t-aria-label="route.streets"></ol></div>
-<p class="s" style="margin-top:12px"><span data-t="route.method"></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span> <span id="wk-links" data-t="route.method_links" hidden></span></p><!-- /later --><p id="wk-load" class="s" role="status"></p></details>
-<details class="group" id="g-town"><summary data-t="panel.town"></summary><div><details id="sum"><summary data-t="sum.title"></summary><div id="sum-text"></div><button id="sum-print" data-t="sum.print"></button></details>
-<div id="features-town"></div></div></details>
+<details class="rest"><summary data-t="route.how"></summary><p class="s"><span data-t="route.method"></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span> <span id="wk-links" data-t="route.method_links" hidden></span></p></details><!-- /later --><p id="wk-load" class="s" role="status"></p></details>
+<details class="group" id="g-town"><summary data-t="panel.town"></summary><div><div id="features-town"></div><details id="sum"><summary data-t="sum.title"></summary><div id="sum-text"></div><button id="sum-print" data-t="sum.print"></button></details>
+</div></details>
 <details class="group" id="g-sources"><summary data-t="panel.sources"></summary><div id="sources">
 <h2 data-t="take.title"></h2><div class="b"><a class="bt" id="csv" href="segments.csv" download="agios-nikolaos-widths.csv" data-t="take.csv"></a><a class="bt" id="geo" href="segments.geojson" download="agios-nikolaos-widths.geojson" data-t="take.geojson"></a></div>
 <p style="margin-top:12px"><a href="data" data-t="take.all"></a></p>
@@ -213,6 +213,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="share.js"></script>
 <script src="problems.js"></script>
 <script src="features.js"></script>
+<script src="folds.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),c.length>4?2:1)}):c[0]=='≥'?T('width.from',{w:num(+c.slice(1),1)}):c[0]=='≤'?T('width.up_to',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
@@ -436,7 +437,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  const tools={T,num,esc,spell,nice,cross,road,place,outline:good,top:rows=>order(rows,new Set).R},brief=()=>{const t=town(area),drawn=outlined({settlement:area});return Brief.town({...tools,sides:walks,area,part,drawn,narrow:NARROW[t.walk_classes],classes:widths(area),mark:`survey.${t.surveyed}.${t.views.includes('obstacles')?'blocks':t.walk_classes}`,source:blocks(t)||`<a href="${esc(t.layer)}">${T('edges.source')}</a>`},here.filter(walked))};
  // every town with sidewalk widths has a summary: two have the longer one of summary.js
  const summary=()=>can('summary')?Summary.town(tools,area,here):brief(),sum=()=>{$('sum').hidden=!town(area).views.includes('walk');$('sum-text').innerHTML=$('sum').hidden?'':summary()};
- $('sum-print').onclick=()=>Summary.print(tools,summary(),can('summary')?undefined:T('take.credits.'+town(area).about,{blocks:blocks(town(area))}));$('card').addEventListener('click',e=>{if(e.target.id=='street-close'){forget();history.replaceState(null,'','#'+area+(part?'-'+part:''));paint();$('town').scrollIntoView({block:'nearest'});$('ttl').focus({preventScroll:true})}if(e.target.id=='street-print')Summary.print(tools,Summary.street(tools,sel,crete.rows));if(e.target.id=='street-share')Share.open({T,num,lang,esc,get,fault,part,name:written(sel.street_name)||T('card.unnamed')},sel)});
+ $('sum-print').onclick=()=>Summary.print(tools,summary(),can('summary')?undefined:T('take.credits.'+town(area).about,{blocks:blocks(town(area))}));$('card').addEventListener('click',e=>{if(e.target.id=='street-close'){forget();history.replaceState(null,'','#'+area+(part?'-'+part:''));paint();if(!Folds.back()){$('town').scrollIntoView({block:'nearest'});$('ttl').focus({preventScroll:true})}}if(e.target.id=='street-print')Summary.print(tools,Summary.street(tools,sel,crete.rows));if(e.target.id=='street-share')Share.open({T,num,lang,esc,get,fault,part,name:written(sel.street_name)||T('card.unnamed')},sel)});
  // what the page offers and says depends on what the town has data for
  const dress=()=>{const t=town(area);$('sources').prepend($('intro')); // on the start page it stands under the title
   M.walk=WALK[t.walk_classes||'range'];M.road=ROAD[t.road_classes||'range'];M.plan=PLAN[t.property_lines?'property':bare(area)?'alone':'compared'];const at=marksOf(area);M.steps=ACCESS[at];M.fix=t.file&&sees(area,'walk')?Priority.keys(widths(area),{T,nice}):FIX;$('no-fix').hidden=!alone(area);$('m-plan').dataset.t=t.plan_alone?'mode.planned':'mode.plan';$('m-plan').innerHTML=T($('m-plan').dataset.t);$('m-steps').dataset.t=SEEN[at];$('m-steps').innerHTML=T($('m-steps').dataset.t);
