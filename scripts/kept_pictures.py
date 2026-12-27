@@ -14,7 +14,7 @@ OLD = 14 * 86400      # seconds: a picture that no build used for so long is thr
 def drawing():
     """The programs and fonts that draw."""
     h = hashlib.sha256(PIL.__version__.encode())
-    for f in (HERE / 'build_town_pictures.py', HERE / 'build_area_pages.py', *sorted((HERE / 'fonts').iterdir())): h.update(f.read_bytes())
+    for f in (HERE / 'build_town_pictures.py', HERE / 'build_area_pages.py', HERE / 'build_grades.py', *sorted((HERE / 'fonts').iterdir())): h.update(f.read_bytes())
     return h.hexdigest()
 
 def save(file, make, *of):

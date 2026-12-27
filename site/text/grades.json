@@ -1,0 +1,20 @@
+{
+ "grades.rule": {"en": "A when at most {A}% of the measured street sides have no sidewalk or one under {w} m, B up to {B}%, C up to {C}%, D up to {D}%, and F above that.", "el": "A όταν έως το {A}% των πλευρών δρόμου που μετρήθηκαν δεν έχει πεζοδρόμιο ή έχει πλάτος κάτω από {w} μ., B έως {B}%, C έως {C}%, D έως {D}% και F πάνω από αυτό."},
+ "grades.lead": {"en": "The grade:", "el": "Ο βαθμός:"},
+ "grades.grade": {"en": "Grade", "el": "Βαθμός"},
+ "grades.title": {"en": "{town}: grade {grade} for its sidewalks", "el": "{town}: βαθμός {grade} για τα πεζοδρόμια"},
+ "grades.say": {"en": "{n}% of the measured street sides have no sidewalk, or one under {w} m", "el": "Το {n}% των πλευρών δρόμου που μετρήθηκαν δεν έχει πεζοδρόμιο ή έχει πλάτος κάτω από {w} μ."},
+ "grades.whole": {"en": "Grade for the town's sidewalks", "el": "Βαθμός για τα πεζοδρόμια της πόλης"},
+ "grades.centre": {"en": "Grade for the sidewalks of the centre", "el": "Βαθμός για τα πεζοδρόμια του κέντρου"},
+ "grades.known": {"en": "Measured: {read} of {all} km of street sides, {year}.", "el": "Μετρήθηκαν {read} από τα {all} χλμ. πλευρών δρόμου, {year}."},
+ "grades.year": {"en": "survey of {y}", "el": "αποτύπωση του {y}"},
+ "grades.undated": {"en": "year not stated", "el": "χωρίς αναφορά έτους"},
+ "grades.about": {"en": "It grades widths, not obstacles or the state of the paving.", "el": "Βαθμολογεί πλάτη, όχι εμπόδια ή την κατάσταση της πλακόστρωσης."},
+ "grades.classes": {"en": "No grade: the survey puts sidewalks just below and just above {w} m in one class. The share that is missing or too narrow lies between {low}% and {high}%, so the grade could be anything from {best} to {worst}.", "el": "Χωρίς βαθμό: η αποτύπωση βάζει στην ίδια κατηγορία πεζοδρόμια λίγο κάτω και λίγο πάνω από {w} μ. Το ποσοστό όσων λείπουν ή είναι στενά είναι από {low}% έως {high}%, άρα ο βαθμός θα μπορούσε να είναι από {best} έως {worst}."},
+ "grades.none": {"en": "No grade. {why}", "el": "Χωρίς βαθμό. {why}"},
+ "grades.note.what": {"en": "The grade is about the width of the sidewalks. Obstacles and broken paving are not in it, so even an A does not say that a wheelchair gets through.", "el": "Ο βαθμός αφορά το πλάτος των πεζοδρομίων. Τα εμπόδια και οι φθορές δεν μετράνε, άρα ούτε το A λέει ότι περνά αμαξίδιο."},
+ "grades.note.who": {"en": "It says nothing about who is responsible, or about what has been built since the survey.", "el": "Δεν λέει ποιος ευθύνεται ούτε τι έχει κατασκευαστεί μετά την αποτύπωση."},
+ "grades.note.near": {"en": "The limits are our choice. A town a few points from one could get the grade next to it in another survey, so quote the percentage too.", "el": "Τα όρια είναι δική μας επιλογή. Μια πόλη λίγες μονάδες από ένα όριο θα μπορούσε σε άλλη αποτύπωση να πάρει τον διπλανό βαθμό, γι’ αυτό αναφέρετε και το ποσοστό."},
+ "grades.save": {"en": "Save the picture", "el": "Αποθήκευση εικόνας"},
+ "grades.open": {"en": "See the grade", "el": "Δείτε τον βαθμό"}
+}

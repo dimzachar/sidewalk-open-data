@@ -150,6 +150,16 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - Towns within 5 points share a place. The shares that the plans of Rafina, Acharnes and Elefsina print differ by about 4 points from those read here.
 - A new town is on the page by itself. One that is `described` as `whole` counts as a whole town. For a centre, add `"compare": {"area": "centre"}` to `data/towns/<town>.json`, and `"why"` in both languages if its widths mean something else, as in Elefsina.
 
+### The grade of a town
+
+`scripts/build_grades.py` gives a town a grade from A to F for its sidewalks, on `/compare`, under "More" on the map (`site/features/town-grade.js`) and as a picture. The rule is at the start of the script, and is the same for every town:
+
+> A when at most 10% of the measured street sides have no sidewalk or one under 1.5 m, B up to 25%, C up to 50%, D up to 75%, and F above that.
+
+- Only a town that `/compare` ranks at 1.5 m gets one. The others say why not. Athens has none, because its survey has one class for 1 to 2 m: its share lies somewhere between 48% and 81%.
+- The share is the one of the ranking, so the grade and the ranking cannot disagree. It is rounded first, so that anyone can check the letter against the figure beside it.
+- `/grade/<town>` is the address to send to people. Apps show the picture beside it, and a browser goes on to the town on `/compare`. Keep it working, because it stays in posts and articles.
+
 ## The streets as text
 
 `scripts/build_streets.py` writes [`/streets`](https://sidewalk-map.q2wz0v.workers.dev/streets) with every build: the widths of every town in tables, for people who cannot read the map, and for search engines. Its rules are at the start of the script. A new town is there by itself.
