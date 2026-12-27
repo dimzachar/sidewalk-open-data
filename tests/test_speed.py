@@ -1,6 +1,6 @@
 """What a phone has to download before it can use the map, and the packed files that keep it small."""
 from conftest import choose, press
-import gzip, json
+import gzip, json, re
 from pathlib import Path
 import pytest
 import town_files
@@ -32,6 +32,17 @@ def test_the_first_visit_stays_small(visit):
     names = asked(visit(town='')); data = [n for n in names if n.endswith('json')]; page = [n for n in names if n not in data + letters(names)]
     assert sorted(data) == ['greece.json', 'published_widths.json'], 'no town is fetched before one is chosen'
     assert sum(size(n) for n in page) <= PAGE and sum(size(n) for n in data) <= START and sum(map(size, letters(names))) <= LETTERS, {n: round(size(n), 1) for n in names}
+
+def test_texts_of_scripts_that_come_later_are_not_in_the_first_download(visit):
+    page = visit(town=''); names = asked(page); here = set(page.evaluate('Object.keys(TEXT)'))
+    for script, key in (('broken.js', 'broken.lead.narrow'), ('city.js', 'city.all'), ('keep.js', 'keep.says'), ('paper.js', 'paper.sources'), ('priority.js', 'fix.rules')):
+        brings = json.loads(re.match(r'Object\.assign\(TEXT,(.*)\);\n', (SITE / script).read_text(encoding='utf8'))[1])
+        assert script not in names and key in brings and not here & set(brings), script
+
+def test_a_print_button_that_cannot_load_says_so_and_works_the_next_time(visit):
+    page = ready(visit()); broken = lambda r: r.abort(); page.route('**/paper.js', broken); page.evaluate('() => { window.asked = 0; window.print = () => { window.asked++ } }')
+    page.click('#sum summary'); page.click('#sum-print'); page.wait_for_function("document.getElementById('msg').textContent.includes('did not load')")
+    page.unroute('**/paper.js', broken); page.click('#sum-print'); page.wait_for_function('window.asked === 1')
 
 def test_a_visit_to_one_town_stays_small(visit):
     names = asked(visit(), '#agios-nikolaos'); town = [n for n in names if n.endswith(('json')) and n != 'base.json']; page = [n for n in names if n not in town + letters(names) and n != 'base.json']
