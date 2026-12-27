@@ -98,6 +98,7 @@ function finish(board) {
   $('card').src = url;
   $('card').alt = `${T.peak(best.n)}. ${ruin ? `${T.then} ${ruin.name || T.noname}, ${T.spot[ruin.cls]} ${T.lost(ruin.n)}` : T.clean}`;
   saved = { url, text: ruin ? T.message(best.n, ruin.name || T.noname, T.spot[ruin.cls], ruin.n, T.places[place]) : T.messageClean(best.n, T.places[place]) };
+  c.toBlob((b) => (saved.blob = b), 'image/jpeg', 0.92);
   $('map').hidden = !ruin;
   if (ruin) $('map').href = `${world.map.site}/athens?street=${encodeURIComponent(ruin.edge.id)}&at=${ruin.edge.lat},${ruin.edge.lon}&part=${ruin.edge.part}`;
   $('tip').textContent = '';
@@ -112,7 +113,7 @@ function row({ name, n, colour, bot, mine }) {
   return li;
 }
 $('save').onclick = async () => {
-  const file = (lang === 'el' ? 'parelasi' : 'parade') + '.jpg', blob = await (await fetch(saved.url)).blob().catch(() => null) ?? new Blob();
+  const file = (lang === 'el' ? 'parelasi' : 'parade') + '.jpg', blob = saved.blob;
   if (window.claude) {
     try { const d = await window.claude.use('downloads'); if (d) return void (await d.save({ filename: file, data: blob })); } catch { /* declined */ }
     $('tip').textContent = T.hold;
