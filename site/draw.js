@@ -84,7 +84,9 @@ const Draw = (() => {
     _near(point, tolerance = this.options.tolerance) {
       if (!this._laid || !this._looks) return null;
       const { zoom, scale, o } = this._laid, plan = this._plan, x = (point.x + o.x) / scale, y = (point.y + o.y) / scale;
-      const reach = (tolerance + 3.5 * this._thickness(zoom)) / scale, view = [x - reach, y - reach, x + reach, y + reach];
+      // close up, the lines of the sidewalks lie further from the middle than a finger misses it. They are 3.4 m from it, as in scripts/build_site.py
+      const walk = (3.4 * 256 * scale) / (40075017 * Math.cos((this._map.getCenter().lat * Math.PI) / 180)) + 5;
+      const reach = Math.max(tolerance + 3.5 * this._thickness(zoom), walk) / scale, view = [x - reach, y - reach, x + reach, y + reach];
       let best = reach * reach, found = null;
       for (let i = 0; i < plan.n; i += 3) {
         if (plan.outside(i, view)) continue;
@@ -102,7 +104,7 @@ const Draw = (() => {
       const s = this._near(this._map.mouseEventToLayerPoint(e));
       if (s === this._held) return;
       this._held?.l.remove(); this._held = s;
-      if (s) s.l.addTo(this._map).bringToBack(); // under the marks, which come first
+      if (s) s.l.addTo(this._map).bringToBack(); // under the marks, which come first. It is so wide that _near() alone decides what is pressed
     },
     _onMouseMove(e) { if (!this._mouseHoverThrottled) this._hold(e); L.Canvas.prototype._onMouseMove.call(this, e); },
     _onClick(e) { this._hold(e); L.Canvas.prototype._onClick.call(this, e); },

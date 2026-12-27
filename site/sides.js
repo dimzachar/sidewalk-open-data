@@ -2,7 +2,7 @@
    "North sidewalk" and the like. A visitor chooses a side by pressing its number, by pressing the street on that side, or in the form.
    1 is the left side of the stretch as it is drawn, as in the columns "left" and "right". The numbers are there only while the card shows something about a side.
    The page fetches this file when the first street is opened. */
-const Sides = (() => {
+self.Sides = (() => { // not const: index.html asks for self.Sides, which a const never sets
   const NAMES = ['left', 'right'], OFF = 3.4, NEAR = 4; // metres from the middle of the street to a sidewalk line, as in scripts/build_site.py; pixels within which a press is on neither side
   const card = document.getElementById('card'), form = () => card.querySelector('.rep form');
   let map, street, chosen = {}, opened, marks = [];
@@ -63,7 +63,9 @@ const Sides = (() => {
         if (!p || !e.target.matches('.rep')) return;
         const before = opened; opened = e.target.open ? p.id : null;
         // both sides have to be far enough apart to be pressed. The form of the same street that is only written again leaves the map as it is
-        if (opened && opened !== before && form()) map.setView(map.unproject(middle(line(p)).at), Math.max(18, map.getZoom()));
+        if (!opened || opened === before || !form()) return;
+        const near = () => p === street() && map.setView(map.unproject(middle(line(p)).at), Math.max(18, map.getZoom()));
+        if (map._animatingZoom) map.once('zoomend', near); else near(); // Leaflet ignores a new view while it still zooms to the street
       }, true);
       draw();
     },
