@@ -80,7 +80,7 @@ def test_a_visitor_opens_lamia(visit):
     assert colours(page) > 4 and {'walk', 'fix'} <= views(page)
     for part in ('#walk', '#parts', '#about-athens', '#about-crete'): assert page.locator(part).is_hidden()
     assert page.locator('#about-lamia').is_visible() and 'non-commercial' in page.inner_text('#credits')
-    card = details(page)
+    card = details(page, 'plan of June 2023')
     assert 'plan of June 2023' in card and 'not measured' in card and page.locator('#card a[href*="lamia.gr"]').count() == 1
     assert page.locator('#card dt:text-is("Road") + dd').inner_text() == 'No width found'
     choose(page, 'agios-nikolaos'); page.wait_for_function("document.getElementById('ttl').textContent.includes('1.5 m')")

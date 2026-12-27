@@ -19,7 +19,7 @@ def test_known_streets_have_their_class():
 
 def test_a_visitor_opens_the_town(visit):
     page = TOWN.visit(visit, TOWN.narrow('none', '<1.5'))
-    assert 'Over 2.1 m' in page.inner_text('#keys') and 'ccessibility plan' in details(page)
+    assert 'Over 2.1 m' in page.inner_text('#keys') and 'ccessibility plan' in details(page, 'ccessibility plan')
     assert page.locator('#card dt:text-is("Road") + dd').inner_text() == 'No width found'
 
 def test_the_town_is_all_greek_on_a_phone(visit):

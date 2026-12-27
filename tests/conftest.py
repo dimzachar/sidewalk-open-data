@@ -37,18 +37,19 @@ def tap(page, says=''):
     press(page, says); return details(page)
 
 def press(page, says=''):
-    """Open a street as a visitor does who presses the map: the first one with a name, from the middle outwards. says is what its card must say."""
+    """Open a street as a visitor does who presses the map: the first one with a name and a known width, from the middle outwards.
+    Which one that is depends on the size of the letters. says is what its card must say."""
     box = page.locator('#map').bounding_box(); x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
     for r in range(0, 300, 6):
         for dx, dy in ((r, 0), (0, r), (-r, 0), (0, -r)) if r else ((0, 0),):
             if abs(dy) > box['height'] / 2 - 40 or abs(dx) > box['width'] / 2 - 60: continue
             page.mouse.click(x + dx, y + dy)
-            if page.locator('#card h3').count() and 'nnamed' not in page.inner_text('#card h3') and 'νυμος' not in page.inner_text('#card h3') and says in page.inner_text('#card'): return
+            if page.locator('#card h3').count() and page.locator('#card .t').count() and 'nnamed' not in page.inner_text('#card h3') and 'νυμος' not in page.inner_text('#card h3') and says in page.inner_text('#card'): return
     raise AssertionError('no street near the middle of the map')
 
-def details(page):
+def details(page, says=''):
     """Everything the card says, with its fold-out open. The next street is then shown the same way. When no street is chosen yet, one is."""
-    if not page.locator('#card h3').count(): return tap(page)
+    if not page.locator('#card h3').count(): return tap(page, says)
     fold = page.locator('#card .rest')
     if fold.get_attribute('open') is None: fold.locator('summary').click()
     return page.inner_text('#card')

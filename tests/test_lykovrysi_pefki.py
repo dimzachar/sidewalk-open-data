@@ -93,7 +93,7 @@ def test_a_visitor_opens_the_town(visit):
     assert f'{share()}%' in page.inner_text('#ttl') and colours(page) > 2
     assert page.locator(f'#about-{TOWN}').is_visible() and page.locator('#about-crete').is_hidden()
     assert 'not clear passage' in page.inner_text(f'#about-{TOWN}') and '0.8–1.5 m' in page.inner_text('body')
-    assert 'Mobility plan of November 2022' in details(page) and 'kerb to kerb' in details(page) and not page.problems
+    assert 'Mobility plan of November 2022' in details(page, 'kerb to kerb') and 'kerb to kerb' in details(page) and not page.problems
 
 def test_the_town_is_all_greek_on_a_phone(visit):
     page = ready(visit(360, 780, locale='el-GR')); choose(page, TOWN)
