@@ -24,7 +24,7 @@ function pieces(rows) {
 
 export default {
   town(box, app) {
-    const { town, part, rows, sides, onFoot, open, map, marks, thick, T, num, esc, nice } = app;
+    const { town, part, rows, sides, onFoot, open, map, marks, thick, T, num, spell, nice } = app;
     if (place !== (place = `${town} ${part}`)) all = false;
     // some sources give both widths of a street without saying which side has which
     const two = p => p.survey_sidewalk_narrower_m != null, known = p => two(p) || sides(p).every(Boolean);
@@ -37,7 +37,7 @@ export default {
 
     const row = ({ name, piece, m: long, rest }, i) => {
       const p = piece.reduce((a, b) => (least(b) < least(a) ? b : a)), narrowest = two(p) ? T('m', { w: num(least(p)) }) : nice(sides(p).reduce((a, b) => (from(b) < from(a) ? b : a)));
-      return `<button class="go rk"><span>${i + 1}</span><span><b>${esc(name)}</b><br>${T('wide-both.row', { w: narrowest })}${rest >= 1 ? `<br><span class="s">${T('wide-both.rest', { n: num(Math.round(rest)) })}</span>` : ''}</span><span>${m(long)}</span></button>`;
+      return `<button class="go rk"><span>${i + 1}</span><span><b>${spell(name)}</b><br>${T('wide-both.row', { w: narrowest })}${rest >= 1 ? `<br><span class="s">${T('wide-both.rest', { n: num(Math.round(rest)) })}</span>` : ''}</span><span>${m(long)}</span></button>`;
     };
     const more = streets.length <= FIRST ? '' : all ? T('rank.first') : streets.length > MOST ? T('rank.more', { n: MOST, all: streets.length }) : T('rank.all', { n: streets.length });
     box.innerHTML = `<p>${T('wide-both.intro')}</p>` + (found.length ? `<p><i class="find-key"></i>${T('wide-both.count', { km: km(found), all: km(read) })}</p>` : `<div class="un">${T('wide-both.nothing')}</div>`)

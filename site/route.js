@@ -231,7 +231,7 @@ const Walk = (() => {
       {stretches, footpaths, places, crossings} for Agios Nikolaos and Elounda, {stretches, footpaths, legend, read, ramps} for the others.
       `open(p)` shows the card of a stretch, and `miss(kind)` counts what was not found (misses.js). `part()` is the open part of the town, and `way` the route of a link that the visitor followed:
       its two points as lat,lon,lat,lon, and the choices that are on. */
-  function panel({ map, miss, roads, town, part, way, open, esc, plain, fault, T }) {
+  function panel({ map, miss, roads, town, part, way, open, esc, spell, written, plain, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
     const round = m => Math.round(m / 10) * 10, metres = m => (m && round(m) === 0 ? T('route.under') : T('m', { w: round(m) }));
     const CHOICES = ['unknown', 'steps', 'ramps'], ENDS = ['from', 'to'], at = {}, marks = {};
@@ -295,7 +295,7 @@ const Walk = (() => {
       if (!net()) return;
       const s = snap(net(), c);
       if (!s) return say('route.too_far');
-      at[which] = { c, label: () => label || (s.e.p.street_name ? T('route.near', { street: s.e.p.street_name }) : s.e.p.footpath ? T('route.near_path') : T('route.near_unnamed')) };
+      at[which] = { c, label: () => label || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : T('route.near_unnamed')) };
       $(`wk-${which}`).value = at[which].label();
       marks[which]?.remove();
       marks[which] = L.marker([c[1], c[0]], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'wk-mark', html: which === 'from' ? 'A' : 'B', iconSize: [28, 28] }) }).addTo(map);
@@ -375,7 +375,7 @@ const Walk = (() => {
         const kinds = rows.filter(([k]) => s.by[k]).map(([k, , label]) => (Object.keys(s.by).length > 1 ? `${label()}: ${metres(s.by[k])}` : label()));
         return [ramps && !['ped', 'steps', 'path'].includes(s.top.kind) && T('route.side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
       };
-      $('wk-list').innerHTML = list.map((s, i) => `<li>${s.top.p.footpath ? '<div class="go">' : `<button class="go" data-i="${i}">`}<b>${esc(s.name)}</b>, ${metres(s.m)}<br><span class="s">${tell(s)}${s.top.p.footpath ? `. <a href="https://www.openstreetmap.org/${esc(s.top.p.id)}">OpenStreetMap</a>, ${esc(s.top.p.date)}` : ''}</span>${s.top.p.footpath ? '</div>' : '</button>'}</li>`).join('');
+      $('wk-list').innerHTML = list.map((s, i) => `<li>${s.top.p.footpath ? '<div class="go">' : `<button class="go" data-i="${i}">`}<b>${spell(s.name)}</b>, ${metres(s.m)}<br><span class="s">${tell(s)}${s.top.p.footpath ? `. <a href="https://www.openstreetmap.org/${esc(s.top.p.id)}">OpenStreetMap</a>, ${esc(s.top.p.date)}` : ''}</span>${s.top.p.footpath ? '</div>' : '</button>'}</li>`).join('');
       $('wk-list').querySelectorAll('button').forEach(b => (b.onclick = () => open(list[b.dataset.i].top.p)));
       $('wk-out').hidden = false;
       offer();

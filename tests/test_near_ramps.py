@@ -99,6 +99,7 @@ def test_the_page_lists_the_schools_of_the_district(visit, part):
     assert f"Of the {sum(c.values())} schools in or beside district {part}, {len(here)} have" in text and '43 of 245' in text
     assert f"No crossing has a ramp in the survey ({c['none']})" in text and f"some crossings were left blank ({c['blank']})" in text
     assert page.locator('#near-school .go b').all_inner_texts() == [o['name'] or 'School without a name on the map' for o in here]
+    assert f"street: {page.evaluate('s => latin(s)', here[0]['street'])}." in text
     assert 'may still exist' in text and 'does not mean that a wheelchair can reach it' in text and '{' not in text and 'accessible' not in text
     assert page.locator('.leaflet-near-pane path').count() == len(here) and not page.problems
 

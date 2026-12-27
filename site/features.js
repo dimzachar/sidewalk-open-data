@@ -15,7 +15,7 @@
    box is empty each time. The file and its texts are fetched the first time, so nobody downloads a feature they do not open.
    A list of problems can also have count(app), which gives the number of its streets, shown beside its title. With 0 the list is left out in this town.
    For that the file, not its texts, is fetched when a visitor opens the group. app then has no marks.
-   app has the tools that index.html hands to Features.panel(), and:
+   app has the tools that index.html hands to Features.panel(). One is spell(name), which writes a street's name as HTML, in Latin letters on the English page. And it has:
      town, part  what is open. part is null for a town without parts
      rows        the stretches of the town, or of its open part, as in the dataset
      street      the stretch that the visitor chose, for street()

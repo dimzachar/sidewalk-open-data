@@ -19,7 +19,7 @@ const Summary=(()=>{
   const top=t.top(rows).slice(0,5);
   return `<h3>${T('sum.town.'+area)}</h3><ul class="on">${['narrow','none','walks','school'].map(k=>line(k,F[k])).join('')}</ul>
   <p>${T('sum.share')}${area=='elounda'?' '+T('sum.centre'):''}</p><p>${T('sum.clear')}</p>
-  <p class="t" style="--c:var(--ink)">${T('fix.title')}</p><ol class="on">${top.map(x=>`<li><b>${t.esc(x.n)}</b>, ${T('sum.points',{n:num(x.s,1)})}. <span class="s">${T('rank.judged',{n:Math.round(x.l),all:Math.round(x.all)})}</span></li>`).join('')}</ol><p class="s">${T('sum.first')}</p>`}
+  <p class="t" style="--c:var(--ink)">${T('fix.title')}</p><ol class="on">${top.map(x=>`<li><b>${t.spell(x.n)}</b>, ${T('sum.points',{n:num(x.s,1)})}. <span class="s">${T('rank.judged',{n:Math.round(x.l),all:Math.round(x.all)})}</span></li>`).join('')}</ol><p class="s">${T('sum.first')}</p>`}
 
  // the point halfway along a line; a degree of longitude is shorter than one of latitude
  function middle(xy){const c=Math.cos(xy[0][1]*Math.PI/180),d=xy.slice(1).map((b,i)=>Math.hypot((b[0]-xy[i][0])*c,b[1]-xy[i][1]));let rest=d.reduce((a,b)=>a+b,0)/2,i=0;

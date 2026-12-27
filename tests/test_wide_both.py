@@ -3,6 +3,7 @@ from collections import defaultdict
 import json, re
 from pathlib import Path
 import pytest
+from conftest import street_of
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -49,7 +50,7 @@ def test_the_list_is_what_the_data_gives(visit, town):
     if len(want) > 12: box.locator('.more').click()
     listed = box.locator('.rk').all(); assert len(listed) == min(60, len(want)); lengths = []
     for r in listed:
-        name = r.locator('b').inner_text(); lengths.append(int(r.locator('> span').last.inner_text().split()[0])); assert abs(lengths[-1] - want[name]) <= .51
+        name = street_of(r); lengths.append(int(r.locator('> span').last.inner_text().split()[0])); assert abs(lengths[-1] - want[name]) <= .51
         rest = sum(p['length_m'] for p in streets[name]) - want[name]; assert ('Another' in r.inner_text()) == (rest >= 1)
     assert lengths == sorted(lengths, reverse=True) and abs(lengths[0] - max(want.values())) <= .51
     assert page.locator('path.find-band').count() == len(found) and not page.problems

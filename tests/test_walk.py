@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from shapely.geometry import LineString, Point
 import build_walk, town_files
-from conftest import choose, with_routes
+from conftest import choose, with_routes, street_of
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -164,7 +164,7 @@ def test_a_visitor_avoids_crossings_without_ramps_across_athens(visit):
     assert 'Μπορεί να λείπουν άλλα' in note and 'Χωρίς στοιχεία για ράμπες' in note and 'δεν σημαίνει ότι μια διαδρομή είναι ασφαλής' in out and 'πλευρά' in page.inner_text('#wk-list')
     assert english(page) <= {'Walkable', 'Athens'} and page.evaluate('document.documentElement.scrollWidth') <= 360 and '..' not in out
     page.click('#lang'); assert 'Missing a ramp at one or both ends' in page.inner_text('#wk-note')
-    street = page.locator('#wk-list button').first; name = street.locator('b').inner_text(); street.click()      # a street in a part that is not open
+    street = page.locator('#wk-list button').first; name = street_of(street); street.click()      # a street in a part that is not open
     page.wait_for_function('name => document.querySelector("#card h3")?.textContent === name', arg=name)
     assert page.locator('#wk-out').is_visible() and not page.problems
 

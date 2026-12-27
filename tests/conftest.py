@@ -32,6 +32,13 @@ def find(page, street):
     page.press('#town', 'Enter')
     page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=name)
 
+def street_of(row):
+    """The street of a row in a list, as the data writes it. The English page shows it in Latin letters and has the Greek name as its title."""
+    b = row.locator('b').first; greek = b.locator('span[title]'); shown = b.inner_text()
+    if not greek.count(): return shown
+    name = greek.get_attribute('title'); assert shown == row.page.evaluate('n => latin(n)', name) != name
+    return name
+
 def tap(page, says=''):
     """Open a street with press(), and give its card with all sources and details open."""
     press(page, says); return details(page)
