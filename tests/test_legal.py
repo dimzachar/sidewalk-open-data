@@ -61,7 +61,10 @@ def test_the_browser_keeps_only_what_the_page_names():
     code = ''.join(f.read_text(encoding='utf8') for f in [*(ROOT / 'site').rglob('*.js'), *(ROOT / 'site').glob('*.html'), *(ROOT / 'scripts').glob('*.py')] if 'vendor' not in f.parts)
     named = set(re.findall(r'^- `(\w+)`', says('privacy.browser.text'), re.M))
     assert set(re.findall(r"localStorage\.setItem\('(\w+)'", code)) == named and code.count('localStorage.setItem(') == len(re.findall(r"localStorage\.setItem\('\w+'", code))
-    assert not re.search(r'document\.cookie|sessionStorage|indexedDB|serviceWorker', code)
+    assert not re.search(r'document\.cookie|sessionStorage|indexedDB', code)
+    # the copy of a town, which only "Keep" makes: tests/test_offline.py shows that nothing is there before it, and nothing after it is removed
+    keepers = {str(f.relative_to(ROOT)) for f in [*(ROOT / 'site').rglob('*.js'), *(ROOT / 'site').glob('*.html')] if 'vendor' not in f.parts and re.search(r'serviceWorker\.register|caches\.open|cache\.put', f.read_text(encoding='utf8'))}
+    assert keepers == {'site/sw.js', 'site/features/offline.js'} and all(w in says('privacy.browser.text', l) for l in L.LANGS for w in ('Cache Storage', 'service worker'))
     assert not re.search('Set-Cookie', ''.join(f.read_text(encoding='utf8') for f in (ROOT / 'worker').glob('*.ts')), re.I)
 
 def test_no_other_server_is_asked_and_no_cookie_is_set(visit):
