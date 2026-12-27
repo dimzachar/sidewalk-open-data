@@ -1,0 +1,19 @@
+{
+  "short-gaps.title": {"en": "Short gaps in a sidewalk", "el": "Μικρά κενά σε πεζοδρόμιο"},
+  "short-gaps.intro": {
+    "en": "On one side of these streets the sidewalk stops for 30 to 100 m and then goes on. The number is the length of the gap. First comes the gap that would join the most sidewalk.",
+    "el": "Στη μία πλευρά αυτών των δρόμων το πεζοδρόμιο σταματά για 30 έως 100 μ. και μετά συνεχίζει. Ο αριθμός είναι το μήκος του κενού. Πρώτο είναι το κενό που θα ένωνε το περισσότερο πεζοδρόμιο."
+  },
+  "short-gaps.count": {"en": "marks them on the map: <b>{n}</b>, together {m} m.", "el": "τα δείχνει στον χάρτη: <b>{n}</b>, μαζί {m} μ."},
+  "short-gaps.nothing": {"en": "The source shows no such gap here.", "el": "Η πηγή δεν δείχνει τέτοιο κενό εδώ."},
+  "short-gaps.row": {"en": "{side}: would join {n} m", "el": "{side}: θα ένωνε {n} μ."},
+  "short-gaps.more": {"en": "Other gaps like this in the street: {n}", "el": "Άλλα τέτοια κενά στον δρόμο: {n}"},
+  "short-gaps.unknown": {
+    "en": "Only places where the source says that there is no sidewalk count. Gaps beside a side that could not be read, or where the street forks, are left out, so there may be more. The list has only streets with a name.",
+    "el": "Μετρούν μόνο σημεία όπου η πηγή λέει ότι δεν υπάρχει πεζοδρόμιο. Κενά δίπλα σε πλευρά που δεν διαβάστηκε, ή όπου ο δρόμος διακλαδίζεται, δεν περιλαμβάνονται, άρα ίσως υπάρχουν κι άλλα. Η λίστα έχει μόνο δρόμους με όνομα."
+  },
+  "short-gaps.clear": {
+    "en": "The sidewalk before and after a gap may itself be narrow. Whether there is room for one in the gap needs a look on site.",
+    "el": "Το πεζοδρόμιο πριν και μετά το κενό μπορεί και αυτό να είναι στενό. Το αν χωρά πεζοδρόμιο στο κενό χρειάζεται επιτόπιο έλεγχο."
+  }
+}

@@ -20,7 +20,7 @@ const segments = s => (s.segments ||= s.at.slice(1).map((b, i) => [s.at[i], b]))
 const between = (a, b) => Math.min(...a.at.flatMap(p => segments(b).map(l => toLine(p, l))), ...b.at.flatMap(p => segments(a).map(l => toLine(p, l))));
 
 /** Whether the other carriageway runs beside the middle of s on this side: 0 for left, 1 for right. The rule of Finds.divided() in finds.js. */
-function middle(s, side, street) {
+export function middle(s, side, street) {
   let rest = segments(s).reduce((sum, [a, b]) => sum + far(a, b), 0) / 2, i = 0;
   while (i < s.at.length - 2 && far(...segments(s)[i]) < rest) rest -= far(...segments(s)[i++]);
   const [a, b] = segments(s)[i], long = far(a, b); if (!long) return false;
@@ -31,6 +31,9 @@ function middle(s, side, street) {
     const away = p[1] - ((q[1] - p[1]) * p[0]) / (q[0] - p[0]); return away > 2 && away <= APART;
   }));
 }
+
+/** Stretches as middle() reads them, with their points in metres. */
+export const planar = rows => { const east = 111320 * Math.cos((rows[0].xy[0][1] * Math.PI) / 180); return rows.map(p => ({ p, at: p.xy.map(c => [c[0] * east, c[1] * NORTH]) })); };
 
 /** The street that p is part of: {parts, west, elsewhere}. Each part is a run of stretches that say the same, in walking order:
     {on, m, foot, sides: [[compass, class or null, middle]] or pair: [class, class], from, to, gap}. gap: metres to what came before. */
