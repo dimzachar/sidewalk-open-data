@@ -45,7 +45,12 @@ export default {
   judge,
   map(box, app) {
     stop(); wheels(who !== 'together');
-    const again = pick => { app.marks.clearLayers(); this.map(box, app); if (pick) box.querySelector(pick)?.focus({ preventScroll: true }); };
+    // the button to go on with may come with ../reach.js, and then only when nothing else was chosen in the meantime
+    const again = pick => {
+      app.marks.clearLayers();
+      const drawn = this.map(box, app), to = () => { const b = pick && box.querySelector(pick); b?.focus({ preventScroll: true }); return b; };
+      if (!to()) drawn?.then(() => document.activeElement === document.body && to());
+    };
     const { rows, onFoot, map, marks, thick, T, num } = app, streets = rows.filter(p => !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class));
 
     const found = { fits: [], unknown: [], narrow: [], ped: rows.filter(p => !p.survey_steps && p.road_class !== 'steps' && (p.survey_pedestrian_street || p.road_class === 'pedestrian')) }, km = r => num(metres(r) / 1000, 1);
@@ -57,7 +62,7 @@ export default {
     if (near && (near.here !== here || !can.includes(who))) near = null;
     const choose = () => { for (const b of box.querySelectorAll('[data-who]')) b.onclick = () => { who = b.dataset.who; again(`[data-who=${who}]`); }; };
     if (near) {
-      box.innerHTML = `${choices}<div></div>`; choose();
+      box.innerHTML = `${choices}<div>${T('loading')}</div>`; choose();
       const under = map.getPane('roads').style, inner = box.lastElementChild, end = () => { stop = () => {}; under.filter = ''; marks.off('remove', end); };
       stop = end; under.filter = 'grayscale(1) opacity(.3)'; marks.on('remove', end);
       return import('../reach.js').then(x => x.show(inner, app, { state: near, judge: p => judge(p, WHO[who][0]), steps: who === 'together', again, back: () => { near = null; again('[data-reach=ask]'); } }))
