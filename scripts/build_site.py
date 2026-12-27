@@ -63,7 +63,7 @@ for town,t in towns.items():
 search.save(OUT)
 
 # every text is in text.json or in the file of a town, in both languages. The page carries those that every visitor needs, and starts out in English for readers without scripts
-T=town_files.texts(DATA,PAGE);page,about=town_files.split(DATA,PAGE)
+T=town_files.texts(DATA,PAGE);page,about=town_files.split(DATA,PAGE);own_words=about
 for t,x in about.items():save(f'about-{t}.json',x)
 # parts of the page that not every visitor needs: the build takes them out, with the texts that nothing else on the page uses, and the page fetches them
 CUT=r'<!-- later (\w+) -->\n?(.*?)<!-- /later -->';parts=dict(re.findall(CUT,page,re.S));page=re.sub(CUT,'',page,flags=re.S);assert set(parts)=={'walk','crete'} and '<!-- later' not in page
@@ -128,6 +128,13 @@ open_data.join()
 if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
 import build_town_pictures;pictures=build_town_pictures.build(DATA,PAGE,OUT,SITE)
 import build_embed;build_embed.build(PAGE,OUT,T)        # the map of one town or street that other sites can show, and the rule that they can show nothing else
+# The figure on a town's picture and on its map in articles is also under its headline on the page, where that has another figure (of one district) or none (planned widths).
+for t,x in own_words.items():
+    with open(f'{OUT}/embed/{t}.json',encoding='utf8') as i:shown=json.load(i)
+    if towns[t].get('parts'):x['text'][f'whole.{t}']={l:T[f'whole.{t}'][l].replace('{figure}',shown[l]['figure']) for l in('en','el')}
+    elif not {'walk','road'}&set(towns[t]['views']):x['text'][f'whole.{t}']={l:shown[l]['say'].rstrip('.')+'.' for l in('en','el')}
+    else:continue
+    save(f'about-{t}.json',x)
 # The address of a town to send to people, /<town>?street=...: apps read its preview, and a browser goes on to the map. A file, so it never starts the Worker.
 for a,t in towns.items():
     kind='today' if 'walk' in t['views'] else 'planned' if 'plan' in t['views'] else 'roads';title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
@@ -136,7 +143,7 @@ for a,t in towns.items():
 <meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">
 {preview(title,both(f'preview.text.{kind}'),pictures[a])}<script>
 const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at'),route=q.get('route'),choices=q.get('with')||'';
-location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
+location.replace((q.get('lang')==='el'?'./el':'./')+'#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
 import build_area_pages,build_legal,build_neighbourhoods,build_notfound,build_places,build_schools,build_space,build_stops,build_to_school,side_by_side

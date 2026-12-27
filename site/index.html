@@ -42,7 +42,7 @@ dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:5px 12px;
 .un{border:1px dashed var(--soft);padding:10px 12px;margin:12px 0 0;font-size:15px}
 .go{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;line-height:1.35}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 4px}.seg button{border-radius:0;margin-left:-1px;padding:0 4px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--land);font-weight:600}
-.seg.views{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}.seg.views span{width:100%;font-weight:600}.seg.views button{margin:0;border-radius:22px;padding:0 13px}.seg.views[hidden]{display:none}#parts:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}#parts label{font-weight:600}#hint{margin-bottom:0}.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px}
+.seg.views{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}.seg.views span{width:100%;font-weight:600}.seg.views button{margin:0;border-radius:22px;padding:0 13px}.seg.views[hidden]{display:none}#parts:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}#parts label{font-weight:600}#hint{margin-bottom:0}#figure:empty{display:none}.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px}
 .views{font-size:15px}
 /* what is not needed at first sight waits in a few groups, each one press away */
 .group{border-top:1px solid var(--line)}#keys~.group,#problems{margin:0}#keys~section:last-of-type{margin-top:16px}aside>.group:last-of-type{border-bottom:1px solid var(--line)}.group>summary,.rest>summary{cursor:pointer;display:flex;align-items:center;min-height:54px;font-size:18px;font-weight:600;list-style:none}.rest>summary{min-height:44px;font-size:16px}:is(.group,.rest)>summary::-webkit-details-marker{display:none}:is(.group,.rest)>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 6px 0 auto;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}:is(.group,.rest)[open]>summary::after{margin-top:6px;transform:rotate(225deg)}.group>summary h2{font:inherit;margin:0}.group>div{padding-bottom:18px}.group>div>div:first-child>h2:first-child{margin-top:8px}
@@ -110,6 +110,7 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 <h1 id="ttl" tabindex="-1" data-t="start.title"></h1>
 <p id="intro"><span id="lead" data-t="start.lead"></span> <span id="share"></span></p>
 <p id="msg" class="s" role="status" data-t="loading"></p>
+<p id="figure"></p>
 <p id="hint" data-t="panel.hint"></p>
 <div id="keys"></div>
 <div id="features-map"></div>
@@ -414,7 +415,8 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   l.bindTooltip(()=>tell(o),{sticky:true});l.on('click',()=>{const s=drawn.find(s=>s.p.id===o.stretches[0]);if(s)reach(s.p)});return l};
  const marked={};
  const len=a=>a.reduce((s,p)=>s+p.length_m,0);let here=[];const km=f=>len(here.filter(f))/1000;
- const head=()=>{here=segs.map(s=>s.p).filter(p=>p.settlement===area);
+ // the figure that a map in an article gives for this town, where the headline has another or none
+ const head=()=>{here=segs.map(s=>s.p).filter(p=>p.settlement===area);$('figure').textContent=TEXT['whole.'+area]?T('whole.'+area):'';
   if(alone(area)){$('ttl').textContent=T('headline.'+area);$('share').textContent=T(town(area).property_lines?'share.property':'share.planned',{n:num(km(whole),1),all:num(km(()=>1),1)});return}
   if(!sees(area,'walk')){const read=km(p=>p.survey_road_class_m),n=Math.round(100*km(p=>p.survey_road_class_m=='<5.5')/read); // road widths only
    $('ttl').textContent=T('headline.'+area,{n});$('share').textContent=T('share.roads',{n,read:num(read,1),all:num(km(()=>1),1)});return}

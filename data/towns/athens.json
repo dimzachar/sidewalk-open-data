@@ -70,6 +70,10 @@
    "en": "In district {part} of Athens, {n}% of sidewalks are under 1 m wide or missing",
    "el": "Στην {part}η κοινότητα της Αθήνας, το {n}% των πεζοδρομίων είναι κάτω από 1 μ. ή λείπει"
   },
+  "whole.athens": {
+   "en": "In the whole municipality it is {figure}.",
+   "el": "Σε όλο τον δήμο είναι {figure}."
+  },
   "lead.athens": {
    "en": "Everything here comes from Walkable Athens, the survey that NTUA made for the municipality from street images of 2022. It has sidewalks in three width classes, their condition, crossings, ramps, and road widths in metres.",
    "el": "Όλα εδώ προέρχονται από το Walkable Athens, την αποτύπωση που έκανε το ΕΜΠ για τον δήμο από εικόνες δρόμων του 2022. Έχει τα πεζοδρόμια σε τρεις κατηγορίες πλάτους, την κατάστασή τους, διαβάσεις, ράμπες και τα πλάτη οδοστρώματος σε μέτρα."
