@@ -1,4 +1,4 @@
-// {"on": ["town"]}
+// {"on": ["town"], "first": true}
 /* "Where a wheelchair or pram fits": the visitor chooses who is walking, and the map shows where the sidewalk of at least one side is wide enough.
    - A side is wide enough only when all of its width class is: Athens' "1.0-2.0" is not enough for 1.5 m. It is too narrow when the class ends at or under the need.
      Anything else, and a side without a width, is unknown. A width in metres counts at its narrowest point, where the source gives that.

@@ -186,7 +186,7 @@ def test_every_town_with_routes_finds_one(visit, name):
     F, names = rows(TOWNS[name]['file']), json.loads((ROOT / f"data/{TOWNS[name]['names']}.json").read_text(encoding='utf8')) if 'names' in TOWNS[name] else {}
     for f in F if 'links' in TOWNS[name] else together(F): streets[f['properties'].get('street_name') or names.get(f['properties']['id']) or ''] += f['properties']['length_m']
     a, b = sorted((n for n in streets if n), key=lambda n: -streets[n])[:2]
-    ask(page, a, b)
+    ask(page, a, b); page.click('#walk .rest > summary')      # how the routes are chosen, and from what
     text = page.inner_text('#walk')
     assert page.locator('#wk-tab tr').count() > 2 and 'does not say that a route is safe' in text and '{' not in text
     assert page.locator('#wk-dashed').is_visible() and 'come from OpenStreetMap' in text and page.locator('#wk-ramps').is_visible() == ('access' in TOWNS[name]) and not page.problems

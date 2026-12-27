@@ -41,7 +41,7 @@ def test_most_routes_between_measured_streets_are_mostly_known(visit, name):
 def test_a_route_says_how_much_is_unknown_and_where_its_streets_come_from(visit):
     page = ready(visit(locale='el-GR')); names = sorted({f['properties']['street_name'] for f in rows('serres')}); mostly = 0
     choose(page, 'serres'); page.wait_for_function("document.getElementById('town').dataset.town === 'serres'"); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
-    assert page.inner_text('#wk-links') == TEXT['route.method_links']['el']
+    page.click('#walk .rest > summary'); assert page.inner_text('#wk-links') == TEXT['route.method_links']['el']
     assert set(page.evaluate("[...document.querySelectorAll('#wk-names option')].map(o => o.value)")) <= set(names)      # a street that only links is no place to start
     page.fill('#wk-from', names[0]); page.press('#wk-from', 'Enter')
     for name in names[1:8]:

@@ -319,6 +319,7 @@ The search box finds towns, streets, schools and health services. "Streets near 
 - The street names load when somebody starts to type, not with the page.
 - Names are compared by sound, as for towns: "ermou" finds Ερμού, and so does every name as `site/latin.js` writes it. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
 - Of the streets that fit equally well, the one most people mean goes first: its length, times the square root of the length of all streets of its town. A first name may be left out, so "Τσιμισκή" starts with Ιωάννη Τσιμισκή in Thessaloniki. A whole name counts double. The town that is open always goes first.
+- Short and whole words find each other: "Ελευθερίου Βενιζέλου" finds a street that a source writes "Ελ. Βενιζέλου", and "αγ δημητριου" finds Αγίου Δημητρίου. Another word must fit as a whole, and the name of a town is never read as the rest of an initial.
 - The dataset has no house numbers. A number after the name is left out when no street has it, and the first street in the list says so. A number that comes first is part of the name, as in "28 Οκτωβρίου".
 - Schools and health services are found by name too, in the towns that have a file in `data/places/`. `scripts/build_places.py` writes them to `named-places.json`. A number must be the same, so "7 δημοτικό" does not find the 74th, and "hospital" also finds νοσοκομείο. With such a word they go before the streets, otherwise up to three come after the first streets. Choosing one marks it on the map and opens the nearest street. Bus stops are left out, because most are named after their street.
 - A municipality that was checked but is not on the map comes first in the list, and opens `/coverage`. Its name must be typed whole, so that "Kifisias" still finds the street. Beside other words, as in "Ermou Glyfada", it is only looked for when nothing else was found. The names are in `missing-towns.json`, which `scripts/build_coverage.py` writes.
@@ -360,7 +361,7 @@ The search box finds towns, streets, schools and health services. "Streets near 
 
 ## Walking routes
 
-"Compare two walking routes" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
+"Walking routes, also to a school" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
 
 A town has it when `tools` in its file holds `routes`. It needs today's sidewalks, never planned widths, and streets that join each other: over 70% of their length in one group, counting ends less than 1 m apart as joined, as the page does. Agioi Anargyroi-Kamatero and Piraeus have none, because most routes there would be mostly unknown. The reason is under `lacks` in the file of each, and `tests/test_walk.py` fails once it is no longer true.
 
@@ -407,6 +408,8 @@ Drone photo: 33 of 51 sidewalk readings landed within 0.3 m of the 2020 survey, 
 The geoportal's own width fields (`platos_odou`, `platos_pezodromoy`) are empty. The 2023 accessibility plan page holds only a press release. e-poleodomia.gov.gr and gis.ktimanet.gr did not respond on 2026-12-26.
 
 ## Licence
+
+The code is under the [MIT licence](LICENSE). That covers the scripts, the page, the Worker and the tests, not the data and not what others wrote: `site/vendor/` keeps its own licences.
 
 The dataset is under the [Open Database License](LICENSE-DATA.txt), because it is derived from OpenStreetMap. That gives no right in the widths of a town beyond the terms of their source, and it leaves out the towns whose terms rule out some use: those with `"in_combined_file": false` in `data/towns/`, such as [Lamia](docs/towns/lamia.md#terms) and [Larissa](docs/towns/larissa.md#terms). If you use it, credit the sources below and those on the page of each town in [`docs/towns/`](docs/towns). Leaflet, in `site/vendor/leaflet`, keeps its own BSD licence, and the typeface Commissioner, in `site/vendor/commissioner`, the SIL Open Font License. The outline in `site/greece.json` is from Natural Earth (public domain) and is only a backdrop: `scripts/build_greece.py` makes it.
 

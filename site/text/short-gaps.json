@@ -6,11 +6,11 @@
   },
   "short-gaps.count": {"en": "marks them on the map: <b>{n}</b>, together {m} m.", "el": "τα δείχνει στον χάρτη: <b>{n}</b>, μαζί {m} μ."},
   "short-gaps.nothing": {"en": "The source shows no such gap here.", "el": "Η πηγή δεν δείχνει τέτοιο κενό εδώ."},
-  "short-gaps.row": {"en": "{side}: would join {n} m", "el": "{side}: θα ένωνε {n} μ."},
+  "short-gaps.row": {"en": "{side}: closing the gap would join {n} m of it", "el": "{side}: χωρίς το κενό θα ενώνονταν {n} μ."},
   "short-gaps.more": {"en": "Other gaps like this in the street: {n}", "el": "Άλλα τέτοια κενά στον δρόμο: {n}"},
   "short-gaps.unknown": {
-    "en": "Only places where the source says that there is no sidewalk count. Gaps beside a side that could not be read, or where the street forks, are left out, so there may be more. The list has only streets with a name.",
-    "el": "Μετρούν μόνο σημεία όπου η πηγή λέει ότι δεν υπάρχει πεζοδρόμιο. Κενά δίπλα σε πλευρά που δεν διαβάστηκε, ή όπου ο δρόμος διακλαδίζεται, δεν περιλαμβάνονται, άρα ίσως υπάρχουν κι άλλα. Η λίστα έχει μόνο δρόμους με όνομα."
+    "en": "Only places where the source says that there is no sidewalk count. There may be more, because streets without a name, forks and sides that could not be read are left out.",
+    "el": "Μετρούν μόνο σημεία όπου η πηγή λέει ότι δεν υπάρχει πεζοδρόμιο. Ίσως υπάρχουν κι άλλα, γιατί δεν περιλαμβάνονται δρόμοι χωρίς όνομα, διακλαδώσεις και πλευρές που δεν διαβάστηκαν."
   },
   "short-gaps.clear": {
     "en": "The sidewalk before and after a gap may itself be narrow. Whether there is room for one in the gap needs a look on site.",

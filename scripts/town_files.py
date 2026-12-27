@@ -116,7 +116,7 @@ def features(data, page):
         try: f = json.loads(first.removeprefix('//'))
         except ValueError: f = None
         if not isinstance(f, dict) or not first.startswith('//'): sys.exit(f'{where} does not say in its first line where it belongs. The start of site/features.js explains it.')
-        if set(f) - {'on', 'view', 'towns', 'needs'} or not isinstance(f.get('on'), list) or not f['on'] or set(f['on']) - {'problem', 'town', 'street'}: sys.exit(f'{where} has a first line that site/features.js does not know: {first.strip()}')
+        if set(f) - {'on', 'view', 'towns', 'needs', 'first'} or not isinstance(f.get('on'), list) or not f['on'] or set(f['on']) - {'problem', 'town', 'street'}: sys.exit(f'{where} has a first line that site/features.js does not know: {first.strip()}')
         if 'view' in f and f['view'] not in views: sys.exit(f'{where} asks for the view {f["view"]}, which no town has.')
         if 'towns' in f and (not isinstance(f['towns'], list) or set(f['towns']) - set(known)): sys.exit(f'{where} names a town that is not on the map.')
         if 'needs' in f and (f['needs'] != 'narrow' or f['on'] != ['street']): sys.exit(f'{where} may only need "narrow", and only under a street.')
@@ -124,7 +124,7 @@ def features(data, page):
         for k in titles:
             if k not in text: sys.exit(f'{where} needs the text {k} in site/text/{name}.json.')
         found[name] = {**f, 'text': {k: text[k] for k in titles}}, {k: v for k, v in text.items() if k not in titles}
-    return found
+    return dict(sorted(found.items(), key=lambda x: not x[1][0].pop('first', False)))
 
 def texts(data, page):
     """All the page's texts. The description names every town, and the start page counts them."""

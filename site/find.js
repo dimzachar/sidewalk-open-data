@@ -16,13 +16,22 @@ const Find = (() => {
 
   const HOUSE = /^\d{1,5}[a-zα-ω]?$/; // a house number such as 5 or 12α, or a postcode
 
+  const CUT = /([\p{L}\p{N}]+)(\.?)/gu, LONGEST_CUT = 6, SHORT_FIRST = 4; // "Κων." is a cut word, and so is the "Κων" of "Κων Παλαιολόγου"
+
+  const KIND = ['παροδοσ', 'πλατεια']; // a side street or a square: says nothing about whose name it has
+
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
-    let index, loading, absent = {}, spots = [];
-    const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w));
+    let index, loading, places, absent = {}, gone = {}, spots = [];
+    const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w)), kinds = new Set([...KIND, ...KIND.map(sound)]);
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return own.length ? own : all; };
-    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({})), get('named-places.json').catch(() => null)]).then(([{ places, names, km }, towns, by]) => {
-      absent = towns;
+    /** Which of the words that read() gives are cut short by a full stop, as in "Ελ. Βενιζέλου". A visitor may leave the full stop out, so with loose a short word counts too when another follows. */
+    const cuts = (s, loose) => {
+      const all = [...plain(s).matchAll(CUT)].map(([, w, dot]) => ({ w, dot })), own = all.filter(o => !EXTRA.has(o.w)), used = own.length ? own : all;
+      return used.map(({ w, dot }, i) => !/\d/.test(w) && w.length <= LONGEST_CUT && (!!dot || (!!loose && i < used.length - 1 && w.length <= SHORT_FIRST)));
+    };
+    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({})), get('named-places.json').catch(() => null)]).then(([{ places: all, names, km }, towns, by]) => {
+      places = all; absent = towns;
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far]) => ({ place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: name.split(', ').map(n => words(plain(n)).map(w => [w, hear(w)])) })); // several names on the same grounds are one place
       index = Object.entries(names).map(([name, at]) => { 
@@ -30,7 +39,7 @@ const Find = (() => {
         // at holds pairs: a place, and the length of the street there. A street in several districts of a town counts with all of its length
         const on = at.flatMap((i, n) => (n % 2 ? [] : [{ town: places[i][0], part: places[i][1], long: at[n + 1] }]));
         for (const o of on) o.size = on.reduce((sum, b) => sum + (b.town === o.town ? b.long : 0), 0) * Math.sqrt(km[o.town]);
-        return { name, at: on, plain: w, sound: w.map(hear) };
+        return { name, at: on, plain: w, sound: w.map(hear), cut: cuts(name) };
       });
     }).catch(e => { loading = null; throw e; });
     /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results.
@@ -40,16 +49,32 @@ const Find = (() => {
       const ways = [['plain', read(typed)], ['sound', heardAs], ['sound', read(typed.replace(/x/gi, 'h')).map(hear)],
         ...(last.length > 2 && COMING[last.at(-1)] || []).map(c => ['sound', [...heardAs.slice(0, -1), last.slice(0, -1) + c]])];
       if (!ways[0][1].length) return out;
+      const short = cuts(typed, true), towny = {};
+      // "Λ. Αλεξάνδρας" is an avenue, and "Λ. Κατσώνη" is Λάμπρος: the names are looked for with the letter and without it
+      if (ways[0][1].length > 1 && /^(λ|l)$/.test(ways[0][1][0])) ways.push(...ways.slice(0, 2).map(([way, q]) => [way, q.slice(1), 1]));
       const of = (town, way) => (towns[town + way] ||= titles(town).flatMap(t => words(plain(t))).map(w => (way === 'plain' ? w : hear(w))));
+      /** Whether a typed word is the name of a town, so that the Πάτρα of "Παπαναστασίου Πάτρα" is not the Π. of another street. */
+      const place = (w, way) => (towny[way + w] ??= [...places.flatMap(p => of(p[0], way)), ...(gone[way] ||= Object.values(absent).flat().flatMap(t => words(plain(t))).map(o => (way === 'plain' ? o : hear(o))))].some(o => o === w));
+      /** The typed words, with each cut word and the word it stands for made the same: "Ελ." fits Ελευθερίου, and "Ελευθερίου" fits a street that is written "Ελ. Βενιζέλου".
+          One whole word, other than "square" or "side street", must fit a whole word of the street, or every "Γεωργίου" would find all the streets with a Γ. */
+      function uncut(s, way, q, skipped) {
+        const cut = i => short[i + skipped], own = s[way];
+        if (q.length < 2 || !(s.cut.includes(true) || short.includes(true)) || !q.some((w, i) => w.length > 2 && !kinds.has(w) && own.some((o, n) => !s.cut[n] && (o === w || (!cut(i) && o.startsWith(w)))))) return q;
+        const free = new Set(own.keys()), take = fits => { for (const n of free) if (fits(own[n], n)) return free.delete(n), own[n]; };
+        const same = q.map(w => take(o => o === w));
+        const fit = q.map((w, i) => same[i] || (cut(i) ? take(o => o.startsWith(w)) : own.some(o => o.startsWith(w)) ? w : take((o, n) => s.cut[n] && w.startsWith(o) && !place(w, way))) || w);
+        return fit.some((o, i) => o !== q[i]) ? fit : q;
+      }
       for (const s of index) for (const { town, part, long, size } of s.at) {
         let best = 0, exact = false;
-        for (const [way, q] of ways) {
+        for (const [way, typedWords, skipped = 0] of ways) {
+          const q = uncut(s, way, typedWords, skipped), literal = q === typedWords;
           const own = q.filter(w => s[way].some(o => o.startsWith(w)));
           if (!own.length || (own.length < q.length && !q.every(w => own.includes(w) || of(town, way).some(o => o.startsWith(w))))) continue;
           // People often leave out a first name. So whole words are enough in the town that is open, and elsewhere when the last word of the name is one of them
           const whole = own.every(w => s[way].includes(w)), full = s[way].every(o => q.includes(o)), begun = o => own.some(w => o.startsWith(w));
-          exact ||= full;
-          best = Math.max(best, full ? (town === here ? 5 : 3) : whole && town === here ? 4 : whole && own.includes(s[way].at(-1)) ? 3 : begun(s[way][0]) || begun(s[way].at(-1)) ? 2 : 1);
+          exact ||= full && literal;
+          best = Math.max(best, full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && own.includes(s[way].at(-1)) ? 3 : begun(s[way][0]) || begun(s[way].at(-1)) ? 2 : 1);
         }
         if (best) out.push({ street: s.name, town, part, long, sure: best > 2, full: exact || best > 3, size: exact ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
       }

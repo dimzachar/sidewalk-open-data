@@ -79,7 +79,7 @@ def test_an_unknown_side_a_fork_and_the_middle_of_the_road_are_no_gap():
 
 def test_it_works_on_a_phone_in_greek_and_is_left_out_where_there_is_no_gap(visit):
     page = visit(width=390, height=800, locale='el-GR', town='rafina'); ready(page); page.click(f'{AT} summary'); row = page.locator(f'{AT} .rk').first; row.wait_for()
-    assert 'θα ένωνε' in row.inner_text(); name = row.locator('b').inner_text(); row.click()
+    assert 'θα ενώνονταν' in row.inner_text(); name = row.locator('b').inner_text(); row.click()
     assert page.inner_text('#card h3') == name and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     choose(page, 'florina'); page.wait_for_function("document.getElementById('town').dataset.town === 'florina'"); ready(page)
     page.goto('about:blank'); page.goto(f'{page.site}#florina'); ready(page); page.wait_for_function(f"document.querySelector('{AT}').classList.contains('none')"); assert page.locator(AT).is_hidden() and not page.problems
