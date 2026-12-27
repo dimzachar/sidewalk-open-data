@@ -37,6 +37,10 @@ The panel stays short on purpose: headline, colours, views, and five groups (`de
 
 The pages such as `/stops` and `/compare` open with their answer. Notes on method, sources and long lists go in folds, never away: build them with `fold()` and `folds()` of `scripts/page_folds.py`, and pass the template through `into()`, which adds the look, links into a fold and paper. `tests/test_page_folds.py` limits what a page shows on opening. Add a new page to its list.
 
+## What the site keeps
+
+`/privacy` says what is stored and who receives it, and `tests/test_legal.py` holds it against the site. A change that stores something new, sends something to another server or reads a new kind of data from visitors also changes `legal.privacy.*` in `site/text/legal.json` and `UPDATED` in `scripts/build_legal.py`. Load no file from another server: put it in `site/vendor/` with its licence.
+
 ## Text on the page
 
 The page is in Greek and English. A new feature puts its texts in a file of its own, `site/text/<feature>.json`, with keys that start with `<feature>.`, so that pull requests made at the same time never meet. A text about one town is in `data/towns/<town>.json`. `site/text.json` holds the older texts and those that features share. No text is in `site/index.html`. HTML asks for it with `data-t="key"`, scripts with `T('key', {n: 3})`. Write both languages, with the same figures. `tests/test_text.py` finds what is missing.

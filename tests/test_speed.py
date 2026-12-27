@@ -11,11 +11,13 @@ SITE = ROOT / '_site'
 TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', SITE.parent / 'site')
 # Kilobytes after compression. On a slow mobile connection 200 KB take about a second.
 PAGE = 140      # the page itself: its texts, scripts and styles, which every visitor needs
+LETTERS = 55    # the typeface, beside the page: the text is there before it. It used to come from Google, where this test did not see it
 START = 60      # the map of Greece, where a first visit starts
 HOME = 180      # the streets of Agios Nikolaos and Elounda
 TOWN = 330      # the streets of a town, or of one part of it, with everything that comes with them
 REST = 75       # the buildings, which come once the map can be used
 
+letters = lambda names: [n for n in names if n.startswith('vendor/commissioner/')]
 def size(name): return len(gzip.compress((SITE / name).read_bytes(), 6)) / 1000
 
 def asked(page, link=''):
@@ -27,12 +29,12 @@ def asked(page, link=''):
     return [n for n in names if (SITE / n).is_file()]
 
 def test_the_first_visit_stays_small(visit):
-    names = asked(visit(town='')); data = [n for n in names if n.endswith('json')]; page = [n for n in names if n not in data]
+    names = asked(visit(town='')); data = [n for n in names if n.endswith('json')]; page = [n for n in names if n not in data + letters(names)]
     assert sorted(data) == ['greece.json', 'published_widths.json'], 'no town is fetched before one is chosen'
-    assert sum(size(n) for n in page) <= PAGE and sum(size(n) for n in data) <= START, {n: round(size(n), 1) for n in names}
+    assert sum(size(n) for n in page) <= PAGE and sum(size(n) for n in data) <= START and sum(map(size, letters(names))) <= LETTERS, {n: round(size(n), 1) for n in names}
 
 def test_a_visit_to_one_town_stays_small(visit):
-    names = asked(visit(), '#agios-nikolaos'); town = [n for n in names if n.endswith(('json')) and n != 'base.json']; page = [n for n in names if n not in town and n != 'base.json']
+    names = asked(visit(), '#agios-nikolaos'); town = [n for n in names if n.endswith(('json')) and n != 'base.json']; page = [n for n in names if n not in town + letters(names) and n != 'base.json']
     assert 'segments.json' in town and 'vendor/leaflet/leaflet.js' in page and names[-1] == 'base.json'        # the streets go before the buildings
     sizes = {n: round(size(n), 1) for n in names}
     assert sum(size(n) for n in page) <= PAGE, f'load something later, when the visitor asks for it: {sizes}'

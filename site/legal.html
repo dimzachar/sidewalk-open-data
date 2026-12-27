@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title><meta name="description" content="__DESCRIPTION__">
+<meta property="og:title" content="__TITLE__"><meta property="og:description" content="__DESCRIPTION__"><meta property="og:type" content="article"><meta property="og:url" content="__SITE__/__NAME__">
+<link rel="stylesheet" href="/vendor/commissioner/commissioner.css">
+<style>
+:root{color-scheme:light dark;--land:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#eaf2f0);--soft:light-dark(#4d5f69,#a5b8bf);--line:light-dark(#cfd3c8,#2b434e);--planned:light-dark(#1b4fc4,#86a9ff)}
+*{box-sizing:border-box;min-width:0}body{margin:0 auto;max-width:760px;padding:24px 22px 60px;background:var(--land);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow-wrap:break-word}
+h1{font-size:32px;line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}h2{font-size:22px;line-height:1.2;font-weight:800;margin:32px 0 8px;text-wrap:balance}
+p{margin:0 0 12px}a{color:inherit}.s{color:var(--soft);font-size:14px}ul{margin:0 0 12px;padding-left:20px}li{margin:0 0 6px}[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;min-height:44px;cursor:pointer}
+#lang{display:block;margin:0 0 0 auto;border:0;padding:0;text-decoration:underline}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
+@media print{button{display:none!important}}
+</style></head><body>
+<button id="lang" hidden data-en="__OTHER_EN__" data-el="__OTHER_EL__"></button>
+__CONTENT__<script>
+// scripts/build_legal.py writes the content of /terms and /privacy, in both languages, from text/legal.json
+const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
+let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
+b.hidden=false;show(l);
+</script></body></html>

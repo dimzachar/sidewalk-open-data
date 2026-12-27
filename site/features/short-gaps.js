@@ -49,23 +49,27 @@ function find({ rows, sides, onFoot }) {
   return [...by].map(([name, on]) => ({ name, gaps: gapsOf(on, sides) })).filter(o => o.gaps.length).sort((a, b) => b.gaps[0].joins - a.gaps[0].joins || a.name.localeCompare(b.name, 'el'));
 }
 
+/** The stretch and side that show a gap best. */
+const longest = g => g.on.reduce((a, b) => (b[0].length_m > a[0].length_m ? b : a));
+
 export default {
   count: app => find(app).length,
   problem(box, app) {
-    const { town, part, open, map, marks, thick, T, num, spell } = app, streets = find(app), gaps = streets.flatMap(o => o.gaps);
+    const { town, part, open, map, marks, thick, keep, T, num, spell } = app, streets = find(app), gaps = streets.flatMap(o => o.gaps);
     if (place !== (place = `${town} ${part}`)) all = false;
     const m = v => T('m', { w: num(Math.round(v)) }), shown = streets.slice(0, all ? LIMIT : FIRST);
     const row = ({ name, gaps: [g, ...rest] }, i) => {
-      const [p, d] = g.on.reduce((a, b) => (b[0].length_m > a[0].length_m ? b : a));
+      const [p, d] = longest(g);
       return `<button class="go rk"><span>${i + 1}</span><span><b>${spell(name)}</b><br>${T('short-gaps.row', { side: T('walk.'+(d ? p.right_side_is : p.left_side_is)), n: num(Math.round(g.joins)) })}`
         + `${rest.length ? `<br><span class="s">${T('short-gaps.more', { n: rest.length })}</span>` : ''}</span><span>${m(g.m)}</span></button>`;
     };
     const more = streets.length <= FIRST ? '' : all ? T('rank.first') : streets.length > LIMIT ? T('rank.more', { n: LIMIT, all: streets.length }) : T('rank.all', { n: streets.length });
     box.innerHTML = (gaps.length ? `<p>${T('short-gaps.intro')}</p><p><i class="find-key"></i>${T('short-gaps.count', { n: gaps.length, m: num(Math.round(gaps.reduce((sum, g) => sum + g.m, 0))) })}</p>` : `<div class="un">${T('short-gaps.nothing')}</div>`)
       + shown.map(row).join('') + (more ? `<button class="more">${more}</button>` : '') + ['short-gaps.unknown', 'short-gaps.clear'].map(k => `<p class="s">${T(k)}</p>`).join('');
-    box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(shown[i].gaps[0].on.reduce((a, x) => (x[0].length_m > a[0].length_m ? x : a))[0], 2)));
+    box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(longest(shown[i].gaps[0])[0], 2)));
     const button = box.querySelector('.more');
     if (button) button.onclick = () => { all = !all; marks.clearLayers(); this.problem(box, app); box.querySelector('.more').focus(); };
+    if (button && all) keep(button, streets.length, 'short-gaps', () => streets.map((o, i) => ({ name: o.name, p: longest(o.gaps[0])[0], html: row(o, i) })));
 
     if (!map.getPane('short-gaps')) {
       map.createPane('short-gaps').style.zIndex = 390;

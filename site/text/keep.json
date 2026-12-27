@@ -1,0 +1,7 @@
+{
+  "keep.save": {"en": "Save all {n} streets as a table (CSV)", "el": "Αποθήκευση και των {n} δρόμων σε πίνακα (CSV)"},
+  "keep.street": {"en": "Street", "el": "Δρόμος"},
+  "keep.says": {"en": "What the list says", "el": "Τι λέει η λίστα"},
+  "keep.figure": {"en": "Figure in the list", "el": "Αριθμός στη λίστα"},
+  "keep.link": {"en": "On the map", "el": "Στον χάρτη"}
+}

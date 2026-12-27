@@ -30,11 +30,12 @@ self.Broken = (() => {
 
   /** Fills the box of a list. rows are the streets that need a sidewalk; open(p) shows a stretch; paint() draws the map again. */
   function fill(box, kind, tools) {
-    const { rows, area, T, num, spell, open, paint } = tools, full = all.has(kind);
+    const { rows, area, T, num, spell, open, paint, keep } = tools, full = all.has(kind);
     const { found, streets, nameless } = find(rows, kind), km = (m) => num(m / 1000, 1), shown = streets.slice(0, full ? MOST : FIRST);
+    const row = (s, i) => `<button class="go rk" data-n="${i}"><span>${i + 1}</span><span><b>${spell(s.street)}</b><br><span class="s">${s.both ? T(s.both === s.m ? 'broken.both' : 'broken.partly', { n: Math.round(s.both) }) : T('broken.one')}</span></span><span>${T('m', { w: Math.round(s.m) })}</span></button>`;
     box.innerHTML = `<p class="lead">${T('broken.lead.'+kind, { n: km(metres(found)), all: km(metres(rows.map((p) => ({ p })))) })} ${T('broken.town.'+kind + '.' + area)}</p>
 <div class="b tg"><button class="only" aria-pressed="${only === kind}">${T('broken.only')}</button></div>
-<div style="margin-top:12px">${shown.map((s, i) => `<button class="go rk" data-n="${i}"><span>${i + 1}</span><span><b>${spell(s.street)}</b><br><span class="s">${s.both ? T(s.both === s.m ? 'broken.both' : 'broken.partly', { n: Math.round(s.both) }) : T('broken.one')}</span></span><span>${T('m', { w: Math.round(s.m) })}</span></button>`).join('')}</div>
+<div style="margin-top:12px">${shown.map(row).join('')}</div>
 ${streets.length > FIRST ? `<button class="more">${full ? T('rank.first') : streets.length > MOST ? T('rank.more', { n: MOST, all: streets.length }) : T('rank.all', { n: streets.length })}</button>` : ''}
 <p class="s" style="margin-top:12px">${nameless ? T('broken.nameless', { n: km(nameless) }) + ' ' : ''}${T('broken.unknown')} ${T('broken.limits')}</p>`;
     const again = (at) => { fill(box, kind, tools); box.querySelector(at).focus(); };
@@ -45,7 +46,9 @@ ${streets.length > FIRST ? `<button class="more">${full ? T('rank.first') : stre
     };
     if (streets.length > FIRST) box.querySelector('.more').onclick = () => { full ? all.delete(kind) : all.add(kind); again('.more'); };
     // the longest stretch, on which the bad side is sure to be seen
-    for (const b of box.querySelectorAll('.rk')) b.onclick = () => open(shown[b.dataset.n].on.reduce((a, r) => (r.p.length_m > a.p.length_m ? r : a)).p);
+    const best = (s) => s.on.reduce((a, r) => (r.p.length_m > a.p.length_m ? r : a)).p;
+    for (const b of box.querySelectorAll('.rk')) b.onclick = () => open(best(shown[b.dataset.n]));
+    if (full && streets.length > FIRST) keep(box.querySelector('.more'), streets.length, `poor-${kind}`, () => streets.map((s, i) => ({ name: s.street, p: best(s), html: row(s, i) })));
   }
   return { fill, find, count, close, hides };
 })();

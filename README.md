@@ -134,7 +134,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - **`v1` is a promise.** Columns and words may be added, never renamed, removed or given another meaning. Such a change goes to `/data/v2/`, and `v1` stays.
 - A stretch without a width says `unknown`. `none` means that a source says there is no sidewalk. Planned widths have `state` `planned`. A range keeps its open end blank.
 - **A new town needs `open_data` in its file**: what it covers, its terms in both languages, its credit, and which source each kind of width comes from. Without it the build stops, so no town goes online without terms. A new width column needs a line in `WIDTHS` or `LEFT_OUT` in the script.
-- There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. That is Lamia and Larissa today. `not stated` means that the source says nothing, not that the use is allowed.
+- There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. `not stated` means that the source says nothing, not that the use is allowed.
 - Sums and differences made here (`today_street_width_*`, `plan_gap_*`) and the ranking are not in it.
 
 ## Comparing towns
@@ -165,6 +165,17 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 ## For search engines
 
 `scripts/build_sitemap.py` lists every page in `/sitemap.xml`, which `/robots.txt` names, and pairs the Greek and the English file of a page. It is the last step of `npm run site`, so a new page is in it by itself.
+
+`/llms.txt` tells language models what is here and how to read a width. `scripts/build_legal.py` writes it.
+
+## Terms and privacy
+
+`scripts/build_legal.py` writes [`/terms`](https://sidewalk-map.q2wz0v.workers.dev/terms) and [`/privacy`](https://sidewalk-map.q2wz0v.workers.dev/privacy) from `site/text/legal.json`, and links them from every page. A new page gets the links by itself.
+
+- `data/operator.json` says who runs the site and how to reach them.
+- `tests/test_legal.py` holds the privacy page against the site. It fails when the page keeps something else in the browser, asks another server, sets a cookie, or when a database gets a new column. Then change the site, or the text and its date (`UPDATED`).
+- The letters come from `site/vendor/commissioner`, not from Google, which would learn the address of every visitor. The 404 page uses the letters of the device, because it loads nothing.
+- Cloudflare's log of each request is off (`invocationLogs`), because it would keep the visitors' addresses. Our own error messages are still logged.
 
 ## Bus stops
 
@@ -366,6 +377,8 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
   - Lamia's lines come from a drawing and stop short of the junctions. Each end is led to the nearest junction within 30 m.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
 
+**A route through several districts.** Athens is loaded one district at a time. When a route leaves the open one, the page also fetches and draws the streets of the districts that the two routes go through, at most 105 KB each, and no others. The headline, the lists and the colour key still count only the open district. Pressing a street of another one opens that district. The site learns from the file names which districts a route goes through, as when a visitor opens them, and nothing else about it. In `site/index.html`, `segs` holds the open district and `drawn` everything on the map.
+
 **A walk to a school.** The routes also offer the 12 schools nearest to the start, in a straight line, that the mapped streets lead to. `scripts/build_to_school.py` writes them with every build to `<town>-schools.json`, from the same places as `/schools`, so a new town needs nothing for it.
 
 - Nobody recorded where a school's gate is. The route ends on the nearest street that it can reach, and the page says so.
@@ -395,7 +408,7 @@ The geoportal's own width fields (`platos_odou`, `platos_pezodromoy`) are empty.
 
 ## Licence
 
-The dataset, except the widths of [Lamia](docs/towns/lamia.md#terms) and [Larissa](docs/towns/larissa.md#terms), is under the [Open Database License](LICENSE-DATA.txt), because it is derived from OpenStreetMap. If you use it, credit the sources below and those on the page of each town in [`docs/towns/`](docs/towns). Leaflet, in `site/vendor/leaflet`, keeps its own BSD licence. The outline in `site/greece.json` is from Natural Earth (public domain) and is only a backdrop: `scripts/build_greece.py` makes it.
+The dataset is under the [Open Database License](LICENSE-DATA.txt), because it is derived from OpenStreetMap. That gives no right in the widths of a town beyond the terms of their source, and it leaves out the towns whose terms rule out some use: those with `"in_combined_file": false` in `data/towns/`, such as [Lamia](docs/towns/lamia.md#terms) and [Larissa](docs/towns/larissa.md#terms). If you use it, credit the sources below and those on the page of each town in [`docs/towns/`](docs/towns). Leaflet, in `site/vendor/leaflet`, keeps its own BSD licence, and the typeface Commissioner, in `site/vendor/commissioner`, the SIL Open Font License. The outline in `site/greece.json` is from Natural Earth (public domain) and is only a backdrop: `scripts/build_greece.py` makes it.
 
 Width classes: Municipality of Agios Nikolaos, sustainable mobility plan, deliverable 2, drawings X.6.1, X.6.2, X.7.1 and X.7.2.
 
