@@ -234,6 +234,13 @@ def test_the_lists_match_the_site():
         assert not [p for p in files if p.removesuffix('.json') in others], town
     assert '__' not in re.sub(r'/\*.*?\*/', '', (SITE / 'sw.js').read_text(encoding='utf8') + (SITE / 'kept.js').read_text(encoding='utf8'), flags=re.S) and not (SITE / 'sw-off.js').exists()
 
+def test_every_shared_file_that_the_map_asks_for_is_in_a_copy():
+    paths = json.loads((SITE / 'kept/rafina.json').read_text()); code = ''.join((SITE / (p or 'index.html')).read_text(encoding='utf8') for p in paths if p == '' or p.endswith('.js'))
+    named = set(re.findall(r'''\b(?:get|script|import)\(['"](?:\./)?([\w/-]+\.(?:json|js))['"]\)''', code)); assert len(named) > 15
+    # the pictures and the scale drawing need squares of the open dataset, so the page says that they need a connection
+    # base.json, the buildings of Agios Nikolaos, comes with that town
+    assert named - set(paths) <= {'picture.js', 'later-picture.json', 'data/v1/index.json', 'kept/index.json', 'base.json'} and 'later-poster.json' in named
+
 def test_a_town_is_kept_from_the_real_site(visit):
     """The Worker's own answers carry the fingerprints of the build, so nothing between the files and the visitor changes them."""
     page = ready(visit(), False); keep(page); assert page.evaluate('async () => (await caches.keys()).length') == 1 and not page.problems
