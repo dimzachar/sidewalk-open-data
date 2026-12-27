@@ -1,0 +1,115 @@
+{
+ "described": {
+  "in": "planned",
+  "en": "Voula",
+  "el": "τη Βούλα"
+ },
+ "map": {
+  "file": "voula",
+  "start": [
+   [
+    37.846,
+    23.772
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    37.814,
+    23.742
+   ],
+   [
+    37.872,
+    23.797
+   ]
+  ],
+  "views": [
+   "plan"
+  ],
+  "tools": [],
+  "about": "voula",
+  "layer": "https://data.europa.eu/data/datasets/bd4f4cde-daca-4eab-829a-22a58a4797b9",
+  "download": "voula"
+ },
+ "text": {
+  "area.voula": {
+   "en": "Voula",
+   "el": "Βούλα"
+  },
+  "headline.voula": {
+   "en": "For Voula, only planned street widths were found",
+   "el": "Για τη Βούλα βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"
+  },
+  "lead.voula": {
+   "en": "The widths are the whole street as the city plan sets it, sidewalks included. A street may not be built that way. How wide roads and sidewalks are today is not shown.",
+   "el": "Τα πλάτη αφορούν όλον τον δρόμο όπως τον ορίζει το σχέδιο πόλης, μαζί με τα πεζοδρόμια. Ένας δρόμος μπορεί να μην έχει κατασκευαστεί έτσι. Το σημερινό πλάτος σε οδοστρώματα και πεζοδρόμια δεν εμφανίζεται."
+  },
+  "from.voula": {
+   "en": "<b><a href=\"https://vvv.geopolisgis.gr/\">Streets of Voula, Municipality of Vari-Voula-Vouliagmeni</a>.</b> The municipality’s map server gives the approved width of each street. The layer has no date. The national catalogue lists the <a href=\"https://data.europa.eu/data/datasets/bd4f4cde-daca-4eab-829a-22a58a4797b9\">street widths of Voula</a> under <a href=\"https://creativecommons.org/licenses/by/4.0/\">Creative Commons Attribution 4.0</a>. The distance between the city blocks on the municipality’s map is within 1 metre of the approved width on 64% of the stretches compared, so a street can be drawn wider or narrower there.",
+   "el": "<b><a href=\"https://vvv.geopolisgis.gr/\">Δρόμοι της Βούλας, Δήμος Βάρης-Βούλας-Βουλιαγμένης</a>.</b> Η υπηρεσία χαρτών του δήμου δίνει το εγκεκριμένο πλάτος κάθε δρόμου. Το επίπεδο δεν έχει ημερομηνία. Ο εθνικός κατάλογος έχει τα <a href=\"https://data.europa.eu/data/datasets/bd4f4cde-daca-4eab-829a-22a58a4797b9\">πλάτη οδών της Βούλας</a> με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">Creative Commons Αναφορά Δημιουργού 4.0</a>. Η απόσταση ανάμεσα στα οικοδομικά τετράγωνα στον χάρτη του δήμου διαφέρει έως 1 μέτρο από το εγκεκριμένο πλάτος στο 64% των τμημάτων που συγκρίθηκαν, άρα εκεί ένας δρόμος μπορεί να είναι σχεδιασμένος πιο φαρδύς ή πιο στενός."
+  },
+  "read.voula_blank": {
+   "en": "<b>Some streets have no planned width.</b> The layer says that their width varies or is not known, as on most of the main avenues. Small streets missing from the layer are blank too.",
+   "el": "<b>Κάποιοι δρόμοι δεν έχουν προβλεπόμενο πλάτος.</b> Το επίπεδο αναφέρει ότι το πλάτος τους δεν είναι σταθερό ή είναι άγνωστο, όπως στις περισσότερες μεγάλες λεωφόρους. Κενοί είναι και μικροί δρόμοι που λείπουν από το επίπεδο."
+  },
+  "take.credits.voula": {
+   "en": "Planned widths: Municipality of Vari-Voula-Vouliagmeni, streets of Voula, CC BY 4.0. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Προβλεπόμενα πλάτη: Δήμος Βάρης-Βούλας-Βουλιαγμένης, δρόμοι της Βούλας, CC BY 4.0. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.voula",
+   "from.heraklion_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.heraklion_plan",
+   "read.voula_blank"
+  ]
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Voula only, not Vari or Vouliagmeni. Planned street widths only. No width of a road or sidewalk as it is today.",
+    "el": "Μόνο η Βούλα, όχι η Βάρη ή η Βουλιαγμένη. Μόνο προβλεπόμενα πλάτη δρόμων. Κανένα πλάτος οδοστρώματος ή πεζοδρομίου όπως είναι σήμερα."
+   },
+   "licence": "CC-BY-4.0",
+   "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+   "commercial_use": "yes",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The national catalogue lists the street widths of Voula under Creative Commons Attribution 4.0. They were joined to other street lines, which is a change to the original.",
+    "el": "Ο εθνικός κατάλογος έχει τα πλάτη οδών της Βούλας με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Ενώθηκαν με άλλες γραμμές δρόμων, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Vari-Voula-Vouliagmeni, streets of Voula. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Βάρης-Βούλας-Βουλιαγμένης, δρόμοι της Βούλας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "city_plan": "voula-city-plan"
+   }
+  },
+  "sources": {
+   "voula-city-plan": {
+    "title": "Street widths of Voula, Municipality of Vari-Voula-Vouliagmeni",
+    "title_el": "Πλάτη οδών Βούλας, Δήμος Βάρης-Βούλας-Βουλιαγμένης",
+    "url": "https://data.europa.eu/data/datasets/bd4f4cde-daca-4eab-829a-22a58a4797b9",
+    "published": null,
+    "method": {
+     "en": "The approved street width that the municipality’s own layer gives, joined to the street beside it. It is the whole street as planned, sidewalks included, and may not be built that way. Where the layer says that the width varies or is not known, it is left blank.",
+     "el": "Το εγκεκριμένο πλάτος δρόμου που δίνει το επίπεδο του ίδιου του δήμου, ενωμένο με τον δρόμο δίπλα του. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι. Όπου το επίπεδο αναφέρει ότι το πλάτος δεν είναι σταθερό ή είναι άγνωστο, μένει κενό."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Voula street widths": "https://data.europa.eu/data/datasets/bd4f4cde-daca-4eab-829a-22a58a4797b9",
+  "Voula map server": "https://vvv.geopolisgis.gr/"
+ }
+}

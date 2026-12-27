@@ -858,7 +858,7 @@
   "municipality_el": "Βάρη-Βούλα-Βουλιαγμένη",
   "regional_unit": "East Attica",
   "population_2021": 50585,
-  "status": "unreachable",
+  "status": "planned only",
   "sources": [
    {
     "title": "Street widths of Voula (ΠΛΑΤΟΣ ΟΔΩΝ ΒΟΥΛΑΣ)",
@@ -866,13 +866,13 @@
     "page": null,
     "kind": "open data",
     "covers": [
-     "street"
+     "planned street"
     ],
-    "form": "unknown",
+    "form": "vector",
     "date": null,
     "terms": "CC BY 4.0 in the European catalogue",
-    "checked": "search result only",
-    "note": "The entry points to a .rar file on data.gov.gr, which does not allow automated reading. A person can download it."
+    "checked": "opened",
+    "note": "The catalogue points to a .rar file on data.gov.gr, which does not allow automated reading. The same widths were read from the map server of the municipality, geoserver.geopolisgis.gr, layer geopolis:layer_streets_voulas, field egk_platos. Voula only."
    },
    {
     "title": "Accessibility plan (Σ.Α.Π.), draft for consultation",

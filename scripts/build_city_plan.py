@@ -50,9 +50,10 @@ TOWNS = {
     'penteli': ('pen', (23.810, 38.020, 23.905, 38.075), (6, 5), tuple(PENTELI_LINES + f'&resultOffset={n}' for n in range(0, 11000, 1000))),
     'volos': ('vol', (22.910, 39.346, 22.980, 39.395), (8, 6), tuple(f'{VOLOS}{n}' for n in range(0, 5000, 1000))),        # the server gives 1,000 blocks at a time
     'peristeri': ('per', (23.668, 37.992, 23.719, 38.036), (4, 4), tuple(PERISTERI + f'&resultOffset={n}' for n in (0, 1000))),
+    'voula': ('vou', (23.750, 37.822, 23.789, 37.864), (3, 4), 'https://geoserver.geopolisgis.gr' + WFS + 'geopolis:layer_streets_voulas'),
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
 # a layer of streets that carries their planned width, instead of blocks to measure between: the field, and the one with remarks
-STATED = {'peristeri': ('width', 'notes')}
+STATED = {'peristeri': ('width', 'notes'), 'voula': ('egk_platos', 'type_width')}
 DRAWN = {'penteli'}                                        # a layer of the lines between blocks and streets, not of whole blocks
 BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
 # where a block counts only if it has a number, in this field: nothing says that the others are in the plan
@@ -62,7 +63,7 @@ ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_ry
             'penteli': PENTELI + '0/query?where=1%3D1&outFields=RefName&outSR=2100&f=geojson'}
 # what a layer writes beside a block whose plan was annulled or never made, unless it was approved again ("εκτός σχεδίου περιοχή" is where a local plan was approved, in Delta and Messolonghi)
 NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|κατ[έε]πεσ|εκτός\s+σχεδίου(?!(\s+συνεχόμενη)?\s+περιοχή)|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
-NOT_ONE_WIDTH = re.compile(r'πλάτο|εγκεκριμ|ιδιωτικ|καταργο', re.I)      # a width that varies, an unapproved or private street, one to be abolished
+NOT_ONE_WIDTH = re.compile(r'πλάτο|εγκεκριμ|ιδιωτικ|καταργο|μεταβλητ', re.I)      # a width that varies, an unapproved or private street, one to be abolished
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}
 STEP, END, REACH, FEWEST = 4.0, 6.0, 25.0, 3      # metres between readings, left out at each end, looked each way; readings needed
@@ -101,10 +102,11 @@ def without_a_plan(file):
             and any(isinstance(v, str) and NO_PLAN.search(v) and not AGAIN.search(v) for v in f['properties'].values())]
 
 def arcgis(files):
-    """All features of a layer that an ArcGIS server sends in parts."""
+    """All features of a layer that an ArcGIS server sends in parts, or those of a GeoJSON file in the same form."""
     answers = [json.load(open(f, encoding='utf8')) for f in files]
     if answers[-1].get('exceededTransferLimit') or any('features' not in a for a in answers): raise SystemExit('the layer did not send all its lines')
-    return [f for a in answers for f in a['features'] if f.get('geometry')]
+    return [f if 'paths' in f['geometry'] else {'attributes': f['properties'], 'geometry': {'paths': f['geometry']['coordinates']}}
+            for a in answers for f in a['features'] if f.get('geometry')]
 
 def drawn(files):
     """The street lines of the plan, and the blocks they close. Some lines do not close, so there are fewer blocks than in the plan."""
@@ -116,7 +118,8 @@ def without_a_number(file, field):
 
 def stated(files, width, remarks):
     """[(line, planned width or None)] from a layer of streets. A remark that says there is no single approved width makes it None."""
-    return [(LineString(path), None if NOT_ONE_WIDTH.search(f['attributes'][remarks] or '') else f['attributes'][width] or None)
+    number = lambda v: v if not isinstance(v, str) else float(v) if v.replace('.', '', 1).isdigit() else None      # Voula writes words where the width is not known
+    return [(LineString(path), None if NOT_ONE_WIDTH.search(f['attributes'][remarks] or '') else number(f['attributes'][width]) or None)
             for f in arcgis(files) for path in f['geometry']['paths'] if len(path) > 1]
 
 def alongside(line, lines, widths, tree):
