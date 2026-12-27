@@ -150,6 +150,11 @@ def test_far_from_every_street_and_with_the_keyboard(visit):
     page = visit(town='dafni-ymittos'); opened(page); page.evaluate('held.setView([37.99, 23.90], 15, {animate: false})'); page.focus('#map'); page.keyboard.press('Enter'); page.get_by_text('No mapped street within 100 m').wait_for()
     page.evaluate('held.setView([37.95, 23.7355], 17, {animate: false})'); page.focus('#map'); page.keyboard.press('Enter'); page.locator(f'{BOX} .k[data-reach=sure]').wait_for(); assert page.locator('#card').is_hidden() and not page.problems
 
+def test_on_a_slow_connection_it_says_that_it_loads_and_the_keyboard_goes_on(visit):
+    page = visit(town='dafni-ymittos'); waiting = []; page.route('**/reach.js', waiting.append); ready(page, False); page.click('#m-who-fits'); page.click(f'{BOX} [data-reach=ask]')
+    page.wait_for_function(f"document.querySelector('{BOX}').innerText.includes('Loading')"); waiting[0].continue_()
+    page.wait_for_function("document.activeElement.dataset.reach === 'back'"); assert not page.problems
+
 def test_a_streets_file_that_does_not_load_is_said(visit):
     page = visit(town='dafni-ymittos', block='dafni-ymittos-paths'); opened(page); b = page.locator('#map').bounding_box(); page.mouse.click(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
     page.wait_for_function(f"document.querySelector('{BOX}').innerText.includes('load')"); assert page.locator(f'{BOX} .k').count() == 0
