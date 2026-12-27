@@ -132,8 +132,8 @@ def test_the_list_fits_in_greek(visit, size):
 
 GONE = load('missing-towns.json'); MISSING = GONE['names']
 
-@pytest.mark.parametrize('typed, town', [('Karpathos', 'karpathos'), ('Κάρπαθος', 'karpathos'), ('kifisia', 'kifisia'), ('Βέροια', 'veria'), ('Kozani', 'kozani'),
-    ('Ermou Karpathos', 'karpathos'), ('Ερμού 10, Κάρπαθος', 'karpathos'), ('Karpathos 5', 'karpathos'), ('Ermou Nea Smyrni', 'nea-smyrni')])
+@pytest.mark.parametrize('typed, town', [('Karpathos', 'karpathos'), ('Κάρπαθος', 'karpathos'), ('edessa', 'edessa'), ('Χίος', 'chios'), ('Kozani', 'kozani'),
+    ('Ermou Karpathos', 'karpathos'), ('Ερμού 10, Κάρπαθος', 'karpathos'), ('Karpathos 5', 'karpathos'), ('Ermou Palaio Faliro', 'palaio-faliro')])
 def test_a_town_that_is_not_on_the_map_is_said_before_the_streets(visit, typed, town):
     if town not in MISSING: pytest.skip(f'{town} is on the map now')
     for locale, n in (('en-GB', 0), ('el-GR', 1)):

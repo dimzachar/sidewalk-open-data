@@ -1,0 +1,17 @@
+{
+ "kind": "town",
+ "towns": [
+  "trikala",
+  "alexandroupoli",
+  "karditsa",
+  "veria",
+  "drama",
+  "xanthi",
+  "komotini",
+  "kifisia",
+  "neapoli-sykies",
+  "nea-smyrni"
+ ],
+ "en": "Planned street widths, from the city plans. They are not the widths of today.",
+ "el": "Προβλεπόμενα πλάτη δρόμων, από τα σχέδια πόλης. Δεν είναι τα σημερινά πλάτη."
+}

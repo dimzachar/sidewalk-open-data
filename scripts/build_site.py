@@ -86,7 +86,9 @@ def brought(script,starts):
     with open(f'{OUT}/{script}','w',encoding='utf8') as o:o.write(f"Object.assign(TEXT,{json.dumps(texts,ensure_ascii=False,separators=(',',':'))});\n{code}")
     return set(texts)
 carried=set().union(*(brought(*x) for x in WITH_TEXTS.items()))
-head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
+# "file", "download" and "about" are mostly the name of the town. The page fills them in again, so that a new town adds little to the first download
+def short(n,t):return {k:v for k,v in t.items() if k not in ('file','download','about') or v!=n} if t.get('file')==t['download']==n else t
+head,script=page.replace('__TOWNS__',json.dumps({n:short(n,t) for n,t in towns.items()},separators=(',',':')),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
 script=re.sub(r'(?m)^ *//.*\n','',script)      # without the lines that only explain it, because every visitor downloads it
 def worded(lang):
     """The page before its scripts, with its texts in one language."""

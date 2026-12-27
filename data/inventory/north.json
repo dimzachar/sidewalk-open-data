@@ -311,8 +311,22 @@
   "municipality_el": "Αλεξανδρούπολη",
   "regional_unit": "Evros",
   "population_2021": 71601,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "2,962 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Κυκλοφοριακή Μελέτη Αλεξανδρούπολης, Α Φάση, summary",
     "url": "https://www.pamemprosta.org/Files/Articles/20150211.Kykloforiaki.Meleti.A.Fasi-Diavoulefsi/kikloforiaki_diavoulefsi_A_fasi.pdf",
@@ -337,15 +351,29 @@
   "needs_host": [
    "alexpolis.gr"
   ],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Komotini",
   "municipality_el": "Κομοτηνή",
   "regional_unit": "Rhodope",
   "population_2021": 65107,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "2,519 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "ΣΒΑΚ Στάδιο 2 (336 pages)",
     "url": "https://svak.komotini.gr/sites/default/files/svak/materials-8e9f22cc7c33/stage-2.pdf",
@@ -367,15 +395,29 @@
    "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Drama",
   "municipality_el": "Δράμα",
   "regional_unit": "Drama",
   "population_2021": 55593,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "2,546 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Σχέδιο Αστικής Προσβασιμότητας, γραμμικές διαδρομές",
     "url": "https://dimos-dramas.gr/wp-content/uploads/2024/12/ΓΡΑΜΜΙΚΕΣ-ΔΙΑΔΡΟΜΕΣ-ΔΡΑΜΑ.pdf",
@@ -413,7 +455,7 @@
   "needs_host": [
    "dimos-dramas.gr"
   ],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Thermi",
@@ -580,8 +622,22 @@
   "municipality_el": "Βέροια",
   "regional_unit": "Imathia",
   "population_2021": 62064,
-  "status": "unreachable",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "2,341 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Σχέδιο Αστικής Προσβασιμότητας",
     "url": "https://www.veria.gr/new/attachments/article/3340/ΣΑΠ ΔΗΜΟΥ ΒΕΡΟΙΑΣ.pdf",
@@ -836,8 +892,23 @@
   "municipality_el": "Νεάπολη-Συκιές",
   "regional_unit": "Thessaloniki",
   "population_2021": 80851,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,525 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: poleodomia.dimosneapolis-sykeon.gr: search of building permits only",
    "https://www.dimosneapolis-sykeon.gr/δημος/σχεδια-δρασης/σαπ (only a questionnaire)",
@@ -849,7 +920,7 @@
    "mobility, accessibility, charging and general urban plan pages of the municipality: no width files linked"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Pylaia-Chortiatis",
@@ -875,8 +946,23 @@
   "municipality_el": "Ξάνθη",
   "regional_unit": "Xanthi",
   "population_2021": 66162,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,356 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.cityofxanthi.gr/enimerosi/nea/press/oloklerose-schediou-astikes-prosbasimotetas-demou-xanthes (no plan files linked)",
@@ -888,7 +974,7 @@
    "accessibility plan consultation page: links a map on Google Drive (https://drive.google.com/file/d/1GDgOtpKKcuMYVhdGk_uma-NEkclQb5RP/view), whose content did not load"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Kilkis",
