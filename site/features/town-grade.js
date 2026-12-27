@@ -3,12 +3,12 @@
    scripts/build_grades.py has the rule and draws the picture. Apps show the same one beside the link /grade/<town>. */
 export default {
   async town(box, app) {
-    const { town, T, esc, get } = app, { grade, file, say, alt, why } = (await get(`pictures/${town}-grade.json`))[document.documentElement.lang];
+    const { town, T, esc, get } = app, { grade, file, say, alt, why, note } = (await get(`pictures/${town}-grade.json`))[document.documentElement.lang];
     const more = `<p class="s"><a href="compare${grade ? '#' + town : ''}">${T('town-grade.all')}</a></p>`;
     if (!grade) { box.innerHTML = `<p>${esc(why)}</p>${more}`; return; }
     const url = `${location.origin}/grade/${town}`, name = `${town}-grade.png`;
     box.innerHTML = `<img src="${esc(file)}" width="1200" height="630" alt="${esc(alt)}" style="display:block;width:100%;height:auto">
-      <div class="b" style="margin:12px 0"><a class="bt" id="grade-save" href="${esc(file)}" download="${esc(name)}">${T('sharing.save')}</a></div><div></div>${more}`;
+      <div class="b" style="margin:12px 0"><a class="bt" id="grade-save" href="${esc(file)}" download="${esc(name)}">${T('sharing.save')}</a></div><div></div>${note ? `<p class="s">${esc(note)}</p>` : ''}${more}`;
     const line = Share.offer(box.children[2], app, url, 'grade', T('town-grade.link'));
     if (!navigator.canShare) return;
     // fetched beforehand, because a phone lets a page send only right after the press

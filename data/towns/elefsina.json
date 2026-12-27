@@ -51,8 +51,8 @@
    "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 97% των αναγνώσεων ήταν σωστό. Εδώ διαβάστηκε το 89% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
   },
   "read.elefsina_shares": {
-   "en": "<b>The plan says</b> that only 10% of the sidewalks it surveyed are wide enough. By length, 9% of those read here are in its class of 1.5 m or more.",
-   "el": "<b>Το σχέδιο λέει</b> ότι μόλις το 10% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 9% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία του 1,5 μ. και πάνω."
+   "en": "<b>The plan says</b> that only 10% of the sidewalks it surveyed are wide enough. By length, 9% of those read here are in its class of 1.5 m or more, or 8% without the pedestrian streets, which the figures on this page leave out.",
+   "el": "<b>Το σχέδιο λέει</b> ότι μόλις το 10% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 9% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία του 1,5 μ. και πάνω, ή το 8% χωρίς τους πεζόδρομους, που δεν μετρούν στα ποσοστά αυτής της σελίδας."
   },
   "read.elefsina_missing": {
    "en": "<b>Unknown for Elefsina:</b> road widths, the city plan, crossings and ramps.",

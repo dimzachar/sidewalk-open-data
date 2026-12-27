@@ -10,7 +10,8 @@ about      the texts below the map, by key: "from" for where the widths come fro
 sources    the documents the page links to, by the name that map.source uses
 open_data  what the open dataset says about it: coverage, terms, credit, and which source each kind of width comes from; and those sources
 compare    how the page that ranks towns takes it (scripts/build_compare.py). "area" is what the survey covers, "whole" or "centre"; "why" in both languages keeps the
-           town out of the ranking. Without it, a town "described" as "whole" counts as whole, and any other is listed as measured in part
+           town out of the ranking. Without it, a town "described" as "whole" counts as whole, and any other is listed as measured in part.
+           "note" in both languages is shown beside the town's figure and grade: what its municipality would hold against them, such as another share in its own plan
 lacks      why the town cannot have a tool that others have, by the tool, so that scripts/find_work.py stops listing it. For people who work on the map only
 space      "note" in both languages: what a reader of the page /space must know about the town's figure (scripts/build_space.py)
 municipality  the name in data/inventory/ of the municipality the town is in, only when the two names differ, as for Stavroupoli in Pavlos Melas. The page
