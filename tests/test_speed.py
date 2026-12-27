@@ -1,5 +1,5 @@
 """What a phone has to download before it can use the map, and the packed files that keep it small."""
-from conftest import choose
+from conftest import choose, press
 import gzip, json
 from pathlib import Path
 import pytest
@@ -89,6 +89,31 @@ def test_a_street_is_named_and_opened_on_the_map(visit):
         if page.locator('.leaflet-tooltip').count(): name = page.inner_text('.leaflet-tooltip'); break
     assert name
     page.mouse.click(x + dx, y); assert page.inner_text('#card h3') == name.split('\n')[0] and not page.problems      # the English page adds the name in Latin letters
+
+def test_the_streets_do_not_wait_for_their_names(visit):
+    """On a slow phone the canvas of the names would hold them up by a tenth of a second, so it goes on the map after they are drawn."""
+    page = visit(); page.add_init_script("""self.lines = self.names = 0; const write = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (...a) { self.names++; return write.apply(this, a); };
+        const stroke = CanvasRenderingContext2D.prototype.stroke; CanvasRenderingContext2D.prototype.stroke = function (...a) { self.lines++; return stroke.apply(this, a); };
+        new MutationObserver((_, o) => { if (document.querySelector('.leaflet-names-pane canvas')) self.before = self.lines, o.disconnect(); }).observe(document, { childList: true, subtree: true });""")
+    page.goto('about:blank'); page.goto(page.site + '#athens-1'); ready(page); page.wait_for_function('self.before !== undefined')
+    page.wait_for_function('self.names > 5')      # and then they come by themselves, without a move of the map
+    assert page.evaluate('self.before') > 0 and not page.problems
+
+def test_the_names_are_written_again_only_when_they_change(visit):
+    page = ready(visit()); page.wait_for_selector('.leaflet-names-pane canvas', state='attached'); page.evaluate('document.fonts.ready.then(() => 1)'); page.wait_for_load_state('networkidle'); page.wait_for_timeout(500)
+    page.evaluate("() => { self.wrote = 0; const under = Names.prototype._under; Names.prototype._under = function (...a) { self.wrote++; return under.apply(this, a); }; }")
+    press(page); page.wait_for_timeout(300); assert page.evaluate('self.wrote') == 0
+    page.click('#lang'); page.wait_for_function('self.wrote > 0')
+
+@pytest.mark.parametrize('typed', ['Ερμού', 'ermou', 'Γεωργίου Παπανδρέου', 'σχολείο'])
+def test_a_letter_typed_does_not_go_through_every_street(visit, typed):
+    """Counts how often two words are compared, because the time depends on the machine. Going through every street takes COMPARED several times over, and 0.3 s a letter on a phone."""
+    COMPARED = 120_000
+    page = ready(visit()); page.fill('#town', 'ερ'); page.locator('#town-list li[data-street]').first.wait_for()
+    n = page.evaluate("""typed => { const own = String.prototype.startsWith, box = document.getElementById('town'); let n = 0;
+        String.prototype.startsWith = function (...a) { n++; return own.apply(this, a); };
+        box.value = typed; box.dispatchEvent(new Event('input')); String.prototype.startsWith = own; return n; }""", typed)
+    assert page.locator('#town-list li').count() and n <= COMPARED
 
 def test_every_town_brings_its_texts(visit):
     page = ready(visit())

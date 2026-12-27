@@ -8,10 +8,13 @@ const Towns = (() => {
   const sound = s => plain(s).replace(/θ/g, 'th').replace(/χ/g, 'h').replace(/ψ/g, 'ps').replace(/[α-ω]/g, c => LATIN[GREEK.indexOf(c)]).replace(/ch/g, 'h').replace(/ph/g, 'f').replace(/ks/g, 'x').replace(/o[uy]/g, 'u')
     .replace(/([ae])[uy]/g, '$1v').replace(/ai/g, 'e').replace(/[eo]i/g, 'i').replace(/y/g, 'i').replace(/nt/g, 'd').replace(/mp/g, 'b').replace(/n(?=[gxh])/g, 'g').replace(/gk/g, 'g').replace(/w/g, 'o').replace(/v/g, 'f').replace(/([a-z])\1+/g, '$1');
   const words = s => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const known = new Map(), split = n => known.get(n) ?? (known.set(n, [words(plain(n)), words(sound(n))]), known.get(n)); // the names of the towns, which every letter typed is compared with
+  let asked, asking;
   /** Whether each typed word starts a word of one of the names. x is also a common way to type χ. */
   function matches(typed, names) {
-    const starts = (q, n) => words(q).every(w => words(n).some(o => o.startsWith(w) || (w.length > 4 && o === w.replace(/n$/, '')))); // Iraklion is also Iraklio
-    return names.some(n => starts(plain(typed), plain(n)) || starts(sound(typed), sound(n)) || starts(sound(typed.replace(/x/gi, 'h')), sound(n)));
+    if (typed !== asked) asked = typed, asking = [...split(typed), words(sound(typed.replace(/x/gi, 'h')))], known.delete(typed);
+    const starts = (q, n) => q.every(w => n.some(o => o.startsWith(w) || (w.length > 4 && o === w.replace(/n$/, '')))); // Iraklion is also Iraklio
+    return names.some(n => { const [letters, sounds] = split(n); return starts(asking[0], letters) || starts(asking[1], sounds) || starts(asking[2], sounds); });
   }
   /** Where a town's mark goes: where its map starts, or the middle of its parts. */
   function spot(t) {

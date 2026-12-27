@@ -18,6 +18,10 @@ const Find = (() => {
 
   const CUT = /([\p{L}\p{N}]+)(\.?)/gu, LONGEST_CUT = 6, SHORT_FIRST = 4; // "Κων." is a cut word, and so is the "Κων" of "Κων Παλαιολόγου"
 
+  // made once, because a comparison that names its language makes one each time
+  const BY_NAME = new Intl.Collator('el', { sensitivity: 'base' }), BY_NUMBER = new Intl.Collator('el', { numeric: true });
+  const DIGITS = /^\d+/;
+
   const KIND = ['παροδοσ', 'πλατεια']; // a side street or a square: says nothing about whose name it has
 
   const areaOf = ({ places }, [area, en, big, i, lon, lat, near = []]) => ({ area, en, big, near, town: places[i][0], part: places[i][1], at: [lon, lat] });
@@ -31,7 +35,7 @@ const Find = (() => {
 
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
-    let index, loading, places, absent = {}, gone = {}, spots = [], areas = [];
+    let index, having, loading, places, absent = {}, gone = {}, spots = [], areas = [];
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w)), kinds = new Set([...KIND, ...KIND.map(sound)]);
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return own.length ? own : all; };
     /** Which of the words that read() gives are cut short by a full stop, as in "Ελ. Βενιζέλου". A visitor may leave the full stop out, so with loose a short word counts too when another follows. */
@@ -43,7 +47,7 @@ const Find = (() => {
       places = all; absent = towns;
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far]) => ({ place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
-        names: name.split(', ').map(n => words(plain(n)).map(w => [w, hear(w)])) })); // several names on the same grounds are one place
+        names: name.split(', ').map(n => words(plain(n)).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) })); // several names on the same grounds are one place
       index = Object.entries(names).map(([name, at]) => { 
         const w = read(name);
         // at holds pairs: a place, and the length of the street there. A street in several districts of a town counts with all of its length
@@ -51,12 +55,14 @@ const Find = (() => {
         for (const o of on) o.size = on.reduce((sum, b) => sum + (b.town === o.town ? b.long : 0), 0) * Math.sqrt(km[o.town]);
         return { name, at: on, plain: w, sound: w.map(hear), cut: cuts(name) };
       });
+      having = { plain: new Map(), sound: new Map() };
+      for (const way in having) index.forEach((s, i) => { for (const w of new Set(s[way])) having[way].get(w)?.push(i) ?? having[way].set(w, [i]); });
     }).catch(e => { loading = null; throw e; });
     /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results.
         Names that fit equally well go by size, the length of the street and less so of all streets of its town, so that Τσιμισκή is first the one in Thessaloniki. */
     function look(typed, here, titles) {
       const heardAs = read(typed).map(hear), last = heardAs.at(-1) || '', out = [], towns = {};
-      const ways = [['plain', read(typed)], ['sound', heardAs], ['sound', read(typed.replace(/x/gi, 'h')).map(hear)],
+      const ways = [['plain', read(typed)], ['sound', heardAs], ...(/x/i.test(typed) ? [['sound', read(typed.replace(/x/gi, 'h')).map(hear)]] : []),
         ...(last.length > 2 && COMING[last.at(-1)] || []).map(c => ['sound', [...heardAs.slice(0, -1), last.slice(0, -1) + c]])];
       if (!ways[0][1].length) return out;
       const short = cuts(typed, true), towny = {};
@@ -75,20 +81,29 @@ const Find = (() => {
         const fit = q.map((w, i) => same[i] || (cut(i) ? take(o => o.startsWith(w)) : own.some(o => o.startsWith(w)) ? w : take((o, n) => s.cut[n] && w.startsWith(o) && !place(w, way))) || w);
         return fit.some((o, i) => o !== q[i]) ? fit : q;
       }
-      for (const s of index) for (const { town, part, long, size } of s.at) {
-        let best = 0, exact = false;
+      // Only a street with a word that starts as a typed one can fit. There are far fewer different words than streets, so those are looked through first
+      const some = new Set();
+      for (const [way, q] of ways) for (const [w, all] of having[way]) if (q.some(t => w.startsWith(t))) for (const i of all) some.add(i);
+      for (const i of Uint32Array.from(some).sort()) {
+        const s = index[i], fits = [];
         for (const [way, typedWords, skipped = 0] of ways) {
-          const q = uncut(s, way, typedWords, skipped), literal = q === typedWords;
-          const own = q.filter(w => s[way].some(o => o.startsWith(w)));
-          if (!own.length || (own.length < q.length && !q.every(w => own.includes(w) || of(town, way).some(o => o.startsWith(w))))) continue;
-          // People often leave out a first name. So whole words are enough in the town that is open, and elsewhere when the last word of the name is one of them
-          const whole = own.every(w => s[way].includes(w)), full = s[way].every(o => q.includes(o)), begun = o => own.some(w => o.startsWith(w));
-          exact ||= full && literal;
-          best = Math.max(best, full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && own.includes(s[way].at(-1)) ? 3 : begun(s[way][0]) || begun(s[way].at(-1)) ? 2 : 1);
+          const q = uncut(s, way, typedWords, skipped), own = q.filter(w => s[way].some(o => o.startsWith(w)));
+          if (!own.length) continue;
+          const whole = own.every(w => s[way].includes(w)), begun = o => own.some(w => o.startsWith(w));
+          fits.push({ way, literal: q === typedWords, others: q.filter(w => !own.includes(w)), whole, full: s[way].every(o => q.includes(o)), last: own.includes(s[way].at(-1)), edge: begun(s[way][0]) || begun(s[way].at(-1)) });
         }
-        if (best) out.push({ street: s.name, town, part, long, sure: best > 2, full: exact || best > 3, size: exact ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
+        if (fits.length) for (const { town, part, long, size } of s.at) {
+          let best = 0, exact = false;
+          for (const { way, literal, others, whole, full, last, edge } of fits) {
+            if (!others.every(w => of(town, way).some(o => o.startsWith(w)))) continue;
+            exact ||= full && literal;
+            // People often leave out a first name. So whole words are enough in the town that is open, and elsewhere when the last word of the name is one of them
+            best = Math.max(best, full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && last ? 3 : edge ? 2 : 1);
+          }
+          if (best) out.push({ street: s.name, town, part, long, sure: best > 2, full: exact || best > 3, size: exact ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
+        }
       }
-      return out.sort((a, b) => b.rank - a.rank || b.size - a.size || a.street.localeCompare(b.street, 'el', { sensitivity: 'base' }) || titles(a.town)[0].localeCompare(titles(b.town)[0]) || b.long - a.long);
+      return out.sort((a, b) => b.rank - a.rank || b.size - a.size || BY_NAME.compare(a.street, b.street) || titles(a.town)[0].localeCompare(titles(b.town)[0]) || b.long - a.long);
     }
     /** What was typed without its house number, which no street of the map has. A number that comes first is part of a name, as in "28 Οκτωβρίου". */
     function whole(typed) {
@@ -112,19 +127,19 @@ const Find = (() => {
         kind says that a word such as "school" was typed, so that a place is meant and not a street. */
     function near(typed, here, titles) {
       const q = words(plain(typed)).filter(w => !['of', 'the'].includes(w)).map(w => ENGLISH[w] || w), towns = {}, out = [];
-      const ways = q.map(w => ({ w, digits: w.match(/^\d+/)?.[0], sounds: [...new Set([hear(w), hear(w.replace(/x/g, 'h'))])] })), kind = q.some(w => KIND_WORDS.some(k => hear(k) === hear(w)));
+      const ways = q.map(w => ({ w, digits: w.match(DIGITS)?.[0], sounds: [...new Set([hear(w), hear(w.replace(/x/g, 'h'))])] })), kind = q.some(w => KIND_WORDS.some(k => hear(k) === hear(w)));
       if (!ways.some(o => !o.digits)) return { places: [], more: 0, kind };
-      const has = ({ w, digits, sounds }, [p, s]) => (digits ? p.match(/^\d+/)?.[0] === digits : p.startsWith(w) || sounds.some(x => s.startsWith(x)));
+      const has = ({ w, digits, sounds }, [p, s, number]) => (digits ? number === digits : p.startsWith(w) || sounds.some(x => s.startsWith(x)));
       for (const o of spots) {
-        const town = towns[o.town] ||= titles(o.town).flatMap(t => words(plain(t))).map(w => [w, hear(w)]);
+        const town = towns[o.town] ||= titles(o.town).flatMap(t => words(plain(t))).map(w => [w, hear(w), w.match(DIGITS)?.[0]]);
         const fits = o.names.some(name => {
           const own = ways.filter(t => name.some(n => has(t, n)));
           return own.some(t => !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (town.some(n => has(t, n)) || LOOSE[o.kind].some(k => hear(k) === hear(t.w)))));
         });
         if (fits) out.push(o);
       }
-      const whole = o => ways.every(t => o.names.flat().some(([p, s]) => p === t.w || t.sounds.includes(s)));
-      out.sort((a, b) => (b.town === here) - (a.town === here) || whole(b) - whole(a) || b.size - a.size || a.place.localeCompare(b.place, 'el', { numeric: true }));
+      const named = new Map(out.map(o => [o, ways.every(t => o.names.flat().some(([p, s]) => p === t.w || t.sounds.includes(s)))]));
+      out.sort((a, b) => (b.town === here) - (a.town === here) || named.get(b) - named.get(a) || b.size - a.size || BY_NUMBER.compare(a.place, b.place));
       return { places: out.slice(0, PLACES), more: Math.max(0, out.length - PLACES), kind };
     }
     /** The neighbourhoods, squares and villages with every typed word in their name, or in the name of their town. whole ones have no word more than was typed. */

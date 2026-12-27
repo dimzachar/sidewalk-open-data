@@ -275,7 +275,7 @@ const map=L.map('map',{zoomControl:false,preferCanvas:true,zoomSnap:.5,minZoom:1
 map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Overture Maps');
 L.control.scale({imperial:false}).addTo(map);
 for(const [n,z] of [['base',300],['roads',400],['names',460]]){map.createPane(n).style.zIndex=z}
-const rb=new Draw.Shapes({pane:'base',padding:.4}).addTo(map),rr=new Draw.Streets({pane:'roads',padding:.4,tolerance:7}).addTo(map),names=new Names({pane:'names',padding:.4}).addTo(map);map.getPane('names').style.pointerEvents='none';
+const rb=new Draw.Shapes({pane:'base',padding:.4}).addTo(map),rr=new Draw.Streets({pane:'roads',padding:.4,tolerance:7}).addTo(map),names=new Names({pane:'names',padding:.4});map.getPane('names').style.pointerEvents='none';
 const off=new Set;let segs=[],drawn=[],sel,opened=new Set,src={},greek={};
 const rg=(a,b)=>a==null?null:m(a===b?num(a,2):`${num(a,2)}–${num(b,2)}`);
 let zoom;const zoomer=()=>{zoom?.remove();zoom=L.control.zoom({zoomInTitle:T('zoom.in'),zoomOutTitle:T('zoom.out')}).addTo(map)};zoomer();
@@ -286,7 +286,7 @@ const what=o=>o.rating?'ramp_'+o.rating:o.source=='athens'?o.kind=='ramp'?'ramp_
 const tell=o=>(o.rating?[T('tell.ramp'),T('ramp_rating.'+o.rating)]:o.source=='athens'?o.kind=='ramp'?[T('tell.ramp'),T('ramp_state.'+o.condition),o.turning_space&&T('turning.'+o.turning_space)]:[T('place_kind.'+o.place),T('ramps.'+(o.ramps||'unknown')),T('zebra.'+(o.markings||'unknown'))]:o.kind=='steps'?[T('tell.steps'),o.step_count&&T('tell.count',{n:o.step_count}),o.handrail&&T('handrail.'+o.handrail),o.ramp&&T('ramp.'+o.ramp)]:o.kind=='crossing'?[T('tell.crossing'),T('markings.'+(o.markings||'unclear'))]:[o.kind=='kerb'?T('kerb.'+o.kerb):T('tell.guide_path')]).filter(Boolean).join(', ');
 // lines grow with the zoom
 const thick=z=>Math.max(.55,Math.min(2.2,(z-12.5)/4));
-let acc=[],spots=[],accNear=[];function paint(){const c={};for(const n of ['ink','sea','bld','land','planned','ped',...M[mode].map(k=>k[0]),...M.steps.map(k=>k[0])])c[n]??=css(n);const {ink,land}=c,f=thick(map.getZoom());
+const asWritten=n=>n;let acc=[],spots=[],accNear=[];function paint(){const c={};for(const n of ['ink','sea','bld','land','planned','ped',...M[mode].map(k=>k[0]),...M.steps.map(k=>k[0])])c[n]??=css(n);const {ink,land}=c,f=thick(map.getZoom());
  [...acc,...accNear].forEach(a=>{const {o}=a,k=keyOf2(o),on=mode=='steps'&&!off.has(k);if(!on){if(a.made)a.l.remove();return}const l=a.l,pt=l instanceof L.CircleMarker,ring=o.kind=='kerb'||o.kind=='ramp';l.addTo(map).setStyle({color:c[k],opacity:1,weight:o.kind=='ramp'?1.8*f:pt?3:o.kind=='steps'||o.source=='athens'&&k!='unknown'?6:2.5,...(pt?{fillColor:k=='w4'?c[k]:land,fillOpacity:ring?0:1,...(o.kind=='ramp'?{radius:2.2*f}:{})}:{})})});
  spots.forEach(({m,o})=>{if(mode!='fix'||skip.has(o.kind))return m.remove();m.addTo(map).setStyle({radius:o.kind=='bus_stop'?4:7,color:land,weight:2,fillColor:o.kind=='bus_stop'?c.planned:o.kind=='school'?ink:c.ped,opacity:1,fillOpacity:1})});
  rb.style({water:c.sea,pier:land,buildings:c.bld});
@@ -296,7 +296,7 @@ let acc=[],spots=[],accNear=[];function paint(){const c={};for(const n of ['ink'
   if(two)looks.push(s?as('ink',band,.7):opened.has(p)?as('ink',band,.35):null);
   else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',7):off.has(k)||mode=='cond'&&self.Broken?.hides(p)?null:as(k,(k=='unknown'?1.5:4)*(opened.has(p)?2:1)))}
   for(const d of [0,1])looks.push(two&&rr.has(i,d+1)&&!off.has(at(v[d]))&&!(mode=='cond'&&self.Broken?.hides(p,d))?as(at(v[d]),s?3.4:2.3):null)});
- rr.style(looks,thick);names.style(ink,land,lang=='el'?n=>n:latin)}
+ rr.style(looks,thick);names.style(ink,land,lang=='el'?asWritten:latin)}
 const blocks=t=>{const S=src[t.source];return S?`<a href="${esc(S.url)}">${esc(el(S.title))}</a>`:''};
 const from=S=>`${T('source')} <a href="${esc(S.url)}">${esc(el(S.title))}</a>`;
 function cross(p,k){const g=f=>[p[`${k}_${f}_min_m`],p[`${k}_${f}_max_m`]],r=g('road_width'),a=g('sidewalk_left'),b=g('sidewalk_right'),pl=g('plan_line_width');
@@ -391,7 +391,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  const made=k=>sets[k]=sets[k][0]?.p?sets[k]:sets[k].map(p=>new Stretch(p)),swap=k=>{if(k===set)return;set=k;segs=made(k);laid=null;beside()};
  // A walking route may go on into other districts than the open one. Their streets are drawn too, once they are there, but nothing counts or lists them
  let needs={parts:[]},laid=null;const others=()=>needs.town===area?needs.parts.filter(n=>n!==part):[],
-  beside=()=>{const near=others().map(n=>setOf(area,n)).filter(k=>sets[k]&&(mode!='steps'||marked[k])&&(mode!='fix'||placed[k])),now=[set,...near].join();ownMarks(near);if(now===laid)return;laid=now;drawn=near.length?[...segs,...near.flatMap(made)]:segs;rr.put(drawn);names.put(drawn,rr._plan)},
+  beside=()=>{const near=others().map(n=>setOf(area,n)).filter(k=>sets[k]&&(mode!='steps'||marked[k])&&(mode!='fix'||placed[k])),now=[set,...near].join();ownMarks(near);if(now===laid)return;laid=now;drawn=near.length?[...segs,...near.flatMap(made)]:segs;rr.put(drawn);names.put(drawn,rr._plan,map)},
   // gives false when some of them did not load
   passes=async parts=>{needs={town:area,parts};const was=laid;beside();if(was!==laid)paint();const a=area,m=mode,all=others();
    const done=await Promise.all(all.map(n=>open(a,n).then(()=>1,e=>{fault(e,'loading a district of a route')})));if(all.length&&a===area&&m===mode&&needs.parts===parts){beside();paint()}return done.every(Boolean)};
