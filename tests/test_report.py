@@ -30,13 +30,14 @@ def rows(page, fold):
 
 @pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('agios-nikolaos', 'en-GB'), ('larissa', 'en-GB')])
 def test_every_figure_and_list_is_the_one_on_the_site(visit, town, locale):
-    page = ready(visit(town=town, locale=locale)); name, _, part = town.partition('-1'); lang = locale[:2]; report(page)
-    ttl, share = page.locator('#ttl').text_content(), page.locator('#sum-text li').all_text_contents()
+    page = ready(visit(town=town, locale=locale)); name, part, _ = town.partition('-1'); lang = locale[:2]; report(page)
+    ttl, share = page.locator('#ttl').text_content(), page.locator('#sum-text ul li').all_text_contents()
     paper = flat(page.evaluate("document.getElementById('paper').textContent")); assert paper.count(flat(ttl)) == 1 and flat(page.locator('#paper .say').text_content()) == flat(ttl) + '.'
     for line in share: assert flat(line).replace(flat(ttl) + '.', '').strip() in paper.replace('μ. .', 'μ.'), line       # the summary, whose first line is the headline of the report
     page.keyboard.press('Control'); page.click('#m-fix'); page.wait_for_selector('#rank .rk', state='attached')
     fix = section(page, 'fix'); assert streets(fix) == rows(page, '#rank')[:10]
     assert fix.locator('td.n').all_text_contents() == page.locator('#rank .rk > span:last-child').all_text_contents()[:10]
+    for i, line in enumerate(page.locator('#sum-text ol li').all_text_contents()): assert flat(line).startswith(f"{streets(fix)[i]}, {fix.locator('td.n').all_text_contents()[i]} "), line       # the summary's own first streets
     assert text(page.locator('#left')) in text(fix)
     if name != 'larissa':
         page.click('#feature-problem-short-gaps summary'); gaps = rows(page, '#feature-problem-short-gaps'); assert streets(section(page, 'gaps')) == gaps[:6]
@@ -47,8 +48,8 @@ def test_every_figure_and_list_is_the_one_on_the_site(visit, town, locale):
         if name == 'larissa': assert at.count() == 0 and section(page, 'closed').count() == 1; continue      # its terms
         if not listed: continue
         said = text(at); numbers = re.findall(r'\d+', flat(listed['says'][lang == 'el']))[:3]; assert ' '.join(numbers[:2]) in ' '.join(re.findall(r'\d+', said)) and numbers[0] == str(listed['n'])
-        assert not part or re.search(r'(?:district|κοινότητα): (\d+)', said)
-        assert part or at.locator('tbody tr').count() == min(5, listed['n'])
+        here = int(re.search(r'(?:district|κοινότητα): (\d+)', said)[1]) if part else listed['n']; assert at.locator('tbody tr').count() == min(5, here)
+        if part: assert here == page.evaluate("async ([kind, town, part]) => (await (await fetch(`${town}-${kind}-beside.json`)).json()).rows.filter(o => o.part === part).length", [kind, name, part[1:]])
     assert not page.problems
 
 def test_the_whole_of_athens_has_its_own_figures_and_streets(visit):
