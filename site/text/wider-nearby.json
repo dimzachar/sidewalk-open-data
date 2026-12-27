@@ -1,0 +1,20 @@
+{
+  "wider-nearby.street": {"en": "A wider sidewalk close by", "el": "Φαρδύτερο πεζοδρόμιο εδώ κοντά"},
+  "wider-nearby.along": {"en": "These streets run along this stretch, at most 150 m away, and have a sidewalk at least 1.5 m wide or are pedestrian streets. The nearest is first.", "el": "Αυτοί οι δρόμοι είναι σχεδόν παράλληλοι με αυτό το τμήμα, σε απόσταση έως 150 μ., και έχουν πεζοδρόμιο με πλάτος τουλάχιστον 1,5 μ. ή είναι πεζόδρομοι. Πρώτος είναι ο κοντινότερος."},
+  "wider-nearby.nearest": {"en": "No street along this stretch, up to 150 m away, is known to have a sidewalk at least 1.5 m wide. The nearest street that has one, or is a pedestrian street, in any direction:", "el": "Κανένας παράλληλος δρόμος έως 150 μ. από αυτό το τμήμα δεν είναι γνωστό ότι έχει πεζοδρόμιο με πλάτος τουλάχιστον 1,5 μ. Ο κοντινότερος δρόμος που έχει, ή που είναι πεζόδρομος, προς οποιαδήποτε κατεύθυνση:"},
+  "wider-nearby.nothing": {"en": "No street with a name, up to 500 m away, is known to have a sidewalk at least 1.5 m wide.", "el": "Κανένας δρόμος με όνομα έως 500 μ. από εδώ δεν είναι γνωστό ότι έχει πεζοδρόμιο με πλάτος τουλάχιστον 1,5 μ."},
+  "wider-nearby.here": {"en": "This stretch already has a sidewalk at least 1.5 m wide on one side.", "el": "Αυτό το τμήμα έχει ήδη πεζοδρόμιο με πλάτος τουλάχιστον 1,5 μ. στη μία πλευρά."},
+  "wider-nearby.foot": {"en": "Pedestrian street", "el": "Πεζόδρομος"},
+  "wider-nearby.one": {"en": "One of the sidewalks", "el": "Ένα από τα πεζοδρόμια"},
+  "wider-nearby.touches": {"en": "meets it", "el": "τον συναντά"},
+  "wider-nearby.method": {"en": "Distances are straight lines between the middles of the streets, so the walk there can be longer. “Compare two walking routes” shows the way in towns that have it. The widths are total widths, not clear passage. Streets that were not measured or have no name are left out.", "el": "Οι αποστάσεις είναι σε ευθεία, από τη μέση του ενός δρόμου ως τη μέση του άλλου, οπότε με τα πόδια ίσως είναι μεγαλύτερες. Η «Σύγκριση δύο διαδρομών με τα πόδια» δείχνει τη διαδρομή στις πόλεις που την έχουν. Τα πλάτη είναι συνολικά, όχι η ελεύθερη ζώνη όδευσης. Δρόμοι που δεν μετρήθηκαν ή δεν έχουν όνομα δεν περιλαμβάνονται."},
+  "wider-nearby.district": {"en": "Only streets in the district on the map are looked at.", "el": "Εξετάζονται μόνο δρόμοι στη δημοτική κοινότητα του χάρτη."},
+  "wider-nearby.to.north": {"en": "To the north", "el": "Βόρεια"},
+  "wider-nearby.to.north-east": {"en": "To the north-east", "el": "Βορειοανατολικά"},
+  "wider-nearby.to.east": {"en": "To the east", "el": "Ανατολικά"},
+  "wider-nearby.to.south-east": {"en": "To the south-east", "el": "Νοτιοανατολικά"},
+  "wider-nearby.to.south": {"en": "To the south", "el": "Νότια"},
+  "wider-nearby.to.south-west": {"en": "To the south-west", "el": "Νοτιοδυτικά"},
+  "wider-nearby.to.west": {"en": "To the west", "el": "Δυτικά"},
+  "wider-nearby.to.north-west": {"en": "To the north-west", "el": "Βορειοδυτικά"}
+}
