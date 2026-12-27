@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sofa Panic</title>
+<meta name="claude:search" content="Sofa Panic, a funny 3D browser game. Two friends carry a sofa with grandpa on it through narrow streets of Athens, past scooters, cats and café tables. Played by two people on one keyboard, or alone with a computer partner. Bright cartoon look, in English and Greek.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@600;800;900&family=Fira+Mono:wght@500&display=swap">
+<style>
+:root{--blue:#17489c;--deep:#0f2f6b;--sun:#ffcf33;--red:#e23d34;--cream:#fff6e4;--ink:#2a1a12;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#ffcf33}
+body{font:600 19px/1.3 "Fira Sans Extra Condensed","Arial Narrow",Arial,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px}
+button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+/* every sign in the game is an Athens street plate */
+.plate{background:var(--blue);color:#fff;border-radius:5px;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 5px #fff,0 4px 0 var(--deep)}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-size:28px;font-weight:800}
+#menu{position:fixed;inset:0;padding:clamp(18px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:20px;overflow:auto;background:linear-gradient(90deg,#ffcf33 0,#ffcf33 36%,#ffcf3300 58%)}
+#menu>*{max-width:520px;width:100%;flex:none}
+h1{margin:0;font-weight:900;font-size:clamp(68px,11vw,148px);line-height:.8;color:var(--red);transform:rotate(-3deg);transform-origin:left;text-shadow:0 5px 0 #8f1d1a,0 12px 0 #2a1a1226}
+#menu p{margin:6px 0 0;font-size:24px;line-height:1.2}
+.levels,.modes,.hats{display:flex;gap:12px}
+.levels button{flex:1;background:var(--cream);border-radius:8px;padding:8px;font-size:18px;line-height:1.1}
+.levels button[aria-pressed=true]{background:var(--ink);color:#fff}
+.modes button{flex:1;padding:16px 16px 18px;text-align:left}
+.modes b{display:block;font-size:32px;font-weight:900;line-height:1}
+.modes span{display:block;margin-top:5px;font-size:17px;line-height:1.15}
+.modes button:hover{transform:translateY(-2px)}.modes button:active,.go:active{transform:translateY(3px)}
+.hats{align-items:center;flex-wrap:wrap;font-size:18px}
+.hats button{padding:6px 16px;border-radius:99px;background:var(--red);color:#fff}
+.hats button+button{background:#1f6da6}
+#menu .real{font-size:19px}a{color:var(--blue);font-weight:800}a.go{color:var(--ink);text-decoration:none}
+#seen{font-size:16px;line-height:1.25;margin:0 0 10px;text-align:center}#walked{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 12px}
+#top{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:3}
+#top button{background:#fff6e4e0;border-radius:99px;padding:4px 16px;font-size:17px}
+#mute[aria-pressed=true]{text-decoration:line-through}
+#hud{position:fixed;inset:0;pointer-events:none}
+.sign{position:absolute;top:16px;left:16px;padding:12px 18px;text-align:center;width:min(236px,46vw)}
+#street{display:block;font-size:clamp(20px,2.6vw,32px);font-weight:800;line-height:1}
+#wide{font-size:16px;opacity:.9}
+#wide{display:block;line-height:1.15}#chart{display:block;width:130px;height:130px;margin:8px auto 0}
+.tag{position:absolute;top:16px;background:var(--cream);border-radius:8px;padding:7px 15px 8px;box-shadow:0 4px 0 #2a1a1230;font-size:16px;line-height:1.05}
+.tag b{display:block;font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
+.tag.l{right:150px}.tag.r{right:16px;text-align:right;color:var(--red)}
+#clock.late{color:var(--red)}
+.gauges{position:absolute;left:16px;bottom:16px;display:flex;gap:16px;align-items:flex-end;font-size:16px;text-shadow:0 0 6px var(--cream),0 0 6px var(--cream),0 0 6px var(--cream)}
+.glass{width:46px;height:78px;margin:0 auto 4px;border:4px solid #fff;border-top:0;border-radius:4px 4px 12px 12px;background:linear-gradient(#f0dcb8 0 0) 0 calc(100% - var(--v,1)*62px)/100% 8px no-repeat,linear-gradient(#7a4a26 0 0) 0 100%/100% calc(var(--v,1)*62px) no-repeat,#ffffff66;box-shadow:0 3px 0 #2a1a1230}
+.bar{width:150px;height:22px;margin-bottom:5px;border:4px solid #fff;border-radius:9px;background:linear-gradient(#e9a13b 0 0) 0/calc(var(--v,1)*100%) 100% no-repeat #ffffff66;box-shadow:0 3px 0 #2a1a1230}
+#hints{position:absolute;right:16px;bottom:74px;display:grid;gap:8px;justify-items:end;font-size:17px}
+.finger{display:none}#hints div{background:#fff6e4e8;border-radius:8px;padding:7px 12px}
+kbd{font:800 15px/1 inherit;font-family:inherit;display:inline-block;padding:4px 8px;background:var(--ink);color:#fff;border-radius:5px}
+.p1{color:var(--red)}.p2{color:#1f6da6}
+#air{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.pop,.say,.breath{position:absolute;left:0;top:0;margin:0;will-change:transform}
+.pop{font-size:46px;font-weight:900;color:var(--sun);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
+.pop.money{font-size:30px;color:#ff8a7d}.pop.good{color:#fff;-webkit-text-stroke-color:var(--blue)}
+.say{background:#fff;border-radius:14px;padding:7px 13px 8px;font-size:20px;font-weight:800;line-height:1.1;max-width:230px;text-align:center;box-shadow:0 3px 0 #2a1a1240}
+.say::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0;border-bottom-width:0}
+.breath{width:62px;height:11px;border:3px solid var(--ink);border-radius:9px;background:linear-gradient(#58c46b 0 0) 0/calc(var(--v)*100%) 100% no-repeat #fff}
+.breath.spent{background:linear-gradient(var(--red) 0 0) 0/calc(var(--v)*100%) 100% no-repeat #fff}
+#warn{position:absolute;left:50%;top:20px;transform:translateX(-50%);background:var(--red);color:#fff;font-size:32px;font-weight:900;padding:6px 24px;border-radius:8px;animation:shake .16s linear infinite alternate;white-space:nowrap}
+@keyframes shake{from{margin-left:-4px}to{margin-left:4px}}
+#brief{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-2deg);padding:26px 40px 30px;text-align:center;width:min(520px,90vw)}
+#brief b{display:block;font-size:clamp(44px,7vw,68px);font-weight:900;line-height:.95;margin:4px 0 8px}#brief span{font-size:23px;line-height:1.2;display:block}
+.veil{position:fixed;inset:0;display:grid;place-items:safe center;padding:16px;overflow:auto;background:#2a1a1273;z-index:4}
+.box{padding:30px 34px;display:grid;gap:12px;width:min(360px,100%);text-align:center}
+.box h2{margin:0;font-size:46px;font-weight:900;line-height:1}
+.go{background:var(--sun);border-radius:8px;padding:10px 20px;font-size:22px;font-weight:800;box-shadow:0 4px 0 #b88400;color:var(--ink)}
+.go.quiet{background:var(--cream);box-shadow:0 4px 0 #c9b48c}
+.paper{background:#fffdf6;width:min(400px,100%);padding:18px 26px 24px;transform:rotate(-1.2deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.paper h2{margin:0;text-align:center;font-size:36px;font-weight:900;line-height:1}
+.paper .where{margin:2px 0 12px;text-align:center}
+.paper ul{list-style:none;margin:0;padding:10px 0;border-top:2px dashed #2a1a1255;font:500 14px/1.45 "Fira Mono",ui-monospace,Consolas,monospace}
+.paper li{display:flex;justify-content:space-between;gap:12px}.paper li span+span{white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed #2a1a1255;padding-top:8px;font-size:24px}
+.sum b{font-size:52px;font-weight:900;color:var(--red);line-height:1}
+#stars{font-size:34px;line-height:1;text-align:center;color:#e0a100;margin-top:4px}
+#rank{font-size:27px;font-weight:900;text-align:center;line-height:1.1}#best{text-align:center;font-size:16px;margin:2px 0 10px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts .go:first-child{grid-column:1/-1}
+@media(min-width:900px){#bill{justify-items:end;padding-right:9vw;background:#2a1a1238}}
+@media(max-height:800px) and (min-width:761px){.paper{zoom:.84}}
+@media(max-width:760px){#menu{justify-content:flex-end;background:linear-gradient(0deg,#ffcf33 52%,#ffcf3300 74%);padding-bottom:76px;gap:14px}.modes b{font-size:26px}#menu p{font-size:20px}.tag{padding:5px 9px}.tag b{font-size:23px}.tag{font-size:13px}.sign{padding:9px 14px;max-width:46vw}.tag.l{right:104px}.gauges{bottom:70px}.bar{width:90px}#keys1,#keys2,.keys{display:none}#hints .finger{display:block}#hints{bottom:174px}#chart{width:84px;height:84px}.pop{font-size:34px}.say{font-size:17px}}
+@media(max-height:640px) and (min-width:761px){#menu{gap:12px}h1{font-size:84px}#menu p{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#warn{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Sofa Panic"></canvas>
+<div id="air"><div class="breath" id="breath0" hidden></div><div class="breath" id="breath1" hidden></div></div>
+<div id="hud" hidden>
+  <div class="tag l"><span data-t="time"></span><b id="clock">0:00</b></div>
+  <div class="sign plate"><span id="street"></span><span id="wide"></span><canvas id="chart" width="260" height="260" aria-hidden="true"></canvas></div>
+  <div class="tag r"><span data-t="bill"></span><b id="owed">€0</b></div>
+  <div class="gauges"><div><div class="glass" id="coffee"></div><span data-t="coffee"></span></div><div><div class="bar" id="sofaBar"></div><span data-t="sofa"></span></div></div>
+  <div id="hints">
+    <div id="keys1"><b class="p1" data-t="one"></b> <kbd>W A S D</kbd> <span data-t="move"></span> <kbd>Space</kbd> <span data-t="lift"></span></div>
+    <div id="keys2"><b class="p2" data-t="two"></b> <kbd>↑ ↓ ← →</kbd> <span data-t="move"></span> <kbd>Enter</kbd> <span data-t="lift"></span></div>
+    <div class="finger" data-t="walk"></div>
+    <div class="keys"><span data-t="again"></span> · <span data-t="pause"></span> · <span data-t="sound"></span></div>
+  </div>
+  <div id="warn" role="status" hidden></div>
+  <div id="brief" class="plate" hidden><span id="briefN"></span><b id="briefT"></b><span id="briefS"></span></div>
+</div>
+<main id="menu" hidden>
+  <div><h1>Sofa<br>Panic</h1></div>
+  <p data-t="tag"></p>
+  <div class="levels"><button data-level="0" aria-pressed="true" data-t="psyrri"></button><button data-level="1" aria-pressed="false" data-t="plaka"></button><button data-level="2" aria-pressed="false" data-t="diogenous"></button></div>
+  <div class="modes">
+    <button class="plate" data-play="solo"><b data-t="solo"></b><span data-t="soloSub"></span></button>
+    <button class="plate" data-play="duo"><b data-t="duo"></b><span data-t="duoSub"></span></button>
+  </div>
+  <div class="hats"><span data-t="hats"></span><button data-hat="0" data-t="one"></button><button data-hat="1" data-t="two"></button></div>
+  <p class="real"><span data-t="real"></span> <a href="https://sidewalk-map.q2wz0v.workers.dev/athens" target="_blank" rel="noopener" data-t="map"></a></p>
+</main>
+<div id="pause" class="veil" hidden><div class="box plate"><h2 data-t="paused"></h2><button class="go" id="resume" data-t="resume"></button><a class="go quiet" id="mapHere" target="_blank" rel="noopener"></a><button class="go quiet" id="redo" data-t="retry"></button><button class="go quiet" id="quit" data-t="menu"></button></div></div>
+<div id="bill" class="veil" hidden><section class="paper"><h2 data-t="receipt"></h2><p class="where" id="billT"></p><ul id="rows"></ul><ul id="facts"></ul><div class="sum"><span data-t="total"></span><b id="sum"></b></div><div id="stars"></div><div id="rank"></div><p id="best"></p><p id="seen"><span data-t="seen"></span> <span id="walked"></span></p><div class="acts"><button class="go" id="next"></button><button class="go quiet" id="retry" data-t="retry"></button><button class="go quiet" id="home" data-t="menu"></button></div></section></div>
+<div id="top"><button id="lang"></button><button id="mute" aria-pressed="false" data-t="sound"></button></div>
+<div id="loading">Sofa Panic…</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
