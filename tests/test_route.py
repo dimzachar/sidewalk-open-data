@@ -91,7 +91,7 @@ def test_a_visitor_compares_two_routes(visit):
     page.click('#walk summary')
     for box, name in (('#wk-from', 'Εργατικής Εστίας'), ('#wk-to', 'Πλαστήρα')): page.fill(box, name); page.press(box, 'Enter')
     out = page.locator('#wk-out'); out.wait_for()
-    text = out.inner_text()
+    text = page.inner_text('#wk-sum') + out.inner_text()
     assert 'does not say that a route is safe' in text and 'Unknown' in text and 'longer than the shortest' in text
     assert 'Crossings recorded in OpenStreetMap' in text
     assert page.locator('.wk-line').count() > 4 and page.locator('.wk-mark').count() == 2
