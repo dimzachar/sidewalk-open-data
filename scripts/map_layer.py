@@ -15,7 +15,7 @@ What a column means and what counts as blank differs from layer to layer, so tha
 import csv, json, math, os, statistics as st, subprocess, xml.etree.ElementTree as ET
 from collections import Counter
 from pyproj import Transformer
-from shapely.geometry import LineString, mapping, shape
+from shapely.geometry import LineString, mapping
 from shapely.ops import substring, transform
 
 STEP, END, FEWEST = 4.0, 6.0, 3        # metres between readings and left out at each end; readings needed

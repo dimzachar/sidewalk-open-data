@@ -1,5 +1,5 @@
 """Sidewalks in poor condition by width: counted only where the survey says both, on the same side, and never called accessible."""
-from conftest import choose, details, street_of
+from conftest import details, street_of
 import json, re
 from collections import defaultdict
 from pathlib import Path

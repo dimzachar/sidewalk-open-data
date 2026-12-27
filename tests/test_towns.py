@@ -1,5 +1,4 @@
 """Choosing a town: the search box and the map of Greece."""
-import json
 import town_files
 from pathlib import Path
 import pytest

@@ -10,7 +10,6 @@ streets    only for a town with parts, because the page loads one part at a time
 
 Where two records of one place differ, the worse one counts. Nothing is assumed where there is no record.
 """
-import math
 from collections import defaultdict
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
