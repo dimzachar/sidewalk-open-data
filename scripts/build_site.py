@@ -47,6 +47,7 @@ for town,t in towns.items():
         if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
     if W:=build_walk.build(t,F,A):save(t['file']+'-walk.json',W)      # for the walking routes, as are the footpaths, which are never joined to the widths
     if 'routes' in t['tools']:save(t['file']+'-paths.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('footpaths/'+town)]))
+    if 'links' in t:save(t['links']+'.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('links/'+town)]))      # streets that only lead from one measured street to the next
     if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
     if 'places' in t:near=json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8'));save(t['places']+'.json',{**near,'places':build_health.without_practices(near['places'])})      # loaded with the view "Fix first", and never joined to the widths here

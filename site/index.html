@@ -137,7 +137,7 @@ html:not(.start) #near-private:has(+#near-msg:empty){display:none}#near-private{
 <div id="wk-which" class="seg two" role="group" data-t-aria-label="route.shown"><button id="wk-more" aria-pressed="true" data-t="route.more"></button><button id="wk-short" aria-pressed="false" data-t="route.short"></button></div>
 <button class="share" id="wk-share" aria-expanded="false" aria-controls="wk-way" data-t="route.link"></button><div id="wk-way" hidden></div>
 <ol id="wk-list" data-t-aria-label="route.streets"></ol></div>
-<p class="s" style="margin-top:12px"><span data-t="route.method"></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span></p><!-- /later --><p id="wk-load" class="s" role="status"></p></details>
+<p class="s" style="margin-top:12px"><span data-t="route.method"></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span> <span id="wk-links" data-t="route.method_links" hidden></span></p><!-- /later --><p id="wk-load" class="s" role="status"></p></details>
 <details class="group" id="g-town"><summary data-t="panel.town"></summary><div><details id="sum"><summary data-t="sum.title"></summary><div id="sum-text"></div><button id="sum-print" data-t="sum.print"></button></details>
 <div id="features-town"></div></div></details>
 <details class="group" id="g-sources"><summary data-t="panel.sources"></summary><div id="sources">
@@ -457,7 +457,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  pw.widths.forEach((w,i)=>$('p'+i).onclick=()=>{const s=segs.find(s=>w.segments.some(x=>s.p.id.startsWith(x.slice(0,8))));if(s){show(s.p,2);$('card').scrollIntoView()}})};
  // the streets of a town for its walking routes, when a visitor first opens them there
  const roads=async a=>{const t=town(a);if(!t.file)return{...crete,stretches:crete.rows.filter(p=>p.settlement===a),footpaths:crete.footpaths.filter(p=>p.settlement===a)};
-  const [w,on]=await Promise.all([t.parts||t.access?get(t.file+'-walk.json'):{},get(t.file+'-paths.json')]);return{footpaths:on.map(p=>Object.assign(p,{street_name:p.name,footpath:true})),stretches:w.streets?Walk.unpack(w.streets,a):sets[setOf(a)].map(s=>s.p||s),legend:WALK[t.walk_classes],read:walks,ramps:w.crossings}};
+  const [w,on,by]=await Promise.all([t.parts||t.access?get(t.file+'-walk.json'):{},get(t.file+'-paths.json'),t.links?get(t.links+'.json'):[]]);return{between:by.map(p=>Object.assign(p,{street_name:p.name,link:true})),footpaths:on.map(p=>Object.assign(p,{street_name:p.name,footpath:true})),stretches:w.streets?Walk.unpack(w.streets,a):sets[setOf(a)].map(s=>s.p||s),legend:WALK[t.walk_classes],read:walks,ramps:w.crossings}};
  const newest=p=>sd(p).map((c,i)=>{const[a,b]=['min','max'].map(k=>p[`existing_sidewalk_${known[i]}_${k}_m`]);return a==null?c:a==0&&b?'<1.0':inClass(a)}); // the 2021 study is newer than the survey, as in the ranking
  // the lists under "Problems on this map" (problems.js). Their scripts and texts are fetched when a visitor opens that group
  let finds,listed,fetching,rampPanel;const PROBLEMS=[...document.querySelectorAll('#g-problems>div>.find')],folds=PROBLEMS.filter(e=>e.id.startsWith('find-')),ofKind=k=>PROBLEMS.filter(e=>e.id.startsWith(k)).map(e=>[e.id.slice(k.length),e]);

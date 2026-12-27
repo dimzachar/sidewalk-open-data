@@ -1,6 +1,6 @@
 {
  "lacks": {
-  "routes": "The plan maps the main streets only. They fall into separate groups, the largest with 69% of their length."
+  "routes": "The plan gives sidewalks for 17% of the length it maps. Linked through other streets of OpenStreetMap, 70% of the routes between them would be mostly unknown."
  },
  "described": {
   "in": "part",

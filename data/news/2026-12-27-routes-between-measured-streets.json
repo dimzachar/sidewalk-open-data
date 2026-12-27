@@ -1,0 +1,10 @@
+{
+ "kind": "feature",
+ "towns": [
+  "orestiada",
+  "lamia",
+  "serres"
+ ],
+ "en": "Compare two walking routes in Orestiada, Lamia and Serres. Each route says how much of it is unknown.",
+ "el": "Σύγκριση δύο διαδρομών με τα πόδια στην Ορεστιάδα, τη Λαμία και τις Σέρρες. Κάθε διαδρομή λέει πόσο μέρος της είναι άγνωστο."
+}

@@ -56,11 +56,11 @@ def _joined(shared, parts, what):
     return out
 
 def towns(data):
-    """The places on the map, as the page reads them. A town with sidewalk widths of its own also gets the view "Fix first", with the places around it if they were fetched."""
+    """The places on the map, as the page reads them. A town with sidewalk widths of its own also gets the view "Fix first", with the places around it if they were fetched, and the streets that link its measured ones for the walking routes."""
     def page(town, m):
         if 'file' not in m or 'walk' not in m['views']: return m
         after = m['views'].index('walk') + 1; found = f"places/{m['file']}"
-        return {**m, 'views': [*m['views'][:after], 'fix', *m['views'][after:]], **({'places': m['file'] + '-places'} if os.path.exists(f'{data}/{found}.json') else {})}
+        return {**m, 'views': [*m['views'][:after], 'fix', *m['views'][after:]], **({'places': m['file'] + '-places'} if os.path.exists(f'{data}/{found}.json') else {}), **({'links': m['file'] + '-links'} if os.path.exists(f"{data}/links/{m['file']}.geojson") else {})}
     return {town: page(town, t['map']) for town, t in files(data).items()}
 
 def published(data):

@@ -84,20 +84,21 @@ def together(F):
     for f in F: groups[top(tuple(f['geometry']['coordinates'][0]))].append(f)
     return max(groups.values(), key=len)
 
-# the share of a town's street length in the largest group that joins, as the page joins them. Footpaths do not count
-JOINED = """async ([url, town]) => {const rows = town === 'athens' ? Walk.unpack((await (await fetch('athens-walk.json')).json()).streets, town) : Data.unpack(await (await fetch(url)).json());
+# the share of a town's measured length in the largest group that joins, as the page joins them. Footpaths do not count, and streets that link the measured ones only join them
+JOINED = """async ([url, town, links]) => {const rows = town === 'athens' ? Walk.unpack((await (await fetch('athens-walk.json')).json()).streets, town) : Data.unpack(await (await fetch(url)).json());
+  if (links) rows.push(...Data.unpack(await (await fetch(links)).json()).map(p => Object.assign(p, {link: true})));
   const net = Walk.network(rows, {}), up = {}, sum = {}, top = n => {while ((up[n] ??= n) !== n) n = up[n]; return n}; let all = 0;
   for (const e of net.edges) up[top(e.a)] = top(e.b);
-  for (const e of net.edges) {const m = e.at.at(-1); all += m; sum[top(e.a)] = (sum[top(e.a)] || 0) + m}
+  for (const e of net.edges) if (!e.p.link) {const m = e.at.at(-1); all += m; sum[top(e.a)] = (sum[top(e.a)] || 0) + m}
   return Math.max(...Object.values(sum)) / all}"""
 
 def test_only_towns_with_known_sidewalks_and_joined_streets_have_routes(visit):
-    page = with_routes(ready(visit())); files = town_files.files(ROOT / 'data'); joined = lambda name: page.evaluate(JOINED, [TOWNS[name]['file'] + '.json', name])
+    page = with_routes(ready(visit())); files = town_files.files(ROOT / 'data'); joined = lambda name: page.evaluate(JOINED, [TOWNS[name]['file'] + '.json', name, TOWNS[name].get('links') and TOWNS[name]['links'] + '.json'])
     for name, t in TOWNS.items():
         if 'routes' in t['tools']: assert 'walk' in t['views'], f'{name} has only planned widths'
     assert {'athens', 'chania', 'larissa'} <= set(WITH)
     for name in WITH: assert joined(name) > .7, f'the streets of {name} do not join, so a route would fail'
-    lacks = [n for n, t in files.items() if 'routes' in t.get('lacks', {})]; assert {'lamia', 'piraeus'} <= set(lacks) and not set(lacks) & set(WITH)
+    lacks = [n for n, t in files.items() if 'routes' in t.get('lacks', {})]; assert 'piraeus' in lacks and not set(lacks) & set(WITH)
     for name in lacks: assert joined(name) <= .7, f'the streets of {name} join now, so it can have routes'
 
 def test_a_town_that_does_not_name_the_sides_still_tells_what_is_known(visit):
@@ -182,7 +183,8 @@ def test_steps_can_be_left_out_only_where_the_data_marks_them(visit):
 def test_every_town_with_routes_finds_one(visit, name):
     page = ready(visit()); choose(page, name); page.wait_for_function("n => document.querySelector(`#a-${n}`).getAttribute('aria-selected') === 'true' || location.hash.startsWith('#' + n)", arg=name)
     streets = defaultdict(float)
-    for f in together(rows(TOWNS[name]['file'])): streets[f['properties']['street_name'] or ''] += f['properties']['length_m']
+    F, names = rows(TOWNS[name]['file']), json.loads((ROOT / f"data/{TOWNS[name]['names']}.json").read_text(encoding='utf8')) if 'names' in TOWNS[name] else {}
+    for f in F if 'links' in TOWNS[name] else together(F): streets[f['properties'].get('street_name') or names.get(f['properties']['id']) or ''] += f['properties']['length_m']
     a, b = sorted((n for n in streets if n), key=lambda n: -streets[n])[:2]
     ask(page, a, b)
     text = page.inner_text('#walk')
