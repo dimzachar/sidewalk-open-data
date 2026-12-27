@@ -1,4 +1,4 @@
-"""Pictures of the build before, for those that would come out the same. Drawing the neighbourhoods is the longest part of the build, and few of them change in one day.
+"""Pictures of the build before, for those that would come out the same. Drawing the towns and neighbourhoods is the longest part of the build, and few of them change in one day.
 
 A picture is kept in .pictures/ under a name made from everything it is drawn from: its words, streets, colours, the scripts, the fonts and Pillow.
 When any of that differs the name differs, and the picture is drawn anew. Without the folder they are all drawn. GitHub keeps the folder between runs."""

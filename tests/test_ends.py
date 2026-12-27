@@ -42,8 +42,10 @@ def divided(line, side, others):
     k = math.cos(math.radians(line[0][1])) * 111320; flat = lambda l: LineString([(x * k, y * 110950) for x, y in l])
     a = flat(line); m = a.interpolate(a.length / 2); p, q = a.interpolate(a.length / 2 - .01), a.interpolate(a.length / 2 + .01); u, v = (q.x - p.x) / .02, (q.y - p.y) / .02
     n = (-v, u) if side == 'left' else (v, -u); ray = LineString([(m.x + n[0] * d, m.y + n[1] * d) for d in (2, 50)])
-    for o in map(flat, others):
-        for c, d in zip(o.coords, o.coords[1:]):
+    low, high = [[f(w[i] for w in ray.coords) + by for i in (0, 1)] for f, by in ((min, -1), (max, 1))]
+    for o in ([(x * k, y * 110950) for x, y in l] for l in others):
+        for c, d in zip(o, o[1:]):
+            if any(max(c[i], d[i]) < low[i] or min(c[i], d[i]) > high[i] for i in (0, 1)): continue      # far from the ray, and there are many of these
             along = abs((d[0] - c[0]) * u + (d[1] - c[1]) * v); off = abs((d[0] - c[0]) * n[0] + (d[1] - c[1]) * n[1])
             if along > off and ray.distance(LineString([c, d])) < 1e-6: return True
     return False
