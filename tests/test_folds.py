@@ -12,9 +12,9 @@ def fold(page, e): page.locator(f'{e} > summary').click()
 def test_what_is_opened_moves_up_under_the_map(visit, locale):
     page = ready(visit(390, 844, locale=locale, town='athens-1'), False)
     fold(page, '#walk'); page.locator('#wk-from').wait_for(); under_the_map(page, '#walk'); assert top(page, '#wk-to') < 844
-    fold(page, '#g-town'); under_the_map(page, '#g-town')      # what follows, down to the terms and the privacy page, is just enough for it to get there
-    assert MAP <= top(page, '#g-town') and page.locator('#sum').bounding_box()['y'] < 800
-    fold(page, '#feature-town-who-fits'); page.locator('[data-who=together]').wait_for(); under_the_map(page, '#feature-town-who-fits')
+    fold(page, '#walk'); fold(page, '#g-town'); page.wait_for_timeout(300)      # it is the last, so the page may end before it gets all the way up
+    assert MAP <= top(page, '#g-town') and all(page.locator(e).bounding_box()['y'] < 800 for e in ('#sum', '#g-pages'))
+    page.click('#m-who-fits'); page.locator('[data-who=together]').wait_for(); under_the_map(page, '#feature-map-who-fits')
     assert top(page, '[data-found=narrow]') < 844 and not page.problems      # the choices and what the colours mean
 
 def test_on_a_computer_the_page_stays_where_it_is(visit):
@@ -22,12 +22,12 @@ def test_on_a_computer_the_page_stays_where_it_is(visit):
     fold(page, '#g-problems'); page.wait_for_timeout(300); assert page.evaluate("document.querySelector('aside').scrollTop") == before and not page.problems
 
 def test_a_tool_takes_its_colours_along_when_its_group_or_another_list_closes_it(visit):
-    page = ready(visit(390, 844, town='athens-1'), False); grey = "document.querySelector('#keys').style.opacity !== ''"; plain = f'!({grey})'
-    fold(page, '#g-town'); fold(page, '#feature-town-who-fits'); page.wait_for_function(grey)
-    fold(page, '#g-town'); page.wait_for_function(plain)
-    fold(page, '#g-town'); fold(page, '#feature-town-who-fits'); page.wait_for_function(grey)
+    page = ready(visit(390, 844, town='athens-1'), False); grey = "document.querySelector('.leaflet-roads-pane').style.filter !== ''"; plain = f'!({grey})'
+    page.click('#m-who-fits'); page.wait_for_function(grey)
+    page.click('#m-walk'); page.wait_for_function(plain)
+    page.click('#m-who-fits'); page.wait_for_function(grey)
     fold(page, '#g-problems'); fold(page, '#feature-problem-short-gaps'); page.wait_for_function(plain)
-    assert page.locator('#g-town .find[open]').count() == 0 and page.locator('#feature-problem-short-gaps[open]').count() == 1 and not page.problems
+    assert page.locator('#features-map .find[open]').count() == 0 and page.locator('#feature-problem-short-gaps[open]').count() == 1 and not page.problems
 
 def test_closing_a_street_leads_back_to_its_row_in_the_list(visit):
     page = ready(visit(390, 844, town='athens-1'), False); fold(page, '#g-problems'); fold(page, '#feature-problem-short-gaps')

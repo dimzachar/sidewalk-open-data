@@ -59,7 +59,7 @@ def test_the_page_has_every_town_and_school_in_both_languages():
 @pytest.mark.parametrize('locale, lang, width', [('en-GB', 'en', 1280), ('el-GR', 'el', 390)])
 def test_visitors_reach_it_from_the_map_and_open_a_street(visit, locale, lang, width):
     page = visit(locale=locale, width=width)
-    page.click('#g-pages > summary'); page.click('a[data-t="schools.link"]'); page.wait_for_selector('main:visible h1')
+    page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="schools.link"]'); page.wait_for_selector('main:visible h1')
     assert page.inner_text('main:visible h1') == TEXT['schools.title'][lang] and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('main:visible details[data-town="athens"] > summary'); link = page.locator('main:visible details[data-town="athens"] li a').first; name = link.inner_text()
     link.click(); page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=name)

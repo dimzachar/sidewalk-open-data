@@ -84,7 +84,7 @@ features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for
 own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
 own|={k for k in T if k.startswith('health.') and k!='health.link'}       # these are only on the page /health
 own|={k for k in T if k.startswith(('stops.','schools.')) and k not in('stops.link','schools.link')}       # these are only on the pages /stops and /schools
-with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=i.read().split('*/\n',1)[1]      # without the explanation at its top, because every visitor downloads it
+with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=re.sub(r'(?m)^ *//.*\n','',i.read().split('*/\n',1)[1])      # without its explanations, because every visitor downloads it
 assert loader.count('__FEATURES__')==1
 with open(f'{OUT}/features.js','w',encoding='utf8') as o:o.write(loader.replace('__FEATURES__',json.dumps({n:f for n,(f,_) in features.items()},ensure_ascii=False,separators=(',',':'))))
 for n,(_,x) in features.items():save(f'features/{n}.json',x)

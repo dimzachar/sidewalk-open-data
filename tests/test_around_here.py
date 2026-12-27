@@ -32,8 +32,6 @@ def around(a, limit):
 
 def fold(page):
     page.locator('.at-place').wait_for()
-    for e in ('#g-town', FOLD):
-        if page.locator(e).get_attribute('open') is None: page.locator(f'{e} > summary').click()
     page.locator(f'{FOLD} p.s').first.wait_for(); return page.inner_text(FOLD)
 
 @pytest.mark.parametrize('name, town, limit', [('Παγκράτι', 'athens', 1.0), ('Κυψέλη', 'athens', 1.0), ('Ομόνοια', 'athens', 1.0), ('Λαδάδικα', 'thessaloniki', 1.5)])
@@ -57,11 +55,11 @@ def test_no_share_where_too_little_is_read(visit):
     a = area('Άνω Πόλη', 'thessaloniki'); every, read, *_ = around(a, 1.5); assert read < every / 2
     text = fold(ready(visit(town=address(a)), False)); assert 'Too little is measured' in text and '%' not in text and 'Known: ' in text
 
-def test_it_is_there_only_for_a_neighbourhood_and_off_the_first_screen(visit):
+def test_it_is_there_only_for_a_neighbourhood_and_needs_no_press(visit):
     page = ready(visit(town='athens-2'), False); assert page.locator(FOLD).evaluate('e => e.hidden')
     a = area('Παγκράτι', 'athens'); page = ready(visit(390, 844, locale='el-GR', town=address(a)), False); page.locator('.at-place').wait_for()
-    assert page.locator(FOLD).is_hidden() and not page.locator(FOLD).evaluate('e => e.hidden')      # waits in a closed group
     before = page.locator('path.leaflet-interactive').count(); text = fold(page)
+    assert page.locator(f'{FOLD} p').first.bounding_box()['y'] < 844 and page.locator(FOLD).bounding_box()['y'] < page.locator('#ttl').bounding_box()['y']      # the answer is on the first screen
     assert not english(page) and 'Παγκράτι' in text and page.evaluate('document.documentElement.scrollWidth') <= 390 and before == page.locator('path.leaflet-interactive').count()
     page.click('#lang'); page.wait_for_function(f"document.querySelector('{FOLD}').innerText.includes('Sidewalks around Pangrati')")
     choose(page, 'lamia'); page.wait_for_function("document.getElementById('town').dataset.town == 'lamia'"); assert page.locator(FOLD).evaluate('e => e.hidden'); page.locator('.at-place').wait_for(state='detached')
