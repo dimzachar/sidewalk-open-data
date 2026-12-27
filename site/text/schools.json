@@ -1,5 +1,5 @@
 {
- "schools.link": {"en": "Schools with only narrow or missing sidewalks", "el": "Σχολεία με μόνο στενά ή ανύπαρκτα πεζοδρόμια"},
+ "schools.link": {"en": "schools", "el": "σχολεία"},
  "schools.title": {"en": "Schools with only narrow or missing sidewalks", "el": "Σχολεία με μόνο στενά ή ανύπαρκτα πεζοδρόμια"},
  "schools.lead": {"en": "On every street that the map has beside these schools, both sidewalks are narrow or missing. Whichever of them the gate is on, children walk there on a narrow sidewalk or on the road.", "el": "Σε κάθε δρόμο που έχει ο χάρτης δίπλα σε αυτά τα σχολεία, και τα δύο πεζοδρόμια είναι στενά ή δεν υπάρχουν. Σε όποιον από αυτούς κι αν είναι η είσοδος, τα παιδιά περπατούν εκεί σε στενό πεζοδρόμιο ή στο οδόστρωμα."},
  "schools.count": {"en": "That is {n} of the {all} schools where the widths are known well enough to tell, in {towns} towns.", "el": "Είναι {n} από τα {all} σχολεία όπου τα πλάτη είναι αρκετά γνωστά για να κριθούν, σε {towns} πόλεις."},

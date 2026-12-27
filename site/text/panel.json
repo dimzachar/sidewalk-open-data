@@ -1,8 +1,9 @@
 {
- "panel.hint": {"en": "Press a street on the map to see its widths.", "el": "Πατήστε έναν δρόμο για να δείτε τα πλάτη."},
+ "panel.hint": {"en": "Press a street on the map, or type its name above.", "el": "Πατήστε έναν δρόμο στον χάρτη ή γράψτε το όνομά του πιο πάνω."},
  "panel.town": {"en": "More about this town", "el": "Περισσότερα για την πόλη"},
  "panel.sources": {"en": "Sources and downloads", "el": "Πηγές και λήψη δεδομένων"},
  "panel.pages": {"en": "Lists and comparisons for all towns", "el": "Λίστες και συγκρίσεις για όλες τις πόλεις"},
+ "panel.narrow_at": {"en": "Only a narrow sidewalk, or none, at:", "el": "Μόνο στενό πεζοδρόμιο ή κανένα σε:"},
  "panel.close": {"en": "Close this street", "el": "Κλείσιμο του δρόμου"},
  "panel.details": {"en": "All sources and details", "el": "Όλες οι πηγές και λεπτομέρειες"}
 }

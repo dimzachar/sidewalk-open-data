@@ -1,5 +1,5 @@
 {
- "coverage.link": {"en": "Is my town here, and if not, why?", "el": "Είναι εδώ η πόλη μου και, αν όχι, γιατί;"},
+ "coverage.link": {"en": "Which towns are missing, and why", "el": "Ποιες πόλεις λείπουν και γιατί"},
  "coverage.title": {"en": "Is my town here, and if not, why?", "el": "Είναι εδώ η πόλη μου και, αν όχι, γιατί;"},
  "coverage.lead": {"en": "Every municipality we have checked: what the map has for it, or the reason it is missing.", "el": "Όλοι οι δήμοι που έχουμε ελέγξει: τι έχει ο χάρτης για τον καθένα ή γιατί λείπει."},
  "coverage.count": {"en": "{here} of the {all} municipalities checked are on the map. {missing} are not yet.", "el": "Από τους {all} δήμους που ελέγχθηκαν, οι {here} είναι στον χάρτη. Οι {missing} δεν είναι ακόμη."},

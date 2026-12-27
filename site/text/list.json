@@ -1,5 +1,5 @@
 {
- "list.link": {"en": "Read the streets as text, without the map", "el": "Οι δρόμοι ως κείμενο, χωρίς τον χάρτη"},
+ "list.link": {"en": "All streets as text", "el": "Όλοι οι δρόμοι ως κείμενο"},
  "list.title": {"en": "Sidewalk and street widths by town, as text", "el": "Πλάτη πεζοδρομίων και δρόμων ανά πόλη, ως κείμενο"},
  "list.lead": {"en": "The widths of the map, in tables that a screen reader can read. Choose a town.", "el": "Τα πλάτη του χάρτη, σε πίνακες που διαβάζει ένας αναγνώστης οθόνης. Διαλέξτε πόλη."},
  "list.today": {"en": "Towns with widths of today", "el": "Πόλεις με σημερινά πλάτη"},
