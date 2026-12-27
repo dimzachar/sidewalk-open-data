@@ -6,10 +6,11 @@ scripts/build_site.py runs it, so a new town is on the page by itself: with a fi
 - Pedestrian streets and steps have no road beside a sidewalk and are left out.
 - The share is sidewalk surface by street surface: the sum of length times width, not the average of the streets' shares.
 - Where the source gives the narrowest and widest point, the share is a range: all sidewalks at their narrowest, and all at their widest.
+- "Is there room for proper sidewalks?" counts what room.py finds, over all towns together and for each town from LEAST km. There classes count too, at their worst.
 - A town has a figure from LEAST km. Nothing is ranked: a survey, a survey of main streets and distances on a drawing are not alike. Towns are listed by name, by kind of source.
 """
 import html, json, re, unicodedata
-import page_folds, town_files
+import page_folds, room, town_files
 from address import SITE
 from page_folds import fold, folds
 
@@ -41,8 +42,9 @@ def load(data, out):
     with open(f'{base}/index.json', encoding='utf8') as f: index = json.load(f)
     towns = {}
     for n, t in files.items():
-        with open(f'{base}/towns/{n}.json', encoding='utf8') as f: m = measure(json.load(f)['stretches'])
-        towns[n] = {'m': m, 'note': t.get('space', {}).get('note'), 'year': t['map'].get('surveyed') or '', 'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'],
+        with open(f'{base}/towns/{n}.json', encoding='utf8') as f: stretches = json.load(f)['stretches']
+        m = measure(stretches)
+        towns[n] = {'m': m, 'room': room.count(stretches), 'note': t.get('space', {}).get('note'), 'year': t['map'].get('surveyed') or '', 'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'],
                     'sources': [index['sources'][s] for s in sorted(m['sources'])] if m else []}
     return towns, index['built_on']
 
@@ -62,6 +64,31 @@ def build(data, page, out):
     with open(f'{out}/space.html', 'w', encoding='utf8') as f:
         f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
 
+def room_for(towns, names=None):
+    """The counts of room.py in km for these towns together, or for all. "room" is what has proper sidewalks or could have them."""
+    m = {k: sum(towns[n]['room'].get(k, 0) for n in names or towns) / 1000 for k in ('all', 'read', 'divided', 'already', 'fits', 'two', 'one', 'smaller', 'unsure', 'narrow')}
+    return {**m, 'room': m['already'] + m['fits']}
+
+def room_section(T, towns, name, num, lang, today):
+    esc, m = html.escape, room_for(towns); counted = [n for n, t in towns.items() if t['room'].get('read')]
+    def km(v, d=0): return num(v, d) if v < 1000 else f'{v:,.0f}'.replace(',', '.' if lang == 'el' else ',')
+    part = lambda v, of: num(100 * v / of)
+    figures = dict(share=part(m['room'], m['read']), **{k: km(m[k]) for k in ('room', 'read', 'already', 'fits', 'two', 'one')}, of=part(m['read'], m['all']))
+    biggest = max(counted, key=lambda n: towns[n]['room']['read'])
+    out = [f'<section id="room-{lang}"><h2>{esc(T("room.title"))}</h2><blockquote><p>{esc(T("room.quote", **figures))}</p><p>{esc(T("room.gives", **figures))}</p><p class="s">{esc(T("room.credit", day=today, of=figures["of"], town=name(biggest)))} {SITE}/space#room</p></blockquote>',
+           f'<button class="copy" data-done="{esc(T("copied"))}" data-failed="{esc(T("failed"))}">{esc(T("copy"))}</button>']
+    rows, big = '', [n for n in counted if towns[n]['room']['read'] >= LEAST * 1000]
+    for n in by_name(towns, big, lang):
+        t = room_for(towns, [n]); rows += f'<li id="room-{n}-{lang}"><b><a href="./#{n}">{esc(name(n))}</a>: {part(t["room"], t["read"])}%.</b> ' + esc(T('room.town', **{k: km(t[k], 1) for k in ('room', 'read', 'already', 'two', 'one')}, of=part(t['read'], t['all']))) + '</li>'
+    small = by_name(towns, [n for n in counted if n not in big], lang)
+    rows = f'<p>{esc(T("room.towns.lead"))}</p><ul>{rows}</ul>' + (f'<p class="s">{esc(T("room.small", least=LEAST, towns=", ".join(map(name, small))))}</p>' if small else '')
+    parts = ''.join(f'<li><b>{km(m[k])} {esc(T("room.km"))} ({part(m[k], m["read"])}%)</b> {esc(T("room.is." + k))}</li>' for k in ('already', 'two', 'one', 'smaller', 'unsure', 'narrow'))
+    law = '<a href="https://www.elinyae.gr/ethniki-nomothesia/ya-oik-ypendmeaap12496415612022-fek-6213b-7122022">' + esc(T('room.law')) + '</a>'
+    how = f'<p>{esc(T("room.how.rule"))} {law}</p><ul>{parts}</ul><p>{esc(T("room.how.lead"))}</p><ul>' + ''.join(f'<li>{esc(T("room.not." + k, **v))}</li>' for k, v in (
+        ('streets', {'read': figures['read'], 'all': km(m['all']), 'of': figures['of'], 'town': name(biggest), 'most': part(towns[biggest]['room']['read'] / 1000, m['read'])}),
+        ('parking', {}), ('traffic', {}), ('trees', {}), ('drawing', {}), ('divided', {'km': km(m['divided'])}))) + f'</ul><p>{esc(T("room.see"))}</p>'
+    return '\n'.join(out) + folds(fold(esc(T('room.towns')), rows, 3, len(big)), fold(esc(T('room.how')), how, 3)) + '</section>'
+
 def content(texts, towns, lang, day):
     esc = html.escape
     def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'space.{key}'][lang])
@@ -72,7 +99,7 @@ def content(texts, towns, lang, day):
     name = lambda n: towns[n]['name'][lang]
     link = lambda n: f'<a href="./#{n}">{esc(name(n))}</a>'
     today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
-    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p><p>{esc(T("order.short"))}</p>',
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>', room_section(T, towns, name, num, lang, today), f'<h2>{esc(T("shares"))}</h2><p>{esc(T("order.short"))}</p>',
            f'<p class="s key"><span><i class="walk"></i>{esc(T("walk"))}</span><span><i></i>{esc(T("road"))}</span></p>']
     shown = [n for n, t in towns.items() if has_figure(t)]
     for kind in KINDS:
