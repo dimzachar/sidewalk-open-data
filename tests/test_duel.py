@@ -153,6 +153,7 @@ def test_every_link_has_a_page_with_a_preview_in_greek():
         for level in ([*(['none'] if marks else []), *known['levels']['shares'], 'any']):
             page = (SITE / f'duel/{town}-{level}.html').read_text(encoding='utf8'); picture = re.search(r'og:image" content="[^"]*?/(pictures/duel/[\w-]+\.png)\?v=', page)[1]; assert (SITE / picture).stat().st_size < 120000
             assert TEXT['duel.title']['el'] in page and 'name="robots" content="noindex"' in page and 'og:url' not in page and '{' not in re.sub('(?s)<script.*?</script>', '', page)
+            assert not re.search('μ,', page)      # the unit keeps its full stop
             if str(level).isdigit(): assert f'{level}%' in re.search('og:description" content="([^"]*)"', page)[1]
     assert not [p for p in (SITE / 'duel').glob('*.html') if p.stem != 'result' and p.stem.rpartition('-')[0] not in index]
     assert '"!/duel/*"' in (ROOT / 'cloudflare.config.ts').read_text() and '/duel/' not in (SITE / 'sitemap.xml').read_text() and '/el/duel' in (SITE / 'sitemap.xml').read_text()
