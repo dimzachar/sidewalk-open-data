@@ -1,7 +1,6 @@
 """Sharing a neighbourhood: its address, its picture, and that the picture says what the page says about it."""
 import html, io, json, re
 from pathlib import Path
-import pytest
 from PIL import Image
 import build_area_pages as B
 from latin import latin

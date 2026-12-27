@@ -1,5 +1,5 @@
 """The data rules for the towns whose widths come only from the city plan: planned, never as the street is today."""
-from conftest import choose, find, views, details, tap
+from conftest import choose, find, views, tap
 import csv, json, struct, sys, zipfile
 import town_files
 from pathlib import Path
