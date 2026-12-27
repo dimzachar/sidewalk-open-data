@@ -4,7 +4,8 @@
    - Under LEAST presses no number is given out, and the button says so. A number is never made up, estimated or carried over from another street.
    - The number also stands in what a visitor sends or prints: the message of "Share this street", the letter to the municipality, and the report of the town. Nothing is sent from here.
    - A press is not the end: the letter to the municipality and a link for the neighbours are offered under it. That link ends in &ask, and whoever opens it finds the button
-     at the top of the card, with a line that says why they got it. The one that is offered under the letter ends in &write, and opens the letter. Nothing of this is stored or sent from here.
+     at the top of the card, with a line that says why they got it. The one that is offered under the letter ends in &write, and opens the letter.
+     The poster and the picture with proper sidewalks have links that end in &here: the button is on top there too, without a word about who sent the link. Nothing of this is stored or sent from here.
    - The numbers of a town come in one request, when its first street is opened, because requests to the Worker are limited. When they do not come, the page says nothing about them.
    scripts/build_cant_pass.py says which stretches are one street. */
 self.CantPass = (() => {
@@ -40,7 +41,7 @@ self.CantPass = (() => {
     const box = document.createElement('div'); box.id = 'cant';
     box.innerHTML = `<button id="cant-press">${T('cant-pass.button')}</button><p id="cant-msg" class="s" style="margin-top:6px" role="status">${T('cant-pass.lead', { n: LEAST })}</p>`;
     const [b, note] = box.children, asked = sent?.()?.[0] === p && sent()[1];
-    if (asked === 'ask') { card.querySelector('.top+p').after(box); b.insertAdjacentHTML('beforebegin', `<p>${T('cant-pass.asked')}</p>`); box.className = 'asked'; } else group.lastElementChild.prepend(box);
+    if (asked === 'ask' || asked === 'here') { card.querySelector('.top+p').after(box); if (asked === 'ask') b.insertAdjacentHTML('beforebegin', `<p>${T('cant-pass.asked')}</p>`); box.className = 'asked'; } else group.lastElementChild.prepend(box);
     if (asked === 'write') { sent()[1] = null; write(); }
     const tell = key => (note.textContent = T(key, { n: LEAST }));
     b.onclick = () => press(p, b, tell);

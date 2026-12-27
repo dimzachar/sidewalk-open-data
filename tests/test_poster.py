@@ -40,12 +40,13 @@ def test_the_poster_says_what_the_source_says(visit, town, fits, has, hasnt):
 def test_the_code_leads_to_the_street_at_the_sites_own_address(visit):
     page = ready(visit(locale='el-GR')); s = first('athens', lambda s: s['street_name'] == 'Ακαδημίας'); open_street(page, s); shown = page.url
     said, link = poster(page); own = page.input_value('#share-link')
-    assert link == ADDRESS + '/' + own[len(page.site):] + '&lang=el' and page.site not in link and said.startswith('Ακαδημίας. Αθήνα, ')
+    assert link == ADDRESS + '/' + own[len(page.site):] + '&here&lang=el' and page.site not in link and said.startswith('Ακαδημίας. Αθήνα, ')
     data = page.evaluate("async () => Array.from(new Uint8Array(await (await fetch(document.querySelector('img[data-link]').src)).arrayBuffer()))")
     image = Image.open(io.BytesIO(bytes(data)))
     for seen in (image, image.convert('L').resize((620, 877))):      # also in grey, and as small as a phone sees it from a distance
         assert [c.text for c in zxingcpp.read_barcodes(seen)] == [link]
     page.goto('about:blank'); page.goto(link.replace(ADDRESS + '/', page.site)); page.wait_for_url(re.compile(re.escape(shown.split('#')[1]))); ready(page)
+    page.locator('#cant.asked').wait_for(); assert 'Κάποιος' not in page.inner_text('#cant')       # its reader stands there, and nobody sent them a link
     assert page.inner_text('#card h3') == 'Ακαδημίας' and not page.problems
 
 def test_it_prints_and_saves_as_one_a4_page(visit):

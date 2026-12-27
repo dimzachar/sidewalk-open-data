@@ -133,7 +133,7 @@ def content(texts, towns, lists, reasons, given, lang, day):
             if not graded and 'why' in g: card = f'<p>{esc(g["why"])}</p>'
             out.append(f'<li data-town="{n}"{own}><details class="fold"><summary><span class="place">{r["place"]}</span><h3>{esc(name(r["town"]))}</h3>{mark}<b>{num(total)}%</b>'
                        f'<span class="bar" aria-hidden="true"><i class="none" style="width:{none}%"></i><i class="under" style="width:{total - none}%"></i></span></summary><div>'
-                       f'<p>{esc(shares)}</p>{note}{card}<p class="s">{esc(t["coverage"][lang])} {esc(T("read", read=num(m["read"] / 1000, 1), all=num(m["all"] / 1000, 1), share=round(100 * m["read"] / m["all"]), year=t["year"] if (t["year"] or "").isdigit() else T("undated")))} {source}</p><p><a href="./#{r["town"]}">{esc(texts["fold.map"][lang])}</a></p></div></details></li>')
+                       f'<p>{esc(shares)}</p><div class="mine"></div>{note}{card}<p class="s">{esc(t["coverage"][lang])} {esc(T("read", read=num(m["read"] / 1000, 1), all=num(m["all"] / 1000, 1), share=round(100 * m["read"] / m["all"]), year=t["year"] if (t["year"] or "").isdigit() else T("undated")))} {source}</p><p><a href="./#{r["town"]}">{esc(texts["fold.map"][lang])}</a></p></div></details></li>')
         out.append('</ol>')
         if len({r['place'] for r in l['towns']}) < len(l['towns']): out.append(f'<p class="s">{esc(T("shared", n=MARGIN))}</p>')
         quote = T('quote.' + l['area'], limit=limit, towns=', '.join(f"{name(r['town'])} {round(r['share'])}%" for r in l['towns']))

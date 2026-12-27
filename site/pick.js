@@ -1,4 +1,4 @@
-/* What the pages /homes and /duel share: the box in which a visitor types a street, as on the map (towns.js), and how the files in homes/ are read.
+/* What the pages /homes, /duel and /compare (my-street.js) share: the box in which a visitor types a street, as on the map (towns.js), and how the files in homes/ are read.
    scripts/build_homes.py says how those files are laid out. Nothing that is typed leaves the browser. */
 const Pick = (() => {
   const SHOWN = 12;
@@ -11,6 +11,15 @@ const Pick = (() => {
     if (figure === 'none') return 'none';
     if (figure !== 'class') return least < limit ? 'narrow' : 'wide'; // a sidewalk in metres counts by its narrowest point
     return most !== null && most <= limit ? 'narrow' : least !== null && least >= limit ? 'wide' : 'open';
+  }
+  const LETTER = 1.5; // metres: up to here the map has a letter to the municipality about a street ("needs": "narrow" in features.js)
+  /** The rows of a town's file in homes/, as whole-street.js reads them. names: those of the town that come in a file of their own. */
+  const rows = (t, names) => t.rows.map(([id, name, part, long, left, right, foot, at]) => ({ id, street_name: names[id] ?? t.names[name], part, length_m: long, sides: [left, right], foot, xy: line(at) }));
+  const middle = xy => { const [a, b] = xy.length > 2 ? [xy[(xy.length - 1) >> 1], xy[((xy.length - 1) >> 1) + 1]] : xy; return [0, 1].map(i => +((a[i] + b[i]) / 2).toFixed(5)); };
+  /** Where the map opens the worst stretch among these rows, with its letter to the municipality when it has one. t: the town's file. */
+  function letter(t, town, rows, lang) {
+    const says = t.widths.map(w => judge(w, LETTER)), bad = r => (r.foot ? 0 : r.sides.filter(w => ['none', 'narrow'].includes(says[w])).length * r.length_m), r = rows.reduce((x, y) => (bad(y) > bad(x) ? y : x));
+    return `${lang === 'el' ? '/el' : '/'}#${town}${r.part ? `-${r.part}` : ''}/${encodeURIComponent(r.id)}/${middle(r.xy).reverse().join()}${bad(r) ? '/write' : ''}`;
   }
   const { plain, sound, words } = Towns;
   /** The names that the box looks through. get: fetches a file, once. */
@@ -61,5 +70,5 @@ const Pick = (() => {
     label();
     return { box, msg, label };
   }
-  return { line, judge, names, box };
+  return { line, judge, rows, middle, letter, names, box };
 })();

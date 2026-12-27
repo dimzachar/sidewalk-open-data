@@ -42,6 +42,8 @@
  "duel.key.wide": {"en": "Wider", "el": "Φαρδύτερο"},
  "duel.key.unknown": {"en": "Unknown", "el": "Άγνωστο"},
  "duel.act": {"en": "The worst street should be the first to be fixed", "el": "Ο χειρότερος δρόμος πρέπει να φτιαχτεί πρώτος"},
+ "duel.box": {"en": "Type your street, to write to the municipality about it", "el": "Γράψτε τον δρόμο σας, για να στείλετε μήνυμα στον δήμο"},
+ "duel.act.own": {"en": "Ask for your own street to be fixed too", "el": "Ζητήστε να φτιαχτεί και ο δικός σας δρόμος"},
  "duel.act.text": {"en": "Open {name} on the map. Under “What you can do” there is a text for the municipality, ready to send.", "el": "Ανοίξτε στον χάρτη τον δρόμο {name}. Στο «Τι μπορείτε να κάνετε» υπάρχει έτοιμο κείμενο για τον δήμο."},
  "duel.act.link": {"en": "Open it and write to the municipality", "el": "Ανοίξτε τον και γράψτε στον δήμο"},
  "duel.how": {"en": "How the winner is found", "el": "Πώς βγαίνει ο νικητής"},

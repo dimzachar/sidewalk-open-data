@@ -11,8 +11,8 @@ const EDGE = 130, WITHIN = WIDE - 2 * EDGE;
 const LEAST = 640; // the height of the map and the code
 const NEEDS = [[0.9, 'poster.wheelchair'], [1.5, 'poster.passing']]; // metres, as in features/who-fits.js, which has the sources
 
-/** The address in the QR code: the one that people share, at the site's own address and in the language of the poster. */
-export const target = (p, part, site, lang) => site + Share.link(p, part).slice(location.origin.length) + (lang === 'el' ? '&lang=el' : '');
+/** The address in the QR code: the one that people share, with "I can't pass here" on top because its reader stands in that street, at the site's own address and in the language of the poster. */
+export const target = (p, part, site, lang) => site + Share.link(p, part).slice(location.origin.length) + '&here' + (lang === 'el' ? '&lang=el' : '');
 
 /** What the poster says large, and under it: {label, big, rest: [text], bar: width in the dataset or null, needs}. */
 export function says(t, { s, f, x }) {
