@@ -1,5 +1,5 @@
 """Open the built site in a browser and use it."""
-from conftest import choose, find, details, tap
+from conftest import choose, find, details, tap, street_of
 import json, re
 import town_files
 from pathlib import Path
@@ -73,7 +73,7 @@ def test_the_plan_view_shows_how_much_narrower_a_street_is(visit):
     page = ready(visit())
     page.click('#m-plan')
     assert page.locator('#keys .k').count() == 7 and colours(page) > 4
-    first = page.locator('#gaps .rk').first; name = first.locator('b').inner_text(); first.click()
+    first = page.locator('#gaps .rk').first; name = street_of(first); first.click()
     card = page.locator('#card')
     assert name == card.locator('h3').inner_text() and 'narrower than planned' in card.inner_text() and 'Street today' in card.inner_text()      # this view is about the plan, so the card shows it at once
     choose(page, 'elounda')

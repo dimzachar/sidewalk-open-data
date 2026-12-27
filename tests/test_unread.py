@@ -1,7 +1,7 @@
 """"Not measured yet": worked out again here, from the data, and compared with the page."""
 import re
 import pytest
-from conftest import choose
+from conftest import choose, street_of
 from test_ends import divided, streets, load, side, TOWNS
 from test_map import ready
 
@@ -27,7 +27,7 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
     page = opened(ready(visit()), town); box = page.locator('#find-unread')
     assert re.search(r'300 m or more: (\d+), ([\d.]+) km', box.inner_text()).groups() == (str(len(want)), f'{sum(want.values()) / 1000:.1f}')
     if len(want) > 12: box.locator('.more').click()
-    shown = [(r.locator('b').inner_text(), int(r.locator('> span').last.inner_text().split()[0])) for r in box.locator('.rk').all()]
+    shown = [(street_of(r), int(r.locator('> span').last.inner_text().split()[0])) for r in box.locator('.rk').all()]
     assert len(shown) == min(60, len(want)) and all(abs(m - want[n]) <= .51 for n, m in shown) and [m for _, m in shown] == sorted((m for _, m in shown), reverse=True)
     assert page.locator('path.find-band').count() > 0 and not page.problems
 

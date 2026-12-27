@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from shapely.geometry import LineString
 import town_files
-from conftest import choose, details
+from conftest import choose, details, street_of
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -70,7 +70,7 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
     assert re.findall(r': (\d+)', box.locator('p').nth(1).inner_text()) == [str(len(want)), str(sum(n for _, n in want.values()))]
     if len(want) > 12: box.locator('.more').click()
     rows = box.locator('.rk'); assert rows.count() == min(60, len(want))
-    shown = [(r.locator('b').inner_text(), int(r.locator('> span').last.inner_text().split()[0])) for r in rows.all()]
+    shown = [(street_of(r), int(r.locator('> span').last.inner_text().split()[0])) for r in rows.all()]
     assert all(abs(m - want[n][0]) <= .51 for n, m in shown) and [m for _, m in shown] == sorted((m for _, m in shown), reverse=True)
     assert page.locator('path.find-mark').count() == sum(n for _, n in want.values()) and not page.problems
 

@@ -16,14 +16,14 @@ function find({ rows, sides, onFoot }) {
 export default {
   count: app => find(app).streets.length,
   problem(box, app) {
-    const { town, part, sides, open, map, marks, thick, T, num, esc } = app;
+    const { town, part, sides, open, map, marks, thick, T, num, spell } = app;
     if (place !== (place = `${town} ${part}`)) all = false;
     const { read, found, streets } = find(app), km = r => num(metres(r) / 1000, 1), m = v => T('m', { w: num(Math.round(v)) }), shown = streets.slice(0, all ? MOST : FIRST);
 
     const row = ({ name, on, m: long }, i) => {
       const w = on.map(p => p.survey_road_width_m), least = Math.min(...w), most = Math.max(...w), bare = metres(on.filter(p => sides(p).every(c => c === 'none')));
       const text = T('wide-road.row', { w: least === most ? num(least) : `${num(least)}–${num(most)}` }) + (bare ? `<br><span class="s">${T('wide-road.bare', { n: num(Math.round(bare)) })}</span>` : '');
-      return `<button class="go rk"><span>${i + 1}</span><span><b>${esc(name)}</b><br>${text}</span><span>${m(long)}</span></button>`;
+      return `<button class="go rk"><span>${i + 1}</span><span><b>${spell(name)}</b><br>${text}</span><span>${m(long)}</span></button>`;
     };
     const more = streets.length <= FIRST ? '' : all ? T('rank.first') : streets.length > MOST ? T('rank.more', { n: MOST, all: streets.length }) : T('rank.all', { n: streets.length });
     box.innerHTML = `<p>${T('wide-road.intro')}</p><p><i class="find-key"></i>${T('wide-road.count', { km: km(found), all: km(read) })} ${T('wide-road.town')}</p>`

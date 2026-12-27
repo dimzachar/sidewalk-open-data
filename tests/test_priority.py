@@ -1,5 +1,5 @@
 """"Fix first" in the towns with a file of their own: worked out again here, from the data, and compared with the page."""
-from conftest import choose, details
+from conftest import choose, details, street_of
 import json, re, shutil
 from collections import defaultdict
 from pathlib import Path
@@ -53,7 +53,7 @@ def opened(page, town):
 def test_the_list_is_what_the_data_gives(visit, town, district):
     page = opened(ready(visit()), town); (least, want, most) = (ranking(town, district, m) for m in (149.8, 150, 150.2))
     if page.locator('#more').count(): page.click('#more')
-    rows = page.locator('#rank .rk'); shown = [(b.split('\n')[0], float(s)) for b, s in zip(rows.locator('b').all_inner_texts(), rows.locator('> span:last-child').all_inner_texts())]
+    rows = page.locator('#rank .rk'); shown = [(street_of(r), float(r.locator('> span').last.inner_text())) for r in rows.all()]
     assert len(shown) == min(60, len(want))
     assert not [(n, s, want[n]) for n, s in shown if not least[n] - .051 <= s <= most[n] + .051]           # one decimal, and the page measures on a plane, so a place at 150 m may fall on either side
     lows, highs = (sorted(x.values(), reverse=True) for x in (least, most))
@@ -80,7 +80,7 @@ def test_a_reason_can_be_switched_off_and_a_street_opened(visit):
     page = opened(ready(visit()), 'lamia'); before = page.inner_text('#rank')
     page.click('#r-school'); assert page.inner_text('#rank') != before and 'school' not in page.inner_text('#rank').lower()
     page.click('#r-school'); assert page.inner_text('#rank') == before
-    name = page.locator('#rank .rk b').first.inner_text(); page.locator('#rank .rk').first.click()
+    name = street_of(page.locator('#rank .rk').first); page.locator('#rank .rk').first.click()
     assert page.inner_text('#card h3') == name and 'This stretch scores' in details(page) and not page.problems
 
 def test_a_town_with_only_planned_widths_says_why_it_has_no_list(visit):

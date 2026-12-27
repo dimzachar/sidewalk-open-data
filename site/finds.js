@@ -66,7 +66,7 @@ const Finds = (() => {
     return few.map(d => `${T('finds.side.'+d)} ${T('m', { w: num(Math.round(by[d])) }).replace(' ', '\u00a0')}`).join(', ');
   }
 
-  function panel({ map, T, num, esc, nice, sides, onFoot, thick, open }) {
+  function panel({ map, T, num, spell, nice, sides, onFoot, thick, open }) {
     const FIRST = 12, MOST = 60;
     for (const [n, z] of [['finds', 445], ['bands', 390]]) map.createPane(n).style.zIndex = z; // the bands lie under the streets
     const drawing = L.svg({ pane: 'finds', padding: 0.4 }), shading = L.svg({ pane: 'bands', padding: 0.4 }), tools = { T, num, nice };
@@ -86,14 +86,14 @@ const Finds = (() => {
       if (!e.open || e.hidden || !now) return (body.innerHTML = '');
       const { html, list, notes, bands = [] } = found(kind), shown = list.slice(0, part.full ? MOST : FIRST);
       const more = list.length <= FIRST ? '' : part.full ? T('rank.first') : list.length > MOST ? T('rank.more', { n: MOST, all: list.length }) : T('rank.all', { n: list.length });
-      body.innerHTML = html + shown.map((o, i) => `<button class="go rk"><span>${i + 1}</span><span><b>${esc(o.name)}</b><br>${o.text}</span><span>${o.value}</span></button>`).join('')
+      body.innerHTML = html + shown.map((o, i) => `<button class="go rk"><span>${i + 1}</span><span><b>${spell(o.name)}</b><br>${o.text}</span><span>${o.value}</span></button>`).join('')
         + (more ? `<button class="more">${more}</button>` : '') + [...notes, ...(now.part ? [T('fix.part')] : [])].map(t => `<p class="s">${t}</p>`).join('');
       const go = (o, at) => { open(o.p, !o.marks); if (at) map.setView([at[1], at[0]], Math.max(map.getZoom(), 18)); };
       body.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => go(shown[i], shown[i].marks?.[0])));
       const button = body.querySelector('.more');
       if (button) button.onclick = () => { part.full = !part.full; fill(part); };
       for (const o of list) for (const at of o.marks || []) L.circleMarker([at[1], at[0]], { renderer: drawing, pane: 'finds', radius: 7, weight: 2, fillOpacity: 1, className: 'find-mark' })
-        .bindTooltip(esc(o.name)).on('click', () => go(o)).addTo(marks);
+        .bindTooltip(() => spell(o.name)).on('click', () => go(o)).addTo(marks);
       for (const line of bands) L.polyline(line.map(c => [c[1], c[0]]), { renderer: shading, pane: 'bands', interactive: false, weight: band(), lineCap: 'butt', className: 'find-band' }).addTo(marks);
     }
     for (const part of parts) part.e.ontoggle = () => fill(part);
