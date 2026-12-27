@@ -8,7 +8,7 @@ const Walk = (() => {
   const apart = (a, b, [x, y]) => Math.hypot((a[0] - b[0]) * x, (a[1] - b[1]) * y);
   const EXTRA = 3; // each metre without a recorded sidewalk or pedestrian street counts as this many
   const CROSS = 10; // crossing a street counts as this many metres, so that a route does not change sides for a few steps
-  const DETOUR = { both_ends: 0, adequate: 0, unknown: 75, one_end: 100, none: 150, not_adequate: 150 }; // metres added to a crossing when ramps matter
+  const DETOUR = { both_ends: 0, adequate: 0, level: 0, unknown: 75, one_end: 100, none: 150, not_adequate: 150 }; // metres added to a crossing when ramps matter
   const JOIN = 1; // stretch ends closer than this are one junction that the source drew twice
   const SCHOOLS = 12; // so many schools near the start are offered
   const TWICE = 50; // two schools of one name closer than this are one that OpenStreetMap has twice
@@ -232,7 +232,7 @@ const Walk = (() => {
   }
 
   const KINDS = [['wide', 'w3'], ['mid', 'w2'], ['narrow', 'w1'], ['part', 'outline'], ['ped', 'ped'], ['path', 'osm'], ['steps', 'ink'], ['none', 'w0'], ['unknown', 'unknown']]; // with their colours
-  const OVER = [['both_ends', 'w4'], ['adequate', 'ped'], ['one_end', 'w2'], ['not_adequate', 'w1'], ['none', 'w0'], ['unknown', 'unknown']]; // what is known about a crossing
+  const OVER = [['both_ends', 'w4'], ['adequate', 'ped'], ['level', 'ped'], ['one_end', 'w2'], ['not_adequate', 'w1'], ['none', 'w0'], ['unknown', 'unknown']]; // what is known about a crossing
   const DASH = { steps: '2 3', path: '12 3', unknown: '6 5' };
 
   /** The panel and the map layer. `roads(town)` gives the data of a town when it is first needed:
@@ -384,7 +384,7 @@ const Walk = (() => {
 
     function draw() {
       const { more, short, same, avoidRamps, noSteps } = routes, r = routes[shown], other = shown === 'more' ? short : more, { rows, ramps, crossings, steps } = net();
-      const color = k => rows.find(v => v[0] === k)[1], good = s => s === 'both_ends' || s === 'adequate', bad = x => x.crossed.filter(c => !good(c.state) && c.state !== 'unknown');
+      const color = k => rows.find(v => v[0] === k)[1], good = s => ['both_ends', 'adequate', 'level'].includes(s), bad = x => x.crossed.filter(c => !good(c.state) && c.state !== 'unknown');
       group.clearLayers();
       map.getPane('roads').style.opacity = 0.35;
       const line = (xy, cls, weight, dashArray) => L.polyline(xy.map(c => [c[1], c[0]]), { renderer: lines, pane: 'route', interactive: false, weight, dashArray, lineCap: 'butt', className: `wk-line wk-${cls}` }).addTo(group);
@@ -401,7 +401,7 @@ const Walk = (() => {
       const head = avoidRamps ? T('route.chosen') : T('route.more');
       $('wk-more').textContent = head;
       const middle = ENDS.some(k => at[k].known?.typed), school = at.to.known?.school;
-      $('wk-note').innerHTML = [school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, dark: r.over.unknown || 0 }),
+      $('wk-note').innerHTML = [school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
         dark(r) * 2 >= r.m && `<b>${T('route.mostly_unknown')}</b>`,
         dark(r) >= 5 && T('route.gap', { n: Math.max(1, Math.round((100 * dark(r)) / r.m)) })].filter(Boolean).map(t => `<span>${t}</span>`).join(' ');
       const count = (key, c, label, f) => `<tr class="cr"><th scope="row">${key}${label}</th>${cols.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;
