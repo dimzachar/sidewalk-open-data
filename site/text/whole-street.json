@@ -1,5 +1,9 @@
 {
   "whole-street.street": {"en": "The whole street", "el": "Ολόκληρος ο δρόμος"},
+  "whole-street.named": {"en": "The whole street, {n} m.", "el": "Ολόκληρος ο δρόμος, {n} μ."},
+  "whole-street.named_district": {"en": "The whole street in this district, {n} m.", "el": "Ολόκληρος ο δρόμος σε αυτή τη δημοτική κοινότητα, {n} μ."},
+  "whole-street.below": {"en": "Below is one of its narrowest parts.", "el": "Πιο κάτω είναι ένα από τα στενότερα τμήματά του."},
+  "whole-street.more": {"en": "Other streets have the same name.", "el": "Υπάρχουν κι άλλοι δρόμοι με το ίδιο όνομα."},
   "whole-street.unnamed": {"en": "This stretch has no name in the data, so the rest of its street cannot be found.", "el": "Αυτό το τμήμα δεν έχει όνομα στα δεδομένα, οπότε δεν μπορεί να βρεθεί ο υπόλοιπος δρόμος."},
   "whole-street.west": {"en": "All {n} m of this street on the map, in order from its west end.", "el": "Και τα {n} μ. αυτού του δρόμου στον χάρτη, με τη σειρά από το δυτικό άκρο του."},
   "whole-street.north": {"en": "All {n} m of this street on the map, in order from its north end.", "el": "Και τα {n} μ. αυτού του δρόμου στον χάρτη, με τη σειρά από το βόρειο άκρο του."},

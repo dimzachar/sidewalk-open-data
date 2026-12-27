@@ -5,6 +5,7 @@
      so is another street with the same name further off.
    - Widths are compared in the classes that the town's own source uses. Unknown is never narrow: it is counted by itself.
    - The side of a divided road that faces the other carriageway is the middle of the road, not a missing or unread sidewalk, as in finds.js.
+   A street that is looked up by its name opens at its narrowest stretch, and named() gives its card the same few lines about the whole street.
    tests/test_whole_street.py works the same out again from the data. */
 const GAP = 300, SAY = 30, APART = 50; // metres: between pieces of one street, a gap worth saying, and between two carriageways
 const NORTH = 110950, SIDES = ['left', 'right'];
@@ -102,12 +103,39 @@ export function whole(p, rows, { sides, onFoot }) {
 export const classes = part => part.pair || (part.sides || []).filter(([, c, mid]) => c && !mid).map(([, c]) => c);
 export const unread = part => (part.sides || []).some(([, c, mid]) => !c && !mid);
 
+/** What holds for the whole street: read, its known classes from the narrowest, narrow(part), and said, the sentences about it. */
+function sum(parts, { T, nice }) {
+  const read = [...new Set(parts.flatMap(classes))].sort((a, b) => least(a) - least(b)), narrow = o => read.length > 1 && classes(o).includes(read[0]);
+  const missing = metres(parts.filter(unread)), said = () => [
+    read.length > 1 ? T('whole-street.least', { w: nice(read[0]), n: Math.round(metres(parts.filter(narrow))) }) : read.length ? T('whole-street.same', { w: nice(read[0]) }) : T('whole-street.nothing'),
+    missing && T('whole-street.missing', { n: Math.round(missing) })].filter(Boolean).join(' ');
+  return { read, narrow, said };
+}
+
+/** A street that was looked up by its name, from all stretches with that name: {p, on, says}. p is the stretch to open, the longest of the narrowest known ones.
+    on holds the stretches of its street, and says(part, o) is what the card of stretch o says about all of them. With several streets of one name it is the longest.
+    null when there is nothing to add to the card of one stretch: a single stretch, a pedestrian street, or no known sidewalk. */
+export function named(all, rows, tools) {
+  const { T } = tools, left = new Set(all); let parts = [], elsewhere = false;
+  for (const p of all) if (left.has(p)) {
+    const street = whole(p, rows, tools);
+    for (const s of street.parts.flatMap(o => o.on)) left.delete(s.p);
+    if (metres(street.parts) > metres(parts)) ({ parts, elsewhere } = street);
+  }
+  const { read, said } = sum(parts, tools), on = parts.flatMap(o => o.on);
+  if (on.length < 2 || !read.length) return null;
+  const p = parts.filter(o => classes(o).includes(read[0])).flatMap(o => o.on).reduce((a, s) => (s.m > a.m ? s : a)).p;
+  const says = (part, o) => `<b>${T(part ? 'whole-street.named_district' : 'whole-street.named', { n: Math.round(metres(parts)) })}</b> ${said()}${o === p && read.length > 1 ? ` ${T('whole-street.below')}` : ''}${elsewhere ? ` ${T('whole-street.more')}` : ''}`;
+  return { p, on: new Set(on.map(s => s.p)), says };
+}
+
 let shaded, weight;
 export default {
+  named,
   street(box, { street: p, part, rows, sides, onFoot, open, map, marks, thick, T, num, spell, nice }) {
     if (!p.street_name) { box.innerHTML = `<div class="un">${T('whole-street.unnamed')}</div>`; return; }
     const { parts, west, elsewhere } = whole(p, rows, { sides, onFoot }), m = v => T('m', { w: num(Math.round(v)) });
-    const read = [...new Set(parts.flatMap(classes))].sort((a, b) => least(a) - least(b)), narrow = o => read.length > 1 && classes(o).includes(read[0]);
+    const { narrow, said: about } = sum(parts, { T, nice });
     const said = o => {
       if (o.foot) return T('whole-street.foot');
       if (o.pair) return T('whole-street.pair', { a: nice(o.pair[0]), b: nice(o.pair[1]) });
@@ -119,10 +147,7 @@ export default {
       return (o.gap >= SAY ? `<p class="s" style="margin:10px 0">${T('whole-street.gap', { n: Math.round(o.gap) })}</p>` : '')
         + `<button class="go rk"${o.on.some(s => s.p === p) ? ' aria-current="true"' : ''}><span>${i + 1}</span><span><b>${title}</b><br>${said(o)}${flags.length ? `<br><b${narrow(o) ? ' style="color:var(--w0)"' : ''}>${flags.join(', ')}</b>` : ''}</span><span>${m(o.m)}</span></button>`;
     };
-    const missing = metres(parts.filter(unread)), least1 = metres(parts.filter(narrow));
-    box.innerHTML = `<p>${T(west ? 'whole-street.west' : 'whole-street.north', { n: Math.round(metres(parts)) })}</p><p>${[
-      read.length > 1 ? T('whole-street.least', { w: nice(read[0]), n: Math.round(least1) }) : read.length ? T('whole-street.same', { w: nice(read[0]) }) : T('whole-street.nothing'),
-      missing && T('whole-street.missing', { n: Math.round(missing) })].filter(Boolean).join(' ')}</p>`
+    box.innerHTML = `<p>${T(west ? 'whole-street.west' : 'whole-street.north', { n: Math.round(metres(parts)) })}</p><p>${about()}</p>`
       + parts.map(row).join('')
       + [T('whole-street.method'), parts.some(o => o.sides?.some(x => x[2])) && T('whole-street.divided'), elsewhere && T('whole-street.elsewhere'), part && T('whole-street.district')].filter(Boolean).map(t => `<p class="s" style="margin-top:8px">${t}</p>`).join('');
     // the longest stretch of a row, where its widths are sure to be seen
