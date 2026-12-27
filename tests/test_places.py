@@ -38,7 +38,7 @@ def test_the_places_of_a_town_without_sidewalk_widths_are_for_the_search_alone(t
     ('Ευαγγελισμός', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"', 'athens'), ('evangelismos hospital', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"', 'athens'),
     ('74 δημοτικό Αθήνα', '74ο Δημοτικό Σχολείο Αθηνών', 'athens'), ('74th primary school athens', '74ο Δημοτικό Σχολείο Αθηνών', 'athens'),
     ('5ο νηπιαγωγείο Άγιος Νικόλαος', '5ο ΝΗΠΙΑΓΩΓΕΙΟ', 'agios-nikolaos'),
-    ('venizeleio hospital', 'Βενιζέλειο Νοσοκομείο', 'heraklion'), ('νοσοκομείο ΚΑΤ', 'Γενικό Νοσοκομείο Αττικής "ΚΑΤ"', 'maroussi')])
+    ('venizeleio hospital', 'Βενιζέλειο Νοσοκομείο', 'heraklion'), ('νοσοκομείο ΚΑΤ', 'Γενικό Νοσοκομείο Αττικής "ΚΑΤ"', 'kifisia')])
 def test_a_place_is_found_however_it_is_typed(visit, text, place, town):
     page = ready(visit(town='')); assert typed(page, text)[0] == [place, town] and not page.problems
 
