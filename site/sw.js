@@ -5,12 +5,15 @@
    - With a connection every page comes from the site, never from the copy. The copy answers only when the site does not, or not within WAIT.
    - Every visit with a connection compares the copy with kept/index.json, and brings what changed. "Changed" is any difference, so going back to an older version of the site
      reaches the copies as well. A town that is no longer on the site leaves the device.
+   - When the connection breaks under a page of the site, a file of the copy fills in only if the copy was compared with the site in the last day. Otherwise the page says that
+     something did not load, and opening it again shows the copy with its date.
    - A new copy is complete, with every file checked against its fingerprint, before the old one goes. A page never gets files of two versions.
    - The browser itself asks for this file at each visit, past its own store. scripts/build_kept.py puts site/sw-off.js in its place when data/offline.json says off:
      that removes the copies and itself. So an address /sw.js must always exist.
    scripts/build_kept.py writes the lists of files and explains them. */
 const NONE = __NONE__;      // the page for what is not kept, as HTML
 const WAIT = 6000;          // ms without an answer before the copy opens
+const RECENT = 24 * 3600e3;  // ms since the last comparison in which the copy may stand in for a single file of the current site
 const AT_ONCE = 6;          // files fetched side by side
 const NAME = 'kept-', RECORD = 'kept/record', CHECKED = 'kept/checked', OPENED = 'kept/opened/';
 
@@ -89,6 +92,8 @@ async function opened(id) {
   return fromCopy.get(id);
 }
 const kept = async url => (await copy())?.cache.match(url, { ignoreSearch: true });
+/** For a page that came from the site when the connection breaks. That page does not say that it shows a copy, so an old one must not fill in for it. */
+const recent = async url => Date.now() - Date.parse((await copy())?.checked) < RECENT ? kept(url) : null;
 
 /** A page out of the copy. It knows that it is one, so that it says so (site/kept.js) and does not lead on to a new address of the site (scripts/forward.py). */
 async function pageOfCopy(event) {
@@ -119,7 +124,7 @@ async function file({ request, clientId }) {
   const own = await opened(clientId).catch(() => false);
   if (own) { const hit = await kept(request.url).catch(() => null); if (hit) return hit; }
   try { return await fetch(request); }
-  catch (e) { const hit = !own && await kept(request.url).catch(() => null); if (hit) return hit; throw e; }
+  catch (e) { const hit = !own && await recent(request.url).catch(() => null); if (hit) return hit; throw e; }
 }
 
 addEventListener('install', () => skipWaiting());

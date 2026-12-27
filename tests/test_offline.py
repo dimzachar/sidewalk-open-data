@@ -167,6 +167,15 @@ def test_a_site_that_hangs_opens_the_copy_and_then_offers_the_current_map(host, 
     page.goto('about:blank'); page.goto(host.url); page.locator('#kept-line').wait_for(); assert not page.locator('#newer').count(); ready(page, False)      # the files come from the copy too, or this would take minutes
     host.wait = 0; host.up.set(); button = page.locator('#kept-line button'); button.wait_for(timeout=60000); button.click(); page.locator('#newer').wait_for(state='attached'); assert not page.locator('#kept-line').count()
 
+def test_an_old_copy_never_fills_in_for_a_file_of_the_current_page(host, phone):
+    page = phone(); keep(page); page.goto('about:blank'); page.goto(host.url); ready(page, False)      # from the site, and it does not say that anything is old
+    host.new['kept/index.json'] = b'{}'      # and the copy can not be renewed
+    compared = "async days => { for (const n of await caches.keys()) await (await caches.open(n)).put(new URL('kept/checked', location.origin + '/'), new Response(JSON.stringify(new Date(Date.now() - days * 864e5).toISOString()))); }"
+    ask = "() => fetch('rafina.json').then(r => r.status, () => 'no answer')"
+    page.evaluate(compared, 0); host.down = True; assert page.evaluate(ask) == 200
+    page.evaluate(compared, 30); assert page.evaluate(ask) == 'no answer'
+    page.goto('about:blank'); page.goto(host.url + '#rafina'); ready(page, False); assert page.locator('#kept-line').is_visible() and page.evaluate(ask) == 200      # opened again, it is the copy, with its date
+
 def test_other_pages_are_not_kept_and_say_so(host, phone):
     page = phone(); keep(page); page.goto(host.url + 'compare'); assert page.locator('main:visible h1').count() == 1
     host.down = True; page.goto(host.url + 'compare'); assert says('none') in page.inner_text('body') and says('none', 'el') in page.inner_text('body')
