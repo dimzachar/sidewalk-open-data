@@ -7,7 +7,8 @@ counts only the sidewalks and says that schools, health services and bus stops h
 
 school      amenity=school or kindergarten
 health      amenity=hospital, clinic or nursing_home, healthcare=hospital, clinic or centre, and homes and day centres for people who need care.
-            Doctors' offices and pharmacies are left out. OpenStreetMap often maps a private practice as a clinic, so a few of those are in it
+            Doctors' offices and pharmacies are left out. OpenStreetMap often maps a private practice as a clinic, so a few of those are in it.
+            Add the ones of one doctor to PRACTICES in build_health.py: the site then leaves them out, and they stay in the file
 bus_stop    highway=bus_stop or amenity=bus_station
 
 Only places within 150 m of a stretch with a sidewalk width are kept. A school drawn as an area keeps its outline, because the distance is to its edge.

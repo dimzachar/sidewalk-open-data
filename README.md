@@ -184,7 +184,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 
 `scripts/build_health.py` writes [`/health`](https://sidewalk-map.q2wz0v.workers.dev/health) with the rules of `/schools`, for hospitals, health centres, diagnostic centres, care homes and day centres.
 
-- OpenStreetMap maps some practices of one doctor as a clinic. `PRACTICES` in the script leaves those out by their OpenStreetMap id. Look at the health services of a new town and add its practices there.
+- OpenStreetMap maps some practices of one doctor as a clinic. `PRACTICES` in the script leaves those out by their OpenStreetMap id. Look at the health services of a new town and add its practices there. "Fix first" does not count them either. They stay in `data/places/`.
 
 ## Reading another study
 
