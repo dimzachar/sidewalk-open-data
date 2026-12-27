@@ -4,7 +4,7 @@ import json, re, shutil
 from collections import defaultdict
 from pathlib import Path
 import pytest
-import town_files
+import build_health, town_files
 from pyproj import Transformer
 from shapely import STRtree, transform
 from shapely.geometry import LineString, Point, Polygon
@@ -34,7 +34,7 @@ def need(p):
     return 0 if 0 in known else min(known) if len(known) == 2 else None
 
 def ranking(town, district=None, near_m=150):
-    places = load(f'places/{town}.json')['places']; names = load(f'{town}-names.json') if 'names' in TOWNS[town] else {}
+    places = build_health.without_practices(load(f'places/{town}.json')['places']); names = load(f'{town}-names.json') if 'names' in TOWNS[town] else {}
     shapes = [metres(Polygon(o['outline']) if 'outline' in o else Point(o['xy'])) for o in places]; tree = STRtree(shapes)
     streets = defaultdict(list)
     for f in load(f'{town}.geojson')['features']:
@@ -49,7 +49,7 @@ def opened(page, town):
     choose(page, town); page.wait_for_function("t => location.hash.startsWith('#' + t)", arg=town); ready(page)
     page.click('#m-fix'); page.wait_for_selector('#rank .rk'); return page
 
-@pytest.mark.parametrize('town, district', [('athens', '1'), ('lamia', None), ('thessaloniki', None), ('chania', None), ('piraeus', None), ('rafina', None), ('lykovrysi-pefki', None), ('dafni-ymittos', None), ('florina', None), ('serres', None)])
+@pytest.mark.parametrize('town, district', [('athens', '1'), ('lamia', None), ('thessaloniki', None), ('chania', None), ('piraeus', None), ('rafina', None), ('lykovrysi-pefki', None), ('dafni-ymittos', None), ('florina', None), ('serres', None), ('elefsina', None)])
 def test_the_list_is_what_the_data_gives(visit, town, district):
     page = opened(ready(visit()), town); (least, want, most) = (ranking(town, district, m) for m in (149.8, 150, 150.2))
     if page.locator('#more').count(): page.click('#more')
@@ -92,6 +92,15 @@ def test_every_town_with_sidewalk_widths_has_the_view_even_before_its_places_are
     assert all('fix' in t['views'] for n, t in TOWNS.items() if 'walk' in t['views']) and not [n for n, t in TOWNS.items() if 'walk' not in t['views'] and 'fix' in t['views']]
     shutil.copytree(ROOT / 'data/towns', tmp_path / 'towns'); t = town_files.towns(tmp_path)['lamia']
     assert 'fix' in t['views'] and 'places' not in t
+
+def test_the_practice_of_one_doctor_is_left_out_and_nothing_else():
+    left = set()
+    for n in WALKED:
+        if 'places' not in TOWNS[n]: continue
+        data, page = load(f'places/{n}.json'), json.loads((ROOT / f"_site/{TOWNS[n]['places']}.json").read_text(encoding='utf8'))
+        gone = [o for o in data['places'] if o not in page['places']]; left |= {o['osm'] for o in gone}
+        assert page['read_on'] == data['read_on'] and len(page['places']) + len(gone) == len(data['places'])
+    assert left == set(build_health.PRACTICES)
 
 def test_the_view_works_without_places(visit):
     page = ready(visit()); page.evaluate('delete TOWNS.lamia.places'); opened(page, 'lamia')
