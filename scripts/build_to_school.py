@@ -14,10 +14,10 @@ import near_ramps
 REACH = 100      # as in site/route.js
 UNNAMED = 'School or kindergarten'      # what the older file of Agios Nikolaos and Elounda calls one without a name
 
-def schools(places, streets):
-    """places and streets as in the data files."""
+def schools(places, streets, kind='school'):
+    """places and streets as in the data files. kind: "health" gives the health services in the same way, for build_homes.py."""
     lines = [near_ramps.metres(LineString(x['geometry']['coordinates'])) for x in streets]; tree = STRtree(lines); out = []
-    for o, ground in near_ramps.sites([{'osm': None, **p, 'name': None if p['name'] == UNNAMED else p['name']} for p in places], 'school'):
+    for o, ground in near_ramps.sites([{'osm': None, **p, 'name': None if p['name'] in (UNNAMED, 'Health service') else p['name']} for p in places], kind):
         at = near_ramps.metres(Point(o['xy']))
         if at.distance(lines[tree.nearest(at)]) >= REACH - 1:
             street = lines[tree.nearest(ground)]

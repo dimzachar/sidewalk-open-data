@@ -186,5 +186,5 @@ const Towns = (() => {
     label();
     return { label, close, start: () => show(true), relabel() { label(); if (map) { zoomer(); if (!$('greece').hidden) draw(); } } };
   }
-  return { matches, spot, groups, panel };
+  return { matches, spot, groups, panel, plain, sound, words };
 })();

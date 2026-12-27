@@ -12,6 +12,7 @@ import for_engines
 from address import GOOGLE, SITE
 from shapely.geometry import LineString
 import build_districts
+import build_homes
 import city_lists, city_streets
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -84,6 +85,7 @@ own={k for x in about.values() for k in x['text']}|{k for x in fetched.values() 
 features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for k in {**f['text'],**x}}
 own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
 own|={k for k in T if k.startswith('health.') and k!='health.link'}       # these are only on the page /health
+own|={k for k in T if k.startswith('homes.') and k!='homes.link'}       # these are only on the page /homes
 own|={k for k in T if k.startswith(('stops.','schools.')) and k not in('stops.link','schools.link')}       # these are only on the pages /stops and /schools
 with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=re.sub(r'(?m)^ *//.*\n','',i.read().split('*/\n',1)[1])      # without its explanations, because every visitor downloads it
 assert loader.count('__FEATURES__')==1
@@ -156,6 +158,7 @@ side_by_side.run(
     places=[lambda:build_places.build(DATA,OUT,towns),        # the schools and health services that the search box finds by name
             lambda:build_compare.build(DATA,PAGE,OUT)],        # the page that ranks the towns that can be compared
     neighbourhoods=[lambda:build_neighbourhoods.build(DATA,OUT,towns,T),        # the neighbourhoods that the search box finds by name
+                    lambda:build_homes.build(DATA,PAGE,OUT),        # the page that compares two homes, which starts from those neighbourhoods
                     lambda:build_area_pages.build(DATA,PAGE,OUT,SITE,T,preview,pictures)],     # an address and a picture for each of them, to send to people
     others=[lambda:build_legal.build(DATA,PAGE,OUT),        # the terms, the privacy page and llms.txt
             lambda:build_coverage.build(DATA,PAGE,OUT),       # the page that says which towns are here, and why the others are not
