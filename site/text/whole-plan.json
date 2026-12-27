@@ -23,6 +23,7 @@
   "whole-plan.here": {"en": "Shown in the card", "el": "Φαίνεται στην καρτέλα"},
   "whole-plan.gap": {"en": "{n} m further on. What lies between does not carry this name in the data.", "el": "{n} μ. πιο πέρα. Ό,τι βρίσκεται ανάμεσα δεν έχει αυτό το όνομα στα δεδομένα."},
   "whole-plan.method": {"en": "Neighbouring stretches with the same colour on the map share a row. The widths were measured between the two sides of the street in the plan.", "el": "Γειτονικά τμήματα με το ίδιο χρώμα στον χάρτη μοιράζονται μία γραμμή. Τα πλάτη μετρήθηκαν ανάμεσα στις δύο πλευρές του δρόμου στο σχέδιο."},
+  "whole-plan.written": {"en": "Neighbouring stretches with the same colour on the map share a row. The widths are those that the municipality’s map writes for each street of the plan.", "el": "Γειτονικά τμήματα με το ίδιο χρώμα στον χάρτη μοιράζονται μία γραμμή. Τα πλάτη είναι αυτά που γράφει ο χάρτης του δήμου για κάθε δρόμο του σχεδίου."},
   "whole-plan.divided": {"en": "The two directions of a divided road are separate lines, and the length counts both.", "el": "Οι δύο κατευθύνσεις ενός διπλού δρόμου είναι ξεχωριστές γραμμές, και το μήκος μετρά και τις δύο."},
   "whole-plan.elsewhere": {"en": "More streets with this name lie over 300 m away. They are taken for other streets and are not in the list.", "el": "Υπάρχουν κι άλλοι δρόμοι με αυτό το όνομα σε απόσταση πάνω από 300 μ. Θεωρούνται διαφορετικοί δρόμοι και δεν είναι στη λίστα."}
 }

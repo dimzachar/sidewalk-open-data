@@ -14,7 +14,7 @@ WIDTH, GAP = 'city_plan_street_width_m', 300
 streets = lambda town: json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']
 on_foot = lambda p: bool(p.get('survey_pedestrian_street')) or p['road_class'] in ('pedestrian', 'steps')
 
-def expected(town):
+def expected(town, WIDTH=WIDTH):
     """For each stretch of a named street: [metres of its street, its smallest and largest planned width, metres without one, whether the name is elsewhere too]."""
     by, out = defaultdict(list), {}
     for f in streets(town):
@@ -40,7 +40,7 @@ EVERY = '''async town => {
   }
   return out; }'''
 
-@pytest.mark.parametrize('town', ['patras', 'penteli', 'syros-ermoupoli', 'keratsini-drapetsona'])
+@pytest.mark.parametrize('town', ['patras', 'penteli', 'syros-ermoupoli', 'keratsini-drapetsona', 'voula'])
 def test_every_street_is_what_the_data_gives(visit, town):
     page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
@@ -55,9 +55,14 @@ def test_every_town_has_planned_widths_and_none_of_today(town):
     assert WIDTH in filled and not [key for key in filled if key.startswith('survey')]
 
 def test_every_text_with_a_width_says_that_it_is_planned():
-    for key in ('street', 'planned', 'range', 'same', 'nothing', 'blank', 'below', 'width', 'unknown', 'narrowest', 'method'):
+    for key in ('street', 'planned', 'range', 'same', 'nothing', 'blank', 'below', 'width', 'unknown', 'narrowest', 'method', 'written'):
         said = TEXT[f'whole-plan.{key}']
-        assert 'plan' in said['en'].lower() and re.search('σχέδι|προβλεπ|προβλέπ', said['el'].lower()), key
+        assert 'plan' in said['en'].lower() and re.search('σχέδι|σχεδί|προβλεπ|προβλέπ', said['el'].lower()), key
+
+def test_every_text_is_used_and_every_text_asked_for_exists():
+    script = (ROOT / 'site/features/whole-plan.js').read_text(encoding='utf8'); keys = {k.split('.')[1] for k in TEXT}
+    assert keys - {'street'} == {k for k in keys if f'${{name}}.{k}`' in script or f"'{k}'" in script} - {'street'}
+    assert set(re.findall(r'\$\{name\}\.(\w+)`', script)) <= keys
 
 def opened(page, street):
     find(page, street); page.click('#feature-street-whole-plan summary'); page.wait_for_selector('#feature-street-whole-plan .rk'); return page.locator('#feature-street-whole-plan')
@@ -104,6 +109,22 @@ def test_a_street_that_is_looked_up_opens_where_the_plan_is_narrowest(visit, tow
         if got[name]: p = next(p for p in mine if p['id'] == got[name]); assert p[WIDTH] == want[p['id']][1], name
         else: assert len(mine) == 1 or any(want[p['id']][1] is None for p in mine), name
 
-def test_corfu_whose_widths_no_plan_sets_has_no_such_line(visit):
-    name = next(f['properties']['street_name'] for f in streets('corfu') if f['properties']['street_name'])
-    page = ready(visit(town='corfu'), False); find(page, name); assert page.locator('#named').count() == 0 and not page.problems
+def test_corfu_speaks_of_property_lines_and_never_of_a_plan(visit):
+    lines = json.loads((ROOT / 'site/text/whole-lines.json').read_text(encoding='utf8')); assert {k.split('.')[1] for k in lines} == {k.split('.')[1] for k in TEXT} - {'written'}
+    assert not any(re.search('plan|σχέδι|σχεδί|προβλεπ|προβλέπ', t.lower()) for v in lines.values() for t in v.values())
+    by = defaultdict(list)
+    for f in streets('corfu'):
+        p = f['properties']
+        if p['street_name']: by[p['street_name']].append(p)
+    want = expected('corfu', 'property_line_street_width_m'); name, on = max(((n, v) for n, v in by.items() if want[v[0]['id']][1] and want[v[0]['id']][1] < want[v[0]['id']][2] and not want[v[0]['id']][4]), key=lambda x: want[x[1][0]['id']][0])
+    metres, low, high, *_ = want[on[0]['id']]
+    for locale, words, dot in (('en-GB', 'Between property lines it is', '.'), ('el-GR', 'Ανάμεσα στις ιδιοκτησίες έχει πλάτος', ',')):
+        page = ready(visit(390, 844, town='corfu', locale=locale), False); find(page, name); top = page.inner_text('#named'); w = f'{low:.1f}–{high:.1f}'.replace('.', dot)
+        assert words in top and w in top and str(round(metres)) in top and f'{low:.1f}'.replace('.', dot) in page.inner_text('#card dl')
+        page.click('#feature-street-whole-lines summary'); page.locator('#feature-street-whole-lines .rk').first.wait_for(); assert page.locator('#feature-street-whole-plan').is_hidden()
+        assert w not in page.inner_text('#feature-street-whole-lines > div > p') and page.evaluate('document.documentElement.scrollWidth <= innerWidth') and not page.problems
+
+def test_a_width_that_the_municipality_writes_is_not_called_measured(visit):
+    for town, key in (('voula', 'written'), ('patras', 'method')):
+        page = ready(visit(town=town), False); find(page, next(f['properties']['street_name'] for f in streets(town) if f['properties']['street_name'] and f['properties'][WIDTH]))
+        page.click('#feature-street-whole-plan summary'); page.locator('#feature-street-whole-plan .rk').first.wait_for(); assert TEXT[f'whole-plan.{key}']['en'] in page.inner_text('#feature-street-whole-plan') and not page.problems

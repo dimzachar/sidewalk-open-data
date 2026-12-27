@@ -55,10 +55,10 @@ def width(p, side):
 
 def widths(p): return [p['survey_sidewalk_narrower_m'], p['survey_sidewalk_wider_m']] if p.get('survey_sidewalk_wider_m') is not None else [width(p, 'left'), width(p, 'right')]
 
-@pytest.mark.parametrize('town', ['chania', 'lykovrysi-pefki', 'larissa', 'dafni-ymittos'])
+@pytest.mark.parametrize('town', ['chania', 'lykovrysi-pefki', 'larissa', 'dafni-ymittos', 'irakleio'])
 def test_other_towns_are_judged_at_a_metre_and_a_half(visit, town):
     rows = [f['properties'] for f in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']]
-    read = [p for p in rows if p['road_class'] not in ('pedestrian', 'steps') and not p['survey_pedestrian_street'] and (p['survey_road_width_m'] or 0) >= 8 and None not in widths(p)]
+    read = [p for p in rows if p['road_class'] not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street') and (p['survey_road_width_m'] or 0) >= 8 and None not in widths(p)]
     thin = [p for p in read if max(widths(p)) < 1.5]; want = defaultdict(float)
     for p in thin: want[p['street_name']] += p['length_m']
     want.pop(None, None); assert len(want) >= 5

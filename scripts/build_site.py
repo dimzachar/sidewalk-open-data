@@ -74,6 +74,7 @@ def alone(starts,part='',script=None):
 fetched={'later-walk':{'html':parts['walk'],'text':alone('route.',parts['walk'],'route.js')},'about-crete':{'about':'crete','html':parts['crete'],'text':alone('pub.',parts['crete'])},'later-picture':{'text':alone('sharing.',script='picture.js')}}
 for n,x in fetched.items():save(n+'.json',x)
 head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
+script=re.sub(r'(?m)^ *//.*\n','',script)      # without the lines that only explain it, because every visitor downloads it
 def worded(lang):
     """The page before its scripts, with its texts in one language."""
     x=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]][lang],head)
