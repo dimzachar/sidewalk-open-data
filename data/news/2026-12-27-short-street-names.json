@@ -1,0 +1,6 @@
+{
+ "kind": "feature",
+ "page": ".",
+ "en": "The search now understands short street names: “Eleftheriou Venizelou” also finds a street written “Ελ. Βενιζέλου”, and “Ag. Dimitriou” finds Αγίου Δημητρίου.",
+ "el": "Η αναζήτηση καταλαβαίνει πια τις συντομογραφίες: το «Ελευθερίου Βενιζέλου» βρίσκει και δρόμο γραμμένο «Ελ. Βενιζέλου», και το «Αγ. Δημητρίου» την Αγίου Δημητρίου."
+}
