@@ -52,6 +52,13 @@ def probe(visit, folder):
     def go(**how):
         page = visit(**how); page.asked = []; page.broken = False
         (head, texts) = town_files.features(ROOT / 'data', folder)['probe']
+        only = head.pop('towns', None)      # the build tells it to the towns themselves
+        if only: head['only'] = 1
+        def entry(route):
+            x = json.loads((SITE / re.search(r'about-[\w-]+\.json', route.request.url)[0]).read_text(encoding='utf8'))
+            for n, t in x['towns'].items(): t['only'] = ['probe'] if only and n in only else []
+            route.fulfill(json=x)
+        page.route('**/about-*.json', entry)
         loader = (ROOT / 'site/features.js').read_text(encoding='utf8').replace('__FEATURES__', json.dumps({'probe': head}))
         def answer(route):
             name = re.search(r'features/([\w.]+)', route.request.url)[1]; page.asked.append(name)

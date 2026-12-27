@@ -73,6 +73,38 @@ def towns(data):
         return {**m, 'views': [*m['views'][:after], 'fix', *m['views'][after:]], **({'places': m['file'] + '-places'} if os.path.exists(f'{data}/{found}.json') else {}), **({'links': m['file'] + '-links'} if os.path.exists(f"{data}/links/{m['file']}.geojson") else {})}
     return {town: page(town, t['map']) for town, t in files(data).items()}
 
+def every_town(data, texts):
+    """all-towns.json: what the search and the map of Greece need of all towns, which is their names, those of their parts, where their mark goes and what kind of widths they have.
+    The mark is where the map of the town starts, or the middle of its parts."""
+    def at(t):
+        c = [p[0] for p in t['parts'].values()] if 'parts' in t else [t['start'][0]]
+        return [round(sum(p[i] for p in c) / len(c), 4) for i in (0, 1)]
+    T = towns(data)
+    return {'towns': {n: {'at': at(t), 'widths': 'today' if shows(t) == 'roads' else shows(t)} for n, t in T.items()},
+            'text': {k: v for k, v in texts.items() if k.startswith(('area.', 'part.'))}}
+
+def known_at_once(data):
+    """What the page itself says of each town, as JavaScript: only which files to fetch. Those of nearly every town have its name, so such a town costs no more than its name.
+    "walk" says whether the scripts for sidewalk widths are among them. A star after the name says that they are not."""
+    plain = lambda n: {'file': n, 'download': n, 'about': n}
+    T = towns(data); walk = {n: 'walk' in t['views'] for n, t in T.items()}
+    own = {n: {k: t[k] for k in ('file', 'download', 'about', 'names', 'parts') if k in t} for n, t in T.items()}
+    odd = {n: t for n, t in own.items() if {**t, 'about': n} != plain(n)}
+    return f"Object.assign(Object.fromEntries('{' '.join(n + '*' * (not walk[n]) for n in own)}'.split(' ').map(s=>{{const n=s.replace('*','');return[n,{{file:n,download:n,about:n,walk:n===s}}]}})),{json.dumps({n: {**t, 'walk': walk[n]} for n, t in odd.items()}, separators=(',', ':'))})"
+
+def with_entries(data, about, only, texts):
+    """Adds to the texts that come with a town what the page must know of it: its entry, its name, its sources and, for Agios Nikolaos and Elounda, which share one file, the widths found in text sources.
+    only: {feature: the towns it is for}, for the features that name their towns."""
+    F, T, shared = files(data), towns(data), _json(f'{data}/published_widths.json')
+    for name, x in about.items():
+        here = [name] if name in T else [n for n in T if 'file' not in T[n]]
+        x['towns'] = {n: {**T[n], **({'only': own} if (own := [f for f, towns_of in only.items() if n in towns_of]) else {})} for n in here}
+        x['text'].update({f'area.{n}': texts[f'area.{n}'] for n in here})
+        x['sources'] = {k: v for n in here for k, v in F[n].get('sources', {}).items()}
+        if name not in T: x['sources'].update(shared['sources']); x['widths'] = shared['widths']
+        lost = [n for n in here for k in ('source', 'road_source') if k in T[n] and T[n][k] not in x['sources']]
+        if lost: sys.exit(f'data/towns/{lost[0]}.json names a source that it does not have.')
+
 def published(data):
     """The figures found in text sources, with the documents of every town."""
     shared = _json(f'{data}/published_widths.json')

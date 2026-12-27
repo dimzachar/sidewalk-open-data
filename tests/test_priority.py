@@ -104,7 +104,8 @@ def test_the_practice_of_one_doctor_is_left_out_and_nothing_else():
     assert left == set(build_health.PRACTICES) - others
 
 def test_the_view_works_without_places(visit):
-    page = ready(visit()); page.evaluate('delete TOWNS.lamia.places'); opened(page, 'lamia')
+    page = ready(visit()); about = json.loads((ROOT / '_site/about-lamia.json').read_text(encoding='utf8')); del about['towns']['lamia']['places']
+    page.route('**/about-lamia.json', lambda r: r.fulfill(json=about)); opened(page, 'lamia')
     assert 'have not been looked up' in page.inner_text('#fix-notes') and page.locator('#r-school').is_hidden() and 'near' not in page.inner_text('#rank').lower()
     assert not page.problems
 

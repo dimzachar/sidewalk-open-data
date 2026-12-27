@@ -105,7 +105,9 @@ Scripts that only towns with a file of their own need, `priority.js` and `brief.
 - `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
 - `site/names.js` writes the street names, on a canvas of its own above the streets. Their canvas goes on the map after the streets are drawn, because on a phone it would hold them up by a tenth of a second. They are placed again only when the map stops moving, or when the streets, the colours or the language change. A name is written as the data has it, and on the English page in Latin letters by ELOT 743 (`site/latin.js`). The card and the search list show both there, and the other lists only the Latin letters, with the Greek name when a mouse points at them. A list writes a street with `spell(name)`, which gives HTML. Larissa's capitals stay in Greek, because small letters would need accents that the source does not have.
-- The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
+- What the page must know of a town comes with it in `about-<town>.json`: its entry in `TOWNS`, its texts, its sources and the features that name it in `towns`. Until then the page knows only which files to fetch, so `town(a).views` is empty for a town that nobody has opened. Call `await know(a)` first in code that looks at one.
+- `all-towns.json` has the names of all towns and of their parts, where they lie and what kind of widths they have. It comes with the map of Greece, and otherwise after the town that is opened. Code that needs the name of another town calls `await everyTown()` first.
+- Nothing else may grow with the number of towns. `tests/test_speed.py` tries it with all 332 municipalities.
 - Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
 - In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.
 - A town with too many streets for one file gets `parts`, as Athens has.
@@ -115,7 +117,7 @@ Scripts that only towns with a file of their own need, `priority.js` and `brief.
 A town is a few files of its own. The site's shared files stay as they are, so several towns can be added at the same time.
 
 1. `data/<town>.csv` and `data/<town>.geojson`, written by a script in `scripts/`.
-2. `data/towns/<town>.json`. The start of `scripts/town_files.py` explains each part. The build joins these files into the page, its title and description, the town search, the map of Greece, the open dataset and the nightly checks. It stops when a part is missing or a key is there twice.
+2. `data/towns/<town>.json`. The start of `scripts/town_files.py` explains each part. The build joins these files into the site: what the page needs of the town, its title and description, the town search, the map of Greece, the open dataset and the nightly checks. It stops when a part is missing or a key is there twice.
 3. `docs/towns/<town>.md`: the source, what the columns mean, what was checked, what is missing, and the terms.
 4. `tests/test_<town>.py`, with a source test for every width column. A town with [planned widths only](docs/planned-widths.md) has no test of its own: it gets a line in `TOWNS` of `scripts/build_city_plan.py` and in `tests/test_city_plan.py`.
 

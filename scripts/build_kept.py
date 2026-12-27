@@ -16,7 +16,7 @@ import gzip, hashlib, html, json, os, re, sys
 import town_files
 from address import BEFORE, SITE
 
-SHARED = ('published_widths.json', 'greece.json', 'lists.json', 'later-walk.json', 'later-council.json', 'later-poster.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json', 'letter-to.json')
+SHARED = ('all-towns.json', 'published_widths.json', 'greece.json', 'lists.json', 'later-walk.json', 'later-council.json', 'later-poster.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json', 'letter-to.json')
 CRETE = ('segments.json', 'about-crete.json', 'places.json', 'access.geojson', 'footpaths.geojson', 'base.json')      # Agios Nikolaos and Elounda
 NOT_KEPT = ('sw.js', 'sw-off.js', 'embed.js', 'homes.js', 'pick.js', 'duel.js', 'my-street.js', 'picture.js')      # scripts of other pages, or of what needs a connection anyway
 

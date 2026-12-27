@@ -30,8 +30,42 @@ def asked(page, link=''):
 
 def test_the_first_visit_stays_small(visit):
     names = asked(visit(town='')); data = [n for n in names if n.endswith('json')]; page = [n for n in names if n not in data + letters(names)]
-    assert sorted(data) == ['greece.json', 'published_widths.json'], 'no town is fetched before one is chosen'
+    assert sorted(data) == ['all-towns.json', 'greece.json'], 'no town is fetched before one is chosen'
     assert sum(size(n) for n in page) <= PAGE and sum(size(n) for n in data) <= START and sum(map(size, letters(names))) <= LETTERS, {n: round(size(n), 1) for n in names}
+
+def test_there_is_room_for_every_municipality_of_greece():
+    """Each new town makes the first download longer. With all 332 municipalities on the map it still has to fit, so what grows with the towns belongs in the files of a town."""
+    ALL, KEPT = 332, 2.5      # KEPT: kilobytes that all the towns still to come may add to the page itself
+    real = town_files.municipalities(ROOT / 'data'); more = {f'{n}-{i}' if i else n: names for i in range(4) for n, names in real.items()}
+    more = {n: more[n] for n in [n for n in more if n not in TOWNS][:ALL - len(TOWNS)]}; assert len(more) + len(TOWNS) == ALL
+    html, known = (SITE / 'index.html').read_text(encoding='utf8'), ' '.join(n + '*' * ('walk' not in t['views']) for n, t in TOWNS.items()); assert html.count(f"'{known}'") == 1
+    packed = lambda s: len(gzip.compress(s.encode(), 6)) / 1000
+    assert packed(html.replace(known, known + ' ' + '* '.join(more) + '*')) - packed(html) <= KEPT
+    every = json.loads((SITE / 'all-towns.json').read_text(encoding='utf8')); assert set(every['towns']) == set(TOWNS)
+    for i, (n, (en, el)) in enumerate(more.items()):
+        every['towns'][n] = {'at': [35 + i * 7919 % 60000 / 10000, 20 + i * 6101 % 80000 / 10000], 'widths': 'planned'}; every['text'][f'area.{n}'] = {'en': en, 'el': el}
+    assert packed(json.dumps(every, ensure_ascii=False, separators=(',', ':'))) + size('greece.json') <= START
+
+def test_the_page_itself_says_of_a_town_only_which_files_to_fetch(visit):
+    page = visit(town=''); names = asked(page); here = page.evaluate('TOWNS')
+    assert list(here) == list(TOWNS) and {k for t in here.values() for k in t} <= {'file', 'download', 'about', 'names', 'parts', 'walk'} and not [n for n in names if n.startswith('about-')]
+    for n, t in TOWNS.items(): assert {k: here[n].get(k) for k in ('file', 'download', 'names', 'parts')} == {k: json.loads(json.dumps(t.get(k))) for k in ('file', 'download', 'names', 'parts')}, n
+    assert {n: t['walk'] for n, t in here.items()} == {n: 'walk' in t['views'] for n, t in TOWNS.items()}, 'or the scripts of a town come late or in vain'
+    choose(page, 'lamia'); page.wait_for_function("document.getElementById('town').dataset.town === 'lamia'"); ready(page, False)
+    assert page.evaluate('TOWNS.lamia.views') == TOWNS['lamia']['views'] and page.evaluate('TOWNS.athens.views') is None and not page.problems
+
+def test_the_names_of_the_towns_can_fail_and_come_the_next_time(visit):
+    page = ready(visit(block='all-towns.json'), False); page.click('#town')
+    page.wait_for_function("document.getElementById('town-none').textContent.includes('did not load')"); assert page.locator('#town-list').is_hidden()
+    page.unroute_all(); page.click('#ttl'); page.click('#town'); page.locator('#a-lamia').wait_for(); page.click('#a-lamia')
+    page.wait_for_function("document.getElementById('town').dataset.town === 'lamia'"); ready(page, False)
+
+def test_a_search_before_the_names_of_the_towns_are_there_waits_for_them(visit):
+    held = []; page = visit(town=''); page.goto('about:blank'); page.route('**/all-towns.json', held.append); page.goto(page.site + '#agios-nikolaos'); ready(page, False)
+    page.fill('#town', 'λαμ'); page.wait_for_function("document.getElementById('town-none').textContent"); assert page.locator('#town-list').is_hidden()
+    page.press('#town', 'Enter'); page.wait_for_timeout(300); assert page.get_attribute('#town', 'data-town') == 'agios-nikolaos'
+    for r in held: r.continue_()
+    page.wait_for_function("document.getElementById('town').dataset.town === 'lamia'"); ready(page, False); assert not page.problems
 
 def test_texts_of_scripts_that_come_later_are_not_in_the_first_download(visit):
     page = visit(town=''); names = asked(page); here = set(page.evaluate('Object.keys(TEXT)'))
@@ -45,18 +79,18 @@ def test_a_print_button_that_cannot_load_says_so_and_works_the_next_time(visit):
     page.unroute('**/report.js', broken); page.click('#sum-print'); page.wait_for_function('window.asked === 1')
 
 def test_a_visit_to_one_town_stays_small(visit):
-    names = asked(visit(), '#agios-nikolaos'); town = [n for n in names if n.endswith(('json')) and n != 'base.json']; page = [n for n in names if n not in town + letters(names) and n != 'base.json']
-    assert 'segments.json' in town and 'vendor/leaflet/leaflet.js' in page and names[-1] == 'base.json'        # the streets go before the buildings
+    LATE = ['base.json', 'all-towns.json']; names = asked(visit(), '#agios-nikolaos'); town = [n for n in names if n.endswith('json') and n not in LATE]; page = [n for n in names if n not in town + letters(names) + LATE]
+    assert 'segments.json' in town and 'vendor/leaflet/leaflet.js' in page and sorted(names[-2:]) == sorted(LATE)        # the streets go before the buildings and the names of all towns
     sizes = {n: round(size(n), 1) for n in names}
     assert sum(size(n) for n in page) <= PAGE, f'load something later, when the visitor asks for it: {sizes}'
     assert sum(size(n) for n in town) <= HOME, sizes
-    assert size('base.json') <= REST
+    assert sum(map(size, LATE)) <= REST, sizes
 
 @pytest.mark.parametrize('town', [t for t in TOWNS if 'file' in TOWNS[t]])
 def test_no_town_is_too_big_for_a_phone(town):
     t = TOWNS[town]
     for part in t.get('parts') or ['']:
-        names = [t['file'] + (f'-{part}' if part else '') + '.json', f'about-{town}.json', 'published_widths.json']
+        names = [t['file'] + (f'-{part}' if part else '') + '.json', f'about-{town}.json']
         assert sum(map(size, names)) <= TOWN, f'{town} {part}: split the town into "parts", as in data/towns/athens.json'
 
 def test_a_link_to_a_town_fetches_only_that_town(visit):

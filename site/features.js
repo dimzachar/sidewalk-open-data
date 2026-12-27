@@ -33,7 +33,8 @@
      tight       whether a width class is "none" or ends at 1.5 m or less
      marks       a Leaflet layer for what the feature draws. It is emptied before each call and when the fold-out is closed */
 const Features = (() => {
-  // {name: {on, view, towns, text}}, with the titles in text. scripts/build_site.py puts it here
+  // {name: {on, view, only, text}}, with the titles in text. scripts/build_site.py puts it here, and with "only" the towns that a feature is for know it themselves:
+  // their entry in TOWNS lists it. A list of towns here would grow the first download with every town
   const all = __FEATURES__, files = {}, tries = {};
   for (const f of Object.values(all)) Object.assign(TEXT, f.text);
 
@@ -81,7 +82,7 @@ const Features = (() => {
       const { name, on, e, feature } = fold, at = now[on];
       fold.marks?.remove();
       e.querySelector('span').innerHTML = T(`${name}.${{ street: 'street', map: 'map' }[on] || 'title'}`, { name: at?.place?.name });
-      e.hidden = !at || (feature.towns && !feature.towns.includes(at.town)) || (feature.view && !towns[at.town].views.includes(feature.view)) || (feature.needs === 'narrow' && !narrow(at.street)) || (feature.needs === 'measured' && !measured(at.street)) || (feature.needs === 'offline' && !(navigator.serviceWorker && self.caches)) || false;
+      e.hidden = !at || (feature.only && !towns[at.town].only?.includes(name)) || (feature.view && !towns[at.town].views.includes(feature.view)) || (feature.needs === 'narrow' && !narrow(at.street)) || (feature.needs === 'measured' && !measured(at.street)) || (feature.needs === 'offline' && !(navigator.serviceWorker && self.caches)) || false;
       if (fold.b) { fold.b.innerHTML = T(`${name}.map`); fold.b.hidden = e.hidden; if (e.hidden) e.open = false; }
       // a box and marks of its own for each call: what an earlier one still adds is not on the page any more
       const box = document.createElement('div'), marks = (fold.marks = L.layerGroup());
@@ -110,7 +111,7 @@ const Features = (() => {
     return {
       counters, area,
       // the file of a feature with the page's tools, for what the page itself asks of it, or null in a town that the feature is not for. Its texts are there too
-      async use(name, town) { const { towns: only, view } = all[name]; if ((only && !only.includes(town)) || (view && !towns[town].views.includes(view))) return null; const file = await load(name, get); return { file, tools }; },
+      async use(name, town) { const { only, view } = all[name]; if ((only && !towns[town].only?.includes(name)) || (view && !towns[town].views.includes(view))) return null; const file = await load(name, get); return { file, tools }; },
       town(at) { for (const on of ['problem', 'map', 'town']) open(on, at); if (chosen?.settlement === at.town) street(chosen); },
       street(p) { chosen = p; street(p); },
       relabel: () => folds.forEach(fill),
