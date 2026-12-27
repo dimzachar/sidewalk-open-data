@@ -1,5 +1,6 @@
 """Write the page that says which towns are on the map and why the others are not, <out_dir>/coverage.html,
-and the names of those that are not, <out_dir>/missing-towns.json, so that the search box can say so (site/find.js).
+and the names of those that are not, with the reason in one sentence, <out_dir>/missing-towns.json, so that the search box
+can say so at once (site/find.js). /coverage#<id of a missing municipality> opens the page at that one.
 scripts/build_site.py runs it after the open dataset, so the page is right again with every build.
 
 The unit is the municipality. Those that were checked are in data/inventory/. A town on the map belongs to
@@ -73,15 +74,20 @@ def load(data, out):
 
 def build(data, page, out):
     places, towns, day = load(data, out)
-    with open(f'{out}/missing-towns.json', 'w', encoding='utf8') as f:
-        json.dump({town_files.municipality_id(m['name']['en']): [m['name']['en'], m['name']['el']] for m in places if m['reason']}, f, ensure_ascii=False, separators=(',', ':'))
     texts = town_files.texts(data, page)
+    with open(f'{out}/missing-towns.json', 'w', encoding='utf8') as f: json.dump(missing(texts, places), f, ensure_ascii=False, separators=(',', ':'))
     main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, places, towns, l, day)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/coverage.html', encoding='utf8') as f: template = page_folds.into(f.read())
     fill = {'TITLE': texts['coverage.title']['en'], 'DESCRIPTION': texts['coverage.lead']['en'], 'SITE': SITE, 'CONTENT': main,
             'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
     with open(f'{out}/coverage.html', 'w', encoding='utf8') as f:
         f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
+
+def missing(texts, places):
+    """What the search box needs: the names and the reason of each missing municipality, by id, and each reason in one sentence."""
+    gone = {town_files.municipality_id(m['name']['en']): m for m in places if m['reason']}
+    return {'names': {n: [m['name']['en'], m['name']['el']] for n, m in gone.items()}, 'reason': {n: m['reason'] for n, m in gone.items()},
+            'why': {r: [texts[f'coverage.{r}.short'][l] for l in ('en', 'el')] for r in REASONS}}
 
 def content(texts, places, towns, lang, day):
     esc = html.escape
@@ -99,7 +105,7 @@ def content(texts, places, towns, lang, day):
     def section(k, rows):
         head, title = f'<p>{esc(T(k + ".text"))}</p>', esc(T(k))
         whole = lambda body: f'<section data-group="{k}">' + fold(title, head + body, 3, f'<span class="n">{len(rows)}</span>') + '</section>'
-        if k in REASONS: return whole('<ul>' + ''.join(f'<li data-find="{find(m)}">{esc(m["name"][lang])}</li>' for m in rows) + '</ul>')
+        if k in REASONS: return whole('<ul>' + ''.join(f'<li data-find="{find(m)}" data-id="{town_files.municipality_id(m["name"]["en"])}">{esc(m["name"][lang])}</li>' for m in rows) + '</ul>')
         if k == 'planned': return whole('<ul>' + ''.join(f'<li data-find="{find(m)}">{", ".join(map(link, m["towns"]))}</li>' for m in rows) + '</ul>')
         return whole('<dl>' + ''.join(f'<div data-find="{find(m)}">' + ''.join(
             f'<dt>{link(n)}</dt><dd>{esc(towns[n]["coverage"][lang])} <span class="s">{esc(T("has"))} {esc(", ".join(T("has." + h) for h in towns[n]["has"]))}</span></dd>' for n in m['towns']) + '</div>' for m in rows) + '</dl>')

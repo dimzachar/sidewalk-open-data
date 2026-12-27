@@ -127,17 +127,21 @@ def test_the_list_fits_in_greek(visit, size):
     find(page, 'Φωκίωνος Νέγρη'); assert page.input_value('#part') == '6'
     assert not page.problems
 
-MISSING = load('missing-towns.json')
+GONE = load('missing-towns.json'); MISSING = GONE['names']
 
 @pytest.mark.parametrize('typed, town', [('Glyfada', 'glyfada'), ('Γλυφάδα', 'glyfada'), ('kifisia', 'kifisia'), ('Βέροια', 'veria'), ('Ioannina', 'ioannina'),
     ('Ermou Glyfada', 'glyfada'), ('Ερμού 10, Γλυφάδα', 'glyfada'), ('Glyfada 5', 'glyfada'), ('Ermou Nea Smyrni', 'nea-smyrni')])
 def test_a_town_that_is_not_on_the_map_is_said_before_the_streets(visit, typed, town):
     if town not in MISSING: pytest.skip(f'{town} is on the map now')
     for locale, n in (('en-GB', 0), ('el-GR', 1)):
-        page = ready(visit(360, 780, locale=locale)); look(page, typed); first = page.locator('#town-list li').first
+        page = ready(visit(360, 780, locale=locale)); page.route('**/api/miss', lambda r: r.fulfill(status=204))      # ten a minute are counted, and test_misses.py tests that
+        look(page, typed); first = page.locator('#town-list li').first
         assert first.get_attribute('data-missing') == town and first.get_attribute('aria-selected') == 'true' and MISSING[town][n] in first.inner_text()
+        assert GONE['why'][GONE['reason'][town]][n] in first.inner_text()      # the reason, without another page
         assert page.evaluate('document.documentElement.scrollWidth') <= 360 and (n == 0 or not english(page))
-    page.press('#town', 'Enter'); page.wait_for_url('**/coverage')      # and not a street in another town
+    page.press('#town', 'Enter'); page.wait_for_url(f'**/coverage#{town}')      # and not a street in another town
+    shown = page.locator('main:visible [data-find]:visible'); assert shown.count() == 1 and shown.inner_text() == MISSING[town][1]
+    assert page.locator('main:visible section:visible').get_attribute('data-group') == GONE['reason'][town]
     assert not page.problems
 
 def test_a_missing_town_does_not_hide_streets_or_towns_that_are_here(visit):

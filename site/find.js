@@ -35,7 +35,7 @@ const Find = (() => {
 
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
-    let index, having, loading, places, absent = {}, gone = {}, spots = [], areas = [];
+    let index, having, loading, places, absent = {}, reasons = {}, gone = {}, spots = [], areas = [];
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w)), kinds = new Set([...KIND, ...KIND.map(sound)]);
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return own.length ? own : all; };
     /** Which of the words that read() gives are cut short by a full stop, as in "Ελ. Βενιζέλου". A visitor may leave the full stop out, so with loose a short word counts too when another follows. */
@@ -43,8 +43,8 @@ const Find = (() => {
       const all = [...plain(s).matchAll(CUT)].map(([, w, dot]) => ({ w, dot })), own = all.filter(o => !EXTRA.has(o.w)), used = own.length ? own : all;
       return used.map(({ w, dot }, i) => !/\d/.test(w) && w.length <= LONGEST_CUT && (!!dot || (!!loose && i < used.length - 1 && w.length <= SHORT_FIRST)));
     };
-    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({})), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km }, towns, by, around]) => {
-      places = all; absent = towns;
+    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km }, towns, by, around]) => {
+      places = all; if (towns) absent = towns.names, reasons = towns;
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far]) => ({ place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: name.split(', ').map(n => words(plain(n)).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) })); // several names on the same grounds are one place
@@ -154,13 +154,13 @@ const Find = (() => {
       }
       return out.sort((a, b) => b.whole - a.whole || (b.town === here) - (a.town === here) || b.big - a.big || b.size - a.size);
     }
-    /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names}, or null when none or several have.
+    /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names, why}, or null when none or several have.
         Only whole words count: "Kifisia" is a town, and "Kifisias" a street that several towns have.
         When nothing was found, the town may also stand beside other words, as in "Ermou Glyfada". The longest name counts then. */
     function missing(typed, nothing) {
       const ways = [typed, typed.replace(/x/gi, 'h')].map(t => words(t).filter(w => !HOUSE.test(plain(w))).map(hear)).filter(q => q.length);
       const names = Object.keys(absent).flatMap(id => absent[id].map(n => ({ id, own: words(n).map(hear) })));
-      const only = fits => (new Set(fits.map(f => f.id)).size === 1 ? { id: fits[0].id, names: absent[fits[0].id] } : null);
+      const only = fits => (new Set(fits.map(f => f.id)).size === 1 ? { id: fits[0].id, names: absent[fits[0].id], why: reasons.why[reasons.reason[fits[0].id]] } : null); // names and why are in English and Greek
       const alone = names.filter(n => ways.some(q => q.every(w => n.own.includes(w))));
       if (alone.length || !nothing) return only(alone);
       const beside = names.filter(n => ways.some(q => n.own.every(w => q.includes(w)))), most = Math.max(...beside.map(n => n.own.length));
