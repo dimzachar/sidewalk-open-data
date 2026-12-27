@@ -23,23 +23,27 @@ def measure(rows):
         if widths == ['>2.0', '>2.0'] and 'poor' in [c for _, c in sides]: m['wide_poor'] += n
     return m
 
+def by_side(rows):
+    """The share as the map counts it, in percent: each side by itself, out of the sides that were read."""
+    sides = [(p['length_m'], w) for p in rows if not (p['survey_pedestrian_street'] or p['survey_steps']) for w in (p['survey_sidewalk_left_class_m'], p['survey_sidewalk_right_class_m']) if w]
+    return 100 * sum(n for n, w in sides if w in NARROW) / sum(n for n, _ in sides)
+
 def share(m): return 100 * m['narrow'] / m['read']
 
 def load(data):
-    with open(f'{data}/athens.geojson', encoding='utf8') as f: rows = [x['properties'] for x in json.load(f)['features']]
-    return {d: measure(p for p in rows if p['district'] == d) for d in sorted({p['district'] for p in rows})}
+    with open(f'{data}/athens.geojson', encoding='utf8') as f: return [x['properties'] for x in json.load(f)['features']]
 
 def build(data, page, out):
-    texts, districts = town_files.texts(data, page), load(data)
+    texts, rows = town_files.texts(data, page), load(data); districts = {d: measure(p for p in rows if p['district'] == d) for d in sorted({p['district'] for p in rows})}
     source = town_files.published(data)['sources']['athens']
-    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, districts, source, l)}</main>\n' for l in ('en', 'el'))
+    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, districts, round(by_side(rows)), source, l)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/compare.html', encoding='utf8') as f: template = page_folds.into(f.read()).replace('__SITE__/compare', '__SITE__/athens-districts')
     fill = {'TITLE': texts['districts.heading']['en'], 'DESCRIPTION': texts['districts.lead']['en'], 'SITE': build_compare.SITE, 'CONTENT': main,
             'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
     with open(f'{out}/athens-districts.html', 'w', encoding='utf8') as f:
         f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
 
-def content(texts, districts, source, lang):
+def content(texts, districts, sides, source, lang):
     esc = html.escape
     def T(key, **v): return esc(re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'districts.{key}'][lang]))
     km = lambda m: f'{m / 1000:.1f}'.replace('.', ',' if lang == 'el' else '.')
@@ -53,6 +57,6 @@ def content(texts, districts, source, lang):
         out.append(f'<li data-district="{d}"><details class="fold"><summary><span class="place">{place}</span><h2>{T("name", n=d)}</h2><b>{n}%</b><span class="bar" aria-hidden="true"><i class="under" style="width:{n}%"></i></span><span class="s">{esc(areas)}</span></summary><div>'
                    f'<p>{T("read", narrow=km(m["narrow"]), read=km(m["read"]), all=km(m["all"]), unknown=round(100 - 100 * m["read"] / m["all"]))}</p>'
                    f'<p class="s">{T("broken", narrow=km(m["narrow_poor"]), wide=km(m["wide_poor"]))}</p><p><a href="./#athens-{d}">{T("map")}</a></p></div></details></li>')
-    out.append('</ol>' + folds(fold(T('notes'), '<ul>' + ''.join(f'<li>{T("note." + k, n=build_compare.MARGIN)}</li>' for k in ('share', 'limit', 'clear', 'margin', 'date')) + '</ul>')))
+    out.append('</ol>' + folds(fold(T('notes'), '<ul>' + ''.join(f'<li>{T("note." + k, n=build_compare.MARGIN, sides=sides)}</li>' for k in ('share', 'sides', 'limit', 'clear', 'margin', 'date')) + '</ul>')))
     out.append(f'<p class="s">{T("source")} <a href="{esc(source["url"])}">{esc(source["title" if lang == "en" else "title_el"])}</a></p><p><a href="compare">{T("towns")}</a></p>')
     return '\n'.join(out)

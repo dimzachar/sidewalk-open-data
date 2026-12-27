@@ -62,7 +62,7 @@
     const town = /^[a-z-]+$/.exec(q.get('town'))?.[0], x = await get(`embed/${town}.json`), w = x[lang];
     const one = q.get('street') && /^-?[\d.]+,-?[\d.]+$/.test(q.get('at')) ? await street(town, x) : null, gone = q.get('street') && !one;
     if (one) {
-      const at = new URLSearchParams({ street: one.s.id, at: q.get('at') }); // the id of today, which can be another than on the day the code was copied
+      const at = new URLSearchParams({ lang, street: one.s.id, at: q.get('at') }); // the id of today, which can be another than on the day the code was copied
       if (/^\d+$/.test(q.get('part'))) at.set('part', q.get('part'));
       document.querySelector('h1').textContent = one.name; $('say').textContent = one.say;
       $('more').textContent = `${one.where}. ${one.labels.map(l => l.join(': ')).join('. ')}.`.replace(/\.\./g, '.');
@@ -70,7 +70,7 @@
     } else {
       document.querySelector('h1').textContent = w.name; $('figure').textContent = w.figure; $('say').textContent = w.say;
       if (gone && TEXT['sharing.gone']) $('more').textContent = T('sharing.gone');
-      $('from').textContent = `${w.note} ${w.credit}`; $('open').href = `./${town}`;
+      $('from').textContent = `${w.note} ${w.credit}`; $('open').href = `./${town}?lang=${lang}`;
     }
     const band = one ? one.plan : w.band;
     $('band').textContent = band; $('band').hidden = !band; document.body.classList.toggle('planned', !!band);

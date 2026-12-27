@@ -47,6 +47,10 @@
   "en": "The share is of the streets where the survey describes both sides, not of the whole district. Pedestrian streets and steps are left out.",
   "el": "Το ποσοστό αφορά τους δρόμους όπου η αποτύπωση περιγράφει και τις δύο πλευρές, όχι όλη την κοινότητα. Δεν περιλαμβάνονται πεζόδρομοι και σκάλες."
  },
+ "districts.note.sides": {
+  "en": "Here a street counts only when both of its sides are narrow. The map counts each side by itself, so its figure is higher: {sides}% in the whole municipality.",
+  "el": "Εδώ ένας δρόμος μετρά μόνο όταν είναι στενές και οι δύο πλευρές του. Ο χάρτης μετρά κάθε πλευρά χωριστά, γι’ αυτό το ποσοστό του είναι μεγαλύτερο: {sides}% σε όλο τον δήμο."
+ },
  "districts.note.limit": {
   "en": "The limit is 1 m because the survey sorts sidewalks as under 1 m, 1 to 2 m and over 2 m, judged by eye. It cannot be split at 1.5 m.",
   "el": "Το όριο είναι 1 μ. γιατί η αποτύπωση χωρίζει τα πεζοδρόμια σε κάτω από 1 μ., 1 έως 2 μ. και πάνω από 2 μ., με το μάτι. Δεν μπορεί να χωριστεί στο 1,5 μ."
