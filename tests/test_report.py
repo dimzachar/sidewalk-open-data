@@ -81,10 +81,10 @@ def test_a_section_without_data_is_left_out(visit, town, has, hasnt):
     assert not page.problems
 
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
-@pytest.mark.parametrize('half', [0, 1])
-def test_every_town_fits_on_four_pages_and_says_what_it_does_not_know(visit, locale, half):
+@pytest.mark.parametrize('part', [0, 1, 2])      # one visitor may ask only so often in a minute
+def test_every_town_fits_on_four_pages_and_says_what_it_does_not_know(visit, locale, part):
     page = ready(visit(locale=locale)); lang = locale[:2]
-    for town in list(TOWNS)[half::2]:
+    for town in list(TOWNS)[part::3]:
         choose(page, town); page.wait_for_function("t => document.getElementById('town').dataset.town === t && !document.getElementById('msg').dataset.t", arg=town)
         pdf = report(page); assert 1 <= len(pdf) <= 4, (town, len(pdf)); assert [round(v / 72 * 25.4) for v in pdf[0].rect[2:]] == [210, 297]
         paper = flat(page.evaluate("document.getElementById('paper').textContent")); assert not re.search(r'undefined|null|NaN|\{\w+\}|μ\.\.', paper), town

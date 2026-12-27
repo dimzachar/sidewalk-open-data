@@ -5,6 +5,7 @@
 // Starts fetching the town at once, while the rest of the page is still on its way. scripts/build_site.py puts the towns here.
 // LINK is the town in the address, or else the one this browser opened last. With neither, the page starts on the map of Greece.
 const TOWNS=__TOWNS__,early={},townIn=s=>{const m=/^#([a-z-]+?)(?:-(\d+))?(?:\/.*)?$/.exec(s);return m&&Object.hasOwn(TOWNS,m[1])?m:null};
+for(const n in TOWNS)if(!TOWNS[n].download)TOWNS[n]={file:n,download:n,about:n,...TOWNS[n]};
 const LINK=townIn(location.hash)||(()=>{try{return townIn('#'+localStorage.getItem('town'))}catch{}})()||[],atStart=on=>document.documentElement.classList.toggle('start',on);atStart(!LINK[1]);
 const partOf=(a,n)=>{const p=TOWNS[a].parts;return p?p[n]?n:Object.keys(p)[0]:null};
 // the files of a town, or of one part of it
