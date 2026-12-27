@@ -467,6 +467,15 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 - The time counts 1.2 m a second, for which pedestrian signals in the USA were typically timed in 2004 (Federal Highway Administration, FHWA-HRT-04-103). It is no measured average.
 - Its link has six numbers under `route`, the start and two junctions of the walk, and `twenty`, `thirty` or `forty-five` among the choices. The same walk is worked out again from them. The page says beside the link that it holds the start.
 
+**A guide while walking.** On a phone, "Guide me while I walk" follows the route or round walk that is shown (`site/follow.js`, fetched when it is pressed, also from a kept town without a connection). The map moves along, and the panel says in large words what comes next: a turn, or a place where a sidewalk ends, gets narrower or wider, or is no longer known.
+
+- Left and right are those of the walking direction. The page says which side has the better sidewalk, never on which side somebody is, because a phone is often wrong by 10 m or more. It never says where to cross, and calls nothing safe.
+- Unknown stays unknown: a sidewalk that was unknown before does not "end", and one that is unknown afterwards does not get "narrower". Where the source does not say which width is on which side, the guide says so.
+- A position that may be wrong by more than 50 m gives no directions. Three positions in a row further than 30 m from the route, and further than the position may be wrong, mean that somebody left it. They can ask for a new route from there. After 20 seconds without a position the page says so.
+- A change is announced 60 m ahead and again within 20 m. The guide ends by itself 25 m before the end. All these limits are this map's own choices, at the top of the file.
+- The position is asked for only after the press and stays in that file: not sent, not stored, in no link and no address. A voice reads only when it works on the phone itself, because others send the street names to a company.
+- `tests/test_follow.py` walks real routes with simulated positions that drift (`tests/walker.py`). Nobody has tried it on a real street yet.
+
 **Athens and Chania** also have ramps. There a route follows one side of each street, goes round corners freely, and changes sides only by crossing at a junction. `scripts/build_walk.py` finds what the source says about crossing at each end of each stretch: the ramps of the crossing in Athens, the rating of the ramps on both sides in Chania. The worse record counts where two differ, and no record means unknown. A crossing of Athens that is level with the street or at a pedestrian street needs no ramp by the survey's legend, so it counts as `level` and adds nothing.
 
 - In the second route each crossing counts as 10 m. With "Avoid crossings without ramps" on, it counts as 150 m more without a ramp or with one rated not adequate, 100 m with a ramp at one end only, and 75 m when unknown. These numbers are choices of this map too.

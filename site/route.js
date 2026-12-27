@@ -191,7 +191,7 @@ const Walk = (() => {
         const state = e.cross[end], near = Math.min(6, e.m / 2);
         crossed.push({ p: e.p, state, c: on(e, end ? e.m - near : near), leg: legs.length }), (tally[state] = (tally[state] || 0) + 1);
       } else if (Math.abs(to - from) > 0.01) {
-        const l = { p: e.p, kind: e.kinds[side], side, m: Math.abs(to - from), xy: slice({ e, from, to }) };
+        const l = { p: e.p, kind: e.kinds[side], side, back: from > to, m: Math.abs(to - from), xy: slice({ e, from, to }) };
         legs.push(l), (by[l.kind] = (by[l.kind] || 0) + l.m);
       }
     }
@@ -254,13 +254,13 @@ const Walk = (() => {
   /** The panel and the map layer. `roads(town)` gives the data of a town when it is first needed:
       {stretches, footpaths, places, crossings} for Agios Nikolaos and Elounda, {stretches, footpaths, legend, read, ramps} for the others,
       and between where the source covers only some streets (scripts/fetch_town_links.py).
-      `open(p)` shows the card of a stretch, and `miss(kind)` counts what was not found (misses.js). `part()` is the open part of the town, and `way` the route of a link that the visitor followed:
+      `words` has what follow.js writes with: {num, nice}. `open(p)` shows the card of a stretch, and `miss(kind)` counts what was not found (misses.js). `part()` is the open part of the town, and `way` the route of a link that the visitor followed:
       its two points as lat,lon,lat,lon, and the choices that are on.
       `script(file)` loads a script, here round.js, and `spot()` is the street or neighbourhood that is open: {name, c}, or null.
       With six numbers in the link it is a round walk: its start and two junctions on the way (round.js), and its time is among the choices.
       `passes(parts)` draws the streets of these parts of the town as well, and says whether all of them loaded.
       For a walk to a school it is {school}, with the point of the school as lat,lon, or empty when the visitor has yet to choose one. */
-  function panel({ map, miss, roads, town, part, way, passes, open, script, get, spot, esc, spell, written, plain, fault, T }) {
+  function panel({ map, miss, roads, words, town, part, way, passes, open, script, get, spot, esc, spell, written, plain, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
     const round = m => Math.round(m / 10) * 10, metres = m => (m && round(m) === 0 ? T('route.under') : T('m', { w: round(m) }));
     const CHOICES = ['unknown', 'steps', 'ramps'], ENDS = ['from', 'to'], at = {}, marks = {};
@@ -324,7 +324,7 @@ const Walk = (() => {
       const small = t => t[0].toLowerCase() + t.slice(1);
       const widths = legend?.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([c, k]) => [k, c, () => T('route.sidewalk', { w: small(T('key.walk.'+k)) })]).reverse();
       const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
-      return { ...made, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, ...c]) => ({ name, c, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
+      return { ...made, read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, ...c]) => ({ name, c, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
     }
 
     function pick(which) {
@@ -404,7 +404,9 @@ const Walk = (() => {
       const parts = routes ? [...new Set([...routes.more.legs, ...routes.short.legs].map(l => l.p.district).filter(Boolean))] : [], now = routes;
       passes(parts).then(all => all || now !== routes || say('not_loaded'));
     }
+    let guide = null; // the walk that is being followed, from follow.js
     function wipe() {
+      guide?.stop(), (guide = null);
       group.clearLayers(), (routes = null);
       $('wk-out').hidden = true, ($('wk-sum').textContent = '');
       map.getPane('roads').style.opacity = '';
@@ -490,16 +492,48 @@ const Walk = (() => {
       if (fit) frame(more, short);
     }
 
-    function draw() {
-      const { more, short, same, avoidRamps, noSteps } = routes, r = routes[shown], other = shown === 'more' ? short : more, { rows, ramps, crossings, steps } = net();
-      const color = k => rows.find(v => v[0] === k)[1], good = s => ['both_ends', 'adequate', 'level'].includes(s), bad = x => x.crossed.filter(c => !good(c.state) && c.state !== 'unknown');
+    const good = s => ['both_ends', 'adequate', 'level'].includes(s), bad = x => x.crossed.filter(c => !good(c.state) && c.state !== 'unknown'); // crossings where a ramp is missing
+    /** Draws a route on the map, and the other one thinly. */
+    function paint(r, other) {
+      const color = k => net().rows.find(v => v[0] === k)[1];
       group.clearLayers();
       map.getPane('roads').style.opacity = 0.35;
       const line = (xy, cls, weight, dashArray) => L.polyline(xy.map(c => [c[1], c[0]]), { renderer: lines, pane: 'route', interactive: false, weight, dashArray, lineCap: 'butt', className: `wk-line wk-${cls}` }).addTo(group);
-      if (!same) for (const l of other.legs) line(l.xy, 'ink', 3, '3 5');
+      if (other) for (const l of other.legs) line(l.xy, 'ink', 3, '3 5');
       for (const l of r.legs) line(l.xy, 'ink', 11);
       for (const l of r.legs) DASH[l.kind] ? (line(l.xy, 'land', 7), line(l.xy, color(l.kind), 7, DASH[l.kind])) : line(l.xy, color(l.kind), 7);
       for (const { c, state } of bad(r)) L.circleMarker([c[1], c[0]], { renderer: lines, pane: 'route', interactive: false, radius: 6, weight: 3, className: `wk-dot wk-${OVER.find(o => o[0] === state)[1]}` }).addTo(group);
+    }
+
+    /** "Guide me": follow.js follows the route that is shown. What it needs from here is its data, and another route when the visitor left this one. */
+    async function walkAlong() {
+      const route = routes[shown], n = net(), named = new Map();
+      say('route.loading');
+      try {
+        await Promise.all([script('follow.js'), script('finds.js')]);
+      } catch (e) {
+        fault(e, 'loading the guide');
+        return route === routes?.[shown] && say('not_loaded');
+      }
+      if (route !== routes?.[shown] || n !== net()) return; // another route was chosen meanwhile
+      say();
+      for (const p of n.stretches) if (p.street_name) named.has(p.street_name) ? named.get(p.street_name).push(p) : named.set(p.street_name, [p]);
+      const o = { noSteps: on('steps'), avoidUnknown: on('unknown') }, best = loop || shown === 'more' ? { ...o, sidewalk: true, avoidRamps: on('ramps') } : o, to = loop ? at.from : at.to;
+      guide = Follow.start({
+        ...words, map, T, spell, written, fault, net: n, route, loop, paint, crossings: on('ramps'), sides: n.read,
+        middle: (p, side) => !!p.street_name && Finds.divided(p, side, named.get(p.street_name) || []),
+        // the point stays in the page: it is no start of the panel, so that no address and no link holds it
+        again(c) {
+          const A = snap(n, c, o.noSteps), B = A && snap(n, to.c, o.noSteps, A.e.group), way = B && find(n, A, B, best);
+          return way?.legs.length ? way : null;
+        },
+        done() { (guide = null), draw(), $('wk-go').scrollIntoView({ block: 'center' }), $('wk-go').focus({ preventScroll: true }); },
+      });
+    }
+
+    function draw() {
+      const { more, short, same, avoidRamps, noSteps } = routes, r = routes[shown], other = shown === 'more' ? short : more, { rows, ramps, crossings, steps } = net();
+      paint(r, same ? null : other);
       const cols = same ? [short] : [more, short], none = x => (x.by.none || 0) + (x.by.steps || 0), dark = x => x.by.unknown || 0, walk = x => x.m - none(x) - dark(x) - (x.by.path || 0), longer = round(more.m) - round(short.m);
       const name = avoidRamps ? T('route.name.chosen') : T('route.name.more');
       // two figures that read the same are said once: "0 m instead of 0 m" tells nobody anything
@@ -510,6 +544,7 @@ const Walk = (() => {
       $('wk-more').textContent = head;
       $('wk-share').textContent = T(loop ? 'round.share' : 'route.link');
       $('wk-another').hidden = !loop;
+      $('wk-go').hidden = $('wk-go-note').hidden = !navigator.geolocation || !matchMedia('(any-pointer:coarse)').matches; // for what one carries while walking
       const middle = ENDS.some(k => at[k]?.known?.typed), school = !loop && at.to.known?.school;
       $('wk-note').innerHTML = [loop && short.twice * short.m >= 20 && T('round.twice', { n: metres(short.twice * short.m) }), school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && !wheels && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
         dark(r) * 2 >= r.m && `<b>${T('route.mostly_unknown')}</b>`,
@@ -637,6 +672,7 @@ const Walk = (() => {
     };
     for (const b of $('wk-long').querySelectorAll('button')) b.onclick = () => (length(b.dataset.time), work(true));
     $('wk-another').onclick = another;
+    $('wk-go').onclick = walkAlong;
     for (const k of ['more', 'short']) $(`wk-${k}`).onclick = () => ((shown = k), draw());
     $('wk-share').onclick = () => (($('wk-way').hidden = !$('wk-way').hidden), $('wk-share').setAttribute('aria-expanded', !$('wk-way').hidden), offer());
     $('wk-clear').onclick = () => (clear(), pick('from'));
@@ -652,7 +688,8 @@ const Walk = (() => {
         suggest(), net() && nearby();
         for (const k of ENDS) if (at[k]) $(`wk-${k}`).value = at[k].label();
         say(...said);
-        if (routes) draw();
+        if (routes && !guide) draw();
+        guide?.relabel();
       },
       town(a) {
         if (a === area) return;
