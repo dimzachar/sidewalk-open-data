@@ -206,7 +206,7 @@ const Picture = (() => {
     index = all;
     const s = near.stretches.find(s => s.id === p.id && s.town === p.settlement), f = facts(s), x = texts(t, s, f, all), canvas = draw(x, f);
     const blob = await new Promise(done => canvas.toBlob(done, 'image/png'));
-    return { x, file: new File([blob], `${p.settlement}-${(p.street_name || p.id).replace(/[^\p{L}\p{N}]+/gu, '-')}.png`, { type: 'image/png' }) };
+    return { x, file: new File([blob], `${p.settlement}-${(p.street_name ? x.name : p.id).replace(/[^\p{L}\p{N}]+/gu, '-')}.png`, { type: 'image/png' }) };
   }
 
   return { make, facts, message, texts, tile, drawing: { palette, building, pram, car, write, font } };

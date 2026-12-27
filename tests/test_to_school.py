@@ -62,7 +62,8 @@ def test_a_house_number_and_a_typed_school_are_understood(visit):
     page.click('#wk-clear'); assert page.locator('#wk-near').is_disabled()
 
 def test_what_is_typed_stays_in_the_browser(visit):
-    page = ready(visit(town='athens-1')); page.click('#walk summary'); opened(page); page.wait_for_load_state('networkidle')
+    page = ready(visit(town='athens-1'), False)      # with the other groups closed, because the lists of problems fetch files of their own
+    page.click('#walk summary'); opened(page); page.wait_for_load_state('networkidle')
     sent = []; page.on('request', lambda r: sent.append(r.url)); before = page.evaluate('JSON.stringify(localStorage)')
     start(page, 'Αχαρνών 25'); choose(page); page.wait_for_timeout(300)
     assert sent == [] and page.evaluate('JSON.stringify(localStorage)') == before and page.url.endswith('#athens-1')
