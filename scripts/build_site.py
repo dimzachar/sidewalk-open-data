@@ -133,6 +133,7 @@ location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(
 build_streets.build(DATA, PAGE, OUT)        # the streets as text, for people who cannot read the map
 import build_to_school;build_to_school.build(DATA,OUT,towns)        # the schools for the walking routes, which /schools links to
 import build_places;build_places.build(DATA,OUT,towns)        # the schools and health services that the search box finds by name
+import build_neighbourhoods;build_neighbourhoods.build(DATA,OUT,towns,T)        # the neighbourhoods that the search box finds by name
 import build_schools,build_stops;build_stops.build(DATA, PAGE, OUT);build_schools.build(DATA, PAGE, OUT)        # the pages of the bus stops and schools with narrow or missing sidewalks
 build_health.build(DATA, PAGE, OUT)        # the same page for hospitals, health centres and similar services
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
