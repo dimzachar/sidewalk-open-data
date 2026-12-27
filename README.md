@@ -44,7 +44,7 @@ npm run build && npm run check && npm test && python -m pytest
 npm run dev
 ```
 
-The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares the files between six machines (`SHARD=1/6`). `tests/seconds.json` says how long the slow files take, so that the machines end together. A new file needs no line there.
+The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares the files between eight machines (`SHARD=1/8`). `tests/seconds.json` says how long the slow files take, so that the machines end together. A new file needs no line there.
 
 The build keeps the pictures of the towns and neighbourhoods in `.pictures/` and draws only those that change (`scripts/kept_pictures.py`). Deleting the folder draws them all.
 

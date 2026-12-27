@@ -1,7 +1,7 @@
 {
  "test_access.py": 81,
  "test_around_here.py": 12,
- "test_ask_town.py": 201,
+ "test_ask_town.py": 170,
  "test_athens.py": 25,
  "test_brief.py": 53,
  "test_broken.py": 16,
@@ -67,7 +67,7 @@
  "test_walk.py": 141,
  "test_who_fits.py": 29,
  "test_whole_plan.py": 64,
- "test_whole_street.py": 97,
+ "test_whole_street.py": 85,
  "test_wide_both.py": 18,
  "test_wide_road.py": 16,
  "test_wider_nearby.py": 45

@@ -39,16 +39,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: scripts/tested_run.sh "$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
 
-  # The page is tested on six machines at the same time, each with test files of its own (tests/conftest.py)
+  # The page is tested on eight machines at the same time, each with test files of its own (tests/conftest.py)
   part:
-    name: test ${{ matrix.part }}/6
+    name: test ${{ matrix.part }}/8
     needs: known
     if: ${{ !cancelled() && !needs.known.outputs.run }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -75,7 +75,7 @@ jobs:
         run: npm test
       - run: python -m pytest -q --durations=10
         env:
-          SHARD: ${{ matrix.part }}/6
+          SHARD: ${{ matrix.part }}/8
       # a tested build itself is what goes online. Its name says which files it was made from
       - if: matrix.part == 1
         run: echo "TREE=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_ENV"
