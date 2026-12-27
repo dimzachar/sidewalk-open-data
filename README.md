@@ -197,6 +197,18 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - The letters come from `site/vendor/commissioner`, not from Google, which would learn the address of every visitor. The 404 page uses the letters of the device, because it loads nothing.
 - Cloudflare's log of each request is off (`invocationLogs`), because it would keep the visitors' addresses. Our own error messages are still logged.
 
+## A town without a connection
+
+"Use this town without a connection", in the group "More", keeps the files of a town on the visitor's device (`site/features/offline.js`). `site/sw.js`, a service worker, opens them when the site does not answer. Neither is on the device before the visitor presses "Keep", and both go with the last town that is removed.
+
+- With a connection every page comes from the site. The copy opens only when the site does not answer within 6 seconds, and then says so and from when it is (`site/kept.js`).
+- Each visit with a connection compares the copy with `/kept/index.json` and fetches the files that differ, so a correction and a rollback both reach it. A new copy replaces the old one only when every file has the fingerprint that `scripts/build_kept.py` gave it. That script runs last in `npm run site`: a step after it that changes a file would stop every copy from being renewed.
+- **To withdraw all copies**, set `"on": false` in `data/offline.json` and merge. `/sw.js` then deletes the copies and itself at a visitor's next visit with a connection. Never delete `/sw.js`: browsers keep the old one when it is not found.
+- A town that leaves the site also leaves the devices, at the next visit with a connection.
+- The map has no background pictures from another provider, only streets and buildings from OpenStreetMap and Overture Maps, whose licence (ODbL) allows copies.
+- After a move to a new address, the old one leads on when there is a connection. A copy cannot move with it: it still opens without a connection, and asks the visitor to keep the town again at the new address.
+- A file that the map fetches belongs in a copy. One named `<town's file>-<anything>.json` gets there by itself, a shared one needs a line in `SHARED`. `tests/test_offline.py` opens everything without a connection.
+
 ## Bus stops
 
 `scripts/build_stops.py` writes [`/stops`](https://sidewalk-map.q2wz0v.workers.dev/stops) with every build: the bus stops where the sidewalks on both sides are narrow or missing. The rules are at the start of the script.

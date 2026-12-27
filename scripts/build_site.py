@@ -12,7 +12,7 @@ import for_engines
 from address import GOOGLE, SITE
 from shapely.geometry import LineString
 import build_districts
-import build_homes
+import build_homes, build_kept
 import city_lists, city_streets
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -82,7 +82,9 @@ def worded(lang):
     return re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]][lang])}"',x)
 own={k for x in about.values() for k in x['text']}|{k for x in fetched.values() for k in x['text']}       # these come with the town, or with a part that is fetched
 # the features in site/features/: features.js knows where each belongs, and fetches it with its texts when a visitor opens it
-features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for k in {**f['text'],**x}}
+features=town_files.features(DATA,PAGE);own|={k for k in T if k.startswith('offline.')}
+if not build_kept.on(DATA):features.pop('offline')      # withdrawn, see build_kept.py
+own|={k for f,x in features.values() for k in {**f['text'],**x}}
 own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
 own|={k for k in T if k.startswith('health.') and k!='health.link'}       # these are only on the page /health
 own|={k for k in T if k.startswith('homes.') and k!='homes.link'}       # these are only on the page /homes

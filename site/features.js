@@ -8,7 +8,7 @@
          "area" for what is about a neighbourhood that was looked up: a fold-out in the group of the town, there only while its name is on the map. {name} in its title is that name
    view   only for towns that offer this view, such as "walk" for those with sidewalk widths. May be left out
    towns  only for these towns. May be left out
-   needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide. May be left out
+   needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide. "offline" for what a browser must be able to keep a page for. May be left out
    open   true for what an "area" shows at once, without a press. May be left out
    first  true for a tool that comes before the others in its group. May be left out
    Its texts are in site/text/<name>.json. <name>.title names the fold-out under the map or in the list of problems, and <name>.street the one under a street.
@@ -78,7 +78,7 @@ const Features = (() => {
       const { name, on, e, feature } = fold, at = now[on];
       fold.marks?.remove();
       e.querySelector('span').innerHTML = T(`${name}.${{ street: 'street', map: 'map' }[on] || 'title'}`, { name: at?.place?.name });
-      e.hidden = !at || (feature.towns && !feature.towns.includes(at.town)) || (feature.view && !towns[at.town].views.includes(feature.view)) || (feature.needs === 'narrow' && !narrow(at.street)) || false;
+      e.hidden = !at || (feature.towns && !feature.towns.includes(at.town)) || (feature.view && !towns[at.town].views.includes(feature.view)) || (feature.needs === 'narrow' && !narrow(at.street)) || (feature.needs === 'offline' && !(navigator.serviceWorker && self.caches)) || false;
       if (fold.b) { fold.b.innerHTML = T(`${name}.map`); fold.b.hidden = e.hidden; if (e.hidden) e.open = false; }
       // a box and marks of its own for each call: what an earlier one still adds is not on the page any more
       const box = document.createElement('div'), marks = (fold.marks = L.layerGroup());
