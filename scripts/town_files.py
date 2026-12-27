@@ -40,6 +40,11 @@ def files(data):
         if 'file' in t['map'] and 'walk' in t['map']['views']: t['text'].update(_brief(town, t['open_data']))
     return {town: found[town] for town in _by(found, 'list')}
 
+def shows(on_map):
+    """What the previews of links to a town promise: "today", "planned", "property" (widths between property lines, which are no plan) or "roads"."""
+    views = on_map['views']
+    return 'today' if 'walk' in views else 'property' if on_map.get('property_lines') else 'planned' if 'plan' in views else 'roads'
+
 def _brief(town, o):
     """What the summary of a town (site/brief.js) says about its source: the words of the open dataset, so nobody writes them twice."""
     used = o['town']['sources']; source = o.get('sources', {}).get(used.get('survey') or used.get('outline'))

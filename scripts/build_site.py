@@ -137,7 +137,7 @@ for t,x in own_words.items():
     save(f'about-{t}.json',x)
 # The address of a town to send to people, /<town>?street=...: apps read its preview, and a browser goes on to the map. A file, so it never starts the Worker.
 for a,t in towns.items():
-    kind='today' if 'walk' in t['views'] else 'planned' if 'plan' in t['views'] else 'roads';title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
+    kind=town_files.shows(t);title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
     assert not os.path.exists(f'{OUT}/{a}.html'),a
     with open(f'{OUT}/{a}.html','w',encoding='utf8') as o:o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(both(f'preview.text.{kind}'))}">

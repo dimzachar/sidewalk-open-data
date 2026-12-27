@@ -52,7 +52,7 @@ def test_only_towns_measured_in_the_same_way_are_ranked_together():
     assert not any(r['town'] == 'athens' for l in LISTS if l['limit'] == 1.5 for r in l['towns'])     # its class of 1 to 2 m says nothing about 1.5 m
 
 @pytest.mark.parametrize('town, reason', [
-    (made(), 'planned'), (made(roads=50), 'roads'), (made(other=50), 'drawing'), (made(under=50, area='part'), 'part'), (made(under=19), 'little'), (made(under=30, unread=31), 'unread'),
+    (made(), 'planned'), (made(own={'en': 'x'}), 'own'), (made(roads=50), 'roads'), (made(other=50), 'drawing'), (made(under=50, area='part'), 'part'), (made(under=19), 'little'), (made(under=30, unread=31), 'unread'),
     (made(under=30, open_=5), 'classes'), (made(under=50, own={'en': 'x'}), 'own'), (made(under=50, area='centre'), 'alone')])
 def test_a_town_that_cannot_be_compared_stays_out(town, reason):
     lists, reasons = C.rank({'a': made(under=50), 'b': made(wide=50), 'new': town})
