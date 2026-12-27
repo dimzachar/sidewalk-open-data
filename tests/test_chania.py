@@ -1,5 +1,5 @@
 """Chania: exact widths from the municipality's mobility plan, checked against its other layers, and a page that shows them as such."""
-from conftest import choose, find, views, details
+from conftest import choose, find, stretch, views, details
 import csv, json, re, sys
 import town_files
 from collections import Counter
@@ -128,13 +128,11 @@ def test_a_visitor_opens_chania(visit):
 def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit):
     p = next(p for p in ROWS if p['id'] == 'cha-2')
     page = ready(visit()); choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
-    find(page, p['street_name'])
-    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=p['street_name'])
+    stretch(page, 'chania', lambda o: o['id'] == p['id'])
     card = details(page)
     assert 'survey date not stated' in card and '9 m, kerb to kerb' in card and 'on average' not in card and '2020' not in card
     assert page.locator('#card a[href*="gis.dimosagn.gr"]').count() == 0 and page.locator('#card a[href*="gis-chania-wms"]').count() == 1
-    first = next(r for r in ROWS if r['street_name'] == p['street_name'])
-    a, b = (first[k] for k in SIDES[0])
+    a, b = (p[k] for k in SIDES[0])
     assert (f'{a:.2f} m' if a == b else f'{a:.2f}–{b:.2f} m') in card
 
 def opened(visit):
@@ -145,6 +143,10 @@ def street(page, name):
     find(page, name); page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=name)
     return details(page)
 
+def with_ramps(page, wanted):
+    stretch(page, 'chania', lambda p: p['street_name'] and wanted(p['id'])); ready(page); page.click('#m-steps'); page.locator('#card .t:has-text("Ramp")').first.wait_for()
+    return details(page)
+
 def test_ramps_show_the_rating_and_that_it_does_not_make_a_street_accessible(visit):
     page = opened(visit); page.click('#m-steps'); page.wait_for_function("document.getElementById('few').textContent.includes('mobility plan')")
     n = Counter(o['rating'] for o in RAMPS); note = page.inner_text('#steps')
@@ -152,13 +154,11 @@ def test_ramps_show_the_rating_and_that_it_does_not_make_a_street_accessible(vis
     assert 'An adequate ramp does not mean that the street is accessible' in note and 'No ramp drawn means unknown' in note
     assert 'does not state who made them, when, or what counts as adequate' in note and 'Athens' not in note and 'OpenStreetMap' not in note
     assert page.locator('#k-ped b').last.inner_text() == str(n['adequate']) and page.locator('#k-w1 b').last.inner_text() == str(n['not_adequate'])
-    first = {}
-    for p in ROWS: first.setdefault(p['street_name'], p['id'])
     with_adequate = {i for o in RAMPS if o['rating'] == 'adequate' for i in o['stretches']}
-    card = street(page, next(s for s, i in first.items() if s and i in with_adequate))
+    card = with_ramps(page, lambda i: i in with_adequate)
     assert 'Ramp, rated adequate by the mobility plan' in card and 'does not mean that this street is accessible' in card
     any_ramp = {i for o in RAMPS for i in o['stretches']}
-    assert 'means unknown, not that there is none' in street(page, next(s for s, i in first.items() if s and i not in any_ramp))
+    assert 'means unknown, not that there is none' in with_ramps(page, lambda i: i not in any_ramp)
     with page.expect_download() as d: page.click('#steps-save')
     assert Path(d.value.path()).read_bytes() == (ROOT / 'data/chania-access.geojson').read_bytes()
     choose(page, 'athens'); page.wait_for_function("document.getElementById('few').textContent.includes('places to cross')")

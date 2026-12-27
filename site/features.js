@@ -106,6 +106,8 @@ const Features = (() => {
     const counters = Object.fromEntries(folds.filter(f => f.on === 'problem').map(({ name, e }) => [e.id, async () => (await script(name)).count?.({ ...tools, ...now.problem, map }) ?? null]));
     return {
       counters, area,
+      // the file of a feature with the page's tools, for what the page itself asks of it. Its texts are there too
+      async use(name) { const file = await load(name, get); return { file, tools }; },
       town(at) { for (const on of ['problem', 'map', 'town']) open(on, at); if (chosen?.settlement === at.town) street(chosen); },
       street(p) { chosen = p; street(p); },
       relabel: () => folds.forEach(fill),
