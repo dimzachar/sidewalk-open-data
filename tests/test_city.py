@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from conftest import street_of
 from test_map import ready
+from test_priority import ranking
 
 ROOT = Path(__file__).parent.parent
 ROWS = {p['id']: p for p in (f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'])}
@@ -63,3 +64,25 @@ def test_a_list_that_does_not_load_leaves_the_district(visit):
 
 def test_other_towns_have_no_such_choice(visit):
     page = visit(town='chania'); ready(page); page.click('#feature-problem-wide-road summary'); page.locator('#feature-problem-wide-road .rk').first.wait_for(); assert page.locator('.city').count() == 0 and not page.problems
+
+def test_fix_first_ranks_all_athens_and_again_without_a_reason(visit):
+    page = visit(town='athens-3'); ready(page); page.click('#m-fix'); page.locator('#fix-city [data-city=all]').wait_for(); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
+    own = page.inner_text('#rank'); assert 'District' not in own and 'district on the map' in page.inner_text('#fix-notes')
+    page.click('#fix-city [data-city=all]'); page.locator('#fix-city [data-city=all][aria-pressed=true]').wait_for(); assert [u for u in asked if u.startswith('athens-') and u != 'athens-near-ramps.json'] == ['athens-city-fix.json']
+    want = ranking('athens'); assert f'of {len(want)} streets' in page.inner_text('#more'); page.click('#more')
+    shown = [(street_of(r), float(r.locator('> span').last.inner_text())) for r in page.locator('#rank .rk').all()]; assert len(shown) == 60
+    assert all(abs(want[n] - s) <= .0501 for n, s in shown) and all(abs(a - s) <= .0501 for a, (_, s) in zip(sorted(want.values(), reverse=True), shown))
+    assert 'one district' in page.inner_text('#left') and 'district on the map' not in page.inner_text('#fix-notes') and '{' not in page.inner_text('#fix')
+    before = page.inner_text('#rank'); page.click('#r-school'); assert page.inner_text('#rank') != before and 'school' not in page.inner_text('#rank').lower(); page.click('#r-school'); assert page.inner_text('#rank') == before
+    with page.expect_download() as d: page.click('#fix .keep')
+    assert d.value.suggested_filename == 'athens-fix.csv' and len(open(d.value.path(), encoding='utf-8-sig').read().splitlines()) == len(want) + 1
+    far = next(r for r in page.locator('#rank .rk').all() if 'District 3' not in r.inner_text()); name = street_of(far); far.click()
+    page.wait_for_function("n => document.querySelector('#card h3')?.innerText === n", arg=name); assert page.input_value('#part') != '3'
+    page.click('#fix-city [data-city=here]'); assert 'District' not in page.inner_text('#rank') and not page.problems
+
+def test_fix_first_agrees_with_a_street_that_lies_in_one_district(visit):
+    page = visit(town='athens-5'); ready(page); page.click('#m-fix'); page.locator('#fix-city [data-city=all]').wait_for(); page.click('#more')
+    said = lambda: {street_of(r): [x for x in r.inner_text().split('\n') if x.strip()][1:] for r in page.locator('#rank .rk').all()}
+    own = said(); page.click('#fix-city [data-city=all]'); page.locator('#fix-city [data-city=all][aria-pressed=true]').wait_for(); page.click('#more')
+    both = [(own[n], [x for x in v if x != 'District 5']) for n, v in said().items() if n in own and 'District 5' in v]
+    assert both and all(here == there for here, there in both) and not page.problems
