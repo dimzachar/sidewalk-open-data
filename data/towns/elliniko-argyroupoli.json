@@ -126,5 +126,6 @@
  },
  "pages": {
   "Elliniko-Argyroupoli accessibility plan": "https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf"
- }
+ },
+ "letter": {"email": "protokollo@elliniko-argyroupoli.gr", "page": "https://www.elliniko-argyroupoli.gr/contact/", "seen": "2026-12-27"}
 }

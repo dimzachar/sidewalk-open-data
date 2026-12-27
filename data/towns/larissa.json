@@ -125,5 +125,6 @@
  },
  "pages": {
   "Larissa street layer": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2"
- }
+ },
+ "letter": {"email": "protokolo@larissa.gov.gr", "page": "https://www.larissa.gov.gr/", "seen": "2026-12-27"}
 }

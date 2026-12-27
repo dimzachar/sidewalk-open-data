@@ -127,5 +127,6 @@
  },
  "pages": {
   "Florina charging point plan": "https://cityoflorina.gr/wp-content/uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf"
- }
+ },
+ "letter": {"email": "gram@cityoflorina.gr", "page": "https://cityoflorina.gr/", "seen": "2026-12-27"}
 }

@@ -203,5 +203,6 @@
  },
  "pages": {
   "Walkable Athens": "https://walkable.cityofathens.gr/"
- }
+ },
+ "letter": {"page": "https://www.cityofathens.gr/contact/", "seen": "2026-12-27"}
 }

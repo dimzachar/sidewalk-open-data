@@ -127,5 +127,6 @@
  },
  "pages": {
   "Kos mobility plan": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf"
- }
+ },
+ "letter": {"email": "kos_mayor@kos.gr", "page": "https://kos.gov.gr/", "seen": "2026-12-27"}
 }

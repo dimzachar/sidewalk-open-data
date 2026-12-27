@@ -1,6 +1,9 @@
 {
   "ask-town.street": {"en": "Write to the municipality about this street", "el": "Γράψτε στον δήμο για αυτόν τον δρόμο"},
-  "ask-town.intro": {"en": "A text about the whole street, in Greek, for you to change and send. The municipality’s address is on its own website.", "el": "Ένα κείμενο για ολόκληρο τον δρόμο, για να το αλλάξετε και να το στείλετε εσείς. Τη διεύθυνση του δήμου θα τη βρείτε στον ιστότοπό του."},
+  "ask-town.intro": {"en": "A text about the whole street, in Greek, for you to change and send.", "el": "Ένα κείμενο για ολόκληρο τον δρόμο, για να το αλλάξετε και να το στείλετε εσείς."},
+  "ask-town.to": {"en": "To: {email}, from <a href=\"{url}\">the municipality’s own website</a> on {day}.", "el": "Προς: {email}, από <a href=\"{url}\">τον ιστότοπο του δήμου</a> στις {day}."},
+  "ask-town.page": {"en": "This municipality takes messages on <a href=\"{url}\">its contact page</a>. Copy the text and paste it there.", "el": "Αυτός ο δήμος δέχεται μηνύματα στη <a href=\"{url}\">σελίδα επικοινωνίας του</a>. Αντιγράψτε το κείμενο και επικολλήστε το εκεί."},
+  "ask-town.no_address": {"en": "The municipality’s address is on its own website.", "el": "Τη διεύθυνση του δήμου θα τη βρείτε στον ιστότοπό του."},
   "ask-town.body_label": {"en": "Text", "el": "Κείμενο"},
   "ask-town.copy": {"en": "Copy the text", "el": "Αντιγραφή κειμένου"},
   "ask-town.mail": {"en": "Open in my mail program", "el": "Άνοιγμα στο πρόγραμμα email μου"},
