@@ -8,10 +8,10 @@
 The count is that of around-here.js, from the open dataset: the same circle, the same limits. tests/test_share_area.py compares the two.
 An address holds the Greek name in Latin letters. Renaming a point in OpenStreetMap changes it, and an old link then leads to the page /404.
 """
-import collections, hashlib, html, json, math, multiprocessing, os
+import collections, functools, hashlib, html, json, math, multiprocessing, os
 import numpy as np
 from PIL import Image, ImageDraw
-import build_town_pictures as B
+import build_town_pictures as B, kept_pictures
 from build_neighbourhoods import AROUND
 from latin import latin, slug
 
@@ -47,11 +47,17 @@ def count(stretches, limit, lon, lat):
             if w: read += long; bad += long * B.narrow(w, limit)
     return every, read, bad
 
+def frame():
+    """The width and height of the map in pixels, and the pixels of a metre."""
+    h = (B.HIGH - B.FOOT) * B.FINE; return (B.WIDE - B.PANEL) * B.FINE, h, h / (2 * AROUND * SHOWN)
+
+def around(lines, lon, lat): w, _, m = frame(); return lines(lon, lat, w / m / 2 + 20)
+
 def chart(lines, C, lon, lat):
-    """The map around the point. What is not counted, outside the circle, is pale."""
-    w, h = (B.WIDE - B.PANEL) * B.FINE, (B.HIGH - B.FOOT) * B.FINE; m = h / (2 * AROUND * SHOWN); east = EAST * math.cos(math.radians(lat))
+    """The map around the point. What is not counted, outside the circle, is pale. lines: those that around() finds."""
+    w, h, m = frame(); east = EAST * math.cos(math.radians(lat))
     place = lambda c: ((c[0] - lon) * east * m + w / 2, h / 2 - (c[1] - lat) * NORTH * m)
-    full, scale = B.chart(lines(lon, lat, w / m / 2 + 20), C, (place, m)); size = full.size; pale = Image.blend(full, Image.new('RGB', size, C['land']), .72)
+    full, scale = B.chart(lines, C, (place, m)); size = full.size; pale = Image.blend(full, Image.new('RGB', size, C['land']), .72)
     r = AROUND * m; ring = (w / 2 - r, h / 2 - r, w / 2 + r, h / 2 + r); mask = Image.new('L', (w, h)); ImageDraw.Draw(mask).ellipse(ring, 255)
     pale.paste(full, mask=mask.resize(size, Image.LANCZOS)); dashes = Image.new('L', (w, h)); d = ImageDraw.Draw(dashes)
     for a in range(0, 360, 5): d.arc(ring, a, a + 2.8, 255, 3 * B.FINE)
@@ -67,18 +73,19 @@ def draw(job):
         limit, upto = B.LIMITS.get(t.get('walk_classes'), 1.5), 'or less' in T[f'headline.{town}']['en']; m = B.measure(town, t, stretches, upto)
         outline = any(w['kind'] == 'outline' and w['part'] == 'sidewalk' for s in stretches for w in s['widths']); reach = 'up_to' if upto else 'usually' if outline else 'under'
         missing = any(w['figure'] == 'none' and w['part'] == 'sidewalk' for s in stretches for w in s['widths'])
+        units = {k: T[k] for k in ('km', 'm')}      # the only texts that picture() takes itself
         streets, lines = Near(stretches, lambda s: s['line']), Near(m['lines'], lambda x: x[2])
     for a in areas:
         lat, lon = a['at']; x = told[a['key']] = {'slug': a['slug']}
         if not able: continue
         every, read, bad = count(streets(lon, lat, AROUND), limit, lon, lat)
         if read < SURE or read < HALF * every: continue
-        map_, scale = chart(lines, C, lon, lat); share = 100 * bad / read; os.makedirs(f'{out}/pictures/{town}', exist_ok=True)
+        shown = around(lines, lon, lat); map_ = functools.cache(functools.partial(chart, shown, C, lon, lat)); share = 100 * bad / read; os.makedirs(f'{out}/pictures/{town}', exist_ok=True)
         for lang in B.LANGS:
             narrow = B.words(T, lang, f'around-here.{reach}', {'w': ('km', limit)}); figure = '<1%' if bad and share < 1 else f'{math.floor(share + .5)}%'
             key, known = 'preview.area.say' if missing else 'preview.area.say_only', {'read': ('km', read / 2000), 'all': ('km', every / 2000), 'r': AROUND}
             words = {**B.said(T, lang, town, {**m, 'figure': figure, 'say': ('preview.area.osm', {}), 'note': ('preview.area.note', known)}, credits[lang]), 'name': a['name'][lang], 'in': T[f'area.{town}'][lang], 'say': T[key][lang].replace('{r}', str(AROUND)).replace('{w}', narrow)}
-            file = f"{out}/pictures/{town}/{a['slug']}-{lang}.png"; B.picture(words, map_, scale, C, T, lang, host).save(file)
+            file = f"{out}/pictures/{town}/{a['slug']}-{lang}.png"; kept_pictures.save(file, lambda: B.picture(words, *map_(), C, units, lang, host), words, shown, lon, lat, C, units, lang, host, AROUND)
             with open(file, 'rb') as f: version = hashlib.sha256(f.read()).hexdigest()[:8]
             x[lang] = {'v': version, 'say': f"{figure} {words['say']}", 'note': f"{words['note']} {credits[lang]}"}
     return town, told
@@ -102,9 +109,10 @@ def build(data, page, out, site, T, preview, town_pictures):
     jobs.sort(key=lambda j: -len(j[2])); told = collections.defaultdict(dict)      # the longest first, so that nobody waits for it at the end
     with multiprocessing.get_context('fork').Pool() as pool:
         for town, some in pool.imap_unordered(draw, jobs): told[town].update(some)
+    kept_pictures.tidy()
     for town, areas in found.items():
         os.makedirs(f'{out}/pictures/{town}', exist_ok=True)
-        with open(f'{out}/pictures/{town}/areas.json', 'w', encoding='utf8') as f: json.dump(told[town], f, ensure_ascii=False, separators=(',', ':'))
+        with open(f'{out}/pictures/{town}/areas.json', 'w', encoding='utf8') as f: json.dump({a['key']: told[town][a['key']] for a in areas}, f, ensure_ascii=False, separators=(',', ':'))
         views = towns[town]['views']; kind = 'today' if 'walk' in views else 'planned' if 'plan' in views else 'roads'; os.makedirs(f'{out}/{town}', exist_ok=True)
         for a in areas:
             x = told[town][a['key']]; name = f"{a['name']['el']}, {T[f'area.{town}']['el']}"; title = T[f'preview.title.{kind}']['el'].replace('{town}', name); picture, text = town_pictures[town], T[f'preview.text.{kind}']['el']

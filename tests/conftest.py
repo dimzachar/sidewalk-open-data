@@ -2,7 +2,7 @@
 
 The tests run side by side (see pytest.ini). Each process starts a site of its own, with databases of its own.
 """
-import fcntl, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
+import fcntl, itertools, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))      # so that every test can import them, such as town_files
 DATABASES = {'reports': 'REPORTS-sidewalk-map', 'backups': 'BACKUPS-sidewalk-map'}
+VISITORS = itertools.count(1)      # each visit has an address of its own, or the site refuses the messages of quick tests as those of one busy visitor
 _direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 def _link(a, b):
@@ -144,13 +145,21 @@ def visit(browser, site):
         page = c.new_page(); page.problems = []; page.site = url
         page.on('pageerror', lambda e: page.problems.append(str(e)))
         page.on('response', lambda r: r.status >= 400 and page.problems.append(f'{r.status} {r.url}'))
-        page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) and not (block and block in r.request.url) else r.abort())
+        n = next(VISITORS); address = f'10.{n >> 16}.{n >> 8 & 255}.{n & 255}'
+        page.route('**/*', lambda r: r.continue_(headers={**r.request.headers, 'cf-connecting-ip': address} if '/api/' in r.request.url else None) if r.request.url.startswith(url) and not (block and block in r.request.url) else r.abort())
         page.goto(url + (f'#{town}' if town else ''))
         return page
     yield go
     for c in contexts: c.close()
 
-def pytest_collection_modifyitems(items):
-    """SHARD=2/3 runs the second of three equal parts, so that GitHub can share the tests between machines."""
-    if os.environ.get('SHARD'):
-        part, parts = map(int, os.environ['SHARD'].split('/')); items[:] = items[part - 1::parts]
+def shares(parts):
+    """The test files for each of some machines. A file is on one machine only, because reading them all takes half a minute in every process.
+    tests/seconds.json says how long the slow files take, so that the machines end together. It decides nothing else: a file that is not in it is tested all the same."""
+    seconds = json.loads((ROOT / 'tests/seconds.json').read_text()); files = sorted(f.name for f in (ROOT / 'tests').glob('test_*.py')); out = [[0 if n else 100, []] for n in range(parts)]      # the first machine also tests the Worker and hands over the build
+    for f in sorted(files, key=lambda f: -seconds.get(f, 10)): least = min(out, key=lambda o: o[0]); least[0] += seconds.get(f, 10); least[1].append(f)
+    return [o[1] for o in out]
+
+def pytest_ignore_collect(collection_path):
+    """SHARD=2/3 runs the second of three parts, so that GitHub can share the tests between machines."""
+    if os.environ.get('SHARD') and collection_path.name.startswith('test_') and collection_path.suffix == '.py':
+        part, parts = map(int, os.environ['SHARD'].split('/')); return True if collection_path.name not in shares(parts)[part - 1] else None

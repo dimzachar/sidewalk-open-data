@@ -138,19 +138,21 @@ const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('st
 location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
-build_streets.build(DATA, PAGE, OUT)        # the streets as text, for people who cannot read the map
-import build_to_school;build_to_school.build(DATA,OUT,towns)        # the schools for the walking routes, which /schools links to
-import build_places;build_places.build(DATA,OUT,towns)        # the schools and health services that the search box finds by name
-import build_neighbourhoods;build_neighbourhoods.build(DATA,OUT,towns,T)        # the neighbourhoods that the search box finds by name
-import build_area_pages;build_area_pages.build(DATA,PAGE,OUT,SITE,T,preview,pictures)        # an address and a picture for each of them, to send to people
-import build_schools,build_stops;build_stops.build(DATA, PAGE, OUT);build_schools.build(DATA, PAGE, OUT)        # the pages of the bus stops and schools with narrow or missing sidewalks
-build_health.build(DATA, PAGE, OUT)        # the same page for hospitals, health centres and similar services
-build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
-import build_legal;build_legal.build(DATA, PAGE, OUT)        # the terms, the privacy page and llms.txt
-build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new
-build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are here, and why the others are not
-import build_space
-build_space.build(DATA, PAGE, OUT)          # the page that shows how streets are shared between road and sidewalk
-import build_notfound;build_notfound.build(DATA, PAGE, OUT)        # the page for an address that does not exist
+import build_area_pages,build_legal,build_neighbourhoods,build_notfound,build_places,build_schools,build_space,build_stops,build_to_school,side_by_side
+side_by_side.run(
+    streets=[lambda:build_streets.build(DATA,PAGE,OUT)],       # the streets as text, for people who cannot read the map
+    schools=[lambda:build_to_school.build(DATA,OUT,towns),        # the schools for the walking routes, which /schools links to
+             lambda:build_schools.build(DATA,PAGE,OUT)],        # the pages of the schools and bus stops with narrow or missing sidewalks
+    stops=[lambda:build_stops.build(DATA,PAGE,OUT),
+           lambda:build_health.build(DATA,PAGE,OUT)],       # the same page for hospitals, health centres and similar services
+    places=[lambda:build_places.build(DATA,OUT,towns),        # the schools and health services that the search box finds by name
+            lambda:build_compare.build(DATA,PAGE,OUT)],        # the page that ranks the towns that can be compared
+    neighbourhoods=[lambda:build_neighbourhoods.build(DATA,OUT,towns,T),        # the neighbourhoods that the search box finds by name
+                    lambda:build_area_pages.build(DATA,PAGE,OUT,SITE,T,preview,pictures)],     # an address and a picture for each of them, to send to people
+    others=[lambda:build_legal.build(DATA,PAGE,OUT),        # the terms, the privacy page and llms.txt
+            lambda:build_coverage.build(DATA,PAGE,OUT),       # the page that says which towns are here, and why the others are not
+            lambda:build_space.build(DATA,PAGE,OUT),          # the page that shows how streets are shared between road and sidewalk
+            lambda:build_notfound.build(DATA,PAGE,OUT)])       # the page for an address that does not exist
+build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new, after the pages that it links to
 build_legal.link(OUT, T)        # after all others, because it links the terms and the privacy page from every page that is there
 with open(f'{OUT}/data/v1/index.json',encoding='utf8') as i:for_engines.editions(OUT,town_files.texts(DATA,PAGE),json.load(i),build_legal.operator(DATA))        # last: the Greek edition of each page, for search engines

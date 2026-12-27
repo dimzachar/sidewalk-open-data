@@ -53,6 +53,7 @@ LEFT_OUT = {
     'outline_sidewalk_left_widest_m': 'one point, which would hide narrow stretches', 'outline_sidewalk_right_widest_m': 'one point, which would hide narrow stretches',
 }
 COLUMNS = {c.format(s) for cs in WIDTHS for c in cs for s in SIDES} | set(LEFT_OUT)
+EACH = [([c.format(side) for c in columns], side, *x) for columns, x in WIDTHS.items() for side in (SIDES if '{}' in columns[0] else (None,))]      # the same, one for each side
 
 
 def ends(c):
@@ -84,21 +85,19 @@ def note(p, part, kind, side, greek):
     return block and (f"Block: {block}. PDF page {p[f'survey_page_{side}']}.", f"Τετράγωνο: {block}. Σελίδα {p[f'survey_page_{side}']} του PDF.")
 
 def widths(p, sources, public, greek):
-    out = []
-    for columns, (part, state, kind, slot) in WIDTHS.items():
-        for side in SIDES if '{}' in columns[0] else (None,):
-            names = [c.format(side) for c in columns]
-            values = [p.get(c) for c in names]
-            if all(v in (None, '') for v in values): continue
-            printed = values[0] if isinstance(values[0], str) else None
-            low, high = ends(printed) if printed else (values[0], values[-1])
-            missing = part == 'sidewalk' and low == high == 0
-            w = dict(part=part, side=side, state=state, kind=kind, figure='none' if missing else 'class' if printed else 'single' if low == high else 'span',
-                     min_m=low, max_m=high, as_published=printed, date=recorded_on(p, names[0], kind), confidence=trust(p, names[0], kind),
-                     source=public[p[slot]] if slot.endswith('_source') else sources['survey_road'] if names[0].startswith('survey_road') and 'survey_road' in sources else sources[slot])
-            n = note(p, part, kind, side, greek)
-            if n: w['note'], w['note_el'] = n
-            out.append(w)
+    out, there = [], {k for k, v in p.items() if v is not None and v != ''}
+    for names, side, part, state, kind, slot in EACH:
+        if there.isdisjoint(names): continue
+        values = [p.get(c) for c in names]
+        printed = values[0] if isinstance(values[0], str) else None
+        low, high = ends(printed) if printed else (values[0], values[-1])
+        missing = part == 'sidewalk' and low == high == 0
+        w = dict(part=part, side=side, state=state, kind=kind, figure='none' if missing else 'class' if printed else 'single' if low == high else 'span',
+                 min_m=low, max_m=high, as_published=printed, date=recorded_on(p, names[0], kind), confidence=trust(p, names[0], kind),
+                 source=public[p[slot]] if slot.endswith('_source') else sources['survey_road'] if names[0].startswith('survey_road') and 'survey_road' in sources else sources[slot])
+        n = note(p, part, kind, side, greek)
+        if n: w['note'], w['note_el'] = n
+        out.append(w)
     return out
 
 def stretch(town, x, sources, public, greek):

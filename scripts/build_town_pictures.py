@@ -11,7 +11,7 @@ Usage : python scripts/build_town_pictures.py <data_dir> <page_dir> <out_dir>   
 """
 import functools, hashlib, json, math, multiprocessing, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
-import build_embed, town_files
+import build_embed, kept_pictures, town_files
 
 WIDE, HIGH, PANEL, FOOT, SIDE = 1200, 630, 500, 92, 40       # pixels: the picture, the words on its left, the strip below, and the margin
 FINE = 3                                                     # the map is drawn this many times larger and then made smaller, for smooth lines
@@ -190,11 +190,12 @@ def draw(job):
     if 'obstacles' in t['views']:
         with open(f"{data}/{t['file']}.geojson", encoding='utf8') as f: rows = [x['properties'] for x in json.load(f)['features']]
         every, bad, nothing = readings(rows); m.update(figure=f'{bad}/{every}', say=(f'headline.{town}', {'n': bad, 'all': every}), note=('share.blocks', {'n': nothing, 'km': ('km', sum(p['length_m'] for p in rows) / 1000)}))
-    map_, scale = chart(m['lines'], C); told, both = {}, {}
+    map_ = functools.cache(lambda: chart(m['lines'], C)); units = {k: T[k] for k in ('km', 'm')}; told, both = {}, {}
     for lang in LANGS:
         x = said(T, lang, town, m, f"{about['credit'][lang].rstrip('.')}.{' ' + about['licence'] + '.' if about['licence'] else ''}"); file = f'{out}/pictures/{town}-{lang}.png'
         both[lang] = x
-        picture(x, map_, scale, C, T, lang, f'{host}/{town}' if len(host) < 24 else host).save(file)
+        address = f'{host}/{town}' if len(host) < 24 else host
+        kept_pictures.save(file, lambda: picture(x, *map_(), C, units, lang, address), x, m['lines'], C, units, lang, address)
         with open(file, 'rb') as f: version = hashlib.sha256(f.read()).hexdigest()[:8]      # apps keep a picture by its address, so a new one needs a new address
         told[lang] = {'file': f'pictures/{town}-{lang}.png?v={version}', 'say': x['say'], 'band': x['band'], 'note': x['note'], 'alt': ' '.join(f"{v.rstrip('.')}." for v in (x['name'], x['band'], x['say'], x['note'], x['credit']) if v)}
     with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
