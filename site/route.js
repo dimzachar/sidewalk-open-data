@@ -239,8 +239,9 @@ const Walk = (() => {
       and between where the source covers only some streets (scripts/fetch_town_links.py).
       `open(p)` shows the card of a stretch, and `miss(kind)` counts what was not found (misses.js). `part()` is the open part of the town, and `way` the route of a link that the visitor followed:
       its two points as lat,lon,lat,lon, and the choices that are on.
+      `passes(parts)` draws the streets of these parts of the town as well, and says whether all of them loaded.
       For a walk to a school it is {school}, with the point of the school as lat,lon, or empty when the visitor has yet to choose one. */
-  function panel({ map, miss, roads, town, part, way, open, esc, spell, written, plain, fault, T }) {
+  function panel({ map, miss, roads, town, part, way, passes, open, esc, spell, written, plain, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
     const round = m => Math.round(m / 10) * 10, metres = m => (m && round(m) === 0 ? T('route.under') : T('m', { w: round(m) }));
     const CHOICES = ['unknown', 'steps', 'ramps'], ENDS = ['from', 'to'], at = {}, marks = {};
@@ -350,6 +351,12 @@ const Walk = (() => {
     }
 
     function work(fit) {
+      route(fit);
+      // the parts of the town that either route goes through
+      const parts = routes ? [...new Set([...routes.more.legs, ...routes.short.legs].map(l => l.p.district).filter(Boolean))] : [], now = routes;
+      passes(parts).then(all => all || now !== routes || say('not_loaded'));
+    }
+    function route(fit) {
       group.clearLayers(), (routes = null);
       $('wk-out').hidden = true;
       map.getPane('roads').style.opacity = '';
