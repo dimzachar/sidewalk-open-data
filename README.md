@@ -384,6 +384,16 @@ The search box finds towns, neighbourhoods, streets, schools and health services
 - An unknown part is a dashed box with "?". A range is solid up to its lower end and striped to its upper end. The source and its date are always in the picture.
 - The person with a pram is there for size. They stand on the narrower sidewalk only where every reading is at least 0.9 m, and otherwise in the road beside it. The picture never says that a street can be passed.
 
+### The poster of a street
+
+"Poster to print (A4)", under the picture, makes one page for a notice board, to print or to save as a PDF. `site/poster.js` draws it in the visitor's browser, and it is fetched only then.
+
+- It uses the same width for each side as the picture. The large figure is the narrowest known one, with its side. Planned widths are called planned, a class such as "under 1 m" stays a class, and an unknown side is said to be unknown.
+- The bars are to scale. What a wheelchair needs is free space, and the sidewalk's width is its total width. The poster says both, and never that somebody can pass.
+- The source, its date, the town's credit line, its licence and a ban on commercial use are at the foot, from `open_data` in the town's file.
+- **The QR code leads to the address in `data/site.json`**, also when the poster is made on a copy of the site. It is the link of [Sharing a street](#sharing-a-street), so it finds the street after a rebuild. Paper cannot be changed: after a move, the old address must go on leading to the new one, and the form of the link must stay.
+- The code is made by `site/vendor/qrcode`, without another company's service.
+
 ## The picture of a town
 
 `scripts/build_town_pictures.py` draws a picture of every town with every build, in Greek and English: its name, one figure and its map to scale. Social apps show the Greek one beside a link to `/<town>`, and "Share this town" on the page (`site/features/town-picture.js`) saves or sends the one in the visitor's language. A new town needs nothing here.
@@ -441,6 +451,12 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 - `/schools` links to `/#<town>/to-school`, and to `/#<town>/to-school/<lat>,<lon>` for one school. Only the start is then missing. What the visitor types is neither sent nor kept.
 
 **A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.
+
+**How far in 10 minutes.** The tool "Wheelchair, pram" shows from a pressed point which streets one reaches on wide enough sidewalks, beside all that somebody on foot reaches (`site/reach.js`). It uses the network of the routes, at 1.2 m a second for everybody as in a round walk, so that only the sidewalks make the difference.
+
+- What no source measured is never taken as wide enough. It has a colour of its own, and the page says how far one would get if all of it were. Pedestrian streets count as usable, footpaths as unknown, and steps are for people on foot.
+- `NEAR` in `site/features/who-fits.js` lists the towns that offer it, for each choice: only where from fewer than half of the starting points most of what is near is unknown. `tests/test_reach.py` measures every town with routes and fails when one belongs in the list or no longer does.
+- It says nothing about obstacles, kerbs, ramps or slope, so the real reach is smaller.
 
 **A round walk.** "Round walk", beside "To a place", suggests a walk of about 20, 30 or 45 minutes that comes back to its start. `site/round.js` looks for it and is fetched when a visitor first asks. The start is typed, picked on the map, or taken from the street or neighbourhood that is open.
 

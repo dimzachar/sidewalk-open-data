@@ -82,7 +82,7 @@ def test_what_the_server_can_tell_about_a_street_or_a_route_is_what_the_page_say
     # the side of that square: a degree of longitude is shorter the further north it is
     side = 40075017 / 2 ** zoom / math.cosh(math.pi * (1 - 2 * y / 2 ** zoom)); told = int(re.search(r'map square about (\d+) m wide', says('privacy.location.text'))[1]); assert abs(side - told) < 20
     link = page.input_value('#share-link'); assert '?street=' in link      # in the query, which a server receives, and not after a #
-    assert '?route=' in read('site/route.js') and 'the server receives the street, or the two points of the route' in says('privacy.location.text')
+    assert '?route=' in read('site/route.js') and 'has that street, or the points of that route, in its address' in says('privacy.leave.text')
 
 def test_no_page_loads_a_file_from_another_server():
     for f in [*SITE.glob('*.html'), *SITE.glob('*.js'), *(SITE / 'vendor').rglob('*.css'), SITE / 'streets/en/athens.html']:
