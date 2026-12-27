@@ -129,5 +129,5 @@ def content(texts, towns, lists, reasons, lang, day):
     planned = [n for n, r in reasons.items() if r == 'planned']
     if planned: left += (f'<h3>{esc(T("planned"))}</h3><p>{esc(T("why.planned"))}</p><p id="planned-{lang}">{", ".join(map(link, planned))}</p>')
     out.append(folds(fold(esc(T('read_title')), f'<p>{esc(T("count", n=len(ranked), all=len(towns)))}</p>' + read), fold(esc(T('out')), left, figure=len(reasons))))
-    out.append(f'<p class="s">{esc(T("built", day=today))} <a href="data">{esc(texts["take.all"][lang])}</a></p>')
+    out.append(f'<p class="s">{esc(T("built", day=today))} <a href="data">{esc(texts["compare.data"][lang])}</a></p>')
     return '\n'.join(out)

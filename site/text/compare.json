@@ -1,11 +1,12 @@
 {
+ "compare.data": {"en": "All towns in one format, also for programs", "el": "Όλες οι πόλεις σε μία μορφή, και για προγράμματα"},
  "compare.link": {"en": "Compare towns", "el": "Σύγκριση πόλεων"},
  "compare.title": {"en": "Sidewalks too narrow: Greek towns compared", "el": "Πολύ στενά πεζοδρόμια: σύγκριση ελληνικών πόλεων"},
  "compare.lead": {"en": "How much of each town has no sidewalk, or a narrow one. Only towns that were measured in the same way are ranked together.", "el": "Σε πόσο μέρος κάθε πόλης δεν υπάρχει πεζοδρόμιο ή είναι στενό. Κατατάσσονται μαζί μόνο πόλεις που μετρήθηκαν με τον ίδιο τρόπο."},
  "compare.count": {"en": "{n} of the {all} towns on the map can be compared fairly today. The others are listed below, each with the reason.", "el": "Από τις {all} πόλεις του χάρτη, δίκαια μπορούν να συγκριθούν σήμερα οι {n}. Οι άλλες αναφέρονται πιο κάτω, καθεμία με τον λόγο."},
  "compare.whole": {"en": "Whole towns: no sidewalk, or one under {limit} m", "el": "Ολόκληρες πόλεις: χωρίς πεζοδρόμιο ή με πεζοδρόμιο κάτω από {limit} μ."},
  "compare.centre": {"en": "Town centres: no sidewalk, or one under {limit} m", "el": "Κέντρα πόλεων: χωρίς πεζοδρόμιο ή με πεζοδρόμιο κάτω από {limit} μ."},
- "compare.second": {"en": "The widths of {towns} do not split at {first} m, so this second list uses {limit} m. Its figures cannot be set beside those above.", "el": "Τα πλάτη για: {towns} δεν χωρίζονται στο {first} μ., γι’ αυτό η δεύτερη αυτή λίστα έχει όριο το {limit} μ. Τα ποσοστά της δεν συγκρίνονται με τα παραπάνω."},
+ "compare.second": {"en": "The widths of {towns} do not split at {first} m, so there is also a list with the limit {limit} m. Its figures cannot be set beside those of the other lists.", "el": "Τα πλάτη για: {towns} δεν χωρίζονται στο {first} μ., γι’ αυτό υπάρχει και λίστα με όριο το {limit} μ. Τα ποσοστά της δεν συγκρίνονται με αυτά των άλλων λιστών."},
  "compare.none": {"en": "No sidewalk", "el": "Χωρίς πεζοδρόμιο"},
  "compare.under": {"en": "Under {limit} m", "el": "Κάτω από {limit} μ."},
  "compare.wider": {"en": "{limit} m or wider", "el": "{limit} μ. ή περισσότερο"},

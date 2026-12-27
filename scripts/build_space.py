@@ -97,5 +97,5 @@ def content(texts, towns, lang, day):
     for key, names in (('little', [n for n, t in towns.items() if t['m'] and not has_figure(t)]), ('none', [n for n, t in towns.items() if not t['m']])):
         if names: left += (f'<h3>{esc(T(key))}</h3><p>{esc(T(key + ".about", least=LEAST))}</p><p>{", ".join(map(link, by_name(towns, names, lang)))}</p>')
     out.append(folds(fold(esc(T("read_title")), read), fold(esc(T("out")), left, figure=len(towns) - len(shown))) + f'<p><a href="compare">{esc(T("compare"))}</a></p>')
-    out.append(f'<p class="s">{esc(T("built", day=today))} <a href="data">{esc(texts["take.all"][lang])}</a></p>')
+    out.append(f'<p class="s">{esc(T("built", day=today))} <a href="data">{esc(texts["compare.data"][lang])}</a></p>')
     return '\n'.join(out)

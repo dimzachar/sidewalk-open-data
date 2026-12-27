@@ -1215,7 +1215,7 @@
  "take.geojson": {
   "en": "Save GeoJSON",
   "el": "Λήψη GeoJSON"},
- "take.all": {"en": "All towns in one format, also for programs", "el": "Όλες οι πόλεις σε μία μορφή, και για προγράμματα"},
+ "take.tables": {"en": "Simpler tables of every town, with each column explained and how to open them", "el": "Πιο απλοί πίνακες για κάθε πόλη, με εξήγηση κάθε στήλης και πώς ανοίγουν"},
  "open.title": {"en": "Street and sidewalk widths in Greece: open dataset", "el": "Πλάτη δρόμων και πεζοδρομίων στην Ελλάδα: ανοικτά δεδομένα"},
  "open.lead": {"en": "Every width on the map, for all towns, in one format. New towns are added as soon as they are on the map.", "el": "Όλα τα πλάτη του χάρτη, για όλες τις πόλεις, σε μία μορφή. Κάθε νέα πόλη προστίθεται μόλις μπει στον χάρτη."},
  "open.back": {"en": "Back to the map", "el": "Πίσω στον χάρτη"},

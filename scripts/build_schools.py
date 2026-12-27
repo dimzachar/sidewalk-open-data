@@ -88,5 +88,5 @@ def content(texts, lang, towns, closed, day, read_on, page='schools', related=re
     if rest: more.append(fold(esc(T("rest")), f'<p>{esc(T("rest_lead"))}</p><dl>{others}</dl>', figure=len(rest)))
     if closed: more.append(fold(esc(S("closed")), f'<p>{esc(S("closed_lead"))} {", ".join(link(n, name) for n, name in closed.items())}</p>', figure=len(closed)))
     out.append(folds(*more, near))
-    out.append(f'<p class="s">{esc(T("built", day=date(day)))} <a href="https://www.openstreetmap.org/copyright">{esc(S("osm"))}</a>. <a href="data">{esc(texts["take.all"][lang])}</a></p>')
+    out.append(f'<p class="s">{esc(T("built", day=date(day)))} <a href="https://www.openstreetmap.org/copyright">{esc(S("osm"))}</a>. <a href="data">{esc(texts["compare.data"][lang])}</a></p>')
     return '\n'.join(out)
