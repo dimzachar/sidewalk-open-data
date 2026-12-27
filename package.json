@@ -1,6 +1,7 @@
 {
 	"name": "sidewalk-map",
 	"private": true,
+	"license": "MIT",
 	"type": "module",
 	"scripts": {
 		"site": "python3 scripts/build_site.py data site _site && python3 scripts/build_sitemap.py data _site",

@@ -96,8 +96,8 @@
   "el": "Σύνδεσμοι, μηνύματα και χάρτες σε άρθρα"
  },
  "legal.privacy.leave.text": {
-  "en": "- A link to another site, such as a municipality or OpenStreetMap, takes you there. Their rules apply from then on.\n- The text for your municipality opens in your own mail program. We do not see whether you send it, or to whom.\n- A map of ours inside somebody else’s article loads only from our site and stores nothing in your browser.",
-  "el": "- Ένας σύνδεσμος προς άλλον ιστότοπο, όπως ενός δήμου ή του OpenStreetMap, σας πηγαίνει εκεί. Από εκεί και πέρα ισχύουν οι δικοί τους κανόνες.\n- Το κείμενο για τον δήμο σας ανοίγει στο δικό σας πρόγραμμα email. Δεν βλέπουμε αν το στείλατε ούτε σε ποιον.\n- Ένας χάρτης μας μέσα σε άρθρο άλλου ιστότοπου φορτώνει μόνο από εμάς και δεν αποθηκεύει τίποτα στον browser σας."
+  "en": "- A link that somebody shares to a street or a route has that street, or the points of that route, in its address. Whoever opens it sends the address to our site’s server. We keep no record of it.\n- A link to another site, such as a municipality or OpenStreetMap, takes you there. Their rules apply from then on.\n- The text for your municipality opens in your own mail program. We do not see whether you send it, or to whom.\n- A map of ours inside somebody else’s article loads only from our site and stores nothing in your browser.",
+  "el": "- Ένας σύνδεσμος που μοιράζεται κάποιος για έναν δρόμο ή μια διαδρομή έχει στη διεύθυνσή του τον δρόμο ή τα σημεία της διαδρομής. Όποιος τον ανοίγει στέλνει τη διεύθυνση αυτή στον διακομιστή του ιστότοπού μας. Δεν κρατάμε αρχείο για αυτό.\n- Ένας σύνδεσμος προς άλλον ιστότοπο, όπως ενός δήμου ή του OpenStreetMap, σας πηγαίνει εκεί. Από εκεί και πέρα ισχύουν οι δικοί τους κανόνες.\n- Το κείμενο για τον δήμο σας ανοίγει στο δικό σας πρόγραμμα email. Δεν βλέπουμε αν το στείλατε ούτε σε ποιον.\n- Ένας χάρτης μας μέσα σε άρθρο άλλου ιστότοπου φορτώνει μόνο από εμάς και δεν αποθηκεύει τίποτα στον browser σας."
  },
  "legal.privacy.names.title": {
   "en": "Names in the data",
@@ -172,8 +172,8 @@
   "el": "Ο κώδικας"
  },
  "legal.terms.code.text": {
-  "en": "Everybody can read the code [on GitHub]({source}). It has no licence for reuse yet, so ask first. Two parts by others have licences of their own: [Leaflet](/vendor/leaflet/LICENSE), which draws the map, and [Commissioner](/vendor/commissioner/OFL.txt), the typeface.",
-  "el": "Τον κώδικα μπορεί να τον διαβάσει ο καθένας [στο GitHub]({source}). Δεν έχει ακόμη άδεια για επαναχρησιμοποίηση, γι’ αυτό ρωτήστε πρώτα. Δύο κομμάτια άλλων έχουν δικές τους άδειες: το [Leaflet](/vendor/leaflet/LICENSE), που σχεδιάζει τον χάρτη, και η γραμματοσειρά [Commissioner](/vendor/commissioner/OFL.txt)."
+  "en": "The code is [on GitHub]({source}) under the [MIT licence]({source}/blob/master/LICENSE): you may use, change and sell it, if you keep the copyright line. The licence is for the code only, not for the data. Two parts by others have licences of their own: [Leaflet](/vendor/leaflet/LICENSE), which draws the map, and [Commissioner](/vendor/commissioner/OFL.txt), the typeface.",
+  "el": "Ο κώδικας είναι [στο GitHub]({source}) με την [άδεια MIT]({source}/blob/master/LICENSE): μπορείτε να τον χρησιμοποιήσετε, να τον αλλάξετε και να τον πουλήσετε, αν κρατήσετε τη γραμμή των πνευματικών δικαιωμάτων. Η άδεια αφορά μόνο τον κώδικα, όχι τα δεδομένα. Δύο κομμάτια άλλων έχουν δικές τους άδειες: το [Leaflet](/vendor/leaflet/LICENSE), που σχεδιάζει τον χάρτη, και η γραμματοσειρά [Commissioner](/vendor/commissioner/OFL.txt)."
  },
  "legal.terms.reports.title": {
   "en": "What you send us",
