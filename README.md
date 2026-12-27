@@ -168,7 +168,12 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 
 ## The address of the site
 
-It is in `data/site.json`, and every script reads it from there. For a new domain, change it there and in the links of `README.md`, `docs/` and `LICENSE-DATA.txt`. The old address has to keep answering or lead to the new one, because maps in other people's articles use it (`/embed`).
+It is in `data/site.json`, and every script reads it from there. To move the site to a new domain:
+
+1. In Cloudflare, connect `example.gr` and `www.example.gr` to the Worker: Workers & Pages, `sidewalk-map`, Domains. Domains added there stay when a new version is published. Turn Web Analytics off for the domain, because it adds a script of Cloudflare's that `/privacy` does not name.
+2. `python scripts/move_site.py example.gr` changes `data/site.json` and the links in this file, `docs/` and `LICENSE-DATA.txt`. Open a pull request with that and merge it.
+
+`scripts/deploy.sh` publishes the move only when the new address answers with the same pages as the old one. From then on, the pages at the old address lead to the same page, street or route at the new one (`scripts/forward.py`). What other people's sites and programs use keeps answering at the old address: `/embed`, the data files, the pictures and `/mcp`. So never turn off the `workers.dev` address.
 
 ## For search engines
 

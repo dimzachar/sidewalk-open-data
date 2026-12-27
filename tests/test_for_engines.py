@@ -84,9 +84,9 @@ def test_every_text_for_search_engines_is_used():
     assert not [k for k in TEXT if k.startswith('search.') and k not in kinds and not re.search(f'[\'"]{re.escape(k)}[\'"]', code)]
 
 def test_the_address_is_written_in_one_place():
-    host = address.SITE.split('://')[1]
+    hosts = [address.SITE.split('://')[1], *address.BEFORE]
     for f in subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\n'):
-        if f and (ROOT / f).suffix in ('.py', '.js', '.ts', '.html', '.json', '.yml', '.sh') and f != 'data/site.json' and (ROOT / f).is_file(): assert host not in (ROOT / f).read_text(encoding='utf8'), f
+        if f and (ROOT / f).suffix in ('.py', '.js', '.ts', '.html', '.json', '.yml', '.sh') and f != 'data/site.json' and (ROOT / f).is_file(): assert not [h for h in hosts if h in (ROOT / f).read_text(encoding='utf8')], f
 
 @pytest.mark.parametrize('locale', ['en-US', 'el-GR'])
 def test_the_greek_map_is_greek_for_everybody_until_they_choose_english(visit, locale):
