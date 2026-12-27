@@ -1,0 +1,35 @@
+"""Whoever opens a link that people share finds a way to a street of their own and to the letter for the municipality."""
+import pytest
+from test_duel import all_that, play
+
+LETTER = '#feature-street-ask-town'
+
+def street(town, low, high):
+    """(name, code) of the shortest street of 200 m or more whose sides are up to 1.5 m or missing on low to high % of their length."""
+    return all_that(town, 1.5, lambda bad, none: low <= bad <= high)[0][1:]
+
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+def test_a_grade_leads_to_the_letter_about_the_visitors_street(visit, locale):
+    name, _ = street('rafina', 60, 100); lang = locale[:2]
+    page = visit(390, 844, town='', locale=locale); asked = []; page.on('request', lambda r: asked.append(r.url)); page.goto(page.site + 'grade/rafina'); box = page.locator(f'#mine-rafina-{lang}'); box.wait_for()
+    assert box.bounding_box()['y'] < 500 and not any('homes/' in u for u in asked)       # in sight without scrolling, and nothing large is fetched before it is used
+    assert page.locator(f'label[for=mine-rafina-{lang}]').inner_text().startswith({'en': 'Type your street', 'el': 'Γράψτε τον δρόμο'}[lang])
+    page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390
+    box.fill(name); page.locator(f'#mine-rafina-{lang}-list li').first.wait_for(); box.press('Enter')
+    page.wait_for_selector('#ask-body'); assert name in page.input_value('#ask-body') and page.inner_text('#card h3') == name and not page.problems
+
+def test_a_list_without_an_opened_town_fetches_nothing_more(visit):
+    page = visit(town=''); asked = []; page.on('request', lambda r: asked.append(r.url)); page.goto(page.site + 'compare'); page.wait_for_load_state('networkidle')
+    assert not any('my-street' in u or 'pick.js' in u for u in asked) and page.locator('.mine input').count() == 0
+
+def test_a_street_without_a_narrow_sidewalk_opens_its_card(visit):
+    name, _ = street('chania', 0, 0)
+    page = visit(town=''); page.goto(page.site + 'compare#rafina'); box = page.locator('#mine-rafina-en'); box.fill(name + ' Χανιά'); page.locator('#mine-rafina-en-list li').first.wait_for(); box.press('Enter')
+    page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=name); assert page.locator(LETTER).get_attribute('open') is None and not page.problems
+
+def test_who_loses_a_challenge_is_led_to_their_own_street(visit):
+    worse, better = street('rafina', 100, 100), street('chalkida', 20, 60)
+    page = play(visit, worse[1]); page.fill('#street', better[0] + ' Χαλκίδα'); page.locator('#street-list li').first.wait_for(); page.press('#street', 'Enter'); page.locator('.act a').wait_for()
+    assert 'crown goes to' in page.inner_text('.say') and 'your own street' in page.inner_text('.act'); link = page.get_attribute('.act a', 'href'); assert '#chalkida/' in link and link.endswith('/write')
+    page.evaluate("location.reload()"); page.locator('.act a').wait_for(); assert '#rafina/' in page.get_attribute('.act a', 'href')       # for anybody else it is the worse one
+    page.locator('.act a').click(); page.wait_for_selector('#ask-body'); assert worse[0] in page.input_value('#ask-body') and not page.problems

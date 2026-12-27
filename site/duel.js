@@ -25,10 +25,10 @@ const get = name => (files[name] ||= fetch('/' + name).then(r => { if (!r.ok) th
 const ready = {};
 /** A town, with its rows as whole-street.js reads them. */
 const load = town => (ready[town] ||= Promise.all([get(`homes/${town}.json`), towns[town].names ? get(towns[town].names) : {}]).then(([t, names]) => ({
-  ...t, town, rows: t.rows.map(([id, name, part, long, left, right, foot, at]) => ({ id, street_name: names[id] ?? t.names[name], part, length_m: long, sides: [left, right], foot, xy: Pick.line(at) })),
+  ...t, town, rows: Pick.rows(t, names),
 })).catch(e => { delete ready[town]; throw e; }));
 
-const middle = xy => { const [a, b] = xy.length > 2 ? [xy[(xy.length - 1) >> 1], xy[((xy.length - 1) >> 1) + 1]] : xy; return [0, 1].map(i => +((a[i] + b[i]) / 2).toFixed(5)); };
+const { middle } = Pick;
 /** Halfway along a line, which is where the card of a street on the map says that it is (Summary.middle). */
 const halfway = xy => {
   const long = xy.slice(1).map((c, i) => Find.away(c, [xy[i]])); let left = long.reduce((s, m) => s + m, 0) / 2, i = 0;
@@ -159,6 +159,7 @@ function outcome(a, b, { winner }) {
 const tool = document.createElement('div'), $ = q => tool.querySelector(q), names = Pick.names(get, towns);
 tool.innerHTML = '<div class="say" role="status"></div><div class="out"></div><div class="pick"></div><div class="more"></div>';
 const now = { mine: null, a: null, b: null }; // the streets, see the start
+let own = null; // the street with which the visitor took up a challenge. Its letter is offered when the other one is worse, which can lie in another town
 let turn = 0, tried = null; // tried: a street that was picked and cannot play
 
 const address = () => '#' + ['mine', 'a', 'b'].filter(k => now[k]).map(k => `${k}=${code(now[k])}`).join('&');
@@ -208,7 +209,7 @@ function show() {
       const mineNow = turn, got = await pick(o);
       if (mineNow !== turn) return;
       const why = barred(got); tried = why && [why, got];
-      if (!why) now[now.a ? 'b' : 'mine'] = got;
+      if (!why) { if (now.a) own = got; now[now.a ? 'b' : 'mine'] = got; }
       show(); tool.scrollIntoView({ block: 'start' });
     },
   });
@@ -223,12 +224,12 @@ async function pick(o) {
 }
 
 function result(a, b) {
-  const say = $('.say'), out = $('.out'), more = $('.more');
+  const say = $('.say'), out = $('.out'), more = $('.more'), mine = own?.rows.includes(b.rows[0]) && weigh(b, b.t.limit).bad > 0;
   if (a.rows.includes(b.rows[0])) { say.innerHTML = `<p class="big">${W('same')}</p>`; return; }
   const g = play(a, b);
   if (g.why) {
     say.innerHTML = `<p class="big">${W('cannot')}</p>${g.why.map(reason).join('')}<p>${W('cannot.then')}</p>`;
-    out.innerHTML = `<div class="ring">${card(b)}</div>${buttons([['next', W('next', { name: named(b) })]])}`;
+    out.innerHTML = `<div class="ring">${card(b)}</div>${buttons([['next', W('next', { name: named(b) })]])}${mine ? act(b, 'act.own') : ''}`;
     sender('next', dare(b)); more.innerHTML = sources([a, b]); return;
   }
   const { winner, limit, rounds } = g, best = [a, b][winner], both = apart([a, b]), cell = (r, i) => (r.key.startsWith('long') ? metres(r.figures[i]) : percent(r.figures[i]));
@@ -237,16 +238,12 @@ function result(a, b) {
   const table = rounds.length > 1 || (lines && limit === MISSING) ? `<table class="rounds"><thead><tr><td></td>${both.map(n => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${lines}</tbody></table>` : ''; // one round alone says what the cards say
   const go = winner === 'fine' ? [['next', W('next', { name: named(b) })]] : [['next', W('next', { name: named(best || b) })], ['result', W('result')]];
   out.innerHTML = `<div class="ring two">${[a, b].map((o, i) => card(o, limit, winner === i || winner === 'draw')).join('')}</div>${limit === MISSING ? `<p class="s">${W('only_missing')}</p>` : ''}
-    ${buttons(go)}<p class="s twins"></p>${table}${key()}${winner === 'fine' ? '' : act(best || a)}`;
+    ${buttons(go)}<p class="s twins"></p>${table}${key()}${winner === 'fine' ? '' : mine && winner !== 1 ? act(b, 'act.own') : act(best || a)}`;
   sender('next', dare(best || b)); if (winner !== 'fine') sender('result', outcome(a, b, g));
   twins(b, 'b'); more.innerHTML = sources([a, b]);
 }
-/** The way to the text for the municipality: the card of the worst stretch on the map. */
-function act(o) {
-  const says = o.t.widths.map(w => Pick.judge(w, o.t.limit)), bad = r => (r.foot ? 0 : r.sides.filter(w => ['none', 'narrow'].includes(says[w])).length * r.length_m), r = o.rows.reduce((x, y) => (bad(y) > bad(x) ? y : x));
-  const to = `${lang() === 'el' ? '/el' : '/'}#${o.town}${r.part ? `-${r.part}` : ''}/${encodeURIComponent(r.id)}/${middle(r.xy).reverse().join()}/write`;
-  return `<section class="act"><h2>${W('act')}</h2><p>${W('act.text', { name: named(o) })}</p><a href="${esc(to)}">${W('act.link')}</a></section>`;
-}
+/** The way to the text for the municipality: the worst stretch of a street on the map. title: the key of the heading. */
+const act = (o, title = 'act') => `<section class="act"><h2>${W(title)}</h2><p>${W('act.text', { name: named(o) })}</p><a href="${esc(Pick.letter(o.t, o.town, o.rows, lang()))}">${W('act.link')}</a></section>`;
 
 async function follow() {
   const q = new URLSearchParams(location.hash.slice(1));

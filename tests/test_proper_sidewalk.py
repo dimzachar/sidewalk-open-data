@@ -86,7 +86,7 @@ def test_it_is_saved_and_sent_on_a_phone_in_greek(visit):
     look(page, 'dafni-ymittos', lambda is_, w: is_ == 'fits 2.05'); assert not english(page)
     with page.expect_download() as d: page.click(f'{BOX} .bt')
     image = Image.open(io.BytesIO(Path(d.value.path()).read_bytes())); assert image.size == (1080, 1350) and len(image.convert('RGB').getcolors(10**6)) > 10
-    page.click(f'{BOX} .send'); (name, text), = page.evaluate('sent'); assert name.endswith('σωστά-πεζοδρόμια.png') and '?street=' in text and 'Γιατί όχι;' in text
+    page.click(f'{BOX} .send'); (name, text), = page.evaluate('sent'); assert name.endswith('σωστά-πεζοδρόμια.png') and '?street=' in text and text.endswith('&here') and 'Γιατί όχι;' in text
     page.click('#street-share'); page.locator('#send img').wait_for()      # both use picture.js, which must not run twice
     page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 320 and not page.problems
 

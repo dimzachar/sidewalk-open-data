@@ -117,6 +117,9 @@ def build(data, page, out, known, preview):
     words = {k.removeprefix('duel.'): v for k, v in texts.items() if k.startswith('duel.') and not k.startswith(('duel.note.', 'duel.preview.', 'duel.picture.')) and k != 'duel.link'}
     words |= {k: texts[f'homes.{k}'] for k in BOX} | {k.removeprefix('homes.'): v for k, v in texts.items() if k.startswith(('homes.bad.', 'homes.only.'))}
     script = json.dumps({'towns': {n: {k: t[k] for k in ('name', 'parts', 'names', 'how') if t.get(k)} for n, t in towns.items()}, 'text': words, 'levels': {'none': NONE, 'shares': SHARES}}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    # the same box on /compare, for the visitor's own street: fetched when a town is opened there (site/my-street.js)
+    with open(f'{out}/my-street.json', 'w', encoding='utf8') as f:
+        json.dump({'towns': {n: {k: t[k] for k in ('name', 'parts', 'names') if t.get(k)} for n, t in towns.items()}, 'text': {k: texts[f'homes.{k}'] for k in BOX} | {'yours': texts['duel.box']}}, f, ensure_ascii=False, separators=(',', ':'))
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|w3|unknown|ped|land|sea|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
     main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, l)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/duel.html', encoding='utf8') as f: template = page_folds.into(f.read())

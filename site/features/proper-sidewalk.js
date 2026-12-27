@@ -134,7 +134,7 @@ export default {
     if (!['fits', 'level'].includes(found.is)) return tell(found.is, { w: num(found.to ?? 0), lane: num(LANE) });
 
     const name = document.createElement('i'); name.innerHTML = p.street_name ? spell(p.street_name) : T('card.unnamed');
-    const x = Picture.texts({ T, num, lang, name: name.textContent }, s, f, index), url = Share.link(p, part), level = found.is === 'level';
+    const x = Picture.texts({ T, num, lang, name: name.textContent }, s, f, index), url = `${Share.link(p, part)}&here`, level = found.is === 'level';
     const span = ([a, b]) => (b === Infinity ? T('width.from', { w: num(a) }) : a === b ? m(a) : T('m', { w: `${num(a)}–${num(b)}` })), has = w => t('room.' + room(w)[1]), before = has(low(f.road)), after = !level && has(found.road[0]);
     const exact = [f.left, f.right, f.road].every(w => w.min_m === w.max_m), least = (v, sure = exact) => (sure ? v : t('least', { room: v })); // a range counts at its lower end
     x.say = t('say'); x.today = t('today'); x.then = t(level ? 'level' : 'then'); x.before = x.labels;
