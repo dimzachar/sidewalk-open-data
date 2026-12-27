@@ -11,9 +11,10 @@ SITE = ROOT / '_site'
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 read = lambda path: (ROOT / path).read_text(encoding='utf8')
 says = lambda key, lang='en': TEXT[f'legal.{key}'][lang]
-PAGES = [f for f in SITE.rglob('*.html') if '<main' in f.read_text(encoding='utf8')]
+PAGES = [f for f in SITE.rglob('*.html') if f != SITE / 'index.html' and '<main' in f.read_text(encoding='utf8')]
 
 def test_every_page_links_both_in_its_own_language():
+    # the map page has them in a group of its own, see the next test
     assert len(PAGES) > 100
     for f in PAGES:
         for tag, lang, body in re.findall(r'(<main(?: lang="(\w+)")?[^>]*>)(.*?)</main>', f.read_text(encoding='utf8'), re.S):

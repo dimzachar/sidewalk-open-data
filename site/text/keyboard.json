@@ -1,0 +1,5 @@
+{
+  "keyboard.skip": {"en": "Go to the search for a town or street", "el": "Μετάβαση στην αναζήτηση πόλης ή δρόμου"},
+  "keyboard.map": {"en": "The arrow keys move the map, + and − zoom, and Enter opens the street in the circle in the middle.", "el": "Τα βέλη μετακινούν τον χάρτη, τα + και − αλλάζουν τη μεγέθυνση και το Enter ανοίγει τον δρόμο στον κύκλο στη μέση."},
+  "keyboard.none": {"en": "No street in the middle of the map. Move the map and press Enter again.", "el": "Δεν υπάρχει δρόμος στη μέση του χάρτη. Μετακινήστε τον χάρτη και πατήστε ξανά Enter."}
+}
