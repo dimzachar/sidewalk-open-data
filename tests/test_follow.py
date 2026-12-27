@@ -17,7 +17,7 @@ PLAN = """([legs, crossed, o]) => { const c = ([x, y]) => [23.7 + x / (111320 * 
   const route = { crossed, legs: legs.map(l => ({ side: 0, back: false, kind: 'x', ...l, xy: l.xy.map(c), m: l.xy.slice(1).reduce((s, b, i) => s + Math.hypot(b[0] - l.xy[i][0], b[1] - l.xy[i][1]), 0), p: { id: n++, street_name: l.name, ...l.p } })) };
   const sides = p => legs[p.id].sides || [null, null], way = Follow.plan(route, scale, { sides, middle: (p, i) => legs[p.id].middle === i, ...o });
   const track = o.track && Follow.tracker(way, !!o.loop), k = c([0, 0]);
-  return { events: way.events.map(e => ({ s: Math.round(e.s), turn: e.turn, street: e.street && e.section.name, walk: e.walk, ramp: e.ramp || null, sides: [e.section.left, e.section.right] })), m: way.m,
+  return { events: way.events.map(e => ({ s: Math.round(e.s), turn: e.turn, street: e.street && e.section.name, walk: e.walk, ramp: e.ramp || null, steps: !!e.steps, on: e.section.kind, sides: [e.section.left, e.section.right] })), m: way.m,
     states: o.track?.map(([x, y, wrong = 8]) => { const p = c([x, y]), g = track([p[0] * scale[0], p[1] * scale[1]], wrong); return [g.state, Math.round(g.s)]; }) }; }"""
 
 def enter(page, address, start, end=None, round_walk=False):
@@ -70,6 +70,47 @@ def test_junctions_close_together_are_one_turn_and_crossings_without_ramps_are_n
     crossed = [{'state': 'none', 'leg': 3}, {'state': 'both_ends', 'leg': 1}, {'state': 'unknown', 'leg': 2}]
     assert [(e['turn'], e['street'], e['ramp']) for e in plan(legs, crossed)['events']] == [('left', 'B', None)]
     assert [(e['turn'], e['ramp']) for e in plan(legs, crossed, crossings=True)['events']] == [('left', None), (None, 'none')]
+
+def test_steps_between_two_junctions_are_an_event_however_short(plan):
+    on = lambda *more: [(e['s'], e['steps'], e['on'] or None) for e in plan([{'name': 'A', 'xy': [[0, 0], [100, 0]]}, *more])['events']]
+    stairs = {'name': None, 'kind': 'steps', 'xy': [[100, 0], [104, 0]]}
+    assert on(stairs, {'name': 'A', 'xy': [[104, 0], [200, 0]]}) == [(100, True, None)]
+    assert on(stairs, {'name': 'B', 'xy': [[104, 0], [104, 100]]}) == [(100, True, None)]
+    assert on({**stairs, 'xy': [[100, 0], [150, 0]]}, {'name': 'A', 'xy': [[150, 0], [200, 0]]}) == [(100, True, 'steps'), (150, False, None)]
+    walks = [e['walk'] for e in plan([{'name': 'A', 'xy': [[0, 0], [100, 0]]}, {**stairs, 'xy': [[100, 0], [120, 0]]}, {'name': 'A', 'xy': [[120, 0], [125, 0]]}, {**stairs, 'xy': [[125, 0], [128, 0]]}, {'name': 'A', 'xy': [[128, 0], [200, 0]]}])['events']]
+    assert walks == [['steps'], None]      # after a landing come more steps, so they do not "end" there
+
+@pytest.fixture
+def guided(visit):
+    """A page whose guide was started once. given is what the routes hand to it."""
+    page = enter(visit(390, 844), visit().site + '#agios-nikolaos', 'Εργατικής Εστίας', 'Πλαστήρα'); go(page); page.click('#fo-stop')
+    page.evaluate('() => { const was = Follow.start; Follow.start = o => { self.given ||= o; return was(o); }; }'); go(page); page.click('#fo-stop'); return page
+
+def test_every_flight_of_steps_on_real_routes_is_an_event(guided):
+    got = guided.evaluate("""() => { const { net, sides, middle } = given, E = net.edges.filter(e => !e.p.link), missed = []; let stairs = 0;
+        for (let i = 0; i < 300; i++) {
+          const [a, b] = [E[i * 37 % E.length], E[i * 101 % E.length]], route = a !== b && a.group === b.group && Walk.find(net, { e: a, t: a.m / 2 }, { e: b, t: b.m / 2 });
+          if (!route) continue;
+          const way = Follow.plan(route, net.scale, { sides, middle }), flights = way.sections.filter(x => x.kind === 'steps');
+          for (const [k, x] of flights.entries()) {
+            if (!x.from || (k && x.from - flights[k - 1].to < 12)) continue; // where the walk begins, or a landing between two flights
+            stairs++;
+            if (!way.events.some(e => e.steps && e.s <= x.from + 0.1 && x.from - e.s < 40)) missed.push([a.p.id, b.p.id, x.from]);
+          }
+        }
+        return { stairs, missed }; }""")
+    assert got['stairs'] > 100 and got['missed'] == [] and not guided.problems
+
+def test_steps_are_said_in_words(guided):
+    def said(*legs):
+        guided.evaluate("""legs => { const k = given.net.scale, c = ([x, y]) => [25.71 + x / k[0], 35.19 + y / k[1]];
+            const route = { crossed: [], legs: legs.map(([name, kind, a, b]) => ({ p: { street_name: name }, kind, side: 0, back: false, m: Math.hypot(b[0] - a[0], b[1] - a[1]), xy: [c(a), c(b)] })) };
+            self.at = (x, y) => { const [lon, lat] = c([x, y]); phone.at(lat, lon, 8); }; self.guide = Follow.start({ ...given, route, loop: false, sides: () => [null, null], middle: () => false, done() {} }); }""", legs)
+        guided.evaluate('at(50, 0)'); near = guided.evaluate(NEXT); guided.evaluate('([x, y]) => { at(80, 0); at(100, 0); at(x, y); }', legs[-1][3]); end = guided.evaluate(NEXT); guided.evaluate('guide.stop()')
+        return near['what'], end['there']
+    near, end = said(['A', 'x', [0, 0], [100, 0]], [None, 'steps', [100, 0], [104, 0]], ['B', 'x', [104, 0], [104, 100]]); assert 'turn left, B' in near and says('steps') in near and end == says('end_note')
+    near, end = said([None, 'path', [0, 0], [100, 0]], [None, 'steps', [100, 0], [100, 40]])      # from a footpath onto steps, neither with a name
+    assert f"turn left, {says('walk.steps')}" in near and says('steps') not in near and end == f"{says('end_steps')} {says('end_note')}" and not guided.problems
 
 # ---- where the walker is
 
@@ -130,6 +171,8 @@ def test_a_wrong_turn_a_new_route_and_a_lost_position(visit):
     v = walk(page, [points[0]], wrong=300)[0]; assert '300' in v['what'] and v['there'].startswith(starts('next')) and not v['left']
     walk(page, steps(new['line'], 8)[:5]); page.clock.run_for(25_000); now = page.evaluate(NEXT); assert now['what'] == now['say'].split('. ')[0] + '.' == says('lost')
     assert walk(page, steps(new['line'], 8)[5:6])[0]['what'] != says('lost')
+    page.clock.set_system_time(page.evaluate('Date.now()') + 60_000); page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    assert page.inner_text('#fo-what') == says('lost') and walk(page, steps(new['line'], 8)[6:7])[0]['what'] != says('lost')      # out of a pocket after a minute, before the next position
     page.evaluate('phone.fail(2)'); assert page.evaluate('phone.on.size') == 1      # no position for a moment is no reason to stop
     page.click('#fo-stop'); assert page.evaluate('phone.on.size') == 0 and not page.problems
 

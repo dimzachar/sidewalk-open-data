@@ -64,7 +64,11 @@ const Follow = (() => {
       const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - c[0], d[1] - c[1]], angle = (Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]) * 180) / Math.PI;
       const before = section(way, o.s - 0.5), after = section(way, o.to + 0.5);
       const e = { s: o.s, turn: Math.abs(angle) >= ROUND ? 'back' : angle >= TURN ? 'left' : angle <= -TURN ? 'right' : null, section: after, street: before.name !== after.name, walk: before === after ? null : change(before, after) };
-      if (e.turn || e.walk || (e.street && after.name)) events.push(e);
+      // steps between two junctions that are one place to turn: neither the street before nor the one after has them
+      const on = before.kind === 'steps' && after.kind === 'steps', landing = on && o.to - o.s < NEAR; // a short landing between two flights gets no word
+      e.steps = !landing && sections.some(x => x.kind === 'steps' && x.from > o.s - 0.01 && x.from < o.to + 0.01);
+      if (e.steps && before.kind === 'steps') e.walk = on ? ['steps'] : null; // another flight follows, so the steps do not end here
+      if (e.turn || e.walk || e.steps || (e.street && after.name)) events.push(e);
     }
     if (crossings) for (const c of route.crossed) if (['none', 'one_end', 'not_adequate'].includes(c.state)) {
       const s = starts[c.leg] ?? whole, e = events.find(e => Math.abs(e.s - s) < NEAR);
@@ -175,9 +179,10 @@ const Follow = (() => {
     /** What happens at an event, in a few words. */
     function what(e, name) {
       const x = e.section, to = x.name ? name(x.name) : x.kind && T('follow.walk.'+x.kind), said = [];
-      if (e.turn) said.push(T('follow.turn.'+e.turn + (e.street && to && e.turn !== 'back' ? '_into' : ''), { street: to }));
+      if (e.turn) said.push(T('follow.turn.'+e.turn + ((e.street || !x.name) && to && e.turn !== 'back' ? '_into' : ''), { street: to }));
       else if (e.street && x.name) said.push(T('follow.on', { street: to }));
       else if (e.walk) said.push(T('follow.walk.'+e.walk[0]));
+      if (e.steps && (x.kind !== 'steps' || (e.turn === 'back' && !x.name))) said.push(T('follow.steps'));
       if (e.ramp) said.push(T('follow.ramp.'+e.ramp));
       return said.join('. ');
     }
@@ -188,7 +193,7 @@ const Follow = (() => {
     function words(name) {
       if (failed) return { what: T('follow.refused'), over: true };
       if (!at) return { what: T('follow.looking') };
-      if (at.state === 'end') return { what: T(loop ? 'follow.end_round' : 'follow.end'), there: T('follow.end_note'), over: true };
+      if (at.state === 'end') return { what: T(loop ? 'follow.end_round' : 'follow.end'), there: `${way.sections.some(x => x.kind === 'steps' && x.to > way.m - END) ? `${T('follow.end_steps')} ` : ''}${T('follow.end_note')}`, over: true };
       const e = next(way, at.s), coming = e && T('follow.next', { what: what(e, name) }).replace(/\.\.$/, '.');
       if (at.state === 'lost') return { what: T('follow.lost'), there: coming };
       if (at.state === 'vague') return { what: T('follow.vague', { m: far(at.wrong) }), there: coming };
@@ -237,7 +242,7 @@ const Follow = (() => {
     function build() {
       box.innerHTML = `<h1 id="fo-title" tabindex="-1">${T('follow.title')}</h1><div id="fo-next"><svg viewBox="0 0 34 36" aria-hidden="true"><path/></svg><div><p id="fo-what"></p><p id="fo-there"></p></div></div><p id="fo-say" role="status"></p>
 <div id="fo-now"><p id="fo-here"></p><p id="fo-left" class="s"></p></div><div class="b"><button id="fo-again">${T('follow.again')}</button><button id="fo-me">${T('follow.me')}</button></div><p id="fo-msg" class="s" role="status"></p>
-<div class="b"><button id="fo-stop"></button><span class="b tg" role="group" aria-label="${T('follow.signals')}"><button id="fo-sound" aria-pressed="${sound}">${T('follow.sound')}</button><button id="fo-buzz" aria-pressed="${buzz}">${T('follow.buzz')}</button></span></div><p class="s" id="fo-care">${T('follow.care')}</p>`;
+<div class="b"><button id="fo-stop"></button><span class="b tg" role="group" aria-label="${T('follow.signals')}"><button id="fo-sound" aria-pressed="${sound}">${T('follow.sound')}</button><button id="fo-buzz" aria-pressed="${buzz}">${T('follow.buzz')}</button></span></div><p class="s" id="fo-care">${T('follow.care')}${o.crossings ? ` ${T('follow.care_ramps')}` : ''}</p>`;
       const $ = i => box.querySelector(`#fo-${i}`);
       ($('buzz').hidden = !navigator.vibrate), ($('stop').onclick = () => stop(true));
       $('me').onclick = () => { held = true; follow(true), show(), $('title').focus({ preventScroll: true }); };
@@ -275,7 +280,9 @@ const Follow = (() => {
     }
 
     // ---- the position
-    const silent = () => { clearTimeout(timer), (timer = setTimeout(() => { at = { s: 0, ...at, state: 'lost' }; show(), announcements(); }, SILENT * 1000)); };
+    let heard; // when the last position came
+    const lose = () => { at = { s: 0, ...at, state: 'lost' }; show(), announcements(); };
+    const silent = () => { clearTimeout(timer), (heard = Date.now()), (timer = setTimeout(lose, SILENT * 1000)); };
     function moved({ coords: c }) {
       if (stopped || failed) return;
       const first = !me;
@@ -287,7 +294,12 @@ const Follow = (() => {
       if (stopped || e.code !== 1) return; // without a position for now: the clock above says so, and the phone goes on looking
       (failed = true), rest(), show(), (box.querySelector('#fo-say').textContent = T('follow.refused'));
     }
-    const awake = () => { if (!stopped && !document.hidden) navigator.wakeLock?.request('screen').then(l => (stopped || failed || at?.state === 'end' ? l.release() : (lock = l)), () => {}); }; // the walk works without it
+    const awake = () => {
+      if (stopped || document.hidden) return;
+      // a phone that was in a pocket stops the clock above, and what the page said then is about another place
+      if (Date.now() - heard > SILENT * 1000) lose();
+      navigator.wakeLock?.request('screen').then(l => (stopped || failed || at?.state === 'end' ? l.release() : (lock = l)), () => {}); // the walk works without it
+    };
     /** No position is asked for any more. What the page says stays until the visitor closes it. */
     function rest() {
       navigator.geolocation.clearWatch(watch), clearTimeout(timer), lock?.release(), (lock = null);
