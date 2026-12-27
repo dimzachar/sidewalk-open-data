@@ -73,6 +73,7 @@ head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escap
 own={k for x in about.values() for k in x['text']}|{k for x in fetched.values() for k in x['text']}       # these come with the town, or with a part that is fetched
 # the features in site/features/: features.js knows where each belongs, and fetches it with its texts when a visitor opens it
 features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for k in {**f['text'],**x}}
+own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
 own|={k for k in T if k.startswith('health.') and k!='health.link'}       # these are only on the page /health
 own|={k for k in T if k.startswith(('stops.','schools.')) and k not in('stops.link','schools.link')}       # these are only on the pages /stops and /schools
 with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=i.read().split('*/\n',1)[1]      # without the explanation at its top, because every visitor downloads it
@@ -114,6 +115,7 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.j
 open_data.join()
 if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
 import build_town_pictures;pictures=build_town_pictures.build(DATA,PAGE,OUT,SITE)
+import build_embed;build_embed.build(PAGE,OUT,T)        # the map of one town or street that other sites can show, and the rule that they can show nothing else
 # The address of a town to send to people, /<town>?street=...: apps read its preview, and a browser goes on to the map. A file, so it never starts the Worker.
 for a,t in towns.items():
     kind='today' if 'walk' in t['views'] else 'planned' if 'plan' in t['views'] else 'roads';title=T[f'preview.title.{kind}']['el'].replace('{town}',T[f'area.{a}']['el'])
@@ -126,6 +128,7 @@ location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
 build_streets.build(DATA, PAGE, OUT)        # the streets as text, for people who cannot read the map
+import build_to_school;build_to_school.build(DATA,OUT,towns)        # the schools for the walking routes, which /schools links to
 import build_schools,build_stops;build_stops.build(DATA, PAGE, OUT);build_schools.build(DATA, PAGE, OUT)        # the pages of the bus stops and schools with narrow or missing sidewalks
 build_health.build(DATA, PAGE, OUT)        # the same page for hospitals, health centres and similar services
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
