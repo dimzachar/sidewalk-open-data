@@ -17,7 +17,7 @@ PLAN = """([legs, crossed, o]) => { const c = ([x, y]) => [23.7 + x / (111320 * 
   const route = { crossed, legs: legs.map(l => ({ side: 0, back: false, kind: 'x', ...l, xy: l.xy.map(c), m: l.xy.slice(1).reduce((s, b, i) => s + Math.hypot(b[0] - l.xy[i][0], b[1] - l.xy[i][1]), 0), p: { id: n++, street_name: l.name, ...l.p } })) };
   const sides = p => legs[p.id].sides || [null, null], way = Follow.plan(route, scale, { sides, middle: (p, i) => legs[p.id].middle === i, ...o });
   const track = o.track && Follow.tracker(way, !!o.loop), k = c([0, 0]);
-  return { events: way.events.map(e => ({ s: Math.round(e.s), turn: e.turn, street: e.street && e.section.name, walk: e.walk, ramp: e.ramp || null, steps: !!e.steps, on: e.section.kind, sides: [e.section.left, e.section.right] })), m: way.m,
+  return { events: way.events.map(e => ({ s: Math.round(e.s), turn: e.turn, street: e.street && e.section.name, walk: e.walk, ramp: e.ramp || null, steps: !!e.steps, then: e.then || null, on: e.section.kind, sides: [e.section.left, e.section.right] })), m: way.m,
     states: o.track?.map(([x, y, wrong = 8]) => { const p = c([x, y]), g = track([p[0] * scale[0], p[1] * scale[1]], wrong); return [g.state, Math.round(g.s)]; }) }; }"""
 
 def enter(page, address, start, end=None, round_walk=False):
@@ -28,6 +28,8 @@ def enter(page, address, start, end=None, round_walk=False):
     for i, v in (('#wk-from', start), ('#wk-to', end)):
         if v: page.fill(i, v); page.press(i, 'Enter')
     page.locator('#wk-go').wait_for(); return page
+
+def stand(points): return points + points[-1:] * 3      # who arrives stands there for a few seconds
 
 def go(page):
     page.click('#wk-go'); page.locator('#follow').wait_for(); return page.evaluate('Follow.shown()')
@@ -71,6 +73,14 @@ def test_junctions_close_together_are_one_turn_and_crossings_without_ramps_are_n
     assert [(e['turn'], e['street'], e['ramp']) for e in plan(legs, crossed)['events']] == [('left', 'B', None)]
     assert [(e['turn'], e['ramp']) for e in plan(legs, crossed, crossings=True)['events']] == [('left', None), (None, 'none')]
 
+def test_a_street_that_goes_on_further_along_is_two_turns_and_not_straight_on(plan):
+    turns = lambda *more: [(e['s'], e['turn'], e['then']) for e in plan([{'name': 'A', 'xy': [[0, 0], [100, 0]]}, *more])['events']]
+    assert turns({'name': 'C', 'xy': [[100, 0], [100, 9]]}, {'name': 'A', 'xy': [[100, 9], [200, 9]]}) == [(100, 'left', 'right')]
+    assert turns({'name': 'C', 'xy': [[100, 0], [100, -9]]}, {'name': 'B', 'xy': [[100, -9], [0, -9]]}) == [(100, 'right', 'right')]
+    # further apart they are two places, also with a third junction between them that would tie them together
+    assert turns({'name': 'C', 'xy': [[100, 0], [100, 10]]}, {'name': 'C', 'xy': [[100, 10], [100, 20]]}, {'name': 'A', 'xy': [[100, 20], [200, 20]]}) == [(100, 'left', None), (120, 'right', None)]
+    assert turns({'name': 'C', 'xy': [[100, 0], [100, 2]]}, {'name': 'A', 'xy': [[100, 2], [200, 2]]}) == []      # a line that is drawn 2 m beside itself
+
 def test_steps_between_two_junctions_are_an_event_however_short(plan):
     on = lambda *more: [(e['s'], e['steps'], e['on'] or None) for e in plan([{'name': 'A', 'xy': [[0, 0], [100, 0]]}, *more])['events']]
     stairs = {'name': None, 'kind': 'steps', 'xy': [[100, 0], [104, 0]]}
@@ -101,16 +111,35 @@ def test_every_flight_of_steps_on_real_routes_is_an_event(guided):
         return { stairs, missed }; }""")
     assert got['stairs'] > 100 and got['missed'] == [] and not guided.problems
 
+def test_every_turn_of_real_routes_is_said_and_to_the_right_side(guided):
+    got = guided.evaluate("""() => { const { net, sides, middle } = given, E = net.edges.filter(e => !e.p.link), wrong = []; let turns = 0;
+        const at = (w, s) => { const i = Math.max(1, w.at.findIndex(v => v >= s)), t = Math.max(0, Math.min(1, (s - w.at[i - 1]) / (w.at[i] - w.at[i - 1]))); return [0, 1].map(k => w.line[i - 1][k] + t * (w.line[i][k] - w.line[i - 1][k])); };
+        const bend = (w, s, m) => { const [a, b, c] = [at(w, s - m), at(w, s), at(w, s + m)], u = [b[0] - a[0], b[1] - a[1]], v = [c[0] - b[0], c[1] - b[1]]; return Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]) * 180 / Math.PI; };
+        for (let i = 0; i < 300; i++) {
+          const [a, b] = [E[i * 37 % E.length], E[i * 101 % E.length]], route = a !== b && a.group === b.group && Walk.find(net, { e: a, t: a.m / 2 }, { e: b, t: b.m / 2 });
+          if (!route) continue;
+          const way = Follow.plan(route, net.scale, { sides, middle }); let s = 0;
+          for (const l of route.legs.slice(0, -1)) {
+            s += l.m; if (s < 30 || s > way.m - 30) continue;
+            const near = bend(way, s, 8), far = bend(way, s, 25); if (Math.abs(near) < 70 || Math.abs(far) < 70 || near * far < 0) continue; // a turn however one looks at it
+            turns++; const side = near > 0 ? 'left' : 'right';
+            if (!way.events.some(e => e.s <= s + 0.5 && e.to >= s - 0.5 && [e.turn, e.then].some(t => t === side || t === 'back'))) wrong.push([a.p.id, b.p.id, Math.round(s), Math.round(near)]);
+          }
+        }
+        return { turns, wrong }; }""")
+    assert got['turns'] > 500 and got['wrong'] == [] and not guided.problems
+
 def test_steps_are_said_in_words(guided):
     def said(*legs):
         guided.evaluate("""legs => { const k = given.net.scale, c = ([x, y]) => [25.71 + x / k[0], 35.19 + y / k[1]];
             const route = { crossed: [], legs: legs.map(([name, kind, a, b]) => ({ p: { street_name: name }, kind, side: 0, back: false, m: Math.hypot(b[0] - a[0], b[1] - a[1]), xy: [c(a), c(b)] })) };
             self.at = (x, y) => { const [lon, lat] = c([x, y]); phone.at(lat, lon, 8); }; self.guide = Follow.start({ ...given, route, loop: false, sides: () => [null, null], middle: () => false, done() {} }); }""", legs)
-        guided.evaluate('at(50, 0)'); near = guided.evaluate(NEXT); guided.evaluate('([x, y]) => { at(80, 0); at(100, 0); at(x, y); }', legs[-1][3]); end = guided.evaluate(NEXT); guided.evaluate('guide.stop()')
+        guided.evaluate('at(50, 0)'); near = guided.evaluate(NEXT); guided.evaluate('([x, y]) => { at(80, 0); at(100, 0); [1, 2, 3].forEach(() => at(x, y)); }', legs[-1][3]); end = guided.evaluate(NEXT); guided.evaluate('guide.stop()')
         return near['what'], end['there']
     near, end = said(['A', 'x', [0, 0], [100, 0]], [None, 'steps', [100, 0], [104, 0]], ['B', 'x', [104, 0], [104, 100]]); assert 'turn left, B' in near and says('steps') in near and end == says('end_note')
     near, end = said([None, 'path', [0, 0], [100, 0]], [None, 'steps', [100, 0], [100, 40]])      # from a footpath onto steps, neither with a name
-    assert f"turn left, {says('walk.steps')}" in near and says('steps') not in near and end == f"{says('end_steps')} {says('end_note')}" and not guided.problems
+    assert f"turn left, {says('walk.steps')}" in near and says('steps') not in near and end == f"{says('end_steps')} {says('end_note')}"
+    near, _ = said(['A', 'x', [0, 0], [100, 0]], [None, 'x', [100, 0], [100, 9]], ['B', 'x', [100, 9], [200, 9]]); assert f"{says('twice.left_right')}, B" in near and not guided.problems
 
 # ---- where the walker is
 
@@ -126,13 +155,28 @@ def test_a_vague_position_moves_nobody(plan):
 
 def test_going_back_is_noticed_and_turning_round_again_too(plan):
     states = [s for s, _ in track(plan, [[x, 0] for x in (0, 60, 120, 110, 95, 80, 60, 40, 50, 60, 80)])]
-    assert states[:5] == ['on'] * 5 and states[5:8] == ['back'] * 3 and states[-1] == 'on'
+    assert states[:7] == ['on'] * 7 and states[7:9] == ['back'] * 2 and states[-1] == 'on'      # after three positions, as for somebody off the route
 
 def test_the_walk_ends_at_the_end_and_a_round_walk_not_at_its_start(plan):
-    assert track(plan, [[0, 0], [300, 0], [300, 120], [301, 180]])[-1] == ['end', 500]
+    arrives = [[0, 0], [300, 0], [300, 120], [301, 180], [300, 190], [300, 195]]
+    assert track(plan, arrives)[-1] == ['end', 500] and track(plan, arrives[:4])[-1][0] == track(plan, arrives[:5])[-1][0] == 'on'      # one position never ends it, because nothing brings the guide back
     square = [{'name': n, 'xy': xy} for n, xy in (('A', [[0, 0], [200, 0]]), ('B', [[200, 0], [200, 200]]), ('C', [[200, 200], [0, 200]]), ('D', [[0, 200], [0, 0]]))]
-    states = track(plan, [[3, 2], [100, 0], [200, 100], [100, 200], [0, 100], [2, 15]], square, loop=True)
-    assert [s for s, _ in states] == ['on'] * 5 + ['end'] and [s for _, s in states][1:5] == [100, 300, 500, 700]
+    states = track(plan, [[3, 2], [100, 0], [200, 100], [100, 200], [0, 100], [2, 15], [1, 8], [0, 3]], square, loop=True)
+    assert [s for s, _ in states] == ['on'] * 7 + ['end'] and [s for _, s in states][1:5] == [100, 300, 500, 700]
+
+def test_a_place_near_the_end_that_the_route_passes_first_does_not_end_it(plan):
+    hook = [{'name': 'A', 'xy': [[0, 0], [200, 0]]}, {'name': 'B', 'xy': [[200, 0], [200, 100]]}, {'name': 'C', 'xy': [[200, 100], [100, 100]]}, {'name': 'D', 'xy': [[100, 100], [100, 15]]}]
+    assert {s for s, _ in track(plan, [[x, 0] for x in range(0, 200, 5)], hook)} == {'on'}
+
+def test_a_phone_that_is_more_wrong_than_it_says_turns_nobody_round(plan):
+    import random
+    street = [{'name': 'A', 'xy': [[0, 0], [1500, 0]]}]; seen = []
+    for seed in range(12):
+        r = random.Random(seed); e = n = 0; points = []
+        for x in range(0, 1400, 4): e, n = (.89 * v + r.gauss(0, 24 * .46) for v in (e, n)); points.append([x + e, n, 8])      # about 24 m wrong, and it says 8
+        seen += [s for s, _ in track(plan, points, street)]
+    assert seen.count('back') < .03 * len(seen) and 'end' not in seen and seen.count('vague') > .2 * len(seen)      # it says that it does not know instead
+    calm = [[x, 6 if x % 8 else -4, 8] for x in range(0, 1400, 4)]; assert {s for s, _ in track(plan, calm, street)} == {'on'}
 
 # ---- the page
 
@@ -142,7 +186,7 @@ def test_a_walk_is_guided_from_start_to_end(visit, town, start, end, locale):
     enter(page, f'{page.site}#{town}', start, end); asked = []; page.on('request', lambda r: asked.append(r.url + (r.post_data or '')))
     assert page.evaluate('phone.asked') == 0      # not before the press
     way = go(page); assert page.evaluate('[phone.asked, phone.on.size]') == [1, 1] and page.inner_text('#fo-what') == says('looking', lang) and page.locator('#card, #wk-sum').first.is_hidden()
-    before, address = page.evaluate('JSON.stringify(localStorage)'), page.url; said = walk(page, steps(way['line'], 8), 9, noise=6)
+    before, address = page.evaluate('JSON.stringify(localStorage)'), page.url; said = walk(page, stand(steps(way['line'], 8)), 9, noise=6)
     seen = [s['what'] for s in said]; assert seen[-1] == says('end', lang) and page.evaluate('phone.on.size') == 0      # it ends by itself, and asks for no position any more
     assert not any(TEXT['follow.off'][lang].split('}')[1] in s or s == says('back', lang) or 'undefined' in s for s in seen)
     turns = [e for e in way['events'] if e['turn'] in ('left', 'right')]; heard = ' | '.join(s['say'] for s in said)
@@ -217,7 +261,7 @@ def test_a_computer_is_not_offered_what_one_carries(visit):
 
 def test_it_works_in_a_kept_town_without_a_connection(host, phone):
     page = phone('agios-nikolaos'); keep(page); host.down = True; enter(page, host.url + '#agios-nikolaos', 'Εργατικής Εστίας', 'Πλαστήρα')
-    way = go(page); said = walk(page, steps(way['line'], 10)); assert said[-1]['what'] == says('end') and not page.problems
+    way = go(page); said = walk(page, stand(steps(way['line'], 10))); assert said[-1]['what'] == says('end') and not page.problems
 
 def test_no_text_calls_anything_safe_or_says_where_somebody_stands():
     for k, v in TEXT.items():

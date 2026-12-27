@@ -9,11 +9,13 @@
 const Follow = (() => {
   const VAGUE = 50; // a position that may be wrong by more metres than this gives no directions
   const AWAY = 30, AGAIN = 3; // off the route: further from it than this, and than the position may be wrong, so many times one after the other
+  const ROUGH = 60; // with a phone that is very wrong, it takes no more than so many metres to be off the route
   const SILENT = 20; // seconds without a position after which the page says so
   const SOON = 60, HERE = 20; // metres before an event at which it is announced
   const END = 25; // the walk is over this close to its end
   const TURN = 35, ROUND = 150; // degrees
-  const NEAR = 12; // junctions closer together than this are one place to turn
+  const NEAR = 12; // junctions within so many metres are one place to turn
+  const SHORT = 4, TWICE = 50; // two turns in one place are both said when so many metres lie between them, and each has so many degrees
   const LOOK = 15; // metres before and after a junction that give its direction
   const LEAST = 10; // a piece of the same street shorter than this gets no words of its own, unless it has steps
 
@@ -57,17 +59,29 @@ const Follow = (() => {
     const way = { line, at, m: whole, sections };
     // junctions that lie close together are one place to turn
     const places = [];
-    for (const b of bounds) places.at(-1) && b - places.at(-1).to < NEAR ? (places.at(-1).to = b) : places.push({ s: b, to: b });
-    const events = [];
-    for (const o of places) {
-      const a = point(way, Math.max(0, o.s - LOOK)), b = point(way, o.s), c = point(way, o.to), d = point(way, Math.min(whole, o.to + LOOK));
-      const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - c[0], d[1] - c[1]], angle = (Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]) * 180) / Math.PI;
-      const before = section(way, o.s - 0.5), after = section(way, o.to + 0.5);
-      const e = { s: o.s, turn: Math.abs(angle) >= ROUND ? 'back' : angle >= TURN ? 'left' : angle <= -TURN ? 'right' : null, section: after, street: before.name !== after.name, walk: before === after ? null : change(before, after) };
+    for (const b of bounds) places.at(-1) && b - places.at(-1).s < NEAR ? (places.at(-1).to = b) : places.push({ s: b, to: b });
+    const events = [], course = (p, q) => { const [a, b] = [point(way, p), point(way, q)]; return [b[0] - a[0], b[1] - a[1]]; };
+    const bend = (u, v) => (Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]) * 180) / Math.PI, side = d => (d > 0 ? 'left' : 'right');
+    for (const [i, o] of places.entries()) {
+      // the direction before and after, without what belongs to the places next to it
+      const from = Math.max(0, o.s - LOOK, Math.min(places[i - 1]?.to ?? 0, o.s - SHORT)), to = Math.min(whole, o.to + LOOK, Math.max(places[i + 1]?.s ?? whole, o.to + SHORT));
+      const u = course(from, o.s), v = course(o.to, to), angle = bend(u, v), before = section(way, o.s - 0.5), after = section(way, o.to + 0.5);
+      const e = { s: o.s, to: o.to, turn: Math.abs(angle) >= ROUND ? 'back' : Math.abs(angle) >= TURN ? side(angle) : null, section: after, street: before.name !== after.name, walk: before === after ? null : change(before, after) };
+      if (o.to - o.s >= SHORT) {
+        // two turns in one place, such as left and at once right where a street goes on a little further along
+        const w = course(o.s, o.to), [one, two] = [bend(u, w), bend(w, v)];
+        const [less, most] = [Math.abs(one), Math.abs(two)].sort((a, b) => a - b);
+        if (most >= TWICE && less >= TURN) (e.turn = side(one)), (e.then = side(two));
+        else if (most >= TWICE) e.turn ||= side(Math.abs(one) > Math.abs(two) ? one : two);
+      } else if (!e.turn) {
+        // a street that bends just before or after its corner hides the turn from the look above
+        const [close, far] = [LOOK / 2, 2 * LOOK].map(m => bend(course(Math.max(0, o.s - m), o.s), course(o.to, Math.min(whole, o.to + m))));
+        if (Math.abs(close) >= TWICE && Math.abs(far) >= TURN && close * far > 0) e.turn = side(close);
+      }
       // steps between two junctions that are one place to turn: neither the street before nor the one after has them
-      const on = before.kind === 'steps' && after.kind === 'steps', landing = on && o.to - o.s < NEAR; // a short landing between two flights gets no word
-      e.steps = !landing && sections.some(x => x.kind === 'steps' && x.from > o.s - 0.01 && x.from < o.to + 0.01);
-      if (e.steps && before.kind === 'steps') e.walk = on ? ['steps'] : null; // another flight follows, so the steps do not end here
+      const on = before.kind === 'steps' && after.kind === 'steps'; // a short landing between two flights gets no word
+      e.steps = !on && sections.some(x => x.kind === 'steps' && x.from > o.s - 0.01 && x.from < o.to + 0.01);
+      if (e.steps && before.kind === 'steps') e.walk = null; // another flight follows, so the steps do not end here
       if (e.turn || e.walk || e.steps || (e.street && after.name)) events.push(e);
     }
     if (crossings) for (const c of route.crossed) if (['none', 'one_end', 'not_adequate'].includes(c.state)) {
@@ -117,26 +131,32 @@ const Follow = (() => {
   }
 
   /** Takes one position after the other, in metres, with how many metres it may be wrong. It gives the state:
-      vague (no directions), on, off (not at the route), back (on the route, but the other way) or end, with s and d. loop: the route ends where it starts. */
+      vague (no directions), on, off (not at the route), back (on the route, but the other way) or end, with s and d. loop: the route ends where it starts.
+      A phone between high buildings is often wrong by more than it says. How far beside the route its positions fall shows that: `rough` is their mean, and the
+      more it is, the more it takes to say that somebody left the route or turned round, and beyond VAGUE there are no directions. A single position never ends the walk, because nothing brings it back. */
   function tracker(way, loop) {
-    let s = 0, top = 0, low = null, off = 0, first = true;
+    let s = 0, top = 0, low = null, off = 0, back = 0, close = 0, rough = 0, lost = false, first = true;
     return (q, wrong) => {
       if (!(wrong <= VAGUE)) return { state: 'vague', s, wrong };
-      const m = match(way, q, s, first ? 0.02 : 0.2), far = m.d > Math.max(AWAY, wrong + 10);
+      const m = match(way, q, s, first ? 0.02 : 0.2), scatter = Math.min(ROUGH, 3 * rough), far = m.d > Math.max(AWAY, wrong + 10, scatter);
       if (far) {
         off++;
         return first || off >= AGAIN ? { state: 'off', s, d: m.d, c: m.c } : { state: low === null ? 'on' : 'back', s, d: m.d, c: m.c };
       }
-      (off = 0), (s = m.s);
+      (off = 0), (s = m.s), (rough += (m.d - rough) / 20);
+      lost = 3 * rough > (lost ? 0.8 : 1) * VAGUE; // then the phone is as vague as one that says so
       if (first) (first = false), (top = s);
       const end = way.line.at(-1), left = way.m - s;
-      if (left <= END ? !loop || top > way.m / 2 : !loop && Math.hypot(q[0] - end[0], q[1] - end[1]) <= HERE) return { state: 'end', s: way.m, d: m.d, c: m.c };
+      const over = left <= END ? !loop || top > way.m / 2 : !loop && left <= 3 * END && Math.hypot(q[0] - end[0], q[1] - end[1]) <= HERE;
+      close = over ? close + 1 : 0;
+      if (close >= AGAIN && !lost) return { state: 'end', s: way.m, d: m.d, c: m.c };
       if (low === null) {
         if (s > top) top = s;
-        else if (top - s > Math.max(AWAY, wrong)) low = s;
+        back = top - s > Math.max(AWAY, wrong, 1.5 * scatter) ? back + 1 : 0;
+        if (back >= AGAIN) low = s;
       } else if (s < low) low = s;
-      else if (s - low > LOOK) (low = null), (top = s);
-      return { state: low === null ? 'on' : 'back', s, d: m.d, c: m.c };
+      else if (s - low > LOOK) (low = null), (top = s), (back = 0);
+      return lost ? { state: 'vague', s, wrong: 3 * rough } : { state: low === null ? 'on' : 'back', s, d: m.d, c: m.c };
     };
   }
 
@@ -179,7 +199,8 @@ const Follow = (() => {
     /** What happens at an event, in a few words. */
     function what(e, name) {
       const x = e.section, to = x.name ? name(x.name) : x.kind && T('follow.walk.'+x.kind), said = [];
-      if (e.turn) said.push(T('follow.turn.'+e.turn + ((e.street || !x.name) && to && e.turn !== 'back' ? '_into' : ''), { street: to }));
+      if (e.then) said.push(T('follow.twice.'+e.turn + '_' + e.then) + ((e.street || !x.name) && to ? `, ${to}` : ''));
+      else if (e.turn) said.push(T('follow.turn.'+e.turn + ((e.street || !x.name) && to && e.turn !== 'back' ? '_into' : ''), { street: to }));
       else if (e.street && x.name) said.push(T('follow.on', { street: to }));
       else if (e.walk) said.push(T('follow.walk.'+e.walk[0]));
       if (e.steps && (x.kind !== 'steps' || (e.turn === 'back' && !x.name))) said.push(T('follow.steps'));
