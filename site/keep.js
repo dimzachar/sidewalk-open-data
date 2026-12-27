@@ -8,7 +8,7 @@ const Keep = (() => {
     const lines = rows.map(({ name, p, html }) => {
       const t = document.createElement('template'); t.innerHTML = html.replace(/<br>/g, '\u0001');
       const [, says, figure] = t.content.firstElementChild.children; says.querySelector('b').remove();
-      return [name, says.textContent.split('\u0001').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).join('; '), plain(figure), Share.link(p, part)];
+      return [name, says.textContent.split('\u0001').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).join('; '), plain(figure), Share.link(p, part && (p.district || part))];
     });
     return [['keep.street', 'keep.says', 'keep.figure', 'keep.link'].map(k => T(k)), ...lines].map(l => l.map(cell).join(between)).join('\r\n') + '\r\n';
   }
