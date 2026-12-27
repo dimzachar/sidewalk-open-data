@@ -1,5 +1,5 @@
 """Open the built site in a browser and use it."""
-from conftest import choose, find, details, tap, street_of
+from conftest import choose, find, details, tap, street_of, stretch
 import json, re
 import town_files
 from pathlib import Path
@@ -29,7 +29,7 @@ def test_map_loads_and_draws_the_streets(visit):
 
 def test_a_street_shows_its_widths_with_source_and_no_clear_passage(visit):
     page = ready(visit())
-    find(page, 'Πλαστήρα')
+    stretch(page, 'agios-nikolaos', lambda p: 'Πλαστήρα' in (p['street_name'] or '') and p['best_evidence'] != 'unknown')
     card = page.locator('#card')
     assert 'Πλαστήρα' in card.locator('h3').inner_text()
     text = details(page)
@@ -59,7 +59,7 @@ def test_steps_and_crossings_never_present_a_gap_as_an_answer(visit):
     assert f"{count('agios-nikolaos', 'steps')} flights of steps" in note and f"{count('agios-nikolaos', 'kerb')} kerbs" in note
     assert not any(p['ramp'] == 'yes' for p in access) and 'No flight of steps is recorded with a ramp' in note
     assert page.locator('#k-w0 b').last.inner_text() == str(count('agios-nikolaos', 'steps'))
-    find(page, 'Βιτσίου')
+    stretch(page, 'agios-nikolaos', lambda p: 'Βιτσίου' in (p['street_name'] or '') and p['best_evidence'] != 'unknown'); page.click('#m-steps')
     assert page.locator('#card .on a[href^="https://www.openstreetmap.org/way/"]').count() and 'no ramp' in page.inner_text('#card .on')
     choose(page, 'elounda')
     assert not count('elounda', 'crossing') and not count('elounda', 'kerb') and 'no crossing or kerb' in page.inner_text('#few')
@@ -139,7 +139,7 @@ def english(page):
 def test_a_greek_browser_gets_everything_in_greek(visit):
     page = ready(visit(locale='el-GR'))
     assert page.get_attribute('html', 'lang') == 'el'
-    find(page, 'Πλαστήρα'); page.click('.rep summary')
+    stretch(page, 'agios-nikolaos', lambda p: 'Πλαστήρα' in (p['street_name'] or '') and p['best_evidence'] != 'unknown'); ready(page); page.click('.rep summary')
     assert '0,80' in details(page) and not english(page)
     page.click('.rep form button')
     assert page.inner_text('.rep form [role=status]') == TEXT['refused.empty']['el']

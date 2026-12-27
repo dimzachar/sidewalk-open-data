@@ -88,3 +88,51 @@ def test_it_works_on_a_phone_in_greek_and_stays_away_without_sidewalk_widths(vis
     page = ready(visit(width=390, height=800, locale='el-GR')); box = opened(page, 'Πλαστήρα')
     assert 'Στενότερο' in box.inner_text() and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     choose(page, 'heraklion'); page.wait_for_function("location.hash === '#heraklion'"); assert box.is_hidden() and not page.problems
+
+# what opens for every name of the town when it is looked up: {name: [id of the stretch, metres, narrowest class, whether other streets have the name] or null}
+NAMED = '''async file => {
+  const { default: { named }, whole, classes } = await import('./features/whole-street.js'); let rows = Data.unpack(await (await fetch(file + '.json')).json()); const town = document.getElementById('town').dataset.town, by = new Map(), out = {};
+  rows = rows.filter(p => p.settlement === town); if (window.names) for (const p of rows) p.street_name = names[p.id];
+  for (const p of rows) if (p.street_name) (by.get(p.street_name) || by.set(p.street_name, []).get(p.street_name)).push(p);
+  for (const [name, all] of by) { const x = named(all, rows, tools); out[name] = x && [x.p.id, x.on.size]; }
+  return out; }'''
+
+@pytest.mark.parametrize('town, district', [('agios-nikolaos', None), ('athens', '1'), ('rafina', None), ('larissa', None), ('thessaloniki', None), ('piraeus', None)])
+def test_a_street_that_is_looked_up_opens_at_its_narrowest_known_stretch(visit, town, district):
+    page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
+    page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
+    page.goto('about:blank'); page.goto(f'{page.site}#{town}' + (f'-{district}' if district else '')); ready(page); t = TOWNS[town]
+    if 'names' in t: page.evaluate("async f => { window.names = await (await fetch(f + '.json')).json(); }", t['names'])
+    got, want = page.evaluate(NAMED, t.get('file', 'segments') + (f'-{district}' if district else '')), expected(town, district)
+    names = load(t['names'] + '.json') if 'names' in t else {}; by = defaultdict(list)
+    for f in load(t.get('file', 'segments') + '.geojson')['features']:
+        p = f['properties']; name = p.get('street_name') or names.get(p['id'])
+        if name and p['settlement'] == town and district in (None, p.get('district')): by[name].append(p)
+    assert got.keys() == by.keys() and sum(map(bool, got.values())) > 5
+    for name, all in by.items():
+        longest = max(want[p['id']][0] for p in all); mine = [p for p in all if abs(want[p['id']][0] - longest) <= 1]
+        if got[name] is None: assert len(mine) == 1 or any(want[p['id']][1] is None for p in mine), name; continue
+        p = next(p for p in all if p['id'] == got[name][0]); assert p in mine, name
+        two = [side(p, s) for s in ('left', 'right')]
+        if not any(two): two = [in_class(p['survey_sidewalk_narrower_m']), in_class(p['survey_sidewalk_wider_m'])]
+        assert want[p['id']][1] in two and got[name][1] > 1, name
+
+def test_the_card_of_a_looked_up_street_starts_with_the_whole_street(visit):
+    for locale, low, below in (('en-GB', 'Narrowest: under 1.0 m', 'Below is one of'), ('el-GR', 'Στενότερο σημείο: κάτω από 1,0 μ.', 'Πιο κάτω είναι')):
+        page = visit(390, 844, locale=locale, town='athens-1'); ready(page, False); find(page, 'Σόλωνος'); said = page.inner_text('#named')
+        want = expected('athens', '1')[page.url.split('/')[-2]]; assert want[1] == '<1.0'
+        assert low in said and below in said and all(str(n) in said for n in (want[0], want[2], want[3]))
+        assert page.locator('#card h3').bounding_box()['y'] < page.locator('#named').bounding_box()['y'] < page.locator('#card .t').bounding_box()['y']
+        # the lines are those of the fold-out, and stay for another stretch of the street, which is not called the narrowest without need
+        page.click('#feature-street-whole-street summary'); box = page.locator('#feature-street-whole-street'); box.locator('.rk').first.wait_for()
+        assert low in box.inner_text(); box.locator('.rk:not([aria-current])').first.click(); page.wait_for_function("t => !document.getElementById('named').textContent.includes(t)", arg=below)
+        page.click('#street-close'); assert page.locator('#named').count() == 0 and not page.problems
+
+def test_a_stretch_from_a_link_or_a_town_without_sidewalk_widths_has_no_such_line(visit):
+    page = ready(visit(town='athens-1'), False); find(page, 'Σόλωνος'); assert page.locator('#named').count() == 1
+    link = page.url; page.goto('about:blank'); page.goto(link); page.locator('#card h3').wait_for(); assert page.locator('#named').count() == 0
+    find(page, 'Κορίνθου Πάτρα'); assert page.locator('#named').count() == 0 and not page.problems
+
+def test_a_street_still_opens_when_the_script_does_not_load(visit):
+    page = ready(visit(town='athens-1', block='features/whole-street.js'), False); find(page, 'Σόλωνος')
+    assert page.locator('#named').count() == 0 and page.locator('#card .t').count()
