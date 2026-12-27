@@ -160,7 +160,7 @@ for a,t in towns.items():
 {preview(title,both(f'preview.text.{kind}'),pictures[a])}<script>
 const q=new URLSearchParams(location.search),part=q.get('part'),street=q.get('street'),at=q.get('at'),route=q.get('route'),choices=q.get('with')||'';
 const reach=/^#(-\\d+)?(\\/reach\\/[-\\d.,]+\\/[a-z]+)$/.exec(location.hash); // how far one gets in 10 minutes: behind the #, so that the server never sees the point
-location.replace(reach?'./#{a}'+(reach[1]||'')+reach[2]:(q.get('lang')==='el'?'./el':'./')+'#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:''));
+location.replace(reach?'./#{a}'+(reach[1]||'')+reach[2]:(q.get('lang')==='el'?'./el':'./')+'#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at:q.has('report')?'/report':''));
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
 import build_area_pages,build_legal,build_neighbourhoods,build_notfound,build_places,build_schools,build_space,build_stops,build_to_school,side_by_side

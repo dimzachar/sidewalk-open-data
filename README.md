@@ -343,6 +343,8 @@ In every other town with sidewalk widths, `site/priority.js` works the same scor
 - The towns that `/schools` leaves out for their terms have no schools and health services in the report either.
 - Athens has a report for the open district and one for the whole municipality.
 - It gives no costs and never says that a sidewalk can be made wider.
+- `/<town>?report` opens the town with the report unfolded and its button in view, with `part=` and `lang=el` as in other links.
+- For planned widths, the report and "Narrowest planned streets" leave out pedestrian streets and steps, and the colours of the map count them. Both say so, with the figure of the colours.
 - The QR code leads to the town at the address in `data/site.json`, so `/<town>?part=&lang=` must keep its form.
 
 A town with a file of its own gets its summary by itself (`site/brief.js`), from its widths and from `open_data` in `data/towns/<town>.json`:
@@ -482,9 +484,10 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 
 - Left and right are those of the walking direction. The page says which side has the better sidewalk, never on which side somebody is, because a phone is often wrong by 10 m or more. It never says where to cross, and calls nothing safe.
 - Unknown stays unknown: a sidewalk that was unknown before does not "end", and one that is unknown afterwards does not get "narrower". Where the source does not say which width is on which side, the guide says so.
-- A position that may be wrong by more than 50 m gives no directions. Three positions in a row further than 30 m from the route, and further than the position may be wrong, mean that somebody left it. They can ask for a new route from there. After 20 seconds without a position the page says so, also when the phone comes out of a pocket.
+- Junctions within 12 m are one place to turn. When a route turns twice there, both turns are said: "turn left, then at once right".
+- A position that may be wrong by more than 50 m gives no directions. Phones between high buildings are often wrong by more than they say, so the guide also watches how far beside the route the positions fall, and says that the phone is vague when that is too much. Three positions in a row further than 30 m from the route, and further than the position may be wrong, mean that somebody left it. They can ask for a new route from there. After 20 seconds without a position the page says so, also when the phone comes out of a pocket.
 - Steps are always announced, however short, also between two junctions that count as one place to turn. The end says when the last 25 m have steps.
-- A change is announced 60 m ahead and again within 20 m. The guide ends by itself 25 m before the end. All these limits are this map's own choices, at the top of the file.
+- A change is announced 60 m ahead and again within 20 m. The guide ends by itself after three positions in the last 25 m. All these limits are this map's own choices, at the top of the file.
 - The position is asked for only after the press and stays in that file: not sent, not stored, in no link and no address. A voice reads only when it works on the phone itself, because others send the street names to a company.
 - `tests/test_follow.py` walks real routes with simulated positions that drift (`tests/walker.py`). Nobody has tried it on a real street yet.
 
