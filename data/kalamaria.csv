@@ -633,7 +633,7 @@ kma-16769163-0,kalamaria,16769163,Ίμβρου - Τενέδου,residential,55.1
 kma-16769163-1,kalamaria,16769163,Ίμβρου - Τενέδου,residential,30.7,south-west,north-east,,,,,,,,,,2023-08-17,unknown,
 kma-16769176-0,kalamaria,16769176,Καστελλόριζου,residential,33.4,north-west,south-east,,,,,,,,,,2025-09-28,unknown,
 kma-16769176-1,kalamaria,16769176,Καστελλόριζου,residential,3.1,north-west,south-east,,,,,,,,,,2025-09-28,unknown,
-kma-16769176-2,kalamaria,16769176,Καστελλόριζου,residential,40.1,north-west,south-east,27.2,5,,,,,,,,2025-09-28,basemap,medium
+kma-16769176-2,kalamaria,16769176,Καστελλόριζου,residential,40.1,north-west,south-east,,,,,,,,,,2025-09-28,unknown,
 kma-16769176-3,kalamaria,16769176,Καστελλόριζου,residential,40.1,north-west,south-east,,,,,,,,,,2025-09-28,unknown,
 kma-16769215-0,kalamaria,16769215,Στυλιανού Ιωαννίδη,residential,23.7,south-west,north-east,,,,,,,,,,2025-09-28,unknown,
 kma-16769215-1,kalamaria,16769215,Στυλιανού Ιωαννίδη,residential,35.6,south-west,north-east,10.0,6,,,,,,,,2025-09-28,basemap,medium
@@ -1988,7 +1988,7 @@ kma-164629435-0,kalamaria,164629435,Ανδρέα Παπανδρέου,secondary,
 kma-164629435-1,kalamaria,164629435,Ανδρέα Παπανδρέου,secondary,35.1,east,west,7.2,6,,,,,,,,2024-05-02,basemap,medium
 kma-164629435-2,kalamaria,164629435,Ανδρέα Παπανδρέου,secondary,32.6,east,west,6.9,6,,,,,,,,2024-05-02,basemap,medium
 kma-164629435-3,kalamaria,164629435,Ανδρέα Παπανδρέου,secondary,32.6,east,west,6.8,5,,,,,,,,2024-05-02,basemap,medium
-kma-164629436-0,kalamaria,164629436,Αταλάντης Καρατζά,residential,44.9,west,east,24.6,9,,,,,,,,2025-10-05,basemap,medium
+kma-164629436-0,kalamaria,164629436,Αταλάντης Καρατζά,residential,44.9,west,east,,,,,,,,,,2025-10-05,unknown,
 kma-164629436-1,kalamaria,164629436,Αταλάντης Καρατζά,residential,44.9,west,east,3.1,7,,,,,,,,2025-10-05,basemap,medium
 kma-164629436-2,kalamaria,164629436,Αταλάντης Καρατζά,residential,48.3,west,east,3.2,10,,,,,,,,2025-10-05,basemap,medium
 kma-164629436-3,kalamaria,164629436,Αταλάντης Καρατζά,residential,48.3,west,east,3.2,10,,,,,,,,2025-10-05,basemap,medium

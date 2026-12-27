@@ -46,10 +46,10 @@ const NearRamps = (() => {
       }
       function show() {
         const rows = here(kind, d, part), sum = (c, of) => of.reduce((s, k) => s + (c[k] || 0), 0);
-        const c = d.count[kind][part] || {}, all = Object.values(d.count[kind]), every = [...Object.keys(STATES), 'ramp'], bare = ['none', 'blank'], total = (of) => all.reduce((s, x) => s + sum(x, of), 0);
+        const c = d.count[kind][part] || {}, all = Object.values(d.count[kind]), every = [...Object.keys(STATES), 'level', 'ramp'], bare = ['none', 'blank'], total = (of) => all.reduce((s, x) => s + sum(x, of), 0);
         box.innerHTML = `<p>${T(said.lead, { part, n: sum(c, bare), all: sum(c, every), town: total(bare), of: total(every) })}</p>`
           + Object.keys(STATES).map((s) => { const v = rows.filter((o) => o.state === s); return v.length ? `<h3 style="font-size:17px;margin:18px 0 0">${T(STATES[s])} (${v.length})</h3>${v.map((o) => row(o, rows.indexOf(o))).join('')}` : ''; }).join('')
-          + `<p class="s" style="margin-top:12px">${T('near-ramps.unknown')}</p><p class="s">${T(said.method, { date: d.read_on })}</p>`;
+          + `<p class="s" style="margin-top:12px">${T('near-ramps.level')} ${T('near-ramps.unknown')}</p><p class="s">${T(said.method, { date: d.read_on })}</p>`;
         for (const b of box.querySelectorAll('.go')) b.onclick = () => { choose(rows[b.dataset.i]); box.querySelector(`[data-i="${b.dataset.i}"]`).focus({ preventScroll: true }); };
         draw(rows);
       }

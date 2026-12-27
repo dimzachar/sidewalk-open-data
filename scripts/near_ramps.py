@@ -5,7 +5,9 @@ Within NEAR metres of a place, in a straight line and from the edge of its groun
 
 ramp         at least one ramp is recorded
 none         crossings are recorded, and the survey says of every one that it has no ramp
-blank        crossings are recorded, none with a ramp, and the survey left the ramps of at least one blank
+level        no ramp is recorded, but at least one crossing is level with the street or leads to a pedestrian street and has no ramp record. The survey's legend
+             says that such a crossing needs none, so the place is counted and not listed as a problem
+blank        crossings are recorded, none with a ramp and none level, and the survey left the ramps of at least one blank, such as a footbridge
 no_crossing  no crossing and no ramp is recorded
 
 A ramp or crossing that is not recorded may still exist, and a recorded ramp does not make a place accessible.
@@ -17,6 +19,7 @@ from shapely import STRtree, transform, union_all
 from shapely.geometry import LineString, Point, Polygon
 
 NEAR, KINDS = 100, ('school', 'bus_stop')
+LEVEL = 'pedestrian_street'      # the survey's kind "Ισοσταθμία ή πεζόδρομος": level with the street, or at a pedestrian street
 TWICE = 5       # metres. Two bus stops this near with the same name are one, mapped twice: those on the two sides of a street are further apart
 GAP = 150       # metres. Ground this close to surveyed streets on all sides, such as a large block, counts as surveyed
 BORDER = 25     # metres. A place on the outer side of the last surveyed street still counts
@@ -48,7 +51,7 @@ def sites(places, kind):
         yield {'name': ', '.join(names.values()) or None, 'osm': [found[j][0]['osm'] for j in members], 'xy': found[i][0]['xy']}, found[i][1]
 
 def find(places, streets, access, kinds=KINDS):
-    """places, streets and access as in the data files. Returns the count of each state by part of the town, and every place without a recorded ramp."""
+    """places, streets and access as in the data files. Returns the count of each state by part of the town, and every place without a recorded ramp or a level crossing."""
     lines = [metres(LineString(x['geometry']['coordinates'])) for x in streets]; near_street = STRtree(lines)
     named = [i for i, x in enumerate(streets) if x['properties'].get('street_name')]; near_name = STRtree([lines[i] for i in named])
     surveyed = union_all([l.buffer(GAP, quad_segs=4) for l in lines]).buffer(-GAP, quad_segs=4)
@@ -60,11 +63,11 @@ def find(places, streets, access, kinds=KINDS):
         for o, g in sites(places['places'], k):
             if surveyed.distance(g.representative_point()) > BORDER: continue       # in the next town, where the survey says nothing
             part = streets[near_street.nearest(g)]['properties'].get('district')
-            ramps = [crossings[i]['properties']['ramps'] for i in near_crossing.query(g, 'dwithin', NEAR)]
+            near = [crossings[i]['properties'] for i in near_crossing.query(g, 'dwithin', NEAR)]; ramps = [x['ramps'] for x in near]
             state = ('ramp' if {'one_end', 'both_ends'} & set(ramps) or len(near_ramp.query(g, 'dwithin', NEAR)) else
-                     'no_crossing' if not ramps else 'blank' if None in ramps else 'none')
+                     'no_crossing' if not ramps else 'level' if any(x['ramps'] is None and x['place'] == LEVEL for x in near) else 'blank' if None in ramps else 'none')
             count.setdefault(k, {}).setdefault(part, Counter())[state] += 1
-            if state == 'ramp': continue
+            if state in ('ramp', 'level'): continue
             reach = g.buffer(NEAR)
             listed.append({'kind': k, 'part': part, 'state': state, **o, 'street': streets[named[near_name.nearest(g)]]['properties']['street_name'],
                            'crossings': len(ramps), 'blank': ramps.count(None),
