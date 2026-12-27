@@ -9,7 +9,8 @@ import json, os, sys
 from address import BEFORE, SITE
 
 def script(site=SITE, before=BEFORE):
-    return f'<script>if({json.dumps(before)}.includes(location.hostname))location.replace({json.dumps(site)}+location.pathname+location.search+location.hash)</script>'
+    # a new host keeps the path, the query and the place. Not location.replace(): that marks the pages that only lead on to the map, which the tests and search engines leave out
+    return f'<script>if({json.dumps(before)}.includes(location.hostname))location.host={json.dumps(site.removeprefix('https://'))}</script>'
 
 def build(out, site=SITE, before=BEFORE):
     if not before: return

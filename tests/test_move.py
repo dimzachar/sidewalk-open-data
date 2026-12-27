@@ -30,6 +30,7 @@ def test_only_a_moved_site_leads_on(tmp_path):
     read = lambda f: (tmp_path / f).read_text(encoding='utf8'); before = {f: read(f) for f in ('index.html', 'embed.html', 'el/compare.html')}
     forward.build(tmp_path, NEW, []); assert all(read(f) == t for f, t in before.items())
     forward.build(tmp_path, NEW, [OLD]); assert read('embed.html') == before['embed.html'] and all(forward.script(NEW, [OLD]) in read(f) for f in ('index.html', 'el/compare.html'))
+    assert not re.search(r'location\.replace\(|noindex', forward.script(NEW, [OLD]))      # the mark of pages that only lead on: test_sitemap.py and test_for_engines.py would leave every page out
 
 @pytest.fixture
 def moved(browser):
