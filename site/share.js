@@ -7,7 +7,7 @@ const Share = (() => {
   const hash = (p, part) => `#${p.settlement}${part ? '-' + part : ''}/${encodeURIComponent(p.id)}/${at(p)}`;
   const link = (p, part) => `${location.origin}/${p.settlement}?street=${encodeURIComponent(p.id)}&at=${at(p)}${part ? '&part=' + part : ''}`;
   function read(address) {
-    const m = /^#([a-z-]+?)(?:-(\d+))?(?:\/([^/]+)\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+)(?:\/([a-z]+))?)?$/i.exec(address);
+    const m = /^#([a-z-]+?)(?:-(\d+))?(?:\/([^/]+)\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+)(?:\/(ask|here|write))?)?$/i.exec(address);
     if (!m) return null;
     let id = m[3];
     try { id = id && decodeURIComponent(id); } catch { /* a damaged id: the place still finds the stretch */ }
