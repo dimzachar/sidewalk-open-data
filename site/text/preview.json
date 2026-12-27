@@ -29,6 +29,12 @@
  "preview.picture.planned": {
   "en": "The city plan makes {n}% of streets under {w} m wide, sidewalks included",
   "el": "Στο σχέδιο πόλης, το {n}% των δρόμων έχει πλάτος κάτω από {w} μ., μαζί με τα πεζοδρόμια"},
+ "preview.title.property": {
+  "en": "{town}: how wide are the streets between property lines?",
+  "el": "{town}: πόσο φαρδιοί είναι οι δρόμοι ανάμεσα στα όρια των ιδιοκτησιών;"},
+ "preview.text.property": {
+  "en": "Widths between the registered property lines, street by street, with their source. Roads and sidewalks are not measured separately.",
+  "el": "Πλάτη ανάμεσα στα καταχωρισμένα όρια των ιδιοκτησιών, δρόμο προς δρόμο, με την πηγή τους. Οδοστρώματα και πεζοδρόμια δεν μετρήθηκαν χωριστά."},
  "preview.picture.property": {
   "en": "{n}% of streets are under {w} m wide between property lines",
   "el": "Το {n}% των δρόμων έχει πλάτος κάτω από {w} μ. ανάμεσα στα όρια των ιδιοκτησιών"},

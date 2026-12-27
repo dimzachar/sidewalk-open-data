@@ -1,0 +1,25 @@
+{
+  "to-scale.street": {"en": "See it to scale", "el": "Δείτε τον σε κλίμακα"},
+  "to-scale.who": {"en": "Who is walking", "el": "Ποιος περπατά"},
+  "to-scale.person": {"en": "One person", "el": "Ένα άτομο"},
+  "to-scale.wheelchair": {"en": "Wheelchair", "el": "Αμαξίδιο"},
+  "to-scale.passing": {"en": "Pram and passer-by", "el": "Καρότσι και περαστικός"},
+  "to-scale.say.person": {"en": "One person walking needs {w} m", "el": "Ένα άτομο που περπατά χρειάζεται {w} μ."},
+  "to-scale.say.wheelchair": {"en": "A wheelchair needs {w} m", "el": "Ένα αμαξίδιο χρειάζεται {w} μ."},
+  "to-scale.say.passing": {"en": "A pram and a passer-by need {w} m", "el": "Καρότσι και περαστικός χρειάζονται {w} μ."},
+  "to-scale.is.fits": {"en": "wide enough", "el": "αρκετά φαρδύ"},
+  "to-scale.is.narrow": {"en": "too narrow", "el": "πολύ στενό"},
+  "to-scale.is.obstacle": {"en": "too narrow at the obstacle", "el": "πολύ στενό στο εμπόδιο"},
+  "to-scale.is.none": {"en": "only the road is left", "el": "μένει μόνο το οδόστρωμα"},
+  "to-scale.is.unsure": {"en": "can’t tell", "el": "δεν ξέρουμε"},
+  "to-scale.is.unknown": {"en": "unknown", "el": "άγνωστο"},
+  "to-scale.nothing": {"en": "No width is known for this stretch, so there is nothing to draw.", "el": "Δεν είναι γνωστό κανένα πλάτος για αυτό το τμήμα, οπότε δεν υπάρχει κάτι να σχεδιαστεί."},
+  "to-scale.not_counted": {"en": "Total widths: poles, trees and other obstacles are not counted or drawn.", "el": "Συνολικά πλάτη: στύλοι, δέντρα και άλλα εμπόδια δεν υπολογίζονται και δεν σχεδιάζονται."},
+  "to-scale.not_drawn": {"en": "Poles, trees and other obstacles are not drawn.", "el": "Στύλοι, δέντρα και άλλα εμπόδια δεν σχεδιάζονται."},
+  "to-scale.road": {"en": "The road includes the space of parked cars.", "el": "Το οδόστρωμα περιλαμβάνει τον χώρο των σταθμευμένων αυτοκινήτων."},
+  "to-scale.how": {"en": "Where the sizes come from", "el": "Από πού είναι τα μεγέθη"},
+  "to-scale.method": {
+    "en": "0.7 m for one person: the United Kingdom’s guide <a href=\"https://www.gov.uk/government/publications/inclusive-mobility/inclusive-mobility\">Inclusive Mobility</a> says that somebody who walks without an aid can manage with a little less. 0.9 m for a wheelchair is the minimum in the <a href=\"https://static.un.org/esa/socdev/enable/designm/AD1-04.htm\">United Nations design manual</a>. 1.5 m for a pram and another person to pass each other is from <a href=\"https://assets.vlaanderen.be/image/upload/v1689241446/CEUD-1-External-Environment_iok6zf.pdf\">Ireland’s National Disability Authority</a>. All three are about clear space, and this map only has the total width of the sidewalk, so “wide enough” does not mean that you can pass. The car is 1.8 m wide, the <a href=\"https://www.transportenvironment.org/articles/cars-are-getting-1-cm-wider-every-two-years-research\">average of new cars in Europe</a>. Heights are only drawn to look right.",
+    "el": "0,7 μ. για ένα άτομο: ο οδηγός <a href=\"https://www.gov.uk/government/publications/inclusive-mobility/inclusive-mobility\">Inclusive Mobility</a> του Ηνωμένου Βασιλείου λέει ότι όποιος περπατά χωρίς βοήθημα τα καταφέρνει και με λίγο λιγότερο. Τα 0,9 μ. για αμαξίδιο είναι το ελάχιστο στο <a href=\"https://static.un.org/esa/socdev/enable/designm/AD1-04.htm\">εγχειρίδιο σχεδιασμού των Ηνωμένων Εθνών</a>. Το 1,5 μ., για να διασταυρωθούν ένα καρότσι και ένα άλλο άτομο, είναι από την <a href=\"https://assets.vlaanderen.be/image/upload/v1689241446/CEUD-1-External-Environment_iok6zf.pdf\">Εθνική Αρχή για την Αναπηρία της Ιρλανδίας</a>. Και τα τρία αφορούν ελεύθερο χώρο, ενώ αυτός ο χάρτης έχει μόνο το συνολικό πλάτος του πεζοδρομίου, οπότε «αρκετά φαρδύ» δεν σημαίνει ότι μπορείτε να περάσετε. Το αυτοκίνητο έχει πλάτος 1,8 μ., τον <a href=\"https://www.transportenvironment.org/articles/cars-are-getting-1-cm-wider-every-two-years-research\">μέσο όρο των νέων αυτοκινήτων στην Ευρώπη</a>. Τα ύψη είναι μόνο ενδεικτικά."
+  }
+}

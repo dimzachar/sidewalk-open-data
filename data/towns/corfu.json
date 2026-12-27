@@ -4,6 +4,10 @@
   "en": "Corfu",
   "el": "της Κέρκυρας"
  },
+ "compare": {"why": {
+  "en": "Only the width between property lines is known, not that of its road or sidewalks.",
+  "el": "Είναι γνωστό μόνο το πλάτος ανάμεσα στα όρια των ιδιοκτησιών, όχι του οδοστρώματος ή των πεζοδρομίων."
+ }},
  "map": {
   "file": "corfu",
   "start": [
