@@ -7,6 +7,7 @@
    view   only for towns that offer this view, such as "walk" for those with sidewalk widths. May be left out
    towns  only for these towns. May be left out
    needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide. May be left out
+   first  true for a tool that comes before the others in its group. May be left out
    Its texts are in site/text/<name>.json. <name>.title names the fold-out under the map or in the list of problems, and <name>.street the one under a street.
 
    The file exports what fills them, for the place it says it is on:

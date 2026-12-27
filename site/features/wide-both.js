@@ -1,4 +1,4 @@
-// {"on": ["town"], "view": "walk"}
+// {"on": ["town"], "view": "walk", "first": true}
 /* "Wide sidewalk on both sides": streets where the source gives at least 1.5 m on each side, with the longest unbroken piece first.
    - A class counts only when all of it is 1.5 m or wider. Athens' "1.0-2.0" does not. A side that is unknown leaves the stretch out.
    - A piece is unbroken while its stretches touch and carry the same name. What lies across a junction is not looked at.
