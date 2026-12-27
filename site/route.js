@@ -250,6 +250,7 @@ const Walk = (() => {
     for (const [n, z] of [['route', 450], ['pick', 660]]) map.createPane(n).style.zIndex = z;
     const lines = L.svg({ pane: 'route', padding: 0.4 });
     const cover = L.rectangle([[34, 19], [42, 30]], { pane: 'pick', renderer: L.svg({ pane: 'pick' }), stroke: false, fillOpacity: 0, bubblingMouseEvents: false, className: 'wk-pick' });
+    let wheels = false, carried = false; // whether the visitor chose "Wheelchair, pram", and whether that is why steps are left out
     let linked = false; // whether the address of the page is that of a route
     const net = () => nets[area], on = k => !$(`wk-${k}`).hidden && $(`wk-${k}`).getAttribute('aria-pressed') === 'true';
     let said = null;
@@ -276,7 +277,7 @@ const Walk = (() => {
       const v = points.split(',').map(Number), now = chosen.split('-');
       if (v.length !== 4 || !v.every(Number.isFinite)) return pick('from');
       for (const k of CHOICES) $(`wk-${k}`).setAttribute('aria-pressed', now.includes(k));
-      linked = true;
+      linked = true, carried = false, explain();
       shown = now.includes('short') ? 'short' : 'more';
       ENDS.forEach((k, i) => {
         const c = [v[2 * i + 1], v[2 * i]], known = [...names.values(), ...net().schools].find(o => apart(o.c, c, net().scale) < 0.5);
@@ -401,7 +402,7 @@ const Walk = (() => {
       const head = avoidRamps ? T('route.chosen') : T('route.more');
       $('wk-more').textContent = head;
       const middle = ENDS.some(k => at[k].known?.typed), school = at.to.known?.school;
-      $('wk-note').innerHTML = [school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
+      $('wk-note').innerHTML = [school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && !wheels && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
         dark(r) * 2 >= r.m && `<b>${T('route.mostly_unknown')}</b>`,
         dark(r) >= 5 && T('route.gap', { n: Math.max(1, Math.round((100 * dark(r)) / r.m)) })].filter(Boolean).map(t => `<span>${t}</span>`).join(' ');
       const count = (key, c, label, f) => `<tr class="cr"><th scope="row">${key}${label}</th>${cols.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;
@@ -465,6 +466,24 @@ const Walk = (() => {
       put('wk-how', true, ramps ? 'route.method.'+area : legend ? 'route.method_better' : 'route.method_paths');
       put('wk-only', legend, footpaths.length ? 'route.method_osm' : 'route.method_mapped'), put('wk-links', between.length, 'route.method_links');
     }
+    /** "Wheelchair, pram" beside the views (features/who-fits.js) also leaves out steps, until the visitor presses the button here or chooses another view.
+        A route link that is followed keeps its own choices. */
+    function carry() {
+      const now = 'wheels' in $('walk').dataset;
+      if (now !== wheels) {
+        wheels = now;
+        const pressed = $('wk-steps').getAttribute('aria-pressed') === 'true';
+        if (now ? !pressed : carried) $('wk-steps').setAttribute('aria-pressed', now), work();
+        carried = now && !pressed;
+      }
+      explain();
+    }
+    /** Says why steps are left out and how to change it, or that this town's data cannot tell. */
+    function explain() {
+      const key = wheels && net() && (net().steps ? carried && 'route.wheels' : 'route.no_steps_marked');
+      $('wk-wheels').hidden = !key;
+      if (key) ($('wk-wheels').dataset.t = key), ($('wk-wheels').innerHTML = T(key));
+    }
     /** Runs when the panel opens and when the town changes while it is open. */
     async function start() {
       const a = area;
@@ -480,7 +499,7 @@ const Walk = (() => {
         if (a !== area || !$('walk').open) return;
         say();
       }
-      dress(), list(), nearby();
+      dress(), carry(), list(), nearby();
       if (way) {
         const link = way;
         way = null;
@@ -498,10 +517,11 @@ const Walk = (() => {
       const s = net().schools[e.target.value];
       if (e.target.value && s) set('to', s.c, s);
     };
-    for (const k of CHOICES) $(`wk-${k}`).onclick = e => (e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'), work());
+    for (const k of CHOICES) $(`wk-${k}`).onclick = e => (e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'), k === 'steps' && ((carried = false), explain()), work());
     for (const k of ['more', 'short']) $(`wk-${k}`).onclick = () => ((shown = k), draw());
     $('wk-share').onclick = () => (($('wk-way').hidden = !$('wk-way').hidden), $('wk-share').setAttribute('aria-expanded', !$('wk-way').hidden), offer());
     $('wk-clear').onclick = () => (clear(), pick('from'));
+    $('walk').addEventListener('wheels', () => $('walk').open && carry());
     $('walk').ontoggle = () => ($('walk').open ? start() : (paths.remove(), clear()));
     return {
       /** The keyboard picks the point in the middle of the map. false when no point is being picked. */

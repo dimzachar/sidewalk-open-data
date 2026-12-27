@@ -5,11 +5,19 @@
    - One wide side is enough. The street is too narrow only when both sides are known to be. Pedestrian streets have a colour of their own and are not judged. Steps are left out.
    - Only today's widths count. A town without them does not offer this, and says so under its colours (fix.planned and fix.roads).
    - It is the total width, never the clear passage: nothing here says that somebody can pass.
+   - The walking routes then leave out steps too (carry() in route.js), except for two people side by side, who may take them. Another view ends it.
    tests/test_who_fits.py works the same out again from the data. */
 const WHO = { wheelchair: [0.9, 'who-fits.wheelchair'], passing: [1.5, 'who-fits.passing'], together: [2, 'who-fits.together'] }; // metres. The sources are in who-fits.method
 const LOOK = { fits: ['w4', 5, 'who-fits.is.fits'], unknown: ['unknown', 1.5, 'who-fits.is.unknown'], narrow: ['w1', 3, 'who-fits.is.narrow'], ped: ['ped', 3, 'who-fits.is.ped'] }; // colour, thickness and text, the last on top
 const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
 let who = 'wheelchair', stop = () => {};
+
+/** Tells the walking routes whether somebody on wheels was chosen. They may not be loaded yet, so it stays on their fold-out. */
+function wheels(on) {
+  const e = document.getElementById('walk');
+  if (e.hasAttribute('data-wheels') !== on) e.toggleAttribute('data-wheels', on), e.dispatchEvent(new Event('wheels'));
+}
+document.querySelector('.views').addEventListener('click', ({ target }) => { const b = target.closest('button'); if (b && b.id !== 'm-who-fits') wheels(false); });
 
 /** Where the width of a side begins and ends, in metres. null when it is unknown. */
 function range(p, d) {
@@ -27,7 +35,7 @@ const judge = (p, need) => { const s = both(p); return s.some(r => r && r[0] >= 
 
 export default {
   map(box, app) {
-    stop();
+    stop(); wheels(who !== 'together');
     const { rows, onFoot, map, marks, thick, T, num } = app, streets = rows.filter(p => !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class));
 
     const found = { fits: [], unknown: [], narrow: [], ped: rows.filter(p => !p.survey_steps && p.road_class !== 'steps' && (p.survey_pedestrian_street || p.road_class === 'pedestrian')) }, km = r => num(metres(r) / 1000, 1);

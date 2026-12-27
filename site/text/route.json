@@ -12,6 +12,7 @@
  "route.choices": {"en": "Route choices", "el": "Επιλογές διαδρομής"},
  "route.avoid_unknown": {"en": "Avoid unknown streets", "el": "Αποφυγή άγνωστων δρόμων"},
  "route.no_steps": {"en": "Leave out steps", "el": "Χωρίς σκαλοπάτια"},
+ "route.wheels": {"en": "Steps are left out because you chose “Wheelchair, pram”. To allow them, switch off “Leave out steps”.", "el": "Τα σκαλοπάτια εξαιρούνται επειδή επιλέξατε «Αμαξίδιο, καρότσι». Για να επιτρέπονται, απενεργοποιήστε το «Χωρίς σκαλοπάτια»."},
  "route.clear": {"en": "Clear", "el": "Καθαρισμός"},
  "route.too_far": {"en": "No mapped street within 100 m of there. Choose another point.", "el": "Κανένας δρόμος του χάρτη σε απόσταση 100 μ. από εκεί. Επιλέξτε άλλο σημείο."},
  "route.not_found": {"en": "No street or place with that name in this town.", "el": "Δεν βρέθηκε δρόμος ή σημείο με αυτό το όνομα σε αυτόν τον οικισμό."},
