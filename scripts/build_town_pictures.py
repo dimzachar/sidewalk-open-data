@@ -11,7 +11,7 @@ Usage : python scripts/build_town_pictures.py <data_dir> <page_dir> <out_dir>   
 """
 import functools, hashlib, json, math, multiprocessing, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
-import town_files
+import build_embed, town_files
 
 WIDE, HIGH, PANEL, FOOT, SIDE = 1200, 630, 500, 92, 40       # pixels: the picture, the words on its left, the strip below, and the margin
 FINE = 3                                                     # the map is drawn this many times larger and then made smaller, for smooth lines
@@ -113,14 +113,19 @@ def write(d, text, x, y, weight, sizes, width, most, color, gap=1.18):
     for l in lines: d.text((x, y + size * gap / 2), l, color, f, anchor='lm'); y += size * gap
     return y
 
-def window(lines, width, height):
-    """The place that is shown: around the streets with a width, without the few that lie far from the rest. (metres to pixels, and pixels of a metre)"""
-    east = 111320 * math.cos(math.radians(lines[0][2][0][1])); at = lambda c: (c[0] * east, c[1] * 110950)
-    points = [at(c) for colour, _, line in lines if colour != 'unknown' for c in line]; box = []
+def extent(lines):
+    """The place that is shown: around the streets with a width, without the few that lie far from the rest. [(west, east), (south, north)]"""
+    points = [c for colour, _, line in lines if colour != 'unknown' for c in line]; box = []
     for axis in (0, 1):
         v = sorted(p[axis] for p in points); low, high = v[len(v) // 100], v[-1 - len(v) // 100]
         if v[-1] - v[0] < 1.3 * (high - low): low, high = v[0], v[-1]       # nothing lies far away
-        box.append(((low + high) / 2, max(high - low, 200) * 1.08))
+        box.append((low, high))
+    return box
+
+def window(lines, width, height):
+    """From places to pixels: (the function, and the pixels of a metre)"""
+    metre = 111320 * math.cos(math.radians(lines[0][2][0][1])), 110950; at = lambda c: (c[0] * metre[0], c[1] * metre[1])
+    box = [((low + high) / 2 * k, max((high - low) * k, 200) * 1.08) for (low, high), k in zip(extent(lines), metre)]
     m = min(width / box[0][1], height / box[1][1])
     return lambda c: ((at(c)[0] - box[0][0]) * m + width / 2, height / 2 - (at(c)[1] - box[1][0]) * m), m
 
@@ -178,26 +183,28 @@ def picture(x, map_, scale, C, T, lang, site):
 
 def draw(job):
     """One town: its map once, and the words in each language."""
-    town, t, data, out, C, T, about, host = job
+    town, t, data, out, C, T, about, sources, host = job
     with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: m = measure(town, t, json.load(f)['stretches'], 'or less' in T[f'headline.{town}']['en'])
     if 'obstacles' in t['views']:
         with open(f"{data}/{t['file']}.geojson", encoding='utf8') as f: rows = [x['properties'] for x in json.load(f)['features']]
         every, bad, nothing = readings(rows); m.update(figure=f'{bad}/{every}', say=(f'headline.{town}', {'n': bad, 'all': every}), note=('share.blocks', {'n': nothing, 'km': ('km', sum(p['length_m'] for p in rows) / 1000)}))
-    map_, scale = chart(m['lines'], C); told = {}
+    map_, scale = chart(m['lines'], C); told, both = {}, {}
     for lang in LANGS:
         x = said(T, lang, town, m, f"{about['credit'][lang].rstrip('.')}.{' ' + about['licence'] + '.' if about['licence'] else ''}"); file = f'{out}/pictures/{town}-{lang}.png'
+        both[lang] = x
         picture(x, map_, scale, C, T, lang, f'{host}/{town}' if len(host) < 24 else host).save(file)
         with open(file, 'rb') as f: version = hashlib.sha256(f.read()).hexdigest()[:8]      # apps keep a picture by its address, so a new one needs a new address
         told[lang] = {'file': f'pictures/{town}-{lang}.png?v={version}', 'say': x['say'], 'band': x['band'], 'alt': ' '.join(f"{v.rstrip('.')}." for v in (x['name'], x['band'], x['say'], x['note'], x['credit']) if v)}
     with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
+    build_embed.save(out, town, t, m['lines'], extent(m['lines']), both, C, about, sources)      # the same figure and colours, for other sites
     return town, told['el']
 
 def build(data, page, out, site):
     """Draw them all, and give what the page for social apps needs: {town: {file, alt}} of the Greek picture. site: the address, which is on every picture."""
-    os.makedirs(f'{out}/pictures', exist_ok=True)
+    os.makedirs(f'{out}/pictures', exist_ok=True); os.makedirs(f'{out}/embed', exist_ok=True)
     towns, T, C = town_files.towns(data), town_files.texts(data, page), palette(page)
-    with open(f'{out}/data/v1/index.json', encoding='utf8') as f: about = json.load(f)['towns']
-    jobs = [(n, t, data, out, C, T, about[n], site.split('://')[1]) for n, t in towns.items()]
+    with open(f'{out}/data/v1/index.json', encoding='utf8') as f: index = json.load(f); about = index['towns']
+    jobs = [(n, t, data, out, C, T, about[n], index['sources'], site.split('://')[1]) for n, t in towns.items()]
     with multiprocessing.get_context('fork').Pool() as pool: return dict(pool.imap_unordered(draw, jobs))
 
 if __name__ == '__main__':

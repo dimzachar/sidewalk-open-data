@@ -334,6 +334,17 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 - The length that could be read, the credit of the source and the site's address are on every picture. The address is `SITE` in `scripts/build_site.py`.
 - The font is in `scripts/fonts/`, under the SIL Open Font License.
 
+## A map in somebody else's article
+
+"Share this town" and "Share this street" also give a piece of code, an `<iframe>`, that shows the map in an article or on a website: `/embed?town=<town>&lang=<el|en>`, and for a street also `&street=<id>&at=<lat>,<lon>`, with `&part=<n>` in a town with parts. `site/embed.html` and `site/embed.js` are the page. `scripts/build_embed.py` makes its files from the same count and colours as the picture of the town, so a new town needs nothing here.
+
+- **`/embed` and the names in its address are a promise**, because the code stays in old articles. Add to them, never rename or remove one. A street is found again as in [Sharing a street](#sharing-a-street). When it is gone, its town is shown.
+- **When the site gets another address**, the page offers code with the new one by itself, because it takes the address it was opened at. The old address must go on answering: keep `workersDev` on in `cloudflare.config.ts`, or lead `/embed`, with everything after it, to the new one. Every link in the map is relative.
+- Its words come from our files and never from the address, or anybody could write a sentence of their own under our name.
+- It sets no cookies, counts nobody, reports no faults and loads nothing from other servers. The `Content-Security-Policy` in `_headers` makes the browser refuse it. It is all files, so readers of an article never use up the Worker's 100,000 requests a day.
+- Every other page has `frame-ancestors 'self'`: other sites cannot show it inside theirs. That rule is for files. The Worker's answers are only data.
+- One finger and the wheel scroll the article. Two fingers, the mouse and the buttons move the map.
+
 ## Walking routes
 
 "Compare two walking routes" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
@@ -352,6 +363,12 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
   - A town gets this only when fewer than half of the routes between its measured streets are mostly unknown. `tests/test_route_links.py` checks it. It is 4% in Orestiada, 21% in Lamia and 35% in Serres, against 59% in Piraeus and 70% in Agioi Anargyroi-Kamatero.
   - Lamia's lines come from a drawing and stop short of the junctions. Each end is led to the nearest junction within 30 m.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
+
+**A walk to a school.** The routes also offer the 12 schools nearest to the start, in a straight line, that the mapped streets lead to. `scripts/build_to_school.py` writes them with every build to `<town>-schools.json`, from the same places as `/schools`, so a new town needs nothing for it.
+
+- Nobody recorded where a school's gate is. The route ends on the nearest street that it can reach, and the page says so.
+- The map has no house numbers. One that is typed is left out, and the street counts from its middle.
+- `/schools` links to `/#<town>/to-school`, and to `/#<town>/to-school/<lat>,<lon>` for one school. Only the start is then missing. What the visitor types is neither sent nor kept.
 
 **A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.
 

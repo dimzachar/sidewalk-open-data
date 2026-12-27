@@ -209,5 +209,5 @@ const Picture = (() => {
     return { x, file: new File([blob], `${p.settlement}-${(p.street_name || p.id).replace(/[^\p{L}\p{N}]+/gu, '-')}.png`, { type: 'image/png' }) };
   }
 
-  return { make, facts, message, drawing: { palette, building, pram, car, write, font } };
+  return { make, facts, message, texts, tile, drawing: { palette, building, pram, car, write, font } };
 })();

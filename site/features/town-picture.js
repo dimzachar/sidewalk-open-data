@@ -6,8 +6,9 @@ export default {
     const { town, T, esc, get } = app, url = `${location.origin}/${town}`;
     const { file, say, band, alt } = (await get(`pictures/${town}.json`))[document.documentElement.lang], name = `${town}.png`;
     box.innerHTML = `<img src="${esc(file)}" width="1200" height="630" alt="${esc(alt)}" style="display:block;width:100%;height:auto">
-      <div class="b" style="margin:12px 0"><a class="bt" id="town-save" href="${esc(file)}" download="${esc(name)}">${T('sharing.save')}</a></div><div></div>`;
-    const line = Share.offer(box.lastElementChild, app, url, 'town', T('town-picture.link'));
+      <div class="b" style="margin:12px 0"><a class="bt" id="town-save" href="${esc(file)}" download="${esc(name)}">${T('sharing.save')}</a></div><div></div><div></div>`;
+    const line = Share.offer(box.children[2], app, url, 'town', T('town-picture.link'));
+    Share.embed(box.lastElementChild, app, town, 'town-embed');
     if (!navigator.canShare) return;
     // fetched beforehand, because a phone lets a page send only right after the press
     const picture = new File([await (await fetch(file)).blob()], name, { type: 'image/png' }), send = { files: [picture], text: `${say}${band ? ` (${band})` : ''}\n${url}` };

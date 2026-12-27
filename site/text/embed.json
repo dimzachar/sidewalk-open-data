@@ -1,0 +1,14 @@
+{
+ "embed.map": {
+  "en": "Map of sidewalk and street widths",
+  "el": "Χάρτης με τα πλάτη πεζοδρομίων και δρόμων"},
+ "embed.open": {
+  "en": "See every street on the map",
+  "el": "Δείτε κάθε δρόμο στον χάρτη"},
+ "embed.open_street": {
+  "en": "See this street on the map",
+  "el": "Δείτε αυτόν τον δρόμο στον χάρτη"},
+ "embed.failed": {
+  "en": "The map did not load.",
+  "el": "Ο χάρτης δεν φορτώθηκε."}
+}

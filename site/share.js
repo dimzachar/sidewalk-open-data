@@ -21,15 +21,23 @@ const Share = (() => {
     return best && best[0] <= NEAR ? best[1] : null;
   }
 
-  /** Fills a box with a link, and a button that copies it. Gives back what writes the line under them. */
-  function offer(box, { T, esc }, url, id, label) {
+  /** Fills a box with a link, and a button that copies it. Gives back what writes the line under them. done: the text once it is copied. */
+  function offer(box, { T, esc }, url, id, label, done = T('sharing.copied')) {
     box.innerHTML = `<label class="f" for="${id}-link">${label}</label><div class="pick"><input id="${id}-link" readonly value="${esc(url)}"><button id="${id}-copy">${T('sharing.copy')}</button></div><p id="${id}-msg" class="s" role="status"></p>`;
     const field = box.querySelector('input'), line = box.querySelector('.s'), say = text => (line.textContent = text);
     field.onfocus = () => field.select();
     box.querySelector('button').onclick = async () => {
-      try { await navigator.clipboard.writeText(url); say(T('sharing.copied')); } catch { field.focus(); field.select(); say(T('sharing.copy_by_hand')); }
+      try { await navigator.clipboard.writeText(url); say(done); } catch { field.focus(); field.select(); say(T('sharing.copy_by_hand')); }
     };
     return say;
+  }
+
+  /** Offers the code with which another site shows this town, or this street of it (site/embed.js). It ends up in other people's articles, so what it asks for must keep working. */
+  function embed(box, t, town, id, p) {
+    const { T, esc } = t, q = new URLSearchParams({ town, lang: document.documentElement.lang });
+    if (p) { q.set('street', p.id); q.set('at', at(p)); if (t.part) q.set('part', t.part); }
+    const title = [p?.street_name, T('area.' + town)].filter(Boolean).join(', '), code = `<iframe src="${location.origin}/embed?${esc(q)}" title="${esc(title)}" width="100%" height="600" style="border:0" loading="lazy"></iframe>`;
+    offer(box, t, code, id, T('sharing.embed'), T('sharing.embed_copied'));
   }
 
   // ---- the card's button, and what it opens
@@ -44,7 +52,8 @@ const Share = (() => {
     const url = link(p, t.part);
     box.hidden = false; b.setAttribute('aria-expanded', 'true');
     const say = offer(box, t, url, 'share', T('sharing.link'));
-    say(T('sharing.drawing')); box.insertAdjacentHTML('beforeend', '<div id="share-pic"></div>');
+    say(T('sharing.drawing')); box.insertAdjacentHTML('beforeend', '<div id="share-pic"></div><div></div>');
+    embed(box.lastElementChild, t, p.settlement, 'share-embed', p);
     let made;
     try { await drawer(t.get); made = await Picture.make(t, p); } catch (e) { t.fault(e, 'drawing a street'); say(T('sharing.failed')); return; }
     const pic = box.querySelector('#share-pic');
@@ -57,5 +66,5 @@ const Share = (() => {
     const go = pic.querySelector('#share-send');
     if (go) go.onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') say(T('sharing.not_sent')); });
   }
-  return { hash, link, read, find, offer, button, open };
+  return { hash, link, read, find, offer, embed, button, open };
 })();
