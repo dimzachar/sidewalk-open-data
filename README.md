@@ -171,7 +171,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 
 ## Terms and privacy
 
-`scripts/build_legal.py` writes [`/terms`](https://sidewalk-map.q2wz0v.workers.dev/terms) and [`/privacy`](https://sidewalk-map.q2wz0v.workers.dev/privacy) from `site/text/legal.json`, and links them from every page. A new page gets the links by itself.
+`scripts/build_legal.py` writes [`/terms`](https://sidewalk-map.q2wz0v.workers.dev/terms) and [`/privacy`](https://sidewalk-map.q2wz0v.workers.dev/privacy) from `site/text/legal.json`, and links them from every page. A new page gets the links by itself. On the map they are the last line of the panel (`#legal`), always in sight.
 
 - `data/operator.json` says who runs the site and how to reach them.
 - `tests/test_legal.py` holds the privacy page against the site. It fails when the page keeps something else in the browser, asks another server, sets a cookie, or when a database gets a new column. Then change the site, or the text and its date (`UPDATED`).
