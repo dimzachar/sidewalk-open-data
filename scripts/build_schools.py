@@ -6,6 +6,7 @@ A school often lies between several streets, and nobody recorded where its gate 
 - the school is listed only when all of them have a narrow or missing sidewalk on both sides;
 - one side that is wide enough, or a pedestrian street, is enough to leave it out. Otherwise one unknown street makes the school unknown. Steps are not looked at.
 The distance is from the edge of the grounds, or from the school's point where OpenStreetMap draws no grounds. Schools in the same grounds are one (near_ramps.py).
+build_health.py makes the page of the health services with the same rules.
 """
 import html
 from shapely.ops import nearest_points
@@ -22,10 +23,10 @@ def beside(streets, ground):
     along = [i for d, i in near if d <= reach and streets.lines[i].intersection(area).length >= ALONG]
     return along or [near[0][1]]
 
-def town_schools(stretches, places):
-    """The schools listed, each with its streets, and how many there are of each kind."""
+def town_schools(stretches, places, kind='school'):
+    """The schools, or places of another kind, that are listed, each with its streets, and how many there are of each kind."""
     limit = B.limit_of(stretches); streets = B.Streets(stretches, limit); count = dict.fromkeys(('listed', 'fine', 'unknown'), 0); listed = []
-    for school, ground in near_ramps.sites(places, 'school'):
+    for school, ground in near_ramps.sites(places, kind):
         found = beside(streets, ground)
         if not found: continue
         judged = [(streets.s[i], *(('fine', []) if streets.s[i]['on_foot'] else streets.judge(i, nearest_points(streets.lines[i], ground)[0]))) for i in found]
@@ -42,8 +43,13 @@ def load(data, out): return B.load(data, out, 'school', town_schools)
 
 def build(data, page, out): B.write(page, out, 'schools', town_files.texts(data, page), content, load(data, out))
 
-def content(texts, lang, towns, closed, day, read_on):
-    esc = html.escape; T, num, date, both = B.words(texts, 'schools', lang); S = B.words(texts, 'stops', lang)[0]
+def related(texts, lang):
+    esc = html.escape; T = B.words(texts, 'schools', lang)[0]
+    return [f'{esc(T("near.fix"))} <a href="./">{esc(T("near.map"))}</a>', f'{esc(T("near.ramps"))} <a href="./#athens">{esc(T("near.athens"))}</a>',
+            *(f'<a href="{p}">{esc(texts[p + ".title"][lang])}</a>' for p in ('health', 'stops'))]
+
+def content(texts, lang, towns, closed, day, read_on, page='schools', related=related):
+    esc = html.escape; T, num, date, both = B.words(texts, page, lang); S = B.words(texts, 'stops', lang)[0]
     link = lambda n, name: f'<a href="./#{n}">{esc(name[lang])}</a>'
     order = sorted((n for n in towns if sum(towns[n]['count'].values())), key=lambda n: (-towns[n]['count']['listed'], towns[n]['name'][lang])); found = [n for n in order if towns[n]['listed']]
     judged = lambda t: t['count']['listed'] + t['count']['fine']; total = lambda k: sum(towns[n]['count'][k] for n in order)
@@ -61,11 +67,10 @@ def content(texts, lang, towns, closed, day, read_on):
         for x in t['listed']:
             streets = ''.join(f'<p class="s"><a href="{esc(B.address(n, t, s))}">{esc(s["street_name"] or S("street"))}</a> {esc(both(sides))}</p>' for s, sides in x['streets'])
             rows.append(f'<li data-missing="{int(x["missing"])}"><b>{esc(x["name"] or T("unnamed"))}</b>{streets}</li>')
-        lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="schools-{n}-{lang}" data-town="{n}"'))
+        lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="{page}-{n}-{lang}" data-town="{n}"'))
     out.append(folds(*lists)); more = []
     more.append(fold(esc(S("read_title")), f'<ul class="notes"><li>{esc(T("unknown_all", unknown=total("unknown")))}</li>' + ''.join(f'<li>{esc(T("note." + k, beside=BESIDE, day=date(read_on)))}</li>' for k in ('streets', 'osm', 'unknown', 'clear')) + '</ul>'))
-    near = fold(esc(T("near")), f'<ul class="notes"><li>{esc(T("near.fix"))} <a href="./">{esc(T("near.map"))}</a></li><li>{esc(T("near.ramps"))} <a href="./#athens">{esc(T("near.athens"))}</a></li>'
-               f'<li><a href="stops">{esc(texts["stops.title"][lang])}</a></li></ul>')
+    near = fold(esc(T('near')), '<ul class="notes">' + ''.join(f'<li>{x}</li>' for x in related(texts, lang)) + '</ul>')
     rest = [n for n in order if not towns[n]['listed']]
     others = ''
     for n in rest:

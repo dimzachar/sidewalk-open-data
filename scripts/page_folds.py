@@ -1,4 +1,4 @@
-"""The fold-outs of the pages beside the map (/stops, /schools, /compare, /space, /coverage, /athens-districts, /data, /news), so that all of them look and work alike.
+"""The fold-outs of the pages beside the map (/stops, /schools, /health, /compare, /space, /coverage, /athens-districts, /data, /news), so that all of them look and work alike.
 
 A page opens with its answer. What explains it, such as the method and the sources, waits in a fold, and nothing is left out:
 - a link to a place inside a fold, as /space#larissa, opens it;

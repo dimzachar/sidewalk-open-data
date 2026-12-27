@@ -1,0 +1,29 @@
+"""Write the page of the hospitals, health centres and similar services that have only narrow or missing sidewalks around them, <out_dir>/health.html.
+scripts/build_site.py runs it after the open dataset. Every street beside a place counts, as for the schools: the rules are at the start of build_schools.py.
+
+The places are those of the kind "health" in data/places/ and data/places.json, which fetch_town_places.py describes. OpenStreetMap also maps the practice
+of one doctor or therapist as a clinic. Those are not what this page is about, so PRACTICES leaves them out, whether their street is good or bad.
+"""
+import html
+import build_schools, build_stops as B, town_files
+
+# OpenStreetMap's own name or tags say that this is the practice of one person, or for animals. Read on 2026-12-27
+PRACTICES = {
+    'node/8114213889': 'oncologist, Athens', 'node/12803765380': 'hair clinic of one doctor, Athens', 'way/415761770': 'veterinary, Chalandri',
+    'node/6744083387': 'physiotherapist, Chania', 'way/1575806855': 'paediatrician, Chania', 'node/13473234859': 'ophthalmologist, Elefsina',
+    'node/13473234863': 'gynaecologist, Elefsina', 'node/13482030557': 'orthopaedic surgeon, Elefsina', 'node/13482030578': 'dermatologist, Elefsina',
+    'node/13505924409': 'physiotherapist, Elefsina', 'way/1470055961': 'urologist, Elefsina',
+}
+
+def town_health(stretches, places):
+    return build_schools.town_schools(stretches, [p for p in places if p['osm'] not in PRACTICES], 'health')
+
+def load(data, out): return B.load(data, out, 'health', town_health)
+
+def related(texts, lang):
+    esc = html.escape; T = B.words(texts, 'health', lang)[0]
+    return [f'{esc(T("near.fix"))} <a href="./">{esc(T("near.map"))}</a>', *(f'<a href="{p}">{esc(texts[p + ".title"][lang])}</a>' for p in ('schools', 'stops'))]
+
+def content(*found): return build_schools.content(*found, page='health', related=related)
+
+def build(data, page, out): B.write(page, out, 'health', town_files.texts(data, page), content, load(data, out))
