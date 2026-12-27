@@ -40,9 +40,9 @@ def test_texts_of_scripts_that_come_later_are_not_in_the_first_download(visit):
         assert script not in names and key in brings and not here & set(brings), script
 
 def test_a_print_button_that_cannot_load_says_so_and_works_the_next_time(visit):
-    page = ready(visit()); broken = lambda r: r.abort(); page.route('**/paper.js', broken); page.evaluate('() => { window.asked = 0; window.print = () => { window.asked++ } }')
-    page.click('#sum summary'); page.click('#sum-print'); page.wait_for_function("document.getElementById('msg').textContent.includes('did not load')")
-    page.unroute('**/paper.js', broken); page.click('#sum-print'); page.wait_for_function('window.asked === 1')
+    page = ready(visit()); broken = lambda r: r.abort(); page.route('**/report.js', broken); page.evaluate('() => { window.asked = 0; window.print = () => { window.asked++ } }')
+    page.click('#sum summary'); page.click('#sum-print'); page.wait_for_function("document.getElementById('sum-msg').textContent.includes('did not load')")
+    page.unroute('**/report.js', broken); page.click('#sum-print'); page.wait_for_function('window.asked === 1')
 
 def test_a_visit_to_one_town_stays_small(visit):
     names = asked(visit(), '#agios-nikolaos'); town = [n for n in names if n.endswith(('json')) and n != 'base.json']; page = [n for n in names if n not in town + letters(names) and n != 'base.json']

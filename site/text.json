@@ -1320,11 +1320,20 @@
   "en": "Widths: Municipality of Agios Nikolaos, mobility plan and geoportal; NTUA thesis by K. Goniotakis. Streets and buildings: © OpenStreetMap contributors and Microsoft building footprints, through Overture Maps release 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
   "el": "Πλάτη: Δήμος Αγίου Νικολάου, ΣΒΑΚ και γεωπύλη· διπλωματική εργασία του Κ. Γωνιωτάκη, ΕΜΠ. Δρόμοι και κτίρια: © συνεισφέροντες του OpenStreetMap και περιγράμματα κτιρίων της Microsoft, μέσω του Overture Maps, έκδοση 2026-12-16. <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."},
  "sum.title": {
-  "en": "Summary to quote or print",
-  "el": "Σύνοψη για παράθεση ή εκτύπωση"},
+  "en": "Report to quote or print",
+  "el": "Αναφορά για παράθεση ή εκτύπωση"},
  "sum.print": {
-  "en": "Print this summary",
-  "el": "Εκτύπωση της σύνοψης"},
+  "en": "Print the report (A4)",
+  "el": "Εκτύπωση της αναφοράς (A4)"},
+ "sum.print_all": {
+  "en": "Report for all of Athens",
+  "el": "Αναφορά για όλη την Αθήνα"},
+ "sum.save": {
+  "en": "The report has a map, the main lists and the sources, on at most 4 pages. To keep it as a file, choose “Save as PDF” in the print window.",
+  "el": "Η αναφορά έχει χάρτη, τις βασικές λίστες και τις πηγές, σε έως 4 σελίδες. Για να την κρατήσετε σε αρχείο, επιλέξτε «Αποθήκευση ως PDF» στο παράθυρο εκτύπωσης."},
+ "sum.short": {
+  "en": "No sidewalk widths were found for this town, so its report is shorter: what is known, a map and the sources.",
+  "el": "Για αυτή την πόλη δεν βρέθηκαν πλάτη πεζοδρομίων, γι’ αυτό η αναφορά της είναι πιο σύντομη: όσα είναι γνωστά, ένας χάρτης και οι πηγές."},
  "sum.narrow": {
   "en": "On at least {km} km of streets, neither sidewalk is 1.5 m wide. That is {n}% of the {read} km that could be read.",
   "el": "Σε τουλάχιστον {km} χλμ. δρόμων, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ. Είναι το {n}% των {read} χλμ. που διαβάστηκαν."},

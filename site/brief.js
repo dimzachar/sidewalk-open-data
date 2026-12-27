@@ -30,7 +30,7 @@ const Brief = (() => {
 
   /* t: what the page has. T, num, nice and sides(p); narrow and classes, see limit(); drawn, whether the widths were measured on a drawing;
      mark, the key of the text that names the survey and its date; source, a link to it; area and part. rows: the town's streets */
-  function town(t, rows) {
+  function parts(t, rows) {
     const { T, num, area, part } = t, F = figures(rows, t.sides, t.narrow), L = limit(t.narrow, t.classes), O = obstacles(rows);
     const size = (v) => (v < 1000 ? T('m', { w: num(Math.round(v)) }) : T('km', { w: num(v / 1000, 1) })), share = (f) => Math.round((100 * f.bad) / f.read);
     const ranged = rows.some((p) => ['left', 'right'].some((d) => p[`survey_sidewalk_${d}_min_m`] < p[`survey_sidewalk_${d}_max_m`]));
@@ -42,16 +42,24 @@ const Brief = (() => {
     const list = [];
     // the first line is the headline of the page, whose words already say which part of the town it is about
     if (O.all) list.push(line(`${T('headline.' + area, { n: O.narrow, all: O.all })}. ${T('brief.nothing', { n: O.nothing })}`, `${T('brief.obstacles_basis')} ${from}.`));
-    else if (F.sides.read >= SURE) list.push(line(`${T('headline.' + area, { n: share(F.sides), part })}.`, basis('brief.basis_sides', F.sides)));
+    else if (F.sides.read >= SURE) list.push(line(`${t.headline ? t.headline(share(F.sides)) : T('headline.' + area, { n: share(F.sides), part })}.`, basis('brief.basis_sides', F.sides)));
     list.push(line(F.narrow.bad || !F.missing ? `${T(F.missing ? 'brief.narrow' : 'brief.narrow_only', { bad: size(F.narrow.bad), w })} ${of(F.narrow)}` : T('brief.narrow_zero', { w }), basis('brief.basis', F.narrow)));
     if (!F.missing) list.push(`<li>${T('brief.not_marked')}</li>`);
     else if (F.none.bad) list.push(line(`${T('brief.none', { bad: size(F.none.bad) })} ${of(F.none)}`, basis('brief.basis', F.none)));
     else if (F.narrow.bad) list.push(line(T('brief.none_zero'), basis('brief.basis', F.none)));
     const vague = L.at !== 1.5 && L.vague ? `<p>${T('brief.vague', { w: t.nice(L.vague), limit: at })}</p>` : '';
-    const page = `<h3>${T('area.' + area)}${part ? ', ' + T(`part.${area}.${part}`) : ''}</h3><p><b>${T('brief.covers')}</b> ${T('brief.covers.'+area)}${part ? ' ' + T('brief.part') : ''}</p>
-  <ul class="on">${list.join('')}</ul>${vague}<p>${T('brief.whole')}</p><p>${T('brief.clear')}</p>
-  <p class="s"><b>${T('brief.how')}</b> ${T('brief.method.'+area)} ${T('source')} ${t.source}.</p>`;
-    return page.replace(/μ\.\./g, 'μ.'); // a Greek unit ends in a full stop, and so may the sentence
+    const end = (html) => html.replace(/μ\.\./g, 'μ.'); // a Greek unit ends in a full stop, and so may the sentence
+    return {
+      covers: `<p><b>${T('brief.covers')}</b> ${T('brief.covers.'+area)}${part ? ' ' + T('brief.part') : ''}</p>`,
+      figures: end(`<ul class="on">${list.join('')}</ul>`),
+      read: end(`${vague}<p>${T('brief.whole')}</p><p>${T('brief.clear')}</p>`),
+      how: end(`<p class="s"><b>${T('brief.how')}</b> ${T('brief.method.'+area)} ${T('source')} ${t.source}.</p>`),
+    };
   }
-  return { town, figures, limit };
+  // the summary on the page. report.js puts the same parts on paper
+  function town(t, rows) {
+    const p = parts(t, rows), { T, area, part } = t;
+    return `<h3>${T('area.' + area)}${part ? ', ' + T(`part.${area}.${part}`) : ''}</h3>${p.covers}${p.figures}${p.read}${p.how}`;
+  }
+  return { town, parts, figures, limit };
 })();

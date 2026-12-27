@@ -1,0 +1,98 @@
+"""The report of a town for a council meeting: at most four A4 pages that say what the site says, and nothing where the town has no data."""
+import io, json, re
+from pathlib import Path
+import pymupdf
+import pytest
+from PIL import Image
+import town_files, zxingcpp
+from address import SITE as ADDRESS
+from conftest import choose
+from test_map import ready
+
+ROOT = Path(__file__).parent.parent
+TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', ROOT / 'site')
+WALKED = [n for n, t in TOWNS.items() if 'walk' in t['views']]
+flat = lambda t: re.sub(r'\s+', ' ', t).strip()
+
+def report(page, button='#sum-print'):
+    """Presses the button and gives the pages that come out of the printer."""
+    ready(page)
+    page.evaluate("() => { window.asked = 0; window.print = () => { window.asked++; }; document.getElementById('sum').open = true; }")
+    page.click(button); page.wait_for_function('window.asked === 1', timeout=60000)
+    return pymupdf.open(stream=page.pdf(prefer_css_page_size=True), filetype='pdf')
+
+def section(page, name): return page.locator(f'#paper-{name}')
+def text(at): return flat(at.evaluate('e => e.textContent'))
+def streets(at): return at.locator('tbody tr').evaluate_all("v => v.map(r => r.querySelector('b').textContent)")
+def rows(page, fold):
+    """The streets that a list of the page shows, in its order."""
+    page.wait_for_selector(f'{fold} .rk', state='attached'); return page.locator(f'{fold} .rk').evaluate_all("v => v.map(r => r.querySelector('b').textContent)")
+
+@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('agios-nikolaos', 'en-GB'), ('larissa', 'en-GB')])
+def test_every_figure_and_list_is_the_one_on_the_site(visit, town, locale):
+    page = ready(visit(town=town, locale=locale)); name, _, part = town.partition('-1'); lang = locale[:2]; report(page)
+    ttl, share = page.locator('#ttl').text_content(), page.locator('#sum-text li').all_text_contents()
+    paper = flat(page.evaluate("document.getElementById('paper').textContent")); assert paper.count(flat(ttl)) == 1 and flat(page.locator('#paper .say').text_content()) == flat(ttl) + '.'
+    for line in share: assert flat(line).replace(flat(ttl) + '.', '').strip() in paper.replace('μ. .', 'μ.'), line       # the summary, whose first line is the headline of the report
+    page.keyboard.press('Control'); page.click('#m-fix'); page.wait_for_selector('#rank .rk', state='attached')
+    fix = section(page, 'fix'); assert streets(fix) == rows(page, '#rank')[:10]
+    assert fix.locator('td.n').all_text_contents() == page.locator('#rank .rk > span:last-child').all_text_contents()[:10]
+    assert text(page.locator('#left')) in text(fix)
+    if name != 'larissa':
+        page.click('#feature-problem-short-gaps summary'); gaps = rows(page, '#feature-problem-short-gaps'); assert streets(section(page, 'gaps')) == gaps[:6]
+        page.click('#find-unread summary'); assert streets(section(page, 'unread')) == rows(page, '#find-unread')[:4]
+    for kind in ('schools', 'health'):
+        at = section(page, kind); listed = page.evaluate("""async ([kind, town]) => { const d = new DOMParser().parseFromString(await (await fetch(kind)).text(), 'text/html');
+            const of = l => d.querySelector(`#${kind}-${town}-${l}`), f = of('en'); return f && { n: f.querySelectorAll('.rows>li').length, says: [f, of('el')].map(e => e.querySelector('.rows+p').textContent) } }""", [kind, name])
+        if name == 'larissa': assert at.count() == 0 and section(page, 'closed').count() == 1; continue      # its terms
+        if not listed: continue
+        said = text(at); numbers = re.findall(r'\d+', flat(listed['says'][lang == 'el']))[:3]; assert ' '.join(numbers[:2]) in ' '.join(re.findall(r'\d+', said)) and numbers[0] == str(listed['n'])
+        assert not part or re.search(r'(?:district|κοινότητα): (\d+)', said)
+        assert part or at.locator('tbody tr').count() == min(5, listed['n'])
+    assert not page.problems
+
+def test_the_whole_of_athens_has_its_own_figures_and_streets(visit):
+    page = ready(visit(town='athens-3')); assert len(report(page, '#sum-all')) <= 4
+    paper = page.evaluate("document.getElementById('paper').textContent"); share = re.search(r'\d+%', page.inner_text('#figure'))[0]
+    assert share in page.locator('#paper .say').text_content() and 'district' not in page.locator('#paper .say').text_content() and 'In this district' not in paper
+    page.keyboard.press('Control'); page.click('#m-fix'); page.wait_for_selector('#fix-city [data-city=all]', state='attached'); page.click('#fix-city [data-city=all]'); page.wait_for_function("document.querySelector('#left').textContent.includes('1012.9')")
+    assert streets(section(page, 'fix')) == rows(page, '#rank')[:10] and text(page.locator('#left')).split('The map')[0].split('903')[-1][:40] in text(section(page, 'fix')) and not page.problems
+
+@pytest.mark.parametrize('town, has, hasnt', [('heraklion', ['plan'], ['fix', 'gaps', 'schools', 'health', 'unread']), ('argos', [], ['plan', 'fix', 'gaps', 'schools', 'health', 'unread']), ('corfu', [], ['plan', 'fix']),
+                                              ('chalandri', ['fix', 'unread'], ['plan', 'gaps']), ('piraeus', ['fix'], ['plan', 'unread'])])
+def test_a_section_without_data_is_left_out(visit, town, has, hasnt):
+    page = ready(visit(town=town)); report(page); paper = page.evaluate("document.getElementById('paper').textContent")
+    assert [n for n in has if not section(page, n).count()] == [] and [n for n in hasnt if section(page, n).count()] == []
+    if town == 'heraklion': assert 'Planned widths, not today’s' in paper and 'These are planned widths' in paper and 'what to fix first' in paper
+    assert ('No source with' in paper) == (town not in WALKED) and ('lanned' in paper) == (town == 'heraklion')
+    if town in WALKED: assert '0.0' not in section(page, 'fix').locator('td.n').all_text_contents()      # nothing says why to look at such a street
+    assert not page.problems
+
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+@pytest.mark.parametrize('half', [0, 1])
+def test_every_town_fits_on_four_pages_and_says_what_it_does_not_know(visit, locale, half):
+    page = ready(visit(locale=locale)); lang = locale[:2]
+    for town in list(TOWNS)[half::2]:
+        choose(page, town); page.wait_for_function("t => document.getElementById('town').dataset.town === t && !document.getElementById('msg').dataset.t", arg=town)
+        pdf = report(page); assert 1 <= len(pdf) <= 4, (town, len(pdf)); assert [round(v / 72 * 25.4) for v in pdf[0].rect[2:]] == [210, 297]
+        paper = flat(page.evaluate("document.getElementById('paper').textContent")); assert not re.search(r'undefined|null|NaN|\{\w+\}|μ\.\.', paper), town
+        assert flat(TEXT['council.not_said'][lang]) in paper and flat(re.sub('<.*?>', '', page.locator('#credits').text_content())) in paper, town
+        if lang == 'en': assert 'Municipality of Agios Nikolaos' not in paper or town in ('agios-nikolaos', 'elounda'), town      # the source of another town
+        if town in WALKED: assert ('no street here is shown to meet the rule' if lang == 'en' else 'για κανέναν δρόμο εδώ δεν προκύπτει ότι τηρεί τον κανόνα') in paper.replace('Άρα', ''), town
+        if lang == 'el': assert not re.findall(r'\b(?:the|of|km|road|sidewalk|unknown|widths)\b', re.sub(r'(?:https?://|sidewalk-map)\S+', '', paper)), town
+        page.keyboard.press('Control')
+    assert not page.problems
+
+def test_the_code_leads_to_the_town_also_from_a_grey_print(visit):
+    page = ready(visit(town='athens-2', locale='el-GR')); pdf = report(page); assert 'Αθήνα' in page.title()
+    p = pdf[0].get_pixmap(dpi=200); image = Image.open(io.BytesIO(p.tobytes('png'))).convert('L')
+    link = ADDRESS + '/athens?part=2&lang=el'; assert [c.text for c in zxingcpp.read_barcodes(image)] == [link]
+    colours = page.evaluate("""() => { const i = document.querySelector('#paper figure img'), c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0);
+        const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 0; k < d.length; k += 4) if (d[k] !== d[k + 1] || d[k] !== d[k + 2]) n++; return n; }""")
+    assert colours == 0       # nothing on the map needs colour
+    page.goto('about:blank'); page.goto(link.replace(ADDRESS + '/', page.site)); page.wait_for_url(re.compile('#athens-2$')); ready(page); assert '2η' in page.inner_text('#ttl') and not page.problems
+
+def test_the_page_is_itself_again_after_printing(visit):
+    page = ready(visit(390, 800)); was = page.title(); report(page); assert page.title() != was
+    page.emulate_media(media='screen'); page.keyboard.press('Control'); page.emulate_media(media='print')
+    assert page.locator('#paper').is_hidden() and page.title() == was and page.locator('#sum-all').is_hidden()

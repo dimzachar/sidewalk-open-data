@@ -73,6 +73,8 @@ def alone(starts,part='',script=()):
     rest=page+''.join(x['html'] for x in about.values())+''.join(open(f'{PAGE}/{f}',encoding='utf8').read() for f in os.listdir(PAGE) if f.endswith('.js') and f not in script)
     return {k:v for k,v in T.items() if (k.startswith(starts) or f'"{k}"' in part) and f'"{k}"' not in rest and (f"'{k}'" not in rest or k.startswith('pub.'))}
 fetched={'later-walk':{'html':parts['walk'],'text':alone(('route.','round.','follow.'),parts['walk'],('route.js','follow.js'))},'about-crete':{'about':'crete','html':parts['crete'],'text':alone('pub.',parts['crete'])},'later-picture':{'text':alone('sharing.',script=('picture.js',))}}
+# the report of a town, with the titles of the two pages whose lists it has, and the headline of a town that the page only shows in parts
+fetched['later-council']={'site':SITE,'text':{**alone('council.',script=('report.js',)),**{f'{p}.{k}':T[f'{p}.{k}'] for p in('schools','health') for k in('title','unnamed')}},'whole':{t:T[f'preview.{t}'] for t in towns if towns[t].get('parts')}}
 fetched['later-poster']={'site':SITE,'text':alone('poster.',script=('poster.js',))}
 for n,x in fetched.items():save(n+'.json',x)
 # a script that is fetched later brings the texts that only it asks for, so the first visit does not carry them. The second part is how the keys begin that it puts together

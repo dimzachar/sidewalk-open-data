@@ -10,7 +10,7 @@ build_health.py makes the page of the health services with the same rules.
 """
 import functools, html
 from shapely.ops import nearest_points
-import build_stops as B, build_to_school, near_ramps, town_files
+import build_report, build_stops as B, build_to_school, near_ramps, town_files
 from page_folds import fold, folds
 
 REACH, BESIDE, TIE, ALONG = 25, 15, 5, 15
@@ -41,7 +41,9 @@ def town_schools(stretches, places, kind='school'):
 
 def load(data, out): return B.load(data, out, 'school', town_schools)
 
-def build(data, page, out): B.write(page, out, 'schools', town_files.texts(data, page), functools.partial(content, walks=build_to_school.towns(out)), load(data, out))
+def build(data, page, out):
+    texts, found = town_files.texts(data, page), load(data, out); build_report.save(out, 'schools', texts, *found[:2])
+    B.write(page, out, 'schools', texts, functools.partial(content, walks=build_to_school.towns(out)), found)
 
 def walk_to(town, t, school):
     """The walking routes on the map with this school as their end, in the form that site/index.html reads."""
