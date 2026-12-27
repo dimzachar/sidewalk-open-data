@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 import town_files
-from conftest import tap
+from conftest import tap, unfold
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -26,7 +26,7 @@ def open_street(page, s, id=None, at=None):
     part = f"&part={DISTRICT[s['id']]}" if s['town'] == 'athens' else ''
     page.goto('about:blank'); page.goto(f"{page.site}{s['town']}?street={id or s['id']}&at={lat:.5f},{lon:.5f}{part}")
     page.wait_for_url(re.compile('/#'))
-    page.wait_for_function("document.getElementById('msg') && !document.getElementById('msg').dataset.t?.startsWith('loading') && (document.querySelector('#card h3') || document.getElementById('msg').textContent)")
+    page.wait_for_function("document.getElementById('msg') && !document.getElementById('msg').dataset.t?.startsWith('loading') && (document.querySelector('#card h3') || document.getElementById('msg').textContent)"); unfold(page)
 
 def picture(page):
     page.click('#street-share'); page.locator('#send img').wait_for()

@@ -132,7 +132,7 @@ def test_the_card_of_a_looked_up_street_starts_with_the_whole_street(visit):
 def test_a_stretch_from_a_link_has_no_such_line(visit):
     page = ready(visit(town='athens-1'), False); find(page, 'Σόλωνος'); assert page.locator('#named').count() == 1
     link = page.url; page.goto('about:blank'); page.goto(link); page.locator('#card h3').wait_for(); assert page.locator('#named').count() == 0 and not page.problems
-    page.click('#feature-street-whole-street summary'); page.locator('.rk').first.wait_for(); assert 'Narrowest: under 1.0 m' in page.inner_text('#feature-street-whole-street')      # so the fold-out says it
+    page.click('#street-more > summary'); page.click('#feature-street-whole-street summary'); page.locator('.rk').first.wait_for(); assert 'Narrowest: under 1.0 m' in page.inner_text('#feature-street-whole-street')      # so the fold-out says it
 
 def test_a_street_still_opens_when_the_script_does_not_load(visit):
     page = ready(visit(town='athens-1', block='features/whole-street.js'), False); find(page, 'Σόλωνος')

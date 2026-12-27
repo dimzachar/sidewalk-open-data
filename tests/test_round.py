@@ -9,7 +9,7 @@ from test_route_link import follow, link
 
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
-shown = lambda page: [page.inner_text(i) for i in ('#wk-sum', '#wk-note', '#wk-tab', '#wk-list')] + [page.input_value('#wk-from')]
+shown = lambda page: [page.text_content(i) for i in ('#wk-sum', '#wk-note', '#wk-tab', '#wk-list')] + [page.input_value('#wk-from')]
 # a town of 15 by 15 streets, 100 m apart, in metres. kinds(name) gives the kind of the two sides, and a name is h3 for the fourth street from the south. Some streets can be left out
 GRID = """({kinds = {}, only = null, minutes = 20, at = [700, 700], choices = {}, legend = [['w0', 'none', ['none']], ['w1', 'thin', ['<1.0']], ['w2', 'maybe', ['1.0-2.0']], ['w4', 'wide', ['>2.0']]], ramps = null}) => {
   const c = (x, y) => [23.7 + x / (111320 * Math.cos(38 * Math.PI / 180)), 38 + y / 110950], rows = [];
@@ -66,14 +66,14 @@ def test_a_round_walk_in_athens_a_second_one_and_its_link(visit):
     assert page.locator('#wk-to').is_hidden() and page.locator('#wk-which').is_hidden()
     said = page.inner_text('#wk-sum'); m, n, share = re.search(r'about ([\d,]+) m, some (\d+) minutes.*?\((\d+)%\)', said, re.S).groups()
     assert 25 <= int(n) <= 35 and int(share) >= 50 and abs(int(m.replace(',', '')) / 72 - int(n)) < 1, said
-    page.click('#wk-steps'); page.wait_for_function('t => document.getElementById("wk-sum").textContent && document.getElementById("wk-note").textContent.includes(t)', arg=TEXT['route.left_out']['en'][:20])
+    page.click('#wk-opts > summary'); page.click('#wk-steps'); page.wait_for_function('t => document.getElementById("wk-sum").textContent && document.getElementById("wk-note").textContent.includes(t)', arg=TEXT['route.left_out']['en'][:20])
     first = shown(page); sent = link(page)
     assert re.fullmatch(re.escape(page.site) + r'athens\?route=(-?[\d.]+,){5}-?[\d.]+&with=unknown-steps-thirty&part=6', sent) and TEXT['round.link_field']['en'] in page.inner_text('#wk-way')
     page.click('#wk-another'); second = shown(page); assert second[3] != first[3] and link(page) != sent                   # the open link follows the walk
     for address, want in ((sent, first), (link(page), second)):
         follow(page, address); page.locator('#wk-out').wait_for(); assert shown(page) == want and link(page) == address
         assert page.get_attribute('#wk-round', 'aria-pressed') == 'true' and page.get_attribute('#wk-steps', 'aria-pressed') == 'true'
-    page.click('#wk-another'); page.wait_for_function('t => document.getElementById("wk-list").innerText !== t', arg=second[3])      # a link brings one walk, the others are looked for
+    page.click('#wk-another'); page.wait_for_function('t => document.getElementById("wk-list").textContent !== t', arg=second[3])      # a link brings one walk, the others are looked for
     page.click('#wk-there'); assert page.locator('#wk-out').is_hidden() and page.locator('#wk-to').is_visible() and page.input_value('#wk-from')
     assert not page.problems
 

@@ -269,6 +269,7 @@ const Walk = (() => {
     const lines = L.svg({ pane: 'route', padding: 0.4 });
     const cover = L.rectangle([[34, 19], [42, 30]], { pane: 'pick', renderer: L.svg({ pane: 'pick' }), stroke: false, fillOpacity: 0, bubblingMouseEvents: false, className: 'wk-pick' });
     let wheels = false, carried = false; // whether the visitor chose "Wheelchair, pram", and whether that is why steps are left out
+    let toOne = false; // whether the visitor came for a walk to a school, whose list otherwise waits for the start
     let linked = false; // whether the address of the page is that of a route
     const net = () => nets[area], on = k => !$(`wk-${k}`).hidden && $(`wk-${k}`).getAttribute('aria-pressed') === 'true';
     let said = [];
@@ -299,6 +300,7 @@ const Walk = (() => {
       kind(v.length === 6);
       for (const k of CHOICES) $(`wk-${k}`).setAttribute('aria-pressed', now.includes(k));
       linked = true, carried = false, explain();
+      if (!on('unknown') || on('steps') || on('ramps')) $('wk-opts').open = true; // choices that are not the usual ones are in sight
       shown = now.includes('short') ? 'short' : 'more';
       const stops = v.flatMap((lat, i) => (i % 2 ? [] : [[v[i + 1], lat]]));
       if (loop) {
@@ -335,6 +337,7 @@ const Walk = (() => {
     }
     /** The walk to a school that a visitor chose on the page /schools, or is about to choose here. Only the start is missing. */
     function toSchool(point) {
+      toOne = true, nearby();
       const c = point.split(',').map(Number).reverse(), s = point && net().schools.find(o => apart(o.c, c, net().scale) < 5);
       if (s) meets(s), set('to', s.c, s), map.setView([s.c[1], s.c[0]], 16, { animate: false });
       pick('from'), say('route.school_start');
@@ -345,7 +348,7 @@ const Walk = (() => {
     /** The schools nearest to the start, in a straight line. Those that no street leads to from there are left out. Without a start the list says what to do first. */
     function nearby() {
       const box = $('wk-near'), { schools, scale } = net(), from = at.from?.c;
-      $('wk-school').hidden = !schools.length;
+      $('wk-school').hidden = !schools.length || !(from || toOne); $('wk-clear').hidden = !from && !at.to;
       const close = [], group = from && snap(net(), from).e.group;
       for (const o of from ? schools.map(s => ({ s, d: apart(s.c, from, scale) })).sort((a, b) => a.d - b.d) : []) if (close.length < SCHOOLS && !close.some(x => o.s.name && x.s.name === o.s.name && apart(x.s.c, o.s.c, scale) < TWICE) && meets(o.s, group)) close.push(o);
       box.disabled = !close.length;
@@ -580,9 +583,9 @@ const Walk = (() => {
 
     function clear() {
       for (const k of ENDS) delete at[k], marks[k]?.remove(), delete marks[k], ($(`wk-${k}`).value = '');
-      net() ? nearby() : ($('wk-school').hidden = true); // the streets of another town are still to come
+      net() ? nearby() : ($('wk-school').hidden = $('wk-clear').hidden = true); // the streets of another town are still to come
       shown = 'more', (walks = []), pick(null), say(), work();
-      linked = false, ($('wk-way').hidden = true), $('wk-share').setAttribute('aria-expanded', 'false');
+      toOne = false, linked = false, ($('wk-way').hidden = true), $('wk-share').setAttribute('aria-expanded', 'false');
       if (location.hash.includes('/route/')) history.replaceState(null, '', home());
     }
     function list() {
@@ -626,6 +629,7 @@ const Walk = (() => {
     function explain() {
       const key = wheels && net() && (net().steps ? carried && 'route.wheels' : 'route.no_steps_marked');
       $('wk-wheels').hidden = !key;
+      if (key) $('wk-opts').open = true; // the button that it names is in there
       if (key) ($('wk-wheels').dataset.t = key), ($('wk-wheels').innerHTML = T(key));
     }
     /** Runs when the panel opens and when the town changes while it is open. */
@@ -675,7 +679,7 @@ const Walk = (() => {
     $('wk-go').onclick = walkAlong;
     for (const k of ['more', 'short']) $(`wk-${k}`).onclick = () => ((shown = k), draw());
     $('wk-share').onclick = () => (($('wk-way').hidden = !$('wk-way').hidden), $('wk-share').setAttribute('aria-expanded', !$('wk-way').hidden), offer());
-    $('wk-clear').onclick = () => (clear(), pick('from'));
+    $('wk-clear').onclick = () => (clear(), pick('from'), $('wk-pick-from').focus({ preventScroll: true }));
     $('walk').addEventListener('wheels', () => $('walk').open && carry());
     $('walk').ontoggle = () => ($('walk').open ? start() : (paths.remove(), clear()));
     return {

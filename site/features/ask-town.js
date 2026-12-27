@@ -1,4 +1,4 @@
-// {"on": ["street"], "view": "walk", "needs": "narrow"}
+// {"on": ["street"], "view": "walk", "needs": "narrow", "act": true}
 /* "Write to the municipality": a text about the whole street of the card, to copy or to open in the visitor's own mail program.
    - It says only what the source says: the metres without a sidewalk, those where it is 1.5 m wide or less, those not read, and where the worst parts are.
      The side of a divided road that faces the other carriageway is the middle of the road and is in none of them (whole() in whole-street.js).

@@ -29,7 +29,7 @@ def test_the_route_itself_has_no_steps(visit):
 
 def test_without_that_choice_nothing_changes(visit):
     page = ready(visit(town='agios-nikolaos')); routes(page); assert not steps(page) and page.locator(HINT).is_hidden()
-    page.click('#wk-steps'); assert steps(page) and page.locator(HINT).is_hidden()      # chosen by hand, so there is nothing to explain
+    page.click('#wk-opts > summary'); page.click('#wk-steps'); assert steps(page) and page.locator(HINT).is_hidden()      # chosen by hand, so there is nothing to explain
     chosen(page); page.click('#m-walk'); assert steps(page) and not page.problems       # and leaving the view does not undo it
 
 @pytest.mark.parametrize('leave', ['#m-walk', '#feature-map-who-fits [data-who=together]'])
