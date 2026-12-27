@@ -20,11 +20,13 @@ esac
 @pytest.fixture
 def deploy(tmp_path):
     live = {}
+    (tmp_path / 'data').mkdir(); (tmp_path / 'data/site.json').write_text('{"address": "https://sidewalk-map.example.workers.dev", "before": []}')
     class Live(http.server.BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def do_GET(self):
             self.send_response(200); self.end_headers()
-            body = {'/api/health': json.dumps(live), '/': '<script src="vendor/leaflet/leaflet.js">\n' + 'text\n' * 15000, '/segments.json': json.dumps({'n': 2460, 'cols': {'id': ['x-0000'] * 2460}})}[self.path].encode()
+            added = '<script src="/cdn-cgi/beacon.js">' if (tmp_path / 'added').exists() and self.headers['Host'].startswith('map.example') else ''
+            body = {'/privacy': 'We count nobody' + added, '/api/health': json.dumps(live), '/': '<script src="vendor/leaflet/leaflet.js">\n' + 'text\n' * 15000, '/segments.json': json.dumps({'n': 2460, 'cols': {'id': ['x-0000'] * 2460}})}[self.path].encode()
             for i in range(0, len(body), 16384):        # in pieces, as over a real connection
                 self.wfile.write(body[i:i + 16384]); self.wfile.flush(); time.sleep(.02)
         def do_POST(self):
@@ -45,7 +47,7 @@ def deploy(tmp_path):
     shutil.copytree(ROOT / 'migrations', tmp_path / 'migrations')
     tools = tmp_path / 'bin'; tools.mkdir()
     (tools / 'npx').write_text(FAKE)
-    (tools / 'curl').write_text(f'#!/bin/bash\nexec {shutil.which("curl")} --noproxy "*" "${{@/https:\\/\\/sidewalk-map.example.workers.dev/http://127.0.0.1:{server.server_port}}}"\n')
+    (tools / 'curl').write_text(f'#!/bin/bash\nurls=("${{@/https:\\/\\/sidewalk-map.example.workers.dev/http://127.0.0.1:{server.server_port}}}"); urls=("${{urls[@]/https:\\/\\/map.example/http://map.example:{server.server_port}}}")\n[ ! -f unconnected ] || [[ "$*" != *https://map.example* ]] || exit 6\nexec {shutil.which("curl")} --noproxy "*" --resolve "map.example:{server.server_port}:127.0.0.1" "${{urls[@]}}"\n')
     for f in tools.iterdir(): f.chmod(0o755)
     def go(**health):
         live.clear(); live.update(health)
@@ -94,3 +96,18 @@ def test_a_version_whose_mcp_server_does_not_answer_is_rolled_back(deploy):
     (deploy.dir / 'speechless').touch()
     code, log, calls = deploy(ok=True, version=SHA)
     assert code == 1 and 'does not answer' in log and 'deployments create' in calls
+
+@pytest.fixture
+def moved(deploy):
+    (deploy.dir / 'data/site.json').write_text('{"address": "https://map.example", "before": ["sidewalk-map.example.workers.dev", "www.map.example"]}')
+    return deploy
+
+def test_a_move_goes_online_when_the_new_address_shows_the_same_site(moved):
+    code, log, calls = moved(ok=True, version=SHA)
+    assert code == 0 and 'deploy --prebuilt' in calls, log
+
+@pytest.mark.parametrize('trouble, said', [('unconnected', 'does not answer'), ('added', 'Web Analytics')])
+def test_a_move_waits_for_the_new_address(moved, trouble, said):
+    (moved.dir / trouble).touch(); (moved.dir / 'calls').touch()
+    code, log, calls = moved(ok=True, version=SHA)
+    assert code == 1 and said in log and calls == '', log

@@ -7,6 +7,17 @@ config=.cloudflare/output/v1/workers/default/worker.config.json
 cf() { npx --no-install cf "$@"; }
 rows='if type == "array" then . else .result // .items // [] end'     # lists come as an array
 
+# After a move, the pages at the old address lead to the new one. So nothing goes online while the new one is not there, or shows something else than the old one:
+# Cloudflare can add scripts of its own to the pages of a domain, such as its Web Analytics, which /privacy does not name.
+address=$(jq -er .address data/site.json) old=$(jq -r '.before[0] // empty' data/site.json)
+if [ -n "$old" ]; then
+  for page in / /privacy; do
+    read_page() { curl -fsS -m 30 --retry 3 --retry-all-errors --retry-delay "${WAIT:-5}" -A 'Mozilla/5.0' -H 'Accept: text/html' "$1$page"; }
+    new=$(read_page "$address") || { echo "::error::$address does not answer. Is it connected to $worker in Cloudflare?"; exit 1; }
+    [ "$new" = "$(read_page "https://$old")" ] || { echo "::error::$address$page is not the page at $old. Is Web Analytics or another addition turned on for the domain?"; exit 1; }
+  done
+fi
+
 # the databases: created once, then only brought up to date. A migration must keep the old version working.
 for binding in REPORTS BACKUPS; do
   name=$(jq -er ".env.$binding.name" "$config")
