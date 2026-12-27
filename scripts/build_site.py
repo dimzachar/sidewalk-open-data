@@ -111,7 +111,7 @@ build_districts.build(DATA, PAGE, OUT)      # the page that compares the distric
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
 for k in [k for k in T if k.startswith('list.') and k!='list.link']:del T[k]      # for the pages of build_streets.py only
-text=json.dumps({k:v for k,v in T.items() if k not in later and k!='description' and (not k.startswith('search.') or k in('search.title','search.description')) and (k in('compare.link','coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.','notfound.','legal.','fold.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if k not in later and k!='description' and (not k.startswith('search.') or k in('search.title','search.description')) and (k in('compare.link','coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','grades.','news.','preview.','near-ramps.','notfound.','legal.','fold.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about,picture={'file':'share.png','alt':''}):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
@@ -172,7 +172,7 @@ side_by_side.run(
     stops=[lambda:build_stops.build(DATA,PAGE,OUT),
            lambda:build_health.build(DATA,PAGE,OUT)],       # the same page for hospitals, health centres and similar services
     places=[lambda:build_places.build(DATA,OUT,towns),        # the schools and health services that the search box finds by name
-            lambda:build_compare.build(DATA,PAGE,OUT)],        # the page that ranks the towns that can be compared
+            lambda:build_compare.build(DATA,PAGE,OUT,preview)],        # the page that ranks and grades the towns that can be compared
     neighbourhoods=[lambda:build_neighbourhoods.build(DATA,OUT,towns,T),        # the neighbourhoods that the search box finds by name
                     lambda:build_homes.build(DATA,PAGE,OUT),        # the page that compares two homes, which starts from those neighbourhoods
                     lambda:build_area_pages.build(DATA,PAGE,OUT,SITE,T,preview,pictures)],     # an address and a picture for each of them, to send to people
