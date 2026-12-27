@@ -407,6 +407,8 @@ The geoportal's own width fields (`platos_odou`, `platos_pezodromoy`) are empty.
 
 ## Licence
 
+The code is under the [MIT licence](LICENSE). That covers the scripts, the page, the Worker and the tests, not the data and not what others wrote: `site/vendor/` keeps its own licences.
+
 The dataset is under the [Open Database License](LICENSE-DATA.txt), because it is derived from OpenStreetMap. That gives no right in the widths of a town beyond the terms of their source, and it leaves out the towns whose terms rule out some use: those with `"in_combined_file": false` in `data/towns/`, such as [Lamia](docs/towns/lamia.md#terms) and [Larissa](docs/towns/larissa.md#terms). If you use it, credit the sources below and those on the page of each town in [`docs/towns/`](docs/towns). Leaflet, in `site/vendor/leaflet`, keeps its own BSD licence, and the typeface Commissioner, in `site/vendor/commissioner`, the SIL Open Font License. The outline in `site/greece.json` is from Natural Earth (public domain) and is only a backdrop: `scripts/build_greece.py` makes it.
 
 Width classes: Municipality of Agios Nikolaos, sustainable mobility plan, deliverable 2, drawings X.6.1, X.6.2, X.7.1 and X.7.2.

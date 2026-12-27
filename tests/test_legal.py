@@ -92,3 +92,7 @@ def test_llms_txt_names_the_towns_that_rule_out_commercial_use():
     towns = json.loads((SITE / 'data/v1/index.json').read_text(encoding='utf8'))['towns']; text = (SITE / 'llms.txt').read_text(encoding='utf8'); terms = (SITE / 'terms.html').read_text(encoding='utf8')
     strict = [t['name'] for t in towns.values() if t['commercial_use'] == 'no']; assert strict
     assert all(n['en'] in text and n['en'] in terms and n['el'] in terms for n in strict) and f'{len(towns)} Greek towns' in text
+
+def test_the_code_licence_is_the_one_that_the_terms_and_the_readme_name():
+    assert read('LICENSE').startswith('MIT License\n') and json.loads(read('package.json'))['license'] == 'MIT' and '[MIT licence](LICENSE)' in read('README.md')
+    assert all('MIT' in says('terms.code.text', l) and '/blob/master/LICENSE' in says('terms.code.text', l) for l in L.LANGS)
