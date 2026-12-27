@@ -2,7 +2,7 @@
 
 The tests run side by side (see pytest.ini). Each process starts a site of its own, with databases of its own.
 """
-import fcntl, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
+import fcntl, itertools, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))      # so that every test can import them, such as town_files
 DATABASES = {'reports': 'REPORTS-sidewalk-map', 'backups': 'BACKUPS-sidewalk-map'}
+VISITORS = itertools.count(1)      # each visit has an address of its own, or the site refuses the messages of quick tests as those of one busy visitor
 _direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 def _link(a, b):
@@ -144,7 +145,8 @@ def visit(browser, site):
         page = c.new_page(); page.problems = []; page.site = url
         page.on('pageerror', lambda e: page.problems.append(str(e)))
         page.on('response', lambda r: r.status >= 400 and page.problems.append(f'{r.status} {r.url}'))
-        page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) and not (block and block in r.request.url) else r.abort())
+        n = next(VISITORS); address = f'10.{n >> 16}.{n >> 8 & 255}.{n & 255}'
+        page.route('**/*', lambda r: r.continue_(headers={**r.request.headers, 'cf-connecting-ip': address} if '/api/' in r.request.url else None) if r.request.url.startswith(url) and not (block and block in r.request.url) else r.abort())
         page.goto(url + (f'#{town}' if town else ''))
         return page
     yield go
