@@ -75,13 +75,22 @@ def alone(starts,part='',script=None):
 fetched={'later-walk':{'html':parts['walk'],'text':alone(('route.','round.'),parts['walk'],'route.js')},'about-crete':{'about':'crete','html':parts['crete'],'text':alone('pub.',parts['crete'])},'later-picture':{'text':alone('sharing.',script='picture.js')}}
 fetched['later-poster']={'site':SITE,'text':alone('poster.',script='poster.js')}
 for n,x in fetched.items():save(n+'.json',x)
+# a script that is fetched later brings the texts that only it asks for, so the first visit does not carry them. The second part is how the keys begin that it puts together
+WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'city.js':(),'keep.js':(),'paper.js':('paper.',),'priority.js':()}
+def brought(script,starts):
+    code=open(f'{PAGE}/{script}',encoding='utf8').read();others=''.join(x for f in os.listdir(f'{PAGE}/features') if script not in(x:=open(f'{PAGE}/features/{f}',encoding='utf8').read()))
+    rest=page+others+''.join(x['html'] for x in about.values())+''.join(open(f'{PAGE}/{f}',encoding='utf8').read() for f in os.listdir(PAGE) if f.endswith('.js') and f!=script)
+    texts={k:v for k,v in T.items() if (f"'{k}'" in code or starts and k.startswith(starts)) and f'"{k}"' not in rest and f"'{k}'" not in rest};assert texts,script
+    with open(f'{OUT}/{script}','w',encoding='utf8') as o:o.write(f"Object.assign(TEXT,{json.dumps(texts,ensure_ascii=False,separators=(',',':'))});\n{code}")
+    return set(texts)
+carried=set().union(*(brought(*x) for x in WITH_TEXTS.items()))
 head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
 script=re.sub(r'(?m)^ *//.*\n','',script)      # without the lines that only explain it, because every visitor downloads it
 def worded(lang):
     """The page before its scripts, with its texts in one language."""
     x=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]][lang],head)
     return re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]][lang])}"',x)
-own={k for x in about.values() for k in x['text']}|{k for x in fetched.values() for k in x['text']}       # these come with the town, or with a part that is fetched
+own=carried|{k for x in about.values() for k in x['text']}|{k for x in fetched.values() for k in x['text']}       # these come with the town, or with a part that is fetched
 # the features in site/features/: features.js knows where each belongs, and fetches it with its texts when a visitor opens it
 features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for k in {**f['text'],**x}}
 own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
@@ -98,7 +107,7 @@ build_districts.build(DATA, PAGE, OUT)      # the page that compares the distric
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
 for k in [k for k in T if k.startswith('list.') and k!='list.link']:del T[k]      # for the pages of build_streets.py only
-text=json.dumps({k:v for k,v in T.items() if k not in later and k!='description' and (not k.startswith('search.') or k in('search.title','search.description')) and (k in('compare.link','coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.','notfound.','legal.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if k not in later and k!='description' and (not k.startswith('search.') or k in('search.title','search.description')) and (k in('compare.link','coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.','notfound.','legal.','fold.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about,picture={'file':'share.png','alt':''}):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
