@@ -94,7 +94,8 @@ def test_the_nearest_street_opens_and_the_location_is_not_sent(visit, town):
     assert int(re.search(r'about (\d+) m', page.inner_text('#near-note'))[1]) <= 1
     assert page.locator('.you').count() == 1 and page.is_enabled('#near-go')
     files = {f"{TOWNS[t].get('file', '-')}{e}.json" for t in TOWNS for e in ['', '-names', *(f'-{n}' for n in TOWNS[t].get('parts', ()))]} | {f'about-{t}.json' for t in TOWNS} | {'street-squares.json', 'base.json', 'priority.js', 'brief.js'}
-    files |= {'finds.js', 'ends.js', 'oneside.js', 'unread.js', 'lists.json', 'broken.js', 'near-ramps.js', 'athens-near-ramps.json', 'features/wide-road.js'}       # the lists under "Problems on this map", when they come near
+    files |= {'finds.js', 'ends.js', 'oneside.js', 'unread.js', 'lists.json', 'broken.js', 'near-ramps.js', 'athens-near-ramps.json'}       # the lists under "Problems on this map", when they come near
+    files |= {f'features/{f.name}' for f in (ROOT / 'site/features').glob('*.js')}       # fixed names, the same for every visitor
     assert {u.removeprefix(page.site) for u in sent} <= files       # whole towns only: no coordinate, and no square of the map
     assert page.evaluate('JSON.stringify(localStorage)') == before and not page.problems
 
