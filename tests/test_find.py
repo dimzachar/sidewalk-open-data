@@ -188,8 +188,9 @@ def test_a_street_opened_by_its_name_is_shown_whole_and_marked(visit):
 
 def test_the_address_names_a_street_that_was_looked_up_and_never_one_found_by_location(visit):
     page = ready(visit(locale='el-GR', town='athens')); page.fill('#town', 'Καποδιστρίου Λαμία'); page.locator('#town-list li[data-in=lamia]').first.click()
-    page.wait_for_function("location.hash.startsWith('#lamia/')"); address, card, whole = page.url, details(page), page.inner_text('#named')
-    page.goto('about:blank'); page.goto(address); page.wait_for_function("document.querySelector('#card h3')?.textContent === 'Καποδιστρίου'")
+    page.wait_for_function("location.hash.startsWith('#lamia/')"); page.locator('#cant').wait_for(state='attached')      # this button comes by itself, a moment after the card
+    address, card, whole = page.url, details(page), page.inner_text('#named')
+    page.goto('about:blank'); page.goto(address); page.wait_for_function("document.querySelector('#card h3')?.textContent === 'Καποδιστρίου'"); page.locator('#cant').wait_for(state='attached')
     assert details(page).replace(page.inner_text('#card .top + p'), '', 1).split() == card.replace(whole, '').split() and page.url == address      # a link is about one stretch, and leaves out what holds for the whole street
     stand(page, middle(next(p for p in rows('chania') if p['street_name'] and p['best_evidence'] == 'survey'))); page.click('#near-go'); page.locator('#near-note').wait_for()
     assert page.get_attribute('#town', 'data-town') == 'chania' and page.url == page.site and not page.problems
