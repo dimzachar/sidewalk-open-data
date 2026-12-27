@@ -6,7 +6,8 @@ In a town with districts it goes to the one with the most street length within A
 Left out: a name without Greek letters, which repeats a Greek one, a town's own name, and a second point of the same name within SAME m.
 So is "Συνοικία Παγκρατίου" (quarter of Pagrati) beside Παγκράτι.
 
-Each one is [name, English name or "", 1 for a suburb, town in "places" as a number, longitude, latitude], the largest kinds first. Everybody gets the same file, so what is typed is never sent.
+Each one is [name, English name or "", 1 for a suburb, town in "places" as a number, longitude, latitude, the districts within AROUND m
+when there are several, for site/features/around-here.js], the largest kinds first. Everybody gets the same file, so what is typed is never sent.
 """
 import csv, json, re
 from shapely import STRtree
@@ -21,7 +22,7 @@ def read(data):
     with open(f'{data}/neighbourhoods.csv', encoding='utf8') as f: return list(csv.DictReader(f))
 
 def find(data, towns, texts):
-    """Each neighbourhood with mapped streets: its row of the data, its name, its town and its district, or None."""
+    """Each neighbourhood with mapped streets: its row of the data, its name, its town, its district or None, and every district within AROUND m."""
     streets = []
     for file in dict.fromkeys(t.get('file') for t in towns.values()):
         with open(f'{data}/{file or "segments"}.geojson', encoding='utf8') as f: streets += json.load(f)['features']
@@ -35,18 +36,18 @@ def find(data, towns, texts):
         if name in called[town] or any(at.distance(o) < SAME for o in seen.get((name, town), ())): continue
         quarter = name.removeprefix('Συνοικία ')
         if quarter != name and any(a == town and quarter[:5] in n and at.distance(o) < SAME for (n, a), ps in seen.items() for o in ps): continue
-        seen.setdefault((name, town), []).append(at); part = None
+        seen.setdefault((name, town), []).append(at); part, near = None, ()
         if towns[town].get('parts'):
             ring, long = at.buffer(AROUND), {}
             for n in tree.query(ring):
                 p = streets[n]['properties']
                 if p['settlement'] == town: long[p['district']] = long.get(p['district'], 0) + lines[n].intersection(ring).length
-            part = max(sorted(long), key=long.get)
-        yield r, name, town, part
+            part = max(sorted(long), key=long.get); near = sorted(n for n in long if long[n])
+        yield r, name, town, part, near
 
 def build(data, out, towns, texts):
     places, rows = {}, []
-    for r, name, town, part in find(data, towns, texts):
-        rows.append([name, r['name_en'], int(r['kind'] == 'suburb'), places.setdefault((town, part) if part else (town,), len(places)), float(r['lon']), float(r['lat'])])
+    for r, name, town, part, near in find(data, towns, texts):
+        rows.append([name, r['name_en'], int(r['kind'] == 'suburb'), places.setdefault((town, part) if part else (town,), len(places)), float(r['lon']), float(r['lat']), *([near] if len(near) > 1 else [])])
     with open(f'{out}/neighbourhoods.json', 'w', encoding='utf8') as f:
         json.dump({'places': list(places), 'named': rows}, f, ensure_ascii=False, separators=(',', ':'))
