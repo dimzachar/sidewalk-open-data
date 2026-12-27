@@ -6,6 +6,7 @@
          "town" for anything else as a fold-out under the map, "street" for one under the card of the street, or more than one of these
    view   only for towns that offer this view, such as "walk" for those with sidewalk widths. May be left out
    towns  only for these towns. May be left out
+   needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide. May be left out
    Its texts are in site/text/<name>.json. <name>.title names the fold-out under the map or in the list of problems, and <name>.street the one under a street.
 
    The file exports what fills them, for the place it says it is on:
@@ -14,10 +15,11 @@
    box is empty each time. The file and its texts are fetched the first time, so nobody downloads a feature they do not open.
    A list of problems can also have count(app), which gives the number of its streets, shown beside its title. With 0 the list is left out in this town.
    For that the file, not its texts, is fetched when a visitor opens the group. app then has no marks.
-   app has the tools that index.html hands to Features.panel(), and:
+   app has the tools that index.html hands to Features.panel(). One is spell(name), which writes a street's name as HTML, in Latin letters on the English page. And it has:
      town, part  what is open. part is null for a town without parts
      rows        the stretches of the town, or of its open part, as in the dataset
      street      the stretch that the visitor chose, for street()
+     tight       whether a width class is "none" or ends at 1.5 m or less
      marks       a Leaflet layer for what the feature draws. It is emptied before each call and when the fold-out is closed */
 const Features = (() => {
   // {name: {on, view, towns, text}}, with the titles in text. scripts/build_site.py puts it here
@@ -35,8 +37,11 @@ const Features = (() => {
   const words = (name, get) => (texts[name] ||= get(`features/${name}.json`).then(t => Object.assign(TEXT, t)).catch(e => { delete texts[name]; throw e; }));
   const load = async (name, get) => (await Promise.all([script(name), words(name, get)]))[0];
 
-  function panel({ map, towns, ...tools }) {
-    const { T, get, fault } = tools, folds = [];
+  const tight = c => c === 'none' || (!/^[>≥]/.test(c) && parseFloat(c.replace(/^[<≤]/, '').split('-').at(-1)) <= 1.5);
+
+  function panel({ map, towns, ...page }) {
+    const tools = { ...page, tight }, { T, get, fault, sides, onFoot } = tools, folds = [];
+    const narrow = p => !!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && (sides(p).some(c => c && tight(c)) || (p.survey_sidewalk_narrower_m ?? 9) < 1.5);
     let now = {};
     for (const [name, feature] of Object.entries(all)) for (const on of feature.on) {
       const e = document.createElement('details');
@@ -53,7 +58,7 @@ const Features = (() => {
       const { name, on, e, feature } = fold, at = now[on];
       fold.marks?.remove();
       e.querySelector('span').innerHTML = T(`${name}.${on === 'street' ? 'street' : 'title'}`);
-      e.hidden = !at || (feature.towns && !feature.towns.includes(at.town)) || (feature.view && !towns[at.town].views.includes(feature.view)) || false;
+      e.hidden = !at || (feature.towns && !feature.towns.includes(at.town)) || (feature.view && !towns[at.town].views.includes(feature.view)) || (feature.needs === 'narrow' && !narrow(at.street)) || false;
       // a box and marks of its own for each call: what an earlier one still adds is not on the page any more
       const box = document.createElement('div'), marks = (fold.marks = L.layerGroup());
       e.lastElementChild.replaceWith(box);

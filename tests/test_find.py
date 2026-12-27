@@ -30,7 +30,7 @@ def stand(page, at, accuracy=8):
     page.context.set_geolocation({'latitude': at[0], 'longitude': at[1], 'accuracy': accuracy})
 
 def test_every_street_name_of_every_town_can_be_found():
-    index = load('street-names.json'); listed = {(name, index['places'][i][0]) for name, at in index['names'].items() for i in at}
+    index = load('street-names.json'); listed = {(name, index['places'][i][0]) for name, at in index['names'].items() for i in at[::2]}
     assert listed == {(p['street_name'], town) for town in TOWNS for p in rows(town) if p['street_name']}
     assert {p[0] for p in index['places']} == set(TOWNS)
 
@@ -42,6 +42,17 @@ def test_a_street_is_found_however_it_is_typed(visit, typed, street, town):
     page = ready(visit()); got = look(page, typed)
     assert any(s == street and t == town for s, t, _ in got), got[:5]
     assert not page.problems
+
+@pytest.mark.parametrize('typed, street, town', [
+    ('Τσιμισκή', 'Ιωάννη Τσιμισκή', 'thessaloniki'), ('tsimiski', 'Ιωάννη Τσιμισκή', 'thessaloniki'), ('Τσιμ', 'Ιωάννη Τσιμισκή', 'thessaloniki'), ('Τσιμισκή 43', 'Ιωάννη Τσιμισκή', 'thessaloniki'),
+    ('Ερμού', 'Ερμού', 'athens'), ('Αθηνάς', 'Αθηνάς', 'athens'), ('Εγνατία', 'Εγνατία', 'thessaloniki'), ('Κηφισίας', 'Κηφισίας', 'athens'), ('Μαιζώνος', 'Μαιζώνος', 'patras')])
+def test_the_street_most_people_mean_comes_first(visit, typed, street, town):
+    page = ready(visit(town='')); assert look(page, typed)[0][:2] == [street, town] and not page.problems
+
+def test_the_open_town_and_a_town_that_is_typed_go_before_a_longer_street(visit):
+    page = ready(visit()); find(page, 'Ερμού Πάτρα')
+    assert look(page, 'Τσιμισκή')[0][:2] == ['Τσιμισκή', 'patras']      # 74 m, and the one in Thessaloniki has 1.8 km
+    look(page, 'Χαν'); assert page.locator('#town-list li').first.get_attribute('data-town') == 'chania'      # and not the street Αμεδαίου Χαν
 
 def test_the_same_name_shows_each_town_and_the_town_can_be_added(visit):
     page = ready(visit()); got = look(page, 'Ερμού')

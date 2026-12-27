@@ -1,10 +1,10 @@
 """"Fix first" in the towns with a file of their own: worked out again here, from the data, and compared with the page."""
-from conftest import choose, details
+from conftest import choose, details, street_of
 import json, re, shutil
 from collections import defaultdict
 from pathlib import Path
 import pytest
-import town_files
+import build_health, town_files
 from pyproj import Transformer
 from shapely import STRtree, transform
 from shapely.geometry import LineString, Point, Polygon
@@ -34,7 +34,7 @@ def need(p):
     return 0 if 0 in known else min(known) if len(known) == 2 else None
 
 def ranking(town, district=None, near_m=150):
-    places = load(f'places/{town}.json')['places']; names = load(f'{town}-names.json') if 'names' in TOWNS[town] else {}
+    places = build_health.without_practices(load(f'places/{town}.json')['places']); names = load(f'{town}-names.json') if 'names' in TOWNS[town] else {}
     shapes = [metres(Polygon(o['outline']) if 'outline' in o else Point(o['xy'])) for o in places]; tree = STRtree(shapes)
     streets = defaultdict(list)
     for f in load(f'{town}.geojson')['features']:
@@ -49,11 +49,11 @@ def opened(page, town):
     choose(page, town); page.wait_for_function("t => location.hash.startsWith('#' + t)", arg=town); ready(page)
     page.click('#m-fix'); page.wait_for_selector('#rank .rk'); return page
 
-@pytest.mark.parametrize('town, district', [('athens', '1'), ('lamia', None), ('thessaloniki', None), ('chania', None), ('piraeus', None), ('rafina', None), ('lykovrysi-pefki', None), ('dafni-ymittos', None), ('florina', None), ('serres', None)])
+@pytest.mark.parametrize('town, district', [('athens', '1'), ('lamia', None), ('thessaloniki', None), ('chania', None), ('piraeus', None), ('rafina', None), ('lykovrysi-pefki', None), ('dafni-ymittos', None), ('florina', None), ('serres', None), ('elefsina', None)])
 def test_the_list_is_what_the_data_gives(visit, town, district):
     page = opened(ready(visit()), town); (least, want, most) = (ranking(town, district, m) for m in (149.8, 150, 150.2))
     if page.locator('#more').count(): page.click('#more')
-    rows = page.locator('#rank .rk'); shown = [(b.split('\n')[0], float(s)) for b, s in zip(rows.locator('b').all_inner_texts(), rows.locator('> span:last-child').all_inner_texts())]
+    rows = page.locator('#rank .rk'); shown = [(street_of(r), float(r.locator('> span').last.inner_text())) for r in rows.all()]
     assert len(shown) == min(60, len(want))
     assert not [(n, s, want[n]) for n, s in shown if not least[n] - .051 <= s <= most[n] + .051]           # one decimal, and the page measures on a plane, so a place at 150 m may fall on either side
     lows, highs = (sorted(x.values(), reverse=True) for x in (least, most))
@@ -80,7 +80,7 @@ def test_a_reason_can_be_switched_off_and_a_street_opened(visit):
     page = opened(ready(visit()), 'lamia'); before = page.inner_text('#rank')
     page.click('#r-school'); assert page.inner_text('#rank') != before and 'school' not in page.inner_text('#rank').lower()
     page.click('#r-school'); assert page.inner_text('#rank') == before
-    name = page.locator('#rank .rk b').first.inner_text(); page.locator('#rank .rk').first.click()
+    name = street_of(page.locator('#rank .rk').first); page.locator('#rank .rk').first.click()
     assert page.inner_text('#card h3') == name and 'This stretch scores' in details(page) and not page.problems
 
 def test_a_town_with_only_planned_widths_says_why_it_has_no_list(visit):
@@ -92,6 +92,15 @@ def test_every_town_with_sidewalk_widths_has_the_view_even_before_its_places_are
     assert all('fix' in t['views'] for n, t in TOWNS.items() if 'walk' in t['views']) and not [n for n, t in TOWNS.items() if 'walk' not in t['views'] and 'fix' in t['views']]
     shutil.copytree(ROOT / 'data/towns', tmp_path / 'towns'); t = town_files.towns(tmp_path)['lamia']
     assert 'fix' in t['views'] and 'places' not in t
+
+def test_the_practice_of_one_doctor_is_left_out_and_nothing_else():
+    left = set()
+    for n in WALKED:
+        if 'places' not in TOWNS[n]: continue
+        data, page = load(f'places/{n}.json'), json.loads((ROOT / f"_site/{TOWNS[n]['places']}.json").read_text(encoding='utf8'))
+        gone = [o for o in data['places'] if o not in page['places']]; left |= {o['osm'] for o in gone}
+        assert page['read_on'] == data['read_on'] and len(page['places']) + len(gone) == len(data['places'])
+    assert left == set(build_health.PRACTICES)
 
 def test_the_view_works_without_places(visit):
     page = ready(visit()); page.evaluate('delete TOWNS.lamia.places'); opened(page, 'lamia')

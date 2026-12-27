@@ -15,6 +15,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
 | `data/places/<town>.json` | The same for each other town, from OpenStreetMap only, for its "Fix first" view |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
+| `data/links/` | OpenStreetMap streets that lead from one measured street to the next where a source covers few streets, for the walking routes only |
 | `data/footpaths.geojson`, `data/footpaths/` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
 | `site/` | The map page. Each script says at its top what it does. `text/<feature>.json` holds the text of one feature, in English and Greek, and `text.json` what features share |
@@ -50,7 +51,7 @@ The database `sidewalk-reports` holds:
 - `reports`: "Report a wrong width" messages from visitors. No name, address or IP address is stored. A report is a lead, not a source: a width changes only when a source for it is recorded.
 - `faults`: errors in the page or the Worker, one row per fault per day with a count.
 - `misses`: what visitors looked for in vain, as one total a day for each kind and place: a `town` that is not on the map, a `search` that found nothing (under `greece` when no town was open), a `route` that no mapped street allows. Only names from the site's own lists are stored (`worker/misses.ts`), never what was typed and nothing about the visitor. A visit counts each thing once. Towns are recognised when they are in `data/inventory/`.
-- `checks`: every night, whether the municipality's layers have a new number of features and whether the source pages are still online. A new `changed_at` means there is newer data to fetch.
+- `checks`: every night, whether the municipality's layers have a new number of features and whether the source pages are still online. They run in batches of six sources, one request each, because the free plan allows 50 requests to other sites at a time. A source that no program can open says "can't be checked automatically" and why (`unchecked` in `data/towns/<town>.json`). A new `changed_at` means there is newer data to fetch.
 
 Each night GitHub also prints the new reports, recent faults, changed checks and the week's misses in its log, encrypted because that log is public (`scripts/signals.sh`).
 
@@ -65,7 +66,7 @@ Each night GitHub also prints the new reports, recent faults, changed checks and
 | Reports | 5 a minute per visitor, 30 a minute from everybody, 300 a day. The same report on the same day is kept once |
 | Faults | 10 a minute per visitor, 30 a minute from everybody, 50 different ones a day |
 | Misses | 5 a visit, 10 a minute per visitor, 30 a minute from everybody. They share the visitor's 10 a minute with reports and faults |
-| `/api/health`, `/api/nightly/*` | 30 a minute per visitor. Each nightly job runs once a day |
+| `/api/health`, `/api/nightly/*` | 30 a minute per visitor. The backup and each batch of checks run once a day |
 
 - A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. The limits a minute are approximate, and each Cloudflare location counts for itself.
 - `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there.
@@ -97,7 +98,7 @@ Scripts that only towns with a file of their own need, `priority.js` and `brief.
 
 - `scripts/pack.py` makes the page's data files small. Read them with `get()` in `site/index.html`, which gives rows with the same names and values as the dataset. A row's lines (`p.xy`) are made when asked for, so `{...p}` leaves them out. These files are for the page only: other programs should use the [open dataset](#one-open-dataset).
 - `site/draw.js` draws a whole town as one picture. A stretch in `segs` has its row in `p`. Its Leaflet layer `l` is made when it is asked for, so never go through all of them.
-- `site/names.js` writes the street names, on a canvas of its own above the streets. They are placed again only when the map stops moving. A name is written as the data has it, and on the English page in Latin letters by ELOT 743 (`site/latin.js`). The card and the search list show both there. Larissa's capitals stay in Greek, because small letters would need accents that the source does not have.
+- `site/names.js` writes the street names, on a canvas of its own above the streets. They are placed again only when the map stops moving. A name is written as the data has it, and on the English page in Latin letters by ELOT 743 (`site/latin.js`). The card and the search list show both there, and the other lists only the Latin letters, with the Greek name when a mouse points at them. A list writes a street with `spell(name)`, which gives HTML. Larissa's capitals stay in Greek, because small letters would need accents that the source does not have.
 - The texts of a town come with it in `about-<town>.json`. Only its name and the names of its parts are always there.
 - Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
 - In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.
@@ -184,7 +185,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 
 `scripts/build_health.py` writes [`/health`](https://sidewalk-map.q2wz0v.workers.dev/health) with the rules of `/schools`, for hospitals, health centres, diagnostic centres, care homes and day centres.
 
-- OpenStreetMap maps some practices of one doctor as a clinic. `PRACTICES` in the script leaves those out by their OpenStreetMap id. Look at the health services of a new town and add its practices there.
+- OpenStreetMap maps some practices of one doctor as a clinic. `PRACTICES` in the script leaves those out by their OpenStreetMap id. Look at the health services of a new town and add its practices there. "Fix first" does not count them either. They stay in `data/places/`.
 
 ## Reading another study
 
@@ -306,6 +307,7 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 
 - The street names load when somebody starts to type, not with the page.
 - Names are compared by sound, as for towns: "ermou" finds Ερμού, and so does every name as `site/latin.js` writes it. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
+- Of the streets that fit equally well, the one most people mean goes first: its length, times the square root of the length of all streets of its town. A first name may be left out, so "Τσιμισκή" starts with Ιωάννη Τσιμισκή in Thessaloniki. A whole name counts double. The town that is open always goes first.
 - The dataset has no house numbers. A number after the name is left out when no street has it, and the first street in the list says so. A number that comes first is part of the name, as in "28 Οκτωβρίου".
 - A municipality that was checked but is not on the map comes first in the list, and opens `/coverage`. Its name must be typed whole, so that "Kifisias" still finds the street. Beside other words, as in "Ermou Glyfada", it is only looked for when nothing else was found. The names are in `missing-towns.json`, which `scripts/build_coverage.py` writes.
 - The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
@@ -336,7 +338,7 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 
 "Compare two walking routes" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
 
-A town has it when `tools` in its file holds `routes`. It needs today's sidewalks, never planned widths, and streets that join each other: over 70% of their length in one group, counting ends less than 1 m apart as joined, as the page does. Agioi Anargyroi-Kamatero, Lamia, Orestiada, Piraeus and Serres have none, because their sources cover scattered streets. The reason is under `lacks` in the file of each, and `tests/test_walk.py` fails once it is no longer true.
+A town has it when `tools` in its file holds `routes`. It needs today's sidewalks, never planned widths, and streets that join each other: over 70% of their length in one group, counting ends less than 1 m apart as joined, as the page does. Agioi Anargyroi-Kamatero and Piraeus have none, because most routes there would be mostly unknown. The reason is under `lacks` in the file of each, and `tests/test_walk.py` fails once it is no longer true.
 
 - For the second route, each metre with no sidewalk, each metre of steps and each unknown metre counts as three. With "Avoid unknown streets" off, unknown metres count as one. The number three is a choice made for this map.
 - "Leave out steps" removes every stretch that the data marks as steps. A town whose data marks none has no such button, and the page says that there may be steps on the way.
@@ -346,6 +348,9 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
   - `data/footpaths.geojson` is for Agios Nikolaos and Elounda (`fetch_footpaths.py`), `data/footpaths/<town>.geojson` for every other town with routes (`fetch_town_footpaths.py <town>`). Both can be run again at any time.
   - In the other towns a path that runs along a mapped street is left out too, because it is nearly always the street's sidewalk without the tag that says so.
   - Athens, Chania and Larissa drew their own street lines. A path that meets an OpenStreetMap street there is led to the nearest mapped line within 8 m, so its last metres are approximate.
+- The sources of Lamia, Orestiada and Serres cover scattered streets. `data/links/<town>.geojson` (`fetch_town_links.py <town>`) holds the streets of OpenStreetMap that lead from one measured street to the next. They count as unknown, except pedestrian streets, are used by the routes only, and are no place to start or end one. The route says how much of it is unknown, and says so in bold from half of it.
+  - A town gets this only when fewer than half of the routes between its measured streets are mostly unknown. `tests/test_route_links.py` checks it. It is 4% in Orestiada, 21% in Lamia and 35% in Serres, against 59% in Piraeus and 70% in Agioi Anargyroi-Kamatero.
+  - Lamia's lines come from a drawing and stop short of the junctions. Each end is led to the nearest junction within 30 m.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
 
 **A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.

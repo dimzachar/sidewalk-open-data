@@ -29,7 +29,7 @@
    "plan"
   ],
   "plan_alone": true,
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "outline",
   "about": "eleousa",
   "source": "eleousa",

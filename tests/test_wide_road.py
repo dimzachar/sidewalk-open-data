@@ -3,6 +3,7 @@ from collections import defaultdict
 import json, re
 from pathlib import Path
 import pytest
+from conftest import street_of
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -33,7 +34,7 @@ def test_the_list_is_what_the_data_gives(visit, district):
     box.locator('.more').click(); rows = box.locator('.rk').all(); assert len(rows) == min(60, len(want))
     lengths = []
     for r in rows:
-        name, text = r.locator('b').inner_text(), r.inner_text(); on = want[name]; w = [p['survey_road_width_m'] for p in on]; bare = sum(p['length_m'] for p in on if sides(p) == {'none'})
+        name, text = street_of(r), r.inner_text(); on = want[name]; w = [p['survey_road_width_m'] for p in on]; bare = sum(p['length_m'] for p in on if sides(p) == {'none'})
         lengths.append(int(r.locator('> span').last.inner_text().split()[0])); assert abs(lengths[-1] - sum(p['length_m'] for p in on)) <= .51
         assert f'Road {min(w):g}' + (f'–{max(w):g}' if min(w) != max(w) else '') + ' m' in text and ('no sidewalk on either side' in text) == (bare > 0)
     assert lengths == sorted(lengths, reverse=True) and lengths[0] == round(max(sum(p['length_m'] for p in v) for v in want.values()))

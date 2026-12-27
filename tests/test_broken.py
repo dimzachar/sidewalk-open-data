@@ -1,5 +1,5 @@
 """Sidewalks in poor condition by width: counted only where the survey says both, on the same side, and never called accessible."""
-from conftest import choose, details
+from conftest import choose, details, street_of
 import json, re
 from collections import defaultdict
 from pathlib import Path
@@ -47,7 +47,7 @@ def test_the_list_and_its_length_are_those_of_the_dataset(visit, kind):
         if p['street_name']: length[p['street_name']] += p['length_m']
     first = box.locator('.rk').first
     street, most = max(length.items(), key=lambda x: x[1])
-    assert first.locator('b').inner_text() == street and first.inner_text().endswith(f'{round(most)} m')
+    assert street_of(first) == street and first.inner_text().endswith(f'{round(most)} m')
     assert box.locator('.rk').count() == 12
     box.locator('.more').click(); assert box.locator('.rk').count() == min(60, len(length))
     first.click(); assert page.inner_text('#card h3') == street and 'poor condition' in details(page)

@@ -58,3 +58,29 @@ def test_a_street_is_found_by_the_spelling_on_the_map_and_by_the_greek_one(visit
         assert street in page.locator('#town-list li[data-street]').evaluate_all('all => all.map(e => e.dataset.street)'), typed
     find(page, 'Ελευθερίου Βενιζέλου'); assert 'Eleftheriou Venizelou' in page.inner_text('#card .top+p')
     page.click('#lang'); assert 'Eleftheriou' not in details(page)
+
+def test_the_lists_write_streets_as_the_map_does_and_change_with_the_language(visit):
+    """"Fix first" and a list of problems."""
+    page = ready(visit()); page.click('#m-fix'); page.click('#find-ends summary'); page.wait_for_selector('#find-ends .rk')
+    lists = lambda: page.locator('#rank .rk b, #find-ends .rk b').all_inner_texts()
+    english = lists(); assert len(english) > 15 and all(n.isascii() for n in english)
+    page.click('#lang'); page.wait_for_function("n => document.querySelector('#rank .rk b').textContent !== n", arg=english[0])
+    greek = lists(); assert greek != english and page.evaluate('names => names.map(n => latin(n))', greek) == english and not page.problems
+
+def test_the_way_of_a_walking_route_is_in_latin_letters(visit):
+    page = ready(visit()); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
+    for box, name in (('#wk-from', 'Εργατικής Εστίας'), ('#wk-to', 'Πλαστήρα')): page.fill(box, name); page.press(box, 'Enter')
+    page.locator('#wk-out').wait_for(); way = page.locator('#wk-list b').all_inner_texts()
+    assert 'Ergatikis Estias' in way and all(n.isascii() for n in way) and not page.problems
+
+def test_the_boxes_of_the_walking_route_offer_latin_names_and_take_both_spellings(visit):
+    page = ready(visit()); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
+    offered = lambda: page.evaluate("[...document.querySelectorAll('#wk-names option')].map(o => o.value)")
+    english = offered(); assert 'Ergatikis Estias' in english and not any('Α' <= c <= 'ώ' for n in english for c in n)
+    def ways(*ends):
+        for box, name in zip(('#wk-from', '#wk-to'), ends): page.fill(box, name); page.press(box, 'Enter')
+        page.locator('#wk-out').wait_for(); found = [page.input_value('#wk-from'), page.input_value('#wk-to'), page.inner_text('#wk-tab')]
+        page.click('#wk-clear'); return found
+    want = ways('Εργατικής Εστίας', 'Λατούς'); assert want[:2] == ['Ergatikis Estias', 'Latous']
+    assert ways('Ergatikis Estias', 'Latous') == want and ways('ergatikis', 'latous')[0] == want[0]
+    page.click('#lang'); assert 'Εργατικής Εστίας' in offered() and ways('Ergatikis Estias', 'Λατούς')[:2] == ['Εργατικής Εστίας', 'Λατούς'] and not page.problems

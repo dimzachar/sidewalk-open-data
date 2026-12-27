@@ -4,7 +4,7 @@ Also writes worker/segment-ids.json, so that a report about a stretch that does 
 worker/miss-places.json with the only names that worker/misses.ts may count.
 """
 import html, json, multiprocessing, os, re, shutil, sys
-import build_compare, build_coverage, build_news, build_open_data, build_search, build_walk, near_ramps, pack, town_files
+import build_compare, build_coverage, build_health, build_news, build_open_data, build_search, build_walk, near_ramps, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
@@ -47,9 +47,10 @@ for town,t in towns.items():
         if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in A if part is None or x['properties']['district']==part])
     if W:=build_walk.build(t,F,A):save(t['file']+'-walk.json',W)      # for the walking routes, as are the footpaths, which are never joined to the widths
     if 'routes' in t['tools']:save(t['file']+'-paths.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('footpaths/'+town)]))
+    if 'links' in t:save(t['links']+'.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('links/'+town)]))      # streets that only lead from one measured street to the next
     if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
-    if 'places' in t:shutil.copyfile(f"{DATA}/places/{t['file']}.json",f"{OUT}/{t['places']}.json")      # loaded with the view "Fix first", and never joined to the widths here
+    if 'places' in t:near=json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8'));save(t['places']+'.json',{**near,'places':build_health.without_practices(near['places'])})      # loaded with the view "Fix first", and never joined to the widths here
     if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
     if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
@@ -104,7 +105,7 @@ for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'footpaths.ge
 for name, x in (('towns.json', towns), ('published_widths.json', town_files.published(DATA))):
     with open(f'{OUT}/{name}', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.json'), 'w') as f:
-    json.dump(town_files.pages(DATA), f)      # what the nightly checks open
+    json.dump({'pages': town_files.pages(DATA), 'unchecked': town_files.unchecked(DATA)}, f)      # what the nightly checks open
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
     json.dump(known, f)
 greece=town_files.municipalities(DATA)
@@ -126,7 +127,7 @@ location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(
 ''')
 build_streets.build(DATA, PAGE, OUT)        # the streets as text, for people who cannot read the map
 import build_schools,build_stops;build_stops.build(DATA, PAGE, OUT);build_schools.build(DATA, PAGE, OUT)        # the pages of the bus stops and schools with narrow or missing sidewalks
-import build_health;build_health.build(DATA, PAGE, OUT)        # the same page for hospitals, health centres and similar services
+build_health.build(DATA, PAGE, OUT)        # the same page for hospitals, health centres and similar services
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new
 build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are here, and why the others are not

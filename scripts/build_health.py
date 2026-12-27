@@ -3,6 +3,7 @@ scripts/build_site.py runs it after the open dataset. Every street beside a plac
 
 The places are those of the kind "health" in data/places/ and data/places.json, which fetch_town_places.py describes. OpenStreetMap also maps the practice
 of one doctor or therapist as a clinic. Those are not what this page is about, so PRACTICES leaves them out, whether their street is good or bad.
+build_site.py leaves the same ones out of the places that "Fix first" counts. They stay in data/places/.
 """
 import html
 import build_schools, build_stops as B, town_files
@@ -13,10 +14,12 @@ PRACTICES = {
     'node/6744083387': 'physiotherapist, Chania', 'way/1575806855': 'paediatrician, Chania', 'node/13473234859': 'ophthalmologist, Elefsina',
     'node/13473234863': 'gynaecologist, Elefsina', 'node/13482030557': 'orthopaedic surgeon, Elefsina', 'node/13482030578': 'dermatologist, Elefsina',
     'node/13505924409': 'physiotherapist, Elefsina', 'way/1470055961': 'urologist, Elefsina',
+    'node/7874877229': 'internist, Larissa',
 }
 
-def town_health(stretches, places):
-    return build_schools.town_schools(stretches, [p for p in places if p['osm'] not in PRACTICES], 'health')
+def without_practices(places): return [p for p in places if p['osm'] not in PRACTICES]
+
+def town_health(stretches, places): return build_schools.town_schools(stretches, without_practices(places), 'health')
 
 def load(data, out): return B.load(data, out, 'health', town_health)
 

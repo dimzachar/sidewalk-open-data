@@ -41,6 +41,12 @@ def test_a_key_that_is_there_twice_stops_the_build(data):
     (data / 'towns/corfu.json').write_text('{"map": {}, "map": {}}', encoding='utf8')
     with pytest.raises(SystemExit, match='key twice'): town_files.files(data)
 
+def test_a_page_that_cannot_be_checked_is_one_of_the_pages(data):
+    t = corfu(); page = 'Corfu accessibility plan'; t['unchecked'] = {page: 'why'}; write(data, 'corfu', t)
+    assert town_files.unchecked(data)[page] == 'why'
+    t['unchecked'] = {'Corfu': 'why'}; write(data, 'corfu', t)
+    with pytest.raises(SystemExit, match='no town has: Corfu'): town_files.unchecked(data)
+
 @pytest.mark.parametrize('name, key, says', [('bridges', 'bridges.title', None), ('bridges', 'title.bridges', 'does not start with "bridges."'), ('town', 'town.map', 'both have the text town.map')])
 def test_a_feature_brings_its_texts_in_a_file_of_its_own(tmp_path, name, key, says):
     (tmp_path / 'text').mkdir(); shutil.copy(ROOT / 'site/text.json', tmp_path)

@@ -110,5 +110,8 @@
  },
  "pages": {
   "Peristeri streets layer": "https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0"
+ },
+ "unchecked": {
+  "Peristeri streets layer": "its server leaves out a certificate"
  }
 }

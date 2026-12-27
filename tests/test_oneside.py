@@ -2,7 +2,7 @@
 from collections import defaultdict
 import re
 import pytest
-from conftest import choose, details
+from conftest import choose, details, street_of
 from test_ends import TOWNS, divided, load, side
 from test_map import ready
 
@@ -34,7 +34,7 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
     if len(want) > 12: box.locator('.more').click()
     rows = box.locator('.rk'); assert rows.count() == min(60, len(want)); last = float('inf')
     for r in rows.all():
-        name, m = r.locator('b').inner_text(), int(r.locator('> span').last.inner_text().split()[0]); sides = dict(re.findall(r'([a-z-]+) sides? (\d+)\sm', r.inner_text()))
+        name, m = street_of(r), int(r.locator('> span').last.inner_text().split()[0]); sides = dict(re.findall(r'([a-z-]+) sides? (\d+)\sm', r.inner_text()))
         assert abs(m - sum(want[name].values())) <= .51 and m <= last; last = m
         top = sorted(want[name].items(), key=lambda x: -x[1])
         if len(top) > 4: top = top[:3] + [('other', sum(m for _, m in top[3:]))]

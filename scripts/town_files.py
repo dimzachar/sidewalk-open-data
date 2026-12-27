@@ -16,6 +16,7 @@ space      "note" in both languages: what a reader of the page /space must know 
 municipality  the name in data/inventory/ of the municipality the town is in, only when the two names differ, as for Stavroupoli in Pavlos Melas. The page
            that says which towns are here (scripts/build_coverage.py) would otherwise list that municipality as missing
 pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
+unchecked  why the nightly checks cannot open one of those pages although a reader can, by the name of the check. They then say so instead of reporting an outage
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the page's description for search engines: in is "whole", "part", "crete" or "planned", and the words in both languages
 """
@@ -56,11 +57,11 @@ def _joined(shared, parts, what):
     return out
 
 def towns(data):
-    """The places on the map, as the page reads them. A town with sidewalk widths of its own also gets the view "Fix first", with the places around it if they were fetched."""
+    """The places on the map, as the page reads them. A town with sidewalk widths of its own also gets the view "Fix first", with the places around it if they were fetched, and the streets that link its measured ones for the walking routes."""
     def page(town, m):
         if 'file' not in m or 'walk' not in m['views']: return m
         after = m['views'].index('walk') + 1; found = f"places/{m['file']}"
-        return {**m, 'views': [*m['views'][:after], 'fix', *m['views'][after:]], **({'places': m['file'] + '-places'} if os.path.exists(f'{data}/{found}.json') else {})}
+        return {**m, 'views': [*m['views'][:after], 'fix', *m['views'][after:]], **({'places': m['file'] + '-places'} if os.path.exists(f'{data}/{found}.json') else {}), **({'links': m['file'] + '-links'} if os.path.exists(f"{data}/links/{m['file']}.geojson") else {})}
     return {town: page(town, t['map']) for town, t in files(data).items()}
 
 def published(data):
@@ -75,6 +76,12 @@ def open_data(data):
 def pages(data):
     """The pages that the nightly checks open for the towns."""
     return _joined({}, ((n, t.get('pages', {})) for n, t in files(data).items()), 'page')
+
+def unchecked(data):
+    """Those of the pages that no program can open, and why."""
+    found = _joined({}, ((n, t.get('unchecked', {})) for n, t in files(data).items()), 'unchecked page'); stray = sorted(set(found) - set(pages(data)))
+    if stray: sys.exit(f'"unchecked" names a page that no town has: {stray[0]}')
+    return found
 
 def municipality_id(name): return re.sub('[^a-z]+', '-', name.lower()).strip('-')
 
@@ -109,9 +116,10 @@ def features(data, page):
         try: f = json.loads(first.removeprefix('//'))
         except ValueError: f = None
         if not isinstance(f, dict) or not first.startswith('//'): sys.exit(f'{where} does not say in its first line where it belongs. The start of site/features.js explains it.')
-        if set(f) - {'on', 'view', 'towns'} or not isinstance(f.get('on'), list) or not f['on'] or set(f['on']) - {'problem', 'town', 'street'}: sys.exit(f'{where} has a first line that site/features.js does not know: {first.strip()}')
+        if set(f) - {'on', 'view', 'towns', 'needs'} or not isinstance(f.get('on'), list) or not f['on'] or set(f['on']) - {'problem', 'town', 'street'}: sys.exit(f'{where} has a first line that site/features.js does not know: {first.strip()}')
         if 'view' in f and f['view'] not in views: sys.exit(f'{where} asks for the view {f["view"]}, which no town has.')
         if 'towns' in f and (not isinstance(f['towns'], list) or set(f['towns']) - set(known)): sys.exit(f'{where} names a town that is not on the map.')
+        if 'needs' in f and (f['needs'] != 'narrow' or f['on'] != ['street']): sys.exit(f'{where} may only need "narrow", and only under a street.')
         text = {k: v for k, v in words.items() if k.startswith(name + '.')}; titles = [name + {'problem': '.title', 'town': '.title', 'street': '.street'}[on] for on in f['on']]
         for k in titles:
             if k not in text: sys.exit(f'{where} needs the text {k} in site/text/{name}.json.')

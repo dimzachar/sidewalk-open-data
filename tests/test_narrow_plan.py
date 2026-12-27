@@ -3,6 +3,7 @@ from collections import defaultdict
 import json, re
 from pathlib import Path
 import pytest
+from conftest import street_of
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -41,7 +42,7 @@ def test_the_list_is_what_the_data_gives(visit, town):
     listed = box.locator('.rk').all(); assert len(listed) == min(60, len(want))
     widths = []
     for r in listed:
-        on = want[r.locator('b').inner_text()]; least, most = (f'{f(p[WIDTH] for p in on):.1f}' for f in (min, max))
+        on = want[street_of(r)]; least, most = (f'{f(p[WIDTH] for p in on):.1f}' for f in (min, max))
         assert f"Planned {least if least == most else f'{least}–{most}'} m, along" in r.inner_text()
         widths.append(float(r.locator('> span').last.inner_text().split()[0])); long = sum(p['length_m'] for p in on)
         assert abs(widths[-1] - sum(p[WIDTH] * p['length_m'] for p in on) / long) <= .051

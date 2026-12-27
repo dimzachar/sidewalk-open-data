@@ -101,7 +101,7 @@ export const unread = part => (part.sides || []).some(([, c, mid]) => !c && !mid
 
 let shaded, weight;
 export default {
-  street(box, { street: p, part, rows, sides, onFoot, open, map, marks, thick, T, num, esc, nice }) {
+  street(box, { street: p, part, rows, sides, onFoot, open, map, marks, thick, T, num, spell, nice }) {
     if (!p.street_name) { box.innerHTML = `<div class="un">${T('whole-street.unnamed')}</div>`; return; }
     const { parts, west, elsewhere } = whole(p, rows, { sides, onFoot }), m = v => T('m', { w: num(Math.round(v)) });
     const read = [...new Set(parts.flatMap(classes))].sort((a, b) => least(a) - least(b)), narrow = o => read.length > 1 && classes(o).includes(read[0]);
@@ -112,7 +112,7 @@ export default {
     };
     const row = (o, i) => {
       const flags = [narrow(o) && T('whole-street.narrowest'), unread(o) && T('whole-street.unread'), o.on.some(s => s.p === p) && T('whole-street.here')].filter(Boolean);
-      const title = o.from && o.from === o.to ? T('whole-street.at', { a: esc(o.from) }) : o.from && o.to ? T('whole-street.between', { a: esc(o.from), b: esc(o.to) }) : o.from ? T('whole-street.from', { a: esc(o.from) }) : o.to ? T('whole-street.to', { b: esc(o.to) }) : T('whole-street.part', { n: i + 1 });
+      const title = o.from && o.from === o.to ? T('whole-street.at', { a: spell(o.from) }) : o.from && o.to ? T('whole-street.between', { a: spell(o.from), b: spell(o.to) }) : o.from ? T('whole-street.from', { a: spell(o.from) }) : o.to ? T('whole-street.to', { b: spell(o.to) }) : T('whole-street.part', { n: i + 1 });
       return (o.gap >= SAY ? `<p class="s" style="margin:10px 0">${T('whole-street.gap', { n: Math.round(o.gap) })}</p>` : '')
         + `<button class="go rk"${o.on.some(s => s.p === p) ? ' aria-current="true"' : ''}><span>${i + 1}</span><span><b>${title}</b><br>${said(o)}${flags.length ? `<br><b${narrow(o) ? ' style="color:var(--w0)"' : ''}>${flags.join(', ')}</b>` : ''}</span><span>${m(o.m)}</span></button>`;
     };

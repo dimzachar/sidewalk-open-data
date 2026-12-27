@@ -77,7 +77,7 @@ def opened(page, street):
 
 def test_the_list_goes_along_the_street_and_opens_each_part(visit):
     page = visit(); page.goto('about:blank'); page.goto(page.site + '#athens-1'); ready(page); box = opened(page, 'Ακαδημίας'); titles = box.locator('.rk > span > b:first-child').all_inner_texts()
-    assert 'from its north end' in box.inner_text() and titles[0].endswith('Κιάφας') and titles[-1].endswith('Βασιλίσσης Σοφίας')
+    assert 'from its north end' in box.inner_text() and titles[0].endswith('Kiafas') and titles[-1].endswith('Vasilissis Sofias')
     assert all(a.split(' to ')[1] == b.split(' to ')[0] for a, b in zip(titles, titles[1:]))       # each part begins where the one before it ends
     assert 'Narrowest: 1.0–2.0 m' in box.inner_text() and page.locator('path.find-band').count() > len(titles)
     here = box.locator('[aria-current]'); assert here.count() == 1 and 'Shown in the card' in here.inner_text()

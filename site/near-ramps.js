@@ -9,7 +9,7 @@ const NearRamps = (() => {
   };
   let pane;
 
-  function panel({ map, T, esc, get }) {
+  function panel({ map, T, esc, spell, get }) {
     const load = file => (files[file] ||= get(`${file}-near-ramps.json`).then(d => (Object.assign(TEXT, d.text), d)).catch(e => { delete files[file]; throw e; }));
     const loaded = {}, title = (o) => esc(o.name || T(SAID[o.kind].unnamed));
     const osm = (id) => `<a href="https://www.openstreetmap.org/${esc(id)}">OpenStreetMap</a>`;
@@ -41,7 +41,7 @@ const NearRamps = (() => {
       }
       function row(o, i) {
         const n = o.crossings, text = n ? T(n === 1 ? 'near-ramps.crossing' : 'near-ramps.crossings', { n }) + (o.blank ? T('near-ramps.of_them_blank', { n: o.blank }) : '') : '';
-        return `<button class="go" data-i="${i}" aria-pressed="${o === chosen}"><b>${title(o)}</b><br><span class="s">${[T('near-ramps.street', { street: esc(o.street) }), text].filter(Boolean).join('. ')}</span></button>`
+        return `<button class="go" data-i="${i}" aria-pressed="${o === chosen}"><b>${title(o)}</b><br><span class="s">${[T('near-ramps.street', { street: spell(o.street) }), text].filter(Boolean).join('. ')}</span></button>`
           + (o === chosen ? `<p class="s" style="margin-top:8px">${o.edge ? T('near-ramps.edge') + ' ' : ''}${T(said.source)} ${o.osm.map(osm).join(', ')}</p>` : '');
       }
       function show() {
