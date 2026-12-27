@@ -16,7 +16,8 @@ case ${1:-} in
     cf d1 query "$id" --sql "SELECT * FROM reports WHERE status = 'new' ORDER BY id LIMIT 1000;
       SELECT * FROM faults WHERE day >= date('now', '-7 days') ORDER BY count DESC LIMIT 500;
       SELECT * FROM checks WHERE failing_since IS NOT NULL OR changed_at >= datetime('now', '-7 days');
-      SELECT kind, place, sum(count) AS count, count(*) AS days FROM misses WHERE day >= date('now', '-7 days') GROUP BY kind, place ORDER BY sum(count) DESC LIMIT 500" > "$rows"
+      SELECT kind, place, sum(count) AS count, count(*) AS days FROM misses WHERE day >= date('now', '-7 days') GROUP BY kind, place ORDER BY sum(count) DESC LIMIT 500;
+      SELECT town, street, spot, sum(count) AS count, max(count) AS most_in_a_day FROM cant_pass_days WHERE day >= date('now', '-7 days') GROUP BY town, street, spot ORDER BY sum(count) DESC LIMIT 100" > "$rows"
     jq -e . "$rows" >/dev/null 2>&1 || { echo "::error::Cloudflare did not answer with rows"; exit 1; }
     gzip -c "$rows" | openssl cms -encrypt -binary -aes256 -outform PEM "${SIGNALS_CERT:-$here/signals.crt}"
     ;;

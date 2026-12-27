@@ -2,7 +2,7 @@
    when a visitor asks for the report under "More", and hands over the tools and the streets that the page itself uses.
    - It counts nothing in a way of its own. The headline is the one on the page, the figures are those of brief.js and summary.js, the streets to look at first are the first ten of
      "Fix first", the gaps are those of features/short-gaps.js, the unread streets those of unread.js, and the schools and health services come from the pages
-     /schools and /health (scripts/build_report.py). tests/test_report.py compares them.
+     /schools and /health (scripts/build_report.py), and the presses on "I can't pass here" from cant-pass.js. tests/test_report.py compares them.
    - A section that the town has no data for is left out. A town with planned widths only gets its plan, called that, and never a list of what to fix.
    - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
    - Everything is black, white and grey, and is also said in words, because most councils print without colour.
@@ -161,7 +161,7 @@ const Report = (() => {
     const said = part || !t.on.parts ? say.ttl : null, words = !walk ? null : crete ? { ...Summary.parts(t, area, t.rows), covers: '', how: '' }
       : Brief.parts({ ...t, headline: said ? null : n => t.whole[t.lang].replace('{n}', n) }, t.rows.filter(t.walked));
     const { ink, keys } = inks(t), top = walk ? first(t) : null, picture = map(t, ink, top?.spots || []), link = target(t);
-    const [plan, gap, near, unknown, qr] = await Promise.all([planned(t), walk ? gaps(t) : '', beside(t), unread(t), code(link)]);
+    const [pressed, plan, gap, near, unknown, qr] = await Promise.all([CantPass.paper(area, t.rows, { ...t, table }), planned(t), walk ? gaps(t) : '', beside(t), unread(t), code(link)]);
     const headline = said || /<b>(.*?)\.?<\/b>/.exec(words.figures)[1], day = new Date().toLocaleDateString(t.lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     // the headline is the first figure, so its sentence is not repeated in the list. Its basis is
     const list = document.createElement('div'); list.innerHTML = words?.figures || ''; const lead = list.querySelector('li'); let basis = [say.figure, say.share].filter(Boolean).join(' ');
@@ -170,7 +170,7 @@ const Report = (() => {
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
       ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>
       <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>1–${top.spots.length}</b> ${T('council.key.numbers')}</span>` : ''}</figcaption></figure>
-      ${walk ? `<h2>${T('council.figures')}</h2>${list.innerHTML}` : ''}${top?.html || ''}${gap}${near}${plan}${unknown}
+      ${walk ? `<h2>${T('council.figures')}</h2>${list.innerHTML}` : ''}${top?.html || ''}${pressed}${gap}${near}${plan}${unknown}
       <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;
     // a figure stays on one line with its unit, and a Greek unit ends in a full stop, as the sentence may
     return { html: html.replace(/μ\.\./g, 'μ.').replace(/(\d) (?=(?:k?m|χλμ|μ)\b|χλμ\.|μ\.)/g, '$1\u00a0'), name: [T('area.' + area), where].filter(Boolean).join(', ') };

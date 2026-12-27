@@ -1,0 +1,105 @@
+import { env, exports } from "cloudflare:workers";
+import { applyD1Migrations } from "cloudflare:test";
+import { beforeAll, beforeEach, expect, inject, it } from "vite-plus/test";
+
+const SITE = "https://map.example";
+const address = (n: number) => `10.9.${n >> 8}.${n & 255}`;
+const press = async (from: string, body: unknown, origin = SITE) => {
+	const response = await exports.default.fetch(`${SITE}/api/cant-pass`, {
+		method: "POST",
+		headers: { Origin: origin, "CF-Connecting-IP": from, "Content-Type": "application/json" },
+		body: JSON.stringify(body),
+	});
+	return [response.status, await response.json()];
+};
+const read = async (town: string) =>
+	(await exports.default.fetch(`${SITE}/api/cant-pass?town=${town}`, { headers: { "CF-Connecting-IP": "10.8.0.1" } })).json();
+const rows = async (table: string) => (await env.REPORTS.prepare(`SELECT * FROM ${table}`).all()).results;
+const names = async (town: string) =>
+	Object.entries(await (await env.ASSETS.fetch(`https://assets.local/cant-pass/names/${town}.json`)).json<Record<string, Array<string>>>());
+const today = new Date().toISOString().slice(0, 10);
+const street = { town: "athens", street: "Ακαδημίας", spot: "" };
+const already = (count: number) =>
+	env.REPORTS.prepare("INSERT INTO cant_pass VALUES ('athens', 'Ακαδημίας', '', ?, '2026-12-27')").bind(count).run();
+
+beforeAll(async () => applyD1Migrations(env.REPORTS, inject("reports")));
+beforeEach(async () => {
+	await env.REPORTS.batch(
+		["cant_pass", "cant_pass_days", "cant_pass_seen", "cant_pass_salt"].map((t) => env.REPORTS.prepare(`DELETE FROM ${t}`)),
+	);
+});
+
+it("counts a connection once a day for a street, and keeps no address", async () => {
+	expect(await press(address(1), street)).toEqual([201, { n: null, since: today }]);
+	expect(await press(address(1), street)).toMatchObject([409, { code: "again" }]);
+	expect(await press(address(2), street)).toMatchObject([201, {}]);
+	expect(await rows("cant_pass")).toEqual([{ ...street, count: 2, since: today }]);
+	expect(await rows("cant_pass_days")).toEqual([{ ...street, count: 2, day: today }]);
+	const seen = await rows("cant_pass_seen");
+	expect(new Set(seen.map(({ who }) => who)).size).toBe(2);
+	expect(JSON.stringify(seen)).not.toContain("10.9.");
+});
+
+it("gives a number out only from 10 presses on", async () => {
+	await already(8);
+	expect(await press(address(3), street)).toEqual([201, { n: null, since: "2026-12-27" }]);
+	expect(await read("athens")).toEqual([]);
+	expect(await press(address(4), street)).toEqual([201, { n: 10, since: "2026-12-27" }]);
+	expect(await read("athens")).toEqual([["Ακαδημίας", "", 10, "2026-12-27"]]);
+	expect(await read("patras")).toEqual([]);
+	expect(await read("nowhere")).toHaveProperty("error");
+});
+
+it("forgets who pressed after the day, and counts the connection again", async () => {
+	await press(address(5), street);
+	const before = await rows("cant_pass_seen");
+	for (const t of ["cant_pass_seen", "cant_pass_salt"]) {
+		await env.REPORTS.prepare(`UPDATE ${t} SET day = date('now', '-1 day')`).run();
+	}
+	expect(await press(address(5), street)).toMatchObject([201, {}]);
+	const after = await rows("cant_pass_seen");
+	expect(after).toHaveLength(1);
+	expect(after[0].who).not.toBe(before[0].who);
+	expect(await rows("cant_pass_salt")).toHaveLength(1);
+	// the nightly job does the same when nobody presses
+	for (const t of ["cant_pass_seen", "cant_pass_salt"]) {
+		await env.REPORTS.prepare(`UPDATE ${t} SET day = date('now', '-1 day')`).run();
+	}
+	await env.REPORTS.prepare("DELETE FROM checks").run();
+	await exports.default.fetch(`${SITE}/api/nightly/backup`, { method: "POST" });
+	expect([await rows("cant_pass_seen"), await rows("cant_pass_salt")]).toEqual([[], []]);
+	expect(await rows("cant_pass")).toMatchObject([{ count: 2 }]);
+});
+
+it("takes 20 streets a day from one connection", async () => {
+	await press(address(6), street);
+	const [{ who }] = await rows("cant_pass_seen");
+	await env.REPORTS.batch(
+		Array.from({ length: 19 }, (_, i) =>
+			env.REPORTS.prepare("INSERT INTO cant_pass_seen (who, town, street, spot) VALUES (?, 'lamia', ?, '')").bind(who, `${i}`),
+		),
+	);
+	const [name] = (await names("lamia")).find(([, spots]) => !spots.length) ?? [];
+	expect(await press(address(6), { town: "lamia", street: name, spot: "" })).toMatchObject([409, {}]);
+	expect(await press(address(7), { town: "lamia", street: name, spot: "" })).toMatchObject([201, {}]);
+});
+
+it("counts only streets of the map, and tells those with the same name apart", async () => {
+	const [name, spots] = (await names("delta")).find(([, s]) => s.length > 1) ?? ["", []];
+	for (const body of [
+		{ ...street, street: "Nowhere" },
+		{ ...street, street: "constructor" },
+		{ ...street, town: "../athens" },
+		{ ...street, spot: "1,1" },
+		{ town: "delta", street: name, spot: "" },
+		{ town: "athens" },
+	]) {
+		// each from another address, because a refusal also counts towards the minute
+		expect((await press(address(100 + Math.floor(Math.random() * 9999)), body))[0]).toBe(400);
+	}
+	for (const [i, spot] of spots.entries()) {
+		expect((await press(address(20 + i), { town: "delta", street: name, spot }))[0]).toBe(201);
+	}
+	expect(await rows("cant_pass")).toHaveLength(spots.length);
+	expect((await press(address(8), street, "https://elsewhere.example"))[0]).toBe(403);
+});

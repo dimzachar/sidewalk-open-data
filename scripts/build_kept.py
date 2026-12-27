@@ -35,7 +35,7 @@ def shared(out):
 
 def own(out, town, t, files):
     """What only this town needs. files: the names in out. Another town may have a name that starts the same, so the longest one that fits wins."""
-    names = [town, f'{town}-schools.json', f'{town}-schools-beside.json', f'{town}-health-beside.json', *(CRETE if 'file' not in t else [f'about-{town}.json', *(f"{t[k]}.json" for k in ('names', 'places', 'links') if k in t)])]
+    names = [town, f'cant-pass/{town}.json', f'{town}-schools.json', f'{town}-schools-beside.json', f'{town}-health-beside.json', *(CRETE if 'file' not in t else [f'about-{town}.json', *(f"{t[k]}.json" for k in ('names', 'places', 'links') if k in t)])]
     if 'file' in t: names += [f for f in files[t['file']]]
     return [n for n in names if os.path.isfile(f"{out}/{n}{'' if '.' in n else '.html'}")]
 

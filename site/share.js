@@ -54,11 +54,11 @@ const Share = (() => {
     const say = offer(box, t, url, 'share', T('sharing.link'));
     say(T('sharing.drawing')); box.insertAdjacentHTML('beforeend', '<div id="share-pic"></div><div></div>');
     embed(box.lastElementChild, t, p.settlement, 'share-embed', p);
-    let made;
-    try { await drawer(t.get); made = await Picture.make(t, p); } catch (e) { t.fault(e, 'drawing a street'); say(T('sharing.failed')); return; }
+    let made, pressed;
+    try { await drawer(t.get); made = await Picture.make(t, p); pressed = await self.CantPass?.line(p); } catch (e) { t.fault(e, 'drawing a street'); say(T('sharing.failed')); return; }
     const pic = box.querySelector('#share-pic');
     if (!pic.isConnected) return; // the visitor went on to another street
-    const { x, file } = made, send = { files: [file], text: `${x.name}, ${T('area.' + p.settlement)}. ${x.say}${x.plan ? ` (${x.plan})` : ''}\n${url}` };
+    const { x, file } = made, send = { files: [file], text: `${x.name}, ${T('area.' + p.settlement)}. ${x.say}${x.plan ? ` (${x.plan})` : ''}${pressed ? `\n${pressed}` : ''}\n${url}` };
     if (last) URL.revokeObjectURL(last);
     last = URL.createObjectURL(file); say('');
     const spoken = [x.name, x.where, x.plan, x.say, ...x.labels.map(l => l.join(': ')), x.sources].filter(Boolean).join('. ').replace(/\.\./g, '.');

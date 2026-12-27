@@ -3,6 +3,7 @@
    - It says only what the source says: the metres without a sidewalk, those where it is 1.5 m wide or less, those not read, and where the worst parts are.
      The side of a divided road that faces the other carriageway is the middle of the road and is in none of them (whole() in whole-street.js).
    - It names the source, its date or that it has none, and says when the widths were worked out from a drawing.
+   - From 10 presses on it also says how often "I can't pass here" was pressed for the street, and what that number is (site/cant-pass.js).
    - It is in Greek, because the municipality reads it. The English page has a translation.
    - Nothing is sent from here, and no address is given: the page does not know the municipality's.
    tests/test_ask_town.py works the figures out again from the data. */
@@ -43,7 +44,7 @@ function origin(l, stretches, town, sources) {
   return [...lines, t('ask-town.total')];
 }
 
-function letter(l, { p, part, parts, sources, url, tight }) {
+function letter(l, { p, part, parts, sources, url, tight, pressed }) {
   const { t, width } = words(l), bad = c => c && tight(c), unit = l === 'el' ? 'μ.' : 'm';
   const sum = test => Math.round(parts.reduce((s, o) => s + (o.pair || (o.sides || []).filter(x => !x[2]).map(x => x[1])).filter(test).length * o.m, 0));
   const town = t('area.' + p.settlement), street = p.street_name;
@@ -61,6 +62,7 @@ function letter(l, { p, part, parts, sources, url, tight }) {
     ...totals.filter(([n]) => n).map(([n, key]) => `- ${t(key, { n })}`), '',
     t(worst.length > WORST ? 'ask-town.worst' : 'ask-town.parts'),
     ...worst.slice(0, WORST).map(o => `- ${where(o)} (${Math.round(o.m)} ${unit}): ${said(o)}`), '',
+    ...(pressed[l] ? [pressed[l], ''] : []),
     ...origin(l, parts.flatMap(o => o.on.map(s => s.p)).filter(o => !unknown(o)), p.settlement, sources), '',
     t('ask-town.map', { url }), '',
     t('ask-town.ask'), '', t('ask-town.bye'),
@@ -74,7 +76,7 @@ export default {
   async street(box, app) {
     const { street: p, part, rows, get, tight, T, esc } = app, { parts } = whole(p, rows, app);
     if (!parts.some(o => classes(o).some(tight))) { box.innerHTML = `<div class="un">${T('ask-town.nothing')}</div>`; return; }
-    const about = { p, part, parts, tight, sources: (await get('published_widths.json')).sources, url: Share.link(p, part) }, { subject, body } = letter('el', about);
+    const about = { p, part, parts, tight, sources: (await get('published_widths.json')).sources, url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { subject, body } = letter('el', about);
     box.innerHTML = `<p>${T('ask-town.intro')}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
       <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button><a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a></div><p id="ask-msg" class="s" role="status"></p>
       ${document.documentElement.lang === 'en' ? `<details><summary>${T('ask-town.in_english')}</summary><p id="ask-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(letter('en', about).body)}</p></details>` : ''}

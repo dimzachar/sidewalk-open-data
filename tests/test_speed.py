@@ -35,7 +35,7 @@ def test_the_first_visit_stays_small(visit):
 
 def test_texts_of_scripts_that_come_later_are_not_in_the_first_download(visit):
     page = visit(town=''); names = asked(page); here = set(page.evaluate('Object.keys(TEXT)'))
-    for script, key in (('broken.js', 'broken.lead.narrow'), ('city.js', 'city.all'), ('keep.js', 'keep.says'), ('paper.js', 'paper.sources'), ('priority.js', 'fix.rules')):
+    for script, key in (('broken.js', 'broken.lead.narrow'), ('cant-pass.js', 'cant-pass.line'), ('city.js', 'city.all'), ('keep.js', 'keep.says'), ('paper.js', 'paper.sources'), ('priority.js', 'fix.rules')):
         brings = json.loads(re.match(r'Object\.assign\(TEXT,(.*)\);\n', (SITE / script).read_text(encoding='utf8'))[1])
         assert script not in names and key in brings and not here & set(brings), script
 

@@ -55,9 +55,10 @@ The database `sidewalk-reports` holds:
 - `reports`: "Report a wrong width" messages from visitors. No name, address or IP address is stored. A report is a lead, not a source: a width changes only when a source for it is recorded.
 - `faults`: errors in the page or the Worker, one row per fault per day with a count.
 - `misses`: what visitors looked for in vain, as one total a day for each kind and place: a `town` that is not on the map, a `search` that found nothing (under `greece` when no town was open), a `route` that no mapped street allows. Only names from the site's own lists are stored (`worker/misses.ts`), never what was typed and nothing about the visitor. A visit counts each thing once. Towns are recognised when they are in `data/inventory/`.
+- `cant_pass`: how often visitors pressed "I can't pass here", one total for each street, and `cant_pass_days` the same by day, so that a flood can be seen and taken out. It counts presses, never people, and says so wherever the number stands: on the street's card, in "Share this street", in the letter to the municipality and in the report of the town. Below 10 presses no number is given out. A press counts for the whole street by its name (`scripts/build_cant_pass.py`); a street that is renamed in the data starts again at nothing. For a day, `cant_pass_seen` holds a code of each connection that pressed, made with the random number in `cant_pass_salt`, so that a connection counts once a day for a street. Both are deleted the following night. The totals are not in the nightly backup: Cloudflare can restore the database for 7 days.
 - `checks`: every night, whether the municipality's layers have a new number of features and whether the source pages are still online. They run in batches of six sources, one request each, because the free plan allows 50 requests to other sites at a time. A source that no program can open says "can't be checked automatically" and why (`unchecked` in `data/towns/<town>.json`). A new `changed_at` means there is newer data to fetch.
 
-Each night GitHub also prints the new reports, recent faults, changed checks and the week's misses in its log, encrypted because that log is public (`scripts/signals.sh`).
+Each night GitHub also prints the new reports, recent faults, changed checks, the week's misses and the most pressed streets in its log, encrypted because that log is public (`scripts/signals.sh`).
 
 `sidewalk-backups` gets a copy of the reports each night. The copy is restored and compared with the original every time, and the result is the `backup` row in `checks`. Copies are kept for 30 days.
 
@@ -70,12 +71,13 @@ Each night GitHub also prints the new reports, recent faults, changed checks and
 | Reports | 5 a minute per visitor, 30 a minute from everybody, 300 a day. The same report on the same day is kept once |
 | Faults | 10 a minute per visitor, 30 a minute from everybody, 50 different ones a day |
 | Misses | 5 a visit, 10 a minute per visitor, 30 a minute from everybody. They share the visitor's 10 a minute with reports and faults |
+| "I can't pass here" | Once a street from each browser. Once a day for a street and 20 streets a day from each connection, 5 a minute per visitor, 30 a minute from everybody. Reading the numbers: 30 a minute per visitor |
 | `/api/health`, `/api/nightly/*` | 30 a minute per visitor. The backup and each batch of checks run once a day |
 
-- A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. The limits a minute are approximate, and each Cloudflare location counts for itself.
+- A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. Only "I can't pass here" keeps a code made from it, for a day. People who share a connection, as on many mobile networks, count once a day for a street, so the number is rather too low. The limits a minute are approximate, and each Cloudflare location counts for itself.
 - `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there.
 - At any other address without a page, visitors get `site/404.html`, which leads back to the map. Cloudflare sends it by itself (`notFoundHandling`), without starting the Worker. The page loads nothing else from the site, and its links start with `/` because the wrong address may be a deep one.
-- What the free plan cannot stop: a flood of requests from many addresses uses up the 100,000 a day, which all Workers of the account share. A program can also imitate the page and send reports until the 300 of the day are full. They are never shown on the site.
+- What the free plan cannot stop: a flood of requests from many addresses uses up the 100,000 a day, which all Workers of the account share. A program can also imitate the page and send reports until the 300 of the day are full. They are never shown on the site. Somebody with many connections can still push a number of "I can't pass here" up: `most_in_a_day` in the signals shows it.
 
 ## The MCP server
 

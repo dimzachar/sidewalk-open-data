@@ -42,7 +42,11 @@ beforeAll(async () => {
 });
 beforeEach(async () => {
 	visitor += 1; // each test is another visitor, so the limit per minute starts again
-	await env.REPORTS.batch(["reports", "faults", "checks", "misses"].map((t) => env.REPORTS.prepare(`DELETE FROM ${t}`)));
+	await env.REPORTS.batch(
+		["reports", "faults", "checks", "misses", "cant_pass", "cant_pass_days", "cant_pass_seen", "cant_pass_salt"].map((t) =>
+			env.REPORTS.prepare(`DELETE FROM ${t}`),
+		),
+	);
 	await env.BACKUPS.batch(["backups", "restore_test"].map((t) => env.BACKUPS.prepare(`DELETE FROM ${t}`)));
 });
 afterEach(() => vi.restoreAllMocks());

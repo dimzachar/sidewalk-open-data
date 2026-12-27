@@ -1,0 +1,85 @@
+import { env } from "cloudflare:workers";
+import { visitorOf } from "./limits.ts";
+import places from "./miss-places.json" with { type: "json" };
+import { read, reply } from "./visitors.ts";
+
+/** Below this the number is not given out, because a few presses prove nothing. The page says so (LEAST in site/cant-pass.js). */
+const LEAST = 10;
+/** So many streets one connection can press in a day. */
+const STREETS_A_DAY = 20;
+const towns = new Set<string>(places.towns);
+
+/** The streets of a town by name, each with the spots that tell streets of the same name apart (scripts/build_cant_pass.py). */
+async function streets(town: string): Promise<Map<string, Array<string>>> {
+	const file = await env.ASSETS.fetch(`https://assets.local/cant-pass/names/${town}.json`);
+	return new Map(Object.entries(await file.json<Record<string, Array<string>>>()));
+}
+
+/** Yesterday's codes and salt go, so that nobody can tell any more which connection pressed. The nightly job asks for it too. */
+const old = () => ["cant_pass_seen", "cant_pass_salt"].map((table) => env.REPORTS.prepare(`DELETE FROM ${table} WHERE day < date('now')`));
+export const forget = () => env.REPORTS.batch(old());
+
+/** A code for the connection that holds for today only. The address itself is never stored. */
+async function codeOf(request: Request): Promise<string> {
+	const fresh = crypto.getRandomValues(new Uint8Array(32)).toHex();
+	await env.REPORTS.batch([
+		...old(),
+		env.REPORTS.prepare("INSERT INTO cant_pass_salt (salt) VALUES (?) ON CONFLICT DO NOTHING").bind(fresh),
+	]);
+	const salt = await env.REPORTS.prepare("SELECT salt FROM cant_pass_salt WHERE day = date('now')").first<string>("salt");
+	const text = new TextEncoder().encode(`${salt} ${visitorOf(request)}`);
+	return new Uint8Array(await crypto.subtle.digest("SHA-256", text)).toHex();
+}
+
+/** Count one press for a street: at most one a day from each connection. */
+export const addPress = (request: Request): Promise<Response> =>
+	read(request, 2, async ({ town, street, spot }) => {
+		if (typeof town !== "string" || typeof street !== "string" || typeof spot !== "string" || !towns.has(town)) {
+			return reply("street", "Pick a street first.", 400);
+		}
+		const spots = (await streets(town)).get(street);
+		if (!spots || !(spots.length ? spots.includes(spot) : spot === "")) {
+			return reply("street", "Pick a street first.", 400);
+		}
+		if (!(await env.ALL_WRITES.limit({ key: "cant-pass" })).success) {
+			return reply("minute", "Too many messages. Please wait a minute.", 429);
+		}
+		const who = await codeOf(request);
+		const seen = await env.REPORTS.prepare(
+			`INSERT INTO cant_pass_seen (who, town, street, spot) SELECT ?1, ?2, ?3, ?4
+			 WHERE (SELECT count(*) FROM cant_pass_seen WHERE day = date('now') AND who = ?1) < ?5 ON CONFLICT DO NOTHING`,
+		)
+			.bind(who, town, street, spot, STREETS_A_DAY)
+			.run();
+		if (!seen.meta.changes) {
+			return reply("again", "This connection has already pressed today.", 409);
+		}
+		const [total] = await env.REPORTS.batch<{ count: number; since: string }>(
+			["cant_pass", "cant_pass_days"].map((table) =>
+				env.REPORTS.prepare(
+					`INSERT INTO ${table} (town, street, spot) VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET count = count + 1 RETURNING *`,
+				).bind(town, street, spot),
+			),
+		);
+		const { count, since } = total.results[0];
+		return Response.json({ n: count < LEAST ? null : count, since }, { status: 201 });
+	});
+
+/** The streets of a town with enough presses, the most pressed first: [name, spot, presses, first day]. */
+export async function presses(request: Request, town: string | null): Promise<Response> {
+	if (!town || !towns.has(town)) {
+		return Response.json({ error: "No such town" }, { status: 400 });
+	}
+	if (!(await env.STATUS.limit({ key: `cant-pass ${visitorOf(request)}` })).success) {
+		return Response.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
+	}
+	const { results } = await env.REPORTS.prepare(
+		"SELECT street, spot, count, since FROM cant_pass WHERE town = ? AND count >= ? ORDER BY count DESC, street, spot LIMIT 1000",
+	)
+		.bind(town, LEAST)
+		.all<{ street: string; spot: string; count: number; since: string }>();
+	return Response.json(
+		results.map(({ street, spot, count, since }) => [street, spot, count, since]),
+		{ headers: { "Cache-Control": "max-age=300" } },
+	);
+}

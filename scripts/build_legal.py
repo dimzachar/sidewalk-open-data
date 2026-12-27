@@ -18,7 +18,7 @@ UPDATED = datetime.date(2026, 12, 27)
 LANGS = ('en', 'el')
 OPEN = {'terms': ('who', 'short'), 'privacy': ('who', 'short')}      # what a page shows at once. The other parts wait in folds
 FOLDED = {'terms': ('widths', 'data', 'share', 'code', 'reports', 'programs', 'wrong', 'liability', 'law'),
-          'privacy': ('browser', 'location', 'report', 'faults', 'ip', 'others', 'leave', 'names', 'rights', 'changes')}
+          'privacy': ('browser', 'location', 'report', 'press', 'faults', 'ip', 'others', 'leave', 'names', 'rights', 'changes')}
 
 def inline(text):
     text = html.escape(text, quote=False)

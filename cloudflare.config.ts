@@ -16,6 +16,7 @@ export default defineConfig({
 				"/api/*",
 				"/mcp",
 				"!/data/*",
+				"!/cant-pass/*",
 				"!/streets/*",
 				"!/el/*",
 				"!/vendor/*",
