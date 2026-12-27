@@ -15,29 +15,37 @@ const Find = (() => {
     let index, loading, absent = {};
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w));
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return own.length ? own : all; };
-    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({}))]).then(([{ places, names }, towns]) => {
+    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({}))]).then(([{ places, names, km }, towns]) => {
       absent = towns;
-      index = Object.entries(names).map(([name, at]) => { const w = read(name); return { name, at: at.map(i => places[i]), plain: w, sound: w.map(hear) }; });
+      index = Object.entries(names).map(([name, at]) => { 
+        const w = read(name);
+        // at holds pairs: a place, and the length of the street there. A street in several districts of a town counts with all of its length
+        const on = at.flatMap((i, n) => (n % 2 ? [] : [{ town: places[i][0], part: places[i][1], long: at[n + 1] }]));
+        for (const o of on) o.size = on.reduce((sum, b) => sum + (b.town === o.town ? b.long : 0), 0) * Math.sqrt(km[o.town]);
+        return { name, at: on, plain: w, sound: w.map(hear) };
+      });
     }).catch(e => { loading = null; throw e; });
-    /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results. */
+    /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results.
+        Names that fit equally well go by size, the length of the street and less so of all streets of its town, so that Τσιμισκή is first the one in Thessaloniki. */
     function look(typed, here, titles) {
       const heardAs = read(typed).map(hear), last = heardAs.at(-1) || '', out = [], towns = {};
       const ways = [['plain', read(typed)], ['sound', heardAs], ['sound', read(typed.replace(/x/gi, 'h')).map(hear)],
         ...(last.length > 2 && COMING[last.at(-1)] || []).map(c => ['sound', [...heardAs.slice(0, -1), last.slice(0, -1) + c]])];
       if (!ways[0][1].length) return out;
       const of = (town, way) => (towns[town + way] ||= titles(town).flatMap(t => words(plain(t))).map(w => (way === 'plain' ? w : hear(w))));
-      for (const s of index) for (const [town, part] of s.at) {
-        let best = 0;
+      for (const s of index) for (const { town, part, long, size } of s.at) {
+        let best = 0, exact = false;
         for (const [way, q] of ways) {
           const own = q.filter(w => s[way].some(o => o.startsWith(w)));
           if (!own.length || (own.length < q.length && !q.every(w => own.includes(w) || of(town, way).some(o => o.startsWith(w))))) continue;
-          // people often leave out a first name, so whole words are enough in the town that is open
-          const whole = town === here && own.every(w => s[way].includes(w));
-          best = Math.max(best, whole ? 4 : s[way].every(o => q.includes(o)) ? 3 : s[way][0].startsWith(q[0]) ? 2 : 1);
+          // People often leave out a first name. So whole words are enough in the town that is open, and elsewhere when the last word of the name is one of them
+          const whole = own.every(w => s[way].includes(w)), full = s[way].every(o => q.includes(o)), begun = o => own.some(w => o.startsWith(w));
+          exact ||= full;
+          best = Math.max(best, full ? (town === here ? 5 : 3) : whole && town === here ? 4 : whole && own.includes(s[way].at(-1)) ? 3 : begun(s[way][0]) || begun(s[way].at(-1)) ? 2 : 1);
         }
-        if (best) out.push({ street: s.name, town, part, sure: best > 2, rank: best + (town === here ? 0.5 : 0) });
+        if (best) out.push({ street: s.name, town, part, long, sure: best > 2, full: exact || best > 3, size: exact ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
       }
-      return out.sort((a, b) => b.rank - a.rank || a.street.localeCompare(b.street, 'el', { sensitivity: 'base' }) || titles(a.town)[0].localeCompare(titles(b.town)[0]) || (a.part || 0) - (b.part || 0));
+      return out.sort((a, b) => b.rank - a.rank || b.size - a.size || a.street.localeCompare(b.street, 'el', { sensitivity: 'base' }) || titles(a.town)[0].localeCompare(titles(b.town)[0]) || b.long - a.long);
     }
     /** What was typed without its house number, which no street of the map has. A number that comes first is part of a name, as in "28 Οκτωβρίου". */
     function whole(typed) {
