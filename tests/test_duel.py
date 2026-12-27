@@ -1,8 +1,8 @@
 """The game between two streets: its figures worked out again from the dataset, who may meet whom, and what its links and their previews say."""
-import collections, functools, json, re
+import collections, functools, json, math, re
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-import pytest
+import pytest, shapely
 import build_duel, build_town_pictures as B, town_files
 from conftest import find
 from test_access import check
@@ -36,6 +36,12 @@ def weigh(street, limit):
 def code(town, s):
     line = s['line']; i = (len(line) - 1) // 2; a, b = line[i], line[i + 1]
     return f'{town},{(a[1] + b[1]) / 2:.5f},{(a[0] + b[0]) / 2:.5f}'
+
+def middle(line):
+    """(lat, lon) halfway along the line, as the card on the map gives it to the game."""
+    k = math.cos(math.radians(line[0][1])); long = [math.hypot((b[0] - a[0]) * k, b[1] - a[1]) for a, b in zip(line, line[1:])]; left, i = sum(long) / 2, 0
+    while i < len(long) - 1 and left > long[i]: left -= long[i]; i += 1
+    f = left / long[i] if long[i] else 0; return [line[i][j] + f * (line[i + 1][j] - line[i][j]) for j in (1, 0)]
 
 def joined(street):
     """Whether the stretches form one line, so that the name has one street and none of its sides is the middle of a divided road."""
@@ -74,6 +80,19 @@ def test_the_figures_are_those_of_the_dataset(visit, town, limit):
         compared += 1; assert all(abs(a - b) < 1 for a, b in zip(g['sums'], sums)), (n, g, sums)
         assert g['barred'] == ('foot' if not sums[0] else 'few' if sums[1] < 100 or sums[1] < sums[0] / 2 else None) or abs(sums[1] - 100) < 1, n
     assert compared >= 40 and not page.problems
+
+@pytest.mark.parametrize('town', ['agios-nikolaos', 'athens', 'chania', 'larissa'])
+def test_a_link_opens_the_street_it_was_made_for(visit, town):
+    """Also where another street crosses at the point that the link holds, whether the game or the card on the map made the link."""
+    page = visit(); page.goto(page.site + 'duel'); named = [s for street in names(town).values() for s in street]
+    k = math.cos(math.radians(named[0]['line'][0][1])); flat = lambda c: (c[0] * k * 111320, c[1] * 110950); lines = shapely.STRtree([shapely.LineString(map(flat, s['line'])) for s in named])
+    def crossed(s): return any(named[i]['street_name'] != s['street_name'] for lat, lon in (middle(s['line']), map(float, code(town, s).split(',')[1:])) for i in lines.query(shapely.Point(flat((lon, lat))), 'dwithin', 2))
+    named = [s for s in named if crossed(s)]; assert named
+    wrong = page.evaluate("""async ([town, list]) => { const wrong = [], streets = new Map();
+        for (const [id, at] of list) { const o = await Duel.read(`${town},${at}`); if (!o.rows.some(r => r.id === id)) wrong.push(id); streets.set(o.rows[0].id, o); }
+        for (const o of streets.values()) { const back = await Duel.read(new URL(Duel.dare(o).url).searchParams.get('a')); if (!back.rows.includes(o.rows[0])) wrong.push(o.name); }
+        return wrong; }""", [town, [[s['id'], '{:.5f},{:.5f}'.format(*middle(s['line']))] for s in named]])
+    assert not wrong and not page.problems, wrong
 
 def test_the_worse_street_wins_whoever_asks(visit):
     bad, good = some('dafni-ymittos', 1.5, lambda b, n: b > 99.99), some('dafni-ymittos', 1.5, lambda b, n: b == 0)
