@@ -458,10 +458,12 @@
   "looked_at": [
    "own GIS site: https://gis.mwlesvos.gr: error 502 again",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town",
-   "gis.mwlesvos.gr, tried several times on 2026-12-26"
+   "gis.mwlesvos.gr, tried several times on 2026-12-26",
+   "tried again 2026-12-27: gis.mwlesvos.gr answers 502 within 4 seconds, also for its first page. www.mwlesvos.gr says that the accessibility plan is on the site, without a link",
+   "www.mwlesvos.gr, 2026-12-27: its search lists only the notice that the accessibility plan is complete, no file; gis.mwlesvos.gr still 502"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Corinth",
@@ -472,7 +474,7 @@
   "sources": [
    {
     "title": "Traffic study, first consultation",
-    "url": "https://newsite.korinthos.gr/",
+    "url": "https://korinthos.gr/wp-content/uploads/2025/03/1η-ΔΙΑΒΟΥΛΕΥΣΗ-v1.0-1.pdf",
     "page": null,
     "kind": "other study",
     "covers": [
@@ -501,10 +503,12 @@
   ],
   "looked_at": [
    "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
-   "korinthos.gr and newsite.korinthos.gr: both close the connection on every try"
+   "korinthos.gr and newsite.korinthos.gr: both close the connection on every try",
+   "tried again 2026-12-27: korinthos.gr and newsite.korinthos.gr close the connection before the encryption starts, here and for the web reader",
+   "www.korinthos.gr, 2026-12-27: closes the connection after 13 seconds, as without www"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Chios",
@@ -530,17 +534,18 @@
   ],
   "looked_at": [
    "own GIS site: not known, the homepage could not be read; none in the public ArcGIS catalogue",
-   "www.chios.gov.gr answers with error 522 on every try"
+   "www.chios.gov.gr answers with error 522 on every try",
+   "tried again 2026-12-27: www.chios.gov.gr answers 522 after 20 seconds: its own server does not reply to Cloudflare"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Kalymnos",
   "municipality_el": "Κάλυμνος",
   "regional_unit": "Kalymnos",
   "population_2021": 17797,
-  "status": "unreachable",
+  "status": "nothing found",
   "sources": [
    {
     "title": "Accessibility plan, deliverable 2",
@@ -554,18 +559,40 @@
     "date": "2024-06",
     "terms": "none found",
     "checked": "page read",
-    "note": "No existing widths. Deliverable 1, which would have them, was not found."
+    "note": "No existing widths."
+   },
+   {
+    "title": "Accessibility plan, deliverable 1",
+    "url": "https://oldsite.kalymnos.gov.gr/images/2025/01.Jan/Π1α-ΤεχνικήΈκθεση-v1a.pdf",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "text",
+    "date": null,
+    "terms": "CC BY 3.0 Greece",
+    "checked": "page read",
+    "note": "The whole text was read: only the required widths, none measured. Its road layer has no field for width."
+   },
+   {
+    "title": "Mobility plan, phase A",
+    "url": "https://oldsite.kalymnos.gov.gr/images/2023/04.Apr/svak/1_Signed.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "text",
+    "date": null,
+    "terms": "CC BY 3.0 Greece",
+    "checked": "page read",
+    "note": "The whole text was read: no widths of streets or sidewalks."
    }
   ],
   "looked_at": [
    "own GIS site: https://kalymnos.gr/erga-se-charti/, a map of municipal projects only (page not opened)",
-   "oldsite.kalymnos.gov.gr: two files could not be read"
+   "oldsite.kalymnos.gov.gr: two files could not be read",
+   "tried again 2026-12-27: kalymnos.gr now links deliverable 1 of the accessibility plan and phase A of the mobility plan. Both were read"
   ],
-  "needs_host": [
-   "kalymnos.gr",
-   "oldsite.kalymnos.gov.gr"
-  ],
-  "checked_on": "2026-12-26"
+  "needs_host": [],
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Syros-Ermoupoli",
@@ -679,10 +706,11 @@
    "https://symmetexo.mytilene.gr/ (the 2026 traffic study is there, only for registered users)",
    "https://www.lesvosnews.net/articles/news-categories/periballon/allazei-o-kykloforiakos-hartis-tis-mytilinis-neos-kombos-dromoi (proposed changes on a few streets)",
    "second search: Μυτιλήνης ΣΒΑΚ παραδοτέο; κυκλοφοριακή μελέτη Μυτιλήνης; mytilene.sbak.gr Στάδιο 2",
-   "http://mytilene.sbak.gr/ (site of the mobility plan by MSM: the address no longer exists)"
+   "http://mytilene.sbak.gr/ (site of the mobility plan by MSM: the address no longer exists)",
+   "tried again 2026-12-27: the page with the documents of the accessibility plan, https://www.mytilene.gr/2024/09/27/schedio-astikis-prosvasimotitas-s-a-p/, refuses the web reader; the notice of its completion links no document"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Tripoli",

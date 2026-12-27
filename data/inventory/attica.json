@@ -841,15 +841,17 @@
     "date": null,
     "terms": "none found",
     "checked": "search result only",
-    "note": "Same consultant and chapters as Rafina, where chapter 8 has a full width map. The files are gone from glyfada.gr (404), and the old site has a certificate for another name, so it could not be opened safely."
+    "note": "Same consultant and chapters as Rafina, where chapter 8 has a full width map. The files are gone from glyfada.gr (404) and the old site no longer exists on its server. Only the municipality can give them now."
    }
   ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
-   "search: Δήμος Γλυφάδας ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf"
+   "search: Δήμος Γλυφάδας ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
+   "tried again 2026-12-27: the plan is gone from glyfada.gr (404 for the folder and for chapter 8). glyfada-old.evolution-isa.gr has a certificate for s477129.name-servers.gr only, and without encryption its server answers \"there is no Web site at this address\"",
+   "tried again 2026-12-27: no accessibility plan published: decision 172/2022 only asks for its funding; no layers of the town in data.europa.eu"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Vari-Voula-Vouliagmeni",
@@ -871,21 +873,50 @@
     "terms": "CC BY 4.0 in the European catalogue",
     "checked": "search result only",
     "note": "The entry points to a .rar file on data.gov.gr, which does not allow automated reading. A person can download it."
+   },
+   {
+    "title": "Accessibility plan (Σ.Α.Π.), draft for consultation",
+    "url": "https://vvv.gov.gr/sap/",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": "2023",
+    "terms": "none found",
+    "checked": "search result only",
+    "note": "The page links one PDF on Google Drive (1rtjJCOLSIkdxM5tOAbLhzJJVdjhzZqn_), which asks for a sign-in (401), so it was left alone. Whether it holds widths is not known."
    }
   ],
   "looked_at": [
-   "own GIS site: OpenStreetMap viewer only"
+   "own GIS site: https://vvv.geopolisgis.gr has legal city blocks (layer_ot_voula, _varh, _vouliagmenh) and building lines of Voula, no sidewalk layer",
+   "tried again 2026-12-27: vvv.gov.gr answers and links the accessibility plan and its own GIS, http://vvv.geopolisgis.gr/, which is not in the allowed hosts",
+   "opened 2026-12-27: the map server behind its GIS, geoserver.geopolisgis.gr, answers. Its layer of the streets of Voula has an approved width for 1,227 of 1,633 lines; the blocks of Vari and Vouliagmeni are there too"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Irakleio (Attica)",
   "municipality_el": "Ηράκλειο Αττικής",
   "regional_unit": "North Athens",
   "population_2021": 50495,
-  "status": "unreachable",
+  "status": "ready",
   "sources": [
+   {
+    "title": "Mobility plan, phase A: annex II, survey of the main streets, and drawing A-03",
+    "url": "https://drive.google.com/drive/folders/1Hp8NhZCNDqxvsHMOSb4M-rMXx6VQ9YS7",
+    "page": "41-55",
+    "kind": "mobility plan",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "data",
+    "date": "2019-12",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "Linked from https://iraklio.gr/el/sbak-irakleioy-attikis. 378 street sections with road width and both sidewalks in metres, and the same figures on a vector drawing at 1:3,000. The site states no terms."
+   },
    {
     "title": "Sidewalks (ΠΕΖΟΔΡΟΜΙΑ)",
     "url": "https://data.europa.eu/data/datasets/596d2afb-56a4-44ff-a710-1b28852e8710",
@@ -899,14 +930,27 @@
     "terms": "CC BY 4.0 in the European catalogue",
     "checked": "search result only",
     "note": "The file is on data.gov.gr, which does not allow automated reading. Whether it holds widths is not known."
+   },
+   {
+    "title": "Accessibility plan, deliverable 2",
+    "url": "https://iraklio.gr/el/node/2393",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "text",
+    "date": null,
+    "terms": "none found",
+    "checked": "page read",
+    "note": "Names streets with sidewalks under 1.5 m, without figures."
    }
   ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
-   "mobility plan consultation slides: no widths"
+   "mobility plan consultation slides: no widths",
+   "tried again 2026-12-27: the municipality's page about its mobility plan links the folders of both phases on Google Drive"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Papagou-Cholargos",
@@ -931,10 +975,12 @@
    }
   ],
   "looked_at": [
-   "own GIS site: https://gis.dpapxol.gov.gr: its map server timed out again"
+   "own GIS site: https://gis.dpapxol.gov.gr: its map server timed out again",
+   "tried again 2026-12-27: services.dpapxol.gov.gr accepts the connection, then its map server answers 504 after 90 seconds, also for one feature; gis.dpapxol.gov.gr is not in the allowed hosts; the robots rules of www.dpapxol.gov.gr refuse the page of the accessibility plan (decision 26/2023)",
+   "opened 2026-12-27: gis.dpapxol.gov.gr shows its page and has no map server of its own (404); services.dpapxol.gov.gr answers 504 after 90 seconds again"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Oropos",
@@ -1176,10 +1222,11 @@
    "search: Δήμος Φυλής ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
+   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "tried again 2026-12-27: fyli.gr answers every request with a check for browsers (403). No other copy of the table was found"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Alimos",
