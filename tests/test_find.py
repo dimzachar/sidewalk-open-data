@@ -119,6 +119,9 @@ def test_far_vague_and_refused_locations_are_told_apart(visit):
     assert page.inner_text('#card h3') == before
     stand(page, at, 90); page.click('#near-go'); page.locator('#near-note').wait_for()
     assert 'within 90 m' in page.inner_text('#near-note') and page.inner_text('#near-msg') == '' and not page.problems
+    # the note stays, in the language of the page, while the same street is open
+    page.click('#m-fix'); ready(page); assert 'within 90 m' in page.inner_text('#near-note')
+    page.click('#lang'); page.wait_for_function("document.documentElement.lang === 'el'"); assert '90 μ.' in page.inner_text('#near-note') and page.locator('#near-note').count() == 1 and not page.problems
 
 @pytest.mark.parametrize('size', [(360, 780), (1280, 800)])
 def test_the_list_fits_in_greek(visit, size):
