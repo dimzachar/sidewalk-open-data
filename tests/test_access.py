@@ -44,7 +44,9 @@ def test_a_town_and_a_street_open_with_the_keyboard_alone(visit):
     assert page.locator('#town-list li [lang=el]').first.inner_text().endswith('Τσιμισκή')
     page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.matches('#card h3')")
     assert page.get_attribute('#card h3', 'lang') == 'el'      # an English voice would skip the Greek letters
-    page.keyboard.press('Tab'); assert focus(page) == 'street-close' and not page.problems
+    page.keyboard.press('Tab'); assert focus(page) == 'street-close'
+    page.focus('#town'); page.keyboard.type('Εξάρχεια'); page.locator('#town-list li[data-area]').first.wait_for()      # a neighbourhood
+    page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.id === 'ttl'"); assert not page.problems
 
 def test_a_town_chosen_on_the_map_of_greece_gets_the_focus(visit):
     page = visit(town=''); page.locator('.spot[data-town]').first.focus(); page.keyboard.press('Enter')
