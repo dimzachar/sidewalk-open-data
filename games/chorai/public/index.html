@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Χωράει;</title>
+<meta name="claude:search" content="A 3D knockout quiz game about sidewalks in Greece. A real street is named, and the player runs to yes or no before the floor opens under the wrong answer. Bright cartoon stage in the sky, computer players, Greek and English. Also known as Does it fit?">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Πραγματικοί δρόμοι, πραγματικά πλάτη. Τρέξε στη σωστή απάντηση πριν ανοίξει το πάτωμα.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="top" hidden>
+  <div id="count"><b id="round"></b><span id="standing"></span></div>
+  <section id="card" aria-live="polite"><p id="what"></p><h2 id="streets"></h2><p id="size"></p><div id="time"><i></i></div></section>
+  <p id="shout" role="status"></p>
+</div>
+<div id="corner"><button id="sound" aria-pressed="true"></button><button id="lang"></button></div>
+<button id="act" hidden></button>
+<main id="home">
+  <h1 data-t="title"></h1>
+  <p data-t="lead"></p>
+  <form id="start">
+    <div class="row"><input id="name" maxlength="14" autocomplete="off"><button type="button" id="look" data-t="look"></button></div>
+    <label><span data-t="where"></span><select id="where"></select></label>
+    <button class="big" id="play" disabled></button>
+  </form>
+  <p class="small" id="how"></p>
+  <details><summary data-t="data"></summary><p data-t="data_text"></p><ul id="credits"></ul></details>
+</main>
+<section id="end" hidden>
+  <img id="shot" alt="" hidden>
+  <div>
+    <h2 id="verdict"></h2><p id="sub"></p><p id="who"></p>
+    <div class="row"><button class="big" id="again" data-t="again"></button><button id="send"></button></div>
+    <h3 data-t="streets"></h3><ol id="list"></ol><p class="small" data-t="write"></p>
+  </div>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
