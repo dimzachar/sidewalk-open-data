@@ -1,0 +1,48 @@
+const TEXT = {
+  en: {
+    title: 'The parade', line: 'Lead your line through the real streets of Athens. Wide sidewalks bring people. Narrow ones squeeze them off, and somebody else takes them.',
+    name: 'Your name', where: 'Where?', go: 'Start the parade', players: (n) => (n === 1 ? '1 player' : `${n} players`),
+    places: { kypseli: 'Kypseli', exarchia: 'Exarchia', pangrati: 'Pangrati' },
+    how: 'Arrow keys, W A S D or a swipe: point where you want to go. Point across the street to change sidewalk.',
+    real: 'Streets and sidewalk widths are real: Walkable Athens survey, images of 2022. The people and the houses are invented.',
+    cls: ['No sidewalk', 'Sidewalk under 1 m', 'Sidewalk 1 to 2 m', 'Sidewalk over 2 m', 'Pedestrian street', 'Sidewalk not measured'],
+    does: ['people fall off fast', 'people get squeezed off', 'a few join', 'many join', 'many join', 'nothing happens'],
+    noname: 'Unnamed street', behind: 'behind you', left: 'left',
+    hint: { start: 'Follow the blue and green. Avoid the pink!', cross: 'Point across the street to change sidewalk', back: 'Hurry, they are still standing there!' },
+    squeezed: (s) => `${s}: no room`, cut: (n, who) => `${who} cut your line: −${n}`, robbed: (n, who) => `You cut through ${who}’s line`, stole: (n) => `+${n} picked up from the street`,
+    shout: ['Mayor! Where do I walk?', 'You call this a sidewalk?', 'Go on, I live here now', 'I had more room on the ferry', 'Who measured this, a cat?', 'The sidewalk left before me'],
+    kind: { 0: 'Write this down: mayor, small m', 1: 'The baby wants the mayor’s number', 2: 'Build it properly!', 3: 'Is this the sidewalk or the edge of it?', 5: 'So the fridge lives here now', 6: 'I play for the mayor until he comes', 7: 'Even my balloon is stuck' },
+    hello: ['Where are we going?', 'Is there food?', 'Wait for me!', 'I only came out for bread', 'Finally, room to walk!'],
+    won: 'Your line won!', place: (i, n) => `You came ${['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'][i - 1] ?? i} of ${n}`,
+    peak: (n) => (n === 1 ? '1 person followed me' : `${n} people followed me`), then: 'Then came', lost: (n) => (n === 1 ? '1 person did not fit' : `${n} people did not fit`), clean: 'No street got them off the sidewalk',
+    peakIn: (p) => `“The parade”, a game on the real sidewalks of ${p}, Athens`, spot: ['A stretch with no sidewalk', 'A stretch with a sidewalk under 1 m'], again: 'Play again', started: 'Your friends have started. Press to join them.', other: 'Other neighbourhood', save: 'Save the picture', hold: 'Press and hold the picture to save it', map: 'See this street on the map', copied: 'Text copied', copy: 'Copy a text to send',
+    message: (n, s, c, l, p) => `In “The parade”, ${n} people followed me through ${p}. Then came ${s} (${c.toLowerCase()}) and ${l === 1 ? '1 did' : l + ' did'} not fit.`, messageClean: (n, p) => `In “The parade”, ${n} people followed me through ${p}, and no street got them off the sidewalk.`,
+    source: 'Real sidewalk widths: Walkable Athens, images of 2022', sound: 'Sound', quit: 'Leave', bot: 'computer', end: 'Time!', loading: 'The band is tuning up…', broken: 'The game needs WebGL, which this browser does not offer.',
+    bots: ['Kyra Soula', 'Uncle Mitsos', 'Lakis', 'Madam Fofi', 'Babis', 'Koula', 'Thanasis'],
+  },
+  el: {
+    title: 'Η παρέλαση', line: 'Οδήγησε την ουρά σου στους αληθινούς δρόμους της Αθήνας. Τα φαρδιά πεζοδρόμια φέρνουν κόσμο. Στα στενά ο κόσμος δεν χωράει, και τον παίρνει άλλος.',
+    name: 'Το όνομά σου', where: 'Πού;', go: 'Ξεκίνα την παρέλαση', players: (n) => (n === 1 ? '1 παίκτης' : `${n} παίκτες`),
+    places: { kypseli: 'Κυψέλη', exarchia: 'Εξάρχεια', pangrati: 'Παγκράτι' },
+    how: 'Βελάκια, W A S D ή σύρσιμο με το δάχτυλο: δείξε πού θες να πας. Δείξε απέναντι για να αλλάξεις πεζοδρόμιο.',
+    real: 'Οι δρόμοι και τα πλάτη των πεζοδρομίων είναι αληθινά: αποτύπωση Walkable Athens, εικόνες του 2022. Ο κόσμος και τα σπίτια είναι φανταστικά.',
+    cls: ['Χωρίς πεζοδρόμιο', 'Πεζοδρόμιο κάτω από 1 μ.', 'Πεζοδρόμιο 1 έως 2 μ.', 'Πεζοδρόμιο πάνω από 2 μ.', 'Πεζόδρομος', 'Πεζοδρόμιο χωρίς μέτρηση'],
+    does: ['ο κόσμος φεύγει γρήγορα', 'ο κόσμος δεν χωράει', 'έρχονται λίγοι', 'έρχονται πολλοί', 'έρχονται πολλοί', 'δεν αλλάζει τίποτα'],
+    noname: 'Δρόμος χωρίς όνομα', behind: 'πίσω σου', left: 'ακόμα',
+    hint: { start: 'Πήγαινε στα μπλε και στα πράσινα. Όχι στα ροζ!', cross: 'Δείξε απέναντι για να αλλάξεις πεζοδρόμιο', back: 'Γρήγορα, στέκονται ακόμα εκεί!' },
+    squeezed: (s) => `${s}: δεν χωράει`, cut: (n, who) => `${who}: σου έκοψε την ουρά, −${n}`, robbed: (n, who) => `Έκοψες την ουρά: ${who}`, stole: (n) => `+${n} που είχαν μείνει στον δρόμο`,
+    shout: ['Δήμαρχε! Από πού να περάσω;', 'Αυτό το λες πεζοδρόμιο;', 'Πηγαίνετε, εγώ μένω εδώ πια', 'Στο πλοίο είχα πιο πολύ χώρο', 'Ποιος το μέτρησε, γάτα;', 'Το πεζοδρόμιο έφυγε πριν από μένα'],
+    kind: { 0: 'Γράψε: δήμαρχος, με μικρό δέλτα', 1: 'Το μωρό ζητάει τον δήμαρχο', 2: 'Φτιάξτε το σωστά!', 3: 'Αυτό είναι το πεζοδρόμιο ή η άκρη του;', 5: 'Ωραία, το ψυγείο μένει εδώ', 6: 'Θα παίζω μέχρι να βγει ο δήμαρχος', 7: 'Ούτε το μπαλόνι μου δεν χωράει' },
+    hello: ['Πού πάμε;', 'Έχει φαΐ;', 'Περιμένετέ με!', 'Για ψωμί βγήκα', 'Επιτέλους, χώρος!'],
+    won: 'Κέρδισε η ουρά σου!', place: (i, n) => `Βγήκες ${i}η ουρά από ${n}`,
+    peak: (n) => (n === 1 ? 'Με ακολούθησε 1 άνθρωπος' : `Με ακολούθησαν ${n} άνθρωποι`), then: 'Μετά ήρθε ο δρόμος', lost: (n) => (n === 1 ? '1 άνθρωπος δεν χώρεσε' : `${n} άνθρωποι δεν χώρεσαν`), clean: 'Κανένας δρόμος δεν τους έβγαλε από το πεζοδρόμιο',
+    peakIn: (p) => `«Η παρέλαση», παιχνίδι στα αληθινά πεζοδρόμια · Αθήνα, ${p}`, spot: ['Κομμάτι χωρίς πεζοδρόμιο', 'Κομμάτι με πεζοδρόμιο κάτω από 1 μ.'], again: 'Παίξε ξανά', started: 'Οι φίλοι σου ξεκίνησαν. Πάτα για να μπεις κι εσύ.', other: 'Άλλη γειτονιά', save: 'Αποθήκευσε την εικόνα', hold: 'Κράτησε πατημένη την εικόνα για να την αποθηκεύσεις', map: 'Δες τον δρόμο στον χάρτη', copied: 'Το κείμενο αντιγράφηκε', copy: 'Αντίγραψε κείμενο για φίλους',
+    message: (n, s, c, l, p) => `Στην «Παρέλαση» με ακολούθησαν ${n} άνθρωποι (${p}, Αθήνα). Μετά ήρθε ο δρόμος «${s}» (${c.toLowerCase()}) και ${l === 1 ? '1 δεν χώρεσε' : l + ' δεν χώρεσαν'}.`, messageClean: (n, p) => `Στην «Παρέλαση» με ακολούθησαν ${n} άνθρωποι (${p}, Αθήνα) και κανένας δρόμος δεν τους έβγαλε από το πεζοδρόμιο.`,
+    source: 'Αληθινά πλάτη πεζοδρομίων: Walkable Athens, εικόνες του 2022', sound: 'Ήχος', quit: 'Έξοδος', bot: 'υπολογιστής', end: 'Τέλος!', loading: 'Η μπάντα κουρδίζει…', broken: 'Το παιχνίδι χρειάζεται WebGL, που δεν υπάρχει σε αυτόν τον browser.',
+    bots: ['Κυρα-Σούλα', 'Μπαρμπα-Μήτσος', 'Λάκης', 'Μαντάμ Φωφώ', 'Μπάμπης', 'Κούλα', 'Θανάσης'],
+  },
+};
+export const store = { get(k) { try { return localStorage.getItem('parade-' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('parade-' + k, v); } catch { /* private window */ } } };
+export let lang = store.get('lang') ?? ((navigator.language || '').startsWith('el') ? 'el' : 'en');
+export let T = TEXT[lang] ?? TEXT.en;
+export function speak(l) { lang = l; T = TEXT[l]; store.set('lang', l); document.documentElement.lang = l; }
