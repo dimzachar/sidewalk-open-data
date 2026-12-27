@@ -70,5 +70,6 @@
  "districts.towns": {
   "en": "Compare Greek towns",
   "el": "Σύγκριση ελληνικών πόλεων"
- }
+ },
+ "districts.map": {"en": "Open this district on the map", "el": "Άνοιγμα της κοινότητας στον χάρτη"}
 }

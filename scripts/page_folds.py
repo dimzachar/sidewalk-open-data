@@ -1,0 +1,38 @@
+"""The fold-outs of the pages beside the map (/stops, /schools, /compare, /space, /coverage, /athens-districts, /data, /news), so that all of them look and work alike.
+
+A page opens with its answer. What explains it, such as the method and the sources, waits in a fold, and nothing is left out:
+- a link to a place inside a fold, as /space#larissa, opens it;
+- on paper every fold is open.
+A page asks for them with into(template) before it fills the template in.
+"""
+
+STYLE = '''/* scripts/page_folds.py */
+.fold{border-top:1px solid var(--line)}.fold>summary{display:flex;align-items:center;gap:0 12px;min-height:54px;padding:8px 0;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 4px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.fold>summary>:is(h2,h3){flex:1;margin:0;font-size:18px;line-height:1.3;font-weight:600}.fold>summary>b{font-size:18px;font-variant-numeric:tabular-nums}.fold>summary:hover>:is(h2,h3){text-decoration:underline}.fold>div{padding:4px 0 24px}
+.folds{margin-top:28px;border-bottom:1px solid var(--line)}
+@media print{details::details-content{content-visibility:visible;block-size:auto;opacity:1}.fold>summary::after{display:none}.fold>summary{break-after:avoid}}
+'''
+
+SCRIPT = '''<script>
+// scripts/page_folds.py: a link to a place inside a fold opens it, and paper gets every fold open
+const unfold=()=>{const id=decodeURIComponent(location.hash.slice(1)),e=id&&(document.getElementById(id)||document.getElementById(`${id}-${document.documentElement.lang}`));if(!e)return;for(let d=e.closest('details')||e.querySelector('details');d;d=d.parentElement.closest('details'))d.open=true;e.scrollIntoView()};
+addEventListener('hashchange',unfold);unfold();
+let shut=[];addEventListener('beforeprint',()=>{shut=[...document.querySelectorAll('details:not([open])')];for(const d of shut)d.open=true});addEventListener('afterprint',()=>{for(const d of shut)d.open=false});
+</script>'''
+
+def into(template):
+    """The template of a page with what its folds need."""
+    return template.replace('</style>', STYLE + '</style>', 1).replace('</body>', SCRIPT + '</body>', 1)
+
+def fold(title, body, level=2, figure='', of=''):
+    """One fold. title, body and figure are HTML, of holds attributes for it, such as an id."""
+    return f'{open_fold(title, level, figure, of)}{body}</div></details>'
+
+def open_fold(title, level=2, figure='', of=''):
+    """The start of a fold, for a page that writes its body piece by piece and ends it with </div></details>."""
+    return f'<details class="fold"{of and " " + of}><summary><h{level}>{title}</h{level}>{f"<b>{figure}</b>" if figure != "" else ""}</summary><div>'
+
+def folds(*parts):
+    """Folds one below the other. Those that are empty are left out."""
+    return '<div class="folds">' + '\n'.join(p for p in parts if p) + '</div>'

@@ -33,6 +33,10 @@ export default {
 
 The panel stays short on purpose: headline, colours, views, and five groups (`details.group`) that are closed when a town opens. A feature lands in a group or under the card by itself, so never add a paragraph, link or button outside them. `tests/test_panel.py` fails when a town shows more than 180 words or 26 choices, or when the colours do not fit on a phone's first screen. In tests, `ready(page)` opens the groups and `ready(page, False)` leaves the page as visitors find it. No street is chosen at first: `tap(page)` presses one.
 
+## A page beside the map
+
+The pages such as `/stops` and `/compare` open with their answer. Notes on method, sources and long lists go in folds, never away: build them with `fold()` and `folds()` of `scripts/page_folds.py`, and pass the template through `into()`, which adds the look, links into a fold and paper. `tests/test_page_folds.py` limits what a page shows on opening. Add a new page to its list.
+
 ## Text on the page
 
 The page is in Greek and English. A new feature puts its texts in a file of its own, `site/text/<feature>.json`, with keys that start with `<feature>.`, so that pull requests made at the same time never meet. A text about one town is in `data/towns/<town>.json`. `site/text.json` holds the older texts and those that features share. No text is in `site/index.html`. HTML asks for it with `data-t="key"`, scripts with `T('key', {n: 3})`. Write both languages, with the same figures. `tests/test_text.py` finds what is missing.

@@ -11,7 +11,8 @@ What a town has is read from its widths, never from a note: a volunteer's tag in
 Why a town is missing comes from "status" in data/inventory/, in plain words. The notes and terms there stay off the page.
 """
 import html, json, os, re, unicodedata
-import town_files
+import page_folds, town_files
+from page_folds import fold, folds
 
 SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 HAVE = ('sidewalk', 'road', 'street', 'planned')      # a municipality stands under the first that it has
@@ -76,7 +77,7 @@ def build(data, page, out):
         json.dump({town_files.municipality_id(m['name']['en']): [m['name']['en'], m['name']['el']] for m in places if m['reason']}, f, ensure_ascii=False, separators=(',', ':'))
     texts = town_files.texts(data, page)
     main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, places, towns, l, day)}</main>\n' for l in ('en', 'el'))
-    with open(f'{page}/coverage.html', encoding='utf8') as f: template = f.read()
+    with open(f'{page}/coverage.html', encoding='utf8') as f: template = page_folds.into(f.read())
     fill = {'TITLE': texts['coverage.title']['en'], 'DESCRIPTION': texts['coverage.lead']['en'], 'SITE': SITE, 'CONTENT': main,
             'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
     with open(f'{out}/coverage.html', 'w', encoding='utf8') as f:
@@ -96,12 +97,13 @@ def content(texts, places, towns, lang, day):
            f'<p>{esc(T("count", here=here, all=len(places), missing=len(places) - here))}</p>',
            f'<label for="find-{lang}">{esc(T("find"))}</label><input id="find-{lang}" type="search" autocomplete="off" spellcheck="false"><p class="none" role="status" data-none="{esc(T("none"))}"></p>']
     def section(k, rows):
-        head = f'<section data-group="{k}"><h3>{esc(T(k))} <span class="n">{len(rows)}</span></h3><p>{esc(T(k + ".text"))}</p>'
-        if k in REASONS: return head + '<ul>' + ''.join(f'<li data-find="{find(m)}">{esc(m["name"][lang])}</li>' for m in rows) + '</ul></section>'
-        if k == 'planned': return head + '<ul>' + ''.join(f'<li data-find="{find(m)}">{", ".join(map(link, m["towns"]))}</li>' for m in rows) + '</ul></section>'
-        return head + '<dl>' + ''.join(f'<div data-find="{find(m)}">' + ''.join(
-            f'<dt>{link(n)}</dt><dd>{esc(towns[n]["coverage"][lang])} <span class="s">{esc(T("has"))} {esc(", ".join(T("has." + h) for h in towns[n]["has"]))}</span></dd>' for n in m['towns']) + '</div>' for m in rows) + '</dl></section>'
+        head, title = f'<p>{esc(T(k + ".text"))}</p>', esc(T(k))
+        whole = lambda body: f'<section data-group="{k}">' + fold(title, head + body, 3, f'<span class="n">{len(rows)}</span>') + '</section>'
+        if k in REASONS: return whole('<ul>' + ''.join(f'<li data-find="{find(m)}">{esc(m["name"][lang])}</li>' for m in rows) + '</ul>')
+        if k == 'planned': return whole('<ul>' + ''.join(f'<li data-find="{find(m)}">{", ".join(map(link, m["towns"]))}</li>' for m in rows) + '</ul>')
+        return whole('<dl>' + ''.join(f'<div data-find="{find(m)}">' + ''.join(
+            f'<dt>{link(n)}</dt><dd>{esc(towns[n]["coverage"][lang])} <span class="s">{esc(T("has"))} {esc(", ".join(T("has." + h) for h in towns[n]["has"]))}</span></dd>' for n in m['towns']) + '</div>' for m in rows) + '</dl>')
     for title, kinds in (('here', HAVE), ('missing', REASONS)):
         out.append(f'<div class="part"><h2>{esc(T(title))}</h2>' + ''.join(section(k, groups[k]) for k in kinds if k in groups) + '</div>')
-    out.append(f'<h2>{esc(T("about"))}</h2><p>{esc(T("scope", all=len(places)))}</p><p>{esc(T("change"))}</p><p class="s">{esc(T("built", day=today))}</p>')
+    out.append(folds(fold(esc(T('about')), f'<p>{esc(T("scope", all=len(places)))}</p><p>{esc(T("change"))}</p><p class="s">{esc(T("built", day=today))}</p>')))
     return '\n'.join(out)

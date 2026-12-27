@@ -80,6 +80,6 @@ def test_visitors_reach_it_from_the_map_and_a_stop_opens_its_street(visit, local
     page = visit(locale=locale, width=width)
     page.click('#g-pages > summary'); page.click('a[data-t="stops.link"]'); page.wait_for_selector('main:visible h1')
     assert title in page.locator('main:visible h1').inner_text() and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    row = page.locator('main:visible section[data-town="athens"] li a').first; name = row.locator('span').inner_text()
+    page.click('main:visible details[data-town="athens"] > summary'); row = page.locator('main:visible details[data-town="athens"] li a').first; name = row.locator('span').inner_text()
     row.click(); page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=name)
     assert page.get_attribute('#town', 'data-town') == 'athens' and page.problems == []

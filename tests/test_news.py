@@ -47,5 +47,7 @@ def test_visitors_reach_it_from_the_map_and_go_on_to_a_town(visit, locale, lang,
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('#lang'); other = {'en': 'el', 'el': 'en'}[lang]
     assert page.inner_text('main:visible h1') == TEXT['news.title'][other]
-    page.click('main:visible a[href="./#lamia"]'); page.wait_for_function("document.getElementById('town').dataset.town === 'lamia'")
+    town = page.locator('main:visible a[href="./#lamia"]')
+    if not town.is_visible(): page.locator('main:visible details', has=page.locator('a[href="./#lamia"]')).locator('summary').click()      # only the newest items are open
+    town.click(); page.wait_for_function("document.getElementById('town').dataset.town === 'lamia'")
     assert not page.problems

@@ -8,10 +8,12 @@ page     instead of towns: the page to open, such as "compare", or "." for the m
 en, el   one or two short sentences for visitors, with the same figures in both languages
 """
 import datetime, email.utils, html, json, os, re, sys
-import town_files
+import page_folds, town_files
+from page_folds import fold
 
 SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 KINDS = ('feature', 'town')
+FIRST = 5      # so many of the newest are open to read. The others wait in folds, by day and kind
 MONTHS = {'en': 'January February March April May June July August September October November December'.split(),
           'el': 'Ιανουαρίου Φεβρουαρίου Μαρτίου Απριλίου Μαΐου Ιουνίου Ιουλίου Αυγούστου Σεπτεμβρίου Οκτωβρίου Νοεμβρίου Δεκεμβρίου'.split()}
 
@@ -42,23 +44,26 @@ def build(data, page, out):
     for lang in ('en', 'el'):
         T = lambda key: texts[key][lang]
         lines = [f'<p><a href="./">{esc(T("open.back"))}</a></p><h1>{esc(T("news.title"))}</h1><p>{esc(T("news.lead"))}</p><p class="s"><a href="news-{lang}.xml">{esc(T("news.feed"))}</a></p>']
+        left = FIRST
         for day in dict.fromkeys(x['day'] for x in items):
             lines.append(f'<h2><time datetime="{day}">{day.day} {MONTHS[lang][day.month - 1]} {day.year}</time></h2>')
             for kind in KINDS:
                 found = [x for x in items if (x['day'], x['kind']) == (day, kind)]
                 if not found: continue
-                lines.append(f'<h3>{esc(T("news." + kind))}</h3><ul>')
+                rows = []
                 for x in found:
                     names = [T(f'area.{t}') for t in x['towns']] if 'towns' in x else [T('news.map' if x['page'] == '.' else 'news.page')]
-                    lines.append(f'<li data-item="{x["id"]}"><p>{esc(x[lang])}</p><p class="s">' + ' '.join(f'<a href="{a}">{esc(n)}</a>' for a, n in zip(links(x), names)) + '</p></li>')
-                lines.append('</ul>')
+                    rows.append(f'<li data-item="{x["id"]}"><p>{esc(x[lang])}</p><p class="s">' + ' '.join(f'<a href="{a}">{esc(n)}</a>' for a, n in zip(links(x), names)) + '</p></li>')
+                first, rest = rows[:left], rows[left:]; left -= len(first)
+                if first: lines.append(f'<h3>{esc(T("news." + kind))}</h3><ul>{"".join(first)}</ul>')
+                if rest: lines.append(fold(esc(T(f'news.{"more." if first else ""}{kind}')), f'<ul>{"".join(rest)}</ul>', 3, len(rest)))
         main += f'<main lang="{lang}"{"" if lang == "en" else " hidden"}>' + '\n'.join(lines) + '</main>\n'
         feed = ''.join(f'<item><title>{esc(x[lang])}</title><link>{SITE}{links(x)[0][1:]}</link><guid isPermaLink="false">{x["id"]}</guid>'
                        f'<pubDate>{email.utils.format_datetime(datetime.datetime.combine(x["day"], datetime.time(), datetime.timezone.utc))}</pubDate></item>\n' for x in items)
         with open(f'{out}/news-{lang}.xml', 'w', encoding='utf8') as f:
             f.write(f'<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>{esc(T("news.title"))}</title><link>{SITE}/news</link>'
                     f'<description>{esc(T("news.lead"))}</description><language>{lang}</language>\n{feed}</channel></rss>\n')
-    with open(f'{page}/news.html', encoding='utf8') as f: template = f.read()
+    with open(f'{page}/news.html', encoding='utf8') as f: template = page_folds.into(f.read())
     fill = {'TITLE': texts['news.title']['en'], 'DESCRIPTION': texts['news.lead']['en'], 'SITE': SITE, 'CONTENT': main, 'FEED_EN': texts['news.title']['en'], 'FEED_EL': texts['news.title']['el'],
             'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
     with open(f'{out}/news.html', 'w', encoding='utf8') as f:
