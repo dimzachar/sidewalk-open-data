@@ -420,6 +420,14 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 
 **A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.
 
+**A round walk.** "Round walk", beside "To a place", suggests a walk of about 20, 30 or 45 minutes that comes back to its start. `site/round.js` looks for it and is fetched when a visitor first asks. The start is typed, picked on the map, or taken from the street or neighbourhood that is open.
+
+- From the start it works out the best ways to the junctions around it, and joins two of them into a triangle. A street that was already used costs more, so the way back is another one. Up to 36 triangles are compared.
+- A metre of narrow sidewalk counts as two, and a metre with no sidewalk, of steps or unknown as three. "Leave out steps" and the other choices hold here too. A width class that has 1.5 m inside it, such as Athens' 1 to 2 m, is named apart and never counts as wide.
+- A walk is shown only when at least half of it is known to have 1.5 m or more on one side or to be a pedestrian street, at most 15% is walked twice, and its length is within 15% of the time asked for. Otherwise the page says what is missing. These limits are choices of this map.
+- The time counts 1.2 m a second, for which pedestrian signals in the USA were typically timed in 2004 (Federal Highway Administration, FHWA-HRT-04-103). It is no measured average.
+- Its link has six numbers under `route`, the start and two junctions of the walk, and `twenty`, `thirty` or `forty-five` among the choices. The same walk is worked out again from them. The page says beside the link that it holds the start.
+
 **Athens and Chania** also have ramps. There a route follows one side of each street, goes round corners freely, and changes sides only by crossing at a junction. `scripts/build_walk.py` finds what the source says about crossing at each end of each stretch: the ramps of the crossing in Athens, the rating of the ramps on both sides in Chania. The worse record counts where two differ, and no record means unknown. A crossing of Athens that is level with the street or at a pedestrian street needs no ramp by the survey's legend, so it counts as `level` and adds nothing.
 
 - In the second route each crossing counts as 10 m. With "Avoid crossings without ramps" on, it counts as 150 m more without a ramp or with one rated not adequate, 100 m with a ramp at one end only, and 75 m when unknown. These numbers are choices of this map too.

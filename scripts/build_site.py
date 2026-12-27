@@ -71,7 +71,7 @@ def alone(starts,part='',script=None):
     """The texts of a part: those it asks for by data-t and those that start so, except what the rest of the page asks for. script is the file that is fetched with the part."""
     rest=page+''.join(x['html'] for x in about.values())+''.join(open(f'{PAGE}/{f}',encoding='utf8').read() for f in os.listdir(PAGE) if f.endswith('.js') and f!=script)
     return {k:v for k,v in T.items() if (k.startswith(starts) or f'"{k}"' in part) and f'"{k}"' not in rest and (f"'{k}'" not in rest or k.startswith('pub.'))}
-fetched={'later-walk':{'html':parts['walk'],'text':alone('route.',parts['walk'],'route.js')},'about-crete':{'about':'crete','html':parts['crete'],'text':alone('pub.',parts['crete'])},'later-picture':{'text':alone('sharing.',script='picture.js')}}
+fetched={'later-walk':{'html':parts['walk'],'text':alone(('route.','round.'),parts['walk'],'route.js')},'about-crete':{'about':'crete','html':parts['crete'],'text':alone('pub.',parts['crete'])},'later-picture':{'text':alone('sharing.',script='picture.js')}}
 for n,x in fetched.items():save(n+'.json',x)
 head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
 script=re.sub(r'(?m)^ *//.*\n','',script)      # without the lines that only explain it, because every visitor downloads it
