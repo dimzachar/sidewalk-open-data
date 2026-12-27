@@ -30,6 +30,7 @@ def test_the_build_finds_a_feature_by_its_file(folder):
 
 @pytest.mark.parametrize('first, says', [
     ('/* probe */', 'does not say in its first line'), ('// probe', 'does not say in its first line'), ('// {"on": ["map"]}', 'does not know'), ('// {"on": "town"}', 'does not know'), ('// {"on": ["town"], "vew": "walk"}', 'does not know'),
+    ('// {"on": ["town"], "needs": "narrow"}', 'only under a street'), ('// {"on": ["street"], "needs": "wide"}', 'only under a street'),
     ('// {"on": ["town"], "view": "wlak"}', 'the view wlak'), ('// {"on": ["town"], "towns": ["atlantis"]}', 'not on the map')])
 def test_a_mistake_in_the_first_line_stops_the_build(folder, first, says):
     (folder / 'features/probe.js').write_text(first + '\n', encoding='utf8')

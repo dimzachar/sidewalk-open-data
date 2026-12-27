@@ -1,0 +1,110 @@
+""""Write to the municipality": the figures in the text are worked out again here, from the data, for every street of some towns that gets one."""
+from collections import defaultdict
+import json, math, re
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+import pytest
+from shapely.geometry import LineString
+import town_files
+from conftest import choose, find
+from test_ends import divided
+from test_map import ready
+from test_whole_street import GAP, in_class, side
+
+ROOT = Path(__file__).parent.parent
+TOWNS = town_files.towns(ROOT / 'data')
+load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+SOURCES = load('published_widths.json')['sources']
+BOX = '#feature-street-ask-town'
+
+def tight(c): return c == 'none' or c[0] not in '>≥' and float(c.lstrip('<≤').split('-')[-1]) <= 1.5
+
+def expected(town, district=None):
+    """For each stretch that gets a text: (metres without a sidewalk, metres 1.5 m wide or less, metres not read), each side by itself. None where all of it is the middle of a road."""
+    t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; by, out = defaultdict(list), {}
+    for f in load(t.get('file', 'segments') + '.geojson')['features']:
+        p = f['properties']; name = p.get('street_name') or names.get(p['id'])
+        if name and p['settlement'] == town and district in (None, p.get('district')): by[name].append((p, f['geometry']['coordinates']))
+    for all in by.values():
+        k = math.cos(math.radians(all[0][1][0][1])) * 111320; flat = [LineString([(x * k, y * 110950) for x, y in line]) for _, line in all]; left = set(range(len(all)))
+        while left:
+            street = [left.pop()]
+            for a in street:
+                for b in [b for b in left if flat[a].distance(flat[b]) <= GAP]: left.discard(b); street.append(b)
+            missing = thin = blank = 0; has = []
+            for i in street:
+                p, line = all[i]
+                if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): continue
+                v = [side(p, 'left'), side(p, 'right')]
+                if not any(v) and p.get('survey_sidewalk_narrower_m') is not None: said = v = [in_class(p['survey_sidewalk_narrower_m']), in_class(p['survey_sidewalk_wider_m'])]
+                else: said = [c for s, c in zip(('left', 'right'), v) if not (c in (None, 'none') and divided(line, s, [all[o][1] for o in street if o != i]))]
+                if any(c and tight(c) for c in v): has.append(p['id'])
+                m = p['length_m']; missing += m * said.count('none'); blank += m * said.count(None); thin += m * sum(bool(c) and c != 'none' and tight(c) for c in said)
+            for i in has: out[i] = [round(missing), round(thin), round(blank)] if missing or thin else None
+    return out
+
+# the feature, called for every stretch under which the page offers it, with the tools that the page hands it
+EVERY = '''async ([file, part]) => {
+  const { default: feature } = await import('./features/ask-town.js'), town = document.getElementById('town').dataset.town, out = {};
+  Object.assign(TEXT, await (await fetch('features/ask-town.json')).json());
+  const rows = Data.unpack(await (await fetch(file + '.json')).json()).filter(p => p.settlement === town), tight = c => c === 'none' || !'>≥'.includes(c[0]) && +c.replace(/^[<≤]/, '').split('-').at(-1) <= 1.5;
+  if (window.names) for (const p of rows) p.street_name = names[p.id];
+  for (const p of rows) {
+    if (!p.street_name || tools.onFoot(p) || ['pedestrian', 'steps'].includes(p.road_class) || !(tools.sides(p).some(c => c && tight(c)) || p.survey_sidewalk_narrower_m < 1.5)) continue;
+    const box = document.createElement('div'); await feature.street(box, { ...tools, tight, town, part, rows, street: p }); out[p.id] = box.querySelector('textarea')?.value ?? null;
+  }
+  return out; }'''
+
+def number(text, line): m = re.search(rf'^- {line}: (\d+) μ\.$', text, re.M); return int(m[1]) if m else 0
+
+@pytest.mark.parametrize('town, district', [('agios-nikolaos', None), ('athens', '1'), ('piraeus', None), ('larissa', None), ('thessaloniki', None), ('chania', None), ('lamia', None), ('chalandri', None), ('eleousa', None)])
+def test_every_text_says_what_the_data_gives(visit, town, district):
+    page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
+    page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
+    page.goto('about:blank'); page.goto(f'{page.site}#{town}' + (f'-{district}' if district else '')); ready(page); t = TOWNS[town]
+    if 'names' in t: page.evaluate("async f => { window.names = await (await fetch(f + '.json')).json(); }", t['names'])
+    got, want = page.evaluate(EVERY, [t.get('file', 'segments') + (f'-{district}' if district else ''), district]), expected(town, district)
+    assert got.keys() == want.keys() and any(want.values())
+    for i, text in got.items():
+        if want[i] is None: assert text is None; continue
+        said = [number(text, line) for line in ('χωρίς πεζοδρόμιο', 'πεζοδρόμιο με πλάτος έως 1,5 μ\\.', 'άγνωστο πλάτος')]
+        assert all(abs(a - b) <= 1 for a, b in zip(said, want[i])), (i, said, want[i])
+        assert not re.search(r'undefined|NaN|null|[{}<>]', text), text
+        assert re.search(r'^Πηγή για τα πλάτη: .+ \(.*(\d{4}|ημερομηνία).*\), https?://\S+$', text, re.M), text       # a source, when it is from or that it does not say, and where to read it
+        assert ('δεν μετρήθηκαν επί τόπου' in text) == (t.get('walk_classes') == 'outline')
+        assert 'Ο δρόμος μπορεί να έχει αλλάξει' in text and f'/{town}?street=' in text
+    assert not page.problems
+
+def opened(page, street):
+    find(page, street); page.click(f'{BOX} summary'); page.wait_for_selector('#ask-body'); return page.input_value('#ask-body')
+
+def test_a_study_of_one_street_is_named_as_its_source(visit):
+    text = opened(ready(visit()), 'Νικολάου Πλαστήρα'); assert SOURCES['plastira']['title_el'] + ' (01/2021)' in text and SOURCES['plastira']['url'] in text
+
+def test_the_visitor_copies_or_mails_the_text_and_the_page_sends_nothing(visit):
+    page = visit(); page.context.grant_permissions(['clipboard-read', 'clipboard-write']); ready(page); text = opened(page, 'Νικολάου Πλαστήρα'); asked = []
+    assert text.startswith('Προς τον Δήμο,') and page.get_attribute('#ask-body', 'lang') == 'el'
+    page.locator(f'{BOX} details summary').click(); assert 'Source of the widths: ' in page.inner_text('#ask-english') and 'To the municipality,' in page.inner_text('#ask-english')
+    page.on('request', lambda r: asked.append(r.url))
+    page.fill('#ask-body', text + '\nΜαρία & Νίκος'); page.click('#ask-copy'); page.wait_for_function("document.getElementById('ask-msg').textContent === 'Copied.'")
+    assert page.evaluate('navigator.clipboard.readText()').replace('\r', '') == text + '\nΜαρία & Νίκος'
+    page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#ask-mail'); mail = urlparse(page.get_attribute('#ask-mail', 'href')); q = parse_qs(mail.query)
+    assert mail.scheme == 'mailto' and not mail.path and q['body'][0].replace('\r\n', '\n') == text + '\nΜαρία & Νίκος' and 'Πλαστήρα' in q['subject'][0]
+    assert not asked and not page.problems
+
+def test_it_is_offered_only_under_a_street_with_a_narrow_or_missing_sidewalk(visit):
+    page = ready(visit()); want = expected('agios-nikolaos'); by = defaultdict(list)
+    for f in load('segments.geojson')['features']:
+        p = f['properties']
+        if p['settlement'] == 'agios-nikolaos' and p['street_name']: by[p['street_name']].append(p)
+    fine = next(n for n, v in by.items() if not any(p['id'] in want for p in v) and all(side(p, s) for p in v for s in ('left', 'right')))
+    planned = next(n for n, v in by.items() if all(p['city_plan_street_width_m'] and not side(p, 'left') and not side(p, 'right') for p in v))
+    for name in (fine, planned):
+        find(page, name); assert page.locator('#feature-street-compare-street').is_visible() and page.locator(BOX).is_hidden(), name
+    find(page, 'Νικολάου Πλαστήρα'); assert page.locator(BOX).is_visible() and page.locator(BOX).get_attribute('open') is None
+    choose(page, 'heraklion'); page.wait_for_function("location.hash === '#heraklion'"); assert page.locator(BOX).is_hidden() and not page.problems
+
+def test_it_fits_on_a_phone_in_greek(visit):
+    page = ready(visit(width=320, height=700, locale='el-GR')); opened(page, 'Νικολάου Πλαστήρα')
+    assert page.locator('#ask-english').count() == 0
+    page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 320 and not page.problems
