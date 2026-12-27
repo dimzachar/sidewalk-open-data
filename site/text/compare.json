@@ -1,5 +1,5 @@
 {
- "compare.link": {"en": "Compare towns by sidewalk width", "el": "Σύγκριση πόλεων ως προς το πλάτος των πεζοδρομίων"},
+ "compare.link": {"en": "Compare towns", "el": "Σύγκριση πόλεων"},
  "compare.title": {"en": "Sidewalks too narrow: Greek towns compared", "el": "Πολύ στενά πεζοδρόμια: σύγκριση ελληνικών πόλεων"},
  "compare.lead": {"en": "How much of each town has no sidewalk, or a narrow one. Only towns that were measured in the same way are ranked together.", "el": "Σε πόσο μέρος κάθε πόλης δεν υπάρχει πεζοδρόμιο ή είναι στενό. Κατατάσσονται μαζί μόνο πόλεις που μετρήθηκαν με τον ίδιο τρόπο."},
  "compare.count": {"en": "{n} of the {all} towns on the map can be compared fairly today. The others are listed below, each with the reason.", "el": "Από τις {all} πόλεις του χάρτη, δίκαια μπορούν να συγκριθούν σήμερα οι {n}. Οι άλλες αναφέρονται πιο κάτω, καθεμία με τον λόγο."},
