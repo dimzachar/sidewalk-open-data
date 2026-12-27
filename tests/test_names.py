@@ -72,3 +72,15 @@ def test_the_way_of_a_walking_route_is_in_latin_letters(visit):
     for box, name in (('#wk-from', 'Εργατικής Εστίας'), ('#wk-to', 'Πλαστήρα')): page.fill(box, name); page.press(box, 'Enter')
     page.locator('#wk-out').wait_for(); way = page.locator('#wk-list b').all_inner_texts()
     assert 'Ergatikis Estias' in way and all(n.isascii() for n in way) and not page.problems
+
+def test_the_boxes_of_the_walking_route_offer_latin_names_and_take_both_spellings(visit):
+    page = ready(visit()); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
+    offered = lambda: page.evaluate("[...document.querySelectorAll('#wk-names option')].map(o => o.value)")
+    english = offered(); assert 'Ergatikis Estias' in english and not any('Α' <= c <= 'ώ' for n in english for c in n)
+    def ways(*ends):
+        for box, name in zip(('#wk-from', '#wk-to'), ends): page.fill(box, name); page.press(box, 'Enter')
+        page.locator('#wk-out').wait_for(); found = [page.input_value('#wk-from'), page.input_value('#wk-to'), page.inner_text('#wk-tab')]
+        page.click('#wk-clear'); return found
+    want = ways('Εργατικής Εστίας', 'Λατούς'); assert want[:2] == ['Ergatikis Estias', 'Latous']
+    assert ways('Ergatikis Estias', 'Latous') == want and ways('ergatikis', 'latous')[0] == want[0]
+    page.click('#lang'); assert 'Εργατικής Εστίας' in offered() and ways('Ergatikis Estias', 'Λατούς')[:2] == ['Εργατικής Εστίας', 'Λατούς'] and not page.problems
