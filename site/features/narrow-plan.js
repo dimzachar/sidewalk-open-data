@@ -9,7 +9,7 @@ let all = false, place, shaded, weight;
 
 export default {
   town(box, app) {
-    const { town, rows, onFoot, open, map, marks, thick, T, num, spell } = app;
+    const { town, rows, onFoot, open, map, marks, thick, keep, T, num, spell } = app;
     if (place !== (place = town)) all = false;
     const read = rows.filter(p => width(p) && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class)), found = read.filter(p => width(p) < NARROW);
     const by = new Map(), km = r => num(metres(r) / 1000, 1);
@@ -27,6 +27,7 @@ export default {
     box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(longest(shown[i].on), 1)));
     const button = box.querySelector('.more');
     if (button) button.onclick = () => { all = !all; marks.clearLayers(); this.town(box, app); box.querySelector('.more').focus(); };
+    if (button && all) keep(button, streets.length, 'narrow-plan', () => streets.map((o, i) => ({ name: o.name, p: longest(o.on), html: row(o, i) })));
 
     // shaded from below, so that the colours of the planned widths stay as they are
     if (!map.getPane('narrow-plan')) {
