@@ -91,8 +91,10 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 #map:focus-visible{outline-offset:-3px}#map:focus-visible::after{content:"";position:absolute;z-index:900;top:50%;left:50%;width:34px;height:34px;margin:-17px;border:3px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px var(--land),inset 0 0 0 2px var(--land);pointer-events:none}
 #map-help{display:none}#map:focus-visible~#map-help{display:block;position:absolute;z-index:1;top:10px;left:56px;right:10px;margin:0;padding:8px 12px;background:var(--land);border:1px solid var(--ink);border-radius:4px}
 #g-pages a{padding-block:3px}.group .group{border-width:0 0 1px}html:not(.start) .group .group>summary{min-height:44px;font-size:16px;text-decoration:underline}
+/* the card of a street: the answer, and two groups */
+#fits{margin:4px 0 0}#card .group>summary{min-height:48px;font-size:16px;text-decoration:none}#card .group:first-of-type{margin-top:16px}#card{padding-bottom:0}#card .group:last-child{border-bottom:0}#card .rep{margin-top:4px}
 /* a tool that colours the map has its own key */
-#features-area:has(.find:not([hidden])){border-top:2px solid var(--ink);margin:10px 0 22px}#features-map .find{border:0}#features-map .find>summary,#keys:has(+#features-map .find[open]){display:none}#features-map .find>div{padding-top:8px}.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.group .group:last-child{border-bottom:0!important}#legal{margin:12px 0 0}#legal a{display:inline-flex;align-items:center;min-height:44px}#wk-sum{margin-top:14px}:is(#wk-sum,.pick+.s,#near-msg):empty{margin:0}
+#features-area:has(.find:not([hidden])){border-top:2px solid var(--ink);margin:10px 0 22px}#features-map .find{border:0}#features-map .find>summary,#keys:has(+#features-map .find[open]){display:none}#features-map .find>div{padding-top:8px}.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.group .group:last-child{border-bottom:0!important}#legal{margin:12px 0 0}#legal a{display:inline-flex;align-items:center;min-height:44px}#wk-sum{margin-top:14px}#wk-opts{margin-top:0}#walk .f{margin-top:12px}#wk-out>.un{margin:12px 0}:is(#wk-sum,.pick+.s,#near-msg):empty{margin:0}
 @media(max-width:680px){html:not(.start) aside :is(a,button,input,select,textarea,summary){scroll-margin-top:calc(42vh + 12px)}}
 @media(forced-colors:active){:is(#map,.k i,.dot,.mark,.x>div,.wk-key,.find-key,.way){forced-color-adjust:none}button:not(.k)[aria-pressed=true],#town-list li[aria-selected=true]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}}
 </style></head><body><main>
@@ -104,7 +106,7 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 <div id="ways"><span id="near"><button id="near-go" aria-describedby="near-private" data-t="near.go"></button></span><button id="town-map" aria-expanded="false" aria-controls="greece" data-t="town.map"></button><button id="lang" data-t="language.other"></button></div>
 <p id="near-private" class="s" data-t="near.private"></p><p id="near-msg" class="s" role="status"></p>
 <section id="card"></section>
-<div id="features-street"></div>
+<div hidden><div id="features-act"></div><div id="features-street"></div></div>
 <div id="features-area"></div>
 <div id="parts" hidden><label for="part" data-t="part"></label><select id="part"></select></div>
 <h1 id="ttl" tabindex="-1" data-t="start.title"></h1>
@@ -141,23 +143,23 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 <details class="find" id="find-unread" data-view="walk" data-streets><summary><span data-t="unread.title"></span><b class="n"></b></summary><div></div></details>
 </div></details></section>
 <details class="group" id="walk"><summary data-t="route.title"></summary><!-- later walk -->
-<p><span data-t="route.intro"></span> <span id="wk-dashed" data-t="route.dashed"></span></p>
 <div class="seg two" role="group" data-t-aria-label="round.kind"><button id="wk-there" aria-pressed="true" data-t="round.there"></button><button id="wk-round" aria-pressed="false" data-t="round.round"></button></div>
 <label class="f" for="wk-from" data-t="route.from"></label><div class="wk-end"><input id="wk-from" list="wk-names" data-t-placeholder="route.example" autocomplete="off"><button id="wk-pick-from" aria-pressed="false" data-t="route.pick" data-t-aria-label="route.pick_from"></button></div>
 <div id="wk-end"><label class="f" for="wk-to" data-t="route.to"></label><div class="wk-end"><input id="wk-to" list="wk-names" data-t-placeholder="route.example" autocomplete="off"><button id="wk-pick-to" aria-pressed="false" data-t="route.pick" data-t-aria-label="route.pick_to"></button></div>
 <div id="wk-school" hidden><label class="f" for="wk-near" data-t="route.school"></label><select id="wk-near" disabled></select></div></div><datalist id="wk-names"></datalist>
 <div id="wk-long" class="seg" role="group" data-t-aria-label="round.time" hidden><button data-time="twenty" aria-pressed="false" data-t="round.20"></button><button data-time="thirty" aria-pressed="true" data-t="round.30"></button><button data-time="forty-five" aria-pressed="false" data-t="round.45"></button></div>
 <p id="wk-msg" class="s" role="status" style="margin-top:10px"></p>
-<div class="b tg" role="group" data-t-aria-label="route.choices"><button id="wk-unknown" aria-pressed="true" data-t="route.avoid_unknown"></button><button id="wk-steps" aria-pressed="false" data-t="route.no_steps"></button><button id="wk-ramps" aria-pressed="false" hidden></button><button id="wk-clear" data-t="route.clear"></button></div>
+<details class="rest" id="wk-opts"><summary><span data-t="route.choices"></span></summary><div class="b tg" role="group" data-t-aria-label="route.choices"><button id="wk-unknown" aria-pressed="true" data-t="route.avoid_unknown"></button><button id="wk-steps" aria-pressed="false" data-t="route.no_steps"></button><button id="wk-ramps" aria-pressed="false" hidden></button></div></details>
 <p id="wk-wheels" class="s" style="margin-top:10px" hidden></p>
+<button id="wk-clear" class="share" data-t="route.clear" hidden></button>
 <p id="wk-sum" role="status"></p>
-<div id="wk-out" hidden><button id="wk-go" class="share" data-t="follow.go" hidden></button><p id="wk-go-note" class="s" data-t="follow.go_note" hidden></p><button id="wk-another" class="share" data-t="round.another" hidden></button><p id="wk-note" class="s"></p>
-<div class="un" data-t="route.limits"></div>
-<table id="wk-tab"></table>
+<div id="wk-out" hidden>
 <div id="wk-which" class="seg two" role="group" data-t-aria-label="route.shown"><button id="wk-more" aria-pressed="true" data-t="route.more"></button><button id="wk-short" aria-pressed="false" data-t="route.short"></button></div>
-<button class="share" id="wk-share" aria-expanded="false" aria-controls="wk-way" data-t="route.link"></button><div id="wk-way" hidden></div>
-<ol id="wk-list" data-t-aria-label="route.streets"></ol></div>
-<details class="rest"><summary data-t="route.how"></summary><p class="s"><span id="wk-how-routes" data-t="route.method"></span><span id="wk-how-round" data-t="round.method" hidden></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span> <span id="wk-links" data-t="route.method_links" hidden></span></p></details><!-- /later --><p id="wk-load" class="s" role="status"></p></details>
+<div class="b"><button id="wk-go" data-t="follow.go" hidden></button><button id="wk-another" data-t="round.another" hidden></button><button id="wk-share" aria-expanded="false" aria-controls="wk-way" data-t="route.link"></button></div><p id="wk-go-note" class="s" data-t="follow.go_note" hidden></p><div id="wk-way" hidden></div>
+<div class="un" data-t="route.limits"></div><p id="wk-note" class="s"></p>
+<table id="wk-tab"></table>
+<details class="rest" id="wk-streets"><summary data-t="route.streets"></summary><ol id="wk-list" data-t-aria-label="route.streets"></ol></details></div>
+<details class="rest" id="wk-method"><summary data-t="route.how"></summary><p class="s"><span data-t="route.intro"></span> <span id="wk-dashed" data-t="route.dashed"></span></p><p class="s"><span id="wk-how-routes" data-t="route.method"></span><span id="wk-how-round" data-t="round.method" hidden></span> <span id="wk-how"></span> <span id="wk-only" data-t="route.method_mapped"></span> <span id="wk-links" data-t="route.method_links" hidden></span></p></details><!-- /later --><p id="wk-load" class="s" role="status"></p></details>
 <details class="group" id="g-town"><summary data-t="panel.town"></summary><div><div id="features-town"></div><details id="sum"><summary data-t="sum.title"></summary><div id="sum-text"></div><div class="b"><button id="sum-print" data-t="sum.print"></button><button id="sum-all" data-t="sum.print_all" hidden></button></div><p id="sum-msg" class="s" role="status" style="margin-top:10px"></p></details>
 <details class="group" id="g-sources"><summary data-t="panel.sources"></summary><div id="sources">
 <h2 data-t="take.title"></h2><div class="b"><a class="bt" id="csv" href="segments.csv" download="agios-nikolaos-widths.csv" data-t="take.csv"></a><a class="bt" id="geo" href="segments.geojson" download="agios-nikolaos-widths.geojson" data-t="take.geojson"></a></div>
@@ -232,6 +234,7 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="problems.js"></script>
 <script src="features.js"></script>
 <script src="folds.js"></script>
+<script src="fit.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const W=['none','<1.0','1.0-1.5','1.5-2.1','2.1-3.0','>3.0'],m=w=>T('m',{w}),nice=c=>c==null?T('width.unclear'):c==='none'?T('width.none'):c[0]=='<'?T('width.under',{w:num(+c.slice(1),1)}):c[0]=='>'?T('width.over',{w:num(+c.slice(1),c.length>4?2:1)}):c[0]=='≥'?T('width.from',{w:num(+c.slice(1),1)}):c[0]=='≤'?T('width.up_to',{w:num(+c.slice(1),1)}):m(c.split('-').map(v=>num(v)).join('–'));
@@ -355,20 +358,25 @@ $('card').addEventListener('submit',async e=>{e.preventDefault();const f=e.targe
 $('skip').onclick=e=>{e.preventDefault();$('town').focus()};
 // a street was opened: a keyboard and a screen reader go on from its name
 const meet=()=>{$('card').scrollIntoView();$('card').querySelector('h3').focus({preventScroll:true})};
-let go=()=>{},numbers=()=>{},touched,features,problems,you,inFull=false,named=null; // you: the mark of the visitor or of a place that was looked up, see pinned. named: what holds for the whole of a street that was looked up by its name, see whole-street.js. inFull: the visitor opened everything about a street, so the next street is shown the same way
-$('card').addEventListener('toggle',e=>{if(e.target.className=='rest')inFull=e.target.open},true);
-function show(p,fly){const f=p===sel&&$('card').querySelector('form'),typed=f&&f.part?[f.part.value,f.width.value,f.note.value,f.parentNode.open]:null; // the same street again keeps what the visitor wrote
+let go=()=>{},numbers=()=>{},touched,features,problems,you,full={},acts=$('features-act'),mores=$('features-street'),named=null; // you: the mark of the visitor or of a place that was looked up, see pinned. named: what holds for the whole of a street that was looked up by its name, see whole-street.js. full: the groups of the card that the visitor opened, so the next street is shown the same way
+$('card').addEventListener('toggle',e=>{if(e.target.id in{'street-act':1,'street-more':1})full[e.target.id]=e.target.open},true);
+function show(p,fly){const at=document.activeElement,f=p===sel&&$('card').querySelector('form'),typed=f&&f.part?[f.part.value,f.width.value,f.note.value,f.parentNode.open]:null; // the same street again keeps what the visitor wrote
  sel=p;if(p.settlement!==area)go(p.settlement,1);const g=p.estimated_frontage_gap_median_m;
  const conflict=g&&p.osm_width_m>g?`<div class="un">${T('gap.conflict')}</div>`:'';
  const ok=!outlined(p)&&!p.survey_road_width_min_m&&walks(p).every(Boolean)&&walks(p).every(x=>['none','<0.8','<1.0','1.0-1.5','<1.5','≤0.6','0.65-1.5'].includes(x))?`<p>${town(p.settlement).surveyed=='map'?T('survey.neither_map'):town(p.settlement).walk_classes=='exact'?T('survey.neither_exact'):town(p.settlement).surveyed=='undated'?T('survey.neither_undated'):T('survey.neither',{year:town(p.settlement).surveyed.slice(0,4)})}</p>`:'';
  const now=cross(p,'existing'),law=city(p),later=cross(p,'planned'),first=survey(p)+now+(['plan','road','src'].includes(mode)||!(survey(p)+now)?law:'')||later; // what the map shows comes first
- const rest=[law,later].filter(x=>!first.includes(x)).join('')
+ const kind=[m(Math.round(p.length_m)),p.road_class&&T('class.'+p.road_class),p.oneway&&T('card.oneway'),p.lanes&&T(p.lanes=='1'?'card.lane':'card.lanes',{n:esc(p.lanes)}),p.surface&&T('surface.'+p.surface)].filter(Boolean).join(', ');
+ const fits=walked(p)&&sees(p.settlement,'walk')&&Fit.card(p,.9),group=(id,key,inside)=>`<details class="group" id="${id}"${full[id]?' open':''}><summary>${T(key)}</summary><div>${inside}</div></details>`;
+ const rest=ok+`<dl><dt>${T('panel.stretch')}</dt><dd>${kind}</dd><dt>${T('clear')}</dt><dd>${T(left(p).some(w=>w!=null)?'clear.obstacles':'clear.none')}</dd></dl>`+[law,later].filter(x=>!first.includes(x)).join('')
  +(p.osm_width_m||g?`<dl>${p.osm_width_m?`<dt>${T('osm')}</dt><dd>${T('osm.width',{w:p.osm_width_m})}</dd>`:''}${g?`<dt>${T('gap')}</dt><dd>${T('gap.width',{w:g,least:p.estimated_frontage_gap_narrowest_m,n:p.estimate_transects})}</dd>`:''}</dl>`:'')+conflict
  +`<dl><dt>${T('confidence')}</dt><dd>${T('confidence.'+(p.confidence||'none'))}</dd>${p.osm_way?`<dt>${T('osm.line')}</dt><dd><a href="https://www.openstreetmap.org/way/${esc(p.osm_way)}">OpenStreetMap</a>${p.osm_last_edit?', '+T('osm.edited',{date:esc(p.osm_last_edit)}):''}</dd>`:''}</dl>${can('summary')?`<button id="street-print" style="margin-top:14px">${T(p.street_name?'paper.print':'paper.print_one')}</button>`:''}`;
- $('card').innerHTML=`<div class="top"><h3 tabindex="-1"${lang!='el'&&/[Ͱ-Ͽ]/.test(p.street_name)?' lang="el"':''}>${road(p)}</h3><button id="street-close" aria-label="${T('panel.close')}">×</button></div><p class="s">${inLatin(p.street_name)&&`<b>${inLatin(p.street_name)}</b>${named?.on.has(p)?'':'<br>'}`}${named?.on.has(p)?`</p><p id="named"${named.same?' data-same':''}>${named.says(part,p)}</p><p class="s">`:''}${[p.road_class&&T('class.'+p.road_class),T('card.stretch',{n:Math.round(p.length_m)}),p.oneway&&T('card.oneway'),p.lanes&&T(p.lanes=='1'?'card.lane':'card.lanes',{n:esc(p.lanes)}),p.surface&&T('surface.'+p.surface)].filter(Boolean).join(', ')}</p>`
- +why(p)+found(p)+ok+first
+ $('card').innerHTML=`<div class="top"><h3 tabindex="-1"${lang!='el'&&/[Ͱ-Ͽ]/.test(p.street_name)?' lang="el"':''}>${road(p)}</h3><button id="street-close" aria-label="${T('panel.close')}">×</button></div><p class="s">${inLatin(p.street_name)&&`<b>${inLatin(p.street_name)}</b>${named?.on.has(p)?'':', '}`}${named?.on.has(p)?`</p><p id="named"${named.same?' data-same':''}>${named.says(part,p)}</p>`:T('card.stretch',{n:Math.round(p.length_m)})+'</p>'}`
+ +(fits?`<p id="fits">${T('fit.'+fits)}${fits=='none'?'':` ${T(left(p).some(w=>w!=null)?'fit.note_obstacles':'fit.note',{w:num(.9,1)})}`}</p>`:'')
  +(p.best_evidence=='unknown'?`<div class="un">${(town(p.settlement).partly?T('card.not_held'):T('card.nothing'))}</div>`:'')
- +`<dl><dt>${T('clear')}</dt><dd>${T(left(p).some(w=>w!=null)?'clear.obstacles':'clear.none')}</dd></dl><details class="rest"${inFull?' open':''}><summary>${T('panel.details')}</summary><div>${rest}</div></details>${Share.button(T)}`+report(p);
+ +why(p)+found(p)+first
+ +group('street-act','panel.act',Share.button(T)+report(p))+group('street-more','panel.details',rest);
+ // the features keep their fold-outs from street to street, so they are moved and not written again
+ $('street-act').lastChild.prepend(acts);$('street-more').lastChild.prepend(mores);if($('card').contains(at))at.focus({preventScroll:true});
  if(typed){const f=$('card').querySelector('form');[f.part.value,f.width.value,f.note.value,f.parentNode.open]=typed}
  // a street opened by its name is shown whole and stays marked until another street is chosen
  const all=fly?fly===2?[p]:segs.map(s=>s.p).filter(o=>o.street_name===p.street_name&&o.settlement===p.settlement):[];

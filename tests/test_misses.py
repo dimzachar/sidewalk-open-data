@@ -59,7 +59,7 @@ def test_a_route_that_no_street_allows_is_counted(counting):
     page = counting(); page.click('#walk summary')
     for box, name in zip(('#wk-from', '#wk-to'), APART): page.fill(box, name); page.press(box, 'Enter')
     assert counted(page) == [{'kind': 'route', 'place': 'agios-nikolaos'}], page.inner_text('#wk-msg')
-    page.click('#wk-steps'); page.click('#wk-steps'); page.wait_for_timeout(300)
+    page.click('#wk-opts > summary'); page.click('#wk-steps'); page.click('#wk-steps'); page.wait_for_timeout(300)
     assert len(page.sent) == 1
 
 def test_the_site_adds_the_totals_up(visit, site):

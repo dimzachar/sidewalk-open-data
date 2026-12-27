@@ -1,0 +1,8 @@
+{
+ "fit.fits": {"en": "<b>Wide enough for a wheelchair</b> on at least one side.", "el": "<b>Αρκετά φαρδύ για αμαξίδιο</b> τουλάχιστον στη μία πλευρά."},
+ "fit.narrow": {"en": "<b>Too narrow for a wheelchair</b> on both sides.", "el": "<b>Πολύ στενό για αμαξίδιο</b> και στις δύο πλευρές."},
+ "fit.none": {"en": "<b>No sidewalk</b> on either side.", "el": "<b>Χωρίς πεζοδρόμιο</b> και στις δύο πλευρές."},
+ "fit.unknown": {"en": "<b>Can’t tell if a wheelchair fits.</b>", "el": "<b>Δεν ξέρουμε αν χωράει αμαξίδιο.</b>"},
+ "fit.note": {"en": "It needs {w} m. Poles, trees and parked vehicles are not counted.", "el": "Χρειάζεται {w} μ. Στύλοι, δέντρα και σταθμευμένα οχήματα δεν υπολογίζονται."},
+ "fit.note_obstacles": {"en": "It needs {w} m, also at the obstacles that were measured. Others are not counted.", "el": "Χρειάζεται {w} μ., και στα εμπόδια που μετρήθηκαν. Άλλα δεν υπολογίζονται."}
+}

@@ -157,7 +157,7 @@ def test_routes_in_athens_are_the_shortest_and_the_choices_do_what_they_say(visi
 def ask(page, a, b):
     page.click('#walk summary')
     for box, name in (('#wk-from', a), ('#wk-to', b)): page.fill(box, name); page.press(box, 'Enter')
-    page.locator('#wk-out').wait_for()
+    page.locator('#wk-out').wait_for(); page.evaluate("document.querySelectorAll('#wk-opts, #wk-method, #wk-streets').forEach(e => e.open = true)")      # the choices, and how the routes are chosen
 
 def test_every_level_crossing_of_athens_near_a_junction_is_known_to_the_routes():
     """The survey's legend asks for no ramp at a crossing level with the street or at a pedestrian street, so a missing record there is no gap."""
@@ -199,7 +199,7 @@ def test_every_town_with_routes_finds_one(visit, name):
     F, names = rows(TOWNS[name]['file']), json.loads((ROOT / f"data/{TOWNS[name]['names']}.json").read_text(encoding='utf8')) if 'names' in TOWNS[name] else {}
     for f in F if 'links' in TOWNS[name] else together(F): streets[f['properties'].get('street_name') or names.get(f['properties']['id']) or ''] += f['properties']['length_m']
     a, b = sorted((n for n in streets if n), key=lambda n: -streets[n])[:2]
-    ask(page, a, b); page.click('#walk .rest > summary')      # how the routes are chosen, and from what
+    ask(page, a, b)
     text = page.inner_text('#walk')
     assert page.locator('#wk-tab tr').count() > 2 and 'does not say that a route is safe' in text and '{' not in text
     assert page.locator('#wk-dashed').is_visible() and 'come from OpenStreetMap' in text and page.locator('#wk-ramps').is_visible() == ('access' in TOWNS[name]) and not page.problems
@@ -253,7 +253,7 @@ def test_many_footpaths_are_drawn_only_from_near_by(visit):
             page.click(f'.leaflet-control-zoom-{way}'); page.wait_for_timeout(400)
         assert drawn.count() == n
     choose(page, 'thessaloniki'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Thessaloniki')"); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
-    assert len(PATHS['thessaloniki']) > 300 and 'zoom in' in page.inner_text('#wk-dashed')
+    assert len(PATHS['thessaloniki']) > 300 and 'zoom in' in page.text_content('#wk-dashed')
     zoom('in', 1); zoom('out', 0); zoom('in', 1)                                             # one line for all of them
     choose(page, 'elefsina'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Elefsina')"); page.wait_for_function('n => document.querySelectorAll(".wk-osm").length === n', arg=len(PATHS['elefsina']))
     assert 'zoom in' not in page.inner_text('#wk-dashed') and not page.problems

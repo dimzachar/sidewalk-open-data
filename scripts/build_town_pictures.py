@@ -153,7 +153,8 @@ def chart(lines, C, view=None):
     return image.resize((w // FINE, h // FINE), Image.LANCZOS), m / FINE
 
 def picture(x, map_, scale, C, T, lang, site):
-    """The whole picture. x: the words, from said(). x['in'] is a line under the name, for a place in a town."""
+    """The whole picture. x: the words, from said(). x['in'] is a line under the name, for a place in a town.
+    x['scale'] is for a grade: every letter with what it stands for, beside the large one."""
     image = Image.new('RGB', (WIDE, HIGH), C['sea']); image.paste(map_, (PANEL, 0)); d = ImageDraw.Draw(image); ink, width = C['ink'], PANEL - 2 * SIDE
     d.rectangle((0, HIGH - FOOT, WIDE, HIGH), C['land']); d.line((0, HIGH - FOOT, WIDE, HIGH - FOOT), C['ink'], 2)
     y = write(d, x['name'], SIDE, 22, 800, (54, 24 if 'in' in x else 32), width, 1 if x['band'] else 2, ink, 1.06)
@@ -169,7 +170,13 @@ def picture(x, map_, scale, C, T, lang, site):
     big = 60
     while big < 190 and font(800, big + 2).getlength(x['figure']) <= width and (big + 2) * .82 <= room: big += 2
     top = y + (room - big * .72) / 2 + 2; box = font(800, big).getbbox(x['figure'], anchor='ls')
-    d.text((SIDE - box[0], top + big * .72), x['figure'], C['planned'] if x['band'] else C['w0'], font(800, big), anchor='ls')
+    d.text((SIDE - box[0], top + big * .72), x['figure'], C['planned'] if x['band'] else ink if x['figure'] in ('A', 'B', 'C') else C['w0'], font(800, big), anchor='ls')
+    if 'scale' in x:
+        row = min(room / len(x['scale']), 38); left, start = PANEL - SIDE - 150, y + (room - row * len(x['scale'])) / 2 + 2; f = font(800, 22)
+        for i, (l, share) in enumerate(x['scale']):
+            own, middle = l == x['figure'], start + row * (i + .5)
+            if own: d.rectangle((left, middle - row / 2 + 1, PANEL - SIDE, middle + row / 2 - 1), ink)
+            d.text((left + 24, middle), l, C['land'] if own else ink, f, anchor='mm'); d.text((PANEL - SIDE - 12, middle), share, C['land'] if own else ink, f if own else font(600, 22), anchor='rm')
     write(d, x['say'], SIDE, y + room, 600, (size, size), width, 4, ink, 1.2)
     # the scale of the map
     long = next(n for n in (5000, 2000, 1000, 500, 200, 100, 50) if n * scale <= 190); a, b = WIDE - 24 - long * scale, HIGH - FOOT - 20; f = font(600, 19)

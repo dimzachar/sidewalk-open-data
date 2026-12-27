@@ -124,7 +124,7 @@ def test_the_page_offers_the_code_for_a_town_and_for_a_street(visit, article, si
     page = ready(visit(locale='el-GR')); assert 'iframe' not in page.content().split('<script>')[0]
     fold = page.locator('#feature-town-town-picture'); fold.locator('summary').click(); town = page.locator('#town-embed-link'); town.wait_for(); assert not english(page)
     m = loaded(article(town.input_value())); assert m.locator('h1').inner_text() == TEXT['area.agios-nikolaos']['el']
-    press(page); name = page.inner_text('#card h3'); page.click('#street-share'); field = page.locator('#share-embed-link'); field.wait_for()
+    press(page); page.click('#street-act > summary'); name = page.inner_text('#card h3'); page.click('#street-share'); field = page.locator('#share-embed-link'); field.wait_for()
     outside = article(field.input_value()); m = loaded(outside); assert m.locator('h1').inner_text() == name and not outside.problems
     page.context.grant_permissions(['clipboard-read', 'clipboard-write']); page.click('#share-embed-copy')
     page.wait_for_function('t => document.getElementById("share-embed-msg").textContent === t', arg=TEXT['sharing.embed_copied']['el'])

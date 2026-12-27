@@ -31,7 +31,11 @@ def find(page, street):
     at = page.evaluate("[...document.querySelectorAll('#town-list li')].findIndex(e => e.dataset.street)"); name = first.get_attribute('data-street')
     for _ in range(at): page.press('#town', 'ArrowDown')
     page.press('#town', 'Enter')
-    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=name)
+    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=name); unfold(page)
+
+def unfold(page):
+    """Open the two groups of the card, "What you can do" and "More about this street". The next street is then shown the same way."""
+    page.evaluate("document.querySelectorAll('#card > .group').forEach(e => e.open = true)")
 
 def stretch(page, town, wanted):
     """Open the first stretch of a town for which wanted(its row in the dataset) holds, by its link. find() opens the narrowest stretch of a street instead.
@@ -40,7 +44,7 @@ def stretch(page, town, wanted):
     rows = json.loads((ROOT / f"data/{town_files.towns(ROOT / 'data')[town].get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']
     f = next(f for f in rows if f['properties']['settlement'] == town and wanted(f['properties'])); (a, b), (c, d) = f['geometry']['coordinates'][0], f['geometry']['coordinates'][-1]
     page.goto('about:blank'); page.goto(f"{page.site}#{town}/{f['properties']['id']}/{(b + d) / 2:.5f},{(a + c) / 2:.5f}")
-    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=f['properties']['street_name'])
+    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=f['properties']['street_name']); unfold(page)
 
 def street_of(row):
     """The street of a row in a list, as the data writes it. The English page shows it in Latin letters and has the Greek name as its title."""
@@ -65,10 +69,9 @@ def press(page, says=''):
     raise AssertionError('no street near the middle of the map')
 
 def details(page, says=''):
-    """Everything the card says, with its fold-out open. The next street is then shown the same way. When no street is chosen yet, one is."""
+    """Everything the card says, with its groups open. When no street is chosen yet, one is."""
     if not page.locator('#card h3').count(): return tap(page, says)
-    fold = page.locator('#card .rest')
-    if fold.get_attribute('open') is None: fold.locator('summary').click()
+    unfold(page)
     return page.inner_text('#card')
 
 def views(page):

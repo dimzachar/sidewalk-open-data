@@ -70,7 +70,7 @@ def test_the_lists_write_streets_as_the_map_does_and_change_with_the_language(vi
 def test_the_way_of_a_walking_route_is_in_latin_letters(visit):
     page = ready(visit()); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
     for box, name in (('#wk-from', 'Εργατικής Εστίας'), ('#wk-to', 'Πλαστήρα')): page.fill(box, name); page.press(box, 'Enter')
-    page.locator('#wk-out').wait_for(); way = page.locator('#wk-list b').all_inner_texts()
+    page.locator('#wk-out').wait_for(); page.click('#wk-streets > summary'); way = page.locator('#wk-list b').all_inner_texts()
     assert 'Ergatikis Estias' in way and all(n.isascii() for n in way) and not page.problems
 
 def test_the_boxes_of_the_walking_route_offer_latin_names_and_take_both_spellings(visit):

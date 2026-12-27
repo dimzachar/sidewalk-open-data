@@ -10,6 +10,7 @@
    towns  only for these towns. May be left out
    needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide. "offline" for what a browser must be able to keep a page for. May be left out
    open   true for what an "area" shows at once, without a press. May be left out
+   act    true for what a visitor can do about a street: it stands under "What you can do" on its card, and the others under "More about this street". May be left out
    first  true for a tool that comes before the others in its group. May be left out
    Its texts are in site/text/<name>.json. <name>.title names the fold-out under the map or in the list of problems, and <name>.street the one under a street.
 
@@ -58,7 +59,7 @@ const Features = (() => {
       e.className = 'find'; e.id = `feature-${on}-${name}`; e.hidden = true;
       if (on === 'problem') { e.dataset.streets = ''; if (feature.view) e.dataset.view = feature.view; }
       e.innerHTML = '<summary><span></span><b class="n"></b></summary><div></div>';
-      document.getElementById(`features-${on}`).append(e);
+      document.getElementById(`features-${on === 'street' && feature.act ? 'act' : on}`).append(e);
       const fold = { name, on, e, feature, marks: null };
       if (on === 'map') {
         const b = (fold.b = document.createElement('button')); b.id = `m-${name}`; b.className = 'tool'; b.ariaPressed = 'false';
