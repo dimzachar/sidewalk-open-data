@@ -169,7 +169,7 @@ def test_a_link_opens_a_district_and_the_downloads_are_the_athens_data(visit):
     page = ready(visit())
     page.goto('about:blank'); page.goto(page.site + '#athens-4')
     page.wait_for_function("document.getElementById('ttl').textContent.includes('district 4')")
-    page.click('#g-sources > summary')
+    page.click('#g-town > summary'); page.click('#g-sources > summary')
     for button, name in (('#csv', 'athens.csv'), ('#geo', 'athens.geojson')):
         with page.expect_download() as d: page.click(button)
         assert Path(d.value.path()).read_bytes() == (ROOT / 'data' / name).read_bytes()

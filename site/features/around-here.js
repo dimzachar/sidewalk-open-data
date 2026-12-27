@@ -1,4 +1,4 @@
-// {"on": ["area"], "view": "walk"}
+// {"on": ["area"], "view": "walk", "first": true, "open": true}
 /* "Sidewalks around Παγκράτι": how much of the street length near a neighbourhood that was looked up has narrow or missing sidewalks.
    - OpenStreetMap has a point for a neighbourhood and no borders, so what is counted is a circle of RADIUS metres around that point. It is drawn on the map while this is open.
    - A stretch counts with the part of it that lies in the circle, each side by itself, as in the headline of the town. The districts of Athens that the circle reaches are fetched.

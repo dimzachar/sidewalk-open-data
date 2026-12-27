@@ -6,7 +6,8 @@ from conftest import choose, tap
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
-BOX = '#feature-town-who-fits'
+BOX = '#feature-map-who-fits'
+PRESSED = "[...document.querySelectorAll('.views [aria-pressed=true]')].map(e => e.id)"
 NEEDS = {'wheelchair': .9, 'passing': 1.5, 'together': 2}
 rows = lambda town: [f['properties'] for f in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']]
 
@@ -35,7 +36,7 @@ def want(some, who):
 
 def opened(page, town):
     page.goto('about:blank'); page.goto(f'{page.site}#{town}'); ready(page)
-    page.click(f'{BOX} > summary'); page.locator(f'{BOX} .un').first.wait_for(); return page.locator(BOX)
+    page.click('#m-who-fits'); page.locator(f'{BOX} .un').first.wait_for(); return page.locator(BOX)
 
 def shown(box): return {k: float(re.search(r'[\d.,]+', box.locator(f'[data-found={k}] b').last.inner_text())[0].replace(',', '')) for k in ('fits', 'narrow', 'unknown')}
 
@@ -62,22 +63,22 @@ def test_the_map_changes_with_it_and_goes_back(visit):
     assert page.evaluate(roads); before = page.evaluate(lines)
     seen = page.evaluate("""() => { const c = document.querySelector('.leaflet-who-fits-pane canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, s = new Set();
         for (let i = 0; i < d.length; i += 4) if (d[i + 3] === 255) s.add(`rgb(${d[i]}, ${d[i + 1]}, ${d[i + 2]})`);
-        return [...document.querySelectorAll('#feature-town-who-fits [data-found]:not([data-found=ped]) i')].map(e => s.has(getComputedStyle(e).borderTopColor)); }""")
+        return [...document.querySelectorAll('#feature-map-who-fits [data-found]:not([data-found=ped]) i')].map(e => s.has(getComputedStyle(e).borderTopColor)); }""")
     assert seen == [True] * 3, 'the lines have the colours of the key'
     box.locator('[data-who=together]').click(); page.wait_for_function(f'was => {lines} !== was', arg=before)
     tap(page); assert box.is_visible() and page.evaluate(roads)      # a street can still be pressed
-    page.click('#m-walk'); assert page.evaluate(roads)
-    box.locator('> summary').click(); page.wait_for_function(f'!{roads}'); assert page.evaluate("document.getElementById('keys').style.opacity") == '' and not page.problems
+    assert page.evaluate(PRESSED) == ['m-who-fits'] and page.locator('#keys').is_hidden()      # its own key stands in the place of the usual one
+    page.click('#m-walk'); page.wait_for_function(f'!{roads}'); assert page.evaluate(PRESSED) == ['m-walk'] and page.locator('#keys').is_visible() and box.is_hidden() and not page.problems
 
 def test_another_view_or_town_brings_the_colours_back(visit):
     page = visit(); box = opened(page, 'rethymno'); roads = "document.querySelector('.leaflet-roads-pane').style.filter"
     assert page.evaluate(roads); page.click('#m-road'); page.wait_for_function(f'!{roads}'); assert not box.evaluate('e => e.open')
-    page.click('#m-walk'); box.locator('> summary').click(); page.wait_for_function(roads)
-    choose(page, 'patras'); page.wait_for_function(f"document.querySelector('{BOX}').innerText.includes('Not known here')"); assert not page.evaluate(roads) and not page.problems
+    assert page.evaluate(PRESSED) == ['m-road']; page.click('#m-who-fits'); page.wait_for_function(roads)
+    choose(page, 'patras'); page.wait_for_function(f'!{roads}'); assert page.locator('#m-who-fits').is_hidden() and page.locator('#keys').is_visible() and not page.problems
 
 @pytest.mark.parametrize('town', ['heraklion', 'argos'])
 def test_a_town_without_widths_of_today_is_not_known(visit, town):
-    page = visit(); box = opened(page, town); assert 'Not known here' in box.inner_text() and box.locator('[data-who], .k').count() == 0 and not page.problems
+    page = ready(visit(town=town), False); assert 'can’t say where a wheelchair fits' in page.inner_text('#no-fix') and page.locator('#m-who-fits').is_hidden() and not page.problems
 
 def test_it_fits_a_phone_in_greek_and_promises_nothing(visit):
     page = visit(width=390, height=844, locale='el-GR'); box = opened(page, 'athens-1'); box.locator('.rest summary').click()

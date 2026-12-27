@@ -20,7 +20,7 @@ DRAWN = [a for a in AREAS if 'el' in told(a)]
 
 def open_fold(page):
     page.locator('.at-place').wait_for()
-    for e in ('#g-town', FOLD):
+    for e in (FOLD,):
         if page.locator(e).get_attribute('open') is None: page.locator(f'{e} > summary').click()
     page.locator('#area-link').wait_for(); return page.locator(FOLD)
 

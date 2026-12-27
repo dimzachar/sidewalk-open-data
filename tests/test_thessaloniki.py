@@ -95,7 +95,7 @@ def test_a_visitor_sees_measured_widths_and_how_much_is_unknown(visit):
 def test_a_link_opens_thessaloniki_and_the_downloads_are_its_data(visit):
     page = ready(visit()); page.goto('about:blank'); page.goto(page.site + '#thessaloniki')
     page.wait_for_function("document.getElementById('ttl').textContent.includes('Thessaloniki')")
-    page.click('#g-sources > summary')
+    page.click('#g-town > summary'); page.click('#g-sources > summary')
     for button, name in (('#csv', 'thessaloniki.csv'), ('#geo', 'thessaloniki.geojson')):
         with page.expect_download() as d: page.click(button)
         assert Path(d.value.path()).read_bytes() == (ROOT / 'data' / name).read_bytes()

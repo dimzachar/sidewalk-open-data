@@ -1,5 +1,5 @@
 {
-  "who-fits.title": {"en": "Where a wheelchair or pram fits", "el": "Πού χωράει αμαξίδιο ή καρότσι"},
+  "who-fits.map": {"en": "Wheelchair, pram", "el": "Αμαξίδιο, καρότσι"},
   "who-fits.who": {"en": "Who is walking", "el": "Ποιος περπατά"},
   "who-fits.wheelchair": {"en": "One wheelchair", "el": "Ένα αμαξίδιο"},
   "who-fits.passing": {"en": "Wheelchair or pram, and somebody passing", "el": "Αμαξίδιο ή καρότσι και κάποιος που περνά"},
@@ -12,10 +12,6 @@
   "who-fits.clear": {
     "en": "Wide enough does not mean that you can pass. Poles, trees, parked vehicles and missing ramps are not counted.",
     "el": "Αρκετά φαρδύ δεν σημαίνει ότι μπορείτε να περάσετε. Στύλοι, δέντρα, σταθμευμένα οχήματα και ράμπες που λείπουν δεν υπολογίζονται."
-  },
-  "who-fits.planned": {
-    "en": "Not known here. The sources for this town do not say how wide its sidewalks are today.",
-    "el": "Δεν είναι γνωστό εδώ. Οι πηγές για αυτή την πόλη δεν λένε πόσο φαρδιά είναι σήμερα τα πεζοδρόμιά της."
   },
   "who-fits.how": {"en": "Where the widths come from", "el": "Από πού είναι τα πλάτη"},
   "who-fits.method": {

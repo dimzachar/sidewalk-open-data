@@ -1,6 +1,6 @@
 {
  "panel.hint": {"en": "Press a street on the map, or type its name above.", "el": "Πατήστε έναν δρόμο στον χάρτη ή γράψτε το όνομά του πιο πάνω."},
- "panel.town": {"en": "More about this town", "el": "Περισσότερα για την πόλη"},
+ "panel.town": {"en": "More: sources, all towns", "el": "Περισσότερα: πηγές, όλες οι πόλεις"},
  "panel.sources": {"en": "Sources and downloads", "el": "Πηγές και λήψη δεδομένων"},
  "panel.pages": {"en": "Lists and comparisons for all towns", "el": "Λίστες και συγκρίσεις για όλες τις πόλεις"},
  "panel.narrow_at": {"en": "Only a narrow sidewalk, or none, at:", "el": "Μόνο στενό πεζοδρόμιο ή κανένα σε:"},

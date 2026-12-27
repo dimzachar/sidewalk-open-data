@@ -57,7 +57,7 @@ def test_the_address_follows_the_street_only_after_a_link_to_one(visit):
     page = ready(visit())
     page.locator('#pub .go:not([disabled])').first.click()
     assert page.url.endswith('/#agios-nikolaos')
-    s = stretches('agios-nikolaos')[0]; open_street(page, s); page.click('#g-sources > summary')
+    s = stretches('agios-nikolaos')[0]; open_street(page, s); page.click('#g-town > summary'); page.click('#g-sources > summary')
     page.locator('#pub .go:not([disabled])').first.click()
     assert '/#agios-nikolaos/' in page.url and f"/{s['id']}/" not in page.url
 
