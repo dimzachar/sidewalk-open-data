@@ -455,8 +455,22 @@
   "municipality_el": "Καρδίτσα",
   "regional_unit": "Karditsa",
   "population_2021": 56641,
-  "status": "unreachable",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "2,199 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Mobility plan, stage 4",
     "url": "https://dimoskarditsas.gov.gr/wp-content/uploads/2021/01/%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F-4_%CE%A3%CE%92%CE%91%CE%9A-%CE%94%CE%97%CE%9C%CE%9F%CE%A5-%CE%9A%CE%91%CE%A1%CE%94%CE%99%CE%A4%CE%A3%CE%91%CE%A3.pdf",
@@ -586,8 +600,23 @@
   "municipality_el": "Τρίκαλα",
   "regional_unit": "Trikala",
   "population_2021": 78508,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "3,958 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: public ArcGIS account of the municipality, but the layers need a login: left alone",
    "https://trikalacity.gr/wp-content/uploads/2023/10/Διαβούλευση_2023_HQ.pdf (no widths)",
@@ -599,7 +628,7 @@
    "second search: Τρικκαίων ΣΒΑΚ ΣΑΠ ανάδοχος παραδοτέο; ΣΑΠ δημοτική επιτροπή έγκριση; Τρίκαλα gis geoserver οικοδομικά τετράγωνα"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Aigialeia (Aigio)",

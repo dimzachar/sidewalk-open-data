@@ -1,0 +1,110 @@
+{
+ "described": {
+  "in": "planned",
+  "en": "Xanthi",
+  "el": "την Ξάνθη"
+ },
+ "map": {
+  "file": "xanthi",
+  "start": [
+   [
+    41.137,
+    24.887
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    41.074,
+    24.826
+   ],
+   [
+    41.159,
+    24.917
+   ]
+  ],
+  "views": [
+   "plan"
+  ],
+  "tools": [],
+  "about": "xanthi",
+  "layer": "https://sdigmap.tee.gov.gr/sdmquery/public/",
+  "download": "xanthi"
+ },
+ "text": {
+  "area.xanthi": {
+   "en": "Xanthi",
+   "el": "Ξάνθη"
+  },
+  "headline.xanthi": {
+   "en": "For Xanthi, only planned street widths were found",
+   "el": "Για την Ξάνθη βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"
+  },
+  "lead.xanthi": {
+   "en": "The widths are the whole street as the city plan sets it, sidewalks included. A street may not be built that way. How wide roads and sidewalks are today is not shown.",
+   "el": "Τα πλάτη αφορούν όλον τον δρόμο όπως τον ορίζει το σχέδιο πόλης, μαζί με τα πεζοδρόμια. Ένας δρόμος μπορεί να μην έχει κατασκευαστεί έτσι. Το σημερινό πλάτος σε οδοστρώματα και πεζοδρόμια δεν εμφανίζεται."
+  },
+  "from.xanthi": {
+   "en": "<b><a href=\"https://sdigmap.tee.gov.gr/sdmquery/public/\">City blocks, national planning map of the Technical Chamber of Greece</a>.</b> The planned width is the distance between the blocks on the two sides of a street, measured for this map every 4 m. The Technical Chamber drew the blocks from the plans in the Government Gazette. Some plans are very old, so a width can be off by about a metre, and plans that a court annulled are not marked. No reuse terms are stated, so the source is credited and only the widths are used.",
+   "el": "<b><a href=\"https://sdigmap.tee.gov.gr/sdmquery/public/\">Οικοδομικά τετράγωνα, Ενιαίος Ψηφιακός Χάρτης του Τεχνικού Επιμελητηρίου Ελλάδας</a>.</b> Το προβλεπόμενο πλάτος είναι η απόσταση ανάμεσα στα τετράγωνα στις δύο πλευρές του δρόμου, μετρημένη για αυτόν τον χάρτη κάθε 4 μ. Το Τεχνικό Επιμελητήριο σχεδίασε τα τετράγωνα από τα σχέδια στα ΦΕΚ. Μερικά σχέδια είναι πολύ παλιά, οπότε ένα πλάτος μπορεί να διαφέρει περίπου ένα μέτρο, και σχέδια που ακύρωσε δικαστήριο δεν σημειώνονται. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+  },
+  "take.credits.xanthi": {
+   "en": "Planned widths: measured from the city blocks of the national planning map of the Technical Chamber of Greece. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Ενιαίου Ψηφιακού Χάρτη του Τεχνικού Επιμελητηρίου Ελλάδας. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.xanthi",
+   "from.heraklion_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.heraklion_plan",
+   "read.heraklion_blank"
+  ]
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Planned street widths only. No width of a road or sidewalk as it is today.",
+    "el": "Μόνο προβλεπόμενα πλάτη δρόμων. Κανένα πλάτος οδοστρώματος ή πεζοδρομίου όπως είναι σήμερα."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The national planning map states no reuse terms. Only the widths are used, with credit.",
+    "el": "Ο Ενιαίος Ψηφιακός Χάρτης δεν αναφέρει όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: measured from the city blocks of the Technical Chamber of Greece, national planning map. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Τεχνικού Επιμελητηρίου Ελλάδας, Ενιαίος Ψηφιακός Χάρτης. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "city_plan": "xanthi-city-plan"
+   }
+  },
+  "sources": {
+   "xanthi-city-plan": {
+    "title": "City blocks, national planning map of the Technical Chamber of Greece",
+    "title_el": "Οικοδομικά τετράγωνα, Ενιαίος Ψηφιακός Χάρτης του Τεχνικού Επιμελητηρίου Ελλάδας",
+    "url": "https://sdigmap.tee.gov.gr/sdmquery/public/",
+    "published": null,
+    "method": {
+     "en": "Distance between the city blocks on the two sides of a street, measured for this dataset every few metres. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way. The blocks were drawn by the Technical Chamber from plans in the Government Gazette, some of them very old, so a width can be off by about a metre. Plans that a court annulled are not marked.",
+     "el": "Απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι. Τα τετράγωνα τα σχεδίασε το Τεχνικό Επιμελητήριο από σχέδια σε ΦΕΚ, μερικά πολύ παλιά, οπότε ένα πλάτος μπορεί να διαφέρει περίπου ένα μέτρο. Σχέδια που ακύρωσε δικαστήριο δεν σημειώνονται."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Xanthi city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ }
+}

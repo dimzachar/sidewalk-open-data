@@ -62,11 +62,22 @@ TOWNS = {
     'kordelio-evosmos': ('kor', (22.874, 40.654, 22.936, 40.693), (5, 4), chamber((22.874, 40.654, 22.936, 40.693), 4)),
     'kallithea': ('kll', (23.679, 37.935, 23.725, 37.968), (4, 3), chamber((23.679, 37.935, 23.725, 37.968), 4)),
     'glyfada': ('gly', (23.728, 37.85, 23.784, 37.907), (4, 5), chamber((23.728, 37.85, 23.784, 37.907), 4)),
+    'trikala': ('tri', (21.732, 39.527, 21.797, 39.58), (6, 5), chamber((21.732, 39.527, 21.797, 39.58), 4)),
+    'alexandroupoli': ('ale', (25.81, 40.836, 25.906, 40.87), (8, 4), chamber((25.81, 40.836, 25.906, 40.87), 3)),
+    'karditsa': ('krd', (21.893, 39.341, 21.948, 39.387), (5, 5), chamber((21.893, 39.341, 21.948, 39.387), 3)),
+    'veria': ('ver', (22.184, 40.498, 22.268, 40.566), (7, 7), chamber((22.184, 40.498, 22.268, 40.566), 3)),
+    'drama': ('dra', (24.107, 41.121, 24.176, 41.167), (6, 5), chamber((24.107, 41.121, 24.176, 41.167), 3)),
+    'xanthi': ('xan', (24.838, 41.087, 24.911, 41.152), (6, 6), chamber((24.838, 41.087, 24.911, 41.152), 3)),
+    'komotini': ('kom', (25.373, 41.1, 25.425, 41.139), (5, 4), chamber((25.373, 41.1, 25.425, 41.139), 3)),
+    'kifisia': ('kif', (23.765, 38.057, 23.866, 38.126), (9, 7), chamber((23.765, 38.057, 23.866, 38.126), 6)),
+    'neapoli-sykies': ('nea', (22.928, 40.628, 23.013, 40.672), (7, 4), chamber((22.928, 40.628, 23.013, 40.672), 7)),
+    'nea-smyrni': ('nsm', (23.694, 37.926, 23.734, 37.96), (4, 4), chamber((23.694, 37.926, 23.734, 37.96), 5)),
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
 # a layer of streets that carries their planned width, instead of blocks to measure between: the field, and the one with remarks
 STATED = {'peristeri': ('width', 'notes'), 'voula': ('egk_platos', 'type_width')}
 # towns from the national map: the municipality's name there. Only streets beside its own blocks are kept
-NATIONAL = {'rhodes': 'ΡΟΔΟΥ', 'ioannina': 'ΙΩΑΝΝΙΤΩΝ', 'kordelio-evosmos': 'ΚΟΡΔΕΛΙΟΥ-ΕΥΟΣΜΟΥ', 'kallithea': 'ΚΑΛΛΙΘΕΑΣ', 'glyfada': 'ΓΛΥΦΑΔΑΣ'}
+NATIONAL = {'rhodes': 'ΡΟΔΟΥ', 'ioannina': 'ΙΩΑΝΝΙΤΩΝ', 'kordelio-evosmos': 'ΚΟΡΔΕΛΙΟΥ-ΕΥΟΣΜΟΥ', 'kallithea': 'ΚΑΛΛΙΘΕΑΣ', 'glyfada': 'ΓΛΥΦΑΔΑΣ',
+            'trikala': 'ΤΡΙΚΚΑΙΩΝ', 'alexandroupoli': 'ΑΛΕΞΑΝΔΡΟΥΠΟΛΗΣ', 'karditsa': 'ΚΑΡΔΙΤΣΑΣ', 'veria': 'ΒΕΡΟΙΑΣ', 'drama': 'ΔΡΑΜΑΣ', 'xanthi': 'ΞΑΝΘΗΣ', 'komotini': 'ΚΟΜΟΤΗΝΗΣ', 'kifisia': 'ΚΗΦΙΣΙΑΣ', 'neapoli-sykies': 'ΝΕΑΠΟΛΗΣ-ΣΥΚΕΩΝ', 'nea-smyrni': 'ΝΕΑΣ ΣΜΥΡΝΗΣ'}
 DRAWN = {'penteli'}                                        # a layer of the lines between blocks and streets, not of whole blocks
 BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
 # where a block counts only if it has a number, in this field: nothing says that the others are in the plan
@@ -74,8 +85,8 @@ NUMBER = {'volos': 'arithmos_O'}
 # where another layer of the municipality says which plans were annulled
 ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_rymotomika_oria_final',
             'penteli': PENTELI + '0/query?where=1%3D1&outFields=RefName&outSR=2100&f=geojson'}
-# what a layer writes beside a block whose plan was annulled or never made, unless it was approved again ("εκτός σχεδίου περιοχή" is where a local plan was approved, in Delta and Messolonghi)
-NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|κατ[έε]πεσ|εκτός\s+σχεδίου(?!(\s+συνεχόμενη)?\s+περιοχή)|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
+# what a layer writes beside a block whose plan was annulled or never made, unless it was approved again ("εκτός σχεδίου περιοχή" is where a local plan was approved, in Delta, Messolonghi, Xanthi and Komotini)
+NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|κατ[έε]πεσ|εκτός\s+σχεδίου(?!(\s+(συνεχόμενη|κτηματική))?\s+περιοχ(ή|ές))|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
 NOT_ONE_WIDTH = re.compile(r'πλάτο|εγκεκριμ|ιδιωτικ|καταργο|μεταβλητ', re.I)      # a width that varies, an unapproved or private street, one to be abolished
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}
