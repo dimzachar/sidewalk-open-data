@@ -397,6 +397,13 @@ The card of a street first says whether a sidewalk of the stretch is wide enough
 - An unknown part is a dashed box with "?". A range is solid up to its lower end and striped to its upper end. The source and its date are always in the picture.
 - The person with a pram is there for size. They stand on the narrower sidewalk only where every reading is at least 0.9 m, and otherwise in the road beside it. The picture never says that a street can be passed.
 
+### The same street with proper sidewalks
+
+"See it with proper sidewalks" under "What you can do" (`site/features/proper-sidewalk.js`) draws a stretch twice, as it is and with sidewalks of the width that the Greek decision of 2022 asks for. The total width stays what the source says, and the picture says what the road gives up. The rules are at the start of the file.
+
+- It shows only under a stretch whose road and both sidewalks have a width of today. Ranges count at their worst for the road, and where the answer depends on the exact width nothing is drawn.
+- The cars show what the road has room for. The data does not say where people park or in which directions they drive, so the picture says that too.
+
 ### The poster of a street
 
 "Poster to print (A4)", under the picture, makes one page for a notice board, to print or to save as a PDF. `site/poster.js` draws it in the visitor's browser, and it is fetched only then.

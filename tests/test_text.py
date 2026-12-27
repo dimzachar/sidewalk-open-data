@@ -77,6 +77,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('fold.',)      # test_page_folds.py looks after these
     starts += ('search.', 'description')      # test_for_engines.py looks after these
     starts += ('whole-plan.', 'whole-lines.')      # test_whole_plan.py looks after these
+    starts += ('proper-sidewalk.',)      # test_proper_sidewalk.py looks after these
     starts += ('legal.',)      # test_legal.py looks after these
     titles |= {k for k in TEXT if k.startswith(('stops.', 'schools.'))}      # test_stops.py and test_schools.py look after these
     titles |= {k for k in TEXT if k.startswith('health.')}      # test_health.py looks after these

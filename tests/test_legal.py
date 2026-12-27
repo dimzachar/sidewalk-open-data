@@ -82,7 +82,7 @@ def test_what_the_server_can_tell_about_a_street_or_a_route_is_what_the_page_say
     # the side of that square: a degree of longitude is shorter the further north it is
     side = 40075017 / 2 ** zoom / math.cosh(math.pi * (1 - 2 * y / 2 ** zoom)); told = int(re.search(r'map square about (\d+) m wide', says('privacy.location.text'))[1]); assert abs(side - told) < 20
     # whatever else fetches such a square is named there too
-    named = {'site/picture.js': 'sharing.button', 'site/features/to-scale.js': 'to-scale.street', 'site/embed.js': None}
+    named = {'site/picture.js': 'sharing.button', 'site/features/to-scale.js': 'to-scale.street', 'site/features/proper-sidewalk.js': 'proper-sidewalk.street', 'site/embed.js': None}
     assert {str(f.relative_to(ROOT)) for f in (ROOT / 'site').rglob('*.js') if 'data/v1/tiles/' in f.read_text(encoding='utf8')} == set(named)
     assert all(f'“{TEXT[k]["en"]}”' in says('privacy.location.text') for k in named.values() if k) and 'inside an article' in says('privacy.location.text') and TEXT['to-scale.street']['el'] in says('privacy.location.text', 'el')
     link = page.input_value('#share-link'); assert '?street=' in link      # in the query, which a server receives, and not after a #
