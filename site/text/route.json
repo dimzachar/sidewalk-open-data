@@ -81,6 +81,7 @@
  "route.cross.none": {"en": "Crossings, no ramp at either end", "el": "Διασχίσεις χωρίς ράμπα σε καμία άκρη"},
  "route.cross.adequate": {"en": "Crossings, ramps on both sides rated adequate", "el": "Διασχίσεις με ράμπες επαρκείς και στις δύο πλευρές"},
  "route.cross.not_adequate": {"en": "Crossings, a ramp rated not adequate", "el": "Διασχίσεις με ράμπα μη επαρκή"},
+ "route.cross.level": {"en": "Crossings, level, no ramp needed", "el": "Διασχίσεις ισόπεδες, δεν χρειάζονται ράμπα"},
  "route.cross.unknown": {"en": "Crossings, ramps not recorded", "el": "Διασχίσεις χωρίς στοιχεία για ράμπες"},
  "route.side.north": {"en": "North side", "el": "Βόρεια πλευρά"},
  "route.side.north-east": {"en": "North-east side", "el": "Βορειοανατολική πλευρά"},

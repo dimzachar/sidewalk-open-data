@@ -42,6 +42,7 @@ def test_a_crossing_without_ramps_is_avoided_when_another_is_known_to_be_better(
     assert small(ramps=ramps, sidewalk=True, avoidRamps=True, **way)['crossed'] == ['east']
     assert small(ramps={**ramps, 'east': [None, None]}, sidewalk=True, avoidRamps=True, **way)['over'] == {'unknown': 1}      # unknown before known to be missing
     assert small(ramps={'west': ['not_adequate', None], 'east': ['adequate', None]}, sidewalk=True, avoidRamps=True, **way)['crossed'] == ['east']
+    assert small(ramps={'west': ['one_end', None], 'east': ['level', None]}, sidewalk=True, avoidRamps=True, **way)['over'] == {'level': 1}      # level with the street: no detour
     # where every way over is bad, the route still tells of it
     assert small(ramps={'west': ['none', None], 'east': ['none', None]}, sidewalk=True, avoidRamps=True, **way)['over'] == {'none': 1}
 
@@ -68,6 +69,8 @@ def test_crossings_go_to_the_right_end_and_the_worse_record_counts():
     assert build_walk.crossings(S, [cross(5, 'both_ends'), cross(95, 'none')]) == {'a': ['both_ends', 'none']}
     assert build_walk.crossings(S, [cross(5, 'both_ends'), cross(8, 'one_end')]) == {'a': ['one_end', None]}
     assert build_walk.crossings(S, [cross(50, 'both_ends'), cross(5, None), cross(5, 'both_ends', 'footbridge')]) == {}      # too far along, not recorded, another way over
+    assert build_walk.crossings(S, [cross(5, None, 'pedestrian_street'), cross(95, 'none', 'pedestrian_street')]) == {'a': ['level', 'none']}      # level: the survey asks for no ramp
+    assert build_walk.crossings(S, [cross(5, None, 'pedestrian_street'), cross(8, 'one_end')]) == {'a': ['one_end', None]}
     assert build_walk.crossings(S, [ramp(5, 4, 'adequate')]) == {}                                                       # nothing is known about the other side
     assert build_walk.crossings(S, [ramp(5, 4, 'adequate'), ramp(5, -4, 'adequate')]) == {'a': ['adequate', None]}
     assert build_walk.crossings(S, [ramp(95, 4, 'adequate'), ramp(95, -4, 'not_adequate')]) == {'a': [None, 'not_adequate']}
@@ -148,12 +151,22 @@ def test_routes_in_athens_are_the_shortest_and_the_choices_do_what_they_say(visi
         if want: assert short[i]['m'] == pytest.approx(want, rel=.001, abs=2)
     bad = lambda R: sum(R[i]['over'].get(k, 0) for i in found for k in ('none', 'one_end')); bare = lambda R: sum(R[i]['by'].get(k, 0) for i in found for k in ('none', 'steps', 'unknown'))
     assert bad(ramps) < .6 * bad(more) and bare(more) < bare(short)
+    assert sum(R[i]['over'].get('level', 0) for R in (short, more, ramps) for i in found) > 0
     assert all(more[i]['m'] >= short[i]['m'] - .01 for i in found) and not any('steps' in r['by'] for r in flat if r)
 
 def ask(page, a, b):
     page.click('#walk summary')
     for box, name in (('#wk-from', a), ('#wk-to', b)): page.fill(box, name); page.press(box, 'Enter')
     page.locator('#wk-out').wait_for()
+
+def test_every_level_crossing_of_athens_near_a_junction_is_known_to_the_routes():
+    """The survey's legend asks for no ramp at a crossing level with the street or at a pedestrian street, so a missing record there is no gap."""
+    access = rows('athens-access'); blank = [f for f in access if f['properties']['kind'] == 'crossing' and not f['properties']['ramps']]
+    level = [f for f in blank if f['properties']['place'] == 'pedestrian_street']; assert len(level) > .9 * len(blank)
+    states = lambda A: [v for x in build_walk.crossings(rows('athens'), A).values() for v in x]
+    now, without = states(access), states([f for f in access if f not in level])
+    assert now.count('level') > 1000 and 'level' not in without
+    assert all(now.count(k) == without.count(k) for k in ('none', 'one_end', 'both_ends'))      # no crossing with a record changes
 
 def test_a_visitor_avoids_crossings_without_ramps_across_athens(visit):
     page = ready(visit(360, 780, locale='el-GR')); choose(page, 'athens')

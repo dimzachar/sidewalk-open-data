@@ -271,8 +271,8 @@
   "en": "Crossing, ramps at both ends",
   "el": "Διάβαση με ράμπες στις δύο άκρες"},
  "key.steps.ramps_unknown": {
-  "en": "Crossing with no ramp record, and streets",
-  "el": "Διάβαση χωρίς στοιχεία για ράμπες, και δρόμοι"},
+  "en": "Crossing with no ramp record or none needed, and streets",
+  "el": "Διάβαση χωρίς στοιχεία για ράμπες ή που δεν χρειάζεται, και δρόμοι"},
  "key.steps.ramp_poor": {
   "en": "Ramp in poor condition or under works",
   "el": "Ράμπα σε κακή κατάσταση ή με έργα"},
@@ -606,6 +606,9 @@
  "ramps.both_ends": {
   "en": "ramps at both ends",
   "el": "ράμπες στις δύο άκρες"},
+ "ramps.level": {
+  "en": "no ramp recorded, and none needed where it is level",
+  "el": "χωρίς καταγεγραμμένη ράμπα, δεν χρειάζεται όπου είναι ισόπεδη"},
  "ramps.unknown": {
   "en": "ramps not recorded",
   "el": "χωρίς στοιχεία για ράμπες"},
