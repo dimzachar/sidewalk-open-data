@@ -18,6 +18,9 @@ municipality  the name in data/inventory/ of the municipality the town is in, on
            that says which towns are here (scripts/build_coverage.py) would otherwise list that municipality as missing
 pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
 unchecked  why the nightly checks cannot open one of those pages although a reader can, by the name of the check. They then say so instead of reporting an outage
+letter     where "Write to the municipality" goes (site/features/ask-town.js): "email", the general address or that of the protocol office, only from the municipality's own
+           website, "page", where it stands there, and "seen", the day it was read. Without "email" the page is one where the municipality itself takes requests.
+           Never the address of a person. Without "letter" visitors are told to look for it
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the description of the open dataset for search engines (scripts/for_engines.py): in is "whole", "part", "crete" or "planned", and the words in both languages
 """
@@ -82,6 +85,10 @@ def open_data(data):
 def pages(data):
     """The pages that the nightly checks open for the towns."""
     return _joined({}, ((n, t.get('pages', {})) for n, t in files(data).items()), 'page')
+
+def letters(data):
+    """Where the letter to the municipality goes, for each town that has it."""
+    return {n: t['letter'] for n, t in files(data).items() if 'letter' in t}
 
 def unchecked(data):
     """Those of the pages that no program can open, and why."""
