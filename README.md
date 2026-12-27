@@ -471,7 +471,8 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 
 - Left and right are those of the walking direction. The page says which side has the better sidewalk, never on which side somebody is, because a phone is often wrong by 10 m or more. It never says where to cross, and calls nothing safe.
 - Unknown stays unknown: a sidewalk that was unknown before does not "end", and one that is unknown afterwards does not get "narrower". Where the source does not say which width is on which side, the guide says so.
-- A position that may be wrong by more than 50 m gives no directions. Three positions in a row further than 30 m from the route, and further than the position may be wrong, mean that somebody left it. They can ask for a new route from there. After 20 seconds without a position the page says so.
+- A position that may be wrong by more than 50 m gives no directions. Three positions in a row further than 30 m from the route, and further than the position may be wrong, mean that somebody left it. They can ask for a new route from there. After 20 seconds without a position the page says so, also when the phone comes out of a pocket.
+- Steps are always announced, however short, also between two junctions that count as one place to turn. The end says when the last 25 m have steps.
 - A change is announced 60 m ahead and again within 20 m. The guide ends by itself 25 m before the end. All these limits are this map's own choices, at the top of the file.
 - The position is asked for only after the press and stays in that file: not sent, not stored, in no link and no address. A voice reads only when it works on the phone itself, because others send the street names to a company.
 - `tests/test_follow.py` walks real routes with simulated positions that drift (`tests/walker.py`). Nobody has tried it on a real street yet.
