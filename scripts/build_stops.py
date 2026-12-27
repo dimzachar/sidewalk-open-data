@@ -13,7 +13,8 @@ import html, json, math, os, re, urllib.parse
 from pyproj import Transformer
 from shapely import STRtree
 from shapely.geometry import LineString, Point
-import build_open_data, town_files
+import build_open_data, page_folds, town_files
+from page_folds import fold, folds
 
 LIMITS, REACH, TIE, SAME, ACROSS = (1.5, 1.0), 15, 5, 5, 50
 SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
@@ -131,7 +132,7 @@ def build(data, page, out):
 def write(page, out, name, texts, content, found):
     """<name>.html from site/stops.html, with the texts that start with the name of the page."""
     main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, l, *found)}</main>\n' for l in ('en', 'el'))
-    with open(f'{page}/stops.html', encoding='utf8') as f: template = f.read()
+    with open(f'{page}/stops.html', encoding='utf8') as f: template = page_folds.into(f.read())
     fill = {'TITLE': texts[f'{name}.title']['en'], 'DESCRIPTION': texts[f'{name}.lead']['en'], 'PAGE': name, 'SITE': SITE, 'CONTENT': main, 'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
     with open(f'{out}/{name}.html', 'w', encoding='utf8') as f:
         f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
@@ -155,25 +156,27 @@ def content(texts, lang, towns, closed, day, read_on):
     order = sorted(towns, key=lambda n: (-towns[n]['count']['listed'], towns[n]['name'][lang])); found = [n for n in order if towns[n]['listed']]
     judged = lambda t: t['count']['listed'] + t['count']['fine']
     out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
-           f'<p>{esc(T("count", n=sum(len(towns[n]["listed"]) for n in found), all=sum(judged(t) for t in towns.values()), towns=len(found), unknown=sum(t["count"]["unknown"] for t in towns.values())))}</p>',
-           '<p class="toc">' + ' '.join(f'<a href="#stops-{n}-{lang}">{esc(towns[n]["name"][lang])} ({len(towns[n]["listed"])})</a>' for n in found) + '</p>']
+           f'<p>{esc(T("count", n=sum(len(towns[n]["listed"]) for n in found), all=sum(judged(t) for t in towns.values()), towns=len(found)))}</p>']
+    lists = []
     for n in found:
         t = towns[n]; year = t['year'] if (t['year'] or '')[:4].isdigit() else T('undated')
         source = ', '.join(f'<a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a>' for s in t['sources'])
-        out.append(f'<section data-town="{n}"><h2 id="stops-{n}-{lang}">{link(n, t["name"])}<b>{len(t["listed"])}</b></h2>'
-                   f'<p>{esc(T("town", n=len(t["listed"]), all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}'
-                   + (f' {esc(T("coarse", first=num(LIMITS[0]), limit=num(t["limit"])))}' if t['limit'] != LIMITS[0] else '') + (f' {esc(t["why"][lang])}' if t['why'] else '') + ('' if t['says_none'] else f' {esc(T("no_none"))}') + f'</p><p class="s">{esc(T("source", year=year))} {source}</p><ul>')
+        rows = []
+        about = (f'<p>{esc(T("town", n=len(t["listed"]), all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}'
+                   + (f' {esc(T("coarse", first=num(LIMITS[0]), limit=num(t["limit"])))}' if t['limit'] != LIMITS[0] else '') + (f' {esc(t["why"][lang])}' if t['why'] else '') + ('' if t['says_none'] else f' {esc(T("no_none"))}') + f'</p><p class="s">{esc(T("source", year=year))} {source}</p><p><a href="./#{n}">{esc(texts["fold.map"][lang])}</a></p>')
         for x in t['listed']:
             s = x['stretch']
-            out.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b>{esc(x["name"] or T("unnamed"))}</b><span>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p></li>')
-        out.append('</ul></section>')
-    out.append(f'<h2>{esc(T("read_title"))}</h2><ul class="notes">' + ''.join(f'<li>{esc(T("note." + k, reach=REACH, day=date(read_on)))}</li>' for k in ('osm', 'unknown', 'corner', 'clear', 'ramps')) + '</ul>')
+            rows.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b>{esc(x["name"] or T("unnamed"))}</b><span>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p></li>')
+        lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="stops-{n}-{lang}" data-town="{n}"'))
+    out.append(folds(*lists)); more = []
+    more.append(fold(esc(T("read_title")), f'<ul class="notes"><li>{esc(T("unknown_all", unknown=sum(t["count"]["unknown"] for t in towns.values())))}</li>' + ''.join(f'<li>{esc(T("note." + k, reach=REACH, day=date(read_on)))}</li>' for k in ('osm', 'unknown', 'corner', 'clear', 'ramps')) + '</ul>'))
     rest = [n for n in order if not towns[n]['listed']]
-    if rest: out.append(f'<h2>{esc(T("rest"))}</h2><p>{esc(T("rest_lead"))}</p><dl>')
+    others = ''
     for n in rest:
         t = towns[n]
-        out.append(f'<dt>{link(n, t["name"])}</dt><dd data-town="{n}">{esc(T("rest_town", all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}{"" if t["says_none"] else " " + esc(T("no_none"))}{" " + esc(T("drawn")) if t["drawn"] else ""}</dd>')
-    if rest: out.append('</dl>')
-    if closed: out.append(f'<h2>{esc(T("closed"))}</h2><p>{esc(T("closed_lead"))} {", ".join(link(n, name) for n, name in closed.items())}</p>')
+        others += (f'<dt>{link(n, t["name"])}</dt><dd data-town="{n}">{esc(T("rest_town", all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}{"" if t["says_none"] else " " + esc(T("no_none"))}{" " + esc(T("drawn")) if t["drawn"] else ""}</dd>')
+    if rest: more.append(fold(esc(T("rest")), f'<p>{esc(T("rest_lead"))}</p><dl>{others}</dl>', figure=len(rest)))
+    if closed: more.append(fold(esc(T("closed")), f'<p>{esc(T("closed_lead"))} {", ".join(link(n, name) for n, name in closed.items())}</p>', figure=len(closed)))
+    out.append(folds(*more))
     out.append(f'<p class="s">{esc(T("built", day=date(day)))} <a href="https://www.openstreetmap.org/copyright">{esc(T("osm"))}</a>. <a href="data">{esc(texts["take.all"][lang])}</a></p>')
     return '\n'.join(out)

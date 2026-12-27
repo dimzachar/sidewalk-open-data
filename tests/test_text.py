@@ -74,6 +74,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('notfound.',)      # test_notfound.py looks after these
     titles = {k for f, _ in town_files.features(ROOT / 'data', ROOT / 'site').values() for k in f['text']}      # features.js asks for these
     starts += ('space.',)      # test_space.py looks after these
+    starts += ('fold.',)      # test_page_folds.py looks after these
     titles |= {k for k in TEXT if k.startswith(('stops.', 'schools.'))}      # test_stops.py and test_schools.py look after these
     titles |= {k for k in TEXT if k.startswith('health.')}      # test_health.py looks after these
     assert [k for k in TEXT if k not in html | titles and f"'{k}'" not in SCRIPTS and not k.startswith(starts)] == []

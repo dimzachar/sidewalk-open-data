@@ -10,7 +10,8 @@ Shares are of the length of street sides that were read, never of the town. Pede
 Towns that differ by MARGIN points or less share a place: read again from their own plans, the same towns differ by about 4 points.
 """
 import html, json, re
-import town_files
+import page_folds, town_files
+from page_folds import fold, folds
 
 LIMITS, LEAST, HALF, MARGIN = (1.5, 1.0), 10, .5, 5
 AREAS = ('whole', 'centre')
@@ -84,7 +85,7 @@ def build(data, page, out):
     texts = town_files.texts(data, page)
     lists, reasons = rank(towns)
     main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, towns, lists, reasons, l, day)}</main>\n' for l in ('en', 'el'))
-    with open(f'{page}/compare.html', encoding='utf8') as f: template = f.read()
+    with open(f'{page}/compare.html', encoding='utf8') as f: template = page_folds.into(f.read())
     fill = {'TITLE': texts['compare.title']['en'], 'DESCRIPTION': texts['compare.lead']['en'], 'SITE': SITE, 'CONTENT': main,
             'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
     with open(f'{out}/compare.html', 'w', encoding='utf8') as f:
@@ -98,34 +99,35 @@ def content(texts, towns, lists, reasons, lang, day):
     link = lambda n: f'<a href="./#{n}">{esc(name(n))}</a>'
     today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
     ranked = {t['town'] for l in lists for t in l['towns']}
-    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
-           f'<p>{esc(T("count", n=len(ranked), all=len(towns)))}</p>']
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>']
+    second = ''
     for l in lists:
         limit, at = num(l['limit'], 1), f"{l['area']}-{num(l['limit'], 1).replace(',', '.')}"
         out.append(f'<section><h2 id="{at}-{lang}">{esc(T(l["area"], limit=limit))}</h2>')
         if l['limit'] != LIMITS[0]:
             late = [n for n in (t['town'] for t in l['towns']) if towns[n]['m']['open'][LIMITS[0]] >= .01 * towns[n]['m']['read']]
-            out.append(f'<p>{esc(T("second", towns=", ".join(map(name, late)), first=num(LIMITS[0], 1), limit=limit))}</p>')
+            second = (f'<p>{esc(T("second", towns=", ".join(map(name, late)), first=num(LIMITS[0], 1), limit=limit))}</p>')
         out.append(f'<p class="s key"><span><i class="none"></i>{esc(T("none"))}</span><span><i class="under"></i>{esc(T("under", limit=limit))}</span><span><i></i>{esc(T("wider", limit=limit))}</span></p><ol>')
         for r in l['towns']:
             t = towns[r['town']]; m = t['m']; total, none = round(r['share']), round(r['none'])
             shares = T('shares', none=none, under=total - none, wider=100 - total, limit=limit)
             source = ', '.join(f'<a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a>' for s in t['sources'])
-            out.append(f'<li data-town="{r["town"]}"><span class="place">{r["place"]}</span><div><h3>{link(r["town"])}<b>{num(total)}%</b></h3>'
-                       f'<div class="bar" aria-hidden="true"><i class="none" style="width:{none}%"></i><i class="under" style="width:{total - none}%"></i></div>'
-                       f'<p>{esc(shares)}</p><p class="s">{esc(t["coverage"][lang])} {esc(T("read", read=num(m["read"] / 1000, 1), all=num(m["all"] / 1000, 1), share=round(100 * m["read"] / m["all"]), year=t["year"] if (t["year"] or "").isdigit() else T("undated")))} {source}</p></div></li>')
+            out.append(f'<li data-town="{r["town"]}"><details class="fold"><summary><span class="place">{r["place"]}</span><h3>{esc(name(r["town"]))}</h3><b>{num(total)}%</b>'
+                       f'<span class="bar" aria-hidden="true"><i class="none" style="width:{none}%"></i><i class="under" style="width:{total - none}%"></i></span></summary><div>'
+                       f'<p>{esc(shares)}</p><p class="s">{esc(t["coverage"][lang])} {esc(T("read", read=num(m["read"] / 1000, 1), all=num(m["all"] / 1000, 1), share=round(100 * m["read"] / m["all"]), year=t["year"] if (t["year"] or "").isdigit() else T("undated")))} {source}</p><p><a href="./#{r["town"]}">{esc(texts["fold.map"][lang])}</a></p></div></details></li>')
         out.append('</ol>')
         if len({r['place'] for r in l['towns']}) < len(l['towns']): out.append(f'<p class="s">{esc(T("shared", n=MARGIN))}</p>')
         quote = T('quote.' + l['area'], limit=limit, towns=', '.join(f"{name(r['town'])} {round(r['share'])}%" for r in l['towns']))
-        out.append(f'<blockquote><p>{esc(quote)}</p><p class="s">{esc(T("credit", day=today))} {SITE}/compare</p></blockquote><button class="copy" data-done="{esc(T("copied"))}" data-failed="{esc(T("failed"))}">{esc(T("copy"))}</button></section>')
-    out.append(f'<h2>{esc(T("read_title"))}</h2><ul>' + ''.join(f'<li>{esc(T("note." + k, n=MARGIN))}</li>' for k in ('share', 'unknown', 'clear', 'method', 'margin')) + '</ul>')
-    out.append(f'<h2>{esc(T("out"))}</h2><p>{esc(T("out_lead"))}</p><dl>')
+        out.append(fold(esc(texts['fold.quote'][lang]), f'<blockquote><p>{esc(quote)}</p><p class="s">{esc(T("credit", day=today))} {SITE}/compare</p></blockquote><button class="copy" data-done="{esc(T("copied"))}" data-failed="{esc(T("failed"))}">{esc(T("copy"))}</button>', 3, of='data-quote') + '</section>')
+    read = second + '<ul>' + ''.join(f'<li>{esc(T("note." + k, n=MARGIN))}</li>' for k in ('share', 'unknown', 'clear', 'method', 'margin')) + '</ul>'
+    left = f'<p>{esc(T("out_lead"))}</p><dl>'
     for n, r in reasons.items():
         if r == 'planned': continue
         text = towns[n]['own'][lang] if r == 'own' else T('why.' + r, least=LEAST, first=num(LIMITS[0], 1))
-        out.append(f'<dt>{link(n)}</dt><dd data-town="{n}">{esc(text)} <span class="s">{esc(towns[n]["coverage"][lang])}</span></dd>')
-    out.append('</dl>')
+        left += (f'<dt>{link(n)}</dt><dd data-town="{n}">{esc(text)} <span class="s">{esc(towns[n]["coverage"][lang])}</span></dd>')
+    left += '</dl>'
     planned = [n for n, r in reasons.items() if r == 'planned']
-    if planned: out.append(f'<h3>{esc(T("planned"))}</h3><p>{esc(T("why.planned"))}</p><p id="planned-{lang}">{", ".join(map(link, planned))}</p>')
+    if planned: left += (f'<h3>{esc(T("planned"))}</h3><p>{esc(T("why.planned"))}</p><p id="planned-{lang}">{", ".join(map(link, planned))}</p>')
+    out.append(folds(fold(esc(T('read_title')), f'<p>{esc(T("count", n=len(ranked), all=len(towns)))}</p>' + read), fold(esc(T('out')), left, figure=len(reasons))))
     out.append(f'<p class="s">{esc(T("built", day=today))} <a href="data">{esc(texts["take.all"][lang])}</a></p>')
     return '\n'.join(out)

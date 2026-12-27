@@ -4,7 +4,8 @@ The share is of street length: both sides under 1 m or without a sidewalk, out o
 The survey's class of 1.0-2.0 m cannot be split, so nothing is said at 1.5 m. Pedestrian streets and steps are left out.
 """
 import html, json, re
-import build_compare, town_files
+import build_compare, page_folds, town_files
+from page_folds import fold, folds
 
 NARROW = ('none', '<1.0')
 
@@ -32,7 +33,7 @@ def build(data, page, out):
     texts, districts = town_files.texts(data, page), load(data)
     source = town_files.published(data)['sources']['athens']
     main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, districts, source, l)}</main>\n' for l in ('en', 'el'))
-    with open(f'{page}/compare.html', encoding='utf8') as f: template = f.read().replace('__SITE__/compare', '__SITE__/athens-districts')
+    with open(f'{page}/compare.html', encoding='utf8') as f: template = page_folds.into(f.read()).replace('__SITE__/compare', '__SITE__/athens-districts')
     fill = {'TITLE': texts['districts.heading']['en'], 'DESCRIPTION': texts['districts.lead']['en'], 'SITE': build_compare.SITE, 'CONTENT': main,
             'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
     with open(f'{out}/athens-districts.html', 'w', encoding='utf8') as f:
@@ -49,10 +50,9 @@ def content(texts, districts, source, lang):
            f'<p class="s key"><span><i class="under"></i>{T("key")}</span></p><ol>']
     for d, place in zip(order, build_compare.places([share(districts[d]) for d in order])):
         m = districts[d]; n = round(share(m)); areas = texts[f'part.athens.{d}'][lang].split(': ', 1)[1]
-        out.append(f'<li data-district="{d}"><span class="place">{place}</span><div><h3><a href="./#athens-{d}">{T("name", n=d)}</a><b>{n}%</b></h3><p class="s">{esc(areas)}</p>'
-                   f'<div class="bar" aria-hidden="true"><i class="under" style="width:{n}%"></i></div>'
+        out.append(f'<li data-district="{d}"><details class="fold"><summary><span class="place">{place}</span><h3>{T("name", n=d)}</h3><b>{n}%</b><span class="bar" aria-hidden="true"><i class="under" style="width:{n}%"></i></span><span class="s">{esc(areas)}</span></summary><div>'
                    f'<p>{T("read", narrow=km(m["narrow"]), read=km(m["read"]), all=km(m["all"]), unknown=round(100 - 100 * m["read"] / m["all"]))}</p>'
-                   f'<p class="s">{T("broken", narrow=km(m["narrow_poor"]), wide=km(m["wide_poor"]))}</p></div></li>')
-    out.append(f'</ol><h2>{T("notes")}</h2><ul>' + ''.join(f'<li>{T("note." + k, n=build_compare.MARGIN)}</li>' for k in ('share', 'limit', 'clear', 'margin', 'date')) + '</ul>')
+                   f'<p class="s">{T("broken", narrow=km(m["narrow_poor"]), wide=km(m["wide_poor"]))}</p><p><a href="./#athens-{d}">{T("map")}</a></p></div></details></li>')
+    out.append('</ol>' + folds(fold(T('notes'), '<ul>' + ''.join(f'<li>{T("note." + k, n=build_compare.MARGIN)}</li>' for k in ('share', 'limit', 'clear', 'margin', 'date')) + '</ul>')))
     out.append(f'<p class="s">{T("source")} <a href="{esc(source["url"])}">{esc(source["title" if lang == "en" else "title_el"])}</a></p><p><a href="compare">{T("towns")}</a></p>')
     return '\n'.join(out)

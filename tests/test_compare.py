@@ -84,11 +84,11 @@ def test_visitors_reach_it_from_the_map_and_can_quote_it(visit, locale, title, w
     assert title in page.locator('main:visible h1').inner_text() and page.locator('main:visible').count() == 1
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
-    page.locator('main:visible .copy').first.click()
+    page.locator('main:visible [data-quote] > summary').first.click(); page.locator('main:visible .copy').first.click()
     page.wait_for_function("[...document.querySelectorAll('.copy')].some(b => b.textContent == b.dataset.done)")
     copied = page.evaluate('navigator.clipboard.readText()')
     assert '1.5' in copied.replace(',', '.') and copied.endswith('/compare')
     page.click('#lang')
     assert title not in page.locator('main:visible h1').inner_text()
-    page.locator('main:visible a[href="./#lamia"]').first.click(); page.wait_for_function("document.querySelector('#town').value.match(/Lamia|Λαμία/)")
+    page.click('main:visible li[data-town="lamia"] summary'); page.locator('main:visible a[href="./#lamia"]').first.click(); page.wait_for_function("document.querySelector('#town').value.match(/Lamia|Λαμία/)")
     assert page.problems == []

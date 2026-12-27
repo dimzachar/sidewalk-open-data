@@ -53,6 +53,6 @@ def test_visitors_reach_it_from_the_map_and_open_a_street(visit, locale, lang, w
     page = visit(locale=locale, width=width)
     page.click('#g-pages > summary'); page.click('a[data-t="health.link"]'); page.wait_for_selector('main:visible h1')
     assert page.inner_text('main:visible h1') == TEXT['health.title'][lang] and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    link = page.locator('main:visible section[data-town="athens"] li a').first; name = link.inner_text()
+    page.click('main:visible details[data-town="athens"] > summary'); link = page.locator('main:visible details[data-town="athens"] li a').first; name = link.inner_text()
     link.click(); page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=name)
     assert page.get_attribute('#town', 'data-town') == 'athens' and page.problems == []

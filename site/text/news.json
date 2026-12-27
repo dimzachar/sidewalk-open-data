@@ -5,6 +5,8 @@
  "news.feed": {"en": "Follow with a feed reader (RSS)", "el": "Παρακολούθηση με πρόγραμμα ανάγνωσης ροών (RSS)"},
  "news.feature": {"en": "New features", "el": "Νέες δυνατότητες"},
  "news.town": {"en": "New towns", "el": "Νέες πόλεις"},
+ "news.more.feature": {"en": "More new features", "el": "Κι άλλες νέες δυνατότητες"},
+ "news.more.town": {"en": "More new towns", "el": "Κι άλλες νέες πόλεις"},
  "news.map": {"en": "Open the map", "el": "Άνοιγμα του χάρτη"},
  "news.page": {"en": "Open the page", "el": "Άνοιγμα της σελίδας"}
 }
