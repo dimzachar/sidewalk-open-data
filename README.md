@@ -51,7 +51,7 @@ The database `sidewalk-reports` holds:
 - `reports`: "Report a wrong width" messages from visitors. No name, address or IP address is stored. A report is a lead, not a source: a width changes only when a source for it is recorded.
 - `faults`: errors in the page or the Worker, one row per fault per day with a count.
 - `misses`: what visitors looked for in vain, as one total a day for each kind and place: a `town` that is not on the map, a `search` that found nothing (under `greece` when no town was open), a `route` that no mapped street allows. Only names from the site's own lists are stored (`worker/misses.ts`), never what was typed and nothing about the visitor. A visit counts each thing once. Towns are recognised when they are in `data/inventory/`.
-- `checks`: every night, whether the municipality's layers have a new number of features and whether the source pages are still online. A new `changed_at` means there is newer data to fetch.
+- `checks`: every night, whether the municipality's layers have a new number of features and whether the source pages are still online. They run in batches of six sources, one request each, because the free plan allows 50 requests to other sites at a time. A source that no program can open says "can't be checked automatically" and why (`unchecked` in `data/towns/<town>.json`). A new `changed_at` means there is newer data to fetch.
 
 Each night GitHub also prints the new reports, recent faults, changed checks and the week's misses in its log, encrypted because that log is public (`scripts/signals.sh`).
 
@@ -66,7 +66,7 @@ Each night GitHub also prints the new reports, recent faults, changed checks and
 | Reports | 5 a minute per visitor, 30 a minute from everybody, 300 a day. The same report on the same day is kept once |
 | Faults | 10 a minute per visitor, 30 a minute from everybody, 50 different ones a day |
 | Misses | 5 a visit, 10 a minute per visitor, 30 a minute from everybody. They share the visitor's 10 a minute with reports and faults |
-| `/api/health`, `/api/nightly/*` | 30 a minute per visitor. Each nightly job runs once a day |
+| `/api/health`, `/api/nightly/*` | 30 a minute per visitor. The backup and each batch of checks run once a day |
 
 - A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. The limits a minute are approximate, and each Cloudflare location counts for itself.
 - `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there.

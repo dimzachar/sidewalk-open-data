@@ -22,11 +22,22 @@ permissions:
 jobs:
   nightly:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     env:
       SITE: https://sidewalk-map.q2wz0v.workers.dev
     steps:
-      - run: curl -sS --fail-with-body --retry 3 -m 60 -X POST "$SITE/api/nightly/checks"
+      # the free plan limits what one request may do, so each looks at a few sources and says how many requests it takes
+      - run: |
+          failed=0 batches=1
+          for ((batch = 1; batch <= batches; batch++)); do
+            if answer=$(curl -sS --fail-with-body --retry 3 -m 60 -X POST "$SITE/api/nightly/checks?batch=$batch"); then
+              batches=$(jq -e .batches <<< "$answer")
+            else
+              failed=1
+            fi
+          done
+          jq . <<< "$answer"
+          exit "$failed"
       - if: always()
         run: curl -sS --fail-with-body -m 60 -X POST "$SITE/api/nightly/backup"
 

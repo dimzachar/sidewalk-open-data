@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { backUp } from "./backup.ts";
-import { runChecks } from "./checks.ts";
+import { BATCHES, runChecks } from "./checks.ts";
 import { visitorOf } from "./limits.ts";
 import { serveMcp } from "./mcp.ts";
 import { addMiss } from "./misses.ts";
@@ -10,7 +10,7 @@ const json = (body: unknown, status = 200) => Response.json(body, { status, head
 
 /** The files of the map are served before this runs. Only what is not a file arrives here. */
 async function answer(request: Request): Promise<Response> {
-	const { pathname } = new URL(request.url);
+	const { pathname, searchParams } = new URL(request.url);
 	if (pathname === "/mcp") {
 		return serveMcp(request);
 	}
@@ -31,26 +31,33 @@ async function answer(request: Request): Promise<Response> {
 		if (!success) {
 			return Response.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
 		}
-		return job ? nightly(job) : health();
+		return job ? nightly(job, Number(searchParams.get("batch") ?? 1)) : health();
 	}
 	return pathname.startsWith("/api/") ? json({ error: "Not found" }, 404) : new Response("Not found", { status: 404 });
 }
 
-/** .github/workflows/nightly.yml asks for each job once a day. Anyone may ask, but a job runs only once a day. */
-async function nightly(job: "checks" | "backup"): Promise<Response> {
+/**
+ * .github/workflows/nightly.yml asks for each job once a day. Anyone may ask, but a job runs only once a day.
+ * The checks come in batches, each a request and a job of its own, because the free plan limits what one request may do.
+ */
+async function nightly(job: "checks" | "backup", batch: number): Promise<Response> {
+	const batches = job === "checks" ? BATCHES : 1;
+	if (!Number.isInteger(batch) || batch < 1 || batch > batches) {
+		return json({ error: `There are ${batches} batches` }, 400);
+	}
 	const now = new Date().toISOString();
 	const claimed = await env.REPORTS.prepare(
 		"INSERT INTO checks (name, value, checked_at) VALUES (?1, ?2, ?3) ON CONFLICT DO UPDATE SET value = ?2, checked_at = ?3 WHERE value <> ?2",
 	)
-		.bind(`run ${job}`, now.slice(0, 10), now)
+		.bind(job === "checks" ? `run checks ${batch}` : "run backup", now.slice(0, 10), now)
 		.run();
 	if (claimed.meta.changes) {
-		await (job === "backup" ? backUp() : runChecks());
+		await (job === "backup" ? backUp() : runChecks(batch));
 	}
 	const { results } = await env.REPORTS.prepare("SELECT name, value, problem FROM checks WHERE name NOT LIKE 'run %' ORDER BY name").all();
 	// a source that is down is worth knowing; a backup that cannot be restored is a failure
 	const ok = job === "checks" || results.some(({ name, value, problem }) => name === "backup" && value !== null && problem === null);
-	return json({ ok, ran: claimed.meta.changes > 0, results }, ok ? 200 : 500);
+	return json({ ok, ran: claimed.meta.changes > 0, batches, results }, ok ? 200 : 500);
 }
 
 /** scripts/deploy.sh rolls back unless this says ok. It reads one row of each database, however large they grow. */

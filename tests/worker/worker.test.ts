@@ -2,7 +2,7 @@ import { env, exports } from "cloudflare:workers";
 import { applyD1Migrations } from "cloudflare:test";
 import { afterEach, beforeAll, beforeEach, expect, inject, it, vi } from "vite-plus/test";
 import { copyAndRestore } from "../../worker/backup.ts";
-import { LAYERS, note, PAGES, runChecks } from "../../worker/checks.ts";
+import { BATCHES, FREE_FETCHES, LAYERS, note, PAGES, runChecks } from "../../worker/checks.ts";
 import { visitorOf } from "../../worker/limits.ts";
 import ids from "../../worker/segment-ids.json" with { type: "json" };
 
@@ -17,6 +17,16 @@ const post = (path: string, body: unknown, headers: Record<string, string> = {})
 const good = { segment: ids[0], part: "left", width: 0.8, note: "Measured with a tape" };
 const reports = async () => (await env.REPORTS.prepare("SELECT * FROM reports ORDER BY id").all()).results;
 const schools = () => env.REPORTS.prepare("SELECT * FROM checks WHERE name = 'layer edu_poi_scholikes_monades'").first();
+const checkAll = async () => {
+	for (let batch = 1; batch <= BATCHES; batch += 1) {
+		await runChecks(batch);
+	}
+};
+const askBatch = async (batch: string) => {
+	const response = await exports.default.fetch(`${SITE}/api/nightly/checks?batch=${batch}`, { method: "POST" });
+	const body: { ran?: boolean; batches?: number } = await response.json();
+	return [response.status, body.ran, body.batches];
+};
 const nightlyBackup = async () => {
 	const response = await exports.default.fetch(`${SITE}/api/nightly/backup`, { method: "POST" });
 	const body: { ran: boolean } = await response.json();
@@ -102,18 +112,69 @@ it("notices a change in the municipality's data, but not in an outage", async ()
 	vi.spyOn(globalThis, "fetch").mockImplementation(
 		async () => new Response(`<x numberOfFeatures="${layers.count}"/>`, { status: layers.status }),
 	);
-	await runChecks();
+	await checkAll();
 	expect(await schools()).toMatchObject({ value: "33 features", changed_at: null, failing_since: null });
 	layers.status = 503;
-	await runChecks();
+	await checkAll();
 	expect(await schools()).toMatchObject({ value: "33 features", changed_at: null, problem: "answered 503" });
 	layers.status = 200;
 	layers.count = 35;
-	await runChecks();
+	await checkAll();
 	expect(await schools()).toMatchObject({ value: "35 features", previous: "33 features", failing_since: null, problem: null });
 	expect((await schools())?.changed_at).not.toBeNull();
 	const { results } = await env.REPORTS.prepare("SELECT name FROM checks").all();
 	expect(results.length).toBe(LAYERS.length + 3 + Object.keys(PAGES).length);
+});
+
+it("never passes the free plan's requests in one batch, even when every site redirects without end", async () => {
+	const fetched = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.redirect("https://elsewhere.example/", 302));
+	for (let batch = 1; batch <= BATCHES; batch += 1) {
+		fetched.mockClear();
+		await runChecks(batch);
+		expect(fetched.mock.calls.length).toBeLessThanOrEqual(FREE_FETCHES);
+	}
+	expect(await schools()).toMatchObject({ value: null, problem: "redirected more than 4 times" });
+});
+
+it("follows a redirect, says who is asking, and asks the European catalogue whether a dataset is there", async () => {
+	const fetched = vi
+		.spyOn(globalThis, "fetch")
+		.mockImplementation(async (url) =>
+			String(url).endsWith("/moved")
+				? new Response('<x numberOfFeatures="33"/>')
+				: new Response(null, { status: 301, headers: { Location: "/moved" } }),
+		);
+	await checkAll();
+	expect(await schools()).toMatchObject({ value: "33 features", problem: null });
+	const asked = fetched.mock.calls.map(([url]) => String(url));
+	expect(asked.filter((url) => url.startsWith("https://data.europa.eu/data/"))).toEqual([]);
+	expect(asked.some((url) => url.startsWith("https://data.europa.eu/api/hub/search/datasets/"))).toBe(true);
+	for (const [, options] of fetched.mock.calls) {
+		const headers = new Headers(options?.headers);
+		expect(headers.get("User-Agent")).toContain("automated nightly check");
+		expect(headers.get("Accept")).toBe("*/*");
+	}
+});
+
+it("does not call a source an outage when no program can open it", async () => {
+	vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("", { status: 526 }));
+	await checkAll();
+	expect(await env.REPORTS.prepare("SELECT * FROM checks WHERE name = 'page Peristeri streets layer'").first()).toMatchObject({
+		value: "can't be checked automatically: its server leaves out a certificate",
+		failing_since: null,
+		problem: null,
+	});
+});
+
+it("runs each batch of checks once a day, and refuses one that does not exist", async () => {
+	vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response('<x numberOfFeatures="1"/>'));
+
+	expect(await askBatch("1")).toEqual([200, true, BATCHES]);
+	expect(await askBatch("1")).toEqual([200, false, BATCHES]);
+	expect(await askBatch(String(BATCHES))).toEqual([200, true, BATCHES]);
+	for (const wrong of ["0", "1.5", "x", String(BATCHES + 1)]) {
+		expect((await askBatch(wrong))[0]).toBe(400);
+	}
 });
 
 it("backs up every report and proves that the copy can be restored", async () => {

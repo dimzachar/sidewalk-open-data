@@ -16,6 +16,7 @@ space      "note" in both languages: what a reader of the page /space must know 
 municipality  the name in data/inventory/ of the municipality the town is in, only when the two names differ, as for Stavroupoli in Pavlos Melas. The page
            that says which towns are here (scripts/build_coverage.py) would otherwise list that municipality as missing
 pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
+unchecked  why the nightly checks cannot open one of those pages although a reader can, by the name of the check. They then say so instead of reporting an outage
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the page's description for search engines: in is "whole", "part", "crete" or "planned", and the words in both languages
 """
@@ -75,6 +76,12 @@ def open_data(data):
 def pages(data):
     """The pages that the nightly checks open for the towns."""
     return _joined({}, ((n, t.get('pages', {})) for n, t in files(data).items()), 'page')
+
+def unchecked(data):
+    """Those of the pages that no program can open, and why."""
+    found = _joined({}, ((n, t.get('unchecked', {})) for n, t in files(data).items()), 'unchecked page'); stray = sorted(set(found) - set(pages(data)))
+    if stray: sys.exit(f'"unchecked" names a page that no town has: {stray[0]}')
+    return found
 
 def municipality_id(name): return re.sub('[^a-z]+', '-', name.lower()).strip('-')
 
