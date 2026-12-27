@@ -44,7 +44,7 @@ def test_every_view_works_in_both_towns(visit):
         choose(page, town)
         for mode in ('walk', 'fix', 'road', 'plan', 'src', 'steps'):
             page.click(f'#m-{mode}')
-            assert page.locator('#keys .k').count() >= 5
+            rows = page.locator('#keys .k').all_inner_texts(); assert len(rows) >= (5 if town == 'agios-nikolaos' else 1) and not [r for r in rows if r.endswith('\n0.0 km')], (town, mode, rows)      # Elounda has fewer kinds of width
             assert page.locator('#rank .rk').first.is_visible() == (mode == 'fix')
             assert colours(page) > 2, (town, mode)
     assert not page.problems
