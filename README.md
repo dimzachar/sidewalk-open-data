@@ -314,13 +314,14 @@ Agios Nikolaos and Elounda have a longer summary (`site/summary.js`), and there 
 
 ## Finding a street
 
-The search box finds towns and streets. "Streets near me" opens the street nearest to the visitor. `scripts/build_search.py` makes the two files behind them, `street-names.json` and `street-squares.json`, from every town's dataset, so a new town needs nothing here.
+The search box finds towns, streets, schools and health services. "Streets near me" opens the street nearest to the visitor. `scripts/build_search.py` makes the two files behind them, `street-names.json` and `street-squares.json`, from every town's dataset, so a new town needs nothing here.
 
 - The street names load when somebody starts to type, not with the page.
 - Names are compared by sound, as for towns: "ermou" finds Ερμού, and so does every name as `site/latin.js` writes it. A town can be typed too: "ermou athina". The same name in two towns, or in two districts of Athens, is two results.
 - Of the streets that fit equally well, the one most people mean goes first: its length, times the square root of the length of all streets of its town. A first name may be left out, so "Τσιμισκή" starts with Ιωάννη Τσιμισκή in Thessaloniki. A whole name counts double. The town that is open always goes first.
 - Short and whole words find each other: "Ελευθερίου Βενιζέλου" finds a street that a source writes "Ελ. Βενιζέλου", and "αγ δημητριου" finds Αγίου Δημητρίου. Another word must fit as a whole, and the name of a town is never read as the rest of an initial.
 - The dataset has no house numbers. A number after the name is left out when no street has it, and the first street in the list says so. A number that comes first is part of the name, as in "28 Οκτωβρίου".
+- Schools and health services are found by name too, in the towns that have a file in `data/places/`. `scripts/build_places.py` writes them to `named-places.json`. A number must be the same, so "7 δημοτικό" does not find the 74th, and "hospital" also finds νοσοκομείο. With such a word they go before the streets, otherwise up to three come after the first streets. Choosing one marks it on the map and opens the nearest street. Bus stops are left out, because most are named after their street.
 - A municipality that was checked but is not on the map comes first in the list, and opens `/coverage`. Its name must be typed whole, so that "Kifisias" still finds the street. Beside other words, as in "Ermou Glyfada", it is only looked for when nothing else was found. The names are in `missing-towns.json`, which `scripts/build_coverage.py` writes.
 - The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
 - A street counts as near up to 150 m. Further away, the page says which town on the map is nearest. A location vaguer than 1 km is not used, and one vaguer than 40 m comes with a warning.

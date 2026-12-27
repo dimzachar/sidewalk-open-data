@@ -1,4 +1,4 @@
-/* Choosing a town: a search box, which also finds streets (find.js), and a map of Greece with a mark for every town.
+/* Choosing a town: a search box, which also finds streets, schools and health services (find.js), and a map of Greece with a mark for every town.
    Both are made from data/towns/<town>.json, so a new town needs nothing here. */
 const Towns = (() => {
   const GREEK = 'αβγδεζηικλμνξοπρστυφω', LATIN = 'avgdeziiklmnxoprstyfo';
@@ -27,16 +27,16 @@ const Towns = (() => {
     return out;
   }
 
-  function panel({ script, towns, current, planned, T, both, esc, get, fault, open, openStreet }) {
+  function panel({ script, towns, current, planned, T, both, esc, get, fault, open, openStreet, openPlace }) {
     const $ = i => document.getElementById(i), box = $('town'), list = $('town-list');
     const name = a => T('area.'+a), kind = a => (planned(a) ? 'planned' : 'today'), only = a => T(towns[a].property_lines ? 'town.property' : 'town.planned');
     const all = () => Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang));
     const pick = async a => { misses?.chose(); shut(); if (current()) close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
       box.value = name(a); await open(a); label(); };
     const streets = Find.names({ get, plain, sound, words }), titles = a => both('area.'+a);
-    const choose = o => (o.missing ? toCoverage() : o.street ? toStreet(o) : pick(o.town));
+    const choose = o => (o.missing ? toCoverage() : o.street || o.place ? toStreet(o) : pick(o.town));
     const toCoverage = () => { misses?.leave(); location.href = 'coverage'; }; // the town was looked for in vain, so it counts
-    const toStreet = async o => { misses?.chose(); shut(); if (current()) close(); box.blur(); await openStreet(o); label(); };
+    const toStreet = async o => { misses?.chose(); shut(); if (current()) close(); box.blur(); await (o.place ? openPlace : openStreet)(o); label(); };
     // On the start page no town is open: current() is null, the box is empty and the map of Greece stays until a town has loaded
     const shown = () => (current() ? name(current()) : '');
     // the town comes first in the title, because a tab or a bookmark shows only its start
@@ -46,7 +46,7 @@ const Towns = (() => {
     let misses;
     const watch = () => (misses ? misses.type(box.value) : script('misses.js').then(() => { misses ||= Misses.search({ current: () => current() || 'greece', result: typed => {
       if (!streets.ready()) return null;
-      const towns = all().filter(a => matches(typed, titles(a))).length, found = streets.search(typed, current(), titles).streets.length;
+      const towns = all().filter(a => matches(typed, titles(a))).length, found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length;
       return { towns, streets: found, missing: streets.missing(typed, !found)?.id };
     } }); misses.type(box.value); }).catch(() => {}));
 
@@ -62,15 +62,20 @@ const Towns = (() => {
     function offer(typed) {
       const asked = typed.trim(), known = streets.ready(), is = list => list.some(n => sound(n) === sound(asked));
       const { streets: hits, more, number } = asked.length > 1 && known ? streets.search(typed, current(), titles) : { streets: [], more: 0 };
+      const by = asked.length > 2 && known ? streets.near(typed, current(), titles) : { places: [], more: 0 };
       const numbered = number && hits[0]; // the first street says that the house number was left out
       const cities = all().filter(a => matches(typed, titles(a))).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
       // a whole name goes before the start of one, and a town before a street that has only its last word typed
       const first = s => s.full || (s.sure && !cities.length);
-      const lost = asked.length > 2 && !cities.length && streets.missing(asked, !hits.length); // before the streets, because many are named after a town
+      const lost = asked.length > 2 && !cities.length && streets.missing(asked, !hits.length && !by.places.length); // before the streets, because many are named after a town
       found = [...(lost ? [{ missing: lost }] : []), ...cities.filter(sure), ...hits.filter(first), ...cities.filter(c => !sure(c)), ...hits.filter(s => !first(s))];
-      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="a-missing" data-missing="${o.missing.id}" aria-selected="false"><i></i><span>${T('street.town_missing', { town: esc(o.missing.names[+(document.documentElement.lang === 'el')]) })}<br><u class="s">${T('street.town_why')}</u></span></li>` : o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${esc(o.street)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.street) !== o.street ? esc(latin(o.street)) + ', ' : ''}${esc(name(o.town))}${o.part ? ', ' + T(`part.${o.town}.${o.part}`) : ''}${o === numbered ? `<br>${T('street.number', { number: esc(number) })}` : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
+      // Schools and health services go before the streets when a word such as "school" was typed. Otherwise a street is meant, and a few come after the first streets
+      const some = by.kind || !hits.length ? by.places : by.places.slice(0, 3), before = found.findIndex(o => o.street);
+      found.splice(by.kind ? (before < 0 ? found.length : before) : Math.min(found.length, 5), 0, ...some);
+      const unseen = [more && T('street.more', { n: more }), by.places.length && by.more + by.places.length - some.length && T('spot.more', { n: by.more + by.places.length - some.length })].filter(Boolean).join(' ');
+      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="a-missing" data-missing="${o.missing.id}" aria-selected="false"><i></i><span>${T('street.town_missing', { town: esc(o.missing.names[+(document.documentElement.lang === 'el')]) })}<br><u class="s">${T('street.town_why')}</u></span></li>` : o.place ? `<li role="option" id="s-${i}" data-place="${esc(o.place)}" data-in="${o.town}" aria-selected="false"><i class="spot-at"></i><span>${esc(o.place)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.place) !== o.place ? esc(latin(o.place)) + '<br>' : ''}${T('spot.'+o.kind)}, ${esc(name(o.town))}${o.part ? ', ' + T(`part.${o.town}.${o.part}`) : ''}</span></span></li>` : o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${esc(o.street)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.street) !== o.street ? esc(latin(o.street)) + ', ' : ''}${esc(name(o.town))}${o.part ? ', ' + T(`part.${o.town}.${o.part}`) : ''}${o === numbered ? `<br>${T('street.number', { number: esc(number) })}` : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
       list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
-      $('town-none').textContent = asked.length > 1 && !known ? T(missing ? 'street.not_loaded' : 'street.loading') : more ? T('street.more', { n: more }) : found.length ? '' : T('town.none');
+      $('town-none').textContent = asked.length > 1 && !known ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T('town.none');
       mark(asked && found.length ? 0 : -1);
     }
     /** The street names come with the first letters typed, not with the page. */
