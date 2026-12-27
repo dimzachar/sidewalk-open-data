@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from PIL import Image, ImageDraw
-from shapely.geometry import LineString, Point, shape
+from shapely.geometry import LineString
 from conftest import choose, details
 from test_map import colours, english, ready
 

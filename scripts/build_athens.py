@@ -19,11 +19,11 @@ street and where a long line is cut, and leaves a side blank when the block side
 """
 import warnings; warnings.filterwarnings("ignore", category=DeprecationWarning)
 import csv, json, math, re, sys
-from collections import Counter, defaultdict
+from collections import Counter
 import duckdb
 from pyproj import Transformer
 from shapely import wkb
-from shapely.geometry import Point, mapping, shape
+from shapely.geometry import Point, shape
 from shapely.ops import linemerge, substring, transform
 from shapely.strtree import STRtree
 

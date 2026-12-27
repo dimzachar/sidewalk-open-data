@@ -2,7 +2,7 @@
 Usage : python fetch_osm_places.py <osm_places.json>
 """
 import sys
-import subprocess,json,re,xml.etree.ElementTree as E,collections
+import subprocess,json,xml.etree.ElementTree as E,collections
 out={}
 def get(b):
     r=subprocess.run(['curl','-sS','-m','50',f'https://api.openstreetmap.org/api/0.6/map?bbox={",".join(map(str,b))}'],capture_output=True).stdout

@@ -218,6 +218,16 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 
 - OpenStreetMap maps some practices of one doctor as a clinic. `PRACTICES` in the script leaves those out by their OpenStreetMap id. Look at the health services of a new town and add its practices there. "Fix first" does not count them either. They stay in `data/places/`.
 
+## Two homes
+
+`scripts/build_homes.py` writes [`/homes`](https://sidewalk-map.q2wz0v.workers.dev/homes): somebody who chooses between two places to live types two streets or neighbourhoods and sees them side by side. `site/homes.js` does the comparing in the browser. A new town needs nothing here.
+
+- What is counted around a place is what the map counts around a neighbourhood (`site/features/around-here.js`): 400 m, and a share only where enough was read.
+- Two shares are set against each other only when they mean the same: surveys that both record missing sidewalks, with one limit that the classes of both towns split at. Otherwise the page says why not, and gives no figure. There is no overall score.
+- The way to the nearest school and health service is the shortest one, worked out with `site/route.js`. A stretch is called narrow only when both of its sides are known to be.
+- The two places stand after `#` in the address, which is never sent to the server.
+- `homes/<town>.json` has the widths and `homes/<town>-near.json` what comes from OpenStreetMap, apart because of the terms of some towns.
+
 ## Reading another study
 
 `scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF. When they are vector drawings, it finds the pages, reads the legend (colours, thicknesses, classes, scale, date) itself. It places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.

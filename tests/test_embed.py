@@ -1,5 +1,5 @@
 """The map that other sites show in an article: it works there, says what the page says, asks nobody else for anything, and is the only page that may be shown there."""
-import gzip, html, http.server, json, re, threading, urllib.error
+import gzip, html, http.server, json, re, threading
 from pathlib import Path
 import pytest
 import town_files

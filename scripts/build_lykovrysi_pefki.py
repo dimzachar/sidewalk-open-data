@@ -21,7 +21,7 @@ import numpy as np, pymupdf
 from scipy.ndimage import gaussian_filter
 from scipy.signal import fftconvolve
 from scipy.spatial import cKDTree
-from shapely.geometry import LineString, Point
+from shapely.geometry import Point
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 import build_picture_towns, map_layer

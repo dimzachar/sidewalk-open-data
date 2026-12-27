@@ -1,10 +1,9 @@
 """The summary of every town with a file of its own: each figure recomputed from the dataset, with what the source covers and leaves unknown beside it."""
 import json, re
 from pathlib import Path
-import pytest
 import town_files
 from conftest import choose
-from test_map import TEXT, english, ready
+from test_map import TEXT, ready
 from test_summary import printed
 
 DATA = Path(__file__).parent.parent / 'data'

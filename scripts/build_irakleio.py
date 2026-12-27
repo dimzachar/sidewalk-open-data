@@ -20,7 +20,7 @@ survey_sidewalk_left/right_min/max_m both sidewalks have this width; 0 means tha
 survey_sidewalk_narrower_m, _wider_m the two sidewalks, where they differ
 survey_page                          PDF page of the row
 """
-import collections, json, os, re, subprocess, sys
+import collections, json, os, subprocess, sys
 from shapely.geometry import LineString, Point, box
 from shapely.strtree import STRtree
 import map_layer as ml
