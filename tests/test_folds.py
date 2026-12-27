@@ -12,7 +12,7 @@ def fold(page, e): page.locator(f'{e} > summary').click()
 def test_what_is_opened_moves_up_under_the_map(visit, locale):
     page = ready(visit(390, 844, locale=locale, town='athens-1'), False)
     fold(page, '#walk'); page.locator('#wk-from').wait_for(); under_the_map(page, '#walk'); assert top(page, '#wk-to') < 844
-    fold(page, '#g-town'); page.wait_for_function("innerHeight + scrollY >= document.documentElement.scrollHeight - 1")      # so little follows that the page ends first
+    fold(page, '#g-town'); under_the_map(page, '#g-town')      # what follows, down to the terms and the privacy page, is just enough for it to get there
     assert MAP <= top(page, '#g-town') and page.locator('#sum').bounding_box()['y'] < 800
     fold(page, '#feature-town-who-fits'); page.locator('[data-who=together]').wait_for(); under_the_map(page, '#feature-town-who-fits')
     assert top(page, '[data-found=narrow]') < 844 and not page.problems      # the choices and what the colours mean
