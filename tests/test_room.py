@@ -13,7 +13,7 @@ stretches = lambda town: json.loads((ROOT / f'_site/data/v1/towns/{town}.json').
 
 def test_every_stretch_is_counted_as_its_picture_shows_it(visit):
     page = ready(visit()); page.add_script_tag(url='picture.js'); seen = Counter()
-    same = {'already': {'already'}, 'fits': {'fits 2.05'}, 'smaller': {'fits 1.7', 'already'}, 'unsure': {'unsure'}, 'narrow': {'one', 'level', 'tiny', 'unsure'}}
+    same = {'already': {'already'}, 'fits': {'fits 2.05'}, 'smaller': {'fits 1.7', 'already'}, 'unsure': {'unsure'}, 'narrow': {'one', 'level', 'tiny', 'narrow'}}
     for town in TOWNS:
         shown = page.evaluate("""async town => { const { plan } = await import('./features/proper-sidewalk.js');
             return (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => { const p = plan(Picture.facts(s)); return [p.is + (p.is === 'fits' ? ' ' + p.to : ''), p.road?.[0]]; }); }""", town)

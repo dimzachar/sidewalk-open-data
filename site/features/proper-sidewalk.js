@@ -18,7 +18,7 @@ const round = v => Math.round(v * 100) / 100, low = w => w.min_m ?? 0, high = w 
 export const room = w => ROOM.find(([from]) => w >= from);
 
 /** What can be drawn for the facts of a stretch (Picture.facts): {is, to, sides, road, total}, with each width as [least, most].
-    is "fits", "level" for one level street, or why nothing is drawn: "unknown", "already", "one", "unsure", "tiny". */
+    is "fits", "level" for one level street, or why nothing is drawn: "unknown", "already", "one", "unsure", "narrow", "tiny". */
 export function plan(f) {
   const { left, right, road } = f;
   if (f.state !== 'existing' || f.foot || !left || !right || !road) return { is: 'unknown' };
@@ -36,7 +36,7 @@ export function plan(f) {
   }
   if (may) return { is: 'unsure' };
   if (two.some(w => low(w) >= PROPER[1])) return { is: 'one' };
-  return { is: total[0] >= LANE ? 'level' : total[1] < LANE ? 'tiny' : 'unsure', total };
+  return { is: total[0] >= LANE ? 'level' : total[1] < LANE ? 'tiny' : 'narrow', total };
 }
 
 const WIDE = 1080, HIGH = 1350, SIDE = 64, KERB = 0.12, OPEN = 0.5; // pixels, and metres: the height of a kerb and how far a width without an upper end is drawn

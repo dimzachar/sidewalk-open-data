@@ -29,7 +29,7 @@ def expected(left, right, road):
         if road[0] - missing(left, to, 0) - missing(right, to, 0) >= 3.5 - 1e-9: return f'fits {to}'
     if road[1] - missing(left, 1.7, 1) - missing(right, 1.7, 1) >= 3.5 - 1e-9: return 'unsure'
     if max(left[0], right[0]) >= 1.7: return 'one'
-    return 'level' if left[0] + right[0] + road[0] >= 3.5 - 1e-9 else 'tiny' if left[1] + right[1] + road[1] < 3.5 else 'unsure'
+    return 'level' if left[0] + right[0] + road[0] >= 3.5 - 1e-9 else 'tiny' if left[1] + right[1] + road[1] < 3.5 else 'narrow'
 
 def test_what_fits_follows_from_the_widths_of_every_stretch_and_the_total_stays(visit):
     page = ready(visit()); page.add_script_tag(url='picture.js'); seen = Counter()
@@ -46,7 +46,7 @@ def test_what_fits_follows_from_the_widths_of_every_stretch_and_the_total_stays(
             for new, old in zip(p['sides'], w): assert new is None or (new[0] >= p['to'] and new[0] >= old[0] and new[1] >= old[1]), 'nobody loses a sidewalk'
             if all(a == b for a, b, _ in w):       # exact widths: to the centimetre what it was
                 after = sum((new or old)[0] for new, old in zip(p['sides'], w)) + p['road'][0]; assert abs(after - sum(x[0] for x in w)) < .011, (s['id'], w, p)
-    assert set(seen) == {'already', 'fits 2.05', 'fits 1.7', 'unsure', 'one', 'level', 'tiny'} and not page.problems
+    assert set(seen) == {'already', 'fits 2.05', 'fits 1.7', 'unsure', 'one', 'level', 'narrow', 'tiny'} and not page.problems
 
 def look(page, town, fits):
     s = next(s for s in stretches(town) if s['street_name'] and (w := parts(s)) and fits(expected(*w), w)); open_street(page, s); page.click(f'{BOX} summary')
@@ -62,7 +62,7 @@ def test_the_picture_says_what_gives_way(visit, town, fits, says):
     assert all(x in said for x in says) and 'Source: ' in said, said
     assert not re.search(r'undefined|null|NaN|Infinity|999|proper-sidewalk\.|sharing\.|€', said) and not page.problems
 
-@pytest.mark.parametrize('town, wanted', [('dafni-ymittos', 'already'), ('agios-nikolaos', 'unsure'), ('athens', 'one')])
+@pytest.mark.parametrize('town, wanted', [('dafni-ymittos', 'already'), ('agios-nikolaos', 'unsure'), ('agios-nikolaos', 'narrow'), ('athens', 'one')])
 def test_where_nothing_can_be_drawn_it_says_why(visit, town, wanted):
     page = ready(visit()); *_, said = look(page, town, lambda is_, w: is_ == wanted)
     assert TEXT[f'proper-sidewalk.is.{wanted}']['en'].split('{')[0] in said and not page.locator(f'{BOX} img').count() and not page.problems
@@ -92,6 +92,6 @@ def test_it_is_saved_and_sent_on_a_phone_in_greek(visit):
 
 def test_every_text_is_used_and_every_text_asked_for_exists():
     code = (ROOT / 'site/features/proper-sidewalk.js').read_text(encoding='utf8'); has = {k.removeprefix('proper-sidewalk.') for k in TEXT if k.startswith('proper-sidewalk.')} - {'street'}
-    grown = {'is.' + k for k in ('unknown', 'already', 'one', 'unsure', 'tiny', 'divided')} | {'room.' + k for k in re.findall(r"\[(?:[\d.]+|LANE), '(\w+)', '", code)}
+    grown = {'is.' + k for k in ('unknown', 'already', 'one', 'unsure', 'narrow', 'tiny', 'divided')} | {'room.' + k for k in re.findall(r"\[(?:[\d.]+|LANE), '(\w+)', '", code)}
     assert has - grown == {k for k in has if f"'{k}'" in code} and grown <= has
     assert {k for a in re.findall(r"\bt\(([^()]*?'[^()]*?)[,)]", code) for k in re.findall(r"'([\w.]+)'", a) if k[-1] != '.'} <= has
