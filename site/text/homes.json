@@ -1,0 +1,326 @@
+{
+ "homes.link": {
+  "en": "Compare two homes",
+  "el": "Σύγκριση δύο σπιτιών"
+ },
+ "homes.title": {
+  "en": "Two homes: compare the sidewalks around them",
+  "el": "Δύο σπίτια: συγκρίνετε τα πεζοδρόμια γύρω τους"
+ },
+ "homes.lead": {
+  "en": "Choosing between two places to live? See how the sidewalks around each one are, the way to the nearest school and health service, and the steps nearby.",
+  "el": "Διαλέγετε ανάμεσα σε δύο σπίτια; Δείτε πώς είναι τα πεζοδρόμια γύρω από το καθένα, η διαδρομή ως το κοντινότερο σχολείο και την κοντινότερη μονάδα υγείας, και τα σκαλοπάτια εκεί κοντά."
+ },
+ "homes.script": {
+  "en": "This page needs JavaScript, because the comparison is worked out in your browser.",
+  "el": "Η σελίδα χρειάζεται JavaScript, γιατί η σύγκριση γίνεται στον browser σας."
+ },
+ "homes.example": {
+  "en": "See an example: Pagrati and Kypseli in Athens",
+  "el": "Δείτε ένα παράδειγμα: Παγκράτι και Κυψέλη στην Αθήνα"
+ },
+ "homes.first": {
+  "en": "First home",
+  "el": "Πρώτο σπίτι"
+ },
+ "homes.second": {
+  "en": "Second home",
+  "el": "Δεύτερο σπίτι"
+ },
+ "homes.field": {
+  "en": "Street or neighbourhood",
+  "el": "Δρόμος ή γειτονιά"
+ },
+ "homes.hood": {
+  "en": "Neighbourhood",
+  "el": "Γειτονιά"
+ },
+ "homes.loading": {
+  "en": "Loading…",
+  "el": "Φόρτωση…"
+ },
+ "homes.not_loaded": {
+  "en": "This did not load. Check your connection and try again.",
+  "el": "Δεν φορτώθηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
+ },
+ "homes.none": {
+  "en": "Nothing found with this name. Try the street or the neighbourhood without a house number.",
+  "el": "Δεν βρέθηκε κάτι με αυτό το όνομα. Δοκιμάστε τον δρόμο ή τη γειτονιά χωρίς αριθμό."
+ },
+ "homes.only_town": {
+  "en": "That is a whole town. Type a street or a neighbourhood in it.",
+  "el": "Αυτό είναι ολόκληρη πόλη. Γράψτε έναν δρόμο ή μια γειτονιά της."
+ },
+ "homes.missing_why": {
+  "en": "See why",
+  "el": "Δείτε γιατί"
+ },
+ "homes.missing": {
+  "en": "{town} is not on the map yet.",
+  "el": "Δεν είναι ακόμη στον χάρτη: {town}."
+ },
+ "homes.along": {
+  "en": "Where on this street?",
+  "el": "Σε ποιο σημείο του δρόμου;"
+ },
+ "homes.near": {
+  "en": "Near {street}",
+  "el": "Κοντά στον δρόμο: {street}"
+ },
+ "homes.middle": {
+  "en": "Point {n} of {all}",
+  "el": "Σημείο {n} από {all}"
+ },
+ "homes.unnamed": {
+  "en": "Street without a name on the map",
+  "el": "Δρόμος χωρίς όνομα στον χάρτη"
+ },
+ "homes.same": {
+  "en": "Both homes are at the same place. Change one of them to compare.",
+  "el": "Και τα δύο σπίτια είναι στο ίδιο σημείο. Αλλάξτε το ένα για να συγκρίνετε."
+ },
+ "homes.walks": {
+  "en": "Sidewalks within {r} m",
+  "el": "Πεζοδρόμια έως {r} μ. γύρω"
+ },
+ "homes.fewer": {
+  "en": "Around {a}, a smaller share of the sidewalks is {w}: {n}, against {m} around {b}.",
+  "el": "Στο σημείο «{a}» μικρότερο ποσοστό πεζοδρομίων είναι {w}: {n}, έναντι {m} στο σημείο «{b}»."
+ },
+ "homes.alike": {
+  "en": "The sidewalks around both are about the same: {n} around {a} and {m} around {b} are {w}.",
+  "el": "Τα πεζοδρόμια γύρω και από τα δύο σημεία είναι περίπου ίδια. Στο σημείο «{a}» {n} είναι {w}, και στο σημείο «{b}» {m}."
+ },
+ "homes.bad.under": {
+  "en": "under {w} m wide or missing",
+  "el": "κάτω από {w} μ. ή λείπουν"
+ },
+ "homes.bad.up_to": {
+  "en": "up to {w} m wide or missing",
+  "el": "έως {w} μ. ή λείπουν"
+ },
+ "homes.bad.usually": {
+  "en": "usually under {w} m wide or missing",
+  "el": "συνήθως κάτω από {w} μ. ή λείπουν"
+ },
+ "homes.only.under": {
+  "en": "under {w} m wide",
+  "el": "κάτω από {w} μ."
+ },
+ "homes.only.up_to": {
+  "en": "up to {w} m wide",
+  "el": "έως {w} μ."
+ },
+ "homes.only.usually": {
+  "en": "usually under {w} m wide",
+  "el": "συνήθως κάτω από {w} μ."
+ },
+ "homes.under_1": {
+  "en": "under 1%",
+  "el": "λιγότερο από 1%"
+ },
+ "homes.known": {
+  "en": "Known: {read} of {all} km of streets.",
+  "el": "Γνωστά: {read} από {all} χλμ. δρόμων."
+ },
+ "homes.no_share": {
+  "en": "Not given",
+  "el": "Δεν δίνεται"
+ },
+ "homes.cannot": {
+  "en": "The sidewalks around these two cannot be compared.",
+  "el": "Τα πεζοδρόμια γύρω από αυτά τα δύο δεν συγκρίνονται."
+ },
+ "homes.why.unmeasured": {
+  "en": "Today’s sidewalks have not been measured in {town}, so nobody can say how they are around {name}.",
+  "el": "Τα σημερινά πεζοδρόμια δεν έχουν μετρηθεί στην πόλη: {town}. Γι’ αυτό δεν ξέρουμε πώς είναι γύρω από: {name}."
+ },
+ "homes.why.few": {
+  "en": "Too little is measured around {name} to give a share.",
+  "el": "Έχουν μετρηθεί πολύ λίγα για να δοθεί ποσοστό γύρω από: {name}."
+ },
+ "homes.why.drawing": {
+  "en": "In {town} the widths were measured on a drawing, not in the street, so a figure from there does not mean the same as one from another town.",
+  "el": "Τα πλάτη μετρήθηκαν σε σχέδιο και όχι στον δρόμο, οπότε ένα ποσοστό από εκεί δεν σημαίνει το ίδιο με ένα από άλλη πόλη. Αφορά: {town}."
+ },
+ "homes.why.marks": {
+  "en": "The source for {town} does not say where a sidewalk is missing, and the other one does.",
+  "el": "Η μία πηγή δεν λέει πού λείπει πεζοδρόμιο, ενώ η άλλη το λέει. Δεν το λέει για: {town}."
+ },
+ "homes.why.limit": {
+  "en": "The two towns sorted their widths into different ranges, and no limit for “narrow” fits both.",
+  "el": "Οι δύο πόλεις χώρισαν τα πλάτη σε διαφορετικές κλίμακες, και κανένα όριο για το «στενό» δεν ταιριάζει και στις δύο."
+ },
+ "homes.key.none": {
+  "en": "No sidewalk",
+  "el": "Χωρίς πεζοδρόμιο"
+ },
+ "homes.key.narrow": {
+  "en": "Under {w} m",
+  "el": "Κάτω από {w} μ."
+ },
+ "homes.key.narrow_to": {
+  "en": "Up to {w} m",
+  "el": "Έως {w} μ."
+ },
+ "homes.key.wide": {
+  "en": "Wider",
+  "el": "Φαρδύτερο"
+ },
+ "homes.key.open": {
+  "en": "Unknown",
+  "el": "Άγνωστο"
+ },
+ "homes.key.foot": {
+  "en": "Pedestrian street or steps",
+  "el": "Πεζόδρομος ή σκαλοπάτια"
+ },
+ "homes.map": {
+  "en": "Map of the streets within {r} m of {name}",
+  "el": "Χάρτης των δρόμων έως {r} μ. γύρω από: {name}"
+ },
+ "homes.school": {
+  "en": "Nearest school",
+  "el": "Κοντινότερο σχολείο"
+ },
+ "homes.health": {
+  "en": "Nearest health service",
+  "el": "Κοντινότερη μονάδα υγείας"
+ },
+ "homes.school.unnamed": {
+  "en": "School without a name on the map",
+  "el": "Σχολείο χωρίς όνομα στον χάρτη"
+ },
+ "homes.health.unnamed": {
+  "en": "Health service without a name on the map",
+  "el": "Μονάδα υγείας χωρίς όνομα στον χάρτη"
+ },
+ "homes.walk": {
+  "en": "{m} m <small>on foot</small>",
+  "el": "{m} μ. <small>με τα πόδια</small>"
+ },
+ "homes.beside": {
+  "en": "Right beside it",
+  "el": "Ακριβώς δίπλα"
+ },
+ "homes.straight": {
+  "en": "{m} m <small>in a straight line</small>",
+  "el": "{m} μ. <small>σε ευθεία γραμμή</small>"
+ },
+ "homes.no_way": {
+  "en": "The streets on the map do not show a way there.",
+  "el": "Οι δρόμοι του χάρτη δεν δείχνουν διαδρομή ως εκεί."
+ },
+ "homes.far": {
+  "en": "None within {km} km on the map of this town.",
+  "el": "Κανένα έως {km} χλμ. στον χάρτη αυτής της πόλης."
+ },
+ "homes.no_places": {
+  "en": "None recorded on the map of this town.",
+  "el": "Δεν έχει καταγραφεί κανένα στον χάρτη αυτής της πόλης."
+ },
+ "homes.way.wide": {
+  "en": "{m} m with a sidewalk of {w} m or more on at least one side",
+  "el": "{m} μ. με πεζοδρόμιο από {w} μ. και πάνω, τουλάχιστον στη μία πλευρά"
+ },
+ "homes.way.wide_over": {
+  "en": "{m} m with a sidewalk over {w} m on at least one side",
+  "el": "{m} μ. με πεζοδρόμιο πάνω από {w} μ., τουλάχιστον στη μία πλευρά"
+ },
+ "homes.way.bad": {
+  "en": "{m} m with only narrow or missing sidewalks",
+  "el": "{m} μ. μόνο με στενά ή ανύπαρκτα πεζοδρόμια"
+ },
+ "homes.way.foot": {
+  "en": "{m} m on pedestrian streets or footpaths",
+  "el": "{m} μ. σε πεζόδρομους ή μονοπάτια"
+ },
+ "homes.way.steps": {
+  "en": "{m} m of steps",
+  "el": "{m} μ. σκαλοπάτια"
+ },
+ "homes.way.unknown": {
+  "en": "{m} m where the sidewalks are unknown",
+  "el": "{m} μ. όπου τα πεζοδρόμια είναι άγνωστα"
+ },
+ "homes.steps": {
+  "en": "Places with steps within {r} m",
+  "el": "Σημεία με σκαλοπάτια έως {r} μ. γύρω"
+ },
+ "homes.steps.none": {
+  "en": "None on the map. Some may be missing.",
+  "el": "Κανένα στον χάρτη. Μερικά μπορεί να λείπουν."
+ },
+ "homes.steps.some": {
+  "en": "There may be more.",
+  "el": "Μπορεί να υπάρχουν κι άλλα."
+ },
+ "homes.steps.streets": {
+  "en": "Only streets that are steps were looked up here, not footpaths.",
+  "el": "Εδώ αναζητήθηκαν μόνο δρόμοι με σκαλοπάτια, όχι μονοπάτια."
+ },
+ "homes.open": {
+  "en": "Open on the map",
+  "el": "Άνοιγμα στον χάρτη"
+ },
+ "homes.share": {
+  "en": "Copy the link to this comparison",
+  "el": "Αντιγραφή συνδέσμου για αυτή τη σύγκριση"
+ },
+ "homes.copied": {
+  "en": "Copied. Whoever opens the link sees the same two places.",
+  "el": "Αντιγράφηκε. Όποιος ανοίξει τον σύνδεσμο βλέπει τα ίδια δύο σημεία."
+ },
+ "homes.by_hand": {
+  "en": "Could not copy. The address of this page is the link.",
+  "el": "Η αντιγραφή απέτυχε. Ο σύνδεσμος είναι η διεύθυνση αυτής της σελίδας."
+ },
+ "homes.sources": {
+  "en": "Where the figures come from",
+  "el": "Από πού είναι τα στοιχεία"
+ },
+ "homes.undated": {
+  "en": "year not stated",
+  "el": "χωρίς αναφορά έτους"
+ },
+ "homes.osm": {
+  "en": "Schools, health services, footpaths and neighbourhoods: © OpenStreetMap contributors.",
+  "el": "Σχολεία, μονάδες υγείας, μονοπάτια και γειτονιές: © συνεισφέροντες του OpenStreetMap."
+ },
+ "homes.how": {
+  "en": "How this is counted",
+  "el": "Πώς γίνεται η μέτρηση"
+ },
+ "homes.note.circle": {
+  "en": "Counted are the streets within 400 m of the place you chose, the circle on each small map. For a neighbourhood that is the point OpenStreetMap has for it, not its official borders. Only streets of the same town count.",
+  "el": "Μετρούν οι δρόμοι έως 400 μ. από το σημείο που διαλέξατε, δηλαδή ο κύκλος σε κάθε μικρό χάρτη. Για μια γειτονιά είναι το σημείο που έχει το OpenStreetMap, όχι τα επίσημα όριά της. Μετρούν μόνο δρόμοι της ίδιας πόλης."
+ },
+ "homes.note.share": {
+  "en": "Each side of a street counts by its length. The share is of the sides that were measured. It is given only where at least 1 km of streets and half of them are known. Pedestrian streets and steps are left out.",
+  "el": "Κάθε πλευρά δρόμου μετρά με το μήκος της. Το ποσοστό αφορά τις πλευρές που μετρήθηκαν. Δίνεται μόνο όπου είναι γνωστό τουλάχιστον 1 χλμ. δρόμων και οι μισοί από αυτούς. Πεζόδρομοι και σκαλοπάτια δεν μετρούν."
+ },
+ "homes.note.fair": {
+  "en": "Two places are compared only when their widths were measured in the same way and the same limit for “narrow” fits both. Shares that differ by 5 points or less count as about the same.",
+  "el": "Δύο σημεία συγκρίνονται μόνο όταν τα πλάτη τους μετρήθηκαν με τον ίδιο τρόπο και το ίδιο όριο για το «στενό» ταιριάζει και στα δύο. Ποσοστά που διαφέρουν έως 5 μονάδες μετρούν ως περίπου ίδια."
+ },
+ "homes.note.clear": {
+  "en": "These are widths of the whole sidewalk, not of the clear passage between obstacles. Neither place is called accessible or safe.",
+  "el": "Είναι πλάτη όλου του πεζοδρομίου, όχι της ελεύθερης ζώνης όδευσης ανάμεσα στα εμπόδια. Κανένα από τα δύο σημεία δεν χαρακτηρίζεται προσβάσιμο ή ασφαλές."
+ },
+ "homes.note.way": {
+  "en": "The way is the shortest one along the streets and footpaths on the map. A better one may exist. A stretch counts as narrow only when both of its sidewalks are known to be narrow or missing.",
+  "el": "Η διαδρομή είναι η συντομότερη στους δρόμους και τα μονοπάτια του χάρτη. Μπορεί να υπάρχει καλύτερη. Ένα κομμάτι μετρά ως στενό μόνο όταν ξέρουμε ότι και τα δύο πεζοδρόμιά του είναι στενά ή λείπουν."
+ },
+ "homes.note.places": {
+  "en": "Schools and health services are those of OpenStreetMap in the same town, so one across the border may be nearer. Schools include kindergartens, and health services include care homes. Where the gate is was not recorded.",
+  "el": "Τα σχολεία και οι μονάδες υγείας είναι αυτά του OpenStreetMap στην ίδια πόλη, οπότε στη διπλανή μπορεί να υπάρχει κάτι πιο κοντά. Στα σχολεία μετρούν και τα νηπιαγωγεία, και στις μονάδες υγείας και οι μονάδες φροντίδας. Το πού είναι η είσοδος δεν έχει καταγραφεί."
+ },
+ "homes.note.steps": {
+  "en": "Steps closer than 10 m to each other count as one place. Slopes are not in the data.",
+  "el": "Σκαλοπάτια που απέχουν λιγότερο από 10 μ. μετρούν ως ένα σημείο. Οι κλίσεις δεν υπάρχουν στα δεδομένα."
+ },
+ "homes.note.private": {
+  "en": "What you type stays in your browser. Our server only sees which towns are downloaded. The two places are in the part of the address after #, which browsers do not send.",
+  "el": "Ό,τι γράφετε μένει στον browser σας. Ο διακομιστής μας βλέπει μόνο ποιες πόλεις κατεβαίνουν. Τα δύο σημεία είναι στο μέρος της διεύθυνσης μετά το #, που οι browser δεν στέλνουν."
+ }
+}

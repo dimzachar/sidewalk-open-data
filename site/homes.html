@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title><meta name="description" content="__DESCRIPTION__">
+<meta property="og:title" content="__TITLE__"><meta property="og:description" content="__DESCRIPTION__"><meta property="og:type" content="article"><meta property="og:url" content="__SITE__/homes">
+<link rel="stylesheet" href="/vendor/commissioner/commissioner.css">
+<style>
+:root{color-scheme:light dark;__COLOURS__}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0 auto;max-width:760px;padding:24px 22px 60px;background:var(--land);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow-wrap:break-word}
+h1{font-size:32px;line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}h2{font-size:18px;line-height:1.25;font-weight:800;margin:0}h3{font-size:16px;line-height:1.3;font-weight:600;margin:0 0 8px}
+p{margin:0 0 10px}a{color:inherit}.s{color:var(--soft);font-size:14px}li{margin-bottom:8px}ul{padding-left:20px}
+button,input{font:inherit;color:inherit}button{min-height:44px;padding:8px 16px;background:none;border:1px solid var(--ink);cursor:pointer}
+#lang{display:block;margin:0 0 0 auto;border:0;padding:0;text-decoration:underline}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.pick{margin:20px 0}.box{position:relative}.pick label{display:block;font-weight:600;margin-bottom:4px}.pick label .s{font-weight:400}
+.pick input[type=text]{width:100%;height:48px;padding:0 12px;background:var(--land);border:2px solid var(--ink);border-radius:0}.pick input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--planned)}
+[role=listbox]{position:absolute;z-index:2;top:46px;left:0;right:0;max-height:320px;overflow:auto;margin:0;padding:0;list-style:none;background:var(--land);border:2px solid var(--ink)}
+[role=option]{margin:0;padding:10px 12px;min-height:44px;cursor:pointer;line-height:1.35}[role=option]+[role=option]{border-top:1px solid var(--line)}[role=option][aria-selected=true]{background:var(--sea)}[role=option] .s{display:block;color:inherit}
+.along{margin-top:12px}.pick .msg{margin:6px 0 0;min-height:0}
+.say{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 20px}.say p{margin:0 0 6px}.say .s{font-weight:400}
+.heads{position:sticky;top:0;z-index:1;padding:10px 0;background:var(--land);border-bottom:2px solid var(--ink)}
+.row{padding:18px 0 14px;border-bottom:1px solid var(--line)}.big{display:block;font-size:30px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.big small{font-size:15px;font-weight:600;white-space:nowrap}.row p{margin:4px 0}
+.chart{display:block;width:100%;height:auto;margin-top:10px}.chart path{fill:none;stroke-linecap:round}.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0}.key i{display:inline-block;width:22px;height:5px;margin-right:8px;vertical-align:middle}
+.bar{display:flex;height:10px;margin:8px 0;background:var(--unknown)}.bar i{flex:none}.way{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.4}.way li{margin:0 0 6px;padding-left:18px;position:relative}.way i{position:absolute;left:0;top:5px;width:10px;height:10px}
+.end{margin:22px 0}
+@media(max-width:560px){.pick.two{grid-template-columns:1fr;gap:20px}.two{gap:0 14px}.big{font-size:25px}}
+@media print{button,.pick{display:none!important}.row{break-inside:avoid}.heads{position:static}}
+@media(forced-colors:active){.bar,.key i,.way i,.chart{forced-color-adjust:none}}
+</style></head><body>
+<button id="lang" hidden data-en="__OTHER_EN__" data-el="__OTHER_EL__"></button>
+__CONTENT__<script>
+// scripts/build_homes.py writes the content, in both languages, and site/homes.js does the comparing
+const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
+let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
+b.hidden=false;show(l);
+</script>
+<script type="application/json" id="known">__KNOWN__</script>
+<script src="/latin.js"></script><script src="/find.js"></script><script src="/towns.js"></script><script src="/route.js"></script><script src="/homes.js"></script>
+</body></html>
