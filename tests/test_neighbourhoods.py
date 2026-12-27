@@ -40,7 +40,7 @@ def test_streets_towns_and_schools_keep_their_place(visit):
 def test_the_map_moves_there_and_the_address_keeps_the_town(visit, locale, size, label):
     page = ready(visit(*size, locale=locale)); look(page, 'Παγκράτι'); assert locale == 'en-GB' or not english(page)
     page.press('#town', 'Enter'); page.locator('.at-place').wait_for()
-    assert page.inner_text('.at-place') == label and page.url.endswith('#athens-2') and page.input_value('#part') == '2'
+    assert page.inner_text('.at-place') == label and page.url.endswith('#athens-2/area/37.96895,23.74643') and page.input_value('#part') == '2'
     seen, name = page.locator('#map').bounding_box(), page.locator('.at-place').bounding_box()      # the label lies on the neighbourhood, in the middle of the map
     for start, long in (('x', 'width'), ('y', 'height')): assert abs(seen[start] + seen[long] / 2 - name[start] - name[long] / 2) < 12
     assert page.locator('#card h3').count() == 0
@@ -50,3 +50,17 @@ def test_the_map_moves_there_and_the_address_keeps_the_town(visit, locale, size,
 
 def test_the_search_works_when_the_names_do_not_load(visit):
     page = ready(visit(block='neighbourhoods.json')); assert any(s == 'Ερμού' for s, _, _ in look(page, 'Ερμού')) and not any(shown(page))
+
+def test_a_copied_address_opens_the_same_neighbourhood(visit):
+    page = ready(visit(town='')); look(page, 'Κυψέλη'); page.press('#town', 'Enter'); page.locator('.at-place').wait_for(); address = page.url
+    page.click('#lang'); page.wait_for_function("document.querySelector('.at-place').textContent == 'Κυψέλη'")      # the name follows the language
+    other = visit(town=address.split('#')[1]); other.locator('.at-place').wait_for()
+    assert other.inner_text('.at-place') == 'Kypseli' and other.url == address and other.input_value('#part') == '6' and other.locator('#card h3').count() == 0
+    seen, name = other.locator('#map').bounding_box(), other.locator('.at-place').bounding_box()
+    assert abs(seen['x'] + seen['width'] / 2 - name['x'] - name['width'] / 2) < 12 and other.inner_text('#msg') == ''
+    page.reload(); page.locator('.at-place').wait_for(); assert page.inner_text('.at-place') == 'Κυψέλη'
+    assert not page.problems and not other.problems
+
+def test_an_address_far_from_every_neighbourhood_opens_the_town_and_says_so(visit):
+    page = visit(town='athens-2/area/37.5,23.1'); page.wait_for_function("t => document.getElementById('msg').textContent == t", arg=TEXT['hood.gone']['en'])
+    assert page.get_attribute('#town', 'data-town') == 'athens' and page.locator('.at-place').count() == 0 and not page.problems

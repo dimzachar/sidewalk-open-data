@@ -1,5 +1,8 @@
 {
  "hood.area": {
   "en": "Area",
-  "el": "Περιοχή"}
+  "el": "Περιοχή"},
+ "hood.gone": {
+  "en": "The neighbourhood in this link was not found, so the map shows the town.",
+  "el": "Η περιοχή του συνδέσμου δεν βρέθηκε, οπότε ο χάρτης δείχνει την πόλη."}
 }
