@@ -52,10 +52,10 @@ def test_a_link_that_leads_nowhere_says_so_and_harms_nothing(visit):
     page.route('**/later-walk.json', lambda r: (time.sleep(1), r.continue_()))             # the panel comes a moment after the town
     follow(page, page.site + 'athens?route=10,10,10.001,10&with=unknown&part=1')
     page.wait_for_function('t => document.getElementById("wk-msg")?.textContent === t', arg=TEXT['route.too_far']['en'])
-    for bad in ('athens?route=37.9,23.7&with=unknown', 'athens?route=<b>,1,2,3&with=x', 'lamia?route=38.9,22.4,38.91,22.4&with=unknown'):
+    for bad in ('athens?route=37.9,23.7&with=unknown', 'athens?route=<b>,1,2,3&with=x', 'piraeus?route=37.94,23.64,37.95,23.65&with=unknown'):
         follow(page, page.site + bad); ready(page)
-        assert page.locator('#wk-out').is_hidden() and page.input_value('#town') in ('Athens', 'Lamia')
-    assert page.locator('#walk').is_hidden() and not page.problems                       # Lamia has no routes
+        assert page.locator('#wk-out').is_hidden() and page.input_value('#town') in ('Athens', 'Piraeus')
+    assert page.locator('#walk').is_hidden() and not page.problems                       # Piraeus has no routes
 
 def test_the_routes_are_fetched_only_when_they_are_opened_and_again_after_a_failure(visit):
     page = visit(); asked = []; page.on('request', lambda r: asked.append(r.url.rsplit('/', 1)[-1])); page.reload(); ready(page)

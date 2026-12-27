@@ -1,7 +1,4 @@
 {
- "lacks": {
-  "routes": "The plan draws each sidewalk apart, so almost no two lines join."
- },
  "order": {
   "list": 8,
   "described": 3
@@ -18,7 +15,7 @@
   "start": [[38.8985, 22.433], 16],
   "bounds": [[38.872, 22.4], [38.932, 22.47]],
   "views": ["walk"],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "access",
   "about": "lamia",
   "source": "lamia",
@@ -59,8 +56,8 @@
    "el": "<b>Τα ποσοστά του ίδιου του σχεδίου μετρούν πλευρές, όχι μέτρα:</b> 3% χωρίς πεζοδρόμιο, 32% κάτω από 1,5 μ., 25% από 1,5 έως 2,1 μ., 18% από 2,1 έως 3 μ., 10% από 3 μ. και πάνω, και 12% πεζόδρομοι. Οι γραμμές που διαβάστηκαν εδώ συμφωνούν με το καθένα με διαφορά έως μία μονάδα."
   },
   "read.lamia_missing": {
-   "en": "<b>Unknown for Lamia:</b> road widths, the city plan, crossings and ramps, and walking routes.",
-   "el": "<b>Άγνωστα για τη Λαμία:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
+   "en": "<b>Unknown for Lamia:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για τη Λαμία:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.lamia": {
    "en": "Widths and street lines: Municipality of Lamia, accessibility plan, June 2023. Its <a href=\"https://www.lamia.gr/basiki-selida/oroi-hrisis-prostasia-prosopikon-dedomenon\">terms</a> allow non-commercial reuse when the result is freely available online and names the source. Street names: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",

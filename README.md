@@ -15,6 +15,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
 | `data/places/<town>.json` | The same for each other town, from OpenStreetMap only, for its "Fix first" view |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
+| `data/links/` | OpenStreetMap streets that lead from one measured street to the next where a source covers few streets, for the walking routes only |
 | `data/footpaths.geojson`, `data/footpaths/` | OpenStreetMap footpaths that join the mapped streets, for the walking routes only |
 | `data/drone_photo_trial.json` | Sidewalk widths read from the drone photo as a test. They failed and are not in the dataset |
 | `site/` | The map page. Each script says at its top what it does. `text/<feature>.json` holds the text of one feature, in English and Greek, and `text.json` what features share |
@@ -337,7 +338,7 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 
 "Compare two walking routes" finds the shortest way between two points and a way with more sidewalk, inside one town. It runs in the visitor's browser and asks no routing service.
 
-A town has it when `tools` in its file holds `routes`. It needs today's sidewalks, never planned widths, and streets that join each other: over 70% of their length in one group, counting ends less than 1 m apart as joined, as the page does. Agioi Anargyroi-Kamatero, Lamia, Orestiada, Piraeus and Serres have none, because their sources cover scattered streets. The reason is under `lacks` in the file of each, and `tests/test_walk.py` fails once it is no longer true.
+A town has it when `tools` in its file holds `routes`. It needs today's sidewalks, never planned widths, and streets that join each other: over 70% of their length in one group, counting ends less than 1 m apart as joined, as the page does. Agioi Anargyroi-Kamatero and Piraeus have none, because most routes there would be mostly unknown. The reason is under `lacks` in the file of each, and `tests/test_walk.py` fails once it is no longer true.
 
 - For the second route, each metre with no sidewalk, each metre of steps and each unknown metre counts as three. With "Avoid unknown streets" off, unknown metres count as one. The number three is a choice made for this map.
 - "Leave out steps" removes every stretch that the data marks as steps. A town whose data marks none has no such button, and the page says that there may be steps on the way.
@@ -347,6 +348,9 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
   - `data/footpaths.geojson` is for Agios Nikolaos and Elounda (`fetch_footpaths.py`), `data/footpaths/<town>.geojson` for every other town with routes (`fetch_town_footpaths.py <town>`). Both can be run again at any time.
   - In the other towns a path that runs along a mapped street is left out too, because it is nearly always the street's sidewalk without the tag that says so.
   - Athens, Chania and Larissa drew their own street lines. A path that meets an OpenStreetMap street there is led to the nearest mapped line within 8 m, so its last metres are approximate.
+- The sources of Lamia, Orestiada and Serres cover scattered streets. `data/links/<town>.geojson` (`fetch_town_links.py <town>`) holds the streets of OpenStreetMap that lead from one measured street to the next. They count as unknown, except pedestrian streets, are used by the routes only, and are no place to start or end one. The route says how much of it is unknown, and says so in bold from half of it.
+  - A town gets this only when fewer than half of the routes between its measured streets are mostly unknown. `tests/test_route_links.py` checks it. It is 4% in Orestiada, 21% in Lamia and 35% in Serres, against 59% in Piraeus and 70% in Agioi Anargyroi-Kamatero.
+  - Lamia's lines come from a drawing and stop short of the junctions. Each end is led to the nearest junction within 30 m.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
 
 **A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.

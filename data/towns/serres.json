@@ -1,7 +1,4 @@
 {
- "lacks": {
-  "routes": "The plan covers 34 street sections on six walks of its own. The largest group that joins has 28% of their length."
- },
  "described": {
   "in": "part",
   "en": "Serres",
@@ -29,7 +26,7 @@
   "views": [
    "walk"
   ],
-  "tools": [],
+  "tools": ["routes"],
   "walk_classes": "wide",
   "about": "serres",
   "source": "serres",
@@ -66,8 +63,8 @@
    "el": "<b>Το σχέδιο δεν έχει συντεταγμένες.</b> Κάθε τμήμα τοποθετήθηκε με το όνομα του δρόμου και τους δύο κάθετους. Μία κατηγορία ισχύει για ολόκληρη την πλευρά, άρα κάποια σημεία μπορεί να είναι στενότερα ή να έχουν κενό."
   },
   "read.serres_missing": {
-   "en": "<b>Unknown for Serres on this map:</b> road widths, the city plan, crossings and ramps, walking routes, and the sides for which the plan gives no clear width.",
-   "el": "<b>Άγνωστα για τις Σέρρες σε αυτόν τον χάρτη:</b> τα πλάτη οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, οι διαδρομές με τα πόδια και οι πλευρές για τις οποίες το σχέδιο δεν δίνει σαφές πλάτος."
+   "en": "<b>Unknown for Serres on this map:</b> road widths, the city plan, crossings and ramps, and the sides for which the plan gives no clear width.",
+   "el": "<b>Άγνωστα για τις Σέρρες σε αυτόν τον χάρτη:</b> τα πλάτη οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες και οι πλευρές για τις οποίες το σχέδιο δεν δίνει σαφές πλάτος."
   },
   "take.credits.serres": {
    "en": "Widths: Municipality of Serres, accessibility plan, 2023. The municipality’s <a href=\"https://www.serres.gr/oroi-chrisis/\">terms</a> apply to them. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
