@@ -20,6 +20,15 @@ const Find = (() => {
 
   const KIND = ['παροδοσ', 'πλατεια']; // a side street or a square: says nothing about whose name it has
 
+  const areaOf = ({ places }, [area, en, big, i, lon, lat]) => ({ area, en, big, town: places[i][0], part: places[i][1], at: [lon, lat] });
+  const MOVED = 300; // metres: OpenStreetMap may move the point of a neighbourhood a little after somebody has copied its address
+  /** The end of a neighbourhood's address, and the neighbourhood of the town that such an address means, or null. file is neighbourhoods.json. */
+  const areaEnd = o => `/area/${o.at[1]},${o.at[0]}`;
+  function areaAt(file, town, [lat, lon]) {
+    const near = file.named.map(a => areaOf(file, a)).filter(o => o.town === town).map(o => ({ o, d: away([lon, lat], [o.at]) })).sort((a, b) => a.d - b.d)[0];
+    return near && near.d <= MOVED ? near.o : null;
+  }
+
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
     let index, loading, places, absent = {}, gone = {}, spots = [], areas = [];
@@ -32,8 +41,7 @@ const Find = (() => {
     };
     const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => ({})), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km }, towns, by, around]) => {
       places = all; absent = towns;
-      if (around) areas = around.named.map(([name, en, big, i, lon, lat]) => ({ area: name, en, big, town: around.places[i][0], part: around.places[i][1], at: [lon, lat], size: km[around.places[i][0]],
-        names: [name, en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
+      if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far]) => ({ place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: name.split(', ').map(n => words(plain(n)).map(w => [w, hear(w)])) })); // several names on the same grounds are one place
       index = Object.entries(names).map(([name, at]) => { 
@@ -204,5 +212,5 @@ const Find = (() => {
     };
     return () => { if (said) say(...said); };
   }
-  return { names, away, nearest, locator };
+  return { names, away, nearest, locator, areaEnd, areaAt };
 })();
