@@ -1,0 +1,218 @@
+{
+ "legal.terms": {
+  "en": "Terms of use",
+  "el": "Όροι χρήσης"
+ },
+ "legal.privacy": {
+  "en": "Privacy",
+  "el": "Απόρρητο"
+ },
+ "legal.updated": {
+  "en": "Last changed: {day}",
+  "el": "Τελευταία αλλαγή: {day}"
+ },
+ "legal.contact.email": {
+  "en": "Write to {email}.",
+  "el": "Γράψτε στο {email}."
+ },
+ "legal.contact.github": {
+  "en": "Write on {issues}. Everybody can read what is written there, so leave out anything private.",
+  "el": "Γράψτε στο {issues}. Ό,τι γράφεται εκεί το διαβάζουν όλοι, γι’ αυτό μην γράψετε κάτι προσωπικό."
+ },
+ "legal.contact.issues": {
+  "en": "the project’s page on GitHub",
+  "el": "τη σελίδα του έργου στο GitHub"
+ },
+ "legal.privacy.lead": {
+  "en": "You can use the whole map without an account and without giving your name. The site sets no cookies, shows no ads and follows nobody.",
+  "el": "Μπορείτε να χρησιμοποιήσετε όλο τον χάρτη χωρίς λογαριασμό και χωρίς να δώσετε το όνομά σας. Ο ιστότοπος δεν βάζει cookies, δεν δείχνει διαφημίσεις και δεν παρακολουθεί κανέναν."
+ },
+ "legal.privacy.who.title": {
+  "en": "Who is responsible",
+  "el": "Ποιος είναι υπεύθυνος"
+ },
+ "legal.privacy.who.text": {
+  "en": "{operator} runs this site and decides what happens with the data described here. {contact}",
+  "el": "Τον ιστότοπο διαχειρίζεται και για τα δεδομένα που περιγράφονται εδώ αποφασίζει: {operator}. {contact}"
+ },
+ "legal.privacy.short.title": {
+  "en": "In short",
+  "el": "Με λίγα λόγια"
+ },
+ "legal.privacy.short.text": {
+  "en": "- **In your browser:** the language you chose and the town you opened last. They are never sent to us.\n- **Your location:** stays on your device.\n- **When you report a wrong width:** what you wrote about the street, without your name or address.\n- **When something fails or is not found:** the error, or one more in a daily total. Nothing about you.\n- **Your IP address:** the company that hosts the site needs it to send you the page. We do not store it.",
+  "el": "- **Στον browser σας:** η γλώσσα που διαλέξατε και η πόλη που ανοίξατε τελευταία. Δεν στέλνονται ποτέ σε εμάς.\n- **Η τοποθεσία σας:** μένει στη συσκευή σας.\n- **Όταν αναφέρετε λάθος πλάτος:** όσα γράψατε για τον δρόμο, χωρίς το όνομα ή τη διεύθυνσή σας.\n- **Όταν κάτι δεν λειτουργεί ή δεν βρίσκεται:** το σφάλμα, ή ένα παραπάνω σε ένα ημερήσιο σύνολο. Τίποτα για εσάς.\n- **Η διεύθυνση IP σας:** τη χρειάζεται η εταιρεία που φιλοξενεί τον ιστότοπο, για να σας στείλει τη σελίδα. Εμείς δεν την αποθηκεύουμε."
+ },
+ "legal.privacy.browser.title": {
+  "en": "What stays in your browser",
+  "el": "Τι μένει στον browser σας"
+ },
+ "legal.privacy.browser.text": {
+  "en": "The page keeps two things in your browser’s own storage (localStorage). It does not use cookies.\n\n- `lang`: the language, once you change it with the button.\n- `town`: the town you opened last, so that the map starts there. A town that was found from your location is not kept.\n\nThey stay until you clear the site’s data in your browser. They only remember how you want the page to open, so the law asks for no consent and you see no cookie banner (Law 3471/2006, article 4, paragraph 5).",
+  "el": "Η σελίδα κρατά δύο πράγματα στον αποθηκευτικό χώρο του browser σας (localStorage). Δεν χρησιμοποιεί cookies.\n\n- `lang`: η γλώσσα, αφού την αλλάξετε με το κουμπί.\n- `town`: η πόλη που ανοίξατε τελευταία, για να ξεκινά από εκεί ο χάρτης. Μια πόλη που βρέθηκε από την τοποθεσία σας δεν αποθηκεύεται.\n\nΜένουν μέχρι να σβήσετε τα δεδομένα του ιστότοπου στον browser σας. Θυμούνται μόνο πώς θέλετε να ανοίγει η σελίδα, γι’ αυτό ο νόμος δεν ζητά συγκατάθεση και δεν βλέπετε παράθυρο για cookies (ν. 3471/2006, άρθρο 4, παράγραφος 5)."
+ },
+ "legal.privacy.location.title": {
+  "en": "Your location",
+  "el": "Η τοποθεσία σας"
+ },
+ "legal.privacy.location.text": {
+  "en": "“Streets near me” asks your browser where you are, and only when you press it. The nearest streets are worked out on your device. Your position is not sent to us and not stored. To find the streets, the page downloads the towns near you, as it does for every town that is opened. Your browser may ask the location service of its own maker or of your phone.",
+  "el": "Το «Δρόμοι κοντά μου» ρωτά τον browser σας πού βρίσκεστε, και μόνο όταν το πατήσετε. Οι κοντινότεροι δρόμοι υπολογίζονται στη συσκευή σας. Η θέση σας δεν στέλνεται σε εμάς και δεν αποθηκεύεται. Για να βρει τους δρόμους, η σελίδα κατεβάζει τις πόλεις κοντά σας, όπως κάνει για κάθε πόλη που ανοίγει. Ο browser σας μπορεί να ρωτήσει την υπηρεσία τοποθεσίας του κατασκευαστή του ή του κινητού σας."
+ },
+ "legal.privacy.report.title": {
+  "en": "When you report a wrong width",
+  "el": "Όταν αναφέρετε λάθος πλάτος"
+ },
+ "legal.privacy.report.text": {
+  "en": "We store the piece of street, which width is wrong, the width you give, your note, the time, and later our answer. We do not store your name, your email or your IP address. The note is free text, so please leave out names and other personal details.\n\n- **Why:** to check the width and correct the map. The legal basis is our legitimate interest in a correct map (GDPR, article 6, paragraph 1, point f). You never have to send a report.\n- **For how long:** as long as the report is needed to check a width, or to show why it was or was not changed. There is no fixed date. If you ask, we delete it sooner.\n- **Copies:** a copy is made every night and deleted after 30 days. Until a report is answered, an encrypted copy is also printed each night in the project’s log on GitHub, which GitHub deletes after at most 90 days.\n- **Who reads it:** we do, with the help of Claude, an AI by Anthropic. It decides nothing about you.",
+  "el": "Αποθηκεύουμε το κομμάτι του δρόμου, ποιο πλάτος είναι λάθος, το πλάτος που δίνετε, τη σημείωσή σας, την ώρα, και αργότερα την απάντησή μας. Δεν αποθηκεύουμε το όνομα, το email ή τη διεύθυνση IP σας. Η σημείωση είναι ελεύθερο κείμενο, γι’ αυτό μην γράψετε ονόματα και άλλα προσωπικά στοιχεία.\n\n- **Γιατί:** για να ελέγξουμε το πλάτος και να διορθώσουμε τον χάρτη. Η νομική βάση είναι το έννομο συμφέρον μας να είναι σωστός ο χάρτης (ΓΚΠΔ, άρθρο 6, παράγραφος 1, στοιχείο στ). Δεν είστε ποτέ υποχρεωμένοι να στείλετε αναφορά.\n- **Για πόσο:** όσο χρειάζεται η αναφορά για να ελεγχθεί ένα πλάτος ή για να φαίνεται γιατί άλλαξε ή δεν άλλαξε. Δεν υπάρχει ορισμένη ημερομηνία. Αν το ζητήσετε, τη σβήνουμε νωρίτερα.\n- **Αντίγραφα:** κάθε βράδυ κρατάμε ένα αντίγραφο, που σβήνεται μετά από 30 ημέρες. Μέχρι να απαντηθεί μια αναφορά, ένα κρυπτογραφημένο αντίγραφό της γράφεται κάθε βράδυ και στο αρχείο καταγραφής του έργου στο GitHub, που το GitHub σβήνει το πολύ μετά από 90 ημέρες.\n- **Ποιος τη διαβάζει:** εμείς, με τη βοήθεια του Claude, μιας τεχνητής νοημοσύνης της Anthropic. Δεν αποφασίζει τίποτα για εσάς."
+ },
+ "legal.privacy.faults.title": {
+  "en": "Errors and searches that find nothing",
+  "el": "Σφάλματα και αναζητήσεις που δεν βρίσκουν τίποτα"
+ },
+ "legal.privacy.faults.text": {
+  "en": "When the page breaks, it sends the error message, the place in the code where it happened and the version of the page. They are kept as one line a day with a count, and they do not say who had the error.\n\nWhen a search or a route finds nothing, one is added to a daily total for that town. Only names from our own lists are counted. What you typed is not sent.\n\nNeither says anything about you, so we cannot connect them with a person.",
+  "el": "Όταν η σελίδα χαλά, στέλνει το μήνυμα του σφάλματος, το σημείο του κώδικα όπου έγινε και την έκδοση της σελίδας. Κρατιούνται ως μία γραμμή την ημέρα με το πλήθος τους και δεν λένε ποιος είχε το σφάλμα.\n\nΌταν μια αναζήτηση ή μια διαδρομή δεν βρίσκει τίποτα, προστίθεται ένα σε ένα ημερήσιο σύνολο για εκείνη την πόλη. Μετρώνται μόνο ονόματα από τις δικές μας λίστες. Τι γράψατε δεν στέλνεται.\n\nΚανένα από τα δύο δεν λέει κάτι για εσάς, γι’ αυτό δεν μπορούμε να τα συνδέσουμε με ένα πρόσωπο."
+ },
+ "legal.privacy.ip.title": {
+  "en": "Your IP address",
+  "el": "Η διεύθυνση IP σας"
+ },
+ "legal.privacy.ip.text": {
+  "en": "Every website receives the IP address of its visitors, because the answer has to go somewhere. Ours is hosted by Cloudflare, which handles the address to deliver the page and to stop attacks.\n\n- When you send a report or an error, or a program asks our MCP server, your address is used to count your requests for one minute, so that nobody can flood the site. It is not written down, and neither are the questions that programs ask.\n- We have turned off the log that would keep the addresses of these requests. If our own program fails, Cloudflare keeps the error message, without your address, for up to 7 days.\n- Your browser may also tell Cloudflare that a connection to the site failed.\n\nThe legal basis is our legitimate interest in keeping the site online and safe (GDPR, article 6, paragraph 1, point f).",
+  "el": "Κάθε ιστότοπος λαμβάνει τη διεύθυνση IP των επισκεπτών του, γιατί η απάντηση πρέπει κάπου να σταλεί. Τον δικό μας τον φιλοξενεί η Cloudflare, που επεξεργάζεται τη διεύθυνση για να παραδώσει τη σελίδα και να σταματήσει επιθέσεις.\n\n- Όταν στέλνετε μια αναφορά ή ένα σφάλμα, ή όταν ένα πρόγραμμα ρωτά τον διακομιστή MCP μας, η διεύθυνσή σας χρησιμεύει για να μετρηθούν τα αιτήματά σας για ένα λεπτό, ώστε να μην μπορεί κανείς να πλημμυρίσει τον ιστότοπο. Δεν καταγράφεται, ούτε και οι ερωτήσεις των προγραμμάτων.\n- Έχουμε κλείσει την καταγραφή που θα κρατούσε τις διευθύνσεις αυτών των αιτημάτων. Αν αποτύχει το δικό μας πρόγραμμα, η Cloudflare κρατά το μήνυμα του σφάλματος, χωρίς τη διεύθυνσή σας, έως 7 ημέρες.\n- Ο browser σας μπορεί επίσης να ενημερώσει την Cloudflare ότι απέτυχε μια σύνδεση με τον ιστότοπο.\n\nΗ νομική βάση είναι το έννομο συμφέρον μας να μένει ο ιστότοπος διαθέσιμος και ασφαλής (ΓΚΠΔ, άρθρο 6, παράγραφος 1, στοιχείο στ)."
+ },
+ "legal.privacy.others.title": {
+  "en": "Who else receives data",
+  "el": "Ποιοι άλλοι λαμβάνουν δεδομένα"
+ },
+ "legal.privacy.others.text": {
+  "en": "- **Cloudflare** (USA): hosts the site and its databases. For its transfers to the USA it relies on the EU-US Data Privacy Framework and the EU’s standard contractual clauses. [Its data processing terms](https://www.cloudflare.com/cloudflare-customer-dpa/).\n- **GitHub** (USA): runs the nightly jobs and holds the encrypted copies of new reports in its log. [Its privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).\n- **Anthropic** (USA): its AI, Claude, helps us read the reports and errors. [Its privacy policy](https://www.anthropic.com/legal/privacy).\n\nWe sell nothing and give nothing to anybody else, unless the law obliges us. The letters, the maps and the scripts of the page all come from our own site, so no other company learns that you opened it.",
+  "el": "- **Cloudflare** (ΗΠΑ): φιλοξενεί τον ιστότοπο και τις βάσεις δεδομένων του. Για τις διαβιβάσεις της στις ΗΠΑ βασίζεται στο Πλαίσιο Προστασίας Δεδομένων ΕΕ-ΗΠΑ και στις τυποποιημένες συμβατικές ρήτρες της ΕΕ. [Οι όροι της για την επεξεργασία δεδομένων](https://www.cloudflare.com/cloudflare-customer-dpa/).\n- **GitHub** (ΗΠΑ): εκτελεί τις νυχτερινές εργασίες και κρατά στο αρχείο καταγραφής του τα κρυπτογραφημένα αντίγραφα των νέων αναφορών. [Η δήλωση απορρήτου του](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).\n- **Anthropic** (ΗΠΑ): η τεχνητή νοημοσύνη της, το Claude, μας βοηθά να διαβάζουμε τις αναφορές και τα σφάλματα. [Η πολιτική απορρήτου της](https://www.anthropic.com/legal/privacy).\n\nΔεν πουλάμε τίποτα και δεν δίνουμε τίποτα σε κανέναν άλλον, εκτός αν μας υποχρεώνει ο νόμος. Τα γράμματα, οι χάρτες και τα προγράμματα της σελίδας έρχονται όλα από τον δικό μας ιστότοπο, γι’ αυτό καμία άλλη εταιρεία δεν μαθαίνει ότι τον ανοίξατε."
+ },
+ "legal.privacy.leave.title": {
+  "en": "Links, messages and maps in articles",
+  "el": "Σύνδεσμοι, μηνύματα και χάρτες σε άρθρα"
+ },
+ "legal.privacy.leave.text": {
+  "en": "- A link to another site, such as a municipality or OpenStreetMap, takes you there. Their rules apply from then on.\n- The text for your municipality opens in your own mail program. We do not see whether you send it, or to whom.\n- A map of ours inside somebody else’s article loads only from our site and stores nothing in your browser.",
+  "el": "- Ένας σύνδεσμος προς άλλον ιστότοπο, όπως ενός δήμου ή του OpenStreetMap, σας πηγαίνει εκεί. Από εκεί και πέρα ισχύουν οι δικοί τους κανόνες.\n- Το κείμενο για τον δήμο σας ανοίγει στο δικό σας πρόγραμμα email. Δεν βλέπουμε αν το στείλατε ούτε σε ποιον.\n- Ένας χάρτης μας μέσα σε άρθρο άλλου ιστότοπου φορτώνει μόνο από εμάς και δεν αποθηκεύει τίποτα στον browser σας."
+ },
+ "legal.privacy.names.title": {
+  "en": "Names in the data",
+  "el": "Ονόματα μέσα στα δεδομένα"
+ },
+ "legal.privacy.names.text": {
+  "en": "The data are about streets, not people. A few names of people can appear: the authors of studies we quote, and names that volunteers wrote in OpenStreetMap, such as a doctor’s practice. If yours is there and you want it removed, write to us.",
+  "el": "Τα δεδομένα αφορούν δρόμους, όχι ανθρώπους. Μπορεί να εμφανίζονται λίγα ονόματα προσώπων: συγγραφείς μελετών που αναφέρουμε, και ονόματα που έγραψαν εθελοντές στο OpenStreetMap, όπως το ιατρείο ενός γιατρού. Αν υπάρχει το δικό σας και θέλετε να αφαιρεθεί, γράψτε μας."
+ },
+ "legal.privacy.rights.title": {
+  "en": "Your rights",
+  "el": "Τα δικαιώματά σας"
+ },
+ "legal.privacy.rights.text": {
+  "en": "You can ask to see your data, to have them corrected or deleted, or to limit how they are used. You can also object to their use. We answer within one month, free of charge.\n\nWe store no name with a report, so we cannot tell by ourselves which one is yours. Tell us the street and roughly when you sent it.\n\nYou can also complain to the Hellenic Data Protection Authority, [dpa.gr](https://www.dpa.gr).",
+  "el": "Μπορείτε να ζητήσετε να δείτε τα δεδομένα σας, να διορθωθούν ή να σβηστούν, ή να περιοριστεί η χρήση τους. Μπορείτε επίσης να αντιταχθείτε στη χρήση τους. Απαντάμε μέσα σε έναν μήνα, δωρεάν.\n\nΔεν κρατάμε όνομα μαζί με μια αναφορά, γι’ αυτό δεν μπορούμε να ξέρουμε μόνοι μας ποια είναι η δική σας. Πείτε μας τον δρόμο και περίπου πότε τη στείλατε.\n\nΜπορείτε επίσης να κάνετε καταγγελία στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα, [dpa.gr](https://www.dpa.gr)."
+ },
+ "legal.privacy.changes.title": {
+  "en": "Changes to this page",
+  "el": "Αλλαγές σε αυτή τη σελίδα"
+ },
+ "legal.privacy.changes.text": {
+  "en": "When the site starts to store or send something else, this page changes with it. Every earlier version is in [the project’s history on GitHub]({source}).",
+  "el": "Όταν ο ιστότοπος αρχίσει να αποθηκεύει ή να στέλνει κάτι άλλο, αλλάζει μαζί και αυτή η σελίδα. Κάθε παλιότερη εκδοχή της είναι στο [ιστορικό του έργου στο GitHub]({source})."
+ },
+ "legal.terms.lead": {
+  "en": "The map is free and needs no account. These terms apply when you use the site, its data files or its MCP server.",
+  "el": "Ο χάρτης είναι δωρεάν και δεν χρειάζεται λογαριασμό. Οι όροι αυτοί ισχύουν όταν χρησιμοποιείτε τον ιστότοπο, τα αρχεία δεδομένων του ή τον διακομιστή MCP του."
+ },
+ "legal.terms.who.title": {
+  "en": "Who runs the site",
+  "el": "Ποιος διαχειρίζεται τον ιστότοπο"
+ },
+ "legal.terms.who.text": {
+  "en": "{operator}. {contact} The site belongs to no municipality or public service.",
+  "el": "{operator}. {contact} Ο ιστότοπος δεν ανήκει σε δήμο ή δημόσια υπηρεσία."
+ },
+ "legal.terms.short.title": {
+  "en": "In short",
+  "el": "Με λίγα λόγια"
+ },
+ "legal.terms.short.text": {
+  "en": "- The widths come from other people’s surveys, studies and plans. They can be old, wrong or missing.\n- Do not use them as an official document, or as a promise that you can get through.\n- You may reuse the data on the terms of each town, with its credit.\n- Personal data: see [Privacy](/privacy).",
+  "el": "- Τα πλάτη προέρχονται από αποτυπώσεις, μελέτες και σχέδια άλλων. Μπορεί να είναι παλιά, λάθος ή να λείπουν.\n- Μην τα χρησιμοποιείτε ως επίσημο έγγραφο ή ως υπόσχεση ότι χωράτε να περάσετε.\n- Μπορείτε να χρησιμοποιήσετε ξανά τα δεδομένα με τους όρους κάθε πόλης και με αναφορά της πηγής.\n- Προσωπικά δεδομένα: δείτε το [Απόρρητο](/privacy)."
+ },
+ "legal.terms.widths.title": {
+  "en": "What the widths can and cannot tell you",
+  "el": "Τι λένε και τι δεν λένε τα πλάτη"
+ },
+ "legal.terms.widths.text": {
+  "en": "Every width names its source, and where nothing is known the map says so. We read the widths from those sources or measure them on their maps. Nobody went out to the street for this map.\n\n- The map is no official document. For a building permit, a property line or a dispute, ask the municipality or an engineer.\n- The width of a sidewalk is not its clear passage. Trees, poles and parked cars can leave less room, so the map never proves that a wheelchair or a pram gets through.\n- A suggested route is a comparison of widths, not a promise of safety. Look at the street, the signs and the traffic.",
+  "el": "Κάθε πλάτος γράφει την πηγή του, και όπου δεν ξέρουμε κάτι ο χάρτης το λέει. Διαβάζουμε τα πλάτη από αυτές τις πηγές ή τα μετράμε πάνω στους χάρτες τους. Κανείς δεν βγήκε στον δρόμο για αυτόν τον χάρτη.\n\n- Ο χάρτης δεν είναι επίσημο έγγραφο. Για μια οικοδομική άδεια, ένα όριο ιδιοκτησίας ή μια διαφορά, ρωτήστε τον δήμο ή έναν μηχανικό.\n- Το πλάτος ενός πεζοδρομίου δεν είναι η ελεύθερη ζώνη όδευσης. Δέντρα, στύλοι και παρκαρισμένα αυτοκίνητα μπορεί να αφήνουν λιγότερο χώρο, γι’ αυτό ο χάρτης δεν αποδεικνύει ποτέ ότι περνά ένα αμαξίδιο ή ένα καρότσι.\n- Μια προτεινόμενη διαδρομή είναι σύγκριση πλατών, όχι υπόσχεση ασφάλειας. Κοιτάτε τον δρόμο, τη σήμανση και την κίνηση."
+ },
+ "legal.terms.data.title": {
+  "en": "Using the data",
+  "el": "Χρήση των δεδομένων"
+ },
+ "legal.terms.data.text": {
+  "en": "There is no single licence for everything.\n\n- **Street lines and names from OpenStreetMap**, and the way we joined them to widths, are under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). You may use and change them, also commercially. Name OpenStreetMap, and share a changed database under the same licence.\n- **The widths of each town** follow the terms of the municipality or study they come from. [The page of the open data](/data) gives them town by town, with the credit to write. We can give you no more rights than the source gives.\n- **For non-commercial use only:** {towns}. Some of them also rule out changes. Their tables are kept apart from the common ones.\n- Where a source states no terms, we say so. That does not mean that every use is allowed.\n\nA credit can look like this: “{credit}”, followed by the credit of the town.",
+  "el": "Δεν υπάρχει μία άδεια για όλα.\n\n- **Οι γραμμές και τα ονόματα δρόμων από το OpenStreetMap**, και ο τρόπος που τα ενώσαμε με τα πλάτη, διατίθενται με την [άδεια Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). Μπορείτε να τα χρησιμοποιήσετε και να τα αλλάξετε, και εμπορικά. Αναφέρετε το OpenStreetMap και μοιραστείτε μια αλλαγμένη βάση δεδομένων με την ίδια άδεια.\n- **Τα πλάτη κάθε πόλης** ακολουθούν τους όρους του δήμου ή της μελέτης από όπου προέρχονται. [Η σελίδα των ανοικτών δεδομένων](/data) τους δίνει ανά πόλη, μαζί με την αναφορά που πρέπει να γράψετε. Δεν μπορούμε να σας δώσουμε περισσότερα δικαιώματα από όσα δίνει η πηγή.\n- **Μόνο για μη εμπορική χρήση:** {towns}. Κάποιες αποκλείουν και τις αλλαγές. Οι πίνακές τους μένουν χωριστά από τους κοινούς.\n- Όπου μια πηγή δεν αναφέρει όρους, το λέμε. Αυτό δεν σημαίνει ότι επιτρέπεται κάθε χρήση.\n\nΗ αναφορά μπορεί να μοιάζει έτσι: «{credit}», και μετά η αναφορά της πόλης."
+ },
+ "legal.terms.share.title": {
+  "en": "Pictures, links and maps in articles",
+  "el": "Εικόνες, σύνδεσμοι και χάρτες σε άρθρα"
+ },
+ "legal.terms.share.text": {
+  "en": "You may share the pictures that the site makes and show its map in your article. Leave the line with the sources in place, because the terms of the town apply to them too.",
+  "el": "Μπορείτε να μοιραστείτε τις εικόνες που φτιάχνει ο ιστότοπος και να δείξετε τον χάρτη του στο άρθρο σας. Αφήστε στη θέση της τη γραμμή με τις πηγές, γιατί οι όροι της πόλης ισχύουν και γι’ αυτά."
+ },
+ "legal.terms.code.title": {
+  "en": "The code",
+  "el": "Ο κώδικας"
+ },
+ "legal.terms.code.text": {
+  "en": "Everybody can read the code [on GitHub]({source}). It has no licence for reuse yet, so ask first. Two parts by others have licences of their own: [Leaflet](/vendor/leaflet/LICENSE), which draws the map, and [Commissioner](/vendor/commissioner/OFL.txt), the typeface.",
+  "el": "Τον κώδικα μπορεί να τον διαβάσει ο καθένας [στο GitHub]({source}). Δεν έχει ακόμη άδεια για επαναχρησιμοποίηση, γι’ αυτό ρωτήστε πρώτα. Δύο κομμάτια άλλων έχουν δικές τους άδειες: το [Leaflet](/vendor/leaflet/LICENSE), που σχεδιάζει τον χάρτη, και η γραμματοσειρά [Commissioner](/vendor/commissioner/OFL.txt)."
+ },
+ "legal.terms.reports.title": {
+  "en": "What you send us",
+  "el": "Όσα μας στέλνετε"
+ },
+ "legal.terms.reports.text": {
+  "en": "A report is a hint for us to check. It is not published. By sending it you let us use what it says to correct the map and the open data, free of charge. Send only what you may share, and nothing private about other people. We may delete reports.",
+  "el": "Μια αναφορά είναι μια ένδειξη που θα ελέγξουμε. Δεν δημοσιεύεται. Στέλνοντάς την, μας επιτρέπετε να χρησιμοποιήσουμε δωρεάν όσα λέει, για να διορθώσουμε τον χάρτη και τα ανοικτά δεδομένα. Στείλτε μόνο ό,τι μπορείτε να μοιραστείτε και τίποτα προσωπικό για άλλους. Μπορούμε να σβήσουμε αναφορές."
+ },
+ "legal.terms.programs.title": {
+  "en": "Programs",
+  "el": "Προγράμματα"
+ },
+ "legal.terms.programs.text": {
+  "en": "Programs, search engines and AI may read the site, the data files and the MCP server. The MCP server answers up to 120 requests a minute from one address. Do not try to get around the limits, overload the site or send false reports.",
+  "el": "Προγράμματα, μηχανές αναζήτησης και τεχνητή νοημοσύνη μπορούν να διαβάζουν τον ιστότοπο, τα αρχεία δεδομένων και τον διακομιστή MCP. Ο διακομιστής MCP απαντά σε έως 120 αιτήματα το λεπτό από μία διεύθυνση. Μην προσπαθήσετε να παρακάμψετε τα όρια, να υπερφορτώσετε τον ιστότοπο ή να στείλετε ψεύτικες αναφορές."
+ },
+ "legal.terms.wrong.title": {
+  "en": "Something is wrong, or yours",
+  "el": "Κάτι είναι λάθος ή δικό σας"
+ },
+ "legal.terms.wrong.text": {
+  "en": "If a width is wrong, press its street on the map and report it. If you hold rights in something shown here and disagree with how it is used, write to us. We will look at it and correct it or take it down where needed.",
+  "el": "Αν ένα πλάτος είναι λάθος, πατήστε τον δρόμο στον χάρτη και αναφέρετέ το. Αν έχετε δικαιώματα σε κάτι που φαίνεται εδώ και διαφωνείτε με τη χρήση του, γράψτε μας. Θα το εξετάσουμε και θα το διορθώσουμε ή θα το αφαιρέσουμε, όπου χρειάζεται."
+ },
+ "legal.terms.liability.title": {
+  "en": "Liability",
+  "el": "Ευθύνη"
+ },
+ "legal.terms.liability.text": {
+  "en": "The site is offered free of charge and as it is. It may change, stop or have mistakes. We are liable for harm caused on purpose or by gross negligence, and wherever the law does not let liability be limited. Beyond that we are not liable for decisions made with the map.",
+  "el": "Ο ιστότοπος προσφέρεται δωρεάν και όπως είναι. Μπορεί να αλλάξει, να σταματήσει ή να έχει λάθη. Ευθυνόμαστε για ζημιά από δόλο ή βαριά αμέλεια και όπου ο νόμος δεν επιτρέπει περιορισμό της ευθύνης. Πέρα από αυτά δεν ευθυνόμαστε για αποφάσεις που πάρθηκαν με τον χάρτη."
+ },
+ "legal.terms.law.title": {
+  "en": "Changes and law",
+  "el": "Αλλαγές και δίκαιο"
+ },
+ "legal.terms.law.text": {
+  "en": "When these terms change, so does the date at the end. Earlier versions are in [the project’s history on GitHub]({source}). Greek law applies. If you are a consumer, you keep every right that the law of your country gives you.",
+  "el": "Όταν αλλάζουν οι όροι, αλλάζει και η ημερομηνία στο τέλος. Οι παλιότερες εκδοχές είναι στο [ιστορικό του έργου στο GitHub]({source}). Ισχύει το ελληνικό δίκαιο. Αν είστε καταναλωτής, διατηρείτε κάθε δικαίωμα που σας δίνει ο νόμος της χώρας σας."
+ }
+}

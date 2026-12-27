@@ -1,5 +1,7 @@
-This licence covers the files in data/ and the data files on the published map,
-except lamia.csv, lamia.geojson and lamia.json: see "Licence" in README.md for their terms.
+This licence covers the database rights in the files in data/ and in the data files on the published map.
+It does not cover the files of a town whose terms rule out some use: those with "in_combined_file": false
+in data/towns/<town>.json. It gives no right in the widths of any town beyond the terms that its source gives:
+see "terms" in the same file, or https://sidewalk-map.q2wz0v.workers.dev/data.
 Attribution: see "Licence" in README.md.
 
 ## Open Data Commons Open Database License (ODbL)

@@ -12,7 +12,7 @@ const filesOf=(a,n)=>{const t=TOWNS[a];return t.file?{rows:t.file+(n?'-'+n:'')+'
 {const a=LINK[1];for(const u of ['published_widths.json',...a?Object.values(filesOf(a,partOf(a,LINK[2]))):['greece.json']])(early[u]=fetch(u)).catch(()=>{})}
 </script>
 <link rel="preload" href="vendor/leaflet/leaflet.js" as="script">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="vendor/commissioner/commissioner.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
 :root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#12303c);--land:light-dark(#fbfbf2,#0d1c24);--bld:light-dark(#e6e2d3,#1d333d);--ink:light-dark(#13242e,#eaf2f0);--soft:light-dark(#4d5f69,#a5b8bf);--line:light-dark(#cfd3c8,#2b434e);
@@ -182,6 +182,7 @@ html:not(.start) #near-private:has(+#near-msg:empty){display:none}#near-private{
 <p><a href="compare" data-t="compare.link"></a></p>
 <p><a href="coverage" data-t="coverage.link"></a> · <a href="news" data-t="news.link"></a></p>
 <p><a href="space" data-t="space.link"></a></p>
+<p><a href="terms" data-t="legal.terms"></a> · <a href="privacy" data-t="legal.privacy"></a></p>
 </div></details>
 </aside>
 <section id="paper"></section>
@@ -326,7 +327,7 @@ const report=p=>`<details class="rep"><summary>${T('report')}</summary><form dat
  <label class="f" for="rp">${T('report.part')}</label><select id="rp" name="part"><option value="left">${T('walk.'+p.left_side_is)}</option><option value="right">${T('walk.'+p.right_side_is)}</option><option value="road">${T('road')}</option><option value="other">${T('report.other')}</option></select>
  <label class="f" for="rw">${T('report.width')}</label><input id="rw" name="width" type="number" min="0" max="60" step="0.01" inputmode="decimal">
  <label class="f" for="rn">${T('report.note')}</label><textarea id="rn" name="note" rows="3" maxlength="500" placeholder="${T('report.example')}"></textarea>
- <p class="s">${T('report.privacy')}</p><button>${T('report.send')}</button> <span class="s" role="status"></span></form></details>`;
+ <p class="s">${T('report.privacy')} <a href="privacy#report">${T('legal.privacy')}</a></p><button>${T('report.send')}</button> <span class="s" role="status"></span></form></details>`;
 $('card').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),s=f.querySelector('[role=status]'),w=f.width.value;
  if(!w&&!f.note.value.trim()){s.textContent=T('refused.empty');return}b.disabled=true;s.textContent=T('report.sending');
  try{const r=await fetch('api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({segment:f.dataset.id,part:f.part.value,width:w?+w:null,note:f.note.value})}),a=await r.json().catch(()=>({}));
