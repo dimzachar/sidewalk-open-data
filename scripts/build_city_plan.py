@@ -17,7 +17,7 @@ best_evidence is unknown: a plan is not evidence of the street today.
 import io, json, math, os, re, statistics as st, struct, subprocess, sys, xml.etree.ElementTree as ET, zipfile
 from collections import Counter
 from pyproj import Transformer
-from shapely import make_valid
+from shapely import make_valid, minimum_rotated_rectangle
 from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import polygonize, substring, transform, unary_union
 from shapely.strtree import STRtree
@@ -31,6 +31,12 @@ PERISTERI = ('https://pgis.peristeri.gr/server/rest/services/peristeri/Ypovathro
              '&orderByFields=objectid&resultRecordCount=1000')
 PENTELI = 'https://services8.arcgis.com/2AXUGa0qHeEhhaKS/ArcGIS/rest/services/POLEODOMIKA_STOIXEIA_1_12_2023/FeatureServer/'
 PENTELI_LINES = PENTELI + '3/query?where=1%3D1&outFields=*&outSR=2100&f=json&orderByFields=OBJECTID&resultRecordCount=1000'
+# The national planning map of the Technical Chamber of Greece: the city blocks of every plan it has drawn from the Government Gazette, for towns that publish none themselves
+CHAMBER = 'https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6/query'
+def chamber(area, pages):
+    """The addresses of the blocks in an area, 1,000 at a time. Those of the towns around it are needed too: a street on the boundary lies between both."""
+    return tuple(f'{CHAMBER}?where=1%3D1&geometry={"%2C".join(map(str, area))}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects'
+                 f'&outFields=FEK%2COT_NUM%2CTITLE%2CKALL_DHM_NAME&outSR=2100&orderByFields=OBJECTID&f=geojson&resultRecordCount=1000&resultOffset={n}000' for n in range(pages))
 # town: start of the ids, area covered, tiles it is asked for in (the street API limits each answer), city blocks (one layer or several)
 TOWNS = {
     'heraklion': ('her', (25.098, 35.298, 25.187, 35.348), (5, 4), 'http://services.heraklion.gr' + WFS + 'herakliovect:tsp_pol_ot'),
@@ -51,9 +57,16 @@ TOWNS = {
     'volos': ('vol', (22.910, 39.346, 22.980, 39.395), (8, 6), tuple(f'{VOLOS}{n}' for n in range(0, 5000, 1000))),        # the server gives 1,000 blocks at a time
     'peristeri': ('per', (23.668, 37.992, 23.719, 38.036), (4, 4), tuple(PERISTERI + f'&resultOffset={n}' for n in (0, 1000))),
     'voula': ('vou', (23.750, 37.822, 23.789, 37.864), (3, 4), 'https://geoserver.geopolisgis.gr' + WFS + 'geopolis:layer_streets_voulas'),
+    'rhodes': ('rho', (28.198, 36.408, 28.246, 36.46), (4, 5), chamber((28.198, 36.408, 28.246, 36.46), 2)),
+    'ioannina': ('ioa', (20.795, 39.61, 20.905, 39.697), (9, 8), chamber((20.795, 39.61, 20.905, 39.697), 4)),
+    'kordelio-evosmos': ('kor', (22.874, 40.654, 22.936, 40.693), (5, 4), chamber((22.874, 40.654, 22.936, 40.693), 4)),
+    'kallithea': ('kll', (23.679, 37.935, 23.725, 37.968), (4, 3), chamber((23.679, 37.935, 23.725, 37.968), 4)),
+    'glyfada': ('gly', (23.728, 37.85, 23.784, 37.907), (4, 5), chamber((23.728, 37.85, 23.784, 37.907), 4)),
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
 # a layer of streets that carries their planned width, instead of blocks to measure between: the field, and the one with remarks
 STATED = {'peristeri': ('width', 'notes'), 'voula': ('egk_platos', 'type_width')}
+# towns from the national map: the municipality's name there. Only streets beside its own blocks are kept
+NATIONAL = {'rhodes': 'ΡΟΔΟΥ', 'ioannina': 'ΙΩΑΝΝΙΤΩΝ', 'kordelio-evosmos': 'ΚΟΡΔΕΛΙΟΥ-ΕΥΟΣΜΟΥ', 'kallithea': 'ΚΑΛΛΙΘΕΑΣ', 'glyfada': 'ΓΛΥΦΑΔΑΣ'}
 DRAWN = {'penteli'}                                        # a layer of the lines between blocks and streets, not of whole blocks
 BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
 # where a block counts only if it has a number, in this field: nothing says that the others are in the plan
@@ -67,6 +80,7 @@ NOT_ONE_WIDTH = re.compile(r'πλάτο|εγκεκριμ|ιδιωτικ|κατα
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}
 STEP, END, REACH, FEWEST = 4.0, 6.0, 25.0, 3      # metres between readings, left out at each end, looked each way; readings needed
+ISLAND = 8.0                                      # metres: a strip without a number that is narrower lies in a street, it is no block
 BESIDE = 6.0                                      # metres from a street to the line that states its width
 PARALLEL, MAX_SPREAD, NEAR = 20, 1.5, 15          # degrees, metres, metres from a block for a street to count as inside the plan
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
@@ -112,6 +126,17 @@ def drawn(files):
     """The street lines of the plan, and the blocks they close. Some lines do not close, so there are fewer blocks than in the plan."""
     lines = [LineString(p) for f in arcgis(files) for p in f['geometry']['paths'] if len(p) > 1]
     return lines, list(polygonize(unary_union(lines)))
+
+def national(files, name):
+    """The blocks of the national map, without its traffic islands (narrow strips without a number); and which of them belong to the towns around this one."""
+    answers = [json.load(open(f, encoding='utf8'))['features'] for f in files]
+    if len(answers[-1]) == 1000: raise SystemExit('the national map has more blocks here than were asked for')
+    found, others = [], []
+    for f in (f for a in answers for f in a if f['geometry']):
+        b = make_valid(shape(f['geometry'])); frame = minimum_rotated_rectangle(b)
+        if not (f['properties']['OT_NUM'] or '').strip() and (frame.geom_type != 'Polygon' or min(math.dist(*frame.exterior.coords[k:k + 2]) for k in (0, 1)) < ISLAND): continue
+        (found if f['properties']['KALL_DHM_NAME'] == name else others).append(b)
+    return found + others, others
 
 def without_a_number(file, field):
     return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry'] and not (f['properties'][field] or '').strip()]
@@ -209,6 +234,7 @@ def main(town, cache, data):
     unsure = [b for f in files for b in without_a_number(f, NUMBER[town])] if town in NUMBER else []
     if known: blocks, void = [l for l, _ in known], STRtree([]); own_lines, own_widths = zip(*known)
     elif town in DRAWN: own_lines, blocks = drawn(files); void = STRtree([b for f in said[len(files):] for b in without_a_plan(f)])
+    elif town in NATIONAL: blocks, unsure = national(files, NATIONAL[town]); void = STRtree([b for f in files for b in without_a_plan(f)])
     else: blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in said for b in without_a_plan(f)] + unsure)
     left_out = {b.wkb for b in unsure}; near = STRtree([b for b in blocks if b.wkb not in left_out])
     own = inside(fetch(cache, 'boundary', BOUNDARY[town])) if town in BOUNDARY else None

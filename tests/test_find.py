@@ -110,7 +110,7 @@ def test_a_street_without_a_width_says_so(visit, town, wanted, text):
 def test_far_vague_and_refused_locations_are_told_apart(visit):
     page = ready(visit(locale='el-GR')); tap(page); before = page.inner_text('#card h3')
     page.click('#near-go'); page.wait_for_function("t => document.getElementById('near-msg').textContent === t", arg=TEXT['near.refused']['el'])
-    stand(page, (39.665, 20.854)); page.click('#near-go')       # Ioannina is not on the map
+    stand(page, (40.301, 21.789)); page.click('#near-go')       # Kozani is not on the map
     page.wait_for_function("document.getElementById('near-msg').textContent.includes('150')")
     assert not english(page)
     page.click('#lang'); assert 'no street within 150 m of you' in page.inner_text('#near-msg')
@@ -132,8 +132,8 @@ def test_the_list_fits_in_greek(visit, size):
 
 GONE = load('missing-towns.json'); MISSING = GONE['names']
 
-@pytest.mark.parametrize('typed, town', [('Glyfada', 'glyfada'), ('Γλυφάδα', 'glyfada'), ('kifisia', 'kifisia'), ('Βέροια', 'veria'), ('Ioannina', 'ioannina'),
-    ('Ermou Glyfada', 'glyfada'), ('Ερμού 10, Γλυφάδα', 'glyfada'), ('Glyfada 5', 'glyfada'), ('Ermou Nea Smyrni', 'nea-smyrni')])
+@pytest.mark.parametrize('typed, town', [('Karpathos', 'karpathos'), ('Κάρπαθος', 'karpathos'), ('kifisia', 'kifisia'), ('Βέροια', 'veria'), ('Kozani', 'kozani'),
+    ('Ermou Karpathos', 'karpathos'), ('Ερμού 10, Κάρπαθος', 'karpathos'), ('Karpathos 5', 'karpathos'), ('Ermou Nea Smyrni', 'nea-smyrni')])
 def test_a_town_that_is_not_on_the_map_is_said_before_the_streets(visit, typed, town):
     if town not in MISSING: pytest.skip(f'{town} is on the map now')
     for locale, n in (('en-GB', 0), ('el-GR', 1)):

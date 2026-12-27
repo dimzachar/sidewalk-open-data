@@ -673,8 +673,23 @@
   "municipality_el": "Ρόδος",
   "regional_unit": "Rhodes",
   "population_2021": 124851,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "2,195 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: planning data archive on the municipality site (dedomena_nisou_rodou.rar): the server refuses the download",
    "Mobility plan presentation of 2026: no widths; its first deliverable was not found",
@@ -687,7 +702,7 @@
    "second search: Ρόδου ΣΒΑΚ ανάδοχος παραδοτέο; MSM ΣΒΑΚ Ρόδου 1ο παραδοτέο; Ρόδος gis geoserver ρυμοτομικό"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Mytilene",

@@ -396,8 +396,22 @@
   "municipality_el": "Ιωάννινα",
   "regional_unit": "Ioannina",
   "population_2021": 113094,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "3,439 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Mobility plan, final version",
     "url": "https://www.ioannina.gr/old/wp-content/uploads/2019/07/ΤΕΛΙΚΗ-ΕΚΔΟΣΗ-ΣΒΑΚ.pdf",
@@ -433,10 +447,8 @@
    "https://ioannina.gr/ page 'Κινητικότητα στην πόλη μας' (all documents listed)",
    "search: ΣΒΑΚ Ιωάννινα χάρτης πλάτη πεζοδρομίων τεχνική έκθεση Α"
   ],
-  "needs_host": [
-   "www.ioannina.gr"
-  ],
-  "checked_on": "2026-12-26"
+  "needs_host": [],
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Karditsa",

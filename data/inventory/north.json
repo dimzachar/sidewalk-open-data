@@ -211,8 +211,22 @@
   "municipality_el": "Κορδελιό-Εύοσμος",
   "regional_unit": "Thessaloniki",
   "population_2021": 105426,
-  "status": "official data found, reuse not allowed",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "2,086 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "ΣΒΑΚ Στάδιο 4, Πίνακας 2.3 Προτεινόμενα πλάτη (τυπικές διατομές) των οδών",
     "url": "https://www.kordelio-evosmos.gr/wp-content/uploads/2020/07/Στάδιο-4_compressed.pdf",
@@ -247,7 +261,7 @@
    "https://www.kordelio-evosmos.gr/oroi-chrisis/"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-27"
  },
  {
   "municipality": "Serres",
@@ -811,7 +825,7 @@
    "search: Δήμος Κατερίνης Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο Π1 pdf πεζοδρόμια πλάτος katerini.gr",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): 104 blocks, mostly outlines of single decrees, not enough for planned widths",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "https://katerini.gr/?p=66286 (traffic study for Paralia; its reports were not opened)"
   ],
   "needs_host": [],
@@ -831,7 +845,7 @@
    "search: ΣΒΑΚ Καλαμαριά Πυλαία-Χορτιάτης Νεάπολη-Συκιές Παύλος Μελάς Κορδελιό-Εύοσμος πλάτος πεζοδρομίου πλάτος οδοστρώματος χάρτης pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "mobility, accessibility, charging and general urban plan pages of the municipality: no width files linked"
   ],
   "needs_host": [],
@@ -850,7 +864,7 @@
    "search: Δήμος Πυλαίας-Χορτιάτη ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πεζοδρόμια πλάτος",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "council decision 435 on traffic rules, January 2025, and a decision of July 2026, both on pilea-hortiatis.gr (failed to open)"
   ],
   "needs_host": [],
@@ -870,7 +884,7 @@
    "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): 68 blocks, mostly outlines of single decrees, not enough for planned widths",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "accessibility plan consultation page: links a map on Google Drive (https://drive.google.com/file/d/1GDgOtpKKcuMYVhdGk_uma-NEkclQb5RP/view), whose content did not load"
   ],
   "needs_host": [],
@@ -890,7 +904,7 @@
    "search: Δήμος Κιλκίς ΣΒΑΚ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων οδοστρώματος",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "urban plan study, stage A10, ypen.gov.gr, read as text: no widths"
   ],
   "needs_host": [
@@ -912,7 +926,7 @@
    "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "mobility plan files svak-p1, svak-p4, svak-p9 and svak-sxedio on www.eordaia.gov.gr, read as text: no widths per street",
    "accessibility plan map on Google My Maps: ramps, crossings and works, no widths seen"
   ],
@@ -934,7 +948,7 @@
    "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "https://ota365.gr/diavoulefsi-gia-to-schedio-astikis-prosvasimotitas-tou-dimou-lagkada-2/ (accessibility plan consultation: only a questionnaire)"
   ],
   "needs_host": [],
@@ -953,7 +967,7 @@
    "search: Νέα Προποντίδα ΣΒΑΚ παραδοτέο ανάλυση υφιστάμενης κατάστασης nea-propontida.gr πλάτος οδών πεζοδρομίων pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "accessibility plan completion page: no files linked"
   ],
   "needs_host": [],
@@ -972,7 +986,7 @@
    "search: Δήμος Καστοριάς Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων kastoria.gr",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "study 23/2019 of the municipality: a gym, no streets"
   ],
   "needs_host": [],
@@ -1020,7 +1034,7 @@
    "search: Δήμος Ορεστιάδας ΣΑΠ ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων χάρτης pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees",
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "sidewalk regulation, read as text: no measured widths",
    "traffic study data of 18-5-2020 on old.orestiada.gr: a call for tenders, asks for sidewalk widths and gives none",
    "design of 2026 for Vasileos Konstantinou, Evripidou and Konstantinoupoleos: new sidewalks of about 3.5 m, planned"
@@ -1056,7 +1070,7 @@
    "search: Δήμος Φλώρινας Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ παραδοτέο πλάτος πεζοδρομίων cityoflorina.gr",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): 102 blocks, mostly outlines of single decrees, not enough for planned widths"
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -1090,7 +1104,7 @@
    "search: ΣΒΑΚ Δήμος Κοζάνης Φλώρινας Καστοριάς Γρεβενών Πτολεμαΐδας πλάτος πεζοδρομίων χάρτης παραδοτέο pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -1108,7 +1122,7 @@
    "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -1125,7 +1139,7 @@
    "search: Δήμος Θάσου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας πλάτος πεζοδρομίων thassos.gr παραδοτέο",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: city block layer 19 of the Technical Chamber's planning map (sdigmap.tee.gov.gr, UDM_SERVICE_POLEODOMIKI_PLIROFORIA): town listed, blocks not counted; where counted in other towns they were mostly outlines of single decrees"
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
