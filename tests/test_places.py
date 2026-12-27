@@ -62,6 +62,7 @@ def test_choosing_a_place_marks_it_and_opens_the_nearest_street(visit, size):
     assert page.get_attribute('#town', 'data-town') == 'athens' and page.input_value('#part') == DATA['places'][row[2]][1]
     street = next(f['properties']['street_name'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'] if f['properties']['id'] == row[5])
     assert page.inner_text('#card h3') == street and '#athens-' in page.url
+    page.click('#lang'); page.wait_for_function("document.documentElement.lang === 'en'"); assert 'Evangelismos' in page.inner_text('#near-note') and 'Evangelismos' in page.inner_text('.at-place') and page.locator('#near-note').count() == 1
     find(page, 'Ερμού'); assert page.locator('.you').count() == 0 and page.locator('#near-note').count() == 0      # it does not stay beside another street
     assert not page.problems
 
