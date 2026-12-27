@@ -345,7 +345,7 @@ A town with a file of its own gets its summary by itself (`site/brief.js`), from
 - A share is of the length that could be read, with the unknown length beside it, and none is given when under 1 km could be read.
 - Schools and the streets to fix first are in the view "Fix first" of these towns, not in the summary.
 
-Agios Nikolaos and Elounda have a longer summary (`site/summary.js`), and there "Print this street" prints one street with every stretch:
+Agios Nikolaos and Elounda have a longer summary (`site/summary.js`, and `site/paper.js` for paper), and there "Print this street" prints one street with every stretch:
 
 - The figures use the April 2020 survey only, and only stretches where both sidewalks could be read. Pedestrian streets and steps are left out. The headline at the top of the page uses the same figures.
 - A share is of the length that could be read, never of the town. The unknown length stands beside every figure, and no share is given when under 1 km could be read.
@@ -457,6 +457,7 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 - What no source measured is never taken as wide enough. It has a colour of its own, and the page says how far one would get if all of it were. Pedestrian streets count as usable, footpaths as unknown, and steps are for people on foot.
 - `NEAR` in `site/features/who-fits.js` lists the towns that offer it, for each choice: only where from fewer than half of the starting points most of what is near is unknown. `tests/test_reach.py` measures every town with routes and fails when one belongs in the list or no longer does.
 - It says nothing about obstacles, kerbs, ramps or slope, so the real reach is smaller.
+- "Share this result" (`site/reach-picture.js`) gives the link `/<town>#[-<part>]/reach/<lat>,<lon>/<choice>`. It holds the starting point, and the page says so, but behind the `#`, so the server never gets it. The picture names only the street and the town, and has no map, whose middle would give the point away. Where most is unknown there is a link and no picture.
 
 **A round walk.** "Round walk", beside "To a place", suggests a walk of about 20, 30 or 45 minutes that comes back to its start. `site/round.js` looks for it and is fetched when a visitor first asks. The start is typed, picked on the map, or taken from the street or neighbourhood that is open.
 

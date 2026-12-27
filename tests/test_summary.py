@@ -19,7 +19,7 @@ def printed(page, button):
     page.evaluate('() => { window.asked = 0; window.print = () => { window.asked++ } }')
     if button == '#street-print': details(page)       # it is in the fold-out of the card
     page.click(button)
-    assert page.evaluate('window.asked') == 1
+    page.wait_for_function('window.asked > 0'); assert page.evaluate('window.asked') == 1      # paper.js is fetched first
     page.emulate_media(media='print')
     assert page.locator('aside').is_hidden() and page.locator('#map').is_hidden()
     return page.inner_text('#paper')
