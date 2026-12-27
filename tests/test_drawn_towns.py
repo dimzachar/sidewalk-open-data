@@ -55,6 +55,11 @@ def test_a_building_counts_only_on_the_line_of_its_block():
     assert street(kerb=(3, -3), building=(5, -8), block=(5.2, -5)) == (6, 2, None)          # the right one has a yard in front
     assert street(kerb=(3, -3), wall=(-5,), building=(8, -8), block=(5, -5)) == (6, None, 2)
 
+def test_a_kerb_behind_a_city_block_is_that_of_the_next_street():
+    """Two stretches of Kalamaria were once 24.6 and 27.2 m wide, because the kerb on their own side is not drawn. The plan's blocks reach some metres into real streets."""
+    assert street(kerb=(3, -22), block=(-2,)) == (None, None, None) and street(kerb=(3, -7), block=(-2,))[0] == 10
+    assert not [p['id'] for p in ROWS['kalamaria'] if p['id'] in ('kma-16769176-2', 'kma-164629436-0') and p['basemap_road_width_m']]
+
 def test_a_line_that_is_not_for_publication_is_not_used(tmp_path):
     shape = {'paths': [[[0, 0], [1, 1]]]}
     rows = [dict(attributes={'Eidos': k, 'Koinopoiisi': p}, geometry=shape) for k, p in (('Κράσπεδο', 'Ναι'), ('Κράσπεδο', 'Όχι'), ('Μανδρότοιχος', None), ('Φρεάτιο', 'Ναι'))]

@@ -3,7 +3,7 @@ Usage : python scripts/build_sitemap.py <data_dir> <out_dir>
 `npm run site` runs it after build_site.py, because it lists the pages that are there then. A new page is in it by itself.
 
 - A page that names itself in another language, as /streets/en/athens and /streets/el/athens or /compare and /el/compare do, has the same addresses here.
-- Left out: /<town>, which only leads on to the map, and every page that asks search engines to stay out, as /404 does.
+- Left out: /<town> and /<town>/<neighbourhood>, which only lead on to the map, and every page that asks search engines to stay out, as /404 does.
 - No dates: a build does not know when a page last changed, and a wrong date is worse than none.
 """
 import os, re, sys
@@ -20,7 +20,7 @@ def pages(out, towns):
     for folder, _, files in os.walk(out):
         for f in files:
             path = os.path.relpath(os.path.join(folder, f), out).replace(os.sep, '/')
-            if not path.endswith('.html') or path[:-5] in towns: continue
+            if not path.endswith('.html') or path[:-5].split('/')[0] in towns: continue
             with open(f'{out}/{path}', encoding='utf8') as page: text = page.read()
             if NOINDEX not in text: found['' if path == 'index.html' else path[:-5]] = re.findall(r'<link rel="alternate" hreflang="([\w-]+)" href="([^"]+)">', text)
     return dict(sorted(found.items()))

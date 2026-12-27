@@ -12,7 +12,7 @@ from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-import read_sides
+import build_picture_towns, read_sides
 
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = {t: load(f'{t}.geojson')['features'] for t in ('rafina', 'acharnes', 'elefsina', 'chalkida', 'kos')}
@@ -82,6 +82,14 @@ def test_known_streets_have_their_class(town, street, side, expected):
                 if side is None or side in p[lies]: m[p[k]] += p['length_m']
     del m[None]
     assert m.most_common(1)[0][0] == expected, m
+
+def test_the_orange_of_a_main_road_is_not_a_narrow_sidewalk():
+    """Karamanli has red lines (no sidewalk) on the plan, Papadimitriou green ones (over 1.5 m). Both were once published as under 1.5 m."""
+    p = {p['id']: p for p in ROWS['chalkida']}
+    assert p['chk-32275468-2'][WALKS[1]] in (None, 'none') and p['chk-32243402-3'][WALKS[0]] in (None, '≥1.5')
+    paint = np.array([[(255, 214, 172), (251, 230, 187), (252, 252, 160), (239, 243, 102), (176, 36, 40), (50, 104, 30), (255, 255, 255)]], np.uint8)
+    m = build_picture_towns.TOWNS['chalkida']['maps'][0]; got = build_picture_towns.without(paint, [c for _, c in m['colours']], m['fill'])
+    assert (got[0, 0] == 255).all() and (got[0, 2:] == paint[0, 2:]).all()
 
 # --- reading a picture whose answer is known
 

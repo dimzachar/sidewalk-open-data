@@ -60,8 +60,8 @@ NUMBER = {'volos': 'arithmos_O'}
 # where another layer of the municipality says which plans were annulled
 ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_rymotomika_oria_final',
             'penteli': PENTELI + '0/query?where=1%3D1&outFields=RefName&outSR=2100&f=geojson'}
-# what a layer writes beside a block whose plan was annulled or never made, unless it was approved again ("εκτός σχεδίου περιοχή" is where a local plan was approved, in Delta)
-NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|κατ[έε]πεσ|εκτός\s+σχεδίου(?!\s+περιοχή)|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
+# what a layer writes beside a block whose plan was annulled or never made, unless it was approved again ("εκτός σχεδίου περιοχή" is where a local plan was approved, in Delta and Messolonghi)
+NO_PLAN, AGAIN = re.compile(r'[άα]κ[υύ]ρ|κατ[έε]πεσ|εκτός\s+σχεδίου(?!(\s+συνεχόμενη)?\s+περιοχή)|εκτοσ\s+σχεδιου|μη\s+θεσμοθετημ', re.I), re.compile('επανεγκρ', re.I)
 NOT_ONE_WIDTH = re.compile(r'πλάτο|εγκεκριμ|ιδιωτικ|καταργο', re.I)      # a width that varies, an unapproved or private street, one to be abolished
 OSM = 'https://api.openstreetmap.org/api/0.6/map?bbox='
 KEEP = {'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian', 'steps', 'service'}

@@ -83,8 +83,8 @@
    "el": "Στην {part}η κοινότητα, η αποτύπωση σχεδίασε {all} σημεία διέλευσης. Όπου κατέγραψε ράμπες, το {none}% δεν έχει σε καμία άκρη. Όπου κατέγραψε διαγράμμιση, το {zebra}% έχει εμφανή διάβαση."
   },
   "steps.unknown.athens": {
-   "en": "<b>What the survey left blank is unknown.</b> A crossing here is any place to cross that the survey drew, with or without a zebra. This view does not show which streets a wheelchair can use, because clear passage and slope were not measured.",
-   "el": "<b>Ό,τι άφησε κενό η αποτύπωση είναι άγνωστο.</b> Διάβαση εδώ είναι κάθε σημείο διέλευσης που σχεδίασε η αποτύπωση, με ή χωρίς λευκή διαγράμμιση. Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν."
+   "en": "<b>What the survey left blank is unknown.</b> Most crossings with no ramp record are level with the street or at a pedestrian street, where the survey asks for no ramp. A crossing here is any place to cross that the survey drew, with or without a zebra. This view does not show which streets a wheelchair can use, because clear passage and slope were not measured.",
+   "el": "<b>Ό,τι άφησε κενό η αποτύπωση είναι άγνωστο.</b> Οι περισσότερες διαβάσεις χωρίς στοιχεία για ράμπες είναι ισόπεδες ή σε πεζόδρομο, όπου η αποτύπωση δεν ζητά ράμπα. Διάβαση εδώ είναι κάθε σημείο διέλευσης που σχεδίασε η αποτύπωση, με ή χωρίς λευκή διαγράμμιση. Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν."
   },
   "steps.from.athens": {
    "en": "Read from street images of 2022 by <a href=\"https://walkable.cityofathens.gr/\">Walkable Athens</a>. Later works are not on the map.",

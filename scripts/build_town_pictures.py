@@ -139,10 +139,10 @@ def beside(line, by):
         out.append((x - v / n * by, y + u / n * by))
     return out
 
-def chart(lines, C):
-    """The map, and the pixels of a metre on it."""
+def chart(lines, C, view=None):
+    """The map, and the pixels of a metre on it. view: what window() gives, for a map of something else than the whole town."""
     w, h = (WIDE - PANEL) * FINE, (HIGH - FOOT) * FINE
-    place, m = window(lines, w, h); image = Image.new('RGB', (w, h), C['land']); d = ImageDraw.Draw(image)
+    place, m = view or window(lines, w, h); image = Image.new('RGB', (w, h), C['land']); d = ImageDraw.Draw(image)
     thick = min(max(5 * m, 1.5 * FINE), 4 * FINE)       # a sidewalk, about 5 m of the map, and never too thin to see
     for colour in ('unknown', 'w3', 'w2', 'w1', 'w0'):
         for c, side, line in lines:
@@ -153,9 +153,11 @@ def chart(lines, C):
     return image.resize((w // FINE, h // FINE), Image.LANCZOS), m / FINE
 
 def picture(x, map_, scale, C, T, lang, site):
+    """The whole picture. x: the words, from said(). x['in'] is a line under the name, for a place in a town."""
     image = Image.new('RGB', (WIDE, HIGH), C['sea']); image.paste(map_, (PANEL, 0)); d = ImageDraw.Draw(image); ink, width = C['ink'], PANEL - 2 * SIDE
     d.rectangle((0, HIGH - FOOT, WIDE, HIGH), C['land']); d.line((0, HIGH - FOOT, WIDE, HIGH - FOOT), C['ink'], 2)
-    y = write(d, x['name'], SIDE, 22, 800, (54, 32), width, 1 if x['band'] else 2, ink, 1.06)
+    y = write(d, x['name'], SIDE, 22, 800, (54, 24 if 'in' in x else 32), width, 1 if x['band'] else 2, ink, 1.06)
+    if 'in' in x: y = write(d, x['in'], SIDE, y + 2, 600, (25, 18), width, 1, ink)
     if x['band']:
         f = font(800, 23); d.rectangle((SIDE, y + 8, SIDE + f.getlength(x['band']) + 24, y + 46), C['planned']); d.text((SIDE + 12, y + 27), x['band'], C['land'], f, anchor='lm'); y += 46
     low = HIGH - FOOT - 16 - 27 * len(x['keys'])

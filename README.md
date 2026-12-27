@@ -363,6 +363,15 @@ The search box finds towns, neighbourhoods, streets, schools and health services
 - The length that could be read, the credit of the source and the site's address are on every picture. The address is `SITE` in `scripts/build_site.py`.
 - The font is in `scripts/fonts/`, under the SIL Open Font License.
 
+## Sharing a neighbourhood
+
+Every neighbourhood that the search box finds has an address to send, `/<town>/<neighbourhood>`, such as `/athens/pagkrati`. "Share Pangrati" (`site/features/share-area.js`) gives it, under "More about this town" while the neighbourhood is on the map. `scripts/build_area_pages.py` makes the page behind it with every build, and a new town needs nothing here.
+
+- Where the page gives a share for the 400 m around the neighbourhood, there is a picture of it in Greek and English: the name, the figure, and the map with the circle that is counted. Apps show the Greek one beside the link. Elsewhere they show the picture of the town.
+- The count is that of `site/features/around-here.js`. `tests/test_share_area.py` compares the two.
+- Pages and pictures are files, so opening a link never starts the Worker. They are about 1,600 of the 20,000 files that Cloudflare's free plan takes.
+- The address is the Greek name in Latin letters (`scripts/latin.py`, the same rules as `site/latin.js`). A second one of the same name in a town gets `-2`.
+
 ## A map in somebody else's article
 
 "Share this town" and "Share this street" also give a piece of code, an `<iframe>`, that shows the map in an article or on a website: `/embed?town=<town>&lang=<el|en>`, and for a street also `&street=<id>&at=<lat>,<lon>`, with `&part=<n>` in a town with parts. `site/embed.html` and `site/embed.js` are the page. `scripts/build_embed.py` makes its files from the same count and colours as the picture of the town, so a new town needs nothing here.

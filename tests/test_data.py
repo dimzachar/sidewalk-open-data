@@ -61,6 +61,14 @@ def test_survey_widths_use_the_printed_classes_and_date():
     surveyed = lambda p: any(p[k] for k in ('survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'survey_pedestrian_street'))
     assert not bad(lambda p: p['survey_date'] == ('2020-04' if surveyed(p) else None))
 
+def test_a_side_is_not_read_from_the_street_beside_it():
+    """Where two carriageways or a street and a promenade run together, the pair of lines nearest in width can be that of the other one. Looked up on the plan's own lines."""
+    rows = {p['id']: p for p in ROWS}
+    papandreou, promenade, kountourou = (rows[i] for i in ('22d715e5-8000', '7abaf2e4-7595', '810ffdd5-1668')); sides = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
+    assert [papandreou[k] for k in sides] == [None, 'none'] and papandreou['need_state'] == 'unknown'
+    assert promenade['survey_pedestrian_street'] and [promenade[k] for k in sides] == [None, None]
+    assert [kountourou[k] for k in sides] == ['none', None]
+
 def test_study_widths_match_a_published_entry_of_the_same_kind():
     def ok(p, kind):
         if not study(p, kind):
