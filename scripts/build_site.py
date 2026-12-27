@@ -72,6 +72,7 @@ head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escap
 own={k for x in about.values() for k in x['text']}|{k for x in fetched.values() for k in x['text']}       # these come with the town, or with a part that is fetched
 # the features in site/features/: features.js knows where each belongs, and fetches it with its texts when a visitor opens it
 features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for k in {**f['text'],**x}}
+own|={k for k in T if k.startswith('health.') and k!='health.link'}       # these are only on the page /health
 own|={k for k in T if k.startswith(('stops.','schools.')) and k not in('stops.link','schools.link')}       # these are only on the pages /stops and /schools
 with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=i.read().split('*/\n',1)[1]      # without the explanation at its top, because every visitor downloads it
 assert loader.count('__FEATURES__')==1
@@ -125,6 +126,7 @@ location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(
 ''')
 build_streets.build(DATA, PAGE, OUT)        # the streets as text, for people who cannot read the map
 import build_schools,build_stops;build_stops.build(DATA, PAGE, OUT);build_schools.build(DATA, PAGE, OUT)        # the pages of the bus stops and schools with narrow or missing sidewalks
+import build_health;build_health.build(DATA, PAGE, OUT)        # the same page for hospitals, health centres and similar services
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new
 build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are here, and why the others are not

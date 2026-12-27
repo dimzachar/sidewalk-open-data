@@ -180,6 +180,12 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - All streets beside the grounds count, because nobody recorded where the gate is. The nearest street alone would list about twice as many, with schools that have a wide sidewalk or a pedestrian street on another side.
 - A school with one unknown street beside it, and no good one, is counted as unknown.
 
+## Health services
+
+`scripts/build_health.py` writes [`/health`](https://sidewalk-map.q2wz0v.workers.dev/health) with the rules of `/schools`, for hospitals, health centres, diagnostic centres, care homes and day centres.
+
+- OpenStreetMap maps some practices of one doctor as a clinic. `PRACTICES` in the script leaves those out by their OpenStreetMap id. Look at the health services of a new town and add its practices there.
+
 ## Reading another study
 
 `scripts/extract_study.py` reads street and sidewalk width maps out of a municipal study in PDF. When they are vector drawings, it finds the pages, reads the legend (colours, thicknesses, classes, scale, date) itself. It places the drawing on the streets by their shape. It refuses a drawing that does not fit clearly better than chance.
