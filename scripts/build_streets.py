@@ -15,7 +15,7 @@ scripts/build_site.py runs it, from the open dataset that build_open_data.py has
 """
 import html, json, math, os, re, unicodedata
 from collections import defaultdict
-import for_engines, town_files
+import for_engines, side_by_side, town_files
 from build_legal import operator
 from build_open_data import middle
 
@@ -157,7 +157,9 @@ def build(data, page, out):
         fill = {'LANG': lang, 'TITLE': html.escape(title), 'DESCRIPTION': html.escape(about), 'HEAD': head, 'CONTENT': content, 'SCRIPT': script}
         os.makedirs(os.path.dirname(f'{out}/{path}'), exist_ok=True)
         with open(f'{out}/{path}.html', 'w', encoding='utf8') as f: f.write(re.sub('__([A-Z]+)__', lambda m: fill[m[1]], template))
-    sizes = {town: one_town(town, maps[town], index, data, out, words, who, save) for town in index['towns']}
+    global one      # a function that the processes below find by its name
+    def one(town): return town, one_town(town, maps[town], index, data, out, words, who, save)
+    with side_by_side.FORK.Pool() as pool: sizes = dict(pool.imap_unordered(one, sorted(index['towns'], key=lambda t: -index['towns'][t]['length_km'])))      # the largest first, so that nobody waits for it at the end
 
     mains = []
     for lang, T in words.items():

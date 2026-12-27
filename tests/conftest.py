@@ -140,7 +140,14 @@ def visit(browser, site):
     yield go
     for c in contexts: c.close()
 
-def pytest_collection_modifyitems(items):
-    """SHARD=2/3 runs the second of three equal parts, so that GitHub can share the tests between machines."""
-    if os.environ.get('SHARD'):
-        part, parts = map(int, os.environ['SHARD'].split('/')); items[:] = items[part - 1::parts]
+def shares(parts):
+    """The test files for each of some machines. A file is on one machine only, because reading them all takes half a minute in every process.
+    tests/seconds.json says how long the slow files take, so that the machines end together. It decides nothing else: a file that is not in it is tested all the same."""
+    seconds = json.loads((ROOT / 'tests/seconds.json').read_text()); files = sorted(f.name for f in (ROOT / 'tests').glob('test_*.py')); out = [[0, []] for _ in range(parts)]
+    for f in sorted(files, key=lambda f: -seconds.get(f, 10)): least = min(out, key=lambda o: o[0]); least[0] += seconds.get(f, 10); least[1].append(f)
+    return [o[1] for o in out]
+
+def pytest_ignore_collect(collection_path):
+    """SHARD=2/3 runs the second of three parts, so that GitHub can share the tests between machines."""
+    if os.environ.get('SHARD') and collection_path.name.startswith('test_') and collection_path.suffix == '.py':
+        part, parts = map(int, os.environ['SHARD'].split('/')); return True if collection_path.name not in shares(parts)[part - 1] else None

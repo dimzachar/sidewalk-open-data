@@ -11,18 +11,39 @@ on:
 
 permissions:
   contents: read
+  actions: read      # to find the tests of a pull request again after its merge
 
+# A new push to a pull request ends the tests of the one before. Every change on master is tested by itself, without waiting for the one before.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/master' && github.run_id || github.ref }}
+  cancel-in-progress: true
 
 env:
   CF_SEND_TELEMETRY: 'false'
 
 jobs:
-  # The page is tested on six machines at the same time, a sixth of the tests on each
+  # When nothing else was merged meanwhile, master holds exactly the files that the pull request was tested with.
+  # They are not tested again, and the build of that run goes online. In any other case, or in doubt, everything is tested.
+  known:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.find.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/tested_run.sh "$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+
+  # The page is tested on six machines at the same time, each with test files of its own (tests/conftest.py)
   part:
     name: test ${{ matrix.part }}/6
+    needs: known
+    if: ${{ !cancelled() && !needs.known.outputs.run }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -38,9 +59,15 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: pip install -r requirements.txt
+      - run: pip install -q uv==0.14.0 && uv pip install --system -r requirements.txt
       - run: npm ci
       - run: playwright install --only-shell chromium      # what it needs from the system is already on GitHub's machines
+      # pictures that come out the same are not drawn again (scripts/kept_pictures.py)
+      - uses: actions/cache/restore@v6
+        with:
+          path: .pictures
+          key: pictures-${{ github.run_id }}
+          restore-keys: pictures-
       - run: npm run build
       - if: matrix.part == 1
         run: npm run check
@@ -49,28 +76,38 @@ jobs:
       - run: python -m pytest -q --durations=10
         env:
           SHARD: ${{ matrix.part }}/6
-      # a tested build itself is what goes online
-      - if: github.ref == 'refs/heads/master' && matrix.part == 1
+      # a tested build itself is what goes online. Its name says which files it was made from
+      - if: matrix.part == 1
+        run: echo "TREE=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_ENV"
+      - if: matrix.part == 1
         uses: actions/upload-artifact@v7
         with:
-          name: build
+          name: build-${{ env.TREE }}
           path: .cloudflare/output
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+      - if: github.ref == 'refs/heads/master' && matrix.part == 1
+        uses: actions/cache/save@v6
+        with:
+          path: .pictures
+          key: pictures-${{ github.run_id }}
 
-  # one result for all the parts: green only when every one of them passed
+  # one result for all the parts: green only when every one of them passed, now or with the same files before the merge
   test:
-    needs: part
+    needs: [known, part]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - run: '[ "${{ needs.part.result }}" = success ]'
+      - run: '[ "${{ needs.part.result }}" = success ] || { [ "${{ needs.part.result }}" = skipped ] && [ -n "${{ needs.known.outputs.run }}" ]; }'
 
   publish:
-    needs: test
-    if: github.ref == 'refs/heads/master'
+    needs: [known, test]
+    if: ${{ !cancelled() && needs.test.result == 'success' && github.ref == 'refs/heads/master' }}
+    concurrency:      # one after the other
+      group: live
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -83,15 +120,24 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: echo "TREE=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v8
         with:
-          name: build
+          name: build-${{ env.TREE }}
           path: .cloudflare/output
+          run-id: ${{ needs.known.outputs.run || github.run_id }}
+          github-token: ${{ github.token }}
       - id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "::error::The tests passed, but nothing went online: the repository secret CLOUDFLARE_API_TOKEN is missing."; exit 1
+          fi
+          # a later change can be tested sooner. It holds this one too, so this one must not replace it
+          live=$(curl -fsS -m 20 "$(jq -er .address data/site.json)/api/health" | jq -r '.version // empty') || live=
+          if [ -n "$live" ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$live" --jq .status)" = ahead ]; then
+            echo "A later version, $live, is online already, and it holds this change."; exit 0
           fi
           scripts/deploy.sh "$GITHUB_SHA"
