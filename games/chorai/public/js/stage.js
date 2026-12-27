@@ -132,7 +132,7 @@ export class Stage {
     const a = this.slab(t.a), b = q.type === 'pair' ? this.slab(t.b, 1) : null;
     this.growing = b ? [a.g, b.g] : [a.g];
     if (b) for (const [text, x] of [['A', WALL + 1], ['B', -WALL - 1]]) { const s = label(text, { back: text === 'A' ? BLUE : ORANGE, high: 1.2 }); s.position.set(x, 3.6, 1); this.marks.add(s); }
-    [[a, -1], [b, 1]].forEach(([one, side], i) => { if (one) at(1.5, () => { const s = label(says[i], { back: '#1d1b3a', high: 0.95 }); s.position.set(Math.max(-5.2, Math.min(5.2, WALL * -side + (side < 0 ? 1 : -1) * s.scale.x / 2)), q.type === 'fit' ? 4.5 : 1.5, 1.6); this.marks.add(s); }); });
+    [[a, -1], [b, 1]].forEach(([one, side], i) => { if (one) at(1.5, () => { const s = label(says[i], { back: '#1d1b3a', high: 0.95 }); s.position.set(Math.max(-5.2, Math.min(5.2, WALL * -side + (side < 0 ? 1 : -1) * s.scale.x / 2)), q.type === 'fit' ? 4.5 : i ? 2.45 : 1.4, 1.6); this.marks.add(s); }); });
     if (q.type === 'fit') at(0.2, () => { this.mode = 'move'; });
     const fits = t.side < 0;
     this.land = { x: WALL + ((q.size ?? 0) / 2) * K, y: (t.a[1] > 0 ? CURB : 0), fits };
