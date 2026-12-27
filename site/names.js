@@ -1,5 +1,5 @@
 /* Writes the street names along the streets, on a canvas of their own above them.
-   The names are those of the data, and on the English page the same in Latin letters (latin.js). They are placed again only when the map has stopped moving:
+   The names are those of the data, and on the English page the same in Latin letters (latin.js). They are placed again only when the map has stopped moving, or when the streets, the colours or the language change:
    main streets first, then the longer ones, and a name that would touch another or bend too much is left out. */
 const Names = (() => {
   // From which zoom a kind of street is named. Anything else is a small street
@@ -58,18 +58,31 @@ const Names = (() => {
       this._widths = new Map();
       // the web font may come after the map, and its letters are not as wide as those before it
       document.fonts?.addEventListener('loadingdone', () => { this._widths.clear(); this.redraw(); });
+      this._updatePaths(); // Leaflet lays out a canvas that joins a map in use only when the map next moves
     },
-    /** The stretches of a town, as the streets have them. They are joined after the streets are on the screen. */
-    put(stretches, plan) {
-      this._lines = null; clearTimeout(this._soon);
-      this._soon = setTimeout(() => { this._lines = join(stretches, plan); this.redraw(); }, 60);
+    /** The stretches of a town, as the streets have them. They are joined after the streets are on the screen, and only then does this layer go on the map:
+        on a phone its canvas would hold up the streets by a tenth of a second. */
+    put(stretches, plan, map) {
+      this._lines = null; this.redraw();
+      cancelAnimationFrame(this._frame); clearTimeout(this._soon);
+      // a timer alone is not enough: on a slow phone it is due before the streets are drawn, and then they wait for their names
+      this._frame = requestAnimationFrame(() => { this._soon = setTimeout(() => { this._lines = join(stretches, plan); if (this._map) this.redraw(); else this.addTo(map); }); });
     },
-    style(ink, land, spell) { this._ink = ink; this._land = land; this._spell = spell; this.redraw(); },
-    /** How far each letter ends from the start of the name, in pixels. */
-    _ends(ctx, name, font) {
-      const key = font + name; let w = this._widths.get(key);
-      if (!w) { const letters = [...name]; let s = ''; w = { letters, ends: letters.map(c => ctx.measureText((s += c)).width) }; this._widths.set(key, w); }
-      return w;
+    /** The page calls this whenever it paints the streets, so also when a street is chosen, which changes no name. */
+    style(ink, land, spell) {
+      if (ink === this._ink && land === this._land && spell === this._spell) return;
+      this._ink = ink; this._land = land; this._spell = spell; this.redraw();
+    },
+    /** How wide the name is, in pixels. */
+    _wide(ctx, name, font) {
+      const key = font + name;
+      return this._widths.get(key) ?? (this._widths.set(key, ctx.measureText(name).width), this._widths.get(key));
+    },
+    /** How far each letter ends from the start of the name. Only a name in a bend needs it, and measuring every letter takes long. */
+    _ends(ctx, letters) {
+      const key = ctx.font + '\n' + letters.join(''); let ends = this._widths.get(key), s = '';
+      if (!ends) this._widths.set(key, ends = letters.map(c => ctx.measureText((s += c)).width));
+      return ends;
     },
     _under(ctx, { zoom, scale, o }, view) {
       this.shown = []; // the names on the canvas, each with points along it
@@ -81,7 +94,7 @@ const Names = (() => {
         const b = line.box;
         if (b[0] > view[2] || b[2] < view[0] || b[1] > view[3] || b[3] < view[1]) continue;
         const font = line.main ? BIG : FONT; ctx.font = font;
-        const text = this._spell(line.name), { letters, ends } = this._ends(ctx, text, font), w = ends.at(-1);
+        const text = this._spell(line.name), w = this._wide(ctx, text, font);
         if (Math.hypot(b[2] - b[0], b[3] - b[1]) * scale < w) continue;
         // the line on the screen, and how far each point lies along it
         const xs = [], ys = [], far = []; let all = 0;
@@ -99,12 +112,12 @@ const Names = (() => {
           for (let t = 0; t <= 2 * tries; t++) {
             const middle = (k + 0.5) * slot + (tries ? (room / tries) * Math.ceil(t / 2) * (t % 2 ? 1 : -1) : 0);
             if (middle - w / 2 < 0 || middle + w / 2 > all) continue;
-            if (this._write(ctx, { line, text, letters, ends, w, point, middle, taken, at, middles, scale, view, o })) break;
+            if (this._write(ctx, { line, text, w, point, middle, taken, at, middles, scale, view, o })) break;
           }
         }
       }
     },
-    _write(ctx, { line, text, letters, ends, w, point, middle, taken, at, middles, scale, view, o }) {
+    _write(ctx, { line, text, w, point, middle, taken, at, middles, scale, view, o }) {
       const [mx, my] = point(middle), wx = (mx + o.x) / scale, wy = (my + o.y) / scale;
       if (wx < view[0] || wx > view[2] || wy < view[1] || wy > view[3]) return false;
       const others = middles.get(line.name) || [];
@@ -124,7 +137,7 @@ const Names = (() => {
       const put = [];
       if (off > 2.5) {
         // a bend: each letter follows the street
-        let last = null;
+        const letters = [...text], ends = this._ends(ctx, letters); let last = null;
         for (let i = 0; i < letters.length; i++) {
           const s = i ? ends[i - 1] : 0, half = (ends[i] - s) / 2, near = d => point(Math.max(middle - w / 2, Math.min(middle + w / 2, from + way * (s + half + d)))), p = near(-half - 4), q = near(half + 4), angle = Math.atan2(q[1] - p[1], q[0] - p[0]);
           if (last !== null && Math.abs(Math.atan2(Math.sin(angle - last), Math.cos(angle - last))) > 0.4) return false;

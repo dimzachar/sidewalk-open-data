@@ -71,9 +71,10 @@ def test_reads_blocks_from_a_shapefile_without_the_traffic_islands(tmp_path):
 def test_a_block_without_a_plan_in_force_is_found_by_what_the_layer_says(tmp_path):
     square = {'type': 'Polygon', 'coordinates': [[[0, 0], [9, 0], [9, 9], [0, 9], [0, 0]]]}
     said = ['Άκυρο ΣτΕ', 'Κατέπεσε στο ΣΤΕ', 'Ακύρωση με την 3562/2015 Απόφαση ΣτΕ', 'ΕΚΤΟΣ  ΣΧΕΔΙΟΥ', None, 'Τροποποίηση', 'Ακυρώθηκε με 3727/80 αποφ. Επανεγκρίθηκε με ΦΕΚ.400/8',
-            'Έγκριση τοπικού ρυμοτομικού σχεδίου στην εκτός σχεδίου περιοχή κοινότητας Καλοχωρίου']
+            'Έγκριση τοπικού ρυμοτομικού σχεδίου στην εκτός σχεδίου περιοχή κοινότητας Καλοχωρίου',
+            'Τροποποίηση του σχεδίου και έγκριση τοπικού ρυμοτομικού σχεδίου σε εκτός σχεδίου συνεχόμενη περιοχή']      # Messolonghi, FEK 554/Δ/1989
     (tmp_path / 'blocks').write_text(json.dumps({'features': [{'properties': {'note': s, 'id': 1}, 'geometry': square} for s in said]}), encoding='utf8')
-    assert len(build.without_a_plan(tmp_path / 'blocks')) == 4 and len(build.legal_blocks(tmp_path / 'blocks')) == 8
+    assert len(build.without_a_plan(tmp_path / 'blocks')) == 4 and len(build.legal_blocks(tmp_path / 'blocks')) == 9
 
 def test_a_block_without_a_number_is_found_where_only_numbered_blocks_count(tmp_path):
     square = {'type': 'Polygon', 'coordinates': [[[0, 0], [9, 0], [9, 9], [0, 9], [0, 0]]]}

@@ -8,7 +8,7 @@ from test_towns import TOWNS
 
 ROOT = Path(__file__).parent.parent
 FILE = json.loads((ROOT / '_site/neighbourhoods.json').read_text(encoding='utf8'))
-AREAS = [dict(name=n, en=en, town=FILE['places'][i][0], part=(FILE['places'][i] + [None])[1], at=(lat, lon)) for n, en, _, i, lon, lat in FILE['named']]
+AREAS = [dict(name=n, en=en, town=FILE['places'][i][0], part=(FILE['places'][i] + [None])[1], at=(lat, lon)) for n, en, _, i, lon, lat, *_ in FILE['named']]
 shown = lambda page: page.evaluate("[...document.querySelectorAll('#town-list li')].map(e => e.dataset.area ? [e.dataset.area, e.dataset.in, e.dataset.part] : null)")
 
 def test_every_name_is_a_point_of_openstreetmap_beside_a_mapped_street():

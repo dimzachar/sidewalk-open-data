@@ -3,7 +3,8 @@
    The first line of site/features/<name>.js says where it belongs:
      // {"on": ["town"], "view": "walk", "towns": ["athens"]}
    on     "problem" for a list of what is wrong in the town: a fold-out under "Problems on this map", which switches the map to the view of the list,
-         "town" for anything else as a fold-out under the map, "street" for one under the card of the street, or more than one of these
+         "town" for anything else as a fold-out under the map, "street" for one under the card of the street, or more than one of these.
+         "area" for what is about a neighbourhood that was looked up: a fold-out in the group of the town, there only while its name is on the map. {name} in its title is that name
    view   only for towns that offer this view, such as "walk" for those with sidewalk widths. May be left out
    towns  only for these towns. May be left out
    needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide. May be left out
@@ -11,7 +12,7 @@
    Its texts are in site/text/<name>.json. <name>.title names the fold-out under the map or in the list of problems, and <name>.street the one under a street.
 
    The file exports what fills them, for the place it says it is on:
-     export default { problem(box, app) {}, town(box, app) {}, street(box, app) {} };
+     export default { problem(box, app) {}, town(box, app) {}, area(box, app) {}, street(box, app) {} };
    They are called when the visitor opens the fold-out, and again when another town, part, street or language is chosen while it is open.
    box is empty each time. The file and its texts are fetched the first time, so nobody downloads a feature they do not open.
    A list of problems can also have count(app), which gives the number of its streets, shown beside its title. With 0 the list is left out in this town.
@@ -23,6 +24,9 @@
      town, part  what is open. part is null for a town without parts
      rows        the stretches of the town, or of its open part, as in the dataset
      street      the stretch that the visitor chose, for street()
+     place       the neighbourhood, for area(): {name} as HTML, {at} its point as [lon, lat], and {near} the districts of the town that lie around it
+     district    district(n) fetches the stretches of another district of the town
+     walked, walks, narrow, classes   whether a stretch needs sidewalks, the classes of its two sides, and the classes that the town's headline counts and that its source has
      tight       whether a width class is "none" or ends at 1.5 m or less
      marks       a Leaflet layer for what the feature draws. It is emptied before each call and when the fold-out is closed */
 const Features = (() => {
@@ -61,7 +65,7 @@ const Features = (() => {
     async function fill(fold) {
       const { name, on, e, feature } = fold, at = now[on];
       fold.marks?.remove();
-      e.querySelector('span').innerHTML = T(`${name}.${on === 'street' ? 'street' : 'title'}`);
+      e.querySelector('span').innerHTML = T(`${name}.${on === 'street' ? 'street' : 'title'}`, { name: at?.place?.name });
       e.hidden = !at || (feature.towns && !feature.towns.includes(at.town)) || (feature.view && !towns[at.town].views.includes(feature.view)) || (feature.needs === 'narrow' && !narrow(at.street)) || false;
       // a box and marks of its own for each call: what an earlier one still adds is not on the page any more
       const box = document.createElement('div'), marks = (fold.marks = L.layerGroup());
@@ -79,11 +83,13 @@ const Features = (() => {
     const open = (on, at) => { now[on] = at; for (const f of folds) if (f.on === on) fill(f); };
     // a street of another town is chosen before that town is open, and then has to wait for it
     const street = p => open('street', p && now.town?.town === p.settlement ? { ...now.town, street: p } : null);
+    // a neighbourhood, or nothing when its name leaves the map
+    const area = place => (now.area || place) && open('area', place ? { ...now.town, place } : null);
     let chosen;
     // the numbers beside the lists of problems, for problems.js
     const counters = Object.fromEntries(folds.filter(f => f.on === 'problem').map(({ name, e }) => [e.id, async () => (await script(name)).count?.({ ...tools, ...now.problem, map }) ?? null]));
     return {
-      counters,
+      counters, area,
       town(at) { open('problem', at); open('town', at); if (chosen?.settlement === at.town) street(chosen); },
       street(p) { chosen = p; street(p); },
       relabel: () => folds.forEach(fill),

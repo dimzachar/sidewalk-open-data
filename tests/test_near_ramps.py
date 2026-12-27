@@ -38,7 +38,7 @@ def around(o, metres):
     return [p for p, line in MARKS if abs(line[0][0] - x) < far and abs(line[0][1] - y) < far and distance(shape, line) <= metres]
 
 def test_no_listed_place_has_a_recorded_ramp_nearby_and_the_reason_is_right():
-    assert (len(LISTED), len(STOPS)) == (43, 167)
+    assert (len(LISTED), len(STOPS)) == (19, 122)
     for o in LISTED + STOPS:
         near = around(BY_ID[o['osm'][0]], 99.5); wide = around(BY_ID[o['osm'][0]], 100.5)       # the outlines are rounded to about a metre
         assert not [p for p in near if p['kind'] == 'ramp' or p['ramps'] in ('one_end', 'both_ends')], o['name']
@@ -50,23 +50,32 @@ def test_every_school_left_out_of_the_list_has_a_recorded_ramp_or_lies_outside_t
     left = [o for o in PLACES['places'] if o['kind'] == 'school' and o['osm'] not in listed]; bare = [o for o in left if not [p for p in around(o, 100.5) if p.get('ramps') in ('one_end', 'both_ends') or p['kind'] == 'ramp']]
     own = lambda o: [g for g in PLACES['places'] if g['kind'] == 'school' and 'outline' in g and 'outline' not in o and distance([flat(c) for c in g['outline']], [flat(o['xy'])]) < 2]       # a point in the grounds of a school counts with the grounds
     outside = lambda o: min(math.dist(flat(o['xy']), p) for p in points) > near_ramps.BORDER
-    assert not [o['name'] for o in bare if not own(o) and not outside(o)]
+    assert not [o['name'] for o in bare if not own(o) and not outside(o) and not level(o, 100.5)]
+
+def level(o, metres):
+    """Crossings that the survey calls "level with the street, or at a pedestrian street" and gives no ramp record: its legend says that they need none."""
+    return [p for p in around(o, metres) if p['kind'] == 'crossing' and p['ramps'] is None and p['place'] == 'pedestrian_street']
+
+def test_no_place_is_listed_for_a_crossing_that_needs_no_ramp():
+    """24 schools and 45 bus stops once stood in the lists because such a crossing has no ramp record."""
+    assert len([p for p, _ in MARKS if p['kind'] == 'crossing' and p['ramps'] is None and p['place'] == 'pedestrian_street']) == 2054
+    assert not [o['name'] for o in LISTED + STOPS if level(BY_ID[o['osm'][0]], 99.5)]
 
 def test_the_counts():
-    """43 of 245: at 19 the survey says that no crossing has a ramp, at 24 it left at least one blank."""
+    """19 of 245: the survey says that no crossing has a ramp. Another 24 have a crossing nearby that needs none."""
     total = sum(COUNT.values(), Counter())
-    assert total == {'ramp': 202, 'none': 19, 'blank': 24} and set(COUNT) == set('1234567')
-    assert Counter((o['part'], o['state']) for o in LISTED) == Counter({(p, s): n for p, c in COUNT.items() for s, n in c.items() if s != 'ramp'})
+    assert total == {'ramp': 202, 'none': 19, 'level': 24} and set(COUNT) == set('1234567')
+    assert Counter((o['part'], o['state']) for o in LISTED) == Counter({(p, s): n for p, c in COUNT.items() for s, n in c.items() if s not in ('ramp', 'level')})
     ids = [i for o in LISTED for i in o['osm']]; assert len(set(ids)) == len(ids) and set(ids) <= {o['osm'] for o in PLACES['places'] if o['kind'] == 'school'}
 
 def test_the_counts_of_the_bus_stops():
-    """152 of 952 have crossings but no recorded ramp, and 15 have no recorded crossing."""
-    assert sum(STOP_COUNT.values(), Counter()) == {'ramp': 785, 'none': 105, 'blank': 47, 'no_crossing': 15}
-    assert Counter((o['part'], o['state']) for o in STOPS) == Counter({(p, s): n for p, c in STOP_COUNT.items() for s, n in c.items() if s != 'ramp'})
+    """107 of 952 have crossings but neither a recorded ramp nor a level crossing, and 15 have no recorded crossing. The 2 blank ones are footbridges."""
+    assert sum(STOP_COUNT.values(), Counter()) == {'ramp': 785, 'none': 105, 'level': 45, 'blank': 2, 'no_crossing': 15}
+    assert Counter((o['part'], o['state']) for o in STOPS) == Counter({(p, s): n for p, c in STOP_COUNT.items() for s, n in c.items() if s not in ('ramp', 'level')})
 
 def test_a_bus_stop_left_out_of_the_list_has_a_recorded_ramp_or_lies_outside_the_survey():
     listed, points = {i for o in STOPS for i in o['osm']}, [flat(c) for x in STREETS for c in x['geometry']['coordinates']]
-    left = [o for o in PLACES['places'] if o['kind'] == 'bus_stop' and o['osm'] not in listed and not [p for p in around(o, 100.5) if p['kind'] == 'ramp' or p['ramps'] in ('one_end', 'both_ends')]]
+    left = [o for o in PLACES['places'] if o['kind'] == 'bus_stop' and o['osm'] not in listed and not [p for p in around(o, 100.5) if p['kind'] == 'ramp' or p['ramps'] in ('one_end', 'both_ends')] and not level(o, 100.5)]
     assert not [o['name'] for o in left if min(math.dist(flat(o['xy']), p) for p in points) <= near_ramps.BORDER]
 
 def test_a_bus_stop_mapped_twice_counts_once_but_the_two_sides_of_a_street_are_two():
@@ -82,10 +91,10 @@ def test_schools_on_one_site_count_once():
 
 def test_a_blank_and_a_missing_crossing_are_told_apart_from_no_ramp():
     street = lambda y: {'properties': {'street_name': 'S', 'district': '1'}, 'geometry': {'coordinates': [[23.73, y], [23.75, y]]}}
-    crossing = lambda x, ramps: {'properties': {'kind': 'crossing', 'ramps': ramps}, 'geometry': {'coordinates': [[x, 37.98], [x, 37.9801]]}}
-    places = {'read_on': '2026-12-26', 'places': [{'kind': 'school', 'name': n, 'osm': f'node/{n}', 'xy': [x, 37.98]} for n, x in (('1', 23.731), ('2', 23.735), ('3', 23.740), ('4', 23.745))]}
-    got = near_ramps.find(places, [street(37.98), street(37.981)], [crossing(23.731, 'none'), crossing(23.735, 'none'), crossing(23.7351, None), crossing(23.745, 'one_end'), {'properties': {'kind': 'ramp'}, 'geometry': {'coordinates': [23.7451, 37.98]}}])
-    assert {o['name']: o['state'] for o in got['places']} == {'1': 'none', '2': 'blank', '3': 'no_crossing'} and got['count']['school']['1']['ramp'] == 1
+    crossing = lambda x, ramps, place='junction': {'properties': {'kind': 'crossing', 'ramps': ramps, 'place': place}, 'geometry': {'coordinates': [[x, 37.98], [x, 37.9801]]}}
+    places = {'read_on': '2026-12-26', 'places': [{'kind': 'school', 'name': n, 'osm': f'node/{n}', 'xy': [x, 37.98]} for n, x in (('1', 23.731), ('2', 23.735), ('3', 23.740), ('4', 23.745), ('5', 23.749))]}
+    got = near_ramps.find(places, [street(37.98), street(37.981)], [crossing(23.731, 'none'), crossing(23.735, 'none'), crossing(23.7351, None), crossing(23.745, 'one_end'), crossing(23.749, 'none'), crossing(23.7491, None, 'pedestrian_street'), {'properties': {'kind': 'ramp'}, 'geometry': {'coordinates': [23.7451, 37.98]}}])
+    assert {o['name']: o['state'] for o in got['places']} == {'1': 'none', '2': 'blank', '3': 'no_crossing'} and got['count']['school']['1'] == {'none': 1, 'blank': 1, 'no_crossing': 1, 'ramp': 1, 'level': 1}
 
 # --- the page
 
@@ -96,8 +105,8 @@ def opened(page, part='1', kind='school'):
 @pytest.mark.parametrize('part', ['2', '5'])
 def test_the_page_lists_the_schools_of_the_district(visit, part):
     page = opened(visit(), part); here, c = [o for o in LISTED if o['part'] == part], COUNT[part]; text = page.inner_text('#near-school')
-    assert f"Of the {sum(c.values())} schools in or beside district {part}, {len(here)} have" in text and '43 of 245' in text
-    assert f"No crossing has a ramp in the survey ({c['none']})" in text and f"some crossings were left blank ({c['blank']})" in text
+    assert f"Of the {sum(c.values())} schools in or beside district {part}, {len(here)} have" in text and '19 of 245' in text
+    assert f"No crossing has a ramp in the survey ({c['none']})" in text and 'left blank' not in text and 'need no ramp in the survey' in text
     assert page.locator('#near-school .go b').all_inner_texts() == [o['name'] or 'School without a name on the map' for o in here]
     assert f"street: {page.evaluate('s => latin(s)', here[0]['street'])}." in text
     assert 'may still exist' in text and 'does not mean that a wheelchair can reach it' in text and '{' not in text and 'accessible' not in text
@@ -114,7 +123,7 @@ def test_a_school_is_shown_on_the_map_and_leaves_with_the_view(visit):
 
 def test_the_bus_stops_have_a_list_of_their_own(visit):
     page = opened(visit(), '3', 'bus_stop'); here, c = [o for o in STOPS if o['part'] == '3'], STOP_COUNT['3']; text = page.inner_text('#near-bus_stop')
-    assert f"Of the {sum(c.values())} bus stops in or beside district 3, {c['none'] + c['blank']} have" in text and '152 of 952' in text and f"No crossing is recorded ({c['no_crossing']})" in text and '{' not in text and 'chool' not in text.split('Of the', 1)[1]
+    assert f"Of the {sum(c.values())} bus stops in or beside district 3, {c['none'] + c['blank']} have" in text and '107 of 952' in text and f"No crossing is recorded ({c['no_crossing']})" in text and '{' not in text and 'chool' not in text.split('Of the', 1)[1]
     assert page.locator('#near-bus_stop .go b').all_inner_texts() == [o['name'] or 'Bus stop without a name on the map' for o in here]
     before = page.locator('.leaflet-near-pane path').count(); assert before == len(here)
     page.locator('#near-bus_stop .go').first.click(); assert page.locator('.leaflet-near-pane path').count() == before + 1       # the circle

@@ -1,0 +1,41 @@
+{
+ "around-here.title": {
+  "en": "Sidewalks around {name}",
+  "el": "Πεζοδρόμια γύρω από: {name}"},
+ "around-here.share": {
+  "en": "Of the sidewalks here, {n} are {w} or missing.",
+  "el": "Από τα πεζοδρόμια εδώ, {n} είναι {w} ή λείπουν."},
+ "around-here.share_only": {
+  "en": "Of the sidewalks here, {n} are {w}.",
+  "el": "Από τα πεζοδρόμια εδώ, {n} είναι {w}."},
+ "around-here.none": {
+  "en": "With no sidewalk at all: {n}.",
+  "el": "Χωρίς καθόλου πεζοδρόμιο: {n}."},
+ "around-here.under": {
+  "en": "under {w} m wide",
+  "el": "κάτω από {w} μ."},
+ "around-here.up_to": {
+  "en": "up to {w} m wide",
+  "el": "έως {w} μ."},
+ "around-here.usually": {
+  "en": "usually under {w} m wide",
+  "el": "συνήθως κάτω από {w} μ."},
+ "around-here.under_1": {
+  "en": "under 1%",
+  "el": "λιγότερο από 1%"},
+ "around-here.few": {
+  "en": "Too little is measured here to give a share.",
+  "el": "Έχουν μετρηθεί πολύ λίγα εδώ για να δοθεί ποσοστό."},
+ "around-here.known": {
+  "en": "Known: {read} of {all} km of streets. Each side counts as half its street’s length.",
+  "el": "Γνωστά: {read} από {all} χλμ. δρόμων. Κάθε πλευρά μετρά για το μισό μήκος του δρόμου."},
+ "around-here.counted": {
+  "en": "Counted are the streets within {r} m of the point that OpenStreetMap has for {name}, the dashed circle on the map. These are not official borders. Only streets of the same town are counted.",
+  "el": "Μετρούν οι δρόμοι έως {r} μ. από το σημείο που έχει το OpenStreetMap για: {name}, δηλαδή ο διακεκομμένος κύκλος στον χάρτη. Δεν είναι επίσημα όρια. Μετρούν μόνο δρόμοι της ίδιας πόλης."},
+ "around-here.note": {
+  "en": "Pedestrian streets and steps are left out. These are total widths, not clear passage.",
+  "el": "Πεζόδρομοι και σκαλοπάτια δεν μετρούν. Είναι συνολικά πλάτη, όχι η ελεύθερη ζώνη όδευσης."},
+ "around-here.note_unmarked": {
+  "en": "The source does not mark where a sidewalk is missing, so those places count as unknown. Pedestrian streets and steps are left out. These are total widths, not clear passage.",
+  "el": "Η πηγή δεν σημειώνει πού λείπει πεζοδρόμιο, οπότε αυτά τα σημεία μετρούν ως άγνωστα. Πεζόδρομοι και σκαλοπάτια δεν μετρούν. Είναι συνολικά πλάτη, όχι η ελεύθερη ζώνη όδευσης."}
+}

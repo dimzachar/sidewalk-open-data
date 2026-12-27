@@ -6,7 +6,7 @@
 |---|---|---|
 | Source | [Τοπογραφικό Υπόβαθρο](https://services8.arcgis.com/5IrPMaiHYysccvch/arcgis/rest/services/%CE%A4%CE%BF%CF%80%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8C_%CE%A5%CF%80%CF%8C%CE%B2%CE%B1%CE%B8%CF%81%CE%BF/FeatureServer), version of 2 June 2020 | [Σταυρούπολη Γενικά](https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer), online since August 2016 |
 | Streets | 3,771 stretches, 152.5 km | 2,749 stretches, 98.8 km |
-| Road from kerb to kerb | 92.4 km | 45.2 km |
+| Road from kerb to kerb | 92.3 km | 45.2 km |
 | Sidewalk, of twice as many km of street sides | 81.5 km | 9.3 km |
 
 - The road and each sidewalk are read every 4 m. The width is the median, kept only where at least three readings and half of the stretch agree.

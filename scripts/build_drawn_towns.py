@@ -10,6 +10,7 @@ as the town's own layer of blocks draws it. Any other building may have an open 
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
+from shapely import make_valid
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 import map_layer as ml
@@ -17,6 +18,7 @@ from build_city_plan import pieces, streets
 from build_thessaloniki import HOUSE, KERB, NARROWEST, OTHER, ROAD_SPREAD, WALL, edges_of, front, readings, settle
 
 BLOCK, SET_BACK, ON_LINE = 'block', 'set back', .6      # a building this close to the line of its block, in metres, stands on it
+THROUGH = 15.0                                    # metres of a city block on the way to a kerb: it is the kerb of the street behind. The plan's blocks reach some metres into real streets
 KALAMARIA = 'https://services8.arcgis.com/5IrPMaiHYysccvch/arcgis/rest/services/'
 MELAS = 'https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/'
 FIELD, HIDDEN = 'Eidos', 'Koinopoiisi'         # Kalamaria's kind of line, and whether the municipality publishes it
@@ -65,10 +67,11 @@ def known_fronts(found):
 
 def measure(cut, found):
     """For each stretch of street: ((road, readings), (left, readings, end), (right, readings, end)), or None outside the drawn part of the town."""
-    edges, kinds = known_fronts(found); tree, blocks = STRtree(edges), STRtree([Polygon(b.coords) for b in found[BLOCK] if len(b.coords) > 3]); lines = [c[4] for c in cut]; network, read = STRtree(lines), {}
+    edges, kinds = known_fronts(found); tree, land = STRtree(edges), [make_valid(Polygon(b.coords)) for b in found[BLOCK] if len(b.coords) > 3]; blocks = STRtree(land); lines = [c[4] for c in cut]; network, read = STRtree(lines), {}
+    through = lambda way: any(land[i].intersection(way).length > THROUGH for i in blocks.query(way, 'intersects'))
     for i, (way, t, _, k, line) in enumerate(cut):
         if not len(blocks.query(line.interpolate(line.length / 2).buffer(NEAR), 'intersects')): continue
-        read[way, k] = ([], {1: [], -1: []}, 0) if t['highway'] in ('pedestrian', 'steps') else readings(line, i, lines, network, edges, kinds, tree)
+        read[way, k] = ([], {1: [], -1: []}, 0) if t['highway'] in ('pedestrian', 'steps') else readings(line, i, lines, network, edges, kinds, tree, through)
     out = []
     for way, t, _, k, _ in cut:
         if (way, k) not in read: out.append(None); continue
