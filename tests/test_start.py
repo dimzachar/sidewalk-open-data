@@ -11,7 +11,7 @@ SIZES = [(390, 844), (360, 640), (1280, 800)]
 
 def at_start(page):
     ready(page); page.locator('.spot').first.wait_for()
-    assert page.locator('#greece').is_visible() and page.get_attribute('#town', 'data-town') == '' and page.input_value('#town') == '' and page.title() in TEXT['title'].values()
+    assert page.locator('#greece').is_visible() and page.get_attribute('#town', 'data-town') == '' and page.input_value('#town') == '' and page.title() in TEXT['search.title'].values()
     return page
 
 def again(page, link=''):

@@ -23,9 +23,9 @@ jobs:
   nightly:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      SITE: https://sidewalk-map.q2wz0v.workers.dev
     steps:
+      - uses: actions/checkout@v7
+      - run: echo "SITE=$(jq -er .address data/site.json)" >> "$GITHUB_ENV"
       # the free plan limits what one request may do, so each looks at a few sources and says how many requests it takes
       - run: |
           failed=0 batches=1

@@ -245,7 +245,7 @@ def build(data, page, out):
     template = page_folds.into(open(f'{page}/data.html', encoding='utf8').read())
     head = {'mb': max(1, round(len(archive) / 1e6)), 'day': today}
     parts = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{page_html(texts, describe(l), l, head)}</main>\n' for l in ('en', 'el'))
-    with open(f'{out}/data.html', 'w', encoding='utf8') as f: f.write(template.replace('__TITLE__', html.escape(texts['open.title']['en'])).replace('__CONTENT__', parts)
+    with open(f'{out}/data.html', 'w', encoding='utf8') as f: f.write(template.replace('__TITLE__', html.escape(texts['open.title']['en'])).replace('__DESCRIPTION__', html.escape(texts['open.lead']['en'])).replace('__CONTENT__', parts)
                 .replace('__OTHER_EN__', texts['language.other']['en']).replace('__OTHER_EL__', texts['language.other']['el']))
 
 

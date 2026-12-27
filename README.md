@@ -7,6 +7,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/segments.csv`, `data/segments.geojson` | The dataset |
 | `data/<town>.csv`, `data/<town>.geojson` | The dataset of every other town. Further files, such as `data/athens-access.geojson` with its crossings and ramps, are explained on the page of the town |
 | `data/towns/<town>.json` | Everything the site and the open dataset say about a town, see [Adding a town](#adding-a-town) |
+| `data/site.json` | The address of the site, see [The address of the site](#the-address-of-the-site) |
 | `data/open_data_sources.json` | How the widths of Agios Nikolaos and Elounda were read, for the [open dataset](#one-open-dataset) |
 | `data/mobility_plan_2020.geojson` | The width classes lifted from the municipality's mobility plan drawings, before joining to streets |
 | `data/published_widths.json` | Exact figures found in text sources, with links. Edit this to add figures, with each title, extent and note also in Greek (`_el`) |
@@ -163,9 +164,20 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - What a town has is read from its widths, so a new town moves to the right place by itself. If its name is not in the name of its municipality, add `"municipality"` to `data/towns/<town>.json`, as for Stavroupoli.
 - The reason comes from `status` in `data/inventory/`. The notes, terms and addresses there are not shown.
 
+## The address of the site
+
+It is in `data/site.json`, and every script reads it from there. For a new domain, change it there and in the links of `README.md`, `docs/` and `LICENSE-DATA.txt`. The old address has to keep answering or lead to the new one, because maps in other people's articles use it (`/embed`).
+
 ## For search engines
 
-`scripts/build_sitemap.py` lists every page in `/sitemap.xml`, which `/robots.txt` names, and pairs the Greek and the English file of a page. It is the last step of `npm run site`, so a new page is in it by itself.
+`scripts/for_engines.py` finishes every page that holds both languages. A search engine reads such a page in English, so it also gets a Greek edition, `/el/<page>`, made from the finished file. The map itself is `/` and `/el`. A new page needs nothing.
+
+- Every page names its own address and its other language. `scripts/build_sitemap.py` lists every page in `/sitemap.xml`, which `/robots.txt` names. It is the last step of `npm run site`, so a new page is in it by itself.
+- The pages of `/streets` are those that a search for a town or a street should find. Their titles say what the town has, so a town with planned widths only is never called one with sidewalk widths. The words are in `site/text/search.json`.
+- `/data` and each town's page describe their data in the words of schema.org, for Google Dataset Search. A licence is named only where the source names one.
+- `/<town>` is for links that people send. It only leads on to the map, so it is not listed.
+- `google` in `data/site.json` is the code with which Google Search Console checks whose site it is.
+- `tests/test_for_engines.py` checks all of this on every page.
 
 `/llms.txt` tells language models what is here and how to read a width. `scripts/build_legal.py` writes it.
 

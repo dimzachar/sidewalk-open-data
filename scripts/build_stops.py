@@ -14,10 +14,10 @@ from pyproj import Transformer
 from shapely import STRtree
 from shapely.geometry import LineString, Point
 import build_open_data, page_folds, town_files
+from address import SITE
 from page_folds import fold, folds
 
 LIMITS, REACH, TIE, SAME, ACROSS = (1.5, 1.0), 15, 5, 5, 50
-SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 KINDS = ('study', 'surveyed', 'outline')      # the first that a side has counts; tags and estimates never do
 OTHER = {'left': 'right', 'right': 'left'}
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform

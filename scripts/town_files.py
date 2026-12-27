@@ -18,7 +18,7 @@ municipality  the name in data/inventory/ of the municipality the town is in, on
 pages      the web pages to check every night, by the name of the check. Renaming one starts its history anew
 unchecked  why the nightly checks cannot open one of those pages although a reader can, by the name of the check. They then say so instead of reporting an outage
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
-described  its place in the page's description for search engines: in is "whole", "part", "crete" or "planned", and the words in both languages
+described  its place in the description of the open dataset for search engines (scripts/for_engines.py): in is "whole", "part", "crete" or "planned", and the words in both languages
 """
 import json, os, re, sys
 
@@ -127,7 +127,7 @@ def features(data, page):
     return dict(sorted(found.items(), key=lambda x: not x[1][0].pop('first', False)))
 
 def texts(data, page):
-    """All the page's texts. The description names every town, and the start page counts them."""
+    """All the page's texts. The description of the open dataset names every town, and the start page counts them."""
     shared = _json(f'{page}/text.json'); own = _features(page); twice = sorted(set(shared) & set(own))
     if twice: sys.exit(f'site/text.json and site/text/ both have the text {twice[0]}.')
     F = files(data); T = _joined({**shared, **own}, ((n, t['text']) for n, t in F.items()), 'text')
@@ -138,7 +138,8 @@ def texts(data, page):
         return ', '.join(found[:-1]) + {'en': ' and ', 'el': ' και '}[lang] + found[-1]
     fill = lambda key, words: {lang: re.sub(r'\{(\w+)\}', lambda m: words(m[1], lang), t) for lang, t in T[key].items()}
     T['description'] = fill('description', names)
-    if 'start.lead' in T: T['start.lead'] = fill('start.lead', lambda _, lang: str(len(F)))
+    for key in ('start.lead', 'search.description'):
+        if key in T: T[key] = fill(key, lambda _, lang: str(len(F)))
     return T
 
 def _section(town, about):

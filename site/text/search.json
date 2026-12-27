@@ -1,0 +1,15 @@
+{
+ "search.title": {"en": "Sidewalk and street widths in Greek towns: map", "el": "Πλάτη πεζοδρομίων και δρόμων: χάρτης ελληνικών πόλεων"},
+ "search.description": {"en": "How wide are the sidewalks? A free map of sidewalk and street widths in {n} Greek towns, street by street, with sources. Some towns have only planned widths.", "el": "Πόσο φαρδιά είναι τα πεζοδρόμια; Δωρεάν χάρτης με πλάτη πεζοδρομίων και δρόμων σε {n} ελληνικές πόλεις, με πηγές. Μερικές έχουν μόνο προβλεπόμενα πλάτη."},
+ "search.what.both": {"en": "sidewalk and street widths", "el": "πλάτη πεζοδρομίων και δρόμων"},
+ "search.what.sidewalk": {"en": "sidewalk widths", "el": "πλάτη πεζοδρομίων"},
+ "search.what.road": {"en": "road widths", "el": "πλάτη οδοστρώματος"},
+ "search.what.planned": {"en": "planned street widths", "el": "προβλεπόμενα πλάτη δρόμων"},
+ "search.what.property": {"en": "street widths between property lines", "el": "πλάτη δρόμων ανάμεσα στα όρια ιδιοκτησιών"},
+ "search.town": {"en": "{town}: {what}, street by street", "el": "{town}: {what}, δρόμο προς δρόμο"},
+ "search.each": {"en": "Every street with its widths and their source.", "el": "Κάθε δρόμος με τα πλάτη του και την πηγή τους."},
+ "search.no_sidewalk": {"en": "No widths of today’s sidewalks.", "el": "Χωρίς σημερινά πλάτη πεζοδρομίων."},
+ "search.page.about": {"en": "{town}, {what} with their source: {streets}", "el": "{town}, {what} με την πηγή τους: {streets}"},
+ "search.more": {"en": "{streets} and more", "el": "{streets} κ.ά."},
+ "search.keywords": {"en": "sidewalk width, street width, pavement, pedestrians, Greece", "el": "πλάτος πεζοδρομίου, πλάτος δρόμου, πεζοδρόμια, πεζοί, Ελλάδα"}
+}
