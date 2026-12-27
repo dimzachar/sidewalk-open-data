@@ -121,7 +121,7 @@ def features(data, page):
         try: f = json.loads(first.removeprefix('//'))
         except ValueError: f = None
         if not isinstance(f, dict) or not first.startswith('//'): sys.exit(f'{where} does not say in its first line where it belongs. The start of site/features.js explains it.')
-        if set(f) - {'on', 'view', 'towns', 'needs', 'first', 'open'} or not isinstance(f.get('on'), list) or not f['on'] or set(f['on']) - {'problem', 'map', 'town', 'area', 'street'}: sys.exit(f'{where} has a first line that site/features.js does not know: {first.strip()}')
+        if set(f) - {'on', 'view', 'towns', 'needs', 'first', 'open', 'act'} or not isinstance(f.get('on'), list) or not f['on'] or set(f['on']) - {'problem', 'map', 'town', 'area', 'street'}: sys.exit(f'{where} has a first line that site/features.js does not know: {first.strip()}')
         if 'view' in f and f['view'] not in views: sys.exit(f'{where} asks for the view {f["view"]}, which no town has.')
         if 'towns' in f and (not isinstance(f['towns'], list) or set(f['towns']) - set(known)): sys.exit(f'{where} names a town that is not on the map.')
         if 'needs' in f and f['needs'] != 'offline' and (f['needs'] != 'narrow' or f['on'] != ['street']): sys.exit(f'{where} may only need "offline", or "narrow" and that only under a street.')

@@ -1,0 +1,27 @@
+/* Whether the sidewalks of a stretch are wide enough for somebody, by their total width. Used by the card of a street and by features/who-fits.js.
+   - A side is wide enough only when all of its width class is: Athens' "1.0-2.0" is not enough for 1.5 m. It is too narrow when the class ends at or under the need.
+     Anything else, and a side without a width, is unknown. A width in metres counts at its narrowest point, where the source gives that.
+   - It is never the clear passage: nothing here says that somebody can pass. */
+const Fit = (() => {
+  const SIDES = ['left', 'right'];
+  /** Where the width of a side begins and ends, in metres. null when it is unknown. */
+  function range(p, d) {
+    const c = p[`survey_sidewalk_${d}_class_m`];
+    if (c === 'none') return [0, 0];
+    if (c) { const n = c.replace(/^[<>≤≥]/, '').split('-').map(Number); return /^[<≤]/.test(c) ? [0, n[0]] : /^[>≥]/.test(c) ? [n[0], Infinity] : n; }
+    const w = p[`outline_sidewalk_${d}_width_m`] ?? p[`basemap_sidewalk_${d}_m`] ?? p[`survey_sidewalk_${d}_min_m`];
+    return w == null ? null : [w, w];
+  }
+  // Larissa gives both widths of some streets without saying which side has which
+  const both = p => (p.survey_sidewalk_narrower_m == null ? SIDES.map(d => range(p, d)) : [p.survey_sidewalk_narrower_m, p.survey_sidewalk_wider_m].map(w => [w, w]));
+  // a width that was measured is too narrow only below the need, a class also when it ends there
+  const short = ([from, to], need) => to < need || (to === need && from < to);
+  /** One wide side is enough. The street is too narrow only when both sides are known to be. */
+  const judge = (p, need, s = both(p)) => (s.some(r => r && r[0] >= need) ? 'fits' : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown');
+  /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known. */
+  function card(p, need) {
+    const s = both(p).map((r, i) => { const o = p[`survey_at_obstacles_${SIDES[i]}_m`]; return r && o != null && o < r[1] ? [Math.min(r[0], o), o] : r; });
+    return s.every(r => !r) ? null : s.every(r => r && !r[1]) ? 'none' : judge(p, need, s);
+  }
+  return { judge, card };
+})();

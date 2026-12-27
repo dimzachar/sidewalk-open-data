@@ -34,7 +34,7 @@ def test_figures_stay_those_of_the_open_district_in_every_view(visit):
     assert page.locator('#wk-out').is_visible() and not page.problems
 
 def test_a_street_of_another_district_opens_there_and_the_route_stays(visit):
-    page = follow(visit); page.locator('#wk-list button').first.click()
+    page = follow(visit); page.click('#wk-streets > summary'); page.locator('#wk-list button').first.click()
     page.wait_for_function("document.querySelector('#part').value !== '1' && document.querySelector('#card h3')")
     assert page.locator('#wk-out').is_visible() and page.input_value('#part') in {n[7] for n in rows(page.asked)} and not page.problems
     # the same by pressing the map beside the end of the route

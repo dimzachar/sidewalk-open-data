@@ -5,5 +5,7 @@
  "panel.pages": {"en": "Lists and comparisons for all towns", "el": "Λίστες και συγκρίσεις για όλες τις πόλεις"},
  "panel.narrow_at": {"en": "Only a narrow sidewalk, or none, at:", "el": "Μόνο στενό πεζοδρόμιο ή κανένα σε:"},
  "panel.close": {"en": "Close this street", "el": "Κλείσιμο του δρόμου"},
- "panel.details": {"en": "All sources and details", "el": "Όλες οι πηγές και λεπτομέρειες"}
+ "panel.act": {"en": "What you can do", "el": "Τι μπορείτε να κάνετε"},
+ "panel.details": {"en": "More about this street", "el": "Περισσότερα για τον δρόμο"},
+ "panel.stretch": {"en": "This stretch", "el": "Αυτό το τμήμα"}
 }

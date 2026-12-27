@@ -1,4 +1,4 @@
-// {"on": ["street"], "view": "walk", "needs": "narrow"}
+// {"on": ["street"], "view": "walk", "needs": "narrow", "act": true}
 /* "A wider sidewalk close by": other streets that run along the stretch in the card and have a sidewalk of at least 1.5 m, or are pedestrian streets.
    - A street runs along it when its wide pieces, at most NEAR metres away and at most TURN degrees off, lie beside at least half of the stretch.
    - A class counts only when all of it is 1.5 m or wider. Athens' "1.0-2.0" does not. Unknown is never wide, and one wide side is enough.

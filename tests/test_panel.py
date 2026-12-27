@@ -28,8 +28,8 @@ def test_every_group_opens_and_fits(visit, size):
 def test_a_pressed_street_comes_first_and_can_be_closed(visit):
     page = ready(visit(390, 844), False); press(page)
     card, title = page.locator('#card').bounding_box(), page.locator('#ttl').bounding_box(); assert card['y'] < title['y'] and 354 <= card['y'] < 400
-    assert page.locator('#features-street').is_visible() and page.locator('#card .rest[open]').count() == 0
-    page.click('#card .rest > summary'); page.click('#lang'); assert page.locator('#card .rest[open]').count() == 1       # still open in the other language
+    assert page.locator('#card > .group').count() == 2 and page.locator('#card .group[open]').count() == 0 and page.locator('#card :is(a, button, summary, input):visible').count() <= 5
+    page.click('#street-more > summary'); page.click('#lang'); assert page.locator('#street-more[open]').count() == 1 == page.locator('#card > .group[open]').count()       # still open in the other language
     page.click('#street-close'); assert page.locator('#card').is_hidden() and not page.locator('#features-street details').first.is_visible()
     assert page.evaluate('document.activeElement.id') == 'ttl' and page.locator('#keys').is_visible() and not page.problems
     page.click('#lang'); page.click('#m-road'); assert page.locator('#card').is_hidden() and not page.problems       # and it stays closed
