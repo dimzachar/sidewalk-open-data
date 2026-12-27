@@ -103,7 +103,7 @@ def test_the_sentence_and_the_widths_of_every_stretch_hold(visit):
 def test_the_picture_names_its_source_and_leaves_the_unknown_unknown(visit, town, fits, words):
     page = ready(visit()); s = first(town, fits)
     open_street(page, s); said = picture(page)
-    assert s['street_name'] in said and TEXT[f'area.{town}']['en'] in said and all(w in said for w in words), said
+    assert page.evaluate('n => latin(n)', s['street_name']) in said and TEXT[f'area.{town}']['en'] in said and all(w in said for w in words), said
     assert ('Planned' in said) == (s['planned'] == 'known' and both(s, 'unknown') and s['road'] == 'unknown')
     assert not re.search('accessible|passable|undefined|null|NaN', said) and not page.problems
 
@@ -119,6 +119,12 @@ def test_the_picture_can_be_saved_and_sent_with_its_link(visit):
     assert name.endswith('.png') and page.input_value('#share-link') in text
     page.click('#street-share')
     assert page.locator('#send').is_hidden() and not page.problems
+
+@pytest.mark.parametrize('locale, name', [('en-GB', 'Akadimias'), ('el-GR', 'Ακαδημίας')])
+def test_the_picture_has_the_name_in_the_letters_of_the_page(visit, locale, name):
+    page = ready(visit(locale=locale)); open_street(page, first('athens', lambda s: s['street_name'] == 'Ακαδημίας'))
+    assert picture(page).startswith(f'{name}. ')
+    assert page.get_attribute('#share-save', 'download') == f'athens-{name}.png' and not page.problems
 
 def test_the_link_is_there_when_the_picture_cannot_be_made(visit):
     page = ready(visit(block='/data/v1/tiles/')); tap(page); page.click('#street-share')
