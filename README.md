@@ -322,6 +322,7 @@ The search box finds towns and streets. "Streets near me" opens the street neare
 - A rebuild of a town can give a stretch another id. So an id counts only within 60 m of the place in the link. Otherwise the nearest stretch opens, and with none near, the town.
 - The town pages have no `og:url`: Facebook would send everybody there instead of to the street. The preview of a link to a street is the picture of its town, see below. The site's own is `site/share.png`, drawn by `scripts/draw_preview.py`.
 - The picture is of one stretch and uses one width for each part: a study before a survey, and a survey before outlines. OpenStreetMap widths and estimates are never drawn. Planned widths are used only where nothing is known about today, and are marked as planned.
+- On the English page the picture, its file name and the message sent with it have the street's name in Latin letters, as on the map.
 - An unknown part is a dashed box with "?". A range is solid up to its lower end and striped to its upper end. The source and its date are always in the picture.
 - The person with a pram is there for size. They stand on the narrower sidewalk only where every reading is at least 0.9 m, and otherwise in the road beside it. The picture never says that a street can be passed.
 
