@@ -1,6 +1,6 @@
 """"Short gaps in a sidewalk": worked out again here, from the data, and compared with the page."""
 from collections import defaultdict
-import json, re
+import re
 from pathlib import Path
 import pytest
 from conftest import choose

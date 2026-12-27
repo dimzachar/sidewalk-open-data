@@ -1,5 +1,5 @@
 """The page /data folds each town and the list of sources. Nothing may be missing from it, on the screen or on paper."""
-import html, json, re
+import json, re
 from pathlib import Path
 import pytest
 

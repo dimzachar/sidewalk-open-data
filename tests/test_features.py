@@ -1,5 +1,5 @@
 """A feature is a file in site/features/, and changes no shared file. Tried here with one that is not on the site."""
-import json, re, shutil
+import json, re
 import town_files
 from conftest import choose, find, tap
 from test_map import ready

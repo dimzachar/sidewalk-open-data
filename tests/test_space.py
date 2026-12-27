@@ -1,5 +1,5 @@
 """The page about road and sidewalk: exact widths only, no ranking, and figures that anyone can recompute from the towns' own files."""
-import csv, json, re
+import csv, re
 from pathlib import Path
 import pytest
 import build_space as S, town_files

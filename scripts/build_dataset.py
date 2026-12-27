@@ -19,7 +19,7 @@ from collections import Counter, defaultdict
 import duckdb
 from pyproj import Transformer
 from shapely import wkb
-from shapely.geometry import LineString, Point, mapping
+from shapely.geometry import LineString, mapping
 from shapely.ops import substring, transform
 from shapely.strtree import STRtree
 
