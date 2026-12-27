@@ -40,6 +40,15 @@ it("counts a connection once a day for a street, and keeps no address", async ()
 	expect(JSON.stringify(seen)).not.toContain("10.9.");
 });
 
+it("counts the many addresses of one IPv6 connection as one", async () => {
+	expect(await press("2001:db8:7:1::1", street)).toMatchObject([201, {}]);
+	for (const other of ["2001:db8:7:1::2", "2001:db8:7:2::1", "2001:db8:7:ff00::1"]) {
+		expect(await press(other, street)).toMatchObject([409, { code: "again" }]);
+	}
+	expect(await press("2001:db8:8:1::1", street)).toMatchObject([201, {}]);
+	expect(await rows("cant_pass")).toMatchObject([{ count: 2 }]);
+});
+
 it("gives a number out only from 10 presses on", async () => {
 	await already(8);
 	expect(await press(address(3), street)).toEqual([201, { n: null, since: "2026-12-27" }]);

@@ -7,6 +7,11 @@ import { read, reply } from "./visitors.ts";
 const LEAST = 10;
 /** So many streets one connection can press in a day. */
 const STREETS_A_DAY = 20;
+/**
+ * A home connection often gets 256 blocks of 2^64 addresses and a rented server or a tunnel 65,536, all with the same first three groups.
+ * Each block would count as a connection of its own, so a press looks at those three groups only. Neighbours can share them, as many phones share one IPv4 address.
+ */
+const GROUPS = 3;
 const towns = new Set<string>(places.towns);
 
 /** The streets of a town by name, each with the spots that tell streets of the same name apart (scripts/build_cant_pass.py). */
@@ -27,7 +32,7 @@ async function codeOf(request: Request): Promise<string> {
 		env.REPORTS.prepare("INSERT INTO cant_pass_salt (salt) VALUES (?) ON CONFLICT DO NOTHING").bind(fresh),
 	]);
 	const salt = await env.REPORTS.prepare("SELECT salt FROM cant_pass_salt WHERE day = date('now')").first<string>("salt");
-	const text = new TextEncoder().encode(`${salt} ${visitorOf(request)}`);
+	const text = new TextEncoder().encode(`${salt} ${visitorOf(request, GROUPS)}`);
 	return new Uint8Array(await crypto.subtle.digest("SHA-256", text)).toHex();
 }
 
