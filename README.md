@@ -353,6 +353,12 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
   - Lamia's lines come from a drawing and stop short of the junctions. Each end is led to the nearest junction within 30 m.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
 
+**A walk to a school.** The routes also offer the 12 schools nearest to the start, in a straight line, that the mapped streets lead to. `scripts/build_to_school.py` writes them with every build to `<town>-schools.json`, from the same places as `/schools`, so a new town needs nothing for it.
+
+- Nobody recorded where a school's gate is. The route ends on the nearest street that it can reach, and the page says so.
+- The map has no house numbers. One that is typed is left out, and the street counts from its middle.
+- `/schools` links to `/#<town>/to-school`, and to `/#<town>/to-school/<lat>,<lon>` for one school. Only the start is then missing. What the visitor types is neither sent nor kept.
+
 **A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.
 
 **Athens and Chania** also have ramps. There a route follows one side of each street, goes round corners freely, and changes sides only by crossing at a junction. `scripts/build_walk.py` finds what the source says about crossing at each end of each stretch: the ramps of the crossing in Athens, the rating of the ramps on both sides in Chania. The worse record counts where two differ, and no record means unknown.

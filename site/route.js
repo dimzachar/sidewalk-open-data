@@ -10,6 +10,7 @@ const Walk = (() => {
   const CROSS = 10; // crossing a street counts as this many metres, so that a route does not change sides for a few steps
   const DETOUR = { both_ends: 0, adequate: 0, unknown: 75, one_end: 100, none: 150, not_adequate: 150 }; // metres added to a crossing when ramps matter
   const JOIN = 1; // stretch ends closer than this are one junction that the source drew twice
+  const SCHOOLS = 12; // so many schools near the start are offered
   const REACH = 100; // a start or end further than this from every street is refused
 
   /** What the map knows about walking along a stretch. A side that could not be read never counts as "no sidewalk". */
@@ -97,6 +98,10 @@ const Walk = (() => {
         from = i;
       }
     }
+    // streets that can be reached from each other are in one group
+    const head = nodes.map((_, i) => i), top = n => { while (head[n] !== n) n = head[n] = head[head[n]]; return n; };
+    for (const e of edges) head[top(e.a)] = top(e.b);
+    for (const e of edges) e.group = top(e.a);
     // The corners of a junction lie between neighbouring streets. Without crossings the whole junction is one corner.
     const meet = nodes.map(() => []), links = [];
     for (const e of edges) {
@@ -123,13 +128,13 @@ const Walk = (() => {
     return { edges, links, sides, scale };
   }
 
-  /** The closest place on a street, or null when none is within reach. */
-  /** The nearest place on a street or footpath. A street that only links the measured ones is no place to start or end. */
-  function snap(net, c, noSteps) {
+  /** The nearest place on a street or footpath. A street that only links the measured ones is no place to start or end.
+      With a group, only the streets of that group count. null when none is within reach. */
+  function snap(net, c, noSteps, group) {
     const [MX, MY] = net.scale;
     let best = null;
     for (const e of net.edges) {
-      if (e.p.link || (noSteps && e.kinds[0] === 'steps')) continue;
+      if (e.p.link || (noSteps && e.kinds[0] === 'steps') || (group !== undefined && e.group !== group)) continue;
       for (let i = 1; i < e.xy.length; i++) {
         const [a, b] = [e.xy[i - 1], e.xy[i]], dx = (b[0] - a[0]) * MX, dy = (b[1] - a[1]) * MY;
         const t = Math.max(0, Math.min(1, ((c[0] - a[0]) * MX * dx + (c[1] - a[1]) * MY * dy) / (dx * dx + dy * dy || 1)));
@@ -233,7 +238,8 @@ const Walk = (() => {
       {stretches, footpaths, places, crossings} for Agios Nikolaos and Elounda, {stretches, footpaths, legend, read, ramps} for the others,
       and between where the source covers only some streets (scripts/fetch_town_links.py).
       `open(p)` shows the card of a stretch, and `miss(kind)` counts what was not found (misses.js). `part()` is the open part of the town, and `way` the route of a link that the visitor followed:
-      its two points as lat,lon,lat,lon, and the choices that are on. */
+      its two points as lat,lon,lat,lon, and the choices that are on.
+      For a walk to a school it is {school}, with the point of the school as lat,lon, or empty when the visitor has yet to choose one. */
   function panel({ map, miss, roads, town, part, way, open, esc, spell, written, plain, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
     const round = m => Math.round(m / 10) * 10, metres = m => (m && round(m) === 0 ? T('route.under') : T('m', { w: round(m) }));
@@ -271,21 +277,21 @@ const Walk = (() => {
       linked = true;
       shown = now.includes('short') ? 'short' : 'more';
       ENDS.forEach((k, i) => {
-        const c = [v[2 * i + 1], v[2 * i]], known = [...names.values()].find(o => apart(o.c, c, net().scale) < 0.5);
-        set(k, known?.c || c, known?.name);
+        const c = [v[2 * i + 1], v[2 * i]], known = [...names.values(), ...net().schools].find(o => apart(o.c, c, net().scale) < 0.5);
+        set(k, known?.c || c, known);
       });
       if (!at.from || !at.to) pick(null), say(net().between.length ? 'route.too_far_measured' : 'route.too_far');
       $('walk').scrollIntoView();
     }
 
     /** The network of a town, with the rows of its table. */
-    function prepare({ stretches, legend, read, ramps, footpaths = [], between = [], places = [], crossings }) {
+    function prepare({ stretches, legend, read, ramps, footpaths = [], between = [], places = [], schools = [], crossings }) {
       const made = network([...stretches, ...footpaths, ...between], { ramps, kinds: legend && kindsOf(legend, read, !!ramps) });
       const row = (k, c) => [k, c, () => T('route.kind.'+(k === 'none' && ramps ? 'none_here' : k))];
       const small = t => t[0].toLowerCase() + t.slice(1);
       const widths = legend?.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([c, k]) => [k, c, () => T('route.sidewalk', { w: small(T('key.walk.'+k)) })]).reverse();
       const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
-      return { ...made, legend: !!legend, stretches, footpaths, between, places, crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
+      return { ...made, legend: !!legend, stretches, footpaths, between, places, schools: schools.map(([name, ...c]) => ({ name, c, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
     }
 
     function pick(which) {
@@ -294,14 +300,35 @@ const Walk = (() => {
       for (const k of ENDS) $(`wk-pick-${k}`).setAttribute('aria-pressed', k === which);
       if (which) which === 'from' ? say('route.press_from') : say('route.press_to');
     }
-    function set(which, c, label) {
+    /** The walk to a school that a visitor chose on the page /schools, or is about to choose here. Only the start is missing. */
+    function toSchool(point) {
+      const c = point.split(',').map(Number).reverse(), s = point && net().schools.find(o => apart(o.c, c, net().scale) < 5);
+      if (s) meets(s), set('to', s.c, s), map.setView([s.c[1], s.c[0]], 16, { animate: false });
+      pick('from'), say('route.school_start');
+      $('walk').querySelector('.f').scrollIntoView(); // the fields matter here, not the lines above them
+    }
+    const called = s => (s.name ? written(s.name) : s.street ? T('route.school_near', { street: written(s.street) }) : T('route.school_unnamed'));
+    const meets = (s, group) => { const to = snap(net(), s.c, false, group); if (to) s.street = to.e.p.street_name; return to; };
+    /** The schools nearest to the start, in a straight line. Those that no street leads to from there are left out. Without a start the list says what to do first. */
+    function nearby() {
+      const box = $('wk-near'), { schools, scale } = net(), from = at.from?.c;
+      $('wk-school').hidden = !schools.length;
+      const close = [], group = from && snap(net(), from).e.group;
+      for (const o of from ? schools.map(s => ({ s, d: apart(s.c, from, scale) })).sort((a, b) => a.d - b.d) : []) if (close.length < SCHOOLS && meets(o.s, group)) close.push(o);
+      box.disabled = !close.length;
+      box.innerHTML = `<option value="">${T(!from ? 'route.school_first' : close.length ? 'route.school_choose' : 'route.school_none')}</option>` + close.map(({ s, d }) => `<option value="${schools.indexOf(s)}"${at.to?.known === s ? ' selected' : ''}>${esc(called(s))}, ${metres(d)}</option>`).join('');
+    }
+
+    /** known is the street, place or school at this point, when the panel has its name. */
+    function set(which, c, known) {
       if (!net()) return;
       const s = snap(net(), c);
       if (!s) return say(net().between.length ? 'route.too_far_measured' : 'route.too_far');
-      at[which] = { c, label: () => (label && written(label)) || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : T('route.near_unnamed')) };
+      at[which] = { c, known, label: () => (known && called(known)) || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : T('route.near_unnamed')) };
       $(`wk-${which}`).value = at[which].label();
       marks[which]?.remove();
       marks[which] = L.marker([c[1], c[0]], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'wk-mark', html: which === 'from' ? 'A' : 'B', iconSize: [28, 28] }) }).addTo(map);
+      nearby();
       say();
       pick(at.from ? (at.to ? null : 'to') : 'from');
       work(true);
@@ -309,12 +336,15 @@ const Walk = (() => {
     cover.on('click', e => set(picking, [e.latlng.lng, e.latlng.lat]));
 
     function named(which) {
-      const q = plain($(`wk-${which}`).value.trim());
-      if (q.length < 3 || !net()) return; // start() looks again at what was typed before the streets were there
+      const typed = plain($(`wk-${which}`).value.trim());
+      if (typed.length < 3 || !net()) return; // start() looks again at what was typed before the streets were there
       // a name may be typed in Greek or in Latin letters, in either language of the page
       const all = [...names], roman = o => plain(latin(o.name));
-      const hit = names.get(q) || all.find(([, o]) => roman(o) === q)?.[1] || all.find(([n, o]) => n.includes(q) || roman(o).includes(q))?.[1];
-      if (hit) return set(which, hit.c, hit.name);
+      const look = q => names.get(q) || all.find(([, o]) => roman(o) === q)?.[1] || all.find(([n, o]) => n.includes(q) || roman(o).includes(q))?.[1];
+      const near = at.from?.c, school = which === 'to' && net().schools.filter(s => s.name && (plain(s.name).includes(typed) || roman(s).includes(typed))).sort((a, b) => (near ? apart(a.c, near, net().scale) - apart(b.c, near, net().scale) : 0))[0];
+      const street = typed.replace(/[ ,]+\d{1,4} ?[a-zα-ω]?$/, ''), numbered = street !== typed && street.length > 2; // the map has no house numbers
+      const hit = look(typed) || school || (numbered && look(street));
+      if (hit) return set(which, hit.c, hit);
       say('route.not_found');
       miss('search');
     }
@@ -325,7 +355,7 @@ const Walk = (() => {
       map.getPane('roads').style.opacity = '';
       if (!at.from || !at.to || !net()) return;
       const noSteps = on('steps'), avoidUnknown = on('unknown'), avoidRamps = on('ramps');
-      const [A, B] = ENDS.map(k => snap(net(), at[k].c, noSteps)), o = { noSteps, avoidUnknown };
+      const A = snap(net(), at.from.c, noSteps), B = snap(net(), at.to.c, noSteps, at.to.known?.school && A ? A.e.group : undefined), o = { noSteps, avoidUnknown };
       const short = A && B && find(net(), A, B, o);
       if (!short) {
         miss('route');
@@ -350,15 +380,16 @@ const Walk = (() => {
       for (const l of r.legs) line(l.xy, 'ink', 11);
       for (const l of r.legs) DASH[l.kind] ? (line(l.xy, 'land', 7), line(l.xy, color(l.kind), 7, DASH[l.kind])) : line(l.xy, color(l.kind), 7);
       for (const { c, state } of bad(r)) L.circleMarker([c[1], c[0]], { renderer: lines, pane: 'route', interactive: false, radius: 6, weight: 3, className: `wk-dot wk-${OVER.find(o => o[0] === state)[1]}` }).addTo(group);
-      const cols = same ? [short] : [more, short], none = x => (x.by.none || 0) + (x.by.steps || 0), dark = x => x.by.unknown || 0, longer = round(more.m) - round(short.m);
+      const cols = same ? [short] : [more, short], none = x => (x.by.none || 0) + (x.by.steps || 0), dark = x => x.by.unknown || 0, walk = x => x.m - none(x) - dark(x) - (x.by.path || 0), longer = round(more.m) - round(short.m);
       const name = avoidRamps ? T('route.name.chosen') : T('route.name.more');
       // two figures that read the same are said once: "0 m instead of 0 m" tells nobody anything
       const both = f => { const [n, n2] = [metres(f(more)), metres(f(short))]; return same ? n2 : T(n === n2 ? 'route.sum.both' : 'route.sum.instead', { n, n2 }); };
-      const sum = [same ? T('route.sum.same', { m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { name, m: metres(longer) }) : T('route.sum.equal', { name }), T('route.sum.bare', { n: both(none) }), T('route.sum.dark', { n: both(dark) })].join(' ');
+      const sum = [same ? T('route.sum.same', { m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { name, m: metres(longer) }) : T('route.sum.equal', { name }), T('route.sum.walk', { n: both(walk) }), T('route.sum.bare', { n: both(none) }), T('route.sum.dark', { n: both(dark) })].join(' ');
       $('wk-sum').textContent = sum.replace(/\.\.(?= |$)/g, '.'); // the Greek for metres ends in a full stop
       const head = avoidRamps ? T('route.chosen') : T('route.more');
       $('wk-more').textContent = head;
-      $('wk-note').innerHTML = [noSteps && T('route.left_out'), !steps && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, dark: r.over.unknown || 0 }),
+      const middle = ENDS.some(k => at[k].known?.typed), school = at.to.known?.school;
+      $('wk-note').innerHTML = [school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, dark: r.over.unknown || 0 }),
         dark(r) * 2 >= r.m && `<b>${T('route.mostly_unknown')}</b>`,
         dark(r) >= 5 && T('route.gap', { n: Math.max(1, Math.round((100 * dark(r)) / r.m)) })].filter(Boolean).map(t => `<span>${t}</span>`).join(' ');
       const count = (key, c, label, f) => `<tr class="cr"><th scope="row">${key}${label}</th>${cols.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;
@@ -392,6 +423,7 @@ const Walk = (() => {
 
     function clear() {
       for (const k of ENDS) delete at[k], marks[k]?.remove(), delete marks[k], ($(`wk-${k}`).value = '');
+      net() ? nearby() : ($('wk-school').hidden = true); // the streets of another town are still to come
       shown = 'more', pick(null), say(), work();
       linked = false, ($('wk-way').hidden = true), $('wk-share').setAttribute('aria-expanded', 'false');
       if (location.hash.includes('/route/')) history.replaceState(null, '', home());
@@ -403,7 +435,7 @@ const Walk = (() => {
       for (const o of places) if (!/^(Bus stop|School or|Health or)/.test(o.name) && snap(net(), o.xy) && !names.has(plain(o.name))) names.set(plain(o.name), { name: o.name, c: o.xy });
       for (const [name, v] of streets) { // the point of the street nearest its middle
         const pts = v.flatMap(p => p.xy), mid = [0, 1].map(i => pts.reduce((s, c) => s + c[i], 0) / pts.length);
-        names.set(plain(name), { name, c: pts.reduce((a, c) => (apart(c, mid, scale) < apart(a, mid, scale) ? c : a)) });
+        names.set(plain(name), { name, typed: true, c: pts.reduce((a, c) => (apart(c, mid, scale) < apart(a, mid, scale) ? c : a)) });
       }
       paths.clearLayers();
       const thin = footpaths.map(p => p.xy.map(c => [c[1], c[0]]));
@@ -436,11 +468,11 @@ const Walk = (() => {
         if (a !== area || !$('walk').open) return;
         say();
       }
-      dress(), list();
+      dress(), list(), nearby();
       if (way) {
         const link = way;
         way = null;
-        return follow(link);
+        return link.school === undefined ? follow(link) : toSchool(link.school);
       }
       for (const k of ENDS) if (!at[k]) named(k);
       at.from || pick('from');
@@ -450,6 +482,10 @@ const Walk = (() => {
       $(`wk-${k}`).onchange = () => named(k);
       $(`wk-pick-${k}`).onclick = () => (pick(picking === k ? null : k), picking || say());
     }
+    $('wk-near').onchange = e => {
+      const s = net().schools[e.target.value];
+      if (e.target.value && s) set('to', s.c, s);
+    };
     for (const k of CHOICES) $(`wk-${k}`).onclick = e => (e.currentTarget.setAttribute('aria-pressed', e.currentTarget.getAttribute('aria-pressed') !== 'true'), work());
     for (const k of ['more', 'short']) $(`wk-${k}`).onclick = () => ((shown = k), draw());
     $('wk-share').onclick = () => (($('wk-way').hidden = !$('wk-way').hidden), $('wk-share').setAttribute('aria-expanded', !$('wk-way').hidden), offer());
@@ -457,7 +493,7 @@ const Walk = (() => {
     $('walk').ontoggle = () => ($('walk').open ? start() : (paths.remove(), clear()));
     return {
       relabel() {
-        suggest();
+        suggest(), net() && nearby();
         for (const k of ENDS) if (at[k]) $(`wk-${k}`).value = at[k].label();
         say(said);
         if (routes) draw();
