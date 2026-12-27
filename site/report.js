@@ -9,7 +9,7 @@
    - The QR code leads to the site's address in data/site.json, not to the one in the address bar, because paper stays. */
 const Report = (() => {
   const TOP = 10, GAPS = 6; // rows, so that a big town also fits on four pages. The whole of Athens has long rows, and so fewer of them
-  const places = t => (t.on.parts && !t.part ? 4 : 5), unknowns = t => (t.on.parts && !t.part ? 3 : 4);
+  const places = t => (t.on.parts && !t.part ? 3 : 5), unknowns = t => (t.on.parts && !t.part ? 3 : 4);
   const WIDE = 178, LEAST = 80, MOST = [84, 110], DOTS = 12; // the map: millimetres, lower where more figures stand under it, and dots to a millimetre, which is 300 to an inch
   const INK = { bad: ['#000', 1.05], mid: ['#555', .6], ok: ['#8c8c8c', .42], unknown: ['#b4b4b4', .22] }; // grey and millimetres
   const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
@@ -150,8 +150,8 @@ const Report = (() => {
 
   async function planned(t) {
     const file = t.sees('plan') && !t.sees('walk') && await t.use('narrow-plan'); if (!file) return '';
-    const { T, num, spell } = t, { read, found, streets } = file.find(t), km = r => num(metres(r) / 1000, 1);
-    return `<section class="new" id="paper-plan"><h2>${T('narrow-plan.title')}</h2><p class="un">${T('narrow-plan.planned')}</p><p>${T('council.plan_lead', { km: km(found), all: km(read) })}</p>`
+    const { T, num, spell } = t, plan = file.find(t), { read, found, streets } = plan, km = r => num(metres(r) / 1000, 1);
+    return `<section class="new" id="paper-plan"><h2>${T('narrow-plan.title')}</h2><p class="un">${T('narrow-plan.planned')}</p><p>${T('council.plan_lead', { km: km(found), all: km(read) })}</p>${file.rest(plan, t)}`
       + (streets.length ? table([['', 'i'], [T('council.street')], [T('council.planned')], [T('council.mean'), 'n']], streets.slice(0, TOP).map((o, i) => [i + 1, `<b>${spell(o.name)}</b>`, file.along(o, t), T('m', { w: num(o.w, 1) })])) + more(t, TOP, streets.length) : '')
       + `<p class="s">${T('narrow-plan.list')} ${T('narrow-plan.unknown')}</p></section>`;
   }

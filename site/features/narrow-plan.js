@@ -7,11 +7,16 @@ const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0), longest = r
 const width = p => p.city_plan_street_width_m, mean = rows => rows.reduce((sum, p) => sum + width(p) * p.length_m, 0) / metres(rows);
 let all = false, place, shaded, weight;
 
-/** The stretches with a planned width, those under NARROW, and their streets with the narrowest first. The report of a town (report.js) lists them too. */
+/** The stretches with a planned width, those under NARROW, both again with pedestrian streets and steps as the colours of the map count them, and their streets with the narrowest first. The report of a town (report.js) lists them too. */
 function find({ rows, onFoot }) {
-  const read = rows.filter(p => width(p) && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class)), found = read.filter(p => width(p) < NARROW), by = new Map();
+  const every = rows.filter(width), read = every.filter(p => !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class)), thin = p => width(p) < NARROW, found = read.filter(thin), by = new Map();
   for (const p of found) if (p.street_name) by.has(p.street_name) ? by.get(p.street_name).push(p) : by.set(p.street_name, [p]);
-  return { read, found, streets: [...by].map(([name, on]) => ({ name, on, m: metres(on), w: mean(on) })).filter(o => o.m >= LEAST).sort((a, b) => a.w - b.w || b.m - a.m) };
+  return { read, found, coloured: { read: every, found: every.filter(thin) }, streets: [...by].map(([name, on]) => ({ name, on, m: metres(on), w: mean(on) })).filter(o => o.m >= LEAST).sort((a, b) => a.w - b.w || b.m - a.m) };
+}
+/** Why the colours of the map say more: they count pedestrian streets and steps too. Nothing where that changes no figure. */
+function rest({ read, found, coloured }, { T, num }) {
+  const km = r => num(metres(r) / 1000, 1), all = km(coloured.read), under = km(coloured.found);
+  return all === km(read) && under === km(found) ? '' : `<p class="s">${T('narrow-plan.on_foot', { km: under, all })}</p>`;
 }
 /** "Planned 4.0–5.5 m, along 120 m" */
 function along({ on, m }, { T, num }) {
@@ -20,15 +25,15 @@ function along({ on, m }, { T, num }) {
 }
 
 export default {
-  find, along,
+  find, along, rest,
   town(box, app) {
     const { town, rows, onFoot, open, map, marks, thick, keep, T, num, spell } = app;
     if (place !== (place = town)) all = false;
-    const { read, found, streets } = find({ rows, onFoot }), km = r => num(metres(r) / 1000, 1), shown = streets.slice(0, all ? MOST : FIRST);
+    const plan = find({ rows, onFoot }), { read, found, streets } = plan, km = r => num(metres(r) / 1000, 1), shown = streets.slice(0, all ? MOST : FIRST);
 
     const row = ({ name, on, m, w }, i) => `<button class="go rk"><span>${i + 1}</span><span><b>${spell(name)}</b><br>${along({ on, m }, app)}</span><span>${T('m', { w: num(w, 1) })}</span></button>`;
     const more = streets.length <= FIRST ? '' : all ? T('rank.first') : streets.length > MOST ? T('rank.more', { n: MOST, all: streets.length }) : T('rank.all', { n: streets.length });
-    box.innerHTML = `<div class="un">${T('narrow-plan.planned')}</div><p style="margin-top:10px">${T('narrow-plan.intro')}</p><p><i class="find-key"></i>${T('narrow-plan.count', { km: km(found), all: km(read) })}</p>`
+    box.innerHTML = `<div class="un">${T('narrow-plan.planned')}</div><p style="margin-top:10px">${T('narrow-plan.intro')}</p><p><i class="find-key"></i>${T('narrow-plan.count', { km: km(found), all: km(read) })}</p>` + rest(plan, app)
       + shown.map(row).join('') + (more ? `<button class="more">${more}</button>` : '')
       + ['narrow-plan.list', 'narrow-plan.unknown'].map(k => `<p class="s">${T(k)}</p>`).join('');
     box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(longest(shown[i].on), 1)));

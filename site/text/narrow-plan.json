@@ -12,6 +12,10 @@
     "en": "marks them on the map: <b>{km} km</b> planned under 6 m, of {all} km with a planned width.",
     "el": "τους δείχνει στον χάρτη: <b>{km} χλμ.</b> με προβλεπόμενο πλάτος κάτω από 6 μ., από {all} χλμ. με γνωστό προβλεπόμενο πλάτος."
   },
+  "narrow-plan.on_foot": {
+    "en": "This leaves out pedestrian streets and steps. With them it is {km} km, of {all} km with a planned width: that is what the colours of the map count.",
+    "el": "Εδώ δεν μετρούν οι πεζόδρομοι και τα σκαλοπάτια. Μαζί τους είναι {km} χλμ., από {all} χλμ. με γνωστό προβλεπόμενο πλάτος: τόσα μετρούν τα χρώματα του χάρτη."
+  },
   "narrow-plan.row": {"en": "Planned {w} m, along {n} m", "el": "Προβλέπονται {w} μ., σε {n} μ."},
   "narrow-plan.list": {
     "en": "The narrowest come first. The list has streets with a name and at least 50 m planned this narrow. Pedestrian streets and steps are left out.",
