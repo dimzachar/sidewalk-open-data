@@ -155,7 +155,7 @@ def visit(browser, site):
 def shares(parts):
     """The test files for each of some machines. A file is on one machine only, because reading them all takes half a minute in every process.
     tests/seconds.json says how long the slow files take, so that the machines end together. It decides nothing else: a file that is not in it is tested all the same."""
-    seconds = json.loads((ROOT / 'tests/seconds.json').read_text()); files = sorted(f.name for f in (ROOT / 'tests').glob('test_*.py')); out = [[0, []] for _ in range(parts)]
+    seconds = json.loads((ROOT / 'tests/seconds.json').read_text()); files = sorted(f.name for f in (ROOT / 'tests').glob('test_*.py')); out = [[0 if n else 100, []] for n in range(parts)]      # the first machine also tests the Worker and hands over the build
     for f in sorted(files, key=lambda f: -seconds.get(f, 10)): least = min(out, key=lambda o: o[0]); least[0] += seconds.get(f, 10); least[1].append(f)
     return [o[1] for o in out]
 
