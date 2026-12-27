@@ -363,7 +363,7 @@ const Walk = (() => {
     }
     function route(fit) {
       group.clearLayers(), (routes = null);
-      $('wk-out').hidden = true;
+      $('wk-out').hidden = true, ($('wk-sum').textContent = '');
       map.getPane('roads').style.opacity = '';
       if (!at.from || !at.to || !net()) return;
       const noSteps = on('steps'), avoidUnknown = on('unknown'), avoidRamps = on('ramps');
@@ -504,6 +504,11 @@ const Walk = (() => {
     $('wk-clear').onclick = () => (clear(), pick('from'));
     $('walk').ontoggle = () => ($('walk').open ? start() : (paths.remove(), clear()));
     return {
+      /** The keyboard picks the point in the middle of the map. false when no point is being picked. */
+      middle() {
+        const c = map.getCenter();
+        return !!picking && (set(picking, [c.lng, c.lat]), true);
+      },
       relabel() {
         suggest(), net() && nearby();
         for (const k of ENDS) if (at[k]) $(`wk-${k}`).value = at[k].label();

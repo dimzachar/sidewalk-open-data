@@ -92,7 +92,7 @@ const Finds = (() => {
       const go = (o, at) => { open(o.p, !o.marks); if (at) map.setView([at[1], at[0]], Math.max(map.getZoom(), 18)); };
       body.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => go(shown[i], shown[i].marks?.[0])));
       const button = body.querySelector('.more');
-      if (button) button.onclick = () => { part.full = !part.full; fill(part); };
+      if (button) button.onclick = () => { part.full = !part.full; fill(part); body.querySelector('.more').focus({ preventScroll: true }); };
       if (part.full && button) keep(button, list.length, kind.id, () => list.map((o, i) => ({ name: o.name, p: o.p, html: row(o, i) })));
       for (const o of list) for (const at of o.marks || []) L.circleMarker([at[1], at[0]], { renderer: drawing, pane: 'finds', radius: 7, weight: 2, fillOpacity: 1, className: 'find-mark' })
         .bindTooltip(() => spell(o.name)).on('click', () => go(o)).addTo(marks);

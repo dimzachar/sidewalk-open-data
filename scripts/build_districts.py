@@ -50,7 +50,7 @@ def content(texts, districts, source, lang):
            f'<p class="s key"><span><i class="under"></i>{T("key")}</span></p><ol>']
     for d, place in zip(order, build_compare.places([share(districts[d]) for d in order])):
         m = districts[d]; n = round(share(m)); areas = texts[f'part.athens.{d}'][lang].split(': ', 1)[1]
-        out.append(f'<li data-district="{d}"><details class="fold"><summary><span class="place">{place}</span><h3>{T("name", n=d)}</h3><b>{n}%</b><span class="bar" aria-hidden="true"><i class="under" style="width:{n}%"></i></span><span class="s">{esc(areas)}</span></summary><div>'
+        out.append(f'<li data-district="{d}"><details class="fold"><summary><span class="place">{place}</span><h2>{T("name", n=d)}</h2><b>{n}%</b><span class="bar" aria-hidden="true"><i class="under" style="width:{n}%"></i></span><span class="s">{esc(areas)}</span></summary><div>'
                    f'<p>{T("read", narrow=km(m["narrow"]), read=km(m["read"]), all=km(m["all"]), unknown=round(100 - 100 * m["read"] / m["all"]))}</p>'
                    f'<p class="s">{T("broken", narrow=km(m["narrow_poor"]), wide=km(m["wide_poor"]))}</p><p><a href="./#athens-{d}">{T("map")}</a></p></div></details></li>')
     out.append('</ol>' + folds(fold(T('notes'), '<ul>' + ''.join(f'<li>{T("note." + k, n=build_compare.MARGIN)}</li>' for k in ('share', 'limit', 'clear', 'margin', 'date')) + '</ul>')))
