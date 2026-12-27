@@ -1,5 +1,6 @@
 /* Choosing a town: a search box, which also finds streets, schools and health services (find.js), and a map of Greece with a mark for every town.
-   Both are made from data/towns/<town>.json, so a new town needs nothing here. */
+   Both are made from data/towns/<town>.json, so a new town needs nothing here. The names and places of all towns are in all-towns.json, which comes with the map of Greece,
+   and otherwise after the town that a visitor opened. */
 const Towns = (() => {
   const AREAS = 5; // neighbourhoods with the same name in many towns do not push the streets away
   const GREEK = 'αβγδεζηικλμνξοπρστυφω', LATIN = 'avgdeziiklmnxoprstyfo';
@@ -16,11 +17,6 @@ const Towns = (() => {
     const starts = (q, n) => q.every(w => n.some(o => o.startsWith(w) || (w.length > 4 && o === w.replace(/n$/, '')))); // Iraklion is also Iraklio
     return names.some(n => { const [letters, sounds] = split(n); return starts(asking[0], letters) || starts(asking[1], sounds) || starts(asking[2], sounds); });
   }
-  /** Where a town's mark goes: where its map starts, or the middle of its parts. */
-  function spot(t) {
-    const at = t.parts ? Object.values(t.parts).map(p => p[0]) : [t.start[0]];
-    return [0, 1].map(i => at.reduce((s, p) => s + p[i], 0) / at.length);
-  }
   /** Marks closer than this many pixels become one, at the place of the first, so that every mark can be pressed. */
   function groups(points, reach) {
     const out = [];
@@ -31,12 +27,14 @@ const Towns = (() => {
     return out;
   }
 
-  function panel({ script, towns, current, planned, T, both, esc, get, fault, open, openStreet, openPlace, openArea }) {
+  function panel({ script, everyTown, current, T, both, esc, get, fault, open, openStreet, openPlace, openArea }) {
     const $ = i => document.getElementById(i), box = $('town'), list = $('town-list');
-    const name = a => T('area.'+a), kind = a => (planned(a) ? 'planned' : 'today'), only = a => T(towns[a].property_lines ? 'town.property' : 'town.planned');
+    const name = a => T('area.'+a), planned = a => towns[a].widths !== 'today', kind = a => (planned(a) ? 'planned' : 'today'), only = a => T(towns[a].widths === 'property' ? 'town.property' : 'town.planned');
+    let towns, sorted = {}; // {town: {at: [latitude, longitude], widths: "today", "planned" or "property"}}, when it has come
     // an English voice skips Greek letters, unless it is told that they are Greek
     const greek = s => (document.documentElement.lang !== 'el' && latin(s) !== s ? `<span lang="el">${esc(s)}</span>` : esc(s));
-    const all = () => Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang));
+    const all = () => (sorted[document.documentElement.lang] ||= Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang)));
+    const load = async () => { towns ||= await everyTown(); }, ready = () => !!towns && streets.ready();
     const pick = async a => { misses?.chose(); shut(); if (current()) close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
       box.value = name(a); const there = await open(a); label(); if (there) arrive(a); };
     /** A keyboard and a screen reader go on from the headline of the town, unless the visitor is doing something else by now. */
@@ -53,21 +51,27 @@ const Towns = (() => {
     // what is looked for in vain is counted by misses.js, which comes with the first letter typed
     let misses;
     const watch = () => (misses ? misses.type(box.value) : script('misses.js').then(() => { misses ||= Misses.search({ current: () => current() || 'greece', result: typed => {
-      if (!streets.ready()) return null;
-      const towns = all().filter(a => matches(typed, titles(a))).length, found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length + streets.around(typed, current(), titles).length;
-      return { towns, streets: found, missing: streets.missing(typed, !found)?.id };
+      if (!ready()) return null;
+      const cities = all().filter(a => matches(typed, titles(a))).length, found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length + streets.around(typed, current(), titles).length;
+      return { towns: cities, streets: found, missing: streets.missing(typed, !found)?.id };
     } }); misses.type(box.value); }).catch(() => {}));
 
     // the search box, as a combobox: the arrow keys move in the list and the text field keeps the focus
-    let found = [], active = -1, missing = false, waiting = false;
-    function shut() { list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); $('town-none').textContent = ''; }
+    let found = [], active = -1, missing = false, waiting = false, wanted = null;
+    function shut() { wanted = null; list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); $('town-none').textContent = ''; }
     function mark(i) {
       active = i;
       [...list.children].forEach((e, n) => e.setAttribute('aria-selected', n === i));
       if (i < 0) return box.removeAttribute('aria-activedescendant');
       box.setAttribute('aria-activedescendant', list.children[i].id); list.children[i].scrollIntoView({ block: 'nearest' });
     }
+    /** The list is asked for before the names of the towns are there: it comes when they do, unless the visitor has left the search. */
+    function wait(typed) {
+      const first = wanted === null; wanted = typed; $('town-none').textContent = T('street.loading');
+      if (first) load().then(() => { const w = wanted; wanted = null; if (w !== null) offer(w); }, e => { if (wanted === null) return; wanted = null; fault(e, 'loading the names of the towns', true); $('town-none').textContent = T('not_loaded'); });
+    }
     function offer(typed) {
+      if (!towns) return wait(typed);
       const asked = typed.trim(), known = streets.ready(), is = list => list.some(n => sound(n) === sound(asked));
       const { streets: hits, more, number } = asked.length > 1 && known ? streets.search(typed, current(), titles) : { streets: [], more: 0 };
       const by = asked.length > 2 && known ? streets.near(typed, current(), titles) : { places: [], more: 0 };
@@ -92,7 +96,7 @@ const Towns = (() => {
     /** The street names come with the first letters typed, not with the page. */
     function type() {
       offer(box.value);
-      if (streets.ready() || box.value.trim().length < 2) return;
+      if (ready() || box.value.trim().length < 2) return;
       const again = () => {
         const go = waiting, at = active > 0 && found[active].town; waiting = false;
         if (document.activeElement !== box || (list.hidden && !$('town-none').textContent)) return; // the visitor has left the search
@@ -100,7 +104,7 @@ const Towns = (() => {
         if (at) mark(found.findIndex(o => !o.street && o.town === at));
         if (go && found.length) choose(found[Math.max(active, 0)]);
       };
-      missing = false; streets.load().then(again, e => { missing = true; fault(e, 'loading the street names', true); again(); });
+      missing = false; Promise.all([streets.load(), load()]).then(again, e => { missing = true; fault(e, 'loading the street names', true); again(); });
     }
     box.onfocus = () => box.select();
     box.onclick = () => { if (list.hidden) { box.select(); offer(''); } };
@@ -112,7 +116,7 @@ const Towns = (() => {
         if (list.hidden) return offer('');
         const n = found.length, by = e.key === 'ArrowDown' ? 1 : -1;
         mark(active < 0 ? (by > 0 ? 0 : n - 1) : (active + by + n) % n);
-      } else if (e.key === 'Enter' && box.value.trim().length > 1 && !streets.ready() && !missing && active < 1) { e.preventDefault(); waiting = true; } // the street that was typed may be on its way
+      } else if (e.key === 'Enter' && box.value.trim().length > 1 && !ready() && !missing && active < 1) { e.preventDefault(); waiting = true; } // the street that was typed may be on its way
       else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); choose(found[active]); }
       else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); shut(); box.value = shown(); }
     };
@@ -121,11 +125,11 @@ const Towns = (() => {
 
     // the map of Greece lies over the street map while it is open
     const HOME = [[34.8, 19.6], [41.8, 28.3]], REACH = matchMedia('(pointer:coarse)').matches ? 40 : 28; // a finger needs more room than a mouse
-    let map, marks, zoom;
+    let map, marks, zoom, shaped;
     function draw() {
       const had = $('greece-map').contains(document.activeElement);
       marks.clearLayers();
-      const points = all().map(a => ({ a, ...map.latLngToContainerPoint(spot(towns[a])) })), taken = [[0, 0, 56, 100]]; // no name goes under the zoom buttons
+      const points = all().map(a => ({ a, ...map.latLngToContainerPoint(towns[a].at) })), taken = [[0, 0, 56, 100]]; // no name goes under the zoom buttons
       const sets = groups(points, REACH).map(g => ({ g, x: g[0].x, y: g[0].y }));
       const hits = r => taken.some(o => r[0] < o[2] && o[0] < r[2] && r[1] < o[3] && o[1] < r[3]);
       for (const s of sets) taken.push([s.x - 14, s.y - 14, s.x + 14, s.y + 14]);
@@ -141,7 +145,7 @@ const Towns = (() => {
           b.innerHTML = `<i class="mark many">${g.length}</i>`;
           b.setAttribute('aria-label', T('town.many', { n: g.length, names: g.map(p => name(p.a)).join(', ') }));
           b.title = g.map(p => name(p.a)).join(', ');
-          b.onclick = () => map.fitBounds(g.map(p => spot(towns[p.a])), { padding: [70, 40], animate: false });
+          b.onclick = () => map.fitBounds(g.map(p => towns[p.a].at), { padding: [70, 40], animate: false });
         }
         L.marker(map.containerPointToLatLng([x, y]), { keyboard: false, icon: L.divIcon({ html: b, className: '', iconSize: [REACH, REACH] }) }).addTo(marks);
         // a name is written where it covers no other mark or name, and otherwise shows when the mark is pointed at
@@ -158,7 +162,7 @@ const Towns = (() => {
     }
     const zoomer = () => { zoom?.remove(); zoom = L.control.zoom({ zoomInTitle: T('zoom.in'), zoomOutTitle: T('zoom.out') }).addTo(map); };
     async function make() {
-      const shapes = await get('greece.json');
+      const [shapes] = await Promise.all([shaped ||= get('greece.json').catch(e => { shaped = null; throw e; }), load()]);
       if (map) return;
       map = L.map('greece-map', { zoomControl: false, zoomSnap: 0, zoomDelta: 1, zoomAnimation: false, maxZoom: 12, maxBounds: [[32, 16], [44, 32]], keyboard: false });
       map.attributionControl.setPrefix('').addAttribution('Natural Earth');
@@ -186,5 +190,5 @@ const Towns = (() => {
     label();
     return { label, close, start: () => show(true), relabel() { label(); if (map) { zoomer(); if (!$('greece').hidden) draw(); } } };
   }
-  return { matches, spot, groups, panel, plain, sound, words };
+  return { matches, groups, panel, plain, sound, words };
 })();

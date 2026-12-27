@@ -34,6 +34,7 @@ export default {
     const w = await worker(), state = w ? await ask(w, { ask: 'state' }) : { towns: [] }, kept = state.towns.includes(town), others = state.towns.filter(t => t !== town);
     const index = kept ? null : await get('kept/index.json').catch(() => null), size = index?.towns[town]?.kb;
     if (!kept && !size) { box.innerHTML = `<p>${text('need_connection')}</p>`; return; }
+    if (others.length) await app.everyTown().catch(() => {}); // for their names
     const day = d => new Date(d).toLocaleString(lang === 'el' ? 'el-GR' : 'en-GB', { dateStyle: 'long', timeStyle: 'short', hourCycle: 'h23' });
     const works = text(document.getElementById('walk').hidden ? 'works' : 'works_routes', { town: name });
     box.innerHTML = (kept

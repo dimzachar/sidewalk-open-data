@@ -204,7 +204,7 @@ const Find = (() => {
   }
 
   /** The "Streets near me" button. where() changes when the visitor moves on, and then a late answer is dropped. */
-  function locator({ button, status, T, get, rows, where, open, fault }) {
+  function locator({ button, status, T, get, rows, where, open, fault, everyTown }) {
     if (!navigator.geolocation) return button.parentNode.remove();
     let squares, said;
     const say = (key, v) => { said = key && [key, v]; status.textContent = key ? T(key, v) : ''; };
@@ -212,6 +212,7 @@ const Find = (() => {
     async function found({ coords: c }, was) {
       if (c.accuracy > TOO_ROUGH) return say('near.too_rough', { km: Math.round(c.accuracy / 1000) });
       const at = [c.longitude, c.latitude], n = await nearest(at, squares ||= await get('street-squares.json'), rows);
+      if (n.none) await everyTown(); // for its name
       if (where() !== was) return say();
       if (n.none) return town('near.none', { a: n.town, reach: REACH, km: Math.max(1, Math.round(n.d / 1000)) });
       say();

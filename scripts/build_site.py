@@ -65,7 +65,6 @@ search.save(OUT)
 
 # every text is in text.json or in the file of a town, in both languages. The page carries those that every visitor needs, and starts out in English for readers without scripts
 T=town_files.texts(DATA,PAGE);page,about=town_files.split(DATA,PAGE);own_words=about
-for t,x in about.items():save(f'about-{t}.json',x)
 # parts of the page that not every visitor needs: the build takes them out, with the texts that nothing else on the page uses, and the page fetches them
 CUT=r'<!-- later (\w+) -->\n?(.*?)<!-- /later -->';parts=dict(re.findall(CUT,page,re.S));page=re.sub(CUT,'',page,flags=re.S);assert set(parts)=={'walk','crete'} and '<!-- later' not in page
 def alone(starts,part='',script=()):
@@ -86,9 +85,7 @@ def brought(script,starts):
     with open(f'{OUT}/{script}','w',encoding='utf8') as o:o.write(f"Object.assign(TEXT,{json.dumps(texts,ensure_ascii=False,separators=(',',':'))});\n{code}")
     return set(texts)
 carried=set().union(*(brought(*x) for x in WITH_TEXTS.items()))
-# "file", "download" and "about" are mostly the name of the town. The page fills them in again, so that a new town adds little to the first download
-def short(n,t):return {k:v for k,v in t.items() if k not in ('file','download','about') or v!=n} if t.get('file')==t['download']==n else t
-head,script=page.replace('__TOWNS__',json.dumps({n:short(n,t) for n,t in towns.items()},separators=(',',':')),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
+head,script=page.replace('__TOWNS__',town_files.known_at_once(DATA),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
 script=re.sub(r'(?m)^ *//.*\n','',script)      # without the lines that only explain it, because every visitor downloads it
 def worded(lang):
     """The page before its scripts, with its texts in one language."""
@@ -99,6 +96,10 @@ own=carried|{k for x in about.values() for k in x['text']}|{k for x in fetched.v
 features=town_files.features(DATA,PAGE);own|={k for k in T if k.startswith('offline.')}
 if not build_kept.on(DATA):features.pop('offline')      # withdrawn, see build_kept.py
 own|={k for f,x in features.values() for k in {**f['text'],**x}}
+only={n:f.pop('towns') for n,(f,_) in features.items() if 'towns' in f}      # a list of towns in the page would grow with every town, so each town knows its features
+for n in only:features[n][0]['only']=1
+entries={**about,'crete':fetched['about-crete']};town_files.with_entries(DATA,entries,only,T)
+for n,x in entries.items():save(f'about-{n}.json',x)
 own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
 own|={k for k in T if k.startswith('health.') and k!='health.link'}       # these are only on the page /health
 own|={k for k in T if k.startswith('homes.') and k!='homes.link'}       # these are only on the page /homes
@@ -108,13 +109,14 @@ with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=re.sub(r'(?m)^ *//.
 assert loader.count('__FEATURES__')==1
 with open(f'{OUT}/features.js','w',encoding='utf8') as o:o.write(loader.replace('__FEATURES__',json.dumps({n:f for n,(f,_) in features.items()},ensure_ascii=False,separators=(',',':'))))
 for n,(_,x) in features.items():save(f'features/{n}.json',x)
+save('all-towns.json',town_files.every_town(DATA,T))
 for k in [k for k in T if k.startswith('space.') and k!='space.link']:del T[k]      # for the page of build_space.py only
 build_districts.build(DATA, PAGE, OUT)      # the page that compares the districts of Athens
 # the lists under the map take their texts from a file of their own when the first is opened; only their titles are in the page
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
 for k in [k for k in T if k.startswith('list.') and k!='list.link']:del T[k]      # for the pages of build_streets.py only
-text=json.dumps({k:v for k,v in T.items() if k not in later and k!='description' and (not k.startswith('search.') or k in('search.title','search.description')) and (k in('compare.link','coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','grades.','news.','preview.','near-ramps.','notfound.','legal.','fold.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if k not in later and k!='description' and (not k.startswith('search.') or k in('search.title','search.description')) and (k in('compare.link','coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','grades.','news.','preview.','near-ramps.','notfound.','legal.','fold.'))) and k not in own and not k.startswith(('area.','part.'))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about,picture={'file':'share.png','alt':''}):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
