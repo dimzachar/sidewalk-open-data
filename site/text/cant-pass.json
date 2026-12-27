@@ -2,8 +2,8 @@
  "cant-pass.button": {"en": "I can’t pass here", "el": "Δεν μπορώ να περάσω εδώ"},
  "cant-pass.lead": {"en": "Press it if this street stops you, for whatever reason. The number of presses shows from {n} on.", "el": "Πατήστε το αν αυτός ο δρόμος σάς εμποδίζει, για όποιον λόγο κι αν είναι. Ο αριθμός φαίνεται από τα {n} πατήματα και πάνω."},
  "cant-pass.yours": {"en": "You have pressed it for this street.", "el": "Το έχετε πατήσει για αυτόν τον δρόμο."},
- "cant-pass.thanks": {"en": "Counted. Share the street, so that others who can’t pass press too.", "el": "Μετρήθηκε. Μοιραστείτε τον δρόμο, για να το πατήσουν και άλλοι που δεν μπορούν να περάσουν."},
- "cant-pass.thanks_few": {"en": "Counted. The number shows from {n} presses on. Share the street, so that others who can’t pass press too.", "el": "Μετρήθηκε. Ο αριθμός φαίνεται από τα {n} πατήματα και πάνω. Μοιραστείτε τον δρόμο, για να το πατήσουν και άλλοι που δεν μπορούν να περάσουν."},
+ "cant-pass.thanks": {"en": "Counted.", "el": "Μετρήθηκε."},
+ "cant-pass.thanks_few": {"en": "Counted. The number shows from {n} presses on.", "el": "Μετρήθηκε. Ο αριθμός φαίνεται από τα {n} πατήματα και πάνω."},
  "cant-pass.again": {"en": "Not counted: your internet connection has already pressed for this street today, or for many others. If that was somebody else, try again tomorrow.", "el": "Δεν μετρήθηκε: από τη σύνδεσή σας στο διαδίκτυο το πάτησαν ήδη σήμερα για αυτόν τον δρόμο, ή για πολλούς άλλους. Αν ήταν κάποιος άλλος, δοκιμάστε πάλι αύριο."},
  "cant-pass.failed": {"en": "Not counted, because the site did not answer. Please try again later.", "el": "Δεν μετρήθηκε, γιατί ο ιστότοπος δεν απάντησε. Δοκιμάστε πάλι αργότερα."},
  "cant-pass.line": {"en": "“I can’t pass here” was pressed {n} times for this street since {day}.", "el": "Το «Δεν μπορώ να περάσω εδώ» πατήθηκε {n} φορές για αυτόν τον δρόμο από τις {day}."},
@@ -13,5 +13,10 @@
  "cant-pass.street": {"en": "Street", "el": "Δρόμος"},
  "cant-pass.since": {"en": "Since", "el": "Από"},
  "cant-pass.presses": {"en": "Presses", "el": "Πατήματα"},
- "cant-pass.few": {"en": "A street is listed from {n} presses on, and the number is for the whole street.", "el": "Ένας δρόμος μπαίνει στη λίστα από τα {n} πατήματα και πάνω, και ο αριθμός αφορά όλο τον δρόμο."}
+ "cant-pass.few": {"en": "A street is listed from {n} presses on, and the number is for the whole street.", "el": "Ένας δρόμος μπαίνει στη λίστα από τα {n} πατήματα και πάνω, και ο αριθμός αφορά όλο τον δρόμο."},
+ "cant-pass.asked": {"en": "Somebody sent you this street because they can’t pass here. If it stops you too, press the button.", "el": "Κάποιος σας έστειλε αυτόν τον δρόμο γιατί δεν μπορεί να περάσει εδώ. Αν εμποδίζει κι εσάς, πατήστε το κουμπί."},
+ "cant-pass.write": {"en": "Write to the municipality", "el": "Γράψτε στον δήμο"},
+ "cant-pass.ask": {"en": "Ask neighbours to press too", "el": "Ζητήστε από γείτονες να το πατήσουν"},
+ "cant-pass.copied": {"en": "The message with the link is copied. Paste it wherever your neighbours read it.", "el": "Το μήνυμα με τον σύνδεσμο αντιγράφηκε. Επικολλήστε το εκεί που θα το δουν οι γείτονές σας."},
+ "cant-pass.message": {"en": "I can’t pass on {street}, {town}. If it stops you too, press “I can’t pass here”:", "el": "Δεν μπορώ να περάσω στον δρόμο {street}, {town}. Αν εμποδίζει κι εσάς, πατήστε «Δεν μπορώ να περάσω εδώ»:"}
 }

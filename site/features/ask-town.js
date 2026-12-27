@@ -5,6 +5,7 @@
    - It names the source, its date or that it has none, and says when the widths were worked out from a drawing.
    - From 10 presses on it also says how often "I can't pass here" was pressed for the street, and what that number is (site/cant-pass.js).
    - It is in Greek, because the municipality reads it. The English page has a translation.
+   - Once the text is copied or opened, a link for the neighbours is offered, because several letters weigh more than one.
    - Nothing is sent from here, and no address is given: the page does not know the municipality's.
    tests/test_ask_town.py works the figures out again from the data. */
 import { whole, classes } from './whole-street.js';
@@ -78,14 +79,16 @@ export default {
     if (!parts.some(o => classes(o).some(tight))) { box.innerHTML = `<div class="un">${T('ask-town.nothing')}</div>`; return; }
     const about = { p, part, parts, tight, sources: (await get('published_widths.json')).sources, url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { subject, body } = letter('el', about);
     box.innerHTML = `<p>${T('ask-town.intro')}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
-      <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button><a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a></div><p id="ask-msg" class="s" role="status"></p>
+      <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button><a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a></div><p id="ask-msg" class="s" role="status"></p><div id="ask-more" style="margin-top:12px" hidden><p>${T('ask-town.more')}</p><button id="ask-neighbour">${T('ask-town.neighbour')}</button><p class="s" role="status"></p></div>
       ${document.documentElement.lang === 'en' ? `<details><summary>${T('ask-town.in_english')}</summary><p id="ask-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(letter('en', about).body)}</p></details>` : ''}
       <p class="s">${T('ask-town.private')}</p>`;
-    const at = id => box.querySelector(id), text = at('#ask-body'), say = key => (at('#ask-msg').textContent = T(key));
+    const at = id => box.querySelector(id), text = at('#ask-body'), say = key => (at('#ask-msg').textContent = T(key)), more = () => (at('#ask-more').hidden = !self.CantPass);
+    at('#ask-neighbour').onclick = () => self.CantPass.invite(p, at('#ask-more').lastElementChild, 'write', 'ask-town.message');
     at('#ask-copy').onclick = async () => {
       try { await navigator.clipboard.writeText(text.value); say('ask-town.copied'); } catch { text.focus(); text.select(); say('ask-town.by_hand'); }
+      more();
     };
     // what the visitor changed goes along
-    at('#ask-mail').onclick = e => { e.currentTarget.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.value.replace(/\n/g, '\r\n'))}`; };
+    at('#ask-mail').onclick = e => { e.currentTarget.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.value.replace(/\n/g, '\r\n'))}`; more(); };
   },
 };

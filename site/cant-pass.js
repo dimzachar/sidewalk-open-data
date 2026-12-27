@@ -3,12 +3,14 @@
      Nobody checks who presses, and nobody is asked why, or to measure anything.
    - Under LEAST presses no number is given out, and the button says so. A number is never made up, estimated or carried over from another street.
    - The number also stands in what a visitor sends or prints: the message of "Share this street", the letter to the municipality, and the report of the town. Nothing is sent from here.
+   - A press is not the end: the letter to the municipality and a link for the neighbours are offered under it. That link ends in &ask, and whoever opens it finds the button
+     at the top of the card, with a line that says why they got it. The one that is offered under the letter ends in &write, and opens the letter. Nothing of this is stored or sent from here.
    - The numbers of a town come in one request, when its first street is opened, because requests to the Worker are limited. When they do not come, the page says nothing about them.
    scripts/build_cant_pass.py says which stretches are one street. */
 self.CantPass = (() => {
   const LEAST = 10, ROWS = 5;
   const card = document.getElementById('card'), numbers = {}, same = {};
-  let street, T;
+  let street, T, part, sent;
   const once = (kept, town, url) => (kept[town] ||= fetch(url).then(r => { if (!r.ok) throw Error(url); return r.json(); }).catch(e => { delete kept[town]; throw e; }));
   const counts = town => once(numbers, town, `api/cant-pass?town=${town}`), shared = town => once(same, town, `cant-pass/${town}.json`);
   /** Which of the streets with this name p belongs to. '' when there is only one. */
@@ -37,13 +39,38 @@ self.CantPass = (() => {
     if (!p?.street_name || !group || document.getElementById('cant')) return;
     const box = document.createElement('div'); box.id = 'cant';
     box.innerHTML = `<button id="cant-press">${T('cant-pass.button')}</button><p id="cant-msg" class="s" style="margin-top:6px" role="status">${T('cant-pass.lead', { n: LEAST })}</p>`;
-    group.lastElementChild.prepend(box);
-    const [b, note] = box.children, tell = key => (note.textContent = T(key, { n: LEAST }));
+    const [b, note] = box.children, asked = sent?.()?.[0] === p && sent()[1];
+    if (asked === 'ask') { card.querySelector('.top+p').after(box); b.insertAdjacentHTML('beforebegin', `<p>${T('cant-pass.asked')}</p>`); box.className = 'asked'; } else group.lastElementChild.prepend(box);
+    if (asked === 'write') { sent()[1] = null; write(); }
+    const tell = key => (note.textContent = T(key, { n: LEAST }));
     b.onclick = () => press(p, b, tell);
     const number = await line(p), key = await spot(p).then(at => [p.settlement, p.street_name, at].join('|'), () => null);
     if (!box.isConnected) return;
     if (number) tally(number);
-    if (pressed().includes(key)) { b.disabled = true; tell('cant-pass.yours'); }
+    if (pressed().includes(key)) { b.disabled = true; tell('cant-pass.yours'); next(p, note); }
+  }
+  /** What can follow a press. The letter is only there for a street with a missing or narrow sidewalk (features/ask-town.js). In "What you can do" it already stands right below. */
+  const letter = () => document.getElementById('feature-street-ask-town');
+  function next(p, note) {
+    if (document.getElementById('cant-next')) return;
+    const box = document.createElement('div'); box.id = 'cant-next';
+    box.innerHTML = `<div class="b">${note.closest('.asked') && letter()?.hidden === false ? `<button id="cant-write">${T('cant-pass.write')}</button>` : ''}<button id="cant-ask">${T('cant-pass.ask')}</button></div><p class="s" role="status"></p>`;
+    note.after(box);
+    const go = box.querySelector('#cant-write'); if (go) go.onclick = write;
+    box.querySelector('#cant-ask').onclick = () => invite(p, box.lastElementChild, 'ask', 'cant-pass.message');
+  }
+  function write() {
+    const e = letter(); if (!e || e.hidden) return;
+    document.getElementById('street-act').open = e.open = true; e.scrollIntoView({ block: 'start' }); Folds.bring(e);
+    e.querySelector('summary').focus({ preventScroll: true });
+  }
+  /** Hands a message with the link for neighbours to the visitor's own apps, or copies it. line says what became of it. then: what the link asks for, "ask" or "write". key: the text of the message. */
+  async function invite(p, line, then, key) {
+    const url = `${Share.link(p, part())}&${then}`, text = say(key, lang(), { street: p.street_name, town: say(`area.${p.settlement}`, lang()) }); line.textContent = '';
+    if (navigator.share) { try { return await navigator.share({ text: `${text}\n${url}` }); } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); line.textContent = T('cant-pass.copied'); } catch {
+      line.innerHTML = `<label>${T('sharing.copy_by_hand')} <input readonly></label>`; const field = line.querySelector('input'); field.value = url; field.select();
+    }
   }
   function tally(text) {
     const e = document.getElementById('cant-n') || document.createElement('p'); e.id = 'cant-n';
@@ -58,6 +85,7 @@ self.CantPass = (() => {
       const a = await r.json();
       if (r.ok) {
         keep([p.settlement, p.street_name, at].join('|')); tell(a.n ? 'cant-pass.thanks' : 'cant-pass.thanks_few');
+        if (b.isConnected) next(p, b.nextElementSibling);
         if (a.n) {
           const rows = await counts(p.settlement).catch(() => []), row = rows.find(o => o[0] === p.street_name && o[1] === at);
           if (row) row[2] = a.n; else rows.push([p.street_name, at, a.n, a.since]);
@@ -80,8 +108,8 @@ self.CantPass = (() => {
   }
 
   return {
-    line, said, paper,
-    /** open() gives the stretch that is open. */
-    start(open, words) { if (street) return; street = open; T = words; new MutationObserver(show).observe(card, { childList: true }); show(); },
+    line, said, paper, invite,
+    /** open() gives the stretch that is open, district() the open part of its town, and link() the stretch that a link led to and what the link asks for, see share.js. */
+    start(open, words, district, link) { if (street) return; street = open; T = words; part = district; sent = link; new MutationObserver(show).observe(card, { childList: true }); show(); },
   };
 })();
