@@ -128,6 +128,7 @@ location.replace('./#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
 build_streets.build(DATA, PAGE, OUT)        # the streets as text, for people who cannot read the map
+import build_to_school;build_to_school.build(DATA,OUT,towns)        # the schools for the walking routes, which /schools links to
 import build_schools,build_stops;build_stops.build(DATA, PAGE, OUT);build_schools.build(DATA, PAGE, OUT)        # the pages of the bus stops and schools with narrow or missing sidewalks
 build_health.build(DATA, PAGE, OUT)        # the same page for hospitals, health centres and similar services
 build_compare.build(DATA, PAGE, OUT)        # the page that ranks the towns that can be compared
