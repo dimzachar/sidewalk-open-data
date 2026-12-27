@@ -20,6 +20,7 @@ export default defineConfig({
 				"!/vendor/*",
 				"!/features/*",
 				"!/pictures/*",
+				"!/embed/*",
 				"!/favicon.ico",
 				"!/robots.txt",
 				"!/.*",
