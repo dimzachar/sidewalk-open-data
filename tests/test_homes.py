@@ -80,7 +80,7 @@ def test_widths_and_openstreetmap_stay_in_files_of_their_own():
     assert '"!/homes/*"' in (ROOT / 'cloudflare.config.ts').read_text() and not re.search('oncologist', json.dumps(near)) and build_health.PRACTICES
 
 def test_every_text_is_used():
-    code = (ROOT / 'site/homes.js').read_text(encoding='utf8') + (ROOT / 'scripts/build_homes.py').read_text(encoding='utf8')
+    code = (ROOT / 'site/homes.js').read_text(encoding='utf8') + (ROOT / 'site/pick.js').read_text(encoding='utf8') + (ROOT / 'scripts/build_homes.py').read_text(encoding='utf8')
     assert {f'homes.{k}' for k in re.findall(r"\bW\('([^']+)'[,)]", code)} <= set(TEXT)
     for k in TEXT:
         k = k.removeprefix('homes.'); start, _, end = k.rpartition('.'); assert k == 'link' or f"'{k}'" in code or f"'{end}'" in code or f'"{k}"' in code or f'`{end}`' in code or re.search(rf"\b{end}\b", code), k

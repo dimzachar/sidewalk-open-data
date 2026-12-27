@@ -94,6 +94,7 @@ def files(data, page, out):
     return texts, known
 
 def build(data, page, out):
+    """Write everything, and give what files() knows about each town, for build_duel.py."""
     texts, known = files(data, page, out); shown = example(out)
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|w3|unknown|ped|land|sea|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
     script = json.dumps({'towns': known, 'text': {k.removeprefix('homes.'): v for k, v in texts.items() if k.startswith('homes.') and k != 'homes.link'}}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
@@ -103,3 +104,4 @@ def build(data, page, out):
     fill = {'TITLE': esc(texts['homes.title']['en']), 'DESCRIPTION': esc(texts['homes.lead']['en']), 'SITE': SITE, 'CONTENT': main, 'KNOWN': script, 'COLOURS': colours,
             'OTHER_EN': esc(texts['language.other']['en']), 'OTHER_EL': esc(texts['language.other']['el'])}
     with open(f'{out}/homes.html', 'w', encoding='utf8') as f: f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]], template))
+    return known

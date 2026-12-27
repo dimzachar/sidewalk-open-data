@@ -74,7 +74,7 @@ def llms(texts, index):
     towns, t = index['towns'], lambda k: texts[k]['en']
     strict = [x['name']['en'] for x in towns.values() if x['commercial_use'] == 'no']
     pages = [('streets', t('list.title'), t('list.lead')), ('coverage', t('coverage.title'), t('coverage.lead')), ('compare', t('compare.title'), t('compare.lead')),
-             ('homes', t('homes.title'), t('homes.lead')),
+             ('homes', t('homes.title'), t('homes.lead')), ('duel', t('duel.title'), t('duel.lead')),
              ('stops', t('stops.title'), 'Bus stops where the sidewalks are narrow or missing.'), ('schools', t('schools.title'), 'The same for schools.'), ('health', t('health.title'), 'The same for hospitals and health centres.'),
              ('space', t('space.title'), 'How each town divides its streets between road and sidewalk.'), ('news', t('news.title'), t('news.lead'))]
     row = lambda name, path, note: f'- [{name}]({SITE}/{path}): {note}'

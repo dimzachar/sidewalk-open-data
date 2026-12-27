@@ -1,0 +1,65 @@
+/* What the pages /homes and /duel share: the box in which a visitor types a street, as on the map (towns.js), and how the files in homes/ are read.
+   scripts/build_homes.py says how those files are laid out. Nothing that is typed leaves the browser. */
+const Pick = (() => {
+  const SHOWN = 12;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+  const line = (d, from = 0) => { const xy = []; for (let i = from, x = 0, y = 0; i < d.length; i += 2) (x += d[i]), (y += d[i + 1]), xy.push([x / 1e6, y / 1e6]); return xy; };
+  /** What a width says about a limit: none, narrow, wide, open when its class lies across the limit, or null where nothing is known. */
+  function judge(w, limit) {
+    if (!w) return null;
+    const [figure, least, most] = w;
+    if (figure === 'none') return 'none';
+    if (figure !== 'class') return least < limit ? 'narrow' : 'wide'; // a sidewalk in metres counts by its narrowest point
+    return most !== null && most <= limit ? 'narrow' : least !== null && least >= limit ? 'wide' : 'open';
+  }
+  const { plain, sound, words } = Towns;
+  /** The names that the box looks through. get: fetches a file, once. */
+  const names = (get, towns) => Object.assign(Find.names({ get, plain, sound, words }), { titles: a => Object.values(towns[a].name) });
+
+  /** A search box: {box, msg, label}. box is the element, msg the line under it, and label() writes what is chosen into the field.
+      id and label (HTML) of the field, and name for its list. W gives the page's texts. areas: whether neighbourhoods are offered too. near() is a town whose streets come first.
+      where(o) says in HTML which town a street is in, shown() what is chosen, and choose(o) takes the street or neighbourhood that was picked. */
+  function box({ id, label: title, name, W, lang, towns, names, areas, near, where, shown, choose: take }) {
+    const box = document.createElement('div'), titles = names.titles;
+    box.innerHTML = `<label for="${id}">${title}</label><div class="box"><input id="${id}" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list"><ul id="${id}-list" role="listbox" aria-label="${name}" hidden></ul></div><p class="msg s" role="status"></p>`;
+    const input = box.querySelector('input'), list = box.querySelector('ul'), msg = box.querySelector('.msg');
+    let found = [], active = -1;
+    const shut = () => { list.hidden = true; active = -1; input.ariaExpanded = 'false'; input.removeAttribute('aria-activedescendant'); };
+    const mark = i => {
+      active = i; [...list.children].forEach((e, n) => (e.ariaSelected = String(n === i)));
+      if (i < 0) return input.removeAttribute('aria-activedescendant');
+      input.setAttribute('aria-activedescendant', list.children[i].id); list.children[i].scrollIntoView({ block: 'nearest' });
+    };
+    const label = () => { input.value = shown(); };
+    async function choose(o) {
+      if (o.missing) return location.assign(`${lang() === 'el' ? '/el' : ''}/coverage#${o.missing.id}`);
+      shut(); input.blur(); msg.textContent = W('loading');
+      try { await take(o); if (msg.textContent === W('loading')) msg.textContent = ''; } catch (e) { msg.textContent = W('not_loaded'); console.error(e); }
+    }
+    async function offer() {
+      const typed = input.value.trim(); shut(); msg.textContent = '';
+      if (typed.length < 2) return;
+      if (!names.ready()) { msg.textContent = W('loading'); try { await names.load(); } catch (e) { console.error(e); msg.textContent = W('not_loaded'); return; } if (input.value.trim() !== typed) return; }
+      const here = near(), hits = names.search(typed, here, titles).streets, about = areas && typed.length > 2 ? names.around(typed, here, titles) : [], whole = about.filter(o => o.whole);
+      const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, 3)];
+      const lost = typed.length > 2 && names.missing(typed, !hits.length && !about.length); // a town that is not on the map comes first, because streets are named after it
+      found = [...(lost ? [{ missing: lost }] : []), ...first, ...rest].slice(0, SHOWN);
+      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="${id}-${i}" aria-selected="false" data-missing="${lost.id}">${W('missing', { town: esc(lost.names[+(lang() === 'el')]) })}<span class="s"><u>${W('missing_why')}</u></span></li>` : `<li role="option" id="${id}-${i}" aria-selected="false" data-town="${o.town}" data-part="${o.part || ''}" data-name="${esc(o.area || o.street)}">${lang() === 'el' ? esc(o.area || o.street) : esc(o.en || latin(o.area || o.street))}<span class="s">${o.area ? W('hood') + ', ' : ''}${where({ ...o, part: +o.part || 0 })}</span></li>`).join('');
+      list.hidden = !found.length; input.ariaExpanded = String(!!found.length);
+      const only = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
+      msg.textContent = found.length ? '' : W(only ? 'only_town' : 'none');
+      mark(found.length ? 0 : -1);
+    }
+    input.oninput = offer; input.onfocus = () => input.select(); input.onblur = () => { shut(); if (shown()) label(), (msg.textContent = ''); };
+    input.onkeydown = e => {
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !list.hidden) e.preventDefault(), mark((active + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length);
+      else if (e.key === 'Enter' && active >= 0) e.preventDefault(), choose(found[active]);
+      else if (e.key === 'Escape' && !list.hidden) e.preventDefault(), shut();
+    };
+    list.onmousedown = e => e.preventDefault(); // the field keeps the focus, so the list is still there for the click
+    list.onclick = e => { const o = e.target.closest('li'); if (o) choose(found[[...list.children].indexOf(o)]); };
+    label();
+    return { box, msg, label };
+  }
+  return { line, judge, names, box };
+})();

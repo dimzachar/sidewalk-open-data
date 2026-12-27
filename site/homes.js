@@ -8,7 +8,7 @@ const Homes = (() => {
   const MARGIN = 5, LIMITS = [1.5, 1.0], OPEN = 0.01; // as in scripts/build_compare.py: points that are no difference, limits for "narrow", and how much a class may leave open at a limit
   const REACH = 2000, OFF = 100, TRIES = 25; // metres: how far a school may be, how far it may lie from a street, and how many are tried
   const TOUCH = 10, LONG = 150; // metres between two flights of steps that are one place, and how long a street is before a visitor is asked where on it
-  const SIDES = ['a', 'b'], KINDS = ['school', 'health'], SHOWN = 12;
+  const SIDES = ['a', 'b'], KINDS = ['school', 'health'];
   const { towns, text } = JSON.parse(document.getElementById('known').textContent);
 
   const lang = () => document.documentElement.lang, num = (v, d) => { const s = d == null ? String(v) : v.toFixed(d); return lang() === 'el' ? s.replace('.', ',') : s; };
@@ -20,7 +20,7 @@ const Homes = (() => {
   const get = name => (files[name] ||= fetch('/' + name).then(r => { if (!r.ok) throw Error(name); return r.json(); }).catch(e => { delete files[name]; throw e; }));
 
   // ---- the data of a town
-  const line = (d, from = 0) => { const xy = []; for (let i = from, x = 0, y = 0; i < d.length; i += 2) (x += d[i]), (y += d[i + 1]), xy.push([x / 1e6, y / 1e6]); return xy; };
+  const { line, judge } = Pick;
   const ready = {};
   const load = town => (ready[town] ||= Promise.all([get(`homes/${town}.json`), get(`homes/${town}-near.json`), towns[town].names ? get(towns[town].names) : {}]).then(([t, near, names]) => ({
     ...t, near, town,
@@ -29,14 +29,6 @@ const Homes = (() => {
     stairs: near.stairs.map(d => line(d)),
   })).catch(e => { delete ready[town]; throw e; }));
 
-  /** What a width says about a limit: none, narrow, wide, open when its class lies across the limit, or null where nothing is known. */
-  function judge(w, limit) {
-    if (!w) return null;
-    const [figure, least, most] = w;
-    if (figure === 'none') return 'none';
-    if (figure !== 'class') return least < limit ? 'narrow' : 'wide'; // a sidewalk in metres counts by its narrowest point
-    return most !== null && most <= limit ? 'narrow' : least !== null && least >= limit ? 'wide' : 'open';
-  }
   const states = (t, limit) => t.widths.map(w => judge(w, limit));
 
   /** How much of a line lies in the circle around a point, from 0 to 1, as in around-here.js. */
@@ -258,21 +250,18 @@ const Homes = (() => {
     }
   }
 
-  const { plain, sound, words } = Towns, titles = a => Object.values(towns[a].name);
-  const names = Find.names({ get, plain, sound, words });
-  /** One field: a search box as on the map (towns.js), and for a long street where on it. */
+  const names = Pick.names(get, towns);
+  /** One field: the search box of pick.js, and for a long street where on it. */
   function field(k) {
-    const box = document.createElement('div'), id = `home-${k}`; box.id = `pick-${k}`;
-    box.innerHTML = `<label for="${id}">${W(k === 'a' ? 'first' : 'second')}<br><span class="s">${W('field')}</span></label><div class="box"><input id="${id}" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list"><ul id="${id}-list" role="listbox" aria-label="${W(k === 'a' ? 'first' : 'second')}" hidden></ul></div><p class="msg s" role="status"></p><div class="along" hidden><label for="${id}-at">${W('along')}</label><input id="${id}-at" type="range" min="0" step="1"><p class="s"></p></div>`;
-    const input = box.querySelector('input'), list = box.querySelector('ul'), msg = box.querySelector('.msg'), line = box.querySelector('.along'), at = line.querySelector('input');
-    let found = [], active = -1, wait;
-    const shut = () => { list.hidden = true; active = -1; input.ariaExpanded = 'false'; input.removeAttribute('aria-activedescendant'); };
-    const mark = i => {
-      active = i; [...list.children].forEach((e, n) => (e.ariaSelected = String(n === i)));
-      if (i < 0) return input.removeAttribute('aria-activedescendant');
-      input.setAttribute('aria-activedescendant', list.children[i].id); list.children[i].scrollIntoView({ block: 'nearest' });
-    };
-    const label = () => { const o = chosen[k]; input.value = o ? `${called(o)}, ${towns[o.town].name[lang()]}` : ''; };
+    const id = `home-${k}`, first = W(k === 'a' ? 'first' : 'second');
+    const { box, label } = Pick.box({
+      id, label: `${first}<br><span class="s">${W('field')}</span>`, name: first, W, lang, towns, names, areas: true, near: () => chosen[k === 'a' ? 'b' : 'a']?.town ?? null, where: town,
+      shown: () => { const o = chosen[k]; return o ? `${called(o)}, ${towns[o.town].name[lang()]}` : ''; },
+      async choose(o) { chosen[k] = await take(o); label(); where(); update(); },
+    });
+    box.id = `pick-${k}`;
+    box.insertAdjacentHTML('beforeend', `<div class="along" hidden><label for="${id}-at">${W('along')}</label><input id="${id}-at" type="range" min="0" step="1"><p class="s"></p></div>`);
+    const line = box.querySelector('.along'), at = line.querySelector('input'); let wait;
     async function where() {
       const o = chosen[k]; line.hidden = !(o?.points?.length > 1 && o.long > LONG);
       if (line.hidden) return;
@@ -282,33 +271,6 @@ const Homes = (() => {
       const says = best && best.d < 150 ? W('near', { street: called(best.p) }) : W('middle', { n: o.nth + 1, all: o.points.length });
       line.querySelector('p').textContent = says; at.setAttribute('aria-valuetext', says);
     }
-    async function choose(o) {
-      if (o.missing) return location.assign(`${lang() === 'el' ? '/el' : ''}/coverage#${o.missing.id}`);
-      shut(); input.blur(); msg.textContent = W('loading');
-      try { chosen[k] = await take(o); msg.textContent = ''; label(); where(); update(); } catch (e) { msg.textContent = W('not_loaded'); console.error(e); }
-    }
-    async function offer() {
-      const typed = input.value.trim(); shut(); msg.textContent = '';
-      if (typed.length < 2) return;
-      if (!names.ready()) { msg.textContent = W('loading'); try { await names.load(); } catch (e) { console.error(e); msg.textContent = W('not_loaded'); return; } if (input.value.trim() !== typed) return; }
-      const here = chosen[k === 'a' ? 'b' : 'a']?.town ?? null, hits = names.search(typed, here, titles).streets, about = typed.length > 2 ? names.around(typed, here, titles) : [], whole = about.filter(o => o.whole);
-      const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, 3)];
-      const lost = typed.length > 2 && names.missing(typed, !hits.length && !about.length); // a town that is not on the map comes first, because streets are named after it
-      found = [...(lost ? [{ missing: lost }] : []), ...first, ...rest].slice(0, SHOWN);
-      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="${id}-${i}" aria-selected="false" data-missing="${lost.id}">${W('missing', { town: esc(lost.names[+(lang() === 'el')]) })}<span class="s"><u>${W('missing_why')}</u></span></li>` : `<li role="option" id="${id}-${i}" aria-selected="false" data-town="${o.town}" data-part="${o.part || ''}" data-name="${esc(o.area || o.street)}">${lang() === 'el' ? esc(o.area || o.street) : esc(o.en || latin(o.area || o.street))}<span class="s">${o.area ? W('hood') + ', ' : ''}${town({ ...o, part: +o.part || 0 })}</span></li>`).join('');
-      list.hidden = !found.length; input.ariaExpanded = String(!!found.length);
-      const only = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
-      msg.textContent = found.length ? '' : W(only ? 'only_town' : 'none');
-      mark(found.length ? 0 : -1);
-    }
-    input.oninput = offer; input.onfocus = () => input.select(); input.onblur = () => { shut(); if (chosen[k]) label(), (msg.textContent = ''); };
-    input.onkeydown = e => {
-      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !list.hidden) e.preventDefault(), mark((active + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length);
-      else if (e.key === 'Enter' && active >= 0) e.preventDefault(), choose(found[active]);
-      else if (e.key === 'Escape' && !list.hidden) e.preventDefault(), shut();
-    };
-    list.onmousedown = e => e.preventDefault(); // the field keeps the focus, so the list is still there for the click
-    list.onclick = e => { const o = e.target.closest('li'); if (o) choose(found[[...list.children].indexOf(o)]); };
     at.oninput = () => { const o = chosen[k], nth = +at.value; chosen[k] = { ...o, nth, at: o.points[nth] }; where(); clearTimeout(wait); wait = setTimeout(update, 150); };
     label(); where();
     return box;

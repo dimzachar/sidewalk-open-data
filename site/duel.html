@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title><meta name="description" content="__DESCRIPTION__">
+<meta property="og:url" content="__SITE__/duel">__PREVIEW__
+<link rel="stylesheet" href="/vendor/commissioner/commissioner.css">
+<style>
+:root{color-scheme:light dark;__COLOURS__}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0 auto;max-width:760px;padding:24px 22px 60px;background:var(--land);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow-wrap:break-word}
+h1{font-size:32px;line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}h2{font-size:18px;line-height:1.25;font-weight:800;margin:0}h3{font-size:16px;line-height:1.3;font-weight:600;margin:0 0 8px}
+p{margin:0 0 10px}a{color:inherit}.s{color:var(--soft);font-size:14px}li{margin-bottom:8px}ul{padding-left:20px}
+button,input{font:inherit;color:inherit}button{min-height:44px;padding:8px 16px;background:none;border:1px solid var(--ink);cursor:pointer}
+#lang{display:block;margin:0 0 0 auto;border:0;padding:0;text-decoration:underline}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
+.playing .intro{display:none}.playing h1{font-size:18px;margin-bottom:16px}.tool+.folds{margin-top:0}.pick{margin:20px 0}.box{position:relative}.pick label{display:block;font-weight:600;margin-bottom:4px}
+.pick input{width:100%;height:52px;padding:0 12px;background:var(--land);border:2px solid var(--ink);border-radius:0}
+[role=listbox]{position:absolute;z-index:2;top:50px;left:0;right:0;max-height:320px;overflow:auto;margin:0;padding:0;list-style:none;background:var(--land);border:2px solid var(--ink)}
+[role=option]{margin:0;padding:10px 12px;min-height:44px;cursor:pointer;line-height:1.35}[role=option]+[role=option]{border-top:1px solid var(--line)}[role=option][aria-selected=true]{background:var(--sea)}[role=option] .s{display:block;color:inherit}
+.pick .msg{margin:6px 0 0}.say{margin:0 0 16px}.say p{margin:0 0 6px}.say .big{font-size:28px;line-height:1.12;font-weight:800;text-wrap:balance}
+.ring{display:grid;gap:0 20px}.ring.two{grid-template-columns:1fr 1fr}.card{border-top:4px solid var(--ink);padding:10px 0 4px}.card h2 .s{display:block;font-weight:400}.crown{display:block;width:44px;height:30px;margin:0 0 6px;fill:var(--ink)}.crown.no{visibility:hidden}
+.figure{display:block;font-size:52px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;margin-top:8px}.two .figure{font-size:40px}.card p{margin:4px 0}.chart{display:block;width:100%;height:auto;margin-top:8px}.chart path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0}.key i{display:inline-block;width:22px;height:5px;margin-right:8px;vertical-align:middle}
+.rounds{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0;font-variant-numeric:tabular-nums}.rounds :is(th,td){width:27%;padding:10px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}.rounds tr>:first-child{width:46%;padding-right:12px}.rounds td{font-size:20px;font-weight:600}.rounds .won{font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}.rounds .s{display:block}
+.do{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}.do button{flex:1 1 240px}.do .main,.act a{background:var(--ink);color:var(--land);font-weight:600}.do+p{min-height:21px}.act{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.act a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;text-decoration:none}.again{border:0;padding:0;text-decoration:underline;text-align:left}
+.hand{width:100%;height:44px;padding:0 10px;background:var(--land);border:1px solid var(--ink)}
+@media print{button,.pick{display:none!important}}@media(forced-colors:active){.key i,.chart{forced-color-adjust:none}}
+</style></head><body>
+<button id="lang" hidden data-en="__OTHER_EN__" data-el="__OTHER_EL__"></button>
+__CONTENT__<script>
+// scripts/build_duel.py writes the content, in both languages, and site/duel.js plays
+const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
+let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
+b.hidden=false;show(l);
+</script>
+<script type="application/json" id="known">__KNOWN__</script>
+<script src="/latin.js"></script><script src="/find.js"></script><script src="/towns.js"></script><script src="/pick.js"></script><script src="/duel.js" type="module"></script>
+</body></html>

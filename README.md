@@ -252,6 +252,17 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - The way to the nearest school and health service is the shortest one, worked out with `site/route.js`. A stretch is called narrow only when both of its sides are known to be.
 - The two places stand after `#` in the address, which is never sent to the server.
 - `homes/<town>.json` has the widths and `homes/<town>-near.json` what comes from OpenStreetMap, apart because of the terms of some towns.
+- The search box and the reading of the files are in `site/pick.js`, which `/duel` uses too.
+
+## Whose street is worse
+
+`scripts/build_duel.py` writes [`/duel`](https://sidewalk-map.q2wz0v.workers.dev/duel), a game for two: you pick your street and send a link, a friend picks theirs, and the street with the worse sidewalks wins a crown. The winner challenges the next one. `site/duel.js` does the comparing in the browser. A new town needs nothing here.
+
+- The larger share of narrow or missing sidewalks wins. When the two are 5 points apart or less, the larger share without any sidewalk decides, then the metres, where a tenth is no difference. After that it is a draw.
+- A street is what "The whole street" on the map calls one (`site/features/whole-street.js`). At least 100 m and half of its sides must be measured. Unknown sides are left out.
+- Streets of one town always meet. Streets of two towns meet only when both were surveyed in the street, both sources mark missing sidewalks, and neither town's widths mean something of their own. The limit for "narrow" is then one that the classes of both streets split at. Where there is none, only missing sidewalks count.
+- The link holds the streets, so nothing is stored. `/duel/<town>-<level>?a=<street>` is a small static page with a preview for apps: a level such as `80` says that at least 80% of the sidewalks are narrow or missing, which is true of every street that gets it. The town pages do the same for the map, see [Sharing a street](#sharing-a-street).
+- `site/features/dare.js` leads to it from the card of a street.
 
 ## Reading another study
 

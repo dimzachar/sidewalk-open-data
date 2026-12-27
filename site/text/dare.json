@@ -1,0 +1,6 @@
+{
+ "dare.street": {"en": "Challenge a friend: whose street is worse?", "el": "Προκαλέστε έναν φίλο: ποιος δρόμος είναι χειρότερος;"},
+ "dare.intro": {"en": "Send this street to a friend, who picks their own. The one with the worse sidewalks wins the crown.", "el": "Στείλτε αυτόν τον δρόμο σε έναν φίλο, που διαλέγει τον δικό του. Όποιος έχει τα χειρότερα πεζοδρόμια παίρνει το στέμμα."},
+ "dare.go": {"en": "Start the challenge", "el": "Ξεκινήστε την πρόκληση"},
+ "dare.few": {"en": "Too little of this street is measured for a fair game.", "el": "Έχουν μετρηθεί πολύ λίγα σε αυτόν τον δρόμο για δίκαιο παιχνίδι."}
+}
