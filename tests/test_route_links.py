@@ -39,14 +39,14 @@ def test_most_routes_between_measured_streets_are_mostly_known(visit, name):
     assert len(trips) > 100 and len(found) > .9 * len(trips) and sum(s > .5 for s in found) < .5 * len(found)
 
 def test_a_route_says_how_much_is_unknown_and_where_its_streets_come_from(visit):
-    page = ready(visit()); names = sorted({f['properties']['street_name'] for f in rows('serres')}); mostly = 0
-    choose(page, 'serres'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Serres')"); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
-    assert page.inner_text('#wk-links') == TEXT['route.method_links']['en']
+    page = ready(visit(locale='el-GR')); names = sorted({f['properties']['street_name'] for f in rows('serres')}); mostly = 0
+    choose(page, 'serres'); page.wait_for_function("document.getElementById('town').dataset.town === 'serres'"); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
+    assert page.inner_text('#wk-links') == TEXT['route.method_links']['el']
     assert set(page.evaluate("[...document.querySelectorAll('#wk-names option')].map(o => o.value)")) <= set(names)      # a street that only links is no place to start
     page.fill('#wk-from', names[0]); page.press('#wk-from', 'Enter')
     for name in names[1:8]:
-        page.fill('#wk-to', name); page.press('#wk-to', 'Enter'); page.locator('#wk-out').wait_for(); note = page.inner_text('#wk-note'); share = re.search(r'For (\d+)% of the route', note)
-        assert (TEXT['route.mostly_unknown']['en'] in note) == bool(share and int(share[1]) >= 50) or share[1] == '50'
+        page.fill('#wk-to', name); page.press('#wk-to', 'Enter'); page.locator('#wk-out').wait_for(); note = page.inner_text('#wk-note'); share = re.search(r'Για το (\d+)% της διαδρομής', note)
+        assert (TEXT['route.mostly_unknown']['el'] in note) == bool(share and int(share[1]) >= 50) or share[1] == '50'
         mostly += bool(share)
         for a in page.locator('#wk-list a').all(): assert re.fullmatch(r'https://www.openstreetmap.org/way/\d+', a.get_attribute('href'))
     assert mostly and page.locator('#wk-list a').count() and not page.problems

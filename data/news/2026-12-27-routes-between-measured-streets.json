@@ -1,10 +1,11 @@
 {
  "kind": "feature",
  "towns": [
+  "eleousa",
   "orestiada",
   "lamia",
   "serres"
  ],
- "en": "Compare two walking routes in Orestiada, Lamia and Serres. Each route says how much of it is unknown.",
- "el": "Σύγκριση δύο διαδρομών με τα πόδια στην Ορεστιάδα, τη Λαμία και τις Σέρρες. Κάθε διαδρομή λέει πόσο μέρος της είναι άγνωστο."
+ "en": "Compare two walking routes in Eleousa, Orestiada, Lamia and Serres. Each route says how much of it is unknown.",
+ "el": "Σύγκριση δύο διαδρομών με τα πόδια στην Ελεούσα, την Ορεστιάδα, τη Λαμία και τις Σέρρες. Κάθε διαδρομή λέει πόσο μέρος της είναι άγνωστο."
 }

@@ -298,7 +298,7 @@ const Walk = (() => {
       if (!net()) return;
       const s = snap(net(), c);
       if (!s) return say(net().between.length ? 'route.too_far_measured' : 'route.too_far');
-      at[which] = { c, label: () => label || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : T('route.near_unnamed')) };
+      at[which] = { c, label: () => (label && written(label)) || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : T('route.near_unnamed')) };
       $(`wk-${which}`).value = at[which].label();
       marks[which]?.remove();
       marks[which] = L.marker([c[1], c[0]], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'wk-mark', html: which === 'from' ? 'A' : 'B', iconSize: [28, 28] }) }).addTo(map);
@@ -311,7 +311,9 @@ const Walk = (() => {
     function named(which) {
       const q = plain($(`wk-${which}`).value.trim());
       if (q.length < 3 || !net()) return; // start() looks again at what was typed before the streets were there
-      const hit = names.get(q) || [...names].find(([n]) => n.includes(q))?.[1];
+      // a name may be typed in Greek or in Latin letters, in either language of the page
+      const all = [...names], roman = o => plain(latin(o.name));
+      const hit = names.get(q) || all.find(([, o]) => roman(o) === q)?.[1] || all.find(([n, o]) => n.includes(q) || roman(o).includes(q))?.[1];
       if (hit) return set(which, hit.c, hit.name);
       say('route.not_found');
       miss('search');
@@ -408,8 +410,10 @@ const Walk = (() => {
       for (const line of many() ? [thin] : thin) L.polyline(line, {
         renderer: lines, pane: 'route', interactive: false, weight: 2, dashArray: '4 3', className: 'wk-line wk-osm' }).addTo(paths);
       showPaths();
-      $('wk-names').innerHTML = [...names.values()].map(o => o.name).sort((a, b) => a.localeCompare(b, 'el')).map(n => `<option value="${esc(n)}">`).join('');
+      suggest();
     }
+    /** The names offered while one types, as the page writes them. Two that are spelled alike in Latin letters are one. */
+    const suggest = () => ($('wk-names').innerHTML = [...new Set([...names.values()].map(o => written(o.name)))].sort((a, b) => a.localeCompare(b, 'el')).map(n => `<option value="${esc(n)}">`).join(''));
     /** What the panel offers and explains depends on what the town's data holds. */
     function dress() {
       const { ramps, steps, footpaths, between, legend } = net(), put = (i, show, key) => (($(i).hidden = !show), show && key && (($(i).dataset.t = key), ($(i).innerHTML = T(key))));
@@ -453,6 +457,7 @@ const Walk = (() => {
     $('walk').ontoggle = () => ($('walk').open ? start() : (paths.remove(), clear()));
     return {
       relabel() {
+        suggest();
         for (const k of ENDS) if (at[k]) $(`wk-${k}`).value = at[k].label();
         say(said);
         if (routes) draw();
