@@ -1,4 +1,4 @@
-// {"on": ["town"], "view": "plan", "towns": ["agia-paraskevi", "agrinio", "delta", "egaleo", "heraklion", "ilion", "kalamata", "katerini", "keratsini-drapetsona", "maroussi", "messolonghi", "nikaia-rentis", "patras", "penteli", "peristeri", "syros-ermoupoli", "volos"]}
+// {"on": ["town"], "view": "plan", "towns": ["agia-paraskevi", "agrinio", "delta", "egaleo", "glyfada", "heraklion", "ilion", "ioannina", "kalamata", "kallithea", "katerini", "keratsini-drapetsona", "kordelio-evosmos", "maroussi", "messolonghi", "nikaia-rentis", "patras", "penteli", "peristeri", "rhodes", "syros-ermoupoli", "volos"]}
 /* "Narrowest planned streets": streets that the city plan makes under 6 m wide in all, sidewalks included, in the towns with planned widths only.
    The plan says how wide a street should be, so nothing here is about the street as it is today. Corfu town is left out: it has widths
    between property lines, which no plan sets. Agios Nikolaos and Chania have surveys, and lists of their own. */

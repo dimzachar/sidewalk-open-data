@@ -84,5 +84,5 @@ def test_the_start_page_is_left_only_by_choosing(visit):
     assert page.locator('#greece').is_visible()
 
 def test_a_town_that_is_not_on_the_map_is_named_on_the_start_page(visit):
-    page = at_start(visit(town='')); page.fill('#town', 'Glyfada')
-    page.wait_for_function("document.querySelector('#town-list').innerText.includes('Glyfada')"); assert not page.problems
+    page = at_start(visit(town='')); page.fill('#town', 'Karpathos')
+    page.wait_for_function("document.querySelector('#town-list').innerText.includes('Karpathos')"); assert not page.problems

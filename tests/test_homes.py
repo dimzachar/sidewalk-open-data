@@ -58,7 +58,7 @@ def test_typing_choosing_and_moving_along_a_street(visit):
     assert not any('23.7' in u or 'atision' in u or 'agkrati' in u for u in page.asked), page.asked      # neither what was typed nor where it is
     link = page.url; page.wait_for_timeout(400); said = page.locator('.out').inner_text(); page.goto('about:blank'); page.goto(link); page.locator('.row').first.wait_for(); assert page.locator('.out').inner_text() == said
     assert page.evaluate('Object.keys(localStorage)') == []
-    page.fill('#home-a', 'Glyfada'); page.locator('li[data-missing]').wait_for(); page.fill('#home-a', 'qqzzx'); page.wait_for_function("document.querySelector('#pick-a .msg').textContent.startsWith('Nothing found')"); assert not page.problems
+    page.fill('#home-a', 'Karpathos'); page.locator('li[data-missing]').wait_for(); page.fill('#home-a', 'qqzzx'); page.wait_for_function("document.querySelector('#pick-a .msg').textContent.startsWith('Nothing found')"); assert not page.problems
 
 def test_the_same_place_twice_is_not_compared(visit):
     page = visit(); a = code(area('Παγκράτι', 'athens')); page.goto(f'{page.site}homes#a={a}&b={a}'); page.wait_for_function("document.querySelector('.say')?.textContent.includes('same place')"); assert not page.locator('.row').count()
