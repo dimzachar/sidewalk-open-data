@@ -172,8 +172,8 @@
   "el": "Ο κώδικας"
  },
  "legal.terms.code.text": {
-  "en": "The code is [on GitHub]({source}) under the [MIT licence]({source}/blob/master/LICENSE): you may use, change and sell it, if you keep the copyright line. The licence is for the code only, not for the data. Two parts by others have licences of their own: [Leaflet](/vendor/leaflet/LICENSE), which draws the map, and [Commissioner](/vendor/commissioner/OFL.txt), the typeface.",
-  "el": "Ο κώδικας είναι [στο GitHub]({source}) με την [άδεια MIT]({source}/blob/master/LICENSE): μπορείτε να τον χρησιμοποιήσετε, να τον αλλάξετε και να τον πουλήσετε, αν κρατήσετε τη γραμμή των πνευματικών δικαιωμάτων. Η άδεια αφορά μόνο τον κώδικα, όχι τα δεδομένα. Δύο κομμάτια άλλων έχουν δικές τους άδειες: το [Leaflet](/vendor/leaflet/LICENSE), που σχεδιάζει τον χάρτη, και η γραμματοσειρά [Commissioner](/vendor/commissioner/OFL.txt)."
+  "en": "The code is [on GitHub]({source}) under the [MIT licence]({source}/blob/master/LICENSE): you may use, change and sell it, if you keep the copyright line. The licence is for the code only, not for the data. Three parts by others have licences of their own: [Leaflet](/vendor/leaflet/LICENSE), which draws the map, [Commissioner](/vendor/commissioner/OFL.txt), the typeface, and [QR Code Generator](/vendor/qrcode/LICENSE), which makes the code on posters.",
+  "el": "Ο κώδικας είναι [στο GitHub]({source}) με την [άδεια MIT]({source}/blob/master/LICENSE): μπορείτε να τον χρησιμοποιήσετε, να τον αλλάξετε και να τον πουλήσετε, αν κρατήσετε τη γραμμή των πνευματικών δικαιωμάτων. Η άδεια αφορά μόνο τον κώδικα, όχι τα δεδομένα. Τρία κομμάτια άλλων έχουν δικές τους άδειες: το [Leaflet](/vendor/leaflet/LICENSE), που σχεδιάζει τον χάρτη, η γραμματοσειρά [Commissioner](/vendor/commissioner/OFL.txt) και το [QR Code Generator](/vendor/qrcode/LICENSE), που φτιάχνει τον κωδικό στις αφίσες."
  },
  "legal.terms.reports.title": {
   "en": "What you send us",
