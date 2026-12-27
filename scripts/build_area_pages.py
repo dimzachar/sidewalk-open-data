@@ -11,7 +11,7 @@ An address holds the Greek name in Latin letters. Renaming a point in OpenStreet
 import collections, functools, hashlib, html, json, math, multiprocessing, os
 import numpy as np
 from PIL import Image, ImageDraw
-import build_town_pictures as B, kept_pictures
+import build_town_pictures as B, kept_pictures, town_files
 from build_neighbourhoods import AROUND
 from latin import latin, slug
 
@@ -113,7 +113,7 @@ def build(data, page, out, site, T, preview, town_pictures):
     for town, areas in found.items():
         os.makedirs(f'{out}/pictures/{town}', exist_ok=True)
         with open(f'{out}/pictures/{town}/areas.json', 'w', encoding='utf8') as f: json.dump({a['key']: told[town][a['key']] for a in areas}, f, ensure_ascii=False, separators=(',', ':'))
-        views = towns[town]['views']; kind = 'today' if 'walk' in views else 'planned' if 'plan' in views else 'roads'; os.makedirs(f'{out}/{town}', exist_ok=True)
+        kind = town_files.shows(towns[town]); os.makedirs(f'{out}/{town}', exist_ok=True)
         for a in areas:
             x = told[town][a['key']]; name = f"{a['name']['el']}, {T[f'area.{town}']['el']}"; title = T[f'preview.title.{kind}']['el'].replace('{town}', name); picture, text = town_pictures[town], T[f'preview.text.{kind}']['el']
             if 'el' in x: picture, text = {'file': f"pictures/{town}/{a['slug']}-el.png?v={x['el']['v']}", 'alt': f"{name}. {x['el']['say']}"}, x['el']['say']

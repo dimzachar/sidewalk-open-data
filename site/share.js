@@ -66,5 +66,5 @@ const Share = (() => {
     const go = pic.querySelector('#share-send');
     if (go) go.onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') say(T('sharing.not_sent')); });
   }
-  return { hash, link, read, find, offer, embed, button, open };
+  return { hash, link, read, find, offer, embed, drawer, button, open };
 })();
