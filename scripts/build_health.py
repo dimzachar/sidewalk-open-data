@@ -8,10 +8,10 @@ build_site.py leaves the same ones out of the places that "Fix first" counts. Th
 import html
 import build_schools, build_stops as B, town_files
 
-# OpenStreetMap's own name or tags say that this is the practice of one person, or for animals. Read on 2026-12-27
+# OpenStreetMap's own name or tags say that this is the practice of one person, for animals, or no health service at all. Read on 2026-12-27
 PRACTICES = {
     'node/8114213889': 'oncologist, Athens', 'node/12803765380': 'hair clinic of one doctor, Athens', 'way/415761770': 'veterinary, Chalandri',
-    'node/6744083387': 'physiotherapist, Chania', 'way/1575806855': 'paediatrician, Chania', 'node/13473234859': 'ophthalmologist, Elefsina',
+    'node/6744083387': 'physiotherapist, Chania', 'way/1575806855': 'paediatrician, Chania', 'node/13473234859': 'ophthalmologist, Elefsina', 'node/8119006758': 'dermatologist, Ilion', 'node/8808736247': 'beauty salon, Patras',
     'node/13473234863': 'gynaecologist, Elefsina', 'node/13482030557': 'orthopaedic surgeon, Elefsina', 'node/13482030578': 'dermatologist, Elefsina',
     'node/13505924409': 'physiotherapist, Elefsina', 'way/1470055961': 'urologist, Elefsina',
     'node/7874877229': 'internist, Larissa',

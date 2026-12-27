@@ -89,8 +89,9 @@ def gaps(data=DATA, features=FEATURES):
     for name, where in limited(features).items():
         could = [t for t, m in towns.items() if 'view' not in where or where['view'] in m['views']]; without = [t for t in could if t not in where['towns']]
         if without: yield 'feature', name, f'written for {", ".join(where["towns"])} only. Check which of these have what it reads: {", ".join(without)}'
-    for town in walk:      # Agios Nikolaos and Elounda share segments.geojson, which has its places inside
-        if 'file' in towns[town] and not os.path.exists(f'{data}/places/{town}.json'): yield 'places', town, f'run scripts/fetch_town_places.py {town}'
+    for town, m in towns.items():      # for the search by name in every town. Agios Nikolaos and Elounda share segments.geojson, which has its places inside
+        if 'file' in m and not os.path.exists(f'{data}/places/{town}.json'): yield 'places', town, f'run scripts/fetch_town_places.py {town}'
+    for town in walk:
         found = half_read(rows(data, town, towns[town]))
         if found:
             longest = max(found, key=found.get)
