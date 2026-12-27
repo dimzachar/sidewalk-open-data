@@ -266,7 +266,7 @@ map.attributionControl.setPrefix('').addAttribution('© <a href="https://www.ope
 L.control.scale({imperial:false}).addTo(map);
 for(const [n,z] of [['base',300],['roads',400],['names',460]]){map.createPane(n).style.zIndex=z}
 const rb=new Draw.Shapes({pane:'base',padding:.4}).addTo(map),rr=new Draw.Streets({pane:'roads',padding:.4,tolerance:7}).addTo(map),names=new Names({pane:'names',padding:.4}).addTo(map);map.getPane('names').style.pointerEvents='none';
-const off=new Set;let segs=[],sel,opened=new Set,src={},greek={};
+const off=new Set;let segs=[],drawn=[],sel,opened=new Set,src={},greek={};
 const rg=(a,b)=>a==null?null:m(a===b?num(a,2):`${num(a,2)}–${num(b,2)}`);
 let zoom;const zoomer=()=>{zoom?.remove();zoom=L.control.zoom({zoomInTitle:T('zoom.in'),zoomOutTitle:T('zoom.out')}).addTo(map)};zoomer();
 const say=k=>{const e=$('msg');if(k){e.dataset.t=k;e.textContent=T(k)}else{delete e.dataset.t;e.textContent=''}};
@@ -276,13 +276,13 @@ const what=o=>o.rating?'ramp_'+o.rating:o.source=='athens'?o.kind=='ramp'?'ramp_
 const tell=o=>(o.rating?[T('tell.ramp'),T('ramp_rating.'+o.rating)]:o.source=='athens'?o.kind=='ramp'?[T('tell.ramp'),T('ramp_state.'+o.condition),o.turning_space&&T('turning.'+o.turning_space)]:[T('place_kind.'+o.place),T('ramps.'+(o.ramps||'unknown')),T('zebra.'+(o.markings||'unknown'))]:o.kind=='steps'?[T('tell.steps'),o.step_count&&T('tell.count',{n:o.step_count}),o.handrail&&T('handrail.'+o.handrail),o.ramp&&T('ramp.'+o.ramp)]:o.kind=='crossing'?[T('tell.crossing'),T('markings.'+(o.markings||'unclear'))]:[o.kind=='kerb'?T('kerb.'+o.kerb):T('tell.guide_path')]).filter(Boolean).join(', ');
 // lines grow with the zoom
 const thick=z=>Math.max(.55,Math.min(2.2,(z-12.5)/4));
-let acc=[],spots=[];function paint(){const c={};for(const n of ['ink','sea','bld','land','planned','ped',...M[mode].map(k=>k[0]),...M.steps.map(k=>k[0])])c[n]??=css(n);const {ink,land}=c,f=thick(map.getZoom());
- acc.forEach(a=>{const {o}=a,k=keyOf2(o),on=mode=='steps'&&!off.has(k);if(!on){if(a.made)a.l.remove();return}const l=a.l,pt=l instanceof L.CircleMarker,ring=o.kind=='kerb'||o.kind=='ramp';l.addTo(map).setStyle({color:c[k],opacity:1,weight:o.kind=='ramp'?1.8*f:pt?3:o.kind=='steps'||o.source=='athens'&&k!='unknown'?6:2.5,...(pt?{fillColor:k=='w4'?c[k]:land,fillOpacity:ring?0:1,...(o.kind=='ramp'?{radius:2.2*f}:{})}:{})})});
+let acc=[],spots=[],accNear=[];function paint(){const c={};for(const n of ['ink','sea','bld','land','planned','ped',...M[mode].map(k=>k[0]),...M.steps.map(k=>k[0])])c[n]??=css(n);const {ink,land}=c,f=thick(map.getZoom());
+ [...acc,...accNear].forEach(a=>{const {o}=a,k=keyOf2(o),on=mode=='steps'&&!off.has(k);if(!on){if(a.made)a.l.remove();return}const l=a.l,pt=l instanceof L.CircleMarker,ring=o.kind=='kerb'||o.kind=='ramp';l.addTo(map).setStyle({color:c[k],opacity:1,weight:o.kind=='ramp'?1.8*f:pt?3:o.kind=='steps'||o.source=='athens'&&k!='unknown'?6:2.5,...(pt?{fillColor:k=='w4'?c[k]:land,fillOpacity:ring?0:1,...(o.kind=='ramp'?{radius:2.2*f}:{})}:{})})});
  spots.forEach(({m,o})=>{if(mode!='fix'||skip.has(o.kind))return m.remove();m.addTo(map).setStyle({radius:o.kind=='bus_stop'?4:7,color:land,weight:2,fillColor:o.kind=='bus_stop'?c.planned:o.kind=='school'?ink:c.ped,opacity:1,fillOpacity:1})});
  rb.style({water:c.sea,pier:land,buildings:c.bld});
  // three lines for each stretch: the street, and its left and right sidewalk
  const key=new Map(M[mode].flatMap(k=>k[2].map(v=>[v,k[0]]))),at=v=>key.get(v??'?'),halves=sided(),looks=[],look={},as=(n,w,o=1)=>look[n+w+o]||=[c[n],w,o],band=Math.max(9,11/f); // 11 pixels at least, so that a long street can still be made out
- segs.forEach(({p},i)=>{const s=p===sel,two=halves&&(rr.has(i,1)||rr.has(i,2)),v=two?sides(p):[];
+ drawn.forEach(({p},i)=>{const s=p===sel,two=halves&&(rr.has(i,1)||rr.has(i,2)),v=two?sides(p):[];
   if(two)looks.push(s?as('ink',band,.7):opened.has(p)?as('ink',band,.35):null);
   else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',7):off.has(k)||mode=='cond'&&self.Broken?.hides(p)?null:as(k,(k=='unknown'?1.5:4)*(opened.has(p)?2:1)))}
   for(const d of [0,1])looks.push(two&&rr.has(i,d+1)&&!off.has(at(v[d]))&&!(mode=='cond'&&self.Broken?.hides(p,d))?as(at(v[d]),s?3.4:2.3):null)});
@@ -358,15 +358,15 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  greek=Object.fromEntries([...Object.values(src).map(s=>[s.title,s.title_el]),...pw.widths.flatMap(w=>[[w.note,w.note_el],[w.extent,w.extent_el]])]);
  const crete={rows:[],footpaths:[],places:[],crossings:[]}; // filled when Agios Nikolaos or Elounda is opened
  // a stretch and its Leaflet layer. A town has thousands, so ask for l only of the few that need one
- class Stretch{#l;constructor(p){this.p=p}get l(){if(!this.#l){const p=this.p;this.#l=L.polyline(p.xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',opacity:0}).on('click',()=>{show(p);$('card').scrollIntoView()}).bindTooltip(()=>road(p)+(inLatin(p.street_name)&&`<br>${inLatin(p.street_name)}`),{sticky:true})}return this.#l}}
- const sets={};let set=null;
+ class Stretch{#l;constructor(p){this.p=p}get l(){if(!this.#l){const p=this.p;this.#l=L.polyline(p.xy.map(c=>[c[1],c[0]]),{renderer:rr,pane:'roads',opacity:0}).on('click',()=>reach(p)).bindTooltip(()=>road(p)+(inLatin(p.street_name)&&`<br>${inLatin(p.street_name)}`),{sticky:true})}return this.#l}}
+ const sets={},texted=new Set;let set=null;
  // only the town that is open is on the map, and each file is fetched when it is first needed
  const setOf=(a,n)=>town(a).file?town(a).file+(n?'-'+n:''):'';
  const learn=x=>{Object.assign(TEXT,x.text);if(x.html&&!$('about-'+x.about)){$('about-planned').insertAdjacentHTML('beforebegin',x.html);fill($('about-'+x.about));pub()}};
  // the scripts that only towns with a file of their own need come with the first of them
  const scripts={},later=u=>scripts[u]||=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete scripts[u];no(Error(u))};document.head.append(s)});
- const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const u=filesOf(a,n),got={};await Promise.all([...t.file&&sees(a,'walk')?['priority.js','brief.js'].map(later):[],...Object.keys(u).map(async w=>{got[w]=await get(u[w])})]);
-   if(!sets[k]){if(got.text)learn(got.text);if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
+ const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const u=filesOf(a,n),got={};if(texted.has(a))delete u.text;await Promise.all([...t.file&&sees(a,'walk')?['priority.js','brief.js'].map(later):[],...Object.keys(u).map(async w=>{got[w]=await get(u[w])})]);
+   if(!sets[k]){if(got.text)learn(got.text),texted.add(a);if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
     if(!k)settle(got);sets[k]=got.rows}}
   if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
   if(mode=='fix'&&t.file&&!placed[k]){const near=t.places?await get(t.places+'.json'):null;placed[k]=Priority.prepare(sets[k].map(s=>s.p||s),near,{sides:walks,onFoot});dots[k]=dotted(placed[k].spots)}
@@ -375,13 +375,21 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   crete.crossings.push(...access.features.filter(f=>f.properties.kind=='crossing'&&f.geometry.type=='Point').map(f=>f.geometry.coordinates));marked['']=marks(access.features);
   dots['']=dotted(places);
   setTimeout(async()=>{try{rb.put(await get('base.json'));paint()}catch(e){fault(e,'loading the map')}},0)}; // the buildings are a backdrop, so the streets go first
- const swap=k=>{if(k===set)return;set=k;segs=sets[k]=sets[k][0]?.p?sets[k]:sets[k].map(p=>new Stretch(p));rr.put(segs);names.put(segs,rr._plan);ownMarks()};
+ const made=k=>sets[k]=sets[k][0]?.p?sets[k]:sets[k].map(p=>new Stretch(p)),swap=k=>{if(k===set)return;set=k;segs=made(k);laid=null;beside()};
+ // A walking route may go on into other districts than the open one. Their streets are drawn too, once they are there, but nothing counts or lists them
+ let needs={parts:[]},laid=null;const others=()=>needs.town===area?needs.parts.filter(n=>n!==part):[],
+  beside=()=>{const near=others().map(n=>setOf(area,n)).filter(k=>sets[k]&&(mode!='steps'||marked[k])&&(mode!='fix'||placed[k])),now=[set,...near].join();ownMarks(near);if(now===laid)return;laid=now;drawn=near.length?[...segs,...near.flatMap(made)]:segs;rr.put(drawn);names.put(drawn,rr._plan)},
+  // gives false when some of them did not load
+  passes=async parts=>{needs={town:area,parts};const was=laid;beside();if(was!==laid)paint();const a=area,m=mode,all=others();
+   const done=await Promise.all(all.map(n=>open(a,n).then(()=>1,e=>{fault(e,'loading a district of a route')})));if(all.length&&a===area&&m===mode&&needs.parts===parts){beside();paint()}return done.every(Boolean)};
+ // a street that was pressed on the map or in the list of a route. One of another district opens that district first, and the map stays where it is
+ const reach=async p=>{if(town(p.settlement).parts&&p.district!==part){if(!await go(p.settlement,1,p.district))return;if(!location.hash.includes('/'))history.replaceState(null,'',`#${area}-${part}`)}const s=segs.find(s=>s.p.id===p.id);if(s){show(s.p);$('card').scrollIntoView()}};
  const placed={},dots={},dotted=a=>a.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'});m.bindTooltip(()=>esc(place(o.name)));return{m,o}});
- const ownMarks=()=>{const near=dots[set]||[];if(near!==spots){for(const {m} of spots)m.remove();spots=near}const now=marked[set]||[];if(now===acc)return;for(const a of acc)if(a.made)a.l.remove();acc=now};
+ const ownMarks=(more=[])=>{const near=[set,...more].flatMap(k=>dots[k]||[]);for(const o of spots)if(!near.includes(o))o.m.remove();spots=near;const old=[...acc,...accNear];acc=marked[set]||[];accNear=more.flatMap(k=>marked[k]||[]);const now=new Set([...acc,...accNear]);for(const a of old)if(a.made&&!now.has(a))a.l.remove()};
  // the crossings, steps and ramps, each with a layer made when it is first shown
  const marks=F=>F.map(({properties:o,geometry:g})=>({o,made:null,get l(){return this.made||=mark(o,g)}}));
  const mark=(o,g)=>{const st={renderer:rr,pane:'roads'},l=(g.type=='Point'?L.circleMarker([g.coordinates[1],g.coordinates[0]],{...st,radius:o.kind=='kerb'?9:o.kind=='ramp'?4:5}):L.polyline(L.GeoJSON.coordsToLatLngs(g.coordinates,g.type=='LineString'?0:1),{...st,lineCap:'butt'}));
-  l.bindTooltip(()=>tell(o),{sticky:true});l.on('click',()=>{const s=segs.find(s=>s.p.id===o.stretches[0]);if(s){show(s.p);$('card').scrollIntoView()}});return l};
+  l.bindTooltip(()=>tell(o),{sticky:true});l.on('click',()=>{const s=drawn.find(s=>s.p.id===o.stretches[0]);if(s)reach(s.p)});return l};
  const marked={};
  const len=a=>a.reduce((s,p)=>s+p.length_m,0);let here=[];const km=f=>len(here.filter(f))/1000;
  const head=()=>{here=segs.map(s=>s.p).filter(p=>p.settlement===area);
@@ -418,7 +426,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   $('gaps').querySelectorAll('.rk').forEach(b=>b.onclick=()=>{show(nar.filter(p=>p.street_name===b.dataset.n).sort((a,b)=>b.plan_gap_min_m-a.plan_gap_min_m)[0],1);$('card').scrollIntoView()});
   if($('moregaps'))$('moregaps').onclick=()=>{allGaps=!allGaps;gaps()}};
  for(const k in WHY)$('r-'+k).onclick=e=>{skip.has(k)?skip.delete(k):skip.add(k);e.currentTarget.setAttribute('aria-pressed',!skip.has(k));if(area){rank();if(sel)show(sel)}};
- const view=async(m,chosen)=>{if(set===null||m==mode&&!chosen)return;const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]||m=='fix'&&town(area).file&&!placed[set]){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,m=='fix'?'loading places':'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded');return false}return}if(mode!=m||set!=at)return;say('')}ownMarks();off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();problems.view(m,chosen);if(sel)show(sel);else paint();return true};
+ const view=async(m,chosen)=>{if(set===null||m==mode&&!chosen)return;const was=mode;mode=m;if(m=='steps'&&town(area).access&&!marked[set]||m=='fix'&&town(area).file&&!placed[set]){const at=set;say('loading');try{await open(area,part)}catch(e){fault(e,m=='fix'?'loading places':'loading crossings');if(mode==m&&set==at){mode=was;say('not_loaded');return false}return}if(mode!=m||set!=at)return;say('')}passes(needs.parts);off.clear();for(const n in M)$('m-'+n).setAttribute('aria-pressed',n==m);keys();rank();gaps();problems.view(m,chosen);if(sel)show(sel);else paint();return true};
  for(const m in M)$('m-'+m).onclick=()=>view(m,1);
  const tools={T,num,esc,spell,nice,cross,road,place,outline:good,top:rows=>order(rows,new Set).R},brief=()=>{const t=town(area),drawn=outlined({settlement:area});return Brief.town({...tools,sides:walks,area,part,drawn,narrow:NARROW[t.walk_classes],classes:widths(area),mark:`survey.${t.surveyed}.${t.views.includes('obstacles')?'blocks':t.walk_classes}`,source:blocks(t)||`<a href="${esc(t.layer)}">${T('edges.source')}</a>`},here.filter(walked))};
  // every town with sidewalk widths has a summary: two have the longer one of summary.js
@@ -472,7 +480,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  for(const [k,e] of ofKind('near-'))e.ontoggle=()=>{if(e.open)ramps();else rampPanel?.then(x=>x.clear(k)).catch(()=>{})};
  // the walking routes: their script, texts and form are fetched when a visitor first opens them. After that the panel follows the fold-out by itself
  let walk,walking,way;$('walk').ontoggle=()=>{if(walk||!$('walk').open)return;$('wk-load').textContent=T('loading');walking||=(async()=>{const[x]=await Promise.all([get('later-walk.json'),script('route.js')]);Object.assign(TEXT,x.text);$('wk-load').outerHTML=x.html;fill($('walk'));
-  walk=Walk.panel({map,miss:kind=>script('misses.js').then(()=>Misses.count(kind,area)).catch(()=>{}),roads,town:area,part:()=>part,way,esc,spell,written,plain:nm,fault,T,open:async p=>{const at=()=>segs.find(s=>s.p.id===p.id)?.p;if(at()||await go(p.settlement,1,p.district)){show(at());$('card').scrollIntoView()}}});if($('walk').open)$('walk').ontoggle()})().catch(e=>{walking=null;fault(e,'loading the walking routes');$('wk-load').textContent=T('not_loaded')})};
+  walk=Walk.panel({map,miss:kind=>script('misses.js').then(()=>Misses.count(kind,area)).catch(()=>{}),roads,town:area,part:()=>part,way,passes,esc,spell,written,plain:nm,fault,T,open:reach});if($('walk').open)$('walk').ontoggle()})().catch(e=>{walking=null;fault(e,'loading the walking routes');$('wk-load').textContent=T('not_loaded')})};
  const findLists=()=>fetching||=(async()=>{const[t]=await Promise.all([get('lists.json'),script('finds.js')]);Object.assign(TEXT,t);await Promise.all(folds.map(e=>script(e.id.slice(5)+'.js')));
   finds=Finds.panel({map,T,num,spell,nice,sides:newest,onFoot,thick,open:goTo});if(listed)finds.town(...listed)})().catch(x=>{fetching=null;throw x});
  for(const e of folds)e.addEventListener('toggle',()=>{if(!finds&&e.open)findLists().catch(x=>{fault(x,'loading the lists');if(e.open)e.lastElementChild.textContent=T('not_loaded')})});

@@ -364,6 +364,8 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
   - Lamia's lines come from a drawing and stop short of the junctions. Each end is led to the nearest junction within 30 m.
 - No route is called safe, step-free or wheelchair accessible, because clear passage, kerb heights and slope are not measured. The page gives the share of the route that no source describes.
 
+**A route through several districts.** Athens is loaded one district at a time. When a route leaves the open one, the page also fetches and draws the streets of the districts that the two routes go through, at most 105 KB each, and no others. The headline, the lists and the colour key still count only the open district. Pressing a street of another one opens that district. In `site/index.html`, `segs` holds the open district and `drawn` everything on the map.
+
 **A walk to a school.** The routes also offer the 12 schools nearest to the start, in a straight line, that the mapped streets lead to. `scripts/build_to_school.py` writes them with every build to `<town>-schools.json`, from the same places as `/schools`, so a new town needs nothing for it.
 
 - Nobody recorded where a school's gate is. The route ends on the nearest street that it can reach, and the page says so.
