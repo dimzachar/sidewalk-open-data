@@ -11,7 +11,7 @@ const MARGIN = 5, TENTH = 0.1; // points that are no difference, as on /homes an
 const HALF = 0.5, SURE = 100; // the share and the metres of a street's sides that must be measured
 const LIMITS = [1.5, 1.0], OPEN = 0.01; // as in homes.js: limits for "narrow" when two towns meet, and how much a class may leave open at one
 const MISSING = 0; // the limit when only missing sidewalks count
-const FOUND = 300; // metres: how far the street may have moved from where a link says it is
+const FOUND = 300, HERE = 1.5; // metres: how far the street may have moved from where a link says it is, and how near its own middle must be to be sure of it
 
 const lang = () => document.documentElement.lang, num = (v, d) => { const s = d == null ? String(v) : v.toFixed(d); return lang() === 'el' ? s.replace('.', ',') : s; };
 const W = (key, v = {}) => text[key][lang()].replace(/\{(\w+)\}/g, (_, k) => v[k]);
@@ -29,6 +29,12 @@ const load = town => (ready[town] ||= Promise.all([get(`homes/${town}.json`), to
 })).catch(e => { delete ready[town]; throw e; }));
 
 const middle = xy => { const [a, b] = xy.length > 2 ? [xy[(xy.length - 1) >> 1], xy[((xy.length - 1) >> 1) + 1]] : xy; return [0, 1].map(i => +((a[i] + b[i]) / 2).toFixed(5)); };
+/** Halfway along a line, which is where the card of a street on the map says that it is (Summary.middle). */
+const halfway = xy => {
+  const long = xy.slice(1).map((c, i) => Find.away(c, [xy[i]])); let left = long.reduce((s, m) => s + m, 0) / 2, i = 0;
+  while (i < long.length - 1 && left > long[i]) left -= long[i++];
+  const k = long[i] ? left / long[i] : 0; return [0, 1].map(j => xy[i][j] + k * (xy[i + 1][j] - xy[i][j]));
+};
 const tools = t => ({ onFoot: p => p.foot, sides: p => p.sides.map(w => (!w ? null : t.widths[w][0] === 'none' ? 'none' : String(w))) });
 
 /** All streets of a town that share a name, the longest first. Each is {t, town, name, part, parts, rows, long, at}. */
@@ -48,8 +54,10 @@ async function read(said) {
   const [town, lat, lon] = (said || '').split(','), at = [+lon, +lat];
   if (!towns[town] || !lat || !at.every(Number.isFinite)) return null;
   if (!towns[town].how) return { town, unmeasured: true };
-  const t = await load(town); let best = null, d = FOUND;
+  const t = await load(town); let best = null, d = FOUND, sure = HERE;
   for (const p of t.rows) if (p.street_name && Math.abs(p.xy[0][1] - at[1]) < 0.05) { const m = Find.away(at, p.xy); if (m < d) (best = p), (d = m); }
+  // where another street crosses at that very point, the one whose middle it is was meant
+  for (const p of t.rows) if (p.street_name && Math.abs(p.xy[0][1] - at[1]) < 0.05 && Find.away(at, p.xy) < HERE) for (const c of [middle(p.xy), halfway(p.xy)]) { const m = Find.away(at, [c]); if (m < sure) (best = p), (sure = m); }
   return best && streets(t, best.street_name).find(o => o.rows.includes(best));
 }
 
