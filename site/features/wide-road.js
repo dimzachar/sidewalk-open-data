@@ -4,6 +4,7 @@
    - A stretch counts only when the source gives the road and both sides. Larissa gives both widths of some streets without saying which side has which: the wider one decides.
    - Chania gives the narrowest and the widest point of a sidewalk. The narrowest counts, as in the colours of the map.
    The figures for all of Athens are in the text wide-road.town, because the page has one district at a time. tests/test_wide_road.py checks them. */
+import { city, choice } from '../city.js';
 import { inClass } from './whole-street.js';
 
 const WIDE = 8, THIN = ['none', '<1.0'], THIN_METRES = [...THIN, '<0.8', '0.8-1.5', '1.0-1.5'], FIRST = 12, MOST = 60;
@@ -20,26 +21,33 @@ function find({ town, rows, sides, onFoot }) {
   return { read, found, streets: [...by].map(([name, on]) => ({ name, on, m: metres(on) })).sort((a, b) => b.m - a.m || a.name.localeCompare(b.name, 'el')) };
 }
 
+/** A street with what its row says: where the list opens it, and the narrowest road, the widest road and the metres without any sidewalk. */
+const figures = ({ name, on, m }, sides) => {
+  const w = on.map(p => p.survey_road_width_m);
+  return { name, m, p: longest(on), figures: [Math.min(...w), Math.max(...w), metres(on.filter(p => known(p, sides).every(c => c === 'none')))] };
+};
+
 export default {
   count: app => find(app).streets.length,
   problem(box, app) {
     const { town, part, sides, open, map, marks, thick, keep, T, num, spell } = app;
-    if (place !== (place = `${town} ${part}`)) all = false;
-    const { read, found, streets } = find(app), km = r => num(metres(r) / 1000, 1), m = v => T('m', { w: num(Math.round(v)) }), shown = streets.slice(0, all ? MOST : FIRST), athens = town === 'athens', figures = { km: km(found), all: km(read) };
+    const athens = town === 'athens', whole = athens && city('wide-road');
+    if (place !== (place = whole ? town : `${town} ${part}`)) all = false;
+    const { read, found, streets: here } = find(app), streets = whole || here.map(o => figures(o, sides)), km = r => num(metres(r) / 1000, 1), m = v => T('m', { w: num(Math.round(v)) }), shown = streets.slice(0, all ? MOST : FIRST), sums = { km: km(found), all: km(read) };
 
-    const row = ({ name, on, m: long }, i) => {
-      const w = on.map(p => p.survey_road_width_m), least = Math.min(...w), most = Math.max(...w), bare = metres(on.filter(p => known(p, sides).every(c => c === 'none')));
-      const text = T('wide-road.row', { w: least === most ? num(least) : `${num(least)}–${num(most)}` }) + (bare ? `<br><span class="s">${T('wide-road.bare', { n: num(Math.round(bare)) })}</span>` : '');
+    const row = ({ name, places, figures: [least, most, bare], m: long }, i) => {
+      const text = T('wide-road.row', { w: least === most ? num(least) : `${num(least)}–${num(most)}` }) + (bare ? `<br><span class="s">${T('wide-road.bare', { n: num(Math.round(bare)) })}</span>` : '') + (places ? `<br><span class="s">${T('city.in', { n: places })}</span>` : '');
       return `<button class="go rk"><span>${i + 1}</span><span><b>${spell(name)}</b><br>${text}</span><span>${m(long)}</span></button>`;
     };
     const more = streets.length <= FIRST ? '' : all ? T('rank.first') : streets.length > MOST ? T('rank.more', { n: MOST, all: streets.length }) : T('rank.all', { n: streets.length });
-    box.innerHTML = `<p>${athens ? T('wide-road.intro') : T('wide-road.intro_metres')}</p><p><i class="find-key"></i>${athens ? `${T('wide-road.count', figures)} ${T('wide-road.town')}` : T('wide-road.count_town', figures)}</p>`
+    box.innerHTML = `<p>${athens ? T('wide-road.intro') : T('wide-road.intro_metres')}</p><p><i class="find-key"></i>${athens ? `${T('wide-road.count', sums)} ${T('wide-road.town')}` : T('wide-road.count_town', sums)}</p>${whole ? `<p class="s">${T('city.map')}</p>` : ''}`
       + shown.map(row).join('') + (more ? `<button class="more">${more}</button>` : '')
       + (athens ? ['wide-road.width', 'wide-road.unknown'] : [...(town === 'chania' ? ['wide-road.points'] : []), 'wide-road.width_metres', 'wide-road.unknown_metres']).map(k => `<p class="s">${T(k)}</p>`).join('');
-    box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(longest(shown[i].on), 1)));
+    box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(shown[i].p, 1)));
     const button = box.querySelector('.more');
     if (button) button.onclick = () => { all = !all; marks.clearLayers(); this.problem(box, app); box.querySelector('.more').focus(); };
-    if (button && all) keep(button, streets.length, 'wide-road', () => streets.map((o, i) => ({ name: o.name, p: longest(o.on), html: row(o, i) })));
+    if (button && all) keep(button, streets.length, 'wide-road', () => streets.map((o, i) => ({ name: o.name, p: o.p, html: row(o, i) })), whole);
+    if (athens) choice(box, 'wide-road', app, () => { marks.clearLayers(); this.problem(box, app); });
 
     // the streets are shaded from below, so that the colours of the sidewalks stay as they are
     if (!map.getPane('wide-road')) {
