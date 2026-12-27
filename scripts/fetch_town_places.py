@@ -1,4 +1,4 @@
-"""Fetch the schools, health services and bus stops near a town's streets from OpenStreetMap, for the view "Fix first".
+"""Fetch the schools, health services and bus stops near a town's streets from OpenStreetMap, for the view "Fix first" and the search by name.
 
 Usage : python scripts/fetch_town_places.py <town> [<town> ...]     (writes data/places/<town>.json; run it again for newer places)
 
@@ -11,7 +11,9 @@ health      amenity=hospital, clinic or nursing_home, healthcare=hospital, clini
             Add the ones of one doctor to PRACTICES in build_health.py: the site then leaves them out, and they stay in the file
 bus_stop    highway=bus_stop or amenity=bus_station
 
-Only places within 150 m of a stretch with a sidewalk width are kept. A school drawn as an area keeps its outline, because the distance is to its edge.
+Only places within 150 m of a stretch with a sidewalk width are kept. A town without any, such as one with planned widths only, has no such view. Its schools
+and health services are then for the search alone (build_places.py), so all its streets count and bus stops are left out.
+A school drawn as an area keeps its outline, because the distance is to its edge.
 Extracts are kept for a day in the temporary folder, so that a run that stops can go on.
 """
 import datetime, json, os, subprocess, sys, tempfile, time, xml.etree.ElementTree as ET
@@ -72,15 +74,17 @@ def shape_of(parts):
     return Polygon(LineString([c for p in parts for c in p]).convex_hull) if sum(map(len, parts)) > 2 else Point(parts[0][0])
 
 def town_places(town, cache):
-    with open(f'{DATA}/{town}.geojson', encoding='utf8') as f: lines = [x['geometry']['coordinates'] for x in json.load(f)['features'] if judged(x['properties'])]
+    with open(f'{DATA}/{town}.geojson', encoding='utf8') as f: streets = json.load(f)['features']
+    walked = [x for x in streets if judged(x['properties'])]; lines = [x['geometry']['coordinates'] for x in walked or streets]
     squares = {(int((x + dx) / TILE), int((y + dy) / TILE)) for l in lines for x, y in l for dx in (-.0018, .0018) for dy in (-.0014, .0014)}      # 150 m and a little more
     with ThreadPoolExecutor(2) as pool: files = [f for got in pool.map(lambda s: extract(cache, f'{s[0]}_{s[1]}', s[0] * TILE, s[1] * TILE, (s[0] + 1) * TILE, (s[1] + 1) * TILE), sorted(squares)) for f in got]
     found = {}
     for f in files: found.update(read(f))
-    streets = STRtree([transform(LineString(l), to_m, interleaved=False) for l in lines]); out = []
+    near = STRtree([transform(LineString(l), to_m, interleaved=False) for l in lines]); out = []
     for i, (tags, parts) in sorted(found.items()):
+        if not walked and kind(tags) == 'bus_stop': continue
         g = shape_of(parts)
-        if g.is_empty or not len(streets.query(g, 'dwithin', NEAR)): continue
+        if g.is_empty or not len(near.query(g, 'dwithin', NEAR)): continue
         p = {'kind': kind(tags), 'name': tags.get('name'), 'osm': i, 'xy': [round(v, 6) for v in to_ll(*g.representative_point().coords[0])]}
         if g.geom_type == 'Polygon': p['outline'] = [[round(v, 5) for v in to_ll(*c)] for c in g.simplify(3).exterior.coords]
         out.append(p)

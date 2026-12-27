@@ -100,7 +100,8 @@ def test_the_practice_of_one_doctor_is_left_out_and_nothing_else():
         data, page = load(f'places/{n}.json'), json.loads((ROOT / f"_site/{TOWNS[n]['places']}.json").read_text(encoding='utf8'))
         gone = [o for o in data['places'] if o not in page['places']]; left |= {o['osm'] for o in gone}
         assert page['read_on'] == data['read_on'] and len(page['places']) + len(gone) == len(data['places'])
-    assert left == set(build_health.PRACTICES)
+    others = {o['osm'] for f in (ROOT / 'data/places').glob('*.json') if f.stem not in WALKED for o in load(f'places/{f.name}')['places']}      # for the search alone, see test_places.py
+    assert left == set(build_health.PRACTICES) - others
 
 def test_the_view_works_without_places(visit):
     page = ready(visit()); page.evaluate('delete TOWNS.lamia.places'); opened(page, 'lamia')

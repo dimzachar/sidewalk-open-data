@@ -46,7 +46,7 @@ def gaps(data):
 
 def test_each_gap_is_named_with_its_size(data):
     found = {(kind, where): what for kind, where, what in gaps(data)}
-    assert set(found) == {('feature', 'routes'), ('feature', 'some'), ('places', 'alpha'), ('unread side', 'alpha'), ('source', 'picture')}
+    assert set(found) == {('feature', 'routes'), ('feature', 'some'), ('places', 'alpha'), ('places', 'gamma'), ('unread side', 'alpha'), ('source', 'picture')}
     assert found['feature', 'routes'].startswith('1 of 2 towns') and found['feature', 'routes'].endswith('Not yet: beta')
     assert found['feature', 'some'].startswith('written for alpha only') and found['feature', 'some'].endswith(': beta')  # gamma has no such view
     assert '1 street(s)' in found['unread side', 'alpha'] and 'Long, 350 m' in found['unread side', 'alpha']  # the planned width does not count as read
@@ -57,7 +57,7 @@ def test_a_closed_gap_is_gone(data):
     town = data / 'towns' / 'beta.json'
     town.write_text(town.read_text().replace('"tools": []', '"tools": ["routes"]'))
     (data / 'features' / 'some.js').unlink()
-    (data / 'places' / 'alpha.json').write_text('[]')
+    for town in ('alpha', 'gamma'): (data / 'places' / f'{town}.json').write_text('[]')
     assert {kind for kind, _, _ in gaps(data)} == {'unread side', 'source'}
 
 
