@@ -18,5 +18,25 @@
   "wide-road.unknown": {
     "en": "A street is left out when its road or one of its sides could not be read, so there may be more. The class is the mean total width of the sidewalk, not clear passage. The list has only streets with a name.",
     "el": "Ένας δρόμος δεν περιλαμβάνεται όταν δεν διαβάστηκε το οδόστρωμα ή μία από τις πλευρές του, άρα ίσως υπάρχουν κι άλλοι. Η κατηγορία είναι το μέσο συνολικό πλάτος του πεζοδρομίου, όχι η ελεύθερη ζώνη όδευσης. Η λίστα έχει μόνο δρόμους με όνομα."
+  },
+  "wide-road.intro_metres": {
+    "en": "On these streets the road is at least 8 m wide, and the sidewalk on each side is under 1.5 m or missing. The number is how many metres of the street are like that.",
+    "el": "Σε αυτούς τους δρόμους το οδόστρωμα έχει πλάτος τουλάχιστον 8 μ., και το πεζοδρόμιο σε κάθε πλευρά είναι κάτω από 1,5 μ. ή λείπει. Ο αριθμός λέει σε πόσα μέτρα του δρόμου συμβαίνει αυτό."
+  },
+  "wide-road.count_town": {
+    "en": "marks them on the map. In all: <b>{km} km</b>, of {all} km of streets with a road this wide and a known width on both sides.",
+    "el": "τους δείχνει στον χάρτη. Συνολικά: <b>{km} χλμ.</b>, από {all} χλμ. δρόμων με τόσο φαρδύ οδόστρωμα και γνωστό πλάτος και στις δύο πλευρές."
+  },
+  "wide-road.points": {
+    "en": "A sidewalk counts here by its narrowest point, as in the colours of the map. Elsewhere on the same street it can be wider.",
+    "el": "Ένα πεζοδρόμιο μετρά εδώ με το στενότερο σημείο του, όπως και στα χρώματα του χάρτη. Αλλού στον ίδιο δρόμο μπορεί να είναι πιο φαρδύ."
+  },
+  "wide-road.width_metres": {
+    "en": "The road is the width that the source gives, with any parked cars in it. This list does not say that a sidewalk can be widened: that needs a study of the street.",
+    "el": "Το οδόστρωμα είναι το πλάτος που δίνει η πηγή, μαζί με όσα αυτοκίνητα σταθμεύουν. Η λίστα δεν λέει ότι ένα πεζοδρόμιο μπορεί να διαπλατυνθεί: αυτό θέλει μελέτη του δρόμου."
+  },
+  "wide-road.unknown_metres": {
+    "en": "A street is left out when the width of its road or of one of its sides is unknown, so there may be more. The width is that of the whole sidewalk, not clear passage. The list has only streets with a name.",
+    "el": "Ένας δρόμος δεν περιλαμβάνεται όταν δεν είναι γνωστό το πλάτος του οδοστρώματος ή μίας από τις πλευρές του, άρα ίσως υπάρχουν κι άλλοι. Το πλάτος είναι όλου του πεζοδρομίου, όχι η ελεύθερη ζώνη όδευσης. Η λίστα έχει μόνο δρόμους με όνομα."
   }
 }
