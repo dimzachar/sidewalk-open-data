@@ -17,6 +17,7 @@ export default defineConfig({
 				"/mcp",
 				"!/data/*",
 				"!/streets/*",
+				"!/el/*",
 				"!/vendor/*",
 				"!/features/*",
 				"!/pictures/*",

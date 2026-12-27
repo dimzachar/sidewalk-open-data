@@ -1,6 +1,6 @@
 {
  "list.link": {"en": "Read the streets as text, without the map", "el": "Οι δρόμοι ως κείμενο, χωρίς τον χάρτη"},
- "list.title": {"en": "Streets and their widths as text", "el": "Οι δρόμοι και τα πλάτη τους ως κείμενο"},
+ "list.title": {"en": "Sidewalk and street widths by town, as text", "el": "Πλάτη πεζοδρομίων και δρόμων ανά πόλη, ως κείμενο"},
  "list.lead": {"en": "The widths of the map, in tables that a screen reader can read. Choose a town.", "el": "Τα πλάτη του χάρτη, σε πίνακες που διαβάζει ένας αναγνώστης οθόνης. Διαλέξτε πόλη."},
  "list.today": {"en": "Towns with widths of today", "el": "Πόλεις με σημερινά πλάτη"},
  "list.planned_only": {"en": "Towns with planned widths only", "el": "Πόλεις μόνο με προβλεπόμενα πλάτη"},
@@ -8,8 +8,6 @@
  "list.size_unnamed": {"en": "{km} km of streets", "el": "Μήκος δρόμων {km} χλμ."},
  "list.all": {"en": "All towns", "el": "Όλες οι πόλεις"},
  "list.on_map": {"en": "{town} on the map", "el": "Στον χάρτη: {town}"},
- "list.town": {"en": "{town}: streets and their widths", "el": "{town}: οι δρόμοι και τα πλάτη τους"},
- "list.about": {"en": "Street by street, what the sources say about the widths of roads and sidewalks in {town}, and what is unknown.", "el": "{town}, δρόμο προς δρόμο: τι λένε οι πηγές για το πλάτος οδοστρώματος και πεζοδρομίων, και τι είναι άγνωστο."},
  "list.choose": {"en": "The streets, in alphabetical order", "el": "Οι δρόμοι, με αλφαβητική σειρά"},
  "list.range": {"en": "{first} to {last}", "el": "{first} έως {last}"},
  "list.unnamed": {"en": "Streets without a name in the data", "el": "Δρόμοι χωρίς όνομα στα δεδομένα"},

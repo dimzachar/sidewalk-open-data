@@ -12,9 +12,9 @@ Why a town is missing comes from "status" in data/inventory/, in plain words. Th
 """
 import html, json, os, re, unicodedata
 import page_folds, town_files
+from address import SITE
 from page_folds import fold, folds
 
-SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 HAVE = ('sidewalk', 'road', 'street', 'planned')      # a municipality stands under the first that it has
 REASONS = {'found': ('ready', 'planned only', 'to open'), 'picture': ('picture',), 'terms': ('official data found, reuse not allowed',),
            'totals': ('summary only',), 'closed': ('unreachable',), 'nothing': ('nothing found',)}

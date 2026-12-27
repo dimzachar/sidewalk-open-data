@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-t="title"></title>
-<meta name="description" data-t-content="description">
+<title data-t="search.title"></title>
+<meta name="description" data-t-content="search.description">
 <script>
 // Starts fetching the town at once, while the rest of the page is still on its way. scripts/build_site.py puts the towns here.
 // LINK is the town in the address, or else the one this browser opened last. With neither, the page starts on the map of Greece.
@@ -204,11 +204,12 @@ addEventListener('error',e=>e.target.rel=='stylesheet'&&e.target.media=='print'|
 const TEXT=__TEXT__;
 let lang=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en',relabel=()=>{};
 try{const l=localStorage.getItem('lang');if(l=='el'||l=='en')lang=l}catch{}
+if(document.documentElement.lang=='el')lang='el'; // the address /el is this page in Greek, also for a search engine
 const num=(v,d)=>{const s=d==null?String(v):v.toFixed(d);return lang=='el'?s.replace('.',','):s};
 const T=(key,v={})=>{const t=TEXT[key];if(!t){fault('no text for '+key,'text');return key.slice(key.indexOf('.')+1)}return t[lang].replace(/\{(\w+)\}/g,(_,k)=>typeof v[k]=='number'?num(v[k]):v[k])};
 const fill=at=>{for(const e of at.querySelectorAll('[data-t]'))e.innerHTML=T(e.dataset.t);
  for(const a of ['aria-label','placeholder','content'])for(const e of at.querySelectorAll(`[data-t-${a}]`))e.setAttribute(a,T(e.getAttribute('data-t-'+a)))},label=()=>{document.documentElement.lang=lang;document.getElementById('lang').lang=lang=='el'?'en':'el';fill(document)};label();
-document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{localStorage.setItem('lang',lang)}catch{}label();relabel()};
+document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{localStorage.setItem('lang',lang)}catch{}if(location.pathname=='/el')return location.assign('/'+location.hash);label();relabel()};
 </script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="data.js"></script>

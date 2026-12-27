@@ -9,9 +9,9 @@ en, el   one or two short sentences for visitors, with the same figures in both 
 """
 import datetime, email.utils, html, json, os, re, sys
 import page_folds, town_files
+from address import SITE
 from page_folds import fold
 
-SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 KINDS = ('feature', 'town')
 FIRST = 5      # so many of the newest are open to read. The others wait in folds, by day and kind
 MONTHS = {'en': 'January February March April May June July August September October November December'.split(),

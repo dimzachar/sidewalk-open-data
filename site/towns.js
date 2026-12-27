@@ -48,7 +48,7 @@ const Towns = (() => {
     // On the start page no town is open: current() is null, the box is empty and the map of Greece stays until a town has loaded
     const shown = () => (current() ? name(current()) : '');
     // the town comes first in the title, because a tab or a bookmark shows only its start
-    const label = () => { box.dataset.town = current() || ''; document.title = (current() ? `${shown()} | ` : '') + T('title'); if (document.activeElement !== box || list.hidden) box.value = shown(); };
+    const label = () => { box.dataset.town = current() || ''; document.title = current() ? `${shown()} | ${T('title')}` : T('search.title'); if (document.activeElement !== box || list.hidden) box.value = shown(); };
 
     // what is looked for in vain is counted by misses.js, which comes with the first letter typed
     let misses;

@@ -10,16 +10,17 @@ scripts/build_site.py runs it, from the open dataset that build_open_data.py has
 - Stretches that follow each other with the same widths on the same sides make one row. No width is averaged, rounded or filled in.
 - Every width says where it comes from. A side that no source describes says unknown. A kind of width that a town lacks altogether has no column:
   the town's page says that it is unknown. A street with nothing planned or estimated has no column for that either.
+- The title of a page says what the town has: sidewalks, roads or only planned widths. The figure of a town is the one on its picture (build_town_pictures.py).
 - A town whose street names have terms of their own ("names" in its file) gets them from the visitor's browser, as on the map. They are never in one file with its widths.
 """
 import html, json, math, os, re, unicodedata
 from collections import defaultdict
-import town_files
+import for_engines, town_files
+from build_legal import operator
 from build_open_data import middle
 
 ROWS = 200
 LANGS = ('en', 'el')
-SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 KINDS = ('surveyed', 'study', 'outline', 'property_lines', 'city_plan', 'proposal', 'openstreetmap', 'estimated')
 COLUMNS = ('sidewalk', 'road', 'street', 'planned', 'estimated')
 COLUMN = {'sidewalk': 'sidewalk', 'sidewalk_at_obstacles': 'sidewalk', 'road': 'road', 'street': 'street', 'between_buildings': 'estimated'}      # a new part stops the build here
@@ -151,12 +152,12 @@ def build(data, page, out):
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: index = json.load(f)
     with open(f'{page}/streets.html', encoding='utf8') as f: template = f.read()
     words = {l: Words(texts, l) for l in LANGS}
-    def save(path, lang, title, about, content, others=(), script=''):
-        fill = {'LANG': lang, 'TITLE': html.escape(title), 'DESCRIPTION': html.escape(about), 'ADDRESS': f'{SITE}/{path}', 'CONTENT': content, 'SCRIPT': script,
-                'OTHERS': ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{p}">' for l, p in others)}
+    who = operator(data)
+    def save(path, lang, title, about, content, head='', script=''):
+        fill = {'LANG': lang, 'TITLE': html.escape(title), 'DESCRIPTION': html.escape(about), 'HEAD': head, 'CONTENT': content, 'SCRIPT': script}
         os.makedirs(os.path.dirname(f'{out}/{path}'), exist_ok=True)
         with open(f'{out}/{path}.html', 'w', encoding='utf8') as f: f.write(re.sub('__([A-Z]+)__', lambda m: fill[m[1]], template))
-    sizes = {town: one_town(town, maps[town], index, data, out, words, save) for town in index['towns']}
+    sizes = {town: one_town(town, maps[town], index, data, out, words, who, save) for town in index['towns']}
 
     mains = []
     for lang, T in words.items():
@@ -175,7 +176,23 @@ let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l
 b.hidden=false;show(l);
 </script>'''
 
-def one_town(town, t, index, data, out, words, save):
+ABOUT = 160       # characters: a search engine shows about so many of a description
+
+def what(has, kinds):
+    """Which widths a town has, as the end of a text's key."""
+    if 'sidewalk' in has: return 'both' if 'road' in has else 'sidewalk'
+    if 'road' in has: return 'road'
+    if 'street' in has: assert 'property_lines' in kinds; return 'property'
+    assert 'planned' in has; return 'planned'
+
+def longest(T, tables, room):
+    """The longest streets of a page, because those are looked for most, as many as fit."""
+    names = [n for n, _ in sorted(tables, key=lambda x: (-sum(r['length'] for r in x[1]), x[0]))]
+    for n in range(len(names), 0, -1):
+        text = ', '.join(names[:n]); text = text if n == len(names) else T.raw('search.more', streets=text)
+        if len(text) <= room or n == 1: return text
+
+def one_town(town, t, index, data, out, words, who, save):
     """All the pages of one town. Gives the number of its street names, and whether it has any width of today."""
     esc, info = html.escape, index['towns'][town]
     with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: S = json.load(f)['stretches']
@@ -200,7 +217,7 @@ def one_town(town, t, index, data, out, words, save):
     path = lambda lang, p=None: f'streets/{lang}/{town}' + (f"/{p[0] + '-' if p[0] else ''}{p[1]}" if p else '')
 
     for lang, T in words.items():
-        name = info['name'][lang]; other = LANGS[lang == 'en']; O = words[other]
+        name = info['name'][lang]; holds = T.raw(f'search.what.{what(has, kinds)}'); own = T.raw('search.town', town=name, what=holds); other = LANGS[lang == 'en']; O = words[other]
         blank = [p for p in pages if p[2] is None]
         def span(p, mark):
             """Which streets are on a page, as HTML or as plain text."""
@@ -210,7 +227,12 @@ def one_town(town, t, index, data, out, words, save):
             return show(p[2]) if p[2] == p[3] else T('range', first=show(p[2]), last=show(p[3]))
         place = lambda p: f"{T.raw('part')} {T.raw(f'part.{town}.{p[0]}')}" if p[0] else ''
         switch = lambda p=None: f'<header><a id="lang" lang="{other}" hreflang="{other}" href="/{path(other, p)}">{esc(T.raw("language.other"))}</a></header>'
-        both = lambda p=None: [(l, path(l, p)) for l in LANGS]
+        top = 'streets' if lang == 'en' else 'el/streets'
+        def head(p=None, *facts):
+            steps = [(T('title'), top), (own, path(lang)), *([(f"{name}{', ' + place(p) if p[0] else ''}: {span(p, False)}", path(lang, p))] if p else [])]
+            return for_engines.head(path(lang, p), [(l, path(l, p)) for l in LANGS]) + for_engines.said(for_engines.trail(*steps), *facts)
+        with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: picture = json.load(f)[lang]
+        headline = ' '.join(f"{x.rstrip('.')}." for x in (picture['band'], picture['say']) if x)
         lines = [f'<h2>{esc(T("choose"))}</h2>'] if not apart else [f'<p>{esc(T("names_apart"))}</p>']
         for part in t.get('parts') or [None]:
             if part: lines.append(f"<h3>{esc(place((part,)))}</h3>")
@@ -220,16 +242,21 @@ def one_town(town, t, index, data, out, words, save):
         missing = ''.join(f'<p>{esc(T(f"no.{c}"))}</p>' for c in ('sidewalk', 'road') if c not in columns)
         planned = f'<p>{esc(T("how.planned"))}</p>' if 'planned' in columns else ''
         how = ''.join(f'<li><b>{esc(T(f"kind.{k}"))}</b>: {esc(T(f"explain.{k}"))}</li>' for k in kinds) + (f'<li>{esc(T("explain.obstacles"))}</li>' if obstacles else '')
-        save(path(lang), lang, T('town', town=name), T('about', town=name),
-             f'{switch()}<main><p><a href="/streets">{esc(T("all"))}</a> · <a href="/#{town}">{esc(T("on_map", town=name))}</a></p><h1>{esc(T("town", town=name))}</h1><p>{esc(info["coverage"][lang])}</p>{missing}'
+        sources = [index['sources'][s] for s in info['sources']]
+        facts = for_engines.town(words['en'].texts, lang, own, f"{headline} {picture['note']} {info['coverage'][lang]}", info, path(lang), sources, who)
+        save(path(lang), lang, own, ('' if has & {'sidewalk', 'road'} else f'{name}. ') + headline + ' ' + T.raw('search.each' if 'sidewalk' in has else 'search.no_sidewalk'),
+             f'{switch()}<main><p><a href="/{top}">{esc(T("all"))}</a> · <a href="/#{town}">{esc(T("on_map", town=name))}</a></p><h1>{esc(own)}</h1><p>{esc(headline)}</p><p class="s">{esc(picture["note"])}</p><p>{esc(info["coverage"][lang])}</p>{missing}'
              + '\n'.join(lines) + f'<h2 id="how">{esc(T("how"))}</h2><p>{esc(T("how.row"))}</p><p>{esc(T("how.unknown"))}</p>{planned}<p>{esc(T("how.clear"))}</p><ul>{how}</ul>'
-             f'<h2>{esc(T("terms"))}</h2><ul>{"".join(source(index["sources"][s]) for s in info["sources"])}</ul>{terms}</main>', both())
+             f'<h2>{esc(T("terms"))}</h2><ul>{"".join(map(source, sources))}</ul>{terms}</main>', head(None, facts))
         for i, p in enumerate(pages):
-            about = name + (f', {place(p)}' if p[0] else ''); title = f'{about}: {span(p, False)}'
+            about = name + (f', {place(p)}' if p[0] else ''); streets = span(p, False)
+            title = ', '.join([streets, name, *([place(p).split(':')[0]] if p[0] else [])]) + f': {holds}'
+            says = lambda x: T.raw('search.page.about', streets=x, town=name, what=holds).rstrip('.') + '.'
+            told = says(longest(T, p[4], ABOUT - len(says(''))) if p[2] and not apart else f'{place(p)}. {streets}' if p[0] else streets)
             near = [f'<li><a href="/{path(lang, pages[k])}">{T(word, range=span(pages[k], True))}</a></li>' for k, word in ((i - 1, 'before'), (i + 1, 'after')) if 0 <= k < len(pages) and pages[k][0] == p[0]]
             shown = [table(T, town, n, r, columns, k, district, apart, 1 + ROWS * sum(q[2] is None and q[0] == p[0] for q in pages[:i])) for k, (n, r) in enumerate(p[4], 1)]
-            save(path(lang, p), lang, title, T('about', town=name),
-                 f'{switch(p)}<main><p><a href="/{path(lang)}">{esc(T("town", town=name))}</a></p><h1 id="top">{esc(about)}: {span(p, True)}</h1>'
+            save(path(lang, p), lang, title, told,
+                 f'{switch(p)}<main><p><a href="/{path(lang)}">{esc(own)}</a></p><h1 id="top">{esc(about)}: {span(p, True)}</h1>'
                  f'<p><a href="/{path(lang)}#how">{esc(T("guide"))}</a></p>\n' + '\n'.join(shown)
-                 + (f'<nav aria-label="{esc(T("pages"))}"><ul>{"".join(near)}</ul></nav>' if near else '') + f'<p class="s">{esc(info["credit"][lang])}.</p></main>', both(p), NAMES.replace('__FILE__', t['names']) if apart else '')
+                 + (f'<nav aria-label="{esc(T("pages"))}"><ul>{"".join(near)}</ul></nav>' if near else '') + f'<p class="s">{esc(info["credit"][lang])}.</p></main>', head(p), NAMES.replace('__FILE__', t['names']) if apart else '')
     return len({s['street_name'] for s in S} - {None}), bool(has & {'sidewalk', 'road', 'street'})

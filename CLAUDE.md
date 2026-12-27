@@ -35,7 +35,7 @@ The panel stays short on purpose: headline, colours, views, and five groups (`de
 
 ## A page beside the map
 
-The pages such as `/stops` and `/compare` open with their answer. Notes on method, sources and long lists go in folds, never away: build them with `fold()` and `folds()` of `scripts/page_folds.py`, and pass the template through `into()`, which adds the look, links into a fold and paper. `tests/test_page_folds.py` limits what a page shows on opening. Add a new page to its list.
+The pages such as `/stops` and `/compare` open with their answer. Notes on method, sources and long lists go in folds, never away: build them with `fold()` and `folds()` of `scripts/page_folds.py`, and pass the template through `into()`, which adds the look, links into a fold and paper. `tests/test_page_folds.py` limits what a page shows on opening. Add a new page to its list. Its Greek edition, `/el/<page>`, is made by the build (`scripts/for_engines.py`): give the page a description whose Greek text has the same key. Write the site's address nowhere: take `SITE` from `scripts/address.py`.
 
 ## What the site keeps
 

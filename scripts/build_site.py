@@ -6,9 +6,10 @@ worker/miss-places.json with the only names that worker/misses.ts may count.
 import html, json, multiprocessing, os, re, shutil, sys
 import build_compare, build_coverage, build_health, build_news, build_open_data, build_search, build_walk, near_ramps, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
-SITE='https://sidewalk-map.q2wz0v.workers.dev'      # the picture of a preview needs a whole address
 from pyproj import Transformer
 import build_streets
+import for_engines
+from address import GOOGLE, SITE
 from shapely.geometry import LineString
 import build_districts
 import city_lists
@@ -72,8 +73,10 @@ def alone(starts,part='',script=None):
 fetched={'later-walk':{'html':parts['walk'],'text':alone('route.',parts['walk'],'route.js')},'about-crete':{'about':'crete','html':parts['crete'],'text':alone('pub.',parts['crete'])},'later-picture':{'text':alone('sharing.',script='picture.js')}}
 for n,x in fetched.items():save(n+'.json',x)
 head,script=page.replace('__TOWNS__',json.dumps(towns,separators=(',',':')),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
-head=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]]['en'],head)
-head=re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]]["en"])}"',head)
+def worded(lang):
+    """The page before its scripts, with its texts in one language."""
+    x=re.sub(r'( data-t="([^"]+)"[^>]*>)',lambda m:m[1]+T[m[2]][lang],head)
+    return re.sub(r' data-t-([a-z-]+)="([^"]+)"',lambda m:f'{m[0]} {m[1]}="{html.escape(T[m[2]][lang])}"',x)
 own={k for x in about.values() for k in x['text']}|{k for x in fetched.values() for k in x['text']}       # these come with the town, or with a part that is fetched
 # the features in site/features/: features.js knows where each belongs, and fetches it with its texts when a visitor opens it
 features=town_files.features(DATA,PAGE);own|={k for f,x in features.values() for k in {**f['text'],**x}}
@@ -90,7 +93,7 @@ build_districts.build(DATA, PAGE, OUT)      # the page that compares the distric
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
 for k in [k for k in T if k.startswith('list.') and k!='list.link']:del T[k]      # for the pages of build_streets.py only
-text=json.dumps({k:v for k,v in T.items() if k not in later and (k in('compare.link','coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.','notfound.','legal.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if k not in later and k!='description' and (not k.startswith('search.') or k in('search.title','search.description')) and (k in('compare.link','coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','news.','preview.','near-ramps.','notfound.','legal.'))) and (k not in own or k.startswith(('area.','part.')))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about,picture={'file':'share.png','alt':''}):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""
@@ -100,8 +103,11 @@ def preview(title,about,picture={'file':'share.png','alt':''}):
 '''
 both=lambda k:f"{T[k]['el']} {T[k]['en']}"
 assert head.count('<style>')==1
-head=head.replace('<style>',preview(T['preview.site']['el'],both('preview.text.today'))+'<style>')
-open(f'{OUT}/index.html','w',encoding='utf8').write(head+'<script>'+script.replace('__TEXT__',text,1))
+# the same page starts in English at / and in Greek at /el, so that a search engine finds both
+proof=f'<meta name="google-site-verification" content="{html.escape(GOOGLE)}">' if GOOGLE else ''
+for lang,path in for_engines.both('')[:2]:
+    about=for_engines.head(path,for_engines.both(''))+proof+for_engines.said(for_engines.site(T,lang))+preview(T['preview.site']['el'],both('preview.text.today'))
+    with open(f"{OUT}/{path or 'index'}.html",'w',encoding='utf8') as o:o.write(worded(lang).replace('<html lang="en">',f'<html lang="{lang}">',1).replace('<style>',about+'<style>',1)+'<script>'+script.replace('__TEXT__',text,1))
 os.remove(f'{OUT}/text.json')
 save('base.json',pack.shapes(json.load(open(f'{PAGE}/base.json',encoding='utf8'))))
 
@@ -144,4 +150,5 @@ build_coverage.build(DATA, PAGE, OUT)       # the page that says which towns are
 import build_space
 build_space.build(DATA, PAGE, OUT)          # the page that shows how streets are shared between road and sidewalk
 import build_notfound;build_notfound.build(DATA, PAGE, OUT)        # the page for an address that does not exist
-build_legal.link(OUT, T)        # last, because it links the terms and the privacy page from every page that is there
+build_legal.link(OUT, T)        # after all others, because it links the terms and the privacy page from every page that is there
+with open(f'{OUT}/data/v1/index.json',encoding='utf8') as i:for_engines.editions(OUT,town_files.texts(DATA,PAGE),json.load(i),build_legal.operator(DATA))        # last: the Greek edition of each page, for search engines

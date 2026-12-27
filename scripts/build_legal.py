@@ -9,10 +9,10 @@ scripts/build_site.py runs build(), and link() at its very end, so that a new pa
 """
 import datetime, html, json, os, re
 import page_folds, town_files
+from address import SITE
 from build_news import MONTHS
 from page_folds import fold, folds
 
-SITE = 'https://sidewalk-map.q2wz0v.workers.dev'
 SOURCE = 'https://github.com/dimzachar/sidewalk-open-data'
 UPDATED = datetime.date(2026, 12, 27)
 LANGS = ('en', 'el')
@@ -60,7 +60,7 @@ def link(out, texts):
     for folder, _, files in os.walk(out):
         for f in files:
             path = os.path.join(folder, f)
-            if not f.endswith('.html') or os.path.relpath(path, out) in ('index.html', 'embed.html'): continue
+            if not f.endswith('.html') or os.path.relpath(path, out) in ('index.html', 'el.html', 'embed.html'): continue
             with open(path, encoding='utf8') as i: page = i.read()
             own = re.search(r'<html lang="(\w+)"', page)[1]
             def foot(m):
