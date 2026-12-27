@@ -154,6 +154,7 @@ const Picture = (() => {
   function texts(t, s, f, index) {
     const { T, num, lang } = t, [say, n] = message(f), town = index.towns[s.town];
     const used = [...new Map([f.whole, f.left, f.right, f.road, ...f.least].filter(Boolean).map(w => [w.source, w])).values()];
+    const named = used.map(w => { const S = index.sources[w.source]; return `${T('source')} ${lang === 'el' ? S.title_el : S.title}, ${w.date ? T('sharing.recorded', { date: day(w.date, lang) }) : S.published ? T('sharing.published', { date: day(S.published, lang) }) : T('sharing.undated')}.`; }).join(' ') || T('sharing.no_source');
     const least = i => f.least[i] && f.least[i].min_m < 1.5 ? `, ${T('sharing.at_obstacle', { w: num(f.least[i].min_m) })}` : '';
     const labels = f.whole ? [[T('sharing.whole'), words(t, f.whole)]] : f.foot ? [[T('sharing.say.' + (f.foot === 'steps' ? 'steps' : 'pedestrian')), words(t, f.road)]]
       : [[T(f.unsided ? 'walk.one' : 'walk.' + s.left_faces) + least(0), words(t, f.left)], [T('road'), words(t, f.road)], [T(f.unsided ? 'walk.other' : 'walk.' + s.right_faces) + least(1), words(t, f.right)]];
@@ -161,7 +162,7 @@ const Picture = (() => {
       name: t.name, where: `${T('area.' + s.town)}, ${T('card.stretch', { n: Math.round(s.length_m) })}`, say: T(say, { w: n == null ? '' : num(n) }), labels,
       plan: f.state === 'planned' ? T('sharing.planned') : '',
       notes: [T('sharing.size'), f.unsided && T('sharing.unsided'), f.state === 'existing' && [f.left, f.right].some(w => w && w.figure !== 'none') && T('sharing.total'), [f.left, f.right, f.road].some(w => w && w.min_m !== w.max_m) && T('sharing.range'), !(f.whole || f.road && (f.foot || f.left && f.right)) && T('sharing.not_to_scale')].filter(Boolean).join(' '),
-      sources: [used.length ? used.map(w => { const S = index.sources[w.source]; return `${T('source')} ${lang === 'el' ? S.title_el : S.title}, ${w.date ? T('sharing.recorded', { date: day(w.date, lang) }) : S.published ? T('sharing.published', { date: day(S.published, lang) }) : T('sharing.undated')}.`; }).join(' ') : T('sharing.no_source'),
+      used: named, unsided: f.unsided && T('sharing.unsided'), sources: [named,
         [used.length && town.licence, town.openstreetmap?.length && T('sharing.osm')].filter(Boolean).join('. ')].filter(Boolean).join(' '),
       site: `${location.host}/${s.town}`,
     };
@@ -206,8 +207,8 @@ const Picture = (() => {
     index = all;
     const s = near.stretches.find(s => s.id === p.id && s.town === p.settlement), f = facts(s), x = texts(t, s, f, all), canvas = draw(x, f);
     const blob = await new Promise(done => canvas.toBlob(done, 'image/png'));
-    return { x, file: new File([blob], `${p.settlement}-${(p.street_name ? x.name : p.id).replace(/[^\p{L}\p{N}]+/gu, '-')}.png`, { type: 'image/png' }) };
+    return { x, s, f, town: all.towns[s.town], file: new File([blob], `${p.settlement}-${(p.street_name ? x.name : p.id).replace(/[^\p{L}\p{N}]+/gu, '-')}.png`, { type: 'image/png' }) };
   }
 
-  return { make, facts, message, texts, tile, drawing: { palette, building, pram, car, write, font } };
+  return { make, facts, message, texts, tile, drawing: { palette, building, pram, car, write, font, hatch, shade } };
 })();

@@ -63,6 +63,13 @@ const Share = (() => {
     last = URL.createObjectURL(file); say('');
     const spoken = [x.name, x.where, x.plan, x.say, ...x.labels.map(l => l.join(': ')), x.sources].filter(Boolean).join('. ').replace(/\.\./g, '.');
     pic.innerHTML = `<div class="b">${navigator.canShare?.(send) ? `<button id="share-send">${T('sharing.send')}</button>` : ''}<a class="bt" id="share-save" href="${last}" download="${esc(file.name)}">${T('sharing.save')}</a></div><img src="${last}" width="1080" height="1350" alt="${esc(spoken)}">`;
+    // the poster, with its own file and texts
+    pic.insertAdjacentHTML('beforeend', `<button id="poster-make" style="margin-top:14px">${T('poster.button')}</button><p class="s" role="status"></p><div></div>`);
+    const ask = pic.querySelector('#poster-make'), [note, sheet] = [ask.nextElementSibling, pic.lastElementChild];
+    ask.onclick = async () => {
+      ask.disabled = true; note.textContent = T('sharing.drawing');
+      try { await (await import('./poster.js')).poster(sheet, t, p, made); ask.hidden = true; note.textContent = ''; sheet.querySelector('button').focus(); } catch (e) { t.fault(e, 'drawing a poster'); note.textContent = T('poster.failed'); ask.disabled = false; }
+    };
     const go = pic.querySelector('#share-send');
     if (go) go.onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') say(T('sharing.not_sent')); });
   }
