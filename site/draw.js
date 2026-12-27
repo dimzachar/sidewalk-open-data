@@ -80,11 +80,11 @@ const Draw = (() => {
       }
       stroke();
     },
-    /** The stretch at this place on the screen. */
-    _near(point) {
+    /** The stretch at this place on the screen, or within so many pixels of it. */
+    _near(point, tolerance = this.options.tolerance) {
       if (!this._laid || !this._looks) return null;
       const { zoom, scale, o } = this._laid, plan = this._plan, x = (point.x + o.x) / scale, y = (point.y + o.y) / scale;
-      const reach = (this.options.tolerance + 3.5 * this._thickness(zoom)) / scale, view = [x - reach, y - reach, x + reach, y + reach];
+      const reach = (tolerance + 3.5 * this._thickness(zoom)) / scale, view = [x - reach, y - reach, x + reach, y + reach];
       let best = reach * reach, found = null;
       for (let i = 0; i < plan.n; i += 3) {
         if (plan.outside(i, view)) continue;
