@@ -186,3 +186,20 @@ def test_the_address_names_a_street_that_was_looked_up_and_never_one_found_by_lo
     assert details(page) == card and page.url == address
     stand(page, middle(next(p for p in rows('chania') if p['street_name'] and p['best_evidence'] == 'survey'))); page.click('#near-go'); page.locator('#near-note').wait_for()
     assert page.get_attribute('#town', 'data-town') == 'chania' and page.url == page.site and not page.problems
+
+@pytest.mark.parametrize('typed, street, town', [
+    ('Γρηγορίου Λαμπράκη', 'Λαμπράκη Γρηγ.', 'heraklion'), ('grigoriou lampraki', 'Λαμπράκη Γρηγ.', 'heraklion'),      # the data has the short form
+    ('Σπύρου Λούη', 'ΛΟΥΗ ΣΠ.', 'larissa'), ('Αλεξάνδρου Παπαναστασίου', 'ΠΑΠΑΝΑΣΤΑΣΙΟΥ ΑΛ.', 'larissa'),      # and Alexandroupoli is not meant
+    ('Λ. Αλεξάνδρας', 'Αλεξάνδρας', 'athens'), ('Λ. Κατσώνη', 'Λάμπρου Κατσώνη', 'athens')])
+def test_a_short_name_and_the_whole_one_find_each_other(visit, typed, street, town):
+    page = ready(visit(town=town)); assert look(page, typed)[0][:2] == [street, town] and not page.problems
+
+@pytest.mark.parametrize('typed, street, town', [('αγ δημητριου', 'Αγίου Δημητρίου', 'thessaloniki'), ('Ag. Dimitriou', 'Αγίου Δημητρίου', 'thessaloniki'),
+    ('Εθν. Αντιστάσεως', 'Εθνικής Αντιστάσεως', 'heraklion')])
+def test_a_short_name_puts_the_street_most_people_mean_first(visit, typed, street, town):
+    page = ready(visit(town='')); assert look(page, typed)[0][:2] == [street, town] and not page.problems
+
+def test_a_letter_with_a_full_stop_is_not_every_street(visit):
+    page = ready(visit(town=''))
+    assert {t for _, t, _ in look(page, 'Παπαναστασίου Πάτρα')} == {'patras'}      # Patras is not the Π. of a street in another town
+    got = look(page, 'Πάροδος Γούναρη'); assert got and all('Γούναρη' in s for s, _, _ in got), got
