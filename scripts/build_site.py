@@ -12,7 +12,7 @@ import for_engines
 from address import GOOGLE, SITE
 from shapely.geometry import LineString
 import build_districts
-import city_lists
+import city_lists, city_streets
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(PAGE, OUT, ignore=shutil.ignore_patterns('text'))      # the texts go into the page
@@ -54,6 +54,7 @@ for town,t in towns.items():
     for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
     if 'places' in t:near=json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8'));save(t['places']+'.json',{**near,'places':build_health.without_practices(near['places'])})      # loaded with the view "Fix first", and never joined to the widths here
     if t.get('parts'):
+        save(f"{t['file']}-city-streets.json",city_streets.build(F))      # what holds for a street in all its districts together
         for name,rows in city_lists.build(F).items():save(f"{t['file']}-city-{name}.json",rows)      # the lists of problems for all districts together
         if 'places' in t:save(f"{t['file']}-city-fix.json",city_lists.fix(F,{**near,'places':build_health.without_practices(near['places'])}))
     if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby

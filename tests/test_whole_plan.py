@@ -55,7 +55,7 @@ def test_every_town_has_planned_widths_and_none_of_today(town):
     assert WIDTH in filled and not [key for key in filled if key.startswith('survey')]
 
 def test_every_text_with_a_width_says_that_it_is_planned():
-    for key in ('street', 'planned', 'range', 'same', 'nothing', 'blank', 'width', 'unknown', 'narrowest', 'method'):
+    for key in ('street', 'planned', 'range', 'same', 'nothing', 'blank', 'below', 'width', 'unknown', 'narrowest', 'method'):
         said = TEXT[f'whole-plan.{key}']
         assert 'plan' in said['en'].lower() and re.search('σχέδι|προβλεπ|προβλέπ', said['el'].lower()), key
 
@@ -70,8 +70,9 @@ def longest(town):
 
 def test_the_list_gives_the_range_and_opens_the_narrowest_part(visit):
     name, (metres, low, high, blank, _) = longest('patras'); page = visit(town='patras'); ready(page); box = opened(page, name); said = box.inner_text()
-    assert f'{low:.1f}–{high:.1f} m' in said and f'All {round(metres)} m' in said and 'not today’s' in box.locator('.un').inner_text()
-    assert ('no planned width was found' in said) == bool(blank) and page.locator('path.find-band').count() >= box.locator('.rk').count()
+    top = page.inner_text('#named'); assert f'{low:.1f}–{high:.1f} m' in top and f'all {round(metres)} m' in top and f'{low:.1f}–{high:.1f} m' not in said      # said once
+    assert f'All {round(metres)} m' in said and 'not today’s' in box.locator('.un').inner_text()
+    assert 'The plan gives' in top and 'narrowest parts in the plan' in top and f'{low:.1f} m' in page.inner_text('#card dl') and ('no planned width was found' in top) == bool(blank) and page.locator('path.find-band').count() >= box.locator('.rk').count()
     assert abs(sum(float(t.split()[0]) for t in box.locator('.rk > span:last-child').all_inner_texts()) - metres) <= box.locator('.rk').count()
     narrow = box.locator('.rk', has_text=TEXT['whole-plan.narrowest']['en']).first; narrow.click()
     page.wait_for_function("t => [...document.querySelectorAll('#feature-street-whole-plan .rk[aria-current]')].some(b => b.textContent.includes(t))", arg=TEXT['whole-plan.narrowest']['en'])
@@ -83,3 +84,26 @@ def test_it_works_on_a_phone_in_greek_and_stays_away_where_widths_are_of_today_o
     for town in ('corfu', 'chania'):
         choose(page, town); page.wait_for_function('t => location.hash === "#" + t', arg=town); assert box.is_hidden()
     assert not page.problems
+
+NAMED = """async town => {
+  const { default: { named } } = await import('./features/whole-plan.js'), rows = Data.unpack(await (await fetch(town + '.json')).json()), by = new Map(), out = {};
+  for (const p of rows) if (p.street_name) (by.get(p.street_name) || by.set(p.street_name, []).get(p.street_name)).push(p);
+  for (const [name, all] of by) { const x = named(all, rows, tools); out[name] = x && x.p.id; }
+  return out; }"""
+
+@pytest.mark.parametrize('town', ['patras', 'syros-ermoupoli'])
+def test_a_street_that_is_looked_up_opens_where_the_plan_is_narrowest(visit, town):
+    page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
+    page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
+    page.goto('about:blank'); page.goto(f'{page.site}#{town}'); ready(page); got, want = page.evaluate(NAMED, town), expected(town); by = defaultdict(list)
+    for f in streets(town):
+        if f['properties']['street_name']: by[f['properties']['street_name']].append(f['properties'])
+    assert got.keys() == by.keys() and sum(map(bool, got.values())) > 20
+    for name, all in by.items():
+        longest = max(want[p['id']][0] for p in all); mine = [p for p in all if longest - want[p['id']][0] < 1]
+        if got[name]: p = next(p for p in mine if p['id'] == got[name]); assert p[WIDTH] == want[p['id']][1], name
+        else: assert len(mine) == 1 or any(want[p['id']][1] is None for p in mine), name
+
+def test_corfu_whose_widths_no_plan_sets_has_no_such_line(visit):
+    name = next(f['properties']['street_name'] for f in streets('corfu') if f['properties']['street_name'])
+    page = ready(visit(town='corfu'), False); find(page, name); assert page.locator('#named').count() == 0 and not page.problems

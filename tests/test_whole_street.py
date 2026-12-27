@@ -79,7 +79,8 @@ def test_the_list_goes_along_the_street_and_opens_each_part(visit):
     page = visit(); page.goto('about:blank'); page.goto(page.site + '#athens-1'); ready(page); box = opened(page, 'Ακαδημίας'); titles = box.locator('.rk > span > b:first-child').all_inner_texts()
     assert 'from its north end' in box.inner_text() and titles[0].endswith('Kiafas') and titles[-1].endswith('Vasilissis Sofias')
     assert all(a.split(' to ')[1] == b.split(' to ')[0] for a, b in zip(titles, titles[1:]))       # each part begins where the one before it ends
-    assert 'Narrowest: 1.0–2.0 m' in box.inner_text() and page.locator('path.find-band').count() > len(titles)
+    assert 'Narrowest: 1.0–2.0 m' in page.inner_text('#named') and 'Narrowest: ' not in box.inner_text() and \
+        page.locator('path.find-band').count() > len(titles)
     here = box.locator('[aria-current]'); assert here.count() == 1 and 'Shown in the card' in here.inner_text()
     last = box.locator('.rk').last; last.click(); page.wait_for_function("document.querySelector('#feature-street-whole-street .rk:last-of-type').hasAttribute('aria-current')")
     assert page.inner_text('#card h3') == 'Ακαδημίας' and not page.problems
@@ -123,16 +124,58 @@ def test_the_card_of_a_looked_up_street_starts_with_the_whole_street(visit):
         want = expected('athens', '1')[page.url.split('/')[-2]]; assert want[1] == '<1.0'
         assert low in said and below in said and all(str(n) in said for n in (want[0], want[2], want[3]))
         assert page.locator('#card h3').bounding_box()['y'] < page.locator('#named').bounding_box()['y'] < page.locator('#card .t').bounding_box()['y']
-        # the lines are those of the fold-out, and stay for another stretch of the street, which is not called the narrowest without need
+        # the fold-out does not say them again. They stay for another stretch of the street, which is not called the narrowest without need
         page.click('#feature-street-whole-street summary'); box = page.locator('#feature-street-whole-street'); box.locator('.rk').first.wait_for()
-        assert low in box.inner_text(); box.locator('.rk:not([aria-current])').first.click(); page.wait_for_function("t => !document.getElementById('named').textContent.includes(t)", arg=below)
+        assert low not in box.inner_text(); box.locator('.rk:not([aria-current])').first.click(); page.wait_for_function("t => !document.getElementById('named').textContent.includes(t)", arg=below)
         page.click('#street-close'); assert page.locator('#named').count() == 0 and not page.problems
 
-def test_a_stretch_from_a_link_or_a_town_without_sidewalk_widths_has_no_such_line(visit):
+def test_a_stretch_from_a_link_has_no_such_line(visit):
     page = ready(visit(town='athens-1'), False); find(page, 'Σόλωνος'); assert page.locator('#named').count() == 1
-    link = page.url; page.goto('about:blank'); page.goto(link); page.locator('#card h3').wait_for(); assert page.locator('#named').count() == 0
-    find(page, 'Κορίνθου Πάτρα'); assert page.locator('#named').count() == 0 and not page.problems
+    link = page.url; page.goto('about:blank'); page.goto(link); page.locator('#card h3').wait_for(); assert page.locator('#named').count() == 0 and not page.problems
+    page.click('#feature-street-whole-street summary'); page.locator('.rk').first.wait_for(); assert 'Narrowest: under 1.0 m' in page.inner_text('#feature-street-whole-street')      # so the fold-out says it
 
 def test_a_street_still_opens_when_the_script_does_not_load(visit):
     page = ready(visit(town='athens-1', block='features/whole-street.js'), False); find(page, 'Σόλωνος')
     assert page.locator('#named').count() == 0 and page.locator('#card .t').count()
+
+# --- a street of Athens in all its districts
+
+CITY = json.loads((ROOT / '_site/athens-city-streets.json').read_text(encoding='utf8'))
+
+def test_the_file_of_the_whole_town_is_what_the_data_gives():
+    want, name, at = expected('athens'), {}, {}
+    for f in load('athens.geojson')['features']: name[f['properties']['id']] = f['properties']['street_name']; at[f['properties']['id']] = f['properties']['district']
+    districts = defaultdict(set)
+    for i, n in name.items(): districts[n].add(at[i])
+    assert set(CITY) == {n for n, d in districts.items() if n and len(d) > 1}
+    for n, streets in CITY.items():
+        for m, low, more, thin, missing, where, ids in streets:
+            for i in ids:
+                a = want[i]; assert name[i] == n and low == a[1] and a[4] == (len(streets) > 1) and all(abs(x - y) <= 1 for x, y in ((m, a[0]), (thin, a[2] if low else 0), (missing, a[3]))), n
+            assert set(where) <= districts[n] and bool(where) == bool(low)
+
+def test_the_page_works_out_the_same_from_all_districts(visit):
+    page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
+    page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
+    page.goto('about:blank'); page.goto(page.site + '#athens-1'); ready(page)
+    got = page.evaluate("""async names => { const { whole, classes, unread } = await import('./features/whole-street.js'), sum = v => v.reduce((s, o) => s + o.m, 0), out = {};
+        const rows = (await Promise.all([1, 2, 3, 4, 5, 6, 7].map(async n => Data.unpack(await (await fetch(`athens-${n}.json`)).json())))).flat().filter(p => names[p.street_name]);
+        for (const streets of Object.values(names)) for (const r of streets) { const { parts } = whole(rows.find(p => p.id === r[6][0]), rows, tools), on = new Set(parts.flatMap(o => o.on.map(s => s.p.id)));
+            out[r[6][0]] = [Math.round(sum(parts)), Math.round(sum(parts.filter(o => r[1] && classes(o).includes(r[1])))), Math.round(sum(parts.filter(unread))), new Set(parts.flatMap(classes)).size > 1, r[6].every(i => on.has(i))]; }
+        return out; }""", CITY)
+    for streets in CITY.values():
+        for m, low, more, thin, missing, where, ids in streets:
+            a = got[ids[0]]; assert a[3] == bool(more) and a[4] and all(abs(x - y) <= 1 for x, y in ((m, a[0]), (thin, a[1]), (missing, a[2]))), ids
+
+def test_the_card_sums_up_a_street_in_all_districts_and_says_where_it_is_narrowest(visit):
+    LEVEL = lambda c: LEAST(c) if c else 99
+    here = {d: expected('athens', d) for d in '1234567'}
+    name, row, d = next((n, r, d) for n, streets in CITY.items() if len(streets) == 1 for r in streets for d, i in ((d, i) for i in r[6] for d in here if i in here[d]) if r[1] and r[2] and d not in r[5] and here[d][i][1])
+    for locale, says, lead in (('en-GB', 'in another district', 'The whole street, '), ('el-GR', 'σε άλλη δημοτική κοινότητα', 'Ολόκληρος ο δρόμος, ')):
+        page = ready(visit(390, 844, locale=locale, town=f'athens-{d}'), False); page.fill('#town', name); page.locator(f'#town-list li[data-street="{name}"][data-part="{d}"]').click(); said = page.locator('#named').inner_text()
+        lang = page.get_attribute('html', 'lang'); assert said.startswith(f'{lead}{row[0]}') and says in said and str(row[3]) in said and page.input_value('#part') == d
+        assert all(page.evaluate("k => TEXT[k][document.documentElement.lang]", f'part.athens.{n}') in said for n in row[5]) and 'district,' not in said.split('.')[0]
+        page.click('#lang'); assert says not in page.inner_text('#named') and not page.problems
+
+def test_without_that_file_the_card_speaks_of_the_district(visit):
+    page = ready(visit(town='athens-1', block='athens-city-streets.json'), False); find(page, 'Σόλωνος'); assert 'The whole street in this district, ' in page.inner_text('#named')
