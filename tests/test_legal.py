@@ -1,9 +1,9 @@
 """The terms and the privacy page: they are on every page, and what they say about the site is true. When one of these fails, change the site or the text, not the test."""
-import json, re
+import json, math, re
 from pathlib import Path
 import pytest
 import build_legal as L, town_files
-from conftest import choose, find
+from conftest import choose, find, tap
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -70,6 +70,16 @@ def test_no_other_server_is_asked_and_no_cookie_is_set(visit):
     for name in ('compare', 'data', 'news', 'streets', 'streets/el/athens', 'terms', 'privacy', 'nowhere', 'embed?town=athens&lang=el'): page.goto(page.site + name); page.wait_for_load_state('networkidle')
     assert asked - {'data:', 'blob:'} == {page.site.rstrip('/')} and page.context.cookies() == []
     page.goto(page.site); assert set(page.evaluate('Object.keys(localStorage)')) <= {'lang', 'town'}
+
+def test_what_the_server_can_tell_about_a_street_or_a_route_is_what_the_page_says(visit):
+    page = ready(visit()); asked = []; page.on('request', lambda r: asked.append(r.url.removeprefix(page.site)))
+    tap(page); page.wait_for_load_state('networkidle'); assert not [a for a in asked if 'tiles/' in a or 'street=' in a]
+    page.click('#street-share'); page.locator('#send img').wait_for(); squares = [a for a in asked if 'tiles/' in a]
+    zoom, y = (int(n) for n in re.fullmatch(r'data/v1/tiles/(\d+)/\d+/(\d+)\.json', squares[0]).groups()); assert len(squares) == 1
+    # the side of that square: a degree of longitude is shorter the further north it is
+    side = 40075017 / 2 ** zoom / math.cosh(math.pi * (1 - 2 * y / 2 ** zoom)); told = int(re.search(r'map square about (\d+) m wide', says('privacy.location.text'))[1]); assert abs(side - told) < 20
+    link = page.input_value('#share-link'); assert '?street=' in link      # in the query, which a server receives, and not after a #
+    assert '?route=' in read('site/route.js') and 'the server receives the street, or the two points of the route' in says('privacy.location.text')
 
 def test_no_page_loads_a_file_from_another_server():
     for f in [*SITE.glob('*.html'), *SITE.glob('*.js'), *(SITE / 'vendor').rglob('*.css'), SITE / 'streets/en/athens.html']:
