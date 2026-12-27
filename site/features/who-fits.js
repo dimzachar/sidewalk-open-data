@@ -6,11 +6,18 @@
    - Only today's widths count. A town without them does not offer this, and says so under its colours (fix.planned and fix.roads).
    - It is the total width, never the clear passage: nothing here says that somebody can pass.
    - The walking routes then leave out steps too (carry() in route.js), except for two people side by side, who may take them. Another view ends it.
+   - "How far in 10 minutes?" shows what one reaches from a point (../reach.js). NEAR says where: only towns, and choices, where from fewer than half of the starting
+     points most of what is near is unknown. tests/test_reach.py measures that and says when a town belongs in the list or no longer does.
    tests/test_who_fits.py works the same out again from the data. */
 const WHO = { wheelchair: [0.9, 'who-fits.wheelchair'], passing: [1.5, 'who-fits.passing'], together: [2, 'who-fits.together'] }; // metres. The sources are in who-fits.method
 const LOOK = { fits: ['w4', 5, 'who-fits.is.fits'], unknown: ['unknown', 1.5, 'who-fits.is.unknown'], narrow: ['w1', 3, 'who-fits.is.narrow'], ped: ['ped', 3, 'who-fits.is.ped'] }; // colour, thickness and text, the last on top
+const NEAR = {
+  wheelchair: ['chalandri', 'dafni-ymittos', 'florina', 'kos', 'rafina'],
+  passing: ['acharnes', 'agios-nikolaos', 'chaidari', 'chalandri', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'kos', 'lykovrysi-pefki', 'rafina'],
+  together: ['acharnes', 'agios-nikolaos', 'athens', 'chaidari', 'chalandri', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'rafina'],
+};
 const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
-let who = 'wheelchair', stop = () => {};
+let who = 'wheelchair', near = null, stop = () => {};
 
 /** Tells the walking routes whether somebody on wheels was chosen. They may not be loaded yet, so it stays on their fold-out. */
 function wheels(on) {
@@ -34,17 +41,34 @@ const short = ([from, to], need) => to < need || (to === need && from < to);
 const judge = (p, need) => { const s = both(p); return s.some(r => r && r[0] >= need) ? 'fits' : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown'; };
 
 export default {
+  near: NEAR,
+  judge,
   map(box, app) {
     stop(); wheels(who !== 'together');
+    const again = pick => { app.marks.clearLayers(); this.map(box, app); if (pick) box.querySelector(pick)?.focus({ preventScroll: true }); };
     const { rows, onFoot, map, marks, thick, T, num } = app, streets = rows.filter(p => !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class));
 
     const found = { fits: [], unknown: [], narrow: [], ped: rows.filter(p => !p.survey_steps && p.road_class !== 'steps' && (p.survey_pedestrian_street || p.road_class === 'pedestrian')) }, km = r => num(metres(r) / 1000, 1);
     for (const p of streets) found[judge(p, WHO[who][0])].push(p);
-    box.innerHTML = `<div class="b tg" role="group" aria-label="${T('who-fits.who')}">${Object.keys(WHO).map(k => `<button data-who="${k}" aria-pressed="${k === who}">${T(WHO[k][1])}</button>`).join('')}</div>`
-      + `<p style="margin-top:12px">${T('who-fits.need', { w: num(WHO[who][0], 1) })}</p>`
-      + '<div class="keys">' + ['fits', 'narrow', 'unknown', 'ped'].filter(k => k !== 'ped' || found.ped.length).map(k => `<div class="k" data-found="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${Math.max(2, LOOK[k][1])}px"></i><b>${T(LOOK[k][2])}</b><b>${T('km', { w: km(found[k]) })}</b></div>`).join('') + '</div>'
+    const choices = `<div class="b tg" role="group" aria-label="${T('who-fits.who')}">${Object.keys(WHO).map(k => `<button data-who="${k}" aria-pressed="${k === who}">${T(WHO[k][1])}</button>`).join('')}</div>`
+      + `<p style="margin-top:12px">${T('who-fits.need', { w: num(WHO[who][0], 1) })}</p>`;
+    // the point stays while the town and the choice allow it
+    const { town, part, roads } = app, here = `${town} ${part}`, can = Object.keys(WHO).filter(k => NEAR[k].includes(town));
+    if (near && (near.here !== here || !can.includes(who))) near = null;
+    const choose = () => { for (const b of box.querySelectorAll('[data-who]')) b.onclick = () => { who = b.dataset.who; again(`[data-who=${who}]`); }; };
+    if (near) {
+      box.innerHTML = `${choices}<div></div>`; choose();
+      const under = map.getPane('roads').style, inner = box.lastElementChild, end = () => { stop = () => {}; under.filter = ''; marks.off('remove', end); };
+      stop = end; under.filter = 'grayscale(1) opacity(.3)'; marks.on('remove', end);
+      return import('../reach.js').then(x => x.show(inner, app, { state: near, judge: p => judge(p, WHO[who][0]), steps: who === 'together', again, back: () => { near = null; again('[data-reach=ask]'); } }))
+        .catch(e => { app.fault(e, 'how far in 10 minutes'); inner.textContent = T('not_loaded'); });
+    }
+    const to = can.includes(who) ? who : can[0]; // when the widths here do not answer it for this choice, the button names the one that they do
+    box.innerHTML = `${choices}<div class="keys">` + ['fits', 'narrow', 'unknown', 'ped'].filter(k => k !== 'ped' || found.ped.length).map(k => `<div class="k" data-found="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${Math.max(2, LOOK[k][1])}px"></i><b>${T(LOOK[k][2])}</b><b>${T('km', { w: km(found[k]) })}</b></div>`).join('') + '</div>'
+      + (roads && to ? `<button class="more" data-reach="ask">${to === who ? T('who-fits.reach.ask') : T('who-fits.reach.ask_for', { who: T(WHO[to][1]) })}</button>` : '')
       + `<div class="un">${T('who-fits.clear')}</div><details class="rest"><summary>${T('who-fits.how')}</summary><div>${['who-fits.method', 'who-fits.classes'].map(k => `<p class="s">${T(k)}</p>`).join('')}</div></details>`;
-    for (const b of box.querySelectorAll('[data-who]')) b.onclick = () => { who = b.dataset.who; marks.clearLayers(); this.map(box, app); box.querySelector(`[data-who=${who}]`).focus(); };
+    choose();
+    const ask = box.querySelector('[data-reach=ask]'); if (ask) ask.onclick = () => { who = to; near = { here, at: null }; again('[data-reach=back]'); };
 
     // these colours replace those of the view, which stay as a grey shade, so that a chosen street can still be seen
     if (!map.getPane('who-fits')) Object.assign(map.createPane('who-fits').style, { zIndex: 410, pointerEvents: 'none' });

@@ -542,5 +542,5 @@ const Walk = (() => {
       },
     };
   }
-  return { kindOf, kindsOf, unpack, network, snap, find, passed, panel };
+  return { kindOf, kindsOf, unpack, network, snap, slice, find, passed, panel };
 })();

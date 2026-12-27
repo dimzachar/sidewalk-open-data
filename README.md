@@ -420,6 +420,12 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 
 **A link to a route.** "Share this route" gives `/<town>?route=<lat>,<lon>,<lat>,<lon>&with=<choices>`, and `&part=<n>` in a town with parts. The choices are those of `unknown`, `steps`, `ramps` and `short` that are on, joined with `-`. It holds the two points and never the route itself, which is worked out again from today's data. The address inside the page is `/#<town>-<part>/route/<points>/<choices>`.
 
+**How far in 10 minutes.** The tool "Wheelchair, pram" shows from a pressed point which streets one reaches on wide enough sidewalks, beside all that somebody on foot reaches (`site/reach.js`). It uses the network of the routes, at 1.2 m a second for everybody, so that only the sidewalks make the difference.
+
+- What no source measured is never taken as wide enough. It has a colour of its own, and the page says how far one would get if all of it were. Pedestrian streets count as usable, footpaths as unknown, and steps are for people on foot.
+- `NEAR` in `site/features/who-fits.js` lists the towns that offer it, for each choice: only where from fewer than half of the starting points most of what is near is unknown. `tests/test_reach.py` measures every town with routes and fails when one belongs in the list or no longer does.
+- It says nothing about obstacles, kerbs, ramps or slope, so the real reach is smaller.
+
 **Athens and Chania** also have ramps. There a route follows one side of each street, goes round corners freely, and changes sides only by crossing at a junction. `scripts/build_walk.py` finds what the source says about crossing at each end of each stretch: the ramps of the crossing in Athens, the rating of the ramps on both sides in Chania. The worse record counts where two differ, and no record means unknown. A crossing of Athens that is level with the street or at a pedestrian street needs no ramp by the survey's legend, so it counts as `level` and adds nothing.
 
 - In the second route each crossing counts as 10 m. With "Avoid crossings without ramps" on, it counts as 150 m more without a ramp or with one rated not adequate, 100 m with a ramp at one end only, and 75 m when unknown. These numbers are choices of this map too.
