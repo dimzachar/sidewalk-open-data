@@ -75,8 +75,8 @@ dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:5px 12px;
 .spot.right span,.spot.hush span{left:calc(50% + 12px)}.spot.left span{right:calc(50% + 12px)}.spot.below span{top:calc(50% + 13px)}.spot.above span{bottom:calc(50% + 13px)}.spot.hush span{visibility:hidden;background:var(--land)}.spot.hush:is(:hover,:focus-visible) span{visibility:visible}.leaflet-marker-icon:has(.spot:is(:hover,:focus-visible)){z-index:999!important}
 @media(max-width:680px){#maps:has(#greece:not([hidden])){height:82vh}#greece>p{gap:4px 14px;font-size:13px}}
 /* no town is open yet: only the search, the map of Greece and the links to the other pages */
-.start #msg~*:not(#g-pages),.start #greece-close,.start:has(#greece:not([hidden])) #town-map{display:none}
-.start aside{display:flex;flex-direction:column}.start :is(#ttl,#intro){order:-1}.start #g-pages{order:2;margin-bottom:20px}.start #town{min-height:52px;border:2px solid var(--ink);font-size:18px}.start label[for=town]{font-size:18px}
+.start #msg~*:not(#g-pages,#legal),.start #greece-close,.start:has(#greece:not([hidden])) #town-map{display:none}
+.start aside{display:flex;flex-direction:column}.start :is(#ttl,#intro){order:-1}.start #g-pages{order:2;margin-bottom:20px}.start #legal{order:3}.start #town{min-height:52px;border:2px solid var(--ink);font-size:18px}.start label[for=town]{font-size:18px}
 @media(max-width:680px){.start body{display:flex;flex-direction:column}.start aside{display:contents}.start :is(#x,aside>*){margin-inline:16px}.start #ttl{margin-top:20px}.start #near-private{margin-bottom:14px}.start #maps:has(#greece){order:1;position:relative;height:66vh;margin-bottom:16px}}
 /* finding a street */
 html:not(.start) #near-private:has(+#near-msg:empty){display:none}#near-private{margin:0 0 6px}.way{width:16px;border-top:5px solid var(--soft)}#town-list li[aria-selected=true] :is(.way,.spot-at){border-color:currentColor}.spot-at{width:12px;height:12px;margin:0 2px;border-radius:50%;border:3px solid var(--soft);flex:none}.at-place{white-space:normal;width:max-content;max-width:200px}
@@ -87,7 +87,7 @@ html:not(.start) #near-private:has(+#near-msg:empty){display:none}#near-private{
 main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12px 16px;background:var(--ink);color:var(--land)}#skip:not(:focus){clip-path:inset(50%)}:is(#card h3,#ttl):focus{outline:0}
 #map:focus-visible{outline-offset:-3px}#map:focus-visible::after{content:"";position:absolute;z-index:900;top:50%;left:50%;width:34px;height:34px;margin:-17px;border:3px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px var(--land),inset 0 0 0 2px var(--land);pointer-events:none}
 #map-help{display:none}#map:focus-visible~#map-help{display:block;position:absolute;z-index:1;top:10px;left:56px;right:10px;margin:0;padding:8px 12px;background:var(--land);border:1px solid var(--ink);border-radius:4px}
-#g-pages a{padding-block:3px}#wk-sum{margin-top:14px}:is(#wk-sum,.pick+.s,#near-msg):empty{margin:0}
+#g-pages a{padding-block:3px}#legal{margin:12px 0 0}#legal a{display:inline-flex;align-items:center;min-height:44px}#wk-sum{margin-top:14px}:is(#wk-sum,.pick+.s,#near-msg):empty{margin:0}
 @media(max-width:680px){html:not(.start) aside :is(a,button,input,select,textarea,summary){scroll-margin-top:calc(42vh + 12px)}}
 @media(forced-colors:active){:is(#map,.k i,.dot,.mark,.x>div,.wk-key,.find-key,.way){forced-color-adjust:none}button:not(.k)[aria-pressed=true],#town-list li[aria-selected=true]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}}
 </style></head><body><main>
@@ -190,8 +190,8 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 <p><a href="compare" data-t="compare.link"></a></p>
 <p><a href="coverage" data-t="coverage.link"></a> · <a href="news" data-t="news.link"></a></p>
 <p><a href="space" data-t="space.link"></a></p>
-<p><a href="terms" data-t="legal.terms"></a> · <a href="privacy" data-t="legal.privacy"></a></p>
 </div></details>
+<p id="legal"><a href="terms" data-t="legal.terms"></a> · <a href="privacy" data-t="legal.privacy"></a></p>
 </aside></main>
 <section id="paper"></section>
 <script>

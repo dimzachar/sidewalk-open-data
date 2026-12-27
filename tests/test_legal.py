@@ -22,9 +22,19 @@ def test_every_page_links_both_in_its_own_language():
             own = 'el/' if f.parent == SITE / 'el' else ''      # the Greek editions link each other
             assert all(f'<a href="/{own}{p}">{TEXT[f"legal.{p}"][lang]}</a>' in body for p in L.OPEN), (f, lang)
 
-def test_the_map_and_the_report_form_lead_to_them(visit):
+@pytest.mark.parametrize('size', [(390, 844), (1280, 800)])
+@pytest.mark.parametrize('locale, lang', [('en-GB', 'en'), ('el-GR', 'el')])
+@pytest.mark.parametrize('town', ['', 'athens-1'])
+def test_the_home_page_and_a_town_show_both_links_without_opening_anything(visit, size, locale, lang, town):
+    page = ready(visit(*size, locale=locale, town=town), False); assert page.locator('.group[open]').count() == 0
+    if not town: page.locator('.spot').first.wait_for()
+    for name in L.OPEN:
+        link = page.locator(f'#legal a[href="{name}"]'); assert link.is_visible() and link.inner_text() == says(name, lang) and link.bounding_box()['height'] >= 44
+    assert page.evaluate("(() => {const e = document.getElementById('legal').getBoundingClientRect(); return [...document.querySelectorAll('.group, #maps')].every(g => !g.checkVisibility() || g.getBoundingClientRect().bottom <= e.top + 1 || g.getBoundingClientRect().right <= e.left + 1)})()")
+    page.click('#legal a[href="privacy"]'); page.wait_for_url('**/privacy'); assert not page.problems
+
+def test_the_report_form_leads_to_what_happens_with_a_report(visit):
     page = visit(); ready(page)
-    assert page.get_attribute('#g-pages [data-t="legal.terms"]', 'href') == 'terms' and page.get_attribute('#g-pages [data-t="legal.privacy"]', 'href') == 'privacy'
     find(page, 'Πλαστήρα'); page.locator('#card a[href="privacy#report"]').wait_for(state='attached')
     page.goto(page.site + 'privacy#report'); assert page.locator('#report-en').get_attribute('open') is not None and not page.problems
 
