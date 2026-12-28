@@ -1,0 +1,36 @@
+"""The pages with the text at twice its size on a small phone, as many people with weak sight read them: no word is cut into single letters and nothing lies on something else."""
+import pytest
+
+BIG = """() => { const all = [...document.querySelectorAll('body, body *')].filter(e => !e.closest('svg')).map(e => [e, getComputedStyle(e)]).map(([e, s]) => [e, parseFloat(s.fontSize), s.lineHeight]);
+  for (const [e, size, line] of all) { e.style.fontSize = 2 * size + 'px'; if (line.endsWith('px')) e.style.lineHeight = 2 * parseFloat(line) + 'px'; } }"""
+# the longest word of an element needs no more room than it has
+WHOLE = """q => [...document.querySelectorAll(q)].filter(e => e.checkVisibility()).filter(e => { const room = e.getBoundingClientRect().width, c = document.createElement('span'); c.style.cssText = 'position:absolute;white-space:nowrap';
+  e.append(c); const broken = [...e.firstChild.textContent.split(/[\\s-]+/)].some(w => { c.textContent = w; return c.getBoundingClientRect().width > room + 1; }); c.remove(); return broken; }).map(e => e.textContent)"""
+APART = """([a, b]) => [...document.querySelectorAll(a)].filter(e => { const words = document.createRange(); words.selectNodeContents(e); return words.getBoundingClientRect().right > e.parentElement.querySelector(b).getBoundingClientRect().left; }).map(e => e.textContent)"""
+GAME = 'duel#a=athens,n,38.00279,23.74142&b=athens,n,37.96895,23.74643'
+
+def opened(visit, path, width, wait, **more):
+    """A page zoomed to twice its size on a phone 360 wide has room for 180, and where only the text grows it keeps 360."""
+    page = visit(width, 740, town='', **more); page.goto(page.site + path); page.locator(wait).first.wait_for()
+    if width == 360: page.evaluate(BIG)
+    assert page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems; return page
+
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+@pytest.mark.parametrize('path', ['worst/chania', 'compare'])
+def test_the_names_in_the_lists_stay_whole(visit, path, locale):
+    page = opened(visit, path, 180, 'main:not([hidden]) ol h3, main:not([hidden]) ol h2', locale=locale)
+    names = page.locator('main:not([hidden]) ol summary > :is(h2, h3)'); assert names.count() >= 10
+    assert min(names.evaluate_all('v => v.filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect().width)')) >= 50      # one letter under the other before
+
+@pytest.mark.parametrize('width', [180, 360])
+def test_two_neighbourhoods_stand_under_each_other(visit, width):
+    page = opened(visit, GAME, width, '.ring.two .card', locale='el-GR'); a, b = [page.locator('.ring.two .card').nth(n).bounding_box() for n in (0, 1)]
+    assert b['y'] >= a['y'] + a['height'] and page.evaluate(WHOLE, '.card :is(h2, .figure)') == []
+
+def test_and_beside_each_other_with_the_usual_text(visit):
+    page = visit(320, 740, town='', locale='el-GR'); page.goto(page.site + GAME); page.locator('.ring.two .card').first.wait_for(); a, b = [page.locator('.ring.two .card').nth(n).bounding_box() for n in (0, 1)]
+    assert a['y'] == b['y'] and abs(a['width'] - b['width']) < 1 and not page.problems
+
+@pytest.mark.parametrize('width', [180, 360])
+def test_the_places_in_an_article_do_not_lie_on_the_names(visit, width):
+    page = opened(visit, 'embed?town=chania&list=worst&lang=el', width, '#list a', locale='el-GR'); assert page.locator('#list .place').count() == 10 and page.evaluate(APART, ['.place', '.name']) == []
