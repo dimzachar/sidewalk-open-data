@@ -67,6 +67,9 @@ def test_a_visitor_opens_the_town(visit):
     m = metres(p for p in ROWS if not p['survey_pedestrian_street']); del m[None]
     assert f"{round(100 * (m['none'] + m['<1.0'] + m['1.0-1.5']) / sum(m.values()))}%" in page.inner_text('#ttl') and colours(page) > 2
     assert '1.6–2.0 m' in page.inner_text('#keys') and 'not clear passage' in page.inner_text('#about-chaidari')
+    # the plan's class goes up to 1.5 m, and the next one starts at 1.6 m
+    worst = (ROOT / '_site/worst/chaidari.html').read_text(encoding='utf8'); question = (ROOT / '_site/chaidari-question.json').read_text(encoding='utf8')
+    assert '1.5 m wide or less' in page.inner_text('#ttl') and 'wider than 1.5 m on either side' in worst and 'under 1.5 m' not in worst and 'κάτω από 1,5 μ.' not in worst + question
     assert 'obility plan' in details(page, 'obility plan') and not page.problems
 
 def test_the_town_is_all_greek_on_a_phone(visit):
