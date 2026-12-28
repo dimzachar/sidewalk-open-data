@@ -1,10 +1,10 @@
-/* The page of one school, and with other texts of one hospital or health centre (scripts/build_hospital.py): the streets around it without a good side, a picture of them to share, and a letter to the municipality. scripts/build_school.py says what is counted.
+/* The page of one school, and with other texts of one hospital or health centre (scripts/build_hospital.py) or of one bus stop (scripts/build_stop.py): the streets around it without a good side, a picture of them to share, and a letter to the municipality. scripts/build_school.py says what is counted.
    - A school with something to send has an address of its own, /school/<town>/<lat>-<lon>, so that an app shows its picture beside the link. That is a small file which leads on to
      /school#<town>/<lat>,<lon>, and this page then writes the first form in the address bar again, because people copy it from there. Both forms are in people's messages: keep them working.
    - The page sends nothing and stores nothing.
    - The letter is in Greek, because the municipality reads it. The English page has a translation.
    - Where no street is known to be without a good side there is neither a picture nor a letter.
-   tests/test_school.py and tests/test_hospital.py work the figures out again from the data. */
+   tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
 const { page: own, near, towns, text } = JSON.parse(document.getElementById('known').textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const LINES = 8, ROWS = 5, SAME = 60; // streets in the letter and on the picture, and metres: a school further than this from where the link points is another one
@@ -29,6 +29,8 @@ const beside = (l, s, name) => (s.by ? words(l)('near_street', { school: name, s
 const called = (l, s) => (s.name ? written(l, s.name) : beside(l, s, words(l)('unnamed')));
 /** Where the school is: the town, or the municipality next door, where only the streets on the town's own side are counted. */
 const place = (l, t, s) => (s.next || t.name)[l], side = (l, t, s) => (s.next ? words(l)('next', { town: t.name[l] }) : '');
+/** What a bus stop itself has: nothing for the other places. */
+const here = (l, t, s) => (s.stop ? words(l)('at_stop', { street: s.stop[0] ? written(l, s.stop[0]) : words(l)('no_name'), widths: t.widths[s.stop[1]][l] }).replace(/([^.])$/, '$1.') : '');
 /** How much of it has no sidewalk at all: some metres, all of them, or nothing to say. */
 const missing = (W, [bad, none]) => (none && (none === bad ? W('all_none') : W('say_none', { none })));
 const source = (l, t, i) => `${t.sources[i][l]} (${t.sources[i].year || words(l)('undated')})`;
@@ -37,7 +39,7 @@ function letter(l, town, t, s) {
   const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, LINES);
   const body = [
     W('hello'), '', W('about', { school, town: at }), '',
-    [W('counted', { near, bad, w: number(l, t.limit) }), missing(W, s.metres), W(none === bad ? 'children_road' : 'children'), unknown && W('unread', { unknown }), side(l, t, s)].filter(Boolean).join(' '), '',
+    [here(l, t, s), W('counted', { near, bad, w: number(l, t.limit) }), missing(W, s.metres), W(none === bad ? 'children_road' : 'children'), unknown && W('unread', { unknown }), side(l, t, s)].filter(Boolean).join(' '), '',
     s.streets.length > LINES ? W('worst', { n: LINES }) : W('where'),
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
@@ -65,8 +67,10 @@ function map(c, C, s) {
 function draw(l, t, s) {
   const D = Picture.drawing, C = D.palette(), canvas = Object.assign(document.createElement('canvas'), { width: WIDE, height: HIGH }), c = canvas.getContext('2d'), width = WIDE - 2 * SIDE, W = words(l), w = number(l, t.limit), [bad, none, , unknown] = s.metres;
   c.fillStyle = C.sea; c.fillRect(0, 0, WIDE, HIGH);
-  let y = D.write(c, called(l, s), SIDE, 24, { weight: 800, from: 54, to: 32, single: 46, width, most: 2, color: C.ink, gap: 1.06 });
-  D.write(c, s.next ? s.next[l] : `${t.name[l]}. ${W('around')}`, SIDE, y + 2, { from: 30, to: 24, width, color: C.ink });
+  // the street of a stop stands in the line below, so its name is enough here
+  let y = D.write(c, s.stop && !s.name ? W('unnamed') : called(l, s), SIDE, 24, { weight: 800, from: 54, to: 32, single: 46, width, most: 2, color: C.ink, gap: 1.06 });
+  y = D.write(c, s.stop ? `${W('school')}, ${t.name[l]}` : s.next ? s.next[l] : `${t.name[l]}. ${W('around')}`, SIDE, y + 2, { from: 30, to: 24, width, color: C.ink });
+  if (s.stop) D.write(c, here(l, t, s), SIDE, y, { from: 30, to: 19, width, color: C.ink });
   map(c, C, s);
   const beside = SIDE / 2 + DISC + 24, room = { width: WIDE - SIDE / 2 - beside, color: C.ink };
   y = D.write(c, W('m', { n: bad }), beside, TOP + 60, { ...room, weight: 800, from: 124, to: 80, color: C.w0, gap: 1.05 });
@@ -119,7 +123,7 @@ async function result(box, l, town, t, s, current) {
   if (!s.streets.length) { box.innerHTML = `<p>${whose}</p><p>${W('nothing', { near })}</p>${rest}<div class="folds">${s.sources.length ? sources : ''}</div>`; return; }
   const say = [W('say', { w }), missing(W, s.metres)].filter(Boolean).join(' '), { subject, body } = letter('el', town, t, s), to = t.letter, where = to.email ? 'to' : to.page ? 'page' : 'no_address';
   const lead = text[where][l].replace(/\{(\w+)\}/g, (_, k) => ({ email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: esc(to.seen?.split('-').reverse().join('/')) })[k]);
-  box.innerHTML = `<p>${whose}</p><p class="big">${W('m', { n: bad })}</p><p>${say}</p>${rest}<div class="pic"></div><div class="act"><button class="first send" hidden>${W('send')}</button><a class="save" hidden>${W('save')}</a><button class="link">${W('copy_link')}</button></div><p class="s said" role="status"></p>
+  box.innerHTML = `<p>${whose}${s.stop ? `. ${esc(here(l, t, s))}` : ''}</p><p class="big">${W('m', { n: bad })}</p><p>${say}</p>${rest}<div class="pic"></div><div class="act"><button class="first send" hidden>${W('send')}</button><a class="save" hidden>${W('save')}</a><button class="link">${W('copy_link')}</button></div><p class="s said" role="status"></p>
     <h2>${W('letter')}</h2><p>${W('letter_intro')}</p><p class="address">${lead}</p><textarea id="body" lang="el" rows="14" aria-label="${W('body_label')}">${esc(body)}</textarea>
     <div class="act"><button class="first copy">${W('copy')}</button>${where === 'page' ? '' : `<a class="mail" href="mailto:">${W('mail')}</a>`}</div><p class="s copied" role="status"></p>${l === 'en' ? `<details class="fold"><summary><h2>${W('in_english')}</h2></summary><div><p class="s english">${esc(letter('en', town, t, s).body)}</p></div></details>` : ''}<p class="s">${W('private')}</p>
     <div class="folds"><details class="fold streets"><summary><h2>${W('streets')}</h2></summary><div><ul class="rows">${s.streets.map(([name, m, , i, at]) => `<li><a href="/${l === 'el' ? 'el' : ''}#${esc(at)}">${esc(name ? written(l, name) : W('street'))}</a><br>${W('row', { n: m, widths: esc(t.widths[i][l]) })}</li>`).join('')}</ul></div></details>${sources}</div>`;
@@ -136,7 +140,7 @@ async function result(box, l, town, t, s, current) {
     const file = new File([blob], `${town}-${called(l, s).replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 60)}.png`, { type: 'image/png' });
     if (last) URL.revokeObjectURL(last);
     last = URL.createObjectURL(file);
-    const spoken = [called(l, s), place(l, t, s), `${W('m', { n: bad })} ${say}`, ...s.streets.slice(0, ROWS).map(([name, m, , i]) => `${name ? written(l, name) : W('street')}: ${W('m', { n: m })}, ${t.widths[i][l]}`), notes(l, t, s)].join('. ').replace(/\.\./g, '.');
+    const spoken = [called(l, s), place(l, t, s), here(l, t, s), `${W('m', { n: bad })} ${say}`, ...s.streets.slice(0, ROWS).map(([name, m, , i]) => `${name ? written(l, name) : W('street')}: ${W('m', { n: m })}, ${t.widths[i][l]}`), notes(l, t, s)].filter(Boolean).join('. ').replace(/\.\./g, '.');
     $('.pic').innerHTML = `<img src="${last}" width="${WIDE}" height="${HIGH}" alt="${esc(spoken)}">`;
     Object.assign($('.save'), { href: last, download: file.name, hidden: false });
     const send = { files: [file], text: `${called(l, s)}, ${place(l, t, s)}: ${W('m', { n: bad })} ${say}\n${url}` };

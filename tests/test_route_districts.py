@@ -9,6 +9,11 @@ ROUTE = 'athens-1/route/38.007336,23.727915,38.006731,23.723901/unknown'
 rows = lambda asked: sorted({n for n in asked if re.fullmatch(r'athens-\d\.json', n)})
 data = "async () => Object.fromEntries(await Promise.all([1,2,3,4,5,6,7].map(async n => [n, [...new Set(Data.unpack(await (await fetch(`athens-${n}.json`)).json()).map(p => p.street_name))]])))"
 
+def press(page, view):
+    """Choose a view and wait until its own colours are listed. The page was idle before, so waiting for an idle network alone does not wait for the files of the view."""
+    before = page.inner_text('#keys'); page.click(f'#m-{view}'); page.wait_for_function("before => document.querySelector('#keys').innerText !== before", arg=before)
+    page.wait_for_load_state('networkidle'); page.wait_for_timeout(100)
+
 def follow(visit, address=ROUTE, hold=None):
     page = visit(town='agios-nikolaos'); ready(page, False); page.asked = []
     page.on('request', lambda r: page.asked.append(r.url.rsplit('/', 1)[-1].split('#')[0]))
@@ -27,9 +32,9 @@ def test_only_the_districts_of_the_route_are_fetched_and_drawn(visit):
 def test_figures_stay_those_of_the_open_district_in_every_view(visit):
     page = ready(visit(town='athens-1'), False); alone = {}
     views = ('fix', 'steps', 'road', 'walk')
-    for v in views: page.click(f'#m-{v}'); page.wait_for_load_state('networkidle'); page.wait_for_timeout(100); alone[v] = page.evaluate(FIGURES)
+    for v in views: press(page, v); alone[v] = page.evaluate(FIGURES)
     page = follow(visit)
-    for v in views: page.click(f'#m-{v}'); page.wait_for_load_state('networkidle'); page.wait_for_timeout(100); assert page.evaluate(FIGURES) == alone[v], v
+    for v in views: press(page, v); assert page.evaluate(FIGURES) == alone[v], v
     parts = {n[7] for n in rows(page.asked)}; assert {n for n in page.asked if n.endswith('-access.json')} == {f'athens-{p}-access.json' for p in parts}
     assert page.locator('#wk-out').is_visible() and not page.problems
 

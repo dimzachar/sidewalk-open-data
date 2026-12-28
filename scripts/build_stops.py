@@ -17,7 +17,7 @@ import build_open_data, page_folds, town_files
 from address import SITE
 from page_folds import fold, folds
 
-LIMITS, REACH, TIE, SAME, ACROSS = (1.5, 1.0), 15, 5, 5, 50
+LIMITS, REACH, TIE, SAME, ACROSS, BOTH_WAYS = (1.5, 1.0), 15, 5, 5, 50, 100
 KINDS = ('study', 'surveyed', 'outline')      # the first that a side has counts; tags and estimates never do
 OTHER = {'left': 'right', 'right': 'left'}
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
@@ -101,6 +101,15 @@ def town_stops(stretches, stops):
     listed.sort(key=lambda x: (-x['missing'], x['stretch']['street_name'] or '~', x['name'] or '~', x['xy']))
     return {'limit': limit, 'count': count, 'listed': listed}
 
+def together(listed):
+    """The listed stops as (the first, all of them): those with the same name on the same street within BOTH_WAYS m are mostly the two directions of a line, and have one page of their own (build_stop.py)."""
+    groups = []
+    for x in listed:
+        for first, all_of_them in groups:
+            if (first['name'], first['stretch']['street_name']) == (x['name'], x['stretch']['street_name']) and Point(to_m(*first['xy'])).distance(Point(to_m(*x['xy']))) <= BOTH_WAYS: all_of_them.append(x); break
+        else: groups.append((x, [x]))
+    return groups
+
 def load(data, out, kind='bus_stop', find=town_stops):
     """What find(stretches, places of this kind) says about each town: (towns, names of those left out for their terms, the day OpenStreetMap was read)."""
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: index = json.load(f)
@@ -156,7 +165,7 @@ def content(texts, lang, towns, closed, day, read_on):
     order = sorted(towns, key=lambda n: (-towns[n]['count']['listed'], towns[n]['name'][lang])); found = [n for n in order if towns[n]['listed']]
     judged = lambda t: t['count']['listed'] + t['count']['fine']
     out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
-           f'<p>{esc(T("count", n=sum(len(towns[n]["listed"]) for n in found), all=sum(judged(t) for t in towns.values()), towns=len(found)))}</p>']
+           f'<p>{esc(T("count", n=sum(len(towns[n]["listed"]) for n in found), all=sum(judged(t) for t in towns.values()), towns=len(found)))}</p>', f'<p><a href="./stop">{esc(T("ask_any"))}</a></p>']
     lists = []
     for n in found:
         t = towns[n]; year = t['year'] if (t['year'] or '')[:4].isdigit() else T('undated')
@@ -164,9 +173,10 @@ def content(texts, lang, towns, closed, day, read_on):
         rows = []
         about = (f'<p>{esc(T("town", n=len(t["listed"]), all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}'
                    + (f' {esc(T("coarse", first=num(LIMITS[0]), limit=num(t["limit"])))}' if t['limit'] != LIMITS[0] else '') + (f' {esc(t["why"][lang])}' if t['why'] else '') + ('' if t['says_none'] else f' {esc(T("no_none"))}') + f'</p><p class="s">{esc(T("source", year=year))} {source}</p><p><a href="./#{n}">{esc(texts["fold.map"][lang])}</a></p>')
+        page = {tuple(x['xy']): first['xy'] for first, all_of_them in together(t['listed']) for x in all_of_them}
         for x in t['listed']:
-            s = x['stretch']
-            rows.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b>{esc(x["name"] or T("unnamed"))}</b><span>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p></li>')
+            s = x['stretch']; lon, lat = page[tuple(x['xy'])]
+            rows.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b>{esc(x["name"] or T("unnamed"))}</b><span>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p><p class="s"><a href="./stop#{n}/{lat:.5f},{lon:.5f}">{esc(T("ask"))}</a></p></li>')
         lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="stops-{n}-{lang}" data-town="{n}"'))
     out.append(folds(*lists)); more = []
     more.append(fold(esc(T("read_title")), f'<ul class="notes"><li>{esc(T("unknown_all", unknown=sum(t["count"]["unknown"] for t in towns.values())))}</li>' + ''.join(f'<li>{esc(T("note." + k, reach=REACH, day=date(read_on)))}</li>' for k in ('osm', 'unknown', 'corner', 'clear', 'ramps')) + '</ul>'))

@@ -5,6 +5,6 @@ The places are those of /health (build_health.py), also the ones that are not on
 """
 import build_health, build_school
 
-HOSPITAL = build_school.Kind('hospital', 'health', 'health', build_health.services)
+HOSPITAL = build_school.Kind('hospital', 'health', 'health', lambda stretches, places: build_health.services(places))
 
 def build(data, page, out, preview): return build_school.build(data, page, out, preview, HOSPITAL)
