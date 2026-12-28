@@ -78,6 +78,13 @@ def test_a_parent_chooses_the_school_and_sends_the_picture(visit):
     page.click('.link'); page.wait_for_function("document.querySelector('.said').textContent"); assert page.evaluate('navigator.clipboard.readText()').endswith(f'/school/rafina/{path}')
     page.go_back(); page.wait_for_function("!document.querySelector('.pic')"); assert not page.problems
 
+@pytest.mark.parametrize('whole, one', [('schools', 'school'), ('health', 'hospital'), ('stops', 'stop')])
+def test_who_comes_from_the_greek_list_stays_in_greek(visit, whole, one):
+    page = visit(390, 844, town='', locale='en-GB'); page.goto(f'{page.site}el/{whole}'); page.get_by_role('link', name=TEXT[f'{whole}.ask_any']['el']).click(); page.wait_for_url(f'**/{one}')
+    assert page.locator('main:visible').get_attribute('lang') == 'el'
+    page.click('#lang'); page.reload(); assert page.locator('main:visible').get_attribute('lang') == 'en'      # what the visitor chose wins
+    assert not page.problems
+
 def test_a_school_without_such_a_street_offers_nothing_to_send(visit):
     x = next(s for s in KNOWN['athens']['places'] if not s['streets']); page = open_school(visit, 'athens', x); main = page.locator('main:visible'); main.locator('.found p').first.wait_for()
     assert 'nothing to send' in main.inner_text() and page.locator('#body, .pic').count() == 0 and not page.problems
