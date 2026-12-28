@@ -167,6 +167,12 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - `/grade/<town>` is the address to send to people. Apps show the picture beside it, and a browser goes on to the town on `/compare`. Keep it working, because it stays in posts and articles.
 - Where a plan states a share of its own, `"note"` under `"compare"` in the town's file says it beside the grade, and which grade it would give. For Chalkida that is another one: D by the plan's 70%, F by the 80% counted here without pedestrian streets.
 
+### The worst streets of a town
+
+`/worst/<town>` lists the ten worst streets of a town to walk, and is the address to send to people. Each street leads to its card on the map, to "I can't pass here" and to the letter to the municipality. `scripts/build_worst.py` makes the page and its pictures with every build, so a new town needs nothing for it. A street stands where its metres put it on which both sides were measured and neither has a sidewalk of 1.5 m (1 m in Athens, whose survey has no class that ends at 1.5 m).
+
+A town has no list when fewer than ten of its streets have 100 m of that, when its widths come from a drawing or mean something else than elsewhere, or when its street names must stay in a file of their own, as in Lamia.
+
 ## The streets as text
 
 `scripts/build_streets.py` writes [`/streets`](https://sidewalk-map.q2wz0v.workers.dev/streets) with every build: the widths of every town in tables, for people who cannot read the map, and for search engines. Its rules are at the start of the script. A new town is there by itself.
