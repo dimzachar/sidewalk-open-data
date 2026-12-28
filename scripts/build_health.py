@@ -35,7 +35,9 @@ def services(places):
         if p['kind'] == 'health' and p['name']:
             at = Point(B.to_m(*p['xy']))
             name = near_ramps.same_name(p['name']); again = next((k for k, n, b in seen if at.distance(b) <= (TWICE if n == name else LONGER if n.startswith(name) or name.startswith(n) else -1)), None)
-            if again is not None: out[again] = {**out[again], 'was': [*out[again].get('was', []), p['xy']]}; continue      # its point is in links that people sent
+            if again is not None:      # the shorter name is that of the whole, not of a new building or a department. The other point stays in "was", because it is in links that people sent
+                was = out[again]; whole, part = (p, was) if len(name) < len(near_ramps.same_name(was['name'])) else (was, p)
+                out[again] = {**whole, 'was': [*was.get('was', []), part['xy']]}; continue
             if OTHER_NAMES.get(p['name'], p) in [q['name'] for q in places]: continue
             seen.append((len(out), name, at))
         out.append(p)
