@@ -37,19 +37,23 @@ def _ring(g):
     return [[round(v, 5) for v in _deg(*c)] for c in g.exterior.coords]
 
 def sites(places, kind):
-    """OpenStreetMap often has a school twice, as its grounds and as a point for each school in them. Those are one place here, and so is a bus stop that was mapped twice."""
+    """OpenStreetMap often has a school twice, as its grounds and as a point for each school in them. Those are one place here, and so are a bus stop that was mapped twice
+    and the schools at one point: the point is the address of a page (build_school.py), so a second one there would open the page of the first."""
     found = [(o, metres(Polygon(o['outline']).buffer(0) if 'outline' in o else Point(o['xy']))) for o in places if o['kind'] == kind and o['osm'] not in NO_SCHOOLS]
-    grounds = [i for i, (_, g) in enumerate(found) if g.geom_type != 'Point']; tree = STRtree([found[i][1] for i in grounds]) if grounds else None
-    groups = {i: [i] for i in range(len(found))}
+    groups, first = {}, {}
+    for i, (o, g) in enumerate(found):
+        at = (*(round(v, 5) for v in o['xy']), g.geom_type) if kind == 'school' else i      # two stops or two clinics with different names can stand side by side
+        groups.setdefault(first.setdefault(at, i), []).append(i)
+    grounds = [i for i in groups if found[i][1].geom_type != 'Point']; tree = STRtree([found[i][1] for i in grounds]) if grounds else None
     if kind == 'bus_stop':
         stops = STRtree([g for _, g in found])
         for i, (o, g) in enumerate(found):
             same = [j for j in stops.query(g, 'dwithin', TWICE) if j < i and j in groups and o['name'] and found[j][0]['name'] == o['name']]
             if same: groups[min(same)].append(i); del groups[i]
-    for i, (_, g) in enumerate(found):
-        if g.geom_type != 'Point' or not grounds: continue
-        at = tree.query(g, 'dwithin', 1)
-        if len(at): groups[grounds[min(at)]].append(i); del groups[i]
+    for i in list(groups):
+        if found[i][1].geom_type != 'Point' or not grounds: continue
+        at = tree.query(found[i][1], 'dwithin', 1)
+        if len(at): groups[grounds[min(at)]] += groups.pop(i)
     for i, members in groups.items():
         names = {}      # one name may be there twice, with and without quotation marks
         for j in members:
