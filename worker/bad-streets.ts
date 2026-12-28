@@ -4,7 +4,7 @@ import type { Language, Spot, Spots } from "./open-data.ts";
 
 const idOf = ({ at }: Spot): string => at.join("-");
 
-/** The words of a name without accents, and its numbers without their ending, so that 66ο, 66o and 66 are one. */
+/** As words() in scripts/build_ask.py: the words of a name without accents, and its numbers without their ending, so that 66ο, 66o and 66 are one. */
 function wordsOf(text: string): Array<string> {
 	const plain = text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase().replaceAll("ς", "σ");
 	return (plain.match(/\d+|\p{L}+/gu) ?? []).filter(
@@ -16,23 +16,26 @@ const isNumber = (word: string) => /^\d/.test(word);
 const fits = (wanted: Array<string>, there: Array<string>) =>
 	wanted.every((word) => there.some((other) => (isNumber(word) ? other === word : other.startsWith(word))));
 
-/** The places that fit a name or an id, or all of them. Those with the most metres without a good side come first. */
-export function matching({ places }: Spots, name?: string, id?: string): Array<Spot> {
+/** The numbers of the places that fit a name or an id, or of all. Those with the most metres without a good side come first, as in the file. */
+export function matching({ finds, lines }: Spots, name?: string, id?: string): Array<number> {
+	const all = [...lines.keys()];
 	if (id !== undefined) {
-		return places.filter((spot) => idOf(spot) === id.trim()).slice(0, 1);
+		const at = `"at":[${id.trim().replace("-", ",")}],`;
+		return /^[\d.]+-[\d.]+$/.test(id.trim()) ? all.filter((i) => lines[i].includes(at)) : [];
 	}
-	const wanted = wordsOf(name ?? "");
-	if (name !== undefined && wanted.length === 0) {
+	if (name === undefined) {
+		return all;
+	}
+	const wanted = wordsOf(name);
+	if (wanted.length === 0) {
 		return [];
 	}
-	const found = wanted.length
-		? places.filter((spot) => {
-				const beside = wordsOf(`${spot.by ?? ""} ${spot.stop?.[0] ?? ""}`);
-				return [spot.name, spot.latin].some((one) => fits(wanted, [...wordsOf(one ?? ""), ...beside]));
-			})
-		: places;
-	const whole = found.filter((spot) => [spot.name, spot.latin].some((one) => wordsOf(one ?? "").join(" ") === wanted.join(" ")));
-	return (wanted.length && whole.length === 1 ? whole : found).toSorted((a, b) => b.metres[0] - a.metres[0]);
+	const found = all.filter((i) => {
+		const [greek, latin, beside] = finds[i];
+		return [greek, latin].some((words) => fits(wanted, [...words, ...beside]));
+	});
+	const whole = found.filter((i) => finds[i].slice(0, 2).some((words) => words.join(" ") === wanted.join(" ")));
+	return whole.length === 1 ? whole : found;
 }
 
 const nameOf = ({ name, latin, by, stop }: Spot) => ({

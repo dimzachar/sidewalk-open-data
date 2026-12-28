@@ -183,16 +183,19 @@ export interface Spots {
 	credit: Text;
 	sources: Array<Text & { url: string; year: string }>;
 	widths: Array<Text>;
-	places: Array<Spot>;
+	/** The words to find each place by: of its Greek name, in Latin letters, and of the streets beside it. */
+	finds: Array<[name: Array<string>, latin: Array<string>, beside: Array<string>]>;
+	/** The places, still as text: reading those of all Athens as JSON would take most of the 10 ms. */
+	lines: Array<string>;
 }
 export type Language = keyof Text;
 export type Kind = "school" | "health" | "bus_stop";
-type Ask = { worst?: Record<Language, Worst> } & Partial<Record<Kind, Spots>>;
 
 // What the pages of the worst streets and of one school, hospital or stop say, from scripts/build_ask.py.
 const ASK = "https://assets.local/ask/";
 const askIndexes = once<{ site: string } & Record<Kind | "worst", Array<string>>>();
-const asks = once<Ask>();
+const worstLists = once<Record<Language, Worst>>();
+const spotLists = new Map<string, Spots>();
 
 export async function readAskIndex(): Promise<{ site: string } & Record<Kind | "worst", Array<string>>> {
 	const index = await askIndexes(`${ASK}index.json`);
@@ -201,8 +204,21 @@ export async function readAskIndex(): Promise<{ site: string } & Record<Kind | "
 	}
 	return index;
 }
-/** Only for a town that is in the index. */
-export const readAsk = async (town: string): Promise<Ask> => (await asks(`${ASK}${town}.json`)) ?? {};
+// both only for a town that is in the index
+export const readWorst = async (town: string): Promise<Record<Language, Worst> | undefined> => worstLists(`${ASK}worst/${town}.json`);
+export async function readSpots(kind: Kind, town: string): Promise<Spots | undefined> {
+	const url = `${ASK}${kind}/${town}.json`;
+	const kept = spotLists.get(url);
+	const file = kept ? undefined : await open(url);
+	if (!file) {
+		return kept;
+	}
+	const [head, ...lines] = (await file.text()).trimEnd().split("\n");
+	const spots = { ...(await parsed<Omit<Spots, "lines">>(`${head.slice(0, head.lastIndexOf(","))}}`)), lines: lines.slice(0, -1) };
+	spotLists.set(url, spots);
+	return spots;
+}
+export const readSpot = async ({ lines }: Spots, at: number): Promise<Spot> => parsed<Spot>(lines[at].replace(/,$/, ""));
 
 const column = (lon: number) => Math.floor(((lon + 180) / 360) * 2 ** ZOOM);
 const row = (lat: number) => Math.floor(((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * 2 ** ZOOM);
