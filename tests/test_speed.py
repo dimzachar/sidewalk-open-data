@@ -38,7 +38,7 @@ def test_there_is_room_for_every_municipality_of_greece():
     ALL, KEPT = 332, 2.5      # KEPT: kilobytes that all the towns still to come may add to the page itself
     real = town_files.municipalities(ROOT / 'data'); more = {f'{n}-{i}' if i else n: names for i in range(4) for n, names in real.items()}
     more = {n: more[n] for n in [n for n in more if n not in TOWNS][:ALL - len(TOWNS)]}; assert len(more) + len(TOWNS) == ALL
-    html, known = (SITE / 'index.html').read_text(encoding='utf8'), ' '.join(n + '*' * ('walk' not in t['views']) for n, t in TOWNS.items()); assert html.count(f"'{known}'") == 1
+    html, known = (SITE / 'index.html').read_text(encoding='utf8'), ' '.join(n + '*' * ('walk' not in t['views']) for n, t in TOWNS.items()); assert html.count(f'"{known}"') == 1
     packed = lambda s: len(gzip.compress(s.encode(), 6)) / 1000
     assert packed(html.replace(known, known + ' ' + '* '.join(more) + '*')) - packed(html) <= KEPT
     every = json.loads((SITE / 'all-towns.json').read_text(encoding='utf8')); assert set(every['towns']) == set(TOWNS)

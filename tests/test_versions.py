@@ -1,5 +1,5 @@
 """A page that is open while a new version of the site goes online keeps working: it gets the files of its own version (scripts/build_versions.py, scripts/keep_older.py)."""
-import datetime, json, re, shutil
+import datetime, json, re, shutil, subprocess
 from pathlib import Path
 import pytest
 import build_versions, keep_older
@@ -33,7 +33,7 @@ def later(tmp_path):
     for f in [*SITE.glob('*.js'), *SITE.glob('later-*.json'), SITE / 'lists.json', *(SITE / 'features').glob('*')]: shutil.copy2(f, out / f.relative_to(SITE))
     for p in build_versions.MAP: shutil.copy2(SITE / p, out / p); (out / p).write_text(re.sub(r'/v/\w{8}/', '', (out / p).read_text(encoding='utf8')), encoding='utf8')
     for f in [*out.glob('*.js'), *(out / 'features').glob('*.js')]:
-        with open(f, 'a') as o: o.write('\n/* later */\n')
+        with open(f, 'a') as o: o.write('\nself.later = 1;\n')
     f = out / 'report.js'; code = f.read_text(encoding='utf8'); assert code.count("'council.question_law'") == 1; f.write_text(code.replace('council.question_law', 'council.of_later'), encoding='utf8')
     f = out / 'later-council.json'; f.write_text(f.read_text(encoding='utf8').replace('council.question_law', 'council.of_later'), encoding='utf8')
     build_versions.build(out); return out
@@ -62,6 +62,30 @@ def test_the_copies_ask_for_each_other_by_version():
         for m in re.finditer(r'''['"]([./]*)([\w/-]+\.js)['"]''', b.decode()) if a.endswith('.js') else ():
             assert m[2] in known or m[0][1:-1].startswith('/vendor/') or m[2] in ('sw.js', 'embed.js'), f'{a} asks for {m[0]}'
         assert not re.search(r'''(script|import)\([^)'"]*\+|import\(`''', b.decode()), f'{a} puts the name of a script together'
+
+def readable(place):
+    done = subprocess.run(['node', ROOT / 'scripts/readable.js', place], capture_output=True, text=True); assert done.returncode == 0, done.stderr
+    return done.stdout.split('\n', 1)
+
+def test_what_visitors_get_has_no_comments_and_the_plain_file_keeps_them():
+    for a in json.loads((SITE / 'v/index.json').read_text()):
+        name = a.split('/', 2)[2]
+        if name.endswith('.js'): small, plain = (SITE / a).read_text(encoding='utf8'), (SITE / name).read_text(encoding='utf8'); assert small.count('\n') < 3 + plain.count('`') and len(small) < len(plain), name
+    assert '/**' in (SITE / 'route.js').read_text(encoding='utf8')
+
+def test_the_place_of_a_fault_leads_to_the_readable_code(host, phone):
+    """The browser itself says where: in the page, in a script and in a feature."""
+    page = phone(); code = (ROOT / 'site/index.html').read_text(encoding='utf8')
+    where = lambda run: re.search(r'([\w-]*(?:\.js)?):(\d+):(\d+)\)?$', page.evaluate("async run => { try { await eval(run) } catch (e) { return e.stack.split('\\n').find(l => /:\\d+:\\d+/.test(l)) } }", run), re.M)
+    m = where('num({}, 2)'); file, line = readable(f'page:{m[2]}:{m[3]}'); assert file.startswith('index.html-') and 'num=' in line and line.strip()[:60] in code
+    m = where('Data.unpack({ n: 1, cols: {}, lines: {} })'); assert m[1] == 'data.js'; file, line = readable(m[0].rstrip(')')); n = int(re.search(r'line (\d+)', file)[1])
+    assert file.startswith('data.js, ') and line.strip()[:60] in (SITE / 'data.js').read_text(encoding='utf8').split('\n')[n - 1]
+    a = next(a for a in json.loads((SITE / 'v/index.json').read_text()) if a.endswith('features/who-fits.js'))
+    m = where(f"import('/{a}').then(m => m.default.map(null, null))"); assert m[1] == 'who-fits.js'; file, _ = readable(m[0].rstrip(')')); assert file.startswith('features/who-fits.js, ')
+
+def test_a_fault_says_the_line_and_the_column(host, phone):
+    page = phone(); told = []; page.on('request', lambda r: told.append(r.post_data_json) if r.url.endswith('/api/fault') else None)
+    page.add_script_tag(url=host.url + 'features.js'); page.wait_for_timeout(300); assert re.fullmatch(r'features\.js:\d+:\d+', told[0]['place'])
 
 def test_a_page_that_is_open_gets_the_files_of_its_own_version(host, phone, later):
     page = phone(); assert keep_older.keep(host.url[:-1], later) > 50; publish(host, later); host.asked.clear()

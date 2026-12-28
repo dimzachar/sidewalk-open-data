@@ -217,7 +217,7 @@ let reopening=0;const told=new Set,fault=(message,place)=>{if(reopening)return;m
 const versioned=e=>e.src?.includes('/v/');
 addEventListener('error',e=>{const u=e.target.src,n=history.state?.again||0;if(reopening||!versioned(e.target)||e.target.async||n>2)return;reopening=1;
  fetch(u,{method:'HEAD'}).then(r=>r.ok||r.status==404,()=>0).then(there=>{if(!there){reopening=0;return fault('could not load '+u,'')}setTimeout(()=>{history.replaceState({again:n+1},'');location.reload()},1000<<n)})},true);
-addEventListener('error',e=>e.target.rel=='stylesheet'&&e.target.media=='print'||versioned(e.target)&&e.target.async||fault(e.message||'could not load '+(e.target.src||e.target.href),e.filename?`${e.filename.split('/').pop()||'page'}:${e.lineno}`:''),true);addEventListener('unhandledrejection',e=>fault(e.reason,'promise'));
+addEventListener('error',e=>e.target.rel=='stylesheet'&&e.target.media=='print'||versioned(e.target)&&e.target.async||fault(e.message||'could not load '+(e.target.src||e.target.href),e.filename?`${e.filename.split('/').pop()||'page'}:${e.lineno}:${e.colno}`:''),true);addEventListener('unhandledrejection',e=>fault(e.reason,'promise'));
 </script>
 <script>
 // Every text is in text.json, in English and Greek. scripts/build_site.py puts that file here, and the English text in the page.
