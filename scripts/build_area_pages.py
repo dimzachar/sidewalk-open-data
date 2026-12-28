@@ -2,7 +2,7 @@
 
 - <out_dir>/<town>/<slug>.html is a small page as /<town> is: apps read its preview, and a browser goes on to the map. A file, so it never starts the Worker.
 - <out_dir>/pictures/<town>/<slug>-<el|en>.png is the picture: the name, the figure of site/features/around-here.js, and the map with the circle that is counted.
-  It is there only where enough is measured for a share. Elsewhere the preview is the picture of the town.
+  It is there only where enough is measured for a share, and not for a point in the next municipality. Elsewhere the preview is the picture of the town.
 - <out_dir>/pictures/<town>/areas.json says what there is, by the point of the neighbourhood, for site/features/share-area.js.
 
 The count is that of around-here.js, from the open dataset: the same circle, the same limits. tests/test_share_area.py compares the two.
@@ -77,7 +77,7 @@ def draw(job):
         streets, lines = Near(stretches, lambda s: s['line']), Near(m['lines'], lambda x: x[2])
     for a in areas:
         lat, lon = a['at']; x = told[a['key']] = {'slug': a['slug']}
-        if not able: continue
+        if not able or a['next']: continue      # beyond the boundary nothing is measured, so there is no figure for what lies around it
         every, read, bad = count(streets(lon, lat, AROUND), limit, lon, lat)
         if read < SURE or read < HALF * every: continue
         shown = around(lines, lon, lat); map_ = functools.cache(functools.partial(chart, shown, C, lon, lat)); share = 100 * bad / read; os.makedirs(f'{out}/pictures/{town}', exist_ok=True)
@@ -94,9 +94,9 @@ def places(out):
     """{town: its neighbourhoods}, from the file that the search box reads."""
     with open(f'{out}/neighbourhoods.json', encoding='utf8') as f: file = json.load(f)
     found, used = collections.defaultdict(list), collections.Counter()
-    for name, en, _, i, lon, lat, *_ in file['named']:
+    for name, en, _, i, lon, lat, *more in file['named']:
         town, part = [*file['places'][i], None][:2]; s = slug(name); used[town, s] += 1; n = used[town, s]
-        found[town].append({'name': {'el': name, 'en': en or latin(name)}, 'part': part, 'at': (lat, lon), 'key': ','.join(str(v).removesuffix('.0') for v in (lat, lon)), 'slug': s if n == 1 else f'{s}-{n}'})
+        found[town].append({'name': {'el': name, 'en': en or latin(name)}, 'part': part, 'at': (lat, lon), 'key': ','.join(str(v).removesuffix('.0') for v in (lat, lon)), 'slug': s if n == 1 else f'{s}-{n}', 'next': len(more) > 1})
     return found
 
 def build(data, page, out, site, T, preview, town_pictures):

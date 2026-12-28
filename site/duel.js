@@ -72,7 +72,7 @@ function inside(xy, at) {
 async function hood(town, at) {
   const o = Find.areaAt(await get('neighbourhoods.json'), town, [at[1], at[0]]);
   if (!o) return null;
-  const me = { area: true, town, name: o.area, en: o.en, part: 0, at: o.at };
+  const me = { area: true, town, name: o.area, en: o.en, part: 0, at: o.at, next: o.next };
   if (!towns[town].how) return { ...me, unmeasured: true };
   const [t, pages] = await Promise.all([load(town), get(`pictures/${town}/areas.json`)]), says = tools(t).sides, rows = [], parts = [];
   for (const p of t.rows) {
@@ -117,7 +117,7 @@ function weigh(o, limit) {
 function barred(o) {
   if (o.unmeasured) return 'unmeasured';
   const s = weigh(o, o.t.limit);
-  if (o.area) return s.read < ENOUGH || s.read < HALF * s.all ? 'few' : null;
+  if (o.area) return o.next || s.read < ENOUGH || s.read < HALF * s.all ? 'few' : null;
   if (!s.all) return 'foot';
   return s.read < SURE || s.read < HALF * s.all ? 'few' : null;
 }

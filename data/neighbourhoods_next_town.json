@@ -1,0 +1,43 @@
+{"read_on": "2026-12-28", "towns": {
+"athens": {
+ "n14204288123": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "n2851244203": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "n4241803346": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "n5013934626": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "n5013944020": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "w142896455": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "w199802804": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "w227106244": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "w25258675": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w51516061": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "w780288205": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"}
+},
+"ilioupoli": {
+ "n11771605157": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "w132222377": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w175006243": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"}
+},
+"elliniko-argyroupoli": {
+
+},
+"lykovrysi-pefki": {
+
+},
+"irakleio": {
+ "n13768855115": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
+ "n2860202947": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "n2861736157": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
+ "n360094496": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"}
+},
+"thessaloniki": {
+
+},
+"dafni-ymittos": {
+ "n11771605155": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "w118043388": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w493409988": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"}
+},
+"kalamaria": {
+
+}
+}}
