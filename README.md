@@ -223,6 +223,15 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - The letters come from `site/vendor/commissioner`, not from Google, which would learn the address of every visitor. The 404 page uses the letters of the device, because it loads nothing.
 - Cloudflare's log of each request is off (`invocationLogs`), because it would keep the visitors' addresses. Our own error messages are still logged.
 
+## While a new version goes online
+
+New versions go online many times a day, and pages that are open then fetch the rest of their scripts later. A script of one version and the texts of another do not fit together, so each script of the map, and each file with its texts, has an address that belongs to its content: `/v/<fingerprint>/<name>`.
+
+- `scripts/build_versions.py` makes these copies in the last steps of `npm run site` and writes their addresses into the map page and into the scripts that fetch each other. In `site/`, write the plain name in quotes, as in `script('route.js')`, and never put a name together from pieces. The build cannot find such a name, and `tests/test_versions.py` fails.
+- `scripts/deploy.sh` brings the copies of earlier versions into the build (`scripts/keep_older.py`), so a page that is open finds its own files for 3 days. There are at most 2,000 of them, and only files that changed add to them.
+- A new version reaches Cloudflare's machines within seconds, not at once. A script that is not there yet is asked for again, up to three times in 7 seconds. When it is one of the first scripts of the page, before a visitor can use it, the page opens again, at most three times.
+- The data has no versions, so a change of its format must work with the page before it. The other pages, such as `/duel`, load their scripts at once from the plain addresses.
+
 ## A town without a connection
 
 "Use this town without a connection", in the group "More", keeps the files of a town on the visitor's device (`site/features/offline.js`). `site/sw.js`, a service worker, opens them when the site does not answer. Neither is on the device before the visitor presses "Keep", and both go with the last town that is removed.

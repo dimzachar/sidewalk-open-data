@@ -43,6 +43,9 @@ back() {
   echo "::error::Went back to the version before it, $before"
 }
 
+# the scripts of the versions before, for the pages that are open now
+python3 "$(dirname "$0")/keep_older.py" "$address" .cloudflare/output/v1/workers/default/assets || echo "::warning::The scripts of the version before are not kept: pages that are open now may have to be opened again"
+
 cf deploy --prebuilt --message "$sha" 2>&1 | tee deploy.log || {
   echo "::error::Cloudflare did not accept all of $sha"
   [ "$(online)" = "$before" ] || back         # part of it can be online already

@@ -16,6 +16,8 @@ says = lambda key, lang='en', **v: re.sub(r'\{(\w+)\}', lambda m: v[m[1]], TEXT[
 LEFT = "async () => [(await caches.keys()).length, (await navigator.serviceWorker.getRegistrations()).length]"
 GONE = "async () => !(await caches.keys()).length && !(await navigator.serviceWorker.getRegistrations()).length"
 
+DRAW = next(a for a in json.loads((SITE / 'v/index.json').read_text()) if a.endswith('/draw.js'))      # as the map asks for it, see scripts/build_versions.py
+
 class Host:
     """The built site, and what was published over it since."""
     def __init__(self):
@@ -23,6 +25,7 @@ class Host:
         class Answer(http.server.BaseHTTPRequestHandler):
             def log_message(self, *a): pass
             def do_POST(self): host.asked.append('POST ' + self.path); self.send_response(200); self.end_headers()
+            def do_HEAD(self): self.send_response(200 if host.read(urlsplit(self.path).path[1:]) else 404); self.end_headers()
             def do_GET(self):
                 path = urlsplit(self.path).path[1:]; host.asked.append(path)
                 if host.wait: host.up.wait(host.wait)
@@ -94,7 +97,7 @@ def test_a_kept_town_works_without_a_connection(host, phone, town, street, local
     if 'routes' in TOWNS[name]['tools']: page.wait_for_function("document.querySelectorAll('#wk-names option').length > 5")
     unfold(page); page.wait_for_timeout(500)
     # what is missing is what the page says is missing: pictures, the scale drawing and what is sent
-    assert not {f for f in lost if not re.match(r'api/|pictures/|data/v1/|kept/index\.json|(later-)?picture\.js', f)}, lost
+    assert not {f for f in lost if not re.match(r'api/|pictures/|data/v1/|kept/index\.json|v/\w+/(later-)?picture\.js', f)}, lost
     assert not page.problems
 
 def test_a_route_is_found_without_a_connection(host, phone):
@@ -113,7 +116,7 @@ def test_a_visit_with_a_connection_shows_the_current_site_at_once_and_renews_the
     has(page, '', 'id="second"'); assert copied(page, 'rafina.json').endswith(' ')
     assert page.evaluate('async () => (await caches.keys()).length') == 1
     # only what changed was fetched again for the copy
-    ready(page, False); assert host.asked.count('street-names.json') == 0 and host.asked.count('features/who-fits.js') == 0
+    ready(page, False); assert host.asked.count('street-names.json') == 0 and not [p for p in host.asked if p.endswith('/features/who-fits.js')]
     host.down = True; page.goto('about:blank'); page.goto(host.url); assert page.locator('#second').count() == 1 and page.locator('#kept-line').count() == 1
 
 def test_going_back_to_an_older_version_of_the_site_reaches_the_copy(host, phone):
@@ -123,14 +126,14 @@ def test_going_back_to_an_older_version_of_the_site_reaches_the_copy(host, phone
 
 def test_a_download_that_does_not_fit_together_changes_nothing(host, phone):
     page = phone(); keep(page); was = copied(page, 'rafina.json')
-    host.publish({'rafina.json': b'{"new": 1}', 'draw.js': host.read('draw.js') + b'//'}); host.new['draw.js'] = b'half of it'      # the list says something else than the file
+    host.publish({'rafina.json': b'{"new": 1}', DRAW: host.read(DRAW) + b'//'}); host.new[DRAW] = b'half of it'      # the list says something else than the file
     said = page.evaluate("""() => new Promise(ok => { const {port1, port2} = new MessageChannel(); port1.onmessage = e => ok(e.data); navigator.serviceWorker.controller.postMessage({ask: 'compare'}, [port2]); })""")
     assert 'failed' in said and 'draw.js' in said['why'] and copied(page, 'rafina.json') == was and page.evaluate('async () => (await caches.keys()).length') == 1
 
 def test_a_failed_first_download_leaves_nothing(host, phone):
-    page = phone(); fold(page); host.new['draw.js'] = b'other'; page.click('#offline-keep'); page.wait_for_function('t => document.getElementById("offline-said").textContent === t', arg=says('failed'))
+    page = phone(); fold(page); host.new[DRAW] = b'other'; page.click('#offline-keep'); page.wait_for_function('t => document.getElementById("offline-said").textContent === t', arg=says('failed'))
     assert page.evaluate(LEFT) == [0, 0]
-    del host.new['draw.js']; keep(page); assert not page.problems
+    del host.new[DRAW]; keep(page); assert not page.problems
 
 def test_the_copies_can_be_withdrawn(host, phone, tmp_path):
     for f in ('kept.js', 'sw.js'): shutil.copy2(SITE / f, tmp_path / f)
@@ -245,10 +248,10 @@ def test_the_lists_match_the_site():
 
 def test_every_shared_file_that_the_map_asks_for_is_in_a_copy():
     paths = json.loads((SITE / 'kept/rafina.json').read_text()); code = ''.join((SITE / (p or 'index.html')).read_text(encoding='utf8') for p in paths if p == '' or p.endswith('.js'))
-    named = set(re.findall(r'''\b(?:get|script|import)\(['"](?:\./)?([\w/-]+\.(?:json|js))['"]\)''', code)); assert len(named) > 15
+    named = set(re.findall(r'''\b(?:get|script|import)\(['"](?:\.?/)?([\w/-]+\.(?:json|js))['"]\)''', code)); assert len(named) > 15
     # the pictures and the scale drawing need squares of the open dataset, so the page says that they need a connection
     # base.json, the buildings of Agios Nikolaos, comes with that town
-    assert named - set(paths) <= {'picture.js', 'later-picture.json', 'data/v1/index.json', 'kept/index.json', 'base.json'} and 'later-poster.json' in named
+    assert {re.sub(r'^v/\w+/', '', p) for p in named - set(paths)} <= {'picture.js', 'later-picture.json', 'data/v1/index.json', 'kept/index.json', 'base.json'} and any(p.endswith('/later-poster.json') for p in named)
 
 def test_a_town_is_kept_from_the_real_site(visit):
     """The Worker's own answers carry the fingerprints of the build, so nothing between the files and the visitor changes them."""

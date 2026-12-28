@@ -30,6 +30,7 @@ export default defineConfig({
 				"!/stop/*",
 				"!/worst/*",
 				"!/kept/*",
+				"!/v/*",
 				"!/icons/*",
 				"!/favicon.ico",
 				"!/robots.txt",
