@@ -50,6 +50,10 @@ def walk_to(town, t, school):
     part = f"-{t['part'][school['streets'][0][0]['id']]}" if 'part' in t else ''
     return f"./#{town}{part}/to-school/{school['xy'][1]},{school['xy'][0]}"
 
+def ask_for(town, school):
+    """The page with a picture and a letter about this school (build_school.py)."""
+    return f"./school#{town}/{school['xy'][1]:.5f},{school['xy'][0]:.5f}"
+
 def related(texts, lang):
     esc = html.escape; T = B.words(texts, 'schools', lang)[0]
     return [f'{esc(T("near.fix"))} <a href="./">{esc(T("near.map"))}</a>', f'{esc(T("near.ramps"))} <a href="./#athens">{esc(T("near.athens"))}</a>',
@@ -63,7 +67,7 @@ def content(texts, lang, towns, closed, day, read_on, page='schools', related=re
     judged = lambda t: t['count']['listed'] + t['count']['fine']; total = lambda k: sum(towns[n]['count'][k] for n in order)
     said = lambda t: ('' if t['says_none'] else f' {esc(T("no_none"))}') + (f' {esc(S("drawn"))}' if t['drawn'] else '')
     out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
-           f'<p>{esc(T("count", n=total("listed"), all=total("listed") + total("fine"), towns=len(found)))}</p>']
+           f'<p>{esc(T("count", n=total("listed"), all=total("listed") + total("fine"), towns=len(found)))}</p>', *([f'<p><a href="./school">{esc(T("ask_any"))}</a></p>'] if page == 'schools' else [])]
     lists = []
     for n in found:
         t = towns[n]; year = t['year'] if (t['year'] or '')[:4].isdigit() else S('undated')
@@ -75,6 +79,7 @@ def content(texts, lang, towns, closed, day, read_on, page='schools', related=re
         for x in t['listed']:
             streets = ''.join(f'<p class="s"><a href="{esc(B.address(n, t, s))}">{esc(s["street_name"] or S("street"))}</a> {esc(both(sides))}</p>' for s, sides in x['streets'])
             walk = f'<p class="s"><a href="{esc(walk_to(n, t, x))}">{esc(T("walk_here"))}</a></p>' if n in walks else ''
+            if page == 'schools': walk = f'<p class="s"><a href="{esc(ask_for(n, x))}">{esc(T("ask"))}</a></p>' + walk
             rows.append(f'<li data-missing="{int(x["missing"])}"><b>{esc(x["name"] or T("unnamed"))}</b>{streets}{walk}</li>')
         lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="{page}-{n}-{lang}" data-town="{n}"'))
     out.append(folds(*lists)); more = []

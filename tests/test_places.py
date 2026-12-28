@@ -19,7 +19,7 @@ def test_every_place_is_in_the_source_and_beside_a_street_of_its_town():
     source = [p for f in (ROOT / 'data/places').glob('*.json') for p in json.loads(f.read_text(encoding='utf8'))['places']] + json.loads((ROOT / 'data/places.json').read_text(encoding='utf8'))
     names = {(p['kind'], p['name']) for p in source}; doctors = {p['name'] for p in source if p.get('osm') in build_health.PRACTICES}
     assert len(DATA['named']) > 800
-    for name, kind, at, lon, lat, street, far in DATA['named']:
+    for name, kind, at, lon, lat, street, far, *_ in DATA['named']:
         town, *part = DATA['places'][at]; p = streets[street]
         assert all((DATA['kinds'][kind], n) in names for n in [name]) or ', ' in name, name
         assert p['settlement'] == town and 0 <= far <= 100 and (not part or p['district'] == part[0]), name

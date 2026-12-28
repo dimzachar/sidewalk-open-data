@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title><meta name="description" content="__DESCRIPTION__">
+__PREVIEW__
+<link rel="stylesheet" href="/vendor/commissioner/commissioner.css">
+<style>
+:root{color-scheme:light dark;__COLOURS__}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0 auto;max-width:640px;padding:24px 22px 60px;background:var(--land);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow-wrap:break-word}
+h1{font-size:32px;line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}h2{font-size:22px;line-height:1.2;font-weight:800;margin:36px 0 10px}.fold h2{margin:0}
+p{margin:0 0 10px}a{color:inherit}.s{color:var(--soft);font-size:14px}ul{padding-left:20px}li{margin-bottom:8px}.big{font-size:56px;line-height:1;font-weight:800;color:var(--w0);margin:18px 0 4px}.big+p{font-size:19px;line-height:1.35;font-weight:600}
+label{display:block;font-weight:600;margin:14px 0 4px}select,textarea{width:100%;font:inherit;color:inherit;background:var(--land);border:2px solid var(--ink);border-radius:0}select{height:52px;padding:0 10px}textarea{padding:10px;line-height:1.45}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.act :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--ink);border-radius:4px;text-decoration:none;cursor:pointer}.act .first{background:var(--ink);color:var(--land)}.act :is(a,button):hover{text-decoration:underline}
+img{display:block;width:100%;max-width:420px;height:auto;margin:14px 0}.tool+.folds{margin-top:28px}.rows{list-style:none;padding:0;margin:0}.rows a{display:inline-block;font-weight:600;padding:4px 0}.english{white-space:pre-line}
+#lang{display:block;margin:0 0 0 auto;min-height:44px;border:0;padding:0;font:inherit;color:inherit;background:none;text-decoration:underline;cursor:pointer}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}h1:focus{outline:none}
+@media print{button,.act,.pick{display:none!important}li{break-inside:avoid}}
+</style></head><body>
+<button id="lang" hidden data-en="__OTHER_EN__" data-el="__OTHER_EL__"></button>
+__CONTENT__<script>
+// scripts/build_school.py writes the content, in both languages, and site/school.js shows the school
+const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
+let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
+b.hidden=false;show(l);
+</script>
+<script type="application/json" id="known">__KNOWN__</script>
+<script src="/latin.js"></script><script src="/picture.js"></script><script src="/school.js" type="module"></script>
+</body></html>
