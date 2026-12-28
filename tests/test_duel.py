@@ -190,8 +190,8 @@ def test_the_card_of_a_street_leads_to_it(visit):
     page.locator('#send').wait_for(); assert '/duel#mine=agios-nikolaos,' in page.url and page.locator('.card').count() == 1 and not page.problems
 
 def test_every_text_is_used():
-    code_ = ''.join((ROOT / f).read_text(encoding='utf8') for f in ('site/duel.js', 'scripts/build_duel.py', 'site/index.html', 'scripts/build_site.py'))
+    code_ = ''.join((ROOT / f).read_text(encoding='utf8') for f in ('site/duel.js', 'scripts/build_duel.py', 'scripts/build_duel_areas.py', 'site/index.html', 'scripts/build_site.py'))
     for k in TEXT:
         if not k.startswith('duel.'): continue
-        k = k.removeprefix('duel.'); start, _, end = k.rpartition('.'); assert k == 'link' or f"'{k}'" in code_ or f"'{end}'" in code_ or f"'duel.{k}'" in code_, k
+        k = k.removeprefix('duel.').removeprefix('area.'); start, _, end = k.rpartition('.'); assert k == 'link' or f"'{k}'" in code_ or f"'{end}'" in code_ or f"'duel.{k}'" in code_ or f"'area.{k}'" in code_ or f"'duel.area.{k}'" in code_ or f'T("{k}")' in code_, k
     assert set(re.findall(r"\bW\('([^']+)'[,)]", (ROOT / 'site/duel.js').read_text(encoding='utf8'))) <= set(KNOWN()['text'])

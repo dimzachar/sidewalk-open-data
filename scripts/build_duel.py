@@ -1,17 +1,18 @@
-"""Write the page on which two streets meet and the one with the worse sidewalks wins a crown, <out_dir>/duel.html, and the small pages behind its links. scripts/build_site.py runs it
+"""Write the page on which two streets or two neighbourhoods meet and the one with the worse sidewalks wins a crown, <out_dir>/duel.html, and the small pages behind its links. scripts/build_site.py runs it
 after build_homes.py, whose files the page reads. site/duel.js does the comparing in the browser, so nothing is stored and a new town needs nothing here.
 
 duel/<town>-<level>.html   what a challenge leads through, /duel/athens-80?a=<street>. Apps read its preview, and a browser goes on to the page. A file, so it never starts the Worker
-duel/result.html           the same for a game that was played, /duel/result?a=<street>&b=<street>
+duel/result.html           the same for a game that was played, /duel/result?a=<street>&b=<street>, and duel/result/areas.html for one between neighbourhoods
 pictures/duel/<town>-<level>.png, pictures/duel/result.png   their pictures, in Greek, as those of the towns are
 
+build_duel_areas.py writes the pages and pictures of the neighbourhoods, whose links are /duel/<town>/<neighbourhood>.
 A preview with the street's own figure would need the Worker for every opening of a link, or a file for each of all streets. A level stands for many streets instead, and says only what is
 true of each of them: "80" is at least 80% of the sidewalks narrow or missing, "none" at least 95% missing, and "any" says nothing about the street.
 Only towns whose sidewalks are measured today have them. The limit for "narrow" is the town's own, in the words of site/text/homes.json.
 """
 import functools, hashlib, html, json, os, re
 from PIL import Image, ImageDraw
-import build_town_pictures as B, kept_pictures, page_folds, town_files
+import build_homes, build_town_pictures as B, kept_pictures, page_folds, town_files
 from address import SITE
 from page_folds import fold, folds
 
@@ -72,7 +73,7 @@ def small(name, title, about, picture, preview, texts, keys):
     return f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>
 <meta name="robots" content="noindex"><meta name="description" content="{html.escape(about)}">
 {preview(title, about, picture)}<script>
-const q=new URLSearchParams(location.search),streets={json.dumps(keys)}.filter(k=>/^[a-z-]+,[-\\d.]+,[-\\d.]+$/.test(q.get(k)||'')).map(k=>k+'='+q.get(k)).join('&');
+const q=new URLSearchParams(location.search),streets={json.dumps(keys)}.filter(k=>/^[a-z-]+,(n,)?[-\\d.]+,[-\\d.]+$/.test(q.get(k)||'')).map(k=>k+'='+q.get(k)).join('&');
 location.replace('/duel'+(streets?'#'+streets:''));
 </script></head><body><p><a href="/duel">{html.escape(texts['duel.link']['el'])} / {html.escape(texts['duel.link']['en'])}</a></p></body></html>
 '''
@@ -87,6 +88,8 @@ def links(out, texts, known, about, C, preview):
         alt = ' '.join(f"{w.rstrip('.')}." if w[-1] not in ';?' else w for w in (words['title'], f"{words['mine']}: {words['figure']} {words['say']}" if words['mine'] else words['say']) if w)
         with open(f'{out}/duel/{name}.html', 'w', encoding='utf8') as f: f.write(small(name, title, text, {'file': f'pictures/duel/{name}.png?v={version}', 'alt': alt}, preview, texts, keys))
     write('result', T('duel.preview.result'), both('duel.preview.result_about'), {'say': texts['duel.preview.result_about']['el']}, ['a', 'b'])
+    for folder in ('duel', 'pictures/duel'): os.makedirs(f'{out}/{folder}/result', exist_ok=True)
+    write('result/areas', T('duel.preview.area_result'), both('duel.preview.area_result_about'), {'say': texts['duel.preview.area_result_about']['el']}, ['a', 'b'])
     for town, t in known.items():
         if not t['how']: continue
         narrow = T(f"homes.{'bad' if t['marks'] else 'only'}.{t['reach']}", w=f"{t['limit']:.2f}".removesuffix('0')); credit = f"{about[town]['credit']['el'].rstrip('.')}.{' ' + about[town]['licence'] + '.' if about[town]['licence'] else ''}"
@@ -99,10 +102,12 @@ def links(out, texts, known, about, C, preview):
             write(f'{town}-{level}', title, claim + both('duel.preview.about'), {**words, 'level': level, 'mine': name, 'yours': T('duel.picture.yours'), 'credit': credit if words.get('share') is not None else ''}, ['a'])
 
 # ---- the page
-def content(texts, lang):
+def content(texts, lang, shown):
+    """shown: the end of the address of a game between two neighbourhoods to look at, or nothing."""
     esc = html.escape; T = lambda key: esc(texts[f'duel.{key}'][lang].replace('{n}', str(MARGIN)))
-    notes = ''.join(f'<li>{T("note." + k)}</li>' for k in ('rounds', 'limit', 'unknown', 'fair', 'clear', 'link'))
-    return (f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{T("title")}</h1><p class="intro">{T("lead")}</p><div class="tool"></div><noscript><p>{T("script")}</p></noscript>'
+    notes = ''.join(f'<li>{T("note." + k)}</li>' for k in ('rounds', 'limit', 'unknown', 'fair', 'area', 'clear', 'link'))
+    look = f'<p class="intro"><a href="{esc(shown)}">{T("example")}</a></p>' if shown else ''
+    return (f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{T("title")}</h1><p class="intro">{T("lead")}</p><div class="tool"></div>{look}<noscript><p>{T("script")}</p></noscript>'
             + folds(fold(T('how'), f'<ul>{notes}</ul>')) + f'<p class="s"><a href="homes">{esc(texts["homes.link"][lang])}</a> · <a href="compare">{esc(texts["compare.link"][lang])}</a></p>')
 
 def build(data, page, out, known, preview):
@@ -114,14 +119,15 @@ def build(data, page, out, known, preview):
         with open(f'{out}/homes/{town}.json', encoding='utf8') as f: x = json.load(f)
         towns[town] = {**t, **{k: x[k] for k in ('how', 'limit', 'reach', 'marks')}}
     links(out, texts, towns, about, C, preview)
-    words = {k.removeprefix('duel.'): v for k, v in texts.items() if k.startswith('duel.') and not k.startswith(('duel.note.', 'duel.preview.', 'duel.picture.')) and k != 'duel.link'}
-    words |= {k: texts[f'homes.{k}'] for k in BOX} | {k.removeprefix('homes.'): v for k, v in texts.items() if k.startswith(('homes.bad.', 'homes.only.'))}
+    words = {k.removeprefix('duel.'): v for k, v in texts.items() if k.startswith('duel.') and not k.startswith(('duel.note.', 'duel.preview.', 'duel.picture.')) and k not in ('duel.link', 'duel.example')}
+    words |= {k: texts[f'homes.{k}'] for k in (*BOX, 'known', 'key.foot')} | {k.removeprefix('homes.'): v for k, v in texts.items() if k.startswith(('homes.bad.', 'homes.only.'))}
     script = json.dumps({'towns': {n: {k: t[k] for k in ('name', 'parts', 'names', 'how') if t.get(k)} for n, t in towns.items()}, 'text': words, 'levels': {'none': NONE, 'shares': SHARES}}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     # the same box on /compare, for the visitor's own street: fetched when a town is opened there (site/my-street.js)
     with open(f'{out}/my-street.json', 'w', encoding='utf8') as f:
         json.dump({'towns': {n: {k: t[k] for k in ('name', 'parts', 'names') if t.get(k)} for n, t in towns.items()}, 'text': {k: texts[f'homes.{k}'] for k in BOX} | {'yours': texts['duel.box']}}, f, ensure_ascii=False, separators=(',', ':'))
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|w3|unknown|ped|land|sea|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
-    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, l)}</main>\n' for l in ('en', 'el'))
+    shown = build_homes.example(out)
+    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, l, shown)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/duel.html', encoding='utf8') as f: template = page_folds.into(f.read())
     with open(f'{out}/duel/result.html', encoding='utf8') as f: shown = re.search(r'pictures/duel/result\.png\?v=\w+', f.read())[0]
     esc = html.escape
