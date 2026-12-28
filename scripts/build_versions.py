@@ -4,20 +4,27 @@ Usage : python scripts/build_versions.py <out_dir>      after everything that wr
 A new version goes online many times a day. A page that was opened before fetches its later files after it, and without this it got the new ones, which can ask for
 a text or a function that it does not have.
 
-v/<fingerprint>/<name>   a copy of <name>, which asks for the other files by such addresses too. The map page asks only for these
+v/<fingerprint>/<name>   a copy of <name>, which asks for the other files by such addresses too. The pages ask only for these
 v/index.json             {address: null}. scripts/keep_older.py brings the files of the versions before into the build that goes online, and writes since when each is old
 
-Which files: every script that the map page names, those that such a script names, and the texts that they fetch. A name is found where it stands alone between quotes, as in
+Which files: every script that a page names, those that such a script names, and the texts that they fetch. A name is found where it stands alone between quotes, as in
 script('route.js') or import('./city.js'), so never put one together from pieces. The features are the exception: site/features.js gets their fingerprints as a list.
-The plain addresses stay for the other pages, such as /duel, which load their scripts at once. Data, such as the streets of a town, has no version: columns are only ever added.
+The pages beside the map, such as /duel, also get GUARD, which has arrived() of site/index.html and opens a page again whose first scripts are not there yet.
+The plain addresses stay for /embed, whose rules allow no script inside the page, and which loads all it needs at once. Data, such as the streets of a town, has no version: columns are only ever added.
 """
 import hashlib, json, os, re, sys
 
-MAP = ('index.html', 'el.html')
+MAP = ('index.html', 'el.html')      # with a guard of their own, which also reports faults
+PLAIN = ('embed.html',)
 APART = ('sw.js', 'kept.js')      # their addresses may never change, see site/sw.js
-TEXTS = re.compile(r'(later-[\w-]+|lists)\.json')
+TEXTS = re.compile(r'(later-[\w-]+|lists|my-street|[\w-]+/texts/known)\.json')
 NAME = re.compile(r'''(?P<q>['"])(?P<name>(?:\.{0,2}/)?[\w-]+(?:/[\w-]+)*\.js(?:on)?)(?P=q)''')
 FINGERPRINTS = 'const versions = {}'      # in site/features.js
+
+ARRIVED = re.compile(r'(?m)^const arrived=.*$')      # in site/index.html
+GUARD = '''<script>%s
+{let on=0;const n=history.state?.again||0;addEventListener('error',e=>{const u=e.target.src;if(on||n>2||e.target.async||!u?.includes('/v/'))return;on=1;
+fetch(u,{method:'HEAD'}).then(r=>{if(r.ok||r.status==404)setTimeout(()=>{history.replaceState({again:n+1},'');location.reload()},1000<<n)},()=>{})},true)}</script>'''
 
 def fingerprint(b): return hashlib.sha256(b).hexdigest()[:8]
 def address(name, b): return f'v/{fingerprint(b)}/{name}'
@@ -45,7 +52,12 @@ def build(out):
         open_.pop(); b = text.encode(); made[name] = at = address(name, b); os.makedirs(os.path.dirname(f'{out}/{at}'), exist_ok=True)
         with open(f'{out}/{at}', 'wb') as f: f.write(b)
         return at
-    pages = {p: rewritten(read(p)) for p in MAP}
+    pages = {p: rewritten(read(p)) for p in MAP}; guard = GUARD % ARRIVED.search(pages[MAP[0]])[0]
+    for folder, _, files in os.walk(out):
+        for p in (os.path.relpath(os.path.join(folder, f), out) for f in files if f.endswith('.html')):
+            if p in MAP or p in PLAIN: continue
+            text = read(p); new = rewritten(text)
+            if new != text: pages[p] = new.replace('<script', guard + '<script', 1)
     for p, text in pages.items():
         with open(f'{out}/{p}', 'w', encoding='utf8') as f: f.write(text)
     with open(f'{out}/v/index.json', 'w', encoding='utf8') as f: json.dump(dict.fromkeys(sorted(made.values())), f, separators=(',', ':'))

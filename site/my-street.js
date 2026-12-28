@@ -3,12 +3,12 @@
    The fold with the towns that have no place has one box for all of them: there the letter mostly says that nobody knows the widths.
    The scripts and names are fetched when a town is opened, because most visitors only read the list. Nothing that is typed leaves the browser. */
 const files = {};
-const get = name => (files[name] ||= fetch('/' + name).then(r => { if (!r.ok) throw Error(name); return r.json(); }).catch(e => { delete files[name]; throw e; }));
-const script = src => new Promise((done, fail) => { const e = document.createElement('script'); e.src = src; e.onload = done; e.onerror = () => { e.remove(); fail(Error(src)); }; document.head.append(e); });
+const get = name => (files[name] ||= arrived(`/${name}`.replace('//', '/'), () => fetch(`/${name}`.replace('//', '/')).then(r => { if (!r.ok) throw Error(name); return r.json(); })).catch(e => { delete files[name]; throw e; }));
+const script = src => arrived(src, () => new Promise((done, fail) => { const e = document.createElement('script'); e.src = src; e.onload = done; e.onerror = () => { e.remove(); fail(Error(src)); }; document.head.append(e); }));
 let ready;
 const load = () => (ready ||= (async () => {
   const known = await get('my-street.json');
-  for (const s of ['latin', 'find', 'towns', 'pick']) await script(`/${s}.js`); // one after the other, because each needs those before it
+  for (const s of ['/latin.js', '/find.js', '/towns.js', '/pick.js']) await script(s); // one after the other, because each needs those before it
   return { ...known, names: Pick.names(get, known.towns) };
 })().catch(e => { ready = null; throw e; }));
 
