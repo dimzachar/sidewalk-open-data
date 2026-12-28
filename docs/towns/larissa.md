@@ -15,6 +15,7 @@ The layer has no description and no survey date, so `survey_date` is blank.
 - Zeros are blank, and so are roads over 25 m and sidewalks of 10 m or more (values such as 150 and 600). They look like metres typed without the decimal point, but are not corrected.
 - Where only one sidewalk is known it is blank too, because its side is not stated.
 - Not used: `category_width`, the cross-section the plan foresees, and `road_width`, which nothing explains. The legal blocks (`poleod/topo/MapServer/9`) could give planned widths later.
+- **Some of these widths may be the plan.** The layer's own list of planned cross-sections (the values of `category_width`) has 10 m as 1.75, 6.5 and 1.75 m, and 8 m as 1.5, 5 and 1.5 m. On 205 pieces (12 km) the road and both sidewalks are exactly one of its sections. A street can be built just as planned, so they are kept, and the page and the open dataset say it.
 - Streets marked as not opened are left out.
 - `road_class` translates the layer's own street categories.
 

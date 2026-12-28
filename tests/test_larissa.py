@@ -52,6 +52,15 @@ def test_the_texts_give_the_lengths_in_the_data():
     for lang in ('en', 'el'):
         assert f'{road} ' in texts['from.larissa'][lang] and f'{walks} ' in texts['from.larissa'][lang] and f'{differ} ' in texts['read.larissa_sides'][lang]
 
+# road and each sidewalk of the planned cross-sections, from the values of category_width in the same layer
+SECTIONS = {(2.8, 1.6), (4.6, 1.2), (5, 1.5), (6, 1.5), (6.5, 1.75), (7, 2), (8, 2), (8, 4.5), (9, 2), (9, 2.5), (9, 3), (9, 4.5), (10, 3), (10, 4.5), (11, 2), (11, 4.5), (12, 2), (12, 2.5), (12, 3), (13, 3), (14, 3)}
+
+def test_the_texts_say_how_many_widths_may_be_the_plan():
+    same = [p for p in ROWS if (p['survey_road_width_m'], p[SIDES[0]]) in SECTIONS]; town = json.loads((ROOT / 'data/towns/larissa.json').read_text(encoding='utf8'))
+    n = f"{round(sum(p['length_m'] for p in same) / 1000)} "; method = town['open_data']['sources']['larissa-streets']['method']
+    assert f'{len(same)} pieces ({n}km)' in (ROOT / 'docs/towns/larissa.md').read_text(encoding='utf8')
+    assert all(f'{on} {n}{km}' in t[lang] for t in (town['text']['read.larissa_columns'], method) for lang, on, km in (('en', 'On', 'km'), ('el', 'Σε', 'χλμ')))
+
 # --- how the layer is read
 
 @pytest.mark.parametrize('width, material, read', [(1.5, 1, 1.5), (1.5, None, 1.5), (None, 1, None), (None, 7, 0), (0, 7, 0), (0, 1, None), (1.5, 7, None), (150, 1, None), (10, 1, None)])
