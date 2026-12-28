@@ -1,14 +1,17 @@
-// {"on": ["street"], "view": "walk", "needs": "narrow", "act": true}
+// {"on": ["street"], "needs": "doubt", "act": true}
 /* "Write to the municipality": a text about the whole street of the card, to copy or to open in the visitor's own mail program.
    - It says only what the source says: the metres without a sidewalk, those where it is 1.5 m wide or less, those not read, and where the worst parts are.
      The side of a divided road that faces the other carriageway is the middle of the road and is in none of them (whole() in whole-street.js).
+   - Where no missing or narrow sidewalk is known, but some width is not, the text says only that, and leaves a place for what stops the writer. It makes no claim
+     about the sidewalks. In a town with planned widths only it adds what the plan gives the whole street, and that it may not be built that way.
    - It names the source, its date or that it has none, and says when the widths were worked out from a drawing.
    - From 10 presses on it also says how often "I can't pass here" was pressed for the street, and what that number is (site/cant-pass.js).
    - It is in Greek, because the municipality reads it. The English page has a translation.
    - Once the text is copied or opened, a link for the neighbours is offered, because several letters weigh more than one.
    - Nothing is sent from here. The address is the one on the municipality's own website, with a link to it ("letter" in data/towns/<town>.json). Where none is known, the page says so.
    tests/test_ask_town.py works the figures out again from the data. */
-import { whole, classes } from './whole-street.js';
+import { whole, classes, unread } from './whole-street.js';
+import { plan } from './whole-plan.js';
 
 const WORST = 5; // how many parts are named
 const SIDES = ['left', 'right'];
@@ -70,18 +73,42 @@ function letter(l, { p, part, parts, sources, url, tight, pressed }) {
   ];
   return { subject: t('ask-town.subject', { street, town }), body: body.join('\n') };
 }
+/** The text for a street of which no missing or narrow sidewalk is known, but not every width either. */
+function doubt(l, { p, part, parts, planned, url, pressed }) {
+  const { t } = words(l), town = t('area.' + p.settlement), street = p.street_name, sum = all => Math.round(all.reduce((s, o) => s + o.m, 0)), walked = parts.filter(o => !o.foot);
+  const metres = w => w.toFixed(1).replace('.', l === 'el' ? ',' : '.');
+  const body = [
+    t('ask-town.hello'), '',
+    t('ask-town.about_unknown', { street, town: town + (part ? `, ${t('ask-town.district')} ${t(`part.${p.settlement}.${part}`)}` : '') }), '',
+    t('ask-town.trouble'), '',
+    walked.some(o => classes(o).length) ? t('ask-town.blank_part', { n: sum(walked.filter(unread)), all: sum(walked) }) : t('ask-town.blank_all', { n: sum(walked) }),
+    ...(planned ? [t('ask-town.plan', { w: [...new Set([planned.least, planned.most].map(metres))].join('–') }), t('ask-town.plan_source', { source: `${planned.source[l === 'el' ? 'title_el' : 'title']}, ${planned.source.url}` })] : []), '',
+    ...(pressed[l] ? [pressed[l], ''] : []),
+    t('ask-town.map', { url }), '',
+    t('ask-town.ask_unknown'), '', t('ask-town.bye'),
+  ];
+  return { subject: t('ask-town.subject', { street, town }), body: body.join('\n') };
+}
+/** What the plan gives the whole street: {least, most, source}, only where the town has planned widths and none of today, and null where the plan gives this street none. */
+function fromPlan(p, rows, onFoot, documents) {
+  const at = TOWNS[p.settlement]; if (!at.views.includes('plan') || at.views.includes('walk') || at.property_lines) return null;
+  const w = plan(p, rows, onFoot).parts.flatMap(o => o.plan || []), source = documents[at.source];
+  return w.length && source ? { least: Math.min(...w), most: Math.max(...w), source } : null;
+}
 /** A stretch without any width says nothing about where the widths come from. */
 const unknown = p => p.survey_sidewalk_narrower_m == null && !SIDES.some(d => [`existing_sidewalk_${d}_min_m`, `survey_sidewalk_${d}_class_m`, `survey_sidewalk_${d}_min_m`, `outline_sidewalk_${d}_width_m`, `basemap_sidewalk_${d}_m`].some(k => p[k] != null));
 
 export default {
   async street(box, app) {
     const { street: p, part, rows, get, tight, T, esc } = app, { parts } = whole(p, rows, app);
-    if (!parts.some(o => classes(o).some(tight))) { box.innerHTML = `<div class="un">${T('ask-town.nothing')}</div>`; return; }
-    const about = { p, part, parts, tight, sources: (await get('published_widths.json')).sources, url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { subject, body } = letter('el', about);
+    const known = parts.some(o => classes(o).some(tight));
+    if (!known && !parts.some(unread)) { box.innerHTML = `<div class="un">${T('ask-town.nothing')}</div>`; return; }
+    const { sources, undated } = await get('published_widths.json'), letters = known ? letter : doubt;
+    const about = { p, part, parts, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { subject, body } = letters('el', about);
     const to = (await get('letter-to.json').catch(() => ({})))[p.settlement] || {}, where = to.email ? 'ask-town.to' : to.page ? 'ask-town.page' : 'ask-town.no_address'; // the letter is of use without it too
-    box.innerHTML = `<p>${T('ask-town.intro')}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: esc(to.seen?.split('-').reverse().join('/')) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
+    box.innerHTML = `<p>${T('ask-town.intro')}${known ? '' : ` ${T('ask-town.own_words')}`}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: esc(to.seen?.split('-').reverse().join('/')) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
       <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button>${where === 'ask-town.page' ? '' : `<a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a>`}</div><p id="ask-msg" class="s" role="status"></p><div id="ask-more" style="margin-top:12px" hidden><p>${T('ask-town.more')}</p><button id="ask-neighbour">${T('ask-town.neighbour')}</button><p class="s" role="status"></p></div>
-      ${document.documentElement.lang === 'en' ? `<details><summary>${T('ask-town.in_english')}</summary><p id="ask-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(letter('en', about).body)}</p></details>` : ''}
+      ${document.documentElement.lang === 'en' ? `<details><summary>${T('ask-town.in_english')}</summary><p id="ask-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(letters('en', about).body)}</p></details>` : ''}
       <p class="s">${T('ask-town.private')}</p>`;
     const at = id => box.querySelector(id), text = at('#ask-body'), say = key => (at('#ask-msg').textContent = T(key)), more = () => (at('#ask-more').hidden = !self.CantPass);
     at('#ask-neighbour').onclick = () => self.CantPass.invite(p, at('#ask-more').lastElementChild, 'write', 'ask-town.message');

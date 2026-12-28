@@ -107,17 +107,43 @@ def test_the_letter_says_where_it_goes_and_works_where_no_address_is_known(visit
     page = visit(); page.route('**/letter-to.json', lambda r: r.fulfill(json={})); ready(page); opened(page, 'Νικολάου Πλαστήρα'); assert 'own website' in page.inner_text('#ask-to') and page.locator('#ask-to a').count() == 0
     page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#ask-mail'); assert page.get_attribute('#ask-mail', 'href').startswith('mailto:?subject=') and not page.problems
 
-def test_it_is_offered_only_under_a_street_with_a_narrow_or_missing_sidewalk(visit):
+def test_it_is_not_offered_where_every_width_is_known_and_none_is_narrow(visit):
     page = ready(visit()); want = expected('agios-nikolaos'); by = defaultdict(list)
     for f in load('segments.geojson')['features']:
         p = f['properties']
         if p['settlement'] == 'agios-nikolaos' and p['street_name']: by[p['street_name']].append(p)
     fine = next(n for n, v in by.items() if not any(p['id'] in want for p in v) and all(side(p, s) for p in v for s in ('left', 'right')))
-    planned = next(n for n, v in by.items() if all(p['city_plan_street_width_m'] and not side(p, 'left') and not side(p, 'right') for p in v))
-    for name in (fine, planned):
-        find(page, name); assert page.locator('#feature-street-compare-street').is_visible() and page.locator(BOX).is_hidden(), name
-    find(page, 'Νικολάου Πλαστήρα'); assert page.locator(BOX).is_visible() and page.locator(BOX).get_attribute('open') is None
-    choose(page, 'heraklion'); page.wait_for_function("location.hash === '#heraklion'"); assert page.locator(BOX).is_hidden() and not page.problems
+    find(page, fine); assert page.locator('#feature-street-compare-street').is_visible() and page.locator(BOX).is_hidden()
+    find(page, 'Νικολάου Πλαστήρα'); assert page.locator(BOX).is_visible() and page.locator(BOX).get_attribute('open') is None and not page.problems
+
+def unknown_street(town, planned):
+    """(name, metres, smallest and largest planned width) of the longest street of the town without any known sidewalk and with a planned width or none, among those whose name is in one place only."""
+    by = defaultdict(list)
+    for f in load(TOWNS[town]['file'] + '.geojson')['features']:
+        if f['properties']['street_name']: by[f['properties']['street_name']].append(f)
+    def one(fs):
+        k = math.cos(math.radians(fs[0]['geometry']['coordinates'][0][1])) * 111320; lines = [LineString([(x * k, y * 110950) for x, y in f['geometry']['coordinates']]) for f in fs]
+        return all(lines[0].distance(l) <= GAP for l in lines)
+    fits = [(sum(f['properties']['length_m'] for f in fs), n, [f['properties']['city_plan_street_width_m'] for f in fs if f['properties']['city_plan_street_width_m']]) for n, fs in by.items()
+            if not any(f['properties']['road_class'] in ('pedestrian', 'steps') for f in fs) and bool([1 for f in fs if f['properties']['city_plan_street_width_m']]) == planned and one(fs)]
+    m, n, w = max(fits); return n, round(m), w
+
+@pytest.mark.parametrize('town, planned', [('kifisia', True), ('patras', True), ('trikala', False)])
+def test_a_street_with_no_known_sidewalk_gets_a_text_that_claims_none(visit, town, planned):
+    """The plan is never said to be today's street, and what stops the writer is left to them."""
+    name, m, w = unknown_street(town, planned); page = ready(visit(town=town)); text = opened(page, name); T = town_files.texts(ROOT / 'data', ROOT / 'site')
+    said = lambda key, **v: re.sub(r'\{(\w+)\}', lambda x: str(v[x[1]]), T[f'ask-town.{key}']['el'])
+    assert name in text and T['ask-town.trouble']['el'] in text and T['ask-town.ask_unknown']['el'] in text and abs(int(re.search(r'κανένα τμήμα του δρόμου \((\d+) μ\.\)', text)[1]) - m) <= 1
+    for key in ('missing', 'thin', 'unread', 'total'): assert said(key, n='').split(':')[0] not in text       # no figure about its sidewalks
+    if planned:
+        fine = [f'{x:.1f}'.replace('.', ',') for x in (min(w), max(w))]; assert said('plan', w='–'.join(dict.fromkeys(fine))) in text
+        P = town_files.published(ROOT / 'data'); s = {**P['sources'], **P['undated']}[TOWNS[town]['source']]; assert said('plan_source', source=f"{s['title_el']}, {s['url']}") in text
+    else: assert 'σχέδιο' not in text
+    assert not re.search(r'undefined|NaN|null|[{}<>]', text) and f'/{town}?street=' in text and T['ask-town.own_words']['en'] in page.inner_text(BOX) and not page.problems
+
+def test_a_street_that_is_read_in_part_says_for_how_much_a_width_is_missing(visit):
+    page = ready(visit(town='kalamaria')); text = opened(page, 'Αιγαίου'); n, whole = map(int, re.search(r'Για (\d+) από τα (\d+) μ\. του δρόμου', text).groups())
+    assert 0 < n < whole and 'σχέδιο' not in text and 'Πηγή' not in text and not page.problems       # it quotes no width, so it names no source of one
 
 def test_it_fits_on_a_phone_in_greek(visit):
     page = ready(visit(width=320, height=700, locale='el-GR')); opened(page, 'Νικολάου Πλαστήρα')
