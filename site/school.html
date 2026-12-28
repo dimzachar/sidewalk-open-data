@@ -17,7 +17,7 @@ img{display:block;width:100%;max-width:420px;height:auto;margin:14px 0}.tool+.fo
 __CONTENT__<script>
 // scripts/build_school.py writes the content, in both languages, and site/school.js shows the school
 const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
-let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
+let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s;else if(/^\/el(\/|$)/.test(new URL(document.referrer).pathname)&&new URL(document.referrer).origin==location.origin)l='el'}catch{} // who comes from a Greek page, as /el/schools, stays in Greek
 b.hidden=false;show(l);
 </script>
 <script type="application/json" id="known">__KNOWN__</script>
