@@ -176,8 +176,8 @@
    "el": "το βορειοδυτικό άκρο του"
   },
   "read.chania_marks": {
-   "en": "<b>Obstacles are where the mobility plan marks them.</b> It marks 3,601 places and 9.2 km of sidewalk, without a date, and does not say what an obstacle is or what width is left. A sidewalk without a mark may not be free. Some sidewalks that it marks as missing also have a width in the same plan. There the width stays unknown.",
-   "el": "<b>Τα εμπόδια είναι εκεί όπου τα σημειώνει το ΣΒΑΚ.</b> Σημειώνει 3.601 σημεία και 9,2 χλμ. πεζοδρομίων, χωρίς ημερομηνία, και δεν λέει τι είναι ένα εμπόδιο ή πόσο πλάτος μένει. Ένα πεζοδρόμιο χωρίς σημείωση μπορεί να μην είναι ελεύθερο. Κάποια πεζοδρόμια που σημειώνει ότι λείπουν έχουν και πλάτος στο ίδιο σχέδιο. Εκεί το πλάτος μένει άγνωστο."
+   "en": "<b>Obstacles are where the mobility plan marks them.</b> It marks 3,596 places and 9.2 km of sidewalk, without a date, and does not say what an obstacle is or what width is left. A sidewalk without a mark may not be free. Some sidewalks that it marks as missing also have a width in the same plan. There the width stays unknown.",
+   "el": "<b>Τα εμπόδια είναι εκεί όπου τα σημειώνει το ΣΒΑΚ.</b> Σημειώνει 3.596 σημεία και 9,2 χλμ. πεζοδρομίων, χωρίς ημερομηνία, και δεν λέει τι είναι ένα εμπόδιο ή πόσο πλάτος μένει. Ένα πεζοδρόμιο χωρίς σημείωση μπορεί να μην είναι ελεύθερο. Κάποια πεζοδρόμια που σημειώνει ότι λείπουν έχουν και πλάτος στο ίδιο σχέδιο. Εκεί το πλάτος μένει άγνωστο."
   },
   "from.chania_marks": {
    "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia?locale=en\">Obstacles of the mobility plan</a>, Municipality of Chania.</b> Single places, and <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_empodia_grammika?locale=en\">lengths of sidewalk</a> that are missing, in bad condition or hard to walk. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no date.",

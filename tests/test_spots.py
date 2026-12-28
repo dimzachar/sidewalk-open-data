@@ -1,8 +1,9 @@
 """What the mobility plan of Chania marks at exact places on its sidewalks: in the data, on the card of a street, and in the letters to the municipality."""
 from collections import Counter, defaultdict
-import json, math, re
+import json, math, re, sys
 from pathlib import Path
 import pytest
+from shapely.geometry import LineString, Point
 import town_files
 from conftest import unfold
 from test_ask_town import BOX
@@ -10,6 +11,8 @@ from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
+sys.path.insert(0, str(ROOT / 'scripts'))
+import build_chania as chania
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 FEATURES = json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features']
 ROWS = [f['properties'] for f in FEATURES]
@@ -48,6 +51,12 @@ def test_every_mark_is_on_its_stretch_and_never_on_a_side_without_a_sidewalk():
             for k, at in here.items():
                 assert at == sorted(at) and all(0 <= a <= b <= math.ceil(p['length_m']) for a, b in at) and all((a == b) == (k in PLACES) for a, b in at), p['id']
                 if k in LENGTHS: assert all(x[1] + 1 < y[0] for x, y in zip(at, at[1:])), p['id']
+
+def test_a_mark_on_the_middle_of_the_street_gets_no_side():
+    line, there = LineString([(0, 0), (80, 0)]), lambda y: chania.marks([(dict(gid=1, typos='ΕΜΠΟΔΙΟ'), Point(30, y))], [], [True], [line])
+    assert there(3)[0] == {(0, 'left'): {'obstacle': [30]}} and there(-3)[0] == {(0, 'right'): {'obstacle': [30]}}
+    assert all(not there(y)[0] and there(y)[1] == {'mark on the middle of a street': 1} for y in (0, .02, -.8))
+    assert next(p for p in ROWS if p['id'] == 'cha-30')['survey_marks_right'] == 'obstacle:48'      # the plan draws three more on its line
 
 def test_the_page_gives_the_figures_of_the_data():
     n = sum(len(at) for p in ROWS for d in SIDES for k, at in read(p, d).items() if k in PLACES); km = sum(amount(k, at) for p in ROWS for d in SIDES for k, at in read(p, d).items() if k in LENGTHS) / 1000
