@@ -415,7 +415,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
  let every;const everyTown=()=>every||=get('all-towns.json').then(x=>{Object.assign(TEXT,x.text);return x.towns}).catch(e=>{every=null;throw e});
  // the scripts that only towns with a file of their own need come with the first of them
  const asking={},script=u=>asking[u]||=arrived(u,()=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(Error(u+' did not load'))};document.head.append(e)})).catch(e=>{delete asking[u];throw e});
- const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const {text,...u}=filesOf(a,n),got={};await Promise.all([know(a),...t.file&&t.walk?['priority.js','brief.js'].map(script):[],...Object.keys(u).map(async w=>{got[w]=await get(u[w])})]);if(got.rows?.some(p=>p.survey_marks_left))await script('spots.js'); // what is marked at exact places
+ const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const {text,...u}=filesOf(a,n),got={};await Promise.all([know(a).then(()=>TEXT['way.between.'+a]&&script('spots.js')),...t.file&&t.walk?['priority.js','brief.js'].map(script):[],...Object.keys(u).map(async w=>{got[w]=await get(u[w])})]); // spots.js says what is marked at exact places. The town's texts tell that it is needed, so it comes while the streets are still on their way
    if(!sets[k]){if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
     if(!k)settle(got);sets[k]=got.rows}}
   if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
