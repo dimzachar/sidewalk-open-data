@@ -35,10 +35,11 @@ def test_who_loses_a_challenge_is_led_to_their_own_street(visit):
     page.locator('.act a').click(); page.wait_for_selector('#ask-body'); assert worse[0] in page.input_value('#ask-body') and not page.problems
 
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
-def test_a_street_of_a_town_without_a_place_leads_to_the_letter(visit, locale):
-    """Patras has planned widths only, so it is in no list: its visitors look for their street in the fold with the towns that have no grade."""
+@pytest.mark.parametrize('town, name, typed', [('patras', 'Κορίνθου', 'Κορίνθου Πάτρα'), ('volos', 'Δημητριάδος', 'Δημητριάδος Βόλος')])
+def test_a_street_of_a_town_without_a_place_leads_to_the_letter(visit, locale, town, name, typed):
+    """Both towns have planned widths only, so they are in no list: their visitors look for their street in the fold with the towns that have no grade. The street in Volos is partly pedestrian."""
     lang = locale[:2]; page = visit(390, 844, town='', locale=locale); page.goto(page.site + 'compare'); box = page.locator(f'#mine-out-{lang}'); assert box.count() == 0
     page.locator(f'main[lang={lang}] details', has=page.locator(f'#planned-{lang}')).locator('summary').click(); box.wait_for()
     page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390
-    box.fill('Κορίνθου Πάτρα'); page.locator(f'#mine-out-{lang}-list li').first.wait_for(); box.press('Enter')
-    page.wait_for_selector('#ask-body'); assert '#patras/' in page.url and 'Κορίνθου' in page.input_value('#ask-body') and not page.problems
+    box.fill(typed); page.locator(f'#mine-out-{lang}-list li').first.wait_for(); box.press('Enter')
+    page.wait_for_selector('#ask-body'); assert f'#{town}/' in page.url and name in page.input_value('#ask-body') and not page.problems

@@ -18,8 +18,8 @@ const Pick = (() => {
   const middle = xy => { const [a, b] = xy.length > 2 ? [xy[(xy.length - 1) >> 1], xy[((xy.length - 1) >> 1) + 1]] : xy; return [0, 1].map(i => +((a[i] + b[i]) / 2).toFixed(5)); };
   /** Where the map opens the worst stretch among these rows, with its letter to the municipality when a sidewalk is missing or narrow there, or when no width of these rows is known. t: the town's file. */
   function letter(t, town, rows, lang) {
-    const says = t.widths.map(w => judge(w, LETTER)), bad = r => (r.foot ? 0 : r.sides.filter(w => ['none', 'narrow'].includes(says[w])).length * r.length_m), r = rows.reduce((x, y) => (bad(y) > bad(x) ? y : x)),
-      unknown = rows.every(r => !r.foot && r.sides.every(w => !w));
+    const says = t.widths.map(w => judge(w, LETTER)), bad = r => (r.foot ? 0 : r.sides.filter(w => ['none', 'narrow'].includes(says[w])).length * r.length_m);
+    const beside = rows.filter(r => !r.foot), r = (beside.length ? beside : rows).reduce((x, y) => (bad(y) > bad(x) ? y : x)), unknown = beside.length > 0 && beside.every(r => r.sides.every(w => !w)); // the parts on foot have no sidewalk to write about
     return `${lang === 'el' ? '/el' : '/'}#${town}${r.part ? `-${r.part}` : ''}/${encodeURIComponent(r.id)}/${middle(r.xy).reverse().join()}${bad(r) || unknown ? '/write' : ''}`;
   }
   const { plain, sound, words } = Towns;
