@@ -42,6 +42,7 @@ AT = 10.0                      # metres from an end or the middle of a ramp to t
 MARKS = {'ΕΜΠΟΔΙΟ': 'obstacle', 'ΣΚΑΛΟΠΑΤΙΑ': 'steps', 'ΑΝΑΒΑΘΜΟΣ': 'raised', 'ΠΕΡΙΠΤΕΡΟ': 'kiosk', 'Προβληματικό πεζοδρόμιο': 'problem', 'Δύσβατο πεζοδρόμιο': 'rough',
          'Κακή κατάσταση πεζοδρομίου': 'bad', 'Κατάληψη πεζοδρομίου': 'taken', 'Διακοπή πεζοδρομίου': 'broken_off', 'Χωρίς πεζοδρόμιο': 'missing'}
 NEXT_TO, FURTHEST = 10.0, 15.0 # metres from a mark to its street: the plan walked the main streets, so one of those within NEXT_TO comes before a side street that is nearer
+MIDDLE = 1.0                   # a place drawn nearer than this (m) to the middle of its street is on neither sidewalk: its side is unknown and it is left out
 ALONG, SHORTEST = 25, 3        # degrees a marked length may turn from its street, and the metres that a piece of it must have beside one street
 MARGIN = .5                    # metres either way on today's road, as for the road outlines of Agios Nikolaos
 
@@ -106,6 +107,7 @@ def marks(points, lengths, main, lines):
         if (p['typos'], q.wkb) in seen: lost['mark drawn twice'] += 1; continue
         seen.add((p['typos'], q.wkb)); at = beside(q)
         if at is None: lost['mark beside no street'] += 1; continue
+        if lines[at[0]].distance(q) < MIDDLE: lost['mark on the middle of a street'] += 1; continue
         found[at[:2]][MARKS[p['typos']]].append(round(at[2]))
     for p, g in sorted(lengths, key=lambda x: x[0]['gid']):
         for part in getattr(g, 'geoms', [g]):
