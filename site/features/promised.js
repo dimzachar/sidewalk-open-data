@@ -22,7 +22,7 @@ export default {
     const link = (url, text) => `<a href="${esc(url)}">${text}</a>`;
 
     box.innerHTML = `<p>${T('promised.intro', { n: d.streets.length, years: plan.years, approved: approved.year, due: approved.year + plan.years })}</p>`
-      + `<p><i class="find-key"></i>${T('promised.count', { n: narrow.length })}</p>`
+      + `<p><i class="find-key"></i>${T('promised.count', { n: narrow.length, day: day(later.published) })}</p>`
       + narrow.map((s, i) => row(s, i, true, esc(s.between[lang]), T('promised.cm', { a: s.cm[0], b: s.cm[1] }))).join('')
       + `<p class="s">${T('promised.said', { day: day(later.published), link: link(later.url, T('promised.interview')) })}</p>`
       + `<details class="rest"><summary>${T('promised.others', { n: unknown.length + nearly.length })}</summary><p>${T('promised.unknown')}</p>`
