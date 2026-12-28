@@ -95,7 +95,7 @@ def test_the_link_of_every_school_shows_its_own_name_and_picture():
         there = {'-'.join(map(str, x['at'])): x for x in t['schools'] if x['streets']}; assert {f.stem for f in (SITE / 'school' / town).glob('*.html')} == set(there)
         for path, x in there.items():
             page = html.unescape((SITE / f'school/{town}/{path}.html').read_text(encoding='utf8')); title = re.search('og:title" content="([^"]*(?:"[^>]*)?)">', page)[1]
-            assert (x['name'] or TEXT['schools.unnamed']['el']) in page.split('og:title')[1].split('og:description')[0] and t['name']['el'] in title and f"{x['metres'][0]} μ." in page.split('og:description')[1].split('og:type')[0], (town, path)
+            assert (x['name'] or TEXT['schools.unnamed']['el']) in page.split('og:title')[1].split('og:description')[0] and x.get('next', t['name'])['el'] in title and f"{x['metres'][0]} μ." in page.split('og:description')[1].split('og:type')[0], (town, path)
             assert f'/pictures/school/{town}/{path}.png?v=' in page and f"location.replace('/school#{town}/{path.replace('-', ',')}')" in page and not re.search(r'\{\w+\}|None|nan', page), (town, path)
             picture = SITE / f'pictures/school/{town}/{path}.png'; assert picture.stat().st_size < 200_000 and Image.open(picture).size == (1200, 630)
 
@@ -108,6 +108,14 @@ def test_a_link_opens_the_school_and_the_address_bar_keeps_it(visit):
 def test_the_address_of_a_school_that_moved_a_little_still_leads_to_it(visit):
     x = next(s for s in KNOWN['athens']['schools'] if s['name'] == '66ο Γυμνάσιο Αθηνών'); (lat, lon) = x['at']; old = f'school/athens/{lat + .0001:.5f}-{lon}'
     page = visit(390, 844, town=''); page.goto(page.site + old); page.locator('.pic img').wait_for(); assert page.url == f'{page.site}school/athens/{lat}-{lon}' and page.problems == [f'404 {page.site}{old}']
+
+@pytest.mark.parametrize('lang', ['en', 'el'])
+def test_a_school_over_the_boundary_is_not_said_to_be_in_the_town(visit, lang):
+    t = KNOWN['athens']; x = next(s for s in t['schools'] if s['name'] == '5ο Γυμνάσιο Γαλατσίου'); page = open_school(visit, 'athens', x, locale={'en': 'en-GB', 'el': 'el-GR'}[lang]); page.locator('.pic img').wait_for()
+    first = page.locator('main:visible .found p').first.inner_text(); letter = page.input_value('#body'); says = lambda l: TEXT['school.next'][l].replace('{town}', t['name'][l])
+    assert first == f"{x['next'][lang]}. {says(lang)}" and '(Δήμος Γαλατσίου)' in letter and '(Αθήνα)' not in letter and says('el') in letter and TEXT['school.picture_next'][lang].split('m,' if lang == 'en' else 'μ.,')[1].replace('{town}', t['name'][lang]) in page.locator('.pic img').get_attribute('alt') and not page.problems
+    assert 'next' not in next(s for s in t['schools'] if s['name'] == '38ο & 120ο Δημοτικά Σχολεία Αθηνών')      # it has the town's name, and is the town's
+    assert sum('next' in s for told in KNOWN.values() for s in told['schools']) > 30
 
 def test_only_schools_with_something_to_send_are_linked_from_the_map():
     x = json.loads((SITE / 'named-places.json').read_text(encoding='utf8')); linked = {(x['places'][r[2]][0], r[4], r[3]) for r in x['named'] if len(r) > 7}

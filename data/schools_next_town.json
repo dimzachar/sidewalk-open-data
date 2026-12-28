@@ -1,0 +1,75 @@
+{"read_on": "2026-12-28", "towns": {
+"athens": {
+ "node/12570779401": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "node/4246016833": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "node/4246016834": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "node/4384304721": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "way/102400776": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/102400778": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/102411238": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/102411246": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/102411258": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/158040273": {"el": "Δήμος Καλλιθέας", "en": "Municipality of Kallithea"},
+ "way/358365341": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "way/369497762": {"el": "Δήμος Καλλιθέας", "en": "Municipality of Kallithea"},
+ "way/390806086": {"el": "Δήμος Νέας Σμύρνης", "en": "Municipality of Nea Smyrni"},
+ "way/392174611": {"el": "Δήμος Νέας Σμύρνης", "en": "Municipality of Nea Smyrni"},
+ "way/425277967": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "way/460062362": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
+ "way/480815290": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "way/480982269": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "way/492849097": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "way/497719703": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "way/497719704": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "way/518515745": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/525860472": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "way/976106841": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"}
+},
+"ilioupoli": {
+ "way/551634810": {"el": "Δήμος Δάφνης - Υμηττού", "en": "Municipality of Dafni - Ymittos"},
+ "way/577441345": {"el": "Δήμος Ελληνικού - Αργυρούπολης", "en": "Municipality of Elliniko - Argyroupoli"},
+ "way/577443182": {"el": "Δήμος Ελληνικού - Αργυρούπολης", "en": "Municipality of Elliniko - Argyroupoli"},
+ "way/608913973": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"},
+ "way/656178663": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"}
+},
+"elliniko-argyroupoli": {
+
+},
+"lykovrysi-pefki": {
+ "node/14134823601": {"el": "Δήμος Κηφισιάς", "en": "Municipality of Kifisia"},
+ "way/1038001080": {"el": "Δήμος Ηρακλείου Αττικής", "en": "Municipality of Iraklio Attikis"},
+ "way/1038001081": {"el": "Δήμος Ηρακλείου Αττικής", "en": "Municipality of Iraklio Attikis"},
+ "way/219387346": {"el": "Δήμος Αμαρουσίου", "en": "Municipality of Marousi"},
+ "way/387591947": {"el": "Δήμος Ηρακλείου Αττικής", "en": "Municipality of Iraklio Attikis"},
+ "way/448988168": {"el": "Δήμος Αμαρουσίου", "en": "Municipality of Marousi"}
+},
+"irakleio": {
+ "node/9437291754": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
+ "node/9437291755": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
+ "way/1009176557": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "way/1009176558": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "way/1023643953": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
+ "way/1038021616": {"el": "Δήμος Λυκόβρυσης - Πεύκης", "en": "Municipality of Likovrisi - Pefki"},
+ "way/409047912": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
+ "way/775565835": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"}
+},
+"thessaloniki": {
+ "node/5260356721": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "node/5411956206": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
+ "way/1024102202": {"el": "Δήμος Πυλαίας - Χορτιάτη", "en": "Municipality of Pylaia - Chortiatis"},
+ "way/1024115717": {"el": "Δήμος Πυλαίας - Χορτιάτη", "en": "Municipality of Pylaia - Chortiatis"},
+ "way/113342123": {"el": "Δήμος Καλαμαριάς", "en": "Kalamaria Municipality"},
+ "way/1433731641": {"el": "Δήμος Καλαμαριάς", "en": "Kalamaria Municipality"},
+ "way/1433740395": {"el": "Δήμος Καλαμαριάς", "en": "Kalamaria Municipality"},
+ "way/162698355": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
+ "way/182515063": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "way/310945329": {"el": "Δήμος Καλαμαριάς", "en": "Kalamaria Municipality"},
+ "way/377269045": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
+ "way/469687436": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "way/638095733": {"el": "Δήμος Πυλαίας - Χορτιάτη", "en": "Municipality of Pylaia - Chortiatis"},
+ "way/913165026": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
+ "way/913208004": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
+ "way/913304271": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
+ "way/972583852": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"}
+}
+}}

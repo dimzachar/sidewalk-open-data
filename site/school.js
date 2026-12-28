@@ -27,20 +27,22 @@ function find(t, [lat, lon]) {
 const link = (town, s) => `${location.origin}/school${s.streets.length ? `/${town}/${s.at.join('-')}` : `#${town}/${s.at.join()}`}`;
 const beside = (l, s, name) => (s.by ? words(l)('near_street', { school: name, street: written(l, s.by) }) : name);
 const called = (l, s) => (s.name ? written(l, s.name) : beside(l, s, words(l)('unnamed')));
+/** Where the school is: the town, or the municipality next door, where only the streets on the town's own side are counted. */
+const place = (l, t, s) => (s.next || t.name)[l], side = (l, t, s) => (s.next ? words(l)('next', { town: t.name[l] }) : '');
 const source = (l, t, i) => `${t.sources[i][l]} (${t.sources[i].year || words(l)('undated')})`;
 
 function letter(l, town, t, s) {
-  const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), place = t.name[l], some = s.streets.slice(0, LINES);
+  const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, LINES);
   const body = [
-    W('hello'), '', W('about', { school, town: place }), '',
-    [W('counted', { near, bad, w: number(l, t.limit) }), none && W('say_none', { none }), W('children'), unknown && W('unread', { unknown })].filter(Boolean).join(' '), '',
+    W('hello'), '', W('about', { school, town: at }), '',
+    [W('counted', { near, bad, w: number(l, t.limit) }), none && W('say_none', { none }), W('children'), unknown && W('unread', { unknown }), side(l, t, s)].filter(Boolean).join(' '), '',
     s.streets.length > LINES ? W('worst', { n: LINES }) : W('where'),
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
     t.drawn && W('drawn'), t.note?.[l], W(t.usable ? 'changed' : 'total'), '',
     W('letter_map', { url: link(town, s) }), '', W('ask'), '', W('bye'),
   ];
-  return { subject: W('subject', { school, town: place }), body: body.filter(x => typeof x === 'string').join('\n') };
+  return { subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
 }
 
 // ---- the picture
@@ -62,7 +64,7 @@ function draw(l, t, s) {
   const D = Picture.drawing, C = D.palette(), canvas = Object.assign(document.createElement('canvas'), { width: WIDE, height: HIGH }), c = canvas.getContext('2d'), width = WIDE - 2 * SIDE, W = words(l), w = number(l, t.limit), [bad, none, , unknown] = s.metres;
   c.fillStyle = C.sea; c.fillRect(0, 0, WIDE, HIGH);
   let y = D.write(c, called(l, s), SIDE, 24, { weight: 800, from: 54, to: 32, single: 46, width, most: 2, color: C.ink, gap: 1.06 });
-  D.write(c, `${t.name[l]}. ${W('around')}`, SIDE, y + 2, { from: 30, to: 24, width, color: C.ink });
+  D.write(c, s.next ? s.next[l] : `${t.name[l]}. ${W('around')}`, SIDE, y + 2, { from: 30, to: 24, width, color: C.ink });
   map(c, C, s);
   const beside = SIDE / 2 + DISC + 24, room = { width: WIDE - SIDE / 2 - beside, color: C.ink };
   y = D.write(c, W('m', { n: bad }), beside, TOP + 60, { ...room, weight: 800, from: 124, to: 80, color: C.w0, gap: 1.05 });
@@ -80,10 +82,10 @@ function draw(l, t, s) {
   }
   const small = { from: 21, to: 16, width, most: 4, color: C.ink, gap: 1.24, up: true };
   y = D.write(c, `${location.host}/school`, SIDE, HIGH - 18, { ...small, weight: 800, from: 30, to: 22, most: 1 });
-  D.write(c, notes(l, t, unknown), SIDE, y - 2, small);
+  D.write(c, notes(l, t, s), SIDE, y - 2, small);
   return canvas;
 }
-const notes = (l, t, unknown) => { const W = words(l); return [W('picture_note', { near }), !t.usable && W('whole'), unknown && W('picture_more', { unknown }), t.drawn && W('drawn'), t.note?.[l], t.credit[l], W('osm')].filter(Boolean).map(x => x.replace(/([^.])$/, '$1.')).join(' '); };
+const notes = (l, t, s) => { const W = words(l), unknown = s.metres[3]; return [s.next ? W('picture_next', { near, town: t.name[l] }) : W('picture_note', { near }), !t.usable && W('whole'), unknown && W('picture_more', { unknown }), t.drawn && W('drawn'), t.note?.[l], t.credit[l], W('osm')].filter(Boolean).map(x => x.replace(/([^.])$/, '$1.')).join(' '); };
 
 // ---- the page
 let turn = 0, last, failed = '';
@@ -93,7 +95,7 @@ async function build(focus) {
   let t, s;
   if (town) try { t = await load(town); s = at && find(t, at); failed = at && !s ? 'missing' : ''; } catch (e) { console.error(e); failed = 'not_loaded'; }
   if (mine !== turn) return;
-  h1.textContent = s ? called(l, s) : h1.dataset.first; document.title = s ? `${h1.textContent}, ${t.name[l]}` : h1.textContent; main.querySelector('.intro').hidden = !!s;
+  h1.textContent = s ? called(l, s) : h1.dataset.first; document.title = s ? `${h1.textContent}, ${place(l, t, s)}` : h1.textContent; main.querySelector('.intro').hidden = !!s;
   box.innerHTML = (s ? '<div class="found"></div>' : '') + pick(l, town, t, s);
   const [one, two] = box.querySelectorAll('select'), go = hash => { history.pushState(null, '', '/school' + hash); build(true); };
   one.onchange = () => { history.replaceState(null, '', '/school#' + one.value); build().then(() => document.querySelector('main:not([hidden]) #school')?.focus()); };
@@ -110,11 +112,12 @@ function pick(l, town, t, s) {
 }
 async function result(box, l, town, t, s, current) {
   const W = words(l), [bad, none, fine, unknown] = s.metres, w = number(l, t.limit), url = link(town, s), sources = `<details class="fold"><summary><h2>${W('sources')}</h2></summary><div><ul>${s.sources.map(i => `<li><a href="${esc(t.sources[i].url)}">${esc(source(l, t, i))}</a></li>`).join('')}</ul><p class="s">${esc([t.drawn && W('drawn'), t.note?.[l], t.credit[l], W('osm')].filter(Boolean).join(' '))}</p></div></details>`;
+  const whose = esc([place(l, t, s), side(l, t, s)].filter(Boolean).join('. '));
   const rest = `<p class="s">${W('rest', { near, fine, unknown })}</p>`;
-  if (!s.streets.length) { box.innerHTML = `<p>${esc(t.name[l])}</p><p>${W('nothing', { near })}</p>${rest}<div class="folds">${s.sources.length ? sources : ''}</div>`; return; }
+  if (!s.streets.length) { box.innerHTML = `<p>${whose}</p><p>${W('nothing', { near })}</p>${rest}<div class="folds">${s.sources.length ? sources : ''}</div>`; return; }
   const say = [W('say', { w }), none && W('say_none', { none })].filter(Boolean).join(' '), { subject, body } = letter('el', town, t, s), to = t.letter, where = to.email ? 'to' : to.page ? 'page' : 'no_address';
   const lead = text[where][l].replace(/\{(\w+)\}/g, (_, k) => ({ email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: esc(to.seen?.split('-').reverse().join('/')) })[k]);
-  box.innerHTML = `<p>${esc(t.name[l])}</p><p class="big">${W('m', { n: bad })}</p><p>${say}</p>${rest}<div class="pic"></div><div class="act"><button class="first send" hidden>${W('send')}</button><a class="save" hidden>${W('save')}</a><button class="link">${W('copy_link')}</button></div><p class="s said" role="status"></p>
+  box.innerHTML = `<p>${whose}</p><p class="big">${W('m', { n: bad })}</p><p>${say}</p>${rest}<div class="pic"></div><div class="act"><button class="first send" hidden>${W('send')}</button><a class="save" hidden>${W('save')}</a><button class="link">${W('copy_link')}</button></div><p class="s said" role="status"></p>
     <h2>${W('letter')}</h2><p>${W('letter_intro')}</p><p class="address">${lead}</p><textarea id="body" lang="el" rows="14" aria-label="${W('body_label')}">${esc(body)}</textarea>
     <div class="act"><button class="first copy">${W('copy')}</button>${where === 'page' ? '' : `<a class="mail" href="mailto:">${W('mail')}</a>`}</div><p class="s copied" role="status"></p>${l === 'en' ? `<details class="fold"><summary><h2>${W('in_english')}</h2></summary><div><p class="s english">${esc(letter('en', town, t, s).body)}</p></div></details>` : ''}<p class="s">${W('private')}</p>
     <div class="folds"><details class="fold streets"><summary><h2>${W('streets')}</h2></summary><div><ul class="rows">${s.streets.map(([name, m, , i, at]) => `<li><a href="/${l === 'el' ? 'el' : ''}#${esc(at)}">${esc(name ? written(l, name) : W('street'))}</a><br>${W('row', { n: m, widths: esc(t.widths[i][l]) })}</li>`).join('')}</ul></div></details>${sources}</div>`;
@@ -131,10 +134,10 @@ async function result(box, l, town, t, s, current) {
     const file = new File([blob], `${town}-${called(l, s).replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 60)}.png`, { type: 'image/png' });
     if (last) URL.revokeObjectURL(last);
     last = URL.createObjectURL(file);
-    const spoken = [called(l, s), t.name[l], `${W('m', { n: bad })} ${say}`, ...s.streets.slice(0, ROWS).map(([name, m, , i]) => `${name ? written(l, name) : W('street')}: ${W('m', { n: m })}, ${t.widths[i][l]}`), notes(l, t, unknown)].join('. ').replace(/\.\./g, '.');
+    const spoken = [called(l, s), place(l, t, s), `${W('m', { n: bad })} ${say}`, ...s.streets.slice(0, ROWS).map(([name, m, , i]) => `${name ? written(l, name) : W('street')}: ${W('m', { n: m })}, ${t.widths[i][l]}`), notes(l, t, s)].join('. ').replace(/\.\./g, '.');
     $('.pic').innerHTML = `<img src="${last}" width="${WIDE}" height="${HIGH}" alt="${esc(spoken)}">`;
     Object.assign($('.save'), { href: last, download: file.name, hidden: false });
-    const send = { files: [file], text: `${called(l, s)}, ${t.name[l]}: ${W('m', { n: bad })} ${say}\n${url}` };
+    const send = { files: [file], text: `${called(l, s)}, ${place(l, t, s)}: ${W('m', { n: bad })} ${say}\n${url}` };
     if (navigator.canShare?.(send)) { $('.send').hidden = false; $('.send').onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') $('.said').textContent = W('not_sent'); }); }
   } catch (e) { console.error(e); if (current()) $('.said').textContent = W('failed'); }
 }
