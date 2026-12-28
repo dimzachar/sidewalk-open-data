@@ -106,5 +106,10 @@
  },
  "pages": {
   "Livadeia city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@livadia.gr",
+  "page": "https://dimoslevadeon.gr/contact/",
+  "seen": "2026-12-28"
  }
 }
