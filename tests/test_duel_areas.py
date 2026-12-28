@@ -34,7 +34,8 @@ def test_the_figures_are_those_of_the_dataset_and_the_same_ones_play_as_have_a_p
     page = visit(town=''); page.goto(page.site + 'duel'); page.wait_for_function('window.Duel'); picked = [h for h in HOODS if KNOWN()['towns'][h['town']].get('how')]
     got = page.evaluate("""async list => { const out = []; for (const c of list) { const o = await Duel.read(c), s = Duel.weigh(o, o.t.limit); out.push([o.name, Duel.barred(o), s.all, s.read, s.bad, s.none]); } return out; }""", [h['code'] for h in picked])
     for h, (name, barred, *_) in zip(picked, got): assert name == h['name']['el'] and barred == (None if 'el' in h['told'] else 'few'), h
-    for h, g in list(zip(picked, got))[::9]: assert all(abs(x - y) < 1 + x / 5000 for x, y in zip(weigh(h, FILE(h['town'])['limit']), g[2:])), (h, g)
+    far = [x for x in zip(picked, got) if x[0]['name']['el'] == 'πλατεία Κρονίου']; assert far      # a street 1.5 km long passes here and starts more than a kilometre away
+    for h, g in list(zip(picked, got))[::9] + far: assert all(abs(x - y) < 1 + x / 5000 for x, y in zip(weigh(h, FILE(h['town'])['limit']), g[2:])), (h, g)
     assert len(ABLE) > 250 and not page.problems
 
 def test_the_worse_neighbourhood_wins_whoever_asks(visit):
