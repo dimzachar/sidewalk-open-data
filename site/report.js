@@ -161,7 +161,7 @@ const Report = (() => {
   async function question(t) {
     const text = (await t.get(`${t.area}-question.json`))[t.lang]; if (!text) return '';
     const [subject, headline, streets, ask, , sign] = text.map(x => `<p>${t.esc(x)}</p>`); // the sources are at the end of the report
-    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><div class="un">${subject}${headline}<div>${streets}<div>${ask}${sign}</div></div></div></section>`;
+    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><p class="s">${t.T('council.question_law')}</p><div class="un">${subject}${headline}<div>${streets}<div>${ask}${sign}</div></div></div></section>`;
   }
 
   async function pages(t) {

@@ -1,6 +1,7 @@
 {
  "question.title": {"en": "A question for the municipal council", "el": "Ερώτηση για το δημοτικό συμβούλιο"},
  "question.lead": {"en": "A text in Greek, ready for any councillor to change and hand in. Nothing is sent from here.", "el": "Ένα έτοιμο κείμενο, για να το αλλάξει και να το καταθέσει όποιος δημοτικός σύμβουλος θέλει. Από εδώ δεν στέλνεται τίποτα."},
+ "question.law": {"en": "Every councillor may hand in one topic in writing, three days before the council’s special accountability session (<a href=\"https://ta.ypes.gov.gr/vivlio-b/meros-a/kefalaio-e/arthro-150\">law 5314/2026, article 150</a>).", "el": "Κάθε σύμβουλος μπορεί να καταθέσει γραπτά ένα θέμα, τρεις ημέρες πριν από την ειδική συνεδρίαση λογοδοσίας του συμβουλίου (<a href=\"https://ta.ypes.gov.gr/vivlio-b/meros-a/kefalaio-e/arthro-150\">νόμος 5314/2026, άρθρο 150</a>)."},
  "question.copy": {"en": "Copy the text", "el": "Αντιγραφή κειμένου"},
  "question.copied": {"en": "Copied.", "el": "Αντιγράφηκε."},
  "question.by_hand": {"en": "The browser did not allow copying. The text is selected, so you can copy it yourself.", "el": "Ο περιηγητής δεν επέτρεψε την αντιγραφή. Το κείμενο είναι επιλεγμένο, για να το αντιγράψετε εσείς."},
