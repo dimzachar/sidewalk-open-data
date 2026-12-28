@@ -12,7 +12,7 @@ scripts/build_site.py runs it, so a new town is on the page by itself: with a fi
 import html, json, re, unicodedata
 import page_folds, room, town_files
 from address import SITE
-from page_folds import fold, folds
+from page_folds import fold, folds, tabs
 
 KINDS, LEAST = ('surveyed', 'study', 'outline'), 10
 
@@ -99,7 +99,7 @@ def content(texts, towns, lang, day):
     name = lambda n: towns[n]['name'][lang]
     link = lambda n: f'<a href="./#{n}">{esc(name(n))}</a>'
     today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
-    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>', room_section(T, towns, name, num, lang, today), f'<h2>{esc(T("shares"))}</h2><p>{esc(T("order.short"))}</p>',
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p>{tabs("space", texts, lang)}<h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>', room_section(T, towns, name, num, lang, today), f'<h2>{esc(T("shares"))}</h2><p>{esc(T("order.short"))}</p>',
            f'<p class="s key"><span><i class="walk"></i>{esc(T("walk"))}</span><span><i></i>{esc(T("road"))}</span></p>']
     shown = [n for n, t in towns.items() if has_figure(t)]
     for kind in KINDS:

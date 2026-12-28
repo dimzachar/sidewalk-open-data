@@ -15,7 +15,7 @@ from shapely import STRtree
 from shapely.geometry import LineString, Point
 import build_open_data, page_folds, town_files
 from address import SITE
-from page_folds import fold, folds
+from page_folds import fold, folds, tabs
 
 LIMITS, REACH, TIE, SAME, ACROSS, BOTH_WAYS = (1.5, 1.0), 15, 5, 5, 50, 100
 KINDS = ('study', 'surveyed', 'outline')      # the first that a side has counts; tags and estimates never do
@@ -142,7 +142,7 @@ def write(page, out, name, texts, content, found):
     """<name>.html from site/stops.html, with the texts that start with the name of the page."""
     main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, l, *found)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/stops.html', encoding='utf8') as f: template = page_folds.into(f.read())
-    fill = {'TITLE': texts[f'{name}.title']['en'], 'DESCRIPTION': texts[f'{name}.lead']['en'], 'PAGE': name, 'SITE': SITE, 'CONTENT': main, 'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
+    fill = {'TITLE': texts[f'{name}.heading']['en'], 'DESCRIPTION': texts[f'{name}.lead']['en'], 'PAGE': name, 'SITE': SITE, 'CONTENT': main, 'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
     with open(f'{out}/{name}.html', 'w', encoding='utf8') as f:
         f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
 
@@ -159,13 +159,19 @@ def words(texts, name, lang):
     S = T if name == 'stops' else words(texts, 'stops', lang)[0]
     return T, num, date, lambda sides: ' · '.join(f'{S("side." + c)}: {size(w)}' for c, _, w in sides)
 
+def choose(texts, one, lang):
+    """The choice of a town and one of its places, which opens the page of that one (site/place-pick.js). one: that page, whose texts it takes, or those of the school."""
+    T = lambda key: html.escape(texts.get(f'{one}.{key}', texts[f'school.{key}'])[lang]); empty = f'<option value="">{T("choose")}</option>'
+    return (f'<div class="choose" data-of="{one}" data-from="/{one}/texts/known.json"><p>{T("lead")}</p><noscript><p>{T("script")}</p></noscript><p role="status"></p>'
+            + ''.join(f'<label for="{name}-{lang}">{T(label)}</label><select id="{name}-{lang}" disabled>{empty}</select>' for name, label in (('town', 'town'), ('place', 'school'))) + '</div>')
+
 def content(texts, lang, towns, closed, day, read_on):
     esc = html.escape; T, num, date, both = words(texts, 'stops', lang)
     link = lambda n, name: f'<a href="./#{n}">{esc(name[lang])}</a>'
     order = sorted(towns, key=lambda n: (-towns[n]['count']['listed'], towns[n]['name'][lang])); found = [n for n in order if towns[n]['listed']]
     judged = lambda t: t['count']['listed'] + t['count']['fine']
-    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
-           f'<p>{esc(T("count", n=sum(len(towns[n]["listed"]) for n in found), all=sum(judged(t) for t in towns.values()), towns=len(found)))}</p>', f'<p><a href="./stop">{esc(T("ask_any"))}</a></p>']
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p>{tabs("stops", texts, lang)}<h1>{esc(T("heading"))}</h1>{choose(texts, "stop", lang)}<h2>{esc(T("title"))}</h2>',
+           f'<p>{esc(T("count", n=sum(len(towns[n]["listed"]) for n in found), all=sum(judged(t) for t in towns.values()), towns=len(found)))}</p>']
     lists = []
     for n in found:
         t = towns[n]; year = t['year'] if (t['year'] or '')[:4].isdigit() else T('undated')
@@ -179,7 +185,7 @@ def content(texts, lang, towns, closed, day, read_on):
             rows.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b>{esc(x["name"] or T("unnamed"))}</b><span>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p><p class="s"><a href="./stop#{n}/{lat:.5f},{lon:.5f}">{esc(T("ask"))}</a></p></li>')
         lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="stops-{n}-{lang}" data-town="{n}"'))
     out.append(folds(*lists)); more = []
-    more.append(fold(esc(T("read_title")), f'<ul class="notes"><li>{esc(T("unknown_all", unknown=sum(t["count"]["unknown"] for t in towns.values())))}</li>' + ''.join(f'<li>{esc(T("note." + k, reach=REACH, day=date(read_on)))}</li>' for k in ('osm', 'unknown', 'corner', 'clear', 'ramps')) + '</ul>'))
+    more.append(fold(esc(T("read_title")), f'<ul class="notes"><li>{esc(T("lead"))}</li><li>{esc(T("unknown_all", unknown=sum(t["count"]["unknown"] for t in towns.values())))}</li>' + ''.join(f'<li>{esc(T("note." + k, reach=REACH, day=date(read_on)))}</li>' for k in ('osm', 'unknown', 'corner', 'clear', 'ramps')) + '</ul>'))
     rest = [n for n in order if not towns[n]['listed']]
     others = ''
     for n in rest:

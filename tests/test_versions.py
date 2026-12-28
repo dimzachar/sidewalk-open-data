@@ -99,7 +99,7 @@ def test_a_town_whose_data_is_not_there_yet_opens_a_little_later(host, phone, fi
     late(host, 2, file, file); page = phone('#lamia', False); page.wait_for_function("document.getElementById('town').dataset.town === 'lamia'", timeout=20000); ready(page, False)
     assert len(page.opened) == 1 and not host.faults
 
-PAGES = ['duel', 'homes', 'compare', 'school#athens', 'hospital', 'stop', 'el/duel', 'el/compare']
+PAGES = ['duel', 'homes', 'compare', 'schools', 'school#athens', 'hospital#athens', 'stop#athens', 'el/duel', 'el/compare']
 
 def beside(browser, host, path):
     page = browser.new_page(); page.problems, page.opened = [], []; page.on('pageerror', lambda e: page.problems.append(str(e))); page.on('request', lambda r: page.opened.append(r.url) if r.is_navigation_request() else None)
@@ -113,7 +113,7 @@ def test_the_pages_beside_the_map_ask_only_for_scripts_with_a_version(host, brow
     code = [p for p in host.asked if p.endswith(('.js', 'known.json', 'my-street.json'))]; page.close()
     assert len(code) > 2 and not [p for p in code if not p.startswith('v/')] and not page.problems and len(page.opened) == 1
 
-@pytest.mark.parametrize('path, file', [('duel', 'latin.js'), ('duel', 'duel.js'), ('duel', 'features/whole-street.js'), ('school', 'school.js'), ('homes', 'pick.js')])
+@pytest.mark.parametrize('path, file', [('duel', 'latin.js'), ('duel', 'duel.js'), ('duel', 'features/whole-street.js'), ('school#athens', 'school.js'), ('schools', 'place-pick.js'), ('homes', 'pick.js')])
 def test_a_page_beside_the_map_whose_first_scripts_are_not_there_yet_opens_again(host, browser, path, file):
     late(host, 1, file); page = beside(browser, host, path); page.wait_for_timeout(1500); page.wait_for_load_state('networkidle')
     page.problems.clear(); page.locator('select:visible, input:visible').first.wait_for(); assert len(page.opened) == 2 and not page.problems; page.close()

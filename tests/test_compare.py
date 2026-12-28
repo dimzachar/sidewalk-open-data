@@ -80,7 +80,7 @@ def test_a_town_says_which_area_it_covers_in_known_words():
 @pytest.mark.parametrize('locale, title, width', [('en-GB', 'Greek towns compared', 1280), ('el-GR', 'σύγκριση', 390)])
 def test_visitors_reach_it_from_the_map_and_can_quote_it(visit, locale, title, width):
     page = visit(locale=locale, width=width)
-    page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="compare.link"]'); page.wait_for_selector('main:visible h1')
+    page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="panel.towns"]'); page.wait_for_selector('main:visible h1')
     assert title in page.locator('main:visible h1').inner_text() and page.locator('main:visible').count() == 1
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.context.grant_permissions(['clipboard-read', 'clipboard-write'])

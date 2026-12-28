@@ -13,25 +13,37 @@ new MutationObserver(ms => { for (const e of new Set(ms.map(m => (m.target.close
 .observe(document, { subtree: true, childList: true, characterData: true }) })()"""
 NAMES = "() => [...document.querySelectorAll('main:not([hidden]) select')].map(e => [...e.labels].map(l => l.textContent).join())"
 
+LIST = {'school': 'schools', 'hospital': 'health', 'stop': 'stops'}
+
+def on_the_list(visit, own, lang):
+    """The choice on top of the list, ready to use."""
+    page = visit(390, 844, town='', locale={'en': 'en-GB', 'el': 'el-GR'}[lang]); page.add_init_script(HEAR); page.goto(page.site + LIST[own]); page.wait_for_function('l => !document.getElementById(`town-${l}`).disabled', arg=lang)
+    page.wait_for_timeout(100); page.focus(f'#town-{lang}'); return page
+
 def opened(visit, path, **more):
     page = visit(390, 844, town='', **more); page.add_init_script(HEAR); page.goto(page.site + path); page.locator('main:visible #town').wait_for()
     page.wait_for_timeout(100); return page      # HEAR knows a place for messages a moment after it came
 
-@pytest.mark.parametrize('own, locale', [('school', 'el-GR'), ('hospital', 'en-GB'), ('stop', 'en-GB')])
-def test_the_arrow_keys_reach_every_town_and_every_place(visit, own, locale):
-    page = opened(visit, own, locale=locale); page.focus('#town'); lang = locale[:2]
+@pytest.mark.parametrize('own, lang', [('school', 'el'), ('hospital', 'en'), ('stop', 'en')])
+def test_the_arrow_keys_reach_every_town_and_every_place(visit, own, lang):
+    page = on_the_list(visit, own, lang); town, place = f'town-{lang}', f'place-{lang}'
     for _ in range(3): page.keyboard.press('ArrowDown')
-    third = page.eval_on_selector('#town', 'e => e.value'); assert focus(page) == 'town' and '#' not in page.url and page.evaluate('document.getElementById("town").selectedIndex') == 3
+    assert focus(page) == town and page.locator(f'#{place}').is_disabled() and page.evaluate('t => document.getElementById(t).selectedIndex', town) == 3; third = page.input_value(f'#{town}')
     assert page.evaluate('heard') == [TEXT['school.enter'][lang]]      # once, and not for every line
-    page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.id === 'place'"); assert page.url.endswith(f'/{own}#{third}')
-    page.keyboard.press('ArrowDown'); page.keyboard.press('ArrowDown'); second = page.input_value('#place'); assert focus(page) == 'place' and page.url.endswith(f'#{third}')
-    page.keyboard.press('Shift+Tab'); assert focus(page) == 'town' and page.url.endswith(f'#{third}')      # back to the town, without opening anything
-    page.keyboard.press('Tab'); page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.tagName === 'H1'")
-    assert second.replace(',', '-') in page.url.replace(',', '-') and not page.problems
+    page.keyboard.press('Enter'); page.wait_for_function('p => document.activeElement.id === p', arg=place)
+    page.keyboard.press('ArrowDown'); page.keyboard.press('ArrowDown'); second = page.input_value(f'#{place}'); assert focus(page) == place and page.url.endswith(f'/{LIST[own]}')
+    page.keyboard.press('Shift+Tab'); assert focus(page) == town and page.url.endswith(f'/{LIST[own]}')      # back to the town, without opening anything
+    page.keyboard.press('Tab'); page.keyboard.press('Enter'); page.wait_for_url(f'**/{own}*/**'); page.locator('main:visible .found p').first.wait_for()
+    assert second.replace(',', '-') in page.url.replace(',', '-') and f'{own}/{third}/' in page.url.replace('#', '/') and not page.problems
 
 def test_a_name_that_is_typed_is_taken_with_the_tab_key(visit):
-    page = opened(visit, 'school', locale='en-GB'); page.focus('#town'); page.keyboard.type('Raf'); assert focus(page) == 'town' and page.input_value('#town') == 'rafina'
-    page.keyboard.press('Tab'); page.wait_for_function("document.activeElement.id === 'place'"); assert page.url.endswith('/school#rafina') and page.locator('#place option').count() > 2 and not page.problems
+    page = on_the_list(visit, 'school', 'en'); page.keyboard.type('Raf'); assert focus(page) == 'town-en' and page.input_value('#town-en') == 'rafina' and page.locator('#place-en').is_disabled()
+    page.keyboard.press('Tab'); page.wait_for_function("document.activeElement.id === 'place-en'"); assert page.locator('#place-en option').count() > 2 and not page.problems
+
+def test_the_page_of_one_school_waits_for_enter_too(visit):
+    page = opened(visit, 'school#rafina', locale='en-GB'); page.focus('#place:enabled'); page.keyboard.press('ArrowDown'); page.keyboard.press('ArrowDown'); second = page.input_value('#place')
+    assert focus(page) == 'place' and page.url.endswith('/school#rafina') and page.evaluate('heard') == [TEXT['school.enter']['en']]
+    page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.tagName === 'H1'"); assert second.replace(',', '-') in page.url.replace(',', '-') and not page.problems
 
 def test_both_fields_keep_their_names_when_the_language_changes(visit):
     page = opened(visit, 'school#rafina', locale='el-GR'); page.wait_for_function("document.querySelector('main:not([hidden]) #place:enabled')")
@@ -44,5 +56,5 @@ def test_a_link_to_a_place_that_is_gone_says_so_aloud(visit):
     page = opened(visit, 'school#rafina/10.0,10.0', locale='en-GB'); page.wait_for_function("heard.length"); assert page.evaluate('heard') == [TEXT['school.missing']['en']] and not page.problems
 
 def test_a_town_that_does_not_load_leaves_the_focus_in_its_field(visit):
-    page = opened(visit, 'school', locale='en-GB'); page.route('**/school/rafina.json', lambda r: r.abort()); page.focus('#town'); page.keyboard.type('Raf'); page.keyboard.press('Enter')
-    page.wait_for_function('t => heard.at(-1) === t', arg=TEXT['school.not_loaded']['en']); assert focus(page) == 'town'
+    page = on_the_list(visit, 'school', 'en'); page.route('**/school/rafina.json', lambda r: r.abort()); page.keyboard.type('Raf'); page.keyboard.press('Enter')
+    page.wait_for_function('t => heard.at(-1) === t', arg=TEXT['school.not_loaded']['en']); assert focus(page) == 'town-en'
