@@ -2,5 +2,6 @@
   "share-area.title": {"en": "Share {name}", "el": "Κοινοποίηση: {name}"},
   "share-area.link": {"en": "Link to this neighbourhood. Apps show the picture beside it.", "el": "Σύνδεσμος προς αυτή τη γειτονιά. Οι εφαρμογές δείχνουν δίπλα του την εικόνα."},
   "share-area.link_only": {"en": "Link to this neighbourhood", "el": "Σύνδεσμος προς αυτή τη γειτονιά"},
+  "share-area.duel": {"en": "Challenge a friend: whose neighbourhood is worse?", "el": "Προκαλέστε έναν φίλο: ποια γειτονιά είναι χειρότερη;"},
   "share-area.few": {"en": "Too little is measured here for a picture with a figure. Apps show the picture of the town beside the link.", "el": "Έχουν μετρηθεί πολύ λίγα εδώ για εικόνα με ποσοστό. Οι εφαρμογές δείχνουν δίπλα στον σύνδεσμο την εικόνα της πόλης."}
 }

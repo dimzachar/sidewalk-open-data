@@ -12,7 +12,7 @@ import for_engines
 from address import GOOGLE, SITE
 from shapely.geometry import LineString
 import build_districts
-import build_duel, build_homes, build_kept
+import build_duel, build_duel_areas, build_homes, build_kept
 import city_lists, city_streets
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -183,7 +183,8 @@ side_by_side.run(
             lambda:build_compare.build(DATA,PAGE,OUT,preview,build_worst.build(DATA,PAGE,OUT,preview))],        # the page that ranks and grades the towns that can be compared, which links the lists of the worst streets
     neighbourhoods=[lambda:build_neighbourhoods.build(DATA,OUT,towns,T),        # the neighbourhoods that the search box finds by name
                     lambda:build_duel.build(DATA,PAGE,OUT,build_homes.build(DATA,PAGE,OUT),preview),        # the page that compares two homes, which starts from those neighbourhoods, and the game between two streets, which reads the same files
-                    lambda:build_area_pages.build(DATA,PAGE,OUT,SITE,T,preview,pictures)],     # an address and a picture for each of them, to send to people
+                    lambda:build_area_pages.build(DATA,PAGE,OUT,SITE,T,preview,pictures),     # an address and a picture for each of them, to send to people
+                    lambda:build_duel_areas.build(DATA,PAGE,OUT,preview)],     # and what leads from there to the game between two of them
     others=[lambda:build_legal.build(DATA,PAGE,OUT),        # the terms, the privacy page and llms.txt
             lambda:build_coverage.build(DATA,PAGE,OUT),       # the page that says which towns are here, and why the others are not
             lambda:build_space.build(DATA,PAGE,OUT),          # the page that shows how streets are shared between road and sidewalk

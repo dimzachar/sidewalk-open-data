@@ -27,7 +27,7 @@ const Pick = (() => {
   const names = (get, towns) => Object.assign(Find.names({ get, plain, sound, words }), { titles: a => Object.values(towns[a].name) });
 
   /** A search box: {box, msg, label}. box is the element, msg the line under it, and label() writes what is chosen into the field.
-      id and label (HTML) of the field, and name for its list. W gives the page's texts. areas: whether neighbourhoods are offered too. near() is a town whose streets come first.
+      id and label (HTML) of the field, and name for its list. W gives the page's texts. areas: whether neighbourhoods are offered too, or 'only' for no streets. near() is a town whose streets come first.
       where(o) says in HTML which town a street is in, shown() what is chosen, and choose(o) takes the street or neighbourhood that was picked. */
   function box({ id, label: title, name, W, lang, towns, names, areas, near, where, shown, choose: take }) {
     const box = document.createElement('div'), titles = names.titles;
@@ -50,14 +50,14 @@ const Pick = (() => {
       const typed = input.value.trim(); shut(); msg.textContent = '';
       if (typed.length < 2) return;
       if (!names.ready()) { msg.textContent = W('loading'); try { await names.load(); } catch (e) { console.error(e); msg.textContent = W('not_loaded'); return; } if (input.value.trim() !== typed) return; }
-      const here = near(), hits = names.search(typed, here, titles).streets, about = areas && typed.length > 2 ? names.around(typed, here, titles) : [], whole = about.filter(o => o.whole);
-      const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, 3)];
+      const here = near(), only = areas === 'only', hits = only ? [] : names.search(typed, here, titles).streets, about = areas && typed.length > 2 ? names.around(typed, here, titles) : [], whole = about.filter(o => o.whole);
+      const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, only ? SHOWN : 3)];
       const lost = typed.length > 2 && names.missing(typed, !hits.length && !about.length); // a town that is not on the map comes first, because streets are named after it
       found = [...(lost ? [{ missing: lost }] : []), ...first, ...rest].slice(0, SHOWN);
       list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="${id}-${i}" aria-selected="false" data-missing="${lost.id}">${W('missing', { town: esc(lost.names[+(lang() === 'el')]) })}<span class="s"><u>${W('missing_why')}</u></span></li>` : `<li role="option" id="${id}-${i}" aria-selected="false" data-town="${o.town}" data-part="${o.part || ''}" data-name="${esc(o.area || o.street)}">${lang() === 'el' ? esc(o.area || o.street) : esc(o.en || latin(o.area || o.street))}<span class="s">${o.area ? W('hood') + ', ' : ''}${where({ ...o, part: +o.part || 0 })}</span></li>`).join('');
       list.hidden = !found.length; input.ariaExpanded = String(!!found.length);
-      const only = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
-      msg.textContent = found.length ? '' : W(only ? 'only_town' : 'none');
+      const town = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
+      msg.textContent = found.length ? '' : W(town ? 'only_town' : 'none');
       mark(found.length ? 0 : -1);
     }
     input.oninput = offer; input.onfocus = () => input.select(); input.onblur = () => { shut(); if (shown()) label(), (msg.textContent = ''); };
@@ -71,5 +71,5 @@ const Pick = (() => {
     label();
     return { box, msg, label };
   }
-  return { line, judge, rows, middle, letter, names, box };
+  return { line, judge, LETTER, rows, middle, letter, names, box };
 })();

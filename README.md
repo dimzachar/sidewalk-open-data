@@ -283,6 +283,8 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - Streets of one town always meet. Streets of two towns meet only when both were surveyed in the street, both sources mark missing sidewalks, and neither town's widths mean something of their own. The limit for "narrow" is then one that the classes of both streets split at. Where there is none, only missing sidewalks count.
 - The link holds the streets, so nothing is stored. `/duel/<town>-<level>?a=<street>` is a small static page with a preview for apps: a level such as `80` says that at least 80% of the sidewalks are narrow or missing, which is true of every street that gets it. The town pages do the same for the map, see [Sharing a street](#sharing-a-street).
 - `site/features/dare.js` leads to it from the card of a street.
+- Two neighbourhoods can meet too, but never a street and a neighbourhood. What counts is what the map counts around one (`site/features/around-here.js`): 400 m around its point, with at least 1 km of streets and half of them measured. The same rules decide, without the metres, because those say how dense the streets are. Two whose points are less than 400 m apart are the same place.
+- `/duel/<town>/<neighbourhood>` is the link of a neighbourhood, and `scripts/build_duel_areas.py` writes it with a picture of its own figure. There are about 300. The picture of a result is drawn in the browser. After `#` a neighbourhood is written as on `/homes`, `athens,n,<lat>,<lon>`. People have links of all these forms, so they must keep working.
 
 ## Reading another study
 
