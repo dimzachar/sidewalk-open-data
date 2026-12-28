@@ -71,11 +71,11 @@ def test_a_page_that_is_open_gets_the_files_of_its_own_version(host, phone, late
     fresh = phone(); report(fresh); fresh.wait_for_function('window.asked === 1'); assert fresh.locator('#paper-question').text_content() == said and not host.faults      # and the next visit has the new one
     assert [p for p in host.asked if p.endswith('/report.js') and p not in mine]
 
-def late(host, times, only=''):
+def late(host, times, only='', folder='v/'):
     """The machine that answers has the new version only after some requests for each file."""
     read, left = host.read, {}
     def slow(path):
-        if path.startswith('v/') and only in path:
+        if path.startswith(folder) and only in path:
             left[path] = left.get(path, times) - 1
             if left[path] >= 0: return None
         return read(path)
@@ -92,6 +92,11 @@ def test_a_page_whose_scripts_never_come_does_not_open_again_for_ever(host, phon
 def test_a_file_that_is_not_there_yet_is_asked_for_again_and_the_page_stays_open(host, phone):
     page = phone(); late(host, 2, ''); report(page); page.wait_for_function('window.asked === 1', timeout=20000)
     page.evaluate("document.getElementById('g-town').open = true; document.getElementById('feature-town-offline').open = true"); page.locator('#offline-keep').wait_for(timeout=20000)
+    assert len(page.opened) == 1 and not host.faults
+
+@pytest.mark.parametrize('file', ['lamia.json', 'about-lamia.json'])
+def test_a_town_whose_data_is_not_there_yet_opens_a_little_later(host, phone, file):
+    late(host, 2, file, file); page = phone('#lamia', False); page.wait_for_function("document.getElementById('town').dataset.town === 'lamia'", timeout=20000); ready(page, False)
     assert len(page.opened) == 1 and not host.faults
 
 def test_older_files_stay_for_some_days(host, later):

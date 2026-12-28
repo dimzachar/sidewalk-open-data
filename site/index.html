@@ -208,8 +208,8 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 <section id="paper"></section>
 <script>
 // A new version of the site reaches Cloudflare's machines within seconds, not at once. This page can come from one that has it, and a script of it be asked of one that does not.
-// The addresses of scripts and their texts say which version they are of (scripts/build_versions.py). arrived() asks again for one that is not there yet, and a page that misses one of its first scripts opens again.
-const arrived=async(u,go)=>{for(let n=0;;n++)try{return await go(n)}catch(e){if(n>2||!u.startsWith('/v/')||!await fetch(u,{method:'HEAD'}).then(r=>r.ok||r.status==404,()=>0))throw e;await new Promise(r=>setTimeout(r,1000<<n))}};
+// The addresses of scripts and their texts say which version they are of (scripts/build_versions.py). arrived() asks again for one that is not there yet, or for the data of a town that is new, and a page that misses one of its first scripts opens again.
+const arrived=async(u,go)=>{for(let n=0;;n++)try{return await go(n)}catch(e){if(n>2||!await fetch(u,{method:'HEAD'}).then(r=>r.ok||r.status==404,()=>0))throw e;await new Promise(r=>setTimeout(r,1000<<n))}};
 let reopening=0;const told=new Set,fault=(message,place)=>{if(reopening)return;message=String(message).slice(0,300);if(told.has(message)||told.size>4)return;told.add(message);fetch('api/fault',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({message,place})}).catch(()=>{})};
 // a script that comes later is async, and what asked for it says what happened
 const versioned=e=>e.src?.includes('/v/');
@@ -392,7 +392,7 @@ function show(p,fly){const at=document.activeElement,f=p===sel&&$('card').queryS
  if(fly)map.fitBounds(L.latLngBounds(all.flatMap(o=>o.xy.map(c=>[c[1],c[0]]))).pad(fly===2?.4:.1),{maxZoom:18.5});
  if(location.hash.includes('/'))history.replaceState(null,'',Share.hash(p,part)); // the address of a street follows the street
  you?.says?.();features.street(p);numbers();paint()}
-const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>!n&&e||fetch(u).then(r=>{if(!r.ok)throw Error(u);return r}));if(!r.ok)throw Error(u);return Data.unpack(await r.json())};
+const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>(!n&&e||fetch(u)).then(r=>{if(!r.ok)throw Error(u);return r}));return Data.unpack(await r.json())};
 (async()=>{try{
  let pw=[]; // the widths found in text sources, which come with Agios Nikolaos
  const crete={rows:[],footpaths:[],places:[],crossings:[]}; // filled when Agios Nikolaos or Elounda is opened
