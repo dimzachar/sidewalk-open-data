@@ -137,7 +137,7 @@ describe("the protocol", () => {
 
 describe("the answers", () => {
 	it("name the source, credit and terms of every town", async () => {
-		const { body } = await ask("list_towns");
+		const { body } = await ask("list_towns", { details: true });
 		expect(body.towns.length).toBeGreaterThan(4);
 		for (const town of body.towns) {
 			expect(town.credit.en, town.town).toBeTruthy();
@@ -152,6 +152,24 @@ describe("the answers", () => {
 		for (const { widths } of lamia.stretches) {
 			expect(widths.every(({ source }) => source in lamia.sources)).toBe(true);
 		}
+	});
+
+	it("list the towns in short, and one with its details", async () => {
+		const short = await ask("list_towns");
+		const { body: full } = await ask("list_towns", { details: true });
+		expect(short.body.towns.map(({ town }) => town)).toEqual(full.towns.map(({ town }) => town));
+		expect(short.text.length / short.body.towns.length).toBeLessThan(200);
+		expect(short.body.towns.find(({ town }) => town === "heraklion")).toMatchObject({
+			name_el: "Ηράκλειο",
+			today: [],
+			commercial_use: expect.any(String),
+		});
+		expect(short.body.towns.find(({ town }) => town === "athens")).toMatchObject({ today: ["road", "sidewalk"], planned: [] });
+		const { body } = await ask("list_towns", { town: "Λαμία" });
+		expect(body.towns).toEqual(full.towns.filter(({ town }) => town === "lamia"));
+		expect((await ask("list_towns", { town: "nowhere" })).isError).toBe(true);
+		// a client may leave the arguments out, as before
+		expect((await client.callTool({ name: "list_towns" })).isError ?? false).toBe(false);
 	});
 
 	it("find the streets around a point, nearest first, and read on", async () => {
