@@ -24,6 +24,7 @@ school/<town>.json   {name, limit, note, usable, drawn, credit, letter, sources,
 Every school with something to send also has an address of its own, which people send to each other:
 school/<town>/<lat>-<lon>.html            a small page as /<town>/<neighbourhood> is: apps read its preview, and a browser goes on to /school. A file, so it never starts the Worker
 pictures/school/<town>/<lat>-<lon>.png    its preview, 1200 x 630, in Greek as those of the towns are
+el/school/<town>/<lat>-<lon>.html         the page of the school in Greek, with its text in the file, for search engines. Only where there is enough to say, see own_pages()
 When a school moves in OpenStreetMap its address changes. The page /404 then leads an old address on to /school, which looks for the school near that point.
 """
 import functools, hashlib, html, json, multiprocessing, os, re
@@ -35,10 +36,11 @@ from shapely.geometry import Point, Polygon
 from shapely.ops import nearest_points
 import build_stops as B, build_town_pictures as P, build_worst, kept_pictures, near_ramps, page_folds, town_files
 from address import SITE
-from for_engines import NOINDEX
+from for_engines import NOINDEX, head
 from page_folds import fold, folds
 
 NEAR, LEAST = 150, 10
+STREETS, METRES = 3, 100      # what a school needs for a page that search engines may show: so many streets with a name, and so many metres without a good side
 REACH = 100      # metres: a school further than this from every street of the town is not on the page, as for the walking routes
 STATES = ('none', 'narrow', 'fine', 'unknown', 'foot')
 LANGS = ('en', 'el')
@@ -179,6 +181,46 @@ def addresses(out, texts, towns, C, preview, kind):
 {preview(title, say, {'file': f'pictures/{path}.png?v={v}', 'alt': f'{title}. {say}'})}<script>location.replace('{to}')</script></head><body><p><a href="{to}">{esc(title)}</a></p></body></html>
 ''')
 
+# ---- the page that search engines show
+def own_pages(places):
+    """The schools of a town with enough to say for a page of their own in search results. A name that people search for, and several streets: hundreds of pages with one line each would help nobody.
+    OpenStreetMap has some schools twice, and a few share a point: of those with one name and one street nearby, or with one point, only the first has a page.
+    places: what the file of the town says. All others keep their link, their picture and their letter."""
+    out, seen = [], set()
+    for s in places:
+        keys = {(s['name'], s.get('by')), tuple(s['at'])}
+        if not s['name'] or s['metres'][0] < METRES or sum(bool(r[0]) for r in s['streets']) < STREETS or keys & seen: continue
+        seen |= keys; out.append(s)
+    return out
+
+def found_pages(out, texts, towns, template, kind):
+    """/el/<kind>/<town>/<lat>-<lon>. template: the finished page of this kind. site/school.js puts the same words in the same place, with the picture and the letter."""
+    esc = html.escape; own_words = words(texts, kind); say = lambda key: own_words[key]['el']; about_all = texts[f'{kind.whole}.title']['el']
+    head_, tail = re.split('<main.*</main>\n', template, maxsplit=1, flags=re.S); start = re.search('<main lang="el">.*?</main>\n', template, re.S)[0]
+    for town, t in towns.items():
+        T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str({'near': NEAR, 'w': build_worst.number('el', t['limit']), **v}[m[1]]), own_words[key]['el']); width = lambda i: t['widths'][i]['el']
+        os.makedirs(f'{out}/el/{kind.name}/{town}', exist_ok=True)
+        for s in own_pages(t['places']):
+            bad, none, fine, unknown = s['metres']; path = f"{kind.name}/{town}/{'-'.join(map(str, s['at']))}"; place = s.get('next', t['name'])['el']
+            title = T('page_title', school=T('near_street', school=s['name'], street=s['by']) if 'by' in s else s['name'], town=place); first = T('say').rstrip('.'); named = [r[0] for r in s['streets'] if r[0]]
+            about = f"{T('m', n=bad)} {first}: {', '.join(named[:3])}{' κ.ά.' if len(named) > 3 else '.'} {T('page_about', school=s['name'])}"; missing = (T('all_none') if none == bad else T('say_none', none=none)) if none else ''
+            where = f"{place}{'. ' + T('next', town=t['name']['el']) if 'next' in s else ''}{'. ' + at_stop(T, s, t) if 'stop' in s else ''}"
+            rest = T('rest' if fine and unknown else 'rest_fine' if fine else 'rest_unknown', fine=fine, unknown=unknown) if fine or unknown else ''
+            rest = f'<p class="s">{esc(rest)}</p>' if rest else ''
+            rows = ''.join(f'<li><a href="/el#{esc(at)}">{esc(name or T("street"))}</a><br>{esc(T("row", n=m, widths=width(i)))}</li>' for name, m, _, i, at in s['streets'])
+            source = ''.join(f'<li><a href="{esc(x["url"])}">{esc(x["el"])} ({x["year"] or texts["stops.undated"]["el"]})</a></li>' for x in (t['sources'][i] for i in s['sources']))
+            terms = ' '.join(x for x in (t['drawn'] and texts['ask-town.drawn']['el'], t['note'] and t['note']['el'], t['credit']['el'], T('osm')) if x)
+            found = (f'<div class="found"><p>{esc(where)}</p><p class="big">{esc(T("m", n=bad))}</p><p>{esc(" ".join(x for x in (T("say"), missing) if x))}</p>{rest}'
+                     + folds(fold(esc(T('streets')), f'<ul class="rows">{rows}</ul>'), fold(esc(T('sources')), f'<ul>{source}</ul><p class="s">{esc(terms)}</p>')) + '</div>')
+            page = head_ + re.sub('<noscript>.*?</noscript>', '', start) + tail
+            for a, b in ((f'<h1>{esc(say("title"))}</h1><p class="intro">', f'<h1 data-first="{esc(say("title"))}">{esc(s["name"])}</h1><p class="intro" hidden>'), ('<div class="tool"></div>', f'<div class="tool">{found}</div>')):
+                assert page.count(a) == 1, (path, a); page = page.replace(a, b)
+            page = re.sub('<title>.*?</title><meta name="description" content="[^"]*">', lambda m: f'<title>{esc(title)}</title><meta name="description" content="{esc(about)}">', page, count=1, flags=re.S)
+            with open(f'{out}/{path}.html', encoding='utf8') as f: shown = re.search('<meta property="og:title".*?summary_large_image">', f.read(), re.S)[0]      # apps show the same for both addresses
+            page, n = re.subn('<meta property="og:title".*?summary_large_image">\\s*' + re.escape(NOINDEX), lambda m: shown + head(f'el/{path}'), page, flags=re.S); assert n == 1, path
+            page, n = re.subn('(<script type="application/json" id="known")>.*?</script>', lambda m: f'{m[1]} data-from="/{kind.name}/texts/known.json"></script>', page, flags=re.S); assert n == 1, path
+            with open(f'{out}/el/{path}.html', 'w', encoding='utf8') as f: f.write(page)      # for_engines.py finishes it with the other Greek pages
+
 # ---- the page
 def content(texts, lang, kind=SCHOOL):
     esc = html.escape; own_words = words(texts, kind); T = lambda key: esc(own_words[key][lang].replace('{near}', str(NEAR)))
@@ -217,5 +259,9 @@ def build(data, page, out, preview, kind=SCHOOL):
     # no Greek edition and no search engine: without a school the page has nothing to say
     fill = {'TITLE': esc(title), 'DESCRIPTION': esc(lead), 'PREVIEW': preview(title, lead).strip() + NOINDEX, 'COLOURS': colours, 'KNOWN': known, 'CONTENT': ''.join(f'<main lang="{l}"{"" if l == "el" else " hidden"}>{content(texts, l, kind)}</main>\n' for l in ('el', 'en')),
             'OTHER_EN': esc(texts['language.other']['en']), 'OTHER_EL': esc(texts['language.other']['el'])}
-    with open(f'{out}/{kind.name}.html', 'w', encoding='utf8') as f: f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]], template))
+    whole = re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]], template)
+    with open(f'{out}/{kind.name}.html', 'w', encoding='utf8') as f: f.write(whole)
+    os.makedirs(f'{out}/{kind.name}/texts', exist_ok=True)
+    with open(f'{out}/{kind.name}/texts/known.json', 'w', encoding='utf8') as f: f.write(known)
+    found_pages(out, texts, told, whole, kind)
     return {(town, *x['at']) for town in names for x in told[town]['places'] if x['streets']}

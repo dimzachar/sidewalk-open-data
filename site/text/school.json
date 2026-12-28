@@ -4,6 +4,8 @@
  "school.back": {"en": "Schools with only narrow or missing sidewalks", "el": "Σχολεία με μόνο στενά ή ανύπαρκτα πεζοδρόμια"},
  "school.script": {"en": "This page needs JavaScript.", "el": "Αυτή η σελίδα χρειάζεται JavaScript."},
  "school.town": {"en": "Town", "el": "Πόλη"},
+ "school.page_title": {"en": "{school}, {town}: the sidewalks around the school", "el": "{school}, {town}: τα πεζοδρόμια γύρω από το σχολείο"},
+ "school.page_about": {"en": "With a map and a letter to the municipality: {school}.", "el": "Με χάρτη και γράμμα προς τον δήμο: {school}."},
  "school.school": {"en": "School", "el": "Σχολείο"},
  "school.choose": {"en": "Choose", "el": "Επιλέξτε"},
  "school.near_street": {"en": "{school}, near {street}", "el": "{school}, κοντά στον δρόμο {street}"},

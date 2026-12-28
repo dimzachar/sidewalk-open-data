@@ -205,6 +205,9 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - Every page names its own address and its other language. `scripts/build_sitemap.py` lists every page in `/sitemap.xml`, which `/robots.txt` names. It is the last step of `npm run site`, so a new page is in it by itself.
 - The pages of `/streets` are those that a search for a town or a street should find. Their titles say what the town has, so a town with planned widths only is never called one with sidewalk widths. The words are in `site/text/search.json`.
 - `/data` and each town's page describe their data in the words of schema.org, for Google Dataset Search. A licence is named only where the source names one.
+- `/worst/<town>` has a Greek edition too, `/el/worst/<town>`.
+- One school, hospital or bus stop has a page for search engines in Greek only, `/el/school/<town>/<lat>-<lon>`, with its text in the file. Only a place with a name, three named streets and 100 m without a good side gets one (`own_pages()` in `scripts/build_school.py`), about 430 of 780. The others have a line or two to say, and hundreds of such pages would make the whole site look empty. They keep their link, picture and letter. The folds on `/schools` and `/health` and the list of `/stops` lead to these pages.
+- `/school`, `/hospital` and `/stop` ask search engines to stay out, because they say nothing before a place is chosen. `/schools`, `/health` and `/stops` are the pages to find.
 - `/<town>` is for links that people send. It only leads on to the map, so it is not listed.
 - `google` in `data/site.json` is the code with which Google Search Console checks whose site it is.
 - `tests/test_for_engines.py` checks all of this on every page.

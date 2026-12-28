@@ -9,6 +9,8 @@ elsewhere). Somebody who walks there has no good side to change to. The street w
 - No list for a town with fewer than TOP such streets of LEAST m; where the source measures something else than the others ("compare" with "why" in data/towns/<town>.json); and where the street
   names must stay in a file of their own ("names"), because a list would join them to the widths.
 
+Search engines read it in English, and in Greek at /el/worst/<town>, which scripts/for_engines.py makes. What apps show beside a link is Greek at both.
+
 It writes  worst/<town>.html               the address to send to people: apps read its preview, and each street leads to its card on the map, to "I can't pass here" and to the letter
            pictures/worst/<town>-<el|en>.png  the picture to send, 1080 x 1350, with all ten
            embed/worst/<town>.json            the list that other sites show in an article: /embed?town=<town>&list=worst, see site/embed.js
@@ -184,11 +186,11 @@ def content(T, town, t, x, found, file, about, sources):
                  f'<a href="{esc(address(town, t, s, lang, "/write"))}">{shared("cant-pass.write")}</a><a href="{esc(address(town, t, s, lang))}">{W("map")}</a></p></div></details></li>')
     notes = ''.join(f'<li>{W("note." + k)}</li>' for k in ('street', 'unknown', 'clear', 'who', 'fix'))
     source = ''.join(f'<li><a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a></li>' for s in sources)
-    return (f'<main lang="{lang}"{"" if lang == "el" else " hidden"}><p><a href="{"/el" if lang == "el" else "/"}#{town}">{W("back")}</a></p><h1>{esc(x["name"])}: {esc(x["page"])}</h1><p>{esc(x["rule"])} {W("lead")}</p>'
+    return (f'<main lang="{lang}"{"" if lang == "en" else " hidden"}><p><a href="{"/el" if lang == "el" else "/"}#{town}">{W("back")}</a></p><h1>{esc(x["name"])}: {esc(x["page"])}</h1><p>{esc(x["rule"])} {W("lead")}</p>'
             f'<p class="s key"><span><i class="none"></i>{W("key.none")}</span><span><i class="narrow"></i>{W("key.narrow")}</span></p><ol>{rows}</ol><p class="s" style="margin-top:12px">{esc(x["measured"])}</p>'
             f'<h2>{W("share")}</h2><img src="/{esc(file)}" width="1080" height="1350" loading="lazy" alt="{esc(x["alt"])}"><p class="act"><button class="send first" hidden data-file="/{esc(file)}" data-name="{town}-worst.png" data-failed="{shared("sharing.not_sent")}">{shared("sharing.send")}</button>'
             f'<a href="/{esc(file)}" download="{town}-worst.png">{shared("sharing.save")}</a><button class="copy" data-done="{shared("sharing.copied")}">{W("copy")}</button></p><p class="said s" role="status"></p>'
-            + folds(fold(W('embed'), code(T, town, x)), fold(W('how'), f'<ul>{notes}</ul>'), fold(W('sources'), f'<ul>{source}</ul><p class="s">{esc(about["coverage"][lang])} {esc(x["credit"])}</p>'))
+            + folds(fold(W('embed'), code(T, town, x)), fold(W('same'), f'<!-- others {lang} -->'), fold(W('how'), f'<ul>{notes}</ul>'), fold(W('sources'), f'<ul>{source}</ul><p class="s">{esc(about["coverage"][lang])} {esc(x["credit"])}</p>'))
             + f'<p style="margin-top:20px"><a href="{"/el" if lang == "el" else ""}/duel">{W("duel")}</a></p><p><a href="{"/el" if lang == "el" else ""}/compare">{W("others")}</a></p></main>\n')
 
 def build(data, page, out, preview):
@@ -226,7 +228,8 @@ def build(data, page, out, preview):
             main[lang], word[lang] = content(T, town, t, x, found, file[lang], about, sources), x; shown_there[lang] = article(T, town, t, x, found)
         build_embed.write(f'{out}/embed/worst/{town}.json', {**shown_there, 'colours': {'none': C['w0'], 'narrow': C['w1']}})
         x = word['el']; title = f"{x['name']}: {x['page']}"; say = f"{', '.join(r['name'] for r in x['rows'][:3])}. {x['rule']}"
-        fill = {'TITLE': html.escape(title), 'DESCRIPTION': html.escape(say), 'PREVIEW': preview(title, say, {'file': shown, 'alt': x['alt']}).strip() + NOINDEX, 'COLOURS': colours, 'CONTENT': main['el'] + main['en'],
+        about_it = {l: Words(texts, l, limit(t), T.upto)('about.up_to' if T.upto else 'about.under', streets=', '.join(r['name'] for r in word[l]['rows'][:3]), w=number(l, limit(t))) for l in B.LANGS}
+        fill = {'TITLE': html.escape(f"{word['en']['name']}: {word['en']['page']}"), 'DESCRIPTION': html.escape(about_it['en']), 'DESCRIPTION_EL': html.escape(about_it['el']), 'PREVIEW': preview(title, say, {'file': shown, 'alt': x['alt']}).strip(), 'COLOURS': colours, 'CONTENT': main['en'] + main['el'],
                 'OTHER_EN': html.escape(texts['language.other']['en']), 'OTHER_EL': html.escape(texts['language.other']['el'])}
         with open(f'{out}/worst/{town}.html', 'w', encoding='utf8') as f: f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda m: fill[m[1]], template))
         # "Share this town" on the map leads to the list
@@ -234,4 +237,10 @@ def build(data, page, out, preview):
         for lang in B.LANGS: told[lang]['worst'] = f'worst/{town}'
         build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto) for lang in B.LANGS})
         with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
+    for town in there:      # each list leads to the others, because /compare does not rank all of these towns
+        with open(f'{out}/worst/{town}.html', encoding='utf8') as f: whole = f.read()
+        for lang in B.LANGS:
+            others = sorted((index['towns'][o]['name'][lang], o) for o in there if o != town); mark = f'<!-- others {lang} -->'; assert whole.count(mark) == 1, town
+            whole = whole.replace(mark, '<ul>' + ''.join(f'<li><a href="/worst/{o}">{html.escape(name)}</a></li>' for name, o in others) + '</ul>')
+        with open(f'{out}/worst/{town}.html', 'w', encoding='utf8') as f: f.write(whole)
     return there

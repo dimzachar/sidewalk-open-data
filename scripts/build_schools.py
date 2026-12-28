@@ -8,9 +8,10 @@ A school often lies between several streets, and nobody recorded where its gate 
 The distance is from the edge of the grounds, or from the school's point where OpenStreetMap draws no grounds. Schools in the same grounds are one (near_ramps.py).
 build_health.py makes the page of the health services with the same rules.
 """
-import functools, html
+import functools, html, json, os
 from shapely.ops import nearest_points
-import build_report, build_stops as B, build_to_school, near_ramps, town_files
+import build_report, build_school, build_stops as B, build_to_school, near_ramps, town_files
+from latin import latin
 from page_folds import fold, folds
 
 REACH, BESIDE, TIE, ALONG = 25, 15, 5, 15
@@ -52,6 +53,26 @@ def walk_to(town, t, school):
 
 ONE = {'schools': 'school', 'health': 'hospital'}      # the page with a picture and a letter about one of them (build_school.py, build_hospital.py)
 
+EVERY = ('schools', 'health')      # /stops lists all of its places already
+EVERY_ONE = {l: f'<!-- every place {l} -->' for l in build_school.LANGS}
+
+def every_one(out, texts):
+    """Fill the fold with every place that has a page of its own in search results, by town. It runs after build_school.py and build_hospital.py. In the Greek edition scripts/for_engines.py
+    turns the links into those of the Greek pages, and that is how a search engine gets to them."""
+    esc = html.escape
+    for page in EVERY:
+        one, found = ONE[page], {}
+        for f in sorted(os.listdir(f'{out}/{one}')):
+            if not f.endswith('.json'): continue
+            with open(f'{out}/{one}/{f}', encoding='utf8') as i: t = json.load(i)
+            if there := build_school.own_pages(t['places']): found[f[:-5]] = (t['name'], there)
+        with open(f'{out}/{page}.html', encoding='utf8') as i: whole = i.read()
+        for lang, mark in EVERY_ONE.items():
+            T = B.words(texts, page, lang)[0]; name = lambda s: s['name'] if lang == 'el' else latin(s['name']); link = lambda town, s: f'<li><a href="./{one}#{town}/{s["at"][0]},{s["at"][1]}">{esc(name(s))}</a></li>'
+            body = ''.join(f'<h3>{esc(t[lang])}</h3><ul>{"".join(link(town, s) for s in sorted(there, key=name))}</ul>' for town, (t, there) in sorted(found.items(), key=lambda x: (-len(x[1][1]), x[1][0][lang])))
+            assert whole.count(mark) == 1, page; whole = whole.replace(mark, fold(esc(T('every')), f'<p>{esc(T("every_lead", near=build_school.NEAR))}</p>{body}', figure=sum(len(x[1]) for x in found.values()), of=f'id="every-{lang}"'))
+        with open(f'{out}/{page}.html', 'w', encoding='utf8') as o: o.write(whole)
+
 def ask_for(page, town, school):
     return f"./{ONE[page]}#{town}/{school['xy'][1]:.5f},{school['xy'][0]:.5f}"
 
@@ -89,6 +110,7 @@ def content(texts, lang, towns, closed, day, read_on, page='schools', related=re
         more.append(fold(esc(T('walk')), f'<p>{esc(T("walk_lead"))}</p><p>{", ".join(f'<a href="./#{n}/to-school">{esc(name)}</a>' for name, n in to)}</p>'))
     more.append(fold(esc(S("read_title")), f'<ul class="notes"><li>{esc(T("unknown_all", unknown=total("unknown")))}</li>' + ''.join(f'<li>{esc(T("note." + k, beside=BESIDE, day=date(read_on)))}</li>' for k in ('streets', 'osm', 'unknown', 'clear')) + '</ul>'))
     near = fold(esc(T('near')), '<ul class="notes">' + ''.join(f'<li>{x}</li>' for x in related(texts, lang)) + '</ul>')
+    if page in EVERY: more.append(EVERY_ONE[lang])
     rest = [n for n in order if not towns[n]['listed']]
     others = ''
     for n in rest:

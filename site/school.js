@@ -1,11 +1,12 @@
 /* The page of one school, and with other texts of one hospital or health centre (scripts/build_hospital.py) or of one bus stop (scripts/build_stop.py): the streets around it without a good side, a picture of them to share, and a letter to the municipality. scripts/build_school.py says what is counted.
    - A school with something to send has an address of its own, /school/<town>/<lat>-<lon>, so that an app shows its picture beside the link. That is a small file which leads on to
      /school#<town>/<lat>,<lon>, and this page then writes the first form in the address bar again, because people copy it from there. Both forms are in people's messages: keep them working.
+   - /el/school/<town>/<lat>-<lon> is the same page in Greek only, for search engines, with its text already in it (own_pages() in scripts/build_school.py). The address stays while that school is shown.
    - The page sends nothing and stores nothing.
    - The letter is in Greek, because the municipality reads it. The English page has a translation.
    - Where no street is known to be without a good side there is neither a picture nor a letter.
    tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
-const { page: own, near, towns, text } = JSON.parse(document.getElementById('known').textContent);
+const told = document.getElementById('known'), { page: own, near, towns, text } = told.dataset.from ? await (await fetch(told.dataset.from)).json() : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const LINES = 8, ROWS = 5, SAME = 60; // streets in the letter and on the picture, and metres: a school further than this from where the link points is another one
 const page = document.documentElement, lang = () => page.lang, esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -16,7 +17,7 @@ const files = {};
 const load = town => (files[town] ||= fetch(`/${own}/${town}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete files[town]; throw e; }));
 
 function read() {
-  const m = new RegExp(`^/${own}/([a-z-]+)/([\\d.]+)-([\\d.]+)$`).exec(location.pathname) || /^#([a-z-]+)(?:\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(location.hash);
+  const m = new RegExp(`^(?:/el)?/${own}/([a-z-]+)/([\\d.]+)-([\\d.]+)$`).exec(location.pathname) || /^#([a-z-]+)(?:\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(location.hash);
   return m && Object.hasOwn(towns, m[1]) ? { town: m[1], at: m[2] && [+m[2], +m[3]] } : {};
 }
 function find(t, [lat, lon]) {
@@ -27,6 +28,8 @@ function find(t, [lat, lon]) {
 const link = (town, s) => `${location.origin}/${own}${s.streets.length ? `/${town}/${s.at.join('-')}` : `#${town}/${s.at.join()}`}`;
 const beside = (l, s, name) => (s.by ? words(l)('near_street', { school: name, street: written(l, s.by) }) : name);
 const called = (l, s) => (s.name ? written(l, s.name) : beside(l, s, words(l)('unnamed')));
+/** The name that no other school of the town has. */
+const whole = (l, s) => (s.name ? beside(l, s, called(l, s)) : called(l, s));
 /** Where the school is: the town, or the municipality next door, where only the streets on the town's own side are counted. */
 const place = (l, t, s) => (s.next || t.name)[l], side = (l, t, s) => (s.next ? words(l)('next', { town: t.name[l] }) : '');
 /** What a bus stop itself has: nothing for the other places. */
@@ -101,20 +104,22 @@ async function build(focus) {
   let t, s;
   if (town) try { t = await load(town); s = at && find(t, at); failed = at && !s ? 'missing' : ''; } catch (e) { console.error(e); failed = 'not_loaded'; }
   if (mine !== turn) return;
-  h1.textContent = s ? called(l, s) : h1.dataset.first; document.title = s ? `${h1.textContent}, ${place(l, t, s)}` : h1.textContent; main.querySelector('.intro').hidden = !!s;
+  h1.textContent = s ? called(l, s) : h1.dataset.first; document.title = s ? W('page_title', { school: whole(l, s), town: place(l, t, s) }) : h1.textContent; main.querySelector('.intro').hidden = !!s;
   box.innerHTML = (s ? '<div class="found"></div>' : '') + pick(l, town, t, s);
   const [one, two] = box.querySelectorAll('select'), go = hash => { history.pushState(null, '', `/${own}${hash}`); build(true); };
   one.onchange = () => { history.replaceState(null, '', `/${own}#${one.value}`); build().then(() => document.querySelector('main:not([hidden]) #place')?.focus()); };
   two.onchange = () => two.value && go(`#${town}/${two.value}`);
+  const english = document.querySelector('a#lang'); // on a page in Greek only
+  if (english) english.href = s ? link(town, s) : `/${own}`;
   if (!s) return;
-  history.replaceState(null, '', link(town, s));
+  if (!location.pathname.startsWith('/el/')) history.replaceState(null, '', link(town, s));
   await result(box.querySelector('.found'), l, town, t, s, () => mine === turn);
   if (focus) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
 function pick(l, town, t, s) {
-  const W = words(l), byName = new Intl.Collator('el', { numeric: true }).compare, option = (value, label, on) => `<option value="${value}"${on ? ' selected' : ''}>${esc(label)}</option>`, title = o => (o.name ? beside(l, o, called(l, o)) : called(l, o));
+  const W = words(l), byName = new Intl.Collator('el', { numeric: true }).compare, option = (value, label, on) => `<option value="${value}"${on ? ' selected' : ''}>${esc(label)}</option>`;
   return `<section class="pick">${s ? `<h2>${W('other')}</h2>` : ''}<p role="status">${failed ? W(failed) : ''}</p><label for="town">${W('town')}</label><select id="town">${town ? '' : option('', W('choose'), true)}${Object.entries(towns).sort((a, b) => byName(a[1][l], b[1][l])).map(([n, name]) => option(n, name[l], n === town)).join('')}</select>
-    <label for="place">${W('school')}</label><select id="place"${t ? '' : ' disabled'}>${option('', W('choose'), true)}${(t?.places || []).map(o => [title(o), o.at.join()]).sort((a, b) => byName(a[0], b[0])).map(([name, at]) => option(at, name)).join('')}</select></section>`;
+    <label for="place">${W('school')}</label><select id="place"${t ? '' : ' disabled'}>${option('', W('choose'), true)}${(t?.places || []).map(o => [whole(l, o), o.at.join()]).sort((a, b) => byName(a[0], b[0])).map(([name, at]) => option(at, name)).join('')}</select></section>`;
 }
 async function result(box, l, town, t, s, current) {
   const W = words(l), [bad, none, fine, unknown] = s.metres, w = number(l, t.limit), url = link(town, s), sources = `<details class="fold"><summary><h2>${W('sources')}</h2></summary><div><ul>${s.sources.map(i => `<li><a href="${esc(t.sources[i].url)}">${esc(source(l, t, i))}</a></li>`).join('')}</ul><p class="s">${esc([t.drawn && W('drawn'), t.note?.[l], t.credit[l], W('osm')].filter(Boolean).join(' '))}</p></div></details>`;
