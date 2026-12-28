@@ -47,9 +47,10 @@ const Pick = (() => {
       try { await take(o); if (msg.textContent === W('loading')) msg.textContent = ''; } catch (e) { msg.textContent = W('not_loaded'); console.error(e); }
     }
     async function offer() {
-      const typed = input.value.trim(); shut(); msg.textContent = '';
-      if (typed.length < 2) return;
-      if (!names.ready()) { msg.textContent = W('loading'); try { await names.load(); } catch (e) { console.error(e); msg.textContent = W('not_loaded'); return; } if (input.value.trim() !== typed) return; }
+      const typed = input.value.trim(); shut();
+      if (typed.length < 2) return void (msg.textContent = '');
+      if (!names.ready()) { if (msg.textContent !== W('loading')) msg.textContent = W('loading'); // once, because a screen reader reads it for every letter
+        try { await names.load(); } catch (e) { console.error(e); msg.textContent = W('not_loaded'); return; } if (input.value.trim() !== typed) return; }
       const here = near(), only = areas === 'only', hits = only ? [] : names.search(typed, here, titles).streets, about = areas && typed.length > 2 ? names.around(typed, here, titles) : [], whole = about.filter(o => o.whole);
       const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, only ? SHOWN : 3)];
       const lost = typed.length > 2 && names.missing(typed, !hits.length && !about.length); // a town that is not on the map comes first, because streets are named after it

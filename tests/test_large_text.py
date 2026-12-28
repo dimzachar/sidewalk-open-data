@@ -18,7 +18,7 @@ def opened(visit, path, width, wait, **more):
 @pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
 @pytest.mark.parametrize('path', ['worst/chania', 'compare'])
 def test_the_names_in_the_lists_stay_whole(visit, path, locale):
-    page = opened(visit, path, 180, 'main:not([hidden]) ol h3, main:not([hidden]) ol h2', locale=locale)
+    page = opened(visit, path, 180, 'main:not([hidden]) ol :is(h2, h3)', locale=locale)
     names = page.locator('main:not([hidden]) ol summary > :is(h2, h3)'); assert names.count() >= 10
     assert min(names.evaluate_all('v => v.filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect().width)')) >= 50      # one letter under the other before
 

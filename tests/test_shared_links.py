@@ -1,5 +1,6 @@
 """Whoever opens a link that people share finds a way to a street of their own and to the letter for the municipality."""
 import pytest
+from test_choice import HEAR, TEXT
 from test_duel import all_that, play
 
 LETTER = '#feature-street-ask-town'
@@ -58,3 +59,10 @@ def test_a_visitor_who_types_while_a_street_loads_keeps_the_search_box(visit):
     page.route('**/rafina.json', lambda r: held.append(r) if r.request.url == page.site + 'rafina.json' else r.continue_()); page.goto(page.site.rstrip('/') + link, wait_until='commit')
     while not held: page.wait_for_timeout(50)
     page.focus('#town'); held[0].continue_(); page.locator('#card h3').wait_for(); page.wait_for_timeout(300); assert page.evaluate('document.activeElement.id') == 'town' and not page.problems
+
+def test_the_box_on_the_page_of_grades_speaks_and_has_a_name_of_its_own(visit):
+    page = visit(390, 844, town='', locale='en-GB'); page.add_init_script(HEAR); page.goto(page.site + 'compare'); twice = page.locator('main:visible li[data-town=agios-nikolaos] summary'); assert twice.count() == 2      # in the list for 1.5 m and in the one for 1 m
+    for n in (0, 1): twice.nth(n).click(); page.locator('.mine input').nth(n).wait_for()
+    assert page.evaluate("[...document.querySelectorAll('.mine input')].map(e => e.labels.length)") == [1, 1] and len(set(page.locator('.mine input').evaluate_all('v => v.map(e => e.id)'))) == 2
+    page.locator('.mine input').first.focus(); page.wait_for_timeout(100); page.keyboard.type('qqqqqq'); page.wait_for_function('t => heard.includes(t)', arg=TEXT['homes.none']['en'])
+    assert page.evaluate('heard').count(TEXT['homes.loading']['en']) == 1 and not page.problems      # not once for every letter

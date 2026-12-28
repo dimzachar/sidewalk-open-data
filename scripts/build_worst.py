@@ -181,7 +181,7 @@ def content(T, town, t, x, found, file, about, sources):
     rows = ''
     for n, (s, r) in enumerate(zip(found, x['rows']), 1):
         bars = ''.join(f'<i class="{c}" style="width:{100 * v / most:.1f}%"></i>' for c, v in (('none', s['none']), ('narrow', s['bad'] - s['none'])) if v > 0)
-        rows += (f'<li><details class="fold"><summary><span class="place">{n}</span><h3>{esc(r["name"])}</h3><b>{r["bad"]} {W("m")}</b><span class="bar" aria-hidden="true">{bars}</span><span class="s">{esc(r["widths"])}</span></summary><div>'
+        rows += (f'<li><details class="fold"><summary><span class="place">{n}</span><h2>{esc(r["name"])}</h2><b>{r["bad"]} {W("m")}</b><span class="bar" aria-hidden="true">{bars}</span><span class="s">{esc(r["widths"])}</span></summary><div>'
                  f'<p>{W("street", all=round(s["all"]), read=round(s["read"]), bad=r["bad"], none=r["none"])}</p><p class="act"><a class="first" href="{esc(address(town, t, s, lang, "/here"))}">{shared("cant-pass.button")}</a>'
                  f'<a href="{esc(address(town, t, s, lang, "/write"))}">{shared("cant-pass.write")}</a><a href="{esc(address(town, t, s, lang))}">{W("map")}</a></p></div></details></li>')
     notes = ''.join(f'<li>{W("note." + k)}</li>' for k in ('street', 'unknown', 'clear', 'who', 'fix'))

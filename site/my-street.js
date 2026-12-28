@@ -17,8 +17,9 @@ export default async function mine(at, town) {
   const { towns, text, names } = await load(), lang = at.closest('main').lang; // each language of the page has folds of its own
   if (at.firstChild) return;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), W = (key, v = {}) => text[key][lang].replace(/\{(\w+)\}/g, (_, k) => v[k]);
+  let id = `mine-${town || 'out'}-${lang}`; while (document.getElementById(id)) id += '-2'; // a town stands in two lists, and a label belongs to one field
   at.append(Pick.box({
-    id: `mine-${town || 'out'}-${lang}`, label: esc(W('yours')), name: esc(W('yours')), W, lang: () => lang, towns, names, areas: false, near: () => town, shown: () => '',
+    id, label: esc(W('yours')), name: esc(W('yours')), W, lang: () => lang, towns, names, areas: false, near: () => town, shown: () => '',
     where: o => esc(towns[o.town].name[lang] + (o.part && towns[o.town].parts ? ', ' + towns[o.town].parts[o.part][lang] : '')),
     async choose(o) {
       const [t, own] = await Promise.all([get(`homes/${o.town}.json`), towns[o.town].names ? get(towns[o.town].names) : {}]);
