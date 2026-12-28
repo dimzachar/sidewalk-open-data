@@ -11,6 +11,7 @@
  "school.near_street": {"en": "{school}, near {street}", "el": "{school}, κοντά στον δρόμο {street}"},
  "school.next": {"en": "Only the streets on this side of the boundary count: {town}.", "el": "Μετράνε μόνο οι δρόμοι από αυτή την πλευρά των ορίων: {town}."},
  "school.other": {"en": "Another school", "el": "Άλλο σχολείο"},
+ "school.enter": {"en": "Press Enter to confirm your choice.", "el": "Πατήστε Enter για να επιβεβαιώσετε την επιλογή σας."},
  "school.missing": {"en": "The link leads to a school that is no longer on the map. Choose it here.", "el": "Ο σύνδεσμος οδηγεί σε σχολείο που δεν είναι πια στον χάρτη. Επιλέξτε το εδώ."},
  "school.not_loaded": {"en": "This did not load. Check your connection and choose the school again.", "el": "Δεν φορτώθηκε. Ελέγξτε τη σύνδεσή σας και επιλέξτε ξανά το σχολείο."},
  "school.around": {"en": "The sidewalks around the school", "el": "Τα πεζοδρόμια γύρω από το σχολείο"},

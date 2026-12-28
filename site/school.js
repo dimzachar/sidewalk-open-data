@@ -6,6 +6,7 @@
    - The letter is in Greek, because the municipality reads it. The English page has a translation.
    - Where no street is known to be without a good side there is neither a picture nor a letter.
    tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
+import { chosen } from './choice.js';
 const told = document.getElementById('known'), { page: own, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const LINES = 8, ROWS = 5, SAME = 60; // streets in the letter and on the picture, and metres: a school further than this from where the link points is another one
@@ -105,10 +106,13 @@ async function build(focus) {
   if (town) try { t = await load(town); s = at && find(t, at); failed = at && !s ? 'missing' : ''; } catch (e) { console.error(e); failed = 'not_loaded'; }
   if (mine !== turn) return;
   h1.textContent = s ? called(l, s) : h1.dataset.first; document.title = s ? W('page_title', { school: whole(l, s), town: place(l, t, s) }) : h1.textContent; main.querySelector('.intro').hidden = !!s;
+  for (const other of document.querySelectorAll('main .tool')) if (other !== box) other.innerHTML = ''; // the labels of the page in the other language would take the fields of this one
   box.innerHTML = (s ? '<div class="found"></div>' : '') + pick(l, town, t, s);
   const [one, two] = box.querySelectorAll('select'), go = hash => { history.pushState(null, '', `/${own}${hash}`); build(true); };
-  one.onchange = () => { history.replaceState(null, '', `/${own}#${one.value}`); build().then(() => document.querySelector('main:not([hidden]) #place')?.focus()); };
-  two.onchange = () => two.value && go(`#${town}/${two.value}`);
+  const line = box.querySelector('[role=status]'), say = line.textContent, enter = () => { line.textContent = W('enter'); };
+  if (say) { line.textContent = ''; setTimeout(() => { line.textContent = say; }, 100); } // a screen reader reads a message only when its place was there, empty, before it
+  chosen(one, () => { if (one.value) { history.replaceState(null, '', `/${own}#${one.value}`); build().then(() => main.querySelector(main.querySelector('#place:enabled') ? '#place' : '#town')?.focus()); } }, enter);
+  chosen(two, () => two.value && go(`#${town}/${two.value}`), enter);
   const english = document.querySelector('a#lang'); // on a page in Greek only
   if (english) english.href = s ? link(town, s) : `/${own}`;
   if (!s) return;
