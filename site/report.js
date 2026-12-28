@@ -29,7 +29,7 @@ const Report = (() => {
 #paper .s a::after{font-size:7.5pt}}`;
 
   /** Where the list names what is in a wheelchair's way, the lines stand a little closer. So no list gets shorter for it, and the report still fits on four pages. */
-  const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.36}#paper section{margin-top:4.5mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.28}#paper p{margin-bottom:1.6mm}#paper-question .un{font-size:9pt}#paper-question .un>div{grid-template-columns:3fr 2fr}}`;
+  const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.33}#paper section{margin-top:4mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.25}#paper p{margin-bottom:1.4mm}#paper-question .un{font-size:9pt}#paper-question .un>div{grid-template-columns:3fr 2fr}}`;
 
   /** The address of the town, or of its open district, in the language of the report. */
   const target = ({ site, area, part, lang }) => {
