@@ -1,12 +1,12 @@
 {
   "promised.title": {"en": "Promised, not built", "el": "Τα υποσχέθηκαν, δεν έγιναν"},
   "promised.intro": {
-    "en": "The municipality’s accessibility plan promised wider sidewalks on {n} streets and squares within {years} years. A local article says it was approved in {approved}, so the time ran out at the end of {due}.",
-    "el": "Το Σχέδιο Αστικής Προσβασιμότητας του δήμου υποσχέθηκε φαρδύτερα πεζοδρόμια σε {n} δρόμους και πλατείες μέσα σε {years} χρόνια. Τοπικό άρθρο λέει ότι εγκρίθηκε το {approved}, άρα η προθεσμία έληξε στο τέλος του {due}."
+    "en": "The municipality’s accessibility plan provides for wider sidewalks on {n} streets and squares, and says that the works should take no more than {years} years from its approval. A local article says it was approved in {approved}. If so, the {years} years ended by the end of {due} at the latest.",
+    "el": "Το Σχέδιο Αστικής Προσβασιμότητας του δήμου προβλέπει φαρδύτερα πεζοδρόμια σε {n} δρόμους και πλατείες, και γράφει ότι τα έργα δεν πρέπει να ξεπεράσουν τα {years} έτη από την έγκρισή του. Τοπικό άρθρο λέει ότι εγκρίθηκε το {approved}. Αν ισχύει αυτό, τα {years} έτη έληξαν το αργότερο στο τέλος του {due}."
   },
   "promised.count": {
-    "en": "marks the streets on the map where sidewalks were still too narrow after that, by the municipality’s own word: <b>{n}</b>.",
-    "el": "δείχνει στον χάρτη τους δρόμους όπου υπήρχαν και μετά πολύ στενά πεζοδρόμια, όπως λέει ο ίδιος ο δήμος: <b>{n}</b>."
+    "en": "marks the streets on the map where the deputy mayor for technical works still spoke of sidewalks that are too narrow, {day}: <b>{n}</b>.",
+    "el": "δείχνει στον χάρτη τους δρόμους όπου ο αντιδήμαρχος Τεχνικών Έργων μιλούσε ακόμη για πολύ στενά πεζοδρόμια, {day}: <b>{n}</b>."
   },
   "promised.plan": {"en": "The plan: {w} m", "el": "Το σχέδιο: {w} μ."},
   "promised.cm": {"en": "{a}–{b} cm", "el": "{a}–{b} εκ."},

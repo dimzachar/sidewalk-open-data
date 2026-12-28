@@ -69,6 +69,10 @@ def test_the_list_has_the_proven_streets_and_keeps_the_rest_apart(visit):
     box.locator('details').nth(1).locator('summary').click(); links = {a.get_attribute('href') for a in box.locator('a').all()}
     assert links == {PLAN[k]['url'] for k in ('plan', 'approved', 'later')} and not page.problems
 
+@pytest.mark.parametrize('locale, words', [('en-GB', 'approved in 2023. If so, the 2 years ended by the end of 2025 at the latest'), ('el-GR', 'εγκρίθηκε το 2023. Αν ισχύει αυτό, τα 2 έτη έληξαν το αργότερο στο τέλος του 2025')])
+def test_the_list_too_gives_the_deadline_with_its_condition(visit, locale, words):
+    page = visit(town='lamia', locale=locale); text = opened(page).inner_text(); assert words in text and not page.problems
+
 def test_a_row_opens_its_street(visit):
     page = visit(town='lamia'); box = opened(page); box.locator('.rk').first.click(); page.locator('#card h3').wait_for()
     assert 'Καραϊσκάκη' in page.inner_text('#card h3') and not page.problems
