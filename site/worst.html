@@ -11,6 +11,7 @@ ol summary{flex-wrap:wrap}.place{flex:0 0 24px;font-size:20px;line-height:1.1;fo
 ol summary .bar{order:1;flex:0 0 calc(100% - 36px);margin:6px 0 0 36px;display:flex;height:8px}.bar i{height:100%}.bar .none,.key .none{background:var(--w0)}.bar .narrow,.key .narrow{background:var(--w1)}ol summary .s{order:2;flex:0 0 100%;padding-left:36px}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px}.key i{display:inline-block;width:20px;height:8px;margin-right:7px;vertical-align:1px}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.act :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--ink);border-radius:4px;text-decoration:none;cursor:pointer}.act .first{background:var(--ink);color:var(--land)}.act :is(a,button):hover{text-decoration:underline}
+.code{display:block;width:100%;margin-top:4px;padding:10px;font:13px/1.45 ui-monospace,monospace;color:inherit;background:none;border:1px solid var(--ink);border-radius:4px;resize:vertical;overflow-wrap:anywhere}
 img{display:block;width:100%;max-width:420px;height:auto}
 #lang{display:block;margin:0 0 0 auto;min-height:44px;border:0;padding:0;font:inherit;color:inherit;background:none;text-decoration:underline;cursor:pointer}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
 @media(forced-colors:active){.bar,.key i{forced-color-adjust:none}}@media print{button,.act,img{display:none!important}.bar,.key i{print-color-adjust:exact;-webkit-print-color-adjust:exact}li{break-inside:avoid}}
@@ -25,6 +26,10 @@ const ready=l=>{const m=document.querySelector(`main[lang=${l}]`),e=m.querySelec
 new IntersectionObserver((seen,o)=>{if(!seen.some(x=>x.isIntersecting))return;o.disconnect();fetch(e.dataset.file).then(r=>r.blob()).then(f=>{files[l]=new File([f],e.dataset.name,{type:'image/png'})}).catch(console.error)},{rootMargin:'400px'}).observe(e);
 e.onclick=()=>{const all={files:[files[l]],text:text(m)};navigator.share(files[l]&&navigator.canShare?.(all)?all:{text:text(m)}).catch(x=>{if(x.name!=='AbortError')m.querySelector('.said').textContent=e.dataset.failed})}};
 for(const c of document.querySelectorAll('.copy'))c.onclick=async()=>{const s=c.closest('main').querySelector('.said');try{await navigator.clipboard.writeText(location.origin+location.pathname);s.textContent=c.dataset.done}catch{s.textContent=location.origin+location.pathname}};
+// the code for an article asks at the address where this page was opened
+for(const e of document.querySelectorAll('.code')){e.value=e.value.replace('src="',`src="${location.origin}`);e.onfocus=()=>e.select()}
+for(const c of document.querySelectorAll('.copy-code'))c.onclick=async()=>{const d=c.closest('details'),e=d.querySelector('.code'),s=d.querySelector('.told');try{await navigator.clipboard.writeText(e.value);s.textContent=c.dataset.done}catch{e.focus();s.textContent=c.dataset.failed}};
 let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
+const asked=new URLSearchParams(location.search).get('lang');if(asked=='el'||asked=='en')l=asked; // a link in an article keeps the language of the article
 b.hidden=false;show(l);ready(l);
 </script></body></html>

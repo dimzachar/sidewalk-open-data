@@ -11,6 +11,7 @@ elsewhere). Somebody who walks there has no good side to change to. The street w
 
 It writes  worst/<town>.html               the address to send to people: apps read its preview, and each street leads to its card on the map, to "I can't pass here" and to the letter
            pictures/worst/<town>-<el|en>.png  the picture to send, 1080 x 1350, with all ten
+           embed/worst/<town>.json            the list that other sites show in an article: /embed?town=<town>&list=worst, see site/embed.js
            <town>-question.json               the question for the municipal council with the first five, see build_question.py
            pictures/worst/<town>.png          the preview beside a link, 1200 x 630, in Greek as those of the towns are, with the first five
 """
@@ -18,7 +19,7 @@ from collections import defaultdict
 import hashlib, html, json, math, os, re
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
-import build_question, build_town_pictures as B, kept_pictures, page_folds, town_files
+import build_embed, build_question, build_town_pictures as B, kept_pictures, page_folds, town_files
 from address import SITE
 from city_streets import pieces
 from find_work import divided
@@ -27,6 +28,7 @@ from latin import latin
 from page_folds import fold, folds
 
 TOP, LEAST, FIRST = 10, 100, 5      # streets in a list, the metres that each must have, and the streets on the preview
+TALL = 920                           # pixels: the height that the code for an article asks for. The longest list fits in it on a phone 320 wide
 WIDE, MAP = 1080, 320                # pixels: the picture to send, and the height of its map
 FINE = 2                            # the map is drawn this many times larger and then made smaller
 
@@ -161,6 +163,17 @@ def address(town, t, x, lang, then=''):
     s = x['worst']; m = LineString(s['line']).interpolate(.5, normalized=True); part = f"-{x['part']}" if x['part'] else ''
     return f"{'/el' if lang == 'el' else '/'}#{town}{part}/{s['id']}/{m.y:.5f},{m.x:.5f}{then}"
 
+def article(T, town, t, x, found):
+    """What /embed shows of the list, in one language. The rule, the measured share and the credit are those of the picture. Links are relative, because the page may move."""
+    return {'name': x['name'], 'title': x['title'], 'rule': x['rule'], 'keys': [['none', x['key.none']], ['narrow', x['key.narrow']]], 'm': x['m'], 'from': f"{x['measured']} {T('unread')} {x['credit']}",
+            'rows': [{**r, 'href': '.' + address(town, t, s, T.lang)} for s, r in zip(found, x['rows'])]}
+
+def code(T, town, x):
+    """The box with the code for an article. The script of the page puts its own address in front, as Share.embed() does for the map."""
+    esc = html.escape; frame = f'<iframe src="/embed?town={town}&amp;lang={T.lang}&amp;list=worst" title="{esc(x["name"])}: {esc(x["page"])}" width="100%" height="{TALL}" style="border:0" loading="lazy"></iframe>'
+    return (f'<p>{esc(T("embed.lead"))}</p><label class="s" for="code-{T.lang}">{esc(T("embed.label"))}</label><textarea id="code-{T.lang}" class="code" readonly rows="5" spellcheck="false">{esc(frame)}</textarea>'
+            f'<p class="act"><button class="copy-code" data-done="{esc(T.texts["sharing.embed_copied"][T.lang])}" data-failed="{esc(T("embed.by_hand"))}">{esc(T("embed.copy"))}</button></p><p class="told s" role="status"></p>')
+
 def content(T, town, t, x, found, file, about, sources):
     esc = html.escape; most = found[0]['bad']; lang = T.lang; W = lambda key, **v: esc(T(key, **v)); shared = lambda key: esc(T.texts[key][lang])
     rows = ''
@@ -175,13 +188,13 @@ def content(T, town, t, x, found, file, about, sources):
             f'<p class="s key"><span><i class="none"></i>{W("key.none")}</span><span><i class="narrow"></i>{W("key.narrow")}</span></p><ol>{rows}</ol><p class="s" style="margin-top:12px">{esc(x["measured"])}</p>'
             f'<h2>{W("share")}</h2><img src="/{esc(file)}" width="1080" height="1350" loading="lazy" alt="{esc(x["alt"])}"><p class="act"><button class="send first" hidden data-file="/{esc(file)}" data-name="{town}-worst.png" data-failed="{shared("sharing.not_sent")}">{shared("sharing.send")}</button>'
             f'<a href="/{esc(file)}" download="{town}-worst.png">{shared("sharing.save")}</a><button class="copy" data-done="{shared("sharing.copied")}">{W("copy")}</button></p><p class="said s" role="status"></p>'
-            + folds(fold(W('how'), f'<ul>{notes}</ul>'), fold(W('sources'), f'<ul>{source}</ul><p class="s">{esc(about["coverage"][lang])} {esc(x["credit"])}</p>'))
+            + folds(fold(W('embed'), code(T, town, x)), fold(W('how'), f'<ul>{notes}</ul>'), fold(W('sources'), f'<ul>{source}</ul><p class="s">{esc(about["coverage"][lang])} {esc(x["credit"])}</p>'))
             + f'<p style="margin-top:20px"><a href="{"/el" if lang == "el" else ""}/duel">{W("duel")}</a></p></main>\n')
 
 def build(data, page, out, preview):
     """Write the lists, and give the towns that have one. preview: the function of build_site.py that writes what apps read."""
     texts, towns, C, host = town_files.texts(data, page), town_files.files(data), B.palette(page), SITE.split('://')[1]; there = []
-    os.makedirs(f'{out}/worst', exist_ok=True); os.makedirs(f'{out}/pictures/worst', exist_ok=True); os.remove(f'{out}/worst.html')      # the bare template, which build_site.py copies with all of site/
+    os.makedirs(f'{out}/worst', exist_ok=True); os.makedirs(f'{out}/embed/worst', exist_ok=True); os.makedirs(f'{out}/pictures/worst', exist_ok=True); os.remove(f'{out}/worst.html')      # the bare template, which build_site.py copies with all of site/
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: index = json.load(f)
     with open(f'{page}/worst.html', encoding='utf8') as f: template = page_folds.into(f.read())
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|land|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
@@ -195,7 +208,7 @@ def build(data, page, out, preview):
             with open(f"{data}/{t['map']['file']}.geojson", encoding='utf8') as f: parts = {x['properties']['id']: x['properties']['district'] for x in json.load(f)['features']}
         for x in found: x['part'] = parts.get(x['worst']['id'])
         cars = [s for s in rows if not s['on_foot']]; total = lambda some: sum(s['length_m'] for s in some) / 1000; read = total(s for s in cars if None not in B.sidewalks(s)); year = t['map'].get('surveyed') or ''
-        sources = [index['sources'][k] for k in sorted({w['source'] for s in cars for w in B.sidewalks(s) if w})]; main, word, file = {}, {}, {}
+        sources = [index['sources'][k] for k in sorted({w['source'] for s in cars for w in B.sidewalks(s) if w})]; main, word, file, shown_there = {}, {}, {}, {}
         drawn = [(x['name'], round(x['bad'], 1), x['none'], x['lines']) for x in found]; lines = [s['line'] for s in rows]
         for lang in B.LANGS:
             T = Words(texts, lang, limit(t), 'or less' in texts[f'headline.{town}']['en'] if f'headline.{town}' in texts else False)
@@ -206,7 +219,8 @@ def build(data, page, out, preview):
             x['note'] = f"{x['measured']} {x['credit']}"; x['alt'] = f"{x['name']}. {x['title']}. {x['rule']} " + ' '.join(f"{n}. {r['name']}: {r['bad']} {x['m'].rstrip('.')}." for n, r in enumerate(x['rows'], 1)) + f" {x['note']}"
             file[lang] = save(out, f'pictures/worst/{town}-{lang}.png', lambda: tall(x, chart(rows, found, C, WIDE, MAP), C, host), x, drawn, lines, C, host)
             if lang == 'el': shown = save(out, f'pictures/worst/{town}.png', lambda: broad(x, chart(rows, found, C, B.WIDE - 640, B.HIGH - 82), C, host), x, drawn, lines, C, host)
-            main[lang], word[lang] = content(T, town, t, x, found, file[lang], about, sources), x
+            main[lang], word[lang] = content(T, town, t, x, found, file[lang], about, sources), x; shown_there[lang] = article(T, town, t, x, found)
+        build_embed.write(f'{out}/embed/worst/{town}.json', {**shown_there, 'colours': {'none': C['w0'], 'narrow': C['w1']}})
         x = word['el']; title = f"{x['name']}: {x['page']}"; say = f"{', '.join(r['name'] for r in x['rows'][:3])}. {x['rule']}"
         fill = {'TITLE': html.escape(title), 'DESCRIPTION': html.escape(say), 'PREVIEW': preview(title, say, {'file': shown, 'alt': x['alt']}).strip() + NOINDEX, 'COLOURS': colours, 'CONTENT': main['el'] + main['en'],
                 'OTHER_EN': html.escape(texts['language.other']['en']), 'OTHER_EL': html.escape(texts['language.other']['el'])}
