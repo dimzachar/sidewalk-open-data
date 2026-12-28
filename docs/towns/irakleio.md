@@ -23,6 +23,7 @@ The table has neither coordinates nor lengths. The drawing was laid on OpenStree
 - `survey_road_width_m` is the road from kerb to kerb. It is blank where an island divides the road, because the table's figure then includes the island.
 - 0 means that there is no sidewalk. The table has a dash there, and the drawing a 0.
 - `survey_sidewalk_left_*` and `_right_*` are filled only where both sidewalks have the same width (5.5 km). Where they differ (19 km), the two widths are in `survey_sidewalk_narrower_m` and `survey_sidewalk_wider_m`.
+- `survey_sidewalk_*_condition` is the table's rating of the same sidewalk: good (Κ), worn (Φ) or good with obstacles (ΚΕ). The narrower and the wider one have their own. It is blank where there is no sidewalk, and on the few sections where both have the same width and not the same rating, because no side can be named.
 - `survey_page` is the PDF page of the row.
 
 ## Why no side is named
@@ -31,8 +32,8 @@ The table says left and right, but not of what. Dafni-Ymittos has the same kind 
 
 ## Not used
 
-The table also has the slope, the direction of traffic, the lanes, the surface, and the state of the road and the sidewalks.
+The table also has the slope, the direction of traffic, the lanes, the surface, and the state of the road.
 
 ## Terms
 
-The municipality's site and the plan state no reuse terms. Only the widths are used, with credit to the municipality. Streets: © OpenStreetMap contributors, ODbL.
+The municipality's site and the plan state no reuse terms. The widths and the condition of the sidewalks are used, with credit to the municipality. Streets: © OpenStreetMap contributors, ODbL.
