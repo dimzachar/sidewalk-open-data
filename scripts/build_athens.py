@@ -4,7 +4,8 @@ The survey was made by NTUA for the Municipality of Athens, from 360-degree stre
 finished in March 2024). Its layers are the map files of https://walkable.cityofathens.gr/map:
   street_lines.json  one line per street stretch between junctions, with the mean road width from kerb to kerb (G_24) and the kind of street (G_28)
   audit_lines.json   one line per side of a city block, with the class of its mean sidewalk width (A_272) whether there is a sidewalk (A_271)
-                     and the sidewalk's mean condition (A_273), and whether something at one point or more hinders a wheelchair (OBSTACLES below)
+                     and the sidewalk's mean condition (A_273), whether something at one point or more hinders a wheelchair (OBSTACLES below),
+                     and whether a guide path for blind people is laid along it (A_29)
   crossings.json     one line per place to cross, with its kind (Category), zebra marking (B_21) and kerb ramps (B_22)
   ramps.json         one point per kerb ramp, with its condition (B_23) and whether a wheelchair has room to turn beside it (B_24)
 
@@ -40,6 +41,8 @@ STATE = {1: 'poor', 2: 'fair', 3: 'good', 4: 'works', 5: 'none'}              # 
 # Left out are A_21015 and "Εμπόδ", which that legend does not have. The most frequent come first
 OBSTACLES = {'A_2109': 'poles', 'A_2107': 'damage', 'A_2105': 'trees', 'A_21014': 'levels', 'A_2113': 'buildings', 'A_2111': 'private', 'A_2110': 'utility_boxes', 'A_2104': 'stalls',
              'A_2112': 'stops', 'A_2101': 'kiosks', 'A_2108': 'tables', 'A_2106': 'benches'}
+# A_29, "Όδευση τυφλών": whether there are special tiles for people with low vision along the block side. The legend's words are no, "along the whole length" and "on a part of the side"
+GUIDE = {1: 'none', 2: 'whole', 3: 'part'}
 PLACE = {1: 'junction', 2: 'pedestrian_street', 4: 'footbridge', 5: 'mid_block'}         # Category
 MARKINGS, RAMPS = {1: 'none', 2: 'clear', 3: 'worn'}, {1: 'none', 2: 'one_end', 3: 'both_ends'}                              # B_21, B_22
 RAMP_STATE, TURNING = {1: 'poor', 2: 'works', 3: 'good'}, {1: 'no', 2: 'yes'}                                                # B_23, B_24
@@ -105,7 +108,7 @@ streets = cut
 lines = [s['line'] for s in streets]; tree = STRtree(lines)
 
 # which side of which street each block side runs along, read every few metres
-sides, states = ([{'left': Counter(), 'right': Counter()} for _ in streets] for _ in range(2)); total, placed = Counter(), Counter()
+sides, states, guides = ([{'left': Counter(), 'right': Counter()} for _ in streets] for _ in range(3)); total, placed = Counter(), Counter()
 marked = [{k: {o: Counter() for o in OBSTACLES.values()} for k in ('left', 'right')} for _ in streets]
 for _, line, p in layer('audit_lines'):
     there, c = p['A_271'], WALK.get(p['A_272'])
@@ -113,13 +116,14 @@ for _, line, p in layer('audit_lines'):
     state = STATE.get(p['A_273'])
     if c == '?' or state is None or (state == 'none') != (c == 'none'): state = '?'
     hinder = {o: '?' if c in ('?', 'none') else {1: 'no', 2: 'yes'}.get(p[code], '?') for code, o in OBSTACLES.items()}
+    guide = '?' if c in ('?', 'none') else GUIDE.get(p['A_29'], '?')
     for d, m in readings(line):
         q = line.interpolate(d); total[c] += m
         i = beside(tree, lines, q, heading(line, d), REACH)
         if i is None: continue
         s = lines[i]; at = s.project(q); h = heading(s, at); o = s.interpolate(at)
         left = math.cos(h) * (q.y - o.y) - math.sin(h) * (q.x - o.x) > 0
-        for found, v in ((sides, c), (states, state)): found[i]['left' if left else 'right'][v] += m
+        for found, v in ((sides, c), (states, state), (guides, guide)): found[i]['left' if left else 'right'][v] += m
         for o, v in hinder.items(): marked[i]['left' if left else 'right'][o][v] += m
         placed[c] += m
 
@@ -138,7 +142,7 @@ names = [(transform(from_deg, wkb.loads(bytes(g))), n) for g, n in duckdb.connec
 name_lines = [n[0] for n in names]; name_tree = STRtree(name_lines)
 
 features = []
-for s, side, state, found in zip(streets, sides, states, marked):
+for s, side, state, guide, found in zip(streets, sides, states, guides, marked):
     line = s['line']; votes = Counter(); n = 0
     for d, _ in readings(line):
         i = beside(name_tree, name_lines, line.interpolate(d), heading(line, d), NAME_REACH); n += 1
@@ -151,12 +155,14 @@ for s, side, state, found in zip(streets, sides, states, marked):
     # where there is no sidewalk the class says so, and there is no condition to give
     cond = {k: None if ped or steps or walks[k] == 'none' or v == 'none' else v for k in side for v in [agreed(state[k], line.length)]}
     way = {k: None if ped or steps or walks[k] == 'none' else in_the_way(found[k], line.length) for k in side}
-    known = s['road'] or ped or steps or any(walks.values()) or any(cond.values()) or any(way.values())
+    path = {k: None if ped or steps or walks[k] == 'none' else agreed(guide[k], line.length) for k in side}
+    known = s['road'] or ped or steps or any(walks.values()) or any(cond.values()) or any(way.values()) or any(path.values())
     row = dict(id=s['id'], settlement='athens', district=s['district'], neighbourhood=s['neighbourhood'], street_name=name if v >= NAME_SHARE * n else None,
                road_class=s['kind'], length_m=round(line.length, 1), left_side_is=POINTS[left], right_side_is=POINTS[(left + 4) % 8],
                survey_date='2022' if known else None, survey_road_width_m=s['road'], survey_sidewalk_left_class_m=walks['left'],
                survey_sidewalk_right_class_m=walks['right'], survey_sidewalk_left_condition=cond['left'], survey_sidewalk_right_condition=cond['right'],
                survey_obstacles_left=way['left'], survey_obstacles_right=way['right'],
+               survey_guide_path_left=path['left'], survey_guide_path_right=path['right'],
                survey_pedestrian_street=True if ped else None, survey_steps=True if steps else None, clear_passage_m=None,
                best_evidence='survey' if known else 'unknown', confidence='medium' if known else None)
     xy = [[round(v, 6) for v in to_deg(*c)] for c in line.simplify(.3).coords]
@@ -208,6 +214,10 @@ for r in rows:
     for k in ('left', 'right'):
         for o in (r[f'survey_obstacles_{k}'] or 'blank').split(';'): km[o] += r['length_m']
 print('obstacles for a wheelchair, km of street sides:', {k: round(v / 1000, 1) for k, v in km.most_common()})
+km = Counter()
+for r in rows:
+    for k in ('left', 'right'): km[r[f'survey_guide_path_{k}'] or 'blank'] += r['length_m']
+print('guide paths for blind people, km of street sides:', {k: round(v / 1000, 1) for k, v in km.most_common()})
 for kind in ('crossing', 'ramp'):
     q = [f['properties'] for f in access if f['properties']['kind'] == kind]
     print(len(q), kind + 's,', sum(not p['stretches'] for p in q), 'beside no mapped street;', {k: dict(Counter(p[k] for p in q)) for k in ('markings', 'ramps', 'condition', 'turning_space') if k in q[0]})
