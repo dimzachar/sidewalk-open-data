@@ -365,8 +365,22 @@
   "municipality_el": "Άρτα",
   "regional_unit": "Arta",
   "population_2021": 41633,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,138 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Accessibility plan, deliverable 1",
     "url": "https://www.arta.gr/wp-content/uploads/2023/11/1_Π1_Arta_f.pdf",
@@ -389,7 +403,7 @@
    "https://www.arta.gr/wp-content/uploads/2023/11/Π2_ΣΑΠ_Arta.pdf (all 244 pages: ramp and crossing standards)"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Ioannina",
@@ -653,8 +667,23 @@
   "municipality_el": "Πύργος",
   "regional_unit": "Ileia",
   "population_2021": 44482,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,181 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://cityofpyrgos.gr/dimos-pyrgoy-schedio-astikis-prosvasimotitas-sap-pes-ti-gnomi-soy/ (questionnaire only)",
@@ -664,15 +693,30 @@
    "second search: Πύργου Ηλείας ΣΑΠ ανάδοχος Π1 Π2 έγκριση; Πύργος κυκλοφοριακή μελέτη πλάτος οδοστρώματος"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Preveza",
   "municipality_el": "Πρέβεζα",
   "regional_unit": "Preveza",
   "population_2021": 30893,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,905 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://preveza.gr/wp-content/uploads/2024/02/ATT00032.pdf (regional road works budget, no widths)",
@@ -684,15 +728,30 @@
    "second search: Πρέβεζα ΣΑΠ παραδοτέο Π1 χάρτες; VMC Τεχνική ΣΑΠ παραδοτέο"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Livadeia",
   "municipality_el": "Λιβαδειά",
   "regional_unit": "Viotia",
   "population_2021": 29393,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "880 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: http://79.129.79.97/webgis/ (linked from the homepage; could not be reached from here)",
    "search: ΣΒΑΚ Λεβαδέων πλάτος πεζοδρομίων",
@@ -703,15 +762,30 @@
    "second search: Λεβαδέων ΣΒΑΚ παραδοτέο; Λιβαδειά ΣΑΠ έγκριση ανάδοχος"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Igoumenitsa",
   "municipality_el": "Ηγουμενίτσα",
   "regional_unit": "Thesprotia",
   "population_2021": 25709,
-  "status": "unreachable",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,656 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://igoumenitsa.gr/sxedio-astikis-prosvasimotitas-dimou-igoumenitsas/ (accessibility plan notice, no documents)",
@@ -723,15 +797,30 @@
    "tried again 2026-12-27: igoumenitsa.gr answers 403, also for its robots rules"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-27"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Delphi (Amfissa)",
   "municipality_el": "Δελφοί (Άμφισσα)",
   "regional_unit": "Fokida",
   "population_2021": 24160,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,723 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://kede.gr/oloklirothike-to-schedio-astikis-prosvasimotitas-tou-dimou-delfon/ (accessibility plan finished, no document linked)",
@@ -745,15 +834,30 @@
   "needs_host": [
    "old.dimosdelfon.gr"
   ],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Karpenisi",
   "municipality_el": "Καρπενήσι",
   "regional_unit": "Evrytania",
   "population_2021": 11477,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "550 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "search: ΣΒΑΚ Καρπενησίου",
@@ -763,7 +867,7 @@
    "second search: Καρπενησίου ΣΑΠ παραδοτέο ανάδοχος ΣΒΑΚ"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Zitsa",
