@@ -1,5 +1,5 @@
 """Write the page that a parent opens for one school, <out_dir>/school.html, and what it knows of each town, <out_dir>/school/<town>.json. scripts/build_site.py runs it.
-build_hospital.py makes the page of one hospital or health centre with the same rules: a Kind says what differs. Its folders and addresses start with /hospital instead of /school.
+build_hospital.py makes the page of one hospital or health centre with the same rules, and build_stop.py that of a bus stop: a Kind says what differs. Their folders and addresses start with /hospital and /stop instead of /school.
 site/school.js draws the picture to share and writes the letter to the municipality, in the browser, so a new town needs nothing here.
 
 What it counts, for every school of /schools and also for those that are not on that list:
@@ -15,6 +15,7 @@ school/<town>.json   {name, limit, note, usable, drawn, credit, letter, sources,
   name, at           its name or null, and its point as [lat, lon], which is what a link holds
   next               {en, el}, the municipality of a school that stands in the one next door (data/places_next_town.json). Only the streets on the town's own side count there, and the page says so
   by                 the nearest street, only where the name does not say which school it is
+  stop               only of a bus stop: [name of its street or null, number in widths of what both sides are there]
   metres             [without a good side, of them without any sidewalk, with a good side, unknown]
   streets            [[name or null, metres, of them without any sidewalk, number in widths, the address of its worst piece on the map]], the most metres first, and all without a name as one row at the end
   sources            the numbers in sources of the widths that were used
@@ -49,7 +50,7 @@ class Kind:
     name: str       # of the page and its folders. Its texts start with it, and those it has not are the ones of the school
     places: str     # the kind in data/places/
     whole: str      # the page that lists the worst of them
-    those: Callable = list      # which of the places count
+    those: Callable = lambda stretches, places: places      # which of the places count. A bus stop comes with "stop", its street and what its two sides are
 
 SCHOOL = Kind('school', 'school', 'schools')
 
@@ -87,7 +88,8 @@ def drawing(streets, ground, at):
 
 def town_schools(stretches, places, kind=SCHOOL):
     limit = B.limit_of(stretches); streets = B.Streets(stretches, limit); found = []
-    for school, ground in near_ramps.sites(kind.those(places), kind.places):
+    those = kind.those(stretches, places); stop = {tuple(p['xy']): p['stop'] for p in those if 'stop' in p}
+    for school, ground in near_ramps.sites(those, kind.places):
         near = around(streets, ground)
         if not near or not len(streets.tree.query(ground, 'dwithin', REACH)): continue      # in the next town
         total = lambda *states: sum(m for _, state, _, m in near if state in states); by = defaultdict(list)
@@ -96,7 +98,7 @@ def town_schools(stretches, places, kind=SCHOOL):
         rows = [{'name': name, 'bad': sum(m for *_, m in on), 'none': sum(m for _, state, _, m in on if state == 'none'), 'widths': build_worst.said([[w for _, _, w in sides] for _, _, sides, _ in on]),
                  'worst': max(on, key=lambda x: (x[1] == 'none', x[3]))[0]} for name, on in by.items()]
         lines, outline = drawing(streets, ground, B.to_m(*school['xy']))
-        found.append({'name': school['name'], 'osm': school['osm'], 'xy': school['xy'], 'metres': [total('none', 'narrow'), total('none'), total('fine'), total('unknown')], 'lines': lines, 'ground': outline, 'by': next((s['street_name'] for s, *_ in near if s['street_name']), None),
+        found.append({'name': school['name'], 'osm': school['osm'], 'xy': school['xy'], 'stop': stop.get(tuple(school['xy'])), 'metres': [total('none', 'narrow'), total('none'), total('fine'), total('unknown')], 'lines': lines, 'ground': outline, 'by': stop[tuple(school['xy'])]['name'] if stop else next((s['street_name'] for s, *_ in near if s['street_name']), None),
                       'streets': sorted(rows, key=lambda r: (not r['name'], -round(r['bad']), r['name'])), 'used': {(w['source'], (w.get('date') or '')[:4]) for _, _, sides, _ in near for _, _, w in sides if w}})
     return {'limit': limit, 'places': sorted(found, key=lambda x: (x['name'] or '~', x['xy']))}
 
@@ -152,6 +154,10 @@ def one_page(job):
     except SystemExit as e: raise RuntimeError(e) from None      # else the pool waits for ever for a picture that has no room for its text
     with open(file, 'rb') as f: return hashlib.sha256(f.read()).hexdigest()[:8]
 
+def at_stop(T, s, t):
+    """What a bus stop itself has, as site/school.js says it."""
+    street, i = s['stop']; return T('at_stop', street=street or T('no_name'), widths=t['widths'][i]['el']).rstrip('.') + '.'
+
 def addresses(out, texts, towns, C, preview, kind):
     """The small page and the picture of every school with something to send. towns: {town: what its file says}"""
     host = SITE.split('://')[1]; own_words = words(texts, kind); jobs, pages = [], []
@@ -163,8 +169,8 @@ def addresses(out, texts, towns, C, preview, kind):
             bad, none, _, unknown = s['metres']; name = s['name'] or texts[f'{kind.whole}.unnamed']['el']; name = T('near_street', school=name, street=s['by']) if not s['name'] and 'by' in s else name
             where = s['next']['el'] if 'next' in s else place
             note = [T('picture_next', town=place) if 'next' in s else T('picture_note'), not t['usable'] and T('whole'), unknown and T('picture_more', unknown=unknown), t['drawn'] and texts['ask-town.drawn']['el'], t['note'] and t['note']['el'], t['credit']['el'], T('osm')]
-            x = {'name': name, 'in': where if 'next' in s else f"{place}. {T('around')}", 'big': T('m', n=bad), 'say': T('say'), 'none': T('say_none', none=none) if none else '', 'keys': {k: T(f'key.{k}') for k in STATES[:4]}, 'note': ' '.join(n.rstrip('.') + '.' for n in note if n)}
-            path = f"{kind.name}/{town}/{'-'.join(map(str, s['at']))}"; jobs.append((f'{out}/pictures/{path}.png', x, s['lines'], s['ground'], C, host)); pages.append((path, f'{name}, {where}', f"{x['big']} {x['say']} {x['none']}".strip(), f"/{kind.name}#{town}/{s['at'][0]},{s['at'][1]}"))
+            x = {'name': name, 'in': where if 'next' in s else f"{T('school')}, {place}" if 'stop' in s else f"{place}. {T('around')}", 'big': T('m', n=bad), 'say': T('say'), 'none': ' '.join([*([T('say_none', none=none)] if none else []), *([at_stop(T, s, t)] if 'stop' in s else [])]), 'keys': {k: T(f'key.{k}') for k in STATES[:4]}, 'note': ' '.join(n.rstrip('.') + '.' for n in note if n)}
+            path = f"{kind.name}/{town}/{'-'.join(map(str, s['at']))}"; jobs.append((f'{out}/pictures/{path}.png', x, s['lines'], s['ground'], C, host)); pages.append((path, f"{T('school') + ' ' if 'stop' in s and s['name'] else ''}{name}, {where}", f"{x['big']} {x['say']} {x['none']}".strip(), f"/{kind.name}#{town}/{s['at'][0]},{s['at'][1]}"))
     with multiprocessing.get_context('fork').Pool() as pool: versions = pool.map(one_page, jobs, 8)
     esc = html.escape
     for (path, title, say, to), v in zip(pages, versions):
@@ -190,7 +196,7 @@ def build(data, page, out, preview, kind=SCHOOL):
         used = sorted(set().union(*(x['used'] for x in t['places']))); numbers = {s: i for i, s in enumerate(used)}; year = t['year'][:4] if (t['year'] or '')[:4].isdigit() else ''
         def width(row): return widths.setdefault(tuple(says[l].widths(row) for l in LANGS), len(widths))
         twice = Counter(x['name'] for x in t['places'])
-        places = [{'name': x['name'], **next(({'next': border[town][i]} for i in x['osm'] if i in border.get(town, {})), {}), **({'by': x['by']} if x['by'] and (not x['name'] or twice[x['name']] > 1) else {}), 'at': [round(v, 5) for v in reversed(x['xy'])], 'metres': [round(m) for m in x['metres']],
+        places = [{'name': x['name'], **next(({'next': border[town][i]} for i in x['osm'] if i in border.get(town, {})), {}), **({'by': x['by']} if x['by'] and (not x['name'] or twice[x['name']] > 1) else {}), 'at': [round(v, 5) for v in reversed(x['xy'])], **({'stop': [x['stop']['name'], width(x['stop'])]} if x['stop'] else {}), 'metres': [round(m) for m in x['metres']],
                     'streets': [[r['name'], round(r['bad']), round(r['none']), width(r), B.address(town, t, r['worst']).removeprefix('./#')] for r in x['streets']],
                     'sources': sorted(numbers[s] for s in x['used']), 'lines': x['lines'], 'ground': x['ground']} for x in t['places']]
         # what sets a source apart is the first sentence of "why" in the file of its town

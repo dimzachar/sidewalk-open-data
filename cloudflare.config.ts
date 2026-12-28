@@ -27,6 +27,7 @@ export default defineConfig({
 				"!/duel/*",
 				"!/school/*",
 				"!/hospital/*",
+				"!/stop/*",
 				"!/kept/*",
 				"!/icons/*",
 				"!/favicon.ico",

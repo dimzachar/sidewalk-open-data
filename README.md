@@ -241,6 +241,14 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - Narrow means under 1.5 m, or under 1.0 m where the town's own classes do not split at 1.5 m. Missing counts only where the source says so.
 - A new town needs only `data/places/<town>.json`. A town with `in_combined_file` `false` stays out, because the page joins widths to OpenStreetMap's stops.
 
+### The page of one bus stop
+
+[`/stop`](https://sidewalk-map.q2wz0v.workers.dev/stop) has a picture to share and a letter to the municipality for each stop of the list above, made as [the page of one school](#the-page-of-one-school) is. `scripts/build_stop.py` says what differs, and `site/text/stop.json` holds the texts that do.
+
+- Only the stops on `/stops` have a page: at each of them it is known that no side of the street is wide enough. Six in ten stops have such a street somewhere within 150 m, which says little about the stop.
+- Stops with the same name on the same street within 100 m share one page. They are mostly the two directions of a line.
+- `/stop/<town>/<lat>-<lon>` is the link of a stop. When a stop leaves the list, its link leads to the page without it, which says so.
+
 ## Schools
 
 `scripts/build_schools.py` writes [`/schools`](https://sidewalk-map.q2wz0v.workers.dev/schools) in the same way: the schools where every street beside them has narrow or missing sidewalks on both sides.

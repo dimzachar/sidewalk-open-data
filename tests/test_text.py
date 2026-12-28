@@ -86,7 +86,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     titles |= {k for k in TEXT if k.startswith('health.')}      # test_health.py looks after these
     titles |= {k for k in TEXT if k.startswith('homes.')}      # test_homes.py looks after these
     titles |= {k for k in TEXT if k.startswith('duel.')}      # test_duel.py looks after these
-    starts += ('school.', 'hospital.')      # test_school.py and test_hospital.py look after these
+    starts += ('school.', 'hospital.', 'stop.')      # test_school.py, test_hospital.py and test_stop.py look after these
     assert [k for k in TEXT if k not in html | titles and f"'{k}'" not in SCRIPTS and not k.startswith(starts)] == []
 
 def test_the_page_itself_holds_no_text():
