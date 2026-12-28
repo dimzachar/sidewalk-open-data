@@ -76,6 +76,15 @@ def test_the_list_can_be_sent_with_its_picture_or_copied(visit):
 def test_the_ranking_of_towns_links_the_lists():
     page = (SITE / 'compare.html').read_text(encoding='utf8'); assert set(re.findall(r'href="/worst/([a-z-]+)"', page)) == LISTS & set(re.findall(r'<li data-town="([a-z-]+)"', page)) and 'href="/worst/rafina"' in page
 
+@pytest.mark.parametrize('address', ['worst', 'worst/'])
+def test_without_a_town_the_address_leads_to_the_lists_of_all_towns(visit, address):
+    page = visit(390, 844, town=''); page.goto(page.site + address); page.wait_for_url('**/compare'); assert page.locator('main:visible a[href="/worst/rafina"]').count() == 1 and not page.problems
+
+@pytest.mark.parametrize('locale, to', [('en-GB', '/compare'), ('el-GR', '/el/compare')])
+def test_a_list_leads_to_those_of_other_towns(visit, locale, to):
+    page = visit(390, 844, town='', locale=locale); page.goto(page.site + 'worst/rafina'); page.get_by_role('link', name=TEXT['worst.others'][locale[:2]]).click(); page.wait_for_url(f'**{to}')
+    assert page.locator('main:visible h1').inner_text() == TEXT['compare.title'][locale[:2]] and not page.problems
+
 def test_every_text_of_the_lists_is_used():
     script = ''.join((ROOT / f'scripts/{n}.py').read_text(encoding='utf8') for n in ('build_worst', 'build_compare'))
     for k in TEXT:

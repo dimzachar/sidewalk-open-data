@@ -189,12 +189,16 @@ def content(T, town, t, x, found, file, about, sources):
             f'<h2>{W("share")}</h2><img src="/{esc(file)}" width="1080" height="1350" loading="lazy" alt="{esc(x["alt"])}"><p class="act"><button class="send first" hidden data-file="/{esc(file)}" data-name="{town}-worst.png" data-failed="{shared("sharing.not_sent")}">{shared("sharing.send")}</button>'
             f'<a href="/{esc(file)}" download="{town}-worst.png">{shared("sharing.save")}</a><button class="copy" data-done="{shared("sharing.copied")}">{W("copy")}</button></p><p class="said s" role="status"></p>'
             + folds(fold(W('embed'), code(T, town, x)), fold(W('how'), f'<ul>{notes}</ul>'), fold(W('sources'), f'<ul>{source}</ul><p class="s">{esc(about["coverage"][lang])} {esc(x["credit"])}</p>'))
-            + f'<p style="margin-top:20px"><a href="{"/el" if lang == "el" else ""}/duel">{W("duel")}</a></p></main>\n')
+            + f'<p style="margin-top:20px"><a href="{"/el" if lang == "el" else ""}/duel">{W("duel")}</a></p><p><a href="{"/el" if lang == "el" else ""}/compare">{W("others")}</a></p></main>\n')
 
 def build(data, page, out, preview):
     """Write the lists, and give the towns that have one. preview: the function of build_site.py that writes what apps read."""
     texts, towns, C, host = town_files.texts(data, page), town_files.files(data), B.palette(page), SITE.split('://')[1]; there = []
-    os.makedirs(f'{out}/worst', exist_ok=True); os.makedirs(f'{out}/embed/worst', exist_ok=True); os.makedirs(f'{out}/pictures/worst', exist_ok=True); os.remove(f'{out}/worst.html')      # the bare template, which build_site.py copies with all of site/
+    os.makedirs(f'{out}/worst', exist_ok=True); os.makedirs(f'{out}/embed/worst', exist_ok=True); os.makedirs(f'{out}/pictures/worst', exist_ok=True)
+    # /worst without a town leads on to the page that has the lists of all towns. It takes the place of the bare template, which build_site.py copies with all of site/
+    with open(f'{out}/worst.html', 'w', encoding='utf8') as f:
+        f.write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(texts["worst.title"]["en"])}</title>{NOINDEX}'
+                f"<script>location.replace('/compare')</script></head><body><p><a href=\"/compare\">{html.escape(texts['compare.link']['en'])}</a> · <a href=\"/el/compare\" lang=\"el\">{html.escape(texts['compare.link']['el'])}</a></p></body></html>\n")
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: index = json.load(f)
     with open(f'{page}/worst.html', encoding='utf8') as f: template = page_folds.into(f.read())
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|land|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
