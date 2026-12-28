@@ -9,13 +9,14 @@ import html
 from shapely.geometry import Point
 import build_report, build_schools, build_stops as B, near_ramps, town_files
 
-# OpenStreetMap's own name or tags say that this is the practice of one person, for animals, or no health service at all. Read on 2026-12-27
+# OpenStreetMap's own name or tags say that this is the practice of one person, for animals, or no health service at all. Read on 2026-12-27 and 28
 PRACTICES = {
     'node/8114213889': 'oncologist, Athens', 'node/12803765380': 'hair clinic of one doctor, Athens', 'way/415761770': 'veterinary, Chalandri',
     'node/6744083387': 'physiotherapist, Chania', 'way/1575806855': 'paediatrician, Chania', 'node/13473234859': 'ophthalmologist, Elefsina', 'node/8119006758': 'dermatologist, Ilion', 'node/8808736247': 'beauty salon, Patras',
     'node/13473234863': 'gynaecologist, Elefsina', 'node/13482030557': 'orthopaedic surgeon, Elefsina', 'node/13482030578': 'dermatologist, Elefsina',
     'node/13505924409': 'physiotherapist, Elefsina', 'way/1470055961': 'urologist, Elefsina',
     'node/7874877229': 'internist, Larissa',
+    'node/3377686892': 'hostel for the homeless, Athens', 'node/1759685944': 'hair and skin clinic of a chain, Kalamaria',
     'node/12152165191': 'meetings of Narcotics Anonymous, Athens', 'node/6052950050': 'society of cardiologists, Athens',
 }
 
