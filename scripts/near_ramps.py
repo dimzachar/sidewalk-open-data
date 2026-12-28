@@ -38,11 +38,11 @@ def _ring(g):
 
 def sites(places, kind):
     """OpenStreetMap often has a school twice, as its grounds and as a point for each school in them. Those are one place here, and so are a bus stop that was mapped twice
-    and the schools or health services at one point: the point is the address of a page (build_school.py), so a second one there would open the page of the first."""
+    and the schools at one point: the point is the address of a page (build_school.py), so a second one there would open the page of the first."""
     found = [(o, metres(Polygon(o['outline']).buffer(0) if 'outline' in o else Point(o['xy']))) for o in places if o['kind'] == kind and o['osm'] not in NO_SCHOOLS]
     groups, first = {}, {}
     for i, (o, g) in enumerate(found):
-        at = i if kind == 'bus_stop' else (*(round(v, 5) for v in o['xy']), g.geom_type)      # two stops with different names can stand side by side
+        at = (*(round(v, 5) for v in o['xy']), g.geom_type) if kind == 'school' else i      # two stops or two clinics with different names can stand side by side
         groups.setdefault(first.setdefault(at, i), []).append(i)
     grounds = [i for i in groups if found[i][1].geom_type != 'Point']; tree = STRtree([found[i][1] for i in grounds]) if grounds else None
     if kind == 'bus_stop':
