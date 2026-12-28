@@ -123,8 +123,8 @@
    "el": "<b>Εμπόδια για αμαξίδιο</b> σε τουλάχιστον ένα σημείο (2022): {sides}. Πλάτος που μένει εκεί: άγνωστο."
   },
   "way.levels.athens": {
-   "en": "level differences without a ramp",
-   "el": "υψομετρικές διαφορές χωρίς ράμπα"
+   "en": "level differences without a suitable ramp",
+   "el": "υψομετρικές διαφορές χωρίς κατάλληλη ράμπα"
   },
   "way.fits.athens": {
    "en": "Wide enough does not mean that you can pass. <b>On {n} of these {all} km, every side that is wide enough has something in a wheelchair’s way</b> at one point or more, such as poles or broken paving, as marked in 2022. The width left there is unknown, so the street keeps its colour. Parked vehicles are not counted.",
@@ -135,8 +135,8 @@
    "el": "Στην πλευρά του δρόμου που ακολουθεί η διαδρομή, {n} έχουν εμπόδιο για αμαξίδιο σε τουλάχιστον ένα σημείο, όπως σημειώθηκε το 2022. Η διαδρομή δεν το παρακάμπτει."
   },
   "way.poles.athens": {
-   "en": "poles or railings",
-   "el": "στύλοι ή κιγκλιδώματα"
+   "en": "poles, bollards or railings",
+   "el": "στύλοι, κολωνάκια ή κιγκλιδώματα"
   },
   "way.damage.athens": {
    "en": "broken paving",
@@ -163,8 +163,8 @@
    "el": "πάγκοι καταστημάτων"
   },
   "way.stops.athens": {
-   "en": "bus stops",
-   "el": "στάσεις λεωφορείων"
+   "en": "public transport stops",
+   "el": "στάσεις ΜΜΜ"
   },
   "way.kiosks.athens": {
    "en": "kiosks",
