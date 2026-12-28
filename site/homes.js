@@ -51,7 +51,7 @@ const Homes = (() => {
   function count(t, at, limit) {
     const says = states(t, limit), sum = { all: 0, read: 0, bad: 0 };
     for (const p of t.rows) {
-      const long = p.foot || !near(at, p.xy[0], RADIUS + 1000) ? 0 : p.long * inside(p.xy, at);
+      const long = p.foot || !near(at, p.xy[0], RADIUS + 1000 + p.long) ? 0 : p.long * inside(p.xy, at);
       if (long) for (const w of p.sides) {
         sum.all += long;
         if (w) sum.read += long;

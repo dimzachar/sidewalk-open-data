@@ -21,6 +21,10 @@ pressed together by 7% in the study. Rethymno's sidewalks and Lemnos are drawn i
 around a street the picture is compared, in metres. single() then draws every possible answer. A colour without a class is no width: steps, pedestrian streets, black borders.
 "unclear" are stretches, with the side (1 left, -1 right, 0 the road), whose colour belongs to another street when looked at by eye. They stay blank.
 "pool" is for a map whose pixels are larger than a road: a stretch is then read together with the rest of its street that near, in metres.
+"placed" is True for a picture that shows too few streets for align(): "start", found by hand and by the drawn lines, is then used as it is. "gap" is for a map drawn so
+large that the two lines of a street stand apart: the least and most metres between them, for pair(), with "slack". "again" is for a map that may show streets of an
+earlier one of the same survey, which the earlier one then decides.
+"bare" are routes without a sidewalk on either side, by their number in the plan: every stretch that lies along one gets the class "none".
 "area" is the outline, in pixels, of the only part of the picture that has widths.
 """
 import io, os, sys, urllib.request, xml.etree.ElementTree as ET, zipfile
@@ -46,6 +50,45 @@ AGAN_AREA = [(22, 185), (55, 150), (100, 143), (195, 188), (290, 203), (418, 118
 ILIOUPOLI = '''211274800-2 5838913-0 23214787-0 24891730-3 31792001-0 32124059-5 32124067-5 173055935-4 174620238-4 174631872-0 174928725-0 175209464-0 211274800-0 220116928-2 259622108-1 279875914-0 279875914-2
              327215521-0 327215521-2 327215521-3 327246058-1 436003444-0 436003445-0 447570219-4 447570221-0 655984583-0 658272235-0 658284489-1 659594351-0 660050430-2 672650995-7 736460859-0
              837732934-0 889310253-0 915150909-0 975497641-0 976144646-0 1225416003-0 1268571760-2 1342656976-1 1342657064-1'''.split()
+# Rethymno: the town and the settlements that the plan maps. One set of streets for all of them, so that a street on two maps keeps its number
+RETHYMNO = ((24.42, 35.335, 24.55, 35.385),
+            (24.501, 35.354, 24.560, 35.403),
+            (24.325, 35.282, 24.346, 35.304),
+            (24.330, 35.321, 24.342, 35.334),
+            (24.396, 35.349, 24.409, 35.363),
+            (24.427, 35.343, 24.443, 35.360),
+            (24.445, 35.344, 24.461, 35.361),
+            (24.454, 35.296, 24.468, 35.311),
+            (24.491, 35.330, 24.499, 35.338),
+            (24.508, 35.323, 24.515, 35.330),
+            (24.665, 35.322, 24.674, 35.332),
+            (24.569, 35.357, 24.576, 35.363),
+            (24.580, 35.377, 24.591, 35.388),
+            (24.559, 35.374, 24.581, 35.392),
+            (24.595, 35.383, 24.618, 35.401))
+PLAN = 'https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf'
+MISSING, DOTS = ('none', (112, 33, 33)), (None, (172, 60, 62))         # how the thin lines come out there, and the dots of the walking route between them
+WIDER = [('1.65-2.05', (45, 35, 190)), ('1.65-2.05', (95, 85, 190)), ('>2.05', (75, 150, 55)), ('>2.05', (110, 160, 100))]
+# page, least and most metres between the two lines, and where the picture lies. Those not in MIXED show a missing sidewalk on every line, looked at by eye
+MIXED, SETTLEMENTS = (419, 424, 425, 426, 427), [
+    (415, (6, 15), [[1.72083, 0.00857], [-0.0081, 2.09795], [529510.27, 3906416.95]]),
+    (416, (4, 9), [[0.9764, 0.00486], [-0.00459, 1.19038], [529922.27, 3909765.38]]),
+    (417, (4, 9), [[1.00813, 0.00502], [-0.00474, 1.22906], [535944.2, 3912921.43]]),
+    (418, (4, 10), [[1.9652, 0.00978], [-0.00925, 2.39586], [538734.98, 3912668.99]]),
+    (419, (4.5, 11), [[1.34169, 0.00668], [-0.00631, 1.63571], [540372.91, 3912819.5]]),
+    (420, (4.5, 13), [[1.0713, 0.00533], [-0.00504, 1.30607], [541238.0, 3907215.48]]),
+    (421, (3, 10), [[0.54323, 0.0027], [-0.00256, 0.66228], [544543.74, 3910269.53]]),
+    (422, (3, 10), [[0.43041, 0.00214], [-0.00203, 0.52474], [546120.46, 3909392.64]]),
+    (424, (3, 9), [[0.67893, 0.00338], [-0.00319, 0.82771], [560387.83, 3909640.38]]),
+    (425, (4, 9), [[0.42866, 0.00213], [-0.00202, 0.5226], [551670.21, 3913101.39]]),
+    (426, (4, 10), [[0.80305, 0.004], [-0.00378, 0.97903], [552617.64, 3915867.04]]),
+    (427, (5.5, 15), [[1.89188, 0.00942], [-0.0089, 2.30647], [550743.35, 3916260.62]]),
+    (428, (5, 9), [[1.87759, 0.00935], [-0.00884, 2.28906], [554021.07, 3917320.39]])]
+# Mykonos: two routes that the accessibility plan describes as having no sidewalk anywhere (PDF pages 108 and 111), as its maps on pages 82 and 86 draw them, in metres.
+# The others have one in places that it does not name, or lie in the lanes of the old town
+NO_SIDEWALK = {
+    'MYK-01': [(622789, 4145283), (622934, 4145216), (623033, 4145146), (623102, 4145079), (623141, 4144978), (623172, 4144946), (623282, 4144976), (623308, 4144972), (623329, 4144955), (623373, 4144851), (623567, 4144670), (623569, 4144648), (623499, 4144602)],
+    'MYK-05': [(617234, 4144385), (617485, 4144545), (617552, 4144630), (617608, 4144685), (617563, 4144912), (617610, 4145030), (617666, 4145130), (617665, 4145172), (617630, 4145185), (617555, 4145296), (617497, 4145334)]}
 WALKERS = 'pedestrian street'                                          # a colour that is no width: the whole street is for walking
 TOWNS = {
     'rafina': dict(prefix='raf', date='2021-09', maps=[dict(
@@ -87,11 +130,17 @@ TOWNS = {
         colours=[('>2.1', (35, 184, 232)), ('1.5-2.1', (155, 252, 50)), ('<1.5', (250, 150, 152)), ('none', (225, 25, 32)), ROADS[0]],
         window=(3, 11), block=200, reach=20, least=12, skip=[(0, 620, 365, 1053), (1172, 0, 1489, 1053), (0, 0, 370, 70)])]),
     'rethymno': dict(prefix='ret', date='2023-11', road_date='2021-11', maps=[
-        dict(url='https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf', page=412, width=1490, box=(24.42, 35.335, 24.55, 35.385), ground=False,
+        dict(url=PLAN, page=412, width=1490, box=RETHYMNO, ground=False,
              start=[[5.37726, .02788], [-.02762, 6.55845], [540836.6, 3917238.178]],
              colours=[('none', (115, 15, 18)), ('1.0-1.65', (222, 30, 38)), ('1.65-2.05', (45, 35, 190)), ('>2.05', (75, 150, 55))],
              apart=4.5, wide=9, near=12, block=130, reach=14, skip=[(965, 0, 1490, 1053), (0, 0, 965, 440)]),
-        dict(url='https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf', page=63, width=1158, box=(24.42, 35.335, 24.55, 35.385),
+        dict(url=PLAN, page=413, width=1490, box=RETHYMNO, placed=True, again=True, start=[[5.37721, .02677], [-.0253, 6.55561], [545434.26, 3917457.06]],
+             colours=[('none', (115, 15, 18)), ('1.0-1.65', (222, 30, 38)), ('1.65-2.05', (45, 35, 190)), ('>2.05', (75, 150, 55))],
+             apart=4.5, wide=9, near=12, skip=[(965, 0, 1490, 1053), (0, 0, 965, 400), (0, 0, 14, 1053), (0, 670, 965, 1053)]),
+        *(dict(url=PLAN, page=page, width=1016 if page == 418 else 1490, box=RETHYMNO, placed=True, again=True, start=start, gap=gap, slack=.5 if page in MIXED else 1,
+               colours=[MISSING, *(WIDER if page in MIXED else []), DOTS], skip=[(654, 0, 1016, 718), (600, 0, 654, 90)] if page == 418 else [(963, 0, 1490, 1053), (885, 0, 963, 130)])
+          for page, gap, start in SETTLEMENTS),
+        dict(url='https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf', page=63, width=1158, box=(24.42, 35.335, 24.55, 35.385), streets=RETHYMNO,
              start=[[4.80812, .02786], [-.01569, 4.81183], [541124.307, 3914839.096]],
              colours=[('<6.0', (250, 130, 15)), ('6.1-9.0', (5, 5, 240)), ('9.1-12.0', (55, 165, 50)), ('>12.0', (242, 20, 35)), *ROADS],
              within=3, block=180, reach=16, skip=[(785, 390, 1158, 612), (0, 0, 90, 110)])]),
@@ -103,7 +152,7 @@ TOWNS = {
         url='https://limnos.gov.gr/wp-content/uploads/2021/10/%CE%A3BAK2%CE%A0%CE%952-%CE%9B%CE%AE%CE%BC%CE%BD%CE%BF%CF%82.pdf', page=78, width=1379, box=(25.03, 39.855, 25.10, 39.895),
         start=[[1.87692, .02198], [-.02887, 2.43551], [589765.67, 4415702.4]], colours=[('<5.5', (218, 22, 34)), ('5.5-7.5', (253, 200, 125)), ('7.5-11', (196, 232, 166)), ROADS[0]],
         within=2, block=200, reach=24, skip=[(1140, 750, 1360, 960), (95, 920, 560, 975), (90, 35, 150, 105)])]),
-    'mykonos': dict(prefix='myk', date='2020', maps=[dict(
+    'mykonos': dict(prefix='myk', date='2023-12', road_date='2020', bare=NO_SIDEWALK, maps=[dict(
         url='https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf', page=78, width=795, box=(25.28, 37.40, 25.48, 37.50),
         start=[[21.74819, -.00936], [-.01125, 21.69339], [612710.453, 4151465.48]], ground=False, kinds=('primary', 'secondary', 'tertiary'),
         colours=[('<5.5', (35, 115, 35)), ('<5.5', (110, 150, 105)), ('5.5-7.5', (165, 212, 130)), ('7.5-11', (238, 132, 30)), ('>11', (200, 28, 38))], pale=[('5.5-7.5', (196, 224, 172))],
@@ -121,6 +170,7 @@ TOWNS = {
              unclear=dict.fromkeys(ILIOUPOLI, 0))])}
 SHORT = 15      # metres: too little of a shorter stretch is left between two junctions to compare drawings
 EDGE = 6        # pixels that a street may reach over the outline of the part with widths
+ALONG = (12, .9) # a stretch belongs to a described route when this share of it lies within these metres of the route as drawn
 CLOSE = 60      # metres: a street that nothing was read on is listed as unknown when streets that were read lie all around it
 
 def study(url, folder, number=0):
@@ -148,10 +198,10 @@ def picture(doc, page, width, turn=0, only=None):
     return np.rot90(np.concatenate(parts), turn).copy(), stored
 
 def streets(folder, box):
-    """OpenStreetMap streets of the box. The API refuses a large box, so it is fetched in parts and put together."""
+    """OpenStreetMap streets of the box, or of several. The API refuses a large box, so it is fetched in parts and put together."""
     if not os.path.exists(f'{folder}/osm.xml'):
         os.makedirs(folder, exist_ok=True); all_, seen = ET.Element('osm'), set()
-        for part in extract_study.osm(box):
+        for part in (r for b in (box if isinstance(box[0], tuple) else (box,)) for r in extract_study.osm(b)):
             for e in part:
                 if e.tag in ('node', 'way') and (e.tag, e.get('id')) not in seen: seen.add((e.tag, e.get('id'))); all_.append(e)
         ET.ElementTree(all_).write(f'{folder}/osm.xml')
@@ -167,15 +217,20 @@ def without(rgb, colours, fill):
     d, ink = trace_picture.classify(rgb, [*colours, fill]); rgb = rgb.copy(); rgb[ink & (d.argmin(0) == len(colours))] = 255
     return rgb
 
-def read(town, t, m, folder):
-    """The stretches inside the picture, each with its classes: 1 for the left side, -1 for the right side, 0 for the road."""
-    urls = list(dict.fromkeys(x['url'] for x in t['maps'])); page = next(x['page'] for x in t['maps'] if x['box'] == m['box'])
-    rgb, stored = picture(study(m['url'], folder, urls.index(m['url'])), m['page'], m['width'], m.get('turn', 0), m.get('only'))
-    S, names, colours = streets(f'{folder}/{page}', m['box']), *zip(*m['colours'], *m.get('pale', []))
-    lines = [s[4] for s in S]; tree = STRtree(lines)
+def place(town, m, rgb, colours, lines):
     A, off, fit, blocks = read_sides.align(rgb, colours[:len(m['colours'])], m['skip'], [np.array(l.coords)[:, :2] for l in lines], m['start'], m['block'], m['reach'],
                                            half=m.get('half', .1 if 'within' in m else read_sides.HALF), ground=m.get('ground', True), light=m.get('light', 251))
     print(f"{town}, page {m['page']}: {fit} of {blocks} blocks of the picture fit the streets, {off:.1f} m off (median)")
+    return A
+
+def read(town, t, m, folder):
+    """The stretches inside the picture, each with its classes: 1 for the left side, -1 for the right side, 0 for the road."""
+    urls = list(dict.fromkeys(x['url'] for x in t['maps'])); box = m.get('streets', m['box']); page = next(x['page'] for x in t['maps'] if x['box'] == box)
+    rgb, stored = picture(study(m['url'], folder, urls.index(m['url'])), m['page'], m['width'], m.get('turn', 0), m.get('only'))
+    S, names, colours = streets(f'{folder}/{page}', box), *zip(*m['colours'], *m.get('pale', []))
+    lines = [s[4] for s in S]; tree = STRtree(lines)
+    if 'placed' in m: A = np.array(m['start']); print(f"{town}, page {m['page']}: placed by hand")
+    else: A = place(town, m, rgb, colours, lines)
     if 'fill' in m: rgb = without(rgb, colours, m['fill'])
     inside = [i for i, l in enumerate(lines) if S[i][1]['highway'].removesuffix('_link') in m.get('kinds', map_layer.STREETS) and not outside(read_sides.pixels(np.array(l.coords)[:, :2], A), m, rgb.shape[1::-1])]
     # two colours can stand for one class: settle on the class, and only then drop what is no width
@@ -192,6 +247,7 @@ def read(town, t, m, folder):
         got = {i: read_sides.middle(rgb, colours, A, lines[i], m['within'], m.get('end', 8.0), m.get('share', .5)) for i in inside}
         beside = lambda i: [j for j in tree.query(lines[i].buffer(m['pool']), 'intersects') if j in got and S[j][0] == S[i][0]] if 'pool' in m else [i]
         found = {i: {0: one([r for j in beside(i) for r in got[j]])} for i in inside}
+    elif 'gap' in m: found = {i: read_sides.pair(rgb, m['colours'], A, lines[i], m['gap'], m['slack']) for i in inside}
     elif 'apart' in m:
         drawn = [i for i in inside if lines[i].length >= SHORT and read_sides.lined(rgb, colours, A, lines[i])]
         answers, _ = read_sides.compare(rgb, dict(m['colours']), A, [lines[i] for i in drawn], m['apart'], m['wide'], m['near'], stored, both=(WALKERS,))
@@ -201,18 +257,24 @@ def read(town, t, m, folder):
             blocked = lambda ray: any(j != i for j in tree.query(ray, 'intersects'))
             got = read_sides.sides(rgb, colours, A, lines[i], m['window'], m.get('faint'), blocked) if lines[i].length >= m.get('least', 0) else {1: [], -1: []}
             found[i] = {s: None if m.get('unclear', {}).get(f'{S[i][0]}-{S[i][3]}') == s else one(v) for s, v in got.items()}
+    for route in map(LineString, t.get('bare', {}).values()):
+        beside = route.buffer(ALONG[0], cap_style='flat')
+        for i in inside:
+            if lines[i].intersection(beside).length >= ALONG[1] * lines[i].length: found[i] |= {1: 'none', -1: 'none'}
     out = [(*S[i], found[i]) for i in inside]
     area = unary_union([l.buffer(CLOSE) for *_, l, got in out if any(got.values())]).buffer(5 - CLOSE)
     return [r for r in out if any(r[5].values()) or area.contains(r[4])]
 
 def build(town, cache, data):
-    t, rows, all_ = TOWNS[town], [], {}
-    walks, roads = (any(('within' in m) == road for m in t['maps']) for road in (False, True))
+    t, rows, all_, twice = TOWNS[town], [], {}, []
+    walks, roads = (any(('within' in m) == road for m in t['maps']) for road in (False, True)); walks = walks or 'bare' in t
     for m in t['maps']:
         for way, tags, edited, count, line, got in read(town, t, m, f'{cache}/{town}'):
             name = f"{t['prefix']}-{way}-{count}"; have = all_.setdefault(name, (way, tags, edited, line, {}))[4]
-            if have.keys() & got.keys(): raise SystemExit(f'{name} is on two maps')
-            have.update(got)
+            if have.keys() & got.keys() and 'again' not in m: raise SystemExit(f'{name} is on two maps')
+            if any(have.get(k) for k in got): twice += [(name, k, have.get(k), v) for k, v in got.items() if have.get(k) and v]
+            else: have.update(got)
+    if twice: print(f'{sum(a == b for *_, a, b in twice)} of {len(twice)} sides on two maps have the same class on both')
     walkable = any(WALKERS in dict(m['colours']) for m in t['maps'])
     for name, (way, tags, edited, line, got) in all_.items():
         walked, road = got.get(1) or got.get(-1), got.get(0); known = bool(walked or road); columns = {}

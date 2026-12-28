@@ -1,16 +1,22 @@
 # Rethymno
 
-`python scripts/build_picture_towns.py <cache_dir> data rethymno` reads one map in each of two studies. It lays the picture on today's OpenStreetMap streets and reads the colour along the middle of a street, for roads, every 3 m. A class is kept when at least half of the places show one and 70% of those agree. Everything else is blank.
+`python scripts/build_picture_towns.py <cache_dir> data rethymno` reads the maps of two studies. For the town, it lays the picture on today's OpenStreetMap streets and reads the colour along the middle of a street, for roads, every 3 m. A class is kept when at least half of the places show one and 70% of those agree. Everything else is blank.
 
 | | Source | Read | Right on test maps |
 |---|---|---|---|
-| `survey_sidewalk_*_class_m`, `survey_date` | [Accessibility plan](https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf), deliverable 1a, map X.25, PDF page 412, recorded on site in November 2023 | 28.9 km of street sides | about 96% |
+| `survey_sidewalk_*_class_m`, `survey_date` | [Accessibility plan](https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf), deliverable 1a, maps X.25 to X.41, PDF pages 412 to 428, recorded on site in November 2023 | 57.9 km of street sides, half of them outside the town | about 95% |
 | `survey_road_class_m`, `survey_road_date` | [Mobility plan](https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf), stage 2, map 11, PDF page 63, November 2021 | 49.6 km | 99% or more |
 
 - **Test maps** are drawn on the same streets with made-up classes, stored with the same loss of quality, and read back. They are cleaner than the real maps, so take the figure as a best case.
 - Sidewalk classes: `none`, `1.0-1.65`, `1.65-2.05` and `>2.05`. **The class 1.0-1.65 has 1.50 m inside it**, so the page counts "1.65 m or less, or missing" and says nothing about 1.50 m. The plan covers chosen routes only.
 - The two sidewalks of a street are so close on the map that their colours mix. They are read as in [Chaidari](chaidari.md): every possible pair of classes is drawn, and the nearest one kept when it is clearly the best. A street with a different class on each side is harder to read, so more of those are blank, and the shares lean towards streets with the same class on both sides.
 - Road classes: `<6.0`, `6.1-9.0`, `9.1-12.0` and `>12.0`. The plan's table gives 31.06%, 47.85%, 10.41% and 10.67% of 69.1 km. The lengths read here give 31.4%, 56.1%, 11.1% and 1.4%. The widest class is mostly the national road, which is not read. The plan leaves out the Old Town.
+- **The smaller settlements** (PDF pages 413 to 428, 29.0 km of street sides). Nearly all their streets are drawn without a sidewalk. Page 413 (Misiria, Perivolia, Adelianos Kampos) is as coarse as the map of the town and read in the same way. The others are large enough for the two lines of a street to stand apart, so `pair()` in `scripts/read_sides.py` looks for both.
+  - They lie on aerial photos with few streets, so each was placed by its drawn lines and looked at by eye. OpenStreetMap's streets then run between the two lines.
+  - The map of the town and those of Perivolia and Gallos share 60 street sides. All 60 have the same class on both.
+  - On test maps, 1,108 of 1,112 sides that have a line on both sides of the street came out right. A street with a line on one side only stays blank, because the side is not sure. On the two coarsest maps (Atsipopoulo and Skaleta) the dots of the walking route can pass for the second line: that happened 54 times on test maps. By eye, no street on the real ones has a single line.
+  - Blank: Myriokefala (page 414), where every street has one line, and the monastery of Arkadi (page 423), whose map shows hardly any street.
+  - The road widths of the mobility plan stop at the town.
 - **Left out:** the map of sidewalk widths in the [charging plan](https://www.rethymno.gr/files/items/1/11745/3._paradoteo_p.1a.pdf) of 2022 (PDF page 126). It has one line per street and often disagrees with map X.25: most of the streets it shows without a sidewalk have one of at least 1 m there.
 
 ## Terms

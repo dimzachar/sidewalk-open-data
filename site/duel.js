@@ -76,7 +76,7 @@ async function hood(town, at) {
   if (!towns[town].how) return { ...me, unmeasured: true };
   const [t, pages] = await Promise.all([load(town), get(`pictures/${town}/areas.json`)]), says = tools(t).sides, rows = [], parts = [];
   for (const p of t.rows) {
-    const [x, y] = flat(p.xy[0], o.at); if (Math.max(Math.abs(x), Math.abs(y)) > RADIUS + 1000) continue;
+    const [x, y] = flat(p.xy[0], o.at); if (Math.max(Math.abs(x), Math.abs(y)) > RADIUS + 1000 + p.length_m) continue; // a long stretch can start far away and still pass here
     const m = p.length_m * inside(p.xy, o.at); if (!m) continue;
     rows.push(p); parts.push({ p, m, sides: p.foot ? [] : says(p).map(c => [null, c]) });
   }

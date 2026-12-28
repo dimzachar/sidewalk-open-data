@@ -43,7 +43,7 @@ function origin(l, stretches, town, sources) {
   const name = (s, date) => `${s[l === 'el' ? 'title_el' : 'title']} (${date}), ${s.url}`;
   const studied = (p, d) => p[`existing_sidewalk_${d}_min_m`] != null, drawn = at.walk_classes === 'outline';
   if (stretches.some(p => !SIDES.some(d => studied(p, d)))) {
-    const mark = !drawn ? `survey.${at.surveyed}${at.views.includes('obstacles') ? '.blocks' : at.walk_classes ? '.' + at.walk_classes : ''}`
+    const mark = !drawn ? `survey.${at.surveyed}${at.views.includes('obstacles') ? '.blocks' : at.walk_classes ? '.' + at.walk_classes : TEXT[`survey.${at.surveyed}.${town}`] ? '.' + town : ''}`
       : TEXT['edges.' + town] ? 'edges.' + town : has((p, d) => p[`basemap_sidewalk_${d}_m`]) ? 'basemap' : 'edges';
     const s = sources[at.source] || { title: TEXT['edges.source'].en, title_el: TEXT['edges.source'].el, url: at.layer };
     lines.push(t('ask-town.source', { source: name(s, t(mark)) }));
