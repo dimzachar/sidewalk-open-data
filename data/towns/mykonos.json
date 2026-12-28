@@ -42,20 +42,24 @@
    "el": "Στους κεντρικούς δρόμους της Μυκόνου, το {n}% του μήκους είναι στενότερο από 5,5 μ."
   },
   "lead.mykonos": {
-   "en": "The road widths come from the 2020 mobility plan, as a map in the municipality’s accessibility plan shows them. It covers only the main roads of the island, about 30 km, and gives widths in classes. The lanes of the old town and all sidewalks are unknown.",
-   "el": "Τα πλάτη του οδοστρώματος προέρχονται από το ΣΒΑΚ του 2020, όπως τα δείχνει χάρτης του σχεδίου αστικής προσβασιμότητας του δήμου. Καλύπτει μόνο τους κεντρικούς δρόμους του νησιού, περίπου 30 χλμ., και δίνει πλάτη σε κατηγορίες. Τα σοκάκια της Χώρας και όλα τα πεζοδρόμια είναι άγνωστα."
+   "en": "The road widths come from the 2020 mobility plan, as a map in the municipality’s accessibility plan shows them. It covers only the main roads of the island, about 30 km, and gives widths in classes. For two routes, about 2.4 km, the same plan says that there is no sidewalk at all. The lanes of the old town and all other sidewalks are unknown.",
+   "el": "Τα πλάτη του οδοστρώματος προέρχονται από το ΣΒΑΚ του 2020, όπως τα δείχνει χάρτης του σχεδίου αστικής προσβασιμότητας του δήμου. Καλύπτει μόνο τους κεντρικούς δρόμους του νησιού, περίπου 30 χλμ., και δίνει πλάτη σε κατηγορίες. Για δύο διαδρομές, περίπου 2,4 χλμ., το ίδιο σχέδιο λέει ότι δεν υπάρχει καθόλου πεζοδρόμιο. Τα σοκάκια της Χώρας και όλα τα άλλα πεζοδρόμια είναι άγνωστα."
   },
   "from.mykonos": {
-   "en": "<b><a href=\"https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf\">Accessibility plan, Municipality of Mykonos</a>, deliverable 1.</b> The map on PDF page 78 shows the road width class of the main roads, with data of the mobility plan of 2020. The site names no licence.",
-   "el": "<b><a href=\"https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf\">Σχέδιο αστικής προσβασιμότητας, Δήμος Μυκόνου</a>, παραδοτέο 1.</b> Ο χάρτης στη σελίδα 78 του PDF δείχνει την κατηγορία πλάτους οδοστρώματος των κεντρικών δρόμων, με στοιχεία του ΣΒΑΚ του 2020. Ο ιστότοπος δεν αναφέρει άδεια."
+   "en": "<b><a href=\"https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf\">Accessibility plan, Municipality of Mykonos</a>, deliverable 1.</b> The map on PDF page 78 shows the road width class of the main roads, with data of the mobility plan of 2020. PDF pages 108 and 111 describe the two routes without a sidewalk, and pages 82 and 86 show where they run. The site names no licence.",
+   "el": "<b><a href=\"https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf\">Σχέδιο αστικής προσβασιμότητας, Δήμος Μυκόνου</a>, παραδοτέο 1.</b> Ο χάρτης στη σελίδα 78 του PDF δείχνει την κατηγορία πλάτους οδοστρώματος των κεντρικών δρόμων, με στοιχεία του ΣΒΑΚ του 2020. Οι σελίδες 108 και 111 του PDF περιγράφουν τις δύο διαδρομές χωρίς πεζοδρόμιο, και οι σελίδες 82 και 86 δείχνουν από πού περνούν. Ο ιστότοπος δεν αναφέρει άδεια."
+  },
+  "survey.2020.mykonos": {
+   "en": "Accessibility plan of 2023 for sidewalks, mobility plan of 2020 for the road",
+   "el": "Σχέδιο αστικής προσβασιμότητας του 2023 για τα πεζοδρόμια, ΣΒΑΚ του 2020 για το οδόστρωμα"
   },
   "read.mykonos_coarse": {
    "en": "<b>The map is very coarse.</b> One of its pixels is 22 m, wider than any road, so the place where one class ends and the next begins can be 100 m off.",
    "el": "<b>Ο χάρτης είναι πολύ αδρός.</b> Κάθε εικονοστοιχείο του είναι 22 μ., πλατύτερο από κάθε δρόμο, γι’ αυτό το σημείο όπου αλλάζει η κατηγορία μπορεί να απέχει 100 μ. από το πραγματικό."
   },
   "read.mykonos_sidewalk": {
-   "en": "<b>Sidewalk widths are unknown.</b> The map shows only the width of the road, from edge to edge.",
-   "el": "<b>Τα πλάτη των πεζοδρομίων είναι άγνωστα.</b> Ο χάρτης δείχνει μόνο το πλάτος του οδοστρώματος, από άκρη σε άκρη."
+   "en": "<b>No sidewalk width is known.</b> The plan says that there is no sidewalk along the main road through Ano Mera and along the road around the town (Ormou Agiou Ioannou – Mykonou and Mykonou – Agiou Stefanou), up to the Archaeological Museum. On its other routes it found a sidewalk in some places and does not say where they start and end, so those streets are left unknown.",
+   "el": "<b>Κανένα πλάτος πεζοδρομίου δεν είναι γνωστό.</b> Το σχέδιο λέει ότι δεν υπάρχει πεζοδρόμιο στον κεντρικό δρόμο που διασχίζει την Άνω Μερά και στον δρόμο γύρω από τη Χώρα (Όρμου Αγίου Ιωάννου – Μυκόνου και Μυκόνου – Αγίου Στεφάνου), ως το Αρχαιολογικό Μουσείο. Στις άλλες διαδρομές του βρήκε πεζοδρόμιο σε ορισμένα σημεία και δεν λέει πού αρχίζουν και πού τελειώνουν, γι’ αυτό εκείνοι οι δρόμοι μένουν άγνωστοι."
   },
   "read.mykonos_picture": {
    "en": "<b>The widths were read from a picture</b> by a program that compares colours. On test maps drawn the same way, where the answer was known, about 95% of the readings were right. What could not be read is unknown.",
@@ -66,8 +70,14 @@
    "el": "<b>Άγνωστα για τη Μύκονο:</b> ποιοι δρόμοι χρειάζονται έργα πρώτα, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
   },
   "take.credits.mykonos": {
-   "en": "Widths: Municipality of Mykonos, mobility plan of 2020, as shown in its accessibility plan, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Μυκόνου, ΣΒΑΚ του 2020, όπως φαίνεται στο σχέδιο αστικής προσβασιμότητας, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths: Municipality of Mykonos, mobility plan of 2020, as shown in its accessibility plan of 2023, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Μυκόνου, ΣΒΑΚ του 2020, όπως φαίνεται στο σχέδιο αστικής προσβασιμότητας του 2023, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "compare": {
+  "why": {
+   "en": "Its plan describes only where there is no sidewalk at all, so a share of its streets would say nothing about the rest.",
+   "el": "Το σχέδιό της περιγράφει μόνο πού δεν υπάρχει καθόλου πεζοδρόμιο, οπότε ένα ποσοστό των δρόμων της δεν θα έλεγε τίποτα για τους υπόλοιπους."
   }
  },
  "about": {
@@ -84,8 +94,8 @@
  },
  "sources": {
   "mykonos": {
-   "title": "Accessibility plan of the Municipality of Mykonos, deliverable 1, figure 7 (PDF page 78), with data of the mobility plan of 2020",
-   "title_el": "Σχέδιο αστικής προσβασιμότητας Δήμου Μυκόνου, παραδοτέο 1, εικόνα 7 (σελίδα 78 του PDF), με στοιχεία του ΣΒΑΚ του 2020",
+   "title": "Accessibility plan of the Municipality of Mykonos, deliverable 1, figure 7 (PDF page 78), with data of the mobility plan of 2020, and routes on PDF pages 108 and 111",
+   "title_el": "Σχέδιο αστικής προσβασιμότητας Δήμου Μυκόνου, παραδοτέο 1, εικόνα 7 (σελίδα 78 του PDF), με στοιχεία του ΣΒΑΚ του 2020, και διαδρομές στις σελίδες 108 και 111 του PDF",
    "url": "https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf",
    "published": "2023-12"
   }
@@ -93,8 +103,8 @@
  "open_data": {
   "town": {
    "coverage": {
-    "en": "The main roads of Mykonos. Road widths only, no sidewalks.",
-    "el": "Οι κεντρικοί δρόμοι της Μυκόνου. Μόνο πλάτη οδοστρώματος, χωρίς πεζοδρόμια."
+    "en": "The main roads of Mykonos. Road widths, and two routes where the plan found no sidewalk. No sidewalk widths.",
+    "el": "Οι κεντρικοί δρόμοι της Μυκόνου. Πλάτη οδοστρώματος, και δύο διαδρομές όπου το σχέδιο δεν βρήκε πεζοδρόμιο. Κανένα πλάτος πεζοδρομίου."
    },
    "licence": null,
    "terms_url": null,
@@ -105,8 +115,8 @@
     "el": "Ο ιστότοπος δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου."
    },
    "credit": {
-    "en": "Widths: Municipality of Mykonos, mobility plan of 2020, as shown in its accessibility plan. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Μυκόνου, ΣΒΑΚ του 2020, όπως φαίνεται στο σχέδιο αστικής προσβασιμότητας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: Municipality of Mykonos, mobility plan of 2020, as shown in its accessibility plan of 2023. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Μυκόνου, ΣΒΑΚ του 2020, όπως φαίνεται στο σχέδιο αστικής προσβασιμότητας του 2023. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": [
     "lines",
@@ -114,15 +124,16 @@
    ],
    "in_combined_file": true,
    "sources": {
-    "survey": "mykonos-survey"
+    "survey": "mykonos-survey",
+    "survey_road": "mykonos-survey"
    }
   },
   "sources": {
    "mykonos-survey": {
     "from": "mykonos",
     "method": {
-     "en": "Width classes read by program from the plan’s map, which is a picture. On test maps with known answers, about 95% of the readings were right. A street that could not be read is unknown.",
-     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, περίπου το 95% των αναγνώσεων ήταν σωστό. Ένας δρόμος που δεν μπόρεσε να διαβαστεί είναι άγνωστος."
+     "en": "Width classes read by program from the plan’s map, which is a picture. On test maps with known answers, about 95% of the readings were right. A street that could not be read is unknown. A missing sidewalk comes from the plan’s own words about a route.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, περίπου το 95% των αναγνώσεων ήταν σωστό. Ένας δρόμος που δεν μπόρεσε να διαβαστεί είναι άγνωστος. Για πεζοδρόμιο που λείπει, πηγή είναι όσα λέει το σχέδιο για μια διαδρομή."
     }
    }
   }

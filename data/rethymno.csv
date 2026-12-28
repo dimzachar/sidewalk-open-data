@@ -197,7 +197,7 @@ ret-98737664-14,rethymno,98737664,Κ. Βάρναλη,residential,55.0,south,nort
 ret-98737664-15,rethymno,98737664,Κ. Βάρναλη,residential,9.5,south,north,,,,,,,2022-03-16,unknown,
 ret-98737713-4,rethymno,98737713,Γιάννη Μαθιουδάκη,residential,48.7,west,east,2023-11,none,,<6.0,2021-11,,2023-10-01,survey,medium
 ret-98737713-5,rethymno,98737713,Γιάννη Μαθιουδάκη,residential,48.7,west,east,2023-11,none,,<6.0,2021-11,,2023-10-01,survey,medium
-ret-98737713-6,rethymno,98737713,Γιάννη Μαθιουδάκη,residential,28.4,west,east,,,,<6.0,2021-11,,2023-10-01,survey,medium
+ret-98737713-6,rethymno,98737713,Γιάννη Μαθιουδάκη,residential,28.4,west,east,2023-11,,none,<6.0,2021-11,,2023-10-01,survey,medium
 ret-98737713-7,rethymno,98737713,Γιάννη Μαθιουδάκη,residential,51.0,west,east,2023-11,none,none,<6.0,2021-11,,2023-10-01,survey,medium
 ret-98737713-8,rethymno,98737713,Γιάννη Μαθιουδάκη,residential,51.0,west,east,2023-11,,none,<6.0,2021-11,,2023-10-01,survey,medium
 ret-98737722-3,rethymno,98737722,Κιλελέρ,residential,54.9,east,west,2023-11,none,none,<6.0,2021-11,,2023-06-13,survey,medium
@@ -252,8 +252,8 @@ ret-238583148-2,rethymno,238583148,Βάρδα Καλλέργη,tertiary,56.0,nor
 ret-238584249-0,rethymno,238584249,44ου Συντάγματος,residential,29.1,east,west,2023-11,none,1.0-1.65,6.1-9.0,2021-11,,2024-09-29,survey,medium
 ret-238997799-0,rethymno,238997799,Ν. Καζαντζάκη,primary,15.7,north-east,south-west,,,,,,,2026-04-06,unknown,
 ret-238997799-1,rethymno,238997799,Ν. Καζαντζάκη,primary,36.0,north-east,south-west,2023-11,>2.05,>2.05,6.1-9.0,2021-11,,2026-04-06,survey,medium
-ret-238997800-0,rethymno,238997800,Εθνάρχου Μακαρίου,tertiary,50.1,west,east,,,,,,,2026-06-28,unknown,
-ret-238997800-1,rethymno,238997800,Εθνάρχου Μακαρίου,tertiary,35.5,west,east,,,,,,,2026-06-28,unknown,
+ret-238997800-0,rethymno,238997800,Εθνάρχου Μακαρίου,tertiary,50.1,west,east,,,,,,,2026-12-28,unknown,
+ret-238997800-1,rethymno,238997800,Εθνάρχου Μακαρίου,tertiary,35.5,west,east,,,,,,,2026-12-28,unknown,
 ret-239133218-0,rethymno,239133218,Αξού,residential,24.6,south,north,2023-11,1.0-1.65,none,<6.0,2021-11,,2026-05-16,survey,medium
 ret-239133218-1,rethymno,239133218,Αξού,residential,47.5,south,north,2023-11,none,none,<6.0,2021-11,,2026-05-16,survey,medium
 ret-239133218-2,rethymno,239133218,Αξού,residential,39.4,south,north,2023-11,none,,<6.0,2021-11,,2026-05-16,survey,medium
@@ -520,6 +520,362 @@ ret-1549417151-2,rethymno,1549417151,Κριάρη,tertiary,30.3,north-east,south
 ret-1549417151-3,rethymno,1549417151,Κριάρη,tertiary,18.3,east,west,2023-11,1.65-2.05,1.65-2.05,6.1-9.0,2021-11,,2026-08-13,survey,medium
 ret-1577670341-0,rethymno,1577670341,,tertiary,28.4,south-west,north-east,2023-11,1.0-1.65,none,6.1-9.0,2021-11,,2026-11-11,survey,medium
 ret-25156239-0,rethymno,25156239,Αυστραλών Πολεμιστών,secondary,25.4,west,east,,,,<6.0,2021-11,,2025-03-03,survey,medium
+ret-26772770-0,rethymno,26772770,Μάχης Κρήτης,primary,24.4,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-26772770-2,rethymno,26772770,Μάχης Κρήτης,primary,50.6,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-26772770-4,rethymno,26772770,Μάχης Κρήτης,primary,30.4,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-26772770-5,rethymno,26772770,Μάχης Κρήτης,primary,30.4,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-26772770-6,rethymno,26772770,Μάχης Κρήτης,primary,49.6,north,south,2023-11,,>2.05,,,,2025-06-24,survey,medium
+ret-51996586-0,rethymno,51996586,Νικομήδειας,secondary,45.8,south-west,north-east,2023-11,1.0-1.65,1.0-1.65,,,,2025-04-16,survey,medium
+ret-230531188-0,rethymno,230531188,Χίου,residential,53.0,west,east,2023-11,,none,,,,2024-10-23,survey,medium
+ret-230531188-1,rethymno,230531188,Χίου,residential,53.9,west,east,2023-11,none,none,,,,2024-10-23,survey,medium
+ret-230531188-2,rethymno,230531188,Χίου,residential,53.9,west,east,2023-11,none,none,,,,2024-10-23,survey,medium
+ret-230531188-3,rethymno,230531188,Χίου,residential,53.9,west,east,2023-11,none,none,,,,2024-10-23,survey,medium
+ret-230531196-0,rethymno,230531196,,residential,57.8,west,east,2023-11,none,none,,,,2023-03-02,survey,medium
+ret-230531196-2,rethymno,230531196,,residential,55.1,west,east,2023-11,,none,,,,2023-03-02,survey,medium
+ret-230531196-3,rethymno,230531196,,residential,55.1,west,east,2023-11,,none,,,,2023-03-02,survey,medium
+ret-230531196-5,rethymno,230531196,,residential,55.1,west,east,2023-11,none,,,,,2023-03-02,survey,medium
+ret-230531196-6,rethymno,230531196,,residential,55.1,west,east,2023-11,,none,,,,2023-03-02,survey,medium
+ret-236224645-6,rethymno,236224645,,residential,47.6,west,east,2023-11,none,,,,,2021-07-19,survey,medium
+ret-236224645-9,rethymno,236224645,,residential,58.2,west,east,2023-11,,none,,,,2021-07-19,survey,medium
+ret-247909071-5,rethymno,247909071,Αδελιανού Κάμπου - Περάματος,primary,52.0,north,south,2023-11,none,,,,,2025-06-24,survey,medium
+ret-247909071-7,rethymno,247909071,Αδελιανού Κάμπου - Περάματος,primary,52.0,north,south,2023-11,none,,,,,2025-06-24,survey,medium
+ret-247909071-8,rethymno,247909071,Αδελιανού Κάμπου - Περάματος,primary,30.4,north,south,,,,,,,2025-06-24,unknown,
+ret-247909071-9,rethymno,247909071,Αδελιανού Κάμπου - Περάματος,primary,17.7,north,south,2023-11,none,none,,,,2025-06-24,survey,medium
+ret-247909071-12,rethymno,247909071,Αδελιανού Κάμπου - Περάματος,primary,52.3,north-west,south-east,2023-11,none,,,,,2025-06-24,survey,medium
+ret-383669671-0,rethymno,383669671,,residential,58.3,south,north,2023-11,,none,,,,2018-11-29,survey,medium
+ret-383669671-2,rethymno,383669671,,residential,58.3,south,north,2023-11,none,,,,,2018-11-29,survey,medium
+ret-383669671-3,rethymno,383669671,,residential,58.3,south,north,2023-11,none,,,,,2018-11-29,survey,medium
+ret-519409639-0,rethymno,519409639,Μάχης Κρήτης,primary,46.2,south,north,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-519409640-2,rethymno,519409640,Μάχης Κρήτης,primary,31.7,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-519593131-0,rethymno,519593131,,residential,31.9,north-east,south-west,2023-11,none,none,,,,2017-08-29,survey,medium
+ret-519593131-1,rethymno,519593131,,residential,31.9,north-east,south-west,,,,,,,2017-08-29,unknown,
+ret-519593132-0,rethymno,519593132,Μπεργαδή,residential,51.6,south-east,north-west,2023-11,none,none,,,,2022-05-06,survey,medium
+ret-519593132-1,rethymno,519593132,Μπεργαδή,residential,19.4,south-east,north-west,2023-11,none,none,,,,2022-05-06,survey,medium
+ret-519593132-2,rethymno,519593132,Μπεργαδή,residential,23.4,south-east,north-west,2023-11,none,,,,,2022-05-06,survey,medium
+ret-519593133-0,rethymno,519593133,,residential,40.7,north-east,south-west,2023-11,1.0-1.65,,,,,2017-08-29,survey,medium
+ret-519593133-1,rethymno,519593133,,residential,27.3,north-east,south-west,,,,,,,2017-08-29,unknown,
+ret-519593135-0,rethymno,519593135,,residential,18.3,west,east,2023-11,1.0-1.65,1.65-2.05,,,,2023-03-01,survey,medium
+ret-519593135-1,rethymno,519593135,,residential,30.7,west,east,2023-11,1.65-2.05,1.0-1.65,,,,2023-03-01,survey,medium
+ret-519593135-2,rethymno,519593135,,residential,30.7,west,east,,,,,,,2023-03-01,unknown,
+ret-519593135-3,rethymno,519593135,,residential,46.5,west,east,2023-11,none,,,,,2023-03-01,survey,medium
+ret-582161368-1,rethymno,582161368,Μάχης Κρήτης,primary,27.1,north,south,2023-11,1.0-1.65,,,,,2025-06-24,survey,medium
+ret-582161368-9,rethymno,582161368,Μάχης Κρήτης,primary,52.6,north-west,south-east,2023-11,1.65-2.05,1.65-2.05,,,,2025-06-24,survey,medium
+ret-582161368-10,rethymno,582161368,Μάχης Κρήτης,primary,52.6,north-west,south-east,2023-11,1.65-2.05,1.65-2.05,,,,2025-06-24,survey,medium
+ret-582161368-11,rethymno,582161368,Μάχης Κρήτης,primary,52.6,north-west,south-east,2023-11,1.65-2.05,1.65-2.05,,,,2025-06-24,survey,medium
+ret-584371998-6,rethymno,584371998,Μάχης Κρήτης,primary,41.5,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-7,rethymno,584371998,Μάχης Κρήτης,primary,41.5,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-8,rethymno,584371998,Μάχης Κρήτης,primary,41.5,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-9,rethymno,584371998,Μάχης Κρήτης,primary,35.3,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-10,rethymno,584371998,Μάχης Κρήτης,primary,36.1,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-11,rethymno,584371998,Μάχης Κρήτης,primary,36.2,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-12,rethymno,584371998,Μάχης Κρήτης,primary,36.2,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-13,rethymno,584371998,Μάχης Κρήτης,primary,51.4,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-14,rethymno,584371998,Μάχης Κρήτης,primary,57.8,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-15,rethymno,584371998,Μάχης Κρήτης,primary,57.8,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-16,rethymno,584371998,Μάχης Κρήτης,primary,57.8,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-584371998-17,rethymno,584371998,Μάχης Κρήτης,primary,57.8,north,south,2023-11,,>2.05,,,,2025-06-24,survey,medium
+ret-588446363-1,rethymno,588446363,Πατριάρχου Αθηναγόρα,secondary,48.6,south-west,north-east,2023-11,none,1.65-2.05,6.1-9.0,2021-11,,2025-02-21,survey,medium
+ret-589256164-0,rethymno,589256164,Αυστραλών Πολεμιστών,secondary,54.3,west,east,2023-11,,1.0-1.65,<6.0,2021-11,,2025-12-10,survey,medium
+ret-695702580-2,rethymno,695702580,Μάχης Κρήτης,primary,58.0,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-695702580-3,rethymno,695702580,Μάχης Κρήτης,primary,58.0,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-695702580-4,rethymno,695702580,Μάχης Κρήτης,primary,58.0,north,south,2023-11,>2.05,>2.05,,,,2025-06-24,survey,medium
+ret-748561822-0,rethymno,748561822,Νικομήδειας,secondary,40.0,south-west,north-east,,,,,,,2025-04-16,unknown,
+ret-748561822-1,rethymno,748561822,Νικομήδειας,secondary,40.0,south-west,north-east,2023-11,,1.0-1.65,,,,2025-04-16,survey,medium
+ret-748561822-2,rethymno,748561822,Νικομήδειας,secondary,40.0,south-west,north-east,2023-11,1.0-1.65,,,,,2025-04-16,survey,medium
+ret-765446642-2,rethymno,765446642,Μάχης Κρήτης,primary,45.3,north,south,2023-11,1.65-2.05,1.65-2.05,,,,2025-06-24,survey,medium
+ret-765446642-3,rethymno,765446642,Μάχης Κρήτης,primary,45.3,north,south,2023-11,1.65-2.05,1.65-2.05,,,,2025-06-24,survey,medium
+ret-802427358-0,rethymno,802427358,,residential,51.7,west,east,2023-11,,none,,,,2021-07-19,survey,medium
+ret-802427358-2,rethymno,802427358,,residential,51.7,west,east,2023-11,none,,,,,2021-07-19,survey,medium
+ret-1007789850-0,rethymno,1007789850,Νίκαιας,secondary,37.5,north,south,2023-11,1.0-1.65,,,,,2022-05-19,survey,medium
+ret-1057971901-0,rethymno,1057971901,Σβορώνου,residential,34.0,south,north,2023-11,1.0-1.65,,,,,2023-04-16,survey,medium
+ret-1292868362-2,rethymno,1292868362,,residential,36.1,north,south,2023-11,none,,,,,2024-06-16,survey,medium
+ret-26243160-15,rethymno,26243160,,tertiary,57.9,east,west,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-26243160-16,rethymno,26243160,,tertiary,39.1,east,west,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-26243160-17,rethymno,26243160,,tertiary,48.4,south-east,north-west,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-26243770-0,rethymno,26243770,,tertiary,41.1,east,west,2023-11,none,none,,,,2025-06-21,survey,medium
+ret-26243770-1,rethymno,26243770,,tertiary,41.1,east,west,2023-11,none,none,,,,2025-06-21,survey,medium
+ret-26243770-2,rethymno,26243770,,tertiary,10.0,east,west,2023-11,none,none,,,,2025-06-21,survey,medium
+ret-27221544-47,rethymno,27221544,,tertiary,57.8,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-48,rethymno,27221544,,tertiary,57.8,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-49,rethymno,27221544,,tertiary,57.8,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-50,rethymno,27221544,,tertiary,57.8,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-51,rethymno,27221544,,tertiary,57.8,south-east,north-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-52,rethymno,27221544,,tertiary,57.8,south-east,north-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-53,rethymno,27221544,,tertiary,56.3,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-54,rethymno,27221544,,tertiary,56.3,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-55,rethymno,27221544,,tertiary,56.3,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-56,rethymno,27221544,,tertiary,56.3,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-57,rethymno,27221544,,tertiary,56.3,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-58,rethymno,27221544,,tertiary,56.3,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-59,rethymno,27221544,,tertiary,56.3,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-60,rethymno,27221544,,tertiary,56.3,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-61,rethymno,27221544,,tertiary,56.3,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-62,rethymno,27221544,,tertiary,56.3,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-63,rethymno,27221544,,tertiary,56.3,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-64,rethymno,27221544,,tertiary,56.3,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-65,rethymno,27221544,,tertiary,56.3,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-66,rethymno,27221544,,tertiary,32.0,east,west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-52013797-0,rethymno,52013797,,tertiary,56.3,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-1,rethymno,52013797,,tertiary,56.3,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-2,rethymno,52013797,,tertiary,56.3,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-3,rethymno,52013797,,tertiary,56.3,south-east,north-west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-4,rethymno,52013797,,tertiary,56.3,west,east,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-5,rethymno,52013797,,tertiary,56.3,south,north,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-6,rethymno,52013797,,tertiary,56.3,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-7,rethymno,52013797,,tertiary,56.3,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-8,rethymno,52013797,,tertiary,56.3,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-9,rethymno,52013797,,tertiary,56.3,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-10,rethymno,52013797,,tertiary,56.3,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-11,rethymno,52013797,,tertiary,56.3,south-east,north-west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-12,rethymno,52013797,,tertiary,56.3,south-east,north-west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-13,rethymno,52013797,,tertiary,56.3,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-14,rethymno,52013797,,tertiary,56.3,south-east,north-west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-15,rethymno,52013797,,tertiary,21.2,south,north,,,,,,,2026-06-12,unknown,
+ret-52013797-16,rethymno,52013797,,tertiary,32.4,south-east,north-west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-17,rethymno,52013797,,tertiary,32.4,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-18,rethymno,52013797,,tertiary,59.6,east,west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-19,rethymno,52013797,,tertiary,59.6,south-east,north-west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-20,rethymno,52013797,,tertiary,59.6,south-east,north-west,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-21,rethymno,52013797,,tertiary,59.6,south,north,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-52013797-22,rethymno,52013797,,tertiary,59.6,south,north,2023-11,none,none,,,,2026-06-12,survey,medium
+ret-98610889-0,rethymno,98610889,,unclassified,40.9,west,east,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-114671383-3,rethymno,114671383,,residential,52.5,south-west,north-east,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-114671383-4,rethymno,114671383,,residential,52.5,west,east,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-115503455-0,rethymno,115503455,,tertiary,33.5,east,west,2023-11,none,none,,,,2025-06-21,survey,medium
+ret-115503455-1,rethymno,115503455,,tertiary,33.5,east,west,2023-11,none,none,,,,2025-06-21,survey,medium
+ret-115503455-2,rethymno,115503455,,tertiary,29.8,east,west,2023-11,none,none,,,,2025-06-21,survey,medium
+ret-27221544-0,rethymno,27221544,,tertiary,59.1,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-1,rethymno,27221544,,tertiary,59.1,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-27221544-2,rethymno,27221544,,tertiary,59.1,north-east,south-west,2023-11,none,none,,,,2023-01-28,survey,medium
+ret-723591633-0,rethymno,723591633,,residential,38.5,south,north,2023-11,none,none,,,,2023-08-15,survey,medium
+ret-1198220798-5,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,47.8,east,west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-6,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,47.8,east,west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-7,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,47.8,east,west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-8,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,31.8,north-east,south-west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-9,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,31.8,north-east,south-west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-10,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,48.8,north-east,south-west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-11,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,48.8,north-east,south-west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-12,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,48.8,north-east,south-west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-13,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,48.8,east,west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-14,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,36.3,east,west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-15,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,40.5,east,west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-16,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,40.5,east,west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-1198220798-17,rethymno,1198220798,Καλαμίου - Ατσιπουπούλου,primary,40.5,north-east,south-west,2023-11,none,none,,,,2026-10-30,survey,medium
+ret-98610929-1,rethymno,98610929,,residential,33.6,north,south,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-98610929-2,rethymno,98610929,,residential,43.1,north,south,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-98610929-3,rethymno,98610929,,residential,43.1,north-east,south-west,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-98610929-4,rethymno,98610929,,residential,19.7,north,south,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-98610929-5,rethymno,98610929,,residential,44.0,north-west,south-east,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-98610929-6,rethymno,98610929,,residential,44.0,west,east,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-98610934-0,rethymno,98610934,,residential,32.2,west,east,,,,,,,2025-09-02,unknown,
+ret-98610934-1,rethymno,98610934,,residential,32.2,west,east,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-98610934-2,rethymno,98610934,,residential,36.2,north,south,,,,,,,2025-09-02,unknown,
+ret-98610934-3,rethymno,98610934,,residential,36.2,north,south,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-583485236-0,rethymno,583485236,Γριμάνη,residential,55.9,north-east,south-west,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-583485236-1,rethymno,583485236,Γριμάνη,residential,25.5,north-west,south-east,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-583485236-2,rethymno,583485236,Γριμάνη,residential,48.3,west,east,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-593140036-3,rethymno,593140036,,tertiary,31.5,east,west,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-593140036-4,rethymno,593140036,,tertiary,12.9,east,west,,,,,,,2025-09-19,unknown,
+ret-593140036-5,rethymno,593140036,,tertiary,6.9,south-east,north-west,,,,,,,2025-09-19,unknown,
+ret-593140037-0,rethymno,593140037,,residential,33.9,north,south,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-662119082-2,rethymno,662119082,,residential,40.0,east,west,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-662119082-3,rethymno,662119082,,residential,60.0,north-east,south-west,2023-11,none,none,,,,2025-09-02,survey,medium
+ret-966026474-0,rethymno,966026474,,residential,31.5,north,south,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-1426741177-0,rethymno,1426741177,,residential,9.3,east,west,2023-11,none,none,,,,2025-09-19,survey,medium
+ret-1426741177-1,rethymno,1426741177,,residential,55.4,north-east,south-west,,,,,,,2025-09-19,unknown,
+ret-34424530-0,rethymno,34424530,Χανίων - Ρεθύμνου,primary,46.0,south-east,north-west,2023-11,none,none,,,,2026-10-23,survey,medium
+ret-34424530-1,rethymno,34424530,Χανίων - Ρεθύμνου,primary,31.0,south-east,north-west,2023-11,none,none,,,,2026-10-23,survey,medium
+ret-34424530-2,rethymno,34424530,Χανίων - Ρεθύμνου,primary,31.0,east,west,,,,,,,2026-10-23,unknown,
+ret-34424530-3,rethymno,34424530,Χανίων - Ρεθύμνου,primary,40.9,east,west,2023-11,none,none,,,,2026-10-23,survey,medium
+ret-98598076-2,rethymno,98598076,,residential,25.4,north-east,south-west,2023-11,none,none,,,,2021-07-16,survey,medium
+ret-103663445-0,rethymno,103663445,,residential,59.0,east,west,2023-11,none,none,,,,2026-06-22,survey,medium
+ret-103663445-1,rethymno,103663445,,residential,59.0,east,west,2023-11,none,none,,,,2026-06-22,survey,medium
+ret-103663445-2,rethymno,103663445,,residential,59.0,east,west,2023-11,none,none,,,,2026-06-22,survey,medium
+ret-103663445-7,rethymno,103663445,,residential,59.0,north-east,south-west,2023-11,none,none,,,,2026-06-22,survey,medium
+ret-103663445-10,rethymno,103663445,,residential,59.0,north-east,south-west,2023-11,none,none,,,,2026-06-22,survey,medium
+ret-103663445-11,rethymno,103663445,,residential,59.0,north-east,south-west,2023-11,none,none,,,,2026-06-22,survey,medium
+ret-103663775-1,rethymno,103663775,Παντελή Σταγάκη,residential,52.6,south-west,north-east,2023-11,none,none,,,,2026-06-20,survey,medium
+ret-103663775-2,rethymno,103663775,Παντελή Σταγάκη,residential,52.6,west,east,2023-11,none,none,,,,2026-06-20,survey,medium
+ret-103663809-0,rethymno,103663809,Τεσσάρων Παίδων,residential,30.7,south-east,north-west,2023-11,none,none,,,,2026-09-06,survey,medium
+ret-103663809-1,rethymno,103663809,Τεσσάρων Παίδων,residential,30.7,east,west,2023-11,none,none,,,,2026-09-06,survey,medium
+ret-103663809-2,rethymno,103663809,Τεσσάρων Παίδων,residential,46.1,south-east,north-west,2023-11,none,none,,,,2026-09-06,survey,medium
+ret-103663809-3,rethymno,103663809,Τεσσάρων Παίδων,residential,46.1,east,west,2023-11,none,none,,,,2026-09-06,survey,medium
+ret-519339194-3,rethymno,519339194,Εθνικής Αντίστασης,residential,30.5,south-east,north-west,2023-11,none,none,,,,2022-05-06,survey,medium
+ret-519339194-4,rethymno,519339194,Εθνικής Αντίστασης,residential,30.5,south-east,north-west,,,,,,,2022-05-06,unknown,
+ret-519339194-5,rethymno,519339194,Εθνικής Αντίστασης,residential,27.6,east,west,2023-11,none,none,,,,2022-05-06,survey,medium
+ret-519339194-6,rethymno,519339194,Εθνικής Αντίστασης,residential,13.4,south-east,north-west,2023-11,none,none,,,,2022-05-06,survey,medium
+ret-519339194-9,rethymno,519339194,Εθνικής Αντίστασης,residential,42.2,south-east,north-west,2023-11,none,none,,,,2022-05-06,survey,medium
+ret-587288521-10,rethymno,587288521,Χαραλάμπου Λιανδρή,primary,56.8,south,north,2023-11,none,none,,,,2026-11-02,survey,medium
+ret-587288521-15,rethymno,587288521,Χαραλάμπου Λιανδρή,primary,55.9,south-east,north-west,2023-11,none,none,,,,2026-11-02,survey,medium
+ret-587288521-16,rethymno,587288521,Χαραλάμπου Λιανδρή,primary,13.1,south-east,north-west,2023-11,none,none,,,,2026-11-02,survey,medium
+ret-587288521-17,rethymno,587288521,Χαραλάμπου Λιανδρή,primary,7.4,south-east,north-west,,,,,,,2026-11-02,unknown,
+ret-589509671-2,rethymno,589509671,,residential,6.4,east,west,,,,,,,2026-11-18,unknown,
+ret-589509671-3,rethymno,589509671,,residential,47.4,east,west,,,,,,,2026-11-18,unknown,
+ret-589509671-4,rethymno,589509671,,residential,13.0,north-east,south-west,,,,,,,2026-11-18,unknown,
+ret-965033105-0,rethymno,965033105,,residential,22.7,south,north,,,,,,,2021-07-16,unknown,
+ret-1020612135-1,rethymno,1020612135,Καλαμίου - Ατσιπουπούλου,primary,45.3,south-east,north-west,2023-11,none,none,,,,2025-07-11,survey,medium
+ret-1020612135-2,rethymno,1020612135,Καλαμίου - Ατσιπουπούλου,primary,45.3,south-east,north-west,2023-11,none,none,,,,2025-07-11,survey,medium
+ret-1020612135-3,rethymno,1020612135,Καλαμίου - Ατσιπουπούλου,primary,45.3,east,west,2023-11,none,none,,,,2025-07-11,survey,medium
+ret-1531007264-0,rethymno,1531007264,Μιχαήλ Τσίβη,residential,10.2,north,south,2023-11,none,none,,,,2026-06-20,survey,medium
+ret-1531007264-1,rethymno,1531007264,Μιχαήλ Τσίβη,residential,35.6,north,south,2023-11,none,none,,,,2026-06-20,survey,medium
+ret-1531007264-2,rethymno,1531007264,Μιχαήλ Τσίβη,residential,58.3,west,east,2023-11,none,none,,,,2026-06-20,survey,medium
+ret-1531434931-0,rethymno,1531434931,Τεσσάρων Παίδων,residential,33.0,west,east,2023-11,none,none,,,,2026-10-23,survey,medium
+ret-1531434931-1,rethymno,1531434931,Τεσσάρων Παίδων,residential,35.0,west,east,2023-11,none,none,,,,2026-10-23,survey,medium
+ret-1536891206-0,rethymno,1536891206,,residential,6.4,north-east,south-west,,,,,,,2026-11-18,unknown,
+ret-1536891207-0,rethymno,1536891207,,residential,13.5,north-east,south-west,2023-11,none,none,,,,2026-11-18,survey,medium
+ret-1536891208-0,rethymno,1536891208,,residential,13.3,north,south,2023-11,none,none,,,,2026-11-18,survey,medium
+ret-1562726583-0,rethymno,1562726583,,steps,10.7,north-east,south-west,,,,,,,2026-09-27,unknown,
+ret-1562726584-0,rethymno,1562726584,,steps,6.1,north,south,,,,,,,2026-09-27,unknown,
+ret-1581219115-0,rethymno,1581219115,,residential,35.1,north,south,,,,,,,2026-11-18,unknown,
+ret-1581219115-1,rethymno,1581219115,,residential,34.3,east,west,,,,,,,2026-11-18,unknown,
+ret-1581219117-0,rethymno,1581219117,,residential,9.2,north-west,south-east,2023-11,none,none,,,,2026-11-18,survey,medium
+ret-1581219118-0,rethymno,1581219118,,residential,4.2,north-west,south-east,,,,,,,2026-11-18,unknown,
+ret-1581219119-0,rethymno,1581219119,,residential,33.5,south,north,2023-11,none,none,,,,2026-11-18,survey,medium
+ret-1581219120-0,rethymno,1581219120,,residential,31.4,south-west,north-east,,,,,,,2026-11-18,unknown,
+ret-98611286-4,rethymno,98611286,,residential,48.9,north,south,2023-11,none,none,,,,2021-07-13,survey,medium
+ret-107461684-0,rethymno,107461684,,tertiary,30.5,south-east,north-west,,,,,,,2025-05-31,unknown,
+ret-107461684-1,rethymno,107461684,,tertiary,30.5,south,north,2023-11,none,none,,,,2025-05-31,survey,medium
+ret-397368693-0,rethymno,397368693,,unclassified,30.1,south,north,2023-11,>2.05,>2.05,,,,2016-02-16,survey,medium
+ret-397368693-1,rethymno,397368693,,unclassified,30.1,south,north,2023-11,>2.05,>2.05,,,,2016-02-16,survey,medium
+ret-397368694-4,rethymno,397368694,,pedestrian,31.5,south,north,2023-11,>2.05,>2.05,,,,2016-02-16,survey,medium
+ret-582850478-3,rethymno,582850478,,tertiary,59.7,east,west,2023-11,none,none,6.1-9.0,2021-11,,2025-05-07,survey,medium
+ret-582850478-4,rethymno,582850478,,tertiary,59.7,east,west,2023-11,none,none,6.1-9.0,2021-11,,2025-05-07,survey,medium
+ret-1389043916-3,rethymno,1389043916,,tertiary,49.3,east,west,2023-11,none,none,,,,2025-05-23,survey,medium
+ret-1389043916-4,rethymno,1389043916,,tertiary,49.3,south-east,north-west,2023-11,none,none,,,,2025-05-23,survey,medium
+ret-1389043916-7,rethymno,1389043916,,tertiary,55.1,east,west,2023-11,none,none,,,,2025-05-23,survey,medium
+ret-1389043916-8,rethymno,1389043916,,tertiary,55.1,east,west,2023-11,none,none,,,,2025-05-23,survey,medium
+ret-1389043916-10,rethymno,1389043916,,tertiary,55.1,east,west,2023-11,none,none,,,,2025-05-23,survey,medium
+ret-1389043916-12,rethymno,1389043916,,tertiary,13.4,east,west,2023-11,none,none,,,,2025-05-23,survey,medium
+ret-26764351-3,rethymno,26764351,,tertiary,58.8,south,north,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-4,rethymno,26764351,,tertiary,49.8,south-east,north-west,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-5,rethymno,26764351,,tertiary,49.8,south-east,north-west,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-6,rethymno,26764351,,tertiary,49.8,south-east,north-west,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-9,rethymno,26764351,,tertiary,58.5,south,north,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-11,rethymno,26764351,,tertiary,58.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-12,rethymno,26764351,,tertiary,58.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-13,rethymno,26764351,,tertiary,58.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-14,rethymno,26764351,,tertiary,58.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-15,rethymno,26764351,,tertiary,36.9,west,east,,,,,,,2023-10-17,unknown,
+ret-26764351-16,rethymno,26764351,,tertiary,5.4,west,east,,,,,,,2023-10-17,unknown,
+ret-26764351-17,rethymno,26764351,,tertiary,46.3,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-18,rethymno,26764351,,tertiary,46.3,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-19,rethymno,26764351,,tertiary,50.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-20,rethymno,26764351,,tertiary,50.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-21,rethymno,26764351,,tertiary,50.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-22,rethymno,26764351,,tertiary,29.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-23,rethymno,26764351,,tertiary,31.7,west,east,,,,,,,2023-10-17,unknown,
+ret-26764351-24,rethymno,26764351,,tertiary,34.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-25,rethymno,26764351,,tertiary,34.5,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-26,rethymno,26764351,,tertiary,57.0,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-27,rethymno,26764351,,tertiary,57.0,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-28,rethymno,26764351,,tertiary,51.3,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-29,rethymno,26764351,,tertiary,51.3,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-30,rethymno,26764351,,tertiary,51.3,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-31,rethymno,26764351,,tertiary,51.3,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-32,rethymno,26764351,,tertiary,51.3,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-26764351-33,rethymno,26764351,,tertiary,51.3,west,east,2023-11,none,none,,,,2023-10-17,survey,medium
+ret-557112483-0,rethymno,557112483,,residential,53.5,south,north,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-557112483-1,rethymno,557112483,,residential,53.5,south,north,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-557112483-2,rethymno,557112483,,residential,53.5,south-west,north-east,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-557112483-3,rethymno,557112483,,residential,53.5,south-east,north-west,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-557112483-4,rethymno,557112483,,residential,53.5,south-west,north-east,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-557112483-5,rethymno,557112483,,residential,53.5,south-west,north-east,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-557112483-6,rethymno,557112483,,residential,53.5,south-west,north-east,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-557112483-7,rethymno,557112483,,residential,53.5,south-west,north-east,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-557112483-8,rethymno,557112483,,residential,53.5,south,north,2023-11,none,none,,,,2021-07-20,survey,medium
+ret-363095664-0,rethymno,363095664,,residential,48.3,south,north,2023-11,none,none,,,,2021-07-21,survey,medium
+ret-363095664-1,rethymno,363095664,,residential,59.1,south,north,2023-11,none,none,,,,2021-07-21,survey,medium
+ret-363095664-3,rethymno,363095664,,residential,59.1,east,west,2023-11,none,none,,,,2021-07-21,survey,medium
+ret-363095664-5,rethymno,363095664,,residential,59.1,east,west,2023-11,none,none,,,,2021-07-21,survey,medium
+ret-371754087-31,rethymno,371754087,,secondary,46.5,north,south,2023-11,none,none,,,,2024-09-25,survey,medium
+ret-776983104-0,rethymno,776983104,,residential,57.4,west,east,2023-11,none,none,,,,2020-02-28,survey,medium
+ret-25635990-4,rethymno,25635990,,secondary,58.8,west,east,2023-11,none,none,,,,2026-02-19,survey,medium
+ret-25635990-5,rethymno,25635990,,secondary,58.8,west,east,2023-11,none,none,,,,2026-02-19,survey,medium
+ret-25635990-6,rethymno,25635990,,secondary,58.8,west,east,2023-11,none,none,,,,2026-02-19,survey,medium
+ret-25635990-7,rethymno,25635990,,secondary,35.7,west,east,2023-11,none,none,,,,2026-02-19,survey,medium
+ret-25635990-8,rethymno,25635990,,secondary,35.7,west,east,,,,,,,2026-02-19,unknown,
+ret-60890068-0,rethymno,60890068,,tertiary,52.6,south-east,north-west,2023-11,none,none,,,,2026-04-28,survey,medium
+ret-60890068-1,rethymno,60890068,,tertiary,52.6,south,north,2023-11,none,none,,,,2026-04-28,survey,medium
+ret-60890068-2,rethymno,60890068,,tertiary,52.6,south,north,2023-11,none,none,,,,2026-04-28,survey,medium
+ret-696728302-0,rethymno,696728302,,residential,20.0,south,north,2023-11,none,none,,,,2026-07-25,survey,medium
+ret-696728302-4,rethymno,696728302,,residential,30.6,south-east,north-west,2023-11,none,none,,,,2026-07-25,survey,medium
+ret-765169694-0,rethymno,765169694,Περιβολίων - Χρωμοναστηρίου,secondary,37.8,west,east,2023-11,none,none,,,,2023-06-15,survey,medium
+ret-765169694-1,rethymno,765169694,Περιβολίων - Χρωμοναστηρίου,secondary,37.8,west,east,2023-11,none,none,,,,2023-06-15,survey,medium
+ret-1479606555-0,rethymno,1479606555,,residential,16.2,south-east,north-west,,,,,,,2026-02-18,unknown,
+ret-529980394-1,rethymno,529980394,,residential,15.4,west,east,2023-11,none,none,,,,2021-07-30,survey,medium
+ret-634881351-0,rethymno,634881351,,secondary,35.6,south-east,north-west,2023-11,none,none,,,,2022-05-19,survey,medium
+ret-968745796-0,rethymno,968745796,,residential,22.3,west,east,2023-11,none,none,,,,2021-07-30,survey,medium
+ret-1007789861-0,rethymno,1007789861,Άδελε - Πηγής,secondary,27.4,north,south,2023-11,1.65-2.05,none,,,,2022-12-04,survey,medium
+ret-41383564-0,rethymno,41383564,,residential,47.7,west,east,2023-11,none,none,,,,2015-10-26,survey,medium
+ret-41383564-1,rethymno,41383564,,residential,47.7,west,east,2023-11,none,none,,,,2015-10-26,survey,medium
+ret-41383564-2,rethymno,41383564,,residential,47.7,west,east,2023-11,none,none,,,,2015-10-26,survey,medium
+ret-41383564-3,rethymno,41383564,,residential,47.7,west,east,2023-11,none,none,,,,2015-10-26,survey,medium
+ret-51995741-16,rethymno,51995741,Παράπλευρη Οδός,tertiary,59.4,south-east,north-west,2023-11,none,none,,,,2023-03-04,survey,medium
+ret-51995741-17,rethymno,51995741,Παράπλευρη Οδός,tertiary,59.4,south-east,north-west,2023-11,none,none,,,,2023-03-04,survey,medium
+ret-51995741-19,rethymno,51995741,Παράπλευρη Οδός,tertiary,59.4,south-east,north-west,2023-11,none,none,,,,2023-03-04,survey,medium
+ret-51995741-20,rethymno,51995741,Παράπλευρη Οδός,tertiary,48.2,south-east,north-west,2023-11,none,none,,,,2023-03-04,survey,medium
+ret-51995741-23,rethymno,51995741,Παράπλευρη Οδός,tertiary,54.4,south-east,north-west,2023-11,none,none,,,,2023-03-04,survey,medium
+ret-51995741-25,rethymno,51995741,Παράπλευρη Οδός,tertiary,41.1,south-east,north-west,2023-11,none,none,,,,2023-03-04,survey,medium
+ret-355558344-4,rethymno,355558344,Παράπλευρη Οδός,tertiary,49.8,south-east,north-west,,,,,,,2019-02-27,unknown,
+ret-580151684-2,rethymno,580151684,Αδελιανού Κάμπου - Περάματος,primary,37.6,north,south,2023-11,none,>2.05,,,,2025-09-01,survey,medium
+ret-580151684-3,rethymno,580151684,Αδελιανού Κάμπου - Περάματος,primary,42.3,north,south,,,,,,,2025-09-01,unknown,
+ret-580151684-4,rethymno,580151684,Αδελιανού Κάμπου - Περάματος,primary,42.3,north,south,2023-11,none,1.65-2.05,,,,2025-09-01,survey,medium
+ret-580151684-5,rethymno,580151684,Αδελιανού Κάμπου - Περάματος,primary,56.9,north-west,south-east,2023-11,none,1.65-2.05,,,,2025-09-01,survey,medium
+ret-580151684-7,rethymno,580151684,Αδελιανού Κάμπου - Περάματος,primary,56.9,north-west,south-east,2023-11,none,1.65-2.05,,,,2025-09-01,survey,medium
+ret-580151684-11,rethymno,580151684,Αδελιανού Κάμπου - Περάματος,primary,19.7,north-west,south-east,2023-11,none,1.65-2.05,,,,2025-09-01,survey,medium
+ret-584375598-0,rethymno,584375598,,unclassified,33.6,north-east,south-west,,,,,,,2019-11-12,unknown,
+ret-107137232-0,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.2,north-west,south-east,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-1,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.2,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-2,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.2,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-3,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.2,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-4,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.2,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-7,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.2,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-14,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,58.6,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-15,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,58.6,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-16,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,58.6,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-17,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,42.1,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-18,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,42.1,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-19,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.4,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-20,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.4,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-21,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.4,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-22,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,54.4,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-107137232-23,rethymno,107137232,Αδελιανού Κάμπου - Περάματος,primary,21.0,north,south,2023-11,none,>2.05,,,,2025-10-16,survey,medium
+ret-370312600-0,rethymno,370312600,Αδελιανού Κάμπου - Περάματος,primary,23.7,north,south,2023-11,none,>2.05,,,,2025-06-24,survey,medium
+ret-444813409-0,rethymno,444813409,Αδελιανού Κάμπου - Περάματος,primary,30.3,north,south,2023-11,none,>2.05,,,,2025-06-24,survey,medium
+ret-444813409-1,rethymno,444813409,Αδελιανού Κάμπου - Περάματος,primary,30.3,north,south,2023-11,none,>2.05,,,,2025-06-24,survey,medium
+ret-673322225-4,rethymno,673322225,Παράπλευρη Οδός,tertiary,57.0,north,south,2023-11,none,none,,,,2020-04-30,survey,medium
+ret-964652956-0,rethymno,964652956,,residential,58.1,west,east,2023-11,none,none,,,,2021-07-15,survey,medium
+ret-964652956-1,rethymno,964652956,,residential,58.1,west,east,2023-11,none,none,,,,2021-07-15,survey,medium
+ret-964652956-2,rethymno,964652956,,residential,58.1,west,east,2023-11,none,none,,,,2021-07-15,survey,medium
+ret-964652956-3,rethymno,964652956,,residential,58.1,west,east,2023-11,none,none,,,,2021-07-15,survey,medium
+ret-964652956-4,rethymno,964652956,,residential,58.1,west,east,2023-11,none,none,,,,2021-07-15,survey,medium
+ret-98617816-0,rethymno,98617816,,residential,56.0,south-east,north-west,2023-11,none,none,,,,2022-12-05,survey,medium
+ret-98617816-1,rethymno,98617816,,residential,56.0,south-east,north-west,2023-11,none,none,,,,2022-12-05,survey,medium
+ret-226081914-0,rethymno,226081914,Παράπλευρη Οδός,tertiary,55.0,north-west,south-east,2023-11,none,none,,,,2019-11-22,survey,medium
+ret-226081914-1,rethymno,226081914,Παράπλευρη Οδός,tertiary,55.0,north-west,south-east,2023-11,none,none,,,,2019-11-22,survey,medium
+ret-226081919-0,rethymno,226081919,,residential,59.9,north-west,south-east,2023-11,none,none,,,,2021-07-14,survey,medium
+ret-226081919-1,rethymno,226081919,,residential,59.9,north-west,south-east,2023-11,none,none,,,,2021-07-14,survey,medium
+ret-226081919-2,rethymno,226081919,,residential,59.9,north-west,south-east,2023-11,none,none,,,,2021-07-14,survey,medium
+ret-226081919-3,rethymno,226081919,,residential,59.9,north-west,south-east,2023-11,none,none,,,,2021-07-14,survey,medium
+ret-226081919-4,rethymno,226081919,,residential,59.9,north-west,south-east,2023-11,none,none,,,,2021-07-14,survey,medium
+ret-226081919-5,rethymno,226081919,,residential,48.0,north-west,south-east,2023-11,none,none,,,,2021-07-14,survey,medium
+ret-226081919-6,rethymno,226081919,,residential,48.0,north-west,south-east,2023-11,none,none,,,,2021-07-14,survey,medium
+ret-317807221-0,rethymno,317807221,,residential,57.4,north-east,south-west,2023-11,none,none,,,,2015-09-09,survey,medium
+ret-317807221-1,rethymno,317807221,,residential,45.4,north-west,south-east,2023-11,none,none,,,,2015-09-09,survey,medium
+ret-317807221-2,rethymno,317807221,,residential,45.4,north-west,south-east,2023-11,none,none,,,,2015-09-09,survey,medium
+ret-673322228-1,rethymno,673322228,,residential,57.3,north-west,south-east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-673322228-2,rethymno,673322228,,residential,57.3,north-west,south-east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-673322228-3,rethymno,673322228,,residential,57.3,north-west,south-east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-673322228-4,rethymno,673322228,,residential,55.8,north-west,south-east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-673322228-5,rethymno,673322228,,residential,55.8,north-west,south-east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-673322228-6,rethymno,673322228,,residential,55.8,north-west,south-east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-673322228-7,rethymno,673322228,,residential,55.8,north-west,south-east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-673322228-8,rethymno,673322228,,residential,55.8,north-west,south-east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-673322228-9,rethymno,673322228,,residential,55.8,north-west,south-east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-673322228-10,rethymno,673322228,,residential,55.8,west,east,2023-11,none,none,,,,2023-10-27,survey,medium
+ret-749421549-2,rethymno,749421549,Αδελιανού Κάμπου - Περάματος,primary,53.0,north-east,south-west,2023-11,none,none,,,,2025-06-24,survey,medium
+ret-749421549-3,rethymno,749421549,Αδελιανού Κάμπου - Περάματος,primary,35.6,north-east,south-west,2023-11,none,none,,,,2025-06-24,survey,medium
+ret-749421549-4,rethymno,749421549,Αδελιανού Κάμπου - Περάματος,primary,35.6,north-east,south-west,2023-11,none,none,,,,2025-06-24,survey,medium
 ret-25156257-0,rethymno,25156257,,residential,55.7,west,east,,,,,,,2026-10-01,unknown,
 ret-25156257-1,rethymno,25156257,,residential,38.1,west,east,,,,6.1-9.0,2021-11,,2026-10-01,survey,medium
 ret-25156257-2,rethymno,25156257,,residential,38.1,west,east,,,,6.1-9.0,2021-11,,2026-10-01,survey,medium
@@ -701,13 +1057,13 @@ ret-41252833-5,rethymno,41252833,Κουρητών,tertiary,54.6,south-east,north
 ret-41252834-0,rethymno,41252834,Μιχαήλ Μαράκη,residential,45.6,south-east,north-west,,,,<6.0,2021-11,,2022-05-06,survey,medium
 ret-41252835-0,rethymno,41252835,Κουμουνδούρου,residential,48.7,south,north,,,,6.1-9.0,2021-11,,2026-09-25,survey,medium
 ret-41252835-1,rethymno,41252835,Κουμουνδούρου,residential,48.7,south,north,,,,6.1-9.0,2021-11,,2026-09-25,survey,medium
-ret-41265740-0,rethymno,41265740,Τρανταλλίδη,residential,57.9,south,north,,,,<6.0,2021-11,,2026-11-08,survey,medium
-ret-41265740-1,rethymno,41265740,Τρανταλλίδη,residential,57.9,south,north,,,,<6.0,2021-11,,2026-11-08,survey,medium
-ret-41265740-2,rethymno,41265740,Τρανταλλίδη,residential,41.6,south,north,,,,<6.0,2021-11,,2026-11-08,survey,medium
-ret-41265740-3,rethymno,41265740,Τρανταλλίδη,residential,41.6,south,north,,,,<6.0,2021-11,,2026-11-08,survey,medium
-ret-41265740-4,rethymno,41265740,Τρανταλλίδη,residential,41.6,south,north,,,,<6.0,2021-11,,2026-11-08,survey,medium
-ret-41265741-0,rethymno,41265741,Μιχαήλ Μαρούλη,residential,42.5,east,west,,,,6.1-9.0,2021-11,,2016-10-24,survey,medium
-ret-41265741-1,rethymno,41265741,Μιχαήλ Μαρούλη,residential,42.5,east,west,,,,6.1-9.0,2021-11,,2016-10-24,survey,medium
+ret-41265740-0,rethymno,41265740,Τρανταλλίδη,residential,57.9,south,north,,,,<6.0,2021-11,,2026-12-27,survey,medium
+ret-41265740-1,rethymno,41265740,Τρανταλλίδη,residential,57.9,south,north,,,,<6.0,2021-11,,2026-12-27,survey,medium
+ret-41265740-2,rethymno,41265740,Τρανταλλίδη,residential,41.6,south,north,,,,<6.0,2021-11,,2026-12-27,survey,medium
+ret-41265740-3,rethymno,41265740,Τρανταλλίδη,residential,41.6,south,north,,,,<6.0,2021-11,,2026-12-27,survey,medium
+ret-41265740-4,rethymno,41265740,Τρανταλλίδη,residential,41.6,south,north,,,,<6.0,2021-11,,2026-12-27,survey,medium
+ret-41265741-0,rethymno,41265741,Μιχαήλ Μαρούλη,residential,42.5,east,west,,,,6.1-9.0,2021-11,,2026-12-27,survey,medium
+ret-41265741-1,rethymno,41265741,Μιχαήλ Μαρούλη,residential,42.5,east,west,,,,6.1-9.0,2021-11,,2026-12-27,survey,medium
 ret-41265745-0,rethymno,41265745,Ν. Καζαντζάκη,tertiary,46.9,east,west,,,,9.1-12.0,2021-11,,2025-05-19,survey,medium
 ret-41265745-1,rethymno,41265745,Ν. Καζαντζάκη,tertiary,46.9,east,west,,,,9.1-12.0,2021-11,,2025-05-19,survey,medium
 ret-41265745-2,rethymno,41265745,Ν. Καζαντζάκη,tertiary,46.9,east,west,,,,9.1-12.0,2021-11,,2025-05-19,survey,medium
@@ -1203,8 +1559,6 @@ ret-580151647-3,rethymno,580151647,Νέστορος Βασσάλου,tertiary,49
 ret-582160284-0,rethymno,582160284,,residential,31.3,south-east,north-west,,,,,,,2021-07-20,unknown,
 ret-582179756-0,rethymno,582179756,Κουρμούλη,primary,54.9,north,south,,,,6.1-9.0,2021-11,,2026-05-06,survey,medium
 ret-582179756-1,rethymno,582179756,Κουρμούλη,primary,54.9,north,south,,,,6.1-9.0,2021-11,,2026-05-06,survey,medium
-ret-582850478-3,rethymno,582850478,,tertiary,59.7,east,west,,,,6.1-9.0,2021-11,,2025-05-07,survey,medium
-ret-582850478-4,rethymno,582850478,,tertiary,59.7,east,west,,,,6.1-9.0,2021-11,,2025-05-07,survey,medium
 ret-582850478-10,rethymno,582850478,,tertiary,59.7,south-east,north-west,,,,6.1-9.0,2021-11,,2025-05-07,survey,medium
 ret-583234008-0,rethymno,583234008,Κουρμούλη,primary,54.3,north-west,south-east,,,,6.1-9.0,2021-11,,2026-05-06,survey,medium
 ret-583234008-1,rethymno,583234008,Κουρμούλη,primary,54.3,west,east,,,,6.1-9.0,2021-11,,2026-05-06,survey,medium
@@ -1219,10 +1573,8 @@ ret-583485234-2,rethymno,583485234,Κουρμούλη,primary,52.2,north,south,,
 ret-583485234-5,rethymno,583485234,Κουρμούλη,primary,50.5,north-west,south-east,,,,,,,2026-05-06,unknown,
 ret-583485234-7,rethymno,583485234,Κουρμούλη,primary,59.4,north-west,south-east,,,,6.1-9.0,2021-11,,2026-05-06,survey,medium
 ret-588446363-0,rethymno,588446363,Πατριάρχου Αθηναγόρα,secondary,15.0,south-west,north-east,,,,6.1-9.0,2021-11,,2025-02-21,survey,medium
-ret-588446363-1,rethymno,588446363,Πατριάρχου Αθηναγόρα,secondary,48.6,south-west,north-east,,,,6.1-9.0,2021-11,,2025-02-21,survey,medium
 ret-588446363-2,rethymno,588446363,Πατριάρχου Αθηναγόρα,secondary,30.1,south-west,north-east,,,,6.1-9.0,2021-11,,2025-02-21,survey,medium
 ret-588446363-3,rethymno,588446363,Πατριάρχου Αθηναγόρα,secondary,47.9,south-west,north-east,,,,6.1-9.0,2021-11,,2025-02-21,survey,medium
-ret-589256164-0,rethymno,589256164,Αυστραλών Πολεμιστών,secondary,54.3,west,east,,,,<6.0,2021-11,,2025-12-10,survey,medium
 ret-589256164-1,rethymno,589256164,Αυστραλών Πολεμιστών,secondary,54.3,west,east,,,,<6.0,2021-11,,2025-12-10,survey,medium
 ret-589256165-0,rethymno,589256165,Ευάγγελου Δασκαλάκη,residential,34.5,north,south,,,,6.1-9.0,2021-11,,2025-09-14,survey,medium
 ret-589256165-1,rethymno,589256165,Ευάγγελου Δασκαλάκη,residential,38.8,north-east,south-west,,,,<6.0,2021-11,,2025-09-14,survey,medium
@@ -1429,7 +1781,6 @@ ret-1012824566-0,rethymno,1012824566,Σαουνάτσου,residential,43.0,east,
 ret-1012824566-1,rethymno,1012824566,Σαουνάτσου,residential,43.0,east,west,,,,6.1-9.0,2021-11,,2023-04-16,survey,medium
 ret-1040902441-0,rethymno,1040902441,,residential,57.3,east,west,,,,<6.0,2021-11,,2022-03-16,survey,medium
 ret-1057971899-0,rethymno,1057971899,Μανώλη Λαγου,residential,47.9,west,east,,,,,,,2023-10-01,unknown,
-ret-1057971901-0,rethymno,1057971901,Σβορώνου,residential,34.0,south,north,,,,,,,2023-04-16,unknown,
 ret-1057971901-1,rethymno,1057971901,Σβορώνου,residential,34.0,south,north,,,,,,,2023-04-16,unknown,
 ret-1057971902-0,rethymno,1057971902,Τεσσάρων Μαρτύρων,primary,43.9,south,north,,,,6.1-9.0,2021-11,,2025-06-24,survey,medium
 ret-1057971904-0,rethymno,1057971904,Τεσσάρων Μαρτύρων,tertiary,52.4,north,south,,,,<6.0,2021-11,,2026-11-02,survey,medium

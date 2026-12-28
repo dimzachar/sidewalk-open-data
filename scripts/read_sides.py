@@ -7,6 +7,7 @@ sidewalk is known beforehand, and only its colour has to be read there.
 align(rgb, colours, skip, streets, start, block, reach)   place the picture: (matrix, median misfit in metres, blocks used)
 sides(rgb, colours, matrix, line, window, ...)            {1: left, -1: right} of a street, each a list with one reading per place tried
 middle(rgb, colours, matrix, line, within)                the same for a map with one line along the middle of a street: a single list
+pair(rgb, colours, matrix, line, ...)                   for a map drawn so large that the two lines of a street stand apart: reads the outer two
 lined(rgb, colours, matrix, line)                         whether a street has coloured lines at all, also where their colours mix
 compare(rgb, classes, matrix, lines, ...)                 for lines so close together that their colours mix: draws every possible answer and keeps the nearest
 single(rgb, colours, matrix, lines, ...)                  the same way for a map with one line along the middle of a street, too thin to show its own colour
@@ -111,6 +112,23 @@ def middle(rgb, colours, A, line, within, end=8.0, share=.5):
     p, n = places(line, end); offs = np.arange(-within, within + .01, min(.5, within / 4))
     d, ink = trace_picture.classify(look(rgb, A, p[:, None] + n[:, None] * offs[None, :, None]), colours); k = d.argmin(0)
     return [common(r[m], len(offs) * share) for r, m in zip(k, ink)]
+
+def pair(rgb, colours, A, line, gap, slack=.5, step=.25, end=8.0, share=.6):
+    """The colours of the two lines of a street, {1: left, -1: right}, each a class or None. For a large map on an aerial photo that is placed by hand, where a
+    line can lie a few metres off. Hence the side of a line is known only from the other one: a street with a single line gives nothing.
+    Every pair of places beside the street is tried, `gap` (least, most) metres apart, and the one kept where both lines show along most of the street.
+    slack: how far a line may wander from its place, in pixels.
+    colours: (class, colour), where a class can have several and None is no sidewalk, such as the dots of a walking route between the lines."""
+    p, n = places(line, end); pixel = np.sqrt(abs(np.linalg.det(A[:2]))); offs = np.arange(-gap[1], gap[1] + .01, step * pixel)
+    d, ink = trace_picture.classify(look(rgb, A, p[:, None] + n[:, None] * offs[None, :, None]), [c for _, c in colours])
+    names = [n for n, _ in colours]; kinds = [n for n in dict.fromkeys(names) if n is not None]; k = np.array([kinds.index(n) if n is not None else -1 for n in names])[d.argmin(0)]
+    # for each class and offset, the share of the places that show it there, give or take the slack
+    seen = np.stack([ndimage.maximum_filter1d((ink & (k == c)).astype(float), 2 * round(slack / step) + 1, axis=1).mean(0) for c in range(len(kinds))])
+    best = seen.max(0); far = offs[None] - offs[:, None]; ok = (far >= gap[0]) & (far <= gap[1]) & (abs(offs[None] + offs[:, None]) <= gap[1])
+    both = np.where(ok, np.minimum(best[:, None], best[None]), 0) + 1e-3 * (best[:, None] + best[None]) + .1 * far / gap[1]; i, j = np.unravel_index(both.argmax(), both.shape)
+    if len(p) < FEWEST or not ok[i, j] or min(best[i], best[j]) < share: return {1: None, -1: None}
+    clear = lambda c: kinds[c.argmax()] if len(c) < 2 or np.sort(c)[-2] <= (1 - AGREE) / AGREE * c.max() else None
+    return {1: clear(seen[:, j]), -1: clear(seen[:, i])}
 
 VIVID, SPAN = 90, .6             # difference between the strongest and weakest of red, green and blue in a drawn line; share of a street it must cover
 
