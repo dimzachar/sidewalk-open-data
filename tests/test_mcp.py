@@ -12,5 +12,5 @@ def test_it_reads_only_the_published_files():
         seen.add(name); code = (WORKER / name).read_text(encoding='utf8')
         todo += re.findall(r'from "\./([\w-]+\.ts)"', code)
         bindings |= set(re.findall(r'\benv\b(?!\s*})(.\w*)', re.sub(r'import .*', '', code)))
-    assert seen == {'mcp.ts', 'open-data.ts', 'geometry.ts', 'limits.ts'}
+    assert seen == {'mcp.ts', 'bad-streets.ts', 'open-data.ts', 'geometry.ts', 'limits.ts'}
     assert bindings == {'.ASSETS', '.ASKS'}       # neither of the databases, and env is never handed on whole

@@ -84,6 +84,7 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 `/mcp` answers questions about the widths for Claude and for other programs. [docs/mcp.md](docs/mcp.md) says how to connect.
 
 - `worker/open-data.ts` reads the published files under `/data/v1/`, `worker/geometry.ts` turns lines into metres and suggests widths, and `worker/mcp.ts` holds the tools. None of them may use the databases, because everybody can ask.
+- `worst_streets` and `bad_streets_near_place` read `/ask/`, which `scripts/build_ask.py` makes from the files of `/worst`, `/school`, `/hospital` and `/stop`. So the server counts nothing itself, and an answer cannot differ from the page it links to. A new town needs nothing there.
 - What a source recorded and what is suggested for drawing stay in separate fields. A suggestion is never data.
 - An area is at most 450 m wide, so that it lies in four map squares. Reading more would not fit in the 10 ms of processor time that a free Worker has.
 - One address may ask 120 times a minute, one question in each request. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but single map squares of the dataset, reports, the nightly jobs and a deploy fail until midnight UTC.

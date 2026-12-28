@@ -1,11 +1,12 @@
 import { env } from "cloudflare:workers";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
+import { matching, option, shown as spotShown } from "./bad-streets.ts";
 import type { Metres } from "./geometry.ts";
 import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
 import { visitorOf } from "./limits.ts";
 import type { Ranking, Stretch, Town, Width } from "./open-data.ts";
-import { readBox, readIndex, readPlaces, readRankings, readStreets, readTiles, tileOf } from "./open-data.ts";
+import { readAsk, readAskIndex, readBox, readIndex, readPlaces, readRankings, readStreets, readTiles, tileOf } from "./open-data.ts";
 
 // A tile is at least 455 m wide in Greece, so such an area lies in four at most. Reading more would not fit in the 10 ms of the free plan.
 const MAX_RADIUS = 225;
@@ -22,6 +23,8 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - No source measures clear passage, so never say that a street is accessible or meets the 1.50 m rule. A sidewalk narrower than 1.5 m in total cannot meet it.
 - part "sidewalk_at_obstacles" is the width left beside single obstacles. Under 1.5 m shows a problem, more proves nothing.
 - narrowest_streets ranks the streets of one town by one kind of width. Never merge its lists, and never compare places between towns: their classes differ.
+- worst_streets and bad_streets_near_place count recorded widths of today only, never planned ones, and say the same as the pages they link to. Give their limits and links too. A street, place or town that they do not have is not known to be good.
+- This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
 - Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so.
 - Street names are in Greek.`;
@@ -35,6 +38,14 @@ const paging = {
 	limit: z.number().int().min(1).max(100).default(30),
 };
 const radius = z.number().min(10).max(MAX_RADIUS).default(150).describe(`Metres, at most ${MAX_RADIUS}`);
+
+const townName = z.string().max(40).describe("The town: its key from list_towns, or its whole name in English or Greek");
+const language = z
+	.enum(["en", "el"])
+	.default("en")
+	.describe("Language of the person who asks: el for Greek. The words of the site and the links come in it. The letter is always in Greek");
+
+const RECORDED = "recorded widths of today. Planned and estimated widths are never counted here";
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const answer = (body: object) => ({ content: [{ type: "text" as const, text: JSON.stringify(body) }] });
@@ -118,6 +129,14 @@ const plain = (text: string) => text.normalize("NFD").replaceAll(/\p{M}/gu, "").
 const called = ({ state, part, kind }: Pick<Ranking, "part" | "state" | "kind">) => `${state} ${part}, ${kind}`;
 const noTown = (town: string, towns: Record<string, Town>) =>
 	refuse(`There is no town "${town}". Known: ${Object.keys(towns).join(", ")}.`);
+/** People say Χανιά or Chania. Only a whole name counts, because Irakleio in Attica is not Heraklion. */
+function keyOf(town: string, towns: Record<string, Town>): string {
+	const wanted = plain(town);
+	const found = Object.keys(towns).find(
+		(key) => key === wanted || plain(towns[key].name.en) === wanted || plain(towns[key].name.el) === wanted,
+	);
+	return found ?? town;
+}
 
 /** Names whose terms keep them apart from the widths are only joined in the answer. */
 async function named(town: string, streets: Ranking["streets"]) {
@@ -133,6 +152,14 @@ async function named(town: string, streets: Ranking["streets"]) {
 		}
 	}
 	return streets.map((street) => ({ ...street, street_name: street.street_name ?? names.get(street.id) ?? null }));
+}
+
+/** What to say of a town that a list leaves out. */
+function without({ widths }: Town) {
+	const today_has = widths.some(({ part, state, kind }) => part === "sidewalk" && state === "existing" && kind !== "estimated");
+	return today_has
+		? { instead: "narrowest_streets and streets_in_area have the sidewalk widths that are recorded for this town." }
+		: { important: "No source here records the sidewalks of this town as they are today. Planned widths do not say what is there." };
 }
 
 function buildServer(): McpServer {
@@ -229,14 +256,15 @@ function buildServer(): McpServer {
 			description:
 				"Widths along one street, by its Greek name. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
 			inputSchema: z.object({
-				town: z.string().max(40).describe("key of the town, from list_towns"),
+				town: townName,
 				name: z.string().min(2).max(80).describe("Name in Greek, for example Αβέρωφ"),
 				part: z.number().int().min(1).default(1).describe("next_part of the answer before, to read on"),
 			}),
 			annotations: readOnly,
 		},
-		async ({ town, name, part }) => {
+		async ({ town: asked, name, part }) => {
 			const { towns } = await readIndex();
+			const town = keyOf(asked, towns);
 			if (!Object.hasOwn(towns, town)) {
 				return noTown(town, towns);
 			}
@@ -289,7 +317,7 @@ function buildServer(): McpServer {
 				"Many towns have classes only, so many streets share a place: say so, and do not call one of them the narrowest. " +
 				"Within a place, the street with more metres that narrow comes first. A missing sidewalk is not ranked but counted in missing_m; unread_m is unknown.",
 			inputSchema: z.object({
-				town: z.string().max(40).describe("key of the town, from list_towns"),
+				town: townName,
 				part: z.enum(["sidewalk", "road", "street"]).default("sidewalk").describe('"street" is the whole width between the building lines'),
 				kind: z
 					.enum(["surveyed", "study", "outline", "city_plan", "proposal"])
@@ -302,8 +330,9 @@ function buildServer(): McpServer {
 			}),
 			annotations: readOnly,
 		},
-		async ({ town, part, kind, offset, limit }) => {
+		async ({ town: asked, part, kind, offset, limit }) => {
 			const { towns } = await readIndex();
+			const town = keyOf(asked, towns);
 			if (!Object.hasOwn(towns, town)) {
 				return noTown(town, towns);
 			}
@@ -339,11 +368,131 @@ function buildServer(): McpServer {
 	);
 
 	server.registerTool(
+		"worst_streets",
+		{
+			title: "The worst streets of a town to walk",
+			description:
+				"The ten streets of a town with the most metres where neither side has a wide enough sidewalk, worst first, with their widths, the source, the limits, and links to the map and to a ready letter to the municipality. " +
+				"The same list as the page /worst/<town>. Use it for questions such as where a town should start. Only towns whose sidewalks were surveyed have a list; for the others it says which do.",
+			inputSchema: z.object({ town: townName, language }),
+			annotations: readOnly,
+		},
+		async ({ town: asked, language: lang }) => {
+			const { towns } = await readIndex();
+			const town = keyOf(asked, towns);
+			if (!Object.hasOwn(towns, town)) {
+				return noTown(town, towns);
+			}
+			const { site, worst: listed } = await readAskIndex();
+			const list = listed.includes(town) ? (await readAsk(town)).worst?.[lang] : undefined;
+			if (!list) {
+				return answer({
+					note:
+						`There is no list of worst streets for ${town}. That is not a finding about its streets. ` +
+						"A list needs a survey of today's sidewalks with at least ten streets of 100 m without a good side.",
+					...without(towns[town]),
+					towns_with_a_list: listed,
+				});
+			}
+			const { sources, rows, limits, name, title, rule, measured } = list;
+			return answer({
+				...(await origin(
+					[{ town }],
+					sources.map((source) => ({ source })),
+				)),
+				page: `${site}${lang === "el" ? "/el" : ""}/worst/${town}`,
+				name,
+				title,
+				rule,
+				measured,
+				widths_are: RECORDED,
+				limits,
+				streets: rows.map((row, at) => ({
+					place: at + 1,
+					street_name: row.name,
+					name_in_latin_letters: row.latin,
+					metres_without_a_good_side: row.bad,
+					of_them_without_any_sidewalk: row.none,
+					widths_there: row.widths,
+					map: `${site}${row.href}`,
+					ready_letter: `${site}${row.href}/write`,
+				})),
+			});
+		},
+	);
+
+	server.registerTool(
+		"bad_streets_near_place",
+		{
+			title: "Bad streets around a school, health service or bus stop",
+			description:
+				"The streets within 150 m of one school, health service or bus stop where neither side has a wide enough sidewalk, with their widths, the source, the limits, and the page with a ready letter to the municipality. " +
+				"Give the name, or part of it, in Greek or in Latin letters as Greek is spelled (Gymnasio, not high school). If several fit, it lists them: ask again with the id. " +
+				"Without a name it lists the places of the town, those with the most such metres first. Of bus stops it has only those where both sides at the stop itself are narrow or missing.",
+			inputSchema: z.object({
+				town: townName,
+				kind: z.enum(["school", "health", "bus_stop"]).describe('"health" is hospitals, health centres, clinics and care homes'),
+				name: z
+					.string()
+					.min(1)
+					.max(120)
+					.optional()
+					.describe("Name or part of it, for example 66ο Γυμνάσιο. A street beside it may be added"),
+				id: z.string().max(30).optional().describe("id of one place, from the list of an answer before"),
+				language,
+				offset: paging.offset,
+				limit: z.number().int().min(1).max(50).default(15),
+			}),
+			annotations: readOnly,
+		},
+		async ({ town: asked, kind, name, id, language: lang, offset, limit }) => {
+			const { towns } = await readIndex();
+			const town = keyOf(asked, towns);
+			if (!Object.hasOwn(towns, town)) {
+				return noTown(town, towns);
+			}
+			const { site, [kind]: covered } = await readAskIndex();
+			const spots = covered.includes(town) ? (await readAsk(town))[kind] : undefined;
+			if (!spots) {
+				return answer({
+					note: `This tool has no ${kind} for ${town}. That is not a finding about its streets.`,
+					...without(towns[town]),
+					towns_with_this_kind: covered,
+				});
+			}
+			const found = matching(spots, name, id);
+			const general = { conditions: [conditions(town, towns[town])], places_credit: spots.credit[lang] };
+			if (found.length === 1 && (name !== undefined || id !== undefined)) {
+				return answer({ ...general, widths_are: RECORDED, ...spotShown(spots, found[0], { site, town, lang }) });
+			}
+			if (found.length === 0) {
+				return answer({
+					note:
+						`No ${kind} here fits. That is not a finding about the streets around it: OpenStreetMap may lack the place or name it differently` +
+						`${kind === "bus_stop" ? ", or the sidewalks at that stop are wide enough or unknown" : ""}. ` +
+						"Try one word of the name, or leave the name out for the whole list. With coordinates, streets_in_area gives the streets around any point.",
+					places_in_the_list: spots.places.length,
+				});
+			}
+			const some = found.slice(offset, offset + limit);
+			return answer({
+				...general,
+				note:
+					"Ask again with an id for the streets, widths, sources and limits. The order follows the metres of street nearby without a good side. " +
+					"More streets nearby make more metres, so it does not say which place is the worst to reach.",
+				...page(found.length, offset, some.length),
+				places: some.map((spot) => option(spot, lang)),
+			});
+		},
+	);
+
+	server.registerTool(
 		"find_places",
 		{
 			title: "Schools, health services and bus stops",
 			description:
-				"Places to use as the middle of streets_in_area. Only Agios Nikolaos and Elounda have them, and the list may not be complete. For other towns find the coordinates elsewhere.",
+				"Places to use as the middle of streets_in_area. Only Agios Nikolaos and Elounda have them, and the list may not be complete. " +
+				"For the schools, health services and bus stops of other towns, and the bad streets around them, use bad_streets_near_place.",
 			inputSchema: z.object({ kind: z.enum(["school", "health", "bus_stop"]).optional(), ...paging }),
 			annotations: readOnly,
 		},
