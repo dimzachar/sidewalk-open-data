@@ -6,7 +6,19 @@ import type { Metres } from "./geometry.ts";
 import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
 import { visitorOf } from "./limits.ts";
 import type { Ranking, Stretch, Town, Width } from "./open-data.ts";
-import { readAsk, readAskIndex, readBox, readIndex, readPlaces, readRankings, readStreets, readTiles, tileOf } from "./open-data.ts";
+import {
+	readAskIndex,
+	readBox,
+	readIndex,
+	readPlaces,
+	readRankings,
+	readSpot,
+	readSpots,
+	readStreets,
+	readTiles,
+	readWorst,
+	tileOf,
+} from "./open-data.ts";
 
 // A tile is at least 455 m wide in Greece, so such an area lies in four at most. Reading more would not fit in the 10 ms of the free plan.
 const MAX_RADIUS = 225;
@@ -384,7 +396,7 @@ function buildServer(): McpServer {
 				return noTown(town, towns);
 			}
 			const { site, worst: listed } = await readAskIndex();
-			const list = listed.includes(town) ? (await readAsk(town)).worst?.[lang] : undefined;
+			const list = listed.includes(town) ? (await readWorst(town))?.[lang] : undefined;
 			if (!list) {
 				return answer({
 					note:
@@ -452,7 +464,7 @@ function buildServer(): McpServer {
 				return noTown(town, towns);
 			}
 			const { site, [kind]: covered } = await readAskIndex();
-			const spots = covered.includes(town) ? (await readAsk(town))[kind] : undefined;
+			const spots = covered.includes(town) ? await readSpots(kind, town) : undefined;
 			if (!spots) {
 				return answer({
 					note: `This tool has no ${kind} for ${town}. That is not a finding about its streets.`,
@@ -463,7 +475,7 @@ function buildServer(): McpServer {
 			const found = matching(spots, name, id);
 			const general = { conditions: [conditions(town, towns[town])], places_credit: spots.credit[lang] };
 			if (found.length === 1 && (name !== undefined || id !== undefined)) {
-				return answer({ ...general, widths_are: RECORDED, ...spotShown(spots, found[0], { site, town, lang }) });
+				return answer({ ...general, widths_are: RECORDED, ...spotShown(spots, await readSpot(spots, found[0]), { site, town, lang }) });
 			}
 			if (found.length === 0) {
 				return answer({
@@ -471,10 +483,10 @@ function buildServer(): McpServer {
 						`Nothing of this kind fits here. That is not a finding about the streets around it: OpenStreetMap may lack the place or name it differently` +
 						`${kind === "bus_stop" ? ", or the sidewalks at that stop are wide enough or unknown" : ""}. ` +
 						"Try one word of the name, or leave the name out for the whole list. With coordinates, streets_in_area gives the streets around any point.",
-					places_in_the_list: spots.places.length,
+					places_in_the_list: spots.lines.length,
 				});
 			}
-			const some = found.slice(offset, offset + limit);
+			const some = await Promise.all(found.slice(offset, offset + limit).map((at) => readSpot(spots, at)));
 			return answer({
 				...general,
 				note:
