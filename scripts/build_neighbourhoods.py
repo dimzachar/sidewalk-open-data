@@ -7,7 +7,8 @@ Left out: a name without Greek letters, which repeats a Greek one, a town's own 
 So is "Συνοικία Παγκρατίου" (quarter of Pagrati) beside Παγκράτι.
 
 Each one is [name, English name or "", 1 for a suburb, town in "places" as a number, longitude, latitude, the districts within AROUND m
-when there are several, for site/features/around-here.js], the largest kinds first. Everybody gets the same file, so what is typed is never sent.
+when there are several, for site/features/around-here.js, and the municipality {el, en} where that is not the town's own], the largest kinds first.
+Those last ones (data/neighbourhoods_next_town.json, see fetch_next_towns.py) are found and lead to the map, but get no figure: the streets on their own side of the boundary are not measured here. Everybody gets the same file, so what is typed is never sent.
 """
 import csv, json, re
 from shapely import STRtree
@@ -47,7 +48,8 @@ def find(data, towns, texts):
 
 def build(data, out, towns, texts):
     places, rows = {}, []
+    with open(f'{data}/neighbourhoods_next_town.json', encoding='utf8') as f: border = json.load(f)['towns']
     for r, name, town, part, near in find(data, towns, texts):
-        rows.append([name, r['name_en'], int(r['kind'] == 'suburb'), places.setdefault((town, part) if part else (town,), len(places)), float(r['lon']), float(r['lat']), *([near] if len(near) > 1 else [])])
+        rows.append([name, r['name_en'], int(r['kind'] == 'suburb'), places.setdefault((town, part) if part else (town,), len(places)), float(r['lon']), float(r['lat']), *([near] if len(near) > 1 or r['osm'] in border.get(town, ()) else []), *([border[town][r['osm']]] if r['osm'] in border.get(town, ()) else [])])
     with open(f'{out}/neighbourhoods.json', 'w', encoding='utf8') as f:
         json.dump({'places': list(places), 'named': rows}, f, ensure_ascii=False, separators=(',', ':'))

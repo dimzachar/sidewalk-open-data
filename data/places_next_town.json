@@ -76,5 +76,18 @@
  "way/913208004": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
  "way/913304271": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
  "way/972583852": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"}
+},
+"dafni-ymittos": {
+ "node/12012956639": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "node/12471531528": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "node/12570779401": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "way/105079123": {"el": "Δήμος Αθηναίων", "en": "Municipality of Athens"},
+ "way/105079132": {"el": "Δήμος Αθηναίων", "en": "Municipality of Athens"},
+ "way/126975177": {"el": "Δήμος Αθηναίων", "en": "Municipality of Athens"},
+ "way/130122137": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "way/547460900": {"el": "Δήμος Νέας Σμύρνης", "en": "Municipality of Nea Smyrni"}
+},
+"kalamaria": {
+ "node/2273887678": {"el": "Δήμος Θεσσαλονίκης", "en": "Municipality of Thessaloniki"}
 }
 }}

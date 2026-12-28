@@ -8,7 +8,7 @@ from shapely.geometry import LineString, Point
 import build_neighbourhoods
 from conftest import choose
 from test_brief import TOWNS, streets, widest
-from test_map import english, ready
+from test_map import TEXT, english, ready
 from test_neighbourhoods import AREAS
 
 ROOT = Path(__file__).parent.parent
@@ -54,6 +54,15 @@ def test_the_districts_that_the_circle_reaches_are_counted_too():
 def test_no_share_where_too_little_is_read(visit):
     a = area('Άνω Πόλη', 'thessaloniki'); every, read, *_ = around(a, 1.5); assert read < every / 2
     text = fold(ready(visit(town=address(a)), False)); assert 'Too little is measured' in text and '%' not in text and 'Known: ' in text
+
+@pytest.mark.parametrize('name, town, at', [('Λαμπρινή', 'athens', 'Δήμος Γαλατσίου'), ('Χαραυγή', 'dafni-ymittos', 'Δήμος Αγίου Δημητρίου')])
+def test_no_share_for_a_place_in_the_next_municipality(visit, name, town, at):
+    a = area(name, town); every, read, *_ = around(a, 1.0 if town == 'athens' else 1.5); assert read >= 1 and read > every / 2      # enough on the town's own side, and still only a part of the circle
+    page = ready(visit(390, 844, locale='el-GR', town=address(a)), False); text = fold(page); assert at in text and '%' not in text and not english(page) and not page.problems
+    said = json.loads((ROOT / f'_site/pictures/{town}/areas.json').read_text(encoding='utf8'))[f"{a['at'][0]},{a['at'][1]}"]; assert set(said) == {'slug'} and (ROOT / f"_site/{town}/{said['slug']}.html").exists() and not (ROOT / f"_site/duel/{town}/{said['slug']}.html").exists()
+    code = f"{town},n,{a['at'][0]},{a['at'][1]}"; page.goto(f'{page.site}duel#a={code}'); page.locator('.pick input').wait_for(); assert page.evaluate('async c => Duel.barred(await Duel.read(c))', code) == 'few'
+    other = area('Κυψέλη', 'athens'); page.goto('about:blank'); page.goto(f"{page.site}homes#a={code}&b=athens,n,{other['at'][0]},{other['at'][1]}"); page.locator('main:visible .row').first.wait_for()
+    assert TEXT['homes.why.few']['el'].split('{')[0] in page.inner_text('main:visible') and not page.problems
 
 def test_it_is_there_only_for_a_neighbourhood_and_needs_no_press(visit):
     page = ready(visit(town='athens-2'), False); assert page.locator(FOLD).evaluate('e => e.hidden')

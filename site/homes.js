@@ -60,6 +60,8 @@ const Homes = (() => {
     }
     return { ...sum, enough: sum.read >= SURE && sum.read >= HALF * sum.all, share: (100 * sum.bad) / sum.read };
   }
+  /** The same around a place, which is not enough where it lies in the next municipality: beyond the boundary nothing is measured. */
+  function around(t, o, limit) { const s = count(t, o.at, limit); return { ...s, enough: s.enough && !o.next }; }
   /** Whether the classes of a whole town split at a limit. */
   function splits(t, limit) {
     const says = states(t, limit); let read = 0, open = 0;
@@ -135,7 +137,7 @@ const Homes = (() => {
     return { town: t.town, kind: 's', name, part, points, long, nth, at: points[nth] };
   };
   async function take(o) {
-    if (o.area) return { town: o.town, kind: 'n', name: o.area, en: o.en, part: +o.part || 0, at: o.at };
+    if (o.area) return { town: o.town, kind: 'n', name: o.area, en: o.en, part: +o.part || 0, at: o.at, next: o.next };
     return street(await load(o.town), o.street, +o.part || 0);
   }
   const code = o => [o.town, o.kind, o.at[1], o.at[0]].join();
@@ -188,8 +190,8 @@ const Homes = (() => {
 
   /** Everything that is known about the two homes: what the page shows, in figures. */
   async function compare(two) {
-    const t = await Promise.all(two.map(o => load(o.town))), own = two.map((o, i) => count(t[i], o.at, t[i].limit)), same = together(t, own);
-    const limits = t.map(x => same.limit || x.limit), sums = two.map((o, i) => (limits[i] === t[i].limit ? own[i] : count(t[i], o.at, limits[i])));
+    const t = await Promise.all(two.map(o => load(o.town))), own = two.map((o, i) => around(t[i], o, t[i].limit)), same = together(t, own);
+    const limits = t.map(x => same.limit || x.limit), sums = two.map((o, i) => (limits[i] === t[i].limit ? own[i] : around(t[i], o, limits[i])));
     const nets = two.map((o, i) => network(t[i], o.at, limits[i]));
     return { t, two, same, limits, sums, steps: two.map((o, i) => steps(t[i], o.at)), found: KINDS.map((_, k) => two.map((o, i) => nearest(t[i], nets[i], o.at, k))) };
   }

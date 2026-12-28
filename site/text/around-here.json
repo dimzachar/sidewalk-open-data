@@ -26,6 +26,9 @@
  "around-here.few": {
   "en": "Too little is measured here to give a share.",
   "el": "Έχουν μετρηθεί πολύ λίγα εδώ για να δοθεί ποσοστό."},
+ "around-here.next": {
+  "en": "{name} is in the {at}. Only the streets on this town’s side are on the map, so there is no share.",
+  "el": "{name}: ανήκει στον γειτονικό δήμο ({at}). Στον χάρτη υπάρχουν μόνο οι δρόμοι από τη μεριά αυτής της πόλης, γι’ αυτό δεν δίνεται ποσοστό."},
  "around-here.known": {
   "en": "Known: {read} of {all} km of streets. Each side counts as half its street’s length.",
   "el": "Γνωστά: {read} από {all} χλμ. δρόμων. Κάθε πλευρά μετρά για το μισό μήκος του δρόμου."},

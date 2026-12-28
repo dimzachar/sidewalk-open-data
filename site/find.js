@@ -24,7 +24,7 @@ const Find = (() => {
 
   const KIND = ['παροδοσ', 'πλατεια']; // a side street or a square: says nothing about whose name it has
 
-  const areaOf = ({ places }, [area, en, big, i, lon, lat, near = []]) => ({ area, en, big, near, town: places[i][0], part: places[i][1], at: [lon, lat] });
+  const areaOf = ({ places }, [area, en, big, i, lon, lat, near = [], next]) => ({ area, en, big, near, next, town: places[i][0], part: places[i][1], at: [lon, lat] });
   const MOVED = 300; // metres: OpenStreetMap may move the point of a neighbourhood a little after somebody has copied its address
   /** The end of a neighbourhood's address, and the neighbourhood of the town that such an address means, or null. file is neighbourhoods.json. */
   const areaEnd = o => `/area/${o.at[1]},${o.at[0]}`;
