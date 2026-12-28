@@ -101,6 +101,7 @@ def test_a_visitor_compares_two_routes(visit):
     choose(page, 'elounda')
     assert out.is_hidden() and page.input_value('#wk-from') == ''
     left = sum(f['properties']['settlement'] == 'elounda' for f in FOOTPATHS)     # only the town's own footpaths stay drawn
+    page.wait_for_function("document.querySelectorAll('.wk-osm').length")      # they are fetched after the town is there
     assert page.locator('.wk-line').count() == page.locator('.wk-osm').count() == left
     assert not page.problems
 

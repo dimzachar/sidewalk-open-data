@@ -86,6 +86,16 @@ def test_nothing_is_said_where_nothing_is_marked_and_no_other_town_asks_for_it(v
 def letter(page):
     page.click(f'{BOX} > summary'); page.wait_for_selector('#ask-body'); return page.input_value('#ask-body')
 
+def test_the_map_does_not_wait_for_the_script_after_the_streets(visit):
+    """Fetched only once the streets were there, it held up the map of Chania by a round trip to the server, 0.2 s on a phone."""
+    page = visit(town=''); held = []; page.goto('about:blank'); page.route('**/chania.json', held.append)
+    with page.expect_response('**/spots.js'): page.goto(page.site + '#chania')
+    assert held; held[0].continue_(); ready(page, False); assert page.evaluate('!!self.Spots') and not page.problems
+
+def test_a_town_has_the_text_that_brings_the_script_exactly_when_it_has_marks():
+    marked = {t for t in town_files.towns(ROOT / 'data') if (f := ROOT / f'data/{t}.csv').exists() and 'survey_marks_left' in f.open(encoding='utf8').readline()}
+    assert marked == {k.split('.')[2] for k in TEXT if k.startswith('way.between.')} and 'chania' in marked
+
 @pytest.mark.parametrize('narrow', [True, False])
 def test_the_letter_names_every_kind_with_its_place(visit, narrow):
     page = visit(town='chania'); ready(page, False)
