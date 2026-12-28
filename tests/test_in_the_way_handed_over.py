@@ -50,7 +50,7 @@ def test_the_letter_names_it_for_the_streets_that_it_already_has(visit, kind):
     page = visit(390, 844, town=''); page.goto(f"{page.site}{kind}#athens/{x['at'][0]},{x['at'][1]}"); page.locator('.pic img').wait_for(); english = page.locator('main:visible .english').text_content()
     for lang, letter, m in (('el', page.input_value('#body'), 'μ.'), ('en', english, 'm')):
         some = [r for r in x['streets'][:8] if len(r) > 5]; head, tail = letter.split(TEXT['school.marked_where'][lang]); lines = re.findall(rf'^- .* \((\d+) {re.escape(m)}\): (.*)$', tail, re.M)
-        assert [(int(n), said.split(', ')) for n, said in lines] == [(r[5], [TEXT[f'way.{k}.athens'][lang] for k in r[6]]) for r in some]
+        assert [(int(n), said) for n, said in lines] == [(r[5], ', '.join(TEXT[f'way.{k}.athens'][lang] for k in r[6])) for r in some]
         said = TEXT['school.marked'][lang].replace('{year}', '2022').replace('{n}', str(sum(r[5] for r in some))).replace('{near}', '150').replace('{source}', t['marks']['source'][lang]); assert said in head
         assert head.count('\n- ') == 8 and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', letter)
     assert not page.problems

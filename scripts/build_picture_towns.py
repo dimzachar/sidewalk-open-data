@@ -1,6 +1,6 @@
 """Build the towns whose widths come from a map in a mobility plan that is a picture: Rafina, Acharnes centre,
-Elefsina, Chaidari, Chalkida, Kos, Agioi Anargyroi-Kamatero, Elliniko-Argyroupoli, Rethymno, and for roads only Argos, Myrina on Lemnos and Mykonos. Ilioupoli has
-sidewalks only.
+Elefsina, Chaidari, Chalkida, Kos, Agioi Anargyroi-Kamatero, Elliniko-Argyroupoli, Rethymno, Ilioupoli, and for roads only Argos,
+Myrina on Lemnos and Mykonos.
 
 The maps lie on top of OpenStreetMap and draw one line per side of a street, coloured by width class. A map of road widths draws one line
 along the middle of each street, and has "within", half the width of that line in metres. read_sides.py places each
@@ -17,7 +17,9 @@ pressed together by 7% in the study. Rethymno's sidewalks and Lemnos are drawn i
 "ground" is False for a map on an aerial photo. "kinds" names the kinds of street that the map can show.
 "pale" are colours for reading only: so near the ground that they would spoil the placing.
 "fill" is the colour in which OpenStreetMap paints a main road, where it could pass for a pale legend colour. It is painted white before reading.
-"unclear" are stretches, with the side (1 left, -1 right), whose colour belongs to another street when looked at by eye. They stay blank.
+"legend" is for thin road lines on an aerial photo, where red looks brown: the true colours of the legend, "wide" how wide the lines are drawn and "near" how far
+around a street the picture is compared, in metres. single() then draws every possible answer. A colour without a class is no width: steps, pedestrian streets, black borders.
+"unclear" are stretches, with the side (1 left, -1 right, 0 the road), whose colour belongs to another street when looked at by eye. They stay blank.
 "pool" is for a map whose pixels are larger than a road: a stretch is then read together with the rest of its street that near, in metres.
 "area" is the outline, in pixels, of the only part of the picture that has widths.
 """
@@ -40,6 +42,10 @@ AGAN_AREA = [(22, 185), (55, 150), (100, 143), (195, 188), (290, 203), (418, 118
              (1035, 442), (1026, 518), (1148, 570), (1146, 660), (1125, 725), (1142, 765), (1135, 870), (1090, 945), (1050, 1000), (1027, 1100), (990, 1170), (960, 1260), (905, 1345), (858, 1443), (815, 1445),
              (805, 1480), (815, 1530), (780, 1620), (730, 1580), (627, 1515), (645, 1430), (640, 1390), (675, 1270), (678, 1197), (755, 1133), (752, 1075), (850, 1090), (1015, 710), (922, 675), (920, 625),
              (808, 603), (735, 640), (732, 695), (685, 692), (678, 722), (605, 725), (490, 715), (395, 665), (290, 612), (255, 642), (195, 588), (140, 580)]
+# roads of Ilioupoli looked at by eye: the black border, a printed name or the end of another street was read there
+ILIOUPOLI = '''211274800-2 5838913-0 23214787-0 24891730-3 31792001-0 32124059-5 32124067-5 173055935-4 174620238-4 174631872-0 174928725-0 175209464-0 211274800-0 220116928-2 259622108-1 279875914-0 279875914-2
+             327215521-0 327215521-2 327215521-3 327246058-1 436003444-0 436003445-0 447570219-4 447570221-0 655984583-0 658272235-0 658284489-1 659594351-0 660050430-2 672650995-7 736460859-0
+             837732934-0 889310253-0 915150909-0 975497641-0 976144646-0 1225416003-0 1268571760-2 1342656976-1 1342657064-1'''.split()
 WALKERS = 'pedestrian street'                                          # a colour that is no width: the whole street is for walking
 TOWNS = {
     'rafina': dict(prefix='raf', date='2021-09', maps=[dict(
@@ -106,7 +112,13 @@ TOWNS = {
         url='https://drive.google.com/uc?export=download&id=1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs', page=5, width=516, box=(23.73, 37.912, 23.79, 37.955), ground=False,
         start=[[5.36085, .00055], [-.00016, 5.35212], [476964.317, 4200033.056]],
         colours=[('≤0.6', (210, 25, 35)), ('0.65-1.5', (250, 190, 30)), ('0.65-1.5', (255, 225, 110)), ('1.55-2.0', (70, 155, 35)), ('2.05-3.7', (85, 185, 225)), ('≥3.7', (40, 30, 190))],
-        window=(3, 12), block=130, reach=14, skip=[(385, 390, 516, 510), (0, 680, 516, 711)])])}
+        window=(3, 12), block=130, reach=14, skip=[(385, 390, 516, 510), (0, 680, 516, 711)]),
+        dict(url='https://drive.google.com/uc?export=download&id=1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs', page=4, width=522, box=(23.73, 37.912, 23.79, 37.955), ground=False,
+             start=[[5.33736, .00046], [-.00139, 5.32828], [476954.764, 4200012.704]],
+             colours=[('3.5-7.0', (35, 85, 215)), ('≥7.0', (225, 25, 40)), ('3.25-6.5', (125, 85, 75)), ('≥6.5', (70, 230, 230))],
+             legend=[('3.5-7.0', (0, 92, 230)), ('≥7.0', (255, 0, 0)), ('3.25-6.5', (137, 90, 68)), ('≥6.5', (0, 255, 255)), (None, (255, 170, 0)), (None, (205, 115, 20)), (None, (168, 205, 100)), (None, (165, 0, 230)), (None, (0, 0, 0))],
+             within=3, wide=7, near=5, kinds=('primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street'), block=130, reach=14, skip=[(415, 305, 522, 570), (0, 655, 522, 697), (0, 0, 11, 697), (514, 0, 522, 697), (0, 0, 522, 7)],
+             unclear=dict.fromkeys(ILIOUPOLI, 0))])}
 SHORT = 15      # metres: too little of a shorter stretch is left between two junctions to compare drawings
 EDGE = 6        # pixels that a street may reach over the outline of the part with widths
 CLOSE = 60      # metres: a street that nothing was read on is listed as unknown when streets that were read lie all around it
@@ -171,7 +183,12 @@ def read(town, t, m, folder):
     def one(readings):
         k = read_sides.settle([None if r is None else first[names[r]] for r in readings])
         return None if k is None else names[k]
-    if 'within' in m:
+    if 'legend' in m:
+        drawn = [i for i in inside if lines[i].length >= SHORT]; kinds, paints = zip(*m['legend'])
+        answers = dict(zip(drawn, read_sides.single(rgb, paints, A, [lines[i] for i in drawn], m['wide'], m['near'], stored)))
+        unclear = {i for i in inside if f'{S[i][0]}-{S[i][3]}' in m.get('unclear', {})}
+        found = {i: {0: None if answers.get(i) is None or i in unclear else kinds[answers[i]]} for i in inside}
+    elif 'within' in m:
         got = {i: read_sides.middle(rgb, colours, A, lines[i], m['within'], m.get('end', 8.0), m.get('share', .5)) for i in inside}
         beside = lambda i: [j for j in tree.query(lines[i].buffer(m['pool']), 'intersects') if j in got and S[j][0] == S[i][0]] if 'pool' in m else [i]
         found = {i: {0: one([r for j in beside(i) for r in got[j]])} for i in inside}

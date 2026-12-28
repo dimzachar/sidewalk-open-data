@@ -147,7 +147,7 @@ function doubt(l, { p, part, parts, hinders, told, sources, planned, url, presse
     ...(planned ? [t('ask-town.plan', { w: [...new Set([planned.least, planned.most].map(metres))].join('–') }), t('ask-town.plan_source', { source: `${planned.source[l === 'el' ? 'title_el' : 'title']}, ${planned.source.url}` })] : []), '',
     ...(pressed[l] ? [pressed[l], ''] : []),
     t('ask-town.map', { url }), '',
-    t(hinder.length || more.length ? 'ask-town.ask_marked' : 'ask-town.ask_unknown'), '', t('ask-town.bye'),
+    t(more.length ? 'ask-town.ask_state' : hinder.length ? 'ask-town.ask_marked' : 'ask-town.ask_unknown'), '', t('ask-town.bye'),
   ];
   return { subject: t('ask-town.subject', { street, town }), body: body.join('\n').replace(/\n{3,}/g, '\n\n') };
 }

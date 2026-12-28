@@ -30,7 +30,7 @@ def test_every_place_of_the_list_is_there_and_no_town_whose_terms_forbid_it():
 
 def test_the_link_of_every_place_shows_its_own_name_and_picture():
     for town, t in KNOWN.items():
-        there = {'-'.join(map(str, x['at'])): x for x in t['places'] if x['streets']}; assert {f.stem for f in (SITE / 'hospital' / town).glob('*.html')} == set(there)
+        there = {'-'.join(map(str, x['at'])): x for x in t['places'] if x['streets']}; assert {f.stem for f in (SITE / 'hospital' / town).glob('*.html')} == set(there) | {'-'.join(map(str, p)) for x in there.values() for p in x.get('was', [])}
         for path, x in there.items():
             page = html.unescape((SITE / f'hospital/{town}/{path}.html').read_text(encoding='utf8')); picture = SITE / f'pictures/hospital/{town}/{path}.png'
             assert (x['name'] or TEXT['health.unnamed']['el']) in page and f"{x['metres'][0]} μ. {WORDS['say']['el'].split(' {')[0]}"[:20] in page and f"location.replace('/hospital#{town}/{path.replace('-', ',')}')" in page, (town, path)

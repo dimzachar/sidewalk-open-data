@@ -326,7 +326,7 @@ const Walk = (() => {
       const small = t => t[0].toLowerCase() + t.slice(1);
       const widths = legend?.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([c, k]) => [k, c, () => T('route.sidewalk', { w: small(T('key.walk.'+k)) })]).reverse();
       const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
-      return { ...made, read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, ...c]) => ({ name, c, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
+      return { ...made, read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, lon, lat, was = []]) => ({ name, c: [lon, lat], was, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
     }
 
     function pick(which) {
@@ -338,7 +338,7 @@ const Walk = (() => {
     /** The walk to a school that a visitor chose on the page /schools, or is about to choose here. Only the start is missing. */
     function toSchool(point) {
       toOne = true, nearby();
-      const c = point.split(',').map(Number).reverse(), s = point && net().schools.find(o => apart(o.c, c, net().scale) < 5);
+      const c = point.split(',').map(Number).reverse(), s = point && net().schools.find(o => [o.c, ...o.was].some(p => apart(p, c, net().scale) < 5));
       if (s) meets(s), set('to', s.c, s), map.setView([s.c[1], s.c[0]], 16, { animate: false });
       pick('from'), say('route.school_start');
       $('walk').querySelector('.f').scrollIntoView(); // the fields matter here, not the lines above them

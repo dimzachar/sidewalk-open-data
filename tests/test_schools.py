@@ -2,7 +2,8 @@
 import json, re
 from pathlib import Path
 import pytest
-import build_schools as B, town_files
+from shapely.geometry import Point, Polygon
+import build_health, build_school, build_schools as B, near_ramps, town_files
 from test_stops import at, street
 
 ROOT = Path(__file__).parent.parent
@@ -41,6 +42,29 @@ def test_two_schools_at_one_point_are_one_place():
     for page in ('school', 'hospital', 'stop'):
         for f in (ROOT / '_site' / page).glob('*.json'):
             found = [tuple(s['at']) for s in json.loads(f.read_text(encoding='utf8'))['places']]; assert len(found) == len(set(found)), f
+
+def test_a_school_drawn_in_several_pieces_is_one_place_with_all_its_grounds():
+    """OpenStreetMap has the 10th primary school of Chania as three yards. Another school between them, and one of the same name further away, stay apart."""
+    yard = lambda x, name, osm: {'kind': 'school', 'name': name, 'osm': osm, 'xy': at(x + 10, 20), 'outline': [at(x, 10), at(x + 20, 10), at(x + 20, 30), at(x, 30), at(x, 10)]}
+    pieces = [yard(110, '10ο  ΔΗΜΟΤΙΚΟ', 'way/2'), yard(0, '10ο Δημοτικό', 'way/1'), yard(55, '11ο Δημοτικό', 'way/3'), yard(400, '10ο Δημοτικό', 'way/4')]
+    (one, ground), (other, _), (far, _) = sorted(near_ramps.sites(pieces, 'school'), key=lambda s: s[0]['xy']); assert (one['xy'], one['was'], sorted(one['osm'])) == (at(10, 20), [at(120, 20)], ['way/1', 'way/2'])
+    assert ground.geom_type == 'MultiPolygon' and ground.area == pytest.approx(800, rel=.02) and Polygon(near_ramps.ring(ground)).buffer(.01).area == pytest.approx(800, rel=.02), 'the way between two pieces takes no room'
+    assert 'was' not in other and 'was' not in far
+    found = build_school.town_schools([front()], [pieces[0], pieces[1]])['places']; assert len(found) == 1 and found[0]['was'] == [at(120, 20)] and len(found[0]['ground']) > 16
+
+def test_a_health_service_is_there_once_under_a_longer_name_or_in_capitals():
+    place = lambda x, name: {'kind': 'health', 'name': name, 'osm': f'node/{x}', 'xy': at(x, 20)}
+    kept = build_health.services([place(0, 'Βιοϊατρική - Κέντρο'), place(2, 'Βιοιατρική'), place(60, 'Βιοιατρική'), place(150, 'ΒΙΟΪΑΤΡΙΚΗ')]); assert [p['xy'] for p in kept] == [at(0, 20), at(60, 20)] and kept[0]['was'] == [at(2, 20)] and kept[1]['was'] == [at(150, 20)]
+
+def test_no_name_is_listed_twice_for_one_place():
+    """On all the pages of one place, and the points that a joined one had before lead to it only."""
+    for page in ('school', 'hospital'):
+        for f in (ROOT / '_site' / page).glob('*.json'):
+            places = json.loads(f.read_text(encoding='utf8'))['places']; points = [tuple(p) for s in places for p in (s['at'], *s.get('was', []))]; assert len(points) == len(set(points)), f
+            for i, a in enumerate(places):
+                for b in places[:i]:
+                    same = {near_ramps.same_name(n) for n in (a['name'] or '').split(', ')} & {near_ramps.same_name(n) for n in (b['name'] or '').split(', ')} - {''}
+                    assert not same or near_ramps.metres(Point(a['at'][::-1])).distance(near_ramps.metres(Point(b['at'][::-1]))) > near_ramps.SAME, (f.name, same)
 
 def test_no_listed_school_has_a_wide_side_in_the_towns_own_columns():
     """Read again from the dataset, not through the open dataset."""

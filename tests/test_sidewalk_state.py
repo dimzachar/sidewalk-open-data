@@ -83,7 +83,7 @@ def test_a_street_with_wide_sidewalks_gets_a_letter_for_its_condition(visit):
     p = stretch(page, 'dafni-ymittos', lambda p: all((width(p, d) or 0) >= 2 for d in ('left', 'right')) and state(p, 'left') == 'fair' and parked(p, 'left'), once=True); text = letter(page); metres, n, all_ = told([p])
     for c, m in metres.items(): assert re.search(rf"^- {TEXT[f'condition.{c}']['el']}: (\d+) μ\.$", text, re.M) and abs(int(re.search(rf"^- {TEXT[f'condition.{c}']['el']}: (\d+)", text, re.M)[1]) - m) <= 1
     assert f"- {TEXT['ask-town.state_parked']['el'].format(n=n)}\n" in text and TEXT['ask-town.state_counted']['el'] in text and 'SBAK_DafnisYmittou' in text and TEXT['ask-town.trouble']['el'] in text
-    assert TEXT['ask-town.ask_marked']['el'] in text and 'χωρίς πεζοδρόμιο:' not in text and not page.problems
+    assert TEXT['ask-town.ask_state']['el'] in text and 'χωρίς πεζοδρόμιο:' not in text and not page.problems
 
 def test_the_letter_about_a_long_street_adds_up_and_names_five_parts(visit):
     page = visit(town='dafni-ymittos', locale='en-GB'); ready(page, False); name = 'Κερασούντος'; stretch(page, 'dafni-ymittos', lambda p: p['street_name'] == name)

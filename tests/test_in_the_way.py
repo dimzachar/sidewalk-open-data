@@ -44,6 +44,11 @@ def test_the_shares_are_those_of_the_surveys_own_files():
             for k in kinds(p, d): km[k] += p['length_m']
     for k, share in (('poles', .464), ('damage', .396), ('trees', .284), ('levels', .227), ('utility_boxes', .135)): assert abs(km[k] / read - share) < .1, k
 
+def test_the_names_say_no_less_than_the_legend_of_the_survey():
+    """Its A_2109 is also bollards, its A_21014 only the lack of a suitable ramp, and its A_2112 every stop of public transport."""
+    for k, words in {'poles': ('bollards', 'κολωνάκια'), 'levels': ('suitable ramp', 'κατάλληλη ράμπα'), 'stops': ('public transport', 'ΜΜΜ')}.items():
+        for lang, word in zip(('en', 'el'), words): assert word in TEXT[f'way.{k}.athens'][lang]
+
 @pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
 def test_the_card_names_it_for_each_side_with_what_is_not_known(visit, lang, locale):
     page = visit(390, 844, town='athens-1', locale=locale); ready(page, False)
@@ -69,7 +74,7 @@ def letter(page):
 def test_a_street_with_wide_sidewalks_gets_a_letter_that_names_what_is_in_the_way(visit):
     page = visit(town='athens-1'); ready(page, False)
     p = stretch(page, '1', lambda p: p['street_name'] in ONCE and wide(p) and kinds(p, 'left') and kinds(p, 'right'))
-    text = letter(page); m = 2 * p['length_m']
+    text = letter(page); m = 2 * p['length_m']; assert 'μετακινηθούν' not in text      # a building or a row of trees is not moved
     assert abs(int(re.search(r'ισχύει για (\d+) μ\.', text)[1]) - m) <= 1 and 'https://walkable.cityofathens.gr/' in text and '2022' in text
     for d in SIDES: assert f"{TEXT['walk.' + p[d + '_side_is']]['el']}: {', '.join(TEXT[f'way.{k}.athens']['el'] for k in kinds(p, d))}" in text
     assert 'ούτε πόσο πλάτος μένει εκεί' in text and TEXT['ask-town.ask_marked']['el'] in text and TEXT['ask-town.trouble']['el'] in text
@@ -88,6 +93,8 @@ def test_a_long_street_says_at_which_block_each_is(visit):
     page = visit(town='athens-6', locale='el-GR'); ready(page, False); stretch(page, '6', lambda p: p['street_name'] == 'Αχαρνών' and kinds(p, 'left')); text = letter(page)
     rows = re.findall(r'^- (.+) \((\d+) μ\.\): .*(?:' + '|'.join(TEXT[f'way.{k}.athens']['el'] for k in KINDS) + ')', text, re.M); all = [p for p in ROWS if p['street_name'] == 'Αχαρνών' and p['district'] == '6']
     total = sum(p['length_m'] for p in all for d in SIDES if kinds(p, d)); said = int(re.search(r'ισχύει για (\d+) μ\.', text)[1])
+    # the five are chosen by the metres of both sides, and the figure beside each is its length: the letter says both, and that the sum is of the whole street
+    assert 'Σε όλο τον δρόμο αυτό ισχύει' in text and 'και στις δύο πλευρές. Στην παρένθεση είναι το μήκος' in text
     assert len(rows) == 5 and max(int(m) for _, m in rows) < 520 and 0 < said <= total + 1 and TEXT['ask-town.marked_worst']['el'] in text and not page.problems
 
 def hindered(p, need):
