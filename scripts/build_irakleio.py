@@ -18,6 +18,8 @@ side is named only where both sidewalks are the same.
 survey_road_width_m                  the road from kerb to kerb; blank where an island divides it, because the figure then includes the island
 survey_sidewalk_left/right_min/max_m both sidewalks have this width; 0 means that there is none
 survey_sidewalk_narrower_m, _wider_m the two sidewalks, where they differ
+survey_sidewalk_*_condition          good, worn, or good_obstacles (good, with obstacles), as the table rates the same sidewalk. The narrower and the wider one have their own.
+                                     Where both have the same width but not the same condition, it is blank, because no side can be named
 survey_page                          PDF page of the row
 """
 import collections, json, os, subprocess, sys
@@ -44,6 +46,12 @@ def width(s):
     """A sidewalk in the table: a dash is no sidewalk, as the 0 on the drawing shows. An empty cell or two figures stay unknown."""
     return 0. if s == '-' else figure(s)
 
+STATE = {'Κ': 'good', 'Φ': 'worn', 'ΚΕ': 'good_obstacles'}      # from the key under the table: Κ good, Φ worn, Ε with obstacles
+
+def state(s, w):
+    """The condition of a sidewalk that is w wide. The table types Κ and Ε in Latin letters too. A letter that its key does not have stays unknown."""
+    return STATE.get(s.replace('K', 'Κ').replace('E', 'Ε')) if w else None
+
 def sections(folder):
     """The rows of annex II. The first row of a section has its streets and the left sidewalk, the second the right one."""
     kept = os.path.join(folder, 'table.json')
@@ -54,8 +62,8 @@ def sections(folder):
     out = []
     for r in json.load(open(kept, encoding='utf8')):
         if r[13] not in ('ΑΡ.', 'ΔΕΞ.'): continue
-        if r[1]: out.append(dict(page=r[0], street=r[1], start=r[2], end=r[3], road=figure(r[7]), island=figure(r[8]), walks={}))
-        out[-1]['walks'][r[13]] = width(r[14])
+        if r[1]: out.append(dict(page=r[0], street=r[1], start=r[2], end=r[3], road=figure(r[7]), island=figure(r[8]), walks={}, states={}))
+        out[-1]['walks'][r[13]] = width(r[14]); out[-1]['states'][r[13]] = state(r[15], width(r[14]))
     return out
 
 def spot(x, y): return tuple(a * x - b * y + c for a, b, c in MAP)
@@ -126,11 +134,15 @@ def main(cache, data):
         if any(used[frozenset(e)] > 1 for e in zip(nd, nd[1:])): why['overlap'] += 1; continue
         way = collections.Counter(w).most_common(1)[0][0]; tags, date, _ = ways[way]; line = town.line(nd)
         l, r = (s['walks'].get(k) for k in ('ΑΡ.', 'ΔΕΞ.')); same, two = l if l == r else None, sorted((l, r)) if None not in (l, r) and l != r else (None, None)
+        (lc, rc), (nc, wc) = (s['states'].get(k) for k in ('ΑΡ.', 'ΔΕΞ.')), (None, None)
+        if two[0] is not None: nc, wc = (lc, rc) if l < r else (rc, lc)
+        one = lc if same and lc == rc else None
         features.append(ml.feature(dict(
             id=f"ira-{s['page']}-{every.index(s)}", settlement='irakleio', osm_way=way, street_name=tags.get('name'), road_class=tags['highway'].removesuffix('_link'), length_m=round(line.length, 1),
             left_side_is=ml.side(line, 1), right_side_is=ml.side(line, -1), survey_date=DATE, survey_page=s['page'], survey_road_width_m=None if s['island'] else s['road'],
             survey_sidewalk_left_min_m=same, survey_sidewalk_left_max_m=same, survey_sidewalk_right_min_m=same, survey_sidewalk_right_max_m=same,
-            survey_sidewalk_narrower_m=two[0], survey_sidewalk_wider_m=two[1], clear_passage_m=None, osm_last_edit=date, best_evidence='survey', confidence='medium'), line))
+            survey_sidewalk_narrower_m=two[0], survey_sidewalk_wider_m=two[1], survey_sidewalk_left_condition=one, survey_sidewalk_right_condition=one,
+            survey_sidewalk_narrower_condition=nc, survey_sidewalk_wider_condition=wc, clear_passage_m=None, osm_last_edit=date, best_evidence='survey', confidence='medium'), line))
     ml.write(data, 'irakleio', features); km = lambda f: round(sum(x['properties']['length_m'] for x in features if f(x['properties'])) / 1000, 1)
     print(len(every), 'sections in the table,', len(figures), 'on the drawing;', dict(why))
     print(len(features), 'placed,', km(lambda p: 1), 'km; road', km(lambda p: p['survey_road_width_m']), 'km; both sidewalks the same', km(lambda p: p['survey_sidewalk_left_min_m'] is not None), 'km, different', km(lambda p: p['survey_sidewalk_wider_m']), 'km')
