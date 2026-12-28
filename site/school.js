@@ -29,13 +29,15 @@ const beside = (l, s, name) => (s.by ? words(l)('near_street', { school: name, s
 const called = (l, s) => (s.name ? written(l, s.name) : beside(l, s, words(l)('unnamed')));
 /** Where the school is: the town, or the municipality next door, where only the streets on the town's own side are counted. */
 const place = (l, t, s) => (s.next || t.name)[l], side = (l, t, s) => (s.next ? words(l)('next', { town: t.name[l] }) : '');
+/** How much of it has no sidewalk at all: some metres, all of them, or nothing to say. */
+const missing = (W, [bad, none]) => (none && (none === bad ? W('all_none') : W('say_none', { none })));
 const source = (l, t, i) => `${t.sources[i][l]} (${t.sources[i].year || words(l)('undated')})`;
 
 function letter(l, town, t, s) {
   const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, LINES);
   const body = [
     W('hello'), '', W('about', { school, town: at }), '',
-    [W('counted', { near, bad, w: number(l, t.limit) }), none && W('say_none', { none }), W('children'), unknown && W('unread', { unknown }), side(l, t, s)].filter(Boolean).join(' '), '',
+    [W('counted', { near, bad, w: number(l, t.limit) }), missing(W, s.metres), W(none === bad ? 'children_road' : 'children'), unknown && W('unread', { unknown }), side(l, t, s)].filter(Boolean).join(' '), '',
     s.streets.length > LINES ? W('worst', { n: LINES }) : W('where'),
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
@@ -69,7 +71,7 @@ function draw(l, t, s) {
   const beside = SIDE / 2 + DISC + 24, room = { width: WIDE - SIDE / 2 - beside, color: C.ink };
   y = D.write(c, W('m', { n: bad }), beside, TOP + 60, { ...room, weight: 800, from: 124, to: 80, color: C.w0, gap: 1.05 });
   y = D.write(c, W('say', { w }), beside, y + 8, { ...room, weight: 800, from: 38, to: 30, most: 7, gap: 1.14 });
-  if (none) D.write(c, W('say_none', { none }), beside, y + 14, { ...room, from: 30, to: 24, most: 4, gap: 1.18 });
+  if (none) D.write(c, missing(W, s.metres), beside, y + 14, { ...room, from: 30, to: 24, most: 4, gap: 1.18 });
   y = TOP + DISC + 22;
   const shown = new Set(s.lines.map(([k]) => STATES[k])), keys = STATES.filter(k => shown.has(k));
   keys.forEach((k, i) => { const x = SIDE + (i % 2) * (width / 2 + 8), at = y + Math.floor(i / 2) * 32; c.fillStyle = C[COLOUR[k]]; c.fillRect(x, at + 12, 34, 10); D.write(c, W('key.' + k, { w }), x + 46, at, { from: 23, to: 17, width: width / 2 - 54, color: C.ink, gap: 1.3 }); });
@@ -113,9 +115,9 @@ function pick(l, town, t, s) {
 async function result(box, l, town, t, s, current) {
   const W = words(l), [bad, none, fine, unknown] = s.metres, w = number(l, t.limit), url = link(town, s), sources = `<details class="fold"><summary><h2>${W('sources')}</h2></summary><div><ul>${s.sources.map(i => `<li><a href="${esc(t.sources[i].url)}">${esc(source(l, t, i))}</a></li>`).join('')}</ul><p class="s">${esc([t.drawn && W('drawn'), t.note?.[l], t.credit[l], W('osm')].filter(Boolean).join(' '))}</p></div></details>`;
   const whose = esc([place(l, t, s), side(l, t, s)].filter(Boolean).join('. '));
-  const rest = `<p class="s">${W('rest', { near, fine, unknown })}</p>`;
+  const rest = fine || unknown ? `<p class="s">${W(!unknown ? 'rest_fine' : !fine ? 'rest_unknown' : 'rest', { near, fine, unknown })}</p>` : '';
   if (!s.streets.length) { box.innerHTML = `<p>${whose}</p><p>${W('nothing', { near })}</p>${rest}<div class="folds">${s.sources.length ? sources : ''}</div>`; return; }
-  const say = [W('say', { w }), none && W('say_none', { none })].filter(Boolean).join(' '), { subject, body } = letter('el', town, t, s), to = t.letter, where = to.email ? 'to' : to.page ? 'page' : 'no_address';
+  const say = [W('say', { w }), missing(W, s.metres)].filter(Boolean).join(' '), { subject, body } = letter('el', town, t, s), to = t.letter, where = to.email ? 'to' : to.page ? 'page' : 'no_address';
   const lead = text[where][l].replace(/\{(\w+)\}/g, (_, k) => ({ email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: esc(to.seen?.split('-').reverse().join('/')) })[k]);
   box.innerHTML = `<p>${whose}</p><p class="big">${W('m', { n: bad })}</p><p>${say}</p>${rest}<div class="pic"></div><div class="act"><button class="first send" hidden>${W('send')}</button><a class="save" hidden>${W('save')}</a><button class="link">${W('copy_link')}</button></div><p class="s said" role="status"></p>
     <h2>${W('letter')}</h2><p>${W('letter_intro')}</p><p class="address">${lead}</p><textarea id="body" lang="el" rows="14" aria-label="${W('body_label')}">${esc(body)}</textarea>

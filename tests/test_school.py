@@ -82,6 +82,13 @@ def test_a_school_without_such_a_street_offers_nothing_to_send(visit):
     x = next(s for s in KNOWN['athens']['schools'] if not s['streets']); page = open_school(visit, 'athens', x); main = page.locator('main:visible'); main.locator('.found p').first.wait_for()
     assert 'nothing to send' in main.inner_text() and page.locator('#body, .pic').count() == 0 and not page.problems
 
+def test_nothing_is_said_about_zero_metres_and_all_is_not_called_a_part(visit):
+    found = [(town, x) for town, t in KNOWN.items() for x in t['schools'] if x['name'] and x['streets']]
+    whole = next((town, x) for town, x in found if x['metres'][1] == x['metres'][0]); none_unknown = next((town, x) for town, x in found if x['metres'][2] and not x['metres'][3]); page = None
+    for town, x in (whole, none_unknown):
+        page = open_school(visit, town, x); page.locator('.pic img').wait_for(); said = page.locator('main:visible').inner_text() + page.input_value('#body'); assert not re.search(r'(?<![\d.,])0 (m|μ\.)', said), (town, x['name'])
+        if x is whole[1]: assert TEXT['school.all_none']['el'] in page.input_value('#body') and TEXT['school.all_none']['en'] in said and 'στενό πεζοδρόμιο ή' not in said
+
 def test_a_link_to_nowhere_asks_for_the_school(visit):
     page = visit(town=''); page.goto(page.site + 'school#athens/37.0,23.0'); page.wait_for_function("t => document.querySelector('main:not([hidden]) [role=status]')?.textContent === t", arg=TEXT['school.missing']['en'])
     page.goto('about:blank'); page.goto(page.site + 'school#nowhere/1,2'); page.locator('main:visible #town').wait_for(); assert not page.problems

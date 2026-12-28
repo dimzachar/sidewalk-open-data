@@ -145,7 +145,7 @@ def addresses(out, texts, towns, C, preview):
             bad, none, _, unknown = s['metres']; name = s['name'] or T('schools.unnamed'); name = T('school.near_street', school=name, street=s['by']) if not s['name'] and 'by' in s else name
             where = s['next']['el'] if 'next' in s else place
             note = [T('school.picture_next', town=place) if 'next' in s else T('school.picture_note'), not t['usable'] and T('school.whole'), unknown and T('school.picture_more', unknown=unknown), t['drawn'] and T('ask-town.drawn'), t['note'] and t['note']['el'], t['credit']['el'], T('school.osm')]
-            x = {'name': name, 'in': where if 'next' in s else f"{place}. {T('school.around')}", 'big': T('school.m', n=bad), 'say': T('school.say'), 'none': T('school.say_none', none=none) if none else '', 'keys': {k: T(f'school.key.{k}') for k in STATES[:4]}, 'note': ' '.join(n.rstrip('.') + '.' for n in note if n)}
+            x = {'name': name, 'in': where if 'next' in s else f"{place}. {T('school.around')}", 'big': T('school.m', n=bad), 'say': T('school.say'), 'none': '' if not none else T('school.all_none') if none == bad else T('school.say_none', none=none), 'keys': {k: T(f'school.key.{k}') for k in STATES[:4]}, 'note': ' '.join(n.rstrip('.') + '.' for n in note if n)}
             path = f"school/{town}/{'-'.join(map(str, s['at']))}"; jobs.append((f'{out}/pictures/{path}.png', x, s['lines'], s['ground'], C, host)); pages.append((path, f'{name}, {where}', f"{x['big']} {x['say']} {x['none']}".strip(), f"/school#{town}/{s['at'][0]},{s['at'][1]}"))
     with multiprocessing.get_context('fork').Pool() as pool: versions = pool.map(one_page, jobs, 8)
     esc = html.escape
