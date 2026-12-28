@@ -18,10 +18,12 @@ const Fit = (() => {
   const short = ([from, to], need) => to < need || (to === need && from < to);
   /** One wide side is enough. The street is too narrow only when both sides are known to be. */
   const judge = (p, need, s = both(p)) => (s.some(r => r && r[0] >= need) ? 'fits' : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown');
+  /** The sides that are wide enough by themselves. */
+  const wide = (p, need) => SIDES.filter(d => range(p, d)?.[0] >= need);
   /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known. */
   function card(p, need) {
     const s = both(p).map((r, i) => { const o = p[`survey_at_obstacles_${SIDES[i]}_m`]; return r && o != null && o < r[1] ? [Math.min(r[0], o), o] : r; });
     return s.every(r => !r) ? null : s.every(r => r && !r[1]) ? 'none' : judge(p, need, s);
   }
-  return { judge, card };
+  return { judge, card, wide };
 })();
