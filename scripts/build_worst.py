@@ -11,13 +11,14 @@ elsewhere). Somebody who walks there has no good side to change to. The street w
 
 It writes  worst/<town>.html               the address to send to people: apps read its preview, and each street leads to its card on the map, to "I can't pass here" and to the letter
            pictures/worst/<town>-<el|en>.png  the picture to send, 1080 x 1350, with all ten
+           <town>-question.json               the question for the municipal council with the first five, see build_question.py
            pictures/worst/<town>.png          the preview beside a link, 1200 x 630, in Greek as those of the towns are, with the first five
 """
 from collections import defaultdict
 import hashlib, html, json, math, os, re
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
-import build_town_pictures as B, kept_pictures, page_folds, town_files
+import build_question, build_town_pictures as B, kept_pictures, page_folds, town_files
 from address import SITE
 from city_streets import pieces
 from find_work import divided
@@ -186,7 +187,7 @@ def build(data, page, out, preview):
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|land|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
     for town, t in towns.items():
         with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: rows = json.load(f)['stretches']
-        found = listed(t, rows)
+        found = listed(t, rows); build_question.save(out, town, {})
         if not found: continue
         there.append(town); parts = {}; centre = t.get('compare', {}).get('area') == 'centre'      # where only the centre was measured, the title says so
         about = index['towns'][town]
@@ -213,5 +214,6 @@ def build(data, page, out, preview):
         # "Share this town" on the map leads to the list
         with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: told = json.load(f)
         for lang in B.LANGS: told[lang]['worst'] = f'worst/{town}'
+        build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto) for lang in B.LANGS})
         with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
     return there

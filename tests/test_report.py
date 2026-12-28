@@ -33,7 +33,7 @@ def rows(page, fold):
 def test_every_figure_and_list_is_the_one_on_the_site(visit, town, locale):
     page = ready(visit(town=town, locale=locale)); name, part, _ = town.partition('-1'); lang = locale[:2]; report(page)
     ttl, share = page.locator('#ttl').text_content(), page.locator('#sum-text ul li').all_text_contents()
-    paper = flat(page.evaluate("document.getElementById('paper').textContent")); assert paper.count(flat(ttl)) == 1 and flat(page.locator('#paper .say').text_content()) == flat(ttl) + '.'
+    paper = flat(page.evaluate("document.getElementById('paper').textContent")); asked = text(section(page, 'question')); assert paper.replace(asked, '').count(flat(ttl)) == 1 and flat(page.locator('#paper .say').text_content()) == flat(ttl) + '.'
     for line in share: assert flat(line).replace(flat(ttl) + '.', '').strip() in paper.replace('μ. .', 'μ.'), line       # the summary, whose first line is the headline of the report
     page.keyboard.press('Control'); page.click('#m-fix'); page.wait_for_selector('#rank .rk', state='attached')
     fix = section(page, 'fix'); assert streets(fix) == rows(page, '#rank')[:10]

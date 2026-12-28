@@ -1,0 +1,18 @@
+{
+ "question.title": {"en": "A question for the municipal council", "el": "Ερώτηση για το δημοτικό συμβούλιο"},
+ "question.lead": {"en": "A text in Greek, ready for any councillor to change and hand in. Nothing is sent from here.", "el": "Ένα έτοιμο κείμενο, για να το αλλάξει και να το καταθέσει όποιος δημοτικός σύμβουλος θέλει. Από εδώ δεν στέλνεται τίποτα."},
+ "question.copy": {"en": "Copy the text", "el": "Αντιγραφή κειμένου"},
+ "question.copied": {"en": "Copied.", "el": "Αντιγράφηκε."},
+ "question.by_hand": {"en": "The browser did not allow copying. The text is selected, so you can copy it yourself.", "el": "Ο περιηγητής δεν επέτρεψε την αντιγραφή. Το κείμενο είναι επιλεγμένο, για να το αντιγράψετε εσείς."},
+ "question.in_english": {"en": "What it says, in English", "el": "Τι λέει, στα αγγλικά"},
+ "question.text.subject": {"en": "Subject: Sidewalks, {name}", "el": "Θέμα: Πεζοδρόμια, {name}"},
+ "question.text.under": {"en": "Of the streets that were measured, these have the most metres with no sidewalk of {w} m on either side:", "el": "Από τους δρόμους που μετρήθηκαν, αυτοί έχουν τα περισσότερα μέτρα όπου καμία πλευρά δεν έχει πεζοδρόμιο {w} μ.:"},
+ "question.text.up_to": {"en": "Of the streets that were measured, these have the most metres with no sidewalk wider than {w} m on either side:", "el": "Από τους δρόμους που μετρήθηκαν, αυτοί έχουν τα περισσότερα μέτρα όπου καμία πλευρά δεν έχει πεζοδρόμιο πάνω από {w} μ.:"},
+ "question.text.ask": {"en": "I ask the municipal authority:", "el": "Ρωτώ τη δημοτική αρχή:"},
+ "question.text.since": {"en": "What has changed on these streets since they were measured?", "el": "Τι έχει αλλάξει σε αυτούς τους δρόμους από τότε που μετρήθηκαν;"},
+ "question.text.plan": {"en": "Which of them is the municipality responsible for, and what is planned for their sidewalks, when and with what money?", "el": "Ποιοι από αυτούς είναι ευθύνη του δήμου και τι προβλέπεται για τα πεζοδρόμιά τους, πότε και με ποια χρήματα;"},
+ "question.text.unread": {"en": "When will the streets that are still unknown be measured?", "el": "Πότε θα μετρηθούν οι δρόμοι που είναι ακόμη άγνωστοι;"},
+ "question.text.sources": {"en": "Sources: {note}", "el": "Πηγές: {note}"},
+ "question.text.list": {"en": "The ten worst streets: {url}", "el": "Οι δέκα χειρότεροι δρόμοι: {url}"},
+ "question.text.sign": {"en": "[name of the councillor, date]", "el": "[όνομα δημοτικού συμβούλου, ημερομηνία]"}
+}
