@@ -48,6 +48,14 @@ def test_numbers_that_come_after_the_press_do_not_replace_its_answer(visit):
     counted = "document.getElementById('cant-msg').textContent.startsWith('Counted')"; page.wait_for_function(counted); assert len(held) == 1
     held[0].fulfill(json=[]); page.wait_for_load_state('networkidle'); page.wait_for_timeout(200); assert page.evaluate(counted) and page.locator('#cant-press').is_disabled() and page.locator('#cant-next').count() == 1 and not page.problems
 
+@pytest.mark.parametrize('status, body, says, over', [(201, {'n': None, 'since': '2026-12-27'}, 'cant-pass.thanks_few', True), (201, {'n': 10, 'since': '2026-12-27'}, 'cant-pass.thanks', True), (500, {}, 'cant-pass.failed', False)])
+def test_a_press_on_its_way_is_kept_when_the_view_changes(visit, status, body, says, over):
+    page = visit(); numbers(page); held = []; page.route('**/api/cant-pass', held.append); ready(page); find(page, STREET); page.click('#cant-press'); page.wait_for_function("document.querySelector('#cant-press').disabled")
+    page.evaluate("document.getElementById('cant-press').old = true"); page.locator('.views button:not(.tool):visible:not([aria-pressed=true])').first.click()
+    page.wait_for_function("(b => b && !b.old && b.disabled)(document.getElementById('cant-press'))")       # a new card, and nobody can press again
+    assert len(held) == 1; held[0].fulfill(status=status, json=body); page.wait_for_function('t => document.getElementById("cant-msg").textContent === t', arg=TEXT[says]['en'].replace('{n}', '10'))
+    page.wait_for_load_state('networkidle'); assert page.locator('#cant-press').is_disabled() == over and page.locator('#cant-next').count() == over and page.locator('#cant-n').count() == bool(body.get('n')) and len(held) == 1 and len(page.problems) == (not over)       # the refusal itself is in the browser's log
+
 @pytest.mark.parametrize('locale, number', [('en-GB', '212 times for this street since 27 December 2026'), ('el-GR', '212 φορές για αυτόν τον δρόμο από τις 27/12/2026')])
 def test_the_number_says_what_it_is_on_the_card_and_in_the_letter(visit, locale, number):
     page = visit(390, 844, locale=locale); numbers(page, [STREET, '', 212, '2026-12-27']); ready(page); find(page, STREET); page.locator('#cant-n').wait_for()
