@@ -106,5 +106,10 @@
  },
  "pages": {
   "Neapoli-Sykies city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "neapoli.sykies@ddt.gov.gr",
+  "page": "https://dimosneapolis-sykeon.gr/",
+  "seen": "2026-12-28"
  }
 }

@@ -106,5 +106,10 @@
  },
  "pages": {
   "Preveza city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@dimosprevezas.gr",
+  "page": "https://dimosprevezas.gr/epikoinwniste-mazi-mas/",
+  "seen": "2026-12-28"
  }
 }

@@ -106,5 +106,10 @@
  },
  "pages": {
   "Lefkada city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@lefkada.gov.gr",
+  "page": "https://lefkada.gov.gr/epikoinonia/",
+  "seen": "2026-12-28"
  }
 }

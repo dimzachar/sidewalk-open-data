@@ -111,5 +111,10 @@
  "pages": {
   "Voula street widths": "https://data.europa.eu/data/datasets/bd4f4cde-daca-4eab-829a-22a58a4797b9",
   "Voula map server": "https://vvv.geopolisgis.gr/"
+ },
+ "letter": {
+  "email": "info@vvv.gov.gr",
+  "page": "https://vvv.gov.gr/epikoinonia/",
+  "seen": "2026-12-28"
  }
 }

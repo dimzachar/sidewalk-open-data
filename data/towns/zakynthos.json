@@ -106,5 +106,10 @@
  },
  "pages": {
   "Zakynthos city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "dimoszak@otenet.gr",
+  "page": "https://www.zakynthos.gov.gr/epikoinonia/",
+  "seen": "2026-12-28"
  }
 }

@@ -93,5 +93,6 @@
  },
  "pages": {
   "Heraklion city blocks": "https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot"
- }
+ },
+ "letter": {"email": "info@heraklion.gr", "page": "https://www.heraklion.gr/", "seen": "2026-12-28"}
 }

@@ -106,5 +106,10 @@
  },
  "pages": {
   "Drama city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@dimosdramas.gr",
+  "page": "https://dimos-dramas.gr/epikinonia/",
+  "seen": "2026-12-28"
  }
 }

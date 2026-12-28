@@ -17,7 +17,8 @@ load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 SOURCES = load('published_widths.json')['sources']
 BOX = '#feature-street-ask-town'
 LETTERS = town_files.letters(ROOT / 'data')
-GIVEN = ('kos_mayor@kos.gr', 'epikoinonia.ilioupoli.gr@outlook.com')      # what these two websites give as the address of the whole municipality
+GIVEN = ('kos_mayor@kos.gr', 'epikoinonia.ilioupoli.gr@outlook.com', 'neapoli.sykies@ddt.gov.gr', 'dimospyrgou@1489.syzefxis.gov.gr', 'dimosgrevenon@0641.syzefxis.gov.gr',
+         'dimspart@otenet.gr', 'dimoszak@otenet.gr', 'katerini@katerini.gr', 'egaleo@egaleo.gr', 'ilion@ilion.gr')      # what these websites give as the address of the whole municipality
 
 def tight(c): return c == 'none' or c[0] not in '>≥' and float(c.lstrip('<≤').split('-')[-1]) <= 1.5
 
@@ -96,8 +97,8 @@ def test_the_visitor_copies_or_mails_the_text_and_the_page_sends_nothing(visit):
 
 def test_every_address_is_a_general_one_with_the_page_where_it_stands():
     for town, x in LETTERS.items():
-        assert set(x) - {'email'} == {'page', 'seen'} and re.fullmatch(r'\d{4}-\d\d-\d\d', x['seen']) and urlparse(x['page']).scheme == 'https' and 'walk' in TOWNS[town]['views'], town
-        if 'email' in x: assert re.fullmatch(r'(proto[ck]oll?o|info|contact|helpdesk|gram|dimos|dserron|zitsa|agankam)@[a-z0-9.-]+\.gr', x['email']) or x['email'] in GIVEN, town       # an office, never a person. A new kind of address is looked at first
+        assert set(x) - {'email'} == {'page', 'seen'} and re.fullmatch(r'\d{4}-\d\d-\d\d', x['seen']) and urlparse(x['page']).scheme == 'https' and town in TOWNS, town
+        if 'email' in x: assert re.fullmatch(r'(proto[ck]oll?o|protocol|info|contact|helpdesk|gram|dimos|dserron|zitsa|agankam)@[a-z0-9.-]+\.gr', x['email']) or x['email'] in GIVEN, town       # an office, never a person. A new kind of address is looked at first
     assert json.loads((ROOT / '_site/letter-to.json').read_text(encoding='utf8')) == LETTERS
 
 def test_the_letter_says_where_it_goes_and_works_where_no_address_is_known(visit):

@@ -77,5 +77,6 @@
  },
  "pages": {
   "Maroussi city blocks": "https://data.europa.eu/data/datasets/gis-maroussi-wms-maroussi-mar_ot_pl_geom_new_kxkf_v2"
- }
+ },
+ "letter": {"email": "info@maroussi.gr", "page": "https://maroussi.gr/", "seen": "2026-12-28"}
 }

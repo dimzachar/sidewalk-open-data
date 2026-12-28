@@ -106,5 +106,10 @@
  },
  "pages": {
   "Karpenisi city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "contact@karpenissi.gr",
+  "page": "https://karpenissi.gr/epikoinonia/",
+  "seen": "2026-12-28"
  }
 }

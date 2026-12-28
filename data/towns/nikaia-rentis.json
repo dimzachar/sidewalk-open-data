@@ -95,5 +95,6 @@
  "pages": {
   "Nikaia city blocks": "https://data.europa.eu/data/datasets/a55eca78-e69f-426d-9c64-78f3478587aa",
   "Rentis city blocks": "https://data.europa.eu/data/datasets/a44eae5a-ffcf-4c45-bb74-dfc1134dfb91"
- }
+ },
+ "letter": {"email": "info@nikaia-rentis.gov.gr", "page": "https://nikaia-rentis.gov.gr/", "seen": "2026-12-27"}
 }

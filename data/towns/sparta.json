@@ -106,5 +106,10 @@
  },
  "pages": {
   "Sparta city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "dimspart@otenet.gr",
+  "page": "https://sparti.gov.gr/epikoinonia",
+  "seen": "2026-12-28"
  }
 }

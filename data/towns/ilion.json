@@ -76,5 +76,6 @@
  },
  "pages": {
   "Ilion city blocks": "https://data.europa.eu/data/datasets/gis-ilion-wms-ilionvec-tsp_pol_oikodomika_tetragona"
- }
+ },
+ "letter": {"email": "ilion@ilion.gr", "page": "https://www.ilion.gr/contact-page/", "seen": "2026-12-28"}
 }

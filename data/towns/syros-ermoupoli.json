@@ -92,5 +92,9 @@
  },
  "pages": {
   "Syros-Ermoupoli city blocks": "https://data.europa.eu/data/datasets/gis-syros-ermoupolis-wms-syros-tsp_pol_ot"
+ },
+ "letter": {
+  "page": "https://www.syros-ermoupolis.gr/contact/",
+  "seen": "2026-12-28"
  }
 }

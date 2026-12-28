@@ -106,5 +106,10 @@
  },
  "pages": {
   "Tripoli city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "dimos@tripolis.gr",
+  "page": "https://www.tripolis.gr/epikoinonia",
+  "seen": "2026-12-28"
  }
 }

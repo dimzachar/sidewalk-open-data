@@ -106,5 +106,10 @@
  },
  "pages": {
   "Katerini map server": "https://katerini.gr/?page_id=29784"
+ },
+ "letter": {
+  "email": "katerini@katerini.gr",
+  "page": "https://katerini.gr/?page_id=385",
+  "seen": "2026-12-28"
  }
 }

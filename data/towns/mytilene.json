@@ -106,5 +106,10 @@
  },
  "pages": {
   "Mytilene city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "dimos@mytilene.gr",
+  "page": "https://mytilene.gr/",
+  "seen": "2026-12-28"
  }
 }

@@ -106,5 +106,10 @@
  },
  "pages": {
   "Kallithea city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@kallithea.gr",
+  "page": "https://kallithea.gr/",
+  "seen": "2026-12-28"
  }
 }

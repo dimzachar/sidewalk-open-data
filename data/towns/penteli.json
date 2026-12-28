@@ -116,5 +116,10 @@
  },
  "pages": {
   "Penteli map server": "https://penteli.gov.gr/%CE%B3%CE%B5%CF%89%CF%80%CF%8D%CE%BB%CE%B7/"
+ },
+ "letter": {
+  "email": "info@penteli.gov.gr",
+  "page": "https://penteli.gov.gr/%ce%b5%cf%80%ce%b9%ce%ba%ce%bf%ce%b9%ce%bd%cf%89%ce%bd%ce%af%ce%b1/",
+  "seen": "2026-12-28"
  }
 }

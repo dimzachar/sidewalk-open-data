@@ -106,5 +106,10 @@
  },
  "pages": {
   "Grevena city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "dimosgrevenon@0641.syzefxis.gov.gr",
+  "page": "https://dimosgrevenon.gr/index.php?option=com_contact&view=contact&id=1&Itemid=5",
+  "seen": "2026-12-28"
  }
 }
