@@ -71,6 +71,118 @@
    "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ramps of the mobility plan</a>, Municipality of Chania.</b> 870 places with a ramp, each rated adequate or not adequate. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no date.",
    "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ράμπες του ΣΒΑΚ</a>, Δήμος Χανίων.</b> 870 σημεία με ράμπα, που χαρακτηρίζονται επαρκή ή μη επαρκή. Δημοσιεύονται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, χωρίς ημερομηνία."
   },
+  "way.line.chania": {
+   "en": "<b>Marked on the sidewalks</b> by the mobility plan (no date), in metres from {from}: {sides}. Width left there: unknown.",
+   "el": "<b>Σημειωμένα στα πεζοδρόμια</b> από το ΣΒΑΚ (χωρίς ημερομηνία), με την απόσταση σε μέτρα από {from}: {sides}. Πλάτος που μένει εκεί: άγνωστο."
+  },
+  "way.source.chania": {
+   "en": "obstacles of the mobility plan, https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia",
+   "el": "εμπόδια του ΣΒΑΚ, https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia"
+  },
+  "way.at.chania": {
+   "en": "at {a} m",
+   "el": "στα {a} μ."
+  },
+  "way.between.chania": {
+   "en": "at {a} to {b} m",
+   "el": "στα {a} έως {b} μ."
+  },
+  "way.obstacle.one.chania": {
+   "en": "1 obstacle",
+   "el": "1 εμπόδιο"
+  },
+  "way.obstacle.chania": {
+   "en": "{n} obstacles",
+   "el": "{n} εμπόδια"
+  },
+  "way.steps.one.chania": {
+   "en": "steps",
+   "el": "σκαλοπάτια"
+  },
+  "way.steps.chania": {
+   "en": "steps in {n} places",
+   "el": "σκαλοπάτια σε {n} σημεία"
+  },
+  "way.raised.one.chania": {
+   "en": "a raised edge",
+   "el": "αναβαθμός"
+  },
+  "way.raised.chania": {
+   "en": "{n} raised edges",
+   "el": "{n} αναβαθμοί"
+  },
+  "way.kiosk.one.chania": {
+   "en": "a kiosk",
+   "el": "περίπτερο"
+  },
+  "way.kiosk.chania": {
+   "en": "{n} kiosks",
+   "el": "{n} περίπτερα"
+  },
+  "way.problem.chania": {
+   "en": "problem sidewalk for {n} m",
+   "el": "προβληματικό πεζοδρόμιο για {n} μ."
+  },
+  "way.rough.chania": {
+   "en": "hard to walk for {n} m",
+   "el": "δύσβατο για {n} μ."
+  },
+  "way.bad.chania": {
+   "en": "bad condition for {n} m",
+   "el": "κακή κατάσταση για {n} μ."
+  },
+  "way.taken.chania": {
+   "en": "sidewalk occupied for {n} m",
+   "el": "κατάληψη πεζοδρομίου για {n} μ."
+  },
+  "way.broken_off.chania": {
+   "en": "sidewalk interrupted for {n} m",
+   "el": "διακοπή πεζοδρομίου για {n} μ."
+  },
+  "way.missing.chania": {
+   "en": "no sidewalk for {n} m",
+   "el": "χωρίς πεζοδρόμιο για {n} μ."
+  },
+  "way.end.north.chania": {
+   "en": "its north end",
+   "el": "το βόρειο άκρο του"
+  },
+  "way.end.north-east.chania": {
+   "en": "its north-east end",
+   "el": "το βορειοανατολικό άκρο του"
+  },
+  "way.end.east.chania": {
+   "en": "its east end",
+   "el": "το ανατολικό άκρο του"
+  },
+  "way.end.south-east.chania": {
+   "en": "its south-east end",
+   "el": "το νοτιοανατολικό άκρο του"
+  },
+  "way.end.south.chania": {
+   "en": "its south end",
+   "el": "το νότιο άκρο του"
+  },
+  "way.end.south-west.chania": {
+   "en": "its south-west end",
+   "el": "το νοτιοδυτικό άκρο του"
+  },
+  "way.end.west.chania": {
+   "en": "its west end",
+   "el": "το δυτικό άκρο του"
+  },
+  "way.end.north-west.chania": {
+   "en": "its north-west end",
+   "el": "το βορειοδυτικό άκρο του"
+  },
+  "read.chania_marks": {
+   "en": "<b>Obstacles are where the mobility plan marks them.</b> It marks 3,601 places and 9.2 km of sidewalk, without a date, and does not say what an obstacle is or what width is left. A sidewalk without a mark may not be free. Some sidewalks that it marks as missing also have a width in the same plan. There the width stays unknown.",
+   "el": "<b>Τα εμπόδια είναι εκεί όπου τα σημειώνει το ΣΒΑΚ.</b> Σημειώνει 3.601 σημεία και 9,2 χλμ. πεζοδρομίων, χωρίς ημερομηνία, και δεν λέει τι είναι ένα εμπόδιο ή πόσο πλάτος μένει. Ένα πεζοδρόμιο χωρίς σημείωση μπορεί να μην είναι ελεύθερο. Κάποια πεζοδρόμια που σημειώνει ότι λείπουν έχουν και πλάτος στο ίδιο σχέδιο. Εκεί το πλάτος μένει άγνωστο."
+  },
+  "from.chania_marks": {
+   "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia?locale=en\">Obstacles of the mobility plan</a>, Municipality of Chania.</b> Single places, and <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_empodia_grammika?locale=en\">lengths of sidewalk</a> that are missing, in bad condition or hard to walk. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no date.",
+   "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia?locale=en\">Εμπόδια του ΣΒΑΚ</a>, Δήμος Χανίων.</b> Μεμονωμένα σημεία, και <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_empodia_grammika?locale=en\">μήκη πεζοδρομίου</a> που λείπει, είναι σε κακή κατάσταση ή δύσβατο. Δημοσιεύονται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, χωρίς ημερομηνία."
+  },
   "read.chania_sides": {
    "en": "<b>Left and right may be swapped on some streets.</b> On 623 stretches the two sides differ. The municipality’s other maps confirm the sides on 48 of them, contradict them on 13, and cannot settle the other 562. A street’s card says so where its sides are not confirmed.",
    "el": "<b>Σε κάποιους δρόμους οι δύο πλευρές μπορεί να είναι αντίστροφα.</b> Σε 623 τμήματα οι δύο πλευρές διαφέρουν. Οι άλλοι χάρτες του δήμου επιβεβαιώνουν τις πλευρές σε 48 από αυτά, τις διαψεύδουν σε 13 και δεν δίνουν απάντηση για τα άλλα 562. Η καρτέλα του δρόμου το αναφέρει όπου οι πλευρές δεν έχουν επιβεβαιωθεί."
@@ -96,8 +208,8 @@
    "el": "<b>Οι αντιφάσεις μένουν άγνωστες.</b> 98 πλευρές δρόμων έχουν τιμή που δεν μπορεί να ισχύει, ή πλάτος εκεί όπου το ίδιο σχέδιο σημειώνει ότι δεν υπάρχει πεζοδρόμιο. Το μηδέν σημαίνει χωρίς πεζοδρόμιο μόνο όπου το σημειώνει και το σχέδιο."
   },
   "take.credits.chania": {
-   "en": "Widths, ramps and street lines: Municipality of Chania, mobility plan and map server, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, adapted. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη, ράμπες και γραμμές δρόμων: Δήμος Χανίων, ΣΒΑΚ και διακομιστής χαρτών, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, με προσαρμογές. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths, ramps, obstacles and street lines: Municipality of Chania, mobility plan and map server, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, adapted. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη, ράμπες, εμπόδια και γραμμές δρόμων: Δήμος Χανίων, ΣΒΑΚ και διακομιστής χαρτών, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, με προσαρμογές. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   },
   "route.avoid_ramps.chania": {
    "en": "Avoid ramps rated not adequate",
@@ -117,8 +229,8 @@
   }
  },
  "about": {
-  "from": ["from.chania", "from.chania_plan", "from.chania_ramps"],
-  "read": ["read.clear", "read.chania_columns", "read.chania_colours", "read.chania_blank", "read.chania_sides", "read.chania_ramps", "read.chania_missing"]
+  "from": ["from.chania", "from.chania_plan", "from.chania_ramps", "from.chania_marks"],
+  "read": ["read.clear", "read.chania_columns", "read.chania_colours", "read.chania_blank", "read.chania_marks", "read.chania_sides", "read.chania_ramps", "read.chania_missing"]
  },
  "sources": {
   "chania": {
