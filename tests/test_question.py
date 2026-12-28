@@ -33,6 +33,7 @@ def test_it_says_what_the_picture_and_the_list_say(town):
 def test_a_visitor_copies_it_from_the_fold_of_the_report(visit, locale):
     page = opened(visit, 390, 844, locale=locale, town='athens-2'); box = page.locator('#sum-ask'); area = box.locator('textarea'); area.wait_for(); want = {k: '\n\n'.join(v) for k, v in read('athens-question.json').items()}
     assert area.input_value() == want['el'] and area.get_attribute('lang') == 'el' and box.locator('details').count() == (locale == 'en-GB')
+    assert box.locator('a').get_attribute('href').endswith('/arthro-150') and '5314/2026' in box.locator('a').text_content()
     if locale == 'en-GB': box.locator('summary').click(); assert box.locator('details p').text_content() == want['en']
     else: assert english(page) <= {'Walkable', 'Athens'}      # the name of the source
     page.evaluate("() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.kept = t; } }, configurable: true }); }")
@@ -48,7 +49,7 @@ def test_it_follows_the_town_and_the_language(visit):
 @pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('kos', 'en-GB')])
 def test_the_report_prints_the_same_text(visit, town, locale):
     page = ready(visit(town=town, locale=locale)); report(page); want = read(f"{town.split('-')[0]}-question.json").get(locale[:2])
-    if want: assert [flat(p) for p in section(page, 'question').locator('p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != 4]      # the report has the sources at its end
+    if want: assert [flat(p) for p in section(page, 'question').locator('.un p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != 4]      # the report has the sources at its end
     else: assert section(page, 'question').count() == 0
     assert not page.problems
 

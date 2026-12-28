@@ -5,7 +5,7 @@ const Question = {
   async fill(box, town, { T, esc, get, now }) {
     const text = await get(`${town}-question.json`);
     if (!now()) return; // another town was opened in the meantime
-    box.innerHTML = !text.el ? '' : `<h3>${T('question.title')}</h3><p>${T('question.lead')}</p><textarea lang="el" rows="12" aria-label="${T('question.title')}">${esc(text.el.join('\n\n'))}</textarea>
+    box.innerHTML = !text.el ? '' : `<h3>${T('question.title')}</h3><p>${T('question.lead')}</p><p class="s">${T('question.law')}</p><textarea lang="el" rows="12" aria-label="${T('question.title')}">${esc(text.el.join('\n\n'))}</textarea>
       <div class="b" style="margin-top:12px"><button>${T('question.copy')}</button></div><p class="s" role="status"></p>
       ${document.documentElement.lang === 'en' ? `<details><summary>${T('question.in_english')}</summary><p class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(text.en.join('\n\n'))}</p></details>` : ''}`;
     if (!text.el) return;
