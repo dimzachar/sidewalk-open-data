@@ -8,7 +8,7 @@
          "area" for what is about a neighbourhood that was looked up: a fold-out in the group of the town, there only while its name is on the map. {name} in its title is that name
    view   only for towns that offer this view, such as "walk" for those with sidewalk widths. May be left out
    towns  only for these towns. May be left out
-   needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide. "measured" for what needs today's width of the road and of both sidewalks. "offline" for what a browser must be able to keep a page for. May be left out
+   needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide, "doubt" for those and the ones where a side has no known width. "measured" for what needs today's width of the road and of both sidewalks. "offline" for what a browser must be able to keep a page for. May be left out
    open   true for what an "area" shows at once, without a press. May be left out
    act    true for what a visitor can do about a street: it stands under "What you can do" on its card, and the others under "More about this street". May be left out
    first  true for a tool that comes before the others in its group. May be left out
@@ -54,6 +54,7 @@ const Features = (() => {
   function panel({ map, towns, ...page }) {
     const tools = { ...page, tight }, { T, get, fault, sides, onFoot } = tools, folds = [];
     const narrow = p => !!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && (sides(p).some(c => c && tight(c)) || (p.survey_sidewalk_narrower_m ?? 9) < 1.5);
+    const doubt = p => narrow(p) || (!!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c));
     // whether today's width of the road and of both sidewalks is known
     const measured = p => ['road_(width|class)', 'sidewalk_(left|narrower)', 'sidewalk_(right|wider)'].every(w => Object.keys(p).some(k => p[k] != null && RegExp(`^(survey|outline|basemap|existing)_${w}`).test(k))) && !onFoot(p);
     let now = {};
@@ -82,7 +83,7 @@ const Features = (() => {
       const { name, on, e, feature } = fold, at = now[on];
       fold.marks?.remove();
       e.querySelector('span').innerHTML = T(`${name}.${{ street: 'street', map: 'map' }[on] || 'title'}`, { name: at?.place?.name });
-      e.hidden = !at || (feature.only && !towns[at.town].only?.includes(name)) || (feature.view && !towns[at.town].views.includes(feature.view)) || (feature.needs === 'narrow' && !narrow(at.street)) || (feature.needs === 'measured' && !measured(at.street)) || (feature.needs === 'offline' && !(navigator.serviceWorker && self.caches)) || false;
+      e.hidden = !at || (feature.only && !towns[at.town].only?.includes(name)) || (feature.view && !towns[at.town].views.includes(feature.view)) || (feature.needs === 'narrow' && !narrow(at.street)) || (feature.needs === 'doubt' && !doubt(at.street)) || (feature.needs === 'measured' && !measured(at.street)) || (feature.needs === 'offline' && !(navigator.serviceWorker && self.caches)) || false;
       if (fold.b) { fold.b.innerHTML = T(`${name}.map`); fold.b.hidden = e.hidden; if (e.hidden) e.open = false; }
       // a box and marks of its own for each call: what an earlier one still adds is not on the page any more
       const box = document.createElement('div'), marks = (fold.marks = L.layerGroup());

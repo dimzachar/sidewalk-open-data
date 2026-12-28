@@ -173,7 +173,7 @@ def features(data, page):
         if set(f) - {'on', 'view', 'towns', 'needs', 'first', 'open', 'act'} or not isinstance(f.get('on'), list) or not f['on'] or set(f['on']) - {'problem', 'map', 'town', 'area', 'street'}: sys.exit(f'{where} has a first line that site/features.js does not know: {first.strip()}')
         if 'view' in f and f['view'] not in views: sys.exit(f'{where} asks for the view {f["view"]}, which no town has.')
         if 'towns' in f and (not isinstance(f['towns'], list) or set(f['towns']) - set(known)): sys.exit(f'{where} names a town that is not on the map.')
-        if 'needs' in f and f['needs'] != 'offline' and (f['needs'] not in ('narrow', 'measured') or f['on'] != ['street']): sys.exit(f'{where} may only need "offline", or "narrow" or "measured" and those only under a street.')
+        if 'needs' in f and f['needs'] != 'offline' and (f['needs'] not in ('narrow', 'doubt', 'measured') or f['on'] != ['street']): sys.exit(f'{where} may only need "offline", or "narrow", "doubt" or "measured" and those only under a street.')
         text = {k: v for k, v in words.items() if k.startswith(name + '.')}; titles = [name + {'problem': '.title', 'map': '.map', 'town': '.title', 'area': '.title', 'street': '.street'}[on] for on in f['on']]
         for k in titles:
             if k not in text: sys.exit(f'{where} needs the text {k} in site/text/{name}.json.')
