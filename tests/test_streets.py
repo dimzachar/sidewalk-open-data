@@ -146,3 +146,14 @@ def test_the_browser_adds_the_names_that_are_not_stored(visit):
     page = visit(); page.goto(page.site + 'streets/en/lamia/1'); page.wait_for_selector('th a span[lang=el]')
     names = json.loads((ROOT / 'data/lamia-names.json').read_text(encoding='utf8')); a = page.locator('th a:has(span)').first
     assert a.locator('span').inner_text() == names[a.get_attribute('data-id')] and page.problems == []
+
+@pytest.mark.parametrize('town', ['athens', 'rafina', 'larissa', 'kifisia'])
+def test_a_row_with_a_missing_or_narrow_sidewalk_leads_to_the_button_for_who_cannot_pass(town):
+    """And no other row does: not one with a wide, unknown or only planned width."""
+    by = {s['id']: s for s in stretches(town)}; names = 'names' in town_files.towns(ROOT / 'data')[town]; seen = set()
+    for f in pages(town, 'el'):
+        for id, end in re.findall(rf'<a href="/#{town}(?:-\d+)?/([^/]+)/[\d.,-]+(/here)?"', f.read_text(encoding='utf8')):
+            s = by[html.unescape(id)]; w = [x for x in s['widths'] if x['part'] == 'sidewalk' and x['state'] == 'existing']
+            bad = not s['on_foot'] and bool(s['street_name'] or names) and any(x['figure'] == 'none' or (x['max_m'] or 9) <= 1.5 for x in w)
+            assert bool(end) == bad, id; seen.add(bad)
+    assert seen == ({False} if town == 'kifisia' else {True, False})

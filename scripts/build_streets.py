@@ -128,6 +128,11 @@ class Words:
 
 SIDES = ('north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west')
 
+LIMIT = 1.5
+def tight(s):
+    """Whether today's sidewalk is missing or at most LIMIT metres wide on a side. The link of such a row ends in "here": the map then has "I can't pass here" on top of the card (site/share.js)."""
+    return not s['on_foot'] and any(w['part'] == 'sidewalk' and w['state'] != 'planned' and (w['figure'] == 'none' or w['max_m'] is not None and w['max_m'] <= LIMIT) for w in s['widths'])
+
 def table(T, town, name, rows, columns, id, district, names_apart, start=1):
     """A street: its heading and its table."""
     esc, seen, body = html.escape, defaultdict(int), []
@@ -142,8 +147,9 @@ def table(T, town, name, rows, columns, id, district, names_apart, start=1):
         if seen[where] > 1: where += f', {seen[where]}'
         lat, lon = r['at']; part = f'-{district[s["id"]]}' if district else ''
         apart = f' data-id="{esc(s["id"])}"' if names_apart else ''
+        here = '/here' if (name or names_apart) and tight(s) else ''
         cells = ''.join(f'<td>{"<br>".join(map(esc, T.cell(c, s)))}</td>' for c in columns)
-        body.append(f'<tr><th scope="row"><a href="/#{town}{part}/{esc(s["id"])}/{lat:.5f},{lon:.5f}"{apart}>{where}</a> <span class="s">{T("length", m=max(1, round(r["length"])))}</span></th>{cells}</tr>')
+        body.append(f'<tr><th scope="row"><a href="/#{town}{part}/{esc(s["id"])}/{lat:.5f},{lon:.5f}{here}"{apart}>{where}</a> <span class="s">{T("length", m=max(1, round(r["length"])))}</span></th>{cells}</tr>')
     head = ''.join(f'<th scope="col">{esc(T(f"col.{c}"))}</th>' for c in ('part', *columns))
     return (f'<h2 id="s{id}">{title}</h2>' if title else '') + f'<table aria-labelledby="{f"s{id}" if title else "top"}"><thead><tr>{head}</tr></thead><tbody>\n' + '\n'.join(body) + '\n</tbody></table>'
 
