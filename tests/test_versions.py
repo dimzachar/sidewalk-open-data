@@ -99,6 +99,37 @@ def test_a_town_whose_data_is_not_there_yet_opens_a_little_later(host, phone, fi
     late(host, 2, file, file); page = phone('#lamia', False); page.wait_for_function("document.getElementById('town').dataset.town === 'lamia'", timeout=20000); ready(page, False)
     assert len(page.opened) == 1 and not host.faults
 
+PAGES = ['duel', 'homes', 'compare', 'school#athens', 'hospital', 'stop', 'el/duel', 'el/compare']
+
+def beside(browser, host, path):
+    page = browser.new_page(); page.problems, page.opened = [], []; page.on('pageerror', lambda e: page.problems.append(str(e))); page.on('request', lambda r: page.opened.append(r.url) if r.is_navigation_request() else None)
+    page.goto(host.url + path); page.wait_for_load_state('networkidle'); return page
+
+@pytest.mark.parametrize('path', [*PAGES, 'el/school'])
+def test_the_pages_beside_the_map_ask_only_for_scripts_with_a_version(host, browser, path):
+    if path == 'el/school': path = next((SITE / path).rglob('*.html')).relative_to(SITE).as_posix().removesuffix('.html')
+    page = beside(browser, host, path)
+    if 'compare' in path: page.locator('details:has(.mine) > summary:visible').first.click(); page.locator('.mine input:visible').first.wait_for()
+    code = [p for p in host.asked if p.endswith(('.js', 'known.json', 'my-street.json'))]; page.close()
+    assert len(code) > 2 and not [p for p in code if not p.startswith('v/')] and not page.problems and len(page.opened) == 1
+
+@pytest.mark.parametrize('path, file', [('duel', 'latin.js'), ('duel', 'duel.js'), ('duel', 'features/whole-street.js'), ('school', 'school.js'), ('homes', 'pick.js')])
+def test_a_page_beside_the_map_whose_first_scripts_are_not_there_yet_opens_again(host, browser, path, file):
+    late(host, 1, file); page = beside(browser, host, path); page.wait_for_timeout(1500); page.wait_for_load_state('networkidle')
+    page.problems.clear(); page.locator('select:visible, input:visible').first.wait_for(); assert len(page.opened) == 2 and not page.problems; page.close()
+
+def test_a_box_on_the_page_of_the_grades_waits_for_its_scripts(host, browser):
+    late(host, 1); page = beside(browser, host, 'compare'); page.locator('details:has(.mine) > summary:visible').first.click()
+    page.locator('.mine input:visible').first.wait_for(timeout=25000); assert len(page.opened) == 1 and not page.problems; page.close()
+
+def test_the_texts_of_a_school_are_waited_for(host, browser):
+    path = next((SITE / 'el/school').rglob('*.html')).relative_to(SITE).as_posix().removesuffix('.html'); late(host, 1, 'known.json'); page = beside(browser, host, path)
+    page.locator('select:visible').first.wait_for(timeout=15000); assert len(page.opened) == 1 and not page.problems; page.close()
+
+def test_a_kept_town_has_no_scripts_of_other_pages():
+    names = {p.split('/', 2)[-1] for p in json.loads((SITE / 'kept/rafina.json').read_text()) if p.startswith('v/')}
+    assert {'route.js', 'poster.js', 'features/who-fits.js', 'features/who-fits.json', 'later-poster.json'} <= names and not {'duel.js', 'homes.js', 'school.js', 'pick.js', 'my-street.js', 'my-street.json', 'picture.js'} & names
+
 def test_older_files_stay_for_some_days(host, later):
     now = datetime.datetime(2027, 1, 10, tzinfo=datetime.timezone.utc); online = json.loads(host.read('v/index.json')); a, b, c, d, *_ = [x for x in online if x.endswith('.js')]
     new = set(json.loads((later / 'v/index.json').read_text()))

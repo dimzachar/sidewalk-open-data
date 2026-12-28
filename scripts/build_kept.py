@@ -29,7 +29,11 @@ def fingerprint(b): return hashlib.sha256(b).hexdigest()[:20]
 
 def shared(out):
     """What the map needs in every town. '' is the page itself."""
-    with open(f'{out}/v/index.json', encoding='utf8') as f: scripts = [a for a in json.load(f) if a.split('/', 2)[2] not in NOT_KEPT]      # the scripts of the map and their texts, see scripts/build_versions.py
+    with open(f'{out}/v/index.json', encoding='utf8') as f: left = [a for a in json.load(f) if a.split('/', 2)[2] not in NOT_KEPT]
+    # the scripts of the map and their texts: those whose fingerprint is in the page, or in a script that is (scripts/build_versions.py). The rest are of other pages
+    scripts, texts = [], [bytes_of(out, '')]
+    while texts:
+        text = texts.pop(); found = [a for a in left if a.split('/')[1].encode() in text]; left = [a for a in left if a not in found]; scripts += found; texts += [bytes_of(out, a) for a in found]
     inside = [os.path.relpath(os.path.join(d, f), out) for d, _, files in os.walk(f'{out}/vendor') for f in files if not f.endswith('.txt') and f != 'LICENSE']
     return ['', 'el', *SHARED, 'kept.js', *scripts, *inside, 'icons/app-180.png', 'icons/app-192.png', 'app-en.webmanifest', 'app-el.webmanifest']
 

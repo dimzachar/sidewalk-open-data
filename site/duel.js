@@ -24,7 +24,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`
 const width = w => num(w, Number.isInteger(w * 10) ? 1 : 2);
 
 const files = {};
-const get = name => (files[name] ||= fetch('/' + name).then(r => { if (!r.ok) throw Error(name); return r.json(); }).catch(e => { delete files[name]; throw e; }));
+const get = name => (files[name] ||= arrived('/' + name, () => fetch('/' + name).then(r => { if (!r.ok) throw Error(name); return r.json(); })).catch(e => { delete files[name]; throw e; }));
 
 // ---- the streets
 const ready = {};
@@ -311,7 +311,7 @@ function result(a, b) {
 }
 // ---- the picture of a game between two neighbourhoods, drawn here because there are far too many pairs to keep one of each
 const WIDE = 1080, HIGH = 1350, SIDE = 64;
-const script = src => new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src, onload: done, onerror: no })));
+const script = src => arrived(src, () => new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src, onload: done, onerror: no }))));
 let pencil;
 function draw(a, b, { winner, limit, sums }) {
   const D = Picture.drawing, C = D.palette(), canvas = Object.assign(document.createElement('canvas'), { width: WIDE, height: HIGH }), c = canvas.getContext('2d'), width = WIDE - 2 * SIDE, d = 452, two = [a, b], names = plainly(two);

@@ -9,7 +9,7 @@ from build_versions import fingerprint
 
 DAYS = 3       # how long a page may stay open and still find its files
 MOST = 2000    # files. Cloudflare's free plan takes 20,000 for the whole site, and tests/test_streets.py keeps the site itself under 15,000
-ADDRESS = re.compile(r'v/([0-9a-f]{8})/(?:features/)?[\w-]+\.js(?:on)?')
+ADDRESS = re.compile(r'v/([0-9a-f]{8})/(?:[\w-]+/){0,2}[\w-]+\.js(?:on)?')
 
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20) as r: return r.read()

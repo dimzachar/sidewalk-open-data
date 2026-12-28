@@ -6,7 +6,7 @@
    - The letter is in Greek, because the municipality reads it. The English page has a translation.
    - Where no street is known to be without a good side there is neither a picture nor a letter.
    tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
-const told = document.getElementById('known'), { page: own, near, towns, text } = told.dataset.from ? await (await fetch(told.dataset.from)).json() : JSON.parse(told.textContent);
+const told = document.getElementById('known'), { page: own, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const LINES = 8, ROWS = 5, SAME = 60; // streets in the letter and on the picture, and metres: a school further than this from where the link points is another one
 const page = document.documentElement, lang = () => page.lang, esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);

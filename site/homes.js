@@ -17,7 +17,7 @@ const Homes = (() => {
   const width = w => num(w, Number.isInteger(w * 10) ? 1 : 2), ten = m => Math.round(m / 10) * 10;
 
   const files = {};
-  const get = name => (files[name] ||= fetch('/' + name).then(r => { if (!r.ok) throw Error(name); return r.json(); }).catch(e => { delete files[name]; throw e; }));
+  const get = name => (files[name] ||= arrived('/' + name, () => fetch('/' + name).then(r => { if (!r.ok) throw Error(name); return r.json(); })).catch(e => { delete files[name]; throw e; }));
 
   // ---- the data of a town
   const { line, judge } = Pick;
