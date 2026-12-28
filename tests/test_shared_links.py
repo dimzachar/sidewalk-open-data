@@ -43,3 +43,18 @@ def test_a_street_of_a_town_without_a_place_leads_to_the_letter(visit, locale, t
     page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390
     box.fill(typed); page.locator(f'#mine-out-{lang}-list li').first.wait_for(); box.press('Enter')
     page.wait_for_selector('#ask-body'); assert f'#{town}/' in page.url and name in page.input_value('#ask-body') and not page.problems
+
+@pytest.mark.parametrize('then', ['', '/here', '/write'])
+def test_a_link_to_a_street_puts_the_keyboard_there(visit, then):
+    """A link from a list, a letter or a message leads to one street. The keyboard and a screen reader started at the top of the page, before the map and the search."""
+    page = visit(390, 844, town='', locale='en-GB'); page.goto(page.site + 'worst/rafina'); link = page.locator('main:visible ol a[href$="/here"]').first.get_attribute('href').removesuffix('/here')
+    page.goto(page.site.rstrip('/') + link + then); at = '#feature-street-ask-town > summary' if then == '/write' else '#card h3'
+    page.wait_for_function('q => document.activeElement.matches(q)', arg=at); assert page.evaluate("document.activeElement.getBoundingClientRect().y < innerHeight")
+    if then == '/here': page.locator('#cant.asked #cant-press').wait_for(); page.keyboard.press('Tab'); page.keyboard.press('Tab'); assert page.evaluate('document.activeElement.id') == 'cant-press'      # the name, the button that closes the card, and then what the link is for
+    assert not page.problems
+
+def test_a_visitor_who_types_while_a_street_loads_keeps_the_search_box(visit):
+    page = visit(town='', locale='en-GB'); page.goto(page.site + 'worst/rafina'); link = page.locator('main:visible ol a[href$="/here"]').first.get_attribute('href').removesuffix('/here'); held = []
+    page.route('**/rafina.json', lambda r: held.append(r) if r.request.url == page.site + 'rafina.json' else r.continue_()); page.goto(page.site.rstrip('/') + link, wait_until='commit')
+    while not held: page.wait_for_timeout(50)
+    page.focus('#town'); held[0].continue_(); page.locator('#card h3').wait_for(); page.wait_for_timeout(300); assert page.evaluate('document.activeElement.id') == 'town' and not page.problems

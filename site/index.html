@@ -569,7 +569,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
  if(school&&area===to&&can('routes')){way={school:school[1]||''};$('walk').open=true} // a link of the page /schools
  if(printed&&area===to){$('g-town').open=$('sum').open=true;$('sum-msg').scrollIntoView({block:'end'});$('sum-print').focus({preventScroll:true})} // the link of a town's report. The visitor presses the button, because some phones let no page print by itself
  if(around&&area===to){const o=Find.areaAt(await get('neighbourhoods.json'),area,[+around[1],+around[2]]);if(o)await toArea(o);else say('hood.gone')} // the address of a neighbourhood
- if(street&&area===to){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));sent=[p,street.then];show(p,2);$('card').scrollIntoView()}else say('sharing.gone')}
+ if(street&&area===to){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));sent=[p,street.then];show(p,2);if(document.activeElement===document.body)meet();else $('card').scrollIntoView()}else say('sharing.gone')}
  }catch(e){console.error(e);fault(e,'loading the map');say('not_loaded')}
 })();
 map.on('zoomend',paint);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
