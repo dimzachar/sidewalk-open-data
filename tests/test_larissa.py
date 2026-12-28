@@ -52,7 +52,7 @@ def test_the_texts_give_the_lengths_in_the_data():
     for lang in ('en', 'el'):
         assert f'{road} ' in texts['from.larissa'][lang] and f'{walks} ' in texts['from.larissa'][lang] and f'{differ} ' in texts['read.larissa_sides'][lang]
 
-# road and each sidewalk of the planned cross-sections, from the values of category_width in the same layer
+# road and each sidewalk of the standard cross-sections, from the values of category_width in the same layer
 SECTIONS = {(2.8, 1.6), (4.6, 1.2), (5, 1.5), (6, 1.5), (6.5, 1.75), (7, 2), (8, 2), (8, 4.5), (9, 2), (9, 2.5), (9, 3), (9, 4.5), (10, 3), (10, 4.5), (11, 2), (11, 4.5), (12, 2), (12, 2.5), (12, 3), (13, 3), (14, 3)}
 
 def test_the_texts_say_how_many_widths_may_be_the_plan():

@@ -12,7 +12,7 @@ Downloads one layer, «ΟΔΟΙ» (streets), a thousand pieces at a time. It has
 
 Left blank, and counted when this runs: that contradiction; zeros; sidewalks of 10 m or more and roads over 25 m, which look like metres
 typed without the decimal point. They are not corrected. Streets the layer marks as not opened are left out.
-Not used: category_width (the planned cross-section) and road_width (nothing says what it measures).
+Not used: category_width (a list of standard cross-sections, filled on 157 pieces) and road_width (nothing says what it measures).
 """
 import json, os, subprocess, sys
 from collections import Counter
