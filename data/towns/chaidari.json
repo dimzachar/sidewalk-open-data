@@ -39,8 +39,8 @@
    "el": "Χαϊδάρι"
   },
   "headline.chaidari": {
-   "en": "On the main streets surveyed in Chaidari, {n}% of sidewalks are under 1.5 m wide or missing",
-   "el": "Στους κεντρικούς δρόμους του Χαϊδαρίου που αποτυπώθηκαν, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
+   "en": "On the main streets surveyed in Chaidari, {n}% of sidewalks are 1.5 m wide or less, or missing",
+   "el": "Στους κεντρικούς δρόμους του Χαϊδαρίου που αποτυπώθηκαν, το {n}% των πεζοδρομίων έχει πλάτος έως 1,5 μ. ή λείπει"
   },
   "lead.chaidari": {
    "en": "The widths come from a small map in the municipality’s mobility plan, in a file of January 2023. It covers about 20 streets in the centre and around schools, gives sidewalk widths in classes, and no road widths. The map is a picture, so some sides could not be read and are unknown.",
