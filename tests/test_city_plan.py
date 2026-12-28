@@ -52,6 +52,14 @@ def test_a_planned_width_has_enough_readings_and_the_rest_is_blank(town):
         return 0 < w <= 2 * build.REACH and p['plan_readings'] >= build.FEWEST and p['plan_state'] == ('pedestrian' if p['road_class'] in ('pedestrian', 'steps') else 'unknown')
     assert not bad(town, ok)
 
+@towns
+def test_the_card_names_the_document_that_the_open_dataset_names(town):
+    """Never "the municipality" for blocks that are the Technical Chamber's. Each town's own file says whose they are."""
+    x = json.loads((ROOT / f'_site/about-{town}.json').read_text(encoding='utf8')); shown = x['sources'][x['towns'][town]['source']]
+    said = town_files.open_data(ROOT / 'data'); own = said['sources'][said['towns'][town]['sources']['city_plan']]; own = town_files.published(ROOT / 'data')['sources'][own['from']] if 'from' in own else own
+    assert [shown[k] for k in ('title', 'title_el', 'url')] == [own[k] for k in ('title', 'title_el', 'url')]
+    if 'tee.gov.gr' in shown['url']: assert 'Technical Chamber' in shown['title'] and 'Τεχνικού Επιμελητηρίου' in shown['title_el']
+
 def test_leaves_out_repealed_blocks(tmp_path):
     block = lambda state, w: {'properties': {'isxys_ot': state}, 'geometry': {'type': 'Polygon', 'coordinates': [[(0, 0), (w, 0), (w, 1), (0, 1), (0, 0)]]}}
     (tmp_path / 'blocks').write_text(json.dumps({'features': [block('Ισχύοντα', 1), block('Κατεργηθέν', 2), block(None, 3)]}), encoding='utf8')
@@ -160,7 +168,7 @@ def opened(page, town='heraklion', name='Heraklion'):
 NOT_HELD = {'nikaia-rentis', 'keratsini-drapetsona', 'maroussi'}           # some of today's widths exist there but are not used here, so the page must not say none was found
 PLACES = [('nikaia-rentis', 'Nikaia-Rentis', 'a55eca78-e69f-426d-9c64-78f3478587aa'), ('heraklion', 'Heraklion', 'tsp_pol_ot'), ('patras', 'Patras', 'gissrvweb.geopatras.gr/webapps/g-opengeodata/'), ('agrinio', 'Agrinio', 'agriniovec-tsp_pol_ot'), ('messolonghi', 'Messolonghi', 'mesvec-tsp_pol_ot'), ('kalamata', 'Kalamata', 'klmtvec-tsp_pol_ot'),
           ('ilion', 'Ilion', 'ilionvec-tsp_pol_oikodomika_tetragona'), ('egaleo', 'Egaleo', 'gis-tsp_pol_ot'), ('agia-paraskevi', 'Agia Paraskevi', 'vec-tsp_pol_ot_xoris_tropop_ex'),
-          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2'), ('delta', 'Delta', 'delta_vec-tsp_pol_ot'), ('syros-ermoupoli', 'Syros-Ermoupoli', 'syros-tsp_pol_ot'), ('peristeri', 'Peristeri', 'YpovathroNew/FeatureServer/0'), ('voula', 'Voula', 'bd4f4cde-daca-4eab-829a-22a58a4797b9'), ('katerini', 'Katerini', '?page_id=29784'), ('penteli', 'Penteli', '%CE%B3%CE%B5%CF%89%CF%80%CF%8D%CE%BB%CE%B7/')]
+          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2'), ('delta', 'Delta', 'delta_vec-tsp_pol_ot'), ('syros-ermoupoli', 'Syros-Ermoupoli', 'syros-tsp_pol_ot'), ('peristeri', 'Peristeri', 'YpovathroNew/FeatureServer/0'), ('voula', 'Voula', 'bd4f4cde-daca-4eab-829a-22a58a4797b9'), ('katerini', 'Katerini', '?page_id=29784'), ('kifisia', 'Kifisia', 'sdigmap.tee.gov.gr/sdmquery/public/'), ('penteli', 'Penteli', '%CE%B3%CE%B5%CF%89%CF%80%CF%8D%CE%BB%CE%B7/')]
 
 @pytest.mark.parametrize('town, name, source', PLACES)
 def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, name, source):
@@ -172,7 +180,7 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
         assert page.locator(part).is_hidden(), part
     card = tap(page, 'City plan, planned')
     assert 'City plan, planned' in card and 'sidewalks included' in card and ('This map has no current road or sidewalk width' if town in NOT_HELD else 'No current road or sidewalk width found') in card
-    assert 'survey' not in card.lower() and 'Difference' not in card
+    assert 'survey' not in card.lower() and 'Difference' not in card and (town != 'kifisia' or 'national planning map of the Technical Chamber' in card and 'municipality' not in card.lower())
     assert page.locator(f'#card a[href$="{source}"]').count() == 1 and page.locator('#card a[href*="dimosagn"]').count() == 0
     if town_files.towns(ROOT / 'data')[town]['about'] == 'planned':       # what it says about the source is about this town alone
         about = page.locator('#about-planned')
