@@ -122,9 +122,9 @@ def load(data, out, kind='bus_stop', find=town_stops):
     return towns, {n: index['towns'][n]['name'] for n in closed}, index['built_on'], max(days)
 
 def address(town, t, s):
-    """The stretch on the map, in the form that site/share.js reads."""
+    """The stretch on the map, in the form that site/share.js reads. The lists that use this hold only narrow and missing sidewalks, so "here" puts "I can't pass here" on top of its card."""
     lat, lon = build_open_data.middle(s['line']); part = f"-{t['part'][s['id']]}" if 'part' in t else ''
-    return f"./#{town}{part}/{urllib.parse.quote(s['id'], safe='')}/{lat:.5f},{lon:.5f}"
+    return f"./#{town}{part}/{urllib.parse.quote(s['id'], safe='')}/{lat:.5f},{lon:.5f}" + ('/here' if s['street_name'] else '')
 
 def build(data, page, out):
     write(page, out, 'stops', town_files.texts(data, page), content, load(data, out))
