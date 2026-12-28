@@ -28,7 +28,7 @@ from latin import latin
 from page_folds import fold, folds
 
 TOP, LEAST, FIRST = 10, 100, 5      # streets in a list, the metres that each must have, and the streets on the preview
-TALL = 920                           # pixels: the height that the code for an article asks for. The longest list fits in it on a phone 320 wide
+TALL = 980                           # pixels: the height that the code for an article asks for. The longest list fits in it on a phone 320 wide, also in a wide font such as DejaVu Sans
 WIDE, MAP = 1080, 320                # pixels: the picture to send, and the height of its map
 FINE = 2                            # the map is drawn this many times larger and then made smaller
 
