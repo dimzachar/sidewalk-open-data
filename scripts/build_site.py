@@ -105,6 +105,7 @@ own|={k for k in T if k.startswith('health.') and k!='health.link'}       # thes
 own|={k for k in T if k.startswith('homes.') and k!='homes.link'}       # these are only on the page /homes
 own|={k for k in T if k.startswith('worst.')}       # these are only on the pages /worst/<town>
 own|={k for k in T if k.startswith('duel.') and k!='duel.link'}       # these are only on the page /duel
+own|={k for k in T if k.startswith('school.')}       # these are only on the page /school
 own|={k for k in T if k.startswith(('stops.','schools.')) and k not in('stops.link','schools.link')}       # these are only on the pages /stops and /schools
 with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=re.sub(r'(?m)^ *//.*\n','',i.read().split('*/\n',1)[1])      # without its explanations, because every visitor downloads it
 assert loader.count('__FEATURES__')==1
@@ -170,14 +171,14 @@ location.replace(reach?'./#{a}'+(reach[1]||'')+reach[2]:(q.get('lang')==='el'?'.
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
 import build_cant_pass;build_cant_pass.build(DATA,OUT,towns)        # the streets for which "I can't pass here" can be pressed
-import build_area_pages,build_legal,build_neighbourhoods,build_notfound,build_places,build_schools,build_space,build_stops,build_to_school,build_worst,side_by_side
+import build_area_pages,build_legal,build_neighbourhoods,build_notfound,build_places,build_school,build_schools,build_space,build_stops,build_to_school,build_worst,side_by_side
 side_by_side.run(
     streets=[lambda:build_streets.build(DATA,PAGE,OUT)],       # the streets as text, for people who cannot read the map
     schools=[lambda:build_to_school.build(DATA,OUT,towns),        # the schools for the walking routes, which /schools links to
              lambda:build_schools.build(DATA,PAGE,OUT)],        # the pages of the schools and bus stops with narrow or missing sidewalks
     stops=[lambda:build_stops.build(DATA,PAGE,OUT),
            lambda:build_health.build(DATA,PAGE,OUT)],       # the same page for hospitals, health centres and similar services
-    places=[lambda:build_places.build(DATA,OUT,towns),        # the schools and health services that the search box finds by name
+    places=[lambda:build_places.build(DATA,OUT,towns,build_school.build(DATA,PAGE,OUT,preview)),        # the page of one school, with a picture and a letter for parents, and the schools and health services that the search box finds by name
             lambda:build_compare.build(DATA,PAGE,OUT,preview,build_worst.build(DATA,PAGE,OUT,preview))],        # the page that ranks and grades the towns that can be compared, which links the lists of the worst streets
     neighbourhoods=[lambda:build_neighbourhoods.build(DATA,OUT,towns,T),        # the neighbourhoods that the search box finds by name
                     lambda:build_duel.build(DATA,PAGE,OUT,build_homes.build(DATA,PAGE,OUT),preview),        # the page that compares two homes, which starts from those neighbourhoods, and the game between two streets, which reads the same files

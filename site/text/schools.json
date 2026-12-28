@@ -14,6 +14,8 @@
  "schools.walk": {"en": "Walk from your street to a school", "el": "Με τα πόδια από τον δρόμο σας ως το σχολείο"},
  "schools.walk_lead": {"en": "Choose your town. The map then compares the shortest route to a school with one that has more sidewalk, and says how much of each is unknown. What you type stays in your browser.", "el": "Επιλέξτε την πόλη σας. Ο χάρτης συγκρίνει τη συντομότερη διαδρομή ως ένα σχολείο με μία που έχει περισσότερο πεζοδρόμιο και λέει πόσο μέρος της καθεμιάς είναι άγνωστο. Ό,τι γράφετε μένει στον browser σας."},
  "schools.walk_here": {"en": "Find a walk to this school", "el": "Βρείτε διαδρομή ως αυτό το σχολείο"},
+ "schools.ask": {"en": "Picture and letter for this school", "el": "Εικόνα και γράμμα για αυτό το σχολείο"},
+ "schools.ask_any": {"en": "Find your child’s school: a picture to share and a letter to the municipality", "el": "Βρείτε το σχολείο του παιδιού σας: εικόνα για κοινοποίηση και γράμμα προς τον δήμο"},
  "schools.near": {"en": "Related lists", "el": "Σχετικές λίστες"},
  "schools.near.fix": {"en": "This page starts from the school and looks only at the streets around it. “Fix first” starts from the street: it ranks the streets of a town, and a school nearby is one of its reasons.", "el": "Αυτή η σελίδα ξεκινά από το σχολείο και βλέπει μόνο τους δρόμους γύρω του. Το «Πού πρώτα» ξεκινά από τον δρόμο: κατατάσσει τους δρόμους μιας πόλης, και ένα κοντινό σχολείο είναι ένας από τους λόγους."},
  "schools.near.map": {"en": "Open the map", "el": "Άνοιγμα του χάρτη"},

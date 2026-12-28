@@ -248,6 +248,14 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - All streets beside the grounds count, because nobody recorded where the gate is. The nearest street alone would list about twice as many, with schools that have a wide sidewalk or a pedestrian street on another side.
 - A school with one unknown street beside it, and no good one, is counted as unknown.
 
+### The page of one school
+
+[`/school`](https://sidewalk-map.q2wz0v.workers.dev/school) is for a parent: the streets within 150 m of the school where neither side has a wide enough sidewalk, a picture of them to share, and a letter to the municipality. `scripts/build_school.py` counts, and its start has the rules. `site/school.js` draws the picture and writes the letter in the browser. The page sends and stores nothing, and a new town needs nothing here.
+
+- It has every school near a measured street, not only those on `/schools`. A school with no such street gets neither a picture nor a letter.
+- `/school#<town>/<lat>,<lon>` opens one school. People send these links, so the form must keep working. The point is that of the school in OpenStreetMap, and one up to 60 m away still counts.
+- The ways in are `/schools` and the note on the card after a school was looked up on the map.
+
 ## Health services
 
 `scripts/build_health.py` writes [`/health`](https://sidewalk-map.q2wz0v.workers.dev/health) with the rules of `/schools`, for hospitals, health centres, diagnostic centres, care homes and day centres.

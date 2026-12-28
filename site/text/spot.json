@@ -10,5 +10,8 @@
   "el": "Σχολεία και υπηρεσίες υγείας που δεν εμφανίζονται: {n}. Γράψτε περισσότερα γράμματα ή προσθέστε την πόλη."},
  "spot.found": {
   "en": "This is the street on the map nearest to {name}, about {n} m away. The entrance may be on another street. The place comes from OpenStreetMap.",
-  "el": "Αυτός είναι ο πιο κοντινός δρόμος στον χάρτη για: {name}, περίπου {n} μ. μακριά. Η είσοδος μπορεί να είναι σε άλλον δρόμο. Το σημείο προέρχεται από το OpenStreetMap."}
+  "el": "Αυτός είναι ο πιο κοντινός δρόμος στον χάρτη για: {name}, περίπου {n} μ. μακριά. Η είσοδος μπορεί να είναι σε άλλον δρόμο. Το σημείο προέρχεται από το OpenStreetMap."},
+ "spot.letter": {
+  "en": "Picture and letter for this school",
+  "el": "Εικόνα και γράμμα για αυτό το σχολείο"}
 }
