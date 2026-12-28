@@ -25,7 +25,7 @@ __CONTENT__<script>
 const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
 let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
 b.hidden=false;show(l);
-// a town that is opened gets a box for the visitor's own street
-for(const e of document.querySelectorAll('li[data-town]>details'))e.addEventListener('toggle',()=>{const at=e.querySelector('.mine');if(e.open&&at&&!at.firstChild)import('/my-street.js').then(m=>m.default(at,e.parentNode.dataset.town)).catch(console.error)});
+// a town that is opened gets a box for the visitor's own street, and so does the fold with the towns that have no place
+for(const at of document.querySelectorAll('.mine')){const e=at.closest('details');e.addEventListener('toggle',()=>{if(e.open&&!at.firstChild)import('/my-street.js').then(m=>m.default(at,e.parentNode.dataset.town||'')).catch(console.error)})}
 for(const c of document.querySelectorAll('.copy')){const says=c.textContent;c.onclick=async()=>{try{await navigator.clipboard.writeText([...c.previousElementSibling.children].map(p=>p.textContent).join('\n'));c.textContent=c.dataset.done}catch{c.textContent=c.dataset.failed}setTimeout(()=>c.textContent=says,2500)}}
 </script></body></html>

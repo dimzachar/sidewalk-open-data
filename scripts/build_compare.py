@@ -141,7 +141,7 @@ def content(texts, towns, lists, reasons, given, lang, day, worst):
         quote = T('quote.' + l['area'], limit=limit, towns=', '.join(f"{name(r['town'])} {round(r['share'])}%" for r in l['towns']))
         out.append(fold(esc(texts['fold.quote'][lang]), f'<blockquote><p>{esc(quote)}</p><p class="s">{esc(T("credit", day=today))} {SITE}/compare</p></blockquote><button class="copy" data-done="{esc(T("copied"))}" data-failed="{esc(T("failed"))}">{esc(T("copy"))}</button>', 3, of='data-quote') + '</section>')
     read = second + '<ul>' + ''.join(f'<li>{esc(T("note." + k, n=MARGIN))}</li>' for k in ('share', 'unknown', 'clear', 'method', 'margin')) + ''.join(f'<li>{esc(G("note." + k))}</li>' for k in ('what', 'who', 'near')) + '</ul>'
-    left = f'<p>{esc(T("out_lead"))}</p><dl>'
+    left = f'<p>{esc(T("out_lead"))}</p><div class="mine"></div><dl>'
     for n, r in reasons.items():
         if r == 'planned': continue
         left += (f'<dt>{link(n)}</dt><dd data-town="{n}">{esc(why(texts, towns, n, r, lang))} <span class="s">{esc(towns[n]["coverage"][lang])}</span></dd>')

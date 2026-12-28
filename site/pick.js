@@ -16,10 +16,11 @@ const Pick = (() => {
   /** The rows of a town's file in homes/, as whole-street.js reads them. names: those of the town that come in a file of their own. */
   const rows = (t, names) => t.rows.map(([id, name, part, long, left, right, foot, at]) => ({ id, street_name: names[id] ?? t.names[name], part, length_m: long, sides: [left, right], foot, xy: line(at) }));
   const middle = xy => { const [a, b] = xy.length > 2 ? [xy[(xy.length - 1) >> 1], xy[((xy.length - 1) >> 1) + 1]] : xy; return [0, 1].map(i => +((a[i] + b[i]) / 2).toFixed(5)); };
-  /** Where the map opens the worst stretch among these rows, with its letter to the municipality when it has one. t: the town's file. */
+  /** Where the map opens the worst stretch among these rows, with its letter to the municipality when a sidewalk is missing or narrow there, or when no width of these rows is known. t: the town's file. */
   function letter(t, town, rows, lang) {
-    const says = t.widths.map(w => judge(w, LETTER)), bad = r => (r.foot ? 0 : r.sides.filter(w => ['none', 'narrow'].includes(says[w])).length * r.length_m), r = rows.reduce((x, y) => (bad(y) > bad(x) ? y : x));
-    return `${lang === 'el' ? '/el' : '/'}#${town}${r.part ? `-${r.part}` : ''}/${encodeURIComponent(r.id)}/${middle(r.xy).reverse().join()}${bad(r) ? '/write' : ''}`;
+    const says = t.widths.map(w => judge(w, LETTER)), bad = r => (r.foot ? 0 : r.sides.filter(w => ['none', 'narrow'].includes(says[w])).length * r.length_m), r = rows.reduce((x, y) => (bad(y) > bad(x) ? y : x)),
+      unknown = rows.every(r => !r.foot && r.sides.every(w => !w));
+    return `${lang === 'el' ? '/el' : '/'}#${town}${r.part ? `-${r.part}` : ''}/${encodeURIComponent(r.id)}/${middle(r.xy).reverse().join()}${bad(r) || unknown ? '/write' : ''}`;
   }
   const { plain, sound, words } = Towns;
   /** The names that the box looks through. get: fetches a file, once. */
