@@ -53,7 +53,7 @@ def around(data, town, t, features):
         with open(path, encoding='utf8') as f: return json.load(f)
     file = t['map'].get('file'); places = load(f'{data}/places/{file}.json' if file else f'{data}/places.json')
     if file: places = places['places'] if places else []
-    found = [[kind, *p] for kind, name in enumerate(('school', 'health')) for p in build_to_school.schools(build_health.without_practices([{'osm': None, **p} for p in places]), features, name)] if places else []
+    found = [[kind, *p[:3]] for kind, name in enumerate(('school', 'health')) for p in build_to_school.schools(build_health.services([{'osm': None, **p} for p in places]), features, name)] if places else []
     own = lambda path: [x for x in (load(path) or {'features': []})['features'] if x['properties']['settlement'] == town]
     paths = own(f'{data}/footpaths/{town}.geojson' if file else f'{data}/footpaths.geojson'); links = own(f'{data}/links/{town}.geojson') if 'links' in t['map'] else []
     stairs = [] if file else [x['geometry'] for x in own(f'{data}/access.geojson') if x['properties']['kind'] == 'steps']

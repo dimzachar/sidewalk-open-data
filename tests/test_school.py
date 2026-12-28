@@ -107,12 +107,22 @@ def test_the_list_and_a_school_found_on_the_map_lead_there(visit):
 
 def test_the_link_of_every_school_shows_its_own_name_and_picture():
     for town, t in KNOWN.items():
-        there = {'-'.join(map(str, x['at'])): x for x in t['places'] if x['streets']}; assert {f.stem for f in (SITE / 'school' / town).glob('*.html')} == set(there)
+        there = {'-'.join(map(str, x['at'])): x for x in t['places'] if x['streets']}; assert {f.stem for f in (SITE / 'school' / town).glob('*.html')} == set(there) | {'-'.join(map(str, p)) for x in there.values() for p in x.get('was', [])}
         for path, x in there.items():
             page = html.unescape((SITE / f'school/{town}/{path}.html').read_text(encoding='utf8')); title = re.search('og:title" content="([^"]*(?:"[^>]*)?)">', page)[1]
             assert (x['name'] or TEXT['schools.unnamed']['el']) in page.split('og:title')[1].split('og:description')[0] and x.get('next', t['name'])['el'] in title and f"{x['metres'][0]} μ." in page.split('og:description')[1].split('og:type')[0], (town, path)
             assert f'/pictures/school/{town}/{path}.png?v=' in page and f"location.replace('/school#{town}/{path.replace('-', ',')}')" in page and not re.search(r'\{\w+\}|None|nan', page), (town, path)
             picture = SITE / f'pictures/school/{town}/{path}.png'; assert picture.stat().st_size < 200_000 and Image.open(picture).size == (1200, 630)
+
+def test_links_to_a_piece_of_a_school_open_the_whole_school(visit):
+    """The 10th primary school of Chania stood in the list three times, and each of the three had links of its own."""
+    [x] = [s for s in KNOWN['chania']['places'] if s['name'] == '10ο Δημοτικό Σχολείο Χανίων']; assert len(x['was']) == 2; page = visit(390, 844, town='', locale='el-GR')
+    for lat, lon in x['was']:
+        for address in (f'school/chania/{lat}-{lon}', f'school#chania/{lat},{lon}'):
+            page.goto('about:blank'); page.goto(page.site + address); page.locator('.pic img').wait_for()
+            assert page.inner_text('main:visible h1') == x['name'] and page.url == page.site + f"school/chania/{x['at'][0]}-{x['at'][1]}"
+        page.goto('about:blank'); page.goto(page.site + f'#chania/to-school/{lat},{lon}'); page.wait_for_function("[...document.querySelectorAll('#walk input')].some(i => i.value.includes('10ο Δημοτικό'))")
+    assert not page.problems
 
 def test_a_link_opens_the_school_and_the_address_bar_keeps_it(visit):
     t = KNOWN['athens']; x = next(s for s in t['places'] if s['name'] == '66ο Γυμνάσιο Αθηνών'); (lat, lon) = x['at']; own = f'school/athens/{lat}-{lon}'; page = visit(390, 844, town='', locale='el-GR')

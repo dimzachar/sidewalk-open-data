@@ -24,8 +24,8 @@ def test_every_school_offered_is_within_reach_of_a_street():
     for town, t in TOWNS.items():
         rows = json.loads((ROOT / f"data/{t.get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']
         near = near_ramps.STRtree(lines := [near_ramps.metres(LineString(x['geometry']['coordinates'])) for x in rows if 'file' in t or x['properties']['settlement'] == town])
-        for name, *at in schools(town):
-            p = near_ramps.metres(Point(at)); assert p.distance(lines[near.nearest(p)]) < B.REACH, (town, name)
+        for name, lon, lat, *was in schools(town):
+            for at in ((lon, lat), *(was[0] if was else [])): p = near_ramps.metres(Point(at)); assert p.distance(lines[near.nearest(p)]) < B.REACH, (town, name)
     assert len(schools('athens')) > 200 and set(B.towns(ROOT / '_site')) == {n for n in TOWNS if schools(n)}
 
 def test_a_large_school_ends_at_the_edge_of_its_grounds_and_a_far_one_is_left_out():

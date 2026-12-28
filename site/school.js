@@ -22,7 +22,7 @@ function read() {
   return m && Object.hasOwn(towns, m[1]) ? { town: m[1], at: m[2] && [+m[2], +m[3]] } : {};
 }
 function find(t, [lat, lon]) {
-  const far = s => Math.hypot((s.at[1] - lon) * Math.cos(lat * Math.PI / 180), s.at[0] - lat) * 111195;
+  const far = s => Math.min(...[s.at, ...(s.was || [])].map(p => Math.hypot((p[1] - lon) * Math.cos(lat * Math.PI / 180), p[0] - lat) * 111195)); // "was": the other pieces of a school that the map has in several
   const best = t.places.reduce((a, b) => (far(b) < far(a) ? b : a));
   return far(best) <= SAME ? best : null;
 }

@@ -274,7 +274,8 @@ New versions go online many times a day, and pages that are open then fetch the 
 [`/school`](https://sidewalk-map.q2wz0v.workers.dev/school) is for a parent: the streets within 150 m of the school where neither side has a wide enough sidewalk, a picture of them to share, and a letter to the municipality. `scripts/build_school.py` counts, and its start has the rules. `site/school.js` draws the picture and writes the letter in the browser. The page sends and stores nothing, and a new town needs nothing here.
 
 - It has every school near a measured street, not only those on `/schools`. A school with no such street gets neither a picture nor a letter.
-- `/school/<town>/<lat>-<lon>` is the link of a school with something to send, so that an app shows the picture of that school beside it. It is a small file with the preview, about 580 of them with as many pictures, and it leads on to `/school#<town>/<lat>,<lon>`. People have links of both forms, so both must keep working.
+- `/school/<town>/<lat>-<lon>` is the link of a school with something to send, so that an app shows the picture of that school beside it. It is a small file with the preview, about 560 of them with as many pictures, and it leads on to `/school#<town>/<lat>,<lon>`. People have links of both forms, so both must keep working.
+- OpenStreetMap often draws the buildings or yards of one school each by itself. Those of one name within 100 m of each other are one school with all its grounds, on every page (`sites()` in `scripts/near_ramps.py`). Accents, capitals and punctuation make no other name. The points that it had before are in `was`, and their links open the same school.
 - OpenStreetMap has some conservatories, tutoring and driving schools as schools. `NO_SCHOOLS` in `scripts/near_ramps.py` leaves out those whose name or tags say so, on every page and in "Fix first". Look at the names of a new town and add its own.
 - The point is that of the school in OpenStreetMap. When a school has moved a little, `/404` leads its old address on to `/school`, which finds it up to 60 m away.
 - A school or health service just over the boundary is shown under its own municipality, and the page says that only the streets on the town's side count. Which these are is in `data/places_next_town.json`, written by `scripts/fetch_next_towns.py`: run it again after `fetch_town_places.py`, and add a line there for a new town with places at its boundary.
@@ -285,7 +286,7 @@ New versions go online many times a day, and pages that are open then fetch the 
 `scripts/build_health.py` writes [`/health`](https://sidewalk-map.q2wz0v.workers.dev/health) with the rules of `/schools`, for hospitals, health centres, diagnostic centres, care homes and day centres.
 
 - OpenStreetMap maps some practices of one doctor as a clinic. `PRACTICES` in the script leaves those out by their OpenStreetMap id. Look at the health services of a new town and add its practices there. "Fix first" does not count them either. They stay in `data/places/`.
-- A service that OpenStreetMap has twice, or under a second name from the municipality, counts once (`services()`).
+- A service that OpenStreetMap has twice, or under a second name from the municipality, counts once (`services()`): the same name within 100 m, or within 30 m a name that goes on where the other ends, such as "New Building". The links of both entries work.
 
 ### The page of one hospital or health centre
 
