@@ -4,6 +4,8 @@
  "node/4246016833": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
  "node/4246016834": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
  "node/4384304721": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "node/4394190110": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "relation/19025814": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "way/102400776": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/102400778": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/102411238": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
@@ -23,6 +25,7 @@
  "way/497719704": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
  "way/518515745": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/525860472": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "way/767604691": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
  "way/976106841": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"}
 },
 "ilioupoli": {
@@ -41,7 +44,8 @@
  "way/1038001081": {"el": "Δήμος Ηρακλείου Αττικής", "en": "Municipality of Iraklio Attikis"},
  "way/219387346": {"el": "Δήμος Αμαρουσίου", "en": "Municipality of Marousi"},
  "way/387591947": {"el": "Δήμος Ηρακλείου Αττικής", "en": "Municipality of Iraklio Attikis"},
- "way/448988168": {"el": "Δήμος Αμαρουσίου", "en": "Municipality of Marousi"}
+ "way/448988168": {"el": "Δήμος Αμαρουσίου", "en": "Municipality of Marousi"},
+ "way/590497660": {"el": "Δήμος Ηρακλείου Αττικής", "en": "Municipality of Iraklio Attikis"}
 },
 "irakleio": {
  "node/9437291754": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
@@ -51,6 +55,7 @@
  "way/1023643953": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
  "way/1038021616": {"el": "Δήμος Λυκόβρυσης - Πεύκης", "en": "Municipality of Likovrisi - Pefki"},
  "way/409047912": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
+ "way/569775435": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
  "way/775565835": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"}
 },
 "thessaloniki": {
