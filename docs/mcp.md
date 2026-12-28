@@ -14,6 +14,12 @@ It is free, read-only and needs no account. It answers from the same published f
 
 > Which streets within 200 m of the school at 37.9868, 23.7343 in Athens have no sidewalk, or one under a metre?
 
+Or, about streets that need work:
+
+> Ποιοι είναι οι χειρότεροι δρόμοι για περπάτημα στα Χανιά;
+
+> Which streets around the 66ο Γυμνάσιο in Athens have no good sidewalk, and how do I write to the municipality?
+
 **Claude Code.**
 
 ```
@@ -24,12 +30,16 @@ claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.de
 
 | Tool | What it answers |
 |---|---|
-| `list_towns` | Which towns there are, which widths each has, and the credit and terms of each |
+| `list_towns` | Which towns there are, and which parts of the street each has widths of, today or planned. With `town`, the lengths, kinds of width, area, credit and terms of that one. With `details` `true`, those of all towns, which was the only answer until 28 December 2026 |
 | `streets_in_area` | Stretches within 225 m of a point, nearest first, and the street length by kind of sidewalk. Can list only those without a sidewalk, or with one narrower than you say |
 | `find_street` | One street by its Greek name, with or without accents |
 | `narrowest_streets` | The narrowest streets of one town, by sidewalk, road or whole street, in the town's own width classes |
+| `worst_streets` | The ten worst streets of one town to walk, as on `/worst/<town>`, with links to the map and to a ready letter |
+| `bad_streets_near_place` | The streets within 150 m of one school, health service or bus stop without a good side, as on its own page, with the link to the ready letter |
 | `find_places` | Schools, health services and bus stops, for Agios Nikolaos and Elounda only |
 | `street_model` | Street lines in metres with road, left and right sidewalk widths, for games and 3D models. At most 450 by 450 m at a time |
+
+A town can be given by its key or by its whole name in English or Greek: `chania`, Chania or Χανιά.
 
 ## Reading an answer
 
@@ -51,6 +61,19 @@ Ask, for example:
 - A missing sidewalk has no width, so it is not ranked. `missing_m` counts its metres, and `unread_m` those about which the source says nothing.
 - Places of different towns cannot be compared, because their classes and methods differ.
 - Left out: pedestrian streets and steps, streets without a name and those with under 100 m read. Streets of the same name in one town count as one. A list has 200 streets at most.
+
+## The worst streets, and those around a school
+
+`worst_streets` and `bad_streets_near_place` say what the pages [`/worst/<town>`](https://sidewalk-map.q2wz0v.workers.dev/worst/athens), `/school`, `/hospital` and `/stop` say. They read the figures of those pages and count nothing again.
+
+- Both count metres of street where **neither side** has a wide enough sidewalk: 1.5 m, or 1 m where the town's own classes have no limit at 1.5 m, as in Athens. A width is that of the whole sidewalk, not of the clear passage. `limits` says this with every answer: pass it on.
+- Only recorded widths of today count. Planned and estimated widths never do. For a town that has only planned widths, both tools say that nothing records its sidewalks.
+- What they do not have is not known to be good. `not_known_well_enough` counts the metres nearby that no source tells enough about.
+- `of_them_without_any_sidewalk` is left out where the source does not say where a sidewalk is missing.
+- `worst_streets` has the towns whose sidewalks were surveyed and that have ten such streets of 100 m. For any other town it names those that have a list.
+- `bad_streets_near_place` finds a place by its name in Greek or in Latin letters, or by a part of it: 66ο Γυμνάσιο, 66 Γυμνάσιο and Gymnasio 66 are the same. If several fit, it lists them, each with an `id` to ask again with. Without a name it lists the places of the town. Of bus stops it has only those where both sides at the stop itself are narrow or missing.
+- `language` `el` gives the texts and links in Greek.
+- The server only reads. It does not press "I can't pass here" and sends no letter. `ready_letter` and `page_with_the_ready_letter` open a letter that the person changes and sends.
 
 ## Building streets: one block in Athens
 

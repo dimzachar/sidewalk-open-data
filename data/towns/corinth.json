@@ -106,5 +106,10 @@
  },
  "pages": {
   "Corinth city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "protokollo@korinthos.gr",
+  "page": "https://korinthos.gr/epikoinwnia/",
+  "seen": "2026-12-28"
  }
 }

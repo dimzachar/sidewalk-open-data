@@ -200,15 +200,29 @@ const Picture = (() => {
 
   // ---- from a stretch of the page to a file
   const ZOOM = 16, tile = ([lon, lat]) => [(lon + 180) / 360, (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2].map(v => Math.floor(v * 2 ** ZOOM)).join('/');
+  /** The stretches around a point, as the open dataset has them. They come from squares/, where one file holds several map squares (scripts/build_open_data.py). */
+  let packs;
+  async function near(get, at, again = true) {
+    const known = packs;
+    packs ||= new Set(await get('squares/index.json'));
+    const [x, y] = tile(at).split('/'), name = Array.from({ length: ZOOM }, (_, up) => `${ZOOM - up}-${x >> up}-${y >> up}`).find(n => packs.has(n));
+    try {
+      return name ? (await get(`squares/${name}.json`)).stretches : []; // no street is there
+    } catch (e) {
+      packs = null;
+      if (known && again) return near(get, at, false); // the site was updated while this page was open, and its files hold other squares now
+      throw e;
+    }
+  }
   let index;
   async function make(t, p) {
-    const [all, near] = await Promise.all([index || t.get('data/v1/index.json'), t.get(`data/v1/tiles/${ZOOM}/${tile(p.xy[0])}.json`),
+    const [all, there] = await Promise.all([index || t.get('data/v1/index.json'), near(t.get, p.xy[0]),
       ...[600, 800].map(w => document.fonts.load(font(w, 40), 'Αα Aa').catch(() => 0))]); // without the site's font it is drawn in the phone's own
     index = all;
-    const s = near.stretches.find(s => s.id === p.id && s.town === p.settlement), f = facts(s), x = texts(t, s, f, all), canvas = draw(x, f);
+    const s = there.find(s => s.id === p.id && s.town === p.settlement), f = facts(s), x = texts(t, s, f, all), canvas = draw(x, f);
     const blob = await new Promise(done => canvas.toBlob(done, 'image/png'));
     return { x, s, f, town: all.towns[s.town], file: new File([blob], `${p.settlement}-${(p.street_name ? x.name : p.id).replace(/[^\p{L}\p{N}]+/gu, '-')}.png`, { type: 'image/png' }) };
   }
 
-  return { make, facts, message, texts, tile, drawing: { palette, building, pram, car, write, font, shade, drawn, hatch } };
+  return { make, facts, message, texts, near, drawing: { palette, building, pram, car, write, font, shade, drawn, hatch } };
 })();

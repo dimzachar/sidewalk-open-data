@@ -1,13 +1,13 @@
-<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>__TITLE__</title><meta name="description" content="__DESCRIPTION__">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title><meta name="description" data-el="__DESCRIPTION_EL__" content="__DESCRIPTION__">
 __PREVIEW__
 <link rel="stylesheet" href="/vendor/commissioner/commissioner.css">
 <style>
 :root{color-scheme:light dark;__COLOURS__}
 *{box-sizing:border-box;min-width:0}body{margin:0 auto;max-width:640px;padding:24px 22px 60px;background:var(--land);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow-wrap:break-word}
-h1{font-size:32px;line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}h2{font-size:22px;line-height:1.2;font-weight:800;margin:36px 0 12px}h3{font-size:18px;line-height:1.3;font-weight:800;margin:0}
+h1{font-size:32px;line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}h2{font-size:22px;line-height:1.2;font-weight:800;margin:36px 0 12px}
 p{margin:0 0 10px}a{color:inherit}.s{color:var(--soft);font-size:14px}ul{padding-left:20px}li{margin-bottom:8px}ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}ol li{margin:0}
-ol summary{flex-wrap:wrap}.place{flex:0 0 24px;font-size:20px;line-height:1.1;font-weight:800;color:var(--soft)}ol .fold>summary>h3{font-weight:800}ol .fold>div{padding-left:36px}
+ol summary{flex-wrap:wrap}.place{flex:0 0 24px;font-size:20px;line-height:1.1;font-weight:800;color:var(--soft)}ol .fold>summary>h2{font-weight:800;min-width:min-content}ol .fold>div{padding-left:36px}
 ol summary .bar{order:1;flex:0 0 calc(100% - 36px);margin:6px 0 0 36px;display:flex;height:8px}.bar i{height:100%}.bar .none,.key .none{background:var(--w0)}.bar .narrow,.key .narrow{background:var(--w1)}ol summary .s{order:2;flex:0 0 100%;padding-left:36px}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px}.key i{display:inline-block;width:20px;height:8px;margin-right:7px;vertical-align:1px}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.act :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--ink);border-radius:4px;text-decoration:none;cursor:pointer}.act .first{background:var(--ink);color:var(--land)}.act :is(a,button):hover{text-decoration:underline}
@@ -19,17 +19,17 @@ img{display:block;width:100%;max-width:420px;height:auto}
 <button id="lang" hidden data-en="__OTHER_EN__" data-el="__OTHER_EL__"></button>
 __CONTENT__<script>
 // scripts/build_worst.py writes the content, in both languages, from the open dataset and text/worst.json
-const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n);ready(n)}};
-// the picture is fetched when it comes near, because a phone lets a page send only right after the press
+const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
+let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
+const asked=new URLSearchParams(location.search).get('lang');if(asked=='el'||asked=='en')l=asked; // a link in an article keeps the language of the article
+b.hidden=false;show(l);
+// the picture is fetched when it comes near, because a phone lets a page send only right after the press. In a hidden language it never does
 const files={},text=m=>`${m.querySelector('h1').textContent}\n${location.origin}${location.pathname}`;
-const ready=l=>{const m=document.querySelector(`main[lang=${l}]`),e=m.querySelector('.send');if(e.dataset.seen||!navigator.share)return;e.dataset.seen=1;e.hidden=false;
+if(navigator.share)for(const m of document.querySelectorAll('main')){const l=m.lang,e=m.querySelector('.send');e.hidden=false;
 new IntersectionObserver((seen,o)=>{if(!seen.some(x=>x.isIntersecting))return;o.disconnect();fetch(e.dataset.file).then(r=>r.blob()).then(f=>{files[l]=new File([f],e.dataset.name,{type:'image/png'})}).catch(console.error)},{rootMargin:'400px'}).observe(e);
-e.onclick=()=>{const all={files:[files[l]],text:text(m)};navigator.share(files[l]&&navigator.canShare?.(all)?all:{text:text(m)}).catch(x=>{if(x.name!=='AbortError')m.querySelector('.said').textContent=e.dataset.failed})}};
+e.onclick=()=>{const all={files:[files[l]],text:text(m)};navigator.share(files[l]&&navigator.canShare?.(all)?all:{text:text(m)}).catch(x=>{if(x.name!=='AbortError')m.querySelector('.said').textContent=e.dataset.failed})}}
 for(const c of document.querySelectorAll('.copy'))c.onclick=async()=>{const s=c.closest('main').querySelector('.said');try{await navigator.clipboard.writeText(location.origin+location.pathname);s.textContent=c.dataset.done}catch{s.textContent=location.origin+location.pathname}};
 // the code for an article asks at the address where this page was opened
 for(const e of document.querySelectorAll('.code')){e.value=e.value.replace('src="',`src="${location.origin}`);e.onfocus=()=>e.select()}
 for(const c of document.querySelectorAll('.copy-code'))c.onclick=async()=>{const d=c.closest('details'),e=d.querySelector('.code'),s=d.querySelector('.told');try{await navigator.clipboard.writeText(e.value);s.textContent=c.dataset.done}catch{e.focus();s.textContent=c.dataset.failed}};
-let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
-const asked=new URLSearchParams(location.search).get('lang');if(asked=='el'||asked=='en')l=asked; // a link in an article keeps the language of the article
-b.hidden=false;show(l);ready(l);
 </script></body></html>

@@ -75,7 +75,7 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 | `/api/health`, `/api/nightly/*` | 30 a minute per visitor. The backup and each batch of checks run once a day |
 
 - A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. Only "I can't pass here" keeps a code made from it, for a day. For that code only the first three groups of an IPv6 address count (`GROUPS` in `worker/cant-pass.ts`), because one home line often has 256 such halves and a rented server 65,536. People who share a connection, as on many mobile networks, count once a day for a street, so the number is rather too low. The limits a minute are approximate, and each Cloudflare location counts for itself.
-- `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there.
+- `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there. The free plan takes 20,000 files, and `scripts/deploy.sh` may keep up to 2,000 older ones beside those of the build. So pack many small files into fewer, as `squares/` does with the 4,300 map squares and `tables/` with the 2,250 pages of tables under `/streets` (`scripts/pack_tables.py`), and never let the Worker answer what a shared link opens: 100,000 requests a day are free.
 - At any other address without a page, visitors get `site/404.html`, which leads back to the map. Cloudflare sends it by itself (`notFoundHandling`), without starting the Worker. The page loads nothing else from the site, and its links start with `/` because the wrong address may be a deep one.
 - What the free plan cannot stop: a flood of requests from many addresses uses up the 100,000 a day, which all Workers of the account share. A program can also imitate the page and send reports until the 300 of the day are full. They are never shown on the site. Somebody with many connections can still push a number of "I can't pass here" up: `most_in_a_day` in the signals shows it.
 
@@ -84,9 +84,10 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 `/mcp` answers questions about the widths for Claude and for other programs. [docs/mcp.md](docs/mcp.md) says how to connect.
 
 - `worker/open-data.ts` reads the published files under `/data/v1/`, `worker/geometry.ts` turns lines into metres and suggests widths, and `worker/mcp.ts` holds the tools. None of them may use the databases, because everybody can ask.
+- `worst_streets` and `bad_streets_near_place` read `/ask/`, which `scripts/build_ask.py` makes from the files of `/worst`, `/school`, `/hospital` and `/stop`. So the server counts nothing itself, and an answer cannot differ from the page it links to. A new town needs nothing there.
 - What a source recorded and what is suggested for drawing stay in separate fields. A suggestion is never data.
-- An area is at most 450 m wide, so that it lies in four tiles. Reading more would not fit in the 10 ms of processor time that a free Worker has.
-- One address may ask 120 times a minute, one question in each request. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but reports, the nightly jobs and a deploy fail until midnight UTC.
+- An area is at most 450 m wide, so that it lies in four map squares. Reading more would not fit in the 10 ms of processor time that a free Worker has.
+- One address may ask 120 times a minute, one question in each request. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but single map squares of the dataset, reports, the nightly jobs and a deploy fail until midnight UTC.
 
 ## Rebuilding the dataset
 
@@ -136,7 +137,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 | `/data/v1/greece-street-widths.zip` | Everything: `widths.csv`, `stretches.csv`, the street lines and the description |
 | `/data/v1/index.json` | Towns with their terms, sources, columns and all addresses |
 | `/data/v1/towns/<town>.json`, `-widths.csv`, `-stretches.csv` | One town |
-| `/data/v1/tiles/16/<x>/<y>.json`, `/data/v1/tiles/16/index.json` | The stretches in one web map square, and the list of squares |
+| `/data/v1/tiles/16/<x>/<y>.json`, `/data/v1/tiles/16/index.json` | The stretches in one web map square, and the list of squares. The Worker takes a square out of a file in `/squares/`, so read whole towns for more than a few |
 | `/data/v1/streets/<town>.json` | Street names, with their squares and ids |
 | `/data/v1/narrowest/<town>.json` | Streets from the narrowest, one list for each kind of width and source. The rules are at the start of `scripts/build_narrowest.py` |
 
@@ -205,6 +206,9 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - Every page names its own address and its other language. `scripts/build_sitemap.py` lists every page in `/sitemap.xml`, which `/robots.txt` names. It is the last step of `npm run site`, so a new page is in it by itself.
 - The pages of `/streets` are those that a search for a town or a street should find. Their titles say what the town has, so a town with planned widths only is never called one with sidewalk widths. The words are in `site/text/search.json`.
 - `/data` and each town's page describe their data in the words of schema.org, for Google Dataset Search. A licence is named only where the source names one.
+- `/worst/<town>` has a Greek edition too, `/el/worst/<town>`.
+- One school, hospital or bus stop has a page for search engines in Greek only, `/el/school/<town>/<lat>-<lon>`, with its text in the file. Only a place with a name, three named streets and 100 m without a good side gets one (`own_pages()` in `scripts/build_school.py`), about 430 of 780. The others have a line or two to say, and hundreds of such pages would make the whole site look empty. They keep their link, picture and letter. The folds on `/schools` and `/health` and the list of `/stops` lead to these pages.
+- `/school`, `/hospital` and `/stop` ask search engines to stay out, because they say nothing before a place is chosen. `/schools`, `/health` and `/stops` are the pages to find.
 - `/<town>` is for links that people send. It only leads on to the map, so it is not listed.
 - `google` in `data/site.json` is the code with which Google Search Console checks whose site it is.
 - `tests/test_for_engines.py` checks all of this on every page.
@@ -219,6 +223,15 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - `tests/test_legal.py` holds the privacy page against the site. It fails when the page keeps something else in the browser, asks another server, sets a cookie, or when a database gets a new column. Then change the site, or the text and its date (`UPDATED`).
 - The letters come from `site/vendor/commissioner`, not from Google, which would learn the address of every visitor. The 404 page uses the letters of the device, because it loads nothing.
 - Cloudflare's log of each request is off (`invocationLogs`), because it would keep the visitors' addresses. Our own error messages are still logged.
+
+## While a new version goes online
+
+New versions go online many times a day, and pages that are open then fetch the rest of their scripts later. A script of one version and the texts of another do not fit together, so each script, and each file with its texts, has an address that belongs to its content: `/v/<fingerprint>/<name>`.
+
+- `scripts/build_versions.py` makes these copies in the last steps of `npm run site` and writes their addresses into the pages and into the scripts that fetch each other. In `site/`, write the plain name in quotes, as in `script('route.js')`, and never put a name together from pieces. The build cannot find such a name, and `tests/test_versions.py` fails.
+- `scripts/deploy.sh` brings the copies of earlier versions into the build (`scripts/keep_older.py`), so a page that is open finds its own files for 3 days. There are at most 2,000 of them, and only files that changed add to them.
+- A new version reaches Cloudflare's machines within seconds, not at once. A script that is not there yet, or the data of a town that is new, is asked for again, up to three times in 7 seconds. When it is one of the first scripts of the page, before a visitor can use it, the page opens again, at most three times.
+- The data has no versions, so a change of its format must work with the page before it. The pages beside the map get their `arrived()`, which asks again, from the build as well. `/embed` allows no script inside the page, so it gets the same from a file of its own, `/guard.js`, the only script there without a version.
 
 ## A town without a connection
 
@@ -261,7 +274,8 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 `/school` is for a parent: the streets within 150 m of the school where neither side has a wide enough sidewalk, a picture of them to share, and a letter to the municipality. `scripts/build_school.py` counts, and its start has the rules. `site/school.js` draws the picture and writes the letter in the browser. The page sends and stores nothing, and a new town needs nothing here.
 
 - It has every school near a measured street, not only those on `/schools`. A school with no such street gets neither a picture nor a letter.
-- `/school/<town>/<lat>-<lon>` is the link of a school with something to send, so that an app shows the picture of that school beside it. It is a small file with the preview, about 580 of them with as many pictures, and it leads on to `/school#<town>/<lat>,<lon>`. People have links of both forms, so both must keep working.
+- `/school/<town>/<lat>-<lon>` is the link of a school with something to send, so that an app shows the picture of that school beside it. It is a small file with the preview, about 560 of them with as many pictures, and it leads on to `/school#<town>/<lat>,<lon>`. People have links of both forms, so both must keep working.
+- OpenStreetMap often draws the buildings or yards of one school each by itself. Those of one name within 100 m of each other are one school with all its grounds, on every page (`sites()` in `scripts/near_ramps.py`). Accents, capitals and punctuation make no other name. The points that it had before are in `was`, and their links open the same school.
 - OpenStreetMap has some conservatories, tutoring and driving schools as schools. `NO_SCHOOLS` in `scripts/near_ramps.py` leaves out those whose name or tags say so, on every page and in "Fix first". Look at the names of a new town and add its own.
 - The point is that of the school in OpenStreetMap. When a school has moved a little, `/404` leads its old address on to `/school`, which finds it up to 60 m away.
 - A school or health service just over the boundary is shown under its own municipality, and the page says that only the streets on the town's side count. Which these are is in `data/places_next_town.json`, written by `scripts/fetch_next_towns.py`: run it again after `fetch_town_places.py`, and add a line there for a new town with places at its boundary.
@@ -272,7 +286,7 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 `scripts/build_health.py` writes [`/health`](https://sidewalk-map.q2wz0v.workers.dev/health) with the rules of `/schools`, for hospitals, health centres, diagnostic centres, care homes and day centres.
 
 - OpenStreetMap maps some practices of one doctor as a clinic. `PRACTICES` in the script leaves those out by their OpenStreetMap id. Look at the health services of a new town and add its practices there. "Fix first" does not count them either. They stay in `data/places/`.
-- A service that OpenStreetMap has twice, or under a second name from the municipality, counts once (`services()`).
+- A service that OpenStreetMap has twice, or under a second name from the municipality, counts once (`services()`): the same name within 100 m, or within 30 m a name that goes on where the other ends, such as "New Building". The links of both entries work.
 
 ### The page of one hospital or health centre
 
@@ -451,6 +465,13 @@ The search box finds towns, neighbourhoods, streets, schools and health services
 ## Sharing a street
 
 The card of a street first says whether a sidewalk of the stretch is wide enough for a wheelchair, 0.9 m (`site/fit.js`, by total width, or by what a measured obstacle leaves). Then come the widths, and two closed groups: "What you can do" and "More about this street".
+
+**In a wheelchair's way.** In Athens the survey also marks, for each side of a block, what hinders a wheelchair at one point or more: poles, bollards or railings, serious damage, rows of trees, level differences without a suitable ramp and eight others. It is in `survey_obstacles_left` and `survey_obstacles_right`, the most frequent kinds first, with "none" where every kind was looked for and none was marked. The card names up to two for each side, and the letter to the municipality all of them, also for a street whose sidewalks are wide.
+
+- The survey does not say where along the block side the point is, or what width is left. So it never changes whether a wheelchair fits, the colours, the lists or the routes. "Wheelchair, pram" says on how many of the wide enough km every wide enough side has such a point, and a walking route says for how many metres its own side has one.
+- The letters about a school, a hospital and a bus stop, the report of a town and the question for the council name it too, for the streets that they already list. It chooses no street and gives no points. `scripts/in_the_way.py` counts it for the letters and the question, each side by itself and always the whole side of a block, also where a block goes on beyond the 150 m around a school. The report names two kinds for each street and sets its lines a little closer (`CLOSE` in `site/report.js`), so that it stays on four pages without a shorter list.
+- `OBSTACLES` in `scripts/build_athens.py` has the codes. Their meaning is in the legend of the survey's own site, and the texts `way.*` in `data/towns/athens.json` keep to it: a pole can also be a bollard, a ramp can be there and not be suitable, and a stop can be of a trolley or tram. As a check, the share of block sides with each kind was worked out for each neighbourhood and held against tables 8 to 15 of the project's strategy. Seven of the eight kinds there agree within 2 points on average: trees, jutting buildings, shop stands, poles, utility boxes, private objects and level differences. Café tables do not (`docs/towns/athens.md`). The strategy's text gives poles on 85% of the length in the whole municipality, which its own map files do not support: 46% there.
+- The legend writes the code of level differences, `A_21014`, with a Greek Α. Two fields that it does not explain are left out.
 
 "Share this street" on a street's card gives a link to it and a picture of it, drawn to scale. Both are made in the visitor's browser by `site/share.js` and `site/picture.js`, from the files of the [open dataset](#one-open-dataset), so a new town needs nothing for it.
 

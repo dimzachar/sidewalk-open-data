@@ -1,12 +1,24 @@
 # Ilioupoli
 
-`python scripts/build_picture_towns.py <cache_dir> data ilioupoli` reads the map on page 5 of the municipality's [mobility plan slides](https://drive.google.com/file/d/1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs/view) (analysis of the existing situation, file of May 2020). It lays the picture on today's OpenStreetMap streets and reads the colour on each side of a street every 3 m. A class is kept when at least half of the places show one and 70% of those agree. Everything else is blank.
+`python scripts/build_picture_towns.py <cache_dir> data ilioupoli` reads the maps on pages 4 and 5 of the municipality's [mobility plan slides](https://drive.google.com/file/d/1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs/view) (analysis of the existing situation, file of May 2020). It lays each picture on today's OpenStreetMap streets. What is not clear stays blank.
 
-- `survey_sidewalk_*_class_m`: `≤0.6`, `0.65-1.5`, `1.55-2.0`, `2.05-3.7` or `≥3.7`. 236.9 of 369.5 km of street sides have one.
+## Sidewalks, page 5
+
+The colour on each side of a street is read every 3 m. A class is kept when at least half of the places show one and 70% of those agree.
+
+- `survey_sidewalk_*_class_m`: `≤0.6`, `0.65-1.5`, `1.55-2.0`, `2.05-3.7` or `≥3.7`. 236.9 of 379.2 km of street sides have one.
 - The map is 516 pixels wide, and one pixel is 5.4 m. On test maps with made-up classes, about 99% of the readings were right. Those maps are cleaner than the real one, so take that as a best case.
 - **It is the full width.** The slide says that signs, lamps, planters, benches and trees usually block people walking there. The plan has no class for a missing sidewalk.
 - The slide says that most sidewalks are 2.05 m wide or more. Here 69.7% of the length read is.
-- Page 4 has a map of road widths, with other classes for the main and the local streets. It is not read yet.
+
+## Roads, page 4
+
+- `survey_road_class_m`: `3.5-7.0` or `≥7.0` on the main streets, `3.25-6.5` or `≥6.5` on the others, as in the legend. 153.6 of 189.6 km have one.
+- The legend also has classes up to 3.5 and up to 3.25 m, in one orange that can't be told from the brown of the steps. No width is taken from it. The same holds for pedestrian streets and a closed road.
+- A line is one or two pixels wide on a grey photo, so a thin red line looks brown. Looking up colours, as on page 5, gave wrong classes. Instead `single()` in `scripts/read_sides.py` draws every possible colour on every street, stores the picture as the slides do, and keeps the colour that comes nearest.
+- **Checks.** Test maps with made-up classes on the same streets: 99.0% of the length read was right, on two maps. They are cleaner than the real one, so take that as a best case. 60 streets of the real map, 15 of each class, were judged by eye before looking at the reading: 59 agreed. The one that did not, and others like it (the black border, a printed name, the end of another street), were then looked for and are left blank: `ILIOUPOLI` in `scripts/build_picture_towns.py`.
+- **Divided roads.** The map draws a line for each direction. The plan does not say whether the width is that of one direction. It is taken so, because many of these lines are in the class 3.5 to 7 m, which would be too narrow for both directions together.
+- The text of the slide says that most local streets are 5.5 to 7.0 m and most main ones 6.0 to 8.0 m wide. Its classes split those ranges, so it can't be held against the lengths read here.
 
 ## Terms
 

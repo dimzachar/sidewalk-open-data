@@ -1,5 +1,5 @@
 """What a visitor can keep on the device, to use a town without a connection (site/sw.js, site/features/offline.js).
-Usage : python scripts/build_kept.py <data_dir> <page_dir> <out_dir>      the last step of `npm run site`, because it takes the fingerprint of every finished file
+Usage : python scripts/build_kept.py <data_dir> <page_dir> <out_dir>      one of the last steps of `npm run site`, because it takes the fingerprint of every finished file
 
 kept/index.json    {"towns": {town: {"v": the fingerprint of its list, "kb": kilobytes to download}}}. Each visit of somebody who keeps a town compares this with the copy
 kept/<town>.json   {path: fingerprint} of every file that the map of the town needs, with the page itself
@@ -16,9 +16,9 @@ import gzip, hashlib, html, json, os, re, sys
 import town_files
 from address import BEFORE, SITE
 
-SHARED = ('all-towns.json', 'published_widths.json', 'greece.json', 'lists.json', 'later-walk.json', 'later-council.json', 'later-poster.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json', 'letter-to.json')
+SHARED = ('all-towns.json', 'published_widths.json', 'greece.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json', 'letter-to.json')
 CRETE = ('segments.json', 'about-crete.json', 'places.json', 'access.geojson', 'footpaths.geojson', 'base.json')      # Agios Nikolaos and Elounda
-NOT_KEPT = ('sw.js', 'sw-off.js', 'embed.js', 'homes.js', 'pick.js', 'duel.js', 'school.js', 'my-street.js', 'picture.js')      # scripts of other pages, or of what needs a connection anyway
+NOT_KEPT = ('picture.js', 'later-picture.json')      # what needs a connection anyway
 
 def on(data):
     with open(f'{data}/offline.json', encoding='utf8') as f: return json.load(f)['on']
@@ -29,9 +29,13 @@ def fingerprint(b): return hashlib.sha256(b).hexdigest()[:20]
 
 def shared(out):
     """What the map needs in every town. '' is the page itself."""
-    scripts = [f for f in os.listdir(out) if f.endswith('.js') and f not in NOT_KEPT]
-    inside = [os.path.relpath(os.path.join(d, f), out) for top in ('features', 'vendor') for d, _, files in os.walk(f'{out}/{top}') for f in files if not f.endswith('.txt') and f != 'LICENSE']
-    return ['', 'el', *SHARED, *scripts, *inside, 'icons/app-180.png', 'icons/app-192.png', 'app-en.webmanifest', 'app-el.webmanifest']
+    with open(f'{out}/v/index.json', encoding='utf8') as f: left = [a for a in json.load(f) if a.split('/', 2)[2] not in NOT_KEPT]
+    # the scripts of the map and their texts: those whose fingerprint is in the page, or in a script that is (scripts/build_versions.py). The rest are of other pages
+    scripts, texts = [], [bytes_of(out, '')]
+    while texts:
+        text = texts.pop(); found = [a for a in left if a.split('/')[1].encode() in text]; left = [a for a in left if a not in found]; scripts += found; texts += [bytes_of(out, a) for a in found]
+    inside = [os.path.relpath(os.path.join(d, f), out) for d, _, files in os.walk(f'{out}/vendor') for f in files if not f.endswith('.txt') and f != 'LICENSE']
+    return ['', 'el', *SHARED, 'kept.js', *scripts, *inside, 'icons/app-180.png', 'icons/app-192.png', 'app-en.webmanifest', 'app-el.webmanifest']
 
 def own(out, town, t, files):
     """What only this town needs. files: the names in out. Another town may have a name that starts the same, so the longest one that fits wins."""

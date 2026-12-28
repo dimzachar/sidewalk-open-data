@@ -60,6 +60,7 @@ def test_every_value_in_the_data_has_a_text():
     needed |= {f"place_name.{o['name']}" for o in PLACES if o['name'].isascii()}
     needed |= {f'{k}.{o[k]}' for o in ACCESS for k in ('markings', 'kerb', 'ramp', 'handrail') if o[k]}
     needed |= {f"condition.{p[f'survey_sidewalk_{k}_condition']}" for p in ATHENS for k in ('left', 'right') if p[f'survey_sidewalk_{k}_condition']}
+    needed |= {f'way.{o}.athens' for p in ATHENS for k in ('left', 'right') for o in (p[f'survey_obstacles_{k}'] or 'none').split(';') if o != 'none'}
     needed |= {f"{start}.{o.get(k) or 'unknown'}" for o in ATHENS_ACCESS if o['kind'] == 'crossing' for start, k in (('place_kind', 'place'), ('ramps', 'ramps'), ('zebra', 'markings'))}
     needed |= {f'{start}.{o[k]}' for o in ATHENS_ACCESS if o['kind'] == 'ramp' for start, k in (('ramp_state', 'condition'), ('turning', 'turning_space')) if o[k]}
     needed |= {f"side_check.{p['side_check']}" for p in CHANIA if p['side_check'] in ('contradicted', 'unchecked')}
@@ -79,6 +80,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('whole-plan.', 'whole-lines.')      # test_whole_plan.py looks after these
     starts += ('proper-sidewalk.',)      # test_proper_sidewalk.py looks after these
     starts += ('legal.',)      # test_legal.py looks after these
+    starts += ('way.',)      # test_in_the_way.py looks after these
     starts += ('worst.', 'tabs.')      # test_worst.py and test_place_pick.py look after these
     starts += ('question.text.',)      # test_question.py looks after these
     starts += ('grades.',)      # test_grades.py looks after these

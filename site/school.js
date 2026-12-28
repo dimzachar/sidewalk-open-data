@@ -2,12 +2,14 @@
    - A school with something to send has an address of its own, /school/<town>/<lat>-<lon>, so that an app shows its picture beside the link. That is a small file which leads on to
      /school#<town>/<lat>,<lon>, and this page then writes the first form in the address bar again, because people copy it from there. Both forms are in people's messages: keep them working.
    - /school without a school leads on to /schools, where one is chosen (place-pick.js).
+   - /el/school/<town>/<lat>-<lon> is the same page in Greek only, for search engines, with its text already in it (own_pages() in scripts/build_school.py). The address stays while that school is shown.
    - The page sends nothing and stores nothing.
    - The letter is in Greek, because the municipality reads it. The English page has a translation.
    - Where no street is known to be without a good side there is neither a picture nor a letter.
    tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
-import { beside as near_, called as called_, esc, placeChoices, townChoices, words as said, written } from './place-names.js';
-const { page: own, whole, near, towns, text } = JSON.parse(document.getElementById('known').textContent);
+import { beside as near_, called as called_, esc, named, placeChoices, townChoices, words as said, written } from './place-names.js';
+import { chosen } from './choice.js';
+const told = document.getElementById('known'), { page: own, whole: list, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const LINES = 8, ROWS = 5, SAME = 60; // streets in the letter and on the picture, and metres: a school further than this from where the link points is another one
 const page = document.documentElement, lang = () => page.lang;
@@ -18,17 +20,19 @@ const files = {};
 const load = town => (files[town] ||= fetch(`/${own}/${town}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete files[town]; throw e; }));
 
 function read() {
-  const m = new RegExp(`^/${own}/([a-z-]+)/([\\d.]+)-([\\d.]+)$`).exec(location.pathname) || /^#([a-z-]+)(?:\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(location.hash);
+  const m = new RegExp(`^(?:/el)?/${own}/([a-z-]+)/([\\d.]+)-([\\d.]+)$`).exec(location.pathname) || /^#([a-z-]+)(?:\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(location.hash);
   return m && Object.hasOwn(towns, m[1]) ? { town: m[1], at: m[2] && [+m[2], +m[3]] } : {};
 }
 function find(t, [lat, lon]) {
-  const far = s => Math.hypot((s.at[1] - lon) * Math.cos(lat * Math.PI / 180), s.at[0] - lat) * 111195;
+  const far = s => Math.min(...[s.at, ...(s.was || [])].map(p => Math.hypot((p[1] - lon) * Math.cos(lat * Math.PI / 180), p[0] - lat) * 111195)); // "was": the other pieces of a school that the map has in several
   const best = t.places.reduce((a, b) => (far(b) < far(a) ? b : a));
   return far(best) <= SAME ? best : null;
 }
 const link = (town, s) => `${location.origin}/${own}${s.streets.length ? `/${town}/${s.at.join('-')}` : `#${town}/${s.at.join()}`}`;
 const beside = (l, s, name) => near_(words(l), l, s, name);
 const called = (l, s) => called_(words(l), l, s);
+/** The name that no other school of the town has. */
+const whole = (l, s) => named(words(l), l, s);
 /** Where the school is: the town, or the municipality next door, where only the streets on the town's own side are counted. */
 const place = (l, t, s) => (s.next || t.name)[l], side = (l, t, s) => (s.next ? words(l)('next', { town: t.name[l] }) : '');
 /** What a bus stop itself has: nothing for the other places. */
@@ -36,6 +40,16 @@ const here = (l, t, s) => (s.stop ? words(l)('at_stop', { street: s.stop[0] ? wr
 /** How much of it has no sidewalk at all: some metres, all of them, or nothing to say. */
 const missing = (W, [bad, none]) => (none && (none === bad ? W('all_none') : W('say_none', { none })));
 const source = (l, t, i) => `${t.sources[i][l]} (${t.sources[i].year || words(l)('undated')})`;
+
+/** What the survey marks in a wheelchair's way on these streets, as lines of the letter, or none. It chooses no street: they are those that the letter names for their widths. */
+function hinders(l, t, streets) {
+  const W = words(l), on = streets.filter(r => r[5]); if (!on.length) return [];
+  const { source, year, kinds } = t.marks;
+  return [
+    W('marked', { source: source[l], year, near, n: on.reduce((sum, r) => sum + r[5], 0) }), W('marked_where'),
+    ...on.map(([name, , , , , n, some]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n })}): ${some.map(k => kinds[k][l]).join(', ')}`), '',
+  ];
+}
 
 function letter(l, town, t, s) {
   const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, LINES);
@@ -46,7 +60,7 @@ function letter(l, town, t, s) {
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
     t.drawn && W('drawn'), t.note?.[l], W(t.usable ? 'changed' : 'total'), '',
-    W('letter_map', { url: link(town, s) }), '', W('ask'), '', W('bye'),
+    ...hinders(l, t, some), W('letter_map', { url: link(town, s) }), '', W('ask'), '', W('bye'),
   ];
   return { subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
 }
@@ -103,13 +117,18 @@ async function build(focus) {
   let t, s;
   if (town) try { t = await load(town); s = at && find(t, at); failed = at && !s ? 'missing' : ''; } catch (e) { console.error(e); failed = 'not_loaded'; }
   if (mine !== turn) return;
-  h1.textContent = s ? called(l, s) : h1.dataset.first; document.title = s ? `${h1.textContent}, ${place(l, t, s)}` : h1.textContent; main.querySelector('.intro').hidden = !!s;
+  h1.textContent = s ? called(l, s) : h1.dataset.first; document.title = s ? W('page_title', { school: whole(l, s), town: place(l, t, s) }) : h1.textContent; main.querySelector('.intro').hidden = !!s;
+  for (const other of document.querySelectorAll('main .tool')) if (other !== box) other.innerHTML = ''; // the labels of the page in the other language would take the fields of this one
   box.innerHTML = (s ? '<div class="found"></div>' : '') + pick(l, town, t, s);
   const [one, two] = box.querySelectorAll('select'), go = hash => { history.pushState(null, '', `/${own}${hash}`); build(true); };
-  one.onchange = () => { history.replaceState(null, '', `/${own}#${one.value}`); build().then(() => document.querySelector('main:not([hidden]) #place')?.focus()); };
-  two.onchange = () => two.value && go(`#${town}/${two.value}`);
+  const line = box.querySelector('[role=status]'), say = line.textContent, enter = () => { line.textContent = W('enter'); };
+  if (say) { line.textContent = ''; setTimeout(() => { line.textContent = say; }, 100); } // a screen reader reads a message only when its place was there, empty, before it
+  chosen(one, () => { if (one.value) { history.replaceState(null, '', `/${own}#${one.value}`); build().then(() => main.querySelector(main.querySelector('#place:enabled') ? '#place' : '#town')?.focus()); } }, enter);
+  chosen(two, () => two.value && go(`#${town}/${two.value}`), enter);
+  const english = document.querySelector('a#lang'); // on a page in Greek only
+  if (english) english.href = s ? link(town, s) : `/${own}`;
   if (!s) return;
-  history.replaceState(null, '', link(town, s));
+  if (!location.pathname.startsWith('/el/')) history.replaceState(null, '', link(town, s));
   await result(box.querySelector('.found'), l, town, t, s, () => mine === turn);
   if (focus) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
@@ -154,4 +173,4 @@ new MutationObserver(() => build()).observe(page, { attributeFilter: ['lang'] })
 addEventListener('popstate', () => build());
 // without a place the choice is on the page with the list, which has it on top
 if (read().town) build();
-else location.replace(`${lang() === 'el' ? '/el' : ''}/${whole}`);
+else location.replace(`${lang() === 'el' ? '/el' : ''}/${list}`);

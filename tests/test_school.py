@@ -60,7 +60,7 @@ def open_school(visit, town, x, **more):
 def test_a_school_has_its_picture_and_a_letter_with_the_same_figures(visit, locale, town):
     t = KNOWN[town]; x = max((s for s in t['places'] if s['name']), key=lambda s: s['metres'][0]); page = open_school(visit, town, x, locale=locale); page.locator('.pic img').wait_for(); main = page.locator('main:visible')
     n = x['metres'][0]; letter = page.input_value('#body'); assert main.locator('.big').inner_text().startswith(str(n)) and f' {n} μ.' in letter and x['name'] in letter and '{' not in letter and 'undefined' not in letter + main.inner_text()
-    for name, m, _, w, _ in x['streets'][:8]: assert f"- {name or 'Δρόμοι χωρίς όνομα'} ({m} μ.): {t['widths'][w]['el']}" in letter
+    for name, m, _, w, *_ in x['streets'][:8]: assert f"- {name or 'Δρόμοι χωρίς όνομα'} ({m} μ.): {t['widths'][w]['el']}" in letter
     assert all(t['sources'][i]['url'] in letter for i in x['sources']) and f"/school/{town}/{x['at'][0]}-{x['at'][1]}" in letter and TEXT['ask-town.private'][locale[:2]] in main.inner_text()
     assert (TEXT['school.total']['el'] in letter) == (town != 'elefsina') and page.locator('.pic img').evaluate('e => [e.naturalWidth, e.naturalHeight]') == [1080, 1350]
     if town == 'athens': assert main.locator('.mail').count() == 0      # it takes messages on a page only
@@ -81,13 +81,6 @@ def test_a_parent_chooses_the_school_and_sends_the_picture(visit):
 @pytest.mark.parametrize('whole, one', [('schools', 'school'), ('health', 'hospital'), ('stops', 'stop')])
 def test_who_comes_from_the_greek_list_stays_in_greek(visit, whole, one):
     page = visit(390, 844, town='', locale='en-GB'); page.goto(f'{page.site}el/{whole}'); page.select_option('#town-el', 'chania'); page.wait_for_function("!document.querySelector('#place-el').disabled"); page.select_option('#place-el', index=1); page.wait_for_url(f'**/{one}*/**'); page.locator('main:visible .found p').first.wait_for()
-    assert page.locator('main:visible').get_attribute('lang') == 'el'
-    page.click('#lang'); page.reload(); assert page.locator('main:visible').get_attribute('lang') == 'en'      # what the visitor chose wins
-    assert not page.problems
-
-@pytest.mark.parametrize('whole, one', [('schools', 'school'), ('health', 'hospital'), ('stops', 'stop')])
-def test_who_comes_from_the_greek_list_stays_in_greek(visit, whole, one):
-    page = visit(390, 844, town='', locale='en-GB'); page.goto(f'{page.site}el/{whole}'); page.get_by_role('link', name=TEXT[f'{whole}.ask_any']['el']).click(); page.wait_for_url(f'**/{one}')
     assert page.locator('main:visible').get_attribute('lang') == 'el'
     page.click('#lang'); page.reload(); assert page.locator('main:visible').get_attribute('lang') == 'en'      # what the visitor chose wins
     assert not page.problems
@@ -114,12 +107,22 @@ def test_the_list_and_a_school_found_on_the_map_lead_there(visit):
 
 def test_the_link_of_every_school_shows_its_own_name_and_picture():
     for town, t in KNOWN.items():
-        there = {'-'.join(map(str, x['at'])): x for x in t['places'] if x['streets']}; assert {f.stem for f in (SITE / 'school' / town).glob('*.html')} == set(there)
+        there = {'-'.join(map(str, x['at'])): x for x in t['places'] if x['streets']}; assert {f.stem for f in (SITE / 'school' / town).glob('*.html')} == set(there) | {'-'.join(map(str, p)) for x in there.values() for p in x.get('was', [])}
         for path, x in there.items():
             page = html.unescape((SITE / f'school/{town}/{path}.html').read_text(encoding='utf8')); title = re.search('og:title" content="([^"]*(?:"[^>]*)?)">', page)[1]
             assert (x['name'] or TEXT['schools.unnamed']['el']) in page.split('og:title')[1].split('og:description')[0] and x.get('next', t['name'])['el'] in title and f"{x['metres'][0]} μ." in page.split('og:description')[1].split('og:type')[0], (town, path)
             assert f'/pictures/school/{town}/{path}.png?v=' in page and f"location.replace('/school#{town}/{path.replace('-', ',')}')" in page and not re.search(r'\{\w+\}|None|nan', page), (town, path)
             picture = SITE / f'pictures/school/{town}/{path}.png'; assert picture.stat().st_size < 200_000 and Image.open(picture).size == (1200, 630)
+
+def test_links_to_a_piece_of_a_school_open_the_whole_school(visit):
+    """The 10th primary school of Chania stood in the list three times, and each of the three had links of its own."""
+    [x] = [s for s in KNOWN['chania']['places'] if s['name'] == '10ο Δημοτικό Σχολείο Χανίων']; assert len(x['was']) == 2; page = visit(390, 844, town='', locale='el-GR')
+    for lat, lon in x['was']:
+        for address in (f'school/chania/{lat}-{lon}', f'school#chania/{lat},{lon}'):
+            page.goto('about:blank'); page.goto(page.site + address); page.locator('.pic img').wait_for()
+            assert page.inner_text('main:visible h1') == x['name'] and page.url == page.site + f"school/chania/{x['at'][0]}-{x['at'][1]}"
+        page.goto('about:blank'); page.goto(page.site + f'#chania/to-school/{lat},{lon}'); page.wait_for_function("[...document.querySelectorAll('#walk input')].some(i => i.value.includes('10ο Δημοτικό'))")
+    assert not page.problems
 
 def test_a_link_opens_the_school_and_the_address_bar_keeps_it(visit):
     t = KNOWN['athens']; x = next(s for s in t['places'] if s['name'] == '66ο Γυμνάσιο Αθηνών'); (lat, lon) = x['at']; own = f'school/athens/{lat}-{lon}'; page = visit(390, 844, town='', locale='el-GR')
@@ -149,6 +152,6 @@ def test_only_schools_with_something_to_send_are_linked_from_the_map():
     assert len(linked) > 300 and linked <= {(town, *s['at']) for town, t in KNOWN.items() for s in t['places'] if s['streets']}
 
 def test_every_text_of_the_page_is_used():
-    code = (ROOT / 'site/school.js').read_text(encoding='utf8') + (ROOT / 'scripts/build_school.py').read_text(encoding='utf8')
+    code = ''.join((ROOT / f'site/{n}.js').read_text(encoding='utf8') for n in ('school', 'place-names')) + (ROOT / 'scripts/build_school.py').read_text(encoding='utf8')
     for k in TEXT:
         if k.startswith('school.'): assert any(f'{q}{v}{q}' in code for q in '\'"' for v in (k, k[7:], k.split('.')[-1])) or k.split('.')[-1] in B.STATES, k

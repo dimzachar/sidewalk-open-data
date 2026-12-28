@@ -25,6 +25,7 @@ def without_practices(places):
     return [p for p in places if p['osm'] not in PRACTICES and p['osm'] not in near_ramps.NO_SCHOOLS]
 
 TWICE = 100      # metres: a second entry of the same name this near is the same place
+LONGER = 30      # metres: so near, a name that only goes on where the other ends is the same place too, such as a new building or a department
 OTHER_NAMES = {'Νοσοκομείο Αγίου Νικολάου': 'Γενικό Νοσοκομείο Αγίου Νικολάου'}      # the municipality's name for a hospital that OpenStreetMap has too
 
 def services(places):
@@ -33,9 +34,10 @@ def services(places):
     for p in without_practices(places):
         if p['kind'] == 'health' and p['name']:
             at = Point(B.to_m(*p['xy']))
-            if any(p['name'] == name and at.distance(b) <= TWICE for name, b in seen): continue
+            name = near_ramps.same_name(p['name']); again = next((k for k, n, b in seen if at.distance(b) <= (TWICE if n == name else LONGER if n.startswith(name) or name.startswith(n) else -1)), None)
+            if again is not None: out[again] = {**out[again], 'was': [*out[again].get('was', []), p['xy']]}; continue      # its point is in links that people sent
             if OTHER_NAMES.get(p['name'], p) in [q['name'] for q in places]: continue
-            seen.append((p['name'], at))
+            seen.append((len(out), name, at))
         out.append(p)
     return out
 

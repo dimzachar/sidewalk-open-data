@@ -9,6 +9,7 @@ sides(rgb, colours, matrix, line, window, ...)            {1: left, -1: right} o
 middle(rgb, colours, matrix, line, within)                the same for a map with one line along the middle of a street: a single list
 lined(rgb, colours, matrix, line)                         whether a street has coloured lines at all, also where their colours mix
 compare(rgb, classes, matrix, lines, ...)                 for lines so close together that their colours mix: draws every possible answer and keeps the nearest
+single(rgb, colours, matrix, lines, ...)                  the same way for a map with one line along the middle of a street, too thin to show its own colour
 settle(readings)                                          the class most readings give, or None when they are too few or differ
 """
 import io, itertools
@@ -19,6 +20,7 @@ from scipy import ndimage
 from scipy.signal import fftconvolve
 from shapely.geometry import LineString
 from shapely.ops import substring
+from shapely.strtree import STRtree
 import trace_picture
 
 EVERY = 3.0                      # metres between readings along a street
@@ -127,7 +129,7 @@ def redraw(ground, classes, A, lines, answers, apart, wide, stored, shifts=None,
     for line, answer, shift in zip(lines, answers, shifts if shifts is not None else [0] * len(lines)):
         for s, name in zip((1, -1), answer):
             beside = line.offset_curve(s * apart + shift)
-            for part in getattr(beside, 'geoms', [beside]) if name else ():
+            for part in getattr(beside, 'geoms', [beside]) if name is not None else ():
                 if not part.is_empty: pen.line([tuple(q) for q in pixels(np.array(part.coords)[:, :2], A) * fine], fill=tuple(classes[name]), width=thick)
     f = io.BytesIO(); im.resize((W, H), Image.BOX).save(f, 'JPEG', **stored)
     return np.array(Image.open(f).convert('RGB'))
@@ -162,6 +164,45 @@ def compare(rgb, classes, A, lines, apart, wide, reach, stored, shifts=(-4, -2, 
         clear = lambda s: min(v for p, v in zip(pairs, m) if p[s] not in (best[s], None)) - m.min() >= margin * usual
         out.append(tuple(best[s] if best[s] and m.min() < worst * usual and clear(s) else None for s in (0, 1)))
     return out, float(usual)
+
+def bare(rgb, vivid=45, blur=3):
+    """The picture without its coloured lines: every place gets the mean of the grey around it."""
+    grey = (~ndimage.binary_dilation(rgb.max(-1).astype(int) - rgb.min(-1) > vivid)).astype(np.float32); share = np.maximum(ndimage.gaussian_filter(grey, blur), 1e-3)
+    return np.stack([ndimage.gaussian_filter(rgb[..., k] * grey, blur) / share for k in range(3)], -1).clip(0, 255).astype(np.uint8)
+
+def apart_from(lines, near):
+    """A number for each street, so that no two streets within `near` metres of each other share one. Long streets go first."""
+    tree, group = STRtree(lines), [-1] * len(lines)
+    for i in sorted(range(len(lines)), key=lambda i: -lines[i].length):
+        taken = {group[j] for j in tree.query(lines[i].buffer(near), 'intersects')}
+        group[i] = next(k for k in itertools.count() if k not in taken)
+    return np.array(group)
+
+def single(rgb, colours, A, lines, wide, reach, stored, shifts=(-3, 0, 3), near=12, weight=(.15, 1, 1), margin=.4, worst=3.0):
+    """The number of the colour of each street, or None where it is not clear, for a map with one line along the middle of a street.
+
+    A red line one or two pixels wide on a grey photo comes out brown, so its colour cannot be looked up in the legend. Here every colour, and no
+    line at all, is drawn on the streets as redraw() does, and the nearest to the real picture is kept. That is done twice: first with all streets
+    in one colour, then with the streets beside each one in the colour found for them. Brightness counts less than colour (`weight`), because
+    street names are printed over the lines. `margin` and `worst` are those of compare()."""
+    ycc = lambda a: np.array(Image.fromarray(a).convert('YCbCr'), np.float32)
+    ground, real, spots, some = bare(rgb), ycc(rgb), [around(l, A, rgb.shape, reach) for l in lines], dict(enumerate(colours))
+    def off(answers, mine, shift):
+        """How far the picture is from the real one around each street. The streets in `mine` are moved by `shift` metres and drawn on top."""
+        order, moved = np.argsort(mine, kind='stable'), np.where(mine, shift, 0)
+        drawn = redraw(ground, some, A, [lines[i] for i in order], [(answers[i], None) for i in order], 0, wide, stored, moved[order])
+        d = ((ycc(drawn) - real) ** 2 * weight).sum(-1)
+        return np.array([d[z].mean() for z in spots])
+    every, groups = [None, *some], apart_from(lines, near)
+    tries = [(k, c, s) for k, c in enumerate(every) for s in (shifts if c is not None else (0,))]
+    first = np.full((len(every), len(lines)), np.inf); second = first.copy()
+    for k, c, s in tries: first[k] = np.minimum(first[k], off([c] * len(lines), np.ones(len(lines), bool), s))
+    best = [every[k] for k in first.argmin(0)]
+    for g in range(groups.max() + 1):
+        mine = groups == g
+        for k, c, s in tries: second[k, mine] = np.minimum(second[k, mine], off([c if m else b for m, b in zip(mine, best)], mine, s)[mine])
+    two, k = np.sort(second, 0)[:2], second.argmin(0); usual = np.median(two[0][k > 0])
+    return [every[i] if b - a >= margin * usual and a < worst * usual else None for i, a, b in zip(k, *two)]
 
 def settle(readings):
     seen = Counter(r for r in readings if r is not None); n = sum(seen.values())

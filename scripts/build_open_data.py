@@ -6,10 +6,11 @@ It reads the towns from data/towns/, so a new town comes along by itself. It sto
 - one of its columns in metres is neither in WIDTHS nor in LEFT_OUT below.
 The addresses and columns under data/v1/ are a promise to other people's programs. Add to them; never rename, remove or reuse one.
 """
-import csv, datetime, html, io, json, math, os, re, sys, unicodedata, zipfile
+import csv, datetime, html, io, json, math, os, re, shutil, sys, unicodedata, zipfile
 import build_narrowest, page_folds, town_files
 
 VERSION, ZOOM = 'v1', 16
+WIDEST, PACK = 11, 400_000                    # the largest square that one file of pack_squares() holds, and its bytes: about as many as the fullest single square has
 LARGEST = 25 * 1024 * 1024                    # what Cloudflare takes for one file
 SIDES = ('left', 'right')
 STRETCH = ['town', 'id', 'street_name', 'road_class', 'on_foot', 'length_m', 'left_faces', 'right_faces', 'sidewalk_left', 'sidewalk_right', 'road', 'planned']
@@ -149,6 +150,35 @@ compact = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 rows = lambda key, items: f'{{"{key}":[\n' + ',\n'.join(map(compact, items)) + '\n]}'
 km = lambda stretches: round(sum(s['length_m'] for s in stretches) / 1000, 1)
 
+def pack_squares(out, squares):
+    """<out_dir>/squares/: the map squares, several in one file, because Cloudflare's free plan takes 20,000 files for the whole site.
+    The Worker answers /data/v1/tiles/16/<x>/<y>.json from them (worker/open-data.ts), and the site reads them itself with Picture.near(), without starting the Worker.
+
+    squares/<zoom>-<x>-<y>.json   the square at that zoom, as large as fits in PACK: {"tiles": {"<x>/<y>": numbers of its stretches}, "stretches": [...]}, one stretch to a line.
+                                  A stretch in several squares is there once
+    squares/index.json            the names of these files. Each square at ZOOM lies in exactly one of them
+    """
+    folder, names = f'{out}/squares', []
+    shutil.rmtree(folder, ignore_errors=True); os.makedirs(folder)
+    lines = {}
+    for S in squares.values():
+        for s in S:
+            if (s['town'], s['id']) not in lines: lines[s['town'], s['id']] = compact(s)
+    def write(zoom, x, y, inside):
+        own = {}
+        for at in inside:
+            for s in squares[at]: own.setdefault((s['town'], s['id']), len(own))
+        body = ('{"tiles":' + compact({f'{a}/{b}': [own[s['town'], s['id']] for s in squares[a, b]] for a, b in inside}) + ',"stretches":[\n' + ',\n'.join(lines[k] for k in own) + '\n]}').encode('utf8')
+        if len(body) > PACK and zoom < ZOOM: return split(zoom + 1, inside)
+        names.append(f'{zoom}-{x}-{y}')
+        with open(f'{folder}/{names[-1]}.json', 'wb') as f: f.write(body)
+    def split(zoom, inside):
+        parts = {}
+        for a, b in inside: parts.setdefault((a >> ZOOM - zoom, b >> ZOOM - zoom), []).append((a, b))
+        for (x, y), part in parts.items(): write(zoom, x, y, part)
+    split(WIDEST, sorted(squares))
+    with open(f'{folder}/index.json', 'w', encoding='utf8') as f: f.write(compact(sorted(names)))
+
 def load(data, page):
     """All towns with their stretches, and the sources they use."""
     read = lambda name: json.load(open(f'{data}/{name}', encoding='utf8'))
@@ -209,7 +239,7 @@ def build(data, page, out):
             **{k: t[k] for k in ('licence', 'commercial_use', 'changes_allowed', 'terms', 'terms_url', 'credit', 'openstreetmap', 'in_combined_file')},
             'sources': sorted({w['source'] for s in S for w in s['widths']}),
             'files': {'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json', 'narrowest': f'narrowest/{town}.json'}}
-    for (x, y), S in squares.items(): save(f'tiles/{ZOOM}/{x}/{y}.json', rows('stretches', S))
+    pack_squares(out, squares)
     save(f'tiles/{ZOOM}/index.json', compact({'zoom': ZOOM, 'tiles': [f'{x}/{y}' for x, y in sorted(squares)]}))
 
     together = [s for t in towns.values() if t['in_combined_file'] for s in t['stretches']]

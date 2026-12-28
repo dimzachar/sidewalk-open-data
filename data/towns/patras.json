@@ -76,5 +76,10 @@
  },
  "pages": {
   "Patras city blocks": "https://gissrvweb.geopatras.gr/webapps/g-opengeodata/"
+ },
+ "letter": {
+  "email": "protodp@patras.gr",
+  "page": "https://e-patras.gr/el/tilefonikos-katalogos",
+  "seen": "2026-12-28"
  }
 }

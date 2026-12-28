@@ -106,5 +106,10 @@
  },
  "pages": {
   "Ioannina city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@ioannina.gr",
+  "page": "https://ioannina.gr/pages/report-issue/",
+  "seen": "2026-12-28"
  }
 }

@@ -138,7 +138,7 @@ def test_the_picture_has_the_name_in_the_letters_of_the_page(visit, locale, name
     assert page.get_attribute('#share-save', 'download') == f'athens-{name}.png' and not page.problems
 
 def test_the_link_is_there_when_the_picture_cannot_be_made(visit):
-    page = ready(visit(block='/data/v1/tiles/')); tap(page); page.click('#street-share')
+    page = ready(visit(block='/squares/')); tap(page); page.click('#street-share')
     page.wait_for_function("document.getElementById('share-msg').textContent.includes('could not be made')")
     assert '?street=' in page.input_value('#share-link')
 
@@ -151,3 +151,14 @@ def test_every_town_has_a_page_for_social_apps():
         assert ('Planned' in tag['og:description']) == (kind == 'planned')
         assert re.fullmatch(rf'https://[^/]+/pictures/{town}-el\.png\?v=\w+', tag['og:image']) and 'og:url' not in tag      # with og:url, Facebook drops the street
     assert Image.open(SITE / 'share.png').size == (1200, 630)
+
+def test_a_picture_is_made_after_the_site_was_updated_under_an_open_page(visit):
+    """The files with the map squares are cut anew by every build, so one that the page knows of can be gone."""
+    page = ready(visit()); asked = []
+    def gone(route):
+        asked.append(route.request.url)
+        return route.fulfill(status=404, body='') if len(asked) == 2 else route.fallback()      # the first picture gets its square, the second not at once
+    page.route('**/squares/*-*.json', gone)
+    tap(page); picture(page)
+    said = page.evaluate("""async () => { const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.json(); }; return (await Picture.near(get, [25.7165, 35.1905])).length }""")
+    assert said > 0 and len(asked) == 3

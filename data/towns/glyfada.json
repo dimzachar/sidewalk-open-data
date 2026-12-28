@@ -106,5 +106,10 @@
  },
  "pages": {
   "Glyfada city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@glyfada.gr",
+  "page": "https://glyfada.gr/en/contact/",
+  "seen": "2026-12-28"
  }
 }

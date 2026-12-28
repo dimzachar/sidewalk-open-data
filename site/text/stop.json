@@ -2,6 +2,7 @@
  "stop.title": {"en": "The sidewalks at your bus stop", "el": "Τα πεζοδρόμια στη στάση σας"},
  "stop.lead": {"en": "Choose a stop where no side of the street has a wide sidewalk. You get a picture to share, and a letter to the municipality that lists the streets.", "el": "Επιλέξτε μια στάση όπου καμία πλευρά του δρόμου δεν έχει φαρδύ πεζοδρόμιο. Θα πάρετε μια εικόνα για κοινοποίηση και ένα γράμμα προς τον δήμο με τους δρόμους αυτούς."},
  "stop.back": {"en": "Bus stops with narrow or missing sidewalks", "el": "Στάσεις λεωφορείων με στενά ή ανύπαρκτα πεζοδρόμια"},
+ "stop.page_title": {"en": "Bus stop {school}, {town}: the sidewalks around it", "el": "Στάση {school}, {town}: τα πεζοδρόμια εκεί γύρω"},
  "stop.school": {"en": "Bus stop", "el": "Στάση λεωφορείου"},
  "stop.other": {"en": "Another stop", "el": "Άλλη στάση"},
  "stop.missing": {"en": "This stop is no longer on the list of those without a wide sidewalk. Choose another here.", "el": "Αυτή η στάση δεν είναι πια στη λίστα με όσες δεν έχουν φαρδύ πεζοδρόμιο. Επιλέξτε άλλη εδώ."},

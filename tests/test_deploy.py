@@ -72,6 +72,13 @@ def test_an_unhealthy_version_is_rolled_back(deploy, health):
     assert code == 1 and 'Went back' in log
     assert f'workers deployments create --worker sidewalk-map --strategy percentage --versions [{{"version_id":"{OLD}","percentage":100}}]' in calls
 
+def test_older_scripts_that_do_not_come_hold_nothing_up(deploy):
+    code, log, calls = deploy(ok=True, version=SHA)      # there is no folder of files here, and no such list
+    assert code == 0 and 'are not kept' in log and 'deploy --prebuilt' in calls
+
+def test_the_older_scripts_go_where_the_files_of_the_build_are():
+    folder = '.cloudflare/output/v1/workers/default/assets'; assert folder in (ROOT / 'scripts/deploy.sh').read_text() and (ROOT / folder / 'v/index.json').is_file()
+
 def test_a_refused_upload_changes_nothing(deploy):
     (deploy.dir / 'refuse').touch()
     code, _, calls = deploy(ok=True, version=SHA)

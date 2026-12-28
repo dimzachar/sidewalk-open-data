@@ -113,5 +113,10 @@
  },
  "unchecked": {
   "Peristeri streets layer": "its server leaves out a certificate"
+ },
+ "letter": {
+  "email": "protokollo@peristeri.gr",
+  "page": "https://www.peristeri.gr/ypiresies/dieythynseis-dimoy/",
+  "seen": "2026-12-28"
  }
 }

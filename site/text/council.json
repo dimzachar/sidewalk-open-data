@@ -21,6 +21,8 @@
   "council.figures": {"en": "The main figures", "el": "Τα βασικά στοιχεία"},
   "council.fix": {"en": "Streets to look at first", "el": "Δρόμοι για να εξεταστούν πρώτοι"},
   "council.fix_lead": {"en": "They have the least sidewalk and the most reasons to need one nearby. The numbers are on the map.", "el": "Έχουν το λιγότερο πεζοδρόμιο και τους περισσότερους λόγους να το χρειάζονται. Οι αριθμοί είναι και στον χάρτη."},
+  "council.way": {"en": "<b>In a wheelchair’s way</b> on {n} m: {kinds}", "el": "<b>Εμπόδια για αμαξίδιο</b> σε {n} μ.: {kinds}"},
+  "council.way_note": {"en": "In a wheelchair’s way: at one point or more ({year}). The metres count each side by itself and always the whole side of a block. Where along it that is, and what width is left there: unknown. It adds no points.", "el": "Εμπόδια για αμαξίδιο: σε τουλάχιστον ένα σημείο ({year}). Τα μέτρα μετρούν κάθε πλευρά χωριστά και πάντα ολόκληρη την πλευρά του τετραγώνου. Σε ποιο σημείο της βρίσκονται και πόσο πλάτος μένει εκεί: άγνωστο. Δεν δίνουν βαθμούς."},
   "council.street": {"en": "Street", "el": "Δρόμος"},
   "council.why": {"en": "Why", "el": "Γιατί"},
   "council.points": {"en": "Points", "el": "Βαθμοί"},

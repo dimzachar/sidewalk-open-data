@@ -8,7 +8,7 @@
          "area" for what is about a neighbourhood that was looked up: a fold-out in the group of the town, there only while its name is on the map. {name} in its title is that name
    view   only for towns that offer this view, such as "walk" for those with sidewalk widths. May be left out
    towns  only for these towns. May be left out
-   needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide, "doubt" for those and the ones where a side has no known width. "measured" for what needs today's width of the road and of both sidewalks. "offline" for what a browser must be able to keep a page for. May be left out
+   needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide, "doubt" for those and the ones where a side has no known width or where the source marked an obstacle for a wheelchair. "measured" for what needs today's width of the road and of both sidewalks. "offline" for what a browser must be able to keep a page for. May be left out
    open   true for what an "area" shows at once, without a press. May be left out
    act    true for what a visitor can do about a street: it stands under "What you can do" on its card, and the others under "More about this street". May be left out
    first  true for a tool that comes before the others in its group. May be left out
@@ -36,17 +36,18 @@ const Features = (() => {
   // {name: {on, view, only, text}}, with the titles in text. scripts/build_site.py puts it here, and with "only" the towns that a feature is for know it themselves:
   // their entry in TOWNS lists it. A list of towns here would grow the first download with every town
   const all = __FEATURES__, files = {}, tries = {};
+  // the fingerprints of the script and the texts of each, {name: [script, texts]}, put here by scripts/build_versions.py. Without them the plain address is used
+  const versions = {}, at = (name, i) => `/${versions[name] ? `v/${versions[name][i]}/` : ''}features/${name}.${['js', 'json'][i]}`;
   for (const f of Object.values(all)) Object.assign(TEXT, f.text);
 
   const texts = {};
   // a file of a feature that did not load is asked for again the next time
   const script = name => (files[name] ||= (async () => {
     // a browser may remember that a file did not load, so another try gets another address
-    const again = tries[name] ? `?try=${tries[name]}` : '';
-    tries[name] = (tries[name] || 0) + 1;
-    return (await import(`./features/${name}.js${again}`)).default;
+    const load = () => { const n = tries[name] || 0; tries[name] = n + 1; return import(at(name, 0) + (n ? `?try=${n}` : '')); };
+    return (await arrived(at(name, 0), load)).default;
   })().catch(e => { delete files[name]; throw e; }));
-  const words = (name, get) => (texts[name] ||= get(`features/${name}.json`).then(t => Object.assign(TEXT, t)).catch(e => { delete texts[name]; throw e; }));
+  const words = (name, get) => (texts[name] ||= get(at(name, 1)).then(t => Object.assign(TEXT, t)).catch(e => { delete texts[name]; throw e; }));
   const load = async (name, get) => (await Promise.all([script(name), words(name, get)]))[0];
 
   const tight = c => c === 'none' || (!/^[>≥]/.test(c) && parseFloat(c.replace(/^[<≤]/, '').split('-').at(-1)) <= 1.5);
@@ -54,7 +55,7 @@ const Features = (() => {
   function panel({ map, towns, ...page }) {
     const tools = { ...page, tight }, { T, get, fault, sides, onFoot } = tools, folds = [];
     const narrow = p => !!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && (sides(p).some(c => c && tight(c)) || (p.survey_sidewalk_narrower_m ?? 9) < 1.5);
-    const doubt = p => narrow(p) || (!!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c));
+    const doubt = p => narrow(p) || (!!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && ((p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c)) || [p.survey_obstacles_left, p.survey_obstacles_right].some(o => o && o !== 'none')));
     // whether today's width of the road and of both sidewalks is known
     const measured = p => ['road_(width|class)', 'sidewalk_(left|narrower)', 'sidewalk_(right|wider)'].every(w => Object.keys(p).some(k => p[k] != null && RegExp(`^(survey|outline|basemap|existing)_${w}`).test(k))) && !onFoot(p);
     let now = {};

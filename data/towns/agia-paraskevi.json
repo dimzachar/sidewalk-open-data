@@ -76,5 +76,10 @@
  },
  "pages": {
   "Agia Paraskevi city blocks": "https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_xoris_tropop_ex"
+ },
+ "letter": {
+  "email": "dimos@agiaparaskevi.gr",
+  "page": "https://www.agiaparaskevi.gr/portal/epikoinonia-n2",
+  "seen": "2026-12-28"
  }
 }

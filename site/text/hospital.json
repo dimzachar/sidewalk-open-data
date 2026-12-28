@@ -2,6 +2,7 @@
  "hospital.title": {"en": "The sidewalks around a hospital or health centre", "el": "Τα πεζοδρόμια γύρω από ένα νοσοκομείο ή κέντρο υγείας"},
  "hospital.lead": {"en": "Choose the place. You get a picture to share, and a letter to the municipality that lists the streets.", "el": "Επιλέξτε τη μονάδα υγείας. Θα πάρετε μια εικόνα για κοινοποίηση και ένα γράμμα προς τον δήμο με τους δρόμους αυτούς."},
  "hospital.back": {"en": "Hospitals and health centres with only narrow or missing sidewalks", "el": "Νοσοκομεία και κέντρα υγείας με μόνο στενά ή ανύπαρκτα πεζοδρόμια"},
+ "hospital.page_title": {"en": "{school}, {town}: the sidewalks around it", "el": "{school}, {town}: τα πεζοδρόμια εκεί γύρω"},
  "hospital.school": {"en": "Hospital, health centre or care home", "el": "Νοσοκομείο, κέντρο υγείας ή μονάδα φροντίδας"},
  "hospital.other": {"en": "Another place", "el": "Άλλη μονάδα υγείας"},
  "hospital.missing": {"en": "The link leads to a place that is no longer on the map. Choose it here.", "el": "Ο σύνδεσμος οδηγεί σε μονάδα υγείας που δεν είναι πια στον χάρτη. Επιλέξτε την εδώ."},

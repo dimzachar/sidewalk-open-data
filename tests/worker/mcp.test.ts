@@ -1,4 +1,4 @@
-import { exports } from "cloudflare:workers";
+import { env, exports } from "cloudflare:workers";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { flat, middle, suggestions, touches } from "../../worker/geometry.ts";
@@ -48,13 +48,31 @@ interface Answer {
 	names: Array<string>;
 	parts: number;
 	stretches_in_all: number;
-	places: Array<object>;
+	places: Array<{ id: string; name: string; metres_without_a_good_side: number }>;
+	page: string;
+	name: string;
+	id: string;
+	total: number;
+	limits: Array<string>;
+	towns_with_a_list: Array<string>;
+	page_with_the_ready_letter: string;
+	finding: string;
 	list: string;
 	important: string;
 	streets_ranked: number;
 	lists_there_are: Array<string>;
 	streets_by_typical_class: Array<{ min_m: number | null; max_m: number | null; streets: number }>;
-	streets: Array<{ place: number; street_name: string | null; typical: object; read_m: number; missing_m: number; unread_m: number }>;
+	streets: Array<{
+		map: string;
+		ready_letter: string;
+		metres_without_a_good_side: number;
+		place: number;
+		street_name: string | null;
+		typical: object;
+		read_m: number;
+		missing_m: number;
+		unread_m: number;
+	}>;
 }
 async function ask(name: string, args: object = {}) {
 	const { content, isError } = await client.callTool({ name, arguments: { ...args } });
@@ -79,6 +97,8 @@ describe("the protocol", () => {
 			"streets_in_area",
 			"find_street",
 			"narrowest_streets",
+			"worst_streets",
+			"bad_streets_near_place",
 			"find_places",
 			"street_model",
 		]);
@@ -117,7 +137,7 @@ describe("the protocol", () => {
 
 describe("the answers", () => {
 	it("name the source, credit and terms of every town", async () => {
-		const { body } = await ask("list_towns");
+		const { body } = await ask("list_towns", { details: true });
 		expect(body.towns.length).toBeGreaterThan(4);
 		for (const town of body.towns) {
 			expect(town.credit.en, town.town).toBeTruthy();
@@ -132,6 +152,24 @@ describe("the answers", () => {
 		for (const { widths } of lamia.stretches) {
 			expect(widths.every(({ source }) => source in lamia.sources)).toBe(true);
 		}
+	});
+
+	it("list the towns in short, and one with its details", async () => {
+		const short = await ask("list_towns");
+		const { body: full } = await ask("list_towns", { details: true });
+		expect(short.body.towns.map(({ town }) => town)).toEqual(full.towns.map(({ town }) => town));
+		expect(short.text.length / short.body.towns.length).toBeLessThan(200);
+		expect(short.body.towns.find(({ town }) => town === "heraklion")).toMatchObject({
+			name_el: "Ηράκλειο",
+			today: [],
+			commercial_use: expect.any(String),
+		});
+		expect(short.body.towns.find(({ town }) => town === "athens")).toMatchObject({ today: ["road", "sidewalk"], planned: [] });
+		const { body } = await ask("list_towns", { town: "Λαμία" });
+		expect(body.towns).toEqual(full.towns.filter(({ town }) => town === "lamia"));
+		expect((await ask("list_towns", { town: "nowhere" })).isError).toBe(true);
+		// a client may leave the arguments out, as before
+		expect((await client.callTool({ name: "list_towns" })).isError ?? false).toBe(false);
 	});
 
 	it("find the streets around a point, nearest first, and read on", async () => {
@@ -204,6 +242,65 @@ describe("the answers", () => {
 		expect(body.conditions[0]).toMatchObject({ town: "lamia", commercial_use: "no" });
 		expect(body.streets.every(({ street_name }) => street_name)).toBe(true);
 		expect((await ask("narrowest_streets", { town: "no-such-town" })).isError).toBe(true);
+	});
+
+	it("give the worst streets of a town as its page does, with source, limits and letter", async () => {
+		const { body } = await ask("worst_streets", { town: "Αθηνα", language: "el" });
+		const page = await (
+			await env.ASSETS.fetch(`${SITE}/embed/worst/athens.json`)
+		).json<{ el: { rows: Array<{ name: string; bad: number }> } }>();
+		expect(body.streets.map((s) => [s.street_name, s.metres_without_a_good_side])).toEqual(page.el.rows.map((r) => [r.name, r.bad]));
+		expect(body.page).toMatch(/^https:.*\/el\/worst\/athens$/);
+		expect(body.streets.every(({ map, ready_letter }) => map.includes("/el#athens-") && ready_letter === `${map}/write`)).toBe(true);
+		expect(body.limits.join(" ")).toContain("ελεύθερη ζώνη όδευσης");
+		expect(Object.keys(body.sources)).toEqual(["athens-survey"]);
+	});
+
+	it("never take planned widths for the worst streets", async () => {
+		const { body } = await ask("worst_streets", { town: "heraklion" });
+		expect(body.streets).toBeUndefined();
+		expect(body.note).toContain("not a finding");
+		expect(body.important).toContain("Planned widths");
+		expect(body.towns_with_a_list).toContain("athens");
+		expect((await ask("bad_streets_near_place", { town: "heraklion", kind: "school" })).body.important).toContain("Planned widths");
+	});
+
+	it("find a school by its name in either alphabet, and lead to its letter", async () => {
+		const school = { town: "athens", kind: "school" };
+		const { body } = await ask("bad_streets_near_place", { ...school, name: "66 γυμνασιο" });
+		expect(body.name).toBe("66ο Γυμνάσιο Αθηνών");
+		expect(body.finding).toContain("on either side");
+		expect(body.page_with_the_ready_letter).toMatch(/\/school\/athens\/[\d.]+-[\d.]+$/);
+		expect((await env.ASSETS.fetch(`${SITE}${new URL(body.page_with_the_ready_letter).pathname}`)).status).toBe(200);
+		expect((await ask("bad_streets_near_place", { ...school, name: "Gymnasio 66o" })).body.id).toBe(body.id);
+		expect((await ask("bad_streets_near_place", { ...school, id: body.id })).body.streets).toEqual(body.streets);
+		expect((await ask("bad_streets_near_place", { ...school, name: "66 Λύκειο" })).body.id).not.toBe(body.id);
+	});
+
+	it("know a school by the id that one of its pieces had", async () => {
+		const chania = { town: "chania", kind: "school" };
+		const { body } = await ask("bad_streets_near_place", { ...chania, id: "35.51868-24.04271" });
+		expect(body.name).toBe("10ο Δημοτικό Σχολείο Χανίων");
+		expect((await ask("bad_streets_near_place", { ...chania, id: body.id })).body.streets).toEqual(body.streets);
+	});
+
+	it("list the places when several fit, and call nothing good that is not there", async () => {
+		const stops = { town: "athens", kind: "bus_stop" };
+		const first = (await ask("bad_streets_near_place", { ...stops, limit: 5 })).body;
+		const next = (await ask("bad_streets_near_place", { ...stops, limit: 5, offset: first.next_offset })).body;
+		const metres = [...first.places, ...next.places].map((place) => place.metres_without_a_good_side);
+		expect(metres).toEqual(metres.toSorted((a, b) => b - a));
+		expect(new Set([...first.places, ...next.places].map(({ id }) => id)).size).toBe(10);
+		for (const name of ["no such stop", "...", "Συνταγμα zzz"]) {
+			expect((await ask("bad_streets_near_place", { ...stops, name })).body.note).toContain("not a finding");
+		}
+	});
+
+	it("does not say 0 m without a sidewalk where the source cannot tell", async () => {
+		const { places } = (await ask("bad_streets_near_place", { town: "thessaloniki", kind: "school", limit: 1 })).body;
+		const { text, body } = await ask("bad_streets_near_place", { town: "thessaloniki", kind: "school", id: places[0].id });
+		expect(text).not.toContain("of_them_without_any_sidewalk");
+		expect(body.limits.join(" ")).toContain("does not say where a sidewalk is missing");
 	});
 
 	it("list schools", async () => {

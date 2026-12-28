@@ -131,8 +131,8 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 <div class="b tg" role="group" data-t-aria-label="fix.reasons"><button id="r-school" aria-pressed="true" data-t="fix.school"></button><button id="r-health" aria-pressed="true" data-t="fix.health"></button><button id="r-bus_stop" aria-pressed="true" data-t="fix.bus_stop"></button><button id="r-main" aria-pressed="true" data-t="fix.main"></button></div>
 <div id="fix-city" style="margin-top:12px"></div><div id="rank" style="margin-top:12px"></div><p id="left" class="s" style="margin-top:12px"></p>
 <div id="fix-notes"></div></div></details>
-<details class="find" id="find-ends" data-view="walk" data-needs="none" data-streets><summary><span data-t="ends.title"></span><b class="n"></b></summary><div></div></details>
-<details class="find" id="find-oneside" data-view="walk" data-needs="none" data-streets><summary><span data-t="oneside.title"></span><b class="n"></b></summary><div></div></details>
+<details class="find" id="find-ends" data-js="ends.js" data-view="walk" data-needs="none" data-streets><summary><span data-t="ends.title"></span><b class="n"></b></summary><div></div></details>
+<details class="find" id="find-oneside" data-js="oneside.js" data-view="walk" data-needs="none" data-streets><summary><span data-t="oneside.title"></span><b class="n"></b></summary><div></div></details>
 <details class="find" id="broken-narrow" data-view="cond" data-streets><summary><span data-t="broken.title.narrow"></span><b class="n"></b></summary><div></div></details>
 <details class="find" id="broken-wide" data-view="cond" data-streets><summary><span data-t="broken.title.wide"></span><b class="n"></b></summary><div></div></details>
 <div id="features-problem"></div>
@@ -141,7 +141,7 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 <details class="find" id="plan" data-view="plan" data-own data-streets><summary><span data-t="plan.title"></span><b class="n"></b></summary><div><p id="pl-lead"></p><div id="gaps"></div>
 <p class="s" style="margin-top:12px" data-t="plan.method"></p>
 <p class="s" data-t="plan.caution"></p></div></details>
-<details class="find" id="find-unread" data-view="walk" data-streets><summary><span data-t="unread.title"></span><b class="n"></b></summary><div></div></details>
+<details class="find" id="find-unread" data-js="unread.js" data-view="walk" data-streets><summary><span data-t="unread.title"></span><b class="n"></b></summary><div></div></details>
 </div></details></section>
 <details class="group" id="walk"><summary data-t="route.title"></summary><!-- later walk -->
 <div class="seg two" role="group" data-t-aria-label="round.kind"><button id="wk-there" aria-pressed="true" data-t="round.there"></button><button id="wk-round" aria-pressed="false" data-t="round.round"></button></div>
@@ -209,8 +209,15 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 </aside></main>
 <section id="paper"></section>
 <script>
-const told=new Set,fault=(message,place)=>{message=String(message).slice(0,300);if(told.has(message)||told.size>4)return;told.add(message);fetch('api/fault',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({message,place})}).catch(()=>{})};
-addEventListener('error',e=>e.target.rel=='stylesheet'&&e.target.media=='print'||fault(e.message||'could not load '+(e.target.src||e.target.href),e.filename?`${e.filename.split('/').pop()||'page'}:${e.lineno}`:''),true);addEventListener('unhandledrejection',e=>fault(e.reason,'promise'));
+// A new version of the site reaches Cloudflare's machines within seconds, not at once. This page can come from one that has it, and a script of it be asked of one that does not.
+// The addresses of scripts and their texts say which version they are of (scripts/build_versions.py). arrived() asks again for one that is not there yet, or for the data of a town that is new, and a page that misses one of its first scripts opens again.
+const arrived=async(u,go)=>{for(let n=0;;n++)try{return await go(n)}catch(e){if(n>2||!await fetch(u,{method:'HEAD'}).then(r=>r.ok||r.status==404,()=>0))throw e;await new Promise(r=>setTimeout(r,1000<<n))}};
+let reopening=0;const told=new Set,fault=(message,place)=>{if(reopening)return;message=String(message).slice(0,300);if(told.has(message)||told.size>4)return;told.add(message);fetch('api/fault',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({message,place})}).catch(()=>{})};
+// a script that comes later is async, and what asked for it says what happened
+const versioned=e=>e.src?.includes('/v/');
+addEventListener('error',e=>{const u=e.target.src,n=history.state?.again||0;if(reopening||!versioned(e.target)||e.target.async||n>2)return;reopening=1;
+ fetch(u,{method:'HEAD'}).then(r=>r.ok||r.status==404,()=>0).then(there=>{if(!there){reopening=0;return fault('could not load '+u,'')}setTimeout(()=>{history.replaceState({again:n+1},'');location.reload()},1000<<n)})},true);
+addEventListener('error',e=>e.target.rel=='stylesheet'&&e.target.media=='print'||versioned(e.target)&&e.target.async||fault(e.message||'could not load '+(e.target.src||e.target.href),e.filename?`${e.filename.split('/').pop()||'page'}:${e.lineno}`:''),true);addEventListener('unhandledrejection',e=>fault(e.reason,'promise'));
 </script>
 <script>
 // Every text is in text.json, in English and Greek. scripts/build_site.py puts that file here, and the English text in the page.
@@ -267,7 +274,8 @@ const WALK={range:M.walk,metre:[['w0','none',['none']],['w1','under_1',['<1.0']]
  to_165:[['w0','none',['none']],['w1','under_1',['<1.0']],['w2','1_to_1.65',['1.0-1.65']],['w3','1.65_to_2.05',['1.65-2.05']],['w4','over_2.05',['>2.05']],['unknown','unknown',['?']]],
  enough:[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w4','from_1.5',['≥1.5']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]],
  letters:[['w0','none',['none']],['w1','under_0.8',['<0.8']],['w2','0.8_to_1.5',['0.8-1.5']],['w4','over_1.5',['>1.5']],['ped','pedestrian',['ped']],['unknown','unknown',['?']]]}; // some surveys use other classes
-const ROAD={range:M.road,from_6:[['w1','under_6',['<6.0']],['w2','6_to_9',['6.1-9.0']],['w3','9_to_12',['9.1-12.0']],['w4','over_12',['>12.0']],['unknown','unknown',['?']]]};
+const ROAD={range:M.road,from_6:[['w1','under_6',['<6.0']],['w2','6_to_9',['6.1-9.0']],['w3','9_to_12',['9.1-12.0']],['w4','over_12',['>12.0']],['unknown','unknown',['?']]],
+ two_networks:[['w1','ilioupoli_3.25_to_6.5',['3.25-6.5']],['w2','ilioupoli_3.5_to_7',['3.5-7.0']],['w3','ilioupoli_from_6.5',['≥6.5']],['w4','ilioupoli_from_7',['≥7.0']],['unknown','unknown',['?']]]}; // the plan of Ilioupoli has other classes for main streets than for the rest
 const NARROW={to_06:['≤0.6','0.65-1.5'],from_165:['none','1.0-1.65'],to_165:['none','<1.0','1.0-1.65'],metre:['none','<1.0'],half:['none','<1.0','1.0-1.5'],access:['none','<1.5'],enough:['none','<1.5'],letters:['none','<0.8','0.8-1.5'],outline:['<1.0','1.0-1.5'],exact:['none','<1.0','1.0-1.5']}; // what the headline counts
 WALK.measured=M.walk;NARROW.measured=NARROW.exact; // a survey that gives metres is coloured like the outlines
 WALK.wide=[['w0','none',['none']],['w1','under_1.5',['<1.5']],['w3','1.5_to_2.05',['1.5-2.05']],['w4','over_2.05',['>2.05']],['unknown','unknown',['?']]];NARROW.wide=NARROW.access; // the classes of the plan of Serres
@@ -337,6 +345,8 @@ function basemap(p){const w=['left','right'].map(d=>[d,p[`basemap_sidewalk_${d}_
  return `<div style="--c:var(--outline)"><p class="t">${T('basemap')}</p><dl style="margin-top:4px">${w.map(([d,v,to])=>`<dt>${sideName(p,d)}</dt><dd>${v?T('basemap.to.'+to,{w:num(v,1)}):T('basemap.unclear')}</dd>`).join('')}<dt>${T('road')}</dt><dd>${r?T('basemap.road',{w:num(r,1)}):T('key.road.unknown')}</dd></dl><p class="s">${from(src[town(p.settlement).source])}</p></div>`}
 function survey(p){if(outlined(p))return basemap(p)||edges(p);if(p.survey_road_width_min_m)return inspected(p);if(!p.survey_road_class_m&&!p.survey_road_width_m&&!onFoot(p)&&!walks(p).some(Boolean)&&!states(p).some(Boolean))return'';const t=town(p.settlement),mark=t.surveyed+(t.walk_classes?'.'+t.walk_classes:sees(p.settlement,'walk')?'':'.road');
  return `<div style="--c:var(--survey)"><p class="t">${T('survey.'+mark)}</p><dl style="margin-top:4px">${onFoot(p)?`<dt>${T('survey.type')}</dt><dd>${T(p.survey_steps?'class.steps':'survey.pedestrian')}</dd>`:pair(p)?`<dt>${T('walk.one')}</dt><dd>${p.survey_sidewalk_narrower_m?rg(p.survey_sidewalk_narrower_m,p.survey_sidewalk_narrower_m):T('width.none')}</dd><dt>${T('walk.other')}</dt><dd>${rg(p.survey_sidewalk_wider_m,p.survey_sidewalk_wider_m)}</dd>`:(sees(p.settlement,'walk')?['left','right']:[]).map((d,i)=>`<dt>${sideName(p,d)}</dt><dd>${exact(p,d)[1]?rg(...exact(p,d)):sd(p)[i]||!t.walk_classes?nice(sd(p)[i]):T('key.walk.unknown')}${states(p)[i]?', '+T('condition.'+states(p)[i]):''}</dd>`).join('')}<dt>${T('road')}</dt><dd>${p.survey_road_width_m?T(['exact','letters','measured'].includes(t.walk_classes)?'survey.kerbs':'survey.mean',{w:p.survey_road_width_m}):t.walk_classes&&!p.survey_road_class_m?T('key.road.unknown'):nice(p.survey_road_class_m)}</dd></dl>${['contradicted','unchecked'].includes(p.side_check)?`<div class="un">${T('side_check.'+p.side_check)}</div>`:''}${pair(p)?`<div class="un">${T('side_check.not_stated')}</div>`:''}<p class="s">${from(src[t.source])}${t.road_source?', '+from(src[t.road_source]):''}</p></div>`}
+// what the survey marked on each side as hindering a wheelchair, the two most frequent kinds. The letter to the municipality has them all
+const inWay=p=>{const its=(k,v)=>T(`way.${k}.${p.settlement}`,v),v=known.map(d=>[d,(p['survey_obstacles_'+d]||'none').split(';')]).filter(x=>x[1][0]!='none').map(([d,a])=>`<span class="sd" data-side="${d}" role="img" aria-label="${T('walk.'+p[d+'_side_is'])}"></span>${a.slice(0,2).map(o=>its(o)).join(', ')}${a[2]?` +${a.length-2}`:''}`);return v.length?`<p id="in-way">${its('line',{sides:v.join('. ')})}</p>`:''};
 function against(p){const a=p.plan_gap_min_m,b=p.plan_gap_max_m,d=(a,b)=>b==null?T('plan.at_least',{w:num(a,1)}):span(a,b),s=p.plan_state;
  const t=s=='narrower'?T('plan.narrower',{w:d(a,b)}):s=='wider'?T('plan.wider',{w:d(-b,a==null?null:-a)}):T('plan.'+s);
  return `${p.today_basis?`<dt>${T('plan.today')}</dt><dd>${span(p.today_street_width_min_m,p.today_street_width_max_m)} (${T('today.'+p.today_basis)})</dd>`:''}<dt>${T('plan.difference')}</dt><dd>${t}</dd>`}
@@ -374,7 +384,7 @@ function show(p,fly){const at=document.activeElement,f=p===sel&&$('card').queryS
  +(p.osm_width_m||g?`<dl>${p.osm_width_m?`<dt>${T('osm')}</dt><dd>${T('osm.width',{w:p.osm_width_m})}</dd>`:''}${g?`<dt>${T('gap')}</dt><dd>${T('gap.width',{w:g,least:p.estimated_frontage_gap_narrowest_m,n:p.estimate_transects})}</dd>`:''}</dl>`:'')+conflict
  +`<dl><dt>${T('confidence')}</dt><dd>${T('confidence.'+(p.confidence||'none'))}</dd>${p.osm_way?`<dt>${T('osm.line')}</dt><dd><a href="https://www.openstreetmap.org/way/${esc(p.osm_way)}">OpenStreetMap</a>${p.osm_last_edit?', '+T('osm.edited',{date:esc(p.osm_last_edit)}):''}</dd>`:''}</dl>${can('summary')?`<button id="street-print" style="margin-top:14px">${T(p.street_name?'paper.print':'paper.print_one')}</button>`:''}`;
  $('card').innerHTML=`<div class="top"><h3 tabindex="-1"${lang!='el'&&/[Ͱ-Ͽ]/.test(p.street_name)?' lang="el"':''}>${road(p)}</h3><button id="street-close" aria-label="${T('panel.close')}">×</button></div><p class="s">${inLatin(p.street_name)&&`<b>${inLatin(p.street_name)}</b>${named?.on.has(p)?'':', '}`}${named?.on.has(p)?`</p><p id="named"${named.same?' data-same':''}>${named.says(part,p)}</p>`:T('card.stretch',{n:Math.round(p.length_m)})+'</p>'}`
- +(fits?`<p id="fits">${T('fit.'+fits)}${fits=='none'?'':` ${T(left(p).some(w=>w!=null)?'fit.note_obstacles':'fit.note',{w:num(.9,1)})}`}</p>`:'')
+ +(fits?`<p id="fits">${T('fit.'+fits)}${fits=='none'?'':` ${T(left(p).some(w=>w!=null)?'fit.note_obstacles':'fit.note',{w:num(.9,1)})}`}</p>`:'')+inWay(p)
  +(p.best_evidence=='unknown'?`<div class="un">${(town(p.settlement).partly?T('card.not_held'):T('card.nothing'))}</div>`:'')
  +why(p)+found(p)+first
  +group('street-act','panel.act',Share.button(T)+report(p))+group('street-more','panel.details',rest);
@@ -387,7 +397,7 @@ function show(p,fly){const at=document.activeElement,f=p===sel&&$('card').queryS
  if(fly)map.fitBounds(L.latLngBounds(all.flatMap(o=>o.xy.map(c=>[c[1],c[0]]))).pad(fly===2?.4:.1),{maxZoom:18.5});
  if(location.hash.includes('/'))history.replaceState(null,'',Share.hash(p,part)); // the address of a street follows the street
  you?.says?.();features.street(p);numbers();paint()}
-const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));if(!r.ok)throw Error(u);return Data.unpack(await r.json())};
+const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>(!n&&e||fetch(u)).then(r=>{if(!r.ok)throw Error(u);return r}));return Data.unpack(await r.json())};
 (async()=>{try{
  let pw=[]; // the widths found in text sources, which come with Agios Nikolaos
  const crete={rows:[],footpaths:[],places:[],crossings:[]}; // filled when Agios Nikolaos or Elounda is opened
@@ -402,8 +412,8 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  // the names of all towns and where they lie, for the search and the map of Greece
  let every;const everyTown=()=>every||=get('all-towns.json').then(x=>{Object.assign(TEXT,x.text);return x.towns}).catch(e=>{every=null;throw e});
  // the scripts that only towns with a file of their own need come with the first of them
- const scripts={},later=u=>scripts[u]||=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete scripts[u];no(Error(u))};document.head.append(s)});
- const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const {text,...u}=filesOf(a,n),got={};await Promise.all([know(a),...t.file&&t.walk?['priority.js','brief.js'].map(later):[],...Object.keys(u).map(async w=>{got[w]=await get(u[w])})]);
+ const asking={},script=u=>asking[u]||=arrived(u,()=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(Error(u+' did not load'))};document.head.append(e)})).catch(e=>{delete asking[u];throw e});
+ const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const {text,...u}=filesOf(a,n),got={};await Promise.all([know(a),...t.file&&t.walk?['priority.js','brief.js'].map(script):[],...Object.keys(u).map(async w=>{got[w]=await get(u[w])})]);
    if(!sets[k]){if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
     if(!k)settle(got);sets[k]=got.rows}}
   if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
@@ -513,7 +523,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
   const moved=k!==set;area=a;part=n;swap(k);if(moved&&t.views[0]=='obstacles')mode=null;if(can('routes'))walk?.town(a);dress();full=allGaps=false;off.clear();head();lists(here,widths(a),n);features.town({town:a,part:n,rows:here,narrow:NARROW[t.walk_classes||'exact'],classes:sees(a,'walk')?widths(a):[]});sum();keys();rank();gaps();problems.view(mode);problems.count();
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
   if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));forget()}paint();if(!every)setTimeout(()=>everyTown().catch(()=>{}));return true}; // the search is ready before it is used
- let sent;const asking={},script=u=>asking[u]||=new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();delete asking[u];no(Error(u+' did not load'))};document.head.append(e)});
+ let sent;
  const cant=()=>script('cant-pass.js');numbers=()=>{cant().then(()=>CantPass.start(()=>sel,T,()=>part,()=>sent)).catch(e=>fault(e,'loading the presses'));self.Sides||script('sides.js').then(()=>Sides.start(map,()=>sel,touched)).catch(e=>fault(e,'loading the numbers of the sides'))};
  // marks the visitor, or a place that was looked up, beside the street p that is nearest to it, and says so on the card, also when that is written anew for another view or language
  const pinned=(p,at,found,rough,name)=>{unpin();you=L.marker([at[1],at[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'you',iconSize:[18,18]})}).addTo(map);if(name){const below=p.xy.reduce((s,c)=>s+c[1],0)/p.xy.length>at[1];you.bindTooltip(name(),{permanent:true,direction:below?'bottom':'top',offset:[0,below?10:-10],className:'at-place'})} // the name does not cover the street
@@ -551,7 +561,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  // the walking routes: their script, texts and form are fetched when a visitor first opens them. After that the panel follows the fold-out by itself
  let walk,walking,way;$('walk').ontoggle=()=>{if(walk||!$('walk').open)return;$('wk-load').textContent=T('loading');walking||=(async()=>{const[x]=await Promise.all([get('later-walk.json'),script('route.js')]);Object.assign(TEXT,x.text);$('wk-load').outerHTML=x.html;fill($('walk'));
   walk=Walk.panel({map,words:{num,nice},miss:kind=>script('misses.js').then(()=>Misses.count(kind,area)).catch(()=>{}),roads,town:area,part:()=>part,way,passes,esc,spell,written,plain:nm,fault,T,open:reach,script,get,spot:()=>sel?{name:sel.street_name,c:Summary.middle(sel.xy)}:you?.area&&{name:you.area.area,c:you.area.at}});if($('walk').open)$('walk').ontoggle()})().catch(e=>{walking=null;fault(e,'loading the walking routes');$('wk-load').textContent=T('not_loaded')})};
- const findLists=()=>fetching||=(async()=>{const[t]=await Promise.all([get('lists.json'),script('finds.js')]);Object.assign(TEXT,t);await Promise.all(folds.map(e=>script(e.id.slice(5)+'.js')));
+ const findLists=()=>fetching||=(async()=>{const[t]=await Promise.all([get('lists.json'),script('finds.js')]);Object.assign(TEXT,t);await Promise.all(folds.map(e=>script(e.dataset.js)));
   finds=Finds.panel({map,T,num,spell,keep,nice,sides:newest,onFoot,thick,open:goTo});if(listed)finds.town(...listed)})().catch(x=>{fetching=null;throw x});
  for(const e of folds)e.addEventListener('toggle',()=>{if(!finds&&e.open)findLists().catch(x=>{fault(x,'loading the lists');if(e.open)e.lastElementChild.textContent=T('not_loaded')})});
  features=Features.panel({map,towns,everyTown,mode:()=>mode,T,num,esc,spell,keep,nice,get,fault,sides:newest,onFoot,thick,open:goTo,walked,walks,written,roads:a=>can('routes')&&script('route.js').then(()=>roads(a)),district:async n=>sets[await open(area,n)].map(s=>s.p||s)});
@@ -564,7 +574,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await(e||fetch(u));
  if(school&&area===to&&can('routes')){way={school:school[1]||''};$('walk').open=true} // a link of the page /schools
  if(printed&&area===to){$('g-town').open=$('sum').open=true;$('sum-msg').scrollIntoView({block:'end'});$('sum-print').focus({preventScroll:true})} // the link of a town's report. The visitor presses the button, because some phones let no page print by itself
  if(around&&area===to){const o=Find.areaAt(await get('neighbourhoods.json'),area,[+around[1],+around[2]]);if(o)await toArea(o);else say('hood.gone')} // the address of a neighbourhood
- if(street&&area===to){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));sent=[p,street.then];show(p,2);$('card').scrollIntoView()}else say('sharing.gone')}
+ if(street&&area===to){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));sent=[p,street.then];show(p,2);if(document.activeElement===document.body)meet();else $('card').scrollIntoView()}else say('sharing.gone')}
  }catch(e){console.error(e);fault(e,'loading the map');say('not_loaded')}
 })();
 map.on('zoomend',paint);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

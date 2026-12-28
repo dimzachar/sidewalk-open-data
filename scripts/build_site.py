@@ -191,6 +191,8 @@ side_by_side.run(
             lambda:build_coverage.build(DATA,PAGE,OUT),       # the page that says which towns are here, and why the others are not
             lambda:build_space.build(DATA,PAGE,OUT),          # the page that shows how streets are shared between road and sidewalk
             lambda:build_notfound.build(DATA,PAGE,OUT)])       # the page for an address that does not exist
+build_schools.every_one(OUT,T)        # the lists of the schools and hospitals with a page of their own, which are all written by now
+import build_ask;build_ask.build(DATA,PAGE,OUT)        # what the MCP server says about the worst streets, schools, health services and stops, from the files of their pages
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new, after the pages that it links to
 build_legal.link(OUT, T)        # after all others, because it links the terms and the privacy page from every page that is there
 with open(f'{OUT}/data/v1/index.json',encoding='utf8') as i:for_engines.editions(OUT,town_files.texts(DATA,PAGE),json.load(i),build_legal.operator(DATA))        # last: the Greek edition of each page, for search engines

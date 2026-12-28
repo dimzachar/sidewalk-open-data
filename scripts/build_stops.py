@@ -162,7 +162,7 @@ def words(texts, name, lang):
 def choose(texts, one, lang):
     """The choice of a town and one of its places, which opens the page of that one (site/place-pick.js). one: that page, whose texts it takes, or those of the school."""
     T = lambda key: html.escape(texts.get(f'{one}.{key}', texts[f'school.{key}'])[lang]); empty = f'<option value="">{T("choose")}</option>'
-    return (f'<div class="choose" data-of="{one}" data-failed="{T("not_loaded")}"><p>{T("lead")}</p><noscript><p>{T("script")}</p></noscript><p role="status"></p>'
+    return (f'<div class="choose" data-of="{one}" data-from="/{one}/texts/known.json"><p>{T("lead")}</p><noscript><p>{T("script")}</p></noscript><p role="status"></p>'
             + ''.join(f'<label for="{name}-{lang}">{T(label)}</label><select id="{name}-{lang}" disabled>{empty}</select>' for name, label in (('town', 'town'), ('place', 'school'))) + '</div>')
 
 def content(texts, lang, towns, closed, day, read_on):

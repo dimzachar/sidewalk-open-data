@@ -3,15 +3,16 @@ import html, json, re, subprocess
 from collections import Counter
 from pathlib import Path
 import pytest
-import address, for_engines as E, town_files
+import address, for_engines as E, pack_tables, town_files
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
 TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', ROOT / 'site')
 INDEX = json.loads((SITE / 'data/v1/index.json').read_text(encoding='utf8'))
-PAGES = {str(f.relative_to(SITE))[:-5]: t for f in SITE.rglob('*.html') if not re.search(r'location\.replace\(|noindex', t := f.read_text(encoding='utf8'))}
+PAGES = {str(f.relative_to(SITE))[:-5]: t for f in SITE.rglob('*.html') if not re.search(r'location\.replace\(|noindex', t := f.read_text(encoding='utf8'))} | pack_tables.unpack(SITE)
 path = lambda name: '' if name == 'index' else name
-BOTH = sorted(p[3:] for p in PAGES if p.startswith('el/'))      # the pages beside the map, without /el/
+PLACES = {p for p in PAGES if re.match('el/(school|hospital|stop)/', p)}      # one school, hospital or bus stop, in Greek only
+BOTH = sorted(p[3:] for p in PAGES if p.startswith('el/') and p not in PLACES)      # the pages beside the map, without /el/
 
 def tag(pattern, page):
     found = re.findall(pattern, page, re.S); assert len(found) == 1, (pattern, found[:3]); return html.unescape(found[0])
@@ -27,6 +28,7 @@ def test_every_page_has_a_title_a_description_and_an_address_of_its_own():
 
 def test_the_languages_of_a_page_name_each_other():
     for name, page in PAGES.items():
+        if name in PLACES: assert 'hreflang="el"' not in page and '<html lang="el">' in page, name; continue
         other = dict(re.findall('<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', page)); lang = tag('<html lang="(..)">', page)
         assert other[lang] == E.address(path(name)) and {'en', 'el'} <= set(other), name
         for url in other.values():
@@ -42,9 +44,9 @@ def test_every_page_with_both_languages_has_a_greek_edition():
         for a in ('title', 'description'): assert not (m := re.search(f'<meta property="og:{a}" content="([^"]*)"', page)) or greek(m[1]), p
 
 def test_links_of_the_greek_pages_work_and_stay_greek():
-    for name in ('el', *(f'el/{p}' for p in BOTH)):
+    for name in ('el', *(f'el/{p}' for p in BOTH), *PLACES):
         for url in re.findall(' href="([^"]*)"', re.sub('<script.*?</script>', '', PAGES[name], flags=re.S)):
-            where = html.unescape(url).split('#')[0]
+            where = re.split('[?#]', html.unescape(url))[0]
             if not where or re.match('[a-z]+:', where): continue
             assert where.startswith('/') and (where == '/' or (SITE / where[1:]).is_file() or (SITE / f'{where[1:]}.html').is_file()), (name, url)
             assert where[1:] not in BOTH or 'id="lang"' in PAGES[name].split(f'href="{url}"')[0][-60:], (name, url)

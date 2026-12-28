@@ -35,6 +35,8 @@ self.CantPass = (() => {
   const pressed = () => { try { return JSON.parse(localStorage.getItem('cannot_pass')) || []; } catch { return []; } };
   const keep = key => { try { localStorage.setItem('cannot_pass', JSON.stringify([...pressed(), key])); } catch { /* the server still counts a connection once a day */ } };
 
+  const id = (p, at) => [p.settlement, p.street_name, at].join('|'), sending = {};
+
   async function show() {
     const p = street(), group = document.getElementById('street-act');
     if (!p?.street_name || !group || document.getElementById('cant')) return;
@@ -45,10 +47,15 @@ self.CantPass = (() => {
     if (asked === 'write') { sent()[1] = null; write(); }
     const tell = key => (note.textContent = T(key, { n: LEAST }));
     b.onclick = () => press(p, b, tell);
-    const number = await line(p), key = await spot(p).then(at => [p.settlement, p.street_name, at].join('|'), () => null);
+    const key = await spot(p).then(at => id(p, at), () => null);
+    if (!box.isConnected) return;
+    // the card is drawn again, for example in another view, while a press for this street is on its way
+    if (sending[key] && !b.disabled) settle(p, b, tell, sending[key]);
+    const number = await line(p);
     if (!box.isConnected) return;
     if (number) tally(number);
-    if (pressed().includes(key)) { b.disabled = true; tell('cant-pass.yours'); next(p, note); }
+    // the numbers can come after a press: then press() has already said what became of it
+    if (pressed().includes(key) && !b.disabled) { b.disabled = true; tell('cant-pass.yours'); next(p, note); }
   }
   /** What can follow a press. The letter is only there for a street with a missing or narrow sidewalk (features/ask-town.js). In "What you can do" it already stands right below. */
   const letter = () => document.getElementById('feature-street-ask-town');
@@ -78,25 +85,29 @@ self.CantPass = (() => {
     e.innerHTML = `<b></b> <span class="s">${T('cant-pass.short')}</span>`; e.firstChild.textContent = text;
     document.getElementById('street-act').before(e);
   }
-  async function press(p, b, tell) {
-    b.disabled = true;
+  const press = (p, b, tell) => settle(p, b, tell, spot(p).then(at => (sending[id(p, at)] ||= send(p, at).finally(() => delete sending[id(p, at)])), () => ({ says: 'cant-pass.failed' })));
+  /** Sends one press. Gives what the visitor is told, and with ok that it was counted. */
+  async function send(p, at) {
     try {
-      const at = await spot(p);
       const r = await fetch('api/cant-pass', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ town: p.settlement, street: p.street_name, spot: at }) });
       const a = await r.json();
-      if (r.ok) {
-        keep([p.settlement, p.street_name, at].join('|')); tell(a.n ? 'cant-pass.thanks' : 'cant-pass.thanks_few');
-        if (b.isConnected) next(p, b.nextElementSibling);
-        if (a.n) {
-          const rows = await counts(p.settlement).catch(() => []), row = rows.find(o => o[0] === p.street_name && o[1] === at);
-          if (row) row[2] = a.n; else rows.push([p.street_name, at, a.n, a.since]);
-          if (b.isConnected) tally(say('cant-pass.line', lang(), { n: a.n, day: day(a.since, lang()) }));
-        }
-        return;
-      }
-      tell(a.code === 'again' ? 'cant-pass.again' : a.code === 'minute' ? 'refused.minute' : 'cant-pass.failed');
-    } catch { tell('cant-pass.failed'); }
-    b.disabled = false;
+      if (!r.ok) return { says: a.code === 'again' ? 'cant-pass.again' : a.code === 'minute' ? 'refused.minute' : 'cant-pass.failed' };
+      keep(id(p, at));
+      const row = a.n && counts(p.settlement).catch(() => []).then(rows => { const old = rows.find(o => o[0] === p.street_name && o[1] === at); if (old) old[2] = a.n; else rows.push([p.street_name, at, a.n, a.since]); });
+      return { ok: true, says: a.n ? 'cant-pass.thanks' : 'cant-pass.thanks_few', n: a.n, since: a.since, row };
+    } catch { return { says: 'cant-pass.failed' }; }
+  }
+  /** Shows on a card what becomes of a press: on the one where it was made, and on one that is drawn while it is on its way. */
+  async function settle(p, b, tell, going) {
+    b.disabled = true;
+    const a = await going;
+    if (!b.isConnected) return;
+    tell(a.says);
+    if (!a.ok) { b.disabled = false; return; }
+    next(p, b.nextElementSibling);
+    if (!a.n) return;
+    await a.row;
+    if (b.isConnected) tally(say('cant-pass.line', lang(), { n: a.n, day: day(a.since, lang()) }));
   }
 
   /** The most pressed streets among these stretches, as a section of the report of a town, or '' when there are none. */

@@ -44,11 +44,11 @@ const Walk = (() => {
   /** The streets of a town that the page loads in parts, as build_walk.py packed them. */
   function unpack({ names, classes, rows }, town) {
     const points = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
-    return rows.map(([id, district, name, left, right, foot, side, at]) => {
+    return rows.map(([id, district, name, left, right, foot, side, way, at]) => {
       const xy = [];
       for (let i = 0, x = 0, y = 0; i < at.length; i += 2) (x += at[i]), (y += at[i + 1]), xy.push([x / 1e6, y / 1e6]);
       return { id, settlement: town, district, street_name: names[name], survey_sidewalk_left_class_m: classes[left], survey_sidewalk_right_class_m: classes[right],
-        survey_pedestrian_street: foot === 'p', survey_steps: foot === 's', left_side_is: points[side], right_side_is: points[(side + 4) % 8], xy };
+        survey_pedestrian_street: foot === 'p', survey_steps: foot === 's', in_way: [!!(way & 1), !!(way & 2)], left_side_is: points[side], right_side_is: points[(side + 4) % 8], xy };
     });
   }
 
@@ -326,7 +326,7 @@ const Walk = (() => {
       const small = t => t[0].toLowerCase() + t.slice(1);
       const widths = legend?.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([c, k]) => [k, c, () => T('route.sidewalk', { w: small(T('key.walk.'+k)) })]).reverse();
       const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
-      return { ...made, read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, ...c]) => ({ name, c, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
+      return { ...made, read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, lon, lat, was = []]) => ({ name, c: [lon, lat], was, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
     }
 
     function pick(which) {
@@ -338,7 +338,7 @@ const Walk = (() => {
     /** The walk to a school that a visitor chose on the page /schools, or is about to choose here. Only the start is missing. */
     function toSchool(point) {
       toOne = true, nearby();
-      const c = point.split(',').map(Number).reverse(), s = point && net().schools.find(o => apart(o.c, c, net().scale) < 5);
+      const c = point.split(',').map(Number).reverse(), s = point && net().schools.find(o => [o.c, ...o.was].some(p => apart(p, c, net().scale) < 5));
       if (s) meets(s), set('to', s.c, s), map.setView([s.c[1], s.c[0]], 16, { animate: false });
       pick('from'), say('route.school_start');
       $('walk').querySelector('.f').scrollIntoView(); // the fields matter here, not the lines above them
@@ -537,7 +537,7 @@ const Walk = (() => {
     function draw() {
       const { more, short, same, avoidRamps, noSteps } = routes, r = routes[shown], other = shown === 'more' ? short : more, { rows, ramps, crossings, steps } = net();
       paint(r, same ? null : other);
-      const cols = same ? [short] : [more, short], none = x => (x.by.none || 0) + (x.by.steps || 0), dark = x => x.by.unknown || 0, walk = x => x.m - none(x) - dark(x) - (x.by.path || 0), longer = round(more.m) - round(short.m);
+      const cols = same ? [short] : [more, short], none = x => (x.by.none || 0) + (x.by.steps || 0), dark = x => x.by.unknown || 0, walk = x => x.m - none(x) - dark(x) - (x.by.path || 0), hindered = r.legs.reduce((n, l) => n + (l.p.in_way?.[l.side] ? l.m : 0), 0), longer = round(more.m) - round(short.m);
       const name = avoidRamps ? T('route.name.chosen') : T('route.name.more');
       // two figures that read the same are said once: "0 m instead of 0 m" tells nobody anything
       const both = f => { const [n, n2] = [metres(f(more)), metres(f(short))]; return same ? n2 : T(n === n2 ? 'route.sum.both' : 'route.sum.instead', { n, n2 }); };
@@ -550,6 +550,7 @@ const Walk = (() => {
       $('wk-go').hidden = $('wk-go-note').hidden = !navigator.geolocation || !matchMedia('(any-pointer:coarse)').matches; // for what one carries while walking
       const middle = ENDS.some(k => at[k]?.known?.typed), school = !loop && at.to.known?.school;
       $('wk-note').innerHTML = [loop && short.twice * short.m >= 20 && T('round.twice', { n: metres(short.twice * short.m) }), school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && !wheels && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
+        hindered >= 5 && T('route.way.'+area, { n: metres(hindered) }),
         dark(r) * 2 >= r.m && `<b>${T('route.mostly_unknown')}</b>`,
         dark(r) >= 5 && T('route.gap', { n: Math.max(1, Math.round((100 * dark(r)) / r.m)) })].filter(Boolean).map(t => `<span>${t}</span>`).join(' ');
       const count = (key, c, label, f) => `<tr class="cr"><th scope="row">${key}${label}</th>${cols.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;

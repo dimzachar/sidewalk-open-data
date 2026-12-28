@@ -1,5 +1,5 @@
 """The open dataset for other people's programs: every town in it, nothing lost, nothing made up, and no kind passed off as another."""
-import csv, io, json, re, shutil, subprocess, sys, zipfile
+import csv, io, json, re, shutil, subprocess, sys, urllib.error, zipfile
 import town_files
 from collections import Counter
 from pathlib import Path
@@ -84,10 +84,16 @@ def test_the_download_has_the_same_rows_and_keeps_restricted_towns_apart():
 
 def test_map_squares_and_street_names_lead_to_every_stretch():
     squares = set(read(V1 / 'tiles/16/index.json')['tiles'])
-    assert squares == {f'{f.parent.name}/{f.stem}' for f in V1.glob('tiles/16/*/*.json')}
-    found = {}
-    for q in squares:
-        for s in read(V1 / f'tiles/16/{q}.json')['stretches']: found.setdefault(s['id'], set()).add(q)
+    packs = {f.stem: read(f) for f in (ROOT / '_site/squares').glob('*-*.json')}; whole = {s['id']: s for s in ALL}; found = {}
+    assert read(ROOT / '_site/squares/index.json') == sorted(packs)
+    assert sorted(squares) == sorted(q for p in packs.values() for q in p['tiles'])      # each in one file
+    for name, p in packs.items():
+        z, a, b = map(int, name.split('-')); assert z == 16 or (ROOT / f'_site/squares/{name}.json').stat().st_size <= B.PACK, name
+        assert len({s['id'] for s in p['stretches']}) == len(p['stretches']) and all(s == whole[s['id']] for s in p['stretches']), name
+        assert len((ROOT / f'_site/squares/{name}.json').read_text(encoding='utf8').split('\n')) == len(p['stretches']) + 2, name      # the Worker reads it by its lines
+        for q, inside in p['tiles'].items():
+            x, y = map(int, q.split('/')); assert (x >> 16 - z, y >> 16 - z) == (a, b), (name, q)
+            for i in inside: found.setdefault(p['stretches'][i]['id'], set()).add(q)
     for s in ALL:
         assert found[s['id']] == {f'{x}/{y}' for x, y in B.tiles(s['line'])} >= {f'{x}/{y}' for x, y in B.tiles([list(B.middle(s['line']))[::-1]])}, s['id']
     for town in TOWNS:
@@ -114,7 +120,7 @@ def test_every_column_and_word_is_explained_in_both_languages():
 
 def test_files_are_small_enough_for_cloudflare():
     files = [f for f in (ROOT / '_site').rglob('*') if f.is_file()]
-    assert len(files) < 20000 and max(f.stat().st_size for f in files) <= B.LARGEST
+    assert len(files) < 15000 and max(f.stat().st_size for f in files) <= B.LARGEST
 
 @pytest.mark.parametrize('change, says', [('town', 'lamia.json has no "open_data"'), ('column', 'does not know: new_width_m'), ('source', "its source|source, 'survey'")])
 def test_a_new_town_or_column_cannot_slip_in_unexplained(tmp_path, change, says):
@@ -130,6 +136,16 @@ def test_a_new_town_or_column_cannot_slip_in_unexplained(tmp_path, change, says)
 def test_other_sites_may_read_it(site):
     r = site.get('data/v1/index.json')
     assert r.headers['Access-Control-Allow-Origin'] == '*' and json.load(r)['version'] == 'v1'
+
+def test_a_map_square_keeps_the_address_it_had(site):
+    """Other people's programs ask for it. The Worker takes it out of a file with several squares, and must not start for the rest of the dataset."""
+    town = STRETCHES['athens']; q = '/'.join(map(str, min(B.tiles(town[0]['line'])))); r = site.get(f'data/v1/tiles/16/{q}.json')
+    assert r.headers['Access-Control-Allow-Origin'] == '*' and r.headers['Content-Type'].startswith('application/json')
+    order = {s['id']: i for i, s in enumerate(ALL)}
+    want = sorted((s for s in ALL if tuple(map(int, q.split('/'))) in B.tiles(s['line'])), key=lambda s: order[s['id']])
+    assert r.read().decode('utf8') == B.rows('stretches', want)
+    for wrong in ('data/v1/tiles/16/1/1.json', 'data/v1/tiles/16/x/y.json', 'data/v1/tiles/15/1/1.json'):
+        with pytest.raises(urllib.error.HTTPError, match='404'): site.get(wrong)
 
 @pytest.mark.parametrize('locale, title, width', [('en-GB', 'open dataset', 1280), ('el-GR', 'ανοικτά δεδομένα', 390)])
 def test_the_page_describes_it_in_the_readers_language(visit, locale, title, width):

@@ -111,5 +111,10 @@
  },
  "pages": {
   "Elefsina mobility plan": "https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf"
+ },
+ "letter": {
+  "email": "protoc@elefsina.gr",
+  "page": "https://elefsina.gr/el/tilefonikos-katalogos",
+  "seen": "2026-12-28"
  }
 }

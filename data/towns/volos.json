@@ -92,5 +92,9 @@
  },
  "pages": {
   "Volos city blocks": "https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22"
+ },
+ "letter": {
+  "page": "https://dimosvolos.gr/el/epikoinonia",
+  "seen": "2026-12-28"
  }
 }
