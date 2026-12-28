@@ -474,6 +474,11 @@ The card of a street first says whether a sidewalk of the stretch is wide enough
 - Chania has its own marks, at exact places, in `survey_marks_left` and `survey_marks_right` (`docs/towns/chania.md`). `site/spots.js` puts them in one line on the card, two kinds for each side, with the distance from the street at the end of the stretch. The letter about the street names all kinds with their distances, stretch by stretch, and the letters about a school, a hospital and a bus stop those within 150 m, with the distance from there. The source gives no date and no width, so the texts say so. They change no colour, list, grade or route.
 - The legend writes the code of level differences, `A_21014`, with a Greek Α. Two fields that it does not explain are left out.
 
+**The guide path for blind people.** `survey_guide_path_left` and `survey_guide_path_right` say whether the survey of Athens found the special tiles along the `whole` side of a block, a `part` of it, or `none`. The card says it in the same paragraph as what is in a wheelchair's way, and the letter to the municipality says where the path is missing or stops.
+
+- Most small streets have none (21,772 sides of stretches), so a missing one is named only on a sidewalk of the survey's widest class, over 2 m: 3,255 sides. The Greek decision of 2022 (ΦΕΚ Β΄ 6213, article 7) lays the tiles in a clear walking zone of at least 1.5 m, and on one side of a calmed street. The rule is `guide()` in `site/fit.js`.
+- Neither the card nor the letter says that a street breaks the decision: the survey measures no clear zone. It also does not say where a path stops, or whether something stands on it.
+
 "Share this street" on a street's card gives a link to it and a picture of it, drawn to scale. Both are made in the visitor's browser by `site/share.js` and `site/picture.js`, from the files of the [open dataset](#one-open-dataset), so a new town needs nothing for it.
 
 - The link is `/<town>?street=<id>&at=<lat>,<lon>`, and `&part=<n>` in a town with parts. `/<town>` is a small static page with the town's title for social apps, which leads on to `/#<town>-<part>/<id>/<lat>,<lon>`. Apps do not see what follows a `#`. The page is a file, so opening a link never starts the Worker.

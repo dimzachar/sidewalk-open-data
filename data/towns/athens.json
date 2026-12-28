@@ -134,6 +134,22 @@
    "en": "On the side of the street that this route follows, {n} have something in a wheelchair’s way at one point or more, as marked in 2022. The route does not go around it.",
    "el": "Στην πλευρά του δρόμου που ακολουθεί η διαδρομή, {n} έχουν εμπόδιο για αμαξίδιο σε τουλάχιστον ένα σημείο, όπως σημειώθηκε το 2022. Η διαδρομή δεν το παρακάμπτει."
   },
+  "way.guide.athens": {
+   "en": "<b>Guide path for blind people</b> (2022): {sides}.",
+   "el": "<b>Όδευση τυφλών</b> (2022): {sides}."
+  },
+  "way.guide_whole.athens": {
+   "en": "whole length",
+   "el": "σε όλο το μήκος"
+  },
+  "way.guide_part.athens": {
+   "en": "only part of the way",
+   "el": "μόνο σε τμήμα"
+  },
+  "way.guide_none.athens": {
+   "en": "none",
+   "el": "δεν υπάρχει"
+  },
   "way.poles.athens": {
    "en": "poles, bollards or railings",
    "el": "στύλοι, κολωνάκια ή κιγκλιδώματα"
@@ -182,6 +198,10 @@
    "en": "<b>What is in a wheelchair’s way was marked for a whole side of a block.</b> The survey says that there is at least one point with it, but not where, or what width is left. A side without such a line may have had nothing marked, or may not have been read. Café tables are on far more sides in the survey’s report than in its map file, which is used here.",
    "el": "<b>Ό,τι δυσκολεύει ένα αμαξίδιο σημειώθηκε για ολόκληρη πλευρά τετραγώνου.</b> Η αποτύπωση λέει ότι υπάρχει τουλάχιστον ένα τέτοιο σημείο, αλλά όχι πού ή πόσο πλάτος μένει. Μια πλευρά χωρίς τέτοια γραμμή μπορεί να μην είχε κάτι σημειωμένο ή να μην έχει στοιχεία. Η έκθεση της αποτύπωσης δίνει τραπεζοκαθίσματα σε πολύ περισσότερες πλευρές από όσες το αρχείο του χάρτη της, που χρησιμοποιείται εδώ."
   },
+  "read.athens_guide": {
+   "en": "<b>The guide path for blind people was looked for on each side of a block.</b> The survey says whether the special tiles run along the whole side, a part of it, or not at all, but not where they stop, or whether something stands on them. A missing one is named here only where the sidewalk is over 2 m wide, because the Greek rule of 2022 lays these tiles in at least 1.5 m of clear walking space.",
+   "el": "<b>Η όδευση τυφλών εξετάστηκε για κάθε πλευρά τετραγώνου.</b> Η αποτύπωση λέει αν τα ειδικά πλακίδια υπάρχουν σε όλο το μήκος της πλευράς, σε τμήμα της ή καθόλου, αλλά όχι πού σταματούν ή αν κάτι στέκεται πάνω τους. Όπου λείπει, αναφέρεται εδώ μόνο αν το πεζοδρόμιο είναι πάνω από 2 μ., γιατί η ελληνική απόφαση του 2022 τοποθετεί αυτά τα πλακίδια σε ελεύθερη ζώνη όδευσης τουλάχιστον 1,5 μ."
+  },
   "read.athens_condition": {
    "en": "<b>Condition, crossings and ramps show 2022.</b> They were judged from street images, not on the spot, and nothing newer was found. A blank in the survey stays unknown here.",
    "el": "<b>Η κατάσταση, οι διαβάσεις και οι ράμπες δείχνουν το 2022.</b> Κρίθηκαν από εικόνες δρόμων, όχι επιτόπου, και δεν βρέθηκε κάτι νεότερο. Ό,τι είναι κενό στην αποτύπωση μένει άγνωστο εδώ."
@@ -221,7 +241,7 @@
  },
  "about": {
   "from": ["from.athens", "from.athens_names"],
-  "read": ["read.clear", "read.athens_classes", "read.athens_sides", "read.athens_condition", "read.athens_obstacles", "read.athens_ramps", "read.athens_length", "read.athens_missing"]
+  "read": ["read.clear", "read.athens_classes", "read.athens_sides", "read.athens_condition", "read.athens_obstacles", "read.athens_guide", "read.athens_ramps", "read.athens_length", "read.athens_missing"]
  },
  "sources": {
   "athens": {

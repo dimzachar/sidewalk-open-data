@@ -1,0 +1,74 @@
+"""The guide path for blind people in Athens, as the survey marked it: on the card of a street, and in the letter to the municipality."""
+import re
+import pytest
+from test_in_the_way import FEATURES, ONCE, ROWS, SIDES, TEXT, kinds, letter, stretch, walked
+from test_map import english, ready
+
+path = lambda p, d: p[f'survey_guide_path_{d}']
+known = lambda p: all(p[f'survey_sidewalk_{d}_class_m'] for d in SIDES)
+
+def said(p, d):
+    """What the page may say of a side: a missing path only on a sidewalk over 2 m, and not on a calmed street that has one opposite."""
+    v, other = path(p, d), path(p, SIDES[d == 'left'])
+    if v == 'none' and (p[f'survey_sidewalk_{d}_class_m'] != '>2.0' or p['road_class'] == 'calmed' and other in ('whole', 'part')): return None
+    return v
+
+def test_the_data_has_it_only_where_there_is_a_sidewalk():
+    for p in ROWS:
+        for d in SIDES:
+            assert path(p, d) in (None, 'none', 'part', 'whole'), p['id']
+            assert path(p, d) is None or p[f'survey_sidewalk_{d}_class_m'] != 'none' and not p['survey_pedestrian_street'] and not p['survey_steps'], p['id']
+
+def test_the_shares_are_those_of_the_surveys_own_files():
+    """Its map file marks a path along the whole side on 7.7% of the length of the block sides, and on a part of the side on 3.0%. Its strategy says 7%."""
+    km = {v: sum(p['length_m'] for p in ROWS for d in SIDES if path(p, d) == v) for v in ('none', 'part', 'whole')}
+    for v, share in (('whole', .077), ('part', .030)): assert abs(km[v] / sum(km.values()) - share) < .01, v
+
+@pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
+def test_the_card_says_it_for_each_side_after_what_is_in_the_way(visit, lang, locale):
+    page = visit(390, 844, town='athens-1', locale=locale); ready(page, False); T = lambda key: TEXT[key][lang]; title = re.sub(r'<[^>]+>|\{sides\}\.', '', T('way.guide.athens')).strip(' :')
+    for wanted in (lambda p: kinds(p, 'left') and path(p, 'left') == 'whole' and said(p, 'right') == 'none', lambda p: not kinds(p, 'left') and not kinds(p, 'right') and path(p, 'left') == 'part'):
+        p = stretch(page, '1', wanted); box = page.locator('#in-way'); assert box.count() == 1 and title in box.inner_text()
+        line = box.inner_text().split(title)[1]; assert [v for v in ('whole', 'part', 'none') if T(f'way.guide_{v}.athens') in line] == [v for v in ('whole', 'part', 'none') if v in (said(p, 'left'), said(p, 'right'))]
+        assert (re.sub('<[^>]+>', '', T('way.line.athens')).split('{')[0].strip() in box.inner_text()) == any(kinds(p, d) for d in SIDES)
+        if lang == 'el': assert not english(page) - {'Walkable', 'Athens'}
+    page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
+
+def test_a_missing_path_on_a_narrower_sidewalk_is_not_named(visit):
+    page = visit(town='athens-6'); ready(page, False)
+    p = stretch(page, '6', lambda p: p['street_name'] in ONCE and all(path(p, d) == 'none' and not kinds(p, d) and p[f'survey_sidewalk_{d}_class_m'] == '<1.0' for d in SIDES)); assert page.locator('#in-way').count() == 0
+    text = letter(page); assert 'τυφλών' not in text and str(round(2 * p['length_m'])) in text and not page.problems
+
+def test_a_calmed_street_with_a_path_on_one_side_is_not_told_to_have_two(visit):
+    page = visit(town='athens-1'); ready(page, False); wide = {'survey_sidewalk_left_class_m': '>2.0', 'survey_sidewalk_right_class_m': '>2.0', 'survey_guide_path_left': 'whole', 'survey_guide_path_right': 'none'}
+    assert page.evaluate("p => [Fit.guide({ ...p, road_class: 'calmed' }, 'right'), Fit.guide({ ...p, road_class: 'one_lane' }, 'right')]", wide) == [None, 'none']
+
+def check(text, p):
+    """The letter names each side that has something to say, with the metres of the whole side."""
+    m = round(p['length_m'])
+    for v in ('none', 'part', 'whole'):
+        n = sum(p['length_m'] for d in SIDES if said(p, d) == v); line = '- ' + TEXT[f'ask-town.guide_{v}']['el'].replace('{n}', str(round(n))); assert (line in text) == bool(n), v
+    row = '. '.join(f"{TEXT['walk.' + p[d + '_side_is']]['el']}: {TEXT[f'way.guide_{said(p, d)}.athens']['el']}" for d in SIDES if said(p, d))
+    assert f'({m} μ.): {row}' in text or f"({m} μ.): {'. '.join(reversed(row.split('. ')))}" in text
+    assert TEXT['ask-town.ask_guide']['el'] in text and 'https://walkable.cityofathens.gr/' in text and '2022' in text and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text)
+
+def test_a_street_where_only_the_path_is_missing_gets_a_letter_about_that(visit):
+    for district in '1234567':
+        only = lambda p: p['street_name'] in ONCE and walked(p) and p['district'] == district and all(p[f'survey_sidewalk_{d}_class_m'] == '>2.0' and not kinds(p, d) for d in SIDES) and 'none' in (said(p, 'left'), said(p, 'right'))
+        if any(only(p) for p in ROWS): break
+    page = visit(town=f'athens-{district}'); ready(page, False); p = stretch(page, district, only); text = letter(page); check(text, p)
+    assert 'δυσκολεύει την κίνηση' not in text and TEXT['ask-town.ask_marked']['el'] not in text and TEXT['ask-town.ask_unknown']['el'] not in text and text.count('https://walkable') == 1 and not page.problems
+
+def test_a_letter_says_where_a_path_stops_after_what_is_in_the_way(visit):
+    some = lambda p: p['street_name'] in ONCE and walked(p) and known(p) and any(kinds(p, d) for d in SIDES) and 'part' in (said(p, 'left'), said(p, 'right'))
+    district = next(p['district'] for p in ROWS if some(p)); page = visit(town=f'athens-{district}'); ready(page, False); p = stretch(page, district, some); text = letter(page); check(text, p)
+    assert text.index('τι δυσκολεύει') < text.index('όδευση τυφλών, δηλαδή') and not page.problems
+
+def test_a_long_street_names_three_parts(visit):
+    page = visit(town='athens-6', locale='el-GR'); ready(page, False); stretch(page, '6', lambda p: p['street_name'] == 'Αχαρνών' and 'none' in (said(p, 'left'), said(p, 'right'))); text = letter(page)
+    block = text[text.index('όδευση τυφλών, δηλαδή'):]; assert TEXT['ask-town.guide_worst']['el'] in block and len(re.findall(r'^- .+ \(\d+ μ\.\): ', block, re.M)) == 3 and not page.problems
+
+def test_a_street_whose_paths_are_whole_is_not_complained_about(visit):
+    fine = lambda p: p['street_name'] in ONCE and walked(p) and p['survey_sidewalk_left_class_m'] == '<1.0' and path(p, 'left') == 'none' and said(p, 'right') == 'whole'
+    p = next((p for p in ROWS if fine(p)), None); assert p
+    page = visit(town=f"athens-{p['district']}"); ready(page, False); stretch(page, p['district'], fine); assert 'whole length' in page.inner_text('#in-way') and 'τυφλών' not in letter(page) and not page.problems
