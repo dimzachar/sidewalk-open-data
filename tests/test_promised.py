@@ -3,7 +3,7 @@ import json, re
 from collections import defaultdict
 from pathlib import Path
 import pytest
-from conftest import choose
+from conftest import choose, find
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -42,6 +42,18 @@ def test_the_page_gets_the_same_streets():
     streets = load('_site/lamia-promised.json')['streets']
     assert {s['name']: s['m'] for s in streets} == {n: [min(m), max(m)] for n, m in WIDTHS.items()} and sum(s['sections'] for s in streets) == 123
 
+@pytest.mark.parametrize('lang, when', [('el', '2/11/2026'), ('en', '2 November 2026')])
+def test_the_question_for_the_council_says_no_more_than_the_sources(lang, when):
+    parts = load('_site/lamia-question.json')[lang]; text = '\n\n'.join(parts); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ', text)
+    assert re.search(r'35 \S+ (and|και) 2 ', text) and all(n in text for n in SAID) and all(PLAN[k]['url'] in parts[-2] for k in ('plan', 'approved', 'later'))
+    assert_the_deadline_has_its_condition(text, lang, when)
+    assert '1.5 m' not in parts[1] and 'openstreetmap' not in text.lower() and '40%' not in text      # nothing from the widths of the map
+
+def assert_the_deadline_has_its_condition(text, lang, when):
+    """The approval is known from an article only: its date stands before the year, and "if so" before the end of the time."""
+    order = [when, '2023', {'en': 'If so', 'el': 'Αν ισχύει αυτό'}[lang], '2025', {'en': 'the decision itself', 'el': 'η ίδια η απόφαση|την ίδια την απόφαση'}[lang]]; at = text.index(when)
+    for w in order: found = re.compile(w, re.I).search(text, at); assert found, w; at = found.end()
+
 # --- the page
 
 def opened(page):
@@ -72,3 +84,14 @@ def test_it_is_all_greek_and_fits(visit, width):
 def test_other_towns_have_no_such_list(visit):
     page = ready(visit()); assert page.locator(AT).is_hidden()
     choose(page, 'chania'); page.wait_for_function("document.getElementById('town').dataset.town === 'chania'"); ready(page); assert page.locator(AT).is_hidden() and not page.problems
+
+@pytest.mark.parametrize('street', sorted(of('narrow')))
+def test_the_letter_about_a_proven_street_names_the_promise(visit, street):
+    page = ready(visit(town='lamia')); find(page, street); page.click('#feature-street-ask-town > summary'); area = page.locator('#ask-body'); area.wait_for(); text = area.input_value()
+    pages = sorted({s[0] for s in PLAN['sections'] if s[2] == street}); assert f'σελίδες {pages[0]}–{pages[-1]}' in text and f'{len(WIDTHS[street])} τμήματα' in text and '50 έως 70 εκ.' in text
+    assert all(PLAN[k]['url'] in text for k in ('plan', 'approved', 'later')); assert_the_deadline_has_its_condition(text, 'el', '2/11/2026')
+    page.click('#feature-street-ask-town details summary'); assert_the_deadline_has_its_condition(page.inner_text('#ask-english'), 'en', '2 November 2026'); assert not page.problems
+
+def test_the_letter_about_another_street_does_not(visit):
+    page = ready(visit(town='lamia')); find(page, 'Θερμοπυλών'); page.click('#feature-street-ask-town > summary'); page.locator('#ask-body').wait_for()
+    assert 'tvstar' not in page.input_value('#ask-body') and 'Θερμοπυλών' in page.input_value('#ask-body') and not page.problems

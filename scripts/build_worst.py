@@ -21,7 +21,7 @@ from collections import defaultdict
 import hashlib, html, json, math, os, re
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
-import build_embed, build_question, build_town_pictures as B, in_the_way, kept_pictures, page_folds, town_files
+import build_embed, build_promised, build_question, build_town_pictures as B, in_the_way, kept_pictures, page_folds, town_files
 from address import SITE
 from city_streets import pieces
 from find_work import divided
@@ -206,7 +206,7 @@ def build(data, page, out, preview):
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|land|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
     for town, t in towns.items():
         with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: rows = json.load(f)['stretches']
-        found = listed(t, rows); build_question.save(out, town, {})
+        found = listed(t, rows); build_question.save(out, town, build_promised.question(data, texts, town))      # for a town without a list, only where a plan promised something
         if not found: continue
         there.append(town); parts = {}; centre = t.get('compare', {}).get('area') == 'centre'      # where only the centre was measured, the title says so
         about = index['towns'][town]
