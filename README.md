@@ -465,6 +465,12 @@ The search box finds towns, neighbourhoods, streets, schools and health services
 
 The card of a street first says whether a sidewalk of the stretch is wide enough for a wheelchair, 0.9 m (`site/fit.js`, by total width, or by what a measured obstacle leaves). Then come the widths, and two closed groups: "What you can do" and "More about this street".
 
+**In a wheelchair's way.** In Athens the survey also marks, for each side of a block, what hinders a wheelchair at one point or more: poles or railings, serious damage, rows of trees, jutting buildings and seven others. It is in `survey_obstacles_left` and `survey_obstacles_right`, the most frequent kinds first, with "none" where every kind was looked for and none was marked. The card names up to two for each side, and the letter to the municipality all of them, also for a street whose sidewalks are wide.
+
+- The survey does not say where along the block side the point is, or what width is left. So it never changes whether a wheelchair fits, the colours, the lists or the routes.
+- `OBSTACLES` in `scripts/build_athens.py` has the codes. Their meaning is in the legend of the survey's own site. As a check, the share of block sides with poles was worked out for each neighbourhood and is close to table 13 of the project's strategy (Skouze hill 94% in both, Agios Panteleimonas 67% in both, Gouva II 91% here and 97% there). The strategy's text gives 85% for the whole municipality, which its own map files do not support: 46% of the length there.
+- Left out: a level difference without a ramp (`A_21014`), and two fields that the legend does not explain.
+
 "Share this street" on a street's card gives a link to it and a picture of it, drawn to scale. Both are made in the visitor's browser by `site/share.js` and `site/picture.js`, from the files of the [open dataset](#one-open-dataset), so a new town needs nothing for it.
 
 - The link is `/<town>?street=<id>&at=<lat>,<lon>`, and `&part=<n>` in a town with parts. `/<town>` is a small static page with the town's title for social apps, which leads on to `/#<town>-<part>/<id>/<lat>,<lon>`. Apps do not see what follows a `#`. The page is a file, so opening a link never starts the Worker.
