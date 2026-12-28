@@ -11,7 +11,7 @@ import { beside as near_, called as called_, esc, named, placeChoices, townChoic
 import { chosen } from './choice.js';
 const told = document.getElementById('known'), { page: own, whole: list, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
-const LINES = 8, ROWS = 5, SAME = 60; // streets in the letter and on the picture, and metres: a school further than this from where the link points is another one
+const LINES = 8, ROWS = 5, MOST = 3, SAME = 60; // streets in the letter and on the picture, how many streets or kinds of obstacle are named for one more fact, and metres: a school further than this from where the link points is another one
 const page = document.documentElement, lang = () => page.lang;
 /** Texts in a language of their own, because the letter is Greek on the English page too. */
 const words = said(text);
@@ -47,7 +47,7 @@ function hinders(l, t, streets) {
   const { source, year, kinds } = t.marks;
   return [
     W('marked', { source: source[l], year, near, n: on.reduce((sum, r) => sum + r[5], 0) }), W('marked_where'),
-    ...on.map(([name, , , , , n, some]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n })}): ${some.map(k => kinds[k][l]).join(', ')}`), '',
+    ...on.map(([name, , , , , n, some]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n })}): ${some.slice(0, MOST).map(k => kinds[k][l]).join(', ')}${some.length > MOST ? `, ${W('marked_more', { n: some.length - MOST })}` : ''}`), '',
   ];
 }
 
@@ -61,8 +61,24 @@ function spotted(l, t, s, streets) {
   ];
 }
 
+/** Of [number in streets, metres of each value] the streets that the letter names, the worst MOST of them as lines. weigh(metres) says how bad, and says(metre, number of the value) names one. */
+function worst(l, rows, streets, weigh, says) {
+  const W = words(l), on = (rows || []).filter(([i]) => i < streets.length).sort((a, b) => weigh(b.slice(1)) - weigh(a.slice(1)));
+  return { more: on.length > MOST, lines: on.slice(0, MOST).map(([i, ...n]) => `- ${streets[i][0] ? written(l, streets[i][0]) : W('street')}: ${n.map((m, k) => m && says(m, k)).filter(Boolean).join('. ')}`.replace(/\.\./g, '.')) };
+}
+/** Where the guide path for blind people is missing or stops on these streets, in the words of the letter about a street. */
+function guides(l, t, s, streets) {
+  const W = words(l), { more, lines } = worst(l, t.guide && s.guide, streets, ([none, part]) => none + part, (n, k) => W(['guide_none', 'guide_part', 'guide_whole'][k], { n })); if (!lines.length) return [];
+  return [W('guide', { source: t.guide.source[l], year: t.guide.year }), ...lines, [W('blocks', { near }), more && W('guide_most', { n: MOST })].filter(Boolean).join(' '), ''];
+}
+/** The condition of their sidewalks, where the source of the widths rates it. */
+function state(l, t, s, streets) {
+  const W = words(l), { more, lines } = worst(l, t.state && s.state, streets, ([poor, worn, ...rest]) => (poor + worn) * 1e6 + rest.reduce((a, b) => a + b, 0), (n, k) => `${t.state[k][l]}: ${W('m', { n })}`); if (!lines.length) return [];
+  return [W('state'), ...lines, [W('blocks', { near }), more && W('state_most', { n: MOST })].filter(Boolean).join(' '), ''];
+}
+
 function letter(l, town, t, s) {
-  const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, LINES);
+  const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, LINES), paths = guides(l, t, s, some);
   const body = [
     W('hello'), '', W('about', { school, town: at }), '',
     [here(l, t, s), W('counted', { near, bad, w: number(l, t.limit) }), missing(W, s.metres), W(none === bad ? 'children_road' : 'children'), unknown && W('unread', { unknown }), side(l, t, s)].filter(Boolean).join(' '), '',
@@ -70,7 +86,7 @@ function letter(l, town, t, s) {
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
     t.drawn && W('drawn'), t.note?.[l], W(t.usable ? 'changed' : 'total'), '',
-    ...hinders(l, t, some), ...spotted(l, t, s, some), W('letter_map', { url: link(town, s) }), '', W('ask'), '', W('bye'),
+    ...hinders(l, t, some), ...spotted(l, t, s, some), ...paths, ...state(l, t, s, some), W('letter_map', { url: link(town, s) }), '', W('ask'), paths.length > 0 && W('ask_guide'), '', W('bye'),
   ];
   return { subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
 }
