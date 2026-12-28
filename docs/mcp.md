@@ -30,7 +30,7 @@ claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.de
 
 | Tool | What it answers |
 |---|---|
-| `list_towns` | Which towns there are, which widths each has, and the credit and terms of each |
+| `list_towns` | Which towns there are, and which parts of the street each has widths of, today or planned. With `town`, the lengths, kinds of width, area, credit and terms of that one. With `details` `true`, those of all towns, which was the only answer until 28 December 2026 |
 | `streets_in_area` | Stretches within 225 m of a point, nearest first, and the street length by kind of sidewalk. Can list only those without a sidewalk, or with one narrower than you say |
 | `find_street` | One street by its Greek name, with or without accents |
 | `narrowest_streets` | The narrowest streets of one town, by sidewalk, road or whole street, in the town's own width classes |

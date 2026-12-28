@@ -28,7 +28,7 @@ const MAX_BODY = 8192;
 const GUIDE = "https://github.com/dimzachar/sidewalk-open-data/blob/master/docs/mcp.md";
 
 const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official sources, one record per street stretch. Read-only.
-- Call list_towns first: it says which towns there are and which widths each has. A place outside them has no data here.
+- When the question names a town, ask the other tools at once with its name. list_towns says which towns there are, and with a town the details of that one. A place outside them has no data here.
 - A state "none" means that a source recorded that there is no sidewalk. "unknown" means that no source says. Never report unknown as missing, or as zero.
 - Many widths are classes: min_m 1 and max_m 2 is "between 1 and 2 m", and a null end is open. Give the range, not an exact figure.
 - state "planned" is a plan, and kind "estimated" is an estimate. Neither is the street today.
@@ -75,6 +75,18 @@ const conditions = (key: string, town: Town) => ({
 	terms_url: town.terms_url,
 	...(town.commercial_use === "no" ? { important: `${town.name.en}: non-commercial use only, and the source must be named.` } : null),
 });
+
+/** All that list_towns says of one town. */
+const detailed = (key: string, town: Town) => ({
+	...conditions(key, town),
+	covers: town.coverage.en,
+	bounds: town.bounds,
+	stretches: town.stretches,
+	length_km: town.length_km,
+	known_km: town.known_km,
+	widths: town.widths.map(({ part, state, kind, stretches }) => `${state} ${part}, ${kind}: ${stretches} stretches`),
+});
+const partsOf = (widths: Town["widths"]) => [...new Set(widths.map(({ part }) => part))];
 
 /** The conditions of every town in an answer, and where its figures come from. */
 async function origin(stretches: Array<Pick<Stretch, "town">>, widths: Array<Pick<Width, "source">>) {
@@ -184,21 +196,38 @@ function buildServer(): McpServer {
 		"list_towns",
 		{
 			title: "Towns with data",
-			description: "Which Greek towns have data, which kinds of width each has, and the credit and terms of each. Start here.",
+			description:
+				"Which Greek towns have data, and whether it is of today or a plan. Short, for all towns. " +
+				"With a town, it gives the details of that one: the length known, each kind of width, the area covered, the credit and the terms. The other tools take the name of a town at once.",
+			inputSchema: z.object({
+				town: townName.optional(),
+				details: z.boolean().default(false).describe("The details of every town in one answer, about 80,000 characters. For programs"),
+			}),
 			annotations: readOnly,
 		},
-		async () => {
+		async ({ town: asked, details }) => {
 			const { towns } = await readIndex();
+			const whole_dataset = "The address of this server with /data in place of /mcp";
+			if (asked !== undefined) {
+				const key = keyOf(asked, towns);
+				return Object.hasOwn(towns, key) ? answer({ whole_dataset, towns: [detailed(key, towns[key])] }) : noTown(asked, towns);
+			}
+			const all = Object.entries(towns);
+			if (details) {
+				return answer({ whole_dataset, towns: all.map(([key, town]) => detailed(key, town)) });
+			}
 			return answer({
-				whole_dataset: "The address of this server with /data in place of /mcp",
-				towns: Object.entries(towns).map(([key, town]) => ({
-					...conditions(key, town),
-					covers: town.coverage.en,
-					bounds: town.bounds,
-					stretches: town.stretches,
-					length_km: town.length_km,
-					known_km: town.known_km,
-					widths: town.widths.map(({ part, state, kind, stretches }) => `${state} ${part}, ${kind}: ${stretches} stretches`),
+				whole_dataset,
+				note:
+					"today and planned name the parts of the street with widths on record. A town without sidewalk under today has no record of its sidewalks as they are. " +
+					"Ask again with town for its details, terms and credit, which every other tool gives too, or with details true for those of all towns.",
+				towns: all.map(([key, { name, commercial_use, widths }]) => ({
+					town: key,
+					name: name.en,
+					name_el: name.el,
+					commercial_use,
+					today: partsOf(widths.filter(({ state, kind }) => state === "existing" && kind !== "estimated")),
+					planned: partsOf(widths.filter(({ state }) => state === "planned")),
 				})),
 			});
 		},
