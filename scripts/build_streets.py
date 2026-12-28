@@ -3,7 +3,7 @@ scripts/build_site.py runs it, from the open dataset that build_open_data.py has
 
 /streets                          the towns, in both languages
 /streets/<en|el>/<town>           how to read the tables, sources, terms, and where each street is
-/streets/<en|el>/<town>/<n>       the tables. A town with "parts", as Athens, has <part>-<n>
+/streets/<en|el>/<town>/<n>       the tables. A town with "parts", as Athens, has <part>-<n>. scripts/pack_tables.py then puts several in one file
 
 - A page ends after ROWS rows, so that it stays small on a phone, and a street with a name is never split. Cloudflare's free plan takes 20,000 files
   for the whole site, so there can be no page for each of the 21,000 streets.
