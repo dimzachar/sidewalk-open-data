@@ -82,6 +82,7 @@ function doubt(l, { p, part, parts, planned, url, pressed }) {
     t('ask-town.about_unknown', { street, town: town + (part ? `, ${t('ask-town.district')} ${t(`part.${p.settlement}.${part}`)}` : '') }), '',
     t('ask-town.trouble'), '',
     walked.some(o => classes(o).length) ? t('ask-town.blank_part', { n: sum(walked.filter(unread)), all: sum(walked) }) : t('ask-town.blank_all', { n: sum(walked) }),
+    ...(sum(parts) > sum(walked) ? [t('ask-town.on_foot', { n: sum(parts.filter(o => o.foot)) })] : []),
     ...(planned ? [t('ask-town.plan', { w: [...new Set([planned.least, planned.most].map(metres))].join('–') }), t('ask-town.plan_source', { source: `${planned.source[l === 'el' ? 'title_el' : 'title']}, ${planned.source.url}` })] : []), '',
     ...(pressed[l] ? [pressed[l], ''] : []),
     t('ask-town.map', { url }), '',
