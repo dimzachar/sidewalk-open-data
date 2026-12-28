@@ -4,7 +4,7 @@ import json, re, shutil
 from collections import defaultdict
 from pathlib import Path
 import pytest
-import build_health, town_files
+import build_health, near_ramps, town_files
 from pyproj import Transformer
 from shapely import STRtree, transform
 from shapely.geometry import LineString, Point, Polygon
@@ -93,7 +93,7 @@ def test_every_town_with_sidewalk_widths_has_the_view_even_before_its_places_are
     shutil.copytree(ROOT / 'data/towns', tmp_path / 'towns'); t = town_files.towns(tmp_path)['lamia']
     assert 'fix' in t['views'] and 'places' not in t
 
-def test_the_practice_of_one_doctor_is_left_out_and_nothing_else():
+def test_the_practice_of_one_doctor_and_what_is_no_school_are_left_out_and_nothing_else():
     left = set()
     for n in WALKED:
         if 'places' not in TOWNS[n]: continue
@@ -101,7 +101,7 @@ def test_the_practice_of_one_doctor_is_left_out_and_nothing_else():
         gone = [o for o in data['places'] if o not in page['places']]; left |= {o['osm'] for o in gone}
         assert page['read_on'] == data['read_on'] and len(page['places']) + len(gone) == len(data['places'])
     others = {o['osm'] for f in (ROOT / 'data/places').glob('*.json') if f.stem not in WALKED for o in load(f'places/{f.name}')['places']}      # for the search alone, see test_places.py
-    assert left == set(build_health.PRACTICES) - others
+    assert left == (set(build_health.PRACTICES) | set(near_ramps.NO_SCHOOLS)) - others
 
 def test_the_view_works_without_places(visit):
     page = ready(visit()); about = json.loads((ROOT / '_site/about-lamia.json').read_text(encoding='utf8')); del about['towns']['lamia']['places']
