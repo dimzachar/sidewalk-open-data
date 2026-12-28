@@ -55,8 +55,8 @@ def test_a_stop_has_its_picture_and_a_letter_that_says_what_is_there(visit, loca
 
 def test_the_list_and_the_choice_lead_there(visit):
     page = visit(390, 844, locale='el-GR', town=''); page.goto(page.site + 'stops'); fold = page.locator('main:visible details[data-town="athens"]'); fold.locator('summary').click(); fold.locator('a', has_text=TEXT['stops.ask']['el']).first.click(); page.locator('.pic img').wait_for()
-    page.goto(page.site + 'stops'); page.click('main:visible a[href="./stop"]'); page.select_option('main:visible #town', 'rafina'); value = ','.join(map(str, KNOWN['rafina']['places'][0]['at']))
-    page.locator(f'main:visible #place option[value="{value}"]').wait_for(state='attached'); page.select_option('main:visible #place', value); page.locator('.pic img').wait_for(); assert '/stop/rafina/' in page.url and not page.problems
+    page.goto(page.site + 'stops'); page.select_option('main:visible .choose select[id^=town]', 'rafina'); value = ','.join(map(str, KNOWN['rafina']['places'][0]['at']))
+    page.locator(f'main:visible .choose option[value="{value}"]').wait_for(state='attached'); page.select_option('main:visible .choose select[id^=place]', value); page.locator('.pic img').wait_for(); assert '/stop/rafina/' in page.url and not page.problems
 
 def test_the_link_of_a_stop_that_left_the_list_says_so(visit):
     old = 'stop/athens/37.90000-23.70000'; page = visit(390, 844, town=''); page.goto(page.site + old)

@@ -101,25 +101,26 @@ for n in only:features[n][0]['only']=1
 entries={**about,'crete':fetched['about-crete']};town_files.with_entries(DATA,entries,only,T)
 for n,x in entries.items():save(f'about-{n}.json',x)
 own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
-own|={k for k in T if k.startswith('health.') and k!='health.link'}       # these are only on the page /health
-own|={k for k in T if k.startswith('homes.') and k!='homes.link'}       # these are only on the page /homes
+own|={k for k in T if k.startswith('health.')}       # these are only on the page /health
+own|={k for k in T if k.startswith('homes.')}       # these are only on the page /homes
 own|={k for k in T if k.startswith('question.')}       # these come with question.js, or are in the files of build_question.py
+own|={k for k in T if k.startswith('tabs.')}       # these are only on the pages beside the map
 own|={k for k in T if k.startswith('worst.')}       # these are only on the pages /worst/<town>
-own|={k for k in T if k.startswith('duel.') and k!='duel.link'}       # these are only on the page /duel
+own|={k for k in T if k.startswith('duel.')}       # these are only on the page /duel
 own|={k for k in T if k.startswith(('school.','hospital.','stop.'))}       # these are only on the pages /school, /hospital and /stop
-own|={k for k in T if k.startswith(('stops.','schools.')) and k not in('stops.link','schools.link')}       # these are only on the pages /stops and /schools
+own|={k for k in T if k.startswith(('stops.','schools.'))}       # these are only on the pages /stops and /schools
 with open(f'{PAGE}/features.js',encoding='utf8') as i:loader=re.sub(r'(?m)^ *//.*\n','',i.read().split('*/\n',1)[1])      # without its explanations, because every visitor downloads it
 assert loader.count('__FEATURES__')==1
 with open(f'{OUT}/features.js','w',encoding='utf8') as o:o.write(loader.replace('__FEATURES__',json.dumps({n:f for n,(f,_) in features.items()},ensure_ascii=False,separators=(',',':'))))
 for n,(_,x) in features.items():save(f'features/{n}.json',x)
 save('all-towns.json',town_files.every_town(DATA,T))
-for k in [k for k in T if k.startswith('space.') and k!='space.link']:del T[k]      # for the page of build_space.py only
+for k in [k for k in T if k.startswith('space.')]:del T[k]      # for the page of build_space.py only
 build_districts.build(DATA, PAGE, OUT)      # the page that compares the districts of Athens
 # the lists under the map take their texts from a file of their own when the first is opened; only their titles are in the page
 LISTS=tuple(n+'.' for n in ['finds',*re.findall(r'id="find-(\w+)"',page)]);later={k:v for k,v in T.items() if k.startswith(LISTS) and not k.endswith('.title')}
 with open(f'{OUT}/lists.json','w',encoding='utf8') as o:json.dump(later,o,ensure_ascii=False,separators=(',',':'))
 for k in [k for k in T if k.startswith('list.') and k!='list.link']:del T[k]      # for the pages of build_streets.py only
-text=json.dumps({k:v for k,v in T.items() if k not in later and k!='description' and (not k.startswith('search.') or k in('search.title','search.description')) and (k in('compare.link','coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','grades.','news.','preview.','near-ramps.','notfound.','legal.','fold.'))) and k not in own and not k.startswith(('area.','part.'))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+text=json.dumps({k:v for k,v in T.items() if k not in later and k!='description' and (not k.startswith('search.') or k in('search.title','search.description')) and (k in('coverage.link','news.link','legal.terms','legal.privacy','near-ramps.title','near-ramps.stops_title') or not k.startswith(('open.','compare.','coverage.','grades.','news.','preview.','near-ramps.','notfound.','legal.','fold.'))) and k not in own and not k.startswith(('area.','part.'))},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert '__TEXT__' in script
 def preview(title,about,picture={'file':'share.png','alt':''}):
     """What an app shows for a link. No og:url: an app that follows it would send everybody to the town, without the street of the link."""

@@ -243,7 +243,7 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 
 ### The page of one bus stop
 
-[`/stop`](https://sidewalk-map.q2wz0v.workers.dev/stop) has a picture to share and a letter to the municipality for each stop of the list above, made as [the page of one school](#the-page-of-one-school) is. `scripts/build_stop.py` says what differs, and `site/text/stop.json` holds the texts that do.
+`/stop` has a picture to share and a letter to the municipality for each stop of the list above, made as [the page of one school](#the-page-of-one-school) is. `scripts/build_stop.py` says what differs, and `site/text/stop.json` holds the texts that do.
 
 - Only the stops on `/stops` have a page: at each of them it is known that no side of the street is wide enough. Six in ten stops have such a street somewhere within 150 m, which says little about the stop.
 - Stops with the same name on the same street within 100 m share one page. They are mostly the two directions of a line.
@@ -258,14 +258,14 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 
 ### The page of one school
 
-[`/school`](https://sidewalk-map.q2wz0v.workers.dev/school) is for a parent: the streets within 150 m of the school where neither side has a wide enough sidewalk, a picture of them to share, and a letter to the municipality. `scripts/build_school.py` counts, and its start has the rules. `site/school.js` draws the picture and writes the letter in the browser. The page sends and stores nothing, and a new town needs nothing here.
+`/school` is for a parent: the streets within 150 m of the school where neither side has a wide enough sidewalk, a picture of them to share, and a letter to the municipality. `scripts/build_school.py` counts, and its start has the rules. `site/school.js` draws the picture and writes the letter in the browser. The page sends and stores nothing, and a new town needs nothing here.
 
 - It has every school near a measured street, not only those on `/schools`. A school with no such street gets neither a picture nor a letter.
 - `/school/<town>/<lat>-<lon>` is the link of a school with something to send, so that an app shows the picture of that school beside it. It is a small file with the preview, about 580 of them with as many pictures, and it leads on to `/school#<town>/<lat>,<lon>`. People have links of both forms, so both must keep working.
 - OpenStreetMap has some conservatories, tutoring and driving schools as schools. `NO_SCHOOLS` in `scripts/near_ramps.py` leaves out those whose name or tags say so, on every page and in "Fix first". Look at the names of a new town and add its own.
 - The point is that of the school in OpenStreetMap. When a school has moved a little, `/404` leads its old address on to `/school`, which finds it up to 60 m away.
 - A school or health service just over the boundary is shown under its own municipality, and the page says that only the streets on the town's side count. Which these are is in `data/places_next_town.json`, written by `scripts/fetch_next_towns.py`: run it again after `fetch_town_places.py`, and add a line there for a new town with places at its boundary.
-- The ways in are `/schools` and the note on the card after a school was looked up on the map.
+- The ways in are `/schools`, which has the choice of a town and a school on top (`site/place-pick.js`), and the note on the card after a school was looked up on the map.
 
 ## Health services
 
@@ -276,7 +276,7 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 
 ### The page of one hospital or health centre
 
-[`/hospital`](https://sidewalk-map.q2wz0v.workers.dev/hospital) does for one health service what `/school` does for a school. `scripts/build_hospital.py` only names what differs; the counting, the picture, the letter, the links and the small files are those of `scripts/build_school.py` and `site/school.js`.
+`/hospital` does for one health service what `/school` does for a school. `scripts/build_hospital.py` only names what differs; the counting, the picture, the letter, the links and the small files are those of `scripts/build_school.py` and `site/school.js`.
 
 - `site/text/hospital.json` holds only the texts that differ. Any other text comes from `site/text/school.json`, so a change there changes both pages.
 - `/hospital/<town>/<lat>-<lon>` is the link of a place with something to send, about 115 of them. Both forms of link must keep working, as for the schools.

@@ -73,12 +73,12 @@ def test_the_page_has_every_town_and_stop_in_both_languages():
     assert not re.search('accessible|προσβάσιμ', PAGE)
     script = (ROOT / 'scripts/build_stops.py').read_text(encoding='utf8')
     for k in TEXT:
-        if k.startswith('stops.') and k != 'stops.link': assert k.removeprefix('stops.') in script or k.split('.')[1] == 'side' or f"'{k.split('.')[-1]}'" in script, k
+        if k.startswith('stops.'): assert k.removeprefix('stops.') in script or k.split('.')[1] == 'side' or f"'{k.split('.')[-1]}'" in script, k
 
-@pytest.mark.parametrize('locale, title, width', [('en-GB', 'narrow or missing', 1280), ('el-GR', 'στενά ή ανύπαρκτα', 390)])
+@pytest.mark.parametrize('locale, title, width', [('en-GB', 'at bus stops', 1280), ('el-GR', 'στις στάσεις', 390)])
 def test_visitors_reach_it_from_the_map_and_a_stop_opens_its_street(visit, locale, title, width):
     page = visit(locale=locale, width=width)
-    page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="stops.link"]'); page.wait_for_selector('main:visible h1')
+    page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="panel.places"]'); page.click('main:visible .tabs a[href$="stops"]'); page.wait_for_url('**/stops'); page.wait_for_selector('main:visible h1')
     assert title in page.locator('main:visible h1').inner_text() and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('main:visible details[data-town="athens"] > summary'); row = page.locator('main:visible details[data-town="athens"] li a').first; name = row.locator('span').inner_text()
     row.click(); page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=name)

@@ -11,7 +11,7 @@ build_health.py makes the page of the health services with the same rules.
 import functools, html
 from shapely.ops import nearest_points
 import build_report, build_stops as B, build_to_school, near_ramps, town_files
-from page_folds import fold, folds
+from page_folds import fold, folds, tabs
 
 REACH, BESIDE, TIE, ALONG = 25, 15, 5, 15
 
@@ -67,8 +67,8 @@ def content(texts, lang, towns, closed, day, read_on, page='schools', related=re
     order = sorted((n for n in towns if sum(towns[n]['count'].values())), key=lambda n: (-towns[n]['count']['listed'], towns[n]['name'][lang])); found = [n for n in order if towns[n]['listed']]
     judged = lambda t: t['count']['listed'] + t['count']['fine']; total = lambda k: sum(towns[n]['count'][k] for n in order)
     said = lambda t: ('' if t['says_none'] else f' {esc(T("no_none"))}') + (f' {esc(S("drawn"))}' if t['drawn'] else '')
-    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>',
-           f'<p>{esc(T("count", n=total("listed"), all=total("listed") + total("fine"), towns=len(found)))}</p>', f'<p><a href="./{ONE[page]}">{esc(T("ask_any"))}</a></p>']
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p>{tabs(page, texts, lang)}<h1>{esc(T("heading"))}</h1>{B.choose(texts, ONE[page], lang)}<h2>{esc(T("title"))}</h2>',
+           f'<p>{esc(T("count", n=total("listed"), all=total("listed") + total("fine"), towns=len(found)))}</p>']
     lists = []
     for n in found:
         t = towns[n]; year = t['year'] if (t['year'] or '')[:4].isdigit() else S('undated')
@@ -87,7 +87,7 @@ def content(texts, lang, towns, closed, day, read_on, page='schools', related=re
     if walks:
         to = sorted((texts[f'area.{n}'][lang], n) for n in walks)
         more.append(fold(esc(T('walk')), f'<p>{esc(T("walk_lead"))}</p><p>{", ".join(f'<a href="./#{n}/to-school">{esc(name)}</a>' for name, n in to)}</p>'))
-    more.append(fold(esc(S("read_title")), f'<ul class="notes"><li>{esc(T("unknown_all", unknown=total("unknown")))}</li>' + ''.join(f'<li>{esc(T("note." + k, beside=BESIDE, day=date(read_on)))}</li>' for k in ('streets', 'osm', 'unknown', 'clear')) + '</ul>'))
+    more.append(fold(esc(S("read_title")), f'<ul class="notes"><li>{esc(T("lead"))}</li><li>{esc(T("unknown_all", unknown=total("unknown")))}</li>' + ''.join(f'<li>{esc(T("note." + k, beside=BESIDE, day=date(read_on)))}</li>' for k in ('streets', 'osm', 'unknown', 'clear')) + '</ul>'))
     near = fold(esc(T('near')), '<ul class="notes">' + ''.join(f'<li>{x}</li>' for x in related(texts, lang)) + '</ul>')
     rest = [n for n in order if not towns[n]['listed']]
     others = ''

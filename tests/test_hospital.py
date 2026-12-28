@@ -50,8 +50,8 @@ def test_a_place_has_its_picture_and_a_letter_that_never_speaks_of_a_school(visi
 
 def test_the_list_the_choice_and_the_map_lead_there(visit):
     page = visit(390, 844, locale='el-GR', town=''); page.goto(page.site + 'health'); fold = page.locator('main:visible details[data-town="athens"]'); fold.locator('summary').click(); fold.locator('a', has_text=TEXT['health.ask']['el']).first.click(); page.locator('.pic img').wait_for()
-    page.goto(page.site + 'health'); page.click('main:visible a[href="./hospital"]'); page.select_option('main:visible #town', 'rafina'); x = KNOWN['rafina']['places'][0]; value = ','.join(map(str, x['at']))
-    page.locator(f'main:visible #place option[value="{value}"]').wait_for(state='attached'); page.select_option('main:visible #place', value); page.locator('.pic img').wait_for()
+    page.goto(page.site + 'health'); page.select_option('main:visible .choose select[id^=town]', 'rafina'); x = KNOWN['rafina']['places'][0]; value = ','.join(map(str, x['at']))
+    page.locator(f'main:visible .choose option[value="{value}"]').wait_for(state='attached'); page.select_option('main:visible .choose select[id^=place]', value); page.locator('.pic img').wait_for()
     page.goto('about:blank'); page.goto(page.site); ready(page); page.fill('#town', 'Άσυλο Ανιάτων'); page.locator('#town-list li[data-place]').first.wait_for(); page.press('#town', 'Enter')
     page.locator('#near-note a').click(); page.locator('.pic img').wait_for(); assert page.locator('main:visible h1').inner_text() == 'Άσυλο Ανιάτων' and '/hospital/athens/' in page.url and not page.problems
 

@@ -1,17 +1,19 @@
 /* The page of one school, and with other texts of one hospital or health centre (scripts/build_hospital.py) or of one bus stop (scripts/build_stop.py): the streets around it without a good side, a picture of them to share, and a letter to the municipality. scripts/build_school.py says what is counted.
    - A school with something to send has an address of its own, /school/<town>/<lat>-<lon>, so that an app shows its picture beside the link. That is a small file which leads on to
      /school#<town>/<lat>,<lon>, and this page then writes the first form in the address bar again, because people copy it from there. Both forms are in people's messages: keep them working.
+   - /school without a school leads on to /schools, where one is chosen (place-pick.js).
    - The page sends nothing and stores nothing.
    - The letter is in Greek, because the municipality reads it. The English page has a translation.
    - Where no street is known to be without a good side there is neither a picture nor a letter.
    tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
-const { page: own, near, towns, text } = JSON.parse(document.getElementById('known').textContent);
+import { beside as near_, called as called_, esc, placeChoices, townChoices, words as said, written } from './place-names.js';
+const { page: own, whole, near, towns, text } = JSON.parse(document.getElementById('known').textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const LINES = 8, ROWS = 5, SAME = 60; // streets in the letter and on the picture, and metres: a school further than this from where the link points is another one
-const page = document.documentElement, lang = () => page.lang, esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const page = document.documentElement, lang = () => page.lang;
 /** Texts in a language of their own, because the letter is Greek on the English page too. */
-const words = l => (key, v = {}) => text[key][l].replace(/<[^>]+>/g, '').replace(/\{(\w+)\}/g, (_, k) => v[k]);
-const number = (l, v) => (l === 'el' ? String(v).replace('.', ',') : String(v)), written = (l, s) => (l === 'el' ? s : latin(s));
+const words = said(text);
+const number = (l, v) => (l === 'el' ? String(v).replace('.', ',') : String(v));
 const files = {};
 const load = town => (files[town] ||= fetch(`/${own}/${town}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete files[town]; throw e; }));
 
@@ -25,8 +27,8 @@ function find(t, [lat, lon]) {
   return far(best) <= SAME ? best : null;
 }
 const link = (town, s) => `${location.origin}/${own}${s.streets.length ? `/${town}/${s.at.join('-')}` : `#${town}/${s.at.join()}`}`;
-const beside = (l, s, name) => (s.by ? words(l)('near_street', { school: name, street: written(l, s.by) }) : name);
-const called = (l, s) => (s.name ? written(l, s.name) : beside(l, s, words(l)('unnamed')));
+const beside = (l, s, name) => near_(words(l), l, s, name);
+const called = (l, s) => called_(words(l), l, s);
 /** Where the school is: the town, or the municipality next door, where only the streets on the town's own side are counted. */
 const place = (l, t, s) => (s.next || t.name)[l], side = (l, t, s) => (s.next ? words(l)('next', { town: t.name[l] }) : '');
 /** What a bus stop itself has: nothing for the other places. */
@@ -112,9 +114,9 @@ async function build(focus) {
   if (focus) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
 function pick(l, town, t, s) {
-  const W = words(l), byName = new Intl.Collator('el', { numeric: true }).compare, option = (value, label, on) => `<option value="${value}"${on ? ' selected' : ''}>${esc(label)}</option>`, title = o => (o.name ? beside(l, o, called(l, o)) : called(l, o));
-  return `<section class="pick">${s ? `<h2>${W('other')}</h2>` : ''}<p role="status">${failed ? W(failed) : ''}</p><label for="town">${W('town')}</label><select id="town">${town ? '' : option('', W('choose'), true)}${Object.entries(towns).sort((a, b) => byName(a[1][l], b[1][l])).map(([n, name]) => option(n, name[l], n === town)).join('')}</select>
-    <label for="place">${W('school')}</label><select id="place"${t ? '' : ' disabled'}>${option('', W('choose'), true)}${(t?.places || []).map(o => [title(o), o.at.join()]).sort((a, b) => byName(a[0], b[0])).map(([name, at]) => option(at, name)).join('')}</select></section>`;
+  const W = words(l);
+  return `<section class="pick">${s ? `<h2>${W('other')}</h2>` : ''}<p role="status">${failed ? W(failed) : ''}</p><label for="town">${W('town')}</label><select id="town">${townChoices(W, l, towns, town)}</select>
+    <label for="place">${W('school')}</label><select id="place"${t ? '' : ' disabled'}>${placeChoices(W, l, t?.places || [])}</select></section>`;
 }
 async function result(box, l, town, t, s, current) {
   const W = words(l), [bad, none, fine, unknown] = s.metres, w = number(l, t.limit), url = link(town, s), sources = `<details class="fold"><summary><h2>${W('sources')}</h2></summary><div><ul>${s.sources.map(i => `<li><a href="${esc(t.sources[i].url)}">${esc(source(l, t, i))}</a></li>`).join('')}</ul><p class="s">${esc([t.drawn && W('drawn'), t.note?.[l], t.credit[l], W('osm')].filter(Boolean).join(' '))}</p></div></details>`;
@@ -150,4 +152,6 @@ async function result(box, l, town, t, s, current) {
 
 new MutationObserver(() => build()).observe(page, { attributeFilter: ['lang'] });
 addEventListener('popstate', () => build());
-build();
+// without a place the choice is on the page with the list, which has it on top
+if (read().town) build();
+else location.replace(`${lang() === 'el' ? '/el' : ''}/${whole}`);

@@ -20,7 +20,7 @@ homes/<town>-near.json   what OpenStreetMap adds, apart from the widths because 
 import html, json, os, re
 import build_health, build_town_pictures as B, build_to_school, build_walk, page_folds, town_files
 from address import SITE
-from page_folds import fold, folds
+from page_folds import fold, folds, tabs
 
 EXAMPLE = ('athens', 'Παγκράτι', 'Κυψέλη')
 FOOT = {None: 0, 'pedestrian street': 1, 'steps': 2}
@@ -71,8 +71,8 @@ def content(texts, lang, shown):
     esc = html.escape; T = lambda key: esc(texts[f'homes.{key}'][lang])
     look = f'<p id="example-{lang}"><a href="{esc(shown)}">{T("example")}</a></p>' if shown else ''
     notes = ''.join(f'<li>{T("note." + k)}</li>' for k in ('circle', 'share', 'fair', 'clear', 'way', 'places', 'steps', 'private'))
-    return (f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{T("title")}</h1><p>{T("lead")}</p><div class="tool"></div>{look}<noscript><p>{T("script")}</p></noscript>'
-            + folds(fold(T('how'), f'<ul>{notes}</ul>')) + f'<p class="s"><a href="compare">{esc(texts["compare.link"][lang])}</a></p>')
+    return (f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p>{tabs("homes", texts, lang)}<h1>{T("title")}</h1><p>{T("lead")}</p><div class="tool"></div>{look}<noscript><p>{T("script")}</p></noscript>'
+            + folds(fold(T('how'), f'<ul>{notes}</ul>')))
 
 def files(data, page, out):
     """Write homes/, and give what the page has to know about each town: its name, its districts, and the file with its street names where that is apart."""
@@ -97,7 +97,7 @@ def build(data, page, out):
     """Write everything, and give what files() knows about each town, for build_duel.py."""
     texts, known = files(data, page, out); shown = example(out)
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|w3|unknown|ped|land|sea|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
-    script = json.dumps({'towns': known, 'text': {k.removeprefix('homes.'): v for k, v in texts.items() if k.startswith('homes.') and k != 'homes.link'}}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    script = json.dumps({'towns': known, 'text': {k.removeprefix('homes.'): v for k, v in texts.items() if k.startswith('homes.')}}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, l, shown)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/homes.html', encoding='utf8') as f: template = page_folds.into(f.read())
     esc = html.escape

@@ -1,10 +1,11 @@
 """The pages beside the map open short: the answer first, and the notes, sources and terms one press away. On paper everything is open."""
+import json
 from pathlib import Path
 import pytest
 import town_files
 
 ROOT = Path(__file__).parent.parent
-PAGES = ['stops', 'schools', 'school', 'health', 'hospital', 'stop', 'homes', 'duel', 'compare', 'space', 'coverage', 'athens-districts', 'data', 'news', 'terms', 'privacy']
+PAGES = ['stops', 'schools', 'health', 'homes', 'duel', 'compare', 'space', 'coverage', 'athens-districts', 'data', 'news', 'terms', 'privacy']
 CHOICES = "[...document.querySelectorAll('main:not([hidden]) :is(a, button, input, summary)')].filter(e => e.checkVisibility()).length"
 
 @pytest.mark.parametrize('name', PAGES)
@@ -16,10 +17,16 @@ def test_a_page_opens_short_and_every_fold_opens_and_fits(visit, name, locale):
     assert main.locator('.fold:not([open])').count() == 0
     page.set_viewport_size({'width': 320, 'height': 640}); assert page.evaluate('document.documentElement.scrollWidth') <= 320 and not page.problems
 
-@pytest.mark.parametrize('name', PAGES)
+def one(name):
+    """The address of one school, hospital or stop, whose page also has folds."""
+    places = json.loads((ROOT / f'_site/{name}/chania.json').read_text(encoding='utf8'))['places']; at = next(x['at'] for x in places if x['streets']); return f'{name}#chania/{at[0]},{at[1]}'
+
+@pytest.mark.parametrize('name', [*PAGES, 'school', 'hospital', 'stop'])
 @pytest.mark.parametrize('script', [True, False], ids=['script', 'css'])
 def test_everything_is_on_paper(visit, name, script):
-    page = visit(); page.goto(page.site + name); page.emulate_media(media='print')
+    page = visit(); page.goto(page.site + (name if name in PAGES else one(name)))
+    if name not in PAGES: page.locator('.pic img').wait_for()
+    page.emulate_media(media='print')
     if script: page.evaluate("dispatchEvent(new Event('beforeprint'))")
     assert page.evaluate("[...document.querySelectorAll('main:not([hidden]) details')].every(d => d.lastElementChild.getBoundingClientRect().height > 0)")
     if script: page.evaluate("dispatchEvent(new Event('afterprint'))"); assert page.locator('details[open]').count() == 0
