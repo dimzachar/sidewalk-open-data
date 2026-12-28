@@ -96,7 +96,7 @@ def test_the_nearest_street_opens_and_the_location_is_not_sent(visit, town):
     files = {f"{TOWNS[t].get('file', '-')}{e}.json" for t in TOWNS for e in ['', '-names', *(f'-{n}' for n in TOWNS[t].get('parts', ()))]} | {f'about-{t}.json' for t in TOWNS} | {'street-squares.json', 'base.json', 'priority.js', 'brief.js', 'sides.js', 'cant-pass.js', f'cant-pass/{town}.json', f'api/cant-pass?town={town}'}       # sides.js and cant-pass.js come with the first street, the same for every visitor
     files |= {'finds.js', 'ends.js', 'oneside.js', 'unread.js', 'lists.json', 'broken.js', 'city.js', 'near-ramps.js', 'athens-near-ramps.json'}       # the lists under "Problems on this map", when they come near
     files |= {f'features/{f.name}' for f in (ROOT / 'site/features').glob('*.js')}       # fixed names, the same for every visitor
-    assert {u.removeprefix(page.site) for u in sent} <= files       # whole towns only: no coordinate, and no square of the map
+    assert {re.sub(r'^v/[0-9a-f]{8}/', '', u.removeprefix(page.site)) for u in sent} <= files       # whole towns only: no coordinate, and no square of the map
     assert page.evaluate('JSON.stringify(localStorage)') == before and not page.problems
 
 @pytest.mark.parametrize('town, wanted, text', [

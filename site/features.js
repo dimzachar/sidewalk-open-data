@@ -36,17 +36,18 @@ const Features = (() => {
   // {name: {on, view, only, text}}, with the titles in text. scripts/build_site.py puts it here, and with "only" the towns that a feature is for know it themselves:
   // their entry in TOWNS lists it. A list of towns here would grow the first download with every town
   const all = __FEATURES__, files = {}, tries = {};
+  // the fingerprints of the script and the texts of each, {name: [script, texts]}, put here by scripts/build_versions.py. Without them the plain address is used
+  const versions = {}, at = (name, i) => `/${versions[name] ? `v/${versions[name][i]}/` : ''}features/${name}.${['js', 'json'][i]}`;
   for (const f of Object.values(all)) Object.assign(TEXT, f.text);
 
   const texts = {};
   // a file of a feature that did not load is asked for again the next time
   const script = name => (files[name] ||= (async () => {
     // a browser may remember that a file did not load, so another try gets another address
-    const again = tries[name] ? `?try=${tries[name]}` : '';
-    tries[name] = (tries[name] || 0) + 1;
-    return (await import(`./features/${name}.js${again}`)).default;
+    const load = () => { const n = tries[name] || 0; tries[name] = n + 1; return import(at(name, 0) + (n ? `?try=${n}` : '')); };
+    return (await arrived(at(name, 0), load)).default;
   })().catch(e => { delete files[name]; throw e; }));
-  const words = (name, get) => (texts[name] ||= get(`features/${name}.json`).then(t => Object.assign(TEXT, t)).catch(e => { delete texts[name]; throw e; }));
+  const words = (name, get) => (texts[name] ||= get(at(name, 1)).then(t => Object.assign(TEXT, t)).catch(e => { delete texts[name]; throw e; }));
   const load = async (name, get) => (await Promise.all([script(name), words(name, get)]))[0];
 
   const tight = c => c === 'none' || (!/^[>≥]/.test(c) && parseFloat(c.replace(/^[<≤]/, '').split('-').at(-1)) <= 1.5);

@@ -16,9 +16,9 @@ import gzip, hashlib, html, json, os, re, sys
 import town_files
 from address import BEFORE, SITE
 
-SHARED = ('all-towns.json', 'published_widths.json', 'greece.json', 'lists.json', 'later-walk.json', 'later-council.json', 'later-poster.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json', 'letter-to.json')
+SHARED = ('all-towns.json', 'published_widths.json', 'greece.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json', 'letter-to.json')
 CRETE = ('segments.json', 'about-crete.json', 'places.json', 'access.geojson', 'footpaths.geojson', 'base.json')      # Agios Nikolaos and Elounda
-NOT_KEPT = ('sw.js', 'sw-off.js', 'embed.js', 'homes.js', 'pick.js', 'duel.js', 'school.js', 'my-street.js', 'picture.js')      # scripts of other pages, or of what needs a connection anyway
+NOT_KEPT = ('picture.js', 'later-picture.json')      # what needs a connection anyway
 
 def on(data):
     with open(f'{data}/offline.json', encoding='utf8') as f: return json.load(f)['on']
@@ -29,9 +29,9 @@ def fingerprint(b): return hashlib.sha256(b).hexdigest()[:20]
 
 def shared(out):
     """What the map needs in every town. '' is the page itself."""
-    scripts = [f for f in os.listdir(out) if f.endswith('.js') and f not in NOT_KEPT]
-    inside = [os.path.relpath(os.path.join(d, f), out) for top in ('features', 'vendor') for d, _, files in os.walk(f'{out}/{top}') for f in files if not f.endswith('.txt') and f != 'LICENSE']
-    return ['', 'el', *SHARED, *scripts, *inside, 'icons/app-180.png', 'icons/app-192.png', 'app-en.webmanifest', 'app-el.webmanifest']
+    with open(f'{out}/v/index.json', encoding='utf8') as f: scripts = [a for a in json.load(f) if a.split('/', 2)[2] not in NOT_KEPT]      # the scripts of the map and their texts, see scripts/build_versions.py
+    inside = [os.path.relpath(os.path.join(d, f), out) for d, _, files in os.walk(f'{out}/vendor') for f in files if not f.endswith('.txt') and f != 'LICENSE']
+    return ['', 'el', *SHARED, 'kept.js', *scripts, *inside, 'icons/app-180.png', 'icons/app-192.png', 'app-en.webmanifest', 'app-el.webmanifest']
 
 def own(out, town, t, files):
     """What only this town needs. files: the names in out. Another town may have a name that starts the same, so the longest one that fits wins."""

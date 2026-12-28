@@ -1,0 +1,54 @@
+"""Gives every script and text file of the map an address that belongs to its content, so that a page never works with files of two versions of the site.
+Usage : python scripts/build_versions.py <out_dir>      after everything that writes a script, a text file or the map page, and before scripts/build_kept.py
+
+A new version goes online many times a day. A page that was opened before fetches its later files after it, and without this it got the new ones, which can ask for
+a text or a function that it does not have.
+
+v/<fingerprint>/<name>   a copy of <name>, which asks for the other files by such addresses too. The map page asks only for these
+v/index.json             {address: null}. scripts/keep_older.py brings the files of the versions before into the build that goes online, and writes since when each is old
+
+Which files: every script that the map page names, those that such a script names, and the texts that they fetch. A name is found where it stands alone between quotes, as in
+script('route.js') or import('./city.js'), so never put one together from pieces. The features are the exception: site/features.js gets their fingerprints as a list.
+The plain addresses stay for the other pages, such as /duel, which load their scripts at once. Data, such as the streets of a town, has no version: columns are only ever added.
+"""
+import hashlib, json, os, re, sys
+
+MAP = ('index.html', 'el.html')
+APART = ('sw.js', 'kept.js')      # their addresses may never change, see site/sw.js
+TEXTS = re.compile(r'(later-[\w-]+|lists)\.json')
+NAME = re.compile(r'''(?P<q>['"])(?P<name>(?:\.{0,2}/)?[\w-]+(?:/[\w-]+)*\.js(?:on)?)(?P=q)''')
+FINGERPRINTS = 'const versions = {}'      # in site/features.js
+
+def fingerprint(b): return hashlib.sha256(b).hexdigest()[:8]
+def address(name, b): return f'v/{fingerprint(b)}/{name}'
+
+def build(out):
+    made, open_ = {}, []
+    def read(name):
+        with open(f'{out}/{name}', encoding='utf8') as f: return f.read()
+    def ours(name): return name not in APART and not name.startswith('vendor/') and (name.endswith('.js') or bool(TEXTS.fullmatch(name))) and os.path.isfile(f'{out}/{name}')
+    def rewritten(text, folder=''):
+        def one(m):
+            name = os.path.normpath(os.path.join(folder, m['name']) if m['name'].startswith('.') else m['name'].lstrip('/'))      # import('./x.js') starts at the script itself
+            return f"{m['q']}/{version(name)}{m['q']}" if ours(name) else m[0]
+        return NAME.sub(one, text)
+    def version(name):
+        """The address of a file. Those that it asks for come first, because their addresses are part of its content."""
+        if name in made: return made[name]
+        if name in open_: sys.exit(f"{' > '.join([*open_, name])}: scripts that fetch each other in a circle cannot have a version")
+        open_.append(name); text = read(name)
+        if name.endswith('.js'):
+            text = re.sub(r"(?<=['\"])\./(?=vendor/)", '/', rewritten(text, os.path.dirname(name)))
+            if name == 'features.js':
+                assert text.count(FINGERPRINTS) == 1; features = sorted(f[:-3] for f in os.listdir(f'{out}/features') if f.endswith('.js'))
+                text = text.replace(FINGERPRINTS, 'const versions = ' + json.dumps({n: [version(f'features/{n}.{end}').split('/')[1] for end in ('js', 'json')] for n in features}, separators=(',', ':')))
+        open_.pop(); b = text.encode(); made[name] = at = address(name, b); os.makedirs(os.path.dirname(f'{out}/{at}'), exist_ok=True)
+        with open(f'{out}/{at}', 'wb') as f: f.write(b)
+        return at
+    pages = {p: rewritten(read(p)) for p in MAP}
+    for p, text in pages.items():
+        with open(f'{out}/{p}', 'w', encoding='utf8') as f: f.write(text)
+    with open(f'{out}/v/index.json', 'w', encoding='utf8') as f: json.dump(dict.fromkeys(sorted(made.values())), f, separators=(',', ':'))
+    return made
+
+if __name__ == '__main__': build(sys.argv[1])
