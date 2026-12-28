@@ -106,5 +106,10 @@
  },
  "pages": {
   "Alexandroupoli city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@alexpolis.gr",
+  "page": "https://alexpolis.gr/eimai-dimotis/%ce%b5%cf%80%ce%b9%ce%ba%ce%bf%ce%b9%ce%bd%cf%89%ce%bd%ce%af%ce%b1-2/",
+  "seen": "2026-12-28"
  }
 }

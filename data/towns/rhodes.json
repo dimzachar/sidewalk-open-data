@@ -106,5 +106,10 @@
  },
  "pages": {
   "Rhodes city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@rhodes.gr",
+  "page": "https://www.rhodes.gr/epikinonia/",
+  "seen": "2026-12-28"
  }
 }

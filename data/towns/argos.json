@@ -124,5 +124,10 @@
  },
  "pages": {
   "Argos mobility plan": "https://www.sustainable-city.gr/uploads/6/5/4/7/65470187/p1.2_energeies_anaptiksis_sump_argos.pdf"
+ },
+ "letter": {
+  "email": "dimos@argos.gr",
+  "page": "https://argos.gov.gr/epikoinonia/",
+  "seen": "2026-12-28"
  }
 }
