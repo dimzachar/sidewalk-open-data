@@ -6,6 +6,7 @@ of one doctor or therapist as a clinic. Those are not what this page is about, s
 build_site.py leaves the same ones out of the places that "Fix first" counts. They stay in data/places/.
 """
 import html
+from shapely.geometry import Point
 import build_report, build_schools, build_stops as B, near_ramps, town_files
 
 # OpenStreetMap's own name or tags say that this is the practice of one person, for animals, or no health service at all. Read on 2026-12-27
@@ -15,13 +16,29 @@ PRACTICES = {
     'node/13473234863': 'gynaecologist, Elefsina', 'node/13482030557': 'orthopaedic surgeon, Elefsina', 'node/13482030578': 'dermatologist, Elefsina',
     'node/13505924409': 'physiotherapist, Elefsina', 'way/1470055961': 'urologist, Elefsina',
     'node/7874877229': 'internist, Larissa',
+    'node/12152165191': 'meetings of Narcotics Anonymous, Athens', 'node/6052950050': 'society of cardiologists, Athens',
 }
 
 def without_practices(places):
     """Also without what is no school, so that every list and "Fix first" count the same places."""
     return [p for p in places if p['osm'] not in PRACTICES and p['osm'] not in near_ramps.NO_SCHOOLS]
 
-def town_health(stretches, places): return build_schools.town_schools(stretches, without_practices(places), 'health')
+TWICE = 100      # metres: a second entry of the same name this near is the same place
+OTHER_NAMES = {'Νοσοκομείο Αγίου Νικολάου': 'Γενικό Νοσοκομείο Αγίου Νικολάου'}      # the municipality's name for a hospital that OpenStreetMap has too
+
+def services(places):
+    """The health services that count, each once, among the other places."""
+    out, seen = [], []
+    for p in without_practices(places):
+        if p['kind'] == 'health' and p['name']:
+            at = Point(B.to_m(*p['xy']))
+            if any(p['name'] == name and at.distance(b) <= TWICE for name, b in seen): continue
+            if OTHER_NAMES.get(p['name'], p) in [q['name'] for q in places]: continue
+            seen.append((p['name'], at))
+        out.append(p)
+    return out
+
+def town_health(stretches, places): return build_schools.town_schools(stretches, services(places), 'health')
 
 def load(data, out): return B.load(data, out, 'health', town_health)
 
