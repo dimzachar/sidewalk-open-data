@@ -122,6 +122,18 @@
    "en": "<b>In a wheelchair’s way</b> at one point or more (2022): {sides}. Width left there: unknown.",
    "el": "<b>Εμπόδια για αμαξίδιο</b> σε τουλάχιστον ένα σημείο (2022): {sides}. Πλάτος που μένει εκεί: άγνωστο."
   },
+  "way.levels.athens": {
+   "en": "level differences without a ramp",
+   "el": "υψομετρικές διαφορές χωρίς ράμπα"
+  },
+  "way.fits.athens": {
+   "en": "Wide enough does not mean that you can pass. <b>On {n} of these {all} km, every side that is wide enough has something in a wheelchair’s way</b> at one point or more, such as poles or broken paving, as marked in 2022. The width left there is unknown, so the street keeps its colour. Parked vehicles are not counted.",
+   "el": "Αρκετά φαρδύ δεν σημαίνει ότι μπορείτε να περάσετε. <b>Σε {n} από αυτά τα {all} χλμ., κάθε πλευρά με αρκετό πλάτος έχει εμπόδιο για αμαξίδιο</b> σε τουλάχιστον ένα σημείο, όπως στύλους ή σοβαρές φθορές, όπως σημειώθηκε το 2022. Το πλάτος που μένει εκεί είναι άγνωστο, γι’ αυτό ο δρόμος κρατά το χρώμα του. Σταθμευμένα οχήματα δεν υπολογίζονται."
+  },
+  "route.way.athens": {
+   "en": "On the side of the street that this route follows, {n} have something in a wheelchair’s way at one point or more, as marked in 2022. The route does not go around it.",
+   "el": "Στην πλευρά του δρόμου που ακολουθεί η διαδρομή, {n} έχουν εμπόδιο για αμαξίδιο σε τουλάχιστον ένα σημείο, όπως σημειώθηκε το 2022. Η διαδρομή δεν το παρακάμπτει."
+  },
   "way.poles.athens": {
    "en": "poles or railings",
    "el": "στύλοι ή κιγκλιδώματα"
@@ -167,8 +179,8 @@
    "el": "παγκάκια"
   },
   "read.athens_obstacles": {
-   "en": "<b>What is in a wheelchair’s way was marked for a whole side of a block.</b> The survey says that there is at least one point with it, but not where, or what width is left. A side without such a line may have had nothing marked, or may not have been read. The survey’s field for a level difference without a ramp is not shown.",
-   "el": "<b>Ό,τι δυσκολεύει ένα αμαξίδιο σημειώθηκε για ολόκληρη πλευρά τετραγώνου.</b> Η αποτύπωση λέει ότι υπάρχει τουλάχιστον ένα τέτοιο σημείο, αλλά όχι πού ή πόσο πλάτος μένει. Μια πλευρά χωρίς τέτοια γραμμή μπορεί να μην είχε κάτι σημειωμένο ή να μην έχει στοιχεία. Το πεδίο της αποτύπωσης για υψομετρικές διαφορές χωρίς ράμπα δεν εμφανίζεται."
+   "en": "<b>What is in a wheelchair’s way was marked for a whole side of a block.</b> The survey says that there is at least one point with it, but not where, or what width is left. A side without such a line may have had nothing marked, or may not have been read.",
+   "el": "<b>Ό,τι δυσκολεύει ένα αμαξίδιο σημειώθηκε για ολόκληρη πλευρά τετραγώνου.</b> Η αποτύπωση λέει ότι υπάρχει τουλάχιστον ένα τέτοιο σημείο, αλλά όχι πού ή πόσο πλάτος μένει. Μια πλευρά χωρίς τέτοια γραμμή μπορεί να μην είχε κάτι σημειωμένο ή να μην έχει στοιχεία."
   },
   "read.athens_condition": {
    "en": "<b>Condition, crossings and ramps show 2022.</b> They were judged from street images, not on the spot, and nothing newer was found. A blank in the survey stays unknown here.",

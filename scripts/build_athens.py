@@ -36,9 +36,9 @@ NAME_REACH, NAME_SHARE = 12.0, .6           # a street gets the OpenStreetMap na
 WALK = {1: '<1.0', 2: '1.0-2.0', 3: '>2.0', 4: 'none'}                       # A_272, as the survey words it
 STATE = {1: 'poor', 2: 'fair', 3: 'good', 4: 'works', 5: 'none'}              # A_273; works: being dug up or rebuilt when the images were taken
 # "at least one point on the sidewalk" with this, "that hinders the comfortable movement of a wheelchair" (1 no, 2 yes), as the legend in the survey site's own
-# script words each code. Left out are A_21015 and "Εμπόδ", which that legend does not have, and A_21014, a level difference without a ramp, which is no obstacle on
-# the sidewalk and stands there under a code that begins with a Greek letter. The most frequent come first
-OBSTACLES = {'A_2109': 'poles', 'A_2107': 'damage', 'A_2105': 'trees', 'A_2113': 'buildings', 'A_2111': 'private', 'A_2110': 'utility_boxes', 'A_2104': 'stalls',
+# script words each code. A_21014 is worded as "level differences on the sidewalk without a suitable ramp for a wheelchair", and is written there with a Greek Α.
+# Left out are A_21015 and "Εμπόδ", which that legend does not have. The most frequent come first
+OBSTACLES = {'A_2109': 'poles', 'A_2107': 'damage', 'A_2105': 'trees', 'A_21014': 'levels', 'A_2113': 'buildings', 'A_2111': 'private', 'A_2110': 'utility_boxes', 'A_2104': 'stalls',
              'A_2112': 'stops', 'A_2101': 'kiosks', 'A_2108': 'tables', 'A_2106': 'benches'}
 PLACE = {1: 'junction', 2: 'pedestrian_street', 4: 'footbridge', 5: 'mid_block'}         # Category
 MARKINGS, RAMPS = {1: 'none', 2: 'clear', 3: 'worn'}, {1: 'none', 2: 'one_end', 3: 'both_ends'}                              # B_21, B_22

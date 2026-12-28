@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 FEATURES = json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']
 ROWS = [f['properties'] for f in FEATURES]
-KINDS = ('poles', 'damage', 'trees', 'buildings', 'private', 'utility_boxes', 'stalls', 'stops', 'kiosks', 'tables', 'benches')
+KINDS = ('poles', 'damage', 'trees', 'levels', 'buildings', 'private', 'utility_boxes', 'stalls', 'stops', 'kiosks', 'tables', 'benches')
 SIDES = ('left', 'right')
 
 def kinds(p, d):
@@ -36,13 +36,13 @@ def test_the_data_names_only_what_the_survey_explains_and_never_without_a_sidewa
             assert v != '', p['id']
 
 def test_the_shares_are_those_of_the_surveys_own_files():
-    """Its files mark poles on 46% of the length of the block sides, damage on 40%, trees on 28% and utility boxes on 14%. Pedestrian streets are left out here."""
+    """Its files mark poles on 46% of the length of the block sides, damage on 40%, trees on 28%, level differences on 23% and utility boxes on 14%. Pedestrian streets are left out here."""
     km = Counter(); read = 0
     for p in ROWS:
         for d in SIDES:
             if p[f'survey_obstacles_{d}']: read += p['length_m']
             for k in kinds(p, d): km[k] += p['length_m']
-    for k, share in (('poles', .464), ('damage', .396), ('trees', .284), ('utility_boxes', .135)): assert abs(km[k] / read - share) < .1, k
+    for k, share in (('poles', .464), ('damage', .396), ('trees', .284), ('levels', .227), ('utility_boxes', .135)): assert abs(km[k] / read - share) < .1, k
 
 @pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
 def test_the_card_names_it_for_each_side_with_what_is_not_known(visit, lang, locale):
@@ -89,6 +89,38 @@ def test_a_long_street_says_at_which_block_each_is(visit):
     rows = re.findall(r'^- (.+) \((\d+) μ\.\): .*(?:' + '|'.join(TEXT[f'way.{k}.athens']['el'] for k in KINDS) + ')', text, re.M); all = [p for p in ROWS if p['street_name'] == 'Αχαρνών' and p['district'] == '6']
     total = sum(p['length_m'] for p in all for d in SIDES if kinds(p, d)); said = int(re.search(r'ισχύει για (\d+) μ\.', text)[1])
     assert len(rows) == 5 and max(int(m) for _, m in rows) < 520 and 0 < said <= total + 1 and TEXT['ask-town.marked_worst']['el'] in text and not page.problems
+
+def hindered(p, need):
+    """Whether something is marked on every side that is wide enough, and whether there is such a side."""
+    least = {'>2.0': 2, '1.0-2.0': 1}; wide = [d for d in SIDES if least.get(p[f'survey_sidewalk_{d}_class_m'], 0) >= need]
+    return bool(wide), bool(wide) and all(kinds(p, d) for d in wide)
+
+def test_the_wheelchair_view_says_on_how_many_km_no_wide_side_is_free(visit):
+    page = visit(390, 844, town='athens-1'); ready(page); page.click('#m-who-fits'); box = page.locator('#feature-map-who-fits'); some = [p for p in ROWS if p['district'] == '1' and p['road_class'] not in ('pedestrian', 'steps')]
+    for who, need in (('wheelchair', .9), ('passing', 1.5), ('together', 2)):
+        box.locator(f'[data-who={who}]').click(); n, all_ = map(float, re.search(r'On ([\d.]+) of these ([\d.]+) km', box.locator('.un').inner_text()).groups())
+        for i, got in ((1, n), (0, all_)): assert abs(got - sum(p['length_m'] for p in some if hindered(p, need)[i]) / 1000) <= .051, who
+        assert 0 < n < all_ and str(all_) in box.locator('[data-found=fits]').inner_text()       # the colour stays
+    page.click('#lang'); page.wait_for_function("document.querySelector('#feature-map-who-fits .un').textContent.includes('δεν σημαίνει ότι μπορείτε να περάσετε')"); assert not english(page) - {'Walkable', 'Athens'}
+    page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
+
+def test_a_route_says_for_how_many_metres_its_own_side_has_something_in_the_way(visit):
+    """Along one block where only one side is marked: the figure is there exactly when the list names that side."""
+    page = visit(town='athens-1'); ready(page); seen = set()
+    tried = [f for f in FEATURES if f['properties']['district'] == '1' and walked(f['properties']) and f['properties']['length_m'] > 60 and bool(kinds(f['properties'], 'left')) != bool(kinds(f['properties'], 'right')) and all(f['properties'][f'survey_obstacles_{d}'] for d in SIDES)
+             and all(f['properties'][f'survey_sidewalk_{d}_class_m'] == '>2.0' for d in SIDES)][:12]
+    for f in tried:
+        p = f['properties']; (a, b), (c, d) = f['geometry']['coordinates'][0], f['geometry']['coordinates'][-1]
+        page.goto('about:blank'); page.goto(f'{page.site}#athens-1/route/{b},{a},{d},{c}/unknown'); page.locator('#wk-out').wait_for(); rows = page.locator('#wk-list li').all_text_contents()
+        if len(rows) != 1: continue
+        side = next(d for d in SIDES if TEXT['route.side.' + p[d + '_side_is']]['en'] in rows[0]); said = 'in a wheelchair’s way' in page.inner_text('#wk-note'); seen.add(said)
+        assert said == bool(kinds(p, side)), (p['id'], rows, page.inner_text('#wk-note'))
+    assert seen and not page.problems
+
+def test_the_file_for_the_routes_has_the_marks_of_each_side(visit):
+    page = visit(town='athens-1'); ready(page); page.evaluate("document.getElementById('walk').open = true"); page.wait_for_function("typeof Walk !== 'undefined'")
+    got = dict(page.evaluate("async () => Walk.unpack((await (await fetch('athens-walk.json')).json()).streets, 'athens').map(p => [p.id, p.in_way])"))
+    assert got == {p['id']: [bool(kinds(p, d)) for d in SIDES] for p in ROWS} and not page.problems
 
 def test_another_town_says_nothing_about_it(visit):
     page = visit(); ready(page); assert page.locator('#in-way').count() == 0
