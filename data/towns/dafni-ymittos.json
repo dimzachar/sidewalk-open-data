@@ -29,6 +29,7 @@
   ],
   "tools": ["routes"],
   "walk_classes": "measured",
+  "state": "counted",
   "about": "dafni-ymittos",
   "source": "dafni-ymittos",
   "surveyed": "2021",
@@ -48,8 +49,8 @@
    "el": "Τα πλάτη προέρχονται από το Σχέδιο Βιώσιμης Αστικής Κινητικότητας (ΣΒΑΚ) του δήμου, Φεβρουάριος 2021, που καταγράφει σχεδόν όλους τους δρόμους σε μέτρα, για κάθε πλευρά. Στον χάρτη τοποθετήθηκαν 881 από τα 1.187 οδικά τμήματά του. Τα υπόλοιπα δεν εμφανίζονται."
   },
   "from.dafni-ymittos": {
-   "en": "<b><a href=\"https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf\">Mobility plan, stage A</a>, Municipality of Dafni-Ymittos, February 2021.</b> Appendix II (PDF pages 169 to 212) is a table of street sections: from which street to which, length, road width, and the width of the sidewalk on each side.",
-   "el": "<b><a href=\"https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf\">ΣΒΑΚ, στάδιο Α</a>, Δήμος Δάφνης-Υμηττού, Φεβρουάριος 2021.</b> Το Παράρτημα ΙΙ (σελίδες 169 έως 212 του PDF) είναι πίνακας οδικών τμημάτων: από ποιον δρόμο έως ποιον, μήκος, πλάτος οδού και πλάτος πεζοδρομίου σε κάθε πλευρά."
+   "en": "<b><a href=\"https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf\">Mobility plan, stage A</a>, Municipality of Dafni-Ymittos, February 2021.</b> Appendix II (PDF pages 169 to 212) is a table of street sections: from which street to which, length, road width, and for each side the width and condition of the sidewalk, trees and parked vehicles.",
+   "el": "<b><a href=\"https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf\">ΣΒΑΚ, στάδιο Α</a>, Δήμος Δάφνης-Υμηττού, Φεβρουάριος 2021.</b> Το Παράρτημα ΙΙ (σελίδες 169 έως 212 του PDF) είναι πίνακας οδικών τμημάτων: από ποιον δρόμο έως ποιον, μήκος, πλάτος οδού και, για κάθε πλευρά, πλάτος και κατάσταση πεζοδρομίου, δέντρα και σταθμευμένα οχήματα."
   },
   "from.dafni-ymittos_streets": {
    "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
@@ -67,13 +68,17 @@
    "en": "<b>Each side has one figure for a whole section.</b> The table does not say where along the street it was measured, so some points may be narrower.",
    "el": "<b>Κάθε πλευρά έχει μία τιμή για όλο το τμήμα.</b> Ο πίνακας δεν λέει σε ποιο σημείο του δρόμου μετρήθηκε, άρα κάποια σημεία μπορεί να είναι στενότερα."
   },
+  "read.dafni-ymittos_state": {
+   "en": "<b>The condition of a sidewalk is the plan’s own rating:</b> good, fair or poor, from its width, what stands on it and damage. Trees and illegally parked vehicles were counted once, on a day that the table does not give. It does not say whether the vehicles stood on the sidewalk.",
+   "el": "<b>Η κατάσταση ενός πεζοδρομίου είναι αξιολόγηση του ίδιου του σχεδίου:</b> καλή, μέτρια ή κακή, από το πλάτος του, τα εμπόδια πάνω του και τις φθορές. Τα δέντρα και τα παράνομα σταθμευμένα οχήματα μετρήθηκαν μία φορά, σε ημέρα που ο πίνακας δεν αναφέρει. Δεν λέει αν τα οχήματα βρίσκονταν πάνω στο πεζοδρόμιο."
+  },
   "read.dafni-ymittos_missing": {
    "en": "<b>Unknown for Dafni-Ymittos on this map:</b> the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για τη Δάφνη-Υμηττό σε αυτόν τον χάρτη:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.dafni-ymittos": {
-   "en": "Widths: Municipality of Dafni-Ymittos, mobility plan, February 2021. The municipality’s <a href=\"https://www.dafni-ymittos.gov.gr/oroi-chrisis/\">terms</a> apply to them. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Δάφνης-Υμηττού, ΣΒΑΚ, Φεβρουάριος 2021. Ισχύουν οι <a href=\"https://www.dafni-ymittos.gov.gr/oroi-chrisis/\">όροι χρήσης</a> του δήμου. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths, condition, trees and parked vehicles: Municipality of Dafni-Ymittos, mobility plan, February 2021. The municipality’s <a href=\"https://www.dafni-ymittos.gov.gr/oroi-chrisis/\">terms</a> apply to them. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη, κατάσταση, δέντρα και σταθμευμένα οχήματα: Δήμος Δάφνης-Υμηττού, ΣΒΑΚ, Φεβρουάριος 2021. Ισχύουν οι <a href=\"https://www.dafni-ymittos.gov.gr/oroi-chrisis/\">όροι χρήσης</a> του δήμου. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
@@ -86,6 +91,7 @@
    "read.dafni-ymittos_place",
    "read.dafni-ymittos_check",
    "read.dafni-ymittos_one",
+   "read.dafni-ymittos_state",
    "read.dafni-ymittos_missing"
   ]
  },
