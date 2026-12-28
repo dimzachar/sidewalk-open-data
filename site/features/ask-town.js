@@ -6,6 +6,8 @@
      about the sidewalks. In a town with planned widths only it adds what the plan gives the whole street, and that it may not be built that way.
    - Where the source marks what hinders a wheelchair (Athens), the text names it for each part and side, with what the source leaves open: where along the part it is, and what
      width is left. Such a street gets a text also where every sidewalk is wide.
+   - Where the source marks no guide path for blind people on a wide sidewalk, or one on only a part of a side, the text says for how many metres, and where (Fit.guide in fit.js).
+     Such a street gets a text too.
    - Where the source marks exact places (Chania, site/spots.js), the text says at how many metres from which street each kind is.
    - Where the source also rates the sidewalks, or counts trees and vehicles parked illegally ("state" in data/towns/<town>.json), the text says so, for the whole street and for
      its worst parts, and what that count leaves open. A street where a sidewalk is not in good condition or such vehicles stood gets a text also where every sidewalk is wide.
@@ -20,7 +22,7 @@
 import { whole, classes, unread } from './whole-street.js';
 import { plan } from './whole-plan.js';
 
-const WORST = 5; // how many parts are named
+const WORST = 5, GUIDES = 3; // how many parts are named, and how many for the guide path
 const SIDES = ['left', 'right'];
 const POINTS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 
@@ -56,23 +58,25 @@ function origin(l, stretches, town, sources) {
   return [...lines, t('ask-town.total')];
 }
 
-/** The parts of the street where the source marks something that hinders a wheelchair: [{o, m, sides: [[compass, kinds]]}], with the metres of both sides added up.
+/** The parts of the street where the source marks something, as read(stretch, side) gives it, null for nothing: [{o, m, sides: [[compass, values]]}], with the metres of both sides added up.
     A part here has the same marks from end to end, so that a long street says at which block each is. */
-function marked(p, rows, app) {
-  const marks = s => [s.survey_obstacles_left, s.survey_obstacles_right]; if (!rows.some(s => s.street_name === p.street_name && marks(s).some(Boolean))) return [];
+function marked(p, rows, app, read) {
+  const marks = s => SIDES.map(d => read(s, d)); if (!rows.some(s => s.street_name === p.street_name && marks(s).some(Boolean))) return [];
   const { parts } = whole(p, rows, app, marks);
   const turn = (a, b) => { const n = Math.abs(POINTS.indexOf(a) - POINTS.indexOf(b)); return Math.min(n, 8 - n); };
   return parts.filter(o => !o.foot && o.sides).map(o => {
-    const found = o.sides.map(() => new Set()); let m = 0;
+    const found = o.sides.map(() => new Set()), metres = {}; let m = 0;
     for (const s of o.on) for (const d of SIDES) {
       // stretches of one part can be drawn in opposite directions, so a side is known by where it lies
-      const kinds = s.p[`survey_obstacles_${d}`], [a, b] = o.sides.map(x => turn(x[0], s.p[`${d}_side_is`])), i = a <= b ? 0 : 1;
-      if (!kinds || kinds === 'none' || o.sides[i][2]) continue;
-      m += s.m; for (const k of kinds.split(';')) found[i].add(k);
+      const kinds = read(s.p, d), [a, b] = o.sides.map(x => turn(x[0], s.p[`${d}_side_is`])), i = a <= b ? 0 : 1;
+      if (!kinds || o.sides[i][2]) continue;
+      m += s.m; for (const k of kinds) { found[i].add(k); metres[k] = (metres[k] || 0) + s.m; }
     }
-    return { o, m, sides: o.sides.map((x, i) => [x[0], [...found[i]]]).filter(x => x[1].length) };
+    return { o, m, metres, sides: o.sides.map((x, i) => [x[0], [...found[i]]]).filter(x => x[1].length) };
   }).filter(x => x.m).sort((a, b) => b.m - a.m);
 }
+const hindering = (s, d) => { const v = s[`survey_obstacles_${d}`]; return v && v !== 'none' ? v.split(';') : null; };
+const guiding = (s, d) => { const v = Fit.guide(s, d); return v && [v]; };
 /** The same as lines of the text, or none. */
 function obstacles(l, all, town, sources) {
   const { t } = words(l), s = sources[TOWNS[town].source]; if (!all.length) return [];
@@ -80,6 +84,17 @@ function obstacles(l, all, town, sources) {
     t('ask-town.marked', { source: s[l === 'el' ? 'title_el' : 'title'], year: TOWNS[town].surveyed, n: Math.round(all.reduce((sum, x) => sum + x.m, 0)) }),
     t(all.length > WORST ? 'ask-town.marked_worst' : 'ask-town.parts'),
     ...all.slice(0, WORST).map(({ o, sides }) => `- ${place(l, o)} (${Math.round(o.m)} ${l === 'el' ? 'μ.' : 'm'}): ${sides.map(([d, kinds]) => `${t(`walk.${d}`)}: ${kinds.map(k => t(`way.${k}.${town}`)).join(', ')}`).join('. ')}`), '',
+  ];
+}
+/** Where the guide path for blind people is missing or stops, as lines of the text. Nothing where it does neither. */
+function guides(l, all, town, sources) {
+  const { t } = words(l), unit = l === 'el' ? 'μ.' : 'm', s = sources[TOWNS[town].source], lacks = all.filter(x => x.sides.some(([, [v]]) => v !== 'whole')); if (!lacks.length) return [];
+  const sum = v => Math.round(all.reduce((n, x) => n + (x.metres[v] || 0), 0)), weight = x => x.m - (x.metres.whole || 0), worst = lacks.sort((a, b) => weight(b) - weight(a));
+  return [
+    t('ask-town.guide', { source: s[l === 'el' ? 'title_el' : 'title'], year: TOWNS[town].surveyed }),
+    ...[['none', 'ask-town.guide_none'], ['part', 'ask-town.guide_part'], ['whole', 'ask-town.guide_whole']].filter(([v]) => sum(v)).map(([v, key]) => `- ${t(key, { n: sum(v) })}`), '',
+    t(worst.length > GUIDES ? 'ask-town.guide_worst' : 'ask-town.parts'),
+    ...worst.slice(0, GUIDES).map(({ o, sides }) => `- ${place(l, o)} (${Math.round(o.m)} ${unit}): ${sides.map(([d, v]) => `${t(`walk.${d}`)}: ${v.map(k => t(`way.guide_${k}.${town}`)).join(', ')}`).join('. ')}`), '',
   ];
 }
 /** The same where the source marks exact places: every kind of each stretch, with its distance from the street that is named first. */
@@ -122,12 +137,13 @@ function place(l, { from: a, to: b }) {
   return a && b ? t('ask-town.between_streets', { a, b }) : a || b ? t('ask-town.near', { a: a || b }) : t('ask-town.part');
 }
 
-function letter(l, { p, part, parts, hinders, spots, told, sources, url, tight, pressed, promise }) {
+function letter(l, { p, part, parts, hinders, paths, spots, told, sources, url, tight, pressed, promise }) {
   const { t, width } = words(l), bad = c => c && tight(c), unit = l === 'el' ? 'μ.' : 'm';
   const sum = test => Math.round(parts.reduce((s, o) => s + (o.pair || (o.sides || []).filter(x => !x[2]).map(x => x[1])).filter(test).length * o.m, 0));
   const town = t('area.' + p.settlement), street = p.street_name;
   const said = o => (o.pair ? o.pair.map(width) : o.sides.filter(x => !x[2] && bad(x[1])).map(([d, c]) => `${t('walk.' + d)}: ${width(c)}`)).join(', ');
   const weight = o => o.m * classes(o).filter(bad).length, worst = parts.filter(weight).sort((a, b) => weight(b) - weight(a));
+  const path = guides(l, paths, p.settlement, sources);
   const totals = [[sum(c => c === 'none'), 'ask-town.missing'], [sum(c => c !== 'none' && bad(c)), 'ask-town.thin'], [sum(c => !c), 'ask-town.unread']];
   const body = [
     t('ask-town.hello'), '',
@@ -138,17 +154,18 @@ function letter(l, { p, part, parts, hinders, spots, told, sources, url, tight, 
     ...(pressed[l] ? [pressed[l], ''] : []),
     ...origin(l, parts.flatMap(o => o.on.map(s => s.p)).filter(o => !unknown(o)), p.settlement, sources), '',
     ...obstacles(l, hinders, p.settlement, sources), ...exact(l, spots, p.settlement),
+    ...path,
     ...state(l, told, p.settlement),
     ...(promise ? [promise[l], ''] : []),
     t('ask-town.map', { url }), '',
-    t('ask-town.ask'), '', t('ask-town.bye'),
+    t('ask-town.ask'), ...(path.length ? [t('ask-town.ask_guide')] : []), '', t('ask-town.bye'),
   ];
   return { subject: t('ask-town.subject', { street, town }), body: body.join('\n').replace(/\n{3,}/g, '\n\n') };
 }
-/** The text for a street of which no missing or narrow sidewalk is known, but not every width either, or something that hinders a wheelchair. */
-function doubt(l, { p, part, parts, hinders, spots, told, sources, planned, url, pressed }) {
+/** The text for a street of which no missing or narrow sidewalk is known, but not every width either, or something that hinders a wheelchair, or a guide path that is missing or stops. */
+function doubt(l, { p, part, parts, hinders, paths, spots, told, sources, planned, url, pressed }) {
   const { t } = words(l), town = t('area.' + p.settlement), street = p.street_name, sum = all => Math.round(all.reduce((s, o) => s + o.m, 0)), walked = parts.filter(o => !o.foot);
-  const hinder = obstacles(l, hinders, p.settlement, sources), exactly = exact(l, spots, p.settlement), s = sources[TOWNS[p.settlement].source], more = state(l, told, p.settlement), source = () => t('ask-town.marked_source', { source: `${s[l === 'el' ? 'title_el' : 'title']}, ${s.url}` });
+  const hinder = obstacles(l, hinders, p.settlement, sources), exactly = exact(l, spots, p.settlement), s = sources[TOWNS[p.settlement].source], more = state(l, told, p.settlement), path = guides(l, paths, p.settlement, sources), source = () => t('ask-town.marked_source', { source: `${s[l === 'el' ? 'title_el' : 'title']}, ${s.url}` });
   const metres = w => w.toFixed(1).replace('.', l === 'el' ? ',' : '.');
   const body = [
     t('ask-town.hello'), '',
@@ -156,12 +173,14 @@ function doubt(l, { p, part, parts, hinders, spots, told, sources, planned, url,
     t('ask-town.trouble'), '',
     ...(hinder.length ? [...hinder.slice(0, -1), source(), ''] : exactly),
     ...(more.length ? [...more.slice(0, -1), source(), ''] : []),
+    ...(path.length ? [...path.slice(0, -1), ...(hinder.length ? [] : [source()]), ''] : []),
     ...(!walked.some(unread) ? [] : [walked.some(o => classes(o).length) ? t('ask-town.blank_part', { n: sum(walked.filter(unread)), all: sum(walked) }) : t('ask-town.blank_all', { n: sum(walked) })]),
     ...(sum(parts) > sum(walked) ? [t('ask-town.on_foot', { n: sum(parts.filter(o => o.foot)) })] : []),
     ...(planned ? [t('ask-town.plan', { w: [...new Set([planned.least, planned.most].map(metres))].join('–') }), t('ask-town.plan_source', { source: `${planned.source[l === 'el' ? 'title_el' : 'title']}, ${planned.source.url}` })] : []), '',
     ...(pressed[l] ? [pressed[l], ''] : []),
     t('ask-town.map', { url }), '',
-    t(more.length ? 'ask-town.ask_state' : hinder.length || exactly.length ? 'ask-town.ask_marked' : 'ask-town.ask_unknown'), '', t('ask-town.bye'),
+    ...(more.length || hinder.length || exactly.length || !path.length || walked.some(unread) ? [t(more.length ? 'ask-town.ask_state' : hinder.length || exactly.length ? 'ask-town.ask_marked' : 'ask-town.ask_unknown')] : []),
+    ...(path.length ? [t('ask-town.ask_guide')] : []), '', t('ask-town.bye'),
   ];
   return { subject: t('ask-town.subject', { street, town }), body: body.join('\n').replace(/\n{3,}/g, '\n\n') };
 }
@@ -178,12 +197,12 @@ export default {
   async street(box, app) {
     const { street: p, part, rows, get, tight, T, esc } = app, { parts } = whole(p, rows, app);
     const known = parts.some(o => classes(o).some(tight));
-    const gaps = parts.some(unread), hinders = marked(p, rows, app), told = noted(p, rows, app), spots = self.Spots?.street(parts.flatMap(o => o.on.map(s => s.p)), rows);
-    if (!known && !gaps && !hinders.length && !told && !spots?.on.length) { box.innerHTML = `<div class="un">${T('ask-town.nothing')}</div>`; return; }
+    const gaps = parts.some(unread), hinders = marked(p, rows, app, hindering), paths = marked(p, rows, app, guiding), told = noted(p, rows, app), spots = self.Spots?.street(parts.flatMap(o => o.on.map(s => s.p)), rows);
+    if (!known && !gaps && !hinders.length && !told && !spots?.on.length && !paths.some(x => x.sides.some(([, v]) => v[0] !== 'whole'))) { box.innerHTML = `<div class="un">${T('ask-town.nothing')}</div>`; return; }
     const { sources, undated } = await get('published_widths.json'), letters = known ? letter : doubt;
     // the feature names its towns, so only these are asked for a file
     const promise = TOWNS[p.settlement].only?.includes('promised') && (await get(`${TOWNS[p.settlement].file}-promised.json`)).streets.find(s => s.name === p.street_name)?.letter;
-    const about = { p, promise, part, parts, hinders, spots, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { subject, body } = letters('el', about);
+    const about = { p, promise, part, parts, hinders, paths, spots, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { subject, body } = letters('el', about);
     const to = (await get('letter-to.json').catch(() => ({})))[p.settlement] || {}, where = to.email ? 'ask-town.to' : to.page ? 'ask-town.page' : 'ask-town.no_address'; // the letter is of use without it too
     box.innerHTML = `<p>${T('ask-town.intro')}${known ? '' : ` ${T(gaps ? 'ask-town.own_words' : 'ask-town.own_words_marked')}`}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: esc(to.seen?.split('-').reverse().join('/')) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
       <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button>${where === 'ask-town.page' ? '' : `<a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a>`}</div><p id="ask-msg" class="s" role="status"></p><div id="ask-more" style="margin-top:12px" hidden><p>${T('ask-town.more')}</p><button id="ask-neighbour">${T('ask-town.neighbour')}</button><p class="s" role="status"></p></div>

@@ -64,7 +64,7 @@ def test_the_card_names_it_for_each_side_with_what_is_not_known(visit, lang, loc
 def test_nothing_is_said_where_nothing_is_marked_or_known(visit):
     page = visit(town='athens-1'); ready(page, False)
     for v in ('none', None):
-        stretch(page, '1', lambda p: all(p[f'survey_obstacles_{d}'] == v for d in SIDES) and all(p[f'survey_sidewalk_{d}_class_m'] for d in SIDES))
+        stretch(page, '1', lambda p: all(p[f'survey_obstacles_{d}'] == v and p[f'survey_guide_path_{d}'] is None or v and p[f'survey_obstacles_{d}'] == v and p[f'survey_guide_path_{d}'] == 'none' and p[f'survey_sidewalk_{d}_class_m'] != '>2.0' for d in SIDES) and all(p[f'survey_sidewalk_{d}_class_m'] for d in SIDES))
         assert page.locator('#in-way').count() == 0
     assert not page.problems
 

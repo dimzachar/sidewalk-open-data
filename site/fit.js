@@ -25,5 +25,11 @@ const Fit = (() => {
     const s = both(p).map((r, i) => { const o = p[`survey_at_obstacles_${SIDES[i]}_m`]; return r && o != null && o < r[1] ? [Math.min(r[0], o), o] : r; });
     return s.every(r => !r) ? null : s.every(r => r && !r[1]) ? 'none' : judge(p, need, s);
   }
-  return { judge, card, wide };
+  /** What to say of the guide path for blind people on a side: 'whole', 'part', 'none', or null. The Greek rule of 2022 lays it in 1.5 m of clear walking space, and on one side of a
+      calmed street. So a missing one is said only where the sidewalk is over 2 m wide, and not on a calmed street that has one opposite. */
+  const guide = (p, d) => {
+    const at = x => p[`survey_guide_path_${x}`] || null, other = at(d === 'left' ? 'right' : 'left');
+    return at(d) !== 'none' || (range(p, d)?.[0] >= 2 && !(p.road_class === 'calmed' && ['whole', 'part'].includes(other))) ? at(d) : null;
+  };
+  return { judge, card, wide, guide };
 })();
