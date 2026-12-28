@@ -11,7 +11,7 @@
  "worst.note": {"en": "Both sides measured on {read} of {all} km of streets, {year}. Obstacles are not counted.", "el": "Μετρημένες και οι δύο πλευρές σε {read} από {all} χλμ. δρόμων, {year}. Τα εμπόδια δεν μετράνε."},
  "worst.key.none": {"en": "No sidewalk on either side", "el": "Χωρίς πεζοδρόμιο και στις δύο πλευρές"},
  "worst.key.narrow": {"en": "At least one, but narrow", "el": "Τουλάχιστον ένα, αλλά στενό"},
- "worst.year": {"en": "survey of {y}", "el": "αποτύπωση του {y}"},
+ "worst.year": {"en": "data of {y}", "el": "στοιχεία του {y}"},
  "worst.undated": {"en": "year not stated", "el": "χωρίς αναφορά έτους"},
  "worst.page": {"en": "the 10 worst streets to walk", "el": "οι 10 χειρότεροι δρόμοι για περπάτημα"},
  "worst.title.centre": {"en": "The 10 worst streets to walk in the centre", "el": "Οι 10 χειρότεροι δρόμοι του κέντρου"},

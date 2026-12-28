@@ -916,8 +916,8 @@
   "en": "pedestrian street",
   "el": "πεζόδρομος"},
  "survey.neither": {
-  "en": "<b>Neither sidewalk reaches 1.50 m</b> in the {year} survey, before counting any obstacle.",
-  "el": "<b>Κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b> στην αποτύπωση του {year}, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
+  "en": "<b>Neither sidewalk reaches 1.50 m</b> in the data of {year}, before counting any obstacle.",
+  "el": "<b>Κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b> στα στοιχεία του {year}, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
  "survey.neither_exact": {
   "en": "<b>At its narrowest point, neither sidewalk reaches 1.50 m</b>, before counting any obstacle.",
   "el": "<b>Στο στενότερο σημείο του, κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b>, πριν υπολογιστεί οποιοδήποτε εμπόδιο."},
