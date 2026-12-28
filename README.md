@@ -231,7 +231,7 @@ New versions go online many times a day, and pages that are open then fetch the 
 - `scripts/build_versions.py` makes these copies in the last steps of `npm run site` and writes their addresses into the pages and into the scripts that fetch each other. In `site/`, write the plain name in quotes, as in `script('route.js')`, and never put a name together from pieces. The build cannot find such a name, and `tests/test_versions.py` fails.
 - `scripts/deploy.sh` brings the copies of earlier versions into the build (`scripts/keep_older.py`), so a page that is open finds its own files for 3 days. There are at most 2,000 of them, and only files that changed add to them.
 - A new version reaches Cloudflare's machines within seconds, not at once. A script that is not there yet, or the data of a town that is new, is asked for again, up to three times in 7 seconds. When it is one of the first scripts of the page, before a visitor can use it, the page opens again, at most three times.
-- The data has no versions, so a change of its format must work with the page before it. The pages beside the map get their `arrived()`, which asks again, from the build as well. Only `/embed` loads its scripts at once from the plain addresses, because it allows no script inside the page.
+- The data has no versions, so a change of its format must work with the page before it. The pages beside the map get their `arrived()`, which asks again, from the build as well. `/embed` allows no script inside the page, so it gets the same from a file of its own, `/guard.js`, the only script there without a version.
 
 ## A town without a connection
 
