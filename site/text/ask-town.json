@@ -19,7 +19,7 @@
   "ask-town.thin": {"en": "sidewalk 1.5 m wide or less: {n} m", "el": "πεζοδρόμιο με πλάτος έως 1,5 μ.: {n} μ."},
   "ask-town.unread": {"en": "width not known: {n} m", "el": "άγνωστο πλάτος: {n} μ."},
   "ask-town.parts": {"en": "Where:", "el": "Πού:"},
-  "ask-town.worst": {"en": "The five longest parts:", "el": "Τα πέντε μεγαλύτερα τμήματα:"},
+  "ask-town.worst": {"en": "The five parts with the most metres of missing or narrow sidewalk, both sides added up:", "el": "Τα πέντε τμήματα με τα περισσότερα μέτρα χωρίς πεζοδρόμιο ή με στενό, αθροιστικά και στις δύο πλευρές:"},
   "ask-town.between_streets": {"en": "from {a} to {b}", "el": "από {a} έως {b}"},
   "ask-town.at": {"en": "at {a}", "el": "στη συμβολή με {a}"},
   "ask-town.near": {"en": "beside {a}", "el": "δίπλα στον δρόμο {a}"},
