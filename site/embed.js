@@ -17,8 +17,8 @@
     const [lat, lon] = q.get('at').split(',').map(Number);
     const [words, names] = await Promise.all([get('embed/street.json'), x.names ? get(x.names) : {}, ...['summary.js', 'share.js', 'picture.js'].map(script)]);
     Object.assign(TEXT, words, { ['area.' + town]: { el: x.el.name, en: x.en.name } });
-    const near = await get(`data/v1/tiles/16/${Picture.tile([lon, lat])}.json`).catch(() => ({ stretches: [] })); // a square without streets has no file
-    const s = Share.find(near.stretches.filter(s => s.town === town).map(s => ({ ...s, xy: s.line })), { id: q.get('street'), lat, lon });
+    const near = await Picture.near(get, [lon, lat]).catch(() => []);
+    const s = Share.find(near.filter(s => s.town === town).map(s => ({ ...s, xy: s.line })), { id: q.get('street'), lat, lon });
     return s && { s, ...Picture.texts({ T, num, lang, name: s.street_name || names[s.id] || T('card.unnamed') }, s, Picture.facts(s), x.index) };
   }
 

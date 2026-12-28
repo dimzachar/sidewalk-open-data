@@ -489,9 +489,14 @@ export async function serveMcp(request: Request): Promise<Response> {
 	// the address is only counted for a minute, never stored
 	const { success } = await env.ASKS.limit({ key: visitorOf(request) });
 	if (!success) {
-		return problem(429, -32_000, `Too many requests. Wait a minute, or read the files under /data/v1/, which have no limit: ${GUIDE}`, {
-			"Retry-After": "60",
-		});
+		return problem(
+			429,
+			-32_000,
+			`Too many requests. Wait a minute, or read whole towns under /data/v1/towns/, which have no limit: ${GUIDE}`,
+			{
+				"Retry-After": "60",
+			},
+		);
 	}
 	if (await isBatch(request)) {
 		return problem(400, -32_600, "Send one question in each request.");

@@ -104,10 +104,10 @@ export interface Ranking extends Pick<Width, "part" | "state" | "kind"> {
 	}>;
 }
 
-async function read<T>(url: string): Promise<T | undefined> {
-	const response = await env.ASSETS.fetch(url);
-	if (response.ok && response.headers.get("Content-Type")?.startsWith("application/json")) {
-		return response.json<T>();
+async function open(url: string, headers?: HeadersInit): Promise<Response | undefined> {
+	const response = await env.ASSETS.fetch(url, { headers });
+	if (response.status === 304 || (response.ok && response.headers.get("Content-Type")?.startsWith("application/json"))) {
+		return response;
 	}
 	await response.body?.cancel();
 	if (response.ok || response.status === 404) {
@@ -116,6 +116,8 @@ async function read<T>(url: string): Promise<T | undefined> {
 	}
 	throw new Error(`${url} answered ${response.status}`);
 }
+
+const read = async <T>(url: string): Promise<T | undefined> => (await open(url))?.json<T>();
 
 /** The files change only with a new version of the Worker, so what has been read once stays right. */
 function once<T>(): (url: string) => Promise<T | undefined> {
@@ -150,9 +152,73 @@ const column = (lon: number) => Math.floor(((lon + 180) / 360) * 2 ** ZOOM);
 const row = (lat: number) => Math.floor(((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * 2 ** ZOOM);
 export const tileOf = ([lon, lat]: Point): string => `${column(lon)}/${row(lat)}`;
 
+// Map squares lie several in one file, one stretch to a line: pack_squares() in scripts/build_open_data.py writes them and says how.
+const PACKS = "https://assets.local/squares/";
+const packLists = once<Array<string>>();
+
+/** The address of the file that holds a square, or nothing where no street is. */
+async function packOf(name: string): Promise<string | undefined> {
+	const packs = await packLists(`${PACKS}index.json`);
+	if (!packs) {
+		throw new Error("the map squares are missing");
+	}
+	const [x, y] = name.split("/").map(Number);
+	for (let up = 0; up < ZOOM; up += 1) {
+		const pack = `${ZOOM - up}-${x >> up}-${y >> up}`;
+		if (packs.includes(pack)) {
+			return `${PACKS}${pack}.json`;
+		}
+	}
+	return undefined;
+}
+
+const parsed = async <T>(text: string): Promise<T> => new Response(text).json<T>();
+
+/** The stretches of some squares of one file, each once and still as text: reading all of the file as JSON would cost much more time. */
+async function linesOf(pack: string, names: Array<string>): Promise<Array<string>> {
+	const [head, ...lines] = pack.split("\n");
+	const { tiles } = await parsed<{ tiles: Record<string, Array<number> | undefined> }>(`${head.slice(0, head.lastIndexOf(","))}}`);
+	const wanted = new Set(names.flatMap((name) => tiles[name] ?? []));
+	return [...wanted].map((at) => lines[at].replace(/,$/, ""));
+}
+
 export async function readTiles(names: Array<string>): Promise<Array<Stretch>> {
-	const tiles = await Promise.all(names.map((name) => read<{ stretches: Array<Stretch> }>(`${BASE}tiles/${ZOOM}/${name}.json`)));
-	return tiles.flatMap((tile) => tile?.stretches ?? []);
+	const packs = new Map<string, Array<string>>();
+	for (const name of names) {
+		const pack = await packOf(name);
+		if (pack) {
+			packs.set(pack, [...(packs.get(pack) ?? []), name]);
+		}
+	}
+	const found = await Promise.all(
+		[...packs].map(async ([pack, inside]) => {
+			const file = await open(pack);
+			return file ? linesOf(await file.text(), inside) : [];
+		}),
+	);
+	return parsed<Array<Stretch>>(`[${found.flat().join(",")}]`);
+}
+
+/** /data/v1/tiles/16/<x>/<y>.json, as promised to other people's programs: the same text and headers as a file of its own would have. */
+export async function serveTile(request: Request, pathname: string): Promise<Response> {
+	const name = /^\/data\/v1\/tiles\/16\/(\d{1,5}\/\d{1,5})\.json$/.exec(pathname)?.[1];
+	const pack = name && (request.method === "GET" || request.method === "HEAD") ? await packOf(name) : undefined;
+	const known = request.headers.get("If-None-Match");
+	const file = pack ? await open(pack, known ? { "If-None-Match": known } : undefined) : undefined;
+	if (!name || !file) {
+		return env.ASSETS.fetch(request); // the page for a wrong address
+	}
+	const headers = new Headers(file.headers); // with the ETag of the file it lies in
+	headers.delete("Content-Length");
+	headers.set("Access-Control-Allow-Origin", "*");
+	if (file.status === 304) {
+		return new Response(null, { status: 304, headers });
+	}
+	const lines = await linesOf(await file.text(), [name]);
+	if (lines.length === 0) {
+		return env.ASSETS.fetch(request); // a square without streets, beside some that have them
+	}
+	return new Response(`{"stretches":[\n${lines.join(",\n")}\n]}`, { headers });
 }
 
 export interface Box {

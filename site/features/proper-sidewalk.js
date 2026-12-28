@@ -128,9 +128,9 @@ export default {
     if (own && [0, 1].some(side => middle(own, side, all))) return tell('divided');
     box.innerHTML = `<p class="s" role="status">${T('sharing.drawing')}</p>`;
     await Share.drawer(get);
-    const [index, tile] = await Promise.all([get('data/v1/index.json'), get(`data/v1/tiles/16/${Picture.tile(p.xy[0])}.json`),
+    const [index, there] = await Promise.all([get('data/v1/index.json'), Picture.near(get, p.xy[0]),
       ...[600, 800].map(w => document.fonts.load(Picture.drawing.font(w, 40), 'Αα Aa').catch(() => 0))]);
-    const s = tile.stretches.find(o => o.id === p.id && o.town === p.settlement), f = Picture.facts(s), found = plan(f), m = v => T('m', { w: num(v) });
+    const s = there.find(o => o.id === p.id && o.town === p.settlement), f = Picture.facts(s), found = plan(f), m = v => T('m', { w: num(v) });
     if (!['fits', 'level'].includes(found.is)) return tell(found.is, { w: num(found.to ?? 0), lane: num(LANE) });
 
     const name = document.createElement('i'); name.innerHTML = p.street_name ? spell(p.street_name) : T('card.unnamed');

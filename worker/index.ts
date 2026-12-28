@@ -5,6 +5,7 @@ import { addPress, forget, presses } from "./cant-pass.ts";
 import { visitorOf } from "./limits.ts";
 import { serveMcp } from "./mcp.ts";
 import { addMiss } from "./misses.ts";
+import { serveTile } from "./open-data.ts";
 import { addFault, addReport, recordFault } from "./visitors.ts";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -14,6 +15,9 @@ async function answer(request: Request): Promise<Response> {
 	const { pathname, searchParams } = new URL(request.url);
 	if (pathname === "/mcp") {
 		return serveMcp(request);
+	}
+	if (pathname.startsWith("/data/v1/tiles/")) {
+		return serveTile(request, pathname);
 	}
 	if (pathname === "/api/report" && request.method === "POST") {
 		return addReport(request);
