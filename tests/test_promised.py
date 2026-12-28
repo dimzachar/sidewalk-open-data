@@ -46,7 +46,7 @@ def test_the_page_gets_the_same_streets():
 def test_the_question_for_the_council_says_no_more_than_the_sources(lang, when):
     parts = load('_site/lamia-question.json')[lang]; text = '\n\n'.join(parts); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ', text)
     assert re.search(r'35 \S+ (and|και) 2 ', text) and all(n in text for n in SAID) and all(PLAN[k]['url'] in parts[-2] for k in ('plan', 'approved', 'later'))
-    assert_the_deadline_has_its_condition(text, lang, when)
+    assert_the_deadline_has_its_condition(text, lang, when); assert {'en': 'has prepared a study', 'el': 'έχει ετοιμάσει μελέτη'}[lang] in text      # what the municipality has done is said too
     assert '1.5 m' not in parts[1] and 'openstreetmap' not in text.lower() and '40%' not in text      # nothing from the widths of the map
 
 def assert_the_deadline_has_its_condition(text, lang, when):
@@ -82,7 +82,7 @@ def test_it_is_all_greek_and_fits(visit, width):
     page = visit(width, 780, locale='el-GR', town='lamia'); box = opened(page)
     for d in box.locator('details').all(): d.locator('summary').click()
     page.add_style_tag(content='body{font-family:monospace!important}')
-    text = box.inner_text(); assert '50–70 εκ.' in text and re.search(r'1,5–2,5 μ\.', text) and '15 Νοεμβρίου 2026' in text and not english(page) - {'PDF'}
+    text = box.inner_text(); assert '50–70 εκ.' in text and re.search(r'1,5–2,5 μ\.', text) and '15 Νοεμβρίου 2026' in text and 'έχει ετοιμάσει μελέτη' in text and not english(page) - {'PDF'}
     assert page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems
 
 def test_other_towns_have_no_such_list(visit):
@@ -92,7 +92,7 @@ def test_other_towns_have_no_such_list(visit):
 @pytest.mark.parametrize('street', sorted(of('narrow')))
 def test_the_letter_about_a_proven_street_names_the_promise(visit, street):
     page = ready(visit(town='lamia')); find(page, street); page.click('#feature-street-ask-town > summary'); area = page.locator('#ask-body'); area.wait_for(); text = area.input_value()
-    pages = sorted({s[0] for s in PLAN['sections'] if s[2] == street}); assert f'σελίδες {pages[0]}–{pages[-1]}' in text and f'{len(WIDTHS[street])} τμήματα' in text and '50 έως 70 εκ.' in text
+    pages = sorted({s[0] for s in PLAN['sections'] if s[2] == street}); assert f'σελίδες {pages[0]}–{pages[-1]}' in text and f'{len(WIDTHS[street])} τμήματα' in text and '50 έως 70 εκ.' in text and 'έχει ετοιμάσει μελέτη' in text
     assert all(PLAN[k]['url'] in text for k in ('plan', 'approved', 'later')); assert_the_deadline_has_its_condition(text, 'el', '2/11/2026')
     page.click('#feature-street-ask-town details summary'); assert_the_deadline_has_its_condition(page.inner_text('#ask-english'), 'en', '2 November 2026'); assert not page.problems
 

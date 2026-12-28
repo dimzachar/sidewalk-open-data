@@ -11,8 +11,8 @@
   "promised.plan": {"en": "The plan: {w} m", "el": "Το σχέδιο: {w} μ."},
   "promised.cm": {"en": "{a}–{b} cm", "el": "{a}–{b} εκ."},
   "promised.said": {
-    "en": "The widths in cm are what the deputy mayor for technical works said in {link}, {day}: about that much, too narrow for a pram. The town is looking for money. The marks show the whole street, and the plan and the deputy mayor speak of parts of it.",
-    "el": "Τα πλάτη σε εκατοστά είναι όσα είπε ο αντιδήμαρχος Τεχνικών Έργων σε {link}, {day}: περίπου τόσο, πολύ στενά για καρότσι. Ο δήμος αναζητά χρήματα. Στον χάρτη φαίνεται όλος ο δρόμος, ενώ το σχέδιο και ο αντιδήμαρχος μιλούν για τμήματά του."
+    "en": "The widths in cm are what the deputy mayor for technical works said in {link}, {day}: about that much, too narrow for a pram. The interview also says that the town has prepared a study and is looking for money. It calls Ypsilantou “Ypsilanti”. The marks show the whole street, and the plan and the deputy mayor speak of parts of it.",
+    "el": "Τα πλάτη σε εκατοστά είναι όσα είπε ο αντιδήμαρχος Τεχνικών Έργων σε {link}, {day}: περίπου τόσο, πολύ στενά για καρότσι. Η συνέντευξη λέει επίσης ότι ο δήμος έχει ετοιμάσει μελέτη και αναζητά χρηματοδότηση. Την Υψηλάντου την αναφέρει ως «Υψηλάντη». Στον χάρτη φαίνεται όλος ο δρόμος, ενώ το σχέδιο και ο αντιδήμαρχος μιλούν για τμήματά του."
   },
   "promised.interview": {"en": "an interview", "el": "συνέντευξη"},
   "promised.others": {"en": "The other {n} streets and squares of the plan", "el": "Οι άλλοι {n} δρόμοι και πλατείες του σχεδίου"},
