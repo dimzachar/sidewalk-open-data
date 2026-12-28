@@ -106,5 +106,9 @@
  },
  "pages": {
   "Nafplio city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "page": "https://nafplio.gr/epikoinonia/",
+  "seen": "2026-12-28"
  }
 }

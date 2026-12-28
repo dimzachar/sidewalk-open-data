@@ -76,5 +76,10 @@
  },
  "pages": {
   "Agrinio city blocks": "https://data.europa.eu/data/datasets/gis-agrinio-wms-agriniovec-tsp_pol_ot"
+ },
+ "letter": {
+  "email": "protokolo@agrinio.gr",
+  "page": "https://agrinio.gr/dimos/services/",
+  "seen": "2026-12-28"
  }
 }

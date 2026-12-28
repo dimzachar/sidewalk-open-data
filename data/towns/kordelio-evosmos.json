@@ -106,5 +106,10 @@
  },
  "pages": {
   "Kordelio-Evosmos city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "dimos@kordelio-evosmos.gr",
+  "page": "https://www.kordelio-evosmos.gr/epikoinonia/",
+  "seen": "2026-12-28"
  }
 }

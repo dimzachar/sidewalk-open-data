@@ -106,5 +106,10 @@
  },
  "pages": {
   "Arta city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "dimos@arta.gr",
+  "page": "https://www.arta.gr/contact/",
+  "seen": "2026-12-28"
  }
 }
