@@ -16,8 +16,11 @@
   ],
   "views": [
    "walk",
-   "road"
+   "road",
+   "plan"
   ],
+  "plan_alone": true,
+  "plan_source": "larissa_plan",
   "tools": ["routes"],
   "walk_classes": "exact",
   "about": "larissa",
@@ -42,6 +45,14 @@
    "en": "<b><a href=\"https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2\">Street layer of the map server</a>, Municipality of Larissa.</b> Road width for 260 km of streets, and both sidewalks for 125 km. The site’s <a href=\"https://www.larissa.gov.gr/en/terms-of-use/\">terms of use</a> are for personal and non-commercial use, and ask for the municipality’s written consent for other use.",
    "el": "<b><a href=\"https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2\">Επίπεδο δρόμων του διακομιστή χαρτών</a>, Δήμος Λαρισαίων.</b> Πλάτος οδοστρώματος για 260 χλμ. δρόμων, και τα δύο πεζοδρόμια για 125 χλμ. Οι <a href=\"https://www.larissa.gov.gr/en/terms-of-use/\">όροι χρήσης</a> του ιστότοπου αφορούν προσωπική και μη εμπορική χρήση, και ζητούν τη γραπτή συγκατάθεση του δήμου για άλλη χρήση."
   },
+  "from.larissa_plan": {
+   "en": "<b><a href=\"https://gis.larissa-dimos.gr/server/rest/services/poleod/topo/MapServer/7\">City blocks of the city plan</a>, Municipality of Larissa.</b> The planned width of the whole street, for 294 km, was measured between them. The same terms of use apply.",
+   "el": "<b><a href=\"https://gis.larissa-dimos.gr/server/rest/services/poleod/topo/MapServer/7\">Οικοδομικά τετράγωνα του σχεδίου πόλης</a>, Δήμος Λαρισαίων.</b> Ανάμεσά τους μετρήθηκε το προβλεπόμενο πλάτος όλου του δρόμου, για 294 χλμ. Ισχύουν οι ίδιοι όροι χρήσης."
+  },
+  "read.larissa_plan": {
+   "en": "<b>A planned width says nothing about today.</b> It is the distance between the city blocks on the two sides, sidewalks included, measured every 4 m. It is not compared with the other widths, because nothing says when those were measured. It stays unknown at squares and wide junctions, beside blocks without a number or with an annulled change of the plan, and where the road alone is wider than the planned street.",
+   "el": "<b>Το προβλεπόμενο πλάτος δεν λέει τίποτα για το σήμερα.</b> Είναι η απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών, μαζί με τα πεζοδρόμια, μετρημένη ανά 4 μ. Δεν συγκρίνεται με τα άλλα πλάτη, γιατί δεν αναφέρεται πότε μετρήθηκαν εκείνα. Μένει άγνωστο σε πλατείες και μεγάλες διασταυρώσεις, δίπλα σε τετράγωνα χωρίς αριθμό ή με τροποποίηση του σχεδίου που ακυρώθηκε, και όπου το οδόστρωμα μόνο του είναι πλατύτερο από τον προβλεπόμενο δρόμο."
+  },
   "read.larissa_sides": {
    "en": "<b>The source does not say which sidewalk is on which side.</b> Where the two differ, on 65 km, the street’s card gives both widths without a side. Such a street has a colour only when both widths fall in the same class. Otherwise it is drawn as unclear, but its widths count in the percentages.",
    "el": "<b>Η πηγή δεν λέει ποιο πεζοδρόμιο είναι σε ποια πλευρά.</b> Όπου τα δύο διαφέρουν, σε 65 χλμ., η καρτέλα του δρόμου δίνει και τα δύο πλάτη χωρίς πλευρά. Ένας τέτοιος δρόμος έχει χρώμα μόνο όταν τα δύο πλάτη ανήκουν στην ίδια κατηγορία. Αλλιώς σχεδιάζεται ως ασαφής, αλλά τα πλάτη του μετρούν στα ποσοστά."
@@ -55,8 +66,8 @@
    "el": "<b>Η πηγή δεν εξηγεί τις στήλες της.</b> Το οδόστρωμα μαζί με τα δύο πεζοδρόμια συγκρίθηκε με την απόσταση ανάμεσα στα οικοδομικά τετράγωνα: το 54% των δρόμων που ελέγχθηκαν συμφωνεί με διαφορά έως 0,5 μ. Σε 12 χλμ. είναι ακριβώς μία από τις τυπικές διατομές στον κατάλογο κατηγοριών πλάτους του ίδιου επιπέδου, όπως 6,5 μ. οδόστρωμα και δύο πεζοδρόμια των 1,75 μ. Ο κατάλογος δεν λέει τι αφορά, άρα αυτά τα πλάτη μπορεί να είναι σχέδιο και όχι ο δρόμος σήμερα. Αδύνατες τιμές, όπως πεζοδρόμιο 200 μ., παραλείπονται και δεν διορθώνονται."
   },
   "read.larissa_missing": {
-   "en": "<b>Not on the map yet for Larissa:</b> the city plan, crossings and ramps.",
-   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τη Λάρισα:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
+   "en": "<b>Not on the map yet for Larissa:</b> crossings and ramps.",
+   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για τη Λάρισα:</b> οι διαβάσεις και οι ράμπες."
   },
   "take.credits.larissa": {
    "en": "Widths, street lines and names: Municipality of Larissa, map server. Non-commercial use only, see its <a href=\"https://www.larissa.gov.gr/en/terms-of-use/\">terms of use</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
@@ -65,13 +76,15 @@
  },
  "about": {
   "from": [
-   "from.larissa"
+   "from.larissa",
+   "from.larissa_plan"
   ],
   "read": [
    "read.clear",
    "read.larissa_columns",
    "read.larissa_sides",
    "read.larissa_missing_walk",
+   "read.larissa_plan",
    "read.larissa_missing"
   ]
  },
@@ -81,13 +94,19 @@
    "title_el": "Οδοί, διακομιστής χαρτών του Δήμου Λαρισαίων, όπως ήταν στις 26 Δεκεμβρίου 2026",
    "url": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2",
    "published": "2026-12-26"
+  },
+  "larissa_plan": {
+   "title": "City blocks («Ο.Τ.»), city plan on the map server of the Municipality of Larissa, as served on 28 December 2026",
+   "title_el": "Οικοδομικά τετράγωνα (Ο.Τ.), σχέδιο πόλης στον διακομιστή χαρτών του Δήμου Λαρισαίων, όπως ήταν στις 28 Δεκεμβρίου 2026",
+   "url": "https://gis.larissa-dimos.gr/server/rest/services/poleod/topo/MapServer/7",
+   "published": "2026-12-28"
   }
  },
  "open_data": {
   "town": {
    "coverage": {
-    "en": "Road widths for 260 km of streets and both sidewalks for 125 km. The other streets around them are listed as unknown.",
-    "el": "Πλάτη οδοστρώματος για 260 χλμ. δρόμων και τα δύο πεζοδρόμια για 125 χλμ. Οι υπόλοιποι δρόμοι γύρω τους αναφέρονται ως άγνωστοι."
+    "en": "Road widths for 260 km of streets and both sidewalks for 125 km. Planned widths of the whole street for 294 km. The other streets around them are listed as unknown.",
+    "el": "Πλάτη οδοστρώματος για 260 χλμ. δρόμων και τα δύο πεζοδρόμια για 125 χλμ. Προβλεπόμενα πλάτη όλου του δρόμου για 294 χλμ. Οι υπόλοιποι δρόμοι γύρω τους αναφέρονται ως άγνωστοι."
    },
    "licence": null,
    "terms_url": "https://www.larissa.gov.gr/en/terms-of-use/",
@@ -104,7 +123,8 @@
    "openstreetmap": [],
    "in_combined_file": false,
    "sources": {
-    "survey": "larissa-streets"
+    "survey": "larissa-streets",
+    "city_plan": "larissa-city-plan"
    }
   },
   "sources": {
@@ -113,6 +133,13 @@
     "method": {
      "en": "Widths in metres typed into the municipality’s street layer. The layer does not say who measured them, when, or which sidewalk is on which side. On 12 km they equal a standard layout from the layer's own list of width categories, so they may be a plan and not the street today.",
      "el": "Πλάτη σε μέτρα, καταχωρισμένα στο επίπεδο δρόμων του δήμου. Το επίπεδο δεν λέει ποιος τα μέτρησε, πότε, ούτε ποιο πεζοδρόμιο είναι σε ποια πλευρά. Σε 12 χλμ. είναι ίδια με μια τυπική διατομή από τον κατάλογο κατηγοριών πλάτους του ίδιου επιπέδου, άρα μπορεί να είναι σχέδιο και όχι ο δρόμος σήμερα."
+    }
+   },
+   "larissa-city-plan": {
+    "from": "larissa_plan",
+    "method": {
+     "en": "Distance between the facing blocks of the city plan, measured for this dataset every 4 m. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way.",
+     "el": "Απόσταση ανάμεσα στα απέναντι οικοδομικά τετράγωνα του σχεδίου πόλης, μετρημένη για αυτά τα δεδομένα ανά 4 μ. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι."
     }
    }
   }
@@ -124,7 +151,8 @@
   }
  },
  "pages": {
-  "Larissa street layer": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2"
+  "Larissa street layer": "https://gis.larissa-dimos.gr/server/rest/services/poleod/Roads/MapServer/2",
+  "Larissa city plan": "https://gis.larissa-dimos.gr/server/rest/services/poleod/topo/MapServer/7"
  },
  "letter": {"email": "protokolo@larissa.gov.gr", "page": "https://www.larissa.gov.gr/", "seen": "2026-12-27"}
 }

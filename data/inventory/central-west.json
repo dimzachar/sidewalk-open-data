@@ -545,7 +545,7 @@
     "date": null,
     "terms": "personal and non-commercial use; written consent for other use (https://www.larissa.gov.gr/en/terms-of-use/)",
     "checked": "opened",
-    "note": "Road width on 262 km, both sidewalks on 231 km, of which 105 km are also marked as having no sidewalk. No description, no survey date, and no word on which sidewalk is on which side. On the map since 2026-12-26, built with scripts/build_larissa.py."
+    "note": "Road width on 262 km, both sidewalks on 231 km, of which 105 km are also marked as having no sidewalk. No description, no survey date, and no word on which sidewalk is on which side. On the map since 2026-12-26, built with scripts/build_larissa.py. The city blocks of the same server (poleod/topo/MapServer/7) give planned widths for 294 km."
    }
   ],
   "looked_at": [
