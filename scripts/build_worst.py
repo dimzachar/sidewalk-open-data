@@ -21,7 +21,7 @@ from collections import defaultdict
 import hashlib, html, json, math, os, re
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
-import build_embed, build_question, build_town_pictures as B, kept_pictures, page_folds, town_files
+import build_embed, build_question, build_town_pictures as B, in_the_way, kept_pictures, page_folds, town_files
 from address import SITE
 from city_streets import pieces
 from find_work import divided
@@ -63,7 +63,7 @@ def streets(rows, most):
             if not bad: continue
             sure = lambda pair: all(w['figure'] == 'none' for w in pair)
             out.append({'name': name, 'bad': sum(s['length_m'] for s, _ in bad), 'none': sum(s['length_m'] for s, p in bad if sure(p)), 'read': read, 'all': sum(s['length_m'] for s in here),
-                        'widths': said([p for _, p in bad]), 'worst': max(bad, key=lambda x: (sure(x[1]), x[0]['length_m']))[0], 'lines': [(s['line'], sure(p)) for s, p in bad]})
+                        'widths': said([p for _, p in bad]), 'worst': max(bad, key=lambda x: (sure(x[1]), x[0]['length_m']))[0], 'lines': [(s['line'], sure(p)) for s, p in bad], 'sides': [(s['id'], side) for s, _ in bad for side in in_the_way.SIDES]})
     return sorted(out, key=lambda x: (-round(x['bad'], 1), x['name']))
 
 def listed(t, rows):
@@ -235,7 +235,8 @@ def build(data, page, out, preview):
         # "Share this town" on the map leads to the list
         with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: told = json.load(f)
         for lang in B.LANGS: told[lang]['worst'] = f'worst/{town}'
-        build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto) for lang in B.LANGS})
+        marked = in_the_way.total(in_the_way.marks(data, t), [e for x in found[:FIRST] for e in x['sides']])
+        build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto, marked, year) for lang in B.LANGS})
         with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
     for town in there:      # each list leads to the others, because /compare does not rank all of these towns
         with open(f'{out}/worst/{town}.html', encoding='utf8') as f: whole = f.read()

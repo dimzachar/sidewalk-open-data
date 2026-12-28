@@ -28,6 +28,9 @@ const Report = (() => {
 #paper .s{color:#333;font-size:8pt;line-height:1.35}#paper p{margin:0 0 2mm;break-inside:avoid}#paper ul.on{font-size:10pt;margin:2mm 0;padding-left:5mm}#paper ul.on .s{font-size:8.5pt}#paper .un{border:.8pt solid #000;padding:2mm 3mm;margin:2mm 0}#paper-question .un{break-inside:avoid;font-size:9.5pt}#paper-question .un>div{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}#paper-question p{white-space:pre-line}#paper-question .un>div>:last-child,#paper-question div p:last-child{margin:0}#paper thead{display:table-header-group}
 #paper .s a::after{font-size:7.5pt}}`;
 
+  /** Where the list names what is in a wheelchair's way, the lines stand a little closer. So no list gets shorter for it, and the report still fits on four pages. */
+  const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.36}#paper section{margin-top:4.5mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.28}#paper p{margin-bottom:1.6mm}#paper-question .un{font-size:9pt}#paper-question .un>div{grid-template-columns:3fr 2fr}}`;
+
   /** The address of the town, or of its open district, in the language of the report. */
   const target = ({ site, area, part, lang }) => {
     const q = [part && `part=${part}`, lang === 'el' && 'lang=el'].filter(Boolean).join('&');
@@ -103,6 +106,17 @@ const Report = (() => {
   const more = ({ T }, n, all, page) => (all > n ? `<p class="s">${T(page ? 'council.more_page' : 'council.more', { n, all, page })}</p>` : '');
   const upper = text => text[0].toUpperCase() + text.slice(1);
 
+  /** What the survey marks in a wheelchair's way on the judged stretches of a street: the metres, each side by itself, and the two kinds with the most metres and how many more there are, as on the card. It adds no points. */
+  function inWay({ T, area }, on) {
+    const kinds = {}; let m = 0;
+    for (const p of on) for (const d of ['left', 'right']) {
+      const found = p[`survey_obstacles_${d}`]; if (!found || found === 'none') continue;
+      m += p.length_m; for (const k of found.split(';')) kinds[k] = (kinds[k] || 0) + p.length_m;
+    }
+    const all = Object.keys(kinds).sort((a, b) => kinds[b] - kinds[a]);
+    return m ? T('council.way', { n: Math.round(m), kinds: all.slice(0, 2).map(k => T(`way.${k}.${area}`)).join(', ') + (all[2] ? ` +${all.length - 2}` : '') }) : '';
+  }
+
   function first(t) {
     const { T, num, spell } = t, { R, out } = t.order(t.rows, new Set()), top = R.filter(x => x.s > 0).slice(0, firsts(t)); if (!top.length) return null;
     const km = f => num(metres(t.rows.filter(f)) / 1000, 1), { points } = t;
@@ -111,9 +125,9 @@ const Report = (() => {
       spots: top.map(x => x.r.slice().sort((a, b) => points(b) - points(a) || b.length_m - a.length_m)),
       html: `<section class="new" id="paper-fix"><h2>${T('council.fix')}</h2><p>${T('council.fix_lead')}</p>`
         + table([['', 'i'], [T('council.street')], [T('council.why')], [T('council.points'), 'n']], top.map((x, i) => {
-          const [what, near] = t.because(x, new Set());
-          return [i + 1, `<b>${spell(x.n)}</b>`, `${upper(what)}.${near ? ` ${upper(near)}.` : ''}<br><span class="s">${T('rank.judged', { n: Math.round(x.l), all: Math.round(x.all) })}</span>`, num(x.s, 1)];
-        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
+          const [what, near] = t.because(x, new Set()), way = inWay(t, x.r);
+          return [i + 1, `<b>${spell(x.n)}</b>`, `${upper(what)}.${near ? ` ${upper(near)}.` : ''}<br><span class="s">${T('rank.judged', { n: Math.round(x.l), all: Math.round(x.all) })}</span>${way && ` <span class="s hinder">${way}</span>`}`, num(x.s, 1)];
+        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
     };
   }
 
@@ -160,8 +174,8 @@ const Report = (() => {
   /** The question of the whole town, also in the report of a district, because there is one council. scripts/build_question.py makes it. */
   async function question(t) {
     const text = (await t.get(`${t.area}-question.json`))[t.lang]; if (!text) return '';
-    const [subject, headline, streets, ask, , sign] = text.map(x => `<p>${t.esc(x)}</p>`); // the sources are at the end of the report
-    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><p class="s">${t.T('council.question_law')}</p><div class="un">${subject}${headline}<div>${streets}<div>${ask}${sign}</div></div></div></section>`;
+    const all = text.map(x => `<p>${t.esc(x)}</p>`), [subject, headline, streets] = all, [ask, , sign] = all.slice(-3), marked = all.slice(3, -3).join(''); // the sources are at the end of the report
+    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><p class="s">${t.T('council.question_law')}</p><div class="un">${subject}${headline}<div><div>${streets}${marked}</div><div>${ask}${sign}</div></div></div></section>`;
   }
 
   async function pages(t) {
@@ -190,7 +204,7 @@ const Report = (() => {
   async function print(t) {
     const { html, name } = await pages(t), paper = document.getElementById('paper'), style = document.createElement('style'), was = document.title;
     const foot = JSON.stringify(`${name}. ${t.site.replace('https://', '')}`).replace(/</g, '');
-    style.textContent = STYLE + `@page{@bottom-left{content:${foot};font:8pt Commissioner,sans-serif}@bottom-right{content:counter(page) " / " counter(pages);font:8pt Commissioner,sans-serif}}`;
+    style.textContent = STYLE + (html.includes('hinder"') ? CLOSE : '') + `@page{@bottom-left{content:${foot};font:8pt Commissioner,sans-serif}@bottom-right{content:counter(page) " / " counter(pages);font:8pt Commissioner,sans-serif}}`;
     paper.innerHTML = html; await Promise.all([...paper.querySelectorAll('img')].map(i => i.decode())); await document.fonts.ready;
     document.head.append(style); document.documentElement.classList.add('paper'); document.title = `${t.T('council.file')} ${name}`; // the name of a saved file
     // not on "afterprint", for the reason that summary.js gives

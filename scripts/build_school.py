@@ -10,14 +10,16 @@ What it counts, for every school of /schools and also for those that are not on 
 - each carriageway of a divided road counts half its metres, because both stand for the same two sidewalks;
 - pedestrian streets are drawn and not counted, and steps are left out. Planned widths never count.
 
-school/<town>.json   {name, limit, note, usable, drawn, credit, letter, sources, widths: [{en, el}], places: [...]}, each school as
+school/<town>.json   {name, limit, note, usable, drawn, credit, letter, marks, sources, widths: [{en, el}], places: [...]}, each school as
   note is what the letter must say about the source, and usable whether its widths are not those of the whole sidewalk
+  marks is {source, year, kinds: {name: {en, el}}}, only where the survey says what hinders a wheelchair (in_the_way.py)
   name, at           its name or null, and its point as [lat, lon], which is what a link holds
   next               {en, el}, the municipality of a school that stands in the one next door (data/places_next_town.json). Only the streets on the town's own side count there, and the page says so
   by                 the nearest street, only where the name does not say which school it is
   stop               only of a bus stop: [name of its street or null, number in widths of what both sides are there]
   metres             [without a good side, of them without any sidewalk, with a good side, unknown]
-  streets            [[name or null, metres, of them without any sidewalk, number in widths, the address of its worst piece on the map]], the most metres first, and all without a name as one row at the end
+  streets            [[name or null, metres, of them without any sidewalk, number in widths, the address of its worst piece on the map, and where something in a wheelchair's way is
+                     marked: the metres of its marked sides of blocks, each side by itself and whole, and what is marked there]], the most metres first, and all without a name as one row at the end
   sources            the numbers in sources of the widths that were used
   lines, ground      for the map: [state, x, y, x, y ...] in metres east and north of the school, and the outline of its grounds
 
@@ -34,7 +36,7 @@ from dataclasses import dataclass
 from PIL import Image, ImageDraw
 from shapely.geometry import Point, Polygon
 from shapely.ops import nearest_points
-import build_stops as B, build_town_pictures as P, build_worst, kept_pictures, near_ramps, page_folds, town_files
+import build_stops as B, build_town_pictures as P, build_worst, in_the_way, kept_pictures, near_ramps, page_folds, town_files
 from address import SITE
 from for_engines import NOINDEX, head
 from page_folds import fold, folds
@@ -64,14 +66,15 @@ def words(texts, kind):
 def parts(shape): return [g for g in getattr(shape, 'geoms', [shape]) if g.geom_type == 'LineString' and g.length > 1]
 
 def around(streets, ground):
-    """The stretches near a school: (stretch, state, its two sides, the metres that count). Nearest first."""
+    """The stretches near a school: (stretch, state, its two sides, the metres that count, which stretch and side each of the two is). Nearest first."""
     area, out = ground.buffer(NEAR), []
     for i in sorted(streets.tree.query(ground, 'dwithin', NEAR), key=lambda i: ground.distance(streets.lines[i])):
         s, line = streets.s[i], streets.lines[i]; metres = line.intersection(area).length
         if s['on_foot'] or metres < min(LEAST, line.length): continue
         at = nearest_points(line, ground)[0]; state, sides = streets.judge(i, at)
-        if any(streets.side(i, side, at)[0] != i for side in B.OTHER): metres /= 2
-        out.append((s, {'listed': 'none' if all(v == 'none' for _, v, _ in sides) else 'narrow'}.get(state, state), sides, metres))
+        edges = [streets.side(i, side, at) for side in B.OTHER]
+        if any(j != i for j, _ in edges): metres /= 2
+        out.append((s, {'listed': 'none' if all(v == 'none' for _, v, _ in sides) else 'narrow'}.get(state, state), sides, metres, [(streets.s[j]['id'], side) for j, side in edges]))
     return out
 
 def drawing(streets, ground, at):
@@ -94,14 +97,14 @@ def town_schools(stretches, places, kind=SCHOOL):
     for school, ground in near_ramps.sites(those, kind.places):
         near = around(streets, ground)
         if not near or not len(streets.tree.query(ground, 'dwithin', REACH)): continue      # in the next town
-        total = lambda *states: sum(m for _, state, _, m in near if state in states); by = defaultdict(list)
+        total = lambda *states: sum(m for _, state, _, m, _ in near if state in states); by = defaultdict(list)
         for x in near:
             if x[1] in ('none', 'narrow'): by[x[0]['street_name']].append(x)
-        rows = [{'name': name, 'bad': sum(m for *_, m in on), 'none': sum(m for _, state, _, m in on if state == 'none'), 'widths': build_worst.said([[w for _, _, w in sides] for _, _, sides, _ in on]),
-                 'worst': max(on, key=lambda x: (x[1] == 'none', x[3]))[0]} for name, on in by.items()]
+        rows = [{'name': name, 'bad': sum(x[3] for x in on), 'none': sum(x[3] for x in on if x[1] == 'none'), 'widths': build_worst.said([[w for _, _, w in x[2]] for x in on]),
+                 'worst': max(on, key=lambda x: (x[1] == 'none', x[3]))[0], 'edges': [e for x in on for e in x[4]]} for name, on in by.items()]
         lines, outline = drawing(streets, ground, B.to_m(*school['xy']))
         found.append({'name': school['name'], 'osm': school['osm'], 'xy': school['xy'], 'stop': stop.get(tuple(school['xy'])), 'metres': [total('none', 'narrow'), total('none'), total('fine'), total('unknown')], 'lines': lines, 'ground': outline, 'by': stop[tuple(school['xy'])]['name'] if stop else next((s['street_name'] for s, *_ in near if s['street_name']), None),
-                      'streets': sorted(rows, key=lambda r: (not r['name'], -round(r['bad']), r['name'])), 'used': {(w['source'], (w.get('date') or '')[:4]) for _, _, sides, _ in near for _, _, w in sides if w}})
+                      'streets': sorted(rows, key=lambda r: (not r['name'], -round(r['bad']), r['name'])), 'used': {(w['source'], (w.get('date') or '')[:4]) for x in near for _, _, w in x[2] if w}})
     return {'limit': limit, 'places': sorted(found, key=lambda x: (x['name'] or '~', x['xy']))}
 
 # ---- the preview of a link
@@ -207,7 +210,7 @@ def found_pages(out, texts, towns, template, kind):
             where = f"{place}{'. ' + T('next', town=t['name']['el']) if 'next' in s else ''}{'. ' + at_stop(T, s, t) if 'stop' in s else ''}"
             rest = T('rest' if fine and unknown else 'rest_fine' if fine else 'rest_unknown', fine=fine, unknown=unknown) if fine or unknown else ''
             rest = f'<p class="s">{esc(rest)}</p>' if rest else ''
-            rows = ''.join(f'<li><a href="/el#{esc(at)}">{esc(name or T("street"))}</a><br>{esc(T("row", n=m, widths=width(i)))}</li>' for name, m, _, i, at in s['streets'])
+            rows = ''.join(f'<li><a href="/el#{esc(at)}">{esc(name or T("street"))}</a><br>{esc(T("row", n=m, widths=width(i)))}</li>' for name, m, _, i, at, *_ in s['streets'])
             source = ''.join(f'<li><a href="{esc(x["url"])}">{esc(x["el"])} ({x["year"] or texts["stops.undated"]["el"]})</a></li>' for x in (t['sources'][i] for i in s['sources']))
             terms = ' '.join(x for x in (t['drawn'] and texts['ask-town.drawn']['el'], t['note'] and t['note']['el'], t['credit']['el'], T('osm')) if x)
             found = (f'<div class="found"><p>{esc(where)}</p><p class="big">{esc(T("m", n=bad))}</p><p>{esc(" ".join(x for x in (T("say"), missing) if x))}</p>{rest}'
@@ -229,22 +232,24 @@ def content(texts, lang, kind=SCHOOL):
 
 def build(data, page, out, preview, kind=SCHOOL):
     """Gives the schools that have a picture and a letter, as (town, lat, lon). preview: the function of build_site.py that writes what apps read."""
-    texts = town_files.texts(data, page); towns, _, _, _ = B.load(data, out, kind.places, functools.partial(town_schools, kind=kind)); letters = town_files.letters(data); os.makedirs(f'{out}/{kind.name}', exist_ok=True); names, told = {}, {}
+    texts = town_files.texts(data, page); towns, _, _, _ = B.load(data, out, kind.places, functools.partial(town_schools, kind=kind)); letters = town_files.letters(data); files = town_files.files(data); os.makedirs(f'{out}/{kind.name}', exist_ok=True); names, told = {}, {}
     with open(f'{data}/places_next_town.json', encoding='utf8') as f: border = json.load(f)['towns']
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: index = json.load(f)
     for town, t in towns.items():
         if not t['places']: continue
-        names[town] = t['name']; says = {l: build_worst.Words(texts, l, t['limit'], False) for l in LANGS}; widths, about = {}, index['towns'][town]
+        names[town] = t['name']; says = {l: build_worst.Words(texts, l, t['limit'], False) for l in LANGS}; widths, about = {}, index['towns'][town]; marks = in_the_way.marks(data, files[town])
         used = sorted(set().union(*(x['used'] for x in t['places']))); numbers = {s: i for i, s in enumerate(used)}; year = t['year'][:4] if (t['year'] or '')[:4].isdigit() else ''
         def width(row): return widths.setdefault(tuple(says[l].widths(row) for l in LANGS), len(widths))
+        def marked(row): n, kinds = in_the_way.total(marks, row['edges']); return [n, kinds] if n else []
         twice = Counter(x['name'] for x in t['places'])
         places = [{'name': x['name'], **next(({'next': border[town][i]} for i in x['osm'] if i in border.get(town, {})), {}), **({'by': x['by']} if x['by'] and (not x['name'] or twice[x['name']] > 1) else {}), 'at': [round(v, 5) for v in reversed(x['xy'])], **({'stop': [x['stop']['name'], width(x['stop'])]} if x['stop'] else {}), 'metres': [round(m) for m in x['metres']],
-                    'streets': [[r['name'], round(r['bad']), round(r['none']), width(r), B.address(town, t, r['worst']).removeprefix('./#')] for r in x['streets']],
+                    'streets': [[r['name'], round(r['bad']), round(r['none']), width(r), B.address(town, t, r['worst']).removeprefix('./#'), *marked(r)] for r in x['streets']],
                     'sources': sorted(numbers[s] for s in x['used']), 'lines': x['lines'], 'ground': x['ground']} for x in t['places']]
         # what sets a source apart is the first sentence of "why" in the file of its town
         note = {l: texts['school.no_none'][l] for l in LANGS} if not t['says_none'] else {l: t['why'][l].split('. ')[0] + '.' for l in LANGS} if t['why'] else None
         with open(f'{out}/{kind.name}/{town}.json', 'w', encoding='utf8') as f:
             told[town] = {'name': t['name'], 'limit': t['limit'], 'note': note, 'usable': bool(t['why'] and t['says_none']), 'drawn': t['drawn'], 'letter': letters.get(town, {}),
+                       **({'marks': {'source': {'en': index['sources'][used[0][0]]['title'], 'el': index['sources'][used[0][0]]['title_el']}, 'year': year, 'kinds': {k: texts[f'way.{k}.{town}'] for k in sorted({k for _, some in marks.values() for k in some})}}} if marks else {}),
                        'credit': {l: f"{about['credit'][l].rstrip('.')}.{' ' + about['licence'] + '.' if about['licence'] else ''}" for l in LANGS},
                        'sources': [{'en': index['sources'][s]['title'], 'el': index['sources'][s]['title_el'], 'url': index['sources'][s]['url'], 'year': day or year} for s, day in used],
                        'widths': [dict(zip(LANGS, w)) for w in widths], 'places': places}
