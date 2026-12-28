@@ -54,7 +54,12 @@ def test_a_school_drawn_in_several_pieces_is_one_place_with_all_its_grounds():
 
 def test_a_health_service_is_there_once_under_a_longer_name_or_in_capitals():
     place = lambda x, name: {'kind': 'health', 'name': name, 'osm': f'node/{x}', 'xy': at(x, 20)}
-    kept = build_health.services([place(0, 'Βιοϊατρική - Κέντρο'), place(2, 'Βιοιατρική'), place(60, 'Βιοιατρική'), place(150, 'ΒΙΟΪΑΤΡΙΚΗ')]); assert [p['xy'] for p in kept] == [at(0, 20), at(60, 20)] and kept[0]['was'] == [at(2, 20)] and kept[1]['was'] == [at(150, 20)]
+    kept = build_health.services([place(0, 'Βιοϊατρική - Κέντρο'), place(2, 'Βιοιατρική'), place(60, 'Βιοιατρική'), place(150, 'ΒΙΟΪΑΤΡΙΚΗ')]); assert [p['xy'] for p in kept] == [at(2, 20), at(60, 20)] and kept[0]['was'] == [at(0, 20)] and kept[1]['was'] == [at(150, 20)]
+    assert kept[0]['name'] == 'Βιοιατρική', 'the name of the whole, not of a part, whichever comes first'
+
+def test_the_eye_hospital_is_not_named_after_its_new_building():
+    places = json.loads((ROOT / '_site/hospital/athens.json').read_text(encoding='utf8'))['places']; found = [p for p in places if (p['name'] or '').startswith('Οφθαλμιατρείο Αθηνών')]
+    assert [(p['name'], p['at'], p['was']) for p in found] == [('Οφθαλμιατρείο Αθηνών', [37.97933, 23.7342], [[37.97941, 23.73438]])]
 
 def test_no_name_is_listed_twice_for_one_place():
     """On all the pages of one place, and the points that a joined one had before lead to it only."""
