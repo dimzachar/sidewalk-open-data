@@ -136,11 +136,23 @@ def test_a_street_with_no_known_sidewalk_gets_a_text_that_claims_none(visit, tow
     said = lambda key, **v: re.sub(r'\{(\w+)\}', lambda x: str(v[x[1]]), T[f'ask-town.{key}']['el'])
     assert name in text and T['ask-town.trouble']['el'] in text and T['ask-town.ask_unknown']['el'] in text and abs(int(re.search(r'κανένα τμήμα του δρόμου \((\d+) μ\.\)', text)[1]) - m) <= 1
     for key in ('missing', 'thin', 'unread', 'total'): assert said(key, n='').split(':')[0] not in text       # no figure about its sidewalks
+    assert 'σκάλες' not in text
     if planned:
         fine = [f'{x:.1f}'.replace('.', ',') for x in (min(w), max(w))]; assert said('plan', w='–'.join(dict.fromkeys(fine))) in text
         P = town_files.published(ROOT / 'data'); s = {**P['sources'], **P['undated']}[TOWNS[town]['source']]; assert said('plan_source', source=f"{s['title_el']}, {s['url']}") in text
     else: assert 'σχέδιο' not in text
     assert not re.search(r'undefined|NaN|null|[{}<>]', text) and f'/{town}?street=' in text and T['ask-town.own_words']['en'] in page.inner_text(BOX) and not page.problems
+
+def test_a_street_that_is_partly_for_pedestrians_says_what_it_leaves_out(visit):
+    """Ermou in Mytilene: the card says 950 m, and the letter is about the part with sidewalks."""
+    foot = road = 0
+    for f in load('mytilene.geojson')['features']:
+        p = f['properties']
+        if p['street_name'] == 'Ερμού':
+            if p['road_class'] in ('pedestrian', 'steps'): foot += p['length_m']
+            else: road += p['length_m']
+    text = opened(ready(visit(town='mytilene')), 'Ερμού'); assert foot > 100 < road
+    assert abs(int(re.search(r'του δρόμου \((\d+) μ', text)[1]) - road) <= 1 and abs(int(re.search(r'πεζόδρομος ή σκάλες, (\d+) μ', text)[1]) - foot) <= 1
 
 def test_a_street_that_is_read_in_part_says_for_how_much_a_width_is_missing(visit):
     page = ready(visit(town='kalamaria')); text = opened(page, 'Αιγαίου'); n, whole = map(int, re.search(r'Για (\d+) από τα (\d+) μ\. του δρόμου', text).groups())
