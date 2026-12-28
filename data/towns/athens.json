@@ -118,6 +118,58 @@
    "en": "<b>The survey describes sides of blocks, and this map shows streets.</b> Each block side was matched to the street beside it. Where the block sides along a street disagree, or do not cover half of it, the side stays unknown.",
    "el": "<b>Η αποτύπωση περιγράφει πλευρές οικοδομικών τετραγώνων, και ο χάρτης δείχνει δρόμους.</b> Κάθε πλευρά αντιστοιχίστηκε στον δρόμο δίπλα της. Όπου οι πλευρές κατά μήκος ενός δρόμου διαφωνούν ή δεν καλύπτουν τον μισό, η πλευρά μένει άγνωστη."
   },
+  "way.line.athens": {
+   "en": "<b>In a wheelchair’s way</b> at one point or more (2022): {sides}. Width left there: unknown.",
+   "el": "<b>Εμπόδια για αμαξίδιο</b> σε τουλάχιστον ένα σημείο (2022): {sides}. Πλάτος που μένει εκεί: άγνωστο."
+  },
+  "way.poles.athens": {
+   "en": "poles or railings",
+   "el": "στύλοι ή κιγκλιδώματα"
+  },
+  "way.damage.athens": {
+   "en": "broken paving",
+   "el": "σοβαρές φθορές"
+  },
+  "way.trees.athens": {
+   "en": "rows of trees",
+   "el": "δενδροστοιχίες"
+  },
+  "way.buildings.athens": {
+   "en": "jutting buildings",
+   "el": "εξοχές κτιρίων"
+  },
+  "way.private.athens": {
+   "en": "private objects",
+   "el": "αντικείμενα ιδιωτών"
+  },
+  "way.utility_boxes.athens": {
+   "en": "utility boxes",
+   "el": "κουτιά ΟΤΕ ή ΔΕΗ"
+  },
+  "way.stalls.athens": {
+   "en": "shop stands",
+   "el": "πάγκοι καταστημάτων"
+  },
+  "way.stops.athens": {
+   "en": "bus stops",
+   "el": "στάσεις λεωφορείων"
+  },
+  "way.kiosks.athens": {
+   "en": "kiosks",
+   "el": "περίπτερα"
+  },
+  "way.tables.athens": {
+   "en": "café tables",
+   "el": "τραπεζοκαθίσματα"
+  },
+  "way.benches.athens": {
+   "en": "benches",
+   "el": "παγκάκια"
+  },
+  "read.athens_obstacles": {
+   "en": "<b>What is in a wheelchair’s way was marked for a whole side of a block.</b> The survey says that there is at least one point with it, but not where, or what width is left. A side without such a line may have had nothing marked, or may not have been read. The survey’s field for a level difference without a ramp is not shown.",
+   "el": "<b>Ό,τι δυσκολεύει ένα αμαξίδιο σημειώθηκε για ολόκληρη πλευρά τετραγώνου.</b> Η αποτύπωση λέει ότι υπάρχει τουλάχιστον ένα τέτοιο σημείο, αλλά όχι πού ή πόσο πλάτος μένει. Μια πλευρά χωρίς τέτοια γραμμή μπορεί να μην είχε κάτι σημειωμένο ή να μην έχει στοιχεία. Το πεδίο της αποτύπωσης για υψομετρικές διαφορές χωρίς ράμπα δεν εμφανίζεται."
+  },
   "read.athens_condition": {
    "en": "<b>Condition, crossings and ramps show 2022.</b> They were judged from street images, not on the spot, and nothing newer was found. A blank in the survey stays unknown here.",
    "el": "<b>Η κατάσταση, οι διαβάσεις και οι ράμπες δείχνουν το 2022.</b> Κρίθηκαν από εικόνες δρόμων, όχι επιτόπου, και δεν βρέθηκε κάτι νεότερο. Ό,τι είναι κενό στην αποτύπωση μένει άγνωστο εδώ."
@@ -157,7 +209,7 @@
  },
  "about": {
   "from": ["from.athens", "from.athens_names"],
-  "read": ["read.clear", "read.athens_classes", "read.athens_sides", "read.athens_condition", "read.athens_ramps", "read.athens_length", "read.athens_missing"]
+  "read": ["read.clear", "read.athens_classes", "read.athens_sides", "read.athens_condition", "read.athens_obstacles", "read.athens_ramps", "read.athens_length", "read.athens_missing"]
  },
  "sources": {
   "athens": {

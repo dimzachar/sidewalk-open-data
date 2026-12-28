@@ -37,8 +37,9 @@ export function middle(s, side, street) {
 export const planar = rows => { const east = 111320 * Math.cos((rows[0].xy[0][1] * Math.PI) / 180); return rows.map(p => ({ p, at: p.xy.map(c => [c[0] * east, c[1] * NORTH]) })); };
 
 /** The street that p is part of: {parts, west, elsewhere}. Each part is a run of stretches that say the same, in walking order:
-    {on, m, foot, sides: [[compass, class or null, middle]] or pair: [class, class], from, to, gap}. gap: metres to what came before. */
-export function whole(p, rows, { sides, onFoot }) {
+    {on, m, foot, sides: [[compass, class or null, middle]] or pair: [class, class], from, to, gap}. gap: metres to what came before.
+    tell(stretch) may give more that the stretches of a part must have in common. */
+export function whole(p, rows, { sides, onFoot }, tell) {
   const east = 111320 * Math.cos((p.xy[0][1] * Math.PI) / 180), names = new Map();
   for (const o of rows) if (o.street_name && o.street_name !== p.street_name) for (const c of [o.xy[0], o.xy.at(-1)]) names.has(key(c)) || names.set(key(c), o.street_name);
   const all = rows.filter(o => o.street_name === p.street_name).map(o => ({ p: o, m: o.length_m, at: o.xy.map(c => [c[0] * east, c[1] * NORTH]), ends: [key(o.xy[0]), key(o.xy.at(-1))] }));
@@ -82,7 +83,7 @@ export function whole(p, rows, { sides, onFoot }) {
           if (!read.some(Boolean) && s.p.survey_sidewalk_narrower_m != null) one.pair = [s.p.survey_sidewalk_narrower_m, s.p.survey_sidewalk_wider_m].map(inClass);
           else one.sides = order.map(d => [s.p[`${SIDES[d]}_side_is`], read[d] ?? null, (!read[d] || read[d] === 'none') && middle(s, d, flat)]);
         }
-        const same = JSON.stringify([foot, one.pair, one.sides?.map(x => x.slice(1))]);
+        const same = JSON.stringify([foot, one.pair, one.sides?.map(x => x.slice(1)), tell?.(s.p)]);
         if (last?.same === same) {
           if (s.m > Math.max(...last.on.map(o => o.m))) last.sides = one.sides; // the compass of the longest stretch
           last.on.push(s); last.m += s.m; last.to = one.to;
