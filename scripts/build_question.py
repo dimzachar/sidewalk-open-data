@@ -2,7 +2,8 @@
 paragraphs of a plain text in the order of PARTS. scripts/build_worst.py runs it.
 
 It counts nothing itself: the headline and what it covers are those of the town's picture (build_town_pictures.py), the streets the first FIRST of /worst/<town>. So it has the same limits: only
-surveyed widths, and only towns that have such a list. Any other town has an empty file, {}, and the page shows no question there.
+surveyed widths, and only towns that have such a list. A town without a list whose plan promised
+wider sidewalks has a question about that instead, from scripts/build_promised.py. Any other town has an empty file, {}, and the page shows no question there.
 
 It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
 and it claims neither costs nor room for a wider sidewalk.
