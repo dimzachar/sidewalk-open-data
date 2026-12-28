@@ -81,12 +81,13 @@ def load(data, out):
                     'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'], 'sources': [index['sources'][s] for s in sorted(m['sources'])]}
     return towns, index['built_on']
 
-def build(data, page, out, preview):
+def build(data, page, out, preview, worst=()):
+    """worst: the towns that have a list of their worst streets, from build_worst.py."""
     towns, day = load(data, out)
     texts = town_files.texts(data, page)
     lists, reasons = rank(towns)
     given = build_grades.build(data, page, out, towns, lists, {n: {l: no_grade(texts, towns, reasons, n, l) for l in ('en', 'el')} for n in towns}, preview)
-    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, towns, lists, reasons, given, l, day)}</main>\n' for l in ('en', 'el'))
+    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, towns, lists, reasons, given, l, day, worst)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/compare.html', encoding='utf8') as f: template = page_folds.into(f.read())
     fill = {'TITLE': texts['compare.title']['en'], 'DESCRIPTION': texts['compare.lead']['en'], 'SITE': SITE, 'CONTENT': main,
             'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
@@ -104,7 +105,7 @@ def no_grade(texts, towns, reasons, n, lang):
     if reasons.get(n, 'classes') == 'classes': return build_grades.between(texts, lang, m)
     return texts['grades.none'][lang].replace('{why}', why(texts, towns, n, reasons[n], lang))
 
-def content(texts, towns, lists, reasons, given, lang, day):
+def content(texts, towns, lists, reasons, given, lang, day, worst):
     esc = html.escape
     def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'compare.{key}'][lang])
     G = lambda key, **v: build_grades.words(texts, lang, key, **v)
@@ -131,6 +132,7 @@ def content(texts, towns, lists, reasons, given, lang, day):
             card = '' if not graded else (f'<p><img src="/{esc(g["file"])}" width="1200" height="630" loading="lazy" alt="{esc(g["alt"])}"></p><p><a href="/{esc(g["file"].split("?")[0])}" download="{n}-grade.png">{esc(G("save"))}</a></p>')
             note = f'<p>{esc(t["note"][lang])}</p>' if graded and t['note'] else ''
             if not graded and 'why' in g: card = f'<p>{esc(g["why"])}</p>'
+            if n in worst: card = f'<p><a href="/worst/{n}">{esc(texts["worst.link"][lang])}</a></p>{card}'
             out.append(f'<li data-town="{n}"{own}><details class="fold"><summary><span class="place">{r["place"]}</span><h3>{esc(name(r["town"]))}</h3>{mark}<b>{num(total)}%</b>'
                        f'<span class="bar" aria-hidden="true"><i class="none" style="width:{none}%"></i><i class="under" style="width:{total - none}%"></i></span></summary><div>'
                        f'<p>{esc(shares)}</p><div class="mine"></div>{note}{card}<p class="s">{esc(t["coverage"][lang])} {esc(T("read", read=num(m["read"] / 1000, 1), all=num(m["all"] / 1000, 1), share=round(100 * m["read"] / m["all"]), year=t["year"] if (t["year"] or "").isdigit() else T("undated")))} {source}</p><p><a href="./#{r["town"]}">{esc(texts["fold.map"][lang])}</a></p></div></details></li>')

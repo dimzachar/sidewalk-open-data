@@ -1,4 +1,5 @@
 {
   "town-picture.title": {"en": "Share this town", "el": "Κοινοποίηση αυτής της πόλης"},
-  "town-picture.link": {"en": "Link to this town. Apps show the picture beside it.", "el": "Σύνδεσμος προς αυτή την πόλη. Οι εφαρμογές δείχνουν δίπλα του την εικόνα."}
+  "town-picture.link": {"en": "Link to this town. Apps show the picture beside it.", "el": "Σύνδεσμος προς αυτή την πόλη. Οι εφαρμογές δείχνουν δίπλα του την εικόνα."},
+  "town-picture.worst": {"en": "The 10 worst streets to walk, with a picture to share", "el": "Οι 10 χειρότεροι δρόμοι για περπάτημα, με εικόνα για κοινοποίηση"}
 }
