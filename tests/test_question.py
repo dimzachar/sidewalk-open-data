@@ -1,0 +1,52 @@
+"""The question for the municipal council: the figures and streets of the site, only where a town has a list of its worst streets, and the same text to copy and on paper."""
+import json, re
+from pathlib import Path
+import pytest
+import town_files
+from conftest import choose
+from address import SITE as ADDRESS
+from test_map import english, ready
+from test_report import flat, report, section
+
+ROOT = Path(__file__).parent.parent
+SITE = ROOT / '_site'
+TOWNS = town_files.towns(ROOT / 'data')
+LISTS = sorted(f.stem for f in (SITE / 'worst').iterdir())
+read = lambda path: json.loads((SITE / path).read_text(encoding='utf8'))
+
+def opened(visit, *size, **more):
+    page = ready(visit(*size, **more)); page.click('#sum > summary'); return page
+
+def test_only_towns_with_a_list_have_a_question(): assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == LISTS
+
+@pytest.mark.parametrize('town', LISTS)
+def test_it_says_what_the_picture_and_the_list_say(town):
+    page = (SITE / f'worst/{town}.html').read_text(encoding='utf8'); told = read(f'pictures/{town}.json')
+    for lang, text in read(f'{town}-question.json').items():
+        text = '\n\n'.join(text); main = re.search(rf'<main lang="{lang}".*?</main>', page, re.S)[0]; rows = re.findall(r'<h3>(.*?)</h3><b>(\d+) (.*?)</b>', main)[:5]
+        assert text.split('\n')[2] == told[lang]['say'].rstrip('.') + '.' and told[lang]['note'] in text and f'{ADDRESS}/worst/{town}' in text
+        assert re.findall(r'^\d\. (.*): (\d+) (.*)$', text, re.M) == rows and len(rows) == 5
+        assert not re.search(r'\{\w+\}|None|\.\.', text) and not re.search(r'€|\beuro|\bευρώ|planned width|προβλεπόμεν', text)
+
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+def test_a_visitor_copies_it_from_the_fold_of_the_report(visit, locale):
+    page = opened(visit, 390, 844, locale=locale, town='athens-2'); box = page.locator('#sum-ask'); area = box.locator('textarea'); area.wait_for(); want = {k: '\n\n'.join(v) for k, v in read('athens-question.json').items()}
+    assert area.input_value() == want['el'] and area.get_attribute('lang') == 'el' and box.locator('details').count() == (locale == 'en-GB')
+    if locale == 'en-GB': box.locator('summary').click(); assert box.locator('details p').text_content() == want['en']
+    else: assert english(page) <= {'Walkable', 'Athens'}      # the name of the source
+    page.evaluate("() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.kept = t; } }, configurable: true }); }")
+    area.fill(want['el'] + '!'); box.locator('button').click(); page.wait_for_function('window.kept'); assert page.evaluate('window.kept') == want['el'] + '!' and box.locator('[role=status]').text_content()
+    page.evaluate("() => { navigator.clipboard.writeText = async () => { throw Error('no'); }; }"); box.locator('button').click(); page.wait_for_function("getSelection().toString().length > 100 || document.activeElement.tagName === 'TEXTAREA'")
+    assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
+
+def test_it_follows_the_town_and_the_language(visit):
+    page = opened(visit, town='rafina'); page.locator('#sum-ask textarea').wait_for(); page.click('#lang'); page.wait_for_function("document.querySelector('#sum-ask textarea') && !document.querySelector('#sum-ask details')")
+    choose(page, 'heraklion'); page.wait_for_function("document.getElementById('town').dataset.town === 'heraklion'"); page.wait_for_load_state('networkidle')
+    assert page.locator('#sum-ask').inner_html() == '' and not page.problems
+
+@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('kos', 'en-GB')])
+def test_the_report_prints_the_same_text(visit, town, locale):
+    page = ready(visit(town=town, locale=locale)); report(page); want = read(f"{town.split('-')[0]}-question.json").get(locale[:2])
+    if want: assert [flat(p) for p in section(page, 'question').locator('p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != 4]      # the report has the sources at its end
+    else: assert section(page, 'question').count() == 0
+    assert not page.problems

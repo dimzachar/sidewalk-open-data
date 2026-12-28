@@ -77,7 +77,7 @@ fetched['later-council']={'site':SITE,'text':{**alone('council.',script=('report
 fetched['later-poster']={'site':SITE,'text':alone('poster.',script=('poster.js',))}
 for n,x in fetched.items():save(n+'.json',x)
 # a script that is fetched later brings the texts that only it asks for, so the first visit does not carry them. The second part is how the keys begin that it puts together
-WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'cant-pass.js':(),'city.js':(),'keep.js':(),'paper.js':('paper.',),'priority.js':()}
+WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'cant-pass.js':(),'city.js':(),'keep.js':(),'paper.js':('paper.',),'priority.js':(),'question.js':()}
 def brought(script,starts):
     code=open(f'{PAGE}/{script}',encoding='utf8').read();others=''.join(x for f in os.listdir(f'{PAGE}/features') if script not in(x:=open(f'{PAGE}/features/{f}',encoding='utf8').read()))
     rest=page+others+''.join(x['html'] for x in about.values())+''.join(open(f'{PAGE}/{f}',encoding='utf8').read() for f in os.listdir(PAGE) if f.endswith('.js') and f!=script)
@@ -103,6 +103,7 @@ for n,x in entries.items():save(f'about-{n}.json',x)
 own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
 own|={k for k in T if k.startswith('health.') and k!='health.link'}       # these are only on the page /health
 own|={k for k in T if k.startswith('homes.') and k!='homes.link'}       # these are only on the page /homes
+own|={k for k in T if k.startswith('question.')}       # these come with question.js, or are in the files of build_question.py
 own|={k for k in T if k.startswith('worst.')}       # these are only on the pages /worst/<town>
 own|={k for k in T if k.startswith('duel.') and k!='duel.link'}       # these are only on the page /duel
 own|={k for k in T if k.startswith(('stops.','schools.')) and k not in('stops.link','schools.link')}       # these are only on the pages /stops and /schools

@@ -377,6 +377,7 @@ In every other town with sidewalk widths, `site/priority.js` works the same scor
 - The towns that `/schools` leaves out for their terms have no schools and health services in the report either.
 - Athens has a report for the open district and one for the whole municipality.
 - It gives no costs and never says that a sidewalk can be made wider.
+- Towns with a list of their worst streets also have a question that a councillor can hand in to the municipal council, to copy in the fold and printed in the report. `scripts/build_question.py` makes it from the town's headline and the first five streets of `/worst/<town>`, always for the whole town. It is Greek, with a translation on the English page, and nothing is sent.
 - `/<town>?report` opens the town with the report unfolded and its button in view, with `part=` and `lang=el` as in other links.
 - For planned widths, the report and "Narrowest planned streets" leave out pedestrian streets and steps, and the colours of the map count them. Both say so, with the figure of the colours.
 - The QR code leads to the town at the address in `data/site.json`, so `/<town>?part=&lang=` must keep its form.
