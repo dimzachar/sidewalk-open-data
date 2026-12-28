@@ -51,8 +51,8 @@
    "el": "<b>Οι αντιφάσεις μένουν άγνωστες.</b> Σε περίπου 105 χλμ. το επίπεδο δίνει πλάτη πεζοδρομίων και λέει επίσης ότι το πεζοδρόμιο δεν υπάρχει. Αυτά τα πεζοδρόμια μένουν άγνωστα. Έτσι το ποσοστό αφορά μόνο τους δρόμους με σαφή απάντηση."
   },
   "read.larissa_columns": {
-   "en": "<b>The source does not explain its columns.</b> The road and both sidewalks together were compared with the distance between the city blocks: 54% of the streets checked agree within 0.5 m. On 12 km they are exactly a standard layout from the municipality’s own list of planned streets, such as 6.5 m of road and two sidewalks of 1.75 m, so they may be the plan and not the street today. Impossible values, such as a sidewalk of 200 m, are left out and not corrected.",
-   "el": "<b>Η πηγή δεν εξηγεί τις στήλες της.</b> Το οδόστρωμα μαζί με τα δύο πεζοδρόμια συγκρίθηκε με την απόσταση ανάμεσα στα οικοδομικά τετράγωνα: το 54% των δρόμων που ελέγχθηκαν συμφωνεί με διαφορά έως 0,5 μ. Σε 12 χλμ. είναι ακριβώς μια τυπική διατομή από τον κατάλογο του ίδιου του δήμου για τους προβλεπόμενους δρόμους, όπως 6,5 μ. οδόστρωμα και δύο πεζοδρόμια των 1,75 μ., άρα μπορεί να είναι το σχέδιο και όχι ο δρόμος σήμερα. Αδύνατες τιμές, όπως πεζοδρόμιο 200 μ., παραλείπονται και δεν διορθώνονται."
+   "en": "<b>The source does not explain its columns.</b> The road and both sidewalks together were compared with the distance between the city blocks: 54% of the streets checked agree within 0.5 m. On 12 km they are exactly one of the standard layouts in the layer’s own list of width categories, such as 6.5 m of road and two sidewalks of 1.75 m. The list does not say what it is for, so these widths may be a plan and not the street today. Impossible values, such as a sidewalk of 200 m, are left out and not corrected.",
+   "el": "<b>Η πηγή δεν εξηγεί τις στήλες της.</b> Το οδόστρωμα μαζί με τα δύο πεζοδρόμια συγκρίθηκε με την απόσταση ανάμεσα στα οικοδομικά τετράγωνα: το 54% των δρόμων που ελέγχθηκαν συμφωνεί με διαφορά έως 0,5 μ. Σε 12 χλμ. είναι ακριβώς μία από τις τυπικές διατομές στον κατάλογο κατηγοριών πλάτους του ίδιου επιπέδου, όπως 6,5 μ. οδόστρωμα και δύο πεζοδρόμια των 1,75 μ. Ο κατάλογος δεν λέει τι αφορά, άρα αυτά τα πλάτη μπορεί να είναι σχέδιο και όχι ο δρόμος σήμερα. Αδύνατες τιμές, όπως πεζοδρόμιο 200 μ., παραλείπονται και δεν διορθώνονται."
   },
   "read.larissa_missing": {
    "en": "<b>Not on the map yet for Larissa:</b> the city plan, crossings and ramps.",
@@ -111,8 +111,8 @@
    "larissa-streets": {
     "from": "larissa",
     "method": {
-     "en": "Widths in metres typed into the municipality’s street layer. The layer does not say who measured them, when, or which sidewalk is on which side. On 12 km they equal a standard layout of a planned street, so they may not be the street today.",
-     "el": "Πλάτη σε μέτρα, καταχωρισμένα στο επίπεδο δρόμων του δήμου. Το επίπεδο δεν λέει ποιος τα μέτρησε, πότε, ούτε ποιο πεζοδρόμιο είναι σε ποια πλευρά. Σε 12 χλμ. είναι ίδια με μια τυπική διατομή προβλεπόμενου δρόμου, άρα μπορεί να μην είναι ο δρόμος σήμερα."
+     "en": "Widths in metres typed into the municipality’s street layer. The layer does not say who measured them, when, or which sidewalk is on which side. On 12 km they equal a standard layout from the layer's own list of width categories, so they may be a plan and not the street today.",
+     "el": "Πλάτη σε μέτρα, καταχωρισμένα στο επίπεδο δρόμων του δήμου. Το επίπεδο δεν λέει ποιος τα μέτρησε, πότε, ούτε ποιο πεζοδρόμιο είναι σε ποια πλευρά. Σε 12 χλμ. είναι ίδια με μια τυπική διατομή από τον κατάλογο κατηγοριών πλάτους του ίδιου επιπέδου, άρα μπορεί να είναι σχέδιο και όχι ο δρόμος σήμερα."
     }
    }
   }
