@@ -30,7 +30,7 @@
  "worst.embed.copy": {"en": "Copy the code", "el": "Αντιγραφή του κώδικα"},
  "worst.embed.by_hand": {"en": "The code is selected. Copy it from here.", "el": "Ο κώδικας είναι επιλεγμένος. Αντιγράψτε τον από εδώ."},
  "worst.unread": {"en": "A street that was not measured may be worse.", "el": "Ένας δρόμος που δεν μετρήθηκε μπορεί να είναι χειρότερος."},
- "worst.others": {"en": "The same list for other towns", "el": "Η ίδια λίστα για άλλες πόλεις"},
+ "worst.same": {"en": "The same list for other towns", "el": "Η ίδια λίστα για άλλες πόλεις"},
  "worst.how": {"en": "How the list is made", "el": "Πώς βγαίνει η λίστα"},
  "worst.sources": {"en": "Sources", "el": "Πηγές"},
  "worst.note.street": {"en": "The order follows the metres where neither side has a wide enough sidewalk, so long streets come first. Pedestrian streets and steps are left out.", "el": "Η σειρά βγαίνει από τα μέτρα όπου καμία πλευρά δεν έχει αρκετά φαρδύ πεζοδρόμιο, άρα προηγούνται οι μεγάλοι δρόμοι. Πεζόδρομοι και σκάλες δεν μετράνε."},
@@ -39,5 +39,6 @@
  "worst.note.who": {"en": "The list does not say who is responsible, or what has been built since the survey.", "el": "Η λίστα δεν λέει ποιος ευθύνεται ούτε τι έχει κατασκευαστεί μετά την αποτύπωση."},
  "worst.note.fix": {"en": "“Fix first” on the map has another order, because it also counts schools, health services and bus stops nearby.", "el": "Το «Πού πρώτα» στον χάρτη έχει άλλη σειρά, γιατί μετρά και τα κοντινά σχολεία, υπηρεσίες υγείας και στάσεις."},
  "worst.duel": {"en": "Is your street worse? Compare the two", "el": "Ο δικός σας δρόμος είναι χειρότερος; Συγκρίνετέ τους"},
+ "worst.others": {"en": "The lists and grades of other towns", "el": "Οι λίστες και οι βαθμοί άλλων πόλεων"},
  "worst.link": {"en": "The 10 worst streets to walk, with a picture to share", "el": "Οι 10 χειρότεροι δρόμοι για περπάτημα, με εικόνα για κοινοποίηση"}
 }
