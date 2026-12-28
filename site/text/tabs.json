@@ -1,0 +1,12 @@
+{
+ "tabs.schools.group": {"en": "Sidewalks at", "el": "Πεζοδρόμια σε"},
+ "tabs.schools": {"en": "Schools", "el": "Σχολεία"},
+ "tabs.health": {"en": "Hospitals", "el": "Νοσοκομεία"},
+ "tabs.stops": {"en": "Bus stops", "el": "Στάσεις"},
+ "tabs.homes.group": {"en": "Compare two places", "el": "Σύγκριση δύο σημείων"},
+ "tabs.homes": {"en": "Two homes", "el": "Δύο σπίτια"},
+ "tabs.duel": {"en": "Whose street is worse", "el": "Ποιος δρόμος είναι χειρότερος"},
+ "tabs.compare.group": {"en": "Compare towns", "el": "Σύγκριση πόλεων"},
+ "tabs.compare": {"en": "Grades of the towns", "el": "Βαθμοί των πόλεων"},
+ "tabs.space": {"en": "Share of the street", "el": "Μερίδιο του δρόμου"}
+}

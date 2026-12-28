@@ -80,7 +80,7 @@ dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:5px 12px;
 @media(max-width:680px){#maps:has(#greece:not([hidden])){height:82vh}#greece>p{gap:4px 14px;font-size:13px}}
 /* no town is open yet: only the search, the map of Greece and the links to the other pages */
 .start #msg~*:not(#g-town,#legal),.start #g-town>summary,.start #g-town>div>*:not(#g-pages),.start #greece-close,.start:has(#greece:not([hidden])) #town-map{display:none}
-.start aside{display:flex;flex-direction:column}.start :is(#ttl,#intro){order:-1}.start #g-town{order:2;margin-bottom:20px;border:0}.start #g-town>div{padding:0}.start #legal{order:3}.start #town{min-height:52px;border:2px solid var(--ink);font-size:18px}.start label[for=town]{font-size:18px}
+.start aside{display:flex;flex-direction:column}.start :is(#ttl,#intro){order:-1}.start #g-town{order:2;margin-bottom:20px;border:0}.start #g-town>div{padding:0}#g-pages>summary{gap:12px}.start #legal{order:3}.start #town{min-height:52px;border:2px solid var(--ink);font-size:18px}.start label[for=town]{font-size:18px}
 @media(max-width:680px){.start body{display:flex;flex-direction:column}.start aside{display:contents}.start :is(#x,aside>*){margin-inline:16px}.start #ttl{margin-top:20px}.start #near-private{margin-bottom:14px}.start #maps:has(#greece){order:1;position:relative;height:66vh;margin-bottom:16px}}
 /* finding a street */
 html:not(.start) #near-private:has(+#near-msg:empty){display:none}#near-private{margin:0 0 6px}.way{width:16px;border-top:5px solid var(--soft)}#town-list li[aria-selected=true] :is(.way,.spot-at){border-color:currentColor}.spot-at{width:12px;height:12px;margin:0 2px;border-radius:50%;border:3px solid var(--soft);flex:none}.at-place{white-space:normal;width:max-content;max-width:200px}
@@ -91,7 +91,7 @@ html:not(.start) #near-private:has(+#near-msg:empty){display:none}#near-private{
 main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12px 16px;background:var(--ink);color:var(--land)}#skip:not(:focus){clip-path:inset(50%)}:is(#card h3,#ttl):focus{outline:0}
 #map:focus-visible{outline-offset:-3px}#map:focus-visible::after{content:"";position:absolute;z-index:900;top:50%;left:50%;width:34px;height:34px;margin:-17px;border:3px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px var(--land),inset 0 0 0 2px var(--land);pointer-events:none}
 #map-help{display:none}#map:focus-visible~#map-help{display:block;position:absolute;z-index:1;top:10px;left:56px;right:10px;margin:0;padding:8px 12px;background:var(--land);border:1px solid var(--ink);border-radius:4px}
-#g-pages a{padding-block:3px}.group .group{border-width:0 0 1px}html:not(.start) .group .group>summary{min-height:44px;font-size:16px;text-decoration:underline}
+#g-pages a{display:block;font-weight:600;padding:11px 0}#g-pages a+a{border-top:1px solid var(--line)}.group .group{border-width:0 0 1px}html:not(.start) .group .group>summary{min-height:44px;font-size:16px;text-decoration:underline}
 /* the card of a street: the answer, and two groups */
 #fits{margin:4px 0 0}#card .group>summary{min-height:48px;font-size:16px;text-decoration:none}#card .group:first-of-type{margin-top:16px}#card{padding-bottom:0}#card .group:last-child{border-bottom:0}#card .rep{margin-top:4px}
 /* a tool that colours the map has its own key */
@@ -197,10 +197,12 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 <p class="s" data-t="misses.note"></p>
 </div></details>
 <details class="group" id="g-pages"><summary data-t="panel.pages"></summary><div>
-<p><span data-t="panel.narrow_at"></span> <a href="stops" data-t="stops.link"></a> · <a href="schools" data-t="schools.link"></a> · <a href="health" data-t="health.link"></a></p>
-<p><a href="compare" data-t="compare.link"></a> · <a href="homes" data-t="homes.link"></a> · <a href="duel" data-t="duel.link"></a> · <a href="space" data-t="space.link"></a></p>
-<p><a href="streets" data-t="list.link"></a> · <a href="news" data-t="news.link"></a></p>
-<p><a href="coverage" data-t="coverage.link"></a></p>
+<a href="schools" data-t="panel.places"></a>
+<a href="compare" data-t="panel.towns"></a>
+<a href="homes" data-t="panel.two"></a>
+<a href="streets" data-t="list.link"></a>
+<a href="coverage" data-t="coverage.link"></a>
+<a href="news" data-t="news.link"></a>
 </div></details>
 </div></details>
 <p id="legal"><a href="terms" data-t="legal.terms"></a> · <a href="privacy" data-t="legal.privacy"></a></p>

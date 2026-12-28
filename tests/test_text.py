@@ -81,7 +81,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('proper-sidewalk.',)      # test_proper_sidewalk.py looks after these
     starts += ('legal.',)      # test_legal.py looks after these
     starts += ('way.',)      # test_in_the_way.py and test_spots.py look after these
-    starts += ('worst.',)      # test_worst.py looks after these
+    starts += ('worst.', 'tabs.')      # test_worst.py and test_place_pick.py look after these
     starts += ('question.text.',)      # test_question.py looks after these
     starts += ('grades.',)      # test_grades.py looks after these
     titles |= {k for k in TEXT if k.startswith(('stops.', 'schools.'))}      # test_stops.py and test_schools.py look after these

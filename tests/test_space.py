@@ -78,5 +78,5 @@ def test_a_link_to_a_town_opens_it_and_its_words_can_be_copied(browser, site):
     page.click('#lang'); assert page.locator('h1:visible').text_content() == 'How much of the street is sidewalk?'
     context.close()
 
-def test_the_map_links_to_the_page():
-    assert 'href="space"' in (ROOT / '_site/index.html').read_text(encoding='utf8')
+def test_the_comparison_of_towns_links_to_the_page():
+    assert 'href="compare"' in (ROOT / '_site/index.html').read_text(encoding='utf8') and 'href="space"' in (ROOT / '_site/compare.html').read_text(encoding='utf8')

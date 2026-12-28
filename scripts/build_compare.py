@@ -13,7 +13,7 @@ A town that is ranked at the first limit also gets a grade from A to F: scripts/
 import html, json, re
 import build_grades, page_folds, town_files
 from address import SITE
-from page_folds import fold, folds
+from page_folds import fold, folds, tabs
 
 LIMITS, LEAST, HALF, MARGIN = (1.5, 1.0), 10, .5, 5
 AREAS = ('whole', 'centre')
@@ -114,7 +114,7 @@ def content(texts, towns, lists, reasons, given, lang, day, worst):
     link = lambda n: f'<a href="./#{n}">{esc(name(n))}</a>'
     today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
     ranked = {t['town'] for l in lists for t in l['towns']}
-    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p><p><b>{esc(G("lead"))}</b> {esc(build_grades.rule(texts, lang))}</p>']
+    out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p>{tabs("compare", texts, lang)}<h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p><p><b>{esc(G("lead"))}</b> {esc(build_grades.rule(texts, lang))}</p>']
     second, seen = '', set()
     for l in lists:
         limit, at = num(l['limit'], 1), f"{l['area']}-{num(l['limit'], 1).replace(',', '.')}"

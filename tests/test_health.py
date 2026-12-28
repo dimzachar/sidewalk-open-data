@@ -46,13 +46,13 @@ def test_the_page_has_every_town_and_place_in_both_languages():
     assert not re.search('accessible|προσβάσιμ', PAGE) and '/health"' in PAGE and 'href="health"' in (ROOT / '_site/schools.html').read_text(encoding='utf8')
     script = ''.join((ROOT / f'scripts/{n}.py').read_text(encoding='utf8') for n in ('build_schools', 'build_health'))
     for k in TEXT:
-        if k.startswith('health.') and k != 'health.link': assert k.removeprefix('health.') in script or f"'{k.split('.')[-1]}'" in script, k
+        if k.startswith('health.'): assert k.removeprefix('health.') in script or f"'{k.split('.')[-1]}'" in script, k
 
 @pytest.mark.parametrize('locale, lang, width', [('en-GB', 'en', 1280), ('el-GR', 'el', 390)])
 def test_visitors_reach_it_from_the_map_and_open_a_street(visit, locale, lang, width):
     page = visit(locale=locale, width=width)
-    page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="health.link"]'); page.wait_for_selector('main:visible h1')
-    assert page.inner_text('main:visible h1') == TEXT['health.title'][lang] and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="panel.places"]'); page.click('main:visible .tabs a[href$="health"]'); page.wait_for_url('**/health'); page.wait_for_selector('main:visible h1')
+    assert page.inner_text('main:visible h1') == TEXT['health.heading'][lang] and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('main:visible details[data-town="athens"] > summary'); link = page.locator('main:visible details[data-town="athens"] li a').first; name = link.inner_text()
     link.click(); page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=name)
     assert page.get_attribute('#town', 'data-town') == 'athens' and page.problems == []

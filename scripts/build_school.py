@@ -269,7 +269,7 @@ def build(data, page, out, preview, kind=SCHOOL):
     addresses(out, texts, told, P.palette(page), preview, kind)
     own_words = words(texts, kind); said = {k: v for k, v in own_words.items() if not k.startswith('note.')} | {k: texts[f'ask-town.{k}'] for k in SHARED}
     said |= {'unnamed': texts[f'{kind.whole}.unnamed'], 'undated': texts['stops.undated'], 'send': texts['sharing.send'], 'save': texts['sharing.save'], 'failed': texts['sharing.failed'], 'not_sent': texts['sharing.not_sent']}
-    known = json.dumps({'page': kind.name, 'near': NEAR, 'towns': names, 'text': said}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    known = json.dumps({'page': kind.name, 'whole': kind.whole, 'near': NEAR, 'towns': names, 'text': said}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(\w+):(light-dark\([^)]*\))', f.read()))
     with open(f'{page}/school.html', encoding='utf8') as f: template = page_folds.into(f.read())
     esc = html.escape; title, lead = (own_words[k]['el'].replace('{near}', str(NEAR)) for k in ('title', 'lead'))

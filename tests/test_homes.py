@@ -71,7 +71,7 @@ def test_in_greek_on_a_small_phone_and_for_the_checker(visit, path, locale, sche
     page.click('#lang'); page.locator('main[lang=en]:visible .row').first.wait_for(); assert page.url.split('#')[1] == there and 'cannot be compared' in page.inner_text('main:visible .say') and not page.problems
 
 def test_the_example_and_the_link_from_the_map(visit):
-    page = visit(); page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="homes.link"]'); page.locator('#example-en a').click()
+    page = visit(); page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="panel.two"]'); page.locator('#example-en a').click()
     page.locator('.row').first.wait_for(); assert shares(page) == [26, 58] or None not in shares(page); assert page.locator('#example-en').is_hidden() and not page.problems
 
 def test_widths_and_openstreetmap_stay_in_files_of_their_own():

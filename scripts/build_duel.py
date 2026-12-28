@@ -14,7 +14,7 @@ import functools, hashlib, html, json, os, re
 from PIL import Image, ImageDraw
 import build_homes, build_town_pictures as B, kept_pictures, page_folds, town_files
 from address import SITE
-from page_folds import fold, folds
+from page_folds import fold, folds, tabs
 
 NONE, SHARES = 95, (100, 90, 80, 70, 60, 50)      # percent, the highest first
 MARGIN = 5      # points that are no difference, as MARGIN in site/duel.js
@@ -107,8 +107,8 @@ def content(texts, lang, shown):
     esc = html.escape; T = lambda key: esc(texts[f'duel.{key}'][lang].replace('{n}', str(MARGIN)))
     notes = ''.join(f'<li>{T("note." + k)}</li>' for k in ('rounds', 'limit', 'unknown', 'fair', 'area', 'clear', 'link'))
     look = f'<p class="intro"><a href="{esc(shown)}">{T("example")}</a></p>' if shown else ''
-    return (f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p><h1>{T("title")}</h1><p class="intro">{T("lead")}</p><div class="tool"></div>{look}<noscript><p>{T("script")}</p></noscript>'
-            + folds(fold(T('how'), f'<ul>{notes}</ul>')) + f'<p class="s"><a href="homes">{esc(texts["homes.link"][lang])}</a> · <a href="compare">{esc(texts["compare.link"][lang])}</a></p>')
+    return (f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p>{tabs("duel", texts, lang)}<h1>{T("title")}</h1><p class="intro">{T("lead")}</p><div class="tool"></div>{look}<noscript><p>{T("script")}</p></noscript>'
+            + folds(fold(T('how'), f'<ul>{notes}</ul>')))
 
 def build(data, page, out, known, preview):
     """known: what build_homes.py knows about each town. preview: the function of build_site.py that writes what apps read."""

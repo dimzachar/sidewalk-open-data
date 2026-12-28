@@ -72,15 +72,15 @@ def test_a_school_has_its_picture_and_a_letter_with_the_same_figures(visit, loca
 def test_a_parent_chooses_the_school_and_sends_the_picture(visit):
     page = visit(390, 844, town='', locale='el-GR'); page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
     page.add_init_script("window.sent = []; navigator.canShare = d => d.files[0].size > 10000; navigator.share = async d => { sent.push([d.files[0].name, d.text]) }")
-    page.goto(page.site + 'schools'); page.click('main:visible a[href$="/school"], main:visible a[href="./school"]'); page.locator('main:visible #town').wait_for(); page.select_option('main:visible #town', 'rafina')
-    x = next(s for s in KNOWN['rafina']['places'] if s['streets']); value = f"{x['at'][0]},{x['at'][1]}"; path = value.replace(',', '-'); page.locator(f'main:visible #place option[value="{value}"]').wait_for(state='attached'); page.select_option('main:visible #place', value)
+    page.goto(page.site + 'schools'); page.select_option('main:visible #town-el', 'rafina')
+    x = next(s for s in KNOWN['rafina']['places'] if s['streets']); value = f"{x['at'][0]},{x['at'][1]}"; path = value.replace(',', '-'); page.locator(f'main:visible #place-el option[value="{value}"]').wait_for(state='attached'); page.select_option('main:visible #place-el', value)
     page.locator('.pic img').wait_for(); page.click('.send'); (name, text), = page.evaluate('sent'); assert name.endswith('.png') and str(x['metres'][0]) in text and text.endswith(f'/school/rafina/{path}')
     page.click('.link'); page.wait_for_function("document.querySelector('.said').textContent"); assert page.evaluate('navigator.clipboard.readText()').endswith(f'/school/rafina/{path}')
-    page.go_back(); page.wait_for_function("!document.querySelector('.pic')"); assert not page.problems
+    page.go_back(); page.wait_for_url('**/schools'); assert not page.problems
 
 @pytest.mark.parametrize('whole, one', [('schools', 'school'), ('health', 'hospital'), ('stops', 'stop')])
 def test_who_comes_from_the_greek_list_stays_in_greek(visit, whole, one):
-    page = visit(390, 844, town='', locale='en-GB'); page.goto(f'{page.site}el/{whole}'); page.get_by_role('link', name=TEXT[f'{whole}.ask_any']['el']).click(); page.wait_for_url(f'**/{one}')
+    page = visit(390, 844, town='', locale='en-GB'); page.goto(f'{page.site}el/{whole}'); page.select_option('#town-el', 'chania'); page.wait_for_function("!document.querySelector('#place-el').disabled"); page.select_option('#place-el', index=1); page.wait_for_url(f'**/{one}*/**'); page.locator('main:visible .found p').first.wait_for()
     assert page.locator('main:visible').get_attribute('lang') == 'el'
     page.click('#lang'); page.reload(); assert page.locator('main:visible').get_attribute('lang') == 'en'      # what the visitor chose wins
     assert not page.problems
@@ -98,7 +98,7 @@ def test_nothing_is_said_about_zero_metres_and_all_is_not_called_a_part(visit):
 
 def test_a_link_to_nowhere_asks_for_the_school(visit):
     page = visit(town=''); page.goto(page.site + 'school#athens/37.0,23.0'); page.wait_for_function("t => document.querySelector('main:not([hidden]) [role=status]')?.textContent === t", arg=TEXT['school.missing']['en'])
-    page.goto('about:blank'); page.goto(page.site + 'school#nowhere/1,2'); page.locator('main:visible #town').wait_for(); assert not page.problems
+    page.goto('about:blank'); page.goto(page.site + 'school#nowhere/1,2'); page.wait_for_url('**/schools'); assert not page.problems
 
 def test_the_list_and_a_school_found_on_the_map_lead_there(visit):
     page = visit(390, 844, locale='el-GR', town=''); page.goto(page.site + 'schools'); fold = page.locator('main:visible details[data-town="athens"]'); fold.locator('summary').click(); fold.locator('a', has_text=TEXT['schools.ask']['el']).first.click(); page.locator('.pic img').wait_for()
@@ -152,6 +152,6 @@ def test_only_schools_with_something_to_send_are_linked_from_the_map():
     assert len(linked) > 300 and linked <= {(town, *s['at']) for town, t in KNOWN.items() for s in t['places'] if s['streets']}
 
 def test_every_text_of_the_page_is_used():
-    code = (ROOT / 'site/school.js').read_text(encoding='utf8') + (ROOT / 'scripts/build_school.py').read_text(encoding='utf8')
+    code = ''.join((ROOT / f'site/{n}.js').read_text(encoding='utf8') for n in ('school', 'place-names')) + (ROOT / 'scripts/build_school.py').read_text(encoding='utf8')
     for k in TEXT:
         if k.startswith('school.'): assert any(f'{q}{v}{q}' in code for q in '\'"' for v in (k, k[7:], k.split('.')[-1])) or k.split('.')[-1] in B.STATES, k

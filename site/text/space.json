@@ -1,5 +1,4 @@
 {
- "space.link": {"en": "How much of the street is sidewalk", "el": "Πόσο από τον δρόμο είναι πεζοδρόμιο"},
  "space.title": {"en": "How much of the street is sidewalk?", "el": "Πόσο από τον δρόμο είναι πεζοδρόμιο;"},
  "space.lead": {"en": "How the width of a street is shared between the road and its two sidewalks, in the towns where all three were measured in metres.", "el": "Πώς μοιράζεται το πλάτος ενός δρόμου ανάμεσα στο οδόστρωμα και τα δύο πεζοδρόμια, στις πόλεις όπου και τα τρία μετρήθηκαν σε μέτρα."},
  "space.order": {"en": "This is not a ranking. The towns were measured in different ways and on different kinds of streets, so they are in alphabetical order, and a higher figure does not prove that a town gives more space to people on foot.", "el": "Αυτή δεν είναι κατάταξη. Οι πόλεις μετρήθηκαν με διαφορετικούς τρόπους και σε διαφορετικά είδη δρόμων. Γι’ αυτό είναι σε αλφαβητική σειρά, και ένα μεγαλύτερο ποσοστό δεν αποδεικνύει ότι μια πόλη δίνει περισσότερο χώρο στους πεζούς."},

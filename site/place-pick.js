@@ -1,0 +1,25 @@
+/* The choice on top of /schools, /health and /stops: a town, then one of its schools, health services or stops. It opens the page of that one, with its picture and letter (school.js).
+   scripts/build_school.py writes the towns and the texts, and /school/<town>.json. Nothing is sent or stored. tests/test_place_pick.py and tests/test_choice.py */
+import { chosen } from './choice.js';
+import { placeChoices, townChoices, words } from './place-names.js';
+const boxes = document.querySelectorAll('.choose'), { of: own, from } = boxes[0].dataset, files = {};
+const load = at => (files[at] ||= arrived(at, () => fetch(at).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })).catch(e => { delete files[at]; throw e; }));
+for (const box of boxes) {
+  const l = box.closest('main').lang, [town, place] = box.querySelectorAll('select'), said = box.querySelector('[role=status]');
+  const start = async () => {
+    const { towns, text } = await load(from), W = words(text)(l), failed = e => { console.error(e); said.textContent = W('not_loaded'); }, enter = () => { said.textContent = W('enter'); };
+    town.innerHTML = townChoices(W, l, towns); town.disabled = false;
+    chosen(town, async () => {
+      const wanted = town.value; place.disabled = true; said.textContent = ''; if (!wanted) return;
+      try {
+        const { places } = await load(`/${own}/${wanted}.json`);
+        if (wanted === town.value) { place.innerHTML = placeChoices(W, l, places); place.disabled = false; place.focus(); }
+      } catch (e) { failed(e); town.value = ''; }
+    }, enter);
+    chosen(place, () => { if (place.value) location.href = `/${own}#${town.value}/${place.value}`; }, enter);
+  };
+  // without the texts there is nothing to choose from: it is asked for again when the connection is back
+  start().catch(e => { console.error(e); addEventListener('online', () => start().catch(console.error), { once: true }); });
+}
+// a browser that goes back may still show the choice: the same one can be chosen again
+addEventListener('pageshow', e => { if (e.persisted) for (const s of document.querySelectorAll('.choose select[id^=place]')) s.value = ''; });
