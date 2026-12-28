@@ -18,7 +18,9 @@ read = lambda path: json.loads((SITE / path).read_text(encoding='utf8'))
 def opened(visit, *size, **more):
     page = ready(visit(*size, **more)); page.click('#sum > summary'); return page
 
-def test_only_towns_with_a_list_have_a_question(): assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == LISTS
+PROMISED = sorted(f.stem for f in (ROOT / 'data/promised').glob('*.json'))      # a plan promised wider sidewalks there, and tests/test_promised.py reads their question
+
+def test_only_towns_with_a_list_or_a_promise_have_a_question(): assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED})
 
 @pytest.mark.parametrize('town', LISTS)
 def test_it_says_what_the_picture_and_the_list_say(town):
@@ -46,7 +48,7 @@ def test_it_follows_the_town_and_the_language(visit):
     choose(page, 'heraklion'); page.wait_for_function("document.getElementById('town').dataset.town === 'heraklion'"); page.wait_for_load_state('networkidle')
     assert page.locator('#sum-ask').inner_html() == '' and not page.problems
 
-@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('kos', 'en-GB')])
+@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB')])
 def test_the_report_prints_the_same_text(visit, town, locale):
     page = ready(visit(town=town, locale=locale)); report(page); want = read(f"{town.split('-')[0]}-question.json").get(locale[:2])
     if want: assert [flat(p) for p in section(page, 'question').locator('.un p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != len(want) - 2]      # the report has the sources at its end

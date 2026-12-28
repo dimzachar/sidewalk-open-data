@@ -9,6 +9,8 @@
    - Where the source also rates the sidewalks, or counts trees and vehicles parked illegally ("state" in data/towns/<town>.json), the text says so, for the whole street and for
      its worst parts, and what that count leaves open. A street where a sidewalk is not in good condition or such vehicles stood gets a text also where every sidewalk is wide.
    - It names the source, its date or that it has none, and says when the widths were worked out from a drawing.
+   - Where a plan promised this street a wider sidewalk and it is still too narrow (site/features/promised.js), the text says so, with the page of the plan and what was said since.
+     scripts/build_promised.py writes that part.
    - From 10 presses on it also says how often "I can't pass here" was pressed for the street, and what that number is (site/cant-pass.js).
    - It is in Greek, because the municipality reads it. The English page has a translation.
    - Once the text is copied or opened, a link for the neighbours is offered, because several letters weigh more than one.
@@ -109,7 +111,7 @@ function place(l, { from: a, to: b }) {
   return a && b ? t('ask-town.between_streets', { a, b }) : a || b ? t('ask-town.near', { a: a || b }) : t('ask-town.part');
 }
 
-function letter(l, { p, part, parts, hinders, told, sources, url, tight, pressed }) {
+function letter(l, { p, part, parts, hinders, told, sources, url, tight, pressed, promise }) {
   const { t, width } = words(l), bad = c => c && tight(c), unit = l === 'el' ? 'μ.' : 'm';
   const sum = test => Math.round(parts.reduce((s, o) => s + (o.pair || (o.sides || []).filter(x => !x[2]).map(x => x[1])).filter(test).length * o.m, 0));
   const town = t('area.' + p.settlement), street = p.street_name;
@@ -126,6 +128,7 @@ function letter(l, { p, part, parts, hinders, told, sources, url, tight, pressed
     ...origin(l, parts.flatMap(o => o.on.map(s => s.p)).filter(o => !unknown(o)), p.settlement, sources), '',
     ...obstacles(l, hinders, p.settlement, sources),
     ...state(l, told, p.settlement),
+    ...(promise ? [promise[l], ''] : []),
     t('ask-town.map', { url }), '',
     t('ask-town.ask'), '', t('ask-town.bye'),
   ];
@@ -167,7 +170,9 @@ export default {
     const gaps = parts.some(unread), hinders = marked(p, rows, app), told = noted(p, rows, app);
     if (!known && !gaps && !hinders.length && !told) { box.innerHTML = `<div class="un">${T('ask-town.nothing')}</div>`; return; }
     const { sources, undated } = await get('published_widths.json'), letters = known ? letter : doubt;
-    const about = { p, part, parts, hinders, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { subject, body } = letters('el', about);
+    // the feature names its towns, so only these are asked for a file
+    const promise = TOWNS[p.settlement].only?.includes('promised') && (await get(`${TOWNS[p.settlement].file}-promised.json`)).streets.find(s => s.name === p.street_name)?.letter;
+    const about = { p, promise, part, parts, hinders, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { subject, body } = letters('el', about);
     const to = (await get('letter-to.json').catch(() => ({})))[p.settlement] || {}, where = to.email ? 'ask-town.to' : to.page ? 'ask-town.page' : 'ask-town.no_address'; // the letter is of use without it too
     box.innerHTML = `<p>${T('ask-town.intro')}${known ? '' : ` ${T(gaps ? 'ask-town.own_words' : 'ask-town.own_words_marked')}`}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: esc(to.seen?.split('-').reverse().join('/')) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
       <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button>${where === 'ask-town.page' ? '' : `<a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a>`}</div><p id="ask-msg" class="s" role="status"></p><div id="ask-more" style="margin-top:12px" hidden><p>${T('ask-town.more')}</p><button id="ask-neighbour">${T('ask-town.neighbour')}</button><p class="s" role="status"></p></div>

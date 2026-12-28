@@ -59,7 +59,7 @@ for town,t in towns.items():
         for name,rows in city_lists.build(F).items():save(f"{t['file']}-city-{name}.json",rows)      # the lists of problems for all districts together
         if 'places' in t:save(f"{t['file']}-city-fix.json",city_lists.fix(F,{**near,'places':build_health.without_practices(near['places'])}))
     if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
-    if W:=build_promised.build(DATA,town):save(t['file']+'-promised.json',W)      # the sidewalks that a plan promised, for the list of those that were not built
+    if W:=build_promised.build(DATA,PAGE,town):save(t['file']+'-promised.json',W)      # the sidewalks that a plan promised, for the list of those that were not built
     if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
 search.save(OUT)
