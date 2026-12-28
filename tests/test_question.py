@@ -5,6 +5,7 @@ import pytest
 import town_files
 from conftest import choose
 from address import SITE as ADDRESS
+from test_cant_pass import built, numbers
 from test_map import english, ready
 from test_report import flat, report, section
 
@@ -50,3 +51,9 @@ def test_the_report_prints_the_same_text(visit, town, locale):
     if want: assert [flat(p) for p in section(page, 'question').locator('p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != 4]      # the report has the sources at its end
     else: assert section(page, 'question').count() == 0
     assert not page.problems
+
+@pytest.mark.parametrize('town, button', [('athens-7', '#sum-print'), ('athens-1', '#sum-all')])      # the longest reports there are
+def test_with_presses_too_the_report_still_fits_on_four_pages(visit, town, button):
+    page = visit(town=town, locale='el-GR'); here = {p['street_name'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'] if str((p := f['properties'])['district']) == town[-1]}
+    numbers(page, *([n, '', 100 - i, '2026-12-27'] for i, n in enumerate([n for n, split in built('names/athens').items() if not split and n in here][:7]))); page.reload()
+    assert len(report(page, button)) <= 4 and section(page, 'cant-pass').locator('tbody tr').count() == 5 and section(page, 'question').count() == 1 and not page.problems
