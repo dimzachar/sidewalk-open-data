@@ -44,6 +44,11 @@ def test_the_shares_are_those_of_the_surveys_own_files():
             for k in kinds(p, d): km[k] += p['length_m']
     for k, share in (('poles', .464), ('damage', .396), ('trees', .284), ('levels', .227), ('utility_boxes', .135)): assert abs(km[k] / read - share) < .1, k
 
+def test_the_names_say_no_less_than_the_legend_of_the_survey():
+    """Its A_2109 is also bollards, its A_21014 only the lack of a suitable ramp, and its A_2112 every stop of public transport."""
+    for k, words in {'poles': ('bollards', 'κολωνάκια'), 'levels': ('suitable ramp', 'κατάλληλη ράμπα'), 'stops': ('public transport', 'ΜΜΜ')}.items():
+        for lang, word in zip(('en', 'el'), words): assert word in TEXT[f'way.{k}.athens'][lang]
+
 @pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
 def test_the_card_names_it_for_each_side_with_what_is_not_known(visit, lang, locale):
     page = visit(390, 844, town='athens-1', locale=locale); ready(page, False)
