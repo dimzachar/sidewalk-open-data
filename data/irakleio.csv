@@ -1,323 +1,323 @@
-﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_page,survey_road_width_m,survey_sidewalk_left_min_m,survey_sidewalk_left_max_m,survey_sidewalk_right_min_m,survey_sidewalk_right_max_m,survey_sidewalk_narrower_m,survey_sidewalk_wider_m,clear_passage_m,osm_last_edit,best_evidence,confidence
-ira-41-1,irakleio,1356301171,Αμαρουσίου,secondary,53.8,south-west,north-east,2019-12,41,9.8,0.0,0.0,0.0,0.0,,,,2025-02-03,survey,medium
-ira-41-4,irakleio,866714373,Αμαρουσίου,secondary,29.1,south-west,north-east,2019-12,41,7.4,,,,,1.5,1.7,,2026-01-08,survey,medium
-ira-41-5,irakleio,866714373,Αμαρουσίου,secondary,36.9,south-west,north-east,2019-12,41,7.4,,,,,,,,2026-01-08,survey,medium
-ira-41-6,irakleio,866714373,Αμαρουσίου,secondary,254.6,south-west,north-east,2019-12,41,7.2,2.2,2.2,2.2,2.2,,,,2026-01-08,survey,medium
-ira-41-9,irakleio,1461681000,Αμαρουσίου,secondary,79.9,south,north,2019-12,41,6.0,,,,,2.2,2.8,,2025-12-26,survey,medium
-ira-41-10,irakleio,1025115162,Αμαρουσίου,secondary,179.1,south-west,north-east,2019-12,41,6.4,,,,,1.5,2.7,,2025-02-03,survey,medium
-ira-41-15,irakleio,754551057,Ηρακλείου,secondary,33.0,south-east,north-west,2019-12,41,7.8,,,,,1.5,3.2,,2026-04-21,survey,medium
-ira-41-16,irakleio,754551057,Ηρακλείου,secondary,39.3,south-east,north-west,2019-12,41,7.3,1.0,1.0,1.0,1.0,,,,2026-04-21,survey,medium
-ira-41-17,irakleio,1029687645,Ηρακλείου,secondary,107.3,east,west,2019-12,41,6.0,,,,,1.2,2.2,,2022-02-09,survey,medium
-ira-41-18,irakleio,776850131,Ηρακλείου,secondary,19.1,south-east,north-west,2019-12,41,7.8,,,,,1.5,2.0,,2020-02-27,survey,medium
-ira-41-19,irakleio,730921730,Ηρακλείου,secondary,53.3,south-east,north-west,2019-12,41,7.9,,,,,1.0,2.0,,2024-05-10,survey,medium
-ira-41-20,irakleio,730921730,Ηρακλείου,secondary,53.5,south-east,north-west,2019-12,41,8.6,,,,,1.0,2.0,,2024-05-10,survey,medium
-ira-41-21,irakleio,730921730,Ηρακλείου,secondary,48.8,south-east,north-west,2019-12,41,10.0,,,,,1.0,2.0,,2024-05-10,survey,medium
-ira-41-23,irakleio,730892011,Πλαπούτα,secondary,38.2,east,west,2019-12,41,6.0,,,,,1.7,2.2,,2024-11-20,survey,medium
-ira-41-24,irakleio,552388733,Πλαπούτα,secondary,63.7,north-east,south-west,2019-12,41,6.0,,,,,1.7,2.0,,2026-04-21,survey,medium
-ira-41-25,irakleio,552388733,Πλαπούτα,secondary,55.9,north-east,south-west,2019-12,41,6.0,,,,,1.9,2.2,,2026-04-21,survey,medium
-ira-41-26,irakleio,552388733,Πλαπούτα,secondary,22.9,north-east,south-west,2019-12,41,11.5,,,,,1.9,2.5,,2026-04-21,survey,medium
-ira-41-27,irakleio,361401949,Πλαπούτα,secondary,76.5,north-east,south-west,2019-12,41,,,,,,2.2,2.5,,2025-02-03,survey,medium
-ira-41-28,irakleio,361401949,Πλαπούτα,secondary,66.3,north-east,south-west,2019-12,41,,,,,,1.4,2.0,,2025-02-03,survey,medium
-ira-42-29,irakleio,361401949,Πλαπούτα,secondary,54.0,north-east,south-west,2019-12,42,,,,,,1.7,7.5,,2025-02-03,survey,medium
-ira-42-33,irakleio,730892010,Πλαπούτα,secondary,85.3,north-east,south-west,2019-12,42,,,,,,2.2,2.5,,2025-02-03,survey,medium
-ira-42-34,irakleio,361401943,Πλαπούτα,secondary,72.8,north-east,south-west,2019-12,42,,,,,,2.1,2.6,,2025-02-03,survey,medium
-ira-42-35,irakleio,361401946,Πλαπούτα,secondary,47.6,north-east,south-west,2019-12,42,,,,,,2.1,2.5,,2025-02-03,survey,medium
-ira-42-36,irakleio,361401946,Πλαπούτα,secondary,37.6,north-east,south-west,2019-12,42,,,,,,2.2,7.4,,2025-02-03,survey,medium
-ira-42-37,irakleio,230142007,Πλαπούτα,secondary,30.9,north-east,south-west,2019-12,42,,,,,,2.2,7.1,,2025-02-03,survey,medium
-ira-42-40,irakleio,361401950,Πλαπούτα,secondary,13.4,north-east,south-west,2019-12,42,14.5,,,,,6.1,8.9,,2025-02-03,survey,medium
-ira-42-43,irakleio,230142007,Πλαπούτα,secondary,56.7,north-east,south-west,2019-12,42,,,,,,2.5,2.9,,2025-02-03,survey,medium
-ira-42-53,irakleio,83127568,25ης Μαρτίου,residential,47.8,south-east,north-west,2019-12,42,6.1,0.0,0.0,0.0,0.0,,,,2022-03-12,survey,medium
-ira-42-54,irakleio,83127568,25ης Μαρτίου,residential,149.6,south-east,north-west,2019-12,42,6.1,,,,,0.0,1.0,,2022-03-12,survey,medium
-ira-43-55,irakleio,83127568,25ης Μαρτίου,residential,143.9,south-east,north-west,2019-12,43,6.1,,,,,0.7,2.7,,2022-03-12,survey,medium
-ira-43-58,irakleio,83127568,25ης Μαρτίου,residential,61.3,south-east,north-west,2019-12,43,5.7,2.7,2.7,2.7,2.7,,,,2022-03-12,survey,medium
-ira-43-59,irakleio,83127568,25ης Μαρτίου,residential,125.1,south-east,north-west,2019-12,43,7.0,1.5,1.5,1.5,1.5,,,,2022-03-12,survey,medium
-ira-43-60,irakleio,223994766,Ελληνικής Παιδείας,residential,193.4,east,west,2019-12,43,8.5,0.0,0.0,0.0,0.0,,,,2022-06-29,survey,medium
-ira-43-61,irakleio,42865634,Πρασίνου Λόφου,residential,234.1,south-east,north-west,2019-12,43,8.7,0.0,0.0,0.0,0.0,,,,2022-06-29,survey,medium
-ira-43-62,irakleio,583812687,Πρασίνου Λόφου,residential,44.8,south-east,north-west,2019-12,43,6.5,,,,,0.0,1.9,,2022-03-12,survey,medium
-ira-43-63,irakleio,583812687,Πρασίνου Λόφου,residential,137.5,east,west,2019-12,43,6.6,,,,,1.5,1.9,,2022-03-12,survey,medium
-ira-43-66,irakleio,583812687,Πρασίνου Λόφου,residential,66.0,south-east,north-west,2019-12,43,6.8,,,,,,,,2022-03-12,survey,medium
-ira-43-67,irakleio,730892007,Πρασίνου Λόφου,tertiary,72.9,south-east,north-west,2019-12,43,6.6,,,,,1.0,2.0,,2019-10-02,survey,medium
-ira-43-68,irakleio,730892007,Πρασίνου Λόφου,tertiary,14.3,south-east,north-west,2019-12,43,6.8,,,,,1.0,2.0,,2019-10-02,survey,medium
-ira-43-69,irakleio,361401955,Πρασίνου Λόφου,tertiary,47.7,south-east,north-west,2019-12,43,7.4,,,,,1.0,2.1,,2024-12-14,survey,medium
-ira-43-70,irakleio,361401955,Πρασίνου Λόφου,tertiary,9.8,south-east,north-west,2019-12,43,7.4,,,,,1.0,2.1,,2024-12-14,survey,medium
-ira-43-71,irakleio,361401955,Πρασίνου Λόφου,tertiary,50.7,south-east,north-west,2019-12,43,7.7,,,,,1.6,1.7,,2024-12-14,survey,medium
-ira-43-72,irakleio,361401955,Πρασίνου Λόφου,tertiary,34.8,south-east,north-west,2019-12,43,8.5,,,,,1.2,1.9,,2024-12-14,survey,medium
-ira-43-74,irakleio,479393623,Πρασίνου Λόφου,tertiary,47.7,south-east,north-west,2019-12,43,7.6,,,,,1.7,2.6,,2026-07-04,survey,medium
-ira-43-75,irakleio,479393623,Πρασίνου Λόφου,tertiary,47.8,south-east,north-west,2019-12,43,6.6,,,,,1.3,1.5,,2026-07-04,survey,medium
-ira-43-76,irakleio,1501793044,Πρασίνου Λόφου,tertiary,46.9,south-east,north-west,2019-12,43,8.7,,,,,1.8,2.3,,2026-07-13,survey,medium
-ira-43-77,irakleio,1501793044,Πρασίνου Λόφου,tertiary,22.9,south-east,north-west,2019-12,43,8.3,,,,,1.2,1.7,,2026-07-13,survey,medium
-ira-43-78,irakleio,545637245,Πρασίνου Λόφου,tertiary,60.6,south-east,north-west,2019-12,43,8.0,,,,,1.5,2.5,,2026-07-13,survey,medium
-ira-43-79,irakleio,730892006,Πρασίνου Λόφου,tertiary,51.7,south-east,north-west,2019-12,43,5.8,,,,,2.0,2.3,,2026-07-13,survey,medium
-ira-43-80,irakleio,730921732,Πρασίνου Λόφου,tertiary,74.8,south-east,north-west,2019-12,43,6.1,,,,,1.4,2.0,,2026-07-13,survey,medium
-ira-43-81,irakleio,545656060,Πρασίνου Λόφου,tertiary,82.2,south-east,north-west,2019-12,43,5.7,,,,,1.8,2.0,,2026-07-13,survey,medium
-ira-44-82,irakleio,545656060,Πρασίνου Λόφου,tertiary,33.2,south-east,north-west,2019-12,44,6.1,,,,,1.5,2.0,,2026-07-13,survey,medium
-ira-44-83,irakleio,545656060,Πρασίνου Λόφου,tertiary,152.6,south-east,north-west,2019-12,44,6.7,,,,,1.5,2.5,,2026-07-13,survey,medium
-ira-44-84,irakleio,1535196915,Πρασίνου Λόφου,tertiary,67.0,south-east,north-west,2019-12,44,6.4,,,,,1.3,1.4,,2026-07-04,survey,medium
-ira-44-85,irakleio,1537911986,Πρασίνου Λόφου,tertiary,77.7,south-east,north-west,2019-12,44,6.4,,,,,1.7,3.3,,2026-07-13,survey,medium
-ira-44-86,irakleio,414167209,Πρασίνου Λόφου,tertiary,101.9,south-east,north-west,2019-12,44,6.5,,,,,2.0,3.0,,2026-07-13,survey,medium
-ira-44-87,irakleio,1502256343,Ηλέκτρας Αποστόλου,residential,12.0,south-west,north-east,2019-12,44,8.3,,,,,2.7,6.2,,2026-07-13,survey,medium
-ira-44-88,irakleio,374872879,Ηλέκτρας Αποστόλου,residential,126.4,south-west,north-east,2019-12,44,5.5,,,,,1.7,2.3,,2026-07-13,survey,medium
-ira-44-89,irakleio,414167207,Ηλέκτρας Αποστόλου,residential,71.4,south-west,north-east,2019-12,44,5.5,,,,,1.7,2.2,,2026-07-13,survey,medium
-ira-44-93,irakleio,545655231,Χρυσανθέμων,residential,91.7,north,south,2019-12,44,7.1,1.0,1.0,1.0,1.0,,,,2026-07-13,survey,medium
-ira-44-94,irakleio,32325560,Χρυσανθέμων,residential,124.5,north-east,south-west,2019-12,44,7.1,,,,,1.0,1.7,,2026-07-13,survey,medium
-ira-44-95,irakleio,32325560,Χρυσανθέμων,residential,51.4,north-east,south-west,2019-12,44,7.2,,,,,0.5,1.8,,2026-07-13,survey,medium
-ira-44-96,irakleio,192512038,Χρυσανθέμων,residential,70.2,north-east,south-west,2019-12,44,6.5,,,,,1.2,1.7,,2020-03-02,survey,medium
-ira-44-97,irakleio,192512038,Χρυσανθέμων,residential,80.9,north-east,south-west,2019-12,44,6.5,,,,,1.4,2.2,,2020-03-02,survey,medium
-ira-44-98,irakleio,192512038,Χρυσανθέμων,residential,58.8,north-east,south-west,2019-12,44,6.0,,,,,1.7,2.0,,2020-03-02,survey,medium
-ira-44-99,irakleio,192512038,Χρυσανθέμων,residential,62.1,north-east,south-west,2019-12,44,6.2,,,,,1.5,1.7,,2020-03-02,survey,medium
-ira-44-100,irakleio,192512038,Χρυσανθέμων,residential,71.3,north-east,south-west,2019-12,44,6.5,,,,,1.2,1.7,,2020-03-02,survey,medium
-ira-44-101,irakleio,192512038,Χρυσανθέμων,residential,66.0,north-east,south-west,2019-12,44,7.0,,,,,1.2,1.5,,2020-03-02,survey,medium
-ira-44-102,irakleio,192512038,Χρυσανθέμων,residential,95.0,north-east,south-west,2019-12,44,7.0,,,,,1.2,1.7,,2020-03-02,survey,medium
-ira-44-103,irakleio,192512038,Χρυσανθέμων,residential,106.2,north-east,south-west,2019-12,44,7.0,1.5,1.5,1.5,1.5,,,,2020-03-02,survey,medium
-ira-44-104,irakleio,200216664,Ηλέκτρας Αποστόλου,residential,132.5,north-east,south-west,2019-12,44,5.5,1.4,1.4,1.4,1.4,,,,2024-12-14,survey,medium
-ira-44-106,irakleio,730921735,Αυγής,tertiary,54.4,west,east,2019-12,44,5.5,1.5,1.5,1.5,1.5,,,,2022-09-08,survey,medium
-ira-45-107,irakleio,41559673,Αυγής,tertiary,58.1,west,east,2019-12,45,7.0,1.0,1.0,1.0,1.0,,,,2022-09-08,survey,medium
-ira-45-108,irakleio,41559673,Αυγής,tertiary,72.8,west,east,2019-12,45,7.0,1.7,1.7,1.7,1.7,,,,2022-09-08,survey,medium
-ira-45-109,irakleio,41559673,Αυγής,tertiary,48.5,west,east,2019-12,45,6.8,,,,,1.5,1.7,,2022-09-08,survey,medium
-ira-45-110,irakleio,41559673,Αυγής,tertiary,21.0,west,east,2019-12,45,6.8,,,,,1.0,1.5,,2022-09-08,survey,medium
-ira-45-111,irakleio,41559673,Αυγής,tertiary,45.6,north-west,south-east,2019-12,45,8.7,,,,,0.0,1.2,,2022-09-08,survey,medium
-ira-45-112,irakleio,545639615,Αυγής,tertiary,50.2,north-west,south-east,2019-12,45,7.5,,,,,1.2,3.5,,2024-12-14,survey,medium
-ira-45-113,irakleio,545639615,Αυγής,tertiary,25.3,north-west,south-east,2019-12,45,7.1,,,,,3.5,4.0,,2024-12-14,survey,medium
-ira-45-114,irakleio,545639615,Αυγής,tertiary,33.0,north-west,south-east,2019-12,45,7.0,,,,,1.0,2.0,,2024-12-14,survey,medium
-ira-45-115,irakleio,545639615,Αυγής,tertiary,45.1,north-west,south-east,2019-12,45,6.7,,,,,0.8,1.5,,2024-12-14,survey,medium
-ira-45-116,irakleio,255814389,Ανατολής,tertiary,77.6,south-east,north-west,2019-12,45,6.2,,,,,1.7,1.8,,2026-04-21,survey,medium
-ira-45-117,irakleio,255814389,Ανατολής,tertiary,39.7,south-east,north-west,2019-12,45,6.4,,,,,1.7,1.8,,2026-04-21,survey,medium
-ira-45-118,irakleio,255814389,Ανατολής,tertiary,48.9,south-east,north-west,2019-12,45,6.0,,,,,1.4,1.8,,2026-04-21,survey,medium
-ira-45-119,irakleio,255814389,Ανατολής,tertiary,38.5,south-east,north-west,2019-12,45,6.2,,,,,1.5,1.7,,2026-04-21,survey,medium
-ira-45-120,irakleio,255814389,Ανατολής,tertiary,64.9,south-east,north-west,2019-12,45,6.1,1.8,1.8,1.8,1.8,,,,2026-04-21,survey,medium
-ira-45-121,irakleio,255814389,Ανατολής,tertiary,61.6,south-east,north-west,2019-12,45,5.9,,,,,1.0,1.3,,2026-04-21,survey,medium
-ira-45-122,irakleio,730892003,Ανατολής,tertiary,54.8,south-east,north-west,2019-12,45,6.1,1.0,1.0,1.0,1.0,,,,2026-04-21,survey,medium
-ira-45-123,irakleio,730892003,Ανατολής,tertiary,54.5,south-east,north-west,2019-12,45,6.1,1.0,1.0,1.0,1.0,,,,2026-04-21,survey,medium
-ira-45-124,irakleio,730892003,Ανατολής,tertiary,69.8,south-east,north-west,2019-12,45,6.1,0.9,0.9,0.9,0.9,,,,2026-04-21,survey,medium
-ira-45-128,irakleio,42865616,Καλαβρύτων,residential,107.6,south-west,north-east,2019-12,45,6.4,1.2,1.2,1.2,1.2,,,,2026-04-21,survey,medium
-ira-45-129,irakleio,42865616,Καλαβρύτων,residential,137.0,south,north,2019-12,45,5.8,,,,,1.5,2.3,,2026-04-21,survey,medium
-ira-45-130,irakleio,730921733,Αγίας Λαύρας,residential,140.3,south-west,north-east,2019-12,45,6.6,1.5,1.5,1.5,1.5,,,,2026-04-21,survey,medium
-ira-45-131,irakleio,43950796,Αγίας Λαύρας,residential,86.1,south-west,north-east,2019-12,45,6.5,,,,,1.5,1.7,,2024-12-14,survey,medium
-ira-46-132,irakleio,43950796,Αγίας Λαύρας,residential,79.7,south-west,north-east,2019-12,46,6.5,,,,,1.9,2.0,,2024-12-14,survey,medium
-ira-46-133,irakleio,43950796,Αγίας Λαύρας,residential,109.5,south-west,north-east,2019-12,46,6.5,2.2,2.2,2.2,2.2,,,,2024-12-14,survey,medium
-ira-46-134,irakleio,43950796,Αγίας Λαύρας,residential,90.7,south-west,north-east,2019-12,46,6.5,1.7,1.7,1.7,1.7,,,,2024-12-14,survey,medium
-ira-46-135,irakleio,32070247,Ιωαννίνων,residential,77.1,north-west,south-east,2019-12,46,6.7,,,,,0.7,3.2,,2022-03-12,survey,medium
-ira-46-136,irakleio,32070247,Ιωαννίνων,residential,15.9,north-west,south-east,2019-12,46,5.8,,,,,0.0,4.4,,2022-03-12,survey,medium
-ira-46-137,irakleio,32070247,Ιωαννίνων,residential,46.2,north-west,south-east,2019-12,46,6.8,0.7,0.7,0.7,0.7,,,,2022-03-12,survey,medium
-ira-46-138,irakleio,32070247,Ιωαννίνων,residential,28.9,north-west,south-east,2019-12,46,5.9,,,,,0.7,2.0,,2022-03-12,survey,medium
-ira-46-139,irakleio,32070247,Ιωαννίνων,residential,34.2,north-west,south-east,2019-12,46,6.1,,,,,0.0,0.8,,2022-03-12,survey,medium
-ira-46-143,irakleio,266938787,Αργολικού,residential,45.8,south-west,north-east,2019-12,46,5.0,,,,,1.0,1.5,,2020-11-18,survey,medium
-ira-46-144,irakleio,874032614,Αργολικού,residential,48.1,south-west,north-east,2019-12,46,5.8,,,,,1.0,1.2,,2025-03-14,survey,medium
-ira-46-145,irakleio,41559937,Κολοκοτρώνη,tertiary,139.4,north-west,south-east,2019-12,46,,,,,,2.2,2.5,,2026-11-16,survey,medium
-ira-46-146,irakleio,41559937,Κολοκοτρώνη,tertiary,66.5,north,south,2019-12,46,,,,,,2.1,2.2,,2026-11-16,survey,medium
-ira-46-147,irakleio,41559937,Κολοκοτρώνη,tertiary,74.8,north-east,south-west,2019-12,46,,,,,,1.7,2.2,,2026-11-16,survey,medium
-ira-46-148,irakleio,41559935,Κολοκοτρώνη,tertiary,111.6,north-east,south-west,2019-12,46,,,,,,2.2,2.7,,2026-11-16,survey,medium
-ira-46-149,irakleio,41559937,Κολοκοτρώνη,tertiary,98.1,north-east,south-west,2019-12,46,,,,,,2.3,2.7,,2026-11-16,survey,medium
-ira-46-150,irakleio,1501793048,Κολοκοτρώνη,tertiary,85.7,north-east,south-west,2019-12,46,,,,,,2.2,2.4,,2026-11-16,survey,medium
-ira-46-151,irakleio,41559937,Κολοκοτρώνη,tertiary,129.0,north-east,south-west,2019-12,46,,,,,,2.2,2.4,,2026-11-16,survey,medium
-ira-46-152,irakleio,1502323173,Κολοκοτρώνη,tertiary,94.2,north-east,south-west,2019-12,46,,,,,,2.0,2.3,,2026-11-16,survey,medium
-ira-46-153,irakleio,41559938,Κολοκοτρώνη,tertiary,97.4,north,south,2019-12,46,5.6,1.2,1.2,1.2,1.2,,,,2021-04-02,survey,medium
-ira-46-154,irakleio,41559938,Κολοκοτρώνη,tertiary,84.5,north,south,2019-12,46,7.0,1.0,1.0,1.0,1.0,,,,2021-04-02,survey,medium
-ira-46-155,irakleio,96095870,Κολοκοτρώνη,tertiary,103.7,north,south,2019-12,46,8.4,,,,,1.7,2.0,,2021-04-02,survey,medium
-ira-46-156,irakleio,730921731,Πεύκων,tertiary,32.3,south-east,north-west,2019-12,46,7.1,,,,,2.0,2.5,,2024-11-20,survey,medium
-ira-47-157,irakleio,730921731,Πεύκων,tertiary,39.7,south-east,north-west,2019-12,47,7.0,,,,,1.7,1.8,,2024-11-20,survey,medium
-ira-47-158,irakleio,730921731,Πεύκων,tertiary,22.2,south-east,north-west,2019-12,47,7.0,,,,,1.7,1.8,,2024-11-20,survey,medium
-ira-47-159,irakleio,730921731,Πεύκων,tertiary,33.2,south-east,north-west,2019-12,47,11.0,,,,,3.7,4.5,,2024-11-20,survey,medium
-ira-47-160,irakleio,545635631,Πεύκων,tertiary,42.9,south-east,north-west,2019-12,47,7.2,1.5,1.5,1.5,1.5,,,,2019-10-03,survey,medium
-ira-47-161,irakleio,545635631,Πεύκων,tertiary,24.7,south-east,north-west,2019-12,47,7.0,,,,,1.7,2.0,,2019-10-03,survey,medium
-ira-47-162,irakleio,545635631,Πεύκων,tertiary,74.0,south-east,north-west,2019-12,47,6.2,,,,,2.3,5.0,,2019-10-03,survey,medium
-ira-47-163,irakleio,545635631,Πεύκων,tertiary,35.7,south-east,north-west,2019-12,47,6.7,,,,,2.2,3.2,,2019-10-03,survey,medium
-ira-47-164,irakleio,545635631,Πεύκων,tertiary,39.5,south-east,north-west,2019-12,47,6.3,,,,,1.7,2.7,,2019-10-03,survey,medium
-ira-47-167,irakleio,1537907958,Πεύκων,tertiary,23.8,south-east,north-west,2019-12,47,8.0,,,,,2.3,2.4,,2026-07-13,survey,medium
-ira-47-168,irakleio,1537907958,Πεύκων,tertiary,67.6,south-east,north-west,2019-12,47,7.4,,,,,2.3,2.4,,2026-07-13,survey,medium
-ira-47-169,irakleio,545655238,Πεύκων,tertiary,22.3,south-east,north-west,2019-12,47,7.1,,,,,1.7,2.5,,2026-07-13,survey,medium
-ira-47-170,irakleio,545655238,Πεύκων,tertiary,35.0,south-east,north-west,2019-12,47,6.9,,,,,1.7,2.5,,2026-07-13,survey,medium
-ira-47-174,irakleio,730892012,Πεύκων,tertiary,78.0,south-east,north-west,2019-12,47,7.0,,,,,2.2,2.5,,2026-07-13,survey,medium
-ira-47-177,irakleio,200270861,Πεύκων,tertiary,47.1,south-east,north-west,2019-12,47,7.3,,,,,1.7,2.0,,2026-07-13,survey,medium
-ira-47-178,irakleio,200270861,Πεύκων,tertiary,92.0,south-east,north-west,2019-12,47,7.0,,,,,1.7,2.0,,2026-07-13,survey,medium
-ira-47-179,irakleio,15423712,Πεύκων,tertiary,80.6,south-east,north-west,2019-12,47,5.7,,,,,1.7,1.9,,2026-07-13,survey,medium
-ira-47-180,irakleio,15423712,Πεύκων,tertiary,93.9,south-east,north-west,2019-12,47,6.0,,,,,1.7,1.9,,2026-07-13,survey,medium
-ira-47-181,irakleio,83059396,Δωδεκανήσου,secondary,164.7,north-east,south-west,2019-12,47,6.0,0.9,0.9,0.9,0.9,,,,2021-07-16,survey,medium
-ira-48-182,irakleio,83059396,Δωδεκανήσου,secondary,91.0,north,south,2019-12,48,6.0,0.9,0.9,0.9,0.9,,,,2021-07-16,survey,medium
-ira-48-183,irakleio,1336294773,Πλαπούτα,secondary,39.4,west,east,2019-12,48,5.8,,,,,1.7,2.2,,2024-11-20,survey,medium
-ira-48-186,irakleio,32227711,Πίνδου,secondary,148.3,south,north,2019-12,48,4.2,,,,,1.0,1.5,,2022-03-14,survey,medium
-ira-48-190,irakleio,253808883,Κομνηνού Διομήδους,residential,14.6,south,north,2019-12,48,5.0,1.9,1.9,1.9,1.9,,,,2015-10-20,survey,medium
-ira-48-193,irakleio,83059401,Βορείου Ηπείρου,residential,81.7,north-east,south-west,2019-12,48,5.7,1.2,1.2,1.2,1.2,,,,2022-10-14,survey,medium
-ira-48-194,irakleio,571024685,Δρυάδων,tertiary,96.9,south-west,north-east,2019-12,48,7.3,2.0,2.0,2.0,2.0,,,,2026-04-21,survey,medium
-ira-48-195,irakleio,571024685,Δρυάδων,tertiary,54.0,south-west,north-east,2019-12,48,7.0,,,,,2.0,2.4,,2026-04-21,survey,medium
-ira-48-196,irakleio,730923363,Δρυάδων,tertiary,106.7,south-west,north-east,2019-12,48,7.6,,,,,1.7,2.2,,2024-12-14,survey,medium
-ira-48-197,irakleio,730923364,Δρυάδων,tertiary,97.1,south-west,north-east,2019-12,48,7.6,1.5,1.5,1.5,1.5,,,,2026-04-21,survey,medium
-ira-48-198,irakleio,730923364,Δρυάδων,tertiary,147.1,south-west,north-east,2019-12,48,8.0,1.9,1.9,1.9,1.9,,,,2026-04-21,survey,medium
-ira-48-199,irakleio,730923365,Δρυάδων,tertiary,81.6,south-west,north-east,2019-12,48,7.8,1.7,1.7,1.7,1.7,,,,2026-04-21,survey,medium
-ira-48-200,irakleio,664001264,Αγίου Νεκταρίου,tertiary,56.3,south-east,north-west,2019-12,48,7.6,,,,,1.7,1.9,,2023-11-24,survey,medium
-ira-48-201,irakleio,664001264,Αγίου Νεκταρίου,tertiary,49.9,south-east,north-west,2019-12,48,8.0,,,,,1.7,2.2,,2023-11-24,survey,medium
-ira-48-202,irakleio,664001264,Αγίου Νεκταρίου,tertiary,93.3,south-east,north-west,2019-12,48,7.3,1.9,1.9,1.9,1.9,,,,2023-11-24,survey,medium
-ira-48-203,irakleio,664001265,Αγίου Νεκταρίου,tertiary,54.2,south-east,north-west,2019-12,48,7.5,,,,,2.0,2.2,,2026-04-28,survey,medium
-ira-48-204,irakleio,545686486,Αγίου Νεκταρίου,tertiary,74.9,south-east,north-west,2019-12,48,6.8,1.9,1.9,1.9,1.9,,,,2026-04-21,survey,medium
-ira-49-210,irakleio,388633302,Μελίνας Μερκούρη,tertiary,116.9,north,south,2019-12,49,,,,,,0.0,5.0,,2022-10-04,survey,medium
-ira-49-211,irakleio,388633295,Μελίνας Μερκούρη,tertiary,85.4,north-east,south-west,2019-12,49,,,,,,0.0,4.9,,2022-10-04,survey,medium
-ira-49-213,irakleio,977757267,Νεότητος,residential,80.0,south-west,north-east,2019-12,49,7.2,,,,,1.1,4.4,,2021-08-30,survey,medium
-ira-49-214,irakleio,977757266,Νεότητος,residential,76.4,south-west,north-east,2019-12,49,5.8,,,,,1.9,2.8,,2021-08-30,survey,medium
-ira-49-215,irakleio,1100858528,Νεότητος,residential,44.9,south-west,north-east,2019-12,49,6.8,,,,,1.6,2.0,,2022-10-04,survey,medium
-ira-49-216,irakleio,43950817,Νεότητος,residential,113.0,south-west,north-east,2019-12,49,6.8,,,,,1.6,2.0,,2026-04-21,survey,medium
-ira-49-221,irakleio,701029109,Κουντουριώτου,residential,190.8,south,north,2019-12,49,,2.2,2.2,2.2,2.2,,,,2023-01-17,survey,medium
-ira-49-222,irakleio,701029109,Κουντουριώτου,residential,60.0,south-east,north-west,2019-12,49,,,,,,1.0,2.3,,2023-01-17,survey,medium
-ira-49-223,irakleio,43950821,Κουντουριώτου,residential,81.5,south-east,north-west,2019-12,49,,,,,,2.0,2.7,,2024-11-28,survey,medium
-ira-49-224,irakleio,43950821,Κουντουριώτου,residential,89.3,south-east,north-west,2019-12,49,,,,,,1.8,2.1,,2024-11-28,survey,medium
-ira-49-226,irakleio,414167208,Πεύκων,tertiary,61.4,south-east,north-west,2019-12,49,6.0,2.0,2.0,2.0,2.0,,,,2019-01-17,survey,medium
-ira-49-227,irakleio,414167208,Πεύκων,tertiary,155.8,south-east,north-west,2019-12,49,6.0,,,,,1.9,2.1,,2019-01-17,survey,medium
-ira-49-228,irakleio,414167208,Πεύκων,tertiary,68.0,south-east,north-west,2019-12,49,4.5,,,,,1.9,2.2,,2019-01-17,survey,medium
-ira-49-229,irakleio,618573413,Πεύκων,tertiary,95.2,south-east,north-west,2019-12,49,3.5,,,,,2.8,3.5,,2025-09-17,survey,medium
-ira-49-230,irakleio,43580946,Πρασίνου Λόφου,tertiary,57.7,north-west,south-east,2019-12,49,3.6,,,,,2.4,3.9,,2026-05-31,survey,medium
-ira-49-231,irakleio,43580946,Πρασίνου Λόφου,tertiary,44.4,north-west,south-east,2019-12,49,5.7,,,,,2.1,2.5,,2026-05-31,survey,medium
-ira-50-234,irakleio,661875047,Πρασίνου Λόφου,tertiary,79.4,north-west,south-east,2019-12,50,6.3,,,,,2.9,3.0,,2026-04-28,survey,medium
-ira-50-235,irakleio,661875047,Πρασίνου Λόφου,tertiary,42.6,north-west,south-east,2019-12,50,6.5,,,,,2.5,2.6,,2026-04-28,survey,medium
-ira-50-236,irakleio,661875047,Πρασίνου Λόφου,tertiary,41.2,north-west,south-east,2019-12,50,6.5,,,,,2.5,3.0,,2026-04-28,survey,medium
-ira-50-237,irakleio,245636384,Ήρας,residential,75.7,south-west,north-east,2019-12,50,5.1,,,,,0.9,1.7,,2025-09-17,survey,medium
-ira-50-238,irakleio,245636384,Ήρας,residential,161.2,south-west,north-east,2019-12,50,5.1,,,,,1.1,1.7,,2025-09-17,survey,medium
-ira-50-239,irakleio,43950815,Πολυτεχνείου,tertiary,87.1,north-east,south-west,2019-12,50,6.1,,,,,1.7,6.2,,2020-06-26,survey,medium
-ira-50-240,irakleio,235097570,Πολυτεχνείου,tertiary,119.0,north-east,south-west,2019-12,50,5.7,,,,,1.7,2.6,,2021-04-01,survey,medium
-ira-50-241,irakleio,235097570,Πολυτεχνείου,tertiary,73.8,north-east,south-west,2019-12,50,6.0,,,,,1.8,2.0,,2021-04-01,survey,medium
-ira-50-242,irakleio,235097570,Πολυτεχνείου,tertiary,96.8,north-east,south-west,2019-12,50,6.0,1.2,1.2,1.2,1.2,,,,2021-04-01,survey,medium
-ira-50-243,irakleio,41559620,Πολυτεχνείου,tertiary,167.6,north-east,south-west,2019-12,50,5.6,,,,,1.0,1.4,,2024-12-14,survey,medium
-ira-50-244,irakleio,41559620,Πολυτεχνείου,tertiary,77.2,north-east,south-west,2019-12,50,5.6,,,,,0.8,1.6,,2024-12-14,survey,medium
-ira-50-245,irakleio,192512045,Σαλαμίνος,tertiary,75.4,south-west,north-east,2019-12,50,5.8,,,,,2.3,2.4,,2022-01-03,survey,medium
-ira-50-246,irakleio,192512045,Σαλαμίνος,tertiary,100.3,south-west,north-east,2019-12,50,5.5,,,,,1.0,2.6,,2022-01-03,survey,medium
-ira-50-247,irakleio,545653759,Βάκχου,residential,36.6,south-west,north-east,2019-12,50,6.6,,,,,1.3,2.3,,2024-02-24,survey,medium
-ira-50-248,irakleio,545653759,Βάκχου,residential,74.6,south-west,north-east,2019-12,50,6.1,,,,,1.5,1.7,,2024-02-24,survey,medium
-ira-50-249,irakleio,545653759,Βάκχου,residential,75.9,south-west,north-east,2019-12,50,6.1,,,,,1.9,2.0,,2024-02-24,survey,medium
-ira-50-250,irakleio,545653759,Βάκχου,residential,111.4,south-west,north-east,2019-12,50,6.1,,,,,1.8,2.0,,2024-02-24,survey,medium
-ira-50-251,irakleio,571029562,Αγίου Νεκταρίου,tertiary,56.7,south-east,north-west,2019-12,50,6.8,,,,,1.2,2.0,,2024-12-14,survey,medium
-ira-50-252,irakleio,571029562,Αγίου Νεκταρίου,tertiary,66.4,south-east,north-west,2019-12,50,6.8,,,,,1.0,2.0,,2024-12-14,survey,medium
-ira-50-253,irakleio,571029562,Αγίου Νεκταρίου,tertiary,86.7,south-east,north-west,2019-12,50,7.0,,,,,2.4,2.5,,2024-12-14,survey,medium
-ira-50-254,irakleio,571029562,Αγίου Νεκταρίου,tertiary,79.0,south-east,north-west,2019-12,50,7.0,,,,,2.2,2.5,,2024-12-14,survey,medium
-ira-50-255,irakleio,571029562,Αγίου Νεκταρίου,tertiary,53.9,south-east,north-west,2019-12,50,7.0,2.4,2.4,2.4,2.4,,,,2024-12-14,survey,medium
-ira-51-258,irakleio,663300926,Αγίου Νεκταρίου,tertiary,90.8,south-east,north-west,2019-12,51,6.0,,,,,2.6,3.6,,2023-08-09,survey,medium
-ira-51-259,irakleio,1029691221,Ιφιγενείας,tertiary,24.2,south,north,2019-12,51,12.8,,,,,1.0,2.0,,2026-04-26,survey,medium
-ira-51-260,irakleio,1029691221,Ιφιγενείας,tertiary,92.1,south,north,2019-12,51,11.2,,,,,1.7,1.8,,2026-04-26,survey,medium
-ira-51-261,irakleio,1029691221,Ιφιγενείας,tertiary,91.6,south,north,2019-12,51,10.8,,,,,1.5,1.8,,2026-04-26,survey,medium
-ira-51-262,irakleio,1029691221,Ιφιγενείας,tertiary,83.0,south,north,2019-12,51,11.5,,,,,1.6,1.9,,2026-04-26,survey,medium
-ira-51-263,irakleio,1029691221,Ιφιγενείας,tertiary,101.4,south-west,north-east,2019-12,51,11.0,,,,,1.3,1.9,,2026-04-26,survey,medium
-ira-51-264,irakleio,1029691232,Ιφιγενείας,tertiary,76.2,south-west,north-east,2019-12,51,11.0,,,,,2.0,2.2,,2026-04-26,survey,medium
-ira-51-265,irakleio,1029691232,Ιφιγενείας,tertiary,142.4,south-west,north-east,2019-12,51,11.2,,,,,1.8,2.6,,2026-04-26,survey,medium
-ira-51-266,irakleio,1029691232,Ιφιγενείας,tertiary,61.9,south-west,north-east,2019-12,51,11.4,,,,,1.8,2.2,,2026-04-26,survey,medium
-ira-51-267,irakleio,679429769,Ιφιγενείας,tertiary,122.9,south-west,north-east,2019-12,51,10.8,,,,,2.2,3.0,,2024-07-04,survey,medium
-ira-51-271,irakleio,32016207,Ηρακλείου,secondary,98.8,south-east,north-west,2019-12,51,8.6,0.0,0.0,0.0,0.0,,,,2024-05-09,survey,medium
-ira-51-272,irakleio,1029689336,Ηρακλείου,secondary,102.5,south-east,north-west,2019-12,51,8.6,,,,,0.0,1.5,,2022-07-12,survey,medium
-ira-51-275,irakleio,663853353,Ηρακλείου,secondary,124.1,south-east,north-west,2019-12,51,9.4,,,,,0.0,2.0,,2024-05-10,survey,medium
-ira-51-276,irakleio,399926593,Ηρακλείου,secondary,90.2,south-east,north-west,2019-12,51,9.0,,,,,1.5,1.8,,2022-02-02,survey,medium
-ira-51-277,irakleio,680208643,Ηρακλείου,secondary,97.2,south-east,north-west,2019-12,51,9.2,,,,,0.0,1.4,,2024-05-10,survey,medium
-ira-51-278,irakleio,680208643,Ηρακλείου,secondary,84.5,south-east,north-west,2019-12,51,8.6,,,,,0.0,2.2,,2024-05-10,survey,medium
-ira-51-281,irakleio,730891999,Ηρακλείου,secondary,172.8,south-east,north-west,2019-12,51,10.2,,,,,1.0,2.3,,2024-05-10,survey,medium
-ira-52-284,irakleio,701029111,Ηρακλείου,secondary,32.7,south-east,north-west,2019-12,52,8.8,,,,,1.3,2.4,,2026-04-21,survey,medium
-ira-52-285,irakleio,701029111,Ηρακλείου,secondary,39.8,south-east,north-west,2019-12,52,9.0,,,,,0.0,1.2,,2026-04-21,survey,medium
-ira-52-288,irakleio,258299480,Αττικής,tertiary,132.2,west,east,2019-12,52,6.8,,,,,2.2,2.3,,2026-04-21,survey,medium
-ira-52-289,irakleio,258299480,Αττικής,tertiary,70.7,west,east,2019-12,52,8.3,2.5,2.5,2.5,2.5,,,,2026-04-21,survey,medium
-ira-52-290,irakleio,258299480,Αττικής,tertiary,58.1,west,east,2019-12,52,8.3,,,,,1.0,2.3,,2026-04-21,survey,medium
-ira-52-291,irakleio,553096330,Αττικής,tertiary,126.0,west,east,2019-12,52,6.9,,,,,1.3,2.6,,2026-04-21,survey,medium
-ira-52-292,irakleio,553096330,Αττικής,tertiary,81.9,west,east,2019-12,52,8.0,2.0,2.0,2.0,2.0,,,,2026-04-21,survey,medium
-ira-52-293,irakleio,553096330,Αττικής,tertiary,70.6,west,east,2019-12,52,8.0,,,,,1.2,1.9,,2026-04-21,survey,medium
-ira-52-294,irakleio,41615219,Πλατεία Νικηφόρου Μανδηλαρά,residential,40.4,south,north,2019-12,52,7.5,,,,,1.5,1.9,,2020-02-14,survey,medium
-ira-52-295,irakleio,41615219,Πλατεία Νικηφόρου Μανδηλαρά,residential,29.8,south-west,north-east,2019-12,52,7.5,,,,,1.5,1.8,,2020-02-14,survey,medium
-ira-52-296,irakleio,493956569,Ποσειδώνος,residential,61.1,south-west,north-east,2019-12,52,6.3,,,,,1.8,1.9,,2022-04-22,survey,medium
-ira-52-297,irakleio,493956569,Ποσειδώνος,residential,46.7,south-west,north-east,2019-12,52,6.0,,,,,1.7,1.8,,2022-04-22,survey,medium
-ira-52-298,irakleio,545642876,Ηρακλειδών,residential,67.4,south-west,north-east,2019-12,52,6.1,,,,,1.8,1.9,,2021-04-01,survey,medium
-ira-52-299,irakleio,545642876,Ηρακλειδών,residential,134.4,south-west,north-east,2019-12,52,6.1,,,,,1.5,1.9,,2021-04-01,survey,medium
-ira-52-301,irakleio,664237955,Παναγιώτη Μικρόπουλου,residential,88.2,north-west,south-east,2019-12,52,6.0,,,,,1.9,2.0,,2019-01-18,survey,medium
-ira-52-302,irakleio,664237955,Παναγιώτη Μικρόπουλου,residential,61.9,north-west,south-east,2019-12,52,5.9,,,,,1.9,2.2,,2019-01-18,survey,medium
-ira-52-303,irakleio,664237954,Παναγιώτη Μικρόπουλου,residential,89.8,north-west,south-east,2019-12,52,5.8,,,,,1.9,2.2,,2019-01-17,survey,medium
-ira-52-306,irakleio,96122202,Κασταμονής,tertiary,105.6,south-west,north-east,2019-12,52,7.5,,,,,2.0,2.1,,2019-01-18,survey,medium
-ira-53-307,irakleio,96122202,Κασταμονής,tertiary,42.8,south-west,north-east,2019-12,53,7.5,,,,,2.0,2.1,,2019-01-18,survey,medium
-ira-53-308,irakleio,96122202,Κασταμονής,tertiary,94.7,south-west,north-east,2019-12,53,7.0,,,,,2.2,2.4,,2019-01-18,survey,medium
-ira-53-309,irakleio,96122202,Κασταμονής,tertiary,91.2,south-west,north-east,2019-12,53,7.0,,,,,2.1,2.4,,2019-01-18,survey,medium
-ira-53-310,irakleio,1501793051,Κασταμονής,tertiary,109.7,south-west,north-east,2019-12,53,7.4,,,,,2.1,2.2,,2026-04-21,survey,medium
-ira-53-311,irakleio,489427239,Κασταμονής,tertiary,155.6,south-west,north-east,2019-12,53,7.0,,,,,1.8,2.1,,2026-04-21,survey,medium
-ira-53-312,irakleio,96122209,Αλέκου Παναγούλη,tertiary,42.7,south,north,2019-12,53,7.1,,,,,2.3,3.4,,2022-07-12,survey,medium
-ira-53-313,irakleio,96122209,Αλέκου Παναγούλη,tertiary,69.5,south,north,2019-12,53,6.5,,,,,2.3,2.5,,2022-07-12,survey,medium
-ira-53-314,irakleio,96122209,Αλέκου Παναγούλη,tertiary,127.9,south,north,2019-12,53,8.8,,,,,1.5,1.8,,2022-07-12,survey,medium
-ira-53-321,irakleio,44005580,Παπαϊωάννου Ι.,tertiary,51.1,north-west,south-east,2019-12,53,5.9,,,,,1.5,1.8,,2020-01-11,survey,medium
-ira-53-322,irakleio,552388725,Παπαϊωάννου Ι.,tertiary,58.3,north-west,south-east,2019-12,53,6.0,,,,,1.3,1.9,,2021-05-31,survey,medium
-ira-53-323,irakleio,552388725,Παπαϊωάννου Ι.,tertiary,31.9,north-west,south-east,2019-12,53,6.0,,,,,1.3,1.9,,2021-05-31,survey,medium
-ira-53-325,irakleio,552388725,Παπαϊωάννου Ι.,tertiary,82.7,north-west,south-east,2019-12,53,5.1,,,,,1.6,3.7,,2021-05-31,survey,medium
-ira-53-326,irakleio,552388725,Παπαϊωάννου Ι.,tertiary,57.9,north-west,south-east,2019-12,53,5.1,,,,,1.6,2.6,,2021-05-31,survey,medium
-ira-53-327,irakleio,41615223,Σ. Καραγιώργη,tertiary,53.7,north-west,south-east,2019-12,53,5.8,,,,,1.8,2.0,,2021-04-01,survey,medium
-ira-53-328,irakleio,41615223,Σ. Καραγιώργη,tertiary,75.7,north-west,south-east,2019-12,53,6.5,,,,,0.9,1.7,,2021-04-01,survey,medium
-ira-53-329,irakleio,41615223,Σ. Καραγιώργη,tertiary,154.4,west,east,2019-12,53,6.0,,,,,1.7,2.0,,2021-04-01,survey,medium
-ira-54-332,irakleio,648276785,Σ. Καραγιώργη,living_street,86.4,west,east,2019-12,54,3.7,,,,,3.0,3.6,,2024-10-15,survey,medium
-ira-54-333,irakleio,41615205,Αδριανού,residential,70.9,north-west,south-east,2019-12,54,7.6,,,,,1.6,2.3,,2022-09-01,survey,medium
-ira-54-334,irakleio,662138944,Ευτέρπης,residential,100.8,north,south,2019-12,54,5.0,1.5,1.5,1.5,1.5,,,,2022-09-01,survey,medium
-ira-54-340,irakleio,1501793037,Κωνσταντίνου Ωραιοπούλου,residential,25.8,south-east,north-west,2019-12,54,5.0,,,,,4.1,4.5,,2026-04-21,survey,medium
-ira-54-341,irakleio,41615222,Κωνσταντίνου Ωραιοπούλου,residential,133.5,east,west,2019-12,54,6.0,,,,,1.9,2.2,,2026-04-21,survey,medium
-ira-54-342,irakleio,41615222,Κωνσταντίνου Ωραιοπούλου,residential,119.1,east,west,2019-12,54,6.0,,,,,2.0,2.1,,2026-04-21,survey,medium
-ira-54-345,irakleio,41615272,Ερμού,residential,60.3,south,north,2019-12,54,6.0,2.0,2.0,2.0,2.0,,,,2021-08-30,survey,medium
-ira-54-346,irakleio,41615272,Ερμού,residential,64.2,south,north,2019-12,54,5.6,,,,,2.0,2.3,,2021-08-30,survey,medium
-ira-54-347,irakleio,41615246,Αθηνάς,residential,67.1,west,east,2019-12,54,5.1,,,,,1.1,1.7,,2022-09-01,survey,medium
-ira-54-348,irakleio,461176867,Αγίας Τριάδος,residential,51.5,south,north,2019-12,54,5.8,,,,,2.0,2.1,,2018-11-06,survey,medium
-ira-54-350,irakleio,41615258,Ομήρου,residential,97.5,east,west,2019-12,54,6.6,,,,,2.0,2.1,,2022-09-01,survey,medium
-ira-54-351,irakleio,41615258,Ομήρου,residential,88.0,east,west,2019-12,54,6.5,,,,,1.6,2.0,,2022-09-01,survey,medium
-ira-54-352,irakleio,41615253,Ηρακλέους,residential,36.3,north,south,2019-12,54,6.0,2.0,2.0,2.0,2.0,,,,2021-05-31,survey,medium
-ira-54-353,irakleio,41615253,Ηρακλέους,residential,59.6,north,south,2019-12,54,6.0,,,,,1.7,1.9,,2021-05-31,survey,medium
-ira-54-354,irakleio,41615253,Ηρακλέους,residential,66.2,north,south,2019-12,54,6.0,,,,,1.9,2.0,,2021-05-31,survey,medium
-ira-55-363,irakleio,44005574,Μαρίνου Αντύπα,tertiary,119.8,south-west,north-east,2019-12,55,,,,,,3.8,4.0,,2026-04-21,survey,medium
-ira-55-365,irakleio,454277279,Μαρίνου Αντύπα,tertiary,147.3,south-west,north-east,2019-12,55,,,,,,2.0,2.1,,2026-04-21,survey,medium
-ira-55-366,irakleio,454277276,Μαρίνου Αντύπα,residential,111.9,south-west,north-east,2019-12,55,,,,,,2.0,2.2,,2024-08-05,survey,medium
-ira-55-367,irakleio,32211986,Μαρίνου Αντύπα,residential,226.0,south-west,north-east,2019-12,55,7.0,,,,,2.0,2.2,,2025-08-27,survey,medium
-ira-55-368,irakleio,88815001,Μαρίνου Αντύπα,living_street,92.7,south-west,north-east,2019-12,55,4.3,,,,,3.2,4.5,,2026-04-21,survey,medium
-ira-55-369,irakleio,489860420,Νυμφών,tertiary,156.2,north-east,south-west,2019-12,55,5.9,1.0,1.0,1.0,1.0,,,,2022-09-08,survey,medium
-ira-55-370,irakleio,41559614,Αγγέλων,tertiary,58.5,north-west,south-east,2019-12,55,6.1,1.8,1.8,1.8,1.8,,,,2022-09-08,survey,medium
-ira-55-371,irakleio,41559614,Αγγέλων,tertiary,69.0,north-west,south-east,2019-12,55,6.0,,,,,1.6,1.8,,2022-09-08,survey,medium
-ira-55-372,irakleio,41559620,Πολυτεχνείου,tertiary,56.7,north-east,south-west,2019-12,55,5.6,,,,,1.0,1.5,,2024-12-14,survey,medium
-ira-55-373,irakleio,41559620,Πολυτεχνείου,tertiary,132.0,north-east,south-west,2019-12,55,5.6,,,,,1.4,1.7,,2024-12-14,survey,medium
-ira-55-375,irakleio,245636384,Ήρας,residential,156.9,south-west,north-east,2019-12,55,5.0,,,,,1.1,1.5,,2025-09-17,survey,medium
-ira-55-376,irakleio,245636384,Ήρας,residential,131.8,south-west,north-east,2019-12,55,5.2,,,,,1.2,1.4,,2025-09-17,survey,medium
-ira-55-377,irakleio,245636384,Ήρας,residential,57.5,south-west,north-east,2019-12,55,5.1,,,,,1.2,1.5,,2025-09-17,survey,medium
-ira-41-2,irakleio,1356301171,Αμαρουσίου,secondary,43.6,south-west,north-east,2019-12,41,9.6,0.0,0.0,0.0,0.0,,,,2025-02-03,survey,medium
-ira-41-3,irakleio,866714373,Αμαρουσίου,secondary,86.6,south-west,north-east,2019-12,41,8.3,,,,,0.0,2.2,,2026-01-08,survey,medium
-ira-41-7,irakleio,866714373,Αμαρουσίου,secondary,28.4,south,north,2019-12,41,6.7,,,,,3.2,3.5,,2026-01-08,survey,medium
-ira-41-8,irakleio,1461681000,Αμαρουσίου,secondary,85.9,south,north,2019-12,41,6.5,,,,,2.2,2.8,,2025-12-26,survey,medium
-ira-41-12,irakleio,222918533,Ηρακλείου,secondary,211.3,north-west,south-east,2019-12,41,6.0,,,,,1.2,1.8,,2026-04-21,survey,medium
-ira-42-30,irakleio,361401938,Πλαπούτα,secondary,33.6,north-east,south-west,2019-12,42,,,,,,2.5,7.5,,2026-04-21,survey,medium
-ira-42-31,irakleio,361401938,Πλαπούτα,secondary,19.7,north-east,south-west,2019-12,42,,,,,,2.0,2.2,,2026-04-21,survey,medium
-ira-42-41,irakleio,361401950,Πλαπούτα,secondary,51.3,north-east,south-west,2019-12,42,14.5,,,,,2.2,8.5,,2025-02-03,survey,medium
-ira-42-42,irakleio,361401950,Πλαπούτα,secondary,81.1,north-east,south-west,2019-12,42,,6.8,6.8,6.8,6.8,,,,2025-02-03,survey,medium
-ira-42-44,irakleio,361401950,Πλαπούτα,secondary,65.2,north-east,south-west,2019-12,42,,,,,,1.5,2.0,,2025-02-03,survey,medium
-ira-42-45,irakleio,604643251,Πλαπούτα,secondary,58.1,north-east,south-west,2019-12,42,,,,,,1.7,2.1,,2025-02-03,survey,medium
-ira-42-47,irakleio,361402635,Πλαπούτα,tertiary,33.3,north-east,south-west,2019-12,42,,0.0,0.0,0.0,0.0,,,,2025-02-03,survey,medium
-ira-42-49,irakleio,361402635,Πλαπούτα,tertiary,56.6,north,south,2019-12,42,,,,,,2.1,2.8,,2025-02-03,survey,medium
-ira-42-52,irakleio,253808887,Καραολή και Δημητρίου,secondary,83.4,east,west,2019-12,42,6.9,,,,,1.2,1.7,,2024-02-22,survey,medium
-ira-43-56,irakleio,83127568,25ης Μαρτίου,residential,83.3,north-west,south-east,2019-12,43,6.0,,,,,0.7,2.7,,2022-03-12,survey,medium
-ira-43-57,irakleio,83127568,25ης Μαρτίου,residential,49.4,north-west,south-east,2019-12,43,5.1,,,,,,,,2022-03-12,survey,medium
-ira-43-73,irakleio,479393622,Πρασίνου Λόφου,tertiary,65.6,north-west,south-east,2019-12,43,,,,,,2.7,9.4,,2022-09-09,survey,medium
-ira-44-90,irakleio,1537919727,Ηλέκτρας Αποστόλου,residential,18.3,south-west,north-east,2019-12,44,7.5,1.2,1.2,1.2,1.2,,,,2026-07-13,survey,medium
-ira-44-91,irakleio,374872227,Χελμού,residential,147.4,south-west,north-east,2019-12,44,6.6,1.5,1.5,1.5,1.5,,,,2022-11-22,survey,medium
-ira-44-105,irakleio,730921735,Αυγής,tertiary,55.5,west,east,2019-12,44,5.5,,,,,1.3,2.2,,2022-09-08,survey,medium
-ira-45-127,irakleio,42865616,Καλαβρύτων,residential,32.5,south-west,north-east,2019-12,45,12.0,,,,,0.0,1.0,,2026-04-21,survey,medium
-ira-46-142,irakleio,638446997,Ιωαννίνων,residential,113.4,west,east,2019-12,46,6.0,,,,,0.0,0.7,,2022-03-11,survey,medium
-ira-47-166,irakleio,23200508,Πεύκων,tertiary,79.1,north-west,south-east,2019-12,47,8.0,,,,,2.5,2.9,,2018-12-20,survey,medium
-ira-47-172,irakleio,730892012,Πεύκων,tertiary,58.7,north-west,south-east,2019-12,47,6.9,,,,,2.2,2.5,,2026-07-13,survey,medium
-ira-47-173,irakleio,730892012,Πεύκων,tertiary,43.8,north-west,south-east,2019-12,47,6.9,2.5,2.5,2.5,2.5,,,,2026-07-13,survey,medium
-ira-47-175,irakleio,730892012,Πεύκων,tertiary,83.2,north-west,south-east,2019-12,47,7.3,,,,,1.9,2.2,,2026-07-13,survey,medium
-ira-47-176,irakleio,200270861,Πεύκων,tertiary,51.9,north-west,south-east,2019-12,47,7.3,,,,,1.5,2.0,,2026-07-13,survey,medium
-ira-48-184,irakleio,43569784,Πλαπούτα,secondary,53.1,west,east,2019-12,48,5.9,2.2,2.2,2.2,2.2,,,,2018-12-19,survey,medium
-ira-48-185,irakleio,43569784,Πλαπούτα,secondary,72.1,south-west,north-east,2019-12,48,5.8,,,,,1.5,2.2,,2018-12-19,survey,medium
-ira-48-191,irakleio,83059401,Βορείου Ηπείρου,residential,41.2,north-east,south-west,2019-12,48,7.0,,,,,1.0,1.7,,2022-10-14,survey,medium
-ira-48-192,irakleio,83059401,Βορείου Ηπείρου,residential,71.6,north-east,south-west,2019-12,48,5.7,1.0,1.0,1.0,1.0,,,,2022-10-14,survey,medium
-ira-48-206,irakleio,663853357,Μελίνας Μερκούρη,tertiary,52.2,north,south,2019-12,48,,,,,,1.8,3.0,,2022-10-04,survey,medium
-ira-49-207,irakleio,388633301,Μελίνας Μερκούρη,tertiary,61.9,north,south,2019-12,49,,,,,,2.4,7.2,,2022-10-04,survey,medium
-ira-49-208,irakleio,388633297,Μελίνας Μερκούρη,tertiary,60.4,north,south,2019-12,49,,,,,,1.2,6.0,,2026-04-26,survey,medium
-ira-49-209,irakleio,388633305,Μελίνας Μερκούρη,tertiary,80.0,north,south,2019-12,49,,,,,,0.0,6.0,,2022-10-04,survey,medium
-ira-49-220,irakleio,701029109,Κουντουριώτου,residential,57.3,north-west,south-east,2019-12,49,,,,,,1.9,2.5,,2023-01-17,survey,medium
-ira-49-225,irakleio,41615261,Ρούμελης,residential,77.5,west,east,2019-12,49,6.8,,,,,1.1,1.8,,2021-04-01,survey,medium
-ira-51-257,irakleio,571029562,Αγίου Νεκταρίου,tertiary,70.4,south-east,north-west,2019-12,51,6.6,,,,,2.0,2.5,,2024-12-14,survey,medium
-ira-51-268,irakleio,83059345,Ηρακλείου,secondary,100.1,west,east,2019-12,51,,,,,,2.2,2.3,,2026-11-16,survey,medium
-ira-51-269,irakleio,83059403,Ηρακλείου,secondary,52.4,north-west,south-east,2019-12,51,,,,,,3.1,3.2,,2026-11-16,survey,medium
-ira-51-270,irakleio,32016207,Ηρακλείου,secondary,37.3,south-east,north-west,2019-12,51,8.7,0.0,0.0,0.0,0.0,,,,2024-05-09,survey,medium
-ira-51-273,irakleio,1281357281,Ηρακλείου,secondary,49.1,south-east,north-west,2019-12,51,9.6,,,,,0.9,1.3,,2024-05-10,survey,medium
-ira-51-274,irakleio,663853353,Ηρακλείου,secondary,83.5,south-east,north-west,2019-12,51,12.0,0.0,0.0,0.0,0.0,,,,2024-05-10,survey,medium
-ira-51-279,irakleio,1029689345,Ηρακλείου,secondary,13.6,south-east,north-west,2019-12,51,9.0,,,,,1.0,1.5,,2022-07-12,survey,medium
-ira-51-280,irakleio,1029689346,Ηρακλείου,secondary,65.1,south-east,north-west,2019-12,51,10.7,,,,,1.2,2.6,,2022-02-09,survey,medium
-ira-52-282,irakleio,1271203647,Ηρακλείου,secondary,9.3,south-east,north-west,2019-12,52,8.8,,,,,1.3,1.5,,2024-04-09,survey,medium
-ira-52-283,irakleio,701029111,Ηρακλείου,secondary,72.2,south-east,north-west,2019-12,52,9.5,,,,,0.0,1.7,,2026-04-21,survey,medium
-ira-52-286,irakleio,701029111,Ηρακλείου,secondary,46.6,south-east,north-west,2019-12,52,9.5,,,,,1.0,1.4,,2026-04-21,survey,medium
-ira-52-287,irakleio,388633308,Ηρακλείου,secondary,39.3,north-west,south-east,2019-12,52,10.8,,,,,1.9,2.0,,2026-11-16,survey,medium
-ira-53-330,irakleio,493956568,Σ. Καραγιώργη,tertiary,69.2,west,east,2019-12,53,6.0,2.0,2.0,2.0,2.0,,,,2020-02-15,survey,medium
-ira-54-337,irakleio,41615259,Ασπασίας,living_street,104.5,west,east,2019-12,54,6.2,,,,,1.9,2.1,,2021-05-31,survey,medium
-ira-54-349,irakleio,461015674,Αγίας Τριάδος,residential,58.6,north,south,2019-12,54,5.8,,,,,2.0,2.1,,2017-05-16,survey,medium
-ira-55-361,irakleio,44005575,Απόλλωνος,residential,143.8,south-east,north-west,2019-12,55,6.1,2.2,2.2,2.2,2.2,,,,2022-04-22,survey,medium
-ira-55-362,irakleio,44005575,Απόλλωνος,residential,101.8,south-east,north-west,2019-12,55,6.2,,,,,1.8,2.0,,2022-04-22,survey,medium
-ira-55-374,irakleio,41559637,Ήρας,tertiary,144.6,north-east,south-west,2019-12,55,5.7,1.0,1.0,1.0,1.0,,,,2022-09-08,survey,medium
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_page,survey_road_width_m,survey_sidewalk_left_min_m,survey_sidewalk_left_max_m,survey_sidewalk_right_min_m,survey_sidewalk_right_max_m,survey_sidewalk_narrower_m,survey_sidewalk_wider_m,survey_sidewalk_left_condition,survey_sidewalk_right_condition,survey_sidewalk_narrower_condition,survey_sidewalk_wider_condition,clear_passage_m,osm_last_edit,best_evidence,confidence
+ira-41-1,irakleio,1356301171,Αμαρουσίου,secondary,53.8,south-west,north-east,2019-12,41,9.8,0.0,0.0,0.0,0.0,,,,,,,,2025-02-03,survey,medium
+ira-41-4,irakleio,866714373,Αμαρουσίου,secondary,29.1,south-west,north-east,2019-12,41,7.4,,,,,1.5,1.7,,,worn,good,,2026-01-08,survey,medium
+ira-41-5,irakleio,866714373,Αμαρουσίου,secondary,36.9,south-west,north-east,2019-12,41,7.4,,,,,,,,,,,,2026-01-08,survey,medium
+ira-41-6,irakleio,866714373,Αμαρουσίου,secondary,254.6,south-west,north-east,2019-12,41,7.2,2.2,2.2,2.2,2.2,,,good,good,,,,2026-01-08,survey,medium
+ira-41-9,irakleio,1461681000,Αμαρουσίου,secondary,79.9,south,north,2019-12,41,6.0,,,,,2.2,2.8,,,good,good,,2025-12-26,survey,medium
+ira-41-10,irakleio,1025115162,Αμαρουσίου,secondary,179.1,south-west,north-east,2019-12,41,6.4,,,,,1.5,2.7,,,good,good,,2025-02-03,survey,medium
+ira-41-15,irakleio,754551057,Ηρακλείου,secondary,33.0,south-east,north-west,2019-12,41,7.8,,,,,1.5,3.2,,,good,good,,2026-04-21,survey,medium
+ira-41-16,irakleio,754551057,Ηρακλείου,secondary,39.3,south-east,north-west,2019-12,41,7.3,1.0,1.0,1.0,1.0,,,worn,worn,,,,2026-04-21,survey,medium
+ira-41-17,irakleio,1029687645,Ηρακλείου,secondary,107.3,east,west,2019-12,41,6.0,,,,,1.2,2.2,,,worn,good,,2022-02-09,survey,medium
+ira-41-18,irakleio,776850131,Ηρακλείου,secondary,19.1,south-east,north-west,2019-12,41,7.8,,,,,1.5,2.0,,,good,good,,2020-02-27,survey,medium
+ira-41-19,irakleio,730921730,Ηρακλείου,secondary,53.3,south-east,north-west,2019-12,41,7.9,,,,,1.0,2.0,,,good,worn,,2024-05-10,survey,medium
+ira-41-20,irakleio,730921730,Ηρακλείου,secondary,53.5,south-east,north-west,2019-12,41,8.6,,,,,1.0,2.0,,,worn,good,,2024-05-10,survey,medium
+ira-41-21,irakleio,730921730,Ηρακλείου,secondary,48.8,south-east,north-west,2019-12,41,10.0,,,,,1.0,2.0,,,worn,good,,2024-05-10,survey,medium
+ira-41-23,irakleio,730892011,Πλαπούτα,secondary,38.2,east,west,2019-12,41,6.0,,,,,1.7,2.2,,,good,good,,2024-11-20,survey,medium
+ira-41-24,irakleio,552388733,Πλαπούτα,secondary,63.7,north-east,south-west,2019-12,41,6.0,,,,,1.7,2.0,,,good,worn,,2026-04-21,survey,medium
+ira-41-25,irakleio,552388733,Πλαπούτα,secondary,55.9,north-east,south-west,2019-12,41,6.0,,,,,1.9,2.2,,,good,good,,2026-04-21,survey,medium
+ira-41-26,irakleio,552388733,Πλαπούτα,secondary,22.9,north-east,south-west,2019-12,41,11.5,,,,,1.9,2.5,,,good,good,,2026-04-21,survey,medium
+ira-41-27,irakleio,361401949,Πλαπούτα,secondary,76.5,north-east,south-west,2019-12,41,,,,,,2.2,2.5,,,worn,good,,2025-02-03,survey,medium
+ira-41-28,irakleio,361401949,Πλαπούτα,secondary,66.3,north-east,south-west,2019-12,41,,,,,,1.4,2.0,,,good,good,,2025-02-03,survey,medium
+ira-42-29,irakleio,361401949,Πλαπούτα,secondary,54.0,north-east,south-west,2019-12,42,,,,,,1.7,7.5,,,good,worn,,2025-02-03,survey,medium
+ira-42-33,irakleio,730892010,Πλαπούτα,secondary,85.3,north-east,south-west,2019-12,42,,,,,,2.2,2.5,,,good,good,,2025-02-03,survey,medium
+ira-42-34,irakleio,361401943,Πλαπούτα,secondary,72.8,north-east,south-west,2019-12,42,,,,,,2.1,2.6,,,good,good,,2025-02-03,survey,medium
+ira-42-35,irakleio,361401946,Πλαπούτα,secondary,47.6,north-east,south-west,2019-12,42,,,,,,2.1,2.5,,,good,good,,2025-02-03,survey,medium
+ira-42-36,irakleio,361401946,Πλαπούτα,secondary,37.6,north-east,south-west,2019-12,42,,,,,,2.2,7.4,,,worn,good,,2025-02-03,survey,medium
+ira-42-37,irakleio,230142007,Πλαπούτα,secondary,30.9,north-east,south-west,2019-12,42,,,,,,2.2,7.1,,,good,worn,,2025-02-03,survey,medium
+ira-42-40,irakleio,361401950,Πλαπούτα,secondary,13.4,north-east,south-west,2019-12,42,14.5,,,,,6.1,8.9,,,good,good,,2025-02-03,survey,medium
+ira-42-43,irakleio,230142007,Πλαπούτα,secondary,56.7,north-east,south-west,2019-12,42,,,,,,2.5,2.9,,,good,good,,2025-02-03,survey,medium
+ira-42-53,irakleio,83127568,25ης Μαρτίου,residential,47.8,south-east,north-west,2019-12,42,6.1,0.0,0.0,0.0,0.0,,,,,,,,2022-03-12,survey,medium
+ira-42-54,irakleio,83127568,25ης Μαρτίου,residential,149.6,south-east,north-west,2019-12,42,6.1,,,,,0.0,1.0,,,,good,,2022-03-12,survey,medium
+ira-43-55,irakleio,83127568,25ης Μαρτίου,residential,143.9,south-east,north-west,2019-12,43,6.1,,,,,0.7,2.7,,,worn,good,,2022-03-12,survey,medium
+ira-43-58,irakleio,83127568,25ης Μαρτίου,residential,61.3,south-east,north-west,2019-12,43,5.7,2.7,2.7,2.7,2.7,,,good,good,,,,2022-03-12,survey,medium
+ira-43-59,irakleio,83127568,25ης Μαρτίου,residential,125.1,south-east,north-west,2019-12,43,7.0,1.5,1.5,1.5,1.5,,,good,good,,,,2022-03-12,survey,medium
+ira-43-60,irakleio,223994766,Ελληνικής Παιδείας,residential,193.4,east,west,2019-12,43,8.5,0.0,0.0,0.0,0.0,,,,,,,,2022-06-29,survey,medium
+ira-43-61,irakleio,42865634,Πρασίνου Λόφου,residential,234.1,south-east,north-west,2019-12,43,8.7,0.0,0.0,0.0,0.0,,,,,,,,2022-06-29,survey,medium
+ira-43-62,irakleio,583812687,Πρασίνου Λόφου,residential,44.8,south-east,north-west,2019-12,43,6.5,,,,,0.0,1.9,,,,worn,,2022-03-12,survey,medium
+ira-43-63,irakleio,583812687,Πρασίνου Λόφου,residential,137.5,east,west,2019-12,43,6.6,,,,,1.5,1.9,,,worn,worn,,2022-03-12,survey,medium
+ira-43-66,irakleio,583812687,Πρασίνου Λόφου,residential,66.0,south-east,north-west,2019-12,43,6.8,,,,,,,,,,,,2022-03-12,survey,medium
+ira-43-67,irakleio,730892007,Πρασίνου Λόφου,tertiary,72.9,south-east,north-west,2019-12,43,6.6,,,,,1.0,2.0,,,good,worn,,2019-10-02,survey,medium
+ira-43-68,irakleio,730892007,Πρασίνου Λόφου,tertiary,14.3,south-east,north-west,2019-12,43,6.8,,,,,1.0,2.0,,,good,worn,,2019-10-02,survey,medium
+ira-43-69,irakleio,361401955,Πρασίνου Λόφου,tertiary,47.7,south-east,north-west,2019-12,43,7.4,,,,,1.0,2.1,,,good,worn,,2024-12-14,survey,medium
+ira-43-70,irakleio,361401955,Πρασίνου Λόφου,tertiary,9.8,south-east,north-west,2019-12,43,7.4,,,,,1.0,2.1,,,good,worn,,2024-12-14,survey,medium
+ira-43-71,irakleio,361401955,Πρασίνου Λόφου,tertiary,50.7,south-east,north-west,2019-12,43,7.7,,,,,1.6,1.7,,,good,good,,2024-12-14,survey,medium
+ira-43-72,irakleio,361401955,Πρασίνου Λόφου,tertiary,34.8,south-east,north-west,2019-12,43,8.5,,,,,1.2,1.9,,,worn,worn,,2024-12-14,survey,medium
+ira-43-74,irakleio,479393623,Πρασίνου Λόφου,tertiary,47.7,south-east,north-west,2019-12,43,7.6,,,,,1.7,2.6,,,worn,good,,2026-07-04,survey,medium
+ira-43-75,irakleio,479393623,Πρασίνου Λόφου,tertiary,47.8,south-east,north-west,2019-12,43,6.6,,,,,1.3,1.5,,,worn,good,,2026-07-04,survey,medium
+ira-43-76,irakleio,1501793044,Πρασίνου Λόφου,tertiary,46.9,south-east,north-west,2019-12,43,8.7,,,,,1.8,2.3,,,good,good,,2026-07-13,survey,medium
+ira-43-77,irakleio,1501793044,Πρασίνου Λόφου,tertiary,22.9,south-east,north-west,2019-12,43,8.3,,,,,1.2,1.7,,,good,good,,2026-07-13,survey,medium
+ira-43-78,irakleio,545637245,Πρασίνου Λόφου,tertiary,60.6,south-east,north-west,2019-12,43,8.0,,,,,1.5,2.5,,,worn,worn,,2026-07-13,survey,medium
+ira-43-79,irakleio,730892006,Πρασίνου Λόφου,tertiary,51.7,south-east,north-west,2019-12,43,5.8,,,,,2.0,2.3,,,worn,worn,,2026-07-13,survey,medium
+ira-43-80,irakleio,730921732,Πρασίνου Λόφου,tertiary,74.8,south-east,north-west,2019-12,43,6.1,,,,,1.4,2.0,,,worn,worn,,2026-07-13,survey,medium
+ira-43-81,irakleio,545656060,Πρασίνου Λόφου,tertiary,82.2,south-east,north-west,2019-12,43,5.7,,,,,1.8,2.0,,,worn,worn,,2026-07-13,survey,medium
+ira-44-82,irakleio,545656060,Πρασίνου Λόφου,tertiary,33.2,south-east,north-west,2019-12,44,6.1,,,,,1.5,2.0,,,good,good,,2026-07-13,survey,medium
+ira-44-83,irakleio,545656060,Πρασίνου Λόφου,tertiary,152.6,south-east,north-west,2019-12,44,6.7,,,,,1.5,2.5,,,worn,worn,,2026-07-13,survey,medium
+ira-44-84,irakleio,1535196915,Πρασίνου Λόφου,tertiary,67.0,south-east,north-west,2019-12,44,6.4,,,,,1.3,1.4,,,worn,worn,,2026-07-04,survey,medium
+ira-44-85,irakleio,1537911986,Πρασίνου Λόφου,tertiary,77.7,south-east,north-west,2019-12,44,6.4,,,,,1.7,3.3,,,worn,worn,,2026-07-13,survey,medium
+ira-44-86,irakleio,414167209,Πρασίνου Λόφου,tertiary,101.9,south-east,north-west,2019-12,44,6.5,,,,,2.0,3.0,,,worn,worn,,2026-07-13,survey,medium
+ira-44-87,irakleio,1502256343,Ηλέκτρας Αποστόλου,residential,12.0,south-west,north-east,2019-12,44,8.3,,,,,2.7,6.2,,,good,good,,2026-07-13,survey,medium
+ira-44-88,irakleio,374872879,Ηλέκτρας Αποστόλου,residential,126.4,south-west,north-east,2019-12,44,5.5,,,,,1.7,2.3,,,good,good,,2026-07-13,survey,medium
+ira-44-89,irakleio,414167207,Ηλέκτρας Αποστόλου,residential,71.4,south-west,north-east,2019-12,44,5.5,,,,,1.7,2.2,,,good,good,,2026-07-13,survey,medium
+ira-44-93,irakleio,545655231,Χρυσανθέμων,residential,91.7,north,south,2019-12,44,7.1,1.0,1.0,1.0,1.0,,,,,,,,2026-07-13,survey,medium
+ira-44-94,irakleio,32325560,Χρυσανθέμων,residential,124.5,north-east,south-west,2019-12,44,7.1,,,,,1.0,1.7,,,worn,good,,2026-07-13,survey,medium
+ira-44-95,irakleio,32325560,Χρυσανθέμων,residential,51.4,north-east,south-west,2019-12,44,7.2,,,,,0.5,1.8,,,worn,good,,2026-07-13,survey,medium
+ira-44-96,irakleio,192512038,Χρυσανθέμων,residential,70.2,north-east,south-west,2019-12,44,6.5,,,,,1.2,1.7,,,good,good,,2020-03-02,survey,medium
+ira-44-97,irakleio,192512038,Χρυσανθέμων,residential,80.9,north-east,south-west,2019-12,44,6.5,,,,,1.4,2.2,,,good,good,,2020-03-02,survey,medium
+ira-44-98,irakleio,192512038,Χρυσανθέμων,residential,58.8,north-east,south-west,2019-12,44,6.0,,,,,1.7,2.0,,,good,worn,,2020-03-02,survey,medium
+ira-44-99,irakleio,192512038,Χρυσανθέμων,residential,62.1,north-east,south-west,2019-12,44,6.2,,,,,1.5,1.7,,,good,good,,2020-03-02,survey,medium
+ira-44-100,irakleio,192512038,Χρυσανθέμων,residential,71.3,north-east,south-west,2019-12,44,6.5,,,,,1.2,1.7,,,good,good,,2020-03-02,survey,medium
+ira-44-101,irakleio,192512038,Χρυσανθέμων,residential,66.0,north-east,south-west,2019-12,44,7.0,,,,,1.2,1.5,,,good,good,,2020-03-02,survey,medium
+ira-44-102,irakleio,192512038,Χρυσανθέμων,residential,95.0,north-east,south-west,2019-12,44,7.0,,,,,1.2,1.7,,,good,good,,2020-03-02,survey,medium
+ira-44-103,irakleio,192512038,Χρυσανθέμων,residential,106.2,north-east,south-west,2019-12,44,7.0,1.5,1.5,1.5,1.5,,,good,good,,,,2020-03-02,survey,medium
+ira-44-104,irakleio,200216664,Ηλέκτρας Αποστόλου,residential,132.5,north-east,south-west,2019-12,44,5.5,1.4,1.4,1.4,1.4,,,good,good,,,,2024-12-14,survey,medium
+ira-44-106,irakleio,730921735,Αυγής,tertiary,54.4,west,east,2019-12,44,5.5,1.5,1.5,1.5,1.5,,,good,good,,,,2022-09-08,survey,medium
+ira-45-107,irakleio,41559673,Αυγής,tertiary,58.1,west,east,2019-12,45,7.0,1.0,1.0,1.0,1.0,,,good,good,,,,2022-09-08,survey,medium
+ira-45-108,irakleio,41559673,Αυγής,tertiary,72.8,west,east,2019-12,45,7.0,1.7,1.7,1.7,1.7,,,good,good,,,,2022-09-08,survey,medium
+ira-45-109,irakleio,41559673,Αυγής,tertiary,48.5,west,east,2019-12,45,6.8,,,,,1.5,1.7,,,good,good,,2022-09-08,survey,medium
+ira-45-110,irakleio,41559673,Αυγής,tertiary,21.0,west,east,2019-12,45,6.8,,,,,1.0,1.5,,,worn,good,,2022-09-08,survey,medium
+ira-45-111,irakleio,41559673,Αυγής,tertiary,45.6,north-west,south-east,2019-12,45,8.7,,,,,0.0,1.2,,,,good,,2022-09-08,survey,medium
+ira-45-112,irakleio,545639615,Αυγής,tertiary,50.2,north-west,south-east,2019-12,45,7.5,,,,,1.2,3.5,,,good,good,,2024-12-14,survey,medium
+ira-45-113,irakleio,545639615,Αυγής,tertiary,25.3,north-west,south-east,2019-12,45,7.1,,,,,3.5,4.0,,,good,good,,2024-12-14,survey,medium
+ira-45-114,irakleio,545639615,Αυγής,tertiary,33.0,north-west,south-east,2019-12,45,7.0,,,,,1.0,2.0,,,,good,,2024-12-14,survey,medium
+ira-45-115,irakleio,545639615,Αυγής,tertiary,45.1,north-west,south-east,2019-12,45,6.7,,,,,0.8,1.5,,,good,good,,2024-12-14,survey,medium
+ira-45-116,irakleio,255814389,Ανατολής,tertiary,77.6,south-east,north-west,2019-12,45,6.2,,,,,1.7,1.8,,,good,good,,2026-04-21,survey,medium
+ira-45-117,irakleio,255814389,Ανατολής,tertiary,39.7,south-east,north-west,2019-12,45,6.4,,,,,1.7,1.8,,,good,good,,2026-04-21,survey,medium
+ira-45-118,irakleio,255814389,Ανατολής,tertiary,48.9,south-east,north-west,2019-12,45,6.0,,,,,1.4,1.8,,,good,good,,2026-04-21,survey,medium
+ira-45-119,irakleio,255814389,Ανατολής,tertiary,38.5,south-east,north-west,2019-12,45,6.2,,,,,1.5,1.7,,,good,good,,2026-04-21,survey,medium
+ira-45-120,irakleio,255814389,Ανατολής,tertiary,64.9,south-east,north-west,2019-12,45,6.1,1.8,1.8,1.8,1.8,,,good,good,,,,2026-04-21,survey,medium
+ira-45-121,irakleio,255814389,Ανατολής,tertiary,61.6,south-east,north-west,2019-12,45,5.9,,,,,1.0,1.3,,,good,good,,2026-04-21,survey,medium
+ira-45-122,irakleio,730892003,Ανατολής,tertiary,54.8,south-east,north-west,2019-12,45,6.1,1.0,1.0,1.0,1.0,,,good,good,,,,2026-04-21,survey,medium
+ira-45-123,irakleio,730892003,Ανατολής,tertiary,54.5,south-east,north-west,2019-12,45,6.1,1.0,1.0,1.0,1.0,,,good,good,,,,2026-04-21,survey,medium
+ira-45-124,irakleio,730892003,Ανατολής,tertiary,69.8,south-east,north-west,2019-12,45,6.1,0.9,0.9,0.9,0.9,,,good,good,,,,2026-04-21,survey,medium
+ira-45-128,irakleio,42865616,Καλαβρύτων,residential,107.6,south-west,north-east,2019-12,45,6.4,1.2,1.2,1.2,1.2,,,,,,,,2026-04-21,survey,medium
+ira-45-129,irakleio,42865616,Καλαβρύτων,residential,137.0,south,north,2019-12,45,5.8,,,,,1.5,2.3,,,good,good,,2026-04-21,survey,medium
+ira-45-130,irakleio,730921733,Αγίας Λαύρας,residential,140.3,south-west,north-east,2019-12,45,6.6,1.5,1.5,1.5,1.5,,,good,good,,,,2026-04-21,survey,medium
+ira-45-131,irakleio,43950796,Αγίας Λαύρας,residential,86.1,south-west,north-east,2019-12,45,6.5,,,,,1.5,1.7,,,good,good,,2024-12-14,survey,medium
+ira-46-132,irakleio,43950796,Αγίας Λαύρας,residential,79.7,south-west,north-east,2019-12,46,6.5,,,,,1.9,2.0,,,good,good,,2024-12-14,survey,medium
+ira-46-133,irakleio,43950796,Αγίας Λαύρας,residential,109.5,south-west,north-east,2019-12,46,6.5,2.2,2.2,2.2,2.2,,,,,,,,2024-12-14,survey,medium
+ira-46-134,irakleio,43950796,Αγίας Λαύρας,residential,90.7,south-west,north-east,2019-12,46,6.5,1.7,1.7,1.7,1.7,,,good,good,,,,2024-12-14,survey,medium
+ira-46-135,irakleio,32070247,Ιωαννίνων,residential,77.1,north-west,south-east,2019-12,46,6.7,,,,,0.7,3.2,,,worn,worn,,2022-03-12,survey,medium
+ira-46-136,irakleio,32070247,Ιωαννίνων,residential,15.9,north-west,south-east,2019-12,46,5.8,,,,,0.0,4.4,,,,worn,,2022-03-12,survey,medium
+ira-46-137,irakleio,32070247,Ιωαννίνων,residential,46.2,north-west,south-east,2019-12,46,6.8,0.7,0.7,0.7,0.7,,,worn,worn,,,,2022-03-12,survey,medium
+ira-46-138,irakleio,32070247,Ιωαννίνων,residential,28.9,north-west,south-east,2019-12,46,5.9,,,,,0.7,2.0,,,worn,good,,2022-03-12,survey,medium
+ira-46-139,irakleio,32070247,Ιωαννίνων,residential,34.2,north-west,south-east,2019-12,46,6.1,,,,,0.0,0.8,,,,worn,,2022-03-12,survey,medium
+ira-46-143,irakleio,266938787,Αργολικού,residential,45.8,south-west,north-east,2019-12,46,5.0,,,,,1.0,1.5,,,worn,good,,2020-11-18,survey,medium
+ira-46-144,irakleio,874032614,Αργολικού,residential,48.1,south-west,north-east,2019-12,46,5.8,,,,,1.0,1.2,,,worn,good,,2025-03-14,survey,medium
+ira-46-145,irakleio,41559937,Κολοκοτρώνη,tertiary,139.4,north-west,south-east,2019-12,46,,,,,,2.2,2.5,,,good,good,,2026-11-16,survey,medium
+ira-46-146,irakleio,41559937,Κολοκοτρώνη,tertiary,66.5,north,south,2019-12,46,,,,,,2.1,2.2,,,good,good,,2026-11-16,survey,medium
+ira-46-147,irakleio,41559937,Κολοκοτρώνη,tertiary,74.8,north-east,south-west,2019-12,46,,,,,,1.7,2.2,,,good,good,,2026-11-16,survey,medium
+ira-46-148,irakleio,41559935,Κολοκοτρώνη,tertiary,111.6,north-east,south-west,2019-12,46,,,,,,2.2,2.7,,,good,good,,2026-11-16,survey,medium
+ira-46-149,irakleio,41559937,Κολοκοτρώνη,tertiary,98.1,north-east,south-west,2019-12,46,,,,,,2.3,2.7,,,good,good,,2026-11-16,survey,medium
+ira-46-150,irakleio,1501793048,Κολοκοτρώνη,tertiary,85.7,north-east,south-west,2019-12,46,,,,,,2.2,2.4,,,worn,good,,2026-11-16,survey,medium
+ira-46-151,irakleio,41559937,Κολοκοτρώνη,tertiary,129.0,north-east,south-west,2019-12,46,,,,,,2.2,2.4,,,good,worn,,2026-11-16,survey,medium
+ira-46-152,irakleio,1502323173,Κολοκοτρώνη,tertiary,94.2,north-east,south-west,2019-12,46,,,,,,2.0,2.3,,,good,good,,2026-11-16,survey,medium
+ira-46-153,irakleio,41559938,Κολοκοτρώνη,tertiary,97.4,north,south,2019-12,46,5.6,1.2,1.2,1.2,1.2,,,good,good,,,,2021-04-02,survey,medium
+ira-46-154,irakleio,41559938,Κολοκοτρώνη,tertiary,84.5,north,south,2019-12,46,7.0,1.0,1.0,1.0,1.0,,,worn,worn,,,,2021-04-02,survey,medium
+ira-46-155,irakleio,96095870,Κολοκοτρώνη,tertiary,103.7,north,south,2019-12,46,8.4,,,,,1.7,2.0,,,good,good,,2021-04-02,survey,medium
+ira-46-156,irakleio,730921731,Πεύκων,tertiary,32.3,south-east,north-west,2019-12,46,7.1,,,,,2.0,2.5,,,worn,good,,2024-11-20,survey,medium
+ira-47-157,irakleio,730921731,Πεύκων,tertiary,39.7,south-east,north-west,2019-12,47,7.0,,,,,1.7,1.8,,,worn,worn,,2024-11-20,survey,medium
+ira-47-158,irakleio,730921731,Πεύκων,tertiary,22.2,south-east,north-west,2019-12,47,7.0,,,,,1.7,1.8,,,worn,worn,,2024-11-20,survey,medium
+ira-47-159,irakleio,730921731,Πεύκων,tertiary,33.2,south-east,north-west,2019-12,47,11.0,,,,,3.7,4.5,,,good,good,,2024-11-20,survey,medium
+ira-47-160,irakleio,545635631,Πεύκων,tertiary,42.9,south-east,north-west,2019-12,47,7.2,1.5,1.5,1.5,1.5,,,worn,worn,,,,2019-10-03,survey,medium
+ira-47-161,irakleio,545635631,Πεύκων,tertiary,24.7,south-east,north-west,2019-12,47,7.0,,,,,1.7,2.0,,,worn,worn,,2019-10-03,survey,medium
+ira-47-162,irakleio,545635631,Πεύκων,tertiary,74.0,south-east,north-west,2019-12,47,6.2,,,,,2.3,5.0,,,good,good,,2019-10-03,survey,medium
+ira-47-163,irakleio,545635631,Πεύκων,tertiary,35.7,south-east,north-west,2019-12,47,6.7,,,,,2.2,3.2,,,good,good,,2019-10-03,survey,medium
+ira-47-164,irakleio,545635631,Πεύκων,tertiary,39.5,south-east,north-west,2019-12,47,6.3,,,,,1.7,2.7,,,worn,worn,,2019-10-03,survey,medium
+ira-47-167,irakleio,1537907958,Πεύκων,tertiary,23.8,south-east,north-west,2019-12,47,8.0,,,,,2.3,2.4,,,good,good,,2026-07-13,survey,medium
+ira-47-168,irakleio,1537907958,Πεύκων,tertiary,67.6,south-east,north-west,2019-12,47,7.4,,,,,2.3,2.4,,,good,good,,2026-07-13,survey,medium
+ira-47-169,irakleio,545655238,Πεύκων,tertiary,22.3,south-east,north-west,2019-12,47,7.1,,,,,1.7,2.5,,,good,good,,2026-07-13,survey,medium
+ira-47-170,irakleio,545655238,Πεύκων,tertiary,35.0,south-east,north-west,2019-12,47,6.9,,,,,1.7,2.5,,,good,good,,2026-07-13,survey,medium
+ira-47-174,irakleio,730892012,Πεύκων,tertiary,78.0,south-east,north-west,2019-12,47,7.0,,,,,2.2,2.5,,,good,good,,2026-07-13,survey,medium
+ira-47-177,irakleio,200270861,Πεύκων,tertiary,47.1,south-east,north-west,2019-12,47,7.3,,,,,1.7,2.0,,,good,good,,2026-07-13,survey,medium
+ira-47-178,irakleio,200270861,Πεύκων,tertiary,92.0,south-east,north-west,2019-12,47,7.0,,,,,1.7,2.0,,,good,good,,2026-07-13,survey,medium
+ira-47-179,irakleio,15423712,Πεύκων,tertiary,80.6,south-east,north-west,2019-12,47,5.7,,,,,1.7,1.9,,,good,good,,2026-07-13,survey,medium
+ira-47-180,irakleio,15423712,Πεύκων,tertiary,93.9,south-east,north-west,2019-12,47,6.0,,,,,1.7,1.9,,,good,good,,2026-07-13,survey,medium
+ira-47-181,irakleio,83059396,Δωδεκανήσου,secondary,164.7,north-east,south-west,2019-12,47,6.0,0.9,0.9,0.9,0.9,,,good,good,,,,2021-07-16,survey,medium
+ira-48-182,irakleio,83059396,Δωδεκανήσου,secondary,91.0,north,south,2019-12,48,6.0,0.9,0.9,0.9,0.9,,,good,good,,,,2021-07-16,survey,medium
+ira-48-183,irakleio,1336294773,Πλαπούτα,secondary,39.4,west,east,2019-12,48,5.8,,,,,1.7,2.2,,,good,good,,2024-11-20,survey,medium
+ira-48-186,irakleio,32227711,Πίνδου,secondary,148.3,south,north,2019-12,48,4.2,,,,,1.0,1.5,,,good,good,,2022-03-14,survey,medium
+ira-48-190,irakleio,253808883,Κομνηνού Διομήδους,residential,14.6,south,north,2019-12,48,5.0,1.9,1.9,1.9,1.9,,,good,good,,,,2015-10-20,survey,medium
+ira-48-193,irakleio,83059401,Βορείου Ηπείρου,residential,81.7,north-east,south-west,2019-12,48,5.7,1.2,1.2,1.2,1.2,,,good,good,,,,2022-10-14,survey,medium
+ira-48-194,irakleio,571024685,Δρυάδων,tertiary,96.9,south-west,north-east,2019-12,48,7.3,2.0,2.0,2.0,2.0,,,good,good,,,,2026-04-21,survey,medium
+ira-48-195,irakleio,571024685,Δρυάδων,tertiary,54.0,south-west,north-east,2019-12,48,7.0,,,,,2.0,2.4,,,good,good,,2026-04-21,survey,medium
+ira-48-196,irakleio,730923363,Δρυάδων,tertiary,106.7,south-west,north-east,2019-12,48,7.6,,,,,1.7,2.2,,,good,good,,2024-12-14,survey,medium
+ira-48-197,irakleio,730923364,Δρυάδων,tertiary,97.1,south-west,north-east,2019-12,48,7.6,1.5,1.5,1.5,1.5,,,good,good,,,,2026-04-21,survey,medium
+ira-48-198,irakleio,730923364,Δρυάδων,tertiary,147.1,south-west,north-east,2019-12,48,8.0,1.9,1.9,1.9,1.9,,,good,good,,,,2026-04-21,survey,medium
+ira-48-199,irakleio,730923365,Δρυάδων,tertiary,81.6,south-west,north-east,2019-12,48,7.8,1.7,1.7,1.7,1.7,,,,,,,,2026-04-21,survey,medium
+ira-48-200,irakleio,664001264,Αγίου Νεκταρίου,tertiary,56.3,south-east,north-west,2019-12,48,7.6,,,,,1.7,1.9,,,good,good,,2023-11-24,survey,medium
+ira-48-201,irakleio,664001264,Αγίου Νεκταρίου,tertiary,49.9,south-east,north-west,2019-12,48,8.0,,,,,1.7,2.2,,,good,good,,2023-11-24,survey,medium
+ira-48-202,irakleio,664001264,Αγίου Νεκταρίου,tertiary,93.3,south-east,north-west,2019-12,48,7.3,1.9,1.9,1.9,1.9,,,good,good,,,,2023-11-24,survey,medium
+ira-48-203,irakleio,664001265,Αγίου Νεκταρίου,tertiary,54.2,south-east,north-west,2019-12,48,7.5,,,,,2.0,2.2,,,worn,good,,2026-04-28,survey,medium
+ira-48-204,irakleio,545686486,Αγίου Νεκταρίου,tertiary,74.9,south-east,north-west,2019-12,48,6.8,1.9,1.9,1.9,1.9,,,good,good,,,,2026-04-21,survey,medium
+ira-49-210,irakleio,388633302,Μελίνας Μερκούρη,tertiary,116.9,north,south,2019-12,49,,,,,,0.0,5.0,,,,good,,2022-10-04,survey,medium
+ira-49-211,irakleio,388633295,Μελίνας Μερκούρη,tertiary,85.4,north-east,south-west,2019-12,49,,,,,,0.0,4.9,,,,good,,2022-10-04,survey,medium
+ira-49-213,irakleio,977757267,Νεότητος,residential,80.0,south-west,north-east,2019-12,49,7.2,,,,,1.1,4.4,,,worn,good,,2021-08-30,survey,medium
+ira-49-214,irakleio,977757266,Νεότητος,residential,76.4,south-west,north-east,2019-12,49,5.8,,,,,1.9,2.8,,,good,good,,2021-08-30,survey,medium
+ira-49-215,irakleio,1100858528,Νεότητος,residential,44.9,south-west,north-east,2019-12,49,6.8,,,,,1.6,2.0,,,good,good,,2022-10-04,survey,medium
+ira-49-216,irakleio,43950817,Νεότητος,residential,113.0,south-west,north-east,2019-12,49,6.8,,,,,1.6,2.0,,,good,good,,2026-04-21,survey,medium
+ira-49-221,irakleio,701029109,Κουντουριώτου,residential,190.8,south,north,2019-12,49,,2.2,2.2,2.2,2.2,,,,,,,,2023-01-17,survey,medium
+ira-49-222,irakleio,701029109,Κουντουριώτου,residential,60.0,south-east,north-west,2019-12,49,,,,,,1.0,2.3,,,worn,good,,2023-01-17,survey,medium
+ira-49-223,irakleio,43950821,Κουντουριώτου,residential,81.5,south-east,north-west,2019-12,49,,,,,,2.0,2.7,,,good,good,,2024-11-28,survey,medium
+ira-49-224,irakleio,43950821,Κουντουριώτου,residential,89.3,south-east,north-west,2019-12,49,,,,,,1.8,2.1,,,good,worn,,2024-11-28,survey,medium
+ira-49-226,irakleio,414167208,Πεύκων,tertiary,61.4,south-east,north-west,2019-12,49,6.0,2.0,2.0,2.0,2.0,,,good,good,,,,2019-01-17,survey,medium
+ira-49-227,irakleio,414167208,Πεύκων,tertiary,155.8,south-east,north-west,2019-12,49,6.0,,,,,1.9,2.1,,,good,good,,2019-01-17,survey,medium
+ira-49-228,irakleio,414167208,Πεύκων,tertiary,68.0,south-east,north-west,2019-12,49,4.5,,,,,1.9,2.2,,,worn,worn,,2019-01-17,survey,medium
+ira-49-229,irakleio,618573413,Πεύκων,tertiary,95.2,south-east,north-west,2019-12,49,3.5,,,,,2.8,3.5,,,good_obstacles,good_obstacles,,2025-09-17,survey,medium
+ira-49-230,irakleio,43580946,Πρασίνου Λόφου,tertiary,57.7,north-west,south-east,2019-12,49,3.6,,,,,2.4,3.9,,,worn,worn,,2026-05-31,survey,medium
+ira-49-231,irakleio,43580946,Πρασίνου Λόφου,tertiary,44.4,north-west,south-east,2019-12,49,5.7,,,,,2.1,2.5,,,worn,worn,,2026-05-31,survey,medium
+ira-50-234,irakleio,661875047,Πρασίνου Λόφου,tertiary,79.4,north-west,south-east,2019-12,50,6.3,,,,,2.9,3.0,,,good,good,,2026-04-28,survey,medium
+ira-50-235,irakleio,661875047,Πρασίνου Λόφου,tertiary,42.6,north-west,south-east,2019-12,50,6.5,,,,,2.5,2.6,,,good,good,,2026-04-28,survey,medium
+ira-50-236,irakleio,661875047,Πρασίνου Λόφου,tertiary,41.2,north-west,south-east,2019-12,50,6.5,,,,,2.5,3.0,,,good,worn,,2026-04-28,survey,medium
+ira-50-237,irakleio,245636384,Ήρας,residential,75.7,south-west,north-east,2019-12,50,5.1,,,,,0.9,1.7,,,worn,good,,2025-09-17,survey,medium
+ira-50-238,irakleio,245636384,Ήρας,residential,161.2,south-west,north-east,2019-12,50,5.1,,,,,1.1,1.7,,,worn,good,,2025-09-17,survey,medium
+ira-50-239,irakleio,43950815,Πολυτεχνείου,tertiary,87.1,north-east,south-west,2019-12,50,6.1,,,,,1.7,6.2,,,worn,good,,2020-06-26,survey,medium
+ira-50-240,irakleio,235097570,Πολυτεχνείου,tertiary,119.0,north-east,south-west,2019-12,50,5.7,,,,,1.7,2.6,,,good,good,,2021-04-01,survey,medium
+ira-50-241,irakleio,235097570,Πολυτεχνείου,tertiary,73.8,north-east,south-west,2019-12,50,6.0,,,,,1.8,2.0,,,good,good,,2021-04-01,survey,medium
+ira-50-242,irakleio,235097570,Πολυτεχνείου,tertiary,96.8,north-east,south-west,2019-12,50,6.0,1.2,1.2,1.2,1.2,,,good_obstacles,good_obstacles,,,,2021-04-01,survey,medium
+ira-50-243,irakleio,41559620,Πολυτεχνείου,tertiary,167.6,north-east,south-west,2019-12,50,5.6,,,,,1.0,1.4,,,,good,,2024-12-14,survey,medium
+ira-50-244,irakleio,41559620,Πολυτεχνείου,tertiary,77.2,north-east,south-west,2019-12,50,5.6,,,,,0.8,1.6,,,worn,worn,,2024-12-14,survey,medium
+ira-50-245,irakleio,192512045,Σαλαμίνος,tertiary,75.4,south-west,north-east,2019-12,50,5.8,,,,,2.3,2.4,,,worn,good,,2022-01-03,survey,medium
+ira-50-246,irakleio,192512045,Σαλαμίνος,tertiary,100.3,south-west,north-east,2019-12,50,5.5,,,,,1.0,2.6,,,good,good,,2022-01-03,survey,medium
+ira-50-247,irakleio,545653759,Βάκχου,residential,36.6,south-west,north-east,2019-12,50,6.6,,,,,1.3,2.3,,,worn,worn,,2024-02-24,survey,medium
+ira-50-248,irakleio,545653759,Βάκχου,residential,74.6,south-west,north-east,2019-12,50,6.1,,,,,1.5,1.7,,,worn,worn,,2024-02-24,survey,medium
+ira-50-249,irakleio,545653759,Βάκχου,residential,75.9,south-west,north-east,2019-12,50,6.1,,,,,1.9,2.0,,,good,good,,2024-02-24,survey,medium
+ira-50-250,irakleio,545653759,Βάκχου,residential,111.4,south-west,north-east,2019-12,50,6.1,,,,,1.8,2.0,,,worn,worn,,2024-02-24,survey,medium
+ira-50-251,irakleio,571029562,Αγίου Νεκταρίου,tertiary,56.7,south-east,north-west,2019-12,50,6.8,,,,,1.2,2.0,,,good,worn,,2024-12-14,survey,medium
+ira-50-252,irakleio,571029562,Αγίου Νεκταρίου,tertiary,66.4,south-east,north-west,2019-12,50,6.8,,,,,1.0,2.0,,,worn,good,,2024-12-14,survey,medium
+ira-50-253,irakleio,571029562,Αγίου Νεκταρίου,tertiary,86.7,south-east,north-west,2019-12,50,7.0,,,,,2.4,2.5,,,worn,worn,,2024-12-14,survey,medium
+ira-50-254,irakleio,571029562,Αγίου Νεκταρίου,tertiary,79.0,south-east,north-west,2019-12,50,7.0,,,,,2.2,2.5,,,good,good,,2024-12-14,survey,medium
+ira-50-255,irakleio,571029562,Αγίου Νεκταρίου,tertiary,53.9,south-east,north-west,2019-12,50,7.0,2.4,2.4,2.4,2.4,,,good,good,,,,2024-12-14,survey,medium
+ira-51-258,irakleio,663300926,Αγίου Νεκταρίου,tertiary,90.8,south-east,north-west,2019-12,51,6.0,,,,,2.6,3.6,,,worn,good,,2023-08-09,survey,medium
+ira-51-259,irakleio,1029691221,Ιφιγενείας,tertiary,24.2,south,north,2019-12,51,12.8,,,,,1.0,2.0,,,good,good,,2026-04-26,survey,medium
+ira-51-260,irakleio,1029691221,Ιφιγενείας,tertiary,92.1,south,north,2019-12,51,11.2,,,,,1.7,1.8,,,worn,worn,,2026-04-26,survey,medium
+ira-51-261,irakleio,1029691221,Ιφιγενείας,tertiary,91.6,south,north,2019-12,51,10.8,,,,,1.5,1.8,,,worn,worn,,2026-04-26,survey,medium
+ira-51-262,irakleio,1029691221,Ιφιγενείας,tertiary,83.0,south,north,2019-12,51,11.5,,,,,1.6,1.9,,,worn,good,,2026-04-26,survey,medium
+ira-51-263,irakleio,1029691221,Ιφιγενείας,tertiary,101.4,south-west,north-east,2019-12,51,11.0,,,,,1.3,1.9,,,worn,worn,,2026-04-26,survey,medium
+ira-51-264,irakleio,1029691232,Ιφιγενείας,tertiary,76.2,south-west,north-east,2019-12,51,11.0,,,,,2.0,2.2,,,worn,worn,,2026-04-26,survey,medium
+ira-51-265,irakleio,1029691232,Ιφιγενείας,tertiary,142.4,south-west,north-east,2019-12,51,11.2,,,,,1.8,2.6,,,worn,worn,,2026-04-26,survey,medium
+ira-51-266,irakleio,1029691232,Ιφιγενείας,tertiary,61.9,south-west,north-east,2019-12,51,11.4,,,,,1.8,2.2,,,worn,worn,,2026-04-26,survey,medium
+ira-51-267,irakleio,679429769,Ιφιγενείας,tertiary,122.9,south-west,north-east,2019-12,51,10.8,,,,,2.2,3.0,,,worn,good,,2024-07-04,survey,medium
+ira-51-271,irakleio,32016207,Ηρακλείου,secondary,98.8,south-east,north-west,2019-12,51,8.6,0.0,0.0,0.0,0.0,,,,,,,,2024-05-09,survey,medium
+ira-51-272,irakleio,1029689336,Ηρακλείου,secondary,102.5,south-east,north-west,2019-12,51,8.6,,,,,0.0,1.5,,,,worn,,2022-07-12,survey,medium
+ira-51-275,irakleio,663853353,Ηρακλείου,secondary,124.1,south-east,north-west,2019-12,51,9.4,,,,,0.0,2.0,,,,worn,,2024-05-10,survey,medium
+ira-51-276,irakleio,399926593,Ηρακλείου,secondary,90.2,south-east,north-west,2019-12,51,9.0,,,,,1.5,1.8,,,worn,worn,,2022-02-02,survey,medium
+ira-51-277,irakleio,680208643,Ηρακλείου,secondary,97.2,south-east,north-west,2019-12,51,9.2,,,,,0.0,1.4,,,,good,,2024-05-10,survey,medium
+ira-51-278,irakleio,680208643,Ηρακλείου,secondary,84.5,south-east,north-west,2019-12,51,8.6,,,,,0.0,2.2,,,,good,,2024-05-10,survey,medium
+ira-51-281,irakleio,730891999,Ηρακλείου,secondary,172.8,south-east,north-west,2019-12,51,10.2,,,,,1.0,2.3,,,worn,worn,,2024-05-10,survey,medium
+ira-52-284,irakleio,701029111,Ηρακλείου,secondary,32.7,south-east,north-west,2019-12,52,8.8,,,,,1.3,2.4,,,worn,good,,2026-04-21,survey,medium
+ira-52-285,irakleio,701029111,Ηρακλείου,secondary,39.8,south-east,north-west,2019-12,52,9.0,,,,,0.0,1.2,,,,worn,,2026-04-21,survey,medium
+ira-52-288,irakleio,258299480,Αττικής,tertiary,132.2,west,east,2019-12,52,6.8,,,,,2.2,2.3,,,worn,worn,,2026-04-21,survey,medium
+ira-52-289,irakleio,258299480,Αττικής,tertiary,70.7,west,east,2019-12,52,8.3,2.5,2.5,2.5,2.5,,,good,good,,,,2026-04-21,survey,medium
+ira-52-290,irakleio,258299480,Αττικής,tertiary,58.1,west,east,2019-12,52,8.3,,,,,1.0,2.3,,,worn,good,,2026-04-21,survey,medium
+ira-52-291,irakleio,553096330,Αττικής,tertiary,126.0,west,east,2019-12,52,6.9,,,,,1.3,2.6,,,worn,good,,2026-04-21,survey,medium
+ira-52-292,irakleio,553096330,Αττικής,tertiary,81.9,west,east,2019-12,52,8.0,2.0,2.0,2.0,2.0,,,,,,,,2026-04-21,survey,medium
+ira-52-293,irakleio,553096330,Αττικής,tertiary,70.6,west,east,2019-12,52,8.0,,,,,1.2,1.9,,,worn,good,,2026-04-21,survey,medium
+ira-52-294,irakleio,41615219,Πλατεία Νικηφόρου Μανδηλαρά,residential,40.4,south,north,2019-12,52,7.5,,,,,1.5,1.9,,,good,worn,,2020-02-14,survey,medium
+ira-52-295,irakleio,41615219,Πλατεία Νικηφόρου Μανδηλαρά,residential,29.8,south-west,north-east,2019-12,52,7.5,,,,,1.5,1.8,,,good,worn,,2020-02-14,survey,medium
+ira-52-296,irakleio,493956569,Ποσειδώνος,residential,61.1,south-west,north-east,2019-12,52,6.3,,,,,1.8,1.9,,,good,good,,2022-04-22,survey,medium
+ira-52-297,irakleio,493956569,Ποσειδώνος,residential,46.7,south-west,north-east,2019-12,52,6.0,,,,,1.7,1.8,,,good_obstacles,good_obstacles,,2022-04-22,survey,medium
+ira-52-298,irakleio,545642876,Ηρακλειδών,residential,67.4,south-west,north-east,2019-12,52,6.1,,,,,1.8,1.9,,,worn,good,,2021-04-01,survey,medium
+ira-52-299,irakleio,545642876,Ηρακλειδών,residential,134.4,south-west,north-east,2019-12,52,6.1,,,,,1.5,1.9,,,good,worn,,2021-04-01,survey,medium
+ira-52-301,irakleio,664237955,Παναγιώτη Μικρόπουλου,residential,88.2,north-west,south-east,2019-12,52,6.0,,,,,1.9,2.0,,,good,good,,2019-01-18,survey,medium
+ira-52-302,irakleio,664237955,Παναγιώτη Μικρόπουλου,residential,61.9,north-west,south-east,2019-12,52,5.9,,,,,1.9,2.2,,,good,worn,,2019-01-18,survey,medium
+ira-52-303,irakleio,664237954,Παναγιώτη Μικρόπουλου,residential,89.8,north-west,south-east,2019-12,52,5.8,,,,,1.9,2.2,,,good,good,,2019-01-17,survey,medium
+ira-52-306,irakleio,96122202,Κασταμονής,tertiary,105.6,south-west,north-east,2019-12,52,7.5,,,,,2.0,2.1,,,worn,worn,,2019-01-18,survey,medium
+ira-53-307,irakleio,96122202,Κασταμονής,tertiary,42.8,south-west,north-east,2019-12,53,7.5,,,,,2.0,2.1,,,worn,worn,,2019-01-18,survey,medium
+ira-53-308,irakleio,96122202,Κασταμονής,tertiary,94.7,south-west,north-east,2019-12,53,7.0,,,,,2.2,2.4,,,worn,worn,,2019-01-18,survey,medium
+ira-53-309,irakleio,96122202,Κασταμονής,tertiary,91.2,south-west,north-east,2019-12,53,7.0,,,,,2.1,2.4,,,good,good,,2019-01-18,survey,medium
+ira-53-310,irakleio,1501793051,Κασταμονής,tertiary,109.7,south-west,north-east,2019-12,53,7.4,,,,,2.1,2.2,,,good,worn,,2026-04-21,survey,medium
+ira-53-311,irakleio,489427239,Κασταμονής,tertiary,155.6,south-west,north-east,2019-12,53,7.0,,,,,1.8,2.1,,,worn,worn,,2026-04-21,survey,medium
+ira-53-312,irakleio,96122209,Αλέκου Παναγούλη,tertiary,42.7,south,north,2019-12,53,7.1,,,,,2.3,3.4,,,good,good,,2022-07-12,survey,medium
+ira-53-313,irakleio,96122209,Αλέκου Παναγούλη,tertiary,69.5,south,north,2019-12,53,6.5,,,,,2.3,2.5,,,worn,worn,,2022-07-12,survey,medium
+ira-53-314,irakleio,96122209,Αλέκου Παναγούλη,tertiary,127.9,south,north,2019-12,53,8.8,,,,,1.5,1.8,,,worn,worn,,2022-07-12,survey,medium
+ira-53-321,irakleio,44005580,Παπαϊωάννου Ι.,tertiary,51.1,north-west,south-east,2019-12,53,5.9,,,,,1.5,1.8,,,worn,worn,,2020-01-11,survey,medium
+ira-53-322,irakleio,552388725,Παπαϊωάννου Ι.,tertiary,58.3,north-west,south-east,2019-12,53,6.0,,,,,1.3,1.9,,,worn,worn,,2021-05-31,survey,medium
+ira-53-323,irakleio,552388725,Παπαϊωάννου Ι.,tertiary,31.9,north-west,south-east,2019-12,53,6.0,,,,,1.3,1.9,,,worn,worn,,2021-05-31,survey,medium
+ira-53-325,irakleio,552388725,Παπαϊωάννου Ι.,tertiary,82.7,north-west,south-east,2019-12,53,5.1,,,,,1.6,3.7,,,good,good,,2021-05-31,survey,medium
+ira-53-326,irakleio,552388725,Παπαϊωάννου Ι.,tertiary,57.9,north-west,south-east,2019-12,53,5.1,,,,,1.6,2.6,,,good,good,,2021-05-31,survey,medium
+ira-53-327,irakleio,41615223,Σ. Καραγιώργη,tertiary,53.7,north-west,south-east,2019-12,53,5.8,,,,,1.8,2.0,,,good,good,,2021-04-01,survey,medium
+ira-53-328,irakleio,41615223,Σ. Καραγιώργη,tertiary,75.7,north-west,south-east,2019-12,53,6.5,,,,,0.9,1.7,,,worn,worn,,2021-04-01,survey,medium
+ira-53-329,irakleio,41615223,Σ. Καραγιώργη,tertiary,154.4,west,east,2019-12,53,6.0,,,,,1.7,2.0,,,worn,good,,2021-04-01,survey,medium
+ira-54-332,irakleio,648276785,Σ. Καραγιώργη,living_street,86.4,west,east,2019-12,54,3.7,,,,,3.0,3.6,,,good,good,,2024-10-15,survey,medium
+ira-54-333,irakleio,41615205,Αδριανού,residential,70.9,north-west,south-east,2019-12,54,7.6,,,,,1.6,2.3,,,worn,worn,,2022-09-01,survey,medium
+ira-54-334,irakleio,662138944,Ευτέρπης,residential,100.8,north,south,2019-12,54,5.0,1.5,1.5,1.5,1.5,,,worn,worn,,,,2022-09-01,survey,medium
+ira-54-340,irakleio,1501793037,Κωνσταντίνου Ωραιοπούλου,residential,25.8,south-east,north-west,2019-12,54,5.0,,,,,4.1,4.5,,,good,good,,2026-04-21,survey,medium
+ira-54-341,irakleio,41615222,Κωνσταντίνου Ωραιοπούλου,residential,133.5,east,west,2019-12,54,6.0,,,,,1.9,2.2,,,worn,worn,,2026-04-21,survey,medium
+ira-54-342,irakleio,41615222,Κωνσταντίνου Ωραιοπούλου,residential,119.1,east,west,2019-12,54,6.0,,,,,2.0,2.1,,,worn,worn,,2026-04-21,survey,medium
+ira-54-345,irakleio,41615272,Ερμού,residential,60.3,south,north,2019-12,54,6.0,2.0,2.0,2.0,2.0,,,good,good,,,,2021-08-30,survey,medium
+ira-54-346,irakleio,41615272,Ερμού,residential,64.2,south,north,2019-12,54,5.6,,,,,2.0,2.3,,,worn,worn,,2021-08-30,survey,medium
+ira-54-347,irakleio,41615246,Αθηνάς,residential,67.1,west,east,2019-12,54,5.1,,,,,1.1,1.7,,,worn,worn,,2022-09-01,survey,medium
+ira-54-348,irakleio,461176867,Αγίας Τριάδος,residential,51.5,south,north,2019-12,54,5.8,,,,,2.0,2.1,,,good,good,,2018-11-06,survey,medium
+ira-54-350,irakleio,41615258,Ομήρου,residential,97.5,east,west,2019-12,54,6.6,,,,,2.0,2.1,,,good,good,,2022-09-01,survey,medium
+ira-54-351,irakleio,41615258,Ομήρου,residential,88.0,east,west,2019-12,54,6.5,,,,,1.6,2.0,,,good,good,,2022-09-01,survey,medium
+ira-54-352,irakleio,41615253,Ηρακλέους,residential,36.3,north,south,2019-12,54,6.0,2.0,2.0,2.0,2.0,,,worn,worn,,,,2021-05-31,survey,medium
+ira-54-353,irakleio,41615253,Ηρακλέους,residential,59.6,north,south,2019-12,54,6.0,,,,,1.7,1.9,,,worn,worn,,2021-05-31,survey,medium
+ira-54-354,irakleio,41615253,Ηρακλέους,residential,66.2,north,south,2019-12,54,6.0,,,,,1.9,2.0,,,worn,worn,,2021-05-31,survey,medium
+ira-55-363,irakleio,44005574,Μαρίνου Αντύπα,tertiary,119.8,south-west,north-east,2019-12,55,,,,,,3.8,4.0,,,worn,good,,2026-04-21,survey,medium
+ira-55-365,irakleio,454277279,Μαρίνου Αντύπα,tertiary,147.3,south-west,north-east,2019-12,55,,,,,,2.0,2.1,,,worn,good,,2026-04-21,survey,medium
+ira-55-366,irakleio,454277276,Μαρίνου Αντύπα,residential,111.9,south-west,north-east,2019-12,55,,,,,,2.0,2.2,,,good,worn,,2024-08-05,survey,medium
+ira-55-367,irakleio,32211986,Μαρίνου Αντύπα,residential,226.0,south-west,north-east,2019-12,55,7.0,,,,,2.0,2.2,,,good,good,,2025-08-27,survey,medium
+ira-55-368,irakleio,88815001,Μαρίνου Αντύπα,living_street,92.7,south-west,north-east,2019-12,55,4.3,,,,,3.2,4.5,,,good,good,,2026-04-21,survey,medium
+ira-55-369,irakleio,489860420,Νυμφών,tertiary,156.2,north-east,south-west,2019-12,55,5.9,1.0,1.0,1.0,1.0,,,worn,worn,,,,2022-09-08,survey,medium
+ira-55-370,irakleio,41559614,Αγγέλων,tertiary,58.5,north-west,south-east,2019-12,55,6.1,1.8,1.8,1.8,1.8,,,,,,,,2022-09-08,survey,medium
+ira-55-371,irakleio,41559614,Αγγέλων,tertiary,69.0,north-west,south-east,2019-12,55,6.0,,,,,1.6,1.8,,,good,good,,2022-09-08,survey,medium
+ira-55-372,irakleio,41559620,Πολυτεχνείου,tertiary,56.7,north-east,south-west,2019-12,55,5.6,,,,,1.0,1.5,,,good,good,,2024-12-14,survey,medium
+ira-55-373,irakleio,41559620,Πολυτεχνείου,tertiary,132.0,north-east,south-west,2019-12,55,5.6,,,,,1.4,1.7,,,worn,good,,2024-12-14,survey,medium
+ira-55-375,irakleio,245636384,Ήρας,residential,156.9,south-west,north-east,2019-12,55,5.0,,,,,1.1,1.5,,,worn,worn,,2025-09-17,survey,medium
+ira-55-376,irakleio,245636384,Ήρας,residential,131.8,south-west,north-east,2019-12,55,5.2,,,,,1.2,1.4,,,good,worn,,2025-09-17,survey,medium
+ira-55-377,irakleio,245636384,Ήρας,residential,57.5,south-west,north-east,2019-12,55,5.1,,,,,1.2,1.5,,,worn,good,,2025-09-17,survey,medium
+ira-41-2,irakleio,1356301171,Αμαρουσίου,secondary,43.6,south-west,north-east,2019-12,41,9.6,0.0,0.0,0.0,0.0,,,,,,,,2025-02-03,survey,medium
+ira-41-3,irakleio,866714373,Αμαρουσίου,secondary,86.6,south-west,north-east,2019-12,41,8.3,,,,,0.0,2.2,,,,good,,2026-01-08,survey,medium
+ira-41-7,irakleio,866714373,Αμαρουσίου,secondary,28.4,south,north,2019-12,41,6.7,,,,,3.2,3.5,,,good,worn,,2026-01-08,survey,medium
+ira-41-8,irakleio,1461681000,Αμαρουσίου,secondary,85.9,south,north,2019-12,41,6.5,,,,,2.2,2.8,,,good,good,,2025-12-26,survey,medium
+ira-41-12,irakleio,222918533,Ηρακλείου,secondary,211.3,north-west,south-east,2019-12,41,6.0,,,,,1.2,1.8,,,good,good,,2026-04-21,survey,medium
+ira-42-30,irakleio,361401938,Πλαπούτα,secondary,33.6,north-east,south-west,2019-12,42,,,,,,2.5,7.5,,,worn,worn,,2026-04-21,survey,medium
+ira-42-31,irakleio,361401938,Πλαπούτα,secondary,19.7,north-east,south-west,2019-12,42,,,,,,2.0,2.2,,,worn,worn,,2026-04-21,survey,medium
+ira-42-41,irakleio,361401950,Πλαπούτα,secondary,51.3,north-east,south-west,2019-12,42,14.5,,,,,2.2,8.5,,,good,worn,,2025-02-03,survey,medium
+ira-42-42,irakleio,361401950,Πλαπούτα,secondary,81.1,north-east,south-west,2019-12,42,,6.8,6.8,6.8,6.8,,,good,good,,,,2025-02-03,survey,medium
+ira-42-44,irakleio,361401950,Πλαπούτα,secondary,65.2,north-east,south-west,2019-12,42,,,,,,1.5,2.0,,,good,good,,2025-02-03,survey,medium
+ira-42-45,irakleio,604643251,Πλαπούτα,secondary,58.1,north-east,south-west,2019-12,42,,,,,,1.7,2.1,,,good,good,,2025-02-03,survey,medium
+ira-42-47,irakleio,361402635,Πλαπούτα,tertiary,33.3,north-east,south-west,2019-12,42,,0.0,0.0,0.0,0.0,,,,,,,,2025-02-03,survey,medium
+ira-42-49,irakleio,361402635,Πλαπούτα,tertiary,56.6,north,south,2019-12,42,,,,,,2.1,2.8,,,worn,,,2025-02-03,survey,medium
+ira-42-52,irakleio,253808887,Καραολή και Δημητρίου,secondary,83.4,east,west,2019-12,42,6.9,,,,,1.2,1.7,,,good,good,,2024-02-22,survey,medium
+ira-43-56,irakleio,83127568,25ης Μαρτίου,residential,83.3,north-west,south-east,2019-12,43,6.0,,,,,0.7,2.7,,,worn,good,,2022-03-12,survey,medium
+ira-43-57,irakleio,83127568,25ης Μαρτίου,residential,49.4,north-west,south-east,2019-12,43,5.1,,,,,,,,,,,,2022-03-12,survey,medium
+ira-43-73,irakleio,479393622,Πρασίνου Λόφου,tertiary,65.6,north-west,south-east,2019-12,43,,,,,,2.7,9.4,,,good,good,,2022-09-09,survey,medium
+ira-44-90,irakleio,1537919727,Ηλέκτρας Αποστόλου,residential,18.3,south-west,north-east,2019-12,44,7.5,1.2,1.2,1.2,1.2,,,,,,,,2026-07-13,survey,medium
+ira-44-91,irakleio,374872227,Χελμού,residential,147.4,south-west,north-east,2019-12,44,6.6,1.5,1.5,1.5,1.5,,,good,good,,,,2022-11-22,survey,medium
+ira-44-105,irakleio,730921735,Αυγής,tertiary,55.5,west,east,2019-12,44,5.5,,,,,1.3,2.2,,,good,good,,2022-09-08,survey,medium
+ira-45-127,irakleio,42865616,Καλαβρύτων,residential,32.5,south-west,north-east,2019-12,45,12.0,,,,,0.0,1.0,,,,good,,2026-04-21,survey,medium
+ira-46-142,irakleio,638446997,Ιωαννίνων,residential,113.4,west,east,2019-12,46,6.0,,,,,0.0,0.7,,,,good,,2022-03-11,survey,medium
+ira-47-166,irakleio,23200508,Πεύκων,tertiary,79.1,north-west,south-east,2019-12,47,8.0,,,,,2.5,2.9,,,good,good,,2018-12-20,survey,medium
+ira-47-172,irakleio,730892012,Πεύκων,tertiary,58.7,north-west,south-east,2019-12,47,6.9,,,,,2.2,2.5,,,good,good,,2026-07-13,survey,medium
+ira-47-173,irakleio,730892012,Πεύκων,tertiary,43.8,north-west,south-east,2019-12,47,6.9,2.5,2.5,2.5,2.5,,,good,good,,,,2026-07-13,survey,medium
+ira-47-175,irakleio,730892012,Πεύκων,tertiary,83.2,north-west,south-east,2019-12,47,7.3,,,,,1.9,2.2,,,good,good,,2026-07-13,survey,medium
+ira-47-176,irakleio,200270861,Πεύκων,tertiary,51.9,north-west,south-east,2019-12,47,7.3,,,,,1.5,2.0,,,worn,good,,2026-07-13,survey,medium
+ira-48-184,irakleio,43569784,Πλαπούτα,secondary,53.1,west,east,2019-12,48,5.9,2.2,2.2,2.2,2.2,,,good,good,,,,2018-12-19,survey,medium
+ira-48-185,irakleio,43569784,Πλαπούτα,secondary,72.1,south-west,north-east,2019-12,48,5.8,,,,,1.5,2.2,,,good,good,,2018-12-19,survey,medium
+ira-48-191,irakleio,83059401,Βορείου Ηπείρου,residential,41.2,north-east,south-west,2019-12,48,7.0,,,,,1.0,1.7,,,good,good,,2022-10-14,survey,medium
+ira-48-192,irakleio,83059401,Βορείου Ηπείρου,residential,71.6,north-east,south-west,2019-12,48,5.7,1.0,1.0,1.0,1.0,,,good,good,,,,2022-10-14,survey,medium
+ira-48-206,irakleio,663853357,Μελίνας Μερκούρη,tertiary,52.2,north,south,2019-12,48,,,,,,1.8,3.0,,,good,good,,2022-10-04,survey,medium
+ira-49-207,irakleio,388633301,Μελίνας Μερκούρη,tertiary,61.9,north,south,2019-12,49,,,,,,2.4,7.2,,,good,good,,2022-10-04,survey,medium
+ira-49-208,irakleio,388633297,Μελίνας Μερκούρη,tertiary,60.4,north,south,2019-12,49,,,,,,1.2,6.0,,,good,good,,2026-04-26,survey,medium
+ira-49-209,irakleio,388633305,Μελίνας Μερκούρη,tertiary,80.0,north,south,2019-12,49,,,,,,0.0,6.0,,,,good,,2022-10-04,survey,medium
+ira-49-220,irakleio,701029109,Κουντουριώτου,residential,57.3,north-west,south-east,2019-12,49,,,,,,1.9,2.5,,,worn,good,,2023-01-17,survey,medium
+ira-49-225,irakleio,41615261,Ρούμελης,residential,77.5,west,east,2019-12,49,6.8,,,,,1.1,1.8,,,worn,good,,2021-04-01,survey,medium
+ira-51-257,irakleio,571029562,Αγίου Νεκταρίου,tertiary,70.4,south-east,north-west,2019-12,51,6.6,,,,,2.0,2.5,,,worn,worn,,2024-12-14,survey,medium
+ira-51-268,irakleio,83059345,Ηρακλείου,secondary,100.1,west,east,2019-12,51,,,,,,2.2,2.3,,,good,good,,2026-11-16,survey,medium
+ira-51-269,irakleio,83059403,Ηρακλείου,secondary,52.4,north-west,south-east,2019-12,51,,,,,,3.1,3.2,,,good,good,,2026-11-16,survey,medium
+ira-51-270,irakleio,32016207,Ηρακλείου,secondary,37.3,south-east,north-west,2019-12,51,8.7,0.0,0.0,0.0,0.0,,,,,,,,2024-05-09,survey,medium
+ira-51-273,irakleio,1281357281,Ηρακλείου,secondary,49.1,south-east,north-west,2019-12,51,9.6,,,,,0.9,1.3,,,good,worn,,2024-05-10,survey,medium
+ira-51-274,irakleio,663853353,Ηρακλείου,secondary,83.5,south-east,north-west,2019-12,51,12.0,0.0,0.0,0.0,0.0,,,,,,,,2024-05-10,survey,medium
+ira-51-279,irakleio,1029689345,Ηρακλείου,secondary,13.6,south-east,north-west,2019-12,51,9.0,,,,,1.0,1.5,,,good,worn,,2022-07-12,survey,medium
+ira-51-280,irakleio,1029689346,Ηρακλείου,secondary,65.1,south-east,north-west,2019-12,51,10.7,,,,,1.2,2.6,,,worn,worn,,2022-02-09,survey,medium
+ira-52-282,irakleio,1271203647,Ηρακλείου,secondary,9.3,south-east,north-west,2019-12,52,8.8,,,,,1.3,1.5,,,worn,worn,,2024-04-09,survey,medium
+ira-52-283,irakleio,701029111,Ηρακλείου,secondary,72.2,south-east,north-west,2019-12,52,9.5,,,,,0.0,1.7,,,,good,,2026-04-21,survey,medium
+ira-52-286,irakleio,701029111,Ηρακλείου,secondary,46.6,south-east,north-west,2019-12,52,9.5,,,,,1.0,1.4,,,good,good,,2026-04-21,survey,medium
+ira-52-287,irakleio,388633308,Ηρακλείου,secondary,39.3,north-west,south-east,2019-12,52,10.8,,,,,1.9,2.0,,,good,good,,2026-11-16,survey,medium
+ira-53-330,irakleio,493956568,Σ. Καραγιώργη,tertiary,69.2,west,east,2019-12,53,6.0,2.0,2.0,2.0,2.0,,,good,good,,,,2020-02-15,survey,medium
+ira-54-337,irakleio,41615259,Ασπασίας,living_street,104.5,west,east,2019-12,54,6.2,,,,,1.9,2.1,,,worn,good,,2021-05-31,survey,medium
+ira-54-349,irakleio,461015674,Αγίας Τριάδος,residential,58.6,north,south,2019-12,54,5.8,,,,,2.0,2.1,,,good,good,,2017-05-16,survey,medium
+ira-55-361,irakleio,44005575,Απόλλωνος,residential,143.8,south-east,north-west,2019-12,55,6.1,2.2,2.2,2.2,2.2,,,good,good,,,,2022-04-22,survey,medium
+ira-55-362,irakleio,44005575,Απόλλωνος,residential,101.8,south-east,north-west,2019-12,55,6.2,,,,,1.8,2.0,,,worn,good,,2022-04-22,survey,medium
+ira-55-374,irakleio,41559637,Ήρας,tertiary,144.6,north-east,south-west,2019-12,55,5.7,1.0,1.0,1.0,1.0,,,worn,worn,,,,2022-09-08,survey,medium

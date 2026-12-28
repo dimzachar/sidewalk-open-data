@@ -31,6 +31,7 @@
    "routes"
   ],
   "walk_classes": "measured",
+  "state": "rated",
   "about": "irakleio",
   "source": "irakleio",
   "surveyed": "2019",
@@ -50,8 +51,8 @@
    "el": "Τα πλάτη προέρχονται από την απογραφή των κύριων δρόμων στο Σχέδιο Βιώσιμης Αστικής Κινητικότητας (ΣΒΑΚ) του δήμου, Δεκέμβριος 2019, σε μέτρα. Στον χάρτη τοποθετήθηκαν 322 από τα 378 οδικά τμήματά της. Οι υπόλοιποι δρόμοι δεν εμφανίζονται."
   },
   "from.irakleio": {
-   "en": "<b><a href=\"https://iraklio.gr/el/sbak-irakleioy-attikis\">Mobility plan, phase A</a>, Municipality of Irakleio, Attica, December 2019.</b> <a href=\"https://drive.google.com/drive/folders/1Hp8NhZCNDqxvsHMOSb4M-rMXx6VQ9YS7\">Annex II</a> (PDF pages 41 to 55) is a table of street sections: from which street to which, road width, and the width of both sidewalks. Drawing A-03 has the same figures on a map.",
-   "el": "<b><a href=\"https://iraklio.gr/el/sbak-irakleioy-attikis\">ΣΒΑΚ, Α΄ φάση</a>, Δήμος Ηρακλείου Αττικής, Δεκέμβριος 2019.</b> Το <a href=\"https://drive.google.com/drive/folders/1Hp8NhZCNDqxvsHMOSb4M-rMXx6VQ9YS7\">Παράρτημα ΙΙ</a> (σελίδες 41 έως 55 του PDF) είναι πίνακας οδικών τμημάτων: από ποιον δρόμο έως ποιον, πλάτος οδοστρώματος και πλάτος των δύο πεζοδρομίων. Το σχέδιο Α-03 έχει τις ίδιες τιμές πάνω σε χάρτη."
+   "en": "<b><a href=\"https://iraklio.gr/el/sbak-irakleioy-attikis\">Mobility plan, phase A</a>, Municipality of Irakleio, Attica, December 2019.</b> <a href=\"https://drive.google.com/drive/folders/1Hp8NhZCNDqxvsHMOSb4M-rMXx6VQ9YS7\">Annex II</a> (PDF pages 41 to 55) is a table of street sections: from which street to which, road width, and the width and condition of both sidewalks. Drawing A-03 has the same widths on a map.",
+   "el": "<b><a href=\"https://iraklio.gr/el/sbak-irakleioy-attikis\">ΣΒΑΚ, Α΄ φάση</a>, Δήμος Ηρακλείου Αττικής, Δεκέμβριος 2019.</b> Το <a href=\"https://drive.google.com/drive/folders/1Hp8NhZCNDqxvsHMOSb4M-rMXx6VQ9YS7\">Παράρτημα ΙΙ</a> (σελίδες 41 έως 55 του PDF) είναι πίνακας οδικών τμημάτων: από ποιον δρόμο έως ποιον, πλάτος οδοστρώματος, και πλάτος και κατάσταση των δύο πεζοδρομίων. Το σχέδιο Α-03 έχει τα ίδια πλάτη πάνω σε χάρτη."
   },
   "read.irakleio_place": {
    "en": "<b>The table has no coordinates.</b> A section is here only where its street and its figures were also found together on the plan’s drawing. 56 sections did not fit, fitted twice, or lay over another one, and were left out.",
@@ -65,13 +66,17 @@
    "en": "<b>Each sidewalk has one figure for a whole section.</b> Some points may be narrower. Where an island divides the road, its width is left out, because the table counts the island in.",
    "el": "<b>Κάθε πεζοδρόμιο έχει μία τιμή για όλο το τμήμα.</b> Κάποια σημεία μπορεί να είναι στενότερα. Όπου μια νησίδα χωρίζει τον δρόμο, το πλάτος του οδοστρώματος παραλείπεται, επειδή ο πίνακας μετρά μέσα και τη νησίδα."
   },
+  "read.irakleio_state": {
+   "en": "<b>The condition of a sidewalk is the plan’s own rating:</b> good or worn, and for a few “with obstacles”. The plan does not say how it was judged.",
+   "el": "<b>Η κατάσταση ενός πεζοδρομίου είναι αξιολόγηση του ίδιου του σχεδίου:</b> καλή ή φθαρμένο, και σε λίγα «με εμπόδια». Το σχέδιο δεν λέει πώς κρίθηκε."
+  },
   "read.irakleio_missing": {
    "en": "<b>Unknown for Irakleio on this map:</b> the smaller streets, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για το Ηράκλειο Αττικής σε αυτόν τον χάρτη:</b> οι μικρότεροι δρόμοι, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.irakleio": {
-   "en": "Widths: Municipality of Irakleio, Attica, mobility plan, phase A, December 2019. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Ηρακλείου Αττικής, ΣΒΑΚ, Α΄ φάση, Δεκέμβριος 2019. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths and condition: Municipality of Irakleio, Attica, mobility plan, phase A, December 2019. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη και κατάσταση: Δήμος Ηρακλείου Αττικής, ΣΒΑΚ, Α΄ φάση, Δεκέμβριος 2019. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
@@ -84,6 +89,7 @@
    "read.irakleio_place",
    "read.irakleio_sides",
    "read.irakleio_one",
+   "read.irakleio_state",
    "read.irakleio_missing"
   ]
  },

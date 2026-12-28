@@ -13,6 +13,10 @@ The plan's own map of widths was fitted to the streets by their names, to check 
 
 survey_road_width_m                  the road from kerb to kerb; blank where the table has two figures or a word
 survey_sidewalk_left/right_min/max_m the sidewalk, one figure for the section, so both columns are the same; 0 means that there is none
+survey_sidewalk_left/right_condition good, fair or poor, as the plan rates the sidewalk (3.8.2: its width, what stands on it and damage); blank without a sidewalk
+survey_trees_left/right              the trees counted on that side; blank without a sidewalk
+survey_illegal_parking_left/right    the vehicles that stood illegally on that side of the street when it was counted, once. The table does not say on what day, or whether
+                                     they stood on the sidewalk. All three are blank where the plan's map contradicts the width of that side, because the sides may be swapped
 survey_page                          PDF page of the row
 """
 import collections, difflib, heapq, json, os, re, subprocess, sys, unicodedata
@@ -61,9 +65,20 @@ def called(written, names):
 def figure(s):
     return float(s.replace(',', '.')) if re.fullmatch(r'\d+([.,]\d+)?', s) else None
 
+STATE = {'καλή': 'good', 'καλό': 'good', 'μέτρια': 'fair', 'κακή': 'poor'}
+
+def count(s):
+    """A number of things. An empty cell stays unknown, never 0."""
+    return int(figure(s)) if figure(s) is not None else None
+
+def noted(row, w):
+    """(condition, trees, illegally parked vehicles) of a side of which the width w is known."""
+    if row is None or w is None: return None, None, None
+    return (STATE.get(row[11]) if w else None), (count(row[12]) if w else None), count(row[10])
+
 def table(folder):
-    """The rows of appendix II: page, number, street, from, to, length, road, side, sidewalk."""
-    kept = os.path.join(folder, 'table.json')
+    """The rows of appendix II: page, number, street, from, to, length, road, side, sidewalk, vehicles parked legally, illegally, condition, trees."""
+    kept = os.path.join(folder, 'rows.json')
     if not os.path.exists(kept):
         import pymupdf
         f = os.path.join(folder, 'plan.pdf')
@@ -73,7 +88,7 @@ def table(folder):
             for t in doc[n - 1].find_tables().tables:
                 for r in t.extract():
                     r = [' '.join((c or '').split()) for c in r]
-                    if r[0].isdigit(): rows.append([n, int(r[0]), *r[2:9]])
+                    if r[0].isdigit(): rows.append([n, int(r[0]), *r[2:13]])
         with open(kept, 'w', encoding='utf8') as out: json.dump(rows, out, ensure_ascii=False)
     return json.load(open(kept, encoding='utf8'))
 
@@ -141,18 +156,20 @@ def main(cache, data):
     for k, (s, (_, nd, w)) in enumerate(placed):
         if any(used[frozenset(e)] > 1 for e in zip(nd, nd[1:])): why['overlap'] += 1; continue
         way = collections.Counter(w).most_common(1)[0][0]; tags, date, _ = ways[way]; line = LineString([where[n] for n in nd])
-        right, left = (s['sides'].get(x) for x in ('Δεξιά', 'Αριστερά')); words = plain(' '.join(' '.join(r[6:]) for r in s['sides'].values()))
+        right, left = (s['sides'].get(x) for x in ('Δεξιά', 'Αριστερά')); words = plain(' '.join(' '.join(r[6:9]) for r in s['sides'].values()))
         on_foot, steps = 'ΠΕΖΟΔΡΟΜΟΣ' in words, 'ΣΚΑΛΙΑ' in words
         road = {figure(r[6]) for r in s['sides'].values()}; road = road.pop() if len(road) == 1 and not on_foot else None
         l, r = (None if on_foot or steps or not x else figure(x[8]) for x in (left, right))
         id = f"{s['page']}-{min(x[1] for x in s['sides'].values())}"; wrong = CONTRADICTED.get(id, '')
         l, r, road = None if 'l' in wrong else l, None if 'r' in wrong else r, None if 'w' in wrong else road
+        (lc, lt, lp), (rc, rt, rp) = noted(left, l), noted(right, r)
         if road is None and l is None and r is None and not on_foot and not steps: why['no figure'] += 1; continue
         features.append(ml.feature(dict(
             id=f'daf-{id}', settlement='dafni-ymittos', osm_way=way, street_name=tags.get('name'),
             road_class=tags['highway'].removesuffix('_link'), length_m=round(line.length, 1), left_side_is=ml.side(line, 1), right_side_is=ml.side(line, -1),
             survey_date=DATE, survey_page=s['page'], survey_pedestrian_street=True if on_foot else None, survey_steps=True if steps else None, survey_road_width_m=road or None,
             survey_sidewalk_left_min_m=l, survey_sidewalk_left_max_m=l, survey_sidewalk_right_min_m=r, survey_sidewalk_right_max_m=r,
+            survey_sidewalk_left_condition=lc, survey_sidewalk_right_condition=rc, survey_trees_left=lt, survey_trees_right=rt, survey_illegal_parking_left=lp, survey_illegal_parking_right=rp,
             clear_passage_m=None, osm_last_edit=date, best_evidence='survey', confidence='medium'), line))
     ml.write(data, 'dafni-ymittos', features)
     km = lambda f: round(sum(p['length_m'] for p in (x['properties'] for x in features) if f(p)) / 1000, 1)

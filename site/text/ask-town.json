@@ -55,5 +55,12 @@
   "ask-town.marked_worst": {"en": "The five parts with the most metres of such sidewalk:", "el": "Τα πέντε τμήματα με τα περισσότερα μέτρα τέτοιου πεζοδρομίου:"},
   "ask-town.marked_source": {"en": "Source: {source}", "el": "Πηγή: {source}"},
   "ask-town.ask_marked": {"en": "Please check on site whether a wheelchair or a pram can pass, and tell me whether what is in the way will be moved or repaired, and when.", "el": "Παρακαλώ να ελέγξετε επί τόπου αν μπορεί να περάσει ένα αμαξίδιο ή ένα παιδικό καρότσι, και να με ενημερώσετε αν θα μετακινηθούν τα εμπόδια ή θα επισκευαστούν οι φθορές, και πότε."},
-  "ask-town.own_words_marked": {"en": "Write in the brackets what stops you.", "el": "Γράψτε στις αγκύλες τι σας εμποδίζει."}
+  "ask-town.own_words_marked": {"en": "Write in the brackets what stops you.", "el": "Γράψτε στις αγκύλες τι σας εμποδίζει."},
+  "ask-town.state_counted": {"en": "The plan that gives the widths also rates the condition of these sidewalks, and counts trees and illegally parked vehicles. They were counted once, and it does not say whether the vehicles stood on the sidewalk. For the whole street, counting each side by itself:", "el": "Το σχέδιο που δίνει τα πλάτη βαθμολογεί και την κατάσταση αυτών των πεζοδρομίων και μετρά δέντρα και παράνομα σταθμευμένα οχήματα. Μετρήθηκαν μία φορά, και δεν λέει αν τα οχήματα βρίσκονταν πάνω στο πεζοδρόμιο. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"},
+  "ask-town.state_rated": {"en": "The plan that gives the widths also rates the condition of these sidewalks. For the whole street, counting each side by itself:", "el": "Το σχέδιο που δίνει τα πλάτη βαθμολογεί και την κατάσταση αυτών των πεζοδρομίων. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"},
+  "ask-town.state_parked": {"en": "illegally parked vehicles: {n}", "el": "παράνομα σταθμευμένα οχήματα: {n}"},
+  "ask-town.state_worst_rated": {"en": "The five parts in the worst condition:", "el": "Τα πέντε τμήματα στη χειρότερη κατάσταση:"},
+  "ask-town.state_worst": {"en": "The five parts in the worst condition, and then those with the most illegally parked vehicles:", "el": "Τα πέντε τμήματα στη χειρότερη κατάσταση, και μετά εκείνα με τα περισσότερα παράνομα σταθμευμένα οχήματα:"},
+  "ask-town.narrower": {"en": "the narrower sidewalk", "el": "το στενότερο πεζοδρόμιο"},
+  "ask-town.wider": {"en": "the wider sidewalk", "el": "το φαρδύτερο πεζοδρόμιο"}
 }
