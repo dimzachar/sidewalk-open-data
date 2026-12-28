@@ -256,7 +256,7 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - `/school/<town>/<lat>-<lon>` is the link of a school with something to send, so that an app shows the picture of that school beside it. It is a small file with the preview, about 580 of them with as many pictures, and it leads on to `/school#<town>/<lat>,<lon>`. People have links of both forms, so both must keep working.
 - OpenStreetMap has some conservatories, tutoring and driving schools as schools. `NO_SCHOOLS` in `scripts/near_ramps.py` leaves out those whose name or tags say so, on every page and in "Fix first". Look at the names of a new town and add its own.
 - The point is that of the school in OpenStreetMap. When a school has moved a little, `/404` leads its old address on to `/school`, which finds it up to 60 m away.
-- A school just over the boundary is shown under its own municipality, and the page says that only the streets on the town's side count. Which schools these are is in `data/schools_next_town.json`, written by `scripts/fetch_next_towns.py`: run it again after `fetch_town_places.py`, and add a line there for a new town with schools at its boundary.
+- A school or health service just over the boundary is shown under its own municipality, and the page says that only the streets on the town's side count. Which these are is in `data/places_next_town.json`, written by `scripts/fetch_next_towns.py`: run it again after `fetch_town_places.py`, and add a line there for a new town with places at its boundary.
 - The ways in are `/schools` and the note on the card after a school was looked up on the map.
 
 ## Health services
@@ -264,6 +264,15 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 `scripts/build_health.py` writes [`/health`](https://sidewalk-map.q2wz0v.workers.dev/health) with the rules of `/schools`, for hospitals, health centres, diagnostic centres, care homes and day centres.
 
 - OpenStreetMap maps some practices of one doctor as a clinic. `PRACTICES` in the script leaves those out by their OpenStreetMap id. Look at the health services of a new town and add its practices there. "Fix first" does not count them either. They stay in `data/places/`.
+- A service that OpenStreetMap has twice, or under a second name from the municipality, counts once (`services()`).
+
+### The page of one hospital or health centre
+
+[`/hospital`](https://sidewalk-map.q2wz0v.workers.dev/hospital) does for one health service what `/school` does for a school. `scripts/build_hospital.py` only names what differs; the counting, the picture, the letter, the links and the small files are those of `scripts/build_school.py` and `site/school.js`.
+
+- `site/text/hospital.json` holds only the texts that differ. Any other text comes from `site/text/school.json`, so a change there changes both pages.
+- `/hospital/<town>/<lat>-<lon>` is the link of a place with something to send, about 115 of them. Both forms of link must keep working, as for the schools.
+- The ways in are `/health` and the note on the card after a health service was looked up on the map.
 
 ## Two homes
 

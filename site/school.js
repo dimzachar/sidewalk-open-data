@@ -1,11 +1,11 @@
-/* The page of one school: the streets around it without a good side, a picture of them to share, and a letter to the municipality. scripts/build_school.py says what is counted.
+/* The page of one school, and with other texts of one hospital or health centre (scripts/build_hospital.py): the streets around it without a good side, a picture of them to share, and a letter to the municipality. scripts/build_school.py says what is counted.
    - A school with something to send has an address of its own, /school/<town>/<lat>-<lon>, so that an app shows its picture beside the link. That is a small file which leads on to
      /school#<town>/<lat>,<lon>, and this page then writes the first form in the address bar again, because people copy it from there. Both forms are in people's messages: keep them working.
    - The page sends nothing and stores nothing.
    - The letter is in Greek, because the municipality reads it. The English page has a translation.
    - Where no street is known to be without a good side there is neither a picture nor a letter.
-   tests/test_school.py works the figures out again from the data. */
-const { near, towns, text } = JSON.parse(document.getElementById('known').textContent);
+   tests/test_school.py and tests/test_hospital.py work the figures out again from the data. */
+const { page: own, near, towns, text } = JSON.parse(document.getElementById('known').textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const LINES = 8, ROWS = 5, SAME = 60; // streets in the letter and on the picture, and metres: a school further than this from where the link points is another one
 const page = document.documentElement, lang = () => page.lang, esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -13,18 +13,18 @@ const page = document.documentElement, lang = () => page.lang, esc = s => String
 const words = l => (key, v = {}) => text[key][l].replace(/<[^>]+>/g, '').replace(/\{(\w+)\}/g, (_, k) => v[k]);
 const number = (l, v) => (l === 'el' ? String(v).replace('.', ',') : String(v)), written = (l, s) => (l === 'el' ? s : latin(s));
 const files = {};
-const load = town => (files[town] ||= fetch(`/school/${town}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete files[town]; throw e; }));
+const load = town => (files[town] ||= fetch(`/${own}/${town}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete files[town]; throw e; }));
 
 function read() {
-  const m = /^\/school\/([a-z-]+)\/([\d.]+)-([\d.]+)$/.exec(location.pathname) || /^#([a-z-]+)(?:\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(location.hash);
+  const m = new RegExp(`^/${own}/([a-z-]+)/([\\d.]+)-([\\d.]+)$`).exec(location.pathname) || /^#([a-z-]+)(?:\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(location.hash);
   return m && Object.hasOwn(towns, m[1]) ? { town: m[1], at: m[2] && [+m[2], +m[3]] } : {};
 }
 function find(t, [lat, lon]) {
   const far = s => Math.hypot((s.at[1] - lon) * Math.cos(lat * Math.PI / 180), s.at[0] - lat) * 111195;
-  const best = t.schools.reduce((a, b) => (far(b) < far(a) ? b : a));
+  const best = t.places.reduce((a, b) => (far(b) < far(a) ? b : a));
   return far(best) <= SAME ? best : null;
 }
-const link = (town, s) => `${location.origin}/school${s.streets.length ? `/${town}/${s.at.join('-')}` : `#${town}/${s.at.join()}`}`;
+const link = (town, s) => `${location.origin}/${own}${s.streets.length ? `/${town}/${s.at.join('-')}` : `#${town}/${s.at.join()}`}`;
 const beside = (l, s, name) => (s.by ? words(l)('near_street', { school: name, street: written(l, s.by) }) : name);
 const called = (l, s) => (s.name ? written(l, s.name) : beside(l, s, words(l)('unnamed')));
 /** Where the school is: the town, or the municipality next door, where only the streets on the town's own side are counted. */
@@ -81,7 +81,7 @@ function draw(l, t, s) {
     D.write(c, t.widths[i][l], SIDE + cut + 14, y + 4, { from: 26, to: 16, width: left - cut - 14, color: C.ink, gap: 1.2 }); y += 46;
   }
   const small = { from: 21, to: 16, width, most: 4, color: C.ink, gap: 1.24, up: true };
-  y = D.write(c, `${location.host}/school`, SIDE, HIGH - 18, { ...small, weight: 800, from: 30, to: 22, most: 1 });
+  y = D.write(c, `${location.host}/${own}`, SIDE, HIGH - 18, { ...small, weight: 800, from: 30, to: 22, most: 1 });
   D.write(c, notes(l, t, s), SIDE, y - 2, small);
   return canvas;
 }
@@ -97,8 +97,8 @@ async function build(focus) {
   if (mine !== turn) return;
   h1.textContent = s ? called(l, s) : h1.dataset.first; document.title = s ? `${h1.textContent}, ${place(l, t, s)}` : h1.textContent; main.querySelector('.intro').hidden = !!s;
   box.innerHTML = (s ? '<div class="found"></div>' : '') + pick(l, town, t, s);
-  const [one, two] = box.querySelectorAll('select'), go = hash => { history.pushState(null, '', '/school' + hash); build(true); };
-  one.onchange = () => { history.replaceState(null, '', '/school#' + one.value); build().then(() => document.querySelector('main:not([hidden]) #school')?.focus()); };
+  const [one, two] = box.querySelectorAll('select'), go = hash => { history.pushState(null, '', `/${own}${hash}`); build(true); };
+  one.onchange = () => { history.replaceState(null, '', `/${own}#${one.value}`); build().then(() => document.querySelector('main:not([hidden]) #place')?.focus()); };
   two.onchange = () => two.value && go(`#${town}/${two.value}`);
   if (!s) return;
   history.replaceState(null, '', link(town, s));
@@ -108,7 +108,7 @@ async function build(focus) {
 function pick(l, town, t, s) {
   const W = words(l), byName = new Intl.Collator('el', { numeric: true }).compare, option = (value, label, on) => `<option value="${value}"${on ? ' selected' : ''}>${esc(label)}</option>`, title = o => (o.name ? beside(l, o, called(l, o)) : called(l, o));
   return `<section class="pick">${s ? `<h2>${W('other')}</h2>` : ''}<p role="status">${failed ? W(failed) : ''}</p><label for="town">${W('town')}</label><select id="town">${town ? '' : option('', W('choose'), true)}${Object.entries(towns).sort((a, b) => byName(a[1][l], b[1][l])).map(([n, name]) => option(n, name[l], n === town)).join('')}</select>
-    <label for="school">${W('school')}</label><select id="school"${t ? '' : ' disabled'}>${option('', W('choose'), true)}${(t?.schools || []).map(o => [title(o), o.at.join()]).sort((a, b) => byName(a[0], b[0])).map(([name, at]) => option(at, name)).join('')}</select></section>`;
+    <label for="place">${W('school')}</label><select id="place"${t ? '' : ' disabled'}>${option('', W('choose'), true)}${(t?.places || []).map(o => [title(o), o.at.join()]).sort((a, b) => byName(a[0], b[0])).map(([name, at]) => option(at, name)).join('')}</select></section>`;
 }
 async function result(box, l, town, t, s, current) {
   const W = words(l), [bad, none, fine, unknown] = s.metres, w = number(l, t.limit), url = link(town, s), sources = `<details class="fold"><summary><h2>${W('sources')}</h2></summary><div><ul>${s.sources.map(i => `<li><a href="${esc(t.sources[i].url)}">${esc(source(l, t, i))}</a></li>`).join('')}</ul><p class="s">${esc([t.drawn && W('drawn'), t.note?.[l], t.credit[l], W('osm')].filter(Boolean).join(' '))}</p></div></details>`;

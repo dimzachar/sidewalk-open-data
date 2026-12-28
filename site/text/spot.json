@@ -12,6 +12,6 @@
   "en": "This is the street on the map nearest to {name}, about {n} m away. The entrance may be on another street. The place comes from OpenStreetMap.",
   "el": "Αυτός είναι ο πιο κοντινός δρόμος στον χάρτη για: {name}, περίπου {n} μ. μακριά. Η είσοδος μπορεί να είναι σε άλλον δρόμο. Το σημείο προέρχεται από το OpenStreetMap."},
  "spot.letter": {
-  "en": "Picture and letter for this school",
-  "el": "Εικόνα και γράμμα για αυτό το σχολείο"}
+  "en": "A picture and a letter to the municipality",
+  "el": "Εικόνα και γράμμα προς τον δήμο"}
 }

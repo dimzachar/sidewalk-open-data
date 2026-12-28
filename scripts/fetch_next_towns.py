@@ -1,8 +1,8 @@
-"""Find the schools beside a town's streets that stand in the next municipality, and write data/schools_next_town.json: {read_on, towns: {town: {school: {el, en}}}}, each with its
-OpenStreetMap id and the name of the municipality it is in. A survey ends at the boundary, so /school counts only the streets on the town's own side, and has to say so.
+"""Find the schools and health services beside a town's streets that stand in the next municipality, and write data/places_next_town.json: {read_on, towns: {town: {place: {el, en}}}}, each with its
+OpenStreetMap id and the name of the municipality it is in. A survey ends at the boundary, so /school and /hospital count only the streets on the town's own side, and have to say so.
 
 python scripts/fetch_next_towns.py            run it again after scripts/fetch_town_places.py. A town at a boundary needs a line in TOWNS.
-The boundaries are OpenStreetMap's, and so are the schools.
+The boundaries are OpenStreetMap's, and so are the places.
 """
 import datetime, json, os, re, subprocess, sys
 import xml.etree.ElementTree as ET
@@ -10,7 +10,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import polygonize, unary_union
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
-# the relation of the town's own municipality, and those of the municipalities around it with a school near its streets
+# the relation of the town's own municipality, and those of the municipalities around it with a school or health service near its streets
 TOWNS = {'athens': (1370736, 1400416, 1401607, 1391435, 1391564, 2190342, 2334891, 4478076, 1400434, 1392944), 'ilioupoli': (1400220, 1385659, 1413793, 2682709), 'elliniko-argyroupoli': (1413793, 1400220, 1385659),
          'lykovrysi-pefki': (2075881, 1385823, 2080716, 2075040), 'irakleio': (2075040, 2075881, 2075665, 1386318, 1385823), 'thessaloniki': (1770680, 2348441, 2348444, 2348451, 2348442)}
 
@@ -29,16 +29,16 @@ def municipality(number):
 def main():
     known = {n: municipality(n) for n in sorted({n for numbers in TOWNS.values() for n in numbers})}; out = {}
     for town, (own, *others) in TOWNS.items():
-        with open(f'{DATA}/places/{town}.json', encoding='utf8') as f: schools = [p for p in json.load(f)['places'] if p['kind'] == 'school']
+        with open(f'{DATA}/places/{town}.json', encoding='utf8') as f: places = [p for p in json.load(f)['places'] if p['kind'] in ('school', 'health')]
         found = {}
-        for p in schools:
+        for p in places:
             at = Polygon(p['outline']).buffer(0).representative_point() if 'outline' in p else Point(p['xy'])
-            if known[own][1].contains(at) or re.search(NAMED[town], p['name'] or ''): continue
+            if known[own][1].contains(at) or p['kind'] == 'school' and re.search(NAMED[town], p['name'] or ''): continue
             where = next((n for n in others if known[n][1].contains(at)), None)
             if where: found[p['osm']] = known[where][0]
             else: print(town, p['osm'], p['name'], 'is in none of the municipalities given')
-        out[town] = found; print(town, len(found), 'of', len(schools))
-    with open(f'{DATA}/schools_next_town.json', 'w', encoding='utf8') as f:
+        out[town] = found; print(town, len(found), 'of', len(places))
+    with open(f'{DATA}/places_next_town.json', 'w', encoding='utf8') as f:
         f.write('{"read_on": "%s", "towns": {\n' % datetime.date.today() + ',\n'.join(f'{json.dumps(t)}: {{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in sorted(x.items())) + '\n}' for t, x in out.items()) + '\n}}\n')
 
 if __name__ == '__main__': main()
