@@ -253,7 +253,8 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 [`/school`](https://sidewalk-map.q2wz0v.workers.dev/school) is for a parent: the streets within 150 m of the school where neither side has a wide enough sidewalk, a picture of them to share, and a letter to the municipality. `scripts/build_school.py` counts, and its start has the rules. `site/school.js` draws the picture and writes the letter in the browser. The page sends and stores nothing, and a new town needs nothing here.
 
 - It has every school near a measured street, not only those on `/schools`. A school with no such street gets neither a picture nor a letter.
-- `/school#<town>/<lat>,<lon>` opens one school. People send these links, so the form must keep working. The point is that of the school in OpenStreetMap, and one up to 60 m away still counts.
+- `/school/<town>/<lat>-<lon>` is the link of a school with something to send, so that an app shows the picture of that school beside it. It is a small file with the preview, about 580 of them with as many pictures, and it leads on to `/school#<town>/<lat>,<lon>`. People have links of both forms, so both must keep working.
+- The point is that of the school in OpenStreetMap. When a school has moved a little, `/404` leads its old address on to `/school`, which finds it up to 60 m away.
 - The ways in are `/schools` and the note on the card after a school was looked up on the map.
 
 ## Health services

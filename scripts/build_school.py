@@ -17,11 +17,19 @@ school/<town>.json   {name, limit, note, usable, drawn, credit, letter, sources,
   streets            [[name or null, metres, of them without any sidewalk, number in widths, the address of its worst piece on the map]], the most metres first, and all without a name as one row at the end
   sources            the numbers in sources of the widths that were used
   lines, ground      for the map: [state, x, y, x, y ...] in metres east and north of the school, and the outline of its grounds
+
+Every school with something to send also has an address of its own, which people send to each other:
+school/<town>/<lat>-<lon>.html            a small page as /<town>/<neighbourhood> is: apps read its preview, and a browser goes on to /school. A file, so it never starts the Worker
+pictures/school/<town>/<lat>-<lon>.png    its preview, 1200 x 630, in Greek as those of the towns are
+When a school moves in OpenStreetMap its address changes. The page /404 then leads an old address on to /school, which looks for the school near that point.
 """
-import html, json, os, re
+import functools, hashlib, html, json, multiprocessing, os, re
 from collections import Counter, defaultdict
+from PIL import Image, ImageDraw
+from shapely.geometry import Point, Polygon
 from shapely.ops import nearest_points
-import build_stops as B, build_worst, near_ramps, page_folds, town_files
+import build_stops as B, build_town_pictures as P, build_worst, kept_pictures, near_ramps, page_folds, town_files
+from address import SITE
 from for_engines import NOINDEX
 from page_folds import fold, folds
 
@@ -73,14 +81,85 @@ def town_schools(stretches, places):
                       'streets': sorted(rows, key=lambda r: (not r['name'], -round(r['bad']), r['name'])), 'used': {(w['source'], (w.get('date') or '')[:4]) for _, _, sides, _ in near for _, _, w in sides if w}})
     return {'limit': limit, 'schools': sorted(found, key=lambda x: (x['name'] or '~', x['xy']))}
 
+# ---- the preview of a link
+COLOUR = {'none': 'w0', 'narrow': 'w1', 'fine': 'w3', 'unknown': 'unknown', 'foot': 'ped'}
+WIDE, HIGH, FOOT, SIDE, DISC, FINE = 1200, 630, 92, 40, 508, 2      # pixels: the picture, the strip below, the margin, the map, and how many times larger the map is drawn
+
+@functools.cache
+def own():
+    """This file, because kept_pictures.py only knows some of those that draw."""
+    with open(__file__, 'rb') as f: return hashlib.sha256(f.read()).hexdigest()
+
+def chart(lines, ground, C):
+    """The same map as on the picture of site/school.js."""
+    size = DISC * FINE; image = Image.new('RGB', (size, size), C['sea']); d = ImageDraw.Draw(image); at = list(zip(ground[::2], ground[1::2])) or [(0, 0)]; xs, ys = zip(*at)
+    m = size / (max(max(xs) - min(xs), max(ys) - min(ys)) + 2 * NEAR); x0, y0 = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2; place = lambda p: (size / 2 + (p[0] - x0) * m, size / 2 - (p[1] - y0) * m)
+    area = (Polygon(at) if len(at) > 2 else Point(at[0])).buffer(NEAR); d.polygon([place(p) for p in area.exterior.coords], C['land'])
+    for state in ('foot', 'unknown', 'fine', 'narrow', 'none'):
+        for k, *v in lines:
+            if STATES[k] != state: continue
+            thick = (10 if state in ('narrow', 'none') else 6) * FINE; points = [place(p) for p in zip(v[::2], v[1::2])]; d.line(points, C[COLOUR[state]], thick, 'curve')
+            for x, y in (points[0], points[-1]): d.ellipse((x - thick / 2, y - thick / 2, x + thick / 2, y + thick / 2), C[COLOUR[state]])
+    if len(at) > 2: d.polygon([place(p) for p in at], C['ink'])
+    else: x, y = place(at[0]); r = 13 * FINE; d.ellipse((x - r, y - r, x + r, y + r), C['ink'])
+    return image.resize((DISC, DISC), Image.LANCZOS)
+
+def cut(text, size, width, most):
+    """A text that fits on so many lines at this size. What is cut off is marked: several schools in the same grounds have a very long name together."""
+    fits = lambda t: len(lines := P.fold(t, P.font(800, size), width)) <= most and all(P.font(800, size).getlength(l) <= width for l in lines)
+    if fits(text): return text
+    words = text.split(' ')
+    while len(words) > 1 and not fits(' '.join(words).rstrip(',') + '…'): words.pop()
+    return ' '.join(words).rstrip(',') + '…'
+
+def picture(x, lines, ground, C, host):
+    image = Image.new('RGB', (WIDE, HIGH), C['sea']); d = ImageDraw.Draw(image); ink = C['ink']; low = HIGH - FOOT; width = WIDE - DISC - 20 - SIDE - 24
+    image.paste(chart(lines, ground, C), (WIDE - DISC - 20, (low - DISC) // 2))
+    y = P.write(d, cut(x['name'], 30, width, 2), SIDE, 20, 800, (46, 30), width, 2, ink, 1.08); y = P.write(d, x['in'], SIDE, y + 2, 600, (25, 18), width, 1, ink)
+    keys = [k for k in STATES[:4] if any(STATES[l[0]] == k for l in lines)]; f = P.font(600, 18); end = low - 12 - 25 * len(keys)
+    for i, k in enumerate(keys): d.rectangle((SIDE, end + 25 * i + 8, SIDE + 28, end + 25 * i + 16), C[COLOUR[k]]); d.text((SIDE + 38, end + 25 * i + 12), x['keys'][k], ink, f, anchor='lm')
+    big = P.font(800, 112); say = P.fold(x['say'], P.font(800, 28), width); more = P.fold(x['none'], P.font(600, 23), width) if x['none'] else []; high = 102 + len(say) * 33 + len(more) * 28; y += max(8, (end - y - high) / 2)
+    box = big.getbbox(x['big'], anchor='lt'); d.text((SIDE - box[0], y), x['big'], C['w0'], big, anchor='lt'); y += 108
+    for l in say: d.text((SIDE, y + 16), l, ink, P.font(800, 28), anchor='lm'); y += 33
+    for l in more: d.text((SIDE, y + 14), l, ink, P.font(600, 23), anchor='lm'); y += 28
+    d.rectangle((0, low, WIDE, HIGH), C['land']); d.line((0, low, WIDE, low), ink, 2); f = P.font(800, 25); d.text((WIDE - SIDE, (low + HIGH) / 2), host, ink, f, anchor='rm')
+    P.write(d, x['note'], SIDE, low + 8, 600, (16, 11), WIDE - 3 * SIDE - f.getlength(host), 4, ink, 1.2)
+    return build_worst.few(image, C)
+
+def one_page(job):
+    """The picture of one school, and the version of it that its address holds."""
+    file, x, lines, ground, C, host = job; kept_pictures.save(file, lambda: picture(x, lines, ground, C, host), 'school', x, lines, ground, C, host, own())
+    with open(file, 'rb') as f: return hashlib.sha256(f.read()).hexdigest()[:8]
+
+def addresses(out, texts, towns, C, preview):
+    """The small page and the picture of every school with something to send. towns: {town: what its file says}"""
+    host = SITE.split('://')[1]; jobs, pages = [], []
+    for town, t in towns.items():
+        T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str({'near': NEAR, 'w': build_worst.number('el', t['limit']), **v}[m[1]]), texts[key]['el']); place = t['name']['el']
+        os.makedirs(f'{out}/school/{town}', exist_ok=True); os.makedirs(f'{out}/pictures/school/{town}', exist_ok=True)
+        for s in t['schools']:
+            if not s['streets']: continue
+            bad, none, _, unknown = s['metres']; name = s['name'] or T('schools.unnamed'); name = T('school.near_street', school=name, street=s['by']) if not s['name'] and 'by' in s else name
+            note = [T('school.picture_note'), not t['usable'] and T('school.whole'), unknown and T('school.picture_more', unknown=unknown), t['drawn'] and T('ask-town.drawn'), t['note'] and t['note']['el'], t['credit']['el'], T('school.osm')]
+            x = {'name': name, 'in': f"{place}. {T('school.around')}", 'big': T('school.m', n=bad), 'say': T('school.say'), 'none': T('school.say_none', none=none) if none else '', 'keys': {k: T(f'school.key.{k}') for k in STATES[:4]}, 'note': ' '.join(n.rstrip('.') + '.' for n in note if n)}
+            path = f"school/{town}/{'-'.join(map(str, s['at']))}"; jobs.append((f'{out}/pictures/{path}.png', x, s['lines'], s['ground'], C, host)); pages.append((path, f'{name}, {place}', f"{x['big']} {x['say']} {x['none']}".strip(), f"/school#{town}/{s['at'][0]},{s['at'][1]}"))
+    with multiprocessing.get_context('fork').Pool() as pool: versions = pool.map(one_page, jobs, 8)
+    esc = html.escape
+    for (path, title, say, to), v in zip(pages, versions):
+        with open(f'{out}/{path}.html', 'w', encoding='utf8') as f: f.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>
+{NOINDEX}<meta name="description" content="{esc(say)}">
+{preview(title, say, {'file': f'pictures/{path}.png?v={v}', 'alt': f'{title}. {say}'})}<script>location.replace('{to}')</script></head><body><p><a href="{to}">{esc(title)}</a></p></body></html>
+''')
+
+# ---- the page
 def content(texts, lang):
     esc = html.escape; T = lambda key: esc(texts[f'school.{key}'][lang].replace('{near}', str(NEAR)))
-    return (f'<p><a href="./schools">{T("back")}</a></p><h1>{T("title")}</h1><p class="intro">{T("lead")}</p><div class="tool"></div><noscript><p>{T("script")}</p></noscript>'
+    return (f'<p><a href="/schools">{T("back")}</a></p><h1>{T("title")}</h1><p class="intro">{T("lead")}</p><div class="tool"></div><noscript><p>{T("script")}</p></noscript>'
             + folds(fold(T('how'), '<ul>' + ''.join(f'<li>{T("note." + k)}</li>' for k in ('count', 'unknown', 'clear', 'osm', 'who')) + '</ul>')))
 
 def build(data, page, out, preview):
     """Gives the schools that have a picture and a letter, as (town, lat, lon). preview: the function of build_site.py that writes what apps read."""
-    texts = town_files.texts(data, page); towns, _, _, _ = B.load(data, out, 'school', town_schools); letters = town_files.letters(data); os.makedirs(f'{out}/school', exist_ok=True); names, there = {}, {}
+    texts = town_files.texts(data, page); towns, _, _, _ = B.load(data, out, 'school', town_schools); letters = town_files.letters(data); os.makedirs(f'{out}/school', exist_ok=True); names, told = {}, {}
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: index = json.load(f)
     for town, t in towns.items():
         if not t['schools']: continue
@@ -91,14 +170,15 @@ def build(data, page, out, preview):
         schools = [{'name': x['name'], **({'by': x['by']} if x['by'] and (not x['name'] or twice[x['name']] > 1) else {}), 'at': [round(v, 5) for v in reversed(x['xy'])], 'metres': [round(m) for m in x['metres']],
                     'streets': [[r['name'], round(r['bad']), round(r['none']), width(r), B.address(town, t, r['worst']).removeprefix('./#')] for r in x['streets']],
                     'sources': sorted(numbers[s] for s in x['used']), 'lines': x['lines'], 'ground': x['ground']} for x in t['schools']]
-        there[town] = [x for x in schools if x['streets']]
         # what sets a source apart is the first sentence of "why" in the file of its town
         note = {l: texts['school.no_none'][l] for l in LANGS} if not t['says_none'] else {l: t['why'][l].split('. ')[0] + '.' for l in LANGS} if t['why'] else None
         with open(f'{out}/school/{town}.json', 'w', encoding='utf8') as f:
-            json.dump({'name': t['name'], 'limit': t['limit'], 'note': note, 'usable': bool(t['why'] and t['says_none']), 'drawn': t['drawn'], 'letter': letters.get(town, {}),
+            told[town] = {'name': t['name'], 'limit': t['limit'], 'note': note, 'usable': bool(t['why'] and t['says_none']), 'drawn': t['drawn'], 'letter': letters.get(town, {}),
                        'credit': {l: f"{about['credit'][l].rstrip('.')}.{' ' + about['licence'] + '.' if about['licence'] else ''}" for l in LANGS},
                        'sources': [{'en': index['sources'][s]['title'], 'el': index['sources'][s]['title_el'], 'url': index['sources'][s]['url'], 'year': day or year} for s, day in used],
-                       'widths': [dict(zip(LANGS, w)) for w in widths], 'schools': schools}, f, ensure_ascii=False, separators=(',', ':'))
+                       'widths': [dict(zip(LANGS, w)) for w in widths], 'schools': schools}
+            json.dump(told[town], f, ensure_ascii=False, separators=(',', ':'))
+    addresses(out, texts, told, P.palette(page), preview)
     words = {k.removeprefix('school.'): v for k, v in texts.items() if k.startswith('school.') and not k.startswith('school.note.')} | {k: texts[f'ask-town.{k}'] for k in SHARED}
     words |= {'unnamed': texts['schools.unnamed'], 'undated': texts['stops.undated'], 'send': texts['sharing.send'], 'save': texts['sharing.save'], 'failed': texts['sharing.failed'], 'not_sent': texts['sharing.not_sent']}
     known = json.dumps({'near': NEAR, 'towns': names, 'text': words}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
@@ -109,4 +189,4 @@ def build(data, page, out, preview):
     fill = {'TITLE': esc(title), 'DESCRIPTION': esc(lead), 'PREVIEW': preview(title, lead).strip() + NOINDEX, 'COLOURS': colours, 'KNOWN': known, 'CONTENT': ''.join(f'<main lang="{l}"{"" if l == "el" else " hidden"}>{content(texts, l)}</main>\n' for l in ('el', 'en')),
             'OTHER_EN': esc(texts['language.other']['en']), 'OTHER_EL': esc(texts['language.other']['el'])}
     with open(f'{out}/school.html', 'w', encoding='utf8') as f: f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]], template))
-    return {(town, *x['at']) for town in names for x in there[town]}
+    return {(town, *x['at']) for town in names for x in told[town]['schools'] if x['streets']}

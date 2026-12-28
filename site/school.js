@@ -1,5 +1,7 @@
 /* The page of one school: the streets around it without a good side, a picture of them to share, and a letter to the municipality. scripts/build_school.py says what is counted.
-   - The school is behind the # of the address, /school#<town>/<lat>,<lon>, which a browser never sends to a server. The page sends and stores nothing.
+   - A school with something to send has an address of its own, /school/<town>/<lat>-<lon>, so that an app shows its picture beside the link. That is a small file which leads on to
+     /school#<town>/<lat>,<lon>, and this page then writes the first form in the address bar again, because people copy it from there. Both forms are in people's messages: keep them working.
+   - The page sends nothing and stores nothing.
    - The letter is in Greek, because the municipality reads it. The English page has a translation.
    - Where no street is known to be without a good side there is neither a picture nor a letter.
    tests/test_school.py works the figures out again from the data. */
@@ -14,7 +16,7 @@ const files = {};
 const load = town => (files[town] ||= fetch(`/school/${town}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete files[town]; throw e; }));
 
 function read() {
-  const m = /^#([a-z-]+)(?:\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(location.hash);
+  const m = /^\/school\/([a-z-]+)\/([\d.]+)-([\d.]+)$/.exec(location.pathname) || /^#([a-z-]+)(?:\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+))?$/i.exec(location.hash);
   return m && Object.hasOwn(towns, m[1]) ? { town: m[1], at: m[2] && [+m[2], +m[3]] } : {};
 }
 function find(t, [lat, lon]) {
@@ -22,7 +24,7 @@ function find(t, [lat, lon]) {
   const best = t.schools.reduce((a, b) => (far(b) < far(a) ? b : a));
   return far(best) <= SAME ? best : null;
 }
-const link = (town, s) => `${location.origin}/school#${town}/${s.at.join()}`;
+const link = (town, s) => `${location.origin}/school${s.streets.length ? `/${town}/${s.at.join('-')}` : `#${town}/${s.at.join()}`}`;
 const beside = (l, s, name) => (s.by ? words(l)('near_street', { school: name, street: written(l, s.by) }) : name);
 const called = (l, s) => (s.name ? written(l, s.name) : beside(l, s, words(l)('unnamed')));
 const source = (l, t, i) => `${t.sources[i][l]} (${t.sources[i].year || words(l)('undated')})`;
@@ -93,10 +95,11 @@ async function build(focus) {
   if (mine !== turn) return;
   h1.textContent = s ? called(l, s) : h1.dataset.first; document.title = s ? `${h1.textContent}, ${t.name[l]}` : h1.textContent; main.querySelector('.intro').hidden = !!s;
   box.innerHTML = (s ? '<div class="found"></div>' : '') + pick(l, town, t, s);
-  const [one, two] = box.querySelectorAll('select'), go = hash => { history.pushState(null, '', hash); build(true); };
-  one.onchange = () => { history.replaceState(null, '', '#' + one.value); build().then(() => document.querySelector('main:not([hidden]) #school')?.focus()); };
+  const [one, two] = box.querySelectorAll('select'), go = hash => { history.pushState(null, '', '/school' + hash); build(true); };
+  one.onchange = () => { history.replaceState(null, '', '/school#' + one.value); build().then(() => document.querySelector('main:not([hidden]) #school')?.focus()); };
   two.onchange = () => two.value && go(`#${town}/${two.value}`);
   if (!s) return;
+  history.replaceState(null, '', link(town, s));
   await result(box.querySelector('.found'), l, town, t, s, () => mine === turn);
   if (focus) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
