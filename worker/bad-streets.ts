@@ -20,7 +20,7 @@ const fits = (wanted: Array<string>, there: Array<string>) =>
 export function matching({ finds, lines }: Spots, name?: string, id?: string): Array<number> {
 	const all = [...lines.keys()];
 	if (id !== undefined) {
-		const at = `"at":[${id.trim().replace("-", ",")}],`;
+		const at = `[${id.trim().replace("-", ",")}]`; // its point, or another one that it had before ("was")
 		return /^[\d.]+-[\d.]+$/.test(id.trim()) ? all.filter((i) => lines[i].includes(at)) : [];
 	}
 	if (name === undefined) {

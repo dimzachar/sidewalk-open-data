@@ -62,9 +62,9 @@ def test_no_place_is_listed_for_a_crossing_that_needs_no_ramp():
     assert not [o['name'] for o in LISTED + STOPS if level(BY_ID[o['osm'][0]], 99.5)]
 
 def test_the_counts():
-    """18 of 238: the survey says that no crossing has a ramp. Another 23 have a crossing nearby that needs none."""
+    """18 of 236: the survey says that no crossing has a ramp. Another 23 have a crossing nearby that needs none."""
     total = sum(COUNT.values(), Counter())
-    assert total == {'ramp': 197, 'none': 18, 'level': 23} and set(COUNT) == set('1234567')
+    assert total == {'ramp': 195, 'none': 18, 'level': 23} and set(COUNT) == set('1234567')
     assert Counter((o['part'], o['state']) for o in LISTED) == Counter({(p, s): n for p, c in COUNT.items() for s, n in c.items() if s not in ('ramp', 'level')})
     ids = [i for o in LISTED for i in o['osm']]; assert len(set(ids)) == len(ids) and set(ids) <= {o['osm'] for o in PLACES['places'] if o['kind'] == 'school'}
 
@@ -105,7 +105,7 @@ def opened(page, part='1', kind='school'):
 @pytest.mark.parametrize('part', ['2', '5'])
 def test_the_page_lists_the_schools_of_the_district(visit, part):
     page = opened(visit(), part); here, c = [o for o in LISTED if o['part'] == part], COUNT[part]; text = page.inner_text('#near-school')
-    assert f"Of the {sum(c.values())} schools in or beside district {part}, {len(here)} have" in text and '18 of 238' in text
+    assert f"Of the {sum(c.values())} schools in or beside district {part}, {len(here)} have" in text and '18 of 236' in text
     assert f"No crossing has a ramp in the survey ({c['none']})" in text and 'left blank' not in text and 'need no ramp in the survey' in text
     assert page.locator('#near-school .go b').all_inner_texts() == [o['name'] or 'School without a name on the map' for o in here]
     assert f"street: {page.evaluate('s => latin(s)', here[0]['street'])}." in text

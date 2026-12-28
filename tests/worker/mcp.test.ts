@@ -277,6 +277,13 @@ describe("the answers", () => {
 		expect((await ask("bad_streets_near_place", { ...school, name: "66 Λύκειο" })).body.id).not.toBe(body.id);
 	});
 
+	it("know a school by the id that one of its pieces had", async () => {
+		const chania = { town: "chania", kind: "school" };
+		const { body } = await ask("bad_streets_near_place", { ...chania, id: "35.51868-24.04271" });
+		expect(body.name).toBe("10ο Δημοτικό Σχολείο Χανίων");
+		expect((await ask("bad_streets_near_place", { ...chania, id: body.id })).body.streets).toEqual(body.streets);
+	});
+
 	it("list the places when several fit, and call nothing good that is not there", async () => {
 		const stops = { town: "athens", kind: "bus_stop" };
 		const first = (await ask("bad_streets_near_place", { ...stops, limit: 5 })).body;
