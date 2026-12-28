@@ -7,7 +7,7 @@
  "grades.whole": {"en": "Grade for the town's sidewalks", "el": "Βαθμός για τα πεζοδρόμια της πόλης"},
  "grades.centre": {"en": "Grade for the sidewalks of the centre", "el": "Βαθμός για τα πεζοδρόμια του κέντρου"},
  "grades.known": {"en": "Measured: {read} of {all} km of street sides, {year}.", "el": "Μετρήθηκαν {read} από τα {all} χλμ. πλευρών δρόμου, {year}."},
- "grades.year": {"en": "survey of {y}", "el": "αποτύπωση του {y}"},
+ "grades.year": {"en": "data of {y}", "el": "στοιχεία του {y}"},
  "grades.undated": {"en": "year not stated", "el": "χωρίς αναφορά έτους"},
  "grades.about": {"en": "It grades widths, not obstacles or the state of the paving.", "el": "Βαθμολογεί πλάτη, όχι εμπόδια ή την κατάσταση της πλακόστρωσης."},
  "grades.classes": {"en": "No grade: the survey puts sidewalks just below and just above {w} m in one class. The share that is missing or too narrow lies between {low}% and {high}%, so the grade could be anything from {best} to {worst}.", "el": "Χωρίς βαθμό: η αποτύπωση βάζει στην ίδια κατηγορία πεζοδρόμια λίγο κάτω και λίγο πάνω από {w} μ. Το ποσοστό όσων λείπουν ή είναι στενά είναι από {low}% έως {high}%, άρα ο βαθμός θα μπορούσε να είναι από {best} έως {worst}."},
