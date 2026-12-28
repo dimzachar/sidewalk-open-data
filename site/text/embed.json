@@ -8,6 +8,12 @@
  "embed.open_street": {
   "en": "See this street on the map",
   "el": "Δείτε αυτόν τον δρόμο στον χάρτη"},
+ "embed.open_list": {
+  "en": "See the whole list and its map",
+  "el": "Δείτε όλη τη λίστα και τον χάρτη της"},
+ "embed.no_list": {
+  "en": "The list of this town’s worst streets is not there any more.",
+  "el": "Η λίστα με τους χειρότερους δρόμους αυτής της πόλης δεν υπάρχει πια."},
  "embed.failed": {
   "en": "The map did not load.",
   "el": "Ο χάρτης δεν φορτώθηκε."}

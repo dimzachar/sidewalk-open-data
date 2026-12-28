@@ -1,5 +1,6 @@
 /* The map of one town, or of one street in it, inside another site's article: /embed?town=<town>&lang=<el|en>, and for a street &street=<id>&at=<lat>,<lon>&part=<n>.
-   Share.embed() writes the code that asks for it. That code stays in old articles, so these names must keep their meaning: add to them, never rename or remove one.
+   With &list=worst it is the list of the town's ten worst streets instead of the map (scripts/build_worst.py writes what it says, and that code). When the town has no list any more, its map is shown.
+   Share.embed() writes the code that asks for the map. That code stays in old articles, so these names must keep their meaning: add to them, never rename or remove one.
    It keeps nothing in the browser and reports nothing, and every address is relative, so it works wherever the site moves.
    Its files are made by scripts/build_embed.py. The words always come from there, never from the address, because anybody can write an address. */
 (async () => {
@@ -19,6 +20,30 @@
     const near = await get(`data/v1/tiles/16/${Picture.tile([lon, lat])}.json`).catch(() => ({ stretches: [] })); // a square without streets has no file
     const s = Share.find(near.stretches.filter(s => s.town === town).map(s => ({ ...s, xy: s.line })), { id: q.get('street'), lat, lon });
     return s && { s, ...Picture.texts({ T, num, lang, name: s.street_name || names[s.id] || T('card.unnamed') }, s, Picture.facts(s), x.index) };
+  }
+
+  /** A mark in one of the map's colours. */
+  const mark = colour => { const i = document.createElement('i'); i.style.background = colour; return i; };
+  const keys = all => { for (const [colour, text] of all) { const e = document.createElement('li'); e.append(mark(colour), text); $('keys').append(e); } };
+
+  /** The ten worst streets of a town, each with a link to its card on the map. */
+  function list(town, x) {
+    const w = x[lang], most = Math.max(...w.rows.map(r => r.bad));
+    document.querySelector('h1').textContent = w.name; $('say').textContent = w.title; $('more').textContent = w.rule; $('from').textContent = w.from;
+    $('open').textContent = T('embed.open_list'); $('open').href = `./worst/${town}?lang=${lang}`;
+    keys(w.keys.map(([c, text]) => [x.colours[c], text]));
+    w.rows.forEach((r, i) => {
+      const li = document.createElement('li'), a = document.createElement('a'), bar = document.createElement('span');
+      const put = (tag, text, name) => { const e = document.createElement(tag); e.textContent = text; if (name) e.className = name; a.append(e); };
+      a.href = r.href; a.target = '_blank'; a.rel = 'noopener';
+      put('span', i + 1, 'place'); put('span', r.name, 'name'); put('b', `${r.bad} ${w.m}`); put('small', r.widths);
+      bar.className = 'bar';
+      for (const [c, v] of [['none', r.none], ['narrow', r.bad - r.none]]) if (v > 0) { const m = mark(x.colours[c]); m.style.width = `${(100 * v) / most}%`; bar.append(m); }
+      a.append(bar); li.append(a); $('list').append(li);
+    });
+    document.title = `${w.name}: ${w.title}`;
+    $('map').hidden = true; $('list').hidden = false; $('list').setAttribute('aria-label', w.title); document.querySelector('header').hidden = false;
+    document.documentElement.dataset.ready = '';
   }
 
   const Lines = Draw.Canvas.extend({
@@ -59,7 +84,10 @@
   });
 
   try {
-    const town = /^[a-z-]+$/.exec(q.get('town'))?.[0], x = await get(`embed/${town}.json`), w = x[lang];
+    const town = /^[a-z-]+$/.exec(q.get('town'))?.[0], wanted = q.get('list') === 'worst';
+    const ten = wanted && town && (await get(`embed/worst/${town}.json`).catch(() => null));
+    if (ten) return list(town, ten);
+    const x = await get(`embed/${town}.json`), w = x[lang];
     const one = q.get('street') && /^-?[\d.]+,-?[\d.]+$/.test(q.get('at')) ? await street(town, x) : null, gone = q.get('street') && !one;
     if (one) {
       const at = new URLSearchParams({ lang, street: one.s.id, at: q.get('at') }); // the id of today, which can be another than on the day the code was copied
@@ -70,15 +98,13 @@
     } else {
       document.querySelector('h1').textContent = w.name; $('figure').textContent = w.figure; $('say').textContent = w.say;
       if (gone && TEXT['sharing.gone']) $('more').textContent = T('sharing.gone');
+      if (wanted) $('more').textContent = T('embed.no_list');
       $('from').textContent = `${w.note} ${w.credit}`; $('open').href = `./${town}?lang=${lang}`;
     }
     const band = one ? one.plan : w.band;
     $('band').textContent = band; $('band').hidden = !band; document.body.classList.toggle('planned', !!band);
     document.title = document.querySelector('h1').textContent;
-    for (const k of x.keys) {
-      const e = document.createElement('li'), i = document.createElement('i');
-      i.style.background = x.colours[k.c]; e.append(i, k[lang]); $('keys').append(e);
-    }
+    keys(x.keys.map(k => [x.colours[k.c], k[lang]]));
     document.querySelector('header').hidden = false;
 
     // One finger or the wheel moves the article and not the map: two fingers, the mouse and the buttons move the map.
