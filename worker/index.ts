@@ -6,18 +6,23 @@ import { visitorOf } from "./limits.ts";
 import { serveMcp } from "./mcp.ts";
 import { addMiss } from "./misses.ts";
 import { serveTile } from "./open-data.ts";
+import { serveTable } from "./tables.ts";
 import { addFault, addReport, recordFault } from "./visitors.ts";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 /** The files of the map are served before this runs. Only what is not a file arrives here. */
 async function answer(request: Request): Promise<Response> {
-	const { pathname, searchParams } = new URL(request.url);
+	const url = new URL(request.url);
+	const { pathname, searchParams } = url;
 	if (pathname === "/mcp") {
 		return serveMcp(request);
 	}
 	if (pathname.startsWith("/data/v1/tiles/")) {
 		return serveTile(request, pathname);
+	}
+	if (pathname.startsWith("/streets/")) {
+		return serveTable(request, url);
 	}
 	if (pathname === "/api/report" && request.method === "POST") {
 		return addReport(request);

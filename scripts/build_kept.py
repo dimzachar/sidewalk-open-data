@@ -1,5 +1,5 @@
 """What a visitor can keep on the device, to use a town without a connection (site/sw.js, site/features/offline.js).
-Usage : python scripts/build_kept.py <data_dir> <page_dir> <out_dir>      the last step of `npm run site`, because it takes the fingerprint of every finished file
+Usage : python scripts/build_kept.py <data_dir> <page_dir> <out_dir>      one of the last steps of `npm run site`, because it takes the fingerprint of every finished file
 
 kept/index.json    {"towns": {town: {"v": the fingerprint of its list, "kb": kilobytes to download}}}. Each visit of somebody who keeps a town compares this with the copy
 kept/<town>.json   {path: fingerprint} of every file that the map of the town needs, with the page itself

@@ -3,13 +3,13 @@ import html, json, re, subprocess
 from collections import Counter
 from pathlib import Path
 import pytest
-import address, for_engines as E, town_files
+import address, for_engines as E, pack_tables, town_files
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
 TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', ROOT / 'site')
 INDEX = json.loads((SITE / 'data/v1/index.json').read_text(encoding='utf8'))
-PAGES = {str(f.relative_to(SITE))[:-5]: t for f in SITE.rglob('*.html') if not re.search(r'location\.replace\(|noindex', t := f.read_text(encoding='utf8'))}
+PAGES = {str(f.relative_to(SITE))[:-5]: t for f in SITE.rglob('*.html') if not re.search(r'location\.replace\(|noindex', t := f.read_text(encoding='utf8'))} | pack_tables.unpack(SITE)
 path = lambda name: '' if name == 'index' else name
 PLACES = {p for p in PAGES if re.match('el/(school|hospital|stop)/', p)}      # one school, hospital or bus stop, in Greek only
 BOTH = sorted(p[3:] for p in PAGES if p.startswith('el/') and p not in PLACES)      # the pages beside the map, without /el/
