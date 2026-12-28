@@ -32,6 +32,16 @@ def test_a_school_drawn_as_a_point_and_several_in_the_same_grounds():
     got = B.town_schools([front()], [GROUNDS, point])
     assert got['count']['listed'] == 1 and got['listed'][0]['name'] == 'x, y'
 
+def test_two_schools_at_one_point_are_one_place():
+    """The point is the address of a school's page: with two there, the second opened the page of the first, and the MCP server could not tell them apart."""
+    two = [{'kind': 'school', 'name': n, 'osm': None, 'xy': at(30, 20)} for n in ('x', 'y', 'x')]; got = B.town_schools([front()], two)
+    assert got['count']['listed'] == 1 and got['listed'][0]['name'] == 'x, y'
+    grounds = [{**GROUNDS, 'osm': 'way/2', 'name': 'z'}, {**GROUNDS, 'osm': 'relation/3', 'name': 'w'}, {'kind': 'school', 'name': 'y', 'osm': 'node/1', 'xy': at(30, 20)}]
+    got = B.town_schools([front()], grounds); assert got['count']['listed'] == 1 and got['listed'][0]['name'] == 'z, w, y'
+    for page in ('school', 'hospital', 'stop'):
+        for f in (ROOT / '_site' / page).glob('*.json'):
+            found = [tuple(s['at']) for s in json.loads(f.read_text(encoding='utf8'))['places']]; assert len(found) == len(set(found)), f
+
 def test_no_listed_school_has_a_wide_side_in_the_towns_own_columns():
     """Read again from the dataset, not through the open dataset."""
     assert sum(len(t['listed']) for t in TOWNS.values()) > 20
