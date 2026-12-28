@@ -75,7 +75,7 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 | `/api/health`, `/api/nightly/*` | 30 a minute per visitor. The backup and each batch of checks run once a day |
 
 - A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. Only "I can't pass here" keeps a code made from it, for a day. For that code only the first three groups of an IPv6 address count (`GROUPS` in `worker/cant-pass.ts`), because one home line often has 256 such halves and a rented server 65,536. People who share a connection, as on many mobile networks, count once a day for a street, so the number is rather too low. The limits a minute are approximate, and each Cloudflare location counts for itself.
-- `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there.
+- `assets.runWorkerFirst` in `cloudflare.config.ts` lists paths with `!` that never start the Worker, even when there is no such file. A new folder of files belongs there. The free plan takes 20,000 files, and `scripts/deploy.sh` may keep up to 2,000 older ones beside those of the build. So pack many small files into fewer, as `squares/` does with the 4,300 map squares, and never let the Worker answer what a shared link opens: 100,000 requests a day are free.
 - At any other address without a page, visitors get `site/404.html`, which leads back to the map. Cloudflare sends it by itself (`notFoundHandling`), without starting the Worker. The page loads nothing else from the site, and its links start with `/` because the wrong address may be a deep one.
 - What the free plan cannot stop: a flood of requests from many addresses uses up the 100,000 a day, which all Workers of the account share. A program can also imitate the page and send reports until the 300 of the day are full. They are never shown on the site. Somebody with many connections can still push a number of "I can't pass here" up: `most_in_a_day` in the signals shows it.
 
@@ -85,8 +85,8 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 
 - `worker/open-data.ts` reads the published files under `/data/v1/`, `worker/geometry.ts` turns lines into metres and suggests widths, and `worker/mcp.ts` holds the tools. None of them may use the databases, because everybody can ask.
 - What a source recorded and what is suggested for drawing stay in separate fields. A suggestion is never data.
-- An area is at most 450 m wide, so that it lies in four tiles. Reading more would not fit in the 10 ms of processor time that a free Worker has.
-- One address may ask 120 times a minute, one question in each request. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but reports, the nightly jobs and a deploy fail until midnight UTC.
+- An area is at most 450 m wide, so that it lies in four map squares. Reading more would not fit in the 10 ms of processor time that a free Worker has.
+- One address may ask 120 times a minute, one question in each request. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but single map squares of the dataset, reports, the nightly jobs and a deploy fail until midnight UTC.
 
 ## Rebuilding the dataset
 
@@ -136,7 +136,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 | `/data/v1/greece-street-widths.zip` | Everything: `widths.csv`, `stretches.csv`, the street lines and the description |
 | `/data/v1/index.json` | Towns with their terms, sources, columns and all addresses |
 | `/data/v1/towns/<town>.json`, `-widths.csv`, `-stretches.csv` | One town |
-| `/data/v1/tiles/16/<x>/<y>.json`, `/data/v1/tiles/16/index.json` | The stretches in one web map square, and the list of squares |
+| `/data/v1/tiles/16/<x>/<y>.json`, `/data/v1/tiles/16/index.json` | The stretches in one web map square, and the list of squares. The Worker takes a square out of a file in `/squares/`, so read whole towns for more than a few |
 | `/data/v1/streets/<town>.json` | Street names, with their squares and ids |
 | `/data/v1/narrowest/<town>.json` | Streets from the narrowest, one list for each kind of width and source. The rules are at the start of `scripts/build_narrowest.py` |
 

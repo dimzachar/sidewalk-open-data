@@ -76,14 +76,15 @@ def test_no_other_server_is_asked_and_no_cookie_is_set(visit):
 
 def test_what_the_server_can_tell_about_a_street_or_a_route_is_what_the_page_says(visit):
     page = ready(visit()); asked = []; page.on('request', lambda r: asked.append(r.url.removeprefix(page.site)))
-    tap(page); page.wait_for_load_state('networkidle'); assert not [a for a in asked if 'tiles/' in a or 'street=' in a]
-    page.click('#street-share'); page.locator('#send img').wait_for(); squares = [a for a in asked if 'tiles/' in a]
-    zoom, y = (int(n) for n in re.fullmatch(r'data/v1/tiles/(\d+)/\d+/(\d+)\.json', squares[0]).groups()); assert len(squares) == 1
+    tap(page); page.wait_for_load_state('networkidle'); assert not [a for a in asked if 'squares/' in a or 'tiles/' in a or 'street=' in a]
+    page.click('#street-share'); page.locator('#send img').wait_for(); squares = [a for a in asked if 'squares/' in a and not a.endswith('/index.json')]
+    zoom, y = (int(n) for n in re.fullmatch(r'squares/(\d+)-\d+-(\d+)\.json', squares[0]).groups()); assert len(squares) == 1 and zoom <= 16 and not [a for a in asked if 'tiles/' in a]
+    y, zoom = y << 16 - zoom, 16      # the smallest that a file can hold: the page promises no less
     # the side of that square: a degree of longitude is shorter the further north it is
-    side = 40075017 / 2 ** zoom / math.cosh(math.pi * (1 - 2 * y / 2 ** zoom)); told = int(re.search(r'map square about (\d+) m wide', says('privacy.location.text'))[1]); assert abs(side - told) < 20
+    side = 40075017 / 2 ** zoom / math.cosh(math.pi * (1 - 2 * y / 2 ** zoom)); told = int(re.search(r'map square around it, at least about (\d+) m wide', says('privacy.location.text'))[1]); assert abs(side - told) < 20
     # whatever else fetches such a square is named there too
     named = {'site/picture.js': 'sharing.button', 'site/features/to-scale.js': 'to-scale.street', 'site/features/proper-sidewalk.js': 'proper-sidewalk.street', 'site/embed.js': None}
-    assert {str(f.relative_to(ROOT)) for f in (ROOT / 'site').rglob('*.js') if 'data/v1/tiles/' in f.read_text(encoding='utf8')} == set(named)
+    assert {str(f.relative_to(ROOT)) for f in (ROOT / 'site').rglob('*.js') if 'near(' in (t := f.read_text(encoding='utf8')) and ('Picture.near(' in t or 'squares/index.json' in t)} == set(named)
     assert all(f'“{TEXT[k]["en"]}”' in says('privacy.location.text') for k in named.values() if k) and 'inside an article' in says('privacy.location.text') and TEXT['to-scale.street']['el'] in says('privacy.location.text', 'el')
     link = page.input_value('#share-link'); assert '?street=' in link      # in the query, which a server receives, and not after a #
     assert '?route=' in read('site/route.js') and 'has that street, or the points of that route, in its address' in says('privacy.leave.text')

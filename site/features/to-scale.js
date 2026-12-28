@@ -161,9 +161,9 @@ export default {
     const { street: p, part, T, num, esc, spell, get } = app, lang = document.documentElement.lang;
     box.innerHTML = `<p class="s" role="status">${T('sharing.drawing')}</p>`;
     await Share.drawer(get);
-    const [index, tile] = await Promise.all([get('data/v1/index.json'), get(`data/v1/tiles/16/${Picture.tile(p.xy[0])}.json`),
+    const [index, there] = await Promise.all([get('data/v1/index.json'), Picture.near(get, p.xy[0]),
       ...[600, 800].map(w => document.fonts.load(Picture.drawing.font(w, 40), 'Αα Aa').catch(() => 0))]);
-    const s = tile.stretches.find(o => o.id === p.id && o.town === p.settlement), f = Picture.facts(s);
+    const s = there.find(o => o.id === p.id && o.town === p.settlement), f = Picture.facts(s);
     if (![f.left, f.right, f.road, f.whole].some(Boolean)) { box.innerHTML = `<div class="un">${T('to-scale.nothing')}</div>`; return; }
     const name = document.createElement('i'); name.innerHTML = p.street_name ? spell(p.street_name) : T('card.unnamed');
     const x = Picture.texts({ T, num, lang, name: name.textContent }, s, f, index), url = Share.link(p, part), one = f.whole || f.foot;
