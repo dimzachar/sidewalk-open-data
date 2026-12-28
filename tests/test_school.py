@@ -1,8 +1,9 @@
 """The page of one school: only surely narrow or missing sidewalks count, the figures are those of the data, and a parent gets from the school to the picture and the letter."""
-import json, re
+import html, json, re
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 import pytest
+from PIL import Image
 from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 import build_school as B, build_schools, town_files
@@ -59,7 +60,7 @@ def test_a_school_has_its_picture_and_a_letter_with_the_same_figures(visit, loca
     t = KNOWN[town]; x = max((s for s in t['schools'] if s['name']), key=lambda s: s['metres'][0]); page = open_school(visit, town, x, locale=locale); page.locator('.pic img').wait_for(); main = page.locator('main:visible')
     n = x['metres'][0]; letter = page.input_value('#body'); assert main.locator('.big').inner_text().startswith(str(n)) and f' {n} μ.' in letter and x['name'] in letter and '{' not in letter and 'undefined' not in letter + main.inner_text()
     for name, m, _, w, _ in x['streets'][:8]: assert f"- {name or 'Δρόμοι χωρίς όνομα'} ({m} μ.): {t['widths'][w]['el']}" in letter
-    assert all(t['sources'][i]['url'] in letter for i in x['sources']) and f"/school#{town}/" in letter and TEXT['ask-town.private'][locale[:2]] in main.inner_text()
+    assert all(t['sources'][i]['url'] in letter for i in x['sources']) and f"/school/{town}/{x['at'][0]}-{x['at'][1]}" in letter and TEXT['ask-town.private'][locale[:2]] in main.inner_text()
     assert (TEXT['school.total']['el'] in letter) == (town != 'elefsina') and page.locator('.pic img').evaluate('e => [e.naturalWidth, e.naturalHeight]') == [1080, 1350]
     if town == 'athens': assert main.locator('.mail').count() == 0      # it takes messages on a page only
     if 'email' in t['letter']: page.fill('#body', 'mine'); main.locator('.mail').evaluate("e => { e.addEventListener('click', v => v.preventDefault()); e.click(); }"); url = urlparse(main.locator('.mail').get_attribute('href')); assert url.path == t['letter']['email'] and parse_qs(url.query)['body'] == ['mine']
@@ -71,9 +72,9 @@ def test_a_parent_chooses_the_school_and_sends_the_picture(visit):
     page = visit(390, 844, town='', locale='el-GR'); page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
     page.add_init_script("window.sent = []; navigator.canShare = d => d.files[0].size > 10000; navigator.share = async d => { sent.push([d.files[0].name, d.text]) }")
     page.goto(page.site + 'schools'); page.click('main:visible a[href$="/school"], main:visible a[href="./school"]'); page.locator('main:visible #town').wait_for(); page.select_option('main:visible #town', 'rafina')
-    x = next(s for s in KNOWN['rafina']['schools'] if s['streets']); value = f"{x['at'][0]},{x['at'][1]}"; page.locator(f'main:visible #school option[value="{value}"]').wait_for(state='attached'); page.select_option('main:visible #school', value)
-    page.locator('.pic img').wait_for(); page.click('.send'); (name, text), = page.evaluate('sent'); assert name.endswith('.png') and str(x['metres'][0]) in text and text.endswith(f'/school#rafina/{value}')
-    page.click('.link'); page.wait_for_function("document.querySelector('.said').textContent"); assert page.evaluate('navigator.clipboard.readText()').endswith(f'#rafina/{value}')
+    x = next(s for s in KNOWN['rafina']['schools'] if s['streets']); value = f"{x['at'][0]},{x['at'][1]}"; path = value.replace(',', '-'); page.locator(f'main:visible #school option[value="{value}"]').wait_for(state='attached'); page.select_option('main:visible #school', value)
+    page.locator('.pic img').wait_for(); page.click('.send'); (name, text), = page.evaluate('sent'); assert name.endswith('.png') and str(x['metres'][0]) in text and text.endswith(f'/school/rafina/{path}')
+    page.click('.link'); page.wait_for_function("document.querySelector('.said').textContent"); assert page.evaluate('navigator.clipboard.readText()').endswith(f'/school/rafina/{path}')
     page.go_back(); page.wait_for_function("!document.querySelector('.pic')"); assert not page.problems
 
 def test_a_school_without_such_a_street_offers_nothing_to_send(visit):
@@ -88,6 +89,25 @@ def test_the_list_and_a_school_found_on_the_map_lead_there(visit):
     page = visit(390, 844, locale='el-GR', town=''); page.goto(page.site + 'schools'); fold = page.locator('main:visible details[data-town="athens"]'); fold.locator('summary').click(); fold.locator('a', has_text=TEXT['schools.ask']['el']).first.click(); page.locator('.pic img').wait_for()
     page.goto('about:blank'); page.goto(page.site); ready(page); page.fill('#town', '60ο Νηπιαγωγείο Αθηνών'); page.locator('#town-list li[data-place]').first.wait_for(); page.press('#town', 'Enter')
     page.locator('#near-note a').click(); page.locator('.pic img').wait_for(); assert page.locator('main:visible h1').inner_text() == '60ο Νηπιαγωγείο Αθηνών' and not page.problems
+
+def test_the_link_of_every_school_shows_its_own_name_and_picture():
+    for town, t in KNOWN.items():
+        there = {'-'.join(map(str, x['at'])): x for x in t['schools'] if x['streets']}; assert {f.stem for f in (SITE / 'school' / town).glob('*.html')} == set(there)
+        for path, x in there.items():
+            page = html.unescape((SITE / f'school/{town}/{path}.html').read_text(encoding='utf8')); title = re.search('og:title" content="([^"]*(?:"[^>]*)?)">', page)[1]
+            assert (x['name'] or TEXT['schools.unnamed']['el']) in page.split('og:title')[1].split('og:description')[0] and t['name']['el'] in title and f"{x['metres'][0]} μ." in page.split('og:description')[1].split('og:type')[0], (town, path)
+            assert f'/pictures/school/{town}/{path}.png?v=' in page and f"location.replace('/school#{town}/{path.replace('-', ',')}')" in page and not re.search(r'\{\w+\}|None|nan', page), (town, path)
+            picture = SITE / f'pictures/school/{town}/{path}.png'; assert picture.stat().st_size < 200_000 and Image.open(picture).size == (1200, 630)
+
+def test_a_link_opens_the_school_and_the_address_bar_keeps_it(visit):
+    t = KNOWN['athens']; x = next(s for s in t['schools'] if s['name'] == '66ο Γυμνάσιο Αθηνών'); (lat, lon) = x['at']; own = f'school/athens/{lat}-{lon}'; page = visit(390, 844, town='', locale='el-GR')
+    for address in (own, f'school#athens/{lat},{lon}'):
+        page.goto('about:blank'); page.goto(page.site + address); page.locator('.pic img').wait_for(); assert page.inner_text('main:visible h1') == x['name'] and page.url == page.site + own
+    page.reload(); page.locator('.pic img').wait_for(); page.click('#lang'); page.wait_for_function("document.documentElement.lang === 'en' && document.querySelector('main:not([hidden]) .pic img')"); assert page.url == page.site + own and not page.problems
+
+def test_the_address_of_a_school_that_moved_a_little_still_leads_to_it(visit):
+    x = next(s for s in KNOWN['athens']['schools'] if s['name'] == '66ο Γυμνάσιο Αθηνών'); (lat, lon) = x['at']; old = f'school/athens/{lat + .0001:.5f}-{lon}'
+    page = visit(390, 844, town=''); page.goto(page.site + old); page.locator('.pic img').wait_for(); assert page.url == f'{page.site}school/athens/{lat}-{lon}' and page.problems == [f'404 {page.site}{old}']
 
 def test_only_schools_with_something_to_send_are_linked_from_the_map():
     x = json.loads((SITE / 'named-places.json').read_text(encoding='utf8')); linked = {(x['places'][r[2]][0], r[4], r[3]) for r in x['named'] if len(r) > 7}
