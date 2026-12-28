@@ -19,7 +19,7 @@ def test_every_page_links_both_in_its_own_language():
     for f in PAGES:
         for tag, lang, body in re.findall(r'(<main(?: lang="(\w+)")?[^>]*>)(.*?)</main>', f.read_text(encoding='utf8'), re.S):
             lang = lang or re.search('<html lang="(..)"', f.read_text(encoding='utf8'))[1]
-            own = 'el/' if f.parent == SITE / 'el' else ''      # the Greek editions link each other
+            own = 'el/' if f.is_relative_to(SITE / 'el') else ''      # the Greek editions link each other
             assert all(f'<a href="/{own}{p}">{TEXT[f"legal.{p}"][lang]}</a>' in body for p in L.OPEN), (f, lang)
 
 @pytest.mark.parametrize('size', [(390, 844), (1280, 800)])

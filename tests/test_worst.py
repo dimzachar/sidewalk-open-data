@@ -44,7 +44,7 @@ def test_athens_counts_under_one_metre_because_its_classes_split_there():
 @pytest.mark.parametrize('town', sorted(LISTS))
 def test_the_page_says_what_the_data_says(town):
     page, found = page_of(town), W.listed(FILES[town], stretches(town)); by = {s['id']: s for s in stretches(town)}
-    assert 'noindex' in page and f'pictures/worst/{town}.png?v=' in page and not re.search(r'\{\w+\}|__[A-Z]+__|\bNone\b|\bnan\b', page.split('<script>')[0])
+    assert 'noindex' not in page and f'pictures/worst/{town}.png?v=' in page and not re.search(r'\{\w+\}|__[A-Z]+__|\bNone\b|\bnan\b', page.split('<script>')[0])
     for lang in ('el', 'en'):
         main = re.search(rf'<main lang="{lang}".*?</main>', page, re.S)[0]; names = [W.html.unescape(n) for n in re.findall(r'<h3>(.*?)</h3>', main)]
         assert names == [x['name'] if lang == 'el' else W.latin(x['name']) for x in found] and [int(n) for n in re.findall(r'</h3><b>(\d+) ', main)] == [round(x['bad']) for x in found]

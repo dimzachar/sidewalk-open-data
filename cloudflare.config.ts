@@ -28,6 +28,7 @@ export default defineConfig({
 				"!/school/*",
 				"!/hospital/*",
 				"!/stop/*",
+				"!/worst/*",
 				"!/kept/*",
 				"!/icons/*",
 				"!/favicon.ico",
