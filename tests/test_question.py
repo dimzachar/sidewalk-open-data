@@ -49,7 +49,7 @@ def test_it_follows_the_town_and_the_language(visit):
 @pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('kos', 'en-GB')])
 def test_the_report_prints_the_same_text(visit, town, locale):
     page = ready(visit(town=town, locale=locale)); report(page); want = read(f"{town.split('-')[0]}-question.json").get(locale[:2])
-    if want: assert [flat(p) for p in section(page, 'question').locator('.un p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != 4]      # the report has the sources at its end
+    if want: assert [flat(p) for p in section(page, 'question').locator('.un p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != len(want) - 2]      # the report has the sources at its end
     else: assert section(page, 'question').count() == 0
     assert not page.problems
 

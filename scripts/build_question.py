@@ -6,18 +6,20 @@ surveyed widths, and only towns that have such a list. Any other town has an emp
 
 It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
 and it claims neither costs nor room for a wider sidewalk.
+Where the survey marks what hinders a wheelchair (in_the_way.py), it says for how many metres of the sidewalks of those same stretches, and what. That never changes which streets are there.
 """
 import json, re
 from address import SITE
 
-PARTS = ('subject', 'headline', 'streets', 'ask', 'sources', 'sign')      # site/question.js joins them, and site/report.js leaves out the sources, which the report has at its end
+PARTS = ('subject', 'headline', 'streets', 'marked', 'ask', 'sources', 'sign')      # "marked" only where the survey has such marks. site/question.js joins them, and site/report.js leaves out the sources, which the report has at its end
 
 def words(texts, lang, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'question.text.{key}'][lang])
 
-def text(texts, lang, town, told, x, limit, upto):
-    """told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language."""
+def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year=''):
+    """told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language.
+    marked: the metres of the sides of these stretches with something in a wheelchair's way, and what it is. year: that of the survey."""
     W = lambda key, **v: words(texts, lang, key, **v); numbered = lambda lines: [f'{n}. {line}' for n, line in enumerate(lines, 1)]
-    return [W('subject', name=x['name']), f"{told['say'].rstrip('.')}.", '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]),
+    return [W('subject', name=x['name']), f"{told['say'].rstrip('.')}.", '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([W('marked', year=year, n=marked[0], kinds=', '.join(texts[f'way.{k}.{town}'][lang] for k in marked[1]))] if marked[0] else []),
             '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan', 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def save(out, town, found):

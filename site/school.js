@@ -39,6 +39,16 @@ const here = (l, t, s) => (s.stop ? words(l)('at_stop', { street: s.stop[0] ? wr
 const missing = (W, [bad, none]) => (none && (none === bad ? W('all_none') : W('say_none', { none })));
 const source = (l, t, i) => `${t.sources[i][l]} (${t.sources[i].year || words(l)('undated')})`;
 
+/** What the survey marks in a wheelchair's way on these streets, as lines of the letter, or none. It chooses no street: they are those that the letter names for their widths. */
+function hinders(l, t, streets) {
+  const W = words(l), on = streets.filter(r => r[5]); if (!on.length) return [];
+  const { source, year, kinds } = t.marks;
+  return [
+    W('marked', { source: source[l], year, near, n: on.reduce((sum, r) => sum + r[5], 0) }), W('marked_where'),
+    ...on.map(([name, , , , , n, some]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n })}): ${some.map(k => kinds[k][l]).join(', ')}`), '',
+  ];
+}
+
 function letter(l, town, t, s) {
   const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, LINES);
   const body = [
@@ -48,7 +58,7 @@ function letter(l, town, t, s) {
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
     t.drawn && W('drawn'), t.note?.[l], W(t.usable ? 'changed' : 'total'), '',
-    W('letter_map', { url: link(town, s) }), '', W('ask'), '', W('bye'),
+    ...hinders(l, t, some), W('letter_map', { url: link(town, s) }), '', W('ask'), '', W('bye'),
   ];
   return { subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
 }
