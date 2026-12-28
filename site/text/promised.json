@@ -1,0 +1,39 @@
+{
+  "promised.title": {"en": "Promised, not built", "el": "Τα υποσχέθηκαν, δεν έγιναν"},
+  "promised.intro": {
+    "en": "The municipality’s accessibility plan promised wider sidewalks on {n} streets and squares within {years} years. A local article says it was approved in {approved}, so the time ran out at the end of {due}.",
+    "el": "Το Σχέδιο Αστικής Προσβασιμότητας του δήμου υποσχέθηκε φαρδύτερα πεζοδρόμια σε {n} δρόμους και πλατείες μέσα σε {years} χρόνια. Τοπικό άρθρο λέει ότι εγκρίθηκε το {approved}, άρα η προθεσμία έληξε στο τέλος του {due}."
+  },
+  "promised.count": {
+    "en": "marks the streets on the map where sidewalks were still too narrow after that, by the municipality’s own word: <b>{n}</b>.",
+    "el": "δείχνει στον χάρτη τους δρόμους όπου υπήρχαν και μετά πολύ στενά πεζοδρόμια, όπως λέει ο ίδιος ο δήμος: <b>{n}</b>."
+  },
+  "promised.plan": {"en": "The plan: {w} m", "el": "Το σχέδιο: {w} μ."},
+  "promised.cm": {"en": "{a}–{b} cm", "el": "{a}–{b} εκ."},
+  "promised.said": {
+    "en": "The widths in cm are what the deputy mayor for technical works said in {link}, {day}: about that much, too narrow for a pram. The town is looking for money. The marks show the whole street, and the plan and the deputy mayor speak of parts of it.",
+    "el": "Τα πλάτη σε εκατοστά είναι όσα είπε ο αντιδήμαρχος Τεχνικών Έργων σε {link}, {day}: περίπου τόσο, πολύ στενά για καρότσι. Ο δήμος αναζητά χρήματα. Στον χάρτη φαίνεται όλος ο δρόμος, ενώ το σχέδιο και ο αντιδήμαρχος μιλούν για τμήματά του."
+  },
+  "promised.interview": {"en": "an interview", "el": "συνέντευξη"},
+  "promised.others": {"en": "The other {n} streets and squares of the plan", "el": "Οι άλλοι {n} δρόμοι και πλατείες του σχεδίου"},
+  "promised.unknown": {
+    "en": "“Not checked” means that no source found here says whether the sidewalk was widened. The share of the works that is done is also from the interview.",
+    "el": "«Δεν ελέγχθηκε» σημαίνει ότι καμία πηγή που βρέθηκε εδώ δεν λέει αν το πεζοδρόμιο φάρδυνε. Το ποσοστό των έργων που έχει γίνει είναι και αυτό από τη συνέντευξη."
+  },
+  "promised.nearly": {"en": "works {n}% done", "el": "έργα κατά {n}%"},
+  "promised.not_checked": {"en": "not checked", "el": "δεν ελέγχθηκε"},
+  "promised.how": {"en": "Sources and limits", "el": "Πηγές και όρια"},
+  "promised.sources": {
+    "en": "The works: {plan}, September 2023, pages {from} to {to}. The limit of {years} years from approval: page {page}, which cites the rules for these plans (Government Gazette B 5553/2021).",
+    "el": "Τα έργα: {plan}, Σεπτέμβριος 2023, σελίδες {from} έως {to}. Το όριο των {years} ετών από την έγκριση: σελίδα {page}, που παραπέμπει στις προδιαγραφές για τα σχέδια αυτά (ΦΕΚ Β 5553/2021)."
+  },
+  "promised.approval": {
+    "en": "That the plan was approved in {year} is from {link}, {day}. The decision itself was not found.",
+    "el": "Ότι το σχέδιο εγκρίθηκε το {year} το λέει {link}, {day}. Η ίδια η απόφαση δεν βρέθηκε."
+  },
+  "promised.article": {"en": "a local article", "el": "τοπικό άρθρο"},
+  "promised.limits": {
+    "en": "The plan calls itself strategic: each work still needs a study of its own and money. The colours of the map are from June 2023, before the plan, so they do not show what was built since.",
+    "el": "Το σχέδιο λέει ότι είναι στρατηγικό: κάθε έργο θέλει ακόμη δική του μελέτη και χρήματα. Τα χρώματα του χάρτη είναι του Ιουνίου 2023, πριν από το σχέδιο, άρα δεν δείχνουν τι έγινε από τότε."
+  }
+}

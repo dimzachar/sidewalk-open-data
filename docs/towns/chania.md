@@ -23,7 +23,25 @@ So a street whose `wid_sxed` is below its road width is not an error. The plan i
 - `data/chania-access.geojson` holds the 870 ramps of `svak_lin_rampes_amea` (872 lines, two of them drawn twice). Each is a line, mostly round a street corner, so one line may stand for more than one ramp. The page marks its middle. `stretches` are the streets nearest to its ends and middle, within 10 m.
   - `rating` is the plan's own: 468 `adequate`, 402 `not_adequate`. The layer and its catalogue entry do not say who rated the ramps, when, or what counts as adequate, so `date` is blank.
   - An adequate ramp does not say that a street is accessible. No ramp means unknown.
+- `survey_marks_left` and `survey_marks_right` hold what the plan marks on each sidewalk, and where: `obstacle:12|48;bad:10-45` is an obstacle 12 m and another 48 m from the first point of the stretch, and paving in bad condition from 10 to 45 m. 3,601 places and 9.2 km of sidewalk, on 681 stretches. "In a wheelchair's way" in `README.md` says where they are shown.
+  - Places are the 3,616 points of `svak_poi_simeiaka_empodia`: `obstacle`, `steps`, `raised` (a raised edge) and `kiosk`. Lengths are the 312 lines of `svak_lin_empodia_grammika`: `problem`, `rough` (hard to walk), `bad` (bad condition), `taken` (occupied), `broken_off` (interrupted) and `missing` (no sidewalk). These are the source's own words. It does not say what an obstacle is, what width is left, who judged it or when.
+  - A mark belongs to the nearest main street within 10 m, because the plan walked those, and else to the nearest street within 15 m. 3,441 of the 3,616 points lie on a sidewalk that the municipality drew. Its side comes from where it is drawn, so the doubt about left and right in `side_check` is only about the widths.
+  - Left out: 3 points drawn twice, 4 beside no street, 6 marks on pedestrian streets and 2 on a side without a sidewalk. The lines add up to 14.6 km, but some are drawn there and back again, and about 1 km runs beside no street, such as round corners.
+  - `missing` can stand on a side where the plan also gives a width. That width stays blank where most of the side is marked so, as above.
 - `road_class` is a reading of the layer's class numbers, by what OpenStreetMap calls most of the same streets.
+
+## Road widths that are not published
+
+The kerb survey (`mbm_lin_kraspedo`, 221 km of lines) could give a road width where two kerbs face each other. It was tested on 2026-12-28, with readings every 4 m, and is not good enough. The bar was 90% within 1 m.
+
+| Kerbs against | Stretches | Within 0.5 m | Within 1 m |
+|---|---|---|---|
+| The plan's road width | 435 | 54% | 71% |
+| The same, where the drawn sidewalks confirm the kerbs within 0.5 m | 206 | 65% | 78% |
+| The distance between the drawn sidewalks (`svak_pol_pezodromia`) | 571 | 56% | 79% |
+| The same, on streets without a road width in the plan | 209 | 55% | 79% |
+
+Leaving out readings that vary, traffic islands or wide roads does not bring it to 90%. Only where the plan's width and the drawn sidewalks already agree within 0.5 m does it reach 90% (171 stretches), and side streets have no width of the plan to agree with. It would also help few streets: 228 of the 2,144 stretches without a width, 12.8 km, because 1,551 of them have no pair of facing kerbs at all. So these road widths stay blank.
 
 The municipality's traffic study of January 2020 gives shares of streets by width (69.7% up to 7 m) that do not match this layer (36%). It does not say which streets it counted, so it neither confirms nor corrects these widths.
 
@@ -31,4 +49,4 @@ The municipality's traffic study of January 2020 gives shares of streets by widt
 
 ## Terms
 
-Chania widths, ramps and street lines: Municipality of Chania, layers `svak_lin_net_road_study_area`, `svak_lin_rampes_amea`, `svak_pol_pezodromia`, `mbm_lin_kraspedo`, `svak_lin_empodia_grammika` and `v6_ot_egkekrimenosxedio_praxeisefarmogis`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted here.
+Chania widths, ramps, obstacles and street lines: Municipality of Chania, layers `svak_lin_net_road_study_area`, `svak_lin_rampes_amea`, `svak_pol_pezodromia`, `mbm_lin_kraspedo`, `svak_lin_empodia_grammika`, `svak_poi_simeiaka_empodia` and `v6_ot_egkekrimenosxedio_praxeisefarmogis`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted here.

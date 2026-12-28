@@ -57,7 +57,7 @@ const Features = (() => {
     const narrow = p => !!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && (sides(p).some(c => c && tight(c)) || (p.survey_sidewalk_narrower_m ?? 9) < 1.5);
     // whether a source that also rates the sidewalks says more than "good" of one, or counted vehicles parked illegally there
     const told = p => !!towns[p.settlement]?.state && ['left', 'right', 'narrower', 'wider'].some(d => ![undefined, null, 'good'].includes(p[`survey_sidewalk_${d}_condition`]) || p[`survey_illegal_parking_${d}`]);
-    const doubt = p => narrow(p) || (!!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && ((p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c)) || [p.survey_obstacles_left, p.survey_obstacles_right].some(o => o && o !== 'none') || ['left', 'right'].some(d => ['none', 'part'].includes(Fit.guide(p, d))) || told(p)));
+    const doubt = p => narrow(p) || (!!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && ((p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c)) || [p.survey_obstacles_left, p.survey_obstacles_right, p.survey_marks_left, p.survey_marks_right].some(o => o && o !== 'none') || ['left', 'right'].some(d => ['none', 'part'].includes(Fit.guide(p, d))) || told(p)));
     // whether today's width of the road and of both sidewalks is known
     const measured = p => ['road_(width|class)', 'sidewalk_(left|narrower)', 'sidewalk_(right|wider)'].every(w => Object.keys(p).some(k => p[k] != null && RegExp(`^(survey|outline|basemap|existing)_${w}`).test(k))) && !onFoot(p);
     let now = {};
