@@ -49,6 +49,16 @@ function hinders(l, t, streets) {
   ];
 }
 
+/** The same where the source marks exact places: what lies near the school on each of these streets, and how far from it. */
+function spotted(l, t, s, streets) {
+  const W = words(l), on = (s.spots || []).filter(([i]) => i < streets.length); if (!on.length) return [];
+  const kind = ([k, n]) => (n === 1 && t.spots.kinds[`${k}.one`] || t.spots.kinds[k])[l].replace('{n}', n);
+  return [
+    W('spots', { source: t.spots.source[l], near }),
+    ...on.map(([i, a, b, kinds]) => `- ${streets[i][0] ? written(l, streets[i][0]) : W('street')} (${a === b ? W('m', { n: a }) : W('spots_from', { a, b })}): ${kinds.map(kind).join(', ')}`), '',
+  ];
+}
+
 function letter(l, town, t, s) {
   const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, LINES);
   const body = [
@@ -58,7 +68,7 @@ function letter(l, town, t, s) {
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
     t.drawn && W('drawn'), t.note?.[l], W(t.usable ? 'changed' : 'total'), '',
-    ...hinders(l, t, some), W('letter_map', { url: link(town, s) }), '', W('ask'), '', W('bye'),
+    ...hinders(l, t, some), ...spotted(l, t, s, some), W('letter_map', { url: link(town, s) }), '', W('ask'), '', W('bye'),
   ];
   return { subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
 }

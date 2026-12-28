@@ -80,7 +80,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('whole-plan.', 'whole-lines.')      # test_whole_plan.py looks after these
     starts += ('proper-sidewalk.',)      # test_proper_sidewalk.py looks after these
     starts += ('legal.',)      # test_legal.py looks after these
-    starts += ('way.',)      # test_in_the_way.py looks after these
+    starts += ('way.',)      # test_in_the_way.py and test_spots.py look after these
     starts += ('worst.',)      # test_worst.py looks after these
     starts += ('question.text.',)      # test_question.py looks after these
     starts += ('grades.',)      # test_grades.py looks after these
