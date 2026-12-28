@@ -25,7 +25,7 @@ def test_a_municipality_is_missing_only_when_none_of_its_towns_is_on_the_map():
     for name, town in (('Pavlos Melas', 'stavroupoli'), ('Nikaia-Agios Ioannis Rentis', 'nikaia-rentis'), ('Rafina-Pikermi', 'rafina'), ('Argos-Mykines', 'argos'), ('Agios Nikolaos', 'elounda')):
         assert town in where[name]['towns'] and not where[name]['reason'], name
     assert where['Irakleio (Attica)']['towns'] == ['irakleio'] and where['Heraklion']['towns'] == ['heraklion']      # two municipalities with one Greek name
-    assert where['Argostoli']['towns'] == []
+    assert where['Argostoli']['towns'] == ['argostoli'] and where['Argos-Mykines']['towns'] == ['argos']      # one name inside the other
 
 def test_what_a_town_has_is_in_its_own_file():
     """Read again from the columns of the dataset, not through the open dataset."""

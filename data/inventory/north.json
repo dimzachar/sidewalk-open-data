@@ -779,8 +779,22 @@
   "municipality_el": "Έδεσσα",
   "regional_unit": "Pella",
   "population_2021": 26336,
-  "status": "unreachable",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,664 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Accessibility plan consultation page",
     "url": "http://www.dimosedessas.gov.gr/el/content/diavouleusi-sto-sxedio-ekponisis-tou-Sxediou-Astikis",
@@ -801,7 +815,7 @@
    "tried again 2026-12-27: the robots rules of www.dimosedessas.gov.gr refuse Claude by name, so nothing was opened"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-27"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Thessaloniki",
@@ -981,8 +995,23 @@
   "municipality_el": "Κιλκίς",
   "regional_unit": "Kilkis",
   "population_2021": 45489,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "5,157 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.e-kilkis.gr/index.php/oloklirothike-to-schedio-astikis-prosvasimotitas-s-a-p-tou-dimou-kilkis/ (press release only)",
@@ -996,7 +1025,7 @@
   "needs_host": [
    "www.e-kilkis.gr"
   ],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Eordaia (Ptolemaida)",
@@ -1064,8 +1093,23 @@
   "municipality_el": "Καστοριά",
   "regional_unit": "Kastoria",
   "population_2021": 33227,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "2,660 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://kastoria.gov.gr/schedio-viosimis-astikis-kinitikotitas/stadia-exelixis-svak-dimou-kastorias/ (no files published)",
@@ -1076,7 +1120,7 @@
    "study 23/2019 of the municipality: a gym, no streets"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Orestiada",
@@ -1166,8 +1210,22 @@
   "municipality_el": "Γρεβενά",
   "regional_unit": "Grevena",
   "population_2021": 21440,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "2,033 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Mobility plan, Π.2 «Ανάλυση υφιστάμενης κατάστασης», v.4",
     "url": "https://dimosgrevenon.gr/attachments/article/2566/Π.2.%20ΑΝΑΛΥΣΗ%20ΥΦΙΣΤΑΜΕΝΗΣ%20ΚΑΤΑΣΤΑΣΗΣ%20v.4.pdf",
@@ -1193,7 +1251,7 @@
    "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Polygyros",

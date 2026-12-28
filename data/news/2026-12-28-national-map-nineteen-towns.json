@@ -1,0 +1,26 @@
+{
+ "kind": "town",
+ "towns": [
+  "corinth",
+  "tripoli",
+  "pyrgos",
+  "livadeia",
+  "preveza",
+  "arta",
+  "lefkada",
+  "zakynthos",
+  "sparta",
+  "nafplio",
+  "argostoli",
+  "kastoria",
+  "grevena",
+  "igoumenitsa",
+  "edessa",
+  "kilkis",
+  "karpenisi",
+  "amfissa",
+  "mytilene"
+ ],
+ "en": "Planned street widths, from the city plans. They are not the widths of today.",
+ "el": "Προβλεπόμενα πλάτη δρόμων, από τα σχέδια πόλης. Δεν είναι τα σημερινά πλάτη."
+}

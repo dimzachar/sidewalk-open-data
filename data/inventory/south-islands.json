@@ -470,8 +470,22 @@
   "municipality_el": "Κόρινθος",
   "regional_unit": "Corinthia",
   "population_2021": 56437,
-  "status": "unreachable",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,190 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Traffic study, first consultation",
     "url": "https://korinthos.gr/wp-content/uploads/2025/03/1η-ΔΙΑΒΟΥΛΕΥΣΗ-v1.0-1.pdf",
@@ -508,7 +522,7 @@
    "www.korinthos.gr, 2026-12-27: closes the connection after 13 seconds, as without www"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-27"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Chios",
@@ -643,8 +657,22 @@
   "municipality_el": "Σπάρτη",
   "regional_unit": "Laconia",
   "population_2021": 32918,
-  "status": "summary only",
+  "status": "planned only",
   "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "550 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   },
    {
     "title": "Mobility plan, deliverable 4 and action plan",
     "url": "https://sparti.gov.gr/",
@@ -666,7 +694,7 @@
    "the action plan of May 2022: no widths by street"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Rhodes",
@@ -709,8 +737,23 @@
   "municipality_el": "Μυτιλήνη",
   "regional_unit": "Lesvos",
   "population_2021": 58285,
-  "status": "unreachable",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,868 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Charging plan deliverable 1a: text read, no widths",
@@ -725,15 +768,30 @@
    "tried again 2026-12-27: the page with the documents of the accessibility plan, https://www.mytilene.gr/2024/09/27/schedio-astikis-prosvasimotitas-s-a-p/, refuses the web reader; the notice of its completion links no document"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-27"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Tripoli",
   "municipality_el": "Τρίπολη",
   "regional_unit": "Arcadia",
   "population_2021": 43944,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,063 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.anagnostis.org/2024/08/27/nea-epochi-stin-tripoli-oloklirothike-to-schedio-astikis-prosvasimotitas-gia-mia-pio-prosvasimi-poli/ (accessibility plan completed, no document linked)",
@@ -746,15 +804,30 @@
    "second search: Τρίπολης ΣΑΠ ανάδοχος Π1 Π2; κυκλοφοριακή μελέτη Τρίπολης πλάτη οδών"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Zakynthos",
   "municipality_el": "Ζάκυνθος",
   "regional_unit": "Zakynthos",
   "population_2021": 40508,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "610 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://www.zakynthos.gov.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-sto-dimo-zakynthou/ (accessibility plan completed, no document linked)",
@@ -766,7 +839,7 @@
    "second search: Ζακύνθου ΣΑΠ ανάδοχος ΣΒΑΚ; κυκλοφοριακή μελέτη Ζακύνθου πλάτος οδοστρώματος"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Kos",
@@ -809,8 +882,23 @@
   "municipality_el": "Ναύπλιο",
   "regional_unit": "Argolida",
   "population_2021": 32586,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "696 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "oldsite.nafplio.gr: older technical description of a cycle route, seen in search, not opened: the site answers 403",
@@ -820,15 +908,30 @@
    "second search: Ναυπλιέων ΣΒΑΚ ΣΑΠ ανάδοχος; Ναύπλιο ΣΑΠ διαβούλευση; Ναύπλιο gis ρυμοτομικό"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Argostoli",
   "municipality_el": "Αργοστόλι",
   "regional_unit": "Kefalonia",
   "population_2021": 22388,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "1,140 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Search: Δήμος Αργοστολίου ΣΒΑΚ Σχέδιο Αστικής Προσβασιμότητας παραδοτέο πλάτος πεζοδρομίων οδοστρώματος pdf",
@@ -839,15 +942,30 @@
    "second search: Αργοστολίου ΣΒΑΚ ΣΑΠ ανάδοχος; κυκλοφοριακή μελέτη Αργοστολίου πλάτος οδών"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Lefkada",
   "municipality_el": "Λευκάδα",
   "regional_unit": "Lefkada",
   "population_2021": 21759,
-  "status": "nothing found",
-  "sources": [],
+  "status": "planned only",
+  "sources": [
+   {
+    "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
+    "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
+    "page": null,
+    "kind": "city plan",
+    "covers": [
+     "planned street"
+    ],
+    "form": "data",
+    "date": null,
+    "terms": "none found",
+    "checked": "opened",
+    "note": "920 legal blocks in the municipality. Built with scripts/build_city_plan.py."
+   }
+  ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "Charging plan deliverable 3, p3_sfio_leykadasteliko.pdf: seen in search, not opened",
@@ -858,7 +976,7 @@
    "second search: Λευκάδας ΣΒΑΚ παραδοτέο ΣΑΠ; Λευκάδα ΣΒΑΚ διαβούλευση μελετητής"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-28"
  },
  {
   "municipality": "Ithaca",

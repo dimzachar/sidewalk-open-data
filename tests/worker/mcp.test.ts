@@ -169,7 +169,7 @@ describe("the answers", () => {
 		expect(new Set(seen).size).toBe(seen.length);
 		expect(seen.length).toBe(one.stretches_in_all);
 		expect((await ask("find_street", { town: "athens", name: "αγιου" })).body.names.length).toBeGreaterThan(1);
-		expect(await ask("find_street", { town: "sparta", name: "αγιου" })).toMatchObject({
+		expect(await ask("find_street", { town: "no-such-town", name: "αγιου" })).toMatchObject({
 			isError: true,
 			text: expect.stringContaining("athens"),
 		});
@@ -203,7 +203,7 @@ describe("the answers", () => {
 		const { body } = await ask("narrowest_streets", { town: "lamia" });
 		expect(body.conditions[0]).toMatchObject({ town: "lamia", commercial_use: "no" });
 		expect(body.streets.every(({ street_name }) => street_name)).toBe(true);
-		expect((await ask("narrowest_streets", { town: "sparta" })).isError).toBe(true);
+		expect((await ask("narrowest_streets", { town: "no-such-town" })).isError).toBe(true);
 	});
 
 	it("list schools", async () => {
