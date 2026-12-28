@@ -255,6 +255,7 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 - It has every school near a measured street, not only those on `/schools`. A school with no such street gets neither a picture nor a letter.
 - `/school/<town>/<lat>-<lon>` is the link of a school with something to send, so that an app shows the picture of that school beside it. It is a small file with the preview, about 580 of them with as many pictures, and it leads on to `/school#<town>/<lat>,<lon>`. People have links of both forms, so both must keep working.
 - The point is that of the school in OpenStreetMap. When a school has moved a little, `/404` leads its old address on to `/school`, which finds it up to 60 m away.
+- A school just over the boundary is shown under its own municipality, and the page says that only the streets on the town's side count. Which schools these are is in `data/schools_next_town.json`, written by `scripts/fetch_next_towns.py`: run it again after `fetch_town_places.py`, and add a line there for a new town with schools at its boundary.
 - The ways in are `/schools` and the note on the card after a school was looked up on the map.
 
 ## Health services

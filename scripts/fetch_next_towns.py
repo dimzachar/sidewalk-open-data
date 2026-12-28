@@ -1,0 +1,44 @@
+"""Find the schools beside a town's streets that stand in the next municipality, and write data/schools_next_town.json: {read_on, towns: {town: {school: {el, en}}}}, each with its
+OpenStreetMap id and the name of the municipality it is in. A survey ends at the boundary, so /school counts only the streets on the town's own side, and has to say so.
+
+python scripts/fetch_next_towns.py            run it again after scripts/fetch_town_places.py. A town at a boundary needs a line in TOWNS.
+The boundaries are OpenStreetMap's, and so are the schools.
+"""
+import datetime, json, os, re, subprocess, sys
+import xml.etree.ElementTree as ET
+from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import polygonize, unary_union
+
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
+# the relation of the town's own municipality, and those of the municipalities around it with a school near its streets
+TOWNS = {'athens': (1370736, 1400416, 1401607, 1391435, 1391564, 2190342, 2334891, 4478076, 1400434, 1392944), 'ilioupoli': (1400220, 1385659, 1413793, 2682709), 'elliniko-argyroupoli': (1413793, 1400220, 1385659),
+         'lykovrysi-pefki': (2075881, 1385823, 2080716, 2075040), 'irakleio': (2075040, 2075881, 2075665, 1386318, 1385823), 'thessaloniki': (1770680, 2348441, 2348444, 2348451, 2348442)}
+
+# a school that carries the town's name is the town's, also where it stands a few metres outside
+NAMED = {'athens': 'Αθηνών', 'ilioupoli': 'Ηλιούπολη|Ηλιουπόλεως', 'elliniko-argyroupoli': 'Ελληνικού|Αργυρούπολης', 'lykovrysi-pefki': 'Λυκόβρυσης|Πεύκης', 'irakleio': 'Ηρακλείου', 'thessaloniki': 'Θεσσαλονίκης'}
+
+def municipality(number):
+    """Its names and its area."""
+    got = subprocess.run(['curl', '-sSf', '--compressed', '-m', '90', '-A', 'sidewalk-width-map', f'https://api.openstreetmap.org/api/0.6/relation/{number}/full'], capture_output=True, check=True).stdout
+    root = ET.fromstring(got); node = {n.get('id'): (float(n.get('lon')), float(n.get('lat'))) for n in root.iter('node')}
+    way = {w.get('id'): LineString([node[n.get('ref')] for n in w.iter('nd')]) for w in root.iter('way')}; relation = next(r for r in root.iter('relation') if r.get('id') == str(number))
+    tags = {t.get('k'): t.get('v') for t in relation.iter('tag')}
+    if tags.get('admin_level') != '7': sys.exit(f'{number} is no municipality')
+    return {'el': tags['name'], 'en': tags['name:en']}, unary_union(list(polygonize(unary_union([way[m.get('ref')] for m in relation.iter('member') if m.get('type') == 'way' and m.get('role') != 'inner']))))
+
+def main():
+    known = {n: municipality(n) for n in sorted({n for numbers in TOWNS.values() for n in numbers})}; out = {}
+    for town, (own, *others) in TOWNS.items():
+        with open(f'{DATA}/places/{town}.json', encoding='utf8') as f: schools = [p for p in json.load(f)['places'] if p['kind'] == 'school']
+        found = {}
+        for p in schools:
+            at = Polygon(p['outline']).buffer(0).representative_point() if 'outline' in p else Point(p['xy'])
+            if known[own][1].contains(at) or re.search(NAMED[town], p['name'] or ''): continue
+            where = next((n for n in others if known[n][1].contains(at)), None)
+            if where: found[p['osm']] = known[where][0]
+            else: print(town, p['osm'], p['name'], 'is in none of the municipalities given')
+        out[town] = found; print(town, len(found), 'of', len(schools))
+    with open(f'{DATA}/schools_next_town.json', 'w', encoding='utf8') as f:
+        f.write('{"read_on": "%s", "towns": {\n' % datetime.date.today() + ',\n'.join(f'{json.dumps(t)}: {{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in sorted(x.items())) + '\n}' for t, x in out.items()) + '\n}}\n')
+
+if __name__ == '__main__': main()
