@@ -468,7 +468,7 @@ function buildServer(): McpServer {
 			if (found.length === 0) {
 				return answer({
 					note:
-						`No ${kind} here fits. That is not a finding about the streets around it: OpenStreetMap may lack the place or name it differently` +
+						`Nothing of this kind fits here. That is not a finding about the streets around it: OpenStreetMap may lack the place or name it differently` +
 						`${kind === "bus_stop" ? ", or the sidewalks at that stop are wide enough or unknown" : ""}. ` +
 						"Try one word of the name, or leave the name out for the whole list. With coordinates, streets_in_area gives the streets around any point.",
 					places_in_the_list: spots.places.length,
