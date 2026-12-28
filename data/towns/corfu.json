@@ -122,5 +122,6 @@
  },
  "pages": {
   "Corfu block outlines": "https://services.opendatacorfu.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=corfu:BLOCKS_CORFU&outputFormat=application/json&count=1"
- }
+ },
+ "letter": {"page": "https://corfu.gr/epikoinwnia/", "seen": "2026-12-28"}
 }

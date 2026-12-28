@@ -76,5 +76,6 @@
  },
  "pages": {
   "Egaleo city blocks": "https://data.europa.eu/data/datasets/gis-egaleo-wms-gis-tsp_pol_ot"
- }
+ },
+ "letter": {"email": "egaleo@egaleo.gr", "page": "https://www.aigaleo.gr/", "seen": "2026-12-28"}
 }

@@ -106,5 +106,10 @@
  },
  "pages": {
   "Nea Smyrni city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "info@neasmyrni.gr",
+  "page": "https://neasmyrni.gr/kentriki-epikoinwnia/",
+  "seen": "2026-12-28"
  }
 }

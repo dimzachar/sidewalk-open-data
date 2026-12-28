@@ -106,5 +106,10 @@
  },
  "pages": {
   "Kastoria city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "protokolo@kastoria.gov.gr",
+  "page": "https://kastoria.gov.gr/",
+  "seen": "2026-12-27"
  }
 }

@@ -76,5 +76,6 @@
  },
  "pages": {
   "Messolonghi city blocks": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot"
- }
+ },
+ "letter": {"email": "info@messolonghi.gr", "page": "https://messolonghi.gov.gr/epikoinonia/", "seen": "2026-12-28"}
 }

@@ -106,5 +106,10 @@
  },
  "pages": {
   "Pyrgos city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "dimospyrgou@1489.syzefxis.gov.gr",
+  "page": "https://cityofpyrgos.gr/epikoinonia/",
+  "seen": "2026-12-28"
  }
 }

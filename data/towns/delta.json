@@ -83,5 +83,6 @@
  },
  "pages": {
   "Delta city blocks": "https://data.europa.eu/data/datasets/gis-dimos-delta-wms-delta_vec-tsp_pol_ot"
- }
+ },
+ "letter": {"page": "https://www.dimosdelta.gr/%ce%b5%cf%80%ce%b9%ce%ba%ce%bf%ce%b9%ce%bd%cf%89%ce%bd%ce%af%ce%b1/", "seen": "2026-12-28"}
 }

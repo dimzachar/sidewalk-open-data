@@ -106,5 +106,10 @@
  },
  "pages": {
   "Xanthi city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "email": "protocol@cityofxanthi.gr",
+  "page": "https://www.cityofxanthi.gr/contact",
+  "seen": "2026-12-28"
  }
 }

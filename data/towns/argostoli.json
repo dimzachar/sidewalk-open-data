@@ -106,5 +106,9 @@
  },
  "pages": {
   "Argostoli city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "letter": {
+  "page": "https://argostoli.gov.gr/contact-2/",
+  "seen": "2026-12-28"
  }
 }
