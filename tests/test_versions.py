@@ -118,6 +118,25 @@ def test_a_page_beside_the_map_whose_first_scripts_are_not_there_yet_opens_again
     late(host, 1, file); page = beside(browser, host, path); page.wait_for_timeout(1500); page.wait_for_load_state('networkidle')
     page.problems.clear(); page.locator('select:visible, input:visible').first.wait_for(); assert len(page.opened) == 2 and not page.problems; page.close()
 
+EMBED = 'embed?town=rafina&lang=en'
+def one_street():
+    s = next(s for s in json.loads((SITE / 'data/v1/towns/rafina.json').read_text(encoding='utf8'))['stretches'] if s['street_name']); a, b = s['line'][0], s['line'][-1]
+    return s['street_name'], f"{EMBED}&street={s['id']}&at={(a[1] + b[1]) / 2:.5f},{(a[0] + b[0]) / 2:.5f}"
+
+def test_the_map_in_an_article_asks_only_for_scripts_with_a_version(host, browser):
+    name, street = one_street(); page = beside(browser, host, street); page.locator('html[data-ready]').wait_for(state='attached'); assert page.locator('h1').inner_text() == name
+    code = [p for p in host.asked if p.endswith('.js') and not p.startswith('vendor/')]; page.close()
+    assert len(code) == 6 and [p for p in code if not p.startswith('v/')] == ['guard.js'] and not page.problems and len(page.opened) == 1
+    assert '<script>' not in (SITE / 'embed.html').read_text(encoding='utf8'), 'its rules allow no script inside the page'
+
+@pytest.mark.parametrize('file, opened', [('draw.js', 2), ('embed.js', 2), ('share.js', 1), ('picture.js', 1)])
+def test_the_map_in_an_article_waits_for_scripts_that_are_not_there_yet(host, browser, file, opened):
+    late(host, 1, file); name, street = one_street(); page = beside(browser, host, street); page.locator('html[data-ready]').wait_for(state='attached', timeout=15000)
+    assert page.locator('h1').inner_text() == name and len(page.opened) == opened; page.close()
+
+def test_the_map_in_an_article_works_without_the_file_that_waits(host, browser):
+    host.new['guard.js'] = None; name, street = one_street(); page = beside(browser, host, street); page.locator('html[data-ready]').wait_for(state='attached'); assert page.locator('h1').inner_text() == name and not page.problems; page.close()
+
 def test_a_box_on_the_page_of_the_grades_waits_for_its_scripts(host, browser):
     late(host, 1); page = beside(browser, host, 'compare'); page.locator('details:has(.mine) > summary:visible').first.click()
     page.locator('.mine input:visible').first.wait_for(timeout=25000); assert len(page.opened) == 1 and not page.problems; page.close()

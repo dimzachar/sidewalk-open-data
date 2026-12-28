@@ -10,21 +10,22 @@ v/index.json             {address: null}. scripts/keep_older.py brings the files
 Which files: every script that a page names, those that such a script names, and the texts that they fetch. A name is found where it stands alone between quotes, as in
 script('route.js') or import('./city.js'), so never put one together from pieces. The features are the exception: site/features.js gets their fingerprints as a list.
 The pages beside the map, such as /duel, also get GUARD, which has arrived() of site/index.html and opens a page again whose first scripts are not there yet.
-The plain addresses stay for /embed, whose rules allow no script inside the page, and which loads all it needs at once. Data, such as the streets of a town, has no version: columns are only ever added.
+The rules of /embed allow no script inside the page, so it gets GUARD as a file, guard.js. That one has no version, because nothing could wait for it: without it, the page works as if every file were there.
+Data, such as the streets of a town, has no version: columns are only ever added.
 """
 import hashlib, json, os, re, sys
 
 MAP = ('index.html', 'el.html')      # with a guard of their own, which also reports faults
-PLAIN = ('embed.html',)
-APART = ('sw.js', 'kept.js')      # their addresses may never change, see site/sw.js
+NO_INLINE = ('embed.html',)      # the pages that may have no script inside
+APART = ('sw.js', 'kept.js', 'guard.js')      # their addresses may never change, see site/sw.js, and the start of this file
 TEXTS = re.compile(r'(later-[\w-]+|lists|my-street|[\w-]+/texts/known)\.json')
 NAME = re.compile(r'''(?P<q>['"])(?P<name>(?:\.{0,2}/)?[\w-]+(?:/[\w-]+)*\.js(?:on)?)(?P=q)''')
 FINGERPRINTS = 'const versions = {}'      # in site/features.js
 
 ARRIVED = re.compile(r'(?m)^const arrived=.*$')      # in site/index.html
-GUARD = '''<script>%s
+GUARD = '''%s
 {let on=0;const n=history.state?.again||0;addEventListener('error',e=>{const u=e.target.src;if(on||n>2||e.target.async||!u?.includes('/v/'))return;on=1;
-fetch(u,{method:'HEAD'}).then(r=>{if(r.ok||r.status==404)setTimeout(()=>{history.replaceState({again:n+1},'');location.reload()},1000<<n)},()=>{})},true)}</script>'''
+fetch(u,{method:'HEAD'}).then(r=>{if(r.ok||r.status==404)setTimeout(()=>{history.replaceState({again:n+1},'');location.reload()},1000<<n)},()=>{})},true)}'''
 
 def fingerprint(b): return hashlib.sha256(b).hexdigest()[:8]
 def address(name, b): return f'v/{fingerprint(b)}/{name}'
@@ -55,9 +56,11 @@ def build(out):
     pages = {p: rewritten(read(p)) for p in MAP}; guard = GUARD % ARRIVED.search(pages[MAP[0]])[0]
     for folder, _, files in os.walk(out):
         for p in (os.path.relpath(os.path.join(folder, f), out) for f in files if f.endswith('.html')):
-            if p in MAP or p in PLAIN: continue
+            if p in MAP: continue
             text = read(p); new = rewritten(text)
-            if new != text: pages[p] = new.replace('<script', guard + '<script', 1)
+            if p in NO_INLINE: pages[p] = new.replace('<script src=', '<script src="guard.js"></script>\n<script src=', 1)
+            elif new != text: pages[p] = new.replace('<script', f'<script>{guard}</script><script', 1)
+    with open(f'{out}/guard.js', 'w', encoding='utf8') as f: f.write(guard + '\n')
     for p, text in pages.items():
         with open(f'{out}/{p}', 'w', encoding='utf8') as f: f.write(text)
     with open(f'{out}/v/index.json', 'w', encoding='utf8') as f: json.dump(dict.fromkeys(sorted(made.values())), f, separators=(',', ':'))

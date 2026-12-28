@@ -8,7 +8,9 @@
   const num = (v, d) => { const s = d == null ? String(v) : v.toFixed(d); return lang === 'el' ? s.replace('.', ',') : s; };
   const T = (key, v = {}) => TEXT[key][lang].replace(/\{(\w+)\}/g, (_, k) => (typeof v[k] === 'number' ? num(v[k]) : v[k]));
   const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.json(); };
-  const script = src => new Promise((done, fail) => { const e = document.createElement('script'); e.src = src; e.onload = done; e.onerror = () => fail(Error(src)); document.head.append(e); });
+  // when a new version of the site is going online, a script can be there a little later: scripts/build_versions.py puts arrived() in guard.js, which asks again
+  const wait = typeof arrived === 'function' ? arrived : (_, go) => go();
+  const script = src => wait(src, () => new Promise((done, fail) => { const e = document.createElement('script'); e.src = src; e.onload = done; e.onerror = () => { e.remove(); fail(Error(src)); }; document.head.append(e); }));
   document.documentElement.lang = lang;
   $('map').setAttribute('aria-label', T('embed.map')); $('open').textContent = T('embed.open');
 
