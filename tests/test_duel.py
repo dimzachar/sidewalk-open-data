@@ -195,3 +195,16 @@ def test_every_text_is_used():
         if not k.startswith('duel.'): continue
         k = k.removeprefix('duel.').removeprefix('area.'); start, _, end = k.rpartition('.'); assert k == 'link' or f"'{k}'" in code_ or f"'{end}'" in code_ or f"'duel.{k}'" in code_ or f"'area.{k}'" in code_ or f"'duel.area.{k}'" in code_ or f'T("{k}")' in code_, k
     assert set(re.findall(r"\bW\('([^']+)'[,)]", (ROOT / 'site/duel.js').read_text(encoding='utf8'))) <= set(KNOWN()['text'])
+
+def test_the_focus_goes_to_what_a_choice_brought(visit):
+    """The box is made anew after a choice. The focus fell back to the start of the page with it."""
+    page = visit(390, 844, town='', locale='en-GB'); page.goto(page.site + 'duel'); at = "document.activeElement.matches('.out h2')"
+    for street in ('Ακαδημίας', 'Πατησίων'):
+        page.focus('#street'); page.keyboard.type(street); page.locator('#street-list li').first.wait_for(); page.keyboard.press('Enter'); page.wait_for_function(at)
+        assert page.locator('.out .big, .say .big').count() == 1 and page.evaluate("getComputedStyle(document.activeElement).outlineStyle") == 'none'
+    page.keyboard.press('Tab'); assert page.evaluate('document.activeElement.id') == 'send'      # and goes on from there
+    url = page.url.replace('#mine=', '#a='); page.goto('about:blank'); page.goto(url); page.fill('#street', 'Κυψέλης Αθήνα'); page.locator('#street-list li').first.wait_for(); page.press('#street', 'Enter'); page.wait_for_function(at)      # and in a game
+    assert 'crown goes to' in page.inner_text('.say'); page.keyboard.press('Tab'); assert page.evaluate('document.activeElement.id') == 'next'
+    page.goto('about:blank'); page.goto(page.site + 'duel');      # a street that cannot play
+    page.fill('#street', 'Κορίνθου'); page.locator('#street-list li[data-town=patras]').first.wait_for(); page.locator('#street-list li[data-town=patras]').first.click()
+    page.wait_for_function("document.activeElement.matches('.say') && document.activeElement.textContent"); assert not page.problems

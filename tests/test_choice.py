@@ -14,7 +14,8 @@ new MutationObserver(ms => { for (const e of new Set(ms.map(m => (m.target.close
 NAMES = "() => [...document.querySelectorAll('main:not([hidden]) select')].map(e => [...e.labels].map(l => l.textContent).join())"
 
 def opened(visit, path, **more):
-    page = visit(390, 844, town='', **more); page.add_init_script(HEAR); page.goto(page.site + path); page.locator('main:visible #town').wait_for(); return page
+    page = visit(390, 844, town='', **more); page.add_init_script(HEAR); page.goto(page.site + path); page.locator('main:visible #town').wait_for()
+    page.wait_for_timeout(100); return page      # HEAR knows a place for messages a moment after it came
 
 @pytest.mark.parametrize('own, locale', [('school', 'el-GR'), ('hospital', 'en-GB'), ('stop', 'en-GB')])
 def test_the_arrow_keys_reach_every_town_and_every_place(visit, own, locale):
@@ -44,4 +45,4 @@ def test_a_link_to_a_place_that_is_gone_says_so_aloud(visit):
 
 def test_a_town_that_does_not_load_leaves_the_focus_in_its_field(visit):
     page = opened(visit, 'school', locale='en-GB'); page.route('**/school/rafina.json', lambda r: r.abort()); page.focus('#town'); page.keyboard.type('Raf'); page.keyboard.press('Enter')
-    page.wait_for_function('heard.length > 1'); assert page.evaluate('heard.at(-1)') == TEXT['school.not_loaded']['en'] and focus(page) == 'town'
+    page.wait_for_function('t => heard.at(-1) === t', arg=TEXT['school.not_loaded']['en']); assert focus(page) == 'town'

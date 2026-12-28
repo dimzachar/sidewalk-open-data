@@ -275,11 +275,15 @@ function show() {
       if (mineNow !== turn) return;
       const why = barred(got); tried = why && [why, got];
       if (!why) { if (now.a) own = got; now[now.a ? 'b' : 'mine'] = got; }
-      show(); tool.scrollIntoView({ block: 'start' });
+      show(); tool.scrollIntoView({ block: 'start' }); arrive();
     },
   });
   // whoever is challenged picks first and reads later
   $('.pick').replaceChildren(box.box); if (a && !b) $('.say').after($('.pick')); else $('.out').after($('.pick'));
+}
+/** The focus goes to what a choice brought, because the field with it was made anew: the first street, or the line that says why there is none. */
+function arrive() {
+  const to = $('.out h2') || $('.say'); to.tabIndex = -1; to.focus({ preventScroll: true });
 }
 async function pick(o) {
   if (o.area) return hood(o.town, o.at);
