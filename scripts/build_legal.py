@@ -77,6 +77,8 @@ def llms(texts, index):
              ('homes', t('homes.title'), t('homes.lead')), ('duel', t('duel.title'), t('duel.lead')),
              ('stops', t('stops.title'), 'Bus stops where the sidewalks are narrow or missing.'), ('schools', t('schools.title'), 'The same for schools.'), ('health', t('health.title'), 'The same for hospitals and health centres.'),
              ('space', t('space.title'), 'How each town divides its streets between road and sidewalk.'), ('news', t('news.title'), t('news.lead'))]
+    pages[3:3] = [('worst/athens', 'The 10 worst streets of a town, here Athens', 'the streets with the most metres without a wide enough sidewalk on either side. Each list links those of the other towns that have one')]
+    pages += [(k, t(f'{k}.title'), f'streets within 150 m of one {what} without a wide enough sidewalk on either side, with a ready letter in Greek. The person sends it, not the site') for k, what in (('school', 'school'), ('hospital', 'hospital or health centre'), ('stop', 'bus stop'))]
     row = lambda name, path, note: f'- [{name}]({SITE}/{path}): {note}'
     return '\n'.join([f"# {t('title')}", '', f'> Street and sidewalk widths of {len(towns)} Greek towns, street by street, each with its source. A free map, open data files and an MCP server.', '',
         'Read this before you use a width:', '',
@@ -84,12 +86,13 @@ def llms(texts, index):
         '- Many widths are ranges. A blank end is open.',
         '- A width whose state is "planned" is a plan, and kind "estimated" is an estimate. Neither is the street today.',
         '- No source measures the clear passage along a whole street, so never say that a street is accessible.',
+        '- Lists of worst or bad streets count recorded widths only, never planned ones. A street or town that is not on a list is not known to be good.',
         f'- Terms and credit differ per town. Pass them on. Non-commercial use only: {", ".join(sorted(strict))}.', '',
         '## Data', '',
         row('Index of the open data', 'data/v1/index.json', 'every town with its terms, credit, sources, columns and file addresses. Start here'),
         row('Everything in one download', 'data/v1/greece-street-widths.zip', 'widths, stretches and street lines of all towns'),
         row('What the columns mean', 'data', 'every column and word, and the terms of each town'),
-        f'- [MCP server]({SOURCE}/blob/master/docs/mcp.md): how to connect to {SITE}/mcp, which answers questions about streets, areas and the narrowest sidewalks. No account needed', '',
+        f'- [MCP server]({SOURCE}/blob/master/docs/mcp.md): how to connect to {SITE}/mcp, which answers questions about streets, areas, the narrowest sidewalks, the worst streets of a town, and the bad streets around a school, hospital or bus stop, each with its source, its limits and the page with a ready letter to the municipality. It only reads. No account needed', '',
         '## Pages', '', *(row(name, path, note) for path, name, note in pages), '',
         '## Terms', '',
         row(t('legal.terms'), 'terms', 'what the widths can and cannot tell, and how the data may be used'),

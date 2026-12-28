@@ -38,6 +38,7 @@ export default defineConfig({
 				"!/hospital/*",
 				"!/stop/*",
 				"!/worst/*",
+				"!/ask/*",
 				"!/kept/*",
 				"!/v/*",
 				"!/icons/*",

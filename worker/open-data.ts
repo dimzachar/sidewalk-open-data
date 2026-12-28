@@ -148,6 +148,62 @@ export const readRankings = async (town: string): Promise<{ least_read_m: number
 	(await rankings(`${BASE}narrowest/${town}.json`)) ?? { least_read_m: 0, lists: [] };
 export const readPlaces = async (): Promise<Array<Place>> => (await placeLists("https://assets.local/places.json")) ?? [];
 
+/** A list of worst streets, in one language, as /worst/<town> shows it. */
+export interface Worst {
+	name: string;
+	title: string;
+	rule: string;
+	measured: string;
+	limits: Array<string>;
+	sources: Array<string>;
+	rows: Array<{ name: string; latin: string; bad: number; none: number; widths: string; href: string }>;
+}
+/** One school, health service or bus stop, as its page has it. */
+export interface Spot {
+	name: string | null;
+	latin: string | null;
+	at: [lat: number, lon: number];
+	/** The municipality next door in which it stands. */
+	next?: Text;
+	by?: string;
+	stop?: [street: string | null, widths: number];
+	metres: [bad: number, without: number, fine: number, unknown: number];
+	streets: Array<[name: string | null, metres: number, without: number, widths: number, at: string]>;
+	sources: Array<number>;
+}
+export interface Spots {
+	page: string;
+	near: number;
+	limit: number;
+	name: Text;
+	say: Text;
+	/** Whether the source tells where a sidewalk is missing. */
+	says_none: boolean;
+	limits: Record<Language, Array<string>>;
+	credit: Text;
+	sources: Array<Text & { url: string; year: string }>;
+	widths: Array<Text>;
+	places: Array<Spot>;
+}
+export type Language = keyof Text;
+export type Kind = "school" | "health" | "bus_stop";
+type Ask = { worst?: Record<Language, Worst> } & Partial<Record<Kind, Spots>>;
+
+// What the pages of the worst streets and of one school, hospital or stop say, from scripts/build_ask.py.
+const ASK = "https://assets.local/ask/";
+const askIndexes = once<{ site: string } & Record<Kind | "worst", Array<string>>>();
+const asks = once<Ask>();
+
+export async function readAskIndex(): Promise<{ site: string } & Record<Kind | "worst", Array<string>>> {
+	const index = await askIndexes(`${ASK}index.json`);
+	if (!index) {
+		throw new Error("the lists of bad streets are missing");
+	}
+	return index;
+}
+/** Only for a town that is in the index. */
+export const readAsk = async (town: string): Promise<Ask> => (await asks(`${ASK}${town}.json`)) ?? {};
+
 const column = (lon: number) => Math.floor(((lon + 180) / 360) * 2 ** ZOOM);
 const row = (lat: number) => Math.floor(((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * 2 ** ZOOM);
 export const tileOf = ([lon, lat]: Point): string => `${column(lon)}/${row(lat)}`;
