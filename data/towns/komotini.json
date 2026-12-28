@@ -106,5 +106,6 @@
  },
  "pages": {
   "Komotini city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
- }
+ },
+ "letter": {"page": "https://komotini.gr/contact", "seen": "2026-12-28"}
 }
