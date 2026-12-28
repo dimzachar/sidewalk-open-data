@@ -43,6 +43,11 @@ def test_a_press_is_stored_once_and_remembered(visit, site):
     page.wait_for_function("document.getElementById('cant-msg').textContent === '" + TEXT['cant-pass.again']['el'] + "'"); assert page.locator('#cant-press').is_enabled()
     assert site.sql('reports', f"SELECT count FROM cant_pass WHERE street = '{STREET}'") == [{'count': 1}]
 
+def test_numbers_that_come_after_the_press_do_not_replace_its_answer(visit):
+    page = visit(); held = []; page.route('**/api/cant-pass?*', held.append); answers(page, 201, {'n': None, 'since': '2026-12-27'}); ready(page); find(page, STREET); page.click('#cant-press')
+    counted = "document.getElementById('cant-msg').textContent.startsWith('Counted')"; page.wait_for_function(counted); assert len(held) == 1
+    held[0].fulfill(json=[]); page.wait_for_load_state('networkidle'); page.wait_for_timeout(200); assert page.evaluate(counted) and page.locator('#cant-press').is_disabled() and page.locator('#cant-next').count() == 1 and not page.problems
+
 @pytest.mark.parametrize('locale, number', [('en-GB', '212 times for this street since 27 December 2026'), ('el-GR', '212 φορές για αυτόν τον δρόμο από τις 27/12/2026')])
 def test_the_number_says_what_it_is_on_the_card_and_in_the_letter(visit, locale, number):
     page = visit(390, 844, locale=locale); numbers(page, [STREET, '', 212, '2026-12-27']); ready(page); find(page, STREET); page.locator('#cant-n').wait_for()

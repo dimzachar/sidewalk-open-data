@@ -48,7 +48,8 @@ self.CantPass = (() => {
     const number = await line(p), key = await spot(p).then(at => [p.settlement, p.street_name, at].join('|'), () => null);
     if (!box.isConnected) return;
     if (number) tally(number);
-    if (pressed().includes(key)) { b.disabled = true; tell('cant-pass.yours'); next(p, note); }
+    // the numbers can come after a press: then press() has already said what became of it
+    if (pressed().includes(key) && !b.disabled) { b.disabled = true; tell('cant-pass.yours'); next(p, note); }
   }
   /** What can follow a press. The letter is only there for a street with a missing or narrow sidewalk (features/ask-town.js). In "What you can do" it already stands right below. */
   const letter = () => document.getElementById('feature-street-ask-town');
