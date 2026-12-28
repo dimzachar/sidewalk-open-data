@@ -65,13 +65,21 @@ def _joined(shared, parts, what):
             out[k] = v
     return out
 
+def _sources(town, t):
+    """The documents of a town. One with planned widths only may name its document in open_data alone: the card of a street, the letter to the municipality and the open dataset then name the same one."""
+    own = t['open_data']; plan = own.get('sources', {}).get(own['town']['sources'].get('city_plan'), {})
+    if 'source' in t['map'] or 'walk' in t['map']['views'] or 'title' not in plan: return t.get('sources', {})
+    return {**t.get('sources', {}), f'{town}-plan': {k: plan[k] for k in ('title', 'title_el', 'url')}}
+
 def towns(data):
     """The places on the map, as the page reads them. A town with sidewalk widths of its own also gets the view "Fix first", with the places around it if they were fetched, and the streets that link its measured ones for the walking routes."""
-    def page(town, m):
+    def page(town, t):
+        m = t['map']; own = {k for k in _sources(town, t) if k not in t.get('sources', {})}
+        if own: m = {**m, 'source': own.pop()}
         if 'file' not in m or 'walk' not in m['views']: return m
         after = m['views'].index('walk') + 1; found = f"places/{m['file']}"
         return {**m, 'views': [*m['views'][:after], 'fix', *m['views'][after:]], **({'places': m['file'] + '-places'} if os.path.exists(f'{data}/{found}.json') else {}), **({'links': m['file'] + '-links'} if os.path.exists(f"{data}/links/{m['file']}.geojson") else {})}
-    return {town: page(town, t['map']) for town, t in files(data).items()}
+    return {town: page(town, t) for town, t in files(data).items()}
 
 def every_town(data, texts):
     """all-towns.json: what the search and the map of Greece need of all towns, which is their names, those of their parts, where their mark goes and what kind of widths they have.
@@ -100,15 +108,16 @@ def with_entries(data, about, only, texts):
         here = [name] if name in T else [n for n in T if 'file' not in T[n]]
         x['towns'] = {n: {**T[n], **({'only': own} if (own := [f for f, towns_of in only.items() if n in towns_of]) else {})} for n in here}
         x['text'].update({f'area.{n}': texts[f'area.{n}'] for n in here})
-        x['sources'] = {k: v for n in here for k, v in F[n].get('sources', {}).items()}
+        x['sources'] = {k: v for n in here for k, v in _sources(n, F[n]).items()}
         if name not in T: x['sources'].update(shared['sources']); x['widths'] = shared['widths']
         lost = [n for n in here for k in ('source', 'road_source') if k in T[n] and T[n][k] not in x['sources']]
         if lost: sys.exit(f'data/towns/{lost[0]}.json names a source that it does not have.')
 
 def published(data):
-    """The figures found in text sources, with the documents of every town."""
-    shared = _json(f'{data}/published_widths.json')
-    return {**shared, 'sources': _joined(shared['sources'], ((n, t.get('sources', {})) for n, t in files(data).items()), 'source')}
+    """The figures found in text sources, with the documents of every town. "undated" are those that only open_data names, because nothing says when they were published."""
+    shared = _json(f'{data}/published_widths.json'); F = files(data)
+    return {**shared, 'sources': _joined(shared['sources'], ((n, t.get('sources', {})) for n, t in F.items()), 'source'),
+            'undated': {k: v for n, t in F.items() for k, v in _sources(n, t).items() if k not in t.get('sources', {})}}
 
 def open_data(data):
     F, shared = files(data), _json(f'{data}/open_data_sources.json')
