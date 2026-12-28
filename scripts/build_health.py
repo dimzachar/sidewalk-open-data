@@ -6,7 +6,7 @@ of one doctor or therapist as a clinic. Those are not what this page is about, s
 build_site.py leaves the same ones out of the places that "Fix first" counts. They stay in data/places/.
 """
 import html
-import build_report, build_schools, build_stops as B, town_files
+import build_report, build_schools, build_stops as B, near_ramps, town_files
 
 # OpenStreetMap's own name or tags say that this is the practice of one person, for animals, or no health service at all. Read on 2026-12-27
 PRACTICES = {
@@ -17,7 +17,9 @@ PRACTICES = {
     'node/7874877229': 'internist, Larissa',
 }
 
-def without_practices(places): return [p for p in places if p['osm'] not in PRACTICES]
+def without_practices(places):
+    """Also without what is no school, so that every list and "Fix first" count the same places."""
+    return [p for p in places if p['osm'] not in PRACTICES and p['osm'] not in near_ramps.NO_SCHOOLS]
 
 def town_health(stretches, places): return build_schools.town_schools(stretches, without_practices(places), 'health')
 

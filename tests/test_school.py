@@ -7,6 +7,7 @@ from PIL import Image
 from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 import build_school as B, build_schools, town_files
+from near_ramps import NO_SCHOOLS
 from test_map import ready
 from test_schools import GROUNDS
 from test_stops import at, street
@@ -116,6 +117,11 @@ def test_a_school_over_the_boundary_is_not_said_to_be_in_the_town(visit, lang):
     assert first == f"{x['next'][lang]}. {says(lang)}" and '(Δήμος Γαλατσίου)' in letter and '(Αθήνα)' not in letter and says('el') in letter and TEXT['school.picture_next'][lang].split('m,' if lang == 'en' else 'μ.,')[1].replace('{town}', t['name'][lang]) in page.locator('.pic img').get_attribute('alt') and not page.problems
     assert 'next' not in next(s for s in t['schools'] if s['name'] == '38ο & 120ο Δημοτικά Σχολεία Αθηνών')      # it has the town's name, and is the town's
     assert sum('next' in s for told in KNOWN.values() for s in told['schools']) > 30
+
+def test_a_conservatory_or_a_driving_school_is_no_school():
+    raw = {p['osm']: p for f in (ROOT / 'data/places').glob('*.json') for p in json.loads(f.read_text(encoding='utf8'))['places']}; assert set(NO_SCHOOLS) <= set(raw) and all(raw[i]['kind'] == 'school' for i in NO_SCHOOLS)
+    at = {tuple(round(v, 5) for v in reversed(raw[i]['xy'])) for i in NO_SCHOOLS}; assert not at & {tuple(s['at']) for t in KNOWN.values() for s in t['schools']}
+    found = json.loads((SITE / 'named-places.json').read_text(encoding='utf8'))['named']; assert not {raw[i]['name'] for i in NO_SCHOOLS} & {r[0] for r in found}
 
 def test_only_schools_with_something_to_send_are_linked_from_the_map():
     x = json.loads((SITE / 'named-places.json').read_text(encoding='utf8')); linked = {(x['places'][r[2]][0], r[4], r[3]) for r in x['named'] if len(r) > 7}

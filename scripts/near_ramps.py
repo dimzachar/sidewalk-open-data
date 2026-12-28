@@ -23,6 +23,12 @@ LEVEL = 'pedestrian_street'      # the survey's kind "Ισοσταθμία ή π
 TWICE = 5       # metres. Two bus stops this near with the same name are one, mapped twice: those on the two sides of a street are further apart
 GAP = 150       # metres. Ground this close to surveyed streets on all sides, such as a large block, counts as surveyed
 BORDER = 25     # metres. A place on the outer side of the last surveyed street still counts
+# mapped as a school or kindergarten in OpenStreetMap, though the name or tags there say that it is something else. Read on 2026-12-28. They stay in data/places/
+NO_SCHOOLS = {
+    'node/6217453459': 'driving school, Athens', 'node/13252347820': 'drawing workshop, Athens', 'node/4311006790': 'conservatory, Athens', 'node/4400862578': 'conservatory, Athens',
+    'node/4384304721': 'dance, Zografou', 'node/4566994400': 'psychological support centre, Athens', 'node/4682090818': 'tutoring, Athens', 'node/6566634929': 'tutoring, Acharnes',
+    'node/5144952921': 'indoor playground, Thessaloniki', 'node/5245190721': 'conservatory, Thessaloniki', 'node/5502799162': 'conservatory, Thessaloniki', 'node/6374579731': 'language school, Kalamaria',
+}
 _m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 _deg = Transformer.from_crs(2100, 4326, always_xy=True).transform
 metres = lambda g: transform(g, _m, interleaved=False)
@@ -32,7 +38,7 @@ def _ring(g):
 
 def sites(places, kind):
     """OpenStreetMap often has a school twice, as its grounds and as a point for each school in them. Those are one place here, and so is a bus stop that was mapped twice."""
-    found = [(o, metres(Polygon(o['outline']).buffer(0) if 'outline' in o else Point(o['xy']))) for o in places if o['kind'] == kind]
+    found = [(o, metres(Polygon(o['outline']).buffer(0) if 'outline' in o else Point(o['xy']))) for o in places if o['kind'] == kind and o['osm'] not in NO_SCHOOLS]
     grounds = [i for i, (_, g) in enumerate(found) if g.geom_type != 'Point']; tree = STRtree([found[i][1] for i in grounds]) if grounds else None
     groups = {i: [i] for i in range(len(found))}
     if kind == 'bus_stop':
