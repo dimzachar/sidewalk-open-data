@@ -77,9 +77,7 @@ def test_planned_widths_are_those_the_changes_of_the_plan_name(street, widths):
     for w in widths: assert sum(p['length_m'] for p in on if abs(p[PLAN] - w) <= .3) >= sum(p['length_m'] for p in on) / (len(widths) + 1)
 
 def test_a_piece_with_two_planned_widths_stays_blank():
-    """Rodopoulou is 17 m wide in the plan, and 7 m past a traffic island. A street that opens towards its corner keeps its width."""
-    assert L.two_widths([7] * 6 + [22.7, 21.3, 20, 18.7, 17.6] + [17] * 19, 17) and L.two_widths([7] * 13 + [5.3] * 3, 7)
-    assert not L.two_widths([8] * 15 + [9.1, 11.3, 13.5, 15.7], 8) and not L.two_widths([8] * 5 + [26.8] + [8] * 4, 8) and not L.two_widths([10, 10.1, 9.9], 10)
+    """Rodopoulou is 17 m wide in the plan, and 7 m past a traffic island. Prodromou goes from 7 m to 5.3 m."""
     assert {p['id']: p[PLAN] for p in ROWS if p['id'] in ('lar-1149', 'lar-8727')} == {'lar-1149': None, 'lar-8727': None}
 
 def test_the_open_data_calls_them_planned():

@@ -7,7 +7,8 @@ its https leaves out a certificate. Peristeri's server leaves one out too, and h
 certificate (docs/towns/peristeri.md) in CURL_CA_BUNDLE.
 
 city_plan_street_width_m  distance between the facing legal blocks: the whole street, sidewalks included, AS PLANNED.
-                          Median of readings every 4 m, kept only where at least 3 readings and half of the stretch agree.
+                          Median of readings every 4 m, kept only where at least 3 readings and half of the stretch agree
+                          and the plan does not step to a second width along it.
                           In the towns in STATED it is the figure that the municipality's own layer of streets gives.
 plan_readings             how many readings that is
 plan_state                unknown (nothing says how wide the street is today) or pedestrian (pedestrian streets and steps)
@@ -253,10 +254,21 @@ def readings(line, me, lines, network, edges, legal, blocks, btree):
         good.append(ends[0][0] + ends[1][0])
     return good, n
 
+def two_widths(v, w):
+    """Do these readings, in order along the stretch, step to a second width beside w? It must reach an end of the stretch and hold for
+    FEWEST readings, or for two that are a quarter of them. Less is a notch in a block, and an opening in the middle is a recess or a side street
+    without a line. A street that opens bit by bit towards its corner has no step."""
+    parts = [v[:1]]
+    for a, b in zip(v, v[1:]):
+        if abs(b - a) > MAX_SPREAD: parts.append([])
+        parts[-1].append(b)
+    return any(len(p) >= min(FEWEST, max(2, len(v) / 4)) and abs(st.median(p) - w) > MAX_SPREAD for p in (parts[0], parts[-1]))
+
 def settle(v, n):
+    """(the width of a stretch, its readings), or nothing where too few of the places could be read or they give more than one width."""
     if len(v) < max(FEWEST, n / 2): return None, None
-    q = st.quantiles(v, n=4)
-    return (round(st.median(v), 1), len(v)) if q[2] - q[0] < MAX_SPREAD else (None, None)
+    q, w = st.quantiles(v, n=4), st.median(v)
+    return (round(w, 1), len(v)) if q[2] - q[0] < MAX_SPREAD and not two_widths(v, w) else (None, None)
 
 def main(town, cache, data):
     start, area, grid, source = TOWNS[town]; os.makedirs(cache, exist_ok=True)
