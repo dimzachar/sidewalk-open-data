@@ -109,10 +109,11 @@ def test_v1_keeps_its_columns():
     assert B.WIDTH_TABLE == 'town stretch_id street_name length_m part side side_faces state kind figure min_m max_m as_published date confidence source note note_el lat lon'.split()
     assert B.MARK_TABLE == INDEX['fields']['mark'] == 'town stretch_id street_name length_m side side_faces subject finding extent from_m to_m date source lat lon vehicles count_id'.split()
     assert B.FEATURE_TABLE == INDEX['fields']['feature'] == 'town feature_id feature streets stretch_ids setting ramps markings condition turning_space rating kerb step_count handrail step_ramp name date source source_id lat lon'.split()
+    assert B.FINDING_TABLE == INDEX['fields']['finding'] == 'town statement statement_el counts counts_el plan plan_el page published published_from url'.split()
     assert all(set(INDEX['fields']['stretch']) - {'marks'} == set(s) - {'marks'} for s in ALL) and 'marks' in INDEX['fields']['stretch'] and all(set(w) - {'note', 'note_el'} == set(B.WIDTH) for s in ALL for w in s['widths'])
 
 def test_every_column_and_word_is_explained_in_both_languages():
-    assert {f'open.field.{c}' for c in B.STRETCH_TABLE + B.WIDTH_TABLE + B.MARK_TABLE + B.FEATURE_TABLE + ['marks']} == {k for k in TEXT if k.startswith('open.field.')}
+    assert {f'open.field.{c}' for c in B.STRETCH_TABLE + B.WIDTH_TABLE + B.MARK_TABLE + B.FEATURE_TABLE + B.FINDING_TABLE + ['marks']} == {k for k in TEXT if k.startswith('open.field.')}
     used = {(k, w[k]) for s in ALL for w in s['widths'] for k in ('part', 'kind', 'figure')} | {('known', s[k]) for s in ALL for k in ('sidewalk_left', 'sidewalk_right', 'road', 'planned')}
     assert not {f'open.value.{k}.{v}' for k, v in used} - set(TEXT)
     script = (ROOT / 'scripts/build_open_data.py').read_text(encoding='utf8')

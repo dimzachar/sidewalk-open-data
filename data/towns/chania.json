@@ -343,6 +343,7 @@
   }
  },
  "letter": {"email": "dimos@chania.gr", "page": "https://www.chania.gr/epikoinonia/", "seen": "2026-12-27"},
+ "finding_about": {"plan": {"en": "Mobility plan (ΣΒΑΚ), report Π 6.1", "el": "ΣΒΑΚ, έκθεση Π 6.1"}, "page": "123", "published": "2020-03", "published_from": "plan", "counts": {"en": "The length of the sidewalks examined along the main streets, about 45 km of street, each side by itself, in 2019. Obstacles count: it is the passage left free, taken as 1.5 m.", "el": "Το μήκος των πεζοδρομίων που εξετάστηκαν στους κύριους δρόμους, περίπου 45 χλμ. δρόμων, κάθε πλευρά χωριστά, το 2019. Μετρούν και τα εμπόδια: είναι το πλάτος που μένει ελεύθερο, με όριο 1,5 μ."}},
  "finding": {
   "en": "The municipality’s own mobility plan (report Π 6.1, March 2020, page 123) finds that about 68% of the length of the sidewalks it examined on the main streets in 2019 does not give pedestrians 1.5 m of free passage.",
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (έκθεση Π 6.1, Μάρτιος 2020, σελίδα 123) διαπιστώνει ότι περίπου το 68% του μήκους των πεζοδρομίων που εξέτασε το 2019 στους κύριους δρόμους δεν εξασφαλίζει στους πεζούς ελεύθερη ζώνη όδευσης 1,5 μ.",

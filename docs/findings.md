@@ -6,6 +6,8 @@ A municipality can hardly dismiss its own finding. Where a plan that the site al
 - in the question for the municipal council, under the headline;
 - in the ready letters, only where the letter stays within its limit of words without leaving anything out. In Athens that is so in a minority of the letters about schools, hospitals and stops.
 
+The open dataset (`findings.csv`) and the MCP server (`own_finding`) pass 14 of them on, so that others can cite the municipality itself. `finding_about` beside each `finding` has the plan, the page, the date and what the figure counts, read again on the page itself. Lamia is left out there, because its terms allow non-commercial use only and it is in none of the common tables. The build decides this by `in_combined_file`.
+
 It is what the plan says, not a figure of this site. Where it differs from the town's headline, `why` says in one short sentence what each of them counts.
 
 ## What was read (29 December 2026)

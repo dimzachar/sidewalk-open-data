@@ -129,6 +129,7 @@
   "Kos mobility plan": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf"
  },
  "letter": {"email": "kos_mayor@kos.gr", "page": "https://kos.gov.gr/", "seen": "2026-12-27"},
+ "finding_about": {"plan": {"en": "Mobility plan (ΣΒΑΚ), stage 2", "el": "ΣΒΑΚ, στάδιο 2"}, "page": "38 of the file", "published": "2024-03", "published_from": "file", "counts": {"en": "The municipality as a whole, in the plan’s list of weaknesses. A sentence of the plan, without a figure.", "el": "Ο δήμος συνολικά, στον κατάλογο με τις αδυναμίες. Διατύπωση του σχεδίου, χωρίς αριθμό."}},
  "finding": {
   "en": "The municipality’s own mobility plan (stage 2, page 38 of the file) names among its weaknesses that in most of the municipality the sidewalks are too narrow and do not meet the specifications.",
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (στάδιο 2, σελίδα 38 του αρχείου) γράφει στις αδυναμίες ότι στο μεγαλύτερο μέρος του δήμου τα πεζοδρόμια έχουν ανεπαρκές πλάτος και δεν πληρούν τις προδιαγραφές.",

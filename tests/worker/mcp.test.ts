@@ -36,9 +36,15 @@ interface Told extends Stretch {
 		because: Record<"sidewalk_left" | "sidewalk_right", string>;
 	};
 }
+interface Cited {
+	page: string;
+	statement: { en: string };
+	counts: { en: string };
+}
 /** Every field of every tool. The tests look at those that the tool gives. */
 interface Answer {
-	towns: Array<{ town: string; credit: { en: string }; commercial_use: string }>;
+	towns: Array<{ town: string; credit: { en: string }; commercial_use: string; own_finding?: Cited | true }>;
+	own_finding: Cited;
 	conditions: Array<object>;
 	sources: Record<string, { title: string; method: string }>;
 	stretches: Array<Told>;
@@ -180,6 +186,17 @@ describe("the answers", () => {
 		expect((await ask("list_towns", { town: "nowhere" })).isError).toBe(true);
 		// a client may leave the arguments out, as before
 		expect((await client.callTool({ name: "list_towns" })).isError ?? false).toBe(false);
+	});
+
+	it("cite a municipality's own finding with its page and what it counts, and none of a town whose terms keep it out", async () => {
+		const own = (await ask("worst_streets", { town: "chania" })).body.own_finding;
+		expect(own).toMatchObject({ page: "123", published: "2020-03", statement: { en: expect.stringContaining("68%") } });
+		expect(own.counts.en).toContain("Obstacles count");
+		expect((await ask("list_towns", { town: "chania" })).body.towns[0].own_finding).toEqual(own);
+		const short = (await ask("list_towns")).body.towns;
+		expect(short.find(({ town }) => town === "chania")?.own_finding).toBe(true);
+		expect(short.find(({ town }) => town === "lamia")?.own_finding).toBeUndefined();
+		expect((await ask("list_towns", { town: "lamia" })).text).not.toContain("own_finding");
 	});
 
 	it("find the streets around a point, nearest first, and read on", async () => {

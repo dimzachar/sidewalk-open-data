@@ -28,6 +28,8 @@ letter     where "Write to the municipality" goes (site/features/ask-town.js): "
 finding    what the municipality's own plan says about its sidewalks, for the letters, the report of the town and the question for its council: "en" and "el", one sentence that names the plan and the
            page, "url", the plan at that page, and "why", only where the figure differs from the town's headline, one short sentence that says what each counts. The page is the one printed in
            the plan, or "of the file" where it prints none. Only where the terms or Dim's yes cover it (docs/findings.md)
+finding_about  the same finding for the open dataset, so that others can cite the municipality: "plan" in both languages, "page", "published", the year or month, "published_from", "plan" where the plan prints it
+           or "file" where only its file has a date, and "counts" in both languages, what the figure is a share of. A town in the common tables needs it (scripts/build_open_data.py)
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the description of the open dataset for search engines (scripts/for_engines.py): in is "whole", "part", "crete" or "planned", and the words in both languages
 """
@@ -50,6 +52,15 @@ def files(data):
         if stray: sys.exit(f'data/towns/{town}.json has a text without the name of the town in its key: {stray[0]}')
         if 'file' in t['map'] and 'walk' in t['map']['views']: t['text'].update(_brief(town, t['open_data']))
     return {town: found[town] for town in _by(found, 'list')}
+
+def cited(data):
+    """The findings that the open dataset may pass on, by town: the sentence, where it stands and what it counts. Not those of a town whose terms keep it out of the common tables."""
+    out = {}
+    for town, t in files(data).items():
+        if 'finding' not in t or not t['open_data']['town']['in_combined_file']: continue
+        if 'finding_about' not in t: sys.exit(f'data/towns/{town}.json has a "finding" and no "finding_about": the open dataset has to say what it counts.')
+        out[town] = {'statement': {k: t['finding'][k] for k in ('en', 'el')}, **t['finding_about'], 'url': t['finding']['url']}
+    return out
 
 def shows(on_map):
     """What the previews of links to a town promise: "today", "planned", "property" (widths between property lines, which are no plan) or "roads"."""
