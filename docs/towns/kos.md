@@ -5,6 +5,7 @@
 - 4.5 km of streets in the area the plan surveyed, around the harbour. 89% of the street sides have a class: 87.7% of 1.5 m and more, 12.3% under.
 - The picture lies 0.3 m (median) off today's streets, with 31 of 45 blocks fitting. The street map in it is dimmed, so `light` is lower than for the other towns. The page holds two maps of the same size, and `only` picks the second.
 - On a map drawn on the same streets with made-up classes, stored at the same size with loss of quality, every reading was right. That map is cleaner than the real one, so it is a best case.
+- **The map compared by eye**, 29 December 2026: all 107 published stretches were looked at beside their class. No mistake was found.
 - It is the total width. The plan says (PDF page 31) that obstacles leave less than 1.5 m on some shopping streets, so nothing here is stored as clear passage.
 - The map has no class for a missing sidewalk. A side without a colour is blank.
 - `survey_date` is blank. The plan gives no day for the sidewalks; its traffic counts are from 14 to 16 February 2022 (PDF pages 13 and 19).
