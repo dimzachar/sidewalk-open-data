@@ -85,6 +85,12 @@ def test_a_list_leads_to_those_of_other_towns(visit, locale, to):
     page = visit(390, 844, town='', locale=locale); page.goto(page.site + 'worst/rafina'); page.get_by_role('link', name=TEXT['worst.others'][locale[:2]]).click(); page.wait_for_url(f'**{to}')
     assert page.locator('main:visible h1').inner_text() == TEXT['compare.title'][locale[:2]] and not page.problems
 
+def test_metres_without_any_sidewalk_are_named_only_where_there_are_some():
+    for town in LISTS:
+        for lang, words in (('en', r'and on (\d+) m of them there is no'), ('el', r'και σε (\d+) μ\. από αυτά δεν')):
+            main = re.search(rf'<main lang="{lang}".*?</main>', page_of(town), re.S)[0]; assert '0' not in re.findall(words, main) and '{' not in main, town
+            assert len(re.findall(words, main)) == main.count('<i class="none" style'), town      # the dark part of a street's bar
+
 def test_every_text_of_the_lists_is_used():
     script = ''.join((ROOT / f'scripts/{n}.py').read_text(encoding='utf8') for n in ('build_worst', 'build_compare'))
     for k in TEXT:
