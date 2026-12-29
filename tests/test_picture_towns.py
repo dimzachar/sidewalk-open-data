@@ -91,6 +91,14 @@ def test_the_orange_of_a_main_road_is_not_a_narrow_sidewalk():
     m = build_picture_towns.TOWNS['chalkida']['maps'][0]; got = build_picture_towns.without(paint, [c for _, c in m['colours']], m['fill'])
     assert (got[0, 0] == 255).all() and (got[0, 2:] == paint[0, 2:]).all()
 
+@pytest.mark.parametrize('town', build_picture_towns.UNCLEAR)
+def test_a_side_that_the_map_does_not_show_clearly_stays_blank(town):
+    """Compared with the map by eye: the colour there belongs to another street, or two colours run together."""
+    rows = {f['properties']['id']: f['properties'] for f in load(f'{town}.geojson')['features']}; t = build_picture_towns.TOWNS[town]
+    assert build_picture_towns.UNCLEAR[town] in [m.get('unclear') for m in t['maps']]
+    for name, side in build_picture_towns.UNCLEAR[town].items():
+        for s in side if isinstance(side, tuple) else (side,): assert not rows[f"{t['prefix']}-{name}"][WALKS[0 if s == 1 else 1]], f'{name}: blank, but still on the map as an unknown street'
+
 # --- reading a picture whose answer is known
 
 COLOURS = [(16, 112, 40), (226, 250, 50), (210, 10, 25)]

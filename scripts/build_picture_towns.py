@@ -68,6 +68,11 @@ RETHYMNO = ((24.42, 35.335, 24.55, 35.385),
             (24.595, 35.383, 24.618, 35.401))
 # sides that were read from another street, at a junction or where two colours run together, looked at by eye. BOTH is the whole street
 BOTH = (1, -1)
+UNCLEAR = {
+    'chalkida': {'32243401-0': -1, '32243402-3': 1, '55892819-10': -1, '561553994-0': -1, '564706584-0': 1, '564706588-0': 1, '566232763-0': -1, '590885946-0': BOTH, '593517696-4': 1, '976145040-0': -1,
+                 '1160371956-0': -1, '1160371964-0': -1, '1160371964-1': -1, '1480453304-0': 1, '1480453306-0': 1, '1480453307-0': -1},
+}
+# the same in Rethymno, by PDF page
 MISREAD = {
     412: {'589256164-4': 1, '107459749-4': BOTH,      # also on the maps of page 413 and 419: the first differs there, the second is a link that crosses the drawn street
           '25636036-1': 1, '25636036-4': -1, '26764428-0': 1, '32318761-4': BOTH, '32318761-5': BOTH, '39220785-0': BOTH, '39221176-0': -1, '92905204-10': -1, '98737664-8':
@@ -121,7 +126,7 @@ TOWNS = {
         url='https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf',
         page=66, width=1787, box=(23.570, 38.450, 23.612, 38.475), start=[[1.1719, -.0055], [.0056, 1.1669], [463056.1, 4257696.5]],
         colours=[('≥1.5', (50, 104, 30)), ('<1.5', (239, 243, 102)), ('<1.5', (250, 250, 160)), ('none', (176, 36, 40)), ('none', (235, 20, 20))],
-        window=(2, 9), block=300, reach=40, half=8, skip=[(0, 1040, 455, 1263)], fill=(253, 212, 172), unclear={'32243402-3': 1})]),
+        window=(2, 9), block=300, reach=40, half=8, skip=[(0, 1040, 455, 1263)], fill=(253, 212, 172), unclear=UNCLEAR['chalkida'])]),
     'kos': dict(prefix='kos', date=None, maps=[dict(
         url='https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf', page=32, only=1, light=224, width=1269, box=(27.278, 36.885, 27.302, 36.901), start=[[.7873, .0272], [-.0272, .787], [792500.9, 4088162.4]],
         colours=[('≥1.5', (63, 153, 55)), ('<1.5', (195, 17, 14))], window=(2, 8), block=200, reach=60, half=5, skip=[(995, 0, 1269, 200)])]),
