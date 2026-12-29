@@ -22,6 +22,7 @@ const between = (a, b) => Math.min(...a.at.flatMap(p => segments(b).map(l => toL
 
 /** Whether the other carriageway runs beside the middle of s on this side: 0 for left, 1 for right. The rule of Finds.divided() in finds.js. */
 export function middle(s, side, street) {
+  if (['both', SIDES[side]].includes(s.p.road_middle)) return true; // the other one is in the next district (scripts/city_streets.py)
   let rest = segments(s).reduce((sum, [a, b]) => sum + far(a, b), 0) / 2, i = 0;
   while (i < s.at.length - 2 && far(...segments(s)[i]) < rest) rest -= far(...segments(s)[i++]);
   const [a, b] = segments(s)[i], long = far(a, b); if (!long) return false;

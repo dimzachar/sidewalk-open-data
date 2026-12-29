@@ -2,18 +2,18 @@
 import re
 import pytest
 from conftest import choose, street_of
-from test_ends import divided, streets, load, side, TOWNS
+from test_ends import divided, next_door, streets, load, side, TOWNS
 from test_map import ready
 
 def unread(town, district=None):
-    """Metres with exactly one side unknown, by street, where they are 300 or more. The middle of a divided road is not a side."""
-    lines = {str(f['geometry']['coordinates']): f['properties'] for f in load(TOWNS[town].get('file', 'segments') + '.geojson')['features']}; out = {}
+    """Metres with exactly one side unknown, by street, where they are 300 or more. The middle of a divided road is not a side, also where the other carriageway is in the next district."""
+    lines = {str(f['geometry']['coordinates']): f['properties'] for f in load(TOWNS[town].get('file', 'segments') + '.geojson')['features']}; out = {}; away = next_door(town, district)
     for name, street in streets(town, district).items():
         m = 0
         for sides, length, line in street:
             if len(sides) != 2 or None not in sides: continue
             blank = next(s for s in ('left', 'right') if side(lines[str(line)], s) is None)
-            if not divided(line, blank, [x[2] for x in street if x[2] is not line]): m += length
+            if not divided(line, blank, [x[2] for x in street if x[2] is not line] + away[name]): m += length
         if m >= 300: out[name] = m
     return out
 

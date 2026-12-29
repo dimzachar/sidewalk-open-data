@@ -30,6 +30,14 @@ def streets(town, district=None):
         out[name].append(({side(p, 'left'), side(p, 'right')}, p['length_m'], f['geometry']['coordinates']))
     return out
 
+def next_door(town, district):
+    """The lines of each street in the other districts of the town, by name: the other carriageway of a divided road can be there. Empty when the whole town is asked for."""
+    out = defaultdict(list)
+    for n in TOWNS[town]['parts'] if district else ():
+        if n != district:
+            for name, on in streets(town, n).items(): out[name] += [line for _, _, line in on]
+    return out
+
 def meet(a, b):
     """The point where line b goes on from line a, or None."""
     k = math.cos(math.radians(a[0][1]))

@@ -45,3 +45,17 @@ def build(features):
             ids = [on[min(piece)][0]['id'] for d in sorted({on[i][0]['district'] for i in street}) for piece in pieces([i for i in street if on[i][0]['district'] == d], flat)]
             out[name].append([metres(lambda v: True), low, int(len(read) > 1), metres(lambda v: low and low in v), metres(lambda v: None in v), sorted({p['district'] for p, v in said if low and low in v}), ids])
     return out
+
+def road_middle(features):
+    """The sides that face the other carriageway of a divided road where that one lies in another district: {id: 'left', 'right' or 'both'}. The page has the streets of one district
+    and could not tell, so the build writes it on the stretch. Only for a side that is unread or has no sidewalk: a known width stays a sidewalk."""
+    by, out = defaultdict(list), {}
+    for f in features:
+        p = f['properties']
+        if p['street_name'] and not (p['survey_pedestrian_street'] or p['survey_steps'] or p['road_class'] in ('pedestrian', 'steps')): by[p['street_name']].append((p, f['geometry']['coordinates']))
+    for on in by.values():
+        for p, line in on:
+            away = [l for q, l in on if q['district'] != p['district']]
+            found = [s for s in SIDES if p[f'survey_sidewalk_{s}_class_m'] in (None, '', 'none') and divided(line, s, away)] if away else []
+            if found: out[p['id']] = found[0] if len(found) == 1 else 'both'
+    return out
