@@ -234,6 +234,16 @@ describe("the answers", () => {
 		expect(closed).not.toContain('"marks"');
 	});
 
+	it("say that Chania's source did not look for a guide path or rate the condition", async () => {
+		const place = { lat: 35.5075, lon: 24.006, radius_m: 100 };
+		expect((await ask("streets_in_area", { ...place, marked: "something in the way" })).body.stretches.length).toBeGreaterThan(0);
+		for (const marked of ["guide path", "poor condition"]) {
+			const { body } = await ask("streets_in_area", { ...place, marked });
+			expect(body.stretches).toEqual([]);
+			expect(body.important).toContain(`records "${marked}"`);
+		}
+	});
+
 	it("do not take an empty place for a finding", async () => {
 		expect((await ask("streets_in_area", { lat: 36, lon: 25 })).body.note).toContain("not a finding");
 	});
