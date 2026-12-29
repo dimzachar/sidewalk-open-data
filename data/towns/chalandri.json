@@ -65,6 +65,7 @@
   "from": ["from.chalandri", "from.chalandri_streets"],
   "read": ["read.clear", "read.chalandri_area", "read.chalandri_width", "read.chalandri_sides", "read.chalandri_missing"]
  },
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

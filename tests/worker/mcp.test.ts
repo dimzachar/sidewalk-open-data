@@ -36,6 +36,12 @@ interface Told extends Stretch {
 		because: Record<"sidewalk_left" | "sidewalk_right", string>;
 	};
 }
+interface Plan {
+	state: string;
+	known: { en: string };
+	source_kind: string | null;
+	url: string | null;
+}
 interface Cited {
 	page: string;
 	statement: { en: string };
@@ -43,7 +49,13 @@ interface Cited {
 }
 /** Every field of every tool. The tests look at those that the tool gives. */
 interface Answer {
-	towns: Array<{ town: string; credit: { en: string }; commercial_use: string; own_finding?: Cited | true }>;
+	towns: Array<{
+		town: string;
+		credit: { en: string };
+		commercial_use: string;
+		own_finding?: Cited | true;
+		accessibility_plan: Plan | string;
+	}>;
 	own_finding: Cited;
 	conditions: Array<object>;
 	sources: Record<string, { title: string; method: string }>;
@@ -197,6 +209,23 @@ describe("the answers", () => {
 		expect(short.find(({ town }) => town === "chania")?.own_finding).toBe(true);
 		expect(short.find(({ town }) => town === "lamia")?.own_finding).toBeUndefined();
 		expect((await ask("list_towns", { town: "lamia" })).text).not.toContain("own_finding");
+	});
+
+	it("say how far a municipality's accessibility plan is, whose page says so, and that nothing found is not no plan", async () => {
+		const [tripoli] = (await ask("list_towns", { town: "tripoli" })).body.towns;
+		expect(tripoli.accessibility_plan).toMatchObject({
+			state: "approved",
+			source_kind: "news_report",
+			url: expect.stringContaining("https://"),
+		});
+		const [glyfada] = (await ask("list_towns", { town: "glyfada" })).body.towns;
+		expect(glyfada.accessibility_plan).toMatchObject({
+			state: "nothing_found",
+			source_kind: null,
+			known: { en: expect.stringContaining("does not mean that there is none") },
+		});
+		const { body } = await ask("list_towns");
+		expect(body.towns.find(({ town }) => town === "glyfada")?.accessibility_plan).toBe("nothing_found");
 	});
 
 	it("find the streets around a point, nearest first, and read on", async () => {

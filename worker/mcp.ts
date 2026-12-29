@@ -40,6 +40,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - narrowest_streets ranks the streets of one town by one kind of width. Never merge its lists, and never compare places between towns: their classes differ.
 - worst_streets and bad_streets_near_place count recorded widths of today only, never planned ones, and say the same as the pages they link to. Give their limits and links too. A street, place or town that they do not have is not known to be good.
 - own_finding, in list_towns with a town, is what the municipality's own plan says about its sidewalks. Cite the municipality for it, with the plan, page, date, address and what it counts. It is not a figure of this dataset, may differ from it, and is no comparison between towns. Where a town has none, that says nothing about its plan.
+- accessibility_plan, in list_towns, is how far the municipality's accessibility plan (Σχέδιο Αστικής Προσβασιμότητας) is by one source, with its address and the day it was seen. Say when that source is a news report. The plan may be further on since. nothing_found and unconfirmed are about the search: never say that a municipality has no plan, that a plan was not approved, or that it is late. approved does not mean that works were built.
 - This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
 - Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so.
@@ -92,6 +93,7 @@ const detailed = (key: string, town: Town) => ({
 	...(town.marks ? { marks: town.marks } : null),
 	...(town.features ? { ramps_and_crossings: town.features } : null),
 	...(town.own_finding ? { own_finding: town.own_finding } : null),
+	accessibility_plan: town.accessibility_plan,
 });
 const partsOf = (widths: Town["widths"]) => [...new Set(widths.map(({ part }) => part))];
 
@@ -296,7 +298,7 @@ function buildServer(): McpServer {
 			title: "Towns with data",
 			description:
 				"Which Greek towns have data, and whether it is of today or a plan. Short, for all towns. " +
-				"With a town, it gives the details of that one: the length known, each kind of width, the area covered, the credit and the terms, and what the municipality's own plan says about its sidewalks, with its page. The other tools take the name of a town at once.",
+				"With a town, it gives the details of that one: the length known, each kind of width, the area covered, the credit and the terms, and what the municipality's own plan says about its sidewalks, with its page, and how far its accessibility plan (ΣΑΠ) is. The other tools take the name of a town at once.",
 			inputSchema: z.object({
 				town: townName.optional(),
 				details: z.boolean().default(false).describe("The details of every town in one answer, about 80,000 characters. For programs"),
@@ -317,9 +319,9 @@ function buildServer(): McpServer {
 			return answer({
 				whole_dataset,
 				note:
-					"today and planned name the parts of the street with widths on record, marks what else is recorded of its sidewalks, drawn what ramps_and_crossings has, and own_finding that the municipality's own plan says something about its sidewalks. A town without sidewalk under today has no record of its sidewalks as they are. " +
+					"today and planned name the parts of the street with widths on record, marks what else is recorded of its sidewalks, drawn what ramps_and_crossings has, and own_finding that the municipality's own plan says something about its sidewalks. accessibility_plan is how far that plan is by the source found: nothing_found does not mean that there is none. A town without sidewalk under today has no record of its sidewalks as they are. " +
 					"Ask again with town for its details, terms and credit, which every other tool gives too, or with details true for those of all towns.",
-				towns: all.map(([key, { name, commercial_use, widths, marks, features, own_finding }]) => ({
+				towns: all.map(([key, { name, commercial_use, widths, marks, features, own_finding, accessibility_plan }]) => ({
 					town: key,
 					name: name.en,
 					name_el: name.el,
@@ -329,6 +331,7 @@ function buildServer(): McpServer {
 					...(marks ? { marks: marks.map(({ subject }) => subject) } : null),
 					...(features ? { drawn: features.map(({ feature }) => feature) } : null),
 					...(own_finding ? { own_finding: true } : null),
+					accessibility_plan: accessibility_plan.state,
 				})),
 			});
 		},

@@ -96,6 +96,7 @@
    "published": "2020-06"
   }
  },
+ "access_plan_about": {"state": "approved", "source": "news_report", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

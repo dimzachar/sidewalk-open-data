@@ -64,6 +64,7 @@
    "read.heraklion_blank"
   ]
  },
+ "access_plan_about": {"state": "funding", "source": "news_report", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

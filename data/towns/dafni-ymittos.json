@@ -103,6 +103,7 @@
    "published": "2021-02"
   }
  },
+ "access_plan_about": {"state": "funding", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "marks_left_out": {"condition": "The terms of the plan bar copying. Cleared for the street cards and the letters only.", "trees": "The terms of the plan bar copying. Cleared for the street cards and the letters only.", "illegal_parking": "The terms of the plan bar copying. Cleared for the street cards and the letters only."},

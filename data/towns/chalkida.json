@@ -92,6 +92,7 @@
    "published": "2022-06"
   }
  },
+ "access_plan_about": {"state": "preparation", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

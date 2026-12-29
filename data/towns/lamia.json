@@ -76,6 +76,7 @@
    "published": "2023-06"
   }
  },
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "page", "en": "The municipality has published its accessibility plan, in two parts of June and September 2023.", "el": "Ο δήμος έχει δημοσιεύσει το Σχέδιο Αστικής Προσβασιμότητάς του, σε δύο μέρη, Ιουνίου και Σεπτεμβρίου 2023.", "url": "https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%202_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf", "seen": "2026-12-29"},
  "open_data": {
   "town": {
    "coverage": {

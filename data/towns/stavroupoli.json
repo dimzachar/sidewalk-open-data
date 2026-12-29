@@ -97,6 +97,7 @@
    "published": "2016-08"
   }
  },
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "title"},
  "open_data": {
   "town": {
    "coverage": {

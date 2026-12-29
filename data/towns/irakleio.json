@@ -101,6 +101,7 @@
    "published": "2019-12"
   }
  },
+ "access_plan_about": {"state": "consultation", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "marks": {"condition": "irakleio-marks"},

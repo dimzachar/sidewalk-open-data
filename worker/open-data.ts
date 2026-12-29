@@ -97,6 +97,15 @@ export interface Town {
 		source: string;
 	}>;
 	features?: Array<{ feature: Feature["feature"]; count: number; date_from: string | null; date_to: string | null; source: string }>;
+	/** How far the municipality's accessibility plan is by the source that was found. nothing_found is about the search, not the municipality. */
+	accessibility_plan: {
+		state: "approved" | "drafted" | "consultation" | "preparation" | "funding" | "unconfirmed" | "nothing_found";
+		known: Text;
+		source_kind: "municipality" | "news_report" | "municipalities_union" | null;
+		source_read: "page" | "title" | "earlier_copy" | null;
+		url: string | null;
+		seen: string;
+	};
 	/** What the municipality's own plan says about its sidewalks, and what that counts. Not a figure of this dataset. */
 	own_finding?: {
 		statement: Text;

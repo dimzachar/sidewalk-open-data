@@ -85,6 +85,7 @@
    "published": "2021-12"
   }
  },
+ "access_plan_about": {"state": "funding", "source": "news_report", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

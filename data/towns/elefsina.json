@@ -75,6 +75,7 @@
    "published": "2023-07"
   }
  },
+ "access_plan_about": {"state": "drafted", "source": "municipalities_union", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

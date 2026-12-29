@@ -20,6 +20,14 @@ For Edessa, Veria and Eleousa only the title of the municipality's own page coul
 
 A second check on 29 December 2026 opened the pages again. The approvals of Acharnes, Agia Paraskevi, Egaleo, Kos, Syros and Xanthi stand on the municipality's own page. Those of Drama, Preveza and Zakynthos are also from the municipality, but their sites could not be opened that second time, and neither could any of the news sites. The announcement of Zitsa (Eleousa) now leads to a list of announcements without it. Amfissa's and Elefsina's sentences rest on the website of the Central Union of Municipalities (KEDE).
 
+## In the open dataset
+
+`/data/v1/accessibility-plans.csv`, `accessibility_plan` of a town in the index and the MCP server's `list_towns` have the state for every town. `access_plan_about` in `data/towns/<town>.json` holds what `access_plan` lacks for it: `state`, the furthest stage that the source speaks of, `source`, whose page it is, and `read`, how much of it could be read. The build stops when a town has none, or when the state says `approved` and `access_plan` does not, or the other way round.
+
+- It is a plain fact with an address and quotes no plan, so the towns whose terms keep their widths out of the common tables are in it too.
+- `nothing_found` (11 towns) and `unconfirmed` (Lemnos and Kallithea) say in words that this is about the search and not about the municipality.
+- Lamia has a sentence of its own there: its two published parts. Its approval is known here only from an article that could not be opened again on 29 December 2026, so the state does not claim it.
+
 ## Do the finished plans hold sidewalk widths? (read 29 December 2026)
 
 Eleven towns without sidewalk widths here have a finished plan. None of the files that could be opened gives a width of a sidewalk. Where a plan recorded widths, they are in its first volume (Π1), and no town of the eleven has it online at an address that could be read.
