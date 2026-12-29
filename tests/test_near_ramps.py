@@ -90,8 +90,8 @@ def test_schools_on_one_site_count_once():
     assert [(o['name'], o['osm']) for o in found] == [('A, B', ['way/1', 'node/1', 'node/2']), ('C', ['node/3'])]
 
 def test_a_blank_and_a_missing_crossing_are_told_apart_from_no_ramp():
-    street = lambda y: {'properties': {'street_name': 'S', 'district': '1'}, 'geometry': {'coordinates': [[23.73, y], [23.75, y]]}}
-    crossing = lambda x, ramps, place='junction': {'properties': {'kind': 'crossing', 'ramps': ramps, 'place': place}, 'geometry': {'coordinates': [[x, 37.98], [x, 37.9801]]}}
+    street = lambda y: {'properties': {'id': 's', 'street_name': 'S', 'district': '1'}, 'geometry': {'coordinates': [[23.73, y], [23.75, y]]}}
+    crossing = lambda x, ramps, place='junction': {'properties': {'kind': 'crossing', 'ramps': ramps, 'place': place, 'stretches': []}, 'geometry': {'coordinates': [[x, 37.98], [x, 37.9801]]}}
     places = {'read_on': '2026-12-26', 'places': [{'kind': 'school', 'name': n, 'osm': f'node/{n}', 'xy': [x, 37.98]} for n, x in (('1', 23.731), ('2', 23.735), ('3', 23.740), ('4', 23.745), ('5', 23.749))]}
     got = near_ramps.find(places, [street(37.98), street(37.981)], [crossing(23.731, 'none'), crossing(23.735, 'none'), crossing(23.7351, None), crossing(23.745, 'one_end'), crossing(23.749, 'none'), crossing(23.7491, None, 'pedestrian_street'), {'properties': {'kind': 'ramp'}, 'geometry': {'coordinates': [23.7451, 37.98]}}])
     assert {o['name']: o['state'] for o in got['places']} == {'1': 'none', '2': 'blank', '3': 'no_crossing'} and got['count']['school']['1'] == {'none': 1, 'blank': 1, 'no_crossing': 1, 'ramp': 1, 'level': 1}
@@ -145,3 +145,24 @@ def test_it_is_greek_and_fits(visit, width):
     page.click('#near-bus_stop summary'); page.wait_for_selector('#near-bus_stop .go'); assert 'Στάσεις χωρίς καταγεγραμμένη ράμπα κοντά' in page.inner_text('#near-bus_stop')
     assert 'Σχολεία χωρίς καταγεγραμμένη ράμπα κοντά' in page.inner_text('#near-school') and not english(page) - {'Walkable', 'Athens'}
     assert page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems
+
+def test_every_place_leads_to_a_street_with_a_crossing_that_has_no_ramp_there():
+    """18 of 18 schools and 98 of 107 stops. Elsewhere those crossings lie on no street with a name and a letter, and where no crossing is recorded there is none to write about."""
+    built = json.loads((ROOT / '_site/athens-near-ramps.json').read_text(encoding='utf8'))['places']; of = {x['properties']['id']: x['properties'] for x in STREETS}
+    for o in built:
+        bare = {i for p in around(BY_ID[o['osm'][0]], 100.5) if p.get('ramps') == 'none' and p['place'] != 'footbridge' for i in p['stretches']}
+        if o['letter']: i, name, part = o['letter']; assert i in bare and (of[i]['street_name'], of[i]['district']) == (name, part), o['name']
+    assert Counter((o['kind'], o['state'] == 'no_crossing') for o in built if o['letter']) == {('school', False): 18, ('bus_stop', False): 98}
+    assert all(o.get('page', 'school#athens/').startswith('school#athens/' if o['kind'] == 'school' else 'stop#athens/') for o in built) and {o['kind'] for o in built if 'page' in o} == {'school', 'bus_stop'}
+
+@pytest.mark.parametrize('part', list('1234567'))
+def test_the_button_opens_the_letter_that_names_the_crossings(visit, part):
+    page = opened(visit(), part, 'bus_stop'); built = [o for o in json.loads((ROOT / '_site/athens-near-ramps.json').read_text(encoding='utf8'))['places'] if o['kind'] == 'bus_stop' and o['part'] == part]
+    own = [i for i, o in enumerate(built) if o['letter'] and o['letter'][2] == part]; next_door = [i for i, o in enumerate(built) if o['letter'] and o['letter'][2] != part]
+    for i in own[:6] + next_door[:1]:       # the last one changes the open district
+        row = page.locator(f'#near-bus_stop .go[data-i="{i}"]')
+        if row.get_attribute('aria-pressed') == 'false': row.click()
+        page.click('#near-bus_stop .write'); page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n && document.getElementById('feature-street-ask-town')?.open", arg=built[i]['letter'][1])
+        page.wait_for_function("document.getElementById('feature-street-ask-town').querySelector('textarea')?.value.includes('χωρίς καταγεγραμμένη ράμπα σε καμία άκρη')")
+        assert page.input_value('#part') == built[i]['letter'][2]
+    assert not page.problems

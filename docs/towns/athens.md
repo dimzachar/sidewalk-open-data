@@ -31,7 +31,7 @@ The project's deliverables 4 and 5 describe the data on the platform as open dat
 
 ## Schools and bus stops with no recorded ramp nearby
 
-The view "Crossings, ramps" lists the schools that have crossings within 100 m and neither a recorded ramp nor a level crossing among them: 18 of 236. `scripts/near_ramps.py` works the list out with every build, from `data/athens-access.geojson` and `data/places/athens.json`.
+The view "Crossings, ramps" lists the schools that have crossings within 100 m and neither a recorded ramp nor a level crossing among them: 18 of 236. `scripts/near_ramps.py` works the list out with every build, from `data/athens-access.geojson` and `data/places/athens.json`. Each place leads to the letter about the street, also of the next district, that has the most of the crossings without a ramp there, and to its page on `/school` or `/stop` where it has one.
 
 - At all 18 the survey says of every crossing that it has no ramp. Another 23 have no recorded ramp but a crossing of the survey's kind «Ισοσταθμία ή πεζόδρομος», level with the street or at a pedestrian street. Its legend says that a level crossing needs no ramp, and 2,054 of the 2,079 crossings without a ramp record are of this kind. So those schools are counted and not listed, and the walking routes add no detour for such a crossing. Until 2026-12-27 the page listed them too, as 43 of 245. A school with no recorded crossing would have a group of its own; there is none today.
 - "Recorded" matters: a ramp that the survey missed, or that was built after 2022, is not in the data. A recorded ramp does not make a school accessible, and the page does not say so.
