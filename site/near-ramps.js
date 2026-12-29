@@ -10,7 +10,7 @@ const NearRamps = (() => {
   };
   let pane;
 
-  /** write(id) opens the card of a stretch with its letter to the municipality. */
+  /** write(id, part) opens the card of a stretch, also of another district, with its letter to the municipality. */
   function panel({ map, T, esc, spell, get, write }) {
     const load = file => (files[file] ||= get(`${file}-near-ramps.json`).then(d => (Object.assign(TEXT, d.text), d)).catch(e => { delete files[file]; throw e; }));
     const loaded = {}, title = (o) => esc(o.name || T(SAID[o.kind].unnamed));
@@ -41,9 +41,9 @@ const NearRamps = (() => {
         chosen = o === chosen ? null : o; show();
         if (chosen) map.fitBounds((o.reach ? L.latLngBounds(o.reach.map((c) => [c[1], c[0]])) : L.latLng(o.xy[1], o.xy[0]).toBounds(2 * d.near_m)).pad(0.05));
       }
-      // the page of the place itself, whose letter is about the sidewalks around it, and the letter about the street that has the most of these ramps, which counts them
+      // the page of the place itself, whose letter is about the sidewalks around it, and the letter about the street that has the most of these ramps, or of these crossings without one, which counts them
       const letter = (o) => (o.page ? `<p><a href="./${esc(o.page)}">${T(said.page)}</a></p>` : '')
-        + (o.letter ? `<p><button class="write" data-id="${esc(o.letter[0])}">${T('near-ramps.write', { street: spell(o.letter[1]) })}</button></p>` : '');
+        + (o.letter ? `<p><button class="write" data-id="${esc(o.letter[0])}" data-part="${esc(o.letter[2] || '')}">${T(o.ramps ? 'near-ramps.write' : 'near-ramps.write_crossings', { street: spell(o.letter[1]) })}</button></p>` : '');
       function row(o, i) {
         const n = o.crossings, text = o.ramps ? T(o.ramps === 1 ? 'near-ramps.rated_one' : 'near-ramps.rated_ramps', { n: o.ramps }) : n ? T(n === 1 ? 'near-ramps.crossing' : 'near-ramps.crossings', { n }) + (o.blank ? T('near-ramps.of_them_blank', { n: o.blank }) : '') : '';
         return `<button class="go" data-i="${i}" aria-pressed="${o === chosen}"><b>${title(o)}</b><br><span class="s">${[T('near-ramps.street', { street: spell(o.street) }), text].filter(Boolean).join('. ')}</span></button>`
@@ -54,7 +54,7 @@ const NearRamps = (() => {
         const c = d.count[kind][part] || {}, all = Object.values(d.count[kind]), every = [...Object.keys(STATES), 'level', 'ramp'], bare = ['none', 'blank'], total = (of) => all.reduce((s, x) => s + sum(x, of), 0);
         const buttons = () => {
           for (const b of box.querySelectorAll('.go')) b.onclick = () => { choose(rows[b.dataset.i]); box.querySelector(`[data-i="${b.dataset.i}"]`).focus({ preventScroll: true }); };
-          for (const b of box.querySelectorAll('.write')) b.onclick = () => write(b.dataset.id);
+          for (const b of box.querySelectorAll('.write')) b.onclick = () => write(b.dataset.id, b.dataset.part || null);
           draw(rows);
         };
         if (['rated', 'unmarked'].some((s) => c[s])) {

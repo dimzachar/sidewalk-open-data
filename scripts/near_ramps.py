@@ -95,19 +95,22 @@ def _shape(g):
     """The grounds and the line NEAR m around them, where there are grounds."""
     return {'reach': _ring(g.buffer(NEAR).simplify(1)), 'outline': _ring(g)} if g.geom_type != 'Point' else {}
 
-def beside(ramps, g, streets, lines):
-    """[id, name] of the nearest stretch, beside one of these ramps, of the street that has the most of them, for the letter about that whole street. Only a stretch whose card has that letter ("doubt" in site/features.js):
-    one with a name, not on foot, with a narrow or unknown sidewalk or a mark on it. None where there is no such stretch."""
-    near, name = {s for x in ramps for s in x['stretches']}, {x['properties']['id']: x['properties']['street_name'] for x in streets}
-    n, best = Counter(street for x in ramps for street in {name[s] for s in x['stretches']}), None      # a ramp at a corner counts for both streets, and once for each
-    for i, x in enumerate(streets):
-        p = x['properties']
-        if p['id'] not in near or not p['street_name'] or p.get('survey_pedestrian_street') or p.get('road_class') in ('pedestrian', 'steps'): continue
-        sides = [p.get(f'survey_sidewalk_{d}_min_m') for d in ('left', 'right')]
-        if not (any(w is None or w <= 1.5 for w in sides) or p.get('survey_marks_left') or p.get('survey_marks_right')): continue
-        key = (-n[p['street_name']], g.distance(lines[i]), p['id'])
-        if best is None or key < best[0]: best = key, [p['id'], p['street_name']]
-    return best and best[1]
+def tight(c): return c == 'none' or not c.startswith(('>', '≥')) and float(c.lstrip('<≤').split('-')[-1]) <= 1.5
+
+def has_letter(p):
+    """Whether the card of a stretch surely has the letter to the municipality ("doubt" in site/features.js): one with a name, not on foot, with a narrow or unknown sidewalk or something marked in a wheelchair's way."""
+    if not p['street_name'] or p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): return False
+    sides = [(p.get(f'survey_sidewalk_{d}_min_m'), p.get(f'survey_sidewalk_{d}_class_m')) for d in ('left', 'right')]
+    return any(w <= 1.5 if w is not None else c is None or tight(c) for w, c in sides) or any(p.get(f'survey_{k}_{d}') not in (None, 'none') for k in ('marks', 'obstacles') for d in ('left', 'right'))
+
+def beside(records, g, streets, lines):
+    """[id, name, part of the town] of the nearest stretch, at one of these ramps or crossings, of the street that has the most of them, for the letter about that whole street. The street can lie
+    in the next part of the town. Only a stretch whose card has that letter. None where there is no such stretch."""
+    near = {s for x in records for s in x['stretches']}; own = [(i, x['properties']) for i, x in enumerate(streets) if x['properties']['id'] in near]
+    name = {p['id']: p['street_name'] for _, p in own}
+    n = Counter(street for x in records for street in {name[s] for s in x['stretches'] if s in name})      # one at a corner counts for both streets, and once for each
+    best = min(((-n[p['street_name']], g.distance(lines[i]), p['id'], p['street_name'], p.get('district')) for i, p in own if has_letter(p)), default=None, key=lambda x: x[:3])
+    return best and [*best[2:]]
 
 def find(places, streets, access, kinds=KINDS):
     """places, streets and access as in the data files. Returns the count of each state by part of the town, and every place without a recorded ramp or a level crossing."""
@@ -138,6 +141,7 @@ def find(places, streets, access, kinds=KINDS):
             reach = g.buffer(NEAR)
             listed.append({'kind': k, 'part': part, 'state': state, **o, 'street': streets[named[near_name.nearest(g)]]['properties']['street_name'],
                            'crossings': len(ramps), 'blank': ramps.count(None),
+                           'letter': beside([x for x in near if x['ramps'] == 'none' and x['place'] != 'footbridge'], g, streets, lines),      # the letter counts these crossings
                            'edge': reach.difference(surveyed).area > .05 * reach.area,      # part of what is near lies outside the survey
                            **_shape(g)})
     order = ('none', 'blank', 'no_crossing', 'rated')
@@ -149,12 +153,11 @@ def write(path, places, streets, access, text):
     with open(path, 'w', encoding='utf8') as f: json.dump({**find(places, streets, access), 'text': text}, f, ensure_ascii=False, separators=(',', ':'))
 
 def letters(data, out, town, file):
-    """Give each place listed for its rated ramps the address of its own page, with a picture and a letter, as "page", beside the letter about a street. /school and /stop must be written by now."""
+    """Give each listed place the address of its own page, with a picture and a letter, as "page", beside the letter about a street. /school and /stop must be written by now."""
     import build_stops      # it needs this file itself, through build_schools.py
     path = f'{out}/{file}-near-ramps.json'
     if not os.path.exists(path): return
     with open(path, encoding='utf8') as f: d = json.load(f)
-    if not any(o['state'] == 'rated' for o in d['places']): return
     def pages(kind):
         with open(f'{out}/{kind}/{town}.json', encoding='utf8') as f: return {tuple(p['at']) for p in json.load(f)['places'] if p['streets']}
     at = lambda o: tuple(round(v, 5) for v in reversed(o['xy'])); school, stop = pages('school'), pages('stop')

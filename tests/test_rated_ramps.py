@@ -53,7 +53,7 @@ def test_every_place_leads_to_a_letter():
     assert all(o['page'] in schools for o in LISTED['school']) and {o['page'] for o in LISTED['bus_stop'] if 'page' in o} <= stops and any('page' in o for o in LISTED['bus_stop'])
     beside = {s for x in RAMPS if x['properties']['rating'] == 'not_adequate' for s in x['properties']['stretches']}
     for o in LISTED['school'] + LISTED['bus_stop']:
-        i, name = o['letter']; assert i in beside and STREET[i]['street_name'] == name
+        i, name, _ = o['letter']; assert i in beside and STREET[i]['street_name'] == name
 
 # --- the page
 

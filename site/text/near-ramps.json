@@ -114,5 +114,9 @@
  "near-ramps.write": {
   "en": "Letter to the municipality about {street}, beside these ramps",
   "el": "Γράμμα στον δήμο για τον δρόμο {street}, δίπλα σε αυτές τις ράμπες"
+ },
+ "near-ramps.write_crossings": {
+  "en": "Letter to the municipality about {street}, where crossings here have no ramp",
+  "el": "Γράμμα στον δήμο για τον δρόμο {street}, όπου διαβάσεις εδώ δεν έχουν ράμπα"
  }
 }
