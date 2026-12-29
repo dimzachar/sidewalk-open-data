@@ -126,6 +126,7 @@ UNCLEAR_ROADS = {
         975834758-0 1337576186-0 1337576186-2 1337576186-3 1580193493-0'''.split(),
     'rethymno': '''26764444-1 34307597-5 39220474-0 39220864-5 41252832-0 42161272-0 98737713-0 113555379-6 276076690-0 349616261-1 519593127-0 589256171-0 589256174-0 589256177-0
         625649541-0 642894040-3 664164016-0 732132018-0 798353671-0 964369589-1 965764897-1'''.split(),
+    'mykonos': '''75612338-0'''.split(),
 }
 PLAN = 'https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf'
 MISSING, DOTS = ('none', (112, 33, 33)), (None, (172, 60, 62))         # how the thin lines come out there, and the dots of the walking route between them
@@ -217,7 +218,7 @@ TOWNS = {
         url='https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf', page=78, width=795, box=(25.28, 37.40, 25.48, 37.50),
         start=[[21.74819, -.00936], [-.01125, 21.69339], [612710.453, 4151465.48]], ground=False, kinds=('primary', 'secondary', 'tertiary'),
         colours=[('<5.5', (35, 115, 35)), ('<5.5', (110, 150, 105)), ('5.5-7.5', (165, 212, 130)), ('7.5-11', (238, 132, 30)), ('>11', (200, 28, 38))], pale=[('5.5-7.5', (196, 224, 172))],
-        within=28, end=1, share=.3, pool=60, block=160, reach=8, skip=[(620, 420, 795, 557), (20, 30, 50, 65)])]),
+        within=28, end=1, share=.3, pool=60, block=160, reach=8, skip=[(620, 420, 795, 557), (20, 30, 50, 65)], unclear=dict.fromkeys(UNCLEAR_ROADS['mykonos'], 0))]),
     'ilioupoli': dict(prefix='ili', date='2020-05', maps=[dict(
         url='https://drive.google.com/uc?export=download&id=1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs', page=5, width=516, box=(23.73, 37.912, 23.79, 37.955), ground=False,
         start=[[5.36085, .00055], [-.00016, 5.35212], [476964.317, 4200033.056]],
