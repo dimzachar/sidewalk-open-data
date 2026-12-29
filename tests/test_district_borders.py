@@ -3,7 +3,7 @@ The letter about such a street is tested in test_ramps_in_letters.py."""
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-from conftest import details
+from conftest import details, street_of
 from find_work import divided
 from test_map import ready
 
@@ -42,3 +42,17 @@ def test_the_middle_of_a_road_between_two_districts_is_no_unread_sidewalk(visit)
     x, side = next((x, s) for on in by.values() for x in on for s in ('left', 'right') if between(x, s) and x['properties']['length_m'] > 60); p = x['properties']; (a, b), (c, d) = line(x)[0], line(x)[-1]
     page = visit(town=f"athens-{p['district']}/{p['id']}/{(b + d) / 2:.5f},{(a + c) / 2:.5f}"); ready(page); page.locator('#card h3').wait_for(); details(page); page.click('#feature-street-whole-street > summary')
     row = page.locator('#feature-street-whole-street .rk[aria-current=true]'); row.wait_for(); assert 'middle of the divided road' in row.inner_text() and not page.problems
+
+def test_a_wider_sidewalk_in_the_next_district_is_named_and_opens_there(visit):
+    """For 336 stretches the next district has a better answer than the open one."""
+    from test_wider_nearby import BOX, expected
+    homes = defaultdict(set)
+    for x in STREETS: homes[x['properties']['street_name']].add(x['properties']['district'])
+    i, name = next((i, n) for i, w in expected('athens', '3').items() if isinstance(w, dict) and len(w) == 1 for n in w if '3' not in homes[n] and len(homes[n]) == 1)
+    lon, lat = next(x['geometry']['coordinates'][0] for x in STREETS if x['properties']['id'] == i)
+    page = visit(town=f'athens-3/{i}/{lat},{lon}'); ready(page); page.click(f'{BOX} summary'); row = page.locator(f'{BOX} .rk').first; row.wait_for()
+    assert street_of(row) == name and 'Only streets in the district' not in page.inner_text(BOX) and page.locator('path.find-band').count(); row.click()
+    page.wait_for_function("n => { const h = document.querySelector('#card h3'); return (h.querySelector('[title]')?.title || h.textContent) === n; }", arg=name)
+    assert page.input_value('#part') == next(iter(homes[name])) and not page.problems
+    # without the file it says what it looked at
+    page = visit(town=f'athens-3/{i}/{lat},{lon}', block='-wide.json'); ready(page); page.click(f'{BOX} summary'); page.locator(BOX, has_text='Only streets in the district').wait_for()

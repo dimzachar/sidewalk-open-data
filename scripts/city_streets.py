@@ -9,10 +9,12 @@ divided road that faces the other carriageway is neither missing nor unread. tes
 """
 from collections import defaultdict
 import math
+from shapely import STRtree
 from shapely.geometry import LineString
 from find_work import divided
 
 GAP = 300       # metres between two pieces of one street
+FAR = 510       # metres: the 500 of wider-nearby.js, and some more because the page measures from the latitude of each street
 SIDES = ('left', 'right')
 least = lambda c: -1 if c == 'none' else 0 if c[0] in '<≤' else float(c.strip('>≥').split('-')[0]) + (.01 if c[0] == '>' else 0)
 
@@ -59,3 +61,12 @@ def road_middle(features):
             found = [s for s in SIDES if p[f'survey_sidewalk_{s}_class_m'] in (None, '', 'none') and divided(line, s, away)] if away else []
             if found: out[p['id']] = found[0] if len(found) == 1 else 'both'
     return out
+
+def wide_beside(features, part):
+    """The streets of the other districts that "A wider sidewalk close by" (site/features/wider-nearby.js) may name under a street of this one: with a name, a sidewalk of at least
+    1.5 m or for pedestrians only, and at most FAR metres from a street of this district that has a narrow or missing sidewalk. The page then decides by its own rules."""
+    foot = lambda p: p['survey_pedestrian_street'] or p['road_class'] == 'pedestrian'; steps = lambda p: p['survey_steps'] or p['road_class'] == 'steps'
+    read = lambda p: [c for s in SIDES if (c := p[f'survey_sidewalk_{s}_class_m'])]; wide = lambda c: least(c) >= 1.5
+    k = math.cos(math.radians(features[0]['geometry']['coordinates'][0][1])) * 111320; flat = lambda f: LineString([(x * k, y * 110950) for x, y in f['geometry']['coordinates']])
+    near = STRtree([flat(f) for f in features if (p := f['properties'])['district'] == part and p['street_name'] and not foot(p) and not steps(p) and not any(map(wide, read(p))) and read(p)])
+    return [f for f in features if (p := f['properties'])['district'] != part and p['street_name'] and not steps(p) and (foot(p) or any(map(wide, read(p)))) and len(near.query(flat(f), 'dwithin', FAR))]

@@ -29,10 +29,11 @@ def expected(town, district=None):
     t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; all, out = [], {}
     for f in load(t.get('file', 'segments') + '.geojson')['features']:
         p = f['properties']; name = p.get('street_name') or names.get(p['id'])
-        if name and p['settlement'] == town and district in (None, p.get('district')): all.append((p, name, f['geometry']['coordinates']))
+        if name and p['settlement'] == town: all.append((p, name, f['geometry']['coordinates']))
     good = [(name, line) for p, name, line in all if not steps(p) and (foot(p) or any(map(wide, widths(p))))]
     k0 = math.cos(math.radians(all[0][2][0][1])) * 111320; tree = STRtree([LineString([(x * k0, y * 110950) for x, y in line]) for _, line in good])
     for p, name, line in all:
+        if district not in (None, p.get('district')): continue      # the wide streets may be in any district
         if steps(p) or foot(p) or not any(c and tight(c) for c in widths(p)): continue
         if any(map(wide, widths(p))): out[p['id']] = 'here'; continue
         k = math.cos(math.radians(line[0][1])) * 111320; flat = lambda l: [(x * k, y * 110950) for x, y in l]; own = flat(line)
@@ -61,12 +62,12 @@ EVERY = '''async ([file, part]) => {
   if (window.names) for (const p of rows) p.street_name = names[p.id];
   for (const p of rows) {
     if (!p.street_name || tools.onFoot(p) || ['pedestrian', 'steps'].includes(p.road_class) || !(tools.sides(p).some(c => c && tight(c)) || p.survey_sidewalk_narrower_m < 1.5)) continue;
-    const box = document.createElement('div'); marks.clearLayers(); feature.street(box, { ...tools, spell: n => n.replace('&', '&amp;'), town, part, rows, street: p, marks });
-    out[p.id] = { say: box.querySelector('p').textContent, text: box.textContent, rows: [...box.querySelectorAll('.rk')].map(r => [r.querySelector('b').textContent, r.lastElementChild.textContent]) };
+    const box = document.createElement('div'); marks.clearLayers(); document.body.append(box); await feature.street(box, { ...tools, spell: n => n.replace('&', '&amp;'), town, part, rows, street: p, marks });
+    box.remove(); out[p.id] = { say: box.querySelector('p').textContent, text: box.textContent, rows: [...box.querySelectorAll('.rk')].map(r => [r.querySelector('b').textContent, r.lastElementChild.textContent]) };
   }
   return out; }'''
 
-@pytest.mark.parametrize('town, district', [('agios-nikolaos', None), ('athens', '5'), ('larissa', None), ('thessaloniki', None), ('lamia', None), ('chalandri', None), ('piraeus', None)])
+@pytest.mark.parametrize('town, district', [('agios-nikolaos', None), ('athens', '3'), ('athens', '5'), ('larissa', None), ('thessaloniki', None), ('lamia', None), ('chalandri', None), ('piraeus', None)])
 def test_it_names_the_streets_that_the_data_gives(visit, town, district):
     page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))

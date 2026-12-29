@@ -3,6 +3,8 @@
    - A street runs along it when its wide pieces, at most NEAR metres away and at most TURN degrees off, lie beside at least half of the stretch.
    - A class counts only when all of it is 1.5 m or wider. Athens' "1.0-2.0" does not. Unknown is never wide, and one wide side is enough.
    - Where no street runs along it, the nearest wide one in any direction is named, up to FAR metres away.
+   - Athens is open one district at a time. The wide streets of the other districts near its edge come from a file of their own (wide_beside() in scripts/city_streets.py).
+     When that does not load, the text says that only the open district was looked at.
    - Distances are straight lines between the middles of the streets. Nothing here says that a street can be reached, or that it is easy to pass.
    tests/test_wider_nearby.py works the same out again from the data. */
 import { inClass } from './whole-street.js';
@@ -12,6 +14,7 @@ const from = c => (/^[\d>≥]/.test(c) ? parseFloat(c.replace(/^[>≥]/, '')) : 
 const wide = c => !!c && from(c) >= LIMIT;
 const TO = { north: 'wider-nearby.to.north', 'north-east': 'wider-nearby.to.north-east', east: 'wider-nearby.to.east', 'south-east': 'wider-nearby.to.south-east', south: 'wider-nearby.to.south', 'south-west': 'wider-nearby.to.south-west', west: 'wider-nearby.to.west', 'north-west': 'wider-nearby.to.north-west' };
 const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const beside = {}; // by district
 let shaded, weight;
 
 function toLine(p, a, b) {
@@ -70,16 +73,26 @@ function find(p, rows, tools) {
 }
 
 export default {
-  street(box, app) {
-    const { street: p, part, rows, open, map, marks, thick, T, num, spell, nice } = app;
+  async street(box, app) {
+    const { street: p, part, get, fault, open, map, marks, thick, T, num, spell, nice } = app;
     const here = good(p, app);
     if (here) { box.innerHTML = `<p>${T('wider-nearby.here')}</p>`; return; }
+    let rows = app.rows, only = part;
+    if (part) {
+      box.innerHTML = `<div>${T('loading')}</div>`;
+      try {
+        // a street of another district is opened as one of the lists for the whole town is: far
+        beside[part] ||= Data.unpack(await get(`${TOWNS[p.settlement].file}-${part}-wide.json`)).map(o => Object.assign(o, { far: true }));
+        rows = [...rows, ...beside[part]]; only = null;
+      } catch (e) { fault(e, 'the wide streets of the next districts'); }
+      if (!box.isConnected) return; // another street was chosen meanwhile
+    }
     const { along, nearest } = find(p, rows, app), shown = along.length ? along : nearest ? [nearest] : [];
     const has = o => (o === 'foot' ? T('wider-nearby.foot') : o.map(([side, c]) => `${side ? T('walk.'+side) : T('wider-nearby.one')}: ${nice(c)}`).join('<br>'));
     const where = o => (o.left === undefined ? '' : `${T(TO[o.left ? p.left_side_is : p.right_side_is])}<br>`);
     const row = (o, i) => `<button class="go rk"><span>${i + 1}</span><span><b>${spell(o.p.street_name)}</b><br>${where(o)}${has(o.has)}</span><span>${o.off < 1 ? T('wider-nearby.touches') : T('m', { w: num(Math.round(o.off)) })}</span></button>`;
     box.innerHTML = `<p>${along.length ? T('wider-nearby.along') : nearest ? T('wider-nearby.nearest') : T('wider-nearby.nothing')}</p>` + shown.map(row).join('')
-      + [T('wider-nearby.method'), part && T('wider-nearby.district')].filter(Boolean).map(t => `<p class="s" style="margin-top:8px">${t}</p>`).join('');
+      + [T('wider-nearby.method'), only && T('wider-nearby.district')].filter(Boolean).map(t => `<p class="s" style="margin-top:8px">${t}</p>`).join('');
     box.querySelectorAll('.rk').forEach((b, i) => (b.onclick = () => open(shown[i].p, 2)));
 
     if (!map.getPane('wider-nearby')) {
