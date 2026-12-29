@@ -79,10 +79,10 @@
  },
  "letter": {"email": "egaleo@egaleo.gr", "page": "https://www.aigaleo.gr/", "seen": "2026-12-28"},
  "access_plan": {
-  "approved": false,
-  "en": "The municipality has published a presentation of its accessibility plan, dated April 2024.",
-  "el": "Ο δήμος έχει δημοσιεύσει παρουσίαση του Σχεδίου Αστικής Προσβασιμότητάς του, με ημερομηνία Απρίλιο του 2024.",
-  "url": "https://www.aigaleo.gr/wp-content/uploads/2024/04/ΣΧΕΔΙΟ-ΑΣΤΙΚΗΣ-ΠΡΟΣΒΑΣΙΜΟΤΗΤΑΣ_ΑΙΓΑΛΕΩ.pdf",
+  "approved": true,
+  "en": "The Municipal Committee approved the accessibility plan with decision 205/2024.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή με την απόφαση 205/2024.",
+  "url": "https://www.aigaleo.gr/2024/06/27/oloklirosi-tou-schediou-astikis-prosvasimotitas-dimou-aigaleo/",
   "seen": "2026-12-29"
  }
 }

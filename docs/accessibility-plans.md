@@ -15,3 +15,19 @@ The question names neither the class of a municipality nor a delay. No source he
 `access_plan` in `data/towns/<town>.json` has one sentence, its address and the day it was read. `approved` is true only where a source says that a body of the municipality approved the plan. Then the question asks what was done since, and where the plan can be read, unless `online` says that it stands at the address. Where a plan is known but no approval was found, it asks whether it was approved. Where nothing is known, it asks whether there is one.
 
 For Edessa and Veria only the title of the municipality's own page could be read. Lemnos and Kallithea have no entry: notes from earlier searches speak of a plan there, and no page that says so could be opened.
+
+## Do the finished plans hold sidewalk widths? (read 29 December 2026)
+
+Eleven towns without sidewalk widths here have a finished plan. None of the files that could be opened gives a width of a sidewalk. Where a plan recorded widths, they are in its first volume (Π1), and no town of the eleven has it online at an address that could be read.
+
+| Town | What is online | Sidewalk widths |
+| --- | --- | --- |
+| Xanthi | maps of the proposed works by side, for consultation in December 2024: 17 stretches of new sidewalk (3.1 km), 34.2 km to improve, 3.8 km that need nothing, 658 new ramps | recorded, says the [leaflet](https://drive.google.com/file/d/13Vioi-Py-0z2Z5wINN1P9SVkj19bJK5D/view), not published |
+| Kilkis | a [press release](https://www.e-kilkis.gr/index.php/oloklirothike-to-schedio-astikis-prosvasimotitas-s-a-p-tou-dimou-kilkis/): technical data for both sides of each street of the network, shapefiles of the proposals | not published |
+| Peristeri | a map that scores 1,312 stretches by side from 0 to 1. Its title is "Proposals" and its file is called "new score", so it is taken here for the state after the works | none |
+| Egaleo | [slides](https://www.aigaleo.gr/2024/04/03/schedio-astikis-prosvasimotitas-dimou-aigaleo-s-a-p/) of April 2024 with maps of ramps, guide paths and proposed works | none |
+| Agia Paraskevi | the press release of the approval. Slides of the mobility plan (31 March 2022, page 22) say that sidewalks are inadequate in several parts of the main network and in the local one, and often have obstacles | none |
+| Syros, Agrinio, Tripoli, Zakynthos | notices or news reports of the completion | no volume found |
+| Kalamata, Mytilene | the municipality's page refuses programs, so it was left alone, copies elsewhere too | not read |
+
+Terms: Xanthi's site is under CC BY-ND 4.0 and Agia Paraskevi's under CC BY-SA 3.0. Egaleo's and Syros' allow personal use only. None were found for Peristeri and Kilkis.

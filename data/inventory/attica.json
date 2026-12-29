@@ -597,7 +597,8 @@
    }
   ],
   "looked_at": [
-   "charging plan Π1α on www.aigaleo.gr, read as text: lanes of main roads, no widths"
+   "charging plan Π1α on www.aigaleo.gr, read as text: lanes of main roads, no widths",
+   "accessibility plan, read 2026-12-29: slides of April 2024, https://www.aigaleo.gr/2024/04/03/schedio-astikis-prosvasimotitas-dimou-aigaleo-s-a-p/, with maps of ramps and of proposed works, no widths. The site's terms allow personal use only"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -625,7 +626,8 @@
    }
   ],
   "looked_at": [
-   "search: Δήμος Αγίας Παρασκευής ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf"
+   "search: Δήμος Αγίας Παρασκευής ΣΒΑΚ ΣΑΠ παραδοτέο υφιστάμενη κατάσταση πλάτος πεζοδρομίων pdf",
+   "accessibility plan, read 2026-12-29: only the press release of its approval is published. Slides of the mobility plan, March 2022, linked on the town's page: general remarks on sidewalks, no width per street"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -1053,7 +1055,8 @@
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
    "https://www.peristeri.gr/media/2025/02/Π13_Τελική-έκδοση-SBAK.pdf (read as text: no widths)",
-   "mobility plan progress report, December 2025, read as text: no widths"
+   "mobility plan progress report, December 2025, read as text: no widths",
+   "accessibility plan, read 2026-12-29: a public map linked from https://www.peristeri.gr/26077/ scores 1,312 sidewalk stretches by side. Its title is 'Proposals' and it holds no widths"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
