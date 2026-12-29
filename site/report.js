@@ -4,6 +4,7 @@
      "Fix first", the gaps are those of features/short-gaps.js, the unread streets those of unread.js, and the schools and health services come from the pages
      /schools and /health (scripts/build_report.py), the presses on "I can't pass here" from cant-pass.js, and the question for the council from scripts/build_question.py. tests/test_report.py compares them.
    - A section that the town has no data for is left out. A town with planned widths only gets its plan, called that, and never a list of what to fix.
+   - Under the streets to look at first it says how many ramps are missing, in poor condition or rated not adequate there, for all of them together (ramps).
    - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
    - Everything is black, white and grey, and is also said in words, because most councils print without colour.
    - The QR code leads to the site's address in data/site.json, not to the one in the address bar, because paper stays. */
@@ -29,7 +30,7 @@ const Report = (() => {
 #paper .s a::after{font-size:7.5pt}}`;
 
   /** Where the list names what is in a wheelchair's way, the lines stand a little closer. So no list gets shorter for it, and the report still fits on four pages. */
-  const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.33}#paper section{margin-top:4mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.25}#paper p{margin-bottom:1.4mm}#paper-question .un{font-size:9pt}#paper-question .un>div{grid-template-columns:3fr 2fr}}`;
+  const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.33}#paper section{margin-top:4mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.25}#paper p{margin-bottom:1.4mm}#paper-question .un{font-size:9pt}#paper-question .un>div{grid-template-columns:4fr 3fr}}`;
 
   /** The address of the town, or of its open district, in the language of the report. */
   const target = ({ site, area, part, lang }) => {
@@ -120,9 +121,20 @@ const Report = (() => {
     return m ? T('council.way', { n: Math.round(m), kinds: all.slice(0, 2).map(k => T(`way.${k}.${area}`)).join(', ') + (all[2] ? ` +${all.length - 2}` : '') }) : '';
   }
 
-  function first(t) {
+  /** What the source records of the ramps on these stretches, counted and worded as in the letter about a street (features/ask-town.js), for all of them together. Nothing where they do not load. */
+  async function ramps(t, on) {
+    const { T, area, part, get } = t, { access, surveyed } = t.on; if (!access) return '';
+    try {
+      const letters = await t.use('ask-town'), records = await letters.recorded(get, area, part);
+      const { none, one, bad, poor, here, built } = letters.sorted(new Set(on.map(p => p.id)), records);
+      const all = [['ask-town.ramps_none', none, here], ['ask-town.ramps_one', one, here], ['ask-town.ramps_poor', poor, built]].filter(x => x[1].length).map(([key, n, of]) => T(key, { n: n.length, all: of.length })).join(', ');
+      return bad.length ? T('council.ramps_rated', { bad: bad.length, all: here.length }) : all ? T('council.ramps', { year: surveyed, all }) : '';
+    } catch { return ''; }
+  }
+
+  async function first(t) {
     const { T, num, spell } = t, { R, out } = t.order(t.rows, new Set()), top = R.filter(x => x.s > 0).slice(0, firsts(t)); if (!top.length) return null;
-    const km = f => num(metres(t.rows.filter(f)) / 1000, 1), { points } = t;
+    const km = f => num(metres(t.rows.filter(f)) / 1000, 1), { points } = t, slopes = await ramps(t, top.flatMap(x => x.r));
     const notes = t.about ? Priority.notes(t.about, t.classes, { ...t, part: t.part }) : `<p class="s">${T('fix.method')}</p>`;
     return {
       spots: top.map(x => x.r.slice().sort((a, b) => points(b) - points(a) || b.length_m - a.length_m)),
@@ -130,7 +142,7 @@ const Report = (() => {
         + table([['', 'i'], [T('council.street')], [T('council.why')], [T('council.points'), 'n']], top.map((x, i) => {
           const [what, near] = t.because(x, new Set()), way = inWay(t, x.r);
           return [i + 1, `<b>${spell(x.n)}</b>`, `${upper(what)}.${near ? ` ${upper(near)}.` : ''}<br><span class="s">${T('rank.judged', { n: Math.round(x.l), all: Math.round(x.all) })}</span>${way && ` <span class="s hinder">${way}</span>`}`, num(x.s, 1)];
-        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${self.Spots ? T('council.spots_note') : T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
+        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${self.Spots ? T('council.spots_note') : T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + (slopes && `<p class="s slopes">${slopes}</p>`) + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
     };
   }
 
@@ -177,8 +189,8 @@ const Report = (() => {
   /** The question of the whole town, also in the report of a district, because there is one council. scripts/build_question.py makes it. */
   async function question(t) {
     const text = (await t.get(`${t.area}-question.json`))[t.lang]; if (!text) return '';
-    const all = text.map(x => `<p>${t.esc(x)}</p>`), [subject, headline, streets] = all, [ask, , sign] = all.slice(-3), marked = all.slice(3, -3).join(''); // the sources are at the end of the report
-    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><p class="s">${t.T('council.question_law')}</p><div class="un">${subject}${headline}<div><div>${streets}${marked}</div><div>${ask}${sign}</div></div></div></section>`;
+    const all = text.map(x => `<p>${t.esc(x)}</p>`), [subject, headline, streets] = all, [ask, , sign] = all.slice(-3), found = all.slice(3, -3), ramps = t.on.access && found.length > 1 ? found.pop() : ''; // the sources are at the end of the report. The ramps stand in the second column, where there is room
+    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><p class="s">${t.T('council.question_law')}</p><div class="un">${subject}${headline}<div><div>${streets}${found.join('')}</div><div>${ramps}${ask}${sign}</div></div></div></section>`;
   }
 
   async function pages(t) {
@@ -187,7 +199,7 @@ const Report = (() => {
       : Brief.parts({ ...t, headline: said ? null : n => t.whole[t.lang].replace('{n}', n) }, t.rows.filter(t.walked));
     const { ink, keys } = inks(t), link = target(t);
     const [pressed, asked] = await Promise.all([CantPass.paper(area, t.rows, { ...t, table }), question(t)]);
-    const short = { ...t, full: Boolean(pressed && asked) }, top = walk ? first(short) : null, picture = map(t, ink, top?.spots || []);
+    const short = { ...t, full: Boolean(pressed && asked) }, top = walk ? await first(short) : null, picture = map(t, ink, top?.spots || []);
     const [plan, gap, near, unknown, qr] = await Promise.all([planned(t), walk ? gaps(short) : '', beside(short), unread(short), code(link)]);
     const headline = said || /<b>(.*?)\.?<\/b>/.exec(words.figures)[1], day = new Date().toLocaleDateString(t.lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     // the headline is the first figure, so its sentence is not repeated in the list. Its basis is

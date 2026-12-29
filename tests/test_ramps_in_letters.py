@@ -138,3 +138,10 @@ def test_the_longest_letters_are_short_enough_and_give_the_sum(visit, kind):
             rows = len(re.findall(rf"^- .* \(\d+ {'μ' if lang == 'el' else 'm'}\.?\): ", text.split('Walkable')[0], re.M)); assert 3 <= rows < len(x['streets']) and T('school.worst', lang, n=rows) in text
             some = [n for n in x['slopes'] if n[0] < rows]; none, one, every, poor, ramps = (sum(n[k] for n in some) for k in (1, 2, 3, 6, 7))
             for key, n, of in (('ramps_none', none, every), ('ramps_one', one, every), ('ramps_poor', poor, ramps)): assert (f"- {T(f'school.{key}', lang, n=n, all=of)}\n" in text) == bool(n)
+
+def test_a_street_at_the_border_of_two_districts_keeps_the_crossings_that_the_other_counts(visit):
+    """The survey counts a crossing to one district, and the street that it crosses can lie in another."""
+    away = lambda p: sum(bool(told(x)) and x['properties']['district'] != p['district'] for x in BY['athens'][p['id']])
+    border = lambda p: p['street_name'] in ONCE and walked(p) and away(p) and count('athens', p)['none'] and p['survey_obstacles_left'] not in (None, 'none')
+    p = next(x['properties'] for x in STREETS['athens'] if border(x['properties'])); page = visit(town=f"athens-{p['district']}"); ready(page, False); p = stretch(page, p['district'], lambda x: x['id'] == p['id']); n = count('athens', p)
+    assert '- ' + T('ask-town.ramps_none', n=n['none'], all=sum(n.values())) in letter(page) and not page.problems
