@@ -10,6 +10,7 @@ from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
+OWN = town_files.findings(ROOT / 'data')['athens']['url']      # the address of what the municipality itself finds, beside that of the survey
 FEATURES = json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']
 ROWS = [f['properties'] for f in FEATURES]
 KINDS = ('poles', 'damage', 'trees', 'levels', 'buildings', 'private', 'utility_boxes', 'stalls', 'stops', 'kiosks', 'tables', 'benches')

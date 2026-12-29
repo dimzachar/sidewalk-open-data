@@ -2,7 +2,7 @@
 import json, re
 from collections import defaultdict
 import in_the_way, pytest
-from test_in_the_way import ONCE, ROOT, ROWS, SIDES, TEXT, is_poor, kinds, letter, stretch, told
+from test_in_the_way import ONCE, OWN, ROOT, ROWS, SIDES, TEXT, is_poor, kinds, letter, stretch, told
 from test_map import ready
 from test_report import report, section, streets, text
 
@@ -38,7 +38,7 @@ def test_the_letter_about_a_street_says_it_once(visit, damage):
 def test_wide_sidewalks_with_nothing_but_a_poor_rating_get_a_letter(visit):
     fits = lambda p: p['street_name'] in ONCE and driven(p) and any(is_poor(p, d) for d in SIDES) and all(p[f'survey_sidewalk_{d}_class_m'] in ('>2.0', '1.0-2.0') and not told(p, d) and state(p, d) in RATED for d in SIDES)
     p = next(p for p in ROWS if fits(p)); page = visit(town=f"athens-{p['district']}"); ready(page, False); stretch(page, p['district'], fits); said = letter(page); poor, all_ = metres(both([p]))
-    assert T('ask-town.poor', year='2022', source='§', n=round(poor), all=round(all_)).split('§)')[1] in said and 'τι δυσκολεύει' not in said and TEXT['ask-town.ask_state']['el'] in said and said.count('https://walkable') == 1 and not page.problems
+    assert T('ask-town.poor', year='2022', source='§', n=round(poor), all=round(all_)).split('§)')[1] in said and 'τι δυσκολεύει' not in said and TEXT['ask-town.ask_state']['el'] in said and said.replace(OWN, '').count('https://walkable') == 1 and not page.problems
 
 def test_a_street_that_is_not_poor_says_nothing_of_it(visit):
     fits = lambda p: p['street_name'] in ONCE and driven(p) and p['survey_sidewalk_left_class_m'] == '<1.0' and all(state(p, d) in ('fair', 'good') for d in SIDES)
