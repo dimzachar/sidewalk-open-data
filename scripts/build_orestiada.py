@@ -46,6 +46,11 @@ def noted(fields):
     word = lambda said, words: None if not said else words[said if said in words else said.translate(LATIN)]
     return {column: word(fields[start], words) for start, (column, words) in BESIDE.items()}
 
+def tally(found):
+    """"found" in the map of data/towns/orestiada.json: of the sidewalks that are there, how many have what."""
+    there = [(c, more) for c, _, more in found if c != 'none']; wide = [more for c, more in there if c == '>2.05']; n = lambda some, k, v: sum(more[k] == v for more in some); every = [more for _, more in there]
+    return {'sidewalks': len(there), 'poor': n(every, 'condition', 'poor'), 'no_ramps': n(every, 'ramps', 'none'), 'ramps_off': n(every, 'ramps', 'not_to_standard'), 'wide': len(wide), 'no_path': n(wide, 'guide_path', 'none')}
+
 def along(line, ux, uy):
     (x1, y1), (x2, y2) = line.coords[0], line.coords[-1]
     return abs((x2 - x1) * ux + (y2 - y1) * uy) >= math.cos(math.radians(ml.PARALLEL)) * math.hypot(x2 - x1, y2 - y1)
@@ -77,7 +82,7 @@ def settle(classes):
     return name if most >= AGREE * sum(n.values()) else None
 
 def main(cache, data):
-    folder = f'{cache}/{TOWN}'; found = survey(folder); walks = [l for _, l, _ in found]; tree = STRtree(walks)
+    folder = f'{cache}/{TOWN}'; found = survey(folder); print('found:', tally(found)); walks = [l for _, l, _ in found]; tree = STRtree(walks)
     S = ml.osm_streets(folder, BOX); streets = [s[4] for s in S]; network = STRtree(streets); rows, used = [], set()
     for me, (way, tags, edited, count, line) in enumerate(S):
         met = beside(line, me, streets, network, walks, tree); got = {s: settle([None if i is None else found[i][0] for i in met[s]]) for s in met}

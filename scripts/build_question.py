@@ -6,6 +6,7 @@ surveyed widths, and only towns that have such a list. A town without a list who
 wider sidewalks has a question about that instead, from scripts/build_promised.py. A town with neither, whose own plan finds something about its sidewalks (docs/findings.md), has a short question
 about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring(). A town with widths and none of these has one about its accessibility plan alone: about_plan_only().
 What is known of that plan stands in the other questions too, as one line with the question about it: about_plan(). Lamia's speaks of its plan already.
+A town with widths and no list whose survey also rated whole sidewalks ("found" in the map of its file, Orestiada) has one about what that found: about_survey().
 Any other town has an empty file, {}, and the page shows no question there.
 
 It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
@@ -96,6 +97,17 @@ def about_plan_only(texts, town, t):
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.law'), known[lang]]),
                      '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate((asked(known), 'measure.next'), 1))]),
                      '\n'.join([W('measure.sources', url=DEADLINE), W('measure.plan_source', url=known['url'])]), W('sign')]
+    return out
+
+def about_survey(texts, town, t, told, about):
+    """{el, en} for a town without a list whose survey counted, beside the widths, the sidewalks with poor paving, without ramps and without a guide path. told: what the town's picture says. about: its entry in the open dataset, for the credit. {} without such counts."""
+    if 'found' not in t['map']: return {}
+    out = {}
+    for lang in ('el', 'en'):
+        W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t)
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([f"{told[lang]['say'].rstrip('.')}.", W('survey', **t['map']['found'])]),
+                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('survey_since', 'survey_plan')), *(line or [W('measure.approved')])], 1))]),
+                     '\n'.join([W('sources', note=f"{told[lang]['note']} {about['credit'][lang].rstrip('.')}."), t['sources'][t['map']['source']]['url'], *address, W('left_map', url=f'{SITE}/{town}')]), W('sign')]
     return out
 
 DEADLINE = 'https://prasinotameio.gr/paratasi-prothesmias-tis-drasis-schedia-astikis-prosvasimotitas-s-a-p-eos-31-dekemvriou-2025/'      # who says the date (docs/accessibility-plans.md)

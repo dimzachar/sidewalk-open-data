@@ -8,6 +8,7 @@ from shapely.strtree import STRtree
 from conftest import choose, details, unfold
 from test_ask_town import BOX
 from test_map import colours, english, ready
+from test_report import flat, report
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -142,3 +143,27 @@ def test_a_street_in_good_order_that_only_lacks_proper_ramps_is_not_called_worn(
     page = visit(town='orestiada'); ready(page, False); opened(page, fine); text, _ = letter(page)
     assert TEXT['state.ramps_not_to_standard']['el'] in text and TEXT['ask-town.ask_state']['el'] not in text and not page.problems
     assert TEXT['ask-town.ask_ramps']['el'] in text or TEXT['ask-town.ask_both']['el'] in text
+
+# --- the report and the question for the council
+
+def test_the_counts_are_of_sidewalks_that_are_there_and_agree_with_the_map():
+    said = lambda paving, ramps, path: {'condition': paving, 'ramps': ramps, 'guide_path': path}
+    lines = [('none', None, said('poor', 'none', 'none')), ('>2.05', None, said('poor', 'not_to_standard', 'none')), ('<1.0', None, said('good', 'none', 'none'))]
+    assert build.tally(lines) == {'sidewalks': 2, 'poor': 1, 'no_ramps': 1, 'ramps_off': 1, 'wide': 1, 'no_path': 1}
+    n = TOWN['map']['found']; km = lambda wanted: sum(p['length_m'] for p in ROWS for d in ('left', 'right') if p[f'survey_sidewalk_{d}_class_m'] not in (None, 'none') and wanted(p, d)); every = km(lambda p, d: True)
+    for k, column, word in (('poor', 'condition', 'poor'), ('no_ramps', 'ramps', 'none'), ('ramps_off', 'ramps', 'not_to_standard')): assert abs(n[k] / n['sidewalks'] - km(lambda p, d: of(p, d, column) == word) / every) < .06, k      # sidewalks here, metres there
+    wide = lambda p, d: of(p, d, 'class_m') == '>2.05'; assert abs(n['no_path'] / n['wide'] - km(lambda p, d: wide(p, d) and of(p, d, 'guide_path') == 'none') / km(wide)) < .06
+
+def filled(key, lang): return re.sub(r'\{(\w+)\}', lambda m: str(TOWN['map']['found'][m[1]]), TEXT[key][lang])
+
+def test_the_question_gives_the_counts_and_asks_for_repairs():
+    asked = json.loads((ROOT / '_site/orestiada-question.json').read_text(encoding='utf8'))
+    for lang in ('el', 'en'):
+        subject, says, ask, sources, sign = asked[lang]; assert says.split('\n')[1] == filled('question.text.survey', lang) and '2023' in says and '160' in says
+        assert [x[3:] for x in ask.split('\n')[1:]] == [*(TEXT[f'question.text.{k}'][lang] for k in ('survey_since', 'survey_plan')), f"{TOWN['access_plan'][lang]} {TEXT['question.text.measure.approved'][lang]}"] and build.MAP in sources and not re.search(r'[{}]|None|\.\.', '\n'.join(asked[lang]))
+
+@pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
+def test_the_report_has_the_counts_and_fits_on_four_pages(visit, lang, locale):
+    page = visit(town='orestiada', locale=locale); assert len(report(page)) <= 4
+    said = page.locator('#paper li.survey').text_content(); assert flat(said) == flat(filled('council.survey', lang) + filled('council.survey_basis', lang))
+    assert filled('question.text.survey', lang)[:60] in flat(page.locator('#paper-question').text_content()) and not page.problems
