@@ -370,7 +370,8 @@
    "Other road layers of gis.kalamata.gr (roa_lin_roads_messinia, roa_lin_odiko_diktyo_dmeo, roa_lin_gps_vasiko_odiko_diktyo): no width fields",
    "www.kalamata.gr answers 403 (accessibility plan deliverables 1 and 2)",
    "Parking study, deliverable 1 (December 2023): no widths",
-   "Traffic study of 2025-26: news reports only"
+   "Traffic study of 2025-26: news reports only",
+   "accessibility plan, 2026-12-29: www.kalamata.gr still answers 403, so it was left alone, copies elsewhere too"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
@@ -647,7 +648,8 @@
   "looked_at": [
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town",
    "syros.getmap.gr: no width fields filled in; no mobility plan with widths found",
-   "syros:tsp_lin_p1_rymotomiko_final_rymotomia, 279 street lines: nothing says whether that plan is in force"
+   "syros:tsp_lin_p1_rymotomiko_final_rymotomia, 279 street lines: nothing says whether that plan is in force",
+   "accessibility plan, 2026-12-29: the notices of its completion and approval link no volume of the plan. The robots rules close the folder with the site's files, so the decision was not opened"
   ],
   "needs_host": [],
   "checked_on": "2026-12-26"
