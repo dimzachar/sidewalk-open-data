@@ -27,7 +27,7 @@ def side(p, s):
     return None if w is None else in_class(w)
 
 def expected(town, district=None):
-    """For each stretch of a named street: (metres of its street, its narrowest class or None, metres with that class, metres with an unread side, whether the name is elsewhere too)."""
+    """For each stretch of a named street: (metres of its street, its narrowest class or None, metres with that class, metres with an unread side, whether the name is elsewhere too, metres for pedestrians only)."""
     t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; by, out = defaultdict(list), {}; away = next_door(town, district)
     for f in load(t.get('file', 'segments') + '.geojson')['features']:
         p = f['properties']; name = p.get('street_name') or names.get(p['id'])
@@ -38,15 +38,15 @@ def expected(town, district=None):
             street = [left.pop()]
             for a in street:
                 for b in [b for b in left if flat[a].distance(flat[b]) <= GAP]: left.discard(b); street.append(b)
-            lines = [all[i][1] for i in street]; said = []
+            lines = [all[i][1] for i in street]; said = []; foot = 0
             for i in street:
                 p, line = all[i]
-                if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): said.append((p['length_m'], [])); continue
+                if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): said.append((p['length_m'], [])); foot += p['length_m']; continue
                 v = {s: side(p, s) for s in ('left', 'right')}
                 if not any(v.values()) and p.get('survey_sidewalk_narrower_m') is not None: said.append((p['length_m'], [in_class(p['survey_sidewalk_narrower_m']), in_class(p['survey_sidewalk_wider_m'])])); continue
                 said.append((p['length_m'], [c for s, c in v.items() if not (c in (None, 'none') and divided(line, s, [o for o in lines if o is not line] + away[name]))]))
             read = {c for _, v in said for c in v if c}; low = min(read, key=LEAST, default=None)
-            for i in street: out[all[i][0]['id']] = (round(sum(m for m, _ in said)), low, round(sum(m for m, v in said if low and low in v)), round(sum(m for m, v in said if None in v)), len(street) < len(all))
+            for i in street: out[all[i][0]['id']] = (round(sum(m for m, _ in said)), low, round(sum(m for m, v in said if low and low in v)), round(sum(m for m, v in said if None in v)), len(street) < len(all), round(foot))
     return out
 
 # the function of the feature for every named street of the town, with the tools that the page hands it
@@ -129,6 +129,11 @@ def test_the_card_of_a_looked_up_street_starts_with_the_whole_street(visit):
         assert low not in box.inner_text(); box.locator('.rk:not([aria-current])').first.click(); page.wait_for_function("t => !document.getElementById('named').textContent.includes(t)", arg=below)
         page.click('#street-close'); assert page.locator('#named').count() == 0 and not page.problems
 
+@pytest.mark.parametrize('district, street', [('6', 'Φωκίωνος Νέγρη'), ('1', 'Ερμού')])      # in one district, and in several
+def test_the_card_says_how_much_of_the_street_is_for_pedestrians(visit, district, street):
+    page = visit(390, 844, locale='el-GR', town=f'athens-{district}'); ready(page, False); find(page, street); want = expected('athens')[page.url.split('/')[-2]]; whole, foot = want[0], want[5]
+    assert foot > whole / 2 and f'{whole} μ. Τα {foot} μ. είναι πεζόδρομος ή σκάλες. Στενότερο σημείο:' in page.inner_text('#named') and not page.problems
+
 def test_a_stretch_from_a_link_has_no_such_line(visit):
     page = ready(visit(town='athens-1'), False); find(page, 'Σόλωνος'); assert page.locator('#named').count() == 1
     link = page.url; page.goto('about:blank'); page.goto(link); page.locator('#card h3').wait_for(); assert page.locator('#named').count() == 0 and not page.problems
@@ -149,9 +154,9 @@ def test_the_file_of_the_whole_town_is_what_the_data_gives():
     for i, n in name.items(): districts[n].add(at[i])
     assert set(CITY) == {n for n, d in districts.items() if n and len(d) > 1}
     for n, streets in CITY.items():
-        for m, low, more, thin, missing, where, ids in streets:
+        for m, low, more, thin, missing, where, ids, foot in streets:
             for i in ids:
-                a = want[i]; assert name[i] == n and low == a[1] and a[4] == (len(streets) > 1) and all(abs(x - y) <= 1 for x, y in ((m, a[0]), (thin, a[2] if low else 0), (missing, a[3]))), n
+                a = want[i]; assert name[i] == n and low == a[1] and a[4] == (len(streets) > 1) and all(abs(x - y) <= 1 for x, y in ((m, a[0]), (thin, a[2] if low else 0), (missing, a[3]), (foot, a[5]))), n
             assert set(where) <= districts[n] and bool(where) == bool(low)
 
 def test_the_page_works_out_the_same_from_all_districts(visit):
@@ -161,11 +166,11 @@ def test_the_page_works_out_the_same_from_all_districts(visit):
     got = page.evaluate("""async names => { const { whole, classes, unread } = await import('./features/whole-street.js'), sum = v => v.reduce((s, o) => s + o.m, 0), out = {};
         const rows = (await Promise.all([1, 2, 3, 4, 5, 6, 7].map(async n => Data.unpack(await (await fetch(`athens-${n}.json`)).json())))).flat().filter(p => names[p.street_name]);
         for (const streets of Object.values(names)) for (const r of streets) { const { parts } = whole(rows.find(p => p.id === r[6][0]), rows, tools), on = new Set(parts.flatMap(o => o.on.map(s => s.p.id)));
-            out[r[6][0]] = [Math.round(sum(parts)), Math.round(sum(parts.filter(o => r[1] && classes(o).includes(r[1])))), Math.round(sum(parts.filter(unread))), new Set(parts.flatMap(classes)).size > 1, r[6].every(i => on.has(i))]; }
+            out[r[6][0]] = [Math.round(sum(parts)), Math.round(sum(parts.filter(o => r[1] && classes(o).includes(r[1])))), Math.round(sum(parts.filter(unread))), new Set(parts.flatMap(classes)).size > 1, r[6].every(i => on.has(i)), Math.round(sum(parts.filter(o => o.foot)))]; }
         return out; }""", CITY)
     for streets in CITY.values():
-        for m, low, more, thin, missing, where, ids in streets:
-            a = got[ids[0]]; assert a[3] == bool(more) and a[4] and all(abs(x - y) <= 1 for x, y in ((m, a[0]), (thin, a[1]), (missing, a[2]))), ids
+        for m, low, more, thin, missing, where, ids, foot in streets:
+            a = got[ids[0]]; assert a[3] == bool(more) and a[4] and all(abs(x - y) <= 1 for x, y in ((m, a[0]), (thin, a[1]), (missing, a[2]), (foot, a[5]))), ids
 
 def test_the_card_sums_up_a_street_in_all_districts_and_says_where_it_is_narrowest(visit):
     LEVEL = lambda c: LEAST(c) if c else 99
