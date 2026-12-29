@@ -57,16 +57,18 @@ self.Sides = (() => { // not const: index.html asks for self.Sides, which a cons
       map.on('zoomend', place);
       new MutationObserver(draw).observe(card, { childList: true });
       card.addEventListener('change', e => { if (e.target.name === 'part') choose(NAMES.includes(e.target.value) ? e.target.value : null); });
-      card.addEventListener('toggle', e => {
+      const toggled = open => {
         draw();
         const p = street();
-        if (!p || !e.target.matches('.rep')) return;
-        const before = opened; opened = e.target.open ? p.id : null;
+        if (!p) return;
+        const before = opened; opened = open ? p.id : null;
         // both sides have to be far enough apart to be pressed. The form of the same street that is only written again leaves the map as it is
         if (!opened || opened === before || !form()) return;
         const near = () => p === street() && map.setView(map.unproject(middle(line(p)).at), Math.max(18, map.getZoom()));
         if (map._animatingZoom) map.once('zoomend', near); else near(); // Leaflet ignores a new view while it still zooms to the street
-      }, true);
+      };
+      card.addEventListener('toggle', e => (e.target.matches('.rep') ? toggled(e.target.open) : draw()), true);
+      if (form()?.parentNode.open) toggled(true); // the form was opened before this file was there
       draw();
     },
     /** The street p was pressed at this place. true when its form is open and only waits for the side. */
