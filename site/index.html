@@ -310,7 +310,7 @@ const what=o=>o.rating?'ramp_'+o.rating:o.source=='athens'?o.kind=='ramp'?'ramp_
 const tell=o=>(o.rating?[T('tell.ramp'),T('ramp_rating.'+o.rating)]:o.source=='athens'?o.kind=='ramp'?[T('tell.ramp'),T('ramp_state.'+o.condition),o.turning_space&&T('turning.'+o.turning_space)]:[T('place_kind.'+o.place),T('ramps.'+(o.ramps||(o.place=='pedestrian_street'?'level':'unknown'))),T('zebra.'+(o.markings||'unknown'))]:o.kind=='steps'?[T('tell.steps'),o.step_count&&T('tell.count',{n:o.step_count}),o.handrail&&T('handrail.'+o.handrail),o.ramp&&T('ramp.'+o.ramp)]:o.kind=='crossing'?[T('tell.crossing'),T('markings.'+(o.markings||'unclear'))]:[o.kind=='kerb'?T('kerb.'+o.kerb):T('tell.guide_path')]).filter(Boolean).join(', ');
 // lines grow with the zoom
 const thick=z=>Math.max(.55,Math.min(2.2,(z-12.5)/4));
-const asWritten=n=>n;let acc=[],spots=[],accNear=[];function paint(){const c={};for(const n of ['ink','sea','bld','land','planned','ped',...M[mode].map(k=>k[0]),...M.steps.map(k=>k[0])])c[n]??=css(n);const {ink,land}=c,f=thick(map.getZoom());
+const asWritten=n=>n;let acc=[],spots=[],accNear=[],accEdge=[];function paint(){const c={};for(const n of ['ink','sea','bld','land','planned','ped',...M[mode].map(k=>k[0]),...M.steps.map(k=>k[0])])c[n]??=css(n);const {ink,land}=c,f=thick(map.getZoom());
  [...acc,...accNear].forEach(a=>{const {o}=a,k=keyOf2(o),on=mode=='steps'&&!off.has(k);if(!on){if(a.made)a.l.remove();return}const l=a.l,pt=l instanceof L.CircleMarker,ring=o.kind=='kerb'||o.kind=='ramp';l.addTo(map).setStyle({color:c[k],opacity:1,weight:o.kind=='ramp'?1.8*f:pt?3:o.kind=='steps'||o.source=='athens'&&k!='unknown'?6:2.5,...(pt?{fillColor:k=='w4'?c[k]:land,fillOpacity:ring?0:1,...(o.kind=='ramp'?{radius:2.2*f}:{})}:{})})});
  spots.forEach(({m,o})=>{if(mode!='fix'||skip.has(o.kind))return m.remove();m.addTo(map).setStyle({radius:o.kind=='bus_stop'?4:7,color:land,weight:2,fillColor:o.kind=='bus_stop'?c.planned:o.kind=='school'?ink:c.ped,opacity:1,fillOpacity:1})});
  rb.style({water:c.sea,pier:land,buildings:c.bld});
@@ -359,7 +359,7 @@ function city(p){const w=p.outline_road_width_m,c=whole(p),law=town(p.settlement
 function why(p){if(mode!='fix')return'';const near=['school','health','bus_stop'].filter(k=>p['near_'+k]).map(k=>`<dt>${T('place.'+k)}</dt><dd>${esc(place(p['near_'+k]))}, ${p[`near_${k}_m`]<5?T('need.here'):T('need.away',{n:p[`near_${k}_m`]})}</dd>`).join('');
  const t=p.need_state=='ranked'?fixRow(p.need_level)[4]?.()||T('key.fix.'+p.need_level):p.need_state=='unknown'?T('need.unknown'):T('key.fix.na');
  return `<div style="--c:var(--${keyOf(need(p))})"><p class="t">${t}</p>${near||p.main_road?`<dl style="margin-top:4px">${near}${p.main_road?`<dt>${T('need.main')}</dt><dd>${T('need.yes')}</dd>`:''}</dl>`:''}${p.need_state=='ranked'?`<p class="s">${T('need.score',{n:pts(p)})}</p>`:''}</div>`}
-function found(p){if(mode!='steps')return'';const at=marksOf(p.settlement),own=at!='crete';const v=acc.filter(a=>a.o.stretches.includes(p.id)).map(a=>a.o);
+function found(p){if(mode!='steps')return'';const at=marksOf(p.settlement),own=at!='crete';const v=[...acc,...accEdge].filter(a=>a.o.stretches.includes(p.id)).map(a=>a.o);
  return `<p class="t" style="--c:var(--ink)">${T(own?'found.here.'+at:'found')}</p>`+(v.length?`<ul class="on">${v.map(o=>{if(own)return`<li>${tell(o)}</li>`;const osm=o.source=='osm';return`<li>${tell(o)}. <a href="${osm?'https://www.openstreetmap.org/'+esc(o.source_id):'https://gis.dimosagn.gr/'}">${osm?'OpenStreetMap':T('city_maps')}</a>, ${T(osm?'osm.edited':'found.dated',{date:esc(o.date)})}</li>`}).join('')}</ul><p class="s">${at=='chania'?T('found.rating'):own?from(src[town(p.settlement).source]):T('found.more')}</p>`:`<div class="un">${T(own?'found.none_here.'+at:'found.none')}</div>`)}
 const report=p=>`<details class="rep"><summary>${T('report')}</summary><form data-id="${esc(p.id)}">
  <fieldset class="part"><legend>${T('report.part')}</legend><p class="s">${T('sides.hint')}</p>${[['left',sideName(p,'left')],['right',sideName(p,'right')],['road',T('road')],['other',T('report.other')]].map(([v,t])=>`<label><input type="radio" name="part" value="${v}">${t}</label>`).join('')}</fieldset>
@@ -418,7 +418,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
  const open=async(a,n)=>{const k=setOf(a,n),t=town(a);if(!sets[k]){const {text,...u}=filesOf(a,n),got={};await Promise.all([know(a).then(()=>TEXT['way.between.'+a]&&script('spots.js')),...t.file&&t.walk?['priority.js','brief.js'].map(script):[],...Object.keys(u).map(async w=>{got[w]=await get(u[w])})]); // spots.js says what is marked at exact places. The town's texts tell that it is needed, so it comes while the streets are still on their way
    if(!sets[k]){if(got.names)for(const p of got.rows)p.street_name=got.names[p.id]; // some towns keep the names in a file of their own
     if(!k)settle(got);sets[k]=got.rows}}
-  if(mode=='steps'&&t.access&&!marked[k])marked[k]=marks((await get(k+'-access.json')).map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}})));
+  if(mode=='steps'&&t.access&&!marked[k]){const [own,next]=(await Promise.all([get(k+'-access.json'),n?get(k+'-border-access.json'):[]])).map(f=>marks(f.map(({xy,...o})=>({properties:{...o,settlement:a},geometry:{type:o.kind=='ramp'?'Point':'LineString',coordinates:xy}}))));edge[k]=next;marked[k]=own}
   if(mode=='fix')await judge(k,t);
   return k};
  // what "Fix first" needs to know about each stretch of a file
@@ -439,12 +439,13 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
  // Enter on the map opens the street in the middle, or picks that point for a route
  map.getContainer().addEventListener('keydown',e=>{if(e.key!='Enter'||e.target!==map.getContainer()||!area||walk?.middle())return;const s=rr._near(map.containerPointToLayerPoint(map.getSize().divideBy(2)),17);say(s?'':'keyboard.none');if(s)reach(s.p)});
  const placed={},dots={},dotted=a=>a.map(o=>{const m=L.circleMarker([o.xy[1],o.xy[0]],{renderer:rr,pane:'roads'});m.bindTooltip(()=>esc(place(o.name)));return{m,o}});
- const ownMarks=(more=[])=>{const near=[set,...more].flatMap(k=>dots[k]||[]);for(const o of spots)if(!near.includes(o))o.m.remove();spots=near;const old=[...acc,...accNear];acc=marked[set]||[];accNear=more.flatMap(k=>marked[k]||[]);const now=new Set([...acc,...accNear]);for(const a of old)if(a.made&&!now.has(a))a.l.remove()};
+ const ownMarks=(more=[])=>{const near=[set,...more].flatMap(k=>dots[k]||[]);for(const o of spots)if(!near.includes(o))o.m.remove();spots=near;const old=[...acc,...accNear];acc=marked[set]||[];accEdge=edge[set]||[];accNear=more.flatMap(k=>marked[k]||[]);const had=new Set([...acc,...accNear].map(a=>a.o.id));for(const a of [set,...more].flatMap(k=>edge[k]||[]))if(!had.has(a.o.id))had.add(a.o.id),accNear.push(a);const now=new Set([...acc,...accNear]);for(const a of old)if(a.made&&!now.has(a))a.l.remove()};
  // the crossings, steps and ramps, each with a layer made when it is first shown
  const marks=F=>F.map(({properties:o,geometry:g})=>({o,made:null,get l(){return this.made||=mark(o,g)}}));
  const mark=(o,g)=>{const st={renderer:rr,pane:'roads'},l=(g.type=='Point'?L.circleMarker([g.coordinates[1],g.coordinates[0]],{...st,radius:o.kind=='kerb'?9:o.kind=='ramp'?4:5}):L.polyline(L.GeoJSON.coordsToLatLngs(g.coordinates,g.type=='LineString'?0:1),{...st,lineCap:'butt'}));
-  l.bindTooltip(()=>tell(o),{sticky:true});l.on('click',()=>{const s=drawn.find(s=>s.p.id===o.stretches[0]);if(s)reach(s.p)});return l};
- const marked={};
+  l.bindTooltip(()=>tell(o),{sticky:true});l.on('click',()=>{const s=o.stretches.map(i=>drawn.find(s=>s.p.id===i)).find(Boolean);if(s)reach(s.p)});return l};
+ // the records of each file, and those of other districts that lie on its streets: they are drawn and told on the card, and counted only in their own district
+ const marked={},edge={};
  const len=a=>a.reduce((s,p)=>s+p.length_m,0);let here=[];const km=f=>len(here.filter(f))/1000;
  // the figure that a map in an article gives for this town, where the headline has another or none
  const head=()=>{here=segs.map(s=>s.p).filter(p=>p.settlement===area);$('figure').textContent=TEXT['whole.'+area]?T('whole.'+area):'';

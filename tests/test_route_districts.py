@@ -35,7 +35,7 @@ def test_figures_stay_those_of_the_open_district_in_every_view(visit):
     for v in views: press(page, v); alone[v] = page.evaluate(FIGURES)
     page = follow(visit)
     for v in views: press(page, v); assert page.evaluate(FIGURES) == alone[v], v
-    parts = {n[7] for n in rows(page.asked)}; assert {n for n in page.asked if n.endswith('-access.json')} == {f'athens-{p}-access.json' for p in parts}
+    parts = {n[7] for n in rows(page.asked)}; assert {n for n in page.asked if n.endswith('-access.json')} == {f'athens-{p}{end}-access.json' for p in parts for end in ('', '-border')}
     assert page.locator('#wk-out').is_visible() and not page.problems
 
 def test_a_street_of_another_district_opens_there_and_the_route_stays(visit):
