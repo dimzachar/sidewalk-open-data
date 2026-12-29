@@ -21,6 +21,7 @@
   "surveyed": "2018",
   "source": "chalandri"
  },
+ "in_question": "none",
  "text": {
   "area.chalandri": {
    "en": "Chalandri",
@@ -29,6 +30,10 @@
   "headline.chalandri": {
    "en": "In Chalandri, {n}% of the sidewalks that could be read are under 1.5 m wide or missing",
    "el": "Στο Χαλάνδρι, το {n}% των πεζοδρομίων που διαβάστηκαν είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "question.text.no_sidewalk.chalandri": {
+   "en": "In Chalandri, at least {n} km of streets have no sidewalk on either side, by the map of the mobility plan of 2018, as the municipality’s accessibility plan prints it. Both sides could be read on {read} of {all} km of streets, without pedestrian streets and steps. On the others at least one side is unknown.",
+   "el": "Στο Χαλάνδρι, τουλάχιστον {n} χλμ. δρόμων δεν έχουν πεζοδρόμιο σε καμία πλευρά, σύμφωνα με τον χάρτη του ΣΒΑΚ του 2018, όπως τον έχει το Σχέδιο Αστικής Προσβασιμότητας του δήμου. Διαβάστηκαν και οι δύο πλευρές σε {read} από τα {all} χλμ. δρόμων, χωρίς πεζοδρόμους και σκαλοπάτια. Στους υπόλοιπους είναι άγνωστη τουλάχιστον η μία πλευρά."
   },
   "lead.chalandri": {
    "en": "The widths come from a map of the whole municipality in its mobility plan of 2018, printed again in the accessibility plan of 2024. It gives sidewalk widths in classes, and no road widths. The map is a picture with very thin lines, so only streets with the same class on both sides could be read. Most sides are unknown. In 53 city blocks of Kato Chalandri, the widths are measured on the municipality’s sidewalk outlines instead.",

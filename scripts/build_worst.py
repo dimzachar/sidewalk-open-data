@@ -222,7 +222,9 @@ def build(data, page, out, preview):
         if not found and 'found' in t['map']:
             with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: build_question.save(out, town, build_question.about_survey(texts, town, t, json.load(f), index['towns'][town]))
             continue
-        if not found: build_question.save(out, town, build_promised.question(data, texts, town) or build_question.about_finding(texts, town, t) or build_question.about_measuring(data, texts, town, t) or build_question.about_plan_only(texts, town, t)); continue      # a question without a list: what a plan promised, or else what it finds, or else whether anything was measured
+        if not found:
+            with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: told = json.load(f)
+            build_question.save(out, town, build_promised.question(data, texts, town) or build_question.about_finding(texts, town, t) or build_question.about_measuring(data, texts, town, t) or build_question.about_plan_only(texts, town, t, told, rows, index['towns'][town])); continue      # a question without a list: what a plan promised, or else what it finds, or else whether anything was measured
         there.append(town); parts = {}; centre = t.get('compare', {}).get('area') == 'centre'      # where only the centre was measured, the title says so
         about = index['towns'][town]
         if 'parts' in t['map']:
