@@ -54,18 +54,20 @@ const words = l => {
 function origin(l, stretches, town, sources) {
   const { t } = words(l), at = TOWNS[town], has = test => stretches.some(p => SIDES.some(d => test(p, d))), lines = [];
   const name = (s, date) => `${s[l === 'el' ? 'title_el' : 'title']} (${date}), ${s.url}`;
-  const studied = (p, d) => p[`existing_sidewalk_${d}_min_m`] != null, drawn = at.walk_classes === 'outline';
-  if (stretches.some(p => !SIDES.some(d => studied(p, d)))) {
+  const studied = (p, d) => p[`existing_sidewalk_${d}_min_m`] != null, outlines = stretches.some(p => SIDES.some(d => p[`outline_sidewalk_${d}_width_m`] != null)), drawn = at.walk_classes === 'outline';
+  const both = at.walk_classes === 'halves' && outlines, read = has((p, d) => p[`survey_sidewalk_${d}_class_m`]); // Chalandri: the plan, and the municipality's outlines for a few blocks
+  if (stretches.some(p => !SIDES.some(d => studied(p, d))) && (!both || read)) {
     const mark = !drawn ? `survey.${at.surveyed}${at.views.includes('obstacles') ? '.blocks' : at.walk_classes ? '.' + at.walk_classes : TEXT[`survey.${at.surveyed}.${town}`] ? '.' + town : ''}`
       : TEXT['edges.' + town] ? 'edges.' + town : has((p, d) => p[`basemap_sidewalk_${d}_m`]) ? 'basemap' : 'edges';
     const s = sources[at.source] || { title: TEXT['edges.source'].en, title_el: TEXT['edges.source'].el, url: at.layer };
     lines.push(t('ask-town.source', { source: name(s, t(mark)) }));
   }
+  if (both) lines.push(t(lines.length ? 'ask-town.source_part' : 'ask-town.source', { source: name({ title: TEXT['edges.source'].en, title_el: TEXT['edges.source'].el, url: at.layer }, t('edges')) }));
   for (const id of new Set(stretches.filter(p => SIDES.some(d => studied(p, d))).map(p => p.existing_source))) {
     const date = stretches.find(p => p.existing_source === id).existing_date.split('-').reverse().join('/');
     lines.push(t(lines.length ? 'ask-town.source_part' : 'ask-town.source', { source: name(sources[id], date) }));
   }
-  if (drawn) lines.push(t('ask-town.drawn'));
+  if (drawn || both) lines.push(t(both && read ? 'ask-town.drawn_part' : 'ask-town.drawn'));
   if (has((p, d) => ['existing', 'survey'].some(k => p[`${k}_sidewalk_${d}_min_m`] < p[`${k}_sidewalk_${d}_max_m`]))) lines.push(t('ask-town.narrowest'));
   if (stretches.some(p => ['unchecked', 'contradicted'].includes(p.side_check))) lines.push(t('ask-town.swapped'));
   return [...lines, t('ask-town.total')];

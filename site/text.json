@@ -153,6 +153,9 @@
  "key.walk.from_2.05": {
   "en": "2.05 m or more",
   "el": "2,05 μ. ή περισσότερο"},
+ "key.walk.1.5_to_2": {
+  "en": "1.5–2.0 m",
+  "el": "1,5–2,0 μ."},
  "key.walk.1.6_to_2": {
   "en": "1.6–2.0 m",
   "el": "1,6–2,0 μ."},
@@ -870,6 +873,9 @@
  "survey.2023-11.access": {
   "en": "Accessibility plan, file of November 2023",
   "el": "Σχέδιο αστικής προσβασιμότητας, αρχείο του Νοεμβρίου 2023"},
+ "survey.2018.halves": {
+  "en": "Mobility plan of 2018, in the accessibility plan of 2024",
+  "el": "ΣΒΑΚ του 2018, στο σχέδιο αστικής προσβασιμότητας του 2024"},
  "survey.2023.from_165": {
   "en": "Accessibility plan of 2023 for sidewalks, mobility plan of 2021 for the road",
   "el": "Σχέδιο αστικής προσβασιμότητας του 2023 για τα πεζοδρόμια, ΣΒΑΚ του 2021 για το οδόστρωμα"},
