@@ -185,7 +185,7 @@ const hasMark = ({ marks }: Stretch, wanted: Marked) => Object.values(marks ?? {
 const FEATURES =
 	"No source has all of them, so what is not here is unknown. A field that is left out was not recorded. A ramp does not show that a street is accessible. " +
 	"ramps says whether a crossing has a ramp at both ends, one end or neither. setting level_or_pedestrian_street means that the crossing is level or at a pedestrian street, where the survey asks for no ramp. " +
-	"In Chania this is worked out from the ramps that the same survey drew within 4 m of an end, adequate or not. condition (Athens) and rating (Chania) are the sources' own judgement. For OpenStreetMap the date is the last edit.";
+	"In Chania this is worked out from the ramps that the same survey drew within 6 m of an end, adequate or not. condition (Athens) and rating (Chania) are the sources' own judgement. For OpenStreetMap the date is the last edit.";
 
 /** Recorded as lacking. A blank is unknown, and a level crossing needs no ramp. */
 const lacks = ({ setting, ramps, condition, rating }: Feature) =>

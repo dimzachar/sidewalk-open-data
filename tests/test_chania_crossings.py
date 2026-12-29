@@ -29,7 +29,7 @@ def test_the_page_has_both_and_the_routes_are_as_before():
 
 def test_the_view_and_the_card_say_what_the_plan_shows(visit):
     page = ready(visit(town='chania')); page.click('#m-steps'); page.wait_for_function("document.getElementById('few').textContent.includes('pedestrian crossings')"); painted(page)
-    assert f"draws {len(CROSSINGS)} pedestrian crossings: at {N['none']} it shows no ramp at either end, and at {N['one_end']} a ramp at one end only" in page.inner_text('#few') and 'within 4 m of its ends' in page.inner_text('#steps')
+    assert f"draws {len(CROSSINGS)} pedestrian crossings: at {N['none']} it shows no ramp at either end, and at {N['one_end']} a ramp at one end only" in page.inner_text('#few') and 'within 6 m of its ends' in page.inner_text('#steps')
     for k, v in (('w0', 'none'), ('w2', 'one_end'), ('w4', 'both_ends')): assert page.locator(f'#k-{k} b').last.inner_text() == str(N[v])
     fits = lambda p: known(p) and p['street_name'] and plan(p)['none'] and count('chania', p)['not_adequate']; p = next(x['properties'] for x in STREETS['chania'] if fits(x['properties'])); open_stretch(page, 'chania', fits); ready(page); page.click('#m-steps'); page.locator('#card .t:has-text("Crossings and ramps here")').wait_for(); card = details(page)
     assert card.count('Crossing, the mobility plan shows no ramp at either end') == plan(p)['none'] and 'Ramp, rated not adequate by the mobility plan' in card and 'undefined' not in card and not page.problems
