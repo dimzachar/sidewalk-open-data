@@ -48,6 +48,11 @@ def test_what_could_not_be_read_is_unknown():
         assert (p['best_evidence'], p['confidence']) == (('survey', 'medium') if any(p[k] for k in WALKS) else ('unknown', None)), p['id']
     assert 13000 < sum(v for k, v in metres().items() if k) < 18000
 
+def test_a_side_that_is_the_edge_of_the_next_street_stays_blank():
+    """Compared with the map by eye."""
+    for name, side in build.MISREAD.items():
+        assert [p[WALKS[0 if side == 1 else 1]] for p in ROWS if p['id'] == f'flo-{name}'] == [None], name
+
 def test_the_reading_agrees_with_what_the_plan_says_in_words():
     """Page 50: the shopping streets are mostly over 1.5 m wide. Page 49: most of the others are narrower."""
     shops = {'Μεγάλου Αλεξάνδρου', 'Νικολάου Χάσου', '25ης Μαρτίου', 'Στέφανου Δραγούμη'}

@@ -26,6 +26,8 @@ AWAY, HALF, END = 8.0, np.arange(4.0, 9.1, .5), 9.0              # metres a stri
 EVERY, STEP = 2.0, .5                                            # metres between readings along a street, and across it
 STRIP, COVER, AGREE, FEWEST = .55, .5, .8, 4                     # share of both edges that must be drawn; share of places with a colour, share of those that agree, places
 
+MISREAD = {'158072376-1': -1}      # the side that is the edge of the street beside it, looked at by eye; -1 is the right side
+
 def across(layer, A, line):
     """A layer of the picture beside a street: one row per place along it, one column per half metre from right to left."""
     end = min(END, line.length / 4); at = np.linspace(end, line.length - end, max(1, round((line.length - 2 * end) / EVERY)) + 1)
@@ -101,7 +103,9 @@ def build(cache, data):
     known = unary_union([lines[i].buffer(30) for i, g in got.items() if any(g.values())]).buffer(-25)
     rows = []
     for i, g in got.items():
-        way, tags, edited, count, line = S[i]; seen = any(g.values())
+        way, tags, edited, count, line = S[i]
+        if s := MISREAD.get(f'{way}-{count}'): g[s] = None
+        seen = any(g.values())
         if not seen and not known.contains(line): continue
         rows.append(map_layer.feature(dict(
             id=f'flo-{way}-{count}', settlement=TOWN, osm_way=int(way), street_name=tags.get('name'), road_class=tags['highway'].removesuffix('_link'), length_m=round(line.length, 1),

@@ -18,6 +18,7 @@ The picture is 1,501 x 972 pixels, and one pixel is 0.76 m. A street is a white 
 ## Checks
 
 - On made-up maps with known classes and strips moved up to 6 m sideways, over 95% of the readings were right. The real picture is less clean, so expect more mistakes here.
+- **The map compared by eye**, 29 December 2026: all 209 published stretches were looked at beside their class. One side (48 m) had the edge of the street beside it and was taken out, in `MISREAD` in `scripts/build_florina.py`.
 - The plan says in words that Μεγάλου Αλεξάνδρου, Νικολάου Χάσου, 25ης Μαρτίου and Στεφάνου Δραγούμη are mostly over 1.5 m wide, and most other streets of the centre are not. The reading says the same.
 - The plan prints no lengths or shares for the classes, so there is no figure of its own to compare with.
 
