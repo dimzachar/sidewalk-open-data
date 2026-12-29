@@ -81,3 +81,13 @@ def test_every_place_with_such_things_nearby_has_them(kind):
         if s['ground']: continue      # a place with grounds is measured from their edge
         at = Point(to_m(s['at'][1], s['at'][0])); near = {n for n, ids in on.items() if any(lines[i].intersection(at.buffer(149)).length > 12 for i in ids)}
         assert near <= {n for n, *_ in s.get('loose', [])} and all(any(lines[i].distance(at) < 151 for i in on[n]) for n, *_ in s.get('loose', [])), s['name']
+
+def test_a_letter_keeps_its_requests_when_it_is_shortened(visit):
+    """Fewer streets in a long letter can leave out the only one without a guide path or a ramp. The request stays while any shorter way to say it all fits. No street is called the main one."""
+    t = json.loads((ROOT / '_site/school/athens.json').read_text(encoding='utf8')); page = visit(town='')
+    for at in ([38.00292, 23.72574], [37.98727, 23.7239], [37.99932, 23.74636], [37.99057, 23.72165], [37.99954, 23.74654]):
+        s = next(s for s in t['places'] if s['at'] == at); assert s['loose'] and s['guide']
+        page.goto('about:blank'); page.goto(f'{page.site}school#athens/{at[0]},{at[1]}'); page.locator('#body').wait_for(); said = page.input_value('#body')
+        assert TEXT['school.ask_both']['el'] in said and TEXT['school.forward']['el'] in said and len(said.split()) <= WORDS and 'κυρίως' not in said, at
+        if not s['loose'][0][0]: assert TEXT['school.on_nameless']['el'] in said
+    assert not page.problems

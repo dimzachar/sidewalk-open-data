@@ -11,7 +11,7 @@ import { beside as near_, called as called_, esc, named, placeChoices, townChoic
 import { chosen } from './choice.js';
 const told = document.getElementById('known'), { page: own, whole: list, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
-const WORDS = 428, TRIES = [[8, 0], [8, 0.5], [8, 1], [8, 2], [6, 2], [6, 3], [5, 3], [4, 3], [6, 4], [5, 4], [4, 4], [3, 4], [4, 5], [3, 5], [2, 4], [2, 5]], ROWS = 5, MOST = 3, SAME = 60; // about how many words the letter may have, how many streets it names and how short it is about them (compose), the first that fits, streets on the picture, how many streets or kinds of obstacle are named for one more fact, and metres: a school further than this from where the link points is another one
+const WORDS = 428, TRIES = [[8, 0], [8, 0.5], [8, 1], [8, 2], [6, 2], [6, 3], [5, 3], [4, 3], [6, 4], [5, 4], [4, 4], [3, 4], [6, 5], [5, 5], [4, 5], [3, 5], [2, 4], [2, 5]], ROWS = 5, MOST = 3, SAME = 60; // about how many words the letter may have, how many streets it names and how short it is about them (compose), the first that fits, streets on the picture, how many streets or kinds of obstacle are named for one more fact, and metres: a school further than this from where the link points is another one
 const page = document.documentElement, lang = () => page.lang;
 /** Texts in a language of their own, because the letter is Greek on the English page too. */
 const words = said(text);
@@ -103,7 +103,7 @@ function movable(l, s, t, short) {
   for (const [, m, kinds] of on) for (const k of kinds) n.set(k, (n.get(k) || 0) + m);
   const kinds = said([...n.keys()].sort((a, b) => n.get(b) - n.get(a))), sum = on.reduce((m, r) => m + r[1], 0);
   // in a longer letter the request itself says where, and only the metres follow
-  if (short) return { ask: W('ask_loose_at', { kinds, at: `${on.length > 1 ? `${W('loose_top')} ` : ''}${W('on')} ${street(on[0])}` }), lines: [W('loose_short', { n: sum, near }), ''] };
+  if (short) return { ask: W('ask_loose_at', { kinds, at: `${on.length > 1 ? `${W('loose_top')} ` : ''}${on[0][0] ? `${W('on')} ${street(on[0])}` : W('on_nameless')}` }), lines: [W('loose_short', { n: sum, near }), ''] };
   return { ask: W('ask_loose', { kinds }), lines: [`${W('loose', { near, n: sum })}${on.length > MOST ? `, ${W('loose_top')}` : ''}:`, ...on.slice(0, MOST).map(r => `- ${street(r)} (${W('m', { n: r[1] })}): ${said(r[2])}`), ''] };
 }
 /** The condition of their sidewalks, where the source of the widths rates it. */
@@ -114,8 +114,10 @@ function state(l, t, s, streets) {
 
 /** The letter with as many streets as it can name without growing too long to be read. Both languages name the same. */
 function letter(l, town, t, s) {
-  const fits = TRIES.find(x => ['el', 'en'].every(k => compose(k, town, t, s, ...x).body.split(/\s+/).length <= WORDS));
-  return compose(l, town, t, s, ...(fits || TRIES.at(-1)));
+  const fit = TRIES.map(x => [x, ['el', 'en'].map(k => compose(k, town, t, s, ...x))]).filter(([, both]) => both.every(v => v.body.split(/\s+/).length <= WORDS));
+  // fewer streets can leave out the only one without a ramp or a guide path, and the request with it, so a shorter way to say it all goes before that
+  const asked = Math.max(...fit.map(([, [v]]) => v.asked)), [most] = fit.find(([, [v]]) => v.asked === asked) || [TRIES.at(-1)];
+  return compose(l, town, t, s, ...most);
 }
 /** most: how many streets. short: from 0.5 on what can be moved is said in one sentence, from 1 on the guide path is given for all of them together, from 2 on the ramps too, with 3 one kind of obstacle less is named for each, with 4 the obstacles are given for all of them together, and with 5 the obstacles and the guide path are said in fewer words. */
 function compose(l, town, t, s, most, short) {
@@ -130,7 +132,7 @@ function compose(l, town, t, s, most, short) {
     t.drawn && W('drawn'), t.note?.[l], W(t.usable ? 'changed' : 'total'), '',
     ...worn, ...(marks.length || !worn.length ? marks : [W('poor_sides', { near }), '']), ...(free ? free.lines : []), ...spotted(l, t, s, some), ...ramps, ...paths, ...state(l, t, s, some), W('letter_map', { url: link(town, s) }), '', W('bye'),
   ];
-  return { subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
+  return { asked: !!ramps.length + !!paths.length, subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
 }
 
 // ---- the picture
