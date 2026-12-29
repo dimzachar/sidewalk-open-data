@@ -71,7 +71,7 @@ def test_the_whole_of_athens_has_its_own_figures_and_streets(visit):
     assert streets(section(page, 'fix')) == rows(page, '#rank')[:10] and text(page.locator('#left')).split('The map')[0].split('903')[-1][:40] in text(section(page, 'fix')) and not page.problems
 
 @pytest.mark.parametrize('town, has, hasnt', [('heraklion', ['plan'], ['fix', 'gaps', 'schools', 'health', 'unread']), ('argos', [], ['plan', 'fix', 'gaps', 'schools', 'health', 'unread']), ('corfu', [], ['plan', 'fix']),
-                                              ('chalandri', ['fix', 'unread'], ['plan', 'gaps']), ('piraeus', ['fix'], ['plan', 'unread'])])
+                                              ('chalandri', ['fix', 'unread', 'gaps'], ['plan']), ('thessaloniki', ['fix', 'unread'], ['gaps']), ('piraeus', ['fix'], ['plan', 'unread'])])
 def test_a_section_without_data_is_left_out(visit, town, has, hasnt):
     page = ready(visit(town=town)); report(page); paper = page.evaluate("document.getElementById('paper').textContent")
     assert [n for n in has if not section(page, n).count()] == [] and [n for n in hasnt if section(page, n).count()] == []

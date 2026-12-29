@@ -39,6 +39,7 @@
   "ask-town.bye": {"en": "Thank you,\n[your name and how to reach you]", "el": "Ευχαριστώ,\n[το όνομά σας και πώς να επικοινωνήσουν μαζί σας]"},
   "ask-town.source_part": {"en": "For part of the street: {source}", "el": "Για ένα μέρος του δρόμου: {source}"},
   "ask-town.drawn": {"en": "The widths were worked out from the outlines in this source, not measured on site.", "el": "Τα πλάτη υπολογίστηκαν από τα περιγράμματα αυτής της πηγής και δεν μετρήθηκαν επί τόπου."},
+  "ask-town.drawn_part": {"en": "The widths of that part were worked out from the outlines in its source, and the others are classes read from the map of the plan.", "el": "Τα πλάτη αυτού του μέρους υπολογίστηκαν από τα περιγράμματα της πηγής του, και τα υπόλοιπα είναι κατηγορίες που διαβάστηκαν από τον χάρτη του σχεδίου."},
   "ask-town.narrowest": {"en": "Where the width changes along a part, the narrowest point is given.", "el": "Όπου το πλάτος αλλάζει μέσα στο ίδιο τμήμα, δίνεται το στενότερο σημείο."},
   "ask-town.swapped": {"en": "It is not confirmed which width belongs to which side.", "el": "Δεν έχει επιβεβαιωθεί ποιο πλάτος ανήκει σε ποια πλευρά."},
   "ask-town.more": {"en": "If neighbours write too, the municipality hears about this street more than once.", "el": "Αν γράψουν και οι γείτονες, ο δήμος θα ακούσει για αυτόν τον δρόμο πάνω από μία φορά."},

@@ -69,14 +69,17 @@ def test_every_text_says_what_the_data_gives(visit, town, district):
     page.goto('about:blank'); page.goto(f'{page.site}#{town}' + (f'-{district}' if district else '')); ready(page); t = TOWNS[town]
     if 'names' in t: page.evaluate("async f => { window.names = await (await fetch(f + '.json')).json(); }", t['names'])
     got, want = page.evaluate(EVERY, [t.get('file', 'segments') + (f'-{district}' if district else ''), district]), expected(town, district)
-    assert got.keys() == want.keys() and any(want.values())
+    assert got.keys() == want.keys() and any(want.values()); rows = [f['properties'] for f in load(t.get('file', 'segments') + '.geojson')['features']]
+    street = {p['id']: p.get('street_name') for p in rows}; outlined = {p['id'] for p in rows if any(p.get(f'outline_sidewalk_{s}_width_m') for s in ('left', 'right'))}
     for i, text in got.items():
         if want[i] is None: assert text is None; continue
         said = [number(text, line) for line in ('χωρίς πεζοδρόμιο', 'πεζοδρόμιο με πλάτος έως 1,5 μ\\.', 'άγνωστο πλάτος')]
         assert all(abs(a - b) <= 1 for a, b in zip(said, want[i])), (i, said, want[i])
         assert not re.search(r'undefined|NaN|null|[{}<>]', text), text
         assert re.search(r'^Πηγή για τα πλάτη: .+ \(.*(\d{4}|ημερομηνία).*\), https?://\S+$', text, re.M), text       # a source, when it is from or that it does not say, and where to read it
-        assert ('δεν μετρήθηκαν επί τόπου' in text) == (t.get('walk_classes') == 'outline')
+        drawn = 'περιγράμματα' in text       # widths worked out from outlines are never passed off as measured on the street
+        if t.get('walk_classes') == 'halves': assert (drawn or i not in outlined) and (not drawn or street[i] in {street[o] for o in outlined}), (i, text)       # only a part of this town has them
+        else: assert ('δεν μετρήθηκαν επί τόπου' in text) == (t.get('walk_classes') == 'outline')
         assert len(text.split()) <= WORDS, (i, len(text.split()))       # somebody has to read it to its end, on a phone too
         assert 'Ο δρόμος μπορεί να έχει αλλάξει' in text and f'/{town}?street=' in text
     assert not page.problems

@@ -349,7 +349,7 @@ Tried on 2026-12-26:
 | Agioi Anargyroi-Kamatero, stage 2, road widths (a picture) | Part of the map: 31.2 of the 42.1 km in the study's own table. See below |
 | Agioi Anargyroi-Kamatero, stage 2, sidewalk widths (a picture) | Refused |
 
-None of the other studies in this table is on the map. `scripts/read_sides.py` reads sidewalk pictures in another way, for [Rafina, Acharnes and Elefsina](docs/towns/rafina-acharnes-elefsina.md), [Chaidari](docs/towns/chaidari.md), [Agioi Anargyroi-Kamatero](docs/towns/agioi-anargyroi-kamatero.md), [Elliniko-Argyroupoli](docs/towns/elliniko-argyroupoli.md), [Rethymno](docs/towns/rethymno.md), [Argos](docs/towns/argos.md), [Lemnos](docs/towns/lemnos.md), [Mykonos](docs/towns/mykonos.md) and [Ilioupoli](docs/towns/ilioupoli.md), and `scripts/build_florina.py` reads [Florina](docs/towns/florina.md). Another town is a new data source, and its terms need checking first.
+None of the other studies in this table is on the map. `scripts/read_sides.py` reads sidewalk pictures in another way, for [Rafina, Acharnes and Elefsina](docs/towns/rafina-acharnes-elefsina.md), [Chaidari](docs/towns/chaidari.md), [Agioi Anargyroi-Kamatero](docs/towns/agioi-anargyroi-kamatero.md), [Elliniko-Argyroupoli](docs/towns/elliniko-argyroupoli.md), [Rethymno](docs/towns/rethymno.md), [Argos](docs/towns/argos.md), [Lemnos](docs/towns/lemnos.md), [Mykonos](docs/towns/mykonos.md) and [Ilioupoli](docs/towns/ilioupoli.md), and `scripts/build_florina.py` reads [Florina](docs/towns/florina.md). Another town is a new data source, and its terms need checking first. `scripts/read_pairs.py` reads the map of [Chalandri](docs/towns/chalandri.md), whose two lines run together, street by street.
 
 A street map that is a picture can be read in part. Someone has to set it up first: save the picture, look up the pixel of each legend sample in it, and write those in a settings file.
 
@@ -413,7 +413,7 @@ The page scores a stretch as `need_level` plus 2 for a school, 2 for a health se
 In every other town with sidewalk widths, `site/priority.js` works the same score out in the browser when the view is opened. Nothing is added to the datasets, and nothing is stored with the widths of Lamia, whose terms differ.
 
 - The points follow the town's own classes, and a class gets only what it is sure to deserve. "Under 1.5 m" gets 1, although it may be under 1.0 m. Athens' "1-2 m" gets 0, although it may be under 1.5 m. The page says so.
-- The sources of Thessaloniki and Chalandri do not say where a sidewalk is missing, so such streets are unknown there, not first in the list.
+- The source of Thessaloniki does not say where a sidewalk is missing, so such streets are unknown there, not first in the list. The same holds for the blocks of Kato Chalandri that are measured on outlines.
 - Schools, health services and bus stops come from OpenStreetMap (`data/places/`, made by `scripts/fetch_town_places.py`), and the distance is to the edge of a school's grounds where they are drawn. Overture Maps was not used, because it leaves out places mapped as a point: about a third of the schools.
 - OpenStreetMap may lack a school, and its street then stands too low. The page gives the numbers found, and a warning where there is less than one school for 10 km of judged streets, a rule of thumb. That is Rafina today.
 - Athens and Lamia do not say which streets are main roads, so that reason is left out there. The Athens list is for one district at a time.

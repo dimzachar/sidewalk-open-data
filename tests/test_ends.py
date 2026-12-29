@@ -84,7 +84,7 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
     assert all(abs(m - want[n][0]) <= .51 for n, m in shown) and [m for _, m in shown] == sorted((m for _, m in shown), reverse=True)
     assert page.locator('path.find-mark').count() == sum(n for _, n in want.values()) and not page.problems
 
-@pytest.mark.parametrize('town', ['thessaloniki', 'chalandri'])
+@pytest.mark.parametrize('town', ['thessaloniki'])
 def test_a_source_that_never_says_none_gets_no_list(visit, town):
     page = ready(visit()); choose(page, town); page.wait_for_function("t => document.getElementById('town').dataset.town === t", arg=town); ready(page)
     assert page.locator('#find-ends').is_hidden() and page.locator('#find-unread').is_visible() and not page.problems

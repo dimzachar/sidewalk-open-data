@@ -25,7 +25,7 @@ def write(data, name, t): (data / f'towns/{name}.json').write_text(json.dumps(t,
 def test_a_new_file_is_enough_for_a_new_town(data):
     write(data, 'corfu', corfu()); T = town_files.texts(data, ROOT / 'site')
     assert list(town_files.towns(data)) == [*FILES, 'corfu'] and T['area.corfu']['el'] == 'Κέρκυρα'
-    assert 'Rafina, Corfu and parts of' in T['description']['en'] and 'στη Ραφήνα, στην Κέρκυρα, σε μέρος' in T['description']['el']
+    assert 'Rafina, Chalandri, Corfu and parts of' in T['description']['en'] and 'στη Ραφήνα, στο Χαλάνδρι, στην Κέρκυρα, σε μέρος' in T['description']['el']
     assert '<div id="about-corfu" hidden>' in town_files.page(data, ROOT / 'site')
     assert 'corfu' in town_files.published(data)['sources'] and 'corfu' in town_files.open_data(data)['towns'] and 'Corfu accessibility plan' in town_files.pages(data)
 
