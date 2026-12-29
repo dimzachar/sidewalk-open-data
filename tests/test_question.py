@@ -29,9 +29,10 @@ UNMEASURED = sorted(t for t, m in TOWNS.items() if not {'walk', 'obstacles'} & {
 PLANS = {t: x['access_plan'] for t, x in town_files.files(ROOT / 'data').items() if 'access_plan' in x}
 
 ONLY = sorted({*PLANS} - {*LISTS, *PROMISED, *FOUND, *UNMEASURED, 'piraeus'})      # sidewalk widths, and nothing else to ask about than the accessibility plan
+def asked(plan, read): return 'measure.approved' if not plan['approved'] else f"measure.works{'_read' if read else ''}{'_reported' if 'report' in plan else ''}"      # an approval that only a news report tells of is asked about
 def line(town, lang):
     """The one line about the municipality's accessibility plan: what is known, and then what was built since, or whether it was approved."""
-    return f"{PLANS[town][lang]} {TEXT['question.text.measure.works_read' if PLANS[town]['approved'] else 'question.text.measure.approved'][lang]}"
+    return f"{PLANS[town][lang]} {TEXT[f'question.text.{asked(PLANS[town], True)}'][lang]}"
 
 def test_only_towns_with_a_list_a_promise_a_finding_no_widths_or_a_known_plan_have_a_question():      # and Piraeus, below
     assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED, *FOUND, *UNMEASURED, *ONLY, 'piraeus'})
@@ -46,7 +47,7 @@ def test_the_question_has_one_line_about_the_accessibility_plan_in_place_of_the_
 def test_a_town_with_nothing_but_a_known_plan_is_asked_about_that_and_no_figure_of_the_map_is_given(town):
     for lang, parts in read(f'{town}-question.json').items():
         T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; plan = PLANS[town]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and known.split('\n') == [T('measure.law'), plan[lang]]
-        assert ask.split('\n') == [T('ask'), f"1. {T('measure.works' if plan['approved'] else 'measure.approved')}", f"2. {T('measure.next')}"] and sources.endswith(plan['url'])
+        assert ask.split('\n') == [T('ask'), f"1. {T(asked(plan, False))}", f"2. {T('measure.next')}"] and sources.endswith(plan['url'])
         assert not re.search(r'\{\w+\}|None|\.\.|\d+ ?%|[\d.,]+ (m|μ)\b', '\n'.join([subject, known, ask, sign]))
 
 def test_lamia_asks_about_its_plan_already(): assert 'lamia' not in PLANS and 'με ποια απόφαση' in read('lamia-question.json')['el'][-3]
@@ -57,7 +58,7 @@ def test_a_town_without_widths_is_asked_about_measuring_and_nothing_is_claimed(t
     for lang, parts in read(f'{town}-question.json').items():
         T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign')
         assert known.split('\n') == [T('measure.none').replace('{url}', ADDRESS), T('measure.law'), *([plan[lang]] if plan else []), *([held[lang]] if held else [])]
-        second = 'measure.plan' if not plan else ('measure.works_read' if plan.get('online') else 'measure.works') if plan['approved'] else 'measure.approved'      # nobody asks whether there is a plan that is known, nor whether an approved one was approved
+        second = 'measure.plan' if not plan else asked(plan, plan.get('online'))      # nobody asks whether there is a plan that is known, nor whether an approved one was approved
         assert ask.split('\n') == [T('ask'), f"1. {T('measure.recorded' if held else 'measure.data')}", f'2. {T(second)}', f"3. {T('measure.next')}"]
         assert '5553/2021' in sources and (not plan or plan['url'] in sources and sources.endswith((held or plan)['url'])); whole = '\n'.join([subject, known, ask, sign]); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|\d+ ?%|[\d.,]+ (m|μ)\b', whole)
         assert '5122' not in whole + sources and ('Πράσινο Ταμείο' if lang == 'el' else 'Green Fund') in known      # no official text with the last deadline could be opened, so the question names who says it
@@ -72,9 +73,13 @@ def test_a_town_is_asked_for_recorded_data_only_where_the_municipality_says_that
 def test_what_is_known_of_an_accessibility_plan_is_dated_and_has_an_address():
     assert {*PLANS} <= {*TOWNS}
     for town, x in PLANS.items():
-        assert {*x} - {'online', 'recorded'} == {'approved', 'en', 'el', 'url', 'seen'} and ('online' not in x or x['approved']) and x['url'].startswith('http') and re.fullmatch(r'\d{4}-\d\d-\d\d', x['seen']), town
+        assert {*x} - {'online', 'recorded', 'report'} == {'approved', 'en', 'el', 'url', 'seen'} and ('online' not in x or x['approved']) and x['url'].startswith('http') and re.fullmatch(r'\d{4}-\d\d-\d\d', x['seen']), town
         assert ('approved the accessibility plan' in x['en']) == x['approved'] == ('Προσβασιμότητας το ενέκρινε' in x['el']), town
         assert set(re.findall(r'\d+', x['en'])) == set(re.findall(r'\d+', x['el'])), town
+        assert x['en'].startswith('According to a news report') == x['el'].startswith('Σύμφωνα με δημοσίευμα') == x.get('report', False), town      # a news report is named as one
+
+NEWS_SITES = {'doxthi.gr', 'expressnews.gr', 'www.argolikeseidhseis.gr', 'sierafm.gr', 'cretaone.gr', 'ypodomes.com', 'www.otavoice.gr', 'lakonikos.gr', 'www.anagnostis.org', 'www.kalamaria24.gr', 'www.onlarissa.gr', 'www.kifissianorthcity.gr', 'mykonosticker.tv'}
+def test_what_only_a_news_site_says_of_a_plan_is_marked_as_a_report(): assert {t for t, x in PLANS.items() if x['url'].split('/')[2] in NEWS_SITES} == {t for t, x in PLANS.items() if 'report' in x}
 
 @pytest.mark.parametrize('town', FOUND)
 def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_and_nothing_of_the_map(town):

@@ -334,7 +334,7 @@ function fromPlan(p, rows, onFoot, documents) {
     other towns, and where the file did not arrive: then nobody can tell what is known. */
 function accessPlan(town, plans) {
   if (!plans || TOWNS[town].views.some(v => v === 'walk' || v === 'obstacles')) return null;
-  const known = plans[town]; return { known, ask: !known ? 'ask-town.plan_any' : known.approved ? 'ask-town.plan_works' : 'ask-town.plan_approved' };
+  const known = plans[town]; return { known, ask: !known ? 'ask-town.plan_any' : !known.approved ? 'ask-town.plan_approved' : known.report ? 'ask-town.plan_reported' : 'ask-town.plan_works' };
 }
 /** A stretch without any width says nothing about where the widths come from. */
 const unknown = p => p.survey_sidewalk_narrower_m == null && !SIDES.some(d => [`existing_sidewalk_${d}_min_m`, `survey_sidewalk_${d}_class_m`, `survey_sidewalk_${d}_min_m`, `outline_sidewalk_${d}_width_m`, `basemap_sidewalk_${d}_m`].some(k => p[k] != null));

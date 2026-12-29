@@ -114,8 +114,9 @@
  },
  "access_plan": {
   "approved": false,
-  "en": "The municipality put its accessibility plan to public consultation, until 20 February 2023.",
-  "el": "Ο δήμος έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση, έως τις 20 Φεβρουαρίου 2023.",
+  "report": true,
+  "en": "According to a news report, the municipality put its accessibility plan to public consultation, until 20 February 2023.",
+  "el": "Σύμφωνα με δημοσίευμα, ο δήμος έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση, έως τις 20 Φεβρουαρίου 2023.",
   "url": "https://sierafm.gr/%CE%B4%CE%B9%CE%B1%CE%B2%CE%BF%CF%8D%CE%BB%CE%B5%CF%85%CF%83%CE%B7-%CE%B3%CE%B9%CE%B1-%CF%84%CE%BF-%CF%83%CF%87%CE%AD%CE%B4%CE%B9%CE%BF-%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CF%80%CF%81/",
   "seen": "2026-12-29"
  }

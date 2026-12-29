@@ -138,8 +138,9 @@
  },
  "access_plan": {
   "approved": true,
-  "en": "The Municipal Committee approved the accessibility plan with decision 636/2025.",
-  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή με την απόφαση 636/2025.",
+  "report": true,
+  "en": "According to a news report, the Municipal Committee approved the accessibility plan with decision 636/2025.",
+  "el": "Σύμφωνα με δημοσίευμα, το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή με την απόφαση 636/2025.",
   "url": "https://www.kalamaria24.gr/2026/07/blog-post_13.html",
   "seen": "2026-12-29"
  }
