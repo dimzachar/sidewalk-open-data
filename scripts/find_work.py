@@ -31,7 +31,7 @@ def rows(data, town, m):
 
 def known(row, side):
     """Whether a source says anything about the sidewalk on one side, also that there is none. Planned and estimated widths are not looked at."""
-    return any(v not in (None, '') and k.endswith('_m') and k.startswith(tuple(f'{source}_sidewalk_{side}_' for source in ('survey', 'existing', 'outline', 'basemap'))) for k, v in row.items())
+    return any(v not in (None, '') and k.endswith('_m') and k.startswith(tuple(f'{source}_sidewalk_{side}_' for source in ('survey', 'existing', 'outline', 'basemap', 'visit'))) for k, v in row.items())
 
 def pedestrian(row):
     return bool(row.get('survey_pedestrian_street') or row.get('survey_steps')) or row.get('road_class') in ('pedestrian', 'steps')
