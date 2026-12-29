@@ -31,7 +31,7 @@ finding    what the municipality's own plan says about its sidewalks, for the le
 finding_about  the same finding for the open dataset, so that others can cite the municipality: "plan" in both languages, "page", "published", the year or month, "published_from", "plan" where the plan prints it
            or "file" where only its file has a date, and "counts" in both languages, what the figure is a share of. A town in the common tables needs it (scripts/build_open_data.py).
            "kept_apart", only where the terms of the plan do not fit those of the dataset: these terms. The dataset then leaves the finding out
-access_plan  what is known of the municipality's accessibility plan (Σ.Α.Π.), for the question for the council, and for the letters about a street in a town without sidewalk widths: "approved", whether a source says so, "online", only where the plan itself can be read at "url", "en" and "el", one sentence with
+access_plan  what is known of the municipality's accessibility plan (Σ.Α.Π.), for the question for the council, and for the letters about a street in a town without sidewalk widths: "approved", whether a source says so, "online", only where the plan itself can be read at "url", "report", only where the address is a news report: the sentence then says so, and an approval is asked about, "en" and "el", one sentence with
            the date or the number of the decision, "url", where that stands, and "seen", the day it was read. "recorded", only where the municipality itself says that data on the streets were taken for the plan and
            they are not online: "en" and "el", what it says, and "url", where. The question then asks for them. Without access_plan the question asks whether there is such a plan (docs/accessibility-plans.md)
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
@@ -160,7 +160,7 @@ def findings(data):
 
 def access_plans(data):
     """What is known of the municipality's accessibility plan, for each town that has it: what the page needs of it."""
-    return {n: {k: t['access_plan'][k] for k in ('approved', 'en', 'el', 'url')} for n, t in files(data).items() if 'access_plan' in t}
+    return {n: {k: t['access_plan'][k] for k in ('approved', 'report', 'en', 'el', 'url') if k in t['access_plan']} for n, t in files(data).items() if 'access_plan' in t}
 
 def unchecked(data):
     """Those of the pages that no program can open, and why."""
