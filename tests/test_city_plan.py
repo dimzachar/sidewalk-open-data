@@ -124,6 +124,16 @@ def test_leaves_unclear_places_blank():
     assert measure([SOUTH, NORTH], STREET, [(0, 3), (60, 3)]) == (None, None)             # a divided road: two lines between the blocks
     assert measure([SOUTH, NORTH, Polygon([(0, -2), (60, -2), (60, 2), (0, 2)])], STREET) == (None, None)     # the line runs over a block
 
+def test_a_stretch_with_two_planned_widths_has_none():
+    assert build.settle([7] * 6 + [22.7, 21.3, 20, 18.7, 17.6] + [17] * 19, 34) == build.settle([7] * 13 + [5.3] * 3, 16) == build.settle([12, 12] + [10] * 6, 11) == (None, None)
+    step = Polygon([(0, 5), (40, 5), (40, 8), (60, 8), (60, 20), (0, 20)]); assert measure([SOUTH, step], STREET) == (None, None)      # the block on one side steps back
+    for v in ([8] * 15 + [9.1, 11.3, 13.5, 15.7], [8] * 5 + [26.8] + [8] * 4, [6] * 5 + [16, 16] + [6] * 5, [5] * 9 + [7, 7], [10, 10.1, 9.9]):
+        assert build.settle(v, len(v)) == (v[0], len(v))      # it opens towards its corner, a side street comes in, a recess, a notch at its end, one width
+
+def test_streets_whose_plan_changes_along_the_way_are_blank():
+    blank = {p['id'] for t in ROWS for p in ROWS[t] if p['city_plan_street_width_m'] is None}
+    assert {'kif-89443814-0', 'pat-32639721-0', 'pat-32382089-1', 'pat-154075712-0', 'kal-385260309-0', 'trp-377095062-0', 'ega-698854135-1'} <= blank
+
 # --- a layer of streets that states the width itself (Peristeri)
 
 def test_a_street_without_one_approved_width_has_none(tmp_path):

@@ -21,7 +21,7 @@ has one that was annulled or rejected, where the road alone is wider than the pl
 the plan gives one piece two widths, such as 17 m and then 7 m past a traffic island: neither is true of the whole piece.
 It is never compared with the widths above. Nothing dates those, and some are exactly a standard cross-section, so they may be the plan themselves.
 """
-import json, os, re, subprocess, sys
+import json, os, re, statistics as st, subprocess, sys
 from collections import Counter
 from shapely import make_valid
 from shapely.geometry import LineString, Polygon
@@ -36,7 +36,6 @@ UNDONE, NOT_STREETS = re.compile(r'[άα]κ[υύ]ρ[ωώ]|απορρ[ιί]', re.
 PAGE, MISSING = 1000, 7                # pieces in each answer; the material that says there is no sidewalk
 WIDEST_ROAD, WIDEST_WALK = 25, 10      # metres
 KIND = {1: 'primary', 2: 'secondary', 3: 'tertiary', 4: 'tertiary', 6: 'pedestrian', 7: 'residential', 8: 'pedestrian', 25: 'pedestrian'}      # the layer's street categories
-TWO_WIDTHS, STEADY = 1.5, .2             # metres: a second width differs by more than this from the first, and stays within this from one reading to the next
 CLOSE = 60                             # metres: a street without widths is listed as unknown when streets with widths lie all around it
 
 def download(folder, layer=LAYER, name='streets', shapes=True):
@@ -64,10 +63,6 @@ def undone(change):
     said = ' '.join(change[k] or '' for k in ('fek', 'descr', 'hints', 'comments'))
     return bool(UNDONE.search(said)) and not NOT_STREETS.search(said)
 
-def two_widths(v, w):
-    """Do these readings hold a second width beside w, as steady as a planned one? A street that only opens towards its corner has none."""
-    return any(max(some) - min(some) <= STEADY and min(abs(x - w) for x in some) > TWO_WIDTHS for some in zip(*(v[k:] for k in range(plans.FEWEST))))
-
 class CityPlan:
     """Planned widths, read between the blocks of the city plan along any of the street lines."""
     def __init__(self, cache, lines):
@@ -82,10 +77,10 @@ class CityPlan:
     def width(self, me, road):
         """(planned width, readings, why it is blank) of one line, whose road is this wide."""
         line = self.lines[me]; v, tried = plans.readings(line, me, self.lines, self.network, self.edges, self.legal, self.blocks, self.tree); w, n = plans.settle(v, tried)
-        if w is None: return None, None, 'plan: no blocks facing each other along the street'
+        if w is None: return None, None, 'plan: two widths along one piece' if len(v) >= max(plans.FEWEST, tried / 2) and plans.two_widths(v, st.median(v)) else 'plan: no blocks facing each other along the street'
         why = ('outside the approved plan' if not self.approved.contains(line.interpolate(.5, normalized=True)) else
                'beside a block without a number or with an annulled change' if len(self.unsure.query(line.buffer(w, cap_style='flat'), 'intersects')) else
-               'the road alone is wider' if road and road > w else 'two widths along one piece' if two_widths(v, w) else None)
+               'the road alone is wider' if road and road > w else None)
         return (None, None, 'plan: ' + why) if why else (w, n, None)
 
 def road(w):
