@@ -520,6 +520,11 @@ The card of a street first says whether a sidewalk of the stretch is wide enough
 - The report and the question for the council list streets without a good side, where no sidewalk is wide, so they have nothing to add.
 - Chania and Dafni-Ymittos do not have it: their sources do not say what an obstacle is, or whether a car stood on the sidewalk (`docs/towns/`). `tests/test_loose_things.py`.
 
+**Vehicles on the sidewalk.** The mobility plan of Chania counted the vehicles parked illegally on the sidewalk itself, from summer to autumn 2019. The card gives the number for each side, and the letters about a street, a school, a hospital and a stop ask whether vehicles still park there and what will be done to stop it (`survey_parked_on_sidewalk_*`).
+
+- A count is of the whole side of a block. A side drawn as several stretches has it on each, and `survey_parked_block_*` tells which are the same, so a sum has it once. About a school, hospital or stop every street within 150 m counts.
+- [docs/towns/chania.md](docs/towns/chania.md) says how the meaning of the source's columns was checked. The count in Dafni-Ymittos does not say where the vehicles stood, so it stays apart (`survey_illegal_parking_*`). `tests/test_parked_on_sidewalk.py`.
+
 **No letter is longer than 430 words**, or nobody reads it. A longer one leaves out details, the least serious first: in the letter about a street the parts without a guide path, and last at which part each obstacle is (`shorter()` in `site/features/ask-town.js`), in the others the figures of each single street, also of what is in a wheelchair's way, and the streets with the fewest metres (`TRIES` in `site/school.js`). The totals stay, and so does the link to the map with everything.
 
 "Share this street" on a street's card gives a link to it and a picture of it, drawn to scale. Both are made in the visitor's browser by `site/share.js` and `site/picture.js`, from the files of the [open dataset](#one-open-dataset), so a new town needs nothing for it.

@@ -106,6 +106,11 @@ function movable(l, s, t, short) {
   if (short) return { ask: W('ask_loose_at', { kinds, at: `${on.length > 1 ? `${W('loose_top')} ` : ''}${W('on')} ${street(on[0])}` }), lines: [W('loose_short', { n: sum, near }), ''] };
   return { ask: W('ask_loose', { kinds }), lines: [`${W('loose', { near, n: sum })}${on.length > MOST ? `, ${W('loose_top')}` : ''}:`, ...on.slice(0, MOST).map(r => `- ${street(r)} (${W('m', { n: r[1] })}): ${said(r[2])}`), ''] };
 }
+/** The vehicles that the source counted on the sidewalks near the school, on any street: in one sentence with the streets that had the most. */
+function vehicles(l, t, s) {
+  const W = words(l), on = s.parked || []; if (!on.length) return [];
+  return [`${W('vehicles', { source: t.parked[l], near, n: on.reduce((m, r) => m + r[1], 0) })} ${W(on.length > MOST ? 'vehicles_most' : 'vehicles_on', { streets: on.slice(0, MOST).map(([name, n]) => `${name ? written(l, name) : W('street')} (${n})`).join(', ') })}`, ''];
+}
 /** The condition of their sidewalks, where the source of the widths rates it. */
 function state(l, t, s, streets) {
   const W = words(l), { more, lines } = worst(l, t.state && s.state, streets, ([poor, worn, ...rest]) => (poor + worn) * 1e6 + rest.reduce((a, b) => a + b, 0), (n, k) => `${W('m', { n })} ${t.state[k][l]}`, ', '); if (!lines.length) return [];
@@ -119,16 +124,16 @@ function letter(l, town, t, s) {
 }
 /** most: how many streets. short: from 0.5 on what can be moved is said in one sentence, from 1 on the guide path is given for all of them together, from 2 on the ramps too, with 3 one kind of obstacle less is named for each, with 4 the obstacles are given for all of them together, and with 5 the obstacles and the guide path are said in fewer words. */
 function compose(l, town, t, s, most, short) {
-  const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, most), ramps = slopes(l, t, s, some, short > 1), paths = guides(l, t, s, some, short >= 1 && short), free = movable(l, s, t, short), worn = poor(l, t, s, some), marks = hinders(l, t, some, short > 4 ? -1 : short > 3 ? 0 : short > 2 ? MOST - 1 : MOST, worn.length);
+  const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, most), ramps = slopes(l, t, s, some, short > 1), paths = guides(l, t, s, some, short >= 1 && short), free = movable(l, s, t, short), worn = poor(l, t, s, some), stood = vehicles(l, t, s), marks = hinders(l, t, some, short > 4 ? -1 : short > 3 ? 0 : short > 2 ? MOST - 1 : MOST, worn.length);
   const body = [
     W('hello'), '', [W('about', { school, town: at }), s.next && W('next_letter', { town: t.name[l] })].filter(Boolean).join(' '), '',
-    free?.ask, W('ask'), (ramps.length || paths.length) && W(!paths.length ? 'ask_ramps' : ramps.length ? 'ask_both' : 'ask_guide'), W('forward'), '', // near the top, because an official reads the first lines and then decides who gets the letter
+    free?.ask, stood.length && W('ask_vehicles'), W('ask'), (ramps.length || paths.length) && W(!paths.length ? 'ask_ramps' : ramps.length ? 'ask_both' : 'ask_guide'), W('forward'), '', // near the top, because an official reads the first lines and then decides who gets the letter
     [here(l, t, s), W(none === bad ? 'counted_none' : 'counted', { near, bad, w: number(l, t.limit) }), none !== bad && missing(W, s.metres), W(none === bad ? 'children_road' : 'children'), unknown && W('unread', { unknown })].filter(Boolean).join(' '), '',
     s.streets.length > most ? W('worst', { n: most }) : W('where'),
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
     t.drawn && W('drawn'), t.note?.[l], W(t.usable ? 'changed' : 'total'), '',
-    ...worn, ...(marks.length || !worn.length ? marks : [W('poor_sides', { near }), '']), ...(free ? free.lines : []), ...spotted(l, t, s, some), ...ramps, ...paths, ...state(l, t, s, some), W('letter_map', { url: link(town, s) }), '', W('bye'),
+    ...worn, ...(marks.length || !worn.length ? marks : [W('poor_sides', { near }), '']), ...(free ? free.lines : []), ...stood, ...spotted(l, t, s, some), ...ramps, ...paths, ...state(l, t, s, some), W('letter_map', { url: link(town, s) }), '', W('bye'),
   ];
   return { subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
 }
