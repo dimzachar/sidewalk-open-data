@@ -313,6 +313,7 @@ function doubt(l, { cut, p, part, parts, squeeze, hinders, loose, rated, slopes,
     ...(sum(parts) > sum(walked) ? [t('ask-town.on_foot', { n: sum(parts.filter(o => o.foot)) })] : []),
     ...(planned ? [t('ask-town.plan', { w: [...new Set([planned.least, planned.most].map(metres))].join('–') }), t('ask-town.plan_source', { source: `${planned.source[l === 'el' ? 'title_el' : 'title']}, ${planned.source.url}` })] : []), '',
     ...(access?.known ? [`${access.known[l]} ${t('ask-town.marked_source', { source: access.known.url })}`, ''] : []),
+    ...(access?.works ? [access.works[l], ''] : []),
     ...(pressed[l] ? [pressed[l], ''] : []),
     ...(own ? [OWN, ''] : []),
     t('ask-town.map', { url }), '', t('ask-town.bye'),
@@ -331,10 +332,11 @@ function fromPlan(p, rows, onFoot, documents) {
   return w.length && source ? { least: Math.min(...w), most: Math.max(...w), source } : null;
 }
 /** What is known of the municipality's accessibility plan and what to ask about it, only where no source here gives a width of today's sidewalks. Where nothing is known, the letter asks whether there is such a plan. null in the
-    other towns, and where the file did not arrive: then nobody can tell what is known. */
-function accessPlan(town, plans) {
+    other towns, and where the file did not arrive: then nobody can tell what is known.
+    works: what the plan's own maps propose along the street (proposed.js), {el, en}. The letter then asks which of that is done. */
+function accessPlan(town, plans, works) {
   if (!plans || TOWNS[town].views.some(v => v === 'walk' || v === 'obstacles')) return null;
-  const known = plans[town]; return { known, ask: !known ? 'ask-town.plan_any' : known.approved ? 'ask-town.plan_works' : 'ask-town.plan_approved' };
+  const known = plans[town]; return { known, works, ask: works ? 'ask-town.plan_proposed' : !known ? 'ask-town.plan_any' : known.approved ? 'ask-town.plan_works' : 'ask-town.plan_approved' };
 }
 /** A stretch without any width says nothing about where the widths come from. */
 const unknown = p => p.survey_sidewalk_narrower_m == null && !SIDES.some(d => [`existing_sidewalk_${d}_min_m`, `survey_sidewalk_${d}_class_m`, `survey_sidewalk_${d}_min_m`, `outline_sidewalk_${d}_width_m`, `basemap_sidewalk_${d}_m`].some(k => p[k] != null));
@@ -350,8 +352,9 @@ export default {
     // the feature names its towns, so only these are asked for a file
     const slopes = ramps(p, parts, rows, await recorded(get, p.settlement, part).catch(() => [])); // the letter is of use without them too
     const promise = TOWNS[p.settlement].only?.includes('promised') && (await get(`${TOWNS[p.settlement].file}-promised.json`)).streets.find(s => s.name === p.street_name)?.letter;
+    const works = TOWNS[p.settlement].only?.includes('proposed') && (await get(`${TOWNS[p.settlement].file}-proposed.json`).catch(() => null))?.streets.find(s => s.name === p.street_name)?.letter; // the letter is of use without it too
     const finding = (await get('findings.json').catch(() => ({})))[p.settlement];
-    const about = { p, promise, own: finding, access: accessPlan(p.settlement, await get('access-plans.json').catch(() => null)), part, parts, squeeze, hinders, loose, rated, slopes, paths, spots, stood, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { cut, own, subject, body } = shorter(letters, about);
+    const about = { p, promise, own: finding, access: accessPlan(p.settlement, await get('access-plans.json').catch(() => null), works), part, parts, squeeze, hinders, loose, rated, slopes, paths, spots, stood, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { cut, own, subject, body } = shorter(letters, about);
     const to = (await get('letter-to.json').catch(() => ({})))[p.settlement] || {}, where = to.email ? 'ask-town.to' : to.page ? 'ask-town.page' : 'ask-town.no_address'; // the letter is of use without it too
     box.innerHTML = `<p>${T('ask-town.intro')}${known ? '' : ` ${T(gaps ? 'ask-town.own_words' : 'ask-town.own_words_marked')}`}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: esc(to.seen?.split('-').reverse().join('/')) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
       <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button>${where === 'ask-town.page' ? '' : `<a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a>`}</div><p id="ask-msg" class="s" role="status"></p><div id="ask-more" style="margin-top:12px" hidden><p>${T('ask-town.more')}</p><button id="ask-neighbour">${T('ask-town.neighbour')}</button><p class="s" role="status"></p></div>
