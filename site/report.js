@@ -18,7 +18,7 @@ const Report = (() => {
 
   const STYLE = `@page{size:A4 portrait;margin:13mm 16mm 16mm}
 @media print{.paper #paper{font-size:10pt;line-height:1.42;color:#000}
-#paper h1{font-size:30pt;line-height:1.05;margin:0}#paper h2{font-size:15pt;margin:0 0 2mm}#paper :is(h2,section>p:has(+table),thead,tbody tr:first-child){break-after:avoid}#paper section{margin-top:6mm}#paper section.new{break-before:page;margin-top:0}
+#paper h1{font-size:30pt;line-height:1.05;margin:0}#paper h2{font-size:15pt;margin:0 0 2mm}#paper :is(h2,section>p:has(+table),section>p:has(+.un),thead,tbody tr:first-child){break-after:avoid}#paper section{margin-top:6mm}#paper section.new{break-before:page;margin-top:0}
 #paper .top{display:grid;grid-template-columns:minmax(0,1fr) 27mm;gap:0 8mm;align-items:start;border-bottom:1.2pt solid #000;padding-bottom:4mm}#paper .top svg{display:block;width:27mm;height:27mm}
 #paper .kind{font-weight:600;margin:0 0 1mm}#paper .kind+h1+p{margin:2mm 0 0}
 #paper .say{font-size:15pt;line-height:1.25;font-weight:600;margin:5mm 0 1mm}#paper .say b{font-size:34pt;line-height:1;font-weight:800}
