@@ -1,5 +1,6 @@
 """The pages with the text at twice its size on a small phone, as many people with weak sight read them: no word is cut into single letters and nothing lies on something else."""
 import pytest
+from test_map import ready
 
 BIG = """() => { const all = [...document.querySelectorAll('body, body *')].filter(e => !e.closest('svg')).map(e => [e, getComputedStyle(e)]).map(([e, s]) => [e, parseFloat(s.fontSize), s.lineHeight]);
   for (const [e, size, line] of all) { e.style.fontSize = 2 * size + 'px'; if (line.endsWith('px')) e.style.lineHeight = 2 * parseFloat(line) + 'px'; } }"""
@@ -34,6 +35,17 @@ def test_and_beside_each_other_with_the_usual_text(visit):
 @pytest.mark.parametrize('width', [180, 360])
 def test_the_places_in_an_article_do_not_lie_on_the_names(visit, width):
     page = opened(visit, 'embed?town=chania&list=worst&lang=el', width, '#list a', locale='el-GR'); assert page.locator('#list .place').count() == 10 and page.evaluate(APART, ['.place', '.name']) == []
+
+# the words of neither part of a row lie on those of the other, and nothing leaves the page, which cuts it off
+ROWS = """at => [...document.querySelectorAll(`${at} > summary, ${at} .rk`)].filter(e => e.checkVisibility()).filter(e => { const words = [...e.children].map(c => { const r = document.createRange(); r.selectNodeContents(c); return r.getBoundingClientRect(); });
+  return words.some(a => a.right > innerWidth + 1) || words.some((a, i) => words.slice(i + 1).some(b => a.width && b.width && a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 6 && b.bottom > a.top + 6)); }).map(e => e.innerText)"""
+
+@pytest.mark.parametrize('width', [180, 360])
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+def test_the_streets_of_a_list_on_the_map_page_stay_apart_from_their_figures(visit, width, locale):
+    at = '#feature-problem-promised'; page = visit(width, 740, town='lamia', locale=locale); ready(page); page.click(f'{at} > summary'); page.locator(f'{at} .rk').first.wait_for(); page.click(f'{at} details >> nth=0')
+    if width == 360: page.evaluate(BIG)
+    assert page.locator(f'{at} .rk:visible').count() > 30 and page.evaluate(ROWS, at) == [] and not page.problems
 
 @pytest.mark.parametrize('width', [180, 360])
 @pytest.mark.parametrize('path', ['el/schools', 'el/homes', 'schools', 'compare'])
