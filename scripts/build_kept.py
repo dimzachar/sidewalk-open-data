@@ -16,7 +16,7 @@ import gzip, hashlib, html, json, os, re, sys
 import town_files
 from address import BEFORE, SITE
 
-SHARED = ('all-towns.json', 'published_widths.json', 'greece.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json', 'letter-to.json', 'findings.json')
+SHARED = ('all-towns.json', 'published_widths.json', 'greece.json', 'street-names.json', 'missing-towns.json', 'named-places.json', 'neighbourhoods.json', 'street-squares.json', 'letter-to.json', 'findings.json', 'access-plans.json')
 CRETE = ('segments.json', 'about-crete.json', 'places.json', 'access.geojson', 'footpaths.geojson', 'base.json')      # Agios Nikolaos and Elounda
 NOT_KEPT = ('picture.js', 'later-picture.json')      # what needs a connection anyway
 
