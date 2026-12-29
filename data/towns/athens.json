@@ -311,7 +311,7 @@
   "Walkable Athens": "https://walkable.cityofathens.gr/"
  },
  "letter": {"page": "https://www.cityofathens.gr/contact/", "seen": "2026-12-27"},
- "finding_about": {"plan": {"en": "Walkable Athens, walking strategy", "el": "Walkable Athens, στρατηγική για το περπάτημα"}, "page": "208", "published": "2023", "published_from": "plan", "counts": {"en": "The sidewalk network of the municipality by its survey. The plan gives it as 1,103 km that need improvement. It is about condition and not width.", "el": "Το δίκτυο των πεζοδρομίων του δήμου από την αποτύπωσή του. Το σχέδιο το δίνει ως 1.103 χλμ. που χρειάζονται βελτίωση. Αφορά την κατάσταση και όχι το πλάτος."}},
+ "finding_about": {"plan": {"en": "Walkable Athens, walking strategy", "el": "Walkable Athens, στρατηγική για το περπάτημα"}, "page": "208", "published": "2023", "published_from": "plan", "counts": {"en": "The sidewalk network of the municipality by its survey. The plan puts the part in poor condition at 1,103 km that need improvement and repair, and counts another 84 km with no sidewalk built. It is about condition and not width.", "el": "Το δίκτυο των πεζοδρομίων του δήμου από την αποτύπωσή του. Το σχέδιο υπολογίζει το μέρος σε κακή κατάσταση σε 1.103 χλμ. που χρειάζονται βελτιώσεις και αποκατάσταση, και μετρά άλλα 84 χλμ. χωρίς κατασκευασμένο πεζοδρόμιο. Αφορά την κατάσταση και όχι το πλάτος."}},
  "finding": {
   "en": "The municipality’s own walking strategy (Walkable Athens, 2023, page 208) finds that over 57% of the sidewalk network is in poor condition.",
   "el": "Η στρατηγική για το περπάτημα του ίδιου του δήμου (Walkable Athens, 2023, σελίδα 208) βρίσκει ότι πάνω από το 57% του δικτύου των πεζοδρομίων είναι σε κακή κατάσταση.",
