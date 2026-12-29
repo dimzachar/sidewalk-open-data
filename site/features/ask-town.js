@@ -22,7 +22,7 @@
 import { whole, classes, unread } from './whole-street.js';
 import { plan } from './whole-plan.js';
 
-const WORST = 5, GUIDES = 3; // how many parts are named, and how many for the guide path
+const WORST = 3; // how many parts are named, so that the letter is read to its end: the totals are of the whole street
 const SIDES = ['left', 'right'];
 const POINTS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 
@@ -58,6 +58,9 @@ function origin(l, stretches, town, sources) {
   return [...lines, t('ask-town.total')];
 }
 
+/** What is said of the sides of a part, as [[compass, what]]. The same on both sides is said once. */
+const bySide = (t, sides, sep = '. ') => (sides.length > 1 && sides.every(x => x[1] === sides[0][1]) ? `${t('ask-town.both')}: ${sides[0][1]}` : sides.map(([d, what]) => `${t(`walk.${d}`)}: ${what}`).join(sep));
+
 /** The parts of the street where the source marks something, as read(stretch, side) gives it, null for nothing: [{o, m, sides: [[compass, values]]}], with the metres of both sides added up.
     A part here has the same marks from end to end, so that a long street says at which block each is. */
 function marked(p, rows, app, read) {
@@ -77,24 +80,24 @@ function marked(p, rows, app, read) {
 }
 const hindering = (s, d) => { const v = s[`survey_obstacles_${d}`]; return v && v !== 'none' ? v.split(';') : null; };
 const guiding = (s, d) => { const v = Fit.guide(s, d); return v && [v]; };
-/** The same as lines of the text, or none. */
-function obstacles(l, all, town, sources) {
+/** The same as lines of the text, or none. again: the text has already named this source. */
+function obstacles(l, all, town, sources, again) {
   const { t } = words(l), s = sources[TOWNS[town].source]; if (!all.length) return [];
   return [
-    t('ask-town.marked', { source: s[l === 'el' ? 'title_el' : 'title'], year: TOWNS[town].surveyed, n: Math.round(all.reduce((sum, x) => sum + x.m, 0)) }),
+    t(again ? 'ask-town.marked_again' : 'ask-town.marked', { source: s[l === 'el' ? 'title_el' : 'title'], year: TOWNS[town].surveyed, n: Math.round(all.reduce((sum, x) => sum + x.m, 0)) }),
     t(all.length > WORST ? 'ask-town.marked_worst' : 'ask-town.parts'),
-    ...all.slice(0, WORST).map(({ o, sides }) => `- ${place(l, o)} (${Math.round(o.m)} ${l === 'el' ? 'μ.' : 'm'}): ${sides.map(([d, kinds]) => `${t(`walk.${d}`)}: ${kinds.map(k => t(`way.${k}.${town}`)).join(', ')}`).join('. ')}`), '',
+    ...all.slice(0, WORST).map(({ o, sides }) => `- ${place(l, o)} (${Math.round(o.m)} ${l === 'el' ? 'μ.' : 'm'}): ${bySide(t, sides.map(([d, kinds]) => [d, kinds.map(k => t(`way.${k}.${town}`)).join(', ')]))}`), '',
   ];
 }
 /** Where the guide path for blind people is missing or stops, as lines of the text. Nothing where it does neither. */
-function guides(l, all, town, sources) {
+function guides(l, all, town, sources, again) {
   const { t } = words(l), unit = l === 'el' ? 'μ.' : 'm', s = sources[TOWNS[town].source], lacks = all.filter(x => x.sides.some(([, [v]]) => v !== 'whole')); if (!lacks.length) return [];
   const sum = v => Math.round(all.reduce((n, x) => n + (x.metres[v] || 0), 0)), weight = x => x.m - (x.metres.whole || 0), worst = lacks.sort((a, b) => weight(b) - weight(a));
   return [
-    t('ask-town.guide', { source: s[l === 'el' ? 'title_el' : 'title'], year: TOWNS[town].surveyed }),
+    t(again ? 'ask-town.guide_again' : 'ask-town.guide', { source: s[l === 'el' ? 'title_el' : 'title'], year: TOWNS[town].surveyed }),
     ...[['none', 'ask-town.guide_none'], ['part', 'ask-town.guide_part'], ['whole', 'ask-town.guide_whole']].filter(([v]) => sum(v)).map(([v, key]) => `- ${t(key, { n: sum(v) })}`), '',
-    t(worst.length > GUIDES ? 'ask-town.guide_worst' : 'ask-town.parts'),
-    ...worst.slice(0, GUIDES).map(({ o, sides }) => `- ${place(l, o)} (${Math.round(o.m)} ${unit}): ${sides.map(([d, v]) => `${t(`walk.${d}`)}: ${v.map(k => t(`way.guide_${k}.${town}`)).join(', ')}`).join('. ')}`), '',
+    t(worst.length > WORST ? 'ask-town.guide_worst' : 'ask-town.parts'),
+    ...worst.slice(0, WORST).map(({ o, sides }) => `- ${place(l, o)} (${Math.round(o.m)} ${unit}): ${bySide(t, sides.map(([d, v]) => [d, v.map(k => t(`way.guide_${k}.${town}`)).join(', ')]))}`), '',
   ];
 }
 /** The same where the source marks exact places: every kind of each stretch, with its distance from the street that is named first. */
@@ -141,9 +144,10 @@ function letter(l, { p, part, parts, hinders, paths, spots, told, sources, url, 
   const { t, width } = words(l), bad = c => c && tight(c), unit = l === 'el' ? 'μ.' : 'm';
   const sum = test => Math.round(parts.reduce((s, o) => s + (o.pair || (o.sides || []).filter(x => !x[2]).map(x => x[1])).filter(test).length * o.m, 0));
   const town = t('area.' + p.settlement), street = p.street_name;
-  const said = o => (o.pair ? o.pair.map(width) : o.sides.filter(x => !x[2] && bad(x[1])).map(([d, c]) => `${t('walk.' + d)}: ${width(c)}`)).join(', ');
+  const said = o => (o.pair ? o.pair.map(width) : [bySide(t, o.sides.filter(x => !x[2] && bad(x[1])).map(([d, c]) => [d, width(c)]), ', ')]).join(', ');
   const weight = o => o.m * classes(o).filter(bad).length, worst = parts.filter(weight).sort((a, b) => weight(b) - weight(a));
-  const path = guides(l, paths, p.settlement, sources);
+  const surveyed = parts.some(o => o.on.some(s => !unknown(s.p) && !SIDES.some(d => s.p[`existing_sidewalk_${d}_min_m`] != null))); // then origin() names the survey
+  const path = guides(l, paths, p.settlement, sources, surveyed);
   const totals = [[sum(c => c === 'none'), 'ask-town.missing'], [sum(c => c !== 'none' && bad(c)), 'ask-town.thin'], [sum(c => !c), 'ask-town.unread']];
   const body = [
     t('ask-town.hello'), '',
@@ -153,7 +157,7 @@ function letter(l, { p, part, parts, hinders, paths, spots, told, sources, url, 
     ...worst.slice(0, WORST).map(o => `- ${place(l, o)} (${Math.round(o.m)} ${unit}): ${said(o)}`), '',
     ...(pressed[l] ? [pressed[l], ''] : []),
     ...origin(l, parts.flatMap(o => o.on.map(s => s.p)).filter(o => !unknown(o)), p.settlement, sources), '',
-    ...obstacles(l, hinders, p.settlement, sources), ...exact(l, spots, p.settlement),
+    ...obstacles(l, hinders, p.settlement, sources, surveyed), ...exact(l, spots, p.settlement),
     ...path,
     ...state(l, told, p.settlement),
     ...(promise ? [promise[l], ''] : []),
@@ -165,7 +169,7 @@ function letter(l, { p, part, parts, hinders, paths, spots, told, sources, url, 
 /** The text for a street of which no missing or narrow sidewalk is known, but not every width either, or something that hinders a wheelchair, or a guide path that is missing or stops. */
 function doubt(l, { p, part, parts, hinders, paths, spots, told, sources, planned, url, pressed }) {
   const { t } = words(l), town = t('area.' + p.settlement), street = p.street_name, sum = all => Math.round(all.reduce((s, o) => s + o.m, 0)), walked = parts.filter(o => !o.foot);
-  const hinder = obstacles(l, hinders, p.settlement, sources), exactly = exact(l, spots, p.settlement), s = sources[TOWNS[p.settlement].source], more = state(l, told, p.settlement), path = guides(l, paths, p.settlement, sources), source = () => t('ask-town.marked_source', { source: `${s[l === 'el' ? 'title_el' : 'title']}, ${s.url}` });
+  const hinder = obstacles(l, hinders, p.settlement, sources), exactly = exact(l, spots, p.settlement), s = sources[TOWNS[p.settlement].source], more = state(l, told, p.settlement), path = guides(l, paths, p.settlement, sources, hinder.length > 0), source = () => t('ask-town.marked_source', { source: `${s[l === 'el' ? 'title_el' : 'title']}, ${s.url}` });
   const metres = w => w.toFixed(1).replace('.', l === 'el' ? ',' : '.');
   const body = [
     t('ask-town.hello'), '',

@@ -22,6 +22,8 @@ GIVEN = ('kos_mayor@kos.gr', 'epikoinonia.ilioupoli.gr@outlook.com', 'neapoli.sy
 
 def tight(c): return c == 'none' or c[0] not in '>≥' and float(c.lstrip('<≤').split('-')[-1]) <= 1.5
 
+WORDS = 430      # the most that a letter may have, so that it is read. Without a limit it grew to 554
+
 def expected(town, district=None):
     """For each stretch that gets a text: (metres without a sidewalk, metres 1.5 m wide or less, metres not read), each side by itself. None where all of it is the middle of a road."""
     t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; by, out = defaultdict(list), {}
@@ -75,6 +77,7 @@ def test_every_text_says_what_the_data_gives(visit, town, district):
         assert not re.search(r'undefined|NaN|null|[{}<>]', text), text
         assert re.search(r'^Πηγή για τα πλάτη: .+ \(.*(\d{4}|ημερομηνία).*\), https?://\S+$', text, re.M), text       # a source, when it is from or that it does not say, and where to read it
         assert ('δεν μετρήθηκαν επί τόπου' in text) == (t.get('walk_classes') == 'outline')
+        assert len(text.split()) <= WORDS, (i, len(text.split()))       # somebody has to read it to its end, on a phone too
         assert 'Ο δρόμος μπορεί να έχει αλλάξει' in text and f'/{town}?street=' in text
     assert not page.problems
 
