@@ -174,8 +174,11 @@ async function build(focus) {
   if (english) english.href = s ? link(town, s) : `/${own}`;
   if (!s) return;
   if (!location.pathname.startsWith('/el/')) history.replaceState(null, '', link(town, s));
-  await result(box.querySelector('.found'), l, town, t, s, () => mine === turn);
-  if (focus) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); scrollTo(0, 0); }
+  const drawn = result(box.querySelector('.found'), l, town, t, s, () => mine === turn); // the picture comes later, and the words are there at once
+  // who comes from the choice on /schools or from the map starts at the name, as after a choice on this page. Somebody who went on with the keyboard stays there
+  if (focus || document.activeElement === document.body) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+  if (focus) scrollTo(0, 0);
+  await drawn;
 }
 function pick(l, town, t, s) {
   const W = words(l);

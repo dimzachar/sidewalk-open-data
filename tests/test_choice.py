@@ -1,4 +1,5 @@
 """A town and a school, hospital or bus stop, chosen without a mouse (site/choice.js), and what a screen reader is told there."""
+import json
 from pathlib import Path
 import pytest
 import town_files
@@ -58,3 +59,12 @@ def test_a_link_to_a_place_that_is_gone_says_so_aloud(visit):
 def test_a_town_that_does_not_load_leaves_the_focus_in_its_field(visit):
     page = on_the_list(visit, 'school', 'en'); page.route('**/school/rafina.json', lambda r: r.abort()); page.keyboard.type('Raf'); page.keyboard.press('Enter')
     page.wait_for_function('t => heard.at(-1) === t', arg=TEXT['school.not_loaded']['en']); assert focus(page) == 'town-en'
+
+@pytest.mark.parametrize('own', LIST)
+def test_who_chose_on_the_list_starts_at_the_name_of_the_place(visit, own):
+    page = on_the_list(visit, own, 'en'); page.keyboard.type('Ath'); page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.id === 'place-en'"); page.keyboard.press('ArrowDown'); page.keyboard.press('Enter')
+    page.wait_for_url(f'**/{own}*/**'); page.wait_for_function("document.activeElement.matches('main:not([hidden]) h1')"); assert page.evaluate('scrollY') == 0 and page.locator('main:visible .found').count() == 1 and not page.problems
+
+def test_who_went_on_with_the_keyboard_stays_there(visit):
+    place = json.loads((ROOT / '_site/school/rafina.json').read_text(encoding='utf8'))['places'][0]['at']; page = visit(390, 844, town='', locale='en-GB'); held = []; page.route('**/school/rafina.json', held.append)
+    page.goto(f'{page.site}school#rafina/{place[0]},{place[1]}'); page.wait_for_timeout(300); page.keyboard.press('Tab'); held[0].continue_(); page.locator('main:visible .found').wait_for(); page.wait_for_timeout(300); assert focus(page) == 'lang' and not page.problems
