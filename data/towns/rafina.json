@@ -174,5 +174,12 @@
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (κεφάλαιο 8, Σεπτέμβριος 2021, σελίδα 8-6) βρίσκει ότι το 87,74% του οδικού δικτύου δεν έχει διαμορφωμένο πεζοδρόμιο ή έχει κάτω από 1,5 μ., και ότι μόλις το 12,26% πληροί τις προδιαγραφές.",
   "why": {"en": "The share above was read from the plan’s map, which does not match its own table exactly.", "el": "Το ποσοστό πιο πάνω διαβάστηκε από τον χάρτη του ΣΒΑΚ, που δεν ταιριάζει ακριβώς με τον πίνακά του."},
   "url": "https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf#page=6"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality announced on 29 March 2023 that its accessibility plan was complete.",
+  "el": "Ο δήμος ανακοίνωσε στις 29 Μαρτίου 2023 ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://rafina-pikermi.gr/eidika-themata/oloklirothike-me-epitychia-to-schedio-astikis-prosvasimotitas/",
+  "seen": "2026-12-29"
  }
 }

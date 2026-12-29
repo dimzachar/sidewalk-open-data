@@ -144,5 +144,12 @@
  "pages": {
   "Dafni-Ymittos mobility plan": "https://www.dafni-ymittos.gov.gr/wp-content/uploads/ddy-old/2021/09/SBAK_DafnisYmittou_Stadio-A.pdf"
  },
- "letter": {"email": "protokolo@dafni-ymittos.gov.gr", "page": "https://www.dafni-ymittos.gov.gr/epikoinonia/", "seen": "2026-12-27"}
+ "letter": {"email": "protokolo@dafni-ymittos.gov.gr", "page": "https://www.dafni-ymittos.gov.gr/epikoinonia/", "seen": "2026-12-27"},
+ "access_plan": {
+  "approved": false,
+  "en": "By a decision on its website, the municipality asks the Green Fund for money for an accessibility plan.",
+  "el": "Με απόφαση στον ιστότοπό του, ο δήμος ζητά από το Πράσινο Ταμείο χρηματοδότηση για Σχέδιο Αστικής Προσβασιμότητας.",
+  "url": "https://www.dafni-ymittos.gov.gr/apofaseis/ypovoli-protasis-sto-prasino-tameio-g/",
+  "seen": "2026-12-29"
+ }
 }

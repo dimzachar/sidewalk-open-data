@@ -34,3 +34,12 @@ Eleven towns without sidewalk widths here have a finished plan. None of the file
 | Mytilene | the page with the plan's documents refused to be read earlier, so it was left alone | not read |
 
 Terms: Xanthi's site is under CC BY-ND 4.0 and Agia Paraskevi's under CC BY-SA 3.0. Egaleo's and Syros' allow personal use only. None were found for Peristeri and Kilkis.
+
+## The towns that have sidewalk widths
+
+Their questions have one line about the plan, last in the list: the sentence of `access_plan`, and then which of its works were carried out, or whether it was approved (`about_plan()`). It takes the place of "When will the streets that are still unknown be measured?", so that the report stays at four pages. In a question about a finding of the municipality it is a fourth line. Seven towns with widths had no question: Chalandri, Eleousa, Kalamaria, Orestiada, Serres, Stavroupoli and Thessaloniki. They now have a short one about the plan alone (`about_plan_only()`). Lamia has no `access_plan`, because its question already asks about its plan in more detail.
+
+- **Approved, as the municipality says itself**: Acharnes and Kos. **As the press says**: Larissa (a press release of the municipality, read on a news site because the town's own page did not open), Kalamaria (its own page is closed to programs), Lykovrysi-Pefki and Mykonos.
+- **No approval found, which does not mean that there is none**: all others. The question then asks whether the plan was approved. In Ilioupoli the approval was on the agenda of 11 June 2024, and in Chalandri on that of 9 May 2024. No decision was found for either.
+- For Eleousa, Stavroupoli and Piraeus the page itself was not read on 29 December 2026: the first two are known from the title of the municipality's page, and the date of Piraeus' plan from the copy that the map uses.
+- The announcement of Rafina-Pikermi calls the plan complete and in place, and names no decision. So its question asks for the decision, as the list "Promised, not built" also says that it was not found.

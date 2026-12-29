@@ -139,5 +139,12 @@
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (στάδιο 2, σελίδα 63) βρίσκει ότι περίπου το 30% των πεζοδρομίων που κατέγραψε στο κέντρο έχει επαρκές πλάτος, δηλαδή τουλάχιστον 1,5 μ. καθαρό.",
   "why": {"en": "The share above leaves out pedestrian streets.", "el": "Το ποσοστό πιο πάνω δεν μετρά τους πεζόδρομους."},
   "url": "https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf#page=64"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "On 25 July 2023 the municipality published the tender for its accessibility plan.",
+  "el": "Στις 25 Ιουλίου 2023 ο δήμος δημοσίευσε τον διαγωνισμό για το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://dimoschalkideon.gr/anoiktos-ilektronikos-diagonismos-ekponisi-schedioy-astikis-prosvasimotitas-s-a-p-sto-dimo-chalkideon/",
+  "seen": "2026-12-29"
  }
 }

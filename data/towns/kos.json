@@ -135,5 +135,12 @@
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (στάδιο 2, σελίδα 38 του αρχείου) γράφει στις αδυναμίες ότι στο μεγαλύτερο μέρος του δήμου τα πεζοδρόμια έχουν ανεπαρκές πλάτος και δεν πληρούν τις προδιαγραφές.",
   "why": {"en": "The share above is only of the area around the harbour.", "el": "Το ποσοστό πιο πάνω αφορά μόνο την περιοχή γύρω από το λιμάνι."},
   "url": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf#page=38"
+ },
+ "access_plan": {
+  "approved": true,
+  "en": "The Municipal Committee approved the accessibility plan, as the municipality says on its website.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή, όπως αναφέρει ο δήμος στον ιστότοπό του.",
+  "url": "https://kos.gov.gr/chrimatodotoumena-erga/",
+  "seen": "2026-12-29"
  }
 }

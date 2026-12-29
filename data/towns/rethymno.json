@@ -150,5 +150,12 @@
   "Rethymno accessibility plan": "https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf",
   "Rethymno mobility plan": "https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf"
  },
- "letter": {"page": "https://www.rethymno.gr/contact.html", "seen": "2026-12-27"}
+ "letter": {"page": "https://www.rethymno.gr/contact.html", "seen": "2026-12-27"},
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality announced on 19 July 2024 that its accessibility plan was complete.",
+  "el": "Ο δήμος ανακοίνωσε στις 19 Ιουλίου 2024 ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://www.rethymno.gr/information-services/press-release/2024-07-19-oloklirwsi-astikis-prosvasimotitas.html",
+  "seen": "2026-12-29"
+ }
 }
