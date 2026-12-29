@@ -14,7 +14,7 @@ The question names neither the class of a municipality nor a delay. No source he
 
 `access_plan` in `data/towns/<town>.json` has one sentence, its address and the day it was read. `approved` is true only where a source says that a body of the municipality approved the plan. Then the question asks what was done since, and where the plan can be read, unless `online` says that it stands at the address. Where a plan is known but no approval was found, it asks whether it was approved. Where nothing is known, it asks whether there is one.
 
-The letter about a street of these towns (`accessPlan()` in `site/features/ask-town.js`) gives the same sentence with its address, below the request. It asks what was built since the approval, or whether the plan was approved or when it will be, and what it provides for the street. Where nothing is known, it asks only whether there is such a plan. Mykonos, which has no sidewalk widths either, has the sentence too. Its approval is known from a local news site, which gives the day.
+The letter about a street of these towns (`accessPlan()` in `site/features/ask-town.js`) gives the same sentence with its address, below the request. It asks what was built since the approval, or whether the plan was approved or when it will be, and what it provides for the street. Where nothing is known, it asks only whether there is such a plan. In Mykonos the plan has a few sidewalk widths, and the letters about the other streets have the sentence too. Its approval is known from a local news site, which gives the day.
 
 For Edessa and Veria only the title of the municipality's own page could be read. Lemnos and Kallithea have no entry: notes from earlier searches speak of a plan there, and no page that says so could be opened.
 
