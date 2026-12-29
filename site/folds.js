@@ -7,9 +7,10 @@ const Folds = (() => {
   const aside = document.querySelector('aside'), TOOLS = '#g-town .find,#features-map .find', LISTS = '#g-problems .find', phone = matchMedia('(max-width:680px)');
   let pressed, row, stop = () => {};
 
-  /** Puts a fold-out under the map. What it holds may still be on its way, and until then the page can be too short, so it is put there again as the fold-out grows. */
-  function bring(e) {
-    stop(); if (!phone.matches) return;
+  /** Puts a fold-out under the map. What it holds may still be on its way, and until then the page can be too short, so it is put there again as the fold-out grows.
+      wide: also on a wide screen, where it goes to the top of the panel. */
+  function bring(e, wide) {
+    stop(); if (!phone.matches && !wide) return;
     const there = () => Math.abs(e.getBoundingClientRect().top - parseFloat(getComputedStyle(e).scrollMarginTop)) < 2;
     const grown = new ResizeObserver(() => { if (e.open) e.scrollIntoView({ block: 'start' }); if (!e.open || there()) stop(); });
     // the visitor's own scrolling always wins
