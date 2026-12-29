@@ -31,6 +31,13 @@ def marks(data, t):
     """{(id of a stretch, its side): (metres, kinds)} of a town, only where something is marked."""
     return {(p['id'], side): (p['length_m'], p[f'survey_obstacles_{side}'].split(';')) for p in stretches(data, t) for side in SIDES if p.get(f'survey_obstacles_{side}') not in (None, 'none')}
 
+def loose(data, t):
+    """The same with only the kinds that can be moved, on the sides whose sidewalk is over 2 m wide on average: loose() in site/fit.js."""
+    can = t['map'].get('loose', ())
+    if not can: return {}
+    wide = {(p['id'], side) for p in stretches(data, t) for side in SIDES if p.get(f'survey_sidewalk_{side}_class_m') == '>2.0'}
+    return {s: (m, some) for s, (m, kinds) in marks(data, t).items() if s in wide and (some := [k for k in kinds if k in can])}
+
 def rated(data, t):
     """{(id of a stretch, its side): (metres, 'poor', 'fair' or 'good')} of a town whose survey also marks what is in the way. A town with "state" has sentences of its own (conditions)."""
     if t['map'].get('state'): return {}

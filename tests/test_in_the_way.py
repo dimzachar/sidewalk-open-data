@@ -98,9 +98,9 @@ def test_the_letter_about_a_narrow_street_names_it_after_the_widths(visit):
     assert f"{TEXT['walk.' + p['left_side_is']]['el']}: {said_of(p, 'left')}" in text and not page.problems
 
 def test_a_long_street_says_at_which_block_each_is(visit):
-    """Acharnon in district 6 has the same widths over 520 m, and something else in the way at each block."""
-    page = visit(town='athens-6', locale='el-GR'); ready(page, False); stretch(page, '6', lambda p: p['street_name'] == 'Αχαρνών' and kinds(p, 'left')); text = letter(page)
-    rows = re.findall(r'^- (.+) \((\d+) μ\.\): .*(?:' + '|'.join(TEXT[f'way.{k}.athens']['el'] for k in KINDS) + ')', text, re.M); all = [p for p in ROWS if p['street_name'] == 'Αχαρνών' and p['district'] == '6']
+    """Fylis in district 6 is 1.9 km long, with something else in the way at each block. Acharnon also has things that can be moved, so its letter has room for two blocks (test_loose_things.py)."""
+    page = visit(town='athens-6', locale='el-GR'); ready(page, False); stretch(page, '6', lambda p: p['street_name'] == 'Φυλής' and kinds(p, 'left')); text = letter(page)
+    rows = re.findall(r'^- (.+) \((\d+) μ\.\): .*(?:' + '|'.join(TEXT[f'way.{k}.athens']['el'] for k in KINDS) + ')', text, re.M); all = [p for p in ROWS if p['street_name'] == 'Φυλής' and p['district'] == '6']
     total = sum(p['length_m'] for p in all for d in SIDES if told(p, d)); said = int(re.search(METRES, text)[1])
     # the three are chosen by the metres of both sides, and the figure beside each is its length: the letter says both, and that the sum is of the whole street
     assert 'και στις δύο πλευρές μαζί, με το μήκος τους:' in text

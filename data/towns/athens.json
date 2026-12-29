@@ -26,7 +26,7 @@
   "walk_classes": "metre",
   "about": "athens",
   "source": "athens",
-  "surveyed": "2022",
+  "surveyed": "2022", "loose": ["private", "stalls", "tables"],
   "download": "athens"
  },
  "text": {

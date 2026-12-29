@@ -513,6 +513,13 @@ The card of a street first says whether a sidewalk of the stretch is wide enough
 - A side is counted once, although a block can be several stretches (`squeezed()` in `site/features/ask-town.js`). A side without a reading is never called free.
 - The town report gives the same counts for its streets to look at first. They add no points. `tests/test_left_at_obstacles.py` counts them again from the plan's table.
 
+**What can be moved, in the letters.** In Athens the letters about a street, a school, a hospital and a stop ask first to clear private objects, shop stands and café tables from wide sidewalks, because that needs no building work.
+
+- Only on a side of the survey's widest class, over 2 m on average. A narrower class does not show that clearing is enough. Poles, utility boxes, kiosks and trees are named as before, and no letter asks to take them away (`loose` in `data/towns/athens.json`, `loose()` in `site/fit.js` and `scripts/in_the_way.py`).
+- The letter says on how many metres, by whole sides of blocks, and names the parts or streets with the most. About a school, hospital or stop it counts every street within 150 m, also one that is not in its list, because a street with a wide sidewalk never is.
+- The report and the question for the council list streets without a good side, where no sidewalk is wide, so they have nothing to add.
+- Chania and Dafni-Ymittos do not have it: their sources do not say what an obstacle is, or whether a car stood on the sidewalk (`docs/towns/`). `tests/test_loose_things.py`.
+
 **No letter is longer than 430 words**, or nobody reads it. A longer one leaves out details, the least serious first: in the letter about a street the parts without a guide path, and last at which part each obstacle is (`shorter()` in `site/features/ask-town.js`), in the others the figures of each single street, also of what is in a wheelchair's way, and the streets with the fewest metres (`TRIES` in `site/school.js`). The totals stay, and so does the link to the map with everything.
 
 "Share this street" on a street's card gives a link to it and a picture of it, drawn to scale. Both are made in the visitor's browser by `site/share.js` and `site/picture.js`, from the files of the [open dataset](#one-open-dataset), so a new town needs nothing for it.
