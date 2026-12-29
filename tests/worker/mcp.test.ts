@@ -311,6 +311,16 @@ describe("the answers", () => {
 		expect(closed).not.toContain('"marks"');
 	});
 
+	it("give the crossings of Chania that have no ramp at one end or both", async () => {
+		const place = { lat: 35.5139, lon: 24.0193, radius_m: 225, feature: "crossing", limit: 100 };
+		const all = (await ask("ramps_and_crossings", place)).body.features;
+		const { body } = await ask("ramps_and_crossings", { ...place, lacking: true });
+		expect(body.features.length).toBeGreaterThan(0);
+		expect(all.length).toBeGreaterThan(body.features.length);
+		expect(body.features.every(({ ramps, date }) => ["none", "one_end"].includes(ramps ?? "") && date === "2019")).toBe(true);
+		expect(body.sources["chania-crossings"].method).toContain("within 4 m");
+	});
+
 	it("say that Chania's source did not look for a guide path or rate the condition", async () => {
 		const place = { lat: 35.5075, lon: 24.006, radius_m: 100 };
 		expect((await ask("streets_in_area", { ...place, marked: "something in the way" })).body.stretches.length).toBeGreaterThan(0);

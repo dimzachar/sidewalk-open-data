@@ -12,12 +12,12 @@ table = lambda text: list(csv.DictReader(io.StringIO(text.removeprefix('\ufeff')
 INDEX, TEXT = read(V1 / 'index.json'), read(ROOT / 'site/text/open.json')
 WITH = {t: x for t, x in INDEX['towns'].items() if 'features' in x}
 ROWS = {t: table((V1 / x['files']['features_csv']).read_text(encoding='utf8')) for t, x in WITH.items()}
-OWN = {x['properties']['id']: x for f in ('access', 'athens-access', 'chania-access') for x in read(ROOT / f'data/{f}.geojson')['features']}
+OWN = {x['properties']['id']: x for f in ('access', 'athens-access', 'chania-access', 'chania-crossings') for x in read(ROOT / f'data/{f}.geojson')['features']}
 BLANK = lambda v: '' if v is None else str(v)
 
 def test_every_one_is_there_once_as_the_source_has_it():
     rows = [r for R in ROWS.values() for r in R]; streets = {t: {s['id']: s['street_name'] for s in read(V1 / f'towns/{t}.json')['stretches']} for t in WITH}
-    assert Counter(r['feature_id'] for r in rows) == Counter(list(OWN)) and len(rows) == 24309
+    assert Counter(r['feature_id'] for r in rows) == Counter(list(OWN)) and len(rows) == 24485
     for r in rows:
         p = OWN[r['feature_id']]['properties']; same = {'pedestrian_street': 'level_or_pedestrian_street', 'unmarked': 'none'}
         assert (r['town'], r['feature'], r['date'], r['source_id'], r['name']) == (p['settlement'], p['kind'], BLANK(p['date']), BLANK(p.get('source_id')), BLANK(p.get('name'))), r
@@ -28,7 +28,7 @@ def test_every_one_is_there_once_as_the_source_has_it():
 
 def test_each_says_which_source_and_the_index_counts_them():
     assert {t: {x['feature']: x['source'] for x in t_['features']} for t, t_ in WITH.items()} == {
-        'athens': {'crossing': 'athens-access', 'ramp': 'athens-access'}, 'chania': {'ramp': 'chania-ramps'}, 'elounda': {'steps': 'openstreetmap-access'},
+        'athens': {'crossing': 'athens-access', 'ramp': 'athens-access'}, 'chania': {'crossing': 'chania-crossings', 'ramp': 'chania-ramps'}, 'elounda': {'steps': 'openstreetmap-access'},
         'agios-nikolaos': {'crossing': 'openstreetmap-access', 'kerb': 'openstreetmap-access', 'steps': 'openstreetmap-access', 'guide_path': 'agios-nikolaos-guide-path'}}
     for t, x in WITH.items():
         for f in x['features']:
@@ -36,6 +36,14 @@ def test_each_says_which_source_and_the_index_counts_them():
             assert (f['count'], f['date_from'], f['date_to'], {f['source']}) == (len(own), dates[0], dates[-1], {r['source'] for r in own})
     assert {OWN[r['feature_id']]['properties']['source'] == 'osm' for R in ROWS.values() for r in R if r['source'] == 'openstreetmap-access'} == {True}
     assert all('ODbL' in INDEX['sources']['openstreetmap-access']['method'][l] for l in ('en', 'el')) and 'CC BY 4.0' in INDEX['sources']['chania-ramps']['method']['en']
+
+def test_a_crossing_in_chania_has_a_ramp_where_the_same_plan_draws_one():
+    to_m = lambda x: shape({**x['geometry'], 'coordinates': [[a * 90600, b * 110950] for a, b in x['geometry']['coordinates']]})
+    ramps = [to_m(x) for x in OWN.values() if x['properties']['id'].startswith('cha-r')]; found = Counter()
+    for r in (r for r in ROWS['chania'] if r['feature'] == 'crossing'):
+        line = to_m(OWN[r['feature_id']]); ends = [min(g.distance(Point(p)) for g in ramps) for p in (line.coords[0], line.coords[-1])]
+        found[r['ramps']] += 1; assert r['ramps'] == ('none', 'one_end', 'both_ends')[sum(d <= 4 for d in ends)], (r['feature_id'], ends)
+    assert found == {'both_ends': 75, 'one_end': 41, 'none': 60}
 
 def test_the_squares_the_lines_and_the_download_hold_the_same():
     in_squares = {}
