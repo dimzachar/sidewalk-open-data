@@ -61,7 +61,7 @@ const Pick = (() => {
       msg.textContent = found.length ? '' : W(town ? 'only_town' : 'none');
       mark(found.length ? 0 : -1);
     }
-    input.oninput = offer; input.onfocus = () => input.select(); input.onblur = () => { shut(); if (shown()) label(), (msg.textContent = ''); };
+    input.oninput = offer; input.onfocus = () => input.select(); input.onblur = () => { const said = msg.textContent; shut(); if (shown()) label(), Towns.released(() => { if (msg.textContent === said) msg.textContent = ''; }); };
     input.onkeydown = e => {
       if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !list.hidden) e.preventDefault(), mark((active + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length);
       else if (e.key === 'Enter' && active >= 0) e.preventDefault(), choose(found[active]);

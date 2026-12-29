@@ -8,8 +8,12 @@ from test_map import TEXT, english, ready
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
 PLANNED = {a for a, t in TOWNS.items() if 'plan' in t['views'] and 'walk' not in t['views']}
-shown = lambda page: page.evaluate("[...document.querySelectorAll('#town-list li[data-town]')].map(e => e.dataset.town)")
 opened = lambda page, town: page.wait_for_function(f"document.getElementById('town').dataset.town == '{town}' && !document.getElementById('msg').dataset.t")
+
+def shown(page):
+    """The towns in the list, once the search has the names it asked for: it fetches them after the streets, or when somebody types before that."""
+    page.wait_for_function("said => !said.includes(document.getElementById('town-none').textContent)", arg=list(TEXT['street.loading'].values()))
+    return page.evaluate("[...document.querySelectorAll('#town-list li[data-town]')].map(e => e.dataset.town)")
 
 def open_greece(page):
     page.click('#town-map'); page.locator('.spot').first.wait_for()
@@ -96,3 +100,14 @@ def test_it_fits_in_greek(visit, size):
     # marks can be pressed: none lies over another, and none is under the buttons or the key
     hidden = page.evaluate("""() => [...document.querySelectorAll('.spot')].filter(b => {const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !b.contains(e)}).map(b => b.ariaLabel)""")
     assert hidden == [] and not page.problems
+
+@pytest.mark.parametrize('button', ['near-go', 'town-map', 'lang'])
+@pytest.mark.parametrize('finger', [False, True])
+def test_a_button_gets_the_press_that_leaves_a_search_without_a_result(browser, site, button, finger):
+    """What the search says goes away with the press, and everything below it moves up. The button has to get the press before that."""
+    c = browser.new_context(viewport={'width': 390, 'height': 844}, locale='en-GB', has_touch=finger, is_mobile=finger); page = c.new_page(); page.goto(site.url + '#agios-nikolaos'); ready(page)
+    page.evaluate("b => { self.presses = 0; document.getElementById(b).addEventListener('click', () => presses++, true) }", button)
+    page.fill('#town', 'qqq'); page.wait_for_function('t => document.getElementById("town-none").textContent === t', arg=TEXT['town.none']['en'])
+    b = page.locator(f'#{button}').bounding_box(); (page.touchscreen.tap if finger else page.mouse.click)(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
+    page.wait_for_function("document.getElementById('town-none').textContent === ''"); assert page.evaluate('presses') == 1
+    c.close()

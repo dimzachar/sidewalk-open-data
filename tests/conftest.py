@@ -74,6 +74,10 @@ def details(page, says=''):
     unfold(page)
     return page.inner_text('#card')
 
+def painted(page):
+    """Wait until the map has painted what was asked of it so far. It paints with the next frame of the browser, which can be late on a busy machine, so a wait of some time is not enough."""
+    page.evaluate("async () => { for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame) }")
+
 def views(page):
     """The views the page offers, by the names in the "views" of a town. Ask with <=, as in {'walk', 'fix'} <= views(page), so that a later view breaks nothing.
     Tools that colour the map their own way, as who-fits.js, stand there too and are left out.

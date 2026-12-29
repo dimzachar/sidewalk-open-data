@@ -27,6 +27,13 @@ const Towns = (() => {
     return out;
   }
 
+  let pressing = false;
+  addEventListener('mousedown', () => (pressing = true), true);
+  addEventListener('mouseup', () => (pressing = false), true);
+  /** Takes away the line under a search box that is left, with clear(). When a press leaves the box, the line stays until that press has ended:
+      otherwise what is below moves up under the finger or the mouse, and a button there never gets its press. A tap sends the same two events. */
+  const released = clear => (pressing ? addEventListener('mouseup', () => setTimeout(clear), { once: true }) : clear());
+
   function panel({ script, everyTown, current, T, both, esc, get, fault, open, openStreet, openPlace, openArea }) {
     const $ = i => document.getElementById(i), box = $('town'), list = $('town-list');
     const name = a => T('area.'+a), planned = a => towns[a].widths !== 'today', kind = a => (planned(a) ? 'planned' : 'today'), only = a => T(towns[a].widths === 'property' ? 'town.property' : 'town.planned');
@@ -58,7 +65,7 @@ const Towns = (() => {
 
     // the search box, as a combobox: the arrow keys move in the list and the text field keeps the focus
     let found = [], active = -1, missing = false, waiting = false, wanted = null;
-    function shut() { wanted = null; list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); $('town-none').textContent = ''; }
+    function shut(line) { wanted = null; list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); if (line !== 'keep') $('town-none').textContent = ''; }
     function mark(i) {
       active = i;
       [...list.children].forEach((e, n) => e.setAttribute('aria-selected', n === i));
@@ -109,7 +116,7 @@ const Towns = (() => {
     box.onfocus = () => box.select();
     box.onclick = () => { if (list.hidden) { box.select(); offer(''); } };
     box.oninput = () => { waiting = false; watch(); type(); };
-    box.onblur = () => { misses?.leave(); shut(); label(); };
+    box.onblur = () => { misses?.leave(); shut('keep'); label(); released(() => { if (document.activeElement !== box) $('town-none').textContent = ''; }); };
     box.onkeydown = e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
@@ -190,5 +197,5 @@ const Towns = (() => {
     label();
     return { label, close, start: () => show(true), relabel() { label(); if (map) { zoomer(); if (!$('greece').hidden) draw(); } } };
   }
-  return { matches, groups, panel, plain, sound, words };
+  return { matches, groups, panel, plain, sound, words, released };
 })();

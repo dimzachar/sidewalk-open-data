@@ -19,7 +19,9 @@ def wide(district=None):
 
 def opened(page, town):
     page.goto('about:blank'); page.goto(f'{page.site}#{town}'); ready(page)
-    page.click('#feature-problem-wide-road summary'); page.wait_for_selector('#feature-problem-wide-road .rk'); return page.locator('#feature-problem-wide-road')
+    page.click('#feature-problem-wide-road summary'); page.wait_for_selector('#feature-problem-wide-road .rk')
+    page.wait_for_function("document.querySelector('#feature-problem-wide-road summary .n')?.textContent.trim()")      # the number beside the title is worked out by itself
+    return page.locator('#feature-problem-wide-road')
 
 def test_the_figures_for_the_whole_town_are_those_of_the_data():
     read, thin = wide()

@@ -2,7 +2,7 @@
 import json, re
 from pathlib import Path
 import pytest
-from conftest import choose, tap
+from conftest import choose, painted, tap
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -36,7 +36,7 @@ def want(some, who):
 
 def opened(page, town):
     page.goto('about:blank'); page.goto(f'{page.site}#{town}'); ready(page)
-    page.click('#m-who-fits'); page.locator(f'{BOX} .un').first.wait_for(); return page.locator(BOX)
+    page.click('#m-who-fits'); page.locator(f'{BOX} .un').first.wait_for(); painted(page); return page.locator(BOX)
 
 def shown(box): return {k: float(re.search(r'[\d.,]+', box.locator(f'[data-found={k}] b').last.inner_text())[0].replace(',', '')) for k in ('fits', 'narrow', 'unknown')}
 

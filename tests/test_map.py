@@ -1,5 +1,5 @@
 """Open the built site in a browser and use it."""
-from conftest import choose, find, details, tap, street_of, stretch
+from conftest import choose, find, details, painted, tap, street_of, stretch
 import json, re
 import town_files
 from pathlib import Path
@@ -17,7 +17,7 @@ def ready(page, groups=True):
 
 def colours(page):
     """How many different colours the street layer has painted."""
-    return page.evaluate("""() => {const s=new Set;for(const c of document.querySelectorAll('.leaflet-roads-pane canvas')){
+    painted(page); return page.evaluate("""() => {const s=new Set;for(const c of document.querySelectorAll('.leaflet-roads-pane canvas')){
         const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=0;i<d.length;i+=4)if(d[i+3]>250)s.add(d[i]<<16|d[i+1]<<8|d[i+2])}return s.size}""")
 
 def test_map_loads_and_draws_the_streets(visit):

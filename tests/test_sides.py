@@ -9,9 +9,12 @@ on = lambda page: page.locator('#card').get_attribute('data-side')
 part = lambda page: page.evaluate("document.querySelector('.rep form').part.value")
 
 def still(page):
-    """The numbers are there and the map has stopped moving."""
-    page.locator(MARKS).nth(1).wait_for(); page.evaluate('() => { self.wasAt = null }')
-    page.wait_for_function("() => {const at = JSON.stringify([...document.querySelectorAll('#map .side')].map(e => e.getBoundingClientRect())), was = self.wasAt; self.wasAt = at; return at === was}", polling=250)
+    """The numbers are there and the map has stopped moving. A zoom starts only with the next frame, which can be late on a busy machine: so the map has to stay
+    as it is for some frames, and not for some time. What was asked for before this gets its frame first. The numbers get their last place when Leaflet ends the zoom."""
+    page.locator(MARKS).nth(1).wait_for()
+    page.evaluate("""() => new Promise(done => { let was, same = 0; const look = () => {
+        const at = JSON.stringify([...document.querySelectorAll('#map .side')].map(e => e.getBoundingClientRect()));
+        same = at === was && !document.querySelector('#map .leaflet-zoom-anim') ? same + 1 : 0; was = at; same < 4 ? requestAnimationFrame(look) : done() }; requestAnimationFrame(look) })""")
 
 def beside(page, side, far=9):
     """A place on the map so many pixels from the middle of the open street, towards the number of this side."""
@@ -46,6 +49,12 @@ def test_the_form_brings_the_street_into_view_while_the_map_still_moves(visit):
     page = ready(visit(390, 844)); find(page, 'Πλαστήρα'); page.click('.rep summary'); still(page)
     box = page.locator('#map').bounding_box(); x, y = beside(page, 'left', 0)
     assert abs(x - box['x'] - box['width'] / 2) < 3 and abs(y - box['y'] - box['height'] / 2) < 3
+
+def test_the_form_brings_the_street_into_view_when_the_script_comes_after_it(visit):
+    page = visit(390, 844); held = []; page.route('**/sides.js', held.append); ready(page); find(page, 'Κούνδουρου'); page.click('.rep summary'); page.wait_for_function("document.querySelector('.rep').open")
+    page.wait_for_timeout(300); assert len(held) == 1 and not page.locator(MARKS).count(); held[0].continue_(); still(page)
+    box = page.locator('#map').bounding_box(); x, y = beside(page, 'left', 0)
+    assert abs(x - box['x'] - box['width'] / 2) < 3 and abs(y - box['y'] - box['height'] / 2) < 3 and not page.problems
 
 def test_a_street_that_is_pressed_open_knows_its_side(visit):
     page = ready(visit()); find(page, 'Κούνδουρου'); page.click('.rep summary'); still(page)

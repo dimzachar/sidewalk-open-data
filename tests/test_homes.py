@@ -60,6 +60,12 @@ def test_typing_choosing_and_moving_along_a_street(visit):
     assert page.evaluate('Object.keys(localStorage)') == []
     page.fill('#home-a', 'Karpathos'); page.locator('li[data-missing]').wait_for(); page.fill('#home-a', 'qqzzx'); page.wait_for_function("document.querySelector('#pick-a .msg').textContent.startsWith('Nothing found')"); assert not page.problems
 
+def test_a_button_gets_the_press_that_leaves_a_search_without_a_result(visit):
+    """As on the map, see test_towns.py. The line goes away because a place was chosen before. The page does not scroll here: a browser then keeps things in their place by itself."""
+    page = compare(visit, area('Παγκράτι', 'athens'), area('Κυψέλη', 'athens')); page.set_viewport_size({'width': 390, 'height': 2600}); page.evaluate("() => { self.presses = 0; document.getElementById('copy').addEventListener('click', () => presses++, true) }")
+    page.fill('#home-a', 'qqzzx'); page.wait_for_function("document.querySelector('#pick-a .msg').textContent.startsWith('Nothing found')"); page.click('#copy')
+    page.wait_for_function("document.querySelector('#pick-a .msg').textContent === ''"); assert page.evaluate('presses') == 1 and not page.problems
+
 def test_the_same_place_twice_is_not_compared(visit):
     page = visit(); a = code(area('Παγκράτι', 'athens')); page.goto(f'{page.site}homes#a={a}&b={a}'); page.wait_for_function("document.querySelector('.say')?.textContent.includes('same place')"); assert not page.locator('.row').count()
 

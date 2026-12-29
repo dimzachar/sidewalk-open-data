@@ -84,20 +84,28 @@ def test_towns_are_found_when_the_street_names_do_not_load(visit):
     page.wait_for_function("t => document.getElementById('town-none').textContent === t", arg=TEXT['street.not_loaded']['en'])
     page.keyboard.press('Enter'); page.wait_for_function("document.getElementById('town').dataset.town == 'lamia'")
 
+def about_the_whole_town(asked, town):
+    """Whether a request says no more than which town a visitor is in, or which district of Athens. Told from its form, so that a new feature needs no line here:
+    the site's own scripts and texts (/v/...) are the same for everybody, and a file of data has the name of the whole town and of nothing smaller."""
+    if asked in ('street-squares.json', f'cant-pass/{town}.json', f'api/cant-pass?town={town}', f'about-{town}.json') or re.fullmatch(r'v/[0-9a-f]{8}/(features/)?[a-z-]+\.(js|json)', asked): return True
+    own = re.fullmatch(rf"{TOWNS[town].get('file', town)}(-[1-7])?(?:-([a-z-]+))?\.json", asked)
+    return bool(own) and (not own[1] or own[1][1:] in TOWNS[town].get('parts', ())) and not (own[2] and (SITE / town / f'{own[2]}.html').exists())      # a neighbourhood has a page of that name
+
+def test_a_request_that_tells_the_place_is_noticed():
+    area = next((SITE / 'athens').glob('*.html')).stem
+    for told in ('squares/16-37340-25885.json', 'school/athens/37.98-23.72.json', 'athens-37.json', 'athens-9.json', f'athens/{area}.html', f'athens-{area}.json', 'athens-1.json?at=37.98,23.72', 'athens-1.json{"lat":37.98}', 'api/cant-pass?town=athens&at=37.98', 'lamia.json', 'v/0a1b2c3d/near-37.98.js'):
+        assert not about_the_whole_town(told, 'athens'), told
+
 @pytest.mark.parametrize('town', ['agios-nikolaos', 'athens', 'lamia', 'chania'])
 def test_the_nearest_street_opens_and_the_location_is_not_sent(visit, town):
     p = next(p for p in rows(town) if p['street_name'] and p['best_evidence'] == 'survey'); at = middle(p)
-    page = ready(visit()); before = page.evaluate('JSON.stringify(localStorage)'); sent = []; page.on('request', lambda r: sent.append(r.url + (r.post_data or '')))
+    page = ready(visit()); page.wait_for_load_state('networkidle'); before = page.evaluate('JSON.stringify(localStorage)'); sent = []; page.on('request', lambda r: sent.append(r.url + (r.post_data or '')))
     stand(page, at); page.click('#near-go'); page.locator('#near-note').wait_for()
     assert page.get_attribute('#town', 'data-town') == town
     assert 'nearest street on the map' in page.inner_text('#near-note') and TEXT['near.unknown_width']['en'] not in page.inner_text('#near-note')
     assert int(re.search(r'about (\d+) m', page.inner_text('#near-note'))[1]) <= 1
     assert page.locator('.you').count() == 1 and page.is_enabled('#near-go')
-    files = {f"{TOWNS[t].get('file', '-')}{e}.json" for t in TOWNS for e in ['', '-names', *(f'-{n}' for n in TOWNS[t].get('parts', ()))]} | {f'about-{t}.json' for t in TOWNS} | {'street-squares.json', 'base.json', 'priority.js', 'brief.js', 'sides.js', 'cant-pass.js', f'cant-pass/{town}.json', f'api/cant-pass?town={town}', *(['spots.js'] if town == 'chania' else [])}       # spots.js comes with the town. sides.js and cant-pass.js come with the first street, the same for every visitor
-    files |= {'finds.js', 'ends.js', 'oneside.js', 'unread.js', 'lists.json', 'broken.js', 'city.js', 'near-ramps.js', 'athens-near-ramps.json'}       # the lists under "Problems on this map", when they come near
-    files |= {f"{TOWNS[f.stem]['file']}-promised.json" for f in (ROOT / 'data/promised').glob('*.json')}       # one file for a whole town, for the number beside "Promised, not built"
-    files |= {f'features/{f.name}' for f in (ROOT / 'site/features').glob('*.js')}       # fixed names, the same for every visitor
-    assert {re.sub(r'^v/[0-9a-f]{8}/', '', u.removeprefix(page.site)) for u in sent} <= files       # whole towns only: no coordinate, and no square of the map
+    page.wait_for_load_state('networkidle'); assert sent and not [u for u in sent if not about_the_whole_town(u.removeprefix(page.site), town)]
     assert page.evaluate('JSON.stringify(localStorage)') == before and not page.problems
 
 @pytest.mark.parametrize('town, wanted, text', [

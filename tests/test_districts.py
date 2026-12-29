@@ -42,7 +42,7 @@ def test_visitors_reach_it_from_the_map_and_go_back_to_a_district(visit, locale,
     page = visit(locale=locale, width=width); page.goto('about:blank'); page.goto(page.site + '#athens-1')
     page.click('#g-town > summary'); page.click('#feature-town-districts summary'); page.wait_for_selector('#feature-town-districts a')
     assert f"{again('1')}%" in page.inner_text('#feature-town-districts p')
-    page.click('#feature-town-districts a'); page.wait_for_selector('main:visible h1')
+    page.click('#feature-town-districts a'); page.wait_for_url('**/athens-districts')
     assert title in page.inner_text('main:visible h1') and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('main:visible li[data-district="4"] summary'); page.click('main:visible a[href="./#athens-4"]'); page.wait_for_function("document.getElementById('ttl').textContent.match(/district 4|4η/)")
     assert page.input_value('#part') == '4' and page.problems == []
