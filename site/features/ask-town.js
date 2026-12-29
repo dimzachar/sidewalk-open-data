@@ -131,12 +131,12 @@ function exact(l, spots, town, cut) {
   ].map(x => x.replace(/\.\./g, '.')); // a Greek metre has a full stop of its own
 }
 /** What the source measured at the narrowest obstacle of each side of a block: {all, none, little, on: those with too little left for a wheelchair}, first those where the sidewalk itself is wide enough. null without any.
-    A reading holds for the whole block, and a block can be drawn as several stretches, so it counts once. */
+    A reading holds for the whole block, and a block can be drawn as several stretches, so it counts once. Where the source says that the sidewalk itself ends (`ends` in the town's file), nothing can be cleared. */
 function squeezed(parts) {
   const found = new Map();
   for (const p of parts.filter(o => !o.foot).flatMap(o => o.on.map(s => s.p))) for (const d of SIDES) {
     const left = Fit.atObstacle(p, d), at = p[`${d}_side_is`], block = p[`survey_block_${d}`];
-    if (left != null) found.set(`${block}|${at}`, { block, at, left, tight: Fit.cramped(p, d), least: p[`survey_sidewalk_${d}_min_m`], most: p[`survey_sidewalk_${d}_max_m`], page: p[`survey_page_${d}`], room: Fit.wide(p, NEED).includes(d) });
+    if (left != null) found.set(`${block}|${at}`, { block, at, left, tight: Fit.cramped(p, d), least: p[`survey_sidewalk_${d}_min_m`], most: p[`survey_sidewalk_${d}_max_m`], page: p[`survey_page_${d}`], room: Fit.wide(p, NEED).includes(d) && !TOWNS[p.settlement].ends?.some(e => e[0] === p.street_name && e[1] === block && e[2] === at) });
   }
   const all = [...found.values()], on = all.filter(x => x.tight).sort((a, b) => b.room - a.room || a.left - b.left || b.least - a.least); if (!on.length) return null;
   return { all: all.length, none: on.filter(x => !x.left).length, little: on.filter(x => x.left).length, room: on.some(x => x.room), on };

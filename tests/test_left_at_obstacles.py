@@ -13,6 +13,7 @@ TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 ROWS = [f['properties'] for f in json.loads((ROOT / 'data/piraeus.geojson').read_text(encoding='utf8'))['features']]
 PLAN = list(csv.DictReader(open(ROOT / 'data/piraeus_readings.csv', encoding='utf-8-sig', newline='')))
 NEED, SIDES = .9, ('left', 'right')
+ENDS = {(r['street'], f"{r['start']} – {r['end']}", r['side']) for r in PLAN if 'δεν υπάρχει πεζοδρόμιο' in r['at_obstacles']}      # the plan says that the sidewalk itself ends: nothing to clear
 
 def sides(rows):
     """{(block, compass side): (left there, least and most of the sidewalk, page)}, each block side once."""
@@ -40,7 +41,7 @@ def letters(visit):
 def test_every_letter_of_piraeus_says_what_the_plan_measured(letters):
     assert set(STREETS) <= set(letters)
     for name, both in letters.items():
-        found = STREETS.get(name, {}); little = {k: v for k, v in found.items() if v[0] < NEED}; room = any(v[1] >= NEED for v in little.values())
+        found = STREETS.get(name, {}); little = {k: v for k, v in found.items() if v[0] < NEED}; free = lambda k, least: least >= NEED and (name, *k) not in ENDS; room = any(free(k, v[1]) for k, v in little.items())
         for l, said in both.items():
             T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[f'ask-town.{key}'][l]); num = lambda v: f'{v:g}'.replace('.', ',' if l == 'el' else '.')
             assert len(said.split()) <= WORDS and not re.search(r'undefined|NaN|null|[{}<>]', said), (name, len(said.split()))
@@ -49,12 +50,18 @@ def test_every_letter_of_piraeus_says_what_the_plan_measured(letters):
             assert T('left', all=len(found)) in said
             for key, n in (('left_none', sum(v[0] == 0 for v in little.values())), ('left_little', sum(v[0] > 0 for v in little.values()))): assert (f"- {T(key, n=n, w=num(NEED))}\n" in said) == bool(n), (name, key)
             named = [r for r in said.split('\n') if re.search(r'\((σελίδα PDF|PDF page) \d+\)$', r)]; assert len(named) == min(3, len(little)) or len(named) == 2 < len(little)
-            want = {f"- {b}, {TEXT[f'walk.{at}'][l]}: {T('left_total', w=num(lo) if lo == hi else f'{num(lo)}–{num(hi)}')}, {T('left_some', w=num(v)) if v else T('left_nothing')} ({T('left_page', page=page)})": (lo >= NEED) for (b, at), (v, lo, hi, page) in little.items()}
+            want = {f"- {b}, {TEXT[f'walk.{at}'][l]}: {T('left_total', w=num(lo) if lo == hi else f'{num(lo)}–{num(hi)}')}, {T('left_some', w=num(v)) if v else T('left_nothing')} ({T('left_page', page=page)})": free((b, at), lo) for (b, at), (v, lo, hi, page) in little.items()}
             assert set(named) <= set(want) and sum(want[r] for r in named) == min(len(named), sum(want.values())), name      # first those where the sidewalk itself is wide enough
 
 def test_the_letter_asks_to_free_these_points_before_it_gives_figures(letters):
-    for name in ('Δαφνίου', 'Αγίας Μαρίνας'):      # a narrow street, and one where every sidewalk is wide
+    for name in ('Χειμάρρας', 'Αγίας Μαρίνας'):      # a narrow street, and one where every sidewalk is wide
         for l, said in letters[name].items(): asked_first(said, [TEXT['ask-town.ask_clear'][l]], TEXT['ask-town.forward'][l]); assert said.count('https://piraeus.gov.gr/') == 1
+
+def test_a_sidewalk_that_ends_is_no_point_to_clear(letters):
+    """On Dafniou the only sidewalk that is wide enough has no width left because it ends there."""
+    assert {tuple(x) for x in town_files.towns(ROOT / 'data')['piraeus']['ends']} == ENDS and {n for n, *_ in ENDS} == {'Μεθώνης', 'Δαφνίου'}
+    for name in ('Μεθώνης', 'Δαφνίου'):
+        for l, said in letters[name].items(): asked_first(said, [TEXT['ask-town.ask'][l]], TEXT['ask-town.forward'][l]); assert TEXT['ask-town.ask_clear'][l] not in said
 
 def test_the_named_pages_are_those_of_the_plan():
     """A block side of the map is a row of the table, with its page and what is left."""
