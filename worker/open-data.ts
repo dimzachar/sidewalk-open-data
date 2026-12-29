@@ -30,7 +30,7 @@ export interface Marks {
 	/** The same with their metres from the first point of the line, where the source is that exact. */
 	places?: Array<[kind: string, from: number, to?: number]>;
 	guide_path?: "whole" | "part" | "none";
-	condition?: "poor" | "fair" | "good" | "works";
+	condition?: "poor" | "fair" | "good" | "works" | "worn" | "good_with_obstacles";
 }
 
 /** A ramp, crossing or the like, at a place of its own. What the source does not say is left out. */
@@ -64,7 +64,8 @@ export interface Stretch {
 	planned: State;
 	line: Array<Point>;
 	widths: Array<Width>;
-	marks?: Partial<Record<Side, Marks>>;
+	/** "narrower" and "wider" where the source does not say which sidewalk is on which side. */
+	marks?: Partial<Record<Side | "narrower" | "wider", Marks>>;
 }
 
 interface Text {

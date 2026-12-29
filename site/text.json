@@ -1281,7 +1281,7 @@
  "open.field.lon": {"en": "Longitude, in the same way.", "el": "Γεωγραφικό μήκος, με τον ίδιο τρόπο."},
  "open.field.stretch_id": {"en": "The id of the stretch in the other table.", "el": "Το id του τμήματος στον άλλο πίνακα."},
  "open.field.part": {"en": "What was measured. Never mix parts in one average.", "el": "Τι μετρήθηκε. Μην ανακατεύετε διαφορετικά μέρη στον ίδιο μέσο όρο."},
- "open.field.side": {"en": "left or right, for sidewalks only. Blank for a sidewalk when the source does not say which side it is on.", "el": "left (αριστερά) ή right (δεξιά), μόνο για πεζοδρόμια. Κενό για πεζοδρόμιο όταν η πηγή δεν λέει σε ποια πλευρά είναι."},
+ "open.field.side": {"en": "left or right, for sidewalks only. Blank for a sidewalk when the source does not say which side it is on. In marks.csv such a sidewalk is the narrower or the wider of the two.", "el": "left (αριστερά) ή right (δεξιά), μόνο για πεζοδρόμια. Κενό για πεζοδρόμιο όταν η πηγή δεν λέει σε ποια πλευρά είναι. Στο marks.csv ένα τέτοιο πεζοδρόμιο είναι narrower (το στενότερο) ή wider (το φαρδύτερο) από τα δύο."},
  "open.field.side_faces": {"en": "Compass side of that sidewalk.", "el": "Προς ποιο σημείο του ορίζοντα είναι αυτό το πεζοδρόμιο."},
  "open.field.state": {"en": "existing is the street as it was on the date. planned is a proposal or a legal line that may never be built.", "el": "existing: ο δρόμος όπως ήταν στην ημερομηνία. planned: πρόταση ή θεσμοθετημένη γραμμή που μπορεί να μην υλοποιηθεί ποτέ."},
  "open.field.kind": {"en": "How the figure came about. Compare towns only within one kind.", "el": "Πώς προέκυψε η τιμή. Συγκρίνετε πόλεις μόνο μέσα στο ίδιο είδος."},

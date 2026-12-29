@@ -36,4 +36,4 @@ The table also has the slope, the direction of traffic, the lanes, the surface, 
 
 ## Terms
 
-The municipality's site and the plan state no reuse terms. The widths and the condition of the sidewalks are used, with credit to the municipality. Streets: © OpenStreetMap contributors, ODbL.
+The municipality's site and the plan state no reuse terms. The widths and the condition of the sidewalks are used, on the map and in the open dataset, with credit to the municipality. Streets: © OpenStreetMap contributors, ODbL.

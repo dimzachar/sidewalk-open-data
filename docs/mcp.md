@@ -48,9 +48,10 @@ A town can be given by its key or by its whole name in English or Greek: `chania
 - Many widths are ranges. In Athens a sidewalk is under 1 m, 1 to 2 m, or over 2 m. A blank end (`null`) is open.
 - `state` `planned` is a plan, and `kind` `estimated` is an estimate. Neither is the street today.
 - No source measures the clear passage. Nothing here says that a street is accessible.
-- `marks` is what a source recorded on a sidewalk beside its width, for each side. In Athens (2022): what is in the way, the guide path for blind people and the condition. In Chania (no date): what is in the way.
+- `marks` is what a source recorded on a sidewalk beside its width, for each side. In Athens (2022): what is in the way, the guide path for blind people and the condition. In Chania (no date): what is in the way. In Irakleio, Attica (December 2019): the condition.
   - `in_the_way` in Athens means at one point or more of that side of the block. Nobody recorded where. `none` means that every kind was looked for and none was marked.
   - In Chania `places` gives each one as `[kind, metre]` or `[kind, from, to]`, in metres from the first point of the line (`line_starts`).
+  - In Irakleio `condition` is the plan's own rating: `good`, `worn` or `good_with_obstacles`. It does not say how it was judged. The plan does not settle which sidewalk is on which side, so where the two differ in width the sides are called `narrower` and `wider`. The filter `marked` `poor condition` finds what is rated `poor` in Athens and `worn` in Irakleio.
   - No source says what width is left. A side without marks is unknown, not free. `about_marks` says this with every answer that has marks: pass it on.
 - `ramps_and_crossings` has what a source drew, and no source drew them all. What is not there is unknown. A crossing with `setting` `level_or_pedestrian_street` needs no ramp by the survey of Athens. Athens is of 2022, the ramps of Chania have no date, and for OpenStreetMap the date is the last edit.
 - `conditions` gives the credit and terms of every town in the answer. **You have to pass them on**, and they differ. Lamia is for non-commercial use only.

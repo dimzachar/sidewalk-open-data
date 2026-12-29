@@ -97,7 +97,7 @@ const MARKS =
 	"in_the_way lists what hinders a wheelchair or a person walking. No width left there is recorded. " +
 	'extent "side": at one point or more of that side of the block, and nobody recorded where. "none" means that every kind was looked for and none was marked. ' +
 	'extent "place" or "length": places has [kind, metre] or [kind, from, to], in metres along the line of the stretch from its first point, which line_starts gives where the line itself is not shown. ' +
-	"guide_path is the special tiles for blind people along the whole side, a part of it, or none. condition is the source's own rating. A date of null means that the source gives none.";
+	"guide_path is the special tiles for blind people along the whole side, a part of it, or none. condition is the source's own rating, in its own words, so do not compare towns. Sides called narrower and wider are the two sidewalks of a street whose source does not say which is on which side. A date of null means that the source gives none.";
 
 /** What a reader has to know about the marks of some stretches, for each town that has any here. */
 function aboutMarks(stretches: Array<Stretch>, towns: Record<string, Town>) {
@@ -154,7 +154,7 @@ const certainlyUnder = (stretch: Stretch, metres: number) =>
 const ON_A_SIDE = {
 	"something in the way": ({ in_the_way }: Marks) => in_the_way !== undefined && !in_the_way.includes("none"),
 	"guide path": ({ guide_path }: Marks) => guide_path === "whole" || guide_path === "part",
-	"poor condition": ({ condition }: Marks) => condition === "poor",
+	"poor condition": ({ condition }: Marks) => condition === "poor" || condition === "worn",
 };
 type Marked = keyof typeof ON_A_SIDE;
 /** What a source must have looked for, before an empty answer says anything. */
@@ -317,7 +317,7 @@ function buildServer(): McpServer {
 			title: "Streets around a point",
 			description:
 				"Road and sidewalk widths of the street stretches within a radius of a point, nearest first, with the total length by kind of sidewalk. " +
-				"In Athens and Chania also what is in the way on each sidewalk, and in Athens the guide path for blind people and the condition. " +
+				"In Athens and Chania also what is in the way on each sidewalk, in Athens the guide path for blind people, and in Athens and Irakleio (Attica) the condition. " +
 				"Use it for questions such as which streets near a school have no sidewalk. The totals count the whole area, not only this page.",
 			inputSchema: z.object({
 				...point,
@@ -335,7 +335,9 @@ function buildServer(): McpServer {
 				marked: z
 					.enum(["something in the way", "guide path", "poor condition"])
 					.optional()
-					.describe("Only stretches where a source marks this on at least one side. Few towns have marks: see list_towns"),
+					.describe(
+						'Only stretches where a source marks this on at least one side. "poor condition" is what a source rates poor (Athens) or worn (Irakleio in Attica). Few towns have marks: see list_towns',
+					),
 				...paging,
 			}),
 			annotations: readOnly,
@@ -430,7 +432,7 @@ function buildServer(): McpServer {
 		{
 			title: "A street by name",
 			description:
-				"Widths along one street, by its Greek name, and in Athens and Chania what is in the way on its sidewalks. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
+				"Widths along one street, by its Greek name, in Athens and Chania what is in the way on its sidewalks, and in Athens and Irakleio (Attica) their condition. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
 			inputSchema: z.object({
 				town: townName,
 				name: z.string().min(2).max(80).describe("Name in Greek, for example Αβέρωφ"),
