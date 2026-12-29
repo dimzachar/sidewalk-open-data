@@ -12,7 +12,7 @@ The question names neither the class of a municipality nor a delay. No source he
 
 ## What is known of each plan
 
-`access_plan` in `data/towns/<town>.json` has one sentence, its address and the day it was read. `approved` is true only where a source says that a body of the municipality approved the plan. Then the question asks what was done since, and where the plan can be read, unless `online` says that it stands at the address. Where a plan is known but no approval was found, it asks whether it was approved. Where nothing is known, it asks whether there is one.
+`access_plan` in `data/towns/<town>.json` has one sentence, its address and the day it was read. `approved` is true only where a source says that a body of the municipality approved the plan. Then the question asks what was done since, and where the plan can be read, unless `online` says that it stands at the address. Where a plan is known but no approval was found, it asks whether it was approved. Where nothing is known, it asks whether there is one. `recorded` is there only where the municipality itself says that data on its streets were taken for the plan, and they are not online: Xanthi and Kilkis. The question quotes that and asks for the data, with the volume that the ministerial decision names for them (Π1), instead of asking whether anything was measured.
 
 For Edessa and Veria only the title of the municipality's own page could be read. Lemnos and Kallithea have no entry: notes from earlier searches speak of a plan there, and no page that says so could be opened.
 

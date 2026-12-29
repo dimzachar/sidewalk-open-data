@@ -31,7 +31,8 @@ finding    what the municipality's own plan says about its sidewalks, for the le
 finding_about  the same finding for the open dataset, so that others can cite the municipality: "plan" in both languages, "page", "published", the year or month, "published_from", "plan" where the plan prints it
            or "file" where only its file has a date, and "counts" in both languages, what the figure is a share of. A town in the common tables needs it (scripts/build_open_data.py)
 access_plan  what is known of the municipality's accessibility plan (Σ.Α.Π.), for the question for the council of a town without sidewalk widths: "approved", whether a source says so, "online", only where the plan itself can be read at "url", "en" and "el", one sentence with
-           the date or the number of the decision, "url", where that stands, and "seen", the day it was read. Without it the question asks whether there is such a plan (docs/accessibility-plans.md)
+           the date or the number of the decision, "url", where that stands, and "seen", the day it was read. "recorded", only where the municipality itself says that data on the streets were taken for the plan and
+           they are not online: "en" and "el", what it says, and "url", where. The question then asks for them. Without access_plan the question asks whether there is such a plan (docs/accessibility-plans.md)
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the description of the open dataset for search engines (scripts/for_engines.py): in is "whole", "part", "crete" or "planned", and the words in both languages
 """
