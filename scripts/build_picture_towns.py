@@ -19,7 +19,7 @@ pressed together by 7% in the study. Rethymno's sidewalks and Lemnos are drawn i
 "fill" is the colour in which OpenStreetMap paints a main road, where it could pass for a pale legend colour. It is painted white before reading.
 "legend" is for thin road lines on an aerial photo, where red looks brown: the true colours of the legend, "wide" how wide the lines are drawn and "near" how far
 around a street the picture is compared, in metres. single() then draws every possible answer. A colour without a class is no width: steps, pedestrian streets, black borders.
-"unclear" are stretches, with the side (1 left, -1 right, 0 the road), whose colour belongs to another street when looked at by eye. They stay blank.
+"unclear" are stretches, with the side or sides (1 left, -1 right, 0 the road), whose colour belongs to another street when looked at by eye. They stay blank.
 "pool" is for a map whose pixels are larger than a road: a stretch is then read together with the rest of its street that near, in metres.
 "placed" is True for a picture that shows too few streets for align(): "start", found by hand and by the drawn lines, is then used as it is. "gap" is for a map drawn so
 large that the two lines of a street stand apart: the least and most metres between them, for pair(), with "slack". "again" is for a map that may show streets of an
@@ -66,6 +66,13 @@ RETHYMNO = ((24.42, 35.335, 24.55, 35.385),
             (24.580, 35.377, 24.591, 35.388),
             (24.559, 35.374, 24.581, 35.392),
             (24.595, 35.383, 24.618, 35.401))
+# sides of the settlements that were read from another street, at a junction or where two colours run together, looked at by eye. BOTH is the whole street
+BOTH = (1, -1)
+MISREAD = {
+    412: {'589256164-4': 1, '107459749-4': BOTH},      # also on the maps of page 413 and 419: the first differs there, the second is a link that crosses the drawn street
+    413: {'589256164-4': 1, '1057971901-0': 1, '582161368-1': 1, '247909071-9': -1, '383669671-0': -1, '383669671-2': 1, '383669671-3': 1,
+          '519593133-0': 1, '519593135-0': BOTH, '519593135-1': BOTH, '519593135-3': 1},
+    415: {'26243770-2': BOTH}, 418: {'1536891207-0': BOTH, '1536891208-0': BOTH, '1581219117-0': BOTH}, 419: {'107459749-4': BOTH}}
 PLAN = 'https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf'
 MISSING, DOTS = ('none', (112, 33, 33)), (None, (172, 60, 62))         # how the thin lines come out there, and the dots of the walking route between them
 WIDER = [('1.65-2.05', (45, 35, 190)), ('1.65-2.05', (95, 85, 190)), ('>2.05', (75, 150, 55)), ('>2.05', (110, 160, 100))]
@@ -130,14 +137,14 @@ TOWNS = {
         colours=[('>2.1', (35, 184, 232)), ('1.5-2.1', (155, 252, 50)), ('<1.5', (250, 150, 152)), ('none', (225, 25, 32)), ROADS[0]],
         window=(3, 11), block=200, reach=20, least=12, skip=[(0, 620, 365, 1053), (1172, 0, 1489, 1053), (0, 0, 370, 70)])]),
     'rethymno': dict(prefix='ret', date='2023-11', road_date='2021-11', maps=[
-        dict(url=PLAN, page=412, width=1490, box=RETHYMNO, ground=False,
+        dict(url=PLAN, page=412, width=1490, box=RETHYMNO, ground=False, unclear=MISREAD[412],
              start=[[5.37726, .02788], [-.02762, 6.55845], [540836.6, 3917238.178]],
              colours=[('none', (115, 15, 18)), ('1.0-1.65', (222, 30, 38)), ('1.65-2.05', (45, 35, 190)), ('>2.05', (75, 150, 55))],
              apart=4.5, wide=9, near=12, block=130, reach=14, skip=[(965, 0, 1490, 1053), (0, 0, 965, 440)]),
-        dict(url=PLAN, page=413, width=1490, box=RETHYMNO, placed=True, again=True, start=[[5.37721, .02677], [-.0253, 6.55561], [545434.26, 3917457.06]],
+        dict(url=PLAN, page=413, width=1490, box=RETHYMNO, placed=True, again=True, unclear=MISREAD[413], start=[[5.37721, .02677], [-.0253, 6.55561], [545434.26, 3917457.06]],
              colours=[('none', (115, 15, 18)), ('1.0-1.65', (222, 30, 38)), ('1.65-2.05', (45, 35, 190)), ('>2.05', (75, 150, 55))],
              apart=4.5, wide=9, near=12, skip=[(965, 0, 1490, 1053), (0, 0, 965, 400), (0, 0, 14, 1053), (0, 670, 965, 1053)]),
-        *(dict(url=PLAN, page=page, width=1016 if page == 418 else 1490, box=RETHYMNO, placed=True, again=True, start=start, gap=gap, slack=.5 if page in MIXED else 1,
+        *(dict(url=PLAN, page=page, width=1016 if page == 418 else 1490, box=RETHYMNO, placed=True, again=True, unclear=MISREAD.get(page, {}), start=start, gap=gap, slack=.5 if page in MIXED else 1,
                colours=[MISSING, *(WIDER if page in MIXED else []), DOTS], skip=[(654, 0, 1016, 718), (600, 0, 654, 90)] if page == 418 else [(963, 0, 1490, 1053), (885, 0, 963, 130)])
           for page, gap, start in SETTLEMENTS),
         dict(url='https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf', page=63, width=1158, box=(24.42, 35.335, 24.55, 35.385), streets=RETHYMNO,
@@ -241,8 +248,7 @@ def read(town, t, m, folder):
     if 'legend' in m:
         drawn = [i for i in inside if lines[i].length >= SHORT]; kinds, paints = zip(*m['legend'])
         answers = dict(zip(drawn, read_sides.single(rgb, paints, A, [lines[i] for i in drawn], m['wide'], m['near'], stored)))
-        unclear = {i for i in inside if f'{S[i][0]}-{S[i][3]}' in m.get('unclear', {})}
-        found = {i: {0: None if answers.get(i) is None or i in unclear else kinds[answers[i]]} for i in inside}
+        found = {i: {0: None if answers.get(i) is None else kinds[answers[i]]} for i in inside}
     elif 'within' in m:
         got = {i: read_sides.middle(rgb, colours, A, lines[i], m['within'], m.get('end', 8.0), m.get('share', .5)) for i in inside}
         beside = lambda i: [j for j in tree.query(lines[i].buffer(m['pool']), 'intersects') if j in got and S[j][0] == S[i][0]] if 'pool' in m else [i]
@@ -256,7 +262,10 @@ def read(town, t, m, folder):
         for i in inside:
             blocked = lambda ray: any(j != i for j in tree.query(ray, 'intersects'))
             got = read_sides.sides(rgb, colours, A, lines[i], m['window'], m.get('faint'), blocked) if lines[i].length >= m.get('least', 0) else {1: [], -1: []}
-            found[i] = {s: None if m.get('unclear', {}).get(f'{S[i][0]}-{S[i][3]}') == s else one(v) for s, v in got.items()}
+            found[i] = {s: one(v) for s, v in got.items()}
+    for i in inside:
+        sides = m.get('unclear', {}).get(f'{S[i][0]}-{S[i][3]}', ())
+        found[i] |= dict.fromkeys(sides if isinstance(sides, tuple) else (sides,))
     for route in map(LineString, t.get('bare', {}).values()):
         beside = route.buffer(ALONG[0], cap_style='flat')
         for i in inside:

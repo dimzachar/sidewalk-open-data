@@ -1,5 +1,6 @@
 """Rethymno: sidewalks from the accessibility plan and roads from the mobility plan, both read from pictures."""
 import build_open_data
+from build_picture_towns import MISREAD
 from picture_town import ROADS, ROOT, WALKS, Town
 
 TOWN = Town('rethymno')
@@ -27,6 +28,14 @@ def test_the_smaller_settlements_are_as_their_maps_show_them():
         rows = around(lon, lat); m = TOWN.metres(WALKS, rows=rows); del m[None]
         assert set(m) == {'none'} and m['none'] > 1000 and not any(p['survey_road_class_m'] for p in rows), (lon, lat, m)
     assert not around(24.3024, 35.2543), 'Myriokefala has one line per street, so its side is not sure'
+
+def test_a_side_that_the_map_does_not_show_clearly_stays_blank():
+    """Looked at by eye on PDF pages 413, 415, 418 and 419: the colour there belongs to another street, or two colours run together."""
+    rows = {p['id']: p for p in (f['properties'] for f in TOWN.features)}
+    for sides in MISREAD.values():
+        for name, side in sides.items():
+            for s in side if isinstance(side, tuple) else (side,): assert not rows.get(f'ret-{name}', {}).get(WALKS[0 if s == 1 else 1]), name
+    assert rows['ret-247909071-9'][WALKS[0]] == 'none', 'the other side of the same street is clear'
 
 def test_the_coast_road_of_pigianos_kampos_has_a_sidewalk_on_the_inland_side_only():
     """Page 427: green to the south, none to the north."""
