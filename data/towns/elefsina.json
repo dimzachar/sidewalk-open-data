@@ -35,8 +35,8 @@
    "el": "Τα πλάτη προέρχονται από δύο χάρτες του ΣΒΑΚ του δήμου, από απογραφή του 2022 στις κεντρικές περιοχές της Ελευσίνας και της Μαγούλας. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."
   },
   "from.elefsina": {
-   "en": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Elefsina</a>, stage 2.</b> Figures 17 and 18, on PDF pages 46 and 47, show whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes are used.",
-   "el": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Ελευσίνας</a>, στάδιο 2.</b> Οι εικόνες 17 και 18, στις σελίδες 46 και 47 του PDF, δείχνουν αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους."
+   "en": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Elefsina</a>, stage 2.</b> Figures 17 and 18, on PDF pages 46 and 47, show whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes and one finding of the plan are used.",
+   "el": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Ελευσίνας</a>, στάδιο 2.</b> Οι εικόνες 17 και 18, στις σελίδες 46 και 47 του PDF, δείχνουν αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και μία διαπίστωση του σχεδίου."
   },
   "read.elefsina_part": {
    "en": "<b>Only the central areas of Elefsina and Magoula were surveyed.</b> The rest of the municipality is unknown. The island between two carriageways is not counted as a sidewalk.",
@@ -116,5 +116,11 @@
   "email": "protoc@elefsina.gr",
   "page": "https://elefsina.gr/el/tilefonikos-katalogos",
   "seen": "2026-12-28"
+ },
+ "finding": {
+  "en": "The municipality’s own mobility plan (stage 2, page 44) finds that only 10% of the sidewalks it recorded are wide enough, which it takes to be at least 1.5 m clear.",
+  "el": "Το ΣΒΑΚ του ίδιου του δήμου (στάδιο 2, σελίδα 44) βρίσκει ότι μόλις το 10% των πεζοδρομίων που κατέγραψε έχει επαρκές πλάτος, δηλαδή τουλάχιστον 1,5 μ. καθαρό.",
+  "why": {"en": "The share above leaves out pedestrian streets.", "el": "Το ποσοστό πιο πάνω δεν μετρά τους πεζόδρομους."},
+  "url": "https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf#page=45"
  }
 }

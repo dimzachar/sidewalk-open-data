@@ -113,5 +113,11 @@
  "pages": {
   "Lamia accessibility plan": "https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf"
  },
- "letter": {"email": "protokollo@lamia-city.gr", "page": "https://www.lamia.gr/", "seen": "2026-12-27"}
+ "letter": {"email": "protokollo@lamia-city.gr", "page": "https://www.lamia.gr/", "seen": "2026-12-27"},
+ "finding": {
+  "en": "The municipality’s own accessibility plan (deliverable Π.1, June 2023, pages 96 and 101) finds that, of the sides of blocks it examined, 32% have a sidewalk under 1.5 m and 3% have none, and that 63% of the sidewalks have obstacles where pedestrians walk.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας του ίδιου του δήμου (παραδοτέο Π.1, Ιούνιος 2023, σελίδες 96 και 101) βρίσκει ότι από τις πλευρές τετραγώνων που εξέτασε το 32% έχει πεζοδρόμιο κάτω από 1,5 μ. και το 3% δεν έχει καθόλου, και ότι το 63% των πεζοδρομίων έχει εμπόδια εκεί όπου περπατούν οι πεζοί.",
+  "why": {"en": "The share above leaves out pedestrian streets.", "el": "Το ποσοστό πιο πάνω δεν μετρά τους πεζόδρομους."},
+  "url": "https://www.lamia.gr/sites/default/files/field/file/article/2023-11/%CE%A0%CE%91%CE%A1%CE%91%CE%94%CE%9F%CE%A4%CE%95%CE%9F%201_%CE%A3%CE%91%CE%A0%20%CE%94%CE%97%CE%9C%CE%9F%CE%A5%20%CE%9B%CE%91%CE%9C%CE%99%CE%95%CE%A9%CE%9D.pdf#page=97"
+ }
 }

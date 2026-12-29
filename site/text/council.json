@@ -18,6 +18,7 @@
   "council.key.road_from": {"en": "Road of {w} m or more", "el": "Οδόστρωμα από {w} μ. και πάνω"},
   "council.key.no_width": {"en": "No clear width", "el": "Χωρίς σαφές πλάτος"},
   "council.key.numbers": {"en": "the streets of the next list", "el": "οι δρόμοι της επόμενης λίστας"},
+  "council.own": {"en": "<b>From the municipality itself.</b> {text}", "el": "<b>Από τον ίδιο τον δήμο.</b> {text}"},
   "council.figures": {"en": "The main figures", "el": "Τα βασικά στοιχεία"},
   "council.fix": {"en": "Streets to look at first", "el": "Δρόμοι για να εξεταστούν πρώτοι"},
   "council.fix_lead": {"en": "They have the least sidewalk and the most reasons to need one nearby. The numbers are on the map.", "el": "Έχουν το λιγότερο πεζοδρόμιο και τους περισσότερους λόγους να το χρειάζονται. Οι αριθμοί είναι και στον χάρτη."},

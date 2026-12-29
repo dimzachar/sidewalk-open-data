@@ -42,8 +42,8 @@
    "el": "Τα πλάτη προέρχονται από έναν χάρτη του ΣΒΑΚ του δήμου, από την απογραφή του κέντρου. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."
   },
   "from.chalkida": {
-   "en": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Chalkida</a>, stage 2.</b> Figure 18, on PDF page 66, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes are used.",
-   "el": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Χαλκιδέων</a>, στάδιο 2.</b> Η εικόνα 18, στη σελίδα 66 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους."
+   "en": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Chalkida</a>, stage 2.</b> Figure 18, on PDF page 66, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes and one finding of the plan are used.",
+   "el": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Χαλκιδέων</a>, στάδιο 2.</b> Η εικόνα 18, στη σελίδα 66 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και μία διαπίστωση του σχεδίου."
   },
   "read.chalkida_part": {
    "en": "<b>Only the centre of Chalkida was surveyed,</b> and the road to the bridge on the mainland side. The rest of the municipality is unknown. The plan gives no day for this survey. Its traffic and parking counts are from September to November 2020.",
@@ -132,5 +132,11 @@
  "pages": {
   "Chalkida mobility plan": "https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf"
  },
- "letter": {"email": "contact@dchalkideon.gr", "page": "https://dimoschalkideon.gr/", "seen": "2026-12-27"}
+ "letter": {"email": "contact@dchalkideon.gr", "page": "https://dimoschalkideon.gr/", "seen": "2026-12-27"},
+ "finding": {
+  "en": "The municipality’s own mobility plan (stage 2, page 63) finds that about 30% of the sidewalks it recorded in the centre are wide enough, which it takes to be at least 1.5 m clear.",
+  "el": "Το ΣΒΑΚ του ίδιου του δήμου (στάδιο 2, σελίδα 63) βρίσκει ότι περίπου το 30% των πεζοδρομίων που κατέγραψε στο κέντρο έχει επαρκές πλάτος, δηλαδή τουλάχιστον 1,5 μ. καθαρό.",
+  "why": {"en": "The share above leaves out pedestrian streets.", "el": "Το ποσοστό πιο πάνω δεν μετρά τους πεζόδρομους."},
+  "url": "https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf#page=64"
+ }
 }

@@ -13,6 +13,7 @@ What it counts, for every school of /schools and also for those that are not on 
 school/<town>.json   {name, limit, note, usable, drawn, credit, letter, marks, sources, widths: [{en, el}], places: [...]}, each school as
   note is what the letter must say about the source, and usable whether its widths are not those of the whole sidewalk
   marks is {source, year, kinds: {name: {en, el}}}, only where the survey says what hinders a wheelchair (in_the_way.py)
+  finding is {en, el, url}, what the municipality's own plan says of its sidewalks, only in such a town (town_files.py)
   spots is {source, kinds: {name: {en, el}}}, only where the source marks exact places
   parked is {en, el}, the source of the vehicles counted on sidewalks, only in such a town
   ramps is {year} where the source records the ramps of crossings, and {source} where it rates ramps, only in such a town
@@ -297,7 +298,7 @@ def build(data, page, out, preview, kind=SCHOOL):
         # what sets a source apart is the first sentence of "why" in the file of its town
         note = {l: texts['school.no_none'][l] for l in LANGS} if not t['says_none'] else {l: t['why'][l].split('. ')[0] + '.' for l in LANGS} if t['why'] else None
         with open(f'{out}/{kind.name}/{town}.json', 'w', encoding='utf8') as f:
-            told[town] = {'name': t['name'], 'limit': t['limit'], 'note': note, 'usable': bool(t['why'] and t['says_none']), 'drawn': t['drawn'], 'letter': letters.get(town, {}),
+            told[town] = {'name': t['name'], 'limit': t['limit'], 'note': note, 'usable': bool(t['why'] and t['says_none']), 'drawn': t['drawn'], 'letter': letters.get(town, {}), **({'finding': {k: files[town]['finding'][k] for k in ('en', 'el', 'url')}} if 'finding' in files[town] else {}),
                        **({'spots': {'year': year, 'source': texts[f'way.source.{town}'], 'kinds': {k: texts[f'way.{k}.{town}'] for kind in sorted({k for v in spots.values() for k, _ in v}) for k in (kind, f'{kind}.one') if f'way.{k}.{town}' in texts}}} if spots else {}),
                        **({'marks': {'source': title(), 'year': year, 'kinds': {k: texts[f'way.{k}.{town}'] for k in sorted({k for _, some in [*marks.values(), *loose.values()] for k in some})}}} if marks else {}),
                        **({'parked': texts[f'way.parked_source.{town}']} if parked else {}),

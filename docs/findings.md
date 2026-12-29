@@ -1,0 +1,39 @@
+# What the municipalities' own plans say
+
+A municipality can hardly dismiss its own finding. Where a plan that the site already uses has a sentence or figure about the sidewalks of the town, the site quotes it with its page. It is `finding` in `data/towns/<town>.json` (`scripts/town_files.py` says what goes in it), and it stands
+
+- in the report of the town, under the headline;
+- in the question for the municipal council, under the headline;
+- in the ready letters, only where the letter stays within its limit of words without leaving anything out. In Athens that is so in a minority of the letters about schools, hospitals and stops.
+
+It is what the plan says, not a figure of this site. Where it differs from the town's headline, `why` says in one short sentence what each of them counts.
+
+## What was read (29 December 2026)
+
+| Town | Page | The plan's finding | Our headline |
+| --- | --- | --- | --- |
+| Chania | 123, again on 196 | about 68% of the length of the sidewalks examined along the main road network (about 45 km, summer to autumn 2019) has no free passage of 1.5 m. Each side counts by itself, and obstacles count | 45%, by the whole width |
+| Acharnes | 110 | about 21% are wide enough | 86% are not, without pedestrian streets |
+| Elefsina | 44 | 10% are wide enough | 92% are not, without pedestrian streets |
+| Chalkida | 63 | about 30% are wide enough | 80% are not, without pedestrian streets |
+| Agioi Anargyroi-Kamatero | 29, 30 | 1.28 m on average, about 40% as wide as required | 65% are 1.5 m or less |
+| Rafina | 8-6 | 87.74% without a proper sidewalk or under 1.5 m. Its other figure, 53% with none, does not match its own map | 92% |
+| Lamia | 96, 101 | 32% under 1.5 m, 3% none, 12% pedestrian streets; obstacles on 63% | 40%, without pedestrian streets |
+| Elliniko-Argyroupoli | 44 of the file | obstacles limit the free passage of 1.50 m on 85% | 32%, by the whole width |
+| Florina | 49 | most streets in the centre have sidewalks under 1.5 m in total | 46% of the length of their sides |
+| Kos | 38 of the file | too narrow in most of the municipality | 12%, only around the harbour |
+| Lykovrysi-Pefki | 145 | about 25% are 0.80 to 1.50 m, 15% less | 41% |
+| Mykonos | 92 of the file | under 1.0 m where there are any | no sidewalk widths |
+| Ilioupoli | 5 of the file | wide enough, but equipment as a rule hinders pedestrians | 12% |
+| Irakleio, Attica | 167 | narrow sidewalks and many obstacles in the centre | 25% |
+| Athens | 208 | over 57% in poor condition | by width only |
+
+## Left out
+
+- **Piraeus, Dafni-Ymittos, Serres, Larissa, Eleousa**: their terms, or the permission that the site has, cover the widths and not a quote from the plan.
+- **Chaidari**: page 20 calls the sidewalks of the main streets wide enough, while its own map gives 77% of 1.5 m or less.
+- **Rethymno**: the plan judges the sidewalks around single schools and streets only.
+- **Lemnos**: its sentence about missing sidewalks stands word for word in the plan of Mykonos too, so it is no finding about Lemnos.
+- **Orestiada, Argos**: nothing about the sidewalks of the town was found in the slides of Orestiada, and the plan of Argos could not be opened again.
+- Statements about the condition of the sidewalks in Acharnes, Elefsina, Chalkida and Agioi Anargyroi-Kamatero, because only the widths of those plans may be used.
+- Towns with planned widths only: they have no such plan here.

@@ -5,6 +5,7 @@
      /schools and /health (scripts/build_report.py), the presses on "I can't pass here" from cant-pass.js, and the question for the council from scripts/build_question.py. tests/test_report.py compares them.
    - A section that the town has no data for is left out. A town with planned widths only gets its plan, called that, and never a list of what to fix.
    - Under the streets to look at first it says for how many metres their sidewalks are rated poor (poor), and how many ramps are missing, in poor condition or rated not adequate there (ramps), for all of them together.
+   - What the municipality's own plan finds about its sidewalks stands under the headline, with its page and why the two figures differ (finding in data/towns/<town>.json).
    - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
    - Everything is black, white and grey, and is also said in words, because most councils print without colour.
    - The QR code leads to the site's address in data/site.json, not to the one in the address bar, because paper stays. */
@@ -30,7 +31,7 @@ const Report = (() => {
 #paper .s a::after{font-size:7.5pt}}`;
 
   /** Where the list names what is in a wheelchair's way, the lines stand a little closer. So no list gets shorter for it, and the report still fits on four pages. */
-  const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.33}#paper section{margin-top:4mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.25}#paper p{margin-bottom:1.4mm}#paper-question .un{font-size:9pt}#paper-question .un>div{grid-template-columns:4fr 3fr}}`;
+  const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.33}#paper section{margin-top:4mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.25}#paper p{margin-bottom:1.4mm}#paper-question .un{font-size:9pt}#paper-read{font-size:9pt;line-height:1.3}#paper-question .un>div{grid-template-columns:4fr 3fr}}`;
 
   /** The address of the town, or of its open district, in the language of the report. */
   const target = ({ site, area, part, lang }) => {
@@ -68,10 +69,10 @@ const Report = (() => {
   }
 
   /** The streets in grey, with the numbers of the list on them. spots: for each number, the lines where it may stand, the best first. */
-  function map({ rows, T, num, can }, ink, spots) {
+  function map({ rows, T, num, can, own }, ink, spots) {
     const [, lat] = rows[0].xy[0], east = 111320 * Math.cos(lat * Math.PI / 180), flat = xy => xy.map(([x, y]) => [x * east, y * 110950]);
     const lines = rows.map(p => ({ k: ink(p), q: flat(p.xy) })), read = lines.filter(l => l.k !== 'unknown'), [xs, ys] = extent((read.length ? read : lines).flatMap(l => l.q));
-    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1], Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
+    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1] - (own ? 12 : 0), Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
     const at = q => q.map(([x, y]) => [WIDE / 2 + (x - (xs[0] + xs[1]) / 2) * k, high / 2 - (y - (ys[0] + ys[1]) / 2) * k]);
     const canvas = document.createElement('canvas'); canvas.width = WIDE * DOTS; canvas.height = Math.round(high * DOTS);
     const c = canvas.getContext('2d'); c.scale(DOTS, DOTS); c.fillStyle = '#fff'; c.fillRect(0, 0, WIDE, high); c.lineCap = c.lineJoin = 'round';
@@ -212,8 +213,9 @@ const Report = (() => {
     const said = part || !t.on.parts ? say.ttl : null, words = !walk ? null : crete ? { ...Summary.parts(t, area, t.rows), covers: '', how: '' }
       : Brief.parts({ ...t, headline: said ? null : n => t.whole[t.lang].replace('{n}', n) }, t.rows.filter(t.walked));
     const { ink, keys } = inks(t), link = target(t);
+    const own = (await t.get('findings.json').catch(() => ({})))[area]; // it takes two or three lines of the first page, so the map is that much lower
     const [pressed, asked] = await Promise.all([CantPass.paper(area, t.rows, { ...t, table }), question(t)]);
-    const short = { ...t, full: Boolean(pressed && asked) }, top = walk ? await first(short) : null, picture = map(t, ink, top?.spots || []);
+    const short = { ...t, full: Boolean(pressed && asked) }, top = walk ? await first(short) : null, picture = map({ ...t, own }, ink, top?.spots || []);
     const [plan, gap, near, unknown, qr] = await Promise.all([planned(t), walk ? gaps(short) : '', beside(short), unread(short), code(link)]);
     const headline = said || /<b>(.*?)\.?<\/b>/.exec(words.figures)[1], day = new Date().toLocaleDateString(t.lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     // the headline is the first figure, so its sentence is not repeated in the list. Its basis is
@@ -221,7 +223,7 @@ const Report = (() => {
     if (lead && !crete && lead.querySelector('b').textContent.startsWith(headline)) { basis = (t.sees('obstacles') ? basis + ' ' : '') + lead.querySelector('.s').innerHTML; lead.remove(); }
     const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
-      ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>
+      ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}
       <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>1–${top.spots.length}</b> ${T('council.key.numbers')}</span>` : ''}</figcaption></figure>
       ${walk ? `<h2>${T('council.figures')}</h2>${list.innerHTML}` : ''}${top?.html || ''}${pressed}${gap}${near}${plan}${unknown}${asked}
       <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;

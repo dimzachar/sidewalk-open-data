@@ -52,8 +52,8 @@
    "el": "Τα πλάτη προέρχονται από δύο σχέδια του ΣΒΑΚ του δήμου, με ημερομηνία Νοέμβριος 2022. Δίνουν το οδόστρωμα σε μέτρα και μια κατηγορία για κάθε πεζοδρόμιο, για τους περισσότερους δρόμους του δήμου."
   },
   "from.lykovrysi-pefki": {
-   "en": "<b><a href=\"https://likovrisipefki.gr/polites/sxediou-viosimis-astikis-kinitikotitas-svak.html\">Mobility plan, Municipality of Lykovrysi-Pefki</a>, drawing Χ.4.</b> <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_1.pdf\">Sheet 1</a> and <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_2.pdf\">sheet 2</a>, by A. & I. Presvelos & Co. and IRIS, show the width of the road and the class of each sidewalk. No reuse terms are stated, so the source is credited and only the widths are used.",
-   "el": "<b><a href=\"https://likovrisipefki.gr/polites/sxediou-viosimis-astikis-kinitikotitas-svak.html\">ΣΒΑΚ, Δήμος Λυκόβρυσης-Πεύκης</a>, σχέδιο Χ.4.</b> Το <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_1.pdf\">φύλλο 1</a> και το <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_2.pdf\">φύλλο 2</a>, των Α.&Ι. Πρέσβελος και ΣΙΑ ΟΕ και ΙΡΙΣ ΟΕ, δείχνουν το πλάτος του οδοστρώματος και την κατηγορία κάθε πεζοδρομίου. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+   "en": "<b><a href=\"https://likovrisipefki.gr/polites/sxediou-viosimis-astikis-kinitikotitas-svak.html\">Mobility plan, Municipality of Lykovrysi-Pefki</a>, drawing Χ.4.</b> <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_1.pdf\">Sheet 1</a> and <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_2.pdf\">sheet 2</a>, by A. & I. Presvelos & Co. and IRIS, show the width of the road and the class of each sidewalk. No reuse terms are stated, so the source is credited and only the widths and one finding of the plan are used.",
+   "el": "<b><a href=\"https://likovrisipefki.gr/polites/sxediou-viosimis-astikis-kinitikotitas-svak.html\">ΣΒΑΚ, Δήμος Λυκόβρυσης-Πεύκης</a>, σχέδιο Χ.4.</b> Το <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_1.pdf\">φύλλο 1</a> και το <a href=\"https://likovrisipefki.gr/images/sbak/A%20PHASE/CH4.%20GEOMETRIKA%20CHARAKTERISTIKA%20ODON_2.pdf\">φύλλο 2</a>, των Α.&Ι. Πρέσβελος και ΣΙΑ ΟΕ και ΙΡΙΣ ΟΕ, δείχνουν το πλάτος του οδοστρώματος και την κατηγορία κάθε πεζοδρομίου. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη και μία διαπίστωση του σχεδίου."
   },
   "read.lykovrysi-pefki_block": {
    "en": "<b>The plan gives one cross-section per block, not the narrowest point.</b> It is shown here for the block it stands on, up to 100 m away. The street may be narrower or wider elsewhere.",
@@ -137,5 +137,10 @@
  "pages": {
   "Lykovrysi-Pefki mobility plan": "https://likovrisipefki.gr/polites/sxediou-viosimis-astikis-kinitikotitas-svak.html"
  },
- "letter": {"email": "protokollo@likovrisipefki.gr", "page": "https://likovrisipefki.gr/epikoinonia/stoixeia-epikoinonias.html", "seen": "2026-12-27"}
+ "letter": {"email": "protokollo@likovrisipefki.gr", "page": "https://likovrisipefki.gr/epikoinonia/stoixeia-epikoinonias.html", "seen": "2026-12-27"},
+ "finding": {
+  "en": "The municipality’s own mobility plan (technical report of phase A, November 2022, page 145) finds that about 25% of the sidewalks are 0.80 to 1.50 m wide and another 15% under 0.80 m, more than half of which are missing altogether.",
+  "el": "Το ΣΒΑΚ του ίδιου του δήμου (τεχνική έκθεση Α΄ φάσης, Νοέμβριος 2022, σελίδα 145) βρίσκει ότι περίπου το 25% των πεζοδρομίων έχει πλάτος 0,80 έως 1,50 μ. και άλλο ένα 15% κάτω από 0,80 μ., από το οποίο πάνω από το μισό έχει μηδενικό πλάτος.",
+  "url": "https://likovrisipefki.gr/images/sbak/A%20PHASE/TECHNIKE%20EKTHESE%20SBAK_TEUCHOS%201_compressed.pdf#page=153"
+ }
 }
