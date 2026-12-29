@@ -29,8 +29,9 @@ export interface Marks {
 	in_the_way?: Array<string>;
 	/** The same with their metres from the first point of the line, where the source is that exact. */
 	places?: Array<[kind: string, from: number, to?: number]>;
-	guide_path?: "whole" | "part" | "none";
+	guide_path?: "whole" | "part" | "present" | "none";
 	condition?: "poor" | "fair" | "good" | "works" | "worn" | "good_with_obstacles";
+	ramps?: "none" | "not_to_standard" | "present" | "to_standard";
 	/** Vehicles that stood illegally on the sidewalk. One count is of a whole side of a block: every stretch along it has it, with the same count_id. */
 	parked_on_sidewalk?: { vehicles: number; count_id: string };
 }
@@ -84,7 +85,7 @@ export interface Town {
 	known_km: { sidewalk_on_a_side: number; road: number; planned: number };
 	widths: Array<Pick<Width, "part" | "state" | "kind"> & { stretches: number }>;
 	marks?: Array<{
-		subject: "in_the_way" | "guide_path" | "condition" | "parked_on_sidewalk";
+		subject: "in_the_way" | "guide_path" | "condition" | "ramps" | "parked_on_sidewalk";
 		extents: Array<"side" | "place" | "length">;
 		stretches: number;
 		sides: number;
