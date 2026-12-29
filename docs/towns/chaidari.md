@@ -12,7 +12,8 @@ The picture is 605 x 428 pixels, and one pixel is 5 m. A street has two lines, o
 
 - The picture is laid on today's OpenStreetMap streets (0.5 m off in the middle case).
 - Every possible pair of classes is drawn on every street with coloured lines, at the size and with the JPEG settings of the picture, and moved up to 4 m sideways. The pair nearest to the picture is kept.
-- A side has a class only when every other class there fits clearly worse. 14.0 km of street sides have one, and 0.85 km of street is pedestrian. The rest is blank.
+- A side has a class only when every other class there fits clearly worse. 12.1 km of street sides have one, and 0.85 km of street is pedestrian. The rest is blank.
+- **The map compared by eye**, 29 December 2026: all 209 published stretches were looked at beside their class. Where the pixels do not show clearly which line lies on which side, or the colour belongs to another street, the side was taken out: 53 sides (1.9 km), in `UNCLEAR` in `scripts/build_picture_towns.py`. No side got another class by hand.
 - **On test maps with known classes, moved sideways at random, about 97% of the readings were right.** The mistakes are mostly between neighbouring classes. The real picture is less clean than the test maps, so expect more of them here.
 
 ## Terms
