@@ -39,6 +39,7 @@
  },
  "open_data": {
   "town": {
+   "features": {"crossing": "openstreetmap-access", "kerb": "openstreetmap-access", "steps": "openstreetmap-access", "guide_path": "agios-nikolaos-guide-path"},
    "coverage": {
     "en": "Most streets of the town.",
     "el": "Οι περισσότεροι δρόμοι της πόλης."

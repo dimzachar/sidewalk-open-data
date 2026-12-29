@@ -56,7 +56,7 @@ def test_unknown_none_and_planned_are_kept_apart():
         assert s['road'] == ('known' if firm else 'unknown') and s['planned'] == ('known' if any(w['state'] == 'planned' for w in s['widths']) else 'unknown'), s['id']
 
 def test_every_width_names_a_source_that_can_be_followed():
-    assert {w['source'] for s in ALL for w in s['widths']} | {m['source'] for t in INDEX['towns'].values() for m in t.get('marks', ())} == set(INDEX['sources'])
+    assert {w['source'] for s in ALL for w in s['widths']} | {m['source'] for t in INDEX['towns'].values() for k in ('marks', 'features') for m in t.get(k, ())} == set(INDEX['sources'])
     for name, s in INDEX['sources'].items():
         assert s['url'].startswith('https://'), name
         same(s['title'], s['title_el'], name); same(s['method']['en'], s['method']['el'], name)
@@ -108,16 +108,17 @@ def test_v1_keeps_its_columns():
     assert B.STRETCH_TABLE == 'town id street_name road_class on_foot length_m left_faces right_faces sidewalk_left sidewalk_right road planned lat lon'.split()
     assert B.WIDTH_TABLE == 'town stretch_id street_name length_m part side side_faces state kind figure min_m max_m as_published date confidence source note note_el lat lon'.split()
     assert B.MARK_TABLE == INDEX['fields']['mark'] == 'town stretch_id street_name length_m side side_faces subject finding extent from_m to_m date source lat lon'.split()
+    assert B.FEATURE_TABLE == INDEX['fields']['feature'] == 'town feature_id feature streets stretch_ids setting ramps markings condition turning_space rating kerb step_count handrail step_ramp name date source source_id lat lon'.split()
     assert all(set(INDEX['fields']['stretch']) - {'marks'} == set(s) - {'marks'} for s in ALL) and 'marks' in INDEX['fields']['stretch'] and all(set(w) - {'note', 'note_el'} == set(B.WIDTH) for s in ALL for w in s['widths'])
 
 def test_every_column_and_word_is_explained_in_both_languages():
-    assert {f'open.field.{c}' for c in B.STRETCH_TABLE + B.WIDTH_TABLE + B.MARK_TABLE + ['marks']} == {k for k in TEXT if k.startswith('open.field.')}
+    assert {f'open.field.{c}' for c in B.STRETCH_TABLE + B.WIDTH_TABLE + B.MARK_TABLE + B.FEATURE_TABLE + ['marks']} == {k for k in TEXT if k.startswith('open.field.')}
     used = {(k, w[k]) for s in ALL for w in s['widths'] for k in ('part', 'kind', 'figure')} | {('known', s[k]) for s in ALL for k in ('sidewalk_left', 'sidewalk_right', 'road', 'planned')}
     assert not {f'open.value.{k}.{v}' for k, v in used} - set(TEXT)
     script = (ROOT / 'scripts/build_open_data.py').read_text(encoding='utf8')
     for k in TEXT:
         part = k.removeprefix('open.')
-        if part != k and not part.startswith(('field.', 'value.', 'rule.', 'answer.', 'api.', 'subject.')): assert part in script, f'{k} is not used'
+        if part != k and not part.startswith(('field.', 'value.', 'rule.', 'answer.', 'api.', 'subject.', 'things.')): assert part in script, f'{k} is not used'
 
 def test_files_are_small_enough_for_cloudflare():
     files = [f for f in (ROOT / '_site').rglob('*') if f.is_file()]

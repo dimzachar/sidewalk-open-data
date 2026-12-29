@@ -21,6 +21,7 @@ export default defineConfig({
 				"!/data/v1/towns/*",
 				"!/data/v1/streets/*",
 				"!/data/v1/narrowest/*",
+				"!/data/v1/features/*",
 				"!/squares/*",
 				"!/cant-pass/*",
 				// the tables of /streets lie several pages in one file (worker/tables.ts). The page of each town is a file

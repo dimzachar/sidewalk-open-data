@@ -39,6 +39,7 @@
  },
  "open_data": {
   "town": {
+   "features": {"steps": "openstreetmap-access"},
    "coverage": {
     "en": "The settlement. The 2020 survey covers only its centre.",
     "el": "Ο οικισμός. Η αποτύπωση του 2020 καλύπτει μόνο το κέντρο του."
