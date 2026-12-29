@@ -53,6 +53,7 @@
    "published": "2018"
   }
  },
+ "access_plan_about": {"state": "consultation", "source": "municipality", "read": "not_opened_again"},
  "open_data": {
   "town": {
    "coverage": {

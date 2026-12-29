@@ -37,6 +37,7 @@
    "el": "Τα πεζοδρόμια στην Ελούντα: τι είναι γνωστό"
   }
  },
+ "access_plan_about": {"state": "consultation", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "features": {"steps": "openstreetmap-access"},

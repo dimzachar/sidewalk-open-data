@@ -257,6 +257,7 @@
    "published": "2026-05-21"
   }
  },
+ "access_plan_about": {"state": "preparation", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

@@ -101,6 +101,7 @@
    "published": "2021-11"
   }
  },
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

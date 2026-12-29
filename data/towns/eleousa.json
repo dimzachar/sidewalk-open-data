@@ -107,6 +107,7 @@
    "published": "2021-07"
   }
  },
+ "access_plan_about": {"state": "consultation", "source": "municipality", "read": "title"},
  "open_data": {
   "town": {
    "coverage": {

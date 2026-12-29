@@ -101,6 +101,7 @@
    "published": "2023-12"
   }
  },
+ "access_plan_about": {"state": "approved", "source": "news_report", "read": "not_opened_again"},
  "open_data": {
   "town": {
    "coverage": {

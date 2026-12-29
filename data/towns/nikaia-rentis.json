@@ -58,6 +58,7 @@
    "published": "2026-05-06"
   }
  },
+ "access_plan_about": {"state": "consultation", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

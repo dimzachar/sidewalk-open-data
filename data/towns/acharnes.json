@@ -74,6 +74,7 @@
    "published": "2022"
   }
  },
+ "access_plan_about": {"state": "approved", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

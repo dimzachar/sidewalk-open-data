@@ -68,6 +68,7 @@
    "read.voula_blank"
   ]
  },
+ "access_plan_about": {"state": "consultation", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

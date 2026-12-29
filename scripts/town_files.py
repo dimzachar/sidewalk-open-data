@@ -34,6 +34,9 @@ finding_about  the same finding for the open dataset, so that others can cite th
 access_plan  what is known of the municipality's accessibility plan (Σ.Α.Π.), for the question for the council, and for the letters about a street in a town without sidewalk widths: "approved", whether a source says so, "online", only where the plan itself can be read at "url", "report", only where the address is a news report: the sentence then says so, and an approval is asked about, "en" and "el", one sentence with
            the date or the number of the decision, "url", where that stands, and "seen", the day it was read. "recorded", only where the municipality itself says that data on the streets were taken for the plan and
            they are not online: "en" and "el", what it says, and "url", where. The question then asks for them. Without access_plan the question asks whether there is such a plan (docs/accessibility-plans.md)
+access_plan_about  the same for the open dataset, for every town: "state", the furthest stage that the source speaks of (PLAN_STATES), "source", whose page it is: "municipality", "news_report" (where access_plan has "report"), "municipalities_union" (ΚΕΔΕ) or "other",
+           and "read", "page", "title" where only the title could be read, "earlier_copy", or "not_opened_again" where a second check could not open it. A town without access_plan has "seen", the day it was searched, or, as Lamia, "en", "el" and "url" of its own.
+           "nothing_found" says that nobody found a source, never that there is no plan
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the description of the open dataset for search engines (scripts/for_engines.py): in is "whole", "part", "crete" or "planned", and the words in both languages
 """
@@ -65,6 +68,18 @@ def cited(data):
         if 'finding_about' not in t: sys.exit(f'data/towns/{town}.json has a "finding" and no "finding_about": the open dataset has to say what it counts.')
         if 'kept_apart' in t['finding_about']: continue
         out[town] = {'statement': {k: t['finding'][k] for k in ('en', 'el')}, **t['finding_about'], 'url': t['finding']['url']}
+    return out
+
+PLAN_STATES = ('approved', 'drafted', 'consultation', 'preparation', 'funding', 'unconfirmed', 'nothing_found')      # the last two have no source
+
+def plan_states(data):
+    """What the open dataset says of each municipality's accessibility plan, by town: a plain fact with its address, so it is there for every town, whatever the terms of its widths."""
+    out = {}
+    for town, t in files(data).items():
+        about = t.get('access_plan_about'); known = t.get('access_plan') or (about if about and 'url' in about else None)
+        if not about or about['state'] not in PLAN_STATES or (known is None) != (about['state'] in PLAN_STATES[-2:]) or ('access_plan' in t and t['access_plan']['approved'] != (about['state'] == 'approved')) or bool(t.get('access_plan', {}).get('report')) != (about.get('source') == 'news_report'):
+            sys.exit(f'data/towns/{town}.json needs an "access_plan_about" with a state and source that fit its access_plan, also where nothing was found (docs/accessibility-plans.md).')
+        out[town] = {'state': about['state'], 'known': {k: known[k] for k in ('en', 'el')} if known else None, 'source_kind': about.get('source'), 'source_read': about.get('read'), 'url': known['url'] if known else None, 'seen': (known or about)['seen']}
     return out
 
 def shows(on_map):

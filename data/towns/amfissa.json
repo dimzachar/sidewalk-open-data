@@ -64,6 +64,7 @@
    "read.heraklion_blank"
   ]
  },
+ "access_plan_about": {"state": "drafted", "source": "municipalities_union", "read": "not_opened_again"},
  "open_data": {
   "town": {
    "coverage": {

@@ -37,6 +37,7 @@
    "el": "Τα πεζοδρόμια στον Άγιο Νικόλαο: τι είναι γνωστό"
   }
  },
+ "access_plan_about": {"state": "consultation", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "features": {"crossing": "openstreetmap-access", "kerb": "openstreetmap-access", "steps": "openstreetmap-access", "guide_path": "agios-nikolaos-guide-path"},

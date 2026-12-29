@@ -68,6 +68,7 @@
    "read.peristeri_blank"
   ]
  },
+ "access_plan_about": {"state": "drafted", "source": "municipality", "read": "page"},
  "open_data": {
   "town": {
    "coverage": {

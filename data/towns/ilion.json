@@ -40,6 +40,7 @@
    "published": "2026-11-26"
   }
  },
+ "access_plan_about": {"state": "consultation", "source": "other", "read": "not_opened_again"},
  "open_data": {
   "town": {
    "coverage": {

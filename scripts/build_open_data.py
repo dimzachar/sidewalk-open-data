@@ -22,6 +22,9 @@ RULES = ('unknown', 'planned', 'compare', 'passage', 'marks', 'share')      # wh
 STRETCH_TABLE = STRETCH + ['lat', 'lon']
 MARK_TABLE = ['town', 'stretch_id', 'street_name', 'length_m', 'side', 'side_faces', 'subject', 'finding', 'extent', 'from_m', 'to_m', 'date', 'source', 'lat', 'lon', 'vehicles', 'count_id']
 FINDING_TABLE = ['town', 'statement', 'statement_el', 'counts', 'counts_el', 'plan', 'plan_el', 'page', 'published', 'published_from', 'url']
+PLAN_TABLE = ['town', 'plan_state', 'known', 'known_el', 'source_kind', 'source_read', 'url', 'seen']      # the accessibility plan of each town's municipality
+PLAN_UNKNOWN = {'nothing_found': 'open.plan.nothing_found', 'unconfirmed': 'open.plan.unconfirmed'}      # the words where no source could be read
+PLAN_SOURCE = {'municipality': 'source.municipality', 'news_report': 'source.news_report', 'municipalities_union': 'source.municipalities_union', 'other': 'source.other'}
 FEATURE_TABLE = ['town', 'feature_id', 'feature', 'streets', 'stretch_ids', 'setting', 'ramps', 'markings', 'condition', 'turning_space', 'rating', 'kerb', 'step_count', 'handrail', 'step_ramp', 'name', 'date', 'source', 'source_id', 'lat', 'lon']
 WIDTH_TABLE = ['town', 'stretch_id', 'street_name', 'length_m', 'part', 'side', 'side_faces', *WIDTH[2:], 'note', 'note_el', 'lat', 'lon']
 
@@ -334,7 +337,8 @@ def counted(X):
     return out
 
 def build(data, page, out):
-    texts, towns, sources = load(data, page); cited = town_files.cited(data)      # what the municipalities' own plans say
+    texts, towns, sources = load(data, page); cited, plans = town_files.cited(data), town_files.plan_states(data)      # what the municipalities' own plans say, and how far their accessibility plans are
+    for x in plans.values(): x['known'] = x['known'] or texts[PLAN_UNKNOWN[x['state']]]
     base = f'{out}/data/{VERSION}'
     def save(name, text):
         body = text if isinstance(text, bytes) else text.encode('utf8')
@@ -373,7 +377,7 @@ def build(data, page, out):
             'known_km': {'sidewalk_on_a_side': km(s for s in S if {s['sidewalk_left'], s['sidewalk_right']} & {'known', 'none'}), 'road': km(s for s in S if s['road'] == 'known'), 'planned': km(s for s in S if s['planned'] == 'known')},
             'widths': [{'part': p, 'state': st, 'kind': k, 'stretches': len(ids)} for (p, st, k), ids in sorted(kinds.items())],
             **{k: t[k] for k in ('licence', 'commercial_use', 'changes_allowed', 'terms', 'terms_url', 'credit', 'openstreetmap', 'in_combined_file')},
-            'sources': sorted({w['source'] for s in S for w in s['widths']}), **({'marks': t['marked']} if t['marked'] else {}), **({'features': counted(t['things'])} if t['things'] else {}), **({'own_finding': cited[town]} if town in cited else {}),
+            'sources': sorted({w['source'] for s in S for w in s['widths']}), **({'marks': t['marked']} if t['marked'] else {}), **({'features': counted(t['things'])} if t['things'] else {}), **({'own_finding': cited[town]} if town in cited else {}), 'accessibility_plan': plans[town],
             'files': {'excel': f'towns/{town}.xlsx', 'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json', 'narrowest': f'narrowest/{town}.json', **({'marks_csv': f'towns/{town}-marks.csv'} if t['marked'] else {}), **({'features': f'towns/{town}-features.geojson', 'features_csv': f'towns/{town}-features.csv'} if t['things'] else {})}}
     pack_squares(out, squares)
     for (x, y), X in near.items(): save(f'features/{ZOOM}/{x}/{y}.json', rows('features', X))
@@ -388,6 +392,8 @@ def build(data, page, out):
     packed['features.csv'] = write(FEATURE_TABLE, (r for t in towns.values() if t['in_combined_file'] for r in feature_rows(t['things'])))
     packed['findings.csv'] = write(FINDING_TABLE, ({'town': town, **{k + end: x[k][lang] for k in ('statement', 'counts', 'plan') for lang, end in (('en', ''), ('el', '_el'))}, **{k: x[k] for k in ('page', 'published', 'published_from', 'url')}} for town, x in sorted(cited.items())))
     save('findings.csv', packed['findings.csv'])
+    packed['accessibility-plans.csv'] = write(PLAN_TABLE, ({'town': town, 'plan_state': x['state'], 'known': x['known']['en'], 'known_el': x['known']['el'], **{k: x[k] for k in PLAN_TABLE[4:]}} for town, x in sorted(plans.items())))
+    save('accessibility-plans.csv', packed['accessibility-plans.csv'])
     packed['towns-and-sources.json'] = json.dumps({'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1)
     for town, t in towns.items():
         folder = '' if t['in_combined_file'] else f'non-commercial-only/{town}/'
@@ -412,7 +418,7 @@ def build(data, page, out):
         'version': VERSION, 'built_on': today, 'title': texts['open.title'], 'description': '/data', 'download': 'greece-street-widths.zip',
         'tiles': {'zoom': ZOOM, 'list': f'tiles/{ZOOM}/index.json', 'address': f'tiles/{ZOOM}/{{x}}/{{y}}.json'},
         'features': {'zoom': ZOOM, 'list': f'features/{ZOOM}/index.json', 'address': f'features/{ZOOM}/{{x}}/{{y}}.json'},
-        'fields': {'stretch': [*STRETCH, 'line', 'widths', 'marks'], 'width': [*WIDTH, 'note', 'note_el'], 'mark': MARK_TABLE, 'feature': FEATURE_TABLE, 'finding': FINDING_TABLE, 'meaning': {k[len('open.field.'):]: v for k, v in texts.items() if k.startswith('open.field.')}, 'values': words},
+        'fields': {'stretch': [*STRETCH, 'line', 'widths', 'marks'], 'width': [*WIDTH, 'note', 'note_el'], 'mark': MARK_TABLE, 'feature': FEATURE_TABLE, 'finding': FINDING_TABLE, 'accessibility_plan': PLAN_TABLE, 'meaning': {k[len('open.field.'):]: v for k, v in texts.items() if k.startswith('open.field.')}, 'values': words},
         'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1))
     with open(f'{out}/_headers', 'w') as f: f.write(f'/data/{VERSION}/*\n  Access-Control-Allow-Origin: *\n')
 
@@ -446,6 +452,7 @@ def described(texts, towns, sources, lang):
         if 'marks' in t: yield 'p', [('b', T('town.marks')), ' ' + '. '.join(T(f"subject.{m['subject']}", n=many(m['sides']), found=many(m['found_on_sides']), **{k: many(m[k]) for k in ('vehicles', 'counts') if k in m}) for m in t['marks']) + '.']
         if 'features' in t: yield 'p', [('b', T('town.features')), ' ' + ', '.join(T(f"things.{x['feature']}", n=many(x['count'])) for x in t['features']) + '.']
         if 'own_finding' in t: own = t['own_finding']; yield 'p', [('b', T('town.finding')), f" {own['statement'][lang]} ", ('b', T('town.finding_counts')), f" {own['counts'][lang]} (", link(own['plan'][lang], own['url']), ')']
+        own = t['accessibility_plan']; yield 'p', [('b', T('town.plan')), f" {own['known'][lang]}"] + ([' (', link(T(PLAN_SOURCE[own['source_kind']]), own['url']), ')'] if own['url'] else [])
         yield 'p', [('b', T('town.licence')), f" {t['licence'] or T('town.no_licence')}. ", ('b', T('town.commercial')), f" {T('answer.' + t['commercial_use'])}. ", ('b', T('town.terms')), f" {t['terms'][lang]}"] + ([' (', link(T('town.terms_link'), t['terms_url']), ')'] if t['terms_url'] else [])
         yield 'p', [('b', T('town.credit')), f" {t['credit'][lang]}."]
         yield 'files', [(T('town.excel'), t['files']['excel']), (T('town.widths'), t['files']['widths_csv']), (T('town.stretch_table'), t['files']['stretches_csv']), (T('town.names'), t['files']['streets']), *([(T('town.marks_file'), t['files']['marks_csv'])] if 'marks' in t else []), *([(T('town.features_file'), t['files']['features_csv']), (T('town.features_lines'), t['files']['features'])] if 'features' in t else [])]
@@ -464,8 +471,11 @@ def described(texts, towns, sources, lang):
     yield 'part', T('findings')
     yield 'p', [T('findings.lead')]
     yield fields(FINDING_TABLE)
+    yield 'part', T('plans')
+    yield 'p', [T('plans.lead')]
+    yield fields(PLAN_TABLE)
     yield 'part', T('values')
-    for group, column in (('part', 'part'), ('kind', 'kind'), ('figure', 'figure'), ('known', 'sidewalk_left, sidewalk_right, road, planned'), ('subject', 'subject'), ('finding', 'finding'), ('extent', 'extent')):
+    for group, column in (('part', 'part'), ('kind', 'kind'), ('figure', 'figure'), ('known', 'sidewalk_left, sidewalk_right, road, planned'), ('subject', 'subject'), ('finding', 'finding'), ('extent', 'extent'), ('plan_state', 'plan_state'), ('source_kind', 'source_kind'), ('source_read', 'source_read')):
         yield 'h3', ('code', column)
         yield 'table', [T('value'), T('meaning')], words(group)
     yield 'h3', ('code', 'features.csv')
@@ -475,7 +485,7 @@ def described(texts, towns, sources, lang):
     yield 'part', T('api')
     yield 'p', [T('api.lead')]
     yield 'table', ['URL', T('meaning')], [[('code', f'/data/{VERSION}/{path}'), T(f'api.{key}')] for path, key in (
-        ('index.json', 'index'), ('findings.csv', 'findings'), ('towns/{town}.json', 'town'), (f'tiles/{ZOOM}/{{x}}/{{y}}.json', 'tile'), (f'tiles/{ZOOM}/index.json', 'tiles'), ('streets/{town}.json', 'streets'), ('narrowest/{town}.json', 'narrowest'),
+        ('index.json', 'index'), ('findings.csv', 'findings'), ('accessibility-plans.csv', 'plans'), ('towns/{town}.json', 'town'), (f'tiles/{ZOOM}/{{x}}/{{y}}.json', 'tile'), (f'tiles/{ZOOM}/index.json', 'tiles'), ('streets/{town}.json', 'streets'), ('narrowest/{town}.json', 'narrowest'),
         ('towns/{town}-features.geojson', 'features'), (f'features/{ZOOM}/{{x}}/{{y}}.json', 'feature_tile'), (f'features/{ZOOM}/index.json', 'feature_tiles'))]
     yield 'p', [('code', 'marks'), ' ' + T('field.marks')]
     yield 'p', [T('api.versions')]
