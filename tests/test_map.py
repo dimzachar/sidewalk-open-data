@@ -128,7 +128,7 @@ def test_the_nightly_backup_runs_and_restores(site):
 # --- Greek
 
 LATIN = re.compile(r"[A-Za-z]{2,}")
-NAMES = {'OpenStreetMap', 'Overture', 'Maps', 'Microsoft', 'GitHub', 'CSV', 'GeoJSON', 'PDF', 'CNA', 'poleodomia', 'drone', 'Open', 'Database', 'License', 'ODbL', 'English'}
+NAMES = {'OpenStreetMap', 'Overture', 'Maps', 'Microsoft', 'GitHub', 'CSV', 'Excel', 'GeoJSON', 'PDF', 'CNA', 'poleodomia', 'drone', 'Open', 'Database', 'License', 'ODbL', 'English'}
 
 def english(page):
     """Latin words the page shows, also in texts only read aloud, that are not a name."""
