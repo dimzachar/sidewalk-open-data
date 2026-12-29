@@ -40,7 +40,7 @@ raf-25480949-13,rafina,25480949,Ανδρέα Παπανδρέου,secondary,16.8
 raf-25480949-14,rafina,25480949,Ανδρέα Παπανδρέου,secondary,48.1,south-west,north-east,2021-09,<1.5,,,2026-03-29,survey,medium
 raf-25480949-15,rafina,25480949,Ανδρέα Παπανδρέου,secondary,48.1,south-west,north-east,2021-09,none,none,,2026-03-29,survey,medium
 raf-25480966-0,rafina,25480966,Χρυσοστόμου Σμύρνης,tertiary,12.7,south-west,north-east,,,,,2020-08-20,unknown,
-raf-25480967-0,rafina,25480967,Χρυσοστόμου Σμύρνης,tertiary,48.3,north-east,south-west,2021-09,,none,,2022-07-20,survey,medium
+raf-25480967-0,rafina,25480967,Χρυσοστόμου Σμύρνης,tertiary,48.3,north-east,south-west,,,,,2022-07-20,unknown,
 raf-25480967-1,rafina,25480967,Χρυσοστόμου Σμύρνης,tertiary,48.3,north-east,south-west,2021-09,,none,,2022-07-20,survey,medium
 raf-25480967-2,rafina,25480967,Χρυσοστόμου Σμύρνης,tertiary,34.7,north-east,south-west,,,,,2022-07-20,unknown,
 raf-25480967-3,rafina,25480967,Χρυσοστόμου Σμύρνης,tertiary,34.7,north-east,south-west,2021-09,,>3.0,,2022-07-20,survey,medium
@@ -174,7 +174,7 @@ raf-25481014-4,rafina,25481014,Κώστα Καρυωτάκη,residential,40.6,ea
 raf-25481014-5,rafina,25481014,Κώστα Καρυωτάκη,residential,59.8,east,west,2021-09,<1.5,,,2024-11-24,survey,medium
 raf-25481014-6,rafina,25481014,Κώστα Καρυωτάκη,residential,59.8,east,west,2021-09,none,,,2024-11-24,survey,medium
 raf-25481014-7,rafina,25481014,Κώστα Καρυωτάκη,residential,15.8,east,west,2021-09,<1.5,<1.5,,2024-11-24,survey,medium
-raf-25481014-8,rafina,25481014,Κώστα Καρυωτάκη,residential,42.6,east,west,2021-09,<1.5,,,2024-11-24,survey,medium
+raf-25481014-8,rafina,25481014,Κώστα Καρυωτάκη,residential,42.6,east,west,,,,,2024-11-24,unknown,
 raf-25481014-9,rafina,25481014,Κώστα Καρυωτάκη,residential,42.6,east,west,2021-09,none,none,,2024-11-24,survey,medium
 raf-25481014-10,rafina,25481014,Κώστα Καρυωτάκη,residential,56.1,east,west,2021-09,none,none,,2024-11-24,survey,medium
 raf-25481014-11,rafina,25481014,Κώστα Καρυωτάκη,residential,56.1,east,west,2021-09,none,none,,2024-11-24,survey,medium
@@ -185,7 +185,7 @@ raf-25481014-15,rafina,25481014,Κώστα Καρυωτάκη,residential,37.7,e
 raf-25481014-16,rafina,25481014,Κώστα Καρυωτάκη,residential,30.5,east,west,2021-09,none,none,,2024-11-24,survey,medium
 raf-25481018-0,rafina,25481018,Κωνσταντίνου Καβάφη,residential,41.1,north,south,2021-09,,<1.5,,2024-11-24,survey,medium
 raf-25481018-1,rafina,25481018,Κωνσταντίνου Καβάφη,residential,41.1,north,south,2021-09,<1.5,<1.5,,2024-11-24,survey,medium
-raf-25481018-2,rafina,25481018,Κωνσταντίνου Καβάφη,residential,41.1,north,south,2021-09,<1.5,none,,2024-11-24,survey,medium
+raf-25481018-2,rafina,25481018,Κωνσταντίνου Καβάφη,residential,41.1,north,south,2021-09,,none,,2024-11-24,survey,medium
 raf-25481018-3,rafina,25481018,Κωνσταντίνου Καβάφη,residential,57.1,north,south,2021-09,<1.5,<1.5,,2024-11-24,survey,medium
 raf-25481018-4,rafina,25481018,Κωνσταντίνου Καβάφη,residential,57.1,north,south,2021-09,<1.5,<1.5,,2024-11-24,survey,medium
 raf-25481018-5,rafina,25481018,Κωνσταντίνου Καβάφη,residential,57.1,north,south,2021-09,<1.5,<1.5,,2024-11-24,survey,medium
@@ -250,7 +250,7 @@ raf-25481102-4,rafina,25481102,,residential,48.2,west,east,2021-09,<1.5,<1.5,,20
 raf-25481102-5,rafina,25481102,,residential,48.2,west,east,,,,,2021-03-26,unknown,
 raf-25481102-6,rafina,25481102,,residential,46.8,west,east,2021-09,<1.5,<1.5,,2021-03-26,survey,medium
 raf-25481102-7,rafina,25481102,,residential,46.8,west,east,2021-09,none,none,,2021-03-26,survey,medium
-raf-25481103-0,rafina,25481103,,residential,41.7,north,south,2021-09,none,<1.5,,2008-07-11,survey,medium
+raf-25481103-0,rafina,25481103,,residential,41.7,north,south,2021-09,none,,,2008-07-11,survey,medium
 raf-25481103-1,rafina,25481103,,residential,46.0,north,south,2021-09,none,,,2008-07-11,survey,medium
 raf-25481104-0,rafina,25481104,,residential,42.1,south-east,north-west,2021-09,<1.5,,,2008-07-11,survey,medium
 raf-25481104-1,rafina,25481104,,residential,47.3,south-east,north-west,2021-09,none,,,2008-07-11,survey,medium
@@ -385,7 +385,7 @@ raf-32685721-6,rafina,32685721,Βασιλέως Γεωργίου Β',residential
 raf-32685721-7,rafina,32685721,Βασιλέως Γεωργίου Β',residential,46.2,south-east,north-west,,,,,2025-05-13,unknown,
 raf-32685721-8,rafina,32685721,Βασιλέως Γεωργίου Β',residential,46.2,south-east,north-west,,,,,2025-05-13,unknown,
 raf-32685723-0,rafina,32685723,Βασιλέως Παύλου,residential,35.9,north-east,south-west,2021-09,1.5-2.1,2.1-3.0,,2019-02-18,survey,medium
-raf-32685723-1,rafina,32685723,Βασιλέως Παύλου,residential,31.0,north-east,south-west,2021-09,1.5-2.1,,,2019-02-18,survey,medium
+raf-32685723-1,rafina,32685723,Βασιλέως Παύλου,residential,31.0,north-east,south-west,,,,,2019-02-18,unknown,
 raf-32685723-2,rafina,32685723,Βασιλέως Παύλου,residential,31.0,north-east,south-west,2021-09,1.5-2.1,1.5-2.1,,2019-02-18,survey,medium
 raf-32685723-3,rafina,32685723,Βασιλέως Παύλου,residential,32.2,north-east,south-west,2021-09,1.5-2.1,,,2019-02-18,survey,medium
 raf-32685723-4,rafina,32685723,Βασιλέως Παύλου,residential,32.2,north-east,south-west,2021-09,1.5-2.1,1.5-2.1,,2019-02-18,survey,medium
@@ -393,7 +393,7 @@ raf-32685723-5,rafina,32685723,Βασιλέως Παύλου,residential,30.2,no
 raf-32685723-6,rafina,32685723,Βασιλέως Παύλου,residential,30.2,north-east,south-west,2021-09,1.5-2.1,1.5-2.1,,2019-02-18,survey,medium
 raf-32685723-7,rafina,32685723,Βασιλέως Παύλου,residential,31.0,north-east,south-west,2021-09,1.5-2.1,<1.5,,2019-02-18,survey,medium
 raf-32685723-8,rafina,32685723,Βασιλέως Παύλου,residential,31.0,north-east,south-west,2021-09,1.5-2.1,<1.5,,2019-02-18,survey,medium
-raf-84679697-0,rafina,84679697,Τριγλίας,residential,32.3,south-west,north-east,2021-09,1.5-2.1,<1.5,,2018-12-10,survey,medium
+raf-84679697-0,rafina,84679697,Τριγλίας,residential,32.3,south-west,north-east,2021-09,1.5-2.1,,,2018-12-10,survey,medium
 raf-84679697-1,rafina,84679697,Τριγλίας,residential,32.3,south-west,north-east,2021-09,1.5-2.1,1.5-2.1,,2018-12-10,survey,medium
 raf-84679697-2,rafina,84679697,Τριγλίας,residential,57.8,south-west,north-east,2021-09,2.1-3.0,2.1-3.0,,2018-12-10,survey,medium
 raf-84679697-3,rafina,84679697,Τριγλίας,residential,38.9,south-west,north-east,,,,,2018-12-10,unknown,
@@ -410,8 +410,8 @@ raf-84679704-9,rafina,84679704,Καβουνίδου,residential,31.4,south-west,
 raf-84679704-10,rafina,84679704,Καβουνίδου,residential,31.4,south-west,north-east,2021-09,none,>3.0,,2021-04-12,survey,medium
 raf-84679704-11,rafina,84679704,Καβουνίδου,residential,35.5,south-west,north-east,2021-09,2.1-3.0,none,,2021-04-12,survey,medium
 raf-84679704-12,rafina,84679704,Καβουνίδου,residential,28.9,south-west,north-east,2021-09,2.1-3.0,none,,2021-04-12,survey,medium
-raf-84679704-13,rafina,84679704,Καβουνίδου,residential,44.1,south-west,north-east,2021-09,2.1-3.0,,,2021-04-12,survey,medium
-raf-84679704-14,rafina,84679704,Καβουνίδου,residential,13.2,south-west,north-east,2021-09,,<1.5,,2021-04-12,survey,medium
+raf-84679704-13,rafina,84679704,Καβουνίδου,residential,44.1,south-west,north-east,,,,,2021-04-12,unknown,
+raf-84679704-14,rafina,84679704,Καβουνίδου,residential,13.2,south-west,north-east,,,,,2021-04-12,unknown,
 raf-84679704-15,rafina,84679704,Καβουνίδου,residential,43.6,south-west,north-east,2021-09,none,none,,2021-04-12,survey,medium
 raf-84679704-16,rafina,84679704,Καβουνίδου,residential,43.6,south-west,north-east,2021-09,none,none,,2021-04-12,survey,medium
 raf-84679704-17,rafina,84679704,Καβουνίδου,residential,43.6,south-west,north-east,2021-09,none,none,,2021-04-12,survey,medium
@@ -440,10 +440,10 @@ raf-84679709-1,rafina,84679709,Χρήστου Μάντικα,residential,51.6,so
 raf-84679709-2,rafina,84679709,Χρήστου Μάντικα,residential,51.6,south,north,2021-09,,none,,2026-06-28,survey,medium
 raf-84679709-3,rafina,84679709,Χρήστου Μάντικα,residential,53.0,south-east,north-west,2021-09,1.5-2.1,2.1-3.0,,2026-06-28,survey,medium
 raf-84679709-4,rafina,84679709,Χρήστου Μάντικα,residential,53.0,south-east,north-west,2021-09,<1.5,,,2026-06-28,survey,medium
-raf-84679709-5,rafina,84679709,Χρήστου Μάντικα,residential,53.0,south-west,north-east,2021-09,none,none,,2026-06-28,survey,medium
+raf-84679709-5,rafina,84679709,Χρήστου Μάντικα,residential,53.0,south-west,north-east,,,,,2026-06-28,unknown,
 raf-84679709-6,rafina,84679709,Χρήστου Μάντικα,residential,53.0,south-west,north-east,2021-09,none,,,2026-06-28,survey,medium
 raf-84679709-7,rafina,84679709,Χρήστου Μάντικα,residential,53.0,south-east,north-west,2021-09,,1.5-2.1,,2026-06-28,survey,medium
-raf-84679710-0,rafina,84679710,Γραμματικοπούλου,residential,44.4,south-east,north-west,2021-09,none,none,,2021-05-08,survey,medium
+raf-84679710-0,rafina,84679710,Γραμματικοπούλου,residential,44.4,south-east,north-west,,,,,2021-05-08,unknown,
 raf-84679711-0,rafina,84679711,Μικράς Ασίας,residential,56.7,north-east,south-west,2021-09,1.5-2.1,<1.5,,2018-12-08,survey,medium
 raf-84679711-1,rafina,84679711,Μικράς Ασίας,residential,56.7,north-east,south-west,2021-09,1.5-2.1,<1.5,,2018-12-08,survey,medium
 raf-84679713-0,rafina,84679713,Προύσης,residential,50.6,south,north,2021-09,<1.5,<1.5,,2021-04-09,survey,medium
@@ -463,7 +463,7 @@ raf-84679717-1,rafina,84679717,Αττικής,residential,30.7,south-west,north-
 raf-84679717-2,rafina,84679717,Αττικής,residential,59.1,south-west,north-east,2021-09,2.1-3.0,2.1-3.0,,2018-12-10,survey,medium
 raf-84679717-3,rafina,84679717,Αττικής,residential,32.0,south-west,north-east,2021-09,2.1-3.0,2.1-3.0,,2018-12-10,survey,medium
 raf-84679717-4,rafina,84679717,Αττικής,residential,32.0,south-west,north-east,2021-09,2.1-3.0,2.1-3.0,,2018-12-10,survey,medium
-raf-84679717-5,rafina,84679717,Αττικής,residential,30.2,south-west,north-east,2021-09,none,none,,2018-12-10,survey,medium
+raf-84679717-5,rafina,84679717,Αττικής,residential,30.2,south-west,north-east,,,,,2018-12-10,unknown,
 raf-84679717-6,rafina,84679717,Αττικής,residential,30.2,south-west,north-east,2021-09,none,,,2018-12-10,survey,medium
 raf-84679719-0,rafina,84679719,Στρατηγού Καλεμκερη,residential,46.2,south,north,,,,,2018-12-14,unknown,
 raf-84679719-1,rafina,84679719,Στρατηγού Καλεμκερη,residential,46.2,south,north,2021-09,<1.5,<1.5,,2018-12-14,survey,medium
@@ -569,7 +569,7 @@ raf-84679742-1,rafina,84679742,Στέφανου Περρή,residential,49.7,nort
 raf-84679742-2,rafina,84679742,Στέφανου Περρή,residential,49.7,north,south,2021-09,,<1.5,,2025-05-13,survey,medium
 raf-84679742-3,rafina,84679742,Στέφανου Περρή,residential,49.7,north,south,2021-09,,<1.5,,2025-05-13,survey,medium
 raf-84679742-4,rafina,84679742,Στέφανου Περρή,residential,28.0,north-west,south-east,2021-09,<1.5,,,2025-05-13,survey,medium
-raf-84679742-5,rafina,84679742,Στέφανου Περρή,residential,19.3,north-west,south-east,2021-09,<1.5,2.1-3.0,,2025-05-13,survey,medium
+raf-84679742-5,rafina,84679742,Στέφανου Περρή,residential,19.3,north-west,south-east,,,,,2025-05-13,unknown,
 raf-84679742-6,rafina,84679742,Στέφανου Περρή,residential,35.8,north-west,south-east,2021-09,2.1-3.0,2.1-3.0,,2025-05-13,survey,medium
 raf-84679742-7,rafina,84679742,Στέφανου Περρή,residential,35.8,north-west,south-east,2021-09,2.1-3.0,2.1-3.0,,2025-05-13,survey,medium
 raf-84679742-8,rafina,84679742,Στέφανου Περρή,residential,46.4,north-west,south-east,2021-09,2.1-3.0,2.1-3.0,,2025-05-13,survey,medium
@@ -812,10 +812,10 @@ raf-115852923-2,rafina,115852923,Ειρήνης,residential,42.1,west,east,2021-
 raf-115852923-3,rafina,115852923,Ειρήνης,residential,50.8,west,east,2021-09,<1.5,<1.5,,2025-05-12,survey,medium
 raf-115852923-4,rafina,115852923,Ειρήνης,residential,36.9,west,east,2021-09,<1.5,<1.5,,2025-05-12,survey,medium
 raf-115852923-5,rafina,115852923,Ειρήνης,residential,36.9,west,east,2021-09,<1.5,<1.5,,2025-05-12,survey,medium
-raf-115852924-0,rafina,115852924,,tertiary,9.2,east,west,2021-09,none,,,2025-05-13,survey,medium
-raf-115852924-1,rafina,115852924,,tertiary,15.3,north-east,south-west,2021-09,none,<1.5,,2025-05-13,survey,medium
-raf-115852924-2,rafina,115852924,,tertiary,21.4,west,east,2021-09,none,<1.5,,2025-05-13,survey,medium
-raf-115852924-3,rafina,115852924,,tertiary,12.3,south,north,2021-09,none,,,2025-05-13,survey,medium
+raf-115852924-0,rafina,115852924,,tertiary,9.2,east,west,,,,,2025-05-13,unknown,
+raf-115852924-1,rafina,115852924,,tertiary,15.3,north-east,south-west,,,,,2025-05-13,unknown,
+raf-115852924-2,rafina,115852924,,tertiary,21.4,west,east,,,,,2025-05-13,unknown,
+raf-115852924-3,rafina,115852924,,tertiary,12.3,south,north,,,,,2025-05-13,unknown,
 raf-115852924-4,rafina,115852924,,tertiary,3.1,south-east,north-west,,,,,2025-05-13,unknown,
 raf-115852928-0,rafina,115852928,Ανέμων,residential,52.0,west,east,2021-09,<1.5,,,2025-01-22,survey,medium
 raf-115852928-1,rafina,115852928,Ανέμων,residential,52.0,west,east,2021-09,,<1.5,,2025-01-22,survey,medium
@@ -831,7 +831,7 @@ raf-115852936-1,rafina,115852936,,residential,32.8,north,south,2021-09,<1.5,<1.5
 raf-115852936-2,rafina,115852936,,residential,6.6,north,south,,,,,2025-05-12,unknown,
 raf-115852936-3,rafina,115852936,,residential,33.0,north,south,2021-09,<1.5,<1.5,,2025-05-12,survey,medium
 raf-115852936-4,rafina,115852936,,residential,33.0,north,south,2021-09,<1.5,<1.5,,2025-05-12,survey,medium
-raf-115852936-5,rafina,115852936,,residential,12.8,north-west,south-east,2021-09,,<1.5,,2025-05-12,survey,medium
+raf-115852936-5,rafina,115852936,,residential,12.8,north-west,south-east,,,,,2025-05-12,unknown,
 raf-115852937-0,rafina,115852937,Τενέδου,residential,33.0,north,south,2021-09,<1.5,<1.5,,2018-12-11,survey,medium
 raf-115852937-1,rafina,115852937,Τενέδου,residential,33.0,north,south,2021-09,<1.5,<1.5,,2018-12-11,survey,medium
 raf-115852939-0,rafina,115852939,Πόντου,residential,32.3,south-west,north-east,2021-09,<1.5,<1.5,,2018-12-08,survey,medium
@@ -842,7 +842,7 @@ raf-115852943-0,rafina,115852943,Λασκαράτου,residential,14.3,north-wes
 raf-115852943-1,rafina,115852943,Λασκαράτου,residential,56.8,north-west,south-east,,,,,2025-05-12,unknown,
 raf-115852943-2,rafina,115852943,Λασκαράτου,residential,48.0,north,south,2021-09,,<1.5,,2025-05-12,survey,medium
 raf-115852943-3,rafina,115852943,Λασκαράτου,residential,48.0,north,south,2021-09,none,<1.5,,2025-05-12,survey,medium
-raf-115852943-4,rafina,115852943,Λασκαράτου,residential,48.0,north,south,2021-09,<1.5,<1.5,,2025-05-12,survey,medium
+raf-115852943-4,rafina,115852943,Λασκαράτου,residential,48.0,north,south,2021-09,,<1.5,,2025-05-12,survey,medium
 raf-115852944-0,rafina,115852944,Σωτηρίου Κάνσου,residential,52.5,south-west,north-east,2021-09,1.5-2.1,1.5-2.1,,2024-06-04,survey,medium
 raf-115852944-1,rafina,115852944,Σωτηρίου Κάνσου,residential,52.5,south-west,north-east,2021-09,1.5-2.1,1.5-2.1,,2024-06-04,survey,medium
 raf-115852944-2,rafina,115852944,Σωτηρίου Κάνσου,residential,52.5,west,east,,,,,2024-06-04,unknown,
@@ -944,7 +944,7 @@ raf-118469899-4,rafina,118469899,Κοτυωρών,residential,48.4,north,south,2
 raf-118469899-5,rafina,118469899,Κοτυωρών,residential,48.4,north,south,2021-09,none,none,,2021-04-15,survey,medium
 raf-118469899-6,rafina,118469899,Κοτυωρών,residential,48.4,north,south,2021-09,none,,,2021-04-15,survey,medium
 raf-118469899-7,rafina,118469899,Κοτυωρών,residential,48.4,north,south,2021-09,<1.5,none,,2021-04-15,survey,medium
-raf-118469899-8,rafina,118469899,Κοτυωρών,residential,10.5,north,south,2021-09,,none,,2021-04-15,survey,medium
+raf-118469899-8,rafina,118469899,Κοτυωρών,residential,10.5,north,south,,,,,2021-04-15,unknown,
 raf-118469899-9,rafina,118469899,Κοτυωρών,residential,17.3,north,south,2021-09,,none,,2021-04-15,survey,medium
 raf-118469901-0,rafina,118469901,Νικοπόλεως,residential,54.4,west,east,2021-09,,<1.5,,2021-04-15,survey,medium
 raf-118469901-1,rafina,118469901,Νικοπόλεως,residential,54.4,west,east,2021-09,,<1.5,,2021-04-15,survey,medium
@@ -1266,8 +1266,8 @@ raf-118495710-6,rafina,118495710,Αιγαίου,residential,56.3,east,west,2021-
 raf-118495710-7,rafina,118495710,Αιγαίου,residential,56.3,east,west,2021-09,none,none,,2026-01-13,survey,medium
 raf-118495710-9,rafina,118495710,Αιγαίου,residential,56.3,east,west,2021-09,<1.5,,,2026-01-13,survey,medium
 raf-118495710-10,rafina,118495710,Αιγαίου,residential,56.3,east,west,2021-09,none,none,,2026-01-13,survey,medium
-raf-118495712-0,rafina,118495712,Ταϊφυρίου,residential,16.9,north,south,2021-09,,<1.5,,2019-10-30,survey,medium
-raf-118495712-1,rafina,118495712,Ταϊφυρίου,residential,30.1,north,south,2021-09,none,none,,2019-10-30,survey,medium
+raf-118495712-0,rafina,118495712,Ταϊφυρίου,residential,16.9,north,south,,,,,2019-10-30,unknown,
+raf-118495712-1,rafina,118495712,Ταϊφυρίου,residential,30.1,north,south,,,,,2019-10-30,unknown,
 raf-118495712-2,rafina,118495712,Ταϊφυρίου,residential,30.1,north,south,2021-09,,<1.5,,2019-10-30,survey,medium
 raf-118495712-3,rafina,118495712,Ταϊφυρίου,residential,27.0,north,south,2021-09,none,,,2019-10-30,survey,medium
 raf-118495713-0,rafina,118495713,Ρούμελης,residential,14.9,south,north,,,,,2019-12-06,unknown,
@@ -1331,7 +1331,7 @@ raf-118497652-6,rafina,118497652,Ιωάννου Μαζαράκη,residential,53.
 raf-118497652-7,rafina,118497652,Ιωάννου Μαζαράκη,residential,53.3,south,north,2021-09,none,none,,2020-01-12,survey,medium
 raf-118497652-8,rafina,118497652,Ιωάννου Μαζαράκη,residential,53.3,south,north,2021-09,none,none,,2020-01-12,survey,medium
 raf-118497652-9,rafina,118497652,Ιωάννου Μαζαράκη,residential,53.3,south,north,2021-09,none,none,,2020-01-12,survey,medium
-raf-118497659-0,rafina,118497659,,residential,23.8,east,west,2021-09,none,none,,2020-01-12,survey,medium
+raf-118497659-0,rafina,118497659,,residential,23.8,east,west,,,,,2020-01-12,unknown,
 raf-118497659-1,rafina,118497659,,residential,46.7,east,west,2021-09,none,none,,2020-01-12,survey,medium
 raf-118497659-2,rafina,118497659,,residential,46.7,east,west,2021-09,none,none,,2020-01-12,survey,medium
 raf-118497659-3,rafina,118497659,,residential,46.7,east,west,2021-09,none,none,,2020-01-12,survey,medium
@@ -1545,7 +1545,7 @@ raf-119208727-11,rafina,119208727,Θεοτόκου,residential,44.5,north-east,s
 raf-119208727-12,rafina,119208727,Θεοτόκου,residential,56.8,north-east,south-west,2021-09,none,none,,2025-11-08,survey,medium
 raf-119208727-13,rafina,119208727,Θεοτόκου,residential,56.8,north-east,south-west,2021-09,none,none,,2025-11-08,survey,medium
 raf-119208727-14,rafina,119208727,Θεοτόκου,residential,54.5,north-east,south-west,2021-09,none,>3.0,,2025-11-08,survey,medium
-raf-119208727-15,rafina,119208727,Θεοτόκου,residential,54.5,north-east,south-west,2021-09,,none,,2025-11-08,survey,medium
+raf-119208727-15,rafina,119208727,Θεοτόκου,residential,54.5,north-east,south-west,,,,,2025-11-08,unknown,
 raf-119208727-16,rafina,119208727,Θεοτόκου,residential,57.2,north-east,south-west,2021-09,,none,,2025-11-08,survey,medium
 raf-119208727-17,rafina,119208727,Θεοτόκου,residential,57.2,north-east,south-west,2021-09,none,,,2025-11-08,survey,medium
 raf-119208727-18,rafina,119208727,Θεοτόκου,residential,57.3,north-east,south-west,2021-09,none,none,,2025-11-08,survey,medium
@@ -1763,7 +1763,7 @@ raf-119211340-0,rafina,119211340,,residential,49.6,east,west,2021-09,,none,,2021
 raf-119211340-1,rafina,119211340,,residential,49.6,east,west,2021-09,,none,,2021-03-25,survey,medium
 raf-119211340-2,rafina,119211340,,residential,49.6,south-east,north-west,2021-09,none,none,,2021-03-25,survey,medium
 raf-119211340-3,rafina,119211340,,residential,49.2,south-east,north-west,2021-09,,none,,2021-03-25,survey,medium
-raf-119211340-4,rafina,119211340,,residential,49.2,south-east,north-west,2021-09,none,none,,2021-03-25,survey,medium
+raf-119211340-4,rafina,119211340,,residential,49.2,south-east,north-west,,,,,2021-03-25,unknown,
 raf-119211340-5,rafina,119211340,,residential,49.2,south-east,north-west,2021-09,<1.5,,,2021-03-25,survey,medium
 raf-119211395-0,rafina,119211395,,residential,38.4,west,east,2021-09,none,,,2011-06-26,survey,medium
 raf-119211395-1,rafina,119211395,,residential,38.4,south-west,north-east,2021-09,none,,,2011-06-26,survey,medium
@@ -1841,7 +1841,7 @@ raf-119211968-1,rafina,119211968,Κανάρη,tertiary,33.9,north-west,south-eas
 raf-119211968-2,rafina,119211968,Κανάρη,tertiary,36.8,north-west,south-east,2021-09,none,none,,2025-11-08,survey,medium
 raf-119211968-3,rafina,119211968,Κανάρη,tertiary,36.8,north-west,south-east,2021-09,none,none,,2025-11-08,survey,medium
 raf-119211969-0,rafina,119211969,Κανάρη,residential,38.9,north-west,south-east,2021-09,,<1.5,,2025-11-08,survey,medium
-raf-119211969-1,rafina,119211969,Κανάρη,residential,38.9,north-west,south-east,2021-09,none,none,,2025-11-08,survey,medium
+raf-119211969-1,rafina,119211969,Κανάρη,residential,38.9,north-west,south-east,,,,,2025-11-08,unknown,
 raf-119211970-0,rafina,119211970,Αγίου Φαναρίου,tertiary,30.0,north-east,south-west,2021-09,<1.5,,,2025-11-08,survey,medium
 raf-119211970-1,rafina,119211970,Αγίου Φαναρίου,tertiary,30.0,north-east,south-west,2021-09,none,none,,2025-11-08,survey,medium
 raf-119211970-2,rafina,119211970,Αγίου Φαναρίου,tertiary,58.3,north-east,south-west,2021-09,<1.5,<1.5,,2025-11-08,survey,medium
@@ -1874,7 +1874,7 @@ raf-119211975-2,rafina,119211975,Νοταρά,residential,56.4,south-east,north-
 raf-119211975-3,rafina,119211975,Νοταρά,residential,56.4,south-east,north-west,2021-09,none,none,,2025-11-08,survey,medium
 raf-119211975-4,rafina,119211975,Νοταρά,residential,32.0,south-east,north-west,2021-09,none,none,,2025-11-08,survey,medium
 raf-119211975-5,rafina,119211975,Νοταρά,residential,32.0,south-east,north-west,2021-09,none,none,,2025-11-08,survey,medium
-raf-119211975-6,rafina,119211975,Νοταρά,residential,55.0,south-east,north-west,2021-09,none,<1.5,,2025-11-08,survey,medium
+raf-119211975-6,rafina,119211975,Νοταρά,residential,55.0,south-east,north-west,2021-09,none,,,2025-11-08,survey,medium
 raf-119211975-7,rafina,119211975,Νοταρά,residential,57.2,south-east,north-west,2021-09,none,none,,2025-11-08,survey,medium
 raf-119212002-0,rafina,119212002,Λεωφ. Δροσιάς,tertiary,45.0,north,south,2021-09,<1.5,<1.5,,2025-11-08,survey,medium
 raf-119212002-1,rafina,119212002,Λεωφ. Δροσιάς,tertiary,53.8,north,south,2021-09,none,<1.5,,2025-11-08,survey,medium
@@ -2047,7 +2047,7 @@ raf-119213441-1,rafina,119213441,Ναυσικάς,residential,50.8,north-west,so
 raf-119213441-2,rafina,119213441,Ναυσικάς,residential,27.9,north-west,south-east,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
 raf-119213441-3,rafina,119213441,Ναυσικάς,residential,43.2,north-west,south-east,2021-09,1.5-2.1,<1.5,,2024-06-04,survey,medium
 raf-119213441-4,rafina,119213441,Ναυσικάς,residential,43.2,north-west,south-east,2021-09,1.5-2.1,<1.5,,2024-06-04,survey,medium
-raf-119213441-5,rafina,119213441,Ναυσικάς,residential,43.2,north-west,south-east,2021-09,<1.5,none,,2024-06-04,survey,medium
+raf-119213441-5,rafina,119213441,Ναυσικάς,residential,43.2,north-west,south-east,2021-09,<1.5,,,2024-06-04,survey,medium
 raf-119213481-0,rafina,119213481,Εκάβης,residential,57.2,north-west,south-east,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
 raf-119213481-1,rafina,119213481,Εκάβης,residential,57.2,north-west,south-east,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
 raf-119213481-2,rafina,119213481,Εκάβης,residential,57.2,north-west,south-east,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
@@ -2115,7 +2115,7 @@ raf-119427944-7,rafina,119427944,Ανδρέα Παπανδρέου,unclassified,
 raf-119427944-8,rafina,119427944,Ανδρέα Παπανδρέου,unclassified,53.0,north-east,south-west,2021-09,none,none,,2025-02-21,survey,medium
 raf-119427981-15,rafina,119427981,,unclassified,56.0,north-east,south-west,2021-09,none,,,2021-12-17,survey,medium
 raf-119429390-1,rafina,119429390,Οδυσσέα Ελύτη,residential,42.0,north,south,2021-09,none,none,,2024-11-24,survey,medium
-raf-119429390-2,rafina,119429390,Οδυσσέα Ελύτη,residential,42.0,north,south,2021-09,<1.5,none,,2024-11-24,survey,medium
+raf-119429390-2,rafina,119429390,Οδυσσέα Ελύτη,residential,42.0,north,south,2021-09,,none,,2024-11-24,survey,medium
 raf-119429390-3,rafina,119429390,Οδυσσέα Ελύτη,residential,44.4,north-east,south-west,2021-09,none,none,,2024-11-24,survey,medium
 raf-119429390-4,rafina,119429390,Οδυσσέα Ελύτη,residential,56.3,north-east,south-west,2021-09,none,none,,2024-11-24,survey,medium
 raf-119429390-5,rafina,119429390,Οδυσσέα Ελύτη,residential,56.3,north,south,2021-09,<1.5,,,2024-11-24,survey,medium
@@ -2253,7 +2253,7 @@ raf-119430038-2,rafina,119430038,110,residential,49.3,west,east,2021-09,none,non
 raf-119430038-3,rafina,119430038,110,residential,49.3,west,east,2021-09,none,none,,2024-11-24,survey,medium
 raf-119430038-4,rafina,119430038,110,residential,49.3,west,east,2021-09,none,none,,2024-11-24,survey,medium
 raf-119430039-0,rafina,119430039,109,residential,55.8,west,east,2021-09,none,none,,2024-11-24,survey,medium
-raf-119430039-1,rafina,119430039,109,residential,56.2,west,east,2021-09,<1.5,,,2024-11-24,survey,medium
+raf-119430039-1,rafina,119430039,109,residential,56.2,west,east,,,,,2024-11-24,unknown,
 raf-119430039-2,rafina,119430039,109,residential,56.2,west,east,2021-09,none,none,,2024-11-24,survey,medium
 raf-119430039-3,rafina,119430039,109,residential,56.2,west,east,2021-09,none,none,,2024-11-24,survey,medium
 raf-119430132-0,rafina,119430132,,residential,44.1,north,south,2021-09,none,,,2011-06-28,survey,medium
@@ -2296,7 +2296,7 @@ raf-119430389-1,rafina,119430389,,residential,40.1,south-east,north-west,2021-09
 raf-119430392-0,rafina,119430392,,residential,39.3,south-east,north-west,2021-09,none,none,,2011-06-28,survey,medium
 raf-119430394-0,rafina,119430394,,residential,37.0,south-east,north-west,2021-09,,none,,2011-06-28,survey,medium
 raf-119430410-0,rafina,119430410,Αγγέλων,residential,49.7,north,south,2021-09,none,none,,2026-07-03,survey,medium
-raf-119430410-1,rafina,119430410,Αγγέλων,residential,49.7,north-west,south-east,2021-09,none,<1.5,,2026-07-03,survey,medium
+raf-119430410-1,rafina,119430410,Αγγέλων,residential,49.7,north-west,south-east,2021-09,none,,,2026-07-03,survey,medium
 raf-119430410-2,rafina,119430410,Αγγέλων,residential,49.7,north-east,south-west,2021-09,,none,,2026-07-03,survey,medium
 raf-119430410-3,rafina,119430410,Αγγέλων,residential,9.1,north-east,south-west,,,,,2026-07-03,unknown,
 raf-119430410-4,rafina,119430410,Αγγέλων,residential,14.4,north-east,south-west,2021-09,<1.5,,,2026-07-03,survey,medium
@@ -2324,7 +2324,7 @@ raf-119430502-3,rafina,119430502,,residential,36.2,east,west,2021-09,,none,,2021
 raf-119430502-4,rafina,119430502,,residential,36.2,east,west,2021-09,<1.5,,,2021-03-29,survey,medium
 raf-119430502-5,rafina,119430502,,residential,40.9,east,west,2021-09,1.5-2.1,<1.5,,2021-03-29,survey,medium
 raf-119430502-6,rafina,119430502,,residential,40.9,east,west,2021-09,>3.0,<1.5,,2021-03-29,survey,medium
-raf-119430502-7,rafina,119430502,,residential,24.2,east,west,2021-09,,none,,2021-03-29,survey,medium
+raf-119430502-7,rafina,119430502,,residential,24.2,east,west,,,,,2021-03-29,unknown,
 raf-119430502-8,rafina,119430502,,residential,7.3,north-east,south-west,,,,,2021-03-29,unknown,
 raf-119430503-0,rafina,119430503,,residential,34.6,south-east,north-west,2021-09,,none,,2011-06-28,survey,medium
 raf-119430503-1,rafina,119430503,,residential,34.6,south-east,north-west,2021-09,none,none,,2011-06-28,survey,medium
@@ -2370,7 +2370,7 @@ raf-119508541-8,rafina,119508541,Ιωάννη Στεφόπουλου,residential
 raf-119508541-9,rafina,119508541,Ιωάννη Στεφόπουλου,residential,56.3,south-west,north-east,2021-09,,none,,2024-06-04,survey,medium
 raf-119508541-10,rafina,119508541,Ιωάννη Στεφόπουλου,residential,33.4,south-west,north-east,2021-09,none,none,,2024-06-04,survey,medium
 raf-119508541-11,rafina,119508541,Ιωάννη Στεφόπουλου,residential,33.4,south-west,north-east,2021-09,none,none,,2024-06-04,survey,medium
-raf-119572146-0,rafina,119572146,Αγ. Ιωάννου,residential,55.8,south,north,2021-09,<1.5,<1.5,,2019-02-20,survey,medium
+raf-119572146-0,rafina,119572146,Αγ. Ιωάννου,residential,55.8,south,north,,,,,2019-02-20,unknown,
 raf-119572146-1,rafina,119572146,Αγ. Ιωάννου,residential,55.8,south,north,2021-09,none,none,,2019-02-20,survey,medium
 raf-119572167-0,rafina,119572167,Κεφαλληνίας,residential,43.1,south,north,2021-09,none,<1.5,,2024-06-04,survey,medium
 raf-119572167-1,rafina,119572167,Κεφαλληνίας,residential,43.1,south,north,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
@@ -2987,7 +2987,7 @@ raf-208915080-2,rafina,208915080,Παρ. 1η Αισώπου,residential,59.8,nor
 raf-208915081-0,rafina,208915081,,tertiary,19.0,south,north,,,,,2018-12-14,unknown,
 raf-208915087-0,rafina,208915087,,residential,14.1,south-east,north-west,2021-09,,<1.5,,2021-04-08,survey,medium
 raf-208915087-1,rafina,208915087,,residential,45.0,south,north,2021-09,<1.5,,,2021-04-08,survey,medium
-raf-208915088-0,rafina,208915088,,tertiary,11.9,north,south,2021-09,,none,,2019-09-25,survey,medium
+raf-208915088-0,rafina,208915088,,tertiary,11.9,north,south,,,,,2019-09-25,unknown,
 raf-216896884-0,rafina,216896884,Εθνικής Αντιστάσεως,tertiary,35.3,south-west,north-east,2021-09,>3.0,1.5-2.1,,2018-12-10,survey,medium
 raf-216896884-1,rafina,216896884,Εθνικής Αντιστάσεως,tertiary,35.3,south-west,north-east,2021-09,,1.5-2.1,,2018-12-10,survey,medium
 raf-216896884-2,rafina,216896884,Εθνικής Αντιστάσεως,tertiary,41.5,south-west,north-east,2021-09,<1.5,,,2018-12-10,survey,medium
@@ -3020,7 +3020,7 @@ raf-216899169-34,rafina,216899169,Αρίωνος,tertiary,45.3,south-west,north-
 raf-216899169-35,rafina,216899169,Αρίωνος,tertiary,10.7,south-west,north-east,2021-09,,none,,2026-03-18,survey,medium
 raf-216899169-36,rafina,216899169,Αρίωνος,tertiary,30.4,south-west,north-east,2021-09,,none,,2026-03-18,survey,medium
 raf-216899169-37,rafina,216899169,Αρίωνος,tertiary,30.4,south-west,north-east,2021-09,,none,,2026-03-18,survey,medium
-raf-216899169-38,rafina,216899169,Αρίωνος,tertiary,24.2,south,north,2021-09,none,,,2026-03-18,survey,medium
+raf-216899169-38,rafina,216899169,Αρίωνος,tertiary,24.2,south,north,,,,,2026-03-18,unknown,
 raf-216899169-39,rafina,216899169,Αρίωνος,tertiary,46.4,south,north,2021-09,,none,,2026-03-18,survey,medium
 raf-216899169-40,rafina,216899169,Αρίωνος,tertiary,46.4,south,north,2021-09,,none,,2026-03-18,survey,medium
 raf-216899169-41,rafina,216899169,Αρίωνος,tertiary,53.0,south,north,2021-09,,none,,2026-03-18,survey,medium
@@ -3216,7 +3216,7 @@ raf-225734726-7,rafina,225734726,Ευρυτανίας,residential,46.6,north-wes
 raf-225734726-8,rafina,225734726,Ευρυτανίας,residential,19.1,north,south,2021-09,none,none,,2021-03-25,survey,medium
 raf-225734726-9,rafina,225734726,Ευρυτανίας,residential,43.3,north,south,2021-09,<1.5,,,2021-03-25,survey,medium
 raf-225734726-10,rafina,225734726,Ευρυτανίας,residential,43.3,north,south,2021-09,<1.5,,,2021-03-25,survey,medium
-raf-225734726-11,rafina,225734726,Ευρυτανίας,residential,43.3,north,south,2021-09,<1.5,none,,2021-03-25,survey,medium
+raf-225734726-11,rafina,225734726,Ευρυτανίας,residential,43.3,north,south,2021-09,,none,,2021-03-25,survey,medium
 raf-225734728-1,rafina,225734728,Φωκίδος,residential,46.2,west,east,2021-09,none,,,2018-12-06,survey,medium
 raf-225734729-0,rafina,225734729,,residential,48.1,east,west,2021-09,none,none,,2013-06-14,survey,medium
 raf-225734729-1,rafina,225734729,,residential,34.8,east,west,2021-09,none,none,,2013-06-14,survey,medium
@@ -3259,7 +3259,7 @@ raf-227328209-1,rafina,227328209,Αγίου Χρυσοστόμου Σμύρνη�
 raf-227328209-2,rafina,227328209,Αγίου Χρυσοστόμου Σμύρνης,secondary,31.4,north-west,south-east,2021-09,<1.5,<1.5,,2025-06-24,survey,medium
 raf-227328209-3,rafina,227328209,Αγίου Χρυσοστόμου Σμύρνης,secondary,31.4,north-west,south-east,2021-09,<1.5,1.5-2.1,,2025-06-24,survey,medium
 raf-227328209-4,rafina,227328209,Αγίου Χρυσοστόμου Σμύρνης,secondary,32.5,north-west,south-east,2021-09,<1.5,<1.5,,2025-06-24,survey,medium
-raf-227328306-0,rafina,227328306,Νηρέως Πρωτέως,secondary,46.2,south,north,2021-09,2.1-3.0,<1.5,,2025-06-24,survey,medium
+raf-227328306-0,rafina,227328306,Νηρέως Πρωτέως,secondary,46.2,south,north,2021-09,,<1.5,,2025-06-24,survey,medium
 raf-227328306-1,rafina,227328306,Νηρέως Πρωτέως,secondary,46.2,south,north,2021-09,>3.0,none,,2025-06-24,survey,medium
 raf-227328306-2,rafina,227328306,Νηρέως Πρωτέως,secondary,30.0,south,north,2021-09,>3.0,,,2025-06-24,survey,medium
 raf-227328306-3,rafina,227328306,Νηρέως Πρωτέως,secondary,37.8,south,north,2021-09,>3.0,,,2025-06-24,survey,medium
@@ -3310,7 +3310,7 @@ raf-231666811-38,rafina,231666811,Τζων Κέννεντι,tertiary,32.1,south-
 raf-231666811-39,rafina,231666811,Τζων Κέννεντι,tertiary,32.1,south-east,north-west,2021-09,none,none,,2025-03-09,survey,medium
 raf-238217021-0,rafina,238217021,Ευτυχίας,residential,31.0,north-west,south-east,,,,,2026-03-27,unknown,
 raf-238217022-0,rafina,238217022,Αγίας Παρασκευής,residential,49.9,east,west,2021-09,,<1.5,,2021-04-30,survey,medium
-raf-238217022-2,rafina,238217022,Αγίας Παρασκευής,residential,49.9,east,west,2021-09,<1.5,,,2021-04-30,survey,medium
+raf-238217022-2,rafina,238217022,Αγίας Παρασκευής,residential,49.9,east,west,,,,,2021-04-30,unknown,
 raf-238217022-3,rafina,238217022,Αγίας Παρασκευής,residential,36.9,east,west,2021-09,none,none,,2021-04-30,survey,medium
 raf-238217023-0,rafina,238217023,Κων/νου Καραμανλή,residential,57.5,west,east,2021-09,none,none,,2026-03-27,survey,medium
 raf-238217023-1,rafina,238217023,Κων/νου Καραμανλή,residential,57.5,south-west,north-east,2021-09,none,none,,2026-03-27,survey,medium
@@ -3423,7 +3423,7 @@ raf-303644901-1,rafina,303644901,Αγράμπελης,residential,41.8,north-wes
 raf-303644901-2,rafina,303644901,Αγράμπελης,residential,43.3,north-west,south-east,2021-09,<1.5,,,2025-11-29,survey,medium
 raf-303644902-0,rafina,303644902,Υακίνθου,residential,34.7,north-west,south-east,2021-09,none,none,,2025-11-29,survey,medium
 raf-303644902-1,rafina,303644902,Υακίνθου,residential,34.7,north-west,south-east,2021-09,none,none,,2025-11-29,survey,medium
-raf-303644902-2,rafina,303644902,Υακίνθου,residential,30.9,north-west,south-east,2021-09,none,none,,2025-11-29,survey,medium
+raf-303644902-2,rafina,303644902,Υακίνθου,residential,30.9,north-west,south-east,,,,,2025-11-29,unknown,
 raf-303644903-0,rafina,303644903,Ρόδων,residential,33.3,north-west,south-east,2021-09,none,none,,2025-11-29,survey,medium
 raf-303644903-1,rafina,303644903,Ρόδων,residential,33.3,north-west,south-east,2021-09,none,none,,2025-11-29,survey,medium
 raf-303644904-0,rafina,303644904,Γαζίας,residential,41.0,west,east,2021-09,none,,,2025-11-29,survey,medium
@@ -3527,7 +3527,7 @@ raf-392957865-3,rafina,392957865,Βαλτετσίου,residential,39.8,north,sou
 raf-392957869-0,rafina,392957869,Εθνικής Αντιστάσεως,tertiary,36.1,north-east,south-west,2021-09,1.5-2.1,1.5-2.1,,2025-05-13,survey,medium
 raf-392957869-1,rafina,392957869,Εθνικής Αντιστάσεως,tertiary,58.6,north-east,south-west,2021-09,<1.5,<1.5,,2025-05-13,survey,medium
 raf-392957869-2,rafina,392957869,Εθνικής Αντιστάσεως,tertiary,31.4,north-east,south-west,2021-09,<1.5,,,2025-05-13,survey,medium
-raf-392957869-3,rafina,392957869,Εθνικής Αντιστάσεως,tertiary,31.4,north-east,south-west,2021-09,<1.5,1.5-2.1,,2025-05-13,survey,medium
+raf-392957869-3,rafina,392957869,Εθνικής Αντιστάσεως,tertiary,31.4,north-east,south-west,2021-09,,1.5-2.1,,2025-05-13,survey,medium
 raf-392957869-4,rafina,392957869,Εθνικής Αντιστάσεως,tertiary,31.1,north-east,south-west,2021-09,,1.5-2.1,,2025-05-13,survey,medium
 raf-392957869-5,rafina,392957869,Εθνικής Αντιστάσεως,tertiary,31.1,north-east,south-west,2021-09,,1.5-2.1,,2025-05-13,survey,medium
 raf-392957869-6,rafina,392957869,Εθνικής Αντιστάσεως,tertiary,33.5,north-east,south-west,2021-09,,1.5-2.1,,2025-05-13,survey,medium
@@ -3592,7 +3592,7 @@ raf-425104168-4,rafina,425104168,Μαραθώνος,primary,52.5,north-west,sout
 raf-425104168-5,rafina,425104168,Μαραθώνος,primary,52.5,north-west,south-east,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-425104169-0,rafina,425104169,Μαραθώνος,primary,36.6,east,west,2021-09,,>3.0,,2025-06-22,survey,medium
 raf-425104169-1,rafina,425104169,Μαραθώνος,primary,36.6,east,west,2021-09,,>3.0,,2025-06-22,survey,medium
-raf-425104169-2,rafina,425104169,Μαραθώνος,primary,46.5,east,west,2021-09,,>3.0,,2025-06-22,survey,medium
+raf-425104169-2,rafina,425104169,Μαραθώνος,primary,46.5,east,west,,,,,2025-06-22,unknown,
 raf-425104169-3,rafina,425104169,Μαραθώνος,primary,46.5,east,west,2021-09,,>3.0,,2025-06-22,survey,medium
 raf-425104169-4,rafina,425104169,Μαραθώνος,primary,46.5,south-east,north-west,,,,,2025-06-22,unknown,
 raf-425104169-5,rafina,425104169,Μαραθώνος,primary,36.0,south-east,north-west,2021-09,,2.1-3.0,,2025-06-22,survey,medium
@@ -3609,7 +3609,7 @@ raf-425104176-0,rafina,425104176,Μαραθώνος,primary,59.0,south-east,nort
 raf-425104176-1,rafina,425104176,Μαραθώνος,primary,59.0,south-east,north-west,2021-09,,>3.0,,2025-06-22,survey,medium
 raf-425104176-2,rafina,425104176,Μαραθώνος,primary,59.0,south-east,north-west,2021-09,,>3.0,,2025-06-22,survey,medium
 raf-425104176-3,rafina,425104176,Μαραθώνος,primary,59.0,south-east,north-west,,,,,2025-06-22,unknown,
-raf-425104176-4,rafina,425104176,Μαραθώνος,primary,36.2,south-east,north-west,2021-09,,none,,2025-06-22,survey,medium
+raf-425104176-4,rafina,425104176,Μαραθώνος,primary,36.2,south-east,north-west,,,,,2025-06-22,unknown,
 raf-425104176-5,rafina,425104176,Μαραθώνος,primary,36.2,south-east,north-west,2021-09,,2.1-3.0,,2025-06-22,survey,medium
 raf-425104177-0,rafina,425104177,Μαραθώνος,primary,38.1,north-west,south-east,,,,,2025-06-22,unknown,
 raf-425104177-1,rafina,425104177,Μαραθώνος,primary,38.1,north-west,south-east,2021-09,,2.1-3.0,,2025-06-22,survey,medium
@@ -3656,7 +3656,7 @@ raf-425326851-0,rafina,425326851,,residential,13.9,north,south,,,,,2016-06-16,un
 raf-425326853-0,rafina,425326853,,residential,29.1,north-east,south-west,2021-09,,>3.0,,2016-06-16,survey,medium
 raf-425328818-0,rafina,425328818,,primary,39.9,south-east,north-west,,,,,2025-05-13,unknown,
 raf-425328824-0,rafina,425328824,,primary,35.7,north,south,2021-09,,none,,2026-06-28,survey,medium
-raf-425328824-1,rafina,425328824,,primary,35.7,north,south,2021-09,,<1.5,,2026-06-28,survey,medium
+raf-425328824-1,rafina,425328824,,primary,35.7,north,south,,,,,2026-06-28,unknown,
 raf-427222759-0,rafina,427222759,,residential,49.8,south-east,north-west,2021-09,,none,,2021-04-14,survey,medium
 raf-427222759-1,rafina,427222759,,residential,49.8,south-east,north-west,2021-09,none,none,,2021-04-14,survey,medium
 raf-427222759-2,rafina,427222759,,residential,49.8,north-east,south-west,2021-09,none,none,,2021-04-14,survey,medium
@@ -3720,7 +3720,7 @@ raf-476935608-0,rafina,476935608,Μουσών,residential,55.9,east,west,2021-09
 raf-476935608-1,rafina,476935608,Μουσών,residential,55.9,east,west,2021-09,none,none,,2017-02-24,survey,medium
 raf-476935609-0,rafina,476935609,Στρ. Νικ. Πλαστήρα,residential,46.7,west,east,2021-09,<1.5,,,2017-02-24,survey,medium
 raf-476935609-1,rafina,476935609,Στρ. Νικ. Πλαστήρα,residential,46.7,west,east,2021-09,<1.5,,,2017-02-24,survey,medium
-raf-476935610-0,rafina,476935610,Στρ. Γεωρ. Κονδύλη,residential,15.6,south,north,2021-09,<1.5,,,2018-12-11,survey,medium
+raf-476935610-0,rafina,476935610,Στρ. Γεωρ. Κονδύλη,residential,15.6,south,north,,,,,2018-12-11,unknown,
 raf-476935610-1,rafina,476935610,Στρ. Γεωρ. Κονδύλη,residential,55.9,south-west,north-east,2021-09,none,none,,2018-12-11,survey,medium
 raf-476935610-2,rafina,476935610,Στρ. Γεωρ. Κονδύλη,residential,55.9,south-west,north-east,2021-09,none,none,,2018-12-11,survey,medium
 raf-476935610-3,rafina,476935610,Στρ. Γεωρ. Κονδύλη,residential,55.9,south-west,north-east,2021-09,none,none,,2018-12-11,survey,medium
@@ -3776,7 +3776,7 @@ raf-477873999-6,rafina,477873999,,residential,43.2,south-west,north-east,2021-09
 raf-477873999-7,rafina,477873999,,residential,43.2,south-west,north-east,2021-09,none,none,,2024-11-24,survey,medium
 raf-477873999-8,rafina,477873999,,residential,43.2,south-west,north-east,2021-09,none,none,,2024-11-24,survey,medium
 raf-477874001-0,rafina,477874001,Παναγίας Σουμελά,residential,43.2,east,west,2021-09,none,,,2021-04-15,survey,medium
-raf-477875931-0,rafina,477875931,Κρίνων,residential,12.7,north-west,south-east,2021-09,,1.5-2.1,,2021-04-14,survey,medium
+raf-477875931-0,rafina,477875931,Κρίνων,residential,12.7,north-west,south-east,,,,,2021-04-14,unknown,
 raf-477875931-1,rafina,477875931,Κρίνων,residential,55.2,north-west,south-east,2021-09,none,none,,2021-04-14,survey,medium
 raf-477875931-2,rafina,477875931,Κρίνων,residential,55.2,north-west,south-east,2021-09,,none,,2021-04-14,survey,medium
 raf-477875931-3,rafina,477875931,Κρίνων,residential,55.2,north-west,south-east,2021-09,<1.5,<1.5,,2021-04-14,survey,medium
@@ -3869,7 +3869,7 @@ raf-480878353-4,rafina,480878353,,residential,48.4,north-east,south-west,2021-09
 raf-480878358-0,rafina,480878358,,residential,48.0,north-west,south-east,2021-09,none,none,,2021-03-22,survey,medium
 raf-480878358-1,rafina,480878358,,residential,48.0,north,south,,,,,2021-03-22,unknown,
 raf-480878359-0,rafina,480878359,,residential,41.5,north,south,2021-09,none,,,2021-03-25,survey,medium
-raf-610687179-0,rafina,610687179,Καβουνίδου,residential,44.1,east,west,2021-09,1.5-2.1,<1.5,,2018-12-08,survey,medium
+raf-610687179-0,rafina,610687179,Καβουνίδου,residential,44.1,east,west,2021-09,,<1.5,,2018-12-08,survey,medium
 raf-610687179-1,rafina,610687179,Καβουνίδου,residential,44.1,east,west,2021-09,<1.5,<1.5,,2018-12-08,survey,medium
 raf-610687505-0,rafina,610687505,Φιλίας,residential,40.7,west,east,2021-09,none,none,,2024-06-04,survey,medium
 raf-610697049-0,rafina,610697049,,steps,48.6,north-west,south-east,,,,,2026-08-28,unknown,
@@ -3914,7 +3914,7 @@ raf-638495412-4,rafina,638495412,Ανδρέα Ζάκου,residential,51.4,north-
 raf-638495412-5,rafina,638495412,Ανδρέα Ζάκου,residential,47.3,north,south,2021-09,none,none,,2024-06-04,survey,medium
 raf-638495413-0,rafina,638495413,Ελευθερίας,residential,53.8,north,south,,,,,2021-04-08,unknown,
 raf-638495413-1,rafina,638495413,Ελευθερίας,residential,53.8,north,south,2021-09,none,none,,2021-04-08,survey,medium
-raf-638495414-0,rafina,638495414,Ξανθίππου,residential,12.6,south-east,north-west,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
+raf-638495414-0,rafina,638495414,Ξανθίππου,residential,12.6,south-east,north-west,,,,,2024-06-04,unknown,
 raf-638522401-0,rafina,638522401,Κυπρίων Αγωνιστών,tertiary,41.9,south-west,north-east,2021-09,<1.5,<1.5,,2018-12-11,survey,medium
 raf-638522401-1,rafina,638522401,Κυπρίων Αγωνιστών,tertiary,41.9,south-west,north-east,2021-09,,<1.5,,2018-12-11,survey,medium
 raf-638522401-2,rafina,638522401,Κυπρίων Αγωνιστών,tertiary,38.4,south-west,north-east,2021-09,<1.5,<1.5,,2018-12-11,survey,medium
@@ -3939,14 +3939,14 @@ raf-638526194-0,rafina,638526194,Καβουνίδου,residential,39.2,east,west
 raf-638526196-0,rafina,638526196,Κυπρίων Αγωνιστών,residential,43.7,north,south,2021-09,<1.5,none,,2024-06-04,survey,medium
 raf-638526197-0,rafina,638526197,Τριγλίας,residential,50.8,east,west,2021-09,<1.5,,,2018-12-11,survey,medium
 raf-638526197-1,rafina,638526197,Τριγλίας,residential,34.2,east,west,2021-09,<1.5,<1.5,,2018-12-11,survey,medium
-raf-638526197-2,rafina,638526197,Τριγλίας,residential,34.2,east,west,2021-09,2.1-3.0,,,2018-12-11,survey,medium
+raf-638526197-2,rafina,638526197,Τριγλίας,residential,34.2,east,west,,,,,2018-12-11,unknown,
 raf-638526198-0,rafina,638526198,Ειρήνης,residential,54.9,east,west,2021-09,none,,,2025-05-12,survey,medium
 raf-638526199-0,rafina,638526199,Προύσης,residential,43.9,east,west,2021-09,,<1.5,,2021-03-23,survey,medium
 raf-638526199-1,rafina,638526199,Προύσης,residential,43.9,east,west,2021-09,<1.5,<1.5,,2021-03-23,survey,medium
 raf-638526199-2,rafina,638526199,Προύσης,residential,42.3,east,west,2021-09,<1.5,<1.5,,2021-03-23,survey,medium
 raf-638526199-3,rafina,638526199,Προύσης,residential,42.3,east,west,2021-09,1.5-2.1,<1.5,,2021-03-23,survey,medium
 raf-638526199-4,rafina,638526199,Προύσης,residential,4.6,north-east,south-west,,,,,2021-03-23,unknown,
-raf-638526199-5,rafina,638526199,Προύσης,residential,37.5,north-east,south-west,2021-09,1.5-2.1,none,,2021-03-23,survey,medium
+raf-638526199-5,rafina,638526199,Προύσης,residential,37.5,north-east,south-west,2021-09,1.5-2.1,,,2021-03-23,survey,medium
 raf-638526199-6,rafina,638526199,Προύσης,residential,37.5,north-east,south-west,2021-09,1.5-2.1,2.1-3.0,,2021-03-23,survey,medium
 raf-638526199-7,rafina,638526199,Προύσης,residential,32.2,north-east,south-west,2021-09,1.5-2.1,1.5-2.1,,2021-03-23,survey,medium
 raf-638526199-8,rafina,638526199,Προύσης,residential,32.2,north-east,south-west,2021-09,,1.5-2.1,,2021-03-23,survey,medium
@@ -3958,7 +3958,7 @@ raf-638526199-13,rafina,638526199,Προύσης,residential,31.8,north-east,sou
 raf-638526199-14,rafina,638526199,Προύσης,residential,58.6,north-east,south-west,2021-09,1.5-2.1,2.1-3.0,,2021-03-23,survey,medium
 raf-638526199-15,rafina,638526199,Προύσης,residential,32.1,north-east,south-west,2021-09,,2.1-3.0,,2021-03-23,survey,medium
 raf-638526199-16,rafina,638526199,Προύσης,residential,32.1,north-east,south-west,2021-09,,2.1-3.0,,2021-03-23,survey,medium
-raf-638526200-0,rafina,638526200,Τριγλίας,residential,36.4,south-west,north-east,2021-09,,1.5-2.1,,2020-05-21,survey,medium
+raf-638526200-0,rafina,638526200,Τριγλίας,residential,36.4,south-west,north-east,,,,,2020-05-21,unknown,
 raf-638526200-1,rafina,638526200,Τριγλίας,residential,58.2,south-west,north-east,2021-09,1.5-2.1,2.1-3.0,,2020-05-21,survey,medium
 raf-638526200-2,rafina,638526200,Τριγλίας,residential,30.7,south-west,north-east,2021-09,,2.1-3.0,,2020-05-21,survey,medium
 raf-638526200-3,rafina,638526200,Τριγλίας,residential,30.7,south-west,north-east,2021-09,1.5-2.1,2.1-3.0,,2020-05-21,survey,medium
@@ -3994,7 +3994,7 @@ raf-638533169-4,rafina,638533169,Ναυτίλου,residential,55.5,east,west,202
 raf-638533169-5,rafina,638533169,Ναυτίλου,residential,55.5,east,west,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
 raf-638533169-6,rafina,638533169,Ναυτίλου,residential,55.5,east,west,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
 raf-638533169-7,rafina,638533169,Ναυτίλου,residential,35.9,east,west,2021-09,<1.5,,,2024-06-04,survey,medium
-raf-638533169-8,rafina,638533169,Ναυτίλου,residential,46.3,east,west,2021-09,<1.5,,,2024-06-04,survey,medium
+raf-638533169-8,rafina,638533169,Ναυτίλου,residential,46.3,east,west,,,,,2024-06-04,unknown,
 raf-638533169-9,rafina,638533169,Ναυτίλου,residential,46.3,north-east,south-west,2021-09,<1.5,,,2024-06-04,survey,medium
 raf-638533169-10,rafina,638533169,Ναυτίλου,residential,46.3,north-east,south-west,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
 raf-638533170-0,rafina,638533170,Εκάβης,residential,30.7,south-east,north-west,2021-09,,<1.5,,2024-06-04,survey,medium
@@ -4066,18 +4066,18 @@ raf-638543241-2,rafina,638543241,Πρασινό Λοφό,residential,59.3,south,
 raf-638543241-3,rafina,638543241,Πρασινό Λοφό,residential,59.3,south,north,2021-09,none,none,,2021-03-18,survey,medium
 raf-638543241-4,rafina,638543241,Πρασινό Λοφό,residential,59.3,south-east,north-west,2021-09,none,none,,2021-03-18,survey,medium
 raf-639811686-0,rafina,639811686,,residential,49.7,south-west,north-east,2021-09,1.5-2.1,,,2024-11-25,survey,medium
-raf-639811686-1,rafina,639811686,,residential,49.7,south,north,2021-09,1.5-2.1,,,2024-11-25,survey,medium
+raf-639811686-1,rafina,639811686,,residential,49.7,south,north,,,,,2024-11-25,unknown,
 raf-639811686-2,rafina,639811686,,residential,45.8,west,east,2021-09,none,none,,2024-11-25,survey,medium
 raf-639811686-3,rafina,639811686,,residential,45.8,west,east,2021-09,,none,,2024-11-25,survey,medium
 raf-640084815-0,rafina,640084815,Ελ Αλαμέιν,residential,28.0,south-west,north-east,2021-09,<1.5,,,2025-11-08,survey,medium
 raf-640084816-0,rafina,640084816,Βασιλέως Παύλου,tertiary,43.5,east,west,,,,,2025-03-09,unknown,
-raf-640084816-1,rafina,640084816,Βασιλέως Παύλου,tertiary,11.0,north-east,south-west,2021-09,2.1-3.0,,,2025-03-09,survey,medium
+raf-640084816-1,rafina,640084816,Βασιλέως Παύλου,tertiary,11.0,north-east,south-west,,,,,2025-03-09,unknown,
 raf-652512046-0,rafina,652512046,Μαραθώνος,primary,8.1,south,north,,,,,2025-06-22,unknown,
 raf-652512052-0,rafina,652512052,Ξανθίππου,residential,44.3,south-west,north-east,2021-09,,<1.5,,2024-06-04,survey,medium
 raf-652512052-1,rafina,652512052,Ξανθίππου,residential,44.3,south-west,north-east,2021-09,<1.5,<1.5,,2024-06-04,survey,medium
 raf-652513656-0,rafina,652513656,Μαραθώνος,primary,32.5,north,south,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-653423831-0,rafina,653423831,Εκάβης,residential,33.5,north-east,south-west,2021-09,,<1.5,,2024-06-04,survey,medium
-raf-653427586-0,rafina,653427586,Λακωνίας,secondary,18.6,north-west,south-east,2021-09,,<1.5,,2025-05-13,survey,medium
+raf-653427586-0,rafina,653427586,Λακωνίας,secondary,18.6,north-west,south-east,,,,,2025-05-13,unknown,
 raf-653463878-1,rafina,653463878,,residential,30.1,south-east,north-west,2021-09,none,<1.5,,2018-12-07,survey,medium
 raf-653463880-0,rafina,653463880,,residential,23.6,north,south,2021-09,<1.5,,,2018-12-07,survey,medium
 raf-653463882-0,rafina,653463882,,steps,25.6,south-east,north-west,2021-09,1.5-2.1,1.5-2.1,,2025-05-13,survey,medium
@@ -4088,7 +4088,7 @@ raf-654049896-0,rafina,654049896,,living_street,56.9,east,west,2021-09,none,none
 raf-654058456-0,rafina,654058456,,steps,21.0,north-east,south-west,2021-09,1.5-2.1,1.5-2.1,,2025-02-06,survey,medium
 raf-654058458-0,rafina,654058458,Παναγιώτη Καννελόπουλου,residential,33.6,south,north,2021-09,none,none,,2024-06-04,survey,medium
 raf-654058458-1,rafina,654058458,Παναγιώτη Καννελόπουλου,residential,33.6,south,north,2021-09,none,none,,2024-06-04,survey,medium
-raf-654082986-0,rafina,654082986,Αραφηνιδών Αλών,unclassified,12.8,south-west,north-east,2021-09,<1.5,,,2025-09-05,survey,medium
+raf-654082986-0,rafina,654082986,Αραφηνιδών Αλών,unclassified,12.8,south-west,north-east,,,,,2025-09-05,unknown,
 raf-654321338-0,rafina,654321338,Αιμιλίας,living_street,47.0,north,south,2021-09,,none,,2026-01-13,survey,medium
 raf-654321340-0,rafina,654321340,Δημοκρατίας,tertiary,52.6,west,east,2021-09,<1.5,<1.5,,2025-03-09,survey,medium
 raf-654321340-1,rafina,654321340,Δημοκρατίας,tertiary,52.6,west,east,2021-09,none,none,,2025-03-09,survey,medium
@@ -4098,7 +4098,7 @@ raf-654321342-0,rafina,654321342,Καραγιάννη,residential,46.4,south-eas
 raf-654321342-1,rafina,654321342,Καραγιάννη,residential,46.4,south-east,north-west,2021-09,1.5-2.1,none,,2025-05-13,survey,medium
 raf-654321342-2,rafina,654321342,Καραγιάννη,residential,45.9,south-east,north-west,2021-09,1.5-2.1,,,2025-05-13,survey,medium
 raf-654321342-3,rafina,654321342,Καραγιάννη,residential,45.9,south-east,north-west,2021-09,1.5-2.1,2.1-3.0,,2025-05-13,survey,medium
-raf-654321343-0,rafina,654321343,,pedestrian,28.0,north-east,south-west,2021-09,,<1.5,,2018-12-11,survey,medium
+raf-654321343-0,rafina,654321343,,pedestrian,28.0,north-east,south-west,,,,,2018-12-11,unknown,
 raf-654348805-0,rafina,654348805,,steps,15.4,north-east,south-west,2021-09,1.5-2.1,1.5-2.1,,2026-07-03,survey,medium
 raf-654593097-0,rafina,654593097,Μαραθώνος,primary,36.7,north,south,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-654593097-1,rafina,654593097,Μαραθώνος,primary,36.7,north,south,2021-09,,<1.5,,2025-06-22,survey,medium
@@ -4109,7 +4109,7 @@ raf-654593098-2,rafina,654593098,Μαραθώνος,primary,18.2,south-east,nort
 raf-654804431-0,rafina,654804431,Μαραθώνος,primary,35.9,north-west,south-east,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-654804433-0,rafina,654804433,Μαραθώνος,primary,35.1,north-west,south-east,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-654804434-0,rafina,654804434,Αλέξανδρου Φλέμινγκ,primary,11.4,north-east,south-west,,,,,2025-06-22,unknown,
-raf-654804436-0,rafina,654804436,Αλέξανδρου Φλέμινγκ,primary,11.4,south-west,north-east,2021-09,,none,,2025-06-22,survey,medium
+raf-654804436-0,rafina,654804436,Αλέξανδρου Φλέμινγκ,primary,11.4,south-west,north-east,,,,,2025-06-22,unknown,
 raf-654804437-0,rafina,654804437,Μαραθώνος,primary,43.9,west,east,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-654804441-0,rafina,654804441,Μαραθώνος,primary,49.7,south-east,north-west,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-654804443-0,rafina,654804443,Μαραθώνος,primary,19.0,north-west,south-east,2021-09,,<1.5,,2025-06-22,survey,medium
@@ -4147,7 +4147,7 @@ raf-670952317-12,rafina,670952317,Ελ. Βενιζέλου,residential,44.7,nort
 raf-670952472-0,rafina,670952472,Αρχαίας Ολυμπίας,residential,42.6,south-west,north-east,2021-09,,none,,2019-02-16,survey,medium
 raf-670952472-1,rafina,670952472,Αρχαίας Ολυμπίας,residential,42.6,south-west,north-east,2021-09,none,none,,2019-02-16,survey,medium
 raf-670952472-2,rafina,670952472,Αρχαίας Ολυμπίας,residential,39.3,south-west,north-east,2021-09,1.5-2.1,none,,2019-02-16,survey,medium
-raf-670952472-3,rafina,670952472,Αρχαίας Ολυμπίας,residential,12.7,south-east,north-west,2021-09,1.5-2.1,,,2019-02-16,survey,medium
+raf-670952472-3,rafina,670952472,Αρχαίας Ολυμπίας,residential,12.7,south-east,north-west,,,,,2019-02-16,unknown,
 raf-670952472-4,rafina,670952472,Αρχαίας Ολυμπίας,residential,54.6,south-west,north-east,,,,,2019-02-16,unknown,
 raf-670952472-5,rafina,670952472,Αρχαίας Ολυμπίας,residential,54.6,south,north,2021-09,none,none,,2019-02-16,survey,medium
 raf-670952472-6,rafina,670952472,Αρχαίας Ολυμπίας,residential,54.6,south-west,north-east,2021-09,none,none,,2019-02-16,survey,medium
@@ -4176,7 +4176,7 @@ raf-697775084-5,rafina,697775084,Μαραθώνος,primary,56.3,north-west,sout
 raf-697775084-6,rafina,697775084,Μαραθώνος,primary,54.0,north,south,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-697775084-7,rafina,697775084,Μαραθώνος,primary,54.5,north,south,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-697775084-8,rafina,697775084,Μαραθώνος,primary,54.5,north,south,2021-09,,<1.5,,2025-06-22,survey,medium
-raf-697775085-0,rafina,697775085,Μαραθώνος,primary,16.2,south-east,north-west,2021-09,,2.1-3.0,,2025-06-22,survey,medium
+raf-697775085-0,rafina,697775085,Μαραθώνος,primary,16.2,south-east,north-west,,,,,2025-06-22,unknown,
 raf-697775085-1,rafina,697775085,Μαραθώνος,primary,40.3,south-east,north-west,2021-09,,2.1-3.0,,2025-06-22,survey,medium
 raf-697775085-2,rafina,697775085,Μαραθώνος,primary,40.3,south-east,north-west,2021-09,,<1.5,,2025-06-22,survey,medium
 raf-704080459-0,rafina,704080459,Ρόδου,residential,40.0,south,north,2021-09,<1.5,<1.5,,2019-07-12,survey,medium
@@ -4195,10 +4195,10 @@ raf-704080502-0,rafina,704080502,Χρυσοστόμου Σμύρνης,secondary
 raf-704080502-1,rafina,704080502,Χρυσοστόμου Σμύρνης,secondary,22.6,north-east,south-west,2021-09,1.5-2.1,,,2025-06-24,survey,medium
 raf-704083479-0,rafina,704083479,Ακτή Ανδρέα Παπανδρέου,unclassified,32.3,south-east,north-west,,,,,2025-09-05,unknown,
 raf-704083479-1,rafina,704083479,Ακτή Ανδρέα Παπανδρέου,unclassified,32.3,south-east,north-west,,,,,2025-09-05,unknown,
-raf-704083480-0,rafina,704083480,Αραφηνιδών Αλών,unclassified,9.3,south,north,2021-09,none,,,2025-09-05,survey,medium
+raf-704083480-0,rafina,704083480,Αραφηνιδών Αλών,unclassified,9.3,south,north,,,,,2025-09-05,unknown,
 raf-704083482-0,rafina,704083482,Ακτή Ανδρέα Παπανδρέου,unclassified,42.6,east,west,2021-09,,2.1-3.0,,2025-09-05,survey,medium
 raf-704083482-1,rafina,704083482,Ακτή Ανδρέα Παπανδρέου,unclassified,42.6,east,west,2021-09,,2.1-3.0,,2025-09-05,survey,medium
-raf-704083483-0,rafina,704083483,Αραφηνιδών Αλών,unclassified,15.2,south,north,2021-09,2.1-3.0,,,2025-09-05,survey,medium
+raf-704083483-0,rafina,704083483,Αραφηνιδών Αλών,unclassified,15.2,south,north,,,,,2025-09-05,unknown,
 raf-704084438-0,rafina,704084438,,steps,31.6,north,south,2021-09,2.1-3.0,2.1-3.0,,2020-09-10,survey,medium
 raf-707478155-4,rafina,707478155,Μαραθώνος,primary,47.9,south-east,north-west,2021-09,,none,,2025-10-16,survey,medium
 raf-707478155-5,rafina,707478155,Μαραθώνος,primary,53.2,south-east,north-west,2021-09,,none,,2025-10-16,survey,medium
@@ -4305,7 +4305,7 @@ raf-782367469-2,rafina,782367469,,residential,47.6,west,east,2021-09,none,,,2020
 raf-782367469-3,rafina,782367469,,residential,47.6,west,east,2021-09,none,,,2020-03-18,survey,medium
 raf-782367894-0,rafina,782367894,,residential,11.6,east,west,,,,,2020-03-18,unknown,
 raf-794375613-0,rafina,794375613,Μεσοβούνου,residential,57.5,south-west,north-east,2021-09,,none,,2026-01-26,survey,medium
-raf-797315698-0,rafina,797315698,,residential,42.7,north,south,2021-09,<1.5,,,2021-04-08,survey,medium
+raf-797315698-0,rafina,797315698,,residential,42.7,north,south,,,,,2021-04-08,unknown,
 raf-806838518-0,rafina,806838518,Ακτή Ανδρέα Παπανδρέου,unclassified,47.4,north-west,south-east,2021-09,2.1-3.0,,,2025-09-05,survey,medium
 raf-813101495-0,rafina,813101495,,residential,53.9,west,east,2021-09,<1.5,<1.5,,2020-06-05,survey,medium
 raf-813101495-1,rafina,813101495,,residential,53.9,west,east,,,,,2020-06-05,unknown,
@@ -4427,7 +4427,7 @@ raf-937426749-0,rafina,937426749,,residential,44.5,north,south,,,,,2021-04-30,un
 raf-937426751-0,rafina,937426751,Ξηνταρά,residential,33.9,east,west,,,,,2026-03-27,unknown,
 raf-937426751-1,rafina,937426751,Ξηνταρά,residential,33.9,north-east,south-west,,,,,2026-03-27,unknown,
 raf-937438480-0,rafina,937438480,,residential,19.8,north-east,south-west,,,,,2021-04-30,unknown,
-raf-940869251-0,rafina,940869251,Νηρέως Πρωτέως,secondary,13.4,south-west,north-east,2021-09,,<1.5,,2025-06-24,survey,medium
+raf-940869251-0,rafina,940869251,Νηρέως Πρωτέως,secondary,13.4,south-west,north-east,,,,,2025-06-24,unknown,
 raf-940869251-1,rafina,940869251,Νηρέως Πρωτέως,secondary,29.5,south,north,2021-09,,1.5-2.1,,2025-06-24,survey,medium
 raf-949129639-0,rafina,949129639,Ανδρέα Παπανδρέου,secondary,30.4,south-west,north-east,2021-09,none,none,,2023-09-14,survey,medium
 raf-949129639-1,rafina,949129639,Ανδρέα Παπανδρέου,secondary,30.4,south-west,north-east,2021-09,none,none,,2023-09-14,survey,medium
@@ -4494,7 +4494,7 @@ raf-1016647533-0,rafina,1016647533,Αγίου Δημητρίου,tertiary,27.2,w
 raf-1016647534-0,rafina,1016647534,Αγίου Δημητρίου,tertiary,19.8,west,east,2021-09,,>3.0,,2021-12-29,survey,medium
 raf-1016647535-0,rafina,1016647535,Αγίου Δημητρίου,tertiary,29.8,south-west,north-east,2021-09,,none,,2022-02-06,survey,medium
 raf-1016647535-1,rafina,1016647535,Αγίου Δημητρίου,tertiary,24.9,south-west,north-east,2021-09,,none,,2022-02-06,survey,medium
-raf-1028769097-0,rafina,1028769097,Χρυσοστόμου Σμύρνης,tertiary,12.1,south,north,2021-09,,<1.5,,2022-02-06,survey,medium
+raf-1028769097-0,rafina,1028769097,Χρυσοστόμου Σμύρνης,tertiary,12.1,south,north,,,,,2022-02-06,unknown,
 raf-1028769098-0,rafina,1028769098,Χρυσανθέμων,residential,11.7,north-west,south-east,,,,,2022-02-06,unknown,
 raf-1028769098-1,rafina,1028769098,Χρυσανθέμων,residential,10.6,north-west,south-east,,,,,2022-02-06,unknown,
 raf-1031136876-0,rafina,1031136876,Μαραθώνος,primary,24.8,west,east,2021-09,,1.5-2.1,,2025-06-24,survey,medium
@@ -4581,10 +4581,10 @@ raf-1337390413-0,rafina,1337390413,Ρίγκου,residential,33.9,west,east,,,,,2
 raf-1337390413-1,rafina,1337390413,Ρίγκου,residential,33.9,west,east,,,,,2024-11-24,unknown,
 raf-1337390414-0,rafina,1337390414,Ρίγκου,residential,27.1,west,east,,,,,2024-11-24,unknown,
 raf-1337390415-0,rafina,1337390415,Χατζή,residential,55.0,north,south,2021-09,,none,,2024-11-24,survey,medium
-raf-1337809698-0,rafina,1337809698,,tertiary,10.2,north-west,south-east,2021-09,,<1.5,,2025-01-30,survey,medium
-raf-1337809698-1,rafina,1337809698,,tertiary,11.3,west,east,2021-09,,<1.5,,2025-01-30,survey,medium
-raf-1337809698-2,rafina,1337809698,,tertiary,14.5,south,north,2021-09,,none,,2025-01-30,survey,medium
-raf-1337809698-3,rafina,1337809698,,tertiary,11.8,north-east,south-west,2021-09,,none,,2025-01-30,survey,medium
+raf-1337809698-0,rafina,1337809698,,tertiary,10.2,north-west,south-east,,,,,2025-01-30,unknown,
+raf-1337809698-1,rafina,1337809698,,tertiary,11.3,west,east,,,,,2025-01-30,unknown,
+raf-1337809698-2,rafina,1337809698,,tertiary,14.5,south,north,,,,,2025-01-30,unknown,
+raf-1337809698-3,rafina,1337809698,,tertiary,11.8,north-east,south-west,,,,,2025-01-30,unknown,
 raf-1352240234-0,rafina,1352240234,,residential,43.1,south,north,2021-09,none,none,,2025-01-18,survey,medium
 raf-1352240234-1,rafina,1352240234,,residential,43.1,south,north,2021-09,none,none,,2025-01-18,survey,medium
 raf-1356568241-0,rafina,1356568241,,residential,51.5,north-west,south-east,2021-09,,none,,2025-02-04,survey,medium
@@ -4593,8 +4593,8 @@ raf-1356568241-2,rafina,1356568241,,residential,51.5,north-west,south-east,2021-
 raf-1356568241-3,rafina,1356568241,,residential,51.5,north-east,south-west,2021-09,none,none,,2025-02-04,survey,medium
 raf-1365085517-0,rafina,1365085517,Ευβοϊκού,tertiary,4.0,north-east,south-west,,,,,2026-06-28,unknown,
 raf-1365085518-0,rafina,1365085518,,primary,9.6,north-west,south-east,,,,,2026-06-28,unknown,
-raf-1382415614-0,rafina,1382415614,,steps,11.4,south,north,2021-09,1.5-2.1,,,2025-04-29,survey,medium
-raf-1385914820-0,rafina,1385914820,Δημοκρατίας,tertiary,17.7,north,south,2021-09,<1.5,<1.5,,2025-05-12,survey,medium
+raf-1382415614-0,rafina,1382415614,,steps,11.4,south,north,,,,,2025-04-29,unknown,
+raf-1385914820-0,rafina,1385914820,Δημοκρατίας,tertiary,17.7,north,south,,,,,2025-05-12,unknown,
 raf-1385914821-0,rafina,1385914821,Αφροδίτης,residential,41.3,east,west,2021-09,<1.5,none,,2025-05-12,survey,medium
 raf-1385914821-1,rafina,1385914821,Αφροδίτης,residential,41.3,east,west,2021-09,<1.5,,,2025-05-12,survey,medium
 raf-1385914821-2,rafina,1385914821,Αφροδίτης,residential,25.9,east,west,2021-09,<1.5,none,,2025-05-12,survey,medium
@@ -4634,7 +4634,7 @@ raf-1386123884-0,rafina,1386123884,Αγίου Χρυσοστόμου Σμύρν�
 raf-1386123884-1,rafina,1386123884,Αγίου Χρυσοστόμου Σμύρνης,secondary,57.2,north-east,south-west,2021-09,,<1.5,,2025-06-24,survey,medium
 raf-1386123884-2,rafina,1386123884,Αγίου Χρυσοστόμου Σμύρνης,secondary,41.7,north-east,south-west,2021-09,,>3.0,,2025-06-24,survey,medium
 raf-1386123886-0,rafina,1386123886,Χρυσοστόμου Σμύρνης,secondary,33.0,north,south,2021-09,1.5-2.1,,,2025-06-24,survey,medium
-raf-1386123887-0,rafina,1386123887,Χρυσοστόμου Σμύρνης,secondary,13.2,north,south,2021-09,1.5-2.1,,,2025-06-24,survey,medium
+raf-1386123887-0,rafina,1386123887,Χρυσοστόμου Σμύρνης,secondary,13.2,north,south,,,,,2025-06-24,unknown,
 raf-1386123888-0,rafina,1386123888,Χρυσοστόμου Σμύρνης,secondary,40.2,north,south,2021-09,1.5-2.1,<1.5,,2025-06-24,survey,medium
 raf-1386123888-1,rafina,1386123888,Χρυσοστόμου Σμύρνης,secondary,7.9,north,south,,,,,2025-06-24,unknown,
 raf-1386145742-0,rafina,1386145742,,residential,50.5,south,north,2021-09,<1.5,<1.5,,2025-05-13,survey,medium
@@ -4643,16 +4643,16 @@ raf-1408511701-0,rafina,1408511701,Μαραθώνος,primary,8.5,south-east,nor
 raf-1408511702-0,rafina,1408511702,Μαραθώνος,primary,51.9,south-east,north-west,2021-09,,none,,2025-06-24,survey,medium
 raf-1427285916-0,rafina,1427285916,Ακτή Ανδρέα Παπανδρέου,unclassified,28.8,south-east,north-west,,,,,2025-09-05,unknown,
 raf-1427285925-0,rafina,1427285925,Ακτή Ανδρέα Παπανδρέου,unclassified,24.0,north-west,south-east,2021-09,2.1-3.0,,,2025-09-05,survey,medium
-raf-1427285934-0,rafina,1427285934,Ακτή Ανδρέα Παπανδρέου,unclassified,11.9,north-east,south-west,2021-09,,2.1-3.0,,2025-09-05,survey,medium
-raf-1427285935-0,rafina,1427285935,Ακτή Ανδρέα Παπανδρέου,unclassified,27.3,north-east,south-west,2021-09,,2.1-3.0,,2025-09-05,survey,medium
-raf-1427285935-1,rafina,1427285935,Ακτή Ανδρέα Παπανδρέου,unclassified,10.4,north-east,south-west,2021-09,,2.1-3.0,,2025-09-05,survey,medium
-raf-1427285936-0,rafina,1427285936,Ακτή Ανδρέα Παπανδρέου,unclassified,15.1,north-east,south-west,2021-09,,2.1-3.0,,2025-09-05,survey,medium
+raf-1427285934-0,rafina,1427285934,Ακτή Ανδρέα Παπανδρέου,unclassified,11.9,north-east,south-west,,,,,2025-09-05,unknown,
+raf-1427285935-0,rafina,1427285935,Ακτή Ανδρέα Παπανδρέου,unclassified,27.3,north-east,south-west,,,,,2025-09-05,unknown,
+raf-1427285935-1,rafina,1427285935,Ακτή Ανδρέα Παπανδρέου,unclassified,10.4,north-east,south-west,,,,,2025-09-05,unknown,
+raf-1427285936-0,rafina,1427285936,Ακτή Ανδρέα Παπανδρέου,unclassified,15.1,north-east,south-west,,,,,2025-09-05,unknown,
 raf-1427285937-0,rafina,1427285937,Ακτή Ανδρέα Παπανδρέου,unclassified,40.4,north-east,south-west,2021-09,,2.1-3.0,,2025-09-05,survey,medium
 raf-1427285938-0,rafina,1427285938,Ακτή Ανδρέα Παπανδρέου,unclassified,55.4,east,west,2021-09,,2.1-3.0,,2025-09-05,survey,medium
 raf-1427285939-2,rafina,1427285939,Ακτή Ανδρέα Παπανδρέου,unclassified,41.9,north-west,south-east,2021-09,,<1.5,,2025-09-05,survey,medium
 raf-1427285939-3,rafina,1427285939,Ακτή Ανδρέα Παπανδρέου,unclassified,41.9,north,south,,,,,2025-09-05,unknown,
-raf-1427594036-0,rafina,1427594036,,residential,18.1,west,east,2021-09,,<1.5,,2025-09-06,survey,medium
-raf-1427594036-1,rafina,1427594036,,residential,12.2,south-west,north-east,2021-09,,<1.5,,2025-09-06,survey,medium
+raf-1427594036-0,rafina,1427594036,,residential,18.1,west,east,,,,,2025-09-06,unknown,
+raf-1427594036-1,rafina,1427594036,,residential,12.2,south-west,north-east,,,,,2025-09-06,unknown,
 raf-1447995741-0,rafina,1447995741,Μπουμπούλας,residential,56.6,south-east,north-west,2021-09,none,none,,2025-11-06,survey,medium
 raf-1447995741-1,rafina,1447995741,Μπουμπούλας,residential,55.8,south-east,north-west,2021-09,none,none,,2025-11-06,survey,medium
 raf-1447995742-0,rafina,1447995742,Σοφοκλέους,residential,50.6,west,east,2021-09,,<1.5,,2025-11-11,survey,medium

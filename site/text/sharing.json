@@ -57,8 +57,8 @@
   "en": "A sidewalk on one side only",
   "el": "Πεζοδρόμιο μόνο στη μία πλευρά"},
  "sharing.say.blocked": {
-  "en": "An obstacle takes up the whole sidewalk",
-  "el": "Ένα εμπόδιο πιάνει όλο το πεζοδρόμιο"},
+  "en": "At one point, no sidewalk is left",
+  "el": "Σε ένα σημείο δεν μένει καθόλου πεζοδρόμιο"},
  "sharing.say.obstacle": {
   "en": "An obstacle leaves {w} m of sidewalk",
   "el": "Ένα εμπόδιο αφήνει {w} μ. πεζοδρόμιο"},

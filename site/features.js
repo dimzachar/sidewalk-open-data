@@ -8,7 +8,7 @@
          "area" for what is about a neighbourhood that was looked up: a fold-out in the group of the town, there only while its name is on the map. {name} in its title is that name
    view   only for towns that offer this view, such as "walk" for those with sidewalk widths. May be left out
    towns  only for these towns. May be left out
-   needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide, "doubt" for those and the ones where a side has no known width or where the source marked an obstacle for a wheelchair or a sidewalk in poor condition. "measured" for what needs today's width of the road and of both sidewalks. "offline" for what a browser must be able to keep a page for. May be left out
+   needs  "narrow" for what belongs only under a street with a name where a sidewalk is missing or at most 1.5 m wide, "doubt" for those and the ones where a side has no known width or where the source marked an obstacle for a wheelchair or a sidewalk in poor condition, or measured less than a wheelchair needs beside one. "measured" for what needs today's width of the road and of both sidewalks. "offline" for what a browser must be able to keep a page for. May be left out
    open   true for what an "area" shows at once, without a press. May be left out
    act    true for what a visitor can do about a street: it stands under "What you can do" on its card, and the others under "More about this street". May be left out
    first  true for a tool that comes before the others in its group. May be left out
@@ -58,7 +58,7 @@ const Features = (() => {
     // whether a source that also rates the sidewalks says more than "good" of one, or counted vehicles parked illegally there
     const told = p => !!towns[p.settlement]?.state && ['left', 'right', 'narrower', 'wider'].some(d => ![undefined, null, 'good'].includes(p[`survey_sidewalk_${d}_condition`]) || p[`survey_illegal_parking_${d}`]);
     const poor = p => ['left', 'right'].some(d => p[`survey_sidewalk_${d}_condition`] === 'poor');
-    const doubt = p => narrow(p) || (!!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && ((p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c)) || [p.survey_obstacles_left, p.survey_obstacles_right, p.survey_marks_left, p.survey_marks_right].some(o => o && o !== 'none') || ['left', 'right'].some(d => ['none', 'part'].includes(Fit.guide(p, d))) || poor(p) || told(p)));
+    const doubt = p => narrow(p) || (!!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && ((p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c)) || [p.survey_obstacles_left, p.survey_obstacles_right, p.survey_marks_left, p.survey_marks_right].some(o => o && o !== 'none') || ['left', 'right'].some(d => ['none', 'part'].includes(Fit.guide(p, d)) || Fit.cramped(p, d)) || poor(p) || told(p)));
     // whether today's width of the road and of both sidewalks is known
     const measured = p => ['road_(width|class)', 'sidewalk_(left|narrower)', 'sidewalk_(right|wider)'].every(w => Object.keys(p).some(k => p[k] != null && RegExp(`^(survey|outline|basemap|existing)_${w}`).test(k))) && !onFoot(p);
     let now = {};

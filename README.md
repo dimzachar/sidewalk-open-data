@@ -507,6 +507,12 @@ The card of a street first says whether a sidewalk of the stretch is wide enough
 
 **Every letter asks first and then gives the figures**, because an official reads the first lines and decides who gets it. It asks once, and also to pass it on when another authority is responsible. A part of a street without named crossings is given by a point, so that an engineer can find it. `tests/test_letters_as_read.py`.
 
+**What obstacles leave, in the letter.** In a town with `survey_at_obstacles_*` (Piraeus), the letter about a street gives the width left at the narrowest point of each side of a block: on how many sides nothing is left, on how many less than the 0.9 m of a wheelchair, and up to three of them with the page of the plan.
+
+- It asks to free those points first, before any works, but only where the sidewalk itself is at least 0.9 m wide: there clearing can be enough. Where it is narrower, or stops, the letter only gives the figure.
+- A side is counted once, although a block can be several stretches (`squeezed()` in `site/features/ask-town.js`). A side without a reading is never called free.
+- The town report gives the same counts for its streets to look at first. They add no points. `tests/test_left_at_obstacles.py` counts them again from the plan's table.
+
 **No letter is longer than 430 words**, or nobody reads it. A longer one leaves out details, the least serious first: in the letter about a street the parts without a guide path, and last at which part each obstacle is (`shorter()` in `site/features/ask-town.js`), in the others the figures of each single street, also of what is in a wheelchair's way, and the streets with the fewest metres (`TRIES` in `site/school.js`). The totals stay, and so does the link to the map with everything.
 
 "Share this street" on a street's card gives a link to it and a picture of it, drawn to scale. Both are made in the visitor's browser by `site/share.js` and `site/picture.js`, from the files of the [open dataset](#one-open-dataset), so a new town needs nothing for it.
