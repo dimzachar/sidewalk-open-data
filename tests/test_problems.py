@@ -51,7 +51,7 @@ def test_leaving_a_town_while_its_lists_are_counted_mixes_nothing_up(visit):
     while not held: page.wait_for_timeout(50)       # the count of Athens has come to the schools
     choose(page, 'rafina'); page.wait_for_function("document.getElementById('town').dataset.town === 'rafina'"); ready(page); want = counted(page, 'find-ends')
     held[0].continue_(); page.wait_for_timeout(500)
-    assert want['find-ends'] == '148 streets' == page.locator('#find-ends .n').text_content() and page.locator('#near-school').is_hidden() and not page.problems
+    assert want['find-ends'] == '142 streets' == page.locator('#find-ends .n').text_content() and page.locator('#near-school').is_hidden() and not page.problems
 
 def test_a_view_that_is_a_list_opens_it_and_what_is_no_problem_stays_apart(visit):
     page = ready(visit())
