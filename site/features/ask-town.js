@@ -9,8 +9,8 @@
    - Where the source marks no guide path for blind people on a wide sidewalk, or one on only a part of a side, the text says for how many metres, and where (Fit.guide in fit.js).
      Such a street gets a text too.
    - Where the source marks exact places (Chania, site/spots.js), the text says at how many metres from which street each kind is.
-   - Where the source records ramps, the text says at how many places to cross this street it found none at either end, or one at one end only, and at which streets (Athens), or how many
-     ramps beside it are rated not adequate (Chania). They are the records of the view "Crossings, ramps", from the same file. A crossing without a ramp record, most of them level with the
+   - Where the source records ramps, the text says at how many places to cross this street it found none at either end, or one at one end only, at which streets, and how
+     many ramps there it found in poor condition (Athens), or how many ramps beside it are rated not adequate (Chania). They are the records of the view "Crossings, ramps", from the same file. A crossing without a ramp record, most of them level with the
      street, is never counted, and neither is a footbridge. They alone bring no text, because the page does not have them before the visitor opens this.
    - Where the source also rates the sidewalks, or counts trees and vehicles parked illegally ("state" in data/towns/<town>.json), the text says so, for the whole street and for
      its worst parts, and what that count leaves open. A street where a sidewalk is not in good condition or such vehicles stood gets a text also where every sidewalk is wide.
@@ -115,11 +115,21 @@ function exact(l, spots, town, cut) {
     ...spots.on.slice(0, cut > 1 ? FEWER : WORST).map(o => `- ${where(o)}. ${o.sides.map(([d, marks]) => `${t(`walk.${d}`)}: ${marks.map(x => `${Spots.name(x, town, t)} (${Spots.span(x.at, t, town)})`).join(', ')}`).join('. ')}`), '',
   ].map(x => x.replace(/\.\./g, '.')); // a Greek metre has a full stop of its own
 }
-/** What the source records of the ramps where one crosses these parts of the street: {none, one, all} for its crossings or {bad, all} for ramps that it rates, and in `at` the streets where
+/** The records of the view "Crossings, ramps" for a part of a town, or for all of it. At the border of two parts a crossing can cross a street of the one and be counted to the other, so a part has a second file with those. */
+async function recorded(get, town, part) {
+  const { file, access, parts } = TOWNS[town]; if (!file || !access) return [];
+  return (await Promise.all((part ? [`-${part}`, `-${part}-border`] : parts ? Object.keys(parts).map(n => `-${n}`) : ['']).map(n => get(`${file}${n}-access.json`)))).flat();
+}
+/** The records of the view "Crossings, ramps" on these stretches (a Set of ids), sorted by what is a reason to write: crossings with no ramp or one at one end only, all crossings with a ramp record, ramps in poor
+    condition and all ramps there, or ramps rated not adequate, which are among here. The report of a town (report.js) counts with it too, and scripts/in_the_way.py counts the same for the other texts. */
+function sorted(on, records) {
+  const mine = records.filter(o => o.stretches.some(i => on.has(i))), here = mine.filter(o => o.rating || (o.ramps && o.place !== 'footbridge')), built = mine.filter(o => o.condition);
+  return { here, built, none: here.filter(o => o.ramps === 'none'), one: here.filter(o => o.ramps === 'one_end'), bad: here.filter(o => o.rating === 'not_adequate'), poor: built.filter(o => o.condition === 'poor') };
+}
+/** What the source records of the ramps where one crosses these parts of the street: {none, one, all} for its crossings and {poor, built} for the ramps there, or {bad, all} for ramps that it rates, and in `at` the streets where
     the worst are, more: not all of them. null where there is nothing to report. records: what the view "Crossings, ramps" draws. */
 function ramps(p, parts, rows, records) {
-  const on = new Map(parts.filter(o => !o.foot).flatMap(o => o.on.map(s => [s.p.id, s.p]))), here = records.filter(o => (o.rating || (o.ramps && o.place !== 'footbridge')) && o.stretches.some(i => on.has(i)));
-  const having = test => here.filter(test), none = having(o => o.ramps === 'none'), one = having(o => o.ramps === 'one_end'), bad = having(o => o.rating === 'not_adequate'), worst = [bad, none, one].find(x => x.length);
+  const on = new Map(parts.filter(o => !o.foot).flatMap(o => o.on.map(s => [s.p.id, s.p]))), { here, built, none, one, bad, poor } = sorted(on, records), worst = [bad, none, one, poor].find(x => x.length);
   if (!worst) return null;
   const key = c => c.map(v => v.toFixed(5)).join(), names = new Map(), n = new Map(), east = 111320 * Math.cos((p.xy[0][1] * Math.PI) / 180);
   for (const o of rows) if (o.street_name && o.street_name !== p.street_name) for (const c of [o.xy[0], o.xy.at(-1)]) names.has(key(c)) || names.set(key(c), o.street_name);
@@ -129,14 +139,14 @@ function ramps(p, parts, rows, records) {
     if (name) n.set(name, (n.get(name) || 0) + 1);
   }
   const top = [...n].sort((x, y) => y[1] - x[1]).slice(0, WORST);
-  return { none: none.length, one: one.length, bad: bad.length, all: here.length, at: top.map(x => x[0]), more: top.reduce((sum, x) => sum + x[1], 0) < worst.length };
+  return { none: none.length, one: one.length, bad: bad.length, all: here.length, poor: poor.length, built: built.length, at: top.map(x => x[0]), more: top.reduce((sum, x) => sum + x[1], 0) < worst.length };
 }
 /** The same as lines of the text, or none. */
 function rampLines(l, found, town, cut) {
   if (!found) return [];
-  const { t } = words(l), { none, one, bad, all, at, more } = found, where = at.length && !(cut > 2) ? ` ${t(more ? 'ask-town.ramps_most' : 'ask-town.ramps_at', { at: at.join(', ') })}` : '';
+  const { t } = words(l), { none, one, bad, all, poor, built, at, more } = found, where = at.length && !(cut > 2) ? ` ${t(more ? 'ask-town.ramps_most' : 'ask-town.ramps_at', { at: at.join(', ') })}` : '';
   return bad ? [`${t('ask-town.ramps_rated', { bad, all, source: t(`ramps.source.${town}`) })}${where}`, '']
-    : [t('ask-town.ramps', { year: TOWNS[town].surveyed }), ...(none ? [`- ${t('ask-town.ramps_none', { n: none, all })}${where}`] : []), ...(one ? [`- ${t('ask-town.ramps_one', { n: one, all })}${none ? '' : where}`] : []), ''];
+    : [t('ask-town.ramps', { year: TOWNS[town].surveyed }), ...[['ask-town.ramps_none', none, all], ['ask-town.ramps_one', one, all], ['ask-town.ramps_poor', poor, built]].filter(x => x[1]).map(([key, n, of], i) => `- ${t(key, { n, all: of })}${i ? '' : where}`), ''];
 }
 /** What a source with "state" says about the sidewalks beside their widths: the parts where one is not good or vehicles stood illegally, the worst first. */
 function noted(p, rows, app) {
@@ -231,6 +241,7 @@ function fromPlan(p, rows, onFoot, documents) {
 const unknown = p => p.survey_sidewalk_narrower_m == null && !SIDES.some(d => [`existing_sidewalk_${d}_min_m`, `survey_sidewalk_${d}_class_m`, `survey_sidewalk_${d}_min_m`, `outline_sidewalk_${d}_width_m`, `basemap_sidewalk_${d}_m`].some(k => p[k] != null));
 
 export default {
+  recorded, sorted,
   async street(box, app) {
     const { street: p, part, rows, get, tight, T, esc } = app, { parts } = whole(p, rows, app);
     const known = parts.some(o => classes(o).some(tight));
@@ -238,7 +249,7 @@ export default {
     if (!known && !gaps && !hinders.length && !told && !spots?.on.length && !paths.some(x => x.sides.some(([, v]) => v[0] !== 'whole'))) { box.innerHTML = `<div class="un">${T('ask-town.nothing')}</div>`; return; }
     const { sources, undated } = await get('published_widths.json'), letters = known ? letter : doubt;
     // the feature names its towns, so only these are asked for a file
-    const { file, access } = TOWNS[p.settlement], slopes = file && access ? ramps(p, parts, rows, await get(`${file}${part ? `-${part}` : ''}-access.json`).catch(() => [])) : null; // the letter is of use without them too
+    const slopes = ramps(p, parts, rows, await recorded(get, p.settlement, part).catch(() => [])); // the letter is of use without them too
     const promise = TOWNS[p.settlement].only?.includes('promised') && (await get(`${TOWNS[p.settlement].file}-promised.json`)).streets.find(s => s.name === p.street_name)?.letter;
     const about = { p, promise, part, parts, hinders, slopes, paths, spots, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { cut, subject, body } = shorter(letters, about);
     const to = (await get('letter-to.json').catch(() => ({})))[p.settlement] || {}, where = to.email ? 'ask-town.to' : to.page ? 'ask-town.page' : 'ask-town.no_address'; // the letter is of use without it too

@@ -77,7 +77,7 @@ def test_the_letter_names_the_streets_without_a_path_the_worst_first(visit, kind
     x = next(p for p in read(kind, 'athens')['places'] if p['name'] and len(p['streets']) <= 2 and p.get('guide')); most = sorted(x['guide'], key=lambda n: -n[1] - n[2])
     for lang, text in letters(visit, kind, 'athens', x).items():
         intro, *lines, last = rest(text, words('school.guide', lang)); assert len(lines) == len(most) and words('school.blocks', lang, near=150) == last and 'https://walkable' in text and '2022' in text
-        assert words('school.ask_both' if 'ramps' in x else 'school.ask_guide', lang) in text and words('ask-town.ask_guide', lang) not in text
+        assert words('school.ask_both' if 'slopes' in x else 'school.ask_guide', lang) in text and words('ask-town.ask_guide', lang) not in text
         for line, (i, *n) in zip(lines, most):
             for v, m in zip(PATHS, n): assert (words(f'ask-town.guide_{v}', lang, n=m).rstrip('.') in line) == bool(m), (line, n)
         if lang == 'el': assert [l[2:].split(': ')[0] for l in lines] == [x['streets'][n[0]][0] or TEXT['school.street']['el'] for n in most]

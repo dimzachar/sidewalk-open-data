@@ -6,7 +6,8 @@ For Athens it is counted as on the card and in the letter about a street: each s
 width is left. In Chania only what lies near the school, hospital or stop is counted (spots, near), and for a list of streets what lies on the stretches that it counts (exact). Neither ever changes which streets a list has. A town without such columns has no marks, and its texts say nothing about it.
 
 The same two facts that the letter about a street adds are here for the letters about a school, a hospital and a stop, counted by whole sides of blocks too: the guide path for blind people
-(guides, with the rule of site/fit.js itself), and the condition of the sidewalks (conditions). So are the ramps that the source records (ramps), one by one and only near the place.
+(guides, with the rule of site/fit.js itself), and the condition of the sidewalks (conditions). So are the ramps that the source records (ramps), one by one: near the place, or for the question on the stretches that it counts
+(ramps_said).
 """
 from collections import Counter
 import json, os, subprocess
@@ -66,24 +67,37 @@ def named(found, sides, texts, lang, town):
     return ', '.join(texts[f'way.{k}.one.{town}' if n[k] == 1 and place(k) else f'way.{k}.{town}'][lang].replace('{n}', str(n[k])) for k in sorted(n, key=lambda k: (not place(k), -n[k], k)))
 
 def ramps(data, t):
-    """{id of a stretch: [(a crossing or a ramp in metres, what the source says of its ramps)]} of a town whose source records them: 'none', 'one_end' or 'both_ends' for a place to cross that street, or 'adequate' or
-    'not_adequate' for a ramp beside it. These are the records of the view "Crossings, ramps". A crossing without a ramp record, most of them level with the street, is left out, and so is a footbridge, as in
+    """{id of a stretch: [(a crossing or a ramp in metres, what the source says of its ramps)]} of a town whose source records them: 'none', 'one_end' or 'both_ends' for a place to cross that street, 'poor',
+    'good' or 'works' for a ramp at such a place, or 'adequate' or 'not_adequate' for a ramp beside it. These are the records of the view "Crossings, ramps". A crossing without a ramp record, most of them level with the street, is left out, and so is a footbridge, as in
     build_walk.py."""
     if 'access' not in t['map']: return {}
     with open(f"{data}/{t['map']['access']}.geojson", encoding='utf8') as f: records = json.load(f)['features']
     out = {}
     for x in records:
         p = x['properties']; xy = [to_m(*c) for c in (x['geometry']['coordinates'] if x['geometry']['type'] == 'LineString' else [x['geometry']['coordinates']])]
-        if (v := p.get('rating') or p.get('ramps')) and p.get('place') != 'footbridge':
+        if (v := p.get('rating') or p.get('ramps') or p.get('condition')) and p.get('place') != 'footbridge':
             for i in p['stretches']: out.setdefault(i, []).append((p['id'], LineString(xy) if len(xy) > 1 else Point(xy), v))
     return out
 
-RAMPS = {'crossings': ('none', 'one_end'), 'rated': ('not_adequate',)}      # what is a reason to write, the worst first
+# what a source says of a crossing or a ramp: first what is a reason to write, the worst first, then the rest
+RAMPS = {'crossings': (('none', 'one_end'), ('both_ends',)), 'condition': (('poor',), ('good', 'works')), 'rated': (('not_adequate',), ('adequate',))}
 
-def ramps_near(found, stretches, ground, reach, values):
-    """How many of the crossings or ramps of these stretches within so many metres of a place have each of the values, and how many there are: [of the first, ..., all]. One that belongs to several stretches counts once."""
-    here = {i: v for s in set(stretches) for i, g, v in found.get(s, ()) if ground.distance(g) <= reach}; n = Counter(here.values())
-    return [*(n[v] for v in values), len(here)]
+def ramps_near(found, stretches, ground, reach):
+    """{number of a crossing or ramp: what the source says} for those of these stretches within so many metres of a place. One that belongs to several stretches is there once."""
+    return {i: v for s in set(stretches) for i, g, v in found.get(s, ()) if ground.distance(g) <= reach}
+
+def ramps_on(found, stretches):
+    """The same for all of these stretches, wherever they are."""
+    return {i: v for s in set(stretches) for i, _, v in found.get(s, ())}
+
+def ramps_told(here, kind):
+    """How many of them have each of the values of this kind (RAMPS) that are a reason to write, and how many are of the kind: [of the first, ..., all]."""
+    n = Counter(here.values()); bad, rest = RAMPS[kind]; return [*(n[v] for v in bad), sum(n[v] for v in bad + rest)]
+
+def ramps_said(here, texts, lang):
+    """What is a reason to write among them, in the words of the letter about a street, the worst first. Nothing where nothing is, or where the source rates ramps instead."""
+    (none, one, all_), (poor, built) = ramps_told(here, 'crossings'), ramps_told(here, 'condition')
+    return ', '.join(texts[f'ask-town.{key}'][lang].replace('{n}', str(n)).replace('{all}', str(of)) for key, n, of in (('ramps_none', none, all_), ('ramps_one', one, all_), ('ramps_poor', poor, built)) if n)
 
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 

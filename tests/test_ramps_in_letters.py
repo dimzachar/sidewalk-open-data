@@ -1,4 +1,4 @@
-"""The ramps in the letters to the municipality: how many places to cross a street have none, or one on one side only (Athens), and how many ramps are rated not adequate (Chania). Counted again here from the data."""
+"""The ramps in the letters to the municipality: how many places to cross a street have none, or one on one side only (Athens), how many ramps there are in poor condition (Athens), and how many ramps are rated not adequate (Chania). Counted again here from the data."""
 import json, re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -31,6 +31,8 @@ def of_stretch(town):
     return out
 BY = {t: of_stretch(t) for t in RECORDS}
 count = lambda town, p: Counter(v for x in BY[town][p['id']] if (v := told(x)))
+state = lambda x: x['properties'].get('condition')      # of a ramp in Athens: poor, good or works
+built = lambda p: Counter(v for x in BY['athens'][p['id']] if (v := state(x)))
 
 @pytest.mark.parametrize('town', RECORDS)
 @pytest.mark.parametrize('kind', KINDS)
@@ -41,27 +43,37 @@ def test_the_figures_of_a_place_are_those_of_the_crossings_near_it(kind, town):
         if p['road_class'] in ('pedestrian', 'steps') or p.get('survey_pedestrian_street') or p.get('survey_steps'): foot.add(p['id'])
     shape = {x['properties']['id']: Point(to_m(*c)) if x['geometry']['type'] == 'Point' else LineString([to_m(*q) for q in c]) for x in RECORDS[town] for c in [x['geometry']['coordinates']]}
     for x in t['places']:
-        v, (x0, y0) = x['ground'], to_m(*reversed(x['at'])); at = [(a + x0, b + y0) for a, b in zip(v[::2], v[1::2])]; ground = make_valid(Polygon(at)) if len(at) > 2 else Point(x0, y0); got = {i: n for i, *n in x.get('ramps', [])}
+        v, (x0, y0) = x['ground'], to_m(*reversed(x['at'])); at = [(a + x0, b + y0) for a, b in zip(v[::2], v[1::2])]; ground = make_valid(Polygon(at)) if len(at) > 2 else Point(x0, y0); got = {i: n for i, *n in x.get('slopes', [])}; before = set()
         for i, (name, *_) in enumerate(x['streets']):
             if not name: continue
             near, inner = ({y['properties']['id']: told(y) for s in ids[name] - foot for y in BY[town][s] if told(y) and shape[y['properties']['id']].distance(ground) <= far} for far in (152, 100)); sure, most = Counter(inner.values()), Counter(near.values())
             keys = ('not_adequate',) if rated else ('none', 'one_end')
+            if not rated:      # the ramps in poor condition and all, then without those of a street before it
+                near2, inner2 = ({y['properties']['id']: state(y) for s in ids[name] - foot for y in BY[town][s] if state(y) and shape[y['properties']['id']].distance(ground) <= far} for far in (152, 100))
+                if i in got:
+                    poor, ramps, poor_new, ramps_new = got[i][3:]
+                    assert sum(v == 'poor' for v in inner2.values()) <= poor <= sum(v == 'poor' for v in near2.values()) and len(inner2) <= ramps <= len(near2) and poor_new <= poor and ramps_new <= ramps
+                    if not before & set(near2): assert (poor_new, ramps_new) == (poor, ramps)
+                    elif set(near2) == set(inner2): fresh = set(near2) - before; assert len(fresh) <= ramps_new <= len(near2) and poor_new >= sum(near2[k] == 'poor' for k in fresh)
+                elif got: assert not inner2, (x['name'], name)
+                else: assert 'poor' not in inner2.values(), (x['name'], name)
+                before |= set(near2)
             if i not in got: assert not any(sure[k] for k in keys), (x['name'], name); continue
-            *n, every = got[i]; seen += 1
-            assert any(n) and all(sure[k] <= m <= most[k] for k, m in zip(keys, n, strict=True)) and max(sum(n), len(inner)) <= every <= len(near), (x['name'], name, got[i], sure, most)
+            *n, every = got[i][:len(keys) + 1]; seen += any(n)
+            assert all(sure[k] <= m <= most[k] for k, m in zip(keys, n, strict=True)) and max(sum(n), len(inner)) <= every <= len(near), (x['name'], name, got[i], sure, most)
     assert seen > (5 if rated else 50) or kind == 'hospital'
 
 def test_what_is_not_known_or_needs_no_ramp_is_never_counted():
     t = {'map': {'access': 'athens-access'}}; found = in_the_way.ramps(ROOT / 'data', t); kept = {i for some in found.values() for i, *_ in some}
     for x in RECORDS['athens']:
         p = x['properties']
-        if p['stretches']: assert (p['id'] in kept) == (told(x) is not None), p
+        if p['stretches']: assert (p['id'] in kept) == bool(told(x) or state(x)), p
     assert sum(x['properties'].get('place') == 'pedestrian_street' and not x['properties']['ramps'] for x in RECORDS['athens']) > 2000 and not in_the_way.ramps(ROOT / 'data', {'map': {}})
 
 @pytest.mark.parametrize('town', ['lamia', 'rafina', 'irakleio'])
 def test_a_town_without_such_records_says_nothing(town):
     for kind in KINDS:
-        if (ROOT / f'_site/{kind}/{town}.json').exists(): t = read(kind, town); assert 'ramps' not in t and not any('ramps' in x for x in t['places'])
+        if (ROOT / f'_site/{kind}/{town}.json').exists(): t = read(kind, town); assert 'ramps' not in t and not any('slopes' in x for x in t['places'])
 
 def walked(p): return p['road_class'] not in ('pedestrian', 'steps') and not p['survey_pedestrian_street'] and not p['survey_steps']
 
@@ -72,6 +84,7 @@ def test_the_letter_about_a_street_counts_the_places_to_cross_it(visit, wanted):
     for lang, said in (('el', text), ('en', english)):
         assert T('ask-town.ramps', lang, year='2022') in said and T('ask-town.ask_ramps', lang) in said
         for v, key in (('none', 'ramps_none'), ('one_end', 'ramps_one')): line = '- ' + T(f'ask-town.{key}', lang, n=n[v], all=sum(n.values())); assert (line in said) == bool(n[v]), (line, said)
+        r = built(p); line = '- ' + T('ask-town.ramps_poor', lang, n=r['poor'], all=sum(r.values())); assert (line in said) == bool(r['poor']) and (not r['poor'] or said.index(line) > max(said.rfind(T('ask-town.ramps', lang, year='2022')), *(said.rfind(TEXT[f'ask-town.{k}'][lang].split(':')[0]) for k in ('ramps_none', 'ramps_one')))), (line, said)
     assert text.count('https://walkable') == 1 and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text) and not re.search('προσβάσιμ|ασφαλ', text) and not page.problems
 
 def test_the_letter_names_the_streets_where_a_ramp_is_missing(visit):
@@ -80,8 +93,14 @@ def test_the_letter_names_the_streets_where_a_ramp_is_missing(visit):
     p = stretch(page, '6', fits); at = re.search(r'σε καμία άκρη: .* \((?:ανάμεσά τους )?στη συμβολή με: (.+)\)$', letter(page), re.M)[1].split(', '); own = next(x for x in STREETS['athens'] if x['properties']['id'] == p['id'])['geometry']['coordinates']
     ends = {x['properties']['street_name'] for x in STREETS['athens'] for c in (x['geometry']['coordinates'][0], x['geometry']['coordinates'][-1]) if c in (own[0], own[-1])}; assert 0 < len(at) <= 3 and set(at) <= ends - {p['street_name']} and not page.problems
 
+def test_a_street_where_only_the_condition_is_poor_says_that_and_no_more(visit):
+    """Every place to cross has its ramps, but one is in poor condition."""
+    poor = lambda p: p['street_name'] in ONCE and walked(p) and built(p)['poor'] and count('athens', p)['both_ends'] and not count('athens', p)['none'] + count('athens', p)['one_end'] and p['survey_obstacles_left'] not in (None, 'none')
+    p = next(x['properties'] for x in STREETS['athens'] if poor(x['properties'])); page = visit(town=f"athens-{p['district']}"); ready(page, False); stretch(page, p['district'], poor); text = letter(page); n = built(p)
+    assert T('ask-town.ramps', year='2022') + '\n- ' + T('ask-town.ramps_poor', n=n['poor'], all=sum(n.values())) in text and T('ask-town.ask_ramps') in text and 'σε καμία άκρη' not in text and not page.problems
+
 def test_a_street_with_only_level_crossings_is_not_told_to_need_a_ramp(visit):
-    level = lambda p: p['street_name'] in ONCE and walked(p) and BY['athens'][p['id']] and not count('athens', p) and p['survey_obstacles_left'] not in (None, 'none')
+    level = lambda p: p['street_name'] in ONCE and walked(p) and BY['athens'][p['id']] and not count('athens', p) and not built(p)['poor'] and p['survey_obstacles_left'] not in (None, 'none')
     p = next(x['properties'] for x in STREETS['athens'] if level(x['properties'])); page = visit(town=f"athens-{p['district']}"); ready(page, False); stretch(page, p['district'], level); text = letter(page)
     assert T('ask-town.ramps', year='2022') not in text and T('ask-town.ask_ramps') not in text and not page.problems
 
@@ -105,10 +124,10 @@ def place(visit, kind, town, x):
 @pytest.mark.parametrize('kind', KINDS)
 def test_the_letter_about_a_place_names_the_worst_streets(visit, kind, town):
     """A place with few enough streets that the letter has room for all of them."""
-    t = read(kind, town); x = next(x for x in t['places'] if 1 < len(x.get('ramps', [])) <= 3 and len(x['streets']) <= 3 and 'guide' not in x) if town == 'athens' else max(t['places'], key=lambda x: len(x.get('ramps', [])) if len(x['streets']) < 8 else 0)
+    t = read(kind, town); x = next(x for x in t['places'] if 1 < len(x.get('slopes', [])) <= 3 and len(x['streets']) <= 3 and 'guide' not in x and any(n[4] for n in x['slopes'])) if town == 'athens' else max(t['places'], key=lambda x: sum(n[1] > 0 for n in x.get('slopes', [])) if len(x['streets']) < 8 else 0)
     for lang, text in place(visit, kind, town, x).items():
         intro = T('school.ramps_rated', lang, source=TEXT['ramps.source.chania'][lang], near=150) if town == 'chania' else T('school.ramps', lang, year='2022', near=150); lines = text.split(intro + '\n')[1].split('\n\n')[0].split('\n'); assert T('school.ask_ramps', lang) in text
-        said = [', '.join([T('school.ramps_bad', lang, bad=n[0], all=n[-1])] if town == 'chania' else [T(f'school.{key}', lang, n=m, all=n[-1]) for key, m in zip(('ramps_none', 'ramps_one'), n) if m]) for _, *n in x['ramps']]
+        said = [', '.join([T('school.ramps_bad', lang, n=n[0], all=n[1])] if town == 'chania' else [T(f'school.{key}', lang, n=m, all=every) for key, m, every in (('ramps_none', n[0], n[2]), ('ramps_one', n[1], n[2]), ('ramps_poor', n[3], n[4])) if m]) for _, *n in x['slopes'] if (n[0] if town == 'chania' else n[0] + n[1] + n[3])]
         rows = [l.split(': ', 1)[1] for l in lines if l.startswith('- ')]; assert len(rows) == min(3, len(said)) and set(rows) <= set(said)
 
 @pytest.mark.parametrize('kind', KINDS)
@@ -117,5 +136,12 @@ def test_the_longest_letters_are_short_enough_and_give_the_sum(visit, kind):
     for x in sorted((x for x in t['places'] if x['name']), key=lambda x: -len(x['streets']) - len(x.get('guide', [])))[:2]:
         for lang, text in place(visit, kind, 'athens', x).items():
             rows = len(re.findall(rf"^- .* \(\d+ {'μ' if lang == 'el' else 'm'}\.?\): ", text.split('Walkable')[0], re.M)); assert 3 <= rows < len(x['streets']) and T('school.worst', lang, n=rows) in text
-            some = [n for n in x['ramps'] if n[0] < rows]; none, one, every = (sum(n[k] for n in some) for k in (1, 2, 3))
-            for key, n in (('ramps_none', none), ('ramps_one', one)): assert (f"- {T(f'school.{key}', lang, n=n, all=every)}\n" in text) == bool(n)
+            some = [n for n in x['slopes'] if n[0] < rows]; none, one, every, poor, ramps = (sum(n[k] for n in some) for k in (1, 2, 3, 6, 7))
+            for key, n, of in (('ramps_none', none, every), ('ramps_one', one, every), ('ramps_poor', poor, ramps)): assert (f"- {T(f'school.{key}', lang, n=n, all=of)}\n" in text) == bool(n)
+
+def test_a_street_at_the_border_of_two_districts_keeps_the_crossings_that_the_other_counts(visit):
+    """The survey counts a crossing to one district, and the street that it crosses can lie in another."""
+    away = lambda p: sum(bool(told(x)) and x['properties']['district'] != p['district'] for x in BY['athens'][p['id']])
+    border = lambda p: p['street_name'] in ONCE and walked(p) and away(p) and count('athens', p)['none'] and p['survey_obstacles_left'] not in (None, 'none')
+    p = next(x['properties'] for x in STREETS['athens'] if border(x['properties'])); page = visit(town=f"athens-{p['district']}"); ready(page, False); p = stretch(page, p['district'], lambda x: x['id'] == p['id']); n = count('athens', p)
+    assert '- ' + T('ask-town.ramps_none', n=n['none'], all=sum(n.values())) in letter(page) and not page.problems
