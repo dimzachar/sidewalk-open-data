@@ -200,7 +200,7 @@ ach-25730501-2,acharnes,25730501,Π. Μιχαλάκη,residential,44.7,south-wes
 ach-25730501-3,acharnes,25730501,Π. Μιχαλάκη,residential,44.7,south-west,north-east,2022,<1.5,<1.5,,2024-03-28,survey,medium
 ach-25730501-4,acharnes,25730501,Π. Μιχαλάκη,residential,32.5,south-west,north-east,2022,<1.5,<1.5,,2024-03-28,survey,medium
 ach-25730501-5,acharnes,25730501,Π. Μιχαλάκη,residential,32.5,south-west,north-east,2022,,<1.5,,2024-03-28,survey,medium
-ach-25730501-6,acharnes,25730501,Π. Μιχαλάκη,residential,31.4,south-west,north-east,2022,≥1.5,≥1.5,,2024-03-28,survey,medium
+ach-25730501-6,acharnes,25730501,Π. Μιχαλάκη,residential,31.4,south-west,north-east,,,,,2024-03-28,unknown,
 ach-25730502-11,acharnes,25730502,Καραολή,residential,35.5,south-east,north-west,2022,<1.5,<1.5,,2026-05-24,survey,medium
 ach-25730502-12,acharnes,25730502,Καραολή,residential,35.5,south-east,north-west,2022,<1.5,<1.5,,2026-05-24,survey,medium
 ach-25730556-0,acharnes,25730556,Προσκόπου Γ. Πατηνιώτη,residential,36.7,south-east,north-west,2022,<1.5,<1.5,,2018-12-03,survey,medium
@@ -234,7 +234,7 @@ ach-44049806-2,acharnes,44049806,Παρ. Σακελλαρίου,tertiary,49.8,ea
 ach-44049808-0,acharnes,44049808,Αν. Βρεττού,residential,39.2,south-west,north-east,2022,<1.5,<1.5,,2018-12-06,survey,medium
 ach-44049808-1,acharnes,44049808,Αν. Βρεττού,residential,39.2,south-west,north-east,2022,<1.5,<1.5,,2018-12-06,survey,medium
 ach-44049810-0,acharnes,44049810,Θερμοπύλων,pedestrian,39.3,south,north,2022,≥1.5,≥1.5,,2018-12-13,survey,medium
-ach-44049812-0,acharnes,44049812,Παυσανίου,residential,34.8,east,west,2022,none,,,2025-05-28,survey,medium
+ach-44049812-0,acharnes,44049812,Παυσανίου,residential,34.8,east,west,,,,,2025-05-28,unknown,
 ach-44049812-1,acharnes,44049812,Παυσανίου,residential,34.8,south-east,north-west,,,,,2025-05-28,unknown,
 ach-44049812-2,acharnes,44049812,Παυσανίου,residential,49.6,south-east,north-west,2022,<1.5,none,,2025-05-28,survey,medium
 ach-44049816-0,acharnes,44049816,Οδυσσέως,tertiary,42.0,west,east,2022,<1.5,<1.5,,2020-09-27,survey,medium
@@ -451,8 +451,8 @@ ach-1013756878-1,acharnes,1013756878,Παύλου Μελά,tertiary,41.8,east,we
 ach-1017450088-0,acharnes,1017450088,Δημοσθένους,residential,5.2,west,east,,,,,2022-01-01,unknown,
 ach-1017457084-0,acharnes,1017457084,Αριστοτέλους,secondary,30.1,south,north,2022,,≥1.5,,2025-02-16,survey,medium
 ach-1017457090-0,acharnes,1017457090,Αριστοτέλους,secondary,20.3,south,north,2022,,≥1.5,,2024-06-12,survey,medium
-ach-1017457090-1,acharnes,1017457090,Αριστοτέλους,secondary,57.0,south,north,2022,,≥1.5,,2024-06-12,survey,medium
-ach-1017457090-2,acharnes,1017457090,Αριστοτέλους,secondary,51.2,south,north,2022,,≥1.5,,2024-06-12,survey,medium
+ach-1017457090-1,acharnes,1017457090,Αριστοτέλους,secondary,57.0,south,north,,,,,2024-06-12,unknown,
+ach-1017457090-2,acharnes,1017457090,Αριστοτέλους,secondary,51.2,south,north,,,,,2024-06-12,unknown,
 ach-1017457091-0,acharnes,1017457091,Αριστοτέλους,secondary,21.1,south,north,2022,,≥1.5,,2024-06-12,survey,medium
 ach-1149908089-0,acharnes,1149908089,Αριστοτέλους,secondary,17.5,south,north,2022,,≥1.5,,2024-06-12,survey,medium
 ach-1184734342-0,acharnes,1184734342,Μαραθώνος,residential,30.2,east,west,2022,<1.5,<1.5,,2023-06-24,survey,medium
