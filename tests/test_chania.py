@@ -120,7 +120,7 @@ def test_a_visitor_opens_chania(visit):
     page = ready(visit()); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
     choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')"); ready(page)
     assert 'chania.json' in asked and f'{share()}%' in page.inner_text('#ttl') and colours(page) > 4
-    assert {'walk', 'fix', 'road', 'plan', 'steps'} <= views(page) and page.inner_text('#m-steps') == 'Ramps'
+    assert {'walk', 'fix', 'road', 'plan', 'steps'} <= views(page) and page.inner_text('#m-steps') == 'Crossings, ramps'
     assert page.locator('#walk').is_visible() and page.locator('#about-chania').is_visible() and page.locator('#about-athens').is_hidden()
     page.click('#m-road'); assert colours(page) > 2
     page.click('#m-plan'); assert colours(page) > 2 and 'km that could be compared' in page.inner_text('#pl-lead')
@@ -146,23 +146,23 @@ def street(page, name):
     return details(page)
 
 def with_ramps(page, wanted):
-    stretch(page, 'chania', lambda p: p['street_name'] and wanted(p['id'])); ready(page); page.click('#m-steps'); page.locator('#card .t:has-text("Ramp")').first.wait_for()
+    stretch(page, 'chania', lambda p: p['street_name'] and wanted(p['id'])); ready(page); page.click('#m-steps'); page.locator('#card .t:has-text("Crossings and ramps here")').first.wait_for()
     return details(page)
 
 def test_ramps_show_the_rating_and_that_it_does_not_make_a_street_accessible(visit):
     page = opened(visit); page.click('#m-steps'); page.wait_for_function("document.getElementById('few').textContent.includes('mobility plan')")
     n = Counter(o['rating'] for o in RAMPS); note = page.inner_text('#steps')
     assert f"at {len(RAMPS)} places" in note and f"{n['not_adequate']} of them, {round(100 * n['not_adequate'] / len(RAMPS))}%" in note
-    assert 'An adequate ramp does not mean that the street is accessible' in note and 'No ramp drawn means unknown' in note
+    assert 'An adequate ramp does not mean that the street is accessible' in note and 'No ramp or crossing drawn means unknown' in note
     assert 'were made in 2019. The plan does not state by whom, or what counts as adequate' in note and 'Athens' not in note and 'OpenStreetMap' not in note
     assert page.locator('#k-ped b').last.inner_text() == str(n['adequate']) and page.locator('#k-w1 b').last.inner_text() == str(n['not_adequate'])
     with_adequate = {i for o in RAMPS if o['rating'] == 'adequate' for i in o['stretches']}
     card = with_ramps(page, lambda i: i in with_adequate)
     assert 'Ramp, rated adequate by the mobility plan' in card and 'does not mean that this street is accessible' in card
-    any_ramp = {i for o in RAMPS for i in o['stretches']}
+    any_ramp = {i for n in ('access', 'crossings') for f in load(f'chania-{n}.geojson')['features'] for i in f['properties']['stretches']}
     assert 'means unknown, not that there is none' in with_ramps(page, lambda i: i not in any_ramp)
     with page.expect_download() as d: page.click('#steps-save')
-    assert Path(d.value.path()).read_bytes() == (ROOT / 'data/chania-access.geojson').read_bytes()
+    assert json.loads(Path(d.value.path()).read_text(encoding='utf8'))['features'] == load('chania-access.geojson')['features'] + load('chania-crossings.geojson')['features']      # one file, as the view shows them
     choose(page, 'athens'); page.wait_for_function("document.getElementById('few').textContent.includes('places to cross')")
     assert page.inner_text('#steps-title') == 'Crossings and ramps' and 'Ramp in good condition' in page.inner_text('#keys') and not page.problems
 

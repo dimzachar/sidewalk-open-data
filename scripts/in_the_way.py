@@ -102,8 +102,10 @@ def ramps(data, t):
     'good' or 'works' for a ramp at such a place, or 'adequate' or 'not_adequate' for a ramp beside it. These are the records of the view "Crossings, ramps". A crossing without a ramp record, most of them level with the street, is left out, and so is a footbridge, as in
     build_walk.py."""
     if 'access' not in t['map']: return {}
-    with open(f"{data}/{t['map']['access']}.geojson", encoding='utf8') as f: records = json.load(f)['features']
-    out = {}
+    records, out = [], {}
+    for name in ('access', 'crossings'):      # a source can draw its crossings apart from the ramps that it rates
+        if name not in t['map']: continue
+        with open(f"{data}/{t['map'][name]}.geojson", encoding='utf8') as f: records += json.load(f)['features']
     for x in records:
         p = x['properties']; xy = [to_m(*c) for c in (x['geometry']['coordinates'] if x['geometry']['type'] == 'LineString' else [x['geometry']['coordinates']])]
         if (v := p.get('rating') or p.get('ramps') or p.get('condition')) and p.get('place') != 'footbridge':
@@ -125,10 +127,10 @@ def ramps_told(here, kind):
     """How many of them have each of the values of this kind (RAMPS) that are a reason to write, and how many are of the kind: [of the first, ..., all]."""
     n = Counter(here.values()); bad, rest = RAMPS[kind]; return [*(n[v] for v in bad), sum(n[v] for v in bad + rest)]
 
-def ramps_said(here, texts, lang):
-    """What is a reason to write among them, in the words of the letter about a street, the worst first. Nothing where nothing is, or where the source rates ramps instead."""
+def ramps_said(here, texts, lang, on_plan=False):
+    """What is a reason to write among them, in the words of the letter about a street, the worst first. Nothing where nothing is. on_plan: in the words for a plan that draws its crossings and its ramps apart."""
     (none, one, all_), (poor, built) = ramps_told(here, 'crossings'), ramps_told(here, 'condition')
-    return ', '.join(texts[f'ask-town.{key}'][lang].replace('{n}', str(n)).replace('{all}', str(of)) for key, n, of in (('ramps_none', none, all_), ('ramps_one', one, all_), ('ramps_poor', poor, built)) if n)
+    return ', '.join(texts[f'ask-town.{key}'][lang].replace('{n}', str(n)).replace('{all}', str(of)) for key, n, of in (('plan_none' if on_plan else 'ramps_none', none, all_), ('plan_one' if on_plan else 'ramps_one', one, all_), ('ramps_poor', poor, built)) if n)
 
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 
