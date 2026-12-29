@@ -85,6 +85,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('worst.', 'tabs.')      # test_worst.py and test_place_pick.py look after these
     starts += ('ask-town.side.', 'ask-town.path_')      # test_ask_town.py looks after these
     starts += ('question.text.',)      # test_question.py looks after these
+    starts += ('finding.',)      # test_findings.py looks after these
     starts += ('grades.',)      # test_grades.py looks after these
     titles |= {k for k in TEXT if k.startswith(('stops.', 'schools.'))}      # test_stops.py and test_schools.py look after these
     titles |= {k for k in TEXT if k.startswith('health.')}      # test_health.py looks after these

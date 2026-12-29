@@ -4,6 +4,8 @@ A municipality can hardly dismiss its own finding. Where a plan that the site al
 
 - in the report of the town, under the headline;
 - in the question for the municipal council, under the headline;
+- on `/worst/<town>`, under the list, and in the preview that apps show beside the link. That page has no share, so `why` is left out;
+- in the town's row on `/compare`, where `/grade/<town>` leads, with the grade that the plan's own figure would give where it differs, in the preview of `/grade/<town>`, and beside the grade on the map;
 - in the ready letters, only where the letter stays within its limit of words without leaving anything out. In Athens that is so in a minority of the letters about schools, hospitals and stops.
 
 The open dataset (`findings.csv`) and the MCP server (`own_finding`) pass 14 of them on, so that others can cite the municipality itself. `finding_about` beside each `finding` has the plan, the page, the date and what the figure counts, read again on the page itself. Lamia is left out there, because its terms allow non-commercial use only and it is in none of the common tables. The build decides this by `in_combined_file`.

@@ -32,10 +32,10 @@ def test_only_towns_ranked_at_the_limit_have_a_grade_and_the_others_say_why():
             row = re.search(rf'<li data-town="{town}" id="{town}-{lang}">.*?</summary>', PAGE)[0]; assert f'>{x["grade"]}</span>' in row and f'<b>{round(ranked[town])}%</b>' in row, town
 
 def test_a_plan_that_states_another_share_is_quoted_beside_the_grade_with_the_grade_it_gives():
-    for town, own in (('chalkida', 70), ('acharnes', 79), ('rafina', 87)):
-        for x in told(town).values():
-            assert f'{own}%' in x['note'] and x['note'].rstrip('.').endswith(f' {G.letter(own)}' if town == 'chalkida' else (f'{G.letter(own)} too', f'{G.letter(own)}')), town
-            assert C.html.escape(x['note']) in PAGE
+    for town, own in (('chalkida', 70), ('acharnes', 79), ('rafina', 87.74)):
+        for lang, x in told(town).items():
+            assert f'{own}%'.replace('.', ',' if lang == 'el' else '.') in f"{x['own']} {x['note']}" and x['note'].rstrip('.').endswith(f' {G.letter(own)}' if town == 'chalkida' else (f'{G.letter(own)} too', f'{G.letter(own)}')), town
+            assert C.html.escape(x['note']) in PAGE and C.html.escape(x['own']) in PAGE
     assert all('1,50' in x['note'] or '1.50' in x['note'] for x in told('lykovrysi-pefki').values()) and 'note' not in told('lamia')['en']
 
 def test_the_plan_s_share_is_repeated_with_and_without_pedestrian_streets():

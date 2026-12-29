@@ -7,12 +7,12 @@ A is up to 10%, B up to 25%, C up to 50%, D up to 75% and F above that. The shar
   Every other town gets the reason and no letter. Never bend the rule so that the grades come out more evenly, or so that a well-known town gets one.
 - The grade is about widths. It says nothing about obstacles, about the state of the paving, or about who is to blame.
 
-It writes  pictures/<town>-grade.json        {language: {grade, file, say, alt, note}}, or {language: {why}}, for site/features/town-grade.js
+It writes  pictures/<town>-grade.json        {language: {grade, file, say, alt, own, note}}, or {language: {why}}, for site/features/town-grade.js
            pictures/<town>-grade-<el|en>.png  the picture
            grade/<town>.html                  the address to send to people: apps read its picture, and a browser goes on to the town's place on /compare
 """
 import hashlib, html, json, os
-import build_town_pictures as B, kept_pictures, town_files
+import build_town_pictures as B, kept_pictures, own_finding, town_files
 from address import SITE
 from for_engines import NOINDEX
 
@@ -52,17 +52,17 @@ def build(data, page, out, towns, lists, reasons, preview):
     units = {k: T[k] for k in ('km', 'm')}; host = SITE.split('://')[1]; os.makedirs(f'{out}/grade', exist_ok=True); os.makedirs(f'{out}/pictures', exist_ok=True)
     for town, (grade, share) in grades(towns, lists).items():
         with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: m = B.measure(town, files[town], json.load(f)['stretches'])
-        a = about[town]; told[town] = {}
+        a = about[town]; told[town] = {}; own = towns[town]['finding']
         for lang in B.LANGS:
             x = card(T, lang, town, towns[town], grade, share, m, f"{a['credit'][lang].rstrip('.')}.{' ' + a['licence'] + '.' if a['licence'] else ''}"); file = f'pictures/{town}-grade-{lang}.png'
             kept_pictures.save(f'{out}/{file}', lambda: B.picture(x, *B.chart(m['lines'], C), C, units, lang, host), x, m['lines'], C, units, lang, host)
             with open(f'{out}/{file}', 'rb') as f: version = hashlib.sha256(f.read()).hexdigest()[:8]
             title = words(T, lang, 'title', town=x['name'], grade=grade)
-            told[town][lang] = {'grade': grade, 'file': f'{file}?v={version}', 'say': f"{title}. {x['say'].rstrip('.')}.", 'alt': f"{title}. {x['in']}. {x['say'].rstrip('.')}. {rule(T, lang)} {x['note']} {x['credit']}", **({'note': towns[town]['note'][lang]} if towns[town]['note'] else {})}
+            told[town][lang] = {'grade': grade, 'file': f'{file}?v={version}', 'say': f"{title}. {x['say'].rstrip('.')}.", 'alt': f"{title}. {x['in']}. {x['say'].rstrip('.')}. {rule(T, lang)} {x['note']} {x['credit']}", **({'own': own_finding.said(own, lang)} if own else {}), **({'note': towns[town]['note'][lang]} if towns[town]['note'] else {})}
         x, title, to = told[town]['el'], words(T, 'el', 'title', town=towns[town]['name']['el'], grade=grade), f'../compare#{town}'
         with open(f'{out}/grade/{town}.html', 'w', encoding='utf8') as o: o.write(f'''<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{NOINDEX}
 <meta name="description" content="{html.escape(x['say'])}">
-{preview(title, x['say'], x)}<script>location.replace('{to}')</script></head><body><p><a href="{to}">{T['grades.open']['el']} / {T['grades.open']['en']}</a></p></body></html>
+{preview(title, ' '.join([x['say'], *([x['own']] if own else [])]), x)}<script>location.replace('{to}')</script></head><body><p><a href="{to}">{T['grades.open']['el']} / {T['grades.open']['en']}</a></p></body></html>
 ''')
     for town in towns:
         told.setdefault(town, {lang: {'why': reasons.get(town, {}).get(lang)} for lang in B.LANGS})

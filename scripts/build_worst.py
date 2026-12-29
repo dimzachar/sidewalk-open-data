@@ -22,7 +22,7 @@ from collections import defaultdict
 import hashlib, html, json, math, os, re
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
-import build_embed, build_promised, build_question, build_town_pictures as B, in_the_way, kept_pictures, page_folds, town_files
+import build_embed, build_promised, build_question, build_town_pictures as B, in_the_way, kept_pictures, own_finding, page_folds, town_files
 from address import SITE
 from city_streets import pieces
 from find_work import divided
@@ -196,7 +196,7 @@ def content(T, town, t, x, found, file, about, sources, marked, note):
     notes = ''.join(f'<li>{v}</li>' for v in (W('note.street'), W('note.unknown'), W('note.clear'), *([esc(note)] if note else []), W('note.who'), W('note.fix')))
     source = ''.join(f'<li><a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a></li>' for s in sources)
     return (f'<main lang="{lang}"{"" if lang == "en" else " hidden"}><p><a href="{"/el" if lang == "el" else "/"}#{town}">{W("back")}</a></p><h1>{esc(x["name"])}: {esc(x["page"])}</h1><p>{esc(x["rule"])} {W("lead")}</p>'
-            f'<p class="s key"><span><i class="none"></i>{W("key.none")}</span><span><i class="narrow"></i>{W("key.narrow")}</span></p><ol>{rows}</ol><p class="s" style="margin-top:12px">{esc(x["measured"])}</p>'
+            f'<p class="s key"><span><i class="none"></i>{W("key.none")}</span><span><i class="narrow"></i>{W("key.narrow")}</span></p><ol>{rows}</ol><p class="s" style="margin-top:12px">{esc(x["measured"])}</p>{own_finding.line(T.texts, t.get("finding"), lang, why=False)}'
             f'<h2>{W("share")}</h2><img src="/{esc(file)}" width="1080" height="1350" loading="lazy" alt="{esc(x["alt"])}"><p class="act"><button class="send first" hidden data-file="/{esc(file)}" data-name="{town}-worst.png" data-failed="{shared("sharing.not_sent")}">{shared("sharing.send")}</button>'
             f'<a href="/{esc(file)}" download="{town}-worst.png">{shared("sharing.save")}</a><button class="copy" data-done="{shared("sharing.copied")}">{W("copy")}</button></p><p class="said s" role="status"></p>'
             + folds(fold(W('embed'), code(T, town, x)), fold(W('same'), f'<!-- others {lang} -->'), fold(W('how'), f'<ul>{notes}</ul>'), fold(W('sources'), f'<ul>{source}</ul><p class="s">{esc(about["coverage"][lang])} {esc(x["credit"])}</p>'))
@@ -237,7 +237,7 @@ def build(data, page, out, preview):
             if lang == 'el': shown = save(out, f'pictures/worst/{town}.png', lambda: broad(x, chart(rows, found, C, B.WIDE - 640, B.HIGH - 82), C, host), x, drawn, lines, C, host)
             main[lang], word[lang] = content(T, town, t, x, found, file[lang], about, sources, [in_words(T, town, s['sides'], exact, marks, year) for s in found], T('note.spots', year=year) if exact else T('note.marked', year=year) if marks else ''), x; shown_there[lang] = article(T, town, t, x, found)
         build_embed.write(f'{out}/embed/worst/{town}.json', {**shown_there, 'colours': {'none': C['w0'], 'narrow': C['w1']}})
-        x = word['el']; title = f"{x['name']}: {x['page']}"; say = f"{', '.join(r['name'] for r in x['rows'][:3])}. {x['rule']}"
+        x = word['el']; title = f"{x['name']}: {x['page']}"; say = f"{', '.join(r['name'] for r in x['rows'][:3])}. {x['rule']}" + (f" {t['finding']['el']}" if 'finding' in t else '')
         about_it = {l: Words(texts, l, limit(t), T.upto)('about.up_to' if T.upto else 'about.under', streets=', '.join(r['name'] for r in word[l]['rows'][:3]), w=number(l, limit(t))) for l in B.LANGS}
         fill = {'TITLE': html.escape(f"{word['en']['name']}: {word['en']['page']}"), 'DESCRIPTION': html.escape(about_it['en']), 'DESCRIPTION_EL': html.escape(about_it['el']), 'PREVIEW': preview(title, say, {'file': shown, 'alt': x['alt']}).strip(), 'COLOURS': colours, 'CONTENT': main['en'] + main['el'],
                 'OTHER_EN': html.escape(texts['language.other']['en']), 'OTHER_EL': html.escape(texts['language.other']['el'])}

@@ -11,7 +11,7 @@ Towns that differ by MARGIN points or less share a place: read again from their 
 A town that is ranked at the first limit also gets a grade from A to F: scripts/build_grades.py has the rule.
 """
 import html, json, re
-import build_grades, page_folds, town_files
+import build_grades, own_finding, page_folds, town_files
 from address import SITE
 from page_folds import fold, folds, tabs
 
@@ -77,7 +77,7 @@ def load(data, out):
     for n, t in files.items():
         with open(f'{base}/towns/{n}.json', encoding='utf8') as f: m = measure(json.load(f)['stretches'])
         c = t.get('compare', {})
-        towns[n] = {'m': m, 'area': c.get('area', 'whole' if t['described']['in'] == 'whole' else 'part'), 'own': c.get('why'), 'note': c.get('note'), 'year': t['map'].get('surveyed'),
+        towns[n] = {'m': m, 'area': c.get('area', 'whole' if t['described']['in'] == 'whole' else 'part'), 'own': c.get('why'), 'note': c.get('note'), 'finding': t.get('finding'), 'year': t['map'].get('surveyed'),
                     'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'], 'sources': [index['sources'][s] for s in sorted(m['sources'])]}
     return towns, index['built_on']
 
@@ -131,6 +131,7 @@ def content(texts, towns, lists, reasons, given, lang, day, worst):
             graded = l['limit'] == build_grades.LIMIT; mark = f'<span class="grade" aria-label="{esc(G("grade"))} {g["grade"]}">{g["grade"]}</span>' if graded else ''
             card = '' if not graded else (f'<p><img src="/{esc(g["file"])}" width="1200" height="630" loading="lazy" alt="{esc(g["alt"])}"></p><p><a href="/{esc(g["file"].split("?")[0])}" download="{n}-grade.png">{esc(G("save"))}</a></p>')
             note = f'<p>{esc(t["note"][lang])}</p>' if graded and t['note'] else ''
+            if graded: note = own_finding.line(texts, t['finding'], lang) + note
             if not graded and 'why' in g: card = f'<p>{esc(g["why"])}</p>'
             if n in worst: card = f'<p><a href="/worst/{n}">{esc(texts["worst.link"][lang])}</a></p>{card}'
             out.append(f'<li data-town="{n}"{own}><details class="fold"><summary><span class="place">{r["place"]}</span><h3>{esc(name(r["town"]))}</h3>{mark}<b>{num(total)}%</b>'
