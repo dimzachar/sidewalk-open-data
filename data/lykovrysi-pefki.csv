@@ -632,7 +632,7 @@ lyk-83505428-0,lykovrysi-pefki,83505428,Αρτέμιδος,residential,58.0,sout
 lyk-83505428-1,lykovrysi-pefki,83505428,Αρτέμιδος,residential,58.0,south,north,2022-11,,3.0,0.8-1.5,0.8-1.5,,2022-06-10,survey,medium
 lyk-83505428-2,lykovrysi-pefki,83505428,Αρτέμιδος,residential,58.0,south,north,2022-11,,3.0,0.8-1.5,0.8-1.5,,2022-06-10,survey,medium
 lyk-83505428-3,lykovrysi-pefki,83505428,Αρτέμιδος,residential,52.4,south,north,2022-11,,4.0,0.8-1.5,0.8-1.5,,2022-06-10,survey,medium
-lyk-83505428-4,lykovrysi-pefki,83505428,Αρτέμιδος,residential,52.4,south,north,2022-11,,6.0,none,0.8-1.5,,2022-06-10,survey,medium
+lyk-83505428-4,lykovrysi-pefki,83505428,Αρτέμιδος,residential,52.4,south,north,2022-11,,,,0.8-1.5,,2022-06-10,survey,medium
 lyk-83505428-5,lykovrysi-pefki,83505428,Αρτέμιδος,residential,52.4,west,east,2022-11,,6.0,none,0.8-1.5,,2022-06-10,survey,medium
 lyk-83505430-0,lykovrysi-pefki,83505430,Διγενή,residential,38.4,north-west,south-east,,,,,,,2018-12-04,unknown,
 lyk-83505430-1,lykovrysi-pefki,83505430,Διγενή,residential,38.4,north-west,south-east,,,,,,,2018-12-04,unknown,
@@ -814,7 +814,7 @@ lyk-96082280-10,lykovrysi-pefki,96082280,Αγίου Γεωργίου,living_stre
 lyk-96082280-11,lykovrysi-pefki,96082280,Αγίου Γεωργίου,living_street,48.2,north-west,south-east,2022-11,,4.5,>1.5,>1.5,,2022-02-26,survey,medium
 lyk-96087389-0,lykovrysi-pefki,96087389,Βύρωνος,tertiary,39.2,north-east,south-west,2022-11,,8.0,>1.5,>1.5,,2026-04-23,survey,medium
 lyk-96087389-1,lykovrysi-pefki,96087389,Βύρωνος,tertiary,39.2,north,south,2022-11,,8.0,>1.5,>1.5,,2026-04-23,survey,medium
-lyk-96087391-2,lykovrysi-pefki,96087391,Μανώλη Ανδρονίκου,tertiary,35.2,south,north,2022-11,,9.5,>1.5,>1.5,,2025-02-04,survey,medium
+lyk-96087391-2,lykovrysi-pefki,96087391,Μανώλη Ανδρονίκου,tertiary,35.2,south,north,,,,,,,2025-02-04,unknown,
 lyk-154201910-0,lykovrysi-pefki,154201910,Αργυροκάστρου,residential,42.9,south,north,,,,,,,2022-06-10,unknown,
 lyk-154201910-1,lykovrysi-pefki,154201910,Αργυροκάστρου,residential,53.6,south,north,2022-11,,4.5,none,none,,2022-06-10,survey,medium
 lyk-154201910-2,lykovrysi-pefki,154201910,Αργυροκάστρου,residential,53.6,south,north,2022-11,,4.5,none,none,,2022-06-10,survey,medium
@@ -877,7 +877,7 @@ lyk-163614694-4,lykovrysi-pefki,163614694,Λυκοβρύσεως,tertiary,39.8,n
 lyk-163614694-5,lykovrysi-pefki,163614694,Λυκοβρύσεως,tertiary,45.1,north-east,south-west,2022-11,,9.0,>1.5,<0.8,,2022-05-16,survey,medium
 lyk-163614694-6,lykovrysi-pefki,163614694,Λυκοβρύσεως,tertiary,45.1,north-east,south-west,2022-11,,9.0,>1.5,<0.8,,2022-05-16,survey,medium
 lyk-163614696-0,lykovrysi-pefki,163614696,Κερκύρας,residential,50.0,west,east,2022-11,,6.0,none,0.8-1.5,,2021-03-26,survey,medium
-lyk-163614696-1,lykovrysi-pefki,163614696,Κερκύρας,residential,50.0,west,east,2022-11,,6.0,<0.8,0.8-1.5,,2021-03-26,survey,medium
+lyk-163614696-1,lykovrysi-pefki,163614696,Κερκύρας,residential,50.0,west,east,2022-11,,6.0,,0.8-1.5,,2021-03-26,survey,medium
 lyk-163614697-0,lykovrysi-pefki,163614697,Μακεδονίας,residential,54.7,north-east,south-west,2022-11,,11.0,>1.5,>1.5,,2026-10-17,survey,medium
 lyk-163614697-1,lykovrysi-pefki,163614697,Μακεδονίας,residential,54.7,north-west,south-east,2022-11,,9.5,0.8-1.5,0.8-1.5,,2026-10-17,survey,medium
 lyk-163614697-2,lykovrysi-pefki,163614697,Μακεδονίας,residential,49.3,north-west,south-east,2022-11,,5.5,0.8-1.5,0.8-1.5,,2026-10-17,survey,medium
@@ -934,7 +934,7 @@ lyk-188257786-0,lykovrysi-pefki,188257786,,residential,21.8,north-east,south-wes
 lyk-188257787-0,lykovrysi-pefki,188257787,,residential,8.4,north-east,south-west,,,,,,,2022-06-03,unknown,
 lyk-188257787-1,lykovrysi-pefki,188257787,,residential,35.8,north-east,south-west,,,,,,,2022-06-03,unknown,
 lyk-188257787-2,lykovrysi-pefki,188257787,,residential,34.9,east,west,2022-11,,8.0,>1.5,>1.5,,2022-06-03,survey,medium
-lyk-188257787-3,lykovrysi-pefki,188257787,,residential,34.9,south-east,north-west,2022-11,,8.0,>1.5,>1.5,,2022-06-03,survey,medium
+lyk-188257787-3,lykovrysi-pefki,188257787,,residential,34.9,south-east,north-west,,,,,,,2022-06-03,unknown,
 lyk-188257788-0,lykovrysi-pefki,188257788,Παπαδιαμάντη,residential,33.7,north,south,2022-11,,5.0,<0.8,<0.8,,2024-06-22,survey,medium
 lyk-188257788-1,lykovrysi-pefki,188257788,Παπαδιαμάντη,residential,33.7,north,south,2022-11,,5.0,<0.8,<0.8,,2024-06-22,survey,medium
 lyk-188257790-0,lykovrysi-pefki,188257790,Καλβου Α.,residential,50.0,north,south,2022-11,,5.5,0.8-1.5,0.8-1.5,,2018-12-05,survey,medium
@@ -958,10 +958,10 @@ lyk-188257803-0,lykovrysi-pefki,188257803,Δρασινη,residential,48.0,north-
 lyk-188257803-1,lykovrysi-pefki,188257803,Δρασινη,residential,48.0,north-east,south-west,2022-11,,5.0,<0.8,<0.8,,2022-10-05,survey,medium
 lyk-188257803-2,lykovrysi-pefki,188257803,Δρασινη,residential,53.5,north,south,2022-11,,3.0,0.8-1.5,0.8-1.5,,2022-10-05,survey,medium
 lyk-188257803-3,lykovrysi-pefki,188257803,Δρασινη,residential,53.5,north,south,2022-11,,3.0,0.8-1.5,0.8-1.5,,2022-10-05,survey,medium
-lyk-188257804-0,lykovrysi-pefki,188257804,Δημητσάνας,residential,53.1,south,north,2022-11,,9.0,>1.5,>1.5,,2018-12-17,survey,medium
+lyk-188257804-0,lykovrysi-pefki,188257804,Δημητσάνας,residential,53.1,south,north,2022-11,,,>1.5,,,2018-12-17,survey,medium
 lyk-188257804-1,lykovrysi-pefki,188257804,Δημητσάνας,residential,53.1,south,north,2022-11,,8.0,>1.5,none,,2018-12-17,survey,medium
 lyk-188257805-0,lykovrysi-pefki,188257805,Χανίων,residential,54.6,south,north,2022-11,,6.0,0.8-1.5,0.8-1.5,,2024-06-22,survey,medium
-lyk-188257805-1,lykovrysi-pefki,188257805,Χανίων,residential,54.6,south-west,north-east,2022-11,,5.5,none,0.8-1.5,,2024-06-22,survey,medium
+lyk-188257805-1,lykovrysi-pefki,188257805,Χανίων,residential,54.6,south-west,north-east,2022-11,,,,0.8-1.5,,2024-06-22,survey,medium
 lyk-188257805-2,lykovrysi-pefki,188257805,Χανίων,residential,54.6,west,east,2022-11,,5.5,none,0.8-1.5,,2024-06-22,survey,medium
 lyk-188257805-3,lykovrysi-pefki,188257805,Χανίων,residential,43.2,west,east,2022-11,,5.5,<0.8,<0.8,,2024-06-22,survey,medium
 lyk-188257805-4,lykovrysi-pefki,188257805,Χανίων,residential,43.2,west,east,2022-11,,5.5,<0.8,<0.8,,2024-06-22,survey,medium
@@ -1209,7 +1209,7 @@ lyk-232067939-1,lykovrysi-pefki,232067939,Ευτυχίας,residential,60.0,sout
 lyk-232067941-0,lykovrysi-pefki,232067941,Ευτυχίας,residential,48.6,north-east,south-west,2022-11,,6.5,<0.8,>1.5,,2026-06-08,survey,medium
 lyk-232067941-1,lykovrysi-pefki,232067941,Ευτυχίας,residential,59.6,north-east,south-west,2022-11,,6.5,<0.8,0.8-1.5,,2026-06-08,survey,medium
 lyk-232067942-0,lykovrysi-pefki,232067942,Μαυρογένους,residential,57.9,north-east,south-west,2022-11,,6.0,0.8-1.5,0.8-1.5,,2022-05-19,survey,medium
-lyk-232067942-1,lykovrysi-pefki,232067942,Μαυρογένους,residential,57.9,north-east,south-west,2022-11,,5.5,0.8-1.5,>1.5,,2022-05-19,survey,medium
+lyk-232067942-1,lykovrysi-pefki,232067942,Μαυρογένους,residential,57.9,north-east,south-west,2022-11,,,0.8-1.5,,,2022-05-19,survey,medium
 lyk-232266802-0,lykovrysi-pefki,232266802,Ανδριανού,residential,50.7,north,south,2022-11,,5.5,0.8-1.5,>1.5,,2018-12-04,survey,medium
 lyk-232266802-1,lykovrysi-pefki,232266802,Ανδριανού,residential,50.7,north,south,2022-11,,5.5,0.8-1.5,>1.5,,2018-12-04,survey,medium
 lyk-232266802-2,lykovrysi-pefki,232266802,Ανδριανού,residential,48.7,north,south,2022-11,,5.5,none,,,2018-12-04,survey,medium
@@ -1345,7 +1345,7 @@ lyk-361401932-2,lykovrysi-pefki,361401932,Αγωνιστών,residential,46.2,no
 lyk-361401933-0,lykovrysi-pefki,361401933,Βύρωνος,tertiary,50.0,north-east,south-west,2022-11,,8.0,>1.5,>1.5,,2022-10-24,survey,medium
 lyk-361401933-1,lykovrysi-pefki,361401933,Βύρωνος,tertiary,55.8,north-east,south-west,2022-11,,8.0,>1.5,>1.5,,2022-10-24,survey,medium
 lyk-361401937-0,lykovrysi-pefki,361401937,Κύμης,primary,10.3,north-west,south-east,,,,,,,2025-07-11,unknown,
-lyk-361402635-0,lykovrysi-pefki,361402635,Πλαπούτα,tertiary,33.3,north-east,south-west,2022-11,,9.0,>1.5,>1.5,,2025-02-03,survey,medium
+lyk-361402635-0,lykovrysi-pefki,361402635,Πλαπούτα,tertiary,33.3,north-east,south-west,,,,,,,2025-02-03,unknown,
 lyk-387517389-0,lykovrysi-pefki,387517389,,residential,25.7,north-east,south-west,,,,,,,2015-12-24,unknown,
 lyk-388932371-0,lykovrysi-pefki,388932371,Αγίας Παρασκευής,residential,37.3,south-east,north-west,,,,,,,2018-12-04,unknown,
 lyk-388932371-1,lykovrysi-pefki,388932371,Αγίας Παρασκευής,residential,37.3,south-east,north-west,,,,,,,2018-12-04,unknown,
@@ -1741,8 +1741,8 @@ lyk-742422462-1,lykovrysi-pefki,742422462,,pedestrian,36.2,west,east,2022-11,Tru
 lyk-742422462-2,lykovrysi-pefki,742422462,,pedestrian,14.0,west,east,2022-11,True,,,,,2022-06-04,survey,medium
 lyk-742422464-1,lykovrysi-pefki,742422464,,pedestrian,6.1,east,west,2022-11,True,,,,,2025-04-04,survey,medium
 lyk-742422464-4,lykovrysi-pefki,742422464,,pedestrian,33.4,south,north,2022-11,True,,,,,2025-04-04,survey,medium
-lyk-753572826-0,lykovrysi-pefki,753572826,Κώ,living_street,54.1,west,east,2022-11,,6.5,<0.8,>1.5,,2025-02-04,survey,medium
-lyk-753572826-1,lykovrysi-pefki,753572826,Κώ,living_street,54.1,west,east,2022-11,,6.5,<0.8,>1.5,,2025-02-04,survey,medium
+lyk-753572826-0,lykovrysi-pefki,753572826,Κώ,living_street,54.1,west,east,,,,,,,2025-02-04,unknown,
+lyk-753572826-1,lykovrysi-pefki,753572826,Κώ,living_street,54.1,west,east,,,,,,,2025-02-04,unknown,
 lyk-754128395-0,lykovrysi-pefki,754128395,Αλέξανδρου Παπαναστασίου,residential,43.3,north-east,south-west,2022-11,,4.0,>1.5,>1.5,,2021-03-31,survey,medium
 lyk-754128395-1,lykovrysi-pefki,754128395,Αλέξανδρου Παπαναστασίου,residential,43.3,north-east,south-west,2022-11,,4.0,>1.5,>1.5,,2021-03-31,survey,medium
 lyk-754128395-2,lykovrysi-pefki,754128395,Αλέξανδρου Παπαναστασίου,residential,47.8,north-east,south-west,2022-11,,3.5,>1.5,>1.5,,2021-03-31,survey,medium
@@ -1897,7 +1897,7 @@ lyk-1066296736-3,lykovrysi-pefki,1066296736,,pedestrian,14.9,east,west,,,,,,,202
 lyk-1066296737-0,lykovrysi-pefki,1066296737,,steps,10.8,north-west,south-east,,,,,,,2022-06-03,unknown,
 lyk-1066296738-0,lykovrysi-pefki,1066296738,,pedestrian,19.1,south-east,north-west,,,,,,,2022-06-03,unknown,
 lyk-1066296738-1,lykovrysi-pefki,1066296738,,pedestrian,17.8,south-east,north-west,,,,,,,2022-06-03,unknown,
-lyk-1066399176-0,lykovrysi-pefki,1066399176,,residential,19.8,west,east,2022-11,,4.5,0.8-1.5,none,,2022-06-03,survey,medium
+lyk-1066399176-0,lykovrysi-pefki,1066399176,,residential,19.8,west,east,,,,,,,2022-06-03,unknown,
 lyk-1066409649-0,lykovrysi-pefki,1066409649,,residential,43.3,south-east,north-west,,,,,,,2022-06-03,unknown,
 lyk-1066409649-1,lykovrysi-pefki,1066409649,,residential,16.6,south-east,north-west,,,,,,,2022-06-03,unknown,
 lyk-1066650597-0,lykovrysi-pefki,1066650597,,pedestrian,52.3,north-west,south-east,,,,,,,2022-06-04,unknown,

@@ -39,6 +39,12 @@ def test_every_width_has_a_source_and_a_new_one_needs_its_own_test():
     assert town_files.published(ROOT / 'data')['sources'][MAP['source']]['url'].startswith('https://likovrisipefki.gr/')
     assert not bad(lambda p: p['clear_passage_m'] is None)
 
+def test_what_was_read_round_a_bend_stays_blank():
+    """Compared with the drawing by eye: the nearest cross-section stands on another street."""
+    rows = {p['id']: p for p in ROWS}
+    for name, left_out in build.MISREAD.items():
+        for k in left_out: assert rows[f'lyk-{name}'][('survey_road_width_m', *WALKS)[k]] is None, name
+
 def test_road_widths_are_the_figures_of_the_plan():
     widths = {p['survey_road_width_m'] for p in ROWS} - {None}
     assert min(widths) == 3 and max(widths) == 14 and all(w * 2 == int(w * 2) for w in widths)      # the plan rounds to half a metre

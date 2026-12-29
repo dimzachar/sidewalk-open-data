@@ -35,6 +35,12 @@ CLASS = {'Α': '<0.8', 'Β': '0.8-1.5', 'Γ': '>1.5'}
 SPREAD = 150                                   # metres around a place whose cross-sections say how far the drawing is off there
 NEAR, TURN, REACH = 6.0, 25, 100               # metres from a cross-section to its street; degrees off square; metres along the block it stands for
 
+# stretches whose nearest cross-section stands round a bend on another street, or at a place that can't be told apart, looked at by eye: what is left blank there
+WIDTH, LEFT, RIGHT = 0, 1, 2
+MISREAD = {'96087391-2': (WIDTH, LEFT, RIGHT), '188257787-3': (WIDTH, LEFT, RIGHT), '361402635-0': (WIDTH, LEFT, RIGHT), '753572826-0': (WIDTH, LEFT, RIGHT),
+           '753572826-1': (WIDTH, LEFT, RIGHT), '1066399176-0': (WIDTH, LEFT, RIGHT), '188257804-0': (WIDTH, RIGHT), '188257805-1': (WIDTH, LEFT),
+           '83505428-4': (WIDTH, LEFT), '232067942-1': (WIDTH, RIGHT), '163614696-1': (LEFT,)}
+
 def sheet(url, folder):
     os.makedirs(folder, exist_ok=True)
     f = f"{folder}/{url.rsplit('_', 1)[1]}"
@@ -191,6 +197,7 @@ def build(cache, data):
             *_, w, left, right, back = near[0]
             ways[i] = (w, *((right, left) if back else (left, right)), bool(on_foot))
     area = unary_union([lines[i].buffer(build_picture_towns.CLOSE) for i, v in ways.items() if any(v)]).buffer(5 - build_picture_towns.CLOSE)
+    for i, (way, _, _, count, _) in enumerate(S): ways[i] = tuple(None if k in MISREAD.get(f'{way}-{count}', ()) else v for k, v in enumerate(ways[i]))
     for i, (way, tags, edited, count, line) in enumerate(S):
         w, left, right, on_foot = ways[i]; known = any(ways[i])
         if not known and not area.contains(line): continue
