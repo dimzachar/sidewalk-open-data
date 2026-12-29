@@ -143,8 +143,28 @@ def test_a_street_with_no_known_sidewalk_gets_a_text_that_claims_none(visit, tow
     if planned:
         fine = [f'{x:.1f}'.replace('.', ',') for x in (min(w), max(w))]; assert said('plan', w='–'.join(dict.fromkeys(fine))) in text
         P = town_files.published(ROOT / 'data'); s = {**P['sources'], **P['undated']}[TOWNS[town]['source']]; assert said('plan_source', source=f"{s['title_el']}, {s['url']}") in text
-    else: assert 'σχέδιο' not in text
+    else: assert T['ask-town.plan']['el'].split('{')[0] not in text
     assert not re.search(r'undefined|NaN|null|[{}<>]', text) and f'/{town}?street=' in text and T['ask-town.own_words']['en'] in page.inner_text(BOX) and not page.problems
+
+UNMEASURED = {t: x.get('access_plan') for t, x in town_files.files(ROOT / 'data').items() if not {'walk', 'obstacles'} & {*x['map']['views']}}
+@pytest.mark.parametrize('town, asked', [('kifisia', 'plan_approved'), ('trikala', 'plan_approved'), ('heraklion', 'plan_works'), ('karditsa', 'plan_any')])
+def test_without_widths_the_letter_says_what_is_known_of_the_accessibility_plan(visit, town, asked):
+    """Its state and its source below the request, and never a word about a plan that nothing is known of."""
+    known = UNMEASURED[town]; assert asked == ('plan_any' if not known else 'plan_works' if known['approved'] else 'plan_approved')
+    planned = 'city_plan' in ' '.join(k for f in load(TOWNS[town]['file'] + '.geojson')['features'] for k, v in f['properties'].items() if v is not None); name, *_ = unknown_street(town, planned)
+    page = ready(visit(town=town)); text = opened(page, name); english = page.locator('#ask-english').text_content(); T = town_files.texts(ROOT / 'data', ROOT / 'site')
+    for lang, letter in (('el', text), ('en', english)):
+        said = {k: letter.find(T[f'ask-town.{k}'][lang]) for k in ('ask_unknown', 'plan_any', 'plan_approved', 'plan_works', 'forward')}
+        assert -1 < said['ask_unknown'] < said[asked] < said['forward'] and [k for k in ('plan_any', 'plan_approved', 'plan_works') if said[k] > -1] == [asked]
+        if known: assert letter.count(known[lang]) == 1 and said['forward'] < letter.index(known[lang]) and f"{known[lang]} {T['ask-town.marked_source'][lang].format(source=known['url'])}" in letter
+        assert len(letter.split()) <= WORDS
+    assert not page.problems
+
+def test_a_town_with_widths_and_a_file_that_is_missing_ask_nothing_about_the_plan(visit):
+    assert json.loads((ROOT / '_site/access-plans.json').read_text(encoding='utf8')) == {t: {k: x['access_plan'][k] for k in ('approved', 'en', 'el', 'url')} for t, x in town_files.files(ROOT / 'data').items() if 'access_plan' in x}
+    assert 'Προσβασιμότητας' not in opened(ready(visit(town='kalamaria')), 'Αιγαίου')
+    page = visit(town='trikala'); page.route('**/access-plans.json', lambda r: r.abort()); ready(page); text = opened(page, unknown_street('trikala', False)[0])
+    assert 'Προσβασιμότητας' not in text and '/trikala?street=' in text
 
 def test_a_street_that_is_partly_for_pedestrians_says_what_it_leaves_out(visit):
     """Ermou in Mytilene: the card says 950 m, and the letter is about the part with sidewalks."""

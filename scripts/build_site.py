@@ -148,7 +148,7 @@ save('base.json',pack.shapes(json.load(open(f'{PAGE}/base.json',encoding='utf8')
 
 for name in ('segments.csv', 'segments.geojson', 'access.geojson', 'footpaths.geojson', 'places.json'):
     shutil.copyfile(f'{DATA}/{name}', f'{OUT}/{name}')
-for name, x in (('towns.json', towns), ('published_widths.json', town_files.published(DATA)), ('letter-to.json', town_files.letters(DATA)), ('findings.json', town_files.findings(DATA))):
+for name, x in (('towns.json', towns), ('published_widths.json', town_files.published(DATA)), ('letter-to.json', town_files.letters(DATA)), ('findings.json', town_files.findings(DATA)), ('access-plans.json', town_files.access_plans(DATA))):
     with open(f'{OUT}/{name}', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.json'), 'w') as f:
     json.dump({'pages': town_files.pages(DATA), 'unchecked': town_files.unchecked(DATA)}, f)      # what the nightly checks open
