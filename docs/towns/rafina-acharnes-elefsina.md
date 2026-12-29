@@ -16,6 +16,16 @@
 - Elefsina's maps are titled "usable width" (ωφέλιμο πλάτος). The plan does not say how obstacles were counted, so it is stored as a sidewalk class and never as clear passage. The island between two carriageways is left out.
 - A street without any class is listed as unknown when streets that were read lie around it. Farther out, streets are not in the files.
 
+## Promised, not built, in Rafina
+
+`data/promised/rafina.json` has table 3 of [deliverable 2](https://rafina-pikermi.gr/sites/default/files/%CE%A02%20%CE%A3%CE%91%CE%A0%20%CE%A1%CE%91%CE%A6%CE%97%CE%9D%CE%91%CE%A3%20%CE%A0%CE%99%CE%9A%CE%95%CE%A1%CE%9C%CE%99%CE%9F%CE%A5.pdf) of the accessibility plan (January 2023, pages 40 to 45): 19 stretches on 13 streets for new sidewalks with at least 1.5 m of clear passage. It was typed from the table. Page 229 says that the works must be completed within two years of the approval. The list is `site/features/promised.js`, as in [Lamia](lamia.md#promised-not-built).
+
+- One street counts as not built: Fleming Avenue from Dimokratias to Evoikou, about 617 m. On [22 April 2026](https://rafina-pikermi.gr/deltia-typoy/dimotiki-archi-rafinas-pikermioy-gia-tin-anavathmisi-tis-l-flemingk-i-veltiosi-ton-ypodomon-apotelei-eythyni-apenanti-stin-koinonia/) the municipality wrote that the upgrade of the avenue, with «τη δημιουργία πεζοδρομίων», was at its environmental impact study. That [study](https://rafina-pikermi.gr/wp-content/uploads/2026/03/T2_tex_ek_mpe_fleming.pdf) of the Region of Attica covers the avenue from Marathonos to Evoikou. Parts of the stretch do have a sidewalk, so nothing says that there is none.
+- Soukatzidi is shown as "a sidewalk built", because the municipality said so on [5 April 2026](https://rafina-pikermi.gr/deltia-typoy/paremvaseis-gia-ti-veltiosi-ton-pezodromion-apo-ton-dimo-rafinas-pikermioy/), without naming the part. The other 11 are "not checked".
+- The decision that approved the plan was not found. The municipality announced on [29 March 2023](https://rafina-pikermi.gr/eidika-themata/oloklirothike-me-epitychia-to-schedio-astikis-prosvasimotitas/) that it was complete and «θεσπισμένο», so every text says "if it was approved by then".
+- The widths on the map are from September 2021, before the plan, and prove nothing about it.
+- `ways` holds the OpenStreetMap ways that are meant. When OpenStreetMap splits one, a test fails and the numbers need another look.
+
 ## Terms
 
 Rafina widths: Municipality of Rafina-Pikermi, mobility plan, chapter 8, September 2021, by VMC Techniki. The [site's terms](https://rafina-pikermi.gr/oroi-chrisis/) offer its content under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/gr/). Changed here: read from a map and joined to OpenStreetMap streets.

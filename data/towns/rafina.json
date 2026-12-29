@@ -53,6 +53,66 @@
    "en": "<b>Unknown for Rafina and Pikermi:</b> road widths, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για τη Ραφήνα και το Πικέρμι:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
+  "promised.intro.rafina": {
+   "en": "The municipality’s accessibility plan proposes new sidewalks, with at least 1.5 m of clear passage, on parts of {n} streets, and says that the works must be completed within {years} years of its approval. On {day} the municipality announced that the plan was complete and in place. If it was approved by then, the {years} years ended by the end of March {due} at the latest.",
+   "el": "Το Σχέδιο Αστικής Προσβασιμότητας του δήμου προτείνει νέα πεζοδρόμια, με ελεύθερη ζώνη όδευσης τουλάχιστον 1,5 μ., σε τμήματα {n} δρόμων, και γράφει ότι τα έργα οφείλουν να ολοκληρωθούν σε {years} έτη από την έγκρισή του. Στις {day} ο δήμος ανακοίνωσε ότι το σχέδιο ολοκληρώθηκε και είναι θεσπισμένο. Αν είχε εγκριθεί ως τότε, τα {years} έτη έληξαν το αργότερο στο τέλος Μαρτίου του {due}."
+  },
+  "promised.count.rafina": {
+   "en": "marks the stretch on the map where the new sidewalks were still a study when the municipality wrote about them, {day}. Streets: <b>{n}</b>.",
+   "el": "δείχνει στον χάρτη το τμήμα όπου τα νέα πεζοδρόμια ήταν ακόμη μελέτη όταν έγραψε γι’ αυτά ο δήμος, {day}. Δρόμοι: <b>{n}</b>."
+  },
+  "promised.plan.rafina": {
+   "en": "The plan: a new sidewalk with at least {w} m of clear passage",
+   "el": "Το σχέδιο: νέο πεζοδρόμιο με ελεύθερη ζώνη όδευσης τουλάχιστον {w} μ."
+  },
+  "promised.said.rafina": {
+   "en": "In {link}, {day}, the municipality wrote that the upgrade of the avenue includes creating sidewalks, and that its environmental impact study was being discussed. {study} is by the Region of Attica and covers the avenue from Marathonos Avenue to Evoikou, so this stretch too. Parts of the stretch already have a sidewalk, as the colours show.",
+   "el": "Σε {link}, {day}, ο δήμος έγραψε ότι η αναβάθμιση της λεωφόρου περιλαμβάνει τη δημιουργία πεζοδρομίων και ότι συζητούσε τη μελέτη περιβαλλοντικών επιπτώσεων. {study} είναι της Περιφέρειας Αττικής και αφορά τη λεωφόρο από τη Λεωφόρο Μαραθώνος έως την Ευβοϊκού, άρα και αυτό το τμήμα. Σημεία του τμήματος έχουν ήδη πεζοδρόμιο, όπως δείχνουν τα χρώματα."
+  },
+  "promised.interview.rafina": {
+   "en": "an announcement",
+   "el": "ανακοίνωση"
+  },
+  "promised.others.rafina": {
+   "en": "The other {n} streets of the plan",
+   "el": "Οι άλλοι {n} δρόμοι του σχεδίου"
+  },
+  "promised.unknown.rafina": {
+   "en": "“Not checked” means that no source found here says whether the new sidewalk was built. On Soukatzidi the municipality says it built a sidewalk ({link}, {day}), but not on which part.",
+   "el": "«Δεν ελέγχθηκε» σημαίνει ότι καμία πηγή που βρέθηκε εδώ δεν λέει αν έγινε το νέο πεζοδρόμιο. Στη Σουκατζίδη ο δήμος λέει ότι κατασκεύασε πεζοδρόμιο ({link}, {day}), αλλά όχι σε ποιο τμήμα."
+  },
+  "promised.sources.rafina": {
+   "en": "The works: {plan}, January 2023, pages {from} to {to}. The limit of {years} years from approval: page {page}.",
+   "el": "Τα έργα: {plan}, Ιανουάριος 2023, σελίδες {from} έως {to}. Το όριο των {years} ετών από την έγκριση: σελίδα {page}."
+  },
+  "promised.approval.rafina": {
+   "en": "That the plan was complete and in place in {year} is from {link}, {day}. The decision that approved it was not found.",
+   "el": "Ότι το σχέδιο ήταν ολοκληρωμένο και θεσπισμένο το {year} το λέει {link}, {day}. Η απόφαση που το ενέκρινε δεν βρέθηκε."
+  },
+  "promised.article.rafina": {
+   "en": "the municipality’s announcement",
+   "el": "η ανακοίνωση του δήμου"
+  },
+  "promised.limits.rafina": {
+   "en": "The plan says that new sidewalks first need a study and money. The colours of the map are from September 2021, before the plan, so they do not show what was built since.",
+   "el": "Το σχέδιο λέει ότι τα νέα πεζοδρόμια θέλουν πρώτα μελέτη και χρηματοδότηση. Τα χρώματα του χάρτη είναι του Σεπτεμβρίου 2021, πριν από το σχέδιο, άρα δεν δείχνουν τι έγινε από τότε."
+  },
+  "question.text.promise.letter_plan.rafina": {
+   "en": "The {plan} (January 2023) proposes a new sidewalk with at least {w} m of clear passage on this street, {between} (page {pages}). Page {page} says that the works must be completed within {years} years of the plan’s approval: {plan_url}",
+   "el": "Το {plan} (Ιανουάριος 2023) προτείνει νέο πεζοδρόμιο με ελεύθερη ζώνη όδευσης τουλάχιστον {w} μ. σε αυτόν τον δρόμο, {between} (σελίδα {pages}). Στη σελίδα {page} γράφει ότι τα έργα οφείλουν να ολοκληρωθούν σε {years} έτη από την έγκρισή του: {plan_url}"
+  },
+  "question.text.promise.letter_approved.rafina": {
+   "en": "On {article_day} the municipality announced that the plan was complete and in place. If it was approved by then, the {years} years ended by the end of March {due} at the latest. I do not have the decision itself: {article_url}",
+   "el": "Στις {article_day} ο δήμος ανακοίνωσε ότι το σχέδιο ολοκληρώθηκε και είναι θεσπισμένο. Αν είχε εγκριθεί ως τότε, τα {years} έτη έληξαν το αργότερο στο τέλος Μαρτίου του {due}. Την ίδια την απόφαση δεν την έχω: {article_url}"
+  },
+  "question.text.promise.letter_said.rafina": {
+   "en": "On {day} the municipality wrote that the upgrade of the avenue, which includes creating sidewalks, was still being discussed as an environmental impact study: {interview_url}",
+   "el": "Στις {day} ο δήμος έγραψε ότι η αναβάθμιση της λεωφόρου, που περιλαμβάνει τη δημιουργία πεζοδρομίων, συζητιόταν ακόμη ως μελέτη περιβαλλοντικών επιπτώσεων: {interview_url}"
+  },
+  "question.text.promise.letter_ask.rafina": {
+   "en": "Please tell me when the plan was approved, and when this sidewalk will be built.",
+   "el": "Παρακαλώ να με ενημερώσετε πότε εγκρίθηκε το σχέδιο και πότε θα κατασκευαστεί αυτό το πεζοδρόμιο."
+  },
   "take.credits.rafina": {
    "en": "Widths: Municipality of Rafina-Pikermi, mobility plan, 2021, by VMC Techniki, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
    "el": "Πλάτη: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, 2021, από τη VMC Τεχνική, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
