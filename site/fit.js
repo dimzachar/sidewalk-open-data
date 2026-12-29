@@ -22,6 +22,8 @@ const Fit = (() => {
   const wide = (p, need) => SIDES.filter(d => range(p, d)?.[0] >= need);
   /** The width left at the narrowest obstacle of a side, where the source measured it. */
   const atObstacle = (p, d) => p[`survey_at_obstacles_${d}_m`];
+  /** Whether less than a wheelchair needs is left at the narrowest obstacle of a side. Only where that was measured. */
+  const cramped = (p, d) => (atObstacle(p, d) ?? Infinity) < 0.9;
   /** No sidewalk at all. One that begins at 0 m and gets wider is missing only in places. */
   const missing = (p, d) => range(p, d)?.[1] === 0 && !p[`survey_sidewalk_${d}_max_m`];
   /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known.
@@ -41,5 +43,5 @@ const Fit = (() => {
     const at = x => p[`survey_guide_path_${x}`] || null, other = at(d === 'left' ? 'right' : 'left');
     return at(d) !== 'none' || (range(p, d)?.[0] >= 2 && !(p.road_class === 'calmed' && ['whole', 'part'].includes(other))) ? at(d) : null;
   };
-  return { judge, card, wide, guide, atObstacle };
+  return { judge, card, wide, guide, atObstacle, cramped };
 })();
