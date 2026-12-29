@@ -119,6 +119,10 @@ def test_a_road_width_that_belongs_to_something_else_stays_blank(town):
     assert dict.fromkeys(left_out, 0) in [m.get('unclear') for m in t['maps']]
     assert not [n for n in left_out if rows[f"{t['prefix']}-{n}"]['survey_road_class_m']]
 
+def test_road_widths_of_ilioupoli_that_belong_to_something_else_stay_blank():
+    rows = {f['properties']['id']: f['properties'] for f in load('ilioupoli.geojson')['features']}; t = build_picture_towns.TOWNS['ilioupoli']
+    assert not [n for n in build_picture_towns.ILIOUPOLI if rows.get(f"{t['prefix']}-{n}", {}).get('survey_road_class_m')]
+
 # --- reading a picture whose answer is known
 
 COLOURS = [(16, 112, 40), (226, 250, 50), (210, 10, 25)]
