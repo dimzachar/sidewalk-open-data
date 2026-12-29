@@ -4,6 +4,7 @@
 
 - `survey_road_class_m`: `<5.5`, `5.5-7.5` or `7.5-11`. 58.8 of 66.7 km have one. The plan found no street over 11 m.
 - The plan gives 94.6%, 5.3% and 0.1%. The lengths read here give 95.2%, 4.0% and 0.8%.
+- **The map compared by eye**, 29 December 2026: all 1,507 published stretches were looked at beside their class. No mistake was found.
 - On test maps with made-up classes, 99% or more of the readings were right. Those maps are cleaner than the real one, so take that as a best case.
 
 ## Terms
