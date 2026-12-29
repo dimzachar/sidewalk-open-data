@@ -32,6 +32,7 @@ claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.de
 |---|---|
 | `list_towns` | Which towns there are, and which parts of the street each has widths of, today or planned. With `town`, the lengths, kinds of width, area, credit and terms of that one. With `details` `true`, those of all towns, which was the only answer until 28 December 2026 |
 | `streets_in_area` | Stretches within 225 m of a point, nearest first, and the street length by kind of sidewalk. Can list only those without a sidewalk, with one narrower than you say, or with something in the way, a guide path or a sidewalk in poor condition |
+| `ramps_and_crossings` | Places to cross, ramps, steps, kerbs and guide paths within 225 m of a point, nearest first, with totals. With `lacking`, only crossings without a ramp at one end or both and ramps that the source calls poor or not adequate. Only Athens, Chania, Agios Nikolaos and Elounda have any |
 | `find_street` | One street by its Greek name, with or without accents |
 | `narrowest_streets` | The narrowest streets of one town, by sidewalk, road or whole street, in the town's own width classes |
 | `worst_streets` | The ten worst streets of one town to walk, as on `/worst/<town>`, with links to the map and to a ready letter |
@@ -51,6 +52,7 @@ A town can be given by its key or by its whole name in English or Greek: `chania
   - `in_the_way` in Athens means at one point or more of that side of the block. Nobody recorded where. `none` means that every kind was looked for and none was marked.
   - In Chania `places` gives each one as `[kind, metre]` or `[kind, from, to]`, in metres from the first point of the line (`line_starts`).
   - No source says what width is left. A side without marks is unknown, not free. `about_marks` says this with every answer that has marks: pass it on.
+- `ramps_and_crossings` has what a source drew, and no source drew them all. What is not there is unknown. A crossing with `setting` `level_or_pedestrian_street` needs no ramp by the survey of Athens. Athens is of 2022, the ramps of Chania have no date, and for OpenStreetMap the date is the last edit.
 - `conditions` gives the credit and terms of every town in the answer. **You have to pass them on**, and they differ. Lamia is for non-commercial use only.
 
 ## The narrowest streets

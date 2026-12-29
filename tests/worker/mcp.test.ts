@@ -2,7 +2,7 @@ import { env, exports } from "cloudflare:workers";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { flat, middle, suggestions, touches } from "../../worker/geometry.ts";
-import type { Side, Stretch, Width } from "../../worker/open-data.ts";
+import type { Feature, Side, Stretch, Width } from "../../worker/open-data.ts";
 
 const SITE = "https://map.example";
 // a block beside Plateia Exarcheion in Athens, the example of docs/mcp.md
@@ -43,6 +43,10 @@ interface Answer {
 	sources: Record<string, { title: string }>;
 	stretches: Array<Told>;
 	metres_of_street_in_the_area: object;
+	features: Array<Feature & { distance_m: number; date?: string }>;
+	in_the_area: Record<string, Record<string, number>>;
+	how_to_read: string;
+	towns_with_any: Array<string>;
 	about_marks: {
 		how_to_read: string;
 		towns: Array<{ town: string; recorded: Array<{ subject: string; date: string | null; source: string }> }>;
@@ -100,6 +104,7 @@ describe("the protocol", () => {
 		expect(tools.map(({ name }) => name)).toEqual([
 			"list_towns",
 			"streets_in_area",
+			"ramps_and_crossings",
 			"find_street",
 			"narrowest_streets",
 			"worst_streets",
@@ -223,6 +228,32 @@ describe("the answers", () => {
 		expect(exact.length).toBeGreaterThan(0);
 		expect(exact.every(({ line_starts: at }) => at.lat > 35 && at.lon > 23)).toBe(true);
 		expect(body.about_marks.towns).toMatchObject([{ town: "chania", recorded: [{ subject: "in_the_way", date: null }] }]);
+	});
+
+	it("give the ramps and crossings around a point, with totals that the pages add up to", async () => {
+		const place = { lat: 37.9868, lon: 23.7343, radius_m: 200 };
+		const { body } = await ask("ramps_and_crossings", { ...place, limit: 100 });
+		const away = body.features.map(({ distance_m }) => distance_m);
+		expect(away).toEqual(away.toSorted((a, b) => a - b));
+		expect(Math.max(...away)).toBeLessThanOrEqual(200);
+		const counted = Object.values(body.in_the_area).flatMap((kinds) => Object.values(kinds));
+		expect(counted.reduce((sum, n) => sum + n, 0)).toBe(body.total);
+		expect(body.features.every(({ date }) => date === "2022")).toBe(true);
+		expect(Object.keys(body.sources)).toEqual(["athens-access"]);
+		const lacking = (await ask("ramps_and_crossings", { ...place, feature: "crossing", lacking: true, limit: 100 })).body.features;
+		expect(lacking.length).toBeGreaterThan(0);
+		expect(
+			lacking.every(({ ramps, setting }) => ["none", "one_end"].includes(ramps ?? "") && setting !== "level_or_pedestrian_street"),
+		).toBe(true);
+	});
+
+	it("give the plan's rating in Chania without a date, and call nothing missing that is not drawn", async () => {
+		const chania = (await ask("ramps_and_crossings", { lat: 35.517195, lon: 24.010156, radius_m: 50 })).body;
+		expect(chania.features[0]).toMatchObject({ feature: "ramp", rating: "adequate", source: "chania-ramps" });
+		expect(chania.features.some((one) => "date" in one)).toBe(false);
+		const none = (await ask("ramps_and_crossings", { lat: 38.8985, lon: 22.433 })).body;
+		expect(none.note).toContain("does not mean");
+		expect(none.towns_with_any.toSorted()).toEqual(["agios-nikolaos", "athens", "chania", "elounda"]);
 	});
 
 	it("do not take a town without marks for one with free sidewalks", async () => {

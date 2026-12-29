@@ -5,10 +5,11 @@ import { matching, option, shown as spotShown } from "./bad-streets.ts";
 import type { Metres } from "./geometry.ts";
 import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
 import { visitorOf } from "./limits.ts";
-import type { Marks, Ranking, Stretch, Town, Width } from "./open-data.ts";
+import type { Feature, Marks, Ranking, Stretch, Town, Width } from "./open-data.ts";
 import {
 	readAskIndex,
 	readBox,
+	readFeatures,
 	readIndex,
 	readPlaces,
 	readRankings,
@@ -35,6 +36,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - No source measures clear passage, so never say that a street is accessible or meets the 1.50 m rule. A sidewalk narrower than 1.5 m in total cannot meet it.
 - part "sidewalk_at_obstacles" is the width left beside single obstacles. Under 1.5 m shows a problem, more proves nothing.
 - marks is what a source recorded on a sidewalk beside its width: what is in the way, the guide path for blind people, its condition. Few towns have it. about_marks gives its date, source and limits: pass them on. A side without marks is unknown, never free.
+- ramps_and_crossings has only what a source drew. Where it has none, that is unknown and not a missing ramp. A ramp never shows that a street is accessible.
 - narrowest_streets ranks the streets of one town by one kind of width. Never merge its lists, and never compare places between towns: their classes differ.
 - worst_streets and bad_streets_near_place count recorded widths of today only, never planned ones, and say the same as the pages they link to. Give their limits and links too. A street, place or town that they do not have is not known to be good.
 - This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
@@ -87,6 +89,7 @@ const detailed = (key: string, town: Town) => ({
 	known_km: town.known_km,
 	widths: town.widths.map(({ part, state, kind, stretches }) => `${state} ${part}, ${kind}: ${stretches} stretches`),
 	...(town.marks ? { marks: town.marks } : null),
+	...(town.features ? { ramps_and_crossings: town.features } : null),
 });
 const partsOf = (widths: Town["widths"]) => [...new Set(widths.map(({ part }) => part))];
 
@@ -155,6 +158,34 @@ const ON_A_SIDE = {
 };
 type Marked = keyof typeof ON_A_SIDE;
 const hasMark = ({ marks }: Stretch, wanted: Marked) => Object.values(marks ?? {}).some(ON_A_SIDE[wanted]);
+
+const FEATURES =
+	"No source has all of them, so what is not here is unknown. A field that is left out was not recorded. A ramp does not show that a street is accessible. " +
+	"ramps says whether a crossing has a ramp at both ends, one end or neither. setting level_or_pedestrian_street means that the crossing is level or at a pedestrian street, where the survey asks for no ramp. " +
+	"condition (Athens) and rating (Chania) are the sources' own judgement. Without a date, the source gives none. For OpenStreetMap the date is the last edit.";
+
+/** Recorded as lacking. A blank is unknown, and a level crossing needs no ramp. */
+const lacks = ({ setting, ramps, condition, rating }: Feature) =>
+	(setting !== "level_or_pedestrian_street" && (ramps === "none" || ramps === "one_end")) ||
+	condition === "poor" ||
+	rating === "not_adequate";
+
+/** How many of each kind, and what is recorded of them. */
+function totals(features: Array<Feature>) {
+	const sum: Record<string, Record<string, number>> = {};
+	for (const { feature, setting, ramps, condition, rating } of features) {
+		const level = setting === "level_or_pedestrian_street" ? "level or at a pedestrian street" : undefined;
+		const says =
+			feature === "crossing"
+				? (level ?? (ramps ? `ramps: ${ramps}` : "ramps not recorded"))
+				: feature === "ramp"
+					? (condition ?? rating ?? "condition not recorded")
+					: "drawn";
+		sum[feature] ??= {};
+		sum[feature][says] = (sum[feature][says] ?? 0) + 1;
+	}
+	return sum;
+}
 
 /** What is blank is left out, except an open end of a range. */
 const filled = (record: object) =>
@@ -261,9 +292,9 @@ function buildServer(): McpServer {
 			return answer({
 				whole_dataset,
 				note:
-					"today and planned name the parts of the street with widths on record, and marks what else is recorded of its sidewalks. A town without sidewalk under today has no record of its sidewalks as they are. " +
+					"today and planned name the parts of the street with widths on record, marks what else is recorded of its sidewalks, and drawn what ramps_and_crossings has. A town without sidewalk under today has no record of its sidewalks as they are. " +
 					"Ask again with town for its details, terms and credit, which every other tool gives too, or with details true for those of all towns.",
-				towns: all.map(([key, { name, commercial_use, widths, marks }]) => ({
+				towns: all.map(([key, { name, commercial_use, widths, marks, features }]) => ({
 					town: key,
 					name: name.en,
 					name_el: name.el,
@@ -271,6 +302,7 @@ function buildServer(): McpServer {
 					today: partsOf(widths.filter(({ state, kind }) => state === "existing" && kind !== "estimated")),
 					planned: partsOf(widths.filter(({ state }) => state === "planned")),
 					...(marks ? { marks: marks.map(({ subject }) => subject) } : null),
+					...(features ? { drawn: features.map(({ feature }) => feature) } : null),
 				})),
 			});
 		},
@@ -339,6 +371,53 @@ function buildServer(): McpServer {
 				metres_of_street_in_the_area: lengths(all),
 				...page(wanted.length, offset, shown.length),
 				stretches: shown.map(({ stretch, away }) => ({ ...told(stretch), distance_m: Math.round(away) })),
+			});
+		},
+	);
+
+	server.registerTool(
+		"ramps_and_crossings",
+		{
+			title: "Ramps, crossings and steps around a point",
+			description:
+				"Places to cross, kerb ramps, steps, kerbs and pieces of guide path for blind people within a radius of a point, nearest first, each with its street, date and source, and totals for the whole area. " +
+				"Use it for questions such as which crossings near a school have no ramp. " +
+				"Only Athens (crossings and ramps, 2022), Chania (ramps, no date), Agios Nikolaos and Elounda (mostly OpenStreetMap) have any.",
+			inputSchema: z.object({
+				...point,
+				radius_m: radius,
+				feature: z.enum(["crossing", "ramp", "steps", "kerb", "guide_path"]).optional().describe("Only this kind"),
+				lacking: z
+					.boolean()
+					.default(false)
+					.describe(
+						"Only crossings that the source records without a ramp at one end or both, and ramps in poor condition or rated not adequate",
+					),
+				...paging,
+			}),
+			annotations: readOnly,
+		},
+		async ({ lat, lon, radius_m, feature, lacking: only_lacking, offset, limit }) => {
+			const [{ towns }, there] = await Promise.all([readIndex(), readFeatures(boxAround(lat, lon, radius_m))]);
+			const near = there
+				.map((one) => ({ one, away: distance(flat([[one.lon, one.lat]], { lat, lon })) }))
+				.filter(({ away }) => away <= radius_m)
+				.toSorted((a, b) => a.away - b.away || (a.one.feature_id < b.one.feature_id ? -1 : 1));
+			const wanted = near.filter(({ one }) => (feature === undefined || one.feature === feature) && (!only_lacking || lacks(one)));
+			const shown = wanted.slice(offset, offset + limit);
+			const all = near.map(({ one }) => one);
+			return answer({
+				how_to_read: FEATURES,
+				...(await origin(all, all)),
+				...(all.length
+					? null
+					: {
+							note: "Nothing is drawn here. That is unknown, and does not mean that there is no ramp, crossing or step.",
+							towns_with_any: Object.keys(towns).filter((key) => towns[key].features),
+						}),
+				in_the_area: totals(all),
+				...page(wanted.length, offset, shown.length),
+				features: shown.map(({ one, away }) => ({ ...one, distance_m: Math.round(away) })),
 			});
 		},
 	);
