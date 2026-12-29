@@ -274,7 +274,8 @@
    "sources": {
     "survey": "athens-survey"
    },
-   "marks": {"in_the_way": "athens-marks", "guide_path": "athens-marks", "condition": "athens-marks"}
+   "marks": {"in_the_way": "athens-marks", "guide_path": "athens-marks", "condition": "athens-marks"},
+   "features": {"crossing": "athens-access", "ramp": "athens-access"}
   },
   "sources": {
    "athens-survey": {
@@ -282,6 +283,16 @@
     "method": {
      "en": "Judged from street images of 2022. The sidewalk class is how many people fit side by side, on average along the side of a block. The road figure is the mean from kerb to kerb, nearly always a whole number of metres.",
      "el": "Εκτιμήθηκε από εικόνες δρόμου του 2022. Η κλάση του πεζοδρομίου δείχνει πόσα άτομα χωρούν δίπλα δίπλα, κατά μέσο όρο στην πλευρά του τετραγώνου. Η τιμή του οδοστρώματος είναι ο μέσος όρος από κράσπεδο σε κράσπεδο, σχεδόν πάντα σε ακέραια μέτρα."
+    }
+   },
+   "athens-access": {
+    "title": "Walkable Athens, survey by NTUA for the Municipality of Athens: crossings and ramps",
+    "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων: διαβάσεις και ράμπες",
+    "url": "https://walkable.cityofathens.gr/",
+    "published": "2024-03",
+    "method": {
+     "en": "Judged from street images of 2022. A crossing is any place to cross that the survey drew, with or without a zebra. One that is level with the street or at a pedestrian street needs no ramp by the survey’s legend, and its ramps are mostly blank. The survey’s report says that 41% of the ramps are in good condition, but its own map, followed here, says 59%. What is not here was not recorded, or was built later.",
+     "el": "Εκτιμήθηκε από εικόνες δρόμου του 2022. Διάβαση είναι κάθε σημείο διάσχισης που σχεδίασε η αποτύπωση, με ή χωρίς διαγράμμιση. Μια διάβαση ισόπεδη με τον δρόμο ή σε πεζόδρομο δεν χρειάζεται ράμπα κατά το υπόμνημα της αποτύπωσης, και οι ράμπες της είναι συνήθως κενές. Η έκθεση της αποτύπωσης λέει ότι το 41% των ραμπών είναι σε καλή κατάσταση, αλλά ο δικός της χάρτης, που ακολουθείται εδώ, λέει 59%. Ό,τι λείπει δεν καταγράφηκε ή έγινε αργότερα."
     }
    },
    "athens-marks": {

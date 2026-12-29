@@ -33,6 +33,22 @@ export interface Marks {
 	condition?: "poor" | "fair" | "good" | "works";
 }
 
+/** A ramp, crossing or the like, at a place of its own. What the source does not say is left out. */
+export interface Feature {
+	town: string;
+	feature_id: string;
+	feature: "crossing" | "ramp" | "steps" | "kerb" | "guide_path";
+	streets?: Array<string>;
+	stretch_ids: Array<string>;
+	setting?: string;
+	ramps?: "both_ends" | "one_end" | "none";
+	condition?: string;
+	rating?: string;
+	source: string;
+	lat: number;
+	lon: number;
+}
+
 export interface Stretch {
 	id: string;
 	town: string;
@@ -73,6 +89,7 @@ export interface Town {
 		date: string | null;
 		source: string;
 	}>;
+	features?: Array<{ feature: Feature["feature"]; count: number; date_from: string | null; date_to: string | null; source: string }>;
 	licence: string | null;
 	commercial_use: Allowed;
 	changes_allowed: Allowed;
@@ -320,13 +337,26 @@ export interface Box {
 	east: number;
 }
 
-/** Every stretch whose line may touch the box, once. */
-export async function readBox({ south, west, north, east }: Box): Promise<Array<Stretch>> {
+/** The map squares that a box touches. */
+function squaresOf({ south, west, north, east }: Box): Array<string> {
 	const names: Array<string> = [];
 	for (let x = column(west); x <= column(east); x += 1) {
 		for (let y = row(north); y <= row(south); y += 1) {
 			names.push(`${x}/${y}`);
 		}
 	}
-	return [...new Map((await readTiles(names)).map((stretch) => [stretch.id, stretch])).values()];
+	return names;
+}
+
+/** Every ramp, crossing and the like in the squares of a box, each once. */
+export async function readFeatures(box: Box): Promise<Array<Feature>> {
+	const files = await Promise.all(
+		squaresOf(box).map(async (name) => read<{ features: Array<Feature> }>(`${BASE}features/${ZOOM}/${name}.json`)),
+	);
+	return files.flatMap((file) => file?.features ?? []);
+}
+
+/** Every stretch whose line may touch the box, once. */
+export async function readBox(box: Box): Promise<Array<Stretch>> {
+	return [...new Map((await readTiles(squaresOf(box))).map((stretch) => [stretch.id, stretch])).values()];
 }

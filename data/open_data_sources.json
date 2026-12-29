@@ -66,5 +66,25 @@
    "en": "Middle distance between facing buildings. It includes sidewalks and front yards, so it is an estimate and not a street width.",
    "el": "Μεσαία απόσταση ανάμεσα σε απέναντι κτίρια. Περιλαμβάνει πεζοδρόμια και προκήπια, άρα είναι εκτίμηση και όχι πλάτος δρόμου."
   }
+ },
+ "openstreetmap-access": {
+  "title": "OpenStreetMap, steps, crossings and kerbs",
+  "title_el": "OpenStreetMap, σκαλιά, διαβάσεις και κράσπεδα",
+  "url": "https://www.openstreetmap.org/copyright",
+  "published": null,
+  "method": {
+   "en": "Drawn by volunteers, © OpenStreetMap contributors, under the ODbL. Nobody has mapped them all, so a street without any is unknown. The date is the last edit, not a visit.",
+   "el": "Σχεδιάστηκαν από εθελοντές, © συνεισφέροντες του OpenStreetMap, με άδεια ODbL. Κανείς δεν τα έχει χαρτογραφήσει όλα, άρα ένας δρόμος χωρίς κανένα είναι άγνωστος. Η ημερομηνία είναι η τελευταία επεξεργασία, όχι επίσκεψη."
+  }
+ },
+ "agios-nikolaos-guide-path": {
+  "title": "Guide path for blind people, Municipality of Agios Nikolaos map system",
+  "title_el": "Διαδρομή τυφλών, σύστημα χαρτών του Δήμου Αγίου Νικολάου",
+  "url": "https://gis.dimosagn.gr/",
+  "published": "2019-12-20",
+  "method": {
+   "en": "The lines are the edges of the strip of tiles, as the layer has them. The date is that of the layer. It does not say what condition the strip is in, and nobody checked it on the street for this dataset.",
+   "el": "Οι γραμμές είναι τα άκρα της λωρίδας με τα πλακίδια, όπως τις έχει το επίπεδο. Η ημερομηνία είναι του επιπέδου. Δεν λέει σε τι κατάσταση είναι η λωρίδα, και δεν ελέγχθηκε επιτόπου για αυτά τα δεδομένα."
+  }
  }
 }

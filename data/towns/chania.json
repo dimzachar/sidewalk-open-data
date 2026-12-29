@@ -268,7 +268,8 @@
     "survey": "chania-survey",
     "city_plan": "chania-city-plan"
    },
-   "marks": {"in_the_way": "chania-marks"}
+   "marks": {"in_the_way": "chania-marks"},
+   "features": {"ramp": "chania-ramps"}
   },
   "sources": {
    "chania-survey": {
@@ -283,6 +284,16 @@
     "method": {
      "en": "Whole width of the street in the city plan, as entered in the same layer. It may not be built that way.",
      "el": "Όλο το πλάτος του δρόμου στο σχέδιο πόλης, όπως καταχωρίστηκε στο ίδιο επίπεδο. Μπορεί να μην έχει υλοποιηθεί έτσι."
+    }
+   },
+   "chania-ramps": {
+    "title": "Ramps of the mobility plan, Municipality of Chania",
+    "title_el": "Ράμπες του ΣΒΑΚ, Δήμος Χανίων",
+    "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en",
+    "published": null,
+    "method": {
+     "en": "Lines from the municipality’s layer svak_lin_rampes_amea, CC BY 4.0, mostly round a street corner, so one can stand for more than one ramp. Changed here: doubles were left out, and each was matched to the streets beside it. The rating is the plan’s own. It does not say who made it, when, or what counts as adequate.",
+     "el": "Γραμμές από το επίπεδο svak_lin_rampes_amea του δήμου, CC BY 4.0, συνήθως γύρω από μια γωνία, άρα μία μπορεί να αντιστοιχεί σε περισσότερες ράμπες. Αλλαγές εδώ: παραλείφθηκαν οι διπλές, και καθεμία αντιστοιχίστηκε στους δρόμους δίπλα της. Ο χαρακτηρισμός είναι του ίδιου του ΣΒΑΚ. Δεν λέει ποιος τον έκανε, πότε, ή τι θεωρείται επαρκές."
     }
    },
    "chania-marks": {
