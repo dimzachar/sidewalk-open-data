@@ -45,7 +45,9 @@ NOT_WALKS = {*(
     '131815826-6L 131815826-7L 131815826-8L 131815826-9L 131815826-10L 551500997-1L 333794845-1L 333794845-3L 333794851-0L 333794851-1L '
     '333794851-2L '
     # a flower bed at the kerb, with the sidewalk behind it
-    '20395768-1R 20395768-3R 20395768-5R ').split()}
+    '20395768-1R 20395768-3R 20395768-5R '
+    # a front yard that the rule for the block line misses: walls fence it off, or run through it to the kerb
+    '14886850-9L 14886877-4L 14889986-4L 14890176-2R 202100635-2R 971631862-0R ').split()}
 web_to_m = Transformer.from_crs(3857, 2100, always_xy=True).transform
 
 def tile_of(lon, lat):
