@@ -75,7 +75,7 @@ ear-24799541-8,elliniko-argyroupoli,24799541,Μαρίνου Γερουλάνου
 ear-24799546-0,elliniko-argyroupoli,24799546,Αλεξιουπόλεως,primary,48.8,south,north,2023-11,>2.1,>2.1,,2025-09-19,survey,medium
 ear-24799546-1,elliniko-argyroupoli,24799546,Αλεξιουπόλεως,primary,48.8,south,north,2023-11,>2.1,>2.1,,2025-09-19,survey,medium
 ear-24799546-2,elliniko-argyroupoli,24799546,Αλεξιουπόλεως,primary,48.8,south,north,2023-11,>2.1,>2.1,,2025-09-19,survey,medium
-ear-24817264-14,elliniko-argyroupoli,24817264,Αγιας Βαρβάρας,residential,34.4,west,east,2023-11,>2.1,,,2025-10-14,survey,medium
+ear-24817264-14,elliniko-argyroupoli,24817264,Αγιας Βαρβάρας,residential,34.4,west,east,,,,,2025-10-14,unknown,
 ear-24817268-0,elliniko-argyroupoli,24817268,Θουκυδίδου,tertiary,59.1,west,east,2023-11,none,>2.1,,2026-03-01,survey,medium
 ear-24817268-1,elliniko-argyroupoli,24817268,Θουκυδίδου,tertiary,9.0,west,east,,,,,2026-03-01,unknown,
 ear-24817270-0,elliniko-argyroupoli,24817270,Ειρήνης,residential,46.3,north-west,south-east,2023-11,1.5-2.1,>2.1,,2020-07-23,survey,medium
@@ -113,7 +113,7 @@ ear-24817392-4,elliniko-argyroupoli,24817392,Ομήρου,residential,35.9,north
 ear-24817392-5,elliniko-argyroupoli,24817392,Ομήρου,residential,35.9,north,south,2023-11,1.5-2.1,none,,2022-02-08,survey,medium
 ear-24817392-6,elliniko-argyroupoli,24817392,Ομήρου,residential,35.7,north,south,2023-11,1.5-2.1,1.5-2.1,,2022-02-08,survey,medium
 ear-24817392-7,elliniko-argyroupoli,24817392,Ομήρου,residential,35.7,north,south,2023-11,1.5-2.1,1.5-2.1,,2022-02-08,survey,medium
-ear-24817433-2,elliniko-argyroupoli,24817433,Έβρου,residential,24.6,east,west,2023-11,,<1.5,,2020-06-28,survey,medium
+ear-24817433-2,elliniko-argyroupoli,24817433,Έβρου,residential,24.6,east,west,,,,,2020-06-28,unknown,
 ear-24817441-0,elliniko-argyroupoli,24817441,Μεγάλου Αλεξάνδρου,residential,15.4,west,east,,,,,2020-07-23,unknown,
 ear-24817525-0,elliniko-argyroupoli,24817525,Γεωργίου Παπανδρέου,tertiary,11.7,west,east,,,,,2025-02-03,unknown,
 ear-24817534-10,elliniko-argyroupoli,24817534,Ρούμελης,residential,9.9,north,south,,,,,2019-01-05,unknown,
@@ -122,9 +122,9 @@ ear-24817553-8,elliniko-argyroupoli,24817553,Θερμοπυλών,residential,9.
 ear-24833890-6,elliniko-argyroupoli,24833890,Φειδίου,residential,40.1,south-east,north-west,,,,,2023-02-21,unknown,
 ear-24833890-7,elliniko-argyroupoli,24833890,Φειδίου,residential,40.1,south-east,north-west,2023-11,,<1.5,,2023-02-21,survey,medium
 ear-24833890-8,elliniko-argyroupoli,24833890,Φειδίου,residential,40.1,south-east,north-west,2023-11,,<1.5,,2023-02-21,survey,medium
-ear-28778279-1,elliniko-argyroupoli,28778279,Παρνασσού,residential,19.2,north,south,2023-11,,<1.5,,2021-04-07,survey,medium
-ear-28778281-2,elliniko-argyroupoli,28778281,28ης Οκτωβρίου,residential,49.3,east,west,2023-11,<1.5,,,2019-01-03,survey,medium
-ear-28778281-3,elliniko-argyroupoli,28778281,28ης Οκτωβρίου,residential,38.7,east,west,2023-11,<1.5,,,2019-01-03,survey,medium
+ear-28778279-1,elliniko-argyroupoli,28778279,Παρνασσού,residential,19.2,north,south,,,,,2021-04-07,unknown,
+ear-28778281-2,elliniko-argyroupoli,28778281,28ης Οκτωβρίου,residential,49.3,east,west,,,,,2019-01-03,unknown,
+ear-28778281-3,elliniko-argyroupoli,28778281,28ης Οκτωβρίου,residential,38.7,east,west,,,,,2019-01-03,unknown,
 ear-32107796-0,elliniko-argyroupoli,32107796,Μαρίνου Γερουλάνου,tertiary,33.0,north,south,2023-11,,>2.1,,2025-02-03,survey,medium
 ear-40971758-1,elliniko-argyroupoli,40971758,Αγίας Παρασκευής,tertiary,40.4,east,west,2023-11,<1.5,<1.5,,2023-08-25,survey,medium
 ear-40971758-2,elliniko-argyroupoli,40971758,Αγίας Παρασκευής,tertiary,54.1,east,west,2023-11,<1.5,1.5-2.1,,2023-08-25,survey,medium
@@ -308,7 +308,7 @@ ear-399515826-2,elliniko-argyroupoli,399515826,Φιλικής Εταιρείας
 ear-399515826-3,elliniko-argyroupoli,399515826,Φιλικής Εταιρείας,residential,40.3,south,north,2023-11,>2.1,>2.1,,2020-07-29,survey,medium
 ear-399515826-4,elliniko-argyroupoli,399515826,Φιλικής Εταιρείας,residential,41.2,south,north,2023-11,>2.1,none,,2020-07-29,survey,medium
 ear-399515826-5,elliniko-argyroupoli,399515826,Φιλικής Εταιρείας,residential,41.2,south,north,2023-11,>2.1,,,2020-07-29,survey,medium
-ear-399515826-6,elliniko-argyroupoli,399515826,Φιλικής Εταιρείας,residential,27.9,south,north,2023-11,1.5-2.1,1.5-2.1,,2020-07-29,survey,medium
+ear-399515826-6,elliniko-argyroupoli,399515826,Φιλικής Εταιρείας,residential,27.9,south,north,,,,,2020-07-29,unknown,
 ear-399515829-0,elliniko-argyroupoli,399515829,Κύπρου,secondary,56.8,west,east,2023-11,,1.5-2.1,,2025-02-03,survey,medium
 ear-399515829-1,elliniko-argyroupoli,399515829,Κύπρου,secondary,56.8,west,east,2023-11,,1.5-2.1,,2025-02-03,survey,medium
 ear-418364299-0,elliniko-argyroupoli,418364299,Ιπποκράτους,residential,47.9,north-west,south-east,2023-11,<1.5,1.5-2.1,,2024-06-12,survey,medium
@@ -328,7 +328,7 @@ ear-439401973-0,elliniko-argyroupoli,439401973,Αλεξιουπόλεως,primar
 ear-439401973-1,elliniko-argyroupoli,439401973,Αλεξιουπόλεως,primary,54.1,south,north,2023-11,>2.1,>2.1,,2025-09-19,survey,medium
 ear-439401973-2,elliniko-argyroupoli,439401973,Αλεξιουπόλεως,primary,54.1,south,north,2023-11,>2.1,>2.1,,2025-09-19,survey,medium
 ear-439401976-0,elliniko-argyroupoli,439401976,Αργυρουπόλεως,primary,7.3,east,west,,,,,2025-09-19,unknown,
-ear-439437352-0,elliniko-argyroupoli,439437352,Αμαζόνων,residential,33.5,east,west,2023-11,none,,,2019-01-08,survey,medium
+ear-439437352-0,elliniko-argyroupoli,439437352,Αμαζόνων,residential,33.5,east,west,,,,,2019-01-08,unknown,
 ear-439437359-0,elliniko-argyroupoli,439437359,Χρύσανθου Τραπεζούντος,residential,7.4,west,east,,,,,2018-11-06,unknown,
 ear-440479288-0,elliniko-argyroupoli,440479288,Κύπρου,secondary,47.0,south-west,north-east,2023-11,,1.5-2.1,,2025-02-03,survey,medium
 ear-440479288-1,elliniko-argyroupoli,440479288,Κύπρου,secondary,47.0,south-west,north-east,2023-11,,1.5-2.1,,2025-02-03,survey,medium
@@ -339,7 +339,7 @@ ear-449892654-0,elliniko-argyroupoli,449892654,Κορίνθου,residential,35.9
 ear-449892654-1,elliniko-argyroupoli,449892654,Κορίνθου,residential,35.9,north,south,2023-11,1.5-2.1,1.5-2.1,,2020-07-08,survey,medium
 ear-449892654-2,elliniko-argyroupoli,449892654,Κορίνθου,residential,36.7,north,south,2023-11,1.5-2.1,1.5-2.1,,2020-07-08,survey,medium
 ear-449892654-3,elliniko-argyroupoli,449892654,Κορίνθου,residential,36.7,north,south,2023-11,1.5-2.1,,,2020-07-08,survey,medium
-ear-452730276-17,elliniko-argyroupoli,452730276,Παράδρομος Λεωφόρου Βουλιαγμένης,tertiary,36.4,north-west,south-east,2023-11,none,,,2025-01-27,survey,medium
+ear-452730276-17,elliniko-argyroupoli,452730276,Παράδρομος Λεωφόρου Βουλιαγμένης,tertiary,36.4,north-west,south-east,,,,,2025-01-27,unknown,
 ear-463652980-0,elliniko-argyroupoli,463652980,Κρήτης,tertiary,7.9,north-west,south-east,,,,,2025-02-03,unknown,
 ear-463652981-0,elliniko-argyroupoli,463652981,Ανεξαρτησίας,secondary,36.6,south,north,2023-11,,>2.1,,2025-02-03,survey,medium
 ear-463652982-0,elliniko-argyroupoli,463652982,Ανεξαρτησίας,secondary,21.6,north,south,2023-11,,>2.1,,2025-02-03,survey,medium
@@ -349,7 +349,7 @@ ear-463652984-0,elliniko-argyroupoli,463652984,Ανεξαρτησίας,secondar
 ear-463652984-1,elliniko-argyroupoli,463652984,Ανεξαρτησίας,secondary,31.2,north,south,2023-11,,<1.5,,2025-02-03,survey,medium
 ear-463652985-0,elliniko-argyroupoli,463652985,Κύπρου,secondary,7.6,east,west,,,,,2025-02-03,unknown,
 ear-463652986-0,elliniko-argyroupoli,463652986,Κύπρου,secondary,13.1,south-west,north-east,,,,,2025-02-03,unknown,
-ear-485510104-2,elliniko-argyroupoli,485510104,28ης Οκτωβρίου,residential,48.8,north,south,2023-11,>2.1,,,2020-07-23,survey,medium
+ear-485510104-2,elliniko-argyroupoli,485510104,28ης Οκτωβρίου,residential,48.8,north,south,,,,,2020-07-23,unknown,
 ear-485510105-0,elliniko-argyroupoli,485510105,Ειρήνης,residential,41.3,north-west,south-east,2023-11,,>2.1,,2019-01-06,survey,medium
 ear-485510105-1,elliniko-argyroupoli,485510105,Ειρήνης,residential,41.3,north-west,south-east,2023-11,<1.5,>2.1,,2019-01-06,survey,medium
 ear-485510105-2,elliniko-argyroupoli,485510105,Ειρήνης,residential,41.3,north-west,south-east,2023-11,<1.5,>2.1,,2019-01-06,survey,medium
@@ -357,7 +357,7 @@ ear-485510105-3,elliniko-argyroupoli,485510105,Ειρήνης,residential,57.6,n
 ear-485510105-4,elliniko-argyroupoli,485510105,Ειρήνης,residential,56.8,north-west,south-east,2023-11,1.5-2.1,<1.5,,2019-01-06,survey,medium
 ear-485510105-5,elliniko-argyroupoli,485510105,Ειρήνης,residential,38.4,north-west,south-east,2023-11,1.5-2.1,>2.1,,2019-01-06,survey,medium
 ear-485510105-6,elliniko-argyroupoli,485510105,Ειρήνης,residential,38.4,north-west,south-east,2023-11,1.5-2.1,>2.1,,2019-01-06,survey,medium
-ear-485510107-0,elliniko-argyroupoli,485510107,Γράμμου,residential,12.1,south,north,2023-11,none,none,,2020-06-28,survey,medium
+ear-485510107-0,elliniko-argyroupoli,485510107,Γράμμου,residential,12.1,south,north,,,,,2020-06-28,unknown,
 ear-485510108-0,elliniko-argyroupoli,485510108,Γράμμου,residential,9.1,south,north,,,,,2019-01-08,unknown,
 ear-485510110-0,elliniko-argyroupoli,485510110,Μπιζανίου,residential,5.4,west,east,,,,,2020-07-23,unknown,
 ear-485587591-0,elliniko-argyroupoli,485587591,Κύπρου,secondary,56.7,south-west,north-east,2023-11,,>2.1,,2025-02-03,survey,medium
@@ -368,7 +368,7 @@ ear-485587591-4,elliniko-argyroupoli,485587591,Κύπρου,secondary,43.1,south
 ear-485587600-0,elliniko-argyroupoli,485587600,Κύπρου,secondary,52.7,north-east,south-west,2023-11,,>2.1,,2025-02-03,survey,medium
 ear-485587600-1,elliniko-argyroupoli,485587600,Κύπρου,secondary,52.7,north-east,south-west,2023-11,,>2.1,,2025-02-03,survey,medium
 ear-485587600-2,elliniko-argyroupoli,485587600,Κύπρου,secondary,58.5,north-east,south-west,2023-11,,<1.5,,2025-02-03,survey,medium
-ear-485587600-3,elliniko-argyroupoli,485587600,Κύπρου,secondary,58.5,north-east,south-west,2023-11,,>2.1,,2025-02-03,survey,medium
+ear-485587600-3,elliniko-argyroupoli,485587600,Κύπρου,secondary,58.5,north-east,south-west,,,,,2025-02-03,unknown,
 ear-485587602-0,elliniko-argyroupoli,485587602,Κύπρου,secondary,47.9,north-east,south-west,2023-11,,>2.1,,2025-02-03,survey,medium
 ear-485587602-1,elliniko-argyroupoli,485587602,Κύπρου,secondary,47.9,north-east,south-west,2023-11,,>2.1,,2025-02-03,survey,medium
 ear-485587602-2,elliniko-argyroupoli,485587602,Κύπρου,secondary,47.9,north-east,south-west,2023-11,,>2.1,,2025-02-03,survey,medium
@@ -412,7 +412,7 @@ ear-597839956-7,elliniko-argyroupoli,597839956,Ελευθερίου Βενιζέ
 ear-632306173-0,elliniko-argyroupoli,632306173,Ομήρου,residential,42.1,north,south,2023-11,>2.1,none,,2019-01-07,survey,medium
 ear-632306173-1,elliniko-argyroupoli,632306173,Ομήρου,residential,42.1,north,south,2023-11,>2.1,none,,2019-01-07,survey,medium
 ear-637506700-0,elliniko-argyroupoli,637506700,,residential,38.9,south-west,north-east,,,,,2019-01-08,unknown,
-ear-637506700-1,elliniko-argyroupoli,637506700,,residential,38.9,south-west,north-east,2023-11,,<1.5,,2019-01-08,survey,medium
+ear-637506700-1,elliniko-argyroupoli,637506700,,residential,38.9,south-west,north-east,,,,,2019-01-08,unknown,
 ear-637515910-0,elliniko-argyroupoli,637515910,Αλεξιουπόλεως,primary,58.7,south,north,2023-11,>2.1,>2.1,,2025-09-19,survey,medium
 ear-637515910-1,elliniko-argyroupoli,637515910,Αλεξιουπόλεως,primary,58.7,south,north,2023-11,>2.1,>2.1,,2025-09-19,survey,medium
 ear-660244633-0,elliniko-argyroupoli,660244633,Ανεξαρτησίας,secondary,30.9,south,north,2023-11,,<1.5,,2025-02-03,survey,medium
@@ -504,12 +504,12 @@ ear-865619854-1,elliniko-argyroupoli,865619854,Κύπρου,secondary,56.1,north
 ear-865622732-0,elliniko-argyroupoli,865622732,Κύπρου,secondary,57.6,north-east,south-west,2023-11,,<1.5,,2025-02-03,survey,medium
 ear-865622732-1,elliniko-argyroupoli,865622732,Κύπρου,secondary,57.6,north-east,south-west,2023-11,,<1.5,,2025-02-03,survey,medium
 ear-925345600-0,elliniko-argyroupoli,925345600,,tertiary,11.1,north,south,,,,,2021-04-02,unknown,
-ear-969909608-0,elliniko-argyroupoli,969909608,Βουλιαγμένης,primary,34.4,west,east,2023-11,,<1.5,,2025-07-10,survey,medium
+ear-969909608-0,elliniko-argyroupoli,969909608,Βουλιαγμένης,primary,34.4,west,east,,,,,2025-07-10,unknown,
 ear-969909609-0,elliniko-argyroupoli,969909609,Αλίμου,secondary,50.9,south-east,north-west,2023-11,,none,,2026-03-06,survey,medium
 ear-969909609-1,elliniko-argyroupoli,969909609,Αλίμου,secondary,50.9,south-east,north-west,2023-11,,>2.1,,2026-03-06,survey,medium
 ear-1029374461-0,elliniko-argyroupoli,1029374461,Μικράς Ασίας,residential,55.9,south-west,north-east,2023-11,<1.5,none,,2022-02-08,survey,medium
 ear-1029374461-1,elliniko-argyroupoli,1029374461,Μικράς Ασίας,residential,46.4,south-west,north-east,2023-11,1.5-2.1,none,,2022-02-08,survey,medium
-ear-1029374462-0,elliniko-argyroupoli,1029374462,Αβέρωφ,residential,16.9,north-west,south-east,2023-11,,1.5-2.1,,2022-02-08,survey,medium
+ear-1029374462-0,elliniko-argyroupoli,1029374462,Αβέρωφ,residential,16.9,north-west,south-east,,,,,2022-02-08,unknown,
 ear-1029374464-0,elliniko-argyroupoli,1029374464,Κρώμνης,residential,54.8,east,west,2023-11,,<1.5,,2023-03-22,survey,medium
 ear-1029374464-1,elliniko-argyroupoli,1029374464,Κρώμνης,residential,54.8,east,west,2023-11,1.5-2.1,<1.5,,2023-03-22,survey,medium
 ear-1148341009-0,elliniko-argyroupoli,1148341009,Κύπρου,secondary,21.8,east,west,2023-11,,<1.5,,2025-02-03,survey,medium
@@ -538,7 +538,7 @@ ear-1311765689-4,elliniko-argyroupoli,1311765689,Γεωργίου Παπανδρ
 ear-1311765689-5,elliniko-argyroupoli,1311765689,Γεωργίου Παπανδρέου,secondary,30.1,west,east,2023-11,,>2.1,,2025-02-03,survey,medium
 ear-1311765689-6,elliniko-argyroupoli,1311765689,Γεωργίου Παπανδρέου,secondary,35.6,west,east,2023-11,,>2.1,,2025-02-03,survey,medium
 ear-1311765689-7,elliniko-argyroupoli,1311765689,Γεωργίου Παπανδρέου,secondary,35.6,west,east,2023-11,,>2.1,,2025-02-03,survey,medium
-ear-1328583349-0,elliniko-argyroupoli,1328583349,Ελευθερίου Βενιζέλου,tertiary,34.0,south-east,north-west,2023-11,,>2.1,,2024-10-27,survey,medium
+ear-1328583349-0,elliniko-argyroupoli,1328583349,Ελευθερίου Βενιζέλου,tertiary,34.0,south-east,north-west,,,,,2024-10-27,unknown,
 ear-1339036435-0,elliniko-argyroupoli,1339036435,Πόντου,residential,7.0,north,south,,,,,2024-11-30,unknown,
 ear-1354774513-0,elliniko-argyroupoli,1354774513,Μαρίνου Γερουλάνου,tertiary,32.6,south-west,north-east,2023-11,,1.5-2.1,,2025-01-27,survey,medium
 ear-1354774513-1,elliniko-argyroupoli,1354774513,Μαρίνου Γερουλάνου,tertiary,32.6,west,east,2023-11,>2.1,1.5-2.1,,2025-01-27,survey,medium

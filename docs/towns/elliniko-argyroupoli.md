@@ -2,8 +2,9 @@
 
 `python scripts/build_picture_towns.py <cache_dir> data elliniko-argyroupoli` reads the map on page 42 of the municipality's [accessibility plan](https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf) (network of proposed routes, file of November 2023). It lays the picture on today's OpenStreetMap streets and reads the colour on each side of a street every 3 m. A class is kept when at least half of the places show one and 70% of those agree. Everything else is blank. **It covers only the streets chosen for the accessible route.**
 
-- `survey_sidewalk_*_class_m`: `none`, `<1.5`, `1.5-2.1` or `>2.1`. 33.7 of 44.4 km of street sides have one. There are no road widths.
-- The plan says that 67% of these sidewalks are over 1.50 m wide. The lengths read here give 67.3%.
+- `survey_sidewalk_*_class_m`: `none`, `<1.5`, `1.5-2.1` or `>2.1`. 33.1 of 44.4 km of street sides have one. There are no road widths.
+- The plan says that 67% of these sidewalks are over 1.50 m wide. The lengths read here give 67.7%.
+- **The map compared by eye**, 29 December 2026: all 476 published stretches were looked at beside their class, and 132 again pixel by pixel. 17 sides (0.5 km) had the colour of another street, mostly at junctions, and were taken out, in `UNCLEAR` in `scripts/build_picture_towns.py`.
 - On test maps with made-up classes, 99.9% of the readings were right. Those maps are cleaner than the real one, so take that as a best case.
 - Streets shorter than 12 m are left blank, because a junction covers most of them. The inset at the bottom left of the map is not read.
 
