@@ -1056,9 +1056,6 @@
  "confidence.low": {
   "en": "low",
   "el": "χαμηλή"},
- "confidence.none": {
-  "en": "none",
-  "el": "καμία"},
  "report": {
   "en": "Report a wrong width",
   "el": "Αναφορά λάθους πλάτους"},
