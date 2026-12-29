@@ -12,7 +12,7 @@ const Problems = (() => {
     const box = document.getElementById('problems'), msg = document.getElementById('problems-msg'), counts = new Map();
     const folds = () => [...box.querySelectorAll('details.find')];
     const group = document.getElementById('g-problems');
-    let turn = 0;
+    let turn = 0, tops = new Map();
 
     function draw(e) {
       const n = counts.get(e);
@@ -40,11 +40,21 @@ const Problems = (() => {
       draw(e);
       if (!e.open || !e.dataset.view) return;
       msg.textContent = '';
+      // The list goes to its place at once, because it can be there and in use before the data of its view has come. Moving it only then would take it away under a finger
+      if (document.getElementById(`m-${e.dataset.view}`)?.ariaPressed !== 'true') Folds.bring(e, true);
+      let own = false; const touch = () => { own = true; }, touches = ['pointerdown', 'wheel', 'keydown'];
+      touches.forEach(n => addEventListener(n, touch, true));
       const shown = await view(e.dataset.view);
+      touches.forEach(n => removeEventListener(n, touch, true));
       if (shown === false) { e.open = false; msg.textContent = T('not_loaded'); }
-      else if (shown && e.open) e.scrollIntoView({ block: 'start' }); // what is above the list has changed its height
+      else if (shown && e.open) { // what is above the list has changed its height. One that the visitor uses by now stays where it was, also in a browser that does not see to that itself
+        if (own) e.style.scrollMarginTop = `${tops.get(e)}px`;
+        e.scrollIntoView({ block: 'start' }); e.style.scrollMarginTop = '';
+      }
     }, true);
     return {
+      /** The data of a view has come and the page is about to change for it: remembers where the open lists are. */
+      before() { tops = new Map(folds().filter(e => e.open).map(e => [e, e.getBoundingClientRect().top])); },
       /** Another view is on the map. chosen: the visitor asked for the view itself, not for a list. */
       view(name, chosen) {
         msg.textContent = '';
