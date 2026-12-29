@@ -120,6 +120,11 @@ const Report = (() => {
   function inWay({ T, area, rows }, on) {
     const exact = self.Spots?.street(on, rows).all || [];
     if (exact.length) return T('council.spots', { all: exact.sort((a, b) => a.long - b.long || b.n - a.n || (a.kind < b.kind ? -1 : 1)).map(x => Spots.name(x, area, T)).join(', ') });
+    if (TOWNS[area].views.includes('obstacles')) { // the width left at the narrowest obstacle, once for each side of a block
+      const left = new Map(); for (const p of on) for (const d of ['left', 'right']) if (Fit.atObstacle(p, d) != null) left.set(`${p[`survey_block_${d}`]}|${p[`${d}_side_is`]}`, [Fit.atObstacle(p, d), Fit.cramped(p, d)]);
+      const v = [...left.values()], none = v.filter(x => !x[0]).length, little = v.filter(x => x[0] && x[1]).length;
+      return none + little ? T('council.left', { all: v.length, found: [none && T('council.left_none', { n: none }), little && T('council.left_little', { n: little })].filter(Boolean).join(', ') }) : '';
+    }
     const kinds = {}; let m = 0;
     for (const p of on) for (const d of ['left', 'right']) {
       const found = p[`survey_obstacles_${d}`]; if (!found || found === 'none') continue;
@@ -151,7 +156,7 @@ const Report = (() => {
         + table([['', 'i'], [T('council.street')], [T('council.why')], [T('council.points'), 'n']], top.map((x, i) => {
           const [what, near] = t.because(x, new Set()), way = inWay(t, x.r);
           return [i + 1, `<b>${spell(x.n)}</b>`, `${upper(what)}.${near ? ` ${upper(near)}.` : ''}<br><span class="s">${T('rank.judged', { n: Math.round(x.l), all: Math.round(x.all) })}</span>${way && ` <span class="s hinder">${way}</span>`}`, num(x.s, 1)];
-        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${self.Spots ? T('council.spots_note') : poor(t, top.flatMap(x => x.r)) + T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + (slopes && `<p class="s slopes">${slopes}</p>`) + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
+        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${t.sees('obstacles') ? T('council.left_note', { year: TOWNS[t.area].surveyed }) : self.Spots ? T('council.spots_note') : poor(t, top.flatMap(x => x.r)) + T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + (slopes && `<p class="s slopes">${slopes}</p>`) + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
     };
   }
 
