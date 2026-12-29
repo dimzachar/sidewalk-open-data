@@ -106,8 +106,11 @@ const Report = (() => {
   const more = ({ T }, n, all, page) => (all > n ? `<p class="s">${T(page ? 'council.more_page' : 'council.more', { n, all, page })}</p>` : '');
   const upper = text => text[0].toUpperCase() + text.slice(1);
 
-  /** What the survey marks in a wheelchair's way on the judged stretches of a street: the metres, each side by itself, and the two kinds with the most metres and how many more there are, as on the card. It adds no points. */
-  function inWay({ T, area }, on) {
+  /** What the survey marks in a wheelchair's way on the judged stretches of a street: the metres, each side by itself, and the two kinds with the most metres and how many more there are, as on the card. It adds no points.
+      Where the source marks exact places (spots.js), all kinds: the places first and then the lengths, the most first, as named() in scripts/in_the_way.py has them. */
+  function inWay({ T, area, rows }, on) {
+    const exact = self.Spots?.street(on, rows).all || [];
+    if (exact.length) return T('council.spots', { all: exact.sort((a, b) => a.long - b.long || b.n - a.n || (a.kind < b.kind ? -1 : 1)).map(x => Spots.name(x, area, T)).join(', ') });
     const kinds = {}; let m = 0;
     for (const p of on) for (const d of ['left', 'right']) {
       const found = p[`survey_obstacles_${d}`]; if (!found || found === 'none') continue;
@@ -127,7 +130,7 @@ const Report = (() => {
         + table([['', 'i'], [T('council.street')], [T('council.why')], [T('council.points'), 'n']], top.map((x, i) => {
           const [what, near] = t.because(x, new Set()), way = inWay(t, x.r);
           return [i + 1, `<b>${spell(x.n)}</b>`, `${upper(what)}.${near ? ` ${upper(near)}.` : ''}<br><span class="s">${T('rank.judged', { n: Math.round(x.l), all: Math.round(x.all) })}</span>${way && ` <span class="s hinder">${way}</span>`}`, num(x.s, 1)];
-        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
+        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${self.Spots ? T('council.spots_note') : T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
     };
   }
 

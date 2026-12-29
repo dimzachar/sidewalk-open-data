@@ -1,9 +1,9 @@
 """What a survey marks as hindering a wheelchair on each side of a block, for the texts that people hand to a municipality: the page of one school, hospital or stop (build_school.py) and
-the question for the council (build_question.py). Athens has it in survey_obstacles_left and survey_obstacles_right, for whole sides of blocks, and Chania in survey_marks_left and
+the question for the council and the list of the worst streets (build_question.py, build_worst.py). Athens has it in survey_obstacles_left and survey_obstacles_right, for whole sides of blocks, and Chania in survey_marks_left and
 survey_marks_right, at exact places: see "In a wheelchair's way" in README.md.
 
 For Athens it is counted as on the card and in the letter about a street: each side by itself, and always the whole side of a block, because the survey does not say where along it the point is, or what
-width is left. In Chania only what lies near the school, hospital or stop is counted (spots, near). Neither ever changes which streets a list has. A town without such columns has no marks, and its texts say nothing about it.
+width is left. In Chania only what lies near the school, hospital or stop is counted (spots, near), and for a list of streets what lies on the stretches that it counts (exact). Neither ever changes which streets a list has. A town without such columns has no marks, and its texts say nothing about it.
 
 The same two facts that the letter about a street adds are here for the letters about a school, a hospital and a stop, counted by whole sides of blocks too: the guide path for blind people
 (guides, with the rule of site/fit.js itself), and the condition of the sidewalks (conditions).
@@ -52,6 +52,18 @@ def total(found, sides):
     for m, some in here:
         for k in some: kinds[k] += m
     return round(sum(m for m, _ in here)), sorted(kinds, key=lambda k: (-kinds[k], k))
+
+def exact(data, t):
+    """{(id of a stretch, its side): {kind: how many places, or how many metres where the kind is a length}} of a town whose source marks exact places, as Spots.street() in site/spots.js counts them."""
+    amount = lambda at: sum(int(b) - int(a) for a, b in (x.split('-') for x in at.split('|'))) if '-' in at else len(at.split('|'))
+    return {(p['id'], side): {kind: amount(at) for kind, at in (k.split(':') for k in v.split(';'))} for p in stretches(data, t) for side in SIDES if (v := p.get(f'survey_marks_{side}'))}
+
+def named(found, sides, texts, lang, town):
+    """What exact() found on some sides, in words: the places first and then the lengths, the most first, as the report of the town has them (inWay in site/report.js). Nothing where nothing is marked."""
+    n = Counter()
+    for s in set(sides): n.update(found.get(s, {}))
+    place = lambda k: f'way.{k}.one.{town}' in texts      # a length has no text for one
+    return ', '.join(texts[f'way.{k}.one.{town}' if n[k] == 1 and place(k) else f'way.{k}.{town}'][lang].replace('{n}', str(n[k])) for k in sorted(n, key=lambda k: (not place(k), -n[k], k)))
 
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 
