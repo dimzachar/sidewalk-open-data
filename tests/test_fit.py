@@ -23,11 +23,19 @@ def side(p, d):
     o = p.get(f'survey_at_obstacles_{d}_m')
     return w if o is None or o >= w[1] else (min(w[0], o), o)
 
+def gone(p, d):
+    """No sidewalk. The widest point decides: one of 0 to 1.5 m is missing only in places."""
+    if p.get(f'survey_sidewalk_{d}_class_m'): return p[f'survey_sidewalk_{d}_class_m'] == 'none'
+    return not any(p.get(k) for k in (f'survey_sidewalk_{d}_max_m', f'survey_sidewalk_{d}_min_m', f'outline_sidewalk_{d}_width_m', f'basemap_sidewalk_{d}_m'))
+
 def verdict(p):
     if p.get('survey_sidewalk_narrower_m') is not None: s = [(p[k], p[k]) for k in ('survey_sidewalk_narrower_m', 'survey_sidewalk_wider_m')]
     else: s = [side(p, 'left'), side(p, 'right')]
     if not any(s): return None
-    if all(w and w[1] == 0 for w in s): return 'none'
+    if p.get('survey_sidewalk_narrower_m') is None:
+        state = sorted('missing' if w and gone(p, d) else 'blocked' if w and p.get(f'survey_at_obstacles_{d}_m') == 0 else 'other' for w, d in zip(s, ('left', 'right')))
+        if state == ['missing', 'missing']: return 'none'
+        if state in (['blocked', 'blocked'], ['blocked', 'missing']): return 'blocked' if state[1] == 'blocked' else 'blocked_one'
     if any(w and w[0] >= NEED for w in s): return 'fits'
     return 'narrow' if all(w and (w[1] < NEED or w[0] < w[1] == NEED) for w in s) else 'unknown'
 
@@ -39,7 +47,7 @@ def test_the_card_judges_every_stretch_as_the_dataset_says(visit):
         data = rows(name); keep = [{k: v for k, v in p.items() if 'sidewalk' in k or 'obstacles' in k} for p in data]
         found = page.evaluate('([rows, need]) => rows.map(p => Fit.card(p, need))', [keep, NEED]); assert found == [verdict(p) for p in data], name
         seen |= set(found)
-    assert seen == {None, 'none', 'narrow', 'fits', 'unknown'}
+    assert seen == {None, 'none', 'blocked', 'blocked_one', 'narrow', 'fits', 'unknown'}
 
 @pytest.mark.parametrize('town, wanted', [('chania', 'fits'), ('chania', 'unknown'), ('rafina', 'none'), ('chania', 'narrow')])
 def test_the_answer_comes_before_the_widths_and_says_what_it_leaves_out(visit, town, wanted):
@@ -47,6 +55,19 @@ def test_the_answer_comes_before_the_widths_and_says_what_it_leaves_out(visit, t
     stretch(page, town, lambda p: p['street_name'] and verdict(p) == wanted and p.get('road_class') not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street') and not p.get('survey_steps'))
     said = page.inner_html('#fits'); assert said.startswith(TEXT[f'fit.{wanted}']['el'])
     assert ('δεν υπολογίζονται' in said) == (wanted != 'none') and page.locator('#fits').bounding_box()['y'] < page.locator('#card .t').first.bounding_box()['y'] and not page.problems
+
+def test_a_sidewalk_that_an_obstacle_blocks_is_never_called_missing(visit):
+    """Dafniou in Piraeus has 0.7 m on each side and nothing left at the narrowest obstacle. The card once said that it had no sidewalk."""
+    found = {}
+    for p in rows('piraeus'): found.setdefault(verdict(p), []).append(p)
+    there = lambda p, d: (p[f'survey_sidewalk_{d}_max_m'] or 0) > 0
+    assert 'pir-70' in {p['id'] for p in found['blocked']} and all(there(p, 'left') and there(p, 'right') for p in found['blocked']) and all(there(p, 'left') != there(p, 'right') for p in found['blocked_one'])
+    for lang, locale in (('en', 'en-GB'), ('el', 'el-GR')):
+        page = visit(town='piraeus', locale=locale); ready(page, False)
+        for wanted in ('blocked', 'blocked_one'):
+            stretch(page, 'piraeus', lambda p: verdict(p) == wanted)
+            assert page.inner_html('#fits') == f"{TEXT[f'fit.{wanted}'][lang]} {TEXT['fit.note_blocked'][lang]}"
+        assert not page.problems
 
 def test_a_town_with_planned_widths_only_judges_no_sidewalk(visit):
     page = ready(visit(town='heraklion'), False); press(page)
