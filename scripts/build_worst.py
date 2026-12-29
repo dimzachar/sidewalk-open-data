@@ -246,7 +246,7 @@ def build(data, page, out, preview):
         with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: told = json.load(f)
         for lang in B.LANGS: told[lang]['worst'] = f'worst/{town}'
         rated, sides = in_the_way.rated(data, t), [e for x in found[:FIRST] for e in x['sides']]; marked = in_the_way.total(in_the_way.told(marks, rated), sides); poor = in_the_way.poor(rated, sides); slopes = in_the_way.ramps_on(in_the_way.ramps(data, t), [i for x in found[:FIRST] for i, _ in x['sides']])
-        build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto, marked, year, in_the_way.named(exact, [e for x in found[:FIRST] for e in x['sides']], texts, lang, town), slopes, poor, t.get('finding')) for lang in B.LANGS})
+        build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto, marked, year, in_the_way.named(exact, [e for x in found[:FIRST] for e in x['sides']], texts, lang, town), slopes, poor, t.get('finding'), in_the_way.parked_on(in_the_way.parked(data, t), sides)) for lang in B.LANGS})
         with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
     for town in there:      # each list leads to the others, because /compare does not rank all of these towns
         with open(f'{out}/worst/{town}.html', encoding='utf8') as f: whole = f.read()

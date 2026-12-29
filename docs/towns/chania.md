@@ -59,6 +59,7 @@ The road widths of 7 m and more do not match to the kilometre, so the layer may 
   - A count is of the whole side of a block. Every stretch along it has the number, and `survey_parked_block_left` and `_right` (the source's line) say which numbers are the same count, so that a sum has each once. Every line lies beside a street of the same name. The open dataset gives it the same way, with a `count_id`.
   - Blank is not zero: the plan has no vehicle there, or did not count there.
   - It is on the card, and in the letters about a street, a school, a hospital and a bus stop, which ask whether vehicles still park there and what will be done to stop it. It changes no colour, list, order, grade or route.
+  - The question for the council adds up the counts on the stretches of its five streets, and asks what will be done. The report of the town gives all 150 with the three streets that have the most, because the streets of its own table have none on the parts that it judges.
   - Not used: vehicles at the kerb (most stood where parking is forbidden or the road is too narrow, and the layer does not say which) and double parked. `par_mixan` is in no table of the report, so its meaning is unknown.
 - `road_class` is a reading of the layer's class numbers, by what OpenStreetMap calls most of the same streets.
 

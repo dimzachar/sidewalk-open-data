@@ -7,7 +7,7 @@ wider sidewalks has a question about that instead, from scripts/build_promised.p
 
 It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
 and it claims neither costs nor room for a wider sidewalk.
-Where the survey marks what hinders a wheelchair (in_the_way.py), it says for how many metres of the sidewalks of those same stretches, and what. Where a source marks exact places instead, it says how many of each kind. Neither ever changes which streets are there.
+Where the survey marks what hinders a wheelchair (in_the_way.py), it says for how many metres of the sidewalks of those same stretches, and what. Where a source marks exact places instead, it says how many of each kind. Where a source counted the vehicles parked illegally on the sidewalks, it says how many, each count once. None of this ever changes which streets are there.
 Where a source records ramps, it says how many places to cross those stretches lack one and how many ramps there are in poor condition, or how many ramps beside them are rated not adequate, counted as in the letters.
 """
 import json, re
@@ -22,20 +22,22 @@ def words(texts, lang, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[
 
 def finding(own, lang, why=True): return ' '.join([own[lang], *([own['why'][lang]] if why and 'why' in own else [])])
 
-def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=(), own=None):
+def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=(), own=None, parked=0):
     """told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language.
     marked: the metres of the sides of these stretches with something in a wheelchair's way, and what it is. year: that of the survey.
     poor: [metres of those sides in poor condition, all with a rating], or nothing. It stands in the same paragraph, and marked then has no serious damage on those sides (told in in_the_way.py).
     spots: what a source marks there at exact places, in words of this language. Its address then stands with the sources.
     own: what the municipality's own plan says of its sidewalks (finding in data/towns/<town>.json), under the headline, with why the two differ. Its address then stands with the sources.
+    parked: how many vehicles the source counted illegally on those sidewalks (parked_on in in_the_way.py). They stand with the marks, and the question then asks what will be done about it.
     ramps: what the source records of the ramps there (ramps_on in in_the_way.py), or None."""
     W = lambda key, **v: words(texts, lang, key, **v); numbered = lambda lines: [f'{n}. {line}' for n, line in enumerate(lines, 1)]
     rated = f'ramps.source.{town}' in texts; bad, every = in_the_way.ramps_told(ramps or {}, 'rated'); said = in_the_way.ramps_said(ramps or {}, texts, lang)
     named = lambda kinds: ', '.join([texts[f'way.{k}.{town}'][lang] for k in kinds[:MOST]] + ([texts['school.marked_more'][lang].replace('{n}', str(len(kinds) - MOST))] if len(kinds) > MOST else []))
     state = [*([W('poor', year=year, n=poor[0], all=poor[1])] if poor else []), *([W('marked_also' if poor else 'marked', year=year, n=marked[0], kinds=named(marked[1]))] if marked[0] else [])]
     slopes = W('ramps_rated', year=year, bad=bad, all=every) if bad else W('ramps', year=year, all=said) if said else ''
-    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([slopes] if slopes else []),
-            '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('ramps_source', source=texts[f'ramps.source.{town}'][lang])] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
+    there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
+    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
+            '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source=texts[f'ramps.source.{town}'][lang])] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def save(out, town, found):
     with open(f'{out}/{town}-question.json', 'w', encoding='utf8') as f: json.dump(found, f, ensure_ascii=False, separators=(',', ':'))
