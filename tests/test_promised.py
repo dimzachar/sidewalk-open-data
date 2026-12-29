@@ -1,4 +1,4 @@
-""""Promised, not built": what the plan of Lamia promises, what is known about it since, and nothing that no source says."""
+""""Promised, not built": what the plans of Lamia and Rafina promise, what is known about it since, and nothing that no source says."""
 import json, re
 from collections import defaultdict
 from pathlib import Path
@@ -99,3 +99,48 @@ def test_the_letter_about_a_proven_street_names_the_promise(visit, street):
 def test_the_letter_about_another_street_does_not(visit):
     page = ready(visit(town='lamia')); find(page, 'Θερμοπυλών'); page.click('#feature-street-ask-town > summary'); page.locator('#ask-body').wait_for()
     assert 'tvstar' not in page.input_value('#ask-body') and 'Θερμοπυλών' in page.input_value('#ask-body') and not page.problems
+
+# --- Rafina: a plan of new sidewalks, one of them still a study after the time was up
+
+RAFINA = load('data/promised/rafina.json')
+FLEMING = 'Αλέξανδρου Φλέμινγκ'
+LINES = [f for f in load('data/rafina.geojson')['features']]
+
+def test_the_table_of_rafina_is_whole_and_on_the_map():
+    rows = RAFINA['sections']; assert len(rows) == 19 and len({s[2] for s in rows}) == 13 and {s[6] for s in rows} == {1.5} and len({tuple(s) for s in rows}) == 19
+    assert {s[0] for s in rows} == set(range(40, 46)) and {s[2] for s in rows} <= {f['properties']['street_name'] for f in LINES}
+    assert [42, None, FLEMING, None, 'Δημοκρατίας', 'Ευβοϊκού', 1.5] in rows      # read by eye on the page of the plan
+    for name, ways in RAFINA['ways'].items(): assert set(ways) <= {f['properties']['osm_way'] for f in LINES if f['properties']['street_name'] == name}, name
+
+def test_what_is_known_of_rafina_is_from_after_the_two_years():
+    said = RAFINA['later']['streets']; assert {n: s['is'] for n, s in said.items()} == {FLEMING: 'study', 'Ναπολέωντος Σουκατζίδη': 'built'}
+    year, rest = RAFINA['approved']['published'].split('-', 1); assert RAFINA['later']['published'] > f"{int(year) + RAFINA['plan']['years']}-{rest}"
+    assert all(u.startswith('https://rafina-pikermi.gr/') for u in (RAFINA['plan']['url'], RAFINA['approved']['url'], RAFINA['later']['url'], RAFINA['later']['study'], said['Ναπολέωντος Σουκατζίδη']['url']))
+
+def test_the_marked_stretch_of_fleming_ends_at_the_two_streets_of_the_plan():
+    on = [f for f in LINES if f['properties']['osm_way'] in RAFINA['ways'][FLEMING]]; ends = [c for f in on for c in (f['geometry']['coordinates'][0], f['geometry']['coordinates'][-1])]
+    assert 600 < sum(f['properties']['length_m'] for f in on) < 630
+    single = [c for c in ends if ends.count(c) == 1]; assert len(single) == 2      # one line without a gap
+    for street in ('Δημοκρατίας', 'Ευβοϊκού'):
+        assert any(abs(c[0] - x[0]) * 87700 + abs(c[1] - x[1]) * 111000 < 30 for c in single for f in LINES if f['properties']['street_name'] == street for x in f['geometry']['coordinates']), street
+
+@pytest.mark.parametrize('width, locale, says', [(320, 'el-GR', ('ακόμη μελέτη', 'Αν είχε εγκριθεί ως τότε', 'Μαρτίου του 2025', '22 Απριλίου 2026', 'έγινε πεζοδρόμιο')), (1280, 'en-GB', ('still a study', 'If it was approved by then', 'March 2025', '22 April 2026', 'a sidewalk built'))])
+def test_the_list_of_rafina(visit, width, locale, says):
+    page = visit(width, 780, town='rafina', locale=locale); box = opened(page)
+    for d in box.locator('details').all(): d.locator('summary').click()
+    text = box.inner_text(); assert all(w in text for w in says), text
+    assert [r.get_attribute('data-n') for r in box.locator('> div > .rk').all()] == [FLEMING] and box.locator('details').first.locator('.rk').count() == 12
+    assert page.locator('.leaflet-promised-pane path').count() == sum(f['properties']['osm_way'] in RAFINA['ways'][FLEMING] for f in LINES)
+    links = {a.get_attribute('href') for a in box.locator('a').all()}; assert links == {RAFINA['plan']['url'], RAFINA['approved']['url'], RAFINA['later']['url'], RAFINA['later']['study'], RAFINA['later']['streets']['Ναπολέωντος Σουκατζίδη']['url']}
+    assert 'Lamia' not in text and 'Λαμί' not in text and 'αντιδήμαρχο' not in text and 'deputy mayor' not in text and (locale == 'en-GB' or not english(page) - {'PDF', 'CC', 'BY', 'VMC'})
+    assert page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems
+
+def test_the_row_of_fleming_opens_the_stretch_of_the_plan(visit):
+    page = visit(town='rafina'); box = opened(page); box.locator('.rk').first.click(); page.locator('#card h3').wait_for(); assert 'Φλέμινγκ' in page.inner_text('#card h3')
+    ready(page); page.click('#feature-street-ask-town > summary'); area = page.locator('#ask-body'); area.wait_for()      # the letter has the link to the open stretch
+    assert int(re.search(r'street=raf-(\d+)-', area.input_value())[1]) in RAFINA['ways'][FLEMING] and not page.problems
+
+def test_the_letter_about_fleming_names_the_promise(visit):
+    page = ready(visit(town='rafina')); find(page, 'Φλέμινγκ'); page.click('#feature-street-ask-town > summary'); area = page.locator('#ask-body'); area.wait_for(); text = area.input_value()
+    assert all(w in text for w in ('σελίδα 42', 'Στη σελίδα 229', 'Αν είχε εγκριθεί ως τότε', 'Μαρτίου του 2025', '22/4/2026', 'μελέτη περιβαλλοντικών επιπτώσεων', 'από τη Δημοκρατίας έως την Ευβοϊκού')) and not re.search(r'\{\w+\}|undefined', text)
+    assert all(RAFINA[k]['url'] in text for k in ('plan', 'approved', 'later')) and 'tvstar' not in text and not page.problems

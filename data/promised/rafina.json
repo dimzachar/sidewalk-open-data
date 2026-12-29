@@ -1,0 +1,63 @@
+{
+ "plan": {
+  "title": "Accessibility plan of the Municipality of Rafina-Pikermi, deliverable 2",
+  "title_el": "Σχέδιο Αστικής Προσβασιμότητας Δήμου Ραφήνας - Πικερμίου, παραδοτέο Π.2",
+  "url": "https://rafina-pikermi.gr/sites/default/files/%CE%A02%20%CE%A3%CE%91%CE%A0%20%CE%A1%CE%91%CE%A6%CE%97%CE%9D%CE%91%CE%A3%20%CE%A0%CE%99%CE%9A%CE%95%CE%A1%CE%9C%CE%99%CE%9F%CE%A5.pdf",
+  "published": "2023-01",
+  "pages": [40, 45],
+  "deadline_page": 229,
+  "years": 2,
+  "terms_url": "https://rafina-pikermi.gr/oroi-chrisis/"
+ },
+ "approved": {
+  "year": 2023,
+  "url": "https://rafina-pikermi.gr/eidika-themata/oloklirothike-me-epitychia-to-schedio-astikis-prosvasimotitas/",
+  "published": "2023-03-29"
+ },
+ "later": {
+  "url": "https://rafina-pikermi.gr/deltia-typoy/dimotiki-archi-rafinas-pikermioy-gia-tin-anavathmisi-tis-l-flemingk-i-veltiosi-ton-ypodomon-apotelei-eythyni-apenanti-stin-koinonia/",
+  "published": "2026-04-22",
+  "study": "https://rafina-pikermi.gr/wp-content/uploads/2026/03/T2_tex_ek_mpe_fleming.pdf",
+  "streets": {
+   "Αλέξανδρου Φλέμινγκ": {
+    "is": "study",
+    "between": {
+     "en": "From Dimokratias to Evoikou",
+     "el": "Από τη Δημοκρατίας έως την Ευβοϊκού"
+    }
+   },
+   "Ναπολέωντος Σουκατζίδη": {
+    "is": "built",
+    "url": "https://rafina-pikermi.gr/deltia-typoy/paremvaseis-gia-ti-veltiosi-ton-pezodromion-apo-ton-dimo-rafinas-pikermioy/",
+    "published": "2026-04-05"
+   }
+  }
+ },
+ "ways": {
+  "Αλέξανδρου Φλέμινγκ": [32001133, 1016647181, 1016647182, 1016647177, 1016647176, 1016647175, 1305799279],
+  "Ποσειδώνος": [119213150],
+  "Ευβοϊκού": [84679732, 84679743, 84679753, 227326996, 398405693, 1365085517],
+  "Εθνικής Αντιστάσεως": [216896884, 392957869, 115852868, 1223431004]
+ },
+ "sections": [
+  [40, null, "Αγίου Χριστοφόρου", null, "Αφών Ξυνταρά", "Σχολείο", 1.5],
+  [40, null, "Ναυσικάς", null, "Ιφιγένειας", "Ιάσωνος", 1.5],
+  [41, null, "Ναυσικάς", null, "Έλλης", "Ποσειδώνος", 1.5],
+  [41, null, "Ποσειδώνος", null, "Ναυσικάς", "Θέτιδος", 1.5],
+  [41, null, "Ποσειδώνος", null, "Ναυσικάς", "Μελίτης", 1.5],
+  [42, null, "Πρωτέως", null, "Ναυτίλου", "Δωρίδος", 1.5],
+  [42, null, "Ρόδου", null, "Αραφήνος", "Θάλειας", 1.5],
+  [42, null, "Ευβοϊκού", null, "Αραφηνίδων Αλών", "Αλ. Φλέμινγκ", 1.5],
+  [42, null, "Αλέξανδρου Φλέμινγκ", null, "Δημοκρατίας", "Ευβοϊκού", 1.5],
+  [43, null, "Προύσης", null, "Στεφάνου Περρή", "Αθηνών", 1.5],
+  [43, null, "Σαπάρη", null, "Θέμιδος", "Ειρήνης", 1.5],
+  [43, null, "Ειρήνης", null, "Σουκατζίδη", "Αραπάκη", 1.5],
+  [43, null, "Ναπολέωντος Σουκατζίδη", null, "Προύσσης", "Ειρήνης", 1.5],
+  [43, null, "Σαπάρη", null, "Αλ. Παναγούλη", "Βας. Παύλου", 1.5],
+  [44, null, "Προύσης", null, "Εθν. Αντιστάσεως", "Καραγιάννη", 1.5],
+  [44, null, "Εθνικής Αντιστάσεως", null, "Τριγλίας", "Προποντίδος", 1.5],
+  [44, null, "Ειρήνης", null, "Άρη Βελουχιώτη", "Σουκατζίδη", 1.5],
+  [45, null, "Εθνικής Αντιστάσεως", null, "Ανώνυμη Οδός", "Στρ. Δεληγιάννη", 1.5],
+  [45, null, "Στρ. Κανέλλου Δεληγιάννη", null, "Εθν. Αντιστάσεως", "Τριγλίας", 1.5]
+ ]
+}
