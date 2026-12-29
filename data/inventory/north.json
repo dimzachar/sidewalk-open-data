@@ -985,7 +985,8 @@
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
-   "accessibility plan consultation page: links a map on Google Drive (https://drive.google.com/file/d/1GDgOtpKKcuMYVhdGk_uma-NEkclQb5RP/view), whose content did not load"
+   "accessibility plan consultation page: links a map on Google Drive (https://drive.google.com/file/d/1GDgOtpKKcuMYVhdGk_uma-NEkclQb5RP/view), whose content did not load",
+   "accessibility plan, read 2026-12-29: public maps linked from https://www.cityofxanthi.gr/dimotes/diav/peite-mas-ten-apopse-sas-gia-to-schedio-astikes-prosbasimotetas-tou-demou-xanthes show the proposed works by side, no widths. The leaflet there says that widths were recorded; that volume is not published"
   ],
   "needs_host": [],
   "checked_on": "2026-12-27"
@@ -1020,7 +1021,8 @@
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
-   "urban plan study, stage A10, ypen.gov.gr, read as text: no widths"
+   "urban plan study, stage A10, ypen.gov.gr, read as text: no widths",
+   "accessibility plan, read 2026-12-29: the press release says that technical data were taken for both sides of each street of the network, and that shapefiles exist. Neither is published"
   ],
   "needs_host": [
    "www.e-kilkis.gr"
