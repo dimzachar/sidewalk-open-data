@@ -25,7 +25,7 @@ The layer has no description and no survey date, so `survey_date` is blank.
 
 - Layer 7 has whole blocks. Layer 9, `Ο.Τ. - ΧΡΗΣΗ`, has the same blocks cut by land use.
 - The plan's pedestrian streets lie between the blocks, so they have a planned width too. That is why some are only 2 to 4 m.
-- Blank, beside squares and wide junctions: 120 pieces beside a block without a number, or with a change that the Council of State annulled or that was rejected (layer 10, `ΤΡΟΠΟΠΟΙΗΣΕΙΣ`), because nothing says which version is drawn; and 71 pieces whose road alone is wider than the planned street.
+- Blank, beside squares and wide junctions: 120 pieces beside a block without a number, or with a change that the Council of State annulled or that was rejected (layer 10, `ΤΡΟΠΟΠΟΙΗΣΕΙΣ`), because nothing says which version is drawn; 71 pieces whose road alone is wider than the planned street; and 2 pieces with two planned widths: Rodopoulou (17 m, then 7 m) and Prodromou (7 m, then 5.3 m).
 - All of them lie in an area for which the server names an approved plan (layer 18). The blocks of the villages Koilada, Dasochori, Koulouri, Mandra, Koutsochero and Eleftheres do not, so a street there gets none.
 - **Not compared with today's widths** (`plan_alone`), because the layer of streets has no date and part of it may be the plan itself. `plan_state` is `unknown`, or `pedestrian`.
 
