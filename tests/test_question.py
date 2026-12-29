@@ -87,7 +87,7 @@ def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_an
     for lang, parts in read(f'{town}-question.json').items():
         subject, found, ask, source, sign = parts; T = lambda key: TEXT[f'question.text.{key}'][lang]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and source.split('\n')[0].endswith(own['url'])
         first, *dated = found.split('\n'); assert first == own[lang] and year in found and (len(dated) == 1 and dated[0].endswith(f' {year}.') if about['published_from'] == 'file' else not dated)
-        own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {T('finding.since')}", f'2. {plan}', f"3. {T('finding.others')}", *([f'4. {line(town, lang)}'] if town in PLANS else [])]
+        own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {T('finding.since')}", f'2. {plan}', f"3. {TEXT.get(f'question.text.finding.others.{town}', TEXT['question.text.finding.others'])[lang]}", *([f'4. {line(town, lang)}'] if town in PLANS else [])]
         assert all(w in plan for w in {'en': ('by when', 'with what money'), 'el': ('έως πότε', 'με ποια χρήματα')}[lang]) and not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|/worst/', '\n'.join(parts))
         assert not own.get('why') or own['why'][lang] not in found      # it speaks of the share of the map, which is not here
 

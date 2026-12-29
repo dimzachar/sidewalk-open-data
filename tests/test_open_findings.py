@@ -11,7 +11,8 @@ ROWS = {r['town']: r for r in csv.DictReader(io.StringIO(TEXT.decode('utf-8-sig'
 OPEN = {t for t, x in INDEX['towns'].items() if x['in_combined_file']}
 
 def test_it_has_every_finding_of_the_towns_in_the_common_tables_and_no_other():
-    assert set(ROWS) == set(FINDINGS) & OPEN == {t for t, x in INDEX['towns'].items() if 'own_finding' in x} and 'chania' in ROWS
+    apart = {t for t, x in town_files.files(ROOT / 'data').items() if 'kept_apart' in x.get('finding_about', {})}; assert apart == {'agia-paraskevi'}      # share-alike terms of another kind
+    assert set(ROWS) == set(FINDINGS) & OPEN - apart == {t for t, x in INDEX['towns'].items() if 'own_finding' in x} and 'chania' in ROWS
     assert 'lamia' in FINDINGS and 'lamia' not in ROWS      # non-commercial use only
     with zipfile.ZipFile(V1 / 'greece-street-widths.zip') as z: assert z.read('greece-street-widths/findings.csv') == TEXT
 
@@ -36,4 +37,4 @@ def test_what_it_counts_has_the_same_figures_in_both_languages():
 def test_the_page_shows_each_under_its_town_and_says_who_is_left_out():
     page = (ROOT / '_site/data.html').read_text(encoding='utf8'); import html; page = html.unescape(page)
     for r in ROWS.values(): assert all(r[c] in page for c in ('statement', 'statement_el', 'counts', 'counts_el'))
-    assert 'The plan of Lamia has such a finding too' in page and FINDINGS['lamia']['en'] not in page
+    assert 'The plan of Lamia has such a finding too' in page and 'That of Agia Paraskevi' in page and not any(FINDINGS[t]['en'] in page for t in ('lamia', 'agia-paraskevi'))
