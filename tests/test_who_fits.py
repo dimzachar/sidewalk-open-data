@@ -53,6 +53,16 @@ def test_the_page_says_what_the_data_gives(visit, town):
     if ped: assert abs(float(re.search(r'[\d.]+', line.last.inner_text())[0]) - sum(p['length_m'] for p in ped) / 1000) <= .051
     assert not page.problems
 
+def test_in_piraeus_it_says_where_an_obstacle_leaves_less_than_that(visit):
+    """Only a reading counts: a side without one is not said to be hindered."""
+    page = visit(); box = opened(page, 'piraeus'); some = rows('piraeus')
+    for who, need in NEEDS.items():
+        box.locator(f'[data-who={who}]').click(); got, right = shown(box), want(some, who); assert all(abs(got[k] - right[k]) <= .051 for k in right), (who, got, right)
+        fits = [(p, [d for d in ('left', 'right') if side(p, d, need) == 'fits']) for p in some if p['road_class'] not in ('pedestrian', 'steps') and judge(p, need) == 'fits']
+        less = sum(p['length_m'] for p, wide in fits if all(p[f'survey_at_obstacles_{d}_m'] is not None and p[f'survey_at_obstacles_{d}_m'] < need for d in wide)) / 1000
+        n, km = map(float, re.search(r'On ([\d.]+) of these ([\d.]+) km', box.locator('.un').first.inner_text()).groups()); assert 0 < less < km and abs(n - less) <= .051 and km == got['fits']
+    assert not page.problems
+
 @pytest.mark.parametrize('c, need, says', [('1.0-2.0', .9, 'fits'), ('1.0-2.0', 1.5, 'unknown'), ('1.0-2.0', 2, 'narrow'), ('>2.0', 2, 'fits'), ('<1.0', .9, 'unknown'), ('≤0.6', .9, 'narrow'), ('<1.5', 1.5, 'narrow'), ('≥1.5', 1.5, 'fits'), ('≥1.5', 2, 'unknown')])
 def test_a_class_counts_only_when_all_of_it_does(c, need, says):
     p = {'survey_sidewalk_left_class_m': c, 'survey_sidewalk_right_class_m': 'none'}; assert judge(p, need) == says

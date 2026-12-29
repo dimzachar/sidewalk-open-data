@@ -20,10 +20,20 @@ const Fit = (() => {
   const judge = (p, need, s = both(p)) => (s.some(r => r && r[0] >= need) ? 'fits' : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown');
   /** The sides that are wide enough by themselves. */
   const wide = (p, need) => SIDES.filter(d => range(p, d)?.[0] >= need);
-  /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known. */
+  /** The width left at the narrowest obstacle of a side, where the source measured it. */
+  const atObstacle = (p, d) => p[`survey_at_obstacles_${d}_m`];
+  /** No sidewalk at all. One that begins at 0 m and gets wider is missing only in places. */
+  const missing = (p, d) => range(p, d)?.[1] === 0 && !p[`survey_sidewalk_${d}_max_m`];
+  /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known.
+      A sidewalk of which an obstacle leaves nothing is there, so it is never called missing: 'blocked' on both sides, 'blocked_one' where the other side has none. */
   function card(p, need) {
-    const s = both(p).map((r, i) => { const o = p[`survey_at_obstacles_${SIDES[i]}_m`]; return r && o != null && o < r[1] ? [Math.min(r[0], o), o] : r; });
-    return s.every(r => !r) ? null : s.every(r => r && !r[1]) ? 'none' : judge(p, need, s);
+    if (p.survey_sidewalk_narrower_m == null) {
+      const gone = SIDES.filter(d => missing(p, d)).length, blocked = SIDES.filter(d => range(p, d) && !missing(p, d) && atObstacle(p, d) === 0).length;
+      if (gone === 2) return 'none';
+      if (blocked && gone + blocked === 2) return gone ? 'blocked_one' : 'blocked';
+    }
+    const s = both(p).map((r, i) => { const o = atObstacle(p, SIDES[i]); return r && o != null && o < r[1] ? [Math.min(r[0], o), o] : r; });
+    return s.every(r => !r) ? null : judge(p, need, s);
   }
   /** What to say of the guide path for blind people on a side: 'whole', 'part', 'none', or null. The Greek rule of 2022 lays it in 1.5 m of clear walking space, and on one side of a
       calmed street. So a missing one is said only where the sidewalk is over 2 m wide, and not on a calmed street that has one opposite. */
@@ -31,5 +41,5 @@ const Fit = (() => {
     const at = x => p[`survey_guide_path_${x}`] || null, other = at(d === 'left' ? 'right' : 'left');
     return at(d) !== 'none' || (range(p, d)?.[0] >= 2 && !(p.road_class === 'calmed' && ['whole', 'part'].includes(other))) ? at(d) : null;
   };
-  return { judge, card, wide, guide };
+  return { judge, card, wide, guide, atObstacle };
 })();

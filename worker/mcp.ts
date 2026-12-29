@@ -34,7 +34,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - Many widths are classes: min_m 1 and max_m 2 is "between 1 and 2 m", and a null end is open. Give the range, not an exact figure.
 - state "planned" is a plan, and kind "estimated" is an estimate. Neither is the street today.
 - No source measures clear passage, so never say that a street is accessible or meets the 1.50 m rule. A sidewalk narrower than 1.5 m in total cannot meet it.
-- part "sidewalk_at_obstacles" is the width left beside single obstacles. Under 1.5 m shows a problem, more proves nothing.
+- part "sidewalk_at_obstacles" is the width left beside single obstacles. Under 1.5 m shows a problem, more proves nothing. 0 means that an obstacle takes up the whole width of a sidewalk that is there: call it blocked, never missing.
 - marks is what a source recorded on a sidewalk beside its width: what is in the way, the guide path for blind people, its condition. Few towns have it. about_marks gives its date, source and limits: pass them on. A side without marks is unknown, never free.
 - ramps_and_crossings has only what a source drew. Where it has none, that is unknown and not a missing ramp. A ramp never shows that a street is accessible.
 - narrowest_streets ranks the streets of one town by one kind of width. Never merge its lists, and never compare places between towns: their classes differ.

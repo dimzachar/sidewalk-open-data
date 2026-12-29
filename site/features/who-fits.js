@@ -5,7 +5,8 @@
    - Only today's widths count. A town without them does not offer this, and says so under its colours (fix.planned and fix.roads).
    - It is the total width, never the clear passage: nothing here says that somebody can pass.
    - Where the source marks what hinders a wheelchair (Athens), the text under the key says on how many km no wide enough side is free of such a mark. The streets keep their
-     colour, because the source says neither where on the block the point is nor what width is left there.
+     colour, because the source says neither where on the block the point is nor what width is left there. Where the source measured what an obstacle leaves (Piraeus), the text
+     says on how many km that is less than the need on every wide enough side.
    - The walking routes then leave out steps too (carry() in route.js), except for two people side by side, who may take them. Another view ends it.
    - "How far in 10 minutes?" shows what one reaches from a point (../reach.js). NEAR says where: only towns, and choices, where from fewer than half of the starting
      points most of what is near is unknown. tests/test_reach.py measures that and says when a town belongs in the list or no longer does.
@@ -47,7 +48,7 @@ export default {
     const choices = `<div class="b tg" role="group" aria-label="${T('who-fits.who')}">${Object.keys(WHO).map(k => `<button data-who="${k}" aria-pressed="${k === who}">${T(WHO[k][1])}</button>`).join('')}</div>`
       + `<p style="margin-top:12px">${T('who-fits.need', { w: num(WHO[who][0], 1) })}</p>`;
     // every side that would do has something in the way. A side that was not read counts as free, so this is at least so much
-    const hindered = found.fits.filter(p => { const wide = Fit.wide(p, WHO[who][0]); return wide.length && wide.every(d => (p[`survey_obstacles_${d}`] || 'none') !== 'none'); });
+    const hindered = found.fits.filter(p => { const wide = Fit.wide(p, WHO[who][0]); return wide.length && wide.every(d => (p[`survey_obstacles_${d}`] || 'none') !== 'none' || (Fit.atObstacle(p, d) ?? Infinity) < WHO[who][0]); });
     // the point stays while the town and the choice allow it
     const { town, part, roads } = app, here = `${town} ${part}`, can = Object.keys(WHO).filter(k => NEAR[k].includes(town));
     if (near && (near.here !== here || !can.includes(who))) near = null;
