@@ -76,7 +76,8 @@ def test_a_section_without_data_is_left_out(visit, town, has, hasnt):
     page = ready(visit(town=town)); report(page); paper = page.evaluate("document.getElementById('paper').textContent")
     assert [n for n in has if not section(page, n).count()] == [] and [n for n in hasnt if section(page, n).count()] == []
     if town == 'heraklion': assert 'Planned widths, not today’s' in paper and 'These are planned widths' in paper and 'what to fix first' in paper
-    assert ('No source with' in paper) == (town not in WALKED) and ('lanned' in paper) == (town == 'heraklion')
+    asked = section(page, 'question'); rest = paper.replace(asked.text_content(), '') if asked.count() else paper      # the question for the council asks what is planned, in any town
+    assert ('No source with' in paper) == (town not in WALKED) and ('lanned' in rest) == (town == 'heraklion')
     if town in WALKED: assert '0.0' not in section(page, 'fix').locator('td.n').all_text_contents()      # nothing says why to look at such a street
     assert not page.problems
 

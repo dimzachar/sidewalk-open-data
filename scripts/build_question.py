@@ -4,7 +4,7 @@ paragraphs of a plain text in the order of PARTS. scripts/build_worst.py runs it
 It counts nothing itself: the headline and what it covers are those of the town's picture (build_town_pictures.py), the streets the first FIRST of /worst/<town>. So it has the same limits: only
 surveyed widths, and only towns that have such a list. A town without a list whose plan promised
 wider sidewalks has a question about that instead, from scripts/build_promised.py. A town with neither, whose own plan finds something about its sidewalks (docs/findings.md), has a short question
-about that finding: about_finding(). It names no street and no figure of the map. Any other town has an empty file, {}, and the page shows no question there.
+about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). Any other town has an empty file, {}, and the page shows no question there.
 
 It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
 and it claims neither costs nor room for a wider sidewalk.
@@ -14,6 +14,7 @@ Where a source records ramps, it says how many places to cross those stretches l
 import json, re
 import in_the_way
 from address import SITE
+from latin import latin
 
 # as the subject of a sentence. Greek dates elsewhere have the other form (build_news.py)
 MONTHS = {'en': 'January February March April May June July August September October November December'.split(),
@@ -21,6 +22,7 @@ MONTHS = {'en': 'January February March April May June July August September Oct
 
 PARTS = ('subject', 'headline', 'streets', 'marked', 'ramps', 'ask', 'sources', 'sign')      # "marked" and "ramps" only where a source has something to report on these stretches. site/question.js joins them, and site/report.js leaves out the sources, which the report has at its end
 
+LONGEST = 5      # streets in the question about what is left at obstacles
 MOST = 3      # kinds of obstacle that are named, those with the most metres, as in the letters: /worst/<town> has them all
 
 def words(texts, lang, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'question.text.{key}'][lang])
@@ -45,6 +47,19 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
     return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
             '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), 'plan_guide' if path else 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
+
+def at_obstacles(data, texts, town, t, told, about):
+    """{el, en} for a town whose source measured the width left at the narrowest point of each side of a block, on routes that it had chosen (Piraeus). It asks first to clear what can be cleared: never where the sidewalk
+    itself is too narrow or ends. told: what the town's picture says. about: its entry in the open dataset, for the credit. It gives measurements only, and no sentence of the plan, because its terms do not cover that."""
+    found = in_the_way.squeezed(data, t); _, tight, none, room = (sum(v) for v in zip(*found.values())); first = sorted(((v[1], v[0], n) for n, v in found.items() if v[1]), key=lambda x: (-x[0], x[2]))
+    first, out = [x for x in first if x[0] >= first[min(LONGEST, len(first)) - 1][0]], {}      # a street with as many as the last one is there too
+    for lang in ('el', 'en'):
+        W = lambda key, **v: words(texts, lang, key, **v); need = f'{in_the_way.NEED:g}'.replace('.', ',' if lang == 'el' else '.')
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([f"{told[lang]['say'].rstrip('.')}.", W('left', n=tight, none=none, room=room, w=need, year=t['map']['surveyed'])]),
+                     '\n'.join([W('left_streets'), *(f"{i}. {n if lang == 'el' else latin(n)}: {W('left_of', n=a, all=b)}" for i, (a, b, n) in enumerate(first, 1))]),
+                     '\n'.join([W('ask'), *(f'{i}. {W(k)}' for i, k in enumerate(('left_since', 'left_clear', 'left_plan', 'left_rest'), 1))]),
+                     '\n'.join([W('sources', note=f"{about['credit'][lang].rstrip('.')}."), t['sources'][town]['url'], W('left_map', url=f'{SITE}/{town}')]), W('sign')]
+    return out
 
 def about_finding(texts, town, t):
     """{el, en} for a town without a list and without a promise: what its own plan finds, with the page and the date, and what has been done since. {} without such a finding.

@@ -1,5 +1,6 @@
 """The question for the municipal council: the figures and streets of the site, only where a town has a list of its worst streets, and the same text to copy and on paper."""
-import json, re
+from collections import Counter
+import csv, json, re
 from pathlib import Path
 import pytest
 import town_files
@@ -24,7 +25,8 @@ PROMISED = sorted(f.stem for f in (ROOT / 'data/promised').glob('*.json'))      
 FINDINGS = town_files.findings(ROOT / 'data')
 FOUND = sorted({*FINDINGS} - {*LISTS, *PROMISED})      # the whole question is about what the municipality's own plan finds
 
-def test_only_towns_with_a_list_a_promise_or_a_finding_have_a_question(): assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED, *FOUND})
+def test_only_towns_with_a_list_a_promise_or_a_finding_have_a_question():      # and Piraeus, below
+    assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED, *FOUND, 'piraeus'})
 
 @pytest.mark.parametrize('town', FOUND)
 def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_and_nothing_of_the_map(town):
@@ -35,6 +37,19 @@ def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_an
         own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {T('finding.since')}", f'2. {plan}', f"3. {T('finding.others')}"]
         assert all(w in plan for w in {'en': ('by when', 'with what money'), 'el': ('έως πότε', 'με ποια χρήματα')}[lang]) and not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|/worst/', '\n'.join(parts))
         assert not own.get('why') or own['why'][lang] not in found      # it speaks of the share of the map, which is not here
+
+def test_the_question_of_piraeus_counts_the_rows_of_the_plans_table():
+    """From the table and not the map: a row is one side of a block. Dilaveri and Dafniou from Gravias to Dragatsaniou are not on the map, and so not counted anywhere."""
+    with open(ROOT / 'data/piraeus_readings.csv', encoding='utf-8-sig', newline='') as f: rows = [r for r in csv.DictReader(f) if r['narrowest_m'] and r['street'] != 'Δηλαβέρη' and (r['start'], r['end']) != ('Γραβιάς', 'Δραγατσανίου')]
+    left = lambda r: float(r['narrowest_m']); tight = [r for r in rows if left(r) < .9]; none = [r for r in tight if not left(r)]; room = [r for r in tight if float(r['sidewalk_min_m'] or 0) >= .9 and 'δεν υπάρχει πεζοδρόμιο' not in r['at_obstacles']]
+    assert (len(rows), len(tight), len(none), len(room)) == (119, 66, 34, 54); by = Counter(r['street'] for r in tight); every = Counter(r['street'] for r in rows)
+    for lang, parts in read('piraeus-question.json').items():
+        T = lambda key: TEXT[f'question.text.{key}'][lang]; _, found, listed, ask, sources, _ = parts; assert '119' in found.split('\n')[0]
+        said = T('left'); values = {'n': 66, 'none': 34, 'room': 54, 'w': '0,9' if lang == 'el' else '0.9', 'year': 2023}
+        for k, v in values.items(): said = said.replace(f'{{{k}}}', str(v))
+        assert found.split('\n')[1] == said and {'en': 'Only chosen routes', 'el': 'μόνο επιλεγμένες διαδρομές'}[lang] in found
+        n = [tuple(map(int, re.findall(r'\d+', x.split(':')[1]))) for x in listed.split('\n')[1:]]; best = by.most_common(); assert len(n) >= 5 and n == [(c, every[s]) for s, c in sorted(best, key=lambda x: (-x[1], x[0]))[:len(n)]] and best[len(n)][1] < n[-1][0]
+        order = [ask.index(T(k)) for k in ('left_since', 'left_clear', 'left_plan', 'left_rest')]; assert order == sorted(order) and 'piraeus.gov.gr' in sources and not re.search(r'\{\w+\}|None|\.\.|€|«', '\n'.join(parts))      # no words of the plan
 
 @pytest.mark.parametrize('town, wrong', [('ilioupoli', 'ανεπαρκές'), ('elliniko-argyroupoli', 'ανεπαρκές')])
 def test_a_plan_that_finds_obstacles_is_asked_about_them_and_not_about_narrow_sidewalks(town, wrong): assert wrong not in read(f'{town}-question.json')['el'][2] and re.search('εμπόδια|εμποδίζουν', read(f'{town}-question.json')['el'][2])
@@ -65,7 +80,7 @@ def test_it_follows_the_town_and_the_language(visit):
     choose(page, 'heraklion'); page.wait_for_function("document.getElementById('town').dataset.town === 'heraklion'"); page.wait_for_load_state('networkidle')
     assert page.locator('#sum-ask').inner_html() == '' and not page.problems
 
-@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('elliniko-argyroupoli', 'el-GR'), ('heraklion', 'en-GB')])
+@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('elliniko-argyroupoli', 'el-GR'), ('piraeus', 'el-GR'), ('piraeus', 'en-GB'), ('heraklion', 'en-GB')])
 def test_the_report_prints_the_same_text(visit, town, locale):
     page = ready(visit(town=town, locale=locale)); sheets = [flat(p.get_text()) for p in report(page)]; want = read(f"{re.sub('-[1-7]$', '', town)}-question.json").get(locale[:2])
     if want: assert any(flat(TEXT['council.question'][locale[:2]]) in p and flat(want[0]) in p for p in sheets)      # the heading is not left behind at the foot of a page
