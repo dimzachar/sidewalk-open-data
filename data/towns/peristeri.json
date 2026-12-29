@@ -118,5 +118,12 @@
   "email": "protokollo@peristeri.gr",
   "page": "https://www.peristeri.gr/ypiresies/dieythynseis-dimoy/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality announced on 12 November 2024 that its accessibility plan was complete.",
+  "el": "Ο δήμος ανακοίνωσε στις 12 Νοεμβρίου 2024 ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://www.peristeri.gr/26077/oloklirothike-to-schedio-astikis-prosvasimotitas-dimoy-peristerioy-to-opoio-chrimatodoteite/",
+  "seen": "2026-12-29"
  }
 }

@@ -111,5 +111,12 @@
   "email": "info@veria.gr",
   "page": "https://www.veria.gr/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality has put its accessibility plan to public consultation.",
+  "el": "Ο δήμος έχει θέσει το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση.",
+  "url": "https://www.veria.gr/new/index.php/news/deltia-tupou/3340-deltio-sxedio-prosvasimotitas-diavouleusi",
+  "seen": "2026-12-29"
  }
 }

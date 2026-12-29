@@ -116,5 +116,12 @@
   "email": "info@vvv.gov.gr",
   "page": "https://vvv.gov.gr/epikoinonia/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The Municipality of Vari-Voula-Vouliagmeni put its accessibility plan to public consultation, until 6 December 2023.",
+  "el": "Ο Δήμος Βάρης-Βούλας-Βουλιαγμένης έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση, έως τις 6 Δεκεμβρίου 2023.",
+  "url": "https://vvv.gov.gr/sap/",
+  "seen": "2026-12-29"
  }
 }

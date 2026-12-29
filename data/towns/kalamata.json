@@ -76,5 +76,12 @@
  },
  "pages": {
   "Kalamata city blocks": "https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot"
+ },
+ "access_plan": {
+  "approved": true,
+  "en": "The Municipal Committee approved the accessibility plan on 24 February 2025.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή στις 24 Φεβρουαρίου 2025.",
+  "url": "https://www.anagnostis.org/2025/02/24/schedio-astikis-prosvasimotitas-apektise-o-dimos-kalamatas/",
+  "seen": "2026-12-29"
  }
 }

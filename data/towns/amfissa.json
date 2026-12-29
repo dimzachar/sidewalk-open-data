@@ -106,5 +106,12 @@
  },
  "pages": {
   "Amfissa city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The accessibility plan of the Municipality of Delphi, to which Amfissa belongs, was complete, by an announcement of 20 May 2024.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας του Δήμου Δελφών, όπου ανήκει η Άμφισσα, ολοκληρώθηκε, σύμφωνα με ανακοίνωση της 20ής Μαΐου 2024.",
+  "url": "https://kede.gr/oloklirothike-to-schedio-astikis-prosvasimotitas-tou-dimou-delfon/",
+  "seen": "2026-12-29"
  }
 }

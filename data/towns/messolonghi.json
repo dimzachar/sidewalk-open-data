@@ -77,5 +77,12 @@
  "pages": {
   "Messolonghi city blocks": "https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-tsp_pol_ot"
  },
- "letter": {"email": "info@messolonghi.gr", "page": "https://messolonghi.gov.gr/epikoinonia/", "seen": "2026-12-28"}
+ "letter": {"email": "info@messolonghi.gr", "page": "https://messolonghi.gov.gr/epikoinonia/", "seen": "2026-12-28"},
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality put its accessibility plan to public consultation, until 4 December 2023.",
+  "el": "Ο δήμος έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση, έως τις 4 Δεκεμβρίου 2023.",
+  "url": "https://messolonghi.gov.gr/%CF%83%CF%87%CE%AD%CE%B4%CE%B9%CE%BF-%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CF%80%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CF%83-%CE%B1-%CF%80",
+  "seen": "2026-12-29"
+ }
 }

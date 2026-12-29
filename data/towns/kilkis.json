@@ -111,5 +111,12 @@
   "email": "info@dhmoskilkis.gr",
   "page": "https://www.e-kilkis.gr/epikoinonia/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality announced on 19 February 2025 that its accessibility plan was complete.",
+  "el": "Ο δήμος ανακοίνωσε στις 19 Φεβρουαρίου 2025 ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://www.e-kilkis.gr/index.php/oloklirothike-to-schedio-astikis-prosvasimotitas-s-a-p-tou-dimou-kilkis/",
+  "seen": "2026-12-29"
  }
 }

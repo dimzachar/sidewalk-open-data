@@ -111,5 +111,12 @@
   "email": "info@dimosdramas.gr",
   "page": "https://dimos-dramas.gr/epikinonia/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": true,
+  "en": "The Municipal Committee approved the accessibility plan, as the municipality announced on 27 March 2025.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή, όπως ανακοίνωσε ο δήμος στις 27 Μαρτίου 2025.",
+  "url": "https://dimos-dramas.gr/oloklirosi-schediou-astikis-prosvasimotitas-s-a-p-ston-dimo-dramas/",
+  "seen": "2026-12-29"
  }
 }

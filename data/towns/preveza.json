@@ -111,5 +111,12 @@
   "email": "info@dimosprevezas.gr",
   "page": "https://dimosprevezas.gr/epikoinwniste-mazi-mas/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": true,
+  "en": "The Municipal Committee approved the accessibility plan on 28 May 2024 (decision 269/2024).",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή στις 28 Μαΐου 2024 (απόφαση 269/2024).",
+  "url": "https://www.dimosprevezas.gr/files/apofaseis/de/2024/269.pdf",
+  "seen": "2026-12-29"
  }
 }

@@ -111,5 +111,12 @@
   "email": "dimos@mytilene.gr",
   "page": "https://mytilene.gr/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality announced on 1 November 2024 that its accessibility plan was complete.",
+  "el": "Ο δήμος ανακοίνωσε την 1η Νοεμβρίου 2024 ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://mytilene.gr/2024/11/01/oloklirothike-to-schedio-astikis-prosv/",
+  "seen": "2026-12-29"
  }
 }

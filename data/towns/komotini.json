@@ -107,5 +107,12 @@
  "pages": {
   "Komotini city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
  },
- "letter": {"page": "https://komotini.gr/contact", "seen": "2026-12-28"}
+ "letter": {"page": "https://komotini.gr/contact", "seen": "2026-12-28"},
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality says on its website that it is drawing up an accessibility plan.",
+  "el": "Ο δήμος αναφέρει στον ιστότοπό του ότι καταρτίζει Σχέδιο Αστικής Προσβασιμότητας.",
+  "url": "https://mail.komotini.gr/diafora/prosbasimotita",
+  "seen": "2026-12-29"
+ }
 }
