@@ -29,7 +29,8 @@ finding    what the municipality's own plan says about its sidewalks, for the le
            page, "url", the plan at that page, and "why", only where the figure differs from the town's headline, one short sentence that says what each counts. The page is the one printed in
            the plan, or "of the file" where it prints none. Only where the terms or Dim's yes cover it (docs/findings.md)
 finding_about  the same finding for the open dataset, so that others can cite the municipality: "plan" in both languages, "page", "published", the year or month, "published_from", "plan" where the plan prints it
-           or "file" where only its file has a date, and "counts" in both languages, what the figure is a share of. A town in the common tables needs it (scripts/build_open_data.py)
+           or "file" where only its file has a date, and "counts" in both languages, what the figure is a share of. A town in the common tables needs it (scripts/build_open_data.py).
+           "kept_apart", only where the terms of the plan do not fit those of the dataset: these terms. The dataset then leaves the finding out
 access_plan  what is known of the municipality's accessibility plan (Σ.Α.Π.), for the question for the council, and for the letters about a street in a town without sidewalk widths: "approved", whether a source says so, "online", only where the plan itself can be read at "url", "en" and "el", one sentence with
            the date or the number of the decision, "url", where that stands, and "seen", the day it was read. "recorded", only where the municipality itself says that data on the streets were taken for the plan and
            they are not online: "en" and "el", what it says, and "url", where. The question then asks for them. Without access_plan the question asks whether there is such a plan (docs/accessibility-plans.md)
@@ -57,11 +58,12 @@ def files(data):
     return {town: found[town] for town in _by(found, 'list')}
 
 def cited(data):
-    """The findings that the open dataset may pass on, by town: the sentence, where it stands and what it counts. Not those of a town whose terms keep it out of the common tables."""
+    """The findings that the open dataset may pass on, by town: the sentence, where it stands and what it counts. Not those of a town whose terms keep it out of the common tables, or whose plan has terms that do not fit the dataset's."""
     out = {}
     for town, t in files(data).items():
         if 'finding' not in t or not t['open_data']['town']['in_combined_file']: continue
         if 'finding_about' not in t: sys.exit(f'data/towns/{town}.json has a "finding" and no "finding_about": the open dataset has to say what it counts.')
+        if 'kept_apart' in t['finding_about']: continue
         out[town] = {'statement': {k: t['finding'][k] for k in ('en', 'el')}, **t['finding_about'], 'url': t['finding']['url']}
     return out
 

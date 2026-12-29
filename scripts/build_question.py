@@ -73,14 +73,14 @@ def at_obstacles(data, texts, town, t, told, about):
 
 def about_finding(texts, town, t):
     """{el, en} for a town without a list and without a promise: what its own plan finds, with the page and the date, and what has been done since. {} without such a finding.
-    A town whose finding is not about narrow sidewalks has its own words for what is planned: question.text.finding.plan.<town> in data/towns/<town>.json."""
+    A town whose finding is not about narrow sidewalks has its own words for what is planned: question.text.finding.plan.<town> in data/towns/<town>.json, and finding.others.<town> where the last question would not fit either."""
     if 'finding' not in t: return {}
     own, about, out = t['finding'], t['finding_about'], {}
     for lang in ('el', 'en'):
-        W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); plan = f'finding.plan.{town}' if f'question.text.finding.plan.{town}' in texts else 'finding.plan'
+        W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); own_words = lambda k: f'{k}.{town}' if f'question.text.{k}.{town}' in texts else k
         year, month = about['published'].split('-') if about['published_from'] == 'file' else ('', '')      # a date that the plan prints is in the finding itself
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else [])]),
-                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('finding.since', plan, 'finding.others')), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *address]), W('sign')]
+                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('finding.since', own_words('finding.plan'), own_words('finding.others'))), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *address]), W('sign')]
     return out
 
 def about_plan_only(texts, town, t):
