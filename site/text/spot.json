@@ -9,9 +9,9 @@
   "en": "Schools and health services not listed: {n}. Type more of the name, or add the town.",
   "el": "Σχολεία και υπηρεσίες υγείας που δεν εμφανίζονται: {n}. Γράψτε περισσότερα γράμματα ή προσθέστε την πόλη."},
  "spot.found": {
-  "en": "This is the street on the map nearest to {name}, about {n} m away. The entrance may be on another street. The place comes from OpenStreetMap.",
-  "el": "Αυτός είναι ο πιο κοντινός δρόμος στον χάρτη για: {name}, περίπου {n} μ. μακριά. Η είσοδος μπορεί να είναι σε άλλον δρόμο. Το σημείο προέρχεται από το OpenStreetMap."},
+  "en": "<b>{name}</b>. Below is only the nearest street, about {n} m away. The entrance may be on another. Place: OpenStreetMap.",
+  "el": "<b>{name}</b>. Πιο κάτω είναι μόνο ο πιο κοντινός δρόμος, περίπου {n} μ. μακριά. Η είσοδος μπορεί να είναι σε άλλον. Σημείο: OpenStreetMap."},
  "spot.letter": {
-  "en": "A picture and a letter to the municipality",
-  "el": "Εικόνα και γράμμα προς τον δήμο"}
+  "en": "See all the streets around it, with a letter to the municipality",
+  "el": "Δείτε όλους τους δρόμους γύρω του, με γράμμα προς τον δήμο"}
 }
