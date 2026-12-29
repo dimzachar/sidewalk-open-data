@@ -9,7 +9,7 @@ from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-import build_larissa as L, pack
+import build_city_plan as plans, build_larissa as L, pack
 
 FEATURES = json.loads((ROOT / 'data/larissa.geojson').read_text(encoding='utf8'))['features']
 ROWS = [f['properties'] for f in FEATURES]
@@ -18,6 +18,7 @@ TOWN = town_files.towns(ROOT / 'data')['larissa']
 SIDES = [f'survey_sidewalk_{s}_{m}_m' for s in ('left', 'right') for m in ('min', 'max')]
 PAIR = ['survey_sidewalk_narrower_m', 'survey_sidewalk_wider_m']
 pair = lambda p: [p[k] for k in PAIR]
+PLAN = 'city_plan_street_width_m'
 both = lambda p: [p[SIDES[0]]] * 2 if p[SIDES[0]] is not None else pair(p)
 km = lambda test: sum(p['length_m'] for p in ROWS if test(p)) / 1000
 
@@ -29,7 +30,7 @@ def test_csv_and_geojson_hold_the_same_data():
     assert len({p['id'] for p in ROWS}) == len(ROWS)
 
 def test_every_width_comes_from_the_street_layer():
-    assert {k for p in ROWS for k in p if k.endswith('_m')} == {'length_m', 'survey_road_width_m', *SIDES, *PAIR, 'clear_passage_m'}
+    assert {k for p in ROWS for k in p if k.endswith('_m')} == {'length_m', 'survey_road_width_m', *SIDES, *PAIR, 'clear_passage_m', PLAN}
     source = town_files.published(ROOT / 'data')['sources'][TOWN['source']]
     assert source['url'] == L.LAYER and source['url'].startswith('https://gis.larissa-dimos.gr/')
     assert all(p['clear_passage_m'] is None and p['survey_date'] is None for p in ROWS)      # the layer states neither
@@ -61,7 +62,31 @@ def test_the_texts_say_how_many_widths_may_be_the_plan():
     assert f'{len(same)} pieces ({n}km)' in (ROOT / 'docs/towns/larissa.md').read_text(encoding='utf8')
     assert all(f'{on} {n}{km}' in t[lang] for t in (town['text']['read.larissa_columns'], method) for lang, on, km in (('en', 'On', 'km'), ('el', 'Σε', 'χλμ')))
 
-# --- how the layer is read
+def test_planned_widths_stand_apart_from_the_widths_of_today():
+    assert town_files.published(ROOT / 'data')['sources'][TOWN['plan_source']]['url'] == L.BLOCKS and TOWN['plan_alone']
+    for p in ROWS:
+        w = p[PLAN]; assert (p['plan_state'], p['plan_readings'] is None) == ((None, True) if w is None else ('pedestrian' if p['survey_pedestrian_street'] else 'unknown', False)), p['id']
+        assert w is None or 0 < w <= 2 * plans.REACH and p['plan_readings'] >= plans.FEWEST and w >= (p['survey_road_width_m'] or 0), p['id']
+    texts = json.loads((ROOT / 'data/towns/larissa.json').read_text(encoding='utf8')); n = f"{round(km(lambda p: p[PLAN]))} "
+    assert all(n in t[lang] for t in (texts['text']['from.larissa_plan'], texts['open_data']['town']['coverage']) for lang in ('en', 'el'))
+
+@pytest.mark.parametrize('street, widths', [('ΦΑΡΣΑΛΩΝ', [22]), ('ΘΕΟΦΡΑΣΤΟΥ', [15, 22]), ('ΒΟΛΟΥ', [24, 30])])
+def test_planned_widths_are_those_the_changes_of_the_plan_name(street, widths):
+    """Layer 10 of the server says how wide these streets were made."""
+    on = [p for p in ROWS if p['street_name'] == street and p[PLAN]]
+    for w in widths: assert sum(p['length_m'] for p in on if abs(p[PLAN] - w) <= .3) >= sum(p['length_m'] for p in on) / (len(widths) + 1)
+
+def test_the_open_data_calls_them_planned():
+    out = {s['id']: s for s in json.loads((ROOT / '_site/data/v1/towns/larissa.json').read_text(encoding='utf8'))['stretches']}
+    p = next(p for p in ROWS if p[PLAN]); w, = [w for w in out[p['id']]['widths'] if w['kind'] == 'city_plan']
+    assert (w['part'], w['state'], w['min_m']) == ('street', 'planned', p[PLAN])
+
+# --- how the layers are read
+
+@pytest.mark.parametrize('said, left_out', [('Ακυρώθηκε με την Απόφαση ΣτΕ 240/2001', True), ('ΣΤΕ ακύρωση της 180ΑΑΠ/2015', True), ('Απορρίθηκε με την 7/29-12-2002 Απόφαση ΣΧΟΠ', True),
+                                            ('ΑΚΥΡΩΣΗ ΜΕΓΙΣΤΟΥ ΕΠΙΤΡΕΠΟΜΕΝΟΥ ΥΨΟΥΣ', False), ('Τροποποίηση χρήσεων γης', False), (None, False)])
+def test_a_change_that_was_undone(said, left_out):
+    assert L.undone(dict(fek=None, descr=said, hints=None, comments=None)) == left_out
 
 @pytest.mark.parametrize('width, material, read', [(1.5, 1, 1.5), (1.5, None, 1.5), (None, 1, None), (None, 7, 0), (0, 7, 0), (0, 1, None), (1.5, 7, None), (150, 1, None), (10, 1, None)])
 def test_one_sidewalk(width, material, read):
@@ -113,6 +138,13 @@ def test_a_visitor_opens_larissa(visit):
     assert f'{round(100 * km[True] / (km[True] + km[False]))}%' in page.inner_text('#ttl')
     assert colours(page) > 4 and 'non-commercial' in page.inner_text('#credits').lower() and page.locator('#about-larissa').is_visible()
     assert {'walk', 'road', 'fix'} <= views(page) and not page.problems
+
+def test_the_plan_is_shown_by_itself(visit):
+    p = first(lambda p: p['street_name'] and p[PLAN] and p[PLAN] >= 6 and pair(p)[0]); page = only(visit, p); find(page, p['street_name'])
+    assert page.inner_text('#m-plan') == 'Planned widths'; page.click('#m-plan')
+    assert 'Planned 6 to under 9 m' in page.inner_text('#keys') and page.locator('#plan').is_hidden()
+    card = details(page); assert 'City plan, planned' in card and f'{p[PLAN]:.1f} m, sidewalks included' in card and 'undefined' not in card
+    assert page.locator(f'#card a[href="{L.BLOCKS}"]').count() and page.locator(f'#card a[href="{L.LAYER}"]').count() and not page.problems
 
 @pytest.mark.parametrize('test, named, neither', [(lambda p: pair(p)[0] and pair(p)[1] < 1.5, False, True), (lambda p: pair(p)[0] and pair(p)[0] < 1.5 < pair(p)[1], False, False),
                                                   (lambda p: p[SIDES[0]] == 1, True, True)])

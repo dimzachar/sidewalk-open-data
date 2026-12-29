@@ -5,6 +5,7 @@ A new town adds its own file and changes no shared one, so two towns can be adde
 map        what the page does with the town: where it starts, which views it has data for, which file it loads (see README, "Adding a town")
            state: its survey also rates each sidewalk, and the letter to the municipality says so: "rated", or "counted" where it counts trees and illegally parked vehicles too
            plan_alone: planned widths are shown by themselves although the town has sidewalk widths too, because nothing says how wide the whole street is today
+           plan_source: the document of those planned widths, by its name in "sources", when it is not the one in source
 text       its texts in both languages. Every key holds the town's name, as in area.<town> and headline.<town>
 about      the texts below the map, by key: "from" for where the widths come from, "read" for how to read them. "small" lists those in small print.
            Left out when the town shares the section of another, as map.about says: "crete" and "planned" are in site/index.html
@@ -111,7 +112,7 @@ def with_entries(data, about, only, texts):
         x['text'].update({f'area.{n}': texts[f'area.{n}'] for n in here})
         x['sources'] = {k: v for n in here for k, v in _sources(n, F[n]).items()}
         if name not in T: x['sources'].update(shared['sources']); x['widths'] = shared['widths']
-        lost = [n for n in here for k in ('source', 'road_source') if k in T[n] and T[n][k] not in x['sources']]
+        lost = [n for n in here for k in ('source', 'road_source', 'plan_source') if k in T[n] and T[n][k] not in x['sources']]
         if lost: sys.exit(f'data/towns/{lost[0]}.json names a source that it does not have.')
 
 def published(data):
