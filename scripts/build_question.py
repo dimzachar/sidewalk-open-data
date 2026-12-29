@@ -4,7 +4,7 @@ paragraphs of a plain text in the order of PARTS. scripts/build_worst.py runs it
 It counts nothing itself: the headline and what it covers are those of the town's picture (build_town_pictures.py), the streets the first FIRST of /worst/<town>. So it has the same limits: only
 surveyed widths, and only towns that have such a list. A town without a list whose plan promised
 wider sidewalks has a question about that instead, from scripts/build_promised.py. A town with neither, whose own plan finds something about its sidewalks (docs/findings.md), has a short question
-about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring(). A town with widths and none of these has one about its accessibility plan alone: about_plan_only().
+about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring(). A town with widths and none of these has one about its accessibility plan: about_plan_only(). Where that is fair it opens with a figure for the whole town: of_the_town().
 What is known of that plan stands in the other questions too, as one line with the question about it: about_plan(). Lamia's speaks of its plan already.
 A town with widths and no list whose survey also rated whole sidewalks ("found" in the map of its file, Orestiada) has one about what that found: about_survey().
 Any other town has an empty file, {}, and the page shows no question there.
@@ -17,6 +17,7 @@ Where a source records ramps, it says how many places to cross those stretches l
 import json, re
 import build_proposed, in_the_way
 from address import SITE
+from build_town_pictures import sidewalks
 from latin import latin
 
 # as the subject of a sentence. Greek dates elsewhere have the other form (build_news.py)
@@ -88,15 +89,26 @@ def about_finding(texts, town, t):
                      '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('finding.since', own_words('finding.plan'), own_words('finding.others'))), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *address]), W('sign')]
     return out
 
-def about_plan_only(texts, town, t):
-    """{el, en} for a town that has sidewalk widths and none of the other questions: what is known of its accessibility plan, and what is planned. It gives no figure of the map, because no list or headline stands behind it. {} where nothing is known."""
+def of_the_town(texts, town, t, told, rows, lang):
+    """One paragraph's first lines about a town that has widths and no list of streets: a figure for the whole town, what it covers and how it was read. [] unless its file asks for one ("in_question"):
+    "headline" is the headline of the town's picture, with the note that a drawing gave the widths. "none" is the kilometres of streets without a sidewalk on either side, as in the town's report, where the
+    share of the headline would mislead because streets with two different sides could not be read (Chalandri). Serres, whose plan mostly picked wide sidewalks, and Eleousa, whose terms are the strictest, have none."""
+    kind, W = t.get('in_question'), lambda key, **v: words(texts, lang, key, **v)
+    if not kind: return []
+    if kind == 'headline': return [f"{told[lang]['say'].rstrip('.')}.", told[lang]['note'], W('drawn')]
+    cars = [(s['length_m'], sidewalks(s)) for s in rows if not s['on_foot']]; km = lambda f: re.sub(r'\.', ',' if lang == 'el' else '.', f'{sum(m for m, pair in cars if f(pair)) / 1000:.1f}')
+    return [W(f'no_sidewalk.{town}', n=km(lambda p: all(w and w['figure'] == 'none' for w in p)), read=km(all), all=km(lambda p: True))]
+
+def about_plan_only(texts, town, t, told, rows, about):
+    """{el, en} for a town that has sidewalk widths and none of the other questions: a figure for the whole town where of_the_town() has one, what is known of its accessibility plan, and what is planned. It names no street. With a figure
+    it also asks when the unknown streets will be measured. told: what the town's picture says. rows: its stretches in the open dataset. about: its entry there, for the credit. {} where nothing is known of the plan."""
     if 'access_plan' not in t: return {}
     out = {}
     for lang in ('el', 'en'):
-        W = lambda key, **v: words(texts, lang, key, **v); known = t['access_plan']
-        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.law'), known[lang]]),
-                     '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate((asked(known), 'measure.next'), 1))]),
-                     '\n'.join([W('measure.sources', url=DEADLINE), W('measure.plan_source', url=known['url'])]), W('sign')]
+        W = lambda key, **v: words(texts, lang, key, **v); known = t['access_plan']; first = of_the_town(texts, town, t, told, rows, lang)
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([*first, W('measure.law'), known[lang]]),
+                     '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate((asked(known), 'measure.next', *(['unread'] if first else [])), 1))]),
+                     '\n'.join([W('measure.sources', url=DEADLINE), W('measure.plan_source', url=known['url']), *([f"{about['credit'][lang].rstrip('.')}.", t['sources'][t['map']['source']]['url'], W('left_map', url=f'{SITE}/{town}')] if first else [])]), W('sign')]
     return out
 
 def about_survey(texts, town, t, told, about):

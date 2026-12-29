@@ -45,12 +45,26 @@ def test_the_question_has_one_line_about_the_accessibility_plan_in_place_of_the_
         ask, sources = parts[-3], parts[-2]; last = ask.split('\n')[-1]; assert last == f"{ask.count(chr(10))}. {line(town, lang)}" and '\n\n'.join(parts).count(PLANS[town][lang]) == 1
         assert PLANS[town]['url'] in sources and sources.count(PLANS[town]['url']) == 1 and all(TEXT[f'question.text.{k}'][lang] not in ask for k in ('unread', 'left_rest')) and len(ask.split('\n')) <= 6
 
+FIGURE = {'thessaloniki': 'headline', 'kalamaria': 'headline', 'stavroupoli': 'headline', 'chalandri': 'none'}      # the figure of the whole town that opens the question
+def km(m, lang): return f'{m / 1000:.1f}'.replace('.', ',' if lang == 'el' else '.')
+
+def opening(town, lang):
+    """The lines about the sidewalks, counted here from the town's own file."""
+    if town not in FIGURE: return []
+    T = lambda key: TEXT[key][lang]; rows = [p for f in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'] if (p := f['properties'])['road_class'] not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street')]
+    sides = [[(p.get(f'survey_sidewalk_{d}_class_m'), p.get(f'outline_sidewalk_{d}_width_m', p.get(f'basemap_sidewalk_{d}_m'))) for d in ('left', 'right')] for p in rows]; known = lambda v: any(x is not None for x in v); every = sum(p['length_m'] for p in rows)
+    if FIGURE[town] == 'none':
+        none, both = (sum(p['length_m'] for p, v in zip(rows, sides) if all(f(x) for x in v)) for f in (lambda x: x[0] == 'none', known))
+        return [re.sub(r'\{(\w+)\}', lambda m: {'n': km(none, lang), 'read': km(both, lang), 'all': km(every, lang)}[m[1]], T(f'question.text.no_sidewalk.{town}'))]
+    read, thin = (sum(p['length_m'] for p, v in zip(rows, sides) for x in v if f(x)) for f in (known, lambda x: x[1] is not None and x[1] < 1.5)); n = f'{100 * thin / read:.0f}'
+    return [T(f'headline.{town}').replace('{n}', n).rstrip('.') + '.', re.sub(r'\{(\w+)\}', lambda m: {'n': n, 'read': km(read, lang), 'all': km(2 * every, lang)}[m[1]], T('share.sides')), T('question.text.drawn')]
+
 @pytest.mark.parametrize('town', ONLY)
-def test_a_town_with_nothing_but_a_known_plan_is_asked_about_that_and_no_figure_of_the_map_is_given(town):
+def test_a_town_without_a_list_is_asked_about_its_plan_and_the_figure_of_the_whole_town_opens_the_question_where_it_is_fair(town):
     for lang, parts in read(f'{town}-question.json').items():
-        T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; plan = PLANS[town]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and known.split('\n') == [T('measure.law'), plan[lang]]
-        assert ask.split('\n') == [T('ask'), f"1. {T(asked(plan, False))}", f"2. {T('measure.next')}"] and sources.endswith(plan['url'])
-        assert not re.search(r'\{\w+\}|None|\.\.|\d+ ?%|[\d.,]+ (m|μ)\b', '\n'.join([subject, known, ask, sign]))
+        T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; plan = PLANS[town]; first = opening(town, lang); assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and known.split('\n') == [*first, T('measure.law'), plan[lang]]
+        assert ask.split('\n') == [T('ask'), f"1. {T(asked(plan, False))}", f"2. {T('measure.next')}", *([f"3. {T('unread')}"] if first else [])] and plan['url'] in sources and ('/' + town in sources) == bool(first)
+        assert town != 'chalandri' or '%' not in known      # streets with one good and one bad side are left out there, so its share is not the town's
 
 def test_lamia_asks_about_its_plan_already(): assert 'lamia' not in PLANS and 'με ποια απόφαση' in read('lamia-question.json')['el'][-3]
 
