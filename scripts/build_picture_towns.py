@@ -88,6 +88,8 @@ UNCLEAR = {
                  '663289162-6': -1, '698873932-0': -1, '698873932-2': -1, '698873932-7': -1, '967347495-1': BOTH, '1017960524-0': BOTH, '1595912335-2': 1},
     'elefsina': {'15639583-0': 1, '60094660-6': -1, '60094753-9': 1, '588150754-1': 1, '760892307-0': -1, '966519860-9': 1, '1017208035-0': 1},
     'agioi-anargyroi-kamatero': {'175145839-5': 1, '818305269-0': -1},
+    'elliniko-argyroupoli': {'24817264-14': 1, '24817433-2': -1, '28778279-1': -1, '28778281-2': 1, '28778281-3': 1, '399515826-6': BOTH, '439437352-0': 1, '452730276-17': 1, '485510104-2': 1,
+                             '485510107-0': BOTH, '485587600-3': -1, '637506700-1': -1, '969909608-0': -1, '1029374462-0': -1, '1328583349-0': -1},
 }
 # the same in Rethymno, by PDF page
 MISREAD = {
@@ -161,7 +163,7 @@ TOWNS = {
         url='https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf',
         page=42, width=1489, box=(23.705, 37.87, 23.78, 37.925), start=[[3.39612, .00211], [.00009, 3.39066], [475393.006, 4196596.765]],
         colours=[('>2.1', (35, 184, 232)), ('1.5-2.1', (155, 252, 50)), ('<1.5', (250, 150, 152)), ('none', (225, 25, 32)), ROADS[0]],
-        window=(3, 11), block=200, reach=20, least=12, skip=[(0, 620, 365, 1053), (1172, 0, 1489, 1053), (0, 0, 370, 70)])]),
+        window=(3, 11), block=200, reach=20, least=12, skip=[(0, 620, 365, 1053), (1172, 0, 1489, 1053), (0, 0, 370, 70)], unclear=UNCLEAR['elliniko-argyroupoli'])]),
     'rethymno': dict(prefix='ret', date='2023-11', road_date='2021-11', maps=[
         dict(url=PLAN, page=412, width=1490, box=RETHYMNO, ground=False, unclear=MISREAD[412],
              start=[[5.37726, .02788], [-.02762, 6.55845], [540836.6, 3917238.178]],
