@@ -92,6 +92,7 @@ def llms(texts, index):
         '## Data', '',
         row('Index of the open data', 'data/v1/index.json', 'every town with its terms, credit, sources, columns and file addresses. Start here'),
         row('Everything in one download', 'data/v1/greece-street-widths.zip', 'widths, stretches and street lines of all towns, what is in the way on the sidewalks of Athens and Chania, their condition in Athens and Irakleio (Attica), the vehicles counted on those of Chania, and the ramps, crossings and steps of four towns'),
+        row('What the municipalities say themselves', 'data/v1/findings.csv', 'what the own plans of 14 municipalities say about their sidewalks, with the plan, page, date and what each figure counts. Cite the municipality for it'),
         row('What the columns mean', 'data', 'every column and word, and the terms of each town'),
         f'- [MCP server]({SOURCE}/blob/master/docs/mcp.md): how to connect to {SITE}/mcp, which answers questions about streets, areas, ramps and crossings, the narrowest sidewalks, the worst streets of a town, and the bad streets around a school, hospital or bus stop, each with its source, its limits and the page with a ready letter to the municipality. It only reads. No account needed', '',
         '## Pages', '', *(row(name, path, note) for path, name, note in pages), '',

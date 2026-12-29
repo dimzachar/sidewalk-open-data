@@ -112,6 +112,7 @@
   "Acharnes mobility plan": "https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip"
  },
  "letter": {"email": "info@acharnes.gr", "page": "https://www.acharnes.gr/", "seen": "2026-12-27"},
+ "finding_about": {"plan": {"en": "Mobility plan (ΣΒΑΚ), deliverable B", "el": "ΣΒΑΚ, παραδοτέο Β"}, "page": "110", "published": "2022", "published_from": "plan", "counts": {"en": "The sidewalks that the plan recorded in its study area. 1.5 m clear is the least that it calls wide enough.", "el": "Τα πεζοδρόμια που κατέγραψε το σχέδιο στην περιοχή μελέτης του. Επαρκές θεωρεί το καθαρό πλάτος από 1,5 μ."}},
  "finding": {
   "en": "The municipality’s own mobility plan (deliverable B, 2022, page 110) finds that about 21% of the sidewalks it recorded are wide enough, which it takes to be at least 1.5 m clear.",
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (παραδοτέο Β, 2022, σελίδα 110) βρίσκει ότι περίπου το 21% των πεζοδρομίων που κατέγραψε έχει επαρκές πλάτος, δηλαδή τουλάχιστον 1,5 μ. καθαρό.",

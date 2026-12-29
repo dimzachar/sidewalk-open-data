@@ -137,6 +137,7 @@
   "Agioi Anargyroi-Kamatero mobility plan": "https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf"
  },
  "letter": {"email": "agankam@agankam.gov.gr", "page": "https://agan.gov.gr/", "seen": "2026-12-27"},
+ "finding_about": {"plan": {"en": "Mobility plan (ΣΒΑΚ), stage 2", "el": "ΣΒΑΚ, στάδιο 2"}, "page": "29-30", "published": "2022-11", "published_from": "file", "counts": {"en": "The kilometres of sidewalk that the plan measured, about 15.7, in chosen areas and streets of the main network. Where a sidewalk is missing is in its table too.", "el": "Τα χιλιόμετρα πεζοδρομίου που μέτρησε το σχέδιο, περίπου 15,7, σε επιλεγμένες περιοχές και οδούς του βασικού δικτύου. Στον πίνακά του μετρά και όπου λείπει το πεζοδρόμιο."}},
  "finding": {
   "en": "The municipality’s own mobility plan (stage 2, pages 29 and 30) finds that the sidewalks it measured are 1.28 m wide on average, less than the specifications require, and that about 40% of them are as wide as required.",
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (στάδιο 2, σελίδες 29 και 30) βρίσκει ότι τα πεζοδρόμια που μέτρησε έχουν μέσο πλάτος 1,28 μ., λιγότερο από όσο απαιτούν οι προδιαγραφές, και ότι περίπου το 40% έχει το πλάτος που απαιτείται.",
