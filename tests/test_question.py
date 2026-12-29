@@ -21,7 +21,23 @@ def opened(visit, *size, **more):
 
 PROMISED = sorted(f.stem for f in (ROOT / 'data/promised').glob('*.json'))      # a plan promised wider sidewalks there, and tests/test_promised.py reads their question
 
-def test_only_towns_with_a_list_or_a_promise_have_a_question(): assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED})
+FINDINGS = town_files.findings(ROOT / 'data')
+FOUND = sorted({*FINDINGS} - {*LISTS, *PROMISED})      # the whole question is about what the municipality's own plan finds
+
+def test_only_towns_with_a_list_a_promise_or_a_finding_have_a_question(): assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED, *FOUND})
+
+@pytest.mark.parametrize('town', FOUND)
+def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_and_nothing_of_the_map(town):
+    own, about = FINDINGS[town], json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['finding_about']; year, month = about['published'].split('-')
+    for lang, parts in read(f'{town}-question.json').items():
+        subject, found, ask, source, sign = parts; T = lambda key: TEXT[f'question.text.{key}'][lang]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and source.endswith(own['url'])
+        first, *dated = found.split('\n'); assert first == own[lang] and year in found and (len(dated) == 1 and dated[0].endswith(f' {year}.') if about['published_from'] == 'file' else not dated)
+        own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {T('finding.since')}", f'2. {plan}', f"3. {T('finding.others')}"]
+        assert all(w in plan for w in {'en': ('by when', 'with what money'), 'el': ('έως πότε', 'με ποια χρήματα')}[lang]) and not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|/worst/', '\n'.join(parts))
+        assert not own.get('why') or own['why'][lang] not in found      # it speaks of the share of the map, which is not here
+
+@pytest.mark.parametrize('town, wrong', [('ilioupoli', 'ανεπαρκές'), ('elliniko-argyroupoli', 'ανεπαρκές')])
+def test_a_plan_that_finds_obstacles_is_asked_about_them_and_not_about_narrow_sidewalks(town, wrong): assert wrong not in read(f'{town}-question.json')['el'][2] and re.search('εμπόδια|εμποδίζουν', read(f'{town}-question.json')['el'][2])
 
 @pytest.mark.parametrize('town', LISTS)
 def test_it_says_what_the_picture_and_the_list_say(town):
@@ -49,9 +65,9 @@ def test_it_follows_the_town_and_the_language(visit):
     choose(page, 'heraklion'); page.wait_for_function("document.getElementById('town').dataset.town === 'heraklion'"); page.wait_for_load_state('networkidle')
     assert page.locator('#sum-ask').inner_html() == '' and not page.problems
 
-@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB')])
+@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('elliniko-argyroupoli', 'el-GR'), ('heraklion', 'en-GB')])
 def test_the_report_prints_the_same_text(visit, town, locale):
-    page = ready(visit(town=town, locale=locale)); sheets = [flat(p.get_text()) for p in report(page)]; want = read(f"{town.split('-')[0]}-question.json").get(locale[:2])
+    page = ready(visit(town=town, locale=locale)); sheets = [flat(p.get_text()) for p in report(page)]; want = read(f"{re.sub('-[1-7]$', '', town)}-question.json").get(locale[:2])
     if want: assert any(flat(TEXT['council.question'][locale[:2]]) in p and flat(want[0]) in p for p in sheets)      # the heading is not left behind at the foot of a page
     if want: assert [flat(p) for p in section(page, 'question').locator('.un p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != len(want) - 2]      # the report has the sources at its end
     else: assert section(page, 'question').count() == 0
