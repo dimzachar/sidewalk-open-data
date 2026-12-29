@@ -74,7 +74,7 @@ FINDINGS = {
                    'obstacle': 'obstacle', 'steps': 'steps', 'raised': 'raised_edge', 'kiosk': 'kiosks',
                    'problem': 'problem_sidewalk', 'rough': 'hard_to_walk', 'bad': 'bad_condition', 'taken': 'occupied', 'broken_off': 'interrupted', 'missing': 'no_sidewalk'},
     'guide_path': {v: v for v in ('whole', 'part', 'none')},
-    'condition': {v: v for v in ('poor', 'fair', 'good', 'works')},
+    'condition': {**{v: v for v in ('poor', 'fair', 'good', 'works', 'worn')}, 'good_obstacles': 'good_with_obstacles'},
 }
 
 # ramps, crossings and what else has a place of its own: the column of the town's file, by the name that the dataset gives it, and the words that differ. A word without a text stops the build
@@ -128,9 +128,9 @@ def widths(p, sources, public, greek):
     return out
 
 def marks(p, subjects):
-    """What is marked on each side: {side: {"in_the_way": kinds, "places": [[kind, metre]] or [[kind, from, to]], "guide_path": word, "condition": word}}. A side or subject about which the source says nothing is left out."""
+    """What is marked on each side: {side: {"in_the_way": kinds, "places": [[kind, metre]] or [[kind, from, to]], "guide_path": word, "condition": word}}. A side or subject about which the source says nothing is left out. Where the source does not say which sidewalk is on which side, the sides are "narrower" and "wider"."""
     out = {}
-    for side in SIDES:
+    for side in (*SIDES, 'narrower', 'wider'):
         on = {}
         for column, subject in MARKS.items():
             v = p.get(column.format(side))
@@ -146,7 +146,7 @@ def mark_rows(s, about):
     """The marks of a stretch as rows of marks.csv. about: {subject: its entry in the index}."""
     own = {'town': s['town'], 'stretch_id': s['id'], 'street_name': s['street_name'], 'length_m': s['length_m']}; half = dict(zip(('lat', 'lon'), middle(s['line'])))
     for side, on in s.get('marks', {}).items():
-        row = lambda subject, finding, extent='side', **more: {**own, 'side': side, 'side_faces': s[f'{side}_faces'], 'subject': subject, 'finding': finding, 'extent': extent, 'date': about[subject]['date'], 'source': about[subject]['source'], **half, **more}
+        row = lambda subject, finding, extent='side', **more: {**own, 'side': side, 'side_faces': s.get(f'{side}_faces'), 'subject': subject, 'finding': finding, 'extent': extent, 'date': about[subject]['date'], 'source': about[subject]['source'], **half, **more}
         for kind, a, *b in on.get('places', ()):
             b = b[0] if b else a; yield row('in_the_way', kind, 'place' if a == b else 'length', from_m=a, to_m=b, **dict(zip(('lat', 'lon'), middle(s['line'], (a + b) / 2 / s['length_m']))))
         if 'places' not in on: yield from (row('in_the_way', kind) for kind in on.get('in_the_way', ()))

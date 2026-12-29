@@ -15,8 +15,8 @@ ROWS = {t: table((V1 / x['files']['marks_csv']).read_text(encoding='utf8')) for 
 OWN = {t: {f['properties']['id']: f['properties'] for f in read(ROOT / f'data/{t}.geojson')['features']} for t in WITH}
 
 def test_only_towns_that_may_be_passed_on_have_them():
-    """Dafni-Ymittos's terms bar copying, and Irakleio's condition was cleared for the cards and the letters only."""
-    assert {'athens', 'chania'} <= set(WITH) and not {'dafni-ymittos', 'irakleio'} & set(WITH)
+    """Dafni-Ymittos's terms bar copying."""
+    assert {'athens', 'chania', 'irakleio'} <= set(WITH) and 'dafni-ymittos' not in WITH
     for town, about in INDEX['towns'].items():
         if town in WITH: continue
         assert 'marks_csv' not in about['files'] and not (V1 / f'towns/{town}-marks.csv').exists()
@@ -47,6 +47,14 @@ def test_chania_has_every_place_where_the_plan_marks_it():
     for r in ROWS['chania']:
         assert r['date'] == '' and r['subject'] == 'in_the_way' and (r['extent'] == 'place') == (r['from_m'] == r['to_m']) and r['finding'] != 'none', r
         assert lines[r['stretch_id']].distance(Point(float(r['lon']), float(r['lat']))) < 2e-6 and int(r['to_m']) <= float(r['length_m']) + 1, r
+
+def test_irakleio_has_every_rating_and_names_no_side_that_the_plan_does_not():
+    word = {'good': 'good', 'worn': 'worn', 'good_obstacles': 'good_with_obstacles'}
+    want = {(i, side): word[v] for i, p in OWN['irakleio'].items() for side in ('left', 'right', 'narrower', 'wider') if (v := p.get(f'survey_sidewalk_{side}_condition'))}
+    assert {(r['stretch_id'], r['side']): r['finding'] for r in ROWS['irakleio']} == want and len(ROWS['irakleio']) == len(want) == 584
+    for r in ROWS['irakleio']:
+        assert (r['subject'], r['extent'], r['date'], r['source']) == ('condition', 'side', '2019-12', 'irakleio-marks')
+        assert bool(r['side_faces']) == (r['side'] in ('left', 'right')), r
 
 def test_the_json_the_tables_and_the_index_say_the_same():
     for town, rows in ROWS.items():

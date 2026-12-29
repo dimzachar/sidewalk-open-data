@@ -230,6 +230,18 @@ describe("the answers", () => {
 		expect(body.about_marks.towns).toMatchObject([{ town: "chania", recorded: [{ subject: "in_the_way", date: null }] }]);
 	});
 
+	it("give the worn sidewalks of Irakleio, and name no side where the plan does not", async () => {
+		const { body } = await ask("streets_in_area", { lat: 38.0592, lon: 23.7724, radius_m: 200, marked: "poor condition" });
+		expect(body.stretches.length).toBeGreaterThan(0);
+		for (const { marks } of body.stretches) {
+			expect(Object.values(marks ?? {}).some(({ condition }) => condition === "worn")).toBe(true);
+		}
+		expect(body.stretches.some(({ marks }) => marks?.narrower?.condition && !marks.left && !marks.right)).toBe(true);
+		expect(body.about_marks.towns).toMatchObject([{ town: "irakleio", recorded: [{ subject: "condition", date: "2019-12" }] }]);
+		expect(body.about_marks.how_to_read).toContain("narrower");
+		expect(body.sources["irakleio-marks"].title).toContain("Irakleio");
+	});
+
 	it("give the ramps and crossings around a point, with totals that the pages add up to", async () => {
 		const place = { lat: 37.9868, lon: 23.7343, radius_m: 200 };
 		const { body } = await ask("ramps_and_crossings", { ...place, limit: 100 });

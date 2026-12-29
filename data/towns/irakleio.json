@@ -103,7 +103,7 @@
  },
  "open_data": {
   "town": {
-   "marks_left_out": {"condition": "Cleared for the street cards and the letters. The plan states no reuse terms, so the download waits for a yes of its own."},
+   "marks": {"condition": "irakleio-marks"},
    "coverage": {
     "en": "Main streets only: 322 of the 378 street sections in the plan’s survey, about 25 km. The others could not be placed.",
     "el": "Μόνο κύριοι δρόμοι: 322 από τα 378 οδικά τμήματα της απογραφής του σχεδίου, περίπου 25 χλμ. Τα υπόλοιπα δεν μπόρεσαν να τοποθετηθούν."
@@ -113,12 +113,12 @@
    "commercial_use": "not stated",
    "changes_allowed": "not stated",
    "terms": {
-    "en": "The site and the plan state no reuse terms. Only the widths are used, with credit.",
-    "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, με αναφορά της πηγής."
+    "en": "The site and the plan state no reuse terms. Only the widths and the condition of the sidewalks are used, with credit.",
+    "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη και η κατάσταση των πεζοδρομίων, με αναφορά της πηγής."
    },
    "credit": {
-    "en": "Widths: Municipality of Irakleio, Attica, mobility plan, phase A, December 2019. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Ηρακλείου Αττικής, ΣΒΑΚ, Α΄ φάση, Δεκέμβριος 2019. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths and condition of the sidewalks: Municipality of Irakleio, Attica, mobility plan, phase A, December 2019. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη και κατάσταση πεζοδρομίων: Δήμος Ηρακλείου Αττικής, ΣΒΑΚ, Α΄ φάση, Δεκέμβριος 2019. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": [
     "lines",
@@ -135,6 +135,16 @@
     "method": {
      "en": "Metres from the table of street sections in the mobility plan, one figure for each sidewalk of a section. Placed by street names and cross streets, and only where the plan’s own drawing has the same figures. Which sidewalk is on which side is not certain. The date is the plan’s.",
      "el": "Μέτρα από τον πίνακα οδικών τμημάτων του ΣΒΑΚ, μία τιμή για κάθε πεζοδρόμιο ενός τμήματος. Τοποθετήθηκαν με τα ονόματα των δρόμων και των κάθετων, και μόνο όπου το σχέδιο του ίδιου του ΣΒΑΚ έχει τις ίδιες τιμές. Δεν είναι βέβαιο ποιο πεζοδρόμιο είναι σε ποια πλευρά. Η ημερομηνία είναι του σχεδίου."
+    }
+   },
+   "irakleio-marks": {
+    "title": "Mobility plan of the Municipality of Irakleio, Attica, phase A, annex II: condition of the sidewalks (PDF pages 41-55)",
+    "title_el": "ΣΒΑΚ Δήμου Ηρακλείου Αττικής, Α΄ φάση, Παράρτημα ΙΙ: κατάσταση των πεζοδρομίων (σελίδες 41-55 του PDF)",
+    "url": "https://drive.google.com/drive/folders/1Hp8NhZCNDqxvsHMOSb4M-rMXx6VQ9YS7",
+    "published": "2019-12",
+    "method": {
+     "en": "The plan’s own rating of each sidewalk of a section: Κ is good, Φ is worn and ΚΕ is good with obstacles. The plan does not say how it was judged, or what the obstacles are. Which sidewalk is on which side is not certain, so where the widths of the two differ, the rows say narrower and wider instead of left and right. The date is the plan’s.",
+     "el": "Αξιολόγηση του ίδιου του σχεδίου για κάθε πεζοδρόμιο ενός τμήματος: Κ σημαίνει καλή, Φ φθαρμένο και ΚΕ καλή με εμπόδια. Το σχέδιο δεν λέει πώς κρίθηκε, ούτε ποια είναι τα εμπόδια. Δεν είναι βέβαιο ποιο πεζοδρόμιο είναι σε ποια πλευρά, γι’ αυτό όπου τα δύο πλάτη διαφέρουν οι γραμμές γράφουν narrower (το στενότερο) και wider (το φαρδύτερο) αντί για left και right. Η ημερομηνία είναι του σχεδίου."
     }
    }
   }
