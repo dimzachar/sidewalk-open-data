@@ -27,4 +27,6 @@ def save(file, make, *of):
 def tidy():
     if KEPT.exists():
         for f in KEPT.iterdir():
-            if time.time() - f.stat().st_mtime > OLD: f.unlink()
+            try:
+                if time.time() - f.stat().st_mtime > OLD: f.unlink()
+            except FileNotFoundError: pass      # another part of the build runs at the same time, and has just given its picture the final name
