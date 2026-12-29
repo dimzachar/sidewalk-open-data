@@ -126,7 +126,7 @@ A town with sidewalk widths gets the "Fix first" view by itself, whatever its wi
 
 `letter` is where the text for the municipality goes: its general email address with the page of its own website where it stands, or the page where it takes requests. Take it from no other place, and leave it out when it is not there.
 
-Leave out `order`: the town then goes last in each list. A town with today's sidewalks on streets that join each other also gets `"tools": ["routes"]`, after `python scripts/fetch_town_footpaths.py <town>`, see [Walking routes](#walking-routes). A kind of width, class or view that no town has yet also needs its colours and texts in `site/`.
+Leave out `order`: the town then goes last in each list. A town with today's sidewalks on streets that join each other also gets `"tools": ["routes"]`, after `python scripts/fetch_town_footpaths.py <town>`, see [Walking routes](#walking-routes). A town whose source could be read only where both sides of a street are alike gets `"alike_only": true`: then no share is given for a neighbourhood or around a home. A kind of width, class or view that no town has yet also needs its colours and texts in `site/`.
 
 ## One open dataset
 
