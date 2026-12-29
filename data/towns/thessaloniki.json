@@ -49,8 +49,8 @@
    "el": "<b>Πώς μετρήθηκε.</b> Ανά 4 μ. κατά μήκος του δρόμου: το οδόστρωμα από κράσπεδο σε κράσπεδο, και κάθε πεζοδρόμιο από το κράσπεδο ως τον πρώτο τοίχο, περίφραξη ή κτίριο. Το πλάτος που φαίνεται είναι η διάμεσος."
   },
   "read.thessaloniki_yards": {
-   "en": "<b>Some widths may include an open front yard.</b> Where the base map draws no wall in front of a building, the property line is not visible. Buildings set back behind a neighbouring wall were left out, and so was anything over 6 m, but some may remain.",
-   "el": "<b>Κάποια πλάτη μπορεί να περιλαμβάνουν ανοιχτή πρασιά.</b> Όπου το υπόβαθρο δεν σχεδιάζει τοίχο μπροστά από ένα κτίριο, το όριο της ιδιοκτησίας δεν φαίνεται. Τα κτίρια που βρίσκονται πιο πίσω από έναν γειτονικό τοίχο εξαιρέθηκαν, όπως και ό,τι ξεπερνά τα 6 μ., αλλά μπορεί να έχουν μείνει κάποια."
+   "en": "<b>Some widths may include an open front yard.</b> Where the base map draws no wall in front of a building, the property line is not visible. Buildings set back behind a neighbouring wall or behind the block line of the city plan were left out, and so was anything over 6 m, but some may remain.",
+   "el": "<b>Κάποια πλάτη μπορεί να περιλαμβάνουν ανοιχτή πρασιά.</b> Όπου το υπόβαθρο δεν σχεδιάζει τοίχο μπροστά από ένα κτίριο, το όριο της ιδιοκτησίας δεν φαίνεται. Τα κτίρια που βρίσκονται πιο πίσω από έναν γειτονικό τοίχο ή από τη ρυμοτομική γραμμή του σχεδίου πόλης εξαιρέθηκαν, όπως και ό,τι ξεπερνά τα 6 μ., αλλά μπορεί να έχουν μείνει κάποια."
   },
   "read.thessaloniki_blank": {
    "en": "<b>A side without a width is unknown.</b> The kerb may be missing from the base map, a planted bed or square may lie behind it, or the readings may disagree. It does not mean that there is no sidewalk.",

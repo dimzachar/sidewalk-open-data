@@ -25,6 +25,7 @@ The drawing's legend does not explain the layer of the sidewalks. That they are 
 - Sheet Γ-03 draws the two central avenues again at 1:500. Each of its 25 sidewalk outlines is on this sheet too, with the same area within 1% and the same widest point within 2 cm, so the scale is right.
 - The street lines of OpenStreetMap run between the street lines of the drawing, without a shift.
 - 25 stretches picked at random were looked at on the drawing. Two showed a street line on top of a sidewalk, which led to the rule above. The others matched.
+- On 2026-12-29 all 211 sidewalk widths were looked at on the drawing. No mistake was found.
 - Planned widths fall on round figures, as a plan's do: most read 8 m, and then 12, 14, 18 and 20 m.
 
 ## Missing
