@@ -1,5 +1,5 @@
 """Rafina, Acharnes, Elefsina, Chalkida and Kos: classes read from maps that are pictures, on the right side of each street, and blank where the picture is not clear."""
-import csv, io, json, random, sys
+import csv, io, json, random, re, sys
 import town_files
 from collections import Counter
 from pathlib import Path
@@ -69,6 +69,19 @@ def test_the_shares_are_near_those_the_plans_print():
     for c, published in (('<1.5', 34.46), ('1.5-2.1', 7.74), ('2.1-3.0', 2.81), ('>3.0', 1.71)):
         assert abs(100 * share('rafina', c) / has - 100 * published / printed) < 4, c
     assert abs(share('acharnes', '≥1.5') - 21) < 5 and abs(share('elefsina', '≥1.5') - 10) < 2 and abs(share('chalkida', '≥1.5') - 30) < 5
+
+@pytest.mark.parametrize('town, wide', [('acharnes', '≥1.5'), ('elefsina', '≥1.5'), ('chalkida', '≥1.5'), ('rafina', None)])
+def test_the_shares_written_in_the_texts_are_those_of_the_data(town, wide):
+    """They are written by hand, so they go stale when sides are read again."""
+    texts = json.loads((ROOT / 'data/towns' / f'{town}.json').read_text(encoding='utf8'))['text']; m = metres(town)
+    read = f'{100 * (1 - m[None] / sum(m.values())):.0f}%'
+    if wide:
+        streets = [(p['length_m'], p[k]) for p in ROWS[town] if p['road_class'] not in ('pedestrian', 'steps') for k in WALKS if p[k]]
+        shares = [share(town, wide), 100 * sum(l for l, c in streets if c == wide) / sum(l for l, _ in streets)]
+    else: shares = [share(town, 'none'), share(town, '<1.5'), share(town, '1.5-2.1', '2.1-3.0', '>3.0')]
+    for lang in ('en', 'el'):
+        assert re.findall(r'\d+%', texts[f'read.{town}_picture'][lang])[-1] == read, lang
+        for v in shares: assert f'{v:.0f}%' in texts[f'read.{town}_shares'][lang], (lang, v)
 
 @pytest.mark.parametrize('town, street, side, expected', [      # read by eye on the maps
     ('acharnes', 'Δεκελείας', None, '≥1.5'), ('elefsina', 'Ηρώων Πολυτεχνείου', None, '≥1.5'),
