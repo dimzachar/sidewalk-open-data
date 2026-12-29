@@ -56,6 +56,7 @@ from for_engines import NOINDEX, head
 from page_folds import fold, folds
 
 NEAR, LEAST = 150, 10
+EDGE = 20      # metres: how far outside a block may begin that has a crossing inside. The crossing itself is measured
 STREETS, METRES = 3, 100      # what a school needs for a page that search engines may show: so many streets with a name, and so many metres without a good side
 REACH = 100      # metres: a school further than this from every street of the town is not on the page, as for the walking routes
 STATES = ('none', 'narrow', 'fine', 'unknown', 'foot')
@@ -114,8 +115,11 @@ def town_schools(stretches, places, kind=SCHOOL):
         total = lambda *states: sum(m for _, state, _, m, _ in near if state in states); by = defaultdict(list)
         for x in near:
             if x[1] in ('none', 'narrow'): by[x[0]['street_name']].append(x)
+        reach = defaultdict(set)      # the blocks whose crossings can lie inside, also those with less than LEAST m there or that only begin at its edge
+        for i in streets.tree.query(ground, 'dwithin', NEAR + EDGE):
+            if not streets.s[i]['on_foot']: reach[streets.s[i]['street_name']].add(streets.s[i]['id'])
         rows = [{'name': name, 'bad': sum(x[3] for x in on), 'none': sum(x[3] for x in on if x[1] == 'none'), 'widths': build_worst.said([[w for _, _, w in x[2]] for x in on]),
-                 'worst': max(on, key=lambda x: (x[1] == 'none', x[3]))[0], 'edges': [e for x in on for e in x[4]], 'all': [e for x in (near if name else on) if x[0]['street_name'] == name for e in x[4]], 'own': [x[0]['id'] for x in (near if name else on) if x[0]['street_name'] == name]} for name, on in by.items()]
+                 'worst': max(on, key=lambda x: (x[1] == 'none', x[3]))[0], 'edges': [e for x in on for e in x[4]], 'all': [e for x in (near if name else on) if x[0]['street_name'] == name for e in x[4]], 'own': sorted(reach[name]) if name else [x[0]['id'] for x in on]} for name, on in by.items()]
         lines, outline = drawing(streets, ground, B.to_m(*school['xy']))
         found.append({'name': school['name'], 'osm': school['osm'], 'xy': school['xy'], 'was': school.get('was', []), 'stop': stop.get(tuple(school['xy'])), 'metres': [total('none', 'narrow'), total('none'), total('fine'), total('unknown')], 'lines': lines, 'ground': outline, 'by': stop[tuple(school['xy'])]['name'] if stop else next((s['street_name'] for s, *_ in near if s['street_name']), None),
                       'streets': sorted(rows, key=lambda r: (not r['name'], -round(r['bad']), r['name'])), 'used': {(w['source'], (w.get('date') or '')[:4]) for x in near for _, _, w in x[2] if w}})
