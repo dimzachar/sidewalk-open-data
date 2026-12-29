@@ -112,6 +112,13 @@ def test_a_side_that_the_map_does_not_show_clearly_stays_blank(town):
     for name, side in build_picture_towns.UNCLEAR[town].items():
         for s in side if isinstance(side, tuple) else (side,): assert not rows[f"{t['prefix']}-{name}"][WALKS[0 if s == 1 else 1]], f'{name}: blank, but still on the map as an unknown street'
 
+@pytest.mark.parametrize('town', build_picture_towns.UNCLEAR_ROADS)
+def test_a_road_width_that_belongs_to_something_else_stays_blank(town):
+    """Compared with the map by eye: the colour there is another street's, the border of the town or OpenStreetMap's own."""
+    rows = {f['properties']['id']: f['properties'] for f in load(f'{town}.geojson')['features']}; t = build_picture_towns.TOWNS[town]; left_out = build_picture_towns.UNCLEAR_ROADS[town]
+    assert dict.fromkeys(left_out, 0) in [m.get('unclear') for m in t['maps']]
+    assert not [n for n in left_out if rows[f"{t['prefix']}-{n}"]['survey_road_class_m']]
+
 # --- reading a picture whose answer is known
 
 COLOURS = [(16, 112, 40), (226, 250, 50), (210, 10, 25)]
