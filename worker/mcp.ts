@@ -157,6 +157,9 @@ const ON_A_SIDE = {
 	"poor condition": ({ condition }: Marks) => condition === "poor",
 };
 type Marked = keyof typeof ON_A_SIDE;
+/** What a source must have looked for, before an empty answer says anything. */
+const SUBJECT = { "something in the way": "in_the_way", "guide path": "guide_path", "poor condition": "condition" } as const;
+const looked = ({ marks }: Stretch, subject: keyof Marks) => Object.values(marks ?? {}).some((on) => on[subject] !== undefined);
 const hasMark = ({ marks }: Stretch, wanted: Marked) => Object.values(marks ?? {}).some(ON_A_SIDE[wanted]);
 
 const FEATURES =
@@ -365,8 +368,8 @@ function buildServer(): McpServer {
 				...(all.length
 					? null
 					: { note: "No street in the dataset here. That is not a finding about the streets: see list_towns for the places covered." }),
-				...(marked !== undefined && all.length && !all.some(({ marks }) => marks)
-					? { important: "No source here records marks for these streets. That does not mean that there is nothing." }
+				...(marked !== undefined && all.length && !all.some((stretch) => looked(stretch, SUBJECT[marked]))
+					? { important: `No source here records "${marked}" for these streets. That does not mean that there is none.` }
 					: null),
 				metres_of_street_in_the_area: lengths(all),
 				...page(wanted.length, offset, shown.length),
