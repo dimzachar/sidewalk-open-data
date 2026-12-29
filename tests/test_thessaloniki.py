@@ -83,7 +83,7 @@ def test_a_building_behind_the_block_line_of_the_plan_has_a_yard():
     assert len(whole) == 1 and whole[0].distance(Point(10, 5)) > 4
 
 def test_a_side_that_is_no_sidewalk_on_the_drawing_stays_blank():
-    """Looked at by eye: planted strips between carriageways, strips beside the ring road's barrier, flower beds."""
+    """Looked at by eye: planted strips between carriageways, strips beside the ring road's barrier, flower beds, fenced front yards."""
     rows = {p['id']: p for p in ROWS}
     for name in build.NOT_WALKS: assert rows[f'the-{name[:-1]}'][f"{WALKS['LR'.index(name[-1])]}_m"] is None, name
 

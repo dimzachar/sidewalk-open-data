@@ -46,8 +46,8 @@
    "el": "<b>Αποτυπώθηκε μόνο το κέντρο των Αχαρνών.</b> Ο υπόλοιπος δήμος είναι άγνωστος."
   },
   "read.acharnes_picture": {
-   "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On test maps drawn the same way, where the answer was known, about 99% of the readings were right. Here 89% of the street sides could be read. The rest are unknown.",
-   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Εδώ διαβάστηκε το 89% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
+   "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On test maps drawn the same way, where the answer was known, about 99% of the readings were right. Here 88% of the street sides could be read. The rest are unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Εδώ διαβάστηκε το 88% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
   },
   "read.acharnes_shares": {
    "en": "<b>The plan says</b> that about 21% of the sidewalks it surveyed are wide enough. By length, 17% of those read here are in its class of 1.5 m or more, or 14% without the pedestrian streets, which the figures on this page leave out.",
