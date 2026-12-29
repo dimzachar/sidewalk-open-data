@@ -97,5 +97,12 @@
   "email": "info@oraiokastro.gr",
   "page": "https://oraiokastro.gr/",
   "seen": "2026-12-29"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality announced on 3 July 2024 that its accessibility plan was complete.",
+  "el": "Ο δήμος ανακοίνωσε στις 3 Ιουλίου 2024 ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://oraiokastro.gr/ylopoiithike-to-schedio-astikis-prosvasimotitas-tou-dimou-oraiokastrou/",
+  "seen": "2026-12-29"
  }
 }
