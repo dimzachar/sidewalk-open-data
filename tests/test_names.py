@@ -8,9 +8,10 @@ from test_map import ready
 DATA = Path(__file__).parent.parent / 'data'
 
 def names(page, zoom):
-    """The names on the map after pressing a zoom button, each with points along it."""
-    page.evaluate("""() => {if(self.wrote===undefined){const under=Names.prototype._under;Names.prototype._under=function(...a){under.apply(this,a);self.wrote=this.shown}}self.wrote=null}""")
-    page.click('.leaflet-control-zoom-' + zoom); page.wait_for_function('self.wrote?.length'); page.wait_for_timeout(400)
+    """The names on the map after pressing a zoom button, each with points along it. The map may start to move late: names that were written before that are not meant."""
+    page.evaluate("""() => {if(self.wrote===undefined){const under=Names.prototype._under;self.scale=()=>document.querySelector('.leaflet-control-scale-line').textContent;
+        Names.prototype._under=function(...a){under.apply(this,a);self.wrote=this.shown;self.wroteAt=this._map._animatingZoom||self.scale()}}self.wrote=null;self.before=self.scale()}""")
+    page.click('.leaflet-control-zoom-' + zoom); page.wait_for_function('self.wrote?.length && self.wroteAt !== true && self.wroteAt !== self.before'); page.wait_for_timeout(400)
     return page.evaluate('self.wrote')
 
 def opened(visit, town):

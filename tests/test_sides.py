@@ -9,9 +9,12 @@ on = lambda page: page.locator('#card').get_attribute('data-side')
 part = lambda page: page.evaluate("document.querySelector('.rep form').part.value")
 
 def still(page):
-    """The numbers are there and the map has stopped moving."""
-    page.locator(MARKS).nth(1).wait_for(); page.evaluate('() => { self.wasAt = null }')
-    page.wait_for_function("() => {const at = JSON.stringify([...document.querySelectorAll('#map .side')].map(e => e.getBoundingClientRect())), was = self.wasAt; self.wasAt = at; return at === was}", polling=250)
+    """The numbers are there and the map has stopped moving. A zoom starts only with the next frame, which can be late on a busy machine: so the map has to stay
+    as it is for some frames, and not for some time. What was asked for before this gets its frame first."""
+    page.locator(MARKS).nth(1).wait_for()
+    page.evaluate("""() => new Promise(done => { let was, same = 0; const look = () => {
+        const at = JSON.stringify([...document.querySelectorAll('#map .side')].map(e => e.getBoundingClientRect()));
+        same = at === was ? same + 1 : 0; was = at; same < 4 ? requestAnimationFrame(look) : done() }; requestAnimationFrame(look) })""")
 
 def beside(page, side, far=9):
     """A place on the map so many pixels from the middle of the open street, towards the number of this side."""

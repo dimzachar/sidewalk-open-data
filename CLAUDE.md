@@ -14,6 +14,8 @@ A new town gets files of its own and changes no shared one: see "Adding a town" 
 
 A new width column needs its own source test. Do not loosen a test to make a change pass.
 
+A test waits for what it looks at, never for some milliseconds: GitHub's machines can be slow. `painted(page)` waits for the map's pixels, and `page.wait_for_url()` for a page that a link opens, because its text is in English until its script picks the language. A test that fails now and then has a cause: run it with late files and late frames before calling it chance.
+
 A test of one town or feature never lists everything the page has, such as all its views or towns, because the next pull request adds one. Ask only for what the test is about, as in `{'walk', 'fix'} <= views(page)`.
 
 ## A new feature on the page

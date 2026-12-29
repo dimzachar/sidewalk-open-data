@@ -1,5 +1,5 @@
 """Sidewalks in poor condition by width: counted only where the survey says both, on the same side, and never called accessible."""
-from conftest import details, street_of
+from conftest import details, painted, street_of
 import json, re
 from collections import defaultdict
 from pathlib import Path
@@ -57,7 +57,7 @@ def test_only_those_sides_stay_on_the_map(visit):
     page = opened(visit); before = colours(page); only = lambda k: page.locator(f'#broken-{k} .only')
     only('narrow').click(); page.wait_for_timeout(300)
     assert only('narrow').get_attribute('aria-pressed') == 'true' and colours(page) < before
-    narrow = page.evaluate(PAINTED); page.click('#broken-wide summary'); page.wait_for_selector('#broken-wide .rk'); only('wide').click(); page.wait_for_timeout(300)
+    painted(page); narrow = page.evaluate(PAINTED); page.click('#broken-wide summary'); page.wait_for_selector('#broken-wide .rk'); only('wide').click(); page.wait_for_timeout(300); painted(page)
     assert 0 < page.evaluate(PAINTED) < narrow and only('narrow').get_attribute('aria-pressed') == 'false'       # far fewer streets, and one list at a time
     page.click('#broken-wide summary'); page.wait_for_timeout(300); assert colours(page) == before        # closing the list brings the other streets back
     only('narrow').click(); page.click('#m-walk'); page.wait_for_timeout(300)
