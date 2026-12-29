@@ -1,5 +1,5 @@
 """What a municipality's own plan says about its sidewalks (finding in data/towns/<town>.json): quoted with its page in the letters, the report of the town and the question for the council."""
-import json, re
+import html, json, re
 from pathlib import Path
 import pytest
 import town_files
@@ -9,6 +9,7 @@ from test_ramps_in_letters import place
 from test_report import flat, report
 
 ROOT = Path(__file__).parent.parent
+TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 TOWNS, FINDINGS = town_files.files(ROOT / 'data'), town_files.findings(ROOT / 'data')
 read = lambda path: json.loads((ROOT / '_site' / path).read_text(encoding='utf8'))
 # the terms of these towns bar copying from their plans, or Dim's yes was for the widths alone (docs/findings.md)
@@ -54,3 +55,20 @@ def test_the_letter_about_a_place_quotes_it_only_where_it_fits(visit, kind):
 def test_a_letter_is_of_use_when_it_does_not_load(visit):
     page = visit(town='rafina'); page.route('**/findings.json', lambda r: r.abort()); ready(page, False); opened(page, 'Μαραθώνος')
     assert FINDINGS['rafina']['el'] not in page.input_value('#ask-body') and 'Ευχαριστώ' in page.input_value('#ask-body')
+
+def test_the_pages_that_people_share_quote_it_with_the_address_of_the_plan():
+    """Under the list of the worst streets, and in the row of /compare where /grade/<town> leads, with why the figures differ only where a share stands above it."""
+    page_of = lambda file: (ROOT / '_site' / file).read_text(encoding='utf8'); esc = html.escape; lists = {f.stem for f in (ROOT / '_site/worst').iterdir()}; graded = {f.stem for f in (ROOT / '_site/grade').iterdir()}; assert {'chania', 'rafina'} <= lists and {'lamia', 'rafina'} <= graded
+    for town in lists | graded:
+        own = FINDINGS.get(town); places = [(page_of(f'worst/{town}.html'), False)] if town in lists else []
+        if town in graded: places.append((''.join(re.findall(rf'<li data-town="{town}" id="{town}-(?:en|el)">.*?</details></li>', page_of('compare.html'), re.S)), True))
+        for text, share in places:
+            assert text.count('<p class="own">') == (2 if own else 0), town
+            for lang in ('en', 'el') if own else (): assert esc(own[lang]) in text and f'href="{esc(own["url"])}">{TEXT["finding.plan"][lang]}</a>' in text and ('why' not in own or (esc(own['why'][lang]) in text) == share), town
+        for file in [f'{k}/{town}.html' for k, there in (('worst', lists), ('grade', graded)) if town in there]:
+            said = re.search('og:description" content="(.*?)"', page_of(file))[1]; assert (esc(own['el']) in said) if own else 'του ίδιου του δήμου' not in said, file
+
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+def test_on_a_phone_it_is_one_short_paragraph_under_the_list(visit, locale):
+    page = visit(360, 780, town='', locale=locale); page.goto(f'{page.site}worst/chania'); at = page.locator('main:visible .own'); assert at.count() == 1 and at.bounding_box()['height'] < 260
+    assert page.evaluate("() => { const m = [...document.querySelectorAll('main')].find(m => !m.hidden); return m.querySelector('ol').compareDocumentPosition(m.querySelector('.own')) & 4 }") and page.evaluate('document.documentElement.scrollWidth') <= 360 and not page.problems

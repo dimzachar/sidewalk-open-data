@@ -9,8 +9,8 @@
   "el": "στη Ραφήνα"
  },
  "compare": {"note": {
-  "en": "The plan’s own table gives 87%: 53% with no sidewalk and 34% under 1.5 m. It does not match the plan’s map, from which the widths here were read. By that figure the grade would be F too.",
-  "el": "Ο πίνακας του ίδιου του σχεδίου δίνει 87%: 53% χωρίς πεζοδρόμιο και 34% κάτω από 1,5 μ. Δεν ταιριάζει με τον χάρτη του σχεδίου, από τον οποίο διαβάστηκαν τα πλάτη εδώ. Και με αυτό το ποσοστό ο βαθμός θα ήταν F."
+  "en": "By the plan’s figure the grade would be F too.",
+  "el": "Με το ποσοστό του σχεδίου ο βαθμός θα ήταν πάλι F."
  }},
  "map": {
   "file": "rafina",
