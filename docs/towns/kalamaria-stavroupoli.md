@@ -15,7 +15,7 @@
 - A blank side is unknown. Nothing here says "no sidewalk". Streets for people on foot are not measured.
 - Kalamaria marks 11 lines as not for publication. They are not used.
 - Check on 2026-12-26: on 6 random stretches of each town the numbers matched the drawing. No published survey was found to compare with.
-- Check on 2026-12-29: all 232 sidewalks of Stavroupoli were looked at on the drawing, and about 500 of the 1,903 of Kalamaria: the widest, the narrowest, those from three readings, those with a flower bed or another street behind, the streets that put a school on the list, and others at random. No mistake was found.
+- Check on 2026-12-29: all 232 sidewalks of Stavroupoli were looked at on the drawing, and about 500 of the 1,903 of Kalamaria: the widest, the narrowest, those from three readings, those with a flower bed or another street behind, the streets that put a school on the list, and others at random. No mistake was found. A second look read 215 more of Kalamaria, all those that could hide a front yard: every side with a wall inside the strip, and every one from 1.5 m up that ends at a building. None does, because a building counts only on the line of its block.
 - Polichni and Efkarpia, the other parts of Pavlos Melas, are not covered.
 
 ## Terms

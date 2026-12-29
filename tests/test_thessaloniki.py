@@ -76,11 +76,19 @@ def test_a_building_behind_the_block_line_of_the_plan_has_a_yard():
     way = lambda front: [(Point(x, 0), (x, front)) for x in (10, 20, 30)]; line = [LineString([(-5, 5), (65, 5)])]; tree = STRtree(line)
     behind = lambda front: build.behind_plan(way(front), line, tree)
     assert behind(8) == pytest.approx(3) and behind(4) == pytest.approx(-1) and behind(-8) is None and build.behind_plan([], line, tree) is None
-    assert build.is_yard(5, behind(8), []) and not build.is_yard(2.2, behind(5.2), []) and not build.is_yard(5, None, [])
-    assert not build.is_yard(3, 3, [])                                                        # the line lies on the kerb: it says nothing about the sidewalk
-    assert not build.is_yard(5, 3, [(5, 'wall')] * 2) and build.is_yard(5, 3, [(5, 'wall'), (2, 'wall')])     # walls that stand as far back, and one that stands nearer
+    assert build.is_yard(5, behind(8), None, []) and not build.is_yard(2.2, behind(5.2), None, []) and not build.is_yard(5, None, None, [])
+    assert not build.is_yard(5, 3, None, [(5, 'wall')] * 2) and build.is_yard(5, 3, None, [(5, 'wall'), (2, 'wall')])     # walls that stand as far back, and one that stands nearer
     whole = build.plan_lines([box(0, 0, 10, 10), box(10, 0, 20, 10)])                         # a block cut by the edge of a tile
     assert len(whole) == 1 and whole[0].distance(Point(10, 5)) > 4
+
+def test_a_side_stays_blank_where_the_plan_leaves_doubt():
+    """behind: how far the building stands behind the block line; across: the same on the other side of the street."""
+    yard = lambda w, behind, across: build.is_yard(w, behind, across, [])
+    assert yard(3.5, .7, 1) and not yard(3.5, .7, 0) and not yard(3.5, .3, 1)                 # both sides stand back from their lines
+    assert yard(3.5, 1.2, None) and not yard(3.5, .9, None) and yard(3.5, 1.2, 0)             # nothing shows that the plan is off its place
+    assert not yard(3.5, 1.2, -1.2) and not yard(3, 3, 0)                                     # drawn off its place; the line lies on the kerb
+    assert not yard(1.9, 1.2, 1.2)                                                            # too narrow to hold a yard and a sidewalk
+    assert yard(3.5, 1.6, -1.2)                                                               # far behind the line, whatever stands across
 
 def test_a_side_that_is_no_sidewalk_on_the_drawing_stays_blank():
     """Looked at by eye: planted strips between carriageways, strips beside the ring road's barrier, flower beds, fenced front yards."""

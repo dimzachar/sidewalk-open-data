@@ -10,7 +10,7 @@ Each is the median of its readings, kept only where at least 3 readings and half
 A building behind an open front yard would make the sidewalk too wide. So where a side has a wall or fence, on this stretch or the
 next one of the same street line, buildings further back are left out, and a sidewalk of more than WIDEST metres is left blank. Where no wall
 is drawn, the block line of the city plan (layer OT_all_thess) decides: a building that stands SET_BACK behind it has an open yard in front,
-so the side is left blank. A side with no kerb line stays blank too: the map does not say whether the sidewalk is missing or was not drawn.
+so the side is left blank, and so is one that stands less far behind it where nothing shows that the plan is off its place (is_yard). A side with no kerb line stays blank too: the map does not say whether the sidewalk is missing or was not drawn.
 NOT_WALKS lists sides that were read off something else than a sidewalk, found by looking at the drawing.
 """
 import csv, json, math, os, statistics as st, sys
@@ -34,6 +34,7 @@ PARALLEL, NEAR, WIDEST = 25, 15, 6.0              # degrees; metres from a block
 THIN, NARROWEST = .3, 2.5                         # metres: below these, two lines of the same thing were read, not a sidewalk or a road
 ROAD_SPREAD, WALK_SPREAD, BEHIND = 1.5, .8, .5    # metres: how far the middle half of the readings may differ; how far behind a wall a building is set back
 SET_BACK, PLAN_WALK = 1.5, .3                     # metres: a building this far behind the plan's block line has a yard; nearer than this to the kerb, the line says nothing
+ROOM, BOTH_BACK = 2.0, .8                          # metres: a narrower strip is not doubted when the plan is unclear; set back on both sides of the street
 # Sides left blank after a look at the drawing, on 2026-12-29: the stretch and L or R for its left or right side.
 NOT_WALKS = {*(
     # the wall of the planted strip between the two carriageways of a divided road
@@ -146,19 +147,28 @@ def plan_lines(blocks):
     return list(getattr(edge, 'geoms', [edge]))
 
 def behind_plan(ways, plan, tree):
-    """How many metres behind the plan's block line the fronts stand (their median; less than 0: before it), None where no line is near."""
+    """How many metres behind the plan's block line the fronts stand (their median; less than 0: before it), None where no line is near two of them."""
     out = []
     for p, (x, y) in ways:
         far = math.hypot(x - p.x, y - p.y); ux, uy = (x - p.x) / far, (y - p.y) / far; start = Point(p.x - 3 * ux, p.y - 3 * uy)
         ray = LineString([start, (x + 9 * ux, y + 9 * uy)]); cuts = [c for i in tree.query(ray, 'intersects') for c in [plan[i].intersection(ray)]]
         found = [far + 3 - g.distance(start) for c in cuts for g in getattr(c, 'geoms', [c])]
         if found: out.append(min(found, key=abs))
-    return st.median(out) if out else None
+    return st.median(out) if len(out) > 1 else None
 
-def is_yard(w, behind, near):
-    """True where a sidewalk that ends at a building holds an open yard too; `near` holds the readings here and on the stretches before and after.
-    Walls that stand no nearer than the building show that the sidewalk does reach it."""
-    if behind is None or behind < SET_BACK or w - behind < PLAN_WALK: return False
+def is_yard(w, behind, across, near):
+    """True where a sidewalk that ends at a building holds an open yard too, or may well do.
+    behind, across: how far behind the block line the fronts stand on this side and on the other side of the street, or None
+    near: the readings here and on the stretches before and after. Walls that stand no nearer than the building show that the sidewalk reaches it.
+    A building a little behind the line counts only where the other side does not show that the plan is drawn off its place."""
+    if behind is None: return False
+    leaves = w - behind >= PLAN_WALK                                 # the line does not lie on the kerb or over the road
+    if not (behind >= SET_BACK and leaves):
+        if w < ROOM: return False
+        if across is None: doubt = behind >= 1
+        elif across >= BOTH_BACK: doubt = behind >= .5               # both sides stand back from their lines
+        else: doubt = behind >= 1 and leaves and across > -BOTH_BACK
+        if not doubt: return False
     walls = [f for f, k in near if k == WALL]
     return len(walls) < 2 or min(walls) < w - BEHIND
 
@@ -176,7 +186,7 @@ def main(cache, data):
         beside = lambda s: [f for j in (k - 1, k + 1) if (way, j) in read for f in read[way, j][2][s]]
         def walk(s):
             got = front(fronts[s], n, beside(s)); listed = f'{way}-{k}{"L" if s == 1 else "R"}' in NOT_WALKS
-            if got[0] is None or not listed and not (got[2] == HOUSE and is_yard(got[0], behind_plan(seen[way, k][s], plan, ptree), [*fronts[s], *beside(s)])): return got
+            if got[0] is None or not listed and not (got[2] == HOUSE and is_yard(got[0], *(behind_plan(seen[way, k][z], plan, ptree) for z in (s, -s)), [*fronts[s], *beside(s)])): return got
             out[listed] += 1; return None, None, None
         (w, m), (l, lm, lk), (r, rm, rk) = settle(road, n, ROAD_SPREAD), walk(1), walk(-1)
         if w is not None and w < NARROWEST: w = m = None
