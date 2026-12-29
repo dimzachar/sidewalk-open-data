@@ -1,7 +1,7 @@
 """The page that ranks towns: only like with like, every town on it, and figures that anyone can recompute from the towns' own files."""
 import json, re
 from pathlib import Path
-import pytest
+import pymupdf, pytest
 import build_compare as C, town_files
 
 ROOT = Path(__file__).parent.parent
@@ -92,3 +92,11 @@ def test_visitors_reach_it_from_the_map_and_can_quote_it(visit, locale, title, w
     assert title not in page.locator('main:visible h1').inner_text()
     page.click('main:visible li[data-town="lamia"] summary'); page.locator('main:visible a[href="./#lamia"]').first.click(); page.wait_for_function("document.querySelector('#town').value.match(/Lamia|Λαμία/)")
     assert page.problems == []
+
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+def test_on_paper_the_first_list_is_not_spread_over_half_empty_sheets(visit, locale):
+    """The pictures repeat the figures beside them, and once each took a sheet of its own."""
+    page = visit(1280, 800, locale=locale); page.goto(page.site + 'compare'); page.evaluate("dispatchEvent(new Event('beforeprint'))"); lang = locale[:2]
+    sheets = [re.sub(r'\s+', ' ', p.get_text()) for p in pymupdf.open(stream=page.pdf(format='A4'), filetype='pdf')]
+    for t in LISTS[0]['towns']: assert TEXT[f"area.{t['town']}"][lang] in sheets[0] + sheets[1], t['town']
+    assert TEXT[f"area.{LISTS[0]['towns'][0]['town']}"][lang] in sheets[0] and len(sheets) <= 8 and not page.problems
