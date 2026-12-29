@@ -719,31 +719,32 @@
   "municipality_el": "Ωραιόκαστρο",
   "regional_unit": "Thessaloniki",
   "population_2021": 40114,
-  "status": "unreachable",
+  "status": "planned only",
   "sources": [
    {
-    "title": "Οικοδομικά τετράγωνα, Οικοδομική γραμμή, Οδικό Δίκτυο (ΓΠΣ 2024)",
-    "url": "https://gis.oraiokastro.gr/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "title": "Οικοδομικά τετράγωνα (v_tsp_pol_ot)",
+    "url": "https://data.europa.eu/data/datasets/gis-oraiokastro-wms-oraiokastro_vec-v_tsp_pol_ot",
     "page": null,
     "kind": "city plan",
     "covers": [
      "planned street"
     ],
-    "form": "unknown",
-    "date": null,
-    "terms": "none found",
-    "checked": "search result only",
-    "note": "Layers v_tsp_pol_ot, v_tsp_lin_ot_oikodomiki and roa_lin_odiko_diktyo_gps_2024 are listed on data.europa.eu. The first would give planned whole-street width. The service was allowed here but answered with error 502 or 504 on every try."
+    "form": "vector",
+    "date": "2026-11-26",
+    "terms": "CC BY 4.0 in the national catalogue",
+    "checked": "opened",
+    "note": "1,448 blocks, 785 of them with a named plan. Gives the planned width of the whole street. The road layers of the same server have no width."
    }
   ],
   "looked_at": [
    "own GIS site: https://gis.oraiokastro.gr: timed out again",
    "search: Δήμος Ωραιοκάστρου ΣΒΑΚ παραδοτέο στάδιο 2 υφιστάμενη κατάσταση πεζοδρόμια πλάτος oraiokastro.gr",
    "tried again 2026-12-27: the page of gis.oraiokastro.gr answers, but the map server behind it gives 504 after 90 seconds, also for one feature",
-   "tried again 2026-12-27: oraiokastro.gr: the accessibility plan is finished (July 2024), but only press releases are published. Its terms of use bar changes and commercial use"
+   "tried again 2026-12-27: oraiokastro.gr: the accessibility plan is finished (July 2024), but only press releases are published. Its terms of use bar changes and commercial use",
+   "opened 2026-12-29: the map server at gis.oraiokastro.gr answers: 210 layers, none with the width of a road or sidewalk, kerbs, ramps or obstacles"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-27"
+  "checked_on": "2026-12-29"
  },
  {
   "municipality": "Alexandreia",

@@ -13,7 +13,7 @@ import build_city_plan as build
 from test_map import colours, english, ready
 
 DATA = {t: json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['features'] for t in build.TOWNS}
-KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'syros-ermoupoli': 3.9, 'peristeri': 280, 'voula': 85, 'katerini': 195, 'penteli': 95, 'volos': 165,
+KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'oraiokastro': 65, 'syros-ermoupoli': 3.9, 'peristeri': 280, 'voula': 85, 'katerini': 195, 'penteli': 95, 'volos': 165,
       'rhodes': 70, 'ioannina': 230, 'kordelio-evosmos': 128, 'kallithea': 70, 'glyfada': 160,
       'trikala': 160, 'alexandroupoli': 101, 'karditsa': 130, 'veria': 109, 'drama': 112, 'xanthi': 78, 'komotini': 73, 'kifisia': 235, 'neapoli-sykies': 89, 'nea-smyrni': 63,
       'corinth': 62, 'tripoli': 73, 'pyrgos': 48, 'livadeia': 44, 'preveza': 44, 'arta': 36, 'lefkada': 20, 'zakynthos': 24, 'sparta': 38, 'nafplio': 34, 'argostoli': 29, 'kastoria': 55, 'grevena': 28, 'igoumenitsa': 40, 'edessa': 39, 'kilkis': 51, 'karpenisi': 28, 'amfissa': 23, 'mytilene': 38}         # planned widths in each are at least this long
@@ -179,7 +179,7 @@ def opened(page, town='heraklion', name='Heraklion'):
 NOT_HELD = {'nikaia-rentis', 'keratsini-drapetsona', 'maroussi'}           # some of today's widths exist there but are not used here, so the page must not say none was found
 PLACES = [('nikaia-rentis', 'Nikaia-Rentis', 'a55eca78-e69f-426d-9c64-78f3478587aa'), ('heraklion', 'Heraklion', 'tsp_pol_ot'), ('patras', 'Patras', 'gissrvweb.geopatras.gr/webapps/g-opengeodata/'), ('agrinio', 'Agrinio', 'agriniovec-tsp_pol_ot'), ('messolonghi', 'Messolonghi', 'mesvec-tsp_pol_ot'), ('kalamata', 'Kalamata', 'klmtvec-tsp_pol_ot'),
           ('ilion', 'Ilion', 'ilionvec-tsp_pol_oikodomika_tetragona'), ('egaleo', 'Egaleo', 'gis-tsp_pol_ot'), ('agia-paraskevi', 'Agia Paraskevi', 'vec-tsp_pol_ot_xoris_tropop_ex'),
-          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2'), ('delta', 'Delta', 'delta_vec-tsp_pol_ot'), ('syros-ermoupoli', 'Syros-Ermoupoli', 'syros-tsp_pol_ot'), ('peristeri', 'Peristeri', 'YpovathroNew/FeatureServer/0'), ('voula', 'Voula', 'bd4f4cde-daca-4eab-829a-22a58a4797b9'), ('katerini', 'Katerini', '?page_id=29784'), ('kifisia', 'Kifisia', 'sdigmap.tee.gov.gr/sdmquery/public/'), ('penteli', 'Penteli', '%CE%B3%CE%B5%CF%89%CF%80%CF%8D%CE%BB%CE%B7/')]
+          ('keratsini-drapetsona', 'Keratsini-Drapetsona', 'vec-ydom_pol_ot'), ('maroussi', 'Maroussi', 'maroussi-mar_ot_pl_geom_new_kxkf_v2'), ('delta', 'Delta', 'delta_vec-tsp_pol_ot'), ('oraiokastro', 'Oraiokastro', 'oraiokastro_vec-v_tsp_pol_ot'), ('syros-ermoupoli', 'Syros-Ermoupoli', 'syros-tsp_pol_ot'), ('peristeri', 'Peristeri', 'YpovathroNew/FeatureServer/0'), ('voula', 'Voula', 'bd4f4cde-daca-4eab-829a-22a58a4797b9'), ('katerini', 'Katerini', '?page_id=29784'), ('kifisia', 'Kifisia', 'sdigmap.tee.gov.gr/sdmquery/public/'), ('penteli', 'Penteli', '%CE%B3%CE%B5%CF%89%CF%80%CF%8D%CE%BB%CE%B7/')]
 
 @pytest.mark.parametrize('town, name, source', PLACES)
 def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, name, source):
@@ -217,3 +217,8 @@ def test_a_link_opens_heraklion_and_a_street_is_found(visit):
 def test_it_is_all_greek_and_fits(visit, width, town, name):
     page = opened(ready(visit(width, 780, locale='el-GR')), town, name)
     assert not english(page) - {'CC', 'BY'} and page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems
+
+def test_a_strip_of_green_is_told_from_a_block_also_where_it_bends():
+    """Oraiokastro: the layer draws the green in the middle of a street as a block. Beside it the whole street is not clear."""
+    strip, bent, block = Polygon([(0, 0), (90, 0), (90, 6), (0, 6)]), LineString([(0, 0), (60, 0), (60, 60)]).buffer(3), Polygon([(0, 0), (60, 0), (60, 30), (0, 30)])
+    assert [build.narrow(b) for b in (strip, bent, block)] == [True, True, False]

@@ -27,6 +27,7 @@ from map_layer import feature, side, write
 WFS = '/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&srsName=EPSG:2100&outputFormat=application/json&typeNames='
 PATRAS = 'https://portal.gispatras.gr/public_rasters/publish/OpenGeodata/%CE%9F%CE%99%CE%9A%CE%9F%CE%94%CE%9F%CE%9C%CE%99%CE%9A%CE%91%20%CE%A4%CE%95%CE%A4%CE%A1%CE%91%CE%93%CE%A9%CE%9D%CE%91%20%CE%A3%CE%A7%CE%95%CE%94%CE%99%CE%9F%CE%A5%20%CE%A0%CE%9F%CE%9B%CE%95%CE%A9%CE%A3_v2025.zip'
 NIKAIA = 'https://gis.nikaia-rentis.gov.gr' + WFS + 'geonode:'
+ORAIOKASTRO = 'https://gis.oraiokastro.gr' + WFS + 'oraiokastro_vec:'
 VOLOS = 'https://services1.arcgis.com/pEPtv3H99tct0yyg/arcgis/rest/services/GIS_%CE%94%CE%AE%CE%BC%CE%BF%CF%82_%CE%92%CF%8C%CE%BB%CE%BF%CF%85/FeatureServer/22/query?where=1%3D1&outFields=*&outSR=2100&orderByFields=OBJECTID_1&f=geojson&resultRecordCount=1000&resultOffset='
 PERISTERI = ('https://pgis.peristeri.gr/server/rest/services/peristeri/YpovathroNew/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=2100&f=json'
              '&orderByFields=objectid&resultRecordCount=1000')
@@ -52,6 +53,7 @@ TOWNS = {
     'keratsini-drapetsona': ('ker', (23.607, 37.943, 23.636, 37.980), (3, 4), 'https://services.keratsini-drapetsona.gr' + WFS + 'vec:ydom_pol_ot'),
     'maroussi': ('mar', (23.774, 38.024, 23.832, 38.068), (5, 4), 'https://gis.maroussi.gr' + WFS + 'maroussi:mar_ot_pl_geom_new_kxkf_v2'),
     'delta': ('del', (22.634, 40.601, 22.868, 40.702), (13, 6), 'https://gis.dimosdelta.gr' + WFS + 'delta_vec:tsp_pol_ot'),
+    'oraiokastro': ('ora', (22.789, 40.682, 22.982, 40.820), (16, 14), ORAIOKASTRO + 'v_tsp_pol_ot'),
     'syros-ermoupoli': ('syr', (24.902, 37.427, 24.949, 37.453), (4, 3), 'https://syros.getmap.gr' + WFS + 'syros:tsp_pol_ot'),
     'katerini': ('kat', (22.420, 40.232, 22.590, 40.328), (9, 8), 'http://giskaterini.infodim.gr:8091' + WFS + 'Polites:xaraktirismoi_ot'),
     'penteli': ('pen', (23.810, 38.020, 23.905, 38.075), (6, 5), tuple(PENTELI_LINES + f'&resultOffset={n}' for n in range(0, 11000, 1000))),
@@ -102,9 +104,12 @@ NATIONAL = {'rhodes': 'ΡΟΔΟΥ', 'ioannina': 'ΙΩΑΝΝΙΤΩΝ', 'kordelio-
             'zakynthos': 'ΖΑΚΥΝΘΟΥ', 'sparta': 'ΣΠΑΡΤΗΣ', 'nafplio': 'ΝΑΥΠΛΙΕΩΝ', 'argostoli': 'ΚΕΦΑΛΟΝΙΑΣ', 'kastoria': 'ΚΑΣΤΟΡΙΑΣ', 'grevena': 'ΓΡΕΒΕΝΩΝ', 'igoumenitsa': 'ΗΓΟΥΜΕΝΙΤΣΑΣ',
             'edessa': 'ΕΔΕΣΣΑΣ', 'kilkis': 'ΚΙΛΚΙΣ', 'karpenisi': 'ΚΑΡΠΕΝΗΣΙΟΥ', 'amfissa': 'ΔΕΛΦΩΝ', 'mytilene': 'ΛΕΣΒΟΥ'}
 DRAWN = {'penteli'}                                        # a layer of the lines between blocks and streets, not of whole blocks
-BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou'}        # where the box also holds streets of the towns around it: only those inside this line are kept
-# where a block counts only if it has a number, in this field: nothing says that the others are in the plan
-NUMBER = {'volos': 'arithmos_O'}
+BOUNDARY = {'nikaia-rentis': NIKAIA + 'orio_dimou',
+            'oraiokastro': ORAIOKASTRO + 'adm_pol_oria_dimou_kai_omoroi_dimoi_kallikratis&CQL_FILTER=mun_code%3D%270714%27'}        # where the box also holds streets of the towns around it: only those inside this line are kept
+# where a block counts only if it has a number, or the title of its plan, in this field: nothing says that the others are in the plan
+NUMBER = {'volos': 'arithmos_O', 'oraiokastro': 'titlos_poleodomikis_meletis'}
+# where the layer draws strips of green as blocks, and some lie in a street: beside a narrow one it is not clear what the whole street is, so it gets no width
+STRIPS = {'oraiokastro'}
 # where another layer of the municipality says which plans were annulled
 ANNULLED = {'kalamata': 'https://gis.kalamata.gr' + WFS + 'klmtvec:tsp_pol_ot_rymotomika_oria_final',
             'penteli': PENTELI + '0/query?where=1%3D1&outFields=RefName&outSR=2100&f=geojson'}
@@ -171,6 +176,10 @@ def national(files, name):
         if not (f['properties']['OT_NUM'] or '').strip() and (frame.geom_type != 'Polygon' or min(math.dist(*frame.exterior.coords[k:k + 2]) for k in (0, 1)) < ISLAND): continue
         (found if f['properties']['KALL_DHM_NAME'] == name else others).append(b)
     return found + others, others
+
+def narrow(block):
+    """Is a block a strip under ISLAND metres wide, also where it bends? A long strip's area is its width times half its outline."""
+    return bool(block.length) and 2 * block.area / block.length < ISLAND
 
 def without_a_number(file, field):
     return [make_valid(shape(f['geometry'])) for f in json.load(open(file, encoding='utf8'))['features'] if f['geometry'] and not (f['properties'][field] or '').strip()]
@@ -280,7 +289,7 @@ def main(town, cache, data):
     if known: blocks, void = [l for l, _ in known], STRtree([]); own_lines, own_widths = zip(*known)
     elif town in DRAWN: own_lines, blocks = drawn(files); void = STRtree([b for f in said[len(files):] for b in without_a_plan(f)])
     elif town in NATIONAL: blocks, unsure = national(files, NATIONAL[town]); void = STRtree([b for f in files for b in without_a_plan(f)])
-    else: blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in said for b in without_a_plan(f)] + unsure)
+    else: blocks = [b for f in files for b in legal_blocks(f)]; void = STRtree([b for f in said for b in without_a_plan(f)] + unsure + ([b for b in blocks if narrow(b)] if town in STRIPS else []))
     left_out = {b.wkb for b in unsure}; near = STRtree([b for b in blocks if b.wkb not in left_out])
     own = inside(fetch(cache, 'boundary', BOUNDARY[town])) if town in BOUNDARY else None
     btree = STRtree(blocks)
