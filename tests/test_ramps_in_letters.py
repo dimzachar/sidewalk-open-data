@@ -46,10 +46,10 @@ def test_the_figures_of_a_place_are_those_of_the_crossings_near_it(kind, town):
         v, (x0, y0) = x['ground'], to_m(*reversed(x['at'])); at = [(a + x0, b + y0) for a, b in zip(v[::2], v[1::2])]; ground = make_valid(Polygon(at)) if len(at) > 2 else Point(x0, y0); got = {i: n for i, *n in x.get('slopes', [])}; before = set()
         for i, (name, *_) in enumerate(x['streets']):
             if not name: continue
-            near, inner = ({y['properties']['id']: told(y) for s in ids[name] - foot for y in BY[town][s] if told(y) and shape[y['properties']['id']].distance(ground) <= far} for far in (152, 100)); sure, most = Counter(inner.values()), Counter(near.values())
+            near, inner = ({y['properties']['id']: told(y) for s in ids[name] - foot for y in BY[town][s] if told(y) and shape[y['properties']['id']].distance(ground) <= far} for far in (152, 148)); sure, most = Counter(inner.values()), Counter(near.values())
             keys = ('not_adequate',) if rated else ('none', 'one_end')
             if not rated:      # the ramps in poor condition and all, then without those of a street before it
-                near2, inner2 = ({y['properties']['id']: state(y) for s in ids[name] - foot for y in BY[town][s] if state(y) and shape[y['properties']['id']].distance(ground) <= far} for far in (152, 100))
+                near2, inner2 = ({y['properties']['id']: state(y) for s in ids[name] - foot for y in BY[town][s] if state(y) and shape[y['properties']['id']].distance(ground) <= far} for far in (152, 148))
                 if i in got:
                     poor, ramps, poor_new, ramps_new = got[i][3:]
                     assert sum(v == 'poor' for v in inner2.values()) <= poor <= sum(v == 'poor' for v in near2.values()) and len(inner2) <= ramps <= len(near2) and poor_new <= poor and ramps_new <= ramps
