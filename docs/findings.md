@@ -3,7 +3,7 @@
 A municipality can hardly dismiss its own finding. Where a plan that the site already uses has a sentence or figure about the sidewalks of the town, the site quotes it with its page. It is `finding` in `data/towns/<town>.json` (`scripts/town_files.py` says what goes in it), and it stands
 
 - in the report of the town, under the headline;
-- in the question for the municipal council, under the headline;
+- in the question for the municipal council, under the headline. Elefsina, Agioi Anargyroi-Kamatero, Elliniko-Argyroupoli, Kos, Mykonos and Ilioupoli have no list of worst streets, so there the whole question is about the finding, and names no street;
 - on `/worst/<town>`, under the list, and in the preview that apps show beside the link. That page has no share, so `why` is left out;
 - in the town's row on `/compare`, where `/grade/<town>` leads, with the grade that the plan's own figure would give where it differs, in the preview of `/grade/<town>`, and beside the grade on the map;
 - in the ready letters, only where the letter stays within its limit of words without leaving anything out. In Athens that is so in a minority of the letters about schools, hospitals and stops.

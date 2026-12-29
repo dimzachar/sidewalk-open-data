@@ -3,7 +3,8 @@ paragraphs of a plain text in the order of PARTS. scripts/build_worst.py runs it
 
 It counts nothing itself: the headline and what it covers are those of the town's picture (build_town_pictures.py), the streets the first FIRST of /worst/<town>. So it has the same limits: only
 surveyed widths, and only towns that have such a list. A town without a list whose plan promised
-wider sidewalks has a question about that instead, from scripts/build_promised.py. Any other town has an empty file, {}, and the page shows no question there.
+wider sidewalks has a question about that instead, from scripts/build_promised.py. A town with neither, whose own plan finds something about its sidewalks (docs/findings.md), has a short question
+about that finding: about_finding(). It names no street and no figure of the map. Any other town has an empty file, {}, and the page shows no question there.
 
 It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
 and it claims neither costs nor room for a wider sidewalk.
@@ -13,6 +14,10 @@ Where a source records ramps, it says how many places to cross those stretches l
 import json, re
 import in_the_way
 from address import SITE
+
+# as the subject of a sentence. Greek dates elsewhere have the other form (build_news.py)
+MONTHS = {'en': 'January February March April May June July August September October November December'.split(),
+          'el': 'Ιανουάριος Φεβρουάριος Μάρτιος Απρίλιος Μάιος Ιούνιος Ιούλιος Αύγουστος Σεπτέμβριος Οκτώβριος Νοέμβριος Δεκέμβριος'.split()}
 
 PARTS = ('subject', 'headline', 'streets', 'marked', 'ramps', 'ask', 'sources', 'sign')      # "marked" and "ramps" only where a source has something to report on these stretches. site/question.js joins them, and site/report.js leaves out the sources, which the report has at its end
 
@@ -38,6 +43,18 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
     return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
             '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
+
+def about_finding(texts, town, t):
+    """{el, en} for a town without a list and without a promise: what its own plan finds, with the page and the date, and what has been done since. {} without such a finding.
+    A town whose finding is not about narrow sidewalks has its own words for what is planned: question.text.finding.plan.<town> in data/towns/<town>.json."""
+    if 'finding' not in t: return {}
+    own, about, out = t['finding'], t['finding_about'], {}
+    for lang in ('el', 'en'):
+        W = lambda key, **v: words(texts, lang, key, **v); plan = f'finding.plan.{town}' if f'question.text.finding.plan.{town}' in texts else 'finding.plan'
+        year, month = about['published'].split('-') if about['published_from'] == 'file' else ('', '')      # a date that the plan prints is in the finding itself
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else [])]),
+                     '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate(('finding.since', plan, 'finding.others'), 1))]), W('own_source', url=own['url']), W('sign')]
+    return out
 
 def save(out, town, found):
     with open(f'{out}/{town}-question.json', 'w', encoding='utf8') as f: json.dump(found, f, ensure_ascii=False, separators=(',', ':'))
