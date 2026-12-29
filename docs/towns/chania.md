@@ -25,6 +25,7 @@ The layers were matched to it on 2026-12-29:
 | Road width, without sidewalks | under 7 m 13 km, 7 to 10 m 24 km, 10 to 15 m 9 km (table 12) | 13.2, 26.0 and 6.5 km |
 | Mean sidewalk width by class | 1.5, 1.8 and 1.6 m (table 15), 1.7 m in all (page 123) | 1.5, 1.9 and 1.6 m, 1.7 m in all, without the zeros |
 | Ramps | maps on pages 125 to 127, green for adequate and red for not | laid over the maps, 429 of the 430 marks have a ramp, and 697 of 724 ramps on a mark have its colour |
+| Crossings | the same maps, in black | all 112 crossings of the layer that lie inside the maps' frames are on a mark, against about 19% for places moved at random |
 | Obstacles | recorded only where free passage is not secured (page 51); map of the sides with and without it (page 124) | not free on 78% of the sides with a mark and on 15% of the others, whether the sidewalk is wide or narrow |
 
 The road widths of 7 m and more do not match to the kilometre, so the layer may have been corrected after the report.
@@ -41,6 +42,7 @@ The road widths of 7 m and more do not match to the kilometre, so the layer may 
 - A zero counts as no sidewalk only where the obstacle layer says so too.
 - `confidence` is `low` where the road width is more than 2 m from the kerb survey.
 - `today_basis` is `mobility_plan`: the road, give or take 0.5 m, plus both sidewalks. `plan_state` works as in Agios Nikolaos.
+- `data/chania-crossings.geojson` holds the 176 pedestrian crossings of `svak_lin_diavaseis`. The layer says only "crossing". The report says that the inventory of the main streets recorded the pedestrian crossings and the ramps (pages 25 and 51). `ramps` is worked out: an end has one when the ramp layer has a line within 4 m of it, adequate or not. 187 of the 352 ends are within 3 m of a ramp, 6 between 3 and 5 m and 159 further, so the limit hardly matters. Both ends have a ramp at 75 crossings, one at 41, none at 60. For now only the open dataset and the MCP server have them, not the map or the letters.
 - `data/chania-access.geojson` holds the 870 ramps of `svak_lin_rampes_amea` (872 lines, two of them drawn twice). Each is a line, mostly round a street corner, so one line may stand for more than one ramp. The page marks its middle. `stretches` are the streets nearest to its ends and middle, within 10 m.
   - `rating` is the plan's own: 468 `adequate`, 402 `not_adequate`. The layer and its catalogue entry do not say who rated the ramps or what counts as adequate.
   - An adequate ramp does not say that a street is accessible. No ramp means unknown.
@@ -79,4 +81,4 @@ The municipality's traffic study of January 2020 gives shares of streets by widt
 
 ## Terms
 
-Chania widths, ramps, obstacles, vehicles on sidewalks and street lines: Municipality of Chania, layers `svak_lin_net_road_study_area`, `svak_lin_rampes_amea`, `svak_pol_pezodromia`, `mbm_lin_kraspedo`, `svak_lin_empodia_grammika`, `svak_poi_simeiaka_empodia`, `svak_lin_paranomi_stathmeusi` and `v6_ot_egkekrimenosxedio_praxeisefarmogis`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted here.
+Chania widths, ramps, obstacles, vehicles on sidewalks and street lines: Municipality of Chania, layers `svak_lin_net_road_study_area`, `svak_lin_rampes_amea`, `svak_pol_pezodromia`, `mbm_lin_kraspedo`, `svak_lin_empodia_grammika`, `svak_poi_simeiaka_empodia`, `svak_lin_paranomi_stathmeusi`, `svak_lin_diavaseis` and `v6_ot_egkekrimenosxedio_praxeisefarmogis`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted here.

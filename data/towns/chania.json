@@ -283,7 +283,8 @@
     "city_plan": "chania-city-plan"
    },
    "marks": {"in_the_way": "chania-marks", "parked_on_sidewalk": "chania-parked"},
-   "features": {"ramp": "chania-ramps"}
+   "features": {"ramp": "chania-ramps", "crossing": "chania-crossings"},
+   "features_also": ["chania-crossings"]
   },
   "sources": {
    "chania-survey": {
@@ -308,6 +309,16 @@
     "method": {
      "en": "Lines from the municipality’s layer svak_lin_rampes_amea, CC BY 4.0, mostly round a street corner, so one can stand for more than one ramp. Changed here: doubles were left out, and each was matched to the streets beside it. The rating is the plan’s own, of 2019. It does not say who made it, or what counts as adequate.",
      "el": "Γραμμές από το επίπεδο svak_lin_rampes_amea του δήμου, CC BY 4.0, συνήθως γύρω από μια γωνία, άρα μία μπορεί να αντιστοιχεί σε περισσότερες ράμπες. Αλλαγές εδώ: παραλείφθηκαν οι διπλές, και καθεμία αντιστοιχίστηκε στους δρόμους δίπλα της. Ο χαρακτηρισμός είναι του ίδιου του ΣΒΑΚ, από το 2019. Δεν λέει ποιος τον έκανε, ή τι θεωρείται επαρκές."
+    }
+   },
+   "chania-crossings": {
+    "title": "Pedestrian crossings of the mobility plan, Municipality of Chania",
+    "title_el": "Διαβάσεις πεζών του ΣΒΑΚ, Δήμος Χανίων",
+    "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_diavaseis?locale=en",
+    "published": null,
+    "method": {
+     "en": "Lines from the municipality’s layer svak_lin_diavaseis, CC BY 4.0. The plan’s report (P 6.1, March 2020) says that its survey of the main streets, summer to autumn 2019, recorded the pedestrian crossings and the ramps along them. Added here: each was matched to the street that it crosses, and an end counts as having a ramp when the ramps of the same plan have one within 4 m, adequate or not. The layer does not say what a crossing is like, and a place without one was not always looked at.",
+     "el": "Γραμμές από το επίπεδο svak_lin_diavaseis του δήμου, CC BY 4.0. Η έκθεση του ΣΒΑΚ (Π 6.1, Μάρτιος 2020) λέει ότι η απογραφή των κύριων δρόμων, από καλοκαίρι έως φθινόπωρο 2019, κατέγραψε τις διαβάσεις πεζών και τις ράμπες κατά μήκος τους. Προσθήκες εδώ: καθεμία αντιστοιχίστηκε στον δρόμο που διασχίζει, και μια άκρη της θεωρείται ότι έχει ράμπα όταν οι ράμπες του ίδιου ΣΒΑΚ έχουν μία σε απόσταση έως 4 μ., επαρκή ή όχι. Το επίπεδο δεν λέει πώς είναι μια διάβαση, και ένα σημείο χωρίς διάβαση δεν εξετάστηκε πάντα."
     }
    },
    "chania-marks": {

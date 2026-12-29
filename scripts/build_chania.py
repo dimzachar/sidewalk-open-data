@@ -1,7 +1,7 @@
 """Build the Chania dataset from the street network of the municipality's mobility plan.
 
-Usage : python scripts/build_chania.py <cache_dir> <data_dir>     (writes chania.geojson, chania.csv and chania-access.geojson)
-Downloads eight layers of the municipality's map server, all CC BY 4.0 in the national catalogue. None has a description
+Usage : python scripts/build_chania.py <cache_dir> <data_dir>     (writes chania.geojson, chania.csv, chania-access.geojson and chania-crossings.geojson)
+Downloads nine layers of the municipality's map server, all CC BY 4.0 in the national catalogue. None has a description
 of its columns, so each column was checked against another layer before it was used (2026-12-26, the 820 stretches that have widths):
 
   wid_road           road from kerb to kerb. The distance between the lines of the kerb survey (mbm_lin_kraspedo) has the same middle value
@@ -27,6 +27,10 @@ from summer to autumn 2019 (pages 25 and 31); no day or hour is given. A blank i
 chania-access.geojson holds the ramps of svak_lin_rampes_amea, each a line round a street corner, rated adequate or not adequate. The layer
 says neither who rated them nor by which measure, so the rating is never turned into anything else.
 
+chania-crossings.geojson holds the pedestrian crossings of svak_lin_diavaseis, each a line across the street. The layer says nothing but "crossing". Report P 6.1 says that the inventory of the main
+streets recorded all pedestrian crossings and all ramps there (pages 25 and 51), and its maps draw both (pages 125 to 127). `ramps` is not in the layer. It is worked out here: an end has a ramp when a line of
+the ramp layer lies within AT_END of it. The distances leave no doubt: 187 of the 352 ends are within 3 m of a ramp, 6 between 3 and 5 m, and 159 further. Adequate or not makes no difference to it.
+
 survey_date is the year of the plan's inventory of streets and sidewalks, summer to autumn 2019. The layers do not give it. Report P 6.1 does (pages 25 and 51), and its tables and
 maps show the same data as the layers: docs/towns/chania.md. It stands on the main streets, which are those that the inventory covered, and on a side street that has one of its marks.
 """
@@ -38,8 +42,8 @@ import map_layer as ml
 
 DATE = '2019'      # summer to autumn: page 25 of the plan's report P 6.1. docs/towns/chania.md says how the layers were matched to it
 SERVER = 'https://gisservices.chania.gr/geoserver/wfs'
-STREETS, KERBS, OBSTACLES, BLOCKS, SIDEWALKS, RAMPS, POINTS, PARKED = ('chaniavec:' + n for n in ('svak_lin_net_road_study_area', 'mbm_lin_kraspedo', 'svak_lin_empodia_grammika', 'v6_ot_egkekrimenosxedio_praxeisefarmogis',
-                                                                                 'svak_pol_pezodromia', 'svak_lin_rampes_amea', 'svak_poi_simeiaka_empodia', 'svak_lin_paranomi_stathmeusi'))
+STREETS, KERBS, OBSTACLES, BLOCKS, SIDEWALKS, RAMPS, POINTS, PARKED, CROSSINGS = ('chaniavec:' + n for n in ('svak_lin_net_road_study_area', 'mbm_lin_kraspedo', 'svak_lin_empodia_grammika', 'v6_ot_egkekrimenosxedio_praxeisefarmogis',
+                                                                                 'svak_pol_pezodromia', 'svak_lin_rampes_amea', 'svak_poi_simeiaka_empodia', 'svak_lin_paranomi_stathmeusi', 'svak_lin_diavaseis'))
 UNOPENED, NAMELESS = 'ΑΔΙΑΝΟΙΚΤΟΣ', ('ΑΓΝΩΣΤΟΣ', '-', '')
 # the layer's classes, named after what OpenStreetMap calls most of the same streets. 7 is nearly all unopened streets
 KIND = {'2': 'secondary', '3': 'secondary', '4': 'residential', '5': 'pedestrian', '6': 'calmed', '8': 'tertiary'}
@@ -48,6 +52,7 @@ KERB_GAP, PLAN_GAP = 2.0, .5   # metres: a road further from the kerb survey get
 WIDER, TOTAL, THINNEST = .5, 1.0, .3    # metres: how much wider one sidewalk must be to tell the sides apart, how far both together may be from the source, least width
 RATING = {'Επαρκείς ράμπες ΑΜΕΑ': 'adequate', 'Μη επαρκείς ράμπες ΑΜΕΑ': 'not_adequate'}
 AT = 10.0                      # metres from an end or the middle of a ramp to the street it belongs to
+AT_END = 4.0                   # metres from an end of a crossing to the ramp there
 # what the two layers of obstacles call each thing, in the order of the column. "No sidewalk" is said by the widths, so it is only a mark where the side has none
 MARKS = {'ΕΜΠΟΔΙΟ': 'obstacle', 'ΣΚΑΛΟΠΑΤΙΑ': 'steps', 'ΑΝΑΒΑΘΜΟΣ': 'raised', 'ΠΕΡΙΠΤΕΡΟ': 'kiosk', 'Προβληματικό πεζοδρόμιο': 'problem', 'Δύσβατο πεζοδρόμιο': 'rough',
          'Κακή κατάσταση πεζοδρομίου': 'bad', 'Κατάληψη πεζοδρομίου': 'taken', 'Διακοπή πεζοδρομίου': 'broken_off', 'Χωρίς πεζοδρόμιο': 'missing'}
@@ -100,6 +105,16 @@ def ramps(layer, features, lines):
             q = g.interpolate(at, normalized=True); near = min(((lines[i].distance(q), i) for i in tree.query(q.buffer(AT))), default=(AT + 1, 0))
             if near[0] <= AT: on.add(near[1])
         out.append(ml.feature(dict(id=f"cha-r{p['gid']}", kind='ramp', settlement='chania', source='chania', date=DATE, rating=RATING[p['katastasi']],
+                                   stretches=[features[i]['properties']['id'] for i in sorted(on)]), g))
+    return out
+
+def crossings(layer, ramped, features, lines):
+    """The crossings as the source draws them, each with the streets that it crosses, or the nearest one within AT, and at how many of its ends the ramp layer has a ramp."""
+    tree, near, out = STRtree(lines), STRtree(ramped), []
+    for p, g in sorted(layer, key=lambda x: x[0]['gid']):
+        g, = getattr(g, 'geoms', [g]); on = [i for i in tree.query(g) if lines[i].crosses(g)] or [i for d, i in [min(((lines[i].distance(g), i) for i in tree.query(g.buffer(AT))), default=(AT + 1, 0))] if d <= AT]
+        ends = sum(len(near.query(g.interpolate(at, normalized=True), 'dwithin', AT_END)) > 0 for at in (0, 1))
+        out.append(ml.feature(dict(id=f"cha-c{p['gid']}", kind='crossing', settlement='chania', source='chania', date=DATE, ramps=('none', 'one_end', 'both_ends')[ends],
                                    stretches=[features[i]['properties']['id'] for i in sorted(on)]), g))
     return out
 
@@ -239,9 +254,10 @@ def main(cache, data):
     for row in (f['properties'] for f in features):
         if any(row[f'survey_{k}_{d}'] for k in ('marks', 'parked_on_sidewalk') for d in ('left', 'right')): row['survey_date'] = DATE      # a mark of the same inventory, matched to a side street
     ml.write(data, 'chania', features)
-    access = ramps(layer(RAMPS), features, lines)
-    with open(f'{data}/chania-access.geojson', 'w', encoding='utf8') as f:
-        f.write('{"type":"FeatureCollection","features":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in access) + '\n]}\n')
+    drawn = layer(RAMPS); access, across = ramps(drawn, features, lines), crossings(layer(CROSSINGS), [g for _, g in drawn], features, lines)
+    for name, found in (('access', access), ('crossings', across)):
+        with open(f'{data}/chania-{name}.geojson', 'w', encoding='utf8') as f:
+            f.write('{"type":"FeatureCollection","features":[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in found) + '\n]}\n')
     rows = [f['properties'] for f in features]; km = lambda test: round(sum(r['length_m'] for r in rows if test(r)) / 1000, 1)
     print(len(rows), 'stretches,', km(lambda r: 1), 'km; road width', km(lambda r: r['survey_road_width_m']), 'km; both sidewalks',
           km(lambda r: None not in (r['survey_sidewalk_left_min_m'], r['survey_sidewalk_right_min_m'])), 'km; planned width', km(lambda r: r['city_plan_street_width_m']), 'km')
@@ -250,5 +266,6 @@ def main(cache, data):
     print('marks, places or metres:', dict(said), 'on', sum(bool(r['survey_marks_left'] or r['survey_marks_right']) for r in rows), 'stretches')
     print(sum(dict(set((b, n) for n, b in stood.values())).values()), 'vehicles on sidewalks, of', len({b for _, b in stood.values()}), 'sides of blocks on', len({i for i, _ in stood}), 'stretches')
     print(len(access), 'ramps', Counter(f['properties']['rating'] for f in access), 'streets each', Counter(len(f['properties']['stretches']) for f in access))
+    print(len(across), 'crossings, ramps at', Counter(f['properties']['ramps'] for f in across), 'streets each', Counter(len(f['properties']['stretches']) for f in across))
 
 if __name__ == '__main__': main(*sys.argv[1:3])

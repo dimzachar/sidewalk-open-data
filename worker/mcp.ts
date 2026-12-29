@@ -185,7 +185,7 @@ const hasMark = ({ marks }: Stretch, wanted: Marked) => Object.values(marks ?? {
 const FEATURES =
 	"No source has all of them, so what is not here is unknown. A field that is left out was not recorded. A ramp does not show that a street is accessible. " +
 	"ramps says whether a crossing has a ramp at both ends, one end or neither. setting level_or_pedestrian_street means that the crossing is level or at a pedestrian street, where the survey asks for no ramp. " +
-	"condition (Athens) and rating (Chania) are the sources' own judgement. For OpenStreetMap the date is the last edit.";
+	"In Chania this is worked out from the ramps that the same survey drew within 4 m of an end, adequate or not. condition (Athens) and rating (Chania) are the sources' own judgement. For OpenStreetMap the date is the last edit.";
 
 /** Recorded as lacking. A blank is unknown, and a level crossing needs no ramp. */
 const lacks = ({ setting, ramps, condition, rating }: Feature) =>
@@ -407,7 +407,7 @@ function buildServer(): McpServer {
 			description:
 				"Places to cross, kerb ramps, steps, kerbs and pieces of guide path for blind people within a radius of a point, nearest first, each with its street, date and source, and totals for the whole area. " +
 				"Use it for questions such as which crossings near a school have no ramp. " +
-				"Only Athens (crossings and ramps, 2022), Chania (ramps, 2019), Agios Nikolaos and Elounda (mostly OpenStreetMap) have any.",
+				"Only Athens (crossings and ramps, 2022), Chania (crossings and ramps along the main streets, 2019), Agios Nikolaos and Elounda (mostly OpenStreetMap) have any.",
 			inputSchema: z.object({
 				...point,
 				radius_m: radius,

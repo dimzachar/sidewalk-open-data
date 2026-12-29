@@ -312,7 +312,8 @@ def load(data, page):
         try: S = [stretch(town, x, a['sources'], public, greek, own) for x in F]
         except KeyError as e: sys.exit(f'{town} has a width whose source, {e}, is not under "open_data" in data/towns/{town}.json.')
         drawn = t.get('access', 'access' if file == 'segments' else None)      # Agios Nikolaos and Elounda share access.geojson
-        X = things(town, [x for x in read(f'{drawn}.geojson')['features'] if x['properties']['settlement'] == town] if drawn else [], S, a.get('features', {}), texts)
+        drawn = [drawn] * bool(drawn) + a.get('features_also', [])      # files of ramps and crossings that only the open dataset has
+        X = things(town, [x for f in drawn for x in read(f'{f}.geojson')['features'] if x['properties']['settlement'] == town], S, a.get('features', {}), texts)
         out[town] = {**a, 'things': X, 'marked': marked(town, S, F, own), 'name': texts[f'area.{town}'], 'bounds': t['bounds'], 'stretches': S, 'names': read(f"{t['names']}.json") if 'names' in t else None}
     sources = {}
     for name in sorted({w['source'] for t in out.values() for s in t['stretches'] for w in s['widths']} | {m['source'] for t in out.values() for m in t['marked']} | {x['source'] for t in out.values() for x in t['things']}):

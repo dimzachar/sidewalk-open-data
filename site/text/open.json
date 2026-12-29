@@ -73,7 +73,7 @@
  "open.field.streets": {"en": "Names of the streets that it lies on or beside, as far as they are known.", "el": "Ονόματα των δρόμων όπου βρίσκεται ή δίπλα τους, όσα είναι γνωστά."},
  "open.field.stretch_ids": {"en": "The ids of those stretches in the other tables. Blank when it is beside no street of this dataset.", "el": "Τα id αυτών των τμημάτων στους άλλους πίνακες. Κενό όταν δεν είναι δίπλα σε δρόμο αυτών των δεδομένων."},
  "open.field.setting": {"en": "Where a crossing is, in Athens.", "el": "Πού είναι μια διάβαση, στην Αθήνα."},
- "open.field.ramps": {"en": "Whether a crossing has a ramp at its ends. Blank means that the source does not say.", "el": "Αν μια διάβαση έχει ράμπα στις άκρες της. Κενό σημαίνει ότι η πηγή δεν το λέει."},
+ "open.field.ramps": {"en": "Whether a crossing has a ramp at its ends. In Chania this is worked out from the ramps that the same source draws. Blank means that the source does not say.", "el": "Αν μια διάβαση έχει ράμπα στις άκρες της. Στα Χανιά αυτό προκύπτει από τις ράμπες που σχεδιάζει η ίδια πηγή. Κενό σημαίνει ότι η πηγή δεν το λέει."},
  "open.field.markings": {"en": "The markings on the road at a crossing.", "el": "Η διαγράμμιση στο οδόστρωμα σε μια διάβαση."},
  "open.field.condition": {"en": "Condition of a ramp, as judged by the source.", "el": "Κατάσταση μιας ράμπας, όπως την έκρινε η πηγή."},
  "open.field.turning_space": {"en": "Whether a wheelchair can turn beside the ramp, as judged from images: yes or no.", "el": "Αν ένα αμαξίδιο μπορεί να στρίψει δίπλα στη ράμπα, όπως κρίθηκε από εικόνες: yes (ναι) ή no (όχι)."},
