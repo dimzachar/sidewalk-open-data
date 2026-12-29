@@ -245,8 +245,8 @@ def build(data, page, out, preview):
         # "Share this town" on the map leads to the list
         with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: told = json.load(f)
         for lang in B.LANGS: told[lang]['worst'] = f'worst/{town}'
-        marked = in_the_way.total(marks, [e for x in found[:FIRST] for e in x['sides']])
-        build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto, marked, year, in_the_way.named(exact, [e for x in found[:FIRST] for e in x['sides']], texts, lang, town)) for lang in B.LANGS})
+        marked = in_the_way.total(marks, [e for x in found[:FIRST] for e in x['sides']]); slopes = in_the_way.ramps_on(in_the_way.ramps(data, t), [i for x in found[:FIRST] for i, _ in x['sides']])
+        build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto, marked, year, in_the_way.named(exact, [e for x in found[:FIRST] for e in x['sides']], texts, lang, town), slopes) for lang in B.LANGS})
         with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
     for town in there:      # each list leads to the others, because /compare does not rank all of these towns
         with open(f'{out}/worst/{town}.html', encoding='utf8') as f: whole = f.read()
