@@ -77,6 +77,14 @@ def total(found, sides):
         for k in some: kinds[k] += m
     return round(sum(m for m, _ in here)), sorted(kinds, key=lambda k: (-kinds[k], k))
 
+def parked(data, t):
+    """{(id of a stretch, its side): (number of the count, vehicles)} of a town whose source counted those that stood illegally on the sidewalk. One count is of a whole side of a block, so several stretches can have the same."""
+    return {(p['id'], side): (p[f'survey_parked_block_{side}'], n) for p in stretches(data, t) for side in SIDES if (n := p.get(f'survey_parked_on_sidewalk_{side}'))}
+
+def parked_on(found, sides):
+    """How many vehicles on these sides, each count once."""
+    return sum(dict(found[s] for s in set(sides) if s in found).values())
+
 def exact(data, t):
     """{(id of a stretch, its side): {kind: how many places, or how many metres where the kind is a length}} of a town whose source marks exact places, as Spots.street() in site/spots.js counts them."""
     amount = lambda at: sum(int(b) - int(a) for a, b in (x.split('-') for x in at.split('|'))) if '-' in at else len(at.split('|'))

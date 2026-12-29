@@ -1,7 +1,7 @@
 """Build the Chania dataset from the street network of the municipality's mobility plan.
 
 Usage : python scripts/build_chania.py <cache_dir> <data_dir>     (writes chania.geojson, chania.csv and chania-access.geojson)
-Downloads seven layers of the municipality's map server, all CC BY 4.0 in the national catalogue. None has a survey date or a description
+Downloads eight layers of the municipality's map server, all CC BY 4.0 in the national catalogue. None has a survey date or a description
 of its columns, so each column was checked against another layer before it was used (2026-12-26, the 820 stretches that have widths):
 
   wid_road           road from kerb to kerb. The distance between the lines of the kerb survey (mbm_lin_kraspedo) has the same middle value
@@ -18,6 +18,12 @@ survey_marks_left, survey_marks_right: what the plan marks on that sidewalk, and
 point of the stretch, and paving in bad condition from 10 to 45 m. The points are svak_poi_simeiaka_empodia, the lengths svak_lin_empodia_grammika. The layers say neither what
 an obstacle is, nor what width is left beside it, nor when it was seen. A blank means that nothing is marked, which is not the same as nothing in the way.
 
+survey_parked_on_sidewalk_left, _right: how many vehicles stood illegally on the sidewalk of that side when the plan counted them. A count is of the whole side of a city
+block, so every stretch along it has the same number, and survey_parked_block_left, _right (the number of the source's line) tells which are one count: add up each only once.
+The layer (svak_lin_paranomi_stathmeusi) does not describe its columns, but report P 6.1 of the plan does: its table 25 (page 108) gives the vehicles at the kerb, on the sidewalk and
+double parked for each of seven zones, and par_odo, par_pezo and par_dipl add up to exactly those 21 numbers (ZONES). When this stops being so, the build stops. The count was made
+from summer to autumn 2019 (pages 25 and 31); no day or hour is given. A blank is not a zero: it means that the plan has no vehicle there, or did not look.
+
 chania-access.geojson holds the ramps of svak_lin_rampes_amea, each a line round a street corner, rated adequate or not adequate. The layer
 says neither who rated them, nor when, nor by which measure, so no date is written and the rating is never turned into anything else.
 """
@@ -28,8 +34,8 @@ from shapely.strtree import STRtree
 import map_layer as ml
 
 SERVER = 'https://gisservices.chania.gr/geoserver/wfs'
-STREETS, KERBS, OBSTACLES, BLOCKS, SIDEWALKS, RAMPS, POINTS = ('chaniavec:' + n for n in ('svak_lin_net_road_study_area', 'mbm_lin_kraspedo', 'svak_lin_empodia_grammika', 'v6_ot_egkekrimenosxedio_praxeisefarmogis',
-                                                                                 'svak_pol_pezodromia', 'svak_lin_rampes_amea', 'svak_poi_simeiaka_empodia'))
+STREETS, KERBS, OBSTACLES, BLOCKS, SIDEWALKS, RAMPS, POINTS, PARKED = ('chaniavec:' + n for n in ('svak_lin_net_road_study_area', 'mbm_lin_kraspedo', 'svak_lin_empodia_grammika', 'v6_ot_egkekrimenosxedio_praxeisefarmogis',
+                                                                                 'svak_pol_pezodromia', 'svak_lin_rampes_amea', 'svak_poi_simeiaka_empodia', 'svak_lin_paranomi_stathmeusi'))
 UNOPENED, NAMELESS = 'ΑΔΙΑΝΟΙΚΤΟΣ', ('ΑΓΝΩΣΤΟΣ', '-', '')
 # the layer's classes, named after what OpenStreetMap calls most of the same streets. 7 is nearly all unopened streets
 KIND = {'2': 'secondary', '3': 'secondary', '4': 'residential', '5': 'pedestrian', '6': 'calmed', '8': 'tertiary'}
@@ -44,6 +50,9 @@ MARKS = {'ΕΜΠΟΔΙΟ': 'obstacle', 'ΣΚΑΛΟΠΑΤΙΑ': 'steps', 'ΑΝΑ�
 NEXT_TO, FURTHEST = 10.0, 15.0 # metres from a mark to its street: the plan walked the main streets, so one of those within NEXT_TO comes before a side street that is nearer
 MIDDLE = 1.0                   # a place drawn nearer than this (m) to the middle of its street is on neither sidewalk: its side is unknown and it is left out
 ALONG, SHORTEST = 25, 3        # degrees a marked length may turn from its street, and the metres that a piece of it must have beside one street
+# table 25 of the plan's report P 6.1: vehicles parked illegally at the kerb, on the sidewalk and double, by parking zone
+ZONES = {1: (86, 29, 0), 2: (253, 8, 0), 3: (475, 39, 5), 4: (362, 15, 18), 5: (172, 34, 0), 6: (47, 11, 0), 7: (92, 14, 0)}
+FACES, ALONG_SIDE = 25.0, 8.0  # metres from the side of a block to its street, which has the same name; and the least metres of it that a stretch must have to get its count
 MARGIN = .5                    # metres either way on today's road, as for the road outlines of Agios Nikolaos
 
 def walk(least, most, none):
@@ -122,6 +131,31 @@ def marks(points, lengths, main, lines):
                 if max(ds) - min(ds) >= SHORTEST: found[on][MARKS[p['perigrafi']]].append((round(min(ds)), round(max(ds))))
     return found, lost
 
+def parked(sides, names, lines):
+    """{(number of the stretch, 'left' or 'right'): (vehicles on the sidewalk, number of the source's line)}, and what has no place. sides: the lines of the count, one for each side of a block."""
+    zones = defaultdict(lambda: [0, 0, 0])
+    for p, _ in sides:
+        for k, column in enumerate(('par_odo', 'par_pezo', 'par_dipl')): zones[p['park_zon']][k] += p[column] or 0
+    if {z: tuple(n) for z, n in zones.items()} != ZONES: raise SystemExit(f'the count of illegal parking no longer agrees with table 25 of the plan: {dict(zones)}')
+    tree, best, lost = STRtree(lines), {}, Counter()
+    for p, g in sorted(sides, key=lambda x: x[0]['gid']):
+        if not p['par_pezo']: continue
+        on, steps = Counter(), max(4, round(g.length))
+        for k in range(steps):
+            q = g.interpolate((k + .5) / steps, normalized=True)
+            near = min(((lines[i].distance(q), int(i)) for i in tree.query(q.buffer(FACES)) if names[i] == p['name_gr'].strip()), default=None)
+            if near is None or near[0] > FACES: continue
+            i = near[1]; d = lines[i].project(q); a, b = lines[i].interpolate(max(0, d - 1)), lines[i].interpolate(min(lines[i].length, d + 1))
+            c, e = g.interpolate(max(0, g.length * (k + .5) / steps - 1)), g.interpolate(min(g.length, g.length * (k + .5) / steps + 1))
+            left = (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x) > 0; along = (b.x - a.x) * (e.x - c.x) + (b.y - a.y) * (e.y - c.y) > 0
+            on[(i, 'left' if left else 'right'), left == along] += g.length / steps      # stretches can be drawn in opposite directions, so the block's own line says which side is the same
+        if not on: lost['vehicles on a sidewalk beside no street of that name'] += p['par_pezo']; continue
+        most = on.most_common(1)[0][0]
+        for (at, way), m in on.items():
+            if way == most[1] and (at == most[0] or m >= ALONG_SIDE) and m > best.get(at, (0,))[0]: best[at] = (m, p['par_pezo'], p['gid'])
+    kept = {gid for _, _, gid in best.values()}; lost['vehicles on a sidewalk that another side of a block hides'] += sum(p['par_pezo'] or 0 for p, _ in sides if p['gid'] not in kept) - sum(lost.values())
+    return {at: v[1:] for at, v in best.items()}, +lost
+
 def written(kinds):
     """The marks of one side as the column has them, or None. Lengths of one kind that touch are one, because the source draws some there and back again."""
     out = []
@@ -183,6 +217,7 @@ def main(cache, data):
             id=f"cha-{p['gid']}", settlement='chania', street_name=None if name in NAMELESS else name, road_class=KIND.get(p['classific']), length_m=round(line.length, 1),
             left_side_is=ml.side(line, 1), right_side_is=ml.side(line, -1), survey_date=None, survey_pedestrian_street=True if pedestrian else None, survey_road_width_m=road,
             survey_sidewalk_left_min_m=walks[0], survey_sidewalk_left_max_m=walks[1], survey_sidewalk_right_min_m=walks[2], survey_sidewalk_right_max_m=walks[3], side_check=check, survey_marks_left=None, survey_marks_right=None,
+            survey_parked_on_sidewalk_left=None, survey_parked_on_sidewalk_right=None, survey_parked_block_left=None, survey_parked_block_right=None,
             clear_passage_m=None, city_plan_street_width_m=plan,
             **dict(zip(('plan_state', 'plan_readings', 'today_basis', 'today_street_width_min_m', 'today_street_width_max_m', 'plan_gap_min_m', 'plan_gap_max_m'), state)),
             best_evidence='survey' if known else 'unknown', confidence=None if not known else 'low' if unsure else 'medium'), line))
@@ -195,6 +230,8 @@ def main(cache, data):
         row[f'survey_marks_{d}'] = written(kinds)
         for k in row[f'survey_marks_{d}'].split(';'):
             kind, at = k.split(':'); at = [[int(m) for m in x.split('-')] for x in at.split('|')]; said[kind] += sum(x[-1] - x[0] for x in at) or len(at)
+    stood, lost = parked(layer(PARKED), [f['properties']['street_name'] for f in features], lines); left_out += lost
+    for (i, d), (n, block) in stood.items(): features[i]['properties'].update({f'survey_parked_on_sidewalk_{d}': n, f'survey_parked_block_{d}': block})
     ml.write(data, 'chania', features)
     access = ramps(layer(RAMPS), features, lines)
     with open(f'{data}/chania-access.geojson', 'w', encoding='utf8') as f:
@@ -205,6 +242,7 @@ def main(cache, data):
     for why, n in left_out.most_common(): print(f'{n:5} {why}')
     print(Counter(r['plan_state'] for r in rows), Counter(r['confidence'] for r in rows), Counter(r['side_check'] for r in rows))
     print('marks, places or metres:', dict(said), 'on', sum(bool(r['survey_marks_left'] or r['survey_marks_right']) for r in rows), 'stretches')
+    print(sum(dict(set((b, n) for n, b in stood.values())).values()), 'vehicles on sidewalks, of', len({b for _, b in stood.values()}), 'sides of blocks on', len({i for i, _ in stood}), 'stretches')
     print(len(access), 'ramps', Counter(f['properties']['rating'] for f in access), 'streets each', Counter(len(f['properties']['stretches']) for f in access))
 
 if __name__ == '__main__': main(*sys.argv[1:3])
