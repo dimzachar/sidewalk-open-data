@@ -5,6 +5,7 @@ A stop belongs to the nearest street within REACH m, whether that street was rea
 - "narrow" is a width that is surely under the town's limit: 1.5 m, or 1.0 m where the town's own classes do not split at 1.5 m, as in Athens.
 - "none" counts only where the source says that there is no sidewalk. A blank side is unknown, and a stop with one is never listed.
 - On a divided road the side that faces the other carriageway is the middle of the road, so the far side of that carriageway is read instead.
+  Only a line that runs alongside for BESIDE m is another carriageway, not the next block where the street makes a small step at a junction.
 - At a corner, where a second street is less than TIE m further away than the first, the stop is listed only when both streets are bad.
 - Stops on pedestrian streets and steps are left out. Stops with the same name within SAME m of each other are one.
 A town whose terms keep it out of the common tables ("in_combined_file") is left out, because this page joins its widths to OpenStreetMap's stops.
@@ -17,7 +18,7 @@ import build_open_data, page_folds, town_files
 from address import SITE
 from page_folds import fold, folds, tabs
 
-LIMITS, REACH, TIE, SAME, ACROSS, BOTH_WAYS = (1.5, 1.0), 15, 5, 5, 50, 100
+LIMITS, REACH, TIE, SAME, ACROSS, BOTH_WAYS, BESIDE = (1.5, 1.0), 15, 5, 5, 50, 100, 12
 KINDS = ('study', 'surveyed', 'outline')      # the first that a side has counts; tags and estimates never do
 OTHER = {'left': 'right', 'right': 'left'}
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
@@ -59,15 +60,23 @@ class Streets:
         l = self.lines[i]; d = l.project(point); a, b = l.interpolate(max(0, d - 1)), l.interpolate(min(l.length, d + 1)); n = math.hypot(b.x - a.x, b.y - a.y) or 1
         return l.interpolate(d), ((b.x - a.x) / n, (b.y - a.y) / n)
 
-    def side(self, i, side, point):
-        """(stretch, its side) that is the edge of the street on this side: of the other carriageway where the road is divided."""
-        s = self.s[i]; at, (u, v) = self._along(i, point); k = 1 if side == 'left' else -1
-        ray = LineString([(at.x - 2 * k * v, at.y + 2 * k * u), (at.x - ACROSS * k * v, at.y + ACROSS * k * u)]); far = []
+    def _across(self, i, side, point):
+        """The lines of the same street on this side of a point, running the same way: [(how far, stretch, its side that is then the edge, whether it runs alongside)]."""
+        s, l = self.s[i], self.lines[i]; at, (u, v) = self._along(i, point); k = 1 if side == 'left' else -1; out = []
+        ray = LineString([(at.x - 2 * k * v, at.y + 2 * k * u), (at.x - ACROSS * k * v, at.y + ACROSS * k * u)])
         for j in self.tree.query(ray, 'intersects') if s['street_name'] else ():
             if j == i or self.s[j]['street_name'] != s['street_name']: continue
-            hit = self.lines[j].intersection(ray); hit = hit if hit.geom_type == 'Point' else hit.centroid; _, (x, y) = self._along(j, hit); same = u * x + v * y
-            if abs(same) > .8: far.append((at.distance(hit), int(j), side if same > 0 else OTHER[side]))
-        return max(far)[1:] if far else (i, side)
+            o = self.lines[j]; hit = o.intersection(ray); hit = hit if hit.geom_type == 'Point' else hit.centroid; _, (x, y) = self._along(j, hit); same = u * x + v * y
+            on = [l.project(Point(c)) for c in o.coords]
+            if abs(same) > .8: out.append((at.distance(hit), int(j), side if same > 0 else OTHER[side], max(on) - min(on) >= min(BESIDE, .3 * min(l.length, o.length))))
+        return out
+
+    def side(self, i, side, point):
+        """(stretch, its side) that is the edge of the street on this side: of the other carriageway where the road is divided. A block that only goes on from the end of this one, a few metres
+        to the side, is no other carriageway, unless this one has one beside its middle."""
+        far = self._across(i, side, point); beside = [x for x in far if x[3]]
+        if far and not beside and any(x[3] for x in self._across(i, side, self.lines[i].interpolate(.5, normalized=True))): beside = far
+        return max(beside)[1:3] if beside else (i, side)
 
     def judge(self, i, point):
         """What is known of both sides of the street at this point: listed, fine or unknown, and the sides as (compass side, verdict, width)."""
