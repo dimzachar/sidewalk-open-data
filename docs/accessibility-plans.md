@@ -28,6 +28,7 @@ Eleven towns without sidewalk widths here have a finished plan. None of the file
 | Egaleo | [slides](https://www.aigaleo.gr/2024/04/03/schedio-astikis-prosvasimotitas-dimou-aigaleo-s-a-p/) of April 2024 with maps of ramps, guide paths and proposed works | none |
 | Agia Paraskevi | the press release of the approval. Slides of the mobility plan (31 March 2022, page 22) say that sidewalks are inadequate in several parts of the main network and in the local one, and often have obstacles | none |
 | Syros, Agrinio, Tripoli, Zakynthos | notices or news reports of the completion | no volume found |
-| Kalamata, Mytilene | the municipality's page refuses programs, so it was left alone, copies elsewhere too | not read |
+| Kalamata | the plan is on the municipality's site, which answered 403 to this check, its robots file included. So neither it nor a copy on a news site was opened | not read |
+| Mytilene | the page with the plan's documents refused to be read earlier, so it was left alone | not read |
 
 Terms: Xanthi's site is under CC BY-ND 4.0 and Agia Paraskevi's under CC BY-SA 3.0. Egaleo's and Syros' allow personal use only. None were found for Peristeri and Kilkis.
