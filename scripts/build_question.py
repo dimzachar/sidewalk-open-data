@@ -16,17 +16,22 @@ from address import SITE
 
 PARTS = ('subject', 'headline', 'streets', 'marked', 'ramps', 'ask', 'sources', 'sign')      # "marked" and "ramps" only where a source has something to report on these stretches. site/question.js joins them, and site/report.js leaves out the sources, which the report has at its end
 
+MOST = 3      # kinds of obstacle that are named, those with the most metres, as in the letters: /worst/<town> has them all
+
 def words(texts, lang, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'question.text.{key}'][lang])
 
-def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None):
+def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=()):
     """told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language.
     marked: the metres of the sides of these stretches with something in a wheelchair's way, and what it is. year: that of the survey.
+    poor: [metres of those sides in poor condition, all with a rating], or nothing. It stands in the same paragraph, and marked then has no serious damage on those sides (told in in_the_way.py).
     spots: what a source marks there at exact places, in words of this language. Its address then stands with the sources.
     ramps: what the source records of the ramps there (ramps_on in in_the_way.py), or None."""
     W = lambda key, **v: words(texts, lang, key, **v); numbered = lambda lines: [f'{n}. {line}' for n, line in enumerate(lines, 1)]
     rated = f'ramps.source.{town}' in texts; bad, every = in_the_way.ramps_told(ramps or {}, 'rated'); said = in_the_way.ramps_said(ramps or {}, texts, lang)
+    named = lambda kinds: ', '.join([texts[f'way.{k}.{town}'][lang] for k in kinds[:MOST]] + ([texts['school.marked_more'][lang].replace('{n}', str(len(kinds) - MOST))] if len(kinds) > MOST else []))
+    state = [*([W('poor', year=year, n=poor[0], all=poor[1])] if poor else []), *([W('marked_also' if poor else 'marked', year=year, n=marked[0], kinds=named(marked[1]))] if marked[0] else [])]
     slopes = W('ramps_rated', bad=bad, all=every) if bad else W('ramps', year=year, all=said) if said else ''
-    return [W('subject', name=x['name']), f"{told['say'].rstrip('.')}.", '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([W('marked', year=year, n=marked[0], kinds=', '.join(texts[f'way.{k}.{town}'][lang] for k in marked[1]))] if marked[0] else []), *([W('spots', all=spots).replace('..', '.')] if spots else []), *([slopes] if slopes else []),
+    return [W('subject', name=x['name']), f"{told['say'].rstrip('.')}.", '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([W('spots', all=spots).replace('..', '.')] if spots else []), *([slopes] if slopes else []),
             '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('ramps_source', source=texts[f'ramps.source.{town}'][lang])] if slopes and rated else []), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def save(out, town, found):

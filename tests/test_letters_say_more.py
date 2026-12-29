@@ -74,7 +74,7 @@ def words(key, lang, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), T
 @pytest.mark.parametrize('kind', KINDS)
 def test_the_letter_names_the_streets_without_a_path_the_worst_first(visit, kind):
     """A place with so few streets that the letter has room for each."""
-    x = next(p for p in read(kind, 'athens')['places'] if p['name'] and len(p['streets']) <= 2 and p.get('guide')); most = sorted(x['guide'], key=lambda n: -n[1] - n[2])
+    x = min((p for p in read(kind, 'athens')['places'] if p['name'] and len(p['streets']) <= 2 and p.get('guide')), key=lambda p: len(p['streets']) + len(p.get('slopes', []))); most = sorted(x['guide'], key=lambda n: -n[1] - n[2])
     for lang, text in letters(visit, kind, 'athens', x).items():
         intro, *lines, last = rest(text, words('school.guide', lang)); assert len(lines) == len(most) and words('school.blocks', lang, near=150) == last and 'https://walkable' in text and '2022' in text
         assert words('school.ask_both' if 'slopes' in x else 'school.ask_guide', lang) in text and words('ask-town.ask_guide', lang) not in text

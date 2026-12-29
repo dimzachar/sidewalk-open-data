@@ -17,6 +17,14 @@ SIDES = ('left', 'right')
 
 def kinds(p, d):
     v = p[f'survey_obstacles_{d}']; return v.split(';') if v not in (None, 'none') else []
+def is_poor(p, d): return p[f'survey_sidewalk_{d}_condition'] == 'poor'
+def told(p, d):
+    """What the texts for the municipality name of a side: not "serious damage" where it is rated poor, because the rating is about that."""
+    return [k for k in kinds(p, d) if k != 'damage' or not is_poor(p, d)]
+def said_of(p, d):
+    """The same in the words of the letter about a street, the condition first."""
+    return ', '.join([TEXT['condition.poor']['el']] * is_poor(p, d) + [TEXT[f'way.{k}.athens']['el'] for k in told(p, d)])
+METRES = r'(?:ισχύει για|ένα σημείο, σε) (\d+) μ\.'      # of what is in the way, without or after the condition
 wide = lambda p: all(p[f'survey_sidewalk_{d}_class_m'] == '>2.0' for d in SIDES)
 walked = lambda p: p['street_name'] and p['road_class'] not in ('pedestrian', 'steps')
 ONCE = {n for n, k in Counter(p['street_name'] for p in ROWS).items() if k == 1}      # the letter is about a whole street, so here that is one stretch
@@ -73,29 +81,29 @@ def letter(page):
 
 def test_a_street_with_wide_sidewalks_gets_a_letter_that_names_what_is_in_the_way(visit):
     page = visit(town='athens-1'); ready(page, False)
-    p = stretch(page, '1', lambda p: p['street_name'] in ONCE and wide(p) and kinds(p, 'left') and kinds(p, 'right'))
+    p = stretch(page, '1', lambda p: p['street_name'] in ONCE and wide(p) and told(p, 'left') and told(p, 'right'))
     text = letter(page); m = 2 * p['length_m']; assert 'μετακινηθούν' not in text      # a building or a row of trees is not moved
-    assert abs(int(re.search(r'ισχύει για (\d+) μ\.', text)[1]) - m) <= 1 and 'https://walkable.cityofathens.gr/' in text and '2022' in text
-    same = kinds(p, 'left') == kinds(p, 'right')      # then it is said once, of both sides
-    for d in SIDES: assert f"{TEXT['ask-town.both' if same else 'walk.' + p[d + '_side_is']]['el']}: {', '.join(TEXT[f'way.{k}.athens']['el'] for k in kinds(p, d))}" in text
-    assert 'ούτε πόσο πλάτος μένει εκεί' in text and TEXT['ask-town.ask_marked']['el'] in text and TEXT['ask-town.trouble']['el'] in text
+    assert abs(int(re.search(METRES, text)[1]) - m) <= 1 and 'https://walkable.cityofathens.gr/' in text and '2022' in text
+    same = said_of(p, 'left') == said_of(p, 'right')      # then it is said once, of both sides
+    for d in SIDES: assert f"{TEXT['ask-town.both' if same else 'walk.' + p[d + '_side_is']]['el']}: {said_of(p, d)}" in text
+    assert 'ούτε πόσο πλάτος μένει εκεί' in text and TEXT['ask-town.ask_state' if any(is_poor(p, d) for d in SIDES) else 'ask-town.ask_marked']['el'] in text and TEXT['ask-town.trouble']['el'] in text
     assert 'δεν έχει το σημερινό πλάτος' not in text and 'χωρίς πεζοδρόμιο:' not in text and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text)
     assert TEXT['ask-town.own_words_marked']['en'] in page.inner_text(BOX) and not page.problems
 
 def test_the_letter_about_a_narrow_street_names_it_after_the_widths(visit):
     page = visit(town='athens-6'); ready(page, False)
-    p = stretch(page, '6', lambda p: p['street_name'] in ONCE and p['survey_sidewalk_left_class_m'] == '<1.0' and kinds(p, 'left') and p['survey_obstacles_right'] == 'none')
-    text = letter(page); widths, marked = text.index('Πηγή για τα πλάτη'), text.index('σημειώνει τι δυσκολεύει')
-    assert widths < marked and abs(int(re.search(r'ισχύει για (\d+) μ\.', text)[1]) - p['length_m']) <= 1 and TEXT['ask-town.ask']['el'] in text and not re.search(r'undefined|NaN|null|[{}<>]', text)
-    assert f"{TEXT['walk.' + p['left_side_is']]['el']}: {', '.join(TEXT[f'way.{k}.athens']['el'] for k in kinds(p, 'left'))}" in text and not page.problems
+    p = stretch(page, '6', lambda p: p['street_name'] in ONCE and p['survey_sidewalk_left_class_m'] == '<1.0' and told(p, 'left') and p['survey_obstacles_right'] == 'none')
+    text = letter(page); widths, marked = text.index('Πηγή για τα πλάτη'), text.index('τι δυσκολεύει την κίνηση')
+    assert widths < marked and abs(int(re.search(METRES, text)[1]) - p['length_m']) <= 1 and TEXT['ask-town.ask']['el'] in text and not re.search(r'undefined|NaN|null|[{}<>]', text)
+    assert f"{TEXT['walk.' + p['left_side_is']]['el']}: {said_of(p, 'left')}" in text and not page.problems
 
 def test_a_long_street_says_at_which_block_each_is(visit):
     """Acharnon in district 6 has the same widths over 520 m, and something else in the way at each block."""
     page = visit(town='athens-6', locale='el-GR'); ready(page, False); stretch(page, '6', lambda p: p['street_name'] == 'Αχαρνών' and kinds(p, 'left')); text = letter(page)
     rows = re.findall(r'^- (.+) \((\d+) μ\.\): .*(?:' + '|'.join(TEXT[f'way.{k}.athens']['el'] for k in KINDS) + ')', text, re.M); all = [p for p in ROWS if p['street_name'] == 'Αχαρνών' and p['district'] == '6']
-    total = sum(p['length_m'] for p in all for d in SIDES if kinds(p, d)); said = int(re.search(r'ισχύει για (\d+) μ\.', text)[1])
+    total = sum(p['length_m'] for p in all for d in SIDES if told(p, d)); said = int(re.search(METRES, text)[1])
     # the three are chosen by the metres of both sides, and the figure beside each is its length: the letter says both, and that the sum is of the whole street
-    assert 'Σε όλο τον δρόμο αυτό ισχύει' in text and 'και στις δύο πλευρές. Στην παρένθεση είναι το μήκος' in text
+    assert 'και στις δύο πλευρές. Στην παρένθεση είναι το μήκος' in text
     assert len(rows) == 3 and max(int(m) for _, m in rows) < 520 and 0 < said <= total + 1 and TEXT['ask-town.marked_worst']['el'] in text and not page.problems
 
 def hindered(p, need):
@@ -137,5 +145,6 @@ def test_another_town_says_nothing_about_it(visit):
 def test_the_short_form_keeps_the_limits_of_the_long_one():
     """A letter that has already named the survey says less of it, but still that one point is enough, that each side counts by itself, and that a figure is of whole sides of blocks."""
     for lang, point, each, block in (('en', 'at one point or more', 'counting each side by itself', 'the whole side of a block'), ('el', 'σε τουλάχιστον ένα σημείο', 'μετρώντας κάθε πλευρά χωριστά', 'ολόκληρη την πλευρά του τετραγώνου')):
-        for key in ('marked', 'marked_again'): assert all(x in TEXT[f'ask-town.{key}'][lang] for x in (point, each, block)), (key, lang)
+        for key in ('marked', 'marked_again', 'poor', 'poor_again'): assert all(x in TEXT[f'ask-town.{key}'][lang] for x in (*[point] * key.startswith('marked'), each, block)), (key, lang)
+        assert point in TEXT['ask-town.marked_also'][lang], lang
         for key in ('guide', 'guide_again'): assert block in TEXT[f'ask-town.{key}'][lang], (key, lang)
