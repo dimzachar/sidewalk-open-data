@@ -29,18 +29,18 @@ def test_the_stretches_are_those_without_a_good_side():
 def test_the_list_names_the_marks_of_each_street_and_does_not_count_them(lang):
     main = re.search(rf'<main lang="{lang}".*?</main>', page_of('chania'), re.S)[0]; rows = re.findall(r'<li><details class="fold"><summary><span class="place">.*?</details></li>', main, re.S); head, tail = TEXT['worst.spots'][lang].split('{all}'); assert len(rows) == 10
     for row, on in zip(rows, counted()): assert [html.unescape(v) for v in re.findall(r'<p class="marked">(.*?)</p>', row)] == ([(head + marks(on, lang) + tail).replace('..', '.')] if marks(on, lang) else [])
-    plain = html.unescape(main); assert TEXT['worst.note.spots'][lang] in plain and TEXT['worst.note_spots'][lang].split('{year}')[1] in plain and TEXT['worst.note'][lang].split('{year}')[1] not in plain
+    plain = html.unescape(main); assert TEXT['worst.note.spots'][lang].replace('{year}', '2019') in plain and TEXT['worst.note_spots'][lang].split('{year}')[1] in plain and TEXT['worst.note'][lang].split('{year}')[1] not in plain
 
 @pytest.mark.parametrize('lang', ['en', 'el'])
-def test_the_question_adds_up_its_five_streets_and_claims_no_date_and_no_width(lang):
+def test_the_question_adds_up_its_five_streets_and_gives_the_year_and_claims_no_width(lang):
     whole = asked('chania')[lang]; line = whole[3]; on = [p for rows in counted()[:5] for p in rows]
-    assert line == TEXT['question.text.spots'][lang].replace('{all}', marks(on, lang)).replace('..', '.') and not re.search(r'\b20\d\d\b', line)
-    assert TEXT['way.source.chania'][lang] in whole[-2] and {'en': 'no date', 'el': 'Δεν έχουν ημερομηνία'}[lang] in line and {'en': 'what width is left', 'el': 'πόσο πλάτος μένει'}[lang] in line
+    assert line == TEXT['question.text.spots'][lang].replace('{all}', marks(on, lang)).replace('{year}', '2019').replace('..', '.')
+    assert TEXT['way.source.chania'][lang] in whole[-2] and {'en': 'They are from 2019', 'el': 'Δείχνουν την κατάσταση του 2019'}[lang] in line and {'en': 'what width is left', 'el': 'πόσο πλάτος μένει'}[lang] in line
 
 def test_other_towns_say_nothing_about_it():
     assert 'class="marked"' not in page_of('rafina')
     for town in ('athens', 'rafina'):
-        assert all(TEXT['worst.note.spots'][l] not in html.unescape(page_of(town)) and TEXT['question.text.spots'][l].split('{all}')[0] not in '\n'.join(asked(town)[l]) for l in ('en', 'el'))
+        assert all(TEXT['worst.note.spots'][l].split('{year}')[0] not in html.unescape(page_of(town)) and TEXT['question.text.spots'][l].split('{all}')[0] not in '\n'.join(asked(town)[l]) for l in ('en', 'el'))
 
 @pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
 def test_the_report_names_them_for_the_streets_to_look_at_first_on_four_pages(visit, lang, locale):
@@ -50,5 +50,5 @@ def test_the_report_names_them_for_the_streets_to_look_at_first_on_four_pages(vi
         on = [p for p in ROWS if W.latin(p['street_name'] or '') == street or p['street_name'] == street]; on = [p for p in on if not p['survey_pedestrian_street'] and p['road_class'] not in ('pedestrian', 'steps') and (None not in (w := [p[f'survey_sidewalk_{d}_min_m'] for d in SIDES]) or max(v or 0 for v in w) >= 1.5)]
         way = lines.nth(i).locator('.hinder'); want = marks(on, lang); assert way.count() == bool(want), street
         if want: seen += 1; assert clean(said_by(way)) == clean(TEXT['council.spots'][lang]).replace('{all}', want), street
-    note = clean(said_by(fix)); assert seen > 5 and note.count(TEXT['council.spots_note'][lang]) == 1 and TEXT['council.way_note'][lang].split('(')[0] not in note and 'undated' not in note
+    note = clean(said_by(fix)); assert seen > 5 and note.count(TEXT['council.spots_note'][lang].replace('{year}', '2019')) == 1 and TEXT['council.way_note'][lang].split('(')[0] not in note and 'undated' not in note
     assert clean(said_by(section(page, 'question').locator('.un'))).count(TEXT['question.text.spots'][lang].split('{all}')[0]) == 1 and not page.problems

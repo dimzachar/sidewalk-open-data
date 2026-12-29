@@ -140,7 +140,7 @@ function exact(l, spots, town, cut) {
   const { t } = words(l); if (!spots?.on.length) return [];
   const where = ({ p, start: o }) => `${o.street ? place(l, { from: o.street, to: o.other }) : `${t('ask-town.part', { at: point(p) })}, ${t('ask-town.spots_end', { end: t(`way.end.${o.point}.${town}`) })}`} (${Math.round(p.length_m)} ${l === 'el' ? 'μ.' : 'm'})`;
   return [
-    t('ask-town.spots', { source: t(`way.source.${town}`), all: spots.all.map(x => Spots.name(x, town, t)).join(', ') }),
+    t('ask-town.spots', { year: TOWNS[town].surveyed, source: t(`way.source.${town}`), all: spots.all.map(x => Spots.name(x, town, t)).join(', ') }),
     cut < 6 && t(cut > 4 && spots.on.length > 1 ? 'ask-town.spots_one' : cut > 1 && spots.on.length > FEWER ? 'ask-town.spots_two' : spots.on.length > WORST ? 'ask-town.spots_worst' : 'ask-town.spots_where'),
     ...spots.on.slice(0, cut > 5 ? 0 : cut > 4 ? 1 : cut > 1 ? FEWER : WORST).map(o => `- ${where(o)}. ${o.sides.map(([d, marks]) => `${t(`walk.${d}`)}: ${marks.map(x => `${Spots.name(x, town, t)} (${Spots.span(x.at, t, town)})`).join(', ')}`).join('. ')}`), '',
   ].filter(x => x !== false).map(x => x.replace(/\.\./g, '.')); // a Greek metre has a full stop of its own
@@ -211,7 +211,7 @@ function ramps(p, parts, rows, records) {
 function rampLines(l, found, town, cut) {
   if (!found) return [];
   const { t } = words(l), { none, one, bad, all, poor, built, at, more } = found, where = at.length && !(cut > 2) ? ` ${t(more ? 'ask-town.ramps_most' : 'ask-town.ramps_at', { at: at.join(', ') })}` : '';
-  return bad ? [`${t('ask-town.ramps_rated', { bad, all, source: t(`ramps.source.${town}`) })}${where}`, '']
+  return bad ? [`${t('ask-town.ramps_rated', { bad, all, year: TOWNS[town].surveyed, source: t(`ramps.source.${town}`) })}${where}`, '']
     : [t('ask-town.ramps', { year: TOWNS[town].surveyed }), ...[['ask-town.ramps_none', none, all], ['ask-town.ramps_one', one, all], ['ask-town.ramps_poor', poor, built]].filter(x => x[1]).map(([key, n, of], i) => `- ${t(key, { n, all: of })}${i ? '' : where}`), ''];
 }
 /** What a source with "state" says about the sidewalks beside their widths: the parts where one is not good or vehicles stood illegally, the worst first. */

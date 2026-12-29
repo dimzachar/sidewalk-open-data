@@ -45,7 +45,7 @@ def test_chania_has_every_place_where_the_plan_marks_it():
     assert got == want and sum(r['extent'] == 'place' for r in ROWS['chania']) == 3596
     lines = {s['id']: LineString(s['line']) for s in read(V1 / 'towns/chania.json')['stretches']}
     for r in ROWS['chania']:
-        assert r['date'] == '' and r['subject'] == 'in_the_way' and (r['extent'] == 'place') == (r['from_m'] == r['to_m']) and r['finding'] != 'none', r
+        assert r['date'] == '2019' and r['subject'] == 'in_the_way' and (r['extent'] == 'place') == (r['from_m'] == r['to_m']) and r['finding'] != 'none', r
         assert lines[r['stretch_id']].distance(Point(float(r['lon']), float(r['lat']))) < 2e-6 and int(r['to_m']) <= float(r['length_m']) + 1, r
 
 def test_irakleio_has_every_rating_and_names_no_side_that_the_plan_does_not():

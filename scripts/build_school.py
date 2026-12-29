@@ -298,10 +298,10 @@ def build(data, page, out, preview, kind=SCHOOL):
         note = {l: texts['school.no_none'][l] for l in LANGS} if not t['says_none'] else {l: t['why'][l].split('. ')[0] + '.' for l in LANGS} if t['why'] else None
         with open(f'{out}/{kind.name}/{town}.json', 'w', encoding='utf8') as f:
             told[town] = {'name': t['name'], 'limit': t['limit'], 'note': note, 'usable': bool(t['why'] and t['says_none']), 'drawn': t['drawn'], 'letter': letters.get(town, {}),
-                       **({'spots': {'source': texts[f'way.source.{town}'], 'kinds': {k: texts[f'way.{k}.{town}'] for kind in sorted({k for v in spots.values() for k, _ in v}) for k in (kind, f'{kind}.one') if f'way.{k}.{town}' in texts}}} if spots else {}),
+                       **({'spots': {'year': year, 'source': texts[f'way.source.{town}'], 'kinds': {k: texts[f'way.{k}.{town}'] for kind in sorted({k for v in spots.values() for k, _ in v}) for k in (kind, f'{kind}.one') if f'way.{k}.{town}' in texts}}} if spots else {}),
                        **({'marks': {'source': title(), 'year': year, 'kinds': {k: texts[f'way.{k}.{town}'] for k in sorted({k for _, some in [*marks.values(), *loose.values()] for k in some})}}} if marks else {}),
                        **({'parked': texts[f'way.parked_source.{town}']} if parked else {}),
-                       **({'ramps': {'source': texts[f'ramps.source.{town}']} if by_rating else {'year': year}} if ramps else {}),
+                       **({'ramps': {'year': year, **({'source': texts[f'ramps.source.{town}']} if by_rating else {})}} if ramps else {}),
                        **({'guide': {'source': title(), 'year': year}} if guides else {}), **({'state': [texts[f'condition.{c}'] for c in in_the_way.CONDITIONS]} if state else {}),
                        'credit': {l: f"{about['credit'][l].rstrip('.')}.{' ' + about['licence'] + '.' if about['licence'] else ''}" for l in LANGS},
                        'sources': [{'en': index['sources'][s]['title'], 'el': index['sources'][s]['title_el'], 'url': index['sources'][s]['url'], 'year': day or year} for s, day in used],

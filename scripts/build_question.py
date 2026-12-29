@@ -30,8 +30,8 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     rated = f'ramps.source.{town}' in texts; bad, every = in_the_way.ramps_told(ramps or {}, 'rated'); said = in_the_way.ramps_said(ramps or {}, texts, lang)
     named = lambda kinds: ', '.join([texts[f'way.{k}.{town}'][lang] for k in kinds[:MOST]] + ([texts['school.marked_more'][lang].replace('{n}', str(len(kinds) - MOST))] if len(kinds) > MOST else []))
     state = [*([W('poor', year=year, n=poor[0], all=poor[1])] if poor else []), *([W('marked_also' if poor else 'marked', year=year, n=marked[0], kinds=named(marked[1]))] if marked[0] else [])]
-    slopes = W('ramps_rated', bad=bad, all=every) if bad else W('ramps', year=year, all=said) if said else ''
-    return [W('subject', name=x['name']), f"{told['say'].rstrip('.')}.", '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([W('spots', all=spots).replace('..', '.')] if spots else []), *([slopes] if slopes else []),
+    slopes = W('ramps_rated', year=year, bad=bad, all=every) if bad else W('ramps', year=year, all=said) if said else ''
+    return [W('subject', name=x['name']), f"{told['say'].rstrip('.')}.", '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([slopes] if slopes else []),
             '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('ramps_source', source=texts[f'ramps.source.{town}'][lang])] if slopes and rated else []), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def save(out, town, found):

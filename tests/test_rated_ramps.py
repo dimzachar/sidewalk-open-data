@@ -64,7 +64,7 @@ def opened(page, kind):
 @pytest.mark.parametrize('kind, says', [('school', '17 of the 18 schools'), ('bus_stop', '106 of the 125 bus stops')])
 def test_the_page_lists_them_in_the_words_of_the_source(visit, kind, says):
     page = opened(visit(), kind); text = page.inner_text(f'#near-{kind}')
-    assert says in text and 'every marked ramp nearby is rated not adequate' in text and 'unknown, not that there is no ramp' in text and 'does not say who rated the ramps, when' in text
+    assert says in text and 'every marked ramp nearby is rated not adequate' in text and 'unknown, not that there is no ramp' in text and 'rated the ramps in 2019, and does not say who did it' in text
     assert page.locator(f'#near-{kind} .go b').count() == len(LISTED[kind]) == page.locator('.leaflet-near-pane path').count()
     assert not any(w in text for w in ('{', 'survey', '2022', 'Athens', 'recorded', 'undefined')) and not page.problems
 

@@ -109,7 +109,7 @@ def test_the_sentence_and_the_widths_of_every_stretch_hold(visit):
     ('heraklion', lambda s: s['planned'] == 'known', ['Planned, not today’s width', 'Whole street, sidewalks included', 'published 21 May 2026']),
     ('heraklion', lambda s: s['planned'] == 'unknown', ['No sidewalk width found', 'Road: unknown', 'No source with a width was found']),
     ('acharnes', lambda s: s['sidewalk_left'] == 'known' and s['sidewalk_right'] == 'unknown', ['sidewalk: unknown', 'recorded 2022']),
-    ('chania', lambda s: both(s, 'known'), ['Municipality of Chania', 'published 21 May 2026']),
+    ('chania', lambda s: both(s, 'known'), ['Municipality of Chania', 'recorded 2019']),
 ])
 def test_the_picture_names_its_source_and_leaves_the_unknown_unknown(visit, town, fits, words):
     page = ready(visit()); s = first(town, fits)

@@ -66,7 +66,7 @@ def test_the_page_gives_the_figures_of_the_data():
 def test_every_kind_has_its_texts_and_none_claims_a_width_or_a_date():
     for k in PLACES + LENGTHS:
         for key in (f'way.{k}.chania', *([f'way.{k}.one.chania'] if k in PLACES else [])): assert all(TEXT[key][l] for l in ('en', 'el'))
-    assert 'no date' in TEXT['way.line.chania']['en'] and 'unknown' in TEXT['way.line.chania']['en'] and 'χωρίς ημερομηνία' in TEXT['way.line.chania']['el'] and 'άγνωστο' in TEXT['way.line.chania']['el']
+    assert '(2019)' in TEXT['way.line.chania']['en'] and 'unknown' in TEXT['way.line.chania']['en'] and '(2019)' in TEXT['way.line.chania']['el'] and 'άγνωστο' in TEXT['way.line.chania']['el']
 
 @pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
 def test_the_card_says_what_is_marked_and_how_far_from_which_street(visit, lang, locale):
@@ -115,7 +115,7 @@ def test_the_letter_names_every_kind_with_its_place(visit, narrow):
         for k, at in read(p, d).items():
             a, b = min(x[0] for x in at), max(x[1] for x in at); a, b = (max(0, m - b), max(0, m - a)) if back else (a, b)
             assert f"{name(k, amount(k, at))} ({text('way.at.chania', a=a) if a == b else text('way.between.chania', a=a, b=b)})" in body
-    assert 'Δεν έχουν ημερομηνία' in body and 'ή πόσο πλάτος μένει εκεί' in body and TEXT['way.source.chania']['el'] in body and '..' not in body and 'μετακιν' not in body and TEXT['ask-town.ask' if narrow else 'ask-town.ask_marked']['el'] in body
+    assert 'Δείχνουν την κατάσταση του 2019' in body and 'ή πόσο πλάτος μένει εκεί' in body and TEXT['way.source.chania']['el'] in body and '..' not in body and 'μετακιν' not in body and TEXT['ask-town.ask' if narrow else 'ask-town.ask_marked']['el'] in body
     assert not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', body) and not page.problems
 
 def test_a_long_street_names_three_parts_and_counts_all(visit):
@@ -136,7 +136,7 @@ def test_the_letters_about_a_place_count_only_what_is_near_it(visit, kind):
     x = max(some, key=lambda x: len(x['spots'])); page = visit(390, 844, town=''); page.goto(f"{page.site}{kind}#chania/{x['at'][0]},{x['at'][1]}"); page.locator('.pic img').wait_for(); body = page.input_value('#body')
     for i, a, b, kinds in x['spots'][:3]:
         if i < 8: assert f"{a} έως {b} μ.): " + ', '.join(name(k, n) for k, n in kinds) in body or a == b
-    assert 'Δεν έχουν ημερομηνία' in body and '..' not in body and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', body) and not page.problems
+    assert 'Δείχνουν την κατάσταση του 2019' in body and '..' not in body and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', body) and not page.problems
 
 def test_other_towns_have_no_such_marks():
     for kind in ('school', 'hospital', 'stop'):

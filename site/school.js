@@ -68,7 +68,7 @@ function spotted(l, t, s, streets) {
   const W = words(l), at = W('place'), on = (s.spots || []).filter(([i]) => i < streets.length); if (!on.length) return [];
   const kind = ([k, n]) => (n === 1 && t.spots.kinds[`${k}.one`] || t.spots.kinds[k])[l].replace('{n}', n);
   return [
-    W('spots', { source: t.spots.source[l], near, at }),
+    W('spots', { year: t.spots.year, source: t.spots.source[l], near, at }),
     ...on.map(([i, a, b, kinds]) => `- ${streets[i][0] ? written(l, streets[i][0]) : W('street')} (${a === b ? W('spots_at', { a }) : W('spots_from', { a, b })}): ${kinds.map(kind).join(', ')}`), '',
   ];
 }
@@ -84,7 +84,7 @@ function slopes(l, t, s, streets, total) {
   const W = words(l), rated = t.ramps?.source, rows = ((t.ramps && s.slopes) || []).filter(([i]) => i < streets.length);
   // [text, which number of the street, out of which], the worst first
   const said = rated ? [['ramps_bad', 0, 1]] : [['ramps_none', 0, 2], ['ramps_one', 1, 2], ['ramps_poor', 3, 4]], bad = rows.filter(([, ...n]) => said.some(([, k]) => n[k])); if (!bad.length) return [];
-  const intro = rated ? W('ramps_rated', { source: rated[l], near }) : W('ramps', { year: t.ramps.year, near }), sum = k => rows.reduce((m, n) => m + n[k + 1], 0);
+  const intro = rated ? W('ramps_rated', { year: t.ramps.year, source: rated[l], near }) : W('ramps', { year: t.ramps.year, near }), sum = k => rows.reduce((m, n) => m + n[k + 1], 0);
   if (total && !rated) return [intro, ...said.map(([key, k, all]) => (k > 2 ? [key, k + 2, all + 2] : [key, k, all])).map(([key, k, all]) => sum(k) && `- ${W(key, { n: sum(k), all: sum(all) })}`), '']; // a crossing belongs to one street, but a ramp at a corner to two
   const { more, lines } = worst(l, bad, streets, n => said.reduce((m, [, k]) => m * 1e3 + n[k], 0), (n, k, all) => said.filter(x => x[1] === k).map(([key, , of]) => W(key, { n, all: all[of] }))[0], ', ');
   return [intro, ...lines, more && W('ramps_most', { n: MOST }), ''];
