@@ -137,6 +137,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 | `/data/v1/greece-street-widths.zip` | Everything: `widths.csv`, `stretches.csv`, `marks.csv`, `features.csv`, the street lines and the description |
 | `/data/v1/index.json` | Towns with their terms, sources, columns and all addresses |
 | `/data/v1/towns/<town>.json`, `-widths.csv`, `-stretches.csv`, `-marks.csv` | One town. `-marks.csv` only where a source marks something beside the widths |
+| `/data/v1/towns/<town>.xlsx` | The same tables of one town for Excel (`scripts/spreadsheet.py`), because a Greek Excel opens a CSV wrongly. The first sheet has the terms, the sources and what each column means |
 | `/data/v1/tiles/16/<x>/<y>.json`, `/data/v1/tiles/16/index.json` | The stretches in one web map square, and the list of squares. The Worker takes a square out of a file in `/squares/`, so read whole towns for more than a few |
 | `/data/v1/towns/<town>-features.geojson`, `-features.csv` | Ramps, crossings, steps, kerbs and guide paths, only for the towns that have a file of them |
 | `/data/v1/features/16/<x>/<y>.json`, `/data/v1/features/16/index.json` | The same by web map square, each once, as a point. Plain files, about 250 |

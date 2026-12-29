@@ -1206,6 +1206,7 @@
  "take.title": {
   "en": "Take the data",
   "el": "Πάρτε τα δεδομένα"},
+ "take.excel": {"en": "Save for Excel", "el": "Λήψη για Excel"},
  "take.csv": {
   "en": "Save CSV",
   "el": "Λήψη CSV"},
@@ -1218,7 +1219,7 @@
  "open.back": {"en": "Back to the map", "el": "Πίσω στον χάρτη"},
  "open.save": {"en": "Save everything (ZIP, {mb} MB)", "el": "Λήψη όλων (ZIP, {mb} MB)"},
  "open.inside": {"en": "Inside: four common tables of the towns whose terms allow it (widths.csv, stretches.csv, marks.csv and features.csv), the street lines for mapping programs, this description in both languages, and a separate folder for towns that allow non-commercial use only.", "el": "Περιέχει: τέσσερις κοινούς πίνακες για τις πόλεις που το επιτρέπουν οι όροι τους (widths.csv, stretches.csv, marks.csv και features.csv), τις γραμμές των δρόμων για προγράμματα χαρτών, αυτή την περιγραφή στις δύο γλώσσες, και ξεχωριστό φάκελο για πόλεις που επιτρέπουν μόνο μη εμπορική χρήση."},
- "open.excel": {"en": "The files use a decimal point. A Greek Excel can read 1.5 as a date, so open them with Data, From Text/CSV, and choose English as the language of the file.", "el": "Τα αρχεία έχουν τελεία στα δεκαδικά. Ένα ελληνικό Excel μπορεί να διαβάσει το 1.5 ως ημερομηνία, γι’ αυτό ανοίξτε τα από το μενού Δεδομένα, Από κείμενο/CSV, και διαλέξτε αγγλικά ως γλώσσα του αρχείου."},
+ "open.excel": {"en": "For Excel, take the ready file of a town: it is with the files of each town on the page /data, and on the map under “Sources and downloads”. The CSV files have commas between the columns and a decimal point: a Greek Excel puts them all in one column, or reads 1.5 as a date.", "el": "Για το Excel, πάρτε το έτοιμο αρχείο μιας πόλης: βρίσκεται στα αρχεία κάθε πόλης στη σελίδα /data και στον χάρτη, στις «Πηγές και λήψη δεδομένων». Τα αρχεία CSV έχουν κόμμα ανάμεσα στις στήλες και τελεία στα δεκαδικά: ένα ελληνικό Excel τα βάζει όλα σε μία στήλη ή διαβάζει το 1.5 ως ημερομηνία."},
  "open.rules": {"en": "Read this before you quote a figure", "el": "Διαβάστε το πριν αναφέρετε κάποιο νούμερο"},
  "open.rule.unknown": {"en": "Unknown is not zero. A stretch without a width says unknown. Only “none” means that there is no sidewalk.", "el": "Το άγνωστο δεν είναι μηδέν. Ένα τμήμα χωρίς πλάτος γράφει unknown. Μόνο το «none» σημαίνει ότι δεν υπάρχει πεζοδρόμιο."},
  "open.rule.planned": {"en": "Planned is not built. Keep state = existing when you write about today.", "el": "Το προβλεπόμενο δεν είναι κατασκευασμένο. Κρατήστε μόνο state = existing όταν γράφετε για το σήμερα."},
@@ -1239,6 +1240,7 @@
  "open.answer.yes": {"en": "allowed", "el": "επιτρέπεται"},
  "open.answer.no": {"en": "not allowed", "el": "δεν επιτρέπεται"},
  "open.answer.not stated": {"en": "not stated", "el": "δεν αναφέρεται"},
+ "open.town.excel": {"en": "Everything for Excel (XLSX)", "el": "Όλα για Excel (XLSX)"},
  "open.town.widths": {"en": "Widths (CSV)", "el": "Πλάτη (CSV)"},
  "open.town.stretch_table": {"en": "Stretches (CSV)", "el": "Τμήματα (CSV)"},
  "open.town.names": {"en": "Street names (JSON)", "el": "Ονόματα δρόμων (JSON)"},

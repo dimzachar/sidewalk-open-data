@@ -9,7 +9,8 @@ It reads the towns from data/towns/, so a new town comes along by itself. It sto
 The addresses and columns under data/v1/ are a promise to other people's programs. Add to them; never rename, remove or reuse one.
 """
 import csv, datetime, html, io, json, math, os, re, shutil, sys, unicodedata, zipfile
-import build_narrowest, page_folds, town_files
+import build_narrowest, page_folds, spreadsheet, town_files
+from address import SITE
 
 VERSION, ZOOM = 'v1', 16
 WIDEST, PACK = 11, 400_000                    # the largest square that one file of pack_squares() holds, and its bytes: about as many as the fullest single square has
@@ -17,6 +18,7 @@ LARGEST = 25 * 1024 * 1024                    # what Cloudflare takes for one fi
 SIDES = ('left', 'right')
 STRETCH = ['town', 'id', 'street_name', 'road_class', 'on_foot', 'length_m', 'left_faces', 'right_faces', 'sidewalk_left', 'sidewalk_right', 'road', 'planned']
 WIDTH = ['part', 'side', 'state', 'kind', 'figure', 'min_m', 'max_m', 'as_published', 'date', 'confidence', 'source']
+RULES = ('unknown', 'planned', 'compare', 'passage', 'marks', 'share')      # what to know before quoting a figure
 STRETCH_TABLE = STRETCH + ['lat', 'lon']
 MARK_TABLE = ['town', 'stretch_id', 'street_name', 'length_m', 'side', 'side_faces', 'subject', 'finding', 'extent', 'from_m', 'to_m', 'date', 'source', 'lat', 'lon']
 FEATURE_TABLE = ['town', 'feature_id', 'feature', 'streets', 'stretch_ids', 'setting', 'ramps', 'markings', 'condition', 'turning_space', 'rating', 'kerb', 'step_count', 'handrail', 'step_ramp', 'name', 'date', 'source', 'source_id', 'lat', 'lon']
@@ -222,10 +224,34 @@ def things(town, F, S, sources, texts):
 
 feature_rows = lambda X: ({**x, 'streets': '; '.join(x.get('streets', ())), 'stretch_ids': '; '.join(x['stretch_ids'])} for x in X)
 
-def tables(stretches):
-    """The same stretches as two tables: (stretches.csv, widths.csv)."""
+def table_rows(stretches):
+    """The same stretches as the rows of two tables: (stretches, widths)."""
     places = [{**s, **dict(zip(('lat', 'lon'), middle(s['line'])))} for s in stretches]
-    return write(STRETCH_TABLE, places), write(WIDTH_TABLE, ({**w, **{k: s[k] for k in ('town', 'street_name', 'length_m', 'lat', 'lon')}, 'stretch_id': s['id'], 'side_faces': s.get(f"{w['side']}_faces")} for s in places for w in s['widths']))
+    return places, [{**w, **{k: s[k] for k in ('town', 'street_name', 'length_m', 'lat', 'lon')}, 'stretch_id': s['id'], 'side_faces': s.get(f"{w['side']}_faces")} for s in places for w in s['widths']]
+
+def tables(stretches):
+    """The same as text: (stretches.csv, widths.csv)."""
+    return tuple(map(write, (STRETCH_TABLE, WIDTH_TABLE), table_rows(stretches)))
+
+WIDE = {'street_name': 32, 'streets': 32, 'stretch_ids': 20, 'note': 40, 'note_el': 40, 'source': 24, 'turning_space': 15}      # columns of the workbook that need more room than their name
+
+def excel(t, sheets, texts, sources):
+    """A town as a workbook for Excel: first what the figures mean and on what terms they may be used, then the tables of its CSV files. sheets: [(name, columns, rows)]."""
+    say = lambda key: (texts[f'open.{key}']['el'], texts[f'open.{key}']['en']); both = lambda key, x: (*(v.rstrip(':') for v in say(key)[:1]), x['el'], x['en'])
+    known = lambda name, v: texts.get(f'open.value.{name}.{v}')
+    about = [(f"{t['name']['el']} · {t['name']['en']}", 'Ελληνικά', 'English'), ('', f'{SITE}/el/data', f'{SITE}/data'), both('town.covers', t['coverage']), both('town.licence', {l: t['licence'] or texts['open.town.no_licence'][l] for l in ('el', 'en')}),
+             both('town.commercial', {l: texts[f"open.answer.{t['commercial_use']}"][l] for l in ('el', 'en')}), both('town.terms', {l: t['terms'][l] + (f" {t['terms_url']}" if t['terms_url'] else '') for l in ('el', 'en')}), both('town.credit', t['credit'])]
+    about += [(texts['open.rules']['el'] if not i else '', *say(f'rule.{k}')) for i, k in enumerate(RULES)]
+    for name in sorted({r['source'] for _, _, rows in sheets for r in rows if r.get('source')}):
+        x = sources[name]; about.append((name, f"{x['title_el']}. {x['method']['el']} {x['url']}", f"{x['title']}. {x['method']['en']} {x['url']}"))
+    for sheet, columns, rows in sheets:
+        for c in columns:
+            about.append((f'{sheet}: {c}', *say(f'field.{c}')))
+            group = 'known' if c in ('sidewalk_left', 'sidewalk_right', 'road', 'planned') else c
+            for v in sorted({r[c] for r in rows if isinstance(r.get(c), str)}) if any(k.startswith(f'open.value.{group}.') for k in texts) else ():
+                if x := known(group, v): about.append((f'{c} = {v}', x['el'], x['en']))
+    wide = lambda columns: [WIDE.get(c, max(9, len(c) + 4)) for c in columns]
+    return spreadsheet.workbook([('Διαβάστε πρώτα - Read first', about, (34, 80, 80), True), *((name, [columns, *([r.get(c) for c in columns] for r in rows)], wide(columns), False) for name, columns, rows in sheets)])
 
 compact = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 rows = lambda key, items: f'{{"{key}":[\n' + ',\n'.join(map(compact, items)) + '\n]}'
@@ -311,15 +337,16 @@ def build(data, page, out):
     for town, t in towns.items():
         S, streets = t['stretches'], {}
         save(f'towns/{town}.json', rows('stretches', S))
-        t['tables'] = tables(S)
+        places, found = table_rows(S); t['tables'] = write(STRETCH_TABLE, places), write(WIDTH_TABLE, found); sheets = [('widths', WIDTH_TABLE, found), ('stretches', STRETCH_TABLE, places)]
         for name, table in zip(('stretches', 'widths'), t['tables']): save(f'towns/{town}-{name}.csv', table)
         if t['marked']:
             about = {m['subject']: m for m in t['marked']}; t['rows'] = [r for s in S for r in mark_rows(s, about)]
-            save(f'towns/{town}-marks.csv', write(MARK_TABLE, t['rows']))
+            save(f'towns/{town}-marks.csv', write(MARK_TABLE, t['rows'])); sheets.append(('marks', MARK_TABLE, t['rows']))
         if t['things']:
-            save(f'towns/{town}-features.csv', write(FEATURE_TABLE, feature_rows(t['things'])))
+            listed_things = list(feature_rows(t['things'])); save(f'towns/{town}-features.csv', write(FEATURE_TABLE, listed_things)); sheets.append(('features', FEATURE_TABLE, listed_things))
             save(f'towns/{town}-features.geojson', '{"type":"FeatureCollection","features":[\n' + ',\n'.join(compact({'type': 'Feature', 'properties': {k: v for k, v in x.items() if k != 'geometry'}, 'geometry': x['geometry']}) for x in t['things']) + '\n]}')
             for x in t['things']: near.setdefault(min(tiles([[x['lon'], x['lat']]])), []).append({k: v for k, v in x.items() if k != 'geometry'})
+        save(f'towns/{town}.xlsx', excel(t, sheets, texts, sources))
         for s in S:
             touched = sorted(tiles(s['line']))
             for square in touched: squares.setdefault(square, []).append(s)
@@ -338,7 +365,7 @@ def build(data, page, out):
             'widths': [{'part': p, 'state': st, 'kind': k, 'stretches': len(ids)} for (p, st, k), ids in sorted(kinds.items())],
             **{k: t[k] for k in ('licence', 'commercial_use', 'changes_allowed', 'terms', 'terms_url', 'credit', 'openstreetmap', 'in_combined_file')},
             'sources': sorted({w['source'] for s in S for w in s['widths']}), **({'marks': t['marked']} if t['marked'] else {}), **({'features': counted(t['things'])} if t['things'] else {}),
-            'files': {'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json', 'narrowest': f'narrowest/{town}.json', **({'marks_csv': f'towns/{town}-marks.csv'} if t['marked'] else {}), **({'features': f'towns/{town}-features.geojson', 'features_csv': f'towns/{town}-features.csv'} if t['things'] else {})}}
+            'files': {'excel': f'towns/{town}.xlsx', 'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json', 'narrowest': f'narrowest/{town}.json', **({'marks_csv': f'towns/{town}-marks.csv'} if t['marked'] else {}), **({'features': f'towns/{town}-features.geojson', 'features_csv': f'towns/{town}-features.csv'} if t['things'] else {})}}
     pack_squares(out, squares)
     for (x, y), X in near.items(): save(f'features/{ZOOM}/{x}/{y}.json', rows('features', X))
     save(f'features/{ZOOM}/index.json', compact({'zoom': ZOOM, 'tiles': [f'{x}/{y}' for x, y in sorted(near)]}))
@@ -397,7 +424,7 @@ def described(texts, towns, sources, lang):
     odbl = 'Open Database License (ODbL)'
     before, after = texts['open.terms'][lang].split('{odbl}')
     yield 'h2', T('rules')
-    yield 'list', [[T(f'rule.{k}')] for k in ('unknown', 'planned', 'compare', 'passage', 'marks', 'share')]
+    yield 'list', [[T(f'rule.{k}')] for k in RULES]
     yield 'h2', T('towns')
     yield 'p', [before, link(odbl, 'https://opendatacommons.org/licenses/odbl/1-0/'), after]
     yield 'group', T('towns.all'), len(towns)      # a part of the page only: the README in the download has no files to list
@@ -409,7 +436,7 @@ def described(texts, towns, sources, lang):
         if 'features' in t: yield 'p', [('b', T('town.features')), ' ' + ', '.join(T(f"things.{x['feature']}", n=many(x['count'])) for x in t['features']) + '.']
         yield 'p', [('b', T('town.licence')), f" {t['licence'] or T('town.no_licence')}. ", ('b', T('town.commercial')), f" {T('answer.' + t['commercial_use'])}. ", ('b', T('town.terms')), f" {t['terms'][lang]}"] + ([' (', link(T('town.terms_link'), t['terms_url']), ')'] if t['terms_url'] else [])
         yield 'p', [('b', T('town.credit')), f" {t['credit'][lang]}."]
-        yield 'files', [(T('town.widths'), t['files']['widths_csv']), (T('town.stretch_table'), t['files']['stretches_csv']), (T('town.names'), t['files']['streets']), *([(T('town.marks_file'), t['files']['marks_csv'])] if 'marks' in t else []), *([(T('town.features_file'), t['files']['features_csv']), (T('town.features_lines'), t['files']['features'])] if 'features' in t else [])]
+        yield 'files', [(T('town.excel'), t['files']['excel']), (T('town.widths'), t['files']['widths_csv']), (T('town.stretch_table'), t['files']['stretches_csv']), (T('town.names'), t['files']['streets']), *([(T('town.marks_file'), t['files']['marks_csv'])] if 'marks' in t else []), *([(T('town.features_file'), t['files']['features_csv']), (T('town.features_lines'), t['files']['features'])] if 'features' in t else [])]
     yield 'part', T('widths')
     yield 'p', [T('widths.lead')]
     yield fields(WIDTH_TABLE)
