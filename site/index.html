@@ -315,10 +315,10 @@ const asWritten=n=>n;let acc=[],spots=[],accNear=[];function paint(){const c={};
  spots.forEach(({m,o})=>{if(mode!='fix'||skip.has(o.kind))return m.remove();m.addTo(map).setStyle({radius:o.kind=='bus_stop'?4:7,color:land,weight:2,fillColor:o.kind=='bus_stop'?c.planned:o.kind=='school'?ink:c.ped,opacity:1,fillOpacity:1})});
  rb.style({water:c.sea,pier:land,buildings:c.bld});
  // three lines for each stretch: the street, and its left and right sidewalk
- const key=new Map(M[mode].flatMap(k=>k[2].map(v=>[v,k[0]]))),at=v=>key.get(v??'?'),halves=sided(),looks=[],look={},as=(n,w,o=1)=>look[n+w+o]||=[c[n],w,o],band=Math.max(9,11/f); // 11 pixels at least, so that a long street can still be made out
+ const key=new Map(M[mode].flatMap(k=>k[2].map(v=>[v,k[0]]))),at=v=>key.get(v??'?'),halves=sided(),looks=[],look={},as=(n,w,o=1)=>look[n+w+o]||=[c[n],w,o],band=Math.max(9,11/f),far=8*f<7; // 11 pixels at least, so that a long street can still be made out. Where a street is one line, it is dark when its own colour would be lost among the others
  drawn.forEach(({p},i)=>{const s=p===sel,two=halves&&(rr.has(i,1)||rr.has(i,2)),v=two?sides(p):[];
   if(two)looks.push(s?as('ink',band,.7):opened.has(p)?as('ink',band,.35):null);
-  else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',7):off.has(k)||mode=='cond'&&self.Broken?.hides(p)?null:as(k,(k=='unknown'?1.5:4)*(opened.has(p)?2:1)))}
+  else{const k=mode=='steps'?'unknown':at(mode=='fix'?need(p):mode=='plan'?planned(p):mode=='src'?p.best_evidence:mode=='road'?rw(p):onFoot(p)?'ped':null);looks.push(s?as('ink',Math.max(7,7/f)):off.has(k)||mode=='cond'&&self.Broken?.hides(p)?null:far&&opened.has(p)?as('ink',5/f):as(k,(k=='unknown'?1.5:4)*(opened.has(p)?2:1)))}
   for(const d of [0,1])looks.push(two&&rr.has(i,d+1)&&!off.has(at(v[d]))&&!(mode=='cond'&&self.Broken?.hides(p,d))?as(at(v[d]),s?3.4:2.3):null)});
  rr.style(looks,thick);names.style(ink,land,lang=='el'?asWritten:latin)}
 const blocks=t=>{const S=src[t.source];return S?`<a href="${esc(S.url)}">${esc(el(S.title))}</a>`:''};

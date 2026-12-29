@@ -187,6 +187,14 @@ def test_a_street_opened_by_its_name_is_shown_whole_and_marked(visit):
     assert sorted(dark for _, dark, _ in lines.values())[-2:] == [.35, .7]      # the stretch in the card is the darker one
     find(page, 'Ακαδημίας'); assert not want & set(under()) and not page.problems
 
+def test_a_long_street_can_be_made_out_where_streets_are_one_line(visit):
+    """Korinthou in Patras is 3.5 km long. Its planned widths have one line for each street, which was lost among the others when all of it is on a phone."""
+    page = ready(visit(390, 760, town='patras')); page.evaluate("() => { const s = Draw.Streets.prototype.style; Draw.Streets.prototype.style = function (...a) { self.drawn = this; s.apply(this, a); }; }")
+    thick = lambda: {i: (w, colour) for i, w, colour in page.evaluate("() => { const z = drawn._map.getZoom(); return drawn._stretches.flatMap(({p}, i) => { const k = drawn._looks[3 * i]; return k ? [[p.id, k[1] * drawn._thickness(z), k[0]]] : []; }); }")}
+    find(page, 'Κορίνθου'); page.wait_for_function('!drawn._map._animatingZoom'); page.wait_for_timeout(600); lines = thick(); street = {p['id'] for p in rows('patras') if p['street_name'] == 'Κορίνθου'}
+    assert len(street) > 10 and all(lines[i][0] >= 4.99 for i in street) and len({lines[i][1] for i in street}) == 1 and max(w for i, (w, _) in lines.items() if i not in street) < 4
+    assert not {lines[i][1] for i in street} & {colour for i, (_, colour) in lines.items() if i not in street} and not page.problems
+
 def test_the_address_names_a_street_that_was_looked_up_and_never_one_found_by_location(visit):
     page = ready(visit(locale='el-GR', town='athens')); page.fill('#town', 'Καποδιστρίου Λαμία'); page.locator('#town-list li[data-in=lamia]').first.click()
     page.wait_for_function("location.hash.startsWith('#lamia/')"); page.locator('#cant').wait_for(state='attached')      # this button comes by itself, a moment after the card
