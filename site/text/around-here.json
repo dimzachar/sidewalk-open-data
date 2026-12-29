@@ -26,6 +26,9 @@
  "around-here.few": {
   "en": "Too little is measured here to give a share.",
   "el": "Έχουν μετρηθεί πολύ λίγα εδώ για να δοθεί ποσοστό."},
+ "around-here.alike": {
+  "en": "No share is given here. The source could be read only on streets whose two sides are alike, so they may not be like the rest.",
+  "el": "Εδώ δεν δίνεται ποσοστό. Η πηγή διαβάστηκε μόνο σε δρόμους με ίδιες τις δύο πλευρές, που μπορεί να μη μοιάζουν με τους υπόλοιπους."},
  "around-here.next": {
   "en": "{name} is in the {at}. Only the streets on this town’s side are on the map, so there is no share.",
   "el": "{name}: ανήκει στον γειτονικό δήμο ({at}). Στον χάρτη υπάρχουν μόνο οι δρόμοι από τη μεριά αυτής της πόλης, γι’ αυτό δεν δίνεται ποσοστό."},

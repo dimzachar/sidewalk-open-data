@@ -79,7 +79,7 @@ def draw(job):
         lat, lon = a['at']; x = told[a['key']] = {'slug': a['slug']}
         if not able or a['next']: continue      # beyond the boundary nothing is measured, so there is no figure for what lies around it
         every, read, bad = count(streets(lon, lat, AROUND), limit, lon, lat)
-        if read < SURE or read < HALF * every: continue
+        if t.get('alike_only') or read < SURE or read < HALF * every: continue
         shown = around(lines, lon, lat); map_ = functools.cache(functools.partial(chart, shown, C, lon, lat)); share = 100 * bad / read; os.makedirs(f'{out}/pictures/{town}', exist_ok=True)
         for lang in B.LANGS:
             narrow = B.words(T, lang, f'around-here.{reach}', {'w': ('km', limit)}); figure = '<1%' if bad and share < 1 else f'{math.floor(share + .5)}%'

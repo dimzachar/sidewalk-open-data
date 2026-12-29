@@ -58,7 +58,7 @@ const Homes = (() => {
         if (says[w] === 'none' || says[w] === 'narrow') sum.bad += long;
       }
     }
-    return { ...sum, enough: sum.read >= SURE && sum.read >= HALF * sum.all, share: (100 * sum.bad) / sum.read };
+    return { ...sum, enough: !t.alike && sum.read >= SURE && sum.read >= HALF * sum.all, share: (100 * sum.bad) / sum.read };
   }
   /** The same around a place, which is not enough where it lies in the next municipality: beyond the boundary nothing is measured. */
   function around(t, o, limit) { const s = count(t, o.at, limit); return { ...s, enough: s.enough && !o.next }; }

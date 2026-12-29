@@ -3,6 +3,7 @@
    - OpenStreetMap has a point for a neighbourhood and no borders, so what is counted is a circle of RADIUS metres around that point. It is drawn on the map while this is open.
    - A stretch counts with the part of it that lies in the circle, each side by itself, as in the headline of the town. The districts of Athens that the circle reaches are fetched.
    - A share is given only where at least SURE metres of sides and half of all sides in the circle are read. Unknown is never taken for narrow.
+   - A town with "alike_only" in its file gets none either: its source was read only where both sides of a street are alike, so what is read near a point is not like the rest.
    - A point in the next municipality gets no share, because nothing is measured on its own side of the boundary.
    tests/test_around_here.py works the same out again from the data. */
 const RADIUS = 400, SURE = 2000, HALF = 0.5; // metres, as AROUND in scripts/build_neighbourhoods.py; metres of street sides, which is 1 km of street; share of the sides
@@ -43,8 +44,8 @@ export default {
     // A class such as "≤0.6", or "0.65-1.5" where the next one begins above 1.5, has its end in it
     const w = num(Math.max(...narrow.map(end)), 1), upto = classes.some(c => c[0] === '≤') || /or less/.test(TEXT[`headline.${town}`]?.en), reach = upto ? 'up_to' : all.some(p => p.outline_sidewalk_left_width_m != null || p.basemap_sidewalk_left_m != null) ? 'usually' : 'under';
     const limit = { up_to: T('around-here.up_to', { w }), usually: T('around-here.usually', { w }), under: T('around-here.under', { w }) }[reach], missing = [...rows, ...more].some(p => walks(p).includes('none')); // some sources, as that of Kos, never say that there is no sidewalk
-    const enough = !place.next && F.read >= SURE && F.read >= HALF * F.all;
-    const figures = !enough ? `<div class="un">${place.next ? T('around-here.next', { name, at: place.next[document.documentElement.lang] }) : T('around-here.few')}</div>`
+    const alike = !!TOWNS[town].alike_only, enough = !place.next && !alike && F.read >= SURE && F.read >= HALF * F.all;
+    const figures = !enough ? `<div class="un">${place.next ? T('around-here.next', { name, at: place.next[document.documentElement.lang] }) : T(alike ? 'around-here.alike' : 'around-here.few')}</div>`
       : `<p style="font-size:18px;line-height:1.4">${T(missing ? 'around-here.share' : 'around-here.share_only', { n: `<b>${share(F.bad)}</b>`, w: limit })}</p>${missing ? `<p>${T('around-here.none', { n: `<b>${share(F.none)}</b>` })}</p>` : ''}`;
     box.innerHTML = `${figures}<p>${T('around-here.known', { read: km(F.read), all: km(F.all) })}</p>
       <details class="rest"><summary>${T('around-here.how')}</summary><p class="s">${T('around-here.counted', { r: RADIUS, name })}</p><p class="s">${T(missing || !enough ? 'around-here.note' : 'around-here.note_unmarked')}</p></details>`;
