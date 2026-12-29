@@ -5,15 +5,16 @@
 | | Source | Streets | Sides with a class | Misfit (median) | Right on test maps |
 |---|---|---|---|---|---|
 | Rafina and Pikermi | [Chapter 8](https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf), September 2021, PDF page 7 | 214.5 km | 79% | 0.5 m | 97% |
-| Acharnes, centre | [Deliverable B](https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip), 2022, figure 49, PDF page 120 | 17.7 km | 89% | 0.4 m | 99% |
+| Acharnes, centre | [Deliverable B](https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip), 2022, figure 49, PDF page 120 | 17.7 km | 88% | 0.4 m | 99% |
 | Elefsina and Magoula, centres | [Stage 2](https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf), survey of 2022, figures 17 and 18, PDF pages 46 and 47 | 38.3 km | 89% | 0.4 m and 0.2 m | 98% and 97% |
 
 - **Right on test maps**: maps drawn on the same streets with made-up classes, then stored at the same size with the same loss of quality, and read back. They are cleaner than the real pictures, so take the figure as a best case.
 - Rafina's plan prints its own shares: 52.92% with no sidewalk, 34.46% under 1.5 m, 7.74% from 1.5 to 2.1 m, 2.81% from 2.1 to 3 m and 1.71% over 3 m. The lengths read here give 65.1%, 26.4%, 4.7%, 3.0% and 0.9%. Taken only among the streets that have a sidewalk, under 1.5 m is 74% in the plan and 76% here.
 - The difference in Rafina was checked and does not come from the reading. The picture alone, counting coloured pixels and dividing by the width of the lines, gives about 70% with no sidewalk. Unread sides would raise the share, not lower it: most lie opposite a wide line, which hides the thin grey line for no sidewalk. Counting blocks between junctions instead of metres gives 59 to 61%, which is part of the way. The plan does not say what it counted.
-- Acharnes' plan says that about 21% of the sidewalks are wide enough, and Elefsina's says 10%. Here 17.3% and 9.0% of the length read is in the class of 1.5 m or more.
+- Acharnes' plan says that about 21% of the sidewalks are wide enough, and Elefsina's says 10%. Here 16.8% and 9.0% of the length read is in the class of 1.5 m or more.
 - In Rafina's picture one pixel is 4.4 m and the lines of the two sides run together. Only the outer edge of a side is read, and a missing sidewalk opposite a wide line often stays blank. The plan's class for an unformed sidewalk (0.36%) is left blank too.
 - Elefsina's maps are titled "usable width" (ωφέλιμο πλάτος). The plan does not say how obstacles were counted, so it is stored as a sidewalk class and never as clear passage. The island between two carriageways is left out.
+- **The maps compared by eye**, 29 December 2026: every published stretch, straightened, was looked at beside its class, and the doubtful ones again pixel by pixel. Taken out, in `UNCLEAR` in `scripts/build_picture_towns.py`: in Acharnes 5 sides (0.2 km) of 433 stretches. Most are short links that cross another street or run beside it and had been given that street's line. No side got another class by hand.
 - A street without any class is listed as unknown when streets that were read lie around it. Farther out, streets are not in the files.
 
 ## Promised, not built, in Rafina

@@ -12,7 +12,7 @@ The same two facts that the letter about a street adds are here for the letters 
 (ramps_said).
 """
 from collections import Counter
-import json, os, subprocess
+import json, math, os, subprocess
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 from shapely.ops import substring
@@ -43,7 +43,7 @@ def told(found, state):
 
 def poor(state, sides):
     """[metres rated poor, metres with a rating] of some sides of blocks, or nothing where none is poor."""
-    n = metres(state, sides, RATED); return [n[0], round(sum(state[s][0] for s in set(sides) if s in state))] if n[0] else []
+    n = metres(state, sides, RATED); return [n[0], round(math.fsum(state[s][0] for s in set(sides) if s in state))] if n[0] else []
 
 def guides(data, page, t):
     """{(id of a stretch, its side): (metres, 'whole', 'part' or 'none')} of a town whose survey looked for the guide path, only where the letter about a street would say it. guide() in site/fit.js decides that."""
@@ -60,9 +60,8 @@ def conditions(data, t):
 
 def metres(found, sides, values):
     """How many metres of these sides have each of the values, in their order. A side that is there twice counts once."""
-    n = Counter()
-    for m, v in (found[s] for s in set(sides) if s in found): n[v] += m
-    return [round(n[v]) for v in values]
+    here = [found[s] for s in set(sides) if s in found]
+    return [round(math.fsum(m for m, v in here if v == want)) for want in values]      # fsum: the same in any order, so that 260.5 m is never 261 m here and 260 m there
 
 def total(found, sides):
     """(metres, the kinds with the most metres first) of some sides of blocks, given as (id, side). A side that is there twice counts once."""
