@@ -67,6 +67,7 @@
   "ask-town.ramps": {"en": "Where one crosses this street, the survey of {year} also looked for ramps. It found:", "el": "Στα σημεία όπου διασχίζει κανείς αυτόν τον δρόμο, η αποτύπωση του {year} εξέτασε και αν υπάρχουν ράμπες. Βρήκε:"},
   "ask-town.ramps_none": {"en": "no ramp recorded at either end: {n} of {all} places", "el": "χωρίς καταγεγραμμένη ράμπα σε καμία άκρη: {n} από {all} σημεία"},
   "ask-town.ramps_one": {"en": "ramp recorded at one end only: {n} of {all} places", "el": "με καταγεγραμμένη ράμπα μόνο στη μία άκρη: {n} από {all} σημεία"},
+  "ask-town.ramps_poor": {"en": "ramps in poor condition: {n} of {all}", "el": "ράμπες σε κακή κατάσταση: {n} από {all}"},
   "ask-town.ramps_at": {"en": "(at: {at})", "el": "(στη συμβολή με: {at})"},
   "ask-town.ramps_most": {"en": "(among them at: {at})", "el": "(ανάμεσά τους στη συμβολή με: {at})"},
   "ask-town.ramps_rated": {"en": "The municipality’s mobility plan ({source}) rates the ramps beside this street, without saying when or by what criteria. Not adequate: {bad} of {all}", "el": "Το ΣΒΑΚ του δήμου ({source}) χαρακτηρίζει τις ράμπες δίπλα σε αυτόν τον δρόμο, χωρίς να λέει πότε ή με ποια κριτήρια. Μη επαρκείς: {bad} από {all}"},

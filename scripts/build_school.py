@@ -30,8 +30,9 @@ school/<town>.json   {name, limit, note, usable, drawn, credit, letter, marks, s
                      something to report: [[number in streets, metres without the path, with it on a part of the side, along the whole side]] and [[number in streets, metres of each of
                      CONDITIONS]]. They count every block of such a street near the school, also one with a good side, because a missing path is said only on a wide sidewalk. Each side
                      by itself and whole. Of streets without a name only the blocks that the list counts, because the others can be of any street
-  ramps              what the source records of the ramps where one crosses the streets of the list, within NEAR m, only for those with something to report: [[number in streets, places to cross
-                     without a ramp at either end, with one at one end only, all with a ramp record]] or, where the source rates ramps, [[number in streets, not adequate, all]]
+  slopes             what the source records of the ramps where one crosses the streets of the list, within NEAR m, only where there is something to report on one of them: [[number in streets,
+                     places to cross without a ramp at either end, with one at one end only, all with a ramp record, ramps in poor condition, all ramps, and both again without those that a
+                     street before it has, because a ramp at a corner belongs to two]] or, where the source rates ramps, [[number in streets, not adequate, all]]
   sources            the numbers in sources of the widths that were used
   lines, ground      for the map: [state, x, y, x, y ...] in metres east and north of the school, and the outline of its grounds
 
@@ -266,11 +267,12 @@ def build(data, page, out, preview, kind=SCHOOL):
         def more(x):
             paths = [[i, *n] for i, r in enumerate(x['streets']) if any((n := in_the_way.metres(guides, r['all'], ('none', 'part', 'whole')))[:2])]
             rated = [[i, *n] for i, r in enumerate(x['streets']) if any(n := in_the_way.metres(state, r['all'], in_the_way.CONDITIONS))]
-            slopes, ground = [], ramps and ground_of(x)
+            slopes, seen, ground, count = [], set(), ramps and ground_of(x), in_the_way.ramps_told
             for i, r in enumerate(x['streets']) if ramps else ():
-                n = in_the_way.ramps_near(ramps, r['own'], ground, NEAR, in_the_way.RAMPS['rated' if by_rating else 'crossings'])
-                if any(n[:-1]): slopes.append([i, *n])
-            return {**({'ramps': slopes} if slopes else {}), **({'guide': paths} if paths else {}), **({'state': rated} if rated else {})}
+                here = in_the_way.ramps_near(ramps, r['own'], ground, NEAR); new = {k: v for k, v in here.items() if k not in seen}; seen |= set(here)
+                if here: slopes.append([i, *(count(here, 'rated') if by_rating else [*count(here, 'crossings'), *count(here, 'condition'), *count(new, 'condition')])])
+            if not any(n[1] or not by_rating and (n[2] or n[4]) for n in slopes): slopes = []
+            return {**({'slopes': slopes} if slopes else {}), **({'guide': paths} if paths else {}), **({'state': rated} if rated else {})}
         title = lambda: {'en': index['sources'][used[0][0]]['title'], 'el': index['sources'][used[0][0]]['title_el']}
         twice = Counter(x['name'] for x in t['places'])
         places = [{'name': x['name'], **next(({'next': border[town][i]} for i in x['osm'] if i in border.get(town, {})), {}), **({'by': x['by']} if x['by'] and (not x['name'] or twice[x['name']] > 1) else {}), 'at': [round(v, 5) for v in reversed(x['xy'])], **({'was': [[round(v, 5) for v in reversed(p)] for p in x['was']]} if x['was'] else {}), **({'stop': [x['stop']['name'], width(x['stop'])]} if x['stop'] else {}), 'metres': [round(m) for m in x['metres']],
