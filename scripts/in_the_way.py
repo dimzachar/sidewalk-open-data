@@ -6,12 +6,12 @@ For Athens it is counted as on the card and in the letter about a street: each s
 width is left. In Chania only what lies near the school, hospital or stop is counted (spots, near), and for a list of streets what lies on the stretches that it counts (exact). Neither ever changes which streets a list has. A town without such columns has no marks, and its texts say nothing about it.
 
 The same two facts that the letter about a street adds are here for the letters about a school, a hospital and a stop, counted by whole sides of blocks too: the guide path for blind people
-(guides, with the rule of site/fit.js itself), and the condition of the sidewalks (conditions).
+(guides, with the rule of site/fit.js itself), and the condition of the sidewalks (conditions). So are the ramps that the source records (ramps), one by one and only near the place.
 """
 from collections import Counter
 import json, os, subprocess
 from pyproj import Transformer
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Point
 from shapely.ops import substring
 
 SIDES = ('left', 'right')
@@ -64,6 +64,26 @@ def named(found, sides, texts, lang, town):
     for s in set(sides): n.update(found.get(s, {}))
     place = lambda k: f'way.{k}.one.{town}' in texts      # a length has no text for one
     return ', '.join(texts[f'way.{k}.one.{town}' if n[k] == 1 and place(k) else f'way.{k}.{town}'][lang].replace('{n}', str(n[k])) for k in sorted(n, key=lambda k: (not place(k), -n[k], k)))
+
+def ramps(data, t):
+    """{id of a stretch: [(a crossing or a ramp in metres, what the source says of its ramps)]} of a town whose source records them: 'none', 'one_end' or 'both_ends' for a place to cross that street, or 'adequate' or
+    'not_adequate' for a ramp beside it. These are the records of the view "Crossings, ramps". A crossing without a ramp record, most of them level with the street, is left out, and so is a footbridge, as in
+    build_walk.py."""
+    if 'access' not in t['map']: return {}
+    with open(f"{data}/{t['map']['access']}.geojson", encoding='utf8') as f: records = json.load(f)['features']
+    out = {}
+    for x in records:
+        p = x['properties']; xy = [to_m(*c) for c in (x['geometry']['coordinates'] if x['geometry']['type'] == 'LineString' else [x['geometry']['coordinates']])]
+        if (v := p.get('rating') or p.get('ramps')) and p.get('place') != 'footbridge':
+            for i in p['stretches']: out.setdefault(i, []).append((p['id'], LineString(xy) if len(xy) > 1 else Point(xy), v))
+    return out
+
+RAMPS = {'crossings': ('none', 'one_end'), 'rated': ('not_adequate',)}      # what is a reason to write, the worst first
+
+def ramps_near(found, stretches, ground, reach, values):
+    """How many of the crossings or ramps of these stretches within so many metres of a place have each of the values, and how many there are: [of the first, ..., all]. One that belongs to several stretches counts once."""
+    here = {i: v for s in set(stretches) for i, g, v in found.get(s, ()) if ground.distance(g) <= reach}; n = Counter(here.values())
+    return [*(n[v] for v in values), len(here)]
 
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 

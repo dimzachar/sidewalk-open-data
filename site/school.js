@@ -11,7 +11,7 @@ import { beside as near_, called as called_, esc, named, placeChoices, townChoic
 import { chosen } from './choice.js';
 const told = document.getElementById('known'), { page: own, whole: list, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
-const LINES = 8, ROWS = 5, MOST = 3, SAME = 60; // streets in the letter and on the picture, how many streets or kinds of obstacle are named for one more fact, and metres: a school further than this from where the link points is another one
+const WORDS = 425, TRIES = [[8, 0], [8, 1], [8, 2], [6, 2], [6, 3], [5, 3], [4, 3], [3, 3]], ROWS = 5, MOST = 3, SAME = 60; // about how many words the letter may have, how many streets it names and how short it is about them (compose), the first that fits, streets on the picture, how many streets or kinds of obstacle are named for one more fact, and metres: a school further than this from where the link points is another one
 const page = document.documentElement, lang = () => page.lang;
 /** Texts in a language of their own, because the letter is Greek on the English page too. */
 const words = said(text);
@@ -42,12 +42,12 @@ const missing = (W, [bad, none]) => (none && (none === bad ? W('all_none') : W('
 const source = (l, t, i) => `${t.sources[i][l]} (${t.sources[i].year || words(l)('undated')})`;
 
 /** What the survey marks in a wheelchair's way on these streets, as lines of the letter, or none. It chooses no street: they are those that the letter names for their widths. */
-function hinders(l, t, streets) {
+function hinders(l, t, streets, most) {
   const W = words(l), on = streets.filter(r => r[5]); if (!on.length) return [];
-  const { source, year, kinds } = t.marks;
+  const { year, kinds } = t.marks; // the source is that of the widths
   return [
-    W('marked', { source: source[l], year, near, n: on.reduce((sum, r) => sum + r[5], 0) }), W('marked_where'),
-    ...on.map(([name, , , , , n, some]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n })}): ${some.slice(0, MOST).map(k => kinds[k][l]).join(', ')}${some.length > MOST ? `, ${W('marked_more', { n: some.length - MOST })}` : ''}`), '',
+    W('marked', { year }), W('marked_where', { near }),
+    ...on.map(([name, , , , , n, some]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n })}): ${some.slice(0, most).map(k => kinds[k][l]).join(', ')}${some.length > most ? `, ${W('marked_more', { n: some.length - most })}` : ''}`), '',
   ];
 }
 
@@ -61,15 +61,24 @@ function spotted(l, t, s, streets) {
   ];
 }
 
-/** Of [number in streets, metres of each value] the streets that the letter names, the worst MOST of them as lines. weigh(metres) says how bad, and says(metre, number of the value) names one. */
-function worst(l, rows, streets, weigh, says) {
+/** Of [number in streets, metres of each value] the streets that the letter names, the worst MOST of them as lines. weigh(metres) says how bad, and says(metre, number of the value, all) names one. */
+function worst(l, rows, streets, weigh, says, and = '. ') {
   const W = words(l), on = (rows || []).filter(([i]) => i < streets.length).sort((a, b) => weigh(b.slice(1)) - weigh(a.slice(1)));
-  return { more: on.length > MOST, lines: on.slice(0, MOST).map(([i, ...n]) => `- ${streets[i][0] ? written(l, streets[i][0]) : W('street')}: ${n.map((m, k) => m && says(m, k)).filter(Boolean).join('. ')}`.replace(/\.\./g, '.')) };
+  return { more: on.length > MOST, lines: on.slice(0, MOST).map(([i, ...n]) => `- ${streets[i][0] ? written(l, streets[i][0]) : W('street')}: ${n.map((m, k) => m && says(m, k, n)).filter(Boolean).join(and)}`.replace(/\.\./g, '.')) };
 }
-/** Where the guide path for blind people is missing or stops on these streets, in the words of the letter about a street. */
-function guides(l, t, s, streets) {
+/** Which ramps the source found missing where one crosses these streets, or rates not adequate. The view "Crossings, ramps" on the map has the same records. */
+function slopes(l, t, s, streets, total) {
+  const W = words(l), rated = t.ramps?.source, { more, lines } = worst(l, t.ramps && s.ramps, streets, ([a, b]) => (rated ? a : a * 1e3 + b), rated ? (n, k, all) => k === 0 && W('ramps_bad', { bad: n, all: all[1] }) : (n, k, all) => k < 2 && W(['ramps_none', 'ramps_one'][k], { n, all: all[2] }), ', '); if (!lines.length) return [];
+  const sum = k => s.ramps.reduce((m, n) => m + (n[0] < streets.length ? n[k + 1] : 0), 0);
+  if (total && !rated) return [W('ramps', { year: t.ramps.year, near }), ...['ramps_none', 'ramps_one'].map((key, k) => sum(k) && `- ${W(key, { n: sum(k), all: sum(2) })}`), '']; // a crossing belongs to one street, but a ramp at a corner to two
+  return [rated ? W('ramps_rated', { source: rated[l], near }) : W('ramps', { year: t.ramps.year, near }), ...lines, more && W('ramps_most', { n: MOST }), ''];
+}
+/** Where the guide path for blind people is missing or stops on these streets, in the words of the letter about a street. total: for all of them together. */
+function guides(l, t, s, streets, total) {
   const W = words(l), { more, lines } = worst(l, t.guide && s.guide, streets, ([none, part]) => none + part, (n, k) => W(['guide_none', 'guide_part', 'guide_whole'][k], { n })); if (!lines.length) return [];
-  return [W('guide', { source: t.guide.source[l], year: t.guide.year }), ...lines, [W('blocks', { near }), more && W('guide_most', { n: MOST })].filter(Boolean).join(' '), ''];
+  const sum = k => s.guide.reduce((m, n) => m + (n[0] < streets.length ? n[k + 1] : 0), 0);
+  if (total) return [W('guide_short', { near }), ...['guide_none', 'guide_part'].map((key, k) => sum(k) && `- ${W(key, { n: sum(k) })}`), ''];
+  return [W('guide'), ...lines, [W('blocks', { near }), more && W('guide_most', { n: MOST })].filter(Boolean).join(' '), ''];
 }
 /** The condition of their sidewalks, where the source of the widths rates it. */
 function state(l, t, s, streets) {
@@ -77,16 +86,22 @@ function state(l, t, s, streets) {
   return [W('state'), ...lines, [W('blocks', { near }), more && W('state_most', { n: MOST })].filter(Boolean).join(' '), ''];
 }
 
+/** The letter with as many streets as it can name without growing too long to be read. Both languages name the same. */
 function letter(l, town, t, s) {
-  const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, LINES), paths = guides(l, t, s, some);
+  const fits = TRIES.find(x => ['el', 'en'].every(k => compose(k, town, t, s, ...x).body.split(/\s+/).length <= WORDS));
+  return compose(l, town, t, s, ...(fits || TRIES.at(-1)));
+}
+/** most: how many streets. short: from 1 on the guide path is given for all of them together, from 2 on the ramps too, and with 3 one kind of obstacle less is named for each. */
+function compose(l, town, t, s, most, short) {
+  const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, most), ramps = slopes(l, t, s, some, short > 1), paths = guides(l, t, s, some, short > 0);
   const body = [
     W('hello'), '', W('about', { school, town: at }), '',
     [here(l, t, s), W('counted', { near, bad, w: number(l, t.limit) }), missing(W, s.metres), W(none === bad ? 'children_road' : 'children'), unknown && W('unread', { unknown }), side(l, t, s)].filter(Boolean).join(' '), '',
-    s.streets.length > LINES ? W('worst', { n: LINES }) : W('where'),
+    s.streets.length > most ? W('worst', { n: most }) : W('where'),
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
     t.drawn && W('drawn'), t.note?.[l], W(t.usable ? 'changed' : 'total'), '',
-    ...hinders(l, t, some), ...spotted(l, t, s, some), ...paths, ...state(l, t, s, some), W('letter_map', { url: link(town, s) }), '', W('ask'), paths.length > 0 && W('ask_guide'), '', W('bye'),
+    ...hinders(l, t, some, short > 2 ? MOST - 1 : MOST), ...spotted(l, t, s, some), ...ramps, ...paths, ...state(l, t, s, some), W('letter_map', { url: link(town, s) }), '', W('ask'), (ramps.length || paths.length) && W(!paths.length ? 'ask_ramps' : ramps.length ? 'ask_both' : 'ask_guide'), '', W('bye'),
   ];
   return { subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
 }

@@ -51,10 +51,10 @@ def test_the_letter_names_it_for_the_streets_that_it_already_has(visit, kind):
     t = PLACES[kind]; x = max((p for p in t['places'] if p['name']), key=lambda p: len(p['streets'])); assert len(x['streets']) > 8
     page = visit(390, 844, town=''); page.goto(f"{page.site}{kind}#athens/{x['at'][0]},{x['at'][1]}"); page.locator('.pic img').wait_for(); english = page.locator('main:visible .english').text_content()
     for lang, letter, m in (('el', page.input_value('#body'), 'μ.'), ('en', english, 'm')):
-        some = [r for r in x['streets'][:8] if len(r) > 5]; head, tail = letter.split(TEXT['school.marked_where'][lang]); lines = re.findall(rf'^- .* \((\d+) {re.escape(m)}\): (.*)$', tail.split('\n\n')[0], re.M)
-        assert [(int(n), said) for n, said in lines] == [(r[5], ', '.join([TEXT[f'way.{k}.athens'][lang] for k in r[6][:3]] + ([TEXT['school.marked_more'][lang].replace('{n}', str(len(r[6]) - 3))] if len(r[6]) > 3 else []))) for r in some]
-        said = TEXT['school.marked'][lang].replace('{year}', '2022').replace('{n}', str(sum(r[5] for r in some))).replace('{near}', '150').replace('{source}', t['marks']['source'][lang]); assert said in head
-        assert head.count('\n- ') == 8 and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', letter)
+        head, tail = letter.split(TEXT['school.marked_where'][lang].replace('{near}', '150')); lines = re.findall(rf'^- .* \((\d+) {re.escape(m)}\): (.*)$', tail.split('\n\n')[0], re.M)
+        named = head.count('\n- '); assert 3 <= named <= 8 and TEXT['school.worst'][lang].replace('{n}', str(named)) in head; some = [r for r in x['streets'][:named] if len(r) > 5]       # fewer streets where the letter would be too long
+        say = lambda most: [(r[5], ', '.join([TEXT[f'way.{k}.athens'][lang] for k in r[6][:most]] + ([TEXT['school.marked_more'][lang].replace('{n}', str(len(r[6]) - most))] if len(r[6]) > most else []))) for r in some]
+        assert [(int(n), said) for n, said in lines] in (say(3), say(2)) and TEXT['school.marked'][lang].replace('{year}', '2022') in head and t['marks']['source'][lang] in head and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', letter)
     assert not page.problems
 
 def test_another_town_says_nothing_about_it(visit):

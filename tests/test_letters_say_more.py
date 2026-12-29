@@ -69,15 +69,25 @@ def letters(visit, kind, town, x):
 
 def rest(text, start): return text[text.index(start):].split('\n\n')[0].split('\n')
 
+def words(key, lang, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[key][lang])
+
 @pytest.mark.parametrize('kind', KINDS)
-def test_the_letter_names_the_three_streets_with_the_most_metres_without_a_path(visit, kind):
-    t = read(kind, 'athens'); own = lambda p: [n for n in p.get('guide', []) if n[0] < 8]; x = max((p for p in t['places'] if p['name']), key=lambda p: len(own(p))); most = sorted(own(x), key=lambda n: -n[1] - n[2])[:3]; assert len(own(x)) > 3
+def test_the_letter_names_the_streets_without_a_path_the_worst_first(visit, kind):
+    """A place with so few streets that the letter has room for each."""
+    x = next(p for p in read(kind, 'athens')['places'] if p['name'] and len(p['streets']) <= 2 and p.get('guide')); most = sorted(x['guide'], key=lambda n: -n[1] - n[2])
     for lang, text in letters(visit, kind, 'athens', x).items():
-        T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[key][lang]); intro, *lines, last = rest(text, TEXT['ask-town.guide'][lang][:20])
-        assert intro == T('ask-town.guide', source=t['guide']['source'][lang], year='2022') and len(lines) == 3 and T('school.guide_most', n=3) in last and T('school.ask_guide') in text and T('ask-town.ask_guide') not in text
+        intro, *lines, last = rest(text, words('school.guide', lang)); assert len(lines) == len(most) and words('school.blocks', lang, near=150) == last and 'https://walkable' in text and '2022' in text
+        assert words('school.ask_both' if 'ramps' in x else 'school.ask_guide', lang) in text and words('ask-town.ask_guide', lang) not in text
         for line, (i, *n) in zip(lines, most):
-            for v, m in zip(PATHS, n): assert (T(f'ask-town.guide_{v}', n=m).rstrip('.') in line) == bool(m), (line, n)
+            for v, m in zip(PATHS, n): assert (words(f'ask-town.guide_{v}', lang, n=m).rstrip('.') in line) == bool(m), (line, n)
         if lang == 'el': assert [l[2:].split(': ')[0] for l in lines] == [x['streets'][n[0]][0] or TEXT['school.street']['el'] for n in most]
+
+@pytest.mark.parametrize('kind', KINDS)
+def test_a_letter_with_many_streets_gives_the_path_for_all_that_it_names_together(visit, kind):
+    x = max((p for p in read(kind, 'athens')['places'] if p['name']), key=lambda p: len(p.get('guide', [])))
+    for lang, text in letters(visit, kind, 'athens', x).items():
+        n = len(re.findall(r'^- .* \(\d+ (?:μ\.|m)\): ', text.split('Walkable')[0], re.M)); some = [g for g in x['guide'] if g[0] < n]; assert some; intro, *lines = rest(text, words('school.guide_short', lang, near=150))
+        assert lines == [f"- {words(f'ask-town.guide_{v}', lang, n=m)}" for v, m in zip(PATHS[:2], (sum(g[k] for g in some) for k in (1, 2))) if m]
 
 @pytest.mark.parametrize('kind', ['school', 'stop'])
 def test_the_letter_of_irakleio_gives_the_condition(visit, kind):
@@ -88,7 +98,7 @@ def test_the_letter_of_irakleio_gives_the_condition(visit, kind):
 
 def test_a_place_without_such_a_street_says_nothing_of_it(visit):
     x = next(p for p in read('school', 'athens')['places'] if p['streets'] and 'guide' not in p)
-    for lang, text in letters(visit, 'school', 'athens', x).items(): assert TEXT['ask-town.guide'][lang][-40:] not in text and TEXT['school.ask_guide'][lang] not in text and TEXT['school.blocks'][lang].split('{')[0] not in text
+    for lang, text in letters(visit, 'school', 'athens', x).items(): assert not any(TEXT[f'school.{k}'][lang].split('{')[0] in text for k in ('guide', 'guide_short', 'ask_guide', 'ask_both')) and TEXT['school.blocks'][lang].split('{')[0] not in text
 
 def test_the_condition_is_introduced_as_in_the_letter_about_a_street():
     for lang in ('en', 'el'): assert TEXT['school.state'][lang].split('. ')[0] == TEXT['ask-town.state_rated'][lang].split('. ')[0]
