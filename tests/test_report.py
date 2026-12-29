@@ -42,7 +42,7 @@ def test_every_figure_and_list_is_the_one_on_the_site(visit, town, locale):
     assert text(page.locator('#left')) in text(fix)
     if name != 'larissa':
         page.click('#feature-problem-short-gaps summary'); gaps = rows(page, '#feature-problem-short-gaps'); assert streets(section(page, 'gaps')) == gaps[:6]
-        page.click('#find-unread summary'); assert streets(section(page, 'unread')) == rows(page, '#find-unread')[:3 if name == 'athens' else 4]
+        page.click('#find-unread summary'); assert streets(section(page, 'unread')) == rows(page, '#find-unread')[:2 if name == 'athens' else 4]
     for kind in ('schools', 'health'):
         at = section(page, kind); listed = page.evaluate("""async ([kind, town]) => { const d = new DOMParser().parseFromString(await (await fetch(kind)).text(), 'text/html');
             const of = l => d.querySelector(`#${kind}-${town}-${l}`), f = of('en'); return f && { n: f.querySelectorAll('.rows>li').length, says: [f, of('el')].map(e => e.querySelector('.rows+p').textContent) } }""", [kind, name])

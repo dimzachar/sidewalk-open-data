@@ -13,7 +13,7 @@
 const Report = (() => {
   const TOP = 10; // streets, and the rows of the other lists, so that a big town also fits on four pages. Athens has long rows, and so fewer of them where the presses and the question for the council are both there (t.full)
   const city = t => t.on.parts && !t.part, tight = t => t.on.parts && t.full;
-  const firsts = t => (tight(t) ? 7 : TOP), gapsShown = t => (tight(t) ? 3 : 6), places = t => (city(t) || tight(t) ? 2 : 5), unknowns = t => (city(t) || t.full ? 2 : t.on.parts ? 3 : 4);
+  const firsts = t => (tight(t) ? 7 : TOP), gapsShown = t => (tight(t) ? 3 : 6), places = t => (city(t) || tight(t) ? 2 : 5), unknowns = t => (t.on.parts || t.full ? 2 : 4);
   const WIDE = 178, LEAST = 80, MOST = [84, 110], DOTS = 12; // the map: millimetres, lower where more figures stand under it, and dots to a millimetre, which is 300 to an inch
   const INK = { bad: ['#000', 1.05], mid: ['#555', .6], ok: ['#8c8c8c', .42], unknown: ['#b4b4b4', .22] }; // grey and millimetres
   const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
@@ -32,7 +32,7 @@ const Report = (() => {
 #paper .s a::after{font-size:7.5pt}}`;
 
   /** Where the list names what is in a wheelchair's way, the lines stand a little closer. So no list gets shorter for it, and the report still fits on four pages. */
-  const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.33}#paper section{margin-top:4mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.25}#paper p{margin-bottom:1.4mm}#paper-question .un{font-size:9pt}#paper-read{font-size:9pt;line-height:1.3}#paper-question .un>div{grid-template-columns:4fr 3fr}}`;
+  const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.33}#paper section{margin-top:4mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.25}#paper p{margin-bottom:1.4mm}#paper-question .un{font-size:9pt}#paper-read{font-size:9pt;line-height:1.3}#paper-question .un>div{grid-template-columns:8fr 9fr}}`;
 
   /** The address of the town, or of its open district, in the language of the report. */
   const target = ({ site, area, part, lang }) => {
