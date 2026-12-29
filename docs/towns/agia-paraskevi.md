@@ -9,3 +9,5 @@ Planned street widths only, made and shown as [towns with planned widths only](.
 ## Terms
 
 Agia Paraskevi planned widths: the municipality's city blocks, linked above, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
+
+What the municipality's own mobility plan says about its sidewalks (see [findings](../findings.md)): Municipality of Agia Paraskevi, slides of 31 March 2022, page 22, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), as its website states. Put in shorter words here. That sentence is under the same licence, and is in no file of the open dataset.

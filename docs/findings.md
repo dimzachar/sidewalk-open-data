@@ -3,12 +3,12 @@
 A municipality can hardly dismiss its own finding. Where a plan that the site already uses has a sentence or figure about the sidewalks of the town, the site quotes it with its page. It is `finding` in `data/towns/<town>.json` (`scripts/town_files.py` says what goes in it), and it stands
 
 - in the report of the town, under the headline;
-- in the question for the municipal council, under the headline. Elefsina, Agioi Anargyroi-Kamatero, Elliniko-Argyroupoli, Kos, Mykonos and Ilioupoli have no list of worst streets, so there the whole question is about the finding, and names no street;
+- in the question for the municipal council, under the headline. Elefsina, Agioi Anargyroi-Kamatero, Elliniko-Argyroupoli, Kos, Mykonos, Ilioupoli and Agia Paraskevi have no list of worst streets, so there the whole question is about the finding, and names no street;
 - on `/worst/<town>`, under the list, and in the preview that apps show beside the link. That page has no share, so `why` is left out;
 - in the town's row on `/compare`, where `/grade/<town>` leads, with the grade that the plan's own figure would give where it differs, in the preview of `/grade/<town>`, and beside the grade on the map;
 - in the ready letters, only where the letter stays within its limit of words without leaving anything out. In Athens that is so in a minority of the letters about schools, hospitals and stops.
 
-The open dataset (`findings.csv`) and the MCP server (`own_finding`) pass 14 of them on, so that others can cite the municipality itself. `finding_about` beside each `finding` has the plan, the page, the date and what the figure counts, read again on the page itself. Lamia is left out there, because its terms allow non-commercial use only and it is in none of the common tables. The build decides this by `in_combined_file`.
+The open dataset (`findings.csv`) and the MCP server (`own_finding`) pass 14 of them on, so that others can cite the municipality itself. `finding_about` beside each `finding` has the plan, the page, the date and what the figure counts, read again on the page itself. Lamia is left out there, because its terms allow non-commercial use only and it is in none of the common tables. The build decides this by `in_combined_file`. Agia Paraskevi's is left out too (`kept_apart`), because CC BY-SA 3.0 does not fit the dataset's ODbL.
 
 It is what the plan says, not a figure of this site. Where it differs from the town's headline, `why` says in one short sentence what each of them counts.
 
@@ -31,6 +31,7 @@ It is what the plan says, not a figure of this site. Where it differs from the t
 | Ilioupoli | 5 of the file | wide enough, but equipment as a rule hinders pedestrians | 12% |
 | Irakleio, Attica | 167 | narrow sidewalks and many obstacles in the centre | 25% |
 | Athens | 208 | over 57% in poor condition | by width only |
+| Agia Paraskevi | 22 of the file | [slides of the mobility plan](https://drive.google.com/file/d/1QkX6h57_6FqqY3xNgg_lo0RJV_CvIfy3/view), 31 March 2022, linked on the municipality's [page](https://www.agiaparaskevi.gr/portal/svak/3i-diavoylefsi): wide enough in many parts of the main network, inadequate in several others and in the local one, with frequent obstacles. The same page lists the widths of sidewalks among what was recorded, so the question asks for them | planned widths only |
 
 ## Left out
 
@@ -40,4 +41,4 @@ It is what the plan says, not a figure of this site. Where it differs from the t
 - **Lemnos**: its sentence about missing sidewalks stands word for word in the plan of Mykonos too, so it is no finding about Lemnos.
 - **Orestiada, Argos**: nothing about the sidewalks of the town was found in the slides of Orestiada, and the plan of Argos could not be opened again.
 - Statements about the condition of the sidewalks in Acharnes, Elefsina, Chalkida and Agioi Anargyroi-Kamatero, because only the widths of those plans may be used.
-- Towns with planned widths only: they have no such plan here.
+- The other towns with planned widths only: they have no such plan here.
