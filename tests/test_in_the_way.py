@@ -133,3 +133,9 @@ def test_the_file_for_the_routes_has_the_marks_of_each_side(visit):
 def test_another_town_says_nothing_about_it(visit):
     page = visit(); ready(page); assert page.locator('#in-way').count() == 0
     found = page.evaluate("Object.keys(TEXT).filter(k => k.startsWith('way.'))"); assert not found and not page.problems       # its texts come with Athens
+
+def test_the_short_form_keeps_the_limits_of_the_long_one():
+    """A letter that has already named the survey says less of it, but still that one point is enough, that each side counts by itself, and that a figure is of whole sides of blocks."""
+    for lang, point, each, block in (('en', 'at one point or more', 'counting each side by itself', 'the whole side of a block'), ('el', 'σε τουλάχιστον ένα σημείο', 'μετρώντας κάθε πλευρά χωριστά', 'ολόκληρη την πλευρά του τετραγώνου')):
+        for key in ('marked', 'marked_again'): assert all(x in TEXT[f'ask-town.{key}'][lang] for x in (point, each, block)), (key, lang)
+        for key in ('guide', 'guide_again'): assert block in TEXT[f'ask-town.{key}'][lang], (key, lang)
