@@ -59,7 +59,8 @@ def test_a_place_that_was_looked_up_is_read_out_with_the_street_beside_it(visit)
     page = visit(town='athens-2', locale='en-GB'); told = """() => { const e = document.activeElement; return e.matches('#card h3') && (e.getAttribute('aria-describedby') || '').split(' ').map(i => document.getElementById(i)?.textContent || '').join(' ').trim() }"""
     page.focus('#town'); page.keyboard.type('3ο Δημοτικό Σχολείο Αθηνών'); page.locator('#town-list li[data-place]').first.wait_for(); page.keyboard.press('Enter'); page.locator('#near-note').wait_for()
     said = page.evaluate(told); assert said.startswith('3o Dimotiko Scholeio Athinon. Below is only the nearest street') and TEXT['spot.letter']['en'] in said
-    find(page, 'Σπύρου Λούη'); assert '3o Dimotiko' not in page.evaluate(told) and not page.problems      # a street by its own name: what is said of the whole of it, or nothing
+    # the street beside the school has this name too, so its card is no sign that the search is done
+    find(page, 'Σπύρου Λούη'); page.locator('#near-note').wait_for(state='detached'); page.wait_for_function("document.activeElement.matches('#card h3')"); assert '3o Dimotiko' not in page.evaluate(told) and not page.problems      # a street by its own name: what is said of the whole of it, or nothing
 
 def test_a_town_chosen_on_the_map_of_greece_gets_the_focus(visit):
     page = visit(town=''); page.locator('.spot[data-town]').first.focus(); page.keyboard.press('Enter')
