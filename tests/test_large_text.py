@@ -34,3 +34,13 @@ def test_and_beside_each_other_with_the_usual_text(visit):
 @pytest.mark.parametrize('width', [180, 360])
 def test_the_places_in_an_article_do_not_lie_on_the_names(visit, width):
     page = opened(visit, 'embed?town=chania&list=worst&lang=el', width, '#list a', locale='el-GR'); assert page.locator('#list .place').count() == 10 and page.evaluate(APART, ['.place', '.name']) == []
+
+@pytest.mark.parametrize('width', [180, 360])
+@pytest.mark.parametrize('path', ['el/schools', 'el/homes', 'schools', 'compare'])
+def test_the_tabs_do_not_lie_on_each_other(visit, path, width):
+    page = opened(visit, path, width, '.tabs a:visible', locale='el-GR' if path.startswith('el/') else 'en-GB'); assert page.evaluate(WHOLE, '.tabs a') == []
+    boxes = [a.bounding_box() for a in page.locator('.tabs a:visible').all()]; assert all(b['y'] >= a['y'] + a['height'] - 1 or b['x'] >= a['x'] + a['width'] - 1 for a, b in zip(boxes, boxes[1:]))
+
+def test_and_stand_beside_each_other_with_the_usual_text(visit):
+    page = visit(320, 740, town='', locale='el-GR')
+    for path in ('el/schools', 'el/homes', 'el/compare'): page.goto(page.site + path); assert len({a.bounding_box()['y'] for a in page.locator('.tabs a:visible').all()}) == 1, path

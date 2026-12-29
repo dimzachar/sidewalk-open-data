@@ -11,7 +11,7 @@ import html
 TABS = (('schools', 'health', 'stops'), ('homes', 'duel'), ('compare', 'space'))      # pages about nearly the same thing. The map page links only the first of each
 
 STYLE = '''/* scripts/page_folds.py */
-.tabs{display:flex;margin:6px 0 20px;border-bottom:2px solid var(--ink)}.tabs a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 8px;text-align:center;text-decoration:none;line-height:1.2;font-weight:600;border-radius:4px 4px 0 0}.tabs a:hover{text-decoration:underline}.tabs [aria-current]{background:var(--ink);color:var(--land)}
+.tabs{container-type:inline-size;margin:6px 0 20px;border-bottom:2px solid var(--ink)}.tabs>div{display:flex}@container(width<17em){.tabs>div{flex-wrap:wrap}}.tabs a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 8px;text-align:center;text-decoration:none;line-height:1.2;font-weight:600;border-radius:4px 4px 0 0}.tabs a:hover{text-decoration:underline}.tabs [aria-current]{background:var(--ink);color:var(--land)}
 @media print{.tabs{display:none}}@media(forced-colors:active){.tabs [aria-current]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 .fold{border-top:1px solid var(--line)}.fold>summary{display:flex;align-items:center;gap:0 12px;min-height:54px;padding:8px 0;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}
 .fold>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 4px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.fold[open]>summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
@@ -32,9 +32,9 @@ def into(template):
     return template.replace('</style>', STYLE + '</style>', 1).replace('</body>', SCRIPT + '</body>', 1)
 
 def tabs(page, texts, lang):
-    """The links between the pages of one group, above the title of each."""
+    """The links between the pages of one group, above the title of each. With large text or an enlarged page they stand below each other (17em in STYLE), and on every phone with the usual text beside each other."""
     group = next(g for g in TABS if page in g); T = lambda key: html.escape(texts[f'tabs.{key}'][lang])
-    return f'<nav class="tabs" aria-label="{T(group[0] + ".group")}">' + ''.join(f'<a href="{p}"{" aria-current=\"page\"" if p == page else ""}>{T(p)}</a>' for p in group) + '</nav>'
+    return f'<nav class="tabs" aria-label="{T(group[0] + ".group")}"><div>' + ''.join(f'<a href="{p}"{" aria-current=\"page\"" if p == page else ""}>{T(p)}</a>' for p in group) + '</div></nav>'
 
 def fold(title, body, level=2, figure='', of=''):
     """One fold. title, body and figure are HTML, of holds attributes for it, such as an id."""
