@@ -114,8 +114,9 @@
  },
  "access_plan": {
   "approved": false,
-  "en": "The Green Fund approved money for the municipality’s accessibility plan, as was announced in June 2022.",
-  "el": "Το Πράσινο Ταμείο ενέκρινε χρηματοδότηση για το Σχέδιο Αστικής Προσβασιμότητας του δήμου, όπως ανακοινώθηκε τον Ιούνιο του 2022.",
+  "report": true,
+  "en": "According to a news report, the Green Fund approved money for the municipality’s accessibility plan, as was announced in June 2022.",
+  "el": "Σύμφωνα με δημοσίευμα, το Πράσινο Ταμείο ενέκρινε χρηματοδότηση για το Σχέδιο Αστικής Προσβασιμότητας του δήμου, όπως ανακοινώθηκε τον Ιούνιο του 2022.",
   "url": "https://www.otavoice.gr/aytodioikitika-nea/2022/06/dimos-kifisias-chrimatodotisi-74-400-evro-gia-schedia-astikis-prosvasimotitas/",
   "seen": "2026-12-29"
  }

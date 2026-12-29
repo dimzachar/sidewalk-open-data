@@ -338,7 +338,7 @@ function fromPlan(p, rows, onFoot, documents) {
     works: what the plan's own maps propose along the street (proposed.js), {el, en}. The letter then asks which of that is done. */
 function accessPlan(town, plans, works) {
   if (!plans || TOWNS[town].views.some(v => v === 'walk' || v === 'obstacles')) return null;
-  const known = plans[town]; return { known, works, ask: works ? 'ask-town.plan_proposed' : !known ? 'ask-town.plan_any' : known.approved ? 'ask-town.plan_works' : 'ask-town.plan_approved' };
+  const known = plans[town]; return { known, works, ask: works ? 'ask-town.plan_proposed' : !known ? 'ask-town.plan_any' : !known.approved ? 'ask-town.plan_approved' : known.report ? 'ask-town.plan_reported' : 'ask-town.plan_works' };
 }
 /** A stretch without any width says nothing about where the widths come from. */
 const unknown = p => p.survey_sidewalk_narrower_m == null && !SIDES.some(d => [`existing_sidewalk_${d}_min_m`, `survey_sidewalk_${d}_class_m`, `survey_sidewalk_${d}_min_m`, `outline_sidewalk_${d}_width_m`, `basemap_sidewalk_${d}_m`].some(k => p[k] != null));

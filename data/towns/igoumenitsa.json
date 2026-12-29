@@ -109,8 +109,9 @@
  },
  "access_plan": {
   "approved": false,
-  "en": "The municipality put its accessibility plan to public consultation, until 26 February 2023.",
-  "el": "Ο δήμος έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση, έως τις 26 Φεβρουαρίου 2023.",
+  "report": true,
+  "en": "According to a news report, the municipality put its accessibility plan to public consultation, until 26 February 2023.",
+  "el": "Σύμφωνα με δημοσίευμα, ο δήμος έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση, έως τις 26 Φεβρουαρίου 2023.",
   "url": "https://ypodomes.com/prochoraei-to-schedio-astikis-prosvasimotitas-tis-igoymenitsas/",
   "seen": "2026-12-29"
  }

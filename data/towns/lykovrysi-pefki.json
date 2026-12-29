@@ -146,8 +146,9 @@
  },
  "access_plan": {
   "approved": true,
-  "en": "The municipality’s Quality of Life Committee approved the accessibility plan, by an article of 17 December 2023.",
-  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Επιτροπή Ποιότητας Ζωής του δήμου, σύμφωνα με άρθρο της 17ης Δεκεμβρίου 2023.",
+  "report": true,
+  "en": "According to a news report of 17 December 2023, the municipality’s Quality of Life Committee approved the accessibility plan.",
+  "el": "Σύμφωνα με δημοσίευμα της 17ης Δεκεμβρίου 2023, το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Επιτροπή Ποιότητας Ζωής του δήμου.",
   "url": "https://www.kifissianorthcity.gr/48333-egkrithike-to-schedio-astikis-prosvas/",
   "seen": "2026-12-29"
  }

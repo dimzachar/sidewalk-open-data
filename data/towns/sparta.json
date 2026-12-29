@@ -114,8 +114,9 @@
  },
  "access_plan": {
   "approved": false,
-  "en": "On 13 May 2022 the municipality asked the Green Fund for money for an accessibility plan.",
-  "el": "Στις 13 Μαΐου 2022 ο δήμος ζήτησε από το Πράσινο Ταμείο χρηματοδότηση για Σχέδιο Αστικής Προσβασιμότητας.",
+  "report": true,
+  "en": "According to a news report, the municipality asked the Green Fund on 13 May 2022 for money for an accessibility plan.",
+  "el": "Σύμφωνα με δημοσίευμα, ο δήμος ζήτησε στις 13 Μαΐου 2022 από το Πράσινο Ταμείο χρηματοδότηση για Σχέδιο Αστικής Προσβασιμότητας.",
   "url": "https://lakonikos.gr/epikairothta/item/159943-aspazontai-tin-astiki-prosvasimotita-sparti-kai-monemvasia",
   "seen": "2026-12-29"
  }
