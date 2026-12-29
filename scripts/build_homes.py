@@ -7,6 +7,7 @@ homes/<town>.json        the streets and their widths, from the open dataset, in
     limit       what the headline of the town calls narrow, in metres. reach says how it is worded: under, up_to or usually, as in site/features/around-here.js
     marks       whether the source says anywhere that a sidewalk is missing
     own         why the widths mean something else than elsewhere ("compare" in data/towns/<town>.json), in both languages, or null
+    alike       whether the source was read only where both sides of a street are alike ("alike_only" in the map of the town's file). Then no share is given around a place
     widths      [figure, least, most] of each different width. rows point into it, and 0 is unknown
     names       street names. rows point into it, and 0 is a street without a name
     rows        [id, name, district or 0, metres, left, right, 1 for a pedestrian street or 2 for steps, line], and the line is in millionths of a degree: the first point, then each step
@@ -41,7 +42,7 @@ def streets(town, t, rows, lines, districts, headline, about, sources):
         out.append([s['id'], names.setdefault(s['street_name'], len(names)), int(districts.get(s['id'], 0)), round(s['length_m'], 1), *map(width, pair), FOOT[s['on_foot']], steps(line)])
     how = 'survey' if 'surveyed' in kinds else 'drawing' if kinds else None; upto = 'or less' in headline
     return {'how': how, 'limit': B.LIMITS.get(t['map'].get('walk_classes'), 1.5), 'reach': 'up_to' if upto else 'usually' if 'outline' in kinds else 'under',
-            'marks': any(w and w[0] == 'none' for w in widths), 'own': t.get('compare', {}).get('why'), 'year': t['map'].get('surveyed'),
+            'marks': any(w and w[0] == 'none' for w in widths), 'own': t.get('compare', {}).get('why'), 'alike': t['map'].get('alike_only', False), 'year': t['map'].get('surveyed'),
             'widths': [w and list(w) for w in widths], 'names': list(names), 'rows': out,
             'sources': [{k: sources[u][k] for k in ('title', 'title_el', 'url')} for u in sorted(used)],
             'credit': {l: f"{about['credit'][l].rstrip('.')}.{' ' + about['licence'] + '.' if about['licence'] else ''}" for l in B.LANGS}}

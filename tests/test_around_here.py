@@ -65,6 +65,14 @@ def test_no_share_for_a_place_in_the_next_municipality(visit, name, town, at):
     other = area('Κυψέλη', 'athens'); page.goto('about:blank'); page.goto(f"{page.site}homes#a={code}&b=athens,n,{other['at'][0]},{other['at'][1]}"); page.locator('main:visible .row').first.wait_for()
     assert TEXT['homes.why.few']['el'].split('{')[0] in page.inner_text('main:visible') and not page.problems
 
+def test_no_share_where_the_source_was_read_only_on_streets_with_two_sides_alike(visit):
+    a = area('Άνω Χαλάνδρι', 'chalandri'); every, read, *_ = around(a, 1.5); assert read >= 1 and read > every / 2      # enough is read, but not a fair part of the streets
+    page = ready(visit(390, 844, locale='el-GR', town=address(a)), False); text = fold(page); assert TEXT['around-here.alike']['el'] in text and '%' not in text and not english(page) and not page.problems
+    told = json.loads((ROOT / '_site/pictures/chalandri/areas.json').read_text(encoding='utf8')); assert told and all(set(x) == {'slug'} for x in told.values()) and not (ROOT / '_site/duel/chalandri').exists()
+    code = f"chalandri,n,{a['at'][0]},{a['at'][1]}"; page.goto(f'{page.site}duel#a={code}'); page.locator('.pick input').wait_for(); assert page.evaluate('async c => Duel.barred(await Duel.read(c))', code) == 'few'
+    other = area('Κυψέλη', 'athens'); page.goto('about:blank'); page.goto(f"{page.site}homes#a={code}&b=athens,n,{other['at'][0]},{other['at'][1]}"); page.locator('main:visible .row').first.wait_for()
+    assert TEXT['homes.why.few']['el'].split('{')[0] in page.inner_text('main:visible') and not page.problems
+
 def test_it_is_there_only_for_a_neighbourhood_and_needs_no_press(visit):
     page = ready(visit(town='athens-2'), False); assert page.locator(FOLD).evaluate('e => e.hidden')
     a = area('Παγκράτι', 'athens'); page = ready(visit(390, 844, locale='el-GR', town=address(a)), False); page.locator('.at-place').wait_for()

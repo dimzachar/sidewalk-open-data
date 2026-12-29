@@ -117,7 +117,7 @@ function weigh(o, limit) {
 function barred(o) {
   if (o.unmeasured) return 'unmeasured';
   const s = weigh(o, o.t.limit);
-  if (o.area) return o.next || s.read < ENOUGH || s.read < HALF * s.all ? 'few' : null;
+  if (o.area) return o.next || o.t.alike || s.read < ENOUGH || s.read < HALF * s.all ? 'few' : null;
   if (!s.all) return 'foot';
   return s.read < SURE || s.read < HALF * s.all ? 'few' : null;
 }
