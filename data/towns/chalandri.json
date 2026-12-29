@@ -19,7 +19,8 @@
   "layer": "https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&request=GetCapabilities&version=2.0.0",
   "download": "chalandri",
   "surveyed": "2018",
-  "source": "chalandri"
+  "source": "chalandri",
+  "visits": "chalandri_visits"
  },
  "text": {
   "area.chalandri": {
@@ -31,8 +32,8 @@
    "el": "Στο Χαλάνδρι, το {n}% των πεζοδρομίων που διαβάστηκαν είναι κάτω από 1,5 μ. ή λείπει"
   },
   "lead.chalandri": {
-   "en": "The widths come from a map of the whole municipality in its mobility plan of 2018, printed again in the accessibility plan of 2024. It gives sidewalk widths in classes, and no road widths. The map is a picture with very thin lines, so only streets with the same class on both sides could be read. Most sides are unknown. In 53 city blocks of Kato Chalandri, the widths are measured on the municipality’s sidewalk outlines instead.",
-   "el": "Τα πλάτη προέρχονται από χάρτη όλου του δήμου στο ΣΒΑΚ του 2018, που δημοσιεύτηκε ξανά στο σχέδιο αστικής προσβασιμότητας του 2024. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα με πολύ λεπτές γραμμές, γι’ αυτό διαβάστηκαν μόνο οι δρόμοι με την ίδια κατηγορία και στις δύο πλευρές. Οι περισσότερες πλευρές είναι άγνωστες. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου, τα πλάτη μετρήθηκαν πάνω στα περιγράμματα των πεζοδρομίων του δήμου."
+   "en": "The widths come from a map of the whole municipality in its mobility plan of 2018, printed again in the accessibility plan of 2024. It gives sidewalk widths in classes, and no road widths. The map is a picture with very thin lines, so only streets with the same class on both sides could be read. For 32 streets or parts of them the widths are those that the accessibility plan gives after visits in 2023 and 2024. Most sides are unknown, so the share above is not that of the whole municipality. In 53 city blocks of Kato Chalandri, the widths are measured on the municipality’s sidewalk outlines instead.",
+   "el": "Τα πλάτη προέρχονται από χάρτη όλου του δήμου στο ΣΒΑΚ του 2018, που δημοσιεύτηκε ξανά στο σχέδιο αστικής προσβασιμότητας του 2024. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα με πολύ λεπτές γραμμές, γι’ αυτό διαβάστηκαν μόνο οι δρόμοι με την ίδια κατηγορία και στις δύο πλευρές. Σε 32 δρόμους ή τμήματά τους τα πλάτη είναι εκείνα που δίνει το σχέδιο αστικής προσβασιμότητας μετά από αυτοψίες το 2023 και το 2024. Οι περισσότερες πλευρές είναι άγνωστες, γι’ αυτό το παραπάνω ποσοστό δεν ισχύει για όλο τον δήμο. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου, τα πλάτη μετρήθηκαν πάνω στα περιγράμματα των πεζοδρομίων του δήμου."
   },
   "from.chalandri": {
    "en": "<b>For 53 city blocks of Kato Chalandri: walkability layer (Βαδισιμότητα), <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">map server of the Municipality of Chalandri</a>.</b> Made in a municipal project within URBACT Hydro-Heritage Cities. It gives no survey date and does not say how the outlines were drawn. The national catalogue offers this map server under CC BY 4.0, but has no entry of its own for this layer.",
@@ -47,24 +48,24 @@
    "el": "<b>Στο Κάτω Χαλάνδρι ο χάρτης δείχνει το συνηθισμένο πλάτος του περιγράμματος.</b> Είναι η διάμεσος μετρήσεων ανά 2 μ. Το πλάτος που δίνει το επίπεδο του δήμου είναι εκείνο στο πιο φαρδύ σημείο, γι’ αυτό εμφανίζεται ξεχωριστά."
   },
   "read.chalandri_sides": {
-   "en": "<b>Two sources can meet on one street.</b> A side with an outline shows the width measured on it, and only the other sides show the plan’s class.",
-   "el": "<b>Σε έναν δρόμο μπορεί να συναντώνται δύο πηγές.</b> Μια πλευρά με περίγραμμα δείχνει το πλάτος που μετρήθηκε πάνω του, και μόνο οι άλλες πλευρές δείχνουν την κατηγορία του σχεδίου."
+   "en": "<b>Three sources can meet on one street, and the card of a street names the one behind each width.</b> A side with an outline shows the width measured on it. Any other side shows the width from the plan’s visits where there is one, because they are newer than the map and say more. The rest show the class of the map. Where the plan gives only a range that runs from narrow to wide without saying where, the visit is left out.",
+   "el": "<b>Σε έναν δρόμο μπορεί να συναντώνται τρεις πηγές, και η καρτέλα του δρόμου λέει ποια δίνει κάθε πλάτος.</b> Μια πλευρά με περίγραμμα δείχνει το πλάτος που μετρήθηκε πάνω του. Κάθε άλλη πλευρά δείχνει το πλάτος από τις αυτοψίες του σχεδίου, όπου υπάρχει, γιατί είναι νεότερες από τον χάρτη και λένε περισσότερα. Οι υπόλοιπες δείχνουν την κατηγορία του χάρτη. Όπου το σχέδιο δίνει μόνο ένα εύρος από στενό έως φαρδύ χωρίς να λέει πού, η αυτοψία δεν χρησιμοποιείται."
   },
   "read.chalandri_missing": {
    "en": "<b>Unknown for Chalandri on this map:</b> road widths, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για το Χαλάνδρι σε αυτόν τον χάρτη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.chalandri": {
-   "en": "Widths: Municipality of Chalandri, mobility plan of 2018 in the accessibility plan of 2024, by MSM Consulting and LEVER, read from a map and joined to streets, and its walkability layer. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Χαλανδρίου, ΣΒΑΚ του 2018 στο σχέδιο αστικής προσβασιμότητας του 2024, από τις ΜΣΜ Consulting και Lever, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους, και το επίπεδό του «Βαδισιμότητα». Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths: Municipality of Chalandri, mobility plan of 2018 in the accessibility plan of 2024, by MSM Consulting and LEVER, read from a map and from its text and joined to streets, and its walkability layer. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Χαλανδρίου, ΣΒΑΚ του 2018 στο σχέδιο αστικής προσβασιμότητας του 2024, από τις ΜΣΜ Consulting και Lever, διαβάστηκαν από χάρτη και από το κείμενό του και ενώθηκαν με τους δρόμους, και το επίπεδό του «Βαδισιμότητα». Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   },
   "from.chalandri_plan": {
-   "en": "<b><a href=\"https://www.chalandri.gr/wp-content/uploads/2024/06/SAP_Xalandriou_P1.pdf\">Accessibility plan of the Municipality of Chalandri</a>, existing conditions, file of April 2024.</b> The map is on PDF page 111 (picture 6-2) and comes from the municipality’s mobility plan of 2018. The <a href=\"https://www.chalandri.gr/oroi-xrisis/\">site’s terms</a> allow its documents to be used for information and for non-commercial or personal purposes only.",
-   "el": "<b><a href=\"https://www.chalandri.gr/wp-content/uploads/2024/06/SAP_Xalandriou_P1.pdf\">Σχέδιο αστικής προσβασιμότητας του Δήμου Χαλανδρίου</a>, ανάλυση υφιστάμενης κατάστασης, αρχείο του Απριλίου 2024.</b> Ο χάρτης είναι στη σελίδα 111 του PDF (εικόνα 6-2) και προέρχεται από το ΣΒΑΚ του δήμου, του 2018. Οι <a href=\"https://www.chalandri.gr/oroi-xrisis/\">όροι του ιστοτόπου</a> επιτρέπουν τη χρήση των εγγράφων του μόνο για ενημέρωση και για μη εμπορικούς ή προσωπικούς σκοπούς."
+   "en": "<b><a href=\"https://www.chalandri.gr/wp-content/uploads/2024/06/SAP_Xalandriou_P1.pdf\">Accessibility plan of the Municipality of Chalandri</a>, existing conditions, file of April 2024.</b> The map is on PDF page 111 (picture 6-2) and comes from the municipality’s mobility plan of 2018. The widths from visits are in its text, on PDF pages 244 to 293. The visits were made in December 2023 and January 2024. The <a href=\"https://www.chalandri.gr/oroi-xrisis/\">site’s terms</a> allow its documents to be used for information and for non-commercial or personal purposes only.",
+   "el": "<b><a href=\"https://www.chalandri.gr/wp-content/uploads/2024/06/SAP_Xalandriou_P1.pdf\">Σχέδιο αστικής προσβασιμότητας του Δήμου Χαλανδρίου</a>, ανάλυση υφιστάμενης κατάστασης, αρχείο του Απριλίου 2024.</b> Ο χάρτης είναι στη σελίδα 111 του PDF (εικόνα 6-2) και προέρχεται από το ΣΒΑΚ του δήμου, του 2018. Τα πλάτη από αυτοψίες είναι στο κείμενο, στις σελίδες 244 έως 293 του PDF. Οι αυτοψίες έγιναν τον Δεκέμβριο του 2023 και τον Ιανουάριο του 2024. Οι <a href=\"https://www.chalandri.gr/oroi-xrisis/\">όροι του ιστοτόπου</a> επιτρέπουν τη χρήση των εγγράφων του μόνο για ενημέρωση και για μη εμπορικούς ή προσωπικούς σκοπούς."
   },
   "read.chalandri_picture": {
-   "en": "<b>The widths were read from a small picture.</b> One of its pixels is 6.5 m, so the colours of the two sides mix. Every possible pair of classes was drawn on each street, and a street was kept only when both of its sides clearly have the same class. Where the two sides differ, the picture does not show which is which, so both are unknown. Every street that was kept was compared with the picture by eye. On the streets that the plan also describes from visits in 2023 and 2024, 96% of the length read here fits the widths written there. 27% of the street sides have a width. The rest are unknown. Streets with a wide and a narrow side are among the unknown ones, and thin red lines were the hardest to read, so more sidewalks may be narrow or missing than the map shows.",
-   "el": "<b>Τα πλάτη διαβάστηκαν από μικρή εικόνα.</b> Κάθε εικονοστοιχείο της είναι 6,5 μ., γι’ αυτό τα χρώματα των δύο πλευρών ανακατεύονται. Σε κάθε δρόμο σχεδιάστηκαν όλα τα πιθανά ζεύγη κατηγοριών, και ένας δρόμος κρατήθηκε μόνο όταν και οι δύο πλευρές του έχουν καθαρά την ίδια κατηγορία. Όπου οι δύο πλευρές διαφέρουν, η εικόνα δεν δείχνει ποια είναι ποια, γι’ αυτό είναι και οι δύο άγνωστες. Κάθε δρόμος που κρατήθηκε συγκρίθηκε με την εικόνα με το μάτι. Στους δρόμους που το σχέδιο περιγράφει και από επισκέψεις το 2023 και το 2024, το 96% του μήκους που διαβάστηκε εδώ ταιριάζει με τα πλάτη που γράφει εκεί. Πλάτος έχει το 27% των πλευρών. Οι υπόλοιπες είναι άγνωστες. Οι δρόμοι με μία φαρδιά και μία στενή πλευρά είναι ανάμεσα στους άγνωστους, και οι λεπτές κόκκινες γραμμές διαβάστηκαν πιο δύσκολα, γι’ αυτό τα στενά πεζοδρόμια και όσα λείπουν μπορεί να είναι περισσότερα από όσα δείχνει ο χάρτης."
+   "en": "<b>The widths were read from a small picture.</b> One of its pixels is 6.5 m, so the colours of the two sides mix. Every possible pair of classes was drawn on each street, and a street was kept only when both of its sides clearly have the same class. Where the two sides differ, the picture does not show which is which, so both are unknown. Every street that was kept was compared with the picture by eye. On the streets that the plan also describes from visits in 2023 and 2024, 96% of the length read here fits the widths written there. With the visits and the outlines, 30% of the street sides have a width. The rest are unknown. Streets with a wide and a narrow side are among the unknown ones, and thin red lines were the hardest to read, so more sidewalks may be narrow or missing than the map shows.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από μικρή εικόνα.</b> Κάθε εικονοστοιχείο της είναι 6,5 μ., γι’ αυτό τα χρώματα των δύο πλευρών ανακατεύονται. Σε κάθε δρόμο σχεδιάστηκαν όλα τα πιθανά ζεύγη κατηγοριών, και ένας δρόμος κρατήθηκε μόνο όταν και οι δύο πλευρές του έχουν καθαρά την ίδια κατηγορία. Όπου οι δύο πλευρές διαφέρουν, η εικόνα δεν δείχνει ποια είναι ποια, γι’ αυτό είναι και οι δύο άγνωστες. Κάθε δρόμος που κρατήθηκε συγκρίθηκε με την εικόνα με το μάτι. Στους δρόμους που το σχέδιο περιγράφει και από επισκέψεις το 2023 και το 2024, το 96% του μήκους που διαβάστηκε εδώ ταιριάζει με τα πλάτη που γράφει εκεί. Μαζί με τις αυτοψίες και τα περιγράμματα, πλάτος έχει το 30% των πλευρών. Οι υπόλοιπες είναι άγνωστες. Οι δρόμοι με μία φαρδιά και μία στενή πλευρά είναι ανάμεσα στους άγνωστους, και οι λεπτές κόκκινες γραμμές διαβάστηκαν πιο δύσκολα, γι’ αυτό τα στενά πεζοδρόμια και όσα λείπουν μπορεί να είναι περισσότερα από όσα δείχνει ο χάρτης."
   }
  },
  "about": {
@@ -75,16 +76,16 @@
  "open_data": {
   "town": {
    "coverage": {
-    "en": "The whole municipality, sidewalks only, no road widths. Most sides could not be read. In 53 city blocks of Kato Chalandri the widths are measured on outlines.",
-    "el": "Όλος ο δήμος, μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος. Οι περισσότερες πλευρές δεν μπόρεσαν να διαβαστούν. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου τα πλάτη μετρήθηκαν πάνω σε περιγράμματα."
+    "en": "The whole municipality, sidewalks only, no road widths. Most sides could not be read. On 32 streets or parts of them the widths come from the plan’s visits. In 53 city blocks of Kato Chalandri the widths are measured on outlines.",
+    "el": "Όλος ο δήμος, μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος. Οι περισσότερες πλευρές δεν μπόρεσαν να διαβαστούν. Σε 32 δρόμους ή τμήματά τους τα πλάτη προέρχονται από τις αυτοψίες του σχεδίου. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου τα πλάτη μετρήθηκαν πάνω σε περιγράμματα."
    },
    "licence": null,
    "terms_url": "https://www.chalandri.gr/oroi-xrisis/",
    "commercial_use": "no",
    "changes_allowed": "no",
    "terms": {
-    "en": "The plan: the site’s terms allow its documents for information and non-commercial or personal use only, and no changes to them. Only the width classes are used, with credit to the municipality. The outlines of Kato Chalandri: the map server states no fees and no access constraints, and names no licence for this layer. These rows are kept apart from the common tables.",
-    "el": "Το σχέδιο: οι όροι του ιστοτόπου επιτρέπουν τα έγγραφά του μόνο για ενημέρωση και για μη εμπορική ή προσωπική χρήση, χωρίς αλλαγές σε αυτά. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου. Τα περιγράμματα του Κάτω Χαλανδρίου: η υπηρεσία χαρτών δηλώνει ότι δεν υπάρχουν χρεώσεις ούτε περιορισμοί πρόσβασης, και δεν ονομάζει άδεια για αυτό το επίπεδο. Αυτές οι γραμμές μένουν χωριστά από τους κοινούς πίνακες."
+    "en": "The plan: the site’s terms allow its documents for information and non-commercial or personal use only, and no changes to them. Only the width classes and the widths in its text are used, with credit to the municipality. The outlines of Kato Chalandri: the map server states no fees and no access constraints, and names no licence for this layer. These rows are kept apart from the common tables.",
+    "el": "Το σχέδιο: οι όροι του ιστοτόπου επιτρέπουν τα έγγραφά του μόνο για ενημέρωση και για μη εμπορική ή προσωπική χρήση, χωρίς αλλαγές σε αυτά. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και τα πλάτη του κειμένου του, με αναφορά του δήμου. Τα περιγράμματα του Κάτω Χαλανδρίου: η υπηρεσία χαρτών δηλώνει ότι δεν υπάρχουν χρεώσεις ούτε περιορισμοί πρόσβασης, και δεν ονομάζει άδεια για αυτό το επίπεδο. Αυτές οι γραμμές μένουν χωριστά από τους κοινούς πίνακες."
    },
    "credit": {
     "en": "Widths: Municipality of Chalandri, mobility plan of 2018 in the accessibility plan of 2024, and measured from its walkability layer. Street lines and names: © OpenStreetMap contributors",
@@ -93,7 +94,7 @@
    "openstreetmap": ["lines", "names"],
    "in_combined_file": false,
    "sources": {
-    "survey": "chalandri-survey",
+    "survey": "chalandri-survey", "visits": "chalandri-visits",
     "outline": "chalandri-outlines"
    }
   },
@@ -103,6 +104,13 @@
     "method": {
      "en": "Width classes read by program from the plan’s map, which is a small picture. A street has a class only where both sides clearly have the same one, and each was compared with the picture by eye. 96% of the length that the plan also describes from visits fits the widths written there. Every other side is unknown. In Kato Chalandri, widths measured on the municipality’s sidewalk outlines take their place.",
      "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι μικρή εικόνα. Ένας δρόμος έχει κλάση μόνο όπου και οι δύο πλευρές έχουν καθαρά την ίδια, και καθένας συγκρίθηκε με την εικόνα με το μάτι. Το 96% του μήκους που το σχέδιο περιγράφει και από επισκέψεις ταιριάζει με τα πλάτη που γράφει εκεί. Κάθε άλλη πλευρά είναι άγνωστη. Στο Κάτω Χαλάνδρι τη θέση τους παίρνουν πλάτη που μετρήθηκαν πάνω στα περιγράμματα πεζοδρομίων του δήμου."
+    }
+   },
+   "chalandri-visits": {
+    "from": "chalandri_visits",
+    "method": {
+     "en": "Written in the text of the plan after visits in December 2023 and January 2024: one width, or the narrowest and widest, for a part of a street between two cross streets. The part was placed on the streets of the map by its cross streets, and the side is the one that the text names. A part whose range runs from narrow to wide without saying where is left out.",
+     "el": "Γραμμένα στο κείμενο του σχεδίου μετά από αυτοψίες τον Δεκέμβριο του 2023 και τον Ιανουάριο του 2024: ένα πλάτος, ή το μικρότερο και το μεγαλύτερο, για ένα τμήμα δρόμου ανάμεσα σε δύο κάθετους. Το τμήμα τοποθετήθηκε στους δρόμους του χάρτη με βάση τους κάθετους, και η πλευρά είναι εκείνη που ονομάζει το κείμενο. Τμήματα με εύρος από στενό έως φαρδύ, χωρίς να λέει πού, δεν χρησιμοποιούνται."
     }
    },
    "chalandri-outlines": {
@@ -119,6 +127,12 @@
  },
  "letter": {"email": "helpdesk@halandri.gr", "page": "https://www.chalandri.gr/contact-page/", "seen": "2026-12-27"},
  "sources": {
+  "chalandri_visits": {
+   "title": "Accessibility plan of the Municipality of Chalandri, existing conditions, streets described from visits (PDF pages 244 to 293)",
+   "title_el": "Σχέδιο αστικής προσβασιμότητας Δήμου Χαλανδρίου, υφιστάμενη κατάσταση, περιγραφή των οδών από αυτοψίες (σελίδες 244 έως 293 του PDF)",
+   "url": "https://www.chalandri.gr/wp-content/uploads/2024/06/SAP_Xalandriou_P1.pdf",
+   "published": "2024-04"
+  },
   "chalandri": {
    "title": "Accessibility plan of the Municipality of Chalandri, existing conditions, picture 6-2 from the mobility plan (PDF page 111)",
    "title_el": "Σχέδιο αστικής προσβασιμότητας Δήμου Χαλανδρίου, υφιστάμενη κατάσταση, εικόνα 6-2 από το ΣΒΑΚ (σελίδα 111 του PDF)",

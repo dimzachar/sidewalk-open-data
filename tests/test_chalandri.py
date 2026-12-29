@@ -1,6 +1,6 @@
-"""Chalandri: the classes of the municipality's own map, read from a picture, and for some blocks of Kato Chalandri widths measured on its sidewalk outlines."""
+"""Chalandri: the classes of the municipality's own map, read from a picture, for some streets the widths that its accessibility plan gives after visits, and for some blocks of Kato Chalandri widths measured on its sidewalk outlines."""
 from conftest import choose, find, views, details
-import csv, json, random, sys
+import csv, json, random, re, sys
 from collections import Counter
 import town_files
 from pathlib import Path
@@ -11,7 +11,7 @@ from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-import build_chalandri, read_pairs
+import build_chalandri, plan_visits, read_pairs
 
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('chalandri.geojson')['features']
@@ -20,6 +20,7 @@ TOWN = town_files.towns(ROOT / 'data')['chalandri']
 USUAL = ('outline_sidewalk_left_width_m', 'outline_sidewalk_right_width_m')
 WIDEST = ('outline_sidewalk_left_widest_m', 'outline_sidewalk_right_widest_m')
 CLASS = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
+VISIT = [(f'visit_sidewalk_{d}_min_m', f'visit_sidewalk_{d}_max_m', f'visit_page_{d}') for d in ('left', 'right')]
 CLASSES = {'none', '<1.0', '1.0-1.5', '1.5-2.0', '2.0-2.5', '>2.5'}
 bad = lambda test: [p['id'] for p in ROWS if not test(p)][:10]
 
@@ -36,7 +37,7 @@ def test_the_whole_municipality_is_in_the_data_and_the_first_blocks_keep_their_n
     assert {'chal-16945471-0'} <= set(ids) and sum(any(p[k] for k in USUAL) for p in ROWS) > 220
 
 def test_every_width_has_one_source():
-    assert {k for p in ROWS for k in p if k.endswith('_m')} == {'length_m', *USUAL, *WIDEST, *CLASS, 'clear_passage_m'}
+    assert {k for p in ROWS for k in p if k.endswith('_m')} == {'length_m', *USUAL, *WIDEST, *CLASS, 'clear_passage_m', *(k for v in VISIT for k in v[:2])}
     assert {p[k] for p in ROWS for k in CLASS} == CLASSES | {None}
     for usual, widest, read in zip(USUAL, WIDEST, CLASS):
         assert not bad(lambda p: (p[usual] is None) == (p[widest] is None))
@@ -50,12 +51,51 @@ def test_every_width_has_one_source():
 
 def test_unknown_stays_unknown():
     drawn, read = (lambda p: any(p[k] for k in USUAL)), (lambda p: any(p[k] for k in CLASS) or bool(p['survey_pedestrian_street']))
-    assert not bad(lambda p: (p['best_evidence'], p['confidence']) == (('outline', 'medium') if drawn(p) else ('survey', 'medium') if read(p) else ('unknown', None)))
+    seen = lambda p: any(p[page] for *_, page in VISIT)
+    assert not bad(lambda p: (p['best_evidence'], p['confidence']) == (('outline', 'medium') if drawn(p) else ('survey', 'medium') if read(p) or seen(p) else ('unknown', None)))
     assert not bad(lambda p: p['survey_date'] == ('2018' if read(p) else None) and p['clear_passage_m'] is None)
-    assert not bad(lambda p: not any(v in ('', 0, '?') for v in p.values()))
+    assert not bad(lambda p: not any(v in ('', '?') or v == 0 and not k.startswith('visit_sidewalk') for k, v in p.items()))
     assert not bad(lambda p: not (p['survey_pedestrian_street'] and any(p[k] for k in CLASS)))
     assert not bad(lambda p: p['road_class'] not in ('pedestrian', 'steps') or not any(p[k] for k in (*USUAL, *CLASS)))
     assert TOWN['surveyed'] == '2018' and TOWN['views'] == ['walk', 'fix'] and TOWN['tools'] == ['routes']
+
+def test_a_visit_has_its_page_and_takes_the_place_of_the_picture_only():
+    for (low, high, page), usual, read in zip(VISIT, USUAL, CLASS):
+        assert not bad(lambda p: len({p[k] is None for k in (low, high, page)}) == 1)
+        assert not bad(lambda p: p[page] is None or 0 <= p[low] <= p[high] <= 10 and 244 <= p[page] <= 293 and p[usual] is None and p[read] is None)
+        # one colour of the map for the whole range, so that no block is called narrow or wide by guess
+        colour = lambda w: 0 if w == 0 else 1 if w < 1 else 2 if w < 1.5 else 3 if w < 2 else 4
+        assert not bad(lambda p: p[page] is None or colour(p[low]) == colour(p[high]) or (p[low], p[high]) == (.7, 1) or colour(p[low]) == 3 and p[high] == 2)
+    assert not bad(lambda p: p['visit_date'] == ('2023-12/2024-01' if any(p[page] for *_, page in VISIT) else None))
+    assert not bad(lambda p: p['road_class'] not in ('pedestrian', 'steps') or not any(p[page] for *_, page in VISIT))
+    assert 25_000 < sum(p['length_m'] for p in ROWS for *_, page in VISIT if p[page]) < 28_000
+    source = town_files.published(ROOT / 'data')['sources'][TOWN['visits']]
+    assert source['url'].endswith('/SAP_Xalandriou_P1.pdf') and 'pages 244 to 293' in source['title']
+
+def visited(street, *sides):
+    return {(p[low], p[high], p[page]) for p in ROWS if p['street_name'] == street for (low, high, page), lies in zip(VISIT, ('left_side_is', 'right_side_is')) if p[page] and (not sides or any(s in p[lies] for s in sides))}
+
+def test_visits_stand_on_the_side_that_the_plan_names():
+    """Read again from the plan by hand."""
+    assert visited('Σολωμού', 'west') == {(2, 2, 265)} and visited('Σολωμού', 'east') == {(1.5, 1.5, 265)}
+    assert visited('Ήβης', 'south') == {(1.5, 1.5, 278)} and visited('Ήβης', 'north') == {(1.7, 1.7, 278)}
+    assert visited('Πλούτωνος', 'north') == {(1.2, 1.2, 293)} and visited('Πλούτωνος', 'south') == {(1.6, 1.6, 293)}
+    assert visited('Ζαν Μωρεάς') == {(2, 2, 254)} and visited('Παπάγου') == {(1.5, 1.5, 277)}
+    assert {w[:2] for w in visited('Εθνικής Αντιστάσεως', 'east')} == {(7, 7), (6, 6), (1, 1), (2, 2), (1.5, 2)}
+    assert visited('Χαραυγής', 'west') == {(2.5, 2.5, 274), (1.7, 1.7, 274)} and visited('Χαραυγής', 'east') == {(2.5, 2.5, 274), (0, 0, 274)}
+    assert not visited('Επίκουρου') and not visited('Πολύδροσου')      # the text does not say which part or side is narrow
+
+def test_a_part_of_a_street_is_found_by_its_cross_streets_and_a_bend_does_not_turn_its_side():
+    """A street that runs east, bends north and has a gap, with one piece drawn the other way round."""
+    street = {0: LineString([(0, 0), (50, 0)]), 1: LineString([(100, 10), (50, 0)]), 2: LineString([(110, 12), (150, 60)]), 3: LineString([(150, 60), (200, 60)])}
+    streets = {'S': street, 'A': {4: LineString([(0, -40), (0, 40)])}, 'B': {5: LineString([(150, 60), (150, 120)])}, 'C': {6: LineString([(50, 0), (50, 80)])}, 'far': {7: LineString([(0, 500), (9, 500)])}}
+    row = lambda a, b, side, w: {'street': 'S', 'from': a, 'to': b, 'side': side, 'narrowest_m': w, 'widest_m': w, 'page': 9}
+    assert plan_visits.widths([row('A', 'B', 'north', 2.0)], streets) == {(0, 'left'): (2, 2, 9), (1, 'right'): (2, 2, 9), (2, 'left'): (2, 2, 9)}
+    assert plan_visits.widths([row('B', 'A', 'south', 2.0)], streets) == {(0, 'right'): (2, 2, 9), (1, 'left'): (2, 2, 9), (2, 'right'): (2, 2, 9)}
+    both = plan_visits.widths([row('A', 'B', 'both', 2.0), row('A', 'C', 'south', 1.0)], streets)
+    assert len(both) == 6 and both[0, 'right'] == (1, 1, 9) and both[0, 'left'] == (2, 2, 9)
+    for wrong in (row('A', 'far', 'both', 1.0), row('A', 'nowhere', 'both', 1.0), row('A', 'C', 'east', 1.0)):
+        with pytest.raises(SystemExit): plan_visits.widths([wrong], streets)
 
 def classes(street, *sides):
     m = Counter()
@@ -65,23 +105,25 @@ def classes(street, *sides):
     return m
 
 def test_known_streets_have_their_class():
-    """The plan describes these streets from visits too (PDF pages 244 to 293), and gives the widths of their sidewalks from the narrowest to the widest."""
-    visited = {'Κωστή Παλαμά': (1.5, 1.7), 'Ζαν Μωρεάς': (2, 2), 'Μεταμορφώσεως': (1.8, 4.8), 'Παπάγου': (1.5, 1.5), 'Δαναΐδων': (1.7, 2.9), 'Μαραθώνος': (3, 3), 'Ανδρέα Παπανδρέου': (1.7, 5),
-               'Σολωμού': (1.5, 2), 'Αριστοφάνους': (1.4, 2), 'Ήβης': (1.5, 1.7), 'Κώστα Βάρναλη': (1.5, 4), 'Ροδόπης': (1.2, 1.8)}
-    span = {'none': (0, 0), '<1.0': (.01, 1), '1.0-1.5': (1, 1.5), '1.5-2.0': (1.5, 2), '2.0-2.5': (2, 2.5), '>2.5': (2.5, 99)}; fits = Counter()
-    for street, (low, high) in visited.items():
-        read = classes(street); assert read, street
-        for c, m in read.items(): fits[span[c][0] <= high and low <= span[c][1]] += m
-    assert fits[True] > 9000 and fits[True] > .97 * sum(fits.values())
+    """Read by eye from the picture, on streets that no visit describes."""
     main = lambda *a: classes(*a).most_common(1)[0][0]
-    assert main('Γιασεμιών') == '>2.5' and main('Επιδαύρου') == '1.5-2.0' and not {'none', '<1.0'} & set(classes('Ανδρέα Παπανδρέου'))
+    known = {'Ολύμπου': '>2.5', 'Πεντέλης': '>2.5', 'Τσιτούρη': '1.5-2.0', 'Λευκών Ορέων': '1.5-2.0', 'Αρκαδίας': '1.5-2.0', 'Γαρυττού': 'none', 'Αγίας Βαρβάρας': '2.0-2.5'}
+    assert {street: main(street) for street in known} == known
+
+def test_the_class_beside_a_visited_part_agrees_with_the_visit():
+    """The picture and the plan's text are two sources. Where one street has both, on parts next to each other, they say the same of most of it."""
+    fits = Counter()
+    for street in {p['street_name'] for p in ROWS if p['visit_date']}:
+        seen = {w for w in visited(street)}; low, high = min(w[0] for w in seen), max(w[1] for w in seen)
+        for c, m in classes(street).items(): fits[c != 'none' and float(re.findall(r'[\d.]+', c)[0]) <= high and low <= float(re.findall(r'[\d.]+', c)[-1]) + 97 * (c[0] == '>')] += m
+    assert fits[True] > 5000 and fits[True] > .8 * sum(fits.values()), fits
 
 def test_only_streets_with_the_same_class_on_both_sides_are_told():
     """The picture shows which classes a street has, but not which side has which. One side stands alone only beside an outline, or where the other is the middle of a divided road."""
     assert build_chalandri.alike(('none', 'none')) and not any(map(build_chalandri.alike, ((None, None), ('none', None), ('>2.5', '1.5-2.0'))))
     assert not bad(lambda p: not (p[CLASS[0]] and p[CLASS[1]]) or p[CLASS[0]] == p[CLASS[1]])
     alone = [p for p in ROWS if bool(p[CLASS[0]]) != bool(p[CLASS[1]])]
-    assert all(any(p[k] for k in USUAL) for p in alone if 'none' not in (p[CLASS[0]], p[CLASS[1]]))
+    assert all(any(p[k] for k in USUAL) or any(p[page] for *_, page in VISIT) for p in alone if 'none' not in (p[CLASS[0]], p[CLASS[1]]))
     # taken out by eye, and still there as unread
     left = [p for p in ROWS if p['id'].removeprefix('chal-') in build_chalandri.UNCLEAR]
     assert len(left) == len(build_chalandri.UNCLEAR) and not [p['id'] for p in left if any(p[k] for k in CLASS) or p['survey_pedestrian_street']]
@@ -107,8 +149,9 @@ def test_the_page_counts_both_sources_and_says_so(visit):
     page = opened(visit); m = Counter()
     for p in ROWS:
         if p['survey_pedestrian_street'] or p['road_class'] in ('pedestrian', 'steps'): continue
-        for metres, read in zip(USUAL, CLASS):
-            if p[metres] or p[read]: m[p[metres] < 1.5 if p[metres] else p[read] in ('none', '<1.0', '1.0-1.5')] += p['length_m']
+        for metres, read, (visit_from, _, page_no) in zip(USUAL, CLASS, VISIT):
+            if p[page_no]: m[p[visit_from] < 1.5] += p['length_m']
+            elif p[metres] or p[read]: m[p[metres] < 1.5 if p[metres] else p[read] in ('none', '<1.0', '1.0-1.5')] += p['length_m']
     assert page.inner_text('#ttl').startswith(f'In Chalandri, {round(100 * m[True] / sum(m.values()))}%') and colours(page) > 4
     assert '53 city blocks of Kato Chalandri' in page.inner_text('#lead') and {'walk', 'fix'} <= views(page)
     for hidden in ('#about-crete', '#about-athens', '#parts'): assert page.locator(hidden).is_hidden()
@@ -116,10 +159,17 @@ def test_the_page_counts_both_sources_and_says_so(visit):
     assert '1.5–2.0 m' in keys and 'No sidewalk' in keys and not page.problems
 
 def test_a_card_of_the_plan_names_the_plan(visit):
-    page = opened(visit); find(page, 'Γιασεμιών')
-    page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Γιασεμιών')")
+    page = opened(visit); find(page, 'Ολύμπου')
+    page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Ολύμπου')")
     card = details(page)
     assert 'Mobility plan of 2018' in card and 'over 2.5 m' in card and 'undated' not in card and 'undefined' not in card and '{' not in card
+    assert page.locator('#card a[href$="SAP_Xalandriou_P1.pdf"]').count()
+
+def test_a_card_names_the_visits(visit):
+    page = opened(visit); find(page, 'Κωστή Παλαμά')
+    page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Κωστή Παλαμά')")
+    card = details(page)
+    assert 'visits in December 2023 and January 2024' in card and 'PDF page' in card and 'undefined' not in card and '{' not in card
     assert page.locator('#card a[href$="SAP_Xalandriou_P1.pdf"]').count()
 
 def test_a_card_shows_the_usual_and_the_widest_width_and_no_date(visit):

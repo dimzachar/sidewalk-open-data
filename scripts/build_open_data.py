@@ -35,6 +35,7 @@ WIDTHS = {
     ('survey_road_width_min_m', 'survey_road_width_max_m'): ('road', 'existing', 'surveyed', 'survey'),
     ('survey_sidewalk_{}_class_m',): ('sidewalk', 'existing', 'surveyed', 'survey'),
     ('survey_sidewalk_{}_min_m', 'survey_sidewalk_{}_max_m'): ('sidewalk', 'existing', 'surveyed', 'survey'),
+    ('visit_sidewalk_{}_min_m', 'visit_sidewalk_{}_max_m'): ('sidewalk', 'existing', 'surveyed', 'visits'),
     ('survey_sidewalk_narrower_m',): ('sidewalk', 'existing', 'surveyed', 'survey'),
     ('survey_sidewalk_wider_m',): ('sidewalk', 'existing', 'surveyed', 'survey'),
     ('survey_at_obstacles_{}_m',): ('sidewalk_at_obstacles', 'existing', 'surveyed', 'survey'),
@@ -101,6 +102,7 @@ def ends(c):
 def recorded_on(p, column, kind):
     if column.startswith('survey_road') and p.get('survey_road_date'): return p['survey_road_date']      # a town whose roads come from an older study
     if column.startswith('survey_'): return p.get('survey_date')
+    if column.startswith('visit_'): return p.get('visit_date')
     if column.startswith('thesis_2009'): return '2009-10'
     return {'study': p.get('existing_date'), 'proposal': p.get('planned_date'), 'openstreetmap': p.get('osm_last_edit')}.get(kind)
 

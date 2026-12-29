@@ -14,7 +14,7 @@ load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 
 def side(p, s):
     """'none', 'some' or None for unknown. The study of 2021 is newer than the survey."""
-    for low, high in ((f'existing_sidewalk_{s}_min_m', f'existing_sidewalk_{s}_max_m'), (f'survey_sidewalk_{s}_min_m', f'survey_sidewalk_{s}_max_m')):
+    for low, high in ((f'existing_sidewalk_{s}_min_m', f'existing_sidewalk_{s}_max_m'), (f'survey_sidewalk_{s}_min_m', f'survey_sidewalk_{s}_max_m'), (f'visit_sidewalk_{s}_min_m', f'visit_sidewalk_{s}_max_m')):
         if p.get(low) is not None: return 'some' if p[low] or p.get(high) else 'none'
     c = p.get(f'survey_sidewalk_{s}_class_m')
     if c: return 'none' if c == 'none' else 'some'

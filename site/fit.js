@@ -9,6 +9,8 @@ const Fit = (() => {
     const c = p[`survey_sidewalk_${d}_class_m`];
     if (c === 'none') return [0, 0];
     if (c) { const n = c.replace(/^[<>≤≥]/, '').split('-').map(Number); return /^[<≤]/.test(c) ? [0, n[0]] : /^[>≥]/.test(c) ? [n[0], Infinity] : n; }
+    const visit = p[`visit_sidewalk_${d}_min_m`]; // Chalandri: the plan's text says how wide a part of the street is, from its narrowest to its widest
+    if (visit != null) return [visit, p[`visit_sidewalk_${d}_max_m`]];
     const w = p[`outline_sidewalk_${d}_width_m`] ?? p[`basemap_sidewalk_${d}_m`] ?? p[`survey_sidewalk_${d}_min_m`];
     return w == null ? null : [w, w];
   }
