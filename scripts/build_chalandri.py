@@ -10,7 +10,8 @@ outline_sidewalk_*_width_m  usual width: median of readings every 2 m, square to
 outline_sidewalk_*_widest_m the layer's own figure (a2_width_m), the largest where several outlines lie along the stretch. It equals the
                             widest circle that fits in the outline, so it is the width at the widest point and not the usual width.
 survey_sidewalk_*_class_m   for every other side: the class on the map of the mobility plan of 2018, printed in the accessibility plan of 2024 (picture 6-2).
-                            The map is a picture, so read_pairs.py draws each street in every pair of classes and keeps the nearest. Blank where that is not clear.
+                            The map is a picture, so read_pairs.py draws each street in every pair of classes and keeps the nearest. Blank where that is not clear,
+                            and wherever the two sides differ or only one could be read: at 6.5 m a pixel the picture does not show which side has which class.
                             The middle of a divided road has no sidewalk to miss, so "none" there is left out.
 """
 import os, pickle, statistics as st, subprocess, sys, xml.etree.ElementTree as ET
@@ -32,6 +33,13 @@ WALKERS = 'pedestrian street'
 PAINT = {'none': (222, 8, 17), '<1.0': (245, 92, 0), '1.0-1.5': (246, 246, 12), '1.5-2.0': (40, 243, 0), '2.0-2.5': (0, 108, 32), '>2.5': (0, 14, 200), WALKERS: (255, 15, 195)}
 WIDE = {**dict.fromkeys(PAINT, 4), 'none': 3, '<1.0': 5, WALKERS: 14}
 SKIP = [(0, 0, 50, 60), (843, 784, 948, 795)]              # the arrow, and the edge of the legend
+# Streets with the same class on both sides in the reading, but not in the picture: every one that is published was looked at beside it. Mostly a yellow or
+# green line that is really two colours run together, or the colour of the avenue next to it. The first stretch of each block, as in its id.
+UNCLEAR = set('''32117869-2 32117930-10 32118126-0 32118656-5 32118788-0 32118808-2 32118851-0 32134505-0 32209331-5 32209332-3 32209332-4 32231029-11 32474170-0 32474173-0
+32474173-6 32474246-4 32474246-6 32474257-2 32474471-8 32543071-0 32543118-0 32543163-0 44009487-0 44009635-4 56188523-0 56254028-0 64358992-0 64358997-0 64359010-3
+64549376-0 64549492-0 65181023-0 80394397-0 80394397-2 80394506-1 80394510-2 80394520-0 80394523-0 80394524-2 98642089-0 98767316-0 98890142-2 98912743-0 99027585-2
+106931614-1 107543882-4 223600434-3 249704504-2 283113462-12 307428193-0 332932037-3 398789623-3 404300445-14 404547846-0 458811478-0 553096337-1 553096339-0
+638130173-0 660527602-0 661618428-0 662189615-2 700353638-0 720021710-0 728877601-0 820357650-1 837006031-0 837006033-1 1203859430-1 1267110605-0'''.split())
 ROADS = ('primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian')
 
 def border(cache):
@@ -49,6 +57,10 @@ def blocks(cut):
         else: out.append(([i], list(line.coords)))
     return [(on, LineString([p[:2] for p in line])) for on, line in out]
 
+def alike(pair):
+    """Whether both sides of a street were read, with the same class. Only this much can be told from the picture, see docs/towns/chalandri.md."""
+    return pair[0] is not None and pair[0] == pair[1]
+
 def plan(cache, cut):
     """{number of the stretch: (left, right)} from the plan's map."""
     rgb, stored = build_picture_towns.picture(build_picture_towns.study(PLAN, cache), PAGE, WIDTH)
@@ -60,7 +72,9 @@ def plan(cache, cut):
         with open(kept, 'wb') as f: pickle.dump(got, f)
     with open(kept, 'rb') as f: found, answers = pickle.load(f)
     usual = read_pairs.usual(found, answers)
-    return {i: pair for (on, line), f in zip(some, found) for pair in [read_pairs.settle(line, f, usual, (WALKERS,))] for i in on}
+    read = [(on, read_pairs.settle(line, f, usual, (WALKERS,))) for (on, line), f in zip(some, found)]; first = lambda on: f'{cut[on[0]][0]}-{cut[on[0]][3]}'
+    if UNCLEAR - {first(on) for on, _ in read}: raise SystemExit('a street of UNCLEAR is no longer there')
+    return {i: pair if alike(pair) and first(on) not in UNCLEAR else (None, None) for on, pair in read for i in on}      # a street that is left out stays, as unread
 
 def main(cache, data):
     outlines = [f for f in ml.download(SERVER, LAYER, cache) if f['properties']['a1_has_sidewalk']]         # two outlines are marked as not being a sidewalk

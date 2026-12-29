@@ -16,7 +16,7 @@ const LOOK = { fits: ['w4', 5, 'who-fits.is.fits'], unknown: ['unknown', 1.5, 'w
 const NEAR = {
   wheelchair: ['dafni-ymittos', 'florina', 'kos', 'rafina'],
   passing: ['acharnes', 'agios-nikolaos', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'kos', 'lykovrysi-pefki', 'rafina'],
-  together: ['acharnes', 'agios-nikolaos', 'athens', 'chaidari', 'chalandri', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'rafina'],
+  together: ['acharnes', 'agios-nikolaos', 'athens', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'rafina'],
 };
 const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
 let who = 'wheelchair', near = null, stop = () => {};

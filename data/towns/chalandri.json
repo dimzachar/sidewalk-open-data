@@ -31,8 +31,8 @@
    "el": "Στο Χαλάνδρι, το {n}% των πεζοδρομίων που διαβάστηκαν είναι κάτω από 1,5 μ. ή λείπει"
   },
   "lead.chalandri": {
-   "en": "The widths come from a map of the whole municipality in its mobility plan of 2018, printed again in the accessibility plan of 2024. It gives sidewalk widths in classes, and no road widths. The map is a picture with very thin lines, so many sides could not be read and are unknown. In 53 city blocks of Kato Chalandri, the widths are measured on the municipality’s sidewalk outlines instead.",
-   "el": "Τα πλάτη προέρχονται από χάρτη όλου του δήμου στο ΣΒΑΚ του 2018, που δημοσιεύτηκε ξανά στο σχέδιο αστικής προσβασιμότητας του 2024. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα με πολύ λεπτές γραμμές, γι’ αυτό πολλές πλευρές δεν μπόρεσαν να διαβαστούν και είναι άγνωστες. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου, τα πλάτη μετρήθηκαν πάνω στα περιγράμματα των πεζοδρομίων του δήμου."
+   "en": "The widths come from a map of the whole municipality in its mobility plan of 2018, printed again in the accessibility plan of 2024. It gives sidewalk widths in classes, and no road widths. The map is a picture with very thin lines, so only streets with the same class on both sides could be read. Most sides are unknown. In 53 city blocks of Kato Chalandri, the widths are measured on the municipality’s sidewalk outlines instead.",
+   "el": "Τα πλάτη προέρχονται από χάρτη όλου του δήμου στο ΣΒΑΚ του 2018, που δημοσιεύτηκε ξανά στο σχέδιο αστικής προσβασιμότητας του 2024. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα με πολύ λεπτές γραμμές, γι’ αυτό διαβάστηκαν μόνο οι δρόμοι με την ίδια κατηγορία και στις δύο πλευρές. Οι περισσότερες πλευρές είναι άγνωστες. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου, τα πλάτη μετρήθηκαν πάνω στα περιγράμματα των πεζοδρομίων του δήμου."
   },
   "from.chalandri": {
    "en": "<b>For 53 city blocks of Kato Chalandri: walkability layer (Βαδισιμότητα), <a href=\"https://services.chalandri.gr/geoserver/Dimos_Chalandriou/ows?service=WFS&amp;request=GetCapabilities&amp;version=2.0.0\">map server of the Municipality of Chalandri</a>.</b> Made in a municipal project within URBACT Hydro-Heritage Cities. It gives no survey date and does not say how the outlines were drawn. The national catalogue offers this map server under CC BY 4.0, but has no entry of its own for this layer.",
@@ -63,8 +63,8 @@
    "el": "<b><a href=\"https://www.chalandri.gr/wp-content/uploads/2024/06/SAP_Xalandriou_P1.pdf\">Σχέδιο αστικής προσβασιμότητας του Δήμου Χαλανδρίου</a>, ανάλυση υφιστάμενης κατάστασης, αρχείο του Απριλίου 2024.</b> Ο χάρτης είναι στη σελίδα 111 του PDF (εικόνα 6-2) και προέρχεται από το ΣΒΑΚ του δήμου, του 2018. Οι <a href=\"https://www.chalandri.gr/oroi-xrisis/\">όροι του ιστοτόπου</a> επιτρέπουν τη χρήση των εγγράφων του μόνο για ενημέρωση και για μη εμπορικούς ή προσωπικούς σκοπούς."
   },
   "read.chalandri_picture": {
-   "en": "<b>The widths were read from a small picture.</b> One of its pixels is 6.5 m, so the colours of the two sides mix. Every possible pair of classes was drawn on each street, and a side was kept only when its class was clearly the best. On a test map drawn the same way, where the answer was known, about 97% of the readings were right. Expect more errors here, because the real picture is less clean. 44% of the street sides have a width. The rest are unknown. Thin red lines were the hardest to read, so more sidewalks may be missing than the map shows.",
-   "el": "<b>Τα πλάτη διαβάστηκαν από μικρή εικόνα.</b> Κάθε εικονοστοιχείο της είναι 6,5 μ., γι’ αυτό τα χρώματα των δύο πλευρών ανακατεύονται. Σε κάθε δρόμο σχεδιάστηκαν όλα τα πιθανά ζεύγη κατηγοριών, και μια πλευρά κρατήθηκε μόνο όταν η κατηγορία της ήταν καθαρά η καλύτερη. Σε δοκιμαστικό χάρτη σχεδιασμένο με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 97% των αναγνώσεων ήταν σωστό. Εδώ τα λάθη μπορεί να είναι περισσότερα, γιατί η πραγματική εικόνα είναι λιγότερο καθαρή. Πλάτος έχει το 44% των πλευρών. Οι υπόλοιπες είναι άγνωστες. Οι λεπτές κόκκινες γραμμές διαβάστηκαν πιο δύσκολα, γι’ αυτό μπορεί να λείπουν περισσότερα πεζοδρόμια από όσα δείχνει ο χάρτης."
+   "en": "<b>The widths were read from a small picture.</b> One of its pixels is 6.5 m, so the colours of the two sides mix. Every possible pair of classes was drawn on each street, and a street was kept only when both of its sides clearly have the same class. Where the two sides differ, the picture does not show which is which, so both are unknown. Every street that was kept was compared with the picture by eye. On the streets that the plan also describes from visits in 2023 and 2024, 96% of the length read here fits the widths written there. 27% of the street sides have a width. The rest are unknown. Streets with a wide and a narrow side are among the unknown ones, and thin red lines were the hardest to read, so more sidewalks may be narrow or missing than the map shows.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από μικρή εικόνα.</b> Κάθε εικονοστοιχείο της είναι 6,5 μ., γι’ αυτό τα χρώματα των δύο πλευρών ανακατεύονται. Σε κάθε δρόμο σχεδιάστηκαν όλα τα πιθανά ζεύγη κατηγοριών, και ένας δρόμος κρατήθηκε μόνο όταν και οι δύο πλευρές του έχουν καθαρά την ίδια κατηγορία. Όπου οι δύο πλευρές διαφέρουν, η εικόνα δεν δείχνει ποια είναι ποια, γι’ αυτό είναι και οι δύο άγνωστες. Κάθε δρόμος που κρατήθηκε συγκρίθηκε με την εικόνα με το μάτι. Στους δρόμους που το σχέδιο περιγράφει και από επισκέψεις το 2023 και το 2024, το 96% του μήκους που διαβάστηκε εδώ ταιριάζει με τα πλάτη που γράφει εκεί. Πλάτος έχει το 27% των πλευρών. Οι υπόλοιπες είναι άγνωστες. Οι δρόμοι με μία φαρδιά και μία στενή πλευρά είναι ανάμεσα στους άγνωστους, και οι λεπτές κόκκινες γραμμές διαβάστηκαν πιο δύσκολα, γι’ αυτό τα στενά πεζοδρόμια και όσα λείπουν μπορεί να είναι περισσότερα από όσα δείχνει ο χάρτης."
   }
  },
  "about": {
@@ -75,8 +75,8 @@
  "open_data": {
   "town": {
    "coverage": {
-    "en": "The whole municipality, sidewalks only, no road widths. Many sides could not be read. In 53 city blocks of Kato Chalandri the widths are measured on outlines.",
-    "el": "Όλος ο δήμος, μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος. Πολλές πλευρές δεν μπόρεσαν να διαβαστούν. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου τα πλάτη μετρήθηκαν πάνω σε περιγράμματα."
+    "en": "The whole municipality, sidewalks only, no road widths. Most sides could not be read. In 53 city blocks of Kato Chalandri the widths are measured on outlines.",
+    "el": "Όλος ο δήμος, μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος. Οι περισσότερες πλευρές δεν μπόρεσαν να διαβαστούν. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου τα πλάτη μετρήθηκαν πάνω σε περιγράμματα."
    },
    "licence": null,
    "terms_url": "https://www.chalandri.gr/oroi-xrisis/",
@@ -101,8 +101,8 @@
    "chalandri-survey": {
     "from": "chalandri",
     "method": {
-     "en": "Width classes read by program from the plan’s map, which is a small picture. On a test map with known answers, about 97% of the readings were right. A side that could not be read is unknown. In Kato Chalandri, widths measured on the municipality’s sidewalk outlines take their place.",
-     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι μικρή εικόνα. Σε δοκιμαστικό χάρτη με γνωστές απαντήσεις, περίπου το 97% των αναγνώσεων ήταν σωστό. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη. Στο Κάτω Χαλάνδρι τη θέση τους παίρνουν πλάτη που μετρήθηκαν πάνω στα περιγράμματα πεζοδρομίων του δήμου."
+     "en": "Width classes read by program from the plan’s map, which is a small picture. A street has a class only where both sides clearly have the same one, and each was compared with the picture by eye. 96% of the length that the plan also describes from visits fits the widths written there. Every other side is unknown. In Kato Chalandri, widths measured on the municipality’s sidewalk outlines take their place.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τον χάρτη του σχεδίου, που είναι μικρή εικόνα. Ένας δρόμος έχει κλάση μόνο όπου και οι δύο πλευρές έχουν καθαρά την ίδια, και καθένας συγκρίθηκε με την εικόνα με το μάτι. Το 96% του μήκους που το σχέδιο περιγράφει και από επισκέψεις ταιριάζει με τα πλάτη που γράφει εκεί. Κάθε άλλη πλευρά είναι άγνωστη. Στο Κάτω Χαλάνδρι τη θέση τους παίρνουν πλάτη που μετρήθηκαν πάνω στα περιγράμματα πεζοδρομίων του δήμου."
     }
    },
    "chalandri-outlines": {

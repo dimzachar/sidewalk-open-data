@@ -11,7 +11,7 @@ from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-import read_pairs
+import build_chalandri, read_pairs
 
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 FEATURES = load('chalandri.geojson')['features']
@@ -65,9 +65,26 @@ def classes(street, *sides):
     return m
 
 def test_known_streets_have_their_class():
-    """The plan describes these streets from visits too (PDF pages 244 to 293): Giasemion 2.5 m, the south side of Papanikoli wide enough and Andrea Papandreou 2 to 5 m."""
+    """The plan describes these streets from visits too (PDF pages 244 to 293), and gives the widths of their sidewalks from the narrowest to the widest."""
+    visited = {'Κωστή Παλαμά': (1.5, 1.7), 'Ζαν Μωρεάς': (2, 2), 'Μεταμορφώσεως': (1.8, 4.8), 'Παπάγου': (1.5, 1.5), 'Δαναΐδων': (1.7, 2.9), 'Μαραθώνος': (3, 3), 'Ανδρέα Παπανδρέου': (1.7, 5),
+               'Σολωμού': (1.5, 2), 'Αριστοφάνους': (1.4, 2), 'Ήβης': (1.5, 1.7), 'Κώστα Βάρναλη': (1.5, 4), 'Ροδόπης': (1.2, 1.8)}
+    span = {'none': (0, 0), '<1.0': (.01, 1), '1.0-1.5': (1, 1.5), '1.5-2.0': (1.5, 2), '2.0-2.5': (2, 2.5), '>2.5': (2.5, 99)}; fits = Counter()
+    for street, (low, high) in visited.items():
+        read = classes(street); assert read, street
+        for c, m in read.items(): fits[span[c][0] <= high and low <= span[c][1]] += m
+    assert fits[True] > 9000 and fits[True] > .97 * sum(fits.values())
     main = lambda *a: classes(*a).most_common(1)[0][0]
-    assert main('Παπανικολή', 'south') == main('Γιασεμιών') == '>2.5' and main('Επιδαύρου') == '1.5-2.0' and not {'none', '<1.0'} & set(classes('Ανδρέα Παπανδρέου'))
+    assert main('Γιασεμιών') == '>2.5' and main('Επιδαύρου') == '1.5-2.0' and not {'none', '<1.0'} & set(classes('Ανδρέα Παπανδρέου'))
+
+def test_only_streets_with_the_same_class_on_both_sides_are_told():
+    """The picture shows which classes a street has, but not which side has which. One side stands alone only beside an outline, or where the other is the middle of a divided road."""
+    assert build_chalandri.alike(('none', 'none')) and not any(map(build_chalandri.alike, ((None, None), ('none', None), ('>2.5', '1.5-2.0'))))
+    assert not bad(lambda p: not (p[CLASS[0]] and p[CLASS[1]]) or p[CLASS[0]] == p[CLASS[1]])
+    alone = [p for p in ROWS if bool(p[CLASS[0]]) != bool(p[CLASS[1]])]
+    assert all(any(p[k] for k in USUAL) for p in alone if 'none' not in (p[CLASS[0]], p[CLASS[1]]))
+    # taken out by eye, and still there as unread
+    left = [p for p in ROWS if p['id'].removeprefix('chal-') in build_chalandri.UNCLEAR]
+    assert len(left) == len(build_chalandri.UNCLEAR) and not [p['id'] for p in left if any(p[k] for k in CLASS) or p['survey_pedestrian_street']]
 
 def test_lines_that_run_together_are_told_apart():
     """A made-up map with 6.5 m pixels: streets 80 m apart, each with a random pair of classes and its own distance between the lines, a little out of place."""
