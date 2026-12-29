@@ -90,6 +90,19 @@ def parked_on(found, sides):
     """How many vehicles on these sides, each count once."""
     return sum(dict(found[s] for s in set(sides) if s in found).values())
 
+NEED = .9      # metres that a wheelchair needs, as in site/features/ask-town.js
+def squeezed(data, t):
+    """{street: [sides of blocks, those with under NEED left at the narrowest point, those of them with nothing left, those of them where the sidewalk itself is wide enough and so can be cleared]} of a town whose source
+    measured what is left there (Piraeus). A side of a block can be drawn as several stretches and counts once, as in readings() of build_town_pictures.py. Where the sidewalk itself ends (`ends`), there is nothing to clear."""
+    out, seen = {}, set()
+    for p in stretches(data, t):
+        for side in SIDES:
+            left, name, block = p.get(f'survey_at_obstacles_{side}_m'), p['street_name'], p.get(f'survey_block_{side}')
+            if left is None or (name, block, side) in seen: continue
+            seen.add((name, block, side)); tight = left < NEED; room = tight and (p[f'survey_sidewalk_{side}_min_m'] or 0) >= NEED and [name, block, p[f'{side}_side_is']] not in t['map'].get('ends', [])
+            out[name] = [a + b for a, b in zip(out.get(name, [0] * 4), (1, tight, left == 0, room))]
+    return out
+
 def exact(data, t):
     """{(id of a stretch, its side): {kind: how many places, or how many metres where the kind is a length}} of a town whose source marks exact places, as Spots.street() in site/spots.js counts them."""
     amount = lambda at: sum(int(b) - int(a) for a, b in (x.split('-') for x in at.split('|'))) if '-' in at else len(at.split('|'))

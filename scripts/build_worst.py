@@ -216,6 +216,9 @@ def build(data, page, out, preview):
     for town, t in towns.items():
         with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: rows = json.load(f)['stretches']
         found = listed(t, rows)
+        if not found and 'obstacles' in t['map']['views']:      # what is left at obstacles is no width of a sidewalk, so there is no list, but there are points to ask about
+            with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: build_question.save(out, town, build_question.at_obstacles(data, texts, town, t, json.load(f), index['towns'][town]))
+            continue
         if not found: build_question.save(out, town, build_promised.question(data, texts, town) or build_question.about_finding(texts, town, t)); continue      # a question without a list: what a plan promised, or else what it finds
         there.append(town); parts = {}; centre = t.get('compare', {}).get('area') == 'centre'      # where only the centre was measured, the title says so
         about = index['towns'][town]
