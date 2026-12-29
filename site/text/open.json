@@ -101,5 +101,12 @@
  "open.value.kerb.lowered": {"en": "Lowered.", "el": "Χαμηλωμένο."},
  "open.value.kerb.flush": {"en": "Level with the road.", "el": "Στο επίπεδο του οδοστρώματος."},
  "open.value.kerb.raised": {"en": "Raised.", "el": "Υπερυψωμένο."},
- "open.value.kerb.none": {"en": "No kerb.", "el": "Χωρίς κράσπεδο."}
+ "open.value.kerb.none": {"en": "No kerb.", "el": "Χωρίς κράσπεδο."},
+ "open.sheet.town": {"en": "Which town. Its credit and terms are at the top of this sheet.", "el": "Ποια πόλη. Η αναφορά πηγής και οι όροι της είναι στην αρχή αυτού του φύλλου."},
+ "open.sheet.id": {"en": "The stretch of street. The other sheets call it stretch_id.", "el": "Το τμήμα του δρόμου. Τα άλλα φύλλα το γράφουν stretch_id."},
+ "open.sheet.stretch_id": {"en": "The stretch of street, by its id in the sheet “stretches”.", "el": "Το τμήμα του δρόμου, με το id του στο φύλλο «stretches»."},
+ "open.sheet.source": {"en": "Which source, by its name further up on this sheet.", "el": "Ποια πηγή, με το όνομα που έχει πιο πάνω σε αυτό το φύλλο."},
+ "open.sheet.lat": {"en": "Latitude of the middle of the stretch. In the sheet “marks”, of the place itself where it is known, along the line of the street. In the sheet “features”, of the middle of the thing itself.", "el": "Γεωγραφικό πλάτος του μέσου του τμήματος. Στο φύλλο «marks», του ίδιου του σημείου όπου είναι γνωστό, πάνω στη γραμμή του δρόμου. Στο φύλλο «features», του μέσου του ίδιου του στοιχείου."},
+ "open.sheet.road.unknown": {"en": "No source gives a measured width of the road. The sheet “widths” can still have an estimate or a volunteer’s figure.", "el": "Καμία πηγή δεν δίνει μετρημένο πλάτος για το οδόστρωμα. Το φύλλο «widths» μπορεί να έχει μια εκτίμηση ή τιμή από εθελοντή."},
+ "open.sheet.planned.unknown": {"en": "No planned width is known here.", "el": "Δεν είναι γνωστό κάποιο προβλεπόμενο πλάτος εδώ."}
 }

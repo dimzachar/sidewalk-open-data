@@ -36,6 +36,18 @@ def test_it_has_the_rows_of_the_csv_files_and_numbers_are_numbers(town):
     for s in INDEX['towns'][town]['sources']: assert INDEX['sources'][s]['url'] in text
     for name, rows in rest: assert all(f'"{name}: {h}"' in text for h in rows[0].values())
 
+@pytest.mark.parametrize('town', ['athens', 'chania', 'agios-nikolaos', 'lamia'])
+def test_the_first_sheet_speaks_of_this_file(town):
+    """Its explanations name no table or CSV file that is not in the workbook, and an unknown road says nothing of sidewalks."""
+    found = sheets((V1 / f'towns/{town}.xlsx').read_bytes()); about = next(iter(found.values())); told = {r['A']: (r['B'], r['C']) for r in about if 'A' in r}
+    for k, v in told.items():
+        if re.match(r'(widths|stretches|marks|features): ', k): assert not re.search(r'\.csv|towns table|sources table|πίνακα των', ' '.join(v)), (k, v)
+    assert 'πεζοδρόμιο' in told['sidewalk_left = unknown'][0] and not any('πεζοδρόμιο' in told[k][0] for k in ('road = unknown', 'planned = unknown') if k in told)
+
+def test_its_own_explanations_are_all_used():
+    text = {v for t in ('athens', 'chania') for r in next(iter(sheets((V1 / f'towns/{t}.xlsx').read_bytes()).values())) for v in r.values()}
+    own = [v for k, v in town_files.texts(ROOT / 'data', ROOT / 'site').items() if k.startswith('open.sheet.')]; assert own and all(v[l] in text for v in own for l in ('en', 'el'))
+
 def test_odd_texts_stay_what_they_are():
     rows = [['a', 'b'], ['<b>&"\' ', '=1+1'], [None, 1.5], ['x\x01y', 0]]
     body = spreadsheet.workbook([('one', rows, (9, 9), False)]); assert body == spreadsheet.workbook([('one', rows, (9, 9), False)])

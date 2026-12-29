@@ -238,7 +238,7 @@ WIDE = {'street_name': 32, 'streets': 32, 'stretch_ids': 20, 'note': 40, 'note_e
 def excel(t, sheets, texts, sources):
     """A town as a workbook for Excel: first what the figures mean and on what terms they may be used, then the tables of its CSV files. sheets: [(name, columns, rows)]."""
     say = lambda key: (texts[f'open.{key}']['el'], texts[f'open.{key}']['en']); both = lambda key, x: (*(v.rstrip(':') for v in say(key)[:1]), x['el'], x['en'])
-    known = lambda name, v: texts.get(f'open.value.{name}.{v}')
+    known = lambda name, v: texts.get(f'open.value.{name}.{v}'); field = lambda c: say(f'sheet.{c}' if f'open.sheet.{c}' in texts else f'field.{c}')      # some explanations of the CSV files name other files
     about = [(f"{t['name']['el']} · {t['name']['en']}", 'Ελληνικά', 'English'), ('', f'{SITE}/el/data', f'{SITE}/data'), both('town.covers', t['coverage']), both('town.licence', {l: t['licence'] or texts['open.town.no_licence'][l] for l in ('el', 'en')}),
              both('town.commercial', {l: texts[f"open.answer.{t['commercial_use']}"][l] for l in ('el', 'en')}), both('town.terms', {l: t['terms'][l] + (f" {t['terms_url']}" if t['terms_url'] else '') for l in ('el', 'en')}), both('town.credit', t['credit'])]
     about += [(texts['open.rules']['el'] if not i else '', *say(f'rule.{k}')) for i, k in enumerate(RULES)]
@@ -246,10 +246,10 @@ def excel(t, sheets, texts, sources):
         x = sources[name]; about.append((name, f"{x['title_el']}. {x['method']['el']} {x['url']}", f"{x['title']}. {x['method']['en']} {x['url']}"))
     for sheet, columns, rows in sheets:
         for c in columns:
-            about.append((f'{sheet}: {c}', *say(f'field.{c}')))
+            about.append((f'{sheet}: {c}', *field(c)))
             group = 'known' if c in ('sidewalk_left', 'sidewalk_right', 'road', 'planned') else c
             for v in sorted({r[c] for r in rows if isinstance(r.get(c), str)}) if any(k.startswith(f'open.value.{group}.') for k in texts) else ():
-                if x := known(group, v): about.append((f'{c} = {v}', x['el'], x['en']))
+                if x := texts.get(f'open.sheet.{c}.{v}') or known(group, v): about.append((f'{c} = {v}', x['el'], x['en']))
     wide = lambda columns: [WIDE.get(c, max(9, len(c) + 4)) for c in columns]
     return spreadsheet.workbook([('Διαβάστε πρώτα - Read first', about, (34, 80, 80), True), *((name, [columns, *([r.get(c) for c in columns] for r in rows)], wide(columns), False) for name, columns, rows in sheets)])
 

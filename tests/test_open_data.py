@@ -118,7 +118,7 @@ def test_every_column_and_word_is_explained_in_both_languages():
     script = (ROOT / 'scripts/build_open_data.py').read_text(encoding='utf8')
     for k in TEXT:
         part = k.removeprefix('open.')
-        if part != k and not part.startswith(('field.', 'value.', 'rule.', 'answer.', 'api.', 'subject.', 'things.')): assert part in script, f'{k} is not used'
+        if part != k and not part.startswith(('field.', 'value.', 'rule.', 'answer.', 'api.', 'subject.', 'things.', 'sheet.')): assert part in script, f'{k} is not used'
 
 def test_files_are_small_enough_for_cloudflare():
     files = [f for f in (ROOT / '_site').rglob('*') if f.is_file()]
