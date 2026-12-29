@@ -197,6 +197,8 @@ side_by_side.run(
             lambda:build_coverage.build(DATA,PAGE,OUT),       # the page that says which towns are here, and why the others are not
             lambda:build_space.build(DATA,PAGE,OUT),          # the page that shows how streets are shared between road and sidewalk
             lambda:build_notfound.build(DATA,PAGE,OUT)])       # the page for an address that does not exist
+for town,t in towns.items():
+    if t.get('file') and t.get('access'):near_ramps.letters(DATA,OUT,town,t['file'])        # the places near ramps rated not adequate lead to their own page, where they have one
 build_schools.every_one(OUT,T)        # the lists of the schools and hospitals with a page of their own, which are all written by now
 import build_ask;build_ask.build(DATA,PAGE,OUT)        # what the MCP server says about the worst streets, schools, health services and stops, from the files of their pages
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new, after the pages that it links to
