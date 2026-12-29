@@ -47,6 +47,7 @@ def test_the_question_for_the_council_says_no_more_than_the_sources(lang, when):
     parts = load('_site/lamia-question.json')[lang]; text = '\n\n'.join(parts); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ', text)
     assert re.search(r'35 \S+ (and|και) 2 ', text) and all(n in text for n in SAID) and all(PLAN[k]['url'] in parts[-2] for k in ('plan', 'approved', 'later'))
     assert_the_deadline_has_its_condition(text, lang, when); assert {'en': 'has prepared a study', 'el': 'έχει ετοιμάσει μελέτη'}[lang] in text      # what the municipality has done is said too
+    own = load('_site/findings.json')['lamia'][lang]; assert parts[1].split('\n')[0] == own; parts[1] = parts[1].removeprefix(own)      # what the plan itself finds is quoted with its page (test_findings.py)
     assert '1.5 m' not in parts[1] and 'openstreetmap' not in text.lower() and '40%' not in text      # nothing from the widths of the map
 
 def assert_the_deadline_has_its_condition(text, lang, when):

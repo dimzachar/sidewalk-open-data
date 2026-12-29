@@ -122,10 +122,12 @@ function letter(l, town, t, s) {
   const fit = TRIES.map(x => [x, ['el', 'en'].map(k => compose(k, town, t, s, ...x))]).filter(([, both]) => both.every(v => v.body.split(/\s+/).length <= WORDS));
   // fewer streets can leave out the only one without a ramp or a guide path, and the request with it, so a shorter way to say it all goes before that
   const asked = Math.max(...fit.map(([, [v]]) => v.asked)), [most] = fit.find(([, [v]]) => v.asked === asked) || [TRIES.at(-1)];
-  return compose(l, town, t, s, ...most);
+  // what the municipality's own plan finds comes only where nothing has to go for it
+  const own = !!t.finding && ['el', 'en'].every(k => compose(k, town, t, s, ...most, true).body.split(/\s+/).length <= WORDS);
+  return compose(l, town, t, s, ...most, own);
 }
-/** most: how many streets. short: from 0.5 on what can be moved is said in one sentence, from 1 on the guide path is given for all of them together, from 2 on the ramps too, with 3 one kind of obstacle less is named for each, with 4 the obstacles are given for all of them together, and with 5 the obstacles and the guide path are said in fewer words. */
-function compose(l, town, t, s, most, short) {
+/** most: how many streets. short: from 0.5 on what can be moved is said in one sentence, from 1 on the guide path is given for all of them together, from 2 on the ramps too, with 3 one kind of obstacle less is named for each, with 4 the obstacles are given for all of them together, and with 5 the obstacles and the guide path are said in fewer words. own: with what the municipality's own plan finds. */
+function compose(l, town, t, s, most, short, own) {
   const W = words(l), [bad, none, , unknown] = s.metres, school = s.name ? written(l, s.name) : beside(l, s, W('name_here')), at = place(l, t, s), some = s.streets.slice(0, most), ramps = slopes(l, t, s, some, short > 1), paths = guides(l, t, s, some, short >= 1 && short), free = movable(l, s, t, short), worn = poor(l, t, s, some), stood = vehicles(l, t, s), marks = hinders(l, t, some, short > 4 ? -1 : short > 3 ? 0 : short > 2 ? MOST - 1 : MOST, worn.length);
   const body = [
     W('hello'), '', [W('about', { school, town: at }), s.next && W('next_letter', { town: t.name[l] })].filter(Boolean).join(' '), '',
@@ -135,7 +137,7 @@ function compose(l, town, t, s, most, short) {
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
     t.drawn && W('drawn'), t.note?.[l], W(t.usable ? 'changed' : 'total'), '',
-    ...worn, ...(marks.length || !worn.length ? marks : [W('poor_sides', { near }), '']), ...(free ? free.lines : []), ...stood, ...spotted(l, t, s, some), ...ramps, ...paths, ...state(l, t, s, some), W('letter_map', { url: link(town, s) }), '', W('bye'),
+    ...worn, ...(marks.length || !worn.length ? marks : [W('poor_sides', { near }), '']), ...(free ? free.lines : []), ...stood, ...spotted(l, t, s, some), ...ramps, ...paths, ...state(l, t, s, some), ...(own ? [t.finding[l] + (s.sources.some(i => t.sources[i].url === t.finding.url.split('#')[0]) ? '' : ` ${t.finding.url}`), ''] : []), W('letter_map', { url: link(town, s) }), '', W('bye'),
   ];
   return { asked: !!ramps.length + !!paths.length, subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
 }

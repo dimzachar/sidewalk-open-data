@@ -1,7 +1,7 @@
 """The guide path for blind people in Athens, as the survey marked it: on the card of a street, and in the letter to the municipality."""
 import re
 import pytest
-from test_in_the_way import FEATURES, ONCE, ROWS, SIDES, TEXT, kinds, letter, stretch, walked
+from test_in_the_way import FEATURES, ONCE, OWN, ROWS, SIDES, TEXT, kinds, letter, stretch, walked
 from test_map import english, ready
 
 path = lambda p, d: p[f'survey_guide_path_{d}']
@@ -58,7 +58,7 @@ def test_a_street_where_only_the_path_is_missing_gets_a_letter_about_that(visit)
         only = lambda p: p['street_name'] in ONCE and walked(p) and p['district'] == district and all(p[f'survey_sidewalk_{d}_class_m'] == '>2.0' and not kinds(p, d) for d in SIDES) and 'none' in (said(p, 'left'), said(p, 'right'))
         if any(only(p) for p in ROWS): break
     page = visit(town=f'athens-{district}'); ready(page, False); p = stretch(page, district, only); text = letter(page); check(text, p)
-    assert 'δυσκολεύει την κίνηση' not in text and TEXT['ask-town.ask_marked']['el'] not in text and TEXT['ask-town.ask_unknown']['el'] not in text and text.count('https://walkable') == 1 and not page.problems
+    assert 'δυσκολεύει την κίνηση' not in text and TEXT['ask-town.ask_marked']['el'] not in text and TEXT['ask-town.ask_unknown']['el'] not in text and text.replace(OWN, '').count('https://walkable') == 1 and not page.problems
 
 def test_a_letter_says_where_a_path_stops_after_what_is_in_the_way(visit):
     some = lambda p: p['street_name'] in ONCE and walked(p) and known(p) and any(kinds(p, d) for d in SIDES) and 'part' in (said(p, 'left'), said(p, 'right'))

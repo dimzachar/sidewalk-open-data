@@ -310,5 +310,10 @@
  "pages": {
   "Walkable Athens": "https://walkable.cityofathens.gr/"
  },
- "letter": {"page": "https://www.cityofathens.gr/contact/", "seen": "2026-12-27"}
+ "letter": {"page": "https://www.cityofathens.gr/contact/", "seen": "2026-12-27"},
+ "finding": {
+  "en": "The municipality’s own walking strategy (Walkable Athens, 2023, page 208) finds that over 57% of the sidewalk network is in poor condition.",
+  "el": "Η στρατηγική για το περπάτημα του ίδιου του δήμου (Walkable Athens, 2023, σελίδα 208) βρίσκει ότι πάνω από το 57% του δικτύου των πεζοδρομίων είναι σε κακή κατάσταση.",
+  "url": "https://walkable.cityofathens.gr/assets/docs/3o%20%CE%A3%CE%A4%CE%A1%CE%91%CE%A4%CE%97%CE%93%CE%99%CE%9A%CE%97%20WALKABLE%20ATHENS%202030.pdf#page=208"
+ }
 }

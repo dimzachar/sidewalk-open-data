@@ -144,5 +144,11 @@
  "letter": {
   "page": "https://mykonos.gr/homepage-dimotis/contact-citizen/",
   "seen": "2026-12-28"
+ },
+ "finding": {
+  "en": "The municipality’s own accessibility plan (December 2023, page 92 of the file) says that the sidewalks, where there are any, are very narrow, under 1.0 m, so that pedestrians walk on the road.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας του ίδιου του δήμου (Δεκέμβριος 2023, σελίδα 92 του αρχείου) λέει ότι τα πεζοδρόμια, όπου υπάρχουν, είναι πολύ στενά, κάτω από 1,0 μ., και έτσι οι πεζοί περπατούν στο οδόστρωμα.",
+  "why": {"en": "It does not say on which streets.", "el": "Δεν λέει σε ποιους δρόμους."},
+  "url": "https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf#page=92"
  }
 }

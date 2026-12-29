@@ -25,6 +25,9 @@ unchecked  why the nightly checks cannot open one of those pages although a read
 letter     where "Write to the municipality" goes (site/features/ask-town.js): "email", the general address or that of the protocol office, only from the municipality's own
            website, "page", where it stands there, and "seen", the day it was read. Without "email" the page is one where the municipality itself takes requests.
            Never the address of a person. Without "letter" visitors are told to look for it
+finding    what the municipality's own plan says about its sidewalks, for the letters, the report of the town and the question for its council: "en" and "el", one sentence that names the plan and the
+           page, "url", the plan at that page, and "why", only where the figure differs from the town's headline, one short sentence that says what each counts. The page is the one printed in
+           the plan, or "of the file" where it prints none. Only where the terms or Dim's yes cover it (docs/findings.md)
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the description of the open dataset for search engines (scripts/for_engines.py): in is "whole", "part", "crete" or "planned", and the words in both languages
 """
@@ -134,6 +137,10 @@ def pages(data):
 def letters(data):
     """Where the letter to the municipality goes, for each town that has it."""
     return {n: t['letter'] for n, t in files(data).items() if 'letter' in t}
+
+def findings(data):
+    """What the municipality's own plan says about its sidewalks, for each town that has it."""
+    return {n: t['finding'] for n, t in files(data).items() if 'finding' in t}
 
 def unchecked(data):
     """Those of the pages that no program can open, and why."""

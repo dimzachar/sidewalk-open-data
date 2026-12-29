@@ -16,6 +16,7 @@
  "question.text.spots_source": {"en": "Marks on the sidewalks: {source}", "el": "Σημειώσεις στα πεζοδρόμια: {source}"},
  "question.text.ramps": {"en": "Where one crosses these stretches, the survey of {year} also looked for ramps. It found: {all}.", "el": "Στα σημεία όπου διασχίζει κανείς αυτά τα τμήματα, η αποτύπωση του {year} εξέτασε και αν υπάρχουν ράμπες. Βρήκε: {all}."},
  "question.text.ramps_rated": {"en": "The municipality’s mobility plan rated the ramps beside these stretches in {year}, without saying by what criteria. Not adequate: {bad} of {all}.", "el": "Το ΣΒΑΚ του δήμου χαρακτήρισε το {year} τις ράμπες δίπλα σε αυτά τα τμήματα, χωρίς να λέει με ποια κριτήρια. Μη επαρκείς: {bad} από {all}."},
+ "question.text.own_source": {"en": "The municipality’s own finding: {url}", "el": "Η διαπίστωση του ίδιου του δήμου: {url}"},
  "question.text.ramps_source": {"en": "Ramps: {source}", "el": "Ράμπες: {source}"},
  "question.text.ask": {"en": "I ask the municipal authority:", "el": "Ρωτώ τη δημοτική αρχή:"},
  "question.text.since": {"en": "What has changed on these streets since they were measured?", "el": "Τι έχει αλλάξει σε αυτούς τους δρόμους από τότε που μετρήθηκαν;"},

@@ -85,7 +85,7 @@ def test_the_letter_about_a_street_counts_the_places_to_cross_it(visit, wanted):
         assert T('ask-town.ramps', lang, year='2022') in said and T('ask-town.ask_both' if TEXT['ask-town.guide_again'][lang] in said else 'ask-town.ask_ramps', lang) in said
         for v, key in (('none', 'ramps_none'), ('one_end', 'ramps_one')): line = '- ' + T(f'ask-town.{key}', lang, n=n[v], all=sum(n.values())); assert (line in said) == bool(n[v]), (line, said)
         r = built(p); line = '- ' + T('ask-town.ramps_poor', lang, n=r['poor'], all=sum(r.values())); assert (line in said) == bool(r['poor']) and (not r['poor'] or said.index(line) > max(said.rfind(T('ask-town.ramps', lang, year='2022')), *(said.rfind(TEXT[f'ask-town.{k}'][lang].split(':')[0]) for k in ('ramps_none', 'ramps_one')))), (line, said)
-    assert text.count('https://walkable') == 1 and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text) and not re.search('προσβάσιμ|ασφαλ', text) and not page.problems
+    own = json.loads((ROOT / '_site/findings.json').read_text(encoding='utf8'))['athens']['url']; assert text.replace(own, '').count('https://walkable') == 1 and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text) and not re.search('προσβάσιμ|ασφαλ', text) and not page.problems
 
 def test_the_letter_names_the_streets_where_a_ramp_is_missing(visit):
     """The junction of the crossing, by the street that meets this one there."""

@@ -19,7 +19,7 @@ sections  [page, route, street, side, from, to, metres] for every sidewalk that 
 """
 import json, os
 import town_files
-from build_question import words
+from build_question import finding, words
 
 def load(data, town):
     path = f'{data}/promised/{town}.json'
@@ -54,13 +54,14 @@ def question(data, texts, town):
     """{el, en}, each the paragraphs in the order of PARTS in build_question.py, without the marks of a survey. {} for a town without such a plan."""
     d = load(data, town); out = {}
     if not d: return out
+    own = town_files.files(data)[town].get('finding')      # without why it differs from the headline, which is not in this question
     for lang in ('el', 'en'):
         street, v = _figures(d, lang); W = lambda k, **more: words(texts, lang, k, **v, **more); numbered = lambda lines: [f'{n}. {x}' for n, x in enumerate(lines, 1)]
         names = {s[2] for s in d['sections']}; squares = sum(n.startswith('Πλατεία') for n in names); done = [n for n, x in d['later']['streets'].items() if x['is'] == 'nearly']; nearly = {d['later']['streets'][n]['percent'] for n in done}; assert len(nearly) == 1
         cm = {tuple(d['later']['streets'][n]['cm']) for n in not_built(d)}; assert len(cm) == 1; a, b = cm.pop()
-        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), W('promise.plan', streets=len(names) - squares, squares=squares),
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([*([finding(own, lang, False)] if own else []), W('promise.plan', streets=len(names) - squares, squares=squares)]),
                      '\n'.join([W('promise.approved'), '', W('promise.said', a=a, b=b), *numbered(words(texts, lang, 'promise.street', **street(n)) for n in not_built(d)), W('promise.nearly', streets=(' και ' if lang == 'el' else ' and ').join(done), n=nearly.pop())]),
-                     '\n'.join([W('ask'), *numbered(W(f'promise.{k}') for k in ('when', 'which', 'money'))]), W('promise.sources'), W('sign')]
+                     '\n'.join([W('ask'), *numbered(W(f'promise.{k}') for k in ('when', 'which', 'money'))]), '\n'.join([W('promise.sources'), *([W('own_source', url=own['url'])] if own else [])]), W('sign')]
     return out
 
 def build(data, page, town):

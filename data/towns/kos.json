@@ -38,8 +38,8 @@
    "el": "Τα πλάτη προέρχονται από έναν χάρτη του ΣΒΑΚ του δήμου, για μια μικρή περιοχή πίσω από το λιμάνι. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."
   },
   "from.kos": {
-   "en": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">Mobility plan, Municipality of Kos</a>, stage 2.</b> Figure 29, on PDF page 32, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes are used.",
-   "el": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">ΣΒΑΚ, Δήμος Κω</a>, στάδιο 2.</b> Η εικόνα 29, στη σελίδα 32 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους."
+   "en": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">Mobility plan, Municipality of Kos</a>, stage 2.</b> Figure 29, on PDF page 32, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes and one finding of the plan are used.",
+   "el": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">ΣΒΑΚ, Δήμος Κω</a>, στάδιο 2.</b> Η εικόνα 29, στη σελίδα 32 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και μία διαπίστωση του σχεδίου."
   },
   "read.kos_part": {
    "en": "<b>Only the area around the harbour and Eleftheriou Venizelou was surveyed,</b> about 4.5 km of streets. The rest of the island is unknown. The plan gives no day for this survey. Its traffic counts are from February 2022.",
@@ -128,5 +128,11 @@
  "pages": {
   "Kos mobility plan": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf"
  },
- "letter": {"email": "kos_mayor@kos.gr", "page": "https://kos.gov.gr/", "seen": "2026-12-27"}
+ "letter": {"email": "kos_mayor@kos.gr", "page": "https://kos.gov.gr/", "seen": "2026-12-27"},
+ "finding": {
+  "en": "The municipality’s own mobility plan (stage 2, page 38 of the file) names among its weaknesses that in most of the municipality the sidewalks are too narrow and do not meet the specifications.",
+  "el": "Το ΣΒΑΚ του ίδιου του δήμου (στάδιο 2, σελίδα 38 του αρχείου) γράφει στις αδυναμίες ότι στο μεγαλύτερο μέρος του δήμου τα πεζοδρόμια έχουν ανεπαρκές πλάτος και δεν πληρούν τις προδιαγραφές.",
+  "why": {"en": "The share above is only of the area around the harbour.", "el": "Το ποσοστό πιο πάνω αφορά μόνο την περιοχή γύρω από το λιμάνι."},
+  "url": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf#page=38"
+ }
 }

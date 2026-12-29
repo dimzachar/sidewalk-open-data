@@ -1,0 +1,56 @@
+"""What a municipality's own plan says about its sidewalks (finding in data/towns/<town>.json): quoted with its page in the letters, the report of the town and the question for the council."""
+import json, re
+from pathlib import Path
+import pytest
+import town_files
+from test_ask_town import WORDS, opened
+from test_map import ready
+from test_ramps_in_letters import place
+from test_report import flat, report
+
+ROOT = Path(__file__).parent.parent
+TOWNS, FINDINGS = town_files.files(ROOT / 'data'), town_files.findings(ROOT / 'data')
+read = lambda path: json.loads((ROOT / '_site' / path).read_text(encoding='utf8'))
+# the terms of these towns bar copying from their plans, or Dim's yes was for the widths alone (docs/findings.md)
+NOT_CLEARED = {'piraeus', 'dafni-ymittos', 'serres', 'larissa', 'eleousa'}
+
+def test_every_finding_names_its_plan_and_page_and_says_the_same_in_both_languages():
+    assert 'chania' in FINDINGS and not NOT_CLEARED & set(FINDINGS) and read('findings.json') == FINDINGS
+    for town, x in FINDINGS.items():
+        assert set(x) - {'why'} == {'en', 'el', 'url'} and x['url'].startswith('https://') and re.search(r'\bpages? [\d-]+', x['en']) and re.search(r'σελίδ(α|ες) [\d-]+', x['el']), town
+        numbers = lambda lang: sorted(re.findall(r'\d+', x[lang])); assert numbers('en') == numbers('el'), town
+        assert re.search('municipality’s own', x['en']) and 'του ίδιου του δήμου' in x['el'], town
+        assert 'walk' in TOWNS[town]['map']['views'] or 'why' in x, town      # without a share of its own the page has nothing that it could differ from, but must say what is still unknown
+
+def test_the_share_of_chania_comes_with_what_it_counts():
+    x = FINDINGS['chania']; assert all(w in x['en'] for w in ('68%', 'length', 'main streets', '2019', 'page 123', '1.5 m of free passage')) and 'obstacles' in x['why']['en'] and 'ελεύθερη ζώνη όδευσης' in x['el']
+
+@pytest.mark.parametrize('town', sorted(t for t in FINDINGS if read(f'{t}-question.json')))
+def test_the_question_for_the_council_quotes_it_beside_the_headline_with_its_address(town):
+    for lang, text in read(f'{town}-question.json').items():
+        own = FINDINGS[town]; assert own[lang] in text[1].split('\n') or f"{own[lang]} {own.get('why', {}).get(lang)}" in text[1].split('\n')
+        assert own['url'] in text[-2] and sum(p.count(own[lang]) for p in text) == 1
+
+@pytest.mark.parametrize('town, locale', [('chania', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('larissa', 'en-GB')])
+def test_the_report_has_it_under_the_headline(visit, town, locale):
+    page = visit(town=town, locale=locale); sheets = report(page); box = page.locator('#paper .own'); own = FINDINGS.get(town)
+    assert box.count() == bool(own) and len(sheets) <= 4 and not page.problems
+    if own: said = flat(box.text_content()); assert flat(own[locale[:2]]) in said and flat(own['why'][locale[:2]]) in said and said in flat(sheets[0].get_text())
+
+@pytest.mark.parametrize('town, street, address', [('rafina', 'Μαραθώνος', False), ('irakleio', 'Ηρακλείου', True)])      # the plan is already named as the source of the widths, or it is another file
+def test_the_letter_about_a_street_quotes_it_after_the_figures(visit, town, street, address):
+    page = ready(visit(town=town), False); opened(page, street); own = FINDINGS[town]
+    for lang, text in (('el', page.input_value('#ask-body')), ('en', page.locator('#ask-english').text_content())):
+        assert text.count(own[lang]) == 1 and '{own}' not in text and (own['url'] in text) == address and own['url'].split('#')[0] in text and len(text.split()) <= WORDS
+        assert text.index(own[lang]) > text.index('https://') or address
+    assert not page.problems
+
+@pytest.mark.parametrize('kind', ['school', 'stop'])
+def test_the_letter_about_a_place_quotes_it_only_where_it_fits(visit, kind):
+    for town, some in (('rafina', min), ('athens', max)):
+        t = read(f'{kind}/{town}.json'); x = some((s for s in t['places'] if s['streets']), key=lambda s: len(s['streets'])); text = place(visit, kind, town, x)
+        text = text if isinstance(text, str) else text['el']; assert len(text.split()) <= WORDS and text.count(FINDINGS[town]['el']) == (town == 'rafina')
+
+def test_a_letter_is_of_use_when_it_does_not_load(visit):
+    page = visit(town='rafina'); page.route('**/findings.json', lambda r: r.abort()); ready(page, False); opened(page, 'Μαραθώνος')
+    assert FINDINGS['rafina']['el'] not in page.input_value('#ask-body') and 'Ευχαριστώ' in page.input_value('#ask-body')
