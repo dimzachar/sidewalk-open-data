@@ -62,6 +62,7 @@ import build_stops as B, build_town_pictures as P, build_worst, in_the_way, kept
 from address import SITE
 from for_engines import NOINDEX, head
 from page_folds import fold, folds
+from figures import put
 
 NEAR, LEAST = 150, 10
 EDGE = 20      # metres: how far outside a block may begin that has a crossing inside. The crossing itself is measured
@@ -195,7 +196,7 @@ def addresses(out, texts, towns, C, preview, kind):
     """The small page and the picture of every school with something to send. towns: {town: what its file says}"""
     host = SITE.split('://')[1]; own_words = words(texts, kind); jobs, pages = [], []
     for town, t in towns.items():
-        T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str({'near': NEAR, 'w': build_worst.number('el', t['limit']), **v}[m[1]]), own_words[key]['el']); place = t['name']['el']
+        T = lambda key, **v: put(own_words[key]['el'], 'el', {'near': NEAR, 'w': build_worst.number('el', t['limit']), **v}); place = t['name']['el']
         os.makedirs(f'{out}/{kind.name}/{town}', exist_ok=True); os.makedirs(f'{out}/pictures/{kind.name}/{town}', exist_ok=True)
         for s in t['places']:
             if not s['streets']: continue
@@ -231,7 +232,7 @@ def found_pages(out, texts, towns, template, kind):
     esc = html.escape; own_words = words(texts, kind); say = lambda key: own_words[key]['el']; about_all = texts[f'{kind.whole}.title']['el']
     head_, tail = re.split('<main.*</main>\n', template, maxsplit=1, flags=re.S); start = re.search('<main lang="el">.*?</main>\n', template, re.S)[0]
     for town, t in towns.items():
-        T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str({'near': NEAR, 'w': build_worst.number('el', t['limit']), **v}[m[1]]), own_words[key]['el']); width = lambda i: t['widths'][i]['el']
+        T = lambda key, **v: put(own_words[key]['el'], 'el', {'near': NEAR, 'w': build_worst.number('el', t['limit']), **v}); width = lambda i: t['widths'][i]['el']
         os.makedirs(f'{out}/el/{kind.name}/{town}', exist_ok=True)
         for s in own_pages(t['places']):
             bad, none, fine, unknown = s['metres']; path = f"{kind.name}/{town}/{'-'.join(map(str, s['at']))}"; place = s.get('next', t['name'])['el']

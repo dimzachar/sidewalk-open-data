@@ -95,6 +95,13 @@ def brought(script,starts):
     return set(texts)
 carried=set().union(*(brought(*x) for x in WITH_TEXTS.items()))
 head,script=page.replace('__TOWNS__',town_files.known_at_once(DATA),1).split('</head>',1);body,script=script.split('<script>',1);head+='</head>'+body
+# how numbers are written, one file for all: scripts that are no modules get its functions in place of this mark
+with open(f'{PAGE}/number.js',encoding='utf8') as i:NUMBER=re.sub(r'/\*.*?\*/\s*','',i.read(),flags=re.S).replace('export ','').strip().rstrip(';')
+assert script.count('__NUMBER__')==1;script=script.replace('__NUMBER__',NUMBER)
+for name in ('homes.js','embed.js'):
+    with open(f'{PAGE}/{name}',encoding='utf8') as i:own_script=i.read()
+    assert own_script.count('__NUMBER__')==1
+    with open(f'{OUT}/{name}','w',encoding='utf8') as o:o.write(own_script.replace('__NUMBER__',NUMBER))
 script=re.sub(r'(?m)^ *//.*\n','',script)      # without the lines that only explain it, because every visitor downloads it
 def worded(lang):
     """The page before its scripts, with its texts in one language."""

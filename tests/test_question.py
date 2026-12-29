@@ -9,6 +9,7 @@ from address import SITE as ADDRESS
 from test_cant_pass import built, numbers
 from test_map import english, ready
 from test_report import flat, report, section
+from figures import figure
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
@@ -46,7 +47,7 @@ def test_the_question_has_one_line_about_the_accessibility_plan_in_place_of_the_
         assert PLANS[town]['url'] in sources and sources.count(PLANS[town]['url']) == 1 and all(TEXT[f'question.text.{k}'][lang] not in ask for k in ('unread', 'left_rest')) and len(ask.split('\n')) <= 6
 
 FIGURE = {'thessaloniki': 'headline', 'kalamaria': 'headline', 'stavroupoli': 'headline', 'chalandri': 'none'}      # the figure of the whole town that opens the question
-def km(m, lang): return f'{m / 1000:.1f}'.replace('.', ',' if lang == 'el' else '.')
+def km(m, lang): return figure(m / 1000, lang, 1)
 
 def opening(town, lang):
     """The lines about the sidewalks, counted here from the town's own file."""

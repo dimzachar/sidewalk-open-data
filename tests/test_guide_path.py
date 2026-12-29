@@ -4,6 +4,7 @@ import pytest
 from test_in_the_way import FEATURES, ONCE, OWN, ROOT, ROWS, SIDES, TEXT, kinds, letter, stretch, walked
 from test_map import english, ready
 from test_report import flat, report
+from figures import figure
 
 path = lambda p, d: p[f'survey_guide_path_{d}']
 known = lambda p: all(p[f'survey_sidewalk_{d}_class_m'] for d in SIDES)
@@ -85,7 +86,7 @@ def test_a_street_whose_paths_are_whole_is_not_complained_about(visit):
 def total(rows, lang):
     """The kilometres of sidewalk over 2 m wide without a path, and all where the survey looked for one, as the texts write them."""
     sides = [(p, d) for p in rows for d in SIDES if p[f'survey_sidewalk_{d}_class_m'] == '>2.0' and said(p, d)]
-    return tuple(f"{sum(p['length_m'] for p, _ in some) / 1000:.1f}".replace('.', ',' if lang == 'el' else '.') for some in ([x for x in sides if said(*x) == 'none'], sides))
+    return tuple(figure(sum(p['length_m'] for p, _ in some) / 1000, lang, 1) for some in ([x for x in sides if said(*x) == 'none'], sides))
 
 def told(key, lang, rows): n, all_ = total(rows, lang); return TEXT[key][lang].replace('{n}', n).replace('{all}', all_).replace('{year}', '2022')
 

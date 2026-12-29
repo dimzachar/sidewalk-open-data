@@ -16,6 +16,7 @@ import json, math, os, subprocess
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 from shapely.ops import substring
+from figures import figure
 
 SIDES = ('left', 'right')
 RATED = ('poor', 'fair', 'good')      # the rest is under works, or has no sidewalk
@@ -113,7 +114,7 @@ def named(found, sides, texts, lang, town):
     n = Counter()
     for s in set(sides): n.update(found.get(s, {}))
     place = lambda k: f'way.{k}.one.{town}' in texts      # a length has no text for one
-    return ', '.join(texts[f'way.{k}.one.{town}' if n[k] == 1 and place(k) else f'way.{k}.{town}'][lang].replace('{n}', str(n[k])) for k in sorted(n, key=lambda k: (not place(k), -n[k], k)))
+    return ', '.join(texts[f'way.{k}.one.{town}' if n[k] == 1 and place(k) else f'way.{k}.{town}'][lang].replace('{n}', figure(n[k], lang)) for k in sorted(n, key=lambda k: (not place(k), -n[k], k)))
 
 def ramps(data, t):
     """{id of a stretch: [(a crossing or a ramp in metres, what the source says of its ramps)]} of a town whose source records them: 'none', 'one_end' or 'both_ends' for a place to cross that street, 'poor',
@@ -148,7 +149,7 @@ def ramps_told(here, kind):
 def ramps_said(here, texts, lang, on_plan=False):
     """What is a reason to write among them, in the words of the letter about a street, the worst first. Nothing where nothing is. on_plan: in the words for a plan that draws its crossings and its ramps apart."""
     (none, one, all_), (poor, built) = ramps_told(here, 'crossings'), ramps_told(here, 'condition')
-    return ', '.join(texts[f'ask-town.{key}'][lang].replace('{n}', str(n)).replace('{all}', str(of)) for key, n, of in (('plan_none' if on_plan else 'ramps_none', none, all_), ('plan_one' if on_plan else 'ramps_one', one, all_), ('ramps_poor', poor, built)) if n)
+    return ', '.join(texts[f'ask-town.{key}'][lang].replace('{n}', figure(n, lang)).replace('{all}', figure(of, lang)) for key, n, of in (('plan_none' if on_plan else 'ramps_none', none, all_), ('plan_one' if on_plan else 'ramps_one', one, all_), ('ramps_poor', poor, built)) if n)
 
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 

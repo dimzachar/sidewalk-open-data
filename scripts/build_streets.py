@@ -18,6 +18,7 @@ from collections import defaultdict
 import for_engines, side_by_side, town_files
 from build_legal import operator
 from build_open_data import middle
+from figures import figure, put
 
 ROWS = 200
 LANGS = ('en', 'el')
@@ -88,9 +89,9 @@ def divide(streets, unnamed):
 class Words:
     """The texts in one language."""
     def __init__(self, texts, lang): self.texts, self.lang = texts, lang
-    def raw(self, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), self.texts[key][self.lang])
+    def raw(self, key, **v): return put(self.texts[key][self.lang], self.lang, v)
     def __call__(self, key, **v): return self.raw(f'list.{key}', **v)
-    def num(self, v): return f'{v:g}'.replace('.', ',') if self.lang == 'el' else f'{v:g}'
+    def num(self, v): return figure(v, self.lang)
     def name(self, text):
         """A street's name, marked as Greek on an English page, so that a screen reader says it in Greek."""
         return f'<span lang="el">{html.escape(text)}</span>' if self.lang != 'el' and re.search('[Ͱ-Ͽἀ-῿]', text) else html.escape(text)

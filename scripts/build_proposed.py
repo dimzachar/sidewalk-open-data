@@ -5,6 +5,7 @@ They are proposals. No source here says what was built, so no text says "built" 
 """
 import json, math, os
 import town_files
+from figures import figure
 
 def metres(xy):
     """The length of a line in degrees, for Greece's north: Xanthi lies at 41.13."""
@@ -22,12 +23,12 @@ def figures(d):
 def letter(d, texts, street, lang):
     """What the letter about this street says of the works that the maps show along it."""
     # a semicolon is the Greek question mark
-    T = lambda key: texts[f'proposed.{key}'][lang]; low = lambda s: s[0].lower() + s[1:]; works = [low(T(k)) for k in street['kinds']] + ([T('ramps').replace('{n}', str(street['ramps']))] if street['ramps'] else [])
+    T = lambda key: texts[f'proposed.{key}'][lang]; low = lambda s: s[0].lower() + s[1:]; works = [low(T(k)) for k in street['kinds']] + ([T('ramps').replace('{n}', figure(street['ramps'], lang))] if street['ramps'] else [])
     return T('letter').replace('{works}', (' · ' if lang == 'el' else '; ').join(works)).replace('{url}', d['plan']['page'])
 
 def said(d, lang):
     """The figures of the question for the council, as its text wants them."""
-    n = figures(d); comma = lambda v: f'{v:g}'.replace('.', ',') if lang == 'el' else f'{v:g}'
+    n = figures(d); comma = lambda v: figure(v, lang)
     return {'new': comma(n['new']), 'improve': comma(n['improve']), 'ramps': n['ramp']}
 
 def build(data, page, town):
