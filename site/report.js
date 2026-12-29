@@ -7,6 +7,7 @@
    - Under the streets to look at first it says for how many metres their sidewalks are rated poor (poor), and how many ramps are missing, in poor condition or rated not adequate there (ramps), for all of them together.
    - What the municipality's own plan finds about its sidewalks stands under the headline, with its page and why the two figures differ (finding in data/towns/<town>.json).
    - Where the survey looked for the guide path for blind people, one line of the main figures says on how much of the wide sidewalks there is none (guide).
+   - Where a survey rated whole sidewalks, another line says how many it measured and how many have poor paving or no ramps (surveyed).
    - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
    - Everything is black, white and grey, and is also said in words, because most councils print without colour.
    - The QR code leads to the site's address in data/site.json, not to the one in the address bar, because paper stays. */
@@ -109,7 +110,7 @@ const Report = (() => {
   const more = ({ T }, n, all, page) => (all > n ? `<p class="s">${T(page ? 'council.more_page' : 'council.more', { n, all, page })}</p>` : '');
   const upper = text => text[0].toUpperCase() + text.slice(1);
 
-  /** Whether the survey that marks what is in the way rates this side poor. Serious damage is what makes it so, and is then not named a second time. A town with "state" has its rating in its letters only. */
+  /** Whether the survey that marks what is in the way rates this side poor. Serious damage is what makes it so, and is then not named a second time. A town with "state" has its rating in its letters, and one that also has "found" in the main figures (surveyed). */
   const isPoor = (p, d) => p[`survey_sidewalk_${d}_condition`] === 'poor' && !TOWNS[p.settlement].state;
   /** For how many of the rated metres of these stretches that is so, each side by itself, for all of them together. */
   function poor({ T, on: { surveyed } }, on) {
@@ -154,6 +155,9 @@ const Report = (() => {
     const sides = rows.flatMap(p => ['left', 'right'].filter(d => p[`survey_sidewalk_${d}_class_m`] === '>2.0' && Fit.guide(p, d)).map(d => [p, d])), km = some => num(some.reduce((m, [p]) => m + p.length_m, 0) / 1000, 1), none = sides.filter(x => Fit.guide(...x) === 'none');
     return none.length ? `<li class="guide"><b>${T('council.guide', { n: km(none), all: km(sides) })}</b><br><span class="s">${T('council.guide_basis')}</span></li>` : '';
   }
+
+  /** What a survey found on whole sidewalks beside their widths (Orestiada): how many it measured, and how many have poor paving, no ramps or no guide path. "found" in the town's file, counted by scripts/build_orestiada.py. */
+  const surveyed = ({ T, area }) => { const n = TOWNS[area].found; return n ? `<li class="survey"><b>${T('council.survey', n)}</b><br><span class="s">${T('council.survey_basis', n)}</span></li>` : ''; };
 
   /** The vehicles that the source counted illegally on the sidewalks, all of them, and the streets with the most: the streets of the table above can have none. A count is of the whole side of a block, which can be
       drawn as several stretches, so it counts once. */
@@ -238,7 +242,7 @@ const Report = (() => {
     // the headline is the first figure, so its sentence is not repeated in the list. Its basis is
     const list = document.createElement('div'); list.innerHTML = words?.figures || ''; const lead = list.querySelector('li'); let basis = [say.figure, say.share].filter(Boolean).join(' ');
     if (lead && !crete && lead.querySelector('b').textContent.startsWith(headline)) { basis = (t.sees('obstacles') ? basis + ' ' : '') + lead.querySelector('.s').innerHTML; lead.remove(); }
-    list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t));
+    list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t) + surveyed(t));
     const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
       ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}

@@ -28,14 +28,16 @@ FOUND = sorted({*FINDINGS} - {*LISTS, *PROMISED})      # the whole question is a
 UNMEASURED = sorted(t for t, m in TOWNS.items() if not {'walk', 'obstacles'} & {*m['views']} and t not in {*LISTS, *PROMISED, *FOUND})      # no width of a sidewalk
 PLANS = {t: x['access_plan'] for t, x in town_files.files(ROOT / 'data').items() if 'access_plan' in x}
 
-ONLY = sorted({*PLANS} - {*LISTS, *PROMISED, *FOUND, *UNMEASURED, 'piraeus'})      # sidewalk widths, and nothing else to ask about than the accessibility plan
+SURVEYED = sorted(t for t, m in TOWNS.items() if 'found' in m and t not in LISTS)      # what a survey found on whole sidewalks: tests/test_orestiada.py
+
+ONLY = sorted({*PLANS} - {*LISTS, *PROMISED, *FOUND, *UNMEASURED, *SURVEYED, 'piraeus'})      # sidewalk widths, and nothing else to ask about than the accessibility plan
 def asked(plan, read): return 'measure.approved' if not plan['approved'] else f"measure.works{'_read' if read else ''}{'_reported' if 'report' in plan else ''}"      # an approval that only a news report tells of is asked about
 def line(town, lang):
     """The one line about the municipality's accessibility plan: what is known, and then what was built since, or whether it was approved."""
     return f"{PLANS[town][lang]} {TEXT[f'question.text.{asked(PLANS[town], True)}'][lang]}"
 
 def test_only_towns_with_a_list_a_promise_a_finding_no_widths_or_a_known_plan_have_a_question():      # and Piraeus, below
-    assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED, *FOUND, *UNMEASURED, *ONLY, 'piraeus'})
+    assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED, *FOUND, *UNMEASURED, *ONLY, *SURVEYED, 'piraeus'})
 
 @pytest.mark.parametrize('town', sorted({*PLANS} - {*UNMEASURED, *ONLY}))
 def test_the_question_has_one_line_about_the_accessibility_plan_in_place_of_the_unknown_streets(town):

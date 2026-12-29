@@ -29,6 +29,7 @@
   "walk_classes": "to_165",
   "surveyed": "undated",
   "state": "surveyed",
+  "found": {"sidewalks": 160, "poor": 46, "no_ramps": 67, "ramps_off": 70, "wide": 144, "no_path": 111},
   "tools": ["routes"],
   "about": "orestiada",
   "source": "orestiada",

@@ -9,6 +9,7 @@
 - `survey_sidewalk_*_ramps`: `none`, `not_to_standard` ("με αποκλίσεις"), `present` (the map says only yes) or `to_standard`. Two lines say that no ramp is needed: these are blank.
 - `survey_sidewalk_*_guide_path`: `present` or `none`. The map does not say along how much of the sidewalk, so this is a column of its own beside Athens' `survey_guide_path_*`. The card and the letter say that it is missing only on sidewalks over 2.05 m wide, as in Athens. The open dataset has every answer.
 - These three are blank where the map says that there is no sidewalk, or gives no width.
+- `found` in `data/towns/orestiada.json` has the counts for the town report and the council question, as the script prints them. Seven of the 168 lines say that there is no sidewalk, although four of them rate its paving poor and all seven say "no ramps". They are not counted, and neither is the line whose width spans two classes, so the counts are of 160 sidewalks. They are of the whole survey, also of the lines that found no street here.
 - One line of 131 m on Komninon says only "<1.65", which spans two classes. It is blank.
 - `survey_date` is blank. The plan does not state the days of the survey.
 - The routes were chosen for walking, so the shares here do not describe the town.
