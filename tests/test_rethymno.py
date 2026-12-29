@@ -1,5 +1,6 @@
 """Rethymno: sidewalks from the accessibility plan and roads from the mobility plan, both read from pictures."""
-import build_open_data
+import json
+import build_open_data, build_schools
 from build_picture_towns import MISREAD
 from picture_town import ROADS, ROOT, WALKS, Town
 
@@ -30,12 +31,19 @@ def test_the_smaller_settlements_are_as_their_maps_show_them():
     assert not around(24.3024, 35.2543), 'Myriokefala has one line per street, so its side is not sure'
 
 def test_a_side_that_the_map_does_not_show_clearly_stays_blank():
-    """Looked at by eye on PDF pages 413, 415, 418 and 419: the colour there belongs to another street, or two colours run together."""
+    """Looked at by eye on PDF pages 412, 413, 415, 418 and 419: the colour there belongs to another street, or two colours run together."""
     rows = {p['id']: p for p in (f['properties'] for f in TOWN.features)}
     for sides in MISREAD.values():
         for name, side in sides.items():
-            for s in side if isinstance(side, tuple) else (side,): assert not rows.get(f'ret-{name}', {}).get(WALKS[0 if s == 1 else 1]), name
+            for s in side if isinstance(side, tuple) else (side,): assert not rows[f'ret-{name}'][WALKS[0 if s == 1 else 1]], f'{name}: blank, but still on the map as an unknown street'
     assert rows['ret-247909071-9'][WALKS[0]] == 'none', 'the other side of the same street is clear'
+
+def test_a_school_beside_an_unread_street_is_not_listed():
+    """The unread streets beside the first primary school of Atsipopoulo once fell out of the data, and the school was listed as having no sidewalk on any side."""
+    assert {'ret-1581219115-0', 'ret-1581219115-1'} <= {f['properties']['id'] for f in TOWN.features}
+    stretches = build_open_data.load(ROOT / 'data', ROOT / 'site')[1]['rethymno']['stretches']
+    places = json.loads((ROOT / 'data/places/rethymno.json').read_text(encoding='utf8'))['places']
+    assert '1ο Δημοτικό Σχολείο Ατσιποπούλου' not in {s['name'] for s in build_schools.town_schools(stretches, places)['listed']}
 
 def test_the_coast_road_of_pigianos_kampos_has_a_sidewalk_on_the_inland_side_only():
     """Page 427: green to the south, none to the north."""

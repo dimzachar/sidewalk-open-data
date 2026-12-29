@@ -66,10 +66,14 @@ RETHYMNO = ((24.42, 35.335, 24.55, 35.385),
             (24.580, 35.377, 24.591, 35.388),
             (24.559, 35.374, 24.581, 35.392),
             (24.595, 35.383, 24.618, 35.401))
-# sides of the settlements that were read from another street, at a junction or where two colours run together, looked at by eye. BOTH is the whole street
+# sides that were read from another street, at a junction or where two colours run together, looked at by eye. BOTH is the whole street
 BOTH = (1, -1)
 MISREAD = {
-    412: {'589256164-4': 1, '107459749-4': BOTH},      # also on the maps of page 413 and 419: the first differs there, the second is a link that crosses the drawn street
+    412: {'589256164-4': 1, '107459749-4': BOTH,      # also on the maps of page 413 and 419: the first differs there, the second is a link that crosses the drawn street
+          '25636036-1': 1, '25636036-4': -1, '26764428-0': 1, '32318761-4': BOTH, '32318761-5': BOTH, '39220785-0': BOTH, '39221176-0': -1, '92905204-10': -1, '98737664-8':
+          -1, '98737664-11': -1, '102962251-0': 1, '134273868-0': -1, '168058722-0': -1, '231903930-0': BOTH, '238584249-0': -1, '239133218-0': 1, '414866860-0': 1,
+          '414866860-2': -1, '544300952-1': 1, '589256173-1': 1, '758499309-1': -1, '758499312-0': BOTH, '758500592-0': -1, '758500592-2': BOTH, '966586435-7': -1,
+          '1213022174-0': BOTH, '1390460939-0': -1, '1577670341-0': BOTH},
     413: {'589256164-4': 1, '1057971901-0': 1, '582161368-1': 1, '247909071-9': -1, '383669671-0': -1, '383669671-2': 1, '383669671-3': 1,
           '519593133-0': 1, '519593135-0': BOTH, '519593135-1': BOTH, '519593135-3': 1},
     415: {'26243770-2': BOTH}, 418: {'1536891207-0': BOTH, '1536891208-0': BOTH, '1581219117-0': BOTH}, 419: {'107459749-4': BOTH}}
@@ -263,6 +267,8 @@ def read(town, t, m, folder):
             blocked = lambda ray: any(j != i for j in tree.query(ray, 'intersects'))
             got = read_sides.sides(rgb, colours, A, lines[i], m['window'], m.get('faint'), blocked) if lines[i].length >= m.get('least', 0) else {1: [], -1: []}
             found[i] = {s: one(v) for s, v in got.items()}
+    # before the unclear sides are taken out: the streets around them stay on the map as unknown, or a school there would look as if every street beside it was read
+    shown = unary_union([lines[i].buffer(CLOSE) for i in inside if any(found[i].values())])
     for i in inside:
         sides = m.get('unclear', {}).get(f'{S[i][0]}-{S[i][3]}', ())
         found[i] |= dict.fromkeys(sides if isinstance(sides, tuple) else (sides,))
@@ -271,7 +277,7 @@ def read(town, t, m, folder):
         for i in inside:
             if lines[i].intersection(beside).length >= ALONG[1] * lines[i].length: found[i] |= {1: 'none', -1: 'none'}
     out = [(*S[i], found[i]) for i in inside]
-    area = unary_union([l.buffer(CLOSE) for *_, l, got in out if any(got.values())]).buffer(5 - CLOSE)
+    area = unary_union([shown, *(l.buffer(CLOSE) for *_, l, got in out if any(got.values()))]).buffer(5 - CLOSE)
     return [r for r in out if any(r[5].values()) or area.contains(r[4])]
 
 def build(town, cache, data):
