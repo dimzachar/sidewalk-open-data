@@ -109,7 +109,7 @@ aak-136879898-3,agioi-anargyroi-kamatero,136879898,Δημοκρατίας,second
 aak-136879898-4,agioi-anargyroi-kamatero,136879898,Δημοκρατίας,secondary,37.8,south-east,north-west,2022-11,>2.0,>2.0,5.5-7.5,,2026-10-16,survey,medium
 aak-136879898-5,agioi-anargyroi-kamatero,136879898,Δημοκρατίας,secondary,42.4,south-east,north-west,2022-11,,,5.5-7.5,,2026-10-16,survey,medium
 aak-136879898-6,agioi-anargyroi-kamatero,136879898,Δημοκρατίας,secondary,42.4,south-east,north-west,2022-11,,>2.0,5.5-7.5,,2026-10-16,survey,medium
-aak-175145839-5,agioi-anargyroi-kamatero,175145839,Δαβάκη,residential,28.4,north-east,south-west,2022-11,none,,,,2024-02-22,survey,medium
+aak-175145839-5,agioi-anargyroi-kamatero,175145839,Δαβάκη,residential,28.4,north-east,south-west,,,,,,2024-02-22,unknown,
 aak-250773673-0,agioi-anargyroi-kamatero,250773673,Αλεξάνδρου Παπάγου,tertiary,46.1,north-west,south-east,2022-11,1.0-1.5,1.0-1.5,5.5-7.5,,2026-06-13,survey,medium
 aak-250773673-1,agioi-anargyroi-kamatero,250773673,Αλεξάνδρου Παπάγου,tertiary,46.1,north-west,south-east,2022-11,1.0-1.5,1.0-1.5,5.5-7.5,,2026-06-13,survey,medium
 aak-250773673-2,agioi-anargyroi-kamatero,250773673,Αλεξάνδρου Παπάγου,tertiary,40.0,north-west,south-east,2022-11,1.0-1.5,1.0-1.5,5.5-7.5,,2026-06-13,survey,medium
@@ -173,7 +173,7 @@ aak-679421555-0,agioi-anargyroi-kamatero,679421555,Αγίων Αναργύρων
 aak-755696010-0,agioi-anargyroi-kamatero,755696010,Σοφοκλή Βενιζέλου,tertiary,40.6,east,west,2022-11,1.0-1.5,1.0-1.5,5.5-7.5,,2025-02-17,survey,medium
 aak-755696010-1,agioi-anargyroi-kamatero,755696010,Σοφοκλή Βενιζέλου,tertiary,40.6,east,west,2022-11,1.0-1.5,1.0-1.5,5.5-7.5,,2025-02-17,survey,medium
 aak-755696010-2,agioi-anargyroi-kamatero,755696010,Σοφοκλή Βενιζέλου,tertiary,40.6,east,west,2022-11,1.0-1.5,1.0-1.5,5.5-7.5,,2025-02-17,survey,medium
-aak-818305269-0,agioi-anargyroi-kamatero,818305269,Πινδάρου,tertiary,9.2,north-east,south-west,2022-11,,>2.0,,,2022-08-24,survey,medium
+aak-818305269-0,agioi-anargyroi-kamatero,818305269,Πινδάρου,tertiary,9.2,north-east,south-west,,,,,,2022-08-24,unknown,
 aak-868873033-0,agioi-anargyroi-kamatero,868873033,Γεωργίου Παπανδρέου,tertiary,51.5,south-east,north-west,2022-11,,>2.0,<5.5,,2025-02-21,survey,medium
 aak-917551197-0,agioi-anargyroi-kamatero,917551197,Ηρώων Πολυτεχνείου,primary,32.3,east,west,2022-11,>2.0,>2.0,>11,,2025-12-16,survey,medium
 aak-975834758-0,agioi-anargyroi-kamatero,975834758,Ναυαρίνου,residential,10.7,north-east,south-west,2022-11,,,<5.5,,2024-11-24,survey,medium
