@@ -55,8 +55,8 @@ const Features = (() => {
   function panel({ map, towns, ...page }) {
     const tools = { ...page, tight }, { T, get, fault, sides, onFoot } = tools, folds = [];
     const narrow = p => !!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && (sides(p).some(c => c && tight(c)) || (p.survey_sidewalk_narrower_m ?? 9) < 1.5);
-    // whether a source that also rates the sidewalks says more than "good" of one, or counted vehicles parked illegally there
-    const told = p => !!towns[p.settlement]?.state && ['left', 'right', 'narrower', 'wider'].some(d => ![undefined, null, 'good'].includes(p[`survey_sidewalk_${d}_condition`]) || p[`survey_illegal_parking_${d}`]);
+    // whether a source that also rates the sidewalks says more than "good" of one, counted vehicles parked illegally there, or found no proper ramps or guide path
+    const told = p => !!towns[p.settlement]?.state && ['left', 'right', 'narrower', 'wider'].some(d => ![undefined, null, 'good'].includes(p[`survey_sidewalk_${d}_condition`]) || p[`survey_illegal_parking_${d}`] || Fit.lacks(p, d));
     const poor = p => ['left', 'right'].some(d => p[`survey_sidewalk_${d}_condition`] === 'poor');
     const doubt = p => narrow(p) || (!!p.street_name && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && ((p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c)) || [p.survey_obstacles_left, p.survey_obstacles_right, p.survey_marks_left, p.survey_marks_right, p.survey_parked_on_sidewalk_left, p.survey_parked_on_sidewalk_right].some(o => o && o !== 'none') || ['left', 'right'].some(d => ['none', 'part'].includes(Fit.guide(p, d)) || Fit.cramped(p, d)) || poor(p) || told(p)));
     // whether today's width of the road and of both sidewalks is known

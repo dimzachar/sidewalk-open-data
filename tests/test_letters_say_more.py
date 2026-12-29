@@ -30,10 +30,10 @@ def within(place, line, lines):
     return min(line.distance(Point(p)) for p in at) if at else line.distance(Point(x0, y0))
 
 @pytest.mark.parametrize('kind', KINDS)
-@pytest.mark.parametrize('town, key, values, of', [('athens', 'guide', PATHS, lambda p: [said(p, d) for d in SIDES]), ('irakleio', 'state', STATES, states)])
+@pytest.mark.parametrize('town, key, values, of', [('athens', 'guide', PATHS, lambda p: [said(p, d) for d in SIDES]), ('irakleio', 'state', STATES, states), ('orestiada', 'state', STATES, states)])
 def test_the_metres_are_those_of_the_blocks_near_the_place(kind, town, key, values, of):
     """Counted again from the data for every street that is no divided road: there a block counts by the outer side of both carriageways. The edge of the 150 m is left some room."""
-    if not any(p['streets'] for p in read(kind, town)['places']): pytest.skip('no such place there')
+    if not (SITE / f'{kind}/{town}.json').exists() or not any(p['streets'] for p in read(kind, town)['places']): pytest.skip('no such place there')
     streets, seen, wrong = by_street(town), 0, []
     for place in read(kind, town)['places']:
         got = {i: n for i, *n in place.get(key, [])}
@@ -58,7 +58,7 @@ def test_only_these_towns_have_it_and_each_row_has_something_to_report():
             t = json.loads(f.read_text(encoding='utf8'))
             if not any(p['streets'] for p in t['places']): continue
             guide, state = ([p[k] for p in t['places'] if k in p] for k in ('guide', 'state'))
-            assert bool(guide) == ('guide' in t) == (f.stem == 'athens') and bool(state) == ('state' in t) == (f.stem == 'irakleio'), (kind, f.stem)
+            assert bool(guide) == ('guide' in t) == (f.stem == 'athens') and bool(state) == ('state' in t) == (f.stem in ('irakleio', 'orestiada')), (kind, f.stem)
             assert all(n[1] + n[2] for some in guide for n in some) and all(any(n[1:]) for some in state for n in some)
 
 def letters(visit, kind, town, x):

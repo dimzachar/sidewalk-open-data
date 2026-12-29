@@ -64,3 +64,8 @@ def test_a_copied_address_opens_the_same_neighbourhood(visit):
 def test_an_address_far_from_every_neighbourhood_opens_the_town_and_says_so(visit):
     page = visit(town='athens-2/area/37.5,23.1'); page.wait_for_function("t => document.getElementById('msg').textContent == t", arg=TEXT['hood.gone']['en'])
     assert page.get_attribute('#town', 'data-town') == 'athens' and page.locator('.at-place').count() == 0 and not page.problems
+
+@pytest.mark.parametrize('locale, says', [('en-GB', 'Athens, district 6'), ('el-GR', 'Αθήνα, 6η κοινότητα')])
+def test_a_result_in_athens_gives_the_number_of_its_district_and_not_its_neighbourhoods(visit, locale, says):
+    page = ready(visit(390, 844, locale=locale, town='')); look(page, 'Κυψέλη'); first = page.locator('#town-list li').first.inner_text(); assert first.endswith(says), first
+    look(page, 'Φωκίωνος Νέγρη'); assert page.locator('#town-list li').first.inner_text().endswith(says) and not page.problems

@@ -1,5 +1,11 @@
 {
   "state.trees": {"en": "trees: {n}", "el": "δέντρα: {n}"},
   "state.parked": {"en": "illegal parking on this side: {n}", "el": "παράνομη στάθμευση σε αυτή την πλευρά: {n}"},
+  "state.ramps_none": {"en": "no ramps", "el": "χωρίς ράμπες"},
+  "state.ramps_not_to_standard": {"en": "ramps not to standard", "el": "ράμπες με αποκλίσεις από τις προδιαγραφές"},
+  "state.ramps_present": {"en": "with ramps", "el": "με ράμπες"},
+  "state.ramps_to_standard": {"en": "ramps to standard", "el": "ράμπες σύμφωνες με τις προδιαγραφές"},
+  "state.path_none": {"en": "no guide path for blind people", "el": "χωρίς όδευση τυφλών"},
+  "state.path_present": {"en": "with a guide path for blind people", "el": "με όδευση τυφλών"},
   "state.once": {"en": "The vehicles were counted once. The plan does not say whether they stood on the sidewalk.", "el": "Τα οχήματα μετρήθηκαν μία φορά. Το σχέδιο δεν λέει αν βρίσκονταν πάνω στο πεζοδρόμιο."}
 }

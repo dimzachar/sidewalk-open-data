@@ -65,16 +65,22 @@ def test_irakleio_has_every_rating_and_names_no_side_that_the_plan_does_not():
         assert (r['subject'], r['extent'], r['date'], r['source']) == ('condition', 'side', '2019-12', 'irakleio-marks')
         assert bool(r['side_faces']) == (r['side'] in ('left', 'right')), r
 
+def test_orestiada_has_every_word_of_the_survey_that_is_on_a_side():
+    want = {(i, side, k): v for i, p in OWN['orestiada'].items() for side in ('left', 'right') for k in ('condition', 'ramps', 'guide_path') if (v := p[f'survey_sidewalk_{side}_{k}'])}
+    assert {(r['stretch_id'], r['side'], r['subject']): r['finding'] for r in ROWS['orestiada']} == want and len(ROWS['orestiada']) == len(want) > 800
+    for r in ROWS['orestiada']: assert (r['extent'], r['date'], r['source']) == ('side', '', 'orestiada-marks'), r      # the plan does not state the day
+    assert not any(r['subject'] == 'ramps' for t, rows in ROWS.items() if t != 'orestiada' for r in rows)
+
 def test_the_json_the_tables_and_the_index_say_the_same():
     for town, rows in ROWS.items():
         found, counted = Counter(), {}
         for s in read(V1 / f'towns/{town}.json')['stretches']:
             for side, on in s.get('marks', {}).items():
-                assert on and set(on) <= {'in_the_way', 'places', 'guide_path', 'condition', 'parked_on_sidewalk'}, s['id']
+                assert on and set(on) <= {'in_the_way', 'places', 'guide_path', 'condition', 'ramps', 'parked_on_sidewalk'}, s['id']
                 for x in on.get('places', [[k] for k in on.get('in_the_way', ())]): found[s['id'], side, 'in_the_way', x[0], *map(str, x[1:])] += 1
                 if 'places' in on: assert set(on['in_the_way']) == {x[0] for x in on['places']}, s['id']
                 if 'parked_on_sidewalk' in on: found[s['id'], side, 'parked_on_sidewalk', 'vehicles'] += 1; counted[s['id'], side] = on['parked_on_sidewalk']
-                for k in ('guide_path', 'condition'): found.update([(s['id'], side, k, on[k])] if k in on else [])
+                for k in ('guide_path', 'condition', 'ramps'): found.update([(s['id'], side, k, on[k])] if k in on else [])
         assert found == Counter((r['stretch_id'], r['side'], r['subject'], r['finding'], *([r['from_m']] if r['from_m'] else []), *([r['to_m']] if r['extent'] == 'length' else [])) for r in rows)
         assert counted == {(r['stretch_id'], r['side']): {'vehicles': int(r['vehicles']), 'count_id': r['count_id']} for r in rows if r['count_id']}
         for m in WITH[town]['marks']:

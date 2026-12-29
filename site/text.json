@@ -53,6 +53,9 @@
  "town.many": {
   "en": "{n} towns, zoom in: {names}",
   "el": "{n} πόλεις, μεγέθυνση: {names}"},
+ "town.district": {
+  "en": "district {n}",
+  "el": "{n}η κοινότητα"},
  "town.none": {
   "en": "No town, area, street, school or health service with that name is on the map.",
   "el": "Δεν υπάρχει πόλη, περιοχή, δρόμος, σχολείο ή υπηρεσία υγείας με αυτό το όνομα στον χάρτη."},

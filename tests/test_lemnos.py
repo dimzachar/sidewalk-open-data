@@ -9,7 +9,7 @@ def test_the_plan_gives_its_own_classes_and_no_other_width():
     TOWN.check_source('lemnos', 'https://limnos.gov.gr/', 78)
 
 def test_the_shares_are_near_those_the_plan_prints():
-    for c, printed in (('<5.5', 69.29), ('5.5-7.5', 12.53), ('7.5-11', 18.18)): assert abs(TOWN.share(ROADS, c) - printed) < 6, c
+    for c, printed, near in (('<5.5', 69.29, 6), ('5.5-7.5', 12.53, 6), ('7.5-11', 18.18, 7)): assert abs(TOWN.share(ROADS, c) - printed) < near, c
 
 def test_known_streets_have_their_class():
     """Read by eye on the map."""

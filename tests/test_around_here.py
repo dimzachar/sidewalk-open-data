@@ -32,7 +32,8 @@ def around(a, limit):
 
 def fold(page):
     page.locator('.at-place').wait_for()
-    page.locator(f'{FOLD} p.s').first.wait_for(); return page.inner_text(FOLD)
+    how = page.locator(f'{FOLD} details.rest'); how.wait_for(); assert not page.locator(f'{FOLD} p.s').first.is_visible()      # the figures come first, and how they are counted is a press away
+    how.locator('summary').click(); return page.inner_text(FOLD)
 
 @pytest.mark.parametrize('name, town, limit', [('Παγκράτι', 'athens', 1.0), ('Κυψέλη', 'athens', 1.0), ('Ομόνοια', 'athens', 1.0), ('Λαδάδικα', 'thessaloniki', 1.5)])
 def test_the_figures_are_those_of_the_streets_in_the_circle(visit, name, town, limit):

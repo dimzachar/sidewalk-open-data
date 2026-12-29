@@ -66,6 +66,7 @@ EACH = [([c.format(side) for c in columns], side, *x) for columns, x in WIDTHS.i
 
 # what a source marks on each sidewalk beside its width: the subject, and its column. {} is left or right
 MARKS = {'survey_obstacles_{}': 'in_the_way', 'survey_marks_{}': 'in_the_way', 'survey_guide_path_{}': 'guide_path', 'survey_sidewalk_{}_condition': 'condition',
+         'survey_sidewalk_{}_guide_path': 'guide_path', 'survey_sidewalk_{}_ramps': 'ramps',      # said of a whole sidewalk between two cross streets
          'survey_trees_{}': 'trees', 'survey_illegal_parking_{}': 'illegal_parking',
          'survey_parked_on_sidewalk_{}': 'parked_on_sidewalk'}      # a count of the whole side of a block, which survey_parked_block_{} names, so it stands on every stretch along it
 MARK_COLUMNS = {c.format(side): subject for c, subject in MARKS.items() for side in (*SIDES, 'narrower', 'wider')}
@@ -75,7 +76,8 @@ FINDINGS = {
                    'utility_boxes': 'utility_boxes', 'stalls': 'shop_stands', 'stops': 'transport_stops', 'kiosks': 'kiosks', 'tables': 'cafe_tables', 'benches': 'benches',
                    'obstacle': 'obstacle', 'steps': 'steps', 'raised': 'raised_edge', 'kiosk': 'kiosks',
                    'problem': 'problem_sidewalk', 'rough': 'hard_to_walk', 'bad': 'bad_condition', 'taken': 'occupied', 'broken_off': 'interrupted', 'missing': 'no_sidewalk'},
-    'guide_path': {v: v for v in ('whole', 'part', 'none')},
+    'guide_path': {v: v for v in ('whole', 'part', 'present', 'none')},
+    'ramps': {v: v for v in ('none', 'not_to_standard', 'present', 'to_standard')},
     'condition': {**{v: v for v in ('poor', 'fair', 'good', 'works', 'worn')}, 'good_obstacles': 'good_with_obstacles'},
 }
 
@@ -130,7 +132,7 @@ def widths(p, sources, public, greek):
     return out
 
 def marks(p, subjects):
-    """What is marked on each side: {side: {"in_the_way": kinds, "places": [[kind, metre]] or [[kind, from, to]], "guide_path": word, "condition": word, "parked_on_sidewalk": {"vehicles": number, "count_id": the same for every stretch that shares the count}}}. A side or subject about which the source says nothing is left out. Where the source does not say which sidewalk is on which side, the sides are "narrower" and "wider"."""
+    """What is marked on each side: {side: {"in_the_way": kinds, "places": [[kind, metre]] or [[kind, from, to]], "guide_path": word, "condition": word, "ramps": word, "parked_on_sidewalk": {"vehicles": number, "count_id": the same for every stretch that shares the count}}}. A side or subject about which the source says nothing is left out. Where the source does not say which sidewalk is on which side, the sides are "narrower" and "wider"."""
     out = {}
     for side in (*SIDES, 'narrower', 'wider'):
         on = {}
@@ -153,7 +155,7 @@ def mark_rows(s, about):
         for kind, a, *b in on.get('places', ()):
             b = b[0] if b else a; yield row('in_the_way', kind, 'place' if a == b else 'length', from_m=a, to_m=b, **dict(zip(('lat', 'lon'), middle(s['line'], (a + b) / 2 / s['length_m']))))
         if 'places' not in on: yield from (row('in_the_way', kind) for kind in on.get('in_the_way', ()))
-        for subject in ('guide_path', 'condition'):
+        for subject in ('guide_path', 'condition', 'ramps'):
             if subject in on: yield row(subject, on[subject])
         if 'parked_on_sidewalk' in on: yield row('parked_on_sidewalk', 'vehicles', **on['parked_on_sidewalk'])
 

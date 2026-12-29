@@ -35,7 +35,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - state "planned" is a plan, and kind "estimated" is an estimate. Neither is the street today.
 - No source measures clear passage, so never say that a street is accessible or meets the 1.50 m rule. A sidewalk narrower than 1.5 m in total cannot meet it.
 - part "sidewalk_at_obstacles" is the width left beside single obstacles. Under 1.5 m shows a problem, more proves nothing. 0 means that at one point an obstacle takes up the whole width of the sidewalk, or that it stops there. Never report the street as one without a sidewalk.
-- marks is what a source recorded on a sidewalk beside its width: what is in the way, the guide path for blind people, its condition, vehicles parked on it. Few towns have it. about_marks gives its date, source and limits: pass them on. A side without marks is unknown, never free.
+- marks is what a source recorded on a sidewalk beside its width: what is in the way, the guide path for blind people, its condition, its ramps, vehicles parked on it. Few towns have it. about_marks gives its date, source and limits: pass them on. A side without marks is unknown, never free.
 - ramps_and_crossings has only what a source drew. Where it has none, that is unknown and not a missing ramp. A ramp never shows that a street is accessible.
 - narrowest_streets ranks the streets of one town by one kind of width. Never merge its lists, and never compare places between towns: their classes differ.
 - worst_streets and bad_streets_near_place count recorded widths of today only, never planned ones, and say the same as the pages they link to. Give their limits and links too. A street, place or town that they do not have is not known to be good.
@@ -99,7 +99,7 @@ const MARKS =
 	"in_the_way lists what hinders a wheelchair or a person walking. No width left there is recorded. " +
 	'extent "side": at one point or more of that side of the block, and nobody recorded where. "none" means that every kind was looked for and none was marked. ' +
 	'extent "place" or "length": places has [kind, metre] or [kind, from, to], in metres along the line of the stretch from its first point, which line_starts gives where the line itself is not shown. ' +
-	"guide_path is the special tiles for blind people along the whole side, a part of it, or none. condition is the source's own rating, in its own words, so do not compare towns. Sides called narrower and wider are the two sidewalks of a street whose source does not say which is on which side. A date of null means that the source gives none. " +
+	"guide_path is the special tiles for blind people along the whole side, a part of it, or none; the word present (Orestiada) means that they are there, and the source does not say along how much. ramps (Orestiada) is what the survey says of the ramps of a whole sidewalk: none, not_to_standard, present (standard not stated) or to_standard, without where they are. condition is the source's own rating, in its own words, so do not compare towns. Sides called narrower and wider are the two sidewalks of a street whose source does not say which is on which side. A date of null means that the source gives none. " +
 	"parked_on_sidewalk is how many vehicles stood illegally on the sidewalk of a whole side of a block when the source counted them, not how many stand there now. Every stretch along that side repeats the count with the same count_id: never add it up twice. counted_here has the sum for the stretches shown, each count once.";
 
 /** The vehicles on the sidewalks of these stretches, each count once. */
@@ -169,7 +169,7 @@ const certainlyUnder = (stretch: Stretch, metres: number) =>
 
 const ON_A_SIDE = {
 	"something in the way": ({ in_the_way }: Marks) => in_the_way !== undefined && !in_the_way.includes("none"),
-	"guide path": ({ guide_path }: Marks) => guide_path === "whole" || guide_path === "part",
+	"guide path": ({ guide_path }: Marks) => guide_path === "whole" || guide_path === "part" || guide_path === "present",
 	"poor condition": ({ condition }: Marks) => condition === "poor" || condition === "worn",
 	"vehicles on the sidewalk": ({ parked_on_sidewalk }: Marks) => parked_on_sidewalk !== undefined,
 };
@@ -340,7 +340,7 @@ function buildServer(): McpServer {
 			title: "Streets around a point",
 			description:
 				"Road and sidewalk widths of the street stretches within a radius of a point, nearest first, with the total length by kind of sidewalk. " +
-				"In Athens and Chania also what is in the way on each sidewalk, in Athens the guide path for blind people, in Athens and Irakleio (Attica) the condition, and in Chania the vehicles parked illegally on the sidewalk in 2019. " +
+				"In Athens and Chania also what is in the way on each sidewalk, in Athens and Orestiada the guide path for blind people, in Athens, Irakleio (Attica) and Orestiada the condition, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on the sidewalk in 2019. " +
 				"Use it for questions such as which streets near a school have no sidewalk. The totals count the whole area, not only this page.",
 			inputSchema: z.object({
 				...point,
@@ -359,7 +359,7 @@ function buildServer(): McpServer {
 					.enum(["something in the way", "guide path", "poor condition", "vehicles on the sidewalk"])
 					.optional()
 					.describe(
-						'Only stretches where a source marks this on at least one side. "poor condition" is what a source rates poor (Athens) or worn (Irakleio in Attica). Vehicles were counted in Chania only, in 2019. Few towns have marks: see list_towns',
+						'Only stretches where a source marks this on at least one side. "poor condition" is what a source rates poor (Athens, Orestiada) or worn (Irakleio in Attica). Vehicles were counted in Chania only, in 2019. Few towns have marks: see list_towns',
 					),
 				...paging,
 			}),
