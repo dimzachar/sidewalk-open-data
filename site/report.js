@@ -6,13 +6,14 @@
    - A section that the town has no data for is left out. A town with planned widths only gets its plan, called that, and never a list of what to fix.
    - Under the streets to look at first it says for how many metres their sidewalks are rated poor (poor), and how many ramps are missing, in poor condition or rated not adequate there (ramps), for all of them together.
    - What the municipality's own plan finds about its sidewalks stands under the headline, with its page and why the two figures differ (finding in data/towns/<town>.json).
+   - Where the survey looked for the guide path for blind people, one line of the main figures says on how much of the wide sidewalks there is none (guide).
    - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
    - Everything is black, white and grey, and is also said in words, because most councils print without colour.
    - The QR code leads to the site's address in data/site.json, not to the one in the address bar, because paper stays. */
 const Report = (() => {
   const TOP = 10; // streets, and the rows of the other lists, so that a big town also fits on four pages. Athens has long rows, and so fewer of them where the presses and the question for the council are both there (t.full)
   const city = t => t.on.parts && !t.part, tight = t => t.on.parts && t.full;
-  const firsts = t => (tight(t) ? 7 : TOP), gapsShown = t => (tight(t) ? 3 : 6), places = t => (city(t) || tight(t) ? 2 : 5), unknowns = t => (city(t) || t.full ? 2 : 4);
+  const firsts = t => (tight(t) ? 7 : TOP), gapsShown = t => (tight(t) ? 3 : 6), places = t => (city(t) || tight(t) ? 2 : 5), unknowns = t => (city(t) || t.full ? 2 : t.on.parts ? 3 : 4);
   const WIDE = 178, LEAST = 80, MOST = [84, 110], DOTS = 12; // the map: millimetres, lower where more figures stand under it, and dots to a millimetre, which is 300 to an inch
   const INK = { bad: ['#000', 1.05], mid: ['#555', .6], ok: ['#8c8c8c', .42], unknown: ['#b4b4b4', .22] }; // grey and millimetres
   const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
@@ -147,6 +148,13 @@ const Report = (() => {
     } catch { return ''; }
   }
 
+  /** On how much of the sidewalks over 2 m wide the survey found no guide path for blind people, in the open district or the whole town: one line of the main figures. The streets of the lists have no wide side, so nothing
+      about it can stand there. Fit.guide decides when a missing one is said, as on the card and in the letters. guides_on_wide() in scripts/in_the_way.py counts the same for the question. */
+  function guide({ T, num, rows }) {
+    const sides = rows.flatMap(p => ['left', 'right'].filter(d => p[`survey_sidewalk_${d}_class_m`] === '>2.0' && Fit.guide(p, d)).map(d => [p, d])), km = some => num(some.reduce((m, [p]) => m + p.length_m, 0) / 1000, 1), none = sides.filter(x => Fit.guide(...x) === 'none');
+    return none.length ? `<li class="guide"><b>${T('council.guide', { n: km(none), all: km(sides) })}</b><br><span class="s">${T('council.guide_basis')}</span></li>` : '';
+  }
+
   /** The vehicles that the source counted illegally on the sidewalks, all of them, and the streets with the most: the streets of the table above can have none. A count is of the whole side of a block, which can be
       drawn as several stretches, so it counts once. */
   function parked({ T, area, spell, rows }) {
@@ -230,6 +238,7 @@ const Report = (() => {
     // the headline is the first figure, so its sentence is not repeated in the list. Its basis is
     const list = document.createElement('div'); list.innerHTML = words?.figures || ''; const lead = list.querySelector('li'); let basis = [say.figure, say.share].filter(Boolean).join(' ');
     if (lead && !crete && lead.querySelector('b').textContent.startsWith(headline)) { basis = (t.sees('obstacles') ? basis + ' ' : '') + lead.querySelector('.s').innerHTML; lead.remove(); }
+    list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t));
     const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
       ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}

@@ -59,6 +59,11 @@ def guides(data, page, t):
     said = json.loads(subprocess.run(['node', '-e', GUIDE, os.path.abspath(f'{page}/fit.js')], input=json.dumps(rows), capture_output=True, text=True, check=True).stdout)
     return {(p['id'], side): (p['length_m'], v) for p, both in zip(rows, said, strict=True) for side, v in zip(SIDES, both) if v}
 
+def guides_on_wide(data, page, t):
+    """[metres without a guide path, all metres where the survey looked for one] on the sidewalks over 2 m wide of the whole town, each side by itself, or nothing where none is missing. guide() in site/report.js counts the same."""
+    found = guides(data, page, t); wide = [(p['id'], side) for p in stretches(data, t) for side in SIDES if p.get(f'survey_sidewalk_{side}_class_m') == '>2.0']; n = metres(found, wide, ('none', 'part', 'whole'))
+    return [n[0], sum(n)] if n[0] else []
+
 def conditions(data, t):
     """The same with the condition of each sidewalk. Where the source does not say which side is which, the narrower one stands under 'left' and the wider under 'right': only their sum is ever said."""
     if not t['map'].get('state'): return {}
