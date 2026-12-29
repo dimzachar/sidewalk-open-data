@@ -9,6 +9,7 @@
 
 - **Test maps** are drawn on the same streets with made-up classes, stored with the same loss of quality, and read back. They are cleaner than the real maps, so take the figure as a best case.
 - Sidewalks were measured only on chosen streets. The other streets on the road map have no sidewalk class.
+- **The sidewalk map compared by eye**, 29 December 2026: all 173 published stretches were looked at beside their class. 2 sides (38 m) had the colour of another street and were taken out, in `UNCLEAR` in `scripts/build_picture_towns.py`.
 - The road classes are `<5.5`, `5.5-7.5`, `7.5-11` and `>11`. The plan's table 9 gives 12.24%, 51.51%, 30.99% and 5.25% of 42.1 km. The lengths read here give 13.1%, 50.8%, 25.0% and 11.1%. The plan does not say how it counted avenues with a line for each direction, and 16% of the test maps could not be read, so the shares need not agree better than that.
 - Where an island divides the road, the plan measured each direction by itself.
 - The sidewalk classes are those of the legend: `none`, `<1.0` (printed "0.1-1.0"), `1.0-1.5`, `1.6-2.0` and `>2.0`. The text of the plan speaks of a class of 1.5 to 2.1 m instead.
