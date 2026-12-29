@@ -129,6 +129,7 @@
   "Florina charging point plan": "https://cityoflorina.gr/wp-content/uploads/2021/10/SFIO_FLORINA_PARADOTEO-P1_A-.pdf"
  },
  "letter": {"email": "gram@cityoflorina.gr", "page": "https://cityoflorina.gr/", "seen": "2026-12-27"},
+ "finding_about": {"plan": {"en": "Charging point plan (ΣΦΗΟ), deliverable Π.1.α", "el": "Σχέδιο Φόρτισης Ηλεκτρικών Οχημάτων, παραδοτέο Π.1.α"}, "page": "49", "published": "2021-09", "published_from": "plan", "counts": {"en": "The streets in the centre, by the total width of their sidewalks with whatever stands on them. A sentence of the plan, without a figure.", "el": "Οι δρόμοι στο κέντρο, με το μεικτό πλάτος των πεζοδρομίων τους μαζί με ό,τι βρίσκεται πάνω τους. Διατύπωση του σχεδίου, χωρίς αριθμό."}},
  "finding": {
   "en": "The municipality’s own charging point plan (September 2021, page 49) says that most streets in the centre have sidewalks under 1.5 m in total width, which makes it hard for pedestrians to pass.",
   "el": "Το Σχέδιο Φόρτισης Ηλεκτρικών Οχημάτων του ίδιου του δήμου (Σεπτέμβριος 2021, σελίδα 49) λέει ότι οι περισσότεροι δρόμοι στο κέντρο έχουν πεζοδρόμια με μεικτό πλάτος κάτω από 1,5 μ., που δυσκολεύει τη διέλευση των πεζών.",

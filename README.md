@@ -134,7 +134,8 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 
 | Address | What it is |
 |---|---|
-| `/data/v1/greece-street-widths.zip` | Everything: `widths.csv`, `stretches.csv`, `marks.csv`, `features.csv`, the street lines and the description |
+| `/data/v1/greece-street-widths.zip` | Everything: `widths.csv`, `stretches.csv`, `marks.csv`, `features.csv`, `findings.csv`, the street lines and the description |
+| `/data/v1/findings.csv` | What the municipalities' own plans say about their sidewalks, with the page, the date and what each figure counts ([docs/findings.md](docs/findings.md)). Also `own_finding` of a town in the index |
 | `/data/v1/index.json` | Towns with their terms, sources, columns and all addresses |
 | `/data/v1/towns/<town>.json`, `-widths.csv`, `-stretches.csv`, `-marks.csv` | One town. `-marks.csv` only where a source marks something beside the widths |
 | `/data/v1/towns/<town>.xlsx` | The same tables of one town for Excel (`scripts/spreadsheet.py`), because a Greek Excel opens a CSV wrongly. The first sheet has the terms, the sources and what each column means |

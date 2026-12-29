@@ -115,5 +115,20 @@
  "open.sheet.source": {"en": "Which source, by its name further up on this sheet.", "el": "Ποια πηγή, με το όνομα που έχει πιο πάνω σε αυτό το φύλλο."},
  "open.sheet.lat": {"en": "Latitude of the middle of the stretch. In the sheet “marks”, of the place itself where it is known, along the line of the street. In the sheet “features”, of the middle of the thing itself.", "el": "Γεωγραφικό πλάτος του μέσου του τμήματος. Στο φύλλο «marks», του ίδιου του σημείου όπου είναι γνωστό, πάνω στη γραμμή του δρόμου. Στο φύλλο «features», του μέσου του ίδιου του στοιχείου."},
  "open.sheet.road.unknown": {"en": "No source gives a measured width of the road. The sheet “widths” can still have an estimate or a volunteer’s figure.", "el": "Καμία πηγή δεν δίνει μετρημένο πλάτος για το οδόστρωμα. Το φύλλο «widths» μπορεί να έχει μια εκτίμηση ή τιμή από εθελοντή."},
- "open.sheet.planned.unknown": {"en": "No planned width is known here.", "el": "Δεν είναι γνωστό κάποιο προβλεπόμενο πλάτος εδώ."}
+ "open.sheet.planned.unknown": {"en": "No planned width is known here.", "el": "Δεν είναι γνωστό κάποιο προβλεπόμενο πλάτος εδώ."},
+ "open.town.finding": {"en": "The municipality itself says:", "el": "Ο ίδιος ο δήμος λέει:"},
+ "open.town.finding_counts": {"en": "What it counts:", "el": "Τι μετρά:"},
+ "open.findings": {"en": "Table of what the municipalities’ own plans say: findings.csv", "el": "Πίνακας με όσα λένε τα σχέδια των ίδιων των δήμων: findings.csv"},
+ "open.findings.lead": {"en": "One row for each town whose own plan says something about its sidewalks as a whole. It is what the municipality says, not a figure of this dataset, and the two can differ because they count different things. Cite it with its plan and page. Each plan counts in its own way, so do not compare towns. The plan of Lamia has such a finding too, and it is not here because its terms allow non-commercial use only.", "el": "Μία γραμμή για κάθε πόλη που το δικό της σχέδιο λέει κάτι για το σύνολο των πεζοδρομίων της. Είναι όσα λέει ο δήμος, όχι στοιχείο αυτού του συνόλου, και τα δύο μπορεί να διαφέρουν γιατί μετρούν διαφορετικά πράγματα. Να αναφέρετε το σχέδιο και τη σελίδα του. Κάθε σχέδιο μετρά με τον δικό του τρόπο, γι’ αυτό μη συγκρίνετε πόλεις. Και το σχέδιο της Λαμίας έχει τέτοιο εύρημα, που δεν είναι εδώ γιατί οι όροι του επιτρέπουν μόνο μη εμπορική χρήση."},
+ "open.api.findings": {"en": "What the municipalities’ own plans say, one row for each town. The same is under own_finding of a town in index.json.", "el": "Όσα λένε τα σχέδια των ίδιων των δήμων, μία γραμμή για κάθε πόλη. Τα ίδια είναι στο own_finding κάθε πόλης στο index.json."},
+ "open.field.statement": {"en": "What the municipality’s own plan says about its sidewalks, in one English sentence that names the plan and the page. Not a quotation word for word.", "el": "Τι λέει το σχέδιο του ίδιου του δήμου για τα πεζοδρόμιά του, σε μία πρόταση στα αγγλικά που ονομάζει το σχέδιο και τη σελίδα. Όχι κατά λέξη παράθεση."},
+ "open.field.statement_el": {"en": "The same in Greek.", "el": "Το ίδιο στα ελληνικά."},
+ "open.field.counts": {"en": "What the figure or sentence is about: which sidewalks or streets, and by what limit.", "el": "Σε τι αναφέρεται ο αριθμός ή η πρόταση: ποια πεζοδρόμια ή ποιοι δρόμοι, και με ποιο όριο."},
+ "open.field.counts_el": {"en": "The same in Greek.", "el": "Το ίδιο στα ελληνικά."},
+ "open.field.plan": {"en": "The name of the plan and its part.", "el": "Το όνομα του σχεδίου και το μέρος του."},
+ "open.field.plan_el": {"en": "The same in Greek.", "el": "Το ίδιο στα ελληνικά."},
+ "open.field.page": {"en": "The page printed in the plan, or “of the file” where the plan prints none.", "el": "Η σελίδα που γράφει το σχέδιο, ή «of the file» (του αρχείου) όπου δεν γράφει καμία."},
+ "open.field.published": {"en": "The year or month of the plan.", "el": "Το έτος ή ο μήνας του σχεδίου."},
+ "open.field.published_from": {"en": "Where that date is from: plan, printed in the plan, or file, the date of its file because the plan prints none for this part.", "el": "Από πού είναι αυτή η ημερομηνία: plan, γραμμένη στο σχέδιο, ή file, η ημερομηνία του αρχείου του, γιατί το σχέδιο δεν γράφει καμία για αυτό το μέρος."},
+ "open.field.url": {"en": "The plan, at that page where the address allows it.", "el": "Το σχέδιο, σε αυτή τη σελίδα όπου το επιτρέπει η διεύθυνση."}
 }

@@ -96,6 +96,16 @@ export interface Town {
 		source: string;
 	}>;
 	features?: Array<{ feature: Feature["feature"]; count: number; date_from: string | null; date_to: string | null; source: string }>;
+	/** What the municipality's own plan says about its sidewalks, and what that counts. Not a figure of this dataset. */
+	own_finding?: {
+		statement: Text;
+		plan: Text;
+		page: string;
+		published: string;
+		published_from: "plan" | "file";
+		counts: Text;
+		url: string;
+	};
 	licence: string | null;
 	commercial_use: Allowed;
 	changes_allowed: Allowed;
