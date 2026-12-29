@@ -205,7 +205,7 @@ It is in `data/site.json`, and every script reads it from there. To move the sit
 
 ## For search engines
 
-`scripts/for_engines.py` finishes every page that holds both languages. A search engine reads such a page in English, so it also gets a Greek edition, `/el/<page>`, made from the finished file. The map itself is `/` and `/el`. A new page needs nothing.
+`scripts/for_engines.py` finishes every page that holds both languages. A search engine reads such a page in English, so it also gets a Greek edition, `/el/<page>`, made from the finished file. The map itself is `/` and `/el`. The page with both languages gets the choice between them in its head, so that nobody sees the other one first on a slow connection. A new page needs nothing.
 
 - Every page names its own address and its other language. `scripts/build_sitemap.py` lists every page in `/sitemap.xml`, which `/robots.txt` names. It is the last step of `npm run site`, so a new page is in it by itself.
 - The pages of `/streets` are those that a search for a town or a street should find. Their titles say what the town has, so a town with planned widths only is never called one with sidewalk widths. The words are in `site/text/search.json`.

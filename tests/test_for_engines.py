@@ -106,3 +106,18 @@ def test_a_greek_edition_works_on_a_phone_and_leads_to_the_english_page(visit, n
     page = visit(390, 844, locale='en-US'); page.goto(f'{page.site}el/{name}'); h1 = page.locator('main h1')
     assert page.title() == h1.inner_text() and greek(h1.inner_text()) and page.evaluate('document.documentElement.scrollWidth') <= 390
     page.click('#lang'); page.wait_for_url(page.site + name); page.wait_for_function("document.querySelector('main:not([hidden])').lang === 'en'"); assert not page.problems
+
+EITHER = sorted(str(f.relative_to(SITE))[:-5] for f in [*SITE.glob('*.html'), *SITE.glob('worst/*.html')] if f.read_text(encoding='utf8').count('<main lang=') == 2)
+
+def test_no_page_with_both_languages_is_left_out(): assert {*BOTH, '404', 'school', 'hospital', 'stop'} <= set(EITHER)
+
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+def test_a_page_is_in_the_language_of_the_visitor_before_its_end_has_come(visit, locale):
+    """With a slow connection the end of a page, where its script stands, comes long after the start. Here it never comes."""
+    page = visit(390, 844, locale=locale, town=''); lang = locale[:2]; halves = []
+    page.route('**/half/**', lambda r: r.fulfill(body=halves[-1], content_type='text/html; charset=utf-8'))
+    for name in EITHER:
+        whole = (SITE / f'{name}.html').read_text(encoding='utf8'); halves.append(whole[:whole.index('</main>', whole.rindex('<main lang='))]); assert "getElementById('lang')" not in halves[-1], name
+        page.goto(f'{page.site}half/{name}'); seen = page.evaluate("[...document.querySelectorAll('main')].filter(m => m.checkVisibility()).map(m => m.lang)")
+        assert seen == [lang] and page.get_attribute('html', 'lang') == lang and page.title() == page.locator('main:visible h1').inner_text(), (name, seen)
+    page.evaluate("l => localStorage.setItem('lang', l)", 'en' if lang == 'el' else 'el'); page.reload(); assert page.locator('main:visible').get_attribute('lang') != lang and not page.problems      # what the visitor chose goes first
