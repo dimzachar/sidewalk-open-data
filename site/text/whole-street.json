@@ -8,6 +8,7 @@
   "whole-street.unnamed": {"en": "This stretch has no name in the data, so the rest of its street cannot be found.", "el": "Αυτό το τμήμα δεν έχει όνομα στα δεδομένα, οπότε δεν μπορεί να βρεθεί ο υπόλοιπος δρόμος."},
   "whole-street.west": {"en": "All {n} m of this street on the map, in order from its west end.", "el": "Και τα {n} μ. αυτού του δρόμου στον χάρτη, με τη σειρά από το δυτικό άκρο του."},
   "whole-street.north": {"en": "All {n} m of this street on the map, in order from its north end.", "el": "Και τα {n} μ. αυτού του δρόμου στον χάρτη, με τη σειρά από το βόρειο άκρο του."},
+  "whole-street.on_foot": {"en": "{n} m of it are a pedestrian street or steps.", "el": "Τα {n} μ. είναι πεζόδρομος ή σκάλες."},
   "whole-street.least": {"en": "Narrowest: <b>{w}</b>, on at least one side for {n} m.", "el": "Στενότερο σημείο: <b>{w}</b>, σε τουλάχιστον μία πλευρά για {n} μ."},
   "whole-street.same": {"en": "Wherever it was read, it has the same width class: <b>{w}</b>.", "el": "Όπου διαβάστηκε, έχει την ίδια κατηγορία πλάτους: <b>{w}</b>."},
   "whole-street.nothing": {"en": "The source gives no sidewalk width for any part of it.", "el": "Η πηγή δεν δίνει πλάτος πεζοδρομίου για κανένα τμήμα του."},

@@ -2,7 +2,7 @@
 
 The build writes <file>-city-streets.json, and the page fetches it when a visitor looks up a street by its name there. It has every street name that is in more than one district:
 
-{name: [[metres, narrowest known class or null, 1 when there are other classes too, metres with the narrowest, metres with an unread side, the districts that have the narrowest, one id for each piece of the street in a district], ...]}
+{name: [[metres, narrowest known class or null, 1 when there are other classes too, metres with the narrowest, metres with an unread side, the districts that have the narrowest, one id for each piece of the street in a district, metres for pedestrians only], ...]}
 
 There is a row for each street with the name. The rules are those of site/features/whole-street.js: stretches at most 300 m apart are one street, unknown is never narrow, and the side of a
 divided road that faces the other carriageway is neither missing nor unread. tests/test_whole_street.py compares the file with what the page works out from all districts.
@@ -36,16 +36,16 @@ def build(features):
         if len({p['district'] for p, _ in on}) < 2: continue
         k = math.cos(math.radians(on[0][1][0][1])) * 111320; flat = [LineString([(x * k, y * 110950) for x, y in line]) for _, line in on]; out[name] = []
         for street in pieces(range(len(on)), flat):
-            said = []
+            said, foot = [], 0
             for i in street:
                 p, line = on[i]; others = [on[j][1] for j in street if j != i]
-                if p['survey_pedestrian_street'] or p['survey_steps'] or p['road_class'] in ('pedestrian', 'steps'): said.append((p, [])); continue
+                if p['survey_pedestrian_street'] or p['survey_steps'] or p['road_class'] in ('pedestrian', 'steps'): said.append((p, [])); foot += p['length_m']; continue
                 sides = [(s, p[f'survey_sidewalk_{s}_class_m'] or None) for s in SIDES]
                 said.append((p, [c for s, c in sides if not (c in (None, 'none') and divided(line, s, others))]))
             read = sorted({c for _, v in said for c in v if c}, key=least); low = read[0] if read else None
             metres = lambda which: round(sum(p['length_m'] for p, v in said if which(v)))
             ids = [on[min(piece)][0]['id'] for d in sorted({on[i][0]['district'] for i in street}) for piece in pieces([i for i in street if on[i][0]['district'] == d], flat)]
-            out[name].append([metres(lambda v: True), low, int(len(read) > 1), metres(lambda v: low and low in v), metres(lambda v: None in v), sorted({p['district'] for p, v in said if low and low in v}), ids])
+            out[name].append([metres(lambda v: True), low, int(len(read) > 1), metres(lambda v: low and low in v), metres(lambda v: None in v), sorted({p['district'] for p, v in said if low and low in v}), ids, round(foot)])
     return out
 
 def road_middle(features):

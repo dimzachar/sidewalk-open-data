@@ -105,12 +105,13 @@ export function whole(p, rows, { sides, onFoot }, tell) {
 export const classes = part => part.pair || (part.sides || []).filter(([, c, mid]) => c && !mid).map(([, c]) => c);
 export const unread = part => (part.sides || []).some(([, c, mid]) => !c && !mid);
 
-/** What the parts of a street say together: its metres, its narrowest known class, whether there are others, the metres with it and with an unread side. */
+/** What the parts of a street say together: its metres, its narrowest known class, whether there are others, the metres with it, with an unread side and for pedestrians only. */
 function sum(parts) {
   const read = [...new Set(parts.flatMap(classes))].sort((a, b) => least(a) - least(b)), low = read[0] ?? null;
-  return { m: metres(parts), low, more: read.length > 1, thin: metres(parts.filter(o => classes(o).includes(low))), missing: metres(parts.filter(unread)) };
+  return { m: metres(parts), low, more: read.length > 1, thin: metres(parts.filter(o => classes(o).includes(low))), missing: metres(parts.filter(unread)), foot: metres(parts.filter(o => o.foot)) };
 }
-const about = ({ low, more, thin, missing }, { T, nice }) => [
+const about = ({ low, more, thin, missing, foot }, { T, nice }) => [
+  foot && T('whole-street.on_foot', { n: Math.round(foot) }),
   !low ? T('whole-street.nothing') : more ? T('whole-street.least', { w: nice(low), n: Math.round(thin) }) : T('whole-street.same', { w: nice(low) }),
   missing && T('whole-street.missing', { n: Math.round(missing) })].filter(Boolean).join(' ');
 
@@ -131,8 +132,8 @@ export function longest(all, rows, tools) {
     same: the fold-out would say the same, so it leaves that out. null when there is nothing to add to the card of one stretch: a single stretch, a pedestrian street, or no known sidewalk. */
 export function named(all, rows, tools, city) {
   const { T } = tools, { parts, elsewhere } = longest(all, rows, tools), on = parts.flatMap(o => o.on), here = sum(parts), ids = new Set(on.map(s => s.p.id));
-  const row = city?.find(r => r[6].some(id => ids.has(id))), [m, low, more, thin, missing, where, pieces] = row || [];
-  const street = row ? { m, low, more, thin, missing } : here;
+  const row = city?.find(r => r[6].some(id => ids.has(id))), [m, low, more, thin, missing, where, pieces, foot] = row || [];
+  const street = row ? { m, low, more, thin, missing, foot } : here;
   if (!street.low || (on.length < 2 && !(pieces?.length > 1))) return null;
   const p = (here.low ? parts.filter(o => classes(o).includes(here.low)) : parts).flatMap(o => o.on).reduce((a, s) => (s.m > a.m ? s : a)).p, others = city?.length ? city.length > 1 : elsewhere;
   const says = (part, o) => [`<b>${T(part && !city ? 'whole-street.named_district' : 'whole-street.named', { n: Math.round(street.m) })}</b>`, about(street, tools),
