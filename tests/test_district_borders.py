@@ -3,6 +3,8 @@ The letter about such a street is tested in test_ramps_in_letters.py."""
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from conftest import details
+from find_work import divided
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -27,3 +29,16 @@ def test_the_card_and_the_map_show_the_crossings_and_ramps_that_the_next_distric
     for d in range(-24, 25, 4):
         for at in ((x + d, y), (x, y + d)): page.mouse.move(*at); page.wait_for_timeout(30); tips.update(tip.all_inner_texts())
     assert tips & set(told.all_inner_texts()) and not page.problems
+
+def test_the_middle_of_a_road_between_two_districts_is_no_unread_sidewalk(visit):
+    """Each carriageway of such an avenue is in another district: 190 stretches called the middle of the road a sidewalk that was not measured."""
+    foot = lambda p: p['survey_pedestrian_street'] or p['survey_steps'] or p['road_class'] in ('pedestrian', 'steps'); by = defaultdict(list)
+    for x in STREETS:
+        if x['properties']['street_name'] and not foot(x['properties']): by[x['properties']['street_name']].append(x)
+    line = lambda x: x['geometry']['coordinates']
+    def between(x, side):
+        p = x['properties']; here, away = ([line(y) for y in by[p['street_name']] if y is not x and (y['properties']['district'] == p['district']) == same] for same in (True, False))
+        return not p[f'survey_sidewalk_{side}_class_m'] and divided(line(x), side, away) and not divided(line(x), side, here)
+    x, side = next((x, s) for on in by.values() for x in on for s in ('left', 'right') if between(x, s) and x['properties']['length_m'] > 60); p = x['properties']; (a, b), (c, d) = line(x)[0], line(x)[-1]
+    page = visit(town=f"athens-{p['district']}/{p['id']}/{(b + d) / 2:.5f},{(a + c) / 2:.5f}"); ready(page); page.locator('#card h3').wait_for(); details(page); page.click('#feature-street-whole-street > summary')
+    row = page.locator('#feature-street-whole-street .rk[aria-current=true]'); row.wait_for(); assert 'middle of the divided road' in row.inner_text() and not page.problems

@@ -56,15 +56,15 @@ def divided(line, side, others):
 def half_read(rows):
     """Metres by street where one side is known and the other was not read, as the list "Not measured yet" on the page counts them. It asks only
     whether something is known, never how wide: towns have different classes (Athens: under 1 m, 1 to 2 m, over 2 m), so no limit fits them all.
-    Pedestrian streets have no sides to read. The key is the district, where a town has them, and the street."""
-    streets, out = defaultdict(list), {}
+    Pedestrian streets have no sides to read. The key is the district, where a town has them, and the street. The other carriageway may be in the next district."""
+    streets, everywhere, out = defaultdict(list), defaultdict(list), {}
     for r in rows:
-        if r.get('street_name') and not pedestrian(r): streets[r.get('district'), r['street_name']].append(r)
+        if r.get('street_name') and not pedestrian(r): streets[r.get('district'), r['street_name']].append(r); everywhere[r['street_name']].append(r)
     for key, street in streets.items():
         m = 0
         for r in street:
             blank = [s for s in SIDES if not known(r, s)]
-            if len(blank) == 1 and not divided(r['line'], blank[0], [o['line'] for o in street if o is not r]): m += r['length_m'] or 0
+            if len(blank) == 1 and not divided(r['line'], blank[0], [o['line'] for o in everywhere[key[1]] if o is not r]): m += r['length_m'] or 0
         if m >= LONG: out[key] = m
     return out
 

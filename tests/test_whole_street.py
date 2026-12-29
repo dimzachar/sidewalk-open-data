@@ -6,7 +6,7 @@ import pytest
 from shapely.geometry import LineString
 import town_files
 from conftest import choose, find
-from test_ends import divided
+from test_ends import divided, next_door
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -28,11 +28,11 @@ def side(p, s):
 
 def expected(town, district=None):
     """For each stretch of a named street: (metres of its street, its narrowest class or None, metres with that class, metres with an unread side, whether the name is elsewhere too)."""
-    t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; by, out = defaultdict(list), {}
+    t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; by, out = defaultdict(list), {}; away = next_door(town, district)
     for f in load(t.get('file', 'segments') + '.geojson')['features']:
         p = f['properties']; name = p.get('street_name') or names.get(p['id'])
         if name and p['settlement'] == town and district in (None, p.get('district')): by[name].append((p, f['geometry']['coordinates']))
-    for all in by.values():
+    for name, all in by.items():
         k = math.cos(math.radians(all[0][1][0][1])) * 111320; flat = [LineString([(x * k, y * 110950) for x, y in line]) for _, line in all]; left = set(range(len(all)))
         while left:
             street = [left.pop()]
@@ -44,7 +44,7 @@ def expected(town, district=None):
                 if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): said.append((p['length_m'], [])); continue
                 v = {s: side(p, s) for s in ('left', 'right')}
                 if not any(v.values()) and p.get('survey_sidewalk_narrower_m') is not None: said.append((p['length_m'], [in_class(p['survey_sidewalk_narrower_m']), in_class(p['survey_sidewalk_wider_m'])])); continue
-                said.append((p['length_m'], [c for s, c in v.items() if not (c in (None, 'none') and divided(line, s, [o for o in lines if o is not line]))]))
+                said.append((p['length_m'], [c for s, c in v.items() if not (c in (None, 'none') and divided(line, s, [o for o in lines if o is not line] + away[name]))]))
             read = {c for _, v in said for c in v if c}; low = min(read, key=LEAST, default=None)
             for i in street: out[all[i][0]['id']] = (round(sum(m for m, _ in said)), low, round(sum(m for m, v in said if low and low in v)), round(sum(m for m, v in said if None in v)), len(street) < len(all))
     return out

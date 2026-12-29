@@ -25,6 +25,7 @@ const Finds = (() => {
   /** Whether the other carriageway of a divided road lies on this side of stretch s, 0 for left and 1 for right. That side is then the
       middle of the road, not a missing or unread sidewalk. It is a line of the same street, beside the middle of s and nearly parallel. */
   function divided(s, side, street) {
+    if (['both', side ? 'right' : 'left'].includes((s.p || s).road_middle)) return true; // the other one is in the next district (scripts/city_streets.py)
     const xy = s.xy, east = 111320 * Math.cos((xy[0][1] * Math.PI) / 180), at = xy.map(c => [c[0] * east, c[1] * 110950]);
     let rest = at.slice(1).reduce((sum, b, i) => sum + Math.hypot(b[0] - at[i][0], b[1] - at[i][1]), 0) / 2, i = 0, long;
     while ((long = Math.hypot(at[i + 1][0] - at[i][0], at[i + 1][1] - at[i][1])) < rest && i < at.length - 2) rest -= long, i++;

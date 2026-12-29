@@ -121,7 +121,7 @@ def test_packing_changes_no_value(visit, name, rows):
     want = [f for f in json.loads((ROOT / f'data/{rows}.geojson').read_text(encoding='utf8'))['features'] if rows != 'athens' or f['properties']['district'] == name[-1]]
     assert len(got) == len(want) and any(all(g['sides']) for g in got)
     for g, f in zip(got, want):
-        g.pop('sides'); assert g.pop('xy') == f['geometry']['coordinates']
+        g.pop('sides'); g.pop('road_middle', None); assert g.pop('xy') == f['geometry']['coordinates']
         p = {k: v for k, v in f['properties'].items() if v not in (None, '')}
         assert g == {k: p[k] for k in g} and not {k for k in p.keys() - g.keys() if k not in ('overture_id', 'left_side_is_', 'survey_date') and not k.endswith('_readings')}
 

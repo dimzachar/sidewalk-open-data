@@ -44,9 +44,10 @@ towns=town_files.towns(DATA);search=build_search.Search()
 for town,t in towns.items():
     if 'file' not in t:search.add(town,None,[x for x in S if x['properties']['settlement']==town]);continue
     F=load(t['file']);known+=[x['properties']['id'] for x in F];N=json.load(open(f"{DATA}/{t['names']}.json",encoding='utf8')) if 'names' in t else None;A=load(t['access']) if 'access' in t else []
+    middle=city_streets.road_middle(F) if t.get('parts') else {}
     for part in t.get('parts') or [None]:
         rows=[x for x in F if part is None or x['properties']['district']==part]
-        save(t['file']+(f'-{part}' if part else '')+'.json',pack.rows([packed(x) for x in rows]));search.add(town,part,rows,N)
+        save(t['file']+(f'-{part}' if part else '')+'.json',pack.rows([{**packed(x),**({'road_middle':middle[i]} if (i:=x['properties']['id']) in middle else {})} for x in rows]));search.add(town,part,rows,N)
         slim=lambda some:[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in some]
         if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',slim(x for x in A if part is None or x['properties']['district']==part))
         # a crossing at the border of two parts can cross a street of the one and be counted to the other. The letters and the report of this part need it too

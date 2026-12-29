@@ -7,7 +7,7 @@ import pytest
 from shapely.geometry import LineString
 import town_files
 from conftest import choose, find
-from test_ends import divided
+from test_ends import divided, next_door
 from test_map import ready
 from test_whole_street import GAP, in_class, side
 
@@ -26,11 +26,11 @@ WORDS = 430      # the most that a letter may have, so that it is read. Without 
 
 def expected(town, district=None):
     """For each stretch that gets a text: (metres without a sidewalk, metres 1.5 m wide or less, metres not read), each side by itself. None where all of it is the middle of a road."""
-    t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; by, out = defaultdict(list), {}
+    t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; by, out = defaultdict(list), {}; away = next_door(town, district)
     for f in load(t.get('file', 'segments') + '.geojson')['features']:
         p = f['properties']; name = p.get('street_name') or names.get(p['id'])
         if name and p['settlement'] == town and district in (None, p.get('district')): by[name].append((p, f['geometry']['coordinates']))
-    for all in by.values():
+    for name, all in by.items():
         k = math.cos(math.radians(all[0][1][0][1])) * 111320; flat = [LineString([(x * k, y * 110950) for x, y in line]) for _, line in all]; left = set(range(len(all)))
         while left:
             street = [left.pop()]
@@ -42,7 +42,7 @@ def expected(town, district=None):
                 if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): continue
                 v = [side(p, 'left'), side(p, 'right')]
                 if not any(v) and p.get('survey_sidewalk_narrower_m') is not None: said = v = [in_class(p['survey_sidewalk_narrower_m']), in_class(p['survey_sidewalk_wider_m'])]
-                else: said = [c for s, c in zip(('left', 'right'), v) if not (c in (None, 'none') and divided(line, s, [all[o][1] for o in street if o != i]))]
+                else: said = [c for s, c in zip(('left', 'right'), v) if not (c in (None, 'none') and divided(line, s, [all[o][1] for o in street if o != i] + away[name]))]
                 if any(c and tight(c) for c in v): has.append(p['id'])
                 m = p['length_m']; missing += m * said.count('none'); blank += m * said.count(None); thin += m * sum(bool(c) and c != 'none' and tight(c) for c in said)
             for i in has: out[i] = [round(missing), round(thin), round(blank)] if missing or thin else None
