@@ -1,0 +1,108 @@
+{
+ "described": {
+  "in": "planned",
+  "en": "Oraiokastro",
+  "el": "το Ωραιόκαστρο"
+ },
+ "map": {
+  "file": "oraiokastro",
+  "start": [
+   [
+    40.7265,
+    22.915
+   ],
+   15
+  ],
+  "bounds": [
+   [
+    40.67,
+    22.77
+   ],
+   [
+    40.84,
+    23.0
+   ]
+  ],
+  "views": [
+   "plan"
+  ],
+  "tools": [],
+  "about": "planned",
+  "source": "oraiokastro",
+  "download": "oraiokastro"
+ },
+ "text": {
+  "area.oraiokastro": {
+   "en": "Oraiokastro",
+   "el": "Ωραιόκαστρο"
+  },
+  "headline.oraiokastro": {
+   "en": "For Oraiokastro, only planned street widths were found",
+   "el": "Για το Ωραιόκαστρο βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"
+  },
+  "note.oraiokastro": {
+   "en": "The municipality lies north of Thessaloniki. The data covers Oraiokastro and Galini, Mesaio, Monolofos, Petroto, Nea Filadelfeia, the plan at Melissochori and part of the industrial area of Sindos. Of the 1,448 blocks, 663 name no plan, among them all those of Neochorouda and Pentalofos, so streets beside them are blank. For 250 of the other 785, the layer names a land distribution as the source and not a town plan decree.",
+   "el": "Ο δήμος βρίσκεται βόρεια της Θεσσαλονίκης. Τα δεδομένα καλύπτουν το Ωραιόκαστρο και τη Γαλήνη, το Μεσαίο, τον Μονόλοφο, το Πετρωτό, τη Νέα Φιλαδέλφεια, το σχέδιο στο Μελισσοχώρι και μέρος της βιομηχανικής περιοχής της Σίνδου. Από τα 1.448 τετράγωνα, τα 663 δεν αναφέρουν σχέδιο, ανάμεσά τους όλα της Νεοχωρούδας και του Πενταλόφου, γι’ αυτό οι δρόμοι δίπλα τους μένουν κενοί. Για 250 από τα άλλα 785, το επίπεδο αναφέρει ως πηγή διανομή γης και όχι διάταγμα ρυμοτομικού σχεδίου."
+  }
+ },
+ "sources": {
+  "oraiokastro": {
+   "title": "City blocks, Municipality of Oraiokastro",
+   "title_el": "Οικοδομικά τετράγωνα, Δήμος Ωραιοκάστρου",
+   "url": "https://data.europa.eu/data/datasets/gis-oraiokastro-wms-oraiokastro_vec-v_tsp_pol_ot",
+   "published": "2026-11-26"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Planned street widths only. No width of a road or sidewalk as it is today.",
+    "el": "Μόνο προβλεπόμενα πλάτη δρόμων. Κανένα πλάτος οδοστρώματος ή πεζοδρομίου όπως είναι σήμερα."
+   },
+   "licence": "CC-BY-4.0",
+   "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+   "commercial_use": "yes",
+   "changes_allowed": "yes",
+   "terms": {
+    "en": "The city blocks are under Creative Commons Attribution 4.0. The widths were measured from them, which is a change to the original.",
+    "el": "Τα οικοδομικά τετράγωνα διατίθενται με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Τα πλάτη μετρήθηκαν από αυτά, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
+   },
+   "credit": {
+    "en": "Widths: measured from the city blocks of the Municipality of Oraiokastro. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Ωραιοκάστρου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "city_plan": "oraiokastro-city-plan"
+   }
+  },
+  "sources": {
+   "oraiokastro-city-plan": {
+    "from": "oraiokastro",
+    "method": {
+     "en": "Distance between the legal city blocks on the two sides of a street, measured for this dataset every few metres. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way.",
+     "el": "Απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Oraiokastro city blocks": "https://data.europa.eu/data/datasets/gis-oraiokastro-wms-oraiokastro_vec-v_tsp_pol_ot"
+ },
+ "letter": {
+  "email": "info@oraiokastro.gr",
+  "page": "https://oraiokastro.gr/",
+  "seen": "2026-12-29"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality announced on 3 July 2024 that its accessibility plan was complete.",
+  "el": "Ο δήμος ανακοίνωσε στις 3 Ιουλίου 2024 ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://oraiokastro.gr/ylopoiithike-to-schedio-astikis-prosvasimotitas-tou-dimou-oraiokastrou/",
+  "seen": "2026-12-29"
+ }
+}

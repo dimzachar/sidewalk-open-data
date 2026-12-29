@@ -32,6 +32,9 @@
  "around-here.known": {
   "en": "Known: {read} of {all} km of streets. Each side counts as half its street’s length.",
   "el": "Γνωστά: {read} από {all} χλμ. δρόμων. Κάθε πλευρά μετρά για το μισό μήκος του δρόμου."},
+ "around-here.how": {
+  "en": "How this is counted",
+  "el": "Πώς μετράμε"},
  "around-here.counted": {
   "en": "Counted are the streets within {r} m of the point that OpenStreetMap has for {name}, the dashed circle on the map. These are not official borders. Only streets of the same town are counted.",
   "el": "Μετρούν οι δρόμοι έως {r} μ. από το σημείο που έχει το OpenStreetMap για: {name}, δηλαδή ο διακεκομμένος κύκλος στον χάρτη. Δεν είναι επίσημα όρια. Μετρούν μόνο δρόμοι της ίδιας πόλης."},

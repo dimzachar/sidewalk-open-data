@@ -316,5 +316,12 @@
   "en": "The municipality’s own walking strategy (Walkable Athens, 2023, page 208) finds that over 57% of the sidewalk network is in poor condition.",
   "el": "Η στρατηγική για το περπάτημα του ίδιου του δήμου (Walkable Athens, 2023, σελίδα 208) βρίσκει ότι πάνω από το 57% του δικτύου των πεζοδρομίων είναι σε κακή κατάσταση.",
   "url": "https://walkable.cityofathens.gr/assets/docs/3o%20%CE%A3%CE%A4%CE%A1%CE%91%CE%A4%CE%97%CE%93%CE%99%CE%9A%CE%97%20WALKABLE%20ATHENS%202030.pdf#page=208"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality put its accessibility plan to a second public consultation, until 10 June 2026.",
+  "el": "Ο δήμος έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του σε δεύτερη δημόσια διαβούλευση, έως τις 10 Ιουνίου 2026.",
+  "url": "https://www.cityofathens.gr/diavoulefsi/02-06-2026-10-06-2026-2i-dimosia-diavoulefsi-schedio-astikis-prosvasimotitas-dimou-athinaion-axiologisi-proteinomenon-diadromon-kai-paremvaseon/",
+  "seen": "2026-12-29"
  }
 }

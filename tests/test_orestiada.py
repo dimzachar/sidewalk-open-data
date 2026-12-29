@@ -1,21 +1,25 @@
 """Orestiada: width classes of the accessibility plan's site survey, one line per sidewalk, joined to the side of the street it lies on."""
-import csv, json, sys
+import csv, json, re, sys
 from collections import Counter
 from pathlib import Path
 import pytest
 from shapely.geometry import LineString
 from shapely.strtree import STRtree
-from conftest import choose, details
+from conftest import choose, details, unfold
+from test_ask_town import BOX
 from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_orestiada as build
+import town_files
 
 load = lambda n: json.loads((ROOT / n).read_text(encoding='utf8'))
 FEATURES = load('data/orestiada.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
 TOWN = load('data/towns/orestiada.json')
+TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
+BESIDE = ('condition', 'ramps', 'guide_path')
 SIDES = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
 
 def metres():
@@ -43,6 +47,21 @@ def test_no_more_sidewalk_than_was_surveyed_and_no_date_that_is_not_stated():
 def test_the_streets_are_in_the_town():
     (south, west), (north, east) = TOWN['map']['bounds']
     assert all(west < x < east and south < y < north for f in FEATURES for x, y in f['geometry']['coordinates'])
+
+def test_what_the_survey_says_beside_the_widths_keeps_to_its_words():
+    words = {'condition': {'good', 'fair', 'poor'}, 'ramps': {'none', 'not_to_standard', 'present', 'to_standard'}, 'guide_path': {'present', 'none'}}
+    for k in BESIDE: assert {p[f'survey_sidewalk_{d}_{k}'] for p in ROWS for d in ('left', 'right')} == words[k] | {None}
+    assert {f'state.ramps_{w}' for w in words['ramps']} | {f'state.path_{w}' for w in words['guide_path']} == {k for k in TEXT if k.startswith(('state.ramps_', 'state.path_'))}
+    for p in ROWS:      # nothing is said of a sidewalk that is missing or has no width
+        for d in ('left', 'right'):
+            if p[f'survey_sidewalk_{d}_class_m'] in (None, 'none'): assert not any(p[f'survey_sidewalk_{d}_{k}'] for k in BESIDE), p['id']
+
+def test_a_word_of_the_map_is_read_as_it_stands():
+    read = lambda paving, ramps, path: tuple(build.noted({'Δάπεδ': paving, 'Ράμπε': ramps, 'Όδευσ': path}).values())
+    assert read('Κακή', 'Με αποκλίσεις', 'ΝΑΙ') == ('poor', 'not_to_standard', 'present') and read('Μέτρια', 'NAI', 'OXI') == ('fair', 'present', 'none')      # the second has Latin letters
+    assert read('', 'ΟΧΙ', 'ΟΧι') == (None, 'none', 'none')                    # an empty field is unknown
+    assert read('Εμποδίζει', 'Δε χρειάζεται', '') == (None, None, None)        # a word of another field, and a sidewalk that needs no ramp
+    with pytest.raises(KeyError): read('Άριστη', 'ΟΧΙ', 'ΟΧΙ')
 
 # --- the reading
 
@@ -80,3 +99,46 @@ def test_a_visitor_opens_the_town(visit):
 def test_the_page_is_all_greek_and_fits(visit, width):
     page = ready(visit(width, 780, locale='el-GR')); choose(page, 'orestiada'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Ορεστιάδας')"); ready(page)
     assert page.evaluate('document.documentElement.scrollWidth') <= width and not page.problems and not english(page) - {'Lever'}, english(page)
+
+def opened(page, wanted):
+    """Open the first named stretch for which wanted(its row, a side) holds, by its link."""
+    f, d = next((f, d) for f in FEATURES for d in ('left', 'right') if f['properties']['street_name'] and f['properties']['road_class'] not in ('pedestrian', 'steps') and wanted(f['properties'], d)); p = f['properties']; (a, b), (x, y) = f['geometry']['coordinates'][0], f['geometry']['coordinates'][-1]
+    page.goto('about:blank'); page.goto(f"{page.site}#orestiada/{p['id']}/{(b + y) / 2:.5f},{(a + x) / 2:.5f}")
+    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=p['street_name']); unfold(page); return p, d
+
+of = lambda p, d, k: p[f'survey_sidewalk_{d}_{k}']
+walked = lambda name: [p for p in ROWS if p['street_name'] == name and p['road_class'] not in ('pedestrian', 'steps')]
+
+@pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
+def test_the_card_says_the_paving_the_ramps_and_the_guide_path(visit, lang, locale):
+    page = visit(360, 780, town='orestiada', locale=locale); ready(page, False); T = lambda k: TEXT[k][lang]
+    p, d = opened(page, lambda p, d: of(p, d, 'condition') == 'poor' and of(p, d, 'ramps') == 'none' and of(p, d, 'guide_path') == 'none' and of(p, d, 'class_m') == '>2.05')
+    said = page.locator(f'#card dl:has(.sd[data-side={d}]) dt:has(.sd[data-side={d}]) + dd').first.inner_text()
+    for k in ('condition.poor', 'state.ramps_none', 'state.path_none'): assert T(k) in said, said
+    assert page.evaluate('document.documentElement.scrollWidth') <= 360 and not page.problems
+    p, d = opened(page, lambda p, d: of(p, d, 'guide_path') == 'none' and of(p, d, 'class_m') in ('<1.0', '1.0-1.65'))      # too narrow for one
+    assert T('state.path_none') not in page.inner_text('#card') and not page.problems
+
+def letter(page):
+    page.click(f'{BOX} > summary'); page.wait_for_selector('#ask-body'); text = page.input_value('#ask-body')
+    assert not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text); return text, page.locator('#ask-english').text_content()
+
+def test_the_letter_counts_what_is_missing_and_asks_for_it(visit):
+    page = visit(town='orestiada'); ready(page, False); p, d = opened(page, lambda p, d: of(p, d, 'condition') == 'poor' and of(p, d, 'ramps') == 'none' and of(p, d, 'class_m') == '>2.05')
+    both = letter(page); metres = Counter()
+    for q in walked(p['street_name']):
+        for s in ('left', 'right'):
+            metres[f"condition.{of(q, s, 'condition')}"] += q['length_m']; metres[f"state.ramps_{of(q, s, 'ramps')}"] += q['length_m']
+            if of(q, s, 'class_m') == '>2.05': metres[f"state.path_{of(q, s, 'guide_path')}"] += q['length_m']
+    for text, lang, unit in zip(both, ('el', 'en'), ('μ.', 'm')):
+        assert TEXT['ask-town.state_surveyed'][lang] in text and TEXT['ask-town.ask_both'][lang] in text
+        for k in ('condition.poor', 'condition.fair', 'state.ramps_none', 'state.ramps_not_to_standard', 'state.path_none'):
+            got = re.search(rf'^- {re.escape(TEXT[k][lang])}: (\d+) {re.escape(unit)}$', text, re.M)
+            assert abs(int(got[1]) - metres[k]) <= 1 if metres[k] else not got, (k, metres[k])
+    assert not page.problems
+
+def test_a_street_in_good_order_that_only_lacks_proper_ramps_is_not_called_worn(visit):
+    fine = lambda p, d: all(of(q, s, 'condition') in ('good', None) and of(q, s, 'class_m') in ('>2.05', None) for q in walked(p['street_name']) for s in ('left', 'right')) and of(p, d, 'ramps') == 'not_to_standard'
+    page = visit(town='orestiada'); ready(page, False); opened(page, fine); text, _ = letter(page)
+    assert TEXT['state.ramps_not_to_standard']['el'] in text and TEXT['ask-town.ask_state']['el'] not in text and not page.problems
+    assert TEXT['ask-town.ask_ramps']['el'] in text or TEXT['ask-town.ask_both']['el'] in text

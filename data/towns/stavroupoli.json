@@ -136,5 +136,12 @@
  },
  "pages": {
   "Stavroupoli, Pavlos Melas map service": "https://services3.arcgis.com/sMRN1skMfkslexa0/arcgis/rest/services/stayrgen/FeatureServer"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The Municipality of Pavlos Melas, to which Stavroupoli belongs, has published the proposal of its accessibility plan.",
+  "el": "Ο Δήμος Παύλου Μελά, όπου ανήκει η Σταυρούπολη, έχει δημοσιεύσει την πρόταση του Σχεδίου Αστικής Προσβασιμότητάς του.",
+  "url": "https://pavlosmelas.gr/paradoteo-sap-pavlosmelas/",
+  "seen": "2026-12-29"
  }
 }

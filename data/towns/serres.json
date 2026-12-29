@@ -131,5 +131,12 @@
  "pages": {
   "Serres accessibility plan": "https://serres.gr/wp-content/uploads/2024/11/%CE%A02_%CE%A3%CE%91%CE%A0-%CE%94.-%CE%A3%CE%95%CE%A1%CE%A1%CE%A9%CE%9D_v5.pdf"
  },
- "letter": {"email": "dserron@serres.gr", "page": "https://www.serres.gr/epikoinonia/", "seen": "2026-12-27"}
+ "letter": {"email": "dserron@serres.gr", "page": "https://www.serres.gr/epikoinonia/", "seen": "2026-12-27"},
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality has published the proposal of its accessibility plan.",
+  "el": "Ο δήμος έχει δημοσιεύσει την πρόταση του Σχεδίου Αστικής Προσβασιμότητάς του.",
+  "url": "https://www.serres.gr/o-dimos-mas/chrimatodotoymena-programmata/ethnika-programmata/schedio-astikis-prosvasimotitas-s-a-p-dimoy-serron/",
+  "seen": "2026-12-29"
+ }
 }

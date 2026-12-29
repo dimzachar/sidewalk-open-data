@@ -43,8 +43,12 @@ const Fit = (() => {
     const at = x => p[`survey_guide_path_${x}`] || null, other = at(d === 'left' ? 'right' : 'left');
     return at(d) !== 'none' || (range(p, d)?.[0] >= 2 && !(p.road_class === 'calmed' && ['whole', 'part'].includes(other))) ? at(d) : null;
   };
+  /** What a survey says of the ramps and the guide path of a whole sidewalk, as {ramps, path}, each a word or null (Orestiada). A missing guide path is said only where the sidewalk is over 2 m wide, as in guide(). */
+  const extras = (p, d) => { const path = p[`survey_sidewalk_${d}_guide_path`]; return { ramps: p[`survey_sidewalk_${d}_ramps`] || null, path: path && (path !== 'none' || range(p, d)?.[0] >= 2) ? path : null }; };
+  /** Whether that is something to repair: no ramps, ramps that are not to standard, or no guide path. */
+  const lacks = (p, d) => { const { ramps, path } = extras(p, d); return ['none', 'not_to_standard'].includes(ramps) || path === 'none'; };
   /** What a side has in a wheelchair's way that can be moved, only where the sidewalk itself has the survey's widest class, over 2 m on average: there clearing it can be enough. A narrower class does not show that.
       loose() in scripts/in_the_way.py is the same. */
   const loose = (p, d) => (p[`survey_sidewalk_${d}_class_m`] === '>2.0' ? (p[`survey_obstacles_${d}`] || '').split(';').filter(k => TOWNS[p.settlement].loose?.includes(k)) : []);
-  return { judge, card, wide, guide, atObstacle, cramped, loose };
+  return { judge, card, wide, guide, extras, lacks, atObstacle, cramped, loose };
 })();
