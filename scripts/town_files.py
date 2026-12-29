@@ -4,6 +4,8 @@ A new town adds its own file and changes no shared one, so two towns can be adde
 
 map        what the page does with the town: where it starts, which views it has data for, which file it loads (see README, "Adding a town")
            state: its survey also rates each sidewalk, and the letter to the municipality says so: "rated", or "counted" where it counts trees and illegally parked vehicles too
+           loose: the kinds of obstacle in its survey that can be moved without building work, such as shop stands. Letters ask to clear them first where the sidewalk is wide (loose in site/fit.js).
+                  Not poles, utility boxes, kiosks or trees, and no kind of which the source does not say what it is
            plan_alone: planned widths are shown by themselves although the town has sidewalk widths too, because nothing says how wide the whole street is today
            plan_source: the document of those planned widths, by its name in "sources", when it is not the one in source
 text       its texts in both languages. Every key holds the town's name, as in area.<town> and headline.<town>

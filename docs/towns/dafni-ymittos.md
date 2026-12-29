@@ -17,7 +17,7 @@ The table has no coordinates. A section is placed where OpenStreetMap has the sa
 - `survey_sidewalk_*_min_m` and `_max_m` hold the same figure: the table has one for each side. 0 means that there is no sidewalk.
 - Right and left are those of a person walking from the first cross street to the second. The table does not say so. The check below shows it.
 - `survey_sidewalk_*_condition` is the plan's own rating of each sidewalk: good, fair or poor (section 3.8.2: its width, what stands on it, damage). Blank where there is no sidewalk.
-- `survey_trees_*` and `survey_illegal_parking_*` are the trees and the illegally parked vehicles counted on that side, once. The table gives no day, and does not say whether the vehicles stood on the sidewalk. Its list of what was recorded has "cars on the sidewalk", but the table has no such column.
+- `survey_trees_*` and `survey_illegal_parking_*` are the trees and the illegally parked vehicles counted on that side, once. The table gives no day, and does not say whether the vehicles stood on the sidewalk. Its list of what was recorded has "cars on the sidewalk", but the table has no such column. So the letter does not ask to clear them from the sidewalk.
 - All of these are blank on a side whose width the plan's map contradicts, because the two sides may be swapped.
 - `survey_page` is the PDF page of the row.
 
