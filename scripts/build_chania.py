@@ -1,7 +1,7 @@
 """Build the Chania dataset from the street network of the municipality's mobility plan.
 
 Usage : python scripts/build_chania.py <cache_dir> <data_dir>     (writes chania.geojson, chania.csv and chania-access.geojson)
-Downloads eight layers of the municipality's map server, all CC BY 4.0 in the national catalogue. None has a survey date or a description
+Downloads eight layers of the municipality's map server, all CC BY 4.0 in the national catalogue. None has a description
 of its columns, so each column was checked against another layer before it was used (2026-12-26, the 820 stretches that have widths):
 
   wid_road           road from kerb to kerb. The distance between the lines of the kerb survey (mbm_lin_kraspedo) has the same middle value
@@ -16,7 +16,7 @@ a planned width that the plan's blocks contradict. Streets the layer calls unope
 
 survey_marks_left, survey_marks_right: what the plan marks on that sidewalk, and where. "obstacle:12|48;bad:10-45" is an obstacle 12 m and another 48 m from the first
 point of the stretch, and paving in bad condition from 10 to 45 m. The points are svak_poi_simeiaka_empodia, the lengths svak_lin_empodia_grammika. The layers say neither what
-an obstacle is, nor what width is left beside it, nor when it was seen. A blank means that nothing is marked, which is not the same as nothing in the way.
+an obstacle is, nor what width is left beside it. A blank means that nothing is marked, which is not the same as nothing in the way.
 
 survey_parked_on_sidewalk_left, _right: how many vehicles stood illegally on the sidewalk of that side when the plan counted them. A count is of the whole side of a city
 block, so every stretch along it has the same number, and survey_parked_block_left, _right (the number of the source's line) tells which are one count: add up each only once.
@@ -25,7 +25,10 @@ double parked for each of seven zones, and par_odo, par_pezo and par_dipl add up
 from summer to autumn 2019 (pages 25 and 31); no day or hour is given. A blank is not a zero: it means that the plan has no vehicle there, or did not look.
 
 chania-access.geojson holds the ramps of svak_lin_rampes_amea, each a line round a street corner, rated adequate or not adequate. The layer
-says neither who rated them, nor when, nor by which measure, so no date is written and the rating is never turned into anything else.
+says neither who rated them nor by which measure, so the rating is never turned into anything else.
+
+survey_date is the year of the plan's inventory of streets and sidewalks, summer to autumn 2019. The layers do not give it. Report P 6.1 does (pages 25 and 51), and its tables and
+maps show the same data as the layers: docs/towns/chania.md. It stands on the main streets, which are those that the inventory covered, and on a side street that has one of its marks.
 """
 import json, math, statistics as st, sys
 from collections import Counter, defaultdict
@@ -33,6 +36,7 @@ from shapely.geometry import LineString, shape
 from shapely.strtree import STRtree
 import map_layer as ml
 
+DATE = '2019'      # summer to autumn: page 25 of the plan's report P 6.1. docs/towns/chania.md says how the layers were matched to it
 SERVER = 'https://gisservices.chania.gr/geoserver/wfs'
 STREETS, KERBS, OBSTACLES, BLOCKS, SIDEWALKS, RAMPS, POINTS, PARKED = ('chaniavec:' + n for n in ('svak_lin_net_road_study_area', 'mbm_lin_kraspedo', 'svak_lin_empodia_grammika', 'v6_ot_egkekrimenosxedio_praxeisefarmogis',
                                                                                  'svak_pol_pezodromia', 'svak_lin_rampes_amea', 'svak_poi_simeiaka_empodia', 'svak_lin_paranomi_stathmeusi'))
@@ -95,7 +99,7 @@ def ramps(layer, features, lines):
         for at in (0, .5, 1):
             q = g.interpolate(at, normalized=True); near = min(((lines[i].distance(q), i) for i in tree.query(q.buffer(AT))), default=(AT + 1, 0))
             if near[0] <= AT: on.add(near[1])
-        out.append(ml.feature(dict(id=f"cha-r{p['gid']}", kind='ramp', settlement='chania', source='chania', date=None, rating=RATING[p['katastasi']],
+        out.append(ml.feature(dict(id=f"cha-r{p['gid']}", kind='ramp', settlement='chania', source='chania', date=DATE, rating=RATING[p['katastasi']],
                                    stretches=[features[i]['properties']['id'] for i in sorted(on)]), g))
     return out
 
@@ -215,7 +219,7 @@ def main(cache, data):
         state = compare(plan, readings, pedestrian, road, walks)
         lines.append(line); main_street.append(surveyed); features.append(ml.feature(dict(
             id=f"cha-{p['gid']}", settlement='chania', street_name=None if name in NAMELESS else name, road_class=KIND.get(p['classific']), length_m=round(line.length, 1),
-            left_side_is=ml.side(line, 1), right_side_is=ml.side(line, -1), survey_date=None, survey_pedestrian_street=True if pedestrian else None, survey_road_width_m=road,
+            left_side_is=ml.side(line, 1), right_side_is=ml.side(line, -1), survey_date=DATE if surveyed else None, survey_pedestrian_street=True if pedestrian else None, survey_road_width_m=road,
             survey_sidewalk_left_min_m=walks[0], survey_sidewalk_left_max_m=walks[1], survey_sidewalk_right_min_m=walks[2], survey_sidewalk_right_max_m=walks[3], side_check=check, survey_marks_left=None, survey_marks_right=None,
             survey_parked_on_sidewalk_left=None, survey_parked_on_sidewalk_right=None, survey_parked_block_left=None, survey_parked_block_right=None,
             clear_passage_m=None, city_plan_street_width_m=plan,
@@ -232,6 +236,8 @@ def main(cache, data):
             kind, at = k.split(':'); at = [[int(m) for m in x.split('-')] for x in at.split('|')]; said[kind] += sum(x[-1] - x[0] for x in at) or len(at)
     stood, lost = parked(layer(PARKED), [f['properties']['street_name'] for f in features], lines); left_out += lost
     for (i, d), (n, block) in stood.items(): features[i]['properties'].update({f'survey_parked_on_sidewalk_{d}': n, f'survey_parked_block_{d}': block})
+    for row in (f['properties'] for f in features):
+        if any(row[f'survey_{k}_{d}'] for k in ('marks', 'parked_on_sidewalk') for d in ('left', 'right')): row['survey_date'] = DATE      # a mark of the same inventory, matched to a side street
     ml.write(data, 'chania', features)
     access = ramps(layer(RAMPS), features, lines)
     with open(f'{data}/chania-access.geojson', 'w', encoding='utf8') as f:

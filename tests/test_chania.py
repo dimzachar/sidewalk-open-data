@@ -44,7 +44,9 @@ def test_every_width_has_a_source_and_a_new_one_needs_its_own_test():
     today = {'today_street_width_min_m', 'today_street_width_max_m', 'plan_gap_min_m', 'plan_gap_max_m'}
     assert {k for p in ROWS for k in p if k.endswith('_m')} == {'length_m', 'clear_passage_m', 'city_plan_street_width_m', *WIDTHS, *today}
     assert town_files.published(ROOT / 'data')['sources'][TOWN['source']]['url'].startswith('https://data.europa.eu/data/datasets/gis-chania-')
-    assert not bad(lambda p: p['clear_passage_m'] is None and p['survey_date'] is None)       # the source states no date
+    assert not bad(lambda p: p['clear_passage_m'] is None and p['survey_date'] in (None, '2019'))
+    inventory = lambda p: any(p[k] is not None for k in ('survey_road_width_m', 'survey_sidewalk_left_min_m', 'survey_sidewalk_right_min_m', 'survey_marks_left', 'survey_marks_right', 'survey_parked_on_sidewalk_left', 'survey_parked_on_sidewalk_right'))
+    assert not bad(lambda p: p['survey_date'] == '2019' if inventory(p) else True) and sum(p['survey_date'] is None for p in ROWS) > 2000       # the plan's report dates its inventory, and nothing dates the other streets
 
 def test_widths_are_possible_and_unknown_stays_blank():
     assert not bad(lambda p: p['survey_road_width_m'] is None or 3 <= p['survey_road_width_m'] <= 15)
@@ -91,7 +93,7 @@ def test_ramps_keep_the_rating_of_the_plan_and_claim_nothing_more():
     assert len({o['id'] for o in RAMPS}) == len(RAMPS) and f'{len(RAMPS)} places' in TEXT['from.chania_ramps']['en']
     for o in RAMPS:
         assert set(o) == {'id', 'kind', 'settlement', 'source', 'date', 'rating', 'stretches'}
-        assert o['rating'] in ('adequate', 'not_adequate') and o['date'] is None and set(o['stretches']) <= ids       # the source states no date
+        assert o['rating'] in ('adequate', 'not_adequate') and o['date'] == '2019' and set(o['stretches']) <= ids
     assert sum(bool(o['stretches']) for o in RAMPS) > .99 * len(RAMPS)
 
 # --- the shared steps for map servers
@@ -130,7 +132,7 @@ def test_a_card_gives_both_ends_of_a_width_its_source_and_no_invented_date(visit
     page = ready(visit()); choose(page, 'chania'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chania')")
     stretch(page, 'chania', lambda o: o['id'] == p['id'])
     card = details(page)
-    assert 'survey date not stated' in card and '9 m, kerb to kerb' in card and 'on average' not in card and '2020' not in card
+    assert 'summer to autumn 2019' in card and '9 m, kerb to kerb' in card and 'on average' not in card and '2020' not in card
     assert page.locator('#card a[href*="gis.dimosagn.gr"]').count() == 0 and page.locator('#card a[href*="gis-chania-wms"]').count() == 1
     a, b = (p[k] for k in SIDES[0])
     assert (f'{a:.2f} m' if a == b else f'{a:.2f}–{b:.2f} m') in card
@@ -152,7 +154,7 @@ def test_ramps_show_the_rating_and_that_it_does_not_make_a_street_accessible(vis
     n = Counter(o['rating'] for o in RAMPS); note = page.inner_text('#steps')
     assert f"at {len(RAMPS)} places" in note and f"{n['not_adequate']} of them, {round(100 * n['not_adequate'] / len(RAMPS))}%" in note
     assert 'An adequate ramp does not mean that the street is accessible' in note and 'No ramp drawn means unknown' in note
-    assert 'does not state who made them, when, or what counts as adequate' in note and 'Athens' not in note and 'OpenStreetMap' not in note
+    assert 'were made in 2019. The plan does not state by whom, or what counts as adequate' in note and 'Athens' not in note and 'OpenStreetMap' not in note
     assert page.locator('#k-ped b').last.inner_text() == str(n['adequate']) and page.locator('#k-w1 b').last.inner_text() == str(n['not_adequate'])
     with_adequate = {i for o in RAMPS if o['rating'] == 'adequate' for i in o['stretches']}
     card = with_ramps(page, lambda i: i in with_adequate)

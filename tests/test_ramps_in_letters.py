@@ -37,7 +37,7 @@ built = lambda p: Counter(v for x in BY['athens'][p['id']] if (v := state(x)))
 @pytest.mark.parametrize('town', RECORDS)
 @pytest.mark.parametrize('kind', KINDS)
 def test_the_figures_of_a_place_are_those_of_the_crossings_near_it(kind, town):
-    ids, foot, seen = defaultdict(set), set(), 0; t = read(kind, town); rated = town == 'chania'; assert ('source' in t['ramps']) == rated and t['ramps'].get('year') == (None if rated else '2022')
+    ids, foot, seen = defaultdict(set), set(), 0; t = read(kind, town); rated = town == 'chania'; assert ('source' in t['ramps']) == rated and t['ramps'].get('year') == ('2019' if rated else '2022')
     for x in STREETS[town]:
         p = x['properties']; ids[p['street_name']].add(p['id'])
         if p['road_class'] in ('pedestrian', 'steps') or p.get('survey_pedestrian_street') or p.get('survey_steps'): foot.add(p['id'])
@@ -112,7 +112,7 @@ def test_chania_gives_the_rating_of_the_plan_and_what_it_does_not_say(visit):
     once = {n for n, k in Counter(x['properties']['street_name'] for x in STREETS['chania']).items() if n and k == 1}; page = visit(town='chania'); ready(page, False)
     fits = lambda p: p['settlement'] == 'chania' and p['street_name'] in once and p['road_class'] not in ('pedestrian', 'steps') and count('chania', p)['not_adequate'] and (p['survey_sidewalk_left_min_m'] or 9) < 1.5
     p = next(x['properties'] for x in STREETS['chania'] if fits(x['properties'])); open_stretch(page, 'chania', fits); n = count('chania', p); text = letter(page)
-    assert T('ask-town.ramps_rated', source=TEXT['ramps.source.chania']['el'], bad=n['not_adequate'], all=sum(n.values())) in text and T('ask-town.ask_ramps') in text and 'χωρίς να λέει πότε' in text and '2022' not in text and not page.problems
+    assert T('ask-town.ramps_rated', year='2019', source=TEXT['ramps.source.chania']['el'], bad=n['not_adequate'], all=sum(n.values())) in text and T('ask-town.ask_ramps') in text and 'χαρακτήρισε το 2019' in text and 'πότε ή με' not in text and '2022' not in text and not page.problems
 
 def place(visit, kind, town, x):
     page = visit(390, 844, town=''); page.goto(f"{page.site}{kind}#{town}/{x['at'][0]},{x['at'][1]}"); page.locator('.pic img').wait_for()
@@ -126,7 +126,7 @@ def test_the_letter_about_a_place_names_the_worst_streets(visit, kind, town):
     """A place with few enough streets that the letter has room for all of them."""
     t = read(kind, town); x = next(x for x in t['places'] if 1 < len(x.get('slopes', [])) <= 3 and len(x['streets']) <= 3 and 'guide' not in x and any(n[4] for n in x['slopes'])) if town == 'athens' else max(t['places'], key=lambda x: sum(n[1] > 0 for n in x.get('slopes', [])) if len(x['streets']) < 8 else 0)
     for lang, text in place(visit, kind, town, x).items():
-        intro = T('school.ramps_rated', lang, source=TEXT['ramps.source.chania'][lang], near=150) if town == 'chania' else T('school.ramps', lang, year='2022', near=150); lines = text.split(intro + '\n')[1].split('\n\n')[0].split('\n'); assert T('school.ask_ramps', lang) in text
+        intro = T('school.ramps_rated', lang, year='2019', source=TEXT['ramps.source.chania'][lang], near=150) if town == 'chania' else T('school.ramps', lang, year='2022', near=150); lines = text.split(intro + '\n')[1].split('\n\n')[0].split('\n'); assert T('school.ask_ramps', lang) in text
         said = [', '.join([T('school.ramps_bad', lang, n=n[0], all=n[1])] if town == 'chania' else [T(f'school.{key}', lang, n=m, all=every) for key, m, every in (('ramps_none', n[0], n[2]), ('ramps_one', n[1], n[2]), ('ramps_poor', n[3], n[4])) if m]) for _, *n in x['slopes'] if (n[0] if town == 'chania' else n[0] + n[1] + n[3])]
         rows = [l.split(': ', 1)[1] for l in lines if l.startswith('- ')]; assert len(rows) == min(3, len(said)) and set(rows) <= set(said)
 

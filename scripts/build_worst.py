@@ -235,7 +235,7 @@ def build(data, page, out, preview):
             x['note'] = f"{x['measured']} {x['credit']}"; x['alt'] = f"{x['name']}. {x['title']}. {x['rule']} " + ' '.join(f"{n}. {r['name']}: {r['bad']} {x['m'].rstrip('.')}." for n, r in enumerate(x['rows'], 1)) + f" {x['note']}"
             file[lang] = save(out, f'pictures/worst/{town}-{lang}.png', lambda: tall(x, chart(rows, found, C, WIDE, MAP), C, host), x, drawn, lines, C, host)
             if lang == 'el': shown = save(out, f'pictures/worst/{town}.png', lambda: broad(x, chart(rows, found, C, B.WIDE - 640, B.HIGH - 82), C, host), x, drawn, lines, C, host)
-            main[lang], word[lang] = content(T, town, t, x, found, file[lang], about, sources, [in_words(T, town, s['sides'], exact, marks, year) for s in found], T('note.spots') if exact else T('note.marked', year=year) if marks else ''), x; shown_there[lang] = article(T, town, t, x, found)
+            main[lang], word[lang] = content(T, town, t, x, found, file[lang], about, sources, [in_words(T, town, s['sides'], exact, marks, year) for s in found], T('note.spots', year=year) if exact else T('note.marked', year=year) if marks else ''), x; shown_there[lang] = article(T, town, t, x, found)
         build_embed.write(f'{out}/embed/worst/{town}.json', {**shown_there, 'colours': {'none': C['w0'], 'narrow': C['w1']}})
         x = word['el']; title = f"{x['name']}: {x['page']}"; say = f"{', '.join(r['name'] for r in x['rows'][:3])}. {x['rule']}"
         about_it = {l: Words(texts, l, limit(t), T.upto)('about.up_to' if T.upto else 'about.under', streets=', '.join(r['name'] for r in word[l]['rows'][:3]), w=number(l, limit(t))) for l in B.LANGS}

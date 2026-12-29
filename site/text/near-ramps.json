@@ -96,8 +96,8 @@
   "el": "Ράμπες σημειωμένες σε {n} σημεία έως 100 μ., όλες μη επαρκείς"
  },
  "near-ramps.rated_unknown": {
-  "en": "The plan does not say who rated the ramps, when, or what counts as adequate. A place that is not listed has at least one ramp nearby that is rated adequate, or none marked. Neither means that a wheelchair can reach it.",
-  "el": "Το ΣΒΑΚ δεν λέει ποιος χαρακτήρισε τις ράμπες, πότε, ή τι θεωρείται επαρκές. Ένα σημείο που λείπει από τη λίστα έχει κοντά τουλάχιστον μία ράμπα που χαρακτηρίζεται επαρκής, ή καμία σημειωμένη. Τίποτα από τα δύο δεν σημαίνει ότι φτάνει εκεί ένα αναπηρικό αμαξίδιο."
+  "en": "The plan rated the ramps in 2019, and does not say who did it or what counts as adequate. A place that is not listed has at least one ramp nearby that is rated adequate, or none marked. Neither means that a wheelchair can reach it.",
+  "el": "Το ΣΒΑΚ χαρακτήρισε τις ράμπες το 2019, και δεν λέει ποιος το έκανε ή τι θεωρείται επαρκές. Ένα σημείο που λείπει από τη λίστα έχει κοντά τουλάχιστον μία ράμπα που χαρακτηρίζεται επαρκής, ή καμία σημειωμένη. Τίποτα από τα δύο δεν σημαίνει ότι φτάνει εκεί ένα αναπηρικό αμαξίδιο."
  },
  "near-ramps.rated_stops_method": {
   "en": "Bus stops come from OpenStreetMap, read on {date}, which may lack some. The two sides of a street often have a stop each, and both count. The distance is a straight line from the stop.",

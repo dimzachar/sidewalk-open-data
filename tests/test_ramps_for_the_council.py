@@ -33,7 +33,7 @@ def question_ids(town):
 def test_the_question_counts_the_ramps_on_the_stretches_of_its_five_streets(town):
     ids = question_ids(town); n, _ = there(town, ids)
     for lang, said in asked(town).items():
-        want = T('question.text.ramps', lang, year='2022', all=lines(town, ids, lang)) if town == 'athens' else T('question.text.ramps_rated', lang, bad=n['not_adequate'], all=sum(n.values()))
+        want = T('question.text.ramps', lang, year='2022', all=lines(town, ids, lang)) if town == 'athens' else T('question.text.ramps_rated', lang, year='2019', bad=n['not_adequate'], all=sum(n.values()))
         assert said[4] == want and T('question.text.plan_ramps', lang) in said[5] and T('question.text.plan', lang) not in said[5]
         assert (TEXT['ramps.source.chania'][lang] in said[6]) == (town == 'chania')
 
@@ -47,7 +47,7 @@ def test_the_report_counts_them_for_the_streets_to_look_at_first(visit, town, bu
     known = lambda p: all(p[f'survey_sidewalk_{d}_class_m'] for d in SIDES) and walked(p) if name == 'athens' else all(p[f'survey_sidewalk_{d}_min_m'] is not None for d in SIDES)
     if lang == 'el':      # the names of the data. The English page writes them in Latin letters
         ids = {p['id'] for p in judged if p['street_name'] in names and known(p)}; n, _ = there(name, ids)
-        want = T('council.ramps', lang, year='2022', all=lines(name, ids, lang)) if name == 'athens' else T('council.ramps_rated', lang, bad=n['not_adequate'], all=sum(n.values())); assert said == re.sub('<.*?>', '', want)
+        want = T('council.ramps', lang, year='2022', all=lines(name, ids, lang)) if name == 'athens' else T('council.ramps_rated', lang, year='2019', bad=n['not_adequate'], all=sum(n.values())); assert said == re.sub('<.*?>', '', want)
     assert re.search(r'\d+ (?:of|από) \d+', said) and not re.search(r'[{}]|undefined', said) and not page.problems
 
 def test_a_report_is_printed_without_them_when_they_do_not_load(visit):

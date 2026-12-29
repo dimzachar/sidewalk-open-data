@@ -679,8 +679,8 @@
   "en": "Steps, crossings and kerbs here",
   "el": "Σκαλιά, διαβάσεις και κράσπεδα εδώ"},
  "found.rating": {
-  "en": "The <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">mobility plan</a> does not state who rated the ramps, when, or how. An adequate ramp does not mean that this street is accessible.",
-  "el": "Το <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">ΣΒΑΚ</a> δεν αναφέρει ποιος χαρακτήρισε τις ράμπες, πότε, ούτε πώς. Μια επαρκής ράμπα δεν σημαίνει ότι αυτός ο δρόμος είναι προσβάσιμος."},
+  "en": "The <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">mobility plan</a> rated the ramps in 2019, and does not state who did it, or how. An adequate ramp does not mean that this street is accessible.",
+  "el": "Το <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">ΣΒΑΚ</a> χαρακτήρισε τις ράμπες το 2019, και δεν αναφέρει ποιος το έκανε, ούτε πώς. Μια επαρκής ράμπα δεν σημαίνει ότι αυτός ο δρόμος είναι προσβάσιμος."},
  "found.dated": {
   "en": "dated {date}",
   "el": "με ημερομηνία {date}"},
@@ -843,9 +843,9 @@
  "survey.2022.metre": {
   "en": "Surveyed from street images, 2022",
   "el": "Αποτύπωση από εικόνες δρόμων, 2022"},
- "survey.undated.exact": {
-  "en": "Mobility plan, survey date not stated",
-  "el": "ΣΒΑΚ, η ημερομηνία αποτύπωσης δεν αναφέρεται"},
+ "survey.2019.exact": {
+  "en": "Surveyed for the mobility plan, summer to autumn 2019",
+  "el": "Αποτύπωση για το ΣΒΑΚ, καλοκαίρι έως φθινόπωρο 2019"},
  "survey.2023.access": {
   "en": "Surveyed on site for the plan of June 2023",
   "el": "Αυτοψία για το σχέδιο του Ιουνίου 2023"},

@@ -18,7 +18,7 @@
   "walk_classes": "exact",
   "about": "chania",
   "source": "chania",
-  "surveyed": "undated",
+  "surveyed": "2019",
   "download": "chania",
   "maps": "https://gis.chania.gr/"
  },
@@ -32,8 +32,8 @@
    "el": "Στα Χανιά, το {n}% των πεζοδρομίων που μετρήθηκαν στενεύει κάτω από 1,5 μ. ή λείπει"
   },
   "lead.chania": {
-   "en": "The widths come from the municipality’s mobility plan, in metres, and cover the main streets. The source does not state when they were measured. The other streets are drawn, but their widths are unknown.",
-   "el": "Τα πλάτη προέρχονται από το Σχέδιο Βιώσιμης Αστικής Κινητικότητας (ΣΒΑΚ) του δήμου, σε μέτρα, και αφορούν τους κύριους δρόμους. Η πηγή δεν αναφέρει πότε μετρήθηκαν. Οι υπόλοιποι δρόμοι φαίνονται στον χάρτη, αλλά τα πλάτη τους είναι άγνωστα."
+   "en": "The widths come from the municipality’s mobility plan, in metres, and cover the main streets. They were measured from summer to autumn 2019, so a street can have changed since. The other streets are drawn, but their widths are unknown.",
+   "el": "Τα πλάτη προέρχονται από το Σχέδιο Βιώσιμης Αστικής Κινητικότητας (ΣΒΑΚ) του δήμου, σε μέτρα, και αφορούν τους κύριους δρόμους. Μετρήθηκαν από καλοκαίρι έως φθινόπωρο 2019, άρα κάποιος δρόμος μπορεί να έχει αλλάξει. Οι υπόλοιποι δρόμοι φαίνονται στον χάρτη, αλλά τα πλάτη τους είναι άγνωστα."
   },
   "steps.title.chania": {
    "en": "Wheelchair ramps",
@@ -48,8 +48,8 @@
    "el": "<b>Μια επαρκής ράμπα δεν σημαίνει ότι ο δρόμος είναι προσβάσιμος.</b> Αυτή η προβολή δεν δείχνει ποιους δρόμους μπορεί να χρησιμοποιήσει ένα αναπηρικό αμαξίδιο, γιατί η ελεύθερη ζώνη όδευσης και η κλίση δεν μετρήθηκαν. <b>Όπου δεν υπάρχει ράμπα στον χάρτη, είναι άγνωστο,</b> όχι ότι δεν υπάρχει."
   },
   "steps.from.chania": {
-   "en": "The ratings are from the <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">mobility plan of the Municipality of Chania</a>. It does not state who made them, when, or what counts as adequate.",
-   "el": "Οι χαρακτηρισμοί προέρχονται από το <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">ΣΒΑΚ του Δήμου Χανίων</a>. Δεν αναφέρει ποιος τους έκανε, πότε, ούτε τι θεωρείται επαρκές."
+   "en": "The ratings are from the <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">mobility plan of the Municipality of Chania</a>. They were made in 2019. The plan does not state by whom, or what counts as adequate.",
+   "el": "Οι χαρακτηρισμοί προέρχονται από το <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">ΣΒΑΚ του Δήμου Χανίων</a>. Έγιναν το 2019. Το ΣΒΑΚ δεν αναφέρει ποιος τους έκανε, ούτε τι θεωρείται επαρκές."
   },
   "found.here.chania": {
    "en": "Ramps here",
@@ -60,8 +60,8 @@
    "el": "Καμία ράμπα του ΣΒΑΚ δεν αντιστοιχίστηκε σε αυτό το τμήμα. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει."
   },
   "from.chania": {
-   "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en\">Street network of the mobility plan</a>, Municipality of Chania.</b> Road width and the narrowest and widest point of each sidewalk, for 45 km of main streets. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no survey date.",
-   "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en\">Οδικό δίκτυο του ΣΒΑΚ</a>, Δήμος Χανίων.</b> Πλάτος οδοστρώματος και το στενότερο και φαρδύτερο σημείο κάθε πεζοδρομίου, για 45 χλμ. κύριων δρόμων. Δημοσιεύεται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, χωρίς ημερομηνία αποτύπωσης."
+   "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en\">Street network of the mobility plan</a>, Municipality of Chania.</b> Road width and the narrowest and widest point of each sidewalk, for 45 km of main streets. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, surveyed from summer to autumn 2019 according to the plan’s <a href=\"https://drive.google.com/file/d/1HsFLoCVFQpWxCOrcafCJ09D5TrTbX6l_/view\">report on the existing situation</a> (pages 25 and 51).",
+   "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_net_road_study_area?locale=en\">Οδικό δίκτυο του ΣΒΑΚ</a>, Δήμος Χανίων.</b> Πλάτος οδοστρώματος και το στενότερο και φαρδύτερο σημείο κάθε πεζοδρομίου, για 45 χλμ. κύριων δρόμων. Δημοσιεύεται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, με αποτύπωση από καλοκαίρι έως φθινόπωρο 2019 σύμφωνα με την <a href=\"https://drive.google.com/file/d/1HsFLoCVFQpWxCOrcafCJ09D5TrTbX6l_/view\">έκθεση του ΣΒΑΚ για την υφιστάμενη κατάσταση</a> (σελίδες 25 και 51)."
   },
   "from.chania_plan": {
    "en": "<b>Planned width</b> of the whole street comes from the same network. It is shown unless the blocks of the approved city plan contradict it.",
@@ -76,12 +76,12 @@
    "el": "Στάσεις όπου κάθε σημειωμένη ράμπα κοντά κρίθηκε μη επαρκής"
   },
   "from.chania_ramps": {
-   "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ramps of the mobility plan</a>, Municipality of Chania.</b> 870 places with a ramp, each rated adequate or not adequate. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no date.",
-   "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ράμπες του ΣΒΑΚ</a>, Δήμος Χανίων.</b> 870 σημεία με ράμπα, που χαρακτηρίζονται επαρκή ή μη επαρκή. Δημοσιεύονται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, χωρίς ημερομηνία."
+   "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ramps of the mobility plan</a>, Municipality of Chania.</b> 870 places with a ramp, each rated adequate or not adequate. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, surveyed from summer to autumn 2019 according to the plan’s <a href=\"https://drive.google.com/file/d/1HsFLoCVFQpWxCOrcafCJ09D5TrTbX6l_/view\">report on the existing situation</a> (page 51).",
+   "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ράμπες του ΣΒΑΚ</a>, Δήμος Χανίων.</b> 870 σημεία με ράμπα, που χαρακτηρίζονται επαρκή ή μη επαρκή. Δημοσιεύονται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, με αποτύπωση από καλοκαίρι έως φθινόπωρο 2019 σύμφωνα με την <a href=\"https://drive.google.com/file/d/1HsFLoCVFQpWxCOrcafCJ09D5TrTbX6l_/view\">έκθεση του ΣΒΑΚ για την υφιστάμενη κατάσταση</a> (σελίδα 51)."
   },
   "way.line.chania": {
-   "en": "<b>Marked on the sidewalks</b> by the mobility plan (no date), in metres from {from}: {sides}. Width left there: unknown.",
-   "el": "<b>Σημειωμένα στα πεζοδρόμια</b> από το ΣΒΑΚ (χωρίς ημερομηνία), με την απόσταση σε μέτρα από {from}: {sides}. Πλάτος που μένει εκεί: άγνωστο."
+   "en": "<b>Marked on the sidewalks</b> by the mobility plan (2019), in metres from {from}: {sides}. Width left there: unknown.",
+   "el": "<b>Σημειωμένα στα πεζοδρόμια</b> από το ΣΒΑΚ (2019), με την απόσταση σε μέτρα από {from}: {sides}. Πλάτος που μένει εκεί: άγνωστο."
   },
   "ramps.source.chania": {
    "en": "layer of ramps, https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea",
@@ -188,12 +188,12 @@
    "el": "το βορειοδυτικό άκρο του"
   },
   "read.chania_marks": {
-   "en": "<b>Obstacles are where the mobility plan marks them.</b> It marks 3,596 places and 9.2 km of sidewalk, without a date, and does not say what an obstacle is or what width is left. A sidewalk without a mark may not be free. Some sidewalks that it marks as missing also have a width in the same plan. There the width stays unknown.",
-   "el": "<b>Τα εμπόδια είναι εκεί όπου τα σημειώνει το ΣΒΑΚ.</b> Σημειώνει 3.596 σημεία και 9,2 χλμ. πεζοδρομίων, χωρίς ημερομηνία, και δεν λέει τι είναι ένα εμπόδιο ή πόσο πλάτος μένει. Ένα πεζοδρόμιο χωρίς σημείωση μπορεί να μην είναι ελεύθερο. Κάποια πεζοδρόμια που σημειώνει ότι λείπουν έχουν και πλάτος στο ίδιο σχέδιο. Εκεί το πλάτος μένει άγνωστο."
+   "en": "<b>Obstacles are where the mobility plan marks them.</b> It marks 3,596 places and 9.2 km of sidewalk, as they were in 2019, and does not say what an obstacle is or what width is left. A sidewalk without a mark may not be free. Some sidewalks that it marks as missing also have a width in the same plan. There the width stays unknown.",
+   "el": "<b>Τα εμπόδια είναι εκεί όπου τα σημειώνει το ΣΒΑΚ.</b> Σημειώνει 3.596 σημεία και 9,2 χλμ. πεζοδρομίων, όπως ήταν το 2019, και δεν λέει τι είναι ένα εμπόδιο ή πόσο πλάτος μένει. Ένα πεζοδρόμιο χωρίς σημείωση μπορεί να μην είναι ελεύθερο. Κάποια πεζοδρόμια που σημειώνει ότι λείπουν έχουν και πλάτος στο ίδιο σχέδιο. Εκεί το πλάτος μένει άγνωστο."
   },
   "from.chania_marks": {
-   "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia?locale=en\">Obstacles of the mobility plan</a>, Municipality of Chania.</b> Single places, and <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_empodia_grammika?locale=en\">lengths of sidewalk</a> that are missing, in bad condition or hard to walk. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no date.",
-   "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia?locale=en\">Εμπόδια του ΣΒΑΚ</a>, Δήμος Χανίων.</b> Μεμονωμένα σημεία, και <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_empodia_grammika?locale=en\">μήκη πεζοδρομίου</a> που λείπει, είναι σε κακή κατάσταση ή δύσβατο. Δημοσιεύονται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, χωρίς ημερομηνία."
+   "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia?locale=en\">Obstacles of the mobility plan</a>, Municipality of Chania.</b> Single places, and <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_empodia_grammika?locale=en\">lengths of sidewalk</a> that are missing, in bad condition or hard to walk. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, surveyed from summer to autumn 2019 according to the plan’s <a href=\"https://drive.google.com/file/d/1HsFLoCVFQpWxCOrcafCJ09D5TrTbX6l_/view\">report on the existing situation</a> (page 51).",
+   "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia?locale=en\">Εμπόδια του ΣΒΑΚ</a>, Δήμος Χανίων.</b> Μεμονωμένα σημεία, και <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_empodia_grammika?locale=en\">μήκη πεζοδρομίου</a> που λείπει, είναι σε κακή κατάσταση ή δύσβατο. Δημοσιεύονται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, με αποτύπωση από καλοκαίρι έως φθινόπωρο 2019 σύμφωνα με την <a href=\"https://drive.google.com/file/d/1HsFLoCVFQpWxCOrcafCJ09D5TrTbX6l_/view\">έκθεση του ΣΒΑΚ για την υφιστάμενη κατάσταση</a> (σελίδα 51)."
   },
   "way.parked.chania": {"en": "<b>Parked illegally on the sidewalk</b> when the mobility plan counted, between summer and autumn 2019: {sides}. Each count is for the whole side of the block.", "el": "<b>Παράνομα σταθμευμένα πάνω στο πεζοδρόμιο</b> όταν μέτρησε το ΣΒΑΚ, από καλοκαίρι έως φθινόπωρο 2019: {sides}. Κάθε μέτρηση αφορά όλη την πλευρά του τετραγώνου."},
   "way.vehicles.one.chania": {"en": "{n} vehicle", "el": "{n} όχημα"},
@@ -206,8 +206,8 @@
    "el": "<b>Σε κάποιους δρόμους οι δύο πλευρές μπορεί να είναι αντίστροφα.</b> Σε 623 τμήματα οι δύο πλευρές διαφέρουν. Οι άλλοι χάρτες του δήμου επιβεβαιώνουν τις πλευρές σε 48 από αυτά, τις διαψεύδουν σε 13 και δεν δίνουν απάντηση για τα άλλα 562. Η καρτέλα του δρόμου το αναφέρει όπου οι πλευρές δεν έχουν επιβεβαιωθεί."
   },
   "read.chania_ramps": {
-   "en": "<b>The ramp ratings are the plan’s own.</b> It does not state who made them, when, or what counts as adequate. An adequate ramp does not mean that the street is accessible.",
-   "el": "<b>Οι χαρακτηρισμοί για τις ράμπες είναι του ΣΒΑΚ.</b> Δεν αναφέρει ποιος τους έκανε, πότε, ούτε τι θεωρείται επαρκές. Μια επαρκής ράμπα δεν σημαίνει ότι ο δρόμος είναι προσβάσιμος."
+   "en": "<b>The ramp ratings are the plan’s own, of 2019.</b> It does not state who made them, or what counts as adequate. An adequate ramp does not mean that the street is accessible.",
+   "el": "<b>Οι χαρακτηρισμοί για τις ράμπες είναι του ΣΒΑΚ, από το 2019.</b> Δεν αναφέρει ποιος τους έκανε, ούτε τι θεωρείται επαρκές. Μια επαρκής ράμπα δεν σημαίνει ότι ο δρόμος είναι προσβάσιμος."
   },
   "read.chania_columns": {
    "en": "<b>The source does not explain its columns.</b> Their meaning was worked out by comparing them with the municipality’s kerb survey and city plan blocks. Confidence is low where the road width differs from the kerb survey by more than 2 m.",
@@ -242,8 +242,8 @@
    "el": "Διασχίσεις με ράμπα μη επαρκή: {n}"
   },
   "route.method.chania": {
-   "en": "A route follows one side of each street and changes sides only at a junction, where each crossing counts as 10 more metres. With “Avoid ramps rated not adequate” on, a crossing with such a ramp counts as 150 metres more, and one whose ramps are not known on both sides as 75. So it avoids them where the detour is short, and some can remain. The mobility plan does not say who rated the ramps, when, or what counts as adequate. Most streets have no width in the plan, so much of a route can be unknown. Crossing a pedestrian street is not counted.",
-   "el": "Η διαδρομή ακολουθεί μία πλευρά κάθε δρόμου και αλλάζει πλευρά μόνο σε διασταύρωση, όπου κάθε διάσχιση μετρά για 10 μέτρα επιπλέον. Με την «Αποφυγή ραμπών που κρίθηκαν μη επαρκείς», μια διάσχιση με τέτοια ράμπα μετρά για 150 μέτρα ακόμη, και μία χωρίς στοιχεία για τις ράμπες και των δύο πλευρών για 75. Έτσι τις αποφεύγει όπου η παράκαμψη είναι μικρή, και κάποιες μπορεί να μένουν. Το ΣΒΑΚ δεν λέει ποιος έκρινε τις ράμπες, πότε, ή τι σημαίνει επαρκής. Οι περισσότεροι δρόμοι δεν έχουν πλάτος στο σχέδιο, άρα μεγάλο μέρος μιας διαδρομής μπορεί να είναι άγνωστο. Η διάσχιση πεζοδρόμου δεν μετρά."
+   "en": "A route follows one side of each street and changes sides only at a junction, where each crossing counts as 10 more metres. With “Avoid ramps rated not adequate” on, a crossing with such a ramp counts as 150 metres more, and one whose ramps are not known on both sides as 75. So it avoids them where the detour is short, and some can remain. The mobility plan rated the ramps in 2019, and does not say who did it or what counts as adequate. Most streets have no width in the plan, so much of a route can be unknown. Crossing a pedestrian street is not counted.",
+   "el": "Η διαδρομή ακολουθεί μία πλευρά κάθε δρόμου και αλλάζει πλευρά μόνο σε διασταύρωση, όπου κάθε διάσχιση μετρά για 10 μέτρα επιπλέον. Με την «Αποφυγή ραμπών που κρίθηκαν μη επαρκείς», μια διάσχιση με τέτοια ράμπα μετρά για 150 μέτρα ακόμη, και μία χωρίς στοιχεία για τις ράμπες και των δύο πλευρών για 75. Έτσι τις αποφεύγει όπου η παράκαμψη είναι μικρή, και κάποιες μπορεί να μένουν. Το ΣΒΑΚ έκρινε τις ράμπες το 2019, και δεν λέει ποιος το έκανε ή τι σημαίνει επαρκής. Οι περισσότεροι δρόμοι δεν έχουν πλάτος στο σχέδιο, άρα μεγάλο μέρος μιας διαδρομής μπορεί να είναι άγνωστο. Η διάσχιση πεζοδρόμου δεν μετρά."
   }
  },
  "about": {
@@ -289,8 +289,8 @@
    "chania-survey": {
     "from": "chania",
     "method": {
-     "en": "Metres from the street network of the mobility plan: the road, and the narrowest and widest point of each sidewalk. The layer has no survey date and no description of its columns, so each was checked against another municipal layer. Left and right may be swapped on some streets.",
-     "el": "Μέτρα από το οδικό δίκτυο του ΣΒΑΚ: το οδόστρωμα, και το στενότερο και πλατύτερο σημείο κάθε πεζοδρομίου. Το επίπεδο δεν έχει ημερομηνία αποτύπωσης ούτε περιγραφή των στηλών του, γι’ αυτό καθεμία ελέγχθηκε με άλλο επίπεδο του δήμου. Σε κάποιους δρόμους το αριστερά και το δεξιά μπορεί να είναι ανάποδα."
+     "en": "Metres from the street network of the mobility plan: the road, and the narrowest and widest point of each sidewalk. The plan’s report dates the survey to summer to autumn 2019. The layer has no description of its columns, so each was checked against another municipal layer. Left and right may be swapped on some streets.",
+     "el": "Μέτρα από το οδικό δίκτυο του ΣΒΑΚ: το οδόστρωμα, και το στενότερο και πλατύτερο σημείο κάθε πεζοδρομίου. Η έκθεση του ΣΒΑΚ τοποθετεί την αποτύπωση από καλοκαίρι έως φθινόπωρο 2019. Το επίπεδο δεν έχει περιγραφή των στηλών του, γι’ αυτό καθεμία ελέγχθηκε με άλλο επίπεδο του δήμου. Σε κάποιους δρόμους το αριστερά και το δεξιά μπορεί να είναι ανάποδα."
     }
    },
    "chania-city-plan": {
@@ -306,8 +306,8 @@
     "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en",
     "published": null,
     "method": {
-     "en": "Lines from the municipality’s layer svak_lin_rampes_amea, CC BY 4.0, mostly round a street corner, so one can stand for more than one ramp. Changed here: doubles were left out, and each was matched to the streets beside it. The rating is the plan’s own. It does not say who made it, when, or what counts as adequate.",
-     "el": "Γραμμές από το επίπεδο svak_lin_rampes_amea του δήμου, CC BY 4.0, συνήθως γύρω από μια γωνία, άρα μία μπορεί να αντιστοιχεί σε περισσότερες ράμπες. Αλλαγές εδώ: παραλείφθηκαν οι διπλές, και καθεμία αντιστοιχίστηκε στους δρόμους δίπλα της. Ο χαρακτηρισμός είναι του ίδιου του ΣΒΑΚ. Δεν λέει ποιος τον έκανε, πότε, ή τι θεωρείται επαρκές."
+     "en": "Lines from the municipality’s layer svak_lin_rampes_amea, CC BY 4.0, mostly round a street corner, so one can stand for more than one ramp. Changed here: doubles were left out, and each was matched to the streets beside it. The rating is the plan’s own, of 2019. It does not say who made it, or what counts as adequate.",
+     "el": "Γραμμές από το επίπεδο svak_lin_rampes_amea του δήμου, CC BY 4.0, συνήθως γύρω από μια γωνία, άρα μία μπορεί να αντιστοιχεί σε περισσότερες ράμπες. Αλλαγές εδώ: παραλείφθηκαν οι διπλές, και καθεμία αντιστοιχίστηκε στους δρόμους δίπλα της. Ο χαρακτηρισμός είναι του ίδιου του ΣΒΑΚ, από το 2019. Δεν λέει ποιος τον έκανε, ή τι θεωρείται επαρκές."
     }
    },
    "chania-marks": {
@@ -316,8 +316,8 @@
     "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia?locale=en",
     "published": null,
     "method": {
-     "en": "Places and lengths of sidewalk that the mobility plan marks, from two layers of the municipality (svak_poi_simeiaka_empodia and svak_lin_empodia_grammika, CC BY 4.0). Changed here: each was placed on the nearest street and its side, in whole metres along it, and doubles and marks beside no street were left out. The layers have no date, and do not say what an obstacle is or what width is left.",
-     "el": "Σημεία και μήκη πεζοδρομίου που σημειώνει το ΣΒΑΚ, από δύο επίπεδα του δήμου (svak_poi_simeiaka_empodia και svak_lin_empodia_grammika, CC BY 4.0). Αλλαγές εδώ: καθένα τοποθετήθηκε στον κοντινότερο δρόμο και στην πλευρά του, σε ακέραια μέτρα κατά μήκος του, και παραλείφθηκαν τα διπλά και όσα δεν είναι δίπλα σε δρόμο. Τα επίπεδα δεν έχουν ημερομηνία και δεν λένε τι είναι ένα εμπόδιο ή πόσο πλάτος μένει."
+     "en": "Places and lengths of sidewalk that the mobility plan marks, from two layers of the municipality (svak_poi_simeiaka_empodia and svak_lin_empodia_grammika, CC BY 4.0). Changed here: each was placed on the nearest street and its side, in whole metres along it, and doubles and marks beside no street were left out. The plan’s report dates the survey to summer to autumn 2019. The layers do not say what an obstacle is or what width is left.",
+     "el": "Σημεία και μήκη πεζοδρομίου που σημειώνει το ΣΒΑΚ, από δύο επίπεδα του δήμου (svak_poi_simeiaka_empodia και svak_lin_empodia_grammika, CC BY 4.0). Αλλαγές εδώ: καθένα τοποθετήθηκε στον κοντινότερο δρόμο και στην πλευρά του, σε ακέραια μέτρα κατά μήκος του, και παραλείφθηκαν τα διπλά και όσα δεν είναι δίπλα σε δρόμο. Η έκθεση του ΣΒΑΚ τοποθετεί την αποτύπωση από καλοκαίρι έως φθινόπωρο 2019. Τα επίπεδα δεν λένε τι είναι ένα εμπόδιο ή πόσο πλάτος μένει."
     }
    }
   }

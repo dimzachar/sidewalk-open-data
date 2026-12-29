@@ -222,12 +222,12 @@ describe("the answers", () => {
 		expect(poor.every(({ marks }) => [marks?.left?.condition, marks?.right?.condition].includes("poor"))).toBe(true);
 	});
 
-	it("give the exact places in Chania without a date, and where the line starts", async () => {
+	it("give the exact places in Chania with the year of the survey, and where the line starts", async () => {
 		const { body } = await ask("find_street", { town: "chania", name: "Σελίνου" });
 		const exact = body.stretches.filter(({ marks }) => marks?.left?.places ?? marks?.right?.places);
 		expect(exact.length).toBeGreaterThan(0);
 		expect(exact.every(({ line_starts: at }) => at.lat > 35 && at.lon > 23)).toBe(true);
-		expect(body.about_marks.towns).toMatchObject([{ town: "chania", recorded: [{ subject: "in_the_way", date: null }] }]);
+		expect(body.about_marks.towns).toMatchObject([{ town: "chania", recorded: [{ subject: "in_the_way", date: "2019" }] }]);
 	});
 
 	it("give the worn sidewalks of Irakleio, and name no side where the plan does not", async () => {
@@ -259,10 +259,10 @@ describe("the answers", () => {
 		).toBe(true);
 	});
 
-	it("give the plan's rating in Chania without a date, and call nothing missing that is not drawn", async () => {
+	it("give the plan's rating in Chania with its year, and call nothing missing that is not drawn", async () => {
 		const chania = (await ask("ramps_and_crossings", { lat: 35.517195, lon: 24.010156, radius_m: 50 })).body;
 		expect(chania.features[0]).toMatchObject({ feature: "ramp", rating: "adequate", source: "chania-ramps" });
-		expect(chania.features.some((one) => "date" in one)).toBe(false);
+		expect(chania.features.every(({ date }) => date === "2019")).toBe(true);
 		const none = (await ask("ramps_and_crossings", { lat: 38.8985, lon: 22.433 })).body;
 		expect(none.note).toContain("does not mean");
 		expect(none.towns_with_any.toSorted()).toEqual(["agios-nikolaos", "athens", "chania", "elounda"]);

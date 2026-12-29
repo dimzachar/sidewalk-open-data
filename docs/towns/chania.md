@@ -2,7 +2,7 @@
 
 `scripts/build_chania.py` makes one record per street stretch, 3,110 in all, from layers of the municipality's map server, `gisservices.chania.gr`. Widths come from the street network of its mobility plan (`svak_lin_net_road_study_area`). They cover 820 stretches of main street, about 45 km. The other 125 km of streets are drawn with unknown widths. Streets that the layer calls unopened are left out.
 
-The layer has no survey date and no description of its columns. Each was checked against another municipal layer before use:
+The layer has no description of its columns. Each was checked against another municipal layer before use:
 
 | Column | Read as | Check |
 |---|---|---|
@@ -11,6 +11,27 @@ The layer has no survey date and no description of its columns. Each was checked
 | `pez_l_min`, `pez_l_max`, `pez_r_min`, `pez_r_max` | Narrowest and widest point of each sidewalk: `survey_sidewalk_*_min_m`, `_max_m` | Against the distance from kerb to planned block, which is rougher: about half within 0.5 m |
 
 So a street whose `wid_sxed` is below its road width is not an error. The plan is narrower than the street.
+
+## When it was surveyed
+
+`survey_date` and the ramps' `date` are 2019. The layers give no date. The plan's own [report on the existing situation](https://drive.google.com/file/d/1HsFLoCVFQpWxCOrcafCJ09D5TrTbX6l_/view) (deliverable P 6.1, March 2020) does. It made one inventory of all main streets, about 45 km and about 800 stretches, from summer to autumn 2019 (page 25). In parallel, along the same streets, it recorded the width of the sidewalks, the obstacles, and the ramps, adequate or not (page 51).
+
+The layers were matched to it on 2026-12-29:
+
+| Layer | In the report | In the layer |
+|---|---|---|
+| Streets marked `main_net` | about 800, 45 to 46 km; by class 2, 21 and 23 km (table 12) | 820, 45.6 km; 2.4, 20.1 and 23.2 km |
+| Lanes | two-way with one lane each way 18 km, one-way with one lane 21 km and with two 6 km (table 14) | 17.5, 20.9 and 7.2 km |
+| Road width, without sidewalks | under 7 m 13 km, 7 to 10 m 24 km, 10 to 15 m 9 km (table 12) | 13.2, 26.0 and 6.5 km |
+| Mean sidewalk width by class | 1.5, 1.8 and 1.6 m (table 15), 1.7 m in all (page 123) | 1.5, 1.9 and 1.6 m, 1.7 m in all, without the zeros |
+| Ramps | maps on pages 125 to 127, green for adequate and red for not | laid over the maps, 429 of the 430 marks have a ramp, and 697 of 724 ramps on a mark have its colour |
+| Obstacles | recorded only where free passage is not secured (page 51); map of the sides with and without it (page 124) | not free on 78% of the sides with a mark and on 15% of the others, whether the sidewalk is wide or narrow |
+
+The road widths of 7 m and more do not match to the kilometre, so the layer may have been corrected after the report.
+
+`survey_date` stands on the main streets, and on the few side streets to which a mark or a count of this inventory was matched. The report also confirms two columns: its road widths leave out the sidewalks, and its widths by the city plan include them (page 77).
+
+## What the columns hold
 
 - The sidewalk widths are metres, not the ranges of Agios Nikolaos, and have columns of their own. The page colours a side by its narrowest point.
 - Left and right follow the drawn line. `side_check` compares them with the municipality's other layers: the distance from the kerbs (`mbm_lin_kraspedo`) or the drawn sidewalks (`svak_pol_pezodromia`) to the planned blocks, where it shows one sidewalk clearly wider. A side without a sidewalk is checked against the obstacle layer.
@@ -21,12 +42,12 @@ So a street whose `wid_sxed` is below its road width is not an error. The plan i
 - `confidence` is `low` where the road width is more than 2 m from the kerb survey.
 - `today_basis` is `mobility_plan`: the road, give or take 0.5 m, plus both sidewalks. `plan_state` works as in Agios Nikolaos.
 - `data/chania-access.geojson` holds the 870 ramps of `svak_lin_rampes_amea` (872 lines, two of them drawn twice). Each is a line, mostly round a street corner, so one line may stand for more than one ramp. The page marks its middle. `stretches` are the streets nearest to its ends and middle, within 10 m.
-  - `rating` is the plan's own: 468 `adequate`, 402 `not_adequate`. The layer and its catalogue entry do not say who rated the ramps, when, or what counts as adequate, so `date` is blank.
+  - `rating` is the plan's own: 468 `adequate`, 402 `not_adequate`. The layer and its catalogue entry do not say who rated the ramps or what counts as adequate.
   - An adequate ramp does not say that a street is accessible. No ramp means unknown.
   - The letters to the municipality give the number rated not adequate beside a street. A ramp at a corner belongs to both streets, so these numbers are never added up.
   - "Problems on this map" lists the places where ramps are marked within 100 m and every one is rated not adequate: 2 of 18 schools and 20 of 125 bus stops. No ramp is marked near 1 school and 19 stops. They are counted and not listed, because the plan may not have looked there. `scripts/near_ramps.py` works this out with every build, from `data/places/chania.json`. Each place leads to the letter about the street that has the most of these ramps, and to its page on `/school` or `/stop` where it has one.
 - `survey_marks_left` and `survey_marks_right` hold what the plan marks on each sidewalk, and where: `obstacle:12|48;bad:10-45` is an obstacle 12 m and another 48 m from the first point of the stretch, and paving in bad condition from 10 to 45 m. 3,596 places and 9.2 km of sidewalk, on 681 stretches. "In a wheelchair's way" in `README.md` says where they are shown.
-  - Places are the 3,616 points of `svak_poi_simeiaka_empodia`: `obstacle`, `steps`, `raised` (a raised edge) and `kiosk`. Lengths are the 312 lines of `svak_lin_empodia_grammika`: `problem`, `rough` (hard to walk), `bad` (bad condition), `taken` (occupied), `broken_off` (interrupted) and `missing` (no sidewalk). These are the source's own words. It does not say what an obstacle is, what width is left, who judged it or when. So the letters do not ask to clear any of these marks, also not where a sidewalk is `taken` (17 marks on sidewalks of 1.5 m or more): it can be a stand or a wall.
+  - Places are the 3,616 points of `svak_poi_simeiaka_empodia`: `obstacle`, `steps`, `raised` (a raised edge) and `kiosk`. Lengths are the 312 lines of `svak_lin_empodia_grammika`: `problem`, `rough` (hard to walk), `bad` (bad condition), `taken` (occupied), `broken_off` (interrupted) and `missing` (no sidewalk). These are the source's own words. It does not say what an obstacle is, what width is left or who judged it. The report names poles, steps and trees as examples, and does not give the kind of each. So the letters do not ask to clear any of these marks, also not where a sidewalk is `taken` (17 marks on sidewalks of 1.5 m or more): it can be a stand or a wall.
   - A mark belongs to the nearest main street within 10 m, because the plan walked those, and else to the nearest street within 15 m. 3,441 of the 3,616 points lie on a sidewalk that the municipality drew. Its side comes from where it is drawn, so the doubt about left and right in `side_check` is only about the widths.
   - Left out: 3 points drawn twice, 4 beside no street, 5 drawn less than 1 m from the middle of their street, so on neither side of it, 6 marks on pedestrian streets and 2 on a side without a sidewalk. The lines add up to 14.6 km, but some are drawn there and back again, and about 1 km runs beside no street, such as round corners.
   - `missing` can stand on a side where the plan also gives a width. That width stays blank where most of the side is marked so, as above.
