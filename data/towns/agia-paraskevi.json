@@ -23,6 +23,14 @@
    "en": "The municipality has a second layer, for <a href=\"https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_tropop_ex\">blocks that were changed later</a>, and both are used. Its road layer has no width.",
    "el": "Ο δήμος έχει και δεύτερο επίπεδο, για <a href=\"https://data.europa.eu/data/datasets/gis-agia-paraskevi-wms-vec-tsp_pol_ot_tropop_ex\">τετράγωνα που τροποποιήθηκαν αργότερα</a>, και χρησιμοποιούνται και τα δύο. Το επίπεδο δρόμων του δεν έχει πλάτος."
   },
+  "question.text.finding.plan.agia-paraskevi": {
+   "en": "What is planned for the sidewalks that are inadequate and for the obstacles on them, on which streets, by when and with what money?",
+   "el": "Τι προβλέπεται για τα πεζοδρόμια που είναι ανεπαρκή και για τα εμπόδια πάνω τους, σε ποιους δρόμους, έως πότε και με ποια χρήματα;"
+  },
+  "question.text.finding.others.agia-paraskevi": {
+   "en": "The same page lists the widths of roads and sidewalks among what was recorded. Will the municipality publish them, street by street, for anyone to use?",
+   "el": "Η ίδια σελίδα αναφέρει τα πλάτη οδοστρωμάτων και πεζοδρομίων σε όσα καταγράφηκαν. Θα τα δημοσιεύσει ο δήμος, ανά δρόμο, για να τα χρησιμοποιεί όποιος θέλει;"
+  },
   "area.agia-paraskevi": {
    "en": "Agia Paraskevi",
    "el": "Αγία Παρασκευή"
@@ -81,6 +89,29 @@
   "email": "dimos@agiaparaskevi.gr",
   "page": "https://www.agiaparaskevi.gr/portal/epikoinonia-n2",
   "seen": "2026-12-28"
+ },
+ "finding": {
+  "en": "The municipality’s own mobility plan (slides of 31 March 2022, page 22 of the file) says that many parts of the main streets have wide enough sidewalks, that the sidewalks are inadequate in several other parts and on local streets, and that trees, poles and signs on them often make walking difficult.",
+  "el": "Το ΣΒΑΚ του ίδιου του δήμου (παρουσίαση της 31 Μαρτίου 2022, σελίδα 22 του αρχείου) λέει ότι πολλά τμήματα του βασικού οδικού δικτύου έχουν πεζοδρόμια με επαρκές πλάτος, ότι σε αρκετά άλλα τμήματά του και στο τοπικό δίκτυο τα πεζοδρόμια είναι ανεπαρκή, και ότι δέντρα, ιστοί φωτισμού και πινακίδες πάνω τους συχνά δυσκολεύουν τους πεζούς.",
+  "why": {
+   "en": "It does not say on which streets.",
+   "el": "Δεν λέει σε ποιους δρόμους."
+  },
+  "url": "https://drive.google.com/file/d/1QkX6h57_6FqqY3xNgg_lo0RJV_CvIfy3/view"
+ },
+ "finding_about": {
+  "plan": {
+   "en": "Mobility plan (ΣΒΑΚ), slides of the second public consultation",
+   "el": "ΣΒΑΚ, παρουσίαση της 2ης δημόσιας διαβούλευσης"
+  },
+  "page": "22 of the file",
+  "published": "2022-03",
+  "published_from": "plan",
+  "counts": {
+   "en": "What visits to the streets found for the plan. It does not say on which streets. A sentence of the plan, without a figure.",
+   "el": "Όσα διαπιστώθηκαν στις αυτοψίες για το σχέδιο. Δεν λέει σε ποιους δρόμους. Διατύπωση του σχεδίου, χωρίς αριθμό."
+  },
+  "kept_apart": "CC BY-SA 3.0"
  },
  "access_plan": {
   "approved": true,

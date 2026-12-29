@@ -32,7 +32,7 @@ def test_the_question_for_the_council_quotes_it_beside_the_headline_with_its_add
         own = FINDINGS[town]; assert own[lang] in text[1].split('\n') or f"{own[lang]} {own.get('why', {}).get(lang)}" in text[1].split('\n')
         assert own['url'] in text[-2] and sum(p.count(own[lang]) for p in text) == 1
 
-@pytest.mark.parametrize('town, locale', [('chania', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('larissa', 'en-GB')])
+@pytest.mark.parametrize('town, locale', [('chania', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('agia-paraskevi', 'el-GR'), ('larissa', 'en-GB')])
 def test_the_report_has_it_under_the_headline(visit, town, locale):
     page = visit(town=town, locale=locale); sheets = report(page); box = page.locator('#paper .own'); own = FINDINGS.get(town)
     assert box.count() == bool(own) and len(sheets) <= 4 and not page.problems

@@ -53,14 +53,14 @@ def test_lamia_asks_about_its_plan_already(): assert 'lamia' not in PLANS and '�
 
 @pytest.mark.parametrize('town', UNMEASURED)
 def test_a_town_without_widths_is_asked_about_measuring_and_nothing_is_claimed(town):
-    plan = PLANS.get(town); held = (plan or {}).get('recorded')
+    plan = PLANS.get(town); held = (plan or {}).get('recorded'); works = (ROOT / f'data/proposed/{town}.json').exists()      # what the plan's public maps propose: tests/test_proposed.py
     for lang, parts in read(f'{town}-question.json').items():
         T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign')
-        assert known.split('\n') == [T('measure.none').replace('{url}', ADDRESS), T('measure.law'), *([plan[lang]] if plan else []), *([held[lang]] if held else [])]
-        second = 'measure.plan' if not plan else ('measure.works_read' if plan.get('online') else 'measure.works') if plan['approved'] else 'measure.approved'      # nobody asks whether there is a plan that is known, nor whether an approved one was approved
+        known = [x for x in known.split('\n') if not (works and x.startswith(T('measure.proposed').split('{')[0]))]; assert known == [T('measure.none').replace('{url}', ADDRESS), T('measure.law'), *([plan[lang]] if plan else []), *([held[lang]] if held else [])]
+        second = 'measure.works_proposed' if works else 'measure.plan' if not plan else ('measure.works_read' if plan.get('online') else 'measure.works') if plan['approved'] else 'measure.approved'      # nobody asks whether there is a plan that is known, nor whether an approved one was approved
         assert ask.split('\n') == [T('ask'), f"1. {T('measure.recorded' if held else 'measure.data')}", f'2. {T(second)}', f"3. {T('measure.next')}"]
-        assert '5553/2021' in sources and (not plan or plan['url'] in sources and sources.endswith((held or plan)['url'])); whole = '\n'.join([subject, known, ask, sign]); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|\d+ ?%|[\d.,]+ (m|μ)\b', whole)
-        assert '5122' not in whole + sources and ('Πράσινο Ταμείο' if lang == 'el' else 'Green Fund') in known      # no official text with the last deadline could be opened, so the question names who says it
+        assert '5553/2021' in sources and (not plan or plan['url'] in sources and sources.endswith((held or plan)['url'])); whole = '\n'.join([subject, *known, ask, sign]); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|\d+ ?%|[\d.,]+ (m|μ)\b', whole)
+        assert '5122' not in whole + sources and ('Πράσινο Ταμείο' if lang == 'el' else 'Green Fund') in whole      # no official text with the last deadline could be opened, so the question names who says it
         assert not re.search(r'\blate\b|overdue|missed|εκπρόθεσμ|καθυστ', whole)      # no source says so of any town
 
 def test_a_town_is_asked_for_recorded_data_only_where_the_municipality_says_that_it_has_them():
@@ -82,7 +82,7 @@ def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_an
     for lang, parts in read(f'{town}-question.json').items():
         subject, found, ask, source, sign = parts; T = lambda key: TEXT[f'question.text.{key}'][lang]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and source.split('\n')[0].endswith(own['url'])
         first, *dated = found.split('\n'); assert first == own[lang] and year in found and (len(dated) == 1 and dated[0].endswith(f' {year}.') if about['published_from'] == 'file' else not dated)
-        own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {T('finding.since')}", f'2. {plan}', f"3. {T('finding.others')}", *([f'4. {line(town, lang)}'] if town in PLANS else [])]
+        own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {T('finding.since')}", f'2. {plan}', f"3. {TEXT.get(f'question.text.finding.others.{town}', TEXT['question.text.finding.others'])[lang]}", *([f'4. {line(town, lang)}'] if town in PLANS else [])]
         assert all(w in plan for w in {'en': ('by when', 'with what money'), 'el': ('έως πότε', 'με ποια χρήματα')}[lang]) and not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|/worst/', '\n'.join(parts))
         assert not own.get('why') or own['why'][lang] not in found      # it speaks of the share of the map, which is not here
 

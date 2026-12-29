@@ -1,0 +1,49 @@
+{
+  "proposed.title": {"en": "Works that the town’s plan proposes", "el": "Έργα που προτείνει το σχέδιο του δήμου"},
+  "proposed.not_today": {
+    "en": "<b>These are proposals, not what is there today.</b> No source found here says which of them have been carried out.",
+    "el": "<b>Είναι προτάσεις, όχι η σημερινή κατάσταση.</b> Καμία πηγή που βρέθηκε εδώ δεν λέει ποιες έχουν υλοποιηθεί."
+  },
+  "proposed.intro": {
+    "en": "The municipality approved its accessibility plan on {day}. By the ministerial decision on these plans, the works should take no more than two years from approval, so until {due}. The lines and points are those of the municipality’s own public maps, for each side of the street, also in the villages around the city.",
+    "el": "Ο δήμος ενέκρινε το Σχέδιο Αστικής Προσβασιμότητας στις {day}. Σύμφωνα με την υπουργική απόφαση για τα σχέδια αυτά, τα έργα δεν πρέπει να ξεπεράσουν τα δύο έτη από τότε, δηλαδή έως τις {due}. Οι γραμμές και τα σημεία είναι από τους δημόσιους χάρτες του ίδιου του δήμου, για κάθε πλευρά του δρόμου, και στους οικισμούς γύρω από την πόλη."
+  },
+  "proposed.new": {"en": "New sidewalk", "el": "Κατασκευή νέου πεζοδρομίου"},
+  "proposed.improve": {"en": "Improvement of an existing sidewalk, with a guide path for blind people", "el": "Βελτίωση υφιστάμενου πεζοδρομίου, με όδευση τυφλών"},
+  "proposed.shared": {"en": "Calm street shared by people on foot and vehicles", "el": "Ήπια κυκλοφορία με συνύπαρξη πεζών και οχημάτων"},
+  "proposed.surface": {"en": "Surface made easier to walk on", "el": "Βελτίωση βατότητας"},
+  "proposed.nothing": {"en": "Sidewalk without works", "el": "Πεζοδρόμιο χωρίς παρέμβαση"},
+  "proposed.ramp": {"en": "New ramp", "el": "Νέα ράμπα"},
+  "proposed.ramp_improve": {"en": "Existing ramp to improve", "el": "Βελτίωση υφιστάμενης ράμπας"},
+  "proposed.crossing": {"en": "New crossing", "el": "Νέα διάβαση πεζών"},
+  "proposed.crossing_improve": {"en": "Existing crossing to improve", "el": "Βελτίωση υφιστάμενης διάβασης"},
+  "proposed.short.new": {"en": "new sidewalk", "el": "νέο πεζοδρόμιο"},
+  "proposed.short.improve": {"en": "sidewalk to improve", "el": "βελτίωση πεζοδρομίου"},
+  "proposed.short.shared": {"en": "calm, shared street", "el": "ήπια κυκλοφορία"},
+  "proposed.short.surface": {"en": "surface to improve", "el": "βελτίωση βατότητας"},
+  "proposed.show": {"en": "Show the new sidewalks on the map", "el": "Δείξε τα νέα πεζοδρόμια στον χάρτη"},
+  "proposed.press": {
+    "en": "Press a street to write to the municipality. The letter names the works proposed there and asks which are done.",
+    "el": "Πατήστε έναν δρόμο για να γράψετε στον δήμο. Η επιστολή αναφέρει τα έργα που προτείνονται εκεί και ρωτά ποια έχουν γίνει."
+  },
+  "proposed.new_ramps": {"en": "{n} new ramps", "el": "{n} νέες ράμπες"},
+  "proposed.new_ramp": {"en": "{n} new ramp", "el": "{n} νέα ράμπα"},
+  "proposed.how": {"en": "Sources and limits", "el": "Πηγές και όρια"},
+  "proposed.sources": {
+    "en": "Municipality of Xanthi, accessibility plan: {lines} and {points}, linked on {page} of {shown}, under CC BY-ND 4.0 and drawn unchanged. The approval, with decision {decision}: {approval}. The two years: Government Gazette B 5553/2021, article 5.",
+    "el": "Δήμος Ξάνθης, Σχέδιο Αστικής Προσβασιμότητας: {lines} και {points}, από {page} της {shown}, με άδεια CC BY-ND 4.0 και χωρίς αλλαγές στη σχεδίαση. Η έγκριση, με την απόφαση {decision}: {approval}. Τα δύο έτη: ΦΕΚ Β 5553/2021, άρθρο 5."
+  },
+  "proposed.map_lines": {"en": "the map of lines", "el": "ο χάρτης των γραμμών"},
+  "proposed.map_points": {"en": "the map of points", "el": "ο χάρτης των σημείων"},
+  "proposed.page": {"en": "the consultation page", "el": "τη σελίδα της διαβούλευσης"},
+  "proposed.approval": {"en": "the announcement", "el": "η ανακοίνωση"},
+  "proposed.limits": {
+    "en": "The maps were shown for consultation shortly before the approval, so the approved plan may differ. They give no widths. Their lines name no street: the list has those that clearly run along a street of this map. Works at public buildings, squares and emergency meeting points are not drawn here.",
+    "el": "Οι χάρτες δόθηκαν σε διαβούλευση λίγο πριν από την έγκριση, οπότε το εγκεκριμένο σχέδιο μπορεί να διαφέρει. Δεν δίνουν πλάτη. Οι γραμμές τους δεν έχουν όνομα δρόμου: ο κατάλογος έχει όσες ακολουθούν καθαρά έναν δρόμο αυτού του χάρτη. Τα έργα σε δημόσια κτίρια, πλατείες και χώρους έκτακτης ανάγκης δεν σχεδιάζονται εδώ."
+  },
+  "proposed.ramps": {"en": "new ramps: {n}", "el": "νέες ράμπες: {n}"},
+  "proposed.letter": {
+    "en": "The public maps of the plan, shown for consultation in December 2024, propose along this street: {works}. The maps: {url}",
+    "el": "Οι δημόσιοι χάρτες του σχεδίου, από τη διαβούλευση του Δεκεμβρίου 2024, προτείνουν κατά μήκος αυτού του δρόμου: {works}. Οι χάρτες: {url}"
+  }
+}
