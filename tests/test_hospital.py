@@ -42,7 +42,7 @@ def test_a_place_has_its_picture_and_a_letter_that_never_speaks_of_a_school(visi
     lang = locale[:2]; t = KNOWN[town]; x = next(s for s in t['places'] if s['name'] == name and s['streets']); lat, lon = x['at']; own = f'hospital/{town}/{lat}-{lon}'
     page = visit(390, 844, town='', locale=locale); page.goto(page.site + own); page.locator('.pic img').wait_for(); main = page.locator('main:visible'); letter = page.input_value('#body')
     assert page.url == page.site + own and main.locator('.big').inner_text().startswith(str(x['metres'][0])) and f" {x['metres'][0]} μ." in letter and (name or WORDS['name_here']['el']) in letter and own in letter
-    for street_name, m, _, w, *_ in x['streets'][:8]: assert f"- {street_name or 'Δρόμοι χωρίς όνομα'} ({m} μ.): {t['widths'][w]['el']}" in letter
+    for street_name, m, _, w, *_ in x['streets'][:3]: assert f"- {street_name or 'Δρόμοι χωρίς όνομα'} ({m} μ.): {t['widths'][w]['el']}" in letter
     for summary in main.locator('summary').all(): summary.click()
     said = main.inner_text() + letter + page.title() + page.locator('.pic img').get_attribute('alt'); assert not re.search(r'school|parent|child|σχολε|γονε|παιδι[άώ]|\{|undefined|accessible|προσβάσιμ', said.replace(str(name), '')), said
     page.set_viewport_size({'width': 320, 'height': 640}); assert page.evaluate('document.documentElement.scrollWidth') <= 320

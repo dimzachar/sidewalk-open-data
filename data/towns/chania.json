@@ -75,6 +75,10 @@
    "en": "<b>Marked on the sidewalks</b> by the mobility plan (no date), in metres from {from}: {sides}. Width left there: unknown.",
    "el": "<b>Σημειωμένα στα πεζοδρόμια</b> από το ΣΒΑΚ (χωρίς ημερομηνία), με την απόσταση σε μέτρα από {from}: {sides}. Πλάτος που μένει εκεί: άγνωστο."
   },
+  "ramps.source.chania": {
+   "en": "layer of ramps, https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea",
+   "el": "επίπεδο με τις ράμπες, https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea"
+  },
   "way.source.chania": {
    "en": "obstacles of the mobility plan, https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia",
    "el": "εμπόδια του ΣΒΑΚ, https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia"

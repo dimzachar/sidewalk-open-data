@@ -16,6 +16,7 @@
 - `data/athens-access.geojson` holds 16,914 places to cross and 6,245 kerb ramps, as the survey drew them. `ramps` and `markings` are `none` only where the survey says there is none. Where it recorded nothing they are blank, which means unknown, except that a crossing level with the street needs no ramp by the survey's own legend (see below). `turning_space` is the survey's judgement, from images, of whether a wheelchair can turn beside the ramp. `stretches` is the street a crossing crosses, within 10 m of its middle; 678 crossings match none.
 - The survey contradicts itself on ramps. Its strategy says 41% are in good condition, but its map files mark 41% as poor and 59% as good. The map files are followed: the nearest block side is in poor condition for 50% of the ramps marked poor, and 30% of those marked good.
 - Condition, crossings and ramps show 2022. Nothing newer was found.
+- The letters to the municipality ask for the missing ramps, by these records ("Missing ramps, in the letters" in `README.md`).
 - `clear_passage_m` is empty here too. The survey notes obstacles, but does not measure the space between them.
 - The project's strategy reports 1,918 km of sidewalk. The same lines measure 1,509 km on the ground, and 1,917 km on the web map projection they are stored in, which stretches lengths by 27% at this latitude. Shares are not affected.
 
