@@ -38,8 +38,9 @@ def test_the_question_adds_up_its_five_streets_and_claims_no_date_and_no_width(l
     assert TEXT['way.source.chania'][lang] in whole[-2] and {'en': 'no date', 'el': 'Δεν έχουν ημερομηνία'}[lang] in line and {'en': 'what width is left', 'el': 'πόσο πλάτος μένει'}[lang] in line
 
 def test_other_towns_say_nothing_about_it():
+    assert 'class="marked"' not in page_of('rafina')
     for town in ('athens', 'rafina'):
-        assert 'class="marked"' not in page_of(town) and all(TEXT['worst.note.spots'][l] not in html.unescape(page_of(town)) and TEXT['question.text.spots'][l].split('{all}')[0] not in '\n'.join(asked(town)[l]) for l in ('en', 'el'))
+        assert all(TEXT['worst.note.spots'][l] not in html.unescape(page_of(town)) and TEXT['question.text.spots'][l].split('{all}')[0] not in '\n'.join(asked(town)[l]) for l in ('en', 'el'))
 
 @pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
 def test_the_report_names_them_for_the_streets_to_look_at_first_on_four_pages(visit, lang, locale):

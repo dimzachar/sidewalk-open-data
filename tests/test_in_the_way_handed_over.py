@@ -1,13 +1,15 @@
 """What hinders a wheelchair in Athens, in the other texts that people hand to the municipality: the letters about a school, a hospital and a bus stop, the town report and the councillor's question."""
 from collections import Counter, defaultdict
-import json, re
+import html, json, re
 from pathlib import Path
 from urllib.parse import unquote
 import pytest
+import build_worst as W
 from test_in_the_way import KINDS, ROWS, SIDES, TEXT, kinds
 from test_map import ready
 from test_question import built, numbers
 from test_report import report, section, streets, text
+from test_worst import FILES, page_of, stretches
 
 SITE = Path(__file__).parent.parent / '_site'
 BY_ID = {p['id']: p for p in ROWS}
@@ -90,3 +92,11 @@ def test_the_report_of_every_district_fits_on_four_pages_also_with_presses(visit
         page.reload(); pages = len(report(page)); assert pages <= 4 and section(page, 'cant-pass').locator('tbody tr').count() == 5, (n, pages)
         if n == '1': page.keyboard.press('Control'); page.reload(); assert len(report(page, '#sum-all')) <= 4
     assert not page.problems
+
+@pytest.mark.parametrize('lang', ['en', 'el'])
+def test_the_ten_worst_streets_name_every_kind_on_the_metres_that_they_count(lang):
+    main = re.search(rf'<main lang="{lang}".*?</main>', page_of('athens'), re.S)[0]; rows = re.findall(r'<li><details class="fold"><summary><span class="place">.*?</details></li>', main, re.S); found = W.listed(FILES['athens'], stretches('athens')); assert len(rows) == 10
+    for row, x in zip(rows, found):
+        ids = {i for i, _ in x['sides']}; assert abs(sum(BY_ID[i]['length_m'] for i in ids) - x['bad']) < 1; n, there = counted([(BY_ID[i], d) for i in ids for d in SIDES]); said = [html.unescape(v) for v in re.findall(r'<p class="marked">(.*?)</p>', row)]
+        assert said == ([TEXT['worst.marked'][lang].format(year='2022', n=round(n), kinds=', '.join(TEXT[f'way.{k}.athens'][lang] for k in sorted(there, key=lambda k: (-there[k], k))))] if n else []), x['name']
+    plain = html.unescape(main); assert TEXT['worst.note.marked'][lang].replace('{year}', '2022') in plain and TEXT['worst.note_spots'][lang].split('{year}')[1] in plain and TEXT['worst.note'][lang].split('{year}')[1] not in plain
