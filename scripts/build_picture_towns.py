@@ -86,6 +86,7 @@ UNCLEAR = {
                  '302047136-6': 1, '302047136-7': 1, '302297170-1': -1, '302297170-2': -1, '302301987-0': 1, '302301987-6': -1, '303767216-1': -1, '303767221-1': -1, '345021531-0': -1,
                  '348501787-2': 1, '348753813-5': BOTH, '348753815-1': BOTH, '348753815-2': -1, '349132989-0': -1, '637190807-0': 1, '637190809-0': -1, '663289162-0': -1, '663289162-1': BOTH,
                  '663289162-6': -1, '698873932-0': -1, '698873932-2': -1, '698873932-7': -1, '967347495-1': BOTH, '1017960524-0': BOTH, '1595912335-2': 1},
+    'elefsina': {'15639583-0': 1, '60094660-6': -1, '60094753-9': 1, '588150754-1': 1, '760892307-0': -1, '966519860-9': 1, '1017208035-0': 1},
 }
 # the same in Rethymno, by PDF page
 MISREAD = {
@@ -134,9 +135,9 @@ TOWNS = {
         colours=[('≥1.5', (0, 110, 0)), ('<1.5', (232, 255, 56)), ('none', (228, 0, 0))], window=(2, 7), block=500, reach=40, skip=[(2640, 2010, 3507, 2480)], unclear=UNCLEAR['acharnes'])]),
     'elefsina': dict(prefix='ele', date='2022', maps=[
         dict(url=FILES, page=46, width=1229, box=(23.52, 38.03, 23.56, 38.055), start=[[1.9069, .0028], [.0006, 1.906], [458122.16, 4211172.0]],
-             colours=ELEFSINA, window=(2, 8), block=200, reach=25, skip=[(0, 700, 300, 869)]),
+             colours=ELEFSINA, window=(2, 8), block=200, reach=25, skip=[(0, 700, 300, 869)], unclear=UNCLEAR['elefsina']),
         dict(url=FILES, page=47, width=1241, box=(23.515, 38.06, 23.55, 38.085), start=[[1.081, 0], [.0043, 1.0785], [457259.09, 4214693.0]],
-             colours=ELEFSINA[:-1], window=(2, 9), block=250, reach=25, skip=[(0, 735, 330, 878)])]),
+             colours=ELEFSINA[:-1], window=(2, 9), block=250, reach=25, skip=[(0, 735, 330, 878)], unclear=UNCLEAR['elefsina'])]),
     'chalkida': dict(prefix='chk', date=None, maps=[dict(
         url='https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf',
         page=66, width=1787, box=(23.570, 38.450, 23.612, 38.475), start=[[1.1719, -.0055], [.0056, 1.1669], [463056.1, 4257696.5]],
