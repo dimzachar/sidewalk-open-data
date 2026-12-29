@@ -101,8 +101,8 @@ export interface Town {
 	accessibility_plan: {
 		state: "approved" | "drafted" | "consultation" | "preparation" | "funding" | "unconfirmed" | "nothing_found";
 		known: Text;
-		source_kind: "municipality" | "news_report" | "municipalities_union" | null;
-		source_read: "page" | "title" | "earlier_copy" | null;
+		source_kind: "municipality" | "news_report" | "municipalities_union" | "other" | null;
+		source_read: "page" | "title" | "earlier_copy" | "not_opened_again" | null;
 		url: string | null;
 		seen: string;
 	};

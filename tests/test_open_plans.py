@@ -27,7 +27,8 @@ def test_the_state_fits_the_sentence_and_its_source():
         if r['plan_state'] in NO_SOURCE: continue
         assert re.search(SAYS[r['plan_state']], r['known']) and r['url'].startswith('http'), town
         own = TOWNS[town].get('access_plan')
-        if own: assert (r['known'], r['known_el'], r['url'], r['seen']) == tuple(own[k] for k in ('en', 'el', 'url', 'seen')) and own['approved'] == (r['plan_state'] == 'approved'), town
+        if own: assert (r['known'], r['known_el'], r['url'], r['seen']) == tuple(own[k] for k in ('en', 'el', 'url', 'seen')) and own['approved'] == (r['plan_state'] == 'approved') and bool(own.get('report')) == (r['source_kind'] == 'news_report'), town
+        assert ('According to a news report' in r['known']) == (r['source_kind'] == 'news_report'), town
 
 def test_nothing_found_never_reads_as_no_plan():
     found = [r for r in ROWS.values() if r['plan_state'] == 'nothing_found']; assert found

@@ -96,7 +96,7 @@
    "published": "2022-11"
   }
  },
- "access_plan_about": {"state": "consultation", "source": "news_report", "read": "page"},
+ "access_plan_about": {"state": "consultation", "source": "news_report", "read": "not_opened_again"},
  "open_data": {
   "town": {
    "coverage": {

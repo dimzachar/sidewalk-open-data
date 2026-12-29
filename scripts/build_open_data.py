@@ -24,7 +24,7 @@ MARK_TABLE = ['town', 'stretch_id', 'street_name', 'length_m', 'side', 'side_fac
 FINDING_TABLE = ['town', 'statement', 'statement_el', 'counts', 'counts_el', 'plan', 'plan_el', 'page', 'published', 'published_from', 'url']
 PLAN_TABLE = ['town', 'plan_state', 'known', 'known_el', 'source_kind', 'source_read', 'url', 'seen']      # the accessibility plan of each town's municipality
 PLAN_UNKNOWN = {'nothing_found': 'open.plan.nothing_found', 'unconfirmed': 'open.plan.unconfirmed'}      # the words where no source could be read
-PLAN_SOURCE = {'municipality': 'source.municipality', 'news_report': 'source.news_report', 'municipalities_union': 'source.municipalities_union'}
+PLAN_SOURCE = {'municipality': 'source.municipality', 'news_report': 'source.news_report', 'municipalities_union': 'source.municipalities_union', 'other': 'source.other'}
 FEATURE_TABLE = ['town', 'feature_id', 'feature', 'streets', 'stretch_ids', 'setting', 'ramps', 'markings', 'condition', 'turning_space', 'rating', 'kerb', 'step_count', 'handrail', 'step_ramp', 'name', 'date', 'source', 'source_id', 'lat', 'lon']
 WIDTH_TABLE = ['town', 'stretch_id', 'street_name', 'length_m', 'part', 'side', 'side_faces', *WIDTH[2:], 'note', 'note_el', 'lat', 'lon']
 

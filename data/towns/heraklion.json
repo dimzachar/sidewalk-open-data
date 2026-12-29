@@ -57,7 +57,7 @@
    "published": "2026-05-21"
   }
  },
- "access_plan_about": {"state": "approved", "source": "news_report", "read": "page"},
+ "access_plan_about": {"state": "approved", "source": "news_report", "read": "not_opened_again"},
  "open_data": {
   "town": {
    "coverage": {
