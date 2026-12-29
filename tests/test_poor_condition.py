@@ -1,7 +1,7 @@
 """The sidewalks of Athens that the survey rates in poor condition, in the letters about a street, a school, a hospital and a bus stop, in the report and in the councillor's question. Counted again here from the data."""
 import json, re
 from collections import defaultdict
-import pytest
+import in_the_way, pytest
 from test_in_the_way import ONCE, ROOT, ROWS, SIDES, TEXT, is_poor, kinds, letter, stretch, told
 from test_map import ready
 from test_report import report, section, streets, text
@@ -81,3 +81,9 @@ def test_the_report_counts_the_streets_to_look_at_first(visit, town, button):
 
 def test_the_report_of_a_town_without_a_rating_says_nothing(visit):
     page = visit(town='rafina'); ready(page); report(page); assert section(page, 'fix').locator('.poor').count() == 0 and not page.problems
+
+def test_the_metres_do_not_depend_on_the_order_of_the_sides():
+    """These add up to 260.5 m. Added one by one, some orders give a little more, and a letter could say "261 of 260 m". The order of a set changes with the names in it."""
+    for k in range(300):
+        state = {(f'{k}-{i}', d): (m, 'poor') for i, m in enumerate((49.1, 16.9, 71.0, 37.2)) for d in SIDES if not (i in (1, 2) and d == 'left')}
+        assert in_the_way.poor(state, set(state)) == [260, 260], k
