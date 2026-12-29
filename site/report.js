@@ -4,7 +4,7 @@
      "Fix first", the gaps are those of features/short-gaps.js, the unread streets those of unread.js, and the schools and health services come from the pages
      /schools and /health (scripts/build_report.py), the presses on "I can't pass here" from cant-pass.js, and the question for the council from scripts/build_question.py. tests/test_report.py compares them.
    - A section that the town has no data for is left out. A town with planned widths only gets its plan, called that, and never a list of what to fix.
-   - Under the streets to look at first it says how many ramps are missing, in poor condition or rated not adequate there, for all of them together (ramps).
+   - Under the streets to look at first it says for how many metres their sidewalks are rated poor (poor), and how many ramps are missing, in poor condition or rated not adequate there (ramps), for all of them together.
    - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
    - Everything is black, white and grey, and is also said in words, because most councils print without colour.
    - The QR code leads to the site's address in data/site.json, not to the one in the address bar, because paper stays. */
@@ -107,6 +107,14 @@ const Report = (() => {
   const more = ({ T }, n, all, page) => (all > n ? `<p class="s">${T(page ? 'council.more_page' : 'council.more', { n, all, page })}</p>` : '');
   const upper = text => text[0].toUpperCase() + text.slice(1);
 
+  /** Whether the survey that marks what is in the way rates this side poor. Serious damage is what makes it so, and is then not named a second time. A town with "state" has its rating in its letters only. */
+  const isPoor = (p, d) => p[`survey_sidewalk_${d}_condition`] === 'poor' && !TOWNS[p.settlement].state;
+  /** For how many of the rated metres of these stretches that is so, each side by itself, for all of them together. */
+  function poor({ T, on: { surveyed } }, on) {
+    const rated = on.flatMap(p => ['left', 'right'].filter(d => ['poor', 'fair', 'good'].includes(p[`survey_sidewalk_${d}_condition`])).map(d => [p, d])), sum = some => Math.round(some.reduce((m, [p]) => m + p.length_m, 0)), n = sum(rated.filter(x => isPoor(...x)));
+    return n ? `<span class="poor">${T('council.poor', { year: surveyed, n, all: sum(rated) })}</span> ` : '';
+  }
+
   /** What the survey marks in a wheelchair's way on the judged stretches of a street: the metres, each side by itself, and the two kinds with the most metres and how many more there are, as on the card. It adds no points.
       Where the source marks exact places (spots.js), all kinds: the places first and then the lengths, the most first, as named() in scripts/in_the_way.py has them. */
   function inWay({ T, area, rows }, on) {
@@ -115,7 +123,8 @@ const Report = (() => {
     const kinds = {}; let m = 0;
     for (const p of on) for (const d of ['left', 'right']) {
       const found = p[`survey_obstacles_${d}`]; if (!found || found === 'none') continue;
-      m += p.length_m; for (const k of found.split(';')) kinds[k] = (kinds[k] || 0) + p.length_m;
+      const all = found.split(';').filter(k => k !== 'damage' || !isPoor(p, d)); if (!all.length) continue;
+      m += p.length_m; for (const k of all) kinds[k] = (kinds[k] || 0) + p.length_m;
     }
     const all = Object.keys(kinds).sort((a, b) => kinds[b] - kinds[a]);
     return m ? T('council.way', { n: Math.round(m), kinds: all.slice(0, 2).map(k => T(`way.${k}.${area}`)).join(', ') + (all[2] ? ` +${all.length - 2}` : '') }) : '';
@@ -142,7 +151,7 @@ const Report = (() => {
         + table([['', 'i'], [T('council.street')], [T('council.why')], [T('council.points'), 'n']], top.map((x, i) => {
           const [what, near] = t.because(x, new Set()), way = inWay(t, x.r);
           return [i + 1, `<b>${spell(x.n)}</b>`, `${upper(what)}.${near ? ` ${upper(near)}.` : ''}<br><span class="s">${T('rank.judged', { n: Math.round(x.l), all: Math.round(x.all) })}</span>${way && ` <span class="s hinder">${way}</span>`}`, num(x.s, 1)];
-        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${self.Spots ? T('council.spots_note') : T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + (slopes && `<p class="s slopes">${slopes}</p>`) + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
+        })) + (top.length === firsts(t) ? more(t, firsts(t), R.length) : '') + (top.some(x => inWay(t, x.r)) ? `<p class="s">${self.Spots ? T('council.spots_note') : poor(t, top.flatMap(x => x.r)) + T('council.way_note', { year: TOWNS[t.area].surveyed })}</p>` : '') + (slopes && `<p class="s slopes">${slopes}</p>`) + notes + `<p class="s">${T('rank.left', { out: t.part || !t.about?.out ? out : t.about.out, unknown: km(p => p.need_state === 'unknown'), all: km(() => true) })}</p></section>`,
     };
   }
 
