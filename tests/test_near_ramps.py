@@ -153,7 +153,7 @@ def test_every_place_leads_to_a_street_with_a_crossing_that_has_no_ramp_there():
         bare = {i for p in around(BY_ID[o['osm'][0]], 100.5) if p.get('ramps') == 'none' and p['place'] != 'footbridge' for i in p['stretches']}
         if o['letter']: i, name, part = o['letter']; assert i in bare and (of[i]['street_name'], of[i]['district']) == (name, part), o['name']
     assert Counter((o['kind'], o['state'] == 'no_crossing') for o in built if o['letter']) == {('school', False): 18, ('bus_stop', False): 98}
-    assert all(o.get('page', 'school#athens/').startswith('school#athens/' if o['kind'] == 'school' else 'stop#athens/') for o in built) and {o['kind'] for o in built if 'page' in o} == {'school', 'bus_stop'}
+    assert all(o['page'].startswith('school#athens/' if o['kind'] == 'school' else 'stop#athens/') for o in built if 'page' in o) and {o['kind'] for o in built if 'page' in o} == {'school', 'bus_stop'}
 
 @pytest.mark.parametrize('part', list('1234567'))
 def test_the_button_opens_the_letter_that_names_the_crossings(visit, part):
@@ -162,7 +162,6 @@ def test_the_button_opens_the_letter_that_names_the_crossings(visit, part):
     for i in own[:6] + next_door[:1]:       # the last one changes the open district
         row = page.locator(f'#near-bus_stop .go[data-i="{i}"]')
         if row.get_attribute('aria-pressed') == 'false': row.click()
-        page.click('#near-bus_stop .write'); page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n && document.getElementById('feature-street-ask-town')?.open", arg=built[i]['letter'][1])
+        page.click('#near-bus_stop .write'); page.wait_for_function("([, n, part]) => document.getElementById('part').value === part && document.querySelector('#card h3')?.textContent === n && document.getElementById('feature-street-ask-town')?.open", arg=built[i]['letter'])
         page.wait_for_function("document.getElementById('feature-street-ask-town').querySelector('textarea')?.value.includes('χωρίς καταγεγραμμένη ράμπα σε καμία άκρη')")
-        assert page.input_value('#part') == built[i]['letter'][2]
     assert not page.problems
