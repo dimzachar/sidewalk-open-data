@@ -134,6 +134,9 @@ def test_the_card_says_how_much_of_the_street_is_for_pedestrians(visit, district
     page = visit(390, 844, locale='el-GR', town=f'athens-{district}'); ready(page, False); find(page, street); want = expected('athens')[page.url.split('/')[-2]]; whole, foot = want[0], want[5]
     assert foot > whole / 2 and f'{whole} μ. Τα {foot} μ. είναι πεζόδρομος ή σκάλες. Στενότερο σημείο:' in page.inner_text('#named') and not page.problems
 
+def test_the_line_in_greek_ends_with_one_full_stop(visit):
+    page = visit(locale='el-GR', town='athens-1'); ready(page, False); find(page, 'Διονυσίου Αρεοπαγίτου'); said = page.inner_text('#named'); assert 'ίδια κατηγορία πλάτους: ' in said and 'μ.' in said and '..' not in said and not page.problems
+
 def test_a_stretch_from_a_link_has_no_such_line(visit):
     page = ready(visit(town='athens-1'), False); find(page, 'Σόλωνος'); assert page.locator('#named').count() == 1
     link = page.url; page.goto('about:blank'); page.goto(link); page.locator('#card h3').wait_for(); assert page.locator('#named').count() == 0 and not page.problems
