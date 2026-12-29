@@ -7,21 +7,22 @@ wider sidewalks has a question about that instead, from scripts/build_promised.p
 
 It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
 and it claims neither costs nor room for a wider sidewalk.
-Where the survey marks what hinders a wheelchair (in_the_way.py), it says for how many metres of the sidewalks of those same stretches, and what. That never changes which streets are there.
+Where the survey marks what hinders a wheelchair (in_the_way.py), it says for how many metres of the sidewalks of those same stretches, and what. Where a source marks exact places instead, it says how many of each kind. Neither ever changes which streets are there.
 """
 import json, re
 from address import SITE
 
-PARTS = ('subject', 'headline', 'streets', 'marked', 'ask', 'sources', 'sign')      # "marked" only where the survey has such marks. site/question.js joins them, and site/report.js leaves out the sources, which the report has at its end
+PARTS = ('subject', 'headline', 'streets', 'marked', 'ask', 'sources', 'sign')      # "marked" only where a source has such marks on these stretches. site/question.js joins them, and site/report.js leaves out the sources, which the report has at its end
 
 def words(texts, lang, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'question.text.{key}'][lang])
 
-def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year=''):
+def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots=''):
     """told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language.
-    marked: the metres of the sides of these stretches with something in a wheelchair's way, and what it is. year: that of the survey."""
+    marked: the metres of the sides of these stretches with something in a wheelchair's way, and what it is. year: that of the survey.
+    spots: what a source marks there at exact places, in words of this language. Its address then stands with the sources."""
     W = lambda key, **v: words(texts, lang, key, **v); numbered = lambda lines: [f'{n}. {line}' for n, line in enumerate(lines, 1)]
-    return [W('subject', name=x['name']), f"{told['say'].rstrip('.')}.", '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([W('marked', year=year, n=marked[0], kinds=', '.join(texts[f'way.{k}.{town}'][lang] for k in marked[1]))] if marked[0] else []),
-            '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan', 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
+    return [W('subject', name=x['name']), f"{told['say'].rstrip('.')}.", '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([W('marked', year=year, n=marked[0], kinds=', '.join(texts[f'way.{k}.{town}'][lang] for k in marked[1]))] if marked[0] else []), *([W('spots', all=spots).replace('..', '.')] if spots else []),
+            '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan', 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def save(out, town, found):
     with open(f'{out}/{town}-question.json', 'w', encoding='utf8') as f: json.dump(found, f, ensure_ascii=False, separators=(',', ':'))
