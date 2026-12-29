@@ -222,7 +222,7 @@ const Report = (() => {
   async function question(t) {
     const text = (await t.get(`${t.area}-question.json`))[t.lang]; if (!text) return '';
     const all = text.map(x => `<p>${t.esc(x)}</p>`), [subject, headline, streets] = all, [ask, , sign] = all.slice(-3), found = all.slice(3, -3), ramps = t.on.access && found.length > 1 ? found.pop() : ''; // the sources are at the end of the report. The ramps stand in the second column, where there is room
-    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><p class="s">${t.T('council.question_law')}</p><div class="un">${subject}${headline}${all.length < 6 ? ask + sign : `<div><div>${streets}${found.join('')}</div><div>${ramps}${ask}${sign}</div></div>`}</div></section>`; // fewer than six: the town's own plan finds something, and no street is named
+    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><p class="s">${t.T('council.question_law')}</p><div class="un">${subject}${headline}${all.length < 6 ? ask + sign : `<div><div>${streets}${found.join('')}</div><div>${ramps}${ask}${sign}</div></div>`}</div></section>`; // fewer than six: no street is named
   }
 
   async function pages(t) {

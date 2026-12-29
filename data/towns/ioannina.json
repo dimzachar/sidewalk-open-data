@@ -111,5 +111,12 @@
   "email": "info@ioannina.gr",
   "page": "https://ioannina.gr/pages/report-issue/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality has announced the start of its accessibility plan.",
+  "el": "Ο δήμος έχει ανακοινώσει την έναρξη του Σχεδίου Αστικής Προσβασιμότητάς του.",
+  "url": "https://ioannina.gr/wp-content/uploads/2025/11/ΔΤ-Έναρξης-Δήμου-Ιωαννιτών.pdf",
+  "seen": "2026-12-29"
  }
 }

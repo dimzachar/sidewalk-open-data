@@ -111,5 +111,12 @@
   "email": "protokollo@korinthos.gr",
   "page": "https://korinthos.gr/epikoinwnia/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "With decision 57/776/2022 the municipality set up the committee that judges the offers for its accessibility plan.",
+  "el": "Με την απόφαση 57/776/2022 ο δήμος όρισε την επιτροπή που αξιολογεί τις προσφορές για το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-57-776-2022-%CF%83%CF%85%CE%B3%CE%BA%CF%81%CF%8C%CF%84%CE%B7%CF%83%CE%B7-%CE%B5%CF%80%CE%B9%CF%84%CF%81/",
+  "seen": "2026-12-29"
  }
 }

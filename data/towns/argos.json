@@ -129,5 +129,12 @@
   "email": "dimos@argos.gr",
   "page": "https://argos.gov.gr/epikoinonia/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The Green Fund approved money for the municipality’s accessibility plan, by its decision of 1 June 2022.",
+  "el": "Το Πράσινο Ταμείο ενέκρινε χρηματοδότηση για το Σχέδιο Αστικής Προσβασιμότητας του δήμου, με απόφαση της 1ης Ιουνίου 2022.",
+  "url": "https://www.argolikeseidhseis.gr/2022/06/blog-post_661.html",
+  "seen": "2026-12-29"
  }
 }

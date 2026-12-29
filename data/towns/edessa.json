@@ -106,5 +106,12 @@
  },
  "pages": {
   "Edessa city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality has put its accessibility plan to public consultation.",
+  "el": "Ο δήμος έχει θέσει το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση.",
+  "url": "http://www.dimosedessas.gov.gr/el/content/diavouleusi-sto-sxedio-ekponisis-tou-Sxediou-Astikis",
+  "seen": "2026-12-29"
  }
 }

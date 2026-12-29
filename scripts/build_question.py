@@ -4,7 +4,8 @@ paragraphs of a plain text in the order of PARTS. scripts/build_worst.py runs it
 It counts nothing itself: the headline and what it covers are those of the town's picture (build_town_pictures.py), the streets the first FIRST of /worst/<town>. So it has the same limits: only
 surveyed widths, and only towns that have such a list. A town without a list whose plan promised
 wider sidewalks has a question about that instead, from scripts/build_promised.py. A town with neither, whose own plan finds something about its sidewalks (docs/findings.md), has a short question
-about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). Any other town has an empty file, {}, and the page shows no question there.
+about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring().
+Any other town has an empty file, {}, and the page shows no question there.
 
 It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
 and it claims neither costs nor room for a wider sidewalk.
@@ -71,6 +72,20 @@ def about_finding(texts, town, t):
         year, month = about['published'].split('-') if about['published_from'] == 'file' else ('', '')      # a date that the plan prints is in the finding itself
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else [])]),
                      '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate(('finding.since', plan, 'finding.others'), 1))]), W('own_source', url=own['url']), W('sign')]
+    return out
+
+DEADLINE = 'https://www.dimotikiagoratislakonias.gr/dimoi/59559-paratasi-gia-ta-sxedia-astikis-prosvasimotitas-eos-31-12'      # the five extensions, each with its issue of the Government Gazette (docs/accessibility-plans.md)
+
+def about_measuring(texts, town, t):
+    """{el, en} for a town whose sidewalks no source here gives a width for. It claims nothing about them: it asks whether they were measured, about the accessibility plan that law 4819/2021 asks for, and what is planned.
+    access_plan in data/towns/<town>.json is what is known of that plan. The question then does not ask whether there is one: it asks whether it was approved, or, where that is known too, what was done since. {} for a town with sidewalk widths."""
+    if {'walk', 'obstacles'} & {*t['map']['views']}: return {}
+    known, out = t.get('access_plan'), {}; plan = 'measure.plan' if not known else 'measure.works' if known['approved'] else 'measure.approved'
+    for lang in ('el', 'en'):
+        W = lambda key, **v: words(texts, lang, key, **v)
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.none', url=SITE), W('measure.law'), *([known[lang]] if known else [])]),
+                     '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate(('measure.data', plan, 'measure.next'), 1))]),
+                     '\n'.join([W('measure.sources', url=DEADLINE), *([W('measure.plan_source', url=known['url'])] if known else [])]), W('sign')]
     return out
 
 def save(out, town, found):

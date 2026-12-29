@@ -96,5 +96,12 @@
  "letter": {
   "page": "https://www.syros-ermoupolis.gr/contact/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": true,
+  "en": "The municipality’s Quality of Life Committee approved the accessibility plan with decision 33/2023.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Επιτροπή Ποιότητας Ζωής του δήμου με την απόφαση 33/2023.",
+  "url": "https://www.syros-ermoupolis.gr/apofaseis/apofasi-33-2023-epitropis-poiotitas-zois/",
+  "seen": "2026-12-29"
  }
 }

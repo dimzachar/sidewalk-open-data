@@ -111,5 +111,12 @@
   "email": "info@rhodes.gr",
   "page": "https://www.rhodes.gr/epikinonia/",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The two parts of the municipality’s accessibility plan were ready and in public consultation in November 2024.",
+  "el": "Τα δύο παραδοτέα του Σχεδίου Αστικής Προσβασιμότητας του δήμου ήταν έτοιμα και σε δημόσια διαβούλευση τον Νοέμβριο του 2024.",
+  "url": "https://www.rhodes.gr/diavoulefsi-sto-plaisio-ekponisis-tou-schediou-astikis-prosvasimotitas-s-a-p-tou-dimou-rodou/",
+  "seen": "2026-12-29"
  }
 }

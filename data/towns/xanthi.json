@@ -111,5 +111,12 @@
   "email": "protocol@cityofxanthi.gr",
   "page": "https://www.cityofxanthi.gr/contact",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": true,
+  "en": "The Municipal Committee approved the accessibility plan on 19 December 2024 (decision 424/2024).",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Δημοτική Επιτροπή στις 19 Δεκεμβρίου 2024 (απόφαση 424/2024).",
+  "url": "https://www.cityofxanthi.gr/enimerosi/nea/press/oloklerose-schediou-astikes-prosbasimotetas-demou-xanthes",
+  "seen": "2026-12-29"
  }
 }

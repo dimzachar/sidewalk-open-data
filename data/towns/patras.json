@@ -81,5 +81,12 @@
   "email": "protodp@patras.gr",
   "page": "https://e-patras.gr/el/tilefonikos-katalogos",
   "seen": "2026-12-28"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "In July 2024 the municipal council extended the contract for the municipality’s accessibility plan to 29 October 2024 (decision 268/2024).",
+  "el": "Τον Ιούλιο του 2024 το δημοτικό συμβούλιο παρέτεινε τη σύμβαση για το Σχέδιο Αστικής Προσβασιμότητας του δήμου έως τις 29 Οκτωβρίου 2024 (απόφαση 268/2024).",
+  "url": "https://e-patras.gr/sites/default/files/2024-07/268%20%CE%A0%CE%B1%CF%81%CE%AC%CF%84%CE%B1%CF%83%CE%B7%20%CF%83%CF%8D%CE%BC%CE%B2%CE%B1%CF%83%CE%B7%CF%82%20%CE%A3%CF%87%CE%AD%CE%B4%CE%B9%CE%BF%20%CE%91%CF%83%CF%84%CE%B9%CE%BA%CE%AE%CF%82%20%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82%20%CE%A3%CE%91%CE%A0.pdf",
+  "seen": "2026-12-29"
  }
 }

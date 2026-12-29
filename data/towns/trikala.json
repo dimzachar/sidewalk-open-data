@@ -106,5 +106,12 @@
  },
  "pages": {
   "Trikala city blocks": "https://sdigmap.tee.gov.gr/sdmquery/public/"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality put its accessibility plan to public consultation, until 28 December 2022.",
+  "el": "Ο δήμος έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση, έως τις 28 Δεκεμβρίου 2022.",
+  "url": "https://www.otavoice.gr/aytodioikitika-nea/2022/12/ilektroniki-diavoulefsi-ston-dimo-trikkaion-gia-tin-prosvasimotita-stin-poli/",
+  "seen": "2026-12-29"
  }
 }
