@@ -27,6 +27,7 @@ async function connect(mode: "legacy" | "auto") {
 	return made;
 }
 interface Told extends Stretch {
+	line_starts: { lat: number; lon: number };
 	distance_m: number;
 	recorded: Record<"road" | "sidewalk_left" | "sidewalk_right", string>;
 	suggested: {
@@ -42,6 +43,10 @@ interface Answer {
 	sources: Record<string, { title: string }>;
 	stretches: Array<Told>;
 	metres_of_street_in_the_area: object;
+	about_marks: {
+		how_to_read: string;
+		towns: Array<{ town: string; recorded: Array<{ subject: string; date: string | null; source: string }> }>;
+	};
 	next_offset: number;
 	note: string;
 	street: string;
@@ -190,6 +195,43 @@ describe("the answers", () => {
 		expect(missing.length + unknown.length).toBeGreaterThan(0);
 		expect(missing.every((s) => [s.sidewalk_left, s.sidewalk_right].includes("none"))).toBe(true);
 		expect(unknown.some((s) => [s.sidewalk_left, s.sidewalk_right].includes("none"))).toBe(false);
+	});
+
+	it("say what is in the way, with its year, its source and its limits", async () => {
+		const place = { lat: 37.9868, lon: 23.7343, radius_m: 200, limit: 100 };
+		const { body } = await ask("streets_in_area", { ...place, marked: "something in the way" });
+		expect(body.stretches.length).toBeGreaterThan(0);
+		for (const { marks } of body.stretches) {
+			expect(Object.values(marks ?? {}).some(({ in_the_way }) => in_the_way && !in_the_way.includes("none"))).toBe(true);
+		}
+		expect(body.about_marks.how_to_read).toContain("nobody recorded where");
+		expect(body.about_marks.towns[0].recorded).toContainEqual({
+			subject: "guide_path",
+			extents: ["side"],
+			date: "2022",
+			source: "athens-marks",
+		});
+		expect(body.sources["athens-marks"].title).toContain("Walkable Athens");
+		const poor = (await ask("streets_in_area", { ...place, marked: "poor condition" })).body.stretches;
+		expect(poor.length).toBeGreaterThan(0);
+		expect(poor.every(({ marks }) => [marks?.left?.condition, marks?.right?.condition].includes("poor"))).toBe(true);
+	});
+
+	it("give the exact places in Chania without a date, and where the line starts", async () => {
+		const { body } = await ask("find_street", { town: "chania", name: "Σελίνου" });
+		const exact = body.stretches.filter(({ marks }) => marks?.left?.places ?? marks?.right?.places);
+		expect(exact.length).toBeGreaterThan(0);
+		expect(exact.every(({ line_starts: at }) => at.lat > 35 && at.lon > 23)).toBe(true);
+		expect(body.about_marks.towns).toMatchObject([{ town: "chania", recorded: [{ subject: "in_the_way", date: null }] }]);
+	});
+
+	it("do not take a town without marks for one with free sidewalks", async () => {
+		const { body, text } = await ask("streets_in_area", { lat: 38.8985, lon: 22.433, marked: "something in the way" });
+		expect(body.stretches).toEqual([]);
+		expect(body.important).toContain("does not mean");
+		expect(text).not.toContain("about_marks");
+		const { text: closed } = await ask("list_towns", { town: "dafni-ymittos" });
+		expect(closed).not.toContain('"marks"');
 	});
 
 	it("do not take an empty place for a finding", async () => {

@@ -103,6 +103,7 @@
  },
  "open_data": {
   "town": {
+   "marks_left_out": {"condition": "Cleared for the street cards and the letters. The plan states no reuse terms, so the download waits for a yes of its own."},
    "coverage": {
     "en": "Main streets only: 322 of the 378 street sections in the plan’s survey, about 25 km. The others could not be placed.",
     "el": "Μόνο κύριοι δρόμοι: 322 από τα 378 οδικά τμήματα της απογραφής του σχεδίου, περίπου 25 χλμ. Τα υπόλοιπα δεν μπόρεσαν να τοποθετηθούν."

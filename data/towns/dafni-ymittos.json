@@ -105,6 +105,7 @@
  },
  "open_data": {
   "town": {
+   "marks_left_out": {"condition": "The terms of the plan bar copying. Cleared for the street cards and the letters only.", "trees": "The terms of the plan bar copying. Cleared for the street cards and the letters only.", "illegal_parking": "The terms of the plan bar copying. Cleared for the street cards and the letters only."},
    "coverage": {
     "en": "881 of the 1,187 street sections in the plan’s table, about 56 km. The others could not be placed.",
     "el": "881 από τα 1.187 οδικά τμήματα του πίνακα του σχεδίου, περίπου 56 χλμ. Τα υπόλοιπα δεν μπόρεσαν να τοποθετηθούν."

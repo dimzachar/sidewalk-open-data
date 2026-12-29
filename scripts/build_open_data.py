@@ -3,7 +3,8 @@ Usage : python scripts/build_open_data.py <data_dir> <page_dir> <out_dir>     (s
 
 It reads the towns from data/towns/, so a new town comes along by itself. It stops, and says what is missing, when
 - the town's file in data/towns/ has no "open_data" (what it covers, terms, credit, sources), or
-- one of its columns in metres is neither in WIDTHS nor in LEFT_OUT below.
+- one of its columns in metres is neither in WIDTHS nor in LEFT_OUT below, or
+- it has marks beside the widths, such as what is in a wheelchair's way (MARKS below), and its "open_data" gives neither their source, under "marks", nor why they stay out, under "marks_left_out".
 The addresses and columns under data/v1/ are a promise to other people's programs. Add to them; never rename, remove or reuse one.
 """
 import csv, datetime, html, io, json, math, os, re, shutil, sys, unicodedata, zipfile
@@ -16,6 +17,7 @@ SIDES = ('left', 'right')
 STRETCH = ['town', 'id', 'street_name', 'road_class', 'on_foot', 'length_m', 'left_faces', 'right_faces', 'sidewalk_left', 'sidewalk_right', 'road', 'planned']
 WIDTH = ['part', 'side', 'state', 'kind', 'figure', 'min_m', 'max_m', 'as_published', 'date', 'confidence', 'source']
 STRETCH_TABLE = STRETCH + ['lat', 'lon']
+MARK_TABLE = ['town', 'stretch_id', 'street_name', 'length_m', 'side', 'side_faces', 'subject', 'finding', 'extent', 'from_m', 'to_m', 'date', 'source', 'lat', 'lon']
 WIDTH_TABLE = ['town', 'stretch_id', 'street_name', 'length_m', 'part', 'side', 'side_faces', *WIDTH[2:], 'note', 'note_el', 'lat', 'lon']
 
 # column, or first and last column of a range, with {} for left and right: part, state, kind, and the town's source for it
@@ -56,6 +58,20 @@ LEFT_OUT = {
 COLUMNS = {c.format(s) for cs in WIDTHS for c in cs for s in SIDES} | set(LEFT_OUT)
 EACH = [([c.format(side) for c in columns], side, *x) for columns, x in WIDTHS.items() for side in (SIDES if '{}' in columns[0] else (None,))]      # the same, one for each side
 
+
+# what a source marks on each sidewalk beside its width: the subject, and its column. {} is left or right
+MARKS = {'survey_obstacles_{}': 'in_the_way', 'survey_marks_{}': 'in_the_way', 'survey_guide_path_{}': 'guide_path', 'survey_sidewalk_{}_condition': 'condition',
+         'survey_trees_{}': 'trees', 'survey_illegal_parking_{}': 'illegal_parking'}
+MARK_COLUMNS = {c.format(side): subject for c, subject in MARKS.items() for side in (*SIDES, 'narrower', 'wider')}
+# the words of the towns' columns, as the dataset says them. Like the names of the columns, they stay for good
+FINDINGS = {
+    'in_the_way': {'none': 'none', 'poles': 'poles', 'damage': 'broken_paving', 'trees': 'tree_rows', 'levels': 'level_differences', 'buildings': 'jutting_buildings', 'private': 'private_objects',
+                   'utility_boxes': 'utility_boxes', 'stalls': 'shop_stands', 'stops': 'transport_stops', 'kiosks': 'kiosks', 'tables': 'cafe_tables', 'benches': 'benches',
+                   'obstacle': 'obstacle', 'steps': 'steps', 'raised': 'raised_edge', 'kiosk': 'kiosks',
+                   'problem': 'problem_sidewalk', 'rough': 'hard_to_walk', 'bad': 'bad_condition', 'taken': 'occupied', 'broken_off': 'interrupted', 'missing': 'no_sidewalk'},
+    'guide_path': {v: v for v in ('whole', 'part', 'none')},
+    'condition': {v: v for v in ('poor', 'fair', 'good', 'works')},
+}
 
 def ends(c):
     """A printed class as its two ends. An open end is None, never 0."""
@@ -101,7 +117,44 @@ def widths(p, sources, public, greek):
         out.append(w)
     return out
 
-def stretch(town, x, sources, public, greek):
+def marks(p, subjects):
+    """What is marked on each side: {side: {"in_the_way": kinds, "places": [[kind, metre]] or [[kind, from, to]], "guide_path": word, "condition": word}}. A side or subject about which the source says nothing is left out."""
+    out = {}
+    for side in SIDES:
+        on = {}
+        for column, subject in MARKS.items():
+            v = p.get(column.format(side))
+            if not v or subject not in subjects: continue
+            word = FINDINGS[subject]
+            if subject != 'in_the_way': on[subject] = word[v]; continue
+            on[subject] = [word[k.split(':')[0]] for k in v.split(';')]
+            if ':' in v: on['places'] = [[word[kind], *map(int, at.split('-'))] for kind, all_at in (k.split(':') for k in v.split(';')) for at in all_at.split('|')]
+        if on: out[side] = on
+    return out
+
+def mark_rows(s, about):
+    """The marks of a stretch as rows of marks.csv. about: {subject: its entry in the index}."""
+    own = {'town': s['town'], 'stretch_id': s['id'], 'street_name': s['street_name'], 'length_m': s['length_m']}; half = dict(zip(('lat', 'lon'), middle(s['line'])))
+    for side, on in s.get('marks', {}).items():
+        row = lambda subject, finding, extent='side', **more: {**own, 'side': side, 'side_faces': s[f'{side}_faces'], 'subject': subject, 'finding': finding, 'extent': extent, 'date': about[subject]['date'], 'source': about[subject]['source'], **half, **more}
+        for kind, a, *b in on.get('places', ()):
+            b = b[0] if b else a; yield row('in_the_way', kind, 'place' if a == b else 'length', from_m=a, to_m=b, **dict(zip(('lat', 'lon'), middle(s['line'], (a + b) / 2 / s['length_m']))))
+        if 'places' not in on: yield from (row('in_the_way', kind) for kind in on.get('in_the_way', ()))
+        for subject in ('guide_path', 'condition'):
+            if subject in on: yield row(subject, on[subject])
+
+def marked(town, S, F, sources):
+    """For the index: what is marked in a town, on how many stretches and sides, on how many of these sides something was found, when, and by which source."""
+    out = []
+    for subject, source in sources.items():
+        with_it = [s for s in S if any(subject in on for on in s.get('marks', {}).values())]; ids = {s['id'] for s in with_it}
+        dates = {x['properties'].get('survey_date') for x in F if x['properties']['id'] in ids}
+        if len(dates) != 1: sys.exit(f'{town} has marks of {len(dates)} dates for {subject}. The open dataset gives one for a town.')
+        rows = [r for s in with_it for r in mark_rows(s, {k: {'date': None, 'source': None} for k in sources}) if r['subject'] == subject]
+        out.append({'subject': subject, 'extents': sorted({r['extent'] for r in rows}), 'stretches': len(ids), 'sides': len({(r['stretch_id'], r['side']) for r in rows}), 'found_on_sides': len({(r['stretch_id'], r['side']) for r in rows if r['finding'] != 'none'}), 'date': dates.pop(), 'source': source})
+    return out
+
+def stretch(town, x, sources, public, greek, subjects=()):
     p = x['properties']
     found = widths(p, sources, public, greek)
     on_foot = 'steps' if p.get('survey_steps') or p.get('road_class') == 'steps' else 'pedestrian street' if p.get('survey_pedestrian_street') or p.get('road_class') == 'pedestrian' else None
@@ -110,9 +163,10 @@ def stretch(town, x, sources, public, greek):
         w = [w for w in found if (w['part'], w['side'], w['state']) == (part, side, 'existing') and w['kind'] not in ('openstreetmap', 'estimated')]
         if any(v['figure'] != 'none' for v in w): return 'known'
         return 'none' if w else 'not applicable' if on_foot and part == 'sidewalk' else 'unknown'
+    beside = marks(p, subjects)
     return dict(town=town, id=p['id'], street_name=p.get('street_name'), road_class=p.get('road_class'), on_foot=on_foot, length_m=p['length_m'],
                 left_faces=p['left_side_is'], right_faces=p['right_side_is'], sidewalk_left=known('sidewalk', 'left'), sidewalk_right=known('sidewalk', 'right'),
-                road=known('road'), planned='known' if any(w['state'] == 'planned' for w in found) else 'unknown', line=x['geometry']['coordinates'], widths=found)
+                road=known('road'), planned='known' if any(w['state'] == 'planned' for w in found) else 'unknown', line=x['geometry']['coordinates'], widths=found, **({'marks': beside} if beside else {}))
 
 def tiles(line, zoom=ZOOM):
     """Every map square that the line touches, as (x, y)."""
@@ -128,21 +182,23 @@ def tiles(line, zoom=ZOOM):
         found |= {tuple(int(a[i] + (b[i] - a[i]) * (s + t) / 2) for i in (0, 1)) for s, t in zip(cuts, cuts[1:])}
     return found
 
-def middle(line):
-    """The point halfway along the line, near enough for a street."""
+def middle(line, share=.5):
+    """The point halfway along the line, or at another share of its length, near enough for a street."""
     k = math.cos(math.radians(line[0][1]))
     steps = [math.hypot((b[0] - a[0]) * k, b[1] - a[1]) for a, b in zip(line, line[1:])]
-    left = sum(steps) / 2
+    left = sum(steps) * share
     for a, b, s in zip(line, line[1:], steps):
         if s and left <= s: return round(a[1] + (b[1] - a[1]) * left / s, 6), round(a[0] + (b[0] - a[0]) * left / s, 6)
         left -= s
     return line[-1][1], line[-1][0]
 
+def write(columns, rows):
+    """A table, ready for a spreadsheet."""
+    f = io.StringIO(); w = csv.DictWriter(f, columns, extrasaction='ignore', lineterminator='\r\n'); w.writeheader(); w.writerows(rows)
+    return '\ufeff' + f.getvalue()
+
 def tables(stretches):
-    """The same stretches as two tables, ready for a spreadsheet: (stretches.csv, widths.csv)."""
-    def write(columns, rows):
-        f = io.StringIO(); w = csv.DictWriter(f, columns, extrasaction='ignore', lineterminator='\r\n'); w.writeheader(); w.writerows(rows)
-        return '\ufeff' + f.getvalue()
+    """The same stretches as two tables: (stretches.csv, widths.csv)."""
     places = [{**s, **dict(zip(('lat', 'lon'), middle(s['line'])))} for s in stretches]
     return write(STRETCH_TABLE, places), write(WIDTH_TABLE, ({**w, **{k: s[k] for k in ('town', 'street_name', 'length_m', 'lat', 'lon')}, 'stretch_id': s['id'], 'side_faces': s.get(f"{w['side']}_faces")} for s in places for w in s['widths']))
 
@@ -194,12 +250,14 @@ def load(data, page):
         F = [x for x in features if x['properties']['settlement'] == town] if file == 'segments' else features
         new = {k for x in F for k in x['properties'] if k.endswith('_m')} - COLUMNS
         if new: sys.exit(f'{town} has columns that the open dataset does not know: {", ".join(sorted(new))}. Add them to WIDTHS or LEFT_OUT in scripts/build_open_data.py.')
+        found = {MARK_COLUMNS[k] for x in F for k, v in x['properties'].items() if k in MARK_COLUMNS and v not in (None, '')}; own, kept = a.get('marks', {}), a.get('marks_left_out', {})
+        if found != {*own, *kept} or {*own} & {*kept}: sys.exit(f'{town} has marks on {", ".join(sorted(found)) or "nothing"}. Under "open_data" in data/towns/{town}.json, name the source of each in "marks", or in "marks_left_out" why it stays out, and nothing else.')
         if any(x['properties'].get('clear_passage_m') is not None for x in F): sys.exit(f'{town} has a clear passage. The open dataset says that nobody measures it: change its texts first.')
-        try: S = [stretch(town, x, a['sources'], public, greek) for x in F]
+        try: S = [stretch(town, x, a['sources'], public, greek, own) for x in F]
         except KeyError as e: sys.exit(f'{town} has a width whose source, {e}, is not under "open_data" in data/towns/{town}.json.')
-        out[town] = {**a, 'name': texts[f'area.{town}'], 'bounds': t['bounds'], 'stretches': S, 'names': read(f"{t['names']}.json") if 'names' in t else None}
+        out[town] = {**a, 'marked': marked(town, S, F, own), 'name': texts[f'area.{town}'], 'bounds': t['bounds'], 'stretches': S, 'names': read(f"{t['names']}.json") if 'names' in t else None}
     sources = {}
-    for name in sorted({w['source'] for t in out.values() for s in t['stretches'] for w in s['widths']}):
+    for name in sorted({w['source'] for t in out.values() for s in t['stretches'] for w in s['widths']} | {m['source'] for t in out.values() for m in t['marked']}):
         s = dict(about['sources'][name])
         sources[name] = {**{k: v for k, v in published['sources'].get(s.pop('from', None), {}).items()}, **s}
         assert sources[name]['title'] and sources[name]['url'], name
@@ -220,6 +278,9 @@ def build(data, page, out):
         save(f'towns/{town}.json', rows('stretches', S))
         t['tables'] = tables(S)
         for name, table in zip(('stretches', 'widths'), t['tables']): save(f'towns/{town}-{name}.csv', table)
+        if t['marked']:
+            about = {m['subject']: m for m in t['marked']}; t['rows'] = [r for s in S for r in mark_rows(s, about)]
+            save(f'towns/{town}-marks.csv', write(MARK_TABLE, t['rows']))
         for s in S:
             touched = sorted(tiles(s['line']))
             for square in touched: squares.setdefault(square, []).append(s)
@@ -237,8 +298,8 @@ def build(data, page, out):
             'known_km': {'sidewalk_on_a_side': km(s for s in S if {s['sidewalk_left'], s['sidewalk_right']} & {'known', 'none'}), 'road': km(s for s in S if s['road'] == 'known'), 'planned': km(s for s in S if s['planned'] == 'known')},
             'widths': [{'part': p, 'state': st, 'kind': k, 'stretches': len(ids)} for (p, st, k), ids in sorted(kinds.items())],
             **{k: t[k] for k in ('licence', 'commercial_use', 'changes_allowed', 'terms', 'terms_url', 'credit', 'openstreetmap', 'in_combined_file')},
-            'sources': sorted({w['source'] for s in S for w in s['widths']}),
-            'files': {'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json', 'narrowest': f'narrowest/{town}.json'}}
+            'sources': sorted({w['source'] for s in S for w in s['widths']}), **({'marks': t['marked']} if t['marked'] else {}),
+            'files': {'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json', 'narrowest': f'narrowest/{town}.json', **({'marks_csv': f'towns/{town}-marks.csv'} if t['marked'] else {})}}
     pack_squares(out, squares)
     save(f'tiles/{ZOOM}/index.json', compact({'zoom': ZOOM, 'tiles': [f'{x}/{y}' for x, y in sorted(squares)]}))
 
@@ -246,11 +307,13 @@ def build(data, page, out):
     describe = lambda lang: described(texts, listed, sources, lang)
     for lang, name in (('en', 'README.md'), ('el', 'README.el.md')): packed[name] = f"# {texts['open.title'][lang]}\n\n{texts['open.lead'][lang]}\n\n{texts['open.excel'][lang]}\n\n" + markdown(describe(lang))
     packed['stretches.csv'], packed['widths.csv'] = tables(together)
+    packed['marks.csv'] = write(MARK_TABLE, (r for t in towns.values() if t['in_combined_file'] for r in t.get('rows', ())))
     packed['towns-and-sources.json'] = json.dumps({'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1)
     for town, t in towns.items():
         folder = '' if t['in_combined_file'] else f'non-commercial-only/{town}/'
         if folder:
             packed[f'{folder}stretches.csv'], packed[f'{folder}widths.csv'] = t['tables']
+            if t['marked']: packed[f'{folder}marks.csv'] = write(MARK_TABLE, t['rows'])
             packed[f'{folder}TERMS.txt'] = '\n\n'.join(f"{t['name'][l]}. {t['terms'][l]}\n{t['credit'][l]}." for l in ('en', 'el')) + f"\n\n{t['terms_url']}\n"
             if t['names']: packed[f'street-names-{town}.json'] = compact(t['names'])       # OpenStreetMap's, so not in that folder
         packed[f"{folder or 'lines/'}{town}.geojson"] = '{"type":"FeatureCollection","features":[\n' + ',\n'.join(
@@ -267,7 +330,7 @@ def build(data, page, out):
     save('index.json', json.dumps({
         'version': VERSION, 'built_on': today, 'title': texts['open.title'], 'description': '/data', 'download': 'greece-street-widths.zip',
         'tiles': {'zoom': ZOOM, 'list': f'tiles/{ZOOM}/index.json', 'address': f'tiles/{ZOOM}/{{x}}/{{y}}.json'},
-        'fields': {'stretch': [*STRETCH, 'line', 'widths'], 'width': [*WIDTH, 'note', 'note_el'], 'meaning': {k[len('open.field.'):]: v for k, v in texts.items() if k.startswith('open.field.')}, 'values': words},
+        'fields': {'stretch': [*STRETCH, 'line', 'widths', 'marks'], 'width': [*WIDTH, 'note', 'note_el'], 'mark': MARK_TABLE, 'meaning': {k[len('open.field.'):]: v for k, v in texts.items() if k.startswith('open.field.')}, 'values': words},
         'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1))
     with open(f'{out}/_headers', 'w') as f: f.write(f'/data/{VERSION}/*\n  Access-Control-Allow-Origin: *\n')
 
@@ -283,13 +346,14 @@ def build(data, page, out):
 def described(texts, towns, sources, lang):
     T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'open.{key}'][lang])
     n = lambda v: str(v).replace('.', ',') if lang == 'el' else str(v)
+    many = lambda v: f'{v:,}'.replace(',', '.' if lang == 'el' else ',')
     link = lambda text, url: ('link', text, url)
     fields = lambda columns: ('table', [T('field'), T('meaning')], [[('code', c), T(f'field.{c}')] for c in columns])
     words = lambda group: [[('code', k.split('.', 3)[3]), T(k[5:])] for k in texts if k.startswith(f'open.value.{group}.')]
     odbl = 'Open Database License (ODbL)'
     before, after = texts['open.terms'][lang].split('{odbl}')
     yield 'h2', T('rules')
-    yield 'list', [[T(f'rule.{k}')] for k in ('unknown', 'planned', 'compare', 'passage', 'share')]
+    yield 'list', [[T(f'rule.{k}')] for k in ('unknown', 'planned', 'compare', 'passage', 'marks', 'share')]
     yield 'h2', T('towns')
     yield 'p', [before, link(odbl, 'https://opendatacommons.org/licenses/odbl/1-0/'), after]
     yield 'group', T('towns.all'), len(towns)      # a part of the page only: the README in the download has no files to list
@@ -297,17 +361,21 @@ def described(texts, towns, sources, lang):
         yield 'fold', t['name'][lang]
         yield 'p', [T('town.stretches', n=t['stretches'], km=n(t['length_km'])).rstrip('.') + '. ' + T('town.known', walk=n(t['known_km']['sidewalk_on_a_side']), road=n(t['known_km']['road']), planned=n(t['known_km']['planned']))]
         yield 'p', [('b', T('town.covers')), ' ' + t['coverage'][lang]]
+        if 'marks' in t: yield 'p', [('b', T('town.marks')), ' ' + '. '.join(T(f"subject.{m['subject']}", n=many(m['sides']), found=many(m['found_on_sides'])) for m in t['marks']) + '.']
         yield 'p', [('b', T('town.licence')), f" {t['licence'] or T('town.no_licence')}. ", ('b', T('town.commercial')), f" {T('answer.' + t['commercial_use'])}. ", ('b', T('town.terms')), f" {t['terms'][lang]}"] + ([' (', link(T('town.terms_link'), t['terms_url']), ')'] if t['terms_url'] else [])
         yield 'p', [('b', T('town.credit')), f" {t['credit'][lang]}."]
-        yield 'files', [(T('town.widths'), t['files']['widths_csv']), (T('town.stretch_table'), t['files']['stretches_csv']), (T('town.names'), t['files']['streets'])]
+        yield 'files', [(T('town.widths'), t['files']['widths_csv']), (T('town.stretch_table'), t['files']['stretches_csv']), (T('town.names'), t['files']['streets']), *([(T('town.marks_file'), t['files']['marks_csv'])] if 'marks' in t else [])]
     yield 'part', T('widths')
     yield 'p', [T('widths.lead')]
     yield fields(WIDTH_TABLE)
     yield 'part', T('stretches')
     yield 'p', [T('stretches.lead')]
     yield fields(STRETCH_TABLE)
+    yield 'part', T('marks')
+    yield 'p', [T('marks.lead')]
+    yield fields(MARK_TABLE)
     yield 'part', T('values')
-    for group, column in (('part', 'part'), ('kind', 'kind'), ('figure', 'figure'), ('known', 'sidewalk_left, sidewalk_right, road, planned')):
+    for group, column in (('part', 'part'), ('kind', 'kind'), ('figure', 'figure'), ('known', 'sidewalk_left, sidewalk_right, road, planned'), ('subject', 'subject'), ('finding', 'finding'), ('extent', 'extent')):
         yield 'h3', ('code', column)
         yield 'table', [T('value'), T('meaning')], words(group)
     yield 'part', T('sources'), len(sources)
@@ -316,6 +384,7 @@ def described(texts, towns, sources, lang):
     yield 'p', [T('api.lead')]
     yield 'table', ['URL', T('meaning')], [[('code', f'/data/{VERSION}/{path}'), T(f'api.{key}')] for path, key in (
         ('index.json', 'index'), ('towns/{town}.json', 'town'), (f'tiles/{ZOOM}/{{x}}/{{y}}.json', 'tile'), (f'tiles/{ZOOM}/index.json', 'tiles'), ('streets/{town}.json', 'streets'), ('narrowest/{town}.json', 'narrowest'))]
+    yield 'p', [('code', 'marks'), ' ' + T('field.marks')]
     yield 'p', [T('api.versions')]
     yield 'p', [T('api.mcp') + ' ', ('code', '/mcp'), ' (', link(T('api.guide'), 'https://github.com/dimzachar/sidewalk-open-data/blob/master/docs/mcp.md'), ')']
 
