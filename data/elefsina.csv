@@ -17,7 +17,7 @@ ele-15467294-1,elefsina,15467294,,secondary,30.3,west,east,2022,<1.5,<1.5,,2025-
 ele-15467294-2,elefsina,15467294,,secondary,30.3,west,east,2022,<1.5,<1.5,,2025-06-01,survey,medium
 ele-15467294-3,elefsina,15467294,,secondary,11.1,west,east,2022,<1.5,<1.5,,2025-06-01,survey,medium
 ele-15467294-4,elefsina,15467294,,secondary,21.3,west,east,2022,,<1.5,,2025-06-01,survey,medium
-ele-15639583-0,elefsina,15639583,Ηρώων Πολυτεχνείου,primary,22.1,south-west,north-east,2022,<1.5,<1.5,,2025-06-18,survey,medium
+ele-15639583-0,elefsina,15639583,Ηρώων Πολυτεχνείου,primary,22.1,south-west,north-east,2022,,<1.5,,2025-06-18,survey,medium
 ele-15639583-1,elefsina,15639583,Ηρώων Πολυτεχνείου,primary,45.0,south-west,north-east,2022,<1.5,<1.5,,2025-06-18,survey,medium
 ele-31955323-0,elefsina,31955323,Αφών Μουρίκη,tertiary,17.7,east,west,2022,<1.5,<1.5,,2024-06-24,survey,medium
 ele-31955323-1,elefsina,31955323,Αφών Μουρίκη,tertiary,45.4,east,west,2022,≥1.5,<1.5,,2024-06-24,survey,medium
@@ -36,10 +36,10 @@ ele-31955526-3,elefsina,31955526,,tertiary,36.3,south,north,2022,<1.5,<1.5,,2016
 ele-31955526-4,elefsina,31955526,,tertiary,36.3,south,north,2022,<1.5,<1.5,,2016-10-04,survey,medium
 ele-31955527-0,elefsina,31955527,,residential,42.1,north-west,south-east,2022,<1.5,<1.5,,2021-03-08,survey,medium
 ele-31955527-1,elefsina,31955527,,residential,42.1,north-west,south-east,2022,<1.5,<1.5,,2021-03-08,survey,medium
-ele-31955533-0,elefsina,31955533,Παπανικολάου,tertiary,57.5,west,east,2022,<1.5,<1.5,,2022-06-29,survey,medium
-ele-31955533-1,elefsina,31955533,Παπανικολάου,tertiary,57.5,west,east,2022,<1.5,<1.5,,2022-06-29,survey,medium
-ele-31955533-2,elefsina,31955533,Παπανικολάου,tertiary,32.8,west,east,2022,<1.5,<1.5,,2022-06-29,survey,medium
-ele-31955533-3,elefsina,31955533,Παπανικολάου,tertiary,12.1,west,east,,,,,2022-06-29,unknown,
+ele-31955533-0,elefsina,31955533,Παπανικολάου,tertiary,57.1,west,east,2022,<1.5,<1.5,,2026-12-27,survey,medium
+ele-31955533-1,elefsina,31955533,Παπανικολάου,tertiary,57.1,west,east,2022,<1.5,<1.5,,2026-12-27,survey,medium
+ele-31955533-2,elefsina,31955533,Παπανικολάου,tertiary,32.8,west,east,2022,<1.5,<1.5,,2026-12-27,survey,medium
+ele-31955533-3,elefsina,31955533,Παπανικολάου,tertiary,12.1,west,east,,,,,2026-12-27,unknown,
 ele-31955542-0,elefsina,31955542,,residential,39.6,west,east,2022,<1.5,<1.5,,2010-03-29,survey,medium
 ele-31955542-1,elefsina,31955542,,residential,39.6,west,east,2022,<1.5,<1.5,,2010-03-29,survey,medium
 ele-31955546-0,elefsina,31955546,,residential,37.6,north-east,south-west,2022,<1.5,<1.5,,2010-12-27,survey,medium
@@ -317,7 +317,7 @@ ele-60094753-5,elefsina,60094753,Μπουμπουλίνας,residential,32.5,nor
 ele-60094753-6,elefsina,60094753,Μπουμπουλίνας,residential,32.5,north-west,south-east,2022,<1.5,<1.5,,2023-07-31,survey,medium
 ele-60094753-7,elefsina,60094753,Μπουμπουλίνας,residential,36.4,north-west,south-east,2022,<1.5,<1.5,,2023-07-31,survey,medium
 ele-60094753-8,elefsina,60094753,Μπουμπουλίνας,residential,36.4,north-west,south-east,2022,<1.5,<1.5,,2023-07-31,survey,medium
-ele-60094753-9,elefsina,60094753,Μπουμπουλίνας,residential,12.4,north-west,south-east,2022,<1.5,,,2023-07-31,survey,medium
+ele-60094753-9,elefsina,60094753,Μπουμπουλίνας,residential,12.4,north-west,south-east,,,,,2023-07-31,unknown,
 ele-60094754-0,elefsina,60094754,Κελέου,residential,50.7,south-west,north-east,2022,<1.5,<1.5,,2024-06-04,survey,medium
 ele-60094754-1,elefsina,60094754,Κελέου,residential,50.7,south-west,north-east,2022,<1.5,<1.5,,2024-06-04,survey,medium
 ele-60094754-2,elefsina,60094754,Κελέου,residential,55.1,south-west,north-east,2022,<1.5,<1.5,,2024-06-04,survey,medium
@@ -501,10 +501,10 @@ ele-91888649-4,elefsina,91888649,Π. Πετράκη,residential,36.1,east,west,2
 ele-91888649-5,elefsina,91888649,Π. Πετράκη,residential,36.1,east,west,2022,<1.5,<1.5,,2022-06-29,survey,medium
 ele-91890582-0,elefsina,91890582,,residential,34.0,south-west,north-east,2022,<1.5,<1.5,,2010-12-27,survey,medium
 ele-91890582-1,elefsina,91890582,,residential,34.0,south-west,north-east,2022,<1.5,<1.5,,2010-12-27,survey,medium
-ele-217640364-0,elefsina,217640364,Ηρώων Πολυτεχνείου,primary,43.5,south-west,north-east,2022,none,<1.5,,2025-06-18,survey,medium
-ele-217640364-1,elefsina,217640364,Ηρώων Πολυτεχνείου,primary,28.9,south-west,north-east,2022,none,<1.5,,2025-06-18,survey,medium
-ele-217640364-2,elefsina,217640364,Ηρώων Πολυτεχνείου,primary,46.9,south-west,north-east,2022,none,<1.5,,2025-06-18,survey,medium
-ele-217640364-3,elefsina,217640364,Ηρώων Πολυτεχνείου,primary,46.9,south-west,north-east,2022,none,<1.5,,2025-06-18,survey,medium
+ele-217640364-0,elefsina,217640364,Ηρώων Πολυτεχνείου,primary,43.5,south-west,north-east,2022,none,<1.5,,2026-12-27,survey,medium
+ele-217640364-1,elefsina,217640364,Ηρώων Πολυτεχνείου,primary,28.9,south-west,north-east,2022,none,<1.5,,2026-12-27,survey,medium
+ele-217640364-2,elefsina,217640364,Ηρώων Πολυτεχνείου,primary,46.9,south-west,north-east,2022,none,<1.5,,2026-12-27,survey,medium
+ele-217640364-3,elefsina,217640364,Ηρώων Πολυτεχνείου,primary,46.9,south-west,north-east,2022,none,<1.5,,2026-12-27,survey,medium
 ele-217640483-0,elefsina,217640483,Ιερά Οδός,primary,47.1,south-east,north-west,2022,≥1.5,,,2025-06-18,survey,medium
 ele-217640483-1,elefsina,217640483,Ιερά Οδός,primary,33.6,south-east,north-west,2022,≥1.5,,,2025-06-18,survey,medium
 ele-217640483-2,elefsina,217640483,Ιερά Οδός,primary,33.6,south-east,north-west,2022,≥1.5,≥1.5,,2025-06-18,survey,medium
@@ -713,7 +713,7 @@ ele-486669863-0,elefsina,486669863,Αφών Μουρίκη,secondary,9.5,east,we
 ele-486669864-0,elefsina,486669864,Ιερά Οδός,primary,9.6,east,west,,,,,2025-06-18,unknown,
 ele-486669873-0,elefsina,486669873,Ιερά Οδός,primary,58.8,south-east,north-west,2022,,≥1.5,,2025-06-18,survey,medium
 ele-588150754-0,elefsina,588150754,,residential,48.0,west,east,2022,<1.5,≥1.5,,2026-03-25,survey,medium
-ele-588150754-1,elefsina,588150754,,residential,29.7,south-west,north-east,2022,<1.5,,,2026-03-25,survey,medium
+ele-588150754-1,elefsina,588150754,,residential,29.7,south-west,north-east,,,,,2026-03-25,unknown,
 ele-590570956-0,elefsina,590570956,Εθνικής Αντιστάσεως,tertiary,39.5,south-west,north-east,2022,,none,,2024-06-02,survey,medium
 ele-590570956-1,elefsina,590570956,Εθνικής Αντιστάσεως,tertiary,39.5,south-west,north-east,2022,,none,,2024-06-02,survey,medium
 ele-590591868-0,elefsina,590591868,Παγκάλου,secondary,51.3,north-west,south-east,2022,<1.5,<1.5,,2026-01-12,survey,medium
@@ -728,7 +728,7 @@ ele-674532951-1,elefsina,674532951,Ι. Αγαθού,residential,53.7,north,south
 ele-674532951-2,elefsina,674532951,Ι. Αγαθού,residential,56.4,north,south,2022,<1.5,<1.5,,2026-03-11,survey,medium
 ele-674532951-3,elefsina,674532951,Ι. Αγαθού,residential,56.4,north,south,2022,<1.5,<1.5,,2026-03-11,survey,medium
 ele-712550326-0,elefsina,712550326,Κανελλόπουλου,secondary,20.0,north-east,south-west,2022,<1.5,<1.5,,2025-06-01,survey,medium
-ele-760892307-0,elefsina,760892307,Παγκάλου,secondary,20.6,west,east,2022,,<1.5,,2025-06-01,survey,medium
+ele-760892307-0,elefsina,760892307,Παγκάλου,secondary,20.6,west,east,,,,,2025-06-01,unknown,
 ele-848386841-0,elefsina,848386841,Παγκάλου,tertiary,34.0,east,west,2022,<1.5,<1.5,,2021-12-31,survey,medium
 ele-848386841-1,elefsina,848386841,Παγκάλου,tertiary,34.0,east,west,2022,<1.5,<1.5,,2021-12-31,survey,medium
 ele-887909949-0,elefsina,887909949,Ι. Αγαθού,residential,38.8,north-east,south-west,2022,<1.5,none,,2026-03-11,survey,medium
@@ -750,10 +750,10 @@ ele-978023231-2,elefsina,978023231,Αφών Μουρίκη,tertiary,53.4,east,we
 ele-978023238-0,elefsina,978023238,Αφών Μουρίκη,tertiary,22.6,east,west,,,,,2022-08-12,unknown,
 ele-978023239-0,elefsina,978023239,Φραγκούλη Φουτρή,tertiary,12.0,south-west,north-east,,,,,2021-08-31,unknown,
 ele-978023240-0,elefsina,978023240,Φραγκούλη Φουτρή,tertiary,15.9,east,west,,,,,2021-08-31,unknown,
-ele-1017208033-0,elefsina,1017208033,Ηρώων Πολυτεχνείου,primary,23.5,south-west,north-east,,,,,2025-06-18,unknown,
-ele-1017208034-0,elefsina,1017208034,Ηρώων Πολυτεχνείου,primary,15.0,south-west,north-east,,,,,2025-06-18,unknown,
-ele-1017208035-0,elefsina,1017208035,Ηρώων Πολυτεχνείου,primary,35.6,south-west,north-east,2022,≥1.5,<1.5,,2025-06-18,survey,medium
-ele-1017208035-1,elefsina,1017208035,Ηρώων Πολυτεχνείου,primary,35.6,south-west,north-east,2022,≥1.5,<1.5,,2025-06-18,survey,medium
+ele-1017208033-0,elefsina,1017208033,Ηρώων Πολυτεχνείου,primary,35.5,south-west,north-east,2022,,<1.5,,2026-12-27,survey,medium
+ele-1017208034-0,elefsina,1017208034,Ηρώων Πολυτεχνείου,primary,3.9,south-west,north-east,,,,,2025-06-18,unknown,
+ele-1017208035-0,elefsina,1017208035,Ηρώων Πολυτεχνείου,primary,35.1,south-west,north-east,2022,,<1.5,,2025-06-18,survey,medium
+ele-1017208035-1,elefsina,1017208035,Ηρώων Πολυτεχνείου,primary,35.1,south-west,north-east,2022,≥1.5,<1.5,,2025-06-18,survey,medium
 ele-1017208035-2,elefsina,1017208035,Ηρώων Πολυτεχνείου,primary,54.8,south-west,north-east,2022,≥1.5,<1.5,,2025-06-18,survey,medium
 ele-1017208035-3,elefsina,1017208035,Ηρώων Πολυτεχνείου,primary,54.8,south-west,north-east,2022,≥1.5,<1.5,,2025-06-18,survey,medium
 ele-1017209050-0,elefsina,1017209050,Ηρώων Πολυτεχνείου,primary,47.5,south,north,2022,,≥1.5,,2026-01-26,survey,medium
@@ -939,7 +939,7 @@ ele-966519860-5,elefsina,966519860,Λεωνίδα Στάμου,secondary,36.4,no
 ele-966519860-6,elefsina,966519860,Λεωνίδα Στάμου,secondary,36.4,north-west,south-east,2022,≥1.5,<1.5,,2022-05-07,survey,medium
 ele-966519860-7,elefsina,966519860,Λεωνίδα Στάμου,secondary,37.4,north-west,south-east,2022,≥1.5,<1.5,,2022-05-07,survey,medium
 ele-966519860-8,elefsina,966519860,Λεωνίδα Στάμου,secondary,51.0,north-west,south-east,2022,<1.5,<1.5,,2022-05-07,survey,medium
-ele-966519860-9,elefsina,966519860,Λεωνίδα Στάμου,secondary,10.1,north-west,south-east,2022,<1.5,,,2022-05-07,survey,medium
+ele-966519860-9,elefsina,966519860,Λεωνίδα Στάμου,secondary,10.1,north-west,south-east,,,,,2022-05-07,unknown,
 ele-966519860-10,elefsina,966519860,Λεωνίδα Στάμου,secondary,49.6,north,south,2022,≥1.5,≥1.5,,2022-05-07,survey,medium
 ele-966519863-0,elefsina,966519863,Ηρώων Πολυτεχνείου,secondary,21.3,south-west,north-east,2022,≥1.5,<1.5,,2021-07-22,survey,medium
 ele-966519863-1,elefsina,966519863,Ηρώων Πολυτεχνείου,secondary,46.7,south-west,north-east,2022,≥1.5,<1.5,,2021-07-22,survey,medium
