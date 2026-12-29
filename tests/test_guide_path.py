@@ -66,7 +66,7 @@ def test_a_letter_says_where_a_path_stops_after_what_is_in_the_way(visit):
     assert text.index('τι δυσκολεύει') < text.index('όδευση τυφλών, δηλαδή') and not page.problems
 
 def test_a_street_of_many_parts_names_three(visit):
-    page = visit(town='athens-6', locale='el-GR'); ready(page, False); stretch(page, '6', lambda p: p['street_name'] == 'Πάτμου' and 'none' in (said(p, 'left'), said(p, 'right'))); text = letter(page)
+    page = visit(town='athens-2', locale='el-GR'); ready(page, False); stretch(page, '2', lambda p: p['district'] == '2' and p['street_name'] == 'Ανδρέα Συγγρού' and 'none' in (said(p, 'left'), said(p, 'right'))); text = letter(page)
     block = text[text.index('όδευση τυφλών, δηλαδή'):]; assert TEXT['ask-town.guide_worst']['el'] in block and len(re.findall(r'^- .+ \(\d+ μ\.\): ', block, re.M)) == 3 and not page.problems
 
 def test_a_letter_that_would_be_too_long_keeps_the_metres_and_leaves_out_the_parts(visit):
