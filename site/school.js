@@ -78,13 +78,13 @@ function worst(l, rows, streets, weigh, says, and = '. ') {
   const W = words(l), on = (rows || []).filter(([i]) => i < streets.length).sort((a, b) => weigh(b.slice(1)) - weigh(a.slice(1)));
   return { more: on.length > MOST, lines: on.slice(0, MOST).map(([i, ...n]) => `- ${streets[i][0] ? written(l, streets[i][0]) : W('street')}: ${n.map((m, k) => m && says(m, k, n)).filter(Boolean).join(and)}`.replace(/\.\./g, '.')) };
 }
-/** Which ramps the source found missing where one crosses these streets, or in poor condition, or rates not adequate. The view "Crossings, ramps" on the map has the same records.
+/** Which ramps the source found missing where one crosses these streets, or in poor condition, or rates not adequate. A plan can draw its crossings apart from the ramps that it rates (t.ramps.crossings), and then both are given. The view "Crossings, ramps" on the map has the same records.
     total: for all of the streets together. */
 function slopes(l, t, s, streets, total) {
   const W = words(l), rated = t.ramps?.source, rows = ((t.ramps && s.slopes) || []).filter(([i]) => i < streets.length);
   // [text, which number of the street, out of which], the worst first
-  const said = rated ? [['ramps_bad', 0, 1]] : [['ramps_none', 0, 2], ['ramps_one', 1, 2], ['ramps_poor', 3, 4]], bad = rows.filter(([, ...n]) => said.some(([, k]) => n[k])); if (!bad.length) return [];
-  const intro = rated ? W('ramps_rated', { year: t.ramps.year, source: rated[l], near }) : W('ramps', { year: t.ramps.year, near }), sum = k => rows.reduce((m, n) => m + n[k + 1], 0);
+  const drawn = t.ramps?.crossings, said = rated ? [...(drawn ? [['plan_none', 2, 4], ['plan_one', 3, 4]] : []), ['ramps_bad', 0, 1]] : [['ramps_none', 0, 2], ['ramps_one', 1, 2], ['ramps_poor', 3, 4]], bad = rows.filter(([, ...n]) => said.some(([, k]) => n[k])); if (!bad.length) return [];
+  const intro = drawn && bad.some(([, ...n]) => n[2] || n[3]) ? W('ramps_plan', { year: t.ramps.year, source: rated[l], crossings: drawn[l], near }) : rated ? W('ramps_rated', { year: t.ramps.year, source: rated[l], near }) : W('ramps', { year: t.ramps.year, near }), sum = k => rows.reduce((m, n) => m + n[k + 1], 0);
   if (total && !rated) return [intro, ...said.map(([key, k, all]) => (k > 2 ? [key, k + 2, all + 2] : [key, k, all])).map(([key, k, all]) => sum(k) && `- ${W(key, { n: sum(k), all: sum(all) })}`), '']; // a crossing belongs to one street, but a ramp at a corner to two
   const { more, lines } = worst(l, bad, streets, n => said.reduce((m, [, k]) => m * 1e3 + n[k], 0), (n, k, all) => said.filter(x => x[1] === k).map(([key, , of]) => W(key, { n, all: all[of] }))[0], ', ');
   return [intro, ...lines, more && W('ramps_most', { n: MOST }), ''];

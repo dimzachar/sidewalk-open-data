@@ -335,7 +335,7 @@ describe("the answers", () => {
 		expect(body.features.length).toBeGreaterThan(0);
 		expect(all.length).toBeGreaterThan(body.features.length);
 		expect(body.features.every(({ ramps, date }) => ["none", "one_end"].includes(ramps ?? "") && date === "2019")).toBe(true);
-		expect(body.sources["chania-crossings"].method).toContain("within 4 m");
+		expect(body.sources["chania-crossings"].method).toContain("within 6 m");
 	});
 
 	it("say that Chania's source did not look for a guide path or rate the condition", async () => {

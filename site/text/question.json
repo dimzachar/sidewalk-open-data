@@ -19,6 +19,7 @@
  "question.text.stop_parking": {"en": "Do vehicles still park on the sidewalks there, and what will be done to stop it?", "el": "Εξακολουθούν να σταθμεύουν οχήματα πάνω στα πεζοδρόμια εκεί, και τι θα γίνει για να σταματήσει;"},
  "question.text.ramps": {"en": "Where one crosses these stretches, the survey of {year} also looked for ramps. It found: {all}.", "el": "Στα σημεία όπου διασχίζει κανείς αυτά τα τμήματα, η αποτύπωση του {year} εξέτασε και αν υπάρχουν ράμπες. Βρήκε: {all}."},
  "question.text.ramps_rated": {"en": "The municipality’s mobility plan rated the ramps beside these stretches in {year}, without saying by what criteria. Not adequate: {bad} of {all}.", "el": "Το ΣΒΑΚ του δήμου χαρακτήρισε το {year} τις ράμπες δίπλα σε αυτά τα τμήματα, χωρίς να λέει με ποια κριτήρια. Μη επαρκείς: {bad} από {all}."},
+ "question.text.crossings": {"en": "On the pedestrian crossings of these stretches, the municipality’s mobility plan (survey of {year}) shows {all}.", "el": "Από τις διαβάσεις πεζών αυτών των τμημάτων εμφανίζονται στο ΣΒΑΚ του δήμου (αποτύπωση του {year}) {all}."},
  "question.text.own_source": {"en": "The municipality’s own finding: {url}", "el": "Η διαπίστωση του ίδιου του δήμου: {url}"},
  "question.text.ramps_source": {"en": "Ramps: {source}", "el": "Ράμπες: {source}"},
  "question.text.ask": {"en": "I ask the municipal authority:", "el": "Ρωτώ τη δημοτική αρχή:"},

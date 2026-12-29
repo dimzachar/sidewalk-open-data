@@ -108,9 +108,6 @@
  "mode.crossings": {
   "en": "Crossings, ramps",
   "el": "Διαβάσεις, ράμπες"},
- "mode.ramps": {
-  "en": "Ramps",
-  "el": "Ράμπες"},
  "mode.cond": {
   "en": "Condition",
   "el": "Κατάσταση"},
@@ -285,6 +282,9 @@
  "key.steps.ramp_not_adequate": {
   "en": "Ramp the plan rates not adequate",
   "el": "Ράμπα που το ΣΒΑΚ χαρακτηρίζει μη επαρκή"},
+ "key.steps.plan_none": {"en": "Crossing, the plan shows no ramp at either end", "el": "Διάβαση, το ΣΒΑΚ δεν δείχνει ράμπα σε καμία άκρη"},
+ "key.steps.plan_one": {"en": "Crossing, the plan shows a ramp at one end only", "el": "Διάβαση, το ΣΒΑΚ δείχνει ράμπα μόνο στη μία άκρη"},
+ "key.steps.plan_both": {"en": "Crossing, the plan shows ramps at both ends", "el": "Διάβαση, το ΣΒΑΚ δείχνει ράμπες στις δύο άκρες"},
  "key.cond.none": {
   "en": "No sidewalk",
   "el": "Χωρίς πεζοδρόμιο"},
@@ -645,6 +645,9 @@
  "ramp_rating.not_adequate": {
   "en": "rated not adequate by the mobility plan",
   "el": "μη επαρκής κατά το ΣΒΑΚ"},
+ "plan_ramps.none": {"en": "the mobility plan shows no ramp at either end", "el": "το ΣΒΑΚ δεν δείχνει ράμπα σε καμία άκρη"},
+ "plan_ramps.one_end": {"en": "the mobility plan shows a ramp at one end only", "el": "το ΣΒΑΚ δείχνει ράμπα μόνο στη μία άκρη"},
+ "plan_ramps.both_ends": {"en": "the mobility plan shows ramps at both ends", "el": "το ΣΒΑΚ δείχνει ράμπες στις δύο άκρες"},
  "turning.yes": {
   "en": "judged to leave a wheelchair room to turn",
   "el": "κρίθηκε ότι αφήνει χώρο ελιγμού για αναπηρικό αμαξίδιο"},
@@ -679,8 +682,8 @@
   "en": "Steps, crossings and kerbs here",
   "el": "Σκαλιά, διαβάσεις και κράσπεδα εδώ"},
  "found.rating": {
-  "en": "The <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">mobility plan</a> rated the ramps in 2019, and does not state who did it, or how. An adequate ramp does not mean that this street is accessible.",
-  "el": "Το <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">ΣΒΑΚ</a> χαρακτήρισε τις ράμπες το 2019, και δεν αναφέρει ποιος το έκανε, ούτε πώς. Μια επαρκής ράμπα δεν σημαίνει ότι αυτός ο δρόμος είναι προσβάσιμος."},
+  "en": "The <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">mobility plan</a> rated the ramps in 2019, and does not state who did it, or how. Whether a crossing has a ramp is worked out here from the ramps that the plan draws within 6 m of its ends. An adequate ramp does not mean that this street is accessible.",
+  "el": "Το <a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">ΣΒΑΚ</a> χαρακτήρισε τις ράμπες το 2019, και δεν αναφέρει ποιος το έκανε, ούτε πώς. Αν μια διάβαση έχει ράμπα προκύπτει εδώ από τις ράμπες που σχεδιάζει το ΣΒΑΚ έως 6 μ. από τις άκρες της. Μια επαρκής ράμπα δεν σημαίνει ότι αυτός ο δρόμος είναι προσβάσιμος."},
  "found.dated": {
   "en": "dated {date}",
   "el": "με ημερομηνία {date}"},

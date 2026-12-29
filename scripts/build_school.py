@@ -268,7 +268,7 @@ def build(data, page, out, preview, kind=SCHOOL):
     for town, t in towns.items():
         if not t['places']: continue
         names[town] = t['name']; says = {l: build_worst.Words(texts, l, t['limit'], False) for l in LANGS}; widths, about = {}, index['towns'][town]; rated = in_the_way.rated(data, files[town]); marks = in_the_way.told(in_the_way.marks(data, files[town]), rated); spots = in_the_way.spots(data, files[town]); guides = in_the_way.guides(data, page, files[town]); state = in_the_way.conditions(data, files[town]); ramps = in_the_way.ramps(data, files[town]); loose = in_the_way.loose(data, files[town]); parked = in_the_way.parked(data, files[town])
-        by_rating = f'ramps.source.{town}' in texts
+        by_rating, by_crossing = (f'ramps.{k}.{town}' in texts for k in ('source', 'crossings'))
         used = sorted(set().union(*(x['used'] for x in t['places']))); numbers = {s: i for i, s in enumerate(used)}; year = t['year'][:4] if (t['year'] or '')[:4].isdigit() else ''
         def width(row): return widths.setdefault(tuple(says[l].widths(row) for l in LANGS), len(widths))
         def marked(row): n, kinds = in_the_way.total(marks, row['edges']); return [n, kinds] if n else []
@@ -287,8 +287,8 @@ def build(data, page, out, preview, kind=SCHOOL):
             slopes, seen, ground, count = [], set(), ramps and ground_of(x), in_the_way.ramps_told
             for i, r in enumerate(x['streets']) if ramps else ():
                 here = in_the_way.ramps_near(ramps, r['own'], ground, NEAR); new = {k: v for k, v in here.items() if k not in seen}; seen |= set(here)
-                if here: slopes.append([i, *(count(here, 'rated') if by_rating else [*count(here, 'crossings'), *count(here, 'condition'), *count(new, 'condition')])])
-            if not any(n[1] or not by_rating and (n[2] or n[4]) for n in slopes): slopes = []
+                if here: slopes.append([i, *([*count(here, 'rated'), *(count(here, 'crossings') if by_crossing else [])] if by_rating else [*count(here, 'crossings'), *count(here, 'condition'), *count(new, 'condition')])])
+            if not any(n[1] or (any(n[3:5]) if by_rating else n[2] or n[4]) for n in slopes): slopes = []
             return {**({'slopes': slopes} if slopes else {}), **({'guide': paths} if paths else {}), **({'loose': free} if free else {}), **({'parked': stood} if stood else {}), **({'state': worn} if worn else {}), **({'poor': poor} if poor else {})}
         title = lambda: {'en': index['sources'][used[0][0]]['title'], 'el': index['sources'][used[0][0]]['title_el']}
         twice = Counter(x['name'] for x in t['places'])
@@ -302,7 +302,7 @@ def build(data, page, out, preview, kind=SCHOOL):
                        **({'spots': {'year': year, 'source': texts[f'way.source.{town}'], 'kinds': {k: texts[f'way.{k}.{town}'] for kind in sorted({k for v in spots.values() for k, _ in v}) for k in (kind, f'{kind}.one') if f'way.{k}.{town}' in texts}}} if spots else {}),
                        **({'marks': {'source': title(), 'year': year, 'kinds': {k: texts[f'way.{k}.{town}'] for k in sorted({k for _, some in [*marks.values(), *loose.values()] for k in some})}}} if marks else {}),
                        **({'parked': texts[f'way.parked_source.{town}']} if parked else {}),
-                       **({'ramps': {'year': year, **({'source': texts[f'ramps.source.{town}']} if by_rating else {})}} if ramps else {}),
+                       **({'ramps': {'year': year, **({'source': texts[f'ramps.source.{town}']} if by_rating else {}), **({'crossings': texts[f'ramps.crossings.{town}']} if by_crossing else {})}} if ramps else {}),
                        **({'guide': {'source': title(), 'year': year}} if guides else {}), **({'state': [texts[f'condition.{c}'] for c in in_the_way.CONDITIONS]} if state else {}),
                        'credit': {l: f"{about['credit'][l].rstrip('.')}.{' ' + about['licence'] + '.' if about['licence'] else ''}" for l in LANGS},
                        'sources': [{'en': index['sources'][s]['title'], 'el': index['sources'][s]['title_el'], 'url': index['sources'][s]['url'], 'year': day or year} for s, day in used],

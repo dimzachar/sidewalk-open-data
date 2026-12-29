@@ -65,6 +65,7 @@ def test_every_value_in_the_data_has_a_text():
     needed |= {f'{start}.{o[k]}' for o in ATHENS_ACCESS if o['kind'] == 'ramp' for start, k in (('ramp_state', 'condition'), ('turning', 'turning_space')) if o[k]}
     needed |= {f"side_check.{p['side_check']}" for p in CHANIA if p['side_check'] in ('contradicted', 'unchecked')}
     needed |= {f"{start}{o['rating']}" for o in CHANIA_ACCESS for start in ('ramp_rating.', 'key.steps.ramp_')}
+    needed |= {f'{start}{v}' for start, some in (('plan_ramps.', ('none', 'one_end', 'both_ends')), ('key.steps.plan_', ('none', 'one', 'both'))) for v in some}
     assert not needed - set(TEXT)
 
 def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():

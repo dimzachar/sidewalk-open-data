@@ -118,10 +118,13 @@ def test_the_letter_names_every_kind_with_its_place(visit, narrow):
     assert 'Δείχνουν την κατάσταση του 2019' in body and 'ή πόσο πλάτος μένει εκεί' in body and TEXT['way.source.chania']['el'] in body and '..' not in body and 'μετακιν' not in body and TEXT['ask-town.ask' if narrow else 'ask-town.ask_marked']['el'] in body
     assert not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', body) and not page.problems
 
-def test_a_long_street_names_three_parts_and_counts_all(visit):
-    n = Counter(p['street_name'] for p in ROWS if any(read(p, d) for d in SIDES)); long = n.most_common(1)[0][0]
+@pytest.mark.parametrize('lacks, key, parts', [(False, 'spots_worst', 3), (True, 'spots_two', 2)])
+def test_a_long_street_names_the_worst_parts(visit, lacks, key, parts):
+    """A street with five marked stretches, and the one with the most, whose letter also names crossings that lack a ramp and so has room for one part less."""
+    crossed = {i for x in json.loads((ROOT / 'data/chania-crossings.geojson').read_text(encoding='utf8'))['features'] if x['properties']['ramps'] != 'both_ends' for i in x['properties']['stretches']}; names = {p['street_name'] for p in ROWS if p['id'] in crossed}
+    n = Counter(p['street_name'] for p in ROWS if any(read(p, d) for d in SIDES) and (p['street_name'] in names) == lacks); long = n.most_common(1)[0][0] if lacks else next(k for k in n if n[k] == 5)
     page = visit(town='chania'); ready(page, False); stretch(page, lambda p: p['street_name'] == long and any(read(p, d) for d in SIDES)); body = letter(page)
-    part = body[body.index(TEXT['ask-town.spots_worst']['el']):].split('\n\n')[0]; assert part.count('\n- ') == 3 and not page.problems
+    part = body[body.index(TEXT[f'ask-town.{key}']['el']):].split('\n\n')[0]; assert part.count('\n- ') == parts and not page.problems
 
 @pytest.mark.parametrize('kind', ['school', 'hospital', 'stop'])
 def test_the_letters_about_a_place_count_only_what_is_near_it(visit, kind):

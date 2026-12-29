@@ -141,9 +141,9 @@ const Report = (() => {
     const { T, area, part, get } = t, { access, surveyed } = t.on; if (!access) return '';
     try {
       const letters = await t.use('ask-town'), records = await letters.recorded(get, area, part);
-      const { none, one, bad, poor, here, built } = letters.sorted(new Set(on.map(p => p.id)), records);
-      const all = [['ask-town.ramps_none', none, here], ['ask-town.ramps_one', one, here], ['ask-town.ramps_poor', poor, built]].filter(x => x[1].length).map(([key, n, of]) => T(key, { n: n.length, all: of.length })).join(', ');
-      return bad.length ? T('council.ramps_rated', { year: surveyed, bad: bad.length, all: here.length }) : all ? T('council.ramps', { year: surveyed, all }) : '';
+      const { none, one, bad, poor, here, rated, built } = letters.sorted(new Set(on.map(p => p.id)), records);
+      const plan = t.on.crossings, all = [[plan ? 'ask-town.plan_none' : 'ask-town.ramps_none', none, here], [plan ? 'ask-town.plan_one' : 'ask-town.ramps_one', one, here], ['ask-town.ramps_poor', poor, built]].filter(x => x[1].length).map(([key, n, of]) => T(key, { n: n.length, all: of.length })).join(', ');
+      return [all && T(plan ? 'council.crossings' : 'council.ramps', { year: surveyed, all }), bad.length && T('council.ramps_rated', { year: surveyed, bad: bad.length, all: rated.length })].filter(Boolean).join(' ');
     } catch { return ''; }
   }
 

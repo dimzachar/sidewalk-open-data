@@ -42,8 +42,8 @@ def test_a_crossing_in_chania_has_a_ramp_where_the_same_plan_draws_one():
     ramps = [to_m(x) for x in OWN.values() if x['properties']['id'].startswith('cha-r')]; found = Counter()
     for r in (r for r in ROWS['chania'] if r['feature'] == 'crossing'):
         line = to_m(OWN[r['feature_id']]); ends = [min(g.distance(Point(p)) for g in ramps) for p in (line.coords[0], line.coords[-1])]
-        found[r['ramps']] += 1; assert r['ramps'] == ('none', 'one_end', 'both_ends')[sum(d <= 4 for d in ends)], (r['feature_id'], ends)
-    assert found == {'both_ends': 75, 'one_end': 41, 'none': 60}
+        found[r['ramps']] += 1; assert r['ramps'] == ('none', 'one_end', 'both_ends')[sum(d <= 6 for d in ends)], (r['feature_id'], ends)
+    assert found == {'both_ends': 78, 'one_end': 41, 'none': 57}
 
 def test_the_squares_the_lines_and_the_download_hold_the_same():
     in_squares = {}

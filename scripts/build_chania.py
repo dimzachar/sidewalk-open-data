@@ -29,7 +29,7 @@ says neither who rated them nor by which measure, so the rating is never turned 
 
 chania-crossings.geojson holds the pedestrian crossings of svak_lin_diavaseis, each a line across the street. The layer says nothing but "crossing". Report P 6.1 says that the inventory of the main
 streets recorded all pedestrian crossings and all ramps there (pages 25 and 51), and its maps draw both (pages 125 to 127). `ramps` is not in the layer. It is worked out here: an end has a ramp when a line of
-the ramp layer lies within AT_END of it. The distances leave no doubt: 187 of the 352 ends are within 3 m of a ramp, 6 between 3 and 5 m, and 159 further. Adequate or not makes no difference to it.
+the ramp layer lies within AT_END of it. 187 of the 352 ends are within 3 m of a ramp, 10 between 3 and 6 m, round the same corner, and 155 further, the nearest at 6.6 m across a traffic island. Adequate or not makes no difference to it.
 
 survey_date is the year of the plan's inventory of streets and sidewalks, summer to autumn 2019. The layers do not give it. Report P 6.1 does (pages 25 and 51), and its tables and
 maps show the same data as the layers: docs/towns/chania.md. It stands on the main streets, which are those that the inventory covered, and on a side street that has one of its marks.
@@ -52,7 +52,7 @@ KERB_GAP, PLAN_GAP = 2.0, .5   # metres: a road further from the kerb survey get
 WIDER, TOTAL, THINNEST = .5, 1.0, .3    # metres: how much wider one sidewalk must be to tell the sides apart, how far both together may be from the source, least width
 RATING = {'Επαρκείς ράμπες ΑΜΕΑ': 'adequate', 'Μη επαρκείς ράμπες ΑΜΕΑ': 'not_adequate'}
 AT = 10.0                      # metres from an end or the middle of a ramp to the street it belongs to
-AT_END = 4.0                   # metres from an end of a crossing to the ramp there
+AT_END = 6.0                   # metres from an end of a crossing to the ramp there
 # what the two layers of obstacles call each thing, in the order of the column. "No sidewalk" is said by the widths, so it is only a mark where the side has none
 MARKS = {'ΕΜΠΟΔΙΟ': 'obstacle', 'ΣΚΑΛΟΠΑΤΙΑ': 'steps', 'ΑΝΑΒΑΘΜΟΣ': 'raised', 'ΠΕΡΙΠΤΕΡΟ': 'kiosk', 'Προβληματικό πεζοδρόμιο': 'problem', 'Δύσβατο πεζοδρόμιο': 'rough',
          'Κακή κατάσταση πεζοδρομίου': 'bad', 'Κατάληψη πεζοδρομίου': 'taken', 'Διακοπή πεζοδρομίου': 'broken_off', 'Χωρίς πεζοδρόμιο': 'missing'}

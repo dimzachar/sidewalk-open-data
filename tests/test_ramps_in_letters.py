@@ -30,6 +30,9 @@ def of_stretch(town):
         for i in x['properties']['stretches']: out[i].append(x)
     return out
 BY = {t: of_stretch(t) for t in RECORDS}
+PLAN = defaultdict(list)      # the crossings that Chania's plan draws apart from the ramps that it rates (test_chania_crossings.py)
+for x in load('chania-crossings'):
+    for i in x['properties']['stretches']: PLAN[i].append(x['properties'])
 count = lambda town, p: Counter(v for x in BY[town][p['id']] if (v := told(x)))
 state = lambda x: x['properties'].get('condition')      # of a ramp in Athens: poor, good or works
 built = lambda p: Counter(v for x in BY['athens'][p['id']] if (v := state(x)))
@@ -109,9 +112,12 @@ def test_the_letter_is_there_when_the_ramps_do_not_load(visit):
     assert T('ask-town.map', url='') in text and T('ask-town.ask_ramps') not in text and T('ask-town.ask_both') not in text
 
 def test_chania_gives_the_rating_of_the_plan_and_what_it_does_not_say(visit):
-    once = {n for n, k in Counter(x['properties']['street_name'] for x in STREETS['chania']).items() if n and k == 1}; page = visit(town='chania'); ready(page, False)
-    fits = lambda p: p['settlement'] == 'chania' and p['street_name'] in once and p['road_class'] not in ('pedestrian', 'steps') and count('chania', p)['not_adequate'] and (p['survey_sidewalk_left_min_m'] or 9) < 1.5
-    p = next(x['properties'] for x in STREETS['chania'] if fits(x['properties'])); open_stretch(page, 'chania', fits); n = count('chania', p); text = letter(page)
+    ids = defaultdict(set); page = visit(town='chania'); ready(page, False)
+    for x in STREETS['chania']:
+        if x['properties']['road_class'] not in ('pedestrian', 'steps'): ids[x['properties']['street_name']].add(x['properties']['id'])
+    whole = lambda n: not any(c['ramps'] != 'both_ends' for i in ids[n] for c in PLAN[i])      # with a ramp at both ends of every crossing. The others are in test_chania_crossings.py
+    fits = lambda p: p['settlement'] == 'chania' and p['street_name'] and p['id'] in ids[p['street_name']] and count('chania', p)['not_adequate'] and (p['survey_sidewalk_left_min_m'] or 9) < 1.5 and whole(p['street_name'])
+    p = next(x['properties'] for x in STREETS['chania'] if fits(x['properties'])); open_stretch(page, 'chania', fits); n = Counter({x['properties']['id']: told(x) for i in ids[p['street_name']] for x in BY['chania'][i]}.values()); text = letter(page)
     assert T('ask-town.ramps_rated', year='2019', source=TEXT['ramps.source.chania']['el'], bad=n['not_adequate'], all=sum(n.values())) in text and T('ask-town.ask_ramps') in text and 'χαρακτήρισε το 2019' in text and 'πότε ή με' not in text and '2022' not in text and not page.problems
 
 def place(visit, kind, town, x):
@@ -124,7 +130,8 @@ def place(visit, kind, town, x):
 @pytest.mark.parametrize('kind', KINDS)
 def test_the_letter_about_a_place_names_the_worst_streets(visit, kind, town):
     """A place with few enough streets that the letter has room for all of them."""
-    t = read(kind, town); x = next(x for x in t['places'] if 1 < len(x.get('slopes', [])) <= 3 and len(x['streets']) <= 3 and 'guide' not in x and any(n[4] for n in x['slopes'])) if town == 'athens' else max(t['places'], key=lambda x: sum(n[1] > 0 for n in x.get('slopes', [])) if len(x['streets']) < 8 else 0)
+    t = read(kind, town); alone = lambda x: not any(n[3] or n[4] for n in x.get('slopes', []))      # without a crossing of Chania's plan to name
+    x = next(x for x in t['places'] if 1 < len(x.get('slopes', [])) <= 3 and len(x['streets']) <= 3 and 'guide' not in x and any(n[4] for n in x['slopes'])) if town == 'athens' else max(t['places'], key=lambda x: sum(n[1] > 0 for n in x.get('slopes', [])) if len(x['streets']) < 8 and alone(x) else -1)
     for lang, text in place(visit, kind, town, x).items():
         intro = T('school.ramps_rated', lang, year='2019', source=TEXT['ramps.source.chania'][lang], near=150) if town == 'chania' else T('school.ramps', lang, year='2022', near=150); lines = text.split(intro + '\n')[1].split('\n\n')[0].split('\n'); assert T('school.ask_ramps', lang) in text
         said = [', '.join([T('school.ramps_bad', lang, n=n[0], all=n[1])] if town == 'chania' else [T(f'school.{key}', lang, n=m, all=every) for key, m, every in (('ramps_none', n[0], n[2]), ('ramps_one', n[1], n[2]), ('ramps_poor', n[3], n[4])) if m]) for _, *n in x['slopes'] if (n[0] if town == 'chania' else n[0] + n[1] + n[3])]
