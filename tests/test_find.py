@@ -36,7 +36,7 @@ def test_every_street_name_of_every_town_can_be_found():
 
 @pytest.mark.parametrize('typed, street, town', [
     ('Ερμού', 'Ερμού', 'athens'), ('ερμου', 'Ερμού', 'athens'), ('ERMOU', 'Ερμού', 'athens'), ('ermo', 'Ερμού', 'athens'), ('οδός Ερμού', 'Ερμού', 'athens'),
-    ('ermou athina', 'Ερμού', 'athens'), ('Ermou Street, Athens', 'Ερμού', 'athens'), ('fokionos negri', 'Φωκίωνος Νέγρη', 'athens'),
+    ('ermou athina', 'Ερμού', 'athens'), ('Ερμού Αθηνών', 'Ερμού', 'athens'), ('Τσιμισκή Θεσσαλονίκης', 'Ιωάννη Τσιμισκή', 'thessaloniki'), ('Κοραή Βόλου', 'Κοραή', 'volos'), ('ermou patron', 'Ερμού', 'patras'), ('Ermou Street, Athens', 'Ερμού', 'athens'), ('fokionos negri', 'Φωκίωνος Νέγρη', 'athens'),
     ('plastira agios nikolaos', 'Νικολάου Πλαστήρα', 'agios-nikolaos')])
 def test_a_street_is_found_however_it_is_typed(visit, typed, street, town):
     page = ready(visit()); got = look(page, typed)

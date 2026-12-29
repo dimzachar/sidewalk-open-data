@@ -37,6 +37,7 @@ def test_the_places_of_a_town_without_sidewalk_widths_are_for_the_search_alone(t
 @pytest.mark.parametrize('text, place, town', [
     ('Ευαγγελισμός', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"', 'athens'), ('evangelismos hospital', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"', 'athens'),
     ('74 δημοτικό Αθήνα', '74ο Δημοτικό Σχολείο Αθηνών', 'athens'), ('74th primary school athens', '74ο Δημοτικό Σχολείο Αθηνών', 'athens'),
+    ('2ο Δημοτικό Σχολείο Καρδίτσας', '2ο Δημοτικό Σχολείο', 'karditsa'), ('2o dimotiko karditsas', '2ο Δημοτικό Σχολείο', 'karditsa'),      # "of Karditsa", where the name does not say so
     ('5ο νηπιαγωγείο Άγιος Νικόλαος', '5ο ΝΗΠΙΑΓΩΓΕΙΟ', 'agios-nikolaos'),
     ('venizeleio hospital', 'Βενιζέλειο Νοσοκομείο', 'heraklion'), ('νοσοκομείο ΚΑΤ', 'Γενικό Νοσοκομείο Αττικής "ΚΑΤ"', 'kifisia')])
 def test_a_place_is_found_however_it_is_typed(visit, text, place, town):
