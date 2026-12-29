@@ -13,12 +13,22 @@ Where a side has an outline, the plan's class is left out: metres measured on an
 
 - The classes are the plan's own: `none`, `<1.0`, `1.0-1.5`, `1.5-2.0`, `2.0-2.5` and `>2.5`, and pedestrian streets. `survey_date` is `2018`, the year of the mobility plan. The plan does not say when the streets were surveyed.
 - The picture is 1133 x 795 pixels, and one pixel is 6.5 m. The two lines of a street are one or two pixels wide and run together. `scripts/read_pairs.py` draws every street, from one junction to the next, in every pair of classes and at several distances between the lines, with the streets around it in the colours found for them so far. The nearest drawing is kept.
-- A side has a class only when every other class there fits clearly worse, by a margin that must be larger for a short street. With this limit, 44% of the length of the street sides has a width, the blocks with outlines included. The rest is unknown.
+- A side is read only when every other class there fits clearly worse, by a margin that must be larger for a short street.
+- **Of these readings, only streets with the same class on both sides are in the data.** The table shows why: PDF pages 244 to 293 of the plan describe streets from visits in December 2023 and January 2024, with a width for each side, and the outlines of Kato Chalandri are a third source. A reading fits when its class is at most 0.25 m from the width given there, counted by length.
+
+| What was read on the street | Fits the visits | Fits the outlines |
+|---|---|---|
+| The same class on both sides | 96% of 9.6 km of sides | 88% of 7.1 km |
+| Two different classes | 81% of 4.0 km | 83% of 1.2 km |
+| One side only | 80% of 1.9 km | 70% of 1.2 km |
+
+- Where two classes were read, the class of the *other* side fits the visits almost as often (78%), so the picture does not show which side is which. Beside the picture the same is seen: 25is Martiou is blue on both sides and had only one, and Konstantinou Palaiologou had its wide side as missing. These sides are unknown now, and their streets stay in the data as unread.
+- Every block that was left, 830, was then looked at beside the picture. 69 were taken out (6.8 km), listed as `UNCLEAR` in the script: mostly yellow or green lines that are two colours run together, and streets that had the colour of the avenue next to them. The other 761 have the colour that the data says, and 96% of their length fits the visits, 88% the outlines.
+- 27% of the length of the street sides has a width, the blocks with outlines included. The rest is unknown.
 - The middle of a divided road is no sidewalk, so "none" there is left out.
-- **On a copy of two parts of the map with known classes, drawn with lines a little out of place, of uneven width and colour, and with noise, 97% of the readings were right.** The real picture is less clean, so expect more errors. The copies held 1,326 blocks in the middle and the east of the town. With a lower limit more sides would be read, but 93 to 96% of the readings would be right.
-- **Against the outlines of Kato Chalandri**, a source made in another way and in another year: on 105 sides that both cover, the median width of the outlines is 1.04 m where the map says `<1.0`, 1.39 m at `1.0-1.5`, 2.0 m at `1.5-2.0`, 2.36 m at `2.0-2.5` and 2.4 m at `>2.5`.
-- **Against the plan's own visits** of December 2023 and January 2024 (PDF pages 244 to 293): the south side of Papanikoli, about 2.5 m on Giasemion, 1.5 to 2 m on Epidavrou and over 2.5 m on Andrea Papandreou agree. Those pages give the width, the width left at obstacles and the state of about 90 stretches. They are not in the dataset yet.
-- The plan prints an average of 1.14 m for the sidewalks of the municipality, with missing ones as zero. The classes read here lie higher, because the thin red lines of missing sidewalks are read less often. So the share of narrow and missing sidewalks on the map is more likely too low than too high.
+- **Against the outlines of Kato Chalandri**, on 161 sides that both cover, the median width of the outlines is 1.03 m where the map says `<1.0` (4 sides), 1.27 m at `1.0-1.5`, 2.03 m at `1.5-2.0` and 2.39 m at `>2.5` (11 sides).
+- **The share of narrow and missing sidewalks is not that of the whole town.** Streets with a wide and a narrow side are left out, and the thin red lines of missing sidewalks are read less often. The plan prints an average of 1.14 m for the sidewalks of the municipality, with missing ones as zero, which is lower than the classes read here. So the true share is more likely higher.
+- The visits also give the width left at obstacles and the state of about 90 stretches. They are not in the dataset yet.
 
 ## The outlines of Kato Chalandri
 
