@@ -282,7 +282,7 @@
     "survey": "chania-survey",
     "city_plan": "chania-city-plan"
    },
-   "marks": {"in_the_way": "chania-marks"},
+   "marks": {"in_the_way": "chania-marks", "parked_on_sidewalk": "chania-parked"},
    "features": {"ramp": "chania-ramps"}
   },
   "sources": {
@@ -318,6 +318,16 @@
     "method": {
      "en": "Places and lengths of sidewalk that the mobility plan marks, from two layers of the municipality (svak_poi_simeiaka_empodia and svak_lin_empodia_grammika, CC BY 4.0). Changed here: each was placed on the nearest street and its side, in whole metres along it, and doubles and marks beside no street were left out. The plan’s report dates the survey to summer to autumn 2019. The layers do not say what an obstacle is or what width is left.",
      "el": "Σημεία και μήκη πεζοδρομίου που σημειώνει το ΣΒΑΚ, από δύο επίπεδα του δήμου (svak_poi_simeiaka_empodia και svak_lin_empodia_grammika, CC BY 4.0). Αλλαγές εδώ: καθένα τοποθετήθηκε στον κοντινότερο δρόμο και στην πλευρά του, σε ακέραια μέτρα κατά μήκος του, και παραλείφθηκαν τα διπλά και όσα δεν είναι δίπλα σε δρόμο. Η έκθεση του ΣΒΑΚ τοποθετεί την αποτύπωση από καλοκαίρι έως φθινόπωρο 2019. Τα επίπεδα δεν λένε τι είναι ένα εμπόδιο ή πόσο πλάτος μένει."
+    }
+   },
+   "chania-parked": {
+    "title": "Illegal parking in the mobility plan, Municipality of Chania",
+    "title_el": "Παράνομη στάθμευση στο ΣΒΑΚ, Δήμος Χανίων",
+    "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_paranomi_stathmeusi?locale=en",
+    "published": null,
+    "method": {
+     "en": "Vehicles that stood illegally on the sidewalk itself, from the municipality’s layer svak_lin_paranomi_stathmeusi, CC BY 4.0. The plan’s report (P 6.1, March 2020) dates the count between summer and autumn 2019, without a day or hour, and its table 25 has the same total: 150. Each count is of the whole side of a block. Changed here: it stands on every stretch along that side, with one count_id, so add up each count_id once. A side without a count was not always free. Vehicles at the kerb and double parked are left out.",
+     "el": "Οχήματα που στέκονταν παράνομα πάνω στο ίδιο το πεζοδρόμιο, από το επίπεδο svak_lin_paranomi_stathmeusi του δήμου, CC BY 4.0. Η έκθεση του ΣΒΑΚ (Π 6.1, Μάρτιος 2020) τοποθετεί τη μέτρηση από καλοκαίρι έως φθινόπωρο 2019, χωρίς ημέρα ή ώρα, και ο πίνακας 25 έχει το ίδιο σύνολο: 150. Κάθε μέτρηση αφορά ολόκληρη την πλευρά ενός τετραγώνου. Αλλαγή εδώ: υπάρχει σε κάθε τμήμα κατά μήκος της, με ένα count_id, άρα στα αθροίσματα κάθε count_id μετρά μία φορά. Μια πλευρά χωρίς μέτρηση δεν ήταν πάντα ελεύθερη. Παραλείπονται τα οχήματα στο κράσπεδο και τα διπλοσταθμευμένα."
     }
    }
   }
