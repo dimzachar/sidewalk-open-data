@@ -1,8 +1,9 @@
 """The guide path for blind people in Athens, as the survey marked it: on the card of a street, and in the letter to the municipality."""
-import re
+import json, re
 import pytest
-from test_in_the_way import FEATURES, ONCE, OWN, ROWS, SIDES, TEXT, kinds, letter, stretch, walked
+from test_in_the_way import FEATURES, ONCE, OWN, ROOT, ROWS, SIDES, TEXT, kinds, letter, stretch, walked
 from test_map import english, ready
+from test_report import flat, report
 
 path = lambda p, d: p[f'survey_guide_path_{d}']
 known = lambda p: all(p[f'survey_sidewalk_{d}_class_m'] for d in SIDES)
@@ -78,3 +79,26 @@ def test_a_street_whose_paths_are_whole_is_not_complained_about(visit):
     fine = lambda p: p['street_name'] in ONCE and walked(p) and p['survey_sidewalk_left_class_m'] == '<1.0' and path(p, 'left') == 'none' and said(p, 'right') == 'whole'
     p = next((p for p in ROWS if fine(p)), None); assert p
     page = visit(town=f"athens-{p['district']}"); ready(page, False); stretch(page, p['district'], fine); assert 'whole length' in page.inner_text('#in-way') and 'τυφλών' not in letter(page) and not page.problems
+
+# --- the texts for the council: one total, because the streets that they list have no wide side
+
+def total(rows, lang):
+    """The kilometres of sidewalk over 2 m wide without a path, and all where the survey looked for one, as the texts write them."""
+    sides = [(p, d) for p in rows for d in SIDES if p[f'survey_sidewalk_{d}_class_m'] == '>2.0' and said(p, d)]
+    return tuple(f"{sum(p['length_m'] for p, _ in some) / 1000:.1f}".replace('.', ',' if lang == 'el' else '.') for some in ([x for x in sides if said(*x) == 'none'], sides))
+
+def told(key, lang, rows): n, all_ = total(rows, lang); return TEXT[key][lang].replace('{n}', n).replace('{all}', all_).replace('{year}', '2022')
+
+def test_the_question_for_the_council_gives_the_total_and_asks_about_it():
+    asked = lambda town: json.loads((ROOT / f'_site/{town}-question.json').read_text(encoding='utf8'))
+    for lang, parts in asked('athens').items():
+        assert parts[1].split('\n')[-1] == told('question.text.guide', lang, ROWS) and f"3. {TEXT['question.text.plan_guide'][lang]}" in parts[-3].split('\n') and TEXT['question.text.unread'][lang] not in parts[-3]
+        other = asked('rafina')[lang]; assert TEXT['question.text.unread'][lang] in other[-3] and TEXT['question.text.plan_guide'][lang] not in other[-3]
+
+@pytest.mark.parametrize('town, button, locale', [('athens-4', '#sum-print', 'el-GR'), ('athens-1', '#sum-print', 'en-GB'), ('athens-1', '#sum-all', 'el-GR')])
+def test_the_report_gives_the_total_of_the_district_or_the_town_once(visit, town, button, locale):
+    page = visit(town=town, locale=locale); assert len(report(page, button)) <= 4; line = page.locator('#paper .guide'); rows = [p for p in ROWS if button == '#sum-all' or p['district'] == town[-1]]
+    assert line.count() == 1 and flat(line.locator('b').text_content()) == flat(told('council.guide', locale[:2], rows)) and not page.problems
+
+def test_the_report_of_a_town_whose_survey_did_not_look_says_nothing(visit):
+    page = visit(town='rafina'); report(page); assert page.locator('#paper .guide').count() == 0 and not page.problems
