@@ -127,6 +127,7 @@ UNCLEAR_ROADS = {
     'rethymno': '''26764444-1 34307597-5 39220474-0 39220864-5 41252832-0 42161272-0 98737713-0 113555379-6 276076690-0 349616261-1 519593127-0 589256171-0 589256174-0 589256177-0
         625649541-0 642894040-3 664164016-0 732132018-0 798353671-0 964369589-1 965764897-1'''.split(),
     'mykonos': '''75612338-0'''.split(),
+    'lemnos': '''53590555-26 53590555-27 101310689-1 101310699-17 101310699-24 101310699-31 102453976-5 379779006-3 975987527-1 975987527-2 975987527-4 1205128744-16'''.split(),
 }
 PLAN = 'https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf'
 MISSING, DOTS = ('none', (112, 33, 33)), (None, (172, 60, 62))         # how the thin lines come out there, and the dots of the walking route between them
@@ -213,7 +214,7 @@ TOWNS = {
     'lemnos': dict(prefix='lem', date='2021-10', maps=[dict(
         url='https://limnos.gov.gr/wp-content/uploads/2021/10/%CE%A3BAK2%CE%A0%CE%952-%CE%9B%CE%AE%CE%BC%CE%BD%CE%BF%CF%82.pdf', page=78, width=1379, box=(25.03, 39.855, 25.10, 39.895),
         start=[[1.87692, .02198], [-.02887, 2.43551], [589765.67, 4415702.4]], colours=[('<5.5', (218, 22, 34)), ('5.5-7.5', (253, 200, 125)), ('7.5-11', (196, 232, 166)), ROADS[0]],
-        within=2, block=200, reach=24, skip=[(1140, 750, 1360, 960), (95, 920, 560, 975), (90, 35, 150, 105)])]),
+        within=2, block=200, reach=24, skip=[(1140, 750, 1360, 960), (95, 920, 560, 975), (90, 35, 150, 105)], unclear=dict.fromkeys(UNCLEAR_ROADS['lemnos'], 0))]),
     'mykonos': dict(prefix='myk', date='2023-12', road_date='2020', bare=NO_SIDEWALK, maps=[dict(
         url='https://mykonos.gr/wp-content/uploads/2024/06/%CE%A01-%CE%A3%CE%91%CE%A0-%CE%94%CE%AE%CE%BC%CE%BF%CF%82-%CE%9C%CF%85%CE%BA%CF%8C%CE%BD%CE%BF%CF%85_compressed-1.pdf', page=78, width=795, box=(25.28, 37.40, 25.48, 37.50),
         start=[[21.74819, -.00936], [-.01125, 21.69339], [612710.453, 4151465.48]], ground=False, kinds=('primary', 'secondary', 'tertiary'),
