@@ -8,7 +8,7 @@ elsewhere). Somebody who walks there has no good side to change to. The street w
   a stretch where that is one of the two sides is left out.
 - No list for a town with fewer than TOP such streets of LEAST m; where the source measures something else than the others ("compare" with "why" in data/towns/<town>.json); and where the street
   names must stay in a file of their own ("names"), because a list would join them to the widths.
-- Where a source marks obstacles at exact places (Chania), the page names under each street those on the metres that count. They never change the order.
+- Where a source marks what is in the way, the page names it under each street, for the metres that count: at exact places in Chania, and in Athens by whole sides of blocks. It never changes the order.
 
 Search engines read it in English, and in Greek at /el/worst/<town>, which scripts/for_engines.py makes. What apps show beside a link is Greek at both.
 
@@ -177,17 +177,23 @@ def code(T, town, x):
     return (f'<p>{esc(T("embed.lead"))}</p><label class="s" for="code-{T.lang}">{esc(T("embed.label"))}</label><textarea id="code-{T.lang}" class="code" readonly rows="5" spellcheck="false">{esc(frame)}</textarea>'
             f'<p class="act"><button class="copy-code" data-done="{esc(T.texts["sharing.embed_copied"][T.lang])}" data-failed="{esc(T("embed.by_hand"))}">{esc(T("embed.copy"))}</button></p><p class="told s" role="status"></p>')
 
-def content(T, town, t, x, found, file, about, sources, spots):
-    """spots: for each street what a source marks there at exact places, in words, or nothing."""
+def in_words(T, town, sides, exact, marks, year):
+    """The sentence about what a source marks on some sides of a street. exact, marks: from in_the_way.py, for exact places and for whole sides of blocks. A town has one of them, or none."""
+    if spots := in_the_way.named(exact, sides, T.texts, T.lang, town): return T('spots', all=spots).replace('..', '.')
+    n, kinds = in_the_way.total(marks, sides)
+    return T('marked', n=n, year=year, kinds=', '.join(T.texts[f'way.{k}.{town}'][T.lang] for k in kinds)) if n else ''
+
+def content(T, town, t, x, found, file, about, sources, marked, note):
+    """marked: for each street the sentence about what a source marks there, or nothing. note: the text that says what such marks are, or nothing."""
     esc = html.escape; most = found[0]['bad']; lang = T.lang; W = lambda key, **v: esc(T(key, **v)); shared = lambda key: esc(T.texts[key][lang])
     rows = ''
     for n, (s, r) in enumerate(zip(found, x['rows']), 1):
-        marked = f'<p class="marked">{W("spots", all=spots[n - 1]).replace("..", ".")}</p>' if spots[n - 1] else ''
+        way = f'<p class="marked">{esc(marked[n - 1])}</p>' if marked[n - 1] else ''
         bars = ''.join(f'<i class="{c}" style="width:{100 * v / most:.1f}%"></i>' for c, v in (('none', s['none']), ('narrow', s['bad'] - s['none'])) if v > 0)
         rows += (f'<li><details class="fold"><summary><span class="place">{n}</span><h2>{esc(r["name"])}</h2><b>{r["bad"]} {W("m")}</b><span class="bar" aria-hidden="true">{bars}</span><span class="s">{esc(r["widths"])}</span></summary><div>'
-                 f'<p>{W("street", all=round(s["all"]), read=round(s["read"]), bad=r["bad"], none=r["none"])}</p>{marked}<p class="act"><a class="first" href="{esc(address(town, t, s, lang, "/here"))}">{shared("cant-pass.button")}</a>'
+                 f'<p>{W("street", all=round(s["all"]), read=round(s["read"]), bad=r["bad"], none=r["none"])}</p>{way}<p class="act"><a class="first" href="{esc(address(town, t, s, lang, "/here"))}">{shared("cant-pass.button")}</a>'
                  f'<a href="{esc(address(town, t, s, lang, "/write"))}">{shared("cant-pass.write")}</a><a href="{esc(address(town, t, s, lang))}">{W("map")}</a></p></div></details></li>')
-    notes = ''.join(f'<li>{W("note." + k)}</li>' for k in ('street', 'unknown', 'clear', *(['spots'] if any(spots) else []), 'who', 'fix'))
+    notes = ''.join(f'<li>{v}</li>' for v in (W('note.street'), W('note.unknown'), W('note.clear'), *([esc(note)] if note else []), W('note.who'), W('note.fix')))
     source = ''.join(f'<li><a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a></li>' for s in sources)
     return (f'<main lang="{lang}"{"" if lang == "en" else " hidden"}><p><a href="{"/el" if lang == "el" else "/"}#{town}">{W("back")}</a></p><h1>{esc(x["name"])}: {esc(x["page"])}</h1><p>{esc(x["rule"])} {W("lead")}</p>'
             f'<p class="s key"><span><i class="none"></i>{W("key.none")}</span><span><i class="narrow"></i>{W("key.narrow")}</span></p><ol>{rows}</ol><p class="s" style="margin-top:12px">{esc(x["measured"])}</p>'
@@ -217,19 +223,19 @@ def build(data, page, out, preview):
             with open(f"{data}/{t['map']['file']}.geojson", encoding='utf8') as f: parts = {x['properties']['id']: x['properties']['district'] for x in json.load(f)['features']}
         for x in found: x['part'] = parts.get(x['worst']['id'])
         cars = [s for s in rows if not s['on_foot']]; total = lambda some: sum(s['length_m'] for s in some) / 1000; read = total(s for s in cars if None not in B.sidewalks(s)); year = t['map'].get('surveyed') or ''
-        exact = in_the_way.exact(data, t)
+        exact, marks = in_the_way.exact(data, t), in_the_way.marks(data, t)
         sources = [index['sources'][k] for k in sorted({w['source'] for s in cars for w in B.sidewalks(s) if w})]; main, word, file, shown_there = {}, {}, {}, {}
         drawn = [(x['name'], round(x['bad'], 1), x['none'], x['lines']) for x in found]; lines = [s['line'] for s in rows]
         for lang in B.LANGS:
             T = Words(texts, lang, limit(t), 'or less' in texts[f'headline.{town}']['en'] if f'headline.{town}' in texts else False)
             x = {'name': about['name'][lang], 'title': T('title.centre' if centre else 'title'), 'page': T('page.centre' if centre else 'page'), 'rule': T.rule(), 'm': T('m'), 'key.none': T('key.none'), 'key.narrow': T('key.narrow'),
                  'rows': [{'name': T.name(s), 'bad': round(s['bad']), 'none': round(s['none']), 'widths': T.widths(s)} for s in found],
-                 'measured': T('note_spots' if exact else 'note', read=number(lang, round(read, 1)), all=number(lang, round(total(cars), 1)), year=T('year', y=year) if year.isdigit() else T('undated')),
+                 'measured': T('note_spots' if exact or marks else 'note', read=number(lang, round(read, 1)), all=number(lang, round(total(cars), 1)), year=T('year', y=year) if year.isdigit() else T('undated')),
                  'credit': f"{about['credit'][lang].rstrip('.')}.{' ' + about['licence'] + '.' if about['licence'] else ''}"}
             x['note'] = f"{x['measured']} {x['credit']}"; x['alt'] = f"{x['name']}. {x['title']}. {x['rule']} " + ' '.join(f"{n}. {r['name']}: {r['bad']} {x['m'].rstrip('.')}." for n, r in enumerate(x['rows'], 1)) + f" {x['note']}"
             file[lang] = save(out, f'pictures/worst/{town}-{lang}.png', lambda: tall(x, chart(rows, found, C, WIDE, MAP), C, host), x, drawn, lines, C, host)
             if lang == 'el': shown = save(out, f'pictures/worst/{town}.png', lambda: broad(x, chart(rows, found, C, B.WIDE - 640, B.HIGH - 82), C, host), x, drawn, lines, C, host)
-            main[lang], word[lang] = content(T, town, t, x, found, file[lang], about, sources, [in_the_way.named(exact, s['sides'], texts, lang, town) for s in found]), x; shown_there[lang] = article(T, town, t, x, found)
+            main[lang], word[lang] = content(T, town, t, x, found, file[lang], about, sources, [in_words(T, town, s['sides'], exact, marks, year) for s in found], T('note.spots') if exact else T('note.marked', year=year) if marks else ''), x; shown_there[lang] = article(T, town, t, x, found)
         build_embed.write(f'{out}/embed/worst/{town}.json', {**shown_there, 'colours': {'none': C['w0'], 'narrow': C['w1']}})
         x = word['el']; title = f"{x['name']}: {x['page']}"; say = f"{', '.join(r['name'] for r in x['rows'][:3])}. {x['rule']}"
         about_it = {l: Words(texts, l, limit(t), T.upto)('about.up_to' if T.upto else 'about.under', streets=', '.join(r['name'] for r in word[l]['rows'][:3]), w=number(l, limit(t))) for l in B.LANGS}
@@ -239,7 +245,7 @@ def build(data, page, out, preview):
         # "Share this town" on the map leads to the list
         with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: told = json.load(f)
         for lang in B.LANGS: told[lang]['worst'] = f'worst/{town}'
-        marked = in_the_way.total(in_the_way.marks(data, t), [e for x in found[:FIRST] for e in x['sides']])
+        marked = in_the_way.total(marks, [e for x in found[:FIRST] for e in x['sides']])
         build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto, marked, year, in_the_way.named(exact, [e for x in found[:FIRST] for e in x['sides']], texts, lang, town)) for lang in B.LANGS})
         with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
     for town in there:      # each list leads to the others, because /compare does not rank all of these towns
