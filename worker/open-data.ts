@@ -23,6 +23,16 @@ export interface Width {
 	source: string;
 }
 
+/** What a source records on one sidewalk beside its width. What is left out is unknown. */
+export interface Marks {
+	/** Kinds of things in the way. ["none"]: every kind was looked for, and none was marked. */
+	in_the_way?: Array<string>;
+	/** The same with their metres from the first point of the line, where the source is that exact. */
+	places?: Array<[kind: string, from: number, to?: number]>;
+	guide_path?: "whole" | "part" | "none";
+	condition?: "poor" | "fair" | "good" | "works";
+}
+
 export interface Stretch {
 	id: string;
 	town: string;
@@ -38,6 +48,7 @@ export interface Stretch {
 	planned: State;
 	line: Array<Point>;
 	widths: Array<Width>;
+	marks?: Partial<Record<Side, Marks>>;
 }
 
 interface Text {
@@ -53,6 +64,15 @@ export interface Town {
 	length_km: number;
 	known_km: { sidewalk_on_a_side: number; road: number; planned: number };
 	widths: Array<Pick<Width, "part" | "state" | "kind"> & { stretches: number }>;
+	marks?: Array<{
+		subject: "in_the_way" | "guide_path" | "condition";
+		extents: Array<"side" | "place" | "length">;
+		stretches: number;
+		sides: number;
+		found_on_sides: number;
+		date: string | null;
+		source: string;
+	}>;
 	licence: string | null;
 	commercial_use: Allowed;
 	changes_allowed: Allowed;

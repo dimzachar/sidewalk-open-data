@@ -5,7 +5,7 @@ import { matching, option, shown as spotShown } from "./bad-streets.ts";
 import type { Metres } from "./geometry.ts";
 import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
 import { visitorOf } from "./limits.ts";
-import type { Ranking, Stretch, Town, Width } from "./open-data.ts";
+import type { Marks, Ranking, Stretch, Town, Width } from "./open-data.ts";
 import {
 	readAskIndex,
 	readBox,
@@ -34,6 +34,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - state "planned" is a plan, and kind "estimated" is an estimate. Neither is the street today.
 - No source measures clear passage, so never say that a street is accessible or meets the 1.50 m rule. A sidewalk narrower than 1.5 m in total cannot meet it.
 - part "sidewalk_at_obstacles" is the width left beside single obstacles. Under 1.5 m shows a problem, more proves nothing.
+- marks is what a source recorded on a sidewalk beside its width: what is in the way, the guide path for blind people, its condition. Few towns have it. about_marks gives its date, source and limits: pass them on. A side without marks is unknown, never free.
 - narrowest_streets ranks the streets of one town by one kind of width. Never merge its lists, and never compare places between towns: their classes differ.
 - worst_streets and bad_streets_near_place count recorded widths of today only, never planned ones, and say the same as the pages they link to. Give their limits and links too. A street, place or town that they do not have is not known to be good.
 - This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
@@ -85,16 +86,42 @@ const detailed = (key: string, town: Town) => ({
 	length_km: town.length_km,
 	known_km: town.known_km,
 	widths: town.widths.map(({ part, state, kind, stretches }) => `${state} ${part}, ${kind}: ${stretches} stretches`),
+	...(town.marks ? { marks: town.marks } : null),
 });
 const partsOf = (widths: Town["widths"]) => [...new Set(widths.map(({ part }) => part))];
 
-/** The conditions of every town in an answer, and where its figures come from. */
-async function origin(stretches: Array<Pick<Stretch, "town">>, widths: Array<Pick<Width, "source">>) {
+const MARKS =
+	"in_the_way lists what hinders a wheelchair or a person walking. No width left there is recorded. " +
+	'extent "side": at one point or more of that side of the block, and nobody recorded where. "none" means that every kind was looked for and none was marked. ' +
+	'extent "place" or "length": places has [kind, metre] or [kind, from, to], in metres along the line of the stretch from its first point, which line_starts gives where the line itself is not shown. ' +
+	"guide_path is the special tiles for blind people along the whole side, a part of it, or none. condition is the source's own rating. A date of null means that the source gives none.";
+
+/** What a reader has to know about the marks of some stretches, for each town that has any here. */
+function aboutMarks(stretches: Array<Stretch>, towns: Record<string, Town>) {
+	const marked = [...new Set(stretches.flatMap(({ marks, town }) => (marks ? [town] : [])))];
+	return marked.length
+		? {
+				about_marks: {
+					how_to_read: MARKS,
+					towns: marked.map((town) => ({
+						town,
+						recorded: (towns[town].marks ?? []).map(({ subject, extents, date, source }) => ({ subject, extents, date, source })),
+					})),
+				},
+			}
+		: null;
+}
+
+/** The conditions of every town in an answer, and where its figures come from. marked: the stretches shown, when their marks are shown too. */
+async function origin(stretches: Array<Pick<Stretch, "town">>, widths: Array<Pick<Width, "source">>, marked: Array<Stretch> = []) {
 	const { towns, sources } = await readIndex();
+	const about = aboutMarks(marked, towns);
+	const used = [...widths, ...(about?.about_marks.towns.flatMap(({ recorded }) => recorded) ?? [])];
 	return {
+		...about,
 		conditions: [...new Set(stretches.map(({ town }) => town))].map((key) => conditions(key, towns[key])),
 		sources: Object.fromEntries(
-			[...new Set(widths.map(({ source }) => source))].map((id) => {
+			[...new Set(used.map(({ source }) => source))].map((id) => {
 				const { title, url, published, method } = sources[id];
 				return [id, { title, url, published, method: method.en }];
 			}),
@@ -121,6 +148,14 @@ const certainlyUnder = (stretch: Stretch, metres: number) =>
 		({ min_m, max_m }) => typeof max_m === "number" && (max_m < metres || (max_m === metres && min_m !== max_m)),
 	);
 
+const ON_A_SIDE = {
+	"something in the way": ({ in_the_way }: Marks) => in_the_way !== undefined && !in_the_way.includes("none"),
+	"guide path": ({ guide_path }: Marks) => guide_path === "whole" || guide_path === "part",
+	"poor condition": ({ condition }: Marks) => condition === "poor",
+};
+type Marked = keyof typeof ON_A_SIDE;
+const hasMark = ({ marks }: Stretch, wanted: Marked) => Object.values(marks ?? {}).some(ON_A_SIDE[wanted]);
+
 /** What is blank is left out, except an open end of a range. */
 const filled = (record: object) =>
 	Object.fromEntries(Object.entries(record).filter(([key, value]) => value !== null || key === "min_m" || key === "max_m"));
@@ -129,7 +164,14 @@ const filled = (record: object) =>
 function told(stretch: Stretch) {
 	const { line, widths, ...rest } = stretch;
 	const [lon, lat] = middle(line);
-	return { ...filled(rest), sidewalks: sidewalks(stretch), middle: { lat, lon }, widths: widths.map(filled) };
+	const exact = Object.values(stretch.marks ?? {}).some(({ places }) => places);
+	return {
+		...filled(rest),
+		sidewalks: sidewalks(stretch),
+		middle: { lat, lon },
+		...(exact ? { line_starts: { lat: line[0][1], lon: line[0][0] } } : null),
+		widths: widths.map(filled),
+	};
 }
 
 function lengths(stretches: Array<Stretch>) {
@@ -219,15 +261,16 @@ function buildServer(): McpServer {
 			return answer({
 				whole_dataset,
 				note:
-					"today and planned name the parts of the street with widths on record. A town without sidewalk under today has no record of its sidewalks as they are. " +
+					"today and planned name the parts of the street with widths on record, and marks what else is recorded of its sidewalks. A town without sidewalk under today has no record of its sidewalks as they are. " +
 					"Ask again with town for its details, terms and credit, which every other tool gives too, or with details true for those of all towns.",
-				towns: all.map(([key, { name, commercial_use, widths }]) => ({
+				towns: all.map(([key, { name, commercial_use, widths, marks }]) => ({
 					town: key,
 					name: name.en,
 					name_el: name.el,
 					commercial_use,
 					today: partsOf(widths.filter(({ state, kind }) => state === "existing" && kind !== "estimated")),
 					planned: partsOf(widths.filter(({ state }) => state === "planned")),
+					...(marks ? { marks: marks.map(({ subject }) => subject) } : null),
 				})),
 			});
 		},
@@ -239,6 +282,7 @@ function buildServer(): McpServer {
 			title: "Streets around a point",
 			description:
 				"Road and sidewalk widths of the street stretches within a radius of a point, nearest first, with the total length by kind of sidewalk. " +
+				"In Athens and Chania also what is in the way on each sidewalk, and in Athens the guide path for blind people and the condition. " +
 				"Use it for questions such as which streets near a school have no sidewalk. The totals count the whole area, not only this page.",
 			inputSchema: z.object({
 				...point,
@@ -253,11 +297,15 @@ function buildServer(): McpServer {
 					.max(10)
 					.optional()
 					.describe("Only stretches with a sidewalk that is certainly narrower, or absent"),
+				marked: z
+					.enum(["something in the way", "guide path", "poor condition"])
+					.optional()
+					.describe("Only stretches where a source marks this on at least one side. Few towns have marks: see list_towns"),
 				...paging,
 			}),
 			annotations: readOnly,
 		},
-		async ({ lat, lon, radius_m, sidewalk, narrower_than_m, offset, limit }) => {
+		async ({ lat, lon, radius_m, sidewalk, narrower_than_m, marked, offset, limit }) => {
 			const near = (await readBox(boxAround(lat, lon, radius_m)))
 				.map((stretch) => ({ stretch, away: distance(flat(stretch.line, { lat, lon })) }))
 				.filter(({ away }) => away <= radius_m)
@@ -269,7 +317,8 @@ function buildServer(): McpServer {
 						(sidewalk === "missing" && kind.startsWith("none on")) ||
 						(sidewalk === "missing on both sides" && kind === "none on both sides") ||
 						kind === sidewalk) &&
-					(narrower_than_m === undefined || certainlyUnder(stretch, narrower_than_m))
+					(narrower_than_m === undefined || certainlyUnder(stretch, narrower_than_m)) &&
+					(marked === undefined || hasMark(stretch, marked))
 				);
 			});
 			const shown = wanted.slice(offset, offset + limit);
@@ -279,10 +328,14 @@ function buildServer(): McpServer {
 				...(await origin(
 					all,
 					some.flatMap(({ widths }) => widths),
+					some,
 				)),
 				...(all.length
 					? null
 					: { note: "No street in the dataset here. That is not a finding about the streets: see list_towns for the places covered." }),
+				...(marked !== undefined && all.length && !all.some(({ marks }) => marks)
+					? { important: "No source here records marks for these streets. That does not mean that there is nothing." }
+					: null),
 				metres_of_street_in_the_area: lengths(all),
 				...page(wanted.length, offset, shown.length),
 				stretches: shown.map(({ stretch, away }) => ({ ...told(stretch), distance_m: Math.round(away) })),
@@ -295,7 +348,7 @@ function buildServer(): McpServer {
 		{
 			title: "A street by name",
 			description:
-				"Widths along one street, by its Greek name. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
+				"Widths along one street, by its Greek name, and in Athens and Chania what is in the way on its sidewalks. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
 			inputSchema: z.object({
 				town: townName,
 				name: z.string().min(2).max(80).describe("Name in Greek, for example Αβέρωφ"),
@@ -337,6 +390,7 @@ function buildServer(): McpServer {
 				...(await origin(
 					stretches,
 					stretches.flatMap(({ widths }) => widths),
+					stretches,
 				)),
 				street: chosen,
 				stretches_in_all: ids.length,
@@ -588,6 +642,7 @@ function buildServer(): McpServer {
 				...(await origin(
 					inside,
 					shown.flatMap(({ widths }) => widths),
+					shown,
 				)),
 				...(inside.length ? null : { note: "No street in the dataset here. That does not mean that there is none." }),
 				coordinates: {
@@ -622,6 +677,7 @@ function model(zero: { lat: number; lon: number }) {
 				sidewalk_right: stretch.sidewalk_right,
 				planned: stretch.planned,
 				widths: stretch.widths.map(filled),
+				...(stretch.marks ? { marks: stretch.marks } : null),
 			},
 			suggested: {
 				road_m: road.width_m,

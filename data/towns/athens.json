@@ -273,7 +273,8 @@
    "in_combined_file": true,
    "sources": {
     "survey": "athens-survey"
-   }
+   },
+   "marks": {"in_the_way": "athens-marks", "guide_path": "athens-marks", "condition": "athens-marks"}
   },
   "sources": {
    "athens-survey": {
@@ -281,6 +282,16 @@
     "method": {
      "en": "Judged from street images of 2022. The sidewalk class is how many people fit side by side, on average along the side of a block. The road figure is the mean from kerb to kerb, nearly always a whole number of metres.",
      "el": "Εκτιμήθηκε από εικόνες δρόμου του 2022. Η κλάση του πεζοδρομίου δείχνει πόσα άτομα χωρούν δίπλα δίπλα, κατά μέσο όρο στην πλευρά του τετραγώνου. Η τιμή του οδοστρώματος είναι ο μέσος όρος από κράσπεδο σε κράσπεδο, σχεδόν πάντα σε ακέραια μέτρα."
+    }
+   },
+   "athens-marks": {
+    "title": "Walkable Athens, survey by NTUA for the Municipality of Athens: obstacles, guide path and condition",
+    "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων: εμπόδια, όδευση τυφλών και κατάσταση",
+    "url": "https://walkable.cityofathens.gr/",
+    "published": "2024-03",
+    "method": {
+     "en": "Judged from street images of 2022, for a whole side of a block, and matched here to the street beside it. An obstacle is at one point or more of that side: the survey does not say where, or what width is left. Café tables are on far fewer sides here than in the survey’s own report, so “none” does not rule them out. Condition is the mean for the side.",
+     "el": "Εκτιμήθηκε από εικόνες δρόμου του 2022, για ολόκληρη πλευρά τετραγώνου, και αντιστοιχίστηκε εδώ στον δρόμο δίπλα της. Ένα εμπόδιο βρίσκεται σε τουλάχιστον ένα σημείο της πλευράς: η αποτύπωση δεν λέει πού, ούτε πόσο πλάτος μένει. Τα τραπεζοκαθίσματα είναι εδώ σε πολύ λιγότερες πλευρές από όσες δίνει η έκθεση της ίδιας της αποτύπωσης, άρα το «none» δεν τα αποκλείει. Η κατάσταση είναι ο μέσος όρος της πλευράς."
     }
    }
   }

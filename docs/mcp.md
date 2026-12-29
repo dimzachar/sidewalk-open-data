@@ -31,7 +31,7 @@ claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.de
 | Tool | What it answers |
 |---|---|
 | `list_towns` | Which towns there are, and which parts of the street each has widths of, today or planned. With `town`, the lengths, kinds of width, area, credit and terms of that one. With `details` `true`, those of all towns, which was the only answer until 28 December 2026 |
-| `streets_in_area` | Stretches within 225 m of a point, nearest first, and the street length by kind of sidewalk. Can list only those without a sidewalk, or with one narrower than you say |
+| `streets_in_area` | Stretches within 225 m of a point, nearest first, and the street length by kind of sidewalk. Can list only those without a sidewalk, with one narrower than you say, or with something in the way, a guide path or a sidewalk in poor condition |
 | `find_street` | One street by its Greek name, with or without accents |
 | `narrowest_streets` | The narrowest streets of one town, by sidewalk, road or whole street, in the town's own width classes |
 | `worst_streets` | The ten worst streets of one town to walk, as on `/worst/<town>`, with links to the map and to a ready letter |
@@ -47,6 +47,10 @@ A town can be given by its key or by its whole name in English or Greek: `chania
 - Many widths are ranges. In Athens a sidewalk is under 1 m, 1 to 2 m, or over 2 m. A blank end (`null`) is open.
 - `state` `planned` is a plan, and `kind` `estimated` is an estimate. Neither is the street today.
 - No source measures the clear passage. Nothing here says that a street is accessible.
+- `marks` is what a source recorded on a sidewalk beside its width, for each side. In Athens (2022): what is in the way, the guide path for blind people and the condition. In Chania (no date): what is in the way.
+  - `in_the_way` in Athens means at one point or more of that side of the block. Nobody recorded where. `none` means that every kind was looked for and none was marked.
+  - In Chania `places` gives each one as `[kind, metre]` or `[kind, from, to]`, in metres from the first point of the line (`line_starts`).
+  - No source says what width is left. A side without marks is unknown, not free. `about_marks` says this with every answer that has marks: pass it on.
 - `conditions` gives the credit and terms of every town in the answer. **You have to pass them on**, and they differ. Lamia is for non-commercial use only.
 
 ## The narrowest streets
@@ -102,7 +106,8 @@ One of its stretches, shortened:
 			{"part": "road", "state": "existing", "kind": "surveyed", "figure": "single", "min_m": 7, "max_m": 7, "date": "2022", "source": "athens-survey"},
 			{"part": "sidewalk", "side": "left", "state": "existing", "kind": "surveyed", "figure": "class", "min_m": 1, "max_m": 2, "date": "2022", "source": "athens-survey"},
 			{"part": "sidewalk", "side": "right", "state": "existing", "kind": "surveyed", "figure": "class", "min_m": null, "max_m": 1, "date": "2022", "source": "athens-survey"}
-		]
+		],
+		"marks": {"left": {"in_the_way": ["broken_paving", "level_differences", "private_objects"], "guide_path": "none", "condition": "poor"}, "right": {"in_the_way": ["poles", "broken_paving", "private_objects"], "guide_path": "none", "condition": "poor"}}
 	},
 	"suggested": {"road_m": 7, "sidewalk_left_m": 1.5, "sidewalk_right_m": 0.5, "because": {"road": "one figure", "sidewalk_left": "middle of range", "sidewalk_right": "open range"}}
 }

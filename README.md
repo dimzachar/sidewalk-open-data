@@ -134,9 +134,9 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 
 | Address | What it is |
 |---|---|
-| `/data/v1/greece-street-widths.zip` | Everything: `widths.csv`, `stretches.csv`, the street lines and the description |
+| `/data/v1/greece-street-widths.zip` | Everything: `widths.csv`, `stretches.csv`, `marks.csv`, the street lines and the description |
 | `/data/v1/index.json` | Towns with their terms, sources, columns and all addresses |
-| `/data/v1/towns/<town>.json`, `-widths.csv`, `-stretches.csv` | One town |
+| `/data/v1/towns/<town>.json`, `-widths.csv`, `-stretches.csv`, `-marks.csv` | One town. `-marks.csv` only where a source marks something beside the widths |
 | `/data/v1/tiles/16/<x>/<y>.json`, `/data/v1/tiles/16/index.json` | The stretches in one web map square, and the list of squares. The Worker takes a square out of a file in `/squares/`, so read whole towns for more than a few |
 | `/data/v1/streets/<town>.json` | Street names, with their squares and ids |
 | `/data/v1/narrowest/<town>.json` | Streets from the narrowest, one list for each kind of width and source. The rules are at the start of `scripts/build_narrowest.py` |
@@ -145,6 +145,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 - **`v1` is a promise.** Columns and words may be added, never renamed, removed or given another meaning. Such a change goes to `/data/v2/`, and `v1` stays.
 - A stretch without a width says `unknown`. `none` means that a source says there is no sidewalk. Planned widths have `state` `planned`. A range keeps its open end blank.
 - **A new town needs `open_data` in its file**: what it covers, its terms in both languages, its credit, and which source each kind of width comes from. Without it the build stops, so no town goes online without terms. A new width column needs a line in `WIDTHS` or `LEFT_OUT` in the script.
+- **Marks** are what a source records on a sidewalk beside its width: what is in the way, the guide path for blind people, the condition. Athens has all three for whole sides of blocks (`extent` `side`), Chania what is in the way at exact places. `MARKS` and `FINDINGS` in the script turn the towns' columns into the words of the dataset, which stay for good. A town with such a column names its source under `marks` in `open_data`, or says under `marks_left_out` why it stays out, as Irakleio and Dafni-Ymittos do. Without one of the two the build stops.
 - There is no single licence. Each town carries its own terms. A town whose terms rule out some use has `in_combined_file` `false`: it stays out of the common tables and has a folder of its own in the download. `not stated` means that the source says nothing, not that the use is allowed.
 - Sums and differences made here (`today_street_width_*`, `plan_gap_*`) and the ranking are not in it.
 

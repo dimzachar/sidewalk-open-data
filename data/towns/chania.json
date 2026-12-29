@@ -263,7 +263,8 @@
    "sources": {
     "survey": "chania-survey",
     "city_plan": "chania-city-plan"
-   }
+   },
+   "marks": {"in_the_way": "chania-marks"}
   },
   "sources": {
    "chania-survey": {
@@ -278,6 +279,16 @@
     "method": {
      "en": "Whole width of the street in the city plan, as entered in the same layer. It may not be built that way.",
      "el": "Όλο το πλάτος του δρόμου στο σχέδιο πόλης, όπως καταχωρίστηκε στο ίδιο επίπεδο. Μπορεί να μην έχει υλοποιηθεί έτσι."
+    }
+   },
+   "chania-marks": {
+    "title": "Obstacles of the mobility plan, Municipality of Chania",
+    "title_el": "Εμπόδια του ΣΒΑΚ, Δήμος Χανίων",
+    "url": "https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_poi_simeiaka_empodia?locale=en",
+    "published": null,
+    "method": {
+     "en": "Places and lengths of sidewalk that the mobility plan marks, from two layers of the municipality (svak_poi_simeiaka_empodia and svak_lin_empodia_grammika, CC BY 4.0). Changed here: each was placed on the nearest street and its side, in whole metres along it, and doubles and marks beside no street were left out. The layers have no date, and do not say what an obstacle is or what width is left.",
+     "el": "Σημεία και μήκη πεζοδρομίου που σημειώνει το ΣΒΑΚ, από δύο επίπεδα του δήμου (svak_poi_simeiaka_empodia και svak_lin_empodia_grammika, CC BY 4.0). Αλλαγές εδώ: καθένα τοποθετήθηκε στον κοντινότερο δρόμο και στην πλευρά του, σε ακέραια μέτρα κατά μήκος του, και παραλείφθηκαν τα διπλά και όσα δεν είναι δίπλα σε δρόμο. Τα επίπεδα δεν έχουν ημερομηνία και δεν λένε τι είναι ένα εμπόδιο ή πόσο πλάτος μένει."
     }
    }
   }
