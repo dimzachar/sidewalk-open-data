@@ -31,6 +31,8 @@ export interface Marks {
 	places?: Array<[kind: string, from: number, to?: number]>;
 	guide_path?: "whole" | "part" | "none";
 	condition?: "poor" | "fair" | "good" | "works" | "worn" | "good_with_obstacles";
+	/** Vehicles that stood illegally on the sidewalk. One count is of a whole side of a block: every stretch along it has it, with the same count_id. */
+	parked_on_sidewalk?: { vehicles: number; count_id: string };
 }
 
 /** A ramp, crossing or the like, at a place of its own. What the source does not say is left out. */
@@ -82,11 +84,14 @@ export interface Town {
 	known_km: { sidewalk_on_a_side: number; road: number; planned: number };
 	widths: Array<Pick<Width, "part" | "state" | "kind"> & { stretches: number }>;
 	marks?: Array<{
-		subject: "in_the_way" | "guide_path" | "condition";
+		subject: "in_the_way" | "guide_path" | "condition" | "parked_on_sidewalk";
 		extents: Array<"side" | "place" | "length">;
 		stretches: number;
 		sides: number;
 		found_on_sides: number;
+		/** Of parked_on_sidewalk: all vehicles, and the sides of blocks where they stood, each counted once. */
+		vehicles?: number;
+		counts?: number;
 		date: string | null;
 		source: string;
 	}>;

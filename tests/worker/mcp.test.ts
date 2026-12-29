@@ -40,7 +40,7 @@ interface Told extends Stretch {
 interface Answer {
 	towns: Array<{ town: string; credit: { en: string }; commercial_use: string }>;
 	conditions: Array<object>;
-	sources: Record<string, { title: string }>;
+	sources: Record<string, { title: string; method: string }>;
 	stretches: Array<Told>;
 	metres_of_street_in_the_area: object;
 	features: Array<Feature & { distance_m: number; date?: string }>;
@@ -227,7 +227,15 @@ describe("the answers", () => {
 		const exact = body.stretches.filter(({ marks }) => marks?.left?.places ?? marks?.right?.places);
 		expect(exact.length).toBeGreaterThan(0);
 		expect(exact.every(({ line_starts: at }) => at.lat > 35 && at.lon > 23)).toBe(true);
-		expect(body.about_marks.towns).toMatchObject([{ town: "chania", recorded: [{ subject: "in_the_way", date: "2019" }] }]);
+		expect(body.about_marks.towns).toMatchObject([
+			{
+				town: "chania",
+				recorded: [
+					{ subject: "in_the_way", date: "2019" },
+					{ subject: "parked_on_sidewalk", date: "2019" },
+				],
+			},
+		]);
 	});
 
 	it("give the worn sidewalks of Irakleio, and name no side where the plan does not", async () => {
@@ -240,6 +248,32 @@ describe("the answers", () => {
 		expect(body.about_marks.towns).toMatchObject([{ town: "irakleio", recorded: [{ subject: "condition", date: "2019-12" }] }]);
 		expect(body.about_marks.how_to_read).toContain("narrower");
 		expect(body.sources["irakleio-marks"].title).toContain("Irakleio");
+	});
+
+	it("give the vehicles on the sidewalks of Chania, and add up each count once", async () => {
+		const { body } = await ask("streets_in_area", {
+			lat: 35.5157,
+			lon: 24.0233,
+			radius_m: 225,
+			marked: "vehicles on the sidewalk",
+			limit: 40,
+		});
+		const counts = body.stretches.flatMap(({ marks }) =>
+			Object.values(marks ?? {}).flatMap(({ parked_on_sidewalk: at }) => (at ? [at] : [])),
+		);
+		const once = new Map(counts.map(({ count_id, vehicles }) => [count_id, vehicles]));
+		expect(once.size).toBeGreaterThan(0);
+		expect(counts.length).toBeGreaterThan(once.size);
+		expect(body.about_marks.towns[0]).toMatchObject({
+			counted_here: { vehicles_on_the_sidewalk: [...once.values()].reduce((sum, n) => sum + n, 0), sides_of_blocks: once.size },
+		});
+		expect(body.about_marks.towns[0].recorded).toContainEqual({
+			subject: "parked_on_sidewalk",
+			extents: ["side"],
+			date: "2019",
+			source: "chania-parked",
+		});
+		expect(body.sources["chania-parked"].method).toContain("count_id once");
 	});
 
 	it("give the ramps and crossings around a point, with totals that the pages add up to", async () => {
@@ -275,6 +309,16 @@ describe("the answers", () => {
 		expect(text).not.toContain("about_marks");
 		const { text: closed } = await ask("list_towns", { town: "dafni-ymittos" });
 		expect(closed).not.toContain('"marks"');
+	});
+
+	it("give the crossings of Chania that have no ramp at one end or both", async () => {
+		const place = { lat: 35.5139, lon: 24.0193, radius_m: 225, feature: "crossing", limit: 100 };
+		const all = (await ask("ramps_and_crossings", place)).body.features;
+		const { body } = await ask("ramps_and_crossings", { ...place, lacking: true });
+		expect(body.features.length).toBeGreaterThan(0);
+		expect(all.length).toBeGreaterThan(body.features.length);
+		expect(body.features.every(({ ramps, date }) => ["none", "one_end"].includes(ramps ?? "") && date === "2019")).toBe(true);
+		expect(body.sources["chania-crossings"].method).toContain("within 4 m");
 	});
 
 	it("say that Chania's source did not look for a guide path or rate the condition", async () => {

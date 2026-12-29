@@ -38,15 +38,24 @@ def test_athens_has_every_mark_of_the_survey_once():
     assert Counter(r['finding'] for r in ROWS['athens'] if r['subject'] == 'guide_path') == Counter(v for p in OWN['athens'].values() for side in ('left', 'right') if (v := p.get(f'survey_guide_path_{side}')))
 
 def test_chania_has_every_place_where_the_plan_marks_it():
-    got = Counter((r['stretch_id'], r['side'], int(r['from_m']), int(r['to_m'])) for r in ROWS['chania']); want = Counter()
+    PLACES = [r for r in ROWS['chania'] if r['subject'] == 'in_the_way']; got = Counter((r['stretch_id'], r['side'], int(r['from_m']), int(r['to_m'])) for r in PLACES); want = Counter()
     for i, p in OWN['chania'].items():
         for side in ('left', 'right'):
             for at in re.findall(r'[\d-]+', p.get(f'survey_marks_{side}') or ''): a, _, b = at.partition('-'); want[i, side, int(a), int(b or a)] += 1
-    assert got == want and sum(r['extent'] == 'place' for r in ROWS['chania']) == 3596
+    assert got == want and sum(r['extent'] == 'place' for r in PLACES) == 3596
     lines = {s['id']: LineString(s['line']) for s in read(V1 / 'towns/chania.json')['stretches']}
-    for r in ROWS['chania']:
+    for r in PLACES:
         assert r['date'] == '2019' and r['subject'] == 'in_the_way' and (r['extent'] == 'place') == (r['from_m'] == r['to_m']) and r['finding'] != 'none', r
         assert lines[r['stretch_id']].distance(Point(float(r['lon']), float(r['lat']))) < 2e-6 and int(r['to_m']) <= float(r['length_m']) + 1, r
+
+def test_chania_has_every_vehicle_on_a_sidewalk_and_each_count_once():
+    rows = [r for r in ROWS['chania'] if r['subject'] == 'parked_on_sidewalk']; assert len(rows) + sum(r['subject'] == 'in_the_way' for r in ROWS['chania']) == len(ROWS['chania'])
+    own = {(i, side): (str(n), p[f'survey_parked_block_{side}']) for i, p in OWN['chania'].items() for side in ('left', 'right') if (n := p[f'survey_parked_on_sidewalk_{side}'])}
+    assert {(r['stretch_id'], r['side']): (r['vehicles'], int(r['count_id'].rsplit('-', 1)[1])) for r in rows} == own and len(rows) == len(own)
+    once = {r['count_id']: int(r['vehicles']) for r in rows}; about = next(m for m in WITH['chania']['marks'] if m['subject'] == 'parked_on_sidewalk')
+    assert (sum(once.values()), len(once)) == (about['vehicles'], about['counts']) == (150, 57) and sum(int(r['vehicles']) for r in rows) > 150      # why each count_id counts once
+    for r in rows: assert (r['finding'], r['extent'], r['from_m'], r['to_m'], r['date'], r['source']) == ('vehicles', 'side', '', '', '2019', 'chania-parked'), r
+    assert not any(r['vehicles'] or r['count_id'] for t, rs in ROWS.items() for r in rs if r['subject'] != 'parked_on_sidewalk')
 
 def test_irakleio_has_every_rating_and_names_no_side_that_the_plan_does_not():
     word = {'good': 'good', 'worn': 'worn', 'good_obstacles': 'good_with_obstacles'}
@@ -58,14 +67,16 @@ def test_irakleio_has_every_rating_and_names_no_side_that_the_plan_does_not():
 
 def test_the_json_the_tables_and_the_index_say_the_same():
     for town, rows in ROWS.items():
-        found = Counter()
+        found, counted = Counter(), {}
         for s in read(V1 / f'towns/{town}.json')['stretches']:
             for side, on in s.get('marks', {}).items():
-                assert on and set(on) <= {'in_the_way', 'places', 'guide_path', 'condition'}, s['id']
+                assert on and set(on) <= {'in_the_way', 'places', 'guide_path', 'condition', 'parked_on_sidewalk'}, s['id']
                 for x in on.get('places', [[k] for k in on.get('in_the_way', ())]): found[s['id'], side, 'in_the_way', x[0], *map(str, x[1:])] += 1
                 if 'places' in on: assert set(on['in_the_way']) == {x[0] for x in on['places']}, s['id']
+                if 'parked_on_sidewalk' in on: found[s['id'], side, 'parked_on_sidewalk', 'vehicles'] += 1; counted[s['id'], side] = on['parked_on_sidewalk']
                 for k in ('guide_path', 'condition'): found.update([(s['id'], side, k, on[k])] if k in on else [])
         assert found == Counter((r['stretch_id'], r['side'], r['subject'], r['finding'], *([r['from_m']] if r['from_m'] else []), *([r['to_m']] if r['extent'] == 'length' else [])) for r in rows)
+        assert counted == {(r['stretch_id'], r['side']): {'vehicles': int(r['vehicles']), 'count_id': r['count_id']} for r in rows if r['count_id']}
         for m in WITH[town]['marks']:
             own = [r for r in rows if r['subject'] == m['subject']]; sides = lambda rs: len({(r['stretch_id'], r['side']) for r in rs})
             assert (m['sides'], m['found_on_sides'], m['stretches']) == (sides(own), sides(r for r in own if r['finding'] != 'none'), len({r['stretch_id'] for r in own}))
