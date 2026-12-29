@@ -44,7 +44,7 @@ def test_a_town_without_widths_is_asked_about_measuring_and_nothing_is_claimed(t
         assert not re.search(r'\blate\b|overdue|missed|εκπρόθεσμ|καθυστ', whole)      # no source says so of any town
 
 def test_what_is_known_of_an_accessibility_plan_is_dated_and_has_an_address():
-    assert {*PLANS} <= {*UNMEASURED}
+    assert {*PLANS} <= {*UNMEASURED, *FOUND}      # Mykonos: its question is about what the plan itself finds, and its letters say when the plan was approved
     for town, x in PLANS.items():
         assert {*x} - {'online'} == {'approved', 'en', 'el', 'url', 'seen'} and ('online' not in x or x['approved']) and x['url'].startswith('http') and re.fullmatch(r'\d{4}-\d\d-\d\d', x['seen']), town
         assert ('approved the accessibility plan' in x['en']) == x['approved'] == ('Προσβασιμότητας το ενέκρινε' in x['el']), town
