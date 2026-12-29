@@ -21,6 +21,7 @@
   "about": "piraeus",
   "source": "piraeus",
   "surveyed": "2023",
+  "ends": [["Μεθώνης", "Ρετσίνα – Δαφνίου", "south"], ["Δαφνίου", "Καλαβρύτων – Παπαστράτου", "east"]],
   "download": "piraeus"
  },
  "text": {
