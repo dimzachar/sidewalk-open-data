@@ -112,7 +112,7 @@ function sum(parts) {
 }
 const about = ({ low, more, thin, missing, foot }, { T, nice }) => [
   foot && T('whole-street.on_foot', { n: Math.round(foot) }),
-  !low ? T('whole-street.nothing') : more ? T('whole-street.least', { w: nice(low), n: Math.round(thin) }) : T('whole-street.same', { w: nice(low) }),
+  !low ? T('whole-street.nothing') : more ? T('whole-street.least', { w: nice(low), n: Math.round(thin) }) : T('whole-street.same', { w: nice(low) }).replace('.</b>.', '.</b>'), // the Greek "μ." ends the sentence already
   missing && T('whole-street.missing', { n: Math.round(missing) })].filter(Boolean).join(' ');
 
 /** The longest street of those that share a name, as whole() gives it. all: every stretch with the name. */
