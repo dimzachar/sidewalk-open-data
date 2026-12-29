@@ -9,9 +9,7 @@ const Fit = (() => {
     const c = p[`survey_sidewalk_${d}_class_m`];
     if (c === 'none') return [0, 0];
     if (c) { const n = c.replace(/^[<>≤≥]/, '').split('-').map(Number); return /^[<≤]/.test(c) ? [0, n[0]] : /^[>≥]/.test(c) ? [n[0], Infinity] : n; }
-    const visit = p[`visit_sidewalk_${d}_min_m`]; // Chalandri: the plan's text says how wide a part of the street is, from its narrowest to its widest
-    if (visit != null) return [visit, p[`visit_sidewalk_${d}_max_m`]];
-    const w = p[`outline_sidewalk_${d}_width_m`] ?? p[`basemap_sidewalk_${d}_m`] ?? p[`survey_sidewalk_${d}_min_m`];
+    const w = p[`outline_sidewalk_${d}_width_m`] ?? p[`visit_sidewalk_${d}_min_m`] ?? p[`basemap_sidewalk_${d}_m`] ?? p[`survey_sidewalk_${d}_min_m`];
     return w == null ? null : [w, w];
   }
   // Larissa gives both widths of some streets without saying which side has which
@@ -27,7 +25,7 @@ const Fit = (() => {
   /** Whether less than a wheelchair needs is left at the narrowest obstacle of a side. Only where that was measured. */
   const cramped = (p, d) => (atObstacle(p, d) ?? Infinity) < 0.9;
   /** No sidewalk at all. One that begins at 0 m and gets wider is missing only in places. */
-  const missing = (p, d) => range(p, d)?.[1] === 0 && !p[`survey_sidewalk_${d}_max_m`];
+  const missing = (p, d) => range(p, d)?.[1] === 0 && !(p[`survey_sidewalk_${d}_max_m`] ?? p[`visit_sidewalk_${d}_max_m`]);
   /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known.
       A sidewalk of which an obstacle leaves nothing is there, so it is never called missing: 'blocked' on both sides, 'blocked_one' where the other side has none. */
   function card(p, need) {

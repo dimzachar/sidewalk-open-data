@@ -16,9 +16,8 @@ def side(p, d):
     if c == 'none': w = (0, 0)
     elif c:
         n = [float(x) for x in re.findall(r'[\d.]+', c)]; w = (0, n[0]) if c[0] in '<≤' else (n[0], 99) if c[0] in '>≥' else tuple(n)
-    elif p.get(f'visit_sidewalk_{d}_min_m') is not None: w = (p[f'visit_sidewalk_{d}_min_m'], p[f'visit_sidewalk_{d}_max_m'])
     else:
-        m = next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
+        m = next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'visit_sidewalk_{d}_min_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
         if m is None: return None
         w = (m, m)
     o = p.get(f'survey_at_obstacles_{d}_m')
