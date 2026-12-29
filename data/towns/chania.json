@@ -67,6 +67,14 @@
    "en": "<b>Planned width</b> of the whole street comes from the same network. It is shown unless the blocks of the approved city plan contradict it.",
    "el": "<b>Το προβλεπόμενο πλάτος</b> όλου του δρόμου προέρχεται από το ίδιο δίκτυο. Εμφανίζεται εκτός αν το διαψεύδουν τα οικοδομικά τετράγωνα του εγκεκριμένου σχεδίου πόλης."
   },
+  "near-ramps.title.chania": {
+   "en": "Schools where every marked ramp nearby is rated not adequate",
+   "el": "Σχολεία όπου κάθε σημειωμένη ράμπα κοντά κρίθηκε μη επαρκής"
+  },
+  "near-ramps.stops_title.chania": {
+   "en": "Bus stops where every marked ramp nearby is rated not adequate",
+   "el": "Στάσεις όπου κάθε σημειωμένη ράμπα κοντά κρίθηκε μη επαρκής"
+  },
   "from.chania_ramps": {
    "en": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ramps of the mobility plan</a>, Municipality of Chania.</b> 870 places with a ramp, each rated adequate or not adequate. Published under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, with no date.",
    "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-chania-wms-chaniavec-svak_lin_rampes_amea?locale=en\">Ράμπες του ΣΒΑΚ</a>, Δήμος Χανίων.</b> 870 σημεία με ράμπα, που χαρακτηρίζονται επαρκή ή μη επαρκή. Δημοσιεύονται με άδεια <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, χωρίς ημερομηνία."

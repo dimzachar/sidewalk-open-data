@@ -1,6 +1,6 @@
 """Which schools and bus stops of a town have no recorded ramp nearby, for the lists in the view "Crossings, ramps". The build runs it, and nothing is stored in data/.
 
-It needs a town whose survey says for each crossing whether it has ramps, and data/places/<town>.json. That is Athens today.
+It needs data/places/<town>.json and a town whose source says for each crossing whether it has ramps (Athens), or marks ramps and rates them (Chania).
 Within NEAR metres of a place, in a straight line and from the edge of its grounds where OpenStreetMap draws them:
 
 ramp         at least one ramp is recorded
@@ -10,9 +10,15 @@ level        no ramp is recorded, but at least one crossing is level with the st
 blank        crossings are recorded, none with a ramp and none level, and the survey left the ramps of at least one blank, such as a footbridge
 no_crossing  no crossing and no ramp is recorded
 
+Where the source rates ramps it says nothing of crossings, so there are three other states:
+
+ramp         at least one ramp is rated adequate
+rated        ramps are marked, and every one is rated not adequate. Only these places are listed, each with a way to a letter to the municipality (letters)
+unmarked     no ramp is marked. The source may not have looked there, so the place is counted and never listed
+
 A ramp or crossing that is not recorded may still exist, and a recorded ramp does not make a place accessible.
 """
-import json, re, unicodedata
+import json, os, re, unicodedata
 from collections import Counter, defaultdict
 from pyproj import Transformer
 from shapely import STRtree, transform, union_all
@@ -85,6 +91,24 @@ def sites(places, kind):
         was = [xy for xy in [found[h][0]['xy'] for h in sorted(heads)] + [xy for j in members for xy in found[j][0].get('was', [])] if xy != found[i][0]['xy']]
         yield {'name': ', '.join(names.values()) or None, 'osm': [found[j][0]['osm'] for j in members], 'xy': found[i][0]['xy'], **({'was': was} if was else {})}, union_all([found[h][1] for h in heads]) if len(heads) > 1 else found[i][1]
 
+def _shape(g):
+    """The grounds and the line NEAR m around them, where there are grounds."""
+    return {'reach': _ring(g.buffer(NEAR).simplify(1)), 'outline': _ring(g)} if g.geom_type != 'Point' else {}
+
+def beside(ramps, g, streets, lines):
+    """[id, name] of the nearest stretch, beside one of these ramps, of the street that has the most of them, for the letter about that whole street. Only a stretch whose card has that letter ("doubt" in site/features.js):
+    one with a name, not on foot, with a narrow or unknown sidewalk or a mark on it. None where there is no such stretch."""
+    near, name = {s for x in ramps for s in x['stretches']}, {x['properties']['id']: x['properties']['street_name'] for x in streets}
+    n, best = Counter(street for x in ramps for street in {name[s] for s in x['stretches']}), None      # a ramp at a corner counts for both streets, and once for each
+    for i, x in enumerate(streets):
+        p = x['properties']
+        if p['id'] not in near or not p['street_name'] or p.get('survey_pedestrian_street') or p.get('road_class') in ('pedestrian', 'steps'): continue
+        sides = [p.get(f'survey_sidewalk_{d}_min_m') for d in ('left', 'right')]
+        if not (any(w is None or w <= 1.5 for w in sides) or p.get('survey_marks_left') or p.get('survey_marks_right')): continue
+        key = (-n[p['street_name']], g.distance(lines[i]), p['id'])
+        if best is None or key < best[0]: best = key, [p['id'], p['street_name']]
+    return best and best[1]
+
 def find(places, streets, access, kinds=KINDS):
     """places, streets and access as in the data files. Returns the count of each state by part of the town, and every place without a recorded ramp or a level crossing."""
     lines = [metres(LineString(x['geometry']['coordinates'])) for x in streets]; near_street = STRtree(lines)
@@ -92,12 +116,20 @@ def find(places, streets, access, kinds=KINDS):
     surveyed = union_all([l.buffer(GAP, quad_segs=4) for l in lines]).buffer(-GAP, quad_segs=4)
     kind = lambda k: [x for x in access if x['properties']['kind'] == k]
     crossings = kind('crossing'); near_crossing = STRtree([metres(LineString(x['geometry']['coordinates'])) for x in crossings])
-    near_ramp = STRtree([metres(Point(x['geometry']['coordinates'])) for x in kind('ramp')])
+    ramp, rated = kind('ramp'), any('rating' in x['properties'] for x in access)      # a rated ramp is drawn as a line, mostly round a corner
+    near_ramp = STRtree([metres((LineString if rated else Point)(x['geometry']['coordinates'])) for x in ramp])
     count, listed = {}, []
     for k in kinds:
         for o, g in sites(places['places'], k):
             if surveyed.distance(g.representative_point()) > BORDER: continue       # in the next town, where the survey says nothing
             part = streets[near_street.nearest(g)]['properties'].get('district')
+            if rated:
+                here = [ramp[i]['properties'] for i in near_ramp.query(g, 'dwithin', NEAR)]
+                state = 'unmarked' if not here else 'rated' if all(x['rating'] == 'not_adequate' for x in here) else 'ramp'
+                count.setdefault(k, {}).setdefault(part, Counter())[state] += 1
+                if state == 'rated': listed.append({'kind': k, 'part': part, 'state': state, **o, 'street': streets[named[near_name.nearest(g)]]['properties']['street_name'],
+                                                    'ramps': len(here), 'letter': beside(here, g, streets, lines), **_shape(g)})
+                continue
             near = [crossings[i]['properties'] for i in near_crossing.query(g, 'dwithin', NEAR)]; ramps = [x['ramps'] for x in near]
             state = ('ramp' if {'one_end', 'both_ends'} & set(ramps) or len(near_ramp.query(g, 'dwithin', NEAR)) else
                      'no_crossing' if not ramps else 'level' if any(x['ramps'] is None and x['place'] == LEVEL for x in near) else 'blank' if None in ramps else 'none')
@@ -107,11 +139,29 @@ def find(places, streets, access, kinds=KINDS):
             listed.append({'kind': k, 'part': part, 'state': state, **o, 'street': streets[named[near_name.nearest(g)]]['properties']['street_name'],
                            'crossings': len(ramps), 'blank': ramps.count(None),
                            'edge': reach.difference(surveyed).area > .05 * reach.area,      # part of what is near lies outside the survey
-                           **({'reach': _ring(reach.simplify(1)), 'outline': _ring(g)} if g.geom_type != 'Point' else {})})
-    order = ('none', 'blank', 'no_crossing')
-    listed.sort(key=lambda o: (o['kind'], o['part'] or '', order.index(o['state']), -o['crossings'], o['name'] or '~'))
+                           **_shape(g)})
+    order = ('none', 'blank', 'no_crossing', 'rated')
+    listed.sort(key=lambda o: (o['kind'], o['part'] or '', order.index(o['state']), -o.get('crossings', o.get('ramps', 0)), o['name'] or '~', o['xy']))
     return {'read_on': places['read_on'], 'near_m': NEAR, 'count': count, 'places': listed}
 
 def write(path, places, streets, access, text):
-    if not any('ramps' in x['properties'] for x in access): return      # the survey rates ramps but does not say which crossings lack one
+    if not any('ramps' in x['properties'] or 'rating' in x['properties'] for x in access): return      # Agios Nikolaos: neither a word on the ramps of a crossing nor a rating
     with open(path, 'w', encoding='utf8') as f: json.dump({**find(places, streets, access), 'text': text}, f, ensure_ascii=False, separators=(',', ':'))
+
+def letters(data, out, town, file):
+    """Give each place listed for its rated ramps the address of its own page, with a picture and a letter, as "page", beside the letter about a street. /school and /stop must be written by now."""
+    import build_stops      # it needs this file itself, through build_schools.py
+    path = f'{out}/{file}-near-ramps.json'
+    if not os.path.exists(path): return
+    with open(path, encoding='utf8') as f: d = json.load(f)
+    if not any(o['state'] == 'rated' for o in d['places']): return
+    def pages(kind):
+        with open(f'{out}/{kind}/{town}.json', encoding='utf8') as f: return {tuple(p['at']) for p in json.load(f)['places'] if p['streets']}
+    at = lambda o: tuple(round(v, 5) for v in reversed(o['xy'])); school, stop = pages('school'), pages('stop')
+    with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: streets = json.load(f)['stretches']
+    with open(f'{data}/places/{file}.json', encoding='utf8') as f: stops = [p for p in json.load(f)['places'] if p['kind'] == 'bus_stop']
+    first = {at(x): at(one) for one, both in build_stops.together(build_stops.town_stops(streets, stops)['listed']) for x in both}      # the two directions of a line share a page
+    for o in d['places']:
+        here = at(o) if o['kind'] == 'school' else first.get(at(o))
+        if here in (school if o['kind'] == 'school' else stop): o['page'] = f"{'school' if o['kind'] == 'school' else 'stop'}#{town}/{here[0]:.5f},{here[1]:.5f}"
+    with open(path, 'w', encoding='utf8') as f: json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
