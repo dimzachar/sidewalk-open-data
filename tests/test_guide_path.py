@@ -48,10 +48,10 @@ def check(text, p):
     m = round(p['length_m'])
     for v in ('none', 'part', 'whole'):
         n = sum(p['length_m'] for d in SIDES if said(p, d) == v); line = '- ' + TEXT[f'ask-town.guide_{v}']['el'].replace('{n}', str(round(n))); assert (line in text) == bool(n), v
-    if said(p, 'left') == said(p, 'right'): row = TEXT['ask-town.both']['el'] + ': ' + TEXT[f"way.guide_{said(p, 'left')}.athens"]['el']      # said once
-    else: row = '. '.join(f"{TEXT['walk.' + p[d + '_side_is']]['el']}: {TEXT[f'way.guide_{said(p, d)}.athens']['el']}" for d in SIDES if said(p, d))
-    assert f'({m} μ.): {row}' in text or f"({m} μ.): {'. '.join(reversed(row.split('. ')))}" in text
-    assert TEXT['ask-town.ask_guide']['el'] in text and 'https://walkable.cityofathens.gr/' in text and '2022' in text and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text)
+    if said(p, 'left') == said(p, 'right'): row = TEXT['ask-town.both']['el'] + ': ' + TEXT[f"ask-town.path_{said(p, 'left')}"]['el']      # said once
+    else: row = ', '.join(f"{TEXT['ask-town.side.' + p[d + '_side_is']]['el']}: {TEXT[f'ask-town.path_{said(p, d)}']['el']}" for d in SIDES if said(p, d))
+    assert f'({m} μ.): {row}' in text or f"({m} μ.): {', '.join(reversed(row.split(', ')))}" in text
+    assert TEXT['ask-town.ask_both' if TEXT['ask-town.ramps']['el'].split('{')[0] in text else 'ask-town.ask_guide']['el'] in text and 'https://walkable.cityofathens.gr/' in text and '2022' in text and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text)
 
 def test_a_street_where_only_the_path_is_missing_gets_a_letter_about_that(visit):
     for district in '1234567':

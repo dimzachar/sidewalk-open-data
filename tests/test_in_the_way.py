@@ -103,7 +103,7 @@ def test_a_long_street_says_at_which_block_each_is(visit):
     rows = re.findall(r'^- (.+) \((\d+) μ\.\): .*(?:' + '|'.join(TEXT[f'way.{k}.athens']['el'] for k in KINDS) + ')', text, re.M); all = [p for p in ROWS if p['street_name'] == 'Αχαρνών' and p['district'] == '6']
     total = sum(p['length_m'] for p in all for d in SIDES if told(p, d)); said = int(re.search(METRES, text)[1])
     # the three are chosen by the metres of both sides, and the figure beside each is its length: the letter says both, and that the sum is of the whole street
-    assert 'και στις δύο πλευρές. Στην παρένθεση είναι το μήκος' in text
+    assert 'και στις δύο πλευρές μαζί, με το μήκος τους:' in text
     assert len(rows) == 3 and max(int(m) for _, m in rows) < 520 and 0 < said <= total + 1 and TEXT['ask-town.marked_worst']['el'] in text and not page.problems
 
 def hindered(p, need):

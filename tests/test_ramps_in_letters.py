@@ -82,7 +82,7 @@ def test_the_letter_about_a_street_counts_the_places_to_cross_it(visit, wanted):
     fits = lambda p: p['district'] == '6' and p['street_name'] in ONCE and walked(p) and set(count('athens', p)) - {'both_ends'} == wanted and 'none' != p['survey_obstacles_left'] != None
     page = visit(town='athens-6'); ready(page, False); p = stretch(page, '6', fits); text = letter(page); n = count('athens', p); page.locator('#feature-street-ask-town details summary').click(); english = page.inner_text('#ask-english')
     for lang, said in (('el', text), ('en', english)):
-        assert T('ask-town.ramps', lang, year='2022') in said and T('ask-town.ask_ramps', lang) in said
+        assert T('ask-town.ramps', lang, year='2022') in said and T('ask-town.ask_both' if TEXT['ask-town.guide_again'][lang] in said else 'ask-town.ask_ramps', lang) in said
         for v, key in (('none', 'ramps_none'), ('one_end', 'ramps_one')): line = '- ' + T(f'ask-town.{key}', lang, n=n[v], all=sum(n.values())); assert (line in said) == bool(n[v]), (line, said)
         r = built(p); line = '- ' + T('ask-town.ramps_poor', lang, n=r['poor'], all=sum(r.values())); assert (line in said) == bool(r['poor']) and (not r['poor'] or said.index(line) > max(said.rfind(T('ask-town.ramps', lang, year='2022')), *(said.rfind(TEXT[f'ask-town.{k}'][lang].split(':')[0]) for k in ('ramps_none', 'ramps_one')))), (line, said)
     assert text.count('https://walkable') == 1 and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text) and not re.search('προσβάσιμ|ασφαλ', text) and not page.problems
@@ -97,16 +97,16 @@ def test_a_street_where_only_the_condition_is_poor_says_that_and_no_more(visit):
     """Every place to cross has its ramps, but one is in poor condition."""
     poor = lambda p: p['street_name'] in ONCE and walked(p) and built(p)['poor'] and count('athens', p)['both_ends'] and not count('athens', p)['none'] + count('athens', p)['one_end'] and p['survey_obstacles_left'] not in (None, 'none')
     p = next(x['properties'] for x in STREETS['athens'] if poor(x['properties'])); page = visit(town=f"athens-{p['district']}"); ready(page, False); stretch(page, p['district'], poor); text = letter(page); n = built(p)
-    assert T('ask-town.ramps', year='2022') + '\n- ' + T('ask-town.ramps_poor', n=n['poor'], all=sum(n.values())) in text and T('ask-town.ask_ramps') in text and 'σε καμία άκρη' not in text and not page.problems
+    assert T('ask-town.ramps', year='2022') + '\n- ' + T('ask-town.ramps_poor', n=n['poor'], all=sum(n.values())) in text and T('ask-town.ask_both' if TEXT['ask-town.guide_again']['el'] in text else 'ask-town.ask_ramps') in text and 'σε καμία άκρη' not in text and not page.problems
 
 def test_a_street_with_only_level_crossings_is_not_told_to_need_a_ramp(visit):
     level = lambda p: p['street_name'] in ONCE and walked(p) and BY['athens'][p['id']] and not count('athens', p) and not built(p)['poor'] and p['survey_obstacles_left'] not in (None, 'none')
     p = next(x['properties'] for x in STREETS['athens'] if level(x['properties'])); page = visit(town=f"athens-{p['district']}"); ready(page, False); stretch(page, p['district'], level); text = letter(page)
-    assert T('ask-town.ramps', year='2022') not in text and T('ask-town.ask_ramps') not in text and not page.problems
+    assert T('ask-town.ramps', year='2022') not in text and T('ask-town.ask_ramps') not in text and T('ask-town.ask_both') not in text and not page.problems
 
 def test_the_letter_is_there_when_the_ramps_do_not_load(visit):
     page = visit(town='athens-6'); ready(page, False); page.route('**/athens-6-access.json', lambda r: r.abort()); stretch(page, '6', lambda p: p['street_name'] in ONCE and walked(p) and count('athens', p)['none'] and p['survey_obstacles_left'] not in (None, 'none')); text = letter(page)
-    assert T('ask-town.map', url='') in text and T('ask-town.ask_ramps') not in text
+    assert T('ask-town.map', url='') in text and T('ask-town.ask_ramps') not in text and T('ask-town.ask_both') not in text
 
 def test_chania_gives_the_rating_of_the_plan_and_what_it_does_not_say(visit):
     once = {n for n, k in Counter(x['properties']['street_name'] for x in STREETS['chania']).items() if n and k == 1}; page = visit(town='chania'); ready(page, False)

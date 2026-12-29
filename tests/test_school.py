@@ -94,7 +94,7 @@ def test_nothing_is_said_about_zero_metres_and_all_is_not_called_a_part(visit):
     whole = next((town, x) for town, x in found if x['metres'][1] == x['metres'][0]); none_unknown = next((town, x) for town, x in found if x['metres'][2] and not x['metres'][3]); page = None
     for town, x in (whole, none_unknown):
         page = open_school(visit, town, x); page.locator('.pic img').wait_for(); said = page.locator('main:visible').inner_text() + page.input_value('#body'); assert not re.search(r'(?<![\d.,])0 (m|μ\.)', said), (town, x['name'])
-        if x is whole[1]: assert TEXT['school.all_none']['el'] in page.input_value('#body') and TEXT['school.all_none']['en'] in said and 'στενό πεζοδρόμιο ή' not in said
+        if x is whole[1]: assert TEXT['school.counted_none']['el'].split('μ. από')[1].split('{')[0] in page.input_value('#body') and 'πεζοδρόμιο πάνω από' not in page.input_value('#body') and TEXT['school.all_none']['en'] in said and 'στενό πεζοδρόμιο ή' not in said
 
 def test_a_link_to_nowhere_asks_for_the_school(visit):
     page = visit(town=''); page.goto(page.site + 'school#athens/37.0,23.0'); page.wait_for_function("t => document.querySelector('main:not([hidden]) [role=status]')?.textContent === t", arg=TEXT['school.missing']['en'])
@@ -138,7 +138,7 @@ def test_the_address_of_a_school_that_moved_a_little_still_leads_to_it(visit):
 def test_a_school_over_the_boundary_is_not_said_to_be_in_the_town(visit, lang):
     t = KNOWN['athens']; x = next(s for s in t['places'] if s['name'] == '5ο Γυμνάσιο Γαλατσίου'); page = open_school(visit, 'athens', x, locale={'en': 'en-GB', 'el': 'el-GR'}[lang]); page.locator('.pic img').wait_for()
     first = page.locator('main:visible .found p').first.inner_text(); letter = page.input_value('#body'); says = lambda l: TEXT['school.next'][l].replace('{town}', t['name'][l])
-    assert first == f"{x['next'][lang]}. {says(lang)}" and '(Δήμος Γαλατσίου)' in letter and '(Αθήνα)' not in letter and says('el') in letter and TEXT['school.picture_next'][lang].split('m,' if lang == 'en' else 'μ.,')[1].replace('{town}', t['name'][lang]) in page.locator('.pic img').get_attribute('alt') and not page.problems
+    assert first == f"{x['next'][lang]}. {says(lang)}" and '(Δήμος Γαλατσίου)' in letter and '(Αθήνα)' not in letter and TEXT['school.next_letter']['el'].replace('{town}', t['name']['el']) in letter.split('\n\n')[1] and TEXT['school.picture_next'][lang].split('m,' if lang == 'en' else 'μ.,')[1].replace('{town}', t['name'][lang]) in page.locator('.pic img').get_attribute('alt') and not page.problems
     assert 'next' not in next(s for s in t['places'] if s['name'] == '38ο & 120ο Δημοτικά Σχολεία Αθηνών')      # it has the town's name, and is the town's
     assert sum('next' in s for told in KNOWN.values() for s in told['places']) > 30
 
