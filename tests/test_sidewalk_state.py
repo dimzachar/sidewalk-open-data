@@ -96,7 +96,7 @@ def test_the_letter_about_a_long_street_adds_up_and_names_three_parts(visit):
 
 def test_the_letter_of_irakleio_claims_no_count(visit):
     page = visit(town='irakleio'); ready(page, False); p = stretch(page, 'irakleio', lambda p: state(p, 'narrower') == 'worn' and width(p, 'narrower') < 1.5); text = letter(page)
-    assert TEXT['ask-town.state_rated']['el'] in text and f"{TEXT['ask-town.narrower']['el']}: φθαρμένο" in text and 'οχήματα:' not in text and 'δέντρα' not in text and not page.problems
+    assert TEXT['ask-town.state_rated']['el'] in text and any(f"{TEXT[f'ask-town.{k}']['el']}: φθαρμένο" in text for k in ('narrower', 'both')) and 'οχήματα:' not in text and 'δέντρα' not in text and not page.problems
 
 def test_athens_has_no_such_lines_in_its_letter(visit):
     page = visit(town='athens-6'); ready(page, False); assert not page.evaluate("Object.values(TOWNS).some(t => t.file === 'athens' && t.state)")

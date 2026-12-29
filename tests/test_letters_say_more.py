@@ -94,7 +94,7 @@ def test_the_letter_of_irakleio_gives_the_condition(visit, kind):
     t = read(kind, 'irakleio'); x = max(t['places'], key=lambda p: len(p.get('state', [])))
     for lang, text in letters(visit, kind, 'irakleio', x).items():
         intro, *lines, last = rest(text, TEXT['school.state'][lang]); assert len(lines) == min(3, len(x['state'])) and all(TEXT['condition.worn'][lang] in l for l in lines) and TEXT['school.blocks'][lang].split('{')[0] in last
-        for i, _, worn, *_ in x['state'][:3] if len(x['state']) <= 3 else []: assert re.search(rf"^- .*{TEXT['condition.worn'][lang]}: {worn} ", '\n'.join(lines), re.M)
+        for i, _, worn, *_ in x['state'][:3] if len(x['state']) <= 3 else []: assert re.search(rf"^- .*: {worn} (?:μ\.|m) {TEXT['condition.worn'][lang]}", '\n'.join(lines), re.M)
 
 def test_a_place_without_such_a_street_says_nothing_of_it(visit):
     x = next(p for p in read('school', 'athens')['places'] if p['streets'] and 'guide' not in p)
