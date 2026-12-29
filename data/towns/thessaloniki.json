@@ -112,5 +112,12 @@
    }
   }
  },
- "letter": {"email": "info@thessaloniki.gr", "page": "https://thessaloniki.gr/", "seen": "2026-12-27"}
+ "letter": {"email": "info@thessaloniki.gr", "page": "https://thessaloniki.gr/", "seen": "2026-12-27"},
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality published a summary of its accessibility plan on 14 November 2024.",
+  "el": "Ο δήμος δημοσίευσε στις 14 Νοεμβρίου 2024 σύνοψη του Σχεδίου Αστικής Προσβασιμότητάς του.",
+  "url": "https://thessaloniki.gr/%CF%83%CF%8D%CE%BD%CE%BF%CF%88%CE%B7-%CF%83%CF%87%CE%B5%CE%B4%CE%AF%CE%BF%CF%85-%CE%B1%CF%83%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CF%80%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7/",
+  "seen": "2026-12-29"
+ }
 }

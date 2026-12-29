@@ -155,5 +155,12 @@
  "pages": {
   "Eleousa traffic study": "https://www.zitsa.gov.gr/files/kikloforiaki_meleti/C_FASI_KIKLOFORIAKI_MELETI.pdf"
  },
- "letter": {"email": "zitsa@zitsa.gov.gr", "page": "https://www.zitsa.gov.gr/contact", "seen": "2026-12-27"}
+ "letter": {"email": "zitsa@zitsa.gov.gr", "page": "https://www.zitsa.gov.gr/contact", "seen": "2026-12-27"},
+ "access_plan": {
+  "approved": false,
+  "en": "The Municipality of Zitsa, to which Eleousa belongs, has put its accessibility plan to public consultation.",
+  "el": "Ο Δήμος Ζίτσας, όπου ανήκει η Ελεούσα, έχει θέσει το Σχέδιο Αστικής Προσβασιμότητάς του σε δημόσια διαβούλευση.",
+  "url": "https://www.zitsa.gov.gr/news/anakoinoseis-6/7801-prosklese-summetoces-se-demosia-diabouleuse-gia-ten-uperesia-me-titlo_lekponese-scediou-astikes-pros",
+  "seen": "2026-12-29"
+ }
 }

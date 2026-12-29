@@ -118,5 +118,12 @@
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (παραδοτέο Β, 2022, σελίδα 110) βρίσκει ότι περίπου το 21% των πεζοδρομίων που κατέγραψε έχει επαρκές πλάτος, δηλαδή τουλάχιστον 1,5 μ. καθαρό.",
   "why": {"en": "The share above leaves out pedestrian streets.", "el": "Το ποσοστό πιο πάνω δεν μετρά τους πεζόδρομους."},
   "url": "https://acharnes.gr/sites/default/files/%CE%A3%CE%92%CE%91%CE%9A%20%CE%A3%CE%A4%CE%91%CE%94%CE%99%CE%9F2.zip"
+ },
+ "access_plan": {
+  "approved": true,
+  "en": "The municipality’s Quality of Life Committee approved the accessibility plan with decision 127/2023.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας το ενέκρινε η Επιτροπή Ποιότητας Ζωής του δήμου με την απόφαση 127/2023.",
+  "url": "https://www.acharnes.gr/blog-node/oloklirosi-shedioy-astikis-prosvasimotitas-dimoy-aharnon",
+  "seen": "2026-12-29"
  }
 }

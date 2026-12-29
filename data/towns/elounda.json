@@ -68,5 +68,12 @@
    }
   }
  },
- "letter": {"email": "info@dimosagn.gr", "page": "https://www.agiosnikolaos.gr/", "seen": "2026-12-27"}
+ "letter": {"email": "info@dimosagn.gr", "page": "https://www.agiosnikolaos.gr/", "seen": "2026-12-27"},
+ "access_plan": {
+  "approved": false,
+  "en": "The Municipality of Agios Nikolaos put its accessibility plan, which covers Elounda too, to public consultation, until 25 August 2023.",
+  "el": "Ο Δήμος Αγίου Νικολάου έθεσε το Σχέδιο Αστικής Προσβασιμότητάς του, που αφορά και την Ελούντα, σε δημόσια διαβούλευση, έως τις 25 Αυγούστου 2023.",
+  "url": "https://www.agiosnikolaos.gr/2023/08/08/sxedio-astikhs-prosbasimothtas/",
+  "seen": "2026-12-29"
+ }
 }

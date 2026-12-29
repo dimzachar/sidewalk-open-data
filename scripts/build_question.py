@@ -4,7 +4,8 @@ paragraphs of a plain text in the order of PARTS. scripts/build_worst.py runs it
 It counts nothing itself: the headline and what it covers are those of the town's picture (build_town_pictures.py), the streets the first FIRST of /worst/<town>. So it has the same limits: only
 surveyed widths, and only towns that have such a list. A town without a list whose plan promised
 wider sidewalks has a question about that instead, from scripts/build_promised.py. A town with neither, whose own plan finds something about its sidewalks (docs/findings.md), has a short question
-about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring().
+about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring(). A town with widths and none of these has one about its accessibility plan alone: about_plan_only().
+What is known of that plan stands in the other questions too, as one line with the question about it: about_plan(). Lamia's speaks of its plan already.
 Any other town has an empty file, {}, and the page shows no question there.
 
 It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
@@ -30,7 +31,14 @@ def words(texts, lang, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[
 
 def finding(own, lang, why=True): return ' '.join([own[lang], *([own['why'][lang]] if why and 'why' in own else [])])
 
-def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=(), own=None, parked=0, path=()):
+def about_plan(texts, lang, t):
+    """What is known of the municipality's accessibility plan (access_plan in data/towns/<town>.json) and the question about it, as one line for the list of questions, and its address for the sources: ([line], [address]), both empty where nothing is known.
+    It asks what was built since an approval, and otherwise whether there was one: a source that does not speak of an approval does not say that there is none."""
+    known = t.get('access_plan')
+    if not known: return [], []
+    return [f"{known[lang]} {words(texts, lang, 'measure.works_read' if known['approved'] else 'measure.approved')}"], [words(texts, lang, 'measure.plan_source', url=known['url'])]
+
+def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=(), own=None, parked=0, path=(), access=([], [])):
     """told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language.
     marked: the metres of the sides of these stretches with something in a wheelchair's way, and what it is. year: that of the survey.
     poor: [metres of those sides in poor condition, all with a rating], or nothing. It stands in the same paragraph, and marked then has no serious damage on those sides (told in in_the_way.py).
@@ -39,6 +47,7 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     parked: how many vehicles the source counted illegally on those sidewalks (parked_on in in_the_way.py). They stand with the marks, and the question then asks what will be done about it.
     path: [kilometres of the town's sidewalks over 2 m wide without a guide path for blind people, all kilometres of them], or nothing. The streets of the list have no wide side, so this is of the whole town and stands under the headline.
     It then asks about that, in place of the streets that are still unknown.
+    access: what about_plan() gives. Its line, too, takes the place of the streets that are still unknown.
     ramps: what the source records of the ramps there (ramps_on in in_the_way.py), or None."""
     W = lambda key, **v: words(texts, lang, key, **v); numbered = lambda lines: [f'{n}. {line}' for n, line in enumerate(lines, 1)]
     rated = f'ramps.source.{town}' in texts; bad, every = in_the_way.ramps_told(ramps or {}, 'rated'); said = in_the_way.ramps_said(ramps or {}, texts, lang, rated)
@@ -47,7 +56,7 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     slopes = ' '.join([*([W('crossings', year=year, all=said)] if said else []), *([W('ramps_rated', year=year, bad=bad, all=every)] if bad else [])]) if rated else W('ramps', year=year, all=said) if said else ''
     there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
     return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
-            '\n'.join([W('ask'), *numbered(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), 'plan_guide' if path else 'unread'))]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
+            '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *access[0]])]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def at_obstacles(data, texts, town, t, told, about):
     """{el, en} for a town whose source measured the width left at the narrowest point of each side of a block, on routes that it had chosen (Piraeus). It asks first to clear what can be cleared: never where the sidewalk
@@ -55,11 +64,11 @@ def at_obstacles(data, texts, town, t, told, about):
     found = in_the_way.squeezed(data, t); _, tight, none, room = (sum(v) for v in zip(*found.values())); first = sorted(((v[1], v[0], n) for n, v in found.items() if v[1]), key=lambda x: (-x[0], x[2]))
     first, out = [x for x in first if x[0] >= first[min(LONGEST, len(first)) - 1][0]], {}      # a street with as many as the last one is there too
     for lang in ('el', 'en'):
-        W = lambda key, **v: words(texts, lang, key, **v); need = f'{in_the_way.NEED:g}'.replace('.', ',' if lang == 'el' else '.')
+        W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); need = f'{in_the_way.NEED:g}'.replace('.', ',' if lang == 'el' else '.')
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([f"{told[lang]['say'].rstrip('.')}.", W('left', n=tight, none=none, room=room, w=need, year=t['map']['surveyed'])]),
                      '\n'.join([W('left_streets'), *(f"{i}. {n if lang == 'el' else latin(n)}: {W('left_of', n=a, all=b)}" for i, (a, b, n) in enumerate(first, 1))]),
-                     '\n'.join([W('ask'), *(f'{i}. {W(k)}' for i, k in enumerate(('left_since', 'left_clear', 'left_plan', 'left_rest'), 1))]),
-                     '\n'.join([W('sources', note=f"{about['credit'][lang].rstrip('.')}."), t['sources'][town]['url'], W('left_map', url=f'{SITE}/{town}')]), W('sign')]
+                     '\n'.join([W('ask'), *(f'{i}. {x}' for i, x in enumerate([*(W(k) for k in ('left_since', 'left_clear', 'left_plan')), *(line or [W('left_rest')])], 1))]),
+                     '\n'.join([W('sources', note=f"{about['credit'][lang].rstrip('.')}."), t['sources'][town]['url'], *(address if t.get('access_plan', {}).get('url') != t['sources'][town]['url'] else []), W('left_map', url=f'{SITE}/{town}')]), W('sign')]
     return out
 
 def about_finding(texts, town, t):
@@ -68,10 +77,21 @@ def about_finding(texts, town, t):
     if 'finding' not in t: return {}
     own, about, out = t['finding'], t['finding_about'], {}
     for lang in ('el', 'en'):
-        W = lambda key, **v: words(texts, lang, key, **v); plan = f'finding.plan.{town}' if f'question.text.finding.plan.{town}' in texts else 'finding.plan'
+        W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); plan = f'finding.plan.{town}' if f'question.text.finding.plan.{town}' in texts else 'finding.plan'
         year, month = about['published'].split('-') if about['published_from'] == 'file' else ('', '')      # a date that the plan prints is in the finding itself
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else [])]),
-                     '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate(('finding.since', plan, 'finding.others'), 1))]), W('own_source', url=own['url']), W('sign')]
+                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('finding.since', plan, 'finding.others')), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *address]), W('sign')]
+    return out
+
+def about_plan_only(texts, town, t):
+    """{el, en} for a town that has sidewalk widths and none of the other questions: what is known of its accessibility plan, and what is planned. It gives no figure of the map, because no list or headline stands behind it. {} where nothing is known."""
+    if 'access_plan' not in t: return {}
+    out = {}
+    for lang in ('el', 'en'):
+        W = lambda key, **v: words(texts, lang, key, **v); known = t['access_plan']
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.law'), known[lang]]),
+                     '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate(('measure.works' if known['approved'] else 'measure.approved', 'measure.next'), 1))]),
+                     '\n'.join([W('measure.sources', url=DEADLINE), W('measure.plan_source', url=known['url'])]), W('sign')]
     return out
 
 DEADLINE = 'https://prasinotameio.gr/paratasi-prothesmias-tis-drasis-schedia-astikis-prosvasimotitas-s-a-p-eos-31-dekemvriou-2025/'      # who says the date (docs/accessibility-plans.md)

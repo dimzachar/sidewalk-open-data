@@ -120,5 +120,12 @@
    }
   }
  },
- "letter": {"email": "protokolo@piraeus.gov.gr", "page": "https://piraeus.gov.gr/%ce%b1%ce%b4%ce%b5%ce%bb%cf%86%ce%bf%cf%80%ce%bf%ce%b9%ce%bc%ce%ad%ce%bd%ce%b5%cf%82-%cf%80%cf%8c%ce%bb%ce%b5%ce%b9%cf%82/", "seen": "2026-12-27"}
+ "letter": {"email": "protokolo@piraeus.gov.gr", "page": "https://piraeus.gov.gr/%ce%b1%ce%b4%ce%b5%ce%bb%cf%86%ce%bf%cf%80%ce%bf%ce%b9%ce%bc%ce%ad%ce%bd%ce%b5%cf%82-%cf%80%cf%8c%ce%bb%ce%b5%ce%b9%cf%82/", "seen": "2026-12-27"},
+ "access_plan": {
+  "approved": false,
+  "en": "The second part of the municipality’s accessibility plan is dated February 2024.",
+  "el": "Το δεύτερο παραδοτέο του Σχεδίου Αστικής Προσβασιμότητας του δήμου έχει ημερομηνία Φεβρουάριος 2024.",
+  "url": "https://piraeus.gov.gr/wp-content/uploads/2024/09/sap-dimou-peiraia-paradoteo-p2.pdf",
+  "seen": "2026-12-29"
+ }
 }

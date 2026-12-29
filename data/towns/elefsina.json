@@ -123,5 +123,12 @@
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (στάδιο 2, σελίδα 44) βρίσκει ότι μόλις το 10% των πεζοδρομίων που κατέγραψε έχει επαρκές πλάτος, δηλαδή τουλάχιστον 1,5 μ. καθαρό.",
   "why": {"en": "The share above leaves out pedestrian streets.", "el": "Το ποσοστό πιο πάνω δεν μετρά τους πεζόδρομους."},
   "url": "https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf#page=45"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The mayor announced that the accessibility plan was complete, by an article of 9 May 2023.",
+  "el": "Ο δήμαρχος ανακοίνωσε ότι ολοκληρώθηκε το Σχέδιο Αστικής Προσβασιμότητας, σύμφωνα με άρθρο της 9ης Μαΐου 2023.",
+  "url": "https://kede.gr/oloklirothike-to-s-a-p-tou-dimou-elefsinas/",
+  "seen": "2026-12-29"
  }
 }

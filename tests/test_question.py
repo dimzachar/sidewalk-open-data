@@ -28,8 +28,28 @@ FOUND = sorted({*FINDINGS} - {*LISTS, *PROMISED})      # the whole question is a
 UNMEASURED = sorted(t for t, m in TOWNS.items() if not {'walk', 'obstacles'} & {*m['views']} and t not in {*LISTS, *PROMISED, *FOUND})      # no width of a sidewalk
 PLANS = {t: x['access_plan'] for t, x in town_files.files(ROOT / 'data').items() if 'access_plan' in x}
 
-def test_only_towns_with_a_list_a_promise_a_finding_or_no_widths_have_a_question():      # and Piraeus, below
-    assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED, *FOUND, *UNMEASURED, 'piraeus'})
+ONLY = sorted({*PLANS} - {*LISTS, *PROMISED, *FOUND, *UNMEASURED, 'piraeus'})      # sidewalk widths, and nothing else to ask about than the accessibility plan
+def line(town, lang):
+    """The one line about the municipality's accessibility plan: what is known, and then what was built since, or whether it was approved."""
+    return f"{PLANS[town][lang]} {TEXT['question.text.measure.works_read' if PLANS[town]['approved'] else 'question.text.measure.approved'][lang]}"
+
+def test_only_towns_with_a_list_a_promise_a_finding_no_widths_or_a_known_plan_have_a_question():      # and Piraeus, below
+    assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED, *FOUND, *UNMEASURED, *ONLY, 'piraeus'})
+
+@pytest.mark.parametrize('town', sorted({*PLANS} - {*UNMEASURED, *ONLY}))
+def test_the_question_has_one_line_about_the_accessibility_plan_in_place_of_the_unknown_streets(town):
+    for lang, parts in read(f'{town}-question.json').items():
+        ask, sources = parts[-3], parts[-2]; last = ask.split('\n')[-1]; assert last == f"{ask.count(chr(10))}. {line(town, lang)}" and '\n\n'.join(parts).count(PLANS[town][lang]) == 1
+        assert PLANS[town]['url'] in sources and sources.count(PLANS[town]['url']) == 1 and all(TEXT[f'question.text.{k}'][lang] not in ask for k in ('unread', 'left_rest')) and len(ask.split('\n')) <= 6
+
+@pytest.mark.parametrize('town', ONLY)
+def test_a_town_with_nothing_but_a_known_plan_is_asked_about_that_and_no_figure_of_the_map_is_given(town):
+    for lang, parts in read(f'{town}-question.json').items():
+        T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; plan = PLANS[town]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and known.split('\n') == [T('measure.law'), plan[lang]]
+        assert ask.split('\n') == [T('ask'), f"1. {T('measure.works' if plan['approved'] else 'measure.approved')}", f"2. {T('measure.next')}"] and sources.endswith(plan['url'])
+        assert not re.search(r'\{\w+\}|None|\.\.|\d+ ?%|[\d.,]+ (m|μ)\b', '\n'.join([subject, known, ask, sign]))
+
+def test_lamia_asks_about_its_plan_already(): assert 'lamia' not in PLANS and 'με ποια απόφαση' in read('lamia-question.json')['el'][-3]
 
 @pytest.mark.parametrize('town', UNMEASURED)
 def test_a_town_without_widths_is_asked_about_measuring_and_nothing_is_claimed(town):
@@ -50,7 +70,7 @@ def test_a_town_is_asked_for_recorded_data_only_where_the_municipality_says_that
         for lang, parts in read(f'{town}-question.json').items(): assert 'Π1' in parts[2] and x[lang] in parts[1], (town, lang)
 
 def test_what_is_known_of_an_accessibility_plan_is_dated_and_has_an_address():
-    assert {*PLANS} <= {*UNMEASURED, *FOUND}      # Mykonos: its question is about what the plan itself finds, and its letters say when the plan was approved
+    assert {*PLANS} <= {*TOWNS}
     for town, x in PLANS.items():
         assert {*x} - {'online', 'recorded'} == {'approved', 'en', 'el', 'url', 'seen'} and ('online' not in x or x['approved']) and x['url'].startswith('http') and re.fullmatch(r'\d{4}-\d\d-\d\d', x['seen']), town
         assert ('approved the accessibility plan' in x['en']) == x['approved'] == ('Προσβασιμότητας το ενέκρινε' in x['el']), town
@@ -60,9 +80,9 @@ def test_what_is_known_of_an_accessibility_plan_is_dated_and_has_an_address():
 def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_and_nothing_of_the_map(town):
     own, about = FINDINGS[town], json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['finding_about']; year, month = about['published'].split('-')
     for lang, parts in read(f'{town}-question.json').items():
-        subject, found, ask, source, sign = parts; T = lambda key: TEXT[f'question.text.{key}'][lang]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and source.endswith(own['url'])
+        subject, found, ask, source, sign = parts; T = lambda key: TEXT[f'question.text.{key}'][lang]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and source.split('\n')[0].endswith(own['url'])
         first, *dated = found.split('\n'); assert first == own[lang] and year in found and (len(dated) == 1 and dated[0].endswith(f' {year}.') if about['published_from'] == 'file' else not dated)
-        own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {T('finding.since')}", f'2. {plan}', f"3. {T('finding.others')}"]
+        own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {T('finding.since')}", f'2. {plan}', f"3. {T('finding.others')}", *([f'4. {line(town, lang)}'] if town in PLANS else [])]
         assert all(w in plan for w in {'en': ('by when', 'with what money'), 'el': ('έως πότε', 'με ποια χρήματα')}[lang]) and not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|/worst/', '\n'.join(parts))
         assert not own.get('why') or own['why'][lang] not in found      # it speaks of the share of the map, which is not here
 
@@ -77,7 +97,7 @@ def test_the_question_of_piraeus_counts_the_rows_of_the_plans_table():
         for k, v in values.items(): said = said.replace(f'{{{k}}}', str(v))
         assert found.split('\n')[1] == said and {'en': 'Only chosen routes', 'el': 'μόνο επιλεγμένες διαδρομές'}[lang] in found
         n = [tuple(map(int, re.findall(r'\d+', x.split(':')[1]))) for x in listed.split('\n')[1:]]; best = by.most_common(); assert len(n) >= 5 and n == [(c, every[s]) for s, c in sorted(best, key=lambda x: (-x[1], x[0]))[:len(n)]] and best[len(n)][1] < n[-1][0]
-        order = [ask.index(T(k)) for k in ('left_since', 'left_clear', 'left_plan', 'left_rest')]; assert order == sorted(order) and 'piraeus.gov.gr' in sources and not re.search(r'\{\w+\}|None|\.\.|€|«', '\n'.join(parts))      # no words of the plan
+        order = [ask.index(T(k)) for k in ('left_since', 'left_clear', 'left_plan')]; assert order == sorted(order) and 'piraeus.gov.gr' in sources and not re.search(r'\{\w+\}|None|\.\.|€|«', '\n'.join(parts))      # no words of the plan
 
 @pytest.mark.parametrize('town, wrong', [('ilioupoli', 'ανεπαρκές'), ('elliniko-argyroupoli', 'ανεπαρκές')])
 def test_a_plan_that_finds_obstacles_is_asked_about_them_and_not_about_narrow_sidewalks(town, wrong): assert wrong not in read(f'{town}-question.json')['el'][2] and re.search('εμπόδια|εμποδίζουν', read(f'{town}-question.json')['el'][2])
@@ -106,7 +126,7 @@ def test_a_visitor_copies_it_from_the_fold_of_the_report(visit, locale):
 def test_it_follows_the_town_and_the_language(visit):
     page = opened(visit, town='rafina'); page.locator('#sum-ask textarea').wait_for(); page.click('#lang'); page.wait_for_function("document.querySelector('#sum-ask textarea') && !document.querySelector('#sum-ask details')")
     choose(page, 'chalandri'); page.wait_for_function("document.getElementById('town').dataset.town === 'chalandri'"); page.wait_for_load_state('networkidle')
-    assert page.locator('#sum-ask').inner_html() == '' and not page.problems
+    page.wait_for_function("t => document.querySelector('#sum-ask textarea')?.value.startsWith(t)", arg=read('chalandri-question.json')['el'][0]); assert not page.problems
 
 @pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('elliniko-argyroupoli', 'el-GR'), ('piraeus', 'el-GR'), ('piraeus', 'en-GB'), ('heraklion', 'en-GB'), ('corfu', 'el-GR'), ('volos', 'el-GR'), ('chalandri', 'en-GB')])
 def test_the_report_prints_the_same_text(visit, town, locale):
