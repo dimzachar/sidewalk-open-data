@@ -74,13 +74,13 @@ def about_finding(texts, town, t):
                      '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate(('finding.since', plan, 'finding.others'), 1))]), W('own_source', url=own['url']), W('sign')]
     return out
 
-DEADLINE = 'https://www.dimotikiagoratislakonias.gr/dimoi/59559-paratasi-gia-ta-sxedia-astikis-prosvasimotitas-eos-31-12'      # the five extensions, each with its issue of the Government Gazette (docs/accessibility-plans.md)
+DEADLINE = 'https://prasinotameio.gr/paratasi-prothesmias-tis-drasis-schedia-astikis-prosvasimotitas-s-a-p-eos-31-dekemvriou-2025/'      # who says the date (docs/accessibility-plans.md)
 
 def about_measuring(texts, town, t):
     """{el, en} for a town whose sidewalks no source here gives a width for. It claims nothing about them: it asks whether they were measured, about the accessibility plan that law 4819/2021 asks for, and what is planned.
     access_plan in data/towns/<town>.json is what is known of that plan. The question then does not ask whether there is one: it asks whether it was approved, or, where that is known too, what was done since. {} for a town with sidewalk widths."""
     if {'walk', 'obstacles'} & {*t['map']['views']}: return {}
-    known, out = t.get('access_plan'), {}; plan = 'measure.plan' if not known else 'measure.works' if known['approved'] else 'measure.approved'
+    known, out = t.get('access_plan'), {}; plan = 'measure.plan' if not known else ('measure.works_read' if known.get('online') else 'measure.works') if known['approved'] else 'measure.approved'
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.none', url=SITE), W('measure.law'), *([known[lang]] if known else [])]),
