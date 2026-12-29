@@ -105,7 +105,7 @@
   "ask-town.ask_clear": {"en": "First, please free the points where too little room is left for a wheelchair although the sidewalk itself is wide enough, and tell me when.", "el": "Παρακαλώ να ελευθερώσετε πρώτα τα σημεία όπου δεν μένει αρκετός χώρος για αμαξίδιο, ενώ το ίδιο το πεζοδρόμιο έχει αρκετό πλάτος, και να με ενημερώσετε πότε."},
   "ask-town.ask_loose": {"en": "First, please clear from the wide sidewalks what can be moved ({kinds}), and tell me when.", "el": "Παρακαλώ να απομακρύνετε πρώτα από τα φαρδιά πεζοδρόμια όσα μετακινούνται ({kinds}) και να με ενημερώσετε πότε."},
   "ask-town.loose": {"en": "On {n} of these metres the sidewalk is over 2 m wide on average and some of what is in the way can be moved.", "el": "Σε {n} από αυτά τα μέτρα το πεζοδρόμιο έχει μέσο πλάτος πάνω από 2 μ. και κάποια εμπόδια μετακινούνται."},
-  "ask-town.loose_most_at": {"en": "mostly", "el": "κυρίως"},
+  "ask-town.loose_most_at": {"en": "especially", "el": "ιδίως"},
  "ask-town.ask_loose_at": {"en": "First, please clear from the wide sidewalks what can be moved ({kinds}), {at}, and tell me when.", "el": "Παρακαλώ να απομακρύνετε πρώτα από τα φαρδιά πεζοδρόμια όσα μετακινούνται ({kinds}), {at}, και να με ενημερώσετε πότε."},
  "ask-town.loose_short": {"en": "On {n} of these metres things can be moved and the sidewalk is over 2 m wide on average.", "el": "Σε {n} από αυτά τα μέτρα κάποια εμπόδια μετακινούνται και το μέσο πλάτος του πεζοδρομίου είναι πάνω από 2 μ."},
  "ask-town.loose_most": {"en": "The {n} parts with the most:", "el": "Τα {n} τμήματα με τα περισσότερα:"},
