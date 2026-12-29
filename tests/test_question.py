@@ -13,6 +13,7 @@ ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
 TOWNS = town_files.towns(ROOT / 'data')
 LISTS = sorted(f.stem for f in (SITE / 'worst').iterdir())
+TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 read = lambda path: json.loads((SITE / path).read_text(encoding='utf8'))
 
 def opened(visit, *size, **more):
@@ -50,7 +51,8 @@ def test_it_follows_the_town_and_the_language(visit):
 
 @pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB')])
 def test_the_report_prints_the_same_text(visit, town, locale):
-    page = ready(visit(town=town, locale=locale)); report(page); want = read(f"{town.split('-')[0]}-question.json").get(locale[:2])
+    page = ready(visit(town=town, locale=locale)); sheets = [flat(p.get_text()) for p in report(page)]; want = read(f"{town.split('-')[0]}-question.json").get(locale[:2])
+    if want: assert any(flat(TEXT['council.question'][locale[:2]]) in p and flat(want[0]) in p for p in sheets)      # the heading is not left behind at the foot of a page
     if want: assert [flat(p) for p in section(page, 'question').locator('.un p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != len(want) - 2]      # the report has the sources at its end
     else: assert section(page, 'question').count() == 0
     assert not page.problems
