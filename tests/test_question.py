@@ -33,20 +33,26 @@ def test_only_towns_with_a_list_a_promise_a_finding_or_no_widths_have_a_question
 
 @pytest.mark.parametrize('town', UNMEASURED)
 def test_a_town_without_widths_is_asked_about_measuring_and_nothing_is_claimed(town):
-    plan = PLANS.get(town)
+    plan = PLANS.get(town); held = (plan or {}).get('recorded')
     for lang, parts in read(f'{town}-question.json').items():
         T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign')
-        assert known.split('\n') == [T('measure.none').replace('{url}', ADDRESS), T('measure.law'), *([plan[lang]] if plan else [])]
+        assert known.split('\n') == [T('measure.none').replace('{url}', ADDRESS), T('measure.law'), *([plan[lang]] if plan else []), *([held[lang]] if held else [])]
         second = 'measure.plan' if not plan else ('measure.works_read' if plan.get('online') else 'measure.works') if plan['approved'] else 'measure.approved'      # nobody asks whether there is a plan that is known, nor whether an approved one was approved
-        assert ask.split('\n') == [T('ask'), f"1. {T('measure.data')}", f'2. {T(second)}', f"3. {T('measure.next')}"]
-        assert '5553/2021' in sources and (not plan or sources.endswith(plan['url'])); whole = '\n'.join([subject, known, ask, sign]); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|\d+ ?%|[\d.,]+ (m|μ)\b', whole)
+        assert ask.split('\n') == [T('ask'), f"1. {T('measure.recorded' if held else 'measure.data')}", f'2. {T(second)}', f"3. {T('measure.next')}"]
+        assert '5553/2021' in sources and (not plan or plan['url'] in sources and sources.endswith((held or plan)['url'])); whole = '\n'.join([subject, known, ask, sign]); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|\d+ ?%|[\d.,]+ (m|μ)\b', whole)
         assert '5122' not in whole + sources and ('Πράσινο Ταμείο' if lang == 'el' else 'Green Fund') in known      # no official text with the last deadline could be opened, so the question names who says it
         assert not re.search(r'\blate\b|overdue|missed|εκπρόθεσμ|καθυστ', whole)      # no source says so of any town
+
+def test_a_town_is_asked_for_recorded_data_only_where_the_municipality_says_that_it_has_them():
+    held = {t: x['recorded'] for t, x in PLANS.items() if 'recorded' in x}; assert {'xanthi', 'kilkis'} <= {*held}
+    for town, x in held.items():
+        assert {*x} == {'en', 'el', 'url'} and x['url'].startswith('http') and x['en'].startswith('The municipality’s') and 'του δήμου' in x['el'], town
+        for lang, parts in read(f'{town}-question.json').items(): assert 'Π1' in parts[2] and x[lang] in parts[1], (town, lang)
 
 def test_what_is_known_of_an_accessibility_plan_is_dated_and_has_an_address():
     assert {*PLANS} <= {*UNMEASURED}
     for town, x in PLANS.items():
-        assert {*x} - {'online'} == {'approved', 'en', 'el', 'url', 'seen'} and ('online' not in x or x['approved']) and x['url'].startswith('http') and re.fullmatch(r'\d{4}-\d\d-\d\d', x['seen']), town
+        assert {*x} - {'online', 'recorded'} == {'approved', 'en', 'el', 'url', 'seen'} and ('online' not in x or x['approved']) and x['url'].startswith('http') and re.fullmatch(r'\d{4}-\d\d-\d\d', x['seen']), town
         assert ('approved the accessibility plan' in x['en']) == x['approved'] == ('Προσβασιμότητας το ενέκρινε' in x['el']), town
         assert set(re.findall(r'\d+', x['en'])) == set(re.findall(r'\d+', x['el'])), town
 
