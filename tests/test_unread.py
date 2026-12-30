@@ -21,7 +21,7 @@ def opened(page, town):
     choose(page, town); page.wait_for_function("t => document.getElementById('town').dataset.town === t", arg=town); ready(page)
     page.click('#find-unread summary'); page.wait_for_selector('#find-unread p'); return page
 
-@pytest.mark.parametrize('town, district', [('athens', '1'), ('thessaloniki', None), ('rafina', None), ('chalandri', None), ('chaidari', None)])
+@pytest.mark.parametrize('town, district', [('athens', '1'), ('thessaloniki', None), ('rafina', None), ('chalandri', None)])
 def test_the_list_is_what_the_data_gives(visit, town, district):
     want = unread(town, district); assert want
     page = opened(ready(visit()), town); box = page.locator('#find-unread')
@@ -31,9 +31,10 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
     assert len(shown) == min(60, len(want)) and all(abs(m - want[n]) <= .51 for n, m in shown) and [m for _, m in shown] == sorted((m for _, m in shown), reverse=True)
     assert page.locator('path.find-band').count() > 0 and not page.problems
 
-def test_a_town_without_such_a_street_shows_no_list(visit):
-    """Karamanli in Agios Nikolaos was here only while the sidewalk of one carriageway was drawn in the middle of the road."""
-    assert unread('agios-nikolaos') == {}; page = ready(visit(town='agios-nikolaos')); assert page.locator('#find-ends').is_visible()
+@pytest.mark.parametrize('town', ['agios-nikolaos', 'chaidari'])
+def test_a_town_without_such_a_street_shows_no_list(visit, town):
+    """Karamanli in Agios Nikolaos was here only while the sidewalk of one carriageway was drawn in the middle of the road, and Chaidari's streets while a single line was given to one side."""
+    assert unread(town) == {}; page = ready(visit(town=town)); assert page.locator('#find-ends').is_visible()
     page.locator('#find-unread').wait_for(state='hidden'); assert page.locator('#find-unread .n').text_content() == '' and not page.problems
 
 @pytest.mark.parametrize('town, says', [('thessaloniki', 'never says that a sidewalk is missing'), ('athens', 'does not mean that there is no sidewalk')])

@@ -40,7 +40,7 @@ def test_what_could_not_be_read_is_unknown():
         known = any(p[k] for k in WALKS) or p['survey_pedestrian_street']
         assert (p['best_evidence'], p['confidence'], bool(p['survey_date'])) == (('survey', 'medium', True) if known else ('unknown', None, False)), p['id']
         assert not (p['survey_pedestrian_street'] and any(p[k] for k in WALKS)), p['id']
-    assert 12000 < sum(v for k, v in metres().items() if k) < 16000
+    assert 10000 < sum(v for k, v in metres().items() if k) < 16000
 
 def test_known_streets_have_their_class():
     """Read by eye on the map. The plan names the two pedestrian streets on page 20."""
@@ -57,10 +57,21 @@ def test_colours_that_mix_are_told_apart():
     truth = [(pick.choice(list(classes)), pick.choice(list(classes))) for _ in lines]
     rgb = read_sides.redraw(ground, classes, A, lines, truth, 1.8, 8.7, stored, [pick.uniform(-3, 3) for _ in lines])
     assert all(read_sides.lined(rgb, list(classes.values()), A, l) for l in lines)
-    got, _ = read_sides.compare(rgb, classes, A, lines, 1.8, 8.7, 9, stored)
+    got, *_ = read_sides.compare(rgb, classes, A, lines, 1.8, 8.7, 9, stored)
     pairs = [(a, b) for t, g in zip(truth, got) for a, b in zip(t, g) if b]
     assert len(pairs) > 1.4 * len(lines) and sum(a == b for a, b in pairs) > .94 * len(pairs)
     assert not read_sides.lined(ground, list(classes.values()), A, lines[0])
+
+def test_a_single_line_between_the_two_sides_is_seldom_put_on_the_wrong_one():
+    """The picture can be 3 m out of place, so a line on the left and one on the right look much the same. A side counts only when the mirrored drawing is clearly worse,
+    and a street without an answer still counts as one that shows a line."""
+    classes = {'<1.0': (250, 0, 68), '1.0-1.5': (255, 118, 0), '1.6-2.0': (116, 230, 0)}; pick = random.Random(5); names = list(classes)
+    ground = np.full((160, 160, 3), 232, np.uint8); A = np.array([[5, 0], [0, 5], [0, 800]]); stored = dict(quality=90, subsampling=2)
+    lines = [LineString([(x, y), (x + 55, y + pick.randint(-20, 20))]) for x in range(60, 700, 80) for y in range(60, 760, 60)]
+    truth = [(names[n % 3], None) if n % 2 else (None, names[n % 3]) for n in range(len(lines))]
+    rgb = read_sides.redraw(ground, classes, A, lines, truth, 1.8, 8.7, stored, [pick.uniform(-3, 3) for _ in lines])
+    got, _, shows = read_sides.compare(rgb, classes, A, lines, 1.8, 8.7, 9, stored)
+    assert sum(any(a and not b for a, b in zip(g, t)) for g, t in zip(got, truth)) < .2 * len(lines) and sum(shows) > .9 * len(lines)      # a third without the rule
 
 def test_a_visitor_opens_the_town(visit):
     page = ready(visit()); choose(page, 'chaidari'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Chaidari')"); ready(page)
