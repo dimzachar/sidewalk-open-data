@@ -13,7 +13,7 @@ const sources = (plan, T, esc) => `<p class="s">${T('city-check.source', { page:
 export default {
   async town(box, app) {
     stop();
-    const { map, marks, thick, get, T, num, esc } = app, { plan, all, sides } = await get('athens-check.json'); if (!box.isConnected) return;
+    const { map, marks, thick, get, T, num, esc, town, TOWNS } = app, { plan, all, sides } = await get(`${TOWNS[town].file}-check.json`); if (!box.isConnected) return;
     const of = k => sides.filter(s => (s.free || 'unsaid') === k), kinds = Object.keys(LOOK).filter(k => of(k).length);
     box.innerHTML = `<div class="un">${T('city-check.draft')}</div><p style="margin-top:10px">${T('city-check.intro', { all: num(all), n: num(sides.length) })}</p>`
       + `<div class="keys">${kinds.map(k => `<div class="k" data-free="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${LOOK[k][1]}px"></i><b>${T(`city-check.key.${k}`)}</b><b>${num(of(k).length)}</b></div>`).join('')}</div>`
@@ -27,8 +27,8 @@ export default {
     stop = end; under.filter = 'grayscale(1) opacity(.3)'; dye(); map.on('zoomend', dye); dark.addEventListener('change', dye); marks.on('remove', end);
   },
 
-  async street(box, { street: p, get, T, num, esc }) {
-    const { plan, sides } = await get('athens-check.json'), by = new Map(sides.map(s => [s.row, s])), rows = d => (p[`city_check_${d}`] || '').split(';').filter(Boolean).map(n => by.get(+n));
+  async street(box, { street: p, get, T, num, esc, town, TOWNS }) {
+    const { plan, sides } = await get(`${TOWNS[town].file}-check.json`), by = new Map(sides.map(s => [s.row, s])), rows = d => (p[`city_check_${d}`] || '').split(';').filter(Boolean).map(n => by.get(+n));
     const line = (key, what) => (what ? `<dt>${T(`city-check.${key}`)}</dt><dd>${what}</dd>` : ''), word = (k, v) => v && T(`city-check.${k}.${v}`), greek = s => `<span lang="el">${esc(s)}</span>`;
     const count = (k, a, b) => (a || b ? [a && T('city-check.fine', { n: num(a) }), b && T('city-check.bad', { n: num(b) })].filter(Boolean).join(', ') : '');
     const row = s => `<p class="s" style="margin:8px 0 0">${T('city-check.part', { part: greek(s.part) })}</p><dl style="margin-top:4px">${line('free', word('free', s.free))}${line('walk', word('walk', s.walk))}${line('floor', word('floor', s.floor))}${line('guide', word('guide', s.guide))}${line('high', s.high === 'yes' ? '' : word('high', s.high))}`
