@@ -135,9 +135,11 @@ def tight(s):
     """Whether today's sidewalk is missing or at most LIMIT metres wide on a side. The link of such a row ends in "here": the map then has "I can't pass here" on top of the card (site/share.js)."""
     return not s['on_foot'] and any(w['part'] == 'sidewalk' and w['state'] != 'planned' and (w['figure'] == 'none' or w['max_m'] is not None and w['max_m'] <= LIMIT) for w in s['widths'])
 
-def beside(T, street):
-    """Where a part without a name is that meets no street with one: what the map says of the whole street."""
-    text = nameless.where(street['spot'], street['block'], T.lang, T.name); return text[0].upper() + text[1:]
+def beside(T, street, run, ends):
+    """Where a part without a name is: what the map says of the whole street, and which end this part is at when it is only a piece of a street between two others."""
+    at = street['block']['at']; text = nameless.where(street['spot'], street['block'], T.lang, T.name); text = text[0].upper() + text[1:]
+    mine = [n for n in dict.fromkeys(ends) if n in at]
+    return f"{text}. {T('one_end', a=T.name(mine[0]))}" if len(at) == 2 and len(mine) == 1 and {s['id'] for s in run} < set(street['block']['ids']) else text
 
 def table(T, town, name, rows, columns, id, district, names_apart, start=1):
     """A street: its heading and its table."""
@@ -148,7 +150,7 @@ def table(T, town, name, rows, columns, id, district, names_apart, start=1):
     for n, r in enumerate(rows, start):
         a, b = r['ends']; s = r['run'][len(r['run']) // 2]
         a, b = (a, b) if a else (b, a)
-        where = T('from_to', a=T.name(a), b=T.name(b)) if b and a != b else T('one_end', a=T.name(a)) if a else beside(T, s['nameless']) if 'nameless' in s else T('nth', n=n)
+        where = beside(T, s['nameless'], r['run'], r['ends']) if 'nameless' in s else T('from_to', a=T.name(a), b=T.name(b)) if b and a != b else T('one_end', a=T.name(a)) if a else T('nth', n=n)
         seen[where] += 1
         if seen[where] > 1: where += f', {seen[where]}'
         lat, lon = r['at']; part = f'-{district[s["id"]]}' if district else ''
