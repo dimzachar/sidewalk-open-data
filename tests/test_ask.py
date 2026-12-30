@@ -48,9 +48,10 @@ def test_every_stretch_without_a_name_has_the_words_of_the_map():
     for town in INDEX['unnamed']:
         numbers, *words = read(f'ask/unnamed/{town}.json'); found = read(f'cant-pass/unnamed/{town}.json')
         assert set(numbers) == {i for b in found.values() for i in b['ids']}
+        rows = {spot: {'id': b['ids'][0], 'street_name': None} for spot, b in found.items()}; nameless.tell(SITE, town, rows.values())
         for spot, b in found.items():
-            [n] = {numbers[i] for i in b['ids']}; rows = [{'id': b['ids'][0], 'street_name': None}]; nameless.tell(SITE, town, rows)
-            for l, there in zip(A.LANGS, words): assert there[n] in (rows[0]['nameless'][l], f"{rows[0]['nameless'][l]} ({spot.replace(',', ', ')})")
+            [n] = {numbers[i] for i in b['ids']}; said = rows[spot]['nameless']
+            for l, there in zip(A.LANGS, words): assert there[n] in (said[l], f"{said[l]} ({spot.replace(',', ', ')})")
         for there in words: assert len(set(there)) == len(there), town      # two streets never have the same words
 
 def test_only_a_town_whose_names_are_kept_apart_has_stretches_without_a_name_or_words():
