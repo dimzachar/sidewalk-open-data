@@ -11,9 +11,9 @@ const NearRamps = (() => {
   let pane;
 
   /** write(id, part) opens the card of a stretch, also of another district, with its letter to the municipality. */
-  function panel({ map, T, esc, spell, get, write }) {
+  function panel({ map, T, esc, spell, voiced, get, write }) {
     const load = file => (files[file] ||= get(`${file}-near-ramps.json`).then(d => (Object.assign(TEXT, d.text), d)).catch(e => { delete files[file]; throw e; }));
-    const loaded = {}, title = (o) => esc(o.name || T(SAID[o.kind].unnamed));
+    const loaded = {}, title = (o) => voiced(o.name || T(SAID[o.kind].unnamed));
     const osm = (id) => `<a href="https://www.openstreetmap.org/${esc(id)}">OpenStreetMap</a>`;
 
     function list(kind) {

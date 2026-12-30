@@ -16,6 +16,7 @@ from shapely import STRtree
 from shapely.geometry import LineString, Point
 import build_open_data, page_folds, town_files
 from address import SITE
+from latin import greek
 from page_folds import fold, folds, tabs
 from figures import figure, put
 
@@ -192,7 +193,7 @@ def content(texts, lang, towns, closed, day, read_on):
         page = {tuple(x['xy']): first['xy'] for first, all_of_them in together(t['listed']) for x in all_of_them}
         for x in t['listed']:
             s = x['stretch']; lon, lat = page[tuple(x['xy'])]
-            rows.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b>{esc(x["name"] or T("unnamed"))}</b><span>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p><p class="s"><a href="./stop#{n}/{lat:.5f},{lon:.5f}">{esc(T("ask"))}</a></p></li>')
+            rows.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b{greek(x["name"] or "", lang)}>{esc(x["name"] or T("unnamed"))}</b><span{greek(s["street_name"] or "", lang)}>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p><p class="s"><a href="./stop#{n}/{lat:.5f},{lon:.5f}">{esc(T("ask"))}</a></p></li>')
         lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="stops-{n}-{lang}" data-town="{n}"'))
     out.append(folds(*lists)); more = []
     more.append(fold(esc(T("read_title")), f'<ul class="notes"><li>{esc(T("lead"))}</li><li>{esc(T("unknown_all", unknown=sum(t["count"]["unknown"] for t in towns.values())))}</li>' + ''.join(f'<li>{esc(T("note." + k, reach=REACH, day=date(read_on)))}</li>' for k in ('osm', 'unknown', 'corner', 'clear', 'ramps')) + '</ul>'))
