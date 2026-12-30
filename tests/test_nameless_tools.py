@@ -45,7 +45,7 @@ def test_the_routes_work_without_the_list(visit):
 
 @pytest.mark.parametrize('l, locale', LANGS)
 def test_how_far_in_ten_minutes_says_where_it_starts(visit, l, locale):
-    all_ = rows('kos'); _, b = max(streets('kos', 'between'), key=lambda x: all_[x[1]['ids'][0]][2]['length_m']); page = visit(town='kos', locale=locale); reach(page); start(page, *middle(all_[b['ids'][0]][1]))
+    all_ = rows('rafina'); _, b = max(streets('rafina', 'between'), key=lambda x: all_[x[1]['ids'][0]][2]['length_m']); page = visit(town='rafina', locale=locale); reach(page); start(page, *middle(all_[b['ids'][0]][1]))
     assert f"({TEXT['who-fits.reach.unnamed_at'][l].replace('{where}', where(b, l))})" in says(page) and not page.problems
 
 @pytest.mark.parametrize('l, locale', LANGS)
