@@ -5,7 +5,7 @@ import { matching, option, shown as spotShown } from "./bad-streets.ts";
 import type { Metres } from "./geometry.ts";
 import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
 import { visitorOf } from "./limits.ts";
-import type { Feature, Marks, Ranking, Stretch, Town, Width } from "./open-data.ts";
+import type { Feature, Marks, Ranking, Stretch, Totals, Town, Width } from "./open-data.ts";
 import {
 	readAskIndex,
 	readBox,
@@ -41,6 +41,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - worst_streets and bad_streets_near_place count recorded widths of today only, never planned ones, and say the same as the pages they link to. Give their limits and links too. A street, place or town that they do not have is not known to be good.
 - own_finding, in list_towns with a town, is what the municipality's own plan says about its sidewalks. Cite the municipality for it, with the plan, page, date, address and what it counts. It is not a figure of this dataset, may differ from it, and is no comparison between towns. Where a town has none, that says nothing about its plan.
 - accessibility_plan, in list_towns, is how far the municipality's accessibility plan (Σχέδιο Αστικής Προσβασιμότητας) is by one source, with its address and the day it was seen. Say when that source is a news report. The plan may be further on since. nothing_found and unconfirmed are about the search: never say that a municipality has no plan, that a plan was not approved, or that it is late. approved does not mean that works were built.
+- lies_in names the municipality of a stretch that is in the file of the town next door. Speak of that municipality for it, not of the town, and leave it out of the town's totals, as list_towns and narrowest_streets do. A stretch without lies_in is the town's, also along the boundary. The totals of streets_in_area are of the area, whichever municipality a street lies in.
 - This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
 - Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so. "covers" there says which streets the town's widths are of. A total or a share from an answer is only of those, never of the whole town: say so with the figure.
@@ -82,15 +83,27 @@ const conditions = (key: string, town: Town) => ({
 	...(town.commercial_use === "no" ? { important: `${town.name.en}: non-commercial use only, and the source must be named.` } : null),
 });
 
-/** All that list_towns says of one town. */
+const figures = ({ stretches, length_km, known_km, widths, marks }: Totals) => ({
+	stretches,
+	length_km,
+	known_km,
+	widths: widths.map(({ part, state, kind, stretches: n }) => `${state} ${part}, ${kind}: ${n} stretches`),
+	...(marks ? { marks } : null),
+});
+
+/** All that list_towns says of one town. Its totals are of the streets that lie in its municipality. */
 const detailed = (key: string, town: Town) => ({
 	...conditions(key, town),
 	bounds: town.bounds,
-	stretches: town.stretches,
-	length_km: town.length_km,
-	known_km: town.known_km,
-	widths: town.widths.map(({ part, state, kind, stretches }) => `${state} ${part}, ${kind}: ${stretches} stretches`),
-	...(town.marks ? { marks: town.marks } : null),
+	...figures(town.without_next_municipality ?? town),
+	...(town.next_municipality
+		? {
+				in_the_next_municipality: {
+					note: "These stretches are in the town's file and lie in another municipality. The totals here leave them out, as the site does. ramps_and_crossings counts the whole file.",
+					where: town.next_municipality,
+				},
+			}
+		: null),
 	...(town.features ? { ramps_and_crossings: town.features } : null),
 	...(town.own_finding ? { own_finding: town.own_finding } : null),
 	accessibility_plan: town.accessibility_plan,
@@ -783,7 +796,7 @@ function model(zero: { lat: number; lon: number }) {
 		return {
 			id: stretch.id,
 			town: stretch.town,
-			...filled({ street_name: stretch.street_name, road_class: stretch.road_class, on_foot: stretch.on_foot }),
+			...filled({ street_name: stretch.street_name, road_class: stretch.road_class, on_foot: stretch.on_foot, lies_in: stretch.lies_in }),
 			line,
 			recorded: {
 				road: stretch.road,

@@ -22,7 +22,7 @@ def test_every_row_follows_from_the_stretches_of_its_street(town):
     for l in LISTS[town]:
         sides = 2 if l['part'] == 'sidewalk' else 1
         for r in l['streets']:
-            here = [stretches[i] for i in street_of[r['id']] if not stretches[i]['on_foot']]
+            here = [stretches[i] for i in street_of[r['id']] if not stretches[i]['on_foot'] and 'lies_in' not in stretches[i]]      # those in the next municipality are not the town's
             assert r['street_name'] == stretches[r['id']]['street_name']       # null where the terms keep the names apart
             read_m, missing, narrower, as_narrow, unread = [], [], [], [], []
             for s in here:
