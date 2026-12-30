@@ -43,6 +43,18 @@ def test_the_places_of_a_town_without_sidewalk_widths_are_for_the_search_alone(t
 def test_a_place_is_found_however_it_is_typed(visit, text, place, town):
     page = ready(visit(town='')); assert typed(page, text)[0] == [place, town] and not page.problems
 
+@pytest.mark.parametrize('text, place, town', [
+    ('2ο ΓΕΛ Χανίων', '2 γενικό λύκειο Χανίων', 'chania'), ('2ο Γ.Ε.Λ. Χανιά', '2 γενικό λύκειο Χανίων', 'chania'), ('2o gel xanion', '2 γενικό λύκειο Χανίων', 'chania'), ('1ο ΓΕΛ Λάρισα', '1ο Λύκειο Λάρισας', 'larissa'),
+    ('5ο ΔΣ Χανίων', '5ο Δημοτικό Σχολείο', 'chania'), ('25ο δημ. σχ. Λάρισας', '25ο Δημοτικό', 'larissa'), ('17ο δημοτικό Λαμίας', '1ο & 17ο Δημοτικά Σχολεία', 'lamia'), ('πέμπτο δημοτικό Χανίων', '5ο Δημοτικό Σχολείο', 'chania'),
+    ('1ο Επαγγελματικό Λύκειο Βόλου', '1o ΕΠΑΛ Βόλου', 'volos'), ('1ο ΕΠΑ.Λ. Πάτρας', '1o Επαγγελματικό Λύκειο Πάτρας', 'patras'), ('6th high school Chania', '6ο Γυμνάσιο Χανίων', 'chania'), ('ΓΝ Λάρισας', 'Γενικό Νοσοκομείο Λάρισας', 'larissa'),
+    ('Ερυθρός Σταυρός Αθήνα', 'Γενικό Νομαρχιακό Νοσοκομείο Αθηνών Κοργιαλένιο Μπενάκειο Ελληνικού Ερυθρού Σταυρού, Επείγοντα Ερρίκου Ντυνάν', 'athens')])
+def test_short_and_other_words_for_a_place_find_it(visit, text, place, town):
+    page = ready(visit(town='')); assert [place, town] in typed(page, text) and not page.problems
+
+def test_a_general_lyceum_is_not_a_vocational_one(visit):
+    page = ready(visit(town='')); got = typed(page, '1ο ΓΕΛ Βόλου'); assert got and ['1o ΕΠΑΛ Βόλου', 'volos'] not in got
+    assert look(page, 'Κυ') and typed(page, 'constructor') == [] and not page.problems      # a word that every object of JavaScript has
+
 def test_a_number_must_be_the_same(visit):
     page = ready(visit(town='')); got = typed(page, '7 δημοτικό')
     assert got and all('7' in ''.join(c if c.isdigit() else ' ' for c in name).split() for name, _ in got)

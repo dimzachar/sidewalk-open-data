@@ -10,9 +10,14 @@ const Find = (() => {
 
   // Words that say what kind of place is meant. The names are Greek, so the English ones are looked for in Greek
   const ENGLISH = { hospital: 'νοσοκομειο', school: 'σχολειο', primary: 'δημοτικο', elementary: 'δημοτικο', kindergarten: 'νηπιαγωγειο', nursery: 'παιδικοσ', gymnasium: 'γυμνασιο', lyceum: 'λυκειο', health: 'υγειασ', center: 'κεντρο', centre: 'κεντρο' };
+  const EITHER = { high: ['γυμνασιο', 'λυκειο'], secondary: ['γυμνασιο', 'λυκειο'] }; // "7th high school"
+  // The same words written in another way, in what is typed and in the names: short, in the plural of "1ο & 17ο Δημοτικά Σχολεία", and numbers as words
+  const GENERAL = 'γενικο λυκειο', TRADE = 'επαγγελματικο λυκειο';
+  const SAME = new Map(Object.entries({ ...ENGLISH, γελ: GENERAL, gel: GENERAL, επαλ: TRADE, epal: TRADE, δσ: 'δημοτικο σχολειο', γν: 'γενικο νοσοκομειο', κυ: 'κεντρο υγειασ', red: 'ερυθροσ', cross: 'σταυροσ',
+    δημοτικα: 'δημοτικο', σχολεια: 'σχολειο', νηπιαγωγεια: 'νηπιαγωγειο', γυμνασια: 'γυμνασιο', λυκεια: 'λυκειο', πρωτο: '1ο', δευτερο: '2ο', τριτο: '3ο', τεταρτο: '4ο', πεμπτο: '5ο', εκτο: '6ο', εβδομο: '7ο', ογδοο: '8ο', ενατο: '9ο', δεκατο: '10ο' }));
   const KIND_WORDS = [...Object.values(ENGLISH), 'κλινικη', 'clinic', 'σταθμοσ'];
   const LOOSE = { school: ['σχολειο'], health: ['νοσοκομειο', 'κλινικη', 'clinic'] }; // may be typed where the name does not have them
-  const PLACES = 10;
+  const PLACES = 10, WHOLE = 6; // letters: from WHOLE on, one of several words may have another ending, as in Ερυθρός Σταυρός for the hospital of the Ερυθρού Σταυρού
 
   const HOUSE = /^\d{1,5}[a-zα-ω]?$/; // a house number such as 5 or 12α, or a postcode
 
@@ -46,11 +51,15 @@ const Find = (() => {
       const all = [...plain(s).matchAll(CUT)].map(([, w, dot]) => ({ w, dot })), own = all.filter(o => !EXTRA.has(o.w)), used = own.length ? own : all;
       return used.map(({ w, dot }, i) => !/\d/.test(w) && w.length <= LONGEST_CUT && (!!dot || (!!loose && i < used.length - 1 && w.length <= SHORT_FIRST)));
     };
+    /** The words of a school or health service, with SAME. "Γ.Ε.Λ." is one word there. */
+    const kindly = s => plain(s).split(/\s+/).flatMap(t => SAME.get(t.replace(/[^\p{L}]/gu, ''))?.split(' ') || words(t).flatMap(w => SAME.get(w)?.split(' ') || w));
+    /** The same for a name. A lyceum is a general one unless it says that it is a vocational one, and so is a hospital. */
+    const called = n => { const own = kindly(n); return !own.includes('γενικο') && !own.includes('επαγγελματικο') && (own.includes('λυκειο') || own.includes('νοσοκομειο')) ? [...own, 'γενικο'] : own; };
     const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km, also }, towns, by, around]) => {
       places = all; if (towns) absent = towns.names, reasons = towns;
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far, letter]) => ({ letter, place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
-        names: name.split(', ').map(n => words(plain(n)).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) })); // several names on the same grounds are one place
+        names: name.split(', ').map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) })); // several names on the same grounds are one place
       // a street with a second name is in the list once more, under that name and only in the town that uses it
       const second = also.map(([town, name, other]) => [name, names[name].flatMap((v, i, at) => (all[at[i - i % 2]][0] === town ? [v] : [])), other]);
       index = [...Object.entries(names), ...second].map(([name, at, other]) => {
@@ -134,15 +143,16 @@ const Find = (() => {
     /** The schools and health services with every typed word in one of their names, or in the name of their town. A number must be the same: 7 is not 74.
         kind says that a word such as "school" was typed, so that a place is meant and not a street. */
     function near(typed, here, titles) {
-      const q = words(plain(typed)).filter(w => !['of', 'the'].includes(w)).map(w => ENGLISH[w] || w), towns = {}, out = [];
-      const ways = q.map(w => ({ w, digits: w.match(DIGITS)?.[0], sounds: [...new Set([hear(w), hear(w.replace(/x/g, 'h'))])] })), kind = q.some(w => KIND_WORDS.some(k => hear(k) === hear(w)));
+      const q = kindly(typed).filter(w => !['of', 'the'].includes(w)), towns = {}, out = [];
+      const ways = q.map(w => ({ w, digits: w.match(DIGITS)?.[0], sounds: [...new Set([w, w.replace(/x/g, 'h'), ...(Object.hasOwn(EITHER, w) ? EITHER[w] : [])].map(hear))], ends: new Set(q.length < 2 || w.length < WHOLE ? [] : belongs(w).map(hear)) })), kind = q.some(w => KIND_WORDS.some(k => hear(k) === hear(w)));
       if (!ways.some(o => !o.digits)) return { places: [], more: 0, kind };
-      const has = ({ w, digits, sounds }, [p, s, number]) => (digits ? number === digits : p.startsWith(w) || sounds.some(x => s.startsWith(x)));
+      const has = ({ w, digits, sounds, ends }, [p, s, number]) => (digits ? number === digits : p.startsWith(w) || ends.has(s) || sounds.some(x => s.startsWith(x)));
+      const loose = (o, w) => w.length > 1 && LOOSE[o.kind].some(k => hear(k).startsWith(hear(w))); // also the "σχ." of "5ο δημ. σχ."
       for (const o of spots) {
         const town = towns[o.town] ||= titles(o.town).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]]);
         const fits = o.names.some(name => {
           const own = ways.filter(t => name.some(n => has(t, n)));
-          return own.some(t => !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (town.some(n => has(t, n)) || LOOSE[o.kind].some(k => hear(k) === hear(t.w)))));
+          return own.some(t => !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (town.some(n => has(t, n)) || loose(o, t.w))));
         });
         if (fits) out.push(o);
       }
