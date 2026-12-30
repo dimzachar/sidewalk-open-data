@@ -58,7 +58,7 @@ from PIL import Image, ImageDraw
 from shapely import make_valid
 from shapely.geometry import Point, Polygon
 from shapely.ops import nearest_points
-import build_stops as B, build_town_pictures as P, build_worst, in_the_way, kept_pictures, near_ramps, page_folds, town_files
+import build_stops as B, build_town_pictures as P, build_worst, in_the_way, kept_pictures, nameless, near_ramps, page_folds, town_files
 from address import SITE
 from for_engines import NOINDEX, head
 from page_folds import fold, folds
@@ -123,17 +123,18 @@ def town_schools(stretches, places, kind=SCHOOL):
         if not near or not len(streets.tree.query(ground, 'dwithin', REACH)): continue      # in the next town
         total = lambda *states: sum(m for _, state, _, m, _ in near if state in states); by = defaultdict(list)
         for x in near:
-            if x[1] in ('none', 'narrow'): by[x[0]['street_name']].append(x)
+            if x[1] in ('none', 'narrow'): by[nameless.key(x[0])].append(x)
         reach = defaultdict(set)      # the blocks whose crossings can lie inside, also those with less than LEAST m there or that only begin at its edge
         for i in streets.tree.query(ground, 'dwithin', NEAR + EDGE):
-            if not streets.s[i]['on_foot']: reach[streets.s[i]['street_name']].add(streets.s[i]['id'])
-        rows = [{'name': name, 'bad': sum(x[3] for x in on), 'none': sum(x[3] for x in on if x[1] == 'none'), 'widths': build_worst.said([[w for _, _, w in x[2]] for x in on]),
-                 'worst': max(on, key=lambda x: (x[1] == 'none', x[3]))[0], 'edges': [e for x in on for e in x[4]], 'all': [e for x in (near if name else on) if x[0]['street_name'] == name for e in x[4]], 'own': sorted(reach[name]) if name else [x[0]['id'] for x in on]} for name, on in by.items()]
+            if not streets.s[i]['on_foot']: reach[nameless.key(streets.s[i])].add(streets.s[i]['id'])
+        called = nameless.apart([x[0] for x in near])
+        rows = [{'name': called[name], 'key': name or '', 'bad': sum(x[3] for x in on), 'none': sum(x[3] for x in on if x[1] == 'none'), 'widths': build_worst.said([[w for _, _, w in x[2]] for x in on]),
+                 'worst': max(on, key=lambda x: (x[1] == 'none', x[3]))[0], 'edges': [e for x in on for e in x[4]], 'all': [e for x in (near if name else on) if nameless.key(x[0]) == name for e in x[4]], 'own': sorted(reach[name]) if name else [x[0]['id'] for x in on]} for name, on in by.items()]
         sides = defaultdict(list)
-        for x in near: sides[x[0]['street_name']] += x[4]
+        for x in near: sides[nameless.key(x[0])] += x[4]
         lines, outline = drawing(streets, ground, B.to_m(*school['xy']))
-        found.append({'name': school['name'], 'osm': school['osm'], 'xy': school['xy'], 'was': school.get('was', []), 'stop': stop.get(tuple(school['xy'])), 'metres': [total('none', 'narrow'), total('none'), total('fine'), total('unknown')], 'lines': lines, 'ground': outline, 'near': sides, 'by': stop[tuple(school['xy'])]['name'] if stop else next((s['street_name'] for s, *_ in near if s['street_name']), None),
-                      'streets': sorted(rows, key=lambda r: (not r['name'], -round(r['bad']), r['name'])), 'used': {(w['source'], (w.get('date') or '')[:4]) for x in near for _, _, w in x[2] if w}})
+        found.append({'name': school['name'], 'osm': school['osm'], 'xy': school['xy'], 'was': school.get('was', []), 'stop': stop.get(tuple(school['xy'])), 'metres': [total('none', 'narrow'), total('none'), total('fine'), total('unknown')], 'lines': lines, 'ground': outline, 'near': sides, 'called': called, 'by': next((n for n in [stop[tuple(school['xy'])]['name']] if isinstance(n, str)), None) if stop else next((s['street_name'] for s, *_ in near if s['street_name']), None),
+                      'streets': sorted(rows, key=lambda r: (not isinstance(r['name'], str), -round(r['bad']), r['key'])), 'used': {(w['source'], (w.get('date') or '')[:4]) for x in near for _, _, w in x[2] if w}})
     return {'limit': limit, 'places': sorted(found, key=lambda x: (x['name'] or '~', x['xy']))}
 
 # ---- the preview of a link
@@ -188,9 +189,13 @@ def one_page(job):
     except SystemExit as e: raise RuntimeError(e) from None      # else the pool waits for ever for a picture that has no room for its text
     with open(file, 'rb') as f: return hashlib.sha256(f.read()).hexdigest()[:8]
 
+def in_greek(name):
+    """A street as the data of a place gives it: its name, or where one without a name is (nameless.py)."""
+    return name['el'] if isinstance(name, dict) else name
+
 def at_stop(T, s, t):
     """What a bus stop itself has, as site/school.js says it."""
-    street, i = s['stop']; return T('at_stop', street=street or T('no_name'), widths=t['widths'][i]['el']).rstrip('.') + '.'
+    street, i = s['stop']; return T('at_stop', street=in_greek(street) or T('no_name'), widths=t['widths'][i]['el']).rstrip('.') + '.'
 
 def addresses(out, texts, towns, C, preview, kind):
     """The small page and the picture of every school with something to send. towns: {town: what its file says}"""
@@ -223,7 +228,7 @@ def own_pages(places):
     out, seen = [], set()
     for s in places:
         keys = {(s['name'], s.get('by')), tuple(s['at'])}
-        if not s['name'] or s['metres'][0] < METRES or sum(bool(r[0]) for r in s['streets']) < STREETS or keys & seen: continue
+        if not s['name'] or s['metres'][0] < METRES or sum(isinstance(r[0], str) for r in s['streets']) < STREETS or keys & seen: continue
         seen |= keys; out.append(s)
     return out
 
@@ -236,12 +241,12 @@ def found_pages(out, texts, towns, template, kind):
         os.makedirs(f'{out}/el/{kind.name}/{town}', exist_ok=True)
         for s in own_pages(t['places']):
             bad, none, fine, unknown = s['metres']; path = f"{kind.name}/{town}/{'-'.join(map(str, s['at']))}"; place = s.get('next', t['name'])['el']
-            title = T('page_title', school=T('near_street', school=s['name'], street=s['by']) if 'by' in s else s['name'], town=place); first = T('say').rstrip('.'); named = [r[0] for r in s['streets'] if r[0]]
+            title = T('page_title', school=T('near_street', school=s['name'], street=s['by']) if 'by' in s else s['name'], town=place); first = T('say').rstrip('.'); named = [r[0] for r in s['streets'] if isinstance(r[0], str)]
             about = f"{T('m', n=bad)} {first}: {', '.join(named[:3])}{' κ.ά.' if len(named) > 3 else '.'} {T('page_about', school=s['name'])}"; missing = (T('all_none') if none == bad else T('say_none', none=none)) if none else ''
             where = f"{place}{'. ' + T('next', town=t['name']['el']) if 'next' in s else ''}{'. ' + at_stop(T, s, t) if 'stop' in s else ''}"
             rest = T('rest' if fine and unknown else 'rest_fine' if fine else 'rest_unknown', fine=fine, unknown=unknown) if fine or unknown else ''
             rest = f'<p class="s">{esc(rest)}</p>' if rest else ''
-            rows = ''.join(f'<li><a href="/el#{esc(at)}">{esc(name or T("street"))}</a><br>{esc(T("row", n=m, widths=width(i)))}</li>' for name, m, _, i, at, *_ in s['streets'])
+            rows = ''.join(f'<li><a href="/el#{esc(at)}">{esc(in_greek(name) or T("street"))}</a><br>{esc(T("row", n=m, widths=width(i)))}</li>' for name, m, _, i, at, *_ in s['streets'])
             source = ''.join(f'<li><a href="{esc(x["url"])}">{esc(x["el"])} ({x["year"] or texts["stops.undated"]["el"]})</a></li>' for x in (t['sources'][i] for i in s['sources']))
             terms = ' '.join(x for x in (t['drawn'] and texts['ask-town.drawn']['el'], t['note'] and t['note']['el'], t['credit']['el'], T('osm')) if x)
             found = (f'<div class="found"><p>{esc(where)}</p><p class="big">{esc(T("m", n=bad))}</p><p>{esc(" ".join(x for x in (T("say"), missing) if x))}</p>{rest}'
@@ -283,8 +288,8 @@ def build(data, page, out, preview, kind=SCHOOL):
             paths = [[i, *n] for i, r in enumerate(x['streets']) if any((n := in_the_way.metres(guides, r['all'], ('none', 'part', 'whole')))[:2])]
             poor = [[i, *n] for i, r in enumerate(x['streets']) if (n := in_the_way.poor(rated, r['edges']))]
             worn = [[i, *n] for i, r in enumerate(x['streets']) if any(n := in_the_way.metres(state, r['all'], in_the_way.CONDITIONS))]
-            free = sorted(([name, n, kinds] for name, on in x['near'].items() for n, kinds in [in_the_way.total(loose, on)] if n), key=lambda r: (-r[1], r[0] or '~'))
-            stood = sorted(([name, n] for name, on in x['near'].items() if (n := in_the_way.parked_on(parked, on))), key=lambda r: (-r[1], r[0] or '~'))
+            free = sorted(([x['called'][name], n, kinds] for name, on in x['near'].items() for n, kinds in [in_the_way.total(loose, on)] if n), key=lambda r: (-r[1], in_greek(r[0]) or '~'))
+            stood = sorted(([x['called'][name], n] for name, on in x['near'].items() if (n := in_the_way.parked_on(parked, on))), key=lambda r: (-r[1], in_greek(r[0]) or '~'))
             slopes, seen, ground, count = [], set(), ramps and ground_of(x), in_the_way.ramps_told
             for i, r in enumerate(x['streets']) if ramps else ():
                 here = in_the_way.ramps_near(ramps, r['own'], ground, NEAR); new = {k: v for k, v in here.items() if k not in seen}; seen |= set(here)

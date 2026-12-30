@@ -104,7 +104,7 @@ function movable(l, s, t, short) {
   for (const [, m, kinds] of on) for (const k of kinds) n.set(k, (n.get(k) || 0) + m);
   const kinds = said([...n.keys()].sort((a, b) => n.get(b) - n.get(a))), sum = on.reduce((m, r) => m + r[1], 0);
   // in a longer letter the request itself says where, and only the metres follow
-  if (short) return { ask: W('ask_loose_at', { kinds, at: `${on.length > 1 ? `${W('loose_top')} ` : ''}${on[0][0] ? `${W('on')} ${street(on[0])}` : W('on_nameless')}` }), lines: [W('loose_short', { n: sum, near }), ''] };
+  if (short) return { ask: W('ask_loose_at', { kinds, at: `${on.length > 1 ? `${W('loose_top')} ` : ''}${typeof on[0][0] === 'string' ? `${W('on')} ${street(on[0])}` : W('on_nameless')}` }), lines: [W('loose_short', { n: sum, near }), ''] };
   return { ask: W('ask_loose', { kinds }), lines: [`${W('loose', { near, n: sum })}${on.length > MOST ? `, ${W('loose_top')}` : ''}:`, ...on.slice(0, MOST).map(r => `- ${street(r)} (${W('m', { n: r[1] })}): ${said(r[2])}`), ''] };
 }
 /** The vehicles that the source counted on the sidewalks near the school, on any street: in one sentence with the streets that had the most. */

@@ -201,7 +201,7 @@ const Report = (() => {
       const { about, rows } = got[n]; if (!about) return '';
       const here = rows.filter(o => !t.part || o.part === t.part), shown = here.slice(0, places(t));
       return `<section id="paper-${k}"><h2>${T(k + '.title')}</h2><p>${t.part ? `${T('council.district', { n: here.length })} ` : ''}${esc(about[lang])}</p>`
-        + (shown.length ? table([['', 'i'], [T('council.place.'+k)], [T('council.beside')]], shown.map((o, i) => [i + 1, `<b>${o.name ? esc(t.written(o.name)) : T(k + '.unnamed')}</b>`, o.streets.map(([name, w]) => `${name ? spell(name) : T('council.nameless')}. ${esc(w[lang])}`).join('<br>')])) : '')
+        + (shown.length ? table([['', 'i'], [T('council.place.'+k)], [T('council.beside')]], shown.map((o, i) => [i + 1, `<b>${o.name ? esc(t.written(o.name)) : T(k + '.unnamed')}</b>`, o.streets.map(([name, w]) => `${typeof name === 'string' ? spell(name) : name ? esc(name[lang]) : T('council.nameless')}. ${esc(w[lang])}`).join('<br>')])) : '')
         + more(t, places(t), here.length, '/' + k) + '</section>';
     }).join('').replace(/<\/section>$/, `<p class="s">${T('council.beside_note')}${t.can('summary') ? ' ' + T('council.beside_town') : ''}</p>$&`);
   }

@@ -14,7 +14,7 @@ import html, json, math, os, re, urllib.parse
 from pyproj import Transformer
 from shapely import STRtree
 from shapely.geometry import LineString, Point
-import build_open_data, page_folds, town_files
+import build_open_data, nameless, page_folds, town_files
 from address import SITE
 from latin import greek
 from page_folds import fold, folds, tabs
@@ -134,6 +134,7 @@ def load(data, out, kind='bus_stop', find=town_stops):
         # the older file of Agios Nikolaos and Elounda gives a place without a name one of these
         places = [{'osm': None, **p, 'name': None if p['name'] in ('Bus stop', 'School or kindergarten') else p['name']} for p in places if p['kind'] == kind]
         with open(f'{out}/data/v1/towns/{n}.json', encoding='utf8') as f: S = json.load(f)['stretches']
+        nameless.tell(out, n, S)
         found = {**find(S, places), 'says_none': says_none(S)}
         if t['map'].get('parts'):
             with open(f'{data}/{file}.geojson', encoding='utf8') as f: found['part'] = {x['properties']['id']: x['properties']['district'] for x in json.load(f)['features']}
@@ -144,7 +145,7 @@ def load(data, out, kind='bus_stop', find=town_stops):
 def address(town, t, s):
     """The stretch on the map, in the form that site/share.js reads. The lists that use this hold only narrow and missing sidewalks, so "here" puts "I can't pass here" on top of its card."""
     lat, lon = build_open_data.middle(s['line']); part = f"-{t['part'][s['id']]}" if 'part' in t else ''
-    return f"./#{town}{part}/{urllib.parse.quote(s['id'], safe='')}/{lat:.5f},{lon:.5f}" + ('/here' if s['street_name'] else '')
+    return f"./#{town}{part}/{urllib.parse.quote(s['id'], safe='')}/{lat:.5f},{lon:.5f}" + ('/here' if nameless.key(s) else '')
 
 def build(data, page, out):
     write(page, out, 'stops', town_files.texts(data, page), content, load(data, out))
@@ -193,7 +194,7 @@ def content(texts, lang, towns, closed, day, read_on):
         page = {tuple(x['xy']): first['xy'] for first, all_of_them in together(t['listed']) for x in all_of_them}
         for x in t['listed']:
             s = x['stretch']; lon, lat = page[tuple(x['xy'])]
-            rows.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b{greek(x["name"] or "", lang)}>{esc(x["name"] or T("unnamed"))}</b><span{greek(s["street_name"] or "", lang)}>{esc(s["street_name"] or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p><p class="s"><a href="./stop#{n}/{lat:.5f},{lon:.5f}">{esc(T("ask"))}</a></p></li>')
+            rows.append(f'<li data-missing="{x["missing"]}"><a href="{esc(address(n, t, s))}"><b{greek(x["name"] or "", lang)}>{esc(x["name"] or T("unnamed"))}</b><span{greek(s["street_name"] or "", lang)}>{esc(nameless.shown(s, lang) or T("street"))}</span></a><p class="s">{esc(both(x['sides']))}</p><p class="s"><a href="./stop#{n}/{lat:.5f},{lon:.5f}">{esc(T("ask"))}</a></p></li>')
         lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="stops-{n}-{lang}" data-town="{n}"'))
     out.append(folds(*lists)); more = []
     more.append(fold(esc(T("read_title")), f'<ul class="notes"><li>{esc(T("lead"))}</li><li>{esc(T("unknown_all", unknown=sum(t["count"]["unknown"] for t in towns.values())))}</li>' + ''.join(f'<li>{esc(T("note." + k, reach=REACH, day=date(read_on)))}</li>' for k in ('osm', 'unknown', 'corner', 'clear', 'ramps')) + '</ul>'))
