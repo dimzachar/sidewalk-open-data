@@ -81,17 +81,30 @@ def load(layer):
     return ls, STRtree([l for l, _ in ls])
 
 ROADS, WALKS = load('carriageway'), load('sidewalk')
+PLAN = [l for l, _ in ROADS[0]]
 NEAR, SIDE = 9.0, 10.0        # search distance (m) for the plan's street line, and each way for its sidewalk lines
 
 def modal(v, n):              # accept a class only if most of the stretch agrees
     k, c = Counter(v).most_common(1)[0] if v else (None, 0)
     return k if c >= 2 and c / n >= .6 else None
 
-def pair(p, h):
+def across(p, h, side, lines, tree, far=25.0):
+    """The lines that run the same way beside p, on its left (1) or right (-1), nearest first: [(metres, number)]"""
+    ray, out = LineString([p, (p.x - math.sin(h) * side * far, p.y + math.cos(h) * side * far)]), []
+    for i in tree.query(ray, 'intersects'):
+        x = ray.intersection(lines[i])
+        if x.geom_type == 'Point' and x.distance(p) > 3 and parallel(lines[i], x, h): out.append((x.distance(p), i))
+    return sorted(out)
+
+def pair(p, h, twin=0):
     """Sidewalk classes (left, right) at p. The plan draws the two sides as a pair 6 m apart, 3 m either side of its
-    own street line, which can sit a few metres off the OpenStreetMap line. So read the pair, not the nearest line."""
+    own street line, which can sit a few metres off the OpenStreetMap line. So read the pair, not the nearest line.
+    twin: the side, 1 or -1, on which the other carriageway of a divided road lies. When the plan has it on the other side, the nearest
+    line is that of the other carriageway, and the sidewalk read there would be across the whole road."""
     near = [(l.distance(p), i) for i in ROADS[1].query(p.buffer(NEAR)) for l in [ROADS[0][i][0]] if parallel(l, p, h) and l.distance(p) <= NEAR]
     c = p if not near else (lambda l: l.interpolate(l.project(p)))(ROADS[0][min(near)[1]][0])
+    if near and twin and not across(c, h, twin, PLAN, ROADS[1]) and (own := across(c, h, -twin, PLAN, ROADS[1])):
+        near = [own[0]]; c = PLAN[own[0][1]].interpolate(PLAN[own[0][1]].project(c))
     nx, ny = -math.sin(h), math.cos(h)                       # unit vector to the left
     ray = LineString([(c.x - nx * SIDE, c.y - ny * SIDE), (c.x + nx * SIDE, c.y + ny * SIDE)])
     hit = []
@@ -110,11 +123,40 @@ def pair(p, h):
         if off <= 4 or b < here < a or not walk and all(one(s) in (None, k) for s, k in zip((1, -1), both)): return road, *both
     return (road, *walk * 2) if walk else (road, one(1), one(-1))
 
-def survey(line):
+def survey(line, twin=0):
     ds = [x * 4.0 + 4 for x in range(int(max(0, line.length - 4) // 4))] or [line.length / 3, line.length * 2 / 3]
-    got = [pair(line.interpolate(d), heading(line, d)) for d in ds]
+    got = [pair(line.interpolate(d), heading(line, d), twin) for d in ds]
     r, a, b = (modal([g[k] for g in got if g[k]], len(got)) for k in range(3))
     return (r, a, b) if r or a or b else (None, None, None)
+
+# read from the street line of the parking lane beside it, looked at by eye: its sidewalk lies on the other side, and is left blank
+MISREAD = {'27385ab2-0000': 'left'}
+WALK = {'left': 'survey_sidewalk_left_class_m', 'right': 'survey_sidewalk_right_class_m'}
+
+def twins(props, lines):
+    """For each stretch of a divided road, the side on which the carriageway of the other direction lies: {number: 1 left, -1 right}"""
+    tree, out = STRtree(lines), {}
+    for j, (p, l) in enumerate(zip(props, lines)):
+        if not p['oneway'] or l.length < 20: continue
+        for side in (1, -1):
+            seen = 0
+            for d in (.15, .25, .35, .45, .55, .65, .75, .85):
+                c, h = l.interpolate(d, normalized=True), heading(l, d * l.length)
+                seen += any(k != j and props[k]['oneway'] and props[k]['road_class'] == p['road_class'] and math.cos(heading(lines[k], lines[k].project(c)) - h) < 0
+                            for _, k in across(c, h, side, lines, tree))
+            if seen >= 5: out[j] = side; break
+    return out
+
+def own_side(props, lines):
+    """Read the sidewalks of divided roads again, now that the place of the other carriageway is known. Gives the ids that changed."""
+    changed = []
+    for j, twin in twins(props, lines).items():
+        p, plain = props[j], lambda v: None if v == 'pedestrian street' else v
+        if survey(lines[j], twin) == survey(lines[j]): continue
+        _, left, right = survey(lines[j], twin); p[WALK['left']], p[WALK['right']] = plain(left), plain(right); changed.append(p['id'])
+    for p in props:
+        if p['id'] in MISREAD: p[WALK[MISREAD[p['id']]]] = None; changed.append(p['id'])
+    return changed
 
 COMPASS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west']
 def compass(line, s):         # which side of the street "left" (1) or "right" (-1) is
@@ -186,6 +228,7 @@ for AREA, BBOX in AREAS.items():
             p['confidence'] = {'existing': 'medium', 'survey': 'medium', 'planned': 'medium', 'osm': 'low', 'estimated': 'low'}.get(p['best_evidence'])
             feats.append(dict(type='Feature', properties=p, geometry=mapping(transform(lambda x, y: tuple(round(v, 6) for v in to_ll(x, y)), part))))
 
+print('read again on divided roads:', own_side([f['properties'] for f in feats], [transform(to_m, LineString(f['geometry']['coordinates'])) for f in feats]))
 os.makedirs(OUT, exist_ok=True)
 json.dump(dict(type='FeatureCollection', features=feats), open(f'{OUT}/segments.geojson', 'w', encoding='utf8'), ensure_ascii=False)
 with open(f'{OUT}/segments.csv', 'w', newline='', encoding='utf-8-sig') as f:

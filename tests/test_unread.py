@@ -21,7 +21,7 @@ def opened(page, town):
     choose(page, town); page.wait_for_function("t => document.getElementById('town').dataset.town === t", arg=town); ready(page)
     page.click('#find-unread summary'); page.wait_for_selector('#find-unread p'); return page
 
-@pytest.mark.parametrize('town, district', [('agios-nikolaos', None), ('athens', '1'), ('thessaloniki', None), ('rafina', None), ('chalandri', None), ('chaidari', None)])
+@pytest.mark.parametrize('town, district', [('athens', '1'), ('thessaloniki', None), ('rafina', None), ('chalandri', None), ('chaidari', None)])
 def test_the_list_is_what_the_data_gives(visit, town, district):
     want = unread(town, district); assert want
     page = opened(ready(visit()), town); box = page.locator('#find-unread')
@@ -30,6 +30,11 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
     shown = [(street_of(r), int(r.locator('> span').last.inner_text().split()[0])) for r in box.locator('.rk').all()]
     assert len(shown) == min(60, len(want)) and all(abs(m - want[n]) <= .51 for n, m in shown) and [m for _, m in shown] == sorted((m for _, m in shown), reverse=True)
     assert page.locator('path.find-band').count() > 0 and not page.problems
+
+def test_a_town_without_such_a_street_shows_no_list(visit):
+    """Karamanli in Agios Nikolaos was here only while the sidewalk of one carriageway was drawn in the middle of the road."""
+    assert unread('agios-nikolaos') == {}; page = ready(visit(town='agios-nikolaos')); assert page.locator('#find-ends').is_visible()
+    page.locator('#find-unread').wait_for(state='hidden'); assert page.locator('#find-unread .n').text_content() == '' and not page.problems
 
 @pytest.mark.parametrize('town, says', [('thessaloniki', 'never says that a sidewalk is missing'), ('athens', 'does not mean that there is no sidewalk')])
 def test_unknown_is_not_called_missing(visit, town, says):
@@ -41,6 +46,6 @@ def test_the_middle_of_a_divided_road_is_not_unread():
     assert unread('athens', '3').get('Ιερά Οδός', 0) < whole / 2
 
 def test_it_fits_on_a_phone_in_greek(visit):
-    page = opened(ready(visit(width=390, height=800, locale='el-GR')), 'agios-nikolaos'); row = page.locator('#find-unread .rk').first; name = row.locator('b').inner_text()
+    page = opened(ready(visit(width=390, height=800, locale='el-GR')), 'rafina'); row = page.locator('#find-unread .rk').first; name = row.locator('b').inner_text()
     assert re.search(r'Άγνωστο: \S+ πλευρά \d+\sμ\.', row.inner_text()); row.click()
     assert page.inner_text('#card h3') == name and page.evaluate('document.documentElement.scrollWidth <= innerWidth') and not page.problems

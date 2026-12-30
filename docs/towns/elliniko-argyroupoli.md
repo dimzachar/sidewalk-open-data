@@ -5,6 +5,7 @@
 - `survey_sidewalk_*_class_m`: `none`, `<1.5`, `1.5-2.1` or `>2.1`. 33.1 of 44.4 km of street sides have one. There are no road widths.
 - The plan says that 67% of these sidewalks are over 1.50 m wide. The lengths read here give 67.7%.
 - **The map compared by eye**, 29 December 2026: all 476 published stretches were looked at beside their class, and 132 again pixel by pixel. 17 sides (0.5 km) had the colour of another street, mostly at junctions, and were taken out, in `UNCLEAR` in `scripts/build_picture_towns.py`.
+- **Streets with a class on one side only**, 30 December 2026: all 184 laid beside the plan again. One side (15 m), where the colour lies in the middle of the street, is blank now.
 - On test maps with made-up classes, 99.9% of the readings were right. Those maps are cleaner than the real one, so take that as a best case.
 - Streets shorter than 12 m are left blank, because a junction covers most of them. The inset at the bottom left of the map is not read.
 

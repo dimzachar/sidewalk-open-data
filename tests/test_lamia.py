@@ -45,6 +45,11 @@ def test_the_plan_gives_sidewalk_classes_and_no_other_width():
     source = town_files.published(ROOT / 'data')['sources'][TOWN['source']]
     assert source['url'].startswith('https://www.lamia.gr/') and '152' in source['title']
 
+def test_a_side_with_nothing_facing_it_lies_across_from_its_street():
+    """Anastasiou runs east of the block whose sidewalk is drawn, so that sidewalk is the western one."""
+    p = next(p for p in ROWS if p['id'] == 'lam-116')
+    assert {p['left_side_is']: p[WALKS[0]], p['right_side_is']: p[WALKS[1]]} == {'west': '<1.5', 'east': None}
+
 def test_the_lengths_are_those_drawn_on_the_map():
     """Metres of line per colour on map 10. Ends that reach into a junction are left out, so the data has a little less, never more."""
     km = metres()

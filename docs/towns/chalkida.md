@@ -10,6 +10,7 @@
 - `survey_date` is blank. The plan gives no day for the sidewalks: its traffic counts are from 29 September to 2 October 2020 and its parking counts from 4 and 5 November 2020, in the area where the sidewalks were surveyed (PDF pages 20, 40 and 52).
 - OpenStreetMap paints main roads in a pale orange that comes near the plan's pale yellow. It is painted white before reading (`fill`). Until 2026-12-27 it made one side of Konstantinou Karamanli narrow where the plan draws no sidewalk; that side is blank now. One side of M. Papadimitriou is left blank by hand, because the yellow read there belongs to the next street.
 - **The map compared by eye**, 29 December 2026: all 797 published stretches, straightened, were looked at beside their class, and about 340 again pixel by pixel. 16 sides (0.46 km) were taken out. Most are footpaths and short links that cross a street or run beside it, and had been given that street's line. No side got another class. They are in `UNCLEAR` in `scripts/build_picture_towns.py`.
+- **Streets with a class on one side only**, 30 December 2026: all 166 laid beside the plan again. One side (41 m) had the line of another street and is blank now.
 - Some lines in the picture run around squares, along the seafront and into yards, where there is no street to join them to. They are left out. On Eleftheriou Venizelou each carriageway has a sidewalk on one side only, and the side towards the other carriageway is blank.
 
 ## Terms

@@ -119,7 +119,7 @@ ret-39220864-4,rethymno,39220864,Ηλιακάκη,residential,39.2,west,east,,,,
 ret-39220948-1,rethymno,39220948,Ψυλλάκη,tertiary,57.7,north,south,2023-11,none,none,,,,2023-09-08,survey,medium
 ret-39221176-0,rethymno,39221176,Π. Κορωναίου,pedestrian,58.1,north,south,2023-11,none,,,,,2026-07-08,survey,medium
 ret-39221176-1,rethymno,39221176,Π. Κορωναίου,pedestrian,58.1,north,south,2023-11,none,,,,,2026-07-08,survey,medium
-ret-39221176-3,rethymno,39221176,Π. Κορωναίου,pedestrian,58.1,north,south,2023-11,1.0-1.65,,,,,2026-07-08,survey,medium
+ret-39221176-3,rethymno,39221176,Π. Κορωναίου,pedestrian,58.1,north,south,,,,,,,2026-07-08,unknown,
 ret-39222172-0,rethymno,39222172,Χειμάρρας,pedestrian,40.9,west,east,2023-11,none,none,,,,2023-06-15,survey,medium
 ret-39222508-0,rethymno,39222508,Δαμβέργη,pedestrian,9.3,south,north,,,,,,,2025-02-21,unknown,
 ret-41252833-1,rethymno,41252833,Κουρητών,tertiary,31.1,south-east,north-west,2023-11,none,1.65-2.05,6.1-9.0,2021-11,,2025-05-16,survey,medium
@@ -142,7 +142,7 @@ ret-41265745-17,rethymno,41265745,Ν. Καζαντζάκη,tertiary,53.3,north-w
 ret-41265745-18,rethymno,41265745,Ν. Καζαντζάκη,tertiary,56.4,east,west,2023-11,none,,,,,2025-05-19,survey,medium
 ret-41265745-19,rethymno,41265745,Ν. Καζαντζάκη,tertiary,56.4,east,west,2023-11,none,none,,,,2025-05-19,survey,medium
 ret-42528832-0,rethymno,42528832,Παπαναστασίου,residential,43.6,east,west,,,,6.1-9.0,2021-11,,2026-10-23,survey,medium
-ret-42528832-1,rethymno,42528832,Παπαναστασίου,residential,43.6,east,west,2023-11,,none,6.1-9.0,2021-11,,2026-10-23,survey,medium
+ret-42528832-1,rethymno,42528832,Παπαναστασίου,residential,43.6,east,west,,,,6.1-9.0,2021-11,,2026-10-23,survey,medium
 ret-42528832-4,rethymno,42528832,Παπαναστασίου,residential,39.9,east,west,2023-11,1.65-2.05,1.65-2.05,6.1-9.0,2021-11,,2026-10-23,survey,medium
 ret-42528832-5,rethymno,42528832,Παπαναστασίου,residential,39.9,east,west,2023-11,1.65-2.05,1.65-2.05,6.1-9.0,2021-11,,2026-10-23,survey,medium
 ret-47193751-0,rethymno,47193751,Ασκούτση,tertiary,44.1,east,west,,,,9.1-12.0,2021-11,,2026-11-22,survey,medium
@@ -288,7 +288,7 @@ ret-375362576-0,rethymno,375362576,Κονδυλάκη,secondary,30.8,west,east,2
 ret-375362576-1,rethymno,375362576,Κονδυλάκη,secondary,30.8,west,east,2023-11,none,,6.1-9.0,2021-11,,2026-07-08,survey,medium
 ret-408547075-0,rethymno,408547075,Σήφη Βλαστού,tertiary,55.2,south,north,2023-11,>2.05,>2.05,6.1-9.0,2021-11,,2023-07-26,survey,medium
 ret-408547075-1,rethymno,408547075,Σήφη Βλαστού,tertiary,55.2,south,north,,,,,,,2023-07-26,unknown,
-ret-414866859-3,rethymno,414866859,Μακεδονίας,pedestrian,44.6,north-east,south-west,2023-11,,1.0-1.65,,,,2025-08-29,survey,medium
+ret-414866859-3,rethymno,414866859,Μακεδονίας,pedestrian,44.6,north-east,south-west,,,,,,,2025-08-29,unknown,
 ret-414866860-0,rethymno,414866860,Αραμπατζόγλου-Θεσσαλονίκης,pedestrian,58.1,north-west,south-east,2023-11,,none,,,,2026-05-18,survey,medium
 ret-414866860-1,rethymno,414866860,Αραμπατζόγλου-Θεσσαλονίκης,pedestrian,58.1,north,south,2023-11,none,,,,,2026-05-18,survey,medium
 ret-414866860-2,rethymno,414866860,Αραμπατζόγλου-Θεσσαλονίκης,pedestrian,58.1,north,south,2023-11,none,,,,,2026-05-18,survey,medium
@@ -302,7 +302,7 @@ ret-449531970-1,rethymno,449531970,,residential,51.5,south,north,2023-11,none,,,
 ret-519409641-0,rethymno,519409641,Μάχης Κρήτης,primary,47.1,north,south,2023-11,1.65-2.05,>2.05,6.1-9.0,2021-11,,2025-06-24,survey,medium
 ret-519593126-0,rethymno,519593126,Μάχης Κρήτης,primary,29.8,north,south,2023-11,1.65-2.05,,6.1-9.0,2021-11,,2025-06-24,survey,medium
 ret-519593127-0,rethymno,519593127,Πατριάρχου Αθηναγόρα,secondary,19.4,west,east,,,,,,,2023-04-16,unknown,
-ret-519593128-0,rethymno,519593128,Πατριάρχου Αθηναγόρα,secondary,36.6,north-east,south-west,2023-11,1.65-2.05,,6.1-9.0,2021-11,,2022-05-19,survey,medium
+ret-519593128-0,rethymno,519593128,Πατριάρχου Αθηναγόρα,secondary,36.6,north-east,south-west,,,,6.1-9.0,2021-11,,2022-05-19,survey,medium
 ret-522940612-0,rethymno,522940612,,residential,31.8,east,west,2023-11,,none,<6.0,2021-11,,2022-05-08,survey,medium
 ret-522940612-4,rethymno,522940612,,residential,48.1,west,east,2023-11,,none,,,,2022-05-08,survey,medium
 ret-522940612-5,rethymno,522940612,,residential,48.1,west,east,2023-11,none,none,,,,2022-05-08,survey,medium
