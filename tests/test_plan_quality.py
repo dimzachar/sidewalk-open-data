@@ -126,6 +126,8 @@ def test_the_letter_adds_up_the_metres_of_the_street_and_names_the_worst_parts(v
 
 # --- the question for the council and the report of the town
 
+LOWS = {'both_low', 'both_very_low', 'low', 'very_low'}
+
 def told(town, lang):
     """The sentence of both, with its kilometres counted here from the rows."""
     sides = [(f['properties']['length_m'], said(f['properties'], d)) for f in DATA[town] for d in SIDES if said(f['properties'], d)]
@@ -137,7 +139,8 @@ def told(town, lang):
 def test_the_question_for_the_council_says_how_much_is_in_the_lowest_steps_and_asks_to_put_it_right(town):
     for lang, parts in json.loads((ROOT / f'_site/{town}-question.json').read_text(encoding='utf8')).items():
         known, ask, sources = parts[1], parts[-3], parts[-2]; assert known.split('\n').count(told(town, lang)) == 1
-        assert ask.count(TEXT['question.text.mend'][lang]) == 1 and TEXT['question.text.clear'][lang] not in ask and sources.split('\n').count(TEXT[f'question.text.clear_source.{town}'][lang]) == 1
+        mend = TEXT[f'question.text.mend.{town}' if LOWS & set(read.WORDS[town]) else 'question.text.mend'][lang]; assert ('low' in mend or 'χαμηλή' in mend) == bool(LOWS & set(read.WORDS[town]))      # a plan with one class that it calls poor has no low steps to speak of
+        assert ask.count(mend) == 1 and TEXT['question.text.clear'][lang] not in ask and sources.split('\n').count(TEXT[f'question.text.clear_source.{town}'][lang]) == 1
         for m in read.MAPS[town]: assert str(m['page']) in TEXT[f'question.text.clear_source.{town}'][lang] and str(m['page']) in TEXT[f'obstacles.basis.{town}'][lang]
 
 @pytest.mark.parametrize('town, locale', [(t, ('el-GR', 'en-GB')[i % 2]) for i, t in enumerate(DATA)])

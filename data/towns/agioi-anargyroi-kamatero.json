@@ -79,6 +79,10 @@
    "en": "The same plan rates {bad} of the {all} km of sidewalks that could be read as of low or very low quality, for damage or obstacles.",
    "el": "Το ίδιο σχέδιο δίνει χαμηλή ή πολύ χαμηλή βαθμολογία σε {bad} από τα {all} χλμ. πεζοδρομίων που διαβάστηκαν, για φθορές ή εμπόδια."
   },
+  "question.text.mend.agioi-anargyroi-kamatero": {
+   "en": "When will the sidewalks that the plan rates low or very low be put right, and on which streets first?",
+   "el": "Πότε θα αποκατασταθούν τα πεζοδρόμια με χαμηλή ή πολύ χαμηλή βαθμολογία στο σχέδιο, και σε ποιους δρόμους πρώτα;"
+  },
   "question.text.clear_source.agioi-anargyroi-kamatero": {
    "en": "The condition of the sidewalks: PDF page 33 of the same plan.",
    "el": "Η κατάσταση των πεζοδρομίων: σελίδα 33 του PDF του ίδιου σχεδίου."
