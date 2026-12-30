@@ -6,7 +6,7 @@ import pytest
 from shapely import STRtree
 from shapely.geometry import LineString
 import town_files
-from conftest import find, street_of
+from conftest import find, many, street_of
 from test_ask_town import tight
 from test_map import ready
 from test_whole_street import in_class, side
@@ -73,7 +73,7 @@ def test_it_names_the_streets_that_the_data_gives(visit, town, district):
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
     page.goto('about:blank'); page.goto(f'{page.site}#{town}' + (f'-{district}' if district else '')); ready(page); t = TOWNS[town]
     if 'names' in t: page.evaluate("async f => { window.names = await (await fetch(f + '.json')).json(); }", t['names'])
-    got, want = page.evaluate(EVERY, [t.get('file', 'segments') + (f'-{district}' if district else ''), district]), expected(town, district)
+    got, want = many(page, EVERY, [t.get('file', 'segments') + (f'-{district}' if district else ''), district]), expected(town, district)
     assert got and got.keys() == want.keys(); metres = lambda said: 0 if said == 'meets it' else int(said.removesuffix(' m'))
     for i, g in got.items():
         w = want[i]; assert 'undefined' not in g['text'] and 'NaN' not in g['text'] and 'wider-nearby.' not in g['text']

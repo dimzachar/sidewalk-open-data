@@ -12,7 +12,7 @@ What a town has is read from its widths, never from a note: a volunteer's tag in
 Why a town is missing comes from "status" in data/inventory/, in plain words. The notes and terms there stay off the page.
 """
 import html, json, os, re, unicodedata
-import page_folds, town_files
+import again, page_folds, town_files
 from address import SITE
 from page_folds import fold, folds
 from figures import put
@@ -66,7 +66,7 @@ def load(data, out):
     with open(f'{base}/index.json', encoding='utf8') as f: index = json.load(f)
     towns = {}
     for n, t in town_files.files(data).items():
-        with open(f'{base}/towns/{n}.json', encoding='utf8') as f: found = has(json.load(f)['stretches'])
+        found = has(again.read(f'{base}/towns/{n}.json')['stretches'])
         towns[n] = {'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'], 'has': found, 'municipality': t.get('municipality')}
     inventory = []
     for n in sorted(os.listdir(f'{data}/inventory')):

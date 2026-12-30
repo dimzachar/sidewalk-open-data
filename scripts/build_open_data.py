@@ -9,7 +9,7 @@ It reads the towns from data/towns/, so a new town comes along by itself. It sto
 The addresses and columns under data/v1/ are a promise to other people's programs. Add to them; never rename, remove or reuse one.
 """
 import csv, datetime, html, io, json, math, os, re, shutil, sys, unicodedata, zipfile
-import build_narrowest, page_folds, spreadsheet, town_files
+import again, build_narrowest, page_folds, spreadsheet, town_files
 from address import SITE
 from figures import figure, put
 
@@ -303,7 +303,7 @@ def pack_squares(out, squares):
 
 def load(data, page):
     """All towns with their stretches, and the sources they use."""
-    read = lambda name: json.load(open(f'{data}/{name}', encoding='utf8'))
+    read = lambda name: again.read(f'{data}/{name}')
     texts, towns, about, published = town_files.texts(data, page), town_files.towns(data), town_files.open_data(data), town_files.published(data)
     greek = {w['note']: w['note_el'] for w in published['widths'] if w.get('note')}
     public = {s['from']: name for name, s in about['sources'].items() if 'from' in s and not name.endswith('-city-plan')}
@@ -341,6 +341,10 @@ def counted(X):
     return out
 
 def build(data, page, out):
+    for step in begin(data, page, out): step()
+
+def begin(data, page, out):
+    """Writes the files that other steps of the build read, and gives the steps that are left: the workbooks, the squares and the download. They do not need each other."""
     texts, towns, sources = load(data, page); cited, plans = town_files.cited(data), town_files.plan_states(data)      # what the municipalities' own plans say, and how far their accessibility plans are
     for x in plans.values(): x['known'] = x['known'] or texts[PLAN_UNKNOWN[x['state']]]
     base = f'{out}/data/{VERSION}'
@@ -350,7 +354,7 @@ def build(data, page, out):
         os.makedirs(os.path.dirname(f'{base}/{name}'), exist_ok=True)
         with open(f'{base}/{name}', 'wb') as f: f.write(body)
         return body
-    packed, squares, listed, near = {}, {}, {}, {}
+    squares, listed, near, books = {}, {}, {}, {}
     for town, t in towns.items():
         S, streets = t['stretches'], {}
         save(f'towns/{town}.json', rows('stretches', S))
@@ -363,7 +367,7 @@ def build(data, page, out):
             listed_things = list(feature_rows(t['things'])); save(f'towns/{town}-features.csv', write(FEATURE_TABLE, listed_things)); sheets.append(('features', FEATURE_TABLE, listed_things))
             save(f'towns/{town}-features.geojson', '{"type":"FeatureCollection","features":[\n' + ',\n'.join(compact({'type': 'Feature', 'properties': {k: v for k, v in x.items() if k != 'geometry'}, 'geometry': x['geometry']}) for x in t['things']) + '\n]}')
             for x in t['things']: near.setdefault(min(tiles([[x['lon'], x['lat']]])), []).append({k: v for k, v in x.items() if k != 'geometry'})
-        save(f'towns/{town}.xlsx', excel(t, sheets, texts, sources))
+        books[town] = sheets
         for s in S:
             touched = sorted(tiles(s['line']))
             for square in touched: squares.setdefault(square, []).append(s)
@@ -383,36 +387,9 @@ def build(data, page, out):
             **{k: t[k] for k in ('licence', 'commercial_use', 'changes_allowed', 'terms', 'terms_url', 'credit', 'openstreetmap', 'in_combined_file')},
             'sources': sorted({w['source'] for s in S for w in s['widths']}), **({'marks': t['marked']} if t['marked'] else {}), **({'features': counted(t['things'])} if t['things'] else {}), **({'own_finding': cited[town]} if town in cited else {}), 'accessibility_plan': plans[town],
             'files': {'excel': f'towns/{town}.xlsx', 'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json', 'narrowest': f'narrowest/{town}.json', **({'marks_csv': f'towns/{town}-marks.csv'} if t['marked'] else {}), **({'features': f'towns/{town}-features.geojson', 'features_csv': f'towns/{town}-features.csv'} if t['things'] else {})}}
-    pack_squares(out, squares)
     for (x, y), X in near.items(): save(f'features/{ZOOM}/{x}/{y}.json', rows('features', X))
     save(f'features/{ZOOM}/index.json', compact({'zoom': ZOOM, 'tiles': [f'{x}/{y}' for x, y in sorted(near)]}))
     save(f'tiles/{ZOOM}/index.json', compact({'zoom': ZOOM, 'tiles': [f'{x}/{y}' for x, y in sorted(squares)]}))
-
-    together = [s for t in towns.values() if t['in_combined_file'] for s in t['stretches']]
-    describe = lambda lang: described(texts, listed, sources, lang)
-    for lang, name in (('en', 'README.md'), ('el', 'README.el.md')): packed[name] = f"# {texts['open.title'][lang]}\n\n{texts['open.lead'][lang]}\n\n{texts['open.excel'][lang]}\n\n" + markdown(describe(lang))
-    packed['stretches.csv'], packed['widths.csv'] = tables(together)
-    packed['marks.csv'] = write(MARK_TABLE, (r for t in towns.values() if t['in_combined_file'] for r in t.get('rows', ())))
-    packed['features.csv'] = write(FEATURE_TABLE, (r for t in towns.values() if t['in_combined_file'] for r in feature_rows(t['things'])))
-    packed['findings.csv'] = write(FINDING_TABLE, ({'town': town, **{k + end: x[k][lang] for k in ('statement', 'counts', 'plan') for lang, end in (('en', ''), ('el', '_el'))}, **{k: x[k] for k in ('page', 'published', 'published_from', 'url')}} for town, x in sorted(cited.items())))
-    save('findings.csv', packed['findings.csv'])
-    packed['accessibility-plans.csv'] = write(PLAN_TABLE, ({'town': town, 'plan_state': x['state'], 'known': x['known']['en'], 'known_el': x['known']['el'], **{k: x[k] for k in PLAN_TABLE[4:]}} for town, x in sorted(plans.items())))
-    save('accessibility-plans.csv', packed['accessibility-plans.csv'])
-    packed['towns-and-sources.json'] = json.dumps({'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1)
-    for town, t in towns.items():
-        folder = '' if t['in_combined_file'] else f'non-commercial-only/{town}/'
-        if folder:
-            packed[f'{folder}stretches.csv'], packed[f'{folder}widths.csv'] = t['tables']
-            if t['marked']: packed[f'{folder}marks.csv'] = write(MARK_TABLE, t['rows'])
-            if t['things']: packed[f'{folder}features.csv'] = write(FEATURE_TABLE, feature_rows(t['things']))
-            packed[f'{folder}TERMS.txt'] = '\n\n'.join(f"{t['name'][l]}. {t['terms'][l]}\n{t['credit'][l]}." for l in ('en', 'el')) + f"\n\n{t['terms_url']}\n"
-            if t['names']: packed[f'street-names-{town}.json'] = compact(t['names'])       # OpenStreetMap's, so not in that folder
-        packed[f"{folder or 'lines/'}{town}.geojson"] = '{"type":"FeatureCollection","features":[\n' + ',\n'.join(
-            compact({'type': 'Feature', 'properties': {k: s[k] for k in STRETCH}, 'geometry': {'type': 'LineString', 'coordinates': s['line']}}) for s in t['stretches']) + '\n]}'
-    body = io.BytesIO()
-    with zipfile.ZipFile(body, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for name, text in packed.items(): z.writestr(zipfile.ZipInfo(f'greece-street-widths/{name}'), text, zipfile.ZIP_DEFLATED, 9)
-    archive = save('greece-street-widths.zip', body.getvalue())
 
     today = datetime.date.today().isoformat()
     words = {}
@@ -426,11 +403,40 @@ def build(data, page, out):
         'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1))
     with open(f'{out}/_headers', 'w') as f: f.write(f'/data/{VERSION}/*\n  Access-Control-Allow-Origin: *\n')
 
-    template = page_folds.into(open(f'{page}/data.html', encoding='utf8').read())
-    head = {'mb': max(1, round(len(archive) / 1e6)), 'day': today}
-    parts = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{page_html(texts, describe(l), l, head)}</main>\n' for l in ('en', 'el'))
-    with open(f'{out}/data.html', 'w', encoding='utf8') as f: f.write(template.replace('__TITLE__', html.escape(texts['open.title']['en'])).replace('__DESCRIPTION__', html.escape(texts['open.lead']['en'])).replace('__CONTENT__', parts)
-                .replace('__OTHER_EN__', texts['language.other']['en']).replace('__OTHER_EL__', texts['language.other']['el']))
+    def workbooks():
+        for town, t in towns.items(): save(f'towns/{town}.xlsx', excel(t, books[town], texts, sources))
+    def download():
+        packed, together = {}, [s for t in towns.values() if t['in_combined_file'] for s in t['stretches']]
+        describe = lambda lang: described(texts, listed, sources, lang)
+        for lang, name in (('en', 'README.md'), ('el', 'README.el.md')): packed[name] = f"# {texts['open.title'][lang]}\n\n{texts['open.lead'][lang]}\n\n{texts['open.excel'][lang]}\n\n" + markdown(describe(lang))
+        packed['stretches.csv'], packed['widths.csv'] = tables(together)
+        packed['marks.csv'] = write(MARK_TABLE, (r for t in towns.values() if t['in_combined_file'] for r in t.get('rows', ())))
+        packed['features.csv'] = write(FEATURE_TABLE, (r for t in towns.values() if t['in_combined_file'] for r in feature_rows(t['things'])))
+        packed['findings.csv'] = write(FINDING_TABLE, ({'town': town, **{k + end: x[k][lang] for k in ('statement', 'counts', 'plan') for lang, end in (('en', ''), ('el', '_el'))}, **{k: x[k] for k in ('page', 'published', 'published_from', 'url')}} for town, x in sorted(cited.items())))
+        save('findings.csv', packed['findings.csv'])
+        packed['accessibility-plans.csv'] = write(PLAN_TABLE, ({'town': town, 'plan_state': x['state'], 'known': x['known']['en'], 'known_el': x['known']['el'], **{k: x[k] for k in PLAN_TABLE[4:]}} for town, x in sorted(plans.items())))
+        save('accessibility-plans.csv', packed['accessibility-plans.csv'])
+        packed['towns-and-sources.json'] = json.dumps({'towns': listed, 'sources': sources}, ensure_ascii=False, indent=1)
+        for town, t in towns.items():
+            folder = '' if t['in_combined_file'] else f'non-commercial-only/{town}/'
+            if folder:
+                packed[f'{folder}stretches.csv'], packed[f'{folder}widths.csv'] = t['tables']
+                if t['marked']: packed[f'{folder}marks.csv'] = write(MARK_TABLE, t['rows'])
+                if t['things']: packed[f'{folder}features.csv'] = write(FEATURE_TABLE, feature_rows(t['things']))
+                packed[f'{folder}TERMS.txt'] = '\n\n'.join(f"{t['name'][l]}. {t['terms'][l]}\n{t['credit'][l]}." for l in ('en', 'el')) + f"\n\n{t['terms_url']}\n"
+                if t['names']: packed[f'street-names-{town}.json'] = compact(t['names'])       # OpenStreetMap's, so not in that folder
+            packed[f"{folder or 'lines/'}{town}.geojson"] = '{"type":"FeatureCollection","features":[\n' + ',\n'.join(
+                compact({'type': 'Feature', 'properties': {k: s[k] for k in STRETCH}, 'geometry': {'type': 'LineString', 'coordinates': s['line']}}) for s in t['stretches']) + '\n]}'
+        body = io.BytesIO()
+        with zipfile.ZipFile(body, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            for name, text in packed.items(): z.writestr(zipfile.ZipInfo(f'greece-street-widths/{name}'), text, zipfile.ZIP_DEFLATED, 9)
+        archive = save('greece-street-widths.zip', body.getvalue())
+        template = page_folds.into(open(f'{page}/data.html', encoding='utf8').read())
+        head = {'mb': max(1, round(len(archive) / 1e6)), 'day': today}
+        parts = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{page_html(texts, describe(l), l, head)}</main>\n' for l in ('en', 'el'))
+        with open(f'{out}/data.html', 'w', encoding='utf8') as f: f.write(template.replace('__TITLE__', html.escape(texts['open.title']['en'])).replace('__DESCRIPTION__', html.escape(texts['open.lead']['en'])).replace('__CONTENT__', parts)
+                    .replace('__OTHER_EN__', texts['language.other']['en']).replace('__OTHER_EL__', texts['language.other']['el']))
+    return [workbooks, lambda: pack_squares(out, squares), download]
 
 
 # --- the description, once as blocks, then as a page and as the README in the download

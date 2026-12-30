@@ -12,7 +12,7 @@ There are no widths in the file, so the terms of a town's widths do not matter h
 import json, math, os
 from shapely import STRtree
 from shapely.geometry import LineString
-import build_health, build_to_school, near_ramps
+import again, build_health, build_to_school, near_ramps
 
 REACH = 100      # metres, as for the schools of the walking routes
 KINDS = ('school', 'health')
@@ -28,14 +28,14 @@ def named(places, streets):
             i = tree.nearest(ground); far = ground.distance(lines[i])
             if far <= REACH: yield {'name': o['name'], 'kind': kind, 'xy': o['xy'], 'osm': o['osm'], 'far': far, 'street': streets[i]['properties']}
 
-def build(data, out, towns, letters={}):
-    """letters: for each kind, the places with a picture and a letter, as (town, lat, lon)."""
+def find(data, towns):
+    """Where they lie, and the row of each: [name, kind, where it lies as a number, longitude, latitude, id of the nearest street, metres to it]."""
     found = []
     for file in dict.fromkeys(t.get('file') for t in towns.values()):
         path = f'{data}/places/{file}.json' if file else f'{data}/places.json'
         if not os.path.exists(path): continue
         with open(path, encoding='utf8') as f: places = json.load(f)
-        with open(f'{data}/{file or "segments"}.geojson', encoding='utf8') as f: streets = json.load(f)['features']
+        streets = again.read(f'{data}/{file or "segments"}.geojson')['features']
         has_parts = {a for a, t in towns.items() if t.get('parts')}
         for o in named(places['places'] if file else places, streets):
             town = o['street']['settlement']; found.append({**o, 'at': (town, o['street']['district']) if town in has_parts else (town,)})
@@ -45,6 +45,11 @@ def build(data, out, towns, letters={}):
         twin = any(r[:3] == [o['name'], KINDS.index(o['kind']), at.get(o['at'])] and math.dist(near_ramps._m(*r[3:5]), near_ramps._m(*o['xy'])) < REACH for r in rows)
         if ids & seen or twin: continue
         x, y = (round(v, 5) for v in o['xy']); seen |= ids
-        rows.append([o['name'], KINDS.index(o['kind']), at.setdefault(o['at'], len(at)), x, y, o['street']['id'], round(o['far']), *([1] if (o['at'][0], y, x) in letters.get(o['kind'], ()) else [])])
+        rows.append([o['name'], KINDS.index(o['kind']), at.setdefault(o['at'], len(at)), x, y, o['street']['id'], round(o['far'])])
+    return list(at), sorted(rows)
+
+def build(out, found, letters={}):
+    """found: what find() gave. letters: for each kind, the places with a picture and a letter, as (town, lat, lon). Their rows end in a 1."""
+    at, rows = found; rows = [r + [1] * ((at[r[2]][0], r[4], r[3]) in letters.get(KINDS[r[1]], ())) for r in rows]
     with open(f'{out}/named-places.json', 'w', encoding='utf8') as f:
-        json.dump({'kinds': KINDS, 'places': list(at), 'named': sorted(rows)}, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'kinds': KINDS, 'places': at, 'named': rows}, f, ensure_ascii=False, separators=(',', ':'))

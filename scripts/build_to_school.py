@@ -9,7 +9,7 @@ import json, os
 from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import nearest_points
-import near_ramps
+import again, near_ramps
 
 REACH = 100      # as in site/route.js
 UNNAMED = 'School or kindergarten'      # what the older file of Agios Nikolaos and Elounda calls one without a name
@@ -39,7 +39,7 @@ def build(data, out, towns):
         if os.path.exists(path):
             with open(path, encoding='utf8') as f: places = json.load(f)
             if file: places = places['places']
-        with open(f'{data}/{file or "segments"}.geojson', encoding='utf8') as f: streets = [x for x in json.load(f)['features'] if x['properties']['settlement'] == town or file]
+        streets = [x for x in again.read(f'{data}/{file or "segments"}.geojson')['features'] if x['properties']['settlement'] == town or file]
         with open(f'{out}/{town}-schools.json', 'w', encoding='utf8') as f: json.dump(schools(places, streets), f, ensure_ascii=False, separators=(',', ':'))
 
 def towns(out):

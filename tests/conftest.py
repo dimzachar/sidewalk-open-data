@@ -2,7 +2,7 @@
 
 The tests run side by side (see pytest.ini). Each process starts a site of its own, with databases of its own.
 """
-import fcntl, itertools, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
+import collections, fcntl, itertools, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
@@ -81,6 +81,17 @@ def details(page, says=''):
 def painted(page):
     """Wait until the map has painted what was asked of it so far. It paints with the next frame of the browser, which can be late on a busy machine, so a wait of some time is not enough."""
     page.evaluate("async () => { for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame) }")
+
+def many(page, script, arg=None):
+    """page.evaluate() for an answer about every street of a town. It comes as one text, because the browser takes several times longer to hand over thousands of small lists.
+    A figure that is no number stops the test, because JSON would turn it into null."""
+    return json.loads(page.evaluate("async arg => JSON.stringify(await (" + script + ")(arg), (k, v) => { if (typeof v === 'number' && !Number.isFinite(v)) throw Error(`${k} is ${v}`); return v; })", arg))
+
+def ask_once(page):
+    """From here on the page asks for each file once. For a test that goes through thousands of streets, where all need the same few files."""
+    page.evaluate("""() => { const real = fetch, had = new Map(); window.fetch = async (what, how) => {
+        if (how || typeof what !== 'string') return real(what, how);
+        if (!had.has(what)) had.set(what, real(what)); return (await had.get(what)).clone(); }; }""")
 
 def views(page):
     """The views the page offers, by the names in the "views" of a town. Ask with <=, as in {'walk', 'fix'} <= views(page), so that a later view breaks nothing.
@@ -174,3 +185,10 @@ def pytest_ignore_collect(collection_path):
     """SHARD=2/3 runs the second of three parts, so that GitHub can share the tests between machines."""
     if os.environ.get('SHARD') and collection_path.name.startswith('test_') and collection_path.suffix == '.py':
         part, parts = map(int, os.environ['SHARD'].split('/')); return True if collection_path.name not in shares(parts)[part - 1] else None
+
+TOOK = collections.Counter()
+def pytest_runtest_logreport(report): TOOK[Path(report.location[0]).name] += report.duration
+
+def pytest_terminal_summary(terminalreporter):
+    """The seconds of each file on this machine, for tests/seconds.json: GitHub shows them at the end of each part."""
+    if os.environ.get('SHARD'): terminalreporter.write_line('seconds ' + json.dumps({f: round(s) for f, s in sorted(TOOK.items())}))

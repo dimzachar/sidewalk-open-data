@@ -11,7 +11,7 @@ the middle of the street, "lat,lon" to about 100 m. The presses are stored under
 from collections import defaultdict
 import json, math, os
 from shapely.geometry import LineString
-import nameless
+import again, nameless
 from city_streets import pieces
 
 def streets(rows):
@@ -29,8 +29,7 @@ def streets(rows):
     return out
 
 def build(data, out, towns):
-    def read(name):
-        with open(f'{data}/{name}', encoding='utf8') as f: return json.load(f)
+    def read(name): return again.read(f'{data}/{name}')
     def write(name, x):
         with open(f'{out}/cant-pass/{name}.json', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
     os.makedirs(f'{out}/cant-pass/names'); os.makedirs(f'{out}/cant-pass/unnamed')

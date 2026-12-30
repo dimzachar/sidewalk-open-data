@@ -19,7 +19,7 @@ homes/<town>-near.json   what OpenStreetMap adds, apart from the widths because 
     looked      whether footpaths were looked up in this town. Elsewhere only streets that are steps are known
 """
 import html, json, os, re
-import build_health, build_town_pictures as B, build_to_school, build_walk, page_folds, town_files
+import again, build_health, build_town_pictures as B, build_to_school, build_walk, page_folds, town_files
 from address import SITE
 from page_folds import fold, folds, tabs
 
@@ -82,9 +82,9 @@ def files(data, page, out):
     for town, t in towns.items():
         file = t['map'].get('file') or 'segments'
         if file not in loaded:
-            with open(f'{data}/{file}.geojson', encoding='utf8') as f: loaded = {file: json.load(f)['features']}
+            loaded = {file: again.read(f'{data}/{file}.geojson')['features']}
         features = [x for x in loaded[file] if x['properties']['settlement'] == town]; parts = t['map'].get('parts')
-        with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: rows = json.load(f)['stretches']
+        rows = again.read(f'{out}/data/v1/towns/{town}.json')['stretches']
         # the streets of a town with districts meet where one has no drawn point, see build_walk.py
         line = dict(zip((x['properties']['id'] for x in features), build_walk.joined(features) if parts else (x['geometry']['coordinates'] for x in features)))
         districts = {x['properties']['id']: x['properties']['district'] for x in features} if parts else {}

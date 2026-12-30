@@ -3,22 +3,22 @@ Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replac
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, worker/town-pages.json, and
 worker/miss-places.json with the only names that worker/misses.ts may count.
 """
-import html, json, multiprocessing, os, re, shutil, sys
-import build_compare, build_coverage, build_health, build_news, build_open_data, build_search, build_promised, build_proposed, build_walk, near_ramps, pack, town_files
+import gc, glob, html, json, os, re, shutil, sys
+import again, build_compare, build_coverage, build_health, build_news, build_open_data, build_search, build_promised, build_proposed, build_walk, near_ramps, pack, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
+gc.disable()      # Python looks for circles of objects again and again while files are read. There are hardly any here, and it took a tenth of the time
 from pyproj import Transformer
 import build_streets
 import for_engines
 from address import GOOGLE, SITE
 from shapely.geometry import LineString
-import build_districts
+import build_area_pages, build_cant_pass, build_districts, build_hospital, build_legal, build_neighbourhoods, build_notfound, build_places, build_school, build_schools, build_space, build_stop, build_stops, build_to_school, build_worst, side_by_side
 import build_duel, build_duel_areas, build_homes, build_kept
 import city_lists, city_streets
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(PAGE, OUT, ignore=shutil.ignore_patterns('text'))      # the texts go into the page
-# the same widths for every town in one format, for other people's programs. It takes as long as all the rest, so it runs beside it
-open_data=multiprocessing.get_context('fork').Process(target=build_open_data.build,args=(DATA,PAGE,OUT));open_data.start()
+again.keep(glob.glob(f'{DATA}/*.geojson'))
 def packed(x):
     """A stretch as the page reads it: what is known, its line, and a line for each sidewalk that has a width or a condition."""
     p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date') and not re.fullmatch('basemap_.*_readings',k)}
@@ -32,45 +32,55 @@ def packed(x):
     return p
 def save(name,x):
     with open(f'{OUT}/{name}','w',encoding='utf8') as f:json.dump(x,f,ensure_ascii=False,separators=(',',':'))
-def load(name):return json.load(open(f'{DATA}/{name}.geojson',encoding='utf8'))['features']
-S=load('segments');save('segments.json',pack.rows([packed(x) for x in S]));known=[x['properties']['id'] for x in S]
-
+def load(name):return again.read(f'{DATA}/{name}.geojson')['features']
 def spot(x):
     """Where the page marks it. A ramp drawn as a line round a corner gets one mark, at the middle of the line."""
     xy=x['geometry']['coordinates'];return xy[len(xy)//2] if x['properties']['kind']=='ramp' and x['geometry']['type']=='LineString' else xy
 
-# a town with a file of its own is loaded only when a visitor opens it, one part at a time when it has parts
-towns=town_files.towns(DATA);search=build_search.Search()
-for town,t in towns.items():
-    if 'file' not in t:search.add(town,None,[x for x in S if x['properties']['settlement']==town]);continue
-    F=load(t['file']);known+=[x['properties']['id'] for x in F];N=json.load(open(f"{DATA}/{t['names']}.json",encoding='utf8')) if 'names' in t else None;A=load(t['access']) if 'access' in t else []
-    drawn=A+(load(t['crossings']) if 'crossings' in t else [])      # what the view "Crossings, ramps" shows. The routes and the places without a good ramp nearby read A alone
-    middle=city_streets.road_middle(F) if t.get('parts') else {}
-    for part in t.get('parts') or [None]:
-        rows=[x for x in F if part is None or x['properties']['district']==part]
-        save(t['file']+(f'-{part}' if part else '')+'.json',pack.rows([{**packed(x),**({'road_middle':middle[i]} if (i:=x['properties']['id']) in middle else {})} for x in rows]));search.add(town,part,rows,N)
-        slim=lambda some:[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in some]
-        if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',slim(x for x in drawn if part is None or x['properties']['district']==part))
-        # a crossing at the border of two parts can cross a street of the one and be counted to the other. The letters and the report of this part need it too
-        if A and part:mine={x['properties']['id'] for x in rows};save(f"{t['file']}-{part}-border-access.json",slim(x for x in A if x['properties']['district']!=part and mine&set(x['properties']['stretches'])))
-        if part and 'walk' in t['views']:save(f"{t['file']}-{part}-wide.json",pack.rows([{k:v for k,v in packed(x).items() if k not in('xl','xr')} for x in city_streets.wide_beside(F,part)]))      # for "A wider sidewalk close by"
-    if W:=build_walk.build(t,F,A):save(t['file']+'-walk.json',W)      # for the walking routes, as are the footpaths, which are never joined to the widths
-    if 'routes' in t['tools']:save(t['file']+'-paths.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('footpaths/'+town)]))
-    if 'links' in t:save(t['links']+'.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('links/'+town)]))      # streets that only lead from one measured street to the next
-    if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
-    if 'crossings' in t:json.dump({**json.load(open(f"{DATA}/{t['access']}.geojson",encoding='utf8')),'features':drawn},open(f"{OUT}/{t['access']}.geojson",'w',encoding='utf8'),ensure_ascii=False)      # one file to save, as the view shows them together
-    for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
-    if 'places' in t:near=json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8'));save(t['places']+'.json',{**near,'places':build_health.without_practices(near['places'])})      # loaded with the view "Fix first", and never joined to the widths here
-    if t.get('parts'):
-        save(f"{t['file']}-city-streets.json",city_streets.build(F))      # what holds for a street in all its districts together
-        for name,rows in city_lists.build(F).items():save(f"{t['file']}-city-{name}.json",rows)      # the lists of problems for all districts together
-        if 'places' in t:save(f"{t['file']}-city-fix.json",city_lists.fix(F,{**near,'places':build_health.without_practices(near['places'])}))
-    if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
-    if W:=build_promised.build(DATA,PAGE,town):save(t['file']+'-promised.json',W)      # the sidewalks that a plan promised, for the list of those that were not built
-    if W:=build_proposed.build(DATA,PAGE,town):save(t['file']+'-proposed.json',W)      # the works that a plan proposes, as its own maps draw them
-    if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
+towns=town_files.towns(DATA)
+def write_towns():
+    """The streets of each town as the page reads them, with the search. A town with a file of its own is loaded only when a visitor opens it, one part at a time when it has parts."""
+    S=load('segments');save('segments.json',pack.rows([packed(x) for x in S]));known=[x['properties']['id'] for x in S];search=build_search.Search()
+    for town,t in towns.items():
+        if 'file' not in t:search.add(town,None,[x for x in S if x['properties']['settlement']==town]);continue
+        F=load(t['file']);known+=[x['properties']['id'] for x in F];N=json.load(open(f"{DATA}/{t['names']}.json",encoding='utf8')) if 'names' in t else None;A=load(t['access']) if 'access' in t else []
+        drawn=A+(load(t['crossings']) if 'crossings' in t else [])      # what the view "Crossings, ramps" shows. The routes and the places without a good ramp nearby read A alone
+        middle=city_streets.road_middle(F) if t.get('parts') else {}
+        for part in t.get('parts') or [None]:
+            rows=[x for x in F if part is None or x['properties']['district']==part]
+            save(t['file']+(f'-{part}' if part else '')+'.json',pack.rows([{**packed(x),**({'road_middle':middle[i]} if (i:=x['properties']['id']) in middle else {})} for x in rows]));search.add(town,part,rows,N)
+            slim=lambda some:[{k:v for k,v in {**x['properties'],'xy':spot(x)}.items() if v is not None and k not in('settlement','district')} for x in some]
+            if A:save(t['file']+(f'-{part}' if part else '')+'-access.json',slim(x for x in drawn if part is None or x['properties']['district']==part))
+            # a crossing at the border of two parts can cross a street of the one and be counted to the other. The letters and the report of this part need it too
+            if A and part:mine={x['properties']['id'] for x in rows};save(f"{t['file']}-{part}-border-access.json",slim(x for x in A if x['properties']['district']!=part and mine&set(x['properties']['stretches'])))
+            if part and 'walk' in t['views']:save(f"{t['file']}-{part}-wide.json",pack.rows([{k:v for k,v in packed(x).items() if k not in('xl','xr')} for x in city_streets.wide_beside(F,part)]))      # for "A wider sidewalk close by"
+        if W:=build_walk.build(t,F,A):save(t['file']+'-walk.json',W)      # for the walking routes, as are the footpaths, which are never joined to the widths
+        if 'routes' in t['tools']:save(t['file']+'-paths.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('footpaths/'+town)]))
+        if 'links' in t:save(t['links']+'.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('links/'+town)]))      # streets that only lead from one measured street to the next
+        if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
+        if 'crossings' in t:json.dump({**json.load(open(f"{DATA}/{t['access']}.geojson",encoding='utf8')),'features':drawn},open(f"{OUT}/{t['access']}.geojson",'w',encoding='utf8'),ensure_ascii=False)      # one file to save, as the view shows them together
+        for end in ('csv','geojson'):shutil.copyfile(f"{DATA}/{t['file']}.{end}",f"{OUT}/{t['file']}.{end}")
+        if 'places' in t:near=json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8'));save(t['places']+'.json',{**near,'places':build_health.without_practices(near['places'])})      # loaded with the view "Fix first", and never joined to the widths here
+        if t.get('parts'):
+            save(f"{t['file']}-city-streets.json",city_streets.build(F))      # what holds for a street in all its districts together
+            for name,rows in city_lists.build(F).items():save(f"{t['file']}-city-{name}.json",rows)      # the lists of problems for all districts together
+            if 'places' in t:save(f"{t['file']}-city-fix.json",city_lists.fix(F,{**near,'places':build_health.without_practices(near['places'])}))
+        if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
+        if W:=build_promised.build(DATA,PAGE,town):save(t['file']+'-promised.json',W)      # the sidewalks that a plan promised, for the list of those that were not built
+        if W:=build_proposed.build(DATA,PAGE,town):save(t['file']+'-proposed.json',W)      # the works that a plan proposes, as its own maps draw them
+        if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
-search.save(OUT)
+    search.save(OUT)
+    with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
+        json.dump(known, f)
+
+# these steps read only data/, so they run beside what follows
+early=side_by_side.start(
+    towns=[write_towns],
+    unnamed=[lambda:build_cant_pass.build(DATA,OUT,towns),        # the streets for which "I can't pass here" can be pressed
+             lambda:build_neighbourhoods.build(DATA,OUT,towns,town_files.texts(DATA,PAGE))])        # the neighbourhoods that the search box finds by name
+# the same widths for every town in one format, for other people's programs. Many steps below read them; those in open_data are only for the download
+open_data=build_open_data.begin(DATA,PAGE,OUT);again.keep(glob.glob(f'{OUT}/data/v1/towns/*.json'))
 
 # every text is in text.json or in the file of a town, in both languages. The page carries those that every visitor needs, and starts out in English for readers without scripts
 T=town_files.texts(DATA,PAGE);page,about=town_files.split(DATA,PAGE);own_words=about
@@ -160,13 +170,9 @@ for name, x in (('towns.json', towns), ('published_widths.json', town_files.publ
     with open(f'{OUT}/{name}', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.json'), 'w') as f:
     json.dump({'pages': town_files.pages(DATA), 'unchecked': town_files.unchecked(DATA)}, f)      # what the nightly checks open
-with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
-    json.dump(known, f)
 greece=town_files.municipalities(DATA)
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.json'), 'w') as f:
     json.dump({'municipalities':list(greece),'towns':list(towns)}, f)
-open_data.join()
-if open_data.exitcode:sys.exit('The open dataset was not built: the reason is above.')
 import build_town_pictures;pictures=build_town_pictures.build(DATA,PAGE,OUT,SITE)
 import build_embed;build_embed.build(PAGE,OUT,T)        # the map of one town or street that other sites can show, and the rule that they can show nothing else
 # The figure on a town's picture and on its map in articles is also under its headline on the page, where that has another figure (of one district) or none (planned widths).
@@ -188,25 +194,28 @@ const reach=/^#(-\\d+)?(\\/reach\\/[-\\d.,]+\\/[a-z]+)$/.exec(location.hash); //
 location.replace(reach?'./#{a}'+(reach[1]||'')+reach[2]:(q.get('lang')==='el'?'./el':'./')+'#{a}'+(/^\\d+$/.test(part)?'-'+part:'')+(/^[-\\d.,]+$/.test(route)&&/^[a-z-]*$/.test(choices)?'/route/'+route+'/'+choices:street&&at?'/'+encodeURIComponent(street)+'/'+at+(['/ask','/here','/write'].find(x=>q.has(x.slice(1)))||''):q.has('report')?'/report':''));
 </script></head><body><p><a href="./#{a}">{T['preview.open']['el']} / {T['preview.open']['en']}</a></p></body></html>
 ''')
-import build_cant_pass;build_cant_pass.build(DATA,OUT,towns)        # the streets for which "I can't pass here" can be pressed
-import build_area_pages,build_hospital,build_legal,build_neighbourhoods,build_notfound,build_places,build_school,build_schools,build_space,build_stop,build_stops,build_to_school,build_worst,side_by_side
-side_by_side.run(
-    streets=[lambda:build_streets.build(DATA,PAGE,OUT)],       # the streets as text, for people who cannot read the map
-    schools=[lambda:build_to_school.build(DATA,OUT,towns),        # the schools for the walking routes, which /schools links to
-             lambda:build_schools.build(DATA,PAGE,OUT)],        # the pages of the schools and bus stops with narrow or missing sidewalks
+early()
+done=side_by_side.run(
+    school=[lambda:build_school.build(DATA,PAGE,OUT,preview)],        # the page of one school, with a picture and a letter
+    streets=[lambda:build_streets.build(DATA,PAGE,OUT),       # the streets as text, for people who cannot read the map
+             lambda:build_compare.build(DATA,PAGE,OUT,preview,build_worst.build(DATA,PAGE,OUT,preview))],        # the page that ranks and grades the towns that can be compared, which links the lists of the worst streets. Those change what is said beside a town's picture, which the step before reads
+    homes=[lambda:build_duel.build(DATA,PAGE,OUT,build_homes.build(DATA,PAGE,OUT),preview)],        # the page that compares two homes, and the game between two streets, which reads the same files
     stops=[lambda:build_stops.build(DATA,PAGE,OUT),
            lambda:build_stop.build(DATA,PAGE,OUT,preview),        # the page of one of those stops, with a picture and a letter
            lambda:build_health.build(DATA,PAGE,OUT)],       # the same page for hospitals, health centres and similar services
-    places=[lambda:build_places.build(DATA,OUT,towns,{'school':build_school.build(DATA,PAGE,OUT,preview),'health':build_hospital.build(DATA,PAGE,OUT,preview)}),        # the pages of one school and of one hospital, with a picture and a letter, and the schools and health services that the search box finds by name
-            lambda:build_compare.build(DATA,PAGE,OUT,preview,build_worst.build(DATA,PAGE,OUT,preview))],        # the page that ranks and grades the towns that can be compared, which links the lists of the worst streets
-    neighbourhoods=[lambda:build_neighbourhoods.build(DATA,OUT,towns,T),        # the neighbourhoods that the search box finds by name
-                    lambda:build_duel.build(DATA,PAGE,OUT,build_homes.build(DATA,PAGE,OUT),preview),        # the page that compares two homes, which starts from those neighbourhoods, and the game between two streets, which reads the same files
-                    lambda:build_area_pages.build(DATA,PAGE,OUT,SITE,T,preview,pictures),     # an address and a picture for each of them, to send to people
+    workbooks=open_data[:1],
+    download=open_data[1:],
+    schools=[lambda:build_to_school.build(DATA,OUT,towns),        # the schools for the walking routes, which /schools links to
+             lambda:build_schools.build(DATA,PAGE,OUT)],        # the pages of the schools and bus stops with narrow or missing sidewalks
+    neighbourhoods=[lambda:build_area_pages.build(DATA,PAGE,OUT,SITE,T,preview,pictures),     # an address and a picture for each neighbourhood, to send to people
                     lambda:build_duel_areas.build(DATA,PAGE,OUT,preview)],     # and what leads from there to the game between two of them
+    places=[lambda:build_places.find(DATA,towns)],
     others=[lambda:build_legal.build(DATA,PAGE,OUT),        # the terms, the privacy page and llms.txt
             lambda:build_coverage.build(DATA,PAGE,OUT),       # the page that says which towns are here, and why the others are not
             lambda:build_space.build(DATA,PAGE,OUT),          # the page that shows how streets are shared between road and sidewalk
-            lambda:build_notfound.build(DATA,PAGE,OUT)])       # the page for an address that does not exist
+            lambda:build_notfound.build(DATA,PAGE,OUT)],       # the page for an address that does not exist
+    health=[lambda:build_hospital.build(DATA,PAGE,OUT,preview)])        # the same page for hospitals and similar services
+build_places.build(OUT,done['places'],{k:done[k] for k in('school','health')})        # the schools and health services that the search box finds by name
 for town,t in towns.items():
     if t.get('file') and t.get('access'):near_ramps.letters(DATA,OUT,town,t['file'])        # the places without a good ramp nearby lead to their own page, where they have one
 build_schools.every_one(OUT,T)        # the lists of the schools and hospitals with a page of their own, which are all written by now

@@ -8,7 +8,7 @@ import PIL
 
 HERE = Path(__file__).parent
 KEPT = HERE.parent / '.pictures'
-OLD = 14 * 86400      # seconds: a picture that no build used for so long is thrown away
+OLD = 2 * 86400      # seconds: a picture that no build used for so long is thrown away. In 14 days ten times as many piled up as a build uses, and each machine on GitHub fetches them all
 
 @functools.cache
 def drawing():
@@ -20,7 +20,8 @@ def drawing():
 def save(file, make, *of):
     """Write a picture to a file: the one kept, or what make() draws. of: everything that make() uses, as plain values."""
     name = hashlib.sha256(repr((drawing(), of)).encode()).hexdigest(); kept = KEPT / f'{name}.png'
-    if kept.exists(): os.utime(kept); shutil.copyfile(kept, file); return
+    try: os.utime(kept); shutil.copyfile(kept, file); return
+    except FileNotFoundError: pass      # not kept, or tidy() has just thrown it away
     KEPT.mkdir(exist_ok=True); make().save(file)
     part = KEPT / f'{name}.{os.getpid()}'; shutil.copyfile(file, part); part.replace(kept)      # never half a picture under its name
 

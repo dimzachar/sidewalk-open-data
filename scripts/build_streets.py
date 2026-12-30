@@ -15,7 +15,7 @@ scripts/build_site.py runs it, from the open dataset that build_open_data.py has
 """
 import html, json, math, os, re, unicodedata
 from collections import defaultdict
-import for_engines, nameless, side_by_side, town_files
+import again, for_engines, nameless, side_by_side, town_files
 from build_legal import operator
 from build_open_data import middle
 from figures import figure, put
@@ -212,11 +212,11 @@ def longest(T, tables, room):
 def one_town(town, t, index, data, out, words, who, save):
     """All the pages of one town. Gives the number of its street names, and whether it has any width of today."""
     esc, info = html.escape, index['towns'][town]
-    with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: S = json.load(f)['stretches']
+    S = again.read(f'{out}/data/v1/towns/{town}.json')['stretches']
     if 'names' not in t: nameless.tell(out, town, S)      # what it says of a street holds the names of others
     district = None
     if t.get('parts'):
-        with open(f"{data}/{t['file']}.geojson", encoding='utf8') as f: district = {x['properties']['id']: str(x['properties']['district']) for x in json.load(f)['features']}
+        district = {x['properties']['id']: str(x['properties']['district']) for x in again.read(f"{data}/{t['file']}.geojson")['features']}
     crossing = defaultdict(set)
     for s in S:
         if s['street_name']:

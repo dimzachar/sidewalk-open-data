@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 from shapely.geometry import LineString
 import town_files
-from conftest import choose, find
+from conftest import ask_once, choose, find, many
 from test_ends import divided, next_door
 from test_map import ready
 from test_whole_street import GAP, in_class, side
@@ -70,7 +70,7 @@ def test_every_text_says_what_the_data_gives(visit, town, district):
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
     page.goto('about:blank'); page.goto(f'{page.site}#{town}' + (f'-{district}' if district else '')); ready(page); t = TOWNS[town]
     if 'names' in t: page.evaluate("async f => { window.names = await (await fetch(f + '.json')).json(); }", t['names'])
-    got, want = page.evaluate(EVERY, [t.get('file', 'segments') + (f'-{district}' if district else ''), district]), expected(town, district)
+    ask_once(page); got, want = many(page, EVERY, [t.get('file', 'segments') + (f'-{district}' if district else ''), district]), expected(town, district)
     assert got.keys() == want.keys() and any(want.values()); rows = [f['properties'] for f in load(t.get('file', 'segments') + '.geojson')['features']]
     street = {p['id']: p.get('street_name') for p in rows}; outlined = {p['id'] for p in rows if any(p.get(f'outline_sidewalk_{s}_width_m') for s in ('left', 'right'))}
     for i, text in got.items():

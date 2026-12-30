@@ -10,7 +10,7 @@ scripts/build_site.py runs it, so a new town is on the page by itself: with a fi
 - A town has a figure from LEAST km. Nothing is ranked: a survey, a survey of main streets and distances on a drawing are not alike. Towns are listed by name, by kind of source.
 """
 import html, json, re, unicodedata
-import page_folds, room, town_files
+import again, page_folds, room, town_files
 from address import SITE
 from page_folds import fold, folds, tabs
 from figures import figure, put
@@ -43,7 +43,7 @@ def load(data, out):
     with open(f'{base}/index.json', encoding='utf8') as f: index = json.load(f)
     towns = {}
     for n, t in files.items():
-        with open(f'{base}/towns/{n}.json', encoding='utf8') as f: stretches = json.load(f)['stretches']
+        stretches = again.read(f'{base}/towns/{n}.json')['stretches']
         m = measure(stretches)
         towns[n] = {'m': m, 'room': room.count(stretches), 'note': t.get('space', {}).get('note'), 'year': t['map'].get('surveyed') or '', 'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'],
                     'sources': [index['sources'][s] for s in sorted(m['sources'])] if m else []}

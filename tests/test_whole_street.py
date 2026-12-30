@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from shapely.geometry import LineString
 import town_files
-from conftest import choose, find
+from conftest import choose, find, many
 from test_ends import divided, next_door
 from test_map import ready
 from figures import figure
@@ -69,7 +69,7 @@ def test_every_street_is_what_the_data_gives(visit, town, district):
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
     page.goto('about:blank'); page.goto(f'{page.site}#{town}' + (f'-{district}' if district else '')); ready(page); t = TOWNS[town]
     if 'names' in t: page.evaluate("async f => { window.names = await (await fetch(f + '.json')).json(); }", t['names'])
-    got, want = page.evaluate(EVERY, t.get('file', 'segments') + (f'-{district}' if district else '')), expected(town, district)
+    got, want = many(page, EVERY, t.get('file', 'segments') + (f'-{district}' if district else '')), expected(town, district)
     assert got.keys() == want.keys()
     off = {i: (got[i], want[i]) for i in want if got[i][1] != want[i][1] or got[i][4] != want[i][4] or any(abs(got[i][n] - want[i][n]) > 1 for n in (0, 2, 3))}
     assert not off, (len(off), list(off.items())[:3])
@@ -106,7 +106,7 @@ def test_a_street_that_is_looked_up_opens_at_its_narrowest_known_stretch(visit, 
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
     page.goto('about:blank'); page.goto(f'{page.site}#{town}' + (f'-{district}' if district else '')); ready(page); t = TOWNS[town]
     if 'names' in t: page.evaluate("async f => { window.names = await (await fetch(f + '.json')).json(); }", t['names'])
-    got, want = page.evaluate(NAMED, t.get('file', 'segments') + (f'-{district}' if district else '')), expected(town, district)
+    got, want = many(page, NAMED, t.get('file', 'segments') + (f'-{district}' if district else '')), expected(town, district)
     names = load(t['names'] + '.json') if 'names' in t else {}; by = defaultdict(list)
     for f in load(t.get('file', 'segments') + '.geojson')['features']:
         p = f['properties']; name = p.get('street_name') or names.get(p['id'])

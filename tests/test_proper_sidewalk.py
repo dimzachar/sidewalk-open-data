@@ -7,6 +7,7 @@ from PIL import Image
 import town_files
 from test_map import english, ready
 from test_share import KINDS, open_street, stretches
+from conftest import many
 
 ROOT = Path(__file__).parent.parent
 TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', ROOT / 'site')
@@ -34,7 +35,7 @@ def expected(left, right, road):
 def test_what_fits_follows_from_the_widths_of_every_stretch_and_the_total_stays(visit):
     page = ready(visit()); page.add_script_tag(url='picture.js'); seen = Counter()
     for town in TOWNS:
-        got = page.evaluate("""async town => { const { plan } = await import('./features/proper-sidewalk.js'), end = v => v === Infinity ? 999 : v;
+        got = many(page, """async town => { const { plan } = await import('./features/proper-sidewalk.js'), end = v => v === Infinity ? 999 : v;
             return (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => { const f = Picture.facts(s), p = plan(f);
               return { is: p.is, to: p.to, state: f.state, road: p.road?.map(end), sides: p.sides?.map(x => x && x.map(end)), gives: p.gives }; }); }""", town)
         for s, p in zip(stretches(town), got, strict=True):

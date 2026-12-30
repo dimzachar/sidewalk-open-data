@@ -4,7 +4,7 @@ import json, math, re
 from pathlib import Path
 import pytest
 from shapely.geometry import LineString
-from conftest import choose, find
+from conftest import choose, find, many
 from test_map import ready
 from figures import figure
 
@@ -45,7 +45,7 @@ EVERY = '''async town => {
 def test_every_street_is_what_the_data_gives(visit, town):
     page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
-    page.goto('about:blank'); page.goto(f'{page.site}#{town}'); ready(page); got, want = page.evaluate(EVERY, town), expected(town)
+    page.goto('about:blank'); page.goto(f'{page.site}#{town}'); ready(page); got, want = many(page, EVERY, town), expected(town)
     assert got.keys() == want.keys() and len(got) > 300
     off = {i: (got[i], want[i]) for i in want if got[i][1:3] != want[i][1:3] or got[i][4] != want[i][4] or any(abs(got[i][n] - want[i][n]) > 1 for n in (0, 3))}
     assert not off, (len(off), list(off.items())[:3])
@@ -101,7 +101,7 @@ NAMED = """async town => {
 def test_a_street_that_is_looked_up_opens_where_the_plan_is_narrowest(visit, town):
     page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript'))
-    page.goto('about:blank'); page.goto(f'{page.site}#{town}'); ready(page); got, want = page.evaluate(NAMED, town), expected(town); by = defaultdict(list)
+    page.goto('about:blank'); page.goto(f'{page.site}#{town}'); ready(page); got, want = many(page, NAMED, town), expected(town); by = defaultdict(list)
     for f in streets(town):
         if f['properties']['street_name']: by[f['properties']['street_name']].append(f['properties'])
     assert got.keys() == by.keys() and sum(map(bool, got.values())) > 20

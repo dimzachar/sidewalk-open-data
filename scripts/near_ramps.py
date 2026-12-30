@@ -23,6 +23,7 @@ from collections import Counter, defaultdict
 from pyproj import Transformer
 from shapely import STRtree, transform, union_all
 from shapely.geometry import LineString, Point, Polygon
+import again
 
 NEAR, KINDS = 100, ('school', 'bus_stop')
 LEVEL = 'pedestrian_street'      # the survey's kind "Ισοσταθμία ή πεζόδρομος": level with the street, or at a pedestrian street
@@ -161,7 +162,7 @@ def letters(data, out, town, file):
     def pages(kind):
         with open(f'{out}/{kind}/{town}.json', encoding='utf8') as f: return {tuple(p['at']) for p in json.load(f)['places'] if p['streets']}
     at = lambda o: tuple(round(v, 5) for v in reversed(o['xy'])); school, stop = pages('school'), pages('stop')
-    with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: streets = json.load(f)['stretches']
+    streets = again.read(f'{out}/data/v1/towns/{town}.json')['stretches']
     with open(f'{data}/places/{file}.json', encoding='utf8') as f: stops = [p for p in json.load(f)['places'] if p['kind'] == 'bus_stop']
     first = {at(x): at(one) for one, both in build_stops.together(build_stops.town_stops(streets, stops)['listed']) for x in both}      # the two directions of a line share a page
     for o in d['places']:

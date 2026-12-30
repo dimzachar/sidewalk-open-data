@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 import town_files
-from conftest import tap, unfold
+from conftest import many, tap, unfold
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -65,7 +65,7 @@ def test_the_ends_of_a_class_are_not_rounded(visit):
     """A class such as 1.55-2.0 has the two figures that the source printed."""
     page = ready(visit()); page.add_script_tag(url='picture.js'); seen = set()
     for town in ('ilioupoli', 'rethymno', 'serres', 'athens'):
-        got = page.evaluate("""async town => { const index = await (await fetch('data/v1/index.json')).json(), t = { T: (k, v) => v?.w || '', num: (v, d) => d == null ? String(v) : v.toFixed(d), lang: 'en', name: '' };
+        got = many(page, """async town => { const index = await (await fetch('data/v1/index.json')).json(), t = { T: (k, v) => v?.w || '', num: (v, d) => d == null ? String(v) : v.toFixed(d), lang: 'en', name: '' };
             return (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => { const f = Picture.facts(s); return f.whole || f.foot ? [] : Picture.texts(t, s, f, index).labels.map(l => l[1]); }); }""", town)
         for s, labels in zip(stretches(town), got, strict=True):
             for w, label in zip([next((w for w in s['widths'] if (w['part'], w['side']) == ('sidewalk', d)), None) for d in ('left', 'right')], labels[::2]):
@@ -76,7 +76,7 @@ def test_the_sentence_and_the_widths_of_every_stretch_hold(visit):
     """For every stretch of every town: which sentence the picture gets, and which widths it draws, against the dataset."""
     page = ready(visit()); page.add_script_tag(url='picture.js'); said = Counter()
     for town in TOWNS:
-        got = page.evaluate("""async town => (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => {const f = Picture.facts(s);
+        got = many(page, """async town => (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => {const f = Picture.facts(s);
             return [Picture.message(f), f.state, [f.left, f.right, f.road, f.whole, ...f.least].filter(Boolean).map(w => [w.state, w.kind])]})""", town)
         for s, ((say, *n), state, used) in zip(stretches(town), got, strict=True):
             say = say.removeprefix('sharing.say.'); said[say] += 1
