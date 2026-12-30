@@ -1,0 +1,9 @@
+{
+ "nameless.between": {"en": "between {a} and {b}", "el": "από {a} έως {b}"},
+ "nameless.off": {"en": "off {a}", "el": "στη συμβολή με {a}"},
+ "nameless.near": {"en": "near {a}", "el": "κοντά στον δρόμο {a}"},
+ "nameless.at": {"en": "at {at}", "el": "στο σημείο {at}"},
+ "nameless.title": {"en": "Unnamed street {where}", "el": "Δρόμος χωρίς όνομα, {where}"},
+ "nameless.street": {"en": "an unnamed street {where}", "el": "χωρίς όνομα, {where}"},
+ "nameless.point": {"en": "It has no name on the map. Its middle is at {at} (latitude, longitude).", "el": "Δεν έχει όνομα στον χάρτη. Η μέση του είναι στο σημείο {at} (γεωγραφικό πλάτος, μήκος)."}
+}

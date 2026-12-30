@@ -1,0 +1,94 @@
+"""A street without a name is called by the streets with a name that it meets, on the card, in the letter and in what people send, and its presses are kept under a point of the map."""
+import json, math
+from collections import Counter
+from pathlib import Path
+import pytest
+import town_files
+from conftest import unfold
+from test_cant_pass import answers, built, numbers
+from test_map import english, ready
+from test_report import report, section
+
+ROOT = Path(__file__).parent.parent
+TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', ROOT / 'site')
+SINCE = '2026-12-27'
+
+def rows(town):
+    t = TOWNS[town]; read = lambda n: json.loads((ROOT / f'data/{n}').read_text(encoding='utf8')); names = read(t['names'] + '.json') if 'names' in t else {}
+    return {f['properties']['id']: (f['properties'].get('street_name') or names.get(f['properties']['id']), f['geometry']['coordinates'], f['properties']) for f in read(t.get('file', 'segments') + '.geojson')['features'] if f['properties']['settlement'] == town}
+
+def away(c, line):
+    """Metres from a point to a line."""
+    k = math.cos(math.radians(c[1])) * 111320; q = [((x - c[0]) * k, (y - c[1]) * 110950) for x, y in line]; best = math.inf
+    for (x, y), (u, v) in zip(q, q[1:]):
+        dx, dy = u - x, v - y; long = dx * dx + dy * dy; t = max(0, min(1, -(x * dx + y * dy) / long)) if long else 0; best = min(best, math.hypot(x + t * dx, y + t * dy))
+    return best
+
+def test_every_stretch_without_a_name_belongs_to_one_street_that_the_worker_knows():
+    for town in TOWNS:
+        all_, blocks, known = rows(town), built(f'unnamed/{town}'), built(f'names/{town}')
+        assert Counter(i for b in blocks.values() for i in b['ids']) == Counter(i for i, (n, *_) in all_.items() if not n), town
+        assert known.get('', []) == list(blocks) and '' not in built(town), town      # a press is counted under no name and this spot
+        for spot, b in blocks.items():
+            lat, lon = map(float, spot.split(',')); assert min(away((lon, lat), all_[i][1]) for i in b['ids']) < 12, (town, spot)      # the spot is on the street
+            assert len(b['at']) == {'between': 2, 'off': 1, 'near': 1, None: 0}[b['how']] and len(set(b['at'])) == len(b['at'])
+
+@pytest.mark.parametrize('town', ['eleousa', 'preveza', 'chania', 'agios-nikolaos'])
+def test_the_streets_that_are_named_are_really_there(town):
+    all_ = rows(town); named = {}
+    for n, line, _ in all_.values():
+        if n: named.setdefault(n, []).append(line)
+    for spot, b in built(f'unnamed/{town}').items():
+        ends = [c for i in b['ids'] for c in (all_[i][1][0], all_[i][1][-1])]; loose = [c for c in ends if ends.count(c) == 1]
+        for n in b['at']:
+            if b['how'] == 'near': lat, lon = map(float, spot.split(',')); assert min(away((lon, lat), q) for q in named[n]) < 165
+            else: assert min(away(c, q) for c in loose or ends for q in named[n]) < 3.5, (spot, n)      # it meets the street at one of its ends
+        if b['how'] is None: lat, lon = map(float, spot.split(',')); assert min(away((lon, lat), q) for on in named.values() for q in on) > 135, spot
+
+def opened(page, town, how, also=lambda p: True, locale='en'):
+    """Opens the first such street by the link of its first stretch, as somebody who got it would. Gives the spot, the street and the stretch."""
+    all_ = rows(town); spot, b = next((s, b) for s, b in built(f'unnamed/{town}').items() if b['how'] == how and also([all_[i][2] for i in b['ids']])); (x, y), (u, v) = all_[b['ids'][0]][1][0], all_[b['ids'][0]][1][-1]
+    page.goto('about:blank'); page.goto(f"{page.site}#{town}/{b['ids'][0]}/{(y + v) / 2:.5f},{(x + u) / 2:.5f}"); page.locator('#nameless').wait_for(); unfold(page); return spot, b, all_[b['ids'][0]][2]
+
+def narrow(ps):
+    return all(p['road_class'] not in ('pedestrian', 'steps', 'footway') and not p.get('on_foot') for p in ps)
+
+def said(b, l, page=None):
+    names = [page.evaluate('n => latin(n)', n) if page and l == 'en' else n for n in b['at']]; return TEXT[f"nameless.{b['how']}"][l].replace('{a}', names[0]).replace('{b}', names[-1])
+
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+def test_the_card_the_press_the_letter_and_the_message_say_where_it_is(visit, locale):
+    l = locale[:2]; page = visit(390, 844, town='eleousa', locale=locale); numbers(page); sent = answers(page, 201, {'n': 10, 'since': SINCE})
+    page.add_init_script("navigator.share = async x => { self.shared = x.text; };"); spot, b, _ = opened(page, 'eleousa', 'between', narrow)
+    where = said(b, l, page); assert page.inner_text('#nameless').lower() == where.lower() and page.inner_text('#card h3') == TEXT['card.unnamed'][l]
+    page.click('#cant-press'); page.locator('#cant-n').wait_for(); assert sent == [{'town': 'eleousa', 'street': '', 'spot': spot}] and page.locator('#cant-press').is_disabled()
+    page.click('#cant-ask'); page.wait_for_function('self.shared'); text = page.evaluate('self.shared'); assert said(b, l) in text or where in text; assert '&ask' in text
+    page.click('#feature-street-ask-town summary'); page.wait_for_selector('#ask-body'); letter = page.input_value('#ask-body')
+    assert f"χωρίς όνομα, {said(b, 'el')} (" in letter and spot.replace(',', ', ') in letter and 'undefined' not in letter and 'null' not in letter and not [w for w in ('{', '}') if w in letter]
+    if l == 'el': assert not english(page) - {'email', 'gov', 'gr', 'zitsa'}      # the address of the municipality
+    page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
+
+def test_what_was_pressed_is_remembered_and_the_other_stretches_are_the_same_street(visit):
+    page = visit(town='preveza'); numbers(page); answers(page, 201, {'n': None, 'since': SINCE}); spot, b, _ = opened(page, 'preveza', 'off', lambda ps: len(ps) > 1)
+    page.click('#cant-press'); page.wait_for_function("document.getElementById('cant-msg').textContent.startsWith('Counted')")
+    assert page.evaluate("localStorage.getItem('cannot_pass')") == json.dumps([f'preveza||{spot}'])
+    page.click('#feature-street-whole-plan summary'); rows_ = page.locator('#feature-street-whole-plan .rk'); rows_.first.wait_for(); assert page.locator('.find-band').count() == len(b['ids'])
+    page.click('#lang'); page.wait_for_function("t => document.getElementById('cant-msg')?.textContent === t", arg=TEXT['cant-pass.yours']['el']); assert page.locator('#cant-press').is_disabled() and page.locator('#nameless').count() == 1 and not page.problems
+
+def test_a_street_that_nothing_names_is_called_by_its_point(visit):
+    page = visit(town='preveza'); numbers(page); spot, _, _ = opened(page, 'preveza', None); assert page.inner_text('#nameless') == 'At ' + spot.replace(',', ', ') and page.locator('#cant-press').is_enabled() and not page.problems
+
+def test_without_the_list_the_card_stays_as_it_was(visit):
+    page = visit(town='eleousa'); numbers(page); page.route('**/cant-pass/unnamed/*', lambda r: r.abort()); all_ = rows('eleousa'); i, (_, line, _) = next((i, r) for i, r in all_.items() if not r[0])
+    page.goto('about:blank'); page.goto(f"{page.site}#eleousa/{i}/{(line[0][1] + line[-1][1]) / 2:.5f},{(line[0][0] + line[-1][0]) / 2:.5f}"); page.wait_for_function("document.querySelector('#card h3')?.textContent === 'Unnamed street'"); page.wait_for_load_state('networkidle')
+    assert page.locator('#cant').count() == 0 and page.locator('#nameless').count() == 0 and page.locator('#street-share').count() == 1
+
+@pytest.mark.parametrize('how', ['between', 'near'])
+def test_the_picture_the_poster_and_the_message_of_a_shared_one(visit, how):
+    page = visit(390, 844, town='eleousa'); numbers(page); page.add_init_script("navigator.canShare = () => true; navigator.share = async x => { self.shared = x.text; };"); _, b, _ = opened(page, 'eleousa', how, narrow); where = said(b, 'en', page)
+    page.click('#street-share'); page.click('#share-send'); page.wait_for_function('self.shared'); assert page.evaluate('self.shared').startswith(f'Unnamed street {where}, ')
+    assert where in page.locator('#share-pic img').get_attribute('alt'); page.click('#poster-make'); page.locator('#send img[data-link]').wait_for(); assert page.inner_text('#share-pic').count(TEXT['poster.failed']['en']) == 0 and not page.problems
+
+def test_the_report_of_the_town_lists_it_by_where_it_is(visit):
+    page = ready(visit(town='eleousa')); spot, b = next((s, b) for s, b in built('unnamed/eleousa').items() if b['how'] == 'between'); numbers(page, ['', spot, 41, SINCE], ['', '1.0000,2.0000', 99, SINCE])
+    page.reload(); ready(page); report(page); got = section(page, 'cant-pass').locator('tbody tr').all_text_contents(); assert len(got) == 1 and '41' in got[0] and f"Unnamed street {said(b, 'en', page)}" in got[0] and not page.problems

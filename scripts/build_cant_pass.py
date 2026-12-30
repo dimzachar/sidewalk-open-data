@@ -1,7 +1,9 @@
 """The streets for which "I can't pass here" can be pressed (site/cant-pass.js, worker/cant-pass.ts). A press counts for the whole street, by its name.
 
-cant-pass/names/<town>.json   {name: [spot, ...]}: every street name of the town. The Worker counts nothing else
+cant-pass/names/<town>.json   {name: [spot, ...]}: every street name of the town. The Worker counts nothing else.
+                              Under '' are the spots of the streets without a name
 cant-pass/<town>.json         {name: {spot: [id of each stretch]}}: only the names that several streets have, about 3 in 100, so that the page knows which one is open
+cant-pass/unnamed/<town>.json {spot: {ids, at, how}}: the streets without a name and where they are (nameless.py), for the page (site/nameless.js)
 
 Stretches with the same name at most 300 m apart are one street, as in city_streets.py. A name that only one street has needs no spot. Otherwise the spot is
 the middle of the street, "lat,lon" to about 100 m. The presses are stored under name and spot, so a street that is renamed or moved in the data starts again at nothing.
@@ -9,6 +11,7 @@ the middle of the street, "lat,lon" to about 100 m. The presses are stored under
 from collections import defaultdict
 import json, math, os
 from shapely.geometry import LineString
+import nameless
 from city_streets import pieces
 
 def streets(rows):
@@ -30,8 +33,8 @@ def build(data, out, towns):
         with open(f'{data}/{name}', encoding='utf8') as f: return json.load(f)
     def write(name, x):
         with open(f'{out}/cant-pass/{name}.json', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
-    os.makedirs(f'{out}/cant-pass/names')
+    os.makedirs(f'{out}/cant-pass/names'); os.makedirs(f'{out}/cant-pass/unnamed')
     for town, t in towns.items():
         names = read(t['names'] + '.json') if 'names' in t else {}; rows = [(f['properties'], f['geometry']['coordinates']) for f in read(t.get('file', 'segments') + '.geojson')['features']]
-        found = streets((p['id'], p.get('street_name') or names.get(p['id']), line) for p, line in rows if p['settlement'] == town)
-        write(f'names/{town}', {n: [s for s in spots if s] for n, spots in found.items()}); write(town, {n: spots for n, spots in found.items() if len(spots) > 1})
+        here = [(p['id'], p.get('street_name') or names.get(p['id']), line) for p, line in rows if p['settlement'] == town]; found, blocks = streets(here), nameless.streets(here)
+        write(f'names/{town}', {**{n: [s for s in spots if s] for n, spots in found.items()}, **({'': list(blocks)} if blocks else {})}); write(f'unnamed/{town}', blocks); write(town, {n: spots for n, spots in found.items() if len(spots) > 1})

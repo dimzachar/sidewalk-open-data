@@ -2,7 +2,7 @@
 const Paper=(()=>{
  const{len,sides,street,none,narrow,of}=Summary.rows,{middle}=Summary;
 
- function oneStreet(t,p,rows){const {T,num,esc,nice}=t,v=p.street_name?rows.filter(q=>q.street_name===p.street_name&&q.settlement===p.settlement):[p];
+ function oneStreet(t,p,rows){const {T,num,esc,nice}=t,v=p.street_name||p.block?rows.filter(q=>(p.block?q.block?.spot===p.block.spot:q.street_name===p.street_name)&&q.settlement===p.settlement):[p];
   const r=v.filter(street),f=of(r,narrow),m=n=>num(Math.round(n)),near=new Map;
   for(const q of v)for(const k of ['school','health'])if(q['near_'+k])near.set(q['near_'+k],k);
   const row=(q,i)=>{const [x,y]=middle(q.xy),s=!street(q)?T('class.'+(q.road_class=='steps'?'steps':'pedestrian')):['left','right'].map((d,j)=>`${T('walk.'+q[d+'_side_is'])}: ${nice(sides(q)[j])}`).join('<br>');
