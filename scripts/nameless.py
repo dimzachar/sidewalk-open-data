@@ -6,15 +6,18 @@ Stretches without a name are one street as long as they go on from end to end, t
 line behind the next street is the same one. The spot is the middle of its longest stretch, "lat,lon" to about 1 m, because people read it
 in the letter: to 10 m it lay nearer to another street 776 times. "I can't pass here" is stored under it (scripts/build_cant_pass.py), so it stays the
 same as long as the lines do. Presses stay behind under the old spot when the street gets a name or is cut in another way.
-site/nameless.js puts the words on the page.
+site/nameless.js puts the words on the map page. The pages that the build writes take the same texts from tell() and where().
 """
-import math
+import functools, json, math, os
 from collections import Counter, defaultdict
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
+from figures import put
+from latin import latin
 
 TOUCH, BEND, NEAR = 3.0, 45, 150.0      # metres from an end to a street that meets it, degrees, metres to a street that is only near
 NORTH = 110950
+LANGS = ('en', 'el')
 
 def streets(rows):
     """{spot: {ids, at, how}} of the rows (id, name, line) of one town."""
@@ -61,3 +64,35 @@ def streets(rows):
         spot = next(s for s in (f'{p.y / NORTH:.{d}f},{p.x / k:.{d}f}' for d in (5, 6)) if s not in found)
         found[spot] = {'ids': [none[m][0] for m in all_], 'at': at, 'how': how}
     return found
+
+@functools.cache
+def _texts():
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'text', 'nameless.json'), encoding='utf8') as f: return json.load(f)
+
+def where(spot, b, lang, spell=str):
+    """Where such a street is, as where() of site/nameless.js says it: "between A and B". spell writes a name."""
+    a, *more = [spell(n) for n in b['at']] or [None]; return put(_texts()['nameless.' + (b['how'] or 'at')][lang], lang, {'a': a, 'b': more[0] if more else None, 'at': spot.replace(',', ', ')})
+
+def tell(out, town, stretches):
+    """Gives each stretch without a name "nameless": {spot, block, en, el}, from the file that build_cant_pass.py has written. en and el are its title as on the map, with Latin letters in English."""
+    with open(f'{out}/cant-pass/unnamed/{town}.json', encoding='utf8') as f: found = json.load(f)
+    said = {i: {'spot': spot, 'block': b, **{l: put(_texts()['nameless.title'][l], l, {'where': where(spot, b, l, latin if l == 'en' else str)}) for l in LANGS}} for spot, b in found.items() for i in b['ids']}
+    for s in stretches:
+        if not s['street_name'] and s['id'] in said: s['nameless'] = said[s['id']]
+
+def key(s):
+    """What tells the street of a stretch from the others: its name, or the spot of a street without one."""
+    return s['street_name'] or s.get('nameless', {}).get('spot')
+
+def called(s):
+    """How the data files of the pages give it: the name as it is, or {en, el} for a street without one. None where nothing is known."""
+    return s['street_name'] or ({l: s['nameless'][l] for l in LANGS} if 'nameless' in s else None)
+
+def apart(stretches):
+    """{key: how a data file gives the street} for the streets of one list. Several without a name can lie off the same street: those also say their point, so that a letter tells them apart."""
+    found = {key(s): called(s) for s in stretches}; said = Counter(x['el'] for x in found.values() if isinstance(x, dict))
+    return {k: {l: f"{x[l]} ({k.replace(',', ', ')})" for l in LANGS} if isinstance(x, dict) and said[x['el']] > 1 else x for k, x in found.items()}
+
+def shown(s, lang):
+    """The same in one language, or None."""
+    return s['street_name'] or s.get('nameless', {}).get(lang)

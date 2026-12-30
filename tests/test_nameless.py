@@ -1,9 +1,10 @@
 """A street without a name is called by the streets with a name that it meets, on the card, in the letter and in what people send, and its presses are kept under a point of the map."""
-import json, math
+import html, json, math, re
 from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote
 import pytest
-import town_files
+import pack_tables, town_files
 from conftest import unfold
 from test_cant_pass import answers, built, numbers
 from test_map import english, ready
@@ -98,3 +99,38 @@ def test_the_picture_the_poster_and_the_message_of_a_shared_one(visit, how):
 def test_the_report_of_the_town_lists_it_by_where_it_is(visit):
     page = ready(visit(town='eleousa')); spot, b = next((s, b) for s, b in built('unnamed/eleousa').items() if b['how'] == 'between'); numbers(page, ['', spot, 41, SINCE], ['', '1.0000,2.0000', 99, SINCE])
     page.reload(); ready(page); report(page); got = section(page, 'cant-pass').locator('tbody tr').all_text_contents(); assert len(got) == 1 and '41' in got[0] and f"Unnamed street {said(b, 'en', page)}" in got[0] and not page.problems
+
+def titled(b, spot):
+    """What a street is called in both languages, worked out without the scripts."""
+    from latin import latin
+    names = lambda l: [latin(n) if l == 'en' else n for n in b['at']] or ['']
+    return {l: TEXT['nameless.title'][l].replace('{where}', TEXT[f"nameless.{b['how'] or 'at'}"][l].replace('{a}', names(l)[0]).replace('{b}', names(l)[-1]).replace('{at}', spot.replace(',', ', '))) for l in ('en', 'el')}
+
+@pytest.mark.parametrize('page', ['schools', 'health', 'stops'])
+def test_the_lists_say_it_as_the_map_does(page):
+    """A row that leads to a stretch without a name says where that is, and "I can't pass here" is on top there too."""
+    html_ = (ROOT / f'_site/{page}.html').read_text(encoding='utf8'); of = {}; seen = 0
+    for l in ('en', 'el'):
+        for town, id_, end, words in re.findall(r'<a href="\./#([a-z-]+?)(?:-\d+)?/([^/"]+)/[-\d.,]+(/here)?"[^>]*>(?:<b[^>]*>[^<]*</b><span[^>]*>)?([^<]+)<', re.search(rf'<main lang="{l}".*?</main>', html_, re.S)[0]):
+            if id_ == 'to-school': continue
+            if town not in of: of[town] = {i: titled(b, s) for s, b in built(f'unnamed/{town}').items() for i in b['ids']}
+            assert end, (town, id_); name = of[town].get(unquote(id_)); seen += bool(name)
+            assert (html.unescape(words) == name[l]) if name else not words.startswith(('Unnamed', 'Δρόμος χωρίς')), (town, id_, words)
+    assert seen > 0 or page == 'health'
+
+@pytest.mark.parametrize('kind', ['school', 'hospital', 'stop'])
+def test_the_letters_name_each_of_them_by_itself(kind):
+    seen = 0
+    for f in sorted((ROOT / f'_site/{kind}').glob('*.json')):
+        t = json.loads(f.read_text(encoding='utf8')); of = {i: titled(b, s) for s, b in built(f'unnamed/{f.stem}').items() for i in b['ids']}; spots = {i: s for s, b in built(f'unnamed/{f.stem}').items() for i in b['ids']}
+        for x in t['places']:
+            assert None not in [r[0] for r in x['streets']]
+            for r in x['streets']:
+                name = of.get(unquote(r[4].split('/')[1])); assert all(r[0][l] in (name[l], f"{name[l]} ({', '.join(spots[unquote(r[4].split('/')[1])].split(','))})") for l in name) if name else isinstance(r[0], str), (f.stem, x['name'], r[0]); seen += bool(name)
+            shown = [json.dumps(r[0]) for r in x['streets']]; assert len(set(shown)) == len(shown), (f.stem, x['name'], shown)
+    assert seen
+
+def test_the_text_pages_say_where_a_part_is_that_meets_no_named_street():
+    found = [p for path, p in pack_tables.unpack(ROOT / '_site').items() if path.startswith('streets/en/preveza/')]; text = ' '.join(found)
+    assert found and re.search(r'>At \d+\.\d+, \d+\.\d+', text) and re.search(r'>Near <span lang="el">', text)
+    assert not [p for p in found if re.search(rf"<h1[^>]*>[^<]*{TEXT['list.unnamed']['en']}", p) and re.search(r'>Part \d+<', p)]

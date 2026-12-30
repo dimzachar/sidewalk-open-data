@@ -15,7 +15,7 @@ scripts/build_site.py runs it, from the open dataset that build_open_data.py has
 """
 import html, json, math, os, re, unicodedata
 from collections import defaultdict
-import for_engines, side_by_side, town_files
+import for_engines, nameless, side_by_side, town_files
 from build_legal import operator
 from build_open_data import middle
 from figures import figure, put
@@ -135,6 +135,10 @@ def tight(s):
     """Whether today's sidewalk is missing or at most LIMIT metres wide on a side. The link of such a row ends in "here": the map then has "I can't pass here" on top of the card (site/share.js)."""
     return not s['on_foot'] and any(w['part'] == 'sidewalk' and w['state'] != 'planned' and (w['figure'] == 'none' or w['max_m'] is not None and w['max_m'] <= LIMIT) for w in s['widths'])
 
+def beside(T, street):
+    """Where a part without a name is that meets no street with one: what the map says of the whole street."""
+    text = nameless.where(street['spot'], street['block'], T.lang, T.name); return text[0].upper() + text[1:]
+
 def table(T, town, name, rows, columns, id, district, names_apart, start=1):
     """A street: its heading and its table."""
     esc, seen, body = html.escape, defaultdict(int), []
@@ -144,12 +148,12 @@ def table(T, town, name, rows, columns, id, district, names_apart, start=1):
     for n, r in enumerate(rows, start):
         a, b = r['ends']; s = r['run'][len(r['run']) // 2]
         a, b = (a, b) if a else (b, a)
-        where = T('from_to', a=T.name(a), b=T.name(b)) if b and a != b else T('one_end', a=T.name(a)) if a else T('nth', n=n)
+        where = T('from_to', a=T.name(a), b=T.name(b)) if b and a != b else T('one_end', a=T.name(a)) if a else beside(T, s['nameless']) if 'nameless' in s else T('nth', n=n)
         seen[where] += 1
         if seen[where] > 1: where += f', {seen[where]}'
         lat, lon = r['at']; part = f'-{district[s["id"]]}' if district else ''
         apart = f' data-id="{esc(s["id"])}"' if names_apart else ''
-        here = '/here' if (name or names_apart) and tight(s) else ''
+        here = '/here' if tight(s) else ''
         cells = ''.join(f'<td>{"<br>".join(map(esc, T.cell(c, s)))}</td>' for c in columns)
         body.append(f'<tr><th scope="row"><a href="/#{town}{part}/{esc(s["id"])}/{lat:.5f},{lon:.5f}{here}"{apart}>{where}</a> <span class="s">{T("length", m=max(1, round(r["length"])))}</span></th>{cells}</tr>')
     head = ''.join(f'<th scope="col">{esc(T(f"col.{c}"))}</th>' for c in ('part', *columns))
@@ -206,6 +210,7 @@ def one_town(town, t, index, data, out, words, who, save):
     """All the pages of one town. Gives the number of its street names, and whether it has any width of today."""
     esc, info = html.escape, index['towns'][town]
     with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: S = json.load(f)['stretches']
+    if 'names' not in t: nameless.tell(out, town, S)      # what it says of a street holds the names of others
     district = None
     if t.get('parts'):
         with open(f"{data}/{t['file']}.geojson", encoding='utf8') as f: district = {x['properties']['id']: str(x['properties']['district']) for x in json.load(f)['features']}

@@ -20,14 +20,14 @@ plain = lambda x: html.unescape(re.sub('<[^>]*>', ' ', x))
 def test_only_places_with_enough_to_say_have_a_page():
     assert {str(f.relative_to(SITE / 'el'))[:-5] for kind in KINDS for f in (SITE / 'el' / kind).rglob('*.html')} == set(OWN)
     for kind in KINDS: assert any(p.startswith(kind + '/') for p in OWN) and sum(p.startswith(kind + '/') for p in OWN) < sum(len(t['places']) for (k, _), t in TOLD.items() if k == kind)
-    for path, (_, _, s) in OWN.items(): assert s['name'] and s['metres'][0] >= 100 and sum(bool(r[0]) for r in s['streets']) >= 3, path
+    for path, (_, _, s) in OWN.items(): assert s['name'] and s['metres'][0] >= 100 and sum(isinstance(r[0], str) for r in s['streets']) >= 3, path
     for path in (*KINDS, *OWN): assert f'<loc>{ADDRESS}/{path}</loc>' not in SITEMAP, path      # what people send, and the pages that say nothing before a place is chosen
 
 def test_the_words_are_in_the_file_and_are_those_of_the_data():
     for path, (town, t, s) in OWN.items():
         page = read(f'el/{path}.html'); main = plain(re.search('<main lang="el">.*</main>', page, re.S)[0]); title, about = (html.unescape(re.search(p, page)[1]) for p in ('<title>(.*?)</title>', '<meta name="description" content="([^"]*)"'))
         assert title.startswith(('Στάση ' if path.startswith('stop') else '') + s['name']) and s.get('next', t['name'])['el'] in title and 'πεζοδρόμια' in title and f"{figure(s['metres'][0], 'el')} μ. " in about and 'πεζοδρόμιο' in about and s['streets'][0][0] in about, path
-        for name, m, _, w, *_ in s['streets']: assert f"{name or 'Δρόμοι χωρίς όνομα'}" in main and f"{figure(m, 'el')} μ. χωρίς καλή πλευρά: {t['widths'][w]['el']}" in main, (path, name)
+        for name, m, _, w, *_ in s['streets']: assert f"{name['el'] if isinstance(name, dict) else name}" in main and f"{figure(m, 'el')} μ. χωρίς καλή πλευρά: {t['widths'][w]['el']}" in main, (path, name)
         assert s['name'] in main and all(t['sources'][i]['el'] in main for i in s['sources']) and t['credit']['el'] in main and (not t['note'] or t['note']['el'] in main), path
         assert not re.search(r'\{\w+\}|None|undefined|προσβάσιμ', main + title + about) and (path.startswith('school') or 'σχολείο' not in (main + title + about).replace(s['name'], '')) and '<main lang="en"' not in page, path
         assert f'<link rel="canonical" href="{ADDRESS}/el/{path}">' in page and f'<loc>{ADDRESS}/el/{path}</loc>' in SITEMAP and f'/pictures/{path}.png?v=' in page and 'location.replace(' not in page and len(page) < 40_000, path

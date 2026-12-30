@@ -3,6 +3,7 @@ import json, os, re
 from collections import defaultdict
 from pathlib import Path
 import pytest
+from conftest import plain
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 import town_files
@@ -60,13 +61,13 @@ def test_the_letter_about_a_place_does_too(visit, kind):
     named = defaultdict(float)
     for p, _ in LOOSE.values(): named[p['street_name']] += p['length_m']
     for s in has:
-        for name, m, kinds in s['loose']: assert set(kinds) <= CAN and 0 < m <= named[name] + 1
+        for name, m, kinds in s['loose']: assert set(kinds) <= CAN and 0 < m <= named[plain(name)] + 1
     page = visit(town='')
     for s in [*sorted(has, key=lambda s: -len(s['streets']))[:8], next(s for s in t['places'] if s['streets'] and not s.get('loose'))]:
         page.goto('about:blank'); page.goto(f"{page.site}{kind}#athens/{s['at'][0]},{s['at'][1]}"); page.locator('#body').wait_for(); said = page.input_value('#body'); assert len(said.split()) <= WORDS
         asked, counted = found('school', said, 'el', near=150)
         if not s.get('loose'): assert not asked and not counted; continue
-        asked_first(said, [asked[0]], TEXT['school.forward']['el']); assert int(counted['n']) == sum(m for _, m, _ in s['loose']) and (s['loose'][0][0] or TEXT['school.street']['el']) in asked[0] + said.split(counted[0])[1].split('\n\n')[0]
+        asked_first(said, [asked[0]], TEXT['school.forward']['el']); assert int(counted['n']) == sum(m for _, m, _ in s['loose']) and any(x in asked[0] + said.split(counted[0])[1].split('\n\n')[0] for x in ([s['loose'][0][0]] if plain(s['loose'][0][0]) else [s['loose'][0][0]['el'], TEXT['school.on_nameless']['el']]))
         assert set(asked['kinds'].split(', ')) == {TEXT[f'way.{k}.athens']['el'] for _, _, kinds in s['loose'] for k in kinds}
     assert not page.problems
 
@@ -80,7 +81,7 @@ def test_every_place_with_such_things_nearby_has_them(kind):
     for s in t['places']:
         if s['ground']: continue      # a place with grounds is measured from their edge
         at = Point(to_m(s['at'][1], s['at'][0])); near = {n for n, ids in on.items() if any(lines[i].intersection(at.buffer(149)).length > 12 for i in ids)}
-        assert near <= {n for n, *_ in s.get('loose', [])} and all(any(lines[i].distance(at) < 151 for i in on[n]) for n, *_ in s.get('loose', [])), s['name']
+        assert near <= {plain(n) for n, *_ in s.get('loose', [])} and all(any(lines[i].distance(at) < 151 for i in on[plain(n)]) for n, *_ in s.get('loose', [])), s['name']
 
 def test_a_letter_keeps_its_requests_when_it_is_shortened(visit):
     """Fewer streets in a long letter can leave out the only one without a guide path or a ramp. The request stays while any shorter way to say it all fits. No street is called the main one."""
@@ -89,5 +90,5 @@ def test_a_letter_keeps_its_requests_when_it_is_shortened(visit):
         s = next(s for s in t['places'] if s['at'] == at); assert s['loose'] and s['guide']
         page.goto('about:blank'); page.goto(f'{page.site}school#athens/{at[0]},{at[1]}'); page.locator('#body').wait_for(); said = page.input_value('#body')
         assert TEXT['school.ask_both']['el'] in said and TEXT['school.forward']['el'] in said and len(said.split()) <= WORDS and 'κυρίως' not in said, at
-        if not s['loose'][0][0]: assert TEXT['school.on_nameless']['el'] in said
+        if not plain(s['loose'][0][0]): assert TEXT['school.on_nameless']['el'] in said
     assert not page.problems

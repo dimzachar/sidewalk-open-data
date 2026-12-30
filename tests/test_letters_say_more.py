@@ -4,6 +4,7 @@ import json, re
 from collections import Counter, defaultdict
 from pathlib import Path
 import pytest
+from conftest import plain
 from shapely.geometry import LineString, Point
 from pyproj import Transformer
 import town_files
@@ -39,7 +40,7 @@ def test_the_metres_are_those_of_the_blocks_near_the_place(kind, town, key, valu
     for place in read(kind, town)['places']:
         got = {i: n for i, *n in place.get(key, [])}
         for i, (name, *_) in enumerate(place['streets']):
-            if not name or any(p['road_class'] in ('primary', 'secondary', 'trunk', 'tertiary') for p, _ in streets[name]) and town == 'athens': continue
+            if not plain(name) or any(p['road_class'] in ('primary', 'secondary', 'trunk', 'tertiary') for p, _ in streets[name]) and town == 'athens': continue
             sure, most = Counter(), Counter()
             for p, line in streets[name]:
                 far = within(place, line, None)

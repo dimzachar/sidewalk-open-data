@@ -104,7 +104,7 @@ function movable(l, s, t, short) {
   for (const [, m, kinds] of on) for (const k of kinds) n.set(k, (n.get(k) || 0) + m);
   const kinds = said([...n.keys()].sort((a, b) => n.get(b) - n.get(a))), sum = on.reduce((m, r) => m + r[1], 0);
   // in a longer letter the request itself says where, and only the metres follow
-  if (short) return { ask: W('ask_loose_at', { kinds, at: `${on.length > 1 ? `${W('loose_top')} ` : ''}${on[0][0] ? `${W('on')} ${street(on[0])}` : W('on_nameless')}` }), lines: [W('loose_short', { n: sum, near }), ''] };
+  if (short) return { ask: W('ask_loose_at', { kinds, at: `${on.length > 1 ? `${W('loose_top')} ` : ''}${typeof on[0][0] === 'string' ? `${W('on')} ${street(on[0])}` : W('on_nameless')}` }), lines: [W('loose_short', { n: sum, near }), ''] };
   return { ask: W('ask_loose', { kinds }), lines: [`${W('loose', { near, n: sum })}${on.length > MOST ? `, ${W('loose_top')}` : ''}:`, ...on.slice(0, MOST).map(r => `- ${street(r)} (${W('m', { n: r[1] })}): ${said(r[2])}`), ''] };
 }
 /** The vehicles that the source counted on the sidewalks near the school, on any street: in one sentence with the streets that had the most. */
@@ -177,7 +177,8 @@ function draw(l, t, s) {
   for (const [name, m, , i] of s.streets.slice(0, ROWS)) {
     c.font = D.font(800, 32); const metres = W('m', { n: m }), long = c.measureText(metres).width, left = width - long - 24, cut = left * 0.56;
     c.fillStyle = C.w0; c.fillText(metres, WIDE - SIDE - long, y + 32);
-    D.write(c, name ? written(l, name) : W('street'), SIDE, y, { weight: 800, from: 32, to: 20, width: cut, color: C.ink, gap: 1.2 });
+    // the point of a street without a name is for the letter: here it would make the words too small to read
+    D.write(c, name ? written(l, name).replace(/ \([\d., ]+\)$/, '') : W('street'), SIDE, y, { weight: 800, from: 32, to: 20, width: cut, color: C.ink, gap: 1.2 });
     D.write(c, t.widths[i][l], SIDE + cut + 14, y + 4, { from: 26, to: 16, width: left - cut - 14, color: C.ink, gap: 1.2 }); y += 46;
   }
   const small = { from: 21, to: 16, width, most: 4, color: C.ink, gap: 1.24, up: true };

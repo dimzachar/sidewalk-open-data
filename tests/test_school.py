@@ -61,7 +61,7 @@ def open_school(visit, town, x, **more):
 def test_a_school_has_its_picture_and_a_letter_with_the_same_figures(visit, locale, town):
     t = KNOWN[town]; x = max((s for s in t['places'] if s['name']), key=lambda s: s['metres'][0]); page = open_school(visit, town, x, locale=locale); page.locator('.pic img').wait_for(); main = page.locator('main:visible')
     n = x['metres'][0]; letter = page.input_value('#body'); assert main.locator('.big').inner_text().startswith(figure(n, locale[:2])) and f' {figure(n, "el")} μ.' in letter and x['name'] in letter and '{' not in letter and 'undefined' not in letter + main.inner_text()
-    for name, m, _, w, *_ in x['streets'][:3]: assert f"- {name or 'Δρόμοι χωρίς όνομα'} ({m} μ.): {t['widths'][w]['el']}" in letter
+    for name, m, _, w, *_ in x['streets'][:3]: assert f"- {name['el'] if isinstance(name, dict) else name} ({m} μ.): {t['widths'][w]['el']}" in letter
     assert all(t['sources'][i]['url'] in letter for i in x['sources']) and f"/school/{town}/{x['at'][0]}-{x['at'][1]}" in letter and TEXT['ask-town.private'][locale[:2]] in main.inner_text()
     assert (TEXT['school.total']['el'] in letter) == (town != 'elefsina') and page.locator('.pic img').evaluate('e => [e.naturalWidth, e.naturalHeight]') == [1080, 1350]
     if town == 'athens': assert main.locator('.mail').count() == 0      # it takes messages on a page only
