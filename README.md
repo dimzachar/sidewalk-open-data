@@ -115,7 +115,7 @@ Scripts that only towns with a file of their own need, `priority.js` and `brief.
 - What the page must know of a town comes with it in `about-<town>.json`: its entry in `TOWNS`, its texts, its sources and the features that name it in `towns`. Until then the page knows only which files to fetch, so `town(a).views` is empty for a town that nobody has opened. Call `await know(a)` first in code that looks at one.
 - `all-towns.json` has the names of all towns and of their parts, where they lie and what kind of widths they have. It comes with the map of Greece, and otherwise after the town that is opened. Code that needs the name of another town calls `await everyTown()` first.
 - Nothing else may grow with the number of towns. `tests/test_speed.py` tries it with all 332 municipalities.
-- Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are.
+- Anything that not every visitor needs is fetched when they ask for it, as the crossings of Athens are. The search for streets (`site/find.js`) comes when somebody goes to the search box, and `site/near.js` with the first press on "Streets near me".
 - In `site/index.html`, what lies between `<!-- later <name> -->` and `<!-- /later -->` is taken out by the build and fetched with its texts: the walking routes when they are opened, and what is said about Agios Nikolaos with that town.
 - A town with too many streets for one file gets `parts`, as Athens has.
 

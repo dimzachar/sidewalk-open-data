@@ -32,7 +32,7 @@ def test_a_first_visit_says_what_the_site_shows_and_asks_for_a_town(visit, size,
 def test_the_start_page_never_asks_where_the_visitor_is(visit):
     page = visit(town=''); page.add_init_script("window.asked = 0; for (const f of ['getCurrentPosition', 'watchPosition']) navigator.geolocation[f] = () => asked++")
     page.reload(); at_start(page); assert page.evaluate('asked') == 0
-    page.click('#near-go'); assert page.evaluate('asked') == 1
+    page.click('#near-go'); page.wait_for_function('asked === 1')      # once near.js is there
 
 @pytest.mark.parametrize('size', SIZES[1:])
 def test_a_town_opens_from_the_map_and_the_next_visit_starts_there(visit, size):

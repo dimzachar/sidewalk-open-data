@@ -43,12 +43,14 @@ const Towns = (() => {
     // a message place reads out the same words again when they are written again, and this one is written with every letter typed
     const tell = text => { const e = $('town-none'); if (e.textContent !== text) e.textContent = text; };
     const all = () => (sorted[document.documentElement.lang] ||= Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang)));
-    const load = async () => { towns ||= await everyTown(); }, ready = () => !!towns && streets.ready();
+    const load = async () => { towns ||= await everyTown(); }, ready = () => !!towns && known();
     const pick = async a => { misses?.chose(); shut(); if (current()) close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
       box.value = name(a); const there = await open(a); label(); if (there) arrive(a); };
     /** A keyboard and a screen reader go on from the headline of the town, unless the visitor is doing something else by now. */
     const arrive = a => { const e = document.activeElement; if (e === document.body || !e.checkVisibility() || (e === box && list.hidden && box.value === name(a))) $('ttl').focus({ preventScroll: true }); };
-    const streets = Find.names({ get, plain, sound, words }), titles = a => both('area.'+a);
+    // The names of the streets, from find.js. It is asked for when somebody goes to the box, so it is mostly there before the first letters
+    let streets; const search = () => script('find.js').then(() => (streets ||= Find.names({ get, plain, sound, words }))), known = () => !!streets?.ready();
+    const titles = a => both('area.'+a);
     const choose = o => (o.missing ? toCoverage(o.missing.id) : o.street || o.place || o.area ? toStreet(o) : pick(o.town));
     let gone; // a municipality that was only guessed, and then chosen
     const toCoverage = id => { gone = id; misses?.leave(); location.href = 'coverage#' + id; }; // the town was looked for in vain, so it counts
@@ -93,15 +95,15 @@ const Towns = (() => {
     function offer(typed) {
       clearTimeout(later); guess = null;
       if (!towns) return wait(typed);
-      const asked = typed.trim(), known = streets.ready(), is = list => list.some(n => sound(n) === sound(asked));
-      const { streets: hits, more, number } = asked.length > 1 && known ? streets.search(typed, current(), titles) : { streets: [], more: 0 };
-      const by = asked.length > 2 && known ? streets.near(typed, current(), titles) : { places: [], more: 0 };
-      const about = asked.length > 2 && known ? streets.around(typed, current(), titles) : [], here = about.filter(o => o.whole).slice(0, AREAS), part = about.filter(o => !o.whole).slice(0, 3);
+      const asked = typed.trim(), there = known(), is = list => list.some(n => sound(n) === sound(asked));
+      const { streets: hits, more, number } = asked.length > 1 && there ? streets.search(typed, current(), titles) : { streets: [], more: 0 };
+      const by = asked.length > 2 && there ? streets.near(typed, current(), titles) : { places: [], more: 0 };
+      const about = asked.length > 2 && there ? streets.around(typed, current(), titles) : [], here = about.filter(o => o.whole).slice(0, AREAS), part = about.filter(o => !o.whole).slice(0, 3);
       const numbered = number && hits[0]; // the first street says that the house number was left out
       const cities = all().filter(a => matches(typed, titles(a))).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
       // a whole name goes before the start of one, and a town before a street that has only its last word typed
       const first = s => s.full || (s.sure && !cities.length);
-      const lost = asked.length > 2 && !cities.length && streets.missing(asked, !hits.length && !by.places.length && !about.length); // before the streets, because many are named after a town
+      const lost = asked.length > 2 && !cities.length && streets?.missing(asked, !hits.length && !by.places.length && !about.length); // before the streets, because many are named after a town
       found = [...(lost ? [{ missing: lost }] : []), ...cities.filter(sure), ...here, ...hits.filter(first), ...cities.filter(c => !sure(c)), ...hits.filter(s => !first(s))];
       // Schools and health services go before the streets when a word such as "school" was typed. Otherwise a street is meant, and a few come after the first streets
       const some = by.kind || !hits.length ? by.places : by.places.slice(0, 3), before = found.findIndex(o => o.street);
@@ -110,9 +112,9 @@ const Towns = (() => {
       found.splice(from < 0 ? found.length : Math.min(found.length, from + 3), 0, ...part);
       const unseen = [more && T('street.more', { n: more }), by.places.length && by.more + by.places.length - some.length && T('spot.more', { n: by.more + by.places.length - some.length })].filter(Boolean).join(' ');
       fill('', numbered, number);
-      tell(asked.length > 1 && !known ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T('town.none'));
+      tell(asked.length > 1 && !there ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T('town.none'));
       mark(asked && found.length ? 0 : -1);
-      if (asked.length > 2 && known && !found.length) nearest(typed);
+      if (asked.length > 2 && there && !found.length) nearest(typed);
     }
     /** Writes what was found into the list. lead stands above guesses, where the list covers the line below the box, which a screen reader reads out. */
     function fill(lead, numbered, number) {
@@ -132,9 +134,9 @@ const Towns = (() => {
         if (at) mark(found.findIndex(o => !o.street && o.town === at));
         if (go && found.length) choose(found[Math.max(active, 0)]);
       };
-      missing = false; Promise.all([streets.load(), load()]).then(again, e => { missing = true; fault(e, 'loading the street names', true); again(); });
+      missing = false; Promise.all([search().then(s => s.load()), load()]).then(again, e => { missing = true; fault(e, 'loading the street names', true); again(); });
     }
-    box.onfocus = () => box.select();
+    box.onfocus = () => { box.select(); search().catch(() => {}); }; // when it does not come, the first letters ask again and say so
     box.onclick = () => { if (list.hidden) { box.select(); offer(''); } };
     box.oninput = () => { waiting = false; watch(); type(); };
     box.onblur = () => { misses?.leave(); shut('keep'); label(); released(() => { if (document.activeElement !== box) tell(''); }); };

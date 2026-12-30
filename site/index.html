@@ -239,7 +239,6 @@ document.getElementById('lang').onclick=()=>{lang=lang=='el'?'en':'el';try{local
 <script src="latin.js"></script>
 <script src="names.js"></script>
 <script src="summary.js"></script>
-<script src="find.js"></script>
 <script src="towns.js"></script>
 <script src="share.js"></script>
 <script src="problems.js"></script>
@@ -564,8 +563,9 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
  // a street found by name or by location: its place is opened first, then its card. The address names a street that was looked up, for a reload or a copy, and never one found by location
  const today=p=>(p.best_evidence||'unknown')!='unknown',plannedOnly=p=>whole(p)||p.planned_source;
  const land=async(a,n,pick,fly)=>{if((set===null||a!==area||(n||null)!==part)&&!await go(a,1,n,fly===2))return;named=null;const p=pick();if(!p)return;unpin();history.replaceState(null,'',fly===1?Share.hash(p,part):location.pathname);show(p,fly);meet();return p};
- const near=Find.locator({button:$('near-go'),status:$('near-msg'),T,get,fault,everyTown,where:()=>[asked,sel?.id].join(),rows:async(a,n)=>sets[await open(a,n)].map(s=>s.p||s),open:async(n,at,rough)=>{const p=await land(n.town,n.part,()=>segs.find(s=>s.p.id===n.p.id)?.p,2);if(!p)return;
-  pinned(p,at,()=>T('near.found',{n:Math.round(n.d)}),rough&&(()=>T('near.rough',{n:rough})))}});
+ // "Streets near me": what it needs comes with the first press, which then goes on
+ const near=$('near-go');let nearSays;if(!navigator.geolocation)near.parentNode.remove();else near.onclick=()=>{near.disabled=true;$('near-msg').textContent=T('near.looking');const on=()=>near.disabled=false;Promise.all([script('find.js'),script('near.js')]).then(()=>{nearSays=Near.locator({button:near,status:$('near-msg'),T,get,fault,everyTown,where:()=>[asked,sel?.id].join(),rows:async(a,n)=>sets[await open(a,n)].map(s=>s.p||s),open:async(n,at,rough)=>{const p=await land(n.town,n.part,()=>segs.find(s=>s.p.id===n.p.id)?.p,2);if(!p)return;
+  pinned(p,at,()=>T('near.found',{n:Math.round(n.d)}),rough&&(()=>T('near.rough',{n:rough})))}});on();near.onclick()}).catch(e=>{on();fault(e,'loading streets near me');$('near-msg').textContent=T('not_loaded')})};
  const pub=()=>{if(!$('pub'))return;$('pub').innerHTML=pw.map((w,i)=>`<button class="go" id="p${i}" ${w.segments.length?'':'disabled'}><b>${esc(w.street)}</b>, <span style="color:var(--${w.status});font-weight:600">${T('pub.'+w.status)}</span> <span class="s">${esc(w.date)}</span><br>${[w.road_width&&T('pub.road',{w:rg(...w.road_width)}),w.plan_line_width&&T('pub.building_lines',{w:rg(...w.plan_line_width)}),w.sidewalk_left&&T('pub.walks',{a:w.sidewalk_left[1]===0?T('pub.none'):rg(...w.sidewalk_left),b:rg(...w.sidewalk_right)})].filter(Boolean).join(', ')}<br><span class="s">${esc(el(w.extent))}${w.segments.length?'':'. '+T('pub.off_map')}</span></button>`).join('');
  pw.forEach((w,i)=>$('p'+i).onclick=()=>{const s=segs.find(s=>w.segments.some(x=>s.p.id.startsWith(x.slice(0,8))));if(s){show(s.p,2);meet()}})};
  // the streets of a town for its walking routes, when a visitor first opens them there
@@ -590,14 +590,14 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
  for(const e of folds)e.addEventListener('toggle',()=>{if(!finds&&e.open)findLists().catch(x=>{fault(x,'loading the lists');if(e.open)e.lastElementChild.textContent=T('not_loaded')})});
  features=Features.panel({map,towns,everyTown,mode:()=>mode,T,num,esc,spell,keep,nice,get,fault,sides:newest,onFoot,thick,open:goTo,walked,walks,written,roads:a=>can('routes')&&script('route.js').then(()=>roads(a)),district:async n=>sets[await open(area,n)].map(s=>s.p||s)});
  problems=Problems.panel({T,view,fault,counters:{plan:()=>gapRows().R.length,...Object.fromEntries(folds.map(e=>[e.id,()=>findLists().then(()=>finds.count(e.id.slice(5)))])),...Object.fromEntries(ofKind('broken-').map(([k,e])=>[e.id,()=>script('broken.js').then(()=>Broken.count(here.filter(p=>!onFoot(p)),k))])),...Object.fromEntries(ofKind('near-').map(([k,e])=>[e.id,()=>{const at=[town(area).file,part];return rampLists().then(x=>x.count(k,...at))}])),...features.counters}});
- relabel=()=>{zoomer();if(!area){choose.relabel();near?.();return}dress();head();sum();keys();rank();gaps();pub();if(sel)show(sel);else paint();if(you?.area){you.setContent(areaName(you.area));features.area(spotOf(you.area))}you?.tell?.();walk?.relabel();finds?.relabel();broken();ramps();features.relabel();problems.relabel();choose.relabel();near?.()};
+ relabel=()=>{zoomer();if(!area){choose.relabel();nearSays?.();return}dress();head();sum();keys();rank();gaps();pub();if(sel)show(sel);else paint();if(you?.area){you.setContent(areaName(you.area));features.area(spotOf(you.area))}you?.tell?.();walk?.relabel();finds?.relabel();broken();ramps();features.relabel();problems.relabel();choose.relabel();nearSays?.()};
  const to=townIn(location.hash)?.[1],school=/\/to-school(?:\/([-\d.]+,[-\d.]+))?$/.exec(location.hash),around=/\/area\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+)$/i.exec(location.hash),street=!school&&!around&&Share.read(location.hash)?.street,printed=/\/report$/.test(location.hash),trip=/\/(route|reach)\/([-\d.,]+)\/([a-z-]*)$/.exec(location.hash); // read first, because opening the town changes the address
  if(!LINK[1]){say('');$('g-town').open=true;await choose.start()}
  else if(!await go(LINK[1],0,LINK[2])&&!area&&asked===1){atStart(true);$('g-town').open=true;await choose.start()} // the town did not load, and the page says so
  if(trip&&area===to&&can('routes')){if(trip[1]=='route'){way=trip.slice(2);$('walk').open=true}else{const x=await features.use('who-fits',area);x?.file.start(area,part,trip[2].split(',').map(Number),trip[3]);$('m-who-fits').click()}} // the link of a route, or of how far one gets in 10 minutes
  if(school&&area===to&&can('routes')){way={school:school[1]||''};$('walk').open=true} // a link of the page /schools
  if(printed&&area===to){$('g-town').open=$('sum').open=true;$('sum-msg').scrollIntoView({block:'end'});$('sum-print').focus({preventScroll:true})} // the link of a town's report. The visitor presses the button, because some phones let no page print by itself
- if(around&&area===to){const o=Find.areaAt(await get('neighbourhoods.json'),area,[+around[1],+around[2]]);if(o)await toArea(o);else say('hood.gone')} // the address of a neighbourhood
+ if(around&&area===to){const[file]=await Promise.all([get('neighbourhoods.json'),script('find.js')]),o=Find.areaAt(file,area,[+around[1],+around[2]]);if(o)await toArea(o);else say('hood.gone')} // the address of a neighbourhood
  if(street&&area===to){const p=Share.find(segs.map(s=>s.p).filter(p=>p.settlement===area),street);if(p){history.replaceState(null,'',Share.hash(p,part));sent=[p,street.then];show(p,2);if(document.activeElement===document.body)meet();else $('card').scrollIntoView()}else say('sharing.gone')}
  }catch(e){console.error(e);fault(e,'loading the map');say('not_loaded')}
 })();
