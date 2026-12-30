@@ -8,7 +8,7 @@ import PIL
 
 HERE = Path(__file__).parent
 KEPT = HERE.parent / '.pictures'
-OLD = 14 * 86400      # seconds: a picture that no build used for so long is thrown away
+OLD = 2 * 86400      # seconds: a picture that no build used for so long is thrown away. In 14 days ten times as many piled up as a build uses, and each machine on GitHub fetches them all
 
 @functools.cache
 def drawing():
@@ -25,6 +25,7 @@ def save(file, make, *of):
     part = KEPT / f'{name}.{os.getpid()}'; shutil.copyfile(file, part); part.replace(kept)      # never half a picture under its name
 
 def tidy():
+    """At the end of the build, when every picture that it uses has the time of today."""
     if KEPT.exists():
         for f in KEPT.iterdir():
             try:

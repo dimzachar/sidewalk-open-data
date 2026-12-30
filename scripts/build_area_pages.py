@@ -109,7 +109,6 @@ def build(data, page, out, site, T, preview, town_pictures):
     jobs.sort(key=lambda j: -len(j[2])); told = collections.defaultdict(dict)      # the longest first, so that nobody waits for it at the end
     with multiprocessing.get_context('fork').Pool() as pool:
         for town, some in pool.imap_unordered(draw, jobs): told[town].update(some)
-    kept_pictures.tidy()
     for town, areas in found.items():
         os.makedirs(f'{out}/pictures/{town}', exist_ok=True)
         with open(f'{out}/pictures/{town}/areas.json', 'w', encoding='utf8') as f: json.dump({a['key']: told[town][a['key']] for a in areas}, f, ensure_ascii=False, separators=(',', ':'))
