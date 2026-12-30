@@ -203,6 +203,15 @@ describe("the answers", () => {
 		}
 	});
 
+	it("name what only the map shows of a town", async () => {
+		const { stretches } = await read<{ stretches: Array<Stretch> }>("towns/acharnes.json");
+		const [lon, lat] = middle(stretches[0].line);
+		const { body, text } = await ask("streets_in_area", { lat, lon, marked: "poor condition" });
+		expect(body.important).toContain("only_on_the_map");
+		expect(text).toContain("the condition of the sidewalks, as the municipality’s plan rates it");
+		expect((await ask("list_towns", { town: "orestiada" })).text).not.toContain("only_on_the_map");
+	});
+
 	it("say where a street without a name is, in the words of the pages", async () => {
 		const [numbers, english, greek] = await (
 			await env.ASSETS.fetch(`${SITE}/ask/unnamed/agrinio.json`)

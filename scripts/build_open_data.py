@@ -77,6 +77,14 @@ MARKS = {'survey_obstacles_{}': 'in_the_way', 'survey_marks_{}': 'in_the_way', '
          'survey_sidewalk_{}_obstacles': 'in_the_way', 'survey_sidewalk_{}_quality': 'condition',
          'survey_trees_{}': 'trees', 'survey_illegal_parking_{}': 'illegal_parking',
          'survey_parked_on_sidewalk_{}': 'parked_on_sidewalk'}      # a count of the whole side of a block, which survey_parked_block_{} names, so it stands on every stretch along it
+# what the map shows of a town and this dataset leaves out, because the yes for it, or its terms, cover the map only: the text that says what it is. The index and each town on /data name it,
+# so that nobody takes what is not here for something that nobody recorded
+ONLY_MAP = {'condition': 'only_map.condition', 'in_the_way': 'only_map.in_the_way', 'guide_path': 'only_map.guide_path', 'trees': 'only_map.trees', 'illegal_parking': 'only_map.illegal_parking',      # of "marks_left_out"
+            'beside': 'only_map.beside', 'visits': 'only_map.visits', 'own_check': 'only_map.own_check', 'proposed_works': 'only_map.proposed_works'}
+def only_map(data, town, kept, F):
+    has = lambda start: any(k.startswith(start) and v not in (None, '') for x in F for k, v in x['properties'].items()); there = lambda *folders: any(os.path.exists(f'{data}/{f}/{town}.json') for f in folders)
+    also = {'beside': has('survey_beside_'), 'visits': has('visit_state_'), 'own_check': there('checks'), 'proposed_works': there('proposed', 'works')}
+    return [k for k in ONLY_MAP if k in kept or also.get(k)]
 MARK_COLUMNS = {c.format(side): subject for c, subject in MARKS.items() for side in (*SIDES, 'narrower', 'wider')}
 # the words of the towns' columns, as the dataset says them. Like the names of the columns, they stay for good
 FINDINGS = {
@@ -330,7 +338,7 @@ def load(data, page):
         drawn = t.get('access', 'access' if file == 'segments' else None)      # Agios Nikolaos and Elounda share access.geojson
         drawn = [drawn] * bool(drawn) + a.get('features_also', [])      # files of ramps and crossings that only the open dataset has
         X = things(town, [x for f in drawn for x in read(f'{f}.geojson')['features'] if x['properties']['settlement'] == town], S, a.get('features', {}), texts)
-        out[town] = {**a, 'things': X, 'marked': marked(town, S, F, own), 'inside': within, 'marked_inside': marked(town, within, F, own), 'name': texts[f'area.{town}'], 'bounds': t['bounds'], 'stretches': S, 'names': read(f"{t['names']}.json") if 'names' in t else None}
+        out[town] = {**a, 'things': X, 'marked': marked(town, S, F, own), 'only_map': only_map(data, town, kept, F), 'inside': within, 'marked_inside': marked(town, within, F, own), 'name': texts[f'area.{town}'], 'bounds': t['bounds'], 'stretches': S, 'names': read(f"{t['names']}.json") if 'names' in t else None}
     sources = {}
     for name in sorted({w['source'] for t in out.values() for s in t['stretches'] for w in s['widths']} | {m['source'] for t in out.values() for m in t['marked']} | {x['source'] for t in out.values() for x in t['things']}):
         s = dict(about['sources'][name])
@@ -404,7 +412,7 @@ def begin(data, page, out):
         listed[town] = {
             'name': t['name'], 'bounds': t['bounds'], 'coverage': t['coverage'], **totals(S), **next_door(t),
             **{k: t[k] for k in ('licence', 'commercial_use', 'changes_allowed', 'terms', 'terms_url', 'credit', 'openstreetmap', 'in_combined_file')},
-            'sources': sorted({w['source'] for s in S for w in s['widths']}), **({'marks': t['marked']} if t['marked'] else {}), **({'features': counted(t['things'])} if t['things'] else {}), **({'own_finding': cited[town]} if town in cited else {}), 'accessibility_plan': plans[town],
+            'sources': sorted({w['source'] for s in S for w in s['widths']}), **({'marks': t['marked']} if t['marked'] else {}), **({'only_on_the_map': [{'subject': k, **{l: texts['open.' + ONLY_MAP[k]][l] for l in ('en', 'el')}} for k in t['only_map']]} if t['only_map'] else {}), **({'features': counted(t['things'])} if t['things'] else {}), **({'own_finding': cited[town]} if town in cited else {}), 'accessibility_plan': plans[town],
             'files': {'excel': f'towns/{town}.xlsx', 'stretches': f'towns/{town}.json', 'stretches_csv': f'towns/{town}-stretches.csv', 'widths_csv': f'towns/{town}-widths.csv', 'streets': f'streets/{town}.json', 'narrowest': f'narrowest/{town}.json', **({'marks_csv': f'towns/{town}-marks.csv'} if t['marked'] else {}), **({'features': f'towns/{town}-features.geojson', 'features_csv': f'towns/{town}-features.csv'} if t['things'] else {})}}
     for (x, y), X in near.items(): save(f'features/{ZOOM}/{x}/{y}.json', rows('features', X))
     save(f'features/{ZOOM}/index.json', compact({'zoom': ZOOM, 'tiles': [f'{x}/{y}' for x, y in sorted(near)]}))
@@ -481,6 +489,7 @@ def described(texts, towns, sources, lang):
                     + (' ' + T('town.next', n=sum(x['stretches'] for x in beyond), km=n(round(sum(x['length_km'] for x in beyond), 1)), where=', '.join(x['lies_in' if lang == 'en' else 'lies_in_el'] for x in beyond)) if beyond else '')]
         yield 'p', [('b', T('town.covers')), ' ' + t['coverage'][lang]]
         if 'marks' in t: yield 'p', [('b', T('town.marks')), ' ' + '. '.join(T(f"subject.{m['subject']}", n=many(m['sides']), found=many(m['found_on_sides']), **{k: many(m[k]) for k in ('vehicles', 'counts') if k in m}) for m in t['marks']) + '.']
+        if 'only_on_the_map' in t: yield 'p', [('b', T('town.only_map')), ' ' + '; '.join(x[lang] for x in t['only_on_the_map']) + '.']
         if 'features' in t: yield 'p', [('b', T('town.features')), ' ' + ', '.join(T(f"things.{x['feature']}", n=many(x['count'])) for x in t['features']) + '.']
         if 'own_finding' in t: own = t['own_finding']; yield 'p', [('b', T('town.finding')), f" {own['statement'][lang]} ", ('b', T('town.finding_counts')), f" {own['counts'][lang]} (", link(own['plan'][lang], own['url']), ')']
         own = t['accessibility_plan']; yield 'p', [('b', T('town.plan')), f" {own['known'][lang]}"] + ([' (', link(T(PLAN_SOURCE[own['source_kind']]), own['url']), ')'] if own['url'] else [])

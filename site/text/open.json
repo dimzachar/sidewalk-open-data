@@ -171,5 +171,15 @@
  "open.town.next": {"en": "Not counted here: {n} more stretches, {km} km, which are in the files of this town and lie in the next municipality ({where}).", "el": "Δεν μετρούν εδώ: άλλα {n} τμήματα, {km} χλμ., που είναι στα αρχεία αυτής της πόλης και βρίσκονται στον διπλανό δήμο ({where})."},
  "open.stretches.next": {"en": "Leave out the rows with a lies_in when you add up a town. These stretches are in its files and lie in the municipality next door. The figures of the site leave them out too.", "el": "Αφήστε έξω τις γραμμές με lies_in όταν αθροίζετε μια πόλη. Αυτά τα τμήματα είναι στα αρχεία της και βρίσκονται στον διπλανό δήμο. Και τα στοιχεία του ιστοτόπου τα αφήνουν έξω."},
  "open.field.lies_in": {"en": "The municipality that the stretch really lies in, only where that is not the town’s own: the whole stretch is more than 30 m beyond the boundary, by the boundaries of Overture Maps. Blank for the town’s own stretches, also for those that run along the boundary.", "el": "Ο δήμος όπου βρίσκεται πραγματικά το τμήμα, στα αγγλικά, μόνο όπου δεν είναι ο δήμος της πόλης: ολόκληρο το τμήμα είναι πάνω από 30 μ. πέρα από το όριο, σύμφωνα με τα όρια του Overture Maps. Κενό για τα τμήματα της ίδιας της πόλης, και για όσα είναι πάνω στο όριο."},
- "open.field.lies_in_el": {"en": "The same in Greek.", "el": "Το ίδιο στα ελληνικά."}
+ "open.field.lies_in_el": {"en": "The same in Greek.", "el": "Το ίδιο στα ελληνικά."},
+ "open.town.only_map": {"en": "Only on the map, not in these files:", "el": "Μόνο στον χάρτη, όχι σε αυτά τα αρχεία:"},
+ "open.only_map.condition": {"en": "the condition of the sidewalks, as the municipality’s plan rates it", "el": "η κατάσταση των πεζοδρομίων, όπως τη βαθμολογεί το σχέδιο του δήμου"},
+ "open.only_map.in_the_way": {"en": "obstacles on the sidewalks, as the municipality’s plan maps them", "el": "τα εμπόδια στα πεζοδρόμια, όπως τα χαρτογραφεί το σχέδιο του δήμου"},
+ "open.only_map.guide_path": {"en": "where the municipality’s plan marks a guide path for blind people", "el": "πού σημειώνει το σχέδιο του δήμου όδευση τυφλών"},
+ "open.only_map.trees": {"en": "trees on the sidewalks, by the municipality’s plan", "el": "τα δέντρα στα πεζοδρόμια, κατά το σχέδιο του δήμου"},
+ "open.only_map.illegal_parking": {"en": "illegally parked vehicles, counted for the municipality’s plan", "el": "τα παράνομα σταθμευμένα οχήματα που μέτρησε το σχέδιο του δήμου"},
+ "open.only_map.beside": {"en": "where the municipality’s plan marks bins or a kiosk", "el": "πού σημειώνει το σχέδιο του δήμου κάδους ή περίπτερο"},
+ "open.only_map.visits": {"en": "what the accessibility plan’s visits found on some streets: the width that obstacles leave, the paving, trees and poles", "el": "τι βρήκαν σε ορισμένους δρόμους οι επισκέψεις του Σχεδίου Αστικής Προσβασιμότητας: το πλάτος που αφήνουν τα εμπόδια, το δάπεδο, τα δέντρα και οι στύλοι"},
+ "open.only_map.own_check": {"en": "the city’s own check of some of its sidewalks, from the draft of its accessibility plan", "el": "ο έλεγχος μέρους των πεζοδρομίων από τον ίδιο τον δήμο, από το προσωρινό Σχέδιο Αστικής Προσβασιμότητας"},
+ "open.only_map.proposed_works": {"en": "the sidewalk works that the accessibility plan proposes, which are not today’s state", "el": "τα έργα σε πεζοδρόμια που προτείνει το Σχέδιο Αστικής Προσβασιμότητας, που δεν είναι η σημερινή κατάσταση"}
 }

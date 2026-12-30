@@ -105,6 +105,8 @@ export interface Town extends Totals {
 	/** Only where some stretches lie in the municipality next door: the totals without them, as the site gives them, and where they lie. */
 	without_next_municipality?: Totals;
 	next_municipality?: Array<{ lies_in: string; lies_in_el: string; stretches: number; length_km: number }>;
+	/** What the map shows of this town and this dataset leaves out. */
+	only_on_the_map?: Array<Text & { subject: string }>;
 	features?: Array<{ feature: Feature["feature"]; count: number; date_from: string | null; date_to: string | null; source: string }>;
 	/** How far the municipality's accessibility plan is by the source that was found. nothing_found is about the search, not the municipality. */
 	accessibility_plan: {
