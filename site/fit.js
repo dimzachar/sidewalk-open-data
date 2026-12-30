@@ -90,10 +90,12 @@ const Fit = (() => {
   const extras = (p, d) => { const path = p[`survey_sidewalk_${d}_guide_path`]; return { ramps: p[`survey_sidewalk_${d}_ramps`] || null, path: path && (path !== 'none' || range(p, d)?.[0] >= 2) ? path : null, obstacles: onIt(p, d), quality: quality(p, d) }; };
   /** The words of quality() that are a reason to write, the worst first in every town. */
   const POOR = ['both_not_good', 'both_very_low', 'very_low', 'paving_poor', 'both_low', 'low', 'both_medium', 'medium', 'paving_fair'];
+  /** Of these, the lowest steps of each plan: what the report of a town counts, as LOW in scripts/in_the_way.py. */
+  const LOW = ['both_not_good', 'both_very_low', 'both_low', 'paving_poor', 'very_low', 'low'];
   /** Whether that is something to repair: no ramps, ramps that are not to standard, no guide path, obstacles, or a condition that is not good. */
   const lacks = (p, d) => { const { ramps, path } = extras(p, d); return ['none', 'not_to_standard'].includes(ramps) || path === 'none' || marked(p, d) || POOR.includes(quality(p, d)); };
   /** What a side has in a wheelchair's way that can be moved, only where the sidewalk itself has the survey's widest class, over 2 m on average: there clearing it can be enough. A narrower class does not show that.
       loose() in scripts/in_the_way.py is the same. */
   const loose = (p, d) => (p[`survey_sidewalk_${d}_class_m`] === '>2.0' ? (p[`survey_obstacles_${d}`] || '').split(';').filter(k => TOWNS[p.settlement].loose?.includes(k)) : []);
-  return { judge, card, part, wide, inWay, looked, guide, extras, lacks, atObstacle, cramped, loose, POOR };
+  return { judge, card, part, wide, inWay, looked, guide, extras, lacks, atObstacle, cramped, loose, POOR, LOW };
 })();

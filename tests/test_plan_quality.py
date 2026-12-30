@@ -1,4 +1,4 @@
-"""How the plans of six towns rate the condition of each sidewalk: on the card of a street, and in the letter to the municipality (scripts/read_quality.py)."""
+"""How the plans of six towns rate the condition of each sidewalk: on the card of a street, in the letter to the municipality, and in the question for the council and the report of the town (scripts/read_quality.py)."""
 import csv, json, re, sys
 from collections import Counter
 from pathlib import Path
@@ -8,6 +8,7 @@ from conftest import unfold
 from test_ask_town import BOX
 from test_figures import amount
 from test_map import english, ready
+from test_report import flat, report
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -56,11 +57,12 @@ def test_what_the_map_shows_is_left_out_where_it_can_t_be_told():
     assert keep(both, '31955526-0', survey_sidewalk_right_class_m='≥1.5') == ('both_good', None)      # taken out by eye
 
 @pytest.mark.parametrize('town', DATA)
-def test_it_stays_on_the_card_and_in_the_letter(town):
-    """Cleared for these two only: no list, question, letter about a school or shared table has it."""
+def test_it_stays_out_of_the_lists_and_the_shared_tables(town):
+    """Cleared for the card, the letter, the question and the report only: no list, letter about a school or shared table has it."""
     assert json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['open_data']['town']['marks_left_out']['condition']
     said = [t for k, v in TEXT.items() if k.startswith('state.quality_') and k.split('_', 1)[1] in read.WORDS[town] and k != 'state.quality_both_good' for t in v.values()]
     for f in (ROOT / '_site').glob(f'{town}-*.json'):
+        if f.name == f'{town}-question.json': continue
         body = f.read_text(encoding='utf8'); assert '_quality' not in body and not [t for t in said if t in body], f.name
 
 def test_nothing_says_that_a_way_is_free_and_each_town_says_what_its_plan_rates():
@@ -121,3 +123,24 @@ def test_the_letter_adds_up_the_metres_of_the_street_and_names_the_worst_parts(v
         tail = [r for r in text.split(head)[1].split('\n\n')[0].split('\n') if r.startswith('- ')]; assert len(tail) == 3
         assert any(TEXT[f'state.quality_{k}']['el'] in tail[0] for k in WORST & set(read.WORDS[town]))
     assert not page.problems
+
+# --- the question for the council and the report of the town
+
+def told(town, lang):
+    """The sentence of both, with its kilometres counted here from the rows."""
+    sides = [(f['properties']['length_m'], said(f['properties'], d)) for f in DATA[town] for d in SIDES if said(f['properties'], d)]
+    km = {'all': f'{sum(m for m, _ in sides) / 1000:.1f}', 'bad': f'{sum(m for m, w in sides if w in WORST | {"both_low", "low"}) / 1000:.1f}'}
+    assert (km['bad'], km['all']) == {'acharnes': ('18.5', '29.9'), 'elefsina': ('34.7', '60.3'), 'chalkida': ('16.4', '47.6'), 'agioi-anargyroi-kamatero': ('4.2', '7.2'), 'elliniko-argyroupoli': ('13.6', '30.7'), 'chaidari': ('2.3', '7.1')}[town]
+    return re.sub(r'\{(\w+)\}', lambda m: km[m[1]].replace('.', ',') if lang == 'el' else km[m[1]], TEXT[f'obstacles.{town}'][lang])
+
+@pytest.mark.parametrize('town', DATA)
+def test_the_question_for_the_council_says_how_much_is_in_the_lowest_steps_and_asks_to_put_it_right(town):
+    for lang, parts in json.loads((ROOT / f'_site/{town}-question.json').read_text(encoding='utf8')).items():
+        known, ask, sources = parts[1], parts[-3], parts[-2]; assert known.split('\n').count(told(town, lang)) == 1
+        assert ask.count(TEXT['question.text.mend'][lang]) == 1 and TEXT['question.text.clear'][lang] not in ask and sources.split('\n').count(TEXT[f'question.text.clear_source.{town}'][lang]) == 1
+        for m in read.MAPS[town]: assert str(m['page']) in TEXT[f'question.text.clear_source.{town}'][lang] and str(m['page']) in TEXT[f'obstacles.basis.{town}'][lang]
+
+@pytest.mark.parametrize('town, locale', [(t, ('el-GR', 'en-GB')[i % 2]) for i, t in enumerate(DATA)])
+def test_the_report_of_the_town_says_the_same(visit, town, locale):
+    page = visit(town=town, locale=locale); lang = locale[:2]; assert len(report(page)) <= 4
+    assert flat(page.locator('#paper li.mapped').text_content()) == flat(told(town, lang) + TEXT[f'obstacles.basis.{town}'][lang]) and flat(told(town, lang)) in flat(page.locator('#paper-question').text_content()) and not page.problems

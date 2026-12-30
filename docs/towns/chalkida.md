@@ -15,7 +15,7 @@
 
 ## Condition of the sidewalks
 
-`python scripts/read_quality.py <cache_dir> data chalkida` reads figure 17 (PDF page 65) of the same streets. `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` are `both_good` (31.3 km of street sides, «Καλή» in the legend) or `both_not_good` (16.4 km, «Κακή»): the plan rates damaged slabs and obstacles together, and does not say which of them it found. It is on the card of a street and in the letter about it only (`"state": "quality"`): no list, report, question, grade or shared table reads it.
+`python scripts/read_quality.py <cache_dir> data chalkida` reads figure 17 (PDF page 65) of the same streets. `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` are `both_good` (31.3 km of street sides, «Καλή» in the legend) or `both_not_good` (16.4 km, «Κακή»): the plan rates damaged slabs and obstacles together, and does not say which of them it found. It is on the card of a street, in the letter about it, and as a total in the question for the council and the report of the town (`"state": "quality"`, `on_the_map()` in `scripts/in_the_way.py`): no list, grade or shared table reads it.
 
 - The plan says that about 40% are not in good condition or missing. "Missing" is not in the lengths above.
 - **Compared by eye**, 30 December 2026: every stretch with a word was looked at beside the plan. Five stretches had a side with the colour of another street, and those sides were taken out, in `WRONG` in `scripts/read_quality.py`.

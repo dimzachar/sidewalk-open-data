@@ -68,6 +68,18 @@
    "en": "The plan that gives the widths also rates the paving of these sidewalks. For the whole street, counting each side by itself:",
    "el": "Το σχέδιο που δίνει τα πλάτη βαθμολογεί και το δάπεδο αυτών των πεζοδρομίων. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"
   },
+  "obstacles.elliniko-argyroupoli": {
+   "en": "The same plan finds the paving in poor condition on {bad} of the {all} km of sidewalks that could be read.",
+   "el": "Το ίδιο σχέδιο βρίσκει το δάπεδο σε κακή κατάσταση σε {bad} από τα {all} χλμ. πεζοδρομίων που διαβάστηκαν."
+  },
+  "question.text.clear_source.elliniko-argyroupoli": {
+   "en": "The condition of the sidewalks: PDF page 43 of the same plan.",
+   "el": "Η κατάσταση των πεζοδρομίων: σελίδα 43 του PDF του ίδιου σχεδίου."
+  },
+  "obstacles.basis.elliniko-argyroupoli": {
+   "en": "From the map on PDF page 43. The rating does not count obstacles. Each side of a street counts by itself, and only where its width is known. The day of the visits is not stated.",
+   "el": "Από τον χάρτη στη σελίδα 43 του PDF. Η βαθμολογία δεν μετρά εμπόδια. Κάθε πλευρά του δρόμου μετρά χωριστά, και μόνο όπου το πλάτος της είναι γνωστό. Η ημέρα των επισκέψεων δεν αναφέρεται."
+  },
   "read.elliniko-argyroupoli_missing": {
    "en": "<b>Unknown for Elliniko-Argyroupoli:</b> road widths, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για το Ελληνικό-Αργυρούπολη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
@@ -122,7 +134,7 @@
     "names"
    ],
    "marks_left_out": {
-    "condition": "Cleared for the street cards and the letters only."
+    "condition": "Cleared for the street cards, the letters, the council question and the report of the town only."
    },
    "in_combined_file": true,
    "sources": {

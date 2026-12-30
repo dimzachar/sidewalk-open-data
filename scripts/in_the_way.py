@@ -22,6 +22,7 @@ from figures import figure
 SIDES = ('left', 'right')
 RATED = ('poor', 'fair', 'good')      # the rest is under works, or has no sidewalk
 CONDITIONS = ('poor', 'worn', 'fair', 'good_obstacles')      # the worst first, as in site/features/ask-town.js. A good one is no reason to write
+LOW = ('both_not_good', 'both_very_low', 'both_low', 'paving_poor', 'very_low', 'low')      # the lowest steps of a plan's map of the condition (read_quality.py), as Fit.LOW
 GUIDE = "const { readFileSync } = require('fs'), [file] = process.argv.slice(1); const Fit = new Function(readFileSync(file, 'utf8') + ';return Fit')(); console.log(JSON.stringify(JSON.parse(readFileSync(0, 'utf8')).map(p => ['left', 'right'].map(d => Fit.guide(p, d)))));"
 
 def stretches(data, t):
@@ -38,8 +39,11 @@ def marks(data, t):
     return {(p['id'], side): (p['length_m'], p[f'survey_obstacles_{side}'].split(';')) for p in stretches(data, t) for side in SIDES if p.get(f'survey_obstacles_{side}') not in (None, 'none')}
 
 def on_the_map(data, t):
-    """What the plan's own map of obstacles says, in metres of sidewalk: {'all', 'bad', 'worst'}, or {} without one ("state": "obstacles", in Rafina, Kos and Florina). all: the sidewalks where it says anything. bad: those where obstacles stand, by
+    """What the plan's own map of obstacles says, in metres of sidewalk: {'all', 'bad', 'worst'}, or {} without one ("state": "obstacles", in Rafina, Kos and Florina), or of the condition ("state": "quality", in six towns, where bad are the lowest steps). all: the sidewalks where it says anything. bad: those where obstacles stand, by
     marked() in site/fit.js. worst: those with the most. The map of Kos is used only for where too little is left, so there all are the sidewalks in the class of 1.5 m or more, and bad those of them with the mark. mapped() in site/report.js is the same."""
+    if t['map'].get('state') == 'quality':
+        said = [(p['length_m'], word) for p in stretches(data, t) for side in SIDES if (word := p[f'survey_sidewalk_{side}_quality'])]
+        return {'all': math.fsum(m for m, _ in said), 'bad': math.fsum(m for m, word in said if word in LOW)}
     if t['map'].get('state') != 'obstacles': return {}
     sides = [(p['length_m'], p[f'survey_sidewalk_{side}_obstacles'], p[f'survey_sidewalk_{side}_class_m']) for p in own(data, t) for side in SIDES]
     if not any(word in ('0', 'few') for _, word, _ in sides): sides = [(m, word or '', width) for m, word, width in sides if width == '≥1.5']

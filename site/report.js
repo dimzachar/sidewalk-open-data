@@ -76,7 +76,7 @@ const Report = (() => {
   function map({ rows, T, num, can, own, on }, ink, spots) {
     const [, lat] = rows[0].xy[0], east = 111320 * Math.cos(lat * Math.PI / 180), flat = xy => xy.map(([x, y]) => [x * east, y * 110950]);
     const lines = rows.map(p => ({ k: ink(p), q: flat(p.xy) })), read = lines.filter(l => l.k !== 'unknown'), [xs, ys] = extent((read.length ? read : lines).flatMap(l => l.q));
-    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1] - (own ? 12 : 0) - (on.parts_left ? 20 : on.state === 'obstacles' ? 34 : 0), Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
+    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1] - (own ? 12 : 0) - (on.parts_left ? 20 : ['obstacles', 'quality'].includes(on.state) ? 34 : 0), Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
     const at = q => q.map(([x, y]) => [WIDE / 2 + (x - (xs[0] + xs[1]) / 2) * k, high / 2 - (y - (ys[0] + ys[1]) / 2) * k]);
     const canvas = document.createElement('canvas'); canvas.width = WIDE * DOTS; canvas.height = Math.round(high * DOTS);
     const c = canvas.getContext('2d'); c.scale(DOTS, DOTS); c.fillStyle = '#fff'; c.fillRect(0, 0, WIDE, high); c.lineCap = c.lineJoin = 'round';
@@ -164,12 +164,17 @@ const Report = (() => {
   /** On how many parts of the streets that a plan describes after visits too little is left for a wheelchair at the narrowest point (Chalandri): "parts_left" in the town's file, which tests/test_question.py counts again. */
   const partsLeft = ({ T, area, num }) => { const n = TOWNS[area].parts_left; return n ? `<li class="parts-left"><b>${T('council.parts', { ...n, w: num(.9, 1) })}</b><br><span class="s">${T('council.parts_basis')}</span></li>` : ''; };
 
-  /** On how much of the sidewalks a plan's own map finds obstacles (Rafina, Kos, Florina). The map of Kos is used only for where too little is left, so it is held against the sidewalks of 1.5 m or more: on_the_map() in scripts/in_the_way.py is the same. */
+  /** On how much of the sidewalks a plan's own map finds obstacles (Rafina, Kos, Florina), or the condition in one of its lowest steps (six towns, scripts/read_quality.py). The map of Kos is used only for where too little is left, so it is held against the sidewalks of 1.5 m or more: on_the_map() in scripts/in_the_way.py is the same. */
   function mapped({ T, area, num, rows }) {
+    const said = v => `<li class="mapped"><b>${T('obstacles.' + area, v)}</b><br><span class="s">${T('obstacles.basis.' + area)}</span></li>`;
+    if (TOWNS[area].state === 'quality') {
+      const km = on => num(rows.reduce((n, p) => n + ['left', 'right'].filter(d => on(Fit.extras(p, d).quality)).length * p.length_m, 0) / 1000, 1);
+      return said({ all: km(Boolean), bad: km(w => Fit.LOW.includes(w)) });
+    }
     if (TOWNS[area].state !== 'obstacles') return '';
     const every = rows.flatMap(p => ['left', 'right'].map(d => ({ m: p.length_m, word: p[`survey_sidewalk_${d}_obstacles`] || '', wide: p[`survey_sidewalk_${d}_class_m`] === '≥1.5' })));
     const free = ['0', 'few'], sides = every.filter(every.some(x => free.includes(x.word)) ? x => x.word : x => x.wide), km = f => num(sides.filter(f).reduce((n, x) => n + x.m, 0) / 1000, 1);
-    return `<li class="mapped"><b>${T('obstacles.' + area, { all: km(() => true), bad: km(x => x.word && !free.includes(x.word)), worst: km(x => ['many', 'over_7'].includes(x.word)) })}</b><br><span class="s">${T('obstacles.basis.' + area)}</span></li>`;
+    return said({ all: km(() => true), bad: km(x => x.word && !free.includes(x.word)), worst: km(x => ['many', 'over_7'].includes(x.word)) });
   }
 
   /** The vehicles that the source counted illegally on the sidewalks, all of them, and the streets with the most: the streets of the table above can have none. A count is of the whole side of a block, which can be

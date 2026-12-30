@@ -67,6 +67,18 @@
    "en": "The plan that gives the widths also rates the quality of these sidewalks, without explaining what it rates. For the whole street, counting each side by itself:",
    "el": "Το σχέδιο που δίνει τα πλάτη βαθμολογεί και την ποιότητα αυτών των πεζοδρομίων, χωρίς να εξηγεί τι βαθμολογεί. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"
   },
+  "obstacles.chaidari": {
+   "en": "The municipality’s own mobility plan rates {bad} of the {all} km of sidewalks that could be read as of low or very low quality, without explaining what it rates.",
+   "el": "Το ΣΒΑΚ του ίδιου του δήμου δίνει χαμηλή ή πολύ χαμηλή βαθμολογία σε {bad} από τα {all} χλμ. πεζοδρομίων που διαβάστηκαν, χωρίς να εξηγεί τι βαθμολογεί."
+  },
+  "question.text.clear_source.chaidari": {
+   "en": "The condition of the sidewalks: PDF page 22 of the municipality’s mobility plan.",
+   "el": "Η κατάσταση των πεζοδρομίων: σελίδα 22 του PDF του ΣΒΑΚ του δήμου."
+  },
+  "obstacles.basis.chaidari": {
+   "en": "From the map on PDF page 22. The plan does not explain its steps. Each side of a street counts by itself, and only where its width is known. The day of the visits is not stated.",
+   "el": "Από τον χάρτη στη σελίδα 22 του PDF. Το σχέδιο δεν εξηγεί τις βαθμίδες του. Κάθε πλευρά του δρόμου μετρά χωριστά, και μόνο όπου το πλάτος της είναι γνωστό. Η ημέρα των επισκέψεων δεν αναφέρεται."
+  },
   "read.chaidari_missing": {
    "en": "<b>Unknown for Chaidari:</b> road widths, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για το Χαϊδάρι:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
@@ -121,7 +133,7 @@
     "names"
    ],
    "marks_left_out": {
-    "condition": "Cleared for the street cards and the letters only."
+    "condition": "Cleared for the street cards, the letters, the council question and the report of the town only."
    },
    "in_combined_file": true,
    "sources": {

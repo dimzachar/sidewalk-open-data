@@ -19,7 +19,7 @@ The picture is 605 x 428 pixels, and one pixel is 5 m. A street has two lines, o
 
 ## Quality of the sidewalks
 
-`python scripts/read_quality.py <cache_dir> data chaidari` reads figure 12 (PDF page 22). `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` have the four steps of the plan: `very_low` (0.5 km of street sides), `low` (1.9 km), `medium` (3.6 km) and `high` (1.2 km, "good" in the plan). **The plan does not explain what it rates**, so the texts say that, and the rating changes nothing in "Wheelchair, pram". It is on the card of a street and in the letter about it only (`"state": "quality"`): no list, report, question, grade or shared table reads it.
+`python scripts/read_quality.py <cache_dir> data chaidari` reads figure 12 (PDF page 22). `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` have the four steps of the plan: `very_low` (0.5 km of street sides), `low` (1.9 km), `medium` (3.6 km) and `high` (1.2 km, "good" in the plan). **The plan does not explain what it rates**, so the texts say that, and the rating changes nothing in "Wheelchair, pram". It is on the card of a street, in the letter about it, and as a total in the question for the council and the report of the town (`"state": "quality"`, `on_the_map()` in `scripts/in_the_way.py`): no list, grade or shared table reads it.
 
 - The plan's shares are 28.2% low or very low, 50.1% fair and 21.7% good. The lengths read here give 33%, 50% and 17%.
 - **Compared by eye**, 30 December 2026: every stretch with a word was looked at beside the plan. Ten of 108 stretches had a side whose line can't be told from another, and those sides were taken out, in `WRONG` in `scripts/read_quality.py`.
