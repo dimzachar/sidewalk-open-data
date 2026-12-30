@@ -103,7 +103,7 @@ def opened(page, name='Thessaloniki'):
 
 def test_a_visitor_sees_measured_widths_and_how_much_is_unknown(visit):
     page = opened(ready(visit()))
-    sides = [(p['length_m'], p[f'{k}_m']) for p in ROWS if p['road_class'] not in ('pedestrian', 'steps') for k in WALKS]
+    sides = [(p['length_m'], p[f'{k}_m']) for p in town_files.inside(ROOT / 'data', ROWS) if p['road_class'] not in ('pedestrian', 'steps') for k in WALKS]
     read = sum(m for m, w in sides if w); share = round(100 * sum(m for m, w in sides if w and w < 1.5) / read)
     assert f'{share}%' in page.inner_text('#ttl') and 'could be measured' in page.inner_text('#ttl')
     assert f'{read / 1000:.1f} km' in page.inner_text('#share') and f'{sum(m for m, _ in sides) / 1000:.1f} km' in page.inner_text('#share')
