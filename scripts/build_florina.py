@@ -27,6 +27,7 @@ EVERY, STEP = 2.0, .5                                            # metres betwee
 STRIP, COVER, AGREE, FEWEST = .55, .5, .8, 4                     # share of both edges that must be drawn; share of places with a colour, share of those that agree, places
 
 MISREAD = {'158072376-1': -1}      # the side that is the edge of the street beside it, looked at by eye; -1 is the right side
+MOVED = {'87704013-1'}             # the coloured line lies on the other side, looked at by eye: on the river road only the river's side is drawn, here and in the map of obstacles
 
 def across(layer, A, line):
     """A layer of the picture beside a street: one row per place along it, one column per half metre from right to left."""
@@ -101,6 +102,7 @@ def colours(cache):
     unclear = shared({i: s for i, s in strips.items() if s}, lines)
     got = {i: {s: None if k is None or (i, s) in unclear else COLOURS[k][0] for s, k in read(lines[i], A, drawn, classes, found).items()}
            if found else {1: None, -1: None} for i, found in strips.items()}
+    got = {i: {k: g[-k] for k in g} if f'{S[i][0]}-{S[i][3]}' in MOVED else g for i, g in got.items()}
     return rgb, A, S, got
 
 def build(cache, data):
