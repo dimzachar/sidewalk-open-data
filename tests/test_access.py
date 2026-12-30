@@ -136,10 +136,10 @@ def test_colour_blind_visitors_can_tell_the_colours_of_the_map_apart(scheme):
 UNMARKED = "at => [...document.querySelectorAll(at)].flatMap(e => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), found = []; while (w.nextNode()) if (/[Ͱ-Ͽ]{2}/.test(w.currentNode.data) && !w.currentNode.parentElement.closest('[lang=el]')) found.push(w.currentNode.data); return found; })"
 
 @pytest.mark.parametrize('path', ['schools', 'stops', 'health'])
-def test_the_greek_names_in_the_lists_of_places_are_marked_as_greek(visit, path):
+def test_the_names_in_the_lists_of_places_are_in_latin_letters_with_the_greek_one_as_title(visit, path):
     page = visit(town='', locale='en-GB'); page.goto(page.site + path); names = 'main[lang=en] .rows'
-    assert page.locator(f'{names} [lang=el]').count() >= 10 and page.evaluate(UNMARKED, names) == [] and not page.problems
-    assert page.locator('main[lang=el] .rows span[lang=el]').count() == 0
+    assert len([t for t in page.locator(f'{names} span[title]').evaluate_all('all => all.map(e => e.title)') if re.search('[Α-Ωα-ω]', t)]) >= 10 and page.evaluate(UNMARKED, names) == [] and not page.problems
+    assert page.locator('main[lang=el] .rows span[title]').count() == 0
 
 def test_so_are_those_in_the_lists_of_a_town_and_on_a_card(visit):
     page = ready(visit(town='chania', locale='en-GB')); page.click('#near-school > summary'); page.locator('#near-school .go').first.wait_for()
