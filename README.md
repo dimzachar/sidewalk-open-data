@@ -46,6 +46,8 @@ npm run dev
 
 The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares the files between eight machines (`SHARD=1/8`). `tests/seconds.json` says how long the slow files take, so that the machines end together. A new file needs no line there. Each machine prints the seconds of its files in the last lines of its test log, to bring that list up to date.
 
+These tests use Chromium. A machine beside them tries the most used parts in WebKit, the engine of iPhones (`tests/iphone.py`). `ENGINE=webkit` or `ENGINE=firefox` runs any test file in that engine, after `playwright install --with-deps webkit`. Tests that make a PDF or give leave to use the clipboard work only in Chromium, and WebKit shows no picture that the page made itself while `visit` leads its requests.
+
 The build reads the streets of the towns once and hands copies to its steps (`scripts/again.py`), and runs steps that do not need each other at the same time (`scripts/side_by_side.py`). A step that reads what another one writes goes behind it in the same chain.
 
 The build keeps the pictures of the towns and neighbourhoods in `.pictures/` and draws only those that change (`scripts/kept_pictures.py`). Deleting the folder draws them all.
