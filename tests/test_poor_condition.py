@@ -7,6 +7,7 @@ from test_map import ready
 from test_report import report, section, streets, text
 from test_figures import amount
 from figures import put
+from conftest import plain
 
 RATED = ('poor', 'fair', 'good')
 T = lambda key, lang='el', **v: put(TEXT[key][lang], lang, v)
@@ -54,6 +55,7 @@ def test_the_metres_near_a_place_are_those_of_the_same_blocks_as_its_marks(kind)
     for x in PLACES[kind]['places']:
         got = {i: n for i, *n in x.get('poor', [])}
         for i, (name, *_) in enumerate(x['streets']):
+            name = plain(name)
             if name in own: want = metres(both([own[name]])); assert near(got[i], want) if i in got else not want[0], (x['name'], name); seen += i in got
             elif i in got: most = metres(both(by[name])); assert 0 < got[i][0] <= got[i][1] <= most[1] + 1 and got[i][0] <= most[0] + 1, (x['name'], name)
     assert seen > (20 if kind == 'school' else 0) and all('poor' not in x for f in (ROOT / f'_site/{kind}').glob('*.json') if f.stem != 'athens' for x in read(f'{kind}/{f.name}')['places'])

@@ -46,6 +46,10 @@ def stretch(page, town, wanted):
     page.goto('about:blank'); page.goto(f"{page.site}#{town}/{f['properties']['id']}/{(b + d) / 2:.5f},{(a + c) / 2:.5f}")
     page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=f['properties']['street_name']); unfold(page)
 
+def plain(name):
+    """The name of a street as the data has it, None for one without a name: the file of a school, hospital or stop gives that as {en, el}, which say where it is."""
+    return None if isinstance(name, dict) else name
+
 def street_of(row):
     """The street of a row in a list, as the data writes it. The English page shows it in Latin letters and has the Greek name as its title."""
     b = row.locator('b').first; greek = b.locator('span[title]'); shown = b.inner_text()
