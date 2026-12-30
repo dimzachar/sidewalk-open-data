@@ -8,6 +8,7 @@
    - What the municipality's own plan finds about its sidewalks stands under the headline, with its page and why the two figures differ (finding in data/towns/<town>.json), and the streets around the town hall where its map shows them narrow (town_hall).
    - Where the survey looked for the guide path for blind people, one line of the main figures says on how much of the wide sidewalks there is none (guide).
    - Where a survey rated whole sidewalks, another line says how many it measured and how many have poor paving or no ramps (surveyed).
+   - Where a plan gives the width left at the narrowest point of the parts of streets that it visited, another line says on how many that is too little for a wheelchair (partsLeft).
    - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
    - Everything is black, white and grey, and is also said in words, because most councils print without colour.
    - The QR code leads to the site's address in data/site.json, not to the one in the address bar, because paper stays. */
@@ -71,10 +72,10 @@ const Report = (() => {
   }
 
   /** The streets in grey, with the numbers of the list on them. spots: for each number, the lines where it may stand, the best first. */
-  function map({ rows, T, num, can, own }, ink, spots) {
+  function map({ rows, T, num, can, own, on }, ink, spots) {
     const [, lat] = rows[0].xy[0], east = 111320 * Math.cos(lat * Math.PI / 180), flat = xy => xy.map(([x, y]) => [x * east, y * 110950]);
     const lines = rows.map(p => ({ k: ink(p), q: flat(p.xy) })), read = lines.filter(l => l.k !== 'unknown'), [xs, ys] = extent((read.length ? read : lines).flatMap(l => l.q));
-    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1] - (own ? 12 : 0), Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
+    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1] - (own ? 12 : 0) - (on.parts_left ? 20 : 0), Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
     const at = q => q.map(([x, y]) => [WIDE / 2 + (x - (xs[0] + xs[1]) / 2) * k, high / 2 - (y - (ys[0] + ys[1]) / 2) * k]);
     const canvas = document.createElement('canvas'); canvas.width = WIDE * DOTS; canvas.height = Math.round(high * DOTS);
     const c = canvas.getContext('2d'); c.scale(DOTS, DOTS); c.fillStyle = '#fff'; c.fillRect(0, 0, WIDE, high); c.lineCap = c.lineJoin = 'round';
@@ -159,6 +160,9 @@ const Report = (() => {
   /** What a survey found on whole sidewalks beside their widths (Orestiada): how many it measured, and how many have poor paving, no ramps or no guide path. "found" in the town's file, counted by scripts/build_orestiada.py. */
   const surveyed = ({ T, area }) => { const n = TOWNS[area].found; return n ? `<li class="survey"><b>${T('council.survey', n)}</b><br><span class="s">${T('council.survey_basis', n)}</span></li>` : ''; };
 
+  /** On how many parts of the streets that a plan describes after visits too little is left for a wheelchair at the narrowest point (Chalandri): "parts_left" in the town's file, which tests/test_question.py counts again. */
+  const partsLeft = ({ T, area, num }) => { const n = TOWNS[area].parts_left; return n ? `<li class="parts-left"><b>${T('council.parts', { ...n, w: num(.9, 1) })}</b><br><span class="s">${T('council.parts_basis')}</span></li>` : ''; };
+
   /** The vehicles that the source counted illegally on the sidewalks, all of them, and the streets with the most: the streets of the table above can have none. A count is of the whole side of a block, which can be
       drawn as several stretches, so it counts once. */
   function parked({ T, area, spell, rows }) {
@@ -242,7 +246,7 @@ const Report = (() => {
     // the headline is the first figure, so its sentence is not repeated in the list. Its basis is
     const list = document.createElement('div'); list.innerHTML = words?.figures || ''; const lead = list.querySelector('li'); let basis = [say.figure, say.share].filter(Boolean).join(' ');
     if (lead && !crete && lead.querySelector('b').textContent.startsWith(headline)) { basis = (t.sees('obstacles') ? basis + ' ' : '') + lead.querySelector('.s').innerHTML; lead.remove(); }
-    list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t) + surveyed(t));
+    list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t) + surveyed(t) + partsLeft(t));
     const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
       ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang], own.town_hall?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}

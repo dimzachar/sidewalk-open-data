@@ -58,6 +58,7 @@ Where a side has an outline, the plan's class and visit are left out: metres mea
 - Trees and poles (of the power or phone company) are counted for the whole part. `visit_counted_*` is `both` where that is both sides together, and `side` where the plan describes only this one. A blank means that the plan gives no number.
 - The nameless cross street between Chiou and Lesvou splits a part of Ethnikis Antistaseos in two in the text. Here it is one part, with the smaller width and the sum of the counts.
 - Left out: Sarantaporou from Geraniou, which has no sidewalk. On a divided road the outer side of each carriageway has what is said of its side, as with the widths.
+- The council question and the printed town report give the three counts for the town, each part once (`parts_left` in `data/towns/chalandri.json`). They say that a figure is for the narrowest point of a visited part and not for the town.
 - The width left is not in the common tables of the open dataset, because there it would be read as a width of each stretch. It is in the town's own files.
 
 ## The outlines of Kato Chalandri

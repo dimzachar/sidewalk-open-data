@@ -101,14 +101,15 @@ def of_the_town(texts, town, t, told, rows, lang):
     return [W(f'no_sidewalk.{town}', n=km(lambda p: all(w and w['figure'] == 'none' for w in p)), read=km(all), all=km(lambda p: True))]
 
 def about_plan_only(texts, town, t, told, rows, about):
-    """{el, en} for a town that has sidewalk widths and none of the other questions: a figure for the whole town where of_the_town() has one, what is known of its accessibility plan, and what is planned. It names no street. With a figure
+    """{el, en} for a town that has sidewalk widths and none of the other questions: a figure for the whole town where of_the_town() has one, what is known of its accessibility plan, and what is planned. It names no street. Where the plan's
+    text gives the width left at the narrowest point of whole parts of streets ("parts_left" in the map of its file, Chalandri), it says on how many parts that is too little, and asks to clear these points. With a figure
     it also asks when the unknown streets will be measured. told: what the town's picture says. rows: its stretches in the open dataset. about: its entry there, for the credit. {} where nothing is known of the plan."""
     if 'access_plan' not in t: return {}
-    out = {}
+    out, parts = {}, t['map'].get('parts_left')
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v); known = t['access_plan']; first = of_the_town(texts, town, t, told, rows, lang)
-        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([*first, W('measure.law'), known[lang]]),
-                     '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate((asked(known), 'measure.next', *(['unread'] if first else [])), 1))]),
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([*first, *([W('parts', w=figure(in_the_way.NEED, lang), **parts)] if parts else []), W('measure.law'), known[lang]]),
+                     '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate((asked(known), *(['parts_clear'] if parts else []), 'measure.next', *(['unread'] if first else [])), 1))]),
                      '\n'.join([W('measure.sources', url=DEADLINE), W('measure.plan_source', url=known['url']), *([f"{about['credit'][lang].rstrip('.')}.", t['sources'][t['map']['source']]['url'], W('left_map', url=f'{SITE}/{town}')] if first else [])]), W('sign')]
     return out
 

@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 from shapely.geometry import LineString
 from test_map import colours, english, ready
+from test_report import report
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -177,6 +178,13 @@ def test_the_letter_counts_each_part_once_and_asks_to_free_the_worst(visit, stre
     if len(left) > 1:
         says(f'For {len(left)} parts'); says(f'less than the 0.9 m that a wheelchair needs: {sum(0 < w < .9 for w in left)}'); says(f'fair on {word.count("fair")}'); says(f'({len(parts)})')
         assert ('nothing left at some point: ' in text) == (0 in left)
+
+@pytest.mark.parametrize('lang, locale, need', [('en', 'en-GB', '0.9'), ('el', 'el-GR', '0,9')])
+def test_the_report_says_on_how_many_visited_parts_too_little_is_left(visit, lang, locale, need):
+    page = visit(town='chalandri', locale=locale); assert len(report(page)) <= 4; text = json.loads((ROOT / 'site/text/council.json').read_text(encoding='utf8')); flat = lambda s: ' '.join(s.split())
+    v = {**dict(zip(('all', 'none', 'n'), map(str, FIGURES))), 'w': need}; want = ''.join(re.sub(r'\{(\w+)\}', lambda m: v[m[1]], text[k][lang]) for k in ('council.parts', 'council.parts_basis'))
+    assert flat(page.locator('#paper li.parts-left').text_content()) == flat(want)
+    assert '2023' in page.locator('#paper-question').text_content() and not page.problems
 
 def test_a_part_of_a_street_is_found_by_its_cross_streets_and_a_bend_does_not_turn_its_side():
     """A street that runs east, bends north and has a gap, with one piece drawn the other way round."""
