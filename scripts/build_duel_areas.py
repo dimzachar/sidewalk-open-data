@@ -60,7 +60,7 @@ def build(data, page, out, preview):
             title = T('duel.area.title' if worse else 'duel.preview.area_low')
             for folder in (f'{out}/duel/{town}', f'{out}/pictures/duel/{town}'): os.makedirs(folder, exist_ok=True)
             jobs.append((f'{out}/pictures/{path}.png', {'title': title, 'figure': figure, 'say': say, 'mine': name, 'yours': T('duel.picture.area_yours'), 'note': x['el']['note']}, f"{out}/pictures/{town}/{x['slug']}-el.png", C, host))
-            pages.append((path, title, f"{name}, {T(f'area.{town}')}: {figure} {say}.", f"/duel#a={town},n,{a['key']}"))
+            pages.append((path, title, f"{name}, {T(f'area.{town}')}: {figure} {say.rstrip('.')}.", f"/duel#a={town},n,{a['key']}"))
     with multiprocessing.get_context('fork').Pool() as pool: versions = pool.map(draw, jobs, 8)
     for (path, title, claim, to), v in zip(pages, versions):
         about = f"{claim} {both('duel.preview.area_about')}"

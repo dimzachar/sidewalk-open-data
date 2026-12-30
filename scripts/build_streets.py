@@ -139,7 +139,8 @@ def beside(T, street, run, ends):
     """Where a part without a name is: what the map says of the whole street, and which end this part is at when it is only a piece of a street between two others."""
     at = street['block']['at']; text = nameless.where(street['spot'], street['block'], T.lang, T.name); text = text[0].upper() + text[1:]
     mine = [n for n in dict.fromkeys(ends) if n in at]
-    return f"{text}. {T('one_end', a=T.name(mine[0]))}" if len(at) == 2 and len(mine) == 1 and {s['id'] for s in run} < set(street['block']['ids']) else text
+    stop = '' if re.sub('<[^>]+>', '', text).endswith('.') else '.'      # a name can end with a shortened word
+    return f"{text}{stop} {T('one_end', a=T.name(mine[0]))}" if len(at) == 2 and len(mine) == 1 and {s['id'] for s in run} < set(street['block']['ids']) else text
 
 def table(T, town, name, rows, columns, id, district, names_apart, start=1):
     """A street: its heading and its table."""
