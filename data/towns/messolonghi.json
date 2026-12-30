@@ -28,8 +28,8 @@
    "el": "Για το Μεσολόγγι βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"
   },
   "note.messolonghi": {
-   "en": "The road layers of the municipality’s map system have no width.",
-   "el": "Τα επίπεδα δρόμων στο σύστημα χαρτών του δήμου δεν έχουν πλάτος."
+   "en": "The road layers of the municipality’s map system have no width. Where OpenStreetMap has no name for a street, some names come from the <a href=\"https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-roa_lin_odiko_diktyo\">municipality’s map of its streets</a>.",
+   "el": "Τα επίπεδα δρόμων στο σύστημα χαρτών του δήμου δεν έχουν πλάτος. Όπου το OpenStreetMap δεν έχει όνομα για έναν δρόμο, ορισμένα ονόματα προέρχονται από τον <a href=\"https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-roa_lin_odiko_diktyo\">χάρτη δρόμων του δήμου</a>."
   }
  },
  "sources": {
@@ -56,8 +56,8 @@
     "el": "Τα οικοδομικά τετράγωνα διατίθενται με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Τα πλάτη μετρήθηκαν από αυτά, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
    },
    "credit": {
-    "en": "Widths: measured from the city blocks of the Municipality of Messolonghi. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Μεσολογγίου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: measured from the city blocks of the Municipality of Messolonghi. Street lines and names: © OpenStreetMap contributors, and some names the municipality’s",
+    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Μεσολογγίου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, και ορισμένα ονόματα του δήμου"
    },
    "openstreetmap": ["lines", "names"],
    "in_combined_file": true,

@@ -57,8 +57,8 @@
    "el": "<b><a href=\"https://www.zitsa.gov.gr/files/kikloforiaki_meleti/C_FASI_KIKLOFORIAKI_MELETI.pdf\">Κυκλοφοριακή μελέτη Ελεούσας, φάση Γ</a>, Δήμος Ζίτσας, Ιούλιος 2021.</b> Το φύλλο Γ-02 είναι σχέδιο κλίμακας 1:2000 με τις ρυμοτομικές γραμμές και τα περιγράμματα των πεζοδρομίων. Η μελέτη λέει ότι το υπόβαθρό της έγινε από αεροφωτογραφίες, όχι με μετρήσεις στον δρόμο. Ισχύουν οι <a href=\"https://www.zitsa.gov.gr/terms\">όροι χρήσης</a> του δήμου."
   },
   "from.eleousa_streets": {
-   "en": "<b>Street lines and names</b> come from OpenStreetMap. No width comes from it.",
-   "el": "<b>Οι γραμμές και τα ονόματα των δρόμων</b> προέρχονται από το OpenStreetMap. Κανένα πλάτος δεν προέρχεται από αυτό."
+   "en": "<b>Street lines</b> come from OpenStreetMap, and so do the names that it has. <b>The other names</b> are those written on the drawing of the traffic study. No width comes from OpenStreetMap.",
+   "el": "<b>Οι γραμμές των δρόμων</b> προέρχονται από το OpenStreetMap, όπως και όσα ονόματα έχει. <b>Τα υπόλοιπα ονόματα</b> είναι αυτά που γράφει το σχέδιο της κυκλοφοριακής μελέτης. Κανένα πλάτος δεν προέρχεται από το OpenStreetMap."
   },
   "read.eleousa_width": {
    "en": "<b>A sidewalk is coloured by its usual width.</b> It is the middle value of readings every 2 m across its outline. The widest point beside the street is shown apart.",
@@ -123,8 +123,8 @@
     "el": "Τα πλάτη είναι για προσωπική, μη εμπορική χρήση. Ο ιστότοπος του δήμου δεν επιτρέπει την τροποποίηση, την αναπαραγωγή, τη δημόσια προβολή ή την εμπορική χρήση του περιεχομένου του. Αυτές οι γραμμές μένουν ξεχωριστά από τους κοινούς πίνακες."
    },
    "credit": {
-    "en": "Widths: measured on the traffic study of Eleousa, Municipality of Zitsa, July 2021. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: μετρήθηκαν πάνω στην κυκλοφοριακή μελέτη Ελεούσας, Δήμος Ζίτσας, Ιούλιος 2021. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: measured on the traffic study of Eleousa, Municipality of Zitsa, July 2021. Street lines and names: © OpenStreetMap contributors, and some names the municipality’s",
+    "el": "Πλάτη: μετρήθηκαν πάνω στην κυκλοφοριακή μελέτη Ελεούσας, Δήμος Ζίτσας, Ιούλιος 2021. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, και ορισμένα ονόματα του δήμου"
    },
    "openstreetmap": [
     "lines",

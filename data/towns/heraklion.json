@@ -36,8 +36,8 @@
    "el": "<b><a href=\"https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-tsp_pol_ot\">Οικοδομικά τετράγωνα</a>, Δήμος Ηρακλείου.</b> Το προβλεπόμενο πλάτος είναι η απόσταση ανάμεσα στα τετράγωνα στις δύο πλευρές του δρόμου, μετρημένη για αυτόν τον χάρτη κάθε 4 μ. Τα δεδομένα διατίθενται ελεύθερα με αναφορά στην πηγή, με <a href=\"https://creativecommons.org/licenses/by/4.0/\">άδεια CC BY 4.0</a>."
   },
   "from.heraklion_nothing": {
-   "en": "Looked for without result: the municipality’s map system has no sidewalk layer. The files of its mobility plan are no longer on its website, and the maps of its accessibility plan are not published.",
-   "el": "Αναζητήθηκαν χωρίς αποτέλεσμα: το σύστημα χαρτών του δήμου δεν έχει επίπεδο πεζοδρομίων. Τα αρχεία του ΣΒΑΚ δεν υπάρχουν πια στον ιστότοπό του και οι χάρτες του Σχεδίου Αστικής Προσβασιμότητας δεν έχουν δημοσιευτεί."
+   "en": "Looked for without result: the municipality’s map system has no sidewalk layer. The files of its mobility plan are no longer on its website, and the maps of its accessibility plan are not published. Where OpenStreetMap has no name for a street, some names come from the <a href=\"https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-map_lin_odiko\">municipality’s map of its streets</a>.",
+   "el": "Αναζητήθηκαν χωρίς αποτέλεσμα: το σύστημα χαρτών του δήμου δεν έχει επίπεδο πεζοδρομίων. Τα αρχεία του ΣΒΑΚ δεν υπάρχουν πια στον ιστότοπό του και οι χάρτες του Σχεδίου Αστικής Προσβασιμότητας δεν έχουν δημοσιευτεί. Όπου το OpenStreetMap δεν έχει όνομα για έναν δρόμο, ορισμένα ονόματα προέρχονται από τον <a href=\"https://data.europa.eu/data/datasets/gis-heraklion-wms-herakliovect-map_lin_odiko\">χάρτη δρόμων του δήμου</a>."
   },
   "take.credits.heraklion": {
    "en": "Planned widths: measured from the city blocks of the Municipality of Heraklion, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
@@ -73,8 +73,8 @@
     "el": "Τα οικοδομικά τετράγωνα διατίθενται με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Τα πλάτη μετρήθηκαν από αυτά, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
    },
    "credit": {
-    "en": "Widths: measured from the city blocks of the Municipality of Heraklion. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Ηρακλείου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: measured from the city blocks of the Municipality of Heraklion. Street lines and names: © OpenStreetMap contributors, and some names the municipality’s",
+    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Ηρακλείου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, και ορισμένα ονόματα του δήμου"
    },
    "openstreetmap": ["lines", "names"],
    "in_combined_file": true,

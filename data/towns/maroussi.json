@@ -21,8 +21,8 @@
  },
  "text": {
   "note.maroussi": {
-   "en": "Streets beside blocks that the municipality’s layer marks as annulled or outside the plan have no planned width here. The municipality’s mobility plan shows the widths of main roads and their sidewalks only as pictures, so they are not on this map.",
-   "el": "Οι δρόμοι δίπλα σε τετράγωνα που το επίπεδο του δήμου σημειώνει ως ακυρωμένα ή εκτός σχεδίου δεν έχουν εδώ προβλεπόμενο πλάτος. Το ΣΒΑΚ του δήμου δείχνει τα πλάτη των κύριων δρόμων και των πεζοδρομίων τους μόνο σε εικόνες, γι’ αυτό δεν είναι στον χάρτη."
+   "en": "Streets beside blocks that the municipality’s layer marks as annulled or outside the plan have no planned width here. The municipality’s mobility plan shows the widths of main roads and their sidewalks only as pictures, so they are not on this map. Where OpenStreetMap has no name for a street, some names come from the <a href=\"https://data.europa.eu/data/datasets/gis-maroussi-wms-maroussi-inf_roads\">municipality’s map of its streets</a>.",
+   "el": "Οι δρόμοι δίπλα σε τετράγωνα που το επίπεδο του δήμου σημειώνει ως ακυρωμένα ή εκτός σχεδίου δεν έχουν εδώ προβλεπόμενο πλάτος. Το ΣΒΑΚ του δήμου δείχνει τα πλάτη των κύριων δρόμων και των πεζοδρομίων τους μόνο σε εικόνες, γι’ αυτό δεν είναι στον χάρτη. Όπου το OpenStreetMap δεν έχει όνομα για έναν δρόμο, ορισμένα ονόματα προέρχονται από τον <a href=\"https://data.europa.eu/data/datasets/gis-maroussi-wms-maroussi-inf_roads\">χάρτη δρόμων του δήμου</a>."
   },
   "area.maroussi": {
    "en": "Maroussi",
@@ -57,8 +57,8 @@
     "el": "Τα οικοδομικά τετράγωνα διατίθενται με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Τα πλάτη μετρήθηκαν από αυτά, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
    },
    "credit": {
-    "en": "Widths: measured from the city blocks of the Municipality of Maroussi. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Αμαρουσίου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: measured from the city blocks of the Municipality of Maroussi. Street lines and names: © OpenStreetMap contributors, and some names the municipality’s",
+    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Αμαρουσίου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, και ορισμένα ονόματα του δήμου"
    },
    "openstreetmap": ["lines", "names"],
    "in_combined_file": true,
