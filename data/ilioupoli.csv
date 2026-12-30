@@ -1809,10 +1809,10 @@ ili-48559911-0,ilioupoli,48559911,Λαγκαδίων,residential,40.5,north-west
 ili-48559911-1,ilioupoli,48559911,Λαγκαδίων,residential,46.0,north-west,south-east,2020-05,0.85-1.5,,≥6.5,,2025-08-26,survey,medium
 ili-48559911-2,ilioupoli,48559911,Λαγκαδίων,residential,46.0,north-west,south-east,2020-05,0.85-1.5,,≥6.5,,2025-08-26,survey,medium
 ili-48559911-3,ilioupoli,48559911,Λαγκαδίων,residential,11.8,north,south,,,,,,2025-08-26,unknown,
-ili-60121403-0,ilioupoli,60121403,Αναστάσεως,residential,50.3,north,south,2020-05,0.85-1.5,,≥6.5,,2025-08-26,survey,medium
-ili-60121403-1,ilioupoli,60121403,Αναστάσεως,residential,49.0,north,south,2020-05,0.85-1.5,,≥6.5,,2025-08-26,survey,medium
-ili-60121403-2,ilioupoli,60121403,Αναστάσεως,residential,49.2,north,south,2020-05,0.85-1.5,,≥6.5,,2025-08-26,survey,medium
-ili-60121403-3,ilioupoli,60121403,Αναστάσεως,residential,36.4,north,south,2020-05,0.85-1.5,2.05-3.7,≥6.5,,2025-08-26,survey,medium
+ili-60121403-0,ilioupoli,60121403,Αναστάσεως,residential,50.3,north,south,2020-05,,,≥6.5,,2025-08-26,survey,medium
+ili-60121403-1,ilioupoli,60121403,Αναστάσεως,residential,49.0,north,south,2020-05,,,≥6.5,,2025-08-26,survey,medium
+ili-60121403-2,ilioupoli,60121403,Αναστάσεως,residential,49.2,north,south,2020-05,,,≥6.5,,2025-08-26,survey,medium
+ili-60121403-3,ilioupoli,60121403,Αναστάσεως,residential,36.4,north,south,2020-05,,,≥6.5,,2025-08-26,survey,medium
 ili-60121403-4,ilioupoli,60121403,Αναστάσεως,residential,36.4,north,south,2020-05,0.85-1.5,2.05-3.7,≥6.5,,2025-08-26,survey,medium
 ili-60121405-0,ilioupoli,60121405,Πλατεία Παπαδιαμάντη,residential,37.6,north,south,2020-05,,,≥6.5,,2024-07-16,survey,medium
 ili-60126488-2,ilioupoli,60126488,Σοφοκλέους,residential,16.3,south-east,north-west,,,,,,2024-06-07,unknown,
@@ -3318,9 +3318,9 @@ ili-382502044-2,ilioupoli,382502044,Αλέξανδρου Παναγούλη,tert
 ili-382502044-3,ilioupoli,382502044,Αλέξανδρου Παναγούλη,tertiary,45.0,south-west,north-east,2020-05,,2.05-3.7,≥7.0,,2026-12-23,survey,medium
 ili-382502045-0,ilioupoli,382502045,Αλέξανδρου Παναγούλη,tertiary,35.4,south-west,north-east,2020-05,,2.05-3.7,3.5-7.0,,2026-10-03,survey,medium
 ili-382502045-1,ilioupoli,382502045,Αλέξανδρου Παναγούλη,tertiary,35.4,south-west,north-east,2020-05,,2.05-3.7,3.5-7.0,,2026-10-03,survey,medium
-ili-382502047-0,ilioupoli,382502047,Αναστάσεως,tertiary,46.8,south,north,2020-05,0.85-1.5,1.55-2.0,≥7.0,,2024-10-30,survey,medium
+ili-382502047-0,ilioupoli,382502047,Αναστάσεως,tertiary,46.8,south,north,2020-05,,1.55-2.0,≥7.0,,2024-10-30,survey,medium
 ili-382502047-1,ilioupoli,382502047,Αναστάσεως,tertiary,46.8,south,north,2020-05,,,≥7.0,,2024-10-30,survey,medium
-ili-382502047-2,ilioupoli,382502047,Αναστάσεως,tertiary,46.8,south,north,2020-05,0.85-1.5,1.55-2.0,≥7.0,,2024-10-30,survey,medium
+ili-382502047-2,ilioupoli,382502047,Αναστάσεως,tertiary,46.8,south,north,2020-05,,1.55-2.0,≥7.0,,2024-10-30,survey,medium
 ili-382502047-3,ilioupoli,382502047,Αναστάσεως,tertiary,36.6,south,north,2020-05,1.55-2.0,1.55-2.0,≥7.0,,2024-10-30,survey,medium
 ili-382502047-4,ilioupoli,382502047,Αναστάσεως,tertiary,36.6,south,north,2020-05,1.55-2.0,1.55-2.0,≥7.0,,2024-10-30,survey,medium
 ili-382502047-5,ilioupoli,382502047,Αναστάσεως,tertiary,37.3,south,north,2020-05,1.55-2.0,1.55-2.0,≥7.0,,2024-10-30,survey,medium
@@ -4343,8 +4343,8 @@ ili-842961272-1,ilioupoli,842961272,Σφακτηρίας,residential,32.4,south-
 ili-842961274-0,ilioupoli,842961274,Καρέα,residential,39.0,north-east,south-west,2020-05,1.55-2.0,1.55-2.0,3.25-6.5,,2024-06-16,survey,medium
 ili-842961274-1,ilioupoli,842961274,Καρέα,residential,39.0,north-east,south-west,2020-05,,1.55-2.0,3.25-6.5,,2024-06-16,survey,medium
 ili-842961274-2,ilioupoli,842961274,Καρέα,residential,19.4,north-east,south-west,,,,,,2024-06-16,unknown,
-ili-842961275-0,ilioupoli,842961275,Αναστάσεως,residential,52.3,north,south,2020-05,0.85-1.5,,≥6.5,,2025-08-26,survey,medium
-ili-842961275-1,ilioupoli,842961275,Αναστάσεως,residential,49.9,north,south,2020-05,0.85-1.5,2.05-3.7,≥6.5,,2025-08-26,survey,medium
+ili-842961275-0,ilioupoli,842961275,Αναστάσεως,residential,52.3,north,south,2020-05,,,≥6.5,,2025-08-26,survey,medium
+ili-842961275-1,ilioupoli,842961275,Αναστάσεως,residential,49.9,north,south,2020-05,,,≥6.5,,2025-08-26,survey,medium
 ili-842972945-0,ilioupoli,842972945,Ευριπίδου,residential,36.3,north-east,south-west,2020-05,2.05-3.7,2.05-3.7,3.25-6.5,,2024-07-12,survey,medium
 ili-842972945-1,ilioupoli,842972945,Ευριπίδου,residential,36.3,north-east,south-west,2020-05,2.05-3.7,2.05-3.7,3.25-6.5,,2024-07-12,survey,medium
 ili-842972945-2,ilioupoli,842972945,Ευριπίδου,residential,51.3,north-east,south-west,2020-05,2.05-3.7,2.05-3.7,≥6.5,,2024-07-12,survey,medium
@@ -4558,7 +4558,7 @@ ili-1296431926-0,ilioupoli,1296431926,Ιασίου,residential,49.7,south-west,n
 ili-1296951498-0,ilioupoli,1296951498,,steps,26.1,south-west,north-east,2020-05,2.05-3.7,,,,2024-07-16,survey,medium
 ili-1296953314-0,ilioupoli,1296953314,,residential,34.8,east,west,2020-05,≤0.8,≤0.8,,,2024-06-28,survey,medium
 ili-1296954973-0,ilioupoli,1296954973,,steps,17.8,east,west,2020-05,,2.05-3.7,,,2024-07-02,survey,medium
-ili-1298812290-0,ilioupoli,1298812290,Αναστάσεως,residential,51.6,north,south,2020-05,0.85-1.5,2.05-3.7,≥6.5,,2025-08-26,survey,medium
+ili-1298812290-0,ilioupoli,1298812290,Αναστάσεως,residential,51.6,north,south,2020-05,,,≥6.5,,2025-08-26,survey,medium
 ili-1298813435-0,ilioupoli,1298813435,Αριστοτέλους,residential,36.1,south-east,north-west,2020-05,,0.85-1.5,≥6.5,,2024-07-03,survey,medium
 ili-1298813435-1,ilioupoli,1298813435,Αριστοτέλους,residential,44.7,south-east,north-west,2020-05,2.05-3.7,2.05-3.7,≥6.5,,2024-07-03,survey,medium
 ili-1298813435-2,ilioupoli,1298813435,Αριστοτέλους,residential,45.4,south-east,north-west,2020-05,2.05-3.7,2.05-3.7,3.25-6.5,,2024-07-03,survey,medium
