@@ -91,7 +91,7 @@ def test_a_side_stays_blank_where_the_plan_leaves_doubt():
     assert yard(3.5, 1.6, -1.2)                                                               # far behind the line, whatever stands across
 
 def test_a_side_that_is_no_sidewalk_on_the_drawing_stays_blank():
-    """Looked at by eye: planted strips between carriageways, strips beside the ring road's barrier, flower beds, fenced front yards."""
+    """Looked at by eye: planted strips between carriageways, strips beside the ring road's barrier, flower beds, fenced front yards, the roadway."""
     rows = {p['id']: p for p in ROWS}
     for name in build.NOT_WALKS: assert rows[f'the-{name[:-1]}'][f"{WALKS['LR'.index(name[-1])]}_m"] is None, name
 

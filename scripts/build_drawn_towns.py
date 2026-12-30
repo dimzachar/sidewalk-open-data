@@ -31,6 +31,9 @@ TOWNS = {
     'stavroupoli': dict(key='sta', box=(22.918, 40.654, 22.946, 40.690), grid=(3, 4), layers=[
         (MELAS + 'stayrgen/FeatureServer/21', KERB), (MELAS + 'stayrgen/FeatureServer/22', WALL), (MELAS + 'stayrgen/FeatureServer/17', HOUSE), (MELAS + 'stayrpol/FeatureServer/3', BLOCK)]),
 }
+# Sides left blank after a look at the drawing, on 2026-12-30: the stretch and L or R. The roadway itself was read there: the only kerb
+# belongs to the sidewalk across the street, and the street line lies on that kerb or behind it.
+NOT_WALKS = {'sta-612777002-0R', 'sta-568574158-0L', 'kma-18139215-6L'}
 PAGE, NEAR = 1000, 15          # rows in one answer; metres from a block of the municipality, within which a street belongs to the town
 
 def ask(url):
@@ -87,7 +90,7 @@ def main(name, cache, data):
     cut = list(pieces(*streets(cache, town['box'], town['grid'], STRtree([box(-1e7, -1e7, 1e7, 1e7)])))); features = []
     for (way, t, date, k, line), got in zip(cut, measure(cut, found)):
         if got is None: continue
-        (w, m), (l, lm, lk), (r, rm, rk) = got; known = any(v is not None for v in (w, l, r))
+        (w, m), (l, lm, lk), (r, rm, rk) = (got[0], *((None, None, None) if f"{town['key']}-{way}-{k}{z}" in NOT_WALKS else side for z, side in zip('LR', got[1:]))); known = any(v is not None for v in (w, l, r))
         features.append(ml.feature(dict(
             id=f"{town['key']}-{way}-{k}", settlement=name, osm_way=way, street_name=t.get('name'), road_class=t['highway'].removesuffix('_link'), length_m=round(line.length, 1),
             left_side_is=ml.side(line, 1), right_side_is=ml.side(line, -1), basemap_road_width_m=w, basemap_road_readings=m,

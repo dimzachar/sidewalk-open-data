@@ -60,6 +60,12 @@ def test_a_kerb_behind_a_city_block_is_that_of_the_next_street():
     assert street(kerb=(3, -22), block=(-2,)) == (None, None, None) and street(kerb=(3, -7), block=(-2,))[0] == 10
     assert not [p['id'] for p in ROWS['kalamaria'] if p['id'] in ('kma-16769176-2', 'kma-164629436-0') and p['basemap_road_width_m']]
 
+def test_a_side_that_is_the_roadway_on_the_drawing_stays_blank():
+    """Looked at by eye: the kerb that was read belongs to the sidewalk across the street."""
+    rows = {p['id']: p for ps in ROWS.values() for p in ps}
+    assert build.NOT_WALKS
+    for name in build.NOT_WALKS: assert rows[name[:-1]][f"basemap_sidewalk_{'left' if name[-1] == 'L' else 'right'}_m"] is None, name
+
 def test_a_line_that_is_not_for_publication_is_not_used(tmp_path):
     shape = {'paths': [[[0, 0], [1, 1]]]}
     rows = [dict(attributes={'Eidos': k, 'Koinopoiisi': p}, geometry=shape) for k, p in (('Κράσπεδο', 'Ναι'), ('Κράσπεδο', 'Όχι'), ('Μανδρότοιχος', None), ('Φρεάτιο', 'Ναι'))]
