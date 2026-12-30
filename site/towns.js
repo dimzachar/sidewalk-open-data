@@ -40,6 +40,8 @@ const Towns = (() => {
     let towns, sorted = {}; // {town: {at: [latitude, longitude], widths: "today", "planned" or "property"}}, when it has come
     // an English voice skips Greek letters, unless it is told that they are Greek
     const greek = s => (document.documentElement.lang !== 'el' && latin(s) !== s ? `<span lang="el">${esc(s)}</span>` : esc(s));
+    // a message place reads out the same words again when they are written again, and this one is written with every letter typed
+    const tell = text => { const e = $('town-none'); if (e.textContent !== text) e.textContent = text; };
     const all = () => (sorted[document.documentElement.lang] ||= Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang)));
     const load = async () => { towns ||= await everyTown(); }, ready = () => !!towns && streets.ready();
     const pick = async a => { misses?.chose(); shut(); if (current()) close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
@@ -65,7 +67,7 @@ const Towns = (() => {
 
     // the search box, as a combobox: the arrow keys move in the list and the text field keeps the focus
     let found = [], active = -1, missing = false, waiting = false, wanted = null;
-    function shut(line) { wanted = null; list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); if (line !== 'keep') $('town-none').textContent = ''; }
+    function shut(line) { wanted = null; list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); if (line !== 'keep') tell(''); }
     function mark(i) {
       active = i;
       [...list.children].forEach((e, n) => e.setAttribute('aria-selected', n === i));
@@ -74,8 +76,8 @@ const Towns = (() => {
     }
     /** The list is asked for before the names of the towns are there: it comes when they do, unless the visitor has left the search. */
     function wait(typed) {
-      const first = wanted === null; wanted = typed; $('town-none').textContent = T('street.loading');
-      if (first) load().then(() => { const w = wanted; wanted = null; if (w !== null) offer(w); }, e => { if (wanted === null) return; wanted = null; fault(e, 'loading the names of the towns', true); $('town-none').textContent = T('not_loaded'); });
+      const first = wanted === null; wanted = typed; tell(T('street.loading'));
+      if (first) load().then(() => { const w = wanted; wanted = null; if (w !== null) offer(w); }, e => { if (wanted === null) return; wanted = null; fault(e, 'loading the names of the towns', true); tell(T('not_loaded')); });
     }
     function offer(typed) {
       if (!towns) return wait(typed);
@@ -97,7 +99,7 @@ const Towns = (() => {
       const unseen = [more && T('street.more', { n: more }), by.places.length && by.more + by.places.length - some.length && T('spot.more', { n: by.more + by.places.length - some.length })].filter(Boolean).join(' ');
       list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="a-missing" data-missing="${o.missing.id}" aria-selected="false"><i></i><span>${T('street.town_missing', { town: esc(o.missing.names[+(document.documentElement.lang === 'el')]) })}<br><span class="s">${esc(o.missing.why[+(document.documentElement.lang === 'el')])} <u>${T('street.town_why')}</u></span></span></li>` : o.area ? `<li role="option" id="s-${i}" data-area="${esc(o.area)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.area)}<br><span class="s">${document.documentElement.lang !== 'el' ? esc(o.en || latin(o.area)) + ', ' : ''}${T('hood.area')}, ${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}</span></span></li>` : o.place ? `<li role="option" id="s-${i}" data-place="${esc(o.place)}" data-in="${o.town}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.place)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.place) !== o.place ? esc(latin(o.place)) + '<br>' : ''}${T('spot.'+o.kind)}, ${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}</span></span></li>` : o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${greek(o.street)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.street) !== o.street ? esc(latin(o.street)) + ', ' : ''}${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}${o === numbered ? `<br>${T('street.number', { number: esc(number) })}` : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
       list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
-      $('town-none').textContent = asked.length > 1 && !known ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T('town.none');
+      tell(asked.length > 1 && !known ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T('town.none'));
       mark(asked && found.length ? 0 : -1);
     }
     /** The street names come with the first letters typed, not with the page. */
@@ -116,7 +118,7 @@ const Towns = (() => {
     box.onfocus = () => box.select();
     box.onclick = () => { if (list.hidden) { box.select(); offer(''); } };
     box.oninput = () => { waiting = false; watch(); type(); };
-    box.onblur = () => { misses?.leave(); shut('keep'); label(); released(() => { if (document.activeElement !== box) $('town-none').textContent = ''; }); };
+    box.onblur = () => { misses?.leave(); shut('keep'); label(); released(() => { if (document.activeElement !== box) tell(''); }); };
     box.onkeydown = e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
