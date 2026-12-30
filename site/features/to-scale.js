@@ -188,7 +188,7 @@ export default {
       img.src = last; img.alt = [x.name, x.where, x.plan, x.say, ...said, x.notes, x.sources].filter(Boolean).join('. ').replace(/\.\./g, '.');
       save.href = last; save.download = `${file}-${now}.png`;
       box.querySelector('.send')?.remove();
-      const send = { files: [new File([blob], save.download, { type: 'image/png' })], text: `${[x.name, beside, T('area.' + p.settlement)].filter(Boolean).join(', ')}. ${x.say}${x.plan ? ` (${x.plan})` : ''}\n${url}` };
+      const send = { files: [new File([blob], save.download, { type: 'image/png' })], text: `${[x.name, beside, Share.place(p, document.documentElement.lang, T)].filter(Boolean).join(', ')}. ${x.say}${x.plan ? ` (${x.plan})` : ''}\n${url}` };
       if (!navigator.canShare?.(send)) return;
       save.insertAdjacentHTML('beforebegin', `<button class="send">${T('sharing.send')}</button>`);
       box.querySelector('.send').onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') line.textContent = T('sharing.not_sent'); });

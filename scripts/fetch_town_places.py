@@ -13,8 +13,8 @@ health      amenity=hospital, clinic or nursing_home, healthcare=hospital, clini
             Music, driving and tutoring schools that are mapped as schools go in NO_SCHOOLS in near_ramps.py
 bus_stop    highway=bus_stop or amenity=bus_station
 
-Only places within 150 m of a stretch with a sidewalk width are kept, and health services within 150 m of any street of the town: a hospital is looked for
-by name, also where no width is known. Those further away are in data/hospitals_outside.json (fetch_hospitals.py). A town without any, such as one with planned widths only, has no such view. Its schools
+Only bus stops within 150 m of a stretch with a sidewalk width are kept, and schools and health services within 150 m of any street of the town: they are looked for
+by name, also where no width is known. Hospitals further away are in data/hospitals_outside.json (fetch_hospitals.py). A town without any, such as one with planned widths only, has no such view. Its schools
 and health services are then for the search alone (build_places.py), so all its streets count and bus stops are left out.
 A school drawn as an area keeps its outline, because the distance is to its edge.
 Extracts are kept for a day in the temporary folder, so that a run that stops can go on.
@@ -92,7 +92,7 @@ def town_places(town, cache):
     for i, (tags, parts) in sorted(found.items()):
         if not walked and kind(tags) == 'bus_stop': continue
         g = shape_of(parts)
-        if g.is_empty or not len((near_any if kind(tags) == 'health' else near).query(g, 'dwithin', NEAR)): continue
+        if g.is_empty or not len((near if kind(tags) == 'bus_stop' else near_any).query(g, 'dwithin', NEAR)): continue
         p = {'kind': kind(tags), 'name': tags.get('name'), 'osm': i, 'xy': [round(v, 6) for v in to_ll(*g.representative_point().coords[0])]}
         if g.geom_type == 'Polygon': p['outline'] = [[round(v, 5) for v in to_ll(*c)] for c in g.simplify(3).exterior.coords]
         out.append(p)

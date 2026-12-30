@@ -86,7 +86,7 @@ self.CantPass = (() => {
   }
   /** Hands a message with the link for neighbours to the visitor's own apps, or copies it. line says what became of it. then: what the link asks for, "ask" or "write". key: the text of the message. */
   async function invite(p, line, then, key) {
-    const url = `${Share.link(p, part())}&${then}`, text = say(key, lang(), { street: called(p), town: say(`area.${p.settlement}`, lang()) }); line.textContent = '';
+    const url = `${Share.link(p, part())}&${then}`, text = say(key, lang(), { street: called(p), town: Share.place(p, lang(), k => say(k, lang())) }); line.textContent = '';
     if (navigator.share) { try { return await navigator.share({ text: `${text}\n${url}` }); } catch (e) { if (e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(`${text}\n${url}`); line.textContent = T('cant-pass.copied'); } catch {
       line.innerHTML = `<label>${T('sharing.copy_by_hand')} <input readonly></label>`; const field = line.querySelector('input'); field.value = url; field.select();

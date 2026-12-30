@@ -9,7 +9,7 @@ Output: survey_sidewalk_left_quality and survey_sidewalk_right_quality in the .c
 
 A word says what the plan rates, because the plans do not rate the same thing:
 both_*   : damaged slabs and obstacles together. Acharnes (figure 48, PDF page 119), Elefsina (figures 19 and 20, pages 47 and 48) and Chalkida (figure 17, page 65)
-           say good or not good. Agioi Anargyroi-Kamatero (map 8, page 33) has five steps, from very low to excellent.
+           say good or poor (καλή, κακή in the legend; both_not_good here). Agioi Anargyroi-Kamatero (map 8, page 33) has five steps, from very low to excellent.
 paving_* : the paving alone: good, fair or poor. Elliniko-Argyroupoli (PDF page 43).
 the rest : a quality of four steps of which the plan does not say what it rates. Chaidari (figure 12, PDF page 22).
 

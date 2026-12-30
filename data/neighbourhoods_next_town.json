@@ -1,4 +1,4 @@
-{"read_on": "2026-12-28", "towns": {
+{"read_on": "2026-12-30", "towns": {
 "athens": {
  "n14204288123": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
  "n2851244203": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
@@ -12,16 +12,33 @@
  "w51516061": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
  "w780288205": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"}
 },
+"chalandri": {
+ "n8910461443": {"el": "Δήμος Βριλησσίων", "en": "Municipality of Vrilissia"}
+},
+"dafni-ymittos": {
+ "n11771605155": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "w118043388": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w493409988": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"}
+},
+"delta": {
+ "n4621549862": {"el": "Δήμος Ωραιοκάστρου", "en": "Oreokastro Municipality"},
+ "w23340911": {"el": "Δήμος Ωραιοκάστρου", "en": "Oreokastro Municipality"}
+},
+"egaleo": {
+ "w99402142": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"}
+},
+"ilion": {
+ "n2850338464": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "n2850400042": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "n2850577695": {"el": "Δήμος Αγίων Αναργύρων – Καματερού", "en": "Municipality of Agioi Anargyroi-Kamatero"},
+ "w666340326": {"el": "Δήμος Αγίων Αναργύρων – Καματερού", "en": "Municipality of Agioi Anargyroi-Kamatero"}
+},
 "ilioupoli": {
  "n11771605157": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "n2852848445": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "n2857995502": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"},
  "w132222377": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
  "w175006243": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"}
-},
-"elliniko-argyroupoli": {
-
-},
-"lykovrysi-pefki": {
-
 },
 "irakleio": {
  "n13768855115": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
@@ -29,15 +46,41 @@
  "n2861736157": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
  "n360094496": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"}
 },
-"thessaloniki": {
-
+"keratsini-drapetsona": {
+ "n2672976994": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"},
+ "n2707145516": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"},
+ "n2861923914": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"},
+ "w140759794": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"}
 },
-"dafni-ymittos": {
- "n11771605155": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
- "w118043388": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
- "w493409988": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"}
+"kifisia": {
+ "n10141655534": {"el": "Δήμος Διονύσου", "en": "Municipality of Dionysos"},
+ "n12769000270": {"el": "Δήμος Αχαρνών", "en": "Municipality of Acharnes"}
 },
-"kalamaria": {
-
+"maroussi": {
+ "w100520399": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w202528676": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"}
+},
+"nea-smyrni": {
+ "w1273961134": {"el": "Δήμος Δάφνης - Υμηττού", "en": "Municipality of Dafni - Ymittos"},
+ "w1324692653": {"el": "Δήμος Παλαιού Φαλήρου", "en": "Municipality of Palaio Faliro"}
+},
+"neapoli-sykies": {
+ "n5709589015": {"el": "Δήμος Παύλου Μελά", "en": "Pavlos Melas Municipality"}
+},
+"nikaia-rentis": {
+ "n2720059222": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"},
+ "n2720059227": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"},
+ "n2858021293": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"},
+ "w100064418": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "w211340533": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"},
+ "w215474707": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus"},
+ "w699611645": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "w85271310": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"}
+},
+"peristeri": {
+ "n2850399822": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"}
+},
+"stavroupoli": {
+ "w178142236": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"}
 }
 }}

@@ -23,7 +23,7 @@ from collections import Counter, defaultdict
 from pyproj import Transformer
 from shapely import STRtree, transform, union_all
 from shapely.geometry import LineString, Point, Polygon
-import again
+import again, fetch_town_places
 
 NEAR, KINDS = 100, ('school', 'bus_stop')
 LEVEL = 'pedestrian_street'      # the survey's kind "Ισοσταθμία ή πεζόδρομος": level with the street, or at a pedestrian street
@@ -34,7 +34,7 @@ BORDER = 25     # metres. A place on the outer side of the last surveyed street 
 # mapped as a school or kindergarten in OpenStreetMap, though the name or tags there say that it is something else. Read on 2026-12-28. They stay in data/places/
 NO_SCHOOLS = {
     'node/6217453459': 'driving school, Athens', 'node/13252347820': 'drawing workshop, Athens', 'node/4311006790': 'conservatory, Athens', 'node/4400862578': 'conservatory, Athens',
-    'node/4384304721': 'dance, Zografou', 'node/4566994400': 'psychological support centre, Athens', 'node/4682090818': 'tutoring, Athens', 'node/6566634929': 'tutoring, Acharnes',
+    'node/4384304721': 'dance, Zografou', 'node/4566994400': 'psychological support centre, Athens', 'node/4682090818': 'tutoring, Athens', 'node/6566634929': 'tutoring, Acharnes', 'node/6310858986': 'tutoring, Zografou', 'node/4095151928': 'tutoring, Neapoli',
     'node/5144952921': 'indoor playground, Thessaloniki', 'node/5245190721': 'conservatory, Thessaloniki', 'node/5502799162': 'conservatory, Thessaloniki', 'node/6374579731': 'language school, Kalamaria',
 }
 _m = Transformer.from_crs(4326, 2100, always_xy=True).transform
@@ -118,6 +118,8 @@ def find(places, streets, access, kinds=KINDS):
     lines = [metres(LineString(x['geometry']['coordinates'])) for x in streets]; near_street = STRtree(lines)
     named = [i for i, x in enumerate(streets) if x['properties'].get('street_name')]; near_name = STRtree([lines[i] for i in named])
     surveyed = union_all([l.buffer(GAP, quad_segs=4) for l in lines]).buffer(-GAP, quad_segs=4)
+    # a school beside streets without any sidewalk width is in the file for the search by name, and the survey was not there
+    walked = STRtree([l for l, x in zip(lines, streets) if fetch_town_places.judged(x['properties'])] or lines)
     kind = lambda k: [x for x in access if x['properties']['kind'] == k]
     crossings = kind('crossing'); near_crossing = STRtree([metres(LineString(x['geometry']['coordinates'])) for x in crossings])
     ramp, rated = kind('ramp'), any('rating' in x['properties'] for x in access)      # a rated ramp is drawn as a line, mostly round a corner
@@ -126,6 +128,7 @@ def find(places, streets, access, kinds=KINDS):
     for k in kinds:
         for o, g in sites(places['places'], k):
             if surveyed.distance(g.representative_point()) > BORDER: continue       # in the next town, where the survey says nothing
+            if not len(walked.query(g, 'dwithin', fetch_town_places.NEAR)): continue
             part = streets[near_street.nearest(g)]['properties'].get('district')
             if rated:
                 here = [ramp[i]['properties'] for i in near_ramp.query(g, 'dwithin', NEAR)]

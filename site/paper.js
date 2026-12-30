@@ -10,7 +10,7 @@ const Paper=(()=>{
   const found=new Map; // each study's drawing once, with the numbers of the stretches it is about
   v.forEach((q,i)=>{for(const k of ['existing','planned']){const h=t.cross(q,k);if(h)found.set(h,[...found.get(h)||[],i+1])}});
   const studies=[...found].map(([h,n])=>`${h}<p class="s">${T('paper.study',{list:n.join(', ')})}</p>`).join('');
-  return `<h3>${t.road(p)}, ${T('area.'+p.settlement)}</h3><p>${T(v.length>1?'paper.length':'paper.length_one',{n:m(len(v)),parts:v.length})}</p>
+  return `<h3>${t.road(p)}, ${Share.place(p,t.lang||document.documentElement.lang,T)}</h3><p>${T(v.length>1?'paper.length':'paper.length_one',{n:m(len(v)),parts:v.length})}</p>
   <ul class="on">${f.all?`<li><b>${T(f.read?'paper.narrow':'paper.unread',{n:m(f.bad),none:m(len(r.filter(none))),read:m(f.read)})}</b><br><span class="s">${T('paper.basis',{read:m(f.read),all:m(f.all),unknown:m(f.unknown)})}</span></li>`:''}
   ${f.all<len(v)?`<li>${T('paper.pedestrian',{n:m(len(v)-f.all)})}</li>`:''}${[...near].map(([n,k])=>`<li>${T('paper.near',{what:T('place.'+k),name:esc(t.place(n))})}</li>`).join('')}</ul>
   <p>${T('sum.clear')}</p>

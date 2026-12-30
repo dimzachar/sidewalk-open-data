@@ -47,9 +47,10 @@ def test_no_listed_place_has_a_recorded_ramp_nearby_and_the_reason_is_right():
 
 def test_every_school_left_out_of_the_list_has_a_recorded_ramp_or_lies_outside_the_survey():
     listed, points = {i for o in LISTED for i in o['osm']}, [flat(c) for x in STREETS for c in x['geometry']['coordinates']]
+    walked = [flat(c) for x in STREETS if any('sidewalk' in k and not k.startswith('planned') and v is not None for k, v in x['properties'].items()) for c in x['geometry']['coordinates']]      # where the survey was
     left = [o for o in PLACES['places'] if o['kind'] == 'school' and o['osm'] not in listed and o['osm'] not in near_ramps.NO_SCHOOLS]; bare = [o for o in left if not [p for p in around(o, 100.5) if p.get('ramps') in ('one_end', 'both_ends') or p['kind'] == 'ramp']]
     own = lambda o: [g for g in PLACES['places'] if g['kind'] == 'school' and 'outline' in g and 'outline' not in o and distance([flat(c) for c in g['outline']], [flat(o['xy'])]) < 2]       # a point in the grounds of a school counts with the grounds
-    outside = lambda o: min(math.dist(flat(o['xy']), p) for p in points) > near_ramps.BORDER
+    outside = lambda o: min(math.dist(flat(o['xy']), p) for p in points) > near_ramps.BORDER or min(math.dist(flat(c), p) for c in o.get('outline', [o['xy']]) for p in walked) > 150
     assert not [o['name'] for o in bare if not own(o) and not outside(o) and not level(o, 100.5)]
 
 def level(o, metres):
