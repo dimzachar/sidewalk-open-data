@@ -1137,8 +1137,8 @@ chal-32474125-7,chalandri,32474125,Κόδρου,residential,35.3,forward,north-e
 chal-32474125-8,chalandri,32474125,Κόδρου,residential,18.1,forward,north,south,,,,,,,,,,,,,,,,,2026-03-26,unknown,
 chal-32474136-0,chalandri,32474136,Κόδρου,residential,25.3,,north,south,,,,,,,,,,,,,,,,,2026-03-26,unknown,
 chal-32474136-1,chalandri,32474136,Κόδρου,residential,52.7,,north-east,south-west,,,,,,,,,,,,,,,,,2026-03-26,unknown,
-chal-32474137-0,chalandri,32474137,Κόδρου,residential,41.9,forward,south-west,north-east,,,,,,,,,,,,,,,,,2017-02-21,unknown,
-chal-32474137-1,chalandri,32474137,Κόδρου,residential,41.9,forward,south-west,north-east,,,,,,,,,,,,,,,,,2017-02-21,unknown,
+chal-32474137-0,chalandri,32474137,Κόδρου,residential,41.9,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,1.5,1.5,253,,2017-02-21,survey,medium
+chal-32474137-1,chalandri,32474137,Κόδρου,residential,41.9,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,1.5,1.5,253,,2017-02-21,survey,medium
 chal-32474137-2,chalandri,32474137,Κόδρου,residential,38.0,forward,south-west,north-east,,,,,,,,,,,,,,,,,2017-02-21,unknown,
 chal-32474137-3,chalandri,32474137,Κόδρου,residential,38.0,forward,south-west,north-east,,,,,,,,,,,,,,,,,2017-02-21,unknown,
 chal-32474137-4,chalandri,32474137,Κόδρου,residential,47.3,forward,south-west,north-east,,,,,,,,,,,,,,,,,2017-02-21,unknown,
@@ -4013,10 +4013,10 @@ chal-249704498-3,chalandri,249704498,Ύδρας,tertiary,58.5,forward,west,east,
 chal-249704498-4,chalandri,249704498,Ύδρας,tertiary,58.5,forward,west,east,,,,,,,,,,,,,,,,,2025-01-26,unknown,
 chal-249704498-5,chalandri,249704498,Ύδρας,tertiary,58.5,forward,west,east,,,,,,,,,,,,,,,,,2025-01-26,unknown,
 chal-249704499-0,chalandri,249704499,Καποδιστρίου,secondary,30.1,forward,south-west,north-east,,,,,,,,,,,,,,,,,2026-08-28,unknown,
-chal-249704500-0,chalandri,249704500,Βασιλέως Γεωργίου Β',tertiary,40.9,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-04-18,unknown,
-chal-249704500-1,chalandri,249704500,Βασιλέως Γεωργίου Β',tertiary,40.9,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-04-18,unknown,
-chal-249704500-2,chalandri,249704500,Βασιλέως Γεωργίου Β',tertiary,31.4,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-04-18,unknown,
-chal-249704500-3,chalandri,249704500,Βασιλέως Γεωργίου Β',tertiary,31.4,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-04-18,unknown,
+chal-249704500-0,chalandri,249704500,Βασιλέως Γεωργίου Β',tertiary,40.9,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.75,1.75,266,,2026-04-18,survey,medium
+chal-249704500-1,chalandri,249704500,Βασιλέως Γεωργίου Β',tertiary,40.9,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.75,1.75,266,,2026-04-18,survey,medium
+chal-249704500-2,chalandri,249704500,Βασιλέως Γεωργίου Β',tertiary,31.4,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.75,1.75,266,,2026-04-18,survey,medium
+chal-249704500-3,chalandri,249704500,Βασιλέως Γεωργίου Β',tertiary,31.4,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.75,1.75,266,,2026-04-18,survey,medium
 chal-249704501-0,chalandri,249704501,Συγγρού,residential,44.6,forward,north-west,south-east,,,,,,,,,,,,,,,,,2026-11-27,unknown,
 chal-249704501-1,chalandri,249704501,Συγγρού,residential,44.6,forward,north-west,south-east,,,,,,,,,,,,,,,,,2026-11-27,unknown,
 chal-249704501-2,chalandri,249704501,Συγγρού,residential,46.0,forward,west,east,,,,,,,,,,,,,,,,,2026-11-27,unknown,
@@ -4274,8 +4274,8 @@ chal-305450529-1,chalandri,305450529,Κωνσταντίνου Παλαιολόγ
 chal-305450529-2,chalandri,305450529,Κωνσταντίνου Παλαιολόγου,secondary,56.0,forward,south-west,north-east,,,,,,,,,,,,,,,,,2024-08-06,unknown,
 chal-305450529-3,chalandri,305450529,Κωνσταντίνου Παλαιολόγου,secondary,56.0,forward,south-west,north-east,,,,,,,,,,,,,,,,,2024-08-06,unknown,
 chal-305450529-4,chalandri,305450529,Κωνσταντίνου Παλαιολόγου,secondary,50.0,forward,south-west,north-east,,,,,,,,,,,,,,,,,2024-08-06,unknown,
-chal-305580650-0,chalandri,305580650,Βασιλέως Γεωργίου Β',tertiary,33.4,forward,north-east,south-west,,,,,,,,,,,,,,,,,2024-04-12,unknown,
-chal-305580650-1,chalandri,305580650,Βασιλέως Γεωργίου Β',tertiary,33.4,forward,north-east,south-west,,,,,,,,,,,,,,,,,2024-04-12,unknown,
+chal-305580650-0,chalandri,305580650,Βασιλέως Γεωργίου Β',tertiary,33.4,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
+chal-305580650-1,chalandri,305580650,Βασιλέως Γεωργίου Β',tertiary,33.4,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
 chal-305585772-0,chalandri,305585772,Παπανικολή,secondary,47.9,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,257,,2024-08-06,survey,medium
 chal-305585772-1,chalandri,305585772,Παπανικολή,secondary,47.9,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,257,,2024-08-06,survey,medium
 chal-305593592-0,chalandri,305593592,,living_street,28.0,,west,east,,,,,,,,,,,,,,,,,2014-09-29,unknown,
@@ -4858,8 +4858,8 @@ chal-427574283-4,chalandri,427574283,Αγίας Παρασκευής,secondary,3
 chal-427574284-0,chalandri,427574284,Αγίας Παρασκευής,secondary,21.5,forward,south-west,north-east,,,,,,,,,,,,,,,,,2025-02-05,unknown,
 chal-427574285-0,chalandri,427574285,Αγίας Παρασκευής,secondary,15.6,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-09-15,survey,medium
 chal-427574285-1,chalandri,427574285,Αγίας Παρασκευής,secondary,25.2,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-09-15,survey,medium
-chal-427574286-0,chalandri,427574286,Αγίας Παρασκευής,secondary,58.7,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
-chal-427574286-1,chalandri,427574286,Αγίας Παρασκευής,secondary,58.7,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
+chal-427574286-0,chalandri,427574286,Αγίας Παρασκευής,secondary,58.7,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
+chal-427574286-1,chalandri,427574286,Αγίας Παρασκευής,secondary,58.7,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
 chal-427574286-2,chalandri,427574286,Αγίας Παρασκευής,secondary,58.7,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
 chal-427574287-0,chalandri,427574287,Αγίας Παρασκευής,secondary,56.8,forward,south-west,north-east,,,,,,,,,,,,,,,,,2026-10-08,unknown,
 chal-427574287-1,chalandri,427574287,Αγίας Παρασκευής,secondary,56.8,forward,south-west,north-east,,,,,,,,,,,,,,,,,2026-10-08,unknown,
@@ -5028,14 +5028,14 @@ chal-464316108-0,chalandri,464316108,Παπανικολή,secondary,46.8,forward
 chal-464316108-1,chalandri,464316108,Παπανικολή,secondary,46.8,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,257,,2024-08-06,survey,medium
 chal-464316108-2,chalandri,464316108,Παπανικολή,secondary,46.8,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,257,,2024-08-06,survey,medium
 chal-464316112-0,chalandri,464316112,25ης Μαρτίου,secondary,16.9,forward,east,west,,,,,,,,,,,,,,,,,2023-05-31,unknown,
-chal-464316115-0,chalandri,464316115,Βασιλέως Γεωργίου Β',tertiary,34.9,forward,north-east,south-west,,,,,,,,,,,,,,,,,2024-04-12,unknown,
-chal-464316115-1,chalandri,464316115,Βασιλέως Γεωργίου Β',tertiary,34.9,forward,north-east,south-west,,,,,,,,,,,,,,,,,2024-04-12,unknown,
+chal-464316115-0,chalandri,464316115,Βασιλέως Γεωργίου Β',tertiary,34.9,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
+chal-464316115-1,chalandri,464316115,Βασιλέως Γεωργίου Β',tertiary,34.9,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
 chal-464316116-0,chalandri,464316116,Παράσχου Αχιλλέα,residential,43.0,forward,west,east,,,,,,,,,,,,,,,,,2025-09-23,unknown,
 chal-464316116-1,chalandri,464316116,Παράσχου Αχιλλέα,residential,43.0,forward,west,east,,,,,,,,,,,,,,,,,2025-09-23,unknown,
-chal-464316118-0,chalandri,464316118,Βασιλέως Γεωργίου Β',tertiary,46.5,forward,north-east,south-west,,,,,,,,,,,,,,,,,2024-04-12,unknown,
-chal-464316118-1,chalandri,464316118,Βασιλέως Γεωργίου Β',tertiary,32.3,forward,north-east,south-west,,,,,,,,,,,,,,,,,2024-04-12,unknown,
-chal-464316120-0,chalandri,464316120,Βασιλέως Γεωργίου Β',tertiary,34.5,forward,north-east,south-west,,,,,,,,,,,,,,,,,2024-04-12,unknown,
-chal-464316120-1,chalandri,464316120,Βασιλέως Γεωργίου Β',tertiary,34.5,forward,north-east,south-west,,,,,,,,,,,,,,,,,2024-04-12,unknown,
+chal-464316118-0,chalandri,464316118,Βασιλέως Γεωργίου Β',tertiary,46.5,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
+chal-464316118-1,chalandri,464316118,Βασιλέως Γεωργίου Β',tertiary,32.3,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
+chal-464316120-0,chalandri,464316120,Βασιλέως Γεωργίου Β',tertiary,34.5,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
+chal-464316120-1,chalandri,464316120,Βασιλέως Γεωργίου Β',tertiary,34.5,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
 chal-464316121-0,chalandri,464316121,Βασιλέως Γεωργίου Β',tertiary,33.9,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
 chal-464316121-1,chalandri,464316121,Βασιλέως Γεωργίου Β',tertiary,33.9,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,1.5,2.0,266,,2024-04-12,survey,medium
 chal-464316125-0,chalandri,464316125,Φώσκολου,residential,53.9,forward,south-east,north-west,,,,,2018,1.5-2.0,1.5-2.0,,,,,,,,,,2025-10-03,survey,medium
@@ -5660,13 +5660,13 @@ chal-663304946-0,chalandri,663304946,Αγίας Παρασκευής,secondary,1
 chal-663304947-0,chalandri,663304947,Αγίας Παρασκευής,secondary,14.9,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
 chal-663304948-0,chalandri,663304948,Αγίας Παρασκευής,secondary,13.1,forward,south-west,north-east,,,,,,,,,,,,,,,,,2025-02-05,unknown,
 chal-663319485-0,chalandri,663319485,Αγίας Παρασκευής,secondary,13.2,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2025-02-05,survey,medium
-chal-663319488-0,chalandri,663319488,Αγίας Παρασκευής,secondary,14.2,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
-chal-663319491-0,chalandri,663319491,Αγίας Παρασκευής,secondary,13.3,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
-chal-663319494-0,chalandri,663319494,Αγίας Παρασκευής,secondary,59.7,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
+chal-663319488-0,chalandri,663319488,Αγίας Παρασκευής,secondary,14.2,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
+chal-663319491-0,chalandri,663319491,Αγίας Παρασκευής,secondary,13.3,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
+chal-663319494-0,chalandri,663319494,Αγίας Παρασκευής,secondary,59.7,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
 chal-663319497-0,chalandri,663319497,Αγίας Παρασκευής,secondary,13.2,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2025-02-05,survey,medium
 chal-663330470-0,chalandri,663330470,Κρίνων,living_street,31.0,forward,south-west,north-east,,,,,,,,,,,,,,,,,2021-03-05,unknown,
 chal-663330470-1,chalandri,663330470,Κρίνων,living_street,31.0,forward,south-west,north-east,,,,,,,,,,,,,,,,,2021-03-05,unknown,
-chal-663505983-0,chalandri,663505983,Αγίας Παρασκευής,secondary,34.2,forward,north,south,,,,,,,,,,,,,,,,,2026-11-01,unknown,
+chal-663505983-0,chalandri,663505983,Αγίας Παρασκευής,secondary,34.2,forward,north,south,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
 chal-663505984-0,chalandri,663505984,Δουκίσσης Πλακεντίας,secondary,20.0,forward,south,north,,,,,,,,,,,,,,,,,2024-08-06,unknown,
 chal-663505986-0,chalandri,663505986,Παπανικολή,secondary,14.3,forward,north,south,,,,,,,,,,,,,,,,,2024-08-06,unknown,
 chal-663520470-0,chalandri,663520470,Αγίας Παρασκευής,secondary,57.3,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-08-28,survey,medium
@@ -6103,11 +6103,11 @@ chal-837029438-1,chalandri,837029438,Γαρυττού,tertiary,19.6,forward,sout
 chal-837029438-3,chalandri,837029438,Γαρυττού,tertiary,37.6,forward,south,north,,,,,,,,,,,,,,,,,2026-01-19,unknown,
 chal-837029438-4,chalandri,837029438,Γαρυττού,tertiary,50.3,forward,south,north,,,,,,,,,,,,,,,,,2026-01-19,unknown,
 chal-837029439-0,chalandri,837029439,,unclassified,28.2,forward,south,north,,,,,,,,,,,,,,,,,2024-07-23,unknown,
-chal-838948003-0,chalandri,838948003,Αγίας Παρασκευής,secondary,43.3,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
-chal-838948003-1,chalandri,838948003,Αγίας Παρασκευής,secondary,43.3,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
-chal-838948003-2,chalandri,838948003,Αγίας Παρασκευής,secondary,11.7,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
-chal-838948003-3,chalandri,838948003,Αγίας Παρασκευής,secondary,55.9,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
-chal-838948003-4,chalandri,838948003,Αγίας Παρασκευής,secondary,55.9,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
+chal-838948003-0,chalandri,838948003,Αγίας Παρασκευής,secondary,43.3,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
+chal-838948003-1,chalandri,838948003,Αγίας Παρασκευής,secondary,43.3,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
+chal-838948003-2,chalandri,838948003,Αγίας Παρασκευής,secondary,11.7,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
+chal-838948003-3,chalandri,838948003,Αγίας Παρασκευής,secondary,55.9,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.2,1.2,275,,2026-11-01,survey,medium
+chal-838948003-4,chalandri,838948003,Αγίας Παρασκευής,secondary,55.9,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,1.2,1.2,275,,2026-11-01,survey,medium
 chal-838948005-0,chalandri,838948005,Θησέως,residential,44.8,forward,north-west,south-east,,,,,,,,,2023-12/2024-01,2.4,2.7,275,2.4,2.7,275,,2026-09-15,survey,medium
 chal-838948005-1,chalandri,838948005,Θησέως,residential,52.9,forward,north-west,south-east,,,,,,,,,2023-12/2024-01,2.4,2.7,275,2.4,2.7,275,,2026-09-15,survey,medium
 chal-838948006-0,chalandri,838948006,Δουκίσσης Πλακεντίας,secondary,43.2,forward,north,south,,,,,,,,,,,,,,,,,2024-08-06,unknown,
@@ -6160,7 +6160,7 @@ chal-866046886-1,chalandri,866046886,Άνδρου,residential,54.6,,north,south,
 chal-866214902-0,chalandri,866214902,Διονύσου,tertiary,43.2,forward,west,east,,,,,,,,,,,,,,,,,2025-03-14,unknown,
 chal-866214903-0,chalandri,866214903,Δουκίσσης Πλακεντίας,secondary,25.2,forward,south,north,,,,,,,,,,,,,,,,,2024-08-06,unknown,
 chal-866214905-0,chalandri,866214905,Αγίας Παρασκευής,secondary,44.0,forward,south-west,north-east,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-09-15,survey,medium
-chal-866214906-0,chalandri,866214906,Αγίας Παρασκευής,secondary,41.2,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
+chal-866214906-0,chalandri,866214906,Αγίας Παρασκευής,secondary,41.2,forward,north-east,south-west,,,,,,,,,2023-12/2024-01,,,,3.2,4.7,275,,2026-11-01,survey,medium
 chal-866214908-0,chalandri,866214908,Αγίας Παρασκευής,secondary,43.7,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
 chal-866214910-0,chalandri,866214910,Αγίας Παρασκευής,secondary,30.7,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
 chal-866214910-1,chalandri,866214910,Αγίας Παρασκευής,secondary,30.7,forward,north-east,south-west,,,,,,,,,,,,,,,,,2026-11-01,unknown,
