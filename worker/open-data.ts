@@ -67,6 +67,9 @@ export interface Stretch {
 	planned: State;
 	line: Array<Point>;
 	widths: Array<Width>;
+	/** The municipality that the stretch really lies in, only where that is the one next door to the town. The figures of the town leave it out. */
+	lies_in?: string;
+	lies_in_el?: string;
 	/** "narrower" and "wider" where the source does not say which sidewalk is on which side. */
 	marks?: Partial<Record<Side | "narrower" | "wider", Marks>>;
 }
@@ -76,10 +79,7 @@ interface Text {
 	el: string;
 }
 type Allowed = "yes" | "no" | "not stated";
-export interface Town {
-	name: Text;
-	bounds: [south_west: [number, number], north_east: [number, number]];
-	coverage: Text;
+export interface Totals {
 	stretches: number;
 	length_km: number;
 	known_km: { sidewalk_on_a_side: number; road: number; planned: number };
@@ -96,6 +96,15 @@ export interface Town {
 		date: string | null;
 		source: string;
 	}>;
+}
+/** The totals are of all stretches in the town's file. */
+export interface Town extends Totals {
+	name: Text;
+	bounds: [south_west: [number, number], north_east: [number, number]];
+	coverage: Text;
+	/** Only where some stretches lie in the municipality next door: the totals without them, as the site gives them, and where they lie. */
+	without_next_municipality?: Totals;
+	next_municipality?: Array<{ lies_in: string; lies_in_el: string; stretches: number; length_km: number }>;
 	features?: Array<{ feature: Feature["feature"]; count: number; date_from: string | null; date_to: string | null; source: string }>;
 	/** How far the municipality's accessibility plan is by the source that was found. nothing_found is about the search, not the municipality. */
 	accessibility_plan: {

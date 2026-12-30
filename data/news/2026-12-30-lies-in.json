@@ -1,0 +1,6 @@
+{
+ "kind": "feature",
+ "page": "data",
+ "en": "The open dataset now names the municipality that a stretch of street really lies in, where that is the one next door to the town. 722 stretches in 19 towns have it, in the new column lies_in. Leave them out and a town adds up to the figures of the site.",
+ "el": "Τα ανοικτά δεδομένα γράφουν πλέον σε ποιον δήμο βρίσκεται πραγματικά ένα τμήμα δρόμου, όταν είναι ο διπλανός δήμος και όχι της πόλης. Το έχουν 722 τμήματα σε 19 πόλεις, στη νέα στήλη lies_in. Αν τα αφήσετε έξω, το άθροισμα μιας πόλης δίνει τα στοιχεία του ιστοτόπου."
+}

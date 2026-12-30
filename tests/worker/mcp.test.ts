@@ -2,7 +2,7 @@ import { env, exports } from "cloudflare:workers";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { flat, middle, suggestions, touches } from "../../worker/geometry.ts";
-import type { Feature, Side, Stretch, Width } from "../../worker/open-data.ts";
+import type { Feature, Side, Stretch, Town, Width } from "../../worker/open-data.ts";
 
 const SITE = "https://map.example";
 // a block beside Plateia Exarcheion in Athens, the example of docs/mcp.md
@@ -53,6 +53,8 @@ interface Answer {
 		town: string;
 		credit: { en: string };
 		commercial_use: string;
+		length_km?: number;
+		in_the_next_municipality?: { where: Array<{ lies_in: string; stretches: number }> };
 		own_finding?: Cited | true;
 		accessibility_plan: Plan | string;
 	}>;
@@ -178,6 +180,9 @@ describe("the protocol", () => {
 	});
 });
 
+/** A file of the open dataset, as the server reads it. */
+const read = async <File>(file: string): Promise<File> => (await env.ASSETS.fetch(`${SITE}/data/v1/${file}`)).json();
+
 describe("the answers", () => {
 	it("name the source, credit and terms of every town", async () => {
 		const { body } = await ask("list_towns", { details: true });
@@ -195,6 +200,20 @@ describe("the answers", () => {
 		for (const { widths } of lamia.stretches) {
 			expect(widths.every(({ source }) => source in lamia.sources)).toBe(true);
 		}
+	});
+
+	it("leave the streets of the next municipality out of a town's totals, and name it on the street", async () => {
+		const { towns } = await read<{ towns: Record<string, Town> }>("index.json");
+		const [rafina] = (await ask("list_towns", { town: "rafina" })).body.towns;
+		expect(rafina.length_km).toBe(towns.rafina.without_next_municipality?.length_km);
+		expect(rafina.length_km).toBeLessThan(towns.rafina.length_km);
+		expect(rafina.in_the_next_municipality?.where).toEqual(towns.rafina.next_municipality);
+		expect((await ask("list_towns", { town: "chalandri" })).text).not.toContain("in_the_next_municipality");
+		const { stretches } = await read<{ stretches: Array<Stretch> }>("towns/rafina.json");
+		const there = stretches.find(({ lies_in }) => lies_in)!;
+		const [lon, lat] = middle(there.line);
+		const { body } = await ask("streets_in_area", { lat, lon, limit: 5 });
+		expect(body.stretches.find(({ id }) => id === there.id)?.lies_in).toBe(there.lies_in);
 	});
 
 	it("list the towns in short, and one with its details", async () => {
