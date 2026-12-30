@@ -69,9 +69,25 @@ def test_a_search_before_the_names_of_the_towns_are_there_waits_for_them(visit):
 
 def test_texts_of_scripts_that_come_later_are_not_in_the_first_download(visit):
     page = visit(town=''); names = asked(page); here = set(page.evaluate('Object.keys(TEXT)'))
-    for script, key in (('broken.js', 'broken.lead.narrow'), ('cant-pass.js', 'cant-pass.line'), ('city.js', 'city.all'), ('keep.js', 'keep.says'), ('paper.js', 'paper.sources'), ('priority.js', 'fix.rules')):
+    for script, key in (('broken.js', 'broken.lead.narrow'), ('cant-pass.js', 'cant-pass.line'), ('city.js', 'city.all'), ('keep.js', 'keep.says'), ('near.js', 'near.refused'), ('paper.js', 'paper.sources'), ('priority.js', 'fix.rules')):
         brings = json.loads(re.match(r'Object\.assign\(TEXT,(.*)\);\n', (SITE / script).read_text(encoding='utf8'))[1])
         assert script not in names and key in brings and not here & set(brings), script
+
+def test_the_search_comes_when_somebody_goes_to_the_box(visit):
+    page = visit(town=''); assert not {'find.js', 'near.js'} & {n.split('/')[-1] for n in asked(page)}
+    with page.expect_request('**/find.js'): page.focus('#town')
+    page.keyboard.type('Ερμού Πάτρα'); page.locator('#town-list [role=option]', has_text='Ερμού').first.wait_for(); assert not page.problems
+
+def test_a_search_that_cannot_load_says_so_and_works_the_next_time(visit):
+    page = ready(visit()); broken = lambda r: r.abort(); page.route('**/find.js', broken); page.click('#town'); page.keyboard.type('Ερμού')
+    page.wait_for_function("t => document.getElementById('town-none').textContent === t", arg=TEXT['street.not_loaded']['en'])
+    page.unroute('**/find.js', broken); page.keyboard.type(' Πάτρα'); page.locator('#town-list [role=option]', has_text='Ερμού').first.wait_for()
+
+def test_streets_near_me_that_cannot_load_says_so_and_works_the_next_time(visit):
+    page = ready(visit()); page.evaluate("() => { window.places = 0; navigator.geolocation.getCurrentPosition = () => { places++ } }")
+    broken = lambda r: r.abort(); page.route('**/near.js', broken); page.click('#near-go')
+    page.wait_for_function("t => document.getElementById('near-msg').textContent === t", arg=TEXT['not_loaded']['en']); assert page.is_enabled('#near-go') and page.evaluate('places') == 0
+    page.unroute('**/near.js', broken); page.click('#near-go'); page.wait_for_function('places === 1')
 
 def test_a_print_button_that_cannot_load_says_so_and_works_the_next_time(visit):
     page = ready(visit()); broken = lambda r: r.abort(); page.route('**/report.js', broken); page.evaluate('() => { window.asked = 0; window.print = () => { window.asked++ } }')
