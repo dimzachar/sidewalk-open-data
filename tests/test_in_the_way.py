@@ -7,6 +7,8 @@ import town_files
 from conftest import unfold
 from test_ask_town import BOX
 from test_map import english, ready
+from figures import put
+from test_figures import amount
 
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
@@ -25,7 +27,7 @@ def told(p, d):
 def said_of(p, d):
     """The same in the words of the letter about a street, the condition first."""
     return ', '.join([TEXT['condition.poor']['el']] * is_poor(p, d) + [TEXT[f'way.{k}.athens']['el'] for k in told(p, d)])
-METRES = r'(?:ισχύει για|ένα σημείο, σε) (\d+) μ\.'      # of what is in the way, without or after the condition
+METRES = r'(?:ισχύει για|ένα σημείο, σε) ([\d.]+) μ\.'      # of what is in the way, without or after the condition
 wide = lambda p: all(p[f'survey_sidewalk_{d}_class_m'] == '>2.0' for d in SIDES)
 walked = lambda p: p['street_name'] and p['road_class'] not in ('pedestrian', 'steps')
 ONCE = {n for n, k in Counter(p['street_name'] for p in ROWS).items() if k == 1}      # the letter is about a whole street, so here that is one stretch
@@ -62,7 +64,7 @@ def test_the_names_say_no_less_than_the_legend_of_the_survey():
 def test_the_card_names_it_for_each_side_with_what_is_not_known(visit, lang, locale):
     page = visit(390, 844, town='athens-1', locale=locale); ready(page, False)
     p = stretch(page, '1', lambda p: len(kinds(p, 'left')) > 3 and 0 < len(kinds(p, 'right')) < 3)
-    said = page.inner_text('#in-way'); T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[key][lang])
+    said = page.inner_text('#in-way'); T = lambda key, **v: put(TEXT[key][lang], lang, v)
     for d in SIDES:
         k = kinds(p, d); assert ', '.join(T(f'way.{o}.athens') for o in k[:2]) + (f' +{len(k) - 2}' if len(k) > 2 else '') in said
         assert page.get_attribute(f'#in-way .sd[data-side={d}]', 'aria-label') == T('walk.' + p[d + '_side_is'])       # the number says which side it is
@@ -84,7 +86,7 @@ def test_a_street_with_wide_sidewalks_gets_a_letter_that_names_what_is_in_the_wa
     page = visit(town='athens-1'); ready(page, False)
     p = stretch(page, '1', lambda p: p['street_name'] in ONCE and wide(p) and told(p, 'left') and told(p, 'right'))
     text = letter(page); m = 2 * p['length_m']; assert 'μετακινηθούν' not in text      # a building or a row of trees is not moved
-    assert abs(int(re.search(METRES, text)[1]) - m) <= 1 and 'https://walkable.cityofathens.gr/' in text and '2022' in text
+    assert abs(amount(re.search(METRES, text)[1]) - m) <= 1 and 'https://walkable.cityofathens.gr/' in text and '2022' in text
     same = said_of(p, 'left') == said_of(p, 'right')      # then it is said once, of both sides
     for d in SIDES: assert f"{TEXT['ask-town.both' if same else 'walk.' + p[d + '_side_is']]['el']}: {said_of(p, d)}" in text
     assert 'ούτε πόσο πλάτος μένει εκεί' in text and TEXT['ask-town.ask_state' if any(is_poor(p, d) for d in SIDES) else 'ask-town.ask_marked']['el'] in text and TEXT['ask-town.trouble']['el'] in text
@@ -95,17 +97,17 @@ def test_the_letter_about_a_narrow_street_names_it_after_the_widths(visit):
     page = visit(town='athens-6'); ready(page, False)
     p = stretch(page, '6', lambda p: p['street_name'] in ONCE and p['survey_sidewalk_left_class_m'] == '<1.0' and told(p, 'left') and p['survey_obstacles_right'] == 'none')
     text = letter(page); widths, marked = text.index('Πηγή για τα πλάτη'), text.index('τι δυσκολεύει την κίνηση')
-    assert widths < marked and abs(int(re.search(METRES, text)[1]) - p['length_m']) <= 1 and TEXT['ask-town.ask']['el'] in text and not re.search(r'undefined|NaN|null|[{}<>]', text)
+    assert widths < marked and abs(amount(re.search(METRES, text)[1]) - p['length_m']) <= 1 and TEXT['ask-town.ask']['el'] in text and not re.search(r'undefined|NaN|null|[{}<>]', text)
     assert f"{TEXT['walk.' + p['left_side_is']]['el']}: {said_of(p, 'left')}" in text and not page.problems
 
 def test_a_long_street_says_at_which_block_each_is(visit):
     """Fylis in district 6 is 1.9 km long, with something else in the way at each block. Acharnon also has things that can be moved, so its letter has room for two blocks (test_loose_things.py)."""
     page = visit(town='athens-6', locale='el-GR'); ready(page, False); stretch(page, '6', lambda p: p['street_name'] == 'Φυλής' and kinds(p, 'left')); text = letter(page)
-    rows = re.findall(r'^- (.+) \((\d+) μ\.\): .*(?:' + '|'.join(TEXT[f'way.{k}.athens']['el'] for k in KINDS) + ')', text, re.M); all = [p for p in ROWS if p['street_name'] == 'Φυλής' and p['district'] == '6']
-    total = sum(p['length_m'] for p in all for d in SIDES if told(p, d)); said = int(re.search(METRES, text)[1])
+    rows = re.findall(r'^- (.+) \(([\d.]+) μ\.\): .*(?:' + '|'.join(TEXT[f'way.{k}.athens']['el'] for k in KINDS) + ')', text, re.M); all = [p for p in ROWS if p['street_name'] == 'Φυλής' and p['district'] == '6']
+    total = sum(p['length_m'] for p in all for d in SIDES if told(p, d)); said = amount(re.search(METRES, text)[1])
     # the three are chosen by the metres of both sides, and the figure beside each is its length: the letter says both, and that the sum is of the whole street
     assert 'και στις δύο πλευρές μαζί, με το μήκος τους:' in text
-    assert len(rows) == 3 and max(int(m) for _, m in rows) < 520 and 0 < said <= total + 1 and TEXT['ask-town.marked_worst']['el'] in text and not page.problems
+    assert len(rows) == 3 and max(amount(m) for _, m in rows) < 520 and 0 < said <= total + 1 and TEXT['ask-town.marked_worst']['el'] in text and not page.problems
 
 def hindered(p, need):
     """Whether something is marked on every side that is wide enough, and whether there is such a side."""

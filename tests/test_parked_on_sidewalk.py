@@ -14,6 +14,7 @@ ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_chania as chania
+from figures import put
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 FEATURES = json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features']
 ROWS = [f['properties'] for f in FEATURES]
@@ -30,7 +31,7 @@ COUNT = {b: stood(*on[0]) for b, on in BLOCKS.items()}
 OF = defaultdict(set)      # the counts of each street
 for b, on in BLOCKS.items(): OF[on[0][0]['street_name']].add(b)
 
-def text(key, lang='el', **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[key][lang])
+def text(key, lang='el', **v): return put(TEXT[key][lang], lang, v)
 def clean(body): return '..' not in body and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', body)
 
 def stretch(page, wanted):

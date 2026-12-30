@@ -2,6 +2,7 @@
    with the letter to the municipality open, or on its card when the widths known there are fine (Pick.letter).
    The fold with the towns that have no place has one box for all of them: there the letter mostly says that nobody knows the widths.
    The scripts and names are fetched when a town is opened, because most visitors only read the list. Nothing that is typed leaves the browser. */
+import { put } from './number.js';
 const files = {};
 const get = name => (files[name] ||= arrived(`/${name}`.replace('//', '/'), () => fetch(`/${name}`.replace('//', '/')).then(r => { if (!r.ok) throw Error(name); return r.json(); })).catch(e => { delete files[name]; throw e; }));
 const script = src => arrived(src, () => new Promise((done, fail) => { const e = document.createElement('script'); e.src = src; e.onload = done; e.onerror = () => { e.remove(); fail(Error(src)); }; document.head.append(e); }));
@@ -16,7 +17,7 @@ const load = () => (ready ||= (async () => {
 export default async function mine(at, town) {
   const { towns, text, names } = await load(), lang = at.closest('main').lang; // each language of the page has folds of its own
   if (at.firstChild) return;
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), W = (key, v = {}) => text[key][lang].replace(/\{(\w+)\}/g, (_, k) => v[k]);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), W = (key, v = {}) => put(text[key][lang], lang, v);
   let id = `mine-${town || 'out'}-${lang}`; while (document.getElementById(id)) id += '-2'; // a town stands in two lists, and a label belongs to one field
   at.append(Pick.box({
     id, label: esc(W('yours')), name: esc(W('yours')), W, lang: () => lang, towns, names, areas: false, near: () => town, shown: () => '',

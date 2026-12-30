@@ -6,6 +6,7 @@ The survey's class of 1.0-2.0 m cannot be split, so nothing is said at 1.5 m. Pe
 import html, json, re
 import build_compare, page_folds, town_files
 from page_folds import fold, folds
+from figures import figure, put
 
 NARROW = ('none', '<1.0')
 
@@ -45,8 +46,8 @@ def build(data, page, out):
 
 def content(texts, districts, sides, source, lang):
     esc = html.escape
-    def T(key, **v): return esc(re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'districts.{key}'][lang]))
-    km = lambda m: f'{m / 1000:.1f}'.replace('.', ',' if lang == 'el' else '.')
+    def T(key, **v): return esc(put(texts[f'districts.{key}'][lang], lang, v))
+    km = lambda m: figure(m / 1000, lang, 1)
     whole = {k: sum(m[k] for m in districts.values()) for k in next(iter(districts.values()))}
     order = sorted(districts, key=lambda d: -share(districts[d]))
     out = [f'<p><a href="./#athens">{esc(texts["open.back"][lang])}</a></p><h1>{T("heading")}</h1><p>{T("lead")}</p>',

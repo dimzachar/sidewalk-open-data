@@ -13,6 +13,7 @@ import html, json, re, unicodedata
 import page_folds, room, town_files
 from address import SITE
 from page_folds import fold, folds, tabs
+from figures import figure, put
 
 KINDS, LEAST = ('surveyed', 'study', 'outline'), 10
 
@@ -71,7 +72,7 @@ def room_for(towns, names=None):
 
 def room_section(T, towns, name, num, lang, today):
     esc, m = html.escape, room_for(towns); counted = [n for n, t in towns.items() if t['room'].get('read')]
-    def km(v, d=0): return num(v, d) if v < 1000 else f'{v:,.0f}'.replace(',', '.' if lang == 'el' else ',')
+    def km(v, d=0): return num(v, d) if v < 1000 or lang == 'el' else f'{v:,.0f}'
     part = lambda v, of: num(100 * v / of)
     figures = dict(share=part(m['room'], m['read']), **{k: km(m[k]) for k in ('room', 'read', 'already', 'fits', 'two', 'one')}, of=part(m['read'], m['all']))
     biggest = max(counted, key=lambda n: towns[n]['room']['read'])
@@ -91,8 +92,8 @@ def room_section(T, towns, name, num, lang, today):
 
 def content(texts, towns, lang, day):
     esc = html.escape
-    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'space.{key}'][lang])
-    num = lambda v, d=0: f'{v:.{d}f}'.replace('.', ',' if lang == 'el' else '.')
+    def T(key, **v): return put(texts[f'space.{key}'][lang], lang, v)
+    num = lambda v, d=0: figure(v, lang, d)
     def span(low, high, d=0):
         a, b = num(low, d), num(high, d)
         return a if a == b else f'{a}–{b}'

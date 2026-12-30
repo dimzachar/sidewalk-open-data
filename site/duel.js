@@ -7,6 +7,7 @@
      the town, as on /homes. Metres decide nothing there, because they say how many streets lie in the circle and how many were measured.
    tests/test_duel.py and tests/test_duel_areas.py work the results out again from the data. */
 import { whole } from './features/whole-street.js';
+import { figure, put } from './number.js';
 
 const { towns, text, levels } = JSON.parse(document.getElementById('known').textContent);
 const MARGIN = 5, TENTH = 0.1; // points that are no difference, as on /homes and /compare, and the part of the longer one by which metres must differ
@@ -16,8 +17,8 @@ const MISSING = 0; // the limit when only missing sidewalks count
 const RADIUS = 400, ENOUGH = 2000; // as in features/around-here.js: metres around the point of a neighbourhood, and metres of street sides that must be measured there
 const FOUND = 300, HERE = 1.5; // metres: how far the street may have moved from where a link says it is, and how near its own middle must be to be sure of it
 
-const lang = () => document.documentElement.lang, num = (v, d) => { const s = d == null ? String(v) : v.toFixed(d); return lang() === 'el' ? s.replace('.', ',') : s; };
-const W = (key, v = {}) => text[key][lang()].replace(/\{(\w+)\}/g, (_, k) => v[k]);
+const lang = () => document.documentElement.lang, num = (v, d) => figure(v, lang(), d);
+const W = (key, v = {}) => put(text[key][lang()], lang(), v);
 /** The same about a neighbourhood, where that needs other words. */
 const V = (o, key, v) => W(o?.area && text[`area.${key}`] ? `area.${key}` : key, v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);

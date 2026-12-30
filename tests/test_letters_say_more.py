@@ -8,6 +8,7 @@ from shapely.geometry import LineString, Point
 from pyproj import Transformer
 import town_files
 from test_guide_path import said
+from figures import put
 
 ROOT = Path(__file__).parent.parent
 SITE, TEXT, SIDES = ROOT / '_site', town_files.texts(ROOT / 'data', ROOT / 'site'), ('left', 'right')
@@ -69,7 +70,7 @@ def letters(visit, kind, town, x):
 
 def rest(text, start): return text[text.index(start):].split('\n\n')[0].split('\n')
 
-def words(key, lang, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[key][lang])
+def words(key, lang, **v): return put(TEXT[key][lang], lang, v)
 
 @pytest.mark.parametrize('kind', KINDS)
 def test_the_letter_names_the_streets_without_a_path_the_worst_first(visit, kind):
@@ -86,7 +87,7 @@ def test_the_letter_names_the_streets_without_a_path_the_worst_first(visit, kind
 def test_a_letter_with_many_streets_gives_the_path_for_all_that_it_names_together(visit, kind):
     x = max((p for p in read(kind, 'athens')['places'] if p['name']), key=lambda p: len(p.get('guide', [])))
     for lang, text in letters(visit, kind, 'athens', x).items():
-        n = len(re.findall(r'^- .* \(\d+ (?:μ\.|m)\): ', text.split('Walkable')[0], re.M)); some = [g for g in x['guide'] if g[0] < n]; assert some; intro, *lines = rest(text, next(s for s in (words(f'school.{k}', lang, near=150) for k in ('guide_short', 'guide_least')) if s in text))      # in fewer words in the longest letters
+        n = len(re.findall(r'^- .* \([\d.]+ (?:μ\.|m)\): ', text.split('Walkable')[0], re.M)); some = [g for g in x['guide'] if g[0] < n]; assert some; intro, *lines = rest(text, next(s for s in (words(f'school.{k}', lang, near=150) for k in ('guide_short', 'guide_least')) if s in text))      # in fewer words in the longest letters
         assert lines == [f"- {words(f'ask-town.guide_{v}', lang, n=m)}" for v, m in zip(PATHS[:2], (sum(g[k] for g in some) for k in (1, 2))) if m]
 
 @pytest.mark.parametrize('kind', ['school', 'stop'])

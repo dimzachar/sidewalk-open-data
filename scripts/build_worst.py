@@ -29,6 +29,7 @@ from find_work import divided
 from for_engines import NOINDEX
 from latin import latin
 from page_folds import fold, folds
+from figures import figure, put
 
 TOP, LEAST, FIRST = 10, 100, 5      # streets in a list, the metres that each must have, and the streets on the preview
 TALL = 980                           # pixels: the height that the code for an article asks for. The longest list fits in it on a phone 320 wide, also in a wide font such as DejaVu Sans
@@ -75,11 +76,11 @@ def listed(t, rows):
     return found if len(found) == TOP and found[-1]['bad'] >= LEAST else None
 
 # ---- the words
-def number(lang, v): return f'{v:g}'.replace('.', ',') if lang == 'el' else f'{v:g}'
+def number(lang, v): return figure(v, lang)
 
 class Words:
     def __init__(self, texts, lang, most, upto): self.texts, self.lang, self.most, self.upto = texts, lang, most, upto
-    def __call__(self, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), self.texts[f'worst.{key}'][self.lang])
+    def __call__(self, key, **v): return put(self.texts[f'worst.{key}'][self.lang], self.lang, v)
     def rule(self): return self('rule.up_to' if self.upto else 'rule.under', w=number(self.lang, self.most))
     def name(self, x): return x['name'] if self.lang == 'el' else latin(x['name'])
     def widths(self, x):
@@ -121,7 +122,7 @@ def table(d, C, rows, left, right, top, step, size, m):
     """The streets, each with its place, its widths, its metres and a bar that shows how long that is."""
     most = max(x['bad'] for x in rows); big = B.font(800, size + 6)
     for n, x in enumerate(rows, 1):
-        y = top + (n - 1) * step; metres = f"{x['bad']} {m}"; room = right - left - 46 - big.getlength(metres) - 20
+        y = top + (n - 1) * step; metres = f"{x['metres']} {m}"; room = right - left - 46 - big.getlength(metres) - 20
         d.text((left, y + size * .62), str(n), C['soft'], B.font(800, size), anchor='lm'); d.text((right, y + size * .62), metres, C['w0'], big, anchor='rm')
         small = next(s for s in range(size, 9, -1) if B.font(800, s).getlength(x['name']) <= room); d.text((left + 46, y + size * .62), x['name'], C['ink'], B.font(800, small), anchor='lm')
         d.text((left + 46, y + size * 1.62), x['widths'], C['soft'], B.font(600, round(size * .72)), anchor='lm')
@@ -190,7 +191,7 @@ def content(T, town, t, x, found, file, about, sources, marked, note):
     for n, (s, r) in enumerate(zip(found, x['rows']), 1):
         way = f'<p class="marked">{esc(marked[n - 1])}</p>' if marked[n - 1] else ''
         bars = ''.join(f'<i class="{c}" style="width:{100 * v / most:.1f}%"></i>' for c, v in (('none', s['none']), ('narrow', s['bad'] - s['none'])) if v > 0)
-        rows += (f'<li><details class="fold"><summary><span class="place">{n}</span><h2>{esc(r["name"])}</h2><b>{r["bad"]} {W("m")}</b><span class="bar" aria-hidden="true">{bars}</span><span class="s">{esc(r["widths"])}</span></summary><div>'
+        rows += (f'<li><details class="fold"><summary><span class="place">{n}</span><h2>{esc(r["name"])}</h2><b>{r["metres"]} {W("m")}</b><span class="bar" aria-hidden="true">{bars}</span><span class="s">{esc(r["widths"])}</span></summary><div>'
                  f'<p>{W("street", all=round(s["all"]), read=round(s["read"]), bad=r["bad"], missing=T("missing", none=r["none"]) if r["none"] else "")}</p>{way}<p class="act"><a class="first" href="{esc(address(town, t, s, lang, "/here"))}">{shared("cant-pass.button")}</a>'
                  f'<a href="{esc(address(town, t, s, lang, "/write"))}">{shared("cant-pass.write")}</a><a href="{esc(address(town, t, s, lang))}">{W("map")}</a></p></div></details></li>')
     notes = ''.join(f'<li>{v}</li>' for v in (W('note.street'), W('note.unknown'), W('note.clear'), *([esc(note)] if note else []), W('note.who'), W('note.fix')))
@@ -237,10 +238,10 @@ def build(data, page, out, preview):
         for lang in B.LANGS:
             T = Words(texts, lang, limit(t), 'or less' in texts[f'headline.{town}']['en'] if f'headline.{town}' in texts else False)
             x = {'name': about['name'][lang], 'title': T('title.centre' if centre else 'title'), 'page': T('page.centre' if centre else 'page'), 'rule': T.rule(), 'm': T('m'), 'key.none': T('key.none'), 'key.narrow': T('key.narrow'),
-                 'rows': [{'name': T.name(s), 'bad': round(s['bad']), 'none': round(s['none']), 'widths': T.widths(s)} for s in found],
+                 'rows': [{'name': T.name(s), 'bad': round(s['bad']), 'metres': figure(round(s['bad']), T.lang), 'none': round(s['none']), 'widths': T.widths(s)} for s in found],
                  'measured': T('note_spots' if exact or marks else 'note', read=number(lang, round(read, 1)), all=number(lang, round(total(cars), 1)), year=T('year', y=year) if year.isdigit() else T('undated')),
                  'credit': f"{about['credit'][lang].rstrip('.')}.{' ' + about['licence'] + '.' if about['licence'] else ''}"}
-            x['note'] = f"{x['measured']} {x['credit']}"; x['alt'] = f"{x['name']}. {x['title']}. {x['rule']} " + ' '.join(f"{n}. {r['name']}: {r['bad']} {x['m'].rstrip('.')}." for n, r in enumerate(x['rows'], 1)) + f" {x['note']}"
+            x['note'] = f"{x['measured']} {x['credit']}"; x['alt'] = f"{x['name']}. {x['title']}. {x['rule']} " + ' '.join(f"{n}. {r['name']}: {r['metres']} {x['m'].rstrip('.')}." for n, r in enumerate(x['rows'], 1)) + f" {x['note']}"
             file[lang] = save(out, f'pictures/worst/{town}-{lang}.png', lambda: tall(x, chart(rows, found, C, WIDE, MAP), C, host), x, drawn, lines, C, host)
             if lang == 'el': shown = save(out, f'pictures/worst/{town}.png', lambda: broad(x, chart(rows, found, C, B.WIDE - 640, B.HIGH - 82), C, host), x, drawn, lines, C, host)
             main[lang], word[lang] = content(T, town, t, x, found, file[lang], about, sources, [in_words(T, town, s['sides'], exact, marks, year) for s in found], T('note.spots', year=year) if exact else T('note.marked', year=year) if marks else ''), x; shown_there[lang] = article(T, town, t, x, found)

@@ -18,6 +18,7 @@ import json, re
 import build_proposed, in_the_way
 from address import SITE
 from build_town_pictures import sidewalks
+from figures import figure, put
 from latin import latin
 
 # as the subject of a sentence. Greek dates elsewhere have the other form (build_news.py)
@@ -29,7 +30,7 @@ PARTS = ('subject', 'headline', 'streets', 'marked', 'ramps', 'ask', 'sources', 
 LONGEST = 5      # streets in the question about what is left at obstacles
 MOST = 3      # kinds of obstacle that are named, those with the most metres, as in the letters: /worst/<town> has them all
 
-def words(texts, lang, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'question.text.{key}'][lang])
+def words(texts, lang, key, **v): return put(texts[f'question.text.{key}'][lang], lang, v)
 
 def finding(own, lang, why=True): return ' '.join([own[lang], *([own['why'][lang]] if why and 'why' in own else [])])
 
@@ -61,7 +62,7 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     state = [*([W('poor', year=year, n=poor[0], all=poor[1])] if poor else []), *([W('marked_also' if poor else 'marked', year=year, n=marked[0], kinds=named(marked[1]))] if marked[0] else [])]
     slopes = ' '.join([*([W('crossings', year=year, all=said)] if said else []), *([W('ramps_rated', year=year, bad=bad, all=every)] if bad else [])]) if rated else W('ramps', year=year, all=said) if said else ''
     there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
-    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
+    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['metres']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
             '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *access[0]])]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def at_obstacles(data, texts, town, t, told, about):
@@ -70,7 +71,7 @@ def at_obstacles(data, texts, town, t, told, about):
     found = in_the_way.squeezed(data, t); _, tight, none, room = (sum(v) for v in zip(*found.values())); first = sorted(((v[1], v[0], n) for n, v in found.items() if v[1]), key=lambda x: (-x[0], x[2]))
     first, out = [x for x in first if x[0] >= first[min(LONGEST, len(first)) - 1][0]], {}      # a street with as many as the last one is there too
     for lang in ('el', 'en'):
-        W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); need = f'{in_the_way.NEED:g}'.replace('.', ',' if lang == 'el' else '.')
+        W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); need = figure(in_the_way.NEED, lang)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([f"{told[lang]['say'].rstrip('.')}.", W('left', n=tight, none=none, room=room, w=need, year=t['map']['surveyed'])]),
                      '\n'.join([W('left_streets'), *(f"{i}. {n if lang == 'el' else latin(n)}: {W('left_of', n=a, all=b)}" for i, (a, b, n) in enumerate(first, 1))]),
                      '\n'.join([W('ask'), *(f'{i}. {x}' for i, x in enumerate([*(W(k) for k in ('left_since', 'left_clear', 'left_plan')), *(line or [W('left_rest')])], 1))]),
@@ -96,7 +97,7 @@ def of_the_town(texts, town, t, told, rows, lang):
     kind, W = t.get('in_question'), lambda key, **v: words(texts, lang, key, **v)
     if not kind: return []
     if kind == 'headline': return [f"{told[lang]['say'].rstrip('.')}.", told[lang]['note'], W('drawn')]
-    cars = [(s['length_m'], sidewalks(s)) for s in rows if not s['on_foot']]; km = lambda f: re.sub(r'\.', ',' if lang == 'el' else '.', f'{sum(m for m, pair in cars if f(pair)) / 1000:.1f}')
+    cars = [(s['length_m'], sidewalks(s)) for s in rows if not s['on_foot']]; km = lambda f: figure(sum(m for m, pair in cars if f(pair)) / 1000, lang, 1)
     return [W(f'no_sidewalk.{town}', n=km(lambda p: all(w and w['figure'] == 'none' for w in p)), read=km(all), all=km(lambda p: True))]
 
 def about_plan_only(texts, town, t, told, rows, about):
