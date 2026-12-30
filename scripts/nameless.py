@@ -3,7 +3,8 @@
 nameless/<town>.json   {spot: {"ids": [id of each stretch], "at": [the streets with a name at its ends, or one that is near], "how": "between", "off", "near" or null}}
 
 Stretches without a name are one street as long as they go on from end to end, turn at most BEND degrees there, and meet no street with a name. More would be a guess: nothing says that the
-line behind the next street is the same one. The spot is the middle of its longest stretch, "lat,lon". "I can't pass here" is stored under it (scripts/build_cant_pass.py), so it stays the
+line behind the next street is the same one. The spot is the middle of its longest stretch, "lat,lon" to about 1 m, because people read it
+in the letter: to 10 m it lay nearer to another street 776 times. "I can't pass here" is stored under it (scripts/build_cant_pass.py), so it stays the
 same as long as the lines do. Presses stay behind under the old spot when the street gets a name or is cut in another way.
 site/nameless.js puts the words on the page.
 """
@@ -57,6 +58,6 @@ def streets(rows):
         if not at:
             j = tree.nearest(p) if named else None
             if j is not None and named[j][1].distance(p) <= NEAR: at, how = [named[j][0]], 'near'
-        spot = next(s for s in (f'{p.y / NORTH:.{d}f},{p.x / k:.{d}f}' for d in (4, 5, 6)) if s not in found)
+        spot = next(s for s in (f'{p.y / NORTH:.{d}f},{p.x / k:.{d}f}' for d in (5, 6)) if s not in found)
         found[spot] = {'ids': [none[m][0] for m in all_], 'at': at, 'how': how}
     return found
