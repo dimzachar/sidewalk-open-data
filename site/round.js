@@ -14,18 +14,6 @@ const Round = (() => {
   const TRIES = 36; // so many triangles are walked through
   const NEAR = 12, APART = 40, STEP = 10; // metres: a point is walked twice when another part of the walk comes this near. Points this close along the walk do not count
 
-  /** What each kind of a town means for a walk. 1.5 m is the line, as elsewhere on the map. A class that has 1.5 m inside it, such as 1 to 2 m, is "between". */
-  function levels(legend) {
-    const is = { ped: 'good', none: 'none', steps: 'steps', path: 'unknown', unknown: 'unknown' };
-    if (!legend) return { ...is, wide: 'good', mid: 'narrow', narrow: 'narrow', part: 'unknown' };
-    for (const [, name, classes] of legend) {
-      if (classes.some(c => ['none', 'ped', '?'].includes(c))) continue;
-      const ends = classes.map(c => { const n = c.replace(/^[<>≤≥]=?/, '').split('-').map(Number); return /^[<≤]/.test(c) ? [0, n[0]] : /^[>≥]/.test(c) ? [n[0], Infinity] : n; });
-      is[name] = ends.every(([from]) => from >= 1.5) ? 'good' : ends.every(([, to]) => to <= 1.5) ? 'narrow' : 'between';
-    }
-    return is;
-  }
-
   /** The junctions of a network: where each lies and which corners it has. */
   const known = new WeakMap();
   function junctions(net) {
@@ -186,5 +174,5 @@ const Round = (() => {
     return steps ? judged(net, steps, is, metres, via) : null;
   }
 
-  return { MINUTES, PACE, HALF, TWICE, OFF, levels, suggest, again, same };
+  return { MINUTES, PACE, HALF, TWICE, OFF, levels: Walk.levels, suggest, again, same };
 })();

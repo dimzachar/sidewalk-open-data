@@ -9,6 +9,7 @@ const Walk = (() => {
   const EXTRA = 3; // each metre without a recorded sidewalk or pedestrian street counts as this many
   const CROSS = 10; // crossing a street counts as this many metres, so that a route does not change sides for a few steps
   const DETOUR = { both_ends: 0, adequate: 0, level: 0, unknown: 75, one_end: 100, none: 150, not_adequate: 150 }; // metres added to a crossing when ramps matter
+  const TINY = { narrow: 2e-7, between: 1e-7 }; // for each metre narrower than 1.5 m, and each that may be
   const JOIN = 1; // stretch ends closer than this are one junction that the source drew twice
   const SCHOOLS = 12; // so many schools near the start are offered
   const SHORT = 30; // metres: a piece of a street without a name that is shorter is only called "Unnamed street"
@@ -40,6 +41,19 @@ const Walk = (() => {
       const k = best >= 0 ? name(best) : at.every(i => i === 'none') ? 'none' : 'unknown';
       return [k, k];
     };
+  }
+
+  /** What each kind of a town means, also for a round walk (round.js). 1.5 m is the line, as elsewhere on the map. A class that has 1.5 m inside it, such as 1 to 2 m, is "between".
+      The kind "part" (one side read, the other not) is left "unknown" here, so that no round walk counts on it. */
+  function levels(legend) {
+    const is = { ped: 'good', none: 'none', steps: 'steps', path: 'unknown', unknown: 'unknown' };
+    if (!legend) return { ...is, wide: 'good', mid: 'narrow', narrow: 'narrow', part: 'unknown' };
+    for (const [, name, classes] of legend) {
+      if (classes.some(c => ['none', 'ped', '?'].includes(c))) continue;
+      const ends = classes.map(c => { const n = c.replace(/^[<>≤≥]=?/, '').split('-').map(Number); return /^[<≤]/.test(c) ? [0, n[0]] : /^[>≥]/.test(c) ? [n[0], Infinity] : n; });
+      is[name] = ends.every(([from]) => from >= 1.5) ? 'good' : ends.every(([, to]) => to <= 1.5) ? 'narrow' : 'between';
+    }
+    return is;
   }
 
   /** The streets of a town that the page loads in parts, as build_walk.py packed them. */
@@ -201,10 +215,10 @@ const Walk = (() => {
 
   /** The cheapest way from A to B (both from snap), or null when the mapped streets do not connect them. */
   function find(net, A, B, { sidewalk = false, avoidUnknown = true, noSteps = false, avoidRamps = false } = {}) {
-    // between ways of the same length, the tiny amounts choose the one with more sidewalk and fewer crossings
+    // between ways of the same length, the tiny amounts choose the one with more sidewalk, fewer crossings and, where the two sides of a street differ, the wider side
     const price = (e, side) => {
       const k = e.kinds[side], bad = k === 'none' || k === 'steps' || (avoidUnknown && k === 'unknown');
-      return noSteps && k === 'steps' ? Infinity : (sidewalk && bad ? EXTRA : 1) + (bad ? 1e-6 : 0);
+      return noSteps && k === 'steps' ? Infinity : (sidewalk && bad ? EXTRA : 1) + (bad ? 1e-6 : TINY[net.levels?.[k]] || 0);
     };
     const over = ({ e, end }) => (foot(e) ? 0 : sidewalk ? CROSS + (avoidRamps ? DETOUR[e.cross[end]] : 0) : 1e-5);
     const cost = new Float64Array(net.links.length).fill(Infinity), via = [], heap = queue();
@@ -330,7 +344,7 @@ const Walk = (() => {
       const small = t => t[0].toLowerCase() + t.slice(1);
       const widths = legend?.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([c, k]) => [k, c, () => T('route.sidewalk', { w: small(T('key.walk.'+k)) })]).reverse();
       const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
-      return { ...made, read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, lon, lat, was = []]) => ({ name, c: [lon, lat], was, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
+      return { ...made, levels: levels(legend), read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, lon, lat, was = []]) => ({ name, c: [lon, lat], was, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
     }
 
     function pick(which) {
@@ -448,7 +462,7 @@ const Walk = (() => {
       if (mine !== asked) return;
       const o = wanted(), A = snap(net(), at.from.c, o.noSteps), minutes = Round.MINUTES[time];
       if (!A) return say('route.no_way_steps');
-      const is = (net().levels ||= Round.levels(net().legend && net().classes));
+      const is = net().levels;
       if (via) {
         const walk = Round.again(net(), is, A, via, minutes, o);
         if (!walk) return say('round.gone');
@@ -545,7 +559,10 @@ const Walk = (() => {
       const name = avoidRamps ? T('route.name.chosen') : T('route.name.more');
       // two figures that read the same are said once: "0 m instead of 0 m" tells nobody anything
       const both = f => { const [n, n2] = [metres(f(more)), metres(f(short))]; return same ? n2 : T(n === n2 ? 'route.sum.both' : 'route.sum.instead', { n, n2 }); };
-      const sum = loop ? tale(short) : [same ? T('route.sum.same', { m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { name, m: metres(longer) }) : T('route.sum.equal', { name }), T('route.sum.walk', { n: both(walk) }), T('route.sum.bare', { n: both(none) }), T('route.sum.dark', { n: both(dark) })].join(' ');
+      // how much of the sidewalk is narrow, and the footpaths, are said where there are any: "sidewalk: 800 m" alone would hide them
+      const level = l => x => Object.entries(x.by).reduce((m, [k, v]) => m + ((k === 'part' ? 'between' : net().levels[k]) === l ? v : 0), 0), tight = level('narrow'), maybe = level('between');
+      const some = (key, f) => cols.some(x => f(x) >= 5) && T(key, { n: both(f) });
+      const sum = loop ? tale(short) : [same ? T('route.sum.same', { m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { name, m: metres(longer) }) : T('route.sum.equal', { name }), T('route.sum.walk', { n: both(walk) }), some('route.sum.narrow', tight), some('route.sum.between', maybe), T('route.sum.bare', { n: both(none) }), some('route.sum.path', x => x.by.path || 0), T('route.sum.dark', { n: both(dark) })].filter(Boolean).join(' ');
       $('wk-sum').textContent = sum.replace(/\.\.(?= |$)/g, '.'); // the Greek for metres ends in a full stop
       const head = avoidRamps ? T('route.chosen') : T('route.more');
       $('wk-more').textContent = head;
@@ -718,5 +735,5 @@ const Walk = (() => {
       },
     };
   }
-  return { kindOf, kindsOf, unpack, network, snap, slice, find, queue, told, passed, apart, EXTRA, CROSS, DETOUR, foot, panel };
+  return { kindOf, kindsOf, levels, unpack, network, snap, slice, find, queue, told, passed, apart, EXTRA, CROSS, DETOUR, foot, panel };
 })();
