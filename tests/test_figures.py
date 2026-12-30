@@ -12,14 +12,14 @@ def amount(text): return int(text.replace('.', ''))      # the whole number that
 def test_greek_has_a_point_for_thousands_and_a_comma_for_decimals(v, d, el, en): assert (figure(v, 'el', d), figure(v, 'en', d)) == (el, en)
 
 def test_a_year_and_a_page_have_no_point_and_words_stay_as_they_are():
-    assert put('{n} {year} {years} {page} {y} {all} {name} {km} {due}', 'el', {'n': 2022, 'year': 2022, 'years': '2022', 'page': 1200, 'y': '2019', 'all': '1500', 'name': 'Οδός 1770 μ.', 'km': '1.575,0', 'due': 2025}) == '2.022 2022 2022 1200 2019 1.500 Οδός 1770 μ. 1.575,0 2025'
+    assert put('{n} {year} {years} {page} {y} {all} {name} {km} {due}', 'el', {'n': 2022, 'year': 2022, 'years': '2022', 'page': 1200, 'y': '2019', 'all': 1500, 'name': '1821', 'km': '1.575,0', 'due': 2025}) == '2.022 2022 2022 1200 2019 1.500 1821 1.575,0 2025'
 
 def test_the_scripts_of_the_pages_write_them_as_the_build_does(visit):
     page = visit(); script = (SITE / 'number.js').read_text(encoding='utf8'); script = re.sub(r'/\*.*?\*/', '', script, flags=re.S).replace('export ', '')
     cases = [[v, l, d] for v in (0, 7, 999, 1000, 1187, 1575, 1.5, 2.05, 12345.6, 1234567) for l in ('el', 'en') for d in (None, 0, 1, 2)]
     ran = page.evaluate('([s, cases]) => Function(s + ";return cases => cases.map(c => figure(...c))")()(cases)', [script, cases]); assert ran == [figure(v, l, d) for v, l, d in cases]
-    gaps = {'n': 1187, 'all': '1500', 'year': '2022', 'page': 1200, 'y': 2019, 'w': 1.5, 'name': 'Α. 1770 μ.'}; text = '{n} {all} {year} {page} {y} {w} {name}'
-    assert page.evaluate('([s, text, v]) => Function(s + ";return put")()(text, "el", v)', [script, text, gaps]) == put(text, 'el', gaps) == '1.187 1.500 2022 1200 2019 1,5 Α. 1770 μ.'
+    gaps = {'n': 1187, 'all': 1500, 'year': '2022', 'page': 1200, 'y': 2019, 'w': 1.5, 'name': '1821'}; text = '{n} {all} {year} {page} {y} {w} {name}'
+    assert page.evaluate('([s, text, v]) => Function(s + ";return put")()(text, "el", v)', [script, text, gaps]) == put(text, 'el', gaps) == '1.187 1.500 2022 1200 2019 1,5 1821'
 
 LONG = re.compile(r'(?<![\d.,/\-:#=&;%A-Za-z_])\d{4,}(?:,\d+)?(?![\d/\-%A-Za-z_:"=]|\.\d)'); YEAR = re.compile(r'(1[789]|20)\d\d')      # a street can be called after a year, too
 LAW = re.compile(r'(ΦΕΚ [ΑΒ]΄? ?|νόμο[ςυ] |ν\. ?)\d+(/\d+)?')
@@ -45,6 +45,11 @@ def test_no_greek_text_that_the_build_writes_has_a_long_number_without_a_point()
         for text in [shown, *re.findall(r'(?:content|alt)="([^"]*)"', page)]: wrong += [(f.name, x) for x in bare(text)]
         seen += 1
     assert seen > 200 and not wrong, wrong[:20]
+
+def test_a_street_that_is_called_after_a_year_keeps_its_name():
+    named = {n for f in ('heraklion', 'komotini') for x in json.loads((ROOT / f'data/{f}.geojson').read_text(encoding='utf8'))['features'] if re.fullmatch(r'1\d{3}', n := x['properties']['street_name'] or '')}; assert '1821' in named
+    text = ''.join(f.read_text(encoding='utf8') for town in ('heraklion', 'komotini') for f in (SITE / 'tables' / town).glob('*.txt'))
+    assert 'Από 1821 έως' in text and not [n for n in named if re.search(rf'(Από|έως|άκρο:) {n[0]}\.{n[1:]}(?!\d| μ)', text)]
 
 def test_the_open_data_keeps_the_numbers_that_programs_read():
     rows = json.loads((SITE / 'data/v1/towns/athens.json').read_text(encoding='utf8'))['stretches']; assert all(isinstance(s['length_m'], (int, float)) for s in rows)
