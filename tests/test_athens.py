@@ -26,6 +26,14 @@ def share(rows):
 
 # --- the data
 
+def test_a_sidewalk_stands_on_the_side_of_its_block():
+    """The survey draws some streets a few metres inside a block, so its edge lies on the other side of their line. Compared with the survey's lines by eye."""
+    rows = {p['id']: p for p in ROWS}; side = lambda i: {rows[i][f'{k}_side_is']: rows[i][f'survey_sidewalk_{k}_class_m'] for k in ('left', 'right')}
+    assert side('ath-8155.1') == {'north': None, 'south': '>2.0'} and side('ath-8155.2') == {'north': None, 'south': '1.0-2.0'}, 'Evelpidon: the block is south of its southern carriageway'
+    # Lagoumitzi: the edge of the ramp's opening belongs to the streets beside it, not to the lanes in it
+    assert side('ath-11591.1') == {'north-east': 'none', 'south-west': '1.0-2.0'} and side('ath-11586.1') == {'north-east': '<1.0', 'south-west': 'none'}
+    assert not any((*side('ath-11589.1').values(), *side('ath-11596.1').values()))
+
 def test_csv_and_geojson_hold_the_same_data():
     with open(ROOT / 'data/athens.csv', encoding='utf-8-sig', newline='') as f:
         assert list(csv.DictReader(f)) == [{k: '' if v is None else str(v) for k, v in p.items()} for p in ROWS]
