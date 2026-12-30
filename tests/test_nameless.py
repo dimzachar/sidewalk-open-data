@@ -148,5 +148,5 @@ def test_the_text_pages_call_a_street_as_the_card_does(lang):
                 spot, b = of[unquote(id_)]; text = html.unescape(re.sub('<[^>]+>', '', words)); seen[b['how']] += 1
                 where = TEXT[f"nameless.{b['how'] or 'at'}"][lang].replace('{a}', (b['at'] or [''])[0]).replace('{b}', (b['at'] or [''])[-1]).replace('{at}', spot.replace(',', ', '))
                 ends = [''] + ['. ' + TEXT['list.one_end'][lang].replace('{a}', n) for n in b['at'] if len(b['ids']) > 1]
-                assert re.sub(r', \d+$', '', text).lower() in [(where + e).lower() for e in ends] or text.lower() == where.lower(), (town, id_, text, where)
+                assert re.sub(r', \d+$', '', text).lower() in [(where.rstrip('.') + e if e else where).lower() for e in ends] or text.lower() == where.lower(), (town, id_, text, where)
     assert all(seen[h] for h in ('between', 'off', 'near'))
