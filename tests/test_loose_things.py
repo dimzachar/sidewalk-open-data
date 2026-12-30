@@ -3,7 +3,7 @@ import json, os, re
 from collections import defaultdict
 from pathlib import Path
 import pytest
-from conftest import plain
+from conftest import ask_once, many, plain
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 import town_files
@@ -43,7 +43,7 @@ def test_the_letter_about_a_street_asks_to_clear_them_first(visit, part):
     others = sorted({p['street_name'] for p in ROWS if str(p['district']) == part and p['street_name']} - set(on))[:15]
     page = visit(); loader = (ROOT / '_site/features.js').read_text(encoding='utf8') + '\n{const made = Features.panel; Features.panel = o => (window.tools = o, made(o));}'
     page.route('**/features.js', lambda r: r.fulfill(body=loader, content_type='text/javascript')); page.goto('about:blank'); page.goto(f'{page.site}#athens-{part}'); ready(page)
-    letters = page.evaluate(EVERY, [part, [*first.values(), *(next(p['id'] for p in ROWS if p['street_name'] == n and str(p['district']) == part) for n in others)]]); assert set(on) <= set(letters) and not page.problems
+    ask_once(page); letters = many(page, EVERY, [part, [*first.values(), *(next(p['id'] for p in ROWS if p['street_name'] == n and str(p['district']) == part) for n in others)]]); assert set(on) <= set(letters) and not page.problems
     if os.environ.get('SHOW'): Path(f"{os.environ['SHOW']}-{part}.json").write_text(json.dumps(letters, ensure_ascii=False), encoding='utf8')
     for name, both in letters.items():
         for l, said in both.items():

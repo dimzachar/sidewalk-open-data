@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 import build_space as S, room, town_files
 from test_map import ready
+from conftest import many
 
 ROOT = Path(__file__).parent.parent
 TOWNS, _ = S.load(ROOT / 'data', ROOT / '_site')
@@ -15,7 +16,7 @@ def test_every_stretch_is_counted_as_its_picture_shows_it(visit):
     page = ready(visit()); page.add_script_tag(url='picture.js'); seen = Counter()
     same = {'already': {'already'}, 'fits': {'fits 2.05'}, 'smaller': {'fits 1.7', 'already'}, 'unsure': {'unsure'}, 'narrow': {'one', 'level', 'tiny', 'narrow'}}
     for town in TOWNS:
-        shown = page.evaluate("""async town => { const { plan } = await import('./features/proper-sidewalk.js');
+        shown = many(page, """async town => { const { plan } = await import('./features/proper-sidewalk.js');
             return (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => { const p = plan(Picture.facts(s)); return [p.is + (p.is === 'fits' ? ' ' + p.to : ''), p.road?.[0]]; }); }""", town)
         for s, (is_, rest) in zip(stretches(town), shown, strict=True):
             w = room.today(s); assert bool(w) == (is_ != 'unknown'), s['id']

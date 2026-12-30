@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 import town_files
-from conftest import tap
+from conftest import many, tap
 from test_map import english, ready
 from test_share import KINDS, open_street, stretches
 
@@ -28,7 +28,7 @@ def expected(s, side, need):
 def test_who_fits_follows_from_the_widths_of_every_stretch(visit):
     page = ready(visit()); page.add_script_tag(url='picture.js'); said = Counter()
     for town in TOWNS:
-        got = page.evaluate("""async ([town, needs]) => { const { verdict } = await import('./features/to-scale.js');
+        got = many(page, """async ([town, needs]) => { const { verdict } = await import('./features/to-scale.js');
             return (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => { const f = Picture.facts(s); return [f.state, !!f.unsided, needs.map(n => [f.left, f.right].map((w, i) => verdict(w, f.least[i], n)))]; }); }""", [town, list(NEED.values())])
         for s, (state, unsided, found) in zip(stretches(town), got, strict=True):
             if s['on_foot'] or unsided or state == 'planned': continue
