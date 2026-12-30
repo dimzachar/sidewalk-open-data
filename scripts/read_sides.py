@@ -166,8 +166,10 @@ def compare(rgb, classes, A, lines, apart, wide, reach, stored, shifts=(-4, -2, 
 
     Every pair of classes is drawn on all the streets, moved sideways by each of `shifts`, since the picture lies a little off here and there.
     A class in `both`, such as a pedestrian street, always holds for the two sides together. Each street keeps the pair that comes nearest
-    to the real picture. A side counts only when every other class there fits clearly worse: by `margin` of the usual misfit. A street that
-    no pair fits, with `worst` times the usual misfit, stays blank. A side can also have no line at all, and then has no class."""
+    to the real picture. A side counts only when everything else there, no line included, fits clearly worse: by `margin` of the usual misfit.
+    So a single line between the two sides, which fits either of them, counts for neither.
+    A street that no pair fits, with `worst` times the usual misfit, stays blank. A side can also have no line at all, and then has no class.
+    Gives the answers, the usual misfit, and for each street whether it shows a line of a clear class, on whichever side."""
     colours = list(classes.values()); ink = ndimage.binary_dilation(trace_picture.classify(rgb, colours)[1], iterations=2)
     ground = rgb.copy(); ground[ink] = 232; spots = [around(l, A, rgb.shape, reach) for l in lines]
     pairs = [p for p in itertools.product([None, *classes], repeat=2) if any(p) and (p[0] == p[1] or not set(p) & set(both))]
@@ -176,12 +178,12 @@ def compare(rgb, classes, A, lines, apart, wide, reach, stored, shifts=(-4, -2, 
         for shift in shifts:
             off = ((redraw(ground, classes, A, lines, [pair] * len(lines), apart, wide, stored, [shift] * len(lines)).astype(np.float32) - rgb) ** 2).sum(-1)
             misfit[i] = np.minimum(misfit[i], [off[z].mean() for z in spots])
-    usual, out = np.median(misfit.min(0)), []
+    usual, out, shows = np.median(misfit.min(0)), [], []
     for m in misfit.T:
         best = pairs[m.argmin()]
-        clear = lambda s: min(v for p, v in zip(pairs, m) if p[s] not in (best[s], None)) - m.min() >= margin * usual
-        out.append(tuple(best[s] if best[s] and m.min() < worst * usual and clear(s) else None for s in (0, 1)))
-    return out, float(usual)
+        clear = lambda s, *same: best[s] and m.min() < worst * usual and min(v for p, v in zip(pairs, m) if p[s] not in (best[s], *same)) - m.min() >= margin * usual
+        out.append(tuple(best[s] if clear(s) else None for s in (0, 1))); shows.append(bool(clear(0, None) or clear(1, None)))
+    return out, float(usual), shows
 
 def bare(rgb, vivid=45, blur=3):
     """The picture without its coloured lines: every place gets the mean of the grey around it."""

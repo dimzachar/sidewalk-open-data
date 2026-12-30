@@ -85,10 +85,12 @@ UNCLEAR = {
                '1337809698-1': -1, '1337809698-2': -1, '1337809698-3': -1, '1382415614-0': 1, '1385914820-0': BOTH, '1386123887-0': 1, '1427285934-0': -1, '1427285935-0': -1, '1427285935-1': -1,
                '1427285936-0': -1, '1427594036-0': -1, '1427594036-1': -1},
     'chaidari': {'23217414-1': 1, '23217414-2': 1, '32078169-0': 1, '32078245-1': -1, '32078245-3': -1, '32392474-0': 1, '32392577-0': 1, '32392649-1': BOTH, '32392649-2': -1, '44636239-3': 1,
-                 '44636323-0': -1, '44636323-1': -1, '45017476-0': 1, '207787110-8': -1, '212699443-5': 1, '212733764-6': 1, '212733765-0': 1, '302047136-2': 1, '302047136-3': 1, '302047136-5': 1,
+                 '44636323-0': -1, '44636323-1': -1, '45017476-0': 1, '207787110-8': -1, '212699443-5': 1, '212733764-6': 1, '212733765-0': BOTH, '302047136-2': 1, '302047136-3': 1, '302047136-5': 1,
                  '302047136-6': 1, '302047136-7': 1, '302297170-1': -1, '302297170-2': -1, '302301987-0': 1, '302301987-6': -1, '303767216-1': -1, '303767221-1': -1, '345021531-0': -1,
                  '348501787-2': 1, '348753813-5': BOTH, '348753815-1': BOTH, '348753815-2': -1, '349132989-0': -1, '637190807-0': 1, '637190809-0': -1, '663289162-0': -1, '663289162-1': BOTH,
-                 '663289162-6': -1, '698873932-0': -1, '698873932-2': -1, '698873932-7': -1, '967347495-1': BOTH, '1017960524-0': BOTH, '1595912335-2': 1},
+                 '663289162-6': -1, '698873932-0': -1, '698873932-2': -1, '698873932-7': -1, '967347495-1': BOTH, '1017960524-0': BOTH, '1595912335-2': 1, '698873932-5': 1, '698873932-6': 1,
+                 # a single line, nearly as good on the other side of the street
+                 '32078245-6': -1, '207787116-0': -1, '212733764-0': -1, '918226425-0': -1},
     'elefsina': {'15639583-0': 1, '60094660-6': -1, '60094753-9': 1, '588150754-1': 1, '760892307-0': -1, '966519860-9': 1, '1017208035-0': 1, '60095230-1': -1},
     'agioi-anargyroi-kamatero': {'175145839-5': 1, '818305269-0': -1},
     'elliniko-argyroupoli': {'24817264-14': 1, '24817433-2': -1, '28778279-1': -1, '28778281-2': 1, '28778281-3': 1, '399515826-6': BOTH, '439437352-0': 1, '452730276-17': 1, '485510104-2': 1,
@@ -303,7 +305,7 @@ def read(town, t, m, folder):
     if 'fill' in m: rgb = without(rgb, colours, m['fill'])
     inside = [i for i, l in enumerate(lines) if S[i][1]['highway'].removesuffix('_link') in m.get('kinds', map_layer.STREETS) and not outside(read_sides.pixels(np.array(l.coords)[:, :2], A), m, rgb.shape[1::-1])]
     # two colours can stand for one class: settle on the class, and only then drop what is no width
-    first = {n: k for k, n in reversed(list(enumerate(names)))}; found = {}
+    first = {n: k for k, n in reversed(list(enumerate(names)))}; found, no_side = {}, set()
     def one(readings):
         k = read_sides.settle([None if r is None else first[names[r]] for r in readings])
         return None if k is None else names[k]
@@ -318,15 +320,15 @@ def read(town, t, m, folder):
     elif 'gap' in m: found = {i: read_sides.pair(rgb, m['colours'], A, lines[i], m['gap'], m['slack']) for i in inside}
     elif 'apart' in m:
         drawn = [i for i in inside if lines[i].length >= SHORT and read_sides.lined(rgb, colours, A, lines[i])]
-        answers, _ = read_sides.compare(rgb, dict(m['colours']), A, [lines[i] for i in drawn], m['apart'], m['wide'], m['near'], stored, both=(WALKERS,))
-        answers = dict(zip(drawn, answers)); found = {i: dict(zip((1, -1), answers.get(i, (None, None)))) for i in inside}
+        answers, _, shows = read_sides.compare(rgb, dict(m['colours']), A, [lines[i] for i in drawn], m['apart'], m['wide'], m['near'], stored, both=(WALKERS,))
+        no_side = {i for i, s in zip(drawn, shows) if s}; answers = dict(zip(drawn, answers)); found = {i: dict(zip((1, -1), answers.get(i, (None, None)))) for i in inside}
     else:
         for i in inside:
             blocked = lambda ray: any(j != i for j in tree.query(ray, 'intersects'))
             got = read_sides.sides(rgb, colours, A, lines[i], m['window'], m.get('faint'), blocked) if lines[i].length >= m.get('least', 0) else {1: [], -1: []}
             found[i] = {s: one(v) for s, v in got.items()}
     # before the unclear sides are taken out: the streets around them stay on the map as unknown, or a school there would look as if every street beside it was read
-    shown = unary_union([lines[i].buffer(CLOSE) for i in inside if any(found[i].values())])
+    shown = unary_union([lines[i].buffer(CLOSE) for i in inside if any(found[i].values()) or i in no_side])
     for i in inside:
         sides = m.get('unclear', {}).get(f'{S[i][0]}-{S[i][3]}', ())
         found[i] |= dict.fromkeys(sides if isinstance(sides, tuple) else (sides,))
