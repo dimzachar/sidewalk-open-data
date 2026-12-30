@@ -134,3 +134,19 @@ def test_the_text_pages_say_where_a_part_is_that_meets_no_named_street():
     found = [p for path, p in pack_tables.unpack(ROOT / '_site').items() if path.startswith('streets/en/preveza/')]; text = ' '.join(found)
     assert found and re.search(r'>At \d+\.\d+, \d+\.\d+', text) and re.search(r'>Near <span lang="el">', text)
     assert not [p for p in found if re.search(rf"<h1[^>]*>[^<]*{TEXT['list.unnamed']['en']}", p) and re.search(r'>Part \d+<', p)]
+
+@pytest.mark.parametrize('lang', ['en', 'el'])
+def test_the_text_pages_call_a_street_as_the_card_does(lang):
+    """Every part of it, also one that meets another street at a corner, starts with the words of the map. A piece of a street may add the end it is at."""
+    seen = Counter()
+    for town in ('eleousa', 'acharnes', 'chalkida', 'corinth', 'messolonghi'):
+        of = {i: (s, b) for s, b in built(f'unnamed/{town}').items() for i in b['ids']}
+        for path, p in pack_tables.unpack(ROOT / '_site').items():
+            if not path.startswith(f'streets/{lang}/{town}/'): continue
+            for id_, words in re.findall(r'<th scope="row"><a href="/#[^/"]+/([^/"]+)/[^"]*"[^>]*>(.*?)</a>', p):
+                if unquote(id_) not in of: continue
+                spot, b = of[unquote(id_)]; text = html.unescape(re.sub('<[^>]+>', '', words)); seen[b['how']] += 1
+                where = TEXT[f"nameless.{b['how'] or 'at'}"][lang].replace('{a}', (b['at'] or [''])[0]).replace('{b}', (b['at'] or [''])[-1]).replace('{at}', spot.replace(',', ', '))
+                ends = [''] + ['. ' + TEXT['list.one_end'][lang].replace('{a}', n) for n in b['at'] if len(b['ids']) > 1]
+                assert re.sub(r', \d+$', '', text).lower() in [(where + e).lower() for e in ends] or text.lower() == where.lower(), (town, id_, text, where)
+    assert all(seen[h] for h in ('between', 'off', 'near'))
