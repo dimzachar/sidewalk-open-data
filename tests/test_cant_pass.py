@@ -33,6 +33,10 @@ def test_the_page_and_the_worker_have_the_same_least_number():
     least = {re.search(r'\bLEAST = (\d+)', (ROOT / f).read_text(encoding='utf8'))[1] for f in ('site/cant-pass.js', 'worker/cant-pass.ts')}; assert least == {'10'}
     assert all('10' in TEXT['legal.privacy.press.text'][l] for l in ('en', 'el'))
 
+def test_the_page_says_the_most_presses_of_a_day_that_the_worker_counts():
+    most = re.search(r'PRESSES_A_DAY = (\d+)', (ROOT / 'worker/cant-pass.ts').read_text())[1]
+    assert all(re.findall(r'\d+', t) == [most] for t in TEXT['cant-pass.full'].values()) and f'{most} a day for one street' in (ROOT / 'README.md').read_text()
+
 def test_a_press_is_stored_once_and_remembered(visit, site):
     page = ready(visit(390, 844)); find(page, STREET); b = page.locator('#cant-press'); b.click(); page.wait_for_function("document.getElementById('cant-msg').textContent.startsWith('Counted')")
     assert 'from 10 presses' in page.inner_text('#cant-msg') and b.is_disabled() and page.locator('#cant-n').count() == 0       # one press gives no number
@@ -83,7 +87,7 @@ def test_two_streets_with_one_name_have_numbers_of_their_own(visit):
     stretch(page, town, lambda p: p['id'] in off); page.click('#cant-press'); page.wait_for_function("document.getElementById('cant-msg').textContent.startsWith('Counted')")
     assert sent == [{'town': town, 'street': name, 'spot': b}] and page.locator('#cant-n').count() == 0
 
-@pytest.mark.parametrize('status, code, says', [(429, 'minute', 'refused.minute'), (500, None, 'cant-pass.failed'), (409, 'again', 'cant-pass.again')])
+@pytest.mark.parametrize('status, code, says', [(429, 'minute', 'refused.minute'), (500, None, 'cant-pass.failed'), (409, 'again', 'cant-pass.again'), (429, 'full', 'cant-pass.full')])
 def test_a_refusal_is_said_and_can_be_tried_again(visit, status, code, says):
     page = ready(visit()); answers(page, status, {'code': code}); find(page, STREET); page.click('#cant-press'); page.wait_for_function('t => document.getElementById("cant-msg").textContent === t', arg=TEXT[says]['en'])
     assert page.locator('#cant-press').is_enabled() and page.evaluate("localStorage.getItem('cannot_pass')") is None

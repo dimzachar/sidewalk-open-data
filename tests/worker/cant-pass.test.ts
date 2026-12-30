@@ -22,6 +22,9 @@ const street = { town: "athens", street: "Ακαδημίας", spot: "" };
 const already = (count: number) =>
 	env.REPORTS.prepare("INSERT INTO cant_pass VALUES ('athens', 'Ακαδημίας', '', ?, '2026-12-27')").bind(count).run();
 
+const onDay = (count: number, day: string) =>
+	env.REPORTS.prepare(`INSERT INTO cant_pass_days VALUES (date('now', ?), 'athens', 'Ακαδημίας', '', ?)`).bind(day, count).run();
+
 beforeAll(async () => applyD1Migrations(env.REPORTS, inject("reports")));
 beforeEach(async () => {
 	await env.REPORTS.batch(
@@ -110,6 +113,20 @@ it("takes 20 streets a day from one connection", async () => {
 	const [name] = (await names("lamia")).find(([, spots]) => !spots.length) ?? [];
 	expect(await press(address(6), { town: "lamia", street: name, spot: "" })).toMatchObject([409, {}]);
 	expect(await press(address(7), { town: "lamia", street: name, spot: "" })).toMatchObject([201, {}]);
+});
+
+it("counts at most 50 presses a day for one street, and says so to those who come later", async () => {
+	await already(90);
+	await onDay(80, "-1 day"); // another day says nothing about this one
+	await onDay(49, "+0 days");
+	expect(await press(address(40), street)).toMatchObject([201, { n: 91 }]);
+	expect(await press(address(41), street)).toMatchObject([429, { code: "full" }]);
+	expect(await press(address(40), street)).toMatchObject([409, { code: "again" }]);
+	expect(await rows("cant_pass")).toMatchObject([{ count: 91 }]);
+	// a refused press uses up nothing: the connection can press for other streets
+	expect(await rows("cant_pass_seen")).toHaveLength(1);
+	const [name] = (await names("lamia")).find(([, spots]) => !spots.length) ?? [];
+	expect(await press(address(41), { town: "lamia", street: name, spot: "" })).toMatchObject([201, {}]);
 });
 
 it("counts only streets of the map, and tells those with the same name apart", async () => {
