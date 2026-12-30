@@ -2,6 +2,7 @@
 import json, re
 from pathlib import Path
 import pytest
+from conftest import greek_name
 import build_stops as B, town_files
 from pyproj import Transformer
 
@@ -80,12 +81,12 @@ def test_visitors_reach_it_from_the_map_and_a_stop_opens_its_street(visit, local
     page = visit(locale=locale, width=width); lang = locale[:2]
     page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="panel.places"]'); page.click(f'main[lang={lang}] .tabs a[href$="stops"]'); page.wait_for_url('**/stops'); page.wait_for_selector(f'main[lang={lang}] h1')
     assert title in page.locator('main:visible h1').inner_text() and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    page.click('main:visible details[data-town="athens"] > summary'); row = page.locator('main:visible details[data-town="athens"] li a').first; name = row.locator('span').inner_text()
+    page.click('main:visible details[data-town="athens"] > summary'); row = page.locator('main:visible details[data-town="athens"] li a').first; name = greek_name(row.locator('> span'))
     row.click(); page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=name)
     assert page.get_attribute('#town', 'data-town') == 'athens' and page.problems == []
 
 def test_a_stop_leads_to_the_button_for_who_cannot_pass(visit):
     """Every row is about a narrow or missing sidewalk, so the map opens with "I can't pass here" in sight and the letter after it."""
-    links = re.findall(r'<li data-missing="\d"><a href="([^"]+)"><b>[^<]*</b><span>([^<]+)', PAGE); assert links and all(l.endswith('/here') for l, n in links) and not {n for _, n in links} & set(TEXT['stops.street'].values())      # a street without a name says where it is
+    links = re.findall(r'<li data-missing="\d"><a href="([^"]+)"><b>.*?</b><span>(?:<span[^>]*>)?([^<]+)', PAGE); assert links and all(l.endswith('/here') for l, n in links) and not {n for _, n in links} & set(TEXT['stops.street'].values())      # a street without a name says where it is
     page = visit(width=390, height=844); page.goto('about:blank'); page.goto(page.site + next(l for l, n in links if l.endswith('/here'))[2:]); page.locator('#cant.asked #cant-press').wait_for()
     assert page.locator('#cant p').count() == 1 and page.locator('#cant-press').bounding_box()['y'] < 700 and not re.search('here$', page.url) and page.problems == []

@@ -3,6 +3,7 @@ import csv, json, os, re
 from pathlib import Path
 import pytest
 import town_files
+from latin import latin
 from test_ask_town import WORDS
 from test_letters_as_read import asked_first
 from test_map import ready
@@ -51,7 +52,7 @@ def test_every_letter_of_piraeus_says_what_the_plan_measured(letters):
             assert T('left', all=len(found)) in said
             for key, n in (('left_none', sum(v[0] == 0 for v in little.values())), ('left_little', sum(v[0] > 0 for v in little.values()))): assert (f"- {T(key, n=n, w=num(NEED))}\n" in said) == bool(n), (name, key)
             named = [r for r in said.split('\n') if re.search(r'\((σελίδα PDF|PDF page) \d+\)$', r)]; assert len(named) == min(3, len(little)) or len(named) == 2 < len(little)
-            want = {f"- {b}, {TEXT[f'walk.{at}'][l]}: {T('left_total', w=num(lo) if lo == hi else f'{num(lo)}–{num(hi)}')}, {T('left_some', w=num(v)) if v else T('left_nothing')} ({T('left_page', page=page)})": free((b, at), lo) for (b, at), (v, lo, hi, page) in little.items()}
+            want = {f"- {b if l == 'el' else latin(b)}, {TEXT[f'walk.{at}'][l]}: {T('left_total', w=num(lo) if lo == hi else f'{num(lo)}–{num(hi)}')}, {T('left_some', w=num(v)) if v else T('left_nothing')} ({T('left_page', page=page)})": free((b, at), lo) for (b, at), (v, lo, hi, page) in little.items()}
             assert set(named) <= set(want) and sum(want[r] for r in named) == min(len(named), sum(want.values())), name      # first those where the sidewalk itself is wide enough
 
 def test_the_letter_asks_to_free_these_points_before_it_gives_figures(letters):

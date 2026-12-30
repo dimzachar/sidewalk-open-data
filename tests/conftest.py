@@ -57,6 +57,10 @@ def street_of(row):
     name = greek.get_attribute('title'); assert shown == row.page.evaluate('n => latin(n)', name) != name
     return name
 
+def greek_name(element):
+    """The name as the data writes it, of a link or a cell that an English page shows in Latin letters."""
+    spelled = element.locator('span[title]'); return spelled.get_attribute('title') if spelled.count() else element.inner_text()
+
 def tap(page, says=''):
     """Open a street with press(), and give its card with all sources and details open."""
     press(page, says); return details(page)

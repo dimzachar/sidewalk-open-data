@@ -2,6 +2,7 @@
 import json, re
 from pathlib import Path
 import pytest
+from conftest import greek_name
 from shapely.geometry import Point, Polygon
 import build_health, build_school, build_schools as B, near_ramps, town_files
 from test_stops import at, street
@@ -100,6 +101,6 @@ def test_visitors_reach_it_from_the_map_and_open_a_street(visit, locale, lang, w
     page = visit(locale=locale, width=width)
     page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="panel.places"]'); page.wait_for_url('**/schools')
     assert page.inner_text('main:visible h1') == TEXT['schools.heading'][lang] and page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    page.click('main:visible details[data-town="athens"] > summary'); link = page.locator('main:visible details[data-town="athens"] li a').first; name = link.inner_text()
+    page.click('main:visible details[data-town="athens"] > summary'); link = page.locator('main:visible details[data-town="athens"] li a').first; name = greek_name(link)
     link.click(); page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=name)
     assert page.get_attribute('#town', 'data-town') == 'athens' and page.problems == []

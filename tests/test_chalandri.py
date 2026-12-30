@@ -3,6 +3,7 @@ from conftest import choose, find, views, details, stretch
 import csv, json, random, re, sys
 from collections import Counter
 import town_files
+from latin import latin
 from pathlib import Path
 import numpy as np
 import pytest
@@ -176,7 +177,7 @@ def test_the_letter_counts_each_part_once_and_asks_to_free_the_worst(visit, stre
     if not page.evaluate("document.getElementById('street-act').open"): page.click('#street-act > summary')
     page.click('#feature-street-ask-town > summary'); page.wait_for_selector('#ask-body'); text = page.locator('#ask-english').text_content(); assert '{' not in text and 'undefined' not in text and not page.problems
     says = lambda s: (s in text) or pytest.fail(f'{s!r} is not in: {text}')
-    says(worst); says('First, please free the points'); says(f'{sum(x[1] for x in parts.values())} trees and {sum(x[2] for x in parts.values())} power or phone poles')
+    says(latin(worst)); says('First, please free the points'); says(f'{sum(x[1] for x in parts.values())} trees and {sum(x[2] for x in parts.values())} power or phone poles')
     assert text.count('SAP_Xalandriou_P1.pdf') == 1 and len(page.input_value('#ask-body').split()) <= 430
     if len(left) > 1:
         says(f'For {len(left)} parts'); says(f'less than the 0.9 m that a wheelchair needs: {sum(0 < w < .9 for w in left)}'); says(f'fair on {word.count("fair")}'); says(f'({len(parts)})')

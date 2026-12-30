@@ -715,28 +715,28 @@
   "en": "{n} lanes",
   "el": "{n} λωρίδες"},
  "class.primary": {
-  "en": "primary",
+  "en": "main road",
   "el": "πρωτεύουσα οδός"},
  "class.secondary": {
-  "en": "secondary",
+  "en": "secondary road",
   "el": "δευτερεύουσα οδός"},
  "class.tertiary": {
-  "en": "tertiary",
+  "en": "minor through road",
   "el": "τριτεύουσα οδός"},
  "class.residential": {
-  "en": "residential",
+  "en": "residential street",
   "el": "οδός περιοχής κατοικίας"},
  "class.living_street": {
   "en": "living street",
   "el": "οδός ήπιας κυκλοφορίας"},
  "class.unclassified": {
-  "en": "unclassified",
+  "en": "local road, no category",
   "el": "τοπική οδός χωρίς κατηγορία"},
  "class.service": {
-  "en": "service",
+  "en": "service road",
   "el": "οδός εξυπηρέτησης"},
  "class.pedestrian": {
-  "en": "pedestrian",
+  "en": "pedestrian street",
   "el": "πεζόδρομος"},
  "class.steps": {
   "en": "steps",

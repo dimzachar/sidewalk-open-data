@@ -241,7 +241,7 @@
  },
  "sources": {
   "athens": {
-   "title": "Walkable Athens, survey by NTUA for the Municipality of Athens",
+   "title": "Walkable Athens, survey by Athens’ technical university for the municipality",
    "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων",
    "url": "https://walkable.cityofathens.gr/",
    "published": "2024-03"
@@ -283,7 +283,7 @@
     }
    },
    "athens-access": {
-    "title": "Walkable Athens, survey by NTUA for the Municipality of Athens: crossings and ramps",
+    "title": "Walkable Athens, survey by Athens’ technical university for the municipality: crossings and ramps",
     "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων: διαβάσεις και ράμπες",
     "url": "https://walkable.cityofathens.gr/",
     "published": "2024-03",
@@ -293,7 +293,7 @@
     }
    },
    "athens-marks": {
-    "title": "Walkable Athens, survey by NTUA for the Municipality of Athens: obstacles, guide path and condition",
+    "title": "Walkable Athens, survey by Athens’ technical university for the municipality: obstacles, guide path and condition",
     "title_el": "Walkable Athens, αποτύπωση του ΕΜΠ για τον Δήμο Αθηναίων: εμπόδια, όδευση τυφλών και κατάσταση",
     "url": "https://walkable.cityofathens.gr/",
     "published": "2024-03",

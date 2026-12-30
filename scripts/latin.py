@@ -31,6 +31,11 @@ def voiced(name, lang):
     """A name as HTML, marked the same way where it has no element of its own."""
     return f'<span{greek(name, lang)}>{html.escape(name)}</span>' if greek(name, lang) else html.escape(name)
 
+def spelled(name, lang):
+    """A name as HTML for a list: in Latin letters on an English page, with the Greek one as its title, as on the map (spell in site/index.html)."""
+    other = name if lang == 'el' else latin(name)
+    return html.escape(name) if other == name else f'<span title="{html.escape(name)}">{html.escape(other)}</span>'
+
 def slug(name):
     """The name as a part of an address: Πλατεία Αμερικής is plateia-amerikis."""
     return re.sub('[^a-z0-9]+', '-', latin(name).lower()).strip('-')
