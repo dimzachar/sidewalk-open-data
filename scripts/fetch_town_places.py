@@ -9,10 +9,12 @@ school      amenity=school or kindergarten
 health      amenity=hospital, clinic or nursing_home, healthcare=hospital, clinic or centre, and homes and day centres for people who need care.
             Doctors' offices and pharmacies are left out. OpenStreetMap often maps a private practice as a clinic, so a few of those are in it.
             Add the ones of one doctor to PRACTICES in build_health.py: the site then leaves them out, and they stay in the file.
+            BUILDINGS are the hospitals that are mapped only as a building.
             Music, driving and tutoring schools that are mapped as schools go in NO_SCHOOLS in near_ramps.py
 bus_stop    highway=bus_stop or amenity=bus_station
 
-Only places within 150 m of a stretch with a sidewalk width are kept. A town without any, such as one with planned widths only, has no such view. Its schools
+Only places within 150 m of a stretch with a sidewalk width are kept, and health services within 150 m of any street of the town: a hospital is looked for
+by name, also where no width is known. Those further away are in data/hospitals_outside.json (fetch_hospitals.py). A town without any, such as one with planned widths only, has no such view. Its schools
 and health services are then for the search alone (build_places.py), so all its streets count and bus stops are left out.
 A school drawn as an area keeps its outline, because the distance is to its edge.
 Extracts are kept for a day in the temporary folder, so that a run that stops can go on.
@@ -26,6 +28,10 @@ from shapely.geometry import LineString, Point, Polygon
 NEAR, TILE = 150, .0075      # metres; degrees, small enough for OpenStreetMap's limit of 50,000 points in most places
 DATA = os.path.join(os.path.dirname(__file__), '..', 'data')
 CARE = {'nursing_home', 'assisted_living', 'group_home', 'day_care'}
+# Hospitals that OpenStreetMap maps as building=hospital and nothing more. Read on 2026-12-30. Most buildings of that kind are parts of a hospital, so each is named here.
+# Left out because it has closed: the maternity clinic Λητώ in Athens (way/358370606)
+BUILDINGS = {'way/345570119': 'Ιασώ, Maroussi', 'way/169470797': 'Ιασώ Παίδων, Maroussi', 'way/589685224': '404 military hospital, Larissa', 'way/574993719': 'Κυανούς Σταυρός, Thessaloniki',
+             'way/1268132783': 'Κέντρο Υγείας Χανίων'}
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 to_ll = Transformer.from_crs(2100, 4326, always_xy=True).transform
 
@@ -62,8 +68,9 @@ def read(path):
     for what in ('node', 'way', 'relation'):
         for e in root.iter(what):
             tags = {t.get('k'): t.get('v') for t in e.iter('tag')}
-            if not kind(tags): continue
             i = e.get('id')
+            if f'{what}/{i}' in BUILDINGS: tags['healthcare'] = 'hospital'
+            if not kind(tags): continue
             parts = [[node[i]]] if what == 'node' else [way[i]] if what == 'way' else [way[m.get('ref')] for m in e.iter('member') if m.get('type') == 'way' and m.get('role') != 'inner' and m.get('ref') in way]
             if any(parts): found[f'{what}/{i}'] = tags, [p for p in parts if p]
     return found
@@ -76,16 +83,16 @@ def shape_of(parts):
 
 def town_places(town, cache):
     with open(f'{DATA}/{town}.geojson', encoding='utf8') as f: streets = json.load(f)['features']
-    walked = [x for x in streets if judged(x['properties'])]; lines = [x['geometry']['coordinates'] for x in walked or streets]
-    squares = {(int((x + dx) / TILE), int((y + dy) / TILE)) for l in lines for x, y in l for dx in (-.0018, .0018) for dy in (-.0014, .0014)}      # 150 m and a little more
+    walked = [x for x in streets if judged(x['properties'])]; lines, every = ([x['geometry']['coordinates'] for x in l] for l in (walked or streets, streets))
+    squares = {(int((x + dx) / TILE), int((y + dy) / TILE)) for l in every for x, y in l for dx in (-.0018, .0018) for dy in (-.0014, .0014)}      # 150 m and a little more
     with ThreadPoolExecutor(2) as pool: files = [f for got in pool.map(lambda s: extract(cache, f'{s[0]}_{s[1]}', s[0] * TILE, s[1] * TILE, (s[0] + 1) * TILE, (s[1] + 1) * TILE), sorted(squares)) for f in got]
     found = {}
     for f in files: found.update(read(f))
-    near = STRtree([transform(LineString(l), to_m, interleaved=False) for l in lines]); out = []
+    near, near_any = (STRtree([transform(LineString(l), to_m, interleaved=False) for l in some]) for some in (lines, every)); out = []
     for i, (tags, parts) in sorted(found.items()):
         if not walked and kind(tags) == 'bus_stop': continue
         g = shape_of(parts)
-        if g.is_empty or not len(near.query(g, 'dwithin', NEAR)): continue
+        if g.is_empty or not len((near_any if kind(tags) == 'health' else near).query(g, 'dwithin', NEAR)): continue
         p = {'kind': kind(tags), 'name': tags.get('name'), 'osm': i, 'xy': [round(v, 6) for v in to_ll(*g.representative_point().coords[0])]}
         if g.geom_type == 'Polygon': p['outline'] = [[round(v, 5) for v in to_ll(*c)] for c in g.simplify(3).exterior.coords]
         out.append(p)

@@ -60,6 +60,9 @@ const Find = (() => {
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far, letter]) => ({ letter, place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: name.split(', ').map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) })); // several names on the same grounds are one place
+      // the hospitals that no mapped street is near are found too, and the list says where they lie. beside: other towns that may be typed with their name
+      if (by) for (const [name, i, lon, lat, id, far, others, beside] of by.outside || []) spots.push({ outside: true, place: name, kind: 'health', town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
+        beside: beside.map(n => by.places[n][0]), names: [name, ...others].map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) });
       // a street with a second name is in the list once more, under that name and only in the town that uses it
       const second = also.map(([town, name, other]) => [name, names[name].flatMap((v, i, at) => (all[at[i - i % 2]][0] === town ? [v] : [])), other]);
       index = [...Object.entries(names), ...second].map(([name, at, other]) => {
@@ -149,7 +152,7 @@ const Find = (() => {
       const has = ({ w, digits, sounds, ends }, [p, s, number]) => (digits ? number === digits : p.startsWith(w) || ends.has(s) || sounds.some(x => s.startsWith(x)));
       const loose = (o, w) => w.length > 1 && LOOSE[o.kind].some(k => hear(k).startsWith(hear(w))); // also the "σχ." of "5ο δημ. σχ."
       for (const o of spots) {
-        const town = towns[o.town] ||= titles(o.town).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]]);
+        const town = [o.town, ...(o.beside || [])].flatMap(a => (towns[a] ||= titles(a).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]])));
         const fits = o.names.some(name => {
           const own = ways.filter(t => name.some(n => has(t, n)));
           return own.some(t => !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (town.some(n => has(t, n)) || loose(o, t.w))));
@@ -157,7 +160,7 @@ const Find = (() => {
         if (fits) out.push(o);
       }
       const named = new Map(out.map(o => [o, ways.every(t => o.names.flat().some(([p, s]) => p === t.w || t.sounds.includes(s)))]));
-      out.sort((a, b) => (b.town === here) - (a.town === here) || named.get(b) - named.get(a) || b.size - a.size || BY_NUMBER.compare(a.place, b.place));
+      out.sort((a, b) => (b.town === here) - (a.town === here) || named.get(b) - named.get(a) || !!a.outside - !!b.outside || b.size - a.size || BY_NUMBER.compare(a.place, b.place));
       return { places: out.slice(0, PLACES), more: Math.max(0, out.length - PLACES), kind };
     }
     /** The neighbourhoods, squares and villages with every typed word in their name, or in the name of their town. whole ones have no word more than was typed. */
@@ -189,6 +192,9 @@ const Find = (() => {
     const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: Object.keys(absent).map(off) });
     return { load, search, near, around, missing, stock, ready: () => !!index };
   }
+
+  /** A distance in words, such as "770 m" or "2.6 km". */
+  const far = (m, T) => (m < 995 ? T('spot.m', { n: Math.max(10, Math.round(m / 10) * 10) }) : T('spot.km', { n: (m / 1000).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 }) }));
 
   const EARTH = 111320; // metres in a degree of latitude
   /** Metres from a point to a line, both as [lon, lat]. */
@@ -249,5 +255,5 @@ const Find = (() => {
     };
     return () => { if (said) say(...said); };
   }
-  return { names, away, nearest, locator, areaEnd, areaAt };
+  return { names, far, away, nearest, locator, areaEnd, areaAt };
 })();

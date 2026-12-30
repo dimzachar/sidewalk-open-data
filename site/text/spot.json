@@ -13,5 +13,17 @@
   "el": "<b>{name}</b>. Πιο κάτω είναι μόνο ο πιο κοντινός δρόμος, περίπου {n} μ. μακριά. Η είσοδος μπορεί να είναι σε άλλον. Σημείο: OpenStreetMap."},
  "spot.letter": {
   "en": "See all the streets around it, with a letter to the municipality",
-  "el": "Δείτε όλους τους δρόμους γύρω του, με γράμμα προς τον δήμο"}
+  "el": "Δείτε όλους τους δρόμους γύρω του, με γράμμα προς τον δήμο"},
+ "spot.outside": {
+  "en": "Outside the streets on this map. The nearest one is {far} away ({town})",
+  "el": "Έξω από τους δρόμους του χάρτη. Ο πιο κοντινός είναι {far} μακριά ({town})"},
+ "spot.outside_found": {
+  "en": "<b>{name}</b> lies outside the streets on this map, so nothing is known here about the sidewalks around it. The nearest street on the map is about {far} away ({town}). Place: OpenStreetMap.",
+  "el": "<b>{name}</b>. Είναι έξω από τους δρόμους του χάρτη, οπότε εδώ δεν ξέρουμε τίποτα για τα πεζοδρόμια γύρω του. Ο πιο κοντινός δρόμος του χάρτη είναι περίπου {far} μακριά ({town}). Σημείο: OpenStreetMap."},
+ "spot.m": {
+  "en": "{n} m",
+  "el": "{n} μ."},
+ "spot.km": {
+  "en": "{n} km",
+  "el": "{n} χλμ."}
 }
