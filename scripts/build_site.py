@@ -13,7 +13,7 @@ import for_engines
 from address import GOOGLE, SITE
 from shapely.geometry import LineString
 import build_area_pages, build_cant_pass, build_districts, build_hospital, build_legal, build_neighbourhoods, build_notfound, build_places, build_school, build_schools, build_space, build_stop, build_stops, build_to_school, build_worst, side_by_side
-import build_duel, build_duel_areas, build_homes, build_kept, kept_pictures
+import build_duel, build_duel_areas, build_homes, build_kept
 import city_lists, city_streets
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
 if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -223,4 +223,3 @@ import build_ask;build_ask.build(DATA,PAGE,OUT)        # what the MCP server say
 build_news.build(DATA, PAGE, OUT)        # the page and the feeds about what is new, after the pages that it links to
 build_legal.link(OUT, T)        # after all others, because it links the terms and the privacy page from every page that is there
 with open(f'{OUT}/data/v1/index.json',encoding='utf8') as i:for_engines.editions(OUT,town_files.texts(DATA,PAGE),json.load(i),build_legal.operator(DATA))        # last: the Greek edition of each page, for search engines
-kept_pictures.tidy()

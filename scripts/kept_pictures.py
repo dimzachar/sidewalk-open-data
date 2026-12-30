@@ -20,12 +20,12 @@ def drawing():
 def save(file, make, *of):
     """Write a picture to a file: the one kept, or what make() draws. of: everything that make() uses, as plain values."""
     name = hashlib.sha256(repr((drawing(), of)).encode()).hexdigest(); kept = KEPT / f'{name}.png'
-    if kept.exists(): os.utime(kept); shutil.copyfile(kept, file); return
+    try: os.utime(kept); shutil.copyfile(kept, file); return
+    except FileNotFoundError: pass      # not kept, or tidy() has just thrown it away
     KEPT.mkdir(exist_ok=True); make().save(file)
     part = KEPT / f'{name}.{os.getpid()}'; shutil.copyfile(file, part); part.replace(kept)      # never half a picture under its name
 
 def tidy():
-    """At the end of the build, when every picture that it uses has the time of today."""
     if KEPT.exists():
         for f in KEPT.iterdir():
             try:
