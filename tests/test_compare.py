@@ -77,6 +77,7 @@ def test_a_quote_gives_the_year_of_each_survey_and_not_only_the_day_of_the_compa
     for quote in quotes:
         for share in re.findall(r'\d+%[^,.]*', quote): assert re.fullmatch(r'\d+% \((20\d\d|year not stated|χωρίς αναφορά έτους)\)', share), quote
     assert f"92% ({FILES['rafina']['map']['surveyed']})" in quotes[0]
+    assert 'the year of the survey or its plan' in page      # the plan of Acharnes, for one, is of January 2022 and does not say when its streets were surveyed
 
 def test_a_town_says_which_area_it_covers_in_known_words():
     for n, t in FILES.items():
