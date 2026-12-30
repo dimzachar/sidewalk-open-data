@@ -70,6 +70,7 @@ def write_towns():
         if W:=build_promised.build(DATA,PAGE,town):save(t['file']+'-promised.json',W)      # the sidewalks that a plan promised, for the list of those that were not built
         if W:=build_proposed.build(DATA,PAGE,town):save(t['file']+'-proposed.json',W)      # the works that a plan proposes, as its own maps draw them
         if os.path.exists(at:=f'{DATA}/checks/{town}.json'):save(t['file']+'-check.json',read_athens_check.page(at,f'{DATA}/checks/{town}.csv'))      # what a draft of the city's own plan notes of its sidewalks
+        if os.path.exists(at:=f'{DATA}/works/{town}.json'):shutil.copyfile(at,f"{OUT}/{t['file']}-works.json")      # the sidewalks and ramps that a plan's tables propose
         if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
     search.save(OUT,DATA)
