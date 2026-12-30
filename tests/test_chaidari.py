@@ -33,7 +33,7 @@ def test_the_plan_gives_its_own_sidewalk_classes_and_no_other_width():
     assert {p[k] for p in ROWS for k in WALKS} == {None, 'none', '<1.0', '1.0-1.5', '1.6-2.0', '>2.0'}
     assert all(p['clear_passage_m'] is None for p in ROWS)
     source = TOWN['sources'][TOWN['map']['source']]
-    assert source['url'].startswith('https://www.haidari.gr/') and 'PDF page 21' in source['title']
+    assert source['url'].startswith('https://www.haidari.gr/') and 'PDF pages 21 and 22' in source['title']
 
 def test_what_could_not_be_read_is_unknown():
     for p in ROWS:

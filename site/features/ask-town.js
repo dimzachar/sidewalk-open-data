@@ -265,31 +265,32 @@ function rampLines(l, found, town, cut) {
   }
   return [t('ask-town.ramps', { year }), ...listed([['ask-town.ramps_none', none, all], ['ask-town.ramps_one', one, all], ['ask-town.ramps_poor', poor, built]]), ''];
 }
-/** What a source with "state" says about the sidewalks beside their widths: the parts where one is not good, vehicles stood illegally, proper ramps or a guide path are missing, or obstacles stand, the worst first. */
+const WORST_OF = ['both_not_good', 'both_very_low', 'very_low', 'paving_poor']; // the lowest step of each plan (../fit.js)
+/** What a source with "state" says about the sidewalks beside their widths: the parts where one is not good, vehicles stood illegally, proper ramps or a guide path are missing, or obstacles stand, the worst first. Of two parts with a low quality, the lower one comes first. */
 function noted(p, rows, app) {
   if (!TOWNS[p.settlement].state) return null;
   const bad = c => c && c !== 'good', all = whole(p, rows, app, s => s.id).parts.filter(o => !o.foot).map(o => {
-    const s = o.on[0].p, sides = ['narrower', 'wider', ...SIDES].map(d => ({ d, at: s[`${d}_side_is`], c: s[`survey_sidewalk_${d}_condition`], trees: s[`survey_trees_${d}`] || 0, parked: s[`survey_illegal_parking_${d}`] || 0, ...Fit.extras(s, d), lacks: Fit.lacks(s, d) })).filter(x => x.c || x.trees || x.parked || x.ramps || x.path || x.obstacles);
-    return { o, sides, rank: sides.filter(x => ['poor', 'worn'].includes(x.c) || ['many', 'over_7'].includes(x.obstacles)).length * o.m, parked: sides.reduce((n, x) => n + x.parked, 0), bad: sides.filter(x => bad(x.c)).length * o.m, lack: sides.filter(x => x.lacks).length * o.m };
+    const s = o.on[0].p, sides = ['narrower', 'wider', ...SIDES].map(d => ({ d, at: s[`${d}_side_is`], c: s[`survey_sidewalk_${d}_condition`], trees: s[`survey_trees_${d}`] || 0, parked: s[`survey_illegal_parking_${d}`] || 0, ...Fit.extras(s, d), lacks: Fit.lacks(s, d) })).filter(x => x.c || x.trees || x.parked || x.ramps || x.path || x.obstacles || x.quality);
+    return { o, sides, rank: sides.filter(x => ['poor', 'worn'].includes(x.c) || ['many', 'over_7'].includes(x.obstacles) || WORST_OF.includes(x.quality)).length * o.m, next: sides.filter(x => ['both_low', 'low'].includes(x.quality)).length * o.m, parked: sides.reduce((n, x) => n + x.parked, 0), bad: sides.filter(x => bad(x.c)).length * o.m, lack: sides.filter(x => x.lacks).length * o.m };
   });
-  const worst = all.filter(x => x.bad || x.parked || x.lack).sort((a, b) => b.rank - a.rank || b.parked - a.parked || b.bad - a.bad || b.lack - a.lack); if (!worst.length) return null;
+  const worst = all.filter(x => x.bad || x.parked || x.lack).sort((a, b) => b.rank - a.rank || b.next - a.next || b.parked - a.parked || b.bad - a.bad || b.lack - a.lack); if (!worst.length) return null;
   const sides = all.flatMap(x => x.sides.map(s => ({ ...s, m: x.o.m }))), sum = (f, on = sides) => Math.round(on.reduce((n, s) => n + f(s), 0));
   return { worst: worst.slice(0, WORST), all: worst.length, bad: worst.some(x => x.bad), metres: ['poor', 'worn', 'fair', 'good_obstacles'].map(c => [c, sum(s => s.m, sides.filter(s => s.c === c))]).filter(x => x[1]), parked: sum(s => s.parked), trees: sum(s => s.trees),
-    lacking: [['ramps', 'none'], ['ramps', 'not_to_standard'], ['path', 'none'], ...['many', 'some', 'over_7', 'up_to_4', 'under_1.5'].map(k => ['obstacles', k])].map(([k, v]) => [k, v, sum(s => s.m, sides.filter(s => s[k] === v))]).filter(x => x[2]) };
+    lacking: [['ramps', 'none'], ['ramps', 'not_to_standard'], ['path', 'none'], ...['many', 'some', 'over_7', 'up_to_4', 'under_1.5'].map(k => ['obstacles', k]), ...Fit.POOR.map(k => ['quality', k])].map(([k, v]) => [k, v, sum(s => s.m, sides.filter(s => s[k] === v))]).filter(x => x[2]) };
 }
 /** The same as lines of the text, or none. */
 function state(l, found, town) {
   if (!found) return [];
   const { t } = words(l), unit = l === 'el' ? 'μ.' : 'm', kind = TOWNS[town].state, counted = kind === 'counted', { worst, all, bad, metres, parked, trees, lacking } = found;
-  const said = x => [x.c && t(`condition.${x.c}`), x.trees && t('state.trees', { n: x.trees }), x.parked && t('state.parked', { n: x.parked }), x.ramps && t(`state.ramps_${x.ramps}`), x.path && t(`state.path_${x.path}`), x.obstacles && t(`state.obstacles_${x.obstacles}`)].filter(Boolean).join(', ');
+  const said = x => [x.c && t(`condition.${x.c}`), x.trees && t('state.trees', { n: x.trees }), x.parked && t('state.parked', { n: x.parked }), x.ramps && t(`state.ramps_${x.ramps}`), x.path && t(`state.path_${x.path}`), x.obstacles && t(`state.obstacles_${x.obstacles}`), x.quality && t(`state.quality_${x.quality}`)].filter(Boolean).join(', ');
   return [
-    t({ counted: 'ask-town.state_counted', rated: 'ask-town.state_rated', surveyed: 'ask-town.state_surveyed', obstacles: 'ask-town.state_obstacles' }[kind]),
+    t({ counted: 'ask-town.state_counted', rated: 'ask-town.state_rated', surveyed: 'ask-town.state_surveyed', obstacles: 'ask-town.state_obstacles', quality: `ask-town.state_quality.${town}` }[kind]),
     ...metres.map(([c, n]) => `- ${t(`condition.${c}`)}: ${figure(n, l)} ${unit}`), ...lacking.map(([k, v, n]) => `- ${t(`state.${k}_${v}`)}: ${figure(n, l)} ${unit}`), ...(parked ? [`- ${t('ask-town.state_parked', { n: parked })}`] : []), ...(trees ? [`- ${t('state.trees', { n: trees })}`] : []), '',
-    t(all <= WORST ? 'ask-town.parts' : kind === 'surveyed' ? 'ask-town.state_worst_surveyed' : kind === 'obstacles' ? 'ask-town.state_worst_obstacles' : !bad ? 'ask-town.state_worst_parked' : counted ? 'ask-town.state_worst' : 'ask-town.state_worst_rated'),
-    ...worst.map(({ o, sides }) => `- ${place(l, o)} (${figure(Math.round(o.m), l)} ${unit}): ${sides.length > 1 && sides.every(x => x.c === sides[0].c && x.ramps === sides[0].ramps && x.path === sides[0].path && x.obstacles === sides[0].obstacles && !x.trees && !x.parked) ? `${t('ask-town.both')}: ${said(sides[0])}` : sides.map(x => `${x.at ? t(`walk.${x.at}`) : t(x.d === 'wider' ? 'ask-town.wider' : 'ask-town.narrower')}: ${said(x)}`).join('. ')}`), '',
+    t(all <= WORST ? 'ask-town.parts' : kind === 'surveyed' ? 'ask-town.state_worst_surveyed' : kind === 'obstacles' ? 'ask-town.state_worst_obstacles' : kind === 'quality' ? 'ask-town.state_worst_rated' : !bad ? 'ask-town.state_worst_parked' : counted ? 'ask-town.state_worst' : 'ask-town.state_worst_rated'),
+    ...worst.map(({ o, sides }) => `- ${place(l, o)} (${figure(Math.round(o.m), l)} ${unit}): ${sides.length > 1 && sides.every(x => x.c === sides[0].c && x.ramps === sides[0].ramps && x.path === sides[0].path && x.obstacles === sides[0].obstacles && x.quality === sides[0].quality && !x.trees && !x.parked) ? `${t('ask-town.both')}: ${said(sides[0])}` : sides.map(x => `${x.at ? t(`walk.${x.at}`) : t(x.d === 'wider' ? 'ask-town.wider' : 'ask-town.narrower')}: ${said(x)}`).join('. ')}`), '',
   ];
 }
-/** Whether a source with "state" found something to ask about ramps, the guide path or obstacles. */
+/** Whether a source with "state" found something to ask about ramps, the guide path, obstacles or the condition. */
 const lacking = (found, k) => !!found?.lacking.some(x => x[0] === k);
 /** The middle of a stretch, as an engineer types it in any map. */
 const point = p => { const [x, y] = p.xy[p.xy.length >> 1], [a, b] = p.xy.length > 2 ? [x, y] : [0, 1].map(i => (p.xy[0][i] + p.xy[1][i]) / 2); return `${b.toFixed(5)}, ${a.toFixed(5)}`; };
@@ -342,7 +343,7 @@ function letter(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, 
 function doubt(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, slopes, paths, spots, stood, told, sources, planned, url, pressed, own, access }) {
   const { t } = words(l), town = t('area.' + p.settlement), street = p.street_name || p.block.street(l), sum = all => Math.round(all.reduce((s, o) => s + o.m, 0)), walked = parts.filter(o => !o.foot);
   const hinder = obstacles(l, hinders, p.settlement, sources, false, cut, rated), poor = hinders.some(x => x.metres.poor), exactly = exact(l, spots, p.settlement, cut), s = sources[TOWNS[p.settlement].source], more = state(l, told, p.settlement), path = guides(l, paths, p.settlement, sources, hinder.length > 0, cut), ramp = rampLines(l, slopes, p.settlement, cut), source = () => t('ask-town.marked_source', { source: `${s[l === 'el' ? 'title_el' : 'title']}, ${s.url}` });
-  const slope = ramp.length > 0 || lacking(told, 'ramps'), way = path.length > 0 || lacking(told, 'path'), worse = !!told && (told.bad || told.parked > 0 || lacking(told, 'obstacles'));
+  const slope = ramp.length > 0 || lacking(told, 'ramps'), way = path.length > 0 || lacking(told, 'path'), worse = !!told && (told.bad || told.parked > 0 || lacking(told, 'obstacles') || lacking(told, 'quality'));
   const free = movables(l, loose, p.settlement, cut), metres = w => figure(w, l, 1);
   const body = [
     t('ask-town.hello'), '',

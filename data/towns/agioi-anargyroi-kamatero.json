@@ -35,6 +35,7 @@
   "tools": [],
   "about": "agioi-anargyroi-kamatero",
   "source": "agioi-anargyroi-kamatero",
+  "state": "quality",
   "download": "agioi-anargyroi-kamatero"
  },
  "text": {
@@ -51,8 +52,8 @@
    "el": "Τα πλάτη προέρχονται από δύο χάρτες του ΣΒΑΚ του δήμου, σε αρχείο του Νοεμβρίου 2022. Τα πλάτη οδοστρώματος καλύπτουν τους κεντρικούς δρόμους. Τα πλάτη πεζοδρομίων καλύπτουν μόνο λίγους επιλεγμένους δρόμους. Όλα δίνονται σε κατηγορίες. Οι χάρτες είναι εικόνες, γι’ αυτό μερικοί δρόμοι δεν μπόρεσαν να διαβαστούν και είναι άγνωστοι."
   },
   "from.agioi-anargyroi-kamatero": {
-   "en": "<b><a href=\"https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf\">Mobility plan, Municipality of Agioi Anargyroi-Kamatero</a>, stage 2.</b> The map on PDF page 29 shows the road width class of the main streets, and the map on page 31 the sidewalk width class on each side of chosen streets. The site says “all rights reserved” and names no licence.",
-   "el": "<b><a href=\"https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf\">ΣΒΑΚ, Δήμος Αγίων Αναργύρων-Καματερού</a>, στάδιο 2.</b> Ο χάρτης στη σελίδα 29 του PDF δείχνει την κατηγορία πλάτους οδοστρώματος των κεντρικών δρόμων, και ο χάρτης στη σελίδα 31 την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά επιλεγμένων δρόμων. Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια."
+   "en": "<b><a href=\"https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf\">Mobility plan, Municipality of Agioi Anargyroi-Kamatero</a>, stage 2.</b> The map on PDF page 29 shows the road width class of the main streets, and the map on page 31 the sidewalk width class on each side of chosen streets. The map on page 33 rates the quality of those sidewalks. The site says “all rights reserved” and names no licence.",
+   "el": "<b><a href=\"https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf\">ΣΒΑΚ, Δήμος Αγίων Αναργύρων-Καματερού</a>, στάδιο 2.</b> Ο χάρτης στη σελίδα 29 του PDF δείχνει την κατηγορία πλάτους οδοστρώματος των κεντρικών δρόμων, και ο χάρτης στη σελίδα 31 την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά επιλεγμένων δρόμων. Ο χάρτης στη σελίδα 33 βαθμολογεί την ποιότητα αυτών των πεζοδρομίων. Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια."
   },
   "read.agioi-anargyroi-kamatero_part": {
    "en": "<b>Only chosen streets were measured.</b> Sidewalks were measured on a few of them, mainly around the centre of Kamatero and on main roads. All other sidewalks are unknown.",
@@ -66,13 +67,21 @@
    "en": "<b>The widths were read from a picture</b> by a program that compares colours. On test maps drawn the same way, where the answer was known, more than 97% of the readings were right. What could not be read is unknown.",
    "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα</b> από πρόγραμμα που συγκρίνει χρώματα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, πάνω από το 97% των αναγνώσεων ήταν σωστό. Ό,τι δεν μπόρεσε να διαβαστεί είναι άγνωστο."
   },
+  "read.agioi-anargyroi-kamatero_quality": {
+   "en": "<b>Where the card speaks of quality, the plan rates the whole sidewalk between two streets in five steps, from very low to excellent</b> (map 8, PDF page 33). It counts obstacles and serious damage to the slabs together, and does not say which of them it found, or on which day. A sidewalk of good quality can still have something in the way.",
+   "el": "<b>Όπου η καρτέλα μιλά για ποιότητα, το σχέδιο βαθμολογεί όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους σε πέντε βαθμίδες, από πολύ χαμηλή έως εξαιρετική</b> (χάρτης 8, σελίδα 33 του PDF). Μετρά μαζί τα εμπόδια και τις σημαντικές φθορές στις πλάκες, και δεν λέει ποιο βρήκε ή ποια ημέρα. Και ένα πεζοδρόμιο καλής ποιότητας μπορεί να έχει κάτι που εμποδίζει."
+  },
+  "ask-town.state_quality.agioi-anargyroi-kamatero": {
+   "en": "The plan that gives the widths also rates the quality of these sidewalks. It rates obstacles and serious damage to the slabs together, without saying which of the two it found. For the whole street, counting each side by itself:",
+   "el": "Το σχέδιο που δίνει τα πλάτη βαθμολογεί και την ποιότητα αυτών των πεζοδρομίων. Βαθμολογεί μαζί τα εμπόδια και τις σημαντικές φθορές στις πλάκες, χωρίς να λέει ποιο από τα δύο βρήκε. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"
+  },
   "read.agioi-anargyroi-kamatero_missing": {
    "en": "<b>Unknown for Agioi Anargyroi-Kamatero:</b> the city plan, crossings and ramps, and walking routes.",
    "el": "<b>Άγνωστα για τους Αγίους Αναργύρους-Καματερό:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
   },
   "take.credits.agioi-anargyroi-kamatero": {
-   "en": "Widths: Municipality of Agioi Anargyroi-Kamatero, mobility plan, stage 2, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Αγίων Αναργύρων-Καματερού, ΣΒΑΚ, στάδιο 2, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths and condition: Municipality of Agioi Anargyroi-Kamatero, mobility plan, stage 2, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη και κατάσταση: Δήμος Αγίων Αναργύρων-Καματερού, ΣΒΑΚ, στάδιο 2, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
@@ -85,13 +94,14 @@
    "read.agioi-anargyroi-kamatero_part",
    "read.agioi-anargyroi-kamatero_island",
    "read.agioi-anargyroi-kamatero_picture",
+   "read.agioi-anargyroi-kamatero_quality",
    "read.agioi-anargyroi-kamatero_missing"
   ]
  },
  "sources": {
   "agioi-anargyroi-kamatero": {
-   "title": "Mobility plan of the Municipality of Agioi Anargyroi-Kamatero, stage 2, maps 6 and 7 (PDF pages 29 and 31)",
-   "title_el": "ΣΒΑΚ Δήμου Αγίων Αναργύρων-Καματερού, στάδιο 2, χάρτες 6 και 7 (σελίδες 29 και 31 του PDF)",
+   "title": "Mobility plan of the Municipality of Agioi Anargyroi-Kamatero, stage 2, maps 6, 7 and 8 (PDF pages 29, 31 and 33)",
+   "title_el": "ΣΒΑΚ Δήμου Αγίων Αναργύρων-Καματερού, στάδιο 2, χάρτες 6, 7 και 8 (σελίδες 29, 31 και 33 του PDF)",
    "url": "https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf",
    "published": "2022-11"
   }
@@ -119,6 +129,9 @@
     "lines",
     "names"
    ],
+   "marks_left_out": {
+    "condition": "Cleared for the street cards and the letters only."
+   },
    "in_combined_file": true,
    "sources": {
     "survey": "agioi-anargyroi-kamatero-survey"

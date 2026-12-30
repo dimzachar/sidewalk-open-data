@@ -1,5 +1,5 @@
 """What every town read from a picture must hold. Used by the tests of those towns."""
-import csv, json
+import csv, json, re
 from collections import Counter
 from pathlib import Path
 import town_files
@@ -48,7 +48,7 @@ class Town:
         assert not [f['properties']['id'] for f in self.features if f['properties']['best_evidence'] != 'unknown' for x, y in f['geometry']['coordinates'] if not (west < x < east and south < y < north)]
 
     def check_source(self, name, site, page):
-        s = self.file['sources'][name]; assert s['url'].startswith(site) and f'PDF page {page}' in s['title'].replace('pages 29 and', 'page')
+        s = self.file['sources'][name]; assert s['url'].startswith(site) and re.search(rf'PDF pages? (\d+, |\d+ and )*{page}\b', s['title'])
 
     def visit(self, visit, percent):
         page = ready(visit()); choose(page, self.name); page.wait_for_function(f"document.getElementById('town').dataset.town == '{self.name}' && !document.getElementById('msg').dataset.t"); ready(page)

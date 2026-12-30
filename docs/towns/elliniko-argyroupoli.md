@@ -9,6 +9,14 @@
 - On test maps with made-up classes, 99.9% of the readings were right. Those maps are cleaner than the real one, so take that as a best case.
 - Streets shorter than 12 m are left blank, because a junction covers most of them. The inset at the bottom left of the map is not read.
 
+## Condition of the paving
+
+`python scripts/read_quality.py <cache_dir> data elliniko-argyroupoli` reads the map on PDF page 43. `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` are `paving_good` (3.7 km of street sides), `paving_fair` (13.4 km) or `paving_poor` (13.6 km). The plan says that 13% are good. Here it is 12% of the length read. It is on the card of a street and in the letter about it only (`"state": "quality"`): no list, report, question, grade or shared table reads it.
+
+- **Compared by eye**, 30 December 2026: every stretch with a word was looked at beside the plan. None of 448 had the colour of another street.
+- It rates the paving and not obstacles, so it changes nothing in "Wheelchair, pram". The plan counts obstacles for the whole town only.
+- A side whose width is unknown, or that has no sidewalk, has no word.
+
 ## Terms
 
-Widths: Municipality of Elliniko-Argyroupoli, accessibility plan. The site says "all rights reserved" and names no licence. Only the width classes are taken from the plan. Changed here: read from a map and joined to OpenStreetMap streets. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
+Widths: Municipality of Elliniko-Argyroupoli, accessibility plan. The site says "all rights reserved" and names no licence. Only the width classes and the rating of the paving are taken from the plan. Changed here: read from a map and joined to OpenStreetMap streets. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.

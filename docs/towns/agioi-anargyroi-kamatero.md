@@ -16,6 +16,14 @@
 - The sidewalk classes are those of the legend: `none`, `<1.0` (printed "0.1-1.0"), `1.0-1.5`, `1.6-2.0` and `>2.0`. The text of the plan speaks of a class of 1.5 to 2.1 m instead.
 - Only streets inside the municipality's boundary are read, because the ground of the map has the same colours outside it.
 
+## Quality of the sidewalks
+
+`python scripts/read_quality.py <cache_dir> data agioi-anargyroi-kamatero` reads map 8 (PDF page 33). `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` have the five steps of the plan, which rates obstacles and serious damage to the slabs together: `both_very_low` (1.1 km of street sides), `both_low` (3.2 km), `both_medium` (1.5 km), `both_high` (1.4 km, "good" in the plan) and `both_excellent` (0.1 km). It is on the card of a street and in the letter about it only (`"state": "quality"`): no list, report, question, grade or shared table reads it.
+
+- The plan's own lengths are 3.96, 4.75, 3.19, 3.14 and 0.62 km. Here a side has a word only where its width is known, on less than half of that length.
+- **Compared by eye**, 30 December 2026: every stretch with a word was looked at beside the plan. Seven of 126 stretches had a side that shows two colours or that of another street, and those sides were taken out, in `WRONG` in `scripts/read_quality.py`.
+- The two lowest steps count as something in the way of a wheelchair (`worn()` in `site/fit.js`), because obstacles are part of the rating.
+
 ## Terms
 
-Widths: Municipality of Agioi Anargyroi-Kamatero, mobility plan, stage 2. The site says "all rights reserved" and names no licence. Only the width classes are taken from the plan. Changed here: read from a map and joined to OpenStreetMap streets. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
+Widths: Municipality of Agioi Anargyroi-Kamatero, mobility plan, stage 2. The site says "all rights reserved" and names no licence. Only the width classes and the rating of the quality are taken from the plan. Changed here: read from a map and joined to OpenStreetMap streets. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.

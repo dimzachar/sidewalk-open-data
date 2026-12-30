@@ -1,292 +1,292 @@
-﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,survey_pedestrian_street,clear_passage_m,osm_last_edit,best_evidence,confidence
-cha-23217414-0,chaidari,23217414,Ηλία Βενέζη,residential,29.6,north,south,2023-01,,<1.0,,,2021-07-30,survey,medium
-cha-23217414-1,chaidari,23217414,Ηλία Βενέζη,residential,46.0,north,south,2023-01,,<1.0,,,2021-07-30,survey,medium
-cha-23217414-2,chaidari,23217414,Ηλία Βενέζη,residential,46.0,north,south,2023-01,,<1.0,,,2021-07-30,survey,medium
-cha-23217414-5,chaidari,23217414,Ηλία Βενέζη,residential,43.3,north,south,2023-01,,1.6-2.0,,,2021-07-30,survey,medium
-cha-23217414-6,chaidari,23217414,Ηλία Βενέζη,residential,34.1,north,south,2023-01,,1.0-1.5,,,2021-07-30,survey,medium
-cha-23217414-7,chaidari,23217414,Ηλία Βενέζη,residential,46.6,north,south,2023-01,,1.0-1.5,,,2021-07-30,survey,medium
-cha-23217414-8,chaidari,23217414,Ηλία Βενέζη,residential,46.6,north,south,2023-01,1.0-1.5,1.0-1.5,,,2021-07-30,survey,medium
-cha-32078129-0,chaidari,32078129,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,37.8,west,east,2023-01,,1.6-2.0,,,2026-12-21,survey,medium
-cha-32078129-1,chaidari,32078129,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,37.8,west,east,2023-01,1.6-2.0,1.6-2.0,,,2026-12-21,survey,medium
-cha-32078129-2,chaidari,32078129,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,34.6,west,east,2023-01,1.6-2.0,1.6-2.0,,,2026-12-21,survey,medium
-cha-32078129-3,chaidari,32078129,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,34.6,west,east,2023-01,1.6-2.0,1.6-2.0,,,2026-12-21,survey,medium
-cha-32078169-0,chaidari,32078169,Ηρώων Πολυτεχνείου,residential,34.4,west,east,,,,,,2025-01-15,unknown,
-cha-32078169-1,chaidari,32078169,Ηρώων Πολυτεχνείου,residential,49.7,west,east,,,,,,2025-01-15,unknown,
-cha-32078169-2,chaidari,32078169,Ηρώων Πολυτεχνείου,residential,49.7,west,east,,,,,,2025-01-15,unknown,
-cha-32078245-1,chaidari,32078245,Σατωβριάνδου,residential,31.5,west,east,,,,,,2021-07-29,unknown,
-cha-32078245-2,chaidari,32078245,Σατωβριάνδου,residential,54.9,west,east,,,,,,2021-07-29,unknown,
-cha-32078245-3,chaidari,32078245,Σατωβριάνδου,residential,53.4,west,east,,,,,,2021-07-29,unknown,
-cha-32078245-4,chaidari,32078245,Σατωβριάνδου,residential,47.1,north-west,south-east,2023-01,1.6-2.0,1.6-2.0,,,2021-07-29,survey,medium
-cha-32078245-5,chaidari,32078245,Σατωβριάνδου,residential,51.9,west,east,,,,,,2021-07-29,unknown,
-cha-32078245-6,chaidari,32078245,Σατωβριάνδου,residential,49.9,north-west,south-east,,,,,,2021-07-29,unknown,
-cha-32078245-7,chaidari,32078245,Σατωβριάνδου,residential,49.9,north-west,south-east,,,,,,2021-07-29,unknown,
-cha-32078245-8,chaidari,32078245,Σατωβριάνδου,residential,49.9,north-west,south-east,,,,,,2021-07-29,unknown,
-cha-32392474-0,chaidari,32392474,Κύπρου,tertiary,29.6,north-west,south-east,,,,,,2021-04-21,unknown,
-cha-32392506-0,chaidari,32392506,Σπάρτης,residential,21.7,north-west,south-east,,,,,,2021-04-21,unknown,
-cha-32392506-1,chaidari,32392506,Σπάρτης,residential,29.7,north-west,south-east,,,,,,2021-04-21,unknown,
-cha-32392577-0,chaidari,32392577,Αγίας Μαρίνας,residential,43.1,north-west,south-east,2023-01,,<1.0,,,2021-07-30,survey,medium
-cha-32392577-1,chaidari,32392577,Αγίας Μαρίνας,residential,43.1,north-west,south-east,2023-01,,<1.0,,,2021-07-30,survey,medium
-cha-32392577-2,chaidari,32392577,Αγίας Μαρίνας,residential,43.1,west,east,2023-01,<1.0,<1.0,,,2021-07-30,survey,medium
-cha-32392618-0,chaidari,32392618,Παύλου Μελά,residential,15.3,south,north,,,,,,2021-07-30,unknown,
-cha-32392618-1,chaidari,32392618,Παύλου Μελά,residential,43.7,south,north,2023-01,none,1.0-1.5,,,2021-07-30,survey,medium
-cha-32392618-2,chaidari,32392618,Παύλου Μελά,residential,43.7,south,north,2023-01,,1.0-1.5,,,2021-07-30,survey,medium
-cha-32392618-3,chaidari,32392618,Παύλου Μελά,residential,43.7,south,north,,,,,,2021-07-30,unknown,
-cha-32392618-4,chaidari,32392618,Παύλου Μελά,residential,55.6,south,north,2023-01,,<1.0,,,2021-07-30,survey,medium
-cha-32392618-5,chaidari,32392618,Παύλου Μελά,residential,55.6,south,north,2023-01,,<1.0,,,2021-07-30,survey,medium
-cha-32392618-6,chaidari,32392618,Παύλου Μελά,residential,47.2,south,north,2023-01,,<1.0,,,2021-07-30,survey,medium
-cha-32392618-7,chaidari,32392618,Παύλου Μελά,residential,47.2,south,north,2023-01,<1.0,<1.0,,,2021-07-30,survey,medium
-cha-32392649-0,chaidari,32392649,Περραιβού,tertiary,42.5,south,north,,,,,,2021-04-21,unknown,
-cha-32392649-1,chaidari,32392649,Περραιβού,tertiary,42.5,south,north,,,,,,2021-04-21,unknown,
-cha-32392649-2,chaidari,32392649,Περραιβού,tertiary,42.5,south,north,2023-01,<1.0,,,,2021-04-21,survey,medium
-cha-32392712-0,chaidari,32392712,Συνταγματάρχου Δαβάκη,residential,17.5,south,north,,,,,,2022-01-03,unknown,
-cha-32392732-0,chaidari,32392732,Δωδεκανήσου,residential,51.6,east,west,,,,,,2026-12-21,unknown,
-cha-32392732-1,chaidari,32392732,Δωδεκανήσου,residential,51.6,east,west,,,,,,2026-12-21,unknown,
-cha-32392732-2,chaidari,32392732,Δωδεκανήσου,residential,34.1,east,west,,,,,,2026-12-21,unknown,
-cha-32392732-3,chaidari,32392732,Δωδεκανήσου,residential,34.1,east,west,,,,,,2026-12-21,unknown,
-cha-32392732-4,chaidari,32392732,Δωδεκανήσου,residential,39.8,east,west,,,,,,2026-12-21,unknown,
-cha-32392732-5,chaidari,32392732,Δωδεκανήσου,residential,52.6,east,west,,,,,,2026-12-21,unknown,
-cha-32392732-6,chaidari,32392732,Δωδεκανήσου,residential,52.6,east,west,,,,,,2026-12-21,unknown,
-cha-32392732-7,chaidari,32392732,Δωδεκανήσου,residential,53.6,east,west,,,,,,2026-12-21,unknown,
-cha-32392732-8,chaidari,32392732,Δωδεκανήσου,residential,55.1,east,west,,,,,,2026-12-21,unknown,
-cha-32392735-1,chaidari,32392735,Ρόδου,residential,30.7,north,south,2023-01,<1.0,<1.0,,,2021-04-21,survey,medium
-cha-32392735-2,chaidari,32392735,Ρόδου,residential,25.1,north,south,2023-01,,<1.0,,,2021-04-21,survey,medium
-cha-32392735-3,chaidari,32392735,Ρόδου,residential,38.8,north,south,2023-01,,<1.0,,,2021-04-21,survey,medium
-cha-32392735-4,chaidari,32392735,Ρόδου,residential,38.8,north,south,2023-01,,<1.0,,,2021-04-21,survey,medium
-cha-32392735-5,chaidari,32392735,Ρόδου,residential,10.2,north,south,,,,,,2021-04-21,unknown,
-cha-32392735-6,chaidari,32392735,Ρόδου,residential,43.6,north,south,2023-01,,<1.0,,,2021-04-21,survey,medium
-cha-32392735-7,chaidari,32392735,Ρόδου,residential,43.6,north,south,2023-01,,<1.0,,,2021-04-21,survey,medium
-cha-32392735-8,chaidari,32392735,Ρόδου,residential,43.6,north,south,2023-01,,<1.0,,,2021-04-21,survey,medium
-cha-44636232-0,chaidari,44636232,Ανθέων,tertiary,18.3,south-west,north-east,,,,,,2021-08-02,unknown,
-cha-44636232-1,chaidari,44636232,Ανθέων,tertiary,6.4,south-west,north-east,,,,,,2021-08-02,unknown,
-cha-44636233-4,chaidari,44636233,Νίκης,living_street,48.5,south-east,north-west,,,,,,2021-07-30,unknown,
-cha-44636239-0,chaidari,44636239,Αγίας Μαρίνας,residential,4.7,south-west,north-east,,,,,,2026-12-25,unknown,
-cha-44636239-1,chaidari,44636239,Αγίας Μαρίνας,residential,40.3,west,east,2023-01,,<1.0,,,2026-12-25,survey,medium
-cha-44636239-2,chaidari,44636239,Αγίας Μαρίνας,residential,40.3,west,east,2023-01,,<1.0,,,2026-12-25,survey,medium
-cha-44636239-3,chaidari,44636239,Αγίας Μαρίνας,residential,57.8,west,east,2023-01,,<1.0,,,2026-12-25,survey,medium
-cha-44636239-4,chaidari,44636239,Αγίας Μαρίνας,residential,57.8,west,east,2023-01,,<1.0,,,2026-12-25,survey,medium
-cha-44636304-0,chaidari,44636304,Σατωβριάνδου,residential,16.1,east,west,,,,,,2021-04-21,unknown,
-cha-44636323-0,chaidari,44636323,Ηρώων Πολυτεχνείου,residential,42.1,east,west,,,,,,2026-05-24,unknown,
-cha-44636323-1,chaidari,44636323,Ηρώων Πολυτεχνείου,residential,42.1,east,west,,,,,,2026-05-24,unknown,
-cha-44636326-0,chaidari,44636326,Σατωβριάνδου,residential,43.0,west,east,2023-01,,1.0-1.5,,,2026-05-24,survey,medium
-cha-44636326-1,chaidari,44636326,Σατωβριάνδου,residential,43.0,west,east,2023-01,<1.0,1.0-1.5,,,2026-05-24,survey,medium
-cha-45017205-0,chaidari,45017205,,living_street,49.6,west,east,,,,,,2021-04-21,unknown,
-cha-45017206-0,chaidari,45017206,,residential,35.6,west,east,,,,,,2021-04-21,unknown,
-cha-45017208-0,chaidari,45017208,Σινασσού,residential,41.0,south,north,,,,,,2021-04-21,unknown,
-cha-45017208-1,chaidari,45017208,Σινασσού,residential,41.0,south,north,,,,,,2021-04-21,unknown,
-cha-45017209-0,chaidari,45017209,Δαρδανελλίων,residential,40.8,west,east,,,,,,2021-10-29,unknown,
-cha-45017210-0,chaidari,45017210,Κερασούντος,pedestrian,54.4,east,west,,,,,,2021-10-29,unknown,
-cha-45017210-1,chaidari,45017210,Κερασούντος,pedestrian,54.4,east,west,,,,,,2021-10-29,unknown,
-cha-45017213-0,chaidari,45017213,,living_street,40.1,south,north,,,,,,2021-04-21,unknown,
-cha-45017214-0,chaidari,45017214,,living_street,44.5,south,north,,,,,,2021-08-02,unknown,
-cha-45017215-0,chaidari,45017215,,residential,46.8,east,west,,,,,,2021-04-21,unknown,
-cha-45017216-5,chaidari,45017216,Πόντου,residential,54.3,west,east,,,,,,2021-08-02,unknown,
-cha-45017216-6,chaidari,45017216,Πόντου,residential,52.1,west,east,,,,,,2021-08-02,unknown,
-cha-45017217-0,chaidari,45017217,Καρδίτσης,living_street,58.1,north,south,,,,,,2021-08-02,unknown,
-cha-45017217-1,chaidari,45017217,Καρδίτσης,living_street,58.1,north,south,,,,,,2021-08-02,unknown,
-cha-45017218-0,chaidari,45017218,Στρ. Καραϊσκάκη,living_street,43.8,east,west,,,,,,2026-12-20,unknown,
-cha-45017218-1,chaidari,45017218,Στρ. Καραϊσκάκη,living_street,28.1,east,west,,,,,,2026-12-20,unknown,
-cha-45017218-2,chaidari,45017218,Στρ. Καραϊσκάκη,living_street,37.0,east,west,,,,,,2026-12-20,unknown,
-cha-45017223-0,chaidari,45017223,Γράμμου,living_street,52.4,east,west,,,,,,2021-08-02,unknown,
-cha-45017223-1,chaidari,45017223,Γράμμου,living_street,52.4,east,west,,,,,,2021-08-02,unknown,
-cha-45017476-0,chaidari,45017476,,secondary,23.2,south-east,north-west,,,,,,2026-05-24,unknown,
-cha-186078225-0,chaidari,186078225,Ηρώων Πολυτεχνείου,pedestrian,54.0,south-east,north-west,2023-01,,,True,,2025-04-21,survey,medium
-cha-186078225-1,chaidari,186078225,Ηρώων Πολυτεχνείου,pedestrian,54.0,east,west,2023-01,,,True,,2025-04-21,survey,medium
-cha-186078225-2,chaidari,186078225,Ηρώων Πολυτεχνείου,pedestrian,54.0,east,west,2023-01,,,True,,2025-04-21,survey,medium
-cha-186078412-26,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,1.0-1.5,<1.0,,,2024-10-12,survey,medium
-cha-186078412-27,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,1.0-1.5,<1.0,,,2024-10-12,survey,medium
-cha-186078412-28,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,,<1.0,,,2024-10-12,survey,medium
-cha-186078412-29,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,,<1.0,,,2024-10-12,survey,medium
-cha-186078412-30,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,1.0-1.5,<1.0,,,2024-10-12,survey,medium
-cha-207787110-0,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,52.0,south-east,north-west,2023-01,1.6-2.0,1.6-2.0,,,2026-12-02,survey,medium
-cha-207787110-1,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,52.0,south-east,north-west,2023-01,1.6-2.0,1.6-2.0,,,2026-12-02,survey,medium
-cha-207787110-2,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,42.9,east,west,2023-01,1.6-2.0,1.0-1.5,,,2026-12-02,survey,medium
-cha-207787110-3,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,38.5,east,west,,,,,,2026-12-02,unknown,
-cha-207787110-4,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,38.5,east,west,2023-01,1.6-2.0,1.0-1.5,,,2026-12-02,survey,medium
-cha-207787110-5,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,6.8,east,west,,,,,,2026-12-02,unknown,
-cha-207787110-6,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,24.2,east,west,2023-01,1.6-2.0,1.0-1.5,,,2026-12-02,survey,medium
-cha-207787110-7,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,58.1,east,west,2023-01,1.6-2.0,<1.0,,,2026-12-02,survey,medium
-cha-207787110-8,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,27.2,east,west,2023-01,1.6-2.0,,,,2026-12-02,survey,medium
-cha-207787116-0,chaidari,207787116,Στρ. Καραϊσκάκη,secondary,31.2,north-west,south-east,,,,,,2022-09-09,unknown,
-cha-207787116-1,chaidari,207787116,Στρ. Καραϊσκάκη,secondary,31.2,north-west,south-east,2023-01,,1.6-2.0,,,2022-09-09,survey,medium
-cha-212699443-0,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,52.7,north-west,south-east,2023-01,,1.0-1.5,,,2024-02-14,survey,medium
-cha-212699443-1,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,52.7,north-west,south-east,2023-01,<1.0,1.0-1.5,,,2024-02-14,survey,medium
-cha-212699443-2,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,49.9,north-west,south-east,2023-01,1.0-1.5,1.0-1.5,,,2024-02-14,survey,medium
-cha-212699443-3,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,49.9,north-west,south-east,2023-01,1.0-1.5,1.0-1.5,,,2024-02-14,survey,medium
-cha-212699443-4,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,5.1,north-west,south-east,,,,,,2024-02-14,unknown,
-cha-212699443-5,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,19.6,north-west,south-east,,,,,,2024-02-14,unknown,
-cha-212733764-0,chaidari,212733764,Δόξης,residential,45.4,north,south,,,,,,2024-03-27,unknown,
-cha-212733764-1,chaidari,212733764,Δόξης,residential,45.4,north,south,2023-01,1.0-1.5,1.0-1.5,,,2024-03-27,survey,medium
-cha-212733764-2,chaidari,212733764,Δόξης,residential,45.4,north,south,2023-01,1.0-1.5,1.0-1.5,,,2024-03-27,survey,medium
-cha-212733764-3,chaidari,212733764,Δόξης,residential,54.1,north,south,2023-01,1.0-1.5,1.0-1.5,,,2024-03-27,survey,medium
-cha-212733764-4,chaidari,212733764,Δόξης,residential,54.1,north,south,2023-01,1.0-1.5,1.0-1.5,,,2024-03-27,survey,medium
-cha-212733764-5,chaidari,212733764,Δόξης,residential,36.7,north,south,2023-01,,1.0-1.5,,,2024-03-27,survey,medium
-cha-212733764-6,chaidari,212733764,Δόξης,residential,36.7,north,south,2023-01,,1.0-1.5,,,2024-03-27,survey,medium
-cha-212733765-0,chaidari,212733765,Ελπίδος,residential,48.0,west,east,,,,,,2021-08-02,unknown,
-cha-212733765-3,chaidari,212733765,Ελπίδος,residential,46.0,north,south,2023-01,,<1.0,,,2021-08-02,survey,medium
-cha-212733765-4,chaidari,212733765,Ελπίδος,residential,46.0,north,south,2023-01,<1.0,<1.0,,,2021-08-02,survey,medium
-cha-212733765-5,chaidari,212733765,Ελπίδος,residential,42.7,north,south,2023-01,<1.0,<1.0,,,2021-08-02,survey,medium
-cha-212733765-6,chaidari,212733765,Ελπίδος,residential,42.7,north,south,2023-01,<1.0,<1.0,,,2021-08-02,survey,medium
-cha-212733765-7,chaidari,212733765,Ελπίδος,residential,42.7,north,south,2023-01,<1.0,<1.0,,,2021-08-02,survey,medium
-cha-213120243-0,chaidari,213120243,Φλέμινγκ,pedestrian,37.9,north-west,south-east,,,,,,2026-12-25,unknown,
-cha-213120243-1,chaidari,213120243,Φλέμινγκ,pedestrian,37.9,north-west,south-east,,,,,,2026-12-25,unknown,
-cha-213120252-0,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,16.9,south,north,2023-01,,,True,,2026-12-21,survey,medium
-cha-213120252-1,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,48.3,south,north,2023-01,1.0-1.5,1.0-1.5,,,2026-12-21,survey,medium
-cha-213120252-2,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,53.3,south,north,2023-01,1.0-1.5,1.0-1.5,,,2026-12-21,survey,medium
-cha-213120252-3,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,50.4,south,north,2023-01,1.0-1.5,1.0-1.5,,,2026-12-21,survey,medium
-cha-213120252-4,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,46.8,south,north,2023-01,,<1.0,,,2026-12-21,survey,medium
-cha-213120252-5,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,46.8,south,north,2023-01,,<1.0,,,2026-12-21,survey,medium
-cha-213120253-0,chaidari,213120253,Σάμου,residential,56.7,north,south,2023-01,,<1.0,,,2026-12-20,survey,medium
-cha-213120253-1,chaidari,213120253,Σάμου,residential,56.7,north,south,2023-01,<1.0,<1.0,,,2026-12-20,survey,medium
-cha-213120253-2,chaidari,213120253,Σάμου,residential,34.9,north,south,2023-01,<1.0,<1.0,,,2026-12-20,survey,medium
-cha-213120253-3,chaidari,213120253,Σάμου,residential,34.9,north,south,2023-01,<1.0,<1.0,,,2026-12-20,survey,medium
-cha-213120253-4,chaidari,213120253,Σάμου,residential,29.7,north,south,2023-01,<1.0,<1.0,,,2026-12-20,survey,medium
-cha-213120253-5,chaidari,213120253,Σάμου,residential,3.9,north,south,,,,,,2026-12-20,unknown,
-cha-213120253-6,chaidari,213120253,Σάμου,residential,38.3,north,south,2023-01,,<1.0,,,2026-12-20,survey,medium
-cha-213120253-7,chaidari,213120253,Σάμου,residential,38.3,north,south,2023-01,<1.0,<1.0,,,2026-12-20,survey,medium
-cha-213120253-8,chaidari,213120253,Σάμου,residential,58.3,north,south,2023-01,,<1.0,,,2026-12-20,survey,medium
-cha-213120253-9,chaidari,213120253,Σάμου,residential,16.8,north,south,,,,,,2026-12-20,unknown,
-cha-301057068-3,chaidari,301057068,Γ. Παπανδρέου,tertiary,9.9,south-west,north-east,,,,,,2025-01-14,unknown,
-cha-301057068-4,chaidari,301057068,Γ. Παπανδρέου,tertiary,45.2,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,,,2025-01-14,survey,medium
-cha-301057068-5,chaidari,301057068,Γ. Παπανδρέου,tertiary,45.2,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,,,2025-01-14,survey,medium
-cha-301057068-6,chaidari,301057068,Γ. Παπανδρέου,tertiary,45.2,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,,,2025-01-14,survey,medium
-cha-301057068-7,chaidari,301057068,Γ. Παπανδρέου,tertiary,41.1,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,,,2025-01-14,survey,medium
-cha-301057068-8,chaidari,301057068,Γ. Παπανδρέου,tertiary,30.4,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,,,2025-01-14,survey,medium
-cha-301057068-9,chaidari,301057068,Γ. Παπανδρέου,tertiary,30.4,south-west,north-east,2023-01,,1.0-1.5,,,2025-01-14,survey,medium
-cha-302047136-0,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,50.1,west,east,,,,,,2025-01-16,unknown,
-cha-302047136-1,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,50.1,west,east,,,,,,2025-01-16,unknown,
-cha-302047136-2,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,32.9,west,east,,,,,,2025-01-16,unknown,
-cha-302047136-3,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,32.9,west,east,,,,,,2025-01-16,unknown,
-cha-302047136-4,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,40.6,west,east,,,,,,2025-01-16,unknown,
-cha-302047136-5,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,40.6,west,east,,,,,,2025-01-16,unknown,
-cha-302047136-6,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,47.3,west,east,2023-01,,<1.0,,,2025-01-16,survey,medium
-cha-302047136-7,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,24.0,west,east,2023-01,,<1.0,,,2025-01-16,survey,medium
-cha-302047136-8,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,39.7,west,east,,,,,,2025-01-16,unknown,
-cha-302047136-9,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,39.7,west,east,,,,,,2025-01-16,unknown,
-cha-302297170-0,chaidari,302297170,Στρ. Καραϊσκάκη,secondary,39.3,east,west,2023-01,,,True,,2026-11-29,survey,medium
-cha-302297170-1,chaidari,302297170,Στρ. Καραϊσκάκη,secondary,52.4,east,west,,,,,,2026-11-29,unknown,
-cha-302297170-2,chaidari,302297170,Στρ. Καραϊσκάκη,secondary,24.5,east,west,,,,,,2026-11-29,unknown,
-cha-302301987-0,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,28.1,west,east,2023-01,,1.6-2.0,,,2026-11-28,survey,medium
-cha-302301987-1,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,41.4,west,east,2023-01,1.6-2.0,1.6-2.0,,,2026-11-28,survey,medium
-cha-302301987-2,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,41.4,west,east,2023-01,1.6-2.0,1.6-2.0,,,2026-11-28,survey,medium
-cha-302301987-6,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,31.3,west,east,,,,,,2026-11-28,unknown,
-cha-302301987-7,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,52.7,west,east,2023-01,1.0-1.5,1.6-2.0,,,2026-11-28,survey,medium
-cha-302301987-8,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,49.0,west,east,2023-01,1.0-1.5,1.0-1.5,,,2026-11-28,survey,medium
-cha-302301987-9,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,20.1,north-west,south-east,2023-01,1.6-2.0,1.0-1.5,,,2026-11-28,survey,medium
-cha-302301987-10,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,42.7,north-west,south-east,2023-01,1.6-2.0,1.0-1.5,,,2026-11-28,survey,medium
-cha-302301987-11,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,42.7,north-west,south-east,2023-01,1.6-2.0,1.0-1.5,,,2026-11-28,survey,medium
-cha-302301987-12,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,38.3,west,east,2023-01,,1.0-1.5,,,2026-11-28,survey,medium
-cha-302301987-13,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,38.3,west,east,2023-01,1.6-2.0,1.0-1.5,,,2026-11-28,survey,medium
-cha-302364110-0,chaidari,302364110,Στρ. Καραϊσκάκη,secondary,43.6,south-east,north-west,2023-01,,1.6-2.0,,,2026-11-28,survey,medium
-cha-302364110-1,chaidari,302364110,Στρ. Καραϊσκάκη,secondary,43.6,south-east,north-west,2023-01,,1.6-2.0,,,2026-11-28,survey,medium
-cha-303767216-0,chaidari,303767216,Κύπρου,tertiary,42.7,west,east,,,,,,2021-04-21,unknown,
-cha-303767216-1,chaidari,303767216,Κύπρου,tertiary,42.7,west,east,,,,,,2021-04-21,unknown,
-cha-303767216-2,chaidari,303767216,Κύπρου,tertiary,42.7,west,east,2023-01,1.6-2.0,none,,,2021-04-21,survey,medium
-cha-303767216-3,chaidari,303767216,Κύπρου,tertiary,37.6,west,east,2023-01,1.6-2.0,1.0-1.5,,,2021-04-21,survey,medium
-cha-303767216-4,chaidari,303767216,Κύπρου,tertiary,37.6,west,east,2023-01,1.6-2.0,1.0-1.5,,,2021-04-21,survey,medium
-cha-303767216-5,chaidari,303767216,Κύπρου,tertiary,56.4,west,east,2023-01,1.0-1.5,<1.0,,,2021-04-21,survey,medium
-cha-303767221-0,chaidari,303767221,Κύπρου,tertiary,12.7,west,east,,,,,,2021-04-21,unknown,
-cha-303767221-1,chaidari,303767221,Κύπρου,tertiary,39.0,west,east,,,,,,2021-04-21,unknown,
-cha-303771622-0,chaidari,303771622,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,42.6,west,east,2023-01,1.6-2.0,1.6-2.0,,,2021-04-21,survey,medium
-cha-303771623-3,chaidari,303771623,Στρ. Καραϊσκάκη,secondary,37.4,east,west,2023-01,1.0-1.5,>2.0,,,2022-09-09,survey,medium
-cha-303771623-6,chaidari,303771623,Στρ. Καραϊσκάκη,secondary,42.5,east,west,2023-01,1.0-1.5,>2.0,,,2022-09-09,survey,medium
-cha-345021531-0,chaidari,345021531,Κύπρου,tertiary,20.6,north-west,south-east,,,,,,2021-04-21,unknown,
-cha-348501786-0,chaidari,348501786,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,31.3,west,east,2023-01,,1.6-2.0,,,2021-04-21,survey,medium
-cha-348501786-1,chaidari,348501786,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,31.3,west,east,2023-01,1.6-2.0,1.6-2.0,,,2021-04-21,survey,medium
-cha-348501787-0,chaidari,348501787,Περραιβού,tertiary,57.2,south,north,2023-01,<1.0,1.0-1.5,,,2021-07-30,survey,medium
-cha-348501787-1,chaidari,348501787,Περραιβού,tertiary,34.0,south,north,2023-01,,1.0-1.5,,,2021-07-30,survey,medium
-cha-348501787-2,chaidari,348501787,Περραιβού,tertiary,34.0,south,north,2023-01,,1.0-1.5,,,2021-07-30,survey,medium
-cha-348753813-0,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,43.3,east,west,2023-01,,,True,,2026-12-05,survey,medium
-cha-348753813-1,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,53.6,east,west,2023-01,,,True,,2026-12-05,survey,medium
-cha-348753813-2,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,33.5,east,west,2023-01,,,True,,2026-12-05,survey,medium
-cha-348753813-3,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,53.2,east,west,2023-01,,,True,,2026-12-05,survey,medium
-cha-348753813-4,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,24.0,east,west,2023-01,,,True,,2026-12-05,survey,medium
-cha-348753813-5,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,42.0,east,west,,,,,,2026-12-05,unknown,
-cha-348753815-0,chaidari,348753815,Στρ. Καραϊσκάκη,secondary,33.7,east,west,,,,,,2026-11-29,unknown,
-cha-348753815-1,chaidari,348753815,Στρ. Καραϊσκάκη,secondary,33.7,east,west,,,,,,2026-11-29,unknown,
-cha-348753815-2,chaidari,348753815,Στρ. Καραϊσκάκη,secondary,33.6,east,west,,,,,,2026-11-29,unknown,
-cha-349132988-0,chaidari,349132988,Κύπρου,tertiary,52.4,west,east,2023-01,1.0-1.5,1.6-2.0,,,2021-04-21,survey,medium
-cha-349132988-1,chaidari,349132988,Κύπρου,tertiary,52.4,west,east,2023-01,1.0-1.5,1.6-2.0,,,2021-04-21,survey,medium
-cha-349132988-2,chaidari,349132988,Κύπρου,tertiary,52.4,west,east,2023-01,1.0-1.5,1.6-2.0,,,2021-04-21,survey,medium
-cha-349132988-3,chaidari,349132988,Κύπρου,tertiary,52.4,west,east,2023-01,1.0-1.5,1.6-2.0,,,2021-04-21,survey,medium
-cha-349132989-0,chaidari,349132989,Κύπρου,tertiary,23.7,south-east,north-west,,,,,,2026-05-24,unknown,
-cha-387487658-0,chaidari,387487658,Κύπρου,tertiary,10.8,east,west,,,,,,2025-02-21,unknown,
-cha-463869343-0,chaidari,463869343,Ιερά Οδός,secondary,14.1,south-west,north-east,,,,,,2025-06-18,unknown,
-cha-637190807-0,chaidari,637190807,Ανθέων,tertiary,42.7,north,south,2023-01,,<1.0,,,2026-12-25,survey,medium
-cha-637190807-1,chaidari,637190807,Ανθέων,tertiary,42.7,north-east,south-west,2023-01,<1.0,<1.0,,,2026-12-25,survey,medium
-cha-637190807-2,chaidari,637190807,Ανθέων,tertiary,42.7,north-east,south-west,2023-01,<1.0,<1.0,,,2026-12-25,survey,medium
-cha-637190807-3,chaidari,637190807,Ανθέων,tertiary,46.1,north-east,south-west,2023-01,1.6-2.0,1.6-2.0,,,2026-12-25,survey,medium
-cha-637190807-4,chaidari,637190807,Ανθέων,tertiary,46.1,north-east,south-west,2023-01,1.6-2.0,1.6-2.0,,,2026-12-25,survey,medium
-cha-637190807-5,chaidari,637190807,Ανθέων,tertiary,42.2,north,south,2023-01,1.0-1.5,1.0-1.5,,,2026-12-25,survey,medium
-cha-637190807-6,chaidari,637190807,Ανθέων,tertiary,42.2,north,south,2023-01,1.0-1.5,1.0-1.5,,,2026-12-25,survey,medium
-cha-637190807-7,chaidari,637190807,Ανθέων,tertiary,59.2,north,south,2023-01,1.0-1.5,1.6-2.0,,,2026-12-25,survey,medium
-cha-637190807-8,chaidari,637190807,Ανθέων,tertiary,29.1,north,south,,,,,,2026-12-25,unknown,
-cha-637190809-0,chaidari,637190809,Πελοποννήσου,residential,21.1,south-west,north-east,,,,,,2021-04-21,unknown,
-cha-637190809-1,chaidari,637190809,Πελοποννήσου,residential,4.0,south-west,north-east,,,,,,2021-04-21,unknown,
-cha-637195827-0,chaidari,637195827,Γράμμου,living_street,40.0,east,west,,,,,,2021-08-02,unknown,
-cha-637195827-1,chaidari,637195827,Γράμμου,living_street,39.1,east,west,,,,,,2021-08-02,unknown,
-cha-663289162-0,chaidari,663289162,Παύλου Μελά,residential,42.4,south,north,,,,,,2021-07-30,unknown,
-cha-663289162-1,chaidari,663289162,Παύλου Μελά,residential,42.4,south,north,,,,,,2021-07-30,unknown,
-cha-663289162-2,chaidari,663289162,Παύλου Μελά,residential,40.4,south,north,,,,,,2021-07-30,unknown,
-cha-663289162-3,chaidari,663289162,Παύλου Μελά,residential,40.4,south,north,,,,,,2021-07-30,unknown,
-cha-663289162-4,chaidari,663289162,Παύλου Μελά,residential,40.1,south,north,,,,,,2021-07-30,unknown,
-cha-663289162-5,chaidari,663289162,Παύλου Μελά,residential,40.1,south,north,,,,,,2021-07-30,unknown,
-cha-663289162-6,chaidari,663289162,Παύλου Μελά,residential,59.0,south,north,,,,,,2021-07-30,unknown,
-cha-663289163-0,chaidari,663289163,Παύλου Μελά,residential,39.8,south,north,2023-01,1.6-2.0,1.6-2.0,,,2021-04-21,survey,medium
-cha-663289163-1,chaidari,663289163,Παύλου Μελά,residential,39.8,south,north,,,,,,2021-04-21,unknown,
-cha-663301116-0,chaidari,663301116,Μακεδονίας,residential,33.7,south-east,north-west,,,,,,2021-04-21,unknown,
-cha-663301116-1,chaidari,663301116,Μακεδονίας,residential,33.7,south-east,north-west,,,,,,2021-04-21,unknown,
-cha-663301116-2,chaidari,663301116,Μακεδονίας,residential,29.3,south-east,north-west,,,,,,2021-04-21,unknown,
-cha-663301119-0,chaidari,663301119,Παύλου Μελά,residential,51.3,south,north,2023-01,1.6-2.0,1.0-1.5,,,2021-04-21,survey,medium
-cha-663301119-1,chaidari,663301119,Παύλου Μελά,residential,51.3,south,north,,,,,,2021-04-21,unknown,
-cha-663301119-2,chaidari,663301119,Παύλου Μελά,residential,51.3,south,north,,,,,,2021-04-21,unknown,
-cha-663911042-7,chaidari,663911042,Σπάρτης,residential,33.5,north-west,south-east,,,,,,2021-04-21,unknown,
-cha-663911042-9,chaidari,663911042,Σπάρτης,residential,49.5,north-west,south-east,,,,,,2021-04-21,unknown,
-cha-667783639-0,chaidari,667783639,Περραιβού,tertiary,50.0,south,north,2023-01,,<1.0,,,2026-12-24,survey,medium
-cha-667783639-1,chaidari,667783639,Περραιβού,tertiary,50.0,south,north,2023-01,<1.0,<1.0,,,2026-12-24,survey,medium
-cha-667783639-2,chaidari,667783639,Περραιβού,tertiary,50.0,south,north,2023-01,,<1.0,,,2026-12-24,survey,medium
-cha-667783639-3,chaidari,667783639,Περραιβού,tertiary,39.9,south,north,2023-01,1.0-1.5,<1.0,,,2026-12-24,survey,medium
-cha-667783639-4,chaidari,667783639,Περραιβού,tertiary,39.9,south,north,2023-01,1.0-1.5,<1.0,,,2026-12-24,survey,medium
-cha-667783639-5,chaidari,667783639,Περραιβού,tertiary,59.9,south,north,2023-01,,<1.0,,,2026-12-24,survey,medium
-cha-667783639-6,chaidari,667783639,Περραιβού,tertiary,59.9,south,north,2023-01,1.0-1.5,<1.0,,,2026-12-24,survey,medium
-cha-698873932-0,chaidari,698873932,Σατωβριάνδου,residential,32.1,north-west,south-east,,,,,,2025-01-14,unknown,
-cha-698873932-1,chaidari,698873932,Σατωβριάνδου,residential,32.1,north-west,south-east,,,,,,2025-01-14,unknown,
-cha-698873932-2,chaidari,698873932,Σατωβριάνδου,residential,15.7,north-west,south-east,,,,,,2025-01-14,unknown,
-cha-698873932-3,chaidari,698873932,Σατωβριάνδου,residential,33.5,west,east,,,,,,2025-01-14,unknown,
-cha-698873932-4,chaidari,698873932,Σατωβριάνδου,residential,33.5,west,east,,,,,,2025-01-14,unknown,
-cha-698873932-5,chaidari,698873932,Σατωβριάνδου,residential,53.5,north-west,south-east,,,,,,2025-01-14,unknown,
-cha-698873932-6,chaidari,698873932,Σατωβριάνδου,residential,53.5,north-west,south-east,,,,,,2025-01-14,unknown,
-cha-698873932-7,chaidari,698873932,Σατωβριάνδου,residential,53.5,north-west,south-east,,,,,,2025-01-14,unknown,
-cha-698873932-8,chaidari,698873932,Σατωβριάνδου,residential,59.9,north-west,south-east,,,,,,2025-01-14,unknown,
-cha-698873932-9,chaidari,698873932,Σατωβριάνδου,residential,42.4,north-west,south-east,,,,,,2025-01-14,unknown,
-cha-698873932-10,chaidari,698873932,Σατωβριάνδου,residential,42.4,north-west,south-east,2023-01,1.0-1.5,1.0-1.5,,,2025-01-14,survey,medium
-cha-918226425-0,chaidari,918226425,Στρ. Καραϊσκάκη,secondary,27.9,north-west,south-east,,,,,,2022-09-09,unknown,
-cha-967347495-0,chaidari,967347495,Ηρώων Πολυτεχνείου,residential,36.6,south-east,north-west,,,,,,2021-07-26,unknown,
-cha-967347495-1,chaidari,967347495,Ηρώων Πολυτεχνείου,residential,20.8,south-east,north-west,,,,,,2021-07-26,unknown,
-cha-997386057-0,chaidari,997386057,Αριστοτέλους,pedestrian,40.2,west,east,,,,,,2024-06-12,unknown,
-cha-997409109-0,chaidari,997409109,Καστοριάς,residential,32.7,west,east,,,,,,2021-10-29,unknown,
-cha-997409109-1,chaidari,997409109,Καστοριάς,residential,32.7,west,east,,,,,,2021-10-29,unknown,
-cha-997409110-0,chaidari,997409110,Ανθέων,tertiary,45.7,north-west,south-east,2023-01,1.0-1.5,1.0-1.5,,,2026-12-25,survey,medium
-cha-997409110-1,chaidari,997409110,Ανθέων,tertiary,45.7,north,south,2023-01,1.0-1.5,1.0-1.5,,,2026-12-25,survey,medium
-cha-997409110-2,chaidari,997409110,Ανθέων,tertiary,45.7,north,south,2023-01,1.0-1.5,1.0-1.5,,,2026-12-25,survey,medium
-cha-997409110-3,chaidari,997409110,Ανθέων,tertiary,35.1,north,south,2023-01,<1.0,<1.0,,,2026-12-25,survey,medium
-cha-997409110-4,chaidari,997409110,Ανθέων,tertiary,35.1,north,south,2023-01,<1.0,<1.0,,,2026-12-25,survey,medium
-cha-997409110-5,chaidari,997409110,Ανθέων,tertiary,52.5,north,south,2023-01,<1.0,<1.0,,,2026-12-25,survey,medium
-cha-997409110-6,chaidari,997409110,Ανθέων,tertiary,52.5,north,south,2023-01,<1.0,<1.0,,,2026-12-25,survey,medium
-cha-1017960524-0,chaidari,1017960524,Καραϊσκάκη,secondary,23.2,east,west,,,,,,2022-01-03,unknown,
-cha-1017960525-0,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,55.2,south,north,2023-01,,<1.0,,,2022-01-03,survey,medium
-cha-1017960525-1,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,55.2,south,north,2023-01,<1.0,<1.0,,,2022-01-03,survey,medium
-cha-1017960525-2,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,47.1,south,north,2023-01,<1.0,<1.0,,,2022-01-03,survey,medium
-cha-1017960525-3,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,47.1,south,north,2023-01,<1.0,<1.0,,,2022-01-03,survey,medium
-cha-1017960525-4,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,27.4,south,north,,,,,,2022-01-03,unknown,
-cha-1017960525-5,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,57.7,south,north,2023-01,<1.0,<1.0,,,2022-01-03,survey,medium
-cha-1017960525-6,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,57.7,south,north,2023-01,<1.0,<1.0,,,2022-01-03,survey,medium
-cha-1017960526-0,chaidari,1017960526,Στρ. Καραϊσκάκη,living_street,56.5,east,west,,,,,,2026-12-20,unknown,
-cha-1017960526-1,chaidari,1017960526,Στρ. Καραϊσκάκη,living_street,56.5,east,west,,,,,,2026-12-20,unknown,
-cha-1017960526-2,chaidari,1017960526,Στρ. Καραϊσκάκη,living_street,51.8,east,west,,,,,,2026-12-20,unknown,
-cha-1017960526-3,chaidari,1017960526,Στρ. Καραϊσκάκη,living_street,51.8,east,west,,,,,,2026-12-20,unknown,
-cha-1266739763-0,chaidari,1266739763,Δόξης,residential,49.9,north,south,2023-01,1.0-1.5,1.0-1.5,,,2024-03-27,survey,medium
-cha-1266739763-1,chaidari,1266739763,Δόξης,residential,49.9,north,south,,,,,,2024-03-27,unknown,
-cha-1266739763-2,chaidari,1266739763,Δόξης,residential,49.9,north,south,2023-01,1.0-1.5,1.0-1.5,,,2024-03-27,survey,medium
-cha-1266739763-3,chaidari,1266739763,Δόξης,residential,49.9,north,south,2023-01,1.0-1.5,1.0-1.5,,,2024-03-27,survey,medium
-cha-1595912335-2,chaidari,1595912335,Στρ. Καραϊσκάκη,pedestrian,33.3,east,west,,,,,,2026-12-20,unknown,
-cha-1595912335-3,chaidari,1595912335,Στρ. Καραϊσκάκη,pedestrian,33.3,east,west,,,,,,2026-12-20,unknown,
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,survey_sidewalk_left_quality,survey_sidewalk_right_quality,survey_pedestrian_street,clear_passage_m,osm_last_edit,best_evidence,confidence
+cha-23217414-0,chaidari,23217414,Ηλία Βενέζη,residential,29.6,north,south,2023-01,,<1.0,,,,,2021-07-30,survey,medium
+cha-23217414-1,chaidari,23217414,Ηλία Βενέζη,residential,46.0,north,south,2023-01,,<1.0,,low,,,2021-07-30,survey,medium
+cha-23217414-2,chaidari,23217414,Ηλία Βενέζη,residential,46.0,north,south,2023-01,,<1.0,,low,,,2021-07-30,survey,medium
+cha-23217414-5,chaidari,23217414,Ηλία Βενέζη,residential,43.3,north,south,2023-01,,1.6-2.0,,medium,,,2021-07-30,survey,medium
+cha-23217414-6,chaidari,23217414,Ηλία Βενέζη,residential,34.1,north,south,2023-01,,1.0-1.5,,,,,2021-07-30,survey,medium
+cha-23217414-7,chaidari,23217414,Ηλία Βενέζη,residential,46.6,north,south,2023-01,,1.0-1.5,,,,,2021-07-30,survey,medium
+cha-23217414-8,chaidari,23217414,Ηλία Βενέζη,residential,46.6,north,south,2023-01,1.0-1.5,1.0-1.5,,,,,2021-07-30,survey,medium
+cha-32078129-0,chaidari,32078129,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,37.8,west,east,2023-01,,1.6-2.0,,low,,,2026-12-21,survey,medium
+cha-32078129-1,chaidari,32078129,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,37.8,west,east,2023-01,1.6-2.0,1.6-2.0,medium,low,,,2026-12-21,survey,medium
+cha-32078129-2,chaidari,32078129,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,34.6,west,east,2023-01,1.6-2.0,1.6-2.0,medium,low,,,2026-12-21,survey,medium
+cha-32078129-3,chaidari,32078129,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,34.6,west,east,2023-01,1.6-2.0,1.6-2.0,medium,low,,,2026-12-21,survey,medium
+cha-32078169-0,chaidari,32078169,Ηρώων Πολυτεχνείου,residential,34.4,west,east,,,,,,,,2025-01-15,unknown,
+cha-32078169-1,chaidari,32078169,Ηρώων Πολυτεχνείου,residential,49.7,west,east,,,,,,,,2025-01-15,unknown,
+cha-32078169-2,chaidari,32078169,Ηρώων Πολυτεχνείου,residential,49.7,west,east,,,,,,,,2025-01-15,unknown,
+cha-32078245-1,chaidari,32078245,Σατωβριάνδου,residential,31.5,west,east,,,,,,,,2021-07-29,unknown,
+cha-32078245-2,chaidari,32078245,Σατωβριάνδου,residential,54.9,west,east,,,,,,,,2021-07-29,unknown,
+cha-32078245-3,chaidari,32078245,Σατωβριάνδου,residential,53.4,west,east,,,,,,,,2021-07-29,unknown,
+cha-32078245-4,chaidari,32078245,Σατωβριάνδου,residential,47.1,north-west,south-east,2023-01,1.6-2.0,1.6-2.0,,,,,2021-07-29,survey,medium
+cha-32078245-5,chaidari,32078245,Σατωβριάνδου,residential,51.9,west,east,,,,,,,,2021-07-29,unknown,
+cha-32078245-6,chaidari,32078245,Σατωβριάνδου,residential,49.9,north-west,south-east,,,,,,,,2021-07-29,unknown,
+cha-32078245-7,chaidari,32078245,Σατωβριάνδου,residential,49.9,north-west,south-east,,,,,,,,2021-07-29,unknown,
+cha-32078245-8,chaidari,32078245,Σατωβριάνδου,residential,49.9,north-west,south-east,,,,,,,,2021-07-29,unknown,
+cha-32392474-0,chaidari,32392474,Κύπρου,tertiary,29.6,north-west,south-east,,,,,,,,2021-04-21,unknown,
+cha-32392506-0,chaidari,32392506,Σπάρτης,residential,21.7,north-west,south-east,,,,,,,,2021-04-21,unknown,
+cha-32392506-1,chaidari,32392506,Σπάρτης,residential,29.7,north-west,south-east,,,,,,,,2021-04-21,unknown,
+cha-32392577-0,chaidari,32392577,Αγίας Μαρίνας,residential,43.1,north-west,south-east,2023-01,,<1.0,,medium,,,2021-07-30,survey,medium
+cha-32392577-1,chaidari,32392577,Αγίας Μαρίνας,residential,43.1,north-west,south-east,2023-01,,<1.0,,medium,,,2021-07-30,survey,medium
+cha-32392577-2,chaidari,32392577,Αγίας Μαρίνας,residential,43.1,west,east,2023-01,<1.0,<1.0,medium,medium,,,2021-07-30,survey,medium
+cha-32392618-0,chaidari,32392618,Παύλου Μελά,residential,15.3,south,north,,,,,,,,2021-07-30,unknown,
+cha-32392618-1,chaidari,32392618,Παύλου Μελά,residential,43.7,south,north,2023-01,none,1.0-1.5,,,,,2021-07-30,survey,medium
+cha-32392618-2,chaidari,32392618,Παύλου Μελά,residential,43.7,south,north,2023-01,,1.0-1.5,,,,,2021-07-30,survey,medium
+cha-32392618-3,chaidari,32392618,Παύλου Μελά,residential,43.7,south,north,,,,,,,,2021-07-30,unknown,
+cha-32392618-4,chaidari,32392618,Παύλου Μελά,residential,55.6,south,north,2023-01,,<1.0,,medium,,,2021-07-30,survey,medium
+cha-32392618-5,chaidari,32392618,Παύλου Μελά,residential,55.6,south,north,2023-01,,<1.0,,medium,,,2021-07-30,survey,medium
+cha-32392618-6,chaidari,32392618,Παύλου Μελά,residential,47.2,south,north,2023-01,,<1.0,,low,,,2021-07-30,survey,medium
+cha-32392618-7,chaidari,32392618,Παύλου Μελά,residential,47.2,south,north,2023-01,<1.0,<1.0,medium,,,,2021-07-30,survey,medium
+cha-32392649-0,chaidari,32392649,Περραιβού,tertiary,42.5,south,north,,,,,,,,2021-04-21,unknown,
+cha-32392649-1,chaidari,32392649,Περραιβού,tertiary,42.5,south,north,,,,,,,,2021-04-21,unknown,
+cha-32392649-2,chaidari,32392649,Περραιβού,tertiary,42.5,south,north,2023-01,<1.0,,medium,,,,2021-04-21,survey,medium
+cha-32392712-0,chaidari,32392712,Συνταγματάρχου Δαβάκη,residential,17.5,south,north,,,,,,,,2022-01-03,unknown,
+cha-32392732-0,chaidari,32392732,Δωδεκανήσου,residential,51.6,east,west,,,,,,,,2026-12-21,unknown,
+cha-32392732-1,chaidari,32392732,Δωδεκανήσου,residential,51.6,east,west,,,,,,,,2026-12-21,unknown,
+cha-32392732-2,chaidari,32392732,Δωδεκανήσου,residential,34.1,east,west,,,,,,,,2026-12-21,unknown,
+cha-32392732-3,chaidari,32392732,Δωδεκανήσου,residential,34.1,east,west,,,,,,,,2026-12-21,unknown,
+cha-32392732-4,chaidari,32392732,Δωδεκανήσου,residential,39.8,east,west,,,,,,,,2026-12-21,unknown,
+cha-32392732-5,chaidari,32392732,Δωδεκανήσου,residential,52.6,east,west,,,,,,,,2026-12-21,unknown,
+cha-32392732-6,chaidari,32392732,Δωδεκανήσου,residential,52.6,east,west,,,,,,,,2026-12-21,unknown,
+cha-32392732-7,chaidari,32392732,Δωδεκανήσου,residential,53.6,east,west,,,,,,,,2026-12-21,unknown,
+cha-32392732-8,chaidari,32392732,Δωδεκανήσου,residential,55.1,east,west,,,,,,,,2026-12-21,unknown,
+cha-32392735-1,chaidari,32392735,Ρόδου,residential,30.7,north,south,2023-01,<1.0,<1.0,very_low,,,,2021-04-21,survey,medium
+cha-32392735-2,chaidari,32392735,Ρόδου,residential,25.1,north,south,2023-01,,<1.0,,,,,2021-04-21,survey,medium
+cha-32392735-3,chaidari,32392735,Ρόδου,residential,38.8,north,south,2023-01,,<1.0,,,,,2021-04-21,survey,medium
+cha-32392735-4,chaidari,32392735,Ρόδου,residential,38.8,north,south,2023-01,,<1.0,,medium,,,2021-04-21,survey,medium
+cha-32392735-5,chaidari,32392735,Ρόδου,residential,10.2,north,south,,,,,,,,2021-04-21,unknown,
+cha-32392735-6,chaidari,32392735,Ρόδου,residential,43.6,north,south,2023-01,,<1.0,,medium,,,2021-04-21,survey,medium
+cha-32392735-7,chaidari,32392735,Ρόδου,residential,43.6,north,south,2023-01,,<1.0,,medium,,,2021-04-21,survey,medium
+cha-32392735-8,chaidari,32392735,Ρόδου,residential,43.6,north,south,2023-01,,<1.0,,,,,2021-04-21,survey,medium
+cha-44636232-0,chaidari,44636232,Ανθέων,tertiary,18.3,south-west,north-east,,,,,,,,2021-08-02,unknown,
+cha-44636232-1,chaidari,44636232,Ανθέων,tertiary,6.4,south-west,north-east,,,,,,,,2021-08-02,unknown,
+cha-44636233-4,chaidari,44636233,Νίκης,living_street,48.5,south-east,north-west,,,,,,,,2021-07-30,unknown,
+cha-44636239-0,chaidari,44636239,Αγίας Μαρίνας,residential,4.7,south-west,north-east,,,,,,,,2026-12-25,unknown,
+cha-44636239-1,chaidari,44636239,Αγίας Μαρίνας,residential,40.3,west,east,2023-01,,<1.0,,medium,,,2026-12-25,survey,medium
+cha-44636239-2,chaidari,44636239,Αγίας Μαρίνας,residential,40.3,west,east,2023-01,,<1.0,,medium,,,2026-12-25,survey,medium
+cha-44636239-3,chaidari,44636239,Αγίας Μαρίνας,residential,57.8,west,east,2023-01,,<1.0,,medium,,,2026-12-25,survey,medium
+cha-44636239-4,chaidari,44636239,Αγίας Μαρίνας,residential,57.8,west,east,2023-01,,<1.0,,medium,,,2026-12-25,survey,medium
+cha-44636304-0,chaidari,44636304,Σατωβριάνδου,residential,16.1,east,west,,,,,,,,2021-04-21,unknown,
+cha-44636323-0,chaidari,44636323,Ηρώων Πολυτεχνείου,residential,42.1,east,west,,,,,,,,2026-05-24,unknown,
+cha-44636323-1,chaidari,44636323,Ηρώων Πολυτεχνείου,residential,42.1,east,west,,,,,,,,2026-05-24,unknown,
+cha-44636326-0,chaidari,44636326,Σατωβριάνδου,residential,43.0,west,east,2023-01,,1.0-1.5,,low,,,2026-05-24,survey,medium
+cha-44636326-1,chaidari,44636326,Σατωβριάνδου,residential,43.0,west,east,2023-01,<1.0,1.0-1.5,very_low,low,,,2026-05-24,survey,medium
+cha-45017205-0,chaidari,45017205,,living_street,49.6,west,east,,,,,,,,2021-04-21,unknown,
+cha-45017206-0,chaidari,45017206,,residential,35.6,west,east,,,,,,,,2021-04-21,unknown,
+cha-45017208-0,chaidari,45017208,Σινασσού,residential,41.0,south,north,,,,,,,,2021-04-21,unknown,
+cha-45017208-1,chaidari,45017208,Σινασσού,residential,41.0,south,north,,,,,,,,2021-04-21,unknown,
+cha-45017209-0,chaidari,45017209,Δαρδανελλίων,residential,40.8,west,east,,,,,,,,2021-10-29,unknown,
+cha-45017210-0,chaidari,45017210,Κερασούντος,pedestrian,54.4,east,west,,,,,,,,2021-10-29,unknown,
+cha-45017210-1,chaidari,45017210,Κερασούντος,pedestrian,54.4,east,west,,,,,,,,2021-10-29,unknown,
+cha-45017213-0,chaidari,45017213,,living_street,40.1,south,north,,,,,,,,2021-04-21,unknown,
+cha-45017214-0,chaidari,45017214,,living_street,44.5,south,north,,,,,,,,2021-08-02,unknown,
+cha-45017215-0,chaidari,45017215,,residential,46.8,east,west,,,,,,,,2021-04-21,unknown,
+cha-45017216-5,chaidari,45017216,Πόντου,residential,54.3,west,east,,,,,,,,2021-08-02,unknown,
+cha-45017216-6,chaidari,45017216,Πόντου,residential,52.1,west,east,,,,,,,,2021-08-02,unknown,
+cha-45017217-0,chaidari,45017217,Καρδίτσης,living_street,58.1,north,south,,,,,,,,2021-08-02,unknown,
+cha-45017217-1,chaidari,45017217,Καρδίτσης,living_street,58.1,north,south,,,,,,,,2021-08-02,unknown,
+cha-45017218-0,chaidari,45017218,Στρ. Καραϊσκάκη,living_street,43.8,east,west,,,,,,,,2026-12-20,unknown,
+cha-45017218-1,chaidari,45017218,Στρ. Καραϊσκάκη,living_street,28.1,east,west,,,,,,,,2026-12-20,unknown,
+cha-45017218-2,chaidari,45017218,Στρ. Καραϊσκάκη,living_street,37.0,east,west,,,,,,,,2026-12-20,unknown,
+cha-45017223-0,chaidari,45017223,Γράμμου,living_street,52.4,east,west,,,,,,,,2021-08-02,unknown,
+cha-45017223-1,chaidari,45017223,Γράμμου,living_street,52.4,east,west,,,,,,,,2021-08-02,unknown,
+cha-45017476-0,chaidari,45017476,,secondary,23.2,south-east,north-west,,,,,,,,2026-05-24,unknown,
+cha-186078225-0,chaidari,186078225,Ηρώων Πολυτεχνείου,pedestrian,54.0,south-east,north-west,2023-01,,,,,True,,2025-04-21,survey,medium
+cha-186078225-1,chaidari,186078225,Ηρώων Πολυτεχνείου,pedestrian,54.0,east,west,2023-01,,,,,True,,2025-04-21,survey,medium
+cha-186078225-2,chaidari,186078225,Ηρώων Πολυτεχνείου,pedestrian,54.0,east,west,2023-01,,,,,True,,2025-04-21,survey,medium
+cha-186078412-26,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,1.0-1.5,<1.0,medium,medium,,,2024-10-12,survey,medium
+cha-186078412-27,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,1.0-1.5,<1.0,medium,medium,,,2024-10-12,survey,medium
+cha-186078412-28,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,,<1.0,,medium,,,2024-10-12,survey,medium
+cha-186078412-29,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,,<1.0,,medium,,,2024-10-12,survey,medium
+cha-186078412-30,chaidari,186078412,Αφροδίτης,residential,55.9,south-east,north-west,2023-01,1.0-1.5,<1.0,,,,,2024-10-12,survey,medium
+cha-207787110-0,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,52.0,south-east,north-west,2023-01,1.6-2.0,1.6-2.0,high,high,,,2026-12-02,survey,medium
+cha-207787110-1,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,52.0,south-east,north-west,2023-01,1.6-2.0,1.6-2.0,high,high,,,2026-12-02,survey,medium
+cha-207787110-2,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,42.9,east,west,2023-01,1.6-2.0,1.0-1.5,high,medium,,,2026-12-02,survey,medium
+cha-207787110-3,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,38.5,east,west,,,,,,,,2026-12-02,unknown,
+cha-207787110-4,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,38.5,east,west,2023-01,1.6-2.0,1.0-1.5,,,,,2026-12-02,survey,medium
+cha-207787110-5,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,6.8,east,west,,,,,,,,2026-12-02,unknown,
+cha-207787110-6,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,24.2,east,west,2023-01,1.6-2.0,1.0-1.5,medium,medium,,,2026-12-02,survey,medium
+cha-207787110-7,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,58.1,east,west,2023-01,1.6-2.0,<1.0,medium,very_low,,,2026-12-02,survey,medium
+cha-207787110-8,chaidari,207787110,Στρ. Καραϊσκάκη,secondary,27.2,east,west,2023-01,1.6-2.0,,medium,,,,2026-12-02,survey,medium
+cha-207787116-0,chaidari,207787116,Στρ. Καραϊσκάκη,secondary,31.2,north-west,south-east,,,,,,,,2022-09-09,unknown,
+cha-207787116-1,chaidari,207787116,Στρ. Καραϊσκάκη,secondary,31.2,north-west,south-east,2023-01,,1.6-2.0,,,,,2022-09-09,survey,medium
+cha-212699443-0,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,52.7,north-west,south-east,2023-01,,1.0-1.5,,medium,,,2024-02-14,survey,medium
+cha-212699443-1,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,52.7,north-west,south-east,2023-01,<1.0,1.0-1.5,low,medium,,,2024-02-14,survey,medium
+cha-212699443-2,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,49.9,north-west,south-east,2023-01,1.0-1.5,1.0-1.5,,medium,,,2024-02-14,survey,medium
+cha-212699443-3,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,49.9,north-west,south-east,2023-01,1.0-1.5,1.0-1.5,,medium,,,2024-02-14,survey,medium
+cha-212699443-4,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,5.1,north-west,south-east,,,,,,,,2024-02-14,unknown,
+cha-212699443-5,chaidari,212699443,Ηρώων Πολυτεχνείου,residential,19.6,north-west,south-east,,,,,,,,2024-02-14,unknown,
+cha-212733764-0,chaidari,212733764,Δόξης,residential,45.4,north,south,,,,,,,,2024-03-27,unknown,
+cha-212733764-1,chaidari,212733764,Δόξης,residential,45.4,north,south,2023-01,1.0-1.5,1.0-1.5,high,high,,,2024-03-27,survey,medium
+cha-212733764-2,chaidari,212733764,Δόξης,residential,45.4,north,south,2023-01,1.0-1.5,1.0-1.5,high,high,,,2024-03-27,survey,medium
+cha-212733764-3,chaidari,212733764,Δόξης,residential,54.1,north,south,2023-01,1.0-1.5,1.0-1.5,high,high,,,2024-03-27,survey,medium
+cha-212733764-4,chaidari,212733764,Δόξης,residential,54.1,north,south,2023-01,1.0-1.5,1.0-1.5,high,high,,,2024-03-27,survey,medium
+cha-212733764-5,chaidari,212733764,Δόξης,residential,36.7,north,south,2023-01,,1.0-1.5,,high,,,2024-03-27,survey,medium
+cha-212733764-6,chaidari,212733764,Δόξης,residential,36.7,north,south,2023-01,,1.0-1.5,,high,,,2024-03-27,survey,medium
+cha-212733765-0,chaidari,212733765,Ελπίδος,residential,48.0,west,east,,,,,,,,2021-08-02,unknown,
+cha-212733765-3,chaidari,212733765,Ελπίδος,residential,46.0,north,south,2023-01,,<1.0,,low,,,2021-08-02,survey,medium
+cha-212733765-4,chaidari,212733765,Ελπίδος,residential,46.0,north,south,2023-01,<1.0,<1.0,low,low,,,2021-08-02,survey,medium
+cha-212733765-5,chaidari,212733765,Ελπίδος,residential,42.7,north,south,2023-01,<1.0,<1.0,low,low,,,2021-08-02,survey,medium
+cha-212733765-6,chaidari,212733765,Ελπίδος,residential,42.7,north,south,2023-01,<1.0,<1.0,low,low,,,2021-08-02,survey,medium
+cha-212733765-7,chaidari,212733765,Ελπίδος,residential,42.7,north,south,2023-01,<1.0,<1.0,low,low,,,2021-08-02,survey,medium
+cha-213120243-0,chaidari,213120243,Φλέμινγκ,pedestrian,37.9,north-west,south-east,,,,,,,,2026-12-25,unknown,
+cha-213120243-1,chaidari,213120243,Φλέμινγκ,pedestrian,37.9,north-west,south-east,,,,,,,,2026-12-25,unknown,
+cha-213120252-0,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,16.9,south,north,2023-01,,,,,True,,2026-12-21,survey,medium
+cha-213120252-1,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,48.3,south,north,2023-01,1.0-1.5,1.0-1.5,medium,low,,,2026-12-21,survey,medium
+cha-213120252-2,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,53.3,south,north,2023-01,1.0-1.5,1.0-1.5,,,,,2026-12-21,survey,medium
+cha-213120252-3,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,50.4,south,north,2023-01,1.0-1.5,1.0-1.5,,,,,2026-12-21,survey,medium
+cha-213120252-4,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,46.8,south,north,2023-01,,<1.0,,medium,,,2026-12-21,survey,medium
+cha-213120252-5,chaidari,213120252,Νικολάου Πλαστήρα,tertiary,46.8,south,north,2023-01,,<1.0,,medium,,,2026-12-21,survey,medium
+cha-213120253-0,chaidari,213120253,Σάμου,residential,56.7,north,south,2023-01,,<1.0,,low,,,2026-12-20,survey,medium
+cha-213120253-1,chaidari,213120253,Σάμου,residential,56.7,north,south,2023-01,<1.0,<1.0,very_low,low,,,2026-12-20,survey,medium
+cha-213120253-2,chaidari,213120253,Σάμου,residential,34.9,north,south,2023-01,<1.0,<1.0,,,,,2026-12-20,survey,medium
+cha-213120253-3,chaidari,213120253,Σάμου,residential,34.9,north,south,2023-01,<1.0,<1.0,,,,,2026-12-20,survey,medium
+cha-213120253-4,chaidari,213120253,Σάμου,residential,29.7,north,south,2023-01,<1.0,<1.0,,,,,2026-12-20,survey,medium
+cha-213120253-5,chaidari,213120253,Σάμου,residential,3.9,north,south,,,,,,,,2026-12-20,unknown,
+cha-213120253-6,chaidari,213120253,Σάμου,residential,38.3,north,south,2023-01,,<1.0,,,,,2026-12-20,survey,medium
+cha-213120253-7,chaidari,213120253,Σάμου,residential,38.3,north,south,2023-01,<1.0,<1.0,,,,,2026-12-20,survey,medium
+cha-213120253-8,chaidari,213120253,Σάμου,residential,58.3,north,south,2023-01,,<1.0,,low,,,2026-12-20,survey,medium
+cha-213120253-9,chaidari,213120253,Σάμου,residential,16.8,north,south,,,,,,,,2026-12-20,unknown,
+cha-301057068-3,chaidari,301057068,Γ. Παπανδρέου,tertiary,9.9,south-west,north-east,,,,,,,,2025-01-14,unknown,
+cha-301057068-4,chaidari,301057068,Γ. Παπανδρέου,tertiary,45.2,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,,,,,2025-01-14,survey,medium
+cha-301057068-5,chaidari,301057068,Γ. Παπανδρέου,tertiary,45.2,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,,,,,2025-01-14,survey,medium
+cha-301057068-6,chaidari,301057068,Γ. Παπανδρέου,tertiary,45.2,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,,,,,2025-01-14,survey,medium
+cha-301057068-7,chaidari,301057068,Γ. Παπανδρέου,tertiary,41.1,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,medium,medium,,,2025-01-14,survey,medium
+cha-301057068-8,chaidari,301057068,Γ. Παπανδρέου,tertiary,30.4,south-west,north-east,2023-01,1.0-1.5,1.0-1.5,medium,medium,,,2025-01-14,survey,medium
+cha-301057068-9,chaidari,301057068,Γ. Παπανδρέου,tertiary,30.4,south-west,north-east,2023-01,,1.0-1.5,,medium,,,2025-01-14,survey,medium
+cha-302047136-0,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,50.1,west,east,,,,,,,,2025-01-16,unknown,
+cha-302047136-1,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,50.1,west,east,,,,,,,,2025-01-16,unknown,
+cha-302047136-2,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,32.9,west,east,,,,,,,,2025-01-16,unknown,
+cha-302047136-3,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,32.9,west,east,,,,,,,,2025-01-16,unknown,
+cha-302047136-4,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,40.6,west,east,,,,,,,,2025-01-16,unknown,
+cha-302047136-5,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,40.6,west,east,,,,,,,,2025-01-16,unknown,
+cha-302047136-6,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,47.3,west,east,2023-01,,<1.0,,,,,2025-01-16,survey,medium
+cha-302047136-7,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,24.0,west,east,2023-01,,<1.0,,,,,2025-01-16,survey,medium
+cha-302047136-8,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,39.7,west,east,,,,,,,,2025-01-16,unknown,
+cha-302047136-9,chaidari,302047136,Ηρώων Πολυτεχνείου,residential,39.7,west,east,,,,,,,,2025-01-16,unknown,
+cha-302297170-0,chaidari,302297170,Στρ. Καραϊσκάκη,secondary,39.3,east,west,2023-01,,,,,True,,2026-11-29,survey,medium
+cha-302297170-1,chaidari,302297170,Στρ. Καραϊσκάκη,secondary,52.4,east,west,,,,,,,,2026-11-29,unknown,
+cha-302297170-2,chaidari,302297170,Στρ. Καραϊσκάκη,secondary,24.5,east,west,,,,,,,,2026-11-29,unknown,
+cha-302301987-0,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,28.1,west,east,2023-01,,1.6-2.0,,,,,2026-11-28,survey,medium
+cha-302301987-1,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,41.4,west,east,2023-01,1.6-2.0,1.6-2.0,medium,medium,,,2026-11-28,survey,medium
+cha-302301987-2,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,41.4,west,east,2023-01,1.6-2.0,1.6-2.0,medium,medium,,,2026-11-28,survey,medium
+cha-302301987-6,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,31.3,west,east,,,,,,,,2026-11-28,unknown,
+cha-302301987-7,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,52.7,west,east,2023-01,1.0-1.5,1.6-2.0,,,,,2026-11-28,survey,medium
+cha-302301987-8,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,49.0,west,east,2023-01,1.0-1.5,1.0-1.5,,,,,2026-11-28,survey,medium
+cha-302301987-9,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,20.1,north-west,south-east,2023-01,1.6-2.0,1.0-1.5,high,high,,,2026-11-28,survey,medium
+cha-302301987-10,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,42.7,north-west,south-east,2023-01,1.6-2.0,1.0-1.5,high,high,,,2026-11-28,survey,medium
+cha-302301987-11,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,42.7,north-west,south-east,2023-01,1.6-2.0,1.0-1.5,high,high,,,2026-11-28,survey,medium
+cha-302301987-12,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,38.3,west,east,2023-01,,1.0-1.5,,high,,,2026-11-28,survey,medium
+cha-302301987-13,chaidari,302301987,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,38.3,west,east,2023-01,1.6-2.0,1.0-1.5,high,high,,,2026-11-28,survey,medium
+cha-302364110-0,chaidari,302364110,Στρ. Καραϊσκάκη,secondary,43.6,south-east,north-west,2023-01,,1.6-2.0,,,,,2026-11-28,survey,medium
+cha-302364110-1,chaidari,302364110,Στρ. Καραϊσκάκη,secondary,43.6,south-east,north-west,2023-01,,1.6-2.0,,,,,2026-11-28,survey,medium
+cha-303767216-0,chaidari,303767216,Κύπρου,tertiary,42.7,west,east,,,,,,,,2021-04-21,unknown,
+cha-303767216-1,chaidari,303767216,Κύπρου,tertiary,42.7,west,east,,,,,,,,2021-04-21,unknown,
+cha-303767216-2,chaidari,303767216,Κύπρου,tertiary,42.7,west,east,2023-01,1.6-2.0,none,medium,,,,2021-04-21,survey,medium
+cha-303767216-3,chaidari,303767216,Κύπρου,tertiary,37.6,west,east,2023-01,1.6-2.0,1.0-1.5,high,high,,,2021-04-21,survey,medium
+cha-303767216-4,chaidari,303767216,Κύπρου,tertiary,37.6,west,east,2023-01,1.6-2.0,1.0-1.5,high,high,,,2021-04-21,survey,medium
+cha-303767216-5,chaidari,303767216,Κύπρου,tertiary,56.4,west,east,2023-01,1.0-1.5,<1.0,medium,low,,,2021-04-21,survey,medium
+cha-303767221-0,chaidari,303767221,Κύπρου,tertiary,12.7,west,east,,,,,,,,2021-04-21,unknown,
+cha-303767221-1,chaidari,303767221,Κύπρου,tertiary,39.0,west,east,,,,,,,,2021-04-21,unknown,
+cha-303771622-0,chaidari,303771622,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,42.6,west,east,2023-01,1.6-2.0,1.6-2.0,high,low,,,2021-04-21,survey,medium
+cha-303771623-3,chaidari,303771623,Στρ. Καραϊσκάκη,secondary,37.4,east,west,2023-01,1.0-1.5,>2.0,,,,,2022-09-09,survey,medium
+cha-303771623-6,chaidari,303771623,Στρ. Καραϊσκάκη,secondary,42.5,east,west,2023-01,1.0-1.5,>2.0,,,,,2022-09-09,survey,medium
+cha-345021531-0,chaidari,345021531,Κύπρου,tertiary,20.6,north-west,south-east,,,,,,,,2021-04-21,unknown,
+cha-348501786-0,chaidari,348501786,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,31.3,west,east,2023-01,,1.6-2.0,,,,,2021-04-21,survey,medium
+cha-348501786-1,chaidari,348501786,Αγωνιστών Στρατοπέδου Χαϊδαρίου,tertiary,31.3,west,east,2023-01,1.6-2.0,1.6-2.0,,,,,2021-04-21,survey,medium
+cha-348501787-0,chaidari,348501787,Περραιβού,tertiary,57.2,south,north,2023-01,<1.0,1.0-1.5,medium,low,,,2021-07-30,survey,medium
+cha-348501787-1,chaidari,348501787,Περραιβού,tertiary,34.0,south,north,2023-01,,1.0-1.5,,low,,,2021-07-30,survey,medium
+cha-348501787-2,chaidari,348501787,Περραιβού,tertiary,34.0,south,north,2023-01,,1.0-1.5,,low,,,2021-07-30,survey,medium
+cha-348753813-0,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,43.3,east,west,2023-01,,,,,True,,2026-12-05,survey,medium
+cha-348753813-1,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,53.6,east,west,2023-01,,,,,True,,2026-12-05,survey,medium
+cha-348753813-2,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,33.5,east,west,2023-01,,,,,True,,2026-12-05,survey,medium
+cha-348753813-3,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,53.2,east,west,2023-01,,,,,True,,2026-12-05,survey,medium
+cha-348753813-4,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,24.0,east,west,2023-01,,,,,True,,2026-12-05,survey,medium
+cha-348753813-5,chaidari,348753813,Στρ. Καραϊσκάκη,secondary,42.0,east,west,,,,,,,,2026-12-05,unknown,
+cha-348753815-0,chaidari,348753815,Στρ. Καραϊσκάκη,secondary,33.7,east,west,,,,,,,,2026-11-29,unknown,
+cha-348753815-1,chaidari,348753815,Στρ. Καραϊσκάκη,secondary,33.7,east,west,,,,,,,,2026-11-29,unknown,
+cha-348753815-2,chaidari,348753815,Στρ. Καραϊσκάκη,secondary,33.6,east,west,,,,,,,,2026-11-29,unknown,
+cha-349132988-0,chaidari,349132988,Κύπρου,tertiary,52.4,west,east,2023-01,1.0-1.5,1.6-2.0,medium,medium,,,2021-04-21,survey,medium
+cha-349132988-1,chaidari,349132988,Κύπρου,tertiary,52.4,west,east,2023-01,1.0-1.5,1.6-2.0,medium,medium,,,2021-04-21,survey,medium
+cha-349132988-2,chaidari,349132988,Κύπρου,tertiary,52.4,west,east,2023-01,1.0-1.5,1.6-2.0,medium,medium,,,2021-04-21,survey,medium
+cha-349132988-3,chaidari,349132988,Κύπρου,tertiary,52.4,west,east,2023-01,1.0-1.5,1.6-2.0,medium,medium,,,2021-04-21,survey,medium
+cha-349132989-0,chaidari,349132989,Κύπρου,tertiary,23.7,south-east,north-west,,,,,,,,2026-05-24,unknown,
+cha-387487658-0,chaidari,387487658,Κύπρου,tertiary,10.8,east,west,,,,,,,,2025-02-21,unknown,
+cha-463869343-0,chaidari,463869343,Ιερά Οδός,secondary,14.1,south-west,north-east,,,,,,,,2025-06-18,unknown,
+cha-637190807-0,chaidari,637190807,Ανθέων,tertiary,42.7,north,south,2023-01,,<1.0,,low,,,2026-12-25,survey,medium
+cha-637190807-1,chaidari,637190807,Ανθέων,tertiary,42.7,north-east,south-west,2023-01,<1.0,<1.0,low,low,,,2026-12-25,survey,medium
+cha-637190807-2,chaidari,637190807,Ανθέων,tertiary,42.7,north-east,south-west,2023-01,<1.0,<1.0,low,low,,,2026-12-25,survey,medium
+cha-637190807-3,chaidari,637190807,Ανθέων,tertiary,46.1,north-east,south-west,2023-01,1.6-2.0,1.6-2.0,medium,medium,,,2026-12-25,survey,medium
+cha-637190807-4,chaidari,637190807,Ανθέων,tertiary,46.1,north-east,south-west,2023-01,1.6-2.0,1.6-2.0,medium,medium,,,2026-12-25,survey,medium
+cha-637190807-5,chaidari,637190807,Ανθέων,tertiary,42.2,north,south,2023-01,1.0-1.5,1.0-1.5,medium,low,,,2026-12-25,survey,medium
+cha-637190807-6,chaidari,637190807,Ανθέων,tertiary,42.2,north,south,2023-01,1.0-1.5,1.0-1.5,medium,low,,,2026-12-25,survey,medium
+cha-637190807-7,chaidari,637190807,Ανθέων,tertiary,59.2,north,south,2023-01,1.0-1.5,1.6-2.0,medium,medium,,,2026-12-25,survey,medium
+cha-637190807-8,chaidari,637190807,Ανθέων,tertiary,29.1,north,south,,,,,,,,2026-12-25,unknown,
+cha-637190809-0,chaidari,637190809,Πελοποννήσου,residential,21.1,south-west,north-east,,,,,,,,2021-04-21,unknown,
+cha-637190809-1,chaidari,637190809,Πελοποννήσου,residential,4.0,south-west,north-east,,,,,,,,2021-04-21,unknown,
+cha-637195827-0,chaidari,637195827,Γράμμου,living_street,40.0,east,west,,,,,,,,2021-08-02,unknown,
+cha-637195827-1,chaidari,637195827,Γράμμου,living_street,39.1,east,west,,,,,,,,2021-08-02,unknown,
+cha-663289162-0,chaidari,663289162,Παύλου Μελά,residential,42.4,south,north,,,,,,,,2021-07-30,unknown,
+cha-663289162-1,chaidari,663289162,Παύλου Μελά,residential,42.4,south,north,,,,,,,,2021-07-30,unknown,
+cha-663289162-2,chaidari,663289162,Παύλου Μελά,residential,40.4,south,north,,,,,,,,2021-07-30,unknown,
+cha-663289162-3,chaidari,663289162,Παύλου Μελά,residential,40.4,south,north,,,,,,,,2021-07-30,unknown,
+cha-663289162-4,chaidari,663289162,Παύλου Μελά,residential,40.1,south,north,,,,,,,,2021-07-30,unknown,
+cha-663289162-5,chaidari,663289162,Παύλου Μελά,residential,40.1,south,north,,,,,,,,2021-07-30,unknown,
+cha-663289162-6,chaidari,663289162,Παύλου Μελά,residential,59.0,south,north,,,,,,,,2021-07-30,unknown,
+cha-663289163-0,chaidari,663289163,Παύλου Μελά,residential,39.8,south,north,2023-01,1.6-2.0,1.6-2.0,,low,,,2021-04-21,survey,medium
+cha-663289163-1,chaidari,663289163,Παύλου Μελά,residential,39.8,south,north,,,,,,,,2021-04-21,unknown,
+cha-663301116-0,chaidari,663301116,Μακεδονίας,residential,33.7,south-east,north-west,,,,,,,,2021-04-21,unknown,
+cha-663301116-1,chaidari,663301116,Μακεδονίας,residential,33.7,south-east,north-west,,,,,,,,2021-04-21,unknown,
+cha-663301116-2,chaidari,663301116,Μακεδονίας,residential,29.3,south-east,north-west,,,,,,,,2021-04-21,unknown,
+cha-663301119-0,chaidari,663301119,Παύλου Μελά,residential,51.3,south,north,2023-01,1.6-2.0,1.0-1.5,medium,medium,,,2021-04-21,survey,medium
+cha-663301119-1,chaidari,663301119,Παύλου Μελά,residential,51.3,south,north,,,,,,,,2021-04-21,unknown,
+cha-663301119-2,chaidari,663301119,Παύλου Μελά,residential,51.3,south,north,,,,,,,,2021-04-21,unknown,
+cha-663911042-7,chaidari,663911042,Σπάρτης,residential,33.5,north-west,south-east,,,,,,,,2021-04-21,unknown,
+cha-663911042-9,chaidari,663911042,Σπάρτης,residential,49.5,north-west,south-east,,,,,,,,2021-04-21,unknown,
+cha-667783639-0,chaidari,667783639,Περραιβού,tertiary,50.0,south,north,2023-01,,<1.0,,very_low,,,2026-12-24,survey,medium
+cha-667783639-1,chaidari,667783639,Περραιβού,tertiary,50.0,south,north,2023-01,<1.0,<1.0,low,very_low,,,2026-12-24,survey,medium
+cha-667783639-2,chaidari,667783639,Περραιβού,tertiary,50.0,south,north,2023-01,,<1.0,,very_low,,,2026-12-24,survey,medium
+cha-667783639-3,chaidari,667783639,Περραιβού,tertiary,39.9,south,north,2023-01,1.0-1.5,<1.0,,,,,2026-12-24,survey,medium
+cha-667783639-4,chaidari,667783639,Περραιβού,tertiary,39.9,south,north,2023-01,1.0-1.5,<1.0,,,,,2026-12-24,survey,medium
+cha-667783639-5,chaidari,667783639,Περραιβού,tertiary,59.9,south,north,2023-01,,<1.0,,,,,2026-12-24,survey,medium
+cha-667783639-6,chaidari,667783639,Περραιβού,tertiary,59.9,south,north,2023-01,1.0-1.5,<1.0,,,,,2026-12-24,survey,medium
+cha-698873932-0,chaidari,698873932,Σατωβριάνδου,residential,32.1,north-west,south-east,,,,,,,,2025-01-14,unknown,
+cha-698873932-1,chaidari,698873932,Σατωβριάνδου,residential,32.1,north-west,south-east,,,,,,,,2025-01-14,unknown,
+cha-698873932-2,chaidari,698873932,Σατωβριάνδου,residential,15.7,north-west,south-east,,,,,,,,2025-01-14,unknown,
+cha-698873932-3,chaidari,698873932,Σατωβριάνδου,residential,33.5,west,east,,,,,,,,2025-01-14,unknown,
+cha-698873932-4,chaidari,698873932,Σατωβριάνδου,residential,33.5,west,east,,,,,,,,2025-01-14,unknown,
+cha-698873932-5,chaidari,698873932,Σατωβριάνδου,residential,53.5,north-west,south-east,,,,,,,,2025-01-14,unknown,
+cha-698873932-6,chaidari,698873932,Σατωβριάνδου,residential,53.5,north-west,south-east,,,,,,,,2025-01-14,unknown,
+cha-698873932-7,chaidari,698873932,Σατωβριάνδου,residential,53.5,north-west,south-east,,,,,,,,2025-01-14,unknown,
+cha-698873932-8,chaidari,698873932,Σατωβριάνδου,residential,59.9,north-west,south-east,,,,,,,,2025-01-14,unknown,
+cha-698873932-9,chaidari,698873932,Σατωβριάνδου,residential,42.4,north-west,south-east,,,,,,,,2025-01-14,unknown,
+cha-698873932-10,chaidari,698873932,Σατωβριάνδου,residential,42.4,north-west,south-east,2023-01,1.0-1.5,1.0-1.5,low,,,,2025-01-14,survey,medium
+cha-918226425-0,chaidari,918226425,Στρ. Καραϊσκάκη,secondary,27.9,north-west,south-east,,,,,,,,2022-09-09,unknown,
+cha-967347495-0,chaidari,967347495,Ηρώων Πολυτεχνείου,residential,36.6,south-east,north-west,,,,,,,,2021-07-26,unknown,
+cha-967347495-1,chaidari,967347495,Ηρώων Πολυτεχνείου,residential,20.8,south-east,north-west,,,,,,,,2021-07-26,unknown,
+cha-997386057-0,chaidari,997386057,Αριστοτέλους,pedestrian,40.2,west,east,,,,,,,,2024-06-12,unknown,
+cha-997409109-0,chaidari,997409109,Καστοριάς,residential,32.7,west,east,,,,,,,,2021-10-29,unknown,
+cha-997409109-1,chaidari,997409109,Καστοριάς,residential,32.7,west,east,,,,,,,,2021-10-29,unknown,
+cha-997409110-0,chaidari,997409110,Ανθέων,tertiary,45.7,north-west,south-east,2023-01,1.0-1.5,1.0-1.5,medium,medium,,,2026-12-25,survey,medium
+cha-997409110-1,chaidari,997409110,Ανθέων,tertiary,45.7,north,south,2023-01,1.0-1.5,1.0-1.5,medium,medium,,,2026-12-25,survey,medium
+cha-997409110-2,chaidari,997409110,Ανθέων,tertiary,45.7,north,south,2023-01,1.0-1.5,1.0-1.5,medium,medium,,,2026-12-25,survey,medium
+cha-997409110-3,chaidari,997409110,Ανθέων,tertiary,35.1,north,south,2023-01,<1.0,<1.0,medium,low,,,2026-12-25,survey,medium
+cha-997409110-4,chaidari,997409110,Ανθέων,tertiary,35.1,north,south,2023-01,<1.0,<1.0,medium,low,,,2026-12-25,survey,medium
+cha-997409110-5,chaidari,997409110,Ανθέων,tertiary,52.5,north,south,2023-01,<1.0,<1.0,medium,low,,,2026-12-25,survey,medium
+cha-997409110-6,chaidari,997409110,Ανθέων,tertiary,52.5,north,south,2023-01,<1.0,<1.0,medium,low,,,2026-12-25,survey,medium
+cha-1017960524-0,chaidari,1017960524,Καραϊσκάκη,secondary,23.2,east,west,,,,,,,,2022-01-03,unknown,
+cha-1017960525-0,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,55.2,south,north,2023-01,,<1.0,,,,,2022-01-03,survey,medium
+cha-1017960525-1,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,55.2,south,north,2023-01,<1.0,<1.0,,,,,2022-01-03,survey,medium
+cha-1017960525-2,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,47.1,south,north,2023-01,<1.0,<1.0,,,,,2022-01-03,survey,medium
+cha-1017960525-3,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,47.1,south,north,2023-01,<1.0,<1.0,,,,,2022-01-03,survey,medium
+cha-1017960525-4,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,27.4,south,north,,,,,,,,2022-01-03,unknown,
+cha-1017960525-5,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,57.7,south,north,2023-01,<1.0,<1.0,,very_low,,,2022-01-03,survey,medium
+cha-1017960525-6,chaidari,1017960525,Συνταγματάρχου Δαβάκη,residential,57.7,south,north,2023-01,<1.0,<1.0,,very_low,,,2022-01-03,survey,medium
+cha-1017960526-0,chaidari,1017960526,Στρ. Καραϊσκάκη,living_street,56.5,east,west,,,,,,,,2026-12-20,unknown,
+cha-1017960526-1,chaidari,1017960526,Στρ. Καραϊσκάκη,living_street,56.5,east,west,,,,,,,,2026-12-20,unknown,
+cha-1017960526-2,chaidari,1017960526,Στρ. Καραϊσκάκη,living_street,51.8,east,west,,,,,,,,2026-12-20,unknown,
+cha-1017960526-3,chaidari,1017960526,Στρ. Καραϊσκάκη,living_street,51.8,east,west,,,,,,,,2026-12-20,unknown,
+cha-1266739763-0,chaidari,1266739763,Δόξης,residential,49.9,north,south,2023-01,1.0-1.5,1.0-1.5,,,,,2024-03-27,survey,medium
+cha-1266739763-1,chaidari,1266739763,Δόξης,residential,49.9,north,south,,,,,,,,2024-03-27,unknown,
+cha-1266739763-2,chaidari,1266739763,Δόξης,residential,49.9,north,south,2023-01,1.0-1.5,1.0-1.5,,,,,2024-03-27,survey,medium
+cha-1266739763-3,chaidari,1266739763,Δόξης,residential,49.9,north,south,2023-01,1.0-1.5,1.0-1.5,,,,,2024-03-27,survey,medium
+cha-1595912335-2,chaidari,1595912335,Στρ. Καραϊσκάκη,pedestrian,33.3,east,west,,,,,,,,2026-12-20,unknown,
+cha-1595912335-3,chaidari,1595912335,Στρ. Καραϊσκάκη,pedestrian,33.3,east,west,,,,,,,,2026-12-20,unknown,

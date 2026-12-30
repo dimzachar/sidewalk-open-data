@@ -73,7 +73,7 @@ EACH = [([c.format(side) for c in columns], side, *x) for columns, x in WIDTHS.i
 # what a source marks on each sidewalk beside its width: the subject, and its column. {} is left or right
 MARKS = {'survey_obstacles_{}': 'in_the_way', 'survey_marks_{}': 'in_the_way', 'survey_guide_path_{}': 'guide_path', 'survey_sidewalk_{}_condition': 'condition',
          'survey_sidewalk_{}_guide_path': 'guide_path', 'survey_sidewalk_{}_ramps': 'ramps',      # said of a whole sidewalk between two cross streets
-         'survey_sidewalk_{}_obstacles': 'in_the_way',
+         'survey_sidewalk_{}_obstacles': 'in_the_way', 'survey_sidewalk_{}_quality': 'condition',
          'survey_trees_{}': 'trees', 'survey_illegal_parking_{}': 'illegal_parking',
          'survey_parked_on_sidewalk_{}': 'parked_on_sidewalk'}      # a count of the whole side of a block, which survey_parked_block_{} names, so it stands on every stretch along it
 MARK_COLUMNS = {c.format(side): subject for c, subject in MARKS.items() for side in (*SIDES, 'narrower', 'wider')}
