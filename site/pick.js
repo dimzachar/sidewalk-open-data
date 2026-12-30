@@ -26,6 +26,11 @@ const Pick = (() => {
   /** The names that the box looks through. get: fetches a file, once. */
   const names = (get, towns) => Object.assign(Find.names({ get, plain, sound, words }), { titles: a => Object.values(towns[a].name) });
 
+  const PAUSE = 400, FILE = '/guess.js'; // ms without a letter before the nearest names are looked for, as on the map
+  let guessing;
+  /** The file that finds the nearest names for "Did you mean". It is fetched when nothing was found, and brings its text into TEXT, which only the map has already. */
+  const guesser = () => { self.TEXT ??= {}; return (guessing ||= arrived(FILE, () => new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src: FILE, onload: done, onerror: no })))).catch(e => { guessing = null; throw e; })); };
+
   /** A search box: {box, msg, label}. box is the element, msg the line under it, and label() writes what is chosen into the field.
       id and label (HTML) of the field, and name for its list. W gives the page's texts. areas: whether neighbourhoods are offered too, or 'only' for no streets. near() is a town whose streets come first.
       where(o) says in HTML which town a street is in, shown() what is chosen, and choose(o) takes the street or neighbourhood that was picked. */
@@ -33,8 +38,8 @@ const Pick = (() => {
     const box = document.createElement('div'), titles = names.titles;
     box.innerHTML = `<label for="${id}">${title}</label><div class="box"><input id="${id}" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list"><ul id="${id}-list" role="listbox" aria-label="${name}" hidden></ul></div><p class="msg s" role="status"></p>`;
     const input = box.querySelector('input'), list = box.querySelector('ul'), msg = box.querySelector('.msg');
-    let found = [], active = -1;
-    const shut = () => { list.hidden = true; active = -1; input.ariaExpanded = 'false'; input.removeAttribute('aria-activedescendant'); };
+    let found = [], active = -1, later;
+    const shut = () => { clearTimeout(later); list.hidden = true; active = -1; input.ariaExpanded = 'false'; input.removeAttribute('aria-activedescendant'); };
     const mark = i => {
       active = i; [...list.children].forEach((e, n) => (e.ariaSelected = String(n === i)));
       if (i < 0) return input.removeAttribute('aria-activedescendant');
@@ -55,15 +60,29 @@ const Pick = (() => {
       const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, only ? SHOWN : 3)];
       const lost = typed.length > 2 && names.missing(typed, !hits.length && !about.length); // a town that is not on the map comes first, because streets are named after it
       found = [...(lost ? [{ missing: lost }] : []), ...first, ...rest].slice(0, SHOWN);
-      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="${id}-${i}" aria-selected="false" data-missing="${lost.id}">${W('missing', { town: esc(lost.names[+(lang() === 'el')]) })}<span class="s"><u>${W('missing_why')}</u></span></li>` : `<li role="option" id="${id}-${i}" aria-selected="false" data-town="${o.town}" data-part="${o.part || ''}" data-name="${esc(o.area || o.street)}">${lang() === 'el' ? esc(o.area || o.street) : esc(o.en || latin(o.area || o.street))}${o.also ? ` (${esc(lang() === 'el' ? o.also : latin(o.also))})` : ''}<span class="s">${o.area ? W('hood') + ', ' : ''}${where({ ...o, part: +o.part || 0 })}</span></li>`).join('');
-      list.hidden = !found.length; input.ariaExpanded = String(!!found.length);
+      fill();
       const town = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
       msg.textContent = found.length ? '' : W(town ? 'only_town' : 'none');
       mark(found.length ? 0 : -1);
+      if (typed.length > 2 && !found.length && !town) later = setTimeout(nearest, PAUSE, typed);
+    }
+    /** Offers the nearest names, of what this box takes. None is marked, so Enter takes no guess for the answer. */
+    async function nearest(typed) {
+      try { await guesser(); } catch { return; } // then the line says that nothing was found, as before
+      if (input.value.trim() !== typed || document.activeElement !== input || !list.hidden) return;
+      const stock = names.stock(typed), guessed = Guess.near({ ...stock, streets: areas === 'only' ? [] : stock.streets, areas: areas ? stock.areas : [], whole: false }, near(), Object.keys(towns), titles);
+      if (!guessed.length) return;
+      found = guessed; fill(msg.textContent = Guess.lead(k => TEXT[k][lang()])); mark(-1);
+    }
+    /** Writes what was found into the list. lead stands above guesses. */
+    function fill(lead) {
+      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="${id}-${i}" aria-selected="false" data-missing="${o.missing.id}">${W('missing', { town: esc(o.missing.names[+(lang() === 'el')]) })}<span class="s"><u>${W('missing_why')}</u></span></li>` : `<li role="option" id="${id}-${i}" aria-selected="false" data-town="${o.town}" data-part="${o.part || ''}" data-name="${esc(o.area || o.street)}">${lang() === 'el' ? esc(o.area || o.street) : esc(o.en || latin(o.area || o.street))}${o.also ? ` (${esc(lang() === 'el' ? o.also : latin(o.also))})` : ''}<span class="s">${o.area ? W('hood') + ', ' : ''}${where({ ...o, part: +o.part || 0 })}</span></li>`).join('');
+      if (lead) list.dataset.lead = lead; else delete list.dataset.lead;
+      list.hidden = !found.length; input.ariaExpanded = String(!!found.length);
     }
     input.oninput = offer; input.onfocus = () => input.select(); input.onblur = () => { const said = msg.textContent; shut(); if (shown()) label(), Towns.released(() => { if (msg.textContent === said) msg.textContent = ''; }); };
     input.onkeydown = e => {
-      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !list.hidden) e.preventDefault(), mark((active + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length);
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !list.hidden) e.preventDefault(), mark(active < 0 && e.key === 'ArrowUp' ? found.length - 1 : (active + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length);
       else if (e.key === 'Enter' && active >= 0) e.preventDefault(), choose(found[active]);
       else if (e.key === 'Escape' && !list.hidden) e.preventDefault(), shut();
     };
