@@ -13,8 +13,8 @@ both_*   : damaged slabs and obstacles together. Acharnes (figure 48, PDF page 1
 paving_* : the paving alone: good, fair or poor. Elliniko-Argyroupoli (PDF page 43).
 the rest : a quality of four steps of which the plan does not say what it rates. Chaidari (figure 12, PDF page 22).
 
-It is a column of its own, not survey_sidewalk_*_condition, because it is for the card of a street and the letter about it only: no list, report, question or
-grade reads it. Nothing is kept on a side whose width is unknown, because its place in the picture is as unclear here, nor on one that has no sidewalk. WRONG are
+It is a column of its own, not survey_sidewalk_*_condition, because it is for the card of a street, the letter about it, the question for the council
+and the report of the town only: no list or grade reads it. Nothing is kept on a side whose width is unknown, because its place in the picture is as unclear here, nor on one that has no sidewalk. WRONG are
 the sides whose colour belongs to another street or that show two colours, found by looking at every stretch beside the plan.
 """
 import copy, json, sys

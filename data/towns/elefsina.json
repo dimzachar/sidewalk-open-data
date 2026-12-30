@@ -63,6 +63,18 @@
    "en": "The plan that gives the widths also says whether these sidewalks are in good condition. It rates damaged slabs and obstacles together, without saying which of the two it found. For the whole street, counting each side by itself:",
    "el": "Το σχέδιο που δίνει τα πλάτη λέει και αν αυτά τα πεζοδρόμια είναι σε καλή κατάσταση. Βαθμολογεί μαζί τις φθορές στις πλάκες και τα εμπόδια, χωρίς να λέει ποιο από τα δύο βρήκε. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"
   },
+  "obstacles.elefsina": {
+   "en": "The same plan finds {bad} of the {all} km of sidewalks that could be read not in good condition, for damage or obstacles.",
+   "el": "Το ίδιο σχέδιο βρίσκει ότι {bad} από τα {all} χλμ. πεζοδρομίων που διαβάστηκαν δεν είναι σε καλή κατάσταση, για φθορές ή εμπόδια."
+  },
+  "question.text.clear_source.elefsina": {
+   "en": "The condition of the sidewalks: PDF pages 47 and 48 of the same plan.",
+   "el": "Η κατάσταση των πεζοδρομίων: σελίδες 47 και 48 του PDF του ίδιου σχεδίου."
+  },
+  "obstacles.basis.elefsina": {
+   "en": "From the maps on PDF pages 47 and 48. The plan rates damaged slabs and obstacles together, without saying which it found. Each side of a street counts by itself, and only where its width is known. The day of the visits is not stated.",
+   "el": "Από τους χάρτες στις σελίδες 47 και 48 του PDF. Το σχέδιο βαθμολογεί μαζί τις φθορές στις πλάκες και τα εμπόδια, χωρίς να λέει ποιο βρήκε. Κάθε πλευρά του δρόμου μετρά χωριστά, και μόνο όπου το πλάτος της είναι γνωστό. Η ημέρα των επισκέψεων δεν αναφέρεται."
+  },
   "read.elefsina_missing": {
    "en": "<b>Unknown for Elefsina:</b> road widths, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για την Ελευσίνα:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
@@ -105,7 +117,7 @@
    },
    "openstreetmap": ["lines", "names"],
    "marks_left_out": {
-    "condition": "Cleared for the street cards and the letters only."
+    "condition": "Cleared for the street cards, the letters, the council question and the report of the town only."
    },
    "in_combined_file": true,
    "sources": {

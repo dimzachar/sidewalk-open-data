@@ -75,6 +75,18 @@
    "en": "The plan that gives the widths also rates the quality of these sidewalks. It rates obstacles and serious damage to the slabs together, without saying which of the two it found. For the whole street, counting each side by itself:",
    "el": "Το σχέδιο που δίνει τα πλάτη βαθμολογεί και την ποιότητα αυτών των πεζοδρομίων. Βαθμολογεί μαζί τα εμπόδια και τις σημαντικές φθορές στις πλάκες, χωρίς να λέει ποιο από τα δύο βρήκε. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"
   },
+  "obstacles.agioi-anargyroi-kamatero": {
+   "en": "The same plan rates {bad} of the {all} km of sidewalks that could be read as of low or very low quality, for damage or obstacles.",
+   "el": "Το ίδιο σχέδιο δίνει χαμηλή ή πολύ χαμηλή βαθμολογία σε {bad} από τα {all} χλμ. πεζοδρομίων που διαβάστηκαν, για φθορές ή εμπόδια."
+  },
+  "question.text.clear_source.agioi-anargyroi-kamatero": {
+   "en": "The condition of the sidewalks: PDF page 33 of the same plan.",
+   "el": "Η κατάσταση των πεζοδρομίων: σελίδα 33 του PDF του ίδιου σχεδίου."
+  },
+  "obstacles.basis.agioi-anargyroi-kamatero": {
+   "en": "From the map on PDF page 33. The plan rates damaged slabs and obstacles together, without saying which it found. Each side of a street counts by itself, and only where its width is known. The day of the visits is not stated.",
+   "el": "Από τον χάρτη στη σελίδα 33 του PDF. Το σχέδιο βαθμολογεί μαζί τις φθορές στις πλάκες και τα εμπόδια, χωρίς να λέει ποιο βρήκε. Κάθε πλευρά του δρόμου μετρά χωριστά, και μόνο όπου το πλάτος της είναι γνωστό. Η ημέρα των επισκέψεων δεν αναφέρεται."
+  },
   "read.agioi-anargyroi-kamatero_missing": {
    "en": "<b>Unknown for Agioi Anargyroi-Kamatero:</b> the city plan, crossings and ramps, and walking routes.",
    "el": "<b>Άγνωστα για τους Αγίους Αναργύρους-Καματερό:</b> το σχέδιο πόλης, οι διαβάσεις και οι ράμπες, και οι διαδρομές με τα πόδια."
@@ -130,7 +142,7 @@
     "names"
    ],
    "marks_left_out": {
-    "condition": "Cleared for the street cards and the letters only."
+    "condition": "Cleared for the street cards, the letters, the council question and the report of the town only."
    },
    "in_combined_file": true,
    "sources": {

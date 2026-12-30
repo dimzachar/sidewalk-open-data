@@ -41,7 +41,7 @@
 
 ## Condition of the sidewalks in Acharnes and Elefsina
 
-`python scripts/read_quality.py <cache_dir> data acharnes elefsina` reads one more map of the same streets: figure 48 of Acharnes (PDF page 119), and figures 19 and 20 of Elefsina and Magoula (PDF pages 47 and 48). `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` are `both_good` or `both_not_good`: the plans rate damaged slabs and obstacles together, and do not say which of them they found. It is on the card of a street and in the letter about it only (`"state": "quality"`): no list, report, question, grade or shared table reads it.
+`python scripts/read_quality.py <cache_dir> data acharnes elefsina` reads one more map of the same streets: figure 48 of Acharnes (PDF page 119), and figures 19 and 20 of Elefsina and Magoula (PDF pages 47 and 48). `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` are `both_good` or `both_not_good`: the plans rate damaged slabs and obstacles together, and do not say which of them they found. It is on the card of a street, in the letter about it, and as a total in the question for the council and the report of the town (`"state": "quality"`, `on_the_map()` in `scripts/in_the_way.py`): no list, grade or shared table reads it.
 
 - Good and not good: 11.4 and 18.5 km of street sides in Acharnes, 25.6 and 34.7 km in Elefsina. The plans say that about 55% and 60% are not in good condition or missing. Their "missing" is not in these lengths, so they can't be compared directly.
 - **Compared by eye**, 30 December 2026: every stretch with a word was looked at beside the plan. In Elefsina four sides had the colour of another street and were taken out, in `WRONG` in `scripts/read_quality.py`. In Acharnes none.
