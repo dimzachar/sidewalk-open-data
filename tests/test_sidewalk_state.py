@@ -42,6 +42,18 @@ def test_a_row_says_only_what_the_table_does():
     assert dafni.noted(row('0', '2', 'κακή', '4'), None) == dafni.noted(None, None) == (None, None, None)       # a contradicted width: the sides may be swapped
     assert [irakleio.state(s, 1.5) for s in ('Κ', 'K', 'Φ', 'KE', 'ΚΔ', '-', '')] == ['good', 'good', 'worn', 'good_obstacles', None, None, None] and irakleio.state('Φ', 0.) is None
 
+def test_a_tick_is_all_that_is_said_of_bins_kiosks_and_guide_paths():
+    row = lambda bins='', poles='', kiosk='', path='', ramp='': [169, 1, 'Α', 'Β', 'Γ', '80', '6,0', 'Δεξιά', '1,5', '0', '0', 'καλή', '0', bins, poles, '', kiosk, path, ramp]
+    assert dafni.ticked(row('√', '√', '√√', '√', '√'), 1.5) == ('bins;kiosk', 'present')      # poles and ramps are ticked in some places only, so they are left out
+    assert dafni.ticked(row(), 1.5) == (None, None)            # a blank is unknown, never "none"
+    assert dafni.ticked(row('√', path='√'), 0.) == dafni.ticked(row('√', path='√'), None) == dafni.ticked(None, 1.5) == (None, None)
+    beside, paths = Counter(), Counter()
+    for f in DATA['dafni-ymittos']:
+        for d in ('left', 'right'):
+            p = f['properties']; on, path = p[f'survey_beside_{d}'], p[f'survey_sidewalk_{d}_guide_path']; beside.update((on or '').split(';')); paths[path] += 1
+            if on or path: assert width(p, d), p['id']
+    assert set(beside) == {'', 'bins', 'kiosk'} and (beside['bins'], beside['kiosk']) == (485, 13) and dict(paths)['present'] == 125 and set(paths) == {None, 'present'}
+
 @pytest.mark.parametrize('town', DATA)
 def test_nothing_is_said_of_a_sidewalk_that_is_missing_or_unknown(town):
     rows = [f['properties'] for f in DATA[town]]; known = {'dafni-ymittos': {'good', 'fair', 'poor'}, 'irakleio': {'good', 'worn', 'good_obstacles'}}[town]
@@ -94,6 +106,16 @@ def test_the_letter_about_a_long_street_adds_up_and_names_three_parts(visit):
     tail = text.split(TEXT['ask-town.state_worst']['el'])[1].split('\n\n')[0].strip().split('\n'); assert len(tail) == 3 and all(re.match(r'- .+ \([\d.]+ μ\.\): .+', r) for r in tail)
     assert TEXT['state.parked']['el'].split(':')[0] in '\n'.join(tail)       # it says side, never that they stood on the sidewalk
     assert text.index('Πηγή για τα πλάτη') < text.index(TEXT['ask-town.state_counted']['el']) and TEXT['ask-town.state_counted']['en'] in page.locator('#ask-english').text_content() and not page.problems
+
+def test_the_card_and_the_letter_name_bins_kiosks_and_guide_paths(visit):
+    page = visit(town='dafni-ymittos'); ready(page, False); name = 'Κανάρη'; T = lambda k, l='el', **v: TEXT[k][l].format(**v)
+    p = stretch(page, 'dafni-ymittos', lambda p: p['street_name'] == name and any('kiosk' in (p[f'survey_beside_{d}'] or '') for d in ('left', 'right')))
+    for d in ('left', 'right'):
+        said = page.locator(f'#card dl:has(.sd[data-side={d}]) dt:has(.sd[data-side={d}]) + dd').first.inner_text().split(', '); on = (p[f'survey_beside_{d}'] or '').split(';')
+        assert [T(f'state.{k}', 'en') in said for k in ('bins', 'kiosk')] == [k in on for k in ('bins', 'kiosk')] and (T('state.path_present', 'en') in said) == bool(p[f'survey_sidewalk_{d}_guide_path'])
+    text = letter(page); rows = [f['properties'] for f in DATA['dafni-ymittos'] if f['properties']['street_name'] == name]
+    n = Counter(k for p in rows for d in ('left', 'right') for k in (p[f'survey_beside_{d}'] or '').split(';'))
+    assert f"- {T('ask-town.state_bins', n=n['bins'])}\n- {T('ask-town.state_kiosk', n=n['kiosk'])}\n{T('ask-town.state_beside')}\n" in text and T('state.path_none') not in text and not page.problems
 
 def test_the_letter_of_irakleio_claims_no_count(visit):
     page = visit(town='irakleio'); ready(page, False); p = stretch(page, 'irakleio', lambda p: state(p, 'narrower') == 'worn' and width(p, 'narrower') < 1.5); text = letter(page)

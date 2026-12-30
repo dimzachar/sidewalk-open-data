@@ -17,6 +17,9 @@ survey_sidewalk_left/right_condition good, fair or poor, as the plan rates the s
 survey_trees_left/right              the trees counted on that side; blank without a sidewalk
 survey_illegal_parking_left/right    the vehicles that stood illegally on that side of the street when it was counted, once. The table does not say on what day, or whether
                                      they stood on the sidewalk. All three are blank where the plan's map contradicts the width of that side, because the sides may be swapped
+survey_beside_left/right             what the table ticks on that side: bins, kiosk. Not how many, and not where on the sidewalk
+survey_sidewalk_left/right_guide_path present where the table ticks a guide path for blind people. A blank in either says nothing: the plan does not say that a blank means none.
+                                     The ticks for ramps and for poles or bollards are not used: the corner in the plan's own photo of a ramp (page 139), with bollards, has neither in the table
 survey_page                          PDF page of the row
 """
 import collections, difflib, heapq, json, os, re, subprocess, sys, unicodedata
@@ -76,8 +79,14 @@ def noted(row, w):
     if row is None or w is None: return None, None, None
     return (STATE.get(row[11]) if w else None), (count(row[12]) if w else None), count(row[10])
 
+BESIDE = {13: 'bins', 16: 'kiosk'}
+def ticked(row, w):
+    """(what stands on a sidewalk, whether it has a guide path) as the table ticks it, None for a blank."""
+    if row is None or not w: return None, None
+    return ';'.join(x for k, x in BESIDE.items() if '√' in row[k]) or None, 'present' if '√' in row[17] else None
+
 def table(folder):
-    """The rows of appendix II: page, number, street, from, to, length, road, side, sidewalk, vehicles parked legally, illegally, condition, trees."""
+    """The rows of appendix II: page, number, street, from, to, length, road, side, sidewalk, vehicles parked legally, illegally, condition, trees, bins, poles, goods, kiosk, guide path."""
     kept = os.path.join(folder, 'rows.json')
     if not os.path.exists(kept):
         import pymupdf
@@ -88,7 +97,7 @@ def table(folder):
             for t in doc[n - 1].find_tables().tables:
                 for r in t.extract():
                     r = [' '.join((c or '').split()) for c in r]
-                    if r[0].isdigit(): rows.append([n, int(r[0]), *r[2:13]])
+                    if r[0].isdigit(): rows.append([n, int(r[0]), *r[2:18]])
         with open(kept, 'w', encoding='utf8') as out: json.dump(rows, out, ensure_ascii=False)
     return json.load(open(kept, encoding='utf8'))
 
@@ -162,7 +171,7 @@ def main(cache, data):
         l, r = (None if on_foot or steps or not x else figure(x[8]) for x in (left, right))
         id = f"{s['page']}-{min(x[1] for x in s['sides'].values())}"; wrong = CONTRADICTED.get(id, '')
         l, r, road = None if 'l' in wrong else l, None if 'r' in wrong else r, None if 'w' in wrong else road
-        (lc, lt, lp), (rc, rt, rp) = noted(left, l), noted(right, r)
+        (lc, lt, lp), (rc, rt, rp) = noted(left, l), noted(right, r); (lb, lg), (rb, rg) = ticked(left, l), ticked(right, r)
         if road is None and l is None and r is None and not on_foot and not steps: why['no figure'] += 1; continue
         features.append(ml.feature(dict(
             id=f'daf-{id}', settlement='dafni-ymittos', osm_way=way, street_name=tags.get('name'),
@@ -170,6 +179,7 @@ def main(cache, data):
             survey_date=DATE, survey_page=s['page'], survey_pedestrian_street=True if on_foot else None, survey_steps=True if steps else None, survey_road_width_m=road or None,
             survey_sidewalk_left_min_m=l, survey_sidewalk_left_max_m=l, survey_sidewalk_right_min_m=r, survey_sidewalk_right_max_m=r,
             survey_sidewalk_left_condition=lc, survey_sidewalk_right_condition=rc, survey_trees_left=lt, survey_trees_right=rt, survey_illegal_parking_left=lp, survey_illegal_parking_right=rp,
+            survey_beside_left=lb, survey_beside_right=rb, survey_sidewalk_left_guide_path=lg, survey_sidewalk_right_guide_path=rg,
             clear_passage_m=None, osm_last_edit=date, best_evidence='survey', confidence='medium'), line))
     ml.write(data, 'dafni-ymittos', features)
     km = lambda f: round(sum(p['length_m'] for p in (x['properties'] for x in features) if f(p)) / 1000, 1)

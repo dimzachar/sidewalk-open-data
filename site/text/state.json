@@ -23,6 +23,8 @@
   "state.quality_both_high": {"en": "good quality", "el": "καλή ποιότητα"},
   "state.quality_high": {"en": "good quality", "el": "καλή ποιότητα"},
   "state.quality_both_excellent": {"en": "excellent quality", "el": "εξαιρετική ποιότητα"},
+  "state.bins": {"en": "bins", "el": "κάδοι"},
+  "state.kiosk": {"en": "a kiosk", "el": "περίπτερο"},
   "state.ramps_none": {"en": "no ramps", "el": "χωρίς ράμπες"},
   "state.ramps_not_to_standard": {"en": "ramps not to standard", "el": "ράμπες με αποκλίσεις από τις προδιαγραφές"},
   "state.ramps_present": {"en": "with ramps", "el": "με ράμπες"},
