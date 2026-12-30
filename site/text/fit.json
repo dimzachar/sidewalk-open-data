@@ -6,6 +6,7 @@
  "fit.blocked_one": {"en": "<b>The only sidewalk narrows to nothing.</b> The other side has none.", "el": "<b>Το μοναδικό πεζοδρόμιο μηδενίζεται.</b> Στην άλλη πλευρά δεν υπάρχει."},
  "fit.note_blocked": {"en": "At the narrowest point measured on the block, an obstacle takes up its whole width or it stops.", "el": "Στο στενότερο σημείο που μετρήθηκε στο τετράγωνο, κάποιο εμπόδιο πιάνει όλο το πλάτος του ή το πεζοδρόμιο διακόπτεται."},
  "fit.unknown": {"en": "<b>Can’t tell if a wheelchair fits.</b>", "el": "<b>Δεν ξέρουμε αν χωράει αμαξίδιο.</b>"},
+ "fit.wide": {"en": "<b>Can’t tell if a wheelchair fits.</b> On at least one side the sidewalk itself is wide enough, but obstacles can leave less.", "el": "<b>Δεν ξέρουμε αν χωράει αμαξίδιο.</b> Τουλάχιστον στη μία πλευρά φτάνει το πλάτος του ίδιου του πεζοδρομίου, αλλά τα εμπόδια μπορεί να αφήνουν λιγότερο."},
  "fit.note": {"en": "It needs {w} m. Poles, trees and parked vehicles are not counted.", "el": "Χρειάζεται {w} μ. Στύλοι, δέντρα και σταθμευμένα οχήματα δεν υπολογίζονται."},
  "fit.note_obstacles": {"en": "It needs {w} m, also at the obstacles that were measured. Others are not counted.", "el": "Χρειάζεται {w} μ., και στα εμπόδια που μετρήθηκαν. Άλλα δεν υπολογίζονται."}
 }
