@@ -112,6 +112,14 @@ const Features = (() => {
       if (now.area || place) open('area', place ? { ...now.town, place } : null);
     };
     let chosen;
+    // What cant-pass.js needs to say where a street without a name is, asked for with the card and side by side: one after the other they are three waits on a slow phone.
+    // nameless.js fetches the streets of the town by itself, and then gets the answer of this request
+    const asked = new Set();
+    const early = p => {
+      if (called(p) || asked.has(p.settlement)) return;
+      asked.add(p.settlement); import('./nameless.js').catch(() => {}); // cant-pass.js asks again, and does without
+      document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: `cant-pass/unnamed/${p.settlement}.json` }));
+    };
     // the numbers beside the lists of problems, for problems.js
     const counters = Object.fromEntries(folds.filter(f => f.on === 'problem').map(({ name, e }) => [e.id, async () => (await script(name)).count?.({ ...tools, ...now.problem, map }) ?? null]));
     return {
@@ -119,7 +127,7 @@ const Features = (() => {
       // the file of a feature with the page's tools, for what the page itself asks of it, or null in a town that the feature is not for. Its texts are there too
       async use(name, town) { const { only, view } = all[name]; if ((only && !towns[town].only?.includes(name)) || (view && !towns[town].views.includes(view))) return null; const file = await load(name, get); return { file, tools }; },
       town(at) { for (const on of ['problem', 'map', 'town']) open(on, at); if (chosen?.settlement === at.town) street(chosen); },
-      street(p) { chosen = p; street(p); },
+      street(p) { chosen = p; if (p) early(p); street(p); },
       relabel: () => folds.forEach(fill),
     };
   }

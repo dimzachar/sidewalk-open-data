@@ -1,5 +1,5 @@
 /* Which street a stretch without a name is, for the button "I can't pass here", the letter to the municipality and what people share: "between Agiou Georgiou and Ipeirou".
-   scripts/nameless.py cuts these streets where a named one meets them. cant-pass.js fetches this file, and the streets of the town, when somebody opens such a stretch.
+   scripts/nameless.py cuts these streets where a named one meets them. features.js asks for this file and the streets of the town with the card of such a stretch, and cant-pass.js uses them.
    The walking routes, "How far in 10 minutes", the pictures under the card and the map inside articles (embed.js) say it in the same words. They ask places() or beside(), which change no stretch.
    Every stretch of the street then has the same block, and the other files ask that for the words. The names in it are only those of the streets at its ends or near it:
    nothing here gives the street a name of its own. */
