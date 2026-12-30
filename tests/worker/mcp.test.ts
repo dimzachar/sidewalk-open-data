@@ -441,6 +441,24 @@ describe("the answers", () => {
 		expect(Object.keys(body.sources)).toEqual(["athens-survey"]);
 	});
 
+	it("say with every figure which streets it is of, so that a share is not taken for the town's", async () => {
+		const area = (await ask("streets_in_area", { lat: 38.028004, lon: 23.8074, limit: 1 })).body;
+		const ranking = (await ask("narrowest_streets", { town: "chalandri", limit: 1 })).body;
+		for (const { conditions } of [area, ranking]) {
+			expect(conditions[0]).toMatchObject({ town: "chalandri", covers: expect.stringContaining("not the share of the town") });
+		}
+		for (const town of ["orestiada", "serres"]) {
+			const { body } = await ask("narrowest_streets", { town, limit: 1 });
+			expect(body.conditions[0]).toMatchObject({ town, covers: expect.stringContaining("probably narrower") });
+		}
+	});
+
+	it("speak of planned widths only where a town has some", async () => {
+		const { body } = await ask("worst_streets", { town: "lemnos" });
+		expect(body.important).toContain("No source here records the sidewalks");
+		expect(body.important).not.toContain("Planned");
+	});
+
 	it("never take planned widths for the worst streets", async () => {
 		const { body } = await ask("worst_streets", { town: "heraklion" });
 		expect(body.streets).toBeUndefined();
