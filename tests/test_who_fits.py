@@ -4,7 +4,8 @@ import json, re
 from pathlib import Path
 import pytest
 from conftest import choose, painted, tap
-from test_map import english, ready
+from test_choice import HEAR
+from test_map import TEXT, english, ready
 
 ROOT = Path(__file__).parent.parent
 BOX = '#feature-map-who-fits'
@@ -118,3 +119,13 @@ def test_it_fits_a_phone_in_greek_and_promises_nothing(visit):
     page = visit(width=390, height=844, locale='el-GR'); box = opened(page, 'athens-1'); box.locator('.rest summary').click()
     assert 'δεν σημαίνει ότι μπορείτε να περάσετε' in box.inner_text() and not english(page) - {'Walkable', 'Athens'}
     page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth <= innerWidth') and not page.problems
+
+def test_a_screen_reader_hears_what_the_tool_shows(visit):
+    """The answer stands above the button that brings it, and every choice draws it anew."""
+    page = visit(town='rafina', locale='en-GB'); page.add_init_script(HEAR); page.reload(); ready(page, False); last = lambda words: page.wait_for_function('w => heard.at(-1)?.includes(w)', arg=words); figure = lambda k: page.locator(f'{BOX} [data-found={k}] b').last.inner_text()
+    page.focus('#m-who-fits'); page.keyboard.press('Enter'); last(TEXT['who-fits.above']['en']); said = page.evaluate('heard.at(-1)')
+    assert said.startswith(TEXT['who-fits.wheelchair']['en']) and all(f"{TEXT[f'who-fits.is.{k}']['en']}: {figure(k)}" in said for k in ('fits', 'hindered', 'narrow', 'unknown'))
+    page.focus(f'{BOX} [data-who=passing]'); page.keyboard.press('Enter'); last(TEXT['who-fits.passing']['en']); assert figure('fits') in page.evaluate('heard.at(-1)') and TEXT['who-fits.above']['en'] not in page.evaluate('heard.at(-1)')
+    page.focus(f'{BOX} [data-reach=ask]'); page.keyboard.press('Enter'); last(TEXT['who-fits.reach.press']['en'])
+    page.focus('#map'); page.keyboard.press('Enter'); last('in 10 minutes from here'); assert page.evaluate('heard.at(-1)') == page.evaluate(f"document.querySelector('{BOX} [data-reach=says]').textContent")
+    page.click('#m-walk'); page.wait_for_function("!document.getElementById('who-fits-says').textContent"); assert not page.problems

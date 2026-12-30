@@ -4,6 +4,7 @@
   "who-fits.wheelchair": {"en": "One wheelchair", "el": "Ένα αμαξίδιο"},
   "who-fits.passing": {"en": "Wheelchair or pram, and somebody passing", "el": "Αμαξίδιο ή καρότσι και κάποιος που περνά"},
   "who-fits.together": {"en": "Two people side by side", "el": "Δύο άτομα δίπλα δίπλα"},
+  "who-fits.above": {"en": "The choices are just before this button.", "el": "Οι επιλογές είναι ακριβώς πριν από αυτό το κουμπί."},
   "who-fits.need": {"en": "Needs a sidewalk at least <b>{w} m</b> wide, on one side of the street or both.", "el": "Χρειάζεται πεζοδρόμιο με πλάτος τουλάχιστον <b>{w} μ.</b>, στη μία πλευρά του δρόμου ή και στις δύο."},
   "who-fits.is.fits": {"en": "Wide enough", "el": "Αρκετά φαρδύ"},
   "who-fits.is.hindered": {"en": "Wide enough, but something in the way", "el": "Αρκετά φαρδύ, αλλά με εμπόδια"},
