@@ -12,8 +12,7 @@ def figure(v, lang, d=None):
     return re.sub(r'(?<=\d)(?=(\d{3})+$)', '.', whole) + (f',{rest}' if rest else '')
 
 def put(text, lang, v):
-    """A text with its {gaps} filled. A number, or a text of nothing but digits, is written as above."""
+    """A text with its {gaps} filled. A number is written as above. A text stays as it is, also one of nothing but digits: it is a year, or a street called 1821."""
     def one(k):
-        x = v[k]; amount = isinstance(x, (int, float)) or isinstance(x, str) and re.fullmatch(r'\d{4,}', x)
-        return figure(x, lang) if amount and not PLAIN.fullmatch(k) else str(x)
+        x = v[k]; return figure(x, lang) if isinstance(x, (int, float)) and not PLAIN.fullmatch(k) else str(x)
     return re.sub(r'\{(\w+)\}', lambda m: one(m[1]), text)
