@@ -3,12 +3,13 @@ import csv, gzip, json
 from collections import defaultdict
 from pathlib import Path
 import pytest
+import town_files
 from conftest import street_of
 from test_map import ready
 from test_priority import ranking
 
 ROOT = Path(__file__).parent.parent
-ROWS = {p['id']: p for p in (f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'])}
+ROWS = {p['id']: p for p in (f['properties'] for f in town_files.inside(ROOT / 'data', json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']))}
 walks = lambda p: [(p[f'survey_sidewalk_{d}_class_m'], p[f'survey_sidewalk_{d}_condition']) for d in ('left', 'right')]
 LISTS = {
     'wide-road': ('#feature-problem-wide-road', lambda p: (p['survey_road_width_m'] or 0) >= 8 and all(w in ('none', '<1.0') for w, _ in walks(p))),

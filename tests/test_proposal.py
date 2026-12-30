@@ -12,7 +12,7 @@ from test_report import flat, report, section, streets
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 PARTS = town_files.files(ROOT / 'data')['athens']['map']['parts']
-ROWS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']]
+ROWS = [f['properties'] for f in town_files.inside(ROOT / 'data', json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'])]
 SIDES = ('left', 'right')
 read = lambda part: json.loads((ROOT / f'_site/athens-{part}-question.json').read_text(encoding='utf8'))
 line = re.compile(r'^\d\. (.*?): (.*)$', re.M)
