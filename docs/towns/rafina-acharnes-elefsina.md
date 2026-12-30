@@ -27,6 +27,16 @@
 - The widths on the map are from September 2021, before the plan, and prove nothing about it.
 - `ways` holds the OpenStreetMap ways that are meant. When OpenStreetMap splits one, a test fails and the numbers need another look.
 
+## Obstacles and broken slabs, in the centre of Rafina
+
+`python scripts/read_obstacles.py <cache_dir> data rafina` reads the map of the state of the sidewalks on PDF page 10 of the same chapter. `survey_sidewalk_left_obstacles` and `survey_sidewalk_right_obstacles` are `many` ("many obstacles and broken slabs", 4.4 km of street sides), `some` ("obstacles, slabs in good condition", 9.5 km) or `few` ("few or no obstacles, slabs in very good condition", 11.9 km), on 458 stretches of 88 streets.
+
+- The plan often rates parts of one side of a block differently. A word is kept only where it holds along more than half of the side: three quarters of the places must show a colour, and 70% of those the same one. Taking the usual half would have given 33.7 km instead of 25.8 km, with words that hold on a third of a side.
+- One pixel is 1.5 m, against 4.4 m in the map of widths. 37 of 39 blocks fit, 2.4 m off (median).
+- **Compared by eye**, 30 December 2026: every stretch was looked at on the picture itself. Three stretches had a side with the colour of the street beside it and were taken out, in `WRONG` in `scripts/read_obstacles.py`.
+- Its line for "no sidewalk" agrees with the map of widths: 7.6 km are missing on both, and 0.1 km have a rating here and no sidewalk there. Those stay blank, as do sides whose width is unknown.
+- The map of the whole municipality on page 9 is too coarse and disagrees with the widths. The one of Pikermi on page 11 is not used.
+
 ## Terms
 
 Rafina widths: Municipality of Rafina-Pikermi, mobility plan, chapter 8, September 2021, by VMC Techniki. The [site's terms](https://rafina-pikermi.gr/oroi-chrisis/) offer its content under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/gr/). Changed here: read from a map and joined to OpenStreetMap streets.

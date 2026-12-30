@@ -14,8 +14,8 @@
 const WHO = { wheelchair: [0.9, 'who-fits.wheelchair'], passing: [1.5, 'who-fits.passing'], together: [2, 'who-fits.together'] }; // metres. The sources are in who-fits.method
 const LOOK = { fits: ['w4', 5, 'who-fits.is.fits'], unknown: ['unknown', 1.5, 'who-fits.is.unknown'], narrow: ['w1', 3, 'who-fits.is.narrow'], ped: ['ped', 3, 'who-fits.is.ped'] }; // colour, thickness and text, the last on top
 const NEAR = {
-  wheelchair: ['dafni-ymittos', 'florina', 'kos', 'rafina'],
-  passing: ['acharnes', 'agios-nikolaos', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'kos', 'lykovrysi-pefki', 'rafina'],
+  wheelchair: ['dafni-ymittos', 'rafina'],
+  passing: ['acharnes', 'agios-nikolaos', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'lykovrysi-pefki', 'rafina'],
   together: ['acharnes', 'agios-nikolaos', 'athens', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'rafina'],
 };
 const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
@@ -63,7 +63,7 @@ export default {
     const to = can.includes(who) ? who : can[0]; // when the widths here do not answer it for this choice, the button names the one that they do
     box.innerHTML = `${choices}<div class="keys">` + ['fits', 'narrow', 'unknown', 'ped'].filter(k => k !== 'ped' || found.ped.length).map(k => `<div class="k" data-found="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${Math.max(2, LOOK[k][1])}px"></i><b>${T(LOOK[k][2])}</b><b>${T('km', { w: km(found[k]) })}</b></div>`).join('') + '</div>'
       + (roads && to ? `<button class="more" data-reach="ask">${to === who ? T('who-fits.reach.ask') : T('who-fits.reach.ask_for', { who: T(WHO[to][1]) })}</button>` : '')
-      + `<div class="un">${hindered.length ? T(`way.fits.${town}`, { n: km(hindered), all: km(found.fits) }) : T('who-fits.clear')}</div><details class="rest"><summary>${T('who-fits.how')}</summary><div>${['who-fits.method', 'who-fits.classes', ...(rows.some(p => p.visit_date) ? ['who-fits.visited'] : [])].map(k => `<p class="s">${T(k)}</p>`).join('')}</div></details>`;
+      + `<div class="un">${hindered.length ? T(`way.fits.${town}`, { n: km(hindered), all: km(found.fits) }) : T('who-fits.clear')}</div><details class="rest"><summary>${T('who-fits.how')}</summary><div>${['who-fits.method', 'who-fits.classes', ...(rows.some(p => p.visit_date) ? ['who-fits.visited'] : []), ...(rows.some(p => Fit.hindered(p, 'left') || Fit.hindered(p, 'right')) ? ['who-fits.marked'] : [])].map(k => `<p class="s">${T(k)}</p>`).join('')}</div></details>`;
     choose();
     const ask = box.querySelector('[data-reach=ask]'); if (ask) ask.onclick = () => { who = to; near = { here, at: null }; again('[data-reach=back]'); };
 

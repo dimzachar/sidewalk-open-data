@@ -28,6 +28,10 @@ def gone(p, d):
     if p.get(f'survey_sidewalk_{d}_class_m'): return p[f'survey_sidewalk_{d}_class_m'] == 'none'
     return not any(p.get(k) for k in (f'survey_sidewalk_{d}_max_m', f'survey_sidewalk_{d}_min_m', f'visit_sidewalk_{d}_max_m', f'outline_sidewalk_{d}_width_m', f'basemap_sidewalk_{d}_m'))
 
+def marked(p, d):
+    """The plan marks obstacles on the whole sidewalk (Rafina, Kos, Florina), so it is not called wide enough."""
+    return p.get(f'survey_sidewalk_{d}_obstacles') in ('many', 'some', 'under_1.5', 'up_to_4', 'over_7')
+
 def verdict(p):
     if p.get('survey_sidewalk_narrower_m') is not None: s = [(p[k], p[k]) for k in ('survey_sidewalk_narrower_m', 'survey_sidewalk_wider_m')]
     else: s = [side(p, 'left'), side(p, 'right')]
@@ -36,18 +40,18 @@ def verdict(p):
         state = sorted('missing' if w and gone(p, d) else 'blocked' if w and p.get(f'survey_at_obstacles_{d}_m') == 0 else 'other' for w, d in zip(s, ('left', 'right')))
         if state == ['missing', 'missing']: return 'none'
         if state in (['blocked', 'blocked'], ['blocked', 'missing']): return 'blocked' if state[1] == 'blocked' else 'blocked_one'
-    if any(w and w[0] >= NEED for w in s): return 'fits'
+    if any(w and w[0] >= NEED for w in s): return 'fits' if any(w and w[0] >= NEED and not marked(p, d) for w, d in zip(s, ('left', 'right'))) else 'wide'
     return 'narrow' if all(w and (w[1] < NEED or w[0] < w[1] == NEED) for w in s) else 'unknown'
 
 def rows(name): return [f['properties'] for f in json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']]
 
 def test_the_card_judges_every_stretch_as_the_dataset_says(visit):
     page = ready(visit(), False); seen = set()
-    for name in ('segments', 'athens', 'chania', 'piraeus', 'larissa', 'rafina', 'thessaloniki', 'heraklion'):
+    for name in ('segments', 'athens', 'chania', 'piraeus', 'larissa', 'rafina', 'kos', 'florina', 'thessaloniki', 'heraklion'):
         data = rows(name); keep = [{k: v for k, v in p.items() if 'sidewalk' in k or 'obstacles' in k} for p in data]
         found = page.evaluate('([rows, need]) => rows.map(p => Fit.card(p, need))', [keep, NEED]); assert found == [verdict(p) for p in data], name
         seen |= set(found)
-    assert seen == {None, 'none', 'blocked', 'blocked_one', 'narrow', 'fits', 'unknown'}
+    assert seen == {None, 'none', 'blocked', 'blocked_one', 'narrow', 'fits', 'wide', 'unknown'}
 
 @pytest.mark.parametrize('town, wanted', [('chania', 'fits'), ('chania', 'unknown'), ('rafina', 'none'), ('chania', 'narrow')])
 def test_the_answer_comes_before_the_widths_and_says_what_it_leaves_out(visit, town, wanted):

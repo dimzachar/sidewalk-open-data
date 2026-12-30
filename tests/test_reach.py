@@ -75,7 +75,7 @@ def metres(links, at, kinds, need):
     left = lambda n: max(0, FAR - best.get(n, math.inf))
     return sum(min(m, left(a) + left(b)) for _, a, b, m in may)
 
-@pytest.mark.parametrize('town, who', [('dafni-ymittos', 'wheelchair'), ('kos', 'passing'), ('chalkida', 'together'), ('florina', 'passing')])
+@pytest.mark.parametrize('town, who', [('dafni-ymittos', 'wheelchair'), ('rafina', 'passing'), ('chalkida', 'together'), ('florina', 'passing')])
 def test_the_page_reaches_what_the_data_gives(visit, town, who):
     links, need, extra = network(town), NEEDS[who], {'steps'} if who == 'together' else set()
     # a junction where every street is wide enough, so that it does not matter which of them the press lands on

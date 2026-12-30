@@ -22,6 +22,19 @@ The picture is 1,501 x 972 pixels, and one pixel is 0.76 m. A street is a white 
 - The plan says in words that Μεγάλου Αλεξάνδρου, Νικολάου Χάσου, 25ης Μαρτίου and Στεφάνου Δραγούμη are mostly over 1.5 m wide, and most other streets of the centre are not. The reading says the same.
 - The plan prints no lengths or shares for the classes, so there is no figure of its own to compare with.
 
+## Obstacles
+
+`python scripts/read_obstacles.py <cache_dir> data florina` reads figure 17 of the same plan, PDF page 52: how many obstacles stand on each 100 m of sidewalk. `survey_sidewalk_left_obstacles` and `survey_sidewalk_right_obstacles` are `0` (5.6 km of street sides), `up_to_4` (6.2 km) or `over_7` (1.7 km), on 184 stretches of 42 streets.
+
+- The legend also has "up to 2", drawn on two streets at the northern edge that are not read, and "up to 6", drawn on none.
+- As in figure 14, the yellow of the lines is stronger than the yellow of the legend. The order of the colours leaves no doubt.
+- 32 of 33 parts of the picture fit, 4.2 m off in the middle case. Each stretch looks for its own strip, as for the widths.
+- **Compared by eye**, 30 December 2026: all 184 stretches were looked at on the picture itself. No mistake was found.
+- The plan says in words that Καπετάν Βαγγέλη and Βασιλέως Γεωργίου have many obstacles, and that shop goods take up part of the sidewalk on Μεγάλου Αλεξάνδρου, Νικολάου Χάσου, Σαρανταπόρου and 25ης Μαρτίου. The first two are read as over 7 per 100 m.
+- It names the kinds (signs, lights, poles, café tables, illegally parked cars and motorbikes) but not which stands where, nor the day of the count.
+- A side whose width is unknown or that has no sidewalk stays blank.
+- A sidewalk with `up_to_4` or `over_7` is no longer called wide enough for a wheelchair, but unknown. So "How far in 10 minutes?" is no longer offered for a wheelchair here, only for the two wider needs: `tests/test_reach.py` sets the limit.
+
 ## Terms
 
-The site and the plan state no reuse terms. Only the widths are used, with credit to the Municipality of Florina and to I. Kougianos and Associates, who made the plan. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
+The site and the plan state no reuse terms. Only the widths and the obstacles are used, with credit to the Municipality of Florina and to I. Kougianos and Associates, who made the plan. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.

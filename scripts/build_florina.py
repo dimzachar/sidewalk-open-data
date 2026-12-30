@@ -84,7 +84,8 @@ def layers(rgb):
     for x0, y0, x1, y1 in SKIP: ink[y0:y1, x0:x1] = False
     return (ink | (rgb.max(-1) < 130)).astype(np.uint8), np.where(ink, d.argmin(0) + 1, 0).astype(np.uint8), ink
 
-def build(cache, data):
+def colours(cache):
+    """(the picture, its place, the streets, {number of a street: {1: left, -1: right}, each a class or None}). read_obstacles.py reads the plan's map of obstacles with it too."""
     folder = f'{cache}/{TOWN}'; S = build_picture_towns.streets(folder, BOX); lines = [s[4] for s in S]
     rgb, _ = build_picture_towns.picture(build_picture_towns.study(PLAN, folder), PAGE, WIDTH)
     drawn, classes, ink = layers(rgb); H, W = rgb.shape[:2]
@@ -100,6 +101,10 @@ def build(cache, data):
     unclear = shared({i: s for i, s in strips.items() if s}, lines)
     got = {i: {s: None if k is None or (i, s) in unclear else COLOURS[k][0] for s, k in read(lines[i], A, drawn, classes, found).items()}
            if found else {1: None, -1: None} for i, found in strips.items()}
+    return rgb, A, S, got
+
+def build(cache, data):
+    rgb, A, S, got = colours(cache); lines = [s[4] for s in S]
     known = unary_union([lines[i].buffer(30) for i, g in got.items() if any(g.values())]).buffer(-25)
     rows = []
     for i, g in got.items():
