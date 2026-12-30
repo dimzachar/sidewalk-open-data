@@ -74,7 +74,7 @@ def test_a_town_without_widths_is_asked_about_measuring_and_nothing_is_claimed(t
     plan = PLANS.get(town); held = (plan or {}).get('recorded'); works = (ROOT / f'data/proposed/{town}.json').exists()      # what the plan's public maps propose: tests/test_proposed.py
     for lang, parts in read(f'{town}-question.json').items():
         T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign')
-        known = [x for x in known.split('\n') if not (works and x.startswith(T('measure.proposed').split('{')[0]))]; assert known == [T('measure.none').replace('{url}', ADDRESS), T('measure.law'), *([plan[lang]] if plan else []), *([held[lang]] if held else [])]
+        known = [x for x in known.split('\n') if not (works and x.startswith(T('measure.proposed').split('{')[0]))]; assert known == [T('measure.law'), *([plan[lang]] if plan else []), *([held[lang]] if held else []), T('measure.none').replace('{url}', ADDRESS)]      # the law first: what a map lacks is no reason for a municipality to answer
         second = 'measure.works_proposed' if works else 'measure.plan' if not plan else asked(plan, plan.get('online'))      # nobody asks whether there is a plan that is known, nor whether an approved one was approved
         assert ask.split('\n') == [T('ask'), f"1. {T('measure.recorded' if held else 'measure.data')}", f'2. {T(second)}', f"3. {T('measure.next')}"]
         assert '5553/2021' in sources and (not plan or plan['url'] in sources and sources.endswith((held or plan)['url'])); whole = '\n'.join([subject, *known, ask, sign]); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|\d+ ?%|[\d.,]+ (m|μ)\b', whole)

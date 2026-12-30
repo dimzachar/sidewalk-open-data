@@ -127,12 +127,12 @@ DEADLINE = 'https://prasinotameio.gr/paratasi-prothesmias-tis-drasis-schedia-ast
 
 def about_measuring(data, texts, town, t):
     """{el, en} for a town whose sidewalks no source here gives a width for. It claims nothing about them: it asks whether they were measured, about the accessibility plan that law 4819/2021 asks for, and what is planned.
-    access_plan in data/towns/<town>.json is what is known of that plan. The question then does not ask whether there is one: it asks whether it was approved, or, where that is known too, what was done since. Where the municipality says that data on the streets were recorded for the plan (`recorded`), the first question asks it to publish them. Where the public maps of the plan propose works (build_proposed.py), it gives their sums and asks which are done. {} for a town with sidewalk widths."""
+    access_plan in data/towns/<town>.json is what is known of that plan. The question then does not ask whether there is one: it asks whether it was approved, or, where that is known too, what was done since. It opens with the law and the plan, because a municipality has to answer for these, and what this map lacks comes last. Where the municipality says that data on the streets were recorded for the plan (`recorded`), the first question asks it to publish them. Where the public maps of the plan propose works (build_proposed.py), it gives their sums and asks which are done. {} for a town with sidewalk widths."""
     if {'walk', 'obstacles'} & {*t['map']['views']}: return {}
     known, out = t.get('access_plan'), {}; held = (known or {}).get('recorded'); works = build_proposed.load(data, town); plan = 'measure.works_proposed' if works else 'measure.plan' if not known else asked(known, known.get('online'))
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v)
-        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.none', url=SITE), W('measure.law'), *([known[lang]] if known else []), *([W('measure.proposed', **build_proposed.said(works, lang))] if works else []), *([held[lang]] if held else [])]),
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.law'), *([known[lang]] if known else []), *([W('measure.proposed', **build_proposed.said(works, lang))] if works else []), *([held[lang]] if held else []), W('measure.none', url=SITE)]),
                      '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate(('measure.recorded' if held else 'measure.data', plan, 'measure.next'), 1))]),
                      '\n'.join([W('measure.sources', url=DEADLINE), *([W('measure.plan_source', url=known['url'])] if known else []), *([W('measure.proposed_source', url=works['plan']['page'])] if works else []), *([W('measure.recorded_source', url=held['url'])] if held else [])]), W('sign')]
     return out
