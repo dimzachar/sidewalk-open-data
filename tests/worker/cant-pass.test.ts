@@ -80,6 +80,25 @@ it("forgets who pressed after the day, and counts the connection again", async (
 	expect(await rows("cant_pass")).toMatchObject([{ count: 2 }]);
 });
 
+it("forgets who pressed on an earlier day when somebody only opens a street", async () => {
+	await press(address(9), street);
+	for (const t of ["cant_pass_seen", "cant_pass_salt"]) {
+		await env.REPORTS.prepare(`UPDATE ${t} SET day = date('now', '-1 day')`).run();
+	}
+	await read("athens");
+	expect([await rows("cant_pass_seen"), await rows("cant_pass_salt")]).toEqual([[], []]);
+	expect(await rows("cant_pass")).toMatchObject([{ count: 1 }]);
+});
+
+it("makes every code of a day with the same random number", async () => {
+	await Promise.all([11, 12, 13].map(async (n) => press(address(n), street)));
+	const [{ salt }, ...others] = await rows("cant_pass_salt");
+	expect(others).toEqual([]);
+	expect(salt).toMatch(/^[0-9a-f]{64}$/);
+	expect(await press(address(12), street)).toMatchObject([409, { code: "again" }]);
+	expect(await rows("cant_pass_salt")).toMatchObject([{ salt }]);
+});
+
 it("takes 20 streets a day from one connection", async () => {
 	await press(address(6), street);
 	const [{ who }] = await rows("cant_pass_seen");

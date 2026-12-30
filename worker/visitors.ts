@@ -5,9 +5,10 @@ import segmentIds from "./segment-ids.json" with { type: "json" };
 const known = new Set<string>(segmentIds);
 const PARTS = new Set(["road", "left", "right", "other"]);
 const REPORTS_A_DAY = 300;
-const FAULTS_A_DAY = 50; // each fault reads the rows of its day, and the free plan has 5 million rows a day
+/** From pages, and as many of the Worker itself, so that the one never takes the room of the other. Each fault reads the rows of its day, and the free plan has 5 million a day. */
+const FAULTS_A_DAY = 50;
 /** The day on which there was no room left. It saves counting the rows again for every refusal. */
-const full = { reports: "", faults: "" };
+const full = { reports: "", page: "", worker: "" };
 const today = () => new Date().toISOString().slice(0, 10);
 const noRoom = () => reply("today", "Too many reports today. Please try again tomorrow.", 429);
 const MAX_BYTES = 4000;
@@ -106,17 +107,17 @@ async function saveFault(body: Message): Promise<Response> {
 }
 
 export async function recordFault(source: "page" | "worker", message: string, place: string): Promise<void> {
-	if (full.faults === today() || !(await env.ALL_WRITES.limit({ key: "fault" })).success) {
+	if (full[source] === today() || !(await env.ALL_WRITES.limit({ key: `fault ${source}` })).success) {
 		return;
 	}
 	const added = await env.REPORTS.prepare(
 		`INSERT INTO faults (source, message, place, version) SELECT ?1, ?2, ?3, ?4
-		 WHERE (SELECT count(*) FROM faults WHERE day = date('now')) < ?5
+		 WHERE (SELECT count(*) FROM faults WHERE day = date('now') AND source = ?1) < ?5
 		 ON CONFLICT DO UPDATE SET count = count + 1, last_at = excluded.last_at`,
 	)
-		.bind(source, message.slice(0, 300), place, env.VERSION, FAULTS_A_DAY)
+		.bind(source, message.slice(0, 300), place.slice(0, 200), env.VERSION, FAULTS_A_DAY)
 		.run();
 	if (!added.meta.changes) {
-		full.faults = today();
+		full[source] = today();
 	}
 }

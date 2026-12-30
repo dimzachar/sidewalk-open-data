@@ -4,6 +4,7 @@ import { afterEach, beforeAll, beforeEach, expect, inject, it, vi } from "vite-p
 import { copyAndRestore } from "../../worker/backup.ts";
 import { BATCHES, FREE_FETCHES, LAYERS, note, PAGES, runChecks } from "../../worker/checks.ts";
 import { visitorOf } from "../../worker/limits.ts";
+import { recordFault } from "../../worker/visitors.ts";
 import ids from "../../worker/segment-ids.json" with { type: "json" };
 
 const SITE = "https://map.example";
@@ -109,6 +110,16 @@ it("counts the same fault once a day", async () => {
 	}
 	const { results } = await env.REPORTS.prepare("SELECT source, message, count FROM faults").all();
 	expect(results).toEqual([{ source: "page", message: "map broke", count: 3 }]);
+});
+
+it("keeps room for the faults of the Worker when a page has sent many, and never more than the start of a long address", async () => {
+	await env.REPORTS.prepare(
+		`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 50)
+		 INSERT INTO faults (source, message, version) SELECT 'page', i, 'v' FROM n`,
+	).run();
+	await recordFault("worker", "broke", `/${"x".repeat(9000)}`);
+	const { results } = await env.REPORTS.prepare("SELECT message, length(place) AS long FROM faults WHERE source = 'worker'").all();
+	expect(results).toEqual([{ message: "broke", long: 200 }]);
 });
 
 it("notices a change in the municipality's data, but not in an outage", async () => {
