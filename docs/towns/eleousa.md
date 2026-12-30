@@ -32,6 +32,10 @@ The drawing's legend does not explain the layer of the sidewalks. That they are 
 
 Road widths, crossings and ramps, and the other villages of the municipality. The study's proposed pedestrian streets are not used.
 
+## Street names
+
+529 stretches (24.0 km) without a name in OpenStreetMap have the one written on sheet Γ-02 of the same drawing: `street_name_source` is `municipality` there. `python scripts/add_town_names.py eleousa <cache_dir> data`, run after the script that builds the town, adds them and says when a name counts.
+
 ## Terms
 
-The municipality's [terms of use](https://www.zitsa.gov.gr/terms) do not allow its content to be changed, copied, displayed in public or used commercially. The widths are published here with credit to the municipality, on the decision of the owner of this map, and stay out of the common tables of the open dataset. Street lines and names: OpenStreetMap contributors, ODbL.
+The municipality's [terms of use](https://www.zitsa.gov.gr/terms) do not allow its content to be changed, copied, displayed in public or used commercially. The widths are published here with credit to the municipality, on the decision of the owner of this map, and stay out of the common tables of the open dataset. Street lines and names: OpenStreetMap contributors, ODbL. Some street names: the same drawing.
