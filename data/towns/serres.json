@@ -95,8 +95,8 @@
  "open_data": {
   "town": {
    "coverage": {
-    "en": "34 street sections on the six routes of the plan, about 10 km. The rest of the city is not covered.",
-    "el": "34 οδικά τμήματα στις έξι διαδρομές του σχεδίου, περίπου 10 χλμ. Η υπόλοιπη πόλη δεν καλύπτεται."
+    "en": "34 street sections on the six routes of the plan, about 10 km. The plan mostly picked streets whose sidewalks are over 1.5 m. The rest of the city is not covered, and its sidewalks are probably narrower.",
+    "el": "34 οδικά τμήματα στις έξι διαδρομές του σχεδίου, περίπου 10 χλμ. Το σχέδιο επέλεξε κυρίως δρόμους με πεζοδρόμια πάνω από 1,5 μ. Η υπόλοιπη πόλη δεν καλύπτεται, και τα πεζοδρόμιά της είναι πιθανό να είναι πιο στενά."
    },
    "licence": null,
    "terms_url": "https://www.serres.gr/oroi-chrisis/",
