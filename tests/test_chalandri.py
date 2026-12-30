@@ -264,6 +264,12 @@ def test_a_card_names_the_visits(visit):
     assert 'visits in December 2023 and January 2024' in card and 'PDF page' in card and 'undefined' not in card and '{' not in card
     assert page.locator('#card a[href$="SAP_Xalandriou_P1.pdf"]').count()
 
+def test_the_credit_names_the_visits_beside_the_map():
+    """The council question, /homes, /duel and the open dataset give the sources in the words of the credit."""
+    index = json.loads((ROOT / '_site/data/v1/index.json').read_text(encoding='utf8'))['towns']['chalandri']['credit']; question = json.loads((ROOT / '_site/chalandri-question.json').read_text(encoding='utf8'))
+    for l, words in (('en', ('2018', 'visits of December 2023 and January 2024')), ('el', ('2018', 'αυτοψίες του ίδιου σχεδίου τον Δεκέμβριο του 2023'))):
+        for text in (index[l], '\n'.join(question[l])): assert all(w in text for w in words), l
+
 def test_a_card_shows_the_usual_and_the_widest_width_and_no_date(visit):
     page = opened(visit); find(page, 'Μπιζανίου')
     page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Μπιζανίου')")

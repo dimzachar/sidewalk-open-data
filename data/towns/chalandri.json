@@ -94,8 +94,8 @@
     "el": "Το σχέδιο: οι όροι του ιστοτόπου επιτρέπουν τα έγγραφά του μόνο για ενημέρωση και για μη εμπορική ή προσωπική χρήση, χωρίς αλλαγές σε αυτά. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και τα πλάτη του κειμένου του, με αναφορά του δήμου. Τα περιγράμματα του Κάτω Χαλανδρίου: η υπηρεσία χαρτών δηλώνει ότι δεν υπάρχουν χρεώσεις ούτε περιορισμοί πρόσβασης, και δεν ονομάζει άδεια για αυτό το επίπεδο. Αυτές οι γραμμές μένουν χωριστά από τους κοινούς πίνακες."
    },
    "credit": {
-    "en": "Widths: Municipality of Chalandri, mobility plan of 2018 in the accessibility plan of 2024, and measured from its walkability layer. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Χαλανδρίου, ΣΒΑΚ του 2018 στο σχέδιο αστικής προσβασιμότητας του 2024, και μετρήσεις από το επίπεδό του «Βαδισιμότητα». Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: Municipality of Chalandri, mobility plan of 2018 in the accessibility plan of 2024, that plan’s own visits of December 2023 and January 2024, and measured from its walkability layer. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Χαλανδρίου, ΣΒΑΚ του 2018 στο σχέδιο αστικής προσβασιμότητας του 2024, αυτοψίες του ίδιου σχεδίου τον Δεκέμβριο του 2023 και τον Ιανουάριο του 2024, και μετρήσεις από το επίπεδό του «Βαδισιμότητα». Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": ["lines", "names"],
    "in_combined_file": false,

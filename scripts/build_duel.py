@@ -14,6 +14,7 @@ import functools, hashlib, html, json, os, re
 from PIL import Image, ImageDraw
 import build_homes, build_town_pictures as B, kept_pictures, page_folds, town_files
 from address import SITE
+from figures import figure
 from page_folds import fold, folds, tabs
 
 NONE, SHARES = 95, (100, 90, 80, 70, 60, 50)      # percent, the highest first
@@ -92,13 +93,13 @@ def links(out, texts, known, about, C, preview):
     write('result/areas', T('duel.preview.area_result'), both('duel.preview.area_result_about'), {'say': texts['duel.preview.area_result_about']['el']}, ['a', 'b'])
     for town, t in known.items():
         if not t['how']: continue
-        narrow = T(f"homes.{'bad' if t['marks'] else 'only'}.{t['reach']}", w=f"{t['limit']:.2f}".removesuffix('0')); credit = f"{about[town]['credit']['el'].rstrip('.')}.{' ' + about[town]['licence'] + '.' if about[town]['licence'] else ''}"
+        narrow = T(f"homes.{'bad' if t['marks'] else 'only'}.{t['reach']}", w=figure(t['limit'], 'el', 1 if round(t['limit'], 1) == t['limit'] else 2)); credit = f"{about[town]['credit']['el'].rstrip('.')}.{' ' + about[town]['licence'] + '.' if about[town]['licence'] else ''}"
         for level in (*(['none'] if t['marks'] else []), *SHARES, 'any'):
             if level == 'none': words = {'share': 100, 'say': T('duel.picture.none')}
             elif level == 'any': words = {'say': T('duel.picture.any')}
-            else: words = {'share': level, 'figure': T('duel.picture.least', n=level) if level < 100 else '100%', 'say': texts['duel.picture.of']['el'].replace('{w}', narrow)}      # not with T(), which writes the full stop of "μ." as a decimal comma
+            else: words = {'share': level, 'figure': T('duel.picture.least', n=level) if level < 100 else '100%', 'say': texts['duel.picture.of']['el'].replace('{w}', narrow)}
             title = T('duel.title'); name = t['name']['el']
-            claim = f"{name}: {words['figure']} {words['say']}. " if level not in ('none', 'any') else f"{name}: {words['say']}. " if level == 'none' else ''
+            claim = f"{name}: {words['figure']} {words['say'].rstrip('.')}. " if level not in ('none', 'any') else f"{name}: {words['say']}. " if level == 'none' else ''
             write(f'{town}-{level}', title, claim + both('duel.preview.about'), {**words, 'level': level, 'mine': name, 'yours': T('duel.picture.yours'), 'credit': credit if words.get('share') is not None else ''}, ['a'])
 
 # ---- the page
