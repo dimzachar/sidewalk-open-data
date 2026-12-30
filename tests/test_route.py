@@ -55,6 +55,11 @@ def test_the_shortest_route_is_the_shortest(routes, town):
         if r: found += 1; assert r['m'] == pytest.approx(want, abs=1.5), t
     assert found > 10
 
+def test_a_street_drawn_with_two_small_gaps_in_a_row_is_whole(routes):
+    """Ερυθρού Σταυρού beside the hospital of Agios Nikolaos: its two pieces end 1.7 m apart, and a third street ends between them, under 1 m from both."""
+    a, b = (next(f['geometry']['coordinates'][-1 if n else 0] for f in SEGMENTS if f['properties'].get('id') == i) for n, i in enumerate(('6f56450e-0000', '12d5e666-0155')))
+    trip = ('agios-nikolaos', a, b); [r] = routes([trip]); assert r['m'] == pytest.approx(shortest('agios-nikolaos', *map(tuple, trip[1:])), abs=1.5) and r['m'] < 100
+
 def test_the_other_route_has_less_without_sidewalk_and_is_never_shorter(routes):
     trips = pairs('agios-nikolaos') + pairs('elounda'); better = 0
     without = lambda r: sum(r['by'].get(k, 0) for k in ('none', 'steps', 'unknown'))
