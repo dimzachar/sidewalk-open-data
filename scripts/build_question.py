@@ -54,13 +54,20 @@ def about_plan(texts, lang, t, more=()):
     if not known: return [], []
     return [f"{known[lang]} {words(texts, lang, asked(known, True))}", *more], [words(texts, lang, 'measure.plan_source', url=known['url'])]
 
+def city_check(texts, lang, t, part='all'):
+    """How many of the sidewalk sides that the city checked for the draft of its own plan have less than 1.50 m free of obstacles, in the whole city or one district ("city_check" in the map of its file, Athens), and where that is
+    from: ([line], [source]). Both empty in every other town."""
+    if 'city_check' not in t['map']: return [], []
+    n, under = t['map']['city_check'][part]
+    return [words(texts, lang, 'city_check' if part == 'all' else 'part.city_check', all=n, n=under)], [words(texts, lang, 'city_check_source')]
+
 def about_works(data, texts, lang, town):
     """What the final proposal of the municipality's accessibility plan would build (data/works/<town>.json, Irakleio), with the question what became of it, as one line for the list of questions: [line], or [] in every other town."""
     if not os.path.exists(at := f'{data}/works/{town}.json'): return []
     with open(at, encoding='utf8') as f: d = json.load(f)
     return [words(texts, lang, f'works.{town}', **d['plan']['metres'], ramps=len(d['points']['ramp']))]
 
-def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=(), own=None, parked=0, path=(), access=([], []), blocked=None):
+def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=(), own=None, parked=0, path=(), access=([], []), blocked=None, checked=([], [])):
     """told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language.
     marked: the metres of the sides of these stretches with something in a wheelchair's way, and what it is. year: that of the survey.
     poor: [metres of those sides in poor condition, all with a rating], or nothing. It stands in the same paragraph, and marked then has no serious damage on those sides (told in in_the_way.py).
@@ -71,6 +78,7 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     It then asks about that, in place of the streets that are still unknown.
     access: what about_plan() gives. Its lines, too, take the place of the streets that are still unknown.
     blocked: what the plan's own map of obstacles or of the condition says of the whole town (on_the_map in in_the_way.py). It stands under the finding, and the question then asks when this will be put right.
+    checked: what city_check() gives. Its line stands under the finding.
     ramps: what the source records of the ramps there (ramps_on in in_the_way.py), or None."""
     W = lambda key, **v: words(texts, lang, key, **v); numbered = lambda lines: [f'{n}. {line}' for n, line in enumerate(lines, 1)]
     rated = f'ramps.source.{town}' in texts; bad, every = in_the_way.ramps_told(ramps or {}, 'rated'); said = in_the_way.ramps_said(ramps or {}, texts, lang, rated)
@@ -78,8 +86,8 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     state = [*([W('poor', year=year, n=poor[0], all=poor[1])] if poor else []), *([W('marked_also' if poor else 'marked', year=year, n=marked[0], kinds=named(marked[1]))] if marked[0] else [])]
     slopes = ' '.join([*([W('crossings', year=year, all=said)] if said else []), *([W('ramps_rated', year=year, bad=bad, all=every)] if bad else [])]) if rated else W('ramps', year=year, all=said) if said else ''
     there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
-    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *mapped(texts, lang, town, blocked), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['metres']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
-            '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *([put_right(texts, town, blocked)] if blocked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *access[0]])]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *([W(f'clear_source.{town}')] if blocked else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
+    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *checked[0], *mapped(texts, lang, town, blocked), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['metres']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
+            '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *([put_right(texts, town, blocked)] if blocked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *access[0]])]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *checked[1], *([W(f'clear_source.{town}')] if blocked else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def at_obstacles(data, texts, town, t, told, about):
     """{el, en} for a town whose source measured the width left at the narrowest point of each side of a block, on routes that it had chosen (Piraeus). It asks first to clear what can be cleared: never where the sidewalk

@@ -164,6 +164,9 @@ const Report = (() => {
   /** On how many parts of the streets that a plan describes after visits too little is left for a wheelchair at the narrowest point (Chalandri): "parts_left" in the town's file, which tests/test_question.py counts again. */
   const partsLeft = ({ T, area, num }) => { const n = TOWNS[area].parts_left; return n ? `<li class="parts-left"><b>${T('council.parts', { ...n, w: num(.9, 1) })}</b><br><span class="s">${T('council.parts_basis')}</span></li>` : ''; };
 
+  /** On how many of the sidewalk sides that the city checked for the draft of its own plan (Athens) less than 1.50 m is free of obstacles, in the whole city or the open district: "city_check" in the town's file, which tests/test_city_check.py counts again. */
+  const checked = ({ T, area, part }) => { const [all, n] = TOWNS[area].city_check?.[part || 'all'] || []; return n ? `<li class="check"><b>${T('council.check', { n, all })}</b><br><span class="s">${T('council.check_basis')}</span></li>` : ''; };
+
   /** On how much of the sidewalks a plan's own map finds obstacles (Rafina, Kos, Florina), or the condition in one of its lowest steps (six towns, scripts/read_quality.py). The map of Kos is used only for where too little is left, so it is held against the sidewalks of 1.5 m or more: on_the_map() in scripts/in_the_way.py is the same. */
   function mapped({ T, area, num, rows }) {
     const said = v => `<li class="mapped"><b>${T('obstacles.' + area, v)}</b><br><span class="s">${T('obstacles.basis.' + area)}</span></li>`;
@@ -261,7 +264,7 @@ const Report = (() => {
     // the headline is the first figure, so its sentence is not repeated in the list. Its basis is
     const list = document.createElement('div'); list.innerHTML = words?.figures || ''; const lead = list.querySelector('li'); let basis = [say.figure, say.share].filter(Boolean).join(' ');
     if (lead && !crete && lead.querySelector('b').textContent.startsWith(headline)) { basis = (t.sees('obstacles') ? basis + ' ' : '') + lead.querySelector('.s').innerHTML; lead.remove(); }
-    list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t) + surveyed(t) + partsLeft(t) + mapped(t));
+    list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t) + surveyed(t) + partsLeft(t) + checked(t) + mapped(t));
     const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
       ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang], own.town_hall?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}

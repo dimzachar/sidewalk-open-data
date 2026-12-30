@@ -94,6 +94,15 @@ def page(path, table):
     keep = lambda s: {k: v for k, v in s.items() if v not in (None, 0, '') and k not in ('page', 'street', 'side')}
     return {'plan': d['plan'], 'all': n, 'sides': [{**keep(s), **({'note': re.sub(r'(?<!\d)(\d)\.(\d{1,2})(?!\d)', r'\1,\2', s['note'])} if s['note'] else {}), 'lines': [[[round(v, 6) for v in c] for c in l] for l in s['lines']]} for s in d['sides']]}
 
+def counted(d, features):
+    """{district, and "all": [rows on the map, those that answer "under 1.50 m"]}. A row belongs to the district of the street next to the middle of its lines. d: athens.json. The answer goes in "city_check" of data/towns/athens.json, for the
+    question, the proposals of the districts and the report, and tests/test_city_check.py works it out again."""
+    shapes = [LineString([metric(*c) for c in x['geometry']['coordinates']]) for x in features]; tree, out = STRtree(shapes), collections.defaultdict(lambda: [0, 0])
+    for s in d['sides']:
+        middle = LineString([metric(*c) for c in max(s['lines'], key=len)]).interpolate(.5, normalized=True)
+        for k in ('all', str(features[tree.nearest(middle)]['properties']['district'])): out[k][0] += 1; out[k][1] += s['free'] == 'under'
+    return dict(sorted(out.items()))
+
 def main(kml, data):
     with open(f'{data}/checks/athens.csv', encoding='utf8', newline='') as f: table = [{**r, 'row': int(r['row']), 'page': int(r['page'])} for r in csv.DictReader(f)]
     with open(f'{data}/athens.geojson', encoding='utf8') as f: town = json.load(f)
@@ -119,6 +128,7 @@ def main(kml, data):
     with open(f'{data}/athens.geojson', 'w', encoding='utf8') as f: f.write('{"type":"FeatureCollection","features":[\n' + ',\n'.join(map(dump, town['features'])) + '\n]}\n')
     with open(f'{data}/athens.csv', encoding='utf8', newline='') as f: end = '\r\n' if '\r\n' in f.readline() else '\n'
     with open(f'{data}/athens.csv', 'w', encoding='utf-8-sig', newline='') as f: w = csv.DictWriter(f, town['features'][0]['properties'], lineterminator=end); w.writeheader(); w.writerows(x['properties'] for x in town['features'])
+    print('city_check in data/towns/athens.json:', dump(counted({'sides': rows}, town['features'])))
     print(len(rows), 'rows on the map,', len({r for v in on.values() for r in v}), 'on a stretch,', len(on), 'sides of', len({j for j, _ in on}), 'stretches;', dict(why))
 
 if __name__ == '__main__': main(*sys.argv[1:])

@@ -40,7 +40,7 @@ def test_it_asks_only_what_the_council_can_do():
 @pytest.mark.parametrize('part', PARTS)
 def test_the_report_of_the_district_prints_it_with_its_own_first_streets_on_four_pages(visit, part, locale):
     lang = locale[:2]; page = ready(visit(town=f'athens-{part}', locale=locale)); ttl = page.inner_text('#ttl'); sheets = report(page); want = read(part)[lang]; asked = section(page, 'question'); fix = section(page, 'fix')
-    assert len(sheets) <= 4 and flat(want[1]) == flat(ttl) + '.' and [n for n, _ in line.findall(want[2])] == streets(fix)[:5]
+    assert len(sheets) <= 4 and flat(want[1].split('\n')[0]) == flat(ttl) + '.' and want[1].count('\n') == 1 and [n for n, _ in line.findall(want[2])] == streets(fix)[:5]
     for row, (_, said) in zip(fix.locator('tbody tr').all(), line.findall(want[2])): there = flat(row.text_content()); assert all(re.search(rf'(?<![\d.]){re.escape(n)} (μ|m)\b', there) for n in re.findall(r'(?:σε|for) ([\d.]+) ', said)), (said, there)
     assert [flat(p) for p in asked.locator('.un p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != 4] and flat(asked.locator('h2').text_content()) == TEXT['council.question_part'][lang]
     assert any(flat(TEXT['council.question_part'][lang]) in flat(p.get_text()) and flat(want[0]) in flat(p.get_text()) for p in sheets) and not page.problems      # the heading is not left behind at the foot of a page

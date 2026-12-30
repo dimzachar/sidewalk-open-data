@@ -27,6 +27,7 @@
    - Where a plan promised this street a wider sidewalk and it is still too narrow (site/features/promised.js), the text says so, with the page of the plan and what was said since.
      scripts/build_promised.py writes that part.
    - Where the municipality's own plan has a finding about its sidewalks (finding in data/towns/<town>.json), the text quotes it with its page, only where it fits without leaving anything out.
+   - Where the city checked this street itself for the draft of its plan (Athens, city-check.js), the text says that instead, on how many of the checked sides, also where other details have to go for it.
    - A street without a name is called by where it is, with its point on the map (nameless.js).
    - From 10 presses on it also says how often "I can't pass here" was pressed for the street, and what that number is (site/cant-pass.js).
    - It is in Greek, because the municipality reads it. The English page has a translation, with the names in Latin letters.
@@ -311,6 +312,14 @@ function place(l, { from: a, to: b, on }) {
 /** What the municipality is asked, all in one place near the top, because an official reads the first lines and then decides who gets the letter. */
 const asks = (t, first, ramps, path) => [...first, ...(ramps && path ? ['ask-town.ask_both'] : ramps ? ['ask-town.ask_ramps'] : path ? ['ask-town.ask_guide'] : []), 'ask-town.forward'].map(key => t(...[key].flat())).join('\n');
 
+/** What the city's own check finds on these stretches (city-check.js, Athens), {el, en, url}: on how many of the sides that it checked too little is free of obstacles, and on how many the surface is unsuitable. null where it finds neither. */
+async function check(on, get) {
+  const rows = new Set(on.flatMap(s => SIDES.flatMap(d => (s.p[`city_check_${d}`] || '').split(';').filter(Boolean).map(Number)))); if (!rows.size) return null;
+  const { plan: from, sides } = await get(`${TOWNS[on[0].p.settlement].file}-check.json`), here = sides.filter(s => rows.has(s.row)), free = here.filter(s => s.free === 'under').length, floor = here.filter(s => s.floor === 'poor').length;
+  if (!free && !floor) return null;
+  const said = l => { const { t } = words(l); return t('ask-town.check', { all: here.length, found: [free && t('ask-town.check_free', { n: free }), floor && t('ask-town.check_floor', { n: floor })].filter(Boolean).join(t('ask-town.check_and')) }); };
+  return { el: said('el'), en: said('en'), url: from.page };
+}
 const OWN = '{own}';
 /** The lines as one text. What the municipality's own plan finds gets the address of the plan only where the text has not given it already, as the source of the widths. */
 function joined(l, lines, own) {
@@ -375,10 +384,12 @@ function doubt(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, s
   ];
   return { subject: t('ask-town.subject', { street, town }), body: joined(l, body, own) };
 }
-/** The Greek text with as much as fits. The totals and the parts with the narrowest sidewalks always stay. Left out are first where the things that can be moved are, but for the part with the most, and the parts without a guide path, then the third part with something in the way, then the streets where a ramp is missing, and then where in the street each obstacle is. Only a text that also says what can be moved may go on to name two of the narrowest parts instead of three, and to leave out where the guide path is complete. What the municipality's own plan finds comes last, and only where nothing has to go for it. One that also counts vehicles on the sidewalk, or in a town whose plan gives both crossings and ramps, names two of them too, and only the part with the most obstacles or, last, none. */
+/** The Greek text with as much as fits. The totals and the parts with the narrowest sidewalks always stay. Left out are first where the things that can be moved are, but for the part with the most, and the parts without a guide path, then the third part with something in the way, then the streets where a ramp is missing, and then where in the street each obstacle is. Only a text that also says what can be moved may go on to name two of the narrowest parts instead of three, and to leave out where the guide path is complete. What the municipality's own plan finds comes last, and only where nothing has to go for it, but what the city noted of this very street itself stays as the widths do: details go for it first. One that also counts vehicles on the sidewalk, or in a town whose plan gives both crossings and ramps, names two of them too, and only the part with the most obstacles or, last, none. */
 function shorter(letters, about) {
   const fits = more => ['el', 'en'].every(l => letters(l, { ...about, ...more }).body.split(/\s+/).length <= WORDS);
-  for (let cut = 0; ; cut++) if (cut === (about.stood || TOWNS[about.p.settlement].crossings ? 6 : about.loose.length ? 5 : 4) || fits({ cut, own: null })) { const own = about.own && fits({ cut }) ? about.own : null; return { ...letters('el', { ...about, cut, own }), cut, own }; }
+  const last = about.stood || TOWNS[about.p.settlement].crossings ? 6 : about.loose.length ? 5 : 4, done = more => ({ ...letters('el', { ...about, ...more }), ...more });
+  for (let cut = 0; about.mine && cut <= last; cut++) if (fits({ cut, own: about.mine })) return done({ cut, own: about.mine });
+  for (let cut = 0; ; cut++) if (cut === last || fits({ cut, own: null })) return done({ cut, own: about.own && fits({ cut }) ? about.own : null });
 }
 /** What the plan gives the whole street: {least, most, source}, only where the town has planned widths and none of today, and null where the plan gives this street none. */
 function fromPlan(p, rows, onFoot, documents) {
@@ -409,8 +420,9 @@ export default {
     const slopes = ramps(p, parts, rows, await recorded(get, p.settlement, part).catch(() => [])); // the letter is of use without them too
     const promise = !next && TOWNS[p.settlement].only?.includes('promised') && (await get(`${TOWNS[p.settlement].file}-promised.json`)).streets.find(s => s.name === p.street_name)?.letter;
     const works = !next && TOWNS[p.settlement].only?.includes('proposed') && (await get(`${TOWNS[p.settlement].file}-proposed.json`).catch(() => null))?.streets.find(s => s.name === p.street_name)?.letter; // the letter is of use without it too
+    const mine = !next && (await check(parts.flatMap(o => o.on), get).catch(() => null)); // the letter is of use without it too
     const finding = !next && (await get('findings.json').catch(() => ({})))[p.settlement];
-    const about = { p, promise, own: finding, access: next ? null : accessPlan(p.settlement, await get('access-plans.json').catch(() => null), works), part, parts, squeeze, seen, hinders, loose, rated, slopes, paths, spots, stood, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { cut, own, subject, body } = shorter(letters, about);
+    const about = { p, promise, mine, own: finding, access: next ? null : accessPlan(p.settlement, await get('access-plans.json').catch(() => null), works), part, parts, squeeze, seen, hinders, loose, rated, slopes, paths, spots, stood, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { cut, own, subject, body } = shorter(letters, about);
     const to = (await get('letter-to.json').catch(() => ({})))[next ? next.town : p.settlement] || {}, where = to.email ? 'ask-town.to' : to.page ? 'ask-town.page' : 'ask-town.no_address'; // the letter is of use without it too
     box.innerHTML = `<p>${T('ask-town.intro')}${known ? '' : ` ${T(gaps ? 'ask-town.own_words' : 'ask-town.own_words_marked')}`}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: to.seen && day(to.seen, document.documentElement.lang) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
       <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button>${where === 'ask-town.page' ? '' : `<a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a>`}</div><p id="ask-msg" class="s" role="status"></p><div id="ask-more" style="margin-top:12px" hidden><p>${T('ask-town.more')}</p><button id="ask-neighbour">${T('ask-town.neighbour')}</button><p class="s" role="status"></p></div>
