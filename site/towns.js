@@ -6,9 +6,11 @@ const Towns = (() => {
   const GREEK = 'αβγδεζηικλμνξοπρστυφω', LATIN = 'avgdeziiklmnxoprstyfo';
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ');
   /** How a name sounds, so that Χανιά, Chania and Hania are one name, and so are Αιγάλεω, Aigaleo and Egaleo. */
-  const sound = s => plain(s).replace(/θ/g, 'th').replace(/χ/g, 'h').replace(/ψ/g, 'ps').replace(/[α-ω]/g, c => LATIN[GREEK.indexOf(c)]).replace(/ch/g, 'h').replace(/ph/g, 'f').replace(/ks/g, 'x').replace(/o[uy]/g, 'u')
+  const sound = s => plain(s).replace(/θ/g, 'th').replace(/χ/g, 'h').replace(/ψ/g, 'ps').replace(/[α-ω]/g, c => LATIN[GREEK.indexOf(c)]).replace(/ch/g, 'h').replace(/c/g, 'k').replace(/ph/g, 'f').replace(/ks/g, 'x').replace(/o[uy]/g, 'u')
     .replace(/([ae])[uy]/g, '$1v').replace(/ai/g, 'e').replace(/[eo]i/g, 'i').replace(/y/g, 'i').replace(/nt/g, 'd').replace(/mp/g, 'b').replace(/n(?=[gxh])/g, 'g').replace(/gk/g, 'g').replace(/w/g, 'o').replace(/v/g, 'f').replace(/([a-z])\1+/g, '$1');
   const words = s => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  // "Chania old town", "Kos harbour": said of a town, and no part of its name
+  const GENERAL = new Set('old new town city centre center downtown harbour harbor port island beach of the παλια πολη κεντρο λιμανι νησι'.split(' '));
   const known = new Map(), split = n => known.get(n) ?? (known.set(n, [words(plain(n)), words(sound(n))]), known.get(n)); // the names of the towns, which every letter typed is compared with
   let asked, asking;
   /** Whether each typed word starts a word of one of the names. x is also a common way to type χ. */
@@ -43,6 +45,11 @@ const Towns = (() => {
     // a message place reads out the same words again when they are written again, and this one is written with every letter typed
     const tell = text => { const e = $('town-none'); if (e.textContent !== text) e.textContent = text; };
     const all = () => (sorted[document.documentElement.lang] ||= Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang)));
+    /** The towns that the typed words fit. When none does, the one whose whole name is left without the words of GENERAL. */
+    const cities = typed => {
+      const fit = all().filter(a => matches(typed, titles(a))), rest = fit.length ? '' : sound(words(plain(typed)).filter(w => !GENERAL.has(w)).join(' '));
+      return rest ? all().filter(a => titles(a).some(n => sound(n) === rest)) : fit;
+    };
     const load = async () => { towns ||= await everyTown(); }, ready = () => !!towns && known();
     const pick = async a => { misses?.chose(); shut(); if (current()) close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
       box.value = name(a); const there = await open(a); label(); if (there) arrive(a); };
@@ -64,8 +71,8 @@ const Towns = (() => {
     let misses;
     const watch = () => (misses ? misses.type(box.value) : script('misses.js').then(() => { misses ||= Misses.search({ current: () => current() || 'greece', result: typed => {
       if (!ready()) return null;
-      const cities = all().filter(a => matches(typed, titles(a))).length, found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length + streets.around(typed, current(), titles).length;
-      return { towns: cities, streets: found, guessed: guess?.typed === typed && guess.found.length, missing: streets.missing(typed, !found)?.id || gone };
+      const found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length + streets.around(typed, current(), titles).length;
+      return { towns: cities(typed).length, streets: found, guessed: guess?.typed === typed && guess.found.length, missing: streets.missing(typed, !found)?.id || gone };
     } }); misses.type(box.value); }).catch(() => {}));
 
     // the search box, as a combobox: the arrow keys move in the list and the text field keeps the focus
@@ -100,11 +107,11 @@ const Towns = (() => {
       const by = asked.length > 2 && there ? streets.near(typed, current(), titles) : { places: [], more: 0 };
       const about = asked.length > 2 && there ? streets.around(typed, current(), titles) : [], here = about.filter(o => o.whole).slice(0, AREAS), part = about.filter(o => !o.whole).slice(0, 3);
       const numbered = number && hits[0]; // the first street says that the house number was left out
-      const cities = all().filter(a => matches(typed, titles(a))).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
+      const fit = cities(typed).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
       // a whole name goes before the start of one, and a town before a street that has only its last word typed
-      const first = s => s.full || (s.sure && !cities.length);
-      const lost = asked.length > 2 && !cities.length && streets?.missing(asked, !hits.length && !by.places.length && !about.length); // before the streets, because many are named after a town
-      found = [...(lost ? [{ missing: lost }] : []), ...cities.filter(sure), ...here, ...hits.filter(first), ...cities.filter(c => !sure(c)), ...hits.filter(s => !first(s))];
+      const first = s => s.full || (s.sure && !fit.length);
+      const lost = asked.length > 2 && !fit.length && streets?.missing(asked, !hits.length && !by.places.length && !about.length); // before the streets, because many are named after a town
+      found = [...(lost ? [{ missing: lost }] : []), ...fit.filter(sure), ...here, ...hits.filter(first), ...fit.filter(c => !sure(c)), ...hits.filter(s => !first(s))];
       // Schools and health services go before the streets when a word such as "school" was typed. Otherwise a street is meant, and a few come after the first streets
       const some = by.kind || !hits.length ? by.places : by.places.slice(0, 3), before = found.findIndex(o => o.street);
       found.splice(by.kind ? (before < 0 ? found.length : before) : Math.min(found.length, 5), 0, ...some);

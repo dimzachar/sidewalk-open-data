@@ -5,6 +5,10 @@ const Find = (() => {
   const SHOWN = 30;
   const EXTRA = new Set(['οδοσ', 'odos', 'street', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue']); // often typed, or left out, or shortened
 
+  // "28 October street" and "Kotzia Square" are Greek on the map. A month counts only beside a number, because "may" also starts Greek names
+  const SQUARE = 'square', MONTHS = { january: 'ιανουαριου', february: 'φεβρουαριου', march: 'μαρτιου', april: 'απριλιου', may: 'μαιου', june: 'ιουνιου', july: 'ιουλιου', august: 'αυγουστου', september: 'σεπτεμβριου', october: 'οκτωβριου', november: 'νοεμβριου', december: 'δεκεμβριου' };
+  const inGreek = all => { const dated = all.some(w => /^\d/.test(w)); return all.map(w => (w === SQUARE ? 'πλατεια' : (dated && Object.hasOwn(MONTHS, w) && MONTHS[w]) || w.replace(/^(\d+)(st|nd|rd|th)$/, '$1'))); };
+
   const COMING = { o: ['u', 'i'], e: ['i'], a: ['e'] }; // "ermo" is on its way to "ermou", which sounds different
 
   // Words that say what kind of place is meant. The names are Greek, so the English ones are looked for in Greek
@@ -44,7 +48,7 @@ const Find = (() => {
   function names({ get, plain, sound, words }) {
     let index, having, loading, places, absent = {}, reasons = {}, gone = {}, spots = [], areas = [];
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w)), kinds = new Set([...KIND, ...KIND.map(sound)]);
-    const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return own.length ? own : all; };
+    const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return inGreek(own.length ? own : all); };
     /** Which of the words that read() gives are cut short by a full stop, as in "Ελ. Βενιζέλου". A visitor may leave the full stop out, so with loose a short word counts too when another follows. */
     const cuts = (s, loose) => {
       const all = [...plain(s).matchAll(CUT)].map(([, w, dot]) => ({ w, dot })), own = all.filter(o => !EXTRA.has(o.w)), used = own.length ? own : all;
@@ -164,9 +168,9 @@ const Find = (() => {
       out.sort((a, b) => (b.town === here) - (a.town === here) || named.get(b) - named.get(a) || !!a.outside - !!b.outside || b.size - a.size || BY_NUMBER.compare(a.place, b.place));
       return { places: out.slice(0, PLACES), more: Math.max(0, out.length - PLACES), kind };
     }
-    /** The neighbourhoods, squares and villages with every typed word in their name, or in the name of their town. whole ones have no word more than was typed. */
+    /** The neighbourhoods, squares and villages with every typed word in their name, or in the name of their town. whole ones have no word more than was typed. "Acropolis" is also Ακρόπολη. */
     function around(typed, here, titles) {
-      const q = words(plain(typed)).filter(w => !EXTRA.has(w)).map(w => [w, hear(w), hear(w.replace(/x/g, 'h'))]), towns = {}, out = [];
+      const q = words(plain(typed)).filter(w => !EXTRA.has(w)).map(w => [w, hear(w), hear(w.replace(/x/g, 'h')), ...(w === SQUARE ? [hear('πλατεια')] : w.endsWith('polis') ? [hear(w.slice(0, -1))] : [])]), towns = {}, out = [];
       const fits = ([w, ...sounds], [p, s]) => p.startsWith(w) || sounds.some(x => s.startsWith(x)), is = ([w, ...sounds], [p, s]) => p === w || sounds.includes(s);
       if (!q.length) return out;
       for (const o of areas) {
@@ -174,6 +178,7 @@ const Find = (() => {
         const own = o.names.filter(name => q.some(w => name.some(n => fits(w, n))) && q.every(w => name.some(n => fits(w, n)) || town.some(n => fits(w, n))));
         if (own.length) out.push({ ...o, whole: own.some(name => name.every(n => q.some(w => is(w, n)))) });
       }
+      if (!out.length && q.length > 1 && q.some(([w]) => w === SQUARE)) return around(typed.replace(/square/gi, ''), here, titles); // "Omonia Square": the map has the name alone
       return out.sort((a, b) => b.whole - a.whole || (b.town === here) - (a.town === here) || b.big - a.big || b.size - a.size);
     }
     const off = id => ({ id, names: absent[id], why: reasons.why[reasons.reason[id]] }); // a municipality that is not on the map. names and why are in English and Greek
