@@ -3,8 +3,8 @@
 The share is of street length: both sides under 1 m or without a sidewalk, out of the streets where the survey describes both sides.
 The survey's class of 1.0-2.0 m cannot be split, so nothing is said at 1.5 m. Pedestrian streets and steps are left out.
 """
-import html, json, re
-import build_compare, page_folds, town_files
+import html, re
+import again, build_compare, page_folds, town_files
 from page_folds import fold, folds
 from figures import figure, put
 
@@ -32,7 +32,7 @@ def by_side(rows):
 def share(m): return 100 * m['narrow'] / m['read']
 
 def load(data):
-    with open(f'{data}/athens.geojson', encoding='utf8') as f: return [x['properties'] for x in json.load(f)['features']]
+    return [x['properties'] for x in again.read(f'{data}/athens.geojson')['features']]
 
 def build(data, page, out):
     texts, rows = town_files.texts(data, page), load(data); districts = {d: measure(p for p in rows if p['district'] == d) for d in sorted({p['district'] for p in rows})}

@@ -11,7 +11,7 @@ Usage : python scripts/build_town_pictures.py <data_dir> <page_dir> <out_dir>   
 """
 import functools, hashlib, json, math, multiprocessing, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
-import build_embed, kept_pictures, town_files
+import again, build_embed, kept_pictures, town_files
 from figures import figure, put
 
 WIDE, HIGH, PANEL, FOOT, SIDE = 1200, 630, 500, 92, 40       # pixels: the picture, the words on its left, the strip below, and the margin
@@ -192,9 +192,9 @@ def picture(x, map_, scale, C, T, lang, site):
 def draw(job):
     """One town: its map once, and the words in each language."""
     town, t, data, out, C, T, about, sources, host = job
-    with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: m = measure(town, t, json.load(f)['stretches'], 'or less' in T[f'headline.{town}']['en'])
+    m = measure(town, t, again.read(f'{out}/data/v1/towns/{town}.json')['stretches'], 'or less' in T[f'headline.{town}']['en'])
     if 'obstacles' in t['views']:
-        with open(f"{data}/{t['file']}.geojson", encoding='utf8') as f: rows = [x['properties'] for x in json.load(f)['features']]
+        rows = [x['properties'] for x in again.read(f"{data}/{t['file']}.geojson")['features']]
         every, bad, nothing = readings(rows); m.update(figure=f'{bad}/{every}', say=(f'headline.{town}', {'n': bad, 'all': every}), note=('share.blocks', {'n': nothing, 'km': ('km', sum(p['length_m'] for p in rows) / 1000)}))
     map_ = functools.cache(lambda: chart(m['lines'], C)); units = {k: T[k] for k in ('km', 'm')}; told, both = {}, {}
     for lang in LANGS:

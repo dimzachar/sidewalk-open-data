@@ -2,7 +2,7 @@
 
 The tests run side by side (see pytest.ini). Each process starts a site of its own, with databases of its own.
 """
-import fcntl, itertools, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
+import collections, fcntl, itertools, json, os, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
 from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
@@ -174,3 +174,10 @@ def pytest_ignore_collect(collection_path):
     """SHARD=2/3 runs the second of three parts, so that GitHub can share the tests between machines."""
     if os.environ.get('SHARD') and collection_path.name.startswith('test_') and collection_path.suffix == '.py':
         part, parts = map(int, os.environ['SHARD'].split('/')); return True if collection_path.name not in shares(parts)[part - 1] else None
+
+TOOK = collections.Counter()
+def pytest_runtest_logreport(report): TOOK[Path(report.location[0]).name] += report.duration
+
+def pytest_terminal_summary(terminalreporter):
+    """The seconds of each file on this machine, for tests/seconds.json: GitHub shows them at the end of each part."""
+    if os.environ.get('SHARD'): terminalreporter.write_line('seconds ' + json.dumps({f: round(s) for f, s in sorted(TOOK.items())}))

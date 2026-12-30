@@ -16,6 +16,7 @@ import json, math, os, subprocess
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 from shapely.ops import substring
+import again
 from figures import figure
 
 SIDES = ('left', 'right')
@@ -26,7 +27,7 @@ GUIDE = "const { readFileSync } = require('fs'), [file] = process.argv.slice(1);
 def stretches(data, t):
     """The rows of a town. t: its file in data/towns/."""
     if not t['map'].get('file'): return []
-    with open(f"{data}/{t['map']['file']}.geojson", encoding='utf8') as f: return [x['properties'] for x in json.load(f)['features']]
+    return [x['properties'] for x in again.read(f"{data}/{t['map']['file']}.geojson")['features']]
 
 def marks(data, t):
     """{(id of a stretch, its side): (metres, kinds)} of a town, only where something is marked."""
@@ -124,7 +125,7 @@ def ramps(data, t):
     records, out = [], {}
     for name in ('access', 'crossings'):      # a source can draw its crossings apart from the ramps that it rates
         if name not in t['map']: continue
-        with open(f"{data}/{t['map'][name]}.geojson", encoding='utf8') as f: records += json.load(f)['features']
+        records += again.read(f"{data}/{t['map'][name]}.geojson")['features']
     for x in records:
         p = x['properties']; xy = [to_m(*c) for c in (x['geometry']['coordinates'] if x['geometry']['type'] == 'LineString' else [x['geometry']['coordinates']])]
         if (v := p.get('rating') or p.get('ramps') or p.get('condition')) and p.get('place') != 'footbridge':
@@ -156,7 +157,7 @@ to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 def spots(data, t):
     """{(id of a stretch, its side): [(kind, a point or a line in metres)]} of a town whose source marks exact places."""
     if not t['map'].get('file'): return {}
-    with open(f"{data}/{t['map']['file']}.geojson", encoding='utf8') as f: rows = json.load(f)['features']
+    rows = again.read(f"{data}/{t['map']['file']}.geojson")['features']
     out = {}
     for x in rows:
         p = x['properties']

@@ -22,7 +22,7 @@ from collections import defaultdict
 import hashlib, html, json, math, os, re
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
-import build_embed, build_promised, build_proposal, build_question, build_town_pictures as B, in_the_way, kept_pictures, own_finding, page_folds, town_files
+import again, build_embed, build_promised, build_proposal, build_question, build_town_pictures as B, in_the_way, kept_pictures, own_finding, page_folds, town_files
 from address import SITE
 from city_streets import pieces
 from find_work import divided
@@ -215,7 +215,7 @@ def build(data, page, out, preview):
     with open(f'{page}/worst.html', encoding='utf8') as f: template = page_folds.into(f.read())
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|land|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
     for town, t in towns.items():
-        with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: rows = json.load(f)['stretches']
+        rows = again.read(f'{out}/data/v1/towns/{town}.json')['stretches']
         found = listed(t, rows)
         if not found and 'obstacles' in t['map']['views']:      # what is left at obstacles is no width of a sidewalk, so there is no list, but there are points to ask about
             with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: build_question.save(out, town, build_question.at_obstacles(data, texts, town, t, json.load(f), index['towns'][town]))
@@ -229,7 +229,7 @@ def build(data, page, out, preview):
         there.append(town); parts = {}; centre = t.get('compare', {}).get('area') == 'centre'      # where only the centre was measured, the title says so
         about = index['towns'][town]
         if 'parts' in t['map']:
-            with open(f"{data}/{t['map']['file']}.geojson", encoding='utf8') as f: parts = {x['properties']['id']: x['properties']['district'] for x in json.load(f)['features']}
+            parts = {x['properties']['id']: x['properties']['district'] for x in again.read(f"{data}/{t['map']['file']}.geojson")['features']}
         for x in found: x['part'] = parts.get(x['worst']['id'])
         cars = [s for s in rows if not s['on_foot']]; total = lambda some: sum(s['length_m'] for s in some) / 1000; read = total(s for s in cars if None not in B.sidewalks(s)); year = t['map'].get('surveyed') or ''
         exact, marks = in_the_way.exact(data, t), in_the_way.marks(data, t)

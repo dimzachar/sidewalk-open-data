@@ -14,7 +14,7 @@ import html, json, math, os, re, urllib.parse
 from pyproj import Transformer
 from shapely import STRtree
 from shapely.geometry import LineString, Point
-import build_open_data, nameless, page_folds, town_files
+import again, build_open_data, nameless, page_folds, town_files
 from address import SITE
 from latin import greek
 from page_folds import fold, folds, tabs
@@ -133,11 +133,11 @@ def load(data, out, kind='bus_stop', find=town_stops):
         if file: days.add(places['read_on']); places = places['places']
         # the older file of Agios Nikolaos and Elounda gives a place without a name one of these
         places = [{'osm': None, **p, 'name': None if p['name'] in ('Bus stop', 'School or kindergarten') else p['name']} for p in places if p['kind'] == kind]
-        with open(f'{out}/data/v1/towns/{n}.json', encoding='utf8') as f: S = json.load(f)['stretches']
+        S = again.read(f'{out}/data/v1/towns/{n}.json')['stretches']
         nameless.tell(out, n, S)
         found = {**find(S, places), 'says_none': says_none(S)}
         if t['map'].get('parts'):
-            with open(f'{data}/{file}.geojson', encoding='utf8') as f: found['part'] = {x['properties']['id']: x['properties']['district'] for x in json.load(f)['features']}
+            found['part'] = {x['properties']['id']: x['properties']['district'] for x in again.read(f'{data}/{file}.geojson')['features']}
         used = sorted({w['source'] for s in S for side in OTHER for w in [width(s, side)] if w})
         towns[n] = {**found, 'name': i['name'], 'year': t['map'].get('surveyed'), 'why': t.get('compare', {}).get('why'), 'drawn': any(w['kind'] == 'outline' for s in S for side in OTHER for w in [width(s, side)] if w), 'sources': [index['sources'][u] for u in used]}
     return towns, {n: index['towns'][n]['name'] for n in closed}, index['built_on'], max(days)

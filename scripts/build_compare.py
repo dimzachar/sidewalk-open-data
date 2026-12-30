@@ -11,7 +11,7 @@ Towns that differ by MARGIN points or less share a place: read again from their 
 A town that is ranked at the first limit also gets a grade from A to F: scripts/build_grades.py has the rule.
 """
 import html, json, re
-import build_grades, own_finding, page_folds, town_files
+import again, build_grades, own_finding, page_folds, town_files
 from address import SITE
 from page_folds import fold, folds, tabs
 from figures import figure, put
@@ -76,7 +76,7 @@ def load(data, out):
     with open(f'{base}/index.json', encoding='utf8') as f: index = json.load(f)
     towns = {}
     for n, t in files.items():
-        with open(f'{base}/towns/{n}.json', encoding='utf8') as f: m = measure(json.load(f)['stretches'])
+        m = measure(again.read(f'{base}/towns/{n}.json')['stretches'])
         c = t.get('compare', {})
         towns[n] = {'m': m, 'area': c.get('area', 'whole' if t['described']['in'] == 'whole' else 'part'), 'own': c.get('why'), 'note': c.get('note'), 'finding': t.get('finding'), 'year': t['map'].get('surveyed'),
                     'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'], 'sources': [index['sources'][s] for s in sorted(m['sources'])]}

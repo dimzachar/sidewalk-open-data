@@ -12,7 +12,7 @@ It writes  pictures/<town>-grade.json        {language: {grade, file, say, alt, 
            grade/<town>.html                  the address to send to people: apps read its picture, and a browser goes on to the town's place on /compare
 """
 import hashlib, html, json, os
-import build_town_pictures as B, kept_pictures, own_finding, town_files
+import again, build_town_pictures as B, kept_pictures, own_finding, town_files
 from address import SITE
 from for_engines import NOINDEX
 
@@ -51,7 +51,7 @@ def build(data, page, out, towns, lists, reasons, preview):
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: about = json.load(f)['towns']
     units = {k: T[k] for k in ('km', 'm')}; host = SITE.split('://')[1]; os.makedirs(f'{out}/grade', exist_ok=True); os.makedirs(f'{out}/pictures', exist_ok=True)
     for town, (grade, share) in grades(towns, lists).items():
-        with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: m = B.measure(town, files[town], json.load(f)['stretches'])
+        m = B.measure(town, files[town], again.read(f'{out}/data/v1/towns/{town}.json')['stretches'])
         a = about[town]; told[town] = {}; own = towns[town]['finding']
         for lang in B.LANGS:
             x = card(T, lang, town, towns[town], grade, share, m, f"{a['credit'][lang].rstrip('.')}.{' ' + a['licence'] + '.' if a['licence'] else ''}"); file = f'pictures/{town}-grade-{lang}.png'

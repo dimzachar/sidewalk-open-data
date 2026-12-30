@@ -13,6 +13,7 @@ Those last ones (data/neighbourhoods_next_town.json, see fetch_next_towns.py) ar
 import csv, json, re
 from shapely import STRtree
 from shapely.geometry import LineString, Point
+import again
 from near_ramps import metres
 
 REACH, AROUND, SAME = 250, 400, 2000      # metres
@@ -26,7 +27,7 @@ def find(data, towns, texts):
     """Each neighbourhood with mapped streets: its row of the data, its name, its town, its district or None, and every district within AROUND m."""
     streets = []
     for file in dict.fromkeys(t.get('file') for t in towns.values()):
-        with open(f'{data}/{file or "segments"}.geojson', encoding='utf8') as f: streets += json.load(f)['features']
+        streets += again.read(f'{data}/{file or "segments"}.geojson')['features']
     lines = [metres(LineString(x['geometry']['coordinates'])) for x in streets]; tree = STRtree(lines)
     called = {a: set(texts[f'area.{a}'].values()) for a in towns}; seen = {}
     for r in sorted(read(data), key=lambda r: SIZES.index(r['kind'])):
