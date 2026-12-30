@@ -28,7 +28,7 @@ def start(page, lon, lat):
     b = page.locator('#map').bounding_box(); page.mouse.click(b['x'] + x, b['y'] + y); page.locator(f'{BOX} .k[data-reach=sure]').wait_for()
 
 km = lambda page, k: float(re.search(r'[\d.]+', page.locator(f'{BOX} .k[data-reach={k}] b').last.inner_text())[0])
-says = lambda page: page.inner_text(f'{BOX} [role=status]')
+says = lambda page: page.inner_text(f'{BOX} [data-reach=says]')
 
 # ---- the same again, from the data files
 

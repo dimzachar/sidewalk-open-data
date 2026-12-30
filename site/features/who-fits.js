@@ -20,6 +20,14 @@ const NEAR = {
 const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
 let who = 'wheelchair', near = null, stop = () => {};
 
+/* What the tool shows stands above its button, and is drawn anew with every choice. So a screen reader hears it from a place of its own that stays:
+   one that comes together with its words is not read out. */
+const heard = document.createElement('p'); let saying;
+heard.id = 'who-fits-says'; heard.setAttribute('role', 'status'); heard.style.cssText = 'position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)';
+document.getElementById('features-map').after(heard);
+const tell = html => { clearTimeout(saying); saying = setTimeout(() => { heard.innerHTML = html; }, 150); }; // the last of several that come at once
+const hush = () => { clearTimeout(saying); heard.textContent = ''; };
+
 /** Tells the walking routes whether somebody on wheels was chosen. They may not be loaded yet, so it stays on their fold-out. */
 function wheels(on) {
   const e = document.getElementById('walk');
@@ -53,16 +61,18 @@ export default {
     const choose = () => { for (const b of box.querySelectorAll('[data-who]')) b.onclick = () => { who = b.dataset.who; again(`[data-who=${who}]`); }; };
     if (near) {
       box.innerHTML = `${choices}<div>${T('loading')}</div>`; choose();
-      const under = map.getPane('roads').style, inner = box.lastElementChild, end = () => { stop = () => {}; under.filter = ''; marks.off('remove', end); };
+      const under = map.getPane('roads').style, inner = box.lastElementChild, end = () => { stop = () => {}; under.filter = ''; marks.off('remove', end); hush(); };
       stop = end; under.filter = 'grayscale(1) opacity(.3)'; marks.on('remove', end);
-      return import('../reach.js').then(x => x.show(inner, app, { state: near, judge: p => Fit.judge(p, WHO[who][0]), steps: who === 'together', who, need: WHO[who][0], again, back: () => { near = null; again('[data-reach=ask]'); } }))
-        .catch(e => { app.fault(e, 'how far in 10 minutes'); inner.textContent = T('not_loaded'); });
+      return import('../reach.js').then(x => x.show(inner, app, { state: near, tell, judge: p => Fit.judge(p, WHO[who][0]), steps: who === 'together', who, need: WHO[who][0], again, back: () => { near = null; again('[data-reach=ask]'); } }))
+        .catch(e => { app.fault(e, 'how far in 10 minutes'); inner.textContent = T('not_loaded'); tell(T('not_loaded')); });
     }
     const to = can.includes(who) ? who : can[0]; // when the widths here do not answer it for this choice, the button names the one that they do
     box.innerHTML = `${choices}<div class="keys">` + ['fits', 'hindered', 'narrow', 'unknown', 'ped'].filter(k => !['hindered', 'ped'].includes(k) || found[k].length).map(k => `<div class="k" data-found="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${Math.max(2, LOOK[k][1])}px"></i><b>${T(LOOK[k][2])}</b><b>${T('km', { w: km(found[k]) })}</b></div>`).join('') + '</div>'
       + (roads && to ? `<button class="more" data-reach="ask">${to === who ? T('who-fits.reach.ask') : T('who-fits.reach.ask_for', { who: T(WHO[to][1]) })}</button>` : '')
       + `<div class="un">${T(marked ? 'who-fits.counted' : 'who-fits.clear')}</div><details class="rest"><summary>${T('who-fits.how')}</summary><div>${['who-fits.method', 'who-fits.classes', ...(marked ? ['who-fits.marked'] : []), ...(rows.some(p => p.survey_trees_left || p.survey_trees_right) ? ['who-fits.trees'] : [])].map(k => `<p class="s">${T(k)}</p>`).join('')}</div></details>`;
     choose();
+    const pressed = document.activeElement?.id === 'm-who-fits', kinds = ['fits', 'hindered', 'narrow', 'unknown', 'ped'].filter(k => found[k].length);
+    tell(`${T(WHO[who][1])}. ${kinds.map(k => `${T(LOOK[k][2])}: ${T('km', { w: km(found[k]) })}`).join('. ')}.${pressed ? ` ${T('who-fits.above')}` : ''}`.replace(/\.\./g, '.')); // χλμ. brings a full stop of its own
     const ask = box.querySelector('[data-reach=ask]'); if (ask) ask.onclick = () => { who = to; near = { here, at: null }; again('[data-reach=back]'); };
 
     // these colours replace those of the view, which stay as a grey shade, so that a chosen street can still be seen
@@ -75,7 +85,7 @@ export default {
     // the key has the colours of the light or dark page
     const colour = k => getComputedStyle(box.querySelector(`[data-found=${k}] i`)).borderTopColor;
     const dye = () => lines.forEach(({ k, line }) => line.setStyle({ color: colour(k), weight: LOOK[k][1] * thick(map.getZoom()), opacity: 1 }));
-    const end = () => { stop = () => {}; under.filter = ''; map.off('zoomend', dye); marks.off('remove', end); };
+    const end = () => { stop = () => {}; under.filter = ''; map.off('zoomend', dye); marks.off('remove', end); hush(); };
     stop = end; under.filter = 'grayscale(1) opacity(.3)';
     dye(); map.on('zoomend', dye); marks.on('remove', end);
   },

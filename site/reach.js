@@ -81,9 +81,9 @@ function ask(map, marks, then) {
 }
 
 /** Fills the box and the map. `state` is {at}, the point once there is one. again(focus) and back() draw the box anew. */
-export async function show(box, app, { state, judge, steps, who, need, again, back }) {
+export async function show(box, app, { state, tell, judge, steps, who, need, again, back }) {
   const { map, marks, T, num, esc, written, roads, town, thick } = app;
-  box.innerHTML = '<p role="status"></p><div></div>'; // a screen reader reads what is put into the first
+  box.innerHTML = '<p data-reach="says"></p><div></div>'; // a screen reader hears the first from tell(), because this one is made anew each time
   const [says, rest] = box.children;
   const buttons = () => `<div class="b" style="margin:12px 0">${state.at ? `<button data-reach="again">${T('who-fits.reach.again')}</button>` : ''}<button data-reach="back">${T('who-fits.reach.back')}</button></div>`;
   const wire = () => {
@@ -91,12 +91,12 @@ export async function show(box, app, { state, judge, steps, who, need, again, ba
     const b = rest.querySelector('[data-reach=again]'); if (b) b.onclick = () => { state.at = null; again('[data-reach=back]'); };
   };
   const press = said => {
-    says.innerHTML = `${said ? `${T(said)} ` : ''}${T('who-fits.reach.press')}`; rest.innerHTML = buttons(); wire();
+    says.innerHTML = `${said ? `${T(said)} ` : ''}${T('who-fits.reach.press')}`; tell(says.innerHTML); rest.innerHTML = buttons(); wire();
     ask(map, marks, c => { state.at = c; again(); });
   };
   // the visitor can press the map while the streets of the town are still on their way
   if (!state.at) return void (press(), network(town, roads).catch(() => {}));
-  says.textContent = T('loading');
+  says.textContent = T('loading'); tell(T('loading'));
   const net = await network(town, roads);
   if (!box.isConnected) return;
   const r = from(net, state.at, judge, steps);
@@ -110,7 +110,7 @@ export async function show(box, app, { state, judge, steps, who, need, again, ba
   const unsure = m.maybe - m.past, past = m.past - m.sure, dark = unsure > m.foot / 2; // then a small share says something about the data and not about the sidewalks
   const head = start === 'narrow' ? 'who-fits.reach.start_narrow' : start === 'steps' && !steps ? 'who-fits.reach.start_steps' : start === 'unknown' ? 'who-fits.reach.start_unknown' : start === 'hindered' ? 'who-fits.reach.start_hindered' : dark ? 'who-fits.reach.dark' : 'who-fits.reach.share';
   const row = (k, v) => `<div class="k" data-reach="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${LOOK[k][1]}px"></i><b>${T(LOOK[k][2])}</b><b>${km(v)}</b></div>`;
-  says.innerHTML = `<b>${T(head, { n: share('sure') })}</b> ${T('who-fits.reach.from', { street, all: km(m.foot) })}${past >= 50 ? ` ${T('who-fits.reach.with', { n: share('past') })}` : ''}${unsure >= 50 ? ` ${T('who-fits.reach.most', { n: share('maybe') })}` : ''}`;
+  says.innerHTML = `<b>${T(head, { n: share('sure') })}</b> ${T('who-fits.reach.from', { street, all: km(m.foot) })}${past >= 50 ? ` ${T('who-fits.reach.with', { n: share('past') })}` : ''}${unsure >= 50 ? ` ${T('who-fits.reach.most', { n: share('maybe') })}` : ''}`; tell(says.innerHTML);
   rest.innerHTML = `${row('sure', m.sure)}${past ? row('past', past) : ''}${row('maybe', unsure)}${row('foot', m.foot - m.maybe)}`
     + `<div class="un">${T('who-fits.reach.clear')}</div>${buttons()}<button class="share" data-reach="share" aria-expanded="false">${T('who-fits.reach.share_it')}</button><div hidden></div><details class="rest"><summary>${T('who-fits.reach.how')}</summary><div><p class="s">${T('who-fits.reach.method')}</p><p class="s">${T('who-fits.reach.kinds')}</p></div></details>`;
   wire();
