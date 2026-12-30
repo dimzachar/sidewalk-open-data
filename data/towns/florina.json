@@ -61,8 +61,8 @@
    "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Τοποθετήθηκε πάνω στους σημερινούς δρόμους και το χρώμα σε κάθε άκρη του δρόμου διαβάστηκε με πρόγραμμα. Σε δοκιμαστικούς χάρτες με γνωστές απαντήσεις, πάνω από το 95% των αναγνώσεων ήταν σωστό. Εδώ τα λάθη μπορεί να είναι περισσότερα, γιατί η πραγματική εικόνα είναι λιγότερο καθαρή. Όπου δύο δρόμοι έχουν κοινή άκρη, ή το χρώμα δεν είναι καθαρό, η πλευρά είναι άγνωστη."
   },
   "read.florina_obstacles": {
-   "en": "<b>The obstacles are a count from the plan,</b> for each 100 m of sidewalk (figure 17, PDF page 52). It names signs, lights, poles, café tables, illegally parked cars and motorbikes, and shop goods, but not which of them stands where, nor the day. Its classes are 0, up to 2, 4 or 6, and over 7. “No obstacles counted” does not say that the sidewalk is clear today.",
-   "el": "<b>Τα εμπόδια είναι μέτρηση του σχεδίου,</b> ανά 100 μ. πεζοδρομίου (εικόνα 17, σελίδα 52 του PDF). Αναφέρει σήμανση, φωτισμό, κολώνες, τραπεζοκαθίσματα, παράνομα σταθμευμένα Ι.Χ. και δίκυκλα, και εμπορεύματα καταστημάτων, αλλά όχι ποιο από αυτά βρίσκεται πού, ούτε την ημέρα. Οι κατηγορίες του είναι 0, έως 2, 4 ή 6, και πάνω από 7. Το «δεν μετρήθηκαν εμπόδια» δεν λέει ότι το πεζοδρόμιο είναι ελεύθερο σήμερα."
+   "en": "<b>The obstacles are a count from the plan,</b> for each 100 m of sidewalk (figure 17, PDF page 52). It names signs, lights, poles, café tables, illegally parked cars and motorbikes, and shop goods, but not which of them stands where, nor the day. Its classes are 0, up to 2, 4 or 6, and over 7. “0 obstacles” does not say that the sidewalk is clear today.",
+   "el": "<b>Τα εμπόδια είναι μέτρηση του σχεδίου,</b> ανά 100 μ. πεζοδρομίου (εικόνα 17, σελίδα 52 του PDF). Αναφέρει σήμανση, φωτισμό, κολώνες, τραπεζοκαθίσματα, παράνομα σταθμευμένα Ι.Χ. και δίκυκλα, και εμπορεύματα καταστημάτων, αλλά όχι ποιο από αυτά βρίσκεται πού, ούτε την ημέρα. Οι κατηγορίες του είναι 0, έως 2, 4 ή 6, και πάνω από 7. Το «0 εμπόδια» δεν λέει ότι το πεζοδρόμιο είναι ελεύθερο σήμερα."
   },
   "read.florina_missing": {
    "en": "<b>Unknown for Florina:</b> road widths, the city plan, crossings and ramps.",

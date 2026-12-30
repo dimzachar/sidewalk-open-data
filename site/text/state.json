@@ -5,7 +5,7 @@
   "state.obstacles_some": {"en": "obstacles, slabs in good condition", "el": "εμπόδια, πλάκες σε καλή κατάσταση"},
   "state.obstacles_few": {"en": "few or no obstacles, slabs in very good condition", "el": "λίγα ή καθόλου εμπόδια, πλάκες σε πολύ καλή κατάσταση"},
   "state.obstacles_under_1.5": {"en": "obstacles that leave under 1.5 m", "el": "εμπόδια που αφήνουν κάτω από 1,5 μ."},
-  "state.obstacles_0": {"en": "no obstacles counted", "el": "δεν μετρήθηκαν εμπόδια"},
+  "state.obstacles_0": {"en": "0 obstacles per 100 m", "el": "0 εμπόδια ανά 100 μ."},
   "state.obstacles_up_to_4": {"en": "up to 4 obstacles per 100 m", "el": "έως 4 εμπόδια ανά 100 μ."},
   "state.obstacles_over_7": {"en": "over 7 obstacles per 100 m", "el": "πάνω από 7 εμπόδια ανά 100 μ."},
   "state.ramps_none": {"en": "no ramps", "el": "χωρίς ράμπες"},
