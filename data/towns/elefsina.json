@@ -123,6 +123,11 @@
   "en": "The municipality’s own mobility plan (stage 2, page 44) finds that only 10% of the sidewalks it recorded are wide enough, which it takes to be at least 1.5 m clear.",
   "el": "Το ΣΒΑΚ του ίδιου του δήμου (στάδιο 2, σελίδα 44) βρίσκει ότι μόλις το 10% των πεζοδρομίων που κατέγραψε έχει επαρκές πλάτος, δηλαδή τουλάχιστον 1,5 μ. καθαρό.",
   "why": {"en": "The share above leaves out pedestrian streets.", "el": "Το ποσοστό πιο πάνω δεν μετρά τους πεζόδρομους."},
+  "town_hall": {
+   "en": "Around the town hall itself, on Dimitros, Chatzidaki and Ioanni Travlou, the plan’s map (page 46 of the PDF, survey of 2022) shows sidewalks under 1.5 m wide on both sides.",
+   "el": "Γύρω από το ίδιο το δημαρχείο, στις οδούς Δήμητρος, Χατζηδάκη και Ιωάννη Τραυλού, ο χάρτης του σχεδίου (σελίδα 46 του PDF, απογραφή του 2022) δείχνει πεζοδρόμια κάτω από 1,5 μ. και στις δύο πλευρές.",
+   "stretches": ["ele-266273937-0", "ele-266273937-1", "ele-91888558-2", "ele-91888558-3", "ele-263518078-2", "ele-263518078-3"]
+  },
   "url": "https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf#page=45"
  },
  "access_plan": {

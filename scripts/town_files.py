@@ -28,6 +28,8 @@ letter     where "Write to the municipality" goes (site/features/ask-town.js): "
 finding    what the municipality's own plan says about its sidewalks, for the letters, the report of the town and the question for its council: "en" and "el", one sentence that names the plan and the
            page, "url", the plan at that page, and "why", only where the figure differs from the town's headline, one short sentence that says what each counts. The page is the one printed in
            the plan, or "of the file" where it prints none. Only where the terms or Dim's yes cover it (docs/findings.md)
+           "town_hall", only where the plan's own map shows narrow or missing sidewalks on both sides of every street around today's town hall: one sentence in both languages for the report
+           and the question, and "stretches", the ids it speaks of, which tests/test_findings.py holds against the data. Look at the building on the plan's map, and at its address on the municipality's site, first
 finding_about  the same finding for the open dataset, so that others can cite the municipality: "plan" in both languages, "page", "published", the year or month, "published_from", "plan" where the plan prints it
            or "file" where only its file has a date, and "counts" in both languages, what the figure is a share of. A town in the common tables needs it (scripts/build_open_data.py).
            "kept_apart", only where the terms of the plan do not fit those of the dataset: these terms. The dataset then leaves the finding out
