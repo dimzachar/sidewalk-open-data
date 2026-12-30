@@ -58,7 +58,7 @@ const Find = (() => {
     const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km, also }, towns, by, around]) => {
       places = all; if (towns) absent = towns.names, reasons = towns;
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
-      if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far, letter]) => ({ letter, place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
+      if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far, letter], n) => ({ letter, next: by.towns?.[by.next[n]], place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: name.split(', ').map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) })); // several names on the same grounds are one place
       // the hospitals that no mapped street is near are found too, and the list says where they lie. beside: other towns that may be typed with their name
       if (by) for (const [name, i, lon, lat, id, far, others, beside] of by.outside || []) spots.push({ outside: true, place: name, kind: 'health', town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
@@ -153,6 +153,7 @@ const Find = (() => {
       const loose = (o, w) => w.length > 1 && LOOSE[o.kind].some(k => hear(k).startsWith(hear(w))); // also the "σχ." of "5ο δημ. σχ."
       for (const o of spots) {
         const town = [o.town, ...(o.beside || [])].flatMap(a => (towns[a] ||= titles(a).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]])));
+        if (o.next) town.push(...o.next.flatMap(t => words(plain(t))).map(w => [w, hear(w)])); // a new list each time, so the town keeps its own words
         const fits = o.names.some(name => {
           const own = ways.filter(t => name.some(n => has(t, n)));
           return own.some(t => !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (town.some(n => has(t, n)) || loose(o, t.w))));

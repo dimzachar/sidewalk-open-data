@@ -57,6 +57,21 @@ def test_a_school_beside_streets_without_a_known_width_is_found_and_the_card_say
     page = ready(visit(town='')); assert typed(page, text)[0] == [place, town]; page.press('#town', 'Enter'); page.locator('#near-note').wait_for()
     assert said in page.inner_text('#card') and not page.problems
 
+@pytest.mark.parametrize('text, place, town, where', [('5ο Δημοτικό Βριλησσίων', '5ο Δημοτικό Σχολείο Βριλησσίων', 'chalandri', 'Vrilissia'), ('4ο ΓΕΛ Σταυρούπολης', '4ο Γενικό Λύκειο Σταυρούπολης', 'kordelio-evosmos', 'Pavlos Melas')])
+def test_a_place_of_the_next_municipality_is_shown_as_its_own(visit, text, place, town, where):
+    page = ready(visit(town='')); assert typed(page, text)[0] == [place, town]      # the town whose street is nearest
+    said = page.locator('#town-list li[data-place]').first.inner_text(); assert where in said and TEXT[f'area.{town}']['en'] not in said and not page.problems
+
+def test_every_place_across_a_boundary_has_its_municipality():
+    border = json.loads((ROOT / 'data/places_next_town.json').read_text(encoding='utf8'))['towns']; told = {tuple(DATA['named'][int(i)][3:5]): DATA['towns'][k] for i, k in DATA['next'].items()}
+    assert len(told) > 60 and len(border['chalandri']) > 20
+    for town, found in border.items():
+        at = {p['osm']: tuple(round(v, 5) for v in p['xy']) for p in json.loads((ROOT / f'data/places/{town}.json').read_text(encoding='utf8'))['places']}
+        assert set(found) <= set(at), town
+        for name, _, i, lon, lat, *_ in DATA['named']:
+            here = [found[o] for o, xy in at.items() if o in found and xy == (lon, lat)]
+            if here and DATA['places'][i][0] == town: assert told[lon, lat] == [here[0]['en'], here[0]['el']], name
+
 def test_a_general_lyceum_is_not_a_vocational_one(visit):
     page = ready(visit(town='')); got = typed(page, '1ο ΓΕΛ Βόλου'); assert got and ['1o ΕΠΑΛ Βόλου', 'volos'] not in got
     assert look(page, 'Κυ') and typed(page, 'constructor') == [] and not page.problems      # a word that every object of JavaScript has
