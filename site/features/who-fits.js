@@ -4,18 +4,17 @@
    - One wide side is enough. The street is too narrow only when both sides are known to be. Pedestrian streets have a colour of their own and are not judged. Steps are left out.
    - Only today's widths count. A town without them does not offer this, and says so under its colours (fix.planned and fix.roads).
    - It is the total width, never the clear passage: nothing here says that somebody can pass.
-   - Where the source marks what hinders a wheelchair (Athens), the text under the key says on how many km no wide enough side is free of such a mark. The streets keep their
-     colour, because the source says neither where on the block the point is nor what width is left there. Where the source measured what an obstacle leaves (Piraeus), the text
-     says on how many km that is less than the need on every wide enough side.
+   - Where the source marks something in the way on every side that is wide enough, the street has a colour of its own: inWay() in ../fit.js has the one rule for all towns.
+     The text under the key says what counts, and that nobody may have looked where nothing is marked.
    - The walking routes then leave out steps too (carry() in route.js), except for two people side by side, who may take them. Another view ends it.
    - "How far in 10 minutes?" shows what one reaches from a point (../reach.js). NEAR says where: only towns, and choices, where from fewer than half of the starting
      points most of what is near is unknown. tests/test_reach.py measures that and says when a town belongs in the list or no longer does.
    tests/test_who_fits.py works the same out again from the data. */
 const WHO = { wheelchair: [0.9, 'who-fits.wheelchair'], passing: [1.5, 'who-fits.passing'], together: [2, 'who-fits.together'] }; // metres. The sources are in who-fits.method
-const LOOK = { fits: ['w4', 5, 'who-fits.is.fits'], unknown: ['unknown', 1.5, 'who-fits.is.unknown'], narrow: ['w1', 3, 'who-fits.is.narrow'], ped: ['ped', 3, 'who-fits.is.ped'] }; // colour, thickness and text, the last on top
+const LOOK = { fits: ['w4', 5, 'who-fits.is.fits'], hindered: ['w2', 4, 'who-fits.is.hindered'], unknown: ['unknown', 1.5, 'who-fits.is.unknown'], narrow: ['w1', 3, 'who-fits.is.narrow'], ped: ['ped', 3, 'who-fits.is.ped'] }; // colour, thickness and text, the last on top
 const NEAR = {
-  wheelchair: ['dafni-ymittos', 'rafina'],
-  passing: ['acharnes', 'agios-nikolaos', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'lykovrysi-pefki', 'rafina'],
+  wheelchair: ['dafni-ymittos', 'florina', 'kos', 'rafina'],
+  passing: ['acharnes', 'agios-nikolaos', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'kos', 'lykovrysi-pefki', 'rafina'],
   together: ['acharnes', 'agios-nikolaos', 'athens', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'rafina'],
 };
 const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
@@ -43,12 +42,11 @@ export default {
     };
     const { rows, onFoot, map, marks, thick, T, num } = app, streets = rows.filter(p => !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class));
 
-    const found = { fits: [], unknown: [], narrow: [], ped: rows.filter(p => !p.survey_steps && p.road_class !== 'steps' && (p.survey_pedestrian_street || p.road_class === 'pedestrian')) }, km = r => num(metres(r) / 1000, 1);
+    const found = { fits: [], hindered: [], unknown: [], narrow: [], ped: rows.filter(p => !p.survey_steps && p.road_class !== 'steps' && (p.survey_pedestrian_street || p.road_class === 'pedestrian')) }, km = r => num(metres(r) / 1000, 1);
     for (const p of streets) found[Fit.judge(p, WHO[who][0])].push(p);
     const choices = `<div class="b tg" role="group" aria-label="${T('who-fits.who')}">${Object.keys(WHO).map(k => `<button data-who="${k}" aria-pressed="${k === who}">${T(WHO[k][1])}</button>`).join('')}</div>`
       + `<p style="margin-top:12px">${T('who-fits.need', { w: num(WHO[who][0], 1) })}</p>`;
-    // every side that would do has something in the way. A side that was not read counts as free, so this is at least so much
-    const hindered = found.fits.filter(p => { const wide = Fit.wide(p, WHO[who][0]); return wide.length && wide.every(d => (p[`survey_obstacles_${d}`] || 'none') !== 'none' || (Fit.atObstacle(p, d) ?? Infinity) < WHO[who][0]); });
+    const marked = streets.some(Fit.looked);
     // the point stays while the town and the choice allow it
     const { town, part, roads } = app, here = `${town} ${part}`, can = Object.keys(WHO).filter(k => NEAR[k].includes(town));
     if (near && (near.here !== here || !can.includes(who))) near = null;
@@ -61,9 +59,9 @@ export default {
         .catch(e => { app.fault(e, 'how far in 10 minutes'); inner.textContent = T('not_loaded'); });
     }
     const to = can.includes(who) ? who : can[0]; // when the widths here do not answer it for this choice, the button names the one that they do
-    box.innerHTML = `${choices}<div class="keys">` + ['fits', 'narrow', 'unknown', 'ped'].filter(k => k !== 'ped' || found.ped.length).map(k => `<div class="k" data-found="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${Math.max(2, LOOK[k][1])}px"></i><b>${T(LOOK[k][2])}</b><b>${T('km', { w: km(found[k]) })}</b></div>`).join('') + '</div>'
+    box.innerHTML = `${choices}<div class="keys">` + ['fits', 'hindered', 'narrow', 'unknown', 'ped'].filter(k => !['hindered', 'ped'].includes(k) || found[k].length).map(k => `<div class="k" data-found="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${Math.max(2, LOOK[k][1])}px"></i><b>${T(LOOK[k][2])}</b><b>${T('km', { w: km(found[k]) })}</b></div>`).join('') + '</div>'
       + (roads && to ? `<button class="more" data-reach="ask">${to === who ? T('who-fits.reach.ask') : T('who-fits.reach.ask_for', { who: T(WHO[to][1]) })}</button>` : '')
-      + `<div class="un">${hindered.length ? T(`way.fits.${town}`, { n: km(hindered), all: km(found.fits) }) : T('who-fits.clear')}</div><details class="rest"><summary>${T('who-fits.how')}</summary><div>${['who-fits.method', 'who-fits.classes', ...(rows.some(p => p.visit_date) ? ['who-fits.visited'] : []), ...(rows.some(p => Fit.hindered(p, 'left') || Fit.hindered(p, 'right')) ? ['who-fits.marked'] : [])].map(k => `<p class="s">${T(k)}</p>`).join('')}</div></details>`;
+      + `<div class="un">${T(marked ? 'who-fits.counted' : 'who-fits.clear')}</div><details class="rest"><summary>${T('who-fits.how')}</summary><div>${['who-fits.method', 'who-fits.classes', ...(marked ? ['who-fits.marked'] : []), ...(rows.some(p => p.survey_trees_left || p.survey_trees_right) ? ['who-fits.trees'] : [])].map(k => `<p class="s">${T(k)}</p>`).join('')}</div></details>`;
     choose();
     const ask = box.querySelector('[data-reach=ask]'); if (ask) ask.onclick = () => { who = to; near = { here, at: null }; again('[data-reach=back]'); };
 

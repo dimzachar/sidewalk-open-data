@@ -1,14 +1,14 @@
 /* "How far in 10 minutes", in the tool "Wheelchair, pram" (features/who-fits.js), which fetches this file when a visitor presses its button.
    From one point it shows what somebody on foot reaches by any mapped street, and what is left of it on sidewalks that are wide enough for the visitor's choice.
    - Both move at the same speed, so the difference comes from the sidewalks alone. PACE is the speed that crossing signals in the USA were typically timed for in 2004 (who-fits.reach.method has the source).
-   - Each stretch counts by who-fits.js: wide enough, too narrow or unknown. Pedestrian streets are taken as usable, and the page says so. Unknown is never taken as wide enough:
-     it has a colour and a figure of its own, for how far one gets if all of it were wide enough. Footpaths, and the streets that only link measured ones, are unknown.
+   - Each stretch counts by who-fits.js: wide enough, wide enough with something marked in the way, too narrow or unknown. Pedestrian streets are taken as usable, and the page says so. Unknown is never taken as wide enough:
+     it has a colour and a figure of its own, for how far one gets if all of it were wide enough. So have the streets with something in the way. Footpaths, and the streets that only link measured ones, are unknown.
    - Steps are for people on foot only, also for two side by side when they would have to leave the sidewalk: `steps` says whether the choice may take them.
-   - Changing sides at a junction or along a street costs nothing, and slope, ramps and obstacles are not counted. So the real reach is smaller, and the page says that.
+   - Changing sides at a junction or along a street costs nothing, and slope, ramps and obstacles that no source marks are not counted. So the real reach is smaller, and the page says that.
    - The network is that of the walking routes (route.js), with footpaths. All is worked out in the browser, and the point is neither sent nor kept.
    tests/test_reach.py works it out again. */
 const PACE = 1.2, MINUTES = 10, FAR = PACE * 60 * MINUTES; // metres a second, minutes, metres
-const LOOK = { foot: ['w1', 3, 'who-fits.reach.is.foot'], maybe: ['unknown', 4, 'who-fits.reach.is.maybe'], sure: ['w4', 5, 'who-fits.reach.is.sure'] }; // colour, thickness and text, the last on top
+const LOOK = { foot: ['w1', 3, 'who-fits.reach.is.foot'], maybe: ['unknown', 4, 'who-fits.reach.is.maybe'], past: ['w2', 4, 'who-fits.reach.is.past'], sure: ['w4', 5, 'who-fits.reach.is.sure'] }; // colour, thickness and text, the last on top
 const nets = {};
 let pane, renderer;
 
@@ -17,7 +17,7 @@ function network(town, roads) {
   return (nets[town] ||= roads(town).then(({ stretches, footpaths = [], between = [] }) => Walk.network([...stretches, ...footpaths, ...between])).catch(e => { delete nets[town]; throw e; }));
 }
 
-/** What a stretch is for the visitor's choice: fits, narrow, unknown, ped or steps. */
+/** What a stretch is for the visitor's choice: fits, hindered, narrow, unknown, ped or steps. */
 function kindOf(p, judge) {
   const kind = Walk.kindOf(p);
   if (p.survey_steps || kind === 'steps') return 'steps';
@@ -59,12 +59,12 @@ export function spread(net, at, may, far = FAR) {
   return out;
 }
 
-/** The three reaches from a point, each within the next: sure, with what is unknown, and on foot. null when no street is near. */
+/** The four reaches from a point, each within the next: sure, with the streets that have something in the way, with what is unknown, and on foot. null when no street is near. */
 export function from(net, point, judge, steps) {
   const at = Walk.snap(net, point);
   if (!at) return null;
   const kinds = new Map(), kind = e => kinds.get(e.p) || (kinds.set(e.p, kindOf(e.p, judge)), kinds.get(e.p));
-  const ways = { sure: ['fits', 'ped'], maybe: ['fits', 'ped', 'unknown'] }, extra = steps ? ['steps'] : [];
+  const ways = { sure: ['fits', 'ped'], past: ['fits', 'ped', 'hindered'], maybe: ['fits', 'ped', 'hindered', 'unknown'] }, extra = steps ? ['steps'] : [];
   const parts = { foot: spread(net, at, () => true), ...Object.fromEntries(Object.entries(ways).map(([k, v]) => [k, spread(net, at, e => [...v, ...extra].includes(kind(e)))])) };
   return { at, start: kind(at.e), parts, m: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v.reduce((sum, { from, to }) => sum + to - from, 0)])) };
 }
@@ -107,11 +107,11 @@ export async function show(box, app, { state, judge, steps, who, need, again, ba
   if (!box.isConnected) return;
   // the point was pressed on the map, so a street that only a point describes needs no more words
   const street = name ? esc(written(name)) : p.footpath ? T('who-fits.reach.path') : block?.how ? T('who-fits.reach.unnamed_at', { where: block.where(document.documentElement.lang, n => esc(written(n))) }) : T('who-fits.reach.unnamed');
-  const unsure = m.maybe - m.sure, dark = unsure > m.foot / 2; // then a small share says something about the data and not about the sidewalks
-  const head = start === 'narrow' ? 'who-fits.reach.start_narrow' : start === 'steps' && !steps ? 'who-fits.reach.start_steps' : start === 'unknown' ? 'who-fits.reach.start_unknown' : dark ? 'who-fits.reach.dark' : 'who-fits.reach.share';
+  const unsure = m.maybe - m.past, past = m.past - m.sure, dark = unsure > m.foot / 2; // then a small share says something about the data and not about the sidewalks
+  const head = start === 'narrow' ? 'who-fits.reach.start_narrow' : start === 'steps' && !steps ? 'who-fits.reach.start_steps' : start === 'unknown' ? 'who-fits.reach.start_unknown' : start === 'hindered' ? 'who-fits.reach.start_hindered' : dark ? 'who-fits.reach.dark' : 'who-fits.reach.share';
   const row = (k, v) => `<div class="k" data-reach="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${LOOK[k][1]}px"></i><b>${T(LOOK[k][2])}</b><b>${km(v)}</b></div>`;
-  says.innerHTML = `<b>${T(head, { n: share('sure') })}</b> ${T('who-fits.reach.from', { street, all: km(m.foot) })}${unsure >= 50 ? ` ${T('who-fits.reach.most', { n: share('maybe') })}` : ''}`;
-  rest.innerHTML = `${row('sure', m.sure)}${row('maybe', unsure)}${row('foot', m.foot - m.maybe)}`
+  says.innerHTML = `<b>${T(head, { n: share('sure') })}</b> ${T('who-fits.reach.from', { street, all: km(m.foot) })}${past >= 50 ? ` ${T('who-fits.reach.with', { n: share('past') })}` : ''}${unsure >= 50 ? ` ${T('who-fits.reach.most', { n: share('maybe') })}` : ''}`;
+  rest.innerHTML = `${row('sure', m.sure)}${past ? row('past', past) : ''}${row('maybe', unsure)}${row('foot', m.foot - m.maybe)}`
     + `<div class="un">${T('who-fits.reach.clear')}</div>${buttons()}<button class="share" data-reach="share" aria-expanded="false">${T('who-fits.reach.share_it')}</button><div hidden></div><details class="rest"><summary>${T('who-fits.reach.how')}</summary><div><p class="s">${T('who-fits.reach.method')}</p><p class="s">${T('who-fits.reach.kinds')}</p></div></details>`;
   wire();
   const open = rest.querySelector('[data-reach=share]'), sheet = open.nextElementSibling, known = head === 'who-fits.reach.share' || start === 'narrow';
@@ -123,7 +123,7 @@ export async function show(box, app, { state, judge, steps, who, need, again, ba
 
   if (!pane) Object.assign((pane = map.createPane('reach')).style, { zIndex: 411, pointerEvents: 'none' }), (renderer = L.canvas({ pane: 'reach', padding: 0.4 }));
   const colour = k => getComputedStyle(box.querySelector(`.k[data-reach=${k}] i`)).borderTopColor;
-  const lines = Object.keys(LOOK).map(k => [k, L.polyline(parts[k].map(({ e, from, to }) => Walk.slice({ e, from, to }).map(c => [c[1], c[0]])), { renderer, pane: 'reach', interactive: false, lineCap: 'butt' }).addTo(marks)]);
+  const lines = Object.keys(LOOK).filter(k => k !== 'past' || past).map(k => [k, L.polyline(parts[k].map(({ e, from, to }) => Walk.slice({ e, from, to }).map(c => [c[1], c[0]])), { renderer, pane: 'reach', interactive: false, lineCap: 'butt' }).addTo(marks)]);
   const dye = () => lines.forEach(([k, l]) => l.setStyle({ color: colour(k), weight: LOOK[k][1] * thick(map.getZoom()), opacity: 1 }));
   dye(); map.on('zoomend', dye); lines[0][1].on('remove', () => map.off('zoomend', dye));
   L.marker([at.c[1], at.c[0]], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'wk-mark', html: 'A', iconSize: [28, 28] }) }).addTo(marks);
