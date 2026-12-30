@@ -93,14 +93,44 @@ jobs:
           path: .pictures
           key: pictures-${{ github.run_id }}
 
+  # the most used parts in WebKit, the engine of iPhones. It takes about four minutes beside the parts above, which take longer
+  iphone:
+    name: test in WebKit
+    needs: known
+    if: ${{ !cancelled() && !needs.known.outputs.run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: pip install -q uv==0.14.0 && uv pip install --system -r requirements.txt
+      - run: npm ci
+      - run: playwright install --with-deps webkit
+      - uses: actions/cache/restore@v6
+        with:
+          path: .pictures
+          key: pictures-${{ github.run_id }}
+          restore-keys: pictures-
+      - run: npm run build
+      - run: python -m pytest -q -n 3 tests/iphone.py
+        env:
+          ENGINE: webkit
+
   # one result for all the parts: green only when every one of them passed, now or with the same files before the merge
   test:
-    needs: [known, part]
+    needs: [known, part, iphone]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - run: '[ "${{ needs.part.result }}" = success ] || { [ "${{ needs.part.result }}" = skipped ] && [ -n "${{ needs.known.outputs.run }}" ]; }'
+      - run: '[ "${{ needs.part.result }} ${{ needs.iphone.result }}" = "success success" ] || { [ "${{ needs.part.result }} ${{ needs.iphone.result }}" = "skipped skipped" ] && [ -n "${{ needs.known.outputs.run }}" ]; }'
 
   publish:
     needs: [known, test]

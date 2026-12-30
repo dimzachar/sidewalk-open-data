@@ -7,6 +7,7 @@ import pytest
 import pack_tables, town_files
 from conftest import unfold
 from test_cant_pass import answers, built, numbers
+from test_choice import HEAR
 from test_map import english, ready
 from test_report import report, section
 
@@ -90,6 +91,16 @@ def test_without_the_list_the_card_stays_as_it_was(visit):
     page.goto('about:blank'); page.goto(f"{page.site}#eleousa/{i}/{(line[0][1] + line[-1][1]) / 2:.5f},{(line[0][0] + line[-1][0]) / 2:.5f}"); page.wait_for_function("document.querySelector('#card h3')?.textContent === 'Unnamed street'"); page.wait_for_load_state('networkidle')
     assert page.locator('#cant').count() == 0 and page.locator('#nameless').count() == 0 and page.locator('#street-share').count() == 1
 
+def test_what_such_a_card_needs_is_asked_for_together(visit):
+    """On a slow phone each wait for a file counts, so the streets without a name do not wait for the two scripts that read them, and come once."""
+    page = visit(town='eleousa'); numbers(page); held, asked = [], []; page.route('**/cant-pass.js', held.append); page.route('**/nameless.js', held.append)
+    page.on('request', lambda r: asked.append(r.url)); i, (_, line, _) = next((i, r) for i, r in rows('eleousa').items() if not r[0]); page.goto('about:blank')
+    with page.expect_request('**/cant-pass/unnamed/eleousa.json'): page.goto(f"{page.site}#eleousa/{i}/{(line[0][1] + line[-1][1]) / 2:.5f},{(line[0][0] + line[-1][0]) / 2:.5f}", wait_until='commit')
+    page.wait_for_function("performance.getEntriesByType('resource').some(e => e.name.endsWith('/unnamed/eleousa.json'))"); assert page.locator('#nameless').count() == 0 and sorted(r.request.url.split('/')[-1] for r in held) == ['cant-pass.js', 'nameless.js']
+    page.unroute('**/cant-pass.js'); page.unroute('**/nameless.js')
+    for r in held: r.continue_()
+    page.locator('#nameless').wait_for(); page.locator('#cant-press').wait_for(state='attached'); assert [sum(u.endswith(f) for u in asked) for f in ('/unnamed/eleousa.json', '/nameless.js')] == [1, 1], asked; assert not page.problems
+
 @pytest.mark.parametrize('how', ['between', 'near'])
 def test_the_picture_the_poster_and_the_message_of_a_shared_one(visit, how):
     page = visit(390, 844, town='eleousa'); numbers(page); page.add_init_script("navigator.canShare = () => true; navigator.share = async x => { self.shared = x.text; };"); _, b, _ = opened(page, 'eleousa', how, narrow); where = said(b, 'en', page)
@@ -150,3 +161,11 @@ def test_the_text_pages_call_a_street_as_the_card_does(lang):
                 ends = [''] + ['. ' + TEXT['list.one_end'][lang].replace('{a}', n) for n in b['at'] if len(b['ids']) > 1]
                 assert re.sub(r', \d+$', '', text).lower() in [(where.rstrip('.') + e if e else where).lower() for e in ends] or text.lower() == where.lower(), (town, id_, text, where)
     assert all(seen[h] for h in ('between', 'off', 'near'))
+
+def test_a_screen_reader_hears_where_the_street_is(visit):
+    page = visit(town='kos', locale='en-GB'); page.add_init_script(HEAR); held = []; page.route('**/cant-pass/unnamed/kos.json*', lambda r: held.append(r)); spot, b = next(iter(built('unnamed/kos').items())); lat, lon = spot.split(',')
+    page.goto('about:blank'); page.goto(f"{page.site}#kos/{b['ids'][0]}/{lat},{lon}"); page.wait_for_function("document.activeElement.matches('#card h3')"); page.wait_for_function("heard && document.querySelector('#card .top + p[role=status]')"); page.wait_for_timeout(100)      # HEAR knows a place for messages a moment after it came
+    for r in held: r.continue_()
+    page.locator('#nameless').wait_for(); page.wait_for_function("heard.some(t => t.startsWith(document.getElementById('nameless').textContent))")      # it came after the heading had the focus
+    told = "() => document.querySelector('#card h3').getAttribute('aria-describedby').split(' ').map(i => document.getElementById(i)?.textContent || '').join(' ').trim()"
+    assert page.evaluate(told) == page.inner_text('#nameless') and page.inner_text('#nameless').startswith(('Off ', 'Between ')) and not page.problems      # and for who comes back to the heading

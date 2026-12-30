@@ -19,7 +19,7 @@ export default {
     const row = (s, i) => `<button class="go rk" data-n="${esc(s.name)}"><span>${i + 1}</span><span><b>${spell(s.name)}</b>${s.kinds.length ? `<br>${s.kinds.map(k => T(`proposed.short.${k}`)).join(', ')}` : ''}</span><span>${s.ramps ? T(s.ramps > 1 ? 'proposed.new_ramps' : 'proposed.new_ramp', { n: s.ramps }) : ''}</span></button>`;
 
     box.innerHTML = `<div class="un">${T('proposed.not_today')}</div><p style="margin-top:10px">${T('proposed.intro', { day: day(plan.approved), due: day(plan.due) })}</p>`
-      + `<div class="keys">${Object.keys(kinds).map(key).join('')}</div><button class="more" data-show>${T('proposed.show')}</button><p>${T('proposed.press')}</p>`
+      + `<div class="keys">${Object.keys(kinds).map(key).join('')}</div><button class="more" data-show>${T('proposed.show')}</button><p role="status" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)"></p><p>${T('proposed.press')}</p>`
       + shown.map(row).join('') + `<button class="more" data-all>${all ? T('rank.first') : T('rank.all', { n: streets.length })}</button>`
       + `<details class="rest"><summary>${T('proposed.how')}</summary><p class="s">${T('proposed.sources', { lines: link(plan.lines, 'proposed.map_lines'), points: link(plan.points, 'proposed.map_points'), page: link(plan.page, 'proposed.page'), approval: link(plan.url, 'proposed.approval'), decision: esc(plan.decision), shown: day(plan.shown) })}</p><p class="s">${T('proposed.limits')}</p></details>`;
     box.querySelectorAll('.rk').forEach(b => (b.onclick = () => open(rows.filter(p => p.street_name === b.dataset.n).reduce((a, p) => (p.length_m > a.length_m ? p : a)), 1)));
@@ -36,6 +36,7 @@ export default {
     const bounds = L.latLngBounds(at.bounds), wide = L.latLngBounds(at.bounds); for (const [, xy] of ways) for (const l of xy) wide.extend(L.latLngBounds(l).pad(0.1));
     const end = () => { stop = () => {}; under.filter = ''; map.off('zoomend', size); marks.off('remove', end); if (map.options.maxBounds === wide) map.setMaxBounds(bounds); };
     stop = end; under.filter = 'grayscale(1) opacity(.3)'; map.setMaxBounds(wide); size(); map.on('zoomend', size); marks.on('remove', end);
-    box.querySelector('[data-show]').onclick = () => map.fitBounds(L.latLngBounds(ways.at(-1)[1].flat()), { padding: [20, 20] });
+    // the map says nothing to a screen reader, so the button does
+    box.querySelector('[data-show]').onclick = () => { box.querySelector('[role=status]').innerHTML = T('proposed.shown', { w: num(kinds.new.n, 1), streets: streets.filter(s => s.kinds.includes('new')).map(s => spell(s.name)).join(', ') }); map.fitBounds(L.latLngBounds(ways.at(-1)[1].flat()), { padding: [20, 20] }); };
   },
 };

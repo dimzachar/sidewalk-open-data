@@ -2758,7 +2758,7 @@ the-20420982-0,thessaloniki,20420982,Πλατεία Δημοκρατίας,resid
 the-20420982-1,thessaloniki,20420982,Πλατεία Δημοκρατίας,residential,37.3,forward,north-east,south-west,7.1,6,,,,6.0,6,building,,2025-03-05,basemap,medium
 the-20420982-2,thessaloniki,20420982,Πλατεία Δημοκρατίας,residential,37.3,forward,north-east,south-west,7.1,4,,,,5.9,6,building,,2025-03-05,basemap,medium
 the-20421376-0,thessaloniki,20421376,,residential,23.0,,north-west,south-east,,,,,,,,,,2023-05-09,unknown,
-the-20421376-1,thessaloniki,20421376,,residential,52.0,,north-west,south-east,,,4.2,9,wall,,,,,2023-05-09,basemap,medium
+the-20421376-1,thessaloniki,20421376,,residential,52.0,,north-west,south-east,,,,,,,,,,2023-05-09,unknown,
 the-20421376-2,thessaloniki,20421376,,residential,52.0,,north-west,south-east,,,,,,,,,,2023-05-09,unknown,
 the-20421376-3,thessaloniki,20421376,,residential,52.0,,north-west,south-east,,,,,,,,,,2023-05-09,unknown,
 the-20421376-4,thessaloniki,20421376,,residential,52.0,,north,south,,,,,,,,,,2023-05-09,unknown,
@@ -6382,7 +6382,7 @@ the-181790636-1,thessaloniki,181790636,Δημητρίου Γληνού,residenti
 the-181790636-2,thessaloniki,181790636,Δημητρίου Γληνού,residential,53.8,forward,east,west,6.1,8,2.4,8,building,,,,,2025-08-21,basemap,medium
 the-181790636-3,thessaloniki,181790636,Δημητρίου Γληνού,residential,30.2,forward,east,west,,,,,,,,,,2025-08-21,unknown,
 the-181790636-4,thessaloniki,181790636,Δημητρίου Γληνού,residential,30.2,forward,east,west,,,,,,,,,,2025-08-21,unknown,
-the-181790636-5,thessaloniki,181790636,Δημητρίου Γληνού,residential,31.2,forward,east,west,,,,,,6.0,3,wall,,2025-08-21,basemap,medium
+the-181790636-5,thessaloniki,181790636,Δημητρίου Γληνού,residential,31.2,forward,east,west,,,,,,,,,,2025-08-21,unknown,
 the-181790636-6,thessaloniki,181790636,Δημητρίου Γληνού,residential,31.2,forward,east,west,6.1,5,,,,,,,,2025-08-21,basemap,medium
 the-181790643-0,thessaloniki,181790643,Ισμήνης,residential,41.4,,north-west,south-east,,,,,,,,,,2023-02-26,unknown,
 the-181790643-1,thessaloniki,181790643,Ισμήνης,residential,41.4,,south-west,north-east,,,,,,,,,,2023-02-26,unknown,
@@ -8407,8 +8407,8 @@ the-444420090-0,thessaloniki,444420090,Κιλκισίου,residential,52.1,forwa
 the-444420090-1,thessaloniki,444420090,Κιλκισίου,residential,45.4,forward,north-west,south-east,4.6,7,0.7,8,building,0.8,6,building,,2023-01-06,basemap,medium
 the-444420090-2,thessaloniki,444420090,Κιλκισίου,residential,45.4,forward,north-west,south-east,4.5,9,0.8,9,building,,,,,2023-01-06,basemap,medium
 the-444420090-3,thessaloniki,444420090,Κιλκισίου,residential,45.4,forward,north-west,south-east,4.6,8,0.6,7,building,0.7,8,building,,2023-01-06,basemap,medium
-the-444420090-4,thessaloniki,444420090,Κιλκισίου,residential,43.5,forward,north-west,south-east,,,,,,4.9,6,building,,2023-01-06,basemap,medium
-the-444420090-5,thessaloniki,444420090,Κιλκισίου,residential,43.5,forward,north-west,south-east,,,,,,4.4,7,building,,2023-01-06,basemap,medium
+the-444420090-4,thessaloniki,444420090,Κιλκισίου,residential,43.5,forward,north-west,south-east,,,,,,,,,,2023-01-06,unknown,
+the-444420090-5,thessaloniki,444420090,Κιλκισίου,residential,43.5,forward,north-west,south-east,,,,,,,,,,2023-01-06,unknown,
 the-444420090-6,thessaloniki,444420090,Κιλκισίου,residential,43.5,forward,north-west,south-east,,,,,,,,,,2023-01-06,unknown,
 the-446270256-0,thessaloniki,446270256,Εγνατία,primary,41.8,forward,south-west,north-east,,,,,,,,,,2025-10-25,unknown,
 the-448215114-0,thessaloniki,448215114,Ιωακείμ Λιούλια,pedestrian,57.9,,east,west,,,,,,,,,,2023-02-18,unknown,
@@ -9179,7 +9179,7 @@ the-614562952-1,thessaloniki,614562952,Δήμου Τσέλιου,tertiary,12.8,f
 the-614565224-0,thessaloniki,614565224,Καθ. Κ. Ρωμαιου,residential,33.5,,north-west,south-east,,,,,,,,,,2021-03-06,unknown,
 the-614565224-1,thessaloniki,614565224,Καθ. Κ. Ρωμαιου,residential,33.5,,north-west,south-east,,,,,,,,,,2021-03-06,unknown,
 the-614567466-0,thessaloniki,614567466,,residential,40.0,,north-east,south-west,,,,,,,,,,2018-08-06,unknown,
-the-614567466-1,thessaloniki,614567466,,residential,40.0,,north-east,south-west,,,,,,3.6,8,building,,2018-08-06,basemap,medium
+the-614567466-1,thessaloniki,614567466,,residential,40.0,,north-east,south-west,,,,,,,,,,2018-08-06,unknown,
 the-614567466-2,thessaloniki,614567466,,residential,32.4,,north-east,south-west,,,,,,,,,,2018-08-06,unknown,
 the-614567466-3,thessaloniki,614567466,,residential,32.4,,north-east,south-west,,,,,,,,,,2018-08-06,unknown,
 the-614567468-0,thessaloniki,614567468,Δημητρίου Χαρίση,residential,50.4,forward,south-east,north-west,6.1,7,1.4,7,building,1.5,5,building,,2024-04-16,basemap,medium
@@ -9920,7 +9920,7 @@ the-699528460-3,thessaloniki,699528460,Ναυάρχου Κουντουριώτο
 the-700768341-0,thessaloniki,700768341,Περσέως,residential,28.7,,west,east,,,,,,,,,,2023-03-01,unknown,
 the-700768342-0,thessaloniki,700768342,Σελίτσης,service,35.9,forward,north-east,south-west,,,,,,,,,,2026-11-28,unknown,
 the-700768347-0,thessaloniki,700768347,Σελίτσης,service,4.0,forward,north-east,south-west,,,,,,,,,,2026-11-28,unknown,
-the-700768350-0,thessaloniki,700768350,Σελίτσης,service,34.4,forward,north-east,south-west,,,,,,3.7,3,wall,,2026-11-28,basemap,medium
+the-700768350-0,thessaloniki,700768350,Σελίτσης,service,34.4,forward,north-east,south-west,,,,,,,,,,2026-11-28,unknown,
 the-700768350-1,thessaloniki,700768350,Σελίτσης,service,34.4,forward,north-east,south-west,,,1.3,4,wall,,,,,2026-11-28,basemap,medium
 the-700768351-0,thessaloniki,700768351,Δημητρίου Πολιορκητού,residential,56.9,forward,north-west,south-east,,,,,,,,,,2026-10-09,unknown,
 the-700768351-1,thessaloniki,700768351,Δημητρίου Πολιορκητού,residential,30.7,forward,north-west,south-east,,,,,,,,,,2026-10-09,unknown,
@@ -10184,7 +10184,7 @@ the-880666027-2,thessaloniki,880666027,Ανατολικής Θράκης,tertiar
 the-880666027-3,thessaloniki,880666027,Ανατολικής Θράκης,tertiary,54.3,,west,east,,,,,,,,,,2024-07-08,unknown,
 the-881569707-0,thessaloniki,881569707,,steps,15.1,,west,east,,,,,,,,,,2022-12-18,unknown,
 the-885450730-0,thessaloniki,885450730,Ορεστιάδος,residential,40.1,,south-west,north-east,,,,,,,,,,2025-12-22,unknown,
-the-885450730-1,thessaloniki,885450730,Ορεστιάδος,residential,40.1,,south-west,north-east,,,5.1,4,wall,,,,,2025-12-22,basemap,medium
+the-885450730-1,thessaloniki,885450730,Ορεστιάδος,residential,40.1,,south-west,north-east,,,,,,,,,,2025-12-22,unknown,
 the-885460825-0,thessaloniki,885460825,Άνω Τζουμαγιάς,pedestrian,40.3,,north-west,south-east,,,,,,,,,,2025-06-17,unknown,
 the-885460825-1,thessaloniki,885460825,Άνω Τζουμαγιάς,pedestrian,40.3,,north-west,south-east,,,,,,,,,,2025-06-17,unknown,
 the-892425212-0,thessaloniki,892425212,,unclassified,13.7,,east,west,,,,,,,,,,2022-10-22,unknown,

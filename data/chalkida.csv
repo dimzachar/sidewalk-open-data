@@ -459,7 +459,7 @@ chk-372181534-0,chalkida,372181534,Λιάσκα,primary,23.8,south-east,north-we
 chk-372181534-1,chalkida,372181534,Λιάσκα,primary,28.6,east,west,,≥1.5,≥1.5,,2025-06-21,survey,medium
 chk-372181534-2,chalkida,372181534,Λιάσκα,primary,7.5,east,west,,,,,2025-06-21,unknown,
 chk-372181535-0,chalkida,372181535,Παίδων,pedestrian,40.7,east,west,,,,,2020-02-16,unknown,
-chk-372181535-1,chalkida,372181535,Παίδων,pedestrian,40.7,east,west,,<1.5,,,2020-02-16,survey,medium
+chk-372181535-1,chalkida,372181535,Παίδων,pedestrian,40.7,east,west,,,,,2020-02-16,unknown,
 chk-406160690-0,chalkida,406160690,,living_street,37.4,east,west,,<1.5,≥1.5,,2018-03-11,survey,medium
 chk-406160693-0,chalkida,406160693,Μαργαρίτη,living_street,34.5,south,north,,<1.5,none,,2017-12-14,survey,medium
 chk-406160694-0,chalkida,406160694,Μαυρομιχάλη Ηλ.,residential,37.4,east,west,,none,none,,2018-04-28,survey,medium

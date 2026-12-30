@@ -50,7 +50,8 @@ const Towns = (() => {
     const arrive = a => { const e = document.activeElement; if (e === document.body || !e.checkVisibility() || (e === box && list.hidden && box.value === name(a))) $('ttl').focus({ preventScroll: true }); };
     const streets = Find.names({ get, plain, sound, words }), titles = a => both('area.'+a);
     const choose = o => (o.missing ? toCoverage(o.missing.id) : o.street || o.place || o.area ? toStreet(o) : pick(o.town));
-    const toCoverage = id => { misses?.leave(); location.href = 'coverage#' + id; }; // the town was looked for in vain, so it counts
+    let gone; // a municipality that was only guessed, and then chosen
+    const toCoverage = id => { gone = id; misses?.leave(); location.href = 'coverage#' + id; }; // the town was looked for in vain, so it counts
     const toStreet = async o => { misses?.chose(); shut(); if (current()) close(); box.blur(); await (o.area ? openArea : o.place ? openPlace : openStreet)(o); label(); };
     // On the start page no town is open: current() is null, the box is empty and the map of Greece stays until a town has loaded
     const shown = () => (current() ? name(current()) : '');
@@ -62,12 +63,22 @@ const Towns = (() => {
     const watch = () => (misses ? misses.type(box.value) : script('misses.js').then(() => { misses ||= Misses.search({ current: () => current() || 'greece', result: typed => {
       if (!ready()) return null;
       const cities = all().filter(a => matches(typed, titles(a))).length, found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length + streets.around(typed, current(), titles).length;
-      return { towns: cities, streets: found, missing: streets.missing(typed, !found)?.id };
+      return { towns: cities, streets: found, guessed: guess?.typed === typed && guess.found.length, missing: streets.missing(typed, !found)?.id || gone };
     } }); misses.type(box.value); }).catch(() => {}));
 
     // the search box, as a combobox: the arrow keys move in the list and the text field keeps the focus
     let found = [], active = -1, missing = false, waiting = false, wanted = null;
-    function shut(line) { wanted = null; list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); if (line !== 'keep') tell(''); }
+    let guess, later; // the last {typed, found} of guess.js, which is only asked when nothing was found and the visitor stops typing for PAUSE ms
+    const PAUSE = 400;
+    function nearest(typed) {
+      later = setTimeout(async () => {
+        try { await script('guess.js'); } catch { return; } // then the line says that nothing was found, as before
+        if (box.value !== typed || document.activeElement !== box || !list.hidden) return;
+        guess = { typed, found: Guess.near(streets.stock(typed), current(), all(), titles) };
+        if (guess.found.length) { found = guess.found; fill(Guess.lead(T)); mark(-1); } // none is marked, so Enter takes no guess for the answer
+      }, PAUSE);
+    }
+    function shut(line) { clearTimeout(later); wanted = null; list.hidden = true; active = -1; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); if (line !== 'keep') tell(''); }
     function mark(i) {
       active = i;
       [...list.children].forEach((e, n) => e.setAttribute('aria-selected', n === i));
@@ -80,6 +91,7 @@ const Towns = (() => {
       if (first) load().then(() => { const w = wanted; wanted = null; if (w !== null) offer(w); }, e => { if (wanted === null) return; wanted = null; fault(e, 'loading the names of the towns', true); tell(T('not_loaded')); });
     }
     function offer(typed) {
+      clearTimeout(later); guess = null;
       if (!towns) return wait(typed);
       const asked = typed.trim(), known = streets.ready(), is = list => list.some(n => sound(n) === sound(asked));
       const { streets: hits, more, number } = asked.length > 1 && known ? streets.search(typed, current(), titles) : { streets: [], more: 0 };
@@ -97,10 +109,17 @@ const Towns = (() => {
       const from = found.findIndex(o => o.street); // the part of a neighbourhood's name comes after the first streets
       found.splice(from < 0 ? found.length : Math.min(found.length, from + 3), 0, ...part);
       const unseen = [more && T('street.more', { n: more }), by.places.length && by.more + by.places.length - some.length && T('spot.more', { n: by.more + by.places.length - some.length })].filter(Boolean).join(' ');
-      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="a-missing" data-missing="${o.missing.id}" aria-selected="false"><i></i><span>${T('street.town_missing', { town: esc(o.missing.names[+(document.documentElement.lang === 'el')]) })}<br><span class="s">${esc(o.missing.why[+(document.documentElement.lang === 'el')])} <u>${T('street.town_why')}</u></span></span></li>` : o.area ? `<li role="option" id="s-${i}" data-area="${esc(o.area)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.area)}<br><span class="s">${document.documentElement.lang !== 'el' ? esc(o.en || latin(o.area)) + ', ' : ''}${T('hood.area')}, ${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}</span></span></li>` : o.place ? `<li role="option" id="s-${i}" data-place="${esc(o.place)}" data-in="${o.town}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.place)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.place) !== o.place ? esc(latin(o.place)) + '<br>' : ''}${T('spot.'+o.kind)}, ${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}</span></span></li>` : o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${greek(o.street)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.street) !== o.street ? esc(latin(o.street)) + ', ' : ''}${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}${o === numbered ? `<br>${T('street.number', { number: esc(number) })}` : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
-      list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
+      fill('', numbered, number);
       tell(asked.length > 1 && !known ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T('town.none'));
       mark(asked && found.length ? 0 : -1);
+      if (asked.length > 2 && known && !found.length) nearest(typed);
+    }
+    /** Writes what was found into the list. lead stands above guesses, where the list covers the line below the box, which a screen reader reads out. */
+    function fill(lead, numbered, number) {
+      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="a-missing" data-missing="${o.missing.id}" aria-selected="false"><i></i><span>${T('street.town_missing', { town: esc(o.missing.names[+(document.documentElement.lang === 'el')]) })}<br><span class="s">${esc(o.missing.why[+(document.documentElement.lang === 'el')])} <u>${T('street.town_why')}</u></span></span></li>` : o.area ? `<li role="option" id="s-${i}" data-area="${esc(o.area)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.area)}<br><span class="s">${document.documentElement.lang !== 'el' ? esc(o.en || latin(o.area)) + ', ' : ''}${T('hood.area')}, ${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}</span></span></li>` : o.place ? `<li role="option" id="s-${i}" data-place="${esc(o.place)}" data-in="${o.town}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.place)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.place) !== o.place ? esc(latin(o.place)) + '<br>' : ''}${T('spot.'+o.kind)}, ${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}</span></span></li>` : o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${greek(o.street)}${o.also ? ` (${greek(o.also)})` : ''}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.street) !== o.street ? esc(latin(o.street) + (o.also ? ` (${latin(o.also)})` : '')) + ', ' : ''}${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}${o === numbered ? `<br>${T('street.number', { number: esc(number) })}` : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
+      if (lead) list.dataset.lead = lead; else delete list.dataset.lead;
+      list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
+      if (lead) tell(lead);
     }
     /** The street names come with the first letters typed, not with the page. */
     function type() {

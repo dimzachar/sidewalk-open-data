@@ -2142,7 +2142,7 @@ sta-566318380-7,stavroupoli,566318380,Μακρυγιάννη,secondary,11.3,nort
 sta-566318380-8,stavroupoli,566318380,Μακρυγιάννη,secondary,40.9,north-east,south-west,7.9,8,,,,3.9,7,building,,2025-08-07,basemap,medium
 sta-566318380-9,stavroupoli,566318380,Μακρυγιάννη,secondary,40.9,north-east,south-west,7.9,8,4.0,5,building,,,,,2025-08-07,basemap,medium
 sta-566318380-10,stavroupoli,566318380,Μακρυγιάννη,secondary,40.4,north-east,south-west,7.9,8,4.1,5,building,4.0,7,building,,2025-08-07,basemap,medium
-sta-568574158-0,stavroupoli,568574158,Αϊβαλί,residential,37.9,west,east,,,4.3,7,building,,,,,2025-08-07,basemap,medium
+sta-568574158-0,stavroupoli,568574158,Αϊβαλί,residential,37.9,west,east,,,,,,,,,,2025-08-07,unknown,
 sta-568574158-1,stavroupoli,568574158,Αϊβαλί,residential,17.6,west,east,,,,,,,,,,2025-08-07,unknown,
 sta-574970370-0,stavroupoli,574970370,,living_street,43.8,north,south,,,,,,,,,,2018-03-31,unknown,
 sta-574975830-0,stavroupoli,574975830,,pedestrian,50.0,north,south,,,,,,,,,,2021-12-21,unknown,
@@ -2242,7 +2242,7 @@ sta-612763508-0,stavroupoli,612763508,,living_street,45.5,north,south,,,,,,,,,,2
 sta-612763516-0,stavroupoli,612763516,Καραολή & Δημητρίου,secondary,10.9,north-east,south-west,,,,,,,,,,2025-08-08,unknown,
 sta-612763517-0,stavroupoli,612763517,Καραολή & Δημητρίου,secondary,10.9,south-west,north-east,,,,,,,,,,2025-08-08,unknown,
 sta-612777001-0,stavroupoli,612777001,,living_street,25.9,east,west,,,,,,,,,,2018-10-30,unknown,
-sta-612777002-0,stavroupoli,612777002,,living_street,42.1,north,south,,,,,,5.2,4,building,,2018-07-31,basemap,medium
+sta-612777002-0,stavroupoli,612777002,,living_street,42.1,north,south,,,,,,,,,,2018-07-31,unknown,
 sta-612777003-0,stavroupoli,612777003,Μακεδονομάχων,residential,57.9,east,west,5.7,11,3.4,7,building,,,,,2025-12-06,basemap,medium
 sta-612777004-0,stavroupoli,612777004,Δημοκρίτου,residential,36.0,west,east,6.2,6,,,,,,,,2021-12-13,basemap,medium
 sta-612777004-1,stavroupoli,612777004,Δημοκρίτου,residential,36.0,west,east,,,,,,,,,,2021-12-13,unknown,

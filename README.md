@@ -15,6 +15,7 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 | `data/thesis_2009.json` | Road widths at 30 cross-sections in the NTUA thesis, with page numbers |
 | `data/osm_places.json`, `data/places.json` | OpenStreetMap places as fetched, and the schools, health services and bus stops the ranking uses |
 | `data/places/<town>.json` | The same for each other town, from OpenStreetMap only, for its "Fix first" view and the search by name. A town without sidewalk widths has only its schools and health services there |
+| `data/second_names.csv` | Second names of streets, such as 28ης Οκτωβρίου for Πατησίων, from OpenStreetMap, for the search box only |
 | `data/neighbourhoods.csv` | Neighbourhoods, squares and villages of Greece as points, from OpenStreetMap, for the search box only |
 | `data/access.geojson` | Steps, crossings, kerbs and the guide path for blind people, each with its source |
 | `data/links/` | OpenStreetMap streets that lead from one measured street to the next where a source covers few streets, for the walking routes only |
@@ -46,6 +47,8 @@ npm run dev
 
 The tests run side by side, one process for each processor, and each process starts a site of its own. `python -m pytest -n 0` runs them one after the other, `python -m pytest tests/test_towns.py` only those of one file. GitHub shares the files between eight machines (`SHARD=1/8`). `tests/seconds.json` says how long the slow files take, so that the machines end together. A new file needs no line there. Each machine prints the seconds of its files in the last lines of its test log, to bring that list up to date.
 
+These tests use Chromium. A machine beside them tries the most used parts in WebKit, the engine of iPhones (`tests/iphone.py`). `ENGINE=webkit` or `ENGINE=firefox` runs any test file in that engine, after `playwright install --with-deps webkit`. Tests that make a PDF or give leave to use the clipboard work only in Chromium, and WebKit shows no picture that the page made itself while `visit` leads its requests.
+
 The build reads the streets of the towns once and hands copies to its steps (`scripts/again.py`), and runs steps that do not need each other at the same time (`scripts/side_by_side.py`). A step that reads what another one writes goes behind it in the same chain.
 
 The build keeps the pictures of the towns and neighbourhoods in `.pictures/` and draws only those that change (`scripts/kept_pictures.py`). Deleting the folder draws them all.
@@ -71,9 +74,9 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 | Map and dataset files | None. Cloudflare serves them free without the Worker, also when the Worker's day is used up |
 | `/mcp` | 120 requests a minute per visitor |
 | Reports | 5 a minute per visitor, 30 a minute from everybody, 300 a day. The same report on the same day is kept once |
-| Faults | 10 a minute per visitor, 30 a minute from everybody, 50 different ones a day |
+| Faults | 10 a minute per visitor, 30 a minute from everybody, 50 different ones a day. Those of the Worker itself have as much room of their own |
 | Misses | 5 a visit, 10 a minute per visitor, 30 a minute from everybody. They share the visitor's 10 a minute with reports and faults |
-| "I can't pass here" | Once a street from each browser. Once a day for a street and 20 streets a day from each connection, 5 a minute per visitor, 30 a minute from everybody. Reading the numbers: 30 a minute per visitor |
+| "I can't pass here" | Once a street from each browser. Once a day for a street and 20 streets a day from each connection, 5 a minute per visitor, 30 a minute from everybody. Reading the numbers: 30 a minute per visitor. The codes of the day before go at the nightly job, or when somebody opens or presses a street |
 | `/api/health`, `/api/nightly/*` | 30 a minute per visitor. The backup and each batch of checks run once a day |
 
 - A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. Only "I can't pass here" keeps a code made from it, for a day. For that code only the first three groups of an IPv6 address count (`GROUPS` in `worker/cant-pass.ts`), because one home line often has 256 such halves and a rented server 65,536. People who share a connection, as on many mobile networks, count once a day for a street, so the number is rather too low. The limits a minute are approximate, and each Cloudflare location counts for itself.
@@ -247,7 +250,7 @@ New versions go online many times a day, and pages that are open then fetch the 
 
 "Use this town without a connection", in the group "More", keeps the files of a town on the visitor's device (`site/features/offline.js`). `site/sw.js`, a service worker, opens them when the site does not answer. Neither is on the device before the visitor presses "Keep", and both go with the last town that is removed.
 
-- With a connection every page comes from the site. The copy opens only when the site does not answer within 6 seconds, and then says so and from when it is (`site/kept.js`).
+- With a connection every page comes from the site. The copy opens only when the site does not answer within 6 seconds, and then says so and from when it is (`site/kept.js`). What is not in the copy, such as another town, then says that it needs a connection.
 - When the connection breaks while a page of the site is open, files of the copy fill in only if it was compared with the site in the last 24 hours, because that page does not say that it shows a copy.
 - Each visit with a connection compares the copy with `/kept/index.json` and fetches the files that differ, so a correction and a rollback both reach it. A new copy replaces the old one only when every file has the fingerprint that `scripts/build_kept.py` gave it. That script runs last in `npm run site`: a step after it that changes a file would stop every copy from being renewed.
 - **To withdraw all copies**, set `"on": false` in `data/offline.json` and merge. `/sw.js` then deletes the copies and itself at a visitor's next visit with a connection. Never delete `/sw.js`: browsers keep the old one when it is not found.
@@ -375,7 +378,7 @@ Not read: DWG files, maps turned away from north, and widths written as text bes
 
 ## Reading a record
 
-- `survey_*_class_m`: width class (a range) from the municipality's survey, drawings dated April 2020. This covers most of Agios Nikolaos and the centre of Elounda.
+- `survey_*_class_m`: width class (a range) from the municipality's survey, drawings dated April 2020. This covers most of Agios Nikolaos and the centre of Elounda. On a divided road each carriageway has the sidewalk of its own outer side.
 - `existing_*`: exact widths from a study published January 2021.
 - `outline_road_width_m`: road width in metres, measured every 4 m across the road outlines in the municipality's map system (gis.dimosagn.gr). Undated, and missing on the main avenues. `outline_check` compares it with the survey: use values marked `agrees` or `not surveyed`; treat `differs` and `may include sidewalks` with care.
 - `city_plan_street_width_m`: distance between the legal street lines in the same system. It is the whole street as planned, sidewalks included, and may not be built. Agios Nikolaos only.
@@ -469,6 +472,8 @@ The search box finds towns, neighbourhoods, streets, schools and health services
 - Schools and health services are found by name too, in every town but Rafina, where OpenStreetMap has none beside a mapped street. A new town needs `python scripts/fetch_town_places.py <town>` for it, also with planned widths only. `scripts/build_places.py` writes them to `named-places.json`. A number must be the same, so "7 δημοτικό" does not find the 74th, and "hospital" also finds νοσοκομείο. With such a word they go before the streets, otherwise up to three come after the first streets. Choosing one marks it on the map and opens the nearest street. Bus stops are left out, because most are named after their street.
 - Neighbourhoods, squares and villages are found by name in every town. `data/neighbourhoods.csv` has all of Greece from OpenStreetMap (`scripts/fetch_neighbourhoods.py`), and the build keeps those with a mapped street within 250 m, so a new town needs nothing for it. With the whole name typed they go before the streets, at most five. Otherwise up to three come after the first streets. Choosing one moves the map there and opens no street, because the source has a point and no borders. The address then ends in `/area/<lat>,<lon>`, and opens the nearest neighbourhood of that town within 300 m, because OpenStreetMap may move a point.
 - With a neighbourhood on the map, the panel begins with how many of the sidewalks within 400 m of its point are narrow or missing (`site/features/around-here.js`). It gives no share where less than 1 km or less than half of the street sides are read. Nor for a point in the next municipality (`data/neighbourhoods_next_town.json`, written by `scripts/fetch_next_towns.py`), because nothing is measured on its own side of the boundary.
+- A street is also found by its second name: "28ης Οκτωβρίου Αθήνα" finds Πατησίων, and the list shows both, as in "Πατησίων (28ης Οκτωβρίου)". `data/second_names.csv` has the 90 second names that OpenStreetMap gives our streets as `alt_name`, `official_name` or `short_name`, where they have a word that the name does not have (`scripts/fetch_second_names.py`, to be run again after a new town). `old_name` and `loc_name` are not in it, because the source that has the whole country leaves them out.
+- When nothing was found and the visitor stops typing, the nearest names come under "Did you mean" (`site/guess.js`, fetched only then): at most five towns, streets, neighbourhoods and municipalities that are not on the map. Each typed word may have another ending, as "Ερμος" for Ερμού, one wrong, missing, extra or swapped letter from 6 letters on, and two from 12 on. The first letter must be right, and the last word of the name must be meant. No guess is marked in the list, so Enter does not take one. A guess that is chosen does not count as a miss, and one that is left does.
 - A municipality that was checked but is not on the map comes first in the list with the reason, and opens `/coverage` at that municipality. Its name must be typed whole, so that "Kifisias" still finds the street. Beside other words, as in "Ermou Glyfada", it is only looked for when nothing else was found. The names and reasons are in `missing-towns.json`, which `scripts/build_coverage.py` writes.
 - The nearest street is worked out in the browser. The location is not sent or stored. The page then loads the town that was found, as if the visitor had picked it, and not a square of the map, because that address would tell where the visitor is.
 - A street counts as near up to 150 m. Further away, the page says which town on the map is nearest. A location vaguer than 1 km is not used, and one vaguer than 40 m comes with a warning.

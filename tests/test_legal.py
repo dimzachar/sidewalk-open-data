@@ -1,5 +1,5 @@
 """The terms and the privacy page: they are on every page, and what they say about the site is true. When one of these fails, change the site or the text, not the test."""
-import json, math, re
+import json, math, re, sqlite3
 from pathlib import Path
 import pytest
 import build_legal as L, town_files
@@ -66,6 +66,20 @@ def test_the_browser_keeps_only_what_the_page_names():
     keepers = {str(f.relative_to(ROOT)) for f in [*(ROOT / 'site').rglob('*.js'), *(ROOT / 'site').glob('*.html')] if 'vendor' not in f.parts and re.search(r'serviceWorker\.register|caches\.open|cache\.put', f.read_text(encoding='utf8'))}
     assert keepers == {'site/sw.js', 'site/features/offline.js'} and all(w in says('privacy.browser.text', l) for l in L.LANGS for w in ('Cache Storage', 'service worker'))
     assert not re.search('Set-Cookie', ''.join(f.read_text(encoding='utf8') for f in (ROOT / 'worker').glob('*.ts')), re.I)
+
+def test_every_column_that_a_visitor_fills_is_named():
+    """What is stored, column by column, with the words of the page for it. A new column fails here until the page says it."""
+    named = {
+        'reports': ('report', {'created_at': 'the time', 'segment_id': 'the piece of street', 'part': 'which width is wrong', 'width_m': 'the width you give', 'note': 'your note', 'version': 'the version of the site', 'status': 'what became of the report', 'answer': 'our answer'}),
+        'faults': ('faults', {'day': 'one line a day', 'source': 'our own server', 'message': 'the error message', 'place': 'the place in the code', 'version': 'the version of the page', 'count': 'a count', 'last_at': 'the time of the last one'}),
+        'misses': ('faults', {'day': 'a daily total', 'kind': 'a search or a route', 'place': 'for that town', 'count': 'one is added'}),
+    }
+    db = sqlite3.connect(':memory:')
+    for f in sorted((ROOT / 'migrations/reports').glob('*.sql')): db.executescript(f.read_text(encoding='utf8'))
+    for table, (key, words) in named.items():
+        assert {r[1] for r in db.execute(f'PRAGMA table_info({table})')} - {'id'} == set(words), table
+        for w in words.values(): assert w in says(f'privacy.{key}.text'), (table, w)
+    assert {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")} == {*named, 'checks', 'cant_pass', 'cant_pass_days', 'cant_pass_seen', 'cant_pass_salt'}      # checks holds nothing of visitors, and the presses have a text of their own
 
 def test_no_other_server_is_asked_and_no_cookie_is_set(visit):
     page = visit(town=''); asked = set(); page.on('request', lambda r: asked.add(re.sub(r'^(\w+:(?://[^/]+)?).*', r'\1', r.url)))

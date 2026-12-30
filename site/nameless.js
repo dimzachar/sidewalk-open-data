@@ -1,5 +1,5 @@
 /* Which street a stretch without a name is, for the button "I can't pass here", the letter to the municipality and what people share: "between Agiou Georgiou and Ipeirou".
-   scripts/nameless.py cuts these streets where a named one meets them. cant-pass.js fetches this file, and the streets of the town, when somebody opens such a stretch.
+   scripts/nameless.py cuts these streets where a named one meets them. features.js asks for this file and the streets of the town with the card of such a stretch, and cant-pass.js uses them.
    The walking routes, "How far in 10 minutes", the pictures under the card and the map inside articles (embed.js) say it in the same words. They ask places() or beside(), which change no stretch.
    Every stretch of the street then has the same block, and the other files ask that for the words. The names in it are only those of the streets at its ends or near it:
    nothing here gives the street a name of its own. */
@@ -36,7 +36,9 @@ export async function places(town) { return new Map(Object.entries(await all(tow
 export async function beside(p, l) { return p.street_name ? '' : (p.block || (await places(p.settlement).catch(() => null))?.get(p.id))?.where(l, n => (l === 'el' ? n : latin(n))) || ''; }
 /** The street at a spot of a town: {ids, title(l, spell)}, or nothing. */
 export async function at(town, spot) { const b = (await all(town))[spot]; return b && { ids: b.ids, title: (l, spell) => new Block(spot, b).title(l, spell) }; }
-/** Says on the card where the street is, before the length of the stretch, as the Latin letters of a name stand there. */
+/** Says on the card where the street is, before the length of the stretch, as the Latin letters of a name stand there.
+    It comes a moment after the card. A screen reader that is on the heading by then hears it as a message, and otherwise with the heading, which it describes. */
 export function tell(card, p, l, spell) {
-  const line = card.querySelector('.top+p'), words = p.block.where(l, spell), b = document.createElement('b'); b.id = 'nameless'; b.innerHTML = words[0].toLocaleUpperCase(l) + words.slice(1); line.prepend(b, ', ');
+  const line = card.querySelector('.top+p'), words = p.block.where(l, spell), b = document.createElement('b'); b.id = 'nameless'; b.innerHTML = words[0].toLocaleUpperCase(l) + words.slice(1); if (!card.querySelector('h3').matches(':focus')) line.removeAttribute('role');
+  line.prepend(b, ', ');
 }

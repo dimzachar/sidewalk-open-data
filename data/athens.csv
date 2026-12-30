@@ -268,7 +268,7 @@ ath-206,athens,1,ΨΥΡΡΗ ΚΟΥΜΟΥΝΔΟΥΡΟΥ,Λεπενιώτου,calm
 ath-207,athens,1,ΨΥΡΡΗ ΚΟΥΜΟΥΝΔΟΥΡΟΥ,Λεπενιώτου,calmed,26.6,south-east,north-west,2022,5.0,<1.0,1.0-2.0,fair,good,poles;private,poles;trees;buildings;private;stalls,none,none,,,,survey,medium
 ath-208,athens,1,ΚΑΜΠΑ I,Ναυάρχου Αποστόλη,calmed,48.1,north-west,south-east,2022,5.0,<1.0,<1.0,fair,fair,poles;damage,poles;damage;private,none,none,,,,survey,medium
 ath-209,athens,1,ΚΑΜΠΑ I,Ναυάρχου Αποστόλη,calmed,23.0,north-west,south-east,2022,3.0,1.0-2.0,<1.0,good,fair,poles;trees;private,poles;private,none,none,,,,survey,medium
-ath-210,athens,1,ΑΡΧΑΙΟΛΟΓΙΚΟΣ ΧΩΡΟΣ ΑΚΡΟΠΟΛΗΣ ΦΙΛΟΠΑΠΠΟΥ,Φιλοπάππου,one_lane,38.1,south-west,north-east,2022,10.0,1.0-2.0,,poor,,poles;buildings,,none,,,,,survey,medium
+ath-210,athens,1,ΑΡΧΑΙΟΛΟΓΙΚΟΣ ΧΩΡΟΣ ΑΚΡΟΠΟΛΗΣ ΦΙΛΟΠΑΠΠΟΥ,Φιλοπάππου,one_lane,38.1,south-west,north-east,2022,10.0,1.0-2.0,<1.0,poor,poor,poles;buildings,poles;damage,none,none,,,,survey,medium
 ath-211,athens,1,ΑΡΧΑΙΟΛΟΓΙΚΟΣ ΧΩΡΟΣ ΑΚΡΟΠΟΛΗΣ ΦΙΛΟΠΑΠΠΟΥ,Αρακύνθου,two_lanes,92.7,south-west,north-east,2022,10.0,1.0-2.0,none,poor,,poles;buildings,,none,,,,,survey,medium
 ath-212,athens,1,ΑΡΧΑΙΟΛΟΓΙΚΟΣ ΧΩΡΟΣ ΑΚΡΟΠΟΛΗΣ ΦΙΛΟΠΑΠΠΟΥ,,one_lane,54.6,south-west,north-east,2022,10.0,<1.0,none,poor,,poles;damage;trees;levels,,none,,,,,survey,medium
 ath-213,athens,1,ΑΡΧΑΙΟΛΟΓΙΚΟΣ ΧΩΡΟΣ ΑΚΡΟΠΟΛΗΣ ΦΙΛΟΠΑΠΠΟΥ,Αρακύνθου,two_lanes,51.3,south-west,north-east,2022,10.0,<1.0,none,poor,,poles;damage;trees;levels,,none,,,,,survey,medium
@@ -2307,7 +2307,7 @@ ath-1708.1,athens,1,ΒΡΑΤΡΑΧΟΝΗΣΙ,Ριζάρη,two_lanes,18.7,east,we
 ath-1709,athens,1,ΒΡΑΤΡΑΧΟΝΗΣΙ,Ριζάρη,,1.0,east,west,,,,,,,,,,,,,,unknown,
 ath-1710,athens,1,ΜΑΚΡΥΓΙΑΝΝΗ,Ροβέρτου Γκάλλι,one_lane,8.8,south-west,north-east,2022,12.0,,,,,,,,,,,,survey,medium
 ath-1711,athens,1,ΜΑΚΡΥΓΙΑΝΝΗ,Ροβέρτου Γκάλλι,two_lanes,25.7,south-west,north-east,2022,12.0,1.0-2.0,,poor,,none,,none,,,,,survey,medium
-ath-1712,athens,1,ΜΑΚΡΥΓΙΑΝΝΗ,Ροβέρτου Γκάλλι,one_lane,83.8,south-west,north-east,2022,12.0,1.0-2.0,1.0-2.0,poor,poor,none,none,none,none,,,,survey,medium
+ath-1712,athens,1,ΜΑΚΡΥΓΙΑΝΝΗ,Ροβέρτου Γκάλλι,one_lane,83.8,south-west,north-east,2022,12.0,1.0-2.0,1.0-2.0,,poor,,none,none,none,,,,survey,medium
 ath-1713,athens,1,ΜΑΚΡΥΓΙΑΝΝΗ,Ροβέρτου Γκάλλι,one_lane,76.0,south-west,north-east,2022,12.0,,1.0-2.0,,poor,,none,,none,,,,survey,medium
 ath-1714,athens,1,ΜΑΚΡΥΓΙΑΝΝΗ,Ροβέρτου Γκάλλι,two_lanes,53.9,north-east,south-west,2022,12.0,,1.0-2.0,,good,,none,,none,,,,survey,medium
 ath-1715,athens,1,ΜΑΚΡΥΓΙΑΝΝΗ,Ροβέρτου Γκάλλι,one_lane,44.8,south-west,north-east,2022,12.0,1.0-2.0,<1.0,poor,fair,poles,none,none,none,,,,survey,medium
@@ -4593,7 +4593,7 @@ ath-10787,athens,2,ΚΑΛΛΙΡΡΟΗΣ,Κορυζή,one_lane,84.5,north-west,so
 ath-10788,athens,2,ΜΕΤΣ,Κούτουλα,pedestrian,31.8,north-east,south-west,2022,3.0,,,,,,,,,True,,,survey,medium
 ath-10789,athens,2,ΣΤΕΡΝΑ,Κουτσονίκα,one_lane,53.8,east,west,2022,6.0,1.0-2.0,1.0-2.0,poor,fair,none,levels,none,none,,,,survey,medium
 ath-10790,athens,2,ΑΓΙΟΣ ΣΩΣΤΗΣ,Κράτητος,two_lanes,89.5,north-east,south-west,2022,10.0,>2.0,,poor,,none,,none,,,,,survey,medium
-ath-10791,athens,2,ΑΓΙΟΣ ΣΩΣΤΗΣ,Κράτητος,two_lanes,79.6,north-east,south-west,2022,6.0,1.0-2.0,,poor,,damage;levels,,none,,,,,survey,medium
+ath-10791,athens,2,ΑΓΙΟΣ ΣΩΣΤΗΣ,Κράτητος,two_lanes,79.6,north-east,south-west,2022,6.0,,,,,,,,,,,,survey,medium
 ath-10792,athens,2,ΑΓΙΟΣ ΣΩΣΤΗΣ,Κράτητος,two_lanes,54.1,north-east,south-west,2022,10.0,1.0-2.0,,poor,,poles;levels;stops,,none,,,,,survey,medium
 ath-10793,athens,2,ΑΓΙΟΣ ΣΩΣΤΗΣ,Κράτητος,two_lanes,24.0,north-east,south-west,2022,10.0,,,,,,,,,,,,survey,medium
 ath-10794,athens,2,ΜΠΑΚΝΑΝΑ,Κράτητος,two_lanes,40.3,north-east,south-west,2022,15.0,1.0-2.0,,fair,,trees,,none,,,,,survey,medium
@@ -4907,7 +4907,7 @@ ath-11041,athens,2,ΠΡΟΦΗΤΗΣ ΗΛΙΑΣ,Νικηφορίδη,two_lanes,81
 ath-11042,athens,2,ΠΡΟΦΗΤΗΣ ΗΛΙΑΣ,Νικηφορίδη,two_lanes,58.9,south,north,2022,12.0,,1.0-2.0,,poor,,damage;private,,none,,,,survey,medium
 ath-11043,athens,2,ΚΑΛΛΙΡΡΟΗΣ,Νικολάου K.,steps,41.7,east,west,2022,2.0,,,,,,,,,,True,,survey,medium
 ath-11044,athens,2,ΑΓΙΟΣ ΙΩΑΝΝΗΣ,Νικομάχου,pedestrian,157.6,east,west,2022,8.0,,,,,,,,,True,,,survey,medium
-ath-11045,athens,2,ΑΓΙΟΣ ΙΩΑΝΝΗΣ,Νικομάχου,one_lane,57.3,east,west,2022,6.0,,<1.0,,poor,,damage,,none,,,,survey,medium
+ath-11045,athens,2,ΑΓΙΟΣ ΙΩΑΝΝΗΣ,Νικομάχου,one_lane,57.3,east,west,2022,6.0,none,<1.0,,poor,,damage,,none,,,,survey,medium
 ath-11046.0,athens,2,ΑΓΙΟΣ ΙΩΑΝΝΗΣ,Νικομάχου,one_lane,94.0,west,east,2022,6.0,<1.0,<1.0,poor,poor,damage,damage;levels,none,none,,,,survey,medium
 ath-11046.1,athens,2,ΑΓΙΟΣ ΙΩΑΝΝΗΣ,Νικομάχου,one_lane,54.4,west,east,2022,6.0,<1.0,<1.0,poor,poor,private,damage,none,none,,,,survey,medium
 ath-11047.0,athens,2,ΒΡΑΤΡΑΧΟΝΗΣΙ,Νικοσθένους,one_lane,118.3,west,east,2022,9.0,1.0-2.0,1.0-2.0,poor,poor,damage;levels,damage;trees;levels;buildings;private,none,none,,,,survey,medium
@@ -5630,20 +5630,20 @@ ath-11583,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,one_lane,132.0,n
 ath-11584,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,one_lane,50.4,north-east,south-west,2022,5.0,,1.0-2.0,,poor,,poles,,none,,,,survey,medium
 ath-11585,athens,2,ΛΟΦΟΣ ΚΥΝΟΣΑΡΓΟΥΣ,Λαγουμιτζή,two_lanes,69.9,south-west,north-east,2022,12.0,>2.0,>2.0,,poor,,damage,none,none,,,,survey,medium
 ath-11586.0,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,one_lane,26.7,east,west,2022,4.0,,,,,,,,,,,,survey,medium
-ath-11586.1,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,one_lane,132.2,north-east,south-west,2022,4.0,<1.0,,fair,,poles,,none,,,,,survey,medium
+ath-11586.1,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,one_lane,132.2,north-east,south-west,2022,4.0,<1.0,none,fair,,poles,,none,,,,,survey,medium
 ath-11587,athens,2,ΣΤΕΡΝΑ,Λαγουμιτζή,one_lane,55.5,north-east,south-west,2022,10.0,>2.0,,poor,,none,,none,,,,,survey,medium
 ath-11588,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,one_lane,99.2,south-west,north-east,2022,6.0,,>2.0,,poor,,none,,none,,,,survey,medium
 ath-11589.0,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,two_lanes,242.0,south-west,north-east,2022,6.0,,,,,,,,,,,,survey,medium
-ath-11589.1,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,two_lanes,122.7,south-west,north-east,2022,6.0,,none,,,,,,,,,,survey,medium
+ath-11589.1,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,two_lanes,122.7,south-west,north-east,2022,6.0,,,,,,,,,,,,survey,medium
 ath-11590,athens,2,ΣΤΕΡΝΑ,Λαγουμιτζή,two_lanes,92.3,south-west,north-east,2022,14.0,,>2.0,,fair,,none,,none,,,,survey,medium
 ath-11591.0,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,two_lanes,28.8,north,south,2022,6.0,,,,,,,,,,,,survey,medium
-ath-11591.1,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,two_lanes,131.1,north-east,south-west,2022,6.0,,1.0-2.0,,works,,utility_boxes,,none,,,,survey,medium
+ath-11591.1,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,two_lanes,131.1,north-east,south-west,2022,6.0,none,1.0-2.0,,works,,utility_boxes,,none,,,,survey,medium
 ath-11592,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,one_lane,11.5,north-east,south-west,2022,7.0,,,,,,,,,,,,survey,medium
 ath-11593,athens,2,ΣΤΕΡΝΑ,Λαγουμιτζή,two_lanes,62.4,north-east,south-west,2022,12.0,>2.0,,works,,damage;levels,,none,,,,,survey,medium
 ath-11594,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,more_lanes,48.1,north-east,south-west,2022,10.0,,>2.0,,poor,,damage;levels,,none,,,,survey,medium
 ath-11595,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,one_lane,55.0,north-east,south-west,2022,7.0,1.0-2.0,,poor,,none,,none,,,,,survey,medium
 ath-11596.0,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,two_lanes,243.1,south-west,north-east,2022,6.0,,,,,,,,,,,,survey,medium
-ath-11596.1,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,two_lanes,122.6,south-west,north-east,2022,6.0,none,,,,,,,,,,,survey,medium
+ath-11596.1,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,two_lanes,122.6,south-west,north-east,2022,6.0,,,,,,,,,,,,survey,medium
 ath-11597,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,more_lanes,52.7,north-east,south-west,2022,10.0,,>2.0,,good,,none,,none,,,,survey,medium
 ath-11598,athens,2,ΔΟΥΡΓΟΥΤΙ ΙΙ,Λαγουμιτζή,one_lane,60.5,north-east,south-west,2022,5.0,,>2.0,,poor,,poles;utility_boxes,,none,,,,survey,medium
 ath-11599,athens,2,ΔΟΥΡΓΟΥΤΙ Ι,Λαγουμιτζή,one_lane,8.6,north-east,south-west,2022,7.0,,,,,,,,,,,,survey,medium
@@ -7064,7 +7064,7 @@ ath-12826,athens,3,ΦΛΕΜΙΝΚ,Ορφέως,one_lane,16.3,north,south,2022,11
 ath-12827,athens,3,ΦΛΕΜΙΝΚ,Ορφέως,one_lane,5.8,south,north,2022,11.0,,,,,,,,,,,,survey,medium
 ath-12828,athens,3,ΓΚΑΖΟΧΩΡΙ I,Ορφέως,one_lane,44.7,south,north,2022,6.0,<1.0,1.0-2.0,poor,poor,damage,poles;damage,none,none,,,,survey,medium
 ath-12829.0,athens,3,ΑΡΧΑΙΟΛΟΓΙΚΟΣ ΧΩΡΟΣ ΑΚΡΟΠΟΛΗΣ ΦΙΛΟΠΑΠΠΟΥ,Οτρυνέων,one_lane,61.7,north-west,south-east,2022,6.0,none,<1.0,,poor,,poles;damage;levels,,none,,,,survey,medium
-ath-12829.1,athens,3,ΑΡΧΑΙΟΛΟΓΙΚΟΣ ΧΩΡΟΣ ΑΚΡΟΠΟΛΗΣ ΦΙΛΟΠΑΠΠΟΥ,Οτρυνέων,one_lane,81.4,north-west,south-east,2022,6.0,,,,,,,,,,,,survey,medium
+ath-12829.1,athens,3,ΑΡΧΑΙΟΛΟΓΙΚΟΣ ΧΩΡΟΣ ΑΚΡΟΠΟΛΗΣ ΦΙΛΟΠΑΠΠΟΥ,Οτρυνέων,one_lane,81.4,north-west,south-east,2022,6.0,none,1.0-2.0,,works,,levels;buildings,,none,,,,survey,medium
 ath-12830,athens,3,ΦΛΕΜΙΝΚ,Παγγαίου,one_lane,59.3,north,south,2022,11.0,1.0-2.0,1.0-2.0,poor,poor,poles;trees,private,none,none,,,,survey,medium
 ath-12831,athens,3,ΦΛΕΜΙΝΚ,Παγγαίου,one_lane,55.6,south,north,2022,11.0,<1.0,1.0-2.0,fair,poor,none,poles;trees,none,none,,,,survey,medium
 ath-12832,athens,3,ΦΛΕΜΙΝΚ,Παγγαίου,one_lane,56.6,north,south,2022,11.0,1.0-2.0,1.0-2.0,poor,poor,poles;utility_boxes,none,none,none,,,,survey,medium
@@ -7185,7 +7185,7 @@ ath-12942,athens,3,ΧΑΜΟΣΤΕΡΝΑ,Περσέως,one_lane,58.5,north-west,
 ath-12943,athens,3,ΑΓΙΑ ΑΙΚΑΤΕΡΙΝΗ,Περσέως,one_lane,53.8,south-east,north-west,2022,10.0,1.0-2.0,<1.0,poor,poor,poles;damage;trees,poles,none,none,,,,survey,medium
 ath-12944,athens,3,ΧΑΜΟΣΤΕΡΝΑ,Περσέως,one_lane,20.1,north-west,south-east,2022,10.0,1.0-2.0,<1.0,fair,poor,poles;utility_boxes,poles;damage,none,none,,,,survey,medium
 ath-12945,athens,3,ΚΑΜΠΑ I,Περσέως,one_lane,59.4,south-east,north-west,2022,10.0,<1.0,<1.0,fair,fair,poles,poles,none,none,,,,survey,medium
-ath-12946,athens,3,ΚΟΙΛΗΣ,Πέρση,,30.6,south-east,north-west,2022,3.0,1.0-2.0,,poor,,buildings,,none,,,,,survey,medium
+ath-12946,athens,3,ΚΟΙΛΗΣ,Πέρση,,30.6,south-east,north-west,2022,3.0,1.0-2.0,1.0-2.0,poor,poor,buildings,buildings,none,none,,,,survey,medium
 ath-12947,athens,3,ΚΕΡΑΜΕΙΚΟΣ,Πηλέως,pedestrian,82.3,north-east,south-west,2022,4.0,,,,,,,,,True,,,survey,medium
 ath-12948,athens,3,ΦΛΕΜΙΝΚ,Ζυρνόβου,pedestrian,83.8,east,west,2022,3.0,,,,,,,,,True,,,survey,medium
 ath-12949,athens,3,ΦΛΕΜΙΝΚ,Σπύρου Πάτση,one_lane,26.0,east,west,2022,10.0,1.0-2.0,>2.0,poor,poor,trees,none,none,none,,,,survey,medium
@@ -7531,7 +7531,7 @@ ath-13256,athens,3,ΜΕΤΑΞΟΥΡΓΕΙΟ,Ακάδημου,pedestrian,68.9,nor
 ath-13257,athens,3,ΜΕΤΑΞΟΥΡΓΕΙΟ,Γιατράκου,pedestrian,109.5,south-west,north-east,2022,5.0,,,,,,,,,True,,,survey,medium
 ath-13258,athens,3,ΜΕΤΑΞΟΥΡΓΕΙΟ,,pedestrian,118.3,north-east,south-west,2022,6.0,,,,,,,,,True,,,survey,medium
 ath-13259,athens,3,ΑΓΙΑ ΑΙΚΑΤΕΡΙΝΗ,Ελίκης,one_lane,44.9,north,south,2022,5.0,<1.0,<1.0,poor,poor,poles;damage;stalls,damage;levels,none,none,,,,survey,medium
-ath-13260,athens,3,ΤΡΙΩΝ ΙΕΡΑΡΧΩΝ,Επακρέων,one_lane,92.1,north-east,south-west,2022,7.0,,<1.0,,poor,,poles;damage,,none,,,,survey,medium
+ath-13260,athens,3,ΤΡΙΩΝ ΙΕΡΑΡΧΩΝ,Επακρέων,one_lane,92.1,north-east,south-west,2022,7.0,<1.0,<1.0,poor,poor,poles;damage;buildings,poles;damage,none,none,,,,survey,medium
 ath-13261,athens,3,ΚΑΜΠΑ I,Εριγόνης,one_lane,96.0,north-west,south-east,2022,5.0,<1.0,<1.0,poor,poor,poles;damage;trees;utility_boxes,damage;levels;buildings,none,none,,,,survey,medium
 ath-13262.0,athens,3,ΚΕΡΑΜΕΙΚΟΣ,Ευμολπιδών,one_lane,79.9,north,south,2022,7.0,1.0-2.0,1.0-2.0,good,good,poles;trees,trees,whole,whole,,,,survey,medium
 ath-13262.1,athens,3,ΚΕΡΑΜΕΙΚΟΣ,Ευμολπιδών,one_lane,115.3,north,south,2022,7.0,1.0-2.0,1.0-2.0,good,good,poles;trees,trees,whole,whole,,,,survey,medium
@@ -7813,7 +7813,7 @@ ath-13521,athens,3,ΚΟΙΛΗΣ,,steps,13.1,south,north,2022,3.0,,,,,,,,,,True,,
 ath-13522,athens,3,ΚΟΙΛΗΣ,,steps,17.9,north-west,south-east,2022,,,,,,,,,,,True,,survey,medium
 ath-13523,athens,3,ΚΟΙΛΗΣ,,pedestrian,11.3,south-west,north-east,2022,6.0,,,,,,,,,True,,,survey,medium
 ath-13524,athens,3,ΚΟΙΛΗΣ,,one_lane,24.6,east,west,2022,5.0,>2.0,none,fair,,levels,,none,,,,,survey,medium
-ath-13525,athens,3,ΚΟΙΛΗΣ,,dirt,38.5,west,east,2022,,1.0-2.0,,poor,,levels,,none,,,,,survey,medium
+ath-13525,athens,3,ΚΟΙΛΗΣ,,dirt,38.5,west,east,2022,,,1.0-2.0,,poor,,levels,,none,,,,survey,medium
 ath-13526,athens,3,ΚΟΙΛΗΣ,,steps,18.2,north,south,2022,1.0,,,,,,,,,,True,,survey,medium
 ath-13527,athens,3,ΦΛΕΜΙΝΚ,,pedestrian,81.8,south-west,north-east,2022,5.0,,,,,,,,,True,,,survey,medium
 ath-13528,athens,3,ΠΡΟΦΗΤΗΣ ΔΑΝΙΗΛ,,one_lane,27.0,north-east,south-west,2022,6.0,<1.0,<1.0,poor,fair,private,trees;private,none,none,,,,survey,medium
@@ -13506,7 +13506,7 @@ ath-7969,athens,6,ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ,Φυλής,one_lane,44.6,east,west
 ath-7970,athens,6,ΠΛΑΤΕΙΑ ΒΙΚΤΩΡΙΑΣ,Φωκαίας,one_lane,114.6,north,south,2022,6.0,<1.0,<1.0,poor,poor,poles;damage;buildings,poles;buildings,none,none,,,,survey,medium
 ath-7971,athens,6,ΠΛΑΤΕΙΑ ΒΙΚΤΩΡΙΑΣ,Φωκαίας,one_lane,65.7,north,south,2022,7.0,<1.0,<1.0,poor,poor,poles;damage;levels,poles;damage;buildings,none,none,,,,survey,medium
 ath-7972,athens,6,ΠΛΑΤΕΙΑ ΒΙΚΤΩΡΙΑΣ,Φωκαίας,one_lane,80.3,south,north,2022,4.0,<1.0,<1.0,poor,poor,poles;damage;buildings,poles;damage;buildings,none,none,,,,survey,medium
-ath-7973,athens,6,ΦΩΚΙΩΝΟΣ ΝΕΓΡΗ,Χαιρώνειας,one_lane,90.2,east,west,2022,3.0,,<1.0,,poor,,poles;damage;levels;buildings;private;utility_boxes,,none,,,,survey,medium
+ath-7973,athens,6,ΦΩΚΙΩΝΟΣ ΝΕΓΡΗ,Χαιρώνειας,one_lane,90.2,east,west,2022,3.0,<1.0,<1.0,,poor,,poles;damage;levels;buildings;private;utility_boxes,none,none,,,,survey,medium
 ath-7974,athens,6,ΠΕΔΙΟ ΑΡΕΩΣ ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Χάμιλτον,,5.5,south,north,,,,,,,,,,,,,,unknown,
 ath-7975,athens,6,ΑΓΙΟΣ ΓΕΩΡΓΙΟΣ ΚΥΨΕΛΗΣ,,one_lane,26.9,east,west,2022,5.0,<1.0,<1.0,poor,poor,damage,damage,none,none,,,,survey,medium
 ath-7976,athens,6,ΑΓΙΟΣ ΓΕΩΡΓΙΟΣ ΚΥΨΕΛΗΣ,Χανίων,one_lane,105.0,north,south,2022,7.0,<1.0,,poor,fair,poles;damage,damage,none,none,,,,survey,medium
@@ -13721,8 +13721,8 @@ ath-8152,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,two_lanes,83.
 ath-8153,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,two_lanes,61.7,north,south,2022,8.0,>2.0,,good,,poles;trees;private,,none,,,,,survey,medium
 ath-8154,athens,6,ΝΕΑ ΚΥΨΕΛΗ Ι,Ευελπίδων,one_lane,55.3,south-west,north-east,2022,8.0,>2.0,>2.0,good,good,none,none,whole,whole,,,,survey,medium
 ath-8155.0,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,more_lanes,163.6,north,south,2022,12.0,,>2.0,,good,,none,,whole,,,,survey,medium
-ath-8155.1,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,more_lanes,150.4,north,south,2022,12.0,>2.0,,good,,trees;utility_boxes,,whole,,,,,survey,medium
-ath-8155.2,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,more_lanes,139.3,north,south,2022,12.0,1.0-2.0,,good,,stops,,whole,,,,,survey,medium
+ath-8155.1,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,more_lanes,150.4,north,south,2022,12.0,,>2.0,,good,,trees;utility_boxes,,whole,,,,survey,medium
+ath-8155.2,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,more_lanes,139.3,north,south,2022,12.0,,1.0-2.0,,good,,stops,,whole,,,,survey,medium
 ath-8155.3,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,more_lanes,189.5,north,south,2022,12.0,,1.0-2.0,,good,,trees;stops;kiosks,,none,,,,survey,medium
 ath-8155.4,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,more_lanes,256.5,north,south,2022,12.0,,1.0-2.0,,good,,trees;stops;kiosks,,none,,,,survey,medium
 ath-8156,athens,6,ΣΧΟΛΗ ΕΥΕΛΠΙΔΩΝ,Ευελπίδων,two_lanes,136.4,north,south,2022,8.0,>2.0,,good,,none,,whole,,,,,survey,medium
@@ -14445,7 +14445,7 @@ ath-8638.0,athens,7,ΕΛΛΗΝΟΡΩΣΩΝ ΙΙ,Βρανά,one_lane,75.3,north-w
 ath-8638.1,athens,7,ΕΛΛΗΝΟΡΩΣΩΝ ΙΙ,Βρανά,one_lane,63.0,north-west,south-east,2022,5.0,<1.0,<1.0,poor,fair,poles;damage;trees;private,poles,none,none,,,,survey,medium
 ath-8639,athens,7,ΕΛΛΗΝΟΡΩΣΩΝ ΙΙ,Βρανά,one_lane,24.3,south-east,north-west,2022,4.0,none,1.0-2.0,,fair,,levels,,none,,,,survey,medium
 ath-8640,athens,7,ΕΛΛΗΝΟΡΩΣΩΝ ΙΙ,Βρανά,one_lane,68.4,south-east,north-west,2022,6.0,1.0-2.0,1.0-2.0,poor,poor,trees;private,poles;trees;private,none,none,,,,survey,medium
-ath-8641,athens,7,ΕΛΛΗΝΟΡΩΣΩΝ ΙΙ,Βρανά,one_lane,62.3,south-east,north-west,2022,7.0,1.0-2.0,,poor,,poles;damage;private,,none,,,,,survey,medium
+ath-8641,athens,7,ΕΛΛΗΝΟΡΩΣΩΝ ΙΙ,Βρανά,one_lane,62.3,south-east,north-west,2022,7.0,1.0-2.0,<1.0,poor,poor,poles;damage;private,poles;levels;buildings,none,none,,,,survey,medium
 ath-8642,athens,7,ΑΝΩ ΑΜΠΕΛΟΚΗΠΟΙ,Βραστόβου,one_lane,92.9,south-east,north-west,2022,7.0,<1.0,<1.0,poor,poor,poles;utility_boxes,poles;levels,none,none,,,,survey,medium
 ath-8643,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,more_lanes,47.4,south-east,north-west,2022,15.0,1.0-2.0,,fair,,damage,,none,,,,,survey,medium
 ath-8644,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,more_lanes,2.3,south-west,north-east,2022,15.0,,,,,,,,,,,,survey,medium
@@ -14464,7 +14464,7 @@ ath-8652,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,more_lanes,48.2,north-w
 ath-8653,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,more_lanes,19.9,south-east,north-west,2022,15.0,none,>2.0,,poor,,poles;trees;levels;buildings;stops,,none,,,,survey,medium
 ath-8654,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,more_lanes,34.7,south-west,north-east,2022,15.0,,>2.0,,poor,,trees;levels,,none,,,,survey,medium
 ath-8655.0,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,one_lane,49.0,north-east,south-west,2022,6.0,,,,,,,,,,,,survey,medium
-ath-8655.1,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,one_lane,25.8,north-east,south-west,2022,6.0,,,,,,,,,,,,survey,medium
+ath-8655.1,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,one_lane,25.8,north-east,south-west,2022,6.0,,none,,,,,,,,,,survey,medium
 ath-8655.2,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,one_lane,85.4,north-east,south-west,2022,6.0,<1.0,1.0-2.0,fair,fair,poles,damage;levels;buildings,none,none,,,,survey,medium
 ath-8656,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,more_lanes,39.4,north,south,2022,15.0,>2.0,,poor,,poles;damage,,none,,,,,survey,medium
 ath-8657,athens,7,ΠΟΛΥΓΩΝΟ Ι,Βριλησσού,more_lanes,90.0,north,south,2022,15.0,>2.0,1.0-2.0,poor,poor,poles;damage,damage;trees,none,none,,,,survey,medium
@@ -14931,7 +14931,7 @@ ath-8944.0,athens,7,ΑΓΙΟΣ ΘΩΜΑΣ,Κερασούντος,one_lane,72.8,s
 ath-8944.1,athens,7,ΑΓΙΟΣ ΘΩΜΑΣ,Κερασούντος,one_lane,28.8,south-west,north-east,2022,9.0,1.0-2.0,1.0-2.0,poor,poor,damage;trees,poles;trees;utility_boxes,none,none,,,,survey,medium
 ath-8944.2,athens,7,ΑΓΙΟΣ ΘΩΜΑΣ,Κερασούντος,one_lane,74.9,south-west,north-east,2022,9.0,1.0-2.0,<1.0,poor,fair,damage;trees,none,none,none,,,,survey,medium
 ath-8945,athens,7,ΑΓΙΟΣ ΘΩΜΑΣ,Κερασούντος,one_lane,117.4,south-west,north-east,2022,9.0,,1.0-2.0,poor,poor,damage,,none,none,,,,survey,medium
-ath-8946,athens,7,ΑΒΕΡΩΦ Ι,Κερκίνης,dirt,85.4,north,south,2022,15.0,,,,,,,,,,,,survey,medium
+ath-8946,athens,7,ΑΒΕΡΩΦ Ι,Κερκίνης,dirt,85.4,north,south,2022,15.0,none,>2.0,,poor,,none,,none,,,,survey,medium
 ath-8947,athens,7,ΑΒΕΡΩΦ Ι,Κερκίνης,one_lane,88.3,north,south,2022,10.0,none,none,,,,,,,,,,survey,medium
 ath-8948,athens,7,ΑΝΩ ΑΜΠΕΛΟΚΗΠΟΙ,Λακράτους,one_lane,69.1,south,north,2022,9.0,<1.0,<1.0,poor,poor,poles;trees,poles,none,none,,,,survey,medium
 ath-8949.0,athens,7,ΠΟΛΥΓΩΝΟ Ι,Κεφαλά Ν.,one_lane,53.7,south,north,2022,9.0,<1.0,<1.0,poor,poor,levels,damage;buildings,none,none,,,,survey,medium
@@ -15564,7 +15564,7 @@ ath-9306,athens,7,ΕΛΛΗΝΟΡΩΣΣΩΝ Ι,Ξενόπουλου Γρηγ.,two
 ath-9307,athens,7,ΕΛΛΗΝΟΡΩΣΣΩΝ Ι,Ξενόπουλου Γρηγ.,two_lanes,26.7,north-east,south-west,2022,7.0,,,,,,,,,,,,survey,medium
 ath-9308,athens,7,ΝΕΑΠΟΛΗ II,Ξιφίου,one_lane,75.7,north-east,south-west,2022,8.0,<1.0,<1.0,poor,fair,damage;trees;levels,poles;levels;utility_boxes,none,none,,,,survey,medium
 ath-9309,athens,7,ΝΕΑΠΟΛΗ II,Ξιφίου,one_lane,65.6,north-east,south-west,2022,8.0,<1.0,<1.0,fair,fair,poles,poles;buildings,none,none,,,,survey,medium
-ath-9310,athens,7,ΑΒΕΡΩΦ Ι,Ξυνιάδος,dirt,84.1,north,south,2022,25.0,,<1.0,,poor,,none,,none,,,,survey,medium
+ath-9310,athens,7,ΑΒΕΡΩΦ Ι,Ξυνιάδος,dirt,84.1,north,south,2022,25.0,<1.0,<1.0,poor,poor,none,none,none,none,,,,survey,medium
 ath-9311,athens,7,ΙΠΠΟΚΡΑΤΕΙΟ,,,19.7,south-west,north-east,2022,2.0,1.0-2.0,1.0-2.0,poor,poor,levels;private,poles;damage;levels,none,none,,,,survey,medium
 ath-9312,athens,7,ΙΠΠΟΚΡΑΤΕΙΟ,Οδεμησίου,one_lane,55.5,north-east,south-west,2022,6.0,<1.0,<1.0,poor,poor,damage;levels;buildings,private,none,none,,,,survey,medium
 ath-9313.0,athens,7,ΕΡΥΘΡΟΣ Ι,Οδησσού,one_lane,71.6,south-west,north-east,2022,9.0,1.0-2.0,>2.0,poor,fair,damage,levels,none,none,,,,survey,medium
@@ -15613,7 +15613,7 @@ ath-9347,athens,7,ΓΚΥΖΗ,Παναγιωταρά,one_lane,63.4,west,east,2022
 ath-9348,athens,7,ΓΚΥΖΗ,Παναγιωταρά,steps,30.4,west,east,2022,3.0,,,,,,,,,,True,,survey,medium
 ath-9349,athens,7,ΓΚΥΖΗ,Κάλβου,one_lane,60.3,west,east,2022,9.0,>2.0,>2.0,poor,poor,levels,damage;levels,none,none,,,,survey,medium
 ath-9350,athens,7,ΓΚΥΖΗ,Παναγιωταρά,one_lane,102.2,east,west,2022,7.0,<1.0,,poor,,levels,,none,,,,,survey,medium
-ath-9351,athens,7,ΓΚΥΖΗ,Παναγιωταρά,one_lane,81.6,east,west,2022,10.0,1.0-2.0,,poor,,levels,,none,,,,,survey,medium
+ath-9351,athens,7,ΓΚΥΖΗ,Παναγιωταρά,one_lane,81.6,east,west,2022,10.0,1.0-2.0,<1.0,poor,poor,levels,poles;damage;trees;levels,none,none,,,,survey,medium
 ath-9352,athens,7,ΕΡΥΘΡΟΣ Ι,Ραπτάρχου,one_lane,84.4,east,west,2022,9.0,<1.0,<1.0,poor,poor,damage;trees,damage;levels;utility_boxes,none,none,,,,survey,medium
 ath-9353,athens,7,ΚΟΥΝΤΟΥΡΙΩΤΙΚΑ,Παναθηναικού,one_lane,122.8,east,west,2022,6.0,>2.0,<1.0,fair,poor,buildings,poles;damage,none,none,,,,survey,medium
 ath-9354.0,athens,7,ΑΝΩ ΑΜΠΕΛΟΚΗΠΟΙ,Πανόρμου,two_lanes,16.2,south,north,2022,9.0,,,,,,,,,,,,survey,medium

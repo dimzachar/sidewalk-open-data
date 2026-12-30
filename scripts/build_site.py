@@ -70,7 +70,7 @@ def write_towns():
         if W:=build_proposed.build(DATA,PAGE,town):save(t['file']+'-proposed.json',W)      # the works that a plan proposes, as its own maps draw them
         if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
-    search.save(OUT)
+    search.save(OUT,DATA)
     with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'segment-ids.json'), 'w') as f:
         json.dump(known, f)
 
@@ -96,7 +96,7 @@ fetched['later-council']={'site':SITE,'text':{**alone('council.',script=('report
 fetched['later-poster']={'site':SITE,'text':alone('poster.',script=('poster.js',))}
 for n,x in fetched.items():save(n+'.json',x)
 # a script that is fetched later brings the texts that only it asks for, so the first visit does not carry them. The second part is how the keys begin that it puts together
-WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'cant-pass.js':(),'city.js':(),'keep.js':(),'nameless.js':('nameless.',),'paper.js':('paper.',),'priority.js':(),'question.js':()}
+WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'cant-pass.js':(),'city.js':(),'guess.js':(),'keep.js':(),'nameless.js':('nameless.',),'paper.js':('paper.',),'priority.js':(),'question.js':()}
 def brought(script,starts):
     code=open(f'{PAGE}/{script}',encoding='utf8').read();others=''.join(x for f in os.listdir(f'{PAGE}/features') if script not in(x:=open(f'{PAGE}/features/{f}',encoding='utf8').read()))
     rest=page+others+''.join(x['html'] for x in about.values())+''.join(open(f'{PAGE}/{f}',encoding='utf8').read() for f in os.listdir(PAGE) if f.endswith('.js') and f!=script)

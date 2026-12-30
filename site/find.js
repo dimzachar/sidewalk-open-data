@@ -46,17 +46,19 @@ const Find = (() => {
       const all = [...plain(s).matchAll(CUT)].map(([, w, dot]) => ({ w, dot })), own = all.filter(o => !EXTRA.has(o.w)), used = own.length ? own : all;
       return used.map(({ w, dot }, i) => !/\d/.test(w) && w.length <= LONGEST_CUT && (!!dot || (!!loose && i < used.length - 1 && w.length <= SHORT_FIRST)));
     };
-    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km }, towns, by, around]) => {
+    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km, also }, towns, by, around]) => {
       places = all; if (towns) absent = towns.names, reasons = towns;
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far, letter]) => ({ letter, place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: name.split(', ').map(n => words(plain(n)).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) })); // several names on the same grounds are one place
-      index = Object.entries(names).map(([name, at]) => { 
-        const w = read(name);
+      // a street with a second name is in the list once more, under that name and only in the town that uses it
+      const second = also.map(([town, name, other]) => [name, names[name].flatMap((v, i, at) => (all[at[i - i % 2]][0] === town ? [v] : [])), other]);
+      index = [...Object.entries(names), ...second].map(([name, at, other]) => {
+        const w = read(other || name);
         // at holds pairs: a place, and the length of the street there. A street in several districts of a town counts with all of its length
         const on = at.flatMap((i, n) => (n % 2 ? [] : [{ town: places[i][0], part: places[i][1], long: at[n + 1] }]));
         for (const o of on) o.size = on.reduce((sum, b) => sum + (b.town === o.town ? b.long : 0), 0) * Math.sqrt(km[o.town]);
-        return { name, at: on, plain: w, sound: w.map(hear), cut: cuts(name) };
+        return { name, also: other, at: on, plain: w, sound: w.map(hear), cut: cuts(other || name) };
       });
       having = { plain: new Map(), sound: new Map() };
       for (const way in having) index.forEach((s, i) => { for (const w of new Set(s[way])) having[way].get(w)?.push(i) ?? having[way].set(w, [i]); });
@@ -104,10 +106,12 @@ const Find = (() => {
             // People often leave out a first name. So whole words are enough in the town that is open, and elsewhere when the last word of the name is one of them
             best = Math.max(best, (full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && last ? 3 : edge ? 2 : 1) - (said ? 0 : 0.1)); // "Πάροδος Ηρακλείου" is first of all a street with that name
           }
-          if (best) out.push({ street: s.name, town, part, long, sure: best > 2, full: exact || best > 3, size: exact ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
+          if (best) out.push({ street: s.name, also: s.also, town, part, long, sure: best > 2, full: exact || best > 3, size: exact && !s.also ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
         }
       }
-      return out.sort((a, b) => b.rank - a.rank || b.size - a.size || BY_NAME.compare(a.street, b.street) || titles(a.town)[0].localeCompare(titles(b.town)[0]) || b.long - a.long);
+      const had = new Set(), key = s => [s.street, s.town, s.part].join();
+      return out.sort((a, b) => b.rank - a.rank || b.size - a.size || BY_NAME.compare(a.street, b.street) || titles(a.town)[0].localeCompare(titles(b.town)[0]) || b.long - a.long)
+        .filter(s => !had.has(key(s)) && had.add(key(s))); // both names may fit
     }
     /** What was typed without its house number, which no street of the map has. A number that comes first is part of a name, as in "28 Οκτωβρίου". */
     function whole(typed) {
@@ -158,19 +162,22 @@ const Find = (() => {
       }
       return out.sort((a, b) => b.whole - a.whole || (b.town === here) - (a.town === here) || b.big - a.big || b.size - a.size);
     }
+    const off = id => ({ id, names: absent[id], why: reasons.why[reasons.reason[id]] }); // a municipality that is not on the map. names and why are in English and Greek
     /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names, why}, or null when none or several have.
         Only whole words count: "Kifisia" is a town, and "Kifisias" a street that several towns have.
         When nothing was found, the town may also stand beside other words, as in "Ermou Glyfada". The longest name counts then. */
     function missing(typed, nothing) {
       const ways = [typed, typed.replace(/x/gi, 'h')].map(t => words(t).filter(w => !HOUSE.test(plain(w))).map(hear)).filter(q => q.length);
       const names = Object.keys(absent).flatMap(id => absent[id].map(n => ({ id, own: words(n).map(hear) })));
-      const only = fits => (new Set(fits.map(f => f.id)).size === 1 ? { id: fits[0].id, names: absent[fits[0].id], why: reasons.why[reasons.reason[fits[0].id]] } : null); // names and why are in English and Greek
+      const only = fits => (new Set(fits.map(f => f.id)).size === 1 ? off(fits[0].id) : null);
       const alone = names.filter(n => ways.some(q => q.every(w => n.own.includes(w))));
       if (alone.length || !nothing) return only(alone);
       const beside = names.filter(n => ways.some(q => n.own.every(w => q.includes(w)))), most = Math.max(...beside.map(n => n.own.length));
       return only(beside.filter(n => n.own.length === most));
     }
-    return { load, search, near, around, missing, ready: () => !!index };
+    /** What guess.js looks through when nothing was found: the typed words without a house number, and the same with x for χ, and every name there is. split() gives the words of a name, each as [as it is written, as it sounds]. */
+    const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: Object.keys(absent).map(off) });
+    return { load, search, near, around, missing, stock, ready: () => !!index };
   }
 
   const EARTH = 111320; // metres in a degree of latitude

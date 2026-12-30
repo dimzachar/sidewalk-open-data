@@ -26,11 +26,12 @@ import duckdb
 from pyproj import Transformer
 from shapely import wkb
 from shapely.geometry import Point, shape
-from shapely.ops import linemerge, substring, transform
+from shapely.ops import linemerge, polygonize, substring, transform, unary_union
 from shapely.strtree import STRtree
 
 LAYERS, SEGMENTS, OUT = sys.argv[1:4]
 STEP, REACH, TURN = 4.0, 30.0, 25          # metres between readings along a block side, how far its street may be, and degrees it may turn
+NEXT, OFF = 8.0, 6.0                        # a street drawn inside the block: how far the street outside may be, and how far off its place this one may be (m)
 LONG, SHORT = 120.0, 15.0                   # a longer line is cut at junctions, into pieces longer than this (m)
 AGREE, COVER = .6, .5                       # share of the readings that must agree, and share of the street they must cover
 NAME_REACH, NAME_SHARE = 12.0, .6           # a street gets the OpenStreetMap name that lies beside most of it
@@ -72,11 +73,12 @@ def readings(line):
     n = max(1, round(line.length / STEP))
     for i in range(n): yield (i + .5) * line.length / n, line.length / n
 
-def beside(tree, lines, p, h, reach):
+def beside(tree, lines, p, h, reach, fits=lambda o: True):
     """The nearest line that runs the same way as this point's own line."""
     best = None
     for i in tree.query(p.buffer(reach)):
         d = lines[i].distance(p)
+        if not fits(lines[i].interpolate(lines[i].project(p))): continue
         if d <= reach and (best is None or d < best[0]) and parallel(heading(lines[i], lines[i].project(p)), h): best = d, i
     return best and best[1]
 
@@ -109,6 +111,20 @@ lines = [s['line'] for s in streets]; tree = STRtree(lines)
 
 # which side of which street each block side runs along, read every few metres
 sides, states, guides = ([{'left': Counter(), 'right': Counter()} for _ in streets] for _ in range(3)); total, placed = Counter(), Counter()
+blocks = [b for b in polygonize(unary_union([line for _, line, _ in layer('audit_lines')])) if b.area > 30]; block_tree = STRtree(blocks)
+def street_of(p, h):
+    """The street that a point of a block side faces, and whether that street is drawn on the wrong side of it.
+    A block side faces away from its block. Some streets are drawn a few metres inside a block: the lanes of a ramp, whose edge belongs to the street beside
+    the ramp, or a street off its place, whose sidewalk is on the other side of its line."""
+    i = beside(tree, lines, p, h, REACH)
+    if i is None: return None, False
+    x, y = -math.sin(h), math.cos(h); inner = [{k for k in block_tree.query(q) if blocks[k].contains(q)} for q in (Point(p.x + x * .4, p.y + y * .4), Point(p.x - x * .4, p.y - y * .4))]
+    if bool(inner[0]) == bool(inner[1]): return i, False                                      # no closed block here, or one on each side
+    way = 1 if inner[0] else -1; within = lambda o: ((o.x - p.x) * x + (o.y - p.y) * y) * way > 0
+    s = lines[i]
+    if s.distance(p) > OFF or not within(s.interpolate(s.project(p))): return i, False      # further off it is the far edge of a small block, which may count
+    out = beside(tree, lines, p, h, NEXT, lambda o: not within(o))
+    return (i, True) if out is None else (out, False)
 marked = [{k: {o: Counter() for o in OBSTACLES.values()} for k in ('left', 'right')} for _ in streets]
 for _, line, p in layer('audit_lines'):
     there, c = p['A_271'], WALK.get(p['A_272'])
@@ -119,10 +135,10 @@ for _, line, p in layer('audit_lines'):
     guide = '?' if c in ('?', 'none') else GUIDE.get(p['A_29'], '?')
     for d, m in readings(line):
         q = line.interpolate(d); total[c] += m
-        i = beside(tree, lines, q, heading(line, d), REACH)
+        i, over = street_of(q, heading(line, d))
         if i is None: continue
         s = lines[i]; at = s.project(q); h = heading(s, at); o = s.interpolate(at)
-        left = math.cos(h) * (q.y - o.y) - math.sin(h) * (q.x - o.x) > 0
+        left = (math.cos(h) * (q.y - o.y) - math.sin(h) * (q.x - o.x) > 0) != over
         for found, v in ((sides, c), (states, state), (guides, guide)): found[i]['left' if left else 'right'][v] += m
         for o, v in hinder.items(): marked[i]['left' if left else 'right'][o][v] += m
         placed[c] += m

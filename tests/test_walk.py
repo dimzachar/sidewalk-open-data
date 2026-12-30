@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from shapely.geometry import LineString, Point
 import build_walk, town_files
-from conftest import choose, with_routes, street_of
+from conftest import choose, painted, with_routes, street_of
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -257,3 +257,11 @@ def test_many_footpaths_are_drawn_only_from_near_by(visit):
     zoom('in', 1); zoom('out', 0); zoom('in', 1)                                             # one line for all of them
     choose(page, 'elefsina'); page.wait_for_function("document.querySelector('#ttl').textContent.includes('Elefsina')"); page.wait_for_function('n => document.querySelectorAll(".wk-osm").length === n', arg=len(PATHS['elefsina']))
     assert 'zoom in' not in page.inner_text('#wk-dashed') and not page.problems
+
+def test_a_name_counts_when_enter_brings_no_change(visit):
+    """The engine of iPhones keeps Enter for itself while it offers names from the list, so no change is reported. The name still counts, once, and leaving the field later moves nothing."""
+    page = ready(visit(390, 844), False); page.click('#walk summary'); page.wait_for_function("document.querySelector('#wk-names option')")
+    page.evaluate("document.addEventListener('change', e => e.isTrusted && e.stopPropagation(), true)")
+    for box, name in (('#wk-from', 'Ergatikis Estias'), ('#wk-to', 'Plastira')): page.click(box); page.keyboard.type(name); page.press(box, 'Enter'); page.wait_for_function("b => document.querySelector(b).value.includes(' ')", arg=box)
+    page.locator('#wk-tab tr').first.wait_for(); before = page.inner_text('#wk-tab'); assert page.locator('.wk-mark').count() == 2
+    page.evaluate("document.querySelector('#wk-to').dispatchEvent(new Event('change'))"); painted(page); assert page.inner_text('#wk-tab') == before and not page.problems

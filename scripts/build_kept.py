@@ -74,7 +74,7 @@ def build(data, page, out, live=None):
         for k, v in gaps.items(): assert text.count(k) == 1, k; text = text.replace(k, dump(v))
         write(name, text)
     fill('sw.js', {'__NONE__': none(texts)})
-    fill('kept.js', {'__TEXTS__': {k: texts[k] for k in ('offline.line', 'offline.back', 'offline.reload', 'offline.moved')}, '__SITE__': SITE, '__BEFORE__': BEFORE})
+    fill('kept.js', {'__TEXTS__': {k: texts[k] for k in ('offline.line', 'offline.not_kept', 'offline.back', 'offline.reload', 'offline.moved')}, '__SITE__': SITE, '__BEFORE__': BEFORE})
     for l in ('en', 'el'):
         write(f'app-{l}.webmanifest', dump({'id': '/', 'name': texts['offline.app_name'][l], 'short_name': texts['offline.app_name'][l], 'lang': l, 'start_url': '/', 'scope': '/', 'display': 'standalone',
             'background_color': '#fbfbf2', 'theme_color': '#fbfbf2', 'icons': [*({'src': f'icons/app-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png'} for n in (192, 512)),

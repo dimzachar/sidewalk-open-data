@@ -76,3 +76,11 @@ def test_the_same_message_is_not_read_out_with_every_letter(visit):
     page.wait_for_function("document.getElementById('town').value === 'Kissamou'"); assert page.evaluate("heard.filter(t => t.startsWith('Loading the street')).length") == 0
     for route in held: route.continue_()
     page.locator('#town-list li[data-street]').first.wait_for(); assert page.inner_text('#town-none') == '' or 'Loading' not in page.inner_text('#town-none')
+
+@pytest.mark.parametrize('path', ['schools', 'health', 'stops'])
+def test_the_other_language_keeps_the_chosen_town(visit, path):
+    page = visit(390, 844, town='', locale='en-GB'); there = lambda lang: page.wait_for_function("l => { const [t, p] = ['town', 'place'].map(n => document.getElementById(`${n}-${l}`)); return t?.value === 'rafina' && !p.disabled; }", arg=lang)
+    page.goto(page.site + path); page.wait_for_function("!document.getElementById('town-en').disabled"); page.select_option('#town-en', 'rafina'); there('en')
+    page.click('#lang'); there('el'); assert page.locator('#town-el').is_visible() and focus(page) == 'lang'      # both languages are on one page
+    page.goto(f'{page.site}el/{path}'); page.wait_for_function("!document.getElementById('town-el').disabled"); page.select_option('#town-el', 'rafina'); there('el')
+    page.click('#lang'); page.wait_for_url(f'{page.site}{path}'); there('en'); assert not page.problems      # the Greek edition is a page of its own

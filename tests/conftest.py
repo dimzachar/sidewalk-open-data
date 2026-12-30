@@ -153,7 +153,8 @@ def site(tmp_path_factory):
 @pytest.fixture(scope='session')
 def browser():
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
+        engine = os.environ.get('ENGINE', 'chromium')      # webkit is the engine of iPhones
+        b = getattr(p, engine).launch(executable_path=os.environ.get('CHROMIUM_PATH') if engine == 'chromium' else None); b.phone = p.devices['iPhone 15']
         yield b
         b.close()
 
