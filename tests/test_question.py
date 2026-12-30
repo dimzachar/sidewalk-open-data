@@ -135,11 +135,11 @@ def test_it_says_what_the_picture_and_the_list_say(town):
 
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
 def test_a_visitor_copies_it_from_the_fold_of_the_report(visit, locale):
-    page = opened(visit, 390, 844, locale=locale, town='athens-2'); box = page.locator('#sum-ask'); area = box.locator('textarea'); area.wait_for(); want = {k: '\n\n'.join(v) for k, v in read('athens-question.json').items()}
+    page = opened(visit, 390, 844, locale=locale, town='rafina'); box = page.locator('#sum-ask'); area = box.locator('textarea'); area.wait_for(); want = {k: '\n\n'.join(v) for k, v in read('rafina-question.json').items()}
     assert area.input_value() == want['el'] and area.get_attribute('lang') == 'el' and box.locator('details').count() == (locale == 'en-GB')
     assert box.locator('a').get_attribute('href').endswith('/arthro-150') and '5314/2026' in box.locator('a').text_content()
     if locale == 'en-GB': box.locator('summary').click(); assert box.locator('details p').text_content() == want['en']
-    else: assert english(page) <= {'Walkable', 'Athens'}      # the name of the source
+    else: assert english(page) <= {'CC', 'BY', 'VMC'}      # the licence and the name of the source
     page.evaluate("() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.kept = t; } }, configurable: true }); }")
     area.fill(want['el'] + '!'); box.locator('button').click(); page.wait_for_function('window.kept'); assert page.evaluate('window.kept') == want['el'] + '!' and box.locator('[role=status]').text_content()
     page.evaluate("() => { navigator.clipboard.writeText = async () => { throw Error('no'); }; }"); box.locator('button').click(); page.wait_for_function("getSelection().toString().length > 100 || document.activeElement.tagName === 'TEXTAREA'")
@@ -150,9 +150,9 @@ def test_it_follows_the_town_and_the_language(visit):
     choose(page, 'chalandri'); page.wait_for_function("document.getElementById('town').dataset.town === 'chalandri'"); page.wait_for_load_state('networkidle')
     page.wait_for_function("t => document.querySelector('#sum-ask textarea')?.value.startsWith(t)", arg=read('chalandri-question.json')['el'][0]); assert not page.problems
 
-@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('elliniko-argyroupoli', 'el-GR'), ('piraeus', 'el-GR'), ('piraeus', 'en-GB'), ('heraklion', 'en-GB'), ('corfu', 'el-GR'), ('volos', 'el-GR'), ('chalandri', 'en-GB')])
+@pytest.mark.parametrize('town, locale', [('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('elliniko-argyroupoli', 'el-GR'), ('piraeus', 'el-GR'), ('piraeus', 'en-GB'), ('heraklion', 'en-GB'), ('corfu', 'el-GR'), ('volos', 'el-GR'), ('chalandri', 'en-GB')])
 def test_the_report_prints_the_same_text(visit, town, locale):
-    page = ready(visit(town=town, locale=locale)); sheets = [flat(p.get_text()) for p in report(page)]; want = read(f"{re.sub('-[1-7]$', '', town)}-question.json").get(locale[:2])
+    page = ready(visit(town=town, locale=locale)); sheets = [flat(p.get_text()) for p in report(page)]; want = read(f'{town}-question.json').get(locale[:2])
     if want: assert any(flat(TEXT['council.question'][locale[:2]]) in p and flat(want[0]) in p for p in sheets)      # the heading is not left behind at the foot of a page
     if want: assert [flat(p) for p in section(page, 'question').locator('.un p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != len(want) - 2]      # the report has the sources at its end
     else: assert section(page, 'question').count() == 0

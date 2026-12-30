@@ -498,8 +498,8 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
  const tools={T,num,esc,spell,nice,cross,road,place,outline:good,top:rows=>order(rows,new Set).R},source=()=>{const t=town(area);return blocks(t)||`<a href="${esc(t.layer)}">${T('edges.source')}</a>`},briefed=()=>{const t=town(area),drawn=outlined({settlement:area});return{...tools,sides:walks,area,part,drawn,narrow:NARROW[t.walk_classes||'exact'],classes:widths(area),mark:`survey.${t.surveyed}.${t.views.includes('obstacles')?'blocks':t.walk_classes}`,source:source()}};
  // every town with sidewalk widths has a summary: two have the longer one of summary.js. The report of any town is made by report.js
  const sum=()=>{$('sum-text').innerHTML=!sees(area,'walk')?`<p>${T('sum.short')}</p>`:can('summary')?Summary.town(tools,area,here):Brief.town(briefed(),here.filter(walked));$('sum-all').hidden=!part;$('sum-msg').textContent=T('sum.save');$('sum-ask').textContent='';ask()};
- // the question for the council is fetched when the fold is open
- const ask=()=>{const a=area,l=lang;if(a&&$('sum').open)script('question.js').then(()=>Question.fill($('sum-ask'),a,{T,esc,get,now:()=>a===area&&l===lang})).catch(e=>fault(e,'loading the question for the council'))};$('sum').ontoggle=ask;
+ // the question for the council, or the proposal for that of a district, is fetched when the fold is open
+ const ask=()=>{const a=area,n=part,l=lang;if(a&&$('sum').open)script('question.js').then(()=>Question.fill($('sum-ask'),a,n,{T,esc,get,now:()=>a===area&&n===part&&l===lang})).catch(e=>fault(e,'loading the question for the council'))};$('sum').ontoggle=ask;
  const council=async all=>{const a=area,n=part,t=town(a),was=set,tell=k=>{$('sum-msg').textContent=T(k)};tell('loading');try{
   const parts=all?Object.keys(t.parts):[n],ks=[];for(const x of parts){const k=await open(a,x);if(sees(a,'walk'))await judge(k,t);ks.push(k)}
   const [x]=await Promise.all([get('later-council.json'),script('report.js'),cant()]);if(was!==set)return;Object.assign(TEXT,x.text);
