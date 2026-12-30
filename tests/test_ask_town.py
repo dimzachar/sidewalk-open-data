@@ -22,6 +22,8 @@ LETTERS = town_files.letters(ROOT / 'data')
 GIVEN = ('kos_mayor@kos.gr', 'epikoinonia.ilioupoli.gr@outlook.com', 'neapoli.sykies@ddt.gov.gr', 'dimospyrgou@1489.syzefxis.gov.gr', 'dimosgrevenon@0641.syzefxis.gov.gr',
          'dimspart@otenet.gr', 'dimoszak@otenet.gr', 'katerini@katerini.gr', 'egaleo@egaleo.gr', 'ilion@ilion.gr')      # what these websites give as the address of the whole municipality
 
+OUT = {i: n for i, (kind, n) in town_files.across(ROOT / 'data')[0].items() if kind == 'next_town'}
+
 def tight(c): return c == 'none' or c[0] not in '>≥' and float(c.lstrip('<≤').split('-')[-1]) <= 1.5
 
 WORDS = 430      # the most that a letter may have, so that it is read. Without a limit it grew to 554
@@ -31,8 +33,8 @@ def expected(town, district=None):
     t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; by, out = defaultdict(list), {}; away = next_door(town, district)
     for f in load(t.get('file', 'segments') + '.geojson')['features']:
         p = f['properties']; name = p.get('street_name') or names.get(p['id'])
-        if name and p['settlement'] == town and district in (None, p.get('district')): by[name].append((p, f['geometry']['coordinates']))
-    for name, all in by.items():
+        if name and p['settlement'] == town and district in (None, p.get('district')): by[name, OUT.get(p['id'])].append((p, f['geometry']['coordinates']))      # the part in the next municipality has a letter of its own
+    for (name, _), all in by.items():
         k = math.cos(math.radians(all[0][1][0][1])) * 111320; flat = [LineString([(x * k, y * 110950) for x, y in line]) for _, line in all]; left = set(range(len(all)))
         while left:
             street = [left.pop()]

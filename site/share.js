@@ -6,6 +6,9 @@ const Share = (() => {
       /ask after it asks whoever opens it to press "I can't pass here" too, /here only puts that button on top, and /write opens the letter to the municipality (cant-pass.js). */
   const hash = (p, part) => `#${p.settlement}${part ? '-' + part : ''}/${encodeURIComponent(p.id)}/${at(p)}`;
   const link = (p, part) => `${location.origin}/${p.settlement}?street=${encodeURIComponent(p.id)}&at=${at(p)}${part ? '&part=' + part : ''}`;
+  /** Where a stretch lies, in words: its town, or the municipality next door where it lies clearly in that one (scripts/fetch_next_towns.py). say(key) gives a text in the language l. */
+  const next = p => (p.next_town && typeof TOWNS !== 'undefined' && TOWNS[p.settlement].beside?.[p.next_town]) || null;
+  const place = (p, l, say) => next(p)?.[l] || say(`area.${p.settlement}`);
   function read(address) {
     const m = /^#([a-z-]+?)(?:-(\d+))?(?:\/([^/]+)\/(-?[\d.]+)(?:,|%2C)(-?[\d.]+)(?:\/(ask|here|write))?)?$/i.exec(address);
     if (!m) return null;
@@ -61,7 +64,7 @@ const Share = (() => {
     try { await drawer(t.get); made = await Picture.make({ ...t, beside }, p); pressed = await self.CantPass?.line(p); } catch (e) { t.fault(e, 'drawing a street'); say(T('sharing.failed')); return; }
     const pic = box.querySelector('#share-pic');
     if (!pic.isConnected) return; // the visitor went on to another street
-    const { x, file } = made, send = { files: [file], text: `${p.block?.title(t.lang, spell) || x.name}, ${T('area.' + p.settlement)}. ${x.say}${x.plan ? ` (${x.plan})` : ''}${pressed ? `\n${pressed}` : ''}\n${url}` };
+    const { x, file } = made, send = { files: [file], text: `${p.block?.title(t.lang, spell) || x.name}, ${place(p, t.lang, T)}. ${x.say}${x.plan ? ` (${x.plan})` : ''}${pressed ? `\n${pressed}` : ''}\n${url}` };
     if (last) URL.revokeObjectURL(last);
     last = URL.createObjectURL(file); say('');
     const spoken = [x.name, x.where, x.plan, x.say, ...x.labels.map(l => l.join(': ')), x.sources].filter(Boolean).join('. ').replace(/\.\./g, '.');
@@ -76,5 +79,5 @@ const Share = (() => {
     const go = pic.querySelector('#share-send');
     if (go) go.onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') say(T('sharing.not_sent')); });
   }
-  return { hash, link, read, find, offer, embed, drawer, button, open };
+  return { hash, link, next, place, read, find, offer, embed, drawer, button, open };
 })();
