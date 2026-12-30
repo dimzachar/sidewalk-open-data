@@ -97,7 +97,7 @@ def test_a_study_of_one_street_is_named_as_its_source(visit):
 def test_the_visitor_copies_or_mails_the_text_and_the_page_sends_nothing(visit):
     page = visit(); page.context.grant_permissions(['clipboard-read', 'clipboard-write']); ready(page); text = opened(page, 'Νικολάου Πλαστήρα'); asked = []
     assert text.startswith('Προς τον Δήμο,') and page.get_attribute('#ask-body', 'lang') == 'el'
-    page.locator(f'{BOX} details summary').click(); assert 'Source of the widths: ' in page.inner_text('#ask-english') and 'To the municipality,' in page.inner_text('#ask-english')
+    page.locator(f'{BOX} details summary').click(); assert 'Source of the widths: ' in page.inner_text('#ask-english') and 'To the municipality,' in page.inner_text('#ask-english') and not re.search('[Α-Ωα-ωά-ώ]', page.inner_text('#ask-english'))      # names in Latin letters
     page.on('request', lambda r: asked.append(r.url))
     page.fill('#ask-body', text + '\nΜαρία & Νίκος'); page.click('#ask-copy'); page.wait_for_function("document.getElementById('ask-msg').textContent === 'Copied.'")
     assert page.evaluate('navigator.clipboard.readText()').replace('\r', '') == text + '\nΜαρία & Νίκος'
@@ -114,9 +114,12 @@ def test_every_address_is_a_general_one_with_the_page_where_it_stands():
 def test_the_letter_says_where_it_goes_and_works_where_no_address_is_known(visit):
     page = ready(visit(town='athens-1', locale='el-GR')); opened(page, 'Σόλωνος'); link = page.locator('#ask-to a'); assert link.get_attribute('href') == LETTERS['athens']['page'] and page.locator('#ask-mail').count() == 0       # Athens takes requests on a page
     page.click('#lang'); page.wait_for_function("document.querySelector('#ask-to')?.textContent.startsWith('This municipality takes messages')")
-    page = ready(visit()); opened(page, 'Νικολάου Πλαστήρα'); x = LETTERS['agios-nikolaos']; assert x['email'] in page.inner_text('#ask-to') and page.get_attribute('#ask-to a', 'href') == x['page'] and '27/12/2026' in page.inner_text('#ask-to')
+    page = ready(visit()); opened(page, 'Νικολάου Πλαστήρα'); x = LETTERS['agios-nikolaos']; assert x['email'] in page.inner_text('#ask-to') and page.get_attribute('#ask-to a', 'href') == x['page'] and '27 December 2026' in page.inner_text('#ask-to')
     page = visit(); page.route('**/letter-to.json', lambda r: r.fulfill(json={})); ready(page); opened(page, 'Νικολάου Πλαστήρα'); assert 'own website' in page.inner_text('#ask-to') and page.locator('#ask-to a').count() == 0
     page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#ask-mail'); assert page.get_attribute('#ask-mail', 'href').startswith('mailto:?subject=') and not page.problems
+
+def test_a_source_that_gives_only_the_month_gets_no_day(visit):
+    page = ready(visit()); opened(page, 'Διονυσίου Σολωμού'); page.locator(f'{BOX} details summary').click(); said = page.inner_text('#ask-english'); assert '(January 2021)' in said and '1 January' not in said and not page.problems
 
 def test_it_is_not_offered_where_every_width_is_known_and_none_is_narrow(visit):
     page = ready(visit()); want = expected('agios-nikolaos'); by = defaultdict(list)

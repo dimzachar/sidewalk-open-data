@@ -83,6 +83,16 @@ def test_a_search_that_cannot_load_says_so_and_works_the_next_time(visit):
     page.wait_for_function("t => document.getElementById('town-none').textContent === t", arg=TEXT['street.not_loaded']['en'])
     page.unroute('**/find.js', broken); page.keyboard.type(' Πάτρα'); page.locator('#town-list [role=option]', has_text='Ερμού').first.wait_for()
 
+def test_letters_typed_while_the_search_fails_to_load_ask_again(visit):
+    page = ready(visit()); held = []; seen = []
+    def answer(r):      # the first request stays open until everything is typed, then it fails and so does the look at the connection
+        seen.append(r.request.method)
+        if len(seen) == 1: held.append(r)
+        elif len(seen) == 2: r.abort()
+        else: r.continue_()
+    page.route('**/find.js', answer); page.click('#town'); page.keyboard.type('Ερμού Πάτρα'); page.wait_for_function("t => document.getElementById('town-none').textContent === t", arg=TEXT['street.loading']['en'])
+    held[0].abort(); page.locator('#town-list [role=option]', has_text='Ερμού').first.wait_for(); assert seen[:2] == ['GET', 'HEAD']
+
 def test_streets_near_me_that_cannot_load_says_so_and_works_the_next_time(visit):
     page = ready(visit()); page.evaluate("() => { window.places = 0; navigator.geolocation.getCurrentPosition = () => { places++ } }")
     broken = lambda r: r.abort(); page.route('**/near.js', broken); page.click('#near-go')

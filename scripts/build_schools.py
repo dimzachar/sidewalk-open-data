@@ -11,7 +11,7 @@ build_health.py makes the page of the health services with the same rules.
 import functools, html, json, os
 from shapely.ops import nearest_points
 import build_report, build_school, build_stops as B, build_to_school, nameless, near_ramps, town_files
-from latin import greek, latin
+from latin import latin, spelled
 from page_folds import fold, folds, tabs
 
 REACH, BESIDE, TIE, ALONG = 25, 15, 5, 15
@@ -99,10 +99,10 @@ def content(texts, lang, towns, closed, day, read_on, page='schools', related=re
         about = (f'<p>{esc(T("town", n=len(t["listed"]), all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}{coarse}{f" {esc(t["why"][lang])}" if t["why"] else ""}{said(t)}</p>'
                  f'<p class="s">{esc(S("source", year=year))} {source}</p><p><a href="./#{n}">{esc(texts["fold.map"][lang])}</a></p>')
         for x in t['listed']:
-            streets = ''.join(f'<p class="s"><a href="{esc(B.address(n, t, s))}"{greek(s["street_name"] or "", lang)}>{esc(nameless.shown(s, lang) or S("street"))}</a> {esc(both(sides))}</p>' for s, sides in x['streets'])
+            streets = ''.join(f'<p class="s"><a href="{esc(B.address(n, t, s))}">{spelled(nameless.shown(s, lang) or S("street"), lang)}</a> {esc(both(sides))}</p>' for s, sides in x['streets'])
             walk = f'<p class="s"><a href="{esc(walk_to(n, t, x))}">{esc(T("walk_here"))}</a></p>' if n in walks else ''
             ask = f'<p class="s"><a href="{esc(ask_for(page, n, x))}">{esc(T("ask"))}</a></p>'
-            rows.append(f'<li data-missing="{int(x["missing"])}"><b{greek(x["name"] or "", lang)}>{esc(x["name"] or T("unnamed"))}</b>{streets}{ask}{walk}</li>')
+            rows.append(f'<li data-missing="{int(x["missing"])}"><b>{spelled(x["name"] or T("unnamed"), lang)}</b>{streets}{ask}{walk}</li>')
         lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="{page}-{n}-{lang}" data-town="{n}"'))
     out.append(folds(*lists)); more = []
     if walks:

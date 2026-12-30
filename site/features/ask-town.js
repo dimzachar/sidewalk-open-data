@@ -29,7 +29,7 @@
    - Where the municipality's own plan has a finding about its sidewalks (finding in data/towns/<town>.json), the text quotes it with its page, only where it fits without leaving anything out.
    - A street without a name is called by where it is, with its point on the map (nameless.js).
    - From 10 presses on it also says how often "I can't pass here" was pressed for the street, and what that number is (site/cant-pass.js).
-   - It is in Greek, because the municipality reads it. The English page has a translation.
+   - It is in Greek, because the municipality reads it. The English page has a translation, with the names in Latin letters.
    - Once the text is copied or opened, a link for the neighbours is offered, because several letters weigh more than one.
    - Where the street lies in the municipality next door (fetch_next_towns.py), the text names that one and goes there, and says nothing of this town's plans.
    - Nothing is sent from here. The address is the one on the municipality's own website, with a link to it ("letter" in data/towns/<town>.json). Where none is known, the page says so.
@@ -43,6 +43,8 @@ const CORNER = 20; // metres: a crossing this near to the end of a stretch belon
 const SIDES = ['left', 'right'], NEED = 0.9; // metres that one wheelchair needs, as in who-fits.js, which has the source
 const POINTS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 
+/** A day in words in English, because 07/12 is another day to some readers. Some sources give only the month, and then no day is said. */
+const day = (iso, l) => (l === 'el' ? iso.split('-').reverse().join('/') : new Date(iso).toLocaleDateString('en-GB', { ...(iso.length > 7 && { day: 'numeric' }), month: 'long', year: 'numeric', timeZone: 'UTC' }));
 /** T in a language of its own, because the text is Greek on the English page too. */
 const words = l => {
   const t = (key, v = {}) => put(TEXT[key][l].replace(/<[^>]+>/g, ''), l, v);
@@ -72,7 +74,7 @@ function origin(l, stretches, town, sources) {
   }
   if (both && outlines) lines.push(t(lines.length ? 'ask-town.source_part' : 'ask-town.source', { source: name({ title: TEXT['edges.source'].en, title_el: TEXT['edges.source'].el, url: at.layer }, t('edges')) }));
   for (const id of new Set(stretches.filter(p => SIDES.some(d => studied(p, d))).map(p => p.existing_source))) {
-    const date = stretches.find(p => p.existing_source === id).existing_date.split('-').reverse().join('/');
+    const date = day(stretches.find(p => p.existing_source === id).existing_date, l);
     lines.push(t(lines.length ? 'ask-town.source_part' : 'ask-town.source', { source: name(sources[id], date) }));
   }
   if (drawn || (both && outlines)) lines.push(t(!both || (!read && !visits.length) ? 'ask-town.drawn' : visits.length ? 'visits.drawn' : 'ask-town.drawn_part'));
@@ -406,9 +408,9 @@ export default {
     const finding = !next && (await get('findings.json').catch(() => ({})))[p.settlement];
     const about = { p, promise, own: finding, access: next ? null : accessPlan(p.settlement, await get('access-plans.json').catch(() => null), works), part, parts, squeeze, seen, hinders, loose, rated, slopes, paths, spots, stood, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { cut, own, subject, body } = shorter(letters, about);
     const to = (await get('letter-to.json').catch(() => ({})))[next ? next.town : p.settlement] || {}, where = to.email ? 'ask-town.to' : to.page ? 'ask-town.page' : 'ask-town.no_address'; // the letter is of use without it too
-    box.innerHTML = `<p>${T('ask-town.intro')}${known ? '' : ` ${T(gaps ? 'ask-town.own_words' : 'ask-town.own_words_marked')}`}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: esc(to.seen?.split('-').reverse().join('/')) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
+    box.innerHTML = `<p>${T('ask-town.intro')}${known ? '' : ` ${T(gaps ? 'ask-town.own_words' : 'ask-town.own_words_marked')}`}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: to.seen && day(to.seen, document.documentElement.lang) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
       <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button>${where === 'ask-town.page' ? '' : `<a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a>`}</div><p id="ask-msg" class="s" role="status"></p><div id="ask-more" style="margin-top:12px" hidden><p>${T('ask-town.more')}</p><button id="ask-neighbour">${T('ask-town.neighbour')}</button><p class="s" role="status"></p></div>
-      ${document.documentElement.lang === 'en' ? `<details><summary>${T('ask-town.in_english')}</summary><p id="ask-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(letters('en', { ...about, cut, own }).body)}</p></details>` : ''}
+      ${document.documentElement.lang === 'en' ? `<details><summary>${T('ask-town.in_english')}</summary><p id="ask-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(latin(letters('en', { ...about, cut, own }).body))}</p></details>` : ''}
       <p class="s">${T('ask-town.private')}</p>`;
     const at = id => box.querySelector(id), text = at('#ask-body'), say = key => (at('#ask-msg').textContent = T(key)), more = () => (at('#ask-more').hidden = !self.CantPass);
     at('#ask-neighbour').onclick = () => self.CantPass.invite(p, at('#ask-more').lastElementChild, 'write', 'ask-town.message');
