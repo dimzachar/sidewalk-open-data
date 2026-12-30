@@ -52,7 +52,7 @@ def km(m, lang): return figure(m / 1000, lang, 1)
 def opening(town, lang):
     """The lines about the sidewalks, counted here from the town's own file."""
     if town not in FIGURE: return []
-    T = lambda key: TEXT[key][lang]; rows = [p for f in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'] if (p := f['properties'])['road_class'] not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street')]
+    T = lambda key: TEXT[key][lang]; rows = [p for f in town_files.inside(ROOT / 'data', json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']) if (p := f['properties'])['road_class'] not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street')]
     sides = [[('none' if p.get(f'visit_sidewalk_{d}_max_m') == 0 else p.get(f'survey_sidewalk_{d}_class_m') or p.get(f'visit_sidewalk_{d}_max_m'), p.get(f'outline_sidewalk_{d}_width_m', p.get(f'basemap_sidewalk_{d}_m'))) for d in ('left', 'right')] for p in rows]; known = lambda v: any(x is not None for x in v); every = sum(p['length_m'] for p in rows)
     if FIGURE[town] == 'none':
         none, both = (sum(p['length_m'] for p, v in zip(rows, sides) if all(f(x) for x in v)) for f in (lambda x: x[0] == 'none', known))

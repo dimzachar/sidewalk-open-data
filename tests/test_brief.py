@@ -23,7 +23,7 @@ def widest(town, p, side):
     return None if w is None else (0.001 if w == 0 and high else w, True)
 
 def streets(town, part=None):
-    rows = [f['properties'] for f in json.loads((DATA / f"{TOWNS[town]['file']}.geojson").read_text(encoding='utf8'))['features']]
+    rows = [f['properties'] for f in town_files.inside(DATA, json.loads((DATA / f"{TOWNS[town]['file']}.geojson").read_text(encoding='utf8'))['features'])]
     return [p for p in rows if part in (None, p.get('district')) and not p.get('survey_pedestrian_street') and not p.get('survey_steps') and p.get('road_class') not in ('pedestrian', 'steps')]
 
 def summary(page, town):

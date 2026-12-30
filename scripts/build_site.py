@@ -64,8 +64,8 @@ def write_towns():
         if 'places' in t:near=json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8'));save(t['places']+'.json',{**near,'places':build_health.without_practices(near['places'])})      # loaded with the view "Fix first", and never joined to the widths here
         if t.get('parts'):
             save(f"{t['file']}-city-streets.json",city_streets.build(F))      # what holds for a street in all its districts together
-            for name,rows in city_lists.build(F).items():save(f"{t['file']}-city-{name}.json",rows)      # the lists of problems for all districts together
-            if 'places' in t:save(f"{t['file']}-city-fix.json",city_lists.fix(F,{**near,'places':build_health.without_practices(near['places'])}))
+            for name,rows in city_lists.build(town_files.inside(DATA,F)).items():save(f"{t['file']}-city-{name}.json",rows)      # the lists of problems for all districts together
+            if 'places' in t:save(f"{t['file']}-city-fix.json",city_lists.fix(town_files.inside(DATA,F),{**near,'places':build_health.without_practices(near['places'])}))
         if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
         if W:=build_promised.build(DATA,PAGE,town):save(t['file']+'-promised.json',W)      # the sidewalks that a plan promised, for the list of those that were not built
         if W:=build_proposed.build(DATA,PAGE,town):save(t['file']+'-proposed.json',W)      # the works that a plan proposes, as its own maps draw them

@@ -192,9 +192,9 @@ def picture(x, map_, scale, C, T, lang, site):
 def draw(job):
     """One town: its map once, and the words in each language."""
     town, t, data, out, C, T, about, sources, host = job
-    with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: m = measure(town, t, json.load(f)['stretches'], 'or less' in T[f'headline.{town}']['en'])
+    with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: m = measure(town, t, town_files.inside(data, json.load(f)['stretches']), 'or less' in T[f'headline.{town}']['en'])
     if 'obstacles' in t['views']:
-        with open(f"{data}/{t['file']}.geojson", encoding='utf8') as f: rows = [x['properties'] for x in json.load(f)['features']]
+        with open(f"{data}/{t['file']}.geojson", encoding='utf8') as f: rows = [x['properties'] for x in town_files.inside(data, json.load(f)['features'])]
         every, bad, nothing = readings(rows); m.update(figure=f'{bad}/{every}', say=(f'headline.{town}', {'n': bad, 'all': every}), note=('share.blocks', {'n': nothing, 'km': ('km', sum(p['length_m'] for p in rows) / 1000)}))
     map_ = functools.cache(lambda: chart(m['lines'], C)); units = {k: T[k] for k in ('km', 'm')}; told, both = {}, {}
     for lang in LANGS:

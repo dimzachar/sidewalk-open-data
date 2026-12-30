@@ -37,7 +37,7 @@ def ranking(town, district=None, near_m=150):
     places = build_health.without_practices(load(f'places/{town}.json')['places']); names = load(f'{town}-names.json') if 'names' in TOWNS[town] else {}
     shapes = [metres(Polygon(o['outline']) if 'outline' in o else Point(o['xy'])) for o in places]; tree = STRtree(shapes)
     streets = defaultdict(list)
-    for f in load(f'{town}.geojson')['features']:
+    for f in town_files.inside(ROOT / 'data', load(f'{town}.geojson')['features']):
         p = f['properties']; n = need(p)
         if district and p['district'] != district or n in ('na', None): continue
         near = {places[i]['kind'] for i in tree.query(metres(LineString(f['geometry']['coordinates'])), 'dwithin', near_m)}

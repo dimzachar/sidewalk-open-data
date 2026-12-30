@@ -183,7 +183,7 @@ PLACES = [('nikaia-rentis', 'Nikaia-Rentis', 'a55eca78-e69f-426d-9c64-78f3478587
 
 @pytest.mark.parametrize('town, name, source', PLACES)
 def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, name, source):
-    page = opened(ready(visit()), town, name); rows = ROWS[town]
+    page = opened(ready(visit()), town, name); rows = town_files.inside(ROOT / 'data', ROWS[town])
     km = lambda rows: f"{sum(p['length_m'] for p in rows) / 1000:.1f}"
     assert f"{km([p for p in rows if p['city_plan_street_width_m']])} of the {km(rows)} km" in page.inner_text('#share')
     assert page.locator('#keys .k').count() == 5 and colours(page) > 4

@@ -69,7 +69,7 @@ def test_the_whole_of_athens_has_its_own_figures_and_streets(visit):
     page = ready(visit(town='athens-3')); assert len(report(page, '#sum-all')) <= 4
     paper = page.evaluate("document.getElementById('paper').textContent"); share = re.search(r'\d+%', page.inner_text('#figure'))[0]
     assert share in page.locator('#paper .say').text_content() and 'district' not in page.locator('#paper .say').text_content() and 'In this district' not in paper
-    page.keyboard.press('Control'); page.click('#m-fix'); page.wait_for_selector('#fix-city [data-city=all]', state='attached'); page.click('#fix-city [data-city=all]'); page.wait_for_function("document.querySelector('#left').textContent.includes('1012.9')")
+    page.keyboard.press('Control'); page.click('#m-fix'); page.wait_for_selector('#fix-city [data-city=all]', state='attached'); page.click('#fix-city [data-city=all]'); page.wait_for_function("document.querySelector('#left').textContent.includes('1010.7')")
     assert streets(section(page, 'fix')) == rows(page, '#rank')[:10] and text(page.locator('#left')).split('The map')[0].split('903')[-1][:40] in text(section(page, 'fix')) and not page.problems
 
 @pytest.mark.parametrize('town, has, hasnt', [('heraklion', ['plan'], ['fix', 'gaps', 'schools', 'health', 'unread']), ('argos', [], ['plan', 'fix', 'gaps', 'schools', 'health', 'unread']), ('corfu', [], ['plan', 'fix']),

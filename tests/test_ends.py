@@ -23,7 +23,7 @@ def side(p, s):
 def streets(town, district=None):
     """The named streets as [(both sides, length, line)], without pedestrian streets and steps."""
     t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; out = defaultdict(list)
-    for f in load(t.get('file', 'segments') + '.geojson')['features']:
+    for f in town_files.inside(ROOT / 'data', load(t.get('file', 'segments') + '.geojson')['features']):
         p = f['properties']; name = p.get('street_name') or names.get(p['id'])
         if p['settlement'] != town or district and p['district'] != district or not name: continue
         if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): continue

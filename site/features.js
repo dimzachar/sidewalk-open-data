@@ -25,7 +25,8 @@
                  rows() gives {name, p, html} for each street: the stretch to link to, and its row as the list shows it.
                  A fifth argument says that the list is of the whole town and not of the open part (city.js)
      town, part  what is open. part is null for a town without parts
-     rows        the stretches of the town, or of its open part, as in the dataset
+     rows        the stretches of the town, or of its open part, as in the dataset. For town(), problem() and map() without those that lie in the next municipality
+     every       the same with those, for what colours the map
      street      the stretch that the visitor chose, for street()
      place       the neighbourhood, for area(): {name} as HTML, {at} its point as [lon, lat], and {near} the districts of the town that lie around it
      district    district(n) fetches the stretches of another district of the town
@@ -105,11 +106,11 @@ const Features = (() => {
     }
     const open = (on, at) => { now[on] = at; for (const f of folds) if (f.on === on) fill(f); };
     // a street of another town is chosen before that town is open, and then has to wait for it
-    const street = p => open('street', p && now.town?.town === p.settlement ? { ...now.town, street: p } : null);
+    const street = p => open('street', p && now.town?.town === p.settlement ? { ...now.town, rows: now.town.every, street: p } : null);
     // a neighbourhood, or nothing when its name leaves the map
     const area = place => {
       if (place && place.at !== now.area?.place.at) for (const f of folds) if (f.feature.open) f.e.open = true;
-      if (now.area || place) open('area', place ? { ...now.town, place } : null);
+      if (now.area || place) open('area', place ? { ...now.town, rows: now.town.every, place } : null);
     };
     let chosen;
     // What cant-pass.js needs to say where a street without a name is, asked for with the card and side by side: one after the other they are three waits on a slow phone.

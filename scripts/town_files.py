@@ -43,7 +43,7 @@ access_plan_about  the same for the open dataset, for every town: "state", the f
 order      where the town stands in lists: "list" and "described". Without it, a town goes last, by name
 described  its place in the description of the open dataset for search engines (scripts/for_engines.py): in is "whole", "part", "crete" or "planned", and the words in both languages
 """
-import json, os, re, sys
+import functools, json, os, re, sys
 
 def _json(path):
     def once(pairs):
@@ -176,6 +176,14 @@ def across(data):
     for town, x in d['towns'].items():
         told[town] = {n: d['municipalities'][n] for k in x.values() for n in k}
     return {i: (f"{'next' if k == 'in' else 'edge'}_town", n) for x in d['towns'].values() for k, v in x.items() for n, ids in v.items() for i in ids}, told
+
+def inside(data, rows):
+    """The stretches that count for the town: without those that lie in the next municipality. rows: stretches of the town's file or of the open dataset."""
+    out = _outside(data)
+    return [x for x in rows if (x['id'] if 'id' in x else x['properties']['id']) not in out]
+
+@functools.cache
+def _outside(data): return {i for i, (kind, _) in across(data)[0].items() if kind == 'next_town'}
 
 def letters(data):
     """Where the letter to the municipality goes, for each town that has it."""

@@ -51,7 +51,7 @@ def build(data, page, out, towns, lists, reasons, preview):
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: about = json.load(f)['towns']
     units = {k: T[k] for k in ('km', 'm')}; host = SITE.split('://')[1]; os.makedirs(f'{out}/grade', exist_ok=True); os.makedirs(f'{out}/pictures', exist_ok=True)
     for town, (grade, share) in grades(towns, lists).items():
-        with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: m = B.measure(town, files[town], json.load(f)['stretches'])
+        with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: m = B.measure(town, files[town], town_files.inside(data, json.load(f)['stretches']))
         a = about[town]; told[town] = {}; own = towns[town]['finding']
         for lang in B.LANGS:
             x = card(T, lang, town, towns[town], grade, share, m, f"{a['credit'][lang].rstrip('.')}.{' ' + a['licence'] + '.' if a['licence'] else ''}"); file = f'pictures/{town}-grade-{lang}.png'
