@@ -21,6 +21,8 @@ USUAL = ('outline_sidewalk_left_width_m', 'outline_sidewalk_right_width_m')
 WIDEST = ('outline_sidewalk_left_widest_m', 'outline_sidewalk_right_widest_m')
 CLASS = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
 VISIT = [(f'visit_sidewalk_{d}_min_m', f'visit_sidewalk_{d}_max_m', f'visit_page_{d}') for d in ('left', 'right')]
+FIGURES = 79, 18, 66      # parts with a figure, those where nothing is left, and those with less than a wheelchair needs
+AT = ('visit_at_obstacles_left_m', 'visit_at_obstacles_right_m')      # beside the widths: what the narrowest obstacle of a whole part of a street leaves
 CLASSES = {'none', '<1.0', '1.0-1.5', '1.5-2.0', '2.0-2.5', '>2.5'}
 bad = lambda test: [p['id'] for p in ROWS if not test(p)][:10]
 
@@ -37,7 +39,7 @@ def test_the_whole_municipality_is_in_the_data_and_the_first_blocks_keep_their_n
     assert {'chal-16945471-0'} <= set(ids) and sum(any(p[k] for k in USUAL) for p in ROWS) > 220
 
 def test_every_width_has_one_source():
-    assert {k for p in ROWS for k in p if k.endswith('_m')} == {'length_m', *USUAL, *WIDEST, *CLASS, 'clear_passage_m', *(k for v in VISIT for k in v[:2])}
+    assert {k for p in ROWS for k in p if k.endswith('_m')} == {'length_m', *USUAL, *WIDEST, *CLASS, 'clear_passage_m', *(k for v in VISIT for k in v[:2]), *AT}
     assert {p[k] for p in ROWS for k in CLASS} == CLASSES | {None}
     for usual, widest, read in zip(USUAL, WIDEST, CLASS):
         assert not bad(lambda p: (p[usual] is None) == (p[widest] is None))
@@ -54,7 +56,7 @@ def test_unknown_stays_unknown():
     seen = lambda p: any(p[page] for *_, page in VISIT)
     assert not bad(lambda p: (p['best_evidence'], p['confidence']) == (('outline', 'medium') if drawn(p) else ('survey', 'medium') if read(p) or seen(p) else ('unknown', None)))
     assert not bad(lambda p: p['survey_date'] == ('2018' if read(p) else None) and p['clear_passage_m'] is None)
-    assert not bad(lambda p: not any(v in ('', '?') or v == 0 and not k.startswith('visit_sidewalk') for k, v in p.items()))
+    assert not bad(lambda p: not any(v in ('', '?') or v == 0 and not k.startswith(('visit_sidewalk', 'visit_at_obstacles')) for k, v in p.items()))
     assert not bad(lambda p: not (p['survey_pedestrian_street'] and any(p[k] for k in CLASS)))
     assert not bad(lambda p: p['road_class'] not in ('pedestrian', 'steps') or not any(p[k] for k in (*USUAL, *CLASS)))
     assert TOWN['surveyed'] == '2018' and TOWN['views'] == ['walk', 'fix'] and TOWN['tools'] == ['routes']
@@ -86,16 +88,83 @@ def test_visits_stand_on_the_side_that_the_plan_names():
     assert not visited('Επίκουρου') and not visited('Πολύδροσου')      # the text does not say which part or side is narrow
 
 def test_a_street_that_the_plan_describes_is_never_called_wide_enough(visit):
-    """The plan's text also speaks of obstacles there, which this map does not show. So a wide sidewalk is no promise on the card, in the tool or in the drawing, also where its width is from another source or left out."""
+    """The plan's text also speaks of obstacles there, and not all along the street. So a wide sidewalk is no promise on the card, in the tool or in the drawing, also where its width is from another source or left out."""
     described = [p for p in ROWS if p['visit_date']]; assert {'Επίκουρου', 'Πολύδροσου', 'Δαναΐδων', 'Σαρανταπόρου'} <= {p['street_name'] for p in described if not any(p[page] for *_, page in VISIT)}
     page = ready(visit(town='chalandri', locale='en-GB'), False); judge = lambda some: page.evaluate('rows => rows.map(p => [Fit.card(p, .9), ...[.9, 1.5, 2].map(n => Fit.judge(p, n))])', some)
-    said = judge(described); assert not any('fits' in s for s in said) and {'wide', 'narrow', 'none'} <= {s[0] for s in said}
+    said = judge(described); assert not any('fits' in s for s in said) and {'wide', 'wide_part', 'squeezed', 'squeezed_one', 'squeezed_some', 'narrow', 'none'} <= {s[0] for s in said}
     assert any('fits' in s for s in judge([p for p in ROWS if not p['visit_date']]))
     stretch(page, 'chalandri', lambda p: p['street_name'] == 'Κωστή Παλαμά' and p['visit_page_left'] == 256 and p['visit_date'])
     text = page.inner_text('#fits'); assert text.startswith('Can’t tell if a wheelchair fits.') and 'not counted' in text
     page.click('#feature-street-to-scale > summary'); drawn = page.locator('#feature-street-to-scale img'); page.wait_for_function("document.querySelector('#feature-street-to-scale img')?.alt")
     assert 'can’t tell' in drawn.get_attribute('alt') and 'wide enough' not in drawn.get_attribute('alt')
     page.click('#m-who-fits'); page.locator('#feature-map-who-fits .un').first.wait_for(); assert 'accessibility plan describes' in page.locator('#feature-map-who-fits').text_content() and not page.problems
+
+def test_each_part_says_what_its_row_says():
+    """The table read against the data: every part is on the map, on the sides that the plan describes, with its own figures."""
+    table = plan_visits.obstacle_rows(ROOT / 'data/visits/chalandri-obstacles.csv'); words = {'excellent', 'good', 'fair', 'poor'}
+    assert len({r['item'] for r in table}) == 89 and [r['page'] for r in table] == sorted(r['page'] for r in table) and all(244 <= r['page'] <= 293 for r in table)
+    assert all((r['left_m'] is None or r['obstacles'] == 'yes' and 0 <= r['left_m'] <= 1) and r['obstacles'] in ('yes', 'none', '') for r in table)
+    assert all(set(re.split('[-;:]', r['state'])) <= words | {'north', 'south', 'east', 'west'} for r in table)
+    figures = {}
+    for r in table:
+        if r['left_m'] is not None: figures[r['item']] = min(r['left_m'], figures.get(r['item'], 9))
+    assert (len(figures), sum(v == 0 for v in figures.values()), sum(v < .9 for v in figures.values())) == FIGURES
+    by = {(r['street'], f"{r['from']} – {r['to']}"): [x for x in table if x['item'] == r['item']] for r in table}; found = set()
+    for p in ROWS:
+        for d in ('left', 'right'):
+            keys = [f'visit_{k}_{d}' for k in ('part', 'part_page', 'obstacles', 'state', 'trees', 'poles', 'counted')]; part, page, said, state, trees, poles, counted = (p[k] for k in keys); left = p[f'visit_at_obstacles_{d}_m']
+            if part is None: assert left is None and not any(p[k] is not None for k in keys); continue
+            rows = by[p['street_name'], part]; found.add((p['street_name'], part)); assert p['road_class'] not in ('pedestrian', 'steps') and p['visit_date']
+            assert (page, trees, poles) == (rows[0]['page'], rows[0]['trees'], rows[0]['poles']) and counted == ('both' if len(rows) > 1 or rows[0]['side'] == 'both' else 'side')
+            row = next(r for r in rows if r['side'] == 'both' or r['side'] in p[f'{d}_side_is'] or len(rows) == 1); assert left == row['left_m'] and set(state.split('-')) <= words
+            assert said == {'none': 'none', '': None}.get(row['obstacles'], 'unmeasured' if left is None else 'part' if row['side'] == 'both' else 'side')
+    assert found == set(by)
+
+def left_at(street, *sides): return {(p[f'visit_obstacles_{d}'], p[f'visit_at_obstacles_{d}_m'], p[f'visit_state_{d}'], p[f'visit_part_page_{d}']) for p in ROWS if p['street_name'] == street for d in ('left', 'right') if p[f'visit_part_{d}'] and any(s in p[f'{d}_side_is'] for s in sides)}
+
+def test_what_obstacles_leave_stands_on_the_side_that_the_plan_names():
+    """Read again from the plan by hand."""
+    assert left_at('Κόδρου', 'north') == {('side', .5, 'good', 253)} and left_at('Κόδρου', 'south') == {('side', 0, 'fair', 253)}      # a divided road
+    assert ('side', .5, 'fair', 256) in left_at('Κωστή Παλαμά', 'west') and ('side', .25, 'fair', 256) in left_at('Κωστή Παλαμά', 'east')
+    assert ('none', None, 'excellent', 260) in left_at('Ανδρέα Παπανδρέου', 'west') and ('side', .7, 'good', 260) in left_at('Ανδρέα Παπανδρέου', 'east')
+    assert ('part', .5, 'excellent', 262) in left_at('Ανδρέα Παπανδρέου', 'west') and ('part', .5, 'good', 262) in left_at('Ανδρέα Παπανδρέου', 'east')
+    assert ('none', None, 'good', 246) in left_at('Εθνικής Αντιστάσεως', 'west') and ('side', 0, 'fair', 244) in left_at('Εθνικής Αντιστάσεως', 'east')
+
+KOSTI = lambda p: p['street_name'] == 'Κωστή Παλαμά' and p['visit_part_left'] == 'Μιαούλη – Σαλαμίνας'
+
+@pytest.mark.parametrize('locale, left, head, paving, both', [
+    ('en-GB', ('0.50 m', '0.25 m'), 'Too narrow for a wheelchair at the narrowest point of both sides', 'fair', 'On both sides of the part together: trees: 11, power or phone poles: 5.'),
+    ('el-GR', ('0,50 μ.', '0,25 μ.'), 'Πολύ στενό για αμαξίδιο στο στενότερο σημείο και των δύο πλευρών', 'μέτρια', 'Και στις δύο πλευρές του τμήματος μαζί: δέντρα: 11, στύλοι ρεύματος ή τηλεφώνου: 5.')])
+def test_a_card_says_what_obstacles_leave_by_side(visit, locale, left, head, paving, both):
+    page = ready(visit(town='chalandri', locale=locale), False); stretch(page, 'chalandri', KOSTI)
+    text = page.inner_text('#visits'); assert page.inner_text('#fits').startswith(head) and all(w in text for w in left) and text.count('Μιαούλη – Σαλαμίνας') == 1
+    assert text.count(paving) >= 2 and both in text and '256' in text and '{' not in text and 'undefined' not in text and not page.problems
+
+@pytest.mark.parametrize('test, says', [
+    (lambda p: p['visit_obstacles_left'] == 'part' and p['visit_at_obstacles_left_m'] == 0 and p['street_name'] == 'Σολωμού', ['nothing left, the plan does not say on which side', 'fair to poor']),
+    (lambda p: p['street_name'] == 'Ανδρέα Παπανδρέου' and p['visit_obstacles_left'] == p['visit_obstacles_right'] == 'none', ['none, by the plan', 'excellent']),
+    (lambda p: p['visit_obstacles_left'] == 'unmeasured' and p['street_name'] == 'Κωστή Παλαμά', ['yes, the plan gives no clear width']),
+    (lambda p: p['visit_part_left'] and p['visit_part_right'] and p['visit_part_left'] != p['visit_part_right'] and p['street_name'] == 'Εθνικής Αντιστάσεως', ['On this side of the whole part'])])
+def test_a_card_keeps_to_the_words_of_the_plan(visit, test, says):
+    page = ready(visit(town='chalandri', locale='en-GB'), False); stretch(page, 'chalandri', test); text = page.inner_text('#visits')
+    assert all(s in text for s in says) and '{' not in text and 'undefined' not in text and not page.problems
+
+@pytest.mark.parametrize('street, worst', [('Κωστή Παλαμά', '- Μιαούλη – Σαλαμίνας, south-east side: sidewalk 1.7 m wide, 0.25 m left (PDF page 256)'), ('Εθνικής Αντιστάσεως', '- Τζαβέλλα – Ηρώων Πολυτεχνείου, south-east side: sidewalk 7 m wide, nothing left (PDF page 244)'),
+    ('Σολωμού', "- Κωνσταντίνου Παλαιολόγου – Βασιλέως Γεωργίου Β', side not stated: sidewalk 1.5–2 m wide, nothing left (PDF page 265)")])
+def test_the_letter_counts_each_part_once_and_asks_to_free_the_worst(visit, street, worst):
+    parts = {}
+    for r in plan_visits.obstacle_rows(ROOT / 'data/visits/chalandri-obstacles.csv'):
+        if r['street'] == street: x = parts.setdefault(r['item'], [[], r['trees'] or 0, r['poles'] or 0, []]); x[0] += [r['left_m']] if r['left_m'] is not None else []; x[3] += [w.split(':')[-1].split('-')[-1] for w in r['state'].split(';')]      # the worst word of each side
+    left = [min(x[0]) for x in parts.values() if x[0]]; word = [max(x[3], key=['excellent', 'good', 'fair', 'poor'].index) for x in parts.values()]
+    page = ready(visit(town='chalandri', locale='en-GB'), False); stretch(page, 'chalandri', lambda p: p['street_name'] == street and p['visit_part_left'])
+    if not page.evaluate("document.getElementById('street-act').open"): page.click('#street-act > summary')
+    page.click('#feature-street-ask-town > summary'); page.wait_for_selector('#ask-body'); text = page.locator('#ask-english').text_content(); assert '{' not in text and 'undefined' not in text and not page.problems
+    says = lambda s: (s in text) or pytest.fail(f'{s!r} is not in: {text}')
+    says(worst); says('First, please free the points'); says(f'{sum(x[1] for x in parts.values())} trees and {sum(x[2] for x in parts.values())} power or phone poles')
+    assert text.count('SAP_Xalandriou_P1.pdf') == 1 and len(page.input_value('#ask-body').split()) <= 430
+    if len(left) > 1:
+        says(f'For {len(left)} parts'); says(f'less than the 0.9 m that a wheelchair needs: {sum(0 < w < .9 for w in left)}'); says(f'fair on {word.count("fair")}'); says(f'({len(parts)})')
+        assert ('nothing left at some point: ' in text) == (0 in left)
 
 def test_a_part_of_a_street_is_found_by_its_cross_streets_and_a_bend_does_not_turn_its_side():
     """A street that runs east, bends north and has a gap, with one piece drawn the other way round."""

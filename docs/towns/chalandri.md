@@ -6,6 +6,7 @@
 |---|---|---|
 | `survey_sidewalk_*_class_m`, `survey_pedestrian_street` | A map of width classes in the [accessibility plan](https://www.chalandri.gr/category18/103309/), volume P1, PDF page 111, picture 6-2. The plan took it from the mobility plan of 2018 | The whole municipality |
 | `visit_sidewalk_*_min_m`, `visit_sidewalk_*_max_m`, `visit_page_*`, `visit_date` | The text of the same volume, PDF pages 244 to 293, from visits in December 2023 and January 2024 (page 17) | 32 streets or parts of them, 13.8 km, a divided road counted once |
+| `visit_part_*`, `visit_part_page_*`, `visit_obstacles_*`, `visit_at_obstacles_*_m`, `visit_state_*`, `visit_trees_*`, `visit_poles_*`, `visit_counted_*` | The same text: what the narrowest obstacle of a part of a street leaves, the state of the paving, and how many trees and poles stand there | 89 parts of streets |
 | `outline_sidewalk_*_width_m`, `outline_sidewalk_*_widest_m` | The layer `sw_walkability` ("Βαδισιμότητα") on the municipality's map server, services.chalandri.gr | 53 city blocks of Kato Chalandri |
 
 Where a side has an outline, the plan's class and visit are left out: metres measured there say more than a class read from a small picture, and more than one width for a part of several blocks. Where a side has a visit, the class is left out: the visit is newer and says more. Of the 9.0 km of sides that had both, the class fitted the visit on 8.3 km, and none of the others was on the other side of 1.5 m.
@@ -41,8 +42,22 @@ Where a side has an outline, the plan's class and visit are left out: metres mea
 - "About 1.5 m" on Iroon Polytechneiou is kept as 1.5 m. On its north side from Mykonou to Ethnikis Antistaseos most of it is not paved, and the text calls it impassable.
 - The 6 and 7 m on Ethnikis Antistaseos are the plan's own figures.
 - A part whose width is left out has a row without a width. It gives its stretches the `visit_date` and nothing else.
-- The text also speaks of obstacles, and they are not in the dataset. So on every stretch with a `visit_date` the site never says that a sidewalk is wide enough for a wheelchair, whatever the source of its width: the card, the wheelchair tool and the drawing to scale say "can't tell" (`site/fit.js`).
+- The text also speaks of obstacles, see below. So on every stretch with a `visit_date` the site never says that a sidewalk is wide enough for a wheelchair, whatever the source of its width: the card, the wheelchair tool and the drawing to scale say "can't tell" (`site/fit.js`).
 - With the visits, 29% of the sides with a width are under 1.5 m or missing. Without them it was 30%.
+
+### Obstacles, paving, trees and poles
+
+`data/visits/chalandri-obstacles.csv` holds what the text says beside the widths: one row for each of 89 parts of a street, or two where it tells the sides apart. `item` counts the parts in the order of the text, and `page` is the PDF page where the part begins; a figure can be on the next one.
+
+- `left_m` is the width left at the narrowest obstacle of the **whole part**, which is about 200 m long. Where the plan gives a range, such as "0.50 to 1.00 m", it is the lower end. The point can be outside the stretch that a visitor chose, so the site says "on this part", and never counts it by stretch or by metre.
+- 79 parts have a figure. On 18 nothing is left at some point, on 48 it is under the 0.9 m that a wheelchair needs, and on 13 it is 1 m.
+- `visit_obstacles_*` says whose figure it is: `side` where the plan names this side, `part` where it speaks of both sides together and does not say which, `unmeasured` where it gives no clear width, and `none` where it says that there are no obstacles. It is blank where the plan names obstacles only on the other side.
+- No clear width: Kosti Palama from Kodrou, where the text gives two figures and calls both sides east; Charavgis from Ismenis, "under 1 m"; Vasileos Georgiou from Solomou, "up to 1 m"; the north side of Iroon Polytechneiou.
+- `visit_state_*` is the plan's word for the paving. Two words joined by a hyphen, such as `fair-poor`, are the best and the worst of the part.
+- Trees and poles (of the power or phone company) are counted for the whole part. `visit_counted_*` is `both` where that is both sides together, and `side` where the plan describes only this one. A blank means that the plan gives no number.
+- The nameless cross street between Chiou and Lesvou splits a part of Ethnikis Antistaseos in two in the text. Here it is one part, with the smaller width and the sum of the counts.
+- Left out: Sarantaporou from Geraniou, which has no sidewalk. On a divided road the outer side of each carriageway has what is said of its side, as with the widths.
+- The width left is not in the common tables of the open dataset, because there it would be read as a width of each stretch. It is in the town's own files.
 
 ## The outlines of Kato Chalandri
 

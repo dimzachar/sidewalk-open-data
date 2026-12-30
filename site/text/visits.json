@@ -18,5 +18,157 @@
  "visits.range": {
   "en": "Where the plan gives a narrowest and a widest width for a part of the street, the narrowest is used.",
   "el": "Όπου το σχέδιο δίνει ένα μικρότερο και ένα μεγαλύτερο πλάτος για ένα τμήμα του δρόμου, χρησιμοποιείται το μικρότερο."
+ },
+ "visits.part": {
+  "en": "Part {part}",
+  "el": "Τμήμα {part}"
+ },
+ "visits.total": {
+  "en": "Total width",
+  "el": "Συνολικό πλάτος"
+ },
+ "visits.at": {
+  "en": "At the narrowest obstacle on this part",
+  "el": "Στο στενότερο εμπόδιο όλου του τμήματος"
+ },
+ "visits.nothing": {
+  "en": "nothing left",
+  "el": "δεν μένει τίποτα"
+ },
+ "visits.no_side": {
+  "en": "{w}, the plan does not say on which side",
+  "el": "{w}, το σχέδιο δεν λέει σε ποια πλευρά"
+ },
+ "visits.obstacles": {
+  "en": "Obstacles",
+  "el": "Εμπόδια"
+ },
+ "visits.unmeasured": {
+  "en": "yes, the plan gives no clear width",
+  "el": "ναι, το σχέδιο δεν δίνει σαφές πλάτος"
+ },
+ "visits.free": {
+  "en": "none, by the plan",
+  "el": "κανένα, σύμφωνα με το σχέδιο"
+ },
+ "visits.state": {
+  "en": "Paving",
+  "el": "Πλακόστρωση"
+ },
+ "visits.excellent": {
+  "en": "excellent",
+  "el": "άριστη"
+ },
+ "visits.good": {
+  "en": "good",
+  "el": "καλή"
+ },
+ "visits.fair": {
+  "en": "fair",
+  "el": "μέτρια"
+ },
+ "visits.poor": {
+  "en": "poor",
+  "el": "κακή"
+ },
+ "visits.mixed": {
+  "en": "{a} to {b}",
+  "el": "{a} έως {b}"
+ },
+ "visits.trees": {
+  "en": "trees: {n}",
+  "el": "δέντρα: {n}"
+ },
+ "visits.poles": {
+  "en": "power or phone poles: {n}",
+  "el": "στύλοι ρεύματος ή τηλεφώνου: {n}"
+ },
+ "visits.counted_both": {
+  "en": "On both sides of the part together: {what}.",
+  "el": "Και στις δύο πλευρές του τμήματος μαζί: {what}."
+ },
+ "visits.counted_side": {
+  "en": "On this side of the whole part: {what}.",
+  "el": "Σε αυτή την πλευρά ολόκληρου του τμήματος: {what}."
+ },
+ "visits.whole": {
+  "en": "What is said of the part holds for all of it, so the narrowest obstacle can be outside this stretch.",
+  "el": "Όσα λέγονται για το τμήμα αφορούν ολόκληρο το τμήμα, άρα το στενότερο εμπόδιο μπορεί να είναι έξω από αυτό το κομμάτι."
+ },
+ "visits.clear": {
+  "en": "only the narrowest point of the whole part, above",
+  "el": "μόνο το στενότερο σημείο ολόκληρου του τμήματος, παραπάνω"
+ },
+ "visits.letter": {
+  "en": "The municipality’s accessibility plan describes this street after visits in December 2023 and January 2024. For {n} parts of it the plan gives the width left at the narrowest point beside obstacles. Of these:",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας του δήμου περιγράφει τον δρόμο μετά από αυτοψίες τον Δεκέμβριο του 2023 και τον Ιανουάριο του 2024. Για {n} τμήματά του δίνει το πλάτος που μένει στο στενότερο σημείο, δίπλα σε εμπόδια. Από αυτά:"
+ },
+ "visits.letter_one": {
+  "en": "The municipality’s accessibility plan describes this street after visits in December 2023 and January 2024. For one part of it the plan gives the width left at the narrowest point beside obstacles:",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας του δήμου περιγράφει τον δρόμο μετά από αυτοψίες τον Δεκέμβριο του 2023 και τον Ιανουάριο του 2024. Για ένα τμήμα του δίνει το πλάτος που μένει στο στενότερο σημείο, δίπλα σε εμπόδια:"
+ },
+ "visits.letter_plain": {
+  "en": "The municipality’s accessibility plan also describes this street after visits in December 2023 and January 2024.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας του δήμου περιγράφει και αυτόν τον δρόμο μετά από αυτοψίες τον Δεκέμβριο του 2023 και τον Ιανουάριο του 2024."
+ },
+ "visits.letter_none": {
+  "en": "nothing left at some point: {n}",
+  "el": "σε κάποιο σημείο δεν μένει τίποτα: {n}"
+ },
+ "visits.letter_little": {
+  "en": "less than the {w} m that a wheelchair needs: {n}",
+  "el": "μένει λιγότερο από τα {w} μ. που χρειάζεται ένα αμαξίδιο: {n}"
+ },
+ "visits.letter_enough": {
+  "en": "{w} m or more: {n}",
+  "el": "{w} μ. ή περισσότερο: {n}"
+ },
+ "visits.letter_worst": {
+  "en": "The {n} with the least room:",
+  "el": "Τα {n} με τον λιγότερο χώρο:"
+ },
+ "visits.letter_no_side": {
+  "en": "side not stated",
+  "el": "δεν αναφέρεται η πλευρά"
+ },
+ "visits.letter_counted": {
+  "en": "On the parts that it describes ({n}), the plan counts {what}.",
+  "el": "Στα τμήματα που περιγράφει ({n}), το σχέδιο μετρά {what}."
+ },
+ "visits.letter_and": {
+  "en": "{a} and {b}",
+  "el": "{a} και {b}"
+ },
+ "visits.letter_trees": {
+  "en": "{n} trees",
+  "el": "{n} δέντρα"
+ },
+ "visits.letter_poles": {
+  "en": "{n} power or phone poles",
+  "el": "{n} στύλους ρεύματος ή τηλεφώνου"
+ },
+ "visits.letter_poor": {
+  "en": "poor on {n} of them",
+  "el": "κακή σε {n} από αυτά"
+ },
+ "visits.letter_counted_one": {
+  "en": "On this part the plan counts {what}.",
+  "el": "Σε αυτό το τμήμα το σχέδιο μετρά {what}."
+ },
+ "visits.letter_paving": {
+  "en": "It calls the paving {paving}, at least in places.",
+  "el": "Χαρακτηρίζει την πλακόστρωση {paving}, τουλάχιστον κατά τόπους."
+ },
+ "visits.letter_fair": {
+  "en": "fair on {n}",
+  "el": "μέτρια σε {n}"
+ },
+ "visits.letter_poor_one": {
+  "en": "poor",
+  "el": "κακή"
+ },
+ "visits.letter_fair_one": {
+  "en": "fair",
+  "el": "μέτρια"
  }
 }
