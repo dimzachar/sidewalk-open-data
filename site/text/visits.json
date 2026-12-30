@@ -1,0 +1,22 @@
+{
+ "visits.title": {
+  "en": "Written in the accessibility plan of 2024, after visits in December 2023 and January 2024",
+  "el": "Γραμμένο στο σχέδιο αστικής προσβασιμότητας του 2024, μετά από αυτοψίες τον Δεκέμβριο του 2023 και τον Ιανουάριο του 2024"
+ },
+ "visits.neither": {
+  "en": "<b>Neither sidewalk reaches 1.50 m</b> in the accessibility plan of 2024, before counting any obstacle.",
+  "el": "<b>Κανένα πεζοδρόμιο δεν φτάνει το 1,50 μ.</b> στο σχέδιο αστικής προσβασιμότητας του 2024, πριν υπολογιστεί οποιοδήποτε εμπόδιο."
+ },
+ "visits.dated": {
+  "en": "visits of December 2023 and January 2024, PDF pages: {pages}",
+  "el": "αυτοψίες του Δεκεμβρίου 2023 και του Ιανουαρίου 2024, σελίδες PDF: {pages}"
+ },
+ "visits.drawn": {
+  "en": "Where the source is the sidewalk outlines, the widths were worked out from them, not measured on site.",
+  "el": "Όπου η πηγή είναι τα περιγράμματα των πεζοδρομίων, τα πλάτη υπολογίστηκαν από αυτά και δεν μετρήθηκαν επί τόπου."
+ },
+ "visits.range": {
+  "en": "Where the plan gives a narrowest and a widest width for a part of the street, the narrowest is used.",
+  "el": "Όπου το σχέδιο δίνει ένα μικρότερο και ένα μεγαλύτερο πλάτος για ένα τμήμα του δρόμου, χρησιμοποιείται το μικρότερο."
+ }
+}

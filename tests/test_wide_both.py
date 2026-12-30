@@ -14,7 +14,7 @@ def side(p, d):
     """The least width that the source is sure of on this side, or None when it is unknown."""
     c = p.get(f'survey_sidewalk_{d}_class_m')
     if c: return float(re.sub('[>≥]', '', c).split('-')[0]) if c[0] in '>≥0123456789' else 0
-    return next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
+    return next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'visit_sidewalk_{d}_min_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
 
 def least(p):
     if p.get('survey_sidewalk_narrower_m') is not None: return p['survey_sidewalk_narrower_m']

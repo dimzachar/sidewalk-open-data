@@ -19,7 +19,7 @@ def widest(town, p, side):
     if c: return (0, True) if c == 'none' else (float(c[1:]), c[0] == '≤') if c[0] in '<≤' else (99, True) if c[0] in '>≥' else (float(c.split('-')[1]), False)
     if p.get('survey_sidewalk_narrower_m') is not None: return p[f"survey_sidewalk_{'narrower' if side == 'left' else 'wider'}_m"], True      # which is on which side does not matter here
     low, high = p.get(f'survey_sidewalk_{side}_min_m'), p.get(f'survey_sidewalk_{side}_max_m')
-    w = next((w for w in (p.get(f'outline_sidewalk_{side}_width_m'), p.get(f'basemap_sidewalk_{side}_m'), low) if w is not None), None)
+    w = next((w for w in (p.get(f'outline_sidewalk_{side}_width_m'), p.get(f'basemap_sidewalk_{side}_m'), p.get(f'visit_sidewalk_{side}_min_m'), low) if w is not None), None)
     return None if w is None else (0.001 if w == 0 and high else w, True)
 
 def streets(town, part=None):

@@ -23,6 +23,7 @@ def side(p, s):
     study, low, high = p.get(f'existing_sidewalk_{s}_min_m'), p.get(f'survey_sidewalk_{s}_min_m'), p.get(f'survey_sidewalk_{s}_max_m')
     if study is not None: return '<1.0' if study == 0 and p[f'existing_sidewalk_{s}_max_m'] else in_class(study)
     if p.get(f'survey_sidewalk_{s}_class_m'): return p[f'survey_sidewalk_{s}_class_m']
+    if p.get(f'visit_sidewalk_{s}_min_m') is not None: return in_class(p[f'visit_sidewalk_{s}_min_m'])
     if low == 0 and high: return '<1.0'
     w = p.get(f'outline_sidewalk_{s}_width_m') or p.get(f'basemap_sidewalk_{s}_m') or low
     return None if w is None else in_class(w)

@@ -1,13 +1,14 @@
 # Chalandri
 
-`python scripts/build_chalandri.py <cache_dir> data` makes one record per street stretch from two sources of the municipality. Each side of a street has a width from one of them, never from both.
+`python scripts/build_chalandri.py <cache_dir> data` makes one record per street stretch from three sources of the municipality. Each side of a street has a width from one of them, never from two.
 
 | Columns | Source | Where |
 |---|---|---|
 | `survey_sidewalk_*_class_m`, `survey_pedestrian_street` | A map of width classes in the [accessibility plan](https://www.chalandri.gr/category18/103309/), volume P1, PDF page 111, picture 6-2. The plan took it from the mobility plan of 2018 | The whole municipality |
+| `visit_sidewalk_*_min_m`, `visit_sidewalk_*_max_m`, `visit_page_*`, `visit_date` | The text of the same volume, PDF pages 244 to 293, from visits in December 2023 and January 2024 (page 17) | 32 streets or parts of them, 13.8 km |
 | `outline_sidewalk_*_width_m`, `outline_sidewalk_*_widest_m` | The layer `sw_walkability` ("Βαδισιμότητα") on the municipality's map server, services.chalandri.gr | 53 city blocks of Kato Chalandri |
 
-Where a side has an outline, the plan's class is left out: metres measured on an outline say more than a class read from a small picture.
+Where a side has an outline, the plan's class and visit are left out: metres measured there say more than a class read from a small picture, and more than one width for a part of several blocks. Where a side has a visit, the class is left out: the visit is newer and says more. Of the 9.0 km of sides that had both, the class fitted the visit on 8.3 km, and none of the others was on the other side of 1.5 m.
 
 ## The map of the plan
 
@@ -24,11 +25,23 @@ Where a side has an outline, the plan's class is left out: metres measured on an
 
 - Where two classes were read, the class of the *other* side fits the visits almost as often (78%), so the picture does not show which side is which. Beside the picture the same is seen: 25is Martiou is blue on both sides and had only one, and Konstantinou Palaiologou had its wide side as missing. These sides are unknown now, and their streets stay in the data as unread.
 - Every block that was left, 830, was then looked at beside the picture. 69 were taken out (6.8 km), listed as `UNCLEAR` in the script: mostly yellow or green lines that are two colours run together, and streets that had the colour of the avenue next to them. The other 761 have the colour that the data says, and 96% of their length fits the visits, 88% the outlines.
-- 27% of the length of the street sides has a width, the blocks with outlines included. The rest is unknown.
+- 30% of the length of the street sides has a width, with the visits and the blocks with outlines. Without the visits it was 27%. The rest is unknown.
 - The middle of a divided road is no sidewalk, so "none" there is left out.
 - **Against the outlines of Kato Chalandri**, on 161 sides that both cover, the median width of the outlines is 1.03 m where the map says `<1.0` (4 sides), 1.27 m at `1.0-1.5`, 2.03 m at `1.5-2.0` and 2.39 m at `>2.5` (11 sides).
 - **The share of narrow and missing sidewalks is not that of the whole town.** Streets with a wide and a narrow side are left out, and the thin red lines of missing sidewalks are read less often. The plan prints an average of 1.14 m for the sidewalks of the municipality, with missing ones as zero, which is lower than the classes read here. So the true share is more likely higher.
-- The visits also give the width left at obstacles and the state of about 90 stretches. They are not in the dataset yet.
+- The figures of the two tables above were counted before the visits took the place of the classes.
+
+## The visits
+
+`data/visits/chalandri.csv` holds the widths of the text, one row for each part of a street, with its page, its cross streets in the names of OpenStreetMap, and the side as the plan names it. `scripts/plan_visits.py` finds the stretches: the shortest way along the street from one cross street to the other. The plan's side (north, south, east, west) is judged by the direction of the whole part, so a bend does not turn it.
+
+- A width without a side ("the sidewalk is 1.50 m wide", or "on both sides of the axis") counts for both sides. A range counts for each block of its part: each lies somewhere in it. The map colours it by the narrowest.
+- **Left out, because the text does not say which block or side is narrow**: a range that runs across two colours of the map, such as 1.20 to 2.60 m. That is the case on Sarantaporou up to Geraniou, Danaidon up to Chalkia, Charavgis up to Ismenis, Thiseos from Pentelis to Ivis, Sofokli Venizelou from Karaoli kai Dimitriou, Rodopis from Chelmou, Metamorfoseos from Parnassou, Mikras Asias from Kastelorizou (but not its block at 3.50 m) and Epikourou. So are Papanikoli on its north side, Polydrosou, Sofokli Venizelou between Sokratous and Karaoli kai Dimitriou, where the text gives a second width only "at the start", and Antoni Tritsi between Gennimata and 28is Oktovriou, a divided road there.
+- The middle of a divided road has no sidewalk, so it gets no width.
+- "About 1.5 m" on Iroon Polytechneiou is kept as 1.5 m. On its north side from Mykonou to Ethnikis Antistaseos most of it is not paved, and the text calls it impassable.
+- The 6 and 7 m on Ethnikis Antistaseos are the plan's own figures.
+- The text also gives the width left at obstacles, mostly 0.5 m, and the state of the paving. They are not in the dataset yet.
+- With the visits, 29% of the sides with a width are under 1.5 m or missing. Without them it was 30%.
 
 ## The outlines of Kato Chalandri
 

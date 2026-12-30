@@ -20,7 +20,7 @@ def side(p, d, need):
         if c[0] in '<≤': return 'narrow' if ends[0] <= need else None
         if ends[0] >= need: return 'fits'
         return 'narrow' if c[0] not in '>≥' and ends[1] <= need else None
-    w = next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
+    w = next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'visit_sidewalk_{d}_min_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
     return None if w is None else 'fits' if w >= need else 'narrow'
 
 def judge(p, need):

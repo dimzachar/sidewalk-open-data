@@ -17,7 +17,7 @@ def side(p, d):
     elif c:
         n = [float(x) for x in re.findall(r'[\d.]+', c)]; w = (0, n[0]) if c[0] in '<≤' else (n[0], 99) if c[0] in '>≥' else tuple(n)
     else:
-        m = next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
+        m = next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'visit_sidewalk_{d}_min_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
         if m is None: return None
         w = (m, m)
     o = p.get(f'survey_at_obstacles_{d}_m')
@@ -26,7 +26,7 @@ def side(p, d):
 def gone(p, d):
     """No sidewalk. The widest point decides: one of 0 to 1.5 m is missing only in places."""
     if p.get(f'survey_sidewalk_{d}_class_m'): return p[f'survey_sidewalk_{d}_class_m'] == 'none'
-    return not any(p.get(k) for k in (f'survey_sidewalk_{d}_max_m', f'survey_sidewalk_{d}_min_m', f'outline_sidewalk_{d}_width_m', f'basemap_sidewalk_{d}_m'))
+    return not any(p.get(k) for k in (f'survey_sidewalk_{d}_max_m', f'survey_sidewalk_{d}_min_m', f'visit_sidewalk_{d}_max_m', f'outline_sidewalk_{d}_width_m', f'basemap_sidewalk_{d}_m'))
 
 def verdict(p):
     if p.get('survey_sidewalk_narrower_m') is not None: s = [(p[k], p[k]) for k in ('survey_sidewalk_narrower_m', 'survey_sidewalk_wider_m')]

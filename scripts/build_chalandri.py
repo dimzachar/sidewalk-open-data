@@ -1,4 +1,4 @@
-"""Build the Chalandri dataset: the sidewalk of each side of the street, from two sources of the municipality.
+"""Build the Chalandri dataset: the sidewalk of each side of the street, from three sources of the municipality.
 
 Usage : python scripts/build_chalandri.py <cache_dir> <data_dir>     (writes chalandri.geojson and chalandri.csv, about 30 minutes)
 Downloads into <cache_dir> if missing: the street lines (OpenStreetMap), the sidewalk outlines (layer sw_walkability, "Βαδισιμότητα", of the
@@ -12,7 +12,10 @@ outline_sidewalk_*_widest_m the layer's own figure (a2_width_m), the largest whe
 survey_sidewalk_*_class_m   for every other side: the class on the map of the mobility plan of 2018, printed in the accessibility plan of 2024 (picture 6-2).
                             The map is a picture, so read_pairs.py draws each street in every pair of classes and keeps the nearest. Blank where that is not clear,
                             and wherever the two sides differ or only one could be read: at 6.5 m a pixel the picture does not show which side has which class.
+                            Blank too where the plan's visits say otherwise, or give the width themselves.
                             The middle of a divided road has no sidewalk to miss, so "none" there is left out.
+visit_sidewalk_*_min_m/max_m what the text of the same plan says from visits (PDF pages 244 to 293), the narrowest and widest width of the part of the street that it describes, with the
+                            page. data/visits/chalandri.csv has the parts, plan_visits.py finds their stretches. A side with an outline keeps the outline, which is measured there.
 """
 import os, pickle, statistics as st, subprocess, sys, xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
@@ -21,7 +24,7 @@ from shapely import maximum_inscribed_circle
 from shapely.geometry import LineString, shape
 from shapely.ops import polygonize, unary_union
 from shapely.strtree import STRtree
-import build_picture_towns, map_layer as ml, read_pairs, read_sides
+import build_picture_towns, map_layer as ml, plan_visits, read_pairs, read_sides
 from find_work import divided
 
 SERVER, LAYER, BOX = 'https://services.chalandri.gr/geoserver/ows', 'Dimos_Chalandriou:sw_walkability', (23.768, 37.985, 23.868, 38.062)
@@ -29,6 +32,8 @@ PLAN, PAGE, WIDTH, SURVEYED = 'https://www.chalandri.gr/wp-content/uploads/2024/
 BORDER = 'https://api.openstreetmap.org/api/0.6/relation/1391619/full'
 START = [[6.5, 0], [0, 6.5], [480032.3, 4211008.03]]       # found by trying every position at many scales; align() corrects it
 WALKERS = 'pedestrian street'
+VISITED = '2023-12/2024-01'                                # PDF page 17 of the plan
+STOPS_SHORT = {'Ιθάκης': 70}                               # the last piece of the plan's Ithakis has another name in OpenStreetMap
 # the colours as the picture shows them, worked out from streets with the same class on both sides, and how wide a line is, in quarters of a pixel
 PAINT = {'none': (222, 8, 17), '<1.0': (245, 92, 0), '1.0-1.5': (246, 246, 12), '1.5-2.0': (40, 243, 0), '2.0-2.5': (0, 108, 32), '>2.5': (0, 14, 200), WALKERS: (255, 15, 195)}
 WIDE = {**dict.fromkeys(PAINT, 4), 'none': 3, '<1.0': 5, WALKERS: 14}
@@ -84,6 +89,9 @@ def main(cache, data):
     build_picture_towns.streets(cache, BOX); cut = ml.osm_streets(cache, BOX); lines = [c[4] for c in cut]; network = STRtree(lines); features, met = [], set()
     read, named = plan(cache, cut), defaultdict(list)
     for c in cut: named[c[1].get('name')].append(c)
+    streets = defaultdict(dict)
+    for me in read: streets[cut[me][1].get('name')][me] = LineString([q[:2] for q in cut[me][4].coords])
+    visits = plan_visits.widths(plan_visits.rows(f'{data}/visits/chalandri.csv'), streets, STOPS_SHORT)
     around = unary_union(walks).convex_hull.buffer(60)
     for me, (way, tags, date, k, line) in enumerate(cut):
         kind = tags['highway'].removesuffix('_link'); near = around.intersects(line)
@@ -99,6 +107,10 @@ def main(cache, data):
         middle = lambda s: divided([ml.to_degrees(*p[:2]) for p in line.coords], 'left' if s == 1 else 'right', others)
         for s in classes:
             if usual[s] or on_foot or classes[s] == WALKERS or classes[s] == 'none' and middle(s): classes[s] = None
+        seen = {s: None if usual[s] or on_foot or middle(s) else visits.get((me, d)) for s, d in ((1, 'left'), (-1, 'right'))}
+        for s in classes:
+            if seen[s]: classes[s] = None                  # the visits are newer, and say more than the picture
+        if walkers and any(seen.values()): walkers = False
         known, survey = any(usual.values()), walkers or any(classes.values())
         features.append(ml.feature(dict(
             id=f'chal-{way}-{k}', settlement='chalandri', osm_way=way, street_name=tags.get('name'), road_class=kind, length_m=round(line.length, 1),
@@ -106,7 +118,9 @@ def main(cache, data):
             outline_sidewalk_left_width_m=usual[1], outline_sidewalk_right_width_m=usual[-1],
             outline_sidewalk_left_widest_m=most[1], outline_sidewalk_right_widest_m=most[-1],
             survey_date=SURVEYED if survey else None, survey_sidewalk_left_class_m=classes[1], survey_sidewalk_right_class_m=classes[-1], survey_pedestrian_street=True if walkers else None,
-            clear_passage_m=None, osm_last_edit=date, best_evidence='outline' if known else 'survey' if survey else 'unknown', confidence='medium' if known or survey else None), line))
+            visit_date=VISITED if any(seen.values()) else None,
+            **{f'visit_{k}': v for s, d in ((1, 'left'), (-1, 'right')) for k, v in zip((f'sidewalk_{d}_min_m', f'sidewalk_{d}_max_m', f'page_{d}'), seen[s] or (None, None, None))},
+            clear_passage_m=None, osm_last_edit=date, best_evidence='outline' if known else 'survey' if survey or any(seen.values()) else 'unknown', confidence='medium' if known or survey or any(seen.values()) else None), line))
     ml.write(data, 'chalandri', features)
     rows = [f['properties'] for f in features]; km = lambda test: round(sum(p['length_m'] for p in rows if test(p)) / 1000, 2)
     L, R = 'outline_sidewalk_left_width_m', 'outline_sidewalk_right_width_m'
@@ -114,7 +128,7 @@ def main(cache, data):
     print(len(rows), 'stretches,', km(lambda p: 1), 'km; outlines on both sides', km(lambda p: p[L] and p[R]), 'km, on one', km(lambda p: bool(p[L]) != bool(p[R])), 'km')
     sides = Counter()
     for p in rows:
-        for d in ('left', 'right'): sides[p[f'survey_sidewalk_{d}_class_m'] or ('measured on outlines' if p[f'outline_sidewalk_{d}_width_m'] else 'pedestrian' if p['survey_pedestrian_street'] else None)] += p['length_m'] / 1000
+        for d in ('left', 'right'): sides[p[f'survey_sidewalk_{d}_class_m'] or ('visited' if p[f'visit_sidewalk_{d}_min_m'] is not None else 'measured on outlines' if p[f'outline_sidewalk_{d}_width_m'] else 'pedestrian' if p['survey_pedestrian_street'] else None)] += p['length_m'] / 1000
     print('km of street sides:', {k: round(v, 1) for k, v in sides.items()})
 
 if __name__ == '__main__': main(*sys.argv[1:3])
