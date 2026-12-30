@@ -58,3 +58,16 @@ def test_a_street_well_inside_its_town_says_nothing_of_a_boundary(visit):
     away = {i for x in NEXT['towns']['chalandri'].values() for l in x.values() for i in l}; p = next(p for i, p in rows('chalandri').items() if i not in away and p['street_name'])
     page = opened(visit, 'chalandri', p)
     assert page.locator('#lies').count() == 0 and not page.problems
+
+def test_a_street_of_the_next_municipality_counts_in_no_figure_or_list_of_the_town(visit):
+    import build_compare
+    out = {i for l in NEXT['towns']['rafina']['in'].values() for i in l}; own = rows('rafina')
+    m = build_compare.measure(town_files.inside(ROOT / 'data', json.loads((ROOT / '_site/data/v1/towns/rafina.json').read_text(encoding='utf8'))['stretches']))
+    roads = [p for i, p in own.items() if i not in out and not any(p.get(k) for k in ('survey_pedestrian_street', 'survey_steps')) and p.get('road_class') not in ('pedestrian', 'steps')]
+    every = 2 * sum(p['length_m'] for p in roads); read = sum(p['length_m'] * sum(bool(p[f'survey_sidewalk_{s}_class_m']) for s in ('left', 'right')) for p in roads); told = f'{read / 1000:.1f} of {every / 1000:.1f} km'
+    assert abs(m['read'] - read) < 1 and told in (ROOT / '_site/compare.html').read_text(encoding='utf8')
+    kept = {s['id'] for s in json.loads((ROOT / '_site/data/v1/towns/rafina.json').read_text(encoding='utf8'))['stretches']}; assert out <= kept      # they stay in the dataset, with their ids
+    page = visit(town='rafina'); page.wait_for_selector('#keys .k')
+    page.wait_for_function("document.getElementById('sum-text').textContent"); text = page.locator('#sum-text').text_content()
+    assert f'{read / 1000:.1f} km of {every / 1000:.1f} km' in text, text
+    assert not page.problems

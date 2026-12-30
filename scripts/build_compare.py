@@ -76,7 +76,7 @@ def load(data, out):
     with open(f'{base}/index.json', encoding='utf8') as f: index = json.load(f)
     towns = {}
     for n, t in files.items():
-        m = measure(again.read(f'{base}/towns/{n}.json')['stretches'])
+        m = measure(town_files.inside(data, again.read(f'{base}/towns/{n}.json')['stretches']))
         c = t.get('compare', {})
         towns[n] = {'m': m, 'area': c.get('area', 'whole' if t['described']['in'] == 'whole' else 'part'), 'own': c.get('why'), 'note': c.get('note'), 'finding': t.get('finding'), 'year': t['map'].get('surveyed'),
                     'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'], 'sources': [index['sources'][s] for s in sorted(m['sources'])]}

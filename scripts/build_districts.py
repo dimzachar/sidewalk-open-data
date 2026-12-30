@@ -32,7 +32,7 @@ def by_side(rows):
 def share(m): return 100 * m['narrow'] / m['read']
 
 def load(data):
-    return [x['properties'] for x in again.read(f'{data}/athens.geojson')['features']]
+    return [x['properties'] for x in town_files.inside(data, again.read(f'{data}/athens.geojson')['features'])]
 
 def build(data, page, out):
     texts, rows = town_files.texts(data, page), load(data); districts = {d: measure(p for p in rows if p['district'] == d) for d in sorted({p['district'] for p in rows})}
