@@ -78,6 +78,8 @@ const Priority = (() => {
   }
   const PLAIN = { school: 'School or kindergarten', health: 'Health service', bus_stop: 'Bus stop' }; // for a place without a name
 
+  const day = (iso) => new Date(iso).toLocaleDateString(document.documentElement.lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
   // The paragraphs under the list. Agios Nikolaos and Elounda have their own.
   function notes(info, classes, { T, num, nice, part }) {
     const said = [T('fix.points', { list: [3, 2, 1].flatMap((n) => classes.filter((c) => level(c) === n).map((c) => `${nice(c)}: ${n}`)).join(', ') })];
@@ -87,7 +89,7 @@ const Priority = (() => {
     if (classes.includes('<1.5')) said.push(T('fix.least', { w: nice('<1.5') }));
     if (part) said.push(T('fix.part'));
     if (!info.main) said.push(T('fix.no_main'));
-    const c = info.count, places = info.read_on ? T('fix.places', { school: c.school, health: c.health, bus_stop: c.bus_stop, date: info.read_on }) : T('fix.no_places');
+    const c = info.count, places = info.read_on ? T('fix.places', { school: c.school, health: c.health, bus_stop: c.bus_stop, date: day(info.read_on) }) : T('fix.no_places');
     return `${info.thin ? `<div class="un">${T('fix.thin', { n: c.school, km: num(info.km, 0) })}</div>` : ''}<p class="s">${places}</p><p class="s">${said.join(' ')} ${T('fix.rules')}</p>`;
   }
   return { prepare, notes, keys, level, need };

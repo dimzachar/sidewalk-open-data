@@ -9,6 +9,7 @@ const NearRamps = (() => {
     bus_stop: { lead: 'near-ramps.stops_lead', unnamed: 'near-ramps.stops_unnamed', source: 'near-ramps.stops_source', method: 'near-ramps.stops_method', rated: 'near-ramps.rated_stops_lead', rated_method: 'near-ramps.rated_stops_method', page: 'near-ramps.stops_page' },
   };
   let pane;
+  const day = iso => new Date(iso).toLocaleDateString(document.documentElement.lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   /** write(id, part) opens the card of a stretch, also of another district, with its letter to the municipality. */
   function panel({ map, T, esc, spell, voiced, get, write }) {
@@ -59,12 +60,12 @@ const NearRamps = (() => {
         };
         if (['rated', 'unmarked'].some((s) => c[s])) {
           box.innerHTML = `<p>${T(said.rated, { n: c.rated || 0, any: sum(c, ['rated', 'ramp']), all: sum(c, ['rated', 'ramp', 'unmarked']), none: c.unmarked || 0 })}</p>${rows.map(row).join('')}`
-            + `<p class="s" style="margin-top:12px">${T('near-ramps.rated_unknown')}</p><p class="s">${T(said.rated_method, { date: d.read_on })}</p>`;
+            + `<p class="s" style="margin-top:12px">${T('near-ramps.rated_unknown')}</p><p class="s">${T(said.rated_method, { date: day(d.read_on) })}</p>`;
           return buttons();
         }
         box.innerHTML = `<p>${T(said.lead, { part, n: sum(c, bare), all: sum(c, every), town: total(bare), of: total(every) })}</p>`
           + Object.keys(STATES).map((s) => { const v = rows.filter((o) => o.state === s); return v.length ? `<h3 style="font-size:17px;margin:18px 0 0">${T(STATES[s])} (${v.length})</h3>${v.map((o) => row(o, rows.indexOf(o))).join('')}` : ''; }).join('')
-          + `<p class="s" style="margin-top:12px">${T('near-ramps.level')} ${T('near-ramps.unknown')}</p><p class="s">${T(said.method, { date: d.read_on })}</p>`;
+          + `<p class="s" style="margin-top:12px">${T('near-ramps.level')} ${T('near-ramps.unknown')}</p><p class="s">${T(said.method, { date: day(d.read_on) })}</p>`;
         buttons();
       }
       return {
