@@ -40,6 +40,7 @@
  "open.value.finding.kiosks": {"en": "A kiosk or more.", "el": "Ένα ή περισσότερα περίπτερα."},
  "open.value.finding.cafe_tables": {"en": "Tables and chairs of cafés or restaurants.", "el": "Τραπεζοκαθίσματα."},
  "open.value.finding.benches": {"en": "Benches.", "el": "Παγκάκια."},
+ "open.value.finding.street_furniture": {"en": "Street furniture that gets in the way. The source does not say what it is or where.", "el": "Αστικός εξοπλισμός που εμποδίζει. Η πηγή δεν λέει τι είναι ούτε πού βρίσκεται."},
  "open.value.finding.obstacle": {"en": "An obstacle. The source does not say what it is.", "el": "Ένα εμπόδιο. Η πηγή δεν λέει τι είναι."},
  "open.value.finding.steps": {"en": "Steps.", "el": "Σκαλοπάτια."},
  "open.value.finding.raised_edge": {"en": "A raised edge.", "el": "Αναβαθμός."},

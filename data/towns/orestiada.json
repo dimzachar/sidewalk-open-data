@@ -29,7 +29,7 @@
   "walk_classes": "to_165",
   "surveyed": "undated",
   "state": "surveyed",
-  "found": {"sidewalks": 160, "poor": 46, "no_ramps": 67, "ramps_off": 70, "wide": 144, "no_path": 111},
+  "found": {"sidewalks": 160, "poor": 46, "no_ramps": 67, "ramps_off": 70, "wide": 144, "no_path": 111, "furniture": 43},
   "tools": ["routes"],
   "about": "orestiada",
   "source": "orestiada",
@@ -49,8 +49,8 @@
    "el": "Τα πλάτη προέρχονται από την επιτόπια αποτύπωση για το Σχέδιο Αστικής Προσβασιμότητας (ΣΑΠ) του δήμου, του 2023. Καλύπτει τις διαδρομές που προτείνει το σχέδιο και όχι όλη την πόλη, και κυρίως τη μία πλευρά κάθε δρόμου. Οι υπόλοιποι δρόμοι είναι πιθανό να έχουν στενότερα πεζοδρόμια."
   },
   "from.orestiada": {
-   "en": "<b><a href=\"https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf\">Accessibility plan, Municipality of Orestiada</a>, August 2023, by Lever Development Consultants.</b> The last page links to <a href=\"https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I\">the map of the survey</a>, which has one line for each sidewalk, with its width class, the state of its paving, its ramps and its guide path for blind people. No reuse terms are stated, so the source is credited and only these four are used.",
-   "el": "<b><a href=\"https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf\">ΣΑΠ Δήμου Ορεστιάδας</a>, Αύγουστος 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε.</b> Η τελευταία σελίδα οδηγεί στον <a href=\"https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I\">χάρτη της αποτύπωσης</a>, που έχει μία γραμμή για κάθε πεζοδρόμιο, με την κατηγορία πλάτους του, την κατάσταση του δαπέδου, τις ράμπες και την όδευση τυφλών. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο αυτά τα τέσσερα."
+   "en": "<b><a href=\"https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf\">Accessibility plan, Municipality of Orestiada</a>, August 2023, by Lever Development Consultants.</b> The last page links to <a href=\"https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I\">the map of the survey</a>, which has one line for each sidewalk, with its width class, the state of its paving, its ramps, its guide path for blind people and whether street furniture gets in the way. No reuse terms are stated, so the source is credited and only these five are used.",
+   "el": "<b><a href=\"https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf\">ΣΑΠ Δήμου Ορεστιάδας</a>, Αύγουστος 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε.</b> Η τελευταία σελίδα οδηγεί στον <a href=\"https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I\">χάρτη της αποτύπωσης</a>, που έχει μία γραμμή για κάθε πεζοδρόμιο, με την κατηγορία πλάτους του, την κατάσταση του δαπέδου, τις ράμπες, την όδευση τυφλών και αν εμποδίζει ο αστικός εξοπλισμός. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο αυτά τα πέντε."
   },
   "read.orestiada_part": {
    "en": "<b>Only the plan’s routes were surveyed</b>, about 11 km of sidewalks. A sidewalk without a class here is unknown, not missing.",
@@ -69,8 +69,8 @@
    "el": "<b>Άγνωστα για την Ορεστιάδα σε αυτόν τον χάρτη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και η θέση κάθε ράμπας."
   },
   "take.credits.orestiada": {
-   "en": "Widths, paving, ramps and guide paths: Municipality of Orestiada, accessibility plan, 2023, by Lever Development Consultants, joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη, δάπεδο, ράμπες και οδεύσεις τυφλών: Δήμος Ορεστιάδας, ΣΑΠ, 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε., ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths, paving, ramps, guide paths and street furniture: Municipality of Orestiada, accessibility plan, 2023, by Lever Development Consultants, joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη, δάπεδο, ράμπες, οδεύσεις τυφλών και αστικός εξοπλισμός: Δήμος Ορεστιάδας, ΣΑΠ, 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε., ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
@@ -106,12 +106,12 @@
    "commercial_use": "not stated",
    "changes_allowed": "not stated",
    "terms": {
-    "en": "The map, the plan and the site state no reuse terms. Only the width classes, the state of the paving, the ramps and the guide paths are used, with credit.",
-    "el": "Ο χάρτης, το σχέδιο και ο ιστότοπος δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, η κατάσταση του δαπέδου, οι ράμπες και οι οδεύσεις τυφλών, με αναφορά της πηγής."
+    "en": "The map, the plan and the site state no reuse terms. Only the width classes, the state of the paving, the ramps, the guide paths and whether street furniture gets in the way are used, with credit.",
+    "el": "Ο χάρτης, το σχέδιο και ο ιστότοπος δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, η κατάσταση του δαπέδου, οι ράμπες, οι οδεύσεις τυφλών και το αν εμποδίζει ο αστικός εξοπλισμός, με αναφορά της πηγής."
    },
    "credit": {
-    "en": "Widths, paving, ramps and guide paths: Municipality of Orestiada, accessibility plan, 2023, by Lever Development Consultants. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη, δάπεδο, ράμπες και οδεύσεις τυφλών: Δήμος Ορεστιάδας, ΣΑΠ, 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths, paving, ramps, guide paths and street furniture: Municipality of Orestiada, accessibility plan, 2023, by Lever Development Consultants. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη, δάπεδο, ράμπες, οδεύσεις τυφλών και αστικός εξοπλισμός: Δήμος Ορεστιάδας, ΣΑΠ, 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": [
     "lines",
@@ -122,6 +122,7 @@
     "survey": "orestiada-survey"
    },
    "marks": {
+    "in_the_way": "orestiada-marks",
     "condition": "orestiada-marks",
     "guide_path": "orestiada-marks",
     "ramps": "orestiada-marks"
@@ -136,13 +137,13 @@
     }
    },
    "orestiada-marks": {
-    "title": "Accessibility plan of the Municipality of Orestiada, map of the site survey: paving, ramps and guide paths",
-    "title_el": "ΣΑΠ Δήμου Ορεστιάδας, χάρτης της επιτόπιας αποτύπωσης: δάπεδο, ράμπες και οδεύσεις τυφλών",
+    "title": "Accessibility plan of the Municipality of Orestiada, map of the site survey: paving, ramps, guide paths and street furniture",
+    "title_el": "ΣΑΠ Δήμου Ορεστιάδας, χάρτης της επιτόπιας αποτύπωσης: δάπεδο, ράμπες, οδεύσεις τυφλών και αστικός εξοπλισμός",
     "url": "https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I",
     "published": "2023-08",
     "method": {
-     "en": "One word for each surveyed sidewalk between two cross streets, repeated by every stretch along it: 160 sidewalks in all. The paving is rated good, fair or poor. Ramps are none, with deviations from the specifications, there, or to the specifications. For the guide path the map says yes or no. Where along the sidewalk is not recorded, nor how the paving was judged. The day of the survey is not stated.",
-     "el": "Μία λέξη για κάθε πεζοδρόμιο που αποτυπώθηκε, ανάμεσα σε δύο κάθετους δρόμους, που επαναλαμβάνεται σε κάθε τμήμα κατά μήκος του: 160 πεζοδρόμια συνολικά. Το δάπεδο χαρακτηρίζεται καλό, μέτριο ή κακό. Οι ράμπες λείπουν, έχουν αποκλίσεις από τις προδιαγραφές, υπάρχουν ή είναι σύμφωνες με αυτές. Για την όδευση τυφλών ο χάρτης λέει ναι ή όχι. Δεν καταγράφεται σε ποιο σημείο του πεζοδρομίου, ούτε πώς κρίθηκε το δάπεδο. Η ημέρα της αποτύπωσης δεν αναφέρεται."
+     "en": "One word for each surveyed sidewalk between two cross streets, repeated by every stretch along it: 160 sidewalks in all. The paving is rated good, fair or poor. Ramps are none, with deviations from the specifications, there, or to the specifications. For the guide path the map says yes or no. Street furniture is given only where the map says that it gets in the way, not what it is. A sidewalk without that word can still have something in the way. Where along the sidewalk is not recorded, nor how the paving was judged. The day of the survey is not stated.",
+     "el": "Μία λέξη για κάθε πεζοδρόμιο που αποτυπώθηκε, ανάμεσα σε δύο κάθετους δρόμους, που επαναλαμβάνεται σε κάθε τμήμα κατά μήκος του: 160 πεζοδρόμια συνολικά. Το δάπεδο χαρακτηρίζεται καλό, μέτριο ή κακό. Οι ράμπες λείπουν, έχουν αποκλίσεις από τις προδιαγραφές, υπάρχουν ή είναι σύμφωνες με αυτές. Για την όδευση τυφλών ο χάρτης λέει ναι ή όχι. Ο αστικός εξοπλισμός δίνεται μόνο όπου ο χάρτης λέει ότι εμποδίζει, όχι τι είναι. Ένα πεζοδρόμιο χωρίς αυτή τη λέξη μπορεί και πάλι να έχει εμπόδια. Δεν καταγράφεται σε ποιο σημείο του πεζοδρομίου, ούτε πώς κρίθηκε το δάπεδο. Η ημέρα της αποτύπωσης δεν αναφέρεται."
     }
    }
   }

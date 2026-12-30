@@ -31,7 +31,7 @@ def in_the_way(p, d, need):
     if p.get('visit_date'):                        # Chalandri: the text says it of a side, or of both together
         other = 'right' if d == 'left' else 'left'; at = other if p[f'visit_obstacles_{d}'] is None and p[f'visit_obstacles_{other}'] == 'part' else d
         left = p[f'visit_at_obstacles_{at}_m']; return p[f'visit_obstacles_{at}'] == 'unmeasured' or left is not None and left < need
-    return p.get(f'survey_sidewalk_{d}_obstacles') in ('many', 'some', 'under_1.5', 'up_to_4', 'over_7') or p.get(f'survey_obstacles_{d}') not in (None, 'none') or bool(p.get(f'survey_marks_{d}')) or p.get(f'survey_sidewalk_{d}_condition') == 'good_obstacles'
+    return p.get(f'survey_sidewalk_{d}_obstacles') in ('many', 'some', 'under_1.5', 'up_to_4', 'over_7', 'furniture') or p.get(f'survey_obstacles_{d}') not in (None, 'none') or bool(p.get(f'survey_marks_{d}')) or p.get(f'survey_sidewalk_{d}_condition') == 'good_obstacles'
 
 def judge(p, need):
     if p.get('survey_sidewalk_narrower_m') is not None:      # nobody says which is on which side
@@ -54,7 +54,7 @@ def opened(page, town):
 def shown(box): return {k: float(re.search(r'[\d.,]+', box.locator(f'[data-found={k}] b').last.inner_text())[0].replace(',', '')) for k in ('fits', 'hindered', 'narrow', 'unknown') if box.locator(f'[data-found={k}]').count()}
 
 # Athens' classes split at 1 and 2 m; at 1.5 m only; at 0.85 and 1.5; metres; outlines; metres without a side
-@pytest.mark.parametrize('town', ['athens-1', 'rafina', 'ilioupoli', 'lykovrysi-pefki', 'chania', 'chalandri', 'larissa', 'thessaloniki', 'kos', 'florina', 'piraeus', 'irakleio'])
+@pytest.mark.parametrize('town', ['athens-1', 'rafina', 'ilioupoli', 'lykovrysi-pefki', 'chania', 'chalandri', 'larissa', 'thessaloniki', 'kos', 'florina', 'piraeus', 'irakleio', 'orestiada'])
 def test_the_page_says_what_the_data_gives(visit, town):
     page = visit(); box = opened(page, town); some = rows(town.split('-1')[0])
     if town == 'athens-1': some = [p for p in some if p['district'] == '1']
@@ -67,7 +67,7 @@ def test_the_page_says_what_the_data_gives(visit, town):
     assert not page.problems
 
 MARKS = {'athens': {'survey_obstacles_left': 'poles;damage'}, 'chania': {'survey_marks_left': 'obstacle:12'}, 'rafina': {'survey_sidewalk_left_obstacles': 'some'}, 'kos': {'survey_sidewalk_left_obstacles': 'under_1.5'},
-         'florina': {'survey_sidewalk_left_obstacles': 'up_to_4'}, 'irakleio': {'survey_sidewalk_left_condition': 'good_obstacles'}, 'piraeus': {'survey_at_obstacles_left_m': .8}, 'chalandri': {'visit_date': '2024', 'visit_obstacles_left': 'side', 'visit_at_obstacles_left_m': .8}}
+         'florina': {'survey_sidewalk_left_obstacles': 'up_to_4'}, 'orestiada': {'survey_sidewalk_left_obstacles': 'furniture'}, 'irakleio': {'survey_sidewalk_left_condition': 'good_obstacles'}, 'piraeus': {'survey_at_obstacles_left_m': .8}, 'chalandri': {'visit_date': '2024', 'visit_obstacles_left': 'side', 'visit_at_obstacles_left_m': .8}}
 
 def test_what_a_source_marks_counts_alike_in_every_town(visit):
     """The same street with the mark of each source: never "wide enough", while a wide side opposite without a mark is enough. The page and the count here agree."""

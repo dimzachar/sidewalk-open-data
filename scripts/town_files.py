@@ -286,6 +286,7 @@ def split(data, page_dir):
         if 'visits' in t['map']: keys |= {k for k in T if re.fullmatch(r'visits\.\w+|fit\.(squeezed\w*|wide\w*|note_part)', k)}      # what a plan's text says after visits, on the cards of this town only
         if t['map'].get('state') == 'obstacles': keys |= {k for k in T if k.startswith('state.obstacles_')}      # the same for a plan's map of obstacles
         if t['map'].get('state') == 'quality': keys |= {k for k in T if k.startswith('state.quality_')}      # and for its map of the condition
+        if t['map'].get('state') == 'surveyed': keys.add('state.obstacles_furniture')      # and for the one word of the survey of Orestiada
         if {'state', 'visits'} & set(t['map']) or 'obstacles' in t['map']['views'] or any(k.startswith('way.') for k in F[town]['text']): keys |= {k for k in T if re.fullmatch(r'fit\.(squeezed\w*|wide|note_part|note_marked)', k)}      # a source marks what is in the way on a sidewalk (inWay in site/fit.js)
         own[town] = {'about': about, 'html': html, 'text': {k: T[k] for k in sorted(keys - set(shared))}}
     return _html(page_dir, ''), own

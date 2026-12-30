@@ -65,7 +65,7 @@ def test_the_open_dataset_leaves_it_out_and_says_why():
 
 def test_nothing_says_that_a_way_is_free():
     texts = [v for k, t in TEXT.items() if k.startswith('state.obstacles_') or k in {f'read.{t}_obstacles' for t in DATA} or k.endswith('state_obstacles') for v in t.values()]
-    assert len(texts) == 22 and not [t for t in texts if re.search(r'1\.5 m or more|1,5 μ\. και πάνω|clear passage|ελεύθερη ζώνη', t)]
+    assert len(texts) == 24 and not [t for t in texts if re.search(r'1\.5 m or more|1,5 μ\. και πάνω|clear passage|ελεύθερη ζώνη', t)]
 
 def test_a_count_of_zero_is_told_as_the_number_that_the_plan_gives():
     """In Greek "no obstacles were counted" also means that nobody counted them."""

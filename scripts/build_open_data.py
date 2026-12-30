@@ -81,7 +81,7 @@ MARK_COLUMNS = {c.format(side): subject for c, subject in MARKS.items() for side
 FINDINGS = {
     'in_the_way': {'none': 'none', 'poles': 'poles', 'damage': 'broken_paving', 'trees': 'tree_rows', 'levels': 'level_differences', 'buildings': 'jutting_buildings', 'private': 'private_objects',
                    'utility_boxes': 'utility_boxes', 'stalls': 'shop_stands', 'stops': 'transport_stops', 'kiosks': 'kiosks', 'tables': 'cafe_tables', 'benches': 'benches',
-                   'obstacle': 'obstacle', 'steps': 'steps', 'raised': 'raised_edge', 'kiosk': 'kiosks',
+                   'obstacle': 'obstacle', 'steps': 'steps', 'raised': 'raised_edge', 'kiosk': 'kiosks', 'furniture': 'street_furniture',
                    'problem': 'problem_sidewalk', 'rough': 'hard_to_walk', 'bad': 'bad_condition', 'taken': 'occupied', 'broken_off': 'interrupted', 'missing': 'no_sidewalk'},
     'guide_path': {v: v for v in ('whole', 'part', 'present', 'none')},
     'ramps': {v: v for v in ('none', 'not_to_standard', 'present', 'to_standard')},

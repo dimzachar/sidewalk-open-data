@@ -1144,7 +1144,7 @@
     "date": "2023-08",
     "terms": "none found. Use with credit approved by the project owner on 2026-12-26",
     "checked": "opened",
-    "note": "289 lines, one per surveyed sidewalk; 168 have a width class: none, 0-1, 1-1.65, 1.65-2.05 or over 2.05 m. Also condition of the paving, ramps and guide paths, which are used too, and whether street furniture gets in the way. On the map since 2026-12-26, built with scripts/build_orestiada.py."
+    "note": "289 lines, one per surveyed sidewalk; 168 have a width class: none, 0-1, 1-1.65, 1.65-2.05 or over 2.05 m. Also condition of the paving, ramps, guide paths and whether street furniture gets in the way, which are used too. On the map since 2026-12-26, built with scripts/build_orestiada.py."
    },
    {
     "title": "Quantities for building sidewalks, 2018",

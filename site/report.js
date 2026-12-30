@@ -158,7 +158,7 @@ const Report = (() => {
     return none.length ? `<li class="guide"><b>${T('council.guide', { n: km(none), all: km(sides) })}</b><br><span class="s">${T('council.guide_basis')}</span></li>` : '';
   }
 
-  /** What a survey found on whole sidewalks beside their widths (Orestiada): how many it measured, and how many have poor paving, no ramps or no guide path. "found" in the town's file, counted by scripts/build_orestiada.py. */
+  /** What a survey found on whole sidewalks beside their widths (Orestiada): how many it measured, and how many have poor paving, no ramps, no guide path or street furniture in the way. "found" in the town's file, counted by scripts/build_orestiada.py. */
   const surveyed = ({ T, area }) => { const n = TOWNS[area].found; return n ? `<li class="survey"><b>${T('council.survey', n)}</b><br><span class="s">${T('council.survey_basis', n)}</span></li>` : ''; };
 
   /** On how many parts of the streets that a plan describes after visits too little is left for a wheelchair at the narrowest point (Chalandri): "parts_left" in the town's file, which tests/test_question.py counts again. */

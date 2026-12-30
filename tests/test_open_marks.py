@@ -67,6 +67,7 @@ def test_irakleio_has_every_rating_and_names_no_side_that_the_plan_does_not():
 
 def test_orestiada_has_every_word_of_the_survey_that_is_on_a_side():
     want = {(i, side, k): v for i, p in OWN['orestiada'].items() for side in ('left', 'right') for k in ('condition', 'ramps', 'guide_path') if (v := p[f'survey_sidewalk_{side}_{k}'])}
+    want |= {(i, side, 'in_the_way'): 'street_furniture' for i, p in OWN['orestiada'].items() for side in ('left', 'right') if p[f'survey_sidewalk_{side}_obstacles']}
     assert {(r['stretch_id'], r['side'], r['subject']): r['finding'] for r in ROWS['orestiada']} == want and len(ROWS['orestiada']) == len(want) > 800
     for r in ROWS['orestiada']: assert (r['extent'], r['date'], r['source']) == ('side', '', 'orestiada-marks'), r      # the plan does not state the day
     assert not any(r['subject'] == 'ramps' for t, rows in ROWS.items() if t != 'orestiada' for r in rows)

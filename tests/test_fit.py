@@ -32,7 +32,7 @@ def rows(name): return [f['properties'] for f in json.loads((ROOT / f'data/{name
 
 def test_the_card_judges_every_stretch_as_the_dataset_says(visit):
     page = ready(visit(), False); seen = set()
-    for name in ('segments', 'athens', 'chania', 'piraeus', 'larissa', 'rafina', 'kos', 'florina', 'thessaloniki', 'heraklion', 'irakleio', 'dafni-ymittos'):
+    for name in ('segments', 'athens', 'chania', 'piraeus', 'larissa', 'rafina', 'kos', 'florina', 'thessaloniki', 'heraklion', 'irakleio', 'dafni-ymittos', 'orestiada'):
         data = rows(name); keep = [{k: v for k, v in p.items() if 'sidewalk' in k or 'obstacles' in k or 'marks' in k} for p in data]
         found = page.evaluate('([rows, need]) => rows.map(p => Fit.card(p, need))', [keep, NEED]); assert found == [verdict(p) for p in data], name
         seen |= set(found)
