@@ -36,7 +36,9 @@ export async function places(town) { return new Map(Object.entries(await all(tow
 export async function beside(p, l) { return p.street_name ? '' : (p.block || (await places(p.settlement).catch(() => null))?.get(p.id))?.where(l, n => (l === 'el' ? n : latin(n))) || ''; }
 /** The street at a spot of a town: {ids, title(l, spell)}, or nothing. */
 export async function at(town, spot) { const b = (await all(town))[spot]; return b && { ids: b.ids, title: (l, spell) => new Block(spot, b).title(l, spell) }; }
-/** Says on the card where the street is, before the length of the stretch, as the Latin letters of a name stand there. */
+/** Says on the card where the street is, before the length of the stretch, as the Latin letters of a name stand there.
+    It comes a moment after the card. A screen reader that is on the heading by then hears it as a message, and otherwise with the heading, which it describes. */
 export function tell(card, p, l, spell) {
-  const line = card.querySelector('.top+p'), words = p.block.where(l, spell), b = document.createElement('b'); b.id = 'nameless'; b.innerHTML = words[0].toLocaleUpperCase(l) + words.slice(1); line.prepend(b, ', ');
+  const line = card.querySelector('.top+p'), words = p.block.where(l, spell), b = document.createElement('b'); b.id = 'nameless'; b.innerHTML = words[0].toLocaleUpperCase(l) + words.slice(1); if (!card.querySelector('h3').matches(':focus')) line.removeAttribute('role');
+  line.prepend(b, ', ');
 }

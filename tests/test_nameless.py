@@ -7,6 +7,7 @@ import pytest
 import pack_tables, town_files
 from conftest import unfold
 from test_cant_pass import answers, built, numbers
+from test_choice import HEAR
 from test_map import english, ready
 from test_report import report, section
 
@@ -160,3 +161,11 @@ def test_the_text_pages_call_a_street_as_the_card_does(lang):
                 ends = [''] + ['. ' + TEXT['list.one_end'][lang].replace('{a}', n) for n in b['at'] if len(b['ids']) > 1]
                 assert re.sub(r', \d+$', '', text).lower() in [(where.rstrip('.') + e if e else where).lower() for e in ends] or text.lower() == where.lower(), (town, id_, text, where)
     assert all(seen[h] for h in ('between', 'off', 'near'))
+
+def test_a_screen_reader_hears_where_the_street_is(visit):
+    page = visit(town='kos', locale='en-GB'); page.add_init_script(HEAR); held = []; page.route('**/cant-pass/unnamed/kos.json*', lambda r: held.append(r)); spot, b = next(iter(built('unnamed/kos').items())); lat, lon = spot.split(',')
+    page.goto('about:blank'); page.goto(f"{page.site}#kos/{b['ids'][0]}/{lat},{lon}"); page.wait_for_function("document.activeElement.matches('#card h3')"); page.wait_for_function("heard && document.querySelector('#card .top + p[role=status]')"); page.wait_for_timeout(100)      # HEAR knows a place for messages a moment after it came
+    for r in held: r.continue_()
+    page.locator('#nameless').wait_for(); page.wait_for_function("heard.some(t => t.startsWith(document.getElementById('nameless').textContent))")      # it came after the heading had the focus
+    told = "() => document.querySelector('#card h3').getAttribute('aria-describedby').split(' ').map(i => document.getElementById(i)?.textContent || '').join(' ').trim()"
+    assert page.evaluate(told) == page.inner_text('#nameless') and page.inner_text('#nameless').startswith(('Off ', 'Between ')) and not page.problems      # and for who comes back to the heading
