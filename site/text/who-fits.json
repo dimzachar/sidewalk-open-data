@@ -29,6 +29,8 @@
   "who-fits.reach.again": {"en": "Another point", "el": "Άλλο σημείο"},
   "who-fits.reach.back": {"en": "Back to the whole map", "el": "Πίσω σε όλο τον χάρτη"},
   "who-fits.reach.unnamed": {"en": "an unnamed street", "el": "δρόμο χωρίς όνομα"},
+  "who-fits.reach.unnamed_at": {"en": "an unnamed street {where}", "el": "δρόμο χωρίς όνομα, {where}"},
+  "who-fits.reach.path": {"en": "a footpath", "el": "πεζοδιαδρομή"},
   "who-fits.reach.share": {"en": "Wide enough sidewalks lead to {n}% of what you reach on foot.", "el": "Τα αρκετά φαρδιά πεζοδρόμια οδηγούν στο {n}% όσων φτάνετε με τα πόδια."},
   "who-fits.reach.dark": {"en": "Can’t tell: most sidewalks near here have no width that answers this. At least {n}% of what you reach on foot.", "el": "Δεν ξέρουμε: για τα περισσότερα πεζοδρόμια εδώ κοντά δεν υπάρχει πλάτος που να το απαντά. Τουλάχιστον το {n}% όσων φτάνετε με τα πόδια."},
   "who-fits.reach.start_narrow": {"en": "Nowhere: the sidewalks where you start are too narrow or missing.", "el": "Πουθενά: τα πεζοδρόμια εκεί όπου ξεκινάτε είναι πολύ στενά ή λείπουν."},

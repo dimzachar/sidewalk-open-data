@@ -11,6 +11,7 @@ const Walk = (() => {
   const DETOUR = { both_ends: 0, adequate: 0, level: 0, unknown: 75, one_end: 100, none: 150, not_adequate: 150 }; // metres added to a crossing when ramps matter
   const JOIN = 1; // stretch ends closer than this are one junction that the source drew twice
   const SCHOOLS = 12; // so many schools near the start are offered
+  const SHORT = 30; // metres: a piece of a street without a name that is shorter is only called "Unnamed street"
   const TWICE = 50; // two schools of one name closer than this are one that OpenStreetMap has twice
   const REACH = 100; // a start or end further than this from every street is refused
 
@@ -275,7 +276,10 @@ const Walk = (() => {
     let said = [];
     const say = (key, values) => ((said = [key, values]), ($('wk-msg').textContent = key ? T(key, values) : ''));
     let loop = false, time = 'thirty', walks = [], nth = 0, asked = 0; // whether a round walk is wanted, how long, those that were found, and which of them is shown
-    const road = p => p.street_name || (p.footpath ? T('route.path_unnamed') : T('card.unnamed'));
+    const blocks = {}; // for each town its streets without a name, from nameless.js. Where only a point says where one is, it stays "Unnamed street": nobody walks by coordinates
+    const block = p => { const b = !p.street_name && blocks[area]?.get(p.id); return b?.how ? b : null; }, lang = () => document.documentElement.lang;
+    const street = p => p.street_name || block(p)?.spot || (p.footpath ? T('route.path_unnamed') : T('card.unnamed')); // tells the streets of a route apart
+    const road = p => block(p)?.title(lang(), spell) || spell(street(p)); // and what the list calls one
     const paths = L.layerGroup(); // thin lines, so that a visitor sees where footpaths are
     const many = () => net().footpaths.length > 300; // these would slow a phone as a line each, and from far away they would cover the streets
     const showPaths = () => $('walk').open && net() && (many() && map.getZoom() < 15 ? paths.remove() : paths.addTo(map));
@@ -359,7 +363,7 @@ const Walk = (() => {
     function put(which, c, known) {
       const s = snap(net(), c);
       if (!s) return say(net().between.length ? 'route.too_far_measured' : 'route.too_far'), false;
-      at[which] = { c, known, label: () => (known && called(known)) || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : T('route.near_unnamed')) };
+      at[which] = { c, known, label: () => (known && called(known)) || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : block(s.e.p) ? T('route.near_unnamed_at', { where: block(s.e.p).where(lang(), written) }) : T('route.near_unnamed')) };
       $(`wk-${which}`).value = at[which].label();
       marks[which]?.remove();
       marks[which] = L.marker([c[1], c[0]], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'wk-mark', html: which === 'from' ? 'A' : 'B', iconSize: [28, 28] }) }).addTo(map);
@@ -560,22 +564,32 @@ const Walk = (() => {
       $('wk-which').hidden = same;
       for (const k of ['more', 'short']) $(`wk-${k}`).setAttribute('aria-pressed', k === shown);
       // one entry for each street, or for each side of it where the route changes sides
-      const list = [], turns = r.crossed.filter(c => c.p.street_name);
+      const legs = [], turns = r.crossed.filter(c => c.p.street_name || block(c.p));
       r.legs.forEach((l, i) => {
-        const last = list.at(-1), name = l.p.kind === 'gap' ? last?.name || road(r.legs[1]?.p || l.p) : road(l.p), // a gap belongs to the street it leads from
-           across = last?.name === name && turns.some(c => c.leg === i && c.p.street_name === name);
-        if (last?.name !== name || across) list.push({ name, m: 0, by: {}, top: l, first: i });
-        const s = list.at(-1);
+        const last = legs.at(-1), name = l.p.kind === 'gap' ? last?.name || street(r.legs[1]?.p || l.p) : street(l.p), // a gap belongs to the street it leads from
+           across = last?.name === name && turns.some(c => c.leg === i && street(c.p) === name);
+        if (last?.name !== name || across) legs.push({ name, m: 0, by: {}, top: l, first: i });
+        const s = legs.at(-1);
         s.m += l.m, (s.by[l.kind] = (s.by[l.kind] || 0) + l.m), (s.last = i);
         if (l.m > s.top.m || s.top.p.kind === 'gap') s.top = l;
       });
+      // short pieces of streets without a name, such as those inside a large junction, are one line without saying where: that takes longer to read than to walk
+      const list = legs.reduce((all, s) => {
+        const last = all.at(-1);
+        s.short = !!block(s.top.p) && s.m < SHORT;
+        if (!s.short || !last?.short) return [...all, s];
+        last.m += s.m, (last.last = s.last);
+        for (const [k, m] of Object.entries(s.by)) last.by[k] = (last.by[k] || 0) + m;
+        if (s.top.m > last.top.m) last.top = s.top;
+        return all;
+      }, []);
       const tell = s => {
         const p = s.top.p, here = bad(r).filter(c => c.leg > s.first - (s.first === 0) && c.leg <= s.last + 1).length;
         const kinds = rows.filter(([k]) => s.by[k]).map(([k, , label]) => (Object.keys(s.by).length > 1 ? `${label()}: ${metres(s.by[k])}` : label()));
         return [ramps && !['ped', 'steps', 'path'].includes(s.top.kind) && T('route.side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
       };
       const osm = s => s.top.p.footpath || s.top.p.link; // these have no card
-      $('wk-list').innerHTML = list.map((s, i) => `<li>${osm(s) ? '<div class="go">' : `<button class="go" data-i="${i}">`}<b>${spell(s.name)}</b>, ${metres(s.m)}<br><span class="s">${tell(s)}${osm(s) ? `. <a href="https://www.openstreetmap.org/${esc(s.top.p.id.replace(/-\d+$/, ''))}">OpenStreetMap</a>, ${esc(s.top.p.date)}` : ''}</span>${osm(s) ? '</div>' : '</button>'}</li>`).join('');
+      $('wk-list').innerHTML = list.map((s, i) => `<li>${osm(s) ? '<div class="go">' : `<button class="go" data-i="${i}">`}<b>${s.short ? T('card.unnamed') : road(s.top.p)}</b>, ${metres(s.m)}<br><span class="s">${tell(s)}${osm(s) ? `. <a href="https://www.openstreetmap.org/${esc(s.top.p.id.replace(/-\d+$/, ''))}">OpenStreetMap</a>, ${esc(s.top.p.date)}` : ''}</span>${osm(s) ? '</div>' : '</button>'}</li>`).join('');
       $('wk-list').querySelectorAll('button').forEach(b => (b.onclick = () => open(list[b.dataset.i].top.p)));
       $('wk-out').hidden = false;
       offer();
@@ -639,7 +653,8 @@ const Walk = (() => {
       if (!nets[a]) {
         say('route.loading');
         try {
-          nets[a] = prepare(await roads(a));
+          const [data, unnamed] = await Promise.all([roads(a), import('./nameless.js').then(f => f.places(a)).catch(() => null)]); // without it the routes work, and say only "Unnamed street"
+          (blocks[a] = unnamed), (nets[a] = prepare(data));
         } catch (e) {
           fault(e, 'loading the routes of ' + a);
           if (a === area) say('not_loaded');

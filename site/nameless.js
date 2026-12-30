@@ -1,5 +1,6 @@
 /* Which street a stretch without a name is, for the button "I can't pass here", the letter to the municipality and what people share: "between Agiou Georgiou and Ipeirou".
    scripts/nameless.py cuts these streets where a named one meets them. cant-pass.js fetches this file, and the streets of the town, when somebody opens such a stretch.
+   The walking routes, "How far in 10 minutes", the pictures under the card and the map inside articles (embed.js) say it in the same words. They ask places() or beside(), which change no stretch.
    Every stretch of the street then has the same block, and the other files ask that for the words. The names in it are only those of the streets at its ends or near it:
    nothing here gives the street a name of its own. */
 const AT = { between: 'nameless.between', off: 'nameless.off', near: 'nameless.near', null: 'nameless.at' }, files = {};
@@ -29,6 +30,10 @@ export async function locate(p, rows) {
   for (const o of [p, ...rows]) if (ids.has(o.id) && !o.street_name) o.block = block;
   return true;
 }
+/** The streets without a name of a town, by the id of each of their stretches. */
+export async function places(town) { return new Map(Object.entries(await all(town)).flatMap(([spot, b]) => { const block = new Block(spot, b); return b.ids.map(id => [id, block]); })); }
+/** Where a stretch without a name is, for a line below its name: "between A and B". '' for one with a name, or when nothing is known. */
+export async function beside(p, l) { return p.street_name ? '' : (p.block || (await places(p.settlement).catch(() => null))?.get(p.id))?.where(l, n => (l === 'el' ? n : latin(n))) || ''; }
 /** The street at a spot of a town: {ids, title(l, spell)}, or nothing. */
 export async function at(town, spot) { const b = (await all(town))[spot]; return b && { ids: b.ids, title: (l, spell) => new Block(spot, b).title(l, spell) }; }
 /** Says on the card where the street is, before the length of the stretch, as the Latin letters of a name stand there. */
