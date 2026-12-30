@@ -30,7 +30,7 @@ def test_every_stretch_without_a_name_belongs_to_one_street_that_the_worker_know
         assert Counter(i for b in blocks.values() for i in b['ids']) == Counter(i for i, (n, *_) in all_.items() if not n), town
         assert known.get('', []) == list(blocks) and '' not in built(town), town      # a press is counted under no name and this spot
         for spot, b in blocks.items():
-            lat, lon = map(float, spot.split(',')); assert min(away((lon, lat), all_[i][1]) for i in b['ids']) < 12, (town, spot)      # the spot is on the street
+            lat, lon = map(float, spot.split(',')); assert min(away((lon, lat), all_[i][1]) for i in b['ids']) < 1, (town, spot)      # the spot is on the street, and not on the one beside it
             assert len(b['at']) == {'between': 2, 'off': 1, 'near': 1, None: 0}[b['how']] and len(set(b['at'])) == len(b['at'])
 
 @pytest.mark.parametrize('town', ['eleousa', 'preveza', 'chania', 'agios-nikolaos'])
@@ -67,6 +67,12 @@ def test_the_card_the_press_the_letter_and_the_message_say_where_it_is(visit, lo
     assert f"χωρίς όνομα, {said(b, 'el')} (" in letter and spot.replace(',', ', ') in letter and 'undefined' not in letter and 'null' not in letter and not [w for w in ('{', '}') if w in letter]
     if l == 'el': assert not english(page) - {'email', 'gov', 'gr', 'zitsa'}      # the address of the municipality
     page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
+
+def test_the_server_counts_the_street_that_is_open_and_not_the_one_beside_it(visit, site):
+    page = visit(town='eleousa'); pressed = []; stored = lambda table: sorted((r['town'], r['street'], r['spot'], r['count']) for r in site.sql('reports', f"SELECT * FROM {table} WHERE street = '' AND town = 'eleousa'"))
+    for how in ('off', 'near', 'between'):
+        spot, _, _ = opened(page, 'eleousa', how, narrow); page.click('#cant-press'); page.wait_for_function("document.getElementById('cant-msg').textContent.startsWith('Counted')"); pressed.append(('eleousa', '', spot, 1))
+    assert stored('cant_pass') == stored('cant_pass_days') == sorted(pressed) and not page.problems
 
 def test_what_was_pressed_is_remembered_and_the_other_stretches_are_the_same_street(visit):
     page = visit(town='preveza'); numbers(page); answers(page, 201, {'n': None, 'since': SINCE}); spot, b, _ = opened(page, 'preveza', 'off', lambda ps: len(ps) > 1)
