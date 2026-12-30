@@ -66,6 +66,12 @@ def test_nothing_says_that_a_way_is_free():
     texts = [v for k, t in TEXT.items() if k.startswith('state.obstacles_') or k in {f'read.{t}_obstacles' for t in DATA} or k.endswith('state_obstacles') for v in t.values()]
     assert len(texts) == 22 and not [t for t in texts if re.search(r'1\.5 m or more|1,5 μ\. και πάνω|clear passage|ελεύθερη ζώνη', t)]
 
+def test_a_count_of_zero_is_told_as_the_number_that_the_plan_gives():
+    """In Greek "no obstacles were counted" also means that nobody counted them."""
+    for lang in ('en', 'el'):
+        assert TEXT['state.obstacles_0'][lang].startswith('0 ') and TEXT['state.obstacles_0'][lang][2:] == TEXT['state.obstacles_over_7'][lang].split(' 7 ')[1]
+        assert not re.search(r'δεν μετρήθηκαν|not? obstacles counted', TEXT['read.florina_obstacles'][lang], re.I)
+
 # --- the page
 
 def stretch(page, town, wanted, once=False):
