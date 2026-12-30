@@ -42,8 +42,9 @@ def test_only_towns_with_a_list_a_promise_a_finding_no_widths_or_a_known_plan_ha
 
 @pytest.mark.parametrize('town', sorted({*PLANS} - {*UNMEASURED, *ONLY}))
 def test_the_question_has_one_line_about_the_accessibility_plan_in_place_of_the_unknown_streets(town):
+    """The last one, or the one before where a plan's works are asked about too (Irakleio, tests/test_plan_works.py)."""
     for lang, parts in read(f'{town}-question.json').items():
-        ask, sources = parts[-3], parts[-2]; last = ask.split('\n')[-1]; assert last == f"{ask.count(chr(10))}. {line(town, lang)}" and '\n\n'.join(parts).count(PLANS[town][lang]) == 1
+        ask, sources = parts[-3], parts[-2]; more = (ROOT / f'data/works/{town}.json').exists(); assert ask.split('\n')[-1 - more] == f"{ask.count(chr(10)) - more}. {line(town, lang)}" and '\n\n'.join(parts).count(PLANS[town][lang]) == 1
         assert PLANS[town]['url'] in sources and sources.count(PLANS[town]['url']) == 1 and all(TEXT[f'question.text.{k}'][lang] not in ask for k in ('unread', 'left_rest')) and len(ask.split('\n')) <= 6
 
 FIGURE = {'thessaloniki': 'headline', 'kalamaria': 'headline', 'stavroupoli': 'headline', 'chalandri': 'none'}      # the figure of the whole town that opens the question

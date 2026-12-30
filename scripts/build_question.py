@@ -14,7 +14,7 @@ and it claims neither costs nor room for a wider sidewalk.
 Where the survey marks what hinders a wheelchair (in_the_way.py), it says for how many metres of the sidewalks of those same stretches, and what. Where a source marks exact places instead, it says how many of each kind. Where a source counted the vehicles parked illegally on the sidewalks, it says how many, each count once. None of this ever changes which streets are there.
 Where a source records ramps, it says how many places to cross those stretches lack one and how many ramps there are in poor condition, or how many ramps beside them are rated not adequate, counted as in the letters.
 """
-import json, re
+import json, os, re
 import build_proposed, in_the_way
 from address import SITE
 from build_town_pictures import sidewalks
@@ -46,12 +46,19 @@ def asked(known, read=False):
     """The key of the question about a plan that is known (access_plan): what was built since its approval, and where the plan can be read unless read, or whether it was approved. An approval that only a news report tells of is asked about too."""
     return 'measure.approved' if not known['approved'] else f"measure.works{'_read' if read else ''}{'_reported' if known.get('report') else ''}"
 
-def about_plan(texts, lang, t):
+def about_plan(texts, lang, t, more=()):
     """What is known of the municipality's accessibility plan (access_plan in data/towns/<town>.json) and the question about it, as one line for the list of questions, and its address for the sources: ([line], [address]), both empty where nothing is known.
-    It asks what was built since an approval, and otherwise whether there was one: a source that does not speak of an approval does not say that there is none."""
+    It asks what was built since an approval, and otherwise whether there was one: a source that does not speak of an approval does not say that there is none.
+    more: other lines about the same plan, which follow."""
     known = t.get('access_plan')
     if not known: return [], []
-    return [f"{known[lang]} {words(texts, lang, asked(known, True))}"], [words(texts, lang, 'measure.plan_source', url=known['url'])]
+    return [f"{known[lang]} {words(texts, lang, asked(known, True))}", *more], [words(texts, lang, 'measure.plan_source', url=known['url'])]
+
+def about_works(data, texts, lang, town):
+    """What the final proposal of the municipality's accessibility plan would build (data/works/<town>.json, Irakleio), with the question what became of it, as one line for the list of questions: [line], or [] in every other town."""
+    if not os.path.exists(at := f'{data}/works/{town}.json'): return []
+    with open(at, encoding='utf8') as f: d = json.load(f)
+    return [words(texts, lang, f'works.{town}', **d['plan']['metres'], ramps=len(d['points']['ramp']))]
 
 def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=(), own=None, parked=0, path=(), access=([], []), blocked=None):
     """told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language.
@@ -62,7 +69,7 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     parked: how many vehicles the source counted illegally on those sidewalks (parked_on in in_the_way.py). They stand with the marks, and the question then asks what will be done about it.
     path: [kilometres of the town's sidewalks over 2 m wide without a guide path for blind people, all kilometres of them], or nothing. The streets of the list have no wide side, so this is of the whole town and stands under the headline.
     It then asks about that, in place of the streets that are still unknown.
-    access: what about_plan() gives. Its line, too, takes the place of the streets that are still unknown.
+    access: what about_plan() gives. Its lines, too, take the place of the streets that are still unknown.
     blocked: what the plan's own map of obstacles or of the condition says of the whole town (on_the_map in in_the_way.py). It stands under the finding, and the question then asks when this will be put right.
     ramps: what the source records of the ramps there (ramps_on in in_the_way.py), or None."""
     W = lambda key, **v: words(texts, lang, key, **v); numbered = lambda lines: [f'{n}. {line}' for n, line in enumerate(lines, 1)]
