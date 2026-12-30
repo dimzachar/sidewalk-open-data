@@ -41,7 +41,7 @@ def opened(page, town):
 
 def shown(box): return {k: float(re.search(r'[\d.,]+', box.locator(f'[data-found={k}] b').last.inner_text())[0].replace(',', '')) for k in ('fits', 'narrow', 'unknown')}
 
-# Athens' classes split at 1 and 2 m; at 1.5 m only; at 0.65 and 1.5; metres; outlines; metres without a side
+# Athens' classes split at 1 and 2 m; at 1.5 m only; at 0.85 and 1.5; metres; outlines; metres without a side
 @pytest.mark.parametrize('town', ['athens-1', 'rafina', 'ilioupoli', 'lykovrysi-pefki', 'chania', 'chalandri', 'larissa', 'thessaloniki'])
 def test_the_page_says_what_the_data_gives(visit, town):
     page = visit(); box = opened(page, town); some = rows(town.split('-1')[0])
@@ -64,7 +64,7 @@ def test_in_piraeus_it_says_where_an_obstacle_leaves_less_than_that(visit):
         n, km = map(float, re.search(r'On ([\d.]+) of these ([\d.]+) km', box.locator('.un').first.inner_text()).groups()); assert 0 < less < km and abs(n - less) <= .051 and km == got['fits']
     assert not page.problems
 
-@pytest.mark.parametrize('c, need, says', [('1.0-2.0', .9, 'fits'), ('1.0-2.0', 1.5, 'unknown'), ('1.0-2.0', 2, 'narrow'), ('>2.0', 2, 'fits'), ('<1.0', .9, 'unknown'), ('≤0.6', .9, 'narrow'), ('<1.5', 1.5, 'narrow'), ('≥1.5', 1.5, 'fits'), ('≥1.5', 2, 'unknown')])
+@pytest.mark.parametrize('c, need, says', [('1.0-2.0', .9, 'fits'), ('1.0-2.0', 1.5, 'unknown'), ('1.0-2.0', 2, 'narrow'), ('>2.0', 2, 'fits'), ('<1.0', .9, 'unknown'), ('≤0.8', .9, 'narrow'), ('<1.5', 1.5, 'narrow'), ('≥1.5', 1.5, 'fits'), ('≥1.5', 2, 'unknown')])
 def test_a_class_counts_only_when_all_of_it_does(c, need, says):
     p = {'survey_sidewalk_left_class_m': c, 'survey_sidewalk_right_class_m': 'none'}; assert judge(p, need) == says
     if says == 'narrow': assert judge({**p, 'survey_sidewalk_right_class_m': None}, need) == 'unknown'      # the other side may be wide

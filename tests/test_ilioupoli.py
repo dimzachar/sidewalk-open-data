@@ -5,7 +5,7 @@ from picture_town import ROADS, ROOT, WALKS, Town
 TOWN = Town('ilioupoli')
 
 def test_the_plan_gives_its_own_classes_and_no_other_width():
-    TOWN.check_data({**dict.fromkeys(WALKS, {'≤0.6', '0.65-1.5', '1.55-2.0', '2.05-3.7', '≥3.7'}), ROADS[0]: {'3.25-6.5', '≥6.5', '3.5-7.0', '≥7.0'}})
+    TOWN.check_data({**dict.fromkeys(WALKS, {'≤0.8', '0.85-1.5', '1.55-2.0', '2.05-3.7', '≥3.7'}), ROADS[0]: {'3.25-6.5', '≥6.5', '3.5-7.0', '≥7.0'}})
     assert '(PDF pages 4 and 5)' in TOWN.file['sources']['ilioupoli']['title'] and TOWN.file['sources']['ilioupoli']['url'].startswith('https://drive.google.com/file/d/')
 
 def test_most_sidewalks_are_as_wide_as_the_plan_says():
@@ -17,13 +17,13 @@ def test_known_streets_have_their_class():
     for street in ('Κυπρίων Ηρώων', 'Σοφοκλή Βενιζέλου', 'Νυμφών'): assert TOWN.main_class(WALKS, street) == '≥3.7', street
 
 def test_a_class_with_an_upper_end_has_no_lower_one():
-    """Up to 0.6 m can be anything from 0.6 m down, so the open dataset leaves the lower end empty."""
+    """Up to 0.8 m can be anything from 0.8 m down, so the open dataset leaves the lower end empty."""
     import build_open_data
-    assert build_open_data.ends('≤0.6') == (None, .6) and build_open_data.ends('≥3.7') == (3.7, None)
+    assert build_open_data.ends('≤0.8') == (None, .8) and build_open_data.ends('≥3.7') == (3.7, None)
 
 def test_a_visitor_opens_the_town(visit):
-    page = TOWN.visit(visit, TOWN.narrow('≤0.6', '0.65-1.5'))
-    assert 'Up to 0.6 m' in page.inner_text('#keys') and 'usually block people' in page.inner_text('#about-ilioupoli')
+    page = TOWN.visit(visit, TOWN.narrow('≤0.8', '0.85-1.5'))
+    assert 'Up to 0.8 m' in page.inner_text('#keys') and 'usually block people' in page.inner_text('#about-ilioupoli')
     assert 'NaN' not in details(page, 'obility plan') and 'obility plan' in details(page)
 
 def test_the_town_is_all_greek_on_a_phone(visit):
@@ -53,7 +53,7 @@ def test_a_thin_line_on_a_photo_keeps_its_own_colour():
     assert read_sides.single(picture, paints, A, lines, 7, 5, {'quality': 80, 'subsampling': 2}) == known
 
 def test_the_map_of_road_widths_has_the_classes_of_the_plan(visit):
-    page = TOWN.visit(visit, TOWN.narrow('≤0.6', '0.65-1.5')); page.click('#m-road')
+    page = TOWN.visit(visit, TOWN.narrow('≤0.8', '0.85-1.5')); page.click('#m-road')
     keys = page.inner_text('#keys'); assert '3.25–6.5 m' in keys and '7 m or more, main street' in keys and not page.problems
 
 def test_streets_now_say_whether_they_have_room():
