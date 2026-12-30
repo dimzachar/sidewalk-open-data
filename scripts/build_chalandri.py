@@ -95,7 +95,7 @@ def main(cache, data):
     streets = defaultdict(dict)
     for me in read: streets[cut[me][1].get('name')][me] = LineString([q[:2] for q in cut[me][4].coords])
     visits = plan_visits.widths(plan_visits.rows(f'{data}/visits/chalandri.csv'), streets, STOPS_SHORT)
-    parts = plan_visits.obstacles(plan_visits.obstacle_rows(f'{data}/visits/chalandri-obstacles.csv'), streets, STOPS_SHORT)
+    parts = plan_visits.obstacles(plan_visits.obstacle_rows(f'{data}/visits/chalandri-obstacles.csv'), streets, STOPS_SHORT, plan_visits.free_rows(f'{data}/visits/chalandri-free.csv'))
     said, described = {k: v for k, v in visits.items() if v[0] is not None}, {me for me, _ in [*visits, *parts]}      # the plan also describes parts whose width is left out here
     around = unary_union(walks).convex_hull.buffer(60)
     for me, (way, tags, date, k, line) in enumerate(cut):

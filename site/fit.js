@@ -29,11 +29,12 @@ const Fit = (() => {
   /** No sidewalk at all. One that begins at 0 m and gets wider is missing only in places. */
   const missing = (p, d) => range(p, d)?.[1] === 0 && !(p[`survey_sidewalk_${d}_max_m`] ?? p[`visit_sidewalk_${d}_max_m`]);
   /** What a plan's text says of the obstacles on the part of the street that p belongs to: 'squeezed' where both sides are too narrow at a point, 'squeezed_one' where one is and the other may be free, 'squeezed_some' where the
-      text does not say which side, 'wide_part' where it names no such point, and null where it says nothing that can be told. The point can be outside the stretch, so this is never "the stretch is too narrow". */
+      text does not say which side, 'free_here' where it says that this block of the part has no obstacles, 'wide_part' where it names no such point on the part, and null where it says nothing that can be told. The point can be outside the stretch, so this is never "the stretch is too narrow". */
   function part(p, need) {
     const said = SIDES.map(d => p[`visit_obstacles_${d}`]), low = SIDES.map(d => (p[`visit_at_obstacles_${d}_m`] ?? Infinity) < need), at = said.map((x, i) => x === 'side' && low[i]), thin = SIDES.map(d => { const r = range(p, d); return !!r && short(r, need); });
     if (at.some(Boolean)) return at.every((x, i) => x || thin[i]) ? 'squeezed' : 'squeezed_one';
     if (said.some((x, i) => x === 'part' && low[i])) return 'squeezed_some';
+    if (said.includes('none_here')) return 'free_here';
     return said.includes('unmeasured') || !said.some(Boolean) ? null : 'wide_part';
   }
   /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known. 'wide' where only the sidewalk's own width is enough and obstacles are left out.
@@ -48,7 +49,7 @@ const Fit = (() => {
     if (!p.visit_date) return s.every(r => !r) ? null : judge(p, need, s);
     const own = s.every(r => !r) ? null : judge(p, need, s), told = part(p, need); // Chalandri. What the widths alone show is said first
     if (own === 'narrow') return own;
-    if (told && told !== 'wide_part') return told;
+    if (told?.startsWith('squeezed')) return told;
     return s.some(r => r && r[0] >= need) ? told || 'wide' : own;
   }
   /** What to say of the guide path for blind people on a side: 'whole', 'part', 'none', or null. The Greek rule of 2022 lays it in 1.5 m of clear walking space, and on one side of a
