@@ -806,6 +806,7 @@ function model(zero: { lat: number; lon: number }) {
 const handler = createMcpHandler(buildServer, {
 	responseMode: "json",
 	maxRequestBodySize: MAX_BODY,
+	maxSubscriptions: 0, // the tools change only with a new version, so nobody has to keep a connection open for news
 	onerror: (error) => console.warn(JSON.stringify({ message: error.message, place: "/mcp" })),
 });
 

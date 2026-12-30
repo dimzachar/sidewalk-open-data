@@ -20,18 +20,19 @@ async function streets(town: string): Promise<Map<string, Array<string>>> {
 	return new Map(Object.entries(await file.json<Record<string, Array<string>>>()));
 }
 
-/** Yesterday's codes and salt go, so that nobody can tell any more which connection pressed. The nightly job asks for it too. */
+/** Yesterday's codes and salt go, so that nobody can tell any more which connection pressed. The nightly job asks for it, and so does whoever opens or presses a street. */
 const old = () => ["cant_pass_seen", "cant_pass_salt"].map((table) => env.REPORTS.prepare(`DELETE FROM ${table} WHERE day < date('now')`));
 export const forget = () => env.REPORTS.batch(old());
 
 /** A code for the connection that holds for today only. The address itself is never stored. */
 async function codeOf(request: Request): Promise<string> {
 	const fresh = crypto.getRandomValues(new Uint8Array(32)).toHex();
-	await env.REPORTS.batch([
+	// the first one of the day stays. Asking for it by itself could find none, when a new day begins in between
+	const answers = await env.REPORTS.batch<{ salt: string }>([
 		...old(),
-		env.REPORTS.prepare("INSERT INTO cant_pass_salt (salt) VALUES (?) ON CONFLICT DO NOTHING").bind(fresh),
+		env.REPORTS.prepare("INSERT INTO cant_pass_salt (salt) VALUES (?) ON CONFLICT DO UPDATE SET salt = salt RETURNING salt").bind(fresh),
 	]);
-	const salt = await env.REPORTS.prepare("SELECT salt FROM cant_pass_salt WHERE day = date('now')").first<string>("salt");
+	const [{ salt }] = answers[2].results;
 	const text = new TextEncoder().encode(`${salt} ${visitorOf(request, GROUPS)}`);
 	return new Uint8Array(await crypto.subtle.digest("SHA-256", text)).toHex();
 }
@@ -78,11 +79,13 @@ export async function presses(request: Request, town: string | null): Promise<Re
 	if (!(await env.STATUS.limit({ key: `cant-pass ${visitorOf(request)}` })).success) {
 		return Response.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "60" } });
 	}
-	const { results } = await env.REPORTS.prepare(
-		"SELECT street, spot, count, since FROM cant_pass WHERE town = ? AND count >= ? ORDER BY count DESC, street, spot LIMIT 1000",
-	)
-		.bind(town, LEAST)
-		.all<{ street: string; spot: string; count: number; since: string }>();
+	const answers = await env.REPORTS.batch<{ street: string; spot: string; count: number; since: string }>([
+		...old(), // so that yesterday's codes go on a day without the nightly job too
+		env.REPORTS.prepare(
+			"SELECT street, spot, count, since FROM cant_pass WHERE town = ? AND count >= ? ORDER BY count DESC, street, spot LIMIT 1000",
+		).bind(town, LEAST),
+	]);
+	const { results } = answers[2];
 	return Response.json(
 		results.map(({ street, spot, count, since }) => [street, spot, count, since]),
 		{ headers: { "Cache-Control": "max-age=300" } },

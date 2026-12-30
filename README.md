@@ -71,9 +71,9 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 | Map and dataset files | None. Cloudflare serves them free without the Worker, also when the Worker's day is used up |
 | `/mcp` | 120 requests a minute per visitor |
 | Reports | 5 a minute per visitor, 30 a minute from everybody, 300 a day. The same report on the same day is kept once |
-| Faults | 10 a minute per visitor, 30 a minute from everybody, 50 different ones a day |
+| Faults | 10 a minute per visitor, 30 a minute from everybody, 50 different ones a day. Those of the Worker itself have as much room of their own |
 | Misses | 5 a visit, 10 a minute per visitor, 30 a minute from everybody. They share the visitor's 10 a minute with reports and faults |
-| "I can't pass here" | Once a street from each browser. Once a day for a street and 20 streets a day from each connection, 5 a minute per visitor, 30 a minute from everybody. Reading the numbers: 30 a minute per visitor |
+| "I can't pass here" | Once a street from each browser. Once a day for a street and 20 streets a day from each connection, 5 a minute per visitor, 30 a minute from everybody. Reading the numbers: 30 a minute per visitor. The codes of the day before go at the nightly job, or when somebody opens or presses a street |
 | `/api/health`, `/api/nightly/*` | 30 a minute per visitor. The backup and each batch of checks run once a day |
 
 - A visitor is an IPv4 address, or the first half of an IPv6 address, because one connection has the whole second half. It is counted for a minute and never stored. Only "I can't pass here" keeps a code made from it, for a day. For that code only the first three groups of an IPv6 address count (`GROUPS` in `worker/cant-pass.ts`), because one home line often has 256 such halves and a rented server 65,536. People who share a connection, as on many mobile networks, count once a day for a street, so the number is rather too low. The limits a minute are approximate, and each Cloudflare location counts for itself.

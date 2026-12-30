@@ -37,9 +37,9 @@ def deploy(tmp_path):
                 return self.wfile.write(json.dumps({'result': {'content': [{'type': 'text', 'text': text}]}}).encode())
             ok = self.path == '/api/report' and body['segment'] == 'x-0000' and SHA in body['note'] and not (tmp_path / 'full').exists()
             if ok: (tmp_path / 'reported').touch()
-            busy = (tmp_path / 'busy').exists()
+            busy = (tmp_path / 'busy').read_text() if (tmp_path / 'busy').exists() else ''
             self.send_response(429 if busy else 201 if ok else 500); self.end_headers()
-            if busy: self.wfile.write(b'{"code":"today","error":"Too many reports today."}')
+            if busy: self.wfile.write(json.dumps({'code': busy, 'error': 'Too many'}, separators=(',', ':')).encode())
     server = http.server.HTTPServer(('127.0.0.1', 0), Live); threading.Thread(target=server.serve_forever, daemon=True).start()
     (tmp_path / CONFIG).parent.mkdir(parents=True)
     (tmp_path / CONFIG).write_text(json.dumps({'env': {'VERSION': {'value': 'dev'}, 'REPORTS': {'name': 'sidewalk-reports'}, 'BACKUPS': {'name': 'sidewalk-backups'}}}))
@@ -94,8 +94,9 @@ def test_a_version_that_cannot_save_reports_is_rolled_back(deploy):
     code, log, calls = deploy(ok=True, version=SHA)
     assert code == 1 and 'does not save' in log and 'deployments create' in calls
 
-def test_a_day_full_of_reports_does_not_roll_back(deploy):
-    (deploy.dir / 'busy').touch()
+@pytest.mark.parametrize('limit', ['today', 'minute'])
+def test_too_many_reports_from_others_do_not_roll_back(deploy, limit):
+    (deploy.dir / 'busy').write_text(limit)
     code, log, calls = deploy(ok=True, version=SHA)
     assert code == 0 and 'deployments create' not in calls, log
 

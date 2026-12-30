@@ -154,6 +154,21 @@ describe("the protocol", () => {
 		expect((await post(`\n ${JSON.stringify([question, question])}`)).status).toBe(400);
 	});
 
+	it("holds no connection open for news, because there never is any", async () => {
+		const meta = {
+			"io.modelcontextprotocol/protocolVersion": "2026-07-28",
+			"io.modelcontextprotocol/clientInfo": { name: "test", version: "1" },
+			"io.modelcontextprotocol/clientCapabilities": {},
+		};
+		const params = { notifications: { toolsListChanged: true }, _meta: meta };
+		const response = await post(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "subscriptions/listen", params }), {
+			"MCP-Protocol-Version": "2026-07-28",
+			"Mcp-Method": "subscriptions/listen",
+		});
+		expect(response.headers.get("Content-Type")).toContain("application/json");
+		expect(await response.json()).toHaveProperty("error");
+	});
+
 	it("refuses long messages, and floods with a time to wait", async () => {
 		expect((await post(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "x".repeat(9000) }))).status).toBe(413);
 		const answers = await Promise.all(Array.from({ length: 150 }, () => post("{}")));
