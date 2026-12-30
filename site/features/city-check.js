@@ -4,8 +4,12 @@
    - On the card of a street: each side with the rows of the table that lie along it (city_check_left and city_check_right in the dataset), with the part of the street that each is about.
    - "Over 1.50 m" is an answer for a whole part and no measurement, so nothing here says that a way is clear, and no colour, list, route or letter of the site uses the check.
    - The comment stays in the city's Greek. The English page first names what it speaks of.
+   - The widths at the top of the card are from the survey of 2022. Where that class and the city's leave no width that fits both, the side says so, and not which of them is right.
+   - The table has a few parts more than once. An entry that repeats another word for word is shown once, and of others the card says that all are shown.
    The data is data/checks/athens.json, made by scripts/read_athens_check.py, which says which rows are left out. tests/test_city_check.py works it out again. */
 const LOOK = { under: ['w1', 5], part: ['w2', 5], over: ['w4', 3], unsaid: ['unknown', 3] }, SIDES = ['left', 'right']; // colour and thickness
+const CITY = { none: [0, 0], '<1.50': [0, 1.5], '1.50-2.05': [1.5, 2.05], '>2.05': [2.05, 99] }, SURVEY = { none: [0, 0], '<1.0': [0, 1], '1.0-2.0': [1, 2], '>2.0': [2, 99] }; // metres, from and to
+const apart = (a, b) => !!a && !!b && ((a[1] || b[1]) !== 0) && (a[1] <= b[0] || b[1] <= a[0]);
 let stop = () => {};
 
 const sources = (plan, T, esc) => `<p class="s">${T('city-check.source', { page: `<a href="${esc(plan.page)}">${T('city-check.page')}</a>`, lines: `<a href="${esc(plan.lines)}">${T('city-check.map')}</a>`, pages: esc(plan.pages) })}</p>`;
@@ -27,13 +31,14 @@ export default {
     stop = end; under.filter = 'grayscale(1) opacity(.3)'; dye(); map.on('zoomend', dye); dark.addEventListener('change', dye); marks.on('remove', end);
   },
 
-  async street(box, { street: p, get, T, num, esc, town }) {
-    const { plan, sides } = await get(`${TOWNS[town].file}-check.json`), by = new Map(sides.map(s => [s.row, s])), rows = d => (p[`city_check_${d}`] || '').split(';').filter(Boolean).map(n => by.get(+n));
+  async street(box, { street: p, get, T, num, esc, spell, town }) {
+    const { plan, sides } = await get(`${TOWNS[town].file}-check.json`), by = new Map(sides.map(s => [s.row, s])), own = s => JSON.stringify({ ...s, row: 0, lines: 0 }), rows = d => (p[`city_check_${d}`] || '').split(';').filter(Boolean).map(n => by.get(+n)).filter((s, i, all) => all.findIndex(x => own(x) === own(s)) === i);
+    const noted = d => [rows(d).some((s, i, all) => all.findIndex(x => x.part === s.part) !== i) && 'again', rows(d).some(s => apart(CITY[s.walk], SURVEY[p[`survey_sidewalk_${d}_class_m`]])) && 'differs'].filter(Boolean).map(k => `<p class="s" data-says="${k}" style="margin:8px 0 0">${T(`city-check.${k}`)}</p>`).join('');
     const line = (key, what) => (what ? `<dt>${T(`city-check.${key}`)}</dt><dd>${what}</dd>` : ''), word = (k, v) => v && T(`city-check.${k}.${v}`), greek = s => `<span lang="el">${esc(s)}</span>`;
     const count = (k, a, b) => (a || b ? [a && T('city-check.fine', { n: num(a) }), b && T('city-check.bad', { n: num(b) })].filter(Boolean).join(', ') : '');
-    const row = s => `<p class="s" style="margin:8px 0 0">${T('city-check.part', { part: greek(s.part) })}</p><dl style="margin-top:4px">${line('free', word('free', s.free))}${line('walk', word('walk', s.walk))}${line('floor', word('floor', s.floor))}${line('guide', word('guide', s.guide))}${line('high', s.high === 'yes' ? '' : word('high', s.high))}`
+    const row = s => `<p class="s" style="margin:8px 0 0">${T('city-check.part', { part: document.documentElement.lang === 'el' ? esc(s.part) : spell(s.part.replace(/\s+έως\s+/g, ' – ')) })}</p><dl style="margin-top:4px">${line('free', word('free', s.free))}${line('walk', word('walk', s.walk))}${line('floor', word('floor', s.floor))}${line('guide', word('guide', s.guide))}${line('high', s.high === 'yes' ? '' : word('high', s.high))}`
       + `${line('ramps', count('ramps', s.ramps_ok, s.ramps_bad))}${line('crossings', count('crossings', s.crossings_ok, s.crossings_bad))}${document.documentElement.lang === 'el' ? '' : line('names', s.names.map(k => T(`city-check.names.${k}`)).join(', '))}${line('note', s.note && `«${greek(s.note)}»`)}</dl>`;
     const same = p.city_check_left && p.city_check_left === p.city_check_right; // a pedestrian street has one answer for its whole width
-    box.innerHTML = `<div class="un">${T('city-check.draft')}</div>${(same ? SIDES.slice(0, 1) : SIDES.filter(d => rows(d).length)).map(d => `${same ? '' : `<p style="margin-top:14px"><b>${T(`walk.${p[`${d}_side_is`]}`)}</b></p>`}${rows(d).map(row).join('')}`).join('')}<p class="s">${T('city-check.answer')}</p>${sources(plan, T, esc)}`;
+    box.innerHTML = `<div class="un">${T('city-check.draft')}</div>${(same ? SIDES.slice(0, 1) : SIDES.filter(d => rows(d).length)).map(d => `${same ? '' : `<p style="margin-top:14px"><b>${T(`walk.${p[`${d}_side_is`]}`)}</b></p>`}${noted(d)}${rows(d).map(row).join('')}`).join('')}<p class="s">${T('city-check.answer')}</p>${sources(plan, T, esc)}`;
   },
 };
