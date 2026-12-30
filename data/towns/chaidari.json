@@ -71,6 +71,10 @@
    "en": "The municipality’s own mobility plan rates {bad} of the {all} km of sidewalks that could be read as of low or very low quality, without explaining what it rates.",
    "el": "Το ΣΒΑΚ του ίδιου του δήμου δίνει χαμηλή ή πολύ χαμηλή βαθμολογία σε {bad} από τα {all} χλμ. πεζοδρομίων που διαβάστηκαν, χωρίς να εξηγεί τι βαθμολογεί."
   },
+  "question.text.mend.chaidari": {
+   "en": "When will the sidewalks that the plan rates low or very low be put right, and on which streets first?",
+   "el": "Πότε θα αποκατασταθούν τα πεζοδρόμια με χαμηλή ή πολύ χαμηλή βαθμολογία στο σχέδιο, και σε ποιους δρόμους πρώτα;"
+  },
   "question.text.clear_source.chaidari": {
    "en": "The condition of the sidewalks: PDF page 22 of the municipality’s mobility plan.",
    "el": "Η κατάσταση των πεζοδρομίων: σελίδα 22 του PDF του ΣΒΑΚ του δήμου."
