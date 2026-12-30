@@ -12,6 +12,7 @@ Usage : python scripts/build_town_pictures.py <data_dir> <page_dir> <out_dir>   
 import functools, hashlib, json, math, multiprocessing, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
 import build_embed, kept_pictures, town_files
+from figures import figure, put
 
 WIDE, HIGH, PANEL, FOOT, SIDE = 1200, 630, 500, 92, 40       # pixels: the picture, the words on its left, the strip below, and the margin
 FINE = 3                                                     # the map is drawn this many times larger and then made smaller, for smooth lines
@@ -82,10 +83,8 @@ def readings(rows):
 
 # ---- the words
 def words(T, lang, key, values=None):
-    def value(v):
-        if isinstance(v, tuple): v = f'{v[1]:.1f}'
-        return str(v).replace('.', ',') if lang == 'el' else str(v)
-    return re.sub(r'\{(\w+)\}', lambda m: value((values or {})[m[1]]), T[key][lang])
+    # ('km', 1575.0) has one decimal
+    return put(T[key][lang], lang, {k: figure(v[1], lang, 1) if isinstance(v, tuple) else v for k, v in (values or {}).items()})
 
 def said(T, lang, town, m, credit):
     w = lambda key, limit: words(T, lang, f'preview.picture.{key}', {'a': limit[0], 'b': limit[1]} if isinstance(limit, tuple) else {'w': limit})

@@ -5,6 +5,7 @@ import pytest
 from PIL import Image
 import build_town_pictures as B, build_worst as W, town_files
 from test_map import ready
+from figures import figure
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
@@ -47,7 +48,7 @@ def test_the_page_says_what_the_data_says(town):
     assert 'noindex' not in page and f'pictures/worst/{town}.png?v=' in page and not re.search(r'\{\w+\}|__[A-Z]+__|\bNone\b|\bnan\b', page.split('<script>')[0])
     for lang in ('el', 'en'):
         main = re.search(rf'<main lang="{lang}".*?</main>', page, re.S)[0]; names = [W.html.unescape(n) for n in re.findall(r'<h2>([^<]*)</h2><b>', main)]
-        assert names == [x['name'] if lang == 'el' else W.latin(x['name']) for x in found] and [int(n) for n in re.findall(r'</h2><b>(\d+) ', main)] == [round(x['bad']) for x in found]
+        assert names == [x['name'] if lang == 'el' else W.latin(x['name']) for x in found] and re.findall(r'</h2><b>([\d.]+) ', main) == [figure(round(x['bad']), lang) for x in found]
         ids = re.findall(rf'#{town}(?:-\d)?/([^/]+)/[-\d.,]+/here', main); assert ids == [x['worst']['id'] for x in found]
         for i, x in zip(ids, found): assert by[i]['street_name'] == x['name'] and all(w['figure'] == 'none' or B.narrow(w, W.limit(FILES[town])) for w in B.sidewalks(by[i]))
         tall = SITE / f'pictures/worst/{town}-{lang}.png'; assert Image.open(tall).size == (1080, 1350) and tall.stat().st_size < 400_000
@@ -87,7 +88,7 @@ def test_a_list_leads_to_those_of_other_towns(visit, locale, to):
 
 def test_metres_without_any_sidewalk_are_named_only_where_there_are_some():
     for town in LISTS:
-        for lang, words in (('en', r'and on (\d+) m of them there is no'), ('el', r'και σε (\d+) μ\. από αυτά δεν')):
+        for lang, words in (('en', r'and on (\d+) m of them there is no'), ('el', r'και σε ([\d.]+) μ\. από αυτά δεν')):
             main = re.search(rf'<main lang="{lang}".*?</main>', page_of(town), re.S)[0]; assert '0' not in re.findall(words, main) and '{' not in main, town
             assert len(re.findall(words, main)) == main.count('<i class="none" style'), town      # the dark part of a street's bar
 

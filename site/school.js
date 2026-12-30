@@ -9,13 +9,14 @@
    tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
 import { beside as near_, called as called_, esc, named, placeChoices, townChoices, words as said, written } from './place-names.js';
 import { chosen } from './choice.js';
+import { figure } from './number.js';
 const told = document.getElementById('known'), { page: own, whole: list, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const WORDS = 428, TRIES = [[8, 0], [8, 0.5], [8, 1], [8, 2], [6, 2], [6, 3], [5, 3], [4, 3], [6, 4], [5, 4], [4, 4], [3, 4], [6, 5], [5, 5], [4, 5], [3, 5], [2, 4], [2, 5]], ROWS = 5, MOST = 3, SAME = 60; // about how many words the letter may have, how many streets it names and how short it is about them (compose), the first that fits, streets on the picture, how many streets or kinds of obstacle are named for one more fact, and metres: a school further than this from where the link points is another one
 const page = document.documentElement, lang = () => page.lang;
 /** Texts in a language of their own, because the letter is Greek on the English page too. */
 const words = said(text);
-const number = (l, v) => (l === 'el' ? String(v).replace('.', ',') : String(v));
+const number = (l, v) => figure(v, l);
 const files = {};
 const load = town => (files[town] ||= fetch(`/${own}/${town}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete files[town]; throw e; }));
 
@@ -66,7 +67,7 @@ function poor(l, t, s, streets) {
 /** The same where the source marks exact places: what lies near the school on each of these streets, and how far from it. */
 function spotted(l, t, s, streets) {
   const W = words(l), at = W('place'), on = (s.spots || []).filter(([i]) => i < streets.length); if (!on.length) return [];
-  const kind = ([k, n]) => (n === 1 && t.spots.kinds[`${k}.one`] || t.spots.kinds[k])[l].replace('{n}', n);
+  const kind = ([k, n]) => (n === 1 && t.spots.kinds[`${k}.one`] || t.spots.kinds[k])[l].replace('{n}', figure(n, l));
   return [
     W('spots', { year: t.spots.year, source: t.spots.source[l], near, at }),
     ...on.map(([i, a, b, kinds]) => `- ${streets[i][0] ? written(l, streets[i][0]) : W('street')} (${a === b ? W('spots_at', { a }) : W('spots_from', { a, b })}): ${kinds.map(kind).join(', ')}`), '',

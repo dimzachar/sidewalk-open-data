@@ -16,7 +16,7 @@ self.CantPass = (() => {
   const counts = town => once(numbers, town, `api/cant-pass?town=${town}`), shared = town => once(same, town, `cant-pass/${town}.json`);
   /** Which of the streets with this name p belongs to. '' when there is only one. */
   const spot = async p => Object.entries((await shared(p.settlement))[p.street_name] || {}).find(([, ids]) => ids.includes(p.id))?.[0] || '';
-  const say = (key, l, v = {}) => TEXT[key][l].replace(/\{(\w+)\}/g, (_, k) => v[k]);
+  const say = (key, l, v = {}) => put(TEXT[key][l], l, v);
   const day = (iso, l) => (l === 'el' ? iso.split('-').reverse().join('/') : new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
   const lang = () => document.documentElement.lang;
 

@@ -11,6 +11,7 @@ The addresses and columns under data/v1/ are a promise to other people's program
 import csv, datetime, html, io, json, math, os, re, shutil, sys, unicodedata, zipfile
 import build_narrowest, page_folds, spreadsheet, town_files
 from address import SITE
+from figures import figure, put
 
 VERSION, ZOOM = 'v1', 16
 WIDEST, PACK = 11, 400_000                    # the largest square that one file of pack_squares() holds, and its bytes: about as many as the fullest single square has
@@ -432,9 +433,9 @@ def build(data, page, out):
 # --- the description, once as blocks, then as a page and as the README in the download
 
 def described(texts, towns, sources, lang):
-    T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'open.{key}'][lang])
-    n = lambda v: str(v).replace('.', ',') if lang == 'el' else str(v)
-    many = lambda v: f'{v:,}'.replace(',', '.' if lang == 'el' else ',')
+    T = lambda key, **v: put(texts[f'open.{key}'][lang], lang, v)
+    n = lambda v: figure(str(v), lang)
+    many = lambda v: figure(v, lang) if lang == 'el' else f'{v:,}'
     link = lambda text, url: ('link', text, url)
     fields = lambda columns: ('table', [T('field'), T('meaning')], [[('code', c), T(f'field.{c}')] for c in columns])
     words = lambda group: [[('code', k.split('.', 3)[3]), T(k[5:])] for k in texts if k.startswith(f'open.value.{group}.')]

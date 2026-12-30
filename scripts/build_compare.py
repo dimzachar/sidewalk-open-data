@@ -14,6 +14,7 @@ import html, json, re
 import build_grades, own_finding, page_folds, town_files
 from address import SITE
 from page_folds import fold, folds, tabs
+from figures import figure, put
 
 LIMITS, LEAST, HALF, MARGIN = (1.5, 1.0), 10, .5, 5
 AREAS = ('whole', 'centre')
@@ -107,9 +108,9 @@ def no_grade(texts, towns, reasons, n, lang):
 
 def content(texts, towns, lists, reasons, given, lang, day, worst):
     esc = html.escape
-    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'compare.{key}'][lang])
+    def T(key, **v): return put(texts[f'compare.{key}'][lang], lang, v)
     G = lambda key, **v: build_grades.words(texts, lang, key, **v)
-    num = lambda v, d=0: f'{v:.{d}f}'.replace('.', ',' if lang == 'el' else '.')
+    num = lambda v, d=0: figure(v, lang, d)
     name = lambda n: towns[n]['name'][lang]
     link = lambda n: f'<a href="./#{n}">{esc(name(n))}</a>'
     today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day

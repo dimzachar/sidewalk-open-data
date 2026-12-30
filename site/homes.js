@@ -4,6 +4,7 @@
    - Two shares stand side by side only when they mean the same, see together(). There is no overall score, and unknown is never taken for narrow.
    tests/test_homes.py works the figures out again from the data. */
 const Homes = (() => {
+  __NUMBER__; // figure() and put() of number.js: scripts/build_site.py puts them here
   const RADIUS = 400, SURE = 2000, HALF = 0.5; // as in around-here.js: metres around a place, metres of street sides that must be read, and their share of all sides
   const MARGIN = 5, LIMITS = [1.5, 1.0], OPEN = 0.01; // as in scripts/build_compare.py: points that are no difference, limits for "narrow", and how much a class may leave open at a limit
   const REACH = 2000, OFF = 100, TRIES = 25; // metres: how far a school may be, how far it may lie from a street, and how many are tried
@@ -11,8 +12,8 @@ const Homes = (() => {
   const SIDES = ['a', 'b'], KINDS = ['school', 'health'];
   const { towns, text } = JSON.parse(document.getElementById('known').textContent);
 
-  const lang = () => document.documentElement.lang, num = (v, d) => { const s = d == null ? String(v) : v.toFixed(d); return lang() === 'el' ? s.replace('.', ',') : s; };
-  const W = (key, v = {}) => text[key][lang()].replace(/\{(\w+)\}/g, (_, k) => v[k]);
+  const lang = () => document.documentElement.lang, num = (v, d) => figure(v, lang(), d);
+  const W = (key, v = {}) => put(text[key][lang()], lang(), v);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
   const width = w => num(w, Number.isInteger(w * 10) ? 1 : 2), ten = m => Math.round(m / 10) * 10;
 

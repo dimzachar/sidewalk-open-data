@@ -5,9 +5,11 @@ import in_the_way, pytest
 from test_in_the_way import ONCE, OWN, ROOT, ROWS, SIDES, TEXT, is_poor, kinds, letter, stretch, told
 from test_map import ready
 from test_report import report, section, streets, text
+from test_figures import amount
+from figures import put
 
 RATED = ('poor', 'fair', 'good')
-T = lambda key, lang='el', **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[key][lang])
+T = lambda key, lang='el', **v: put(TEXT[key][lang], lang, v)
 state = lambda p, d: p[f'survey_sidewalk_{d}_condition']
 driven = lambda p: p['road_class'] not in ('pedestrian', 'steps') and not p['survey_pedestrian_street'] and not p['survey_steps']
 read = lambda path: json.loads((ROOT / '_site' / path).read_text(encoding='utf8'))
@@ -63,12 +65,12 @@ def test_the_letter_about_a_place_adds_up_the_streets_that_it_names(visit, kind)
     for x in (max(named, key=lambda x: len(x['streets'])), min(named, key=lambda x: len(x['streets']))):
         page = visit(390, 844, town=''); page.goto(f"{page.site}{kind}#athens/{x['at'][0]},{x['at'][1]}"); page.locator('.pic img').wait_for()
         for lang, body in (('el', page.input_value('#body')), ('en', page.locator('main:visible .english').text_content())):
-            rows = len(re.findall(r'^- .* \(\d+ (?:μ\.|m)\): ', body.split('Walkable')[0], re.M)); some = [n for i, *n in x['poor'] if i < rows]; assert min(3, len(x['streets'])) <= rows
+            rows = len(re.findall(r'^- .* \([\d.]+ (?:μ\.|m)\): ', body.split('Walkable')[0], re.M)); some = [n for i, *n in x['poor'] if i < rows]; assert min(3, len(x['streets'])) <= rows
             assert T('school.poor', lang, year='2022', n=sum(n[0] for n in some), all=sum(n[1] for n in some)) in body and len(body.split()) <= 430 and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n|\.\.', body)
         assert not page.problems
 
 def test_the_question_counts_the_stretches_of_its_five_streets():
-    asked = read('athens-question.json'); names = re.findall(r'^\d\. (.*): \d+ ', asked['el'][2], re.M); assert len(names) == 5
+    asked = read('athens-question.json'); names = re.findall(r'^\d\. (.*): [\d.]+ ', asked['el'][2], re.M); assert len(names) == 5
     here = [p for p in ROWS if p['street_name'] in names and p['road_class'] not in ('pedestrian', 'steps') and all(p[f'survey_sidewalk_{d}_class_m'] in ('none', '<1.0') for d in SIDES)]; want = metres(both(here))
     for lang in asked: assert asked[lang][3].startswith(T('question.text.poor', lang, year='2022', n=round(want[0]), all=round(want[1]))), lang
     assert not any(WHY['en'] in ' '.join(read(f'{t}-question.json')['en']) for t in ('rafina', 'chania'))
@@ -77,7 +79,7 @@ def test_the_question_counts_the_stretches_of_its_five_streets():
 def test_the_report_counts_the_streets_to_look_at_first(visit, town, button):
     page = visit(town=town, locale='el-GR'); assert len(report(page, button)) <= 4; fix = section(page, 'fix'); names, part = set(streets(fix)), town[-1] if button == '#sum-print' else None
     here = [p for p in ROWS if p['street_name'] in names and part in (None, str(p['district'])) and driven(p) and all(p[f'survey_sidewalk_{d}_class_m'] for d in SIDES)]
-    said = text(fix.locator('.poor')); assert near([int(n) for n in re.search(r'(\d+) από (\d+) μ', said).groups()], metres(both(here))) and WHY['el'] in said and not page.problems
+    said = text(fix.locator('.poor')); assert near([amount(n) for n in re.search(r'([\d.]+) από ([\d.]+) μ', said).groups()], metres(both(here))) and WHY['el'] in said and not page.problems
 
 def test_the_report_of_a_town_without_a_rating_says_nothing(visit):
     page = visit(town='rafina'); ready(page); report(page); assert section(page, 'fix').locator('.poor').count() == 0 and not page.problems

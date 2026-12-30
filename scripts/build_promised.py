@@ -20,6 +20,7 @@ sections  [page, route, street, side, from, to, metres] for every sidewalk that 
 import json, os
 import town_files
 from build_question import finding, words
+from figures import figure
 
 def load(data, town):
     path = f'{data}/promised/{town}.json'
@@ -28,7 +29,7 @@ def load(data, town):
 
 def _figures(d, lang):
     """The figures and sources that both texts name, written in this language."""
-    comma = lambda m: f'{m:g}'.replace('.', ',' if lang == 'el' else '.')
+    comma = lambda m: figure(m, lang)
     def day(s): y, m, n = s.split('-'); return f'{int(n)}/{int(m)}/{y}' if lang == 'el' else f'{int(n)} {MONTHS[int(m) - 1]} {y}'
     site = lambda url: url.split('/')[2].removeprefix('www.')
     def street(name):

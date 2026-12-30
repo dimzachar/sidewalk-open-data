@@ -18,6 +18,7 @@ import build_open_data, page_folds, town_files
 from address import SITE
 from latin import greek
 from page_folds import fold, folds, tabs
+from figures import figure, put
 
 LIMITS, REACH, TIE, SAME, ACROSS, BOTH_WAYS, BESIDE = (1.5, 1.0), 15, 5, 5, 50, 100, 12
 KINDS = ('study', 'surveyed', 'outline')      # the first that a side has counts; tags and estimates never do
@@ -158,8 +159,8 @@ def write(page, out, name, texts, content, found):
 
 def words(texts, name, lang):
     """T for the texts of a page, and how it writes a number, a day and a width."""
-    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'{name}.{key}'][lang])
-    num = lambda v, d=1: f'{v:.{d}f}'.replace('.', ',' if lang == 'el' else '.')
+    def T(key, **v): return put(texts[f'{name}.{key}'][lang], lang, v)
+    num = lambda v, d=1: figure(v, lang, d)
     date = lambda d: '/'.join(reversed(d.split('-'))) if lang == 'el' else d
     def size(w):
         low, high = w['min_m'], w['max_m']; whole = lambda v: num(v, 2 if round(v, 1) != v else 1)
