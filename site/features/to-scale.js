@@ -20,13 +20,13 @@ const BLANK = { walk: 1.5, road: 4 }; // metres given to what nobody measured, w
 let who = 'wheelchair', last;
 const tall = () => (who === 'wheelchair' ? 1.5 : 1.85); // metres, the height of the frame
 
-/** Whether somebody who needs so many metres fits on a sidewalk. least is what an obstacle leaves of it, where that was measured. */
-export function verdict(w, least, need) {
+/** Whether somebody who needs so many metres fits on a sidewalk. least is what an obstacle leaves of it, where that was measured. visited: a plan describes obstacles there that this map does not show, as in ../fit.js. */
+export function verdict(w, least, need, visited) {
   if (!w) return 'unknown';
   if (w.figure === 'none') return 'none';
   if (w.figure === 'class' ? w.max_m != null && w.max_m <= need : w.min_m < need) return 'narrow';
   if (least && least.min_m < need) return 'obstacle';
-  return w.min_m != null && w.min_m >= need ? 'fits' : 'unsure';
+  return w.min_m != null && w.min_m >= need && !visited ? 'fits' : 'unsure';
 }
 
 // ---- those who walk, seen from the front. Drawn in metres, with the feet at 0
@@ -97,7 +97,7 @@ function cut(c, D, C, f, { x, y, w, h, x0, m, ground, near }, mark) {
   let free = [x1, x2];
   if (one) { const at = near ? x1 + (x2 - x1) * 0.5 - (f.whole && x2 - x1 > 4 * m ? 1.3 * m : 0) : 0; stand([at - (need * m) / 2, at + (need * m) / 2, 1], ground, 'fits', need); free = f.whole ? [at + (need * m) / 2, x2] : [0, 0]; }
   else [f.left, f.right].forEach((k, i) => {
-    const is = verdict(k, f.least[i], need); if (is === 'unknown') return;
+    const is = verdict(k, f.least[i], need, f.visited); if (is === 'unknown') return;
     const from = is === 'none' ? 0 : is === 'obstacle' ? f.least[i].min_m : k.figure === 'class' ? (k.max_m ?? need) : k.min_m, reach = need * m;
     stand(i ? [x3 - reach, x3, -1] : [x0, x0 + reach, 1], is === 'none' ? ground : ground - kerb, is, from);
     if (i) free[1] = Math.min(free[1], x3 - reach); else free[0] = Math.max(free[0], x0 + reach);
@@ -144,7 +144,7 @@ function draw({ T, num }, f, x) {
       const at = i ? WIDE - SIDE - box : SIDE;
       c.fillStyle = C.sea; c.fillRect(at, 556, box, 390);
       cut(c, D, C, f, { x: at, y: 556, w: box, h: 390, x0: i ? at + box - wall - wide * M : at + wall, m: M, ground: 911, near: true }, mark);
-      const is = verdict(k, f.least[i], need), [label, w] = x.labels[i * 2], mid = at + box / 2; c.textAlign = 'center';
+      const is = verdict(k, f.least[i], need, f.visited), [label, w] = x.labels[i * 2], mid = at + box / 2; c.textAlign = 'center';
       let b = D.write(c, w, mid, 948, { weight: 800, from: 56, to: 36, width: box, color: C.ink, gap: 1.04 });
       b = D.write(c, label, mid, b, { from: 29, to: 24, width: box, most: 2, color: C.ink });
       if (is !== 'unknown') D.write(c, T(SAYS[is]), mid, b + 2, { weight: 800, from: 32, to: 25, width: box, most: 2, color: ['fits', 'unsure'].includes(is) ? C.ink : C.w0 });
@@ -165,7 +165,7 @@ export default {
     await Share.drawer(get);
     const [index, there, beside] = await Promise.all([get('data/v1/index.json'), Picture.near(get, p.xy[0]), nameless(p, lang),
       ...[600, 800].map(w => document.fonts.load(Picture.drawing.font(w, 40), 'Αα Aa').catch(() => 0))]);
-    const s = there.find(o => o.id === p.id && o.town === p.settlement), f = Picture.facts(s);
+    const s = there.find(o => o.id === p.id && o.town === p.settlement), f = { ...Picture.facts(s), visited: !!p.visit_date };
     if (![f.left, f.right, f.road, f.whole].some(Boolean)) { box.innerHTML = `<div class="un">${T('to-scale.nothing')}</div>`; return; }
     const name = document.createElement('i'); name.innerHTML = p.street_name ? spell(p.street_name) : T('card.unnamed');
     const x = Picture.texts({ T, num, lang, name: name.textContent, beside }, s, f, index), url = Share.link(p, part), one = f.whole || f.foot;
@@ -184,7 +184,7 @@ export default {
       if (!box.isConnected || now !== who) return; // the visitor went on
       if (last) URL.revokeObjectURL(last);
       last = URL.createObjectURL(blob);
-      const said = x.labels.map((l, i) => { const is = !one && i !== 1 && verdict(i ? f.right : f.left, f.least[i / 2], need); return l.join(': ') + (is && is !== 'unknown' ? `, ${T(SAYS[is])}` : ''); });
+      const said = x.labels.map((l, i) => { const is = !one && i !== 1 && verdict(i ? f.right : f.left, f.least[i / 2], need, f.visited); return l.join(': ') + (is && is !== 'unknown' ? `, ${T(SAYS[is])}` : ''); });
       img.src = last; img.alt = [x.name, x.where, x.plan, x.say, ...said, x.notes, x.sources].filter(Boolean).join('. ').replace(/\.\./g, '.');
       save.href = last; save.download = `${file}-${now}.png`;
       box.querySelector('.send')?.remove();

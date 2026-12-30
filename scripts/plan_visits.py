@@ -2,7 +2,7 @@
 
 data/visits/<town>.csv has one row for each width in the text: the PDF page, the street, the two cross streets, the side as the plan says it (both, north, south, east or west) and the
 narrowest and widest width in metres. All names are OpenStreetMap's. A later row takes the place of an earlier one, for the
-exceptions inside a longer part.
+exceptions inside a longer part. A row without a width is a part that the plan describes, but whose width is left out here: it only marks the stretches as visited.
 
 Not every sentence of the plan is a row. docs/towns/chalandri.md lists those that are left out, such as a range from narrow to wide that does not say which block is which.
 """
@@ -18,7 +18,7 @@ APART = 35             # how far, in metres, the two carriageways of a divided r
 
 def rows(path):
     with open(path, encoding='utf-8', newline='') as f:
-        return [{**r, 'page': int(r['page']), **{k: float(r[k]) for k in ('narrowest_m', 'widest_m')}} for r in csv.DictReader(f)]
+        return [{**r, 'page': int(r['page']), **{k: float(r[k]) if r[k] else None for k in ('narrowest_m', 'widest_m')}} for r in csv.DictReader(f)]
 
 def place(q): return round(q[0]), round(q[1])
 

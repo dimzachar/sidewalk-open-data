@@ -1,7 +1,9 @@
 /* Whether the sidewalks of a stretch are wide enough for somebody, by their total width. Used by the card of a street and by features/who-fits.js.
    - A side is wide enough only when all of its width class is: Athens' "1.0-2.0" is not enough for 1.5 m. It is too narrow when the class ends at or under the need.
      Anything else, and a side without a width, is unknown. A width in metres counts at its narrowest point, where the source gives that.
-   - It is never the clear passage: nothing here says that somebody can pass. */
+   - It is never the clear passage: nothing here says that somebody can pass.
+   - Where a plan describes a street after a visit (visit_date, Chalandri), its text also speaks of obstacles, which this map does not show. There a wide sidewalk is not called wide enough, but unknown:
+     only what is too narrow or missing is certain. */
 const Fit = (() => {
   const SIDES = ['left', 'right'];
   /** Where the width of a side begins and ends, in metres. null when it is unknown. */
@@ -17,7 +19,7 @@ const Fit = (() => {
   // a width that was measured is too narrow only below the need, a class also when it ends there
   const short = ([from, to], need) => to < need || (to === need && from < to);
   /** One wide side is enough. The street is too narrow only when both sides are known to be. */
-  const judge = (p, need, s = both(p)) => (s.some(r => r && r[0] >= need) ? 'fits' : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown');
+  const judge = (p, need, s = both(p)) => (s.some(r => r && r[0] >= need) ? (p.visit_date ? 'unknown' : 'fits') : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown');
   /** The sides that are wide enough by themselves. */
   const wide = (p, need) => SIDES.filter(d => range(p, d)?.[0] >= need);
   /** The width left at the narrowest obstacle of a side, where the source measured it. */
@@ -26,7 +28,7 @@ const Fit = (() => {
   const cramped = (p, d) => (atObstacle(p, d) ?? Infinity) < 0.9;
   /** No sidewalk at all. One that begins at 0 m and gets wider is missing only in places. */
   const missing = (p, d) => range(p, d)?.[1] === 0 && !(p[`survey_sidewalk_${d}_max_m`] ?? p[`visit_sidewalk_${d}_max_m`]);
-  /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known.
+  /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known. 'wide' where only the sidewalk's own width is enough and obstacles are left out.
       A sidewalk of which an obstacle leaves nothing is there, so it is never called missing: 'blocked' on both sides, 'blocked_one' where the other side has none. */
   function card(p, need) {
     if (p.survey_sidewalk_narrower_m == null) {
@@ -35,7 +37,7 @@ const Fit = (() => {
       if (blocked && gone + blocked === 2) return gone ? 'blocked_one' : 'blocked';
     }
     const s = both(p).map((r, i) => { const o = atObstacle(p, SIDES[i]); return r && o != null && o < r[1] ? [Math.min(r[0], o), o] : r; });
-    return s.every(r => !r) ? null : judge(p, need, s);
+    return s.every(r => !r) ? null : p.visit_date && s.some(r => r && r[0] >= need) ? 'wide' : judge(p, need, s);
   }
   /** What to say of the guide path for blind people on a side: 'whole', 'part', 'none', or null. The Greek rule of 2022 lays it in 1.5 m of clear walking space, and on one side of a
       calmed street. So a missing one is said only where the sidewalk is over 2 m wide, and not on a calmed street that has one opposite. */

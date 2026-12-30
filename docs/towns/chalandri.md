@@ -40,7 +40,8 @@ Where a side has an outline, the plan's class and visit are left out: metres mea
 - On a divided road the width goes to the outer side of both carriageways: Vasileos Georgiou II, Agias Paraskevis and Kodrou. The middle of the road has no sidewalk, so it gets no width.
 - "About 1.5 m" on Iroon Polytechneiou is kept as 1.5 m. On its north side from Mykonou to Ethnikis Antistaseos most of it is not paved, and the text calls it impassable.
 - The 6 and 7 m on Ethnikis Antistaseos are the plan's own figures.
-- The text also gives the width left at obstacles, mostly 0.5 m, and the state of the paving. They are not in the dataset yet.
+- A part whose width is left out has a row without a width. It gives its stretches the `visit_date` and nothing else.
+- The text also speaks of obstacles, and they are not in the dataset. So on every stretch with a `visit_date` the site never says that a sidewalk is wide enough for a wheelchair, whatever the source of its width: the card, the wheelchair tool and the drawing to scale say "can't tell" (`site/fit.js`).
 - With the visits, 29% of the sides with a width are under 1.5 m or missing. Without them it was 30%.
 
 ## The outlines of Kato Chalandri

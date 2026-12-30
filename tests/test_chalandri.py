@@ -1,5 +1,5 @@
 """Chalandri: the classes of the municipality's own map, read from a picture, for some streets the widths that its accessibility plan gives after visits, and for some blocks of Kato Chalandri widths measured on its sidewalk outlines."""
-from conftest import choose, find, views, details
+from conftest import choose, find, views, details, stretch
 import csv, json, random, re, sys
 from collections import Counter
 import town_files
@@ -66,7 +66,7 @@ def test_a_visit_has_its_page_and_takes_the_place_of_the_picture_only():
         # one colour of the map for the whole range, so that no block is called narrow or wide by guess
         colour = lambda w: 0 if w == 0 else 1 if w < 1 else 2 if w < 1.5 else 3 if w < 2 else 4
         assert not bad(lambda p: p[page] is None or colour(p[low]) == colour(p[high]) or (p[low], p[high]) == (.7, 1) or colour(p[low]) == 3 and p[high] == 2)
-    assert not bad(lambda p: p['visit_date'] == ('2023-12/2024-01' if any(p[page] for *_, page in VISIT) else None))
+    assert not bad(lambda p: p['visit_date'] in ((None, '2023-12/2024-01') if not any(p[page] for *_, page in VISIT) else ('2023-12/2024-01',)))
     assert not bad(lambda p: p['road_class'] not in ('pedestrian', 'steps') or not any(p[page] for *_, page in VISIT))
     assert 25_000 < sum(p['length_m'] for p in ROWS for *_, page in VISIT if p[page]) < 28_000
     source = town_files.published(ROOT / 'data')['sources'][TOWN['visits']]
@@ -84,6 +84,18 @@ def test_visits_stand_on_the_side_that_the_plan_names():
     assert {w[:2] for w in visited('Εθνικής Αντιστάσεως', 'east')} == {(7, 7), (6, 6), (1, 1), (2, 2), (1.5, 2)}
     assert visited('Χαραυγής', 'west') == {(2.5, 2.5, 274), (1.7, 1.7, 274)} and visited('Χαραυγής', 'east') == {(2.5, 2.5, 274), (0, 0, 274)}
     assert not visited('Επίκουρου') and not visited('Πολύδροσου')      # the text does not say which part or side is narrow
+
+def test_a_street_that_the_plan_describes_is_never_called_wide_enough(visit):
+    """The plan's text also speaks of obstacles there, which this map does not show. So a wide sidewalk is no promise on the card, in the tool or in the drawing, also where its width is from another source or left out."""
+    described = [p for p in ROWS if p['visit_date']]; assert {'Επίκουρου', 'Πολύδροσου', 'Δαναΐδων', 'Σαρανταπόρου'} <= {p['street_name'] for p in described if not any(p[page] for *_, page in VISIT)}
+    page = ready(visit(town='chalandri', locale='en-GB'), False); judge = lambda some: page.evaluate('rows => rows.map(p => [Fit.card(p, .9), ...[.9, 1.5, 2].map(n => Fit.judge(p, n))])', some)
+    said = judge(described); assert not any('fits' in s for s in said) and {'wide', 'narrow', 'none'} <= {s[0] for s in said}
+    assert any('fits' in s for s in judge([p for p in ROWS if not p['visit_date']]))
+    stretch(page, 'chalandri', lambda p: p['street_name'] == 'Κωστή Παλαμά' and p['visit_page_left'] == 256 and p['visit_date'])
+    text = page.inner_text('#fits'); assert text.startswith('Can’t tell if a wheelchair fits.') and 'not counted' in text
+    page.click('#feature-street-to-scale > summary'); drawn = page.locator('#feature-street-to-scale img'); page.wait_for_function("document.querySelector('#feature-street-to-scale img')?.alt")
+    assert 'can’t tell' in drawn.get_attribute('alt') and 'wide enough' not in drawn.get_attribute('alt')
+    page.click('#m-who-fits'); page.locator('#feature-map-who-fits .un').first.wait_for(); assert 'accessibility plan describes' in page.locator('#feature-map-who-fits').text_content() and not page.problems
 
 def test_a_part_of_a_street_is_found_by_its_cross_streets_and_a_bend_does_not_turn_its_side():
     """A street that runs east, bends north and has a gap, with one piece drawn the other way round."""
@@ -124,7 +136,7 @@ def test_known_streets_have_their_class():
 def test_the_class_beside_a_visited_part_agrees_with_the_visit():
     """The picture and the plan's text are two sources. Where one street has both, on parts next to each other, they say the same of most of it."""
     fits = Counter()
-    for street in {p['street_name'] for p in ROWS if p['visit_date']}:
+    for street in {p['street_name'] for p in ROWS if any(p[page] for *_, page in VISIT)}:
         seen = {w for w in visited(street)}; low, high = min(w[0] for w in seen), max(w[1] for w in seen)
         for c, m in classes(street).items(): fits[c != 'none' and float(re.findall(r'[\d.]+', c)[0]) <= high and low <= float(re.findall(r'[\d.]+', c)[-1]) + 97 * (c[0] == '>')] += m
     assert fits[True] > 5000 and fits[True] > .8 * sum(fits.values()), fits

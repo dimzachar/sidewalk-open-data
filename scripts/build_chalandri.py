@@ -92,6 +92,7 @@ def main(cache, data):
     streets = defaultdict(dict)
     for me in read: streets[cut[me][1].get('name')][me] = LineString([q[:2] for q in cut[me][4].coords])
     visits = plan_visits.widths(plan_visits.rows(f'{data}/visits/chalandri.csv'), streets, STOPS_SHORT)
+    said, described = {k: v for k, v in visits.items() if v[0] is not None}, {me for me, _ in visits}      # the plan also describes parts whose width is left out here
     around = unary_union(walks).convex_hull.buffer(60)
     for me, (way, tags, date, k, line) in enumerate(cut):
         kind = tags['highway'].removesuffix('_link'); near = around.intersects(line)
@@ -107,7 +108,7 @@ def main(cache, data):
         middle = lambda s: divided([ml.to_degrees(*p[:2]) for p in line.coords], 'left' if s == 1 else 'right', others)
         for s in classes:
             if usual[s] or on_foot or classes[s] == WALKERS or classes[s] == 'none' and middle(s): classes[s] = None
-        seen = {s: None if usual[s] or on_foot or middle(s) else visits.get((me, d)) for s, d in ((1, 'left'), (-1, 'right'))}
+        seen = {s: None if usual[s] or on_foot or middle(s) else said.get((me, d)) for s, d in ((1, 'left'), (-1, 'right'))}
         for s in classes:
             if seen[s]: classes[s] = None                  # the visits are newer, and say more than the picture
         if walkers and any(seen.values()): walkers = False
@@ -118,7 +119,7 @@ def main(cache, data):
             outline_sidewalk_left_width_m=usual[1], outline_sidewalk_right_width_m=usual[-1],
             outline_sidewalk_left_widest_m=most[1], outline_sidewalk_right_widest_m=most[-1],
             survey_date=SURVEYED if survey else None, survey_sidewalk_left_class_m=classes[1], survey_sidewalk_right_class_m=classes[-1], survey_pedestrian_street=True if walkers else None,
-            visit_date=VISITED if any(seen.values()) else None,
+            visit_date=VISITED if me in described and not on_foot else None,
             **{f'visit_{k}': v for s, d in ((1, 'left'), (-1, 'right')) for k, v in zip((f'sidewalk_{d}_min_m', f'sidewalk_{d}_max_m', f'page_{d}'), seen[s] or (None, None, None))},
             clear_passage_m=None, osm_last_edit=date, best_evidence='outline' if known else 'survey' if survey or any(seen.values()) else 'unknown', confidence='medium' if known or survey or any(seen.values()) else None), line))
     ml.write(data, 'chalandri', features)
