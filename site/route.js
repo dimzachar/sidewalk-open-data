@@ -691,7 +691,12 @@ const Walk = (() => {
     }
 
     for (const k of ENDS) {
-      $(`wk-${k}`).onchange = () => named(k);
+      // a name counts once, when the visitor is done with it. The engine of iPhones sends no change for Enter while it offers names from the list
+      let typed = false;
+      const done = () => { if (typed) (typed = false), named(k); };
+      $(`wk-${k}`).oninput = () => (typed = true);
+      $(`wk-${k}`).onchange = done;
+      $(`wk-${k}`).onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) setTimeout(done); }; // after a name that Enter takes from the list
       $(`wk-pick-${k}`).onclick = () => (pick(picking === k ? null : k), picking || say());
     }
     $('wk-near').onchange = e => {

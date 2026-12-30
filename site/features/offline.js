@@ -25,6 +25,11 @@ function ask(worker, what, tell = () => {}) {
     worker.postMessage(what, [port2]);
   });
 }
+/** The script of this registration, once it runs. Not from serviceWorker.ready: after "Remove" the engine of iPhones still answers there with the one that is gone. */
+const started = r => r.active || new Promise((ok, no) => {
+  const w = r.installing || r.waiting;
+  w.addEventListener('statechange', () => { if (r.active) ok(r.active); else if (w.state === 'redundant') no(Error('sw.js did not start')); });
+});
 const worker = async () => (await navigator.serviceWorker.getRegistration())?.active;
 
 export default {
@@ -66,9 +71,9 @@ export default {
       const own = (busy[town] = { done: 0, all: 0, show: wait, again, text: () => T('offline.fetching', { n: own.all ? Math.floor(100 * own.done / own.all) : 0 }) }); wait();
       let failed;
       try {
-        await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+        const there = await started(await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }));
         navigator.storage?.persist?.().catch(() => {});       // asks the browser not to clear it when space is short. It may say no
-        await ask((await navigator.serviceWorker.ready).active, { ask: 'keep', town }, ({ done, all }) => { const was = own.text(); own.done = done; own.all = all; if (own.text() !== was) own.show(); });
+        await ask(there, { ask: 'keep', town }, ({ done, all }) => { const was = own.text(); own.done = done; own.all = all; if (own.text() !== was) own.show(); });
       } catch (x) { failed = x; }
       delete busy[town];
       if (failed && !failed.full && navigator.onLine) fault(failed, 'keeping a town');
