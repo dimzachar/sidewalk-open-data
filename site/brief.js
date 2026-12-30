@@ -43,7 +43,8 @@ const Brief = (() => {
     // the first line is the headline of the page, whose words already say which part of the town it is about
     if (O.all) list.push(line(`${T('headline.' + area, { n: O.narrow, all: O.all })}. ${T('brief.nothing', { n: O.nothing })}`, `${T('brief.obstacles_basis')} ${from}.`));
     else if (F.sides.read >= SURE) list.push(line(`${t.headline ? t.headline(share(F.sides)) : T('headline.' + area, { n: share(F.sides), part })}.`, basis('brief.basis_sides', F.sides)));
-    list.push(line(F.narrow.bad || !F.missing ? `${T(F.missing ? 'brief.narrow' : 'brief.narrow_only', { bad: size(F.narrow.bad), w })} ${of(F.narrow)}` : T('brief.narrow_zero', { w }), basis('brief.basis', F.narrow)));
+    if (F.narrow.read < SURE && !F.narrow.bad) list.push(line(T('brief.both_few', { read: size(F.narrow.read), all: size(F.narrow.all) }), `${from}.`)); // no street with two bad sides among a few metres says nothing about the town
+    else list.push(line(F.narrow.bad || !F.missing ? `${T(F.missing ? 'brief.narrow' : 'brief.narrow_only', { bad: size(F.narrow.bad), w })} ${of(F.narrow)}` : T('brief.narrow_zero', { w }), basis('brief.basis', F.narrow)));
     if (!F.missing) list.push(`<li>${T('brief.not_marked')}</li>`);
     else if (F.none.bad) list.push(line(`${T('brief.none', { bad: size(F.none.bad) })} ${of(F.none)}`, basis('brief.basis', F.none)));
     else if (F.narrow.bad) list.push(line(T('brief.none_zero'), basis('brief.basis', F.none)));

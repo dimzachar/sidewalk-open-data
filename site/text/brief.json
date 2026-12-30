@@ -79,6 +79,10 @@
   "en": "On {n} of them, nothing is left there.",
   "el": "Σε {n} από αυτά δεν μένει εκεί καθόλου χώρος."
  },
+ "brief.both_few": {
+  "en": "Both sides of a street were read on only {read} of {all}, too little to say on how many streets both are narrow or missing.",
+  "el": "Και οι δύο πλευρές του δρόμου διαβάστηκαν μόνο σε {read} από {all}, πολύ λίγα για να ειπωθεί σε πόσους δρόμους είναι και οι δύο στενές ή λείπουν."
+ },
  "brief.narrow_zero": {
   "en": "On no street that could be read do both sides have a sidewalk {w} or none at all.",
   "el": "Σε κανέναν δρόμο που διαβάστηκε δεν έχουν και οι δύο πλευρές πεζοδρόμιο {w} ή καθόλου πεζοδρόμιο."
