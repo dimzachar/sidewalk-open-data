@@ -3,6 +3,7 @@ import html, json, re
 from pathlib import Path
 import pytest
 import town_files
+from latin import latin
 from test_ask_town import WORDS, opened
 from test_map import ready
 from test_ramps_in_letters import place
@@ -18,7 +19,7 @@ NOT_CLEARED = {'piraeus', 'dafni-ymittos', 'serres', 'larissa', 'eleousa'}
 def test_every_finding_names_its_plan_and_page_and_says_the_same_in_both_languages():
     assert 'chania' in FINDINGS and not NOT_CLEARED & set(FINDINGS) and read('findings.json') == FINDINGS
     for town, x in FINDINGS.items():
-        assert set(x) - {'why'} == {'en', 'el', 'url'} and x['url'].startswith('https://') and re.search(r'\bpages? [\d-]+', x['en']) and re.search(r'σελίδ(α|ες) [\d-]+', x['el']), town
+        assert set(x) - {'why', 'town_hall'} == {'en', 'el', 'url'} and x['url'].startswith('https://') and re.search(r'\bpages? [\d-]+', x['en']) and re.search(r'σελίδ(α|ες) [\d-]+', x['el']), town
         numbers = lambda lang: sorted(re.findall(r'\d+', x[lang])); assert numbers('en') == numbers('el'), town
         assert re.search('municipality’s own', x['en']) and 'του ίδιου του δήμου' in x['el'], town
         assert 'walk' in TOWNS[town]['map']['views'] or 'why' in x, town      # without a share of its own the page has nothing that it could differ from, but must say what is still unknown
@@ -31,6 +32,22 @@ def test_the_question_for_the_council_quotes_it_beside_the_headline_with_its_add
     for lang, text in read(f'{town}-question.json').items():
         own = FINDINGS[town]; assert own[lang] in text[1].split('\n') or f"{own[lang]} {own.get('why', {}).get(lang)}" in text[1].split('\n')
         assert own['url'] in text[-2] and sum(p.count(own[lang]) for p in text) == 1
+
+def test_the_streets_around_a_town_hall_are_narrow_on_both_sides_in_the_data():
+    """The line names streets, so each stretch around the building must have both sides under 1.5 m, or none, and each street must be named."""
+    towns = [t for t, x in FINDINGS.items() if 'town_hall' in x]; assert 'elefsina' in towns
+    for town in towns:
+        hall = FINDINGS[town]['town_hall']; found = {s['id']: s for s in read(f'data/v1/towns/{town}.json')['stretches']}; on = [found[i] for i in hall['stretches']]
+        for s in on:
+            sides = {w['side']: w for w in s['widths'] if (w['part'], w['state']) == ('sidewalk', 'existing')}
+            assert set(sides) == {'left', 'right'} and all(w['figure'] == 'none' or w['max_m'] <= 1.5 for w in sides.values()), s['id']
+        for name in {s['street_name'] for s in on}: assert name in hall['el'] and latin(name) in hall['en'], name
+        for lang, text in read(f'{town}-question.json').items(): assert text[1].split('\n').count(hall[lang]) == 1
+
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+def test_the_report_names_the_streets_around_the_town_hall(visit, locale):
+    page = visit(town='elefsina', locale=locale); sheets = report(page); said = flat(page.locator('#paper .own').text_content())
+    assert flat(FINDINGS['elefsina']['town_hall'][locale[:2]]) in said and said in flat(sheets[0].get_text()) and len(sheets) <= 4 and not page.problems
 
 @pytest.mark.parametrize('town, locale', [('chania', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('agia-paraskevi', 'el-GR'), ('larissa', 'en-GB')])
 def test_the_report_has_it_under_the_headline(visit, town, locale):

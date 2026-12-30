@@ -4,7 +4,7 @@ paragraphs of a plain text in the order of PARTS. scripts/build_worst.py runs it
 It counts nothing itself: the headline and what it covers are those of the town's picture (build_town_pictures.py), the streets the first FIRST of /worst/<town>. So it has the same limits: only
 surveyed widths, and only towns that have such a list. A town without a list whose plan promised
 wider sidewalks has a question about that instead, from scripts/build_promised.py. A town with neither, whose own plan finds something about its sidewalks (docs/findings.md), has a short question
-about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring(). A town with widths and none of these has one about its accessibility plan: about_plan_only(). Where that is fair it opens with a figure for the whole town: of_the_town().
+about that finding: about_finding(). It names no street and no figure of the map, but those around the town hall where the plan shows them narrow (town_hall). Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring(). A town with widths and none of these has one about its accessibility plan: about_plan_only(). Where that is fair it opens with a figure for the whole town: of_the_town().
 What is known of that plan stands in the other questions too, as one line with the question about it: about_plan(). Lamia's speaks of its plan already.
 A town with widths and no list whose survey also rated whole sidewalks ("found" in the map of its file, Orestiada) has one about what that found: about_survey().
 Any other town has an empty file, {}, and the page shows no question there.
@@ -86,7 +86,7 @@ def about_finding(texts, town, t):
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); own_words = lambda k: f'{k}.{town}' if f'question.text.{k}.{town}' in texts else k
         year, month = about['published'].split('-') if about['published_from'] == 'file' else ('', '')      # a date that the plan prints is in the finding itself
-        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else [])]),
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else []), *([own['town_hall'][lang]] if 'town_hall' in own else [])]),
                      '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('finding.since', own_words('finding.plan'), own_words('finding.others'))), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *address]), W('sign')]
     return out
 
