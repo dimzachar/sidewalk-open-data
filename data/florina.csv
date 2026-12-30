@@ -1,239 +1,239 @@
-﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,clear_passage_m,osm_last_edit,best_evidence,confidence
-flo-87677400-0,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,5.3,south,north,,,,,2026-06-16,unknown,
-flo-87677400-1,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,31.3,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87677400-2,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,31.3,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87677400-3,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,58.5,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87677400-4,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,58.5,south-west,north-east,,,,,2026-06-16,unknown,
-flo-87677405-0,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,42.5,south-east,north-west,,none,>2.0,,2026-06-16,survey,medium
-flo-87677405-1,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,42.5,south-east,north-west,,none,>2.0,,2026-06-16,survey,medium
-flo-87677405-2,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,42.5,south,north,,none,>2.0,,2026-06-16,survey,medium
-flo-87677405-3,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,46.2,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87677405-4,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,46.2,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87677415-0,florina,87677415,Καλλέργη,residential,48.6,south,north,,1.0-1.5,1.0-1.5,,2026-06-16,survey,medium
-flo-87677415-1,florina,87677415,Καλλέργη,residential,45.1,south,north,,1.0-1.5,1.6-2.0,,2026-06-16,survey,medium
-flo-87677415-2,florina,87677415,Καλλέργη,residential,47.0,south,north,,1.6-2.0,,,2026-06-16,survey,medium
-flo-87677415-3,florina,87677415,Καλλέργη,residential,52.6,south,north,,1.0-1.5,1.0-1.5,,2026-06-16,survey,medium
-flo-87677415-4,florina,87677415,Καλλέργη,residential,52.6,south,north,,1.0-1.5,1.0-1.5,,2026-06-16,survey,medium
-flo-87677425-0,florina,87677425,Αερόπου,residential,49.1,south,north,,1.6-2.0,1.0-1.5,,2026-06-16,survey,medium
-flo-87677425-1,florina,87677425,Αερόπου,residential,49.1,south,north,,1.6-2.0,1.0-1.5,,2026-06-16,survey,medium
-flo-87699823-0,florina,87699823,Αιμιλιανού,residential,16.4,south-east,north-west,,,,,2026-06-16,unknown,
-flo-87699828-0,florina,87699828,,secondary,12.9,north-east,south-west,,,,,2026-06-16,unknown,
-flo-87699832-0,florina,87699832,,living_street,15.8,east,west,,,,,2026-06-16,unknown,
-flo-87699834-0,florina,87699834,,residential,16.4,north-east,south-west,,,,,2026-06-16,unknown,
-flo-87699886-0,florina,87699886,Παπακωνσταντίνου Νερέτης,residential,40.1,south-west,north-east,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87699886-1,florina,87699886,Παπακωνσταντίνου Νερέτης,residential,40.1,south-west,north-east,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87699887-0,florina,87699887,Πούλακα,residential,33.2,south-east,north-west,,1.0-1.5,,,2026-06-16,survey,medium
-flo-87699888-0,florina,87699888,Κρέσνας,residential,43.9,north-east,south-west,,1.6-2.0,1.0-1.5,,2026-06-16,survey,medium
-flo-87699888-1,florina,87699888,Κρέσνας,residential,43.9,north-east,south-west,,1.6-2.0,,,2026-06-16,survey,medium
-flo-87699895-0,florina,87699895,Ναούσης,living_street,40.7,west,east,,>2.0,1.0-1.5,,2026-06-16,survey,medium
-flo-87699900-0,florina,87699900,,living_street,3.4,east,west,,,,,2026-06-16,unknown,
-flo-87699936-0,florina,87699936,Παύλου Κύρου,residential,56.1,north,south,,1.0-1.5,<1.0,,2026-06-16,survey,medium
-flo-87699936-1,florina,87699936,Παύλου Κύρου,residential,56.1,north,south,,1.0-1.5,<1.0,,2026-06-16,survey,medium
-flo-87699936-2,florina,87699936,Παύλου Κύρου,residential,38.7,north,south,,1.0-1.5,<1.0,,2026-06-16,survey,medium
-flo-87699936-3,florina,87699936,Παύλου Κύρου,residential,38.7,north,south,,1.0-1.5,<1.0,,2026-06-16,survey,medium
-flo-87703865-0,florina,87703865,Σταμπουλή,residential,33.1,south-west,north-east,,<1.0,<1.0,,2026-06-16,survey,medium
-flo-87703865-1,florina,87703865,Σταμπουλή,residential,33.1,south-west,north-east,,<1.0,<1.0,,2026-06-16,survey,medium
-flo-87703868-0,florina,87703868,Σαρανταπόρου,tertiary,56.3,north-east,south-west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87703868-1,florina,87703868,Σαρανταπόρου,tertiary,35.2,north-east,south-west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87703868-2,florina,87703868,Σαρανταπόρου,tertiary,32.4,north-east,south-west,,>2.0,,,2026-06-16,survey,medium
-flo-87703868-3,florina,87703868,Σαρανταπόρου,tertiary,20.7,north-east,south-west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87703868-4,florina,87703868,Σαρανταπόρου,tertiary,44.4,north-east,south-west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87703868-5,florina,87703868,Σαρανταπόρου,tertiary,44.4,north-east,south-west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87703868-6,florina,87703868,Σαρανταπόρου,tertiary,35.8,north-east,south-west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-87703877-0,florina,87703877,Στέφανου Δραγούμη,tertiary,32.8,west,east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87703877-1,florina,87703877,Στέφανου Δραγούμη,tertiary,32.8,west,east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87703877-2,florina,87703877,Στέφανου Δραγούμη,tertiary,44.3,west,east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87703877-3,florina,87703877,Στέφανου Δραγούμη,tertiary,44.3,west,east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87703877-4,florina,87703877,Στέφανου Δραγούμη,tertiary,27.6,north-west,south-east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87703877-5,florina,87703877,Στέφανου Δραγούμη,tertiary,36.7,north-west,south-east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87703877-6,florina,87703877,Στέφανου Δραγούμη,tertiary,36.7,north-west,south-east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87704013-1,florina,87704013,Ελευθερίας,living_street,51.8,north,south,,,<1.0,,2026-06-16,survey,medium
-flo-87704013-2,florina,87704013,Ελευθερίας,living_street,45.2,north,south,,<1.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87704013-3,florina,87704013,Ελευθερίας,living_street,51.8,north,south,,<1.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87704013-4,florina,87704013,Ελευθερίας,living_street,51.8,north,south,,<1.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87704013-5,florina,87704013,Ελευθερίας,living_street,38.5,north,south,,<1.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87704013-6,florina,87704013,Ελευθερίας,living_street,48.9,north,south,,<1.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87704013-7,florina,87704013,Ελευθερίας,living_street,48.9,north,south,,<1.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87704013-8,florina,87704013,Ελευθερίας,living_street,46.0,north,south,,none,1.6-2.0,,2026-06-16,survey,medium
-flo-87704013-9,florina,87704013,Ελευθερίας,living_street,46.0,north-west,south-east,,none,1.6-2.0,,2026-06-16,survey,medium
-flo-87704013-10,florina,87704013,Ελευθερίας,living_street,46.0,north,south,,none,1.6-2.0,,2026-06-16,survey,medium
-flo-87704101-0,florina,87704101,Αβέρωφ,living_street,48.5,south-west,north-east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87704101-1,florina,87704101,Αβέρωφ,living_street,37.5,south-west,north-east,,,1.6-2.0,,2026-06-16,survey,medium
-flo-87704101-2,florina,87704101,Αβέρωφ,living_street,37.5,south,north,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87711017-2,florina,87711017,Αφροδίτης,living_street,18.8,north,south,,,<1.0,,2026-06-16,survey,medium
-flo-87726637-3,florina,87726637,Αβέρωφ,living_street,56.5,north,south,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-87726637-4,florina,87726637,Αβέρωφ,living_street,56.5,north-east,south-west,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-117089194-0,florina,117089194,Νικολάου Χάσου,residential,54.8,north,south,,1.6-2.0,1.6-2.0,,2026-10-23,survey,medium
-flo-117089194-1,florina,117089194,Νικολάου Χάσου,residential,37.0,north,south,,1.6-2.0,1.6-2.0,,2026-10-23,survey,medium
-flo-117089194-2,florina,117089194,Νικολάου Χάσου,residential,37.0,north,south,,1.6-2.0,1.6-2.0,,2026-10-23,survey,medium
-flo-117089194-3,florina,117089194,Νικολάου Χάσου,residential,55.8,north-west,south-east,,1.6-2.0,1.6-2.0,,2026-10-23,survey,medium
-flo-117089194-4,florina,117089194,Νικολάου Χάσου,residential,55.8,north-west,south-east,,1.6-2.0,1.6-2.0,,2026-10-23,survey,medium
-flo-117089194-5,florina,117089194,Νικολάου Χάσου,residential,43.3,north-west,south-east,,1.6-2.0,1.6-2.0,,2026-10-23,survey,medium
-flo-117089194-6,florina,117089194,Νικολάου Χάσου,residential,43.3,north-west,south-east,,1.6-2.0,1.6-2.0,,2026-10-23,survey,medium
-flo-117092234-0,florina,117092234,Πέλλης,residential,31.8,east,west,,,none,,2026-06-16,survey,medium
-flo-117162671-0,florina,117162671,Αμύντα,residential,10.3,north-west,south-east,,,,,2026-04-19,unknown,
-flo-117162671-1,florina,117162671,Αμύντα,residential,35.6,north,south,,>2.0,1.6-2.0,,2026-04-19,survey,medium
-flo-117162671-2,florina,117162671,Αμύντα,residential,45.4,north,south,,>2.0,1.6-2.0,,2026-04-19,survey,medium
-flo-117162672-0,florina,117162672,Βασιλέως Φιλίππου,residential,35.0,west,east,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-117162672-1,florina,117162672,Βασιλέως Φιλίππου,residential,35.0,west,east,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-117162672-2,florina,117162672,Βασιλέως Φιλίππου,residential,26.7,west,east,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-117162673-0,florina,117162673,Μητροπόλεως,residential,37.7,north,south,,<1.0,>2.0,,2018-12-19,survey,medium
-flo-117162673-1,florina,117162673,Μητροπόλεως,residential,37.7,north,south,,<1.0,>2.0,,2018-12-19,survey,medium
-flo-117162674-0,florina,117162674,Μητροπόλεως,residential,38.2,north,south,,,>2.0,,2018-12-20,survey,medium
-flo-117162675-0,florina,117162675,Ταγματάρχου Φουλεδάκη,residential,34.2,east,west,,1.6-2.0,1.6-2.0,,2026-04-19,survey,medium
-flo-117162675-1,florina,117162675,Ταγματάρχου Φουλεδάκη,residential,34.2,east,west,,1.6-2.0,1.6-2.0,,2026-04-19,survey,medium
-flo-117162680-0,florina,117162680,Μεγαρόβου,residential,35.8,south-east,north-west,,<1.0,<1.0,,2018-12-19,survey,medium
-flo-117162680-1,florina,117162680,Μεγαρόβου,residential,35.8,south-east,north-west,,<1.0,<1.0,,2018-12-19,survey,medium
-flo-117162680-2,florina,117162680,Μεγαρόβου,residential,42.2,south,north,,<1.0,1.0-1.5,,2018-12-19,survey,medium
-flo-117162680-3,florina,117162680,Μεγαρόβου,residential,42.2,south,north,,<1.0,1.0-1.5,,2018-12-19,survey,medium
-flo-117162680-4,florina,117162680,Μεγαρόβου,residential,42.2,south-east,north-west,,<1.0,1.0-1.5,,2018-12-19,survey,medium
-flo-117162682-0,florina,117162682,Σαρανταπόρου,tertiary,47.2,south-west,north-east,,1.6-2.0,>2.0,,2026-11-09,survey,medium
-flo-117162682-1,florina,117162682,Σαρανταπόρου,tertiary,47.2,south-west,north-east,,1.6-2.0,>2.0,,2026-11-09,survey,medium
-flo-117162690-0,florina,117162690,Παύλου Μελά,tertiary,43.4,south,north,,>2.0,,,2026-06-16,survey,medium
-flo-117162690-1,florina,117162690,Παύλου Μελά,tertiary,33.2,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-117162690-2,florina,117162690,Παύλου Μελά,tertiary,33.2,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-117162690-3,florina,117162690,Παύλου Μελά,tertiary,33.3,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-117162690-4,florina,117162690,Παύλου Μελά,tertiary,49.9,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-117162690-5,florina,117162690,Παύλου Μελά,tertiary,49.9,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-117162690-6,florina,117162690,Παύλου Μελά,tertiary,49.9,south,north,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-117163123-0,florina,117163123,Βασιλέως Γεωργίου,residential,48.7,west,east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-117163123-1,florina,117163123,Βασιλέως Γεωργίου,residential,39.2,west,east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-117163123-2,florina,117163123,Βασιλέως Γεωργίου,residential,39.2,west,east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-117163313-0,florina,117163313,Μητροπολίτου Ιωαννικίου,residential,39.0,east,west,,1.0-1.5,>2.0,,2019-01-09,survey,medium
-flo-117163372-0,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,50.2,south,north,,<1.0,1.0-1.5,,2026-06-16,survey,medium
-flo-117163372-1,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,50.2,south,north,,<1.0,1.0-1.5,,2026-06-16,survey,medium
-flo-117163372-2,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,54.6,south,north,,<1.0,1.0-1.5,,2026-06-16,survey,medium
-flo-117163372-3,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,54.6,south,north,,,1.0-1.5,,2026-06-16,survey,medium
-flo-117163372-4,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,47.6,south,north,,<1.0,1.0-1.5,,2026-06-16,survey,medium
-flo-117194682-0,florina,117194682,Πρεσπών,residential,50.7,north,south,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-117194682-1,florina,117194682,Πρεσπών,residential,48.4,north,south,,1.6-2.0,1.0-1.5,,2025-02-21,survey,medium
-flo-117194682-2,florina,117194682,Πρεσπών,residential,48.4,north,south,,1.6-2.0,1.0-1.5,,2025-02-21,survey,medium
-flo-117194682-3,florina,117194682,Πρεσπών,residential,42.2,north,south,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-117194682-4,florina,117194682,Πρεσπών,residential,42.2,north,south,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-117221863-0,florina,117221863,Λοχαγού Μόδη,residential,38.1,east,west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-117221863-1,florina,117221863,Λοχαγού Μόδη,residential,38.1,east,west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-117221867-0,florina,117221867,Βογατσικού,tertiary,56.9,south,north,,1.6-2.0,1.0-1.5,,2026-06-16,survey,medium
-flo-117221867-1,florina,117221867,Βογατσικού,tertiary,56.9,south,north,,1.6-2.0,1.0-1.5,,2026-06-16,survey,medium
-flo-117221870-0,florina,117221870,Παπασταύρου Τσάμη,residential,55.0,east,west,,none,none,,2024-12-26,survey,medium
-flo-117221871-0,florina,117221871,Πέλλης,residential,53.4,north-east,south-west,,1.6-2.0,,,2025-10-14,survey,medium
-flo-117221871-1,florina,117221871,Πέλλης,residential,53.4,north,south,,1.6-2.0,,,2025-10-14,survey,medium
-flo-117221871-2,florina,117221871,Πέλλης,residential,31.7,north-east,south-west,,none,none,,2025-10-14,survey,medium
-flo-117221871-3,florina,117221871,Πέλλης,residential,31.7,north-east,south-west,,none,none,,2025-10-14,survey,medium
-flo-117222219-0,florina,117222219,Κοζάνης,residential,8.2,north,south,,,,,2022-06-03,unknown,
-flo-117335251-0,florina,117335251,Καπετάν Κώττα,residential,43.4,south,north,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-117335251-1,florina,117335251,Καπετάν Κώττα,residential,43.4,south,north,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-117455673-0,florina,117455673,Σταμπουλή,residential,44.3,east,west,,1.0-1.5,<1.0,,2026-06-16,survey,medium
-flo-117465705-0,florina,117465705,Ολυμπιάδος,tertiary,43.5,south-east,north-west,,,<1.0,,2025-02-21,survey,medium
-flo-117465705-1,florina,117465705,Ολυμπιάδος,tertiary,43.5,south,north,,<1.0,<1.0,,2025-02-21,survey,medium
-flo-117465705-2,florina,117465705,Ολυμπιάδος,tertiary,43.5,south,north,,<1.0,<1.0,,2025-02-21,survey,medium
-flo-117465705-3,florina,117465705,Ολυμπιάδος,tertiary,47.7,south,north,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-117465705-4,florina,117465705,Ολυμπιάδος,tertiary,47.7,south-east,north-west,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-117465705-5,florina,117465705,Ολυμπιάδος,tertiary,47.7,south-east,north-west,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-117465840-0,florina,117465840,Σπηλιάδου,residential,50.3,south-east,north-west,,1.0-1.5,,,2025-02-21,survey,medium
-flo-117465840-1,florina,117465840,Σπηλιάδου,residential,50.3,south-east,north-west,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-117465840-2,florina,117465840,Σπηλιάδου,residential,50.3,south,north,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-117465840-3,florina,117465840,Σπηλιάδου,residential,37.6,south,north,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-117465840-4,florina,117465840,Σπηλιάδου,residential,37.6,south,north,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-117465840-5,florina,117465840,Σπηλιάδου,residential,36.3,south-east,north-west,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-117465840-6,florina,117465840,Σπηλιάδου,residential,36.3,south-east,north-west,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-117689825-6,florina,117689825,Καραβίτη,residential,40.6,east,west,,1.0-1.5,1.0-1.5,,2024-12-26,survey,medium
-flo-117689825-7,florina,117689825,Καραβίτη,residential,36.7,north-east,south-west,,1.0-1.5,1.0-1.5,,2024-12-26,survey,medium
-flo-117689825-8,florina,117689825,Καραβίτη,residential,54.2,north-east,south-west,,1.0-1.5,1.6-2.0,,2024-12-26,survey,medium
-flo-117689825-9,florina,117689825,Καραβίτη,residential,26.8,east,west,,1.6-2.0,1.6-2.0,,2024-12-26,survey,medium
-flo-139198267-0,florina,139198267,Αρριανού,tertiary,16.5,south,north,,>2.0,>2.0,,2026-09-08,survey,medium
-flo-157976760-1,florina,157976760,Βογατσικού,residential,48.2,north,south,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-157993054-0,florina,157993054,Καπετάν Βαγγέλη,residential,45.6,north,south,,<1.0,1.0-1.5,,2025-02-21,survey,medium
-flo-157993054-1,florina,157993054,Καπετάν Βαγγέλη,residential,24.9,north,south,,<1.0,1.0-1.5,,2025-02-21,survey,medium
-flo-157993054-2,florina,157993054,Καπετάν Βαγγέλη,residential,28.1,north-west,south-east,,<1.0,1.0-1.5,,2025-02-21,survey,medium
-flo-157993054-3,florina,157993054,Καπετάν Βαγγέλη,residential,31.8,north-west,south-east,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-157993054-4,florina,157993054,Καπετάν Βαγγέλη,residential,31.8,north,south,,1.0-1.5,1.0-1.5,,2025-02-21,survey,medium
-flo-157993054-5,florina,157993054,Καπετάν Βαγγέλη,residential,11.4,north-east,south-west,,,,,2025-02-21,unknown,
-flo-157993055-0,florina,157993055,Λυσιμάχου,residential,40.3,west,east,,1.0-1.5,<1.0,,2025-02-21,survey,medium
-flo-158016185-0,florina,158016185,Σωκράτους,residential,41.9,east,west,,1.0-1.5,1.0-1.5,,2024-06-12,survey,medium
-flo-158016185-1,florina,158016185,Σωκράτους,residential,41.9,east,west,,1.0-1.5,1.0-1.5,,2024-06-12,survey,medium
-flo-158025053-0,florina,158025053,Σταμπουλή,residential,33.5,west,east,,<1.0,<1.0,,2025-02-21,survey,medium
-flo-158025053-1,florina,158025053,Σταμπουλή,residential,33.5,west,east,,<1.0,<1.0,,2025-02-21,survey,medium
-flo-158025055-0,florina,158025055,,residential,45.2,south-east,north-west,,1.0-1.5,1.0-1.5,,2022-07-27,survey,medium
-flo-158025062-0,florina,158025062,Παύλου Ρακοβίτη,residential,48.3,north-west,south-east,,,<1.0,,2022-07-27,survey,medium
-flo-158025064-0,florina,158025064,Ταγματάρχου Σωτηρίου,residential,46.6,north,south,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-158025064-1,florina,158025064,Ταγματάρχου Σωτηρίου,residential,46.6,north,south,,1.6-2.0,1.6-2.0,,2025-02-21,survey,medium
-flo-158043232-0,florina,158043232,Παλαιολόγου,residential,50.5,west,east,,<1.0,<1.0,,2025-02-21,survey,medium
-flo-158043232-1,florina,158043232,Παλαιολόγου,residential,50.5,west,east,,<1.0,<1.0,,2025-02-21,survey,medium
-flo-158043233-0,florina,158043233,Παύλου Ρακοβίτη,residential,45.9,east,west,,<1.0,<1.0,,2024-12-29,survey,medium
-flo-158043233-1,florina,158043233,Παύλου Ρακοβίτη,residential,45.9,east,west,,<1.0,<1.0,,2024-12-29,survey,medium
-flo-158043239-0,florina,158043239,Σωκράτους,residential,44.5,west,east,,<1.0,<1.0,,2024-06-12,survey,medium
-flo-158043243-0,florina,158043243,Παπακωνσταντίνου Νερέτης,residential,27.7,north-east,south-west,,,,,2026-06-16,unknown,
-flo-158072376-1,florina,158072376,,residential,48.5,south,north,,,,,2021-07-08,unknown,
-flo-158246329-0,florina,158246329,Αρριανού,tertiary,47.2,south,north,,<1.0,<1.0,,2025-02-21,survey,medium
-flo-161369565-0,florina,161369565,Σίνη Κοντογούρη,residential,49.5,west,east,,1.0-1.5,1.0-1.5,,2018-12-19,survey,medium
-flo-161369565-1,florina,161369565,Σίνη Κοντογούρη,residential,32.7,west,east,,1.0-1.5,1.0-1.5,,2018-12-19,survey,medium
-flo-161369565-2,florina,161369565,Σίνη Κοντογούρη,residential,32.0,south-west,north-east,,,1.0-1.5,,2018-12-19,survey,medium
-flo-161369565-3,florina,161369565,Σίνη Κοντογούρη,residential,32.0,south-west,north-east,,1.0-1.5,1.0-1.5,,2018-12-19,survey,medium
-flo-161369565-4,florina,161369565,Σίνη Κοντογούρη,residential,37.1,west,east,,1.0-1.5,1.0-1.5,,2018-12-19,survey,medium
-flo-161369565-5,florina,161369565,Σίνη Κοντογούρη,residential,37.1,south-west,north-east,,1.0-1.5,1.0-1.5,,2018-12-19,survey,medium
-flo-295199650-0,florina,295199650,Μεγάλου Αλεξάνδρου,tertiary,54.7,north,south,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-298994540-0,florina,298994540,25ης Μαρτίου,residential,38.0,north-east,south-west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-298994540-1,florina,298994540,25ης Μαρτίου,residential,24.2,north-east,south-west,,,>2.0,,2026-06-16,survey,medium
-flo-298994540-2,florina,298994540,25ης Μαρτίου,residential,48.0,north-east,south-west,,1.6-2.0,>2.0,,2026-06-16,survey,medium
-flo-298994540-3,florina,298994540,25ης Μαρτίου,residential,21.6,north-east,south-west,,,1.6-2.0,,2026-06-16,survey,medium
-flo-298994540-4,florina,298994540,25ης Μαρτίου,residential,24.5,north-east,south-west,,>2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-298994540-5,florina,298994540,25ης Μαρτίου,residential,3.1,north-east,south-west,,,,,2026-06-16,unknown,
-flo-298994605-0,florina,298994605,Ιωάννη Άρτη,secondary,54.4,east,west,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-298994605-1,florina,298994605,Ιωάννη Άρτη,secondary,16.7,east,west,,,1.6-2.0,,2026-06-16,survey,medium
-flo-298994605-2,florina,298994605,Ιωάννη Άρτη,secondary,37.2,east,west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-298994605-3,florina,298994605,Ιωάννη Άρτη,secondary,37.2,east,west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-298994605-4,florina,298994605,Ιωάννη Άρτη,secondary,50.2,east,west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-298994605-5,florina,298994605,Ιωάννη Άρτη,secondary,50.2,south-east,north-west,,none,>2.0,,2026-06-16,survey,medium
-flo-298994605-6,florina,298994605,Ιωάννη Άρτη,secondary,50.2,south-east,north-west,,none,>2.0,,2026-06-16,survey,medium
-flo-298994605-7,florina,298994605,Ιωάννη Άρτη,secondary,34.6,south-east,north-west,,none,1.0-1.5,,2026-06-16,survey,medium
-flo-298994605-8,florina,298994605,Ιωάννη Άρτη,secondary,3.5,east,west,,,,,2026-06-16,unknown,
-flo-344199524-0,florina,344199524,Ελευθερίας,living_street,37.3,north,south,,1.0-1.5,1.6-2.0,,2026-06-16,survey,medium
-flo-344199524-1,florina,344199524,Ελευθερίας,living_street,37.3,north,south,,,1.0-1.5,,2026-06-16,survey,medium
-flo-344199527-0,florina,344199527,Ελευθερίας,residential,8.1,south,north,,,,,2026-06-16,unknown,
-flo-344199527-1,florina,344199527,Ελευθερίας,residential,22.7,south,north,,>2.0,,,2026-06-16,survey,medium
-flo-344199527-2,florina,344199527,Ελευθερίας,residential,33.3,south-east,north-west,,,,,2026-06-16,unknown,
-flo-344199527-3,florina,344199527,Ελευθερίας,residential,33.3,south-east,north-west,,>2.0,<1.0,,2026-06-16,survey,medium
-flo-344199527-4,florina,344199527,Ελευθερίας,residential,6.9,south-east,north-west,,,,,2026-06-16,unknown,
-flo-605873482-0,florina,605873482,Πούλακα,residential,23.7,west,east,,,,,2026-06-16,unknown,
-flo-655932820-0,florina,655932820,,secondary,11.0,east,west,,,,,2025-03-27,unknown,
-flo-655932820-1,florina,655932820,,secondary,4.6,north,south,,,,,2025-03-27,unknown,
-flo-656441498-0,florina,656441498,Ταγματάρχου Φουλεδάκη,residential,50.1,east,west,,>2.0,1.0-1.5,,2018-12-20,survey,medium
-flo-656441498-1,florina,656441498,Ταγματάρχου Φουλεδάκη,residential,34.5,east,west,,>2.0,1.0-1.5,,2018-12-20,survey,medium
-flo-656441498-2,florina,656441498,Ταγματάρχου Φουλεδάκη,residential,34.5,east,west,,>2.0,1.0-1.5,,2018-12-20,survey,medium
-flo-656441499-0,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,34.3,north,south,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-656441499-1,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,13.8,north,south,,,,,2026-06-16,unknown,
-flo-656441499-2,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,30.3,north,south,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-656441499-3,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,34.3,north,south,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-656441499-4,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,34.3,north,south,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-656476054-0,florina,656476054,Αρριανού,tertiary,15.2,north-east,south-west,,,,,2026-09-08,unknown,
-flo-656476059-0,florina,656476059,Αρριανού,tertiary,34.8,south,north,,>2.0,>2.0,,2025-02-21,survey,medium
-flo-656476059-1,florina,656476059,Αρριανού,tertiary,41.7,south,north,,>2.0,>2.0,,2025-02-21,survey,medium
-flo-656476061-0,florina,656476061,,tertiary,6.7,north,south,,,,,2026-09-08,unknown,
-flo-660114836-0,florina,660114836,Λοχαγού Μόδη,residential,21.7,north-east,south-west,,,,,2026-06-16,unknown,
-flo-660131722-0,florina,660131722,Αγίου Γεωργίου,living_street,33.2,north,south,,1.0-1.5,1.0-1.5,,2026-06-16,survey,medium
-flo-660423698-0,florina,660423698,Μεγάλου Αλεξάνδρου,tertiary,32.2,north-west,south-east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-660423698-1,florina,660423698,Μεγάλου Αλεξάνδρου,tertiary,35.8,north-west,south-east,,1.6-2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-660423702-0,florina,660423702,Ταγματάρχη Ναούμ,residential,50.4,west,east,,<1.0,<1.0,,2026-06-16,survey,medium
-flo-660423702-1,florina,660423702,Ταγματάρχη Ναούμ,residential,50.4,west,east,,<1.0,<1.0,,2026-06-16,survey,medium
-flo-660423702-2,florina,660423702,Ταγματάρχη Ναούμ,residential,42.7,west,east,,<1.0,<1.0,,2026-06-16,survey,medium
-flo-660423702-3,florina,660423702,Ταγματάρχη Ναούμ,residential,42.7,west,east,,<1.0,<1.0,,2026-06-16,survey,medium
-flo-660423717-0,florina,660423717,Λοχαγού Μόδη,residential,18.9,east,west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-660423720-0,florina,660423720,Λοχαγού Μόδη,residential,31.3,north-east,south-west,,>2.0,1.6-2.0,,2026-06-16,survey,medium
-flo-660423723-0,florina,660423723,Λοχαγού Μόδη,residential,5.2,east,west,,,,,2026-06-16,unknown,
-flo-660423726-0,florina,660423726,Λοχαγού Μόδη,residential,19.6,east,west,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-660423730-0,florina,660423730,Βασιλέως Φιλίππου,residential,21.0,west,east,,1.6-2.0,1.0-1.5,,2019-01-04,survey,medium
-flo-660423732-0,florina,660423732,Βασιλέως Φιλίππου,residential,59.9,west,east,,<1.0,1.0-1.5,,2025-02-21,survey,medium
-flo-660423733-0,florina,660423733,Βασιλέως Φιλίππου,residential,12.6,west,east,,1.6-2.0,,,2019-01-04,survey,medium
-flo-660423734-0,florina,660423734,Βασιλέως Φιλίππου,residential,7.0,west,east,,,,,2019-01-04,unknown,
-flo-661675752-5,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,33.0,north,south,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-661675752-6,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,33.0,north,south,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-661675752-7,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,19.6,north,south,,,,,2026-06-16,unknown,
-flo-661675752-8,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,50.3,north,south,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-661675752-9,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,22.5,north,south,,>2.0,>2.0,,2026-06-16,survey,medium
-flo-661675752-10,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,31.1,north,south,,>2.0,,,2026-06-16,survey,medium
-flo-731203191-0,florina,731203191,,tertiary,12.0,east,west,,,,,2026-10-23,unknown,
-flo-731203191-1,florina,731203191,,tertiary,8.6,north-east,south-west,,,,,2026-10-23,unknown,
-flo-731203191-2,florina,731203191,,tertiary,31.1,north-west,south-east,,,,,2026-10-23,unknown,
-flo-1372122891-0,florina,1372122891,25ης Μαρτίου,residential,10.1,north,south,,,>2.0,,2026-06-16,survey,medium
-flo-1571054519-0,florina,1571054519,Αρχιμανδρίτου Παπαθανασίου,residential,43.0,north-east,south-west,,<1.0,<1.0,,2026-11-28,survey,medium
-flo-1571054519-1,florina,1571054519,Αρχιμανδρίτου Παπαθανασίου,residential,43.0,north-east,south-west,,<1.0,<1.0,,2026-11-28,survey,medium
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,survey_sidewalk_left_obstacles,survey_sidewalk_right_obstacles,clear_passage_m,osm_last_edit,best_evidence,confidence
+flo-87677400-0,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,5.3,south,north,,,,,,,2026-06-16,unknown,
+flo-87677400-1,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,31.3,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87677400-2,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,31.3,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87677400-3,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,58.5,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87677400-4,florina,87677400,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,58.5,south-west,north-east,,,,,,,2026-06-16,unknown,
+flo-87677405-0,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,42.5,south-east,north-west,,none,>2.0,,up_to_4,,2026-06-16,survey,medium
+flo-87677405-1,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,42.5,south-east,north-west,,none,>2.0,,up_to_4,,2026-06-16,survey,medium
+flo-87677405-2,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,42.5,south,north,,none,>2.0,,up_to_4,,2026-06-16,survey,medium
+flo-87677405-3,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,46.2,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87677405-4,florina,87677405,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,46.2,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87677415-0,florina,87677415,Καλλέργη,residential,48.6,south,north,,1.0-1.5,1.0-1.5,0,0,,2026-06-16,survey,medium
+flo-87677415-1,florina,87677415,Καλλέργη,residential,45.1,south,north,,1.0-1.5,1.6-2.0,0,0,,2026-06-16,survey,medium
+flo-87677415-2,florina,87677415,Καλλέργη,residential,47.0,south,north,,1.6-2.0,,0,,,2026-06-16,survey,medium
+flo-87677415-3,florina,87677415,Καλλέργη,residential,52.6,south,north,,1.0-1.5,1.0-1.5,0,0,,2026-06-16,survey,medium
+flo-87677415-4,florina,87677415,Καλλέργη,residential,52.6,south,north,,1.0-1.5,1.0-1.5,0,0,,2026-06-16,survey,medium
+flo-87677425-0,florina,87677425,Αερόπου,residential,49.1,south,north,,1.6-2.0,1.0-1.5,,,,2026-06-16,survey,medium
+flo-87677425-1,florina,87677425,Αερόπου,residential,49.1,south,north,,1.6-2.0,1.0-1.5,0,0,,2026-06-16,survey,medium
+flo-87699823-0,florina,87699823,Αιμιλιανού,residential,16.4,south-east,north-west,,,,,,,2026-06-16,unknown,
+flo-87699828-0,florina,87699828,,secondary,12.9,north-east,south-west,,,,,,,2026-06-16,unknown,
+flo-87699832-0,florina,87699832,,living_street,15.8,east,west,,,,,,,2026-06-16,unknown,
+flo-87699834-0,florina,87699834,,residential,16.4,north-east,south-west,,,,,,,2026-06-16,unknown,
+flo-87699886-0,florina,87699886,Παπακωνσταντίνου Νερέτης,residential,40.1,south-west,north-east,,>2.0,>2.0,0,0,,2026-06-16,survey,medium
+flo-87699886-1,florina,87699886,Παπακωνσταντίνου Νερέτης,residential,40.1,south-west,north-east,,>2.0,>2.0,0,0,,2026-06-16,survey,medium
+flo-87699887-0,florina,87699887,Πούλακα,residential,33.2,south-east,north-west,,1.0-1.5,,0,,,2026-06-16,survey,medium
+flo-87699888-0,florina,87699888,Κρέσνας,residential,43.9,north-east,south-west,,1.6-2.0,1.0-1.5,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87699888-1,florina,87699888,Κρέσνας,residential,43.9,north-east,south-west,,1.6-2.0,,up_to_4,,,2026-06-16,survey,medium
+flo-87699895-0,florina,87699895,Ναούσης,living_street,40.7,west,east,,>2.0,1.0-1.5,,,,2026-06-16,survey,medium
+flo-87699900-0,florina,87699900,,living_street,3.4,east,west,,,,,,,2026-06-16,unknown,
+flo-87699936-0,florina,87699936,Παύλου Κύρου,residential,56.1,north,south,,1.0-1.5,<1.0,over_7,0,,2026-06-16,survey,medium
+flo-87699936-1,florina,87699936,Παύλου Κύρου,residential,56.1,north,south,,1.0-1.5,<1.0,over_7,0,,2026-06-16,survey,medium
+flo-87699936-2,florina,87699936,Παύλου Κύρου,residential,38.7,north,south,,1.0-1.5,<1.0,,,,2026-06-16,survey,medium
+flo-87699936-3,florina,87699936,Παύλου Κύρου,residential,38.7,north,south,,1.0-1.5,<1.0,0,0,,2026-06-16,survey,medium
+flo-87703865-0,florina,87703865,Σταμπουλή,residential,33.1,south-west,north-east,,<1.0,<1.0,,,,2026-06-16,survey,medium
+flo-87703865-1,florina,87703865,Σταμπουλή,residential,33.1,south-west,north-east,,<1.0,<1.0,,,,2026-06-16,survey,medium
+flo-87703868-0,florina,87703868,Σαρανταπόρου,tertiary,56.3,north-east,south-west,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703868-1,florina,87703868,Σαρανταπόρου,tertiary,35.2,north-east,south-west,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703868-2,florina,87703868,Σαρανταπόρου,tertiary,32.4,north-east,south-west,,>2.0,,up_to_4,,,2026-06-16,survey,medium
+flo-87703868-3,florina,87703868,Σαρανταπόρου,tertiary,20.7,north-east,south-west,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703868-4,florina,87703868,Σαρανταπόρου,tertiary,44.4,north-east,south-west,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703868-5,florina,87703868,Σαρανταπόρου,tertiary,44.4,north-east,south-west,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703868-6,florina,87703868,Σαρανταπόρου,tertiary,35.8,north-east,south-west,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703877-0,florina,87703877,Στέφανου Δραγούμη,tertiary,32.8,west,east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703877-1,florina,87703877,Στέφανου Δραγούμη,tertiary,32.8,west,east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703877-2,florina,87703877,Στέφανου Δραγούμη,tertiary,44.3,west,east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703877-3,florina,87703877,Στέφανου Δραγούμη,tertiary,44.3,west,east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703877-4,florina,87703877,Στέφανου Δραγούμη,tertiary,27.6,north-west,south-east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703877-5,florina,87703877,Στέφανου Δραγούμη,tertiary,36.7,north-west,south-east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87703877-6,florina,87703877,Στέφανου Δραγούμη,tertiary,36.7,north-west,south-east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87704013-1,florina,87704013,Ελευθερίας,living_street,51.8,north,south,,,<1.0,,0,,2026-06-16,survey,medium
+flo-87704013-2,florina,87704013,Ελευθερίας,living_street,45.2,north,south,,<1.0,1.6-2.0,0,over_7,,2026-06-16,survey,medium
+flo-87704013-3,florina,87704013,Ελευθερίας,living_street,51.8,north,south,,<1.0,1.6-2.0,0,over_7,,2026-06-16,survey,medium
+flo-87704013-4,florina,87704013,Ελευθερίας,living_street,51.8,north,south,,<1.0,1.6-2.0,0,over_7,,2026-06-16,survey,medium
+flo-87704013-5,florina,87704013,Ελευθερίας,living_street,38.5,north,south,,<1.0,1.6-2.0,0,over_7,,2026-06-16,survey,medium
+flo-87704013-6,florina,87704013,Ελευθερίας,living_street,48.9,north,south,,<1.0,1.6-2.0,0,over_7,,2026-06-16,survey,medium
+flo-87704013-7,florina,87704013,Ελευθερίας,living_street,48.9,north,south,,<1.0,1.6-2.0,0,over_7,,2026-06-16,survey,medium
+flo-87704013-8,florina,87704013,Ελευθερίας,living_street,46.0,north,south,,none,1.6-2.0,,up_to_4,,2026-06-16,survey,medium
+flo-87704013-9,florina,87704013,Ελευθερίας,living_street,46.0,north-west,south-east,,none,1.6-2.0,,up_to_4,,2026-06-16,survey,medium
+flo-87704013-10,florina,87704013,Ελευθερίας,living_street,46.0,north,south,,none,1.6-2.0,,up_to_4,,2026-06-16,survey,medium
+flo-87704101-0,florina,87704101,Αβέρωφ,living_street,48.5,south-west,north-east,,1.6-2.0,1.6-2.0,,up_to_4,,2026-06-16,survey,medium
+flo-87704101-1,florina,87704101,Αβέρωφ,living_street,37.5,south-west,north-east,,,1.6-2.0,,up_to_4,,2026-06-16,survey,medium
+flo-87704101-2,florina,87704101,Αβέρωφ,living_street,37.5,south,north,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87711017-2,florina,87711017,Αφροδίτης,living_street,18.8,north,south,,,<1.0,,,,2026-06-16,survey,medium
+flo-87726637-3,florina,87726637,Αβέρωφ,living_street,56.5,north,south,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-87726637-4,florina,87726637,Αβέρωφ,living_street,56.5,north-east,south-west,,1.6-2.0,1.6-2.0,,up_to_4,,2026-06-16,survey,medium
+flo-117089194-0,florina,117089194,Νικολάου Χάσου,residential,54.8,north,south,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-10-23,survey,medium
+flo-117089194-1,florina,117089194,Νικολάου Χάσου,residential,37.0,north,south,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-10-23,survey,medium
+flo-117089194-2,florina,117089194,Νικολάου Χάσου,residential,37.0,north,south,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-10-23,survey,medium
+flo-117089194-3,florina,117089194,Νικολάου Χάσου,residential,55.8,north-west,south-east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-10-23,survey,medium
+flo-117089194-4,florina,117089194,Νικολάου Χάσου,residential,55.8,north-west,south-east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-10-23,survey,medium
+flo-117089194-5,florina,117089194,Νικολάου Χάσου,residential,43.3,north-west,south-east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-10-23,survey,medium
+flo-117089194-6,florina,117089194,Νικολάου Χάσου,residential,43.3,north-west,south-east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-10-23,survey,medium
+flo-117092234-0,florina,117092234,Πέλλης,residential,31.8,east,west,,,none,,,,2026-06-16,survey,medium
+flo-117162671-0,florina,117162671,Αμύντα,residential,10.3,north-west,south-east,,,,,,,2026-04-19,unknown,
+flo-117162671-1,florina,117162671,Αμύντα,residential,35.6,north,south,,>2.0,1.6-2.0,0,0,,2026-04-19,survey,medium
+flo-117162671-2,florina,117162671,Αμύντα,residential,45.4,north,south,,>2.0,1.6-2.0,0,0,,2026-04-19,survey,medium
+flo-117162672-0,florina,117162672,Βασιλέως Φιλίππου,residential,35.0,west,east,,1.6-2.0,1.6-2.0,0,0,,2025-02-21,survey,medium
+flo-117162672-1,florina,117162672,Βασιλέως Φιλίππου,residential,35.0,west,east,,1.6-2.0,1.6-2.0,0,0,,2025-02-21,survey,medium
+flo-117162672-2,florina,117162672,Βασιλέως Φιλίππου,residential,26.7,west,east,,1.6-2.0,1.6-2.0,0,0,,2025-02-21,survey,medium
+flo-117162673-0,florina,117162673,Μητροπόλεως,residential,37.7,north,south,,<1.0,>2.0,over_7,over_7,,2018-12-19,survey,medium
+flo-117162673-1,florina,117162673,Μητροπόλεως,residential,37.7,north,south,,<1.0,>2.0,over_7,over_7,,2018-12-19,survey,medium
+flo-117162674-0,florina,117162674,Μητροπόλεως,residential,38.2,north,south,,,>2.0,,over_7,,2018-12-20,survey,medium
+flo-117162675-0,florina,117162675,Ταγματάρχου Φουλεδάκη,residential,34.2,east,west,,1.6-2.0,1.6-2.0,0,0,,2026-04-19,survey,medium
+flo-117162675-1,florina,117162675,Ταγματάρχου Φουλεδάκη,residential,34.2,east,west,,1.6-2.0,1.6-2.0,0,0,,2026-04-19,survey,medium
+flo-117162680-0,florina,117162680,Μεγαρόβου,residential,35.8,south-east,north-west,,<1.0,<1.0,up_to_4,up_to_4,,2018-12-19,survey,medium
+flo-117162680-1,florina,117162680,Μεγαρόβου,residential,35.8,south-east,north-west,,<1.0,<1.0,up_to_4,up_to_4,,2018-12-19,survey,medium
+flo-117162680-2,florina,117162680,Μεγαρόβου,residential,42.2,south,north,,<1.0,1.0-1.5,,,,2018-12-19,survey,medium
+flo-117162680-3,florina,117162680,Μεγαρόβου,residential,42.2,south,north,,<1.0,1.0-1.5,up_to_4,up_to_4,,2018-12-19,survey,medium
+flo-117162680-4,florina,117162680,Μεγαρόβου,residential,42.2,south-east,north-west,,<1.0,1.0-1.5,up_to_4,up_to_4,,2018-12-19,survey,medium
+flo-117162682-0,florina,117162682,Σαρανταπόρου,tertiary,47.2,south-west,north-east,,1.6-2.0,>2.0,0,0,,2026-11-09,survey,medium
+flo-117162682-1,florina,117162682,Σαρανταπόρου,tertiary,47.2,south-west,north-east,,1.6-2.0,>2.0,0,0,,2026-11-09,survey,medium
+flo-117162690-0,florina,117162690,Παύλου Μελά,tertiary,43.4,south,north,,>2.0,,up_to_4,,,2026-06-16,survey,medium
+flo-117162690-1,florina,117162690,Παύλου Μελά,tertiary,33.2,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-117162690-2,florina,117162690,Παύλου Μελά,tertiary,33.2,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-117162690-3,florina,117162690,Παύλου Μελά,tertiary,33.3,south,north,,>2.0,>2.0,,up_to_4,,2026-06-16,survey,medium
+flo-117162690-4,florina,117162690,Παύλου Μελά,tertiary,49.9,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-117162690-5,florina,117162690,Παύλου Μελά,tertiary,49.9,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-117162690-6,florina,117162690,Παύλου Μελά,tertiary,49.9,south,north,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-117163123-0,florina,117163123,Βασιλέως Γεωργίου,residential,48.7,west,east,,1.6-2.0,1.6-2.0,over_7,over_7,,2026-06-16,survey,medium
+flo-117163123-1,florina,117163123,Βασιλέως Γεωργίου,residential,39.2,west,east,,1.6-2.0,1.6-2.0,,,,2026-06-16,survey,medium
+flo-117163123-2,florina,117163123,Βασιλέως Γεωργίου,residential,39.2,west,east,,1.6-2.0,1.6-2.0,over_7,over_7,,2026-06-16,survey,medium
+flo-117163313-0,florina,117163313,Μητροπολίτου Ιωαννικίου,residential,39.0,east,west,,1.0-1.5,>2.0,0,up_to_4,,2019-01-09,survey,medium
+flo-117163372-0,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,50.2,south,north,,<1.0,1.0-1.5,,,,2026-06-16,survey,medium
+flo-117163372-1,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,50.2,south,north,,<1.0,1.0-1.5,,,,2026-06-16,survey,medium
+flo-117163372-2,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,54.6,south,north,,<1.0,1.0-1.5,,,,2026-06-16,survey,medium
+flo-117163372-3,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,54.6,south,north,,,1.0-1.5,,0,,2026-06-16,survey,medium
+flo-117163372-4,florina,117163372,Μητροπολίτη Αυγουστίνου Καντιώτη,living_street,47.6,south,north,,<1.0,1.0-1.5,over_7,0,,2026-06-16,survey,medium
+flo-117194682-0,florina,117194682,Πρεσπών,residential,50.7,north,south,,1.0-1.5,1.0-1.5,up_to_4,up_to_4,,2025-02-21,survey,medium
+flo-117194682-1,florina,117194682,Πρεσπών,residential,48.4,north,south,,1.6-2.0,1.0-1.5,up_to_4,up_to_4,,2025-02-21,survey,medium
+flo-117194682-2,florina,117194682,Πρεσπών,residential,48.4,north,south,,1.6-2.0,1.0-1.5,up_to_4,up_to_4,,2025-02-21,survey,medium
+flo-117194682-3,florina,117194682,Πρεσπών,residential,42.2,north,south,,1.0-1.5,1.0-1.5,up_to_4,up_to_4,,2025-02-21,survey,medium
+flo-117194682-4,florina,117194682,Πρεσπών,residential,42.2,north,south,,1.0-1.5,1.0-1.5,up_to_4,up_to_4,,2025-02-21,survey,medium
+flo-117221863-0,florina,117221863,Λοχαγού Μόδη,residential,38.1,east,west,,>2.0,>2.0,over_7,over_7,,2026-06-16,survey,medium
+flo-117221863-1,florina,117221863,Λοχαγού Μόδη,residential,38.1,east,west,,>2.0,>2.0,over_7,over_7,,2026-06-16,survey,medium
+flo-117221867-0,florina,117221867,Βογατσικού,tertiary,56.9,south,north,,1.6-2.0,1.0-1.5,0,0,,2026-06-16,survey,medium
+flo-117221867-1,florina,117221867,Βογατσικού,tertiary,56.9,south,north,,1.6-2.0,1.0-1.5,0,0,,2026-06-16,survey,medium
+flo-117221870-0,florina,117221870,Παπασταύρου Τσάμη,residential,55.0,east,west,,none,none,,,,2024-12-26,survey,medium
+flo-117221871-0,florina,117221871,Πέλλης,residential,53.4,north-east,south-west,,1.6-2.0,,,,,2025-10-14,survey,medium
+flo-117221871-1,florina,117221871,Πέλλης,residential,53.4,north,south,,1.6-2.0,,,,,2025-10-14,survey,medium
+flo-117221871-2,florina,117221871,Πέλλης,residential,31.7,north-east,south-west,,none,none,,,,2025-10-14,survey,medium
+flo-117221871-3,florina,117221871,Πέλλης,residential,31.7,north-east,south-west,,none,none,,,,2025-10-14,survey,medium
+flo-117222219-0,florina,117222219,Κοζάνης,residential,8.2,north,south,,,,,,,2022-06-03,unknown,
+flo-117335251-0,florina,117335251,Καπετάν Κώττα,residential,43.4,south,north,,1.6-2.0,1.6-2.0,0,0,,2025-02-21,survey,medium
+flo-117335251-1,florina,117335251,Καπετάν Κώττα,residential,43.4,south,north,,1.6-2.0,1.6-2.0,0,0,,2025-02-21,survey,medium
+flo-117455673-0,florina,117455673,Σταμπουλή,residential,44.3,east,west,,1.0-1.5,<1.0,,,,2026-06-16,survey,medium
+flo-117465705-0,florina,117465705,Ολυμπιάδος,tertiary,43.5,south-east,north-west,,,<1.0,,0,,2025-02-21,survey,medium
+flo-117465705-1,florina,117465705,Ολυμπιάδος,tertiary,43.5,south,north,,<1.0,<1.0,0,0,,2025-02-21,survey,medium
+flo-117465705-2,florina,117465705,Ολυμπιάδος,tertiary,43.5,south,north,,<1.0,<1.0,0,0,,2025-02-21,survey,medium
+flo-117465705-3,florina,117465705,Ολυμπιάδος,tertiary,47.7,south,north,,1.6-2.0,1.6-2.0,over_7,over_7,,2025-02-21,survey,medium
+flo-117465705-4,florina,117465705,Ολυμπιάδος,tertiary,47.7,south-east,north-west,,1.6-2.0,1.6-2.0,,over_7,,2025-02-21,survey,medium
+flo-117465705-5,florina,117465705,Ολυμπιάδος,tertiary,47.7,south-east,north-west,,1.6-2.0,1.6-2.0,over_7,over_7,,2025-02-21,survey,medium
+flo-117465840-0,florina,117465840,Σπηλιάδου,residential,50.3,south-east,north-west,,1.0-1.5,,0,,,2025-02-21,survey,medium
+flo-117465840-1,florina,117465840,Σπηλιάδου,residential,50.3,south-east,north-west,,1.0-1.5,1.0-1.5,0,0,,2025-02-21,survey,medium
+flo-117465840-2,florina,117465840,Σπηλιάδου,residential,50.3,south,north,,1.0-1.5,1.0-1.5,0,0,,2025-02-21,survey,medium
+flo-117465840-3,florina,117465840,Σπηλιάδου,residential,37.6,south,north,,1.0-1.5,1.0-1.5,0,0,,2025-02-21,survey,medium
+flo-117465840-4,florina,117465840,Σπηλιάδου,residential,37.6,south,north,,1.0-1.5,1.0-1.5,0,0,,2025-02-21,survey,medium
+flo-117465840-5,florina,117465840,Σπηλιάδου,residential,36.3,south-east,north-west,,1.0-1.5,1.0-1.5,0,0,,2025-02-21,survey,medium
+flo-117465840-6,florina,117465840,Σπηλιάδου,residential,36.3,south-east,north-west,,1.0-1.5,1.0-1.5,0,0,,2025-02-21,survey,medium
+flo-117689825-6,florina,117689825,Καραβίτη,residential,40.6,east,west,,1.0-1.5,1.0-1.5,0,0,,2024-12-26,survey,medium
+flo-117689825-7,florina,117689825,Καραβίτη,residential,36.7,north-east,south-west,,1.0-1.5,1.0-1.5,0,0,,2024-12-26,survey,medium
+flo-117689825-8,florina,117689825,Καραβίτη,residential,54.2,north-east,south-west,,1.0-1.5,1.6-2.0,0,0,,2024-12-26,survey,medium
+flo-117689825-9,florina,117689825,Καραβίτη,residential,26.8,east,west,,1.6-2.0,1.6-2.0,0,0,,2024-12-26,survey,medium
+flo-139198267-0,florina,139198267,Αρριανού,tertiary,16.5,south,north,,>2.0,>2.0,0,0,,2026-09-08,survey,medium
+flo-157976760-1,florina,157976760,Βογατσικού,residential,48.2,north,south,,1.6-2.0,1.6-2.0,,,,2026-06-16,survey,medium
+flo-157993054-0,florina,157993054,Καπετάν Βαγγέλη,residential,45.6,north,south,,<1.0,1.0-1.5,over_7,over_7,,2025-02-21,survey,medium
+flo-157993054-1,florina,157993054,Καπετάν Βαγγέλη,residential,24.9,north,south,,<1.0,1.0-1.5,over_7,over_7,,2025-02-21,survey,medium
+flo-157993054-2,florina,157993054,Καπετάν Βαγγέλη,residential,28.1,north-west,south-east,,<1.0,1.0-1.5,,over_7,,2025-02-21,survey,medium
+flo-157993054-3,florina,157993054,Καπετάν Βαγγέλη,residential,31.8,north-west,south-east,,1.0-1.5,1.0-1.5,,,,2025-02-21,survey,medium
+flo-157993054-4,florina,157993054,Καπετάν Βαγγέλη,residential,31.8,north,south,,1.0-1.5,1.0-1.5,over_7,,,2025-02-21,survey,medium
+flo-157993054-5,florina,157993054,Καπετάν Βαγγέλη,residential,11.4,north-east,south-west,,,,,,,2025-02-21,unknown,
+flo-157993055-0,florina,157993055,Λυσιμάχου,residential,40.3,west,east,,1.0-1.5,<1.0,0,0,,2025-02-21,survey,medium
+flo-158016185-0,florina,158016185,Σωκράτους,residential,41.9,east,west,,1.0-1.5,1.0-1.5,0,0,,2024-06-12,survey,medium
+flo-158016185-1,florina,158016185,Σωκράτους,residential,41.9,east,west,,1.0-1.5,1.0-1.5,0,0,,2024-06-12,survey,medium
+flo-158025053-0,florina,158025053,Σταμπουλή,residential,33.5,west,east,,<1.0,<1.0,0,0,,2025-02-21,survey,medium
+flo-158025053-1,florina,158025053,Σταμπουλή,residential,33.5,west,east,,<1.0,<1.0,0,0,,2025-02-21,survey,medium
+flo-158025055-0,florina,158025055,,residential,45.2,south-east,north-west,,1.0-1.5,1.0-1.5,,over_7,,2022-07-27,survey,medium
+flo-158025062-0,florina,158025062,Παύλου Ρακοβίτη,residential,48.3,north-west,south-east,,,<1.0,,0,,2022-07-27,survey,medium
+flo-158025064-0,florina,158025064,Ταγματάρχου Σωτηρίου,residential,46.6,north,south,,1.6-2.0,1.6-2.0,0,0,,2025-02-21,survey,medium
+flo-158025064-1,florina,158025064,Ταγματάρχου Σωτηρίου,residential,46.6,north,south,,1.6-2.0,1.6-2.0,0,0,,2025-02-21,survey,medium
+flo-158043232-0,florina,158043232,Παλαιολόγου,residential,50.5,west,east,,<1.0,<1.0,0,0,,2025-02-21,survey,medium
+flo-158043232-1,florina,158043232,Παλαιολόγου,residential,50.5,west,east,,<1.0,<1.0,0,0,,2025-02-21,survey,medium
+flo-158043233-0,florina,158043233,Παύλου Ρακοβίτη,residential,45.9,east,west,,<1.0,<1.0,0,0,,2024-12-29,survey,medium
+flo-158043233-1,florina,158043233,Παύλου Ρακοβίτη,residential,45.9,east,west,,<1.0,<1.0,,,,2024-12-29,survey,medium
+flo-158043239-0,florina,158043239,Σωκράτους,residential,44.5,west,east,,<1.0,<1.0,0,0,,2024-06-12,survey,medium
+flo-158043243-0,florina,158043243,Παπακωνσταντίνου Νερέτης,residential,27.7,north-east,south-west,,,,,,,2026-06-16,unknown,
+flo-158072376-1,florina,158072376,,residential,48.5,south,north,,,,,,,2021-07-08,unknown,
+flo-158246329-0,florina,158246329,Αρριανού,tertiary,47.2,south,north,,<1.0,<1.0,,,,2025-02-21,survey,medium
+flo-161369565-0,florina,161369565,Σίνη Κοντογούρη,residential,49.5,west,east,,1.0-1.5,1.0-1.5,0,0,,2018-12-19,survey,medium
+flo-161369565-1,florina,161369565,Σίνη Κοντογούρη,residential,32.7,west,east,,1.0-1.5,1.0-1.5,0,0,,2018-12-19,survey,medium
+flo-161369565-2,florina,161369565,Σίνη Κοντογούρη,residential,32.0,south-west,north-east,,,1.0-1.5,,0,,2018-12-19,survey,medium
+flo-161369565-3,florina,161369565,Σίνη Κοντογούρη,residential,32.0,south-west,north-east,,1.0-1.5,1.0-1.5,0,0,,2018-12-19,survey,medium
+flo-161369565-4,florina,161369565,Σίνη Κοντογούρη,residential,37.1,west,east,,1.0-1.5,1.0-1.5,,,,2018-12-19,survey,medium
+flo-161369565-5,florina,161369565,Σίνη Κοντογούρη,residential,37.1,south-west,north-east,,1.0-1.5,1.0-1.5,0,0,,2018-12-19,survey,medium
+flo-295199650-0,florina,295199650,Μεγάλου Αλεξάνδρου,tertiary,54.7,north,south,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-298994540-0,florina,298994540,25ης Μαρτίου,residential,38.0,north-east,south-west,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-298994540-1,florina,298994540,25ης Μαρτίου,residential,24.2,north-east,south-west,,,>2.0,,up_to_4,,2026-06-16,survey,medium
+flo-298994540-2,florina,298994540,25ης Μαρτίου,residential,48.0,north-east,south-west,,1.6-2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-298994540-3,florina,298994540,25ης Μαρτίου,residential,21.6,north-east,south-west,,,1.6-2.0,,up_to_4,,2026-06-16,survey,medium
+flo-298994540-4,florina,298994540,25ης Μαρτίου,residential,24.5,north-east,south-west,,>2.0,1.6-2.0,0,up_to_4,,2026-06-16,survey,medium
+flo-298994540-5,florina,298994540,25ης Μαρτίου,residential,3.1,north-east,south-west,,,,,,,2026-06-16,unknown,
+flo-298994605-0,florina,298994605,Ιωάννη Άρτη,secondary,54.4,east,west,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-298994605-1,florina,298994605,Ιωάννη Άρτη,secondary,16.7,east,west,,,1.6-2.0,,,,2026-06-16,survey,medium
+flo-298994605-2,florina,298994605,Ιωάννη Άρτη,secondary,37.2,east,west,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-298994605-3,florina,298994605,Ιωάννη Άρτη,secondary,37.2,east,west,,>2.0,>2.0,up_to_4,,,2026-06-16,survey,medium
+flo-298994605-4,florina,298994605,Ιωάννη Άρτη,secondary,50.2,east,west,,>2.0,>2.0,up_to_4,0,,2026-06-16,survey,medium
+flo-298994605-5,florina,298994605,Ιωάννη Άρτη,secondary,50.2,south-east,north-west,,none,>2.0,,0,,2026-06-16,survey,medium
+flo-298994605-6,florina,298994605,Ιωάννη Άρτη,secondary,50.2,south-east,north-west,,none,>2.0,,0,,2026-06-16,survey,medium
+flo-298994605-7,florina,298994605,Ιωάννη Άρτη,secondary,34.6,south-east,north-west,,none,1.0-1.5,,0,,2026-06-16,survey,medium
+flo-298994605-8,florina,298994605,Ιωάννη Άρτη,secondary,3.5,east,west,,,,,,,2026-06-16,unknown,
+flo-344199524-0,florina,344199524,Ελευθερίας,living_street,37.3,north,south,,1.0-1.5,1.6-2.0,0,up_to_4,,2026-06-16,survey,medium
+flo-344199524-1,florina,344199524,Ελευθερίας,living_street,37.3,north,south,,,1.0-1.5,,up_to_4,,2026-06-16,survey,medium
+flo-344199527-0,florina,344199527,Ελευθερίας,residential,8.1,south,north,,,,,,,2026-06-16,unknown,
+flo-344199527-1,florina,344199527,Ελευθερίας,residential,22.7,south,north,,>2.0,,0,,,2026-06-16,survey,medium
+flo-344199527-2,florina,344199527,Ελευθερίας,residential,33.3,south-east,north-west,,,,,,,2026-06-16,unknown,
+flo-344199527-3,florina,344199527,Ελευθερίας,residential,33.3,south-east,north-west,,>2.0,<1.0,0,0,,2026-06-16,survey,medium
+flo-344199527-4,florina,344199527,Ελευθερίας,residential,6.9,south-east,north-west,,,,,,,2026-06-16,unknown,
+flo-605873482-0,florina,605873482,Πούλακα,residential,23.7,west,east,,,,,,,2026-06-16,unknown,
+flo-655932820-0,florina,655932820,,secondary,11.0,east,west,,,,,,,2025-03-27,unknown,
+flo-655932820-1,florina,655932820,,secondary,4.6,north,south,,,,,,,2025-03-27,unknown,
+flo-656441498-0,florina,656441498,Ταγματάρχου Φουλεδάκη,residential,50.1,east,west,,>2.0,1.0-1.5,up_to_4,up_to_4,,2018-12-20,survey,medium
+flo-656441498-1,florina,656441498,Ταγματάρχου Φουλεδάκη,residential,34.5,east,west,,>2.0,1.0-1.5,up_to_4,up_to_4,,2018-12-20,survey,medium
+flo-656441498-2,florina,656441498,Ταγματάρχου Φουλεδάκη,residential,34.5,east,west,,>2.0,1.0-1.5,up_to_4,up_to_4,,2018-12-20,survey,medium
+flo-656441499-0,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,34.3,north,south,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-656441499-1,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,13.8,north,south,,,,,,,2026-06-16,unknown,
+flo-656441499-2,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,30.3,north,south,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-656441499-3,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,34.3,north,south,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-656441499-4,florina,656441499,Μεγάλου Αλεξάνδρου,tertiary,34.3,north,south,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-656476054-0,florina,656476054,Αρριανού,tertiary,15.2,north-east,south-west,,,,,,,2026-09-08,unknown,
+flo-656476059-0,florina,656476059,Αρριανού,tertiary,34.8,south,north,,>2.0,>2.0,0,0,,2025-02-21,survey,medium
+flo-656476059-1,florina,656476059,Αρριανού,tertiary,41.7,south,north,,>2.0,>2.0,0,0,,2025-02-21,survey,medium
+flo-656476061-0,florina,656476061,,tertiary,6.7,north,south,,,,,,,2026-09-08,unknown,
+flo-660114836-0,florina,660114836,Λοχαγού Μόδη,residential,21.7,north-east,south-west,,,,,,,2026-06-16,unknown,
+flo-660131722-0,florina,660131722,Αγίου Γεωργίου,living_street,33.2,north,south,,1.0-1.5,1.0-1.5,0,up_to_4,,2026-06-16,survey,medium
+flo-660423698-0,florina,660423698,Μεγάλου Αλεξάνδρου,tertiary,32.2,north-west,south-east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-660423698-1,florina,660423698,Μεγάλου Αλεξάνδρου,tertiary,35.8,north-west,south-east,,1.6-2.0,1.6-2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-660423702-0,florina,660423702,Ταγματάρχη Ναούμ,residential,50.4,west,east,,<1.0,<1.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-660423702-1,florina,660423702,Ταγματάρχη Ναούμ,residential,50.4,west,east,,<1.0,<1.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-660423702-2,florina,660423702,Ταγματάρχη Ναούμ,residential,42.7,west,east,,<1.0,<1.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-660423702-3,florina,660423702,Ταγματάρχη Ναούμ,residential,42.7,west,east,,<1.0,<1.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-660423717-0,florina,660423717,Λοχαγού Μόδη,residential,18.9,east,west,,>2.0,>2.0,over_7,over_7,,2026-06-16,survey,medium
+flo-660423720-0,florina,660423720,Λοχαγού Μόδη,residential,31.3,north-east,south-west,,>2.0,1.6-2.0,over_7,over_7,,2026-06-16,survey,medium
+flo-660423723-0,florina,660423723,Λοχαγού Μόδη,residential,5.2,east,west,,,,,,,2026-06-16,unknown,
+flo-660423726-0,florina,660423726,Λοχαγού Μόδη,residential,19.6,east,west,,>2.0,>2.0,over_7,over_7,,2026-06-16,survey,medium
+flo-660423730-0,florina,660423730,Βασιλέως Φιλίππου,residential,21.0,west,east,,1.6-2.0,1.0-1.5,0,0,,2019-01-04,survey,medium
+flo-660423732-0,florina,660423732,Βασιλέως Φιλίππου,residential,59.9,west,east,,<1.0,1.0-1.5,0,0,,2025-02-21,survey,medium
+flo-660423733-0,florina,660423733,Βασιλέως Φιλίππου,residential,12.6,west,east,,1.6-2.0,,0,,,2019-01-04,survey,medium
+flo-660423734-0,florina,660423734,Βασιλέως Φιλίππου,residential,7.0,west,east,,,,,,,2019-01-04,unknown,
+flo-661675752-5,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,33.0,north,south,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-661675752-6,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,33.0,north,south,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-661675752-7,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,19.6,north,south,,,,,,,2026-06-16,unknown,
+flo-661675752-8,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,50.3,north,south,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-661675752-9,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,22.5,north,south,,>2.0,>2.0,up_to_4,up_to_4,,2026-06-16,survey,medium
+flo-661675752-10,florina,661675752,Μεγάλου Αλεξάνδρου,tertiary,31.1,north,south,,>2.0,,up_to_4,,,2026-06-16,survey,medium
+flo-731203191-0,florina,731203191,,tertiary,12.0,east,west,,,,,,,2026-10-23,unknown,
+flo-731203191-1,florina,731203191,,tertiary,8.6,north-east,south-west,,,,,,,2026-10-23,unknown,
+flo-731203191-2,florina,731203191,,tertiary,31.1,north-west,south-east,,,,,,,2026-10-23,unknown,
+flo-1372122891-0,florina,1372122891,25ης Μαρτίου,residential,10.1,north,south,,,>2.0,,up_to_4,,2026-06-16,survey,medium
+flo-1571054519-0,florina,1571054519,Αρχιμανδρίτου Παπαθανασίου,residential,43.0,north-east,south-west,,<1.0,<1.0,,over_7,,2026-11-28,survey,medium
+flo-1571054519-1,florina,1571054519,Αρχιμανδρίτου Παπαθανασίου,residential,43.0,north-east,south-west,,<1.0,<1.0,over_7,over_7,,2026-11-28,survey,medium

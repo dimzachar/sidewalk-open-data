@@ -21,6 +21,7 @@
   "walk_classes": "access",
   "about": "rafina",
   "source": "rafina",
+  "state": "obstacles",
   "surveyed": "2021",
   "download": "rafina"
  },
@@ -38,8 +39,8 @@
    "el": "Τα πλάτη προέρχονται από χάρτη του ΣΒΑΚ του δήμου, Σεπτέμβριος 2021. Δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα, γι’ αυτό μερικοί δρόμοι δεν μπόρεσαν να διαβαστούν και είναι άγνωστοι."
   },
   "from.rafina": {
-   "en": "<b><a href=\"https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf\">Mobility plan, Municipality of Rafina-Pikermi</a>, chapter 8, September 2021.</b> The map on PDF page 7 shows the sidewalk width class of each side of a street in Rafina and Pikermi. By VMC Techniki for the municipality. The site offers its content under <a href=\"https://rafina-pikermi.gr/oroi-chrisis/\">CC BY 3.0</a>.",
-   "el": "<b><a href=\"https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf\">ΣΒΑΚ, Δήμος Ραφήνας - Πικερμίου</a>, κεφάλαιο 8, Σεπτέμβριος 2021.</b> Ο χάρτης στη σελίδα 7 του PDF δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά του δρόμου, στη Ραφήνα και το Πικέρμι. Από τη VMC Τεχνική για τον δήμο. Ο ιστότοπος διαθέτει το περιεχόμενό του με άδεια <a href=\"https://rafina-pikermi.gr/oroi-chrisis/\">CC BY 3.0</a>."
+   "en": "<b><a href=\"https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf\">Mobility plan, Municipality of Rafina-Pikermi</a>, chapter 8, September 2021.</b> The map on PDF page 7 shows the sidewalk width class of each side of a street in Rafina and Pikermi, and the one on page 10 the state of the sidewalks and their obstacles in the centre of Rafina. By VMC Techniki for the municipality. The site offers its content under <a href=\"https://rafina-pikermi.gr/oroi-chrisis/\">CC BY 3.0</a>.",
+   "el": "<b><a href=\"https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf\">ΣΒΑΚ, Δήμος Ραφήνας - Πικερμίου</a>, κεφάλαιο 8, Σεπτέμβριος 2021.</b> Ο χάρτης στη σελίδα 7 του PDF δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά του δρόμου, στη Ραφήνα και το Πικέρμι, και ο χάρτης στη σελίδα 10 την κατάσταση των πεζοδρομίων και τα εμπόδιά τους στο κέντρο της Ραφήνας. Από τη VMC Τεχνική για τον δήμο. Ο ιστότοπος διαθέτει το περιεχόμενό του με άδεια <a href=\"https://rafina-pikermi.gr/oroi-chrisis/\">CC BY 3.0</a>."
   },
   "read.rafina_picture": {
    "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On test maps drawn the same way, where the answer was known, about 97% of the readings were right. Here 79% of the street sides could be read. The rest are unknown.",
@@ -48,6 +49,10 @@
   "read.rafina_shares": {
    "en": "<b>The plan’s own shares differ from these.</b> It counts 53% of the network with no sidewalk, 34% under 1.5 m and 12% wider. The lengths read here give 65%, 26% and 8%. The streets that could not be read do not explain it. Counting only the coloured lines in the plan’s picture, without our streets, gives about 70% with no sidewalk. So the plan’s table does not match its own map, and the plan does not say how it counted. Among the streets that have a sidewalk, the two agree more closely.",
    "el": "<b>Τα ποσοστά του ίδιου του σχεδίου διαφέρουν από αυτά.</b> Μετρά 53% του δικτύου χωρίς πεζοδρόμιο, 34% κάτω από 1,5 μ. και 12% φαρδύτερα. Τα μήκη που διαβάστηκαν εδώ δίνουν 65%, 26% και 8%. Οι δρόμοι που δεν διαβάστηκαν δεν εξηγούν τη διαφορά. Αν μετρηθούν μόνο οι χρωματιστές γραμμές της εικόνας του σχεδίου, χωρίς τους δικούς μας δρόμους, περίπου το 70% δεν έχει πεζοδρόμιο. Άρα ο πίνακας του σχεδίου δεν ταιριάζει με τον δικό του χάρτη, και το σχέδιο δεν λέει πώς μέτρησε. Στους δρόμους που έχουν πεζοδρόμιο, τα δύο συμφωνούν περισσότερο."
+  },
+  "read.rafina_obstacles": {
+   "en": "<b>In the centre of Rafina the plan also rates the state of the sidewalks</b> (PDF page 10), in three steps: many obstacles and broken slabs, obstacles with slabs in good condition, and few or no obstacles with slabs in very good condition. It often rates parts of a block differently. The card gives the step that holds along more than half of the sidewalk, and otherwise none.",
+   "el": "<b>Στο κέντρο της Ραφήνας το σχέδιο βαθμολογεί και την κατάσταση των πεζοδρομίων</b> (σελίδα 10 του PDF), σε τρεις βαθμίδες: πολλά εμπόδια και σπασμένες πλάκες, εμπόδια με πλάκες σε καλή κατάσταση, και λίγα ή καθόλου εμπόδια με πλάκες σε πολύ καλή κατάσταση. Συχνά βαθμολογεί διαφορετικά τμήματα του ίδιου τετραγώνου. Η καρτέλα δίνει τη βαθμίδα που ισχύει σε πάνω από το μισό πεζοδρόμιο, αλλιώς καμία."
   },
   "read.rafina_missing": {
    "en": "<b>Unknown for Rafina and Pikermi:</b> road widths, the city plan, crossings and ramps.",
@@ -114,18 +119,18 @@
    "el": "Παρακαλώ να με ενημερώσετε πότε εγκρίθηκε το σχέδιο και πότε θα κατασκευαστεί αυτό το πεζοδρόμιο."
   },
   "take.credits.rafina": {
-   "en": "Widths: Municipality of Rafina-Pikermi, mobility plan, 2021, by VMC Techniki, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, 2021, από τη VMC Τεχνική, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths and obstacles: Municipality of Rafina-Pikermi, mobility plan, 2021, by VMC Techniki, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, read from maps and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη και εμπόδια: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, 2021, από τη VMC Τεχνική, <a href=\"https://creativecommons.org/licenses/by/3.0/gr/\">CC BY 3.0</a>, διαβάστηκαν από χάρτες και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
   "from": ["from.rafina", "from.osm_streets"],
-  "read": ["read.clear", "read.rafina_picture", "read.rafina_shares", "read.rafina_missing"]
+  "read": ["read.clear", "read.rafina_picture", "read.rafina_shares", "read.rafina_obstacles", "read.rafina_missing"]
  },
  "sources": {
   "rafina": {
-   "title": "Mobility plan of the Municipality of Rafina-Pikermi, chapter 8, map on PDF page 7",
-   "title_el": "ΣΒΑΚ Δήμου Ραφήνας - Πικερμίου, κεφάλαιο 8, χάρτης στη σελίδα 7 του PDF",
+   "title": "Mobility plan of the Municipality of Rafina-Pikermi, chapter 8, maps on PDF pages 7 and 10",
+   "title_el": "ΣΒΑΚ Δήμου Ραφήνας - Πικερμίου, κεφάλαιο 8, χάρτες στις σελίδες 7 και 10 του PDF",
    "url": "https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf",
    "published": "2021-09"
   }
@@ -150,6 +155,7 @@
     "el": "Πλάτη: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, κεφάλαιο 8, Σεπτέμβριος 2021, VMC Techniki. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": ["lines", "names"],
+   "marks_left_out": {"in_the_way": "Cleared for the street cards and the letters only."},
    "in_combined_file": true,
    "sources": {
     "survey": "rafina-survey"

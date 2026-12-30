@@ -38,7 +38,7 @@ def test_the_plan_gives_its_own_sidewalk_classes_and_no_other_width():
     assert {p[k] for p in ROWS for k in WALKS} == {None, *(name for name, _ in build.COLOURS)}
     assert all(p['clear_passage_m'] is None for p in ROWS)
     source = TOWN['sources'][TOWN['map']['source']]
-    assert source['url'] == build.PLAN and f'PDF page {build.PAGE}' in source['title']
+    assert source['url'] == build.PLAN and f'PDF pages {build.PAGE} and 52' in source['title']      # the second is the map of obstacles
 
 def test_the_survey_date_is_left_blank_because_the_plan_does_not_state_it():
     assert {p['survey_date'] for p in ROWS} == {None} and TOWN['map']['surveyed'] == 'undated'

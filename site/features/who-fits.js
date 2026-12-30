@@ -63,7 +63,7 @@ export default {
     const to = can.includes(who) ? who : can[0]; // when the widths here do not answer it for this choice, the button names the one that they do
     box.innerHTML = `${choices}<div class="keys">` + ['fits', 'narrow', 'unknown', 'ped'].filter(k => k !== 'ped' || found.ped.length).map(k => `<div class="k" data-found="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${Math.max(2, LOOK[k][1])}px"></i><b>${T(LOOK[k][2])}</b><b>${T('km', { w: km(found[k]) })}</b></div>`).join('') + '</div>'
       + (roads && to ? `<button class="more" data-reach="ask">${to === who ? T('who-fits.reach.ask') : T('who-fits.reach.ask_for', { who: T(WHO[to][1]) })}</button>` : '')
-      + `<div class="un">${hindered.length ? T(`way.fits.${town}`, { n: km(hindered), all: km(found.fits) }) : T('who-fits.clear')}</div><details class="rest"><summary>${T('who-fits.how')}</summary><div>${['who-fits.method', 'who-fits.classes', ...(rows.some(p => p.visit_date) ? ['who-fits.visited'] : [])].map(k => `<p class="s">${T(k)}</p>`).join('')}</div></details>`;
+      + `<div class="un">${hindered.length ? T(`way.fits.${town}`, { n: km(hindered), all: km(found.fits) }) : T('who-fits.clear')}</div><details class="rest"><summary>${T('who-fits.how')}</summary><div>${['who-fits.method', 'who-fits.classes', ...(rows.some(p => p.visit_date) ? ['who-fits.visited'] : []), ...(rows.some(p => Fit.hindered(p, 'left') || Fit.hindered(p, 'right')) ? ['who-fits.marked'] : [])].map(k => `<p class="s">${T(k)}</p>`).join('')}</div></details>`;
     choose();
     const ask = box.querySelector('[data-reach=ask]'); if (ask) ask.onclick = () => { who = to; near = { here, at: null }; again('[data-reach=back]'); };
 

@@ -23,6 +23,7 @@
     "el": "Πολλές πηγές δίνουν ένα εύρος και όχι ένα πλάτος. Ένα πεζοδρόμιο είναι αρκετά φαρδύ μόνο όταν είναι όλο το εύρος του, και πολύ στενό όταν το εύρος τελειώνει στο πλάτος που χρειάζεται ή πιο κάτω. Τα υπόλοιπα, και όσα πεζοδρόμια δεν μέτρησε κανείς, είναι στο «δεν ξέρουμε». Τα σκαλοπάτια δεν περιλαμβάνονται."
   },
   "who-fits.visited": {"en": "On the streets that this municipality’s accessibility plan describes after visits, a sidewalk that is wide enough by itself is under “can’t tell” too, because obstacles there can leave less and are not counted here.", "el": "Στους δρόμους που περιγράφει το σχέδιο αστικής προσβασιμότητας του δήμου μετά από αυτοψίες, και ένα πεζοδρόμιο που από μόνο του είναι αρκετά φαρδύ είναι στο «δεν ξέρουμε», γιατί εκεί τα εμπόδια μπορεί να αφήνουν λιγότερο και δεν υπολογίζονται εδώ."},
+  "who-fits.marked": {"en": "Where this municipality’s plan marks obstacles on a sidewalk that is wide enough by itself, the street is under “can’t tell”, because they can leave less.", "el": "Όπου το σχέδιο του δήμου σημειώνει εμπόδια σε πεζοδρόμιο που από μόνο του είναι αρκετά φαρδύ, ο δρόμος είναι στο «δεν ξέρουμε», γιατί μπορεί να αφήνουν λιγότερο."},
   "who-fits.reach.ask": {"en": "How far in 10 minutes?", "el": "Πόσο μακριά σε 10 λεπτά;"},
   "who-fits.reach.ask_for": {"en": "How far in 10 minutes? For: {who}", "el": "Πόσο μακριά σε 10 λεπτά; Για: {who}"},
   "who-fits.reach.press": {"en": "Press the map where you start.", "el": "Πατήστε στον χάρτη το σημείο όπου ξεκινάτε."},

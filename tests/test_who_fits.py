@@ -26,7 +26,8 @@ def side(p, d, need):
 def judge(p, need):
     if p.get('survey_sidewalk_narrower_m') is not None: return 'fits' if p['survey_sidewalk_wider_m'] >= need else 'narrow'
     s = {side(p, d, need) for d in ('left', 'right')}
-    return ('unknown' if p.get('visit_date') else 'fits') if 'fits' in s else 'narrow' if s == {'narrow'} else 'unknown'
+    free = any(side(p, d, need) == 'fits' and p.get(f'survey_sidewalk_{d}_obstacles') in (None, '0', 'few') for d in ('left', 'right'))      # a plan marks obstacles on the others
+    return ('unknown' if p.get('visit_date') or not free else 'fits') if 'fits' in s else 'narrow' if s == {'narrow'} else 'unknown'
 
 def want(some, who):
     sums = dict.fromkeys(('fits', 'narrow', 'unknown'), 0)

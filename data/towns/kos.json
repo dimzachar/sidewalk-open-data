@@ -21,6 +21,7 @@
   "walk_classes": "enough",
   "about": "kos",
   "source": "kos",
+  "state": "obstacles",
   "surveyed": "undated",
   "download": "kos"
  },
@@ -38,8 +39,8 @@
    "el": "Τα πλάτη προέρχονται από έναν χάρτη του ΣΒΑΚ του δήμου, για μια μικρή περιοχή πίσω από το λιμάνι. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."
   },
   "from.kos": {
-   "en": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">Mobility plan, Municipality of Kos</a>, stage 2.</b> Figure 29, on PDF page 32, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes and one finding of the plan are used.",
-   "el": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">ΣΒΑΚ, Δήμος Κω</a>, στάδιο 2.</b> Η εικόνα 29, στη σελίδα 32 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και μία διαπίστωση του σχεδίου."
+   "en": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">Mobility plan, Municipality of Kos</a>, stage 2.</b> Figure 29, on PDF page 32, shows whether the sidewalk on each side of a street reaches 1.5 m, and figure 30, on page 33, where obstacles leave less. No reuse terms are stated, so the source is credited and only the width classes, these obstacles and one finding of the plan are used.",
+   "el": "<b><a href=\"https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf\">ΣΒΑΚ, Δήμος Κω</a>, στάδιο 2.</b> Η εικόνα 29, στη σελίδα 32 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ., και η εικόνα 30, στη σελίδα 33, πού τα εμπόδια αφήνουν λιγότερο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, αυτά τα εμπόδια και μία διαπίστωση του σχεδίου."
   },
   "read.kos_part": {
    "en": "<b>Only the area around the harbour and Eleftheriou Venizelou was surveyed,</b> about 4.5 km of streets. The rest of the island is unknown. The plan gives no day for this survey. Its traffic counts are from February 2022.",
@@ -53,6 +54,10 @@
    "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On a test map drawn on the same streets, where the answer was known, 99% or more of the readings were right. The real picture is less clean, so expect somewhat less. Here 89% of the street sides could be read. The rest are unknown.",
    "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικό χάρτη στους ίδιους δρόμους, όπου η απάντηση ήταν γνωστή, τουλάχιστον το 99% των αναγνώσεων ήταν σωστό. Η πραγματική εικόνα είναι λιγότερο καθαρή, άρα περιμένετε κάπως λιγότερο. Εδώ διαβάστηκε το 89% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
   },
+  "read.kos_obstacles": {
+   "en": "<b>Where the card speaks of obstacles, the plan marks the whole sidewalk between two streets as “with obstacles, clear width under 1.5 m”</b> (figure 30, PDF page 33). It does not say how much is left, what stands there or on which day it looked. A sidewalk without this mark can have obstacles too.",
+   "el": "<b>Όπου η καρτέλα μιλά για εμπόδια, το σχέδιο σημειώνει όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους ως «με εμπόδια, καθαρό πλάτος κάτω από 1,5 μ.»</b> (εικόνα 30, σελίδα 33 του PDF). Δεν λέει πόσο πλάτος μένει, τι υπάρχει εκεί ή ποια ημέρα έγινε ο έλεγχος. Εμπόδια μπορεί να έχει και ένα πεζοδρόμιο χωρίς αυτή τη σήμανση."
+  },
   "read.kos_absent": {
    "en": "<b>The map has no class for a missing sidewalk.</b> A side without a colour is unknown here, and may have no sidewalk.",
    "el": "<b>Ο χάρτης δεν έχει κατηγορία για πεζοδρόμιο που λείπει.</b> Μια πλευρά χωρίς χρώμα είναι εδώ άγνωστη, και μπορεί να μην έχει πεζοδρόμιο."
@@ -62,8 +67,8 @@
    "el": "<b>Άγνωστα για την Κω:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.kos": {
-   "en": "Widths: Municipality of Kos, mobility plan, stage 2. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Κω, ΣΒΑΚ, στάδιο 2. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths and obstacles: Municipality of Kos, mobility plan, stage 2. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη και εμπόδια: Δήμος Κω, ΣΒΑΚ, στάδιο 2. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
@@ -76,14 +81,15 @@
    "read.kos_part",
    "read.kos_total",
    "read.kos_picture",
+   "read.kos_obstacles",
    "read.kos_absent",
    "read.kos_missing"
   ]
  },
  "sources": {
   "kos": {
-   "title": "Mobility plan of the Municipality of Kos, stage 2, figure 29 (PDF page 32)",
-   "title_el": "ΣΒΑΚ Δήμου Κω, στάδιο 2, εικόνα 29 (σελίδα 32 του PDF)",
+   "title": "Mobility plan of the Municipality of Kos, stage 2, figures 29 and 30 (PDF pages 32 and 33)",
+   "title_el": "ΣΒΑΚ Δήμου Κω, στάδιο 2, εικόνες 29 και 30 (σελίδες 32 και 33 του PDF)",
    "url": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf",
    "published": "2024-03"
   }
@@ -111,6 +117,7 @@
     "lines",
     "names"
    ],
+   "marks_left_out": {"in_the_way": "Cleared for the street cards and the letters only."},
    "in_combined_file": true,
    "sources": {
     "survey": "kos-survey"

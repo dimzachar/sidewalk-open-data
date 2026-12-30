@@ -18,8 +18,12 @@ const Fit = (() => {
   const both = p => (p.survey_sidewalk_narrower_m == null ? SIDES.map(d => range(p, d)) : [p.survey_sidewalk_narrower_m, p.survey_sidewalk_wider_m].map(w => [w, w]));
   // a width that was measured is too narrow only below the need, a class also when it ends there
   const short = ([from, to], need) => to < need || (to === need && from < to);
+  /** What the source of the widths says of obstacles on a whole sidewalk, as a word, or null (Rafina, Kos, Florina). */
+  const onIt = (p, d) => p[`survey_sidewalk_${d}_obstacles`] || null;
+  /** Whether it says that obstacles stand there. It never says how much a wheelchair has left, so such a sidewalk is not called wide enough, but unknown. */
+  const hindered = (p, d) => ![null, '0', 'few'].includes(onIt(p, d));
   /** One wide side is enough. The street is too narrow only when both sides are known to be. */
-  const judge = (p, need, s = both(p)) => (s.some(r => r && r[0] >= need) ? (p.visit_date ? 'unknown' : 'fits') : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown');
+  const judge = (p, need, s = both(p)) => (s.some(r => r && r[0] >= need) ? (p.visit_date || !s.some((r, i) => r && r[0] >= need && !hindered(p, SIDES[i])) ? 'unknown' : 'fits') : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown');
   /** The sides that are wide enough by themselves. */
   const wide = (p, need) => SIDES.filter(d => range(p, d)?.[0] >= need);
   /** The width left at the narrowest obstacle of a side, where the source measured it. */
@@ -46,7 +50,7 @@ const Fit = (() => {
       if (blocked && gone + blocked === 2) return gone ? 'blocked_one' : 'blocked';
     }
     const s = both(p).map((r, i) => { const o = atObstacle(p, SIDES[i]); return r && o != null && o < r[1] ? [Math.min(r[0], o), o] : r; });
-    if (!p.visit_date) return s.every(r => !r) ? null : judge(p, need, s);
+    if (!p.visit_date) { const is = s.every(r => !r) ? null : judge(p, need, s); return is === 'unknown' && s.some(r => r && r[0] >= need) ? 'wide' : is; }
     const own = s.every(r => !r) ? null : judge(p, need, s), told = part(p, need); // Chalandri. What the widths alone show is said first
     if (own === 'narrow') return own;
     if (told?.startsWith('squeezed')) return told;
@@ -58,12 +62,12 @@ const Fit = (() => {
     const at = x => p[`survey_guide_path_${x}`] || null, other = at(d === 'left' ? 'right' : 'left');
     return at(d) !== 'none' || (range(p, d)?.[0] >= 2 && !(p.road_class === 'calmed' && ['whole', 'part'].includes(other))) ? at(d) : null;
   };
-  /** What a survey says of the ramps and the guide path of a whole sidewalk, as {ramps, path}, each a word or null (Orestiada). A missing guide path is said only where the sidewalk is over 2 m wide, as in guide(). */
-  const extras = (p, d) => { const path = p[`survey_sidewalk_${d}_guide_path`]; return { ramps: p[`survey_sidewalk_${d}_ramps`] || null, path: path && (path !== 'none' || range(p, d)?.[0] >= 2) ? path : null }; };
-  /** Whether that is something to repair: no ramps, ramps that are not to standard, or no guide path. */
-  const lacks = (p, d) => { const { ramps, path } = extras(p, d); return ['none', 'not_to_standard'].includes(ramps) || path === 'none'; };
+  /** What a survey says of a whole sidewalk, as {ramps, path, obstacles}, each a word or null: ramps and guide path in Orestiada, obstacles as in onIt(). A missing guide path is said only where the sidewalk is over 2 m wide, as in guide(). */
+  const extras = (p, d) => { const path = p[`survey_sidewalk_${d}_guide_path`]; return { ramps: p[`survey_sidewalk_${d}_ramps`] || null, path: path && (path !== 'none' || range(p, d)?.[0] >= 2) ? path : null, obstacles: onIt(p, d) }; };
+  /** Whether that is something to repair: no ramps, ramps that are not to standard, no guide path, or obstacles. */
+  const lacks = (p, d) => { const { ramps, path } = extras(p, d); return ['none', 'not_to_standard'].includes(ramps) || path === 'none' || hindered(p, d); };
   /** What a side has in a wheelchair's way that can be moved, only where the sidewalk itself has the survey's widest class, over 2 m on average: there clearing it can be enough. A narrower class does not show that.
       loose() in scripts/in_the_way.py is the same. */
   const loose = (p, d) => (p[`survey_sidewalk_${d}_class_m`] === '>2.0' ? (p[`survey_obstacles_${d}`] || '').split(';').filter(k => TOWNS[p.settlement].loose?.includes(k)) : []);
-  return { judge, card, part, wide, guide, extras, lacks, atObstacle, cramped, loose };
+  return { judge, card, part, wide, hindered, guide, extras, lacks, atObstacle, cramped, loose };
 })();

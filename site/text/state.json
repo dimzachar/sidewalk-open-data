@@ -1,6 +1,13 @@
 {
   "state.trees": {"en": "trees: {n}", "el": "δέντρα: {n}"},
   "state.parked": {"en": "illegal parking on this side: {n}", "el": "παράνομη στάθμευση σε αυτή την πλευρά: {n}"},
+  "state.obstacles_many": {"en": "many obstacles and broken slabs", "el": "πολλά εμπόδια και σπασμένες πλάκες"},
+  "state.obstacles_some": {"en": "obstacles, slabs in good condition", "el": "εμπόδια, πλάκες σε καλή κατάσταση"},
+  "state.obstacles_few": {"en": "few or no obstacles, slabs in very good condition", "el": "λίγα ή καθόλου εμπόδια, πλάκες σε πολύ καλή κατάσταση"},
+  "state.obstacles_under_1.5": {"en": "obstacles that leave under 1.5 m", "el": "εμπόδια που αφήνουν κάτω από 1,5 μ."},
+  "state.obstacles_0": {"en": "no obstacles counted", "el": "δεν μετρήθηκαν εμπόδια"},
+  "state.obstacles_up_to_4": {"en": "up to 4 obstacles per 100 m", "el": "έως 4 εμπόδια ανά 100 μ."},
+  "state.obstacles_over_7": {"en": "over 7 obstacles per 100 m", "el": "πάνω από 7 εμπόδια ανά 100 μ."},
   "state.ramps_none": {"en": "no ramps", "el": "χωρίς ράμπες"},
   "state.ramps_not_to_standard": {"en": "ramps not to standard", "el": "ράμπες με αποκλίσεις από τις προδιαγραφές"},
   "state.ramps_present": {"en": "with ramps", "el": "με ράμπες"},
