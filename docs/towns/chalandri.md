@@ -5,7 +5,7 @@
 | Columns | Source | Where |
 |---|---|---|
 | `survey_sidewalk_*_class_m`, `survey_pedestrian_street` | A map of width classes in the [accessibility plan](https://www.chalandri.gr/category18/103309/), volume P1, PDF page 111, picture 6-2. The plan took it from the mobility plan of 2018 | The whole municipality |
-| `visit_sidewalk_*_min_m`, `visit_sidewalk_*_max_m`, `visit_page_*`, `visit_date` | The text of the same volume, PDF pages 244 to 293, from visits in December 2023 and January 2024 (page 17) | 32 streets or parts of them, 13.8 km |
+| `visit_sidewalk_*_min_m`, `visit_sidewalk_*_max_m`, `visit_page_*`, `visit_date` | The text of the same volume, PDF pages 244 to 293, from visits in December 2023 and January 2024 (page 17) | 32 streets or parts of them, 13.8 km, a divided road counted once |
 | `outline_sidewalk_*_width_m`, `outline_sidewalk_*_widest_m` | The layer `sw_walkability` ("Βαδισιμότητα") on the municipality's map server, services.chalandri.gr | 53 city blocks of Kato Chalandri |
 
 Where a side has an outline, the plan's class and visit are left out: metres measured there say more than a class read from a small picture, and more than one width for a part of several blocks. Where a side has a visit, the class is left out: the visit is newer and says more. Of the 9.0 km of sides that had both, the class fitted the visit on 8.3 km, and none of the others was on the other side of 1.5 m.
@@ -37,7 +37,7 @@ Where a side has an outline, the plan's class and visit are left out: metres mea
 
 - A width without a side ("the sidewalk is 1.50 m wide", or "on both sides of the axis") counts for both sides. A range counts for each block of its part: each lies somewhere in it. The map colours it by the narrowest.
 - **Left out, because the text does not say which block or side is narrow**: a range that runs across two colours of the map, such as 1.20 to 2.60 m. That is the case on Sarantaporou up to Geraniou, Danaidon up to Chalkia, Charavgis up to Ismenis, Thiseos from Pentelis to Ivis, Sofokli Venizelou from Karaoli kai Dimitriou, Rodopis from Chelmou, Metamorfoseos from Parnassou, Mikras Asias from Kastelorizou (but not its block at 3.50 m) and Epikourou. So are Papanikoli on its north side, Polydrosou, Sofokli Venizelou between Sokratous and Karaoli kai Dimitriou, where the text gives a second width only "at the start", and Antoni Tritsi between Gennimata and 28is Oktovriou, a divided road there.
-- The middle of a divided road has no sidewalk, so it gets no width.
+- On a divided road the width goes to the outer side of both carriageways: Vasileos Georgiou II, Agias Paraskevis and Kodrou. The middle of the road has no sidewalk, so it gets no width.
 - "About 1.5 m" on Iroon Polytechneiou is kept as 1.5 m. On its north side from Mykonou to Ethnikis Antistaseos most of it is not paved, and the text calls it impassable.
 - The 6 and 7 m on Ethnikis Antistaseos are the plan's own figures.
 - The text also gives the width left at obstacles, mostly 0.5 m, and the state of the paving. They are not in the dataset yet.

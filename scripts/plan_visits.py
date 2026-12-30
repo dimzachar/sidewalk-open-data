@@ -14,6 +14,7 @@ from shapely.geometry import Point
 FAR, GAP = 35, 25      # how far, in metres, a cross street may end from the street, and the widest gap between two pieces of the street
 TOWARDS = {'north': (0, 1), 'south': (0, -1), 'east': (1, 0), 'west': (-1, 0)}
 SQUARE = .35           # the plan's side is not used where the street runs nearly towards it
+APART = 35             # how far, in metres, the two carriageways of a divided road may lie from each other
 
 def rows(path):
     with open(path, encoding='utf-8', newline='') as f:
@@ -56,8 +57,27 @@ def between(street, first, last, far=FAR):
     if not best: raise SystemExit('the cross streets are not joined by the street')
     return best[1:]
 
+def beside(street, on):
+    """The other carriageway of a divided road, along the way that between() found: [(number of the stretch, whether it is walked as drawn)].
+    The way runs on one of the two, and the plan speaks of the sidewalks of both."""
+    taken, out = {i for i, _ in on}, []
+    for j, line in street.items():
+        if j in taken: continue
+        middle, ahead = line.interpolate(.5, normalized=True), heading(line, line.length / 2)
+        for i, along in on:
+            other = street[i]; at = other.project(middle)
+            if not 0 < at < other.length or not 2 < other.distance(middle) <= APART: continue
+            u = heading(other, at); turn = ahead[0] * u[0] + ahead[1] * u[1]
+            if abs(turn) > .9: out.append((j, along == (turn > 0))); break
+    return out
+
+def heading(line, at):
+    a, b = (line.interpolate(min(max(at + d, 0), line.length)) for d in (-1, 1)); long = a.distance(b)
+    return (b.x - a.x) / long, (b.y - a.y) / long
+
 def widths(table, streets, far={}):
-    """{(number of the stretch, 'left' or 'right'): (narrowest, widest, page)} for the rows of a table. streets: {name: {number: line}}. far: {street: metres} where a cross street stops short."""
+    """{(number of the stretch, 'left' or 'right'): (narrowest, widest, page)} for the rows of a table. streets: {name: {number: line}}. far: {street: metres} where a cross street stops short.
+    On a divided road both carriageways get the width on both hands: whoever asks leaves out the hand that is the middle of the road."""
     out = {}
     for r in table:
         name, side = r['street'], r['side']
@@ -70,7 +90,7 @@ def widths(table, streets, far={}):
             dx, dy = b[0] - a[0], b[1] - a[1]; lean = (-dy * TOWARDS[side][0] + dx * TOWARDS[side][1]) / np.hypot(dx, dy)      # how far the left of the way looks to that side
             if abs(lean) < SQUARE: raise SystemExit(f'{name}, {r["from"]} to {r["to"]}: the {side} side cannot be told')
             hands = {True: ('left',) if lean > 0 else ('right',), False: ('right',) if lean > 0 else ('left',)}
-        for i, along in on:
+        for i, along in on + beside(streets[name], on):
             for d in hands[along]:
                 out[i, d] = r['narrowest_m'], r['widest_m'], r['page']
     return out

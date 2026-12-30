@@ -97,6 +97,17 @@ def test_a_part_of_a_street_is_found_by_its_cross_streets_and_a_bend_does_not_tu
     for wrong in (row('A', 'far', 'both', 1.0), row('A', 'nowhere', 'both', 1.0), row('A', 'C', 'east', 1.0)):
         with pytest.raises(SystemExit): plan_visits.widths([wrong], streets)
 
+def test_both_sidewalks_of_a_divided_road_have_the_width_of_the_visit():
+    """The way between two cross streets runs on one carriageway. The plan gives the same width on both sides of the traffic."""
+    road = {0: LineString([(0, 0), (90, 0)]), 1: LineString([(90, 9), (0, 9)]), 2: LineString([(90, 0), (180, 0)]), 3: LineString([(20, 60), (80, 60)])}
+    streets = {'S': road, 'A': {4: LineString([(0, -40), (0, -1)])}, 'B': {5: LineString([(90, -40), (90, -1)])}}
+    row = lambda side: {'street': 'S', 'from': 'A', 'to': 'B', 'side': side, 'narrowest_m': 1.5, 'widest_m': 2.0, 'page': 9}
+    assert set(plan_visits.widths([row('both')], streets)) == {(0, 'left'), (0, 'right'), (1, 'left'), (1, 'right')}      # neither the next block nor a street 60 m away
+    assert set(plan_visits.widths([row('north')], streets)) == {(0, 'left'), (1, 'right')}
+    south, north = visited("Βασιλέως Γεωργίου Β'", 'south'), visited("Βασιλέως Γεωργίου Β'", 'north')
+    assert {(1.75, 1.75, 266), (1.5, 2, 266), (4, 4, 267)} == south and {(1.75, 1.75, 266), (1.5, 2, 266), (8, 10, 267)} == north
+    for street, page in (('Κόδρου', 253), ('Αγίας Παρασκευής', 275)): assert visited(street, 'south') == visited(street, 'north') and {w[2] for w in visited(street)} == {page}
+
 def classes(street, *sides):
     m = Counter()
     for p in ROWS:
