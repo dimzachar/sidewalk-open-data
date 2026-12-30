@@ -32,10 +32,10 @@ def test_the_picture_and_what_is_sent_with_it_do_not_hold_the_point(visit):
     page.click(f'{BOX} [data-who=passing]'); page.wait_for_function("!document.querySelector('#reach-link')"); assert not page.problems
 
 def test_where_most_is_unknown_there_is_no_picture(visit):
-    page = visit(town='kos'); opened(page, 'wheelchair')
+    page = visit(town='rafina'); opened(page, 'wheelchair')
     # a footpath, whose width nobody recorded
     from test_reach import load
-    a, b = next(f['geometry']['coordinates'] for f in load('footpaths/kos') if f['properties']['kind'] == 'path' and len(f['geometry']['coordinates']) == 2 and abs(f['geometry']['coordinates'][0][1] - f['geometry']['coordinates'][1][1]) > .0003)
+    a, b = next(f['geometry']['coordinates'] for f in load('footpaths/rafina') if f['properties']['kind'] == 'path' and len(f['geometry']['coordinates']) == 2 and abs(f['geometry']['coordinates'][0][1] - f['geometry']['coordinates'][1][1]) > .0003)
     start(page, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); assert 'Can’t tell' in says(page)
     page.click(f'{BOX} [data-reach=share]'); page.get_by_text('There is no picture').wait_for(); assert page.input_value('#reach-link') and page.locator('#reach-save').count() == 0 and not page.problems
 
