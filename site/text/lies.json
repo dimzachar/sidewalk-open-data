@@ -1,4 +1,4 @@
 {
- "lies.in": {"en": "This street lies in the municipality next door: {town}. The letter goes there.", "el": "Αυτός ο δρόμος βρίσκεται στον διπλανό δήμο: {town}. Εκεί απευθύνεται και το γράμμα."},
+ "lies.in": {"en": "This street lies in the municipality next door: {town}.", "el": "Αυτός ο δρόμος βρίσκεται στον διπλανό δήμο: {town}."},
  "lies.edge": {"en": "The boundary with the municipality next door is here: {town}. The street may belong to both.", "el": "Εδώ είναι τα όρια με τον διπλανό δήμο: {town}. Ο δρόμος μπορεί να ανήκει και στους δύο."}
 }
