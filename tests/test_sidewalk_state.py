@@ -42,6 +42,11 @@ def test_a_row_says_only_what_the_table_does():
     assert dafni.noted(row('0', '2', 'κακή', '4'), None) == dafni.noted(None, None) == (None, None, None)       # a contradicted width: the sides may be swapped
     assert [irakleio.state(s, 1.5) for s in ('Κ', 'K', 'Φ', 'KE', 'ΚΔ', '-', '')] == ['good', 'good', 'worn', 'good_obstacles', None, None, None] and irakleio.state('Φ', 0.) is None
 
+def test_a_tick_read_into_the_row_above_goes_back_to_its_own(tmp_path):
+    row = lambda n, poles, kiosk, path='': [188, n, 'ΚΥΜΟΘΟΗΣ', 'Α', 'Β', '65', '4,4', 'Δεξιά', '1,3', '0', '7', 'κακή', '4', '', poles, '', kiosk, path]
+    (tmp_path / 'rows.json').write_text(json.dumps([row(1118, '√', ''), row(1119, '√ √', '√ √', '√'), row(1120, '', '')]), encoding='utf8')
+    assert [r[13:] for r in dafni.table(str(tmp_path))] == [['', '√', '', '', ''], ['', '√', '', '√', '√'], ['', '√', '', '√', '']]
+
 def test_a_tick_is_all_that_is_said_of_bins_kiosks_and_guide_paths():
     row = lambda bins='', poles='', kiosk='', path='', ramp='': [169, 1, 'Α', 'Β', 'Γ', '80', '6,0', 'Δεξιά', '1,5', '0', '0', 'καλή', '0', bins, poles, '', kiosk, path, ramp]
     assert dafni.ticked(row('√', '√', '√√', '√', '√'), 1.5) == ('bins;kiosk', 'present')      # poles and ramps are ticked in some places only, so they are left out
@@ -52,7 +57,7 @@ def test_a_tick_is_all_that_is_said_of_bins_kiosks_and_guide_paths():
         for d in ('left', 'right'):
             p = f['properties']; on, path = p[f'survey_beside_{d}'], p[f'survey_sidewalk_{d}_guide_path']; beside.update((on or '').split(';')); paths[path] += 1
             if on or path: assert width(p, d), p['id']
-    assert set(beside) == {'', 'bins', 'kiosk'} and (beside['bins'], beside['kiosk']) == (485, 13) and dict(paths)['present'] == 125 and set(paths) == {None, 'present'}
+    assert set(beside) == {'', 'bins', 'kiosk'} and (beside['bins'], beside['kiosk']) == (485, 14) and dict(paths)['present'] == 125 and set(paths) == {None, 'present'}
 
 @pytest.mark.parametrize('town', DATA)
 def test_nothing_is_said_of_a_sidewalk_that_is_missing_or_unknown(town):

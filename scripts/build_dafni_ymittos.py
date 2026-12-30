@@ -99,7 +99,12 @@ def table(folder):
                     r = [' '.join((c or '').split()) for c in r]
                     if r[0].isdigit(): rows.append([n, int(r[0]), *r[2:18]])
         with open(kept, 'w', encoding='utf8') as out: json.dump(rows, out, ensure_ascii=False)
-    return json.load(open(kept, encoding='utf8'))
+    rows = json.load(open(kept, encoding='utf8'))
+    # on Κυμοθόης (page 188) the ticks of row 1120 are printed a hair above its line and are read into the cell of row 1119, which then holds two: the second is the next row's
+    for a, b in zip(rows, rows[1:]):
+        for k in range(13, 18):
+            if a[k].count('√') == 2 and not b[k]: a[k] = b[k] = '√'
+    return rows
 
 def sections(rows):
     """Two rows that follow each other, right and left, are one section."""
