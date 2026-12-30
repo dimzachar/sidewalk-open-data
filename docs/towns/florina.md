@@ -18,7 +18,7 @@ The picture is 1,501 x 972 pixels, and one pixel is 0.76 m. A street is a white 
 ## Checks
 
 - On made-up maps with known classes and strips moved up to 6 m sideways, over 95% of the readings were right. The real picture is less clean, so expect more mistakes here.
-- **The map compared by eye**, 29 December 2026: all 209 published stretches were looked at beside their class. One side (48 m) had the edge of the street beside it and was taken out, in `MISREAD` in `scripts/build_florina.py`.
+- **The map compared by eye**, 29 December 2026: all 209 published stretches were looked at beside their class. One side (48 m) had the edge of the street beside it and was taken out, in `MISREAD` in `scripts/build_florina.py`. Looked at again on 30 December 2026: on one stretch of the river road, Ελευθερίας (52 m), the plan draws only the side of the river, and it had been read as the other side. It is turned round, in `MOVED`.
 - The plan says in words that Μεγάλου Αλεξάνδρου, Νικολάου Χάσου, 25ης Μαρτίου and Στεφάνου Δραγούμη are mostly over 1.5 m wide, and most other streets of the centre are not. The reading says the same.
 - The plan prints no lengths or shares for the classes, so there is no figure of its own to compare with.
 
@@ -29,7 +29,7 @@ The picture is 1,501 x 972 pixels, and one pixel is 0.76 m. A street is a white 
 - The legend also has "up to 2", drawn on two streets at the northern edge that are not read, and "up to 6", drawn on none.
 - As in figure 14, the yellow of the lines is stronger than the yellow of the legend. The order of the colours leaves no doubt.
 - 32 of 33 parts of the picture fit, 4.2 m off in the middle case. Each stretch looks for its own strip, as for the widths.
-- **Compared by eye**, 30 December 2026: all 184 stretches were looked at on the picture itself. No mistake was found.
+- **Compared by eye**, 30 December 2026: all 184 stretches were looked at on the picture itself. The stretch of Ελευθερίας named above had its mark on the wrong side here too, and is turned round with it.
 - The plan says in words that Καπετάν Βαγγέλη and Βασιλέως Γεωργίου have many obstacles, and that shop goods take up part of the sidewalk on Μεγάλου Αλεξάνδρου, Νικολάου Χάσου, Σαρανταπόρου and 25ης Μαρτίου. The first two are read as over 7 per 100 m.
 - It names the kinds (signs, lights, poles, café tables, illegally parked cars and motorbikes) but not which stands where, nor the day of the count.
 - A side whose width is unknown or that has no sidewalk stays blank.

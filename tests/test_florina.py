@@ -53,6 +53,14 @@ def test_a_side_that_is_the_edge_of_the_next_street_stays_blank():
     for name, side in build.MISREAD.items():
         assert [p[WALKS[0 if side == 1 else 1]] for p in ROWS if p['id'] == f'flo-{name}'] == [None], name
 
+def test_on_the_river_road_the_side_of_the_river_is_the_one_drawn():
+    """Compared with both maps by eye: the first 52 m of Ελευθερίας have one coloured line, beside the river. The road runs on with the same mark on that side."""
+    assert build.MOVED == {'87704013-1'}
+    first, after = (next(p for p in ROWS if p['id'] == f'flo-87704013-{n}') for n in (1, 2))
+    assert first['left_side_is'] == after['left_side_is'] == 'north'
+    for k in (WALKS[0], 'survey_sidewalk_left_obstacles'): assert first[k] == after[k] is not None, k
+    assert first[WALKS[1]] is None and first['survey_sidewalk_right_obstacles'] is None
+
 def test_the_reading_agrees_with_what_the_plan_says_in_words():
     """Page 50: the shopping streets are mostly over 1.5 m wide. Page 49: most of the others are narrower."""
     shops = {'Μεγάλου Αλεξάνδρου', 'Νικολάου Χάσου', '25ης Μαρτίου', 'Στέφανου Δραγούμη'}
