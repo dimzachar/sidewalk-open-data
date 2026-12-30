@@ -51,5 +51,39 @@ def test_a_street_that_is_called_after_a_year_keeps_its_name():
     text = ''.join(f.read_text(encoding='utf8') for town in ('heraklion', 'komotini') for f in (SITE / 'tables' / town).glob('*.txt'))
     assert 'Από 1821 έως' in text and not [n for n in named if re.search(rf'(Από|έως|άκρο:) {n[0]}\.{n[1:]}(?!\d| μ)', text)]
 
+POINT = re.compile(r'(?<![\d.,/\-:#=&;%A-Za-z_])\d+\.\d{1,2}(?![\d.]|\w)')      # 1.5. A point for thousands has three digits after it, and coordinates have five
+NAMED = re.compile(r'διαβάζει το 1\.5 ως ημερομηνία|(\bBY(-[A-Z]+)*|Δημιουργού|παραδοτέο|\bΠ) \d\.\d')      # the number of a licence, or of a part of a study, is a name, and /data tells how a spreadsheet misreads a file
+
+def pointed(text):
+    text = NAMED.sub('', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'https?://\S+', '', text))) if '<' in text else re.sub(r'https?://\S+', '', text))
+    return [text[max(0, m.start() - 40):m.end() + 10] for m in POINT.finditer(text)] if re.search('[α-ω]', text) else []
+
+def test_a_decimal_point_is_found():
+    assert pointed('κάτω από 1.0 μ. ή λείπουν') and pointed('<p>έως 1.65 μ.</p>') and not any(map(pointed, ('κάτω από 1,0 μ.', '1.447 μ.', 'under 1.5 m', 'στο σημείο 35.38391, 24.58833', 'άδεια CC BY 4.0', 'στις 3.', '1.575,0 χλμ.')))
+
+def test_no_greek_text_or_description_of_a_picture_that_the_build_writes_has_a_decimal_point():
+    """Also the small pages that only lead on, such as /duel/<town>-<share>: apps show their words and the picture beside a link."""
+    seen, wrong = set(), []
+    for f in SITE.rglob('*.json'):
+        if 'data' in f.relative_to(SITE).parts: continue
+        found = [x for text in greek(json.loads(f.read_text(encoding='utf8'))) for x in pointed(text)]; wrong += [(str(f.relative_to(SITE)), x) for x in found]
+    for f in SITE.rglob('*.html'):
+        page = f.read_text(encoding='utf8')
+        if '<html lang="el"' not in page: continue
+        seen.add(f.relative_to(SITE).parts[0]); shown = re.sub(r'<(script|style|main lang="en").*?</(script|style|main)>', '', page, flags=re.S)      # a page can hold its English text too
+        for text in [shown, *map(html.unescape, re.findall(r'(?:content|alt)="([^"]*)"', page))]: wrong += [(str(f.relative_to(SITE)), x) for x in pointed(text)]
+    assert {'el', 'duel', 'school', 'stop'} <= seen and not wrong, wrong[:20]
+
+def test_what_the_scripts_beside_the_map_write_in_greek_has_no_decimal_point(visit):
+    from test_duel import all_that      # the same streets and places as the tests of those pages
+    from test_homes import area, code as place
+    def known(kind, town): places = json.loads((SITE / f'{kind}/{town}.json').read_text(encoding='utf8'))['places']; return next(x['at'] for x in places if x['metres'][0])
+    street = lambda town, limit: all_that(town, limit, lambda bad, none: bad > 50)[0][2]
+    a, b, c = street('athens', 1.0), street('rafina', 1.5), street('chania', 1.5); homes = [place(area(*x)) for x in (('Παγκράτι', 'athens'), ('Πεύκη', 'lykovrysi-pefki'))]
+    page = visit(390, 844, town='', locale='el-GR'); read = """() => [document.querySelector('main:not([hidden])').innerText, ...[...document.querySelectorAll('main:not([hidden]) :is(textarea, input)')].map(e => e.value), ...[...document.querySelectorAll('[alt], [aria-label]')].map(e => e.alt || e.ariaLabel || '')]"""
+    for path, ready in ((f'el/duel#a={a}&b={b}', '.say'), (f'el/duel#a={b}&b={c}', '.say'), (f'el/homes#a={homes[0]}&b={homes[1]}', 'main:visible .row'), *((f"{kind}#{town}/{','.join(map(str, known(kind, town)))}", 'main:visible .pic img') for kind in ('school', 'stop', 'hospital') for town in ('athens', 'chania'))):
+        page.goto('about:blank'); page.goto(page.site + path); page.locator(ready).first.wait_for(); page.wait_for_load_state('networkidle')
+        texts = page.evaluate(read); assert re.search(r'\d,\d' if path.startswith('el') else r'\d μ\.', ' '.join(texts)) and not [x for t in texts for x in pointed(t)], (path, [x for t in texts for x in pointed(t)])
+
 def test_the_open_data_keeps_the_numbers_that_programs_read():
     rows = json.loads((SITE / 'data/v1/towns/athens.json').read_text(encoding='utf8'))['stretches']; assert all(isinstance(s['length_m'], (int, float)) for s in rows)
