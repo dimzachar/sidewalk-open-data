@@ -222,11 +222,11 @@ const Report = (() => {
       + `<p class="s">${T('narrow-plan.list')} ${T('narrow-plan.unknown')}</p></section>`;
   }
 
-  /** The question of the whole town, also in the report of a district, because there is one council. scripts/build_question.py makes it. */
+  /** The question of the whole town (scripts/build_question.py), or in the report of a district the proposal that its own council can adopt (scripts/build_proposal.py). */
   async function question(t) {
-    const text = (await t.get(`${t.area}-question.json`))[t.lang]; if (!text) return '';
+    const text = (await t.get(`${[t.area, t.part].filter(Boolean).join('-')}-question.json`))[t.lang], [title, law] = t.part ? ['council.question_part', 'council.question_part_law'] : ['council.question', 'council.question_law']; if (!text) return '';
     const all = text.map(x => `<p>${t.esc(x)}</p>`), [subject, headline, streets] = all, [ask, , sign] = all.slice(-3), found = all.slice(3, -3), ramps = t.on.access && found.length > 1 ? found.pop() : ''; // the sources are at the end of the report. The ramps stand in the second column, where there is room
-    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><p class="s">${t.T('council.question_law')}</p><div class="un">${subject}${headline}${all.length < 6 ? ask + sign : `<div><div>${streets}${found.join('')}</div><div>${ramps}${ask}${sign}</div></div>`}</div></section>`; // fewer than six: no street is named
+    return `<section id="paper-question"><h2>${t.T(title)}</h2><p class="s">${t.T(law)}</p><div class="un">${subject}${headline}${all.length < 6 ? ask + sign : `<div><div>${streets}${found.join('')}</div><div>${ramps}${ask}${sign}</div></div>`}</div></section>`; // fewer than six: no street is named
   }
 
   async function pages(t) {

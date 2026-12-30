@@ -22,7 +22,7 @@ from collections import defaultdict
 import hashlib, html, json, math, os, re
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
-import build_embed, build_promised, build_question, build_town_pictures as B, in_the_way, kept_pictures, own_finding, page_folds, town_files
+import build_embed, build_promised, build_proposal, build_question, build_town_pictures as B, in_the_way, kept_pictures, own_finding, page_folds, town_files
 from address import SITE
 from city_streets import pieces
 from find_work import divided
@@ -257,6 +257,7 @@ def build(data, page, out, preview):
         rated, sides = in_the_way.rated(data, t), [e for x in found[:FIRST] for e in x['sides']]; marked = in_the_way.total(in_the_way.told(marks, rated), sides); poor = in_the_way.poor(rated, sides); slopes = in_the_way.ramps_on(in_the_way.ramps(data, t), [i for x in found[:FIRST] for i, _ in x['sides']])
         path = in_the_way.guides_on_wide(data, page, t)
         build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto, marked, year, in_the_way.named(exact, [e for x in found[:FIRST] for e in x['sides']], texts, lang, town), slopes, poor, t.get('finding'), in_the_way.parked_on(in_the_way.parked(data, t), sides), [number(lang, round(m / 1000, 1)) for m in path], build_question.about_plan(texts, lang, t)) for lang in B.LANGS})
+        if 'parts' in t['map']: build_proposal.build(data, texts, town, t, about, out)      # for the council of each district
         with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
     for town in there:      # each list leads to the others, because /compare does not rank all of these towns
         with open(f'{out}/worst/{town}.html', encoding='utf8') as f: whole = f.read()
