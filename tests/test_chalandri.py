@@ -116,8 +116,10 @@ def test_each_part_says_what_its_row_says():
             if part is None: assert left is None and not any(p[k] is not None for k in keys); continue
             rows = by[p['street_name'], part]; found.add((p['street_name'], part)); assert p['road_class'] not in ('pedestrian', 'steps') and p['visit_date']
             assert (page, trees, poles) == (rows[0]['page'], rows[0]['trees'], rows[0]['poles']) and counted == ('both' if len(rows) > 1 or rows[0]['side'] == 'both' else 'side')
-            row = next(r for r in rows if r['side'] == 'both' or r['side'] in p[f'{d}_side_is'] or len(rows) == 1); assert left == row['left_m'] and set(state.split('-')) <= words
-            assert said == {'none': 'none', '': None}.get(row['obstacles'], 'unmeasured' if left is None else 'part' if row['side'] == 'both' else 'side')
+            row = next(r for r in rows if r['side'] == 'both' or r['side'] in p[f'{d}_side_is'] or len(rows) == 1)
+            if said == 'none_here': row = {**row, 'left_m': None, 'obstacles': said}
+            assert left == row['left_m'] and set(state.split('-')) <= words
+            assert said == {'none': 'none', 'none_here': 'none_here', '': None}.get(row['obstacles'], 'unmeasured' if left is None else 'part' if row['side'] == 'both' else 'side')
     assert found == set(by)
 
 def left_at(street, *sides): return {(p[f'visit_obstacles_{d}'], p[f'visit_at_obstacles_{d}_m'], p[f'visit_state_{d}'], p[f'visit_part_page_{d}']) for p in ROWS if p['street_name'] == street for d in ('left', 'right') if p[f'visit_part_{d}'] and any(s in p[f'{d}_side_is'] for s in sides)}
@@ -129,6 +131,15 @@ def test_what_obstacles_leave_stands_on_the_side_that_the_plan_names():
     assert ('none', None, 'excellent', 260) in left_at('Ανδρέα Παπανδρέου', 'west') and ('side', .7, 'good', 260) in left_at('Ανδρέα Παπανδρέου', 'east')
     assert ('part', .5, 'excellent', 262) in left_at('Ανδρέα Παπανδρέου', 'west') and ('part', .5, 'good', 262) in left_at('Ανδρέα Παπανδρέου', 'east')
     assert ('none', None, 'good', 246) in left_at('Εθνικής Αντιστάσεως', 'west') and ('side', 0, 'fair', 244) in left_at('Εθνικής Αντιστάσεως', 'east')
+
+def test_a_block_that_the_plan_calls_free_does_not_have_the_figure_of_its_part():
+    """The text gives a figure for a whole part and excepts one block of it. On a divided road that is both carriageways."""
+    free = {}
+    for p in ROWS:
+        for d in ('left', 'right'):
+            if p[f'visit_obstacles_{d}'] == 'none_here': free.setdefault(p['street_name'], []).append(p[f'{d}_side_is']); assert p[f'visit_at_obstacles_{d}_m'] is None and p[f'visit_part_{d}']
+    assert set(free) == {'Παπανικολή', "Βασιλέως Γεωργίου Β'", 'Πλούτωνος'} and all('south' in s for s in free['Παπανικολή']) and all(any(w in s for s in free[n]) for n in ("Βασιλέως Γεωργίου Β'", 'Πλούτωνος') for w in ('north', 'south'))
+    with pytest.raises(SystemExit): plan_visits.obstacles([], {}, free=[{'item': 1, 'street': 'Πλούτωνος', 'from': 'Μετεώρων', 'to': 'Νίκης'}])
 
 KOSTI = lambda p: p['street_name'] == 'Κωστή Παλαμά' and p['visit_part_left'] == 'Μιαούλη – Σαλαμίνας'
 
@@ -143,11 +154,12 @@ def test_a_card_says_what_obstacles_leave_by_side(visit, locale, left, head, pav
 @pytest.mark.parametrize('test, says', [
     (lambda p: p['visit_obstacles_left'] == 'part' and p['visit_at_obstacles_left_m'] == 0 and p['street_name'] == 'Σολωμού', ['nothing left, the plan does not say on which side', 'fair to poor']),
     (lambda p: p['street_name'] == 'Ανδρέα Παπανδρέου' and p['visit_obstacles_left'] == p['visit_obstacles_right'] == 'none', ['none, by the plan', 'excellent']),
+    (lambda p: p['visit_obstacles_left'] == 'none_here' and p['street_name'] == 'Πλούτωνος', ['none on this block, by the plan']),
     (lambda p: p['visit_obstacles_left'] == 'unmeasured' and p['street_name'] == 'Κωστή Παλαμά', ['yes, the plan gives no clear width']),
     (lambda p: p['visit_part_left'] and p['visit_part_right'] and p['visit_part_left'] != p['visit_part_right'] and p['street_name'] == 'Εθνικής Αντιστάσεως', ['On this side of the whole part'])])
 def test_a_card_keeps_to_the_words_of_the_plan(visit, test, says):
     page = ready(visit(town='chalandri', locale='en-GB'), False); stretch(page, 'chalandri', test); text = page.inner_text('#visits')
-    assert all(s in text for s in says) and '{' not in text and 'undefined' not in text and not page.problems
+    assert all(s in text for s in says) and ('the narrowest obstacle can be outside' in text) == ('none' not in says[0]) and '{' not in text and 'undefined' not in text and not page.problems
 
 @pytest.mark.parametrize('street, worst', [('Κωστή Παλαμά', '- Μιαούλη – Σαλαμίνας, south-east side: sidewalk 1.7 m wide, 0.25 m left (PDF page 256)'), ('Εθνικής Αντιστάσεως', '- Τζαβέλλα – Ηρώων Πολυτεχνείου, south-east side: sidewalk 7 m wide, nothing left (PDF page 244)'),
     ('Σολωμού', "- Κωνσταντίνου Παλαιολόγου – Βασιλέως Γεωργίου Β', side not stated: sidewalk 1.5–2 m wide, nothing left (PDF page 265)")])

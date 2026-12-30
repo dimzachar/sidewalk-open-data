@@ -74,6 +74,16 @@ def test_no_greek_text_or_description_of_a_picture_that_the_build_writes_has_a_d
         for text in [shown, *map(html.unescape, re.findall(r'(?:content|alt)="([^"]*)"', page))]: wrong += [(str(f.relative_to(SITE)), x) for x in pointed(text)]
     assert {'el', 'duel', 'school', 'stop'} <= seen and not wrong, wrong[:20]
 
+def test_no_sentence_that_the_build_writes_ends_with_two_full_stops():
+    """A sentence can end with a shortened word, "1,5 μ." or a street called "Υψηλάντη Δημ.", which has its full stop already."""
+    named = {n for x in json.loads((ROOT / 'data/larissa.geojson').read_text(encoding='utf8'))['features'] if '..' in (n := x['properties']['street_name'] or '')}; assert named      # written so by the municipality
+    twice, wrong, seen = re.compile(r'(?<![\s./])\.\.(?![./])'), [], set()
+    for f in [*SITE.rglob('*.html'), *SITE.glob('tables/**/*.txt')]:
+        at = f.relative_to(SITE); page = re.sub(r'<(script|style).*?</\1>', '', f.read_text(encoding='utf8'), flags=re.S); seen.add(at.parts[0])
+        for n in named if at.parts[:2] == ('tables', 'larissa') else (): page = page.replace(n, n.replace('..', '.'))
+        for text in [re.sub(r'<[^>]+>', '', page), *re.findall(r'(?:content|alt)="([^"]*)"', page)]: wrong += [(str(at), text[max(0, m.start() - 40):m.end() + 20]) for m in twice.finditer(text)]
+    assert {'el', 'duel', 'tables'} <= seen and not wrong, wrong[:20]
+
 def test_what_the_scripts_beside_the_map_write_in_greek_has_no_decimal_point(visit):
     from test_duel import all_that      # the same streets and places as the tests of those pages
     from test_homes import area, code as place

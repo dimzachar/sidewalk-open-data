@@ -51,6 +51,10 @@
   "en": "none, by the plan",
   "el": "κανένα, σύμφωνα με το σχέδιο"
  },
+ "visits.free_here": {
+  "en": "none on this block, by the plan",
+  "el": "κανένα σε αυτό το τετράγωνο, σύμφωνα με το σχέδιο"
+ },
  "visits.state": {
   "en": "Paving",
   "el": "Πλακόστρωση"

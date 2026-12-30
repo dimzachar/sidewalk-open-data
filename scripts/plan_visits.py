@@ -102,9 +102,14 @@ def obstacle_rows(path):
     with open(path, encoding='utf-8', newline='') as f:
         return [{**r, 'item': int(r['item']), 'page': int(r['page']), 'left_m': float(r['left_m']) if r['left_m'] else None, 'trees': whole(r['trees']), 'poles': whole(r['poles'])} for r in csv.DictReader(f)]
 
-def obstacles(table, streets, far={}):
+def free_rows(path):
+    """data/visits/<town>-free.csv: the blocks inside a part of obstacle_rows() that the text excepts, because there are no obstacles there. item is the part that they belong to."""
+    with open(path, encoding='utf-8', newline='') as f: return [{**r, 'item': int(r['item'])} for r in csv.DictReader(f)]
+
+def obstacles(table, streets, far={}, free=()):
     """{(number of the stretch, 'left' or 'right'): what the part of the street says there}, for the rows of obstacle_rows().
-    obstacles: "side" where left_m is of this side, "part" where it is of both sides together and the text does not say which, "unmeasured" where the text gives no figure, "none" or None."""
+    obstacles: "side" where left_m is of this side, "part" where it is of both sides together and the text does not say which, "unmeasured" where the text gives no figure, "none", "none_here" or None.
+    free: the rows of free_rows(). These blocks get "none_here" and no figure, and keep what else is said of their part."""
     out, sides = {}, {n: {r['side'] for r in table if r['item'] == n} for n in {r['item'] for r in table}}
     for r in table:
         both, said = r['side'] == 'both', 'none' if r['obstacles'] == 'none' else None if not r['obstacles'] else 'unmeasured' if r['left_m'] is None else 'part' if r['side'] == 'both' else 'side'
@@ -113,4 +118,10 @@ def obstacles(table, streets, far={}):
         if ':' in r['state']:      # a word for each side
             for side, state in (x.split(':') for x in r['state'].split(';')):
                 for at in _along(r, streets, far, side): out[at] = {**base, 'state': state}
+    for f in free:
+        on = [r for r in table if r['item'] == f['item'] and r['street'] == f['street']]
+        if not on: raise SystemExit(f'no part {f["item"]} on {f["street"]}')
+        for at in [at for r in on for at in _along({**r, **f}, streets, far)]:
+            if out[at]['part'] not in {f"{r['from']} – {r['to']}" for r in on}: raise SystemExit(f'{f["street"]}, {f["from"]} to {f["to"]}: outside its part')
+            out[at] = {**out[at], 'obstacles': 'none_here', 'left_m': None}
     return out
