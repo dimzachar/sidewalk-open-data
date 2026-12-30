@@ -88,17 +88,14 @@ const Walk = (() => {
     const drawn = stretches.map(p => [...p.xy]), scale = flat(drawn[0][0]); // read once, because a packed row makes its line each time
     meetInside(stretches, drawn, scale);
     for (const xy of drawn) xy.forEach((c, i) => seen.set(key(c), (seen.get(key(c)) || 0) + (i && i < xy.length - 1 ? 1 : 2)));
-    const nodes = [], ids = new Map(), grid = new Map();
+    const nodes = [], ids = new Map(), grid = new Map(), one = [], first = n => { while (one[n] !== n) n = one[n] = one[one[n]]; return n; };
     const node = c => {
       if (!ids.has(key(c))) {
-        const x = Math.floor((c[0] * scale[0]) / JOIN), y = Math.floor((c[1] * scale[1]) / JOIN);
-        let n = Infinity;
-        for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) for (const o of grid.get(`${x + i},${y + j}`) || []) if (o < n && apart(nodes[o], c, scale) < JOIN) n = o;
-        if (n === Infinity) {
-          n = nodes.push(c) - 1;
-          const k = `${x},${y}`;
-          grid.has(k) ? grid.get(k).push(n) : grid.set(k, [n]);
-        }
+        const x = Math.floor((c[0] * scale[0]) / JOIN), y = Math.floor((c[1] * scale[1]) / JOIN), n = nodes.push(c) - 1, k = `${x},${y}`;
+        one.push(n);
+        // every point this close is the same junction, also when three of them stand in a row and the outer two are further apart
+        for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) for (const o of grid.get(`${x + i},${y + j}`) || []) if (apart(nodes[o], c, scale) < JOIN) one[first(n)] = first(o);
+        grid.has(k) ? grid.get(k).push(n) : grid.set(k, [n]);
         ids.set(key(c), n);
       }
       return ids.get(key(c));
@@ -115,6 +112,7 @@ const Walk = (() => {
         from = i;
       }
     }
+    for (const e of edges) (e.a = first(e.a)), (e.b = first(e.b));
     // streets that can be reached from each other are in one group, and in one `dry` group when no steps are needed for it
     const joined = some => {
       const head = nodes.map((_, i) => i), top = n => { while (head[n] !== n) n = head[n] = head[head[n]]; return n; };
