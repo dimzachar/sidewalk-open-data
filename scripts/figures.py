@@ -2,7 +2,7 @@
 against each other and looks through every text. Never use it for what programs read: the open data, addresses and coordinates keep 1575.0."""
 import re
 
-PLAIN = re.compile(r'(year|page)s?|y')      # what these names of a text's gaps hold is no amount: a year or a page has no point
+PLAIN = re.compile(r'(year|page)s?|y|due|approved')      # what these names of a text's gaps hold is no amount: a year (also the one of an approval, or in which a time was up) or a page has no point
 
 def figure(v, lang, d=None):
     """A number, or its digits as a text with a decimal point. d: how many decimals."""

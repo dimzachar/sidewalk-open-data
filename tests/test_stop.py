@@ -5,6 +5,7 @@ import pytest
 from PIL import Image
 import build_school as B, build_stop as S, build_stops, town_files
 from test_stops import at, street
+from figures import figure
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
@@ -37,7 +38,7 @@ def test_the_link_of_every_stop_shows_its_own_name_and_picture():
         there = {'-'.join(map(str, x['at'])): x for x in t['places']}; assert {f.stem for f in (SITE / 'stop' / town).glob('*.html')} == set(there)
         for path, x in there.items():
             page = html.unescape((SITE / f'stop/{town}/{path}.html').read_text(encoding='utf8')); picture = SITE / f'pictures/stop/{town}/{path}.png'
-            assert (x['name'] or TEXT['stops.unnamed']['el']) in page and f"{x['metres'][0]} μ. δρόμων" in page and t['widths'][x['stop'][1]]['el'] in page and f"location.replace('/stop#{town}/{path.replace('-', ',')}')" in page, (town, path)
+            assert (x['name'] or TEXT['stops.unnamed']['el']) in page and f"{figure(x['metres'][0], 'el')} μ. δρόμων" in page and t['widths'][x['stop'][1]]['el'] in page and f"location.replace('/stop#{town}/{path.replace('-', ',')}')" in page, (town, path)
             assert f'/pictures/stop/{town}/{path}.png?v=' in page and 'σχολείο' not in page.replace(str(x['name']), '') and not re.search(r'\{\w+\}|None|nan', page) and picture.stat().st_size < 200_000 and Image.open(picture).size == (1200, 630), (town, path)
 
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])

@@ -3,6 +3,7 @@ count, together. Counted again here from the data, and worded as in the letters.
 import json, re
 from collections import Counter
 import pytest
+from test_figures import amount
 from test_map import ready
 from test_ramps_in_letters import PLAN, RECORDS, ROOT, STREETS, T, TEXT, state, told, walked
 from test_report import report, section, streets, text
@@ -30,7 +31,7 @@ def question_ids(town):
     bad = lambda p, d: p[f'survey_sidewalk_{d}_class_m'] in ('none', '<1.0') if town == 'athens' else p[f'survey_sidewalk_{d}_min_m'] is not None and p[f'survey_sidewalk_{d}_min_m'] < 1.5
     for name, m in names:
         here = [p for x in STREETS[town] if (p := x['properties'])['street_name'] == name and p['settlement'] == town and p['road_class'] not in ('pedestrian', 'steps') and all(bad(p, d) for d in SIDES)]
-        assert abs(sum(p['length_m'] for p in here) - int(m)) <= 1, name
+        assert abs(sum(p['length_m'] for p in here) - amount(m)) <= 1, name
         out |= {p['id'] for p in here}
     return out
 
