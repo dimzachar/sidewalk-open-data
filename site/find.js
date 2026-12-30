@@ -150,13 +150,14 @@ const Find = (() => {
       const ways = q.map(w => ({ w, digits: w.match(DIGITS)?.[0], sounds: [...new Set([w, w.replace(/x/g, 'h'), ...(Object.hasOwn(EITHER, w) ? EITHER[w] : [])].map(hear))], ends: new Set(q.length < 2 || w.length < WHOLE ? [] : belongs(w).map(hear)) })), kind = q.some(w => KIND_WORDS.some(k => hear(k) === hear(w)));
       if (!ways.some(o => !o.digits)) return { places: [], more: 0, kind };
       const has = ({ w, digits, sounds, ends }, [p, s, number]) => (digits ? number === digits : p.startsWith(w) || ends.has(s) || sounds.some(x => s.startsWith(x)));
-      const loose = (o, w) => w.length > 1 && LOOSE[o.kind].some(k => hear(k).startsWith(hear(w))); // also the "σχ." of "5ο δημ. σχ."
+      const loose = Object.fromEntries(Object.entries(LOOSE).map(([kind, all]) => [kind, new Set(ways.filter(({ w }) => w.length > 1 && all.some(k => hear(k).startsWith(hear(w)))))])); // also the "σχ." of "5ο δημ. σχ."
+      const names = a => (towns[a] ||= titles(a).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]]));
+      // The words of the towns that may be typed with the name of a place. Few places have a word that was typed, so only those are asked for it: this runs with every letter, for every school
+      const town = o => [o.town, ...(o.beside || [])].flatMap(names).concat((o.next || []).flatMap(t => words(plain(t))).map(w => [w, hear(w)]));
       for (const o of spots) {
-        const town = [o.town, ...(o.beside || [])].flatMap(a => (towns[a] ||= titles(a).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]])));
-        if (o.next) town.push(...o.next.flatMap(t => words(plain(t))).map(w => [w, hear(w)])); // a new list each time, so the town keeps its own words
         const fits = o.names.some(name => {
           const own = ways.filter(t => name.some(n => has(t, n)));
-          return own.some(t => !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (town.some(n => has(t, n)) || loose(o, t.w))));
+          return own.some(t => !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (loose[o.kind].has(t) || town(o).some(n => has(t, n)))));
         });
         if (fits) out.push(o);
       }
