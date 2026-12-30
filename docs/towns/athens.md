@@ -45,6 +45,19 @@ The view "Crossings, ramps" lists the schools that have crossings within 100 m a
 - Bus stops are listed in the same way: 107 of 952 have crossings within 100 m and neither a recorded ramp nor a level crossing. At 105 of them the survey says that no crossing has a ramp, and at 2 it left a footbridge blank. Another 45 have a level crossing or one at a pedestrian street and are not listed; until 2026-12-27 they were, as 152 of 952. Another 15 have no recorded crossing. The distance is from the stop itself. The two sides of a street often have a stop each, and both count. Stops with the same name within 5 m of each other are one, mapped twice.
 - Kindergartens and a few private schools are included, as OpenStreetMap has them.
 
+## The city's own check, 2026 (draft)
+
+For its accessibility plan the city noted the state of 1,145 sidewalk sides on 130 streets. The table is Annex B of the plan's first deliverable (PDF pages 376 to 549 of the files of 15 May 2026, on the [page of the plan](https://www.cityofathens.gr/schedio-astikis-prosvasimotitas/)). The files are marked provisional, so every text here says "draft". `data/checks/athens.csv` has the table in its own words, and `scripts/read_athens_check.py` puts it on the map.
+
+- **Place**: the city's public map draws a line on each sidewalk, with the street and its two cross streets. A row is shown when the names agree and the line lies on the side of the street that the table names. That holds for 1,077 rows. Left out are 33 without a line of these names and 35 whose line lies on another side.
+- `city_check_left` and `city_check_right` hold the rows (`row` in the table, several separated by `;`) whose lines run beside at least 60% of the stretch: 968 rows on 1,347 sides of 936 stretches. Where the two sides differ in width, the table and the survey of 2022 name the same side as the wider one on 46 of 53 stretches.
+- **Words**: two teams filled in the table, one with "yes" and "no", the other with "over" and "under 1.50". `said()` in the script brings them to one. A row that says both is "on a part only".
+- **Free width**: the question is whether at least 1.50 m is free of every obstacle. On the map 440 rows say no, 10 only in part, 621 "over 1.50 m" and 6 nothing. The answer is for a whole part of a street and is no measurement, so the page quotes it as the city's and never says that a way is clear. No width column, colour, list, route, letter or grade uses it.
+- It is under "More" and on the card of a street (`site/features/city-check.js`). It is in no file of the open dataset.
+- After a new run of `scripts/build_athens.py`, run `scripts/read_athens_check.py` again: it adds its two columns to the town's files.
+
 ## Terms
 
 Athens widths and street lines: Walkable Athens, Municipality of Athens and National Technical University of Athens (NTUA), 2024.
+
+The city's own check: City of Athens, draft of its accessibility plan, May 2026, linked above. The city's [terms of use](https://www.cityofathens.gr/oroi-chrisis/) ask for its written consent before its content is republished, so the check is kept apart from the open dataset and credited wherever it is shown.

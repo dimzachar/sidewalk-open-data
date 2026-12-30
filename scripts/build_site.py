@@ -4,7 +4,7 @@ Also writes worker/segment-ids.json, so that a report about a stretch that does 
 worker/miss-places.json with the only names that worker/misses.ts may count.
 """
 import gc, glob, html, json, os, re, shutil, sys
-import again, build_compare, build_coverage, build_health, build_news, build_open_data, build_search, build_promised, build_proposed, build_walk, near_ramps, pack, town_files
+import again, build_compare, build_coverage, build_health, build_news, build_open_data, build_search, build_promised, build_proposed, build_walk, near_ramps, pack, read_athens_check, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 gc.disable()      # Python looks for circles of objects again and again while files are read. There are hardly any here, and it took a tenth of the time
 from pyproj import Transformer
@@ -69,6 +69,7 @@ def write_towns():
         if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
         if W:=build_promised.build(DATA,PAGE,town):save(t['file']+'-promised.json',W)      # the sidewalks that a plan promised, for the list of those that were not built
         if W:=build_proposed.build(DATA,PAGE,town):save(t['file']+'-proposed.json',W)      # the works that a plan proposes, as its own maps draw them
+        if os.path.exists(at:=f'{DATA}/checks/{town}.json'):save(t['file']+'-check.json',read_athens_check.page(at,f'{DATA}/checks/{town}.csv'))      # what a draft of the city's own plan notes of its sidewalks
         if 'names' in t:shutil.copyfile(f"{DATA}/{t['names']}.json",f"{OUT}/{t['names']}.json")      # street names with terms of their own, never joined to the widths here
 
     search.save(OUT,DATA)

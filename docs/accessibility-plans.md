@@ -54,3 +54,8 @@ Their questions have one line about the plan, last in the list: the sentence of 
 - **No approval found, which does not mean that there is none**: all others. The question then asks whether the plan was approved. In Ilioupoli the approval was on the agenda of 11 June 2024, and in Chalandri on that of 9 May 2024. No decision was found for either.
 - For Eleousa, Stavroupoli and Piraeus the page itself was not read on 29 December 2026: the first two are known from the title of the municipality's page, and the date of Piraeus' plan from the copy that the map uses.
 - The announcement of Rafina-Pikermi calls the plan complete and in place, and names no decision. So its question asks for the decision, as the list "Promised, not built" also says that it was not found.
+
+## Athens and Kos
+
+- **Athens**: two provisional deliverables of 15 May 2026. The first has a table of 1,145 sidewalk sides, which the map shows as a draft ([Athens](towns/athens.md#the-citys-own-check-2026-draft)). The second proposes works for the same sides and is not used here.
+- **Kos**: the plan is approved, but only a [summary](https://www.kos.gov.gr/chrimatodotoumena-erga/) is online: 18 routes in the town of Kos and one in Platani, without widths or names of streets.
