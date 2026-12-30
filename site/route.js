@@ -15,6 +15,7 @@ const Walk = (() => {
   const SHORT = 30; // metres: a piece of a street without a name that is shorter is only called "Unnamed street"
   const TWICE = 50; // two schools of one name closer than this are one that OpenStreetMap has twice
   const REACH = 100; // a start or end further than this from every street is refused
+  const ASIDE = 10; // metres: when a place lies on steps, and a street without them is this much further, the page says how far away the route starts or ends
 
   /** What the map knows about walking along a stretch. A side that could not be read never counts as "no sidewalk". */
   function kindOf(p) {
@@ -170,6 +171,12 @@ const Walk = (() => {
     return best;
   }
 
+  /** Whether this place lies on steps, which a route without steps leaves for a street further away: X, from snap. */
+  function aside(net, c, X, noSteps) {
+    const s = noSteps && snap(net, c);
+    return !!s && s.e.kinds[0] === 'steps' && X.d - s.d > ASIDE;
+  }
+
   function on(e, t) {
     const i = Math.max(1, e.at.findIndex(v => v >= t - 1e-9)), a = e.xy[i - 1], b = e.xy[i], s = (t - e.at[i - 1]) / (e.at[i] - e.at[i - 1] || 1);
     return [a[0] + s * (b[0] - a[0]), a[1] + s * (b[1] - a[1])];
@@ -261,12 +268,12 @@ const Walk = (() => {
   }
 
   /** The cheapest way, also where one end lies on a piece of street that nothing joins to the other end, or only steps, as in the middle of Syntagma Square. That end then moves to
-      the nearest street within REACH that is joined to the other one, or both move to the town's main streets. null, or the two ends and which of them moved. school: whether the second one is a school. */
+      the nearest street within REACH that is joined to the other one, or both move to the town's main streets. null, or the two ends and which of them moved, also from steps that the place lies on (aside). school: whether the second one is a school. */
   function ends(net, from, to, o, school) {
     const at = (c, group) => snap(net, c, o.noSteps, group), id = s => groupOf(s.e, o.noSteps);
     const A = at(from), B = at(to);
     if (!A || !B) return null;
-    const moved = (X, Y) => X && Y && { A: X, B: Y, from: X !== A, to: Y !== B }, extra = r => r.A.d - A.d + r.B.d - B.d;
+    const moved = (X, Y) => X && Y && { A: X, B: Y, from: X !== A || aside(net, from, X, o.noSteps), to: Y !== B || aside(net, to, Y, o.noSteps) }, extra = r => r.A.d - A.d + r.B.d - B.d;
     if (id(A) === id(B)) return moved(A, B);
     if (school) return moved(A, at(to, id(A))) || moved(at(from, id(B)), B); // nobody recorded where its gate is, so the route ends on the nearest street that it can reach
     const main = groupOf(net.main, o.noSteps);
@@ -494,8 +501,10 @@ const Walk = (() => {
         walks = found.walks;
         if (!walks.length) return found.best === null ? say('round.none', { n: minutes }) : say('round.none_good', { n: minutes, p: Math.floor(100 * found.best) });
       }
-      say(), stroll(fit), result();
+      begun(A), stroll(fit), result();
     }
+    /** A round walk without steps, from a place on steps, starts on another street. */
+    const begun = A => (aside(net(), at.from.c, A, on('steps')) ? say(null, null, ['route.moved_from', { m: metres(A.d) }]) : say());
     function stroll(fit) {
       const walk = walks[nth];
       routes = { more: walk, short: walk, same: true, avoidRamps: on('ramps'), noSteps: on('steps') };
@@ -508,7 +517,7 @@ const Walk = (() => {
       if (walks.length === 1) walks = [first, ...Round.suggest(net(), net().levels, snap(net(), at.from.c, o.noSteps), Round.MINUTES[time], o).walks.filter(w => !Round.same(w, first))];
       if (walks.length === 1) return say('round.no_other');
       nth = (nth + 1) % walks.length;
-      say(), stroll(true);
+      begun(snap(net(), at.from.c, o.noSteps)), stroll(true);
     }
     /** What the round walk consists of, in one paragraph. */
     function tale({ m, levels: v }) {
@@ -761,5 +770,5 @@ const Walk = (() => {
       },
     };
   }
-  return { kindOf, kindsOf, levels, unpack, network, snap, slice, find, ends, queue, told, passed, apart, EXTRA, CROSS, DETOUR, foot, panel };
+  return { kindOf, kindsOf, levels, unpack, network, snap, slice, find, ends, aside, queue, told, passed, apart, EXTRA, CROSS, DETOUR, foot, panel };
 })();
