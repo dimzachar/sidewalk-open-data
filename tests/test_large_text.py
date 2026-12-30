@@ -47,6 +47,15 @@ def test_the_streets_of_a_list_on_the_map_page_stay_apart_from_their_figures(vis
     if width == 360: page.evaluate(BIG)
     assert page.locator(f'{at} .rk:visible').count() > 30 and page.evaluate(ROWS, at) == [] and not page.problems
 
+@pytest.mark.parametrize('width', [180, 320, 360])
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+def test_the_choice_of_a_district_stays_on_the_page(visit, width, locale):
+    page = ready(visit(width, 740, town='athens-1', locale=locale), False); page.locator('#part').wait_for()
+    if width == 360: page.evaluate(BIG)
+    label, choice = page.locator('#parts label').bounding_box(), page.locator('#part').bounding_box()
+    assert choice['width'] >= 80 and choice['x'] + choice['width'] <= width - 8 and not page.problems
+    if width == 320: assert choice['x'] >= label['x'] + label['width'] and choice['y'] < label['y'] + label['height']      # beside its name with the usual text
+
 @pytest.mark.parametrize('width', [180, 360])
 @pytest.mark.parametrize('path', ['el/schools', 'el/homes', 'schools', 'compare'])
 def test_the_tabs_do_not_lie_on_each_other(visit, path, width):
