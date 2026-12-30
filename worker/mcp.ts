@@ -5,7 +5,7 @@ import { matching, option, shown as spotShown } from "./bad-streets.ts";
 import type { Metres } from "./geometry.ts";
 import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
 import { visitorOf } from "./limits.ts";
-import type { Feature, Marks, Ranking, Stretch, Totals, Town, Width } from "./open-data.ts";
+import type { Feature, Language, Marks, Ranking, Stretch, Totals, Town, Width } from "./open-data.ts";
 import {
 	readAskIndex,
 	readBox,
@@ -17,6 +17,7 @@ import {
 	readSpots,
 	readStreets,
 	readTiles,
+	readUnnamed,
 	readWorst,
 	tileOf,
 } from "./open-data.ts";
@@ -45,7 +46,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
 - Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so. "covers" there says which streets the town's widths are of. A total or a share from an answer is only of those, never of the whole town: say so with the figure.
-- Street names are in Greek.`;
+- Street names are in Greek. A street without a name on the map has where in its place, such as "Unnamed street between A and B": say that, and never give the street the name of one that it only meets.`;
 
 const point = {
 	lat: z.number().min(34).max(42).describe("Latitude of the middle, WGS 84"),
@@ -62,6 +63,8 @@ const language = z
 	.enum(["en", "el"])
 	.default("en")
 	.describe("Language of the person who asks: el for Greek. The words of the site and the links come in it. The letter is always in Greek");
+
+const places_language = language.describe("Language of the words in where: el for Greek, en with street names in Latin letters");
 
 const RECORDED = "recorded widths of today. Planned and estimated widths are never counted here";
 
@@ -276,8 +279,7 @@ function keyOf(town: string, towns: Record<string, Town>): string {
 }
 
 /** Names whose terms keep them apart from the widths are only joined in the answer. */
-async function named(town: string, streets: Ranking["streets"]) {
-	const lacking = new Set(streets.filter(({ street_name }) => street_name === null).map(({ id }) => id));
+async function namesOf(town: string, lacking: Set<string>) {
 	const names = new Map<string, string>();
 	if (lacking.size) {
 		for (const [name, { ids }] of Object.entries(await readStreets(town))) {
@@ -288,8 +290,32 @@ async function named(town: string, streets: Ranking["streets"]) {
 			}
 		}
 	}
+	return names;
+}
+async function named(town: string, streets: Ranking["streets"]) {
+	const names = await namesOf(town, new Set(streets.filter(({ street_name }) => street_name === null).map(({ id }) => id)));
 	return streets.map((street) => ({ ...street, street_name: street.street_name ?? names.get(street.id) ?? null }));
 }
+
+/** For each stretch without a name in the data: where it is, in the words of the pages, or the name that is kept apart. By town, because ids are of a town. */
+async function placed(lacking: Array<{ town: string; id: string }>, lang: Language) {
+	const found = new Map<string, { street_name: string } | { where: string }>();
+	for (const town of new Set(lacking.map((one) => one.town))) {
+		const ids = lacking.flatMap((one) => (one.town === town ? [one.id] : []));
+		const where = await readUnnamed(town, lang);
+		const apart = await namesOf(town, new Set(ids.filter((id) => where(id) === undefined)));
+		for (const id of ids) {
+			const [words, street_name] = [where(id), apart.get(id)];
+			if (words !== undefined) {
+				found.set(id, { where: words });
+			} else if (street_name !== undefined) {
+				found.set(id, { street_name });
+			}
+		}
+	}
+	return found;
+}
+const nameless = (stretches: Array<Stretch>) => stretches.filter(({ street_name }) => !street_name);
 
 /** What to say of a town that a list leaves out. */
 function without({ widths }: Town) {
@@ -380,11 +406,12 @@ function buildServer(): McpServer {
 					.describe(
 						'Only stretches where a source marks this on at least one side. "poor condition" is what a source rates poor (Athens, Orestiada) or worn (Irakleio in Attica). Vehicles were counted in Chania only, in 2019. Few towns have marks: see list_towns',
 					),
+				language: places_language,
 				...paging,
 			}),
 			annotations: readOnly,
 		},
-		async ({ lat, lon, radius_m, sidewalk, narrower_than_m, marked, offset, limit }) => {
+		async ({ lat, lon, radius_m, sidewalk, narrower_than_m, marked, language: lang, offset, limit }) => {
 			const near = (await readBox(boxAround(lat, lon, radius_m)))
 				.map((stretch) => ({ stretch, away: distance(flat(stretch.line, { lat, lon })) }))
 				.filter(({ away }) => away <= radius_m)
@@ -403,6 +430,7 @@ function buildServer(): McpServer {
 			const shown = wanted.slice(offset, offset + limit);
 			const all = near.map(({ stretch }) => stretch);
 			const some = shown.map(({ stretch }) => stretch);
+			const where = await placed(nameless(some), lang);
 			return answer({
 				...(await origin(
 					all,
@@ -417,7 +445,7 @@ function buildServer(): McpServer {
 					: null),
 				metres_of_street_in_the_area: lengths(all),
 				...page(wanted.length, offset, shown.length),
-				stretches: shown.map(({ stretch, away }) => ({ ...told(stretch), distance_m: Math.round(away) })),
+				stretches: shown.map(({ stretch, away }) => ({ ...told(stretch), ...where.get(stretch.id), distance_m: Math.round(away) })),
 			});
 		},
 	);
@@ -440,11 +468,12 @@ function buildServer(): McpServer {
 					.describe(
 						"Only crossings that the source records without a ramp at one end or both, and ramps in poor condition or rated not adequate",
 					),
+				language: places_language,
 				...paging,
 			}),
 			annotations: readOnly,
 		},
-		async ({ lat, lon, radius_m, feature, lacking: only_lacking, offset, limit }) => {
+		async ({ lat, lon, radius_m, feature, lacking: only_lacking, language: lang, offset, limit }) => {
 			const [{ towns }, there] = await Promise.all([readIndex(), readFeatures(boxAround(lat, lon, radius_m))]);
 			const near = there
 				.map((one) => ({ one, away: distance(flat([[one.lon, one.lat]], { lat, lon })) }))
@@ -453,6 +482,12 @@ function buildServer(): McpServer {
 			const wanted = near.filter(({ one }) => (feature === undefined || one.feature === feature) && (!only_lacking || lacks(one)));
 			const shown = wanted.slice(offset, offset + limit);
 			const all = near.map(({ one }) => one);
+			const beside = shown.flatMap(({ one: { town, streets, stretch_ids } }) =>
+				streets?.length ? [] : stretch_ids.map((id) => ({ town, id })),
+			);
+			const where = await placed(beside, lang);
+			const besideOf = ({ streets, stretch_ids }: Feature) =>
+				streets?.length ? undefined : stretch_ids.map((id) => where.get(id)).find((words) => words !== undefined);
 			return answer({
 				how_to_read: FEATURES,
 				...(await origin(all, all)),
@@ -464,7 +499,7 @@ function buildServer(): McpServer {
 						}),
 				in_the_area: totals(all),
 				...page(wanted.length, offset, shown.length),
-				features: shown.map(({ one, away }) => ({ ...one, distance_m: Math.round(away) })),
+				features: shown.map(({ one, away }) => ({ ...one, ...besideOf(one), distance_m: Math.round(away) })),
 			});
 		},
 	);
@@ -746,10 +781,11 @@ function buildServer(): McpServer {
 				origin_lon: point.lon.optional().describe("Longitude of x = 0, z = 0"),
 				offset: paging.offset,
 				limit: z.number().int().min(1).max(250).default(40),
+				language: places_language,
 			}),
 			annotations: readOnly,
 		},
-		async ({ south, west, north, east, origin_lat, origin_lon, offset, limit }) => {
+		async ({ south, west, north, east, origin_lat, origin_lon, offset, limit, language: lang }) => {
 			const box = { south, west, north, east };
 			const zero = { lat: origin_lat ?? (south + north) / 2, lon: origin_lon ?? (west + east) / 2 };
 			const here = scale((south + north) / 2);
@@ -765,6 +801,7 @@ function buildServer(): McpServer {
 			const inside = (await readBox(box)).filter(({ line }) => touches(line, box)).toSorted((a, b) => (a.id < b.id ? -1 : 1));
 			const shown = inside.slice(offset, offset + limit);
 			const metres = scale(zero.lat);
+			const where = await placed(nameless(shown), lang);
 			return answer({
 				...(await origin(
 					inside,
@@ -781,7 +818,7 @@ function buildServer(): McpServer {
 				},
 				suggested_widths: RULES,
 				...page(inside.length, offset, shown.length),
-				stretches: shown.map(model(zero)),
+				stretches: shown.map((stretch) => ({ ...model(zero)(stretch), ...where.get(stretch.id) })),
 			});
 		},
 	);

@@ -22,7 +22,7 @@ def test_the_figures_are_those_of_the_pages():
 
 def test_only_recorded_widths_and_every_link_leads_to_a_page():
     sources = read('data/v1/index.json')['towns']
-    for town in {t for k, v in INDEX.items() if k != 'site' for t in v}:
+    for town in {t for k, v in INDEX.items() if k not in ('site', 'unnamed') for t in v}:
         assert any((w['part'], w['state']) == ('sidewalk', 'existing') for w in sources[town]['widths']), town
         if town in INDEX['worst']: assert set(read(f'ask/worst/{town}.json')['en']['sources']) <= set(sources[town]['sources']) and (SITE / f'worst/{town}.html').is_file() and (SITE / f'el/worst/{town}.html').is_file()
         for kind in A.KINDS:
@@ -41,3 +41,19 @@ def test_every_place_stands_on_a_line_of_its_own():
             assert all(f'"at":[{",".join(map(str, json.loads(l.removesuffix(","))["at"]))}],' in l for l in lines)
 
 def test_words_leave_out_accents_and_the_ending_of_a_number(): assert A.words('66ο Γυμνάσιο Αθηνών') == ['66', 'γυμνασιο', 'αθηνων'] and A.words('7i LYKAVITTOU') == ['7', 'lykavittou'] and A.words('Αγ. Ιωάννης') == ['αγ', 'ιωαννησ']
+
+def test_every_stretch_without_a_name_has_the_words_of_the_map():
+    """The words of the button "I can't pass here" and of the letters (nameless.py), so that no tool says it in another way."""
+    import nameless
+    for town in INDEX['unnamed']:
+        numbers, *words = read(f'ask/unnamed/{town}.json'); found = read(f'cant-pass/unnamed/{town}.json')
+        assert set(numbers) == {i for b in found.values() for i in b['ids']}
+        for spot, b in found.items():
+            [n] = {numbers[i] for i in b['ids']}; rows = [{'id': b['ids'][0], 'street_name': None}]; nameless.tell(SITE, town, rows)
+            for l, there in zip(A.LANGS, words): assert there[n] in (rows[0]['nameless'][l], f"{rows[0]['nameless'][l]} ({spot.replace(',', ', ')})")
+        for there in words: assert len(set(there)) == len(there), town      # two streets never have the same words
+
+def test_only_a_town_whose_names_are_kept_apart_has_stretches_without_a_name_or_words():
+    for town in read('data/v1/index.json')['towns']:
+        said = read(f'ask/unnamed/{town}.json')[0] if town in INDEX['unnamed'] else {}; apart = {i for s in read(f'data/v1/streets/{town}.json').values() for i in s['ids']}
+        assert all(s['street_name'] or s['id'] in said or s['id'] in apart for s in read(f'data/v1/towns/{town}.json')['stretches']), town

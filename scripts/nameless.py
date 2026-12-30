@@ -90,8 +90,8 @@ def called(s):
 
 def apart(stretches):
     """{key: how a data file gives the street} for the streets of one list. Several without a name can lie off the same street: those also say their point, so that a letter tells them apart."""
-    found = {key(s): called(s) for s in stretches}; said = Counter(x['el'] for x in found.values() if isinstance(x, dict))
-    return {k: {l: f"{x[l]} ({k.replace(',', ', ')})" for l in LANGS} if isinstance(x, dict) and said[x['el']] > 1 else x for k, x in found.items()}
+    found = {key(s): called(s) for s in stretches}; said = Counter((l, x[l]) for x in found.values() if isinstance(x, dict) for l in LANGS)      # two Greek names can be one in Latin letters
+    return {k: {l: f"{x[l]} ({k.replace(',', ', ')})" for l in LANGS} if isinstance(x, dict) and any(said[l, x[l]] > 1 for l in LANGS) else x for k, x in found.items()}
 
 def shown(s, lang):
     """The same in one language, or None."""
