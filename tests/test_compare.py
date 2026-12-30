@@ -72,6 +72,12 @@ def test_every_text_of_the_page_is_used():
     for k in TEXT:
         if k.startswith('compare.') and k != 'compare.link': assert k.removeprefix('compare.') in script or k.split('.')[1] in ('quote', 'note', 'why') and f"'{k.split('.')[2]}'" in script, k
 
+def test_a_quote_gives_the_year_of_each_survey_and_not_only_the_day_of_the_comparison():
+    page = (ROOT / '_site/compare.html').read_text(encoding='utf8'); quotes = re.findall(r'<blockquote><p>(.*?)</p>', page); assert len(quotes) >= 6      # three lists in two languages
+    for quote in quotes:
+        for share in re.findall(r'\d+%[^,.]*', quote): assert re.fullmatch(r'\d+% \((20\d\d|year not stated|χωρίς αναφορά έτους)\)', share), quote
+    assert f"92% ({FILES['rafina']['map']['surveyed']})" in quotes[0]
+
 def test_a_town_says_which_area_it_covers_in_known_words():
     for n, t in FILES.items():
         c = t.get('compare', {})
