@@ -77,7 +77,7 @@ def test_the_place_of_a_fault_leads_to_the_readable_code(host, phone):
     """The browser itself says where: in the page, in a script and in a feature."""
     page = phone(); code = (ROOT / 'site/index.html').read_text(encoding='utf8')
     where = lambda run: re.search(r'([\w-]*(?:\.js)?):(\d+):(\d+)\)?$', page.evaluate("async run => { try { await eval(run) } catch (e) { return e.stack.split('\\n').find(l => /:\\d+:\\d+/.test(l)) } }", run), re.M)
-    m = where('num({}, 2)'); file, line = readable(f'page:{m[2]}:{m[3]}'); assert file.startswith('index.html-') and 'num=' in line and line.strip()[:60] in code
+    m = where('esc(Object.create(null))'); file, line = readable(f'page:{m[2]}:{m[3]}'); assert file.startswith('index.html-') and 'esc=' in line and line.strip()[:60] in code
     m = where('Data.unpack({ n: 1, cols: {}, lines: {} })'); assert m[1] == 'data.js'; file, line = readable(m[0].rstrip(')')); n = int(re.search(r'line (\d+)', file)[1])
     assert file.startswith('data.js, ') and line.strip()[:60] in (SITE / 'data.js').read_text(encoding='utf8').split('\n')[n - 1]
     a = next(a for a in json.loads((SITE / 'v/index.json').read_text()) if a.endswith('features/who-fits.js'))

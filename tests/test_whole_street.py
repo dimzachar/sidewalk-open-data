@@ -182,7 +182,7 @@ def test_the_card_sums_up_a_street_in_all_districts_and_says_where_it_is_narrowe
     name, row, d = next((n, r, d) for n, streets in CITY.items() if len(streets) == 1 for r in streets for d, i in ((d, i) for i in r[6] for d in here if i in here[d]) if r[1] and r[2] and d not in r[5] and here[d][i][1])
     for locale, says, lead in (('en-GB', 'in another district', 'The whole street, '), ('el-GR', 'σε άλλη δημοτική κοινότητα', 'Ολόκληρος ο δρόμος, ')):
         page = ready(visit(390, 844, locale=locale, town=f'athens-{d}'), False); page.fill('#town', name); page.locator(f'#town-list li[data-street="{name}"][data-part="{d}"]').click(); said = page.locator('#named').inner_text()
-        lang = page.get_attribute('html', 'lang'); assert said.startswith(f'{lead}{row[0]}') and says in said and str(row[3]) in said and page.input_value('#part') == d
+        lang = page.get_attribute('html', 'lang'); assert said.startswith(f'{lead}{figure(row[0], lang)}') and says in said and figure(row[3], lang) in said and page.input_value('#part') == d
         assert all(page.evaluate("k => TEXT[k][document.documentElement.lang]", f'part.athens.{n}') in said for n in row[5]) and 'district,' not in said.split('.')[0]
         page.click('#lang'); assert says not in page.inner_text('#named') and not page.problems
 
