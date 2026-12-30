@@ -114,12 +114,11 @@ def hindered(p, need):
     least = {'>2.0': 2, '1.0-2.0': 1}; wide = [d for d in SIDES if least.get(p[f'survey_sidewalk_{d}_class_m'], 0) >= need]
     return bool(wide), bool(wide) and all(kinds(p, d) for d in wide)
 
-def test_the_wheelchair_view_says_on_how_many_km_no_wide_side_is_free(visit):
+def test_the_wheelchair_view_has_a_colour_for_streets_where_no_wide_side_is_free(visit):
     page = visit(390, 844, town='athens-1'); ready(page); page.click('#m-who-fits'); box = page.locator('#feature-map-who-fits'); some = [p for p in ROWS if p['district'] == '1' and p['road_class'] not in ('pedestrian', 'steps')]
     for who, need in (('wheelchair', .9), ('passing', 1.5), ('together', 2)):
-        box.locator(f'[data-who={who}]').click(); n, all_ = map(float, re.search(r'On ([\d.]+) of these ([\d.]+) km', box.locator('.un').inner_text()).groups())
-        for i, got in ((1, n), (0, all_)): assert abs(got - sum(p['length_m'] for p in some if hindered(p, need)[i]) / 1000) <= .051, who
-        assert 0 < n < all_ and str(all_) in box.locator('[data-found=fits]').inner_text()       # the colour stays
+        box.locator(f'[data-who={who}]').click(); free, way = (float(re.search(r'[\d.]+', box.locator(f'[data-found={k}] b').last.inner_text())[0]) for k in ('fits', 'hindered')); wide, marked = (sum(p['length_m'] for p in some if hindered(p, need)[i]) / 1000 for i in (0, 1))
+        assert abs(way - marked) <= .051 and abs(free - (wide - marked)) <= .051 and free and way, who
     page.click('#lang'); page.wait_for_function("document.querySelector('#feature-map-who-fits .un').textContent.includes('δεν σημαίνει ότι μπορείτε να περάσετε')"); assert not english(page) - {'Walkable', 'Athens'}
     page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
 

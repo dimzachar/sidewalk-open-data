@@ -13,8 +13,8 @@
 const WHO = { wheelchair: [0.9, 'who-fits.wheelchair'], passing: [1.5, 'who-fits.passing'], together: [2, 'who-fits.together'] }; // metres. The sources are in who-fits.method
 const LOOK = { fits: ['w4', 5, 'who-fits.is.fits'], hindered: ['w2', 4, 'who-fits.is.hindered'], unknown: ['unknown', 1.5, 'who-fits.is.unknown'], narrow: ['w1', 3, 'who-fits.is.narrow'], ped: ['ped', 3, 'who-fits.is.ped'] }; // colour, thickness and text, the last on top
 const NEAR = {
-  wheelchair: ['dafni-ymittos', 'rafina'],
-  passing: ['acharnes', 'agios-nikolaos', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'lykovrysi-pefki', 'rafina'],
+  wheelchair: ['dafni-ymittos', 'florina', 'kos', 'rafina'],
+  passing: ['acharnes', 'agios-nikolaos', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'kos', 'lykovrysi-pefki', 'rafina'],
   together: ['acharnes', 'agios-nikolaos', 'athens', 'chaidari', 'chalkida', 'dafni-ymittos', 'elefsina', 'florina', 'rafina'],
 };
 const metres = rows => rows.reduce((sum, p) => sum + p.length_m, 0);
