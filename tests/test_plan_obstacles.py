@@ -8,6 +8,7 @@ from conftest import unfold
 from test_ask_town import BOX
 from test_figures import amount
 from test_map import english, ready
+from test_report import flat, report
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -120,3 +121,28 @@ def test_a_street_with_wide_sidewalks_gets_a_letter_for_its_obstacles(visit, tow
 def test_the_tool_for_wheelchairs_says_what_is_in_the_way(visit):
     page = visit(town='kos', locale='en-GB'); ready(page); page.click('#m-who-fits'); page.wait_for_selector('[data-found=hindered]')
     assert TEXT['who-fits.marked']['en'] in page.locator('#walk, body').first.text_content() and not page.problems
+
+# --- the question for the council and the report of the town
+
+def told(town, lang):
+    """The sentence of both, with its kilometres counted here from the rows: those of Kos against the sidewalks of 1.5 m or more, because its map is used only for where too little is left."""
+    sides = [(f['properties']['length_m'], said(f['properties'], d)) for f in DATA[town] for d in SIDES if (width(f['properties'], d) == '≥1.5' if town == 'kos' else said(f['properties'], d))]
+    km = {k: f'{sum(m for m, w in sides if fits(w)) / 1000:.1f}' for k, fits in {'all': lambda w: True, 'bad': lambda w: w in BAD[town], 'worst': lambda w: w in ('many', 'over_7')}.items()}
+    assert (km['bad'], km['all'], km['worst']) == {'rafina': ('13.9', '25.8', '4.4'), 'kos': ('2.7', '7.1', '0.0'), 'florina': ('7.9', '13.6', '1.7')}[town]
+    return re.sub(r'\{(\w+)\}', lambda m: km[m[1]].replace('.', ',') if lang == 'el' else km[m[1]], TEXT[f'obstacles.{town}'][lang])
+
+@pytest.mark.parametrize('town', DATA)
+def test_the_question_for_the_council_says_on_how_much_the_plan_finds_obstacles_and_asks_to_clear_them(town):
+    for lang, parts in json.loads((ROOT / f'_site/{town}-question.json').read_text(encoding='utf8')).items():
+        known, ask, sources = parts[1], parts[-3], parts[-2]; assert known.split('\n').count(told(town, lang)) == 1
+        assert ask.count(TEXT['question.text.clear'][lang]) == 1 and sources.split('\n').count(TEXT[f'question.text.clear_source.{town}'][lang]) == 1 and str({'rafina': 10, 'kos': 33, 'florina': 52}[town]) in TEXT[f'question.text.clear_source.{town}'][lang]
+
+def test_a_town_without_such_a_map_is_not_asked_about_it():
+    clear = TEXT['question.text.clear']
+    for f in (ROOT / '_site').glob('*-question.json'):
+        if (town := f.name.removesuffix('-question.json')) in TOWNS and town not in DATA: assert not any(clear[lang] in '\n'.join(parts) for lang, parts in json.loads(f.read_text(encoding='utf8')).items()), town
+
+@pytest.mark.parametrize('town, lang, locale', [('rafina', 'el', 'el-GR'), ('kos', 'en', 'en-GB'), ('florina', 'el', 'el-GR')])
+def test_the_report_of_the_town_says_the_same(visit, town, lang, locale):
+    page = visit(town=town, locale=locale); assert len(report(page)) <= 4
+    assert flat(page.locator('#paper li.mapped').text_content()) == flat(told(town, lang) + TEXT[f'obstacles.basis.{town}'][lang]) and flat(told(town, lang)) in flat(page.locator('#paper-question').text_content()) and not page.problems

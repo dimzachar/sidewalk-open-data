@@ -30,6 +30,18 @@
    "en": "Rafina",
    "el": "Ραφήνα"
   },
+  "obstacles.rafina": {
+   "en": "In the centre, the same plan finds obstacles on {bad} of the {all} km of sidewalks whose rating could be read. On {worst} of these km it finds many obstacles and broken slabs.",
+   "el": "Στο κέντρο, το ίδιο σχέδιο βρίσκει εμπόδια σε {bad} από τα {all} χλμ. πεζοδρομίων όπου διαβάστηκε η βαθμολογία του. Σε {worst} από αυτά τα χλμ. βρίσκει πολλά εμπόδια και σπασμένες πλάκες."
+  },
+  "question.text.clear_source.rafina": {
+   "en": "The obstacles: PDF page 10 of the same plan.",
+   "el": "Τα εμπόδια: σελίδα 10 του PDF του ίδιου σχεδίου."
+  },
+  "obstacles.basis.rafina": {
+   "en": "From the map on PDF page 10. Each side of a street counts by itself, where one rating holds along more than half of it. On the rest the plan finds “few or no obstacles”, which does not mean that the way is clear. The day of the visits is not stated.",
+   "el": "Από τον χάρτη στη σελίδα 10 του PDF. Κάθε πλευρά του δρόμου μετρά χωριστά, όπου μία βαθμολογία ισχύει για πάνω από το μισό μήκος της. Στα υπόλοιπα το σχέδιο βρίσκει «λίγα ή καθόλου εμπόδια», που δεν σημαίνει ότι η διέλευση είναι ελεύθερη. Η ημέρα των επισκέψεων δεν αναφέρεται."
+  },
   "headline.rafina": {
    "en": "In Rafina and Pikermi, {n}% of sidewalks are under 1.5 m wide or missing",
    "el": "Στη Ραφήνα και το Πικέρμι, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"

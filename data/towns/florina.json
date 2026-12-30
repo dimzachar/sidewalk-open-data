@@ -40,6 +40,18 @@
    "en": "Florina",
    "el": "Φλώρινα"
   },
+  "obstacles.florina": {
+   "en": "In the centre, the same plan counts obstacles on {bad} of the {all} km of sidewalks where its count could be read. On {worst} of these km there are over 7 per 100 m.",
+   "el": "Στο κέντρο, το ίδιο σχέδιο μετρά εμπόδια σε {bad} από τα {all} χλμ. πεζοδρομίων όπου διαβάστηκε η μέτρησή του. Σε {worst} από αυτά τα χλμ. είναι πάνω από 7 ανά 100 μ."
+  },
+  "question.text.clear_source.florina": {
+   "en": "The obstacles: PDF page 52 of the same plan.",
+   "el": "Τα εμπόδια: σελίδα 52 του PDF του ίδιου σχεδίου."
+  },
+  "obstacles.basis.florina": {
+   "en": "From the map on PDF page 52. Each side of a street counts by itself. The plan names signs, lights, poles, café tables and illegally parked vehicles, but not which stands where, nor the day of the count.",
+   "el": "Από τον χάρτη στη σελίδα 52 του PDF. Κάθε πλευρά του δρόμου μετρά χωριστά. Το σχέδιο αναφέρει πινακίδες, φωτιστικά, στύλους, τραπεζοκαθίσματα και παράνομα σταθμευμένα οχήματα, αλλά όχι ποιο βρίσκεται πού, ούτε την ημέρα της μέτρησης."
+  },
   "headline.florina": {
    "en": "In the centre of Florina, {n}% of sidewalks are 1.5 m wide or less, or missing",
    "el": "Στο κέντρο της Φλώρινας, το {n}% των πεζοδρομίων έχει πλάτος έως 1,5 μ. ή λείπει"

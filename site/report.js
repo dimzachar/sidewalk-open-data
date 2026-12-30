@@ -9,6 +9,7 @@
    - Where the survey looked for the guide path for blind people, one line of the main figures says on how much of the wide sidewalks there is none (guide).
    - Where a survey rated whole sidewalks, another line says how many it measured and how many have poor paving or no ramps (surveyed).
    - Where a plan gives the width left at the narrowest point of the parts of streets that it visited, another line says on how many that is too little for a wheelchair (partsLeft).
+   - Where a plan has a map of the obstacles on the sidewalks, another line says on how many kilometres it finds them (mapped), in the same words as the question for the council.
    - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
    - Everything is black, white and grey, and is also said in words, because most councils print without colour.
    - The QR code leads to the site's address in data/site.json, not to the one in the address bar, because paper stays. */
@@ -75,7 +76,7 @@ const Report = (() => {
   function map({ rows, T, num, can, own, on }, ink, spots) {
     const [, lat] = rows[0].xy[0], east = 111320 * Math.cos(lat * Math.PI / 180), flat = xy => xy.map(([x, y]) => [x * east, y * 110950]);
     const lines = rows.map(p => ({ k: ink(p), q: flat(p.xy) })), read = lines.filter(l => l.k !== 'unknown'), [xs, ys] = extent((read.length ? read : lines).flatMap(l => l.q));
-    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1] - (own ? 12 : 0) - (on.parts_left ? 20 : 0), Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
+    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1] - (own ? 12 : 0) - (on.parts_left ? 20 : on.state === 'obstacles' ? 34 : 0), Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
     const at = q => q.map(([x, y]) => [WIDE / 2 + (x - (xs[0] + xs[1]) / 2) * k, high / 2 - (y - (ys[0] + ys[1]) / 2) * k]);
     const canvas = document.createElement('canvas'); canvas.width = WIDE * DOTS; canvas.height = Math.round(high * DOTS);
     const c = canvas.getContext('2d'); c.scale(DOTS, DOTS); c.fillStyle = '#fff'; c.fillRect(0, 0, WIDE, high); c.lineCap = c.lineJoin = 'round';
@@ -163,6 +164,14 @@ const Report = (() => {
   /** On how many parts of the streets that a plan describes after visits too little is left for a wheelchair at the narrowest point (Chalandri): "parts_left" in the town's file, which tests/test_question.py counts again. */
   const partsLeft = ({ T, area, num }) => { const n = TOWNS[area].parts_left; return n ? `<li class="parts-left"><b>${T('council.parts', { ...n, w: num(.9, 1) })}</b><br><span class="s">${T('council.parts_basis')}</span></li>` : ''; };
 
+  /** On how much of the sidewalks a plan's own map finds obstacles (Rafina, Kos, Florina). The map of Kos is used only for where too little is left, so it is held against the sidewalks of 1.5 m or more: on_the_map() in scripts/in_the_way.py is the same. */
+  function mapped({ T, area, num, rows }) {
+    if (TOWNS[area].state !== 'obstacles') return '';
+    const every = rows.flatMap(p => ['left', 'right'].map(d => ({ m: p.length_m, word: p[`survey_sidewalk_${d}_obstacles`] || '', wide: p[`survey_sidewalk_${d}_class_m`] === '≥1.5' })));
+    const free = ['0', 'few'], sides = every.filter(every.some(x => free.includes(x.word)) ? x => x.word : x => x.wide), km = f => num(sides.filter(f).reduce((n, x) => n + x.m, 0) / 1000, 1);
+    return `<li class="mapped"><b>${T('obstacles.' + area, { all: km(() => true), bad: km(x => x.word && !free.includes(x.word)), worst: km(x => ['many', 'over_7'].includes(x.word)) })}</b><br><span class="s">${T('obstacles.basis.' + area)}</span></li>`;
+  }
+
   /** The vehicles that the source counted illegally on the sidewalks, all of them, and the streets with the most: the streets of the table above can have none. A count is of the whole side of a block, which can be
       drawn as several stretches, so it counts once. */
   function parked({ T, area, spell, rows }) {
@@ -246,7 +255,7 @@ const Report = (() => {
     // the headline is the first figure, so its sentence is not repeated in the list. Its basis is
     const list = document.createElement('div'); list.innerHTML = words?.figures || ''; const lead = list.querySelector('li'); let basis = [say.figure, say.share].filter(Boolean).join(' ');
     if (lead && !crete && lead.querySelector('b').textContent.startsWith(headline)) { basis = (t.sees('obstacles') ? basis + ' ' : '') + lead.querySelector('.s').innerHTML; lead.remove(); }
-    list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t) + surveyed(t) + partsLeft(t));
+    list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t) + surveyed(t) + partsLeft(t) + mapped(t));
     const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
       ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang], own.town_hall?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}

@@ -33,7 +33,12 @@ The picture is 1,501 x 972 pixels, and one pixel is 0.76 m. A street is a white 
 - The plan says in words that Καπετάν Βαγγέλη and Βασιλέως Γεωργίου have many obstacles, and that shop goods take up part of the sidewalk on Μεγάλου Αλεξάνδρου, Νικολάου Χάσου, Σαρανταπόρου and 25ης Μαρτίου. The first two are read as over 7 per 100 m.
 - It names the kinds (signs, lights, poles, café tables, illegally parked cars and motorbikes) but not which stands where, nor the day of the count.
 - A side whose width is unknown or that has no sidewalk stays blank.
+<<<<<<< HEAD
+- A sidewalk with `up_to_4` or `over_7` is no longer called wide enough for a wheelchair, but unknown. So "How far in 10 minutes?" is no longer offered for a wheelchair here, only for the two wider needs: `tests/test_reach.py` sets the limit.
+- The question for the council and the printed report say on how many kilometres the plan finds them, counted from these columns at each build (`on_the_map()` in `scripts/in_the_way.py`, `mapped()` in `site/report.js`).
+=======
 - A sidewalk with `up_to_4` or `over_7` is something in the way for a wheelchair: `inWay()` in `site/fit.js`.
+>>>>>>> origin/master
 
 ## Terms
 

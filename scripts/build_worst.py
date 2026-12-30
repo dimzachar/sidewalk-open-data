@@ -225,7 +225,7 @@ def build(data, page, out, preview):
             continue
         if not found:
             with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: told = json.load(f)
-            build_question.save(out, town, build_promised.question(data, texts, town) or build_question.about_finding(texts, town, t) or build_question.about_measuring(data, texts, town, t) or build_question.about_plan_only(texts, town, t, told, rows, index['towns'][town])); continue      # a question without a list: what a plan promised, or else what it finds, or else whether anything was measured
+            build_question.save(out, town, build_promised.question(data, texts, town) or build_question.about_finding(texts, town, t, in_the_way.on_the_map(data, t)) or build_question.about_measuring(data, texts, town, t) or build_question.about_plan_only(texts, town, t, told, rows, index['towns'][town])); continue      # a question without a list: what a plan promised, or else what it finds, or else whether anything was measured
         there.append(town); parts = {}; centre = t.get('compare', {}).get('area') == 'centre'      # where only the centre was measured, the title says so
         about = index['towns'][town]
         if 'parts' in t['map']:
@@ -256,7 +256,7 @@ def build(data, page, out, preview):
         for lang in B.LANGS: told[lang]['worst'] = f'worst/{town}'
         rated, sides = in_the_way.rated(data, t), [e for x in found[:FIRST] for e in x['sides']]; marked = in_the_way.total(in_the_way.told(marks, rated), sides); poor = in_the_way.poor(rated, sides); slopes = in_the_way.ramps_on(in_the_way.ramps(data, t), [i for x in found[:FIRST] for i, _ in x['sides']])
         path = in_the_way.guides_on_wide(data, page, t)
-        build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto, marked, year, in_the_way.named(exact, [e for x in found[:FIRST] for e in x['sides']], texts, lang, town), slopes, poor, t.get('finding'), in_the_way.parked_on(in_the_way.parked(data, t), sides), [figure(m / 1000, lang, 1) for m in path], build_question.about_plan(texts, lang, t)) for lang in B.LANGS})
+        build_question.save(out, town, {lang: build_question.text(texts, lang, town, told[lang], {**word[lang], 'rows': word[lang]['rows'][:FIRST]}, number(lang, limit(t)), T.upto, marked, year, in_the_way.named(exact, [e for x in found[:FIRST] for e in x['sides']], texts, lang, town), slopes, poor, t.get('finding'), in_the_way.parked_on(in_the_way.parked(data, t), sides), [figure(m / 1000, lang, 1) for m in path], build_question.about_plan(texts, lang, t), in_the_way.on_the_map(data, t)) for lang in B.LANGS})
         if 'parts' in t['map']: build_proposal.build(data, texts, town, t, about, out)      # for the council of each district
         with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
     for town in there:      # each list leads to the others, because /compare does not rank all of these towns

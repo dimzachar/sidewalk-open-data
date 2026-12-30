@@ -86,6 +86,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('ask-town.side.', 'ask-town.path_')      # test_ask_town.py looks after these
     starts += ('proposed.',)      # test_proposed.py looks after these
     starts += ('state.ramps_', 'state.path_', 'state.obstacles_')      # test_orestiada.py and test_plan_obstacles.py look after these
+    starts += ('obstacles.',)      # test_plan_obstacles.py looks after these
     starts += ('question.text.',)      # test_question.py looks after these
     starts += ('finding.',)      # test_findings.py looks after these
     starts += ('grades.',)      # test_grades.py looks after these
