@@ -115,3 +115,8 @@ def test_the_worker_refuses_with_reasons_the_page_can_explain():
     given = re.findall(r'reply\(\s*"(\w+)",\s*"([^"]+)"', (ROOT / 'worker/visitors.ts').read_text(encoding='utf8'))
     given = {code: text for code, text in given if code != 'nothing'}     # only a fault is refused like this, and nobody sees it
     assert given == {k.removeprefix('refused.'): v['en'] for k, v in TEXT.items() if k.startswith('refused.')}
+
+def test_no_file_holds_the_leftovers_of_a_merge():
+    """Scripts and data with them stop the build. A guide in docs/ was published with both versions and the marks between them."""
+    files = [f for d in ('.github', 'data/towns', 'docs', 'migrations', 'scripts', 'site', 'tests', 'worker') for f in (ROOT / d).rglob('*') if f.suffix in ('.css', '.html', '.js', '.json', '.md', '.py', '.sh', '.sql', '.ts', '.yml') and 'vendor' not in f.parts]
+    assert len(files) > 300 and [str(f.relative_to(ROOT)) for f in [*files, *ROOT.glob('*.md')] if re.search(r'^(<{7}|>{7}) ', f.read_text(encoding='utf8'), re.M)] == []
