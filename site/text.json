@@ -493,8 +493,8 @@
   "en": "Show the first {n} of {all} streets",
   "el": "Εμφάνιση των πρώτων {n} από τους {all} δρόμους"},
  "rank.left": {
-  "en": "{out} named streets are not in the list because less than 100 m of them could be judged. Unnamed streets are only on the map. In all, {unknown} of {all} km is unknown.",
-  "el": "{out} δρόμοι με όνομα δεν είναι στη λίστα, γιατί μπορούσαν να κριθούν λιγότερα από 100 μ. τους. Οι δρόμοι χωρίς όνομα φαίνονται μόνο στον χάρτη. Συνολικά, {unknown} από {all} χλμ. είναι άγνωστα."},
+  "en": "{out} named streets are not in the list because less than 100 m of them could be judged. Unnamed streets are only on the map. In all, {unknown} of {all} km, pedestrian streets included, could not be judged. One side that is wide enough settles it.",
+  "el": "{out} δρόμοι με όνομα δεν είναι στη λίστα, γιατί μπορούσαν να κριθούν λιγότερα από 100 μ. τους. Οι δρόμοι χωρίς όνομα φαίνονται μόνο στον χάρτη. Συνολικά, {unknown} από {all} χλμ., μαζί με τους πεζόδρομους, δεν μπορούσαν να κριθούν. Αρκεί να είναι γνωστή μία αρκετά φαρδιά πλευρά."},
  "plan.title": {
   "en": "Narrower than the city plan",
   "el": "Στενότεροι από το σχέδιο πόλης"},

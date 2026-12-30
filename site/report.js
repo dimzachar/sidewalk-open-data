@@ -126,7 +126,7 @@ const Report = (() => {
     if (TOWNS[area].views.includes('obstacles')) { // the width left at the narrowest obstacle, once for each side of a block
       const left = new Map(); for (const p of on) for (const d of ['left', 'right']) if (Fit.atObstacle(p, d) != null) left.set(`${p[`survey_block_${d}`]}|${p[`${d}_side_is`]}`, [Fit.atObstacle(p, d), Fit.cramped(p, d)]);
       const v = [...left.values()], none = v.filter(x => !x[0]).length, little = v.filter(x => x[0] && x[1]).length;
-      return none + little ? T('council.left', { all: v.length, found: [none && T('council.left_none', { n: none }), little && T('council.left_little', { n: little })].filter(Boolean).join(', ') }) : '';
+      return none + little ? T(v.length > 1 ? 'council.left' : 'council.left_1', { all: v.length, found: [none && T('council.left_none', { n: none }), little && T('council.left_little', { n: little })].filter(Boolean).join(', ') }) : '';
     }
     const kinds = {}; let m = 0;
     for (const p of on) for (const d of ['left', 'right']) {
@@ -246,7 +246,7 @@ const Report = (() => {
     const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
       ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}
-      <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>1–${top.spots.length}</b> ${T('council.key.numbers')}</span>` : ''}</figcaption></figure>
+      <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>${top.spots.length > 1 ? `1–${top.spots.length}` : 1}</b> ${T(top.spots.length > 1 ? 'council.key.numbers' : 'council.key.number')}</span>` : ''}</figcaption></figure>
       ${walk ? `<h2>${T('council.figures')}</h2>${list.innerHTML}` : ''}${top?.html || ''}${pressed}${gap}${near}${plan}${unknown}${asked}
       <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;
     // a figure stays on one line with its unit, and a Greek unit ends in a full stop, as the sentence may

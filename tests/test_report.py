@@ -111,3 +111,12 @@ def test_the_page_is_itself_again_after_printing(visit):
     page = ready(visit(390, 800)); was = page.title(); report(page); assert page.title() != was
     page.emulate_media(media='screen'); page.keyboard.press('Control'); page.emulate_media(media='print')
     assert page.locator('#paper').is_hidden() and page.title() == was and page.locator('#sum-all').is_hidden()
+
+@pytest.mark.parametrize('town, said, unsaid', [
+    ('kos-el', ['1 ο δρόμος της επόμενης λίστας', 'στις 26 Δεκεμβρίου 2026:', 'μαζί με τους πεζόδρομους, δεν μπορούσαν να κριθούν'], ['1–1', '2026-12-26:']),       # one street in its list
+    ('piraeus-en', ['At the narrowest point of its one side of a block: nothing left on 1', 'on 26 December 2026:', '1–5 the streets of the next list', 'could not be judged'], ['of 1 sides', '2026-12-26:'])])
+def test_the_list_of_streets_reads_well_with_one_street_or_one_side_and_gives_its_day_in_words(visit, town, said, unsaid):
+    name, lang = town.split('-'); page = visit(town=name, locale={'el': 'el-GR', 'en': 'en-GB'}[lang]); report(page); paper = flat(page.evaluate("document.getElementById('paper').textContent"))
+    for x in said: assert x in paper, x
+    for x in unsaid: assert x not in paper, x
+    assert not page.problems
