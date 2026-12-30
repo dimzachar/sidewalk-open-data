@@ -80,3 +80,16 @@ def test_the_widths_on_the_card_of_a_street_can_be_read(visit, town, width):
 def test_and_stand_beside_their_sidewalks_with_the_usual_text(visit):
     page = ready(visit(320, 740, town='athens-1/ath-130.7/37.97867,23.73669', locale='el-GR')); page.locator('#card dd').first.wait_for()
     assert page.locator('#card dt').first.bounding_box()['y'] == page.locator('#card dd').first.bounding_box()['y'] and not page.problems
+
+@pytest.mark.parametrize('width', [180, 360])
+def test_the_words_of_the_colour_keys_stay_whole(visit, width):
+    for tool in (False, True):
+        page = ready(visit(width, 740, town='rafina', locale='el-GR'), False); at = '.keys' if tool else '#keys'
+        if tool: page.click('#m-who-fits')
+        page.locator(f'{at} .k').first.wait_for()
+        if width == 360: page.evaluate(BIG)
+        assert page.evaluate(WHOLE, f'{at} .k > b') == [] and not page.problems      # one letter under the other before
+
+def test_and_stand_in_two_columns_with_the_usual_text(visit):
+    page = ready(visit(320, 740, town='rafina', locale='el-GR'), False); a, b = [page.locator('#keys .k').nth(n).bounding_box() for n in (0, 1)]; assert a['y'] == b['y'] and a['x'] < b['x']
+    page.click('#m-who-fits'); page.locator('.keys .k').first.wait_for(); a, b = [page.locator('.keys .k').nth(n).bounding_box() for n in (0, 1)]; assert a['y'] == b['y'] and a['x'] < b['x'] and not page.problems
