@@ -1,6 +1,7 @@
 """The search boxes of /homes, /duel and /compare offer the nearest names when nothing was found, with the same code as the map (site/guess.js)."""
 import re
 import pytest
+from test_choice import HEAR
 from test_guess import LEAD
 from test_map import TEXT
 
@@ -44,3 +45,10 @@ def test_without_the_file_the_line_says_that_nothing_was_found(visit):
 @pytest.mark.parametrize('path', ['homes', 'duel', 'compare'])
 def test_a_guess_fits_in_greek_on_a_small_phone(visit, path):
     page = box(visit, path, 'el', (360, 780)); names = guess(page, 'Ακαδμίας', 'el'); assert not re.search('[A-Za-z]', ' '.join(names.all_inner_texts())) and page.evaluate('document.documentElement.scrollWidth') <= 360 and not page.problems
+
+def test_the_keyboard_goes_on_from_the_field_after_a_choice(visit):
+    page = box(visit, 'homes'); page.add_init_script(HEAR); page.reload(); page.field.wait_for(); page.wait_for_function("[...document.querySelectorAll('.tool .msg')].length && window.heard"); page.field.press_sequentially('Ακαδμίας'); page.locator('[role=listbox][data-lead]').wait_for()
+    none = page.evaluate("t => heard.filter(x => x === t).length", TEXT['homes.none']['en']); assert none <= 1      # it was read out with every letter
+    page.field.press('ArrowDown'); page.field.press('Enter'); page.wait_for_function("document.querySelector('.tool input[role=combobox]').value.includes('Athens')")
+    assert page.evaluate("document.activeElement === document.querySelector('.tool input[role=combobox]')") and page.locator('[role=listbox]:visible').count() == 0      # the focus was lost before
+    page.keyboard.press('Tab'); page.wait_for_function("document.activeElement.matches('.tool input')"); assert not page.problems
