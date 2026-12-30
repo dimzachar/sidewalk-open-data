@@ -18,6 +18,7 @@ from collections import defaultdict
 import for_engines, side_by_side, town_files
 from build_legal import operator
 from build_open_data import middle
+from latin import voiced
 
 ROWS = 200
 LANGS = ('en', 'el')
@@ -93,7 +94,7 @@ class Words:
     def num(self, v): return f'{v:g}'.replace('.', ',') if self.lang == 'el' else f'{v:g}'
     def name(self, text):
         """A street's name, marked as Greek on an English page, so that a screen reader says it in Greek."""
-        return f'<span lang="el">{html.escape(text)}</span>' if self.lang != 'el' and re.search('[Ͱ-Ͽἀ-῿]', text) else html.escape(text)
+        return voiced(text, self.lang)
 
     def width(self, *size): return re.sub(r'(?<=\d) (?=[mμ])', '\u00a0', self.size(*size))      # the unit stays on the line of its figure
     def size(self, figure, low, high, including):
