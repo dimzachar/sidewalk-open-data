@@ -54,8 +54,8 @@
    "el": "<b>Οι κατηγορίες του χάρτη είναι «πάνω από 1,5 μ.» και «κάτω από 1,5 μ.».</b> Η πρώτη εμφανίζεται εδώ ως 1,5 μ. και πάνω. Ο χάρτης δεν λέει πώς υπολογίστηκαν τα εμπόδια, γι’ αυτό δεν εμφανίζεται ως ελεύθερη ζώνη όδευσης."
   },
   "read.chalkida_picture": {
-   "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On a test map drawn on the same streets, where the answer was known, 99% or more of the readings were right. The real picture is less clean, so expect somewhat less. Here 82% of the street sides could be read. The rest are unknown.",
-   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικό χάρτη στους ίδιους δρόμους, όπου η απάντηση ήταν γνωστή, τουλάχιστον το 99% των αναγνώσεων ήταν σωστό. Η πραγματική εικόνα είναι λιγότερο καθαρή, άρα περιμένετε κάπως λιγότερο. Εδώ διαβάστηκε το 82% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
+   "en": "<b>The widths were read from a picture.</b> The picture was laid on the streets, and the colour beside each one was read. On a test map drawn on the same streets, where the answer was known, 99% or more of the readings were right. The real picture is less clean, so expect somewhat less. Here 81% of the street sides could be read. The rest are unknown.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα.</b> Η εικόνα τοποθετήθηκε πάνω στους δρόμους και διαβάστηκε το χρώμα δίπλα στον καθένα. Σε δοκιμαστικό χάρτη στους ίδιους δρόμους, όπου η απάντηση ήταν γνωστή, τουλάχιστον το 99% των αναγνώσεων ήταν σωστό. Η πραγματική εικόνα είναι λιγότερο καθαρή, άρα περιμένετε κάπως λιγότερο. Εδώ διαβάστηκε το 81% των πλευρών. Οι υπόλοιπες είναι άγνωστες."
   },
   "read.chalkida_shares": {
    "en": "<b>The plan says</b> that about 30% of the sidewalks it surveyed are wide enough. By length, 27% of those read here are in its class over 1.5 m, or 20% without the pedestrian streets, which the figures on this page leave out.",

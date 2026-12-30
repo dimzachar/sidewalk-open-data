@@ -343,7 +343,7 @@ ele-60095226-1,elefsina,60095226,,residential,22.6,north-east,south-west,2022,no
 ele-60095228-0,elefsina,60095228,,residential,37.2,north-west,south-east,2022,none,none,,2010-05-23,survey,medium
 ele-60095228-1,elefsina,60095228,,residential,24.3,north-west,south-east,2022,none,none,,2010-05-23,survey,medium
 ele-60095230-0,elefsina,60095230,,residential,33.9,south,north,2022,<1.5,<1.5,,2021-03-09,survey,medium
-ele-60095230-1,elefsina,60095230,,residential,33.9,south,north,2022,,<1.5,,2021-03-09,survey,medium
+ele-60095230-1,elefsina,60095230,,residential,33.9,south,north,,,,,2021-03-09,unknown,
 ele-60095234-0,elefsina,60095234,,residential,50.6,east,west,,,,,2010-05-23,unknown,
 ele-60095238-0,elefsina,60095238,Γ. Παύλου,pedestrian,34.0,north,south,2022,≥1.5,≥1.5,,2025-02-23,survey,medium
 ele-60095238-1,elefsina,60095238,Γ. Παύλου,pedestrian,30.7,north,south,2022,≥1.5,≥1.5,,2025-02-23,survey,medium

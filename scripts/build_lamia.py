@@ -99,13 +99,15 @@ for i, l in enumerate(lines):
     for d in rest:
         if pieces and d - pieces[-1][1] < 1.5 * STEP: pieces[-1][1] = d
         else: pieces.append([d, d])
-    votes = Counter(f[2] for _, f in reads[i] if f)
-    if not votes:                           # the block lies on the side to which the sides joined at its corners turn
-        mid = l.interpolate(l.length / 2)
-        for j in tree.query(l.buffer(3)):
-            if j == i or l.distance(lines[j]) > 3: continue
-            m = lines[j].interpolate(lines[j].length / 2); h = heading(l, l.project(m)); p = l.interpolate(l.project(m))
-            if m.distance(p) > 5: votes[math.sin(math.atan2(m.y - p.y, m.x - p.x) - h) < 0] += 1
+    votes, corners, mid = Counter(f[2] for _, f in reads[i] if f), Counter(), l.interpolate(l.length / 2)
+    for j in tree.query(l.buffer(3)):       # the block lies on the side to which the sides joined at its corners turn
+        if j == i or l.distance(lines[j]) > 3: continue
+        m = lines[j].interpolate(lines[j].length / 2); h = heading(l, l.project(m)); p = l.interpolate(l.project(m))
+        if m.distance(p) > 5: corners[math.sin(math.atan2(m.y - p.y, m.x - p.x) - h) < 0] += 1
+    # two corners that agree count for more than what the side faces here and there: across its own block it can see the back of the next one
+    # (on a pedestrian street both sides are the same street, so there it does not matter)
+    first = votes.most_common(1)[0][0] if votes else None
+    if not votes or len(corners) == 1 and sum(corners.values()) > 1 and not foot[i]: votes = corners
     for a, b in pieces:
         if b - a + STEP < CORNER: alone['corners'] += b - a + STEP; continue
         if not votes or len(votes) > 1 and len(set(votes.values())) == 1: alone['street side not clear'] += b - a + STEP; continue
@@ -113,7 +115,8 @@ for i, l in enumerate(lines):
         part = LineString([l.interpolate(d) for d in np.arange(max(0, a - STEP / 2), min(l.length, b + STEP / 2) + .01, 1)]).simplify(.1)
         o = part.offset_curve(HALF if left else -HALF)
         if o.geom_type != 'LineString' or o.is_empty: alone['bent'] += part.length; continue
-        stretches.append(dict(line=o, left=None if left else i, right=i if left else None)); alone['one side'] += part.length
+        stretches.append(dict(line=o, left=None if left else i, right=i if left else None,
+                              was=part.offset_curve(HALF if first else -HALF) if first is not None and first != left else o)); alone['one side'] += part.length
 
 features = []
 for s in stretches:
@@ -124,7 +127,9 @@ for s in stretches:
     features.append(dict(type='Feature', properties=dict(id='', settlement='lamia', length_m=round(s['line'].length, 1), left_side_is=POINTS[left], right_side_is=POINTS[(left + 4) % 8],
         survey_date='2023-06', survey_sidewalk_left_class_m=walks[0], survey_sidewalk_right_class_m=walks[1], survey_pedestrian_street=ped, clear_passage_m=None,
         best_evidence='survey', confidence='medium'), geometry=dict(type='LineString', coordinates=[[round(v, 6) for v in to_deg(*c)] for c in s['line'].coords])))
-features.sort(key=lambda f: [-f['geometry']['coordinates'][0][1], f['geometry']['coordinates'][0][0]])     # north to south
+# numbered from north to south. A stretch whose side was put right keeps the number of the place where it was first drawn, because links and reports hold it
+start = [[round(v, 6) for v in to_deg(*s.get('was', s['line']).coords[0])] for s in stretches]
+features = [features[n] for n in sorted(range(len(features)), key=lambda n: [-start[n][1], start[n][0]])]
 for n, f in enumerate(features): f['properties']['id'] = f'lam-{n}'
 
 OUT = sys.argv[2]

@@ -15,6 +15,7 @@
 - In Rafina's picture one pixel is 4.4 m and the lines of the two sides run together. Only the outer edge of a side is read, and a missing sidewalk opposite a wide line often stays blank. The plan's class for an unformed sidewalk (0.36%) is left blank too.
 - Elefsina's maps are titled "usable width" (ωφέλιμο πλάτος). The plan does not say how obstacles were counted, so it is stored as a sidewalk class and never as clear passage. The island between two carriageways is left out.
 - **The maps compared by eye**, 29 December 2026: every published stretch, straightened, was looked at beside its class, and the doubtful ones again pixel by pixel. Taken out, in `UNCLEAR` in `scripts/build_picture_towns.py`: in Rafina 90 sides (2.6 km) of 4,418 stretches, in Acharnes 5 sides (0.2 km) of 433, in Elefsina 6 sides (0.1 km) of 907. Most are short links that cross another street or run beside it and had been given that street's line. No side got another class by hand.
+- **Streets with a class on one side only**, 30 December 2026: in Acharnes all 70 and in Elefsina all 174 were laid beside the plan again. One side in Elefsina (34 m), where the line lies in the middle of the street, is blank now.
 - A street without any class is listed as unknown when streets that were read lie around it. Farther out, streets are not in the files.
 
 ## Promised, not built, in Rafina
