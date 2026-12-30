@@ -21,7 +21,8 @@
   "download": "chalandri",
   "surveyed": "2018",
   "source": "chalandri",
-  "visits": "chalandri_visits"
+  "visits": "chalandri_visits",
+  "parts_left": {"all": 79, "n": 66, "none": 18}
  },
  "in_question": "none",
  "text": {
