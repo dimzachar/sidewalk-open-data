@@ -82,13 +82,8 @@
  "open_data": {
   "town": {
    "coverage": {
-<<<<<<< HEAD
-    "en": "The whole municipality, sidewalks only, no road widths. Most sides could not be read. On 32 streets or parts of them the widths come from the plan’s visits. In 53 city blocks of Kato Chalandri the widths are measured on outlines.",
-    "el": "Όλος ο δήμος, μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος. Οι περισσότερες πλευρές δεν μπόρεσαν να διαβαστούν. Σε 32 δρόμους ή τμήματά τους τα πλάτη προέρχονται από τις αυτοψίες του σχεδίου. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου τα πλάτη μετρήθηκαν πάνω σε περιγράμματα."
-=======
-    "en": "The whole municipality, sidewalks only, no road widths. Most sides could not be read: on the plan’s map a street could be read only where both sides have the same class. Streets with a wide and a narrow side are unknown, so a share worked out from these widths is not the share of the town. In 53 city blocks of Kato Chalandri the widths are measured on outlines.",
-    "el": "Όλος ο δήμος, μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος. Οι περισσότερες πλευρές δεν μπόρεσαν να διαβαστούν: στον χάρτη του σχεδίου ένας δρόμος διαβάστηκε μόνο όπου οι δύο πλευρές έχουν την ίδια κατηγορία. Οι δρόμοι με μία φαρδιά και μία στενή πλευρά είναι άγνωστοι, γι’ αυτό ένα ποσοστό που βγαίνει από αυτά τα πλάτη δεν είναι το ποσοστό της πόλης. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου τα πλάτη μετρήθηκαν πάνω σε περιγράμματα."
->>>>>>> 610c1b17d280f3433f3e0cda9bfb60f60e5ffa9a
+    "en": "The whole municipality, sidewalks only, no road widths. Most sides could not be read: on the plan’s map a street could be read only where both sides have the same class. On 32 streets or parts of them the widths come from the plan’s visits instead. Most other streets with a wide and a narrow side are unknown, so a share worked out from these widths is not the share of the town. In 53 city blocks of Kato Chalandri the widths are measured on outlines.",
+    "el": "Όλος ο δήμος, μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος. Οι περισσότερες πλευρές δεν μπόρεσαν να διαβαστούν: στον χάρτη του σχεδίου ένας δρόμος διαβάστηκε μόνο όπου οι δύο πλευρές έχουν την ίδια κατηγορία. Σε 32 δρόμους ή τμήματά τους τα πλάτη προέρχονται από τις αυτοψίες του σχεδίου. Οι περισσότεροι άλλοι δρόμοι με μία φαρδιά και μία στενή πλευρά είναι άγνωστοι, γι’ αυτό ένα ποσοστό που βγαίνει από αυτά τα πλάτη δεν είναι το ποσοστό της πόλης. Σε 53 οικοδομικά τετράγωνα του Κάτω Χαλανδρίου τα πλάτη μετρήθηκαν πάνω σε περιγράμματα."
    },
    "licence": null,
    "terms_url": "https://www.chalandri.gr/oroi-xrisis/",
