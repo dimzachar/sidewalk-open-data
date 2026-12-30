@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote
 import pytest
 import build_worst as W
+from conftest import plain
 from test_in_the_way import KINDS, ROWS, SIDES, TEXT, kinds, told
 from test_map import ready
 from test_question import built, numbers
@@ -34,7 +35,7 @@ def test_a_street_near_a_place_has_the_marks_of_its_own_blocks_only(kind):
         for name, m, _, _, at, *marked in x['streets']:
             worst = BY_ID[unquote(at.split('/')[1])]; own = {k for d in SIDES for k in told(worst, d)}
             if not marked: continue
-            n, found = marked; most, there = counted(all_[name]); seen += 1
+            n, found = marked; most, there = counted(all_[plain(name)]); seen += 1
             assert 0 < n <= most + 1 and set(found) <= set(there) and len(set(found)) == len(found) and (own <= set(found) or worst['road_class'] in ('primary', 'secondary', 'tertiary', 'trunk')), (x['name'], name)
     assert seen > 300 and set(PLACES[kind]['marks']['kinds']) == set(KINDS)
 
@@ -43,7 +44,7 @@ def test_a_short_street_is_counted_by_whole_sides_of_its_blocks():
     once = {n for n, k in Counter(p['street_name'] for p in ROWS).items() if n and k == 1}; own = {p['street_name']: p for p in ROWS}; seen = beyond = 0
     for x in PLACES['school']['places']:
         for name, m, _, _, _, *marked in x['streets']:
-            if name not in once: continue
+            if plain(name) not in once: continue
             p = own[name]; n, found = counted([(p, d) for d in SIDES]); assert (round(n), set(found)) == ((marked[0], set(marked[1])) if marked else (0, set())), name
             seen += bool(marked); beyond += bool(marked) and p['length_m'] > m + 5
     assert seen > 20 and beyond
