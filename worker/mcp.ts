@@ -42,6 +42,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - worst_streets and bad_streets_near_place count recorded widths of today only, never planned ones, and say the same as the pages they link to. Give their limits and links too. A street, place or town that they do not have is not known to be good.
 - own_finding, in list_towns with a town, is what the municipality's own plan says about its sidewalks. Cite the municipality for it, with the plan, page, date, address and what it counts. It is not a figure of this dataset, may differ from it, and is no comparison between towns. Where a town has none, that says nothing about its plan.
 - accessibility_plan, in list_towns, is how far the municipality's accessibility plan (Σχέδιο Αστικής Προσβασιμότητας) is by one source, with its address and the day it was seen. Say when that source is a news report. The plan may be further on since. nothing_found and unconfirmed are about the search: never say that a municipality has no plan, that a plan was not approved, or that it is late. approved does not mean that works were built.
+- only_on_the_map, in the conditions of a town, names what the map of the site shows and these answers do not have, such as the condition of the sidewalks. Never say that nobody recorded it: send the person to the map.
 - lies_in names the municipality of a stretch that is in the file of the town next door. Speak of that municipality for it, not of the town, and leave it out of the town's totals, as list_towns and narrowest_streets do. A stretch without lies_in is the town's, also along the boundary. The totals of streets_in_area are of the area, whichever municipality a street lies in.
 - This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
@@ -83,6 +84,14 @@ const conditions = (key: string, town: Town) => ({
 	terms: town.terms.en,
 	terms_url: town.terms_url,
 	covers: town.coverage.en,
+	...(town.only_on_the_map
+		? {
+				only_on_the_map: {
+					not_in_these_answers: town.only_on_the_map.map(({ en }) => en),
+					see: `The address of this server with /${key} in place of /mcp`,
+				},
+			}
+		: null),
 	...(town.commercial_use === "no" ? { important: `${town.name.en}: non-commercial use only, and the source must be named.` } : null),
 });
 
@@ -412,7 +421,8 @@ function buildServer(): McpServer {
 			annotations: readOnly,
 		},
 		async ({ lat, lon, radius_m, sidewalk, narrower_than_m, marked, language: lang, offset, limit }) => {
-			const near = (await readBox(boxAround(lat, lon, radius_m)))
+			const [{ towns }, there] = await Promise.all([readIndex(), readBox(boxAround(lat, lon, radius_m))]);
+			const near = there
 				.map((stretch) => ({ stretch, away: distance(flat(stretch.line, { lat, lon })) }))
 				.filter(({ away }) => away <= radius_m)
 				.toSorted((a, b) => a.away - b.away || (a.stretch.id < b.stretch.id ? -1 : 1));
@@ -441,7 +451,9 @@ function buildServer(): McpServer {
 					? null
 					: { note: "No street in the dataset here. That is not a finding about the streets: see list_towns for the places covered." }),
 				...(marked !== undefined && all.length && !all.some((stretch) => looked(stretch, SUBJECT[marked]))
-					? { important: `No source here records "${marked}" for these streets. That does not mean that there is none.` }
+					? {
+							important: `No source here records "${marked}" for these streets. That does not mean that there is none.${all.some(({ town }) => towns[town].only_on_the_map) ? " only_on_the_map in conditions says what the map has beyond these answers." : ""}`,
+						}
 					: null),
 				metres_of_street_in_the_area: lengths(all),
 				...page(wanted.length, offset, shown.length),
