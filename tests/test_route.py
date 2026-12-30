@@ -184,6 +184,16 @@ def test_an_end_that_only_steps_lead_to_moves_to_the_nearest_street_that_works(v
     assert got['from'] == ['long', 'long', True, False] and got['to'] == ['long', 'long', False, True] and got['both'] == ['long', 'long', True, True]
     assert got['near'] == ['square1', 'square1', False, False] and got['none'] is None, 'a street that nothing leads to is not joined by a jump'
 
+def test_a_place_on_steps_is_no_silent_start(visit):
+    """Nobody at the top of steps may think that the route without steps begins there."""
+    got = with_routes(ready(visit())).evaluate("""() => {
+      const c = (x, y) => [23.7 + x / (111320 * Math.cos(38 * Math.PI / 180)), 38 + y / 110950], street = (id, ...xy) => ({id, xy: xy.map(p => c(...p))});
+      const net = Walk.network([street('long', [0, 0], [100, 0]), street('long2', [100, 0], [500, 0]), street('steps', [100, 0], [100, 60])], {kinds: p => Array(2).fill(p.id === 'steps' ? 'steps' : 'wide')});
+      const trip = (a, b, noSteps) => { const r = Walk.ends(net, c(...a), c(...b), {noSteps}); return [r.from, r.to, Math.round(r.A.d), Math.round(r.B.d)]; };
+      return [trip([100, 50], [300, 0], true), trip([300, 0], [100, 50], true), trip([100, 50], [300, 0], false), trip([100, 5], [300, 0], true), trip([300, 40], [400, 0], true)];
+    }""")
+    assert got == [[True, False, 50, 0], [False, True, 0, 50], [False, False, 0, 0], [False, False, 5, 0], [False, False, 40, 0]]
+
 def test_a_wheelchair_gets_a_route_from_syntagma_square_and_is_told_where_it_starts(visit):
     page = ready(visit(town='athens')); page.click('#walk > summary'); page.click('#wk-opts > summary'); page.click('#wk-steps')
     for box, name in (('#wk-from', 'Syntagma Square'), ('#wk-to', 'Omonia')): page.fill(box, name); page.press(box, 'Enter')      # Omonia: as it sounds, the map has Ομόνοια
