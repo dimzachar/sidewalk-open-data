@@ -7,12 +7,14 @@ from conftest import unfold
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
+SITE = ROOT / '_site'
 load = lambda n: json.loads((ROOT / n).read_text(encoding='utf8'))
 with open(ROOT / 'data/checks/athens.csv', encoding='utf8', newline='') as f: TABLE = {int(r['row']): r for r in csv.DictReader(f)}
 CHECK, T = load('data/checks/athens.json'), load('site/text/city-check.json')
 SIDES = {s['row']: s for s in CHECK['sides']}
 STREETS = [f for f in load('data/athens.geojson')['features'] if f['properties']['city_check_left'] or f['properties']['city_check_right']]
 AT = {'town': '#feature-town-city-check', 'street': '#feature-street-city-check'}
+comma = lambda s: re.sub(r'(?<=\d)\.(?=\d)', ',', s)      # the page writes the city's decimals as Greek does
 flat = lambda c: (c[0] * 87800, c[1] * 110990)
 
 # --- the source
@@ -86,9 +88,13 @@ def test_the_card_has_the_answers_of_each_side(visit, lang, locale):
     p, left, right = street(lambda a, b: a['free'] == 'under' and b['free'] == 'over' and a['note'] and a['names'] and a['ramps_bad'] and a['floor'] == 'poor')
     page = card(visit, p, locale); unfold(page); page.click(f"{AT['street']} > summary"); page.wait_for_selector(f"{AT['street']} dl")
     text = page.locator(AT['street']).text_content(); say = lambda k: re.sub('<.*?>', '', T[f'city-check.{k}'][lang])
-    for w in (say('draft'), say('free.under'), say('free.over'), say('floor.poor'), left['part'], left['note'], right['part'], say('bad').replace('{n}', str(left['ramps_bad']))): assert w in text, w
+    for w in (say('draft'), say('free.under'), say('free.over'), say('floor.poor'), left['part'], comma(left['note']), right['part'], say('bad').replace('{n}', str(left['ramps_bad']))): assert w in text, w
     assert (T['city-check.names'][lang] in text) == (lang == 'en'); assert page.locator(f"{AT['street']} dl").count() == 2 and not page.problems
 
 def test_a_street_that_was_not_checked_says_nothing_of_it(visit):
     other = next(f['properties'] for f in load('data/athens.geojson')['features'] if f['properties']['street_name'] and not f['properties']['city_check_left'] and not f['properties']['city_check_right'])
     page = card(visit, other); assert page.locator(AT['street']).get_attribute('hidden') is not None
+
+def test_a_comment_that_is_served_differs_from_the_table_only_in_the_comma():
+    served = {s['row']: s.get('note') or '' for s in json.loads((SITE / 'athens-check.json').read_text(encoding='utf8'))['sides']}
+    assert served.keys() == SIDES.keys() and served == {n: comma(TABLE[n]['note']) for n in served} and sum(x != TABLE[n]['note'] for n, x in served.items()) > 20

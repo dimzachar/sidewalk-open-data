@@ -88,11 +88,11 @@ def match(table, lines, streets):
     return out, why
 
 def page(path, table):
-    """The file that the page fetches: how many rows the table has, and those on the map, with places to the nearest 10 cm."""
+    """The file that the page fetches: how many rows the table has, and those on the map, with places to the nearest 10 cm. Decimals get the comma of Greek here, as on the whole site; the table keeps the city's points."""
     with open(path, encoding='utf8') as f: d = json.load(f)
     with open(table, encoding='utf8', newline='') as f: n = sum(1 for _ in csv.DictReader(f))
     keep = lambda s: {k: v for k, v in s.items() if v not in (None, 0, '') and k not in ('page', 'street', 'side')}
-    return {'plan': d['plan'], 'all': n, 'sides': [{**keep(s), 'lines': [[[round(v, 6) for v in c] for c in l] for l in s['lines']]} for s in d['sides']]}
+    return {'plan': d['plan'], 'all': n, 'sides': [{**keep(s), **({'note': re.sub(r'(?<!\d)(\d)\.(\d{1,2})(?!\d)', r'\1,\2', s['note'])} if s['note'] else {}), 'lines': [[[round(v, 6) for v in c] for c in l] for l in s['lines']]} for s in d['sides']]}
 
 def main(kml, data):
     with open(f'{data}/checks/athens.csv', encoding='utf8', newline='') as f: table = [{**r, 'row': int(r['row']), 'page': int(r['page'])} for r in csv.DictReader(f)]
