@@ -6,6 +6,7 @@ import collections, fcntl, itertools, json, os, shutil, signal, socket, subproce
 from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
+from too_slow import pytest_runtest_call, pytest_runtest_setup      # a test that takes far too long fails with its name
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))      # so that every test can import them, such as town_files
