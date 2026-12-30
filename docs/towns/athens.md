@@ -53,6 +53,8 @@ For its accessibility plan the city noted the state of 1,145 sidewalk sides on 1
 - `city_check_left` and `city_check_right` hold the rows (`row` in the table, several separated by `;`) whose lines run beside at least 60% of the stretch: 968 rows on 1,347 sides of 936 stretches. Where the two sides differ in width, the table and the survey of 2022 name the same side as the wider one on 46 of 53 stretches.
 - **Words**: two teams filled in the table, one with "yes" and "no", the other with "over" and "under 1.50". `said()` in the script brings them to one. A row that says both is "on a part only". The comments keep the city's words, but the page writes their decimals with a comma ("1,50 μ."), as everywhere on the site. The table keeps the city's points.
 - **Free width**: the question is whether at least 1.50 m is free of every obstacle. On the map 440 rows say no, 10 only in part, 621 "over 1.50 m" and 6 nothing. The answer is for a whole part of a street and is no measurement, so the page quotes it as the city's and never says that a way is clear. No width column, colour, list, route, letter or grade uses it.
+- **Two sources on one card**: the widths at the top of a card are the classes of 2022. Where that class and the city's leave no width that fits both, the card says that the sources differ, and not which is right.
+- **Repeats**: the table has 15 parts more than once. Four are the same word for word and are shown once. Of the others the card says that the table answers more than once.
 - It is under "More" and on the card of a street (`site/features/city-check.js`). It is in no file of the open dataset.
 - After a new run of `scripts/build_athens.py`, run `scripts/read_athens_check.py` again: it adds its two columns to the town's files.
 

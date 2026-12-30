@@ -24,7 +24,7 @@ SAME = {'28ΗΣ ΟΚΤΩΒΡΙΟΥ': ['Πατησίων'], 'ΤΣΑΛΔΑΡΗ Π.
         'ΠΛ. ΚΑΝΑΡΗ': ['Πλατεία Κυψέλης'], 'ΛΑΜΠΡΟΥ ΣΠΥΡΙΔΩΝ': ['Λάμπρου']}      # two names of one street, by eye
 TOWARDS = {'Β': (0, 1), 'Ν': (0, -1), 'Α': (1, 0), 'Δ': (-1, 0)}
 # what the city's comment names, for readers of English. The comment itself stays in its own words
-NAMED_THERE = {'vehicles': r'σταθμευμ|μοτοσ[υι]κλ|(?<![α-ωά-ώ])οχήμα', 'plants': r'φύτευσ|φυτεύσ|δ[εέ]ν[δτ]ρ|κλαδι', 'poles': r'στύλ|κολών|κολωνάκι', 'shops': r'καταστ[ηή]μ|τραπεζοκ|περίπτερ',
+NAMED_THERE = {'vehicles': r'σταθμευμ|μοτοσ[υι]κλ|(?<![α-ωά-ώ])οχήμα', 'plants': r'φύτευσ|(?<![α-ωά-ώ])φυτ[άοώ]|φυτεύσ|δ[εέ]ν[δτ]ρ|κλαδι', 'poles': r'στύλ|κολών|κολωνάκι', 'shops': r'καταστ[ηή]μ|τραπεζοκ|περίπτερ',
                'equipment': r'εξοπλισμ[όο](?!.{0,2} καταστ)|καφ[αά]ο|κιγκλιδ|κάγκελ', 'stops': r'στάσ(?:η|εις) (?:μμμ|οασα|λεωφ)', 'steps': r'σκαλ[ιοά]|(?<![α-ωά-ώ])κλίμακ', 'damage': r'φθορ|λ[αά]κκ?ο|κακοτεχν|φθαρμ[εέ]νο'}
 K, metric = '{http://www.opengis.net/kml/2.2}', Transformer.from_crs(4326, 2100, always_xy=True).transform
 
@@ -35,12 +35,12 @@ def ends(s): return [bare(x) for x in re.split(r'\s*[-–]\s*|\s+[εέ]ως\s+',
 def like(a, b): return SequenceMatcher(None, a, b).ratio()
 
 def said(r):
-    """The words of a row, brought to one: free over, under or part; walk <1.50, 1.50-2.05, >2.05, none, part or street (a pedestrian street); floor good, fair or poor; guide and high yes, no or part."""
+    """The words of a row, brought to one: free over, under or part; walk <1.50, 1.50-2.05, >2.05, none, part or street (a pedestrian street); floor good, fair or poor, with a word of its own for the two rows that name a place; guide and high yes, no or part."""
     free, walk, floor = r['free'].lower(), r['walk'].lower(), r['floor'].lower()
     free = None if free in ('', '-') else 'over' if free in ('ναι', '>1.50', '>1.50μ') else 'under' if free in ('όχι', '<1.50', '<1.51') else 'part'
     many = 'τμηματικά' in walk or 'εκτός' in walk or 'φτάνει' in walk or 'κυμαιν' in walk or 'με τμήμα' in walk
     walk = 'none' if 'ανύπαρκτο' in walk else 'street' if 'πεζόδρομος' in walk else 'part' if many else '1.50-2.05' if re.match(r'1\.50', walk) else '<1.50' if walk.startswith('<') else '>2.05' if walk.startswith('>') else None
-    floor = None if floor in ('', '-') else 'part' if 'στην αρχή' in floor else 'poor' if floor.startswith('ακατάλληλ') else 'fair' if floor.startswith('μέτρι') else 'good'
+    floor = None if floor in ('', '-') else 'part' if 'στην αρχή' in floor else 'gate' if 'στην πύλη' in floor else 'poor' if floor.startswith('ακατάλληλ') else 'fair' if floor.startswith('μέτρι') else 'good'
     some = lambda v: None if v in ('', '-') else 'part' if v.startswith('τμημα') or 'σε όλο' in v else {'ναι': 'yes', 'όχι': 'no', 'οχι': 'no'}[v]
     return {'free': free, 'walk': walk, 'floor': floor, 'guide': some(r['guide'].lower()), 'high': some(r['high'].lower())}
 

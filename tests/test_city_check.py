@@ -30,7 +30,7 @@ def test_the_short_words_are_those_of_the_table():
     free = {'Ναι': 'over', 'ΝΑΙ': 'over', '>1.50': 'over', '>1.50μ': 'over', 'Όχι': 'under', '<1.50': 'under', '<1.51': 'under', '-': None}
     floor = {'Ακ': 'poor', 'Μέ': 'fair', 'Κα': 'good', '-': None, '': None}
     for n, s in SIDES.items():
-        r = TABLE[n]; assert s['free'] == free.get(r['free'], 'part') and (s['floor'] == floor[r['floor'][:2]] or s['floor'] == 'part' and 'στο υπόλοιπο' in r['floor']), n
+        r = TABLE[n]; assert s['free'] == free.get(r['free'], 'part') and (s['floor'] == floor[r['floor'][:2]] or s['floor'] == 'part' and 'στο υπόλοιπο' in r['floor'] or s['floor'] == 'gate' and r['floor'] == 'Ακατάλληλη στην Πύλη του Αδιρανού'), n
         assert s['note'] == r['note'] and s['part'] == r['part'] and [s[k] for k in ('ramps_ok', 'ramps_bad', 'crossings_ok', 'crossings_bad')] == [int(r[k]) if r[k] else None for k in ('ramps_ok', 'ramps_bad', 'crossings_ok', 'crossings_bad')], n
         begins = {'<1.50': '<', '1.50-2.05': '1', '>2.05': '>', 'none': 'Α', 'street': 'ΠΛ', 'part': '<>1Κκ', None: '-'}; assert r['walk'][:1] in begins[s['walk']], (n, r['walk'])
     assert Counter(s['free'] for s in SIDES.values()) == {'over': 621, 'under': 440, 'part': 10, None: 6}
@@ -62,7 +62,7 @@ def test_it_feeds_no_width_and_is_in_no_file_of_the_open_dataset():
 
 def test_every_text_is_asked_for_and_there():
     code = (ROOT / 'site/features/city-check.js').read_text(encoding='utf8'); word = lambda k: {s[k] for s in SIDES.values()} - {None}
-    want = {'title', 'street', *re.findall(r"T\(['`]city-check\.([a-z]+)['`]", code), *re.findall(r"line\('([a-z]+)'", code), *(f'key.{k}' for k in ('under', 'part', 'over', 'unsaid')), *(f'{k}.{v}' for k in ('free', 'walk', 'floor', 'guide') for v in word(k)), *(f'high.{v}' for v in word('high') - {'yes'}), *(f'names.{n}' for s in SIDES.values() for n in s['names'])}
+    want = {'title', 'street', 'differs', 'again', *re.findall(r"T\(['`]city-check\.([a-z]+)['`]", code), *re.findall(r"line\('([a-z]+)'", code), *(f'key.{k}' for k in ('under', 'part', 'over', 'unsaid')), *(f'{k}.{v}' for k in ('free', 'walk', 'floor', 'guide') for v in word(k)), *(f'high.{v}' for v in word('high') - {'yes'}), *(f'names.{n}' for s in SIDES.values() for n in s['names'])}
     assert {k.removeprefix('city-check.') for k in T} == want
 
 # --- the page
@@ -81,6 +81,12 @@ def card(visit, p, locale='en-GB'):
         rest -= m
     x, y = (a[i] + (b[i] - a[i]) * rest / m for i in (0, 1)); page = visit(town=f"athens-{p['district']}/{p['id']}/{y:.5f},{x:.5f}", locale=locale); page.wait_for_selector('#card h3'); return ready(page)
 
+def named(part, lang): return part if lang == 'el' else ''      # in Latin letters on the English page: test_the_part_is_in_latin_letters
+def opened(visit, p, locale):
+    page = card(visit, p, locale); unfold(page); page.click(f"{AT['street']} > summary"); page.wait_for_selector(f"{AT['street']} dl"); return page
+def rows(p, d): return [int(n) for n in (p[f'city_check_{d}'] or '').split(';') if n]
+def pick(test, long=20): return next(f['properties'] for f in STREETS if f['properties']['length_m'] > long and test(f['properties']))
+
 def street(test): return next((f['properties'], *(SIDES[int(f['properties'][f'city_check_{d}'])] for d in ('left', 'right'))) for f in STREETS if all((f['properties'][f'city_check_{d}'] or ';').isdigit() for d in ('left', 'right')) and test(*(SIDES[int(f['properties'][f'city_check_{d}'])] for d in ('left', 'right'))))
 
 @pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
@@ -88,8 +94,30 @@ def test_the_card_has_the_answers_of_each_side(visit, lang, locale):
     p, left, right = street(lambda a, b: a['free'] == 'under' and b['free'] == 'over' and a['note'] and a['names'] and a['ramps_bad'] and a['floor'] == 'poor')
     page = card(visit, p, locale); unfold(page); page.click(f"{AT['street']} > summary"); page.wait_for_selector(f"{AT['street']} dl")
     text = page.locator(AT['street']).text_content(); say = lambda k: re.sub('<.*?>', '', T[f'city-check.{k}'][lang])
-    for w in (say('draft'), say('free.under'), say('free.over'), say('floor.poor'), left['part'], comma(left['note']), right['part'], say('bad').replace('{n}', str(left['ramps_bad']))): assert w in text, w
+    for w in (say('draft'), say('free.under'), say('free.over'), say('floor.poor'), named(left['part'], lang), comma(left['note']), named(right['part'], lang), say('bad').replace('{n}', str(left['ramps_bad']))): assert w in text, w
     assert (T['city-check.names'][lang] in text) == (lang == 'en'); assert page.locator(f"{AT['street']} dl").count() == 2 and not page.problems
+
+# the survey's class and the city's, where no width fits both
+APART = {('none', '<1.50'), ('none', '1.50-2.05'), ('none', '>2.05'), ('<1.0', '1.50-2.05'), ('<1.0', '>2.05'), ('<1.0', 'none'), ('1.0-2.0', '>2.05'), ('1.0-2.0', 'none'), ('>2.0', '<1.50'), ('>2.0', 'none')}
+def differs(p): return [d for d in ('left', 'right') if any((p[f'survey_sidewalk_{d}_class_m'], SIDES[n]['walk']) in APART for n in rows(p, d))]
+
+@pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
+def test_a_side_with_two_widths_says_that_the_sources_differ(visit, lang, locale):
+    assert 100 < sum(len(differs(f['properties'])) for f in STREETS) < 200
+    for want in (1, 0):
+        p = pick(lambda p: len(differs(p)) == want and all(len(rows(p, d)) == 1 and SIDES[rows(p, d)[0]]['walk'] in ('<1.50', '1.50-2.05', '>2.05') and p[f'survey_sidewalk_{d}_class_m'] for d in ('left', 'right')))
+        said = opened(visit, p, locale).locator(f"{AT['street']} [data-says=differs]"); assert said.count() == want
+        if want: assert said.text_content() == re.sub('<.*?>', '', T['city-check.differs'][lang]) and '2022' in said.text_content() and '2026' in said.text_content()
+
+def test_a_part_that_the_table_has_twice_is_shown_once_or_told(visit):
+    for row, many in ((299, 2), (284, 1)):      # Liosion with two answers, Antoniadou with the same row again
+        p = pick(lambda p: row in rows(p, 'left') + rows(p, 'right'), 5); d = 'left' if row in rows(p, 'left') else 'right'; assert len(rows(p, d)) == 2
+        page = opened(visit, p, 'en-GB'); other = len(rows(p, 'right' if d == 'left' else 'left'))
+        assert page.locator(f"{AT['street']} dl").count() == many + other and page.locator(f"{AT['street']} [data-says=again]").count() == many - 1 and not page.problems
+
+def test_the_part_is_in_latin_letters(visit):
+    page = opened(visit, pick(lambda p: 'έως' in ''.join(SIDES[n]['part'] for n in rows(p, 'left'))), 'en-GB')
+    for text in page.locator(f"{AT['street']} dl").evaluate_all("all => all.map(e => e.previousElementSibling.textContent)"): assert text.startswith('Part: ') and not re.search('[Α-ωά-ώ]', text) and ' – ' in text
 
 def test_a_street_that_was_not_checked_says_nothing_of_it(visit):
     other = next(f['properties'] for f in load('data/athens.geojson')['features'] if f['properties']['street_name'] and not f['properties']['city_check_left'] and not f['properties']['city_check_right'])
