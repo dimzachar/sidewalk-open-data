@@ -228,3 +228,12 @@ def test_a_letter_with_a_full_stop_is_not_every_street(visit):
     page = ready(visit(town=''))
     assert {t for _, t, _ in look(page, 'Παπαναστασίου Πάτρα')} == {'patras'}      # Patras is not the Π. of a street in another town
     got = look(page, 'Πάροδος Γούναρη'); assert got and all('Γούναρη' in s for s, _, _ in got), got
+
+def test_a_letter_typed_does_not_write_a_list_for_every_school(visit):
+    """Counts the lists that are put together for one letter. One for each school and health service would be over 3,000, and made typing on a slow phone 20 to 45% slower."""
+    LISTS = 1000
+    page = ready(visit()); page.fill('#town', 'ερ'); page.locator('#town-list li[data-street]').first.wait_for()
+    made = page.evaluate("""all => { const own = Array.prototype.flatMap, box = document.getElementById('town'); let n = 0;
+        try { Array.prototype.flatMap = function (...a) { n++; return own.apply(this, a); }; return all.map(typed => { n = 0; box.value = typed; box.dispatchEvent(new Event('input')); return n; }); }
+        finally { Array.prototype.flatMap = own; } }""", ['ermou athens', 'καλαμάτα', 'σχολείο'])
+    assert page.locator('#town-list li').count() and max(made) <= LISTS, made

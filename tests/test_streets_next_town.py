@@ -50,6 +50,11 @@ def test_without_an_address_the_letter_names_no_other_municipality(visit):
     body, to = letter(page); assert place['el'] in body and to == TEXT['ask-town.no_address']['en'] and '@' not in to
     assert place['en'] in page.inner_text('#lies') and not page.problems
 
+def test_the_card_speaks_of_no_letter_where_none_is_offered(visit):
+    ids = {i for l in NEXT['towns']['lykovrysi-pefki']['in'].values() for i in l}; p = next(p for i, p in rows('lykovrysi-pefki').items() if i in ids and p['survey_sidewalk_left_class_m'] == p['survey_sidewalk_right_class_m'] == '>1.5')
+    page = opened(visit, 'lykovrysi-pefki', p); page.wait_for_selector('#street-act', state='attached')
+    assert page.locator(BOX).is_hidden() and 'next door' in page.inner_text('#lies') and 'letter' not in page.inner_text('#lies') and not page.problems
+
 def test_a_street_along_the_boundary_stays_with_its_town(visit):
     p, place = one('chalandri', 'edge', False); page = opened(visit, 'chalandri', p)
     assert place['en'] in page.inner_text('#lies') and 'may belong to both' in page.inner_text('#lies') and not page.problems

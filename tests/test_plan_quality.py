@@ -69,6 +69,16 @@ def test_nothing_says_that_a_way_is_free_and_each_town_says_what_its_plan_rates(
             text = TEXT[f'read.{town}_quality'][lang]; assert slabs in text and unknown in text.lower() and not re.search(r'clear passage|ελεύθερη ζώνη|1[.,]5', text)
             assert (slabs in TEXT[f'ask-town.state_quality.{town}'][lang]) == read.WORDS[town][0].startswith('both')      # the letter speaks of obstacles only where the plan rates them
 
+GOOD_OR_POOR = {'both_good': 'καλή', 'both_not_good': 'κακή'}
+LEGEND = {'acharnes': GOOD_OR_POOR, 'elefsina': GOOD_OR_POOR, 'chalkida': GOOD_OR_POOR, 'elliniko-argyroupoli': {'paving_good': 'καλή', 'paving_fair': 'μέτρια', 'paving_poor': 'κακή'},
+          'chaidari': {'very_low': 'πολύ χαμηλή', 'low': 'χαμηλή', 'medium': 'μέτρια', 'high': 'καλή'},
+          'agioi-anargyroi-kamatero': {'both_very_low': 'πολύ χαμηλή', 'both_low': 'χαμηλή', 'both_medium': 'μέτρια', 'both_high': 'καλή', 'both_excellent': 'εξαιρετική'}}
+
+@pytest.mark.parametrize('town', LEGEND)
+def test_the_page_uses_the_words_of_the_plan_s_own_legend(town):
+    assert set(LEGEND[town]) == set(read.WORDS[town])
+    for word, legend in LEGEND[town].items(): assert re.search(rf'(^|δάπεδο σε ){legend} (κατάσταση|ποιότητα)', TEXT[f'state.quality_{word}']['el']), word
+
 # --- the page
 
 def stretch(page, town, wanted):

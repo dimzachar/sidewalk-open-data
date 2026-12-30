@@ -60,7 +60,7 @@
    "el": "<b>Τα πλάτη διαβάστηκαν από μικρή εικόνα.</b> Κάθε εικονοστοιχείο της είναι 5 μ., γι’ αυτό τα χρώματα των δύο πλευρών ανακατεύονται. Σε κάθε δρόμο σχεδιάστηκαν όλα τα πιθανά ζεύγη κατηγοριών, και κρατήθηκε το πιο κοντινό στην εικόνα όταν ήταν καθαρά το καλύτερο. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 97% των αναγνώσεων ήταν σωστό. Εδώ τα λάθη μπορεί να είναι περισσότερα, γιατί η πραγματική εικόνα είναι λιγότερο καθαρή."
   },
   "read.chaidari_quality": {
-   "en": "<b>Where the card speaks of quality, the plan rates the whole sidewalk between two streets as very low, low, fair or good</b> (figure 12, PDF page 22). It does not explain what it rates, whether obstacles count, or on which day it looked.",
+   "en": "<b>Where the card speaks of quality, the plan rates the whole sidewalk between two streets as of very low, low, medium or good quality</b> (figure 12, PDF page 22). It does not explain what it rates, whether obstacles count, or on which day it looked.",
    "el": "<b>Όπου η καρτέλα μιλά για ποιότητα, το σχέδιο χαρακτηρίζει όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους ως πολύ χαμηλής, χαμηλής, μέτριας ή καλής ποιότητας</b> (εικόνα 12, σελίδα 22 του PDF). Δεν εξηγεί τι βαθμολογεί, αν μετρούν τα εμπόδια ή ποια ημέρα έγινε ο έλεγχος."
   },
   "ask-town.state_quality.chaidari": {
