@@ -53,6 +53,9 @@ def test_a_town_and_a_street_open_with_the_keyboard_alone(visit):
     assert page.get_attribute('#card h3', 'lang') == 'el'      # an English voice would skip the Greek letters
     page.keyboard.press('Tab'); assert focus(page) == 'street-close'
     page.focus('#town'); page.keyboard.type('Εξάρχεια'); page.locator('#town-list li[data-area]').first.wait_for()      # a neighbourhood
+    page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.matches('#feature-area-around-here > summary')")      # its figures, which stand above the headline of the town
+    assert page.evaluate(SEEN) and not page.problems
+    page.focus('#town'); page.keyboard.press('Control+a'); page.keyboard.type('Αιτωλικό'); page.locator('#town-list li[data-area]').first.wait_for()      # a town with planned widths has no figures there
     page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.id === 'ttl'"); assert not page.problems
 
 def test_a_place_that_was_looked_up_is_read_out_with_the_street_beside_it(visit):
