@@ -6,11 +6,12 @@
 
 The colour on each side of a street is read every 3 m. A class is kept when at least half of the places show one and 70% of those agree.
 
-- `survey_sidewalk_*_class_m`: `≤0.6`, `0.65-1.5`, `1.55-2.0`, `2.05-3.7` or `≥3.7`. 233.9 of 382.9 km of street sides have one.
+- `survey_sidewalk_*_class_m`: `≤0.8`, `0.85-1.5`, `1.55-2.0`, `2.05-3.7` or `≥3.7`. 232.4 of 382.9 km of street sides have one.
 - The map is 516 pixels wide, and one pixel is 5.4 m. On test maps with made-up classes, about 99% of the readings were right. Those maps are cleaner than the real one, so take that as a best case.
 - **The map compared by eye**, 29 December 2026: all 3,493 published stretches, straightened, were looked at beside their class, and about 600 again pixel by pixel. 123 sides (3.0 km) had the colour of another street, mostly short links between two streets or beside a square, and were taken out, in `UNCLEAR` in `scripts/build_picture_towns.py`.
+- **Streets with a class on one side only**, 30 December 2026: the 1,364 were compared with a drawing of every possible answer, and the doubtful ones again by eye. 23 sides (1.0 km) are blank now: most had the pale edge of a dark line, or the light blue of a street that crosses, as `2.05-3.7`. On Anastaseos, a divided road, 12 more (0.6 km) are blank: one yellow band lies along the southern carriageway, and which side it stands for can't be told.
 - **It is the full width.** The slide says that signs, lamps, planters, benches and trees usually block people walking there. The plan has no class for a missing sidewalk.
-- The slide says that most sidewalks are 2.05 m wide or more. Here 69.9% of the length read is.
+- The slide says that most sidewalks are 2.05 m wide or more. Here 70.1% of the length read is.
 
 ## Roads, page 4
 

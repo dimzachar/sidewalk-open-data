@@ -49,7 +49,7 @@ def test_steps_are_left_out_when_the_visitor_says_so(grid):
         assert w['by']['steps'] == 0 and not {'h7', 'v5', 'v9'} & set(w['streets'])
 
 def test_what_counts_as_wide_starts_at_one_and_a_half_metres(grid):
-    is_ = grid(legend=[['a', 'none', ['none']], ['b', 'x', ['<1.5']], ['c', 'y', ['1.5-2.1']], ['d', 'z', ['2.1-3.0', '>3.0', '>2.1']], ['e', 'u', ['1.0-1.65']], ['f', 'v', ['≥1.5']], ['g', 'w', ['≤0.6']], ['h', 't', ['1.0-1.5']]])['is']
+    is_ = grid(legend=[['a', 'none', ['none']], ['b', 'x', ['<1.5']], ['c', 'y', ['1.5-2.1']], ['d', 'z', ['2.1-3.0', '>3.0', '>2.1']], ['e', 'u', ['1.0-1.65']], ['f', 'v', ['≥1.5']], ['g', 'w', ['≤0.8']], ['h', 't', ['1.0-1.5']]])['is']
     assert {k: is_[k] for k in 'xyzuvwt'} == {'x': 'narrow', 'y': 'good', 'z': 'good', 'u': 'between', 'v': 'good', 'w': 'narrow', 't': 'narrow'}
     assert is_['ped'] == 'good' and is_['unknown'] == is_['path'] == 'unknown'
 

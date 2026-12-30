@@ -375,7 +375,7 @@ Not read: DWG files, maps turned away from north, and widths written as text bes
 
 ## Reading a record
 
-- `survey_*_class_m`: width class (a range) from the municipality's survey, drawings dated April 2020. This covers most of Agios Nikolaos and the centre of Elounda.
+- `survey_*_class_m`: width class (a range) from the municipality's survey, drawings dated April 2020. This covers most of Agios Nikolaos and the centre of Elounda. On a divided road each carriageway has the sidewalk of its own outer side.
 - `existing_*`: exact widths from a study published January 2021.
 - `outline_road_width_m`: road width in metres, measured every 4 m across the road outlines in the municipality's map system (gis.dimosagn.gr). Undated, and missing on the main avenues. `outline_check` compares it with the survey: use values marked `agrees` or `not surveyed`; treat `differs` and `may include sidewalks` with care.
 - `city_plan_street_width_m`: distance between the legal street lines in the same system. It is the whole street as planned, sidewalks included, and may not be built. Agios Nikolaos only.
