@@ -229,7 +229,7 @@ TOWNS = {
     'ilioupoli': dict(prefix='ili', date='2020-05', maps=[dict(
         url='https://drive.google.com/uc?export=download&id=1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs', page=5, width=516, box=(23.73, 37.912, 23.79, 37.955), ground=False,
         start=[[5.36085, .00055], [-.00016, 5.35212], [476964.317, 4200033.056]],
-        colours=[('≤0.6', (210, 25, 35)), ('0.65-1.5', (250, 190, 30)), ('0.65-1.5', (255, 225, 110)), ('1.55-2.0', (70, 155, 35)), ('2.05-3.7', (85, 185, 225)), ('≥3.7', (40, 30, 190))],
+        colours=[('≤0.8', (210, 25, 35)), ('0.85-1.5', (250, 190, 30)), ('0.85-1.5', (255, 225, 110)), ('1.55-2.0', (70, 155, 35)), ('2.05-3.7', (85, 185, 225)), ('≥3.7', (40, 30, 190))],
         window=(3, 12), block=130, reach=14, skip=[(385, 390, 516, 510), (0, 680, 516, 711)], unclear=UNCLEAR['ilioupoli']),
         dict(url='https://drive.google.com/uc?export=download&id=1M_UhUtjZE5sR7kVBJxscswXCisY0GRPs', page=4, width=522, box=(23.73, 37.912, 23.79, 37.955), ground=False,
              start=[[5.33736, .00046], [-.00139, 5.32828], [476954.764, 4200012.704]],

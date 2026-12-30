@@ -28,7 +28,7 @@
    "walk",
    "road"
   ],
-  "walk_classes": "to_06",
+  "walk_classes": "to_08",
   "road_classes": "two_networks",
   "surveyed": "2020",
   "tools": ["routes"],
@@ -59,8 +59,8 @@
    "el": "<b>Η ίδια η μελέτη προειδοποιεί για τα εμπόδια.</b> Δίνει το συνολικό πλάτος, και γράφει ότι σήμανση, φωτιστικά, παρτέρια, παγκάκια και δέντρα κατά κανόνα εμποδίζουν τους πεζούς."
   },
   "read.ilioupoli_none": {
-   "en": "<b>The map has no class for a missing sidewalk.</b> A street without one can be in the class up to 0.6 m, or be unknown.",
-   "el": "<b>Ο χάρτης δεν έχει κατηγορία για πεζοδρόμιο που λείπει.</b> Ένας δρόμος χωρίς πεζοδρόμιο μπορεί να είναι στην κατηγορία έως 0,6 μ. ή να είναι άγνωστος."
+   "en": "<b>The map has no class for a missing sidewalk.</b> A street without one can be in the class up to 0.8 m, or be unknown.",
+   "el": "<b>Ο χάρτης δεν έχει κατηγορία για πεζοδρόμιο που λείπει.</b> Ένας δρόμος χωρίς πεζοδρόμιο μπορεί να είναι στην κατηγορία έως 0,8 μ. ή να είναι άγνωστος."
   },
   "read.ilioupoli_road": {
    "en": "<b>Road widths have two sets of classes.</b> Main streets are 3.5 to 7 m or from 7 m, the other streets 3.25 to 6.5 m or from 6.5 m. Where an island divides a road, the map draws a line for each direction, and the width is taken as that of one direction.",

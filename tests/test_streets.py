@@ -64,7 +64,7 @@ def test_a_cell_says_what_the_source_says_and_no_more():
     cell = lambda col, *w, T=EN, **k: [x.replace('\u00a0', ' ') for x in T.cell(col, made(widths=w, **k))]
     assert cell('sidewalk') == ['unknown'] and cell('road') == ['unknown'] and cell('planned') == ['unknown']
     assert cell('sidewalk', width(None, 1.5, printed='<1.5')) == ['North side: under 1.5 m, surveyed', 'South side: unknown']
-    assert cell('sidewalk', width(None, .6, printed='≤0.6'), width(1.5, None, side='right', printed='≥1.5')) == ['North side: up to 0.6 m, surveyed', 'South side: at least 1.5 m, surveyed']
+    assert cell('sidewalk', width(None, .8, printed='≤0.8'), width(1.5, None, side='right', printed='≥1.5')) == ['North side: up to 0.8 m, surveyed', 'South side: at least 1.5 m, surveyed']
     assert cell('sidewalk', width(0, 0, figure='none'), width(0, 0, side='right', figure='none')) == ['Both sides: no sidewalk, surveyed']
     assert cell('sidewalk', width(1, 2, printed='1.0-2.0'), width(1.2, 1.2, kind='study', figure='single')) == ['North side: 1 to 2 m, surveyed; 1.2 m, from a study', 'South side: unknown']
     assert cell('sidewalk', width(1.2, 1.2, side=None, figure='single')) == ['Side not stated: 1.2 m, surveyed']
