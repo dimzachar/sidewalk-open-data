@@ -158,19 +158,22 @@ const Find = (() => {
       }
       return out.sort((a, b) => b.whole - a.whole || (b.town === here) - (a.town === here) || b.big - a.big || b.size - a.size);
     }
+    const off = id => ({ id, names: absent[id], why: reasons.why[reasons.reason[id]] }); // a municipality that is not on the map. names and why are in English and Greek
     /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names, why}, or null when none or several have.
         Only whole words count: "Kifisia" is a town, and "Kifisias" a street that several towns have.
         When nothing was found, the town may also stand beside other words, as in "Ermou Glyfada". The longest name counts then. */
     function missing(typed, nothing) {
       const ways = [typed, typed.replace(/x/gi, 'h')].map(t => words(t).filter(w => !HOUSE.test(plain(w))).map(hear)).filter(q => q.length);
       const names = Object.keys(absent).flatMap(id => absent[id].map(n => ({ id, own: words(n).map(hear) })));
-      const only = fits => (new Set(fits.map(f => f.id)).size === 1 ? { id: fits[0].id, names: absent[fits[0].id], why: reasons.why[reasons.reason[fits[0].id]] } : null); // names and why are in English and Greek
+      const only = fits => (new Set(fits.map(f => f.id)).size === 1 ? off(fits[0].id) : null);
       const alone = names.filter(n => ways.some(q => q.every(w => n.own.includes(w))));
       if (alone.length || !nothing) return only(alone);
       const beside = names.filter(n => ways.some(q => n.own.every(w => q.includes(w)))), most = Math.max(...beside.map(n => n.own.length));
       return only(beside.filter(n => n.own.length === most));
     }
-    return { load, search, near, around, missing, ready: () => !!index };
+    /** What guess.js looks through when nothing was found: the typed words without a house number, and the same with x for χ, and every name there is. split() gives the words of a name, each as [as it is written, as it sounds]. */
+    const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: Object.keys(absent).map(off) });
+    return { load, search, near, around, missing, stock, ready: () => !!index };
   }
 
   const EARTH = 111320; // metres in a degree of latitude

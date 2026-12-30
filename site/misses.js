@@ -16,11 +16,12 @@ const Misses = (() => {
       town that is not on the map, or null while it is still loading. */
   function search({ current, result }) {
     let typed = '', timer;
+    addEventListener('pagehide', () => look(true)); // a phone may close the page without leaving the box
     /** Streets can share the name of a missing town, so with streets in the list only a visitor who leaves without choosing counts. */
     function look(left) {
       clearTimeout(timer);
       const text = typed.trim(), r = text.length > 2 && result(text), at = current();
-      if (!r || r.towns || (r.streets && !left)) return;
+      if (!r || r.towns || ((r.streets || r.guessed) && !left)) return; // a guess that is chosen is no miss (guess.js)
       typed = '';
       if (r.missing) count('town', r.missing); else if (!r.streets) count('search', at);
     }
