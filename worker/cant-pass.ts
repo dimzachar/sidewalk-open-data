@@ -7,6 +7,8 @@ import { read, reply } from "./visitors.ts";
 const LEAST = 10;
 /** So many streets one connection can press in a day. */
 const STREETS_A_DAY = 20;
+/** So many presses one street can get in a day from all connections together, so that a flood cannot carry a number far. Presses at the same moment can pass it by a few. */
+const PRESSES_A_DAY = 50;
 /**
  * A home connection often gets 256 blocks of 2^64 addresses and a rented server or a tunnel 65,536, all with the same first three groups.
  * Each block would count as a connection of its own, so a press looks at those three groups only. Neighbours can share them, as many phones share one IPv4 address.
@@ -53,11 +55,22 @@ export const addPress = (request: Request): Promise<Response> =>
 		const who = await codeOf(request);
 		const seen = await env.REPORTS.prepare(
 			`INSERT INTO cant_pass_seen (who, town, street, spot) SELECT ?1, ?2, ?3, ?4
-			 WHERE (SELECT count(*) FROM cant_pass_seen WHERE day = date('now') AND who = ?1) < ?5 ON CONFLICT DO NOTHING`,
+			 WHERE (SELECT count(*) FROM cant_pass_seen WHERE day = date('now') AND who = ?1) < ?5
+			 AND NOT EXISTS (SELECT 1 FROM cant_pass_days WHERE day = date('now') AND town = ?2 AND street = ?3 AND spot = ?4 AND count >= ?6)
+			 ON CONFLICT DO NOTHING`,
 		)
-			.bind(who, town, street, spot, STREETS_A_DAY)
+			.bind(who, town, street, spot, STREETS_A_DAY, PRESSES_A_DAY)
 			.run();
 		if (!seen.meta.changes) {
+			const full = await env.REPORTS.prepare(
+				`SELECT 1 FROM cant_pass_days WHERE day = date('now') AND town = ?2 AND street = ?3 AND spot = ?4 AND count >= ?5
+				 AND NOT EXISTS (SELECT 1 FROM cant_pass_seen WHERE day = date('now') AND who = ?1 AND town = ?2 AND street = ?3 AND spot = ?4)`,
+			)
+				.bind(who, town, street, spot, PRESSES_A_DAY)
+				.first();
+			if (full) {
+				return reply("full", "This street has all the presses that are counted in a day. Please try again tomorrow.", 429);
+			}
 			return reply("again", "This connection has already pressed today.", 409);
 		}
 		const [total] = await env.REPORTS.batch<{ count: number; since: string }>(

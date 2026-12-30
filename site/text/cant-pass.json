@@ -5,6 +5,7 @@
  "cant-pass.thanks": {"en": "Counted.", "el": "Μετρήθηκε."},
  "cant-pass.thanks_few": {"en": "Counted. The number shows from {n} presses on.", "el": "Μετρήθηκε. Ο αριθμός φαίνεται από τα {n} πατήματα και πάνω."},
  "cant-pass.again": {"en": "Not counted: your internet connection has already pressed for this street today, or for many others. If that was somebody else, try again tomorrow.", "el": "Δεν μετρήθηκε: από τη σύνδεσή σας στο διαδίκτυο το πάτησαν ήδη σήμερα για αυτόν τον δρόμο, ή για πολλούς άλλους. Αν ήταν κάποιος άλλος, δοκιμάστε πάλι αύριο."},
+ "cant-pass.full": {"en": "Not counted: this street has already been pressed 50 times today, and no more are counted in one day. Please try again tomorrow.", "el": "Δεν μετρήθηκε: για αυτόν τον δρόμο το πάτησαν ήδη 50 φορές σήμερα, και τόσα πατήματα μετρώνται το πολύ σε μία ημέρα. Δοκιμάστε πάλι αύριο."},
  "cant-pass.failed": {"en": "Not counted, because the site did not answer. Please try again later.", "el": "Δεν μετρήθηκε, γιατί ο ιστότοπος δεν απάντησε. Δοκιμάστε πάλι αργότερα."},
  "cant-pass.line": {"en": "“I can’t pass here” was pressed {n} times for this street since {day}.", "el": "Το «Δεν μπορώ να περάσω εδώ» πατήθηκε {n} φορές για αυτόν τον δρόμο από τις {day}."},
  "cant-pass.short": {"en": "Presses, not a count of people.", "el": "Πατήματα, όχι καταμέτρηση ανθρώπων."},

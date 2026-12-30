@@ -103,7 +103,7 @@ self.CantPass = (() => {
     try {
       const r = await fetch('api/cant-pass', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ town: p.settlement, street: named(p), spot: at }) });
       const a = await r.json();
-      if (!r.ok) return { says: a.code === 'again' ? 'cant-pass.again' : a.code === 'minute' ? 'refused.minute' : 'cant-pass.failed' };
+      if (!r.ok) return { says: a.code === 'again' ? 'cant-pass.again' : a.code === 'full' ? 'cant-pass.full' : a.code === 'minute' ? 'refused.minute' : 'cant-pass.failed' };
       keep(id(p, at));
       const row = a.n && counts(p.settlement).catch(() => []).then(rows => { const old = rows.find(o => o[0] === named(p) && o[1] === at); if (old) old[2] = a.n; else rows.push([named(p), at, a.n, a.since]); });
       return { ok: true, says: a.n ? 'cant-pass.thanks' : 'cant-pass.thanks_few', n: a.n, since: a.since, row };
