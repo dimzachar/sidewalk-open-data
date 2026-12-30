@@ -38,12 +38,26 @@ export function middle(s, side, street) {
 /** Stretches as middle() reads them, with their points in metres. */
 export const planar = rows => { const east = 111320 * Math.cos((rows[0].xy[0][1] * Math.PI) / 180); return rows.map(p => ({ p, at: p.xy.map(c => [c[0] * east, c[1] * NORTH]) })); };
 
+/** The names of the streets that end at each corner, in the order of rows. Kept as long as rows is, because a list asks for hundreds of streets of one town.
+    Its length counts too, in case streets are added to it. */
+const kept = new WeakMap();
+function corners(rows) {
+  let found = kept.get(rows);
+  if (found?.count !== rows.length) {
+    kept.set(rows, (found = { count: rows.length, names: new Map() }));
+    for (const o of rows) if (o.street_name) for (const c of [o.xy[0], o.xy.at(-1)]) {
+      const at = key(c), names = found.names.get(at);
+      if (!names) found.names.set(at, [o.street_name]); else if (!names.includes(o.street_name)) names.push(o.street_name);
+    }
+  }
+  return found.names;
+}
+
 /** The street that p is part of: {parts, west, elsewhere}. Each part is a run of stretches that say the same, in walking order:
     {on, m, foot, sides: [[compass, class or null, middle]] or pair: [class, class], from, to, gap}. gap: metres to what came before.
     tell(stretch) may give more that the stretches of a part must have in common. */
 export function whole(p, rows, { sides, onFoot }, tell) {
-  const east = 111320 * Math.cos((p.xy[0][1] * Math.PI) / 180), names = new Map();
-  for (const o of rows) if (o.street_name && o.street_name !== p.street_name) for (const c of [o.xy[0], o.xy.at(-1)]) names.has(key(c)) || names.set(key(c), o.street_name);
+  const east = 111320 * Math.cos((p.xy[0][1] * Math.PI) / 180), crossing = corners(rows), other = at => crossing.get(at)?.find(name => name !== p.street_name);
   const all = rows.filter(o => (p.block ? o.block?.spot === p.block.spot : o.street_name === p.street_name)).map(o => ({ p: o, m: o.length_m, at: o.xy.map(c => [c[0] * east, c[1] * NORTH]), ends: [key(o.xy[0]), key(o.xy.at(-1))] }));
   // the stretches that touch, and then the pieces that are close enough
   const left = new Set(all), pieces = [];
@@ -79,7 +93,7 @@ export function whole(p, rows, { sides, onFoot }, tell) {
       while (s) {
         rest.delete(s); done.push(s);
         const foot = !!onFoot(s.p) || ['pedestrian', 'steps'].includes(s.p.road_class), order = back ? [1, 0] : [0, 1], read = sides(s.p);
-        const one = { on: [s], m: s.m, foot, from: names.get(s.ends[order[0]]), to: names.get(s.ends[order[1]]), gap };
+        const one = { on: [s], m: s.m, foot, from: other(s.ends[order[0]]), to: other(s.ends[order[1]]), gap };
         if (!foot) {
           // two widths of which the source does not say which is on which side
           if (!read.some(Boolean) && s.p.survey_sidewalk_narrower_m != null) one.pair = [s.p.survey_sidewalk_narrower_m, s.p.survey_sidewalk_wider_m].map(inClass);
