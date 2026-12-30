@@ -43,9 +43,15 @@ def packed(lines):
         out.append({'c': colour, 's': side, 'n': n, 'd': d})
     return out
 
-def save(out, town, t, lines, box, words, C, about, sources):
+def dated(T, lang, t):
+    """From which year the widths are, as a sentence, because an article is read years later. Nothing for a plan, and nothing where several sources have a year each (Chalandri): the credit names those."""
+    if 'surveyed' not in t or 'visits' in t: return ''
+    year = t['surveyed'][:4]
+    return ' ' + (T['embed.year'][lang].replace('{y}', year) if year.isdigit() else T['embed.undated'][lang])
+
+def save(out, town, t, lines, box, words, C, about, sources, T):
     write(f'{out}/embed/{town}.json', {
-        **{lang: {k: x[k] for k in ('name', 'figure', 'say', 'band', 'note', 'credit')} for lang, x in words.items()},
+        **{lang: {**{k: x[k] for k in ('name', 'figure', 'say', 'band', 'credit')}, 'note': x['note'] + dated(T, lang, t)} for lang, x in words.items()},
         'keys': [{'c': c, **{lang: x['keys'][i][1] for lang, x in words.items()}} for i, (c, _) in enumerate(words['el']['keys'])],
         'colours': {c: C[c] for c in ORDER}, 'box': [box[0][0], box[1][0], box[0][1], box[1][1]], 'lines': packed(lines),
         'index': {'towns': {town: {k: about[k] for k in ('licence', 'openstreetmap')}}, 'sources': {n: {k: sources[n][k] for k in ('title', 'title_el', 'published') if k in sources[n]} for n in about['sources']}},
@@ -54,7 +60,7 @@ def save(out, town, t, lines, box, words, C, about, sources):
 def build(page, out, T):
     with open(f'{page}/embed.html', encoding='utf8') as f: html = f.read()
     with open(f'{page}/index.html', encoding='utf8') as f: colours = dict(re.findall(r'--(\w+):light-dark\((#\w{6}),', f.read()))
-    own = {k: v for k, v in T.items() if k.startswith(('embed.', 'zoom.'))}
+    own = {k: v for k, v in T.items() if k.startswith(('embed.', 'zoom.')) and k not in ('embed.year', 'embed.undated')}
     for mark, text in (('__COLOURS__', ';'.join(f'--{k}:{colours[k]}' for k in ('ink', 'soft', 'land', 'line', 'planned', 'w0'))), ('__TEXT__', json.dumps(own, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'))):
         assert html.count(mark) == 1; html = html.replace(mark, text)
     with open(f'{out}/embed.html', 'w', encoding='utf8') as f: f.write(html)

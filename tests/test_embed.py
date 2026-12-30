@@ -52,6 +52,11 @@ def test_every_town_has_a_small_map_that_says_what_its_picture_says():
         size = len(gzip.compress((SITE / f'embed/{town}.json').read_bytes(), 6)) / 1000
         assert size <= (260 if TOWNS[town].get('parts') else 130), f'{town}: {size:.0f} KB is much for somebody else\'s article'
 
+def test_a_figure_of_today_has_its_year_and_a_plan_has_none():
+    note = lambda town, lang='en': read(f'embed/{town}.json')[lang]['note']
+    assert 'from 2019' in note('chania') and 'του 2019' in note('chania', 'el') and 'from 2022' in note('athens') and 'does not say from which year' in note('kos')
+    for town, t in TOWNS.items(): assert ('widths are from' in note(town) or 'does not say from which year' in note(town)) == ('surveyed' in t and 'visits' not in t), town
+
 @pytest.mark.parametrize('town, lang', [('athens', 'el'), ('heraklion', 'en'), ('piraeus', 'el')])
 def test_a_town_in_an_article(article, site, town, lang):
     page = article(code(site, f'town={town}&lang={lang}')); x = read(f'embed/{town}.json')[lang]; m = loaded(page)

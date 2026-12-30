@@ -205,7 +205,7 @@ def draw(job):
         with open(file, 'rb') as f: version = hashlib.sha256(f.read()).hexdigest()[:8]      # apps keep a picture by its address, so a new one needs a new address
         told[lang] = {'file': f'pictures/{town}-{lang}.png?v={version}', 'say': x['say'], 'band': x['band'], 'note': x['note'], 'alt': ' '.join(f"{v.rstrip('.')}." for v in (x['name'], x['band'], x['say'], x['note'], x['credit']) if v)}
     with open(f'{out}/pictures/{town}.json', 'w', encoding='utf8') as f: json.dump(told, f, ensure_ascii=False, separators=(',', ':'))
-    build_embed.save(out, town, t, m['lines'], extent(m['lines']), both, C, about, sources)      # the same figure and colours, for other sites
+    build_embed.save(out, town, t, m['lines'], extent(m['lines']), both, C, about, sources, T)      # the same figure and colours, for other sites
     return town, told['el']
 
 def build(data, page, out, site):
