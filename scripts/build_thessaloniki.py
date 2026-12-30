@@ -48,7 +48,11 @@ NOT_WALKS = {*(
     # a flower bed at the kerb, with the sidewalk behind it
     '20395768-1R 20395768-3R 20395768-5R '
     # a front yard that the rule for the block line misses: walls fence it off, or run through it to the kerb
-    '14886850-9L 14886877-4L 14889986-4L 14890176-2R 202100635-2R 971631862-0R ').split()}
+    '14886850-9L 14886877-4L 14889986-4L 14890176-2R 202100635-2R 971631862-0R '
+    # the roadway itself: the only kerb belongs to the sidewalk across the street, and the street line lies on that kerb or behind it (found on 2026-12-30)
+    '444420090-4R 444420090-5R 885450730-1L 181790636-5R 700768350-0R 614567466-1R '
+    # one kerb between two walls: the drawing does not show on which side of it the roadway is
+    '20421376-1L ').split()}
 web_to_m = Transformer.from_crs(3857, 2100, always_xy=True).transform
 
 def tile_of(lon, lat):
