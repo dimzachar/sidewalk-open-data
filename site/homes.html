@@ -11,7 +11,7 @@ button,input{font:inherit;color:inherit}button{min-height:44px;padding:8px 16px;
 #lang{display:block;margin:0 0 0 auto;border:0;padding:0;text-decoration:underline}:focus-visible{outline:3px solid var(--planned);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.pick{margin:20px 0}.box{position:relative}.pick label{display:block;font-weight:600;margin-bottom:4px}.pick label .s{font-weight:400}
 .pick input[type=text]{width:100%;height:48px;padding:0 12px;background:var(--land);border:2px solid var(--ink);border-radius:0}.pick input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--planned)}
-[role=listbox]{position:absolute;z-index:2;top:46px;left:0;right:0;max-height:320px;overflow:auto;margin:0;padding:0;list-style:none;background:var(--land);border:2px solid var(--ink)}
+[role=listbox]{position:absolute;z-index:2;top:46px;left:0;right:0;max-height:320px;overflow:auto;margin:0;padding:0;list-style:none;background:var(--land);border:2px solid var(--ink)}[role=listbox][data-lead]::before{content:attr(data-lead);display:block;padding:8px 12px;font-weight:600}
 [role=option]{margin:0;padding:10px 12px;min-height:44px;cursor:pointer;line-height:1.35}[role=option]+[role=option]{border-top:1px solid var(--line)}[role=option][aria-selected=true]{background:var(--sea)}[role=option] .s{display:block;color:inherit}
 .along{margin-top:12px}.pick .msg{margin:6px 0 0;min-height:0}
 .say{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 20px}.say p{margin:0 0 6px}.say .s{font-weight:400}

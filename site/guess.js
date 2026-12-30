@@ -1,4 +1,4 @@
-/* The names nearest to a text that found nothing, for "Did you mean" under the search box. towns.js fetches this file only then.
+/* The names nearest to a text that found nothing, for "Did you mean" under the search box. towns.js, and pick.js on /homes, /duel and /compare, fetch this file only then.
    Better no guess than a street that only looks alike: the first letter must be right, a short word may only have another ending, and every typed word must be near a word of the name or of its town. */
 const Guess = (() => {
   const SHOWN = 5;
@@ -31,13 +31,13 @@ const Guess = (() => {
     const own = stem(heard);
     return own.length > 2 && own === stem(sound) ? ENDING : Math.min(slip(heard, sound), slip(typed, word)); // two letters that change places can change the sound of both
   }
-  /** The nearest towns, streets, neighbourhoods and municipalities that are not on the map, or none, each as the search gives it (towns.js). stock: from Find.names(). all: the ids of the towns, and titles(id) the names of one. */
+  /** The nearest towns, streets, neighbourhoods and municipalities that are not on the map, or none, each as the search gives it (towns.js). stock: from Find.names(), and with whole: false no town is offered by itself. all: the ids of the towns, and titles(id) the names of one. */
   function near(stock, here, all, titles) {
     const towns = Object.fromEntries(all.map(t => [t, titles(t).map(stock.split)])), gone = stock.gone.map(o => ({ o, names: o.names.map(stock.split) }));
     for (const typed of stock.typed) { const found = typed.length ? look(typed, here, stock, towns, gone) : []; if (found.length) return found; }
     return [];
   }
-  function look(typed, here, { streets, areas }, towns, gone) {
+  function look(typed, here, { streets, areas, whole: alone }, towns, gone) {
     const costs = typed.map(() => new Map()), of = (i, w) => costs[i].get(w[0]) ?? (costs[i].set(w[0], cost(typed[i], w)), costs[i].get(w[0]));
     /** The slips of all typed words together, or null. The last word of the name must be meant, because many streets share a first name. The words of its town may stand beside it. */
     function fit(name, town = []) {
@@ -57,7 +57,7 @@ const Guess = (() => {
       const key = [o.street, o.area, o.missing?.id, o.town].join('|'), had = best.get(key);
       if (!had || o.long > had.long) best.set(key, { ...o, cost: f.cost, size: size * (f.full ? 2 : 1) });
     };
-    for (const town in towns) { const f = whole(towns[town]); if (f) add({ town }, f, Infinity); }
+    if (alone !== false) for (const town in towns) { const f = whole(towns[town]); if (f) add({ town }, f, Infinity); }
     for (const { o, names } of gone) { const f = whole(names); if (f) add({ missing: o }, f, Infinity); }
     for (const s of streets) {
       const name = s.words ||= s.plain.map((w, i) => [w, s.sound[i]]);

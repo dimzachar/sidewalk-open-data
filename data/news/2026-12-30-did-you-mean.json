@@ -1,6 +1,6 @@
 {
  "kind": "feature",
- "page": ".",
- "en": "A misspelled street name now leads to the street. When the search finds nothing, it offers the nearest names: “Ακαδμίας” offers Ακαδημίας.",
- "el": "Ένα όνομα δρόμου με λάθος οδηγεί πλέον στον δρόμο. Όταν η αναζήτηση δεν βρίσκει τίποτα, προτείνει τα πιο κοντινά ονόματα: το «Ακαδμίας» προτείνει την Ακαδημίας."
+ "page": "homes",
+ "en": "A street name with a typing mistake no longer ends the search. The map and the pages that compare homes, streets and towns suggest the closest names.",
+ "el": "Ένα λάθος στο όνομα ενός δρόμου δεν σταματά πια την αναζήτηση. Ο χάρτης και οι σελίδες που συγκρίνουν σπίτια, δρόμους και πόλεις προτείνουν τα πιο κοντινά ονόματα."
 }
