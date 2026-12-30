@@ -43,7 +43,7 @@ def test_every_figure_and_list_is_the_one_on_the_site(visit, town, locale):
     if name != 'larissa':
         page.click('#feature-problem-short-gaps summary'); gaps = rows(page, '#feature-problem-short-gaps'); assert streets(section(page, 'gaps')) == gaps[:6]
         unread = streets(section(page, 'unread'))
-        if name == 'agios-nikolaos': assert unread == [] and page.locator('#find-unread .n').text_content() == '' and page.locator('#find-unread').is_hidden()       # no long street has one side unread: neither place lists any
+        if name == 'agios-nikolaos': page.locator('#find-unread').wait_for(state='hidden'); assert unread == [] and page.locator('#find-unread .n').text_content() == ''       # no long street has one side unread: neither place lists any
         else: page.click('#find-unread summary'); assert unread == rows(page, '#find-unread')[:2 if name == 'athens' else 4] != []
     for kind in ('schools', 'health'):
         at = section(page, kind); listed = page.evaluate("""async ([kind, town]) => { const d = new DOMParser().parseFromString(await (await fetch(kind)).text(), 'text/html');
