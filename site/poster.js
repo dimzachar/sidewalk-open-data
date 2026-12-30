@@ -35,9 +35,9 @@ export function says(t, { s, f, x }) {
 
 /** Where the stretch is: its town, its length and the streets at its two ends. */
 function where({ T, lang, rows }, p) {
-  const key = c => c.map(v => v.toFixed(5)).join(), name = n => (lang === 'el' ? n : latin(n)), town = T('area.' + p.settlement), n = Math.round(p.length_m);
+  const key = c => c.map(v => v.toFixed(5)).join(), name = n => (lang === 'el' || !n ? n : latin(n)), town = T('area.' + p.settlement), n = Math.round(p.length_m);
   const [a, b] = [p.xy[0], p.xy.at(-1)].map(c => rows.find(o => o.street_name && name(o.street_name) !== name(p.street_name) && [o.xy[0], o.xy.at(-1)].some(e => key(e) === key(c)))?.street_name).map(x => x && name(x));
-  return a && b && a !== b ? T('poster.between', { town, n, a, b }) : a || b ? T('poster.beside', { town, n, a: a || b }) : T('poster.stretch', { town, n });
+  return a && b && a !== b ? T('poster.between', { town, n, a, b }) : a || b ? T('poster.beside', { town, n, a: a || b }) : T('poster.stretch', { town, n }) + (p.block ? `, ${p.block.where(lang, name)}` : '');
 }
 
 /** The streets around, in grey with their names, and the stretch itself on top. */
@@ -55,7 +55,7 @@ function map(c, { rows, lang, T }, p, [x, y, w, h], colour, D) {
   // a name goes once on the longest straight part of its street, where it meets no other name and not the stretch
   const taken = [], size = 42, spots = new Map();
   for (let i = 1; i < line.length; i++) for (let j = 0; j <= 8; j++) taken.push([line[i - 1][0] + (line[i][0] - line[i - 1][0]) * j / 8, line[i - 1][1] + (line[i][1] - line[i - 1][1]) * j / 8]);
-  for (const { o, q } of near) if (o.street_name && (lang === 'el' ? o.street_name !== p.street_name : latin(o.street_name) !== latin(p.street_name))) for (let i = 1; i < q.length; i++) {
+  for (const { o, q } of near) if (o.street_name && (lang === 'el' || !p.street_name ? o.street_name !== p.street_name : latin(o.street_name) !== latin(p.street_name))) for (let i = 1; i < q.length; i++) {
     const long = Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]);
     if (long > 150) (spots.get(o.street_name) || spots.set(o.street_name, []).get(o.street_name)).push([long, q[i - 1], q[i]]);
   }

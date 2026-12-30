@@ -159,7 +159,7 @@ const Picture = (() => {
     const labels = f.whole ? [[T('sharing.whole'), words(t, f.whole)]] : f.foot ? [[T('sharing.say.' + (f.foot === 'steps' ? 'steps' : 'pedestrian')), words(t, f.road)]]
       : [[T(f.unsided ? 'walk.one' : 'walk.' + s.left_faces) + least(0), words(t, f.left)], [T('road'), words(t, f.road)], [T(f.unsided ? 'walk.other' : 'walk.' + s.right_faces) + least(1), words(t, f.right)]];
     return {
-      name: t.name, where: `${T('area.' + s.town)}, ${T('card.stretch', { n: Math.round(s.length_m) })}`, say: T(say, { w: n == null ? '' : num(n) }), labels,
+      name: t.name, where: `${T('area.' + s.town)}${t.beside ? `, ${t.beside}` : ''}, ${T('card.stretch', { n: Math.round(s.length_m) })}`, beside: t.beside, say: T(say, { w: n == null ? '' : num(n) }), labels,
       plan: f.state === 'planned' ? T('sharing.planned') : '',
       notes: [T('sharing.size'), f.unsided && T('sharing.unsided'), f.state === 'existing' && [f.left, f.right].some(w => w && w.figure !== 'none') && T('sharing.total'), [f.left, f.right, f.road].some(w => w && w.min_m !== w.max_m) && T('sharing.range'), !(f.whole || f.road && (f.foot || f.left && f.right)) && T('sharing.not_to_scale')].filter(Boolean).join(' '),
       used: named, unsided: f.unsided && T('sharing.unsided'), sources: [named,
@@ -173,7 +173,7 @@ const Picture = (() => {
     c.fillStyle = C.sea; c.fillRect(0, 0, WIDE, HIGH);
     const { parts } = section(c, f, C);
     let y = write(c, x.name, SIDE, 44, { weight: 800, from: 104, to: 58, width, most: x.plan ? 1 : 2, color: C.ink, gap: 1.04 });
-    y = write(c, x.where, SIDE, y + 4, { from: 36, to: 28, width, color: C.ink });
+    y = write(c, x.where, SIDE, y + 4, { from: 36, to: 28, width, most: x.beside ? 2 : 1, color: C.ink });
     if (x.plan) {
       c.font = font(800, 40); const w = c.measureText(x.plan).width;
       c.fillStyle = C.planned; c.fillRect(SIDE, y + 18, w + 40, 64); c.fillStyle = C.land; c.fillText(x.plan, SIDE + 20, y + 64); y += 82;

@@ -42,7 +42,7 @@ export function feature(name, width) {
   return {
     named,
     street(box, { street: p, rows, onFoot, open, map, marks, thick, T, num, spell }) {
-      if (!p.street_name) { box.innerHTML = `<div class="un">${T(`${name}.unnamed`)}</div>`; return; }
+      if (!p.street_name && !p.block) { box.innerHTML = `<div class="un">${T(`${name}.unnamed`)}</div>`; return; }
       const { parts, west, elsewhere } = plan(p, rows, onFoot, width), m = v => T('m', { w: num(Math.round(v)) });
       const { least, most, said } = sum(parts, { T, num }), narrow = o => o.plan && least < most && o.plan[0] === least;
       const row = (o, i) => {

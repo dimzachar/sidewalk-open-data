@@ -26,7 +26,7 @@ def test_every_named_street_can_be_pressed_and_same_names_are_told_apart():
         for f in json.loads((ROOT / f"data/{t.get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']:
             p = f['properties']; name = p.get('street_name') or names.get(p['id'])
             if p['settlement'] == town and name: on[name].add(p['id'])
-        known, same = built(f'names/{town}'), built(town); assert known.keys() == on.keys() and {n for n, s in known.items() if s} == same.keys(), town
+        known, same = built(f'names/{town}'), built(town); known.pop('', None); assert known.keys() == on.keys() and {n for n, s in known.items() if s} == same.keys(), town
         for name, spots in same.items(): assert len(spots) > 1 and list(spots) == known[name] and sorted(i for ids in spots.values() for i in ids) == sorted(on[name]), (town, name)
 
 def test_the_page_and_the_worker_have_the_same_least_number():
@@ -88,12 +88,9 @@ def test_a_refusal_is_said_and_can_be_tried_again(visit, status, code, says):
     page = ready(visit()); answers(page, status, {'code': code}); find(page, STREET); page.click('#cant-press'); page.wait_for_function('t => document.getElementById("cant-msg").textContent === t', arg=TEXT[says]['en'])
     assert page.locator('#cant-press').is_enabled() and page.evaluate("localStorage.getItem('cannot_pass')") is None
 
-def test_a_street_without_a_name_or_a_number_that_does_not_come_changes_nothing(visit):
+def test_a_number_that_does_not_come_changes_nothing(visit):
     page = visit(); page.route('**/api/cant-pass?*', lambda r: r.abort()); ready(page); find(page, STREET); page.wait_for_load_state('networkidle')
     assert page.locator('#cant-press').is_enabled() and page.locator('#cant-n').count() == 0
-    f = next(f for f in json.loads((ROOT / 'data/segments.geojson').read_text(encoding='utf8'))['features'] if f['properties']['settlement'] == 'agios-nikolaos' and not f['properties']['street_name']); (a, b), (c, d) = f['geometry']['coordinates'][0], f['geometry']['coordinates'][-1]
-    page.goto('about:blank'); page.goto(f"{page.site}#agios-nikolaos/{f['properties']['id']}/{(b + d) / 2:.5f},{(a + c) / 2:.5f}"); page.wait_for_function("document.querySelector('#card h3')?.textContent === 'Unnamed street'"); page.wait_for_load_state('networkidle')
-    assert page.locator('#cant').count() == 0 and page.locator('#street-share').count() == 1 and not page.problems
 
 @pytest.mark.parametrize('town, locale', [('agios-nikolaos', 'en-GB'), ('athens-1', 'el-GR')])
 def test_the_report_lists_the_most_pressed_streets_and_still_fits(visit, town, locale):

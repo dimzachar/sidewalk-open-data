@@ -25,6 +25,7 @@
    - Where a plan promised this street a wider sidewalk and it is still too narrow (site/features/promised.js), the text says so, with the page of the plan and what was said since.
      scripts/build_promised.py writes that part.
    - Where the municipality's own plan has a finding about its sidewalks (finding in data/towns/<town>.json), the text quotes it with its page, only where it fits without leaving anything out.
+   - A street without a name is called by where it is, with its point on the map (nameless.js).
    - From 10 presses on it also says how often "I can't pass here" was pressed for the street, and what that number is (site/cant-pass.js).
    - It is in Greek, because the municipality reads it. The English page has a translation.
    - Once the text is copied or opened, a link for the neighbours is offered, because several letters weigh more than one.
@@ -269,7 +270,7 @@ function joined(l, lines, own) {
 function letter(l, { cut, p, part, parts, squeeze, hinders, loose, rated, slopes, paths, spots, stood, told, sources, url, tight, pressed, promise, own }) {
   const { t, width } = words(l), bad = c => c && tight(c), unit = l === 'el' ? 'μ.' : 'm';
   const sum = test => Math.round(parts.reduce((s, o) => s + (o.pair || (o.sides || []).filter(x => !x[2]).map(x => x[1])).filter(test).length * o.m, 0));
-  const town = t('area.' + p.settlement), street = p.street_name;
+  const town = t('area.' + p.settlement), street = p.street_name || p.block.street(l);
   const said = o => (!o.pair ? bySide(t, o.sides.filter(x => !x[2] && bad(x[1])).map(([d, c]) => [d, width(c)]), ', ', 'ask-town.side') : o.pair[0] === o.pair[1] ? `${t('ask-town.both')}: ${width(o.pair[0])}` : t('ask-town.pair', { a: width(o.pair[0]), b: width(o.pair[1]) }));
   const weight = o => o.m * classes(o).filter(bad).length, worst = parts.filter(weight).sort((a, b) => weight(b) - weight(a));
   const surveyed = parts.some(o => o.on.some(s => !unknown(s.p) && !SIDES.some(d => s.p[`existing_sidewalk_${d}_min_m`] != null))); // then origin() names the survey
@@ -277,7 +278,7 @@ function letter(l, { cut, p, part, parts, squeeze, hinders, loose, rated, slopes
   const totals = [[sum(c => c === 'none'), 'ask-town.missing'], [sum(c => c !== 'none' && bad(c)), 'ask-town.thin'], [sum(c => !c), 'ask-town.unread']];
   const body = [
     t('ask-town.hello'), '',
-    t('ask-town.about', { street, town: town + (part ? `, ${t('ask-town.district')} ${t(`part.${p.settlement}.${part}`)}` : '') }), '',
+    t('ask-town.about', { street, town: town + (part ? `, ${t('ask-town.district')} ${t(`part.${p.settlement}.${part}`)}` : '') }), ...(p.block ? [p.block.point(l)] : []), '',
     asks(t, [...free.ask, ...(squeeze?.room ? ['ask-town.ask_clear'] : []), ...(stood ? ['ask-town.ask_vehicles'] : []), 'ask-town.ask'], slopes || lacking(told, 'ramps'), path.length || lacking(told, 'path')), '',
     t('ask-town.widths'),
     ...totals.filter(([n]) => n).map(([n, key]) => `- ${t(key, { n })}`), '',
@@ -296,13 +297,13 @@ function letter(l, { cut, p, part, parts, squeeze, hinders, loose, rated, slopes
 }
 /** The text for a street of which no missing or narrow sidewalk is known, but not every width either, or something that hinders a wheelchair, a sidewalk in poor condition, or a guide path that is missing or stops. */
 function doubt(l, { cut, p, part, parts, squeeze, hinders, loose, rated, slopes, paths, spots, stood, told, sources, planned, url, pressed, own, access }) {
-  const { t } = words(l), town = t('area.' + p.settlement), street = p.street_name, sum = all => Math.round(all.reduce((s, o) => s + o.m, 0)), walked = parts.filter(o => !o.foot);
+  const { t } = words(l), town = t('area.' + p.settlement), street = p.street_name || p.block.street(l), sum = all => Math.round(all.reduce((s, o) => s + o.m, 0)), walked = parts.filter(o => !o.foot);
   const hinder = obstacles(l, hinders, p.settlement, sources, false, cut, rated), poor = hinders.some(x => x.metres.poor), exactly = exact(l, spots, p.settlement, cut), s = sources[TOWNS[p.settlement].source], more = state(l, told, p.settlement), path = guides(l, paths, p.settlement, sources, hinder.length > 0, cut), ramp = rampLines(l, slopes, p.settlement, cut), source = () => t('ask-town.marked_source', { source: `${s[l === 'el' ? 'title_el' : 'title']}, ${s.url}` });
   const slope = ramp.length > 0 || lacking(told, 'ramps'), way = path.length > 0 || lacking(told, 'path'), worse = !!told && (told.bad || told.parked > 0);
   const free = movables(l, loose, p.settlement, cut), metres = w => figure(w, l, 1);
   const body = [
     t('ask-town.hello'), '',
-    t('ask-town.about', { street, town: town + (part ? `, ${t('ask-town.district')} ${t(`part.${p.settlement}.${part}`)}` : '') }), '',
+    t('ask-town.about', { street, town: town + (part ? `, ${t('ask-town.district')} ${t(`part.${p.settlement}.${part}`)}` : '') }), ...(p.block ? [p.block.point(l)] : []), '',
     t('ask-town.trouble'), '',
     asks(t, [...free.ask, ...(stood ? ['ask-town.ask_vehicles'] : []), ...(squeeze ? ['ask-town.ask_clear', ...(walked.some(unread) ? ['ask-town.ask_unknown'] : [])] : worse || hinder.length || exactly.length || !(way || slope || stood) || walked.some(unread) ? [worse || poor ? 'ask-town.ask_state' : hinder.length || exactly.length ? 'ask-town.ask_marked' : 'ask-town.ask_unknown'] : []), ...(access ? [access.ask] : [])], slope, way), '',
     ...vehicles(l, stood, p.settlement, cut),

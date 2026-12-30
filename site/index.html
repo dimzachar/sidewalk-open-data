@@ -398,7 +398,7 @@ function show(p,fly){const at=document.activeElement,f=p===sel&&$('card').queryS
  $('street-act').lastChild.prepend(acts);$('street-more').lastChild.prepend(mores);if($('card').contains(at))at.focus({preventScroll:true});
  if(typed){const f=$('card').querySelector('form');[f.part.value,f.width.value,f.note.value,f.parentNode.open]=typed}
  // a street opened by its name is shown whole and stays marked until another street is chosen
- const all=fly?fly===2?[p]:segs.map(s=>s.p).filter(o=>o.street_name===p.street_name&&o.settlement===p.settlement):[];
+ const all=fly?fly===2||!p.street_name?[p]:segs.map(s=>s.p).filter(o=>o.street_name===p.street_name&&o.settlement===p.settlement):[];
  if(fly||!opened.has(p))opened=new Set(all.length>1?all:[]);
  if(fly)map.fitBounds(L.latLngBounds(all.flatMap(o=>o.xy.map(c=>[c[1],c[0]]))).pad(fly===2?.4:.1),{maxZoom:18.5});
  if(location.hash.includes('/'))history.replaceState(null,'',Share.hash(p,part)); // the address of a street follows the street
@@ -532,7 +532,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
   map.setMaxBounds(null);if(!stay)map.setView(...(n?t.parts[n]:t.start),{animate:false});map.setMaxBounds(t.bounds);
   if(!stay){history.replaceState(null,'','#'+a+(n?'-'+n:''));forget()}paint();if(!every)setTimeout(()=>everyTown().catch(()=>{}));return true}; // the search is ready before it is used
  let sent;
- const cant=()=>script('cant-pass.js');numbers=()=>{cant().then(()=>CantPass.start(()=>sel,T,()=>part,()=>sent)).catch(e=>fault(e,'loading the presses'));self.Sides||script('sides.js').then(()=>Sides.start(map,()=>sel,touched)).catch(e=>fault(e,'loading the numbers of the sides'))};
+ const cant=()=>script('cant-pass.js');numbers=()=>{cant().then(()=>CantPass.start(()=>sel,T,()=>part,()=>sent,{rows:()=>here,again:p=>features.street(p),spell})).catch(e=>fault(e,'loading the presses'));self.Sides||script('sides.js').then(()=>Sides.start(map,()=>sel,touched)).catch(e=>fault(e,'loading the numbers of the sides'))};
  // marks the visitor, or a place that was looked up, beside the street p that is nearest to it, and says so on the card, also when that is written anew for another view or language
  const pinned=(p,at,found,rough,name)=>{unpin();you=L.marker([at[1],at[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'you',iconSize:[18,18]})}).addTo(map);if(name){const below=p.xy.reduce((s,c)=>s+c[1],0)/p.xy.length>at[1];you.bindTooltip(name(),{permanent:true,direction:below?'bottom':'top',offset:[0,below?10:-10],className:'at-place'})} // the name does not cover the street
   map.fitBounds(L.latLngBounds(p.xy.map(c=>[c[1],c[0]])).extend(you.getLatLng()).pad(.4),{maxZoom:18.5});
