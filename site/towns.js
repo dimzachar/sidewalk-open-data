@@ -130,7 +130,8 @@ const Towns = (() => {
       list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
       if (lead) tell(lead);
     }
-    /** The street names come with the first letters typed, not with the page. */
+    let names; // the street names, while they are on their way
+    /** The street names come with the first letters typed, not with the page. Letters typed while they fail to come have asked for nothing themselves, so they ask once more. */
     function type() {
       offer(box.value);
       if (ready() || box.value.trim().length < 2) return;
@@ -141,7 +142,13 @@ const Towns = (() => {
         if (at) mark(found.findIndex(o => !o.street && o.town === at));
         if (go && found.length) choose(found[Math.max(active, 0)]);
       };
-      missing = false; Promise.all([search().then(s => s.load()), load()]).then(again, e => { missing = true; fault(e, 'loading the street names', true); again(); });
+      missing = false;
+      const typed = box.value;
+      names ||= Promise.all([search().then(s => s.load()), load()]).then(() => { names = null; again(); }, e => {
+        names = null;
+        if (document.activeElement === box && box.value !== typed) return type();
+        missing = true; fault(e, 'loading the street names', true); again();
+      });
     }
     box.onfocus = () => { box.select(); search().catch(() => {}); }; // when it does not come, the first letters ask again and say so
     box.onclick = () => { if (list.hidden) { box.select(); offer(''); } };

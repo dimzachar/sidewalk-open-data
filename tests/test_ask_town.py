@@ -118,6 +118,9 @@ def test_the_letter_says_where_it_goes_and_works_where_no_address_is_known(visit
     page = visit(); page.route('**/letter-to.json', lambda r: r.fulfill(json={})); ready(page); opened(page, 'Νικολάου Πλαστήρα'); assert 'own website' in page.inner_text('#ask-to') and page.locator('#ask-to a').count() == 0
     page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#ask-mail'); assert page.get_attribute('#ask-mail', 'href').startswith('mailto:?subject=') and not page.problems
 
+def test_a_source_that_gives_only_the_month_gets_no_day(visit):
+    page = ready(visit()); opened(page, 'Διονυσίου Σολωμού'); page.locator(f'{BOX} details summary').click(); said = page.inner_text('#ask-english'); assert '(January 2021)' in said and '1 January' not in said and not page.problems
+
 def test_it_is_not_offered_where_every_width_is_known_and_none_is_narrow(visit):
     page = ready(visit()); want = expected('agios-nikolaos'); by = defaultdict(list)
     for f in load('segments.geojson')['features']:

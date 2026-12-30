@@ -43,8 +43,8 @@ const CORNER = 20; // metres: a crossing this near to the end of a stretch belon
 const SIDES = ['left', 'right'], NEED = 0.9; // metres that one wheelchair needs, as in who-fits.js, which has the source
 const POINTS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 
-/** A day in words in English, because 07/12 is another day to some readers. */
-const day = (iso, l) => (l === 'el' ? iso.split('-').reverse().join('/') : new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
+/** A day in words in English, because 07/12 is another day to some readers. Some sources give only the month, and then no day is said. */
+const day = (iso, l) => (l === 'el' ? iso.split('-').reverse().join('/') : new Date(iso).toLocaleDateString('en-GB', { ...(iso.length > 7 && { day: 'numeric' }), month: 'long', year: 'numeric', timeZone: 'UTC' }));
 /** T in a language of its own, because the text is Greek on the English page too. */
 const words = l => {
   const t = (key, v = {}) => put(TEXT[key][l].replace(/<[^>]+>/g, ''), l, v);
