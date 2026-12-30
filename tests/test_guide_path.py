@@ -94,7 +94,7 @@ def told(key, lang, rows): n, all_ = total(rows, lang); return TEXT[key][lang].r
 def test_the_question_for_the_council_gives_the_total_and_asks_about_it():
     asked = lambda town: json.loads((ROOT / f'_site/{town}-question.json').read_text(encoding='utf8'))
     for lang, parts in asked('athens').items():
-        assert parts[1].split('\n')[-1] == told('question.text.guide', lang, ROWS) and f"3. {TEXT['question.text.plan_guide'][lang]}" in parts[-3].split('\n') and TEXT['question.text.unread'][lang] not in parts[-3]
+        assert parts[1].split('\n')[-1] == told('question.text.guide', lang, town_files.inside(ROOT / 'data', ROWS)) and f"3. {TEXT['question.text.plan_guide'][lang]}" in parts[-3].split('\n') and TEXT['question.text.unread'][lang] not in parts[-3]
         assert TEXT['question.text.guide_source'][lang] in parts[-2].split('\n')      # the survey itself has more such kilometres, along pedestrian streets
         other = asked('rafina')[lang]; assert TEXT['question.text.guide_source'][lang] not in other[-2] and TEXT['question.text.unread'][lang] not in other[-3] and TEXT['question.text.plan_guide'][lang] not in other[-3]
 
