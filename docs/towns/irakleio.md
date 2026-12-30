@@ -34,6 +34,17 @@ The table says left and right, but not of what. Dafni-Ymittos has the same kind 
 
 The table also has the slope, the direction of traffic, the lanes, the surface, and the state of the road.
 
+## Proposed works
+
+"Sidewalk works that the town's plan proposes", under "More" (`site/features/plan-works.js`), has three things from the final proposal of the municipality's accessibility plan (deliverable P2, March 2023, linked on the [page of the consultation](https://iraklio.gr/el/node/2393)): new sidewalks on 3 parts of streets (256 m), sidewalks to rebuild on 13 (4,143 m), and places for 105 new ramps, with 15 existing ones to improve. `scripts/read_irakleio_works.py` reads them into `data/works/irakleio.json`.
+
+- They are proposals of March 2023. No source found says what was carried out, so nothing here says "built" or "not built". The plan itself says that the works need a study and money first.
+- **Ramps**: their coordinates are printed in the plan (table 3, Greek Grid).
+- **Lines**: the plan gives street and cross streets in tables 1 and 2, and draws the works on two maps. A line follows the street in OpenStreetMap where the map has the colour of the work within 10 m. Both maps were laid under the result and compared by eye. The ramps, placed by their numbers, fall on the ramp signs of the maps.
+- The lengths are the plan's own sums and count sidewalks, so a street with works on both sides counts twice. The lines here do not say which side.
+- Not used: the plan's crossings, pedestrian streets, shared streets and better surfaces. The volume with the state of today (P1) is not linked on that page.
+- They are in no letter, question, list or file of the open dataset.
+
 ## Terms
 
-The municipality's site and the plan state no reuse terms. The widths and the condition of the sidewalks are used, on the map and in the open dataset, with credit to the municipality. Streets: © OpenStreetMap contributors, ODbL.
+The municipality's site and the plan state no reuse terms. The widths and the condition of the sidewalks are used, on the map and in the open dataset, with credit to the municipality. Streets: © OpenStreetMap contributors, ODbL. No terms were found for the accessibility plan either. Its works are shown with credit to the municipality.

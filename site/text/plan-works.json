@@ -1,0 +1,16 @@
+{
+  "plan-works.title": {"en": "Sidewalk works that the town’s plan proposes", "el": "Έργα σε πεζοδρόμια που προτείνει το σχέδιο του δήμου"},
+  "plan-works.not_today": {"en": "<b>These are proposals of March 2023, not what is there today.</b> No source found here says which of them have been carried out.", "el": "<b>Είναι προτάσεις του Μαρτίου 2023, όχι η σημερινή κατάσταση.</b> Καμία πηγή που βρέθηκε εδώ δεν λέει ποιες έχουν υλοποιηθεί."},
+  "plan-works.intro": {"en": "They are in the final proposal of the municipality’s accessibility plan, for the streets that people walk most. The plan proposes to rebuild sidewalks that are narrower than 1.5 m or have obstacles. It says that the works first need a study and money.", "el": "Είναι στην τελική πρόταση του Σχεδίου Αστικής Προσβασιμότητας του δήμου, για τις συνήθεις διαδρομές των πεζών. Το σχέδιο προτείνει να ανακατασκευαστούν πεζοδρόμια με πλάτος κάτω από 1,5 μ. ή με εμπόδια. Λέει ότι για τα έργα χρειάζονται πρώτα μελέτη και χρηματοδότηση."},
+  "plan-works.new": {"en": "New sidewalk", "el": "Νέο πεζοδρόμιο"},
+  "plan-works.rebuild": {"en": "Sidewalk to rebuild", "el": "Ανακατασκευή πεζοδρομίου"},
+  "plan-works.ramp": {"en": "New ramp", "el": "Νέα ράμπα"},
+  "plan-works.ramp_improve": {"en": "Existing ramp to improve", "el": "Βελτίωση υφιστάμενης ράμπας"},
+  "plan-works.streets": {"en": "The streets", "el": "Οι δρόμοι"},
+  "plan-works.between": {"en": "from {a} to {b}", "el": "από {a} έως {b}"},
+  "plan-works.at": {"en": "at {a}", "el": "στο ύψος: {a}"},
+  "plan-works.how": {"en": "Source and limits", "el": "Πηγή και όρια"},
+  "plan-works.page": {"en": "accessibility plan, final proposal", "el": "Σχέδιο Αστικής Προσβασιμότητας, τελική πρόταση"},
+  "plan-works.source": {"en": "Municipality of Irakleio, Attica, {page}, deliverable P2, March 2023, PDF pages {pages}. The lengths are the plan’s own sums, and both sides of a street count.", "el": "Δήμος Ηρακλείου Αττικής, {page}, παραδοτέο Π2, Μάρτιος 2023, σελίδες PDF {pages}. Τα μήκη είναι τα αθροίσματα του ίδιου του σχεδίου και μετρούν και οι δύο πλευρές ενός δρόμου."},
+  "plan-works.limits": {"en": "The lines follow the street, not the side: the plan speaks of at least one side for new sidewalks. They were placed by the maps of the plan. Its crossings, pedestrian streets and shared streets are not drawn here.", "el": "Οι γραμμές ακολουθούν τον δρόμο και όχι την πλευρά: για τα νέα πεζοδρόμια το σχέδιο μιλά για τουλάχιστον μία πλευρά. Τοποθετήθηκαν με βάση τους χάρτες του σχεδίου. Οι διαβάσεις, οι πεζοδρομήσεις και οι δρόμοι ήπιας κυκλοφορίας του δεν σχεδιάζονται εδώ."}
+}

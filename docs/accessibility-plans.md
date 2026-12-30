@@ -55,7 +55,8 @@ Their questions have one line about the plan, last in the list: the sentence of 
 - For Eleousa, Stavroupoli and Piraeus the page itself was not read on 29 December 2026: the first two are known from the title of the municipality's page, and the date of Piraeus' plan from the copy that the map uses.
 - The announcement of Rafina-Pikermi calls the plan complete and in place, and names no decision. So its question asks for the decision, as the list "Promised, not built" also says that it was not found.
 
-## Athens and Kos
+## Athens, Irakleio and Kos
 
 - **Athens**: two provisional deliverables of 15 May 2026. The first has a table of 1,145 sidewalk sides, which the map shows as a draft ([Athens](towns/athens.md#the-citys-own-check-2026-draft)). The second proposes works for the same sides and is not used here.
 - **Kos**: the plan is approved, but only a [summary](https://www.kos.gov.gr/chrimatodotoumena-erga/) is online: 18 routes in the town of Kos and one in Platani, without widths or names of streets.
+- **Irakleio (Attica)**: the final proposal of March 2023 lists sidewalks to build and rebuild and places for ramps, which the map shows as proposals ([Irakleio](towns/irakleio.md#proposed-works)). It gives no widths.
