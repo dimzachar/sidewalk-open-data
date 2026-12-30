@@ -16,7 +16,7 @@ import json, math, os, subprocess
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 from shapely.ops import substring
-import again
+import again, town_files
 from figures import figure
 
 SIDES = ('left', 'right')
@@ -29,6 +29,10 @@ def stretches(data, t):
     if not t['map'].get('file'): return []
     return [x['properties'] for x in again.read(f"{data}/{t['map']['file']}.geojson")['features']]
 
+def own(data, t):
+    """The rows that count in a figure of the whole town."""
+    return town_files.inside(data, stretches(data, t))
+
 def marks(data, t):
     """{(id of a stretch, its side): (metres, kinds)} of a town, only where something is marked."""
     return {(p['id'], side): (p['length_m'], p[f'survey_obstacles_{side}'].split(';')) for p in stretches(data, t) for side in SIDES if p.get(f'survey_obstacles_{side}') not in (None, 'none')}
@@ -37,7 +41,7 @@ def on_the_map(data, t):
     """What the plan's own map of obstacles says, in metres of sidewalk: {'all', 'bad', 'worst'}, or {} without one ("state": "obstacles", in Rafina, Kos and Florina). all: the sidewalks where it says anything. bad: those where obstacles stand, by
     marked() in site/fit.js. worst: those with the most. The map of Kos is used only for where too little is left, so there all are the sidewalks in the class of 1.5 m or more, and bad those of them with the mark. mapped() in site/report.js is the same."""
     if t['map'].get('state') != 'obstacles': return {}
-    sides = [(p['length_m'], p[f'survey_sidewalk_{side}_obstacles'], p[f'survey_sidewalk_{side}_class_m']) for p in stretches(data, t) for side in SIDES]
+    sides = [(p['length_m'], p[f'survey_sidewalk_{side}_obstacles'], p[f'survey_sidewalk_{side}_class_m']) for p in own(data, t) for side in SIDES]
     if not any(word in ('0', 'few') for _, word, _ in sides): sides = [(m, word or '', width) for m, word, width in sides if width == '≥1.5']
     total = lambda fits: math.fsum(m for m, word, _ in sides if word is not None and fits(word))
     return {'all': total(lambda word: True), 'bad': total(lambda word: word not in ('', '0', 'few')), 'worst': total(lambda word: word in ('many', 'over_7'))}
@@ -72,7 +76,7 @@ def guides(data, page, t):
 
 def guides_on_wide(data, page, t):
     """[metres without a guide path, all metres where the survey looked for one] on the sidewalks over 2 m wide of the whole town, each side by itself, or nothing where none is missing. guide() in site/report.js counts the same."""
-    found = guides(data, page, t); wide = [(p['id'], side) for p in stretches(data, t) for side in SIDES if p.get(f'survey_sidewalk_{side}_class_m') == '>2.0']; n = metres(found, wide, ('none', 'part', 'whole'))
+    found = guides(data, page, t); wide = [(p['id'], side) for p in own(data, t) for side in SIDES if p.get(f'survey_sidewalk_{side}_class_m') == '>2.0']; n = metres(found, wide, ('none', 'part', 'whole'))
     return [n[0], sum(n)] if n[0] else []
 
 def conditions(data, t):
