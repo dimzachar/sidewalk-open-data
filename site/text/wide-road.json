@@ -8,7 +8,7 @@
     "en": "marks them on the map. In this district: <b>{km} km</b>, of {all} km of streets with a road this wide and both sides read.",
     "el": "τους δείχνει στον χάρτη. Σε αυτή τη δημοτική κοινότητα: <b>{km} χλμ.</b>, από {all} χλμ. δρόμων με τόσο φαρδύ οδόστρωμα όπου διαβάστηκαν και οι δύο πλευρές."
   },
-  "wide-road.town": {"en": "In all of Athens: 118.1 of 405.8 km.", "el": "Σε όλη την Αθήνα: 118,1 από 405,8 χλμ."},
+  "wide-road.town": {"en": "In all of Athens: 118.2 of 406.1 km.", "el": "Σε όλη την Αθήνα: 118,2 από 406,1 χλμ."},
   "wide-road.row": {"en": "Road {w} m", "el": "Οδόστρωμα {w} μ."},
   "wide-road.bare": {"en": "For {n} m there is no sidewalk on either side", "el": "Για {n} μ. δεν υπάρχει πεζοδρόμιο σε καμία πλευρά"},
   "wide-road.width": {
