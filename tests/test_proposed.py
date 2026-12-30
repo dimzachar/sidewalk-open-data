@@ -5,6 +5,8 @@ from pathlib import Path
 import pytest
 import town_files
 from conftest import find
+from latin import latin
+from test_choice import HEAR
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
@@ -76,6 +78,13 @@ def test_the_works_are_on_the_map_in_the_colours_of_the_source_and_go_when_it_cl
     page.wait_for_function(f"want => {{ const seen = ({INK})(); return want.every(c => seen.includes(c)); }}", arg=sorted(want)); assert 'grayscale' in page.evaluate(roads)
     box.locator('[data-show]').click(); page.wait_for_function(f"c => ({INK})().includes(c)", arg=PLAN['kinds']['new']['colour'])      # some of the new sidewalks lie beyond the edge of the town's map
     page.click(f'{AT} > summary'); page.wait_for_function(f"!({INK})().length"); assert page.evaluate(roads) == '' and not page.problems
+
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+def test_the_button_says_what_the_map_shows(visit, locale):
+    page = visit(town='xanthi', locale=locale); page.add_init_script(HEAR); page.reload(); box = opened(page); page.wait_for_timeout(100)      # HEAR knows a place for messages a moment after it came
+    box.locator('[data-show]').focus(); page.keyboard.press('Enter'); page.wait_for_function('heard.length'); said = page.evaluate('heard.at(-1)'); new = [n for n, s in PLAN['streets'].items() if 'new' in s['kinds']]
+    assert new and all((n if locale == 'el-GR' else latin(n)) in said for n in new) and (f"{km('new'):.1f}".replace('.', ',') if locale == 'el-GR' else f"{km('new'):.1f}") in said
+    assert page.evaluate("document.activeElement.matches('[data-show]')") and not page.problems
 
 def test_a_row_opens_its_street_and_the_letter_asks_which_of_its_works_are_done(visit):
     page = visit(town='xanthi'); opened(page).locator('.rk[data-n="Κατσώνη"]').click(); page.wait_for_function("document.querySelector('#card h3')?.textContent"); ready(page); page.click('#feature-street-ask-town > summary'); area = page.locator('#ask-body'); area.wait_for()

@@ -22,6 +22,7 @@
   "proposed.short.shared": {"en": "calm, shared street", "el": "ήπια κυκλοφορία"},
   "proposed.short.surface": {"en": "surface to improve", "el": "βελτίωση βατότητας"},
   "proposed.show": {"en": "Show the new sidewalks on the map", "el": "Δείξε τα νέα πεζοδρόμια στον χάρτη"},
+  "proposed.shown": {"en": "The map shows the {w} km of proposed new sidewalks. In the list of streets below they are on: {streets}.", "el": "Ο χάρτης δείχνει τα {w} χλμ. νέων πεζοδρομίων που προτείνονται. Στη λίστα με τους δρόμους πιο κάτω είναι σε: {streets}."},
   "proposed.press": {
     "en": "Press a street to write to the municipality. The letter names the works proposed there and asks which are done.",
     "el": "Πατήστε έναν δρόμο για να γράψετε στον δήμο. Η επιστολή αναφέρει τα έργα που προτείνονται εκεί και ρωτά ποια έχουν γίνει."
