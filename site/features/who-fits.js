@@ -40,9 +40,9 @@ export default {
       const drawn = this.map(box, app), to = () => { const b = pick && box.querySelector(pick); b?.focus({ preventScroll: true }); return b; };
       if (!to()) drawn?.then(() => document.activeElement === document.body && to());
     };
-    const { rows, onFoot, map, marks, thick, T, num } = app, streets = rows.filter(p => !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class));
+    const { every: rows, onFoot, map, marks, thick, T, num } = app, streets = rows.filter(p => !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class));
 
-    const found = { fits: [], hindered: [], unknown: [], narrow: [], ped: rows.filter(p => !p.survey_steps && p.road_class !== 'steps' && (p.survey_pedestrian_street || p.road_class === 'pedestrian')) }, km = r => num(metres(r) / 1000, 1);
+    const found = { fits: [], hindered: [], unknown: [], narrow: [], ped: rows.filter(p => !p.survey_steps && p.road_class !== 'steps' && (p.survey_pedestrian_street || p.road_class === 'pedestrian')) }, km = r => num(metres(r.filter(p => !p.next_town)) / 1000, 1);
     for (const p of streets) found[Fit.judge(p, WHO[who][0])].push(p);
     const choices = `<div class="b tg" role="group" aria-label="${T('who-fits.who')}">${Object.keys(WHO).map(k => `<button data-who="${k}" aria-pressed="${k === who}">${T(WHO[k][1])}</button>`).join('')}</div>`
       + `<p style="margin-top:12px">${T('who-fits.need', { w: num(WHO[who][0], 1) })}</p>`;

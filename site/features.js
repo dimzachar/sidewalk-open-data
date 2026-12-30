@@ -26,6 +26,7 @@
                  A fifth argument says that the list is of the whole town and not of the open part (city.js)
      town, part  what is open. part is null for a town without parts
      rows        the stretches of the town, or of its open part, as in the dataset. For town(), problem() and map() without those that lie in the next municipality
+     every       the same with those, for what colours the map
      street      the stretch that the visitor chose, for street()
      place       the neighbourhood, for area(): {name} as HTML, {at} its point as [lon, lat], and {near} the districts of the town that lie around it
      district    district(n) fetches the stretches of another district of the town

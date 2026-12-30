@@ -1,4 +1,5 @@
 """"Where a wheelchair or pram fits": worked out again here, from the data, and compared with the page."""
+import town_files
 import json, re
 from pathlib import Path
 import pytest
@@ -9,7 +10,7 @@ ROOT = Path(__file__).parent.parent
 BOX = '#feature-map-who-fits'
 PRESSED = "[...document.querySelectorAll('.views [aria-pressed=true]')].map(e => e.id)"
 NEEDS = {'wheelchair': .9, 'passing': 1.5, 'together': 2}
-rows = lambda town: [f['properties'] for f in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']]
+rows = lambda town: [f['properties'] for f in town_files.inside(ROOT / 'data', json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'])]
 
 def side(p, d, need):
     """'fits', 'narrow' or None when the source leaves it open."""
