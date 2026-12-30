@@ -35,7 +35,7 @@ export function says(t, { s, f, x }) {
 
 /** Where the stretch is: its town, its length and the streets at its two ends. */
 function where({ T, lang, rows }, p) {
-  const key = c => c.map(v => v.toFixed(5)).join(), name = n => (lang === 'el' || !n ? n : latin(n)), town = T('area.' + p.settlement), n = Math.round(p.length_m);
+  const key = c => c.map(v => v.toFixed(5)).join(), name = n => (lang === 'el' || !n ? n : latin(n)), town = Share.place(p, lang, T), n = Math.round(p.length_m);
   const [a, b] = [p.xy[0], p.xy.at(-1)].map(c => rows.find(o => o.street_name && name(o.street_name) !== name(p.street_name) && [o.xy[0], o.xy.at(-1)].some(e => key(e) === key(c)))?.street_name).map(x => x && name(x));
   return a && b && a !== b ? T('poster.between', { town, n, a, b }) : a || b ? T('poster.beside', { town, n, a: a || b }) : T('poster.stretch', { town, n }) + (p.block ? `, ${p.block.where(lang, name)}` : '');
 }

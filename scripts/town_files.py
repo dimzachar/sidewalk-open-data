@@ -144,10 +144,11 @@ def known_at_once(data):
 def with_entries(data, about, only, texts):
     """Adds to the texts that come with a town what the page must know of it: its entry, its name, its sources and, for Agios Nikolaos and Elounda, which share one file, the widths found in text sources.
     only: {feature: the towns it is for}, for the features that name their towns."""
-    F, T, shared = files(data), towns(data), _json(f'{data}/published_widths.json')
+    F, T, shared, beside = files(data), towns(data), _json(f'{data}/published_widths.json'), across(data)[1]
     for name, x in about.items():
         here = [name] if name in T else [n for n in T if 'file' not in T[n]]
-        x['towns'] = {n: {**T[n], **({'only': own} if (own := [f for f, towns_of in only.items() if n in towns_of]) else {})} for n in here}
+        x['towns'] = {n: {**T[n], **({'only': own} if (own := [f for f, towns_of in only.items() if n in towns_of]) else {}), **({'beside': beside[n]} if n in beside else {})} for n in here}
+        if set(here) & set(beside): x['text'].update({k: v for k, v in texts.items() if k.startswith('lies.')})
         x['text'].update({f'area.{n}': texts[f'area.{n}'] for n in here})
         x['sources'] = {k: v for n in here for k, v in _sources(n, F[n]).items()}
         if name not in T: x['sources'].update(shared['sources']); x['widths'] = shared['widths']
@@ -167,6 +168,14 @@ def open_data(data):
 def pages(data):
     """The pages that the nightly checks open for the towns."""
     return _joined({}, ((n, t.get('pages', {})) for n, t in files(data).items()), 'page')
+
+def across(data):
+    """The stretches of each town that lie in the next municipality or along the boundary with it (fetch_next_towns.py): {stretch: ("next_town" or "edge_town", number of the municipality)},
+    and for each town what those municipalities are called, {number: {el, en, and town where it is on the map}}."""
+    d = _json(f'{data}/streets_next_town.json'); told = {}
+    for town, x in d['towns'].items():
+        told[town] = {n: d['municipalities'][n] for k in x.values() for n in k}
+    return {i: (f"{'next' if k == 'in' else 'edge'}_town", n) for x in d['towns'].values() for k, v in x.items() for n, ids in v.items() for i in ids}, told
 
 def letters(data):
     """Where the letter to the municipality goes, for each town that has it."""

@@ -152,7 +152,7 @@ export default {
     const img = box.querySelector('img'), save = box.querySelector('.bt'), line = box.querySelector('[role=status]'), list = l => l.map(o => o.join(': ')).join(', ');
     img.src = save.href = last; img.alt = [x.name, x.where, x.say, `${x.today}: ${list(x.before)}`, `${x.then}: ${list(x.after)}`, ...x.gives, x.notes, x.sources].join('. ').replace(/([.;?])\./g, '$1');
     save.download = `${p.settlement}-${(p.street_name ? x.name : p.id).replace(/[^\p{L}\p{N}]+/gu, '-')}-${t('file')}.png`;
-    const send = { files: [new File([blob], save.download, { type: 'image/png' })], text: `${t(level ? 'message.level' : 'message.fits', { street: [x.name, where].filter(Boolean).join(', '), town: T('area.' + p.settlement) })}\n${url}` };
+    const send = { files: [new File([blob], save.download, { type: 'image/png' })], text: `${t(level ? 'message.level' : 'message.fits', { street: [x.name, where].filter(Boolean).join(', '), town: Share.place(p, document.documentElement.lang, T) })}\n${url}` };
     if (!navigator.canShare?.(send)) return;
     save.insertAdjacentHTML('beforebegin', `<button class="send">${T('sharing.send')}</button>`);
     box.querySelector('.send').onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') line.textContent = T('sharing.not_sent'); });

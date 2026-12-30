@@ -120,7 +120,9 @@ def test_packing_changes_no_value(visit, name, rows):
     got = page.evaluate("async n => Data.unpack(await (await fetch(n + '.json')).json()).map(p => ({...p, xy: p.xy, sides: [p.xl, p.xr].map(x => x ? x.length : 0)}))", name)
     want = [f for f in json.loads((ROOT / f'data/{rows}.geojson').read_text(encoding='utf8'))['features'] if rows != 'athens' or f['properties']['district'] == name[-1]]
     assert len(got) == len(want) and any(all(g['sides']) for g in got)
+    across = town_files.across(ROOT / 'data')[0]
     for g, f in zip(got, want):
+        beside = across.get(f['properties']['id']); assert {k: g.pop(k) for k in ('next_town', 'edge_town') if k in g} == (dict([beside]) if beside else {})       # the build adds the municipality next door
         g.pop('sides'); g.pop('road_middle', None); assert g.pop('xy') == f['geometry']['coordinates']
         p = {k: v for k, v in f['properties'].items() if v not in (None, '')}
         assert g == {k: p[k] for k in g} and not {k for k in p.keys() - g.keys() if k not in ('overture_id', 'left_side_is_', 'survey_date') and not k.endswith('_readings')}
