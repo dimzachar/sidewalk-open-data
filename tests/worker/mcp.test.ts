@@ -29,6 +29,7 @@ async function connect(mode: "legacy" | "auto") {
 interface Told extends Stretch {
 	line_starts: { lat: number; lon: number };
 	distance_m: number;
+	where?: string;
 	recorded: Record<"road" | "sidewalk_left" | "sidewalk_right", string>;
 	suggested: {
 		sidewalk_left_m: number | null;
@@ -199,6 +200,40 @@ describe("the answers", () => {
 		});
 		for (const { widths } of lamia.stretches) {
 			expect(widths.every(({ source }) => source in lamia.sources)).toBe(true);
+		}
+	});
+
+	it("say where a street without a name is, in the words of the pages", async () => {
+		const [numbers, english, greek] = await (
+			await env.ASSETS.fetch(`${SITE}/ask/unnamed/agrinio.json`)
+		).json<[Record<string, number>, Array<string>, Array<string>]>();
+		const { stretches } = await read<{ stretches: Array<Stretch> }>("towns/agrinio.json");
+		const there = stretches.find(({ id }) => english[numbers[id]]?.startsWith("Unnamed street between "))!;
+		const [lon, lat] = middle(there.line);
+		const box = { south: lat - 0.0005, west: lon - 0.0005, north: lat + 0.0005, east: lon + 0.0005, limit: 250 };
+		for (const [language, words] of [
+			["en", english],
+			["el", greek],
+		] as const) {
+			for (const { body } of [
+				await ask("streets_in_area", { lat, lon, radius_m: 60, language }),
+				await ask("street_model", { ...box, language }),
+			]) {
+				expect(body.stretches.some(({ id }) => id === there.id)).toBe(true);
+				for (const { id, street_name, where } of body.stretches) {
+					expect(where, id).toBe(street_name ? undefined : words[numbers[id]]);
+				}
+			}
+		}
+	});
+
+	it("join the names that Lamia's terms keep apart from the widths", async () => {
+		const streets = await read<Record<string, { ids: Array<string> }>>("streets/lamia.json");
+		const { body } = await ask("streets_in_area", { lat: 38.8985, lon: 22.433, limit: 5 });
+		for (const { id, street_name, where } of body.stretches) {
+			const name = Object.keys(streets).find((key) => streets[key].ids.includes(id));
+			expect(street_name ?? where).toBeTruthy();
+			expect(street_name).toBe(name);
 		}
 	});
 

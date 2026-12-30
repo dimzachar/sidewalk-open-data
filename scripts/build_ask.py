@@ -3,9 +3,11 @@
 Nothing is counted here. It reads the files that build_worst.py and build_school.py wrote for the pages, and leaves out what only a map needs, because the Worker has 10 ms for a question and
 the file of the schools of Athens alone is 470 KB. So an answer and the page that it links to cannot disagree, and a new town needs nothing here.
 
-ask/index.json          {site, worst: [towns with a list], school, health, bus_stop: [towns with such places]}
+ask/index.json          {site, worst: [towns with a list], unnamed: [towns with streets without a name], school, health, bus_stop: [towns with such places]}
 ask/worst/<town>.json   {en, el}, each the list as in embed/worst/<town>.json with links that start at the root of the site, each street with its Greek "name" and the "latin" one, "limits",
                         and "sources", ids in data/v1/index.json
+ask/unnamed/<town>.json [{id of a stretch: number of its words}, [the words in English], [in Greek]], each on a line of its own: "Unnamed street between A and B". Where two streets of the town would
+                        have the same words, their point stands behind
 ask/<kind>/<town>.json  {page, near, limit, name, say, says_none, limits, credit, sources, widths, finds, places}. "say" follows the metres without a good side, and "says_none" is false where the
                         source does not say where a sidewalk is missing, so that nobody reads 0 m as a finding
   finds                 for each place the words to find it by, [of its Greek name, in Latin letters, of the streets beside it]: words() here, wordsOf() in worker/bad-streets.ts
@@ -14,7 +16,7 @@ ask/<kind>/<town>.json  {page, near, limit, name, say, says_none, limits, credit
     streets             [name or null, metres, of them without any sidewalk, number in widths, its address on the map]
 """
 import json, os, re, unicodedata
-import build_hospital, build_school, build_stop, build_worst, town_files
+import build_hospital, build_school, build_stop, build_worst, nameless, town_files
 from address import SITE
 from latin import latin
 
@@ -47,12 +49,19 @@ def places(out, texts, kind, town):
     return {'page': kind.name, 'near': build_school.NEAR, 'limit': t['limit'], 'name': t['name'], 'say': {l: say('say', l) for l in LANGS}, 'says_none': t['usable'] or not t['note'], 'limits': limits,
             'credit': {l: say('osm', l) for l in LANGS}, 'sources': t['sources'], 'widths': t['widths'], 'finds': [finds(p) for p in found]}, found
 
+def unnamed(out, town):
+    """Where the streets without a name are, in the words of the pages (nameless.py): the number of the words for each stretch, then the words in each language."""
+    rows = [{'id': i, 'street_name': None} for b in read(f'{out}/cant-pass/unnamed/{town}.json').values() for i in b['ids']]
+    nameless.tell(out, town, rows); said = nameless.apart(rows); number = {spot: n for n, spot in enumerate(said)}
+    return [{s['id']: number[nameless.key(s)] for s in rows}, *([x[l] for x in said.values()] for l in LANGS)]
+
 def build(data, page, out):
-    texts = town_files.texts(data, page); index = {'site': SITE, 'worst': [], **{k.places: [] for k in KINDS}}; small = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+    texts = town_files.texts(data, page); index = {'site': SITE, 'worst': [], 'unnamed': [], **{k.places: [] for k in KINDS}}; small = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     def save(what, town, text):
         index[what].append(town); os.makedirs(f'{out}/ask/{what}', exist_ok=True)
         with open(f'{out}/ask/{what}/{town}.json', 'w', encoding='utf8') as f: f.write(text)
     for town in town_files.files(data):
+        if os.path.exists(f'{out}/cant-pass/unnamed/{town}.json'): save('unnamed', town, '[\n' + ',\n'.join(map(small, unnamed(out, town))) + '\n]\n')
         if os.path.exists(f'{out}/embed/worst/{town}.json'): save('worst', town, small(worst(out, texts, town)))
         for kind in KINDS:
             if os.path.exists(f'{out}/{kind.name}/{town}.json'): head, found = places(out, texts, kind, town); save(kind.places, town, small(head)[:-1] + ',"places":[\n' + ',\n'.join(map(small, found)) + '\n]}\n')

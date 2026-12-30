@@ -268,6 +268,27 @@ const ASK = "https://assets.local/ask/";
 const askIndexes = once<{ site: string } & Record<Kind | "worst", Array<string>>>();
 const worstLists = once<Record<Language, Worst>>();
 const spotLists = new Map<string, Spots>();
+/** The files of the streets without a name, as text: the number of the words for each stretch, then the words in each language. */
+const unnamedLists = new Map<string, Array<string>>();
+
+/** Says where a stretch without a name is, in the words of the pages: "Unnamed street between A and B". */
+export async function readUnnamed(town: string, language: Language): Promise<(id: string) => string | undefined> {
+	const url = `${ASK}unnamed/${town}.json`;
+	const lines = unnamedLists.get(url) ?? (await (await open(url))?.text())?.split("\n");
+	if (!lines) {
+		return () => undefined;
+	}
+	unnamedLists.set(url, lines);
+	// only the line of this language is read as JSON
+	const [numbers, words] = await Promise.all([
+		parsed<Record<string, number | undefined>>(lines[1].replace(/,$/, "")),
+		parsed<Array<string>>(lines[language === "en" ? 2 : 3].replace(/,$/, "")),
+	]);
+	return (id) => {
+		const at = numbers[id];
+		return at === undefined ? undefined : words[at];
+	};
+}
 
 export async function readAskIndex(): Promise<{ site: string } & Record<Kind | "worst", Array<string>>> {
 	const index = await askIndexes(`${ASK}index.json`);
