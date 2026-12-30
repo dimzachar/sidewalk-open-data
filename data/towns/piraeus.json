@@ -29,10 +29,6 @@
    "en": "Piraeus",
    "el": "Πειραιάς"
   },
-  "way.fits.piraeus": {
-   "en": "Wide enough does not mean that you can pass. <b>On {n} of these {all} km, less than that is left at the narrowest point of every side that is wide enough</b>, as the plan measured. The colours show the total width. Parked vehicles are not counted.",
-   "el": "Αρκετά φαρδύ δεν σημαίνει ότι μπορείτε να περάσετε. <b>Σε {n} από αυτά τα {all} χλμ., σε κάθε πλευρά με αρκετό πλάτος μένει λιγότερο από όσο χρειάζεται στο στενότερο σημείο</b>, όπως μέτρησε το σχέδιο. Τα χρώματα δείχνουν το συνολικό πλάτος. Σταθμευμένα οχήματα δεν υπολογίζονται."
-  },
   "headline.piraeus": {
    "en": "In Piraeus, {n} of {all} measured sidewalks narrow to under 1.5 m at an obstacle",
    "el": "Στον Πειραιά, {n} από τα {all} πεζοδρόμια που μετρήθηκαν στενεύουν κάτω από 1,5 μ. σε κάποιο εμπόδιο"

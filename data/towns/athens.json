@@ -126,10 +126,6 @@
    "en": "level differences without a suitable ramp",
    "el": "υψομετρικές διαφορές χωρίς κατάλληλη ράμπα"
   },
-  "way.fits.athens": {
-   "en": "Wide enough does not mean that you can pass. <b>On {n} of these {all} km, every side that is wide enough has something in a wheelchair’s way</b> at one point or more, such as poles or broken paving, as marked in 2022. The width left there is unknown, so the street keeps its colour. Parked vehicles are not counted.",
-   "el": "Αρκετά φαρδύ δεν σημαίνει ότι μπορείτε να περάσετε. <b>Σε {n} από αυτά τα {all} χλμ., κάθε πλευρά με αρκετό πλάτος έχει εμπόδιο για αμαξίδιο</b> σε τουλάχιστον ένα σημείο, όπως στύλους ή σοβαρές φθορές, όπως σημειώθηκε το 2022. Το πλάτος που μένει εκεί είναι άγνωστο, γι’ αυτό ο δρόμος κρατά το χρώμα του. Σταθμευμένα οχήματα δεν υπολογίζονται."
-  },
   "route.way.athens": {
    "en": "On the side of the street that this route follows, {n} have something in a wheelchair’s way at one point or more, as marked in 2022. The route does not go around it.",
    "el": "Στην πλευρά του δρόμου που ακολουθεί η διαδρομή, {n} έχουν εμπόδιο για αμαξίδιο σε τουλάχιστον ένα σημείο, όπως σημειώθηκε το 2022. Η διαδρομή δεν το παρακάμπτει."

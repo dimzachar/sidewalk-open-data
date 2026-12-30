@@ -5,7 +5,7 @@
    - The whole street is small, so its two sidewalks are drawn a second time, closer and at one scale of their own.
    - The visitor chooses who walks. Each needs a width that an official guide asks for (WHO; the sources are in to-scale.method), drawn as a frame around them.
      What does not fit on the sidewalk is red. The verdict follows the rules of who-fits.js: a range is wide enough only when all of it is.
-   - It is the total width, never the clear passage. Poles, trees and parked cars are not in the data, so none is drawn.
+   - It is the total width, never the clear passage. No source gives the place and size of poles, trees and parked cars, so none is drawn. Where one marks something in the way, the words say so.
    tests/test_to_scale.py works the verdicts out again from the dataset. */
 import { beside as nameless } from '../nameless.js';
 
@@ -14,19 +14,19 @@ const WHO = {
   wheelchair: { need: 0.9, name: 'to-scale.wheelchair', say: 'to-scale.say.wheelchair' },
   passing: { need: 1.5, name: 'to-scale.passing', say: 'to-scale.say.passing' },
 };
-const SAYS = { fits: 'to-scale.is.fits', narrow: 'to-scale.is.narrow', obstacle: 'to-scale.is.obstacle', none: 'to-scale.is.none', unsure: 'to-scale.is.unsure', unknown: 'to-scale.is.unknown' };
+const SAYS = { fits: 'to-scale.is.fits', narrow: 'to-scale.is.narrow', obstacle: 'to-scale.is.obstacle', none: 'to-scale.is.none', hindered: 'to-scale.is.hindered', unsure: 'to-scale.is.unsure', unknown: 'to-scale.is.unknown' };
 const WIDE = 1080, HIGH = 1350, SIDE = 64, KERB = 0.12; // pixels, and the height of a kerb in metres
 const BLANK = { walk: 1.5, road: 4 }; // metres given to what nobody measured, which is marked as not to scale
 let who = 'wheelchair', last;
 const tall = () => (who === 'wheelchair' ? 1.5 : 1.85); // metres, the height of the frame
 
-/** Whether somebody who needs so many metres fits on a sidewalk. least is what an obstacle leaves of it, where that was measured. visited: a plan speaks of obstacles there that this drawing does not show, as in ../fit.js. */
-export function verdict(w, least, need, visited) {
+/** Whether somebody who needs so many metres fits on a sidewalk. least is what an obstacle leaves of it, where that was measured. marked: a source marks something in the way there that this drawing does not show, inWay() in ../fit.js. */
+export function verdict(w, least, need, marked) {
   if (!w) return 'unknown';
   if (w.figure === 'none') return 'none';
   if (w.figure === 'class' ? w.max_m != null && w.max_m <= need : w.min_m < need) return 'narrow';
   if (least && least.min_m < need) return 'obstacle';
-  return w.min_m != null && w.min_m >= need && !visited ? 'fits' : 'unsure';
+  return w.min_m != null && w.min_m >= need ? (marked ? 'hindered' : 'fits') : 'unsure';
 }
 
 // ---- those who walk, seen from the front. Drawn in metres, with the feet at 0
@@ -86,10 +86,10 @@ function cut(c, D, C, f, { x, y, w, h, x0, m, ground, near }, mark) {
   if (!one) { strip(x0, sides[0], f.left, C[D.shade(f.left)], ground - kerb, 1); strip(x2, sides[1], f.right, C[D.shade(f.right)], ground - kerb, -1); }
 
   const frame = (a, base, is, from) => { // the width they need. What reaches past `from` metres from the wall has no sidewalk under it
-    const [p, q, s] = a, high = tall() * m, bad = !['fits', 'unsure'].includes(is), colour = bad ? C.w0 : C.ink;
+    const [p, q, s] = a, high = tall() * m, bad = !['fits', 'hindered', 'unsure'].includes(is), colour = bad ? C.w0 : C.ink;
     c.fillStyle = C.land; c.globalAlpha = 0.6; c.fillRect(p, base - high, q - p, high);
     if (bad && from < need) { const r = from * m; c.globalAlpha = 0.45; c.fillStyle = C.w0; c.fillRect(s > 0 ? p + r : p, base - high, need * m - r, high); }
-    c.globalAlpha = 1; c.strokeStyle = colour; c.lineWidth = near ? 4 : 2; if (is === 'unsure') c.setLineDash([12, 8]);
+    c.globalAlpha = 1; c.strokeStyle = colour; c.lineWidth = near ? 4 : 2; if (['hindered', 'unsure'].includes(is)) c.setLineDash([12, 8]);
     c.strokeRect(p, base - high, q - p, high); c.setLineDash([]);
     if (near) mark((p + q) / 2, base - high, colour);
   };
@@ -97,7 +97,7 @@ function cut(c, D, C, f, { x, y, w, h, x0, m, ground, near }, mark) {
   let free = [x1, x2];
   if (one) { const at = near ? x1 + (x2 - x1) * 0.5 - (f.whole && x2 - x1 > 4 * m ? 1.3 * m : 0) : 0; stand([at - (need * m) / 2, at + (need * m) / 2, 1], ground, 'fits', need); free = f.whole ? [at + (need * m) / 2, x2] : [0, 0]; }
   else [f.left, f.right].forEach((k, i) => {
-    const is = verdict(k, f.least[i], need, f.visited[i]); if (is === 'unknown') return;
+    const is = verdict(k, f.least[i], need, f.marked(i, need)); if (is === 'unknown') return;
     const from = is === 'none' ? 0 : is === 'obstacle' ? f.least[i].min_m : k.figure === 'class' ? (k.max_m ?? need) : k.min_m, reach = need * m;
     stand(i ? [x3 - reach, x3, -1] : [x0, x0 + reach, 1], is === 'none' ? ground : ground - kerb, is, from);
     if (i) free[1] = Math.min(free[1], x3 - reach); else free[0] = Math.max(free[0], x0 + reach);
@@ -144,10 +144,10 @@ function draw({ T, num }, f, x) {
       const at = i ? WIDE - SIDE - box : SIDE;
       c.fillStyle = C.sea; c.fillRect(at, 556, box, 390);
       cut(c, D, C, f, { x: at, y: 556, w: box, h: 390, x0: i ? at + box - wall - wide * M : at + wall, m: M, ground: 911, near: true }, mark);
-      const is = verdict(k, f.least[i], need, f.visited[i]), [label, w] = x.labels[i * 2], mid = at + box / 2; c.textAlign = 'center';
+      const is = verdict(k, f.least[i], need, f.marked(i, need)), [label, w] = x.labels[i * 2], mid = at + box / 2; c.textAlign = 'center';
       let b = D.write(c, w, mid, 948, { weight: 800, from: 56, to: 36, width: box, color: C.ink, gap: 1.04 });
       b = D.write(c, label, mid, b, { from: 29, to: 24, width: box, most: 2, color: C.ink });
-      if (is !== 'unknown') D.write(c, T(SAYS[is]), mid, b + 2, { weight: 800, from: 32, to: 25, width: box, most: 2, color: ['fits', 'unsure'].includes(is) ? C.ink : C.w0 });
+      if (is !== 'unknown') D.write(c, T(SAYS[is]), mid, b + 2, { weight: 800, from: 32, to: 25, width: box, most: 2, color: ['fits', 'hindered', 'unsure'].includes(is) ? C.ink : C.w0 });
     });
     c.textAlign = 'left';
   }
@@ -165,7 +165,7 @@ export default {
     await Share.drawer(get);
     const [index, there, beside] = await Promise.all([get('data/v1/index.json'), Picture.near(get, p.xy[0]), nameless(p, lang),
       ...[600, 800].map(w => document.fonts.load(Picture.drawing.font(w, 40), 'Αα Aa').catch(() => 0))]);
-    const s = there.find(o => o.id === p.id && o.town === p.settlement), f = { ...Picture.facts(s), visited: ['left', 'right'].map(d => !!p.visit_date || Fit.hindered(p, d)) };
+    const s = there.find(o => o.id === p.id && o.town === p.settlement), f = { ...Picture.facts(s), marked: (i, need) => Fit.inWay(p, i, need) };
     if (![f.left, f.right, f.road, f.whole].some(Boolean)) { box.innerHTML = `<div class="un">${T('to-scale.nothing')}</div>`; return; }
     const name = document.createElement('i'); name.innerHTML = p.street_name ? spell(p.street_name) : T('card.unnamed');
     const x = Picture.texts({ T, num, lang, name: name.textContent, beside }, s, f, index), url = Share.link(p, part), one = f.whole || f.foot;
@@ -184,7 +184,7 @@ export default {
       if (!box.isConnected || now !== who) return; // the visitor went on
       if (last) URL.revokeObjectURL(last);
       last = URL.createObjectURL(blob);
-      const said = x.labels.map((l, i) => { const is = !one && i !== 1 && verdict(i ? f.right : f.left, f.least[i / 2], need, f.visited[i / 2]); return l.join(': ') + (is && is !== 'unknown' ? `, ${T(SAYS[is])}` : ''); });
+      const said = x.labels.map((l, i) => { const is = !one && i !== 1 && verdict(i ? f.right : f.left, f.least[i / 2], need, f.marked(i / 2, need)); return l.join(': ') + (is && is !== 'unknown' ? `, ${T(SAYS[is])}` : ''); });
       img.src = last; img.alt = [x.name, x.where, x.plan, x.say, ...said, x.notes, x.sources].filter(Boolean).join('. ').replace(/\.\./g, '.');
       save.href = last; save.download = `${file}-${now}.png`;
       box.querySelector('.send')?.remove();

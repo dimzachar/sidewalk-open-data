@@ -267,6 +267,7 @@ def split(data, page_dir):
         keys = {k for n in {town, about} & set(F) for k in F[n]['text']} | set(re.findall('data-t="([^"]+)"', html))
         if 'walk' in t['map']['views']: keys |= {k for k in T if re.fullmatch(r'brief\.\w+', k)}      # the words of site/brief.js, which comes with the town too
         if 'visits' in t['map']: keys |= {k for k in T if re.fullmatch(r'visits\.\w+|fit\.(squeezed\w*|wide\w*|note_part)', k)}      # what a plan's text says after visits, on the cards of this town only
-        if t['map'].get('state') == 'obstacles': keys |= {k for k in T if k == 'fit.wide' or k.startswith('state.obstacles_')}      # the same for a plan's map of obstacles
+        if t['map'].get('state') == 'obstacles': keys |= {k for k in T if k.startswith('state.obstacles_')}      # the same for a plan's map of obstacles
+        if {'state', 'visits'} & set(t['map']) or 'obstacles' in t['map']['views'] or any(k.startswith('way.') for k in F[town]['text']): keys |= {k for k in T if re.fullmatch(r'fit\.(squeezed\w*|wide|note_part|note_marked)', k)}      # a source marks what is in the way on a sidewalk (inWay in site/fit.js)
         own[town] = {'about': about, 'html': html, 'text': {k: T[k] for k in sorted(keys - set(shared))}}
     return _html(page_dir, ''), own
