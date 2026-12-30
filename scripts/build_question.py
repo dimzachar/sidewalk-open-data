@@ -4,12 +4,12 @@ paragraphs of a plain text in the order of PARTS. scripts/build_worst.py runs it
 It counts nothing itself: the headline and what it covers are those of the town's picture (build_town_pictures.py), the streets the first FIRST of /worst/<town>. So it has the same limits: only
 surveyed widths, and only towns that have such a list. A town without a list whose plan promised
 wider sidewalks has a question about that instead, from scripts/build_promised.py. A town with neither, whose own plan finds something about its sidewalks (docs/findings.md), has a short question
-about that finding: about_finding(). It names no street and no figure of the map. Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring(). A town with widths and none of these has one about its accessibility plan: about_plan_only(). Where that is fair it opens with a figure for the whole town: of_the_town().
+about that finding: about_finding(). It names no street and no figure of the map, but those around the town hall where the plan shows them narrow (town_hall). Piraeus, whose source measured the width left at obstacles, has one about those points: at_obstacles(). A town without sidewalk widths has one that says nothing about its sidewalks, and asks whether they were measured and about its accessibility plan: about_measuring(). A town with widths and none of these has one about its accessibility plan: about_plan_only(). Where that is fair it opens with a figure for the whole town: of_the_town().
 What is known of that plan stands in the other questions too, as one line with the question about it: about_plan(). Lamia's speaks of its plan already.
 A town with widths and no list whose survey also rated whole sidewalks ("found" in the map of its file, Orestiada) has one about what that found: about_survey().
 Any other town has an empty file, {}, and the page shows no question there.
 
-It always speaks of the whole town, also where a district of Athens is open, because there is one council. It asks who is responsible for a street and does not say it, because no source here does,
+It always speaks of the whole town, because there is one municipal council. Each district of Athens also has a council of its own, and a proposal for that one: scripts/build_proposal.py. It asks who is responsible for a street and does not say it, because no source here does,
 and it claims neither costs nor room for a wider sidewalk.
 Where the survey marks what hinders a wheelchair (in_the_way.py), it says for how many metres of the sidewalks of those same stretches, and what. Where a source marks exact places instead, it says how many of each kind. Where a source counted the vehicles parked illegally on the sidewalks, it says how many, each count once. None of this ever changes which streets are there.
 Where a source records ramps, it says how many places to cross those stretches lack one and how many ramps there are in poor condition, or how many ramps beside them are rated not adequate, counted as in the letters.
@@ -18,6 +18,7 @@ import json, re
 import build_proposed, in_the_way
 from address import SITE
 from build_town_pictures import sidewalks
+from figures import figure, put
 from latin import latin
 
 # as the subject of a sentence. Greek dates elsewhere have the other form (build_news.py)
@@ -29,7 +30,7 @@ PARTS = ('subject', 'headline', 'streets', 'marked', 'ramps', 'ask', 'sources', 
 LONGEST = 5      # streets in the question about what is left at obstacles
 MOST = 3      # kinds of obstacle that are named, those with the most metres, as in the letters: /worst/<town> has them all
 
-def words(texts, lang, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'question.text.{key}'][lang])
+def words(texts, lang, key, **v): return put(texts[f'question.text.{key}'][lang], lang, v)
 
 def finding(own, lang, why=True): return ' '.join([own[lang], *([own['why'][lang]] if why and 'why' in own else [])])
 
@@ -61,7 +62,7 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     state = [*([W('poor', year=year, n=poor[0], all=poor[1])] if poor else []), *([W('marked_also' if poor else 'marked', year=year, n=marked[0], kinds=named(marked[1]))] if marked[0] else [])]
     slopes = ' '.join([*([W('crossings', year=year, all=said)] if said else []), *([W('ramps_rated', year=year, bad=bad, all=every)] if bad else [])]) if rated else W('ramps', year=year, all=said) if said else ''
     there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
-    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['bad']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
+    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['metres']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
             '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *access[0]])]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def at_obstacles(data, texts, town, t, told, about):
@@ -70,7 +71,7 @@ def at_obstacles(data, texts, town, t, told, about):
     found = in_the_way.squeezed(data, t); _, tight, none, room = (sum(v) for v in zip(*found.values())); first = sorted(((v[1], v[0], n) for n, v in found.items() if v[1]), key=lambda x: (-x[0], x[2]))
     first, out = [x for x in first if x[0] >= first[min(LONGEST, len(first)) - 1][0]], {}      # a street with as many as the last one is there too
     for lang in ('el', 'en'):
-        W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); need = f'{in_the_way.NEED:g}'.replace('.', ',' if lang == 'el' else '.')
+        W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); need = figure(in_the_way.NEED, lang)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([f"{told[lang]['say'].rstrip('.')}.", W('left', n=tight, none=none, room=room, w=need, year=t['map']['surveyed'])]),
                      '\n'.join([W('left_streets'), *(f"{i}. {n if lang == 'el' else latin(n)}: {W('left_of', n=a, all=b)}" for i, (a, b, n) in enumerate(first, 1))]),
                      '\n'.join([W('ask'), *(f'{i}. {x}' for i, x in enumerate([*(W(k) for k in ('left_since', 'left_clear', 'left_plan')), *(line or [W('left_rest')])], 1))]),
@@ -85,7 +86,7 @@ def about_finding(texts, town, t):
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); own_words = lambda k: f'{k}.{town}' if f'question.text.{k}.{town}' in texts else k
         year, month = about['published'].split('-') if about['published_from'] == 'file' else ('', '')      # a date that the plan prints is in the finding itself
-        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else [])]),
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else []), *([own['town_hall'][lang]] if 'town_hall' in own else [])]),
                      '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('finding.since', own_words('finding.plan'), own_words('finding.others'))), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *address]), W('sign')]
     return out
 
@@ -96,7 +97,7 @@ def of_the_town(texts, town, t, told, rows, lang):
     kind, W = t.get('in_question'), lambda key, **v: words(texts, lang, key, **v)
     if not kind: return []
     if kind == 'headline': return [f"{told[lang]['say'].rstrip('.')}.", told[lang]['note'], W('drawn')]
-    cars = [(s['length_m'], sidewalks(s)) for s in rows if not s['on_foot']]; km = lambda f: re.sub(r'\.', ',' if lang == 'el' else '.', f'{sum(m for m, pair in cars if f(pair)) / 1000:.1f}')
+    cars = [(s['length_m'], sidewalks(s)) for s in rows if not s['on_foot']]; km = lambda f: figure(sum(m for m, pair in cars if f(pair)) / 1000, lang, 1)
     return [W(f'no_sidewalk.{town}', n=km(lambda p: all(w and w['figure'] == 'none' for w in p)), read=km(all), all=km(lambda p: True))]
 
 def about_plan_only(texts, town, t, told, rows, about):
@@ -126,12 +127,12 @@ DEADLINE = 'https://prasinotameio.gr/paratasi-prothesmias-tis-drasis-schedia-ast
 
 def about_measuring(data, texts, town, t):
     """{el, en} for a town whose sidewalks no source here gives a width for. It claims nothing about them: it asks whether they were measured, about the accessibility plan that law 4819/2021 asks for, and what is planned.
-    access_plan in data/towns/<town>.json is what is known of that plan. The question then does not ask whether there is one: it asks whether it was approved, or, where that is known too, what was done since. Where the municipality says that data on the streets were recorded for the plan (`recorded`), the first question asks it to publish them. Where the public maps of the plan propose works (build_proposed.py), it gives their sums and asks which are done. {} for a town with sidewalk widths."""
+    access_plan in data/towns/<town>.json is what is known of that plan. The question then does not ask whether there is one: it asks whether it was approved, or, where that is known too, what was done since. It opens with the law and the plan, because a municipality has to answer for these, and what this map lacks comes last. Where the municipality says that data on the streets were recorded for the plan (`recorded`), the first question asks it to publish them. Where the public maps of the plan propose works (build_proposed.py), it gives their sums and asks which are done. {} for a town with sidewalk widths."""
     if {'walk', 'obstacles'} & {*t['map']['views']}: return {}
     known, out = t.get('access_plan'), {}; held = (known or {}).get('recorded'); works = build_proposed.load(data, town); plan = 'measure.works_proposed' if works else 'measure.plan' if not known else asked(known, known.get('online'))
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v)
-        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.none', url=SITE), W('measure.law'), *([known[lang]] if known else []), *([W('measure.proposed', **build_proposed.said(works, lang))] if works else []), *([held[lang]] if held else [])]),
+        out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.law'), *([known[lang]] if known else []), *([W('measure.proposed', **build_proposed.said(works, lang))] if works else []), *([held[lang]] if held else []), W('measure.none', url=SITE)]),
                      '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate(('measure.recorded' if held else 'measure.data', plan, 'measure.next'), 1))]),
                      '\n'.join([W('measure.sources', url=DEADLINE), *([W('measure.plan_source', url=known['url'])] if known else []), *([W('measure.proposed_source', url=works['plan']['page'])] if works else []), *([W('measure.recorded_source', url=held['url'])] if held else [])]), W('sign')]
     return out

@@ -1,6 +1,6 @@
 """Greek names in Latin letters, as ELOT 743 writes them: the same rules as site/latin.js, for pictures and addresses that the build makes.
 tests/test_share_area.py holds the two against each other."""
-import re, unicodedata
+import html, re, unicodedata
 
 ONE = dict(zip('αβγδεζηικλμνξοπρσςτυφω', 'avgdeziiklmnxoprsstyfo'), θ='th', χ='ch', ψ='ps')
 VOWEL = {'α': 'a', 'ε': 'e', 'η': 'i'}
@@ -23,6 +23,13 @@ def latin(name):
         if len(word) > 1 and word == word.upper() and not capitals: return s.upper()
         return s[0].upper() + s[1:] if word[0] != word[0].lower() else s
     return re.sub('(?:[^\\W\\d_]|[\u0300-\u036f])+', write, name).replace('΄', "'")
+
+def greek(name, lang):
+    """What an element of an English page needs in its tag to have its name read out in Greek by a screen reader, or nothing."""
+    return ' lang="el"' if lang != 'el' and re.search('[Ͱ-Ͽἀ-῿]', name) else ''
+def voiced(name, lang):
+    """A name as HTML, marked the same way where it has no element of its own."""
+    return f'<span{greek(name, lang)}>{html.escape(name)}</span>' if greek(name, lang) else html.escape(name)
 
 def slug(name):
     """The name as a part of an address: Πλατεία Αμερικής is plateia-amerikis."""

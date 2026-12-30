@@ -68,3 +68,11 @@ def test_who_chose_on_the_list_starts_at_the_name_of_the_place(visit, own):
 def test_who_went_on_with_the_keyboard_stays_there(visit):
     place = json.loads((ROOT / '_site/school/rafina.json').read_text(encoding='utf8'))['places'][0]['at']; page = visit(390, 844, town='', locale='en-GB'); held = []; page.route('**/school/rafina.json', held.append)
     page.goto(f'{page.site}school#rafina/{place[0]},{place[1]}'); page.wait_for_timeout(300); page.keyboard.press('Tab'); held[0].continue_(); page.locator('main:visible .found').wait_for(); page.wait_for_timeout(300); assert focus(page) == 'lang' and not page.problems
+
+def test_the_same_message_is_not_read_out_with_every_letter(visit):
+    page = visit(town='chania', locale='en-GB'); page.add_init_script(HEAR); page.reload(); page.locator('#town').wait_for(); held = []; page.route('**/street-names*.json*', lambda route: held.append(route))
+    page.focus('#town'); page.keyboard.type('Ki'); page.locator('#town-list li[data-town=kilkis]').wait_for(); page.wait_for_function("document.getElementById('town-none').textContent.startsWith('Loading the street')"); page.evaluate('heard.length = 0')
+    for letter in 'ssamou': page.keyboard.type(letter)
+    page.wait_for_function("document.getElementById('town').value === 'Kissamou'"); assert page.evaluate("heard.filter(t => t.startsWith('Loading the street')).length") == 0
+    for route in held: route.continue_()
+    page.locator('#town-list li[data-street]').first.wait_for(); assert page.inner_text('#town-none') == '' or 'Loading' not in page.inner_text('#town-none')

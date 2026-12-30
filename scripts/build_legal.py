@@ -14,7 +14,7 @@ from build_news import MONTHS
 from page_folds import fold, folds
 
 SOURCE = 'https://github.com/dimzachar/sidewalk-open-data'
-UPDATED = datetime.date(2026, 12, 28)
+UPDATED = datetime.date(2026, 12, 30)
 LANGS = ('en', 'el')
 OPEN = {'terms': ('who', 'short'), 'privacy': ('who', 'short')}      # what a page shows at once. The other parts wait in folds
 FOLDED = {'terms': ('widths', 'data', 'share', 'code', 'reports', 'programs', 'wrong', 'liability', 'law'),

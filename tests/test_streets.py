@@ -34,7 +34,7 @@ def test_every_stretch_is_in_the_tables_once(town):
         for f in pages(town, lang):
             text = f
             linked += [html.unescape(i) for i in re.findall(rf'<tr><th scope="row"><a href="/#{town}(?:-\d+)?/([^/]+)/', text)]
-            metres += sum(map(int, re.findall(r'<span class="s">\D*(\d+) ', text)))
+            metres += sum(int(n.replace('.', '')) for n in re.findall(r'<span class="s">\D*(\d[\d.]*) ', text))
         assert len(linked) == len(set(linked)) and set(linked) <= ids
         assert metres == pytest.approx(sum(s['length_m'] for s in S), rel=.01, abs=len(linked) / 2)
     by = {}
@@ -153,11 +153,11 @@ def test_the_browser_adds_the_names_that_are_not_stored(visit):
 @pytest.mark.parametrize('town', ['athens', 'rafina', 'larissa', 'kifisia'])
 def test_a_row_with_a_missing_or_narrow_sidewalk_leads_to_the_button_for_who_cannot_pass(town):
     """And no other row does: not one with a wide, unknown or only planned width."""
-    by = {s['id']: s for s in stretches(town)}; names = 'names' in town_files.towns(ROOT / 'data')[town]; seen = set()
+    by = {s['id']: s for s in stretches(town)}; seen = set()
     for f in pages(town, 'el'):
         for id, end in re.findall(rf'<a href="/#{town}(?:-\d+)?/([^/]+)/[\d.,-]+(/here)?"', f):
             s = by[html.unescape(id)]; w = [x for x in s['widths'] if x['part'] == 'sidewalk' and x['state'] == 'existing']
-            bad = not s['on_foot'] and bool(s['street_name'] or names) and any(x['figure'] == 'none' or (x['max_m'] or 9) <= 1.5 for x in w)
+            bad = not s['on_foot'] and any(x['figure'] == 'none' or (x['max_m'] or 9) <= 1.5 for x in w)
             assert bool(end) == bad, id; seen.add(bad)
     assert seen == ({False} if town == 'kifisia' else {True, False})
 

@@ -103,7 +103,10 @@ export async function show(box, app, { state, judge, steps, who, need, again, ba
   if (!r) { state.at = null; return press('who-fits.reach.too_far'); }
 
   const { m, parts, at, start } = r, share = k => Math.round((100 * m[k]) / m.foot), km = v => T('km', { w: num(v / 1000, 1) });
-  const name = at.e.p.street_name, street = name ? esc(written(name)) : T('who-fits.reach.unnamed');
+  const p = at.e.p, name = p.street_name, block = !name && !p.footpath && !p.link && (await import('./nameless.js').then(f => f.places(town)).catch(() => null))?.get(p.id);
+  if (!box.isConnected) return;
+  // the point was pressed on the map, so a street that only a point describes needs no more words
+  const street = name ? esc(written(name)) : p.footpath ? T('who-fits.reach.path') : block?.how ? T('who-fits.reach.unnamed_at', { where: block.where(document.documentElement.lang, n => esc(written(n))) }) : T('who-fits.reach.unnamed');
   const unsure = m.maybe - m.sure, dark = unsure > m.foot / 2; // then a small share says something about the data and not about the sidewalks
   const head = start === 'narrow' ? 'who-fits.reach.start_narrow' : start === 'steps' && !steps ? 'who-fits.reach.start_steps' : start === 'unknown' ? 'who-fits.reach.start_unknown' : dark ? 'who-fits.reach.dark' : 'who-fits.reach.share';
   const row = (k, v) => `<div class="k" data-reach="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${LOOK[k][1]}px"></i><b>${T(LOOK[k][2])}</b><b>${km(v)}</b></div>`;

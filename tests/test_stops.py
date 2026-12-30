@@ -86,6 +86,6 @@ def test_visitors_reach_it_from_the_map_and_a_stop_opens_its_street(visit, local
 
 def test_a_stop_leads_to_the_button_for_who_cannot_pass(visit):
     """Every row is about a narrow or missing sidewalk, so the map opens with "I can't pass here" in sight and the letter after it."""
-    links = re.findall(r'<li data-missing="\d"><a href="([^"]+)"><b>[^<]*</b><span>([^<]+)', PAGE); assert links and all(l.endswith('/here') == (n not in ('Unnamed street', TEXT['stops.street']['en'], TEXT['stops.street']['el'])) for l, n in links)
+    links = re.findall(r'<li data-missing="\d"><a href="([^"]+)"><b>[^<]*</b><span>([^<]+)', PAGE); assert links and all(l.endswith('/here') for l, n in links) and not {n for _, n in links} & set(TEXT['stops.street'].values())      # a street without a name says where it is
     page = visit(width=390, height=844); page.goto('about:blank'); page.goto(page.site + next(l for l, n in links if l.endswith('/here'))[2:]); page.locator('#cant.asked #cant-press').wait_for()
     assert page.locator('#cant p').count() == 1 and page.locator('#cant-press').bounding_box()['y'] < 700 and not re.search('here$', page.url) and page.problems == []

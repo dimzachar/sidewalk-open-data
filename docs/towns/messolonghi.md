@@ -6,6 +6,10 @@ Planned street widths only, made and shown as [towns with planned widths only](.
 - A planned width was clear for 73 of 125 km.
 - What else exists for this town, and why it is not used, is in `data/inventory/central-west.json`.
 
+## Street names
+
+16 stretches (0.7 km) without a name in OpenStreetMap have the one of the municipality's [layer of streets](https://data.europa.eu/data/datasets/gis-messolonghi-wms-mesvec-roa_lin_odiko_diktyo): `street_name_source` is `municipality` there. `python scripts/add_town_names.py messolonghi <cache_dir> data`, run after the script that builds the town, adds them and says when a name counts.
+
 ## Terms
 
-Messolonghi planned widths: the municipality's city blocks, linked above, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets.
+Messolonghi planned widths: the municipality's city blocks, linked above, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: distances between the blocks were measured and joined to OpenStreetMap streets. Some street names: the municipality's layer of streets, linked above, under the same licence.

@@ -4,9 +4,10 @@
    It keeps nothing in the browser and reports nothing, and every address is relative, so it works wherever the site moves.
    Its files are made by scripts/build_embed.py. The words always come from there, never from the address, because anybody can write an address. */
 (async () => {
+  __NUMBER__; // figure() and put() of number.js: scripts/build_site.py puts them here
   const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), lang = q.get('lang') === 'en' ? 'en' : 'el', TEXT = JSON.parse($('text').textContent);
-  const num = (v, d) => { const s = d == null ? String(v) : v.toFixed(d); return lang === 'el' ? s.replace('.', ',') : s; };
-  const T = (key, v = {}) => TEXT[key][lang].replace(/\{(\w+)\}/g, (_, k) => (typeof v[k] === 'number' ? num(v[k]) : v[k]));
+  const num = (v, d) => figure(v, lang, d);
+  const T = (key, v = {}) => put(TEXT[key][lang], lang, v);
   const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.json(); };
   // when a new version of the site is going online, a script can be there a little later: scripts/build_versions.py puts arrived() in guard.js, which asks again
   const wait = typeof arrived === 'function' ? arrived : (_, go) => go();
@@ -21,7 +22,15 @@
     Object.assign(TEXT, words, { ['area.' + town]: { el: x.el.name, en: x.en.name } });
     const near = await Picture.near(get, [lon, lat]).catch(() => []);
     const s = Share.find(near.filter(s => s.town === town).map(s => ({ ...s, xy: s.line })), { id: q.get('street'), lat, lon });
-    return s && { s, ...Picture.texts({ T, num, lang, name: s.street_name || names[s.id] || T('card.unnamed') }, s, Picture.facts(s), x.index) };
+    if (!s) return null;
+    const name = s.street_name || names[s.id];
+    return { s, ...Picture.texts({ T, num, lang, name: name || T('card.unnamed'), beside: name ? '' : await unnamed(town, s) }, s, Picture.facts(s), x.index) };
+  }
+
+  /** Between which streets one without a name lies, in the words of the map. nameless.js finds the texts and put() where the map page has them. */
+  async function unnamed(town, s) {
+    Object.assign(self, { TEXT, put });
+    try { await script('latin.js'); return await (await import('./nameless.js')).beside({ id: s.id, settlement: town }, lang); } catch { return ''; }
   }
 
   /** A mark in one of the map's colours. */
@@ -38,7 +47,7 @@
       const li = document.createElement('li'), a = document.createElement('a'), bar = document.createElement('span');
       const put = (tag, text, name) => { const e = document.createElement(tag); e.textContent = text; if (name) e.className = name; a.append(e); };
       a.href = r.href; a.target = '_blank'; a.rel = 'noopener';
-      put('span', i + 1, 'place'); put('span', r.name, 'name'); put('b', `${r.bad} ${w.m}`); put('small', r.widths);
+      put('span', i + 1, 'place'); put('span', r.name, 'name'); put('b', `${num(r.bad)} ${w.m}`); put('small', r.widths);
       bar.className = 'bar';
       for (const [c, v] of [['none', r.none], ['narrow', r.bad - r.none]]) if (v > 0) { const m = mark(x.colours[c]); m.style.width = `${(100 * v) / most}%`; bar.append(m); }
       a.append(bar); li.append(a); $('list').append(li);

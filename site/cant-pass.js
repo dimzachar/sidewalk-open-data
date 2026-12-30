@@ -7,24 +7,28 @@
      at the top of the card, with a line that says why they got it. The one that is offered under the letter ends in &write, and opens the letter.
      The poster and the picture with proper sidewalks have links that end in &here: the button is on top there too, without a word about who sent the link. Nothing of this is stored or sent from here.
    - The numbers of a town come in one request, when its first street is opened, because requests to the Worker are limited. When they do not come, the page says nothing about them.
+   - A street without a name is pressed by its place, and everything here says where it is: between which streets, or near which (nameless.js). Its spot stands in the place of the name.
    scripts/build_cant_pass.py says which stretches are one street. */
 self.CantPass = (() => {
   const LEAST = 10, ROWS = 5;
   const card = document.getElementById('card'), numbers = {}, same = {};
-  let street, T, part, sent;
+  let street, T, part, sent, rows, again, spell;
   const once = (kept, town, url) => (kept[town] ||= fetch(url).then(r => { if (!r.ok) throw Error(url); return r.json(); }).catch(e => { delete kept[town]; throw e; }));
   const counts = town => once(numbers, town, `api/cant-pass?town=${town}`), shared = town => once(same, town, `cant-pass/${town}.json`);
   /** Which of the streets with this name p belongs to. '' when there is only one. */
-  const spot = async p => Object.entries((await shared(p.settlement))[p.street_name] || {}).find(([, ids]) => ids.includes(p.id))?.[0] || '';
-  const say = (key, l, v = {}) => TEXT[key][l].replace(/\{(\w+)\}/g, (_, k) => v[k]);
+  const spot = async p => p.block ? p.block.spot : Object.entries((await shared(p.settlement))[p.street_name] || {}).find(([, ids]) => ids.includes(p.id))?.[0] || '';
+  /** What the presses are stored under beside the spot, and what a sentence calls the street. */
+  const named = p => p.street_name || '', called = p => p.street_name || p.block.street(lang());
+  const streets = () => import('./nameless.js');
+  const say = (key, l, v = {}) => put(TEXT[key][l], l, v);
   const day = (iso, l) => (l === 'el' ? iso.split('-').reverse().join('/') : new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }));
   const lang = () => document.documentElement.lang;
 
   /** How often it was pressed for the street of p, as a sentence in language l, or '' while there are too few. */
   async function line(p, l = lang()) {
-    if (!p.street_name) return '';
+    if (!p.street_name && !p.block) return '';
     try {
-      const at = await spot(p), row = (await counts(p.settlement)).find(r => r[0] === p.street_name && r[1] === at);
+      const at = await spot(p), row = (await counts(p.settlement)).find(r => r[0] === named(p) && r[1] === at);
       return row ? say('cant-pass.line', l, { n: row[2], day: day(row[3], l) }) : '';
     } catch { return ''; }
   }
@@ -35,11 +39,19 @@ self.CantPass = (() => {
   const pressed = () => { try { return JSON.parse(localStorage.getItem('cannot_pass')) || []; } catch { return []; } };
   const keep = key => { try { localStorage.setItem('cannot_pass', JSON.stringify([...pressed(), key])); } catch { /* the server still counts a connection once a day */ } };
 
-  const id = (p, at) => [p.settlement, p.street_name, at].join('|'), sending = {};
+  const id = (p, at) => [p.settlement, named(p), at].join('|'), sending = {};
 
   async function show() {
     const p = street(), group = document.getElementById('street-act');
-    if (!p?.street_name || !group || document.getElementById('cant')) return;
+    if (!p || !group || document.getElementById('cant')) return;
+    if (!p.street_name) {
+      try {
+        const file = await streets(), first = !p.block; if (first && !(await file.locate(p, rows()))) return;
+        if (!group.isConnected || document.getElementById('cant')) return; // another card is open by now, or this one has its button
+        if (first) again(p); // the letter is for this street too, now that it can say where it is
+        file.tell(card, p, lang(), spell);
+      } catch { return; }
+    }
     const box = document.createElement('div'); box.id = 'cant';
     box.innerHTML = `<button id="cant-press">${T('cant-pass.button')}</button><p id="cant-msg" class="s" style="margin-top:6px" role="status">${T('cant-pass.lead', { n: LEAST })}</p>`;
     const [b, note] = box.children, asked = sent?.()?.[0] === p && sent()[1];
@@ -74,7 +86,7 @@ self.CantPass = (() => {
   }
   /** Hands a message with the link for neighbours to the visitor's own apps, or copies it. line says what became of it. then: what the link asks for, "ask" or "write". key: the text of the message. */
   async function invite(p, line, then, key) {
-    const url = `${Share.link(p, part())}&${then}`, text = say(key, lang(), { street: p.street_name, town: say(`area.${p.settlement}`, lang()) }); line.textContent = '';
+    const url = `${Share.link(p, part())}&${then}`, text = say(key, lang(), { street: called(p), town: say(`area.${p.settlement}`, lang()) }); line.textContent = '';
     if (navigator.share) { try { return await navigator.share({ text: `${text}\n${url}` }); } catch (e) { if (e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(`${text}\n${url}`); line.textContent = T('cant-pass.copied'); } catch {
       line.innerHTML = `<label>${T('sharing.copy_by_hand')} <input readonly></label>`; const field = line.querySelector('input'); field.value = url; field.select();
@@ -89,11 +101,11 @@ self.CantPass = (() => {
   /** Sends one press. Gives what the visitor is told, and with ok that it was counted. */
   async function send(p, at) {
     try {
-      const r = await fetch('api/cant-pass', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ town: p.settlement, street: p.street_name, spot: at }) });
+      const r = await fetch('api/cant-pass', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ town: p.settlement, street: named(p), spot: at }) });
       const a = await r.json();
       if (!r.ok) return { says: a.code === 'again' ? 'cant-pass.again' : a.code === 'minute' ? 'refused.minute' : 'cant-pass.failed' };
       keep(id(p, at));
-      const row = a.n && counts(p.settlement).catch(() => []).then(rows => { const old = rows.find(o => o[0] === p.street_name && o[1] === at); if (old) old[2] = a.n; else rows.push([p.street_name, at, a.n, a.since]); });
+      const row = a.n && counts(p.settlement).catch(() => []).then(rows => { const old = rows.find(o => o[0] === named(p) && o[1] === at); if (old) old[2] = a.n; else rows.push([named(p), at, a.n, a.since]); });
       return { ok: true, says: a.n ? 'cant-pass.thanks' : 'cant-pass.thanks_few', n: a.n, since: a.since, row };
     } catch { return { says: 'cant-pass.failed' }; }
   }
@@ -114,14 +126,18 @@ self.CantPass = (() => {
   async function paper(town, rows, { T, lang, spell, table }) {
     let all, names;
     try { [all, names] = await Promise.all([counts(town), shared(town)]); } catch { return ''; }
+    // the streets without a name are only asked for when one of them has presses. When they do not come, the report has the others
+    const nameless = new Map(), own = new Set(rows.map(p => p.id));
+    if (all.some(([name]) => !name)) try { const file = await streets(); for (const [name, at] of all) if (!name) { const b = await file.at(town, at); if (b?.ids.some(id => own.has(id))) nameless.set(at, b); } } catch { /* as said above */ }
     const ids = new Map(); for (const p of rows) if (p.street_name) (ids.get(p.street_name) || ids.set(p.street_name, new Set()).get(p.street_name)).add(p.id);
-    const here = all.filter(([name, at]) => ids.has(name) && (!at || names[name]?.[at]?.some(id => ids.get(name).has(id)))).sort((a, b) => b[2] - a[2]).slice(0, ROWS);
-    return here.length ? `<section id="paper-cant-pass"><h2>${T('cant-pass.paper')}</h2>${table([['', 'i'], [T('cant-pass.street')], [T('cant-pass.since')], [T('cant-pass.presses'), 'n']], here.map(([name, , n, since], i) => [i + 1, `<b>${spell(name)}</b>`, day(since, lang), n]))}<p class="s">${T('cant-pass.means')} ${T('cant-pass.few', { n: LEAST })}</p></section>` : '';
+    const here = all.filter(([name, at]) => (name ? ids.has(name) : nameless.has(at)) && (!name || (!at || names[name]?.[at]?.some(id => ids.get(name).has(id))))).sort((a, b) => b[2] - a[2]).slice(0, ROWS);
+    return here.length ? `<section id="paper-cant-pass"><h2>${T('cant-pass.paper')}</h2>${table([['', 'i'], [T('cant-pass.street')], [T('cant-pass.since')], [T('cant-pass.presses'), 'n']], here.map(([name, at, n, since], i) => [i + 1, `<b>${name ? spell(name) : nameless.get(at).title(lang, spell)}</b>`, day(since, lang), n]))}<p class="s">${T('cant-pass.means')} ${T('cant-pass.few', { n: LEAST })}</p></section>` : '';
   }
 
   return {
     line, said, paper, invite,
-    /** open() gives the stretch that is open, district() the open part of its town, and link() the stretch that a link led to and what the link asks for, see share.js. */
-    start(open, words, district, link) { if (street) return; street = open; T = words; part = district; sent = link; new MutationObserver(show).observe(card, { childList: true }); show(); },
+    /** open() gives the stretch that is open, district() the open part of its town, and link() the stretch that a link led to and what the link asks for, see share.js.
+        page: rows() gives the stretches of the open part, again(p) fills the fold-outs of the card once more, and spell(name) writes a name as HTML. */
+    start(open, words, district, link, page) { if (street) return; street = open; T = words; part = district; sent = link; ({ rows, again, spell } = page); new MutationObserver(show).observe(card, { childList: true }); show(); },
   };
 })();

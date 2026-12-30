@@ -1,8 +1,10 @@
 /* What a school, health service or bus stop is called, and the choices of a list of them. For /school, /hospital and /stop (school.js) and the choice on top of /schools, /health and /stops (place-pick.js).
    latin.js has to be there, for the names on the English page. */
+import { put } from './number.js';
 export const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-export const words = text => l => (key, v = {}) => text[key][l].replace(/<[^>]+>/g, '').replace(/\{(\w+)\}/g, (_, k) => v[k]);
-export const written = (l, s) => (l === 'el' ? s : latin(s));
+export const words = text => l => (key, v = {}) => put(text[key][l].replace(/<[^>]+>/g, ''), l, v);
+/** A name in the letters of language l. A street without a name comes as {en, el}, which say where it is (scripts/nameless.py). */
+export const written = (l, s) => (typeof s === 'object' ? s[l] : l === 'el' ? s : latin(s));
 export const beside = (W, l, s, name) => (s.by ? W('near_street', { school: name, street: written(l, s.by) }) : name);
 export const called = (W, l, s) => (s.name ? written(l, s.name) : beside(W, l, s, W('unnamed')));
 /** The name that no other one of the town has. */

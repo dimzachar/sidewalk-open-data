@@ -43,7 +43,7 @@ def places(out, texts, kind, town):
     # where the source gives the usable width, the note about whole sidewalks would be wrong
     limits = {l: [say('note.count', l), say('note.unknown', l), say('changed' if t['usable'] else 'note.clear', l), *([t['note'][l]] if t['note'] else []), *([texts['ask-town.drawn'][l]] if t['drawn'] else []), say('note.osm', l)] for l in LANGS}
     found = [{**{k: v for k, v in p.items() if k not in ('lines', 'ground')}, 'latin': p['name'] and latin(p['name']), 'streets': [[*r[:4], r[4].removesuffix('/here')] for r in p['streets']]} for p in sorted(t['places'], key=lambda p: -p['metres'][0])]
-    def finds(p): return [words(p[k] or '') for k in ('name', 'latin')] + [words(f"{p.get('by') or ''} {(p.get('stop') or [''])[0] or ''}")]
+    def finds(p): return [words(p[k] or '') for k in ('name', 'latin')] + [words(f"{p.get('by') or ''} {build_school.in_greek((p.get('stop') or [''])[0]) or ''}")]
     return {'page': kind.name, 'near': build_school.NEAR, 'limit': t['limit'], 'name': t['name'], 'say': {l: say('say', l) for l in LANGS}, 'says_none': t['usable'] or not t['note'], 'limits': limits,
             'credit': {l: say('osm', l) for l in LANGS}, 'sources': t['sources'], 'widths': t['widths'], 'finds': [finds(p) for p in found]}, found
 

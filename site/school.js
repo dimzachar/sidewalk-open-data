@@ -9,13 +9,14 @@
    tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
 import { beside as near_, called as called_, esc, named, placeChoices, townChoices, words as said, written } from './place-names.js';
 import { chosen } from './choice.js';
+import { figure } from './number.js';
 const told = document.getElementById('known'), { page: own, whole: list, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const WORDS = 428, TRIES = [[8, 0], [8, 0.5], [8, 1], [8, 2], [6, 2], [6, 3], [5, 3], [4, 3], [6, 4], [5, 4], [4, 4], [3, 4], [6, 5], [5, 5], [4, 5], [3, 5], [2, 4], [2, 5]], ROWS = 5, MOST = 3, SAME = 60; // about how many words the letter may have, how many streets it names and how short it is about them (compose), the first that fits, streets on the picture, how many streets or kinds of obstacle are named for one more fact, and metres: a school further than this from where the link points is another one
 const page = document.documentElement, lang = () => page.lang;
 /** Texts in a language of their own, because the letter is Greek on the English page too. */
 const words = said(text);
-const number = (l, v) => (l === 'el' ? String(v).replace('.', ',') : String(v));
+const number = (l, v) => figure(v, l);
 const files = {};
 const load = town => (files[town] ||= fetch(`/${own}/${town}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete files[town]; throw e; }));
 
@@ -66,7 +67,7 @@ function poor(l, t, s, streets) {
 /** The same where the source marks exact places: what lies near the school on each of these streets, and how far from it. */
 function spotted(l, t, s, streets) {
   const W = words(l), at = W('place'), on = (s.spots || []).filter(([i]) => i < streets.length); if (!on.length) return [];
-  const kind = ([k, n]) => (n === 1 && t.spots.kinds[`${k}.one`] || t.spots.kinds[k])[l].replace('{n}', n);
+  const kind = ([k, n]) => (n === 1 && t.spots.kinds[`${k}.one`] || t.spots.kinds[k])[l].replace('{n}', figure(n, l));
   return [
     W('spots', { year: t.spots.year, source: t.spots.source[l], near, at }),
     ...on.map(([i, a, b, kinds]) => `- ${streets[i][0] ? written(l, streets[i][0]) : W('street')} (${a === b ? W('spots_at', { a }) : W('spots_from', { a, b })}): ${kinds.map(kind).join(', ')}`), '',
@@ -103,7 +104,7 @@ function movable(l, s, t, short) {
   for (const [, m, kinds] of on) for (const k of kinds) n.set(k, (n.get(k) || 0) + m);
   const kinds = said([...n.keys()].sort((a, b) => n.get(b) - n.get(a))), sum = on.reduce((m, r) => m + r[1], 0);
   // in a longer letter the request itself says where, and only the metres follow
-  if (short) return { ask: W('ask_loose_at', { kinds, at: `${on.length > 1 ? `${W('loose_top')} ` : ''}${on[0][0] ? `${W('on')} ${street(on[0])}` : W('on_nameless')}` }), lines: [W('loose_short', { n: sum, near }), ''] };
+  if (short) return { ask: W('ask_loose_at', { kinds, at: `${on.length > 1 ? `${W('loose_top')} ` : ''}${typeof on[0][0] === 'string' ? `${W('on')} ${street(on[0])}` : W('on_nameless')}` }), lines: [W('loose_short', { n: sum, near }), ''] };
   return { ask: W('ask_loose', { kinds }), lines: [`${W('loose', { near, n: sum })}${on.length > MOST ? `, ${W('loose_top')}` : ''}:`, ...on.slice(0, MOST).map(r => `- ${street(r)} (${W('m', { n: r[1] })}): ${said(r[2])}`), ''] };
 }
 /** The vehicles that the source counted on the sidewalks near the school, on any street: in one sentence with the streets that had the most. */
@@ -176,7 +177,8 @@ function draw(l, t, s) {
   for (const [name, m, , i] of s.streets.slice(0, ROWS)) {
     c.font = D.font(800, 32); const metres = W('m', { n: m }), long = c.measureText(metres).width, left = width - long - 24, cut = left * 0.56;
     c.fillStyle = C.w0; c.fillText(metres, WIDE - SIDE - long, y + 32);
-    D.write(c, name ? written(l, name) : W('street'), SIDE, y, { weight: 800, from: 32, to: 20, width: cut, color: C.ink, gap: 1.2 });
+    // the point of a street without a name is for the letter: here it would make the words too small to read
+    D.write(c, name ? written(l, name).replace(/ \([\d., ]+\)$/, '') : W('street'), SIDE, y, { weight: 800, from: 32, to: 20, width: cut, color: C.ink, gap: 1.2 });
     D.write(c, t.widths[i][l], SIDE + cut + 14, y + 4, { from: 26, to: 16, width: left - cut - 14, color: C.ink, gap: 1.2 }); y += 46;
   }
   const small = { from: 21, to: 16, width, most: 4, color: C.ink, gap: 1.24, up: true };

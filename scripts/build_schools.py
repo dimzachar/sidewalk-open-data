@@ -10,8 +10,8 @@ build_health.py makes the page of the health services with the same rules.
 """
 import functools, html, json, os
 from shapely.ops import nearest_points
-import build_report, build_school, build_stops as B, build_to_school, near_ramps, town_files
-from latin import latin
+import build_report, build_school, build_stops as B, build_to_school, nameless, near_ramps, town_files
+from latin import greek, latin
 from page_folds import fold, folds, tabs
 
 REACH, BESIDE, TIE, ALONG = 25, 15, 5, 15
@@ -35,7 +35,7 @@ def town_schools(stretches, places, kind='school'):
         count[state] += 1
         if state != 'listed': continue
         rows = {}      # several stretches of one street with the same widths are one row
-        for s, _, sides in judged: rows.setdefault((s['street_name'], tuple(sorted(str((w['min_m'], w['max_m'])) for _, _, w in sides))), (s, sides))
+        for s, _, sides in judged: rows.setdefault((nameless.key(s), tuple(sorted(str((w['min_m'], w['max_m'])) for _, _, w in sides))), (s, sides))
         listed.append({'name': school['name'], 'xy': school['xy'], 'streets': list(rows.values()), 'missing': any(v == 'none' for _, sides in rows.values() for _, v, _ in sides)})
     listed.sort(key=lambda x: (not x['missing'], x['name'] or '~', x['xy']))
     return {'limit': limit, 'count': count, 'listed': listed}
@@ -99,10 +99,10 @@ def content(texts, lang, towns, closed, day, read_on, page='schools', related=re
         about = (f'<p>{esc(T("town", n=len(t["listed"]), all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}{coarse}{f" {esc(t["why"][lang])}" if t["why"] else ""}{said(t)}</p>'
                  f'<p class="s">{esc(S("source", year=year))} {source}</p><p><a href="./#{n}">{esc(texts["fold.map"][lang])}</a></p>')
         for x in t['listed']:
-            streets = ''.join(f'<p class="s"><a href="{esc(B.address(n, t, s))}">{esc(s["street_name"] or S("street"))}</a> {esc(both(sides))}</p>' for s, sides in x['streets'])
+            streets = ''.join(f'<p class="s"><a href="{esc(B.address(n, t, s))}"{greek(s["street_name"] or "", lang)}>{esc(nameless.shown(s, lang) or S("street"))}</a> {esc(both(sides))}</p>' for s, sides in x['streets'])
             walk = f'<p class="s"><a href="{esc(walk_to(n, t, x))}">{esc(T("walk_here"))}</a></p>' if n in walks else ''
             ask = f'<p class="s"><a href="{esc(ask_for(page, n, x))}">{esc(T("ask"))}</a></p>'
-            rows.append(f'<li data-missing="{int(x["missing"])}"><b>{esc(x["name"] or T("unnamed"))}</b>{streets}{ask}{walk}</li>')
+            rows.append(f'<li data-missing="{int(x["missing"])}"><b{greek(x["name"] or "", lang)}>{esc(x["name"] or T("unnamed"))}</b>{streets}{ask}{walk}</li>')
         lists.append(fold(esc(t['name'][lang]), f'<ul class="rows">{"".join(rows)}</ul>{about}', figure=len(rows), of=f'id="{page}-{n}-{lang}" data-town="{n}"'))
     out.append(folds(*lists)); more = []
     if walks:

@@ -14,6 +14,7 @@ import html, json, re
 import build_grades, own_finding, page_folds, town_files
 from address import SITE
 from page_folds import fold, folds, tabs
+from figures import figure, put
 
 LIMITS, LEAST, HALF, MARGIN = (1.5, 1.0), 10, .5, 5
 AREAS = ('whole', 'centre')
@@ -107,9 +108,9 @@ def no_grade(texts, towns, reasons, n, lang):
 
 def content(texts, towns, lists, reasons, given, lang, day, worst):
     esc = html.escape
-    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'compare.{key}'][lang])
+    def T(key, **v): return put(texts[f'compare.{key}'][lang], lang, v)
     G = lambda key, **v: build_grades.words(texts, lang, key, **v)
-    num = lambda v, d=0: f'{v:.{d}f}'.replace('.', ',' if lang == 'el' else '.')
+    num = lambda v, d=0: figure(v, lang, d)
     name = lambda n: towns[n]['name'][lang]
     link = lambda n: f'<a href="./#{n}">{esc(name(n))}</a>'
     today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
@@ -139,7 +140,7 @@ def content(texts, towns, lists, reasons, given, lang, day, worst):
                        f'<p>{esc(shares)}</p><div class="mine"></div>{note}{card}<p class="s">{esc(t["coverage"][lang])} {esc(T("read", read=num(m["read"] / 1000, 1), all=num(m["all"] / 1000, 1), share=round(100 * m["read"] / m["all"]), year=t["year"] if (t["year"] or "").isdigit() else T("undated")))} {source}</p><p><a href="./#{r["town"]}">{esc(texts["fold.map"][lang])}</a></p></div></details></li>')
         out.append('</ol>')
         if len({r['place'] for r in l['towns']}) < len(l['towns']): out.append(f'<p class="s">{esc(T("shared", n=MARGIN))}</p>')
-        quote = T('quote.' + l['area'], limit=limit, towns=', '.join(f"{name(r['town'])} {round(r['share'])}%" for r in l['towns']))
+        quote = T('quote.' + l['area'], limit=limit, towns=', '.join(f"{name(r['town'])} {round(r['share'])}% ({towns[r['town']]['year'] if (towns[r['town']]['year'] or '').isdigit() else T('undated')})" for r in l['towns']))
         out.append(fold(esc(texts['fold.quote'][lang]), f'<blockquote><p>{esc(quote)}</p><p class="s">{esc(T("credit", day=today))} {SITE}/compare</p></blockquote><button class="copy" data-done="{esc(T("copied"))}" data-failed="{esc(T("failed"))}">{esc(T("copy"))}</button>', 3, of='data-quote') + '</section>')
     read = second + '<ul>' + ''.join(f'<li>{esc(T("note." + k, n=MARGIN))}</li>' for k in ('share', 'unknown', 'clear', 'method', 'margin')) + ''.join(f'<li>{esc(G("note." + k))}</li>' for k in ('what', 'who', 'near')) + '</ul>'
     left = f'<p>{esc(T("out_lead"))}</p><div class="mine"></div><dl>'

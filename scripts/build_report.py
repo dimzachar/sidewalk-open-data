@@ -3,11 +3,11 @@
 The figures and the lists are those of the pages /schools and /health: build_schools.py and build_health.py work them out once and hand them to save().
 A town whose terms keep its widths from being joined with OpenStreetMap in one file is on neither page, and its file says so: {"closed": true}.
 
-{"about": {en, el}, "rows": [{"name", "part", "streets": [[name of the street, {en, el} with the widths of its two sides]]}]}
+{"about": {en, el}, "rows": [{"name", "part", "streets": [[name of the street, or {en, el} saying where one without a name is, {en, el} with the widths of its two sides]]}]}
 part is the district of the place, for Athens. A town where none could be judged has an empty file, {}.
 """
 import json
-import build_stops as B
+import build_stops as B, nameless
 
 LANGS = ('en', 'el')
 
@@ -22,4 +22,4 @@ def _about(page, texts, t):
     count = t['count']; says = {l: B.words(texts, page, l) for l in LANGS}
     return {'about': {l: T('town', n=len(t['listed']), all=count['listed'] + count['fine'], unknown=count['unknown'], limit=num(t['limit'])) for l, (T, num, *_) in says.items()},
             'rows': [{'name': x['name'], **({'part': t['part'][x['streets'][0][0]['id']]} if 'part' in t else {}),
-                      'streets': [[s['street_name'], {l: both(sides) for l, (*_, both) in says.items()}] for s, sides in x['streets']]} for x in t['listed']]}
+                      'streets': [[nameless.called(s), {l: both(sides) for l, (*_, both) in says.items()}] for s, sides in x['streets']]} for x in t['listed']]}

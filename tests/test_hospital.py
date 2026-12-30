@@ -6,6 +6,7 @@ from PIL import Image
 import build_health, build_hospital as H, build_school as B, town_files
 from test_map import ready
 from test_stops import at, street
+from figures import figure
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
@@ -33,7 +34,7 @@ def test_the_link_of_every_place_shows_its_own_name_and_picture():
         there = {'-'.join(map(str, x['at'])): x for x in t['places'] if x['streets']}; assert {f.stem for f in (SITE / 'hospital' / town).glob('*.html')} == set(there) | {'-'.join(map(str, p)) for x in there.values() for p in x.get('was', [])}
         for path, x in there.items():
             page = html.unescape((SITE / f'hospital/{town}/{path}.html').read_text(encoding='utf8')); picture = SITE / f'pictures/hospital/{town}/{path}.png'
-            assert (x['name'] or TEXT['health.unnamed']['el']) in page and f"{x['metres'][0]} μ. {WORDS['say']['el'].split(' {')[0]}"[:20] in page and f"location.replace('/hospital#{town}/{path.replace('-', ',')}')" in page, (town, path)
+            assert (x['name'] or TEXT['health.unnamed']['el']) in page and f"{figure(x['metres'][0], 'el')} μ. {WORDS['say']['el'].split(' {')[0]}"[:20] in page and f"location.replace('/hospital#{town}/{path.replace('-', ',')}')" in page, (town, path)
             assert f'/pictures/hospital/{town}/{path}.png?v=' in page and 'σχολείο' not in page and not re.search(r'\{\w+\}|None|nan', page) and picture.stat().st_size < 200_000 and Image.open(picture).size == (1200, 630), (town, path)
 
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
@@ -41,8 +42,8 @@ def test_the_link_of_every_place_shows_its_own_name_and_picture():
 def test_a_place_has_its_picture_and_a_letter_that_never_speaks_of_a_school(visit, locale, town, name):
     lang = locale[:2]; t = KNOWN[town]; x = next(s for s in t['places'] if s['name'] == name and s['streets']); lat, lon = x['at']; own = f'hospital/{town}/{lat}-{lon}'
     page = visit(390, 844, town='', locale=locale); page.goto(page.site + own); page.locator('.pic img').wait_for(); main = page.locator('main:visible'); letter = page.input_value('#body')
-    assert page.url == page.site + own and main.locator('.big').inner_text().startswith(str(x['metres'][0])) and f" {x['metres'][0]} μ." in letter and (name or WORDS['name_here']['el']) in letter and own in letter
-    for street_name, m, _, w, *_ in x['streets'][:3]: assert f"- {street_name or 'Δρόμοι χωρίς όνομα'} ({m} μ.): {t['widths'][w]['el']}" in letter
+    assert page.url == page.site + own and main.locator('.big').inner_text().startswith(figure(x['metres'][0], locale[:2])) and f" {figure(x['metres'][0], 'el')} μ." in letter and (name or WORDS['name_here']['el']) in letter and own in letter
+    for street_name, m, _, w, *_ in x['streets'][:3]: assert f"- {street_name['el'] if isinstance(street_name, dict) else street_name} ({figure(m, 'el')} μ.): {t['widths'][w]['el']}" in letter
     for summary in main.locator('summary').all(): summary.click()
     said = main.inner_text() + letter + page.title() + page.locator('.pic img').get_attribute('alt'); assert not re.search(r'school|parent|child|σχολε|γονε|παιδι[άώ]|\{|undefined|accessible|προσβάσιμ', said.replace(str(name), '')), said
     page.set_viewport_size({'width': 320, 'height': 640}); assert page.evaluate('document.documentElement.scrollWidth') <= 320

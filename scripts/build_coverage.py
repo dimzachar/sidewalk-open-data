@@ -15,6 +15,7 @@ import html, json, os, re, unicodedata
 import page_folds, town_files
 from address import SITE
 from page_folds import fold, folds
+from figures import put
 
 HAVE = ('sidewalk', 'road', 'street', 'planned')      # a municipality stands under the first that it has
 REASONS = {'found': ('ready', 'planned only', 'to open'), 'picture': ('picture',), 'terms': ('official data found, reuse not allowed',),
@@ -91,7 +92,7 @@ def missing(texts, places):
 
 def content(texts, places, towns, lang, day):
     esc = html.escape
-    def T(key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), texts[f'coverage.{key}'][lang])
+    def T(key, **v): return put(texts[f'coverage.{key}'][lang], lang, v)
     def find(m): return esc(' '.join([*m['name'].values(), m['also'], *(v for n in m['towns'] for v in towns[n]['name'].values())]))      # a visitor may type any of its names
     link = lambda n: f'<a href="./#{n}">{esc(towns[n]["name"][lang])}</a>'
     today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day

@@ -229,9 +229,9 @@ export interface Spot {
 	/** The municipality next door in which it stands. */
 	next?: Text;
 	by?: string;
-	stop?: [street: string | null, widths: number];
+	stop?: [street: string | Text | null, widths: number];
 	metres: [bad: number, without: number, fine: number, unknown: number];
-	streets: Array<[name: string | null, metres: number, without: number, widths: number, at: string]>;
+	streets: Array<[name: string | Text | null, metres: number, without: number, widths: number, at: string]>;
 	sources: Array<number>;
 }
 export interface Spots {

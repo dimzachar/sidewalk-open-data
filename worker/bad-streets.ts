@@ -42,7 +42,7 @@ const nameOf = ({ name, latin, by, stop }: Spot) => ({
 	name: name ?? "without a name on the map",
 	...(latin && latin !== name ? { name_in_latin_letters: latin } : null),
 	...(by ? { nearest_street: by } : null),
-	...(stop?.[0] ? { on_street: stop[0] } : null),
+	...(typeof stop?.[0] === "string" ? { on_street: stop[0] } : null),
 });
 
 /** One line of a list to choose from. */
@@ -87,7 +87,7 @@ export function shown(spots: Spots, spot: Spot, { site, town, lang }: { site: st
 		},
 		narrow_means_up_to_m: spots.limit,
 		streets: spot.streets.map(([name, metres, without, widths, at]) => ({
-			street_name: name ?? "without a name",
+			...(typeof name === "string" ? { street_name: name } : { street_name: "without a name", ...(name ? { where: name[lang] } : null) }),
 			metres_without_a_good_side: metres,
 			...missing(without),
 			widths_there: spots.widths[widths][lang],

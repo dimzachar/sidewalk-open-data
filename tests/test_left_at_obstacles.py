@@ -7,6 +7,7 @@ from test_ask_town import WORDS
 from test_letters_as_read import asked_first
 from test_map import ready
 from test_report import report, section, text
+from figures import put
 
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
@@ -43,7 +44,7 @@ def test_every_letter_of_piraeus_says_what_the_plan_measured(letters):
     for name, both in letters.items():
         found = STREETS.get(name, {}); little = {k: v for k, v in found.items() if v[0] < NEED}; free = lambda k, least: least >= NEED and (name, *k) not in ENDS; room = any(free(k, v[1]) for k, v in little.items())
         for l, said in both.items():
-            T = lambda key, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[f'ask-town.{key}'][l]); num = lambda v: f'{v:g}'.replace('.', ',' if l == 'el' else '.')
+            T = lambda key, **v: put(TEXT[f'ask-town.{key}'][l], l, v); num = lambda v: f'{v:g}'.replace('.', ',' if l == 'el' else '.')
             assert len(said.split()) <= WORDS and not re.search(r'undefined|NaN|null|[{}<>]', said), (name, len(said.split()))
             assert (T('ask_clear') in said) == room, name
             if not little: assert T('left', all=len(found)) not in said; continue

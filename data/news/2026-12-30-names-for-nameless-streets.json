@@ -1,0 +1,6 @@
+{
+ "kind": "feature",
+ "towns": ["eleousa", "agrinio", "kalamata", "heraklion", "maroussi", "keratsini-drapetsona", "messolonghi"],
+ "en": "More streets have a name now, so you can search for them, send them to others and press “I can’t pass here” there. The names come from the municipalities’ own maps, where OpenStreetMap had none. In Eleousa 81% of the street length had no name, and now 11%.",
+ "el": "Περισσότεροι δρόμοι έχουν πλέον όνομα, οπότε μπορείτε να τους αναζητήσετε, να τους στείλετε σε άλλους και να πατήσετε εκεί «Δεν μπορώ να περάσω εδώ». Τα ονόματα προέρχονται από χάρτες των ίδιων των δήμων, όπου το OpenStreetMap δεν είχε. Στην Ελεούσα το 81% του μήκους των δρόμων δεν είχε όνομα, τώρα το 11%."
+}

@@ -89,6 +89,12 @@ def test_what_the_server_can_tell_about_a_street_or_a_route_is_what_the_page_say
     link = page.input_value('#share-link'); assert '?street=' in link      # in the query, which a server receives, and not after a #
     assert '?route=' in read('site/route.js') and 'has that street, or the points of that route, in its address' in says('privacy.leave.text')
 
+def test_the_page_says_which_presses_are_kept_with_a_point():
+    kept = [json.loads(f.read_text(encoding='utf8')) for f in (SITE / 'cant-pass/names').glob('*.json')]
+    assert any(spots for t in kept for name, spots in t.items() if name) and any(t.get('') for t in kept)      # a name that several streets have, and no name
+    for l, words in (('en', ('its town and its name', 'several streets in the town have that name', 'or the street has none', 'a point near the middle')), ('el', ('την πόλη και το όνομά του', 'το ίδιο όνομα πολλοί δρόμοι', 'δεν έχει όνομα', 'ένα σημείο κοντά στη μέση'))):
+        assert all(w in says('privacy.press.text', l) for w in words), l
+
 def test_no_page_loads_a_file_from_another_server():
     for f in [*SITE.glob('*.html'), *SITE.glob('*.js'), *(SITE / 'vendor').rglob('*.css'), SITE / 'streets/en/athens.html']:
         text = f.read_text(encoding='utf8')

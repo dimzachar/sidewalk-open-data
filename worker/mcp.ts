@@ -43,7 +43,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - accessibility_plan, in list_towns, is how far the municipality's accessibility plan (Σχέδιο Αστικής Προσβασιμότητας) is by one source, with its address and the day it was seen. Say when that source is a news report. The plan may be further on since. nothing_found and unconfirmed are about the search: never say that a municipality has no plan, that a plan was not approved, or that it is late. approved does not mean that works were built.
 - This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
-- Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so.
+- Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so. "covers" there says which streets the town's widths are of. A total or a share from an answer is only of those, never of the whole town: say so with the figure.
 - Street names are in Greek.`;
 
 const point = {
@@ -78,13 +78,13 @@ const conditions = (key: string, town: Town) => ({
 	changes_allowed: town.changes_allowed,
 	terms: town.terms.en,
 	terms_url: town.terms_url,
+	covers: town.coverage.en,
 	...(town.commercial_use === "no" ? { important: `${town.name.en}: non-commercial use only, and the source must be named.` } : null),
 });
 
 /** All that list_towns says of one town. */
 const detailed = (key: string, town: Town) => ({
 	...conditions(key, town),
-	covers: town.coverage.en,
 	bounds: town.bounds,
 	stretches: town.stretches,
 	length_km: town.length_km,
@@ -101,7 +101,7 @@ const MARKS =
 	"in_the_way lists what hinders a wheelchair or a person walking. No width left there is recorded. " +
 	'extent "side": at one point or more of that side of the block, and nobody recorded where. "none" means that every kind was looked for and none was marked. ' +
 	'extent "place" or "length": places has [kind, metre] or [kind, from, to], in metres along the line of the stretch from its first point, which line_starts gives where the line itself is not shown. ' +
-	"guide_path is the special tiles for blind people along the whole side, a part of it, or none; the word present (Orestiada) means that they are there, and the source does not say along how much. ramps (Orestiada) is what the survey says of the ramps of a whole sidewalk: none, not_to_standard, present (standard not stated) or to_standard, without where they are. condition is the source's own rating, in its own words, so do not compare towns. Sides called narrower and wider are the two sidewalks of a street whose source does not say which is on which side. A date of null means that the source gives none. " +
+	"guide_path is the special tiles for blind people along the whole side, a part of it, or none; the word present (Orestiada) means that they are there, and the source does not say along how much. ramps (Orestiada) is what the survey says of the ramps of a whole sidewalk: none, not_to_standard, present (standard not stated) or to_standard, without where they are. Every stretch along that sidewalk repeats the words of Orestiada, so count metres, not stretches as sidewalks. condition is the source's own rating, in its own words, so do not compare towns. Sides called narrower and wider are the two sidewalks of a street whose source does not say which is on which side. A date of null means that the source gives none. " +
 	"parked_on_sidewalk is how many vehicles stood illegally on the sidewalk of a whole side of a block when the source counted them, not how many stand there now. Every stretch along that side repeats the count with the same count_id: never add it up twice. counted_here has the sum for the stretches shown, each count once.";
 
 /** The vehicles on the sidewalks of these stretches, each count once. */
@@ -280,10 +280,13 @@ async function named(town: string, streets: Ranking["streets"]) {
 
 /** What to say of a town that a list leaves out. */
 function without({ widths }: Town) {
+	const plans = widths.some(({ state }) => state === "planned");
 	const today_has = widths.some(({ part, state, kind }) => part === "sidewalk" && state === "existing" && kind !== "estimated");
 	return today_has
 		? { instead: "narrowest_streets and streets_in_area have the sidewalk widths that are recorded for this town." }
-		: { important: "No source here records the sidewalks of this town as they are today. Planned widths do not say what is there." };
+		: {
+				important: `No source here records the sidewalks of this town as they are today.${plans ? " Planned widths do not say what is there." : ""}`,
+			};
 }
 
 function buildServer(): McpServer {
@@ -458,7 +461,7 @@ function buildServer(): McpServer {
 		{
 			title: "A street by name",
 			description:
-				"Widths along one street, by its Greek name, in Athens and Chania what is in the way on its sidewalks, in Athens and Irakleio (Attica) their condition, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
+				"Widths along one street, by its Greek name, in Athens and Chania what is in the way on its sidewalks, in Athens, Irakleio (Attica) and Orestiada their condition, in Athens and Orestiada the guide path for blind people, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
 			inputSchema: z.object({
 				town: townName,
 				name: z.string().min(2).max(80).describe("Name in Greek, for example Αβέρωφ"),

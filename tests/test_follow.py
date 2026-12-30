@@ -8,10 +8,11 @@ from test_access import check
 from test_map import english, ready
 from test_offline import host, keep, phone      # noqa: F401, fixtures
 from walker import NEXT, PHONE, beside, steps, walk
+from figures import put
 
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
-says = lambda key, lang='en', **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[f'follow.{key}'][lang]).replace('..', '.')
+says = lambda key, lang='en', **v: put(TEXT[f'follow.{key}'][lang], lang, v).replace('..', '.')
 starts = lambda key, lang='en': TEXT[f'follow.{key}'][lang].split('{')[0]
 PLAN = """([legs, crossed, o]) => { const c = ([x, y]) => [23.7 + x / (111320 * Math.cos(38 * Math.PI / 180)), 38 + y / 110950], scale = Walk.network([{ id: 1, xy: [c([0, 0]), c([1, 0])] }]).scale; let n = 0;
   const route = { crossed, legs: legs.map(l => ({ side: 0, back: false, kind: 'x', ...l, xy: l.xy.map(c), m: l.xy.slice(1).reduce((s, b, i) => s + Math.hypot(b[0] - l.xy[i][0], b[1] - l.xy[i][1]), 0), p: { id: n++, street_name: l.name, ...l.p } })) };

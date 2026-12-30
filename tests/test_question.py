@@ -9,6 +9,7 @@ from address import SITE as ADDRESS
 from test_cant_pass import built, numbers
 from test_map import english, ready
 from test_report import flat, report, section
+from figures import figure
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
@@ -46,7 +47,7 @@ def test_the_question_has_one_line_about_the_accessibility_plan_in_place_of_the_
         assert PLANS[town]['url'] in sources and sources.count(PLANS[town]['url']) == 1 and all(TEXT[f'question.text.{k}'][lang] not in ask for k in ('unread', 'left_rest')) and len(ask.split('\n')) <= 6
 
 FIGURE = {'thessaloniki': 'headline', 'kalamaria': 'headline', 'stavroupoli': 'headline', 'chalandri': 'none'}      # the figure of the whole town that opens the question
-def km(m, lang): return f'{m / 1000:.1f}'.replace('.', ',' if lang == 'el' else '.')
+def km(m, lang): return figure(m / 1000, lang, 1)
 
 def opening(town, lang):
     """The lines about the sidewalks, counted here from the town's own file."""
@@ -73,7 +74,7 @@ def test_a_town_without_widths_is_asked_about_measuring_and_nothing_is_claimed(t
     plan = PLANS.get(town); held = (plan or {}).get('recorded'); works = (ROOT / f'data/proposed/{town}.json').exists()      # what the plan's public maps propose: tests/test_proposed.py
     for lang, parts in read(f'{town}-question.json').items():
         T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign')
-        known = [x for x in known.split('\n') if not (works and x.startswith(T('measure.proposed').split('{')[0]))]; assert known == [T('measure.none').replace('{url}', ADDRESS), T('measure.law'), *([plan[lang]] if plan else []), *([held[lang]] if held else [])]
+        known = [x for x in known.split('\n') if not (works and x.startswith(T('measure.proposed').split('{')[0]))]; assert known == [T('measure.law'), *([plan[lang]] if plan else []), *([held[lang]] if held else []), T('measure.none').replace('{url}', ADDRESS)]      # the law first: what a map lacks is no reason for a municipality to answer
         second = 'measure.works_proposed' if works else 'measure.plan' if not plan else asked(plan, plan.get('online'))      # nobody asks whether there is a plan that is known, nor whether an approved one was approved
         assert ask.split('\n') == [T('ask'), f"1. {T('measure.recorded' if held else 'measure.data')}", f'2. {T(second)}', f"3. {T('measure.next')}"]
         assert '5553/2021' in sources and (not plan or plan['url'] in sources and sources.endswith((held or plan)['url'])); whole = '\n'.join([subject, *known, ask, sign]); assert not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|\d+ ?%|[\d.,]+ (m|μ)\b', whole)
@@ -102,7 +103,7 @@ def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_an
     own, about = FINDINGS[town], json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['finding_about']; year, month = about['published'].split('-')
     for lang, parts in read(f'{town}-question.json').items():
         subject, found, ask, source, sign = parts; T = lambda key: TEXT[f'question.text.{key}'][lang]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and source.split('\n')[0].endswith(own['url'])
-        first, *dated = found.split('\n'); assert first == own[lang] and year in found and (len(dated) == 1 and dated[0].endswith(f' {year}.') if about['published_from'] == 'file' else not dated)
+        first, *dated = found.split('\n'); hall = own.get('town_hall', {}).get(lang); dated = dated[:-1] if hall and dated[-1] == hall else dated; assert first == own[lang] and year in found and (len(dated) == 1 and dated[0].endswith(f' {year}.') if about['published_from'] == 'file' else not dated)
         own_ask = f'question.text.finding.plan.{town}'; plan = TEXT[own_ask][lang] if own_ask in TEXT else T('finding.plan'); assert ask.split('\n') == [T('ask'), f"1. {T('finding.since')}", f'2. {plan}', f"3. {TEXT.get(f'question.text.finding.others.{town}', TEXT['question.text.finding.others'])[lang]}", *([f'4. {line(town, lang)}'] if town in PLANS else [])]
         assert all(w in plan for w in {'en': ('by when', 'with what money'), 'el': ('έως πότε', 'με ποια χρήματα')}[lang]) and not re.search(r'\{\w+\}|None|\.\.|€|\beuro|ευρώ|/worst/', '\n'.join(parts))
         assert not own.get('why') or own['why'][lang] not in found      # it speaks of the share of the map, which is not here
@@ -127,18 +128,18 @@ def test_a_plan_that_finds_obstacles_is_asked_about_them_and_not_about_narrow_si
 def test_it_says_what_the_picture_and_the_list_say(town):
     page = (SITE / f'worst/{town}.html').read_text(encoding='utf8'); told = read(f'pictures/{town}.json')
     for lang, text in read(f'{town}-question.json').items():
-        text = '\n\n'.join(text); main = re.search(rf'<main lang="{lang}".*?</main>', page, re.S)[0]; rows = re.findall(r'<h2>([^<]*)</h2><b>(\d+) (.*?)</b>', main)[:5]
+        text = '\n\n'.join(text); main = re.search(rf'<main lang="{lang}".*?</main>', page, re.S)[0]; rows = re.findall(r'<h2>([^<]*)</h2><b>([\d.]+) (.*?)</b>', main)[:5]
         assert text.split('\n')[2] == told[lang]['say'].rstrip('.') + '.' and told[lang]['note'] in text and f'{ADDRESS}/worst/{town}' in text
-        assert re.findall(r'^\d\. (.*): (\d+) (.*)$', text, re.M) == rows and len(rows) == 5
+        assert re.findall(r'^\d\. (.*): ([\d.]+) (.*)$', text, re.M) == rows and len(rows) == 5
         assert not re.search(r'\{\w+\}|None|\.\.', text) and not re.search(r'€|\beuro|\bευρώ|planned width|προβλεπόμεν', text.replace('https://data.europa.eu/', ''))      # the address of a source is no sum of money
 
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
 def test_a_visitor_copies_it_from_the_fold_of_the_report(visit, locale):
-    page = opened(visit, 390, 844, locale=locale, town='athens-2'); box = page.locator('#sum-ask'); area = box.locator('textarea'); area.wait_for(); want = {k: '\n\n'.join(v) for k, v in read('athens-question.json').items()}
+    page = opened(visit, 390, 844, locale=locale, town='rafina'); box = page.locator('#sum-ask'); area = box.locator('textarea'); area.wait_for(); want = {k: '\n\n'.join(v) for k, v in read('rafina-question.json').items()}
     assert area.input_value() == want['el'] and area.get_attribute('lang') == 'el' and box.locator('details').count() == (locale == 'en-GB')
     assert box.locator('a').get_attribute('href').endswith('/arthro-150') and '5314/2026' in box.locator('a').text_content()
     if locale == 'en-GB': box.locator('summary').click(); assert box.locator('details p').text_content() == want['en']
-    else: assert english(page) <= {'Walkable', 'Athens'}      # the name of the source
+    else: assert english(page) <= {'CC', 'BY', 'VMC'}      # the licence and the name of the source
     page.evaluate("() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.kept = t; } }, configurable: true }); }")
     area.fill(want['el'] + '!'); box.locator('button').click(); page.wait_for_function('window.kept'); assert page.evaluate('window.kept') == want['el'] + '!' and box.locator('[role=status]').text_content()
     page.evaluate("() => { navigator.clipboard.writeText = async () => { throw Error('no'); }; }"); box.locator('button').click(); page.wait_for_function("getSelection().toString().length > 100 || document.activeElement.tagName === 'TEXTAREA'")
@@ -149,9 +150,9 @@ def test_it_follows_the_town_and_the_language(visit):
     choose(page, 'chalandri'); page.wait_for_function("document.getElementById('town').dataset.town === 'chalandri'"); page.wait_for_load_state('networkidle')
     page.wait_for_function("t => document.querySelector('#sum-ask textarea')?.value.startsWith(t)", arg=read('chalandri-question.json')['el'][0]); assert not page.problems
 
-@pytest.mark.parametrize('town, locale', [('athens-1', 'el-GR'), ('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('elliniko-argyroupoli', 'el-GR'), ('piraeus', 'el-GR'), ('piraeus', 'en-GB'), ('heraklion', 'en-GB'), ('corfu', 'el-GR'), ('volos', 'el-GR'), ('chalandri', 'en-GB')])
+@pytest.mark.parametrize('town, locale', [('rafina', 'en-GB'), ('lamia', 'el-GR'), ('kos', 'en-GB'), ('mykonos', 'el-GR'), ('elliniko-argyroupoli', 'el-GR'), ('piraeus', 'el-GR'), ('piraeus', 'en-GB'), ('heraklion', 'en-GB'), ('corfu', 'el-GR'), ('volos', 'el-GR'), ('chalandri', 'en-GB')])
 def test_the_report_prints_the_same_text(visit, town, locale):
-    page = ready(visit(town=town, locale=locale)); sheets = [flat(p.get_text()) for p in report(page)]; want = read(f"{re.sub('-[1-7]$', '', town)}-question.json").get(locale[:2])
+    page = ready(visit(town=town, locale=locale)); sheets = [flat(p.get_text()) for p in report(page)]; want = read(f'{town}-question.json').get(locale[:2])
     if want: assert any(flat(TEXT['council.question'][locale[:2]]) in p and flat(want[0]) in p for p in sheets)      # the heading is not left behind at the foot of a page
     if want: assert [flat(p) for p in section(page, 'question').locator('.un p').all_text_contents()] == [flat(p) for n, p in enumerate(want) if n != len(want) - 2]      # the report has the sources at its end
     else: assert section(page, 'question').count() == 0

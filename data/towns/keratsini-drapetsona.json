@@ -21,8 +21,8 @@
  },
  "text": {
   "note.keratsini-drapetsona": {
-   "en": "The municipality’s road layer has a field for the street width, but it is empty. Its mobility plan gives sidewalk widths only as totals for a sample area, not street by street.",
-   "el": "Το επίπεδο δρόμων του δήμου έχει πεδίο για το πλάτος του δρόμου, αλλά είναι κενό. Το ΣΒΑΚ του δίνει πλάτη πεζοδρομίων μόνο ως σύνολα για μια περιοχή δείγματος, όχι ανά δρόμο."
+   "en": "The municipality’s road layer has a field for the street width, but it is empty. Its mobility plan gives sidewalk widths only as totals for a sample area, not street by street. Where OpenStreetMap has no name for a street, some names come from the <a href=\"https://data.europa.eu/data/datasets/gis-keratsini-drapetsona-wms-vec-ty_lin_roads_gis2009\">municipality’s map of its streets</a>.",
+   "el": "Το επίπεδο δρόμων του δήμου έχει πεδίο για το πλάτος του δρόμου, αλλά είναι κενό. Το ΣΒΑΚ του δίνει πλάτη πεζοδρομίων μόνο ως σύνολα για μια περιοχή δείγματος, όχι ανά δρόμο. Όπου το OpenStreetMap δεν έχει όνομα για έναν δρόμο, ορισμένα ονόματα προέρχονται από τον <a href=\"https://data.europa.eu/data/datasets/gis-keratsini-drapetsona-wms-vec-ty_lin_roads_gis2009\">χάρτη δρόμων του δήμου</a>."
   },
   "area.keratsini-drapetsona": {
    "en": "Keratsini-Drapetsona",
@@ -57,8 +57,8 @@
     "el": "Τα οικοδομικά τετράγωνα διατίθενται με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Τα πλάτη μετρήθηκαν από αυτά, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
    },
    "credit": {
-    "en": "Widths: measured from the city blocks of the Municipality of Keratsini-Drapetsona. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Κερατσινίου-Δραπετσώνας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: measured from the city blocks of the Municipality of Keratsini-Drapetsona. Street lines and names: © OpenStreetMap contributors, and some names the municipality’s",
+    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Κερατσινίου-Δραπετσώνας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, και ορισμένα ονόματα του δήμου"
    },
    "openstreetmap": ["lines", "names"],
    "in_combined_file": true,

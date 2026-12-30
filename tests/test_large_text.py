@@ -47,6 +47,15 @@ def test_the_streets_of_a_list_on_the_map_page_stay_apart_from_their_figures(vis
     if width == 360: page.evaluate(BIG)
     assert page.locator(f'{at} .rk:visible').count() > 30 and page.evaluate(ROWS, at) == [] and not page.problems
 
+@pytest.mark.parametrize('width', [180, 320, 360])
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+def test_the_choice_of_a_district_stays_on_the_page(visit, width, locale):
+    page = ready(visit(width, 740, town='athens-1', locale=locale), False); page.locator('#part').wait_for()
+    if width == 360: page.evaluate(BIG)
+    label, choice = page.locator('#parts label').bounding_box(), page.locator('#part').bounding_box()
+    assert choice['width'] >= 80 and choice['x'] + choice['width'] <= width - 8 and not page.problems
+    if width == 320: assert choice['x'] >= label['x'] + label['width'] and choice['y'] < label['y'] + label['height']      # beside its name with the usual text
+
 @pytest.mark.parametrize('width', [180, 360])
 @pytest.mark.parametrize('path', ['el/schools', 'el/homes', 'schools', 'compare'])
 def test_the_tabs_do_not_lie_on_each_other(visit, path, width):
@@ -56,3 +65,18 @@ def test_the_tabs_do_not_lie_on_each_other(visit, path, width):
 def test_and_stand_beside_each_other_with_the_usual_text(visit):
     page = visit(320, 740, town='', locale='el-GR')
     for path in ('el/schools', 'el/homes', 'el/compare'): page.goto(page.site + path); assert len({a.bounding_box()['y'] for a in page.locator('.tabs a:visible').all()}) == 1, path
+
+# each width beside its sidewalk on a street's card: the text that needs more room than its place has, or leaves the page
+CARD = """() => [...document.querySelectorAll('#card :is(h3, dt, dd)')].filter(e => { const words = document.createRange(); words.selectNodeContents(e); const w = words.getBoundingClientRect(), b = e.getBoundingClientRect(); return w.width && (w.right > b.right + 1 || w.right > innerWidth); }).map(e => e.innerText)"""
+
+@pytest.mark.parametrize('width', [180, 360])
+@pytest.mark.parametrize('town', ['orestiada/ore-977344202-31/41.51127,26.53280', 'athens-1/ath-130.7/37.97867,23.73669', 'larissa/lar-4311/39.63874,22.41560', 'piraeus/pir-72/37.95177,23.64657'])
+def test_the_widths_on_the_card_of_a_street_can_be_read(visit, town, width):
+    page = ready(visit(width, 740, town=town, locale='el-GR')); page.locator('#card dd').first.wait_for()
+    if width == 360: page.evaluate(BIG)
+    assert page.evaluate(CARD) == [] and page.locator('#card dl').count() and not page.problems
+    assert min(page.locator('#card dd').evaluate_all('v => v.map(e => e.getBoundingClientRect().width)')) >= 100      # nothing at all was left for them before
+
+def test_and_stand_beside_their_sidewalks_with_the_usual_text(visit):
+    page = ready(visit(320, 740, town='athens-1/ath-130.7/37.97867,23.73669', locale='el-GR')); page.locator('#card dd').first.wait_for()
+    assert page.locator('#card dt').first.bounding_box()['y'] == page.locator('#card dd').first.bounding_box()['y'] and not page.problems

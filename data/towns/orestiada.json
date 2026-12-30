@@ -98,8 +98,8 @@
  "open_data": {
   "town": {
    "coverage": {
-    "en": "The walking routes of the plan, about 11 km of sidewalks, mostly one side of each street. The rest of the town is not covered.",
-    "el": "Οι διαδρομές του σχεδίου, περίπου 11 χλμ. πεζοδρομίων, κυρίως στη μία πλευρά κάθε δρόμου. Η υπόλοιπη πόλη δεν καλύπτεται."
+    "en": "The walking routes of the plan, about 11 km of sidewalks, mostly one side of each street. The rest of the town is not covered, and its sidewalks are probably narrower.",
+    "el": "Οι διαδρομές του σχεδίου, περίπου 11 χλμ. πεζοδρομίων, κυρίως στη μία πλευρά κάθε δρόμου. Η υπόλοιπη πόλη δεν καλύπτεται, και τα πεζοδρόμιά της είναι πιθανό να είναι πιο στενά."
    },
    "licence": null,
    "terms_url": null,
@@ -141,8 +141,8 @@
     "url": "https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I",
     "published": "2023-08",
     "method": {
-     "en": "One word for each surveyed sidewalk between two cross streets. The paving is rated good, fair or poor. Ramps are none, with deviations from the specifications, there, or to the specifications. For the guide path the map says yes or no. Where along the sidewalk is not recorded, nor how the paving was judged. The day of the survey is not stated.",
-     "el": "Μία λέξη για κάθε πεζοδρόμιο που αποτυπώθηκε, ανάμεσα σε δύο κάθετους δρόμους. Το δάπεδο χαρακτηρίζεται καλό, μέτριο ή κακό. Οι ράμπες λείπουν, έχουν αποκλίσεις από τις προδιαγραφές, υπάρχουν ή είναι σύμφωνες με αυτές. Για την όδευση τυφλών ο χάρτης λέει ναι ή όχι. Δεν καταγράφεται σε ποιο σημείο του πεζοδρομίου, ούτε πώς κρίθηκε το δάπεδο. Η ημέρα της αποτύπωσης δεν αναφέρεται."
+     "en": "One word for each surveyed sidewalk between two cross streets, repeated by every stretch along it: 160 sidewalks in all. The paving is rated good, fair or poor. Ramps are none, with deviations from the specifications, there, or to the specifications. For the guide path the map says yes or no. Where along the sidewalk is not recorded, nor how the paving was judged. The day of the survey is not stated.",
+     "el": "Μία λέξη για κάθε πεζοδρόμιο που αποτυπώθηκε, ανάμεσα σε δύο κάθετους δρόμους, που επαναλαμβάνεται σε κάθε τμήμα κατά μήκος του: 160 πεζοδρόμια συνολικά. Το δάπεδο χαρακτηρίζεται καλό, μέτριο ή κακό. Οι ράμπες λείπουν, έχουν αποκλίσεις από τις προδιαγραφές, υπάρχουν ή είναι σύμφωνες με αυτές. Για την όδευση τυφλών ο χάρτης λέει ναι ή όχι. Δεν καταγράφεται σε ποιο σημείο του πεζοδρομίου, ούτε πώς κρίθηκε το δάπεδο. Η ημέρα της αποτύπωσης δεν αναφέρεται."
     }
    }
   }

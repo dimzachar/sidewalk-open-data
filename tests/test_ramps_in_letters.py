@@ -7,9 +7,10 @@ from pyproj import Transformer
 from shapely import make_valid
 from shapely.geometry import LineString, Point, Polygon
 import in_the_way, town_files
-from conftest import stretch as open_stretch
+from conftest import plain, stretch as open_stretch
 from test_in_the_way import ONCE, letter, stretch
 from test_map import ready
+from figures import put
 
 ROOT = Path(__file__).parent.parent
 TEXT, KINDS = town_files.texts(ROOT / 'data', ROOT / 'site'), ('school', 'hospital', 'stop')
@@ -18,7 +19,7 @@ to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 load = lambda n: json.loads((ROOT / f'data/{n}.geojson').read_text(encoding='utf8'))['features']
 STREETS, RECORDS = ({t: load(t + end) for t in ('athens', 'chania')} for end in ('', '-access'))
 read = lambda kind, town: json.loads((ROOT / f'_site/{kind}/{town}.json').read_text(encoding='utf8'))
-T = lambda key, lang='el', **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[key][lang])
+T = lambda key, lang='el', **v: put(TEXT[key][lang], lang, v)
 
 def told(x):
     """What a record says that a letter counts, or None."""
@@ -48,7 +49,7 @@ def test_the_figures_of_a_place_are_those_of_the_crossings_near_it(kind, town):
     for x in t['places']:
         v, (x0, y0) = x['ground'], to_m(*reversed(x['at'])); at = [(a + x0, b + y0) for a, b in zip(v[::2], v[1::2])]; ground = make_valid(Polygon(at)) if len(at) > 2 else Point(x0, y0); got = {i: n for i, *n in x.get('slopes', [])}; before = set()
         for i, (name, *_) in enumerate(x['streets']):
-            if not name: continue
+            if not plain(name): continue
             near, inner = ({y['properties']['id']: told(y) for s in ids[name] - foot for y in BY[town][s] if told(y) and shape[y['properties']['id']].distance(ground) <= far} for far in (152, 148)); sure, most = Counter(inner.values()), Counter(near.values())
             keys = ('not_adequate',) if rated else ('none', 'one_end')
             if not rated:      # the ramps in poor condition and all, then without those of a street before it
@@ -142,7 +143,7 @@ def test_the_longest_letters_are_short_enough_and_give_the_sum(visit, kind):
     t = read(kind, 'athens')
     for x in sorted((x for x in t['places'] if x['name']), key=lambda x: -len(x['streets']) - len(x.get('guide', [])))[:2]:
         for lang, text in place(visit, kind, 'athens', x).items():
-            rows = len(re.findall(rf"^- .* \(\d+ {'μ' if lang == 'el' else 'm'}\.?\): ", text.split('Walkable')[0], re.M)); assert 3 <= rows < len(x['streets']) and T('school.worst', lang, n=rows) in text
+            rows = len(re.findall(rf"^- .* \([\d.]+ {'μ' if lang == 'el' else 'm'}\.?\): ", text.split('Walkable')[0], re.M)); assert 3 <= rows < len(x['streets']) and T('school.worst', lang, n=rows) in text
             some = [n for n in x['slopes'] if n[0] < rows]; none, one, every, poor, ramps = (sum(n[k] for n in some) for k in (1, 2, 3, 6, 7))
             for key, n, of in (('ramps_none', none, every), ('ramps_one', one, every), ('ramps_poor', poor, ramps)): assert (f"- {T(f'school.{key}', lang, n=n, all=of)}\n" in text) == bool(n)
 

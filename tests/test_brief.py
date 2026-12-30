@@ -53,11 +53,15 @@ def test_each_figure_is_of_what_was_read_and_shows_what_was_not(visit):
         narrow = length([p for p in both if thin(p, 'left') and thin(p, 'right')])
         none = length([p for p in both if sides(p) == [(0, True)] * 2])
         missing = any((0, True) in sides(p) for p in every)
-        found = next(x for x in lines if 'both sides have a sidewalk' in x or 'do both sides have a sidewalk' in x)
-        assert known in found, town
-        assert f'at least {size(narrow)} of streets' in found if narrow else 'On no street' in found, town
-        if narrow: assert (f'{share(narrow)}% of the {size(read)}' in found) == (read >= 1000), town
-        assert ('or none at all' in found) == missing, town
+        few = read < 1000 and not narrow       # both sides read on a few metres: "on no street" would sound like news about the town
+        assert few == (f'read on only {size(read)} of {size(length(every))}, too little to say' in whole), town
+        if few: assert 'On no street' not in whole, town
+        else:
+            found = next(x for x in lines if 'both sides have a sidewalk' in x or 'do both sides have a sidewalk' in x)
+            assert known in found, town
+            assert f'at least {size(narrow)} of streets' in found if narrow else 'On no street' in found, town
+            if narrow: assert (f'{share(narrow)}% of the {size(read)}' in found) == (read >= 1000), town
+            assert ('or none at all' in found) == missing, town
         found = next((x for x in lines if 'no sidewalk on either side' in x), '')
         assert bool(found) == bool(none), town
         if none: assert f'At least {size(none)} of streets' in found and known in found and ('less than 1%' if share(none) == 0 else f'{share(none)}%') in found, town
@@ -68,6 +72,10 @@ def test_each_figure_is_of_what_was_read_and_shows_what_was_not(visit):
             assert f'Read: {size(sum(n for n, *_ in seen))} of {size(sum(n for n, *_ in half))}.' in lines[0], town
         assert lines[0].startswith(page.inner_text('#ttl')), town       # the summary and the top of the page say the same
     assert not page.problems
+
+def test_orestiada_where_both_sides_were_read_on_74_metres_is_not_said_to_have_no_narrow_street(visit):
+    page = ready(visit()); whole, lines = summary(page, 'orestiada')
+    assert 'Both sides of a street were read on only 74 m of 12.0 km' in lines[1] and 'On no street' not in whole and not page.problems
 
 def test_the_limits_of_each_source_stand_in_its_summary(visit):
     page = ready(visit())

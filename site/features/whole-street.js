@@ -6,6 +6,7 @@
    - Widths are compared in the classes that the town's own source uses. Unknown is never narrow: it is counted by itself.
    - The side of a divided road that faces the other carriageway is the middle of the road, not a missing or unread sidewalk, as in finds.js.
    A street that is looked up by its name opens at its narrowest stretch, and named() gives its card the same few lines about the whole street.
+   - A street without a name is the stretches with the same block (nameless.js).
    tests/test_whole_street.py works the same out again from the data. */
 const GAP = 300, SAY = 30, APART = 50; // metres: between pieces of one street, a gap worth saying, and between two carriageways
 const NORTH = 110950, SIDES = ['left', 'right'];
@@ -43,7 +44,7 @@ export const planar = rows => { const east = 111320 * Math.cos((rows[0].xy[0][1]
 export function whole(p, rows, { sides, onFoot }, tell) {
   const east = 111320 * Math.cos((p.xy[0][1] * Math.PI) / 180), names = new Map();
   for (const o of rows) if (o.street_name && o.street_name !== p.street_name) for (const c of [o.xy[0], o.xy.at(-1)]) names.has(key(c)) || names.set(key(c), o.street_name);
-  const all = rows.filter(o => o.street_name === p.street_name).map(o => ({ p: o, m: o.length_m, at: o.xy.map(c => [c[0] * east, c[1] * NORTH]), ends: [key(o.xy[0]), key(o.xy.at(-1))] }));
+  const all = rows.filter(o => (p.block ? o.block?.spot === p.block.spot : o.street_name === p.street_name)).map(o => ({ p: o, m: o.length_m, at: o.xy.map(c => [c[0] * east, c[1] * NORTH]), ends: [key(o.xy[0]), key(o.xy.at(-1))] }));
   // the stretches that touch, and then the pieces that are close enough
   const left = new Set(all), pieces = [];
   for (const first of all) {
@@ -146,7 +147,7 @@ let shaded, weight;
 export default {
   named,
   street(box, { street: p, part, rows, sides, onFoot, open, map, marks, thick, T, num, spell, nice }) {
-    if (!p.street_name) { box.innerHTML = `<div class="un">${T('whole-street.unnamed')}</div>`; return; }
+    if (!p.street_name && !p.block) { box.innerHTML = `<div class="un">${T('whole-street.unnamed')}</div>`; return; }
     const { parts, west, elsewhere } = whole(p, rows, { sides, onFoot }), m = v => T('m', { w: num(Math.round(v)) });
     const all = sum(parts), narrow = o => all.more && classes(o).includes(all.low);
     const said = o => {

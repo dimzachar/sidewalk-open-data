@@ -7,6 +7,8 @@
      What does not fit on the sidewalk is red. The verdict follows the rules of who-fits.js: a range is wide enough only when all of it is.
    - It is the total width, never the clear passage. Poles, trees and parked cars are not in the data, so none is drawn.
    tests/test_to_scale.py works the verdicts out again from the dataset. */
+import { beside as nameless } from '../nameless.js';
+
 const WHO = {
   person: { need: 0.7, name: 'to-scale.person', say: 'to-scale.say.person' },
   wheelchair: { need: 0.9, name: 'to-scale.wheelchair', say: 'to-scale.say.wheelchair' },
@@ -112,8 +114,8 @@ function draw({ T, num }, f, x) {
   const D = Picture.drawing, C = D.palette(), canvas = document.createElement('canvas'), { need } = WHO[who]; canvas.width = WIDE; canvas.height = HIGH;
   const c = canvas.getContext('2d'), width = WIDE - 2 * SIDE, one = f.whole || f.foot;
   c.fillStyle = C.sea; c.fillRect(0, 0, WIDE, HIGH);
-  let y = D.write(c, x.name, SIDE, 36, { weight: 800, from: 84, to: 46, width, color: C.ink, gap: 1.04 });
-  y = D.write(c, x.where, SIDE, y, { from: 34, to: 26, width, color: C.ink });
+  let y = D.write(c, x.name, SIDE, 36, { weight: 800, from: x.beside ? 64 : 84, to: 46, width, color: C.ink, gap: 1.04 });
+  y = D.write(c, x.where, SIDE, y, { from: 34, to: 26, width, most: x.beside ? 2 : 1, color: C.ink });
   if (x.plan) {
     c.font = D.font(800, 34); const w = c.measureText(x.plan).width;
     c.fillStyle = C.planned; c.fillRect(SIDE, y + 10, w + 36, 52); c.fillStyle = C.land; c.fillText(x.plan, SIDE + 18, y + 48); y += 62;
@@ -161,12 +163,12 @@ export default {
     const { street: p, part, T, num, esc, spell, get } = app, lang = document.documentElement.lang;
     box.innerHTML = `<p class="s" role="status">${T('sharing.drawing')}</p>`;
     await Share.drawer(get);
-    const [index, there] = await Promise.all([get('data/v1/index.json'), Picture.near(get, p.xy[0]),
+    const [index, there, beside] = await Promise.all([get('data/v1/index.json'), Picture.near(get, p.xy[0]), nameless(p, lang),
       ...[600, 800].map(w => document.fonts.load(Picture.drawing.font(w, 40), 'Αα Aa').catch(() => 0))]);
     const s = there.find(o => o.id === p.id && o.town === p.settlement), f = Picture.facts(s);
     if (![f.left, f.right, f.road, f.whole].some(Boolean)) { box.innerHTML = `<div class="un">${T('to-scale.nothing')}</div>`; return; }
     const name = document.createElement('i'); name.innerHTML = p.street_name ? spell(p.street_name) : T('card.unnamed');
-    const x = Picture.texts({ T, num, lang, name: name.textContent }, s, f, index), url = Share.link(p, part), one = f.whole || f.foot;
+    const x = Picture.texts({ T, num, lang, name: name.textContent, beside }, s, f, index), url = Share.link(p, part), one = f.whole || f.foot;
     x.notes = [T(one ? 'to-scale.not_drawn' : 'to-scale.not_counted'), f.road && !f.foot && T('to-scale.road'), f.unsided && T('sharing.unsided'), [f.left, f.right, f.road].some(w => w && w.min_m !== w.max_m) && T('sharing.range'),
       !(f.whole || (f.road && (f.foot || (f.left && f.right)))) && T('sharing.not_to_scale')].filter(Boolean).join(' ');
 
@@ -186,7 +188,7 @@ export default {
       img.src = last; img.alt = [x.name, x.where, x.plan, x.say, ...said, x.notes, x.sources].filter(Boolean).join('. ').replace(/\.\./g, '.');
       save.href = last; save.download = `${file}-${now}.png`;
       box.querySelector('.send')?.remove();
-      const send = { files: [new File([blob], save.download, { type: 'image/png' })], text: `${x.name}, ${T('area.' + p.settlement)}. ${x.say}${x.plan ? ` (${x.plan})` : ''}\n${url}` };
+      const send = { files: [new File([blob], save.download, { type: 'image/png' })], text: `${[x.name, beside, T('area.' + p.settlement)].filter(Boolean).join(', ')}. ${x.say}${x.plan ? ` (${x.plan})` : ''}\n${url}` };
       if (!navigator.canShare?.(send)) return;
       save.insertAdjacentHTML('beforebegin', `<button class="send">${T('sharing.send')}</button>`);
       box.querySelector('.send').onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') line.textContent = T('sharing.not_sent'); });

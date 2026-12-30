@@ -8,6 +8,7 @@
    - What the road has room for is worked out from ROOM and says nothing about how it is used: the data has neither parking places nor traffic.
    Nothing here is a design, and no cost is given. tests/test_proper_sidewalk.py works the outcome of every stretch out again. */
 import { middle, planar } from './whole-street.js';
+import { beside as nameless } from '../nameless.js';
 import { verdict, person, wheelchair } from './to-scale.js';
 
 export const PROPER = [2.05, 1.7], LANE = 3.5;
@@ -86,8 +87,8 @@ function section(c, D, C, { ground, walls, m, sides, road, colours, level, stand
 function draw(f, p, x) {
   const D = Picture.drawing, C = D.palette(), canvas = document.createElement('canvas'), width = WIDE - 2 * SIDE; canvas.width = WIDE; canvas.height = HIGH;
   const c = canvas.getContext('2d'), two = [f.left, f.right]; c.fillStyle = C.sea; c.fillRect(0, 0, WIDE, HIGH);
-  let y = D.write(c, x.name, SIDE, 28, { weight: 800, from: 84, to: 46, width, color: C.ink, gap: 1.04 });
-  y = D.write(c, x.where, SIDE, y, { from: 32, to: 24, width, color: C.ink });
+  let y = D.write(c, x.name, SIDE, 28, { weight: 800, from: x.beside ? 64 : 84, to: 46, width, color: C.ink, gap: 1.04 });
+  y = D.write(c, x.where, SIDE, y, { from: x.beside ? 28 : 32, to: 24, width, most: x.beside ? 2 : 1, color: C.ink });
   D.write(c, x.say, SIDE, y + 4, { weight: 800, from: 50, to: 34, width, color: C.ink });
 
   // both streets have one scale and the same walls
@@ -128,13 +129,13 @@ export default {
     if (own && [0, 1].some(side => middle(own, side, all))) return tell('divided');
     box.innerHTML = `<p class="s" role="status">${T('sharing.drawing')}</p>`;
     await Share.drawer(get);
-    const [index, there] = await Promise.all([get('data/v1/index.json'), Picture.near(get, p.xy[0]),
+    const [index, there, where] = await Promise.all([get('data/v1/index.json'), Picture.near(get, p.xy[0]), nameless(p, lang),
       ...[600, 800].map(w => document.fonts.load(Picture.drawing.font(w, 40), 'Αα Aa').catch(() => 0))]);
     const s = there.find(o => o.id === p.id && o.town === p.settlement), f = Picture.facts(s), found = plan(f), m = v => T('m', { w: num(v) });
     if (!['fits', 'level'].includes(found.is)) return tell(found.is, { w: num(found.to ?? 0), lane: num(LANE) });
 
     const name = document.createElement('i'); name.innerHTML = p.street_name ? spell(p.street_name) : T('card.unnamed');
-    const x = Picture.texts({ T, num, lang, name: name.textContent }, s, f, index), url = `${Share.link(p, part)}&here`, level = found.is === 'level';
+    const x = Picture.texts({ T, num, lang, name: name.textContent, beside: where }, s, f, index), url = `${Share.link(p, part)}&here`, level = found.is === 'level';
     const span = ([a, b]) => (b === Infinity ? T('width.from', { w: num(a) }) : a === b ? m(a) : T('m', { w: `${num(a)}–${num(b)}` })), has = w => t('room.' + room(w)[1]), before = has(low(f.road)), after = !level && has(found.road[0]);
     const exact = [f.left, f.right, f.road].every(w => w.min_m === w.max_m), least = (v, sure = exact) => (sure ? v : t('least', { room: v })); // a range counts at its lower end
     x.say = t('say'); x.today = t('today'); x.then = t(level ? 'level' : 'then'); x.before = x.labels;
@@ -151,7 +152,7 @@ export default {
     const img = box.querySelector('img'), save = box.querySelector('.bt'), line = box.querySelector('[role=status]'), list = l => l.map(o => o.join(': ')).join(', ');
     img.src = save.href = last; img.alt = [x.name, x.where, x.say, `${x.today}: ${list(x.before)}`, `${x.then}: ${list(x.after)}`, ...x.gives, x.notes, x.sources].join('. ').replace(/([.;?])\./g, '$1');
     save.download = `${p.settlement}-${(p.street_name ? x.name : p.id).replace(/[^\p{L}\p{N}]+/gu, '-')}-${t('file')}.png`;
-    const send = { files: [new File([blob], save.download, { type: 'image/png' })], text: `${t(level ? 'message.level' : 'message.fits', { street: x.name, town: T('area.' + p.settlement) })}\n${url}` };
+    const send = { files: [new File([blob], save.download, { type: 'image/png' })], text: `${t(level ? 'message.level' : 'message.fits', { street: [x.name, where].filter(Boolean).join(', '), town: T('area.' + p.settlement) })}\n${url}` };
     if (!navigator.canShare?.(send)) return;
     save.insertAdjacentHTML('beforebegin', `<button class="send">${T('sharing.send')}</button>`);
     box.querySelector('.send').onclick = () => navigator.share(send).catch(e => { if (e.name !== 'AbortError') line.textContent = T('sharing.not_sent'); });

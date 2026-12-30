@@ -5,12 +5,12 @@ Only the stops of /stops are there (build_stops.py), where the sidewalks on both
 somewhere around it, so that alone would be no reason to write. The page says first what the two sides at the stop are.
 Its texts are in site/text/stop.json, and what is not there is said as for a school.
 """
-import build_school, build_stops, build_worst
+import build_school, build_stops, build_worst, nameless
 
 def listed(stretches, places):
     """The stops of the list, those of the two directions as one, each with its street and the widths there."""
     return [{'kind': 'bus_stop', 'osm': None, 'name': first['name'], 'xy': first['xy'],
-             'stop': {'name': first['stretch']['street_name'], 'widths': build_worst.said([[w for _, _, w in x['sides']] for x in both])}} for first, both in build_stops.together(build_stops.town_stops(stretches, places)['listed'])]
+             'stop': {'name': nameless.called(first['stretch']), 'widths': build_worst.said([[w for _, _, w in x['sides']] for x in both])}} for first, both in build_stops.together(build_stops.town_stops(stretches, places)['listed'])]
 
 STOP = build_school.Kind('stop', 'bus_stop', 'stops', listed)
 

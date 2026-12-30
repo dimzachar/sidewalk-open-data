@@ -15,9 +15,11 @@ scripts/build_site.py runs it, from the open dataset that build_open_data.py has
 """
 import html, json, math, os, re, unicodedata
 from collections import defaultdict
-import for_engines, side_by_side, town_files
+import for_engines, nameless, side_by_side, town_files
 from build_legal import operator
 from build_open_data import middle
+from figures import figure, put
+from latin import voiced
 
 ROWS = 200
 LANGS = ('en', 'el')
@@ -88,12 +90,12 @@ def divide(streets, unnamed):
 class Words:
     """The texts in one language."""
     def __init__(self, texts, lang): self.texts, self.lang = texts, lang
-    def raw(self, key, **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), self.texts[key][self.lang])
+    def raw(self, key, **v): return put(self.texts[key][self.lang], self.lang, v)
     def __call__(self, key, **v): return self.raw(f'list.{key}', **v)
-    def num(self, v): return f'{v:g}'.replace('.', ',') if self.lang == 'el' else f'{v:g}'
+    def num(self, v): return figure(v, self.lang)
     def name(self, text):
         """A street's name, marked as Greek on an English page, so that a screen reader says it in Greek."""
-        return f'<span lang="el">{html.escape(text)}</span>' if self.lang != 'el' and re.search('[Ͱ-Ͽἀ-῿]', text) else html.escape(text)
+        return voiced(text, self.lang)
 
     def width(self, *size): return re.sub(r'(?<=\d) (?=[mμ])', '\u00a0', self.size(*size))      # the unit stays on the line of its figure
     def size(self, figure, low, high, including):
@@ -133,6 +135,12 @@ def tight(s):
     """Whether today's sidewalk is missing or at most LIMIT metres wide on a side. The link of such a row ends in "here": the map then has "I can't pass here" on top of the card (site/share.js)."""
     return not s['on_foot'] and any(w['part'] == 'sidewalk' and w['state'] != 'planned' and (w['figure'] == 'none' or w['max_m'] is not None and w['max_m'] <= LIMIT) for w in s['widths'])
 
+def beside(T, street, run, ends):
+    """Where a part without a name is: what the map says of the whole street, and which end this part is at when it is only a piece of a street between two others."""
+    at = street['block']['at']; text = nameless.where(street['spot'], street['block'], T.lang, T.name); text = text[0].upper() + text[1:]
+    mine = [n for n in dict.fromkeys(ends) if n in at]
+    return f"{text}. {T('one_end', a=T.name(mine[0]))}" if len(at) == 2 and len(mine) == 1 and {s['id'] for s in run} < set(street['block']['ids']) else text
+
 def table(T, town, name, rows, columns, id, district, names_apart, start=1):
     """A street: its heading and its table."""
     esc, seen, body = html.escape, defaultdict(int), []
@@ -142,12 +150,12 @@ def table(T, town, name, rows, columns, id, district, names_apart, start=1):
     for n, r in enumerate(rows, start):
         a, b = r['ends']; s = r['run'][len(r['run']) // 2]
         a, b = (a, b) if a else (b, a)
-        where = T('from_to', a=T.name(a), b=T.name(b)) if b and a != b else T('one_end', a=T.name(a)) if a else T('nth', n=n)
+        where = beside(T, s['nameless'], r['run'], r['ends']) if 'nameless' in s else T('from_to', a=T.name(a), b=T.name(b)) if b and a != b else T('one_end', a=T.name(a)) if a else T('nth', n=n)
         seen[where] += 1
         if seen[where] > 1: where += f', {seen[where]}'
         lat, lon = r['at']; part = f'-{district[s["id"]]}' if district else ''
         apart = f' data-id="{esc(s["id"])}"' if names_apart else ''
-        here = '/here' if (name or names_apart) and tight(s) else ''
+        here = '/here' if tight(s) else ''
         cells = ''.join(f'<td>{"<br>".join(map(esc, T.cell(c, s)))}</td>' for c in columns)
         body.append(f'<tr><th scope="row"><a href="/#{town}{part}/{esc(s["id"])}/{lat:.5f},{lon:.5f}{here}"{apart}>{where}</a> <span class="s">{T("length", m=max(1, round(r["length"])))}</span></th>{cells}</tr>')
     head = ''.join(f'<th scope="col">{esc(T(f"col.{c}"))}</th>' for c in ('part', *columns))
@@ -204,6 +212,7 @@ def one_town(town, t, index, data, out, words, who, save):
     """All the pages of one town. Gives the number of its street names, and whether it has any width of today."""
     esc, info = html.escape, index['towns'][town]
     with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: S = json.load(f)['stretches']
+    if 'names' not in t: nameless.tell(out, town, S)      # what it says of a street holds the names of others
     district = None
     if t.get('parts'):
         with open(f"{data}/{t['file']}.geojson", encoding='utf8') as f: district = {x['properties']['id']: str(x['properties']['district']) for x in json.load(f)['features']}

@@ -11,6 +11,7 @@ from test_map import english, ready
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_dafni_ymittos as dafni, build_irakleio as irakleio
+from test_figures import amount
 
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 load = lambda town: json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']
@@ -81,7 +82,7 @@ def told(rows):
 def test_a_street_with_wide_sidewalks_gets_a_letter_for_its_condition(visit):
     page = visit(town='dafni-ymittos'); ready(page, False)
     p = stretch(page, 'dafni-ymittos', lambda p: all((width(p, d) or 0) >= 2 for d in ('left', 'right')) and state(p, 'left') == 'fair' and parked(p, 'left'), once=True); text = letter(page); metres, n, all_ = told([p])
-    for c, m in metres.items(): assert re.search(rf"^- {TEXT[f'condition.{c}']['el']}: (\d+) μ\.$", text, re.M) and abs(int(re.search(rf"^- {TEXT[f'condition.{c}']['el']}: (\d+)", text, re.M)[1]) - m) <= 1
+    for c, m in metres.items(): assert re.search(rf"^- {TEXT[f'condition.{c}']['el']}: ([\d.]+) μ\.$", text, re.M) and abs(amount(re.search(rf"^- {TEXT[f'condition.{c}']['el']}: ([\d.]+)", text, re.M)[1]) - m) <= 1
     assert f"- {TEXT['ask-town.state_parked']['el'].format(n=n)}\n" in text and TEXT['ask-town.state_counted']['el'] in text and 'SBAK_DafnisYmittou' in text and TEXT['ask-town.trouble']['el'] in text
     assert TEXT['ask-town.ask_state']['el'] in text and 'χωρίς πεζοδρόμιο:' not in text and not page.problems
 
@@ -89,8 +90,8 @@ def test_the_letter_about_a_long_street_adds_up_and_names_three_parts(visit):
     page = visit(town='dafni-ymittos', locale='en-GB'); ready(page, False); name = 'Κερασούντος'; stretch(page, 'dafni-ymittos', lambda p: p['street_name'] == name)
     text = letter(page); metres, n, all_ = told([f['properties'] for f in DATA['dafni-ymittos'] if f['properties']['street_name'] == name and walked(f['properties'])])
     assert f"- {TEXT['ask-town.state_parked']['el'].format(n=n)}\n" in text and f"- {TEXT['state.trees']['el'].format(n=all_)}\n" in text
-    for c, m in metres.items(): assert abs(int(re.search(rf"^- {TEXT[f'condition.{c}']['el']}: (\d+)", text, re.M)[1]) - m) <= 1
-    tail = text.split(TEXT['ask-town.state_worst']['el'])[1].split('\n\n')[0].strip().split('\n'); assert len(tail) == 3 and all(re.match(r'- .+ \(\d+ μ\.\): .+', r) for r in tail)
+    for c, m in metres.items(): assert abs(amount(re.search(rf"^- {TEXT[f'condition.{c}']['el']}: ([\d.]+)", text, re.M)[1]) - m) <= 1
+    tail = text.split(TEXT['ask-town.state_worst']['el'])[1].split('\n\n')[0].strip().split('\n'); assert len(tail) == 3 and all(re.match(r'- .+ \([\d.]+ μ\.\): .+', r) for r in tail)
     assert TEXT['state.parked']['el'].split(':')[0] in '\n'.join(tail)       # it says side, never that they stood on the sidewalk
     assert text.index('Πηγή για τα πλάτη') < text.index(TEXT['ask-town.state_counted']['el']) and TEXT['ask-town.state_counted']['en'] in page.locator('#ask-english').text_content() and not page.problems
 

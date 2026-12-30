@@ -28,8 +28,8 @@
    "el": "Για την Καλαμάτα βρέθηκαν μόνο προβλεπόμενα πλάτη δρόμων"
   },
   "note.kalamata": {
-   "en": "In Paralia Vergas, <a href=\"https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot_rymotomika_oria_final\">another layer</a> of the municipality says that the plan was struck down at the Council of State. Streets there have no planned width here. The road layers have no width for the streets of the town.",
-   "el": "Στην Παραλία Βέργας, <a href=\"https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot_rymotomika_oria_final\">άλλο επίπεδο</a> του δήμου αναφέρει ότι το σχέδιο κατέπεσε στο Συμβούλιο της Επικρατείας. Οι δρόμοι εκεί δεν έχουν εδώ προβλεπόμενο πλάτος. Τα επίπεδα δρόμων δεν έχουν πλάτος για τους δρόμους της πόλης."
+   "en": "In Paralia Vergas, <a href=\"https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot_rymotomika_oria_final\">another layer</a> of the municipality says that the plan was struck down at the Council of State. Streets there have no planned width here. The road layers have no width for the streets of the town. Where OpenStreetMap has no name for a street, some names come from the <a href=\"https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-roa_lin_roads_messinia\">municipality’s map of its streets</a>.",
+   "el": "Στην Παραλία Βέργας, <a href=\"https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-tsp_pol_ot_rymotomika_oria_final\">άλλο επίπεδο</a> του δήμου αναφέρει ότι το σχέδιο κατέπεσε στο Συμβούλιο της Επικρατείας. Οι δρόμοι εκεί δεν έχουν εδώ προβλεπόμενο πλάτος. Τα επίπεδα δρόμων δεν έχουν πλάτος για τους δρόμους της πόλης. Όπου το OpenStreetMap δεν έχει όνομα για έναν δρόμο, ορισμένα ονόματα προέρχονται από τον <a href=\"https://data.europa.eu/data/datasets/gis-kalamata-wms-klmtvec-roa_lin_roads_messinia\">χάρτη δρόμων του δήμου</a>."
   }
  },
  "sources": {
@@ -56,8 +56,8 @@
     "el": "Τα οικοδομικά τετράγωνα διατίθενται με άδεια Creative Commons Αναφορά Δημιουργού 4.0. Τα πλάτη μετρήθηκαν από αυτά, κάτι που αποτελεί αλλαγή του πρωτοτύπου."
    },
    "credit": {
-    "en": "Widths: measured from the city blocks of the Municipality of Kalamata. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Καλαμάτας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: measured from the city blocks of the Municipality of Kalamata. Street lines and names: © OpenStreetMap contributors, and some names the municipality’s",
+    "el": "Πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Δήμου Καλαμάτας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap, και ορισμένα ονόματα του δήμου"
    },
    "openstreetmap": ["lines", "names"],
    "in_combined_file": true,

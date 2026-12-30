@@ -5,7 +5,7 @@
      /schools and /health (scripts/build_report.py), the presses on "I can't pass here" from cant-pass.js, and the question for the council from scripts/build_question.py. tests/test_report.py compares them.
    - A section that the town has no data for is left out. A town with planned widths only gets its plan, called that, and never a list of what to fix.
    - Under the streets to look at first it says for how many metres their sidewalks are rated poor (poor), and how many ramps are missing, in poor condition or rated not adequate there (ramps), for all of them together.
-   - What the municipality's own plan finds about its sidewalks stands under the headline, with its page and why the two figures differ (finding in data/towns/<town>.json).
+   - What the municipality's own plan finds about its sidewalks stands under the headline, with its page and why the two figures differ (finding in data/towns/<town>.json), and the streets around the town hall where its map shows them narrow (town_hall).
    - Where the survey looked for the guide path for blind people, one line of the main figures says on how much of the wide sidewalks there is none (guide).
    - Where a survey rated whole sidewalks, another line says how many it measured and how many have poor paving or no ramps (surveyed).
    - It gives no costs, and never says that a sidewalk can be made wider: nobody here knows whether there is room.
@@ -126,7 +126,7 @@ const Report = (() => {
     if (TOWNS[area].views.includes('obstacles')) { // the width left at the narrowest obstacle, once for each side of a block
       const left = new Map(); for (const p of on) for (const d of ['left', 'right']) if (Fit.atObstacle(p, d) != null) left.set(`${p[`survey_block_${d}`]}|${p[`${d}_side_is`]}`, [Fit.atObstacle(p, d), Fit.cramped(p, d)]);
       const v = [...left.values()], none = v.filter(x => !x[0]).length, little = v.filter(x => x[0] && x[1]).length;
-      return none + little ? T('council.left', { all: v.length, found: [none && T('council.left_none', { n: none }), little && T('council.left_little', { n: little })].filter(Boolean).join(', ') }) : '';
+      return none + little ? T(v.length > 1 ? 'council.left' : 'council.left_1', { all: v.length, found: [none && T('council.left_none', { n: none }), little && T('council.left_little', { n: little })].filter(Boolean).join(', ') }) : '';
     }
     const kinds = {}; let m = 0;
     for (const p of on) for (const d of ['left', 'right']) {
@@ -201,7 +201,7 @@ const Report = (() => {
       const { about, rows } = got[n]; if (!about) return '';
       const here = rows.filter(o => !t.part || o.part === t.part), shown = here.slice(0, places(t));
       return `<section id="paper-${k}"><h2>${T(k + '.title')}</h2><p>${t.part ? `${T('council.district', { n: here.length })} ` : ''}${esc(about[lang])}</p>`
-        + (shown.length ? table([['', 'i'], [T('council.place.'+k)], [T('council.beside')]], shown.map((o, i) => [i + 1, `<b>${o.name ? esc(t.written(o.name)) : T(k + '.unnamed')}</b>`, o.streets.map(([name, w]) => `${name ? spell(name) : T('council.nameless')}. ${esc(w[lang])}`).join('<br>')])) : '')
+        + (shown.length ? table([['', 'i'], [T('council.place.'+k)], [T('council.beside')]], shown.map((o, i) => [i + 1, `<b>${o.name ? esc(t.written(o.name)) : T(k + '.unnamed')}</b>`, o.streets.map(([name, w]) => `${typeof name === 'string' ? spell(name) : name ? esc(name[lang]) : T('council.nameless')}. ${esc(w[lang])}`).join('<br>')])) : '')
         + more(t, places(t), here.length, '/' + k) + '</section>';
     }).join('').replace(/<\/section>$/, `<p class="s">${T('council.beside_note')}${t.can('summary') ? ' ' + T('council.beside_town') : ''}</p>$&`);
   }
@@ -222,11 +222,11 @@ const Report = (() => {
       + `<p class="s">${T('narrow-plan.list')} ${T('narrow-plan.unknown')}</p></section>`;
   }
 
-  /** The question of the whole town, also in the report of a district, because there is one council. scripts/build_question.py makes it. */
+  /** The question of the whole town (scripts/build_question.py), or in the report of a district the proposal that its own council can adopt (scripts/build_proposal.py). */
   async function question(t) {
-    const text = (await t.get(`${t.area}-question.json`))[t.lang]; if (!text) return '';
+    const text = (await t.get(`${[t.area, t.part].filter(Boolean).join('-')}-question.json`))[t.lang], [title, law] = t.part ? ['council.question_part', 'council.question_part_law'] : ['council.question', 'council.question_law']; if (!text) return '';
     const all = text.map(x => `<p>${t.esc(x)}</p>`), [subject, headline, streets] = all, [ask, , sign] = all.slice(-3), found = all.slice(3, -3), ramps = t.on.access && found.length > 1 ? found.pop() : ''; // the sources are at the end of the report. The ramps stand in the second column, where there is room
-    return `<section id="paper-question"><h2>${t.T('council.question')}</h2><p class="s">${t.T('council.question_law')}</p><div class="un">${subject}${headline}${all.length < 6 ? ask + sign : `<div><div>${streets}${found.join('')}</div><div>${ramps}${ask}${sign}</div></div>`}</div></section>`; // fewer than six: no street is named
+    return `<section id="paper-question"><h2>${t.T(title)}</h2><p class="s">${t.T(law)}</p><div class="un">${subject}${headline}${all.length < 6 ? ask + sign : `<div><div>${streets}${found.join('')}</div><div>${ramps}${ask}${sign}</div></div>`}</div></section>`; // fewer than six: no street is named
   }
 
   async function pages(t) {
@@ -245,8 +245,8 @@ const Report = (() => {
     list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t) + surveyed(t));
     const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
-      ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}
-      <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>1–${top.spots.length}</b> ${T('council.key.numbers')}</span>` : ''}</figcaption></figure>
+      ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang], own.town_hall?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}
+      <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>${top.spots.length > 1 ? `1–${top.spots.length}` : 1}</b> ${T(top.spots.length > 1 ? 'council.key.numbers' : 'council.key.number')}</span>` : ''}</figcaption></figure>
       ${walk ? `<h2>${T('council.figures')}</h2>${list.innerHTML}` : ''}${top?.html || ''}${pressed}${gap}${near}${plan}${unknown}${asked}
       <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;
     // a figure stays on one line with its unit, and a Greek unit ends in a full stop, as the sentence may
