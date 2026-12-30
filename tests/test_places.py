@@ -51,6 +51,12 @@ def test_a_place_is_found_however_it_is_typed(visit, text, place, town):
 def test_short_and_other_words_for_a_place_find_it(visit, text, place, town):
     page = ready(visit(town='')); assert [place, town] in typed(page, text) and not page.problems
 
+@pytest.mark.parametrize('text, place, town, said', [('20ο νηπιαγωγείο Καλαμαριάς', '20ο Νηπιαγωγείο Καλαμαριάς', 'kalamaria', 'There is no width data for it.'), ('16ο Δημοτικό Σταυρούπολης', '16ο Δημοτικό Σχολείο Σταυρούπολης', 'stavroupoli', 'Not clear on the base map'),
+    ('6ο Δημοτικό Καματερού', '6ο Δημοτικό Καματερού', 'agioi-anargyroi-kamatero', 'Not surveyed or unclear')])
+def test_a_school_beside_streets_without_a_known_width_is_found_and_the_card_says_so(visit, text, place, town, said):
+    page = ready(visit(town='')); assert typed(page, text)[0] == [place, town]; page.press('#town', 'Enter'); page.locator('#near-note').wait_for()
+    assert said in page.inner_text('#card') and not page.problems
+
 def test_a_general_lyceum_is_not_a_vocational_one(visit):
     page = ready(visit(town='')); got = typed(page, '1ο ΓΕΛ Βόλου'); assert got and ['1o ΕΠΑΛ Βόλου', 'volos'] not in got
     assert look(page, 'Κυ') and typed(page, 'constructor') == [] and not page.problems      # a word that every object of JavaScript has

@@ -1,17 +1,22 @@
-{"read_on": "2026-12-28", "towns": {
+{"read_on": "2026-12-30", "towns": {
 "athens": {
+ "node/10774124051": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "node/12570779401": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
  "node/4246016833": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
  "node/4246016834": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
  "node/4384304721": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "node/4394190110": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "node/6310858986": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "relation/19025814": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "way/102324050": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/102400776": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/102400778": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/102411238": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/102411246": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/102411258": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/158040273": {"el": "Δήμος Καλλιθέας", "en": "Municipality of Kallithea"},
+ "way/164912361": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/200174888": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "way/358365341": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
  "way/369497762": {"el": "Δήμος Καλλιθέας", "en": "Municipality of Kallithea"},
  "way/390806086": {"el": "Δήμος Νέας Σμύρνης", "en": "Municipality of Nea Smyrni"},
@@ -20,20 +25,30 @@
  "way/460062362": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
  "way/480815290": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
  "way/480982269": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "way/483932114": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "way/492849097": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
  "way/497719703": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
  "way/497719704": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
  "way/518515745": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
  "way/525860472": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
  "way/767604691": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "way/779449363": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
  "way/976106841": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"}
 },
 "ilioupoli": {
+ "way/132153979": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "way/220260931": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "way/220260935": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "way/520129131": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
  "way/551634810": {"el": "Δήμος Δάφνης - Υμηττού", "en": "Municipality of Dafni - Ymittos"},
+ "way/554614095": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "way/555073649": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
  "way/577441345": {"el": "Δήμος Ελληνικού - Αργυρούπολης", "en": "Municipality of Elliniko - Argyroupoli"},
  "way/577443182": {"el": "Δήμος Ελληνικού - Αργυρούπολης", "en": "Municipality of Elliniko - Argyroupoli"},
+ "way/608726174": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"},
  "way/608913973": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"},
- "way/656178663": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"}
+ "way/656178663": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"},
+ "way/666080544": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"}
 },
 "elliniko-argyroupoli": {
 
@@ -59,10 +74,12 @@
  "way/775565835": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"}
 },
 "thessaloniki": {
+ "node/1711525832": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
  "node/5260356721": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
  "node/5411956206": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
  "way/1024102202": {"el": "Δήμος Πυλαίας - Χορτιάτη", "en": "Municipality of Pylaia - Chortiatis"},
  "way/1024115717": {"el": "Δήμος Πυλαίας - Χορτιάτη", "en": "Municipality of Pylaia - Chortiatis"},
+ "way/1091533736": {"el": "Δήμος Νεάπολης - Συκεών", "en": "Municipality of Neapoli-Sykies"},
  "way/113342123": {"el": "Δήμος Καλαμαριάς", "en": "Kalamaria Municipality"},
  "way/1433731641": {"el": "Δήμος Καλαμαριάς", "en": "Kalamaria Municipality"},
  "way/1433740395": {"el": "Δήμος Καλαμαριάς", "en": "Kalamaria Municipality"},
@@ -88,6 +105,37 @@
  "way/547460900": {"el": "Δήμος Νέας Σμύρνης", "en": "Municipality of Nea Smyrni"}
 },
 "kalamaria": {
- "node/2273887678": {"el": "Δήμος Θεσσαλονίκης", "en": "Municipality of Thessaloniki"}
+ "node/2273886639": {"el": "Δήμος Θεσσαλονίκης", "en": "Municipality of Thessaloniki"},
+ "node/2273887678": {"el": "Δήμος Θεσσαλονίκης", "en": "Municipality of Thessaloniki"},
+ "way/132129231": {"el": "Δήμος Θεσσαλονίκης", "en": "Municipality of Thessaloniki"}
+},
+"agioi-anargyroi-kamatero": {
+ "node/10797037242": {"el": "Δήμος Ιλίου", "en": "Municipality of Ilion"},
+ "way/102324050": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/102411258": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/102559024": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/1469768711": {"el": "Δήμος Ιλίου", "en": "Municipality of Ilion"},
+ "way/1469768712": {"el": "Δήμος Ιλίου", "en": "Municipality of Ilion"},
+ "way/1483426917": {"el": "Δήμος Ιλίου", "en": "Municipality of Ilion"},
+ "way/1484921674": {"el": "Δήμος Ιλίου", "en": "Municipality of Ilion"},
+ "way/164912361": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "way/762139132": {"el": "Δήμος Ιλίου", "en": "Municipality of Ilion"},
+ "way/762139133": {"el": "Δήμος Ιλίου", "en": "Municipality of Ilion"},
+ "way/974199074": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"}
+},
+"stavroupoli": {
+ "node/14184764903": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "node/8165626579": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "node/8165626580": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "way/1244212173": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality"},
+ "way/1427357556": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality"},
+ "way/176303133": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality"},
+ "way/176303136": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality"},
+ "way/177719230": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality"},
+ "way/180478861": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality"},
+ "way/180478863": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality"},
+ "way/180479121": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality"},
+ "way/469739582": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "way/552675088": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality"}
 }
 }}

@@ -15,10 +15,12 @@ DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 # the relation of the town's own municipality, and those of the municipalities around it with a school, health service or neighbourhood near its streets
 TOWNS = {'athens': (1370736, 1400416, 1401607, 1391435, 1391564, 2190342, 2334891, 4478076, 1400434, 1392944, 1394354), 'ilioupoli': (1400220, 1385659, 1413793, 2682709, 1397547, 1400416), 'elliniko-argyroupoli': (1413793, 1400220, 1385659),
          'lykovrysi-pefki': (2075881, 1385823, 2080716, 2075040), 'irakleio': (2075040, 2075881, 2075665, 1386318, 1385823), 'thessaloniki': (1770680, 2348441, 2348444, 2348451, 2348442),
-         'dafni-ymittos': (2682709, 1397547, 1400416, 1400220, 1370736, 1391564), 'kalamaria': (2348442, 1770680, 2348451)}
+         'dafni-ymittos': (2682709, 1397547, 1400416, 1400220, 1370736, 1391564), 'kalamaria': (2348442, 1770680, 2348451),
+         'agioi-anargyroi-kamatero': (2965467, 1844465, 2190342, 2075979, 1389824, 1370736, 2077371), 'stavroupoli': (2348445, 2348441, 2348443, 2348444, 1770680)}
 
 # a school that carries the town's name is the town's, also where it stands a few metres outside
-NAMED = {'athens': 'Αθηνών', 'ilioupoli': 'Ηλιούπολη|Ηλιουπόλεως', 'elliniko-argyroupoli': 'Ελληνικού|Αργυρούπολης', 'lykovrysi-pefki': 'Λυκόβρυσης|Πεύκης', 'irakleio': 'Ηρακλείου', 'thessaloniki': 'Θεσσαλονίκης', 'dafni-ymittos': 'Δάφνης|Υμηττού', 'kalamaria': 'Καλαμαριάς'}
+NAMED = {'athens': 'Αθηνών', 'ilioupoli': 'Ηλιούπολη|Ηλιουπόλεως', 'elliniko-argyroupoli': 'Ελληνικού|Αργυρούπολης', 'lykovrysi-pefki': 'Λυκόβρυσης|Πεύκης', 'irakleio': 'Ηρακλείου', 'thessaloniki': 'Θεσσαλονίκης', 'dafni-ymittos': 'Δάφνης|Υμηττού', 'kalamaria': 'Καλαμαριάς',
+         'agioi-anargyroi-kamatero': 'Αγίων Αναργύρων|Καματερού', 'stavroupoli': 'Σταυρούπολης|Πολίχνης'}
 
 def municipality(number):
     """Its names and its area."""

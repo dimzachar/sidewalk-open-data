@@ -1,4 +1,4 @@
-{"read_on": "2026-12-28", "towns": {
+{"read_on": "2026-12-30", "towns": {
 "athens": {
  "n14204288123": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
  "n2851244203": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
@@ -14,6 +14,8 @@
 },
 "ilioupoli": {
  "n11771605157": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "n2852848445": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "n2857995502": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"},
  "w132222377": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
  "w175006243": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"}
 },
@@ -39,5 +41,11 @@
 },
 "kalamaria": {
 
+},
+"agioi-anargyroi-kamatero": {
+
+},
+"stavroupoli": {
+ "w178142236": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"}
 }
 }}
