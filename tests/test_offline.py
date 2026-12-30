@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import pytest
 import build_kept, forward, town_files
+from conftest import find
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
@@ -106,6 +107,14 @@ def test_a_route_is_found_without_a_connection(host, phone):
     a, b = 'Εργατικής Εστίας', 'Πλαστήρα'
     page.fill('#wk-from', a); page.press('#wk-from', 'Enter'); page.fill('#wk-to', b); page.press('#wk-to', 'Enter')
     page.locator('#wk-tab tr').first.wait_for(); assert not page.problems
+
+@pytest.mark.parametrize('lang', ['en', 'el'])
+def test_what_is_not_in_the_copy_says_that_it_needs_a_connection(host, phone, lang):
+    """Not "reload the page", which brings the same copy again. When the site answers, that advice is right, and the other town opens."""
+    page = phone('lamia', {'en': 'en-GB', 'el': 'el-GR'}[lang]); keep(page); host.down = True; page.goto('about:blank'); page.goto(host.url); ready(page, False)
+    other = lambda: (page.fill('#town', TEXT['area.rafina'][lang]), page.locator('#town-list li').first.wait_for(), page.press('#town', 'Enter')); wanted = says('not_kept', lang); other(); page.wait_for_function("t => document.getElementById('msg').textContent === t", arg=wanted)
+    find(page, 'Λεωσθένους-Δεδούση'); unfold(page); page.wait_for_function("t => document.querySelector('#feature-street-to-scale > div').textContent === t", arg=wanted); assert TEXT['not_loaded'][lang] not in page.inner_text('body') and not page.problems
+    host.down = False; page.evaluate("dispatchEvent(new Event('online'))"); page.locator('#kept-line button').wait_for(); other(); page.wait_for_function("location.hash.startsWith('#rafina')"); assert not page.problems
 
 # --- an old version never stays
 
