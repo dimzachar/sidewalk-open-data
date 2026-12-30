@@ -64,6 +64,7 @@ LEFT_OUT = {
     'plan_gap_min_m': 'a difference of widths that are here', 'plan_gap_max_m': 'a difference of widths that are here',
     'estimated_frontage_gap_narrowest_m': 'the same estimate at one point',
     'outline_sidewalk_left_widest_m': 'one point, which would hide narrow stretches', 'outline_sidewalk_right_widest_m': 'one point, which would hide narrow stretches',
+    'visit_at_obstacles_left_m': 'the narrowest point of a whole part of a street, often outside the stretch', 'visit_at_obstacles_right_m': 'the narrowest point of a whole part of a street, often outside the stretch',
 }
 COLUMNS = {c.format(s) for cs in WIDTHS for c in cs for s in SIDES} | set(LEFT_OUT)
 EACH = [([c.format(side) for c in columns], side, *x) for columns, x in WIDTHS.items() for side in (SIDES if '{}' in columns[0] else (None,))]      # the same, one for each side

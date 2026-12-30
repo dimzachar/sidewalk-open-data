@@ -16,6 +16,8 @@ survey_sidewalk_*_class_m   for every other side: the class on the map of the mo
                             The middle of a divided road has no sidewalk to miss, so "none" there is left out.
 visit_sidewalk_*_min_m/max_m what the text of the same plan says from visits (PDF pages 244 to 293), the narrowest and widest width of the part of the street that it describes, with the
                             page. data/visits/chalandri.csv has the parts, plan_visits.py finds their stretches. A side with an outline keeps the outline, which is measured there.
+visit_part_* and the columns after it  what the same text says of the obstacles, the paving, the trees and the poles of a whole part of a street, from data/visits/chalandri-obstacles.csv. visit_at_obstacles_*_m is the width left
+                            at the narrowest obstacle of that part, which can be outside the stretch. docs/towns/chalandri.md explains the words.
 """
 import os, pickle, statistics as st, subprocess, sys, xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
@@ -33,6 +35,7 @@ BORDER = 'https://api.openstreetmap.org/api/0.6/relation/1391619/full'
 START = [[6.5, 0], [0, 6.5], [480032.3, 4211008.03]]       # found by trying every position at many scales; align() corrects it
 WALKERS = 'pedestrian street'
 VISITED = '2023-12/2024-01'                                # PDF page 17 of the plan
+PART = {'part_{}': 'part', 'part_page_{}': 'part_page', 'obstacles_{}': 'obstacles', 'at_obstacles_{}_m': 'left_m', 'state_{}': 'state', 'trees_{}': 'trees', 'poles_{}': 'poles', 'counted_{}': 'counted'}      # what the visits say of a part beside its widths
 STOPS_SHORT = {'Ιθάκης': 70}                               # the last piece of the plan's Ithakis has another name in OpenStreetMap
 # the colours as the picture shows them, worked out from streets with the same class on both sides, and how wide a line is, in quarters of a pixel
 PAINT = {'none': (222, 8, 17), '<1.0': (245, 92, 0), '1.0-1.5': (246, 246, 12), '1.5-2.0': (40, 243, 0), '2.0-2.5': (0, 108, 32), '>2.5': (0, 14, 200), WALKERS: (255, 15, 195)}
@@ -92,7 +95,8 @@ def main(cache, data):
     streets = defaultdict(dict)
     for me in read: streets[cut[me][1].get('name')][me] = LineString([q[:2] for q in cut[me][4].coords])
     visits = plan_visits.widths(plan_visits.rows(f'{data}/visits/chalandri.csv'), streets, STOPS_SHORT)
-    said, described = {k: v for k, v in visits.items() if v[0] is not None}, {me for me, _ in visits}      # the plan also describes parts whose width is left out here
+    parts = plan_visits.obstacles(plan_visits.obstacle_rows(f'{data}/visits/chalandri-obstacles.csv'), streets, STOPS_SHORT)
+    said, described = {k: v for k, v in visits.items() if v[0] is not None}, {me for me, _ in [*visits, *parts]}      # the plan also describes parts whose width is left out here
     around = unary_union(walks).convex_hull.buffer(60)
     for me, (way, tags, date, k, line) in enumerate(cut):
         kind = tags['highway'].removesuffix('_link'); near = around.intersects(line)
@@ -121,6 +125,7 @@ def main(cache, data):
             survey_date=SURVEYED if survey else None, survey_sidewalk_left_class_m=classes[1], survey_sidewalk_right_class_m=classes[-1], survey_pedestrian_street=True if walkers else None,
             visit_date=VISITED if me in described and not on_foot else None,
             **{f'visit_{k}': v for s, d in ((1, 'left'), (-1, 'right')) for k, v in zip((f'sidewalk_{d}_min_m', f'sidewalk_{d}_max_m', f'page_{d}'), seen[s] or (None, None, None))},
+            **{f'visit_{column.format(d)}': None if on_foot or middle(s) else parts.get((me, d), {}).get(k) for s, d in ((1, 'left'), (-1, 'right')) for column, k in PART.items()},
             clear_passage_m=None, osm_last_edit=date, best_evidence='outline' if known else 'survey' if survey or any(seen.values()) else 'unknown', confidence='medium' if known or survey or any(seen.values()) else None), line))
     ml.write(data, 'chalandri', features)
     rows = [f['properties'] for f in features]; km = lambda test: round(sum(p['length_m'] for p in rows if test(p)) / 1000, 2)

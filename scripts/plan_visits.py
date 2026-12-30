@@ -75,22 +75,42 @@ def heading(line, at):
     a, b = (line.interpolate(min(max(at + d, 0), line.length)) for d in (-1, 1)); long = a.distance(b)
     return (b.x - a.x) / long, (b.y - a.y) / long
 
+def _along(r, streets, far, side=None):
+    """The street sides of a row: (number of the stretch, 'left' or 'right') from one cross street to the other."""
+    name, side = r['street'], side or r['side']
+    for k in ('street', 'from', 'to'):
+        if r[k] not in streets: raise SystemExit(f'no street is called {r[k]}')
+    try: on, a, b = between(streets[name], *(list(streets[r[k]].values()) for k in ('from', 'to')), far.get(name, FAR))
+    except SystemExit as e: raise SystemExit(f'{name}, {r["from"]} to {r["to"]}: {e}')
+    if side == 'both': hands = {True: ('left', 'right'), False: ('left', 'right')}
+    else:
+        dx, dy = b[0] - a[0], b[1] - a[1]; lean = (-dy * TOWARDS[side][0] + dx * TOWARDS[side][1]) / np.hypot(dx, dy)      # how far the left of the way looks to that side
+        if abs(lean) < SQUARE: raise SystemExit(f'{name}, {r["from"]} to {r["to"]}: the {side} side cannot be told')
+        hands = {True: ('left',) if lean > 0 else ('right',), False: ('right',) if lean > 0 else ('left',)}
+    return [(i, d) for i, along in on + beside(streets[name], on) for d in hands[along]]
+
 def widths(table, streets, far={}):
     """{(number of the stretch, 'left' or 'right'): (narrowest, widest, page)} for the rows of a table. streets: {name: {number: line}}. far: {street: metres} where a cross street stops short.
     On a divided road both carriageways get the width on both hands: whoever asks leaves out the hand that is the middle of the road."""
-    out = {}
+    return {at: (r['narrowest_m'], r['widest_m'], r['page']) for r in table for at in _along(r, streets, far)}
+
+def obstacle_rows(path):
+    """data/visits/<town>-obstacles.csv: what the text says beside the widths, one row for each part of a street, or two where it tells the sides apart.
+    item is the number of the part in the text, page the PDF page where it begins. obstacles: "yes", "none" where the text says that there are none, or blank where it names only the other side.
+    left_m: the width left at the narrowest obstacle of the whole part. state: of the paving, from the best word to the worst, or a word for each side. trees and poles: of the whole part, on all the sides that it describes."""
+    whole = lambda v: int(v) if v else None
+    with open(path, encoding='utf-8', newline='') as f:
+        return [{**r, 'item': int(r['item']), 'page': int(r['page']), 'left_m': float(r['left_m']) if r['left_m'] else None, 'trees': whole(r['trees']), 'poles': whole(r['poles'])} for r in csv.DictReader(f)]
+
+def obstacles(table, streets, far={}):
+    """{(number of the stretch, 'left' or 'right'): what the part of the street says there}, for the rows of obstacle_rows().
+    obstacles: "side" where left_m is of this side, "part" where it is of both sides together and the text does not say which, "unmeasured" where the text gives no figure, "none" or None."""
+    out, sides = {}, {n: {r['side'] for r in table if r['item'] == n} for n in {r['item'] for r in table}}
     for r in table:
-        name, side = r['street'], r['side']
-        for k in ('street', 'from', 'to'):
-            if r[k] not in streets: raise SystemExit(f'no street is called {r[k]}')
-        try: on, a, b = between(streets[name], *(list(streets[r[k]].values()) for k in ('from', 'to')), far.get(name, FAR))
-        except SystemExit as e: raise SystemExit(f'{name}, {r["from"]} to {r["to"]}: {e}')
-        if side == 'both': hands = {True: ('left', 'right'), False: ('left', 'right')}
-        else:
-            dx, dy = b[0] - a[0], b[1] - a[1]; lean = (-dy * TOWARDS[side][0] + dx * TOWARDS[side][1]) / np.hypot(dx, dy)      # how far the left of the way looks to that side
-            if abs(lean) < SQUARE: raise SystemExit(f'{name}, {r["from"]} to {r["to"]}: the {side} side cannot be told')
-            hands = {True: ('left',) if lean > 0 else ('right',), False: ('right',) if lean > 0 else ('left',)}
-        for i, along in on + beside(streets[name], on):
-            for d in hands[along]:
-                out[i, d] = r['narrowest_m'], r['widest_m'], r['page']
+        both, said = r['side'] == 'both', 'none' if r['obstacles'] == 'none' else None if not r['obstacles'] else 'unmeasured' if r['left_m'] is None else 'part' if r['side'] == 'both' else 'side'
+        base = dict(part=f"{r['from']} – {r['to']}", part_page=r['page'], obstacles=said, left_m=r['left_m'], state=r['state'], trees=r['trees'], poles=r['poles'], counted='both' if both or len(sides[r['item']]) > 1 else 'side')
+        for at in _along(r, streets, far): out[at] = base
+        if ':' in r['state']:      # a word for each side
+            for side, state in (x.split(':') for x in r['state'].split(';')):
+                for at in _along(r, streets, far, side): out[at] = {**base, 'state': state}
     return out
