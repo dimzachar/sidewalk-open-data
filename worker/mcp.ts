@@ -98,7 +98,7 @@ const detailed = (key: string, town: Town) => ({
 const partsOf = (widths: Town["widths"]) => [...new Set(widths.map(({ part }) => part))];
 
 const MARKS =
-	"in_the_way lists what hinders a wheelchair or a person walking. No width left there is recorded. " +
+	"in_the_way lists what hinders a wheelchair or a person walking. No width left there is recorded. In Orestiada it is only street_furniture, where the survey says that it gets in the way. " +
 	'extent "side": at one point or more of that side of the block, and nobody recorded where. "none" means that every kind was looked for and none was marked. ' +
 	'extent "place" or "length": places has [kind, metre] or [kind, from, to], in metres along the line of the stretch from its first point, which line_starts gives where the line itself is not shown. ' +
 	"guide_path is the special tiles for blind people along the whole side, a part of it, or none; the word present (Orestiada) means that they are there, and the source does not say along how much. ramps (Orestiada) is what the survey says of the ramps of a whole sidewalk: none, not_to_standard, present (standard not stated) or to_standard, without where they are. Every stretch along that sidewalk repeats the words of Orestiada, so count metres, not stretches as sidewalks. condition is the source's own rating, in its own words, so do not compare towns. Sides called narrower and wider are the two sidewalks of a street whose source does not say which is on which side. A date of null means that the source gives none. " +
@@ -346,7 +346,7 @@ function buildServer(): McpServer {
 			title: "Streets around a point",
 			description:
 				"Road and sidewalk widths of the street stretches within a radius of a point, nearest first, with the total length by kind of sidewalk. " +
-				"In Athens and Chania also what is in the way on each sidewalk, in Athens and Orestiada the guide path for blind people, in Athens, Irakleio (Attica) and Orestiada the condition, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on the sidewalk in 2019. " +
+				"In Athens, Chania and Orestiada also what is in the way on each sidewalk, in Athens and Orestiada the guide path for blind people, in Athens, Irakleio (Attica) and Orestiada the condition, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on the sidewalk in 2019. " +
 				"Use it for questions such as which streets near a school have no sidewalk. The totals count the whole area, not only this page.",
 			inputSchema: z.object({
 				...point,
@@ -461,7 +461,7 @@ function buildServer(): McpServer {
 		{
 			title: "A street by name",
 			description:
-				"Widths along one street, by its Greek name, in Athens and Chania what is in the way on its sidewalks, in Athens, Irakleio (Attica) and Orestiada their condition, in Athens and Orestiada the guide path for blind people, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
+				"Widths along one street, by its Greek name, in Athens, Chania and Orestiada what is in the way on its sidewalks, in Athens, Irakleio (Attica) and Orestiada their condition, in Athens and Orestiada the guide path for blind people, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
 			inputSchema: z.object({
 				town: townName,
 				name: z.string().min(2).max(80).describe("Name in Greek, for example Αβέρωφ"),

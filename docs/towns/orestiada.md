@@ -4,11 +4,12 @@
 
 - The map has 289 lines, one per surveyed sidewalk between two cross streets. 168 have a width. The other 121 are left out.
 - `survey_sidewalk_*_class_m`: `none` (the map says 0), `<1.0`, `1.0-1.65`, `1.65-2.05` or `>2.05`. The class `1.0-1.65` has 1.50 m inside it.
-- It is the gross width ("μικτό πλάτος", PDF page 23), not clear passage. The map says that street furniture gets in the way on 46 of the lines.
+- It is the gross width ("μικτό πλάτος", PDF page 23), not clear passage.
 - `survey_sidewalk_*_condition`: the paving ("ποιότητα δαπέδου"), `good`, `fair` or `poor`. One line has a word of another field there and is blank.
 - `survey_sidewalk_*_ramps`: `none`, `not_to_standard` ("με αποκλίσεις"), `present` (the map says only yes) or `to_standard`. Two lines say that no ramp is needed: these are blank.
 - `survey_sidewalk_*_guide_path`: `present` or `none`. The map does not say along how much of the sidewalk, so this is a column of its own beside Athens' `survey_guide_path_*`. The card and the letter say that it is missing only on sidewalks over 2.05 m wide, as in Athens. The open dataset has every answer.
-- These three are blank where the map says that there is no sidewalk, or gives no width.
+- `survey_sidewalk_*_obstacles`: `furniture` where the map says that street furniture gets in the way ("εμποδίζει", one line has it misspelt), without what it is or where. That is 46 lines, of which 43 are among the 160 sidewalks below. One of the others has an unclear width and two have none. The 106 where it "does not get in the way" and the 10 without any are blank, because the map looked at street furniture only. A sidewalk with the word is something in the way for a wheelchair: `inWay()` in `site/fit.js`. It does not say how much width is left.
+- These four are blank where the map says that there is no sidewalk, or gives no width.
 - `found` in `data/towns/orestiada.json` has the counts for the town report and the council question, as the script prints them. Seven of the 168 lines say that there is no sidewalk, although four of them rate its paving poor and all seven say "no ramps". They are not counted, and neither is the line whose width spans two classes, so the counts are of 160 sidewalks. They are of the whole survey, also of the lines that found no street here.
 - One line of 131 m on Komninon says only "<1.65", which spans two classes. It is blank.
 - `survey_date` is blank. The plan does not state the days of the survey.
@@ -22,9 +23,8 @@ The lines run beside today's OpenStreetMap streets, 5 m from the middle in the m
 
 ## Not used
 
-- The map also says whether street furniture gets in the way, without what it is or where.
 - The [quantities of a sidewalk project of 2018](https://old.orestiada.gr/wp-content/uploads/2019/08/08PrometriseisPezodromia2018_signed.pdf) give length and width of about 60 short stretches to be repaved or built.
 
 ## Terms
 
-The map, the plan and the municipality's site state no reuse terms. Only the width classes, the state of the paving, the ramps and the guide paths are used, with credit to the Municipality of Orestiada and to Lever Development Consultants, who made the plan. Streets: © OpenStreetMap contributors, ODbL.
+The map, the plan and the municipality's site state no reuse terms. Only the width classes, the state of the paving, the ramps, the guide paths and whether street furniture gets in the way are used, with credit to the Municipality of Orestiada and to Lever Development Consultants, who made the plan. Streets: © OpenStreetMap contributors, ODbL.

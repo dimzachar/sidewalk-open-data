@@ -21,7 +21,7 @@ FEATURES = load('data/orestiada.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
 TOWN = load('data/towns/orestiada.json')
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
-BESIDE = ('condition', 'ramps', 'guide_path')
+BESIDE = ('condition', 'ramps', 'guide_path', 'obstacles')
 SIDES = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
 
 def metres():
@@ -51,7 +51,7 @@ def test_the_streets_are_in_the_town():
     assert all(west < x < east and south < y < north for f in FEATURES for x, y in f['geometry']['coordinates'])
 
 def test_what_the_survey_says_beside_the_widths_keeps_to_its_words():
-    words = {'condition': {'good', 'fair', 'poor'}, 'ramps': {'none', 'not_to_standard', 'present', 'to_standard'}, 'guide_path': {'present', 'none'}}
+    words = {'condition': {'good', 'fair', 'poor'}, 'ramps': {'none', 'not_to_standard', 'present', 'to_standard'}, 'guide_path': {'present', 'none'}, 'obstacles': {'furniture'}}
     for k in BESIDE: assert {p[f'survey_sidewalk_{d}_{k}'] for p in ROWS for d in ('left', 'right')} == words[k] | {None}
     assert {f'state.ramps_{w}' for w in words['ramps']} | {f'state.path_{w}' for w in words['guide_path']} == {k for k in TEXT if k.startswith(('state.ramps_', 'state.path_'))}
     for p in ROWS:      # nothing is said of a sidewalk that is missing or has no width
@@ -59,11 +59,17 @@ def test_what_the_survey_says_beside_the_widths_keeps_to_its_words():
             if p[f'survey_sidewalk_{d}_class_m'] in (None, 'none'): assert not any(p[f'survey_sidewalk_{d}_{k}'] for k in BESIDE), p['id']
 
 def test_a_word_of_the_map_is_read_as_it_stands():
-    read = lambda paving, ramps, path: tuple(build.noted({'Δάπεδ': paving, 'Ράμπε': ramps, 'Όδευσ': path}).values())
+    read = lambda paving, ramps, path: tuple(build.noted({'Δάπεδ': paving, 'Ράμπε': ramps, 'Όδευσ': path, 'Αστικ': ''}).values())[:3]
     assert read('Κακή', 'Με αποκλίσεις', 'ΝΑΙ') == ('poor', 'not_to_standard', 'present') and read('Μέτρια', 'NAI', 'OXI') == ('fair', 'present', 'none')      # the second has Latin letters
     assert read('', 'ΟΧΙ', 'ΟΧι') == (None, 'none', 'none')                    # an empty field is unknown
     assert read('Εμποδίζει', 'Δε χρειάζεται', '') == (None, None, None)        # a word of another field, and a sidewalk that needs no ramp
     with pytest.raises(KeyError): read('Άριστη', 'ΟΧΙ', 'ΟΧΙ')
+
+def test_only_furniture_that_gets_in_the_way_has_a_word():
+    """A sidewalk where it does not, or that has none, was not found free: the map asks about street furniture only."""
+    read = lambda said: build.noted({'Δάπεδ': '', 'Ράμπε': '', 'Όδευσ': '', 'Αστικ': said})['obstacles']
+    assert [read(x) for x in ('Εμποδίζει', 'Εμπιδίζει', 'Δεν εμποδίζει', 'ΟΧΙ', 'OXI', '')] == ['furniture', 'furniture', None, None, None, None]
+    with pytest.raises(KeyError): read('Εν μέρει')
 
 # --- the reading
 
@@ -121,6 +127,15 @@ def test_the_card_says_the_paving_the_ramps_and_the_guide_path(visit, lang, loca
     p, d = opened(page, lambda p, d: of(p, d, 'guide_path') == 'none' and of(p, d, 'class_m') in ('<1.0', '1.0-1.65'))      # too narrow for one
     assert T('state.path_none') not in page.inner_text('#card') and not page.problems
 
+@pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
+def test_a_wide_sidewalk_with_furniture_in_the_way_is_not_called_fit_for_a_wheelchair(visit, lang, locale):
+    page = visit(360, 780, town='orestiada', locale=locale); ready(page, False)
+    p, d = opened(page, lambda p, d: of(p, d, 'obstacles') and of(p, d, 'class_m') == '>2.05' and of(p, {'left': 'right', 'right': 'left'}[d], 'class_m') is None)
+    said = page.locator(f'#card dl:has(.sd[data-side={d}]) dt:has(.sd[data-side={d}]) + dd').first.inner_text()
+    assert TEXT['state.obstacles_furniture'][lang] in said and re.sub('<.*?>', '', TEXT['fit.wide'][lang]) in page.inner_text('#fits') and not page.problems
+    page.click(f'{BOX} > summary'); page.wait_for_selector('#ask-body'); assert f"- {TEXT['state.obstacles_furniture']['el']}: " in page.input_value('#ask-body')      # the letter itself is in Greek
+    assert page.evaluate("p => Fit.judge(p, .9)", p) == 'hindered'
+
 def letter(page):
     page.click(f'{BOX} > summary'); page.wait_for_selector('#ask-body'); text = page.input_value('#ask-body')
     assert not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', text); return text, page.locator('#ask-english').text_content()
@@ -130,11 +145,11 @@ def test_the_letter_counts_what_is_missing_and_asks_for_it(visit):
     both = letter(page); metres = Counter()
     for q in walked(p['street_name']):
         for s in ('left', 'right'):
-            metres[f"condition.{of(q, s, 'condition')}"] += q['length_m']; metres[f"state.ramps_{of(q, s, 'ramps')}"] += q['length_m']
+            metres[f"condition.{of(q, s, 'condition')}"] += q['length_m']; metres[f"state.ramps_{of(q, s, 'ramps')}"] += q['length_m']; metres[f"state.obstacles_{of(q, s, 'obstacles')}"] += q['length_m']
             if of(q, s, 'class_m') == '>2.05': metres[f"state.path_{of(q, s, 'guide_path')}"] += q['length_m']
     for text, lang, unit in zip(both, ('el', 'en'), ('μ.', 'm')):
         assert TEXT['ask-town.state_surveyed'][lang] in text and TEXT['ask-town.ask_both'][lang] in text
-        for k in ('condition.poor', 'condition.fair', 'state.ramps_none', 'state.ramps_not_to_standard', 'state.path_none'):
+        for k in ('condition.poor', 'condition.fair', 'state.ramps_none', 'state.ramps_not_to_standard', 'state.path_none', 'state.obstacles_furniture'):
             got = re.search(rf'^- {re.escape(TEXT[k][lang])}: ([\d.]+) {re.escape(unit)}$', text, re.M)
             assert abs(amount(got[1]) - metres[k]) <= 1 if metres[k] else not got, (k, metres[k])
     assert not page.problems
@@ -148,11 +163,11 @@ def test_a_street_in_good_order_that_only_lacks_proper_ramps_is_not_called_worn(
 # --- the report and the question for the council
 
 def test_the_counts_are_of_sidewalks_that_are_there_and_agree_with_the_map():
-    said = lambda paving, ramps, path: {'condition': paving, 'ramps': ramps, 'guide_path': path}
-    lines = [('none', None, said('poor', 'none', 'none')), ('>2.05', None, said('poor', 'not_to_standard', 'none')), ('<1.0', None, said('good', 'none', 'none'))]
-    assert build.tally(lines) == {'sidewalks': 2, 'poor': 1, 'no_ramps': 1, 'ramps_off': 1, 'wide': 1, 'no_path': 1}
+    said = lambda paving, ramps, path, way=None: {'condition': paving, 'ramps': ramps, 'guide_path': path, 'obstacles': way}
+    lines = [('none', None, said('poor', 'none', 'none', 'furniture')), ('>2.05', None, said('poor', 'not_to_standard', 'none', 'furniture')), ('<1.0', None, said('good', 'none', 'none'))]
+    assert build.tally(lines) == {'sidewalks': 2, 'poor': 1, 'no_ramps': 1, 'ramps_off': 1, 'wide': 1, 'no_path': 1, 'furniture': 1}
     n = TOWN['map']['found']; km = lambda wanted: sum(p['length_m'] for p in ROWS for d in ('left', 'right') if p[f'survey_sidewalk_{d}_class_m'] not in (None, 'none') and wanted(p, d)); every = km(lambda p, d: True)
-    for k, column, word in (('poor', 'condition', 'poor'), ('no_ramps', 'ramps', 'none'), ('ramps_off', 'ramps', 'not_to_standard')): assert abs(n[k] / n['sidewalks'] - km(lambda p, d: of(p, d, column) == word) / every) < .06, k      # sidewalks here, metres there
+    for k, column, word in (('poor', 'condition', 'poor'), ('no_ramps', 'ramps', 'none'), ('ramps_off', 'ramps', 'not_to_standard'), ('furniture', 'obstacles', 'furniture')): assert abs(n[k] / n['sidewalks'] - km(lambda p, d: of(p, d, column) == word) / every) < .06, k      # sidewalks here, metres there
     wide = lambda p, d: of(p, d, 'class_m') == '>2.05'; assert abs(n['no_path'] / n['wide'] - km(lambda p, d: wide(p, d) and of(p, d, 'guide_path') == 'none') / km(wide)) < .06
 
 def filled(key, lang): return re.sub(r'\{(\w+)\}', lambda m: str(TOWN['map']['found'][m[1]]), TEXT[key][lang])

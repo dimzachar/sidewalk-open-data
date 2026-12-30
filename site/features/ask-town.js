@@ -277,7 +277,7 @@ function noted(p, rows, app) {
   const worst = all.filter(x => x.bad || x.parked || x.lack).sort((a, b) => b.rank - a.rank || b.next - a.next || b.parked - a.parked || b.bad - a.bad || b.lack - a.lack); if (!worst.length) return null;
   const sides = all.flatMap(x => x.sides.map(s => ({ ...s, m: x.o.m }))), sum = (f, on = sides) => Math.round(on.reduce((n, s) => n + f(s), 0));
   return { worst: worst.slice(0, WORST), all: worst.length, bad: worst.some(x => x.bad), metres: ['poor', 'worn', 'fair', 'good_obstacles'].map(c => [c, sum(s => s.m, sides.filter(s => s.c === c))]).filter(x => x[1]), parked: sum(s => s.parked), trees: sum(s => s.trees),
-    lacking: [['ramps', 'none'], ['ramps', 'not_to_standard'], ['path', 'none'], ...['many', 'some', 'over_7', 'up_to_4', 'under_1.5'].map(k => ['obstacles', k]), ...Fit.POOR.map(k => ['quality', k])].map(([k, v]) => [k, v, sum(s => s.m, sides.filter(s => s[k] === v))]).filter(x => x[2]) };
+    lacking: [['ramps', 'none'], ['ramps', 'not_to_standard'], ['path', 'none'], ...['many', 'some', 'over_7', 'up_to_4', 'under_1.5', 'furniture'].map(k => ['obstacles', k]), ...Fit.POOR.map(k => ['quality', k])].map(([k, v]) => [k, v, sum(s => s.m, sides.filter(s => s[k] === v))]).filter(x => x[2]) };
 }
 /** The same as lines of the text, or none. */
 function state(l, found, town) {

@@ -19,7 +19,7 @@ const Fit = (() => {
   const both = p => (p.survey_sidewalk_narrower_m == null ? SIDES.map(d => range(p, d)) : [p.survey_sidewalk_narrower_m, p.survey_sidewalk_wider_m].map(w => [w, w]));
   // a width that was measured is too narrow only below the need, a class also when it ends there
   const short = ([from, to], need) => to < need || (to === need && from < to);
-  /** What the source of the widths says of obstacles on a whole sidewalk, as a word, or null (Rafina, Kos, Florina). */
+  /** What the source of the widths says of obstacles on a whole sidewalk, as a word, or null (Rafina, Kos, Florina, Orestiada). */
   const onIt = (p, d) => p[`survey_sidewalk_${d}_obstacles`] || null;
   const marked = (p, d) => ![null, '0', 'few'].includes(onIt(p, d));
   /** What the source of the widths says of the condition of a whole sidewalk, as a word, or null (six towns, scripts/read_quality.py). Obstacles are part of it only in the words that begin with "both". */
@@ -28,7 +28,7 @@ const Fit = (() => {
   /** The width left at the narrowest obstacle of a side, where the source measured it. */
   const atObstacle = (p, d) => p[`survey_at_obstacles_${d}_m`];
   /** Whether a source marks something in the way on a side that can leave less than the need. Where it measured what is left at the narrowest point, that figure decides (Piraeus, and the parts of streets that the plan of Chalandri describes).
-      Else every mark counts: a kind of obstacle on the side of a block (Athens), an exact place (Chania), a word for the whole sidewalk (Rafina, Kos, Florina), "good, with obstacles" (Irakleio), or a low rating of damage and obstacles together (worn()). i is 0 or 1, for the left and the right or the narrower and the wider sidewalk. */
+      Else every mark counts: a kind of obstacle on the side of a block (Athens), an exact place (Chania), a word for the whole sidewalk (Rafina, Kos, Florina, Orestiada), "good, with obstacles" (Irakleio), or a low rating of damage and obstacles together (worn()). i is 0 or 1, for the left and the right or the narrower and the wider sidewalk. */
   function inWay(p, i, need) {
     if (p.survey_sidewalk_narrower_m != null) return p[`survey_sidewalk_${['narrower', 'wider'][i]}_condition`] === 'good_obstacles';
     const d = SIDES[i], least = atObstacle(p, d);

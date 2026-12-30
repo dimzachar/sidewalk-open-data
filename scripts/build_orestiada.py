@@ -21,7 +21,9 @@ CLASSES = {'0': 'none', '0-1,00': '<1.0', '0-1,0': '<1.0', '1,0-1,65': '1.0-1.65
 # what the survey says of a sidewalk beside its width, by the start of the field's name: the column, and the words of the map. A word that is not here stops the build
 BESIDE = {'Δάπεδ': ('condition', {'Καλή': 'good', 'Μέτρια': 'fair', 'Κακή': 'poor', 'Εμποδίζει': None}),      # one line has the word of the field for street furniture here
           'Ράμπε': ('ramps', {'ΟΧΙ': 'none', 'ΝΑΙ': 'present', 'Με αποκλίσεις': 'not_to_standard', 'Με αποκλίεσεις': 'not_to_standard', 'Σύμφωνα με προδιαγραφές': 'to_standard', 'Δε χρειάζεται': None}),      # two lines need none
-          'Όδευσ': ('guide_path', {'ΟΧΙ': 'none', 'ΝΑΙ': 'present'})}
+          'Όδευσ': ('guide_path', {'ΟΧΙ': 'none', 'ΝΑΙ': 'present'}),
+          # street furniture. "Does not get in the way" and "none" stay blank: nobody says that nothing else stands there
+          'Αστικ': ('obstacles', {'Εμποδίζει': 'furniture', 'Εμπιδίζει': 'furniture', 'Δεν εμποδίζει': None, 'ΟΧΙ': None})}
 LATIN = str.maketrans('NAIOXι', 'ΝΑΙΟΧΙ')      # some words are typed with Latin letters
 VAGUE = {'<1,65'}                      # one line of 131 m: spans two of the other classes, so it stays blank
 NEAR, FAR, EVERY = 1.5, 13.0, 2.0      # metres from the middle of a street to a line whose side is clear; between readings
@@ -49,7 +51,7 @@ def noted(fields):
 def tally(found):
     """"found" in the map of data/towns/orestiada.json: of the sidewalks that are there, how many have what."""
     there = [(c, more) for c, _, more in found if c != 'none']; wide = [more for c, more in there if c == '>2.05']; n = lambda some, k, v: sum(more[k] == v for more in some); every = [more for _, more in there]
-    return {'sidewalks': len(there), 'poor': n(every, 'condition', 'poor'), 'no_ramps': n(every, 'ramps', 'none'), 'ramps_off': n(every, 'ramps', 'not_to_standard'), 'wide': len(wide), 'no_path': n(wide, 'guide_path', 'none')}
+    return {'sidewalks': len(there), 'poor': n(every, 'condition', 'poor'), 'no_ramps': n(every, 'ramps', 'none'), 'ramps_off': n(every, 'ramps', 'not_to_standard'), 'wide': len(wide), 'no_path': n(wide, 'guide_path', 'none'), 'furniture': n(every, 'obstacles', 'furniture')}
 
 def along(line, ux, uy):
     (x1, y1), (x2, y2) = line.coords[0], line.coords[-1]
