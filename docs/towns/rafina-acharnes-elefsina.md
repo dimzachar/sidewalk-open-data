@@ -37,6 +37,7 @@
 - **Compared by eye**, 30 December 2026: every stretch was looked at on the picture itself. Three stretches had a side with the colour of the street beside it and were taken out, in `WRONG` in `scripts/read_obstacles.py`.
 - Its line for "no sidewalk" agrees with the map of widths: 7.6 km are missing on both, and 0.1 km have a rating here and no sidewalk there. Those stay blank, as do sides whose width is unknown.
 - The map of the whole municipality on page 9 is too coarse and disagrees with the widths. The one of Pikermi on page 11 is not used.
+- The question for the council and the printed report say on how many kilometres the plan finds them, counted from these columns at each build (`on_the_map()` in `scripts/in_the_way.py`, `mapped()` in `site/report.js`).
 
 ## Terms
 

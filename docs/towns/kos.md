@@ -20,6 +20,7 @@
 - **Compared by eye**, 30 December 2026: all 53 stretches were looked at on the picture itself. No mistake was found.
 - The plan does not say how much is left, what the obstacles are or on which day it looked.
 - It is shown on the card and in the letter about a street. There the site no longer calls such a sidewalk wide enough for a wheelchair. It does not say that one can't pass either, because 0.9 m can still be left. With so many streets unknown, "How far in 10 minutes?" is no longer offered here: `tests/test_reach.py` sets the limit.
+- The question for the council and the printed report say on how many kilometres the plan finds them, counted from these columns at each build (`on_the_map()` in `scripts/in_the_way.py`, `mapped()` in `site/report.js`).
 
 ## Terms
 

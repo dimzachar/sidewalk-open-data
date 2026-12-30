@@ -30,6 +30,18 @@
    "en": "Kos",
    "el": "Κως"
   },
+  "obstacles.kos": {
+   "en": "On {bad} of the {all} km of sidewalks that are 1.5 m wide or more on the plan’s map, the same plan marks obstacles that leave less than 1.5 m.",
+   "el": "Σε {bad} από τα {all} χλμ. πεζοδρομίων που στον χάρτη του σχεδίου έχουν πλάτος 1,5 μ. και πάνω, το ίδιο σχέδιο σημειώνει εμπόδια που αφήνουν λιγότερο από 1,5 μ."
+  },
+  "question.text.clear_source.kos": {
+   "en": "The obstacles: PDF page 33 of the same plan.",
+   "el": "Τα εμπόδια: σελίδα 33 του PDF του ίδιου σχεδίου."
+  },
+  "obstacles.basis.kos": {
+   "en": "From the maps on PDF pages 32 and 33, for the area behind the harbour. Each side of a street counts by itself. The plan does not say how much is left or what stands there, nor the day. A sidewalk without the mark can have obstacles too.",
+   "el": "Από τους χάρτες στις σελίδες 32 και 33 του PDF, για την περιοχή πίσω από το λιμάνι. Κάθε πλευρά του δρόμου μετρά χωριστά. Το σχέδιο δεν λέει πόσο πλάτος μένει ή τι υπάρχει εκεί, ούτε την ημέρα. Και ένα πεζοδρόμιο χωρίς τη σήμανση μπορεί να έχει εμπόδια."
+  },
   "headline.kos": {
    "en": "In central Kos town, {n}% of sidewalks are under 1.5 m wide",
    "el": "Στο κέντρο της πόλης της Κω, το {n}% των πεζοδρομίων έχει πλάτος κάτω από 1,5 μ."
