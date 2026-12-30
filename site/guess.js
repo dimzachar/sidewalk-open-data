@@ -61,7 +61,7 @@ const Guess = (() => {
     for (const { o, names } of gone) { const f = whole(names); if (f) add({ missing: o }, f, Infinity); }
     for (const s of streets) {
       const name = s.words ||= s.plain.map((w, i) => [w, s.sound[i]]);
-      if (name.some(w => typed.some((_, i) => of(i, w) < Infinity))) for (const { town, part, long, size } of s.at) { const f = fit(name, towns[town].flat()); if (f) add({ street: s.name, town, part, long }, f, size); }
+      if (name.some(w => typed.some((_, i) => of(i, w) < Infinity))) for (const { town, part, long, size } of s.at) { const f = fit(name, towns[town].flat()); if (f) add({ street: s.name, also: s.also, town, part, long }, f, size); }
     }
     for (const o of areas) { const f = o.names.map(n => fit(n, towns[o.town].flat())).find(f => f?.full); if (f) add(o, f, o.size); }
     const found = [...best.values()], least = Math.min(...found.map(o => o.cost));
