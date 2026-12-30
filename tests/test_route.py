@@ -168,3 +168,25 @@ def test_a_footpath_on_a_route_links_to_its_source(visit):
     assert path.locator('a').get_attribute('href').startswith('https://www.openstreetmap.org/way/') and not english(page)
     page.click('#walk summary'); page.wait_for_function("!document.querySelector('.wk-line')")
     assert not page.problems
+
+ENDS = """() => {
+  const c = (x, y) => [23.7 + x / (111320 * Math.cos(38 * Math.PI / 180)), 38 + y / 110950], street = (id, ...xy) => ({id, xy: xy.map(p => c(...p))});
+  // two squares below a long street, each joined to it by steps only, and a street of its own far away
+  const net = Walk.network([street('long-1', [0, 0], [100, 0]), street('long-2', [100, 0], [700, 0]), street('long-3', [700, 0], [900, 0]), street('steps1', [100, 0], [100, 40]), street('square1', [100, 40], [150, 40]), street('steps2', [700, 0], [700, 60]), street('square2', [700, 60], [750, 60]),
+    street('far', [300, 500], [400, 500])], {kinds: p => Array(2).fill(p.id.startsWith('steps') ? 'steps' : 'wide')});
+  const trip = (a, b, noSteps, school) => { const r = Walk.ends(net, c(...a), c(...b), {noSteps}, school); return r && [...[r.A, r.B].map(s => s.e.p.id.split('-')[0]), r.from, r.to]; };
+  return {over: trip([130, 40], [300, 0], false), from: trip([130, 40], [300, 0], true), to: trip([300, 0], [130, 40], true), both: trip([130, 40], [730, 60], true), school: trip([130, 40], [730, 60], true, true),
+    near: trip([130, 40], [140, 40], true), none: trip([130, 40], [350, 500], true)};
+}"""
+def test_an_end_that_only_steps_lead_to_moves_to_the_nearest_street_that_works(visit):
+    got = with_routes(ready(visit())).evaluate(ENDS)
+    assert got['over'] == ['square1', 'long', False, False], 'with steps nothing moves'
+    assert got['from'] == ['long', 'long', True, False] and got['to'] == ['long', 'long', False, True] and got['both'] == ['long', 'long', True, True]
+    assert got['near'] == ['square1', 'square1', False, False] and got['none'] is None, 'a street that nothing leads to is not joined by a jump'
+
+def test_a_wheelchair_gets_a_route_from_syntagma_square_and_is_told_where_it_starts(visit):
+    page = ready(visit(town='athens')); page.click('#walk > summary'); page.click('#wk-opts > summary'); page.click('#wk-steps')
+    for box, name in (('#wk-from', 'Syntagma Square'), ('#wk-to', 'Omonia')): page.fill(box, name); page.press(box, 'Enter')      # Omonia: as it sounds, the map has Ομόνοια
+    page.locator('#wk-out').wait_for(); told = page.inner_text('#wk-msg')
+    assert 'without steps' in told and 'starts on the nearest street' in told and 'ends on' not in told and 'steps' not in page.inner_text('#wk-tab')
+    page.click('#wk-steps'); assert page.inner_text('#wk-msg') == '' and not page.problems

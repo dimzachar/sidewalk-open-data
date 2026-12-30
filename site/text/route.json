@@ -18,6 +18,8 @@
  "route.not_found": {"en": "No street or place with that name in this town.", "el": "Δεν βρέθηκε δρόμος ή σημείο με αυτό το όνομα σε αυτόν τον οικισμό."},
  "route.no_way": {"en": "The mapped streets do not connect these two points.", "el": "Οι δρόμοι του χάρτη δεν συνδέουν αυτά τα δύο σημεία."},
  "route.no_way_steps": {"en": "The mapped streets do not connect these two points without steps.", "el": "Οι δρόμοι του χάρτη δεν συνδέουν αυτά τα δύο σημεία χωρίς σκαλοπάτια."},
+ "route.moved_from": {"en": "This route starts on the nearest street that works, {m} from your start.", "el": "Η διαδρομή ξεκινά από τον πλησιέστερο δρόμο που γίνεται, {m} από την αρχή που διαλέξατε."},
+ "route.moved_to": {"en": "This route ends on the nearest street that works, {m} from your destination.", "el": "Η διαδρομή τελειώνει στον πλησιέστερο δρόμο που γίνεται, {m} από τον προορισμό που διαλέξατε."},
  "route.same_place": {"en": "Start and end are the same place.", "el": "Η αρχή και το τέλος είναι το ίδιο σημείο."},
  "route.near": {"en": "Near {street}", "el": "Κοντά: {street}"},
  "route.near_unnamed": {"en": "Near an unnamed street", "el": "Κοντά σε δρόμο χωρίς όνομα"},

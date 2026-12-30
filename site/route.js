@@ -114,10 +114,15 @@ const Walk = (() => {
         from = i;
       }
     }
-    // streets that can be reached from each other are in one group
-    const head = nodes.map((_, i) => i), top = n => { while (head[n] !== n) n = head[n] = head[head[n]]; return n; };
-    for (const e of edges) head[top(e.a)] = top(e.b);
-    for (const e of edges) e.group = top(e.a);
+    // streets that can be reached from each other are in one group, and in one `dry` group when no steps are needed for it
+    const joined = some => {
+      const head = nodes.map((_, i) => i), top = n => { while (head[n] !== n) n = head[n] = head[head[n]]; return n; };
+      for (const e of some) head[top(e.a)] = top(e.b);
+      return e => top(e.a);
+    };
+    const flatOnes = edges.filter(e => e.kinds[0] !== 'steps'), group = joined(edges), dry = joined(flatOnes);
+    for (const e of edges) e.group = group(e);
+    for (const e of flatOnes) e.dry = dry(e);
     // The corners of a junction lie between neighbouring streets. Without crossings the whole junction is one corner.
     const meet = nodes.map(() => []), links = [];
     for (const e of edges) {
@@ -141,16 +146,20 @@ const Walk = (() => {
         if (l !== r) links[l].push({ e, end, at: r }), links[r].push({ e, end, at: l });
       }
     }
-    return { edges, links, sides, scale };
+    // the group with the most metres of street, see ends()
+    const most = id => { const m = {}; for (const e of edges) if (id(e) !== undefined) m[id(e)] = (m[id(e)] || 0) + e.m; return +Object.keys(m).sort((a, b) => m[b] - m[a])[0]; };
+    return { edges, links, sides, scale, main: { group: most(e => e.group), dry: most(e => e.dry) } };
   }
 
+  const groupOf = (e, noSteps) => (noSteps ? e.dry : e.group);
+
   /** The nearest place on a street or footpath. A street that only links the measured ones is no place to start or end.
-      With a group, only the streets of that group count. null when none is within reach. */
+      With a group, only the streets of that group count (see groupOf). null when none is within reach. */
   function snap(net, c, noSteps, group) {
     const [MX, MY] = net.scale;
     let best = null;
     for (const e of net.edges) {
-      if (e.p.link || (noSteps && e.kinds[0] === 'steps') || (group !== undefined && e.group !== group)) continue;
+      if (e.p.link || (noSteps && e.kinds[0] === 'steps') || (group !== undefined && groupOf(e, noSteps) !== group)) continue;
       for (let i = 1; i < e.xy.length; i++) {
         const [a, b] = [e.xy[i - 1], e.xy[i]], dx = (b[0] - a[0]) * MX, dy = (b[1] - a[1]) * MY;
         const t = Math.max(0, Math.min(1, ((c[0] - a[0]) * MX * dx + (c[1] - a[1]) * MY * dy) / (dx * dx + dy * dy || 1)));
@@ -251,6 +260,19 @@ const Walk = (() => {
     return told(steps);
   }
 
+  /** The cheapest way, also where one end lies on a piece of street that nothing joins to the other end, or only steps, as in the middle of Syntagma Square. That end then moves to
+      the nearest street within REACH that is joined to the other one, or both move to the town's main streets. null, or the two ends and which of them moved. school: whether the second one is a school. */
+  function ends(net, from, to, o, school) {
+    const at = (c, group) => snap(net, c, o.noSteps, group), id = s => groupOf(s.e, o.noSteps);
+    const A = at(from), B = at(to);
+    if (!A || !B) return null;
+    const moved = (X, Y) => X && Y && { A: X, B: Y, from: X !== A, to: Y !== B }, extra = r => r.A.d - A.d + r.B.d - B.d;
+    if (id(A) === id(B)) return moved(A, B);
+    if (school) return moved(A, at(to, id(A))) || moved(at(from, id(B)), B); // nobody recorded where its gate is, so the route ends on the nearest street that it can reach
+    const main = groupOf(net.main, o.noSteps);
+    return [moved(at(from, id(B)), B), moved(A, at(to, id(A)))].filter(Boolean).sort((a, b) => extra(a) - extra(b))[0] || moved(at(from, main), at(to, main)) || null;
+  }
+
   /** How many of these points lie on the route's own line. */
   function passed(route, points) {
     const scale = flat(route.legs[0].xy[0]), [MX, MY] = scale;
@@ -275,7 +297,7 @@ const Walk = (() => {
       With six numbers in the link it is a round walk: its start and two junctions on the way (round.js), and its time is among the choices.
       `passes(parts)` draws the streets of these parts of the town as well, and says whether all of them loaded.
       For a walk to a school it is {school}, with the point of the school as lat,lon, or empty when the visitor has yet to choose one. */
-  function panel({ map, miss, roads, words, town, part, way, passes, open, script, get, spot, esc, spell, written, plain, fault, T }) {
+  function panel({ map, miss, roads, words, town, part, way, passes, open, script, get, spot, esc, spell, written, plain, sound, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
     const round = m => Math.round(m / 10) * 10, metres = m => (m && round(m) === 0 ? T('route.under') : T('m', { w: round(m) }));
     const CHOICES = ['unknown', 'steps', 'ramps'], ENDS = ['from', 'to'], at = {}, marks = {};
@@ -288,7 +310,7 @@ const Walk = (() => {
     let linked = false; // whether the address of the page is that of a route
     const net = () => nets[area], on = k => !$(`wk-${k}`).hidden && $(`wk-${k}`).getAttribute('aria-pressed') === 'true';
     let said = [];
-    const say = (key, values) => ((said = [key, values]), ($('wk-msg').textContent = key ? T(key, values) : ''));
+    const say = (key, values, ...more) => ((said = [key, values, ...more]), ($('wk-msg').textContent = [key && T(key, values), ...more.map(([k, v]) => T(k, v))].filter(Boolean).join(' ')));
     let loop = false, time = 'thirty', walks = [], nth = 0, asked = 0; // whether a round walk is wanted, how long, those that were found, and which of them is shown
     const blocks = {}; // for each town its streets without a name, from nameless.js. Where only a point says where one is, it stays "Unnamed street": nobody walks by coordinates
     const block = p => { const b = !p.street_name && blocks[area]?.get(p.id); return b?.how ? b : null; }, lang = () => document.documentElement.lang;
@@ -409,8 +431,8 @@ const Walk = (() => {
     /** Looks for a neighbourhood of that name, once no street or place has it. */
     async function quarter(which, typed) {
       const a = area, before = $(`wk-${which}`).value, { places, named } = await get('neighbourhoods.json');
-      const own = named.filter(([, , , i]) => places[i][0] === a), like = ([el, en]) => [plain(el), plain(latin(el)), plain(en || '')];
-      const o = own.find(n => like(n).includes(typed)) || own.find(n => like(n).some(x => x.includes(typed)));
+      const own = named.filter(([, , , i]) => places[i][0] === a), like = ([el, en]) => [plain(el), plain(latin(el)), plain(en || '')], heard = sound(typed);
+      const o = own.find(n => like(n).includes(typed)) || own.find(n => like(n).some(x => x.includes(typed))) || own.find(n => like(n).some(x => sound(x) === heard));
       if (!o || a !== area || before !== $(`wk-${which}`).value) return !!o;
       return set(which, [o[4], o[5]], { name: o[0] }), true;
     }
@@ -498,14 +520,13 @@ const Walk = (() => {
       wipe();
       if (!at.from || !at.to || !net()) return;
       const noSteps = on('steps'), avoidUnknown = on('unknown'), avoidRamps = on('ramps');
-      const A = snap(net(), at.from.c, noSteps), B = snap(net(), at.to.c, noSteps, at.to.known?.school && A ? A.e.group : undefined), o = { noSteps, avoidUnknown };
-      const short = A && B && find(net(), A, B, o);
-      if (!short) {
-        miss('route');
-        return noSteps ? say('route.no_way_steps') : say('route.no_way');
-      }
+      const o = { noSteps, avoidUnknown }, school = !!at.to.known?.school, both = ends(net(), at.from.c, at.to.c, o, school), { A, B } = both || {};
+      const short = both && find(net(), A, B, o);
+      const noWay = noSteps ? 'route.no_way_steps' : 'route.no_way';
+      if (!short) return miss('route'), say(noWay);
       if (short.m < 1) return say('route.same_place');
-      say();
+      const moved = [both.from && ['route.moved_from', { m: metres(A.d) }], both.to && !school && ['route.moved_to', { m: metres(B.d) }]].filter(Boolean);
+      moved.length ? say(noWay, {}, ...moved) : say();
       const more = find(net(), A, B, { ...o, sidewalk: true, avoidRamps });
       const alike = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].every(k => Math.abs((a[k] || 0) - (b[k] || 0)) < 1);
       routes = { more, short, avoidRamps, noSteps, same: more.m - short.m < 1 && (!net().ramps || (alike(more.by, short.by) && alike(more.over, short.over))) };
@@ -545,7 +566,7 @@ const Walk = (() => {
         middle: (p, side) => !!p.street_name && Finds.divided(p, side, named.get(p.street_name) || []),
         // the point stays in the page: it is no start of the panel, so that no address and no link holds it
         again(c) {
-          const A = snap(n, c, o.noSteps), B = A && snap(n, to.c, o.noSteps, A.e.group), way = B && find(n, A, B, best);
+          const A = snap(n, c, o.noSteps), B = A && snap(n, to.c, o.noSteps, groupOf(A.e, o.noSteps)), way = B && find(n, A, B, best);
           return way?.legs.length ? way : null;
         },
         done() { (guide = null), draw(), $('wk-go').scrollIntoView({ block: 'center' }), $('wk-go').focus({ preventScroll: true }); },
@@ -740,5 +761,5 @@ const Walk = (() => {
       },
     };
   }
-  return { kindOf, kindsOf, levels, unpack, network, snap, slice, find, queue, told, passed, apart, EXTRA, CROSS, DETOUR, foot, panel };
+  return { kindOf, kindsOf, levels, unpack, network, snap, slice, find, ends, queue, told, passed, apart, EXTRA, CROSS, DETOUR, foot, panel };
 })();
