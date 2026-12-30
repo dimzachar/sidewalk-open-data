@@ -1,0 +1,113 @@
+"""How the plans of six towns rate the condition of each sidewalk: on the card of a street, and in the letter to the municipality (scripts/read_quality.py)."""
+import csv, json, re, sys
+from collections import Counter
+from pathlib import Path
+import pytest
+import town_files
+from conftest import unfold
+from test_ask_town import BOX
+from test_figures import amount
+from test_map import english, ready
+
+ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+import read_quality as read
+from in_the_way import to_m
+from shapely import unary_union
+from shapely.geometry import LineString
+
+TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
+TOWNS = town_files.towns(ROOT / 'data')
+DATA = {town: json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'] for town in read.MAPS}
+SIDES = ('left', 'right')
+FINE = {'both_good', 'both_high', 'both_excellent', 'high', 'paving_good'}      # no reason to write
+WORST = {'both_not_good', 'both_very_low', 'very_low', 'paving_poor'}
+IN_THE_WAY = {'both_not_good', 'both_very_low', 'both_low'}      # obstacles are part of what these plans rate
+said = lambda p, d: p[f'survey_sidewalk_{d}_quality']
+width = lambda p, d: p[f'survey_sidewalk_{d}_class_m']
+wide = lambda p, d: width(p, d) in ('1.0-1.5', '≥1.5', '1.5-2.1', '1.6-2.0', '>2.0', '>2.1')      # 0.9 m or more
+walked = lambda p: p['street_name'] and p['road_class'] not in ('pedestrian', 'steps')
+
+# --- the data
+
+@pytest.mark.parametrize('town', DATA)
+def test_only_a_sidewalk_with_a_width_has_a_word_and_only_the_plan_s_own(town):
+    rows = [f['properties'] for f in DATA[town]]
+    assert {said(p, d) for p in rows for d in SIDES} - {None} == set(read.WORDS[town])
+    for p in rows:
+        for d in SIDES: assert said(p, d) is None or width(p, d) not in (None, 'none'), p['id']
+    with open(ROOT / f'data/{town}.csv', encoding='utf-8-sig', newline='') as f: assert [[r[f'survey_sidewalk_{d}_quality'] or None for d in SIDES] for r in csv.DictReader(f)] == [[said(p, d) for d in SIDES] for p in rows]
+
+def test_the_length_of_each_word_is_the_one_in_the_notes():
+    want = {'acharnes': {'both_good': 11.4, 'both_not_good': 18.5}, 'elefsina': {'both_good': 25.6, 'both_not_good': 34.7}, 'chalkida': {'both_good': 31.3, 'both_not_good': 16.4},
+            'agioi-anargyroi-kamatero': {'both_very_low': 1.1, 'both_low': 3.2, 'both_medium': 1.5, 'both_high': 1.4, 'both_excellent': .1},
+            'elliniko-argyroupoli': {'paving_good': 3.7, 'paving_fair': 13.4, 'paving_poor': 13.6}, 'chaidari': {'very_low': .5, 'low': 1.9, 'medium': 3.6, 'high': 1.2}}
+    for town, lengths in want.items():
+        km = Counter()
+        for f in DATA[town]:
+            for d in SIDES: km[said(f['properties'], d)] += f['properties']['length_m'] / 1000
+        del km[None]; assert {k: round(v, 1) for k, v in km.items()} == lengths, town
+
+def test_what_the_map_shows_is_left_out_where_it_can_t_be_told():
+    line = LineString([(0, 0), (50, 0)]); row = {'length_m': 50.0, 'survey_sidewalk_left_class_m': '≥1.5', 'survey_sidewalk_right_class_m': None}
+    keep = lambda got, name='1-0', **more: tuple(read.words('elefsina', name, {**row, **more}, {'1-0': (line, got), '31955526-0': (line, got)}).values()); both = {1: 'both_good', -1: 'both_not_good'}
+    assert keep(both) == ('both_good', None) and keep(both, survey_sidewalk_left_class_m='none') == (None, None)      # no width, or no sidewalk
+    assert keep({1: 'none', -1: None}) == (None, None) and keep(both, length_m=80.0) == (None, None) and keep(both, '2-0') == (None, None)
+    assert keep(both, '31955526-0', survey_sidewalk_right_class_m='≥1.5') == ('both_good', None)      # taken out by eye
+
+@pytest.mark.parametrize('town', DATA)
+def test_it_stays_on_the_card_and_in_the_letter(town):
+    """Cleared for these two only: no list, question, letter about a school or shared table has it."""
+    assert json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['open_data']['town']['marks_left_out']['condition']
+    said = [t for k, v in TEXT.items() if k.startswith('state.quality_') and k.split('_', 1)[1] in read.WORDS[town] and k != 'state.quality_both_good' for t in v.values()]
+    for f in (ROOT / '_site').glob(f'{town}-*.json'):
+        body = f.read_text(encoding='utf8'); assert '_quality' not in body and not [t for t in said if t in body], f.name
+
+def test_nothing_says_that_a_way_is_free_and_each_town_says_what_its_plan_rates():
+    for town in DATA:
+        for lang, slabs, unknown in (('en', 'obstacles', 'does not'), ('el', 'εμπόδια', 'δεν')):
+            text = TEXT[f'read.{town}_quality'][lang]; assert slabs in text and unknown in text.lower() and not re.search(r'clear passage|ελεύθερη ζώνη|1[.,]5', text)
+            assert (slabs in TEXT[f'ask-town.state_quality.{town}'][lang]) == read.WORDS[town][0].startswith('both')      # the letter speaks of obstacles only where the plan rates them
+
+# --- the page
+
+def stretch(page, town, wanted):
+    """Open the first stretch for which wanted(its row) holds, by its link."""
+    f = next(f for f in DATA[town] if walked(f['properties']) and wanted(f['properties'])); p = f['properties']; (a, b), (c, d) = f['geometry']['coordinates'][0], f['geometry']['coordinates'][-1]
+    page.goto('about:blank'); page.goto(f"{page.site}#{town}/{p['id']}/{(b + d) / 2:.5f},{(a + c) / 2:.5f}")
+    page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=p['street_name']); unfold(page); return p
+
+@pytest.mark.parametrize('town, locale', [(t, ('el-GR', 'en-GB')[i % 2]) for i, t in enumerate(DATA)])
+def test_the_card_says_it_beside_each_width(visit, town, locale):
+    page = visit(390, 844, town=town, locale=locale); ready(page, False); lang = locale[:2]; low = IN_THE_WAY if read.WORDS[town][0].startswith('both') else WORST | {'paving_fair', 'low'}
+    p = stretch(page, town, lambda p: any(wide(p, d) for d in SIDES) and all(said(p, d) in low for d in SIDES if wide(p, d)))
+    for d in SIDES:
+        if not said(p, d): continue
+        assert page.locator(f'#card dl:has(.sd[data-side={d}]) dt:has(.sd[data-side={d}]) + dd').first.inner_text().endswith(', ' + TEXT[f'state.quality_{said(p, d)}'][lang])
+    assert page.inner_html('#fits').startswith(TEXT['fit.wide' if low is IN_THE_WAY else 'fit.fits'][lang]) and TOWNS[town]['state'] == 'quality' and not page.problems
+    source = json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['sources'][town]; assert source['title' if lang == 'en' else 'title_el'] in page.inner_text('#card')
+    if lang == 'el': assert not english(page) - {'PDF'}
+    page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390
+
+@pytest.mark.parametrize('town', DATA)
+def test_the_letter_adds_up_the_metres_of_the_street_and_names_the_worst_parts(visit, town):
+    page = visit(town=town, locale='en-GB'); ready(page, False)
+    low = lambda p: any(said(p, d) in WORST for d in SIDES); rows = [f['properties'] for f in DATA[town] if walked(f['properties'])]
+    at = lambda n: [LineString([to_m(*c) for c in f['geometry']['coordinates']]).buffer(140) for f in DATA[town] if f['properties']['street_name'] == n]
+    one = {n for n in {p['street_name'] for p in rows if low(p)} if unary_union(at(n)).geom_type == 'Polygon'}      # pieces over 300 m apart are two streets for the letter
+    name = Counter(p['street_name'] for p in rows if p['street_name'] in one and low(p)).most_common(1)[0][0]
+    stretch(page, town, lambda p: p['street_name'] == name and low(p)); page.click(f'{BOX} > summary'); page.wait_for_selector('#ask-body'); text = page.input_value('#ask-body')
+    assert not re.search(r'undefined|NaN|null|state[._]|[{}<>]|\n\n\n', text); metres = Counter()
+    for f in DATA[town]:
+        p = f['properties']
+        if p['street_name'] == name and walked(p):
+            for d in SIDES: metres[said(p, d)] += p['length_m']
+    for k in read.WORDS[town]:
+        line = re.search(rf"^- {re.escape(TEXT[f'state.quality_{k}']['el'])}: ([\d.]+) μ\.$", text, re.M)
+        assert bool(line) == (k not in FINE and metres[k] > 0) and (not line or abs(amount(line[1]) - metres[k]) <= 1), (k, metres)
+    assert TEXT[f'ask-town.state_quality.{town}']['el'] in text and TEXT[f'ask-town.state_quality.{town}']['en'] in page.locator('#ask-english').text_content()
+    head = TEXT['ask-town.state_worst_rated']['el']
+    if head in text:
+        tail = [r for r in text.split(head)[1].split('\n\n')[0].split('\n') if r.startswith('- ')]; assert len(tail) == 3
+        assert any(TEXT[f'state.quality_{k}']['el'] in tail[0] for k in WORST & set(read.WORDS[town]))
+    assert not page.problems

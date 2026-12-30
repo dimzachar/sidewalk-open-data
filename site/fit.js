@@ -22,10 +22,13 @@ const Fit = (() => {
   /** What the source of the widths says of obstacles on a whole sidewalk, as a word, or null (Rafina, Kos, Florina). */
   const onIt = (p, d) => p[`survey_sidewalk_${d}_obstacles`] || null;
   const marked = (p, d) => ![null, '0', 'few'].includes(onIt(p, d));
+  /** What the source of the widths says of the condition of a whole sidewalk, as a word, or null (six towns, scripts/read_quality.py). Obstacles are part of it only in the words that begin with "both". */
+  const quality = (p, d) => p[`survey_sidewalk_${d}_quality`] || null;
+  const worn = (p, d) => ['both_not_good', 'both_very_low', 'both_low'].includes(quality(p, d));
   /** The width left at the narrowest obstacle of a side, where the source measured it. */
   const atObstacle = (p, d) => p[`survey_at_obstacles_${d}_m`];
   /** Whether a source marks something in the way on a side that can leave less than the need. Where it measured what is left at the narrowest point, that figure decides (Piraeus, and the parts of streets that the plan of Chalandri describes).
-      Else every mark counts: a kind of obstacle on the side of a block (Athens), an exact place (Chania), a word for the whole sidewalk (Rafina, Kos, Florina), or "good, with obstacles" (Irakleio). i is 0 or 1, for the left and the right or the narrower and the wider sidewalk. */
+      Else every mark counts: a kind of obstacle on the side of a block (Athens), an exact place (Chania), a word for the whole sidewalk (Rafina, Kos, Florina), "good, with obstacles" (Irakleio), or a low rating of damage and obstacles together (worn()). i is 0 or 1, for the left and the right or the narrower and the wider sidewalk. */
   function inWay(p, i, need) {
     if (p.survey_sidewalk_narrower_m != null) return p[`survey_sidewalk_${['narrower', 'wider'][i]}_condition`] === 'good_obstacles';
     const d = SIDES[i], least = atObstacle(p, d);
@@ -34,10 +37,10 @@ const Fit = (() => {
       const e = !p[`visit_obstacles_${d}`] && p[`visit_obstacles_${SIDES[1 - i]}`] === 'part' ? SIDES[1 - i] : d;
       return p[`visit_obstacles_${e}`] === 'unmeasured' || (p[`visit_at_obstacles_${e}_m`] ?? Infinity) < need;
     }
-    return marked(p, d) || (p[`survey_obstacles_${d}`] || 'none') !== 'none' || !!p[`survey_marks_${d}`] || p[`survey_sidewalk_${d}_condition`] === 'good_obstacles';
+    return marked(p, d) || worn(p, d) || (p[`survey_obstacles_${d}`] || 'none') !== 'none' || !!p[`survey_marks_${d}`] || p[`survey_sidewalk_${d}_condition`] === 'good_obstacles';
   }
   /** Whether the source of this stretch looked for something in the way on any side, also where it found none. */
-  const looked = p => !!p.visit_date || ['left', 'right', 'narrower', 'wider'].some(d => atObstacle(p, d) != null || onIt(p, d) || p[`survey_obstacles_${d}`] || p[`survey_marks_${d}`] || p[`survey_sidewalk_${d}_condition`] === 'good_obstacles');
+  const looked = p => !!p.visit_date || ['left', 'right', 'narrower', 'wider'].some(d => atObstacle(p, d) != null || onIt(p, d) || quality(p, d)?.startsWith('both') || p[`survey_obstacles_${d}`] || p[`survey_marks_${d}`] || p[`survey_sidewalk_${d}_condition`] === 'good_obstacles');
   /** One wide side with nothing marked in the way is enough: 'fits'. 'hindered' when every wide side has something. The street is too narrow only when both sides are known to be. */
   function judge(p, need) {
     const s = both(p), wide = [0, 1].filter(i => s[i] && s[i][0] >= need);
@@ -83,12 +86,14 @@ const Fit = (() => {
     const at = x => p[`survey_guide_path_${x}`] || null, other = at(d === 'left' ? 'right' : 'left');
     return at(d) !== 'none' || (range(p, d)?.[0] >= 2 && !(p.road_class === 'calmed' && ['whole', 'part'].includes(other))) ? at(d) : null;
   };
-  /** What a survey says of a whole sidewalk, as {ramps, path, obstacles}, each a word or null: ramps and guide path in Orestiada, obstacles as in onIt(). A missing guide path is said only where the sidewalk is over 2 m wide, as in guide(). */
-  const extras = (p, d) => { const path = p[`survey_sidewalk_${d}_guide_path`]; return { ramps: p[`survey_sidewalk_${d}_ramps`] || null, path: path && (path !== 'none' || range(p, d)?.[0] >= 2) ? path : null, obstacles: onIt(p, d) }; };
-  /** Whether that is something to repair: no ramps, ramps that are not to standard, no guide path, or obstacles. */
-  const lacks = (p, d) => { const { ramps, path } = extras(p, d); return ['none', 'not_to_standard'].includes(ramps) || path === 'none' || marked(p, d); };
+  /** What a survey says of a whole sidewalk, as {ramps, path, obstacles, quality}, each a word or null: ramps and guide path in Orestiada, obstacles as in onIt(), quality as in quality(). A missing guide path is said only where the sidewalk is over 2 m wide, as in guide(). */
+  const extras = (p, d) => { const path = p[`survey_sidewalk_${d}_guide_path`]; return { ramps: p[`survey_sidewalk_${d}_ramps`] || null, path: path && (path !== 'none' || range(p, d)?.[0] >= 2) ? path : null, obstacles: onIt(p, d), quality: quality(p, d) }; };
+  /** The words of quality() that are a reason to write, the worst first in every town. */
+  const POOR = ['both_not_good', 'both_very_low', 'very_low', 'paving_poor', 'both_low', 'low', 'both_medium', 'medium', 'paving_fair'];
+  /** Whether that is something to repair: no ramps, ramps that are not to standard, no guide path, obstacles, or a condition that is not good. */
+  const lacks = (p, d) => { const { ramps, path } = extras(p, d); return ['none', 'not_to_standard'].includes(ramps) || path === 'none' || marked(p, d) || POOR.includes(quality(p, d)); };
   /** What a side has in a wheelchair's way that can be moved, only where the sidewalk itself has the survey's widest class, over 2 m on average: there clearing it can be enough. A narrower class does not show that.
       loose() in scripts/in_the_way.py is the same. */
   const loose = (p, d) => (p[`survey_sidewalk_${d}_class_m`] === '>2.0' ? (p[`survey_obstacles_${d}`] || '').split(';').filter(k => TOWNS[p.settlement].loose?.includes(k)) : []);
-  return { judge, card, part, wide, inWay, looked, guide, extras, lacks, atObstacle, cramped, loose };
+  return { judge, card, part, wide, inWay, looked, guide, extras, lacks, atObstacle, cramped, loose, POOR };
 })();

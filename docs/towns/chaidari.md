@@ -17,6 +17,14 @@ The picture is 605 x 428 pixels, and one pixel is 5 m. A street has two lines, o
 - **Streets with a class on one side only**, 30 December 2026: laid beside the plan again. 32 sides (1.4 km) came from a single line whose side can't be told, and are blank now.
 - **On test maps with known classes, moved sideways at random, about 97% of the readings were right.** The mistakes are mostly between neighbouring classes. The real picture is less clean than the test maps, so expect more of them here.
 
+## Quality of the sidewalks
+
+`python scripts/read_quality.py <cache_dir> data chaidari` reads figure 12 (PDF page 22). `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` have the four steps of the plan: `very_low` (0.5 km of street sides), `low` (1.9 km), `medium` (3.6 km) and `high` (1.2 km, "good" in the plan). **The plan does not explain what it rates**, so the texts say that, and the rating changes nothing in "Wheelchair, pram". It is on the card of a street and in the letter about it only (`"state": "quality"`): no list, report, question, grade or shared table reads it.
+
+- The plan's shares are 28.2% low or very low, 50.1% fair and 21.7% good. The lengths read here give 33%, 50% and 17%.
+- **Compared by eye**, 30 December 2026: every stretch with a word was looked at beside the plan. Ten of 108 stretches had a side whose line can't be told from another, and those sides were taken out, in `WRONG` in `scripts/read_quality.py`.
+- A side whose width is unknown, or that has no sidewalk, has no word.
+
 ## Terms
 
 Chaidari widths: Municipality of Chaidari, mobility plan, stage 2, by LEVER Development Consultants. The [site's terms](https://www.haidari.gr/politiki-aporitou/) offer its content under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/gr/). Changed here: read from a map and joined to OpenStreetMap streets. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.

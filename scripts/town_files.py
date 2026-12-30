@@ -3,7 +3,7 @@
 A new town adds its own file and changes no shared one, so two towns can be added at the same time.
 
 map        what the page does with the town: where it starts, which views it has data for, which file it loads (see README, "Adding a town")
-           state: its survey also rates each sidewalk, and the letter to the municipality says so: "rated", "counted" where it counts trees and illegally parked vehicles too, "surveyed" where it records ramps and the guide path, or "obstacles" where it marks obstacles (read_obstacles.py)
+           state: its survey also rates each sidewalk, and the letter to the municipality says so: "rated", "counted" where it counts trees and illegally parked vehicles too, "surveyed" where it records ramps and the guide path, "obstacles" where it marks obstacles (read_obstacles.py), or "quality" where a second map of the plan rates the sidewalks (read_quality.py)
            loose: the kinds of obstacle in its survey that can be moved without building work, such as shop stands. Letters ask to clear them first where the sidewalk is wide (loose in site/fit.js).
                   Not poles, utility boxes, kiosks or trees, and no kind of which the source does not say what it is
            plan_alone: planned widths are shown by themselves although the town has sidewalk widths too, because nothing says how wide the whole street is today
@@ -268,6 +268,7 @@ def split(data, page_dir):
         if 'walk' in t['map']['views']: keys |= {k for k in T if re.fullmatch(r'brief\.\w+', k)}      # the words of site/brief.js, which comes with the town too
         if 'visits' in t['map']: keys |= {k for k in T if re.fullmatch(r'visits\.\w+|fit\.(squeezed\w*|wide\w*|note_part)', k)}      # what a plan's text says after visits, on the cards of this town only
         if t['map'].get('state') == 'obstacles': keys |= {k for k in T if k.startswith('state.obstacles_')}      # the same for a plan's map of obstacles
+        if t['map'].get('state') == 'quality': keys |= {k for k in T if k.startswith('state.quality_')}      # and for its map of the condition
         if {'state', 'visits'} & set(t['map']) or 'obstacles' in t['map']['views'] or any(k.startswith('way.') for k in F[town]['text']): keys |= {k for k in T if re.fullmatch(r'fit\.(squeezed\w*|wide|note_part|note_marked)', k)}      # a source marks what is in the way on a sidewalk (inWay in site/fit.js)
         own[town] = {'about': about, 'html': html, 'text': {k: T[k] for k in sorted(keys - set(shared))}}
     return _html(page_dir, ''), own

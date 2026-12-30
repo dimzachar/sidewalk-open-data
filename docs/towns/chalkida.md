@@ -13,6 +13,14 @@
 - **Streets with a class on one side only**, 30 December 2026: all 166 laid beside the plan again. One side (41 m) had the line of another street and is blank now.
 - Some lines in the picture run around squares, along the seafront and into yards, where there is no street to join them to. They are left out. On Eleftheriou Venizelou each carriageway has a sidewalk on one side only, and the side towards the other carriageway is blank.
 
+## Condition of the sidewalks
+
+`python scripts/read_quality.py <cache_dir> data chalkida` reads figure 17 (PDF page 65) of the same streets. `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` are `both_good` (31.3 km of street sides) or `both_not_good` (16.4 km): the plan rates damaged slabs and obstacles together, and does not say which of them it found. It is on the card of a street and in the letter about it only (`"state": "quality"`): no list, report, question, grade or shared table reads it.
+
+- The plan says that about 40% are not in good condition or missing. "Missing" is not in the lengths above.
+- **Compared by eye**, 30 December 2026: every stretch with a word was looked at beside the plan. Five stretches had a side with the colour of another street, and those sides were taken out, in `WRONG` in `scripts/read_quality.py`.
+- A side whose width is unknown, or that has no sidewalk, has no word. "Not good" counts as something in the way of a wheelchair (`worn()` in `site/fit.js`).
+
 ## Terms
 
-Municipality of Chalkida, mobility plan, stage 2. Neither the site nor the plan states reuse terms. Only the width classes are taken, with credit. Streets: © OpenStreetMap contributors, ODbL.
+Municipality of Chalkida, mobility plan, stage 2. Neither the site nor the plan states reuse terms. Only the width classes and the rating of the condition are taken, with credit. Streets: © OpenStreetMap contributors, ODbL.

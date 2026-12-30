@@ -18,6 +18,7 @@
   "walk_classes": "enough",
   "about": "elefsina",
   "source": "elefsina",
+  "state": "quality",
   "surveyed": "2022",
   "download": "elefsina"
  },
@@ -35,8 +36,8 @@
    "el": "Τα πλάτη προέρχονται από δύο χάρτες του ΣΒΑΚ του δήμου, από απογραφή του 2022 στις κεντρικές περιοχές της Ελευσίνας και της Μαγούλας. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."
   },
   "from.elefsina": {
-   "en": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Elefsina</a>, stage 2.</b> Figures 17 and 18, on PDF pages 46 and 47, show whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes and one finding of the plan are used.",
-   "el": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Ελευσίνας</a>, στάδιο 2.</b> Οι εικόνες 17 και 18, στις σελίδες 46 και 47 του PDF, δείχνουν αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και μία διαπίστωση του σχεδίου."
+   "en": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Elefsina</a>, stage 2.</b> Figures 17 and 18, on PDF pages 46 and 47, show whether the sidewalk on each side of a street reaches 1.5 m, and figures 19 and 20, on pages 47 and 48, whether it is in good condition. No reuse terms are stated, so the source is credited and only the width classes, this rating and one finding of the plan are used.",
+   "el": "<b><a href=\"https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Ελευσίνας</a>, στάδιο 2.</b> Οι εικόνες 17 και 18, στις σελίδες 46 και 47 του PDF, δείχνουν αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ., και οι εικόνες 19 και 20, στις σελίδες 47 και 48, αν είναι σε καλή κατάσταση. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, αυτή η βαθμολογία και μία διαπίστωση του σχεδίου."
   },
   "read.elefsina_part": {
    "en": "<b>Only the central areas of Elefsina and Magoula were surveyed.</b> The rest of the municipality is unknown. The island between two carriageways is not counted as a sidewalk.",
@@ -54,23 +55,31 @@
    "en": "<b>The plan says</b> that only 10% of the sidewalks it surveyed are wide enough. By length, 9% of those read here are in its class of 1.5 m or more, or 8% without the pedestrian streets, which the figures on this page leave out.",
    "el": "<b>Το σχέδιο λέει</b> ότι μόλις το 10% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 9% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία του 1,5 μ. και πάνω, ή το 8% χωρίς τους πεζόδρομους, που δεν μετρούν στα ποσοστά αυτής της σελίδας."
   },
+  "read.elefsina_quality": {
+   "en": "<b>Where the card speaks of condition, the plan rates the whole sidewalk between two streets as in good condition or not</b> (figures 19 and 20, PDF pages 47 and 48). It counts damaged slabs, such as holes and broken ones, together with obstacles, such as poles, trees and steps, and does not say which of them it found, or on which day. A sidewalk in good condition can still have something in the way.",
+   "el": "<b>Όπου η καρτέλα μιλά για κατάσταση, το σχέδιο χαρακτηρίζει όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους ως σε καλή κατάσταση ή όχι</b> (εικόνες 19 και 20, σελίδες 47 και 48 του PDF). Μετρά μαζί τις φθορές στις πλάκες, όπως λακκούβες και σπασμένες πλάκες, και τα εμπόδια, όπως στύλους, δέντρα και σκαλιά, και δεν λέει ποιο βρήκε ή ποια ημέρα. Και ένα πεζοδρόμιο σε καλή κατάσταση μπορεί να έχει κάτι που εμποδίζει."
+  },
+  "ask-town.state_quality.elefsina": {
+   "en": "The plan that gives the widths also says whether these sidewalks are in good condition. It rates damaged slabs and obstacles together, without saying which of the two it found. For the whole street, counting each side by itself:",
+   "el": "Το σχέδιο που δίνει τα πλάτη λέει και αν αυτά τα πεζοδρόμια είναι σε καλή κατάσταση. Βαθμολογεί μαζί τις φθορές στις πλάκες και τα εμπόδια, χωρίς να λέει ποιο από τα δύο βρήκε. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"
+  },
   "read.elefsina_missing": {
    "en": "<b>Unknown for Elefsina:</b> road widths, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για την Ελευσίνα:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.elefsina": {
-   "en": "Widths: Municipality of Elefsina, mobility plan, stage 2, survey of 2022. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Ελευσίνας, ΣΒΑΚ, στάδιο 2, απογραφή του 2022. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths and condition: Municipality of Elefsina, mobility plan, stage 2, survey of 2022. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη και κατάσταση: Δήμος Ελευσίνας, ΣΒΑΚ, στάδιο 2, απογραφή του 2022. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
   "from": ["from.elefsina", "from.osm_streets"],
-  "read": ["read.clear", "read.elefsina_part", "read.elefsina_usable", "read.elefsina_picture", "read.elefsina_shares", "read.elefsina_missing"]
+  "read": ["read.clear", "read.elefsina_part", "read.elefsina_usable", "read.elefsina_picture", "read.elefsina_shares", "read.elefsina_quality", "read.elefsina_missing"]
  },
  "sources": {
   "elefsina": {
-   "title": "Mobility plan of the Municipality of Elefsina, stage 2, figures 17 and 18 (PDF pages 46 and 47)",
-   "title_el": "ΣΒΑΚ Δήμου Ελευσίνας, στάδιο 2, εικόνες 17 και 18 (σελίδες 46 και 47 του PDF)",
+   "title": "Mobility plan of the Municipality of Elefsina, stage 2, figures 17 to 20 (PDF pages 46 to 48)",
+   "title_el": "ΣΒΑΚ Δήμου Ελευσίνας, στάδιο 2, εικόνες 17 έως 20 (σελίδες 46 έως 48 του PDF)",
    "url": "https://elefsina.gr/sites/default/files/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%95%CE%BB%CE%B5%CF%85%CF%83%CE%AF%CE%BD%CE%B1%CF%82.pdf",
    "published": "2023-07"
   }
@@ -95,6 +104,9 @@
     "el": "Πλάτη: Δήμος Ελευσίνας, ΣΒΑΚ, στάδιο 2, απογραφή του 2022. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": ["lines", "names"],
+   "marks_left_out": {
+    "condition": "Cleared for the street cards and the letters only."
+   },
    "in_combined_file": true,
    "sources": {
     "survey": "elefsina-survey"

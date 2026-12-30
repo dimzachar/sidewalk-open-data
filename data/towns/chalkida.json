@@ -25,6 +25,7 @@
   "walk_classes": "enough",
   "about": "chalkida",
   "source": "chalkida",
+  "state": "quality",
   "surveyed": "undated",
   "download": "chalkida"
  },
@@ -42,8 +43,8 @@
    "el": "Τα πλάτη προέρχονται από έναν χάρτη του ΣΒΑΚ του δήμου, από την απογραφή του κέντρου. Λένε αν ένα πεζοδρόμιο φτάνει το 1,5 μ., και δεν δίνουν πλάτη οδοστρώματος."
   },
   "from.chalkida": {
-   "en": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Chalkida</a>, stage 2.</b> Figure 18, on PDF page 66, shows whether the sidewalk on each side of a street reaches 1.5 m. No reuse terms are stated, so the source is credited and only the width classes and one finding of the plan are used.",
-   "el": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Χαλκιδέων</a>, στάδιο 2.</b> Η εικόνα 18, στη σελίδα 66 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και μία διαπίστωση του σχεδίου."
+   "en": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">Mobility plan, Municipality of Chalkida</a>, stage 2.</b> Figure 18, on PDF page 66, shows whether the sidewalk on each side of a street reaches 1.5 m, and figure 17, on page 65, whether it is in good condition. No reuse terms are stated, so the source is credited and only the width classes, this rating and one finding of the plan are used.",
+   "el": "<b><a href=\"https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf\">ΣΒΑΚ, Δήμος Χαλκιδέων</a>, στάδιο 2.</b> Η εικόνα 18, στη σελίδα 66 του PDF, δείχνει αν το πεζοδρόμιο σε κάθε πλευρά του δρόμου φτάνει το 1,5 μ., και η εικόνα 17, στη σελίδα 65, αν είναι σε καλή κατάσταση. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, αυτή η βαθμολογία και μία διαπίστωση του σχεδίου."
   },
   "read.chalkida_part": {
    "en": "<b>Only the centre of Chalkida was surveyed,</b> and the road to the bridge on the mainland side. The rest of the municipality is unknown. The plan gives no day for this survey. Its traffic and parking counts are from September to November 2020.",
@@ -61,13 +62,21 @@
    "en": "<b>The plan says</b> that about 30% of the sidewalks it surveyed are wide enough. By length, 27% of those read here are in its class over 1.5 m, or 20% without the pedestrian streets, which the figures on this page leave out.",
    "el": "<b>Το σχέδιο λέει</b> ότι περίπου το 30% των πεζοδρομίων που απογράφηκαν έχει επαρκές πλάτος. Με βάση το μήκος, το 27% όσων διαβάστηκαν εδώ ανήκει στην κατηγορία πάνω από 1,5 μ., ή το 20% χωρίς τους πεζόδρομους, που δεν μετρούν στα ποσοστά αυτής της σελίδας."
   },
+  "read.chalkida_quality": {
+   "en": "<b>Where the card speaks of condition, the plan rates the whole sidewalk between two streets as in good condition or not</b> (figure 17, PDF page 65). It counts damaged slabs, such as holes and broken ones, together with obstacles, such as poles, trees and steps, and does not say which of them it found, or on which day. A sidewalk in good condition can still have something in the way.",
+   "el": "<b>Όπου η καρτέλα μιλά για κατάσταση, το σχέδιο χαρακτηρίζει όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους ως σε καλή κατάσταση ή όχι</b> (εικόνα 17, σελίδα 65 του PDF). Μετρά μαζί τις φθορές στις πλάκες, όπως λακκούβες και σπασμένες πλάκες, και τα εμπόδια, όπως στύλους, δέντρα και σκαλιά, και δεν λέει ποιο βρήκε ή ποια ημέρα. Και ένα πεζοδρόμιο σε καλή κατάσταση μπορεί να έχει κάτι που εμποδίζει."
+  },
+  "ask-town.state_quality.chalkida": {
+   "en": "The plan that gives the widths also says whether these sidewalks are in good condition. It rates damaged slabs and obstacles together, without saying which of the two it found. For the whole street, counting each side by itself:",
+   "el": "Το σχέδιο που δίνει τα πλάτη λέει και αν αυτά τα πεζοδρόμια είναι σε καλή κατάσταση. Βαθμολογεί μαζί τις φθορές στις πλάκες και τα εμπόδια, χωρίς να λέει ποιο από τα δύο βρήκε. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"
+  },
   "read.chalkida_missing": {
    "en": "<b>Unknown for Chalkida:</b> road widths, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για τη Χαλκίδα:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.chalkida": {
-   "en": "Widths: Municipality of Chalkida, mobility plan, stage 2. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Χαλκιδέων, ΣΒΑΚ, στάδιο 2. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths and condition: Municipality of Chalkida, mobility plan, stage 2. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη και κατάσταση: Δήμος Χαλκιδέων, ΣΒΑΚ, στάδιο 2. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
@@ -81,13 +90,14 @@
    "read.chalkida_classes",
    "read.chalkida_picture",
    "read.chalkida_shares",
+   "read.chalkida_quality",
    "read.chalkida_missing"
   ]
  },
  "sources": {
   "chalkida": {
-   "title": "Mobility plan of the Municipality of Chalkida, stage 2, figure 18 (PDF page 66)",
-   "title_el": "ΣΒΑΚ Δήμου Χαλκιδέων, στάδιο 2, εικόνα 18 (σελίδα 66 του PDF)",
+   "title": "Mobility plan of the Municipality of Chalkida, stage 2, figures 17 and 18 (PDF pages 65 and 66)",
+   "title_el": "ΣΒΑΚ Δήμου Χαλκιδέων, στάδιο 2, εικόνες 17 και 18 (σελίδες 65 και 66 του PDF)",
    "url": "https://dimoschalkideon.gr/wp-content/uploads/2022/06/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF-2_%CE%A3%CE%92%CE%91%CE%9A-%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1%CF%82.pdf",
    "published": "2022-06"
   }
@@ -115,6 +125,9 @@
     "lines",
     "names"
    ],
+   "marks_left_out": {
+    "condition": "Cleared for the street cards and the letters only."
+   },
    "in_combined_file": true,
    "sources": {
     "survey": "chalkida-survey"

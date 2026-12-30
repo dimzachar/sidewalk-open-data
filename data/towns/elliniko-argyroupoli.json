@@ -31,6 +31,7 @@
   "tools": ["routes"],
   "about": "elliniko-argyroupoli",
   "source": "elliniko-argyroupoli",
+  "state": "quality",
   "download": "elliniko-argyroupoli"
  },
  "text": {
@@ -48,8 +49,8 @@
    "el": "Τα πλάτη προέρχονται από χάρτη του σχεδίου αστικής προσβασιμότητας του δήμου, σε αρχείο του Νοεμβρίου 2023. Καλύπτει τους δρόμους που επιλέχθηκαν για προσβάσιμη διαδρομή, δίνει τα πλάτη των πεζοδρομίων σε κατηγορίες, και κανένα πλάτος οδοστρώματος. Ο χάρτης είναι εικόνα, γι’ αυτό μερικές πλευρές δεν μπόρεσαν να διαβαστούν και είναι άγνωστες."
   },
   "from.elliniko-argyroupoli": {
-   "en": "<b><a href=\"https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf\">Accessibility plan, Municipality of Elliniko-Argyroupoli</a>, network of proposed routes.</b> The map on PDF page 42 shows the sidewalk width class on each side of the chosen streets. The site says “all rights reserved” and names no licence.",
-   "el": "<b><a href=\"https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf\">Σχέδιο αστικής προσβασιμότητας, Δήμος Ελληνικού-Αργυρούπολης</a>, δίκτυο προτεινόμενων διαδρομών.</b> Ο χάρτης στη σελίδα 42 του PDF δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά των δρόμων που επιλέχθηκαν. Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια."
+   "en": "<b><a href=\"https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf\">Accessibility plan, Municipality of Elliniko-Argyroupoli</a>, network of proposed routes.</b> The map on PDF page 42 shows the sidewalk width class on each side of the chosen streets, and the map on page 43 the condition of the paving. The site says “all rights reserved” and names no licence.",
+   "el": "<b><a href=\"https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf\">Σχέδιο αστικής προσβασιμότητας, Δήμος Ελληνικού-Αργυρούπολης</a>, δίκτυο προτεινόμενων διαδρομών.</b> Ο χάρτης στη σελίδα 42 του PDF δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά των δρόμων που επιλέχθηκαν, και ο χάρτης στη σελίδα 43 την κατάσταση του δαπέδου. Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια."
   },
   "read.elliniko-argyroupoli_part": {
    "en": "<b>Only the streets of the proposed accessible route were recorded.</b> They were chosen for walking, so the other streets may be worse. Those are unknown.",
@@ -59,13 +60,21 @@
    "en": "<b>The widths were read from a picture</b> by a program that compares colours. On test maps drawn the same way, where the answer was known, about 99% of the readings were right. What could not be read is unknown.",
    "el": "<b>Τα πλάτη διαβάστηκαν από εικόνα</b> από πρόγραμμα που συγκρίνει χρώματα. Σε δοκιμαστικούς χάρτες σχεδιασμένους με τον ίδιο τρόπο, όπου η απάντηση ήταν γνωστή, περίπου το 99% των αναγνώσεων ήταν σωστό. Ό,τι δεν μπόρεσε να διαβαστεί είναι άγνωστο."
   },
+  "read.elliniko-argyroupoli_quality": {
+   "en": "<b>Where the card speaks of the paving, the plan rates it along the whole sidewalk between two streets as good, fair or poor</b> (PDF page 43). It does not say what is broken, or on which day it looked. The rating does not count obstacles, and the plan does not show which sidewalks have them.",
+   "el": "<b>Όπου η καρτέλα μιλά για το δάπεδο, το σχέδιο το χαρακτηρίζει σε όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους ως καλής, μέτριας ή κακής κατάστασης</b> (σελίδα 43 του PDF). Δεν λέει τι είναι χαλασμένο ή ποια ημέρα έγινε ο έλεγχος. Η βαθμολογία δεν μετρά εμπόδια, και το σχέδιο δεν δείχνει ποια πεζοδρόμια έχουν."
+  },
+  "ask-town.state_quality.elliniko-argyroupoli": {
+   "en": "The plan that gives the widths also rates the paving of these sidewalks. For the whole street, counting each side by itself:",
+   "el": "Το σχέδιο που δίνει τα πλάτη βαθμολογεί και το δάπεδο αυτών των πεζοδρομίων. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"
+  },
   "read.elliniko-argyroupoli_missing": {
    "en": "<b>Unknown for Elliniko-Argyroupoli:</b> road widths, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για το Ελληνικό-Αργυρούπολη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.elliniko-argyroupoli": {
-   "en": "Widths: Municipality of Elliniko-Argyroupoli, accessibility plan, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Ελληνικού-Αργυρούπολης, σχέδιο αστικής προσβασιμότητας, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths and condition: Municipality of Elliniko-Argyroupoli, accessibility plan, read from a map and joined to streets. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη και κατάσταση: Δήμος Ελληνικού-Αργυρούπολης, σχέδιο αστικής προσβασιμότητας, διαβάστηκαν από χάρτη και ενώθηκαν με τους δρόμους. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
@@ -77,13 +86,14 @@
    "read.clear",
    "read.elliniko-argyroupoli_part",
    "read.elliniko-argyroupoli_picture",
+   "read.elliniko-argyroupoli_quality",
    "read.elliniko-argyroupoli_missing"
   ]
  },
  "sources": {
   "elliniko-argyroupoli": {
-   "title": "Accessibility plan of the Municipality of Elliniko-Argyroupoli, network of proposed routes, PDF page 42",
-   "title_el": "Σχέδιο αστικής προσβασιμότητας Δήμου Ελληνικού-Αργυρούπολης, δίκτυο προτεινόμενων διαδρομών, σελίδα 42 του PDF",
+   "title": "Accessibility plan of the Municipality of Elliniko-Argyroupoli, network of proposed routes, PDF pages 42 and 43",
+   "title_el": "Σχέδιο αστικής προσβασιμότητας Δήμου Ελληνικού-Αργυρούπολης, δίκτυο προτεινόμενων διαδρομών, σελίδες 42 και 43 του PDF",
    "url": "https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf",
    "published": "2023-11"
   }
@@ -111,6 +121,9 @@
     "lines",
     "names"
    ],
+   "marks_left_out": {
+    "condition": "Cleared for the street cards and the letters only."
+   },
    "in_combined_file": true,
    "sources": {
     "survey": "elliniko-argyroupoli-survey"
