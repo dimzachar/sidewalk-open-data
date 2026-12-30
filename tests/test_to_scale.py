@@ -38,6 +38,11 @@ def test_who_fits_follows_from_the_widths_of_every_stretch(visit):
                     assert want in (None, is_), (s['id'], side, need, is_, want)
     assert set(said) == {'fits', 'narrow', 'none', 'obstacle', 'unsure', 'unknown'} and not page.problems
 
+def test_a_mark_in_the_way_takes_back_only_that_it_is_wide_enough(visit):
+    page = ready(visit()); got = page.evaluate("""async () => { const { verdict } = await import('./features/to-scale.js'), w = (min_m, max_m) => ({ figure: 'class', min_m, max_m });
+        return [w(1, 2), w(0, 1), w(0, 0.8), null].flatMap(x => [false, true].map(marked => verdict(x, null, .9, marked))); }""")
+    assert got == ['fits', 'hindered', 'unsure', 'unsure', 'narrow', 'narrow', 'unknown', 'unknown'] and not page.problems
+
 def scale(page, who):
     page.locator(f'{BOX} summary').first.click(); page.click(f'{BOX} [data-who={who}]')
     page.wait_for_function("([b, w]) => document.querySelector(b + ' .bt')?.download?.endsWith(`-${w}.png`)", arg=[BOX, who])

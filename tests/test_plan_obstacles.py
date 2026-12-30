@@ -117,6 +117,6 @@ def test_a_street_with_wide_sidewalks_gets_a_letter_for_its_obstacles(visit, tow
     stretch(page, town, lambda p: p['street_name'] in names and any(said(p, d) in BAD[town] for d in SIDES)); text = letter(page)
     assert TEXT['ask-town.trouble']['el'] in text and TEXT['ask-town.ask_state']['el'] in text and TOWNS[town] and TEXT['ask-town.state_obstacles']['el'] in text and not page.problems
 
-def test_the_tool_for_wheelchairs_says_why_it_can_t_tell(visit):
-    page = visit(town='kos', locale='en-GB'); ready(page); page.click('#m-who-fits'); page.wait_for_selector('[data-found=unknown]')
+def test_the_tool_for_wheelchairs_says_what_is_in_the_way(visit):
+    page = visit(town='kos', locale='en-GB'); ready(page); page.click('#m-who-fits'); page.wait_for_selector('[data-found=hindered]')
     assert TEXT['who-fits.marked']['en'] in page.locator('#walk, body').first.text_content() and not page.problems

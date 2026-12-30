@@ -60,7 +60,7 @@ export async function share(box, app, { at, who, need, m, name, known }) {
     const [index] = await Promise.all([get('data/v1/index.json'), ...[600, 800].map(w => document.fonts.load(Picture.drawing.font(w, 40), 'Αα Aa').catch(() => 0))]);
     const place = T('area.' + town), row = (key, v, color) => ({ share: v / m.foot, color, text: `${T(key)}: ${T('km', { w: num(v / 1000, 1) })}` }), site = `${location.host}/${town}`;
     const x = { name: name || place, where: name && place, big: `${Math.round((100 * m.sure) / m.foot)}%`, say: T(SAY[who], { w: num(need, 1) }),
-      rows: [row('who-fits.reach.is.sure', m.sure, 'w4'), row('who-fits.reach.is.maybe', m.maybe - m.sure, 'unknown'), row('who-fits.reach.is.foot', m.foot - m.maybe, 'w1')],
+      rows: [row('who-fits.reach.is.sure', m.sure, 'w4'), ...(m.past > m.sure ? [row('who-fits.reach.is.past', m.past - m.sure, 'w2')] : []), row('who-fits.reach.is.maybe', m.maybe - m.past, 'unknown'), row('who-fits.reach.is.foot', m.foot - m.maybe, 'w1')],
       notes: T('who-fits.share.notes'), credit: index.towns[town].credit[lang], site };
     const blob = await new Promise(done => draw(x, who).toBlob(done, 'image/png'));
     if (!box.isConnected) return; // the visitor went on

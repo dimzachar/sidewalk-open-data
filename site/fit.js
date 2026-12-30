@@ -2,8 +2,9 @@
    - A side is wide enough only when all of its width class is: Athens' "1.0-2.0" is not enough for 1.5 m. It is too narrow when the class ends at or under the need.
      Anything else, and a side without a width, is unknown. A width in metres counts at its narrowest point, where the source gives that.
    - It is never the clear passage: nothing here says that somebody can pass.
-   - Where a plan describes a street after a visit (visit_date, Chalandri), its text also speaks of obstacles, and gives the width left at the narrowest one of a whole part of the street. There a wide sidewalk is not called wide enough,
-     but unknown: only what is too narrow or missing is certain. The card also says where that narrowest point is too narrow, see part(). */
+   - One rule for obstacles in every town: what a source marks on a sidewalk counts, whatever the source calls it, see inWay(). A street where every wide enough side has such a mark is 'hindered', and not wide enough:
+     nobody knows whether enough is left. It is not unknown either, because its width is known. A side without a mark counts by its width alone, and nobody may have looked there, so the page says that too.
+     Things that are only counted (trees and parked vehicles in Dafni-Ymittos, vehicles in Chania) are no such mark, because the source does not say that they are in the way. */
 const Fit = (() => {
   const SIDES = ['left', 'right'];
   /** Where the width of a side begins and ends, in metres. null when it is unknown. */
@@ -20,14 +21,31 @@ const Fit = (() => {
   const short = ([from, to], need) => to < need || (to === need && from < to);
   /** What the source of the widths says of obstacles on a whole sidewalk, as a word, or null (Rafina, Kos, Florina). */
   const onIt = (p, d) => p[`survey_sidewalk_${d}_obstacles`] || null;
-  /** Whether it says that obstacles stand there. It never says how much a wheelchair has left, so such a sidewalk is not called wide enough, but unknown. */
-  const hindered = (p, d) => ![null, '0', 'few'].includes(onIt(p, d));
-  /** One wide side is enough. The street is too narrow only when both sides are known to be. */
-  const judge = (p, need, s = both(p)) => (s.some(r => r && r[0] >= need) ? (p.visit_date || !s.some((r, i) => r && r[0] >= need && !hindered(p, SIDES[i])) ? 'unknown' : 'fits') : s.every(r => r && short(r, need)) ? 'narrow' : 'unknown');
-  /** The sides that are wide enough by themselves. */
-  const wide = (p, need) => SIDES.filter(d => range(p, d)?.[0] >= need);
+  const marked = (p, d) => ![null, '0', 'few'].includes(onIt(p, d));
   /** The width left at the narrowest obstacle of a side, where the source measured it. */
   const atObstacle = (p, d) => p[`survey_at_obstacles_${d}_m`];
+  /** Whether a source marks something in the way on a side that can leave less than the need. Where it measured what is left at the narrowest point, that figure decides (Piraeus, and the parts of streets that the plan of Chalandri describes).
+      Else every mark counts: a kind of obstacle on the side of a block (Athens), an exact place (Chania), a word for the whole sidewalk (Rafina, Kos, Florina), or "good, with obstacles" (Irakleio). i is 0 or 1, for the left and the right or the narrower and the wider sidewalk. */
+  function inWay(p, i, need) {
+    if (p.survey_sidewalk_narrower_m != null) return p[`survey_sidewalk_${['narrower', 'wider'][i]}_condition`] === 'good_obstacles';
+    const d = SIDES[i], least = atObstacle(p, d);
+    if (least != null) return least < need;
+    if (p.visit_date) { // where the text speaks of both sides together, a side of which it says nothing more is meant too
+      const e = !p[`visit_obstacles_${d}`] && p[`visit_obstacles_${SIDES[1 - i]}`] === 'part' ? SIDES[1 - i] : d;
+      return p[`visit_obstacles_${e}`] === 'unmeasured' || (p[`visit_at_obstacles_${e}_m`] ?? Infinity) < need;
+    }
+    return marked(p, d) || (p[`survey_obstacles_${d}`] || 'none') !== 'none' || !!p[`survey_marks_${d}`] || p[`survey_sidewalk_${d}_condition`] === 'good_obstacles';
+  }
+  /** Whether the source of this stretch looked for something in the way on any side, also where it found none. */
+  const looked = p => !!p.visit_date || ['left', 'right', 'narrower', 'wider'].some(d => atObstacle(p, d) != null || onIt(p, d) || p[`survey_obstacles_${d}`] || p[`survey_marks_${d}`] || p[`survey_sidewalk_${d}_condition`] === 'good_obstacles');
+  /** One wide side with nothing marked in the way is enough: 'fits'. 'hindered' when every wide side has something. The street is too narrow only when both sides are known to be. */
+  function judge(p, need) {
+    const s = both(p), wide = [0, 1].filter(i => s[i] && s[i][0] >= need);
+    if (wide.length) return wide.every(i => inWay(p, i, need)) ? 'hindered' : 'fits';
+    return s.every(r => r && short(r, need)) ? 'narrow' : 'unknown';
+  }
+  /** The sides that are wide enough by themselves. */
+  const wide = (p, need) => SIDES.filter(d => range(p, d)?.[0] >= need);
   /** Whether less than a wheelchair needs is left at the narrowest obstacle of a side. Only where that was measured. */
   const cramped = (p, d) => (atObstacle(p, d) ?? Infinity) < 0.9;
   /** No sidewalk at all. One that begins at 0 m and gets wider is missing only in places. */
@@ -41,20 +59,23 @@ const Fit = (() => {
     if (said.includes('none_here')) return 'free_here';
     return said.includes('unmeasured') || !said.some(Boolean) ? null : 'wide_part';
   }
-  /** What the card says: as above, but with what an obstacle leaves of a side, where the source measured it. null when no width is known. 'wide' where only the sidewalk's own width is enough and obstacles are left out.
-      A sidewalk of which an obstacle leaves nothing is there, so it is never called missing: 'blocked' on both sides, 'blocked_one' where the other side has none. */
+  /** What the card says: the answer of judge(), in more words where the source has them. null when no width is known. 'wide' is 'hindered', where nothing more is known.
+      'squeezed' and 'squeezed_one' are also for a sidewalk that was measured at its obstacles (Piraeus). A sidewalk of which an obstacle leaves nothing is there, so it is never called missing: 'blocked' on both sides, 'blocked_one' where the other side has none. */
   function card(p, need) {
+    const s = both(p), is = judge(p, need);
+    if (s.every(r => !r)) return p.visit_date && part(p, need)?.startsWith('squeezed') ? part(p, need) : null;
     if (p.survey_sidewalk_narrower_m == null) {
       const gone = SIDES.filter(d => missing(p, d)).length, blocked = SIDES.filter(d => range(p, d) && !missing(p, d) && atObstacle(p, d) === 0).length;
       if (gone === 2) return 'none';
       if (blocked && gone + blocked === 2) return gone ? 'blocked_one' : 'blocked';
     }
-    const s = both(p).map((r, i) => { const o = atObstacle(p, SIDES[i]); return r && o != null && o < r[1] ? [Math.min(r[0], o), o] : r; });
-    if (!p.visit_date) { const is = s.every(r => !r) ? null : judge(p, need, s); return is === 'unknown' && s.some(r => r && r[0] >= need) ? 'wide' : is; }
-    const own = s.every(r => !r) ? null : judge(p, need, s), told = part(p, need); // Chalandri. What the widths alone show is said first
-    if (own === 'narrow') return own;
-    if (told?.startsWith('squeezed')) return told;
-    return s.some(r => r && r[0] >= need) ? told || 'wide' : own;
+    if (p.visit_date && is !== 'narrow') { // Chalandri. What the widths alone show is said first
+      const told = part(p, need);
+      return is === 'fits' ? (['free_here', 'wide_part'].includes(told) ? told : is) : told?.startsWith('squeezed') ? told : is === 'hindered' ? 'wide' : is;
+    }
+    if (is !== 'hindered') return is;
+    const tight = SIDES.map(d => (atObstacle(p, d) ?? Infinity) < need);
+    return !tight.some(Boolean) ? 'wide' : s.every((r, i) => tight[i] || (r && short(r, need))) ? 'squeezed' : 'squeezed_one';
   }
   /** What to say of the guide path for blind people on a side: 'whole', 'part', 'none', or null. The Greek rule of 2022 lays it in 1.5 m of clear walking space, and on one side of a
       calmed street. So a missing one is said only where the sidewalk is over 2 m wide, and not on a calmed street that has one opposite. */
@@ -65,9 +86,9 @@ const Fit = (() => {
   /** What a survey says of a whole sidewalk, as {ramps, path, obstacles}, each a word or null: ramps and guide path in Orestiada, obstacles as in onIt(). A missing guide path is said only where the sidewalk is over 2 m wide, as in guide(). */
   const extras = (p, d) => { const path = p[`survey_sidewalk_${d}_guide_path`]; return { ramps: p[`survey_sidewalk_${d}_ramps`] || null, path: path && (path !== 'none' || range(p, d)?.[0] >= 2) ? path : null, obstacles: onIt(p, d) }; };
   /** Whether that is something to repair: no ramps, ramps that are not to standard, no guide path, or obstacles. */
-  const lacks = (p, d) => { const { ramps, path } = extras(p, d); return ['none', 'not_to_standard'].includes(ramps) || path === 'none' || hindered(p, d); };
+  const lacks = (p, d) => { const { ramps, path } = extras(p, d); return ['none', 'not_to_standard'].includes(ramps) || path === 'none' || marked(p, d); };
   /** What a side has in a wheelchair's way that can be moved, only where the sidewalk itself has the survey's widest class, over 2 m on average: there clearing it can be enough. A narrower class does not show that.
       loose() in scripts/in_the_way.py is the same. */
   const loose = (p, d) => (p[`survey_sidewalk_${d}_class_m`] === '>2.0' ? (p[`survey_obstacles_${d}`] || '').split(';').filter(k => TOWNS[p.settlement].loose?.includes(k)) : []);
-  return { judge, card, part, wide, hindered, guide, extras, lacks, atObstacle, cramped, loose };
+  return { judge, card, part, wide, inWay, looked, guide, extras, lacks, atObstacle, cramped, loose };
 })();

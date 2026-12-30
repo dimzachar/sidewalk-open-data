@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from shapely.geometry import LineString
+from test_who_fits import judge as tool
 from test_map import colours, english, ready
 from test_report import report
 
@@ -88,17 +89,19 @@ def test_visits_stand_on_the_side_that_the_plan_names():
     assert visited('Χαραυγής', 'west') == {(2.5, 2.5, 274), (1.7, 1.7, 274)} and visited('Χαραυγής', 'east') == {(2.5, 2.5, 274), (0, 0, 274)}
     assert not visited('Επίκουρου') and not visited('Πολύδροσου')      # the text does not say which part or side is narrow
 
-def test_a_street_that_the_plan_describes_is_never_called_wide_enough(visit):
-    """The plan's text also speaks of obstacles there, and not all along the street. So a wide sidewalk is no promise on the card, in the tool or in the drawing, also where its width is from another source or left out."""
+def test_where_the_plan_names_an_obstacle_a_wide_sidewalk_is_not_called_wide_enough(visit):
+    """By the rule for every town: on the card, in the tool and in the drawing, also where the width is from another source. What the text measured at the narrowest point decides."""
     described = [p for p in ROWS if p['visit_date']]; assert {'Επίκουρου', 'Πολύδροσου', 'Δαναΐδων', 'Σαρανταπόρου'} <= {p['street_name'] for p in described if not any(p[page] for *_, page in VISIT)}
     page = ready(visit(town='chalandri', locale='en-GB'), False); judge = lambda some: page.evaluate('rows => rows.map(p => [Fit.card(p, .9), ...[.9, 1.5, 2].map(n => Fit.judge(p, n))])', some)
-    said = judge(described); assert not any('fits' in s for s in said) and {'wide', 'wide_part', 'squeezed', 'squeezed_one', 'squeezed_some', 'narrow', 'none'} <= {s[0] for s in said}
+    said = judge(described); assert [s[1:] for s in said] == [[tool(p, n) for n in (.9, 1.5, 2)] for p in described] and {'wide', 'wide_part', 'squeezed', 'squeezed_one', 'squeezed_some', 'narrow', 'none'} <= {s[0] for s in said}
+    # the card never says more than the tool
+    for card, wheelchair, *_ in said: assert (card in ('fits', 'wide_part', 'free_here')) == (wheelchair == 'fits') and (card == 'narrow' or card == 'none') == (wheelchair == 'narrow'), (card, wheelchair)
     assert any('fits' in s for s in judge([p for p in ROWS if not p['visit_date']]))
     stretch(page, 'chalandri', lambda p: p['street_name'] == 'Κωστή Παλαμά' and p['visit_page_left'] == 256 and p['visit_date'])
-    text = page.inner_text('#fits'); assert text.startswith('Can’t tell if a wheelchair fits.') and 'not counted' in text
+    text = page.inner_text('#fits'); assert text.startswith('Wide enough for a wheelchair, but something is in the way.')
     page.click('#feature-street-to-scale > summary'); drawn = page.locator('#feature-street-to-scale img'); page.wait_for_function("document.querySelector('#feature-street-to-scale img')?.alt")
-    assert 'can’t tell' in drawn.get_attribute('alt') and 'wide enough' not in drawn.get_attribute('alt')
-    page.click('#m-who-fits'); page.locator('#feature-map-who-fits .un').first.wait_for(); assert 'accessibility plan describes' in page.locator('#feature-map-who-fits').text_content() and not page.problems
+    assert 'wide enough, but something in the way' in drawn.get_attribute('alt') and not re.search('wide enough(?!, but)', drawn.get_attribute('alt'))
+    page.click('#m-who-fits'); page.locator('#feature-map-who-fits .un').first.wait_for(); assert 'same in every town' in page.locator('#feature-map-who-fits').text_content() and not page.problems
 
 def test_each_part_says_what_its_row_says():
     """The table read against the data: every part is on the map, on the sides that the plan describes, with its own figures."""

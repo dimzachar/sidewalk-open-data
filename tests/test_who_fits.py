@@ -23,14 +23,25 @@ def side(p, d, need):
     w = next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'visit_sidewalk_{d}_min_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
     return None if w is None else 'fits' if w >= need else 'narrow'
 
+def in_the_way(p, d, need):
+    """Whether the source marks something on this side that can leave less than the need. The one rule for every town."""
+    least = p.get(f'survey_at_obstacles_{d}_m')
+    if least is not None: return least < need      # Piraeus measured what is left
+    if p.get('visit_date'):                        # Chalandri: the text says it of a side, or of both together
+        other = 'right' if d == 'left' else 'left'; at = other if p[f'visit_obstacles_{d}'] is None and p[f'visit_obstacles_{other}'] == 'part' else d
+        left = p[f'visit_at_obstacles_{at}_m']; return p[f'visit_obstacles_{at}'] == 'unmeasured' or left is not None and left < need
+    return p.get(f'survey_sidewalk_{d}_obstacles') in ('many', 'some', 'under_1.5', 'up_to_4', 'over_7') or p.get(f'survey_obstacles_{d}') not in (None, 'none') or bool(p.get(f'survey_marks_{d}')) or p.get(f'survey_sidewalk_{d}_condition') == 'good_obstacles'
+
 def judge(p, need):
-    if p.get('survey_sidewalk_narrower_m') is not None: return 'fits' if p['survey_sidewalk_wider_m'] >= need else 'narrow'
-    s = {side(p, d, need) for d in ('left', 'right')}
-    free = any(side(p, d, need) == 'fits' and p.get(f'survey_sidewalk_{d}_obstacles') in (None, '0', 'few') for d in ('left', 'right'))      # a plan marks obstacles on the others
-    return ('unknown' if p.get('visit_date') or not free else 'fits') if 'fits' in s else 'narrow' if s == {'narrow'} else 'unknown'
+    if p.get('survey_sidewalk_narrower_m') is not None:      # nobody says which is on which side
+        wide = [d for d in ('narrower', 'wider') if p[f'survey_sidewalk_{d}_m'] >= need]
+        return 'narrow' if not wide else 'hindered' if all(p.get(f'survey_sidewalk_{d}_condition') == 'good_obstacles' for d in wide) else 'fits'
+    s = {d: side(p, d, need) for d in ('left', 'right')}; wide = [d for d in s if s[d] == 'fits']
+    if wide: return 'hindered' if all(in_the_way(p, d, need) for d in wide) else 'fits'
+    return 'narrow' if set(s.values()) == {'narrow'} else 'unknown'
 
 def want(some, who):
-    sums = dict.fromkeys(('fits', 'narrow', 'unknown'), 0)
+    sums = dict.fromkeys(('fits', 'hindered', 'narrow', 'unknown'), 0)
     for p in some:
         if p['road_class'] not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street') and not p.get('survey_steps'): sums[judge(p, NEEDS[who])] += p['length_m'] / 1000
     return sums
@@ -39,30 +50,41 @@ def opened(page, town):
     page.goto('about:blank'); page.goto(f'{page.site}#{town}'); ready(page)
     page.click('#m-who-fits'); page.locator(f'{BOX} .un').first.wait_for(); painted(page); return page.locator(BOX)
 
-def shown(box): return {k: float(re.search(r'[\d.,]+', box.locator(f'[data-found={k}] b').last.inner_text())[0].replace(',', '')) for k in ('fits', 'narrow', 'unknown')}
+def shown(box): return {k: float(re.search(r'[\d.,]+', box.locator(f'[data-found={k}] b').last.inner_text())[0].replace(',', '')) for k in ('fits', 'hindered', 'narrow', 'unknown') if box.locator(f'[data-found={k}]').count()}
 
 # Athens' classes split at 1 and 2 m; at 1.5 m only; at 0.85 and 1.5; metres; outlines; metres without a side
-@pytest.mark.parametrize('town', ['athens-1', 'rafina', 'ilioupoli', 'lykovrysi-pefki', 'chania', 'chalandri', 'larissa', 'thessaloniki'])
+@pytest.mark.parametrize('town', ['athens-1', 'rafina', 'ilioupoli', 'lykovrysi-pefki', 'chania', 'chalandri', 'larissa', 'thessaloniki', 'kos', 'florina', 'piraeus', 'irakleio'])
 def test_the_page_says_what_the_data_gives(visit, town):
     page = visit(); box = opened(page, town); some = rows(town.split('-1')[0])
     if town == 'athens-1': some = [p for p in some if p['district'] == '1']
     for who in NEEDS:
         box.locator(f'[data-who={who}]').click(); assert box.locator('[aria-pressed=true]').get_attribute('data-who') == who
-        got, right = shown(box), want(some, who); assert all(abs(got[k] - right[k]) <= .051 for k in right), (who, got, right)
+        got, right = shown(box), want(some, who); assert ('hindered' in got) == (right['hindered'] > 0) and all(abs(got.get(k, 0) - right[k]) <= .051 for k in right), (who, got, right)
     ped = [p for p in some if (p.get('survey_pedestrian_street') or p['road_class'] == 'pedestrian') and not p.get('survey_steps') and p['road_class'] != 'steps']
     line = box.locator('[data-found=ped] b'); assert line.count() == 2 * bool(ped)
     if ped: assert abs(float(re.search(r'[\d.]+', line.last.inner_text())[0]) - sum(p['length_m'] for p in ped) / 1000) <= .051
     assert not page.problems
 
-def test_in_piraeus_it_says_where_an_obstacle_leaves_less_than_that(visit):
-    """Only a reading counts: a side without one is not said to be hindered."""
-    page = visit(); box = opened(page, 'piraeus'); some = rows('piraeus')
-    for who, need in NEEDS.items():
-        box.locator(f'[data-who={who}]').click(); got, right = shown(box), want(some, who); assert all(abs(got[k] - right[k]) <= .051 for k in right), (who, got, right)
-        fits = [(p, [d for d in ('left', 'right') if side(p, d, need) == 'fits']) for p in some if p['road_class'] not in ('pedestrian', 'steps') and judge(p, need) == 'fits']
-        less = sum(p['length_m'] for p, wide in fits if all(p[f'survey_at_obstacles_{d}_m'] is not None and p[f'survey_at_obstacles_{d}_m'] < need for d in wide)) / 1000
-        n, km = map(float, re.search(r'On ([\d.]+) of these ([\d.]+) km', box.locator('.un').first.inner_text()).groups()); assert 0 < less < km and abs(n - less) <= .051 and km == got['fits']
-    assert not page.problems
+MARKS = {'athens': {'survey_obstacles_left': 'poles;damage'}, 'chania': {'survey_marks_left': 'obstacle:12'}, 'rafina': {'survey_sidewalk_left_obstacles': 'some'}, 'kos': {'survey_sidewalk_left_obstacles': 'under_1.5'},
+         'florina': {'survey_sidewalk_left_obstacles': 'up_to_4'}, 'irakleio': {'survey_sidewalk_left_condition': 'good_obstacles'}, 'piraeus': {'survey_at_obstacles_left_m': .8}, 'chalandri': {'visit_date': '2024', 'visit_obstacles_left': 'side', 'visit_at_obstacles_left_m': .8}}
+
+def test_what_a_source_marks_counts_alike_in_every_town(visit):
+    """The same street with the mark of each source: never "wide enough", while a wide side opposite without a mark is enough. The page and the count here agree."""
+    page = visit(); ask = lambda p, need=.9: page.evaluate('([p, n]) => Fit.judge(p, n)', [p, need]); W = {'survey_sidewalk_left_class_m': '>2.0', 'survey_sidewalk_right_class_m': 'none'}
+    blank = {f'visit_{k}_{d}{m}': None for k, m in (('obstacles', ''), ('at_obstacles', '_m')) for d in ('left', 'right')}
+    for town, mark in MARKS.items():
+        p = {**blank, **W, **mark}; assert ask(p) == judge(p, .9) == 'hindered', town
+        q = {**p, 'survey_sidewalk_right_class_m': '>2.0'}; assert ask(q) == judge(q, .9) == 'fits', town
+        r = {**p, 'survey_sidewalk_left_class_m': '<1.0'}; assert ask(r, 1.5) == judge(r, 1.5) == 'narrow', town
+    for free in ({'survey_obstacles_left': 'none'}, {'survey_sidewalk_left_obstacles': '0'}, {'survey_sidewalk_left_obstacles': 'few'}, {'survey_at_obstacles_left_m': .9}, {}): assert ask({**W, **free}) == judge({**W, **free}, .9) == 'fits', free
+    # trees and vehicles that are only counted are no mark, because the source does not say that they are in the way
+    assert ask({**W, 'survey_trees_left': 5, 'survey_illegal_parking_left': 3, 'survey_parked_on_sidewalk_left': 2}) == 'fits' and not page.problems
+
+@pytest.mark.parametrize('town, marked', [('athens-1', True), ('piraeus', True), ('dafni-ymittos', False), ('lamia', False)])
+def test_it_says_what_counts_as_in_the_way_and_what_does_not(visit, town, marked):
+    page = visit(); box = opened(page, town); said = box.text_content()
+    assert ('what this town’s source marked' in said) == ('same in every town' in said) == marked and ('Poles, trees, parked vehicles and missing ramps are not counted' in said) != marked
+    assert ('counted the trees' in said) == (town == 'dafni-ymittos') and 'does not mean that you can pass' in said and not page.problems
 
 @pytest.mark.parametrize('c, need, says', [('1.0-2.0', .9, 'fits'), ('1.0-2.0', 1.5, 'unknown'), ('1.0-2.0', 2, 'narrow'), ('>2.0', 2, 'fits'), ('<1.0', .9, 'unknown'), ('≤0.8', .9, 'narrow'), ('<1.5', 1.5, 'narrow'), ('≥1.5', 1.5, 'fits'), ('≥1.5', 2, 'unknown')])
 def test_a_class_counts_only_when_all_of_it_does(c, need, says):

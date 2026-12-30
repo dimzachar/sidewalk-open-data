@@ -82,11 +82,11 @@ def test_the_page_reaches_what_the_data_gives(visit, town, who):
     ends = defaultdict(list)
     for l in links: ends[l[1]].append(kind(l[0], need)); ends[l[2]].append(kind(l[0], need))
     good = [n for n, k in ends.items() if len(k) > 2 and set(k) <= {'fits', 'ped'}]; at = max(good, key=lambda n: metres(links, n, {'fits', 'ped'} | extra, need))
-    foot, maybe, sure = (metres(links, at, k and k | extra, need) for k in (None, {'fits', 'ped', 'unknown'}, {'fits', 'ped'})); assert 0 < sure < foot
+    foot, maybe, past, sure = (metres(links, at, k and k | extra, need) for k in (None, {'fits', 'ped', 'hindered', 'unknown'}, {'fits', 'ped', 'hindered'}, {'fits', 'ped'})); assert 0 < sure < foot
     page = visit(town=town); opened(page, who); start(page, *at)
     # a press lands within a metre or so of the junction, which moves the edge of each reach a little
-    for k, m in (('sure', sure), ('maybe', maybe - sure), ('foot', foot - maybe)): assert abs(km(page, k) - m / 1000) <= .05 + foot / 1000 * .01, (k, m)
-    if maybe - sure <= foot / 2: assert abs(int(re.search(r'(\d+)%', says(page))[1]) - 100 * sure / foot) <= 1.5
+    for k, m in (('sure', sure), ('maybe', maybe - past), ('foot', foot - maybe), *([('past', past - sure)] if past - sure > 50 else [])): assert abs(km(page, k) - m / 1000) <= .05 + foot / 1000 * .01, (k, m)
+    if maybe - past <= foot / 2: assert abs(int(re.search(r'(\d+)%', says(page))[1]) - 100 * sure / foot) <= 1.5
     assert not page.problems
 
 # ---- a small town in metres: a street to the east with a narrow piece in it, a way round it that nobody measured, and steps to the north
@@ -99,11 +99,18 @@ SMALL = """async ({from, steps}) => {
 def test_only_what_is_known_to_be_wide_enough_counts(visit):
     page = with_routes(ready(visit())); small = lambda x, y, steps=False: page.evaluate(SMALL, {'from': [x, y], 'steps': steps})
     # on foot 720 m to the east, with the way round and the steps. With what is unknown the way round takes 200 m more
-    assert small(0, 0) in ({'start': 'fits', 'sure': 100, 'maybe': 100 + 300 + 320, 'foot': 720 + 300 + 50}, {'start': 'steps', 'sure': 0, 'maybe': 0, 'foot': 720 + 300 + 50})
-    assert small(50, 1) == {'start': 'fits', 'sure': 100, 'maybe': 100 + 300 + 370, 'foot': 770 + 300 + 50}
-    assert small(50, 1, True) == {'start': 'fits', 'sure': 150, 'maybe': 150 + 300 + 370, 'foot': 770 + 300 + 50}
-    assert small(150, 1) == {'start': 'narrow', 'sure': 0, 'maybe': 0, 'foot': 150 + 50 + 300 + 50 + 670} and small(100, 50) == {'start': 'unknown', 'sure': 0, 'maybe': 100 + 300 + 470, 'foot': 100 + 50 + 100 + 300 + 570}
+    assert small(0, 0) in ({'start': 'fits', 'sure': 100, 'past': 100, 'maybe': 100 + 300 + 320, 'foot': 720 + 300 + 50}, {'start': 'steps', 'sure': 0, 'past': 0, 'maybe': 0, 'foot': 720 + 300 + 50})
+    assert small(50, 1) == {'start': 'fits', 'sure': 100, 'past': 100, 'maybe': 100 + 300 + 370, 'foot': 770 + 300 + 50}
+    assert small(50, 1, True) == {'start': 'fits', 'sure': 150, 'past': 150, 'maybe': 150 + 300 + 370, 'foot': 770 + 300 + 50}
+    assert small(150, 1) == {'start': 'narrow', 'sure': 0, 'past': 0, 'maybe': 0, 'foot': 150 + 50 + 300 + 50 + 670} and small(100, 50) == {'start': 'unknown', 'sure': 0, 'past': 0, 'maybe': 100 + 300 + 470, 'foot': 100 + 50 + 100 + 300 + 570}
     assert small(1150, 0)['sure'] == 50 + 720 and small(0, 5000) is None and not page.problems
+
+def test_something_in_the_way_has_a_reach_of_its_own(visit):
+    page = with_routes(ready(visit()))
+    got = page.evaluate("""async () => { const R = await import('./reach.js'), at = (x, y) => [23.7 + x / (111320 * Math.cos(38 * Math.PI / 180)), 38 + y / 110950];
+        const s = {fits: [[0, 0], [100, 0]], hindered: [[100, 0], [200, 0]], unknown: [[200, 0], [300, 0]], narrow: [[300, 0], [400, 0]]}, net = Walk.network(Object.entries(s).map(([id, xy]) => ({id, xy: xy.map(c => at(...c))})));
+        return [50, 150].map(x => { const r = R.from(net, at(x, 1), p => p.id, false); return [r.start, ...['sure', 'past', 'maybe', 'foot'].map(k => Math.round(r.m[k]))]; }); }""")
+    assert got == [['fits', 100, 200, 300, 400], ['hindered', 0, 200, 300, 400]] and not page.problems
 
 # ---- which towns offer it
 UNSURE = """async town => {
@@ -111,7 +118,7 @@ UNSURE = """async town => {
   const net = Walk.network([...stretches, ...footpaths, ...between]), on = net.edges.filter(e => !e.p.footpath && !e.p.link && !e.p.survey_steps && e.p.road_class !== 'steps'), all = on.reduce((s, e) => s + e.m, 0);
   let seed = 7; const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647, points = [];
   for (let i = 0; i < 400; i++) { let x = chance() * all; const e = on.find(e => (x -= e.m) <= 0) || on[0]; points.push(Walk.slice({e, from: 0, to: Math.max(.5, e.m * chance())}).at(-1)); }
-  return Object.fromEntries(Object.entries({wheelchair: .9, passing: 1.5, together: 2}).map(([who, need]) => { const r = points.map(c => R.from(net, c, p => W.judge(p, need), who === 'together')); return [who, r.filter(r => r.m.maybe - r.m.sure > r.m.foot / 2).length / r.length]; }));
+  return Object.fromEntries(Object.entries({wheelchair: .9, passing: 1.5, together: 2}).map(([who, need]) => { const r = points.map(c => R.from(net, c, p => W.judge(p, need), who === 'together')); return [who, r.filter(r => r.m.maybe - r.m.past > r.m.foot / 2).length / r.length]; }));
 }"""
 PROBE = """n => { window.probe = async town => {
   const get = async f => Data.unpack(await (await fetch(f)).json()), t = n[town], as = (l, k) => l.map(p => Object.assign(p, {[k]: true}));

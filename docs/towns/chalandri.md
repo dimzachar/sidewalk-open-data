@@ -42,7 +42,7 @@ Where a side has an outline, the plan's class and visit are left out: metres mea
 - "About 1.5 m" on Iroon Polytechneiou is kept as 1.5 m. On its north side from Mykonou to Ethnikis Antistaseos most of it is not paved, and the text calls it impassable.
 - The 6 and 7 m on Ethnikis Antistaseos are the plan's own figures.
 - A part whose width is left out has a row without a width. It gives its stretches the `visit_date` and nothing else.
-- The text also speaks of obstacles, see below. So on every stretch with a `visit_date` the site never says that a sidewalk is wide enough for a wheelchair, whatever the source of its width: the card, the wheelchair tool and the drawing to scale say "can't tell" (`site/fit.js`).
+- The text also speaks of obstacles, see below. So on a stretch with a `visit_date` a wide sidewalk is "wide enough, but something in the way" where the text names an obstacle that leaves less than the need, or one without a figure, whatever the source of its width (`inWay()` in `site/fit.js`).
 - With the visits, 29% of the sides with a width are under 1.5 m or missing. Without them it was 30%.
 
 ### Obstacles, paving, trees and poles
