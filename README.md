@@ -247,7 +247,7 @@ New versions go online many times a day, and pages that are open then fetch the 
 
 "Use this town without a connection", in the group "More", keeps the files of a town on the visitor's device (`site/features/offline.js`). `site/sw.js`, a service worker, opens them when the site does not answer. Neither is on the device before the visitor presses "Keep", and both go with the last town that is removed.
 
-- With a connection every page comes from the site. The copy opens only when the site does not answer within 6 seconds, and then says so and from when it is (`site/kept.js`).
+- With a connection every page comes from the site. The copy opens only when the site does not answer within 6 seconds, and then says so and from when it is (`site/kept.js`). What is not in the copy, such as another town, then says that it needs a connection.
 - When the connection breaks while a page of the site is open, files of the copy fill in only if it was compared with the site in the last 24 hours, because that page does not say that it shows a copy.
 - Each visit with a connection compares the copy with `/kept/index.json` and fetches the files that differ, so a correction and a rollback both reach it. A new copy replaces the old one only when every file has the fingerprint that `scripts/build_kept.py` gave it. That script runs last in `npm run site`: a step after it that changes a file would stop every copy from being renewed.
 - **To withdraw all copies**, set `"on": false` in `data/offline.json` and merge. `/sw.js` then deletes the copies and itself at a visitor's next visit with a connection. Never delete `/sw.js`: browsers keep the old one when it is not found.
