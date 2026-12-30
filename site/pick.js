@@ -46,15 +46,18 @@ const Pick = (() => {
       input.setAttribute('aria-activedescendant', list.children[i].id); list.children[i].scrollIntoView({ block: 'nearest' });
     };
     const label = () => { input.value = shown(); };
+    // a message place reads out the same words again when they are written again, and it is written with every letter typed
+    const tell = text => { if (msg.textContent !== text) msg.textContent = text; };
     async function choose(o) {
       if (o.missing) return location.assign(`${lang() === 'el' ? '/el' : ''}/coverage#${o.missing.id}`);
-      shut(); input.blur(); msg.textContent = W('loading');
+      shut(); if (matchMedia('(pointer:coarse)').matches) input.blur(); // puts the phone's keyboard away. A keyboard goes on from the field
+      msg.textContent = W('loading');
       try { await take(o); if (msg.textContent === W('loading')) msg.textContent = ''; } catch (e) { msg.textContent = W('not_loaded'); console.error(e); }
     }
     async function offer() {
       const typed = input.value.trim(); shut();
-      if (typed.length < 2) return void (msg.textContent = '');
-      if (!names.ready()) { if (msg.textContent !== W('loading')) msg.textContent = W('loading'); // once, because a screen reader reads it for every letter
+      if (typed.length < 2) return void tell('');
+      if (!names.ready()) { tell(W('loading'));
         try { await names.load(); } catch (e) { console.error(e); msg.textContent = W('not_loaded'); return; } if (input.value.trim() !== typed) return; }
       const here = near(), only = areas === 'only', hits = only ? [] : names.search(typed, here, titles).streets, about = areas && typed.length > 2 ? names.around(typed, here, titles) : [], whole = about.filter(o => o.whole);
       const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, only ? SHOWN : 3)];
@@ -62,7 +65,7 @@ const Pick = (() => {
       found = [...(lost ? [{ missing: lost }] : []), ...first, ...rest].slice(0, SHOWN);
       fill();
       const town = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
-      msg.textContent = found.length ? '' : W(town ? 'only_town' : 'none');
+      tell(found.length ? '' : W(town ? 'only_town' : 'none'));
       mark(found.length ? 0 : -1);
       if (typed.length > 2 && !found.length && !town) later = setTimeout(nearest, PAUSE, typed);
     }
