@@ -33,6 +33,8 @@ LAYERS = {'agrinio': ('https://gis.agrinio.gov.gr', [('agriniovec:roa_lin_odiko_
           'messolonghi': ('https://gis.messolonghi.gov.gr', [('mesvec:roa_lin_odiko_diktyo', 'streetname')]),
           'keratsini-drapetsona': ('https://services.keratsini-drapetsona.gr', [('vec:ty_lin_roads_gis2009', 'onoma'), ('vec:roa_lin_roads_drapetsona', 'onomasia')])}
 KNOWN_ONLY = {'messolonghi'}
+# one street that the municipality writes in two ways
+ONE_STREET = {'agrinio': {'ΝΤΕΝΤΟΠΟΥΛΟΥ ΘΕΩΔΩΡΟΥ': 'ΝΤΕΝΤΟΠΟΥΛΟΥ ΘΕΟΔΩΡΟΥ'}}
 NEAR, SHARE, STEP, SHORT = 5.0, .9, 4.0, 8.0      # metres to the line, share of the stretch, metres between the places looked at, a stretch too short to tell
 AROUND, AGREE = 300.0, .8                         # metres for the streets around, and the share of their length that must agree
 TURN, BEND = 15, 45                               # degrees a line may turn from the stretch, and a street may turn where its name goes on
@@ -145,6 +147,7 @@ def main(town, cache, data):
         if not os.path.exists(file): subprocess.run(['curl', '-sSf', '-m', '300', '-o', file, build_eleousa.URL], check=True)
         own = sorted({p['street_name'] for p in rows if p['street_name']})
         names = {i: spelled(n, [], own) for i, n in along(rows, stretches, list(labels(file))).items()}
+    names = {i: ONE_STREET.get(town, {}).get(n, n) for i, n in names.items()}
     names, moved = without_moving_a_count(features, names)
     for f in features:
         p, out = f['properties'], {}

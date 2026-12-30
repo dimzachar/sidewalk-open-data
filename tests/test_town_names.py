@@ -48,3 +48,8 @@ def test_a_written_name_goes_on_until_a_bend_or_another_name():
     assert names.along(rows, lines, [('ΣΟΥΡΗ', (25, 1), (1, 0))]) == {f'ele-1-{k}': 'ΣΟΥΡΗ' for k in range(3)}
     assert names.along(rows, lines, [('ΣΟΥΡΗ', (25, 1), (1, 0)), ('ΚΑΛΒΟΥ', (125, 1), (1, 0))]) == {'ele-1-0': 'ΣΟΥΡΗ', 'ele-1-2': 'ΚΑΛΒΟΥ'}
     assert not names.along(rows, lines, [('ΣΟΥΡΗ', (25, 9), (1, 0))]) and not names.along(rows, lines, [('ΣΟΥΡΗ', (25, 1), (0, 1))])
+
+def test_a_street_has_one_name_where_the_municipality_writes_two():
+    for town, of in names.ONE_STREET.items():
+        rows = [f['properties'] for f in FEATURES[town]]; there = {p['street_name'] for p in rows if p['street_name_source']}
+        assert not there & set(of) and set(of.values()) <= there, town
