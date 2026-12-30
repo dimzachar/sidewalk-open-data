@@ -21,6 +21,7 @@
  "route.same_place": {"en": "Start and end are the same place.", "el": "Η αρχή και το τέλος είναι το ίδιο σημείο."},
  "route.near": {"en": "Near {street}", "el": "Κοντά: {street}"},
  "route.near_unnamed": {"en": "Near an unnamed street", "el": "Κοντά σε δρόμο χωρίς όνομα"},
+ "route.near_unnamed_at": {"en": "Near an unnamed street {where}", "el": "Κοντά σε δρόμο χωρίς όνομα, {where}"},
  "route.near_path": {"en": "Near a footpath", "el": "Κοντά σε πεζοδιαδρομή"},
  "route.path_unnamed": {"en": "Footpath", "el": "Πεζοδιαδρομή"},
  "route.under": {"en": "under 10 m", "el": "κάτω από 10 μ."},
