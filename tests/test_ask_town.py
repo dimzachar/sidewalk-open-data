@@ -10,6 +10,8 @@ from conftest import choose, find
 from test_ends import divided, next_door
 from test_map import ready
 from test_whole_street import GAP, in_class, side
+from test_figures import amount
+from figures import put
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
@@ -60,7 +62,7 @@ EVERY = '''async ([file, part]) => {
   }
   return out; }'''
 
-def number(text, line): m = re.search(rf'^- {line}: (\d+) μ\.$', text, re.M); return int(m[1]) if m else 0
+def number(text, line): m = re.search(rf'^- {line}: ([\d.]+) μ\.$', text, re.M); return amount(m[1]) if m else 0
 
 @pytest.mark.parametrize('town, district', [('agios-nikolaos', None), ('athens', '1'), ('piraeus', None), ('larissa', None), ('thessaloniki', None), ('chania', None), ('lamia', None), ('chalandri', None), ('eleousa', None)])
 def test_every_text_says_what_the_data_gives(visit, town, district):
@@ -139,8 +141,8 @@ def unknown_street(town, planned):
 def test_a_street_with_no_known_sidewalk_gets_a_text_that_claims_none(visit, town, planned):
     """The plan is never said to be today's street, and what stops the writer is left to them."""
     name, m, w = unknown_street(town, planned); page = ready(visit(town=town)); text = opened(page, name); T = town_files.texts(ROOT / 'data', ROOT / 'site')
-    said = lambda key, **v: re.sub(r'\{(\w+)\}', lambda x: str(v[x[1]]), T[f'ask-town.{key}']['el'])
-    assert name in text and T['ask-town.trouble']['el'] in text and T['ask-town.ask_unknown']['el'] in text and abs(int(re.search(r'κανένα τμήμα του δρόμου \((\d+) μ\.\)', text)[1]) - m) <= 1
+    said = lambda key, **v: put(T[f'ask-town.{key}']['el'], 'el', v)
+    assert name in text and T['ask-town.trouble']['el'] in text and T['ask-town.ask_unknown']['el'] in text and abs(amount(re.search(r'κανένα τμήμα του δρόμου \(([\d.]+) μ\.\)', text)[1]) - m) <= 1
     for key in ('missing', 'thin', 'unread', 'total'): assert said(key, n='').split(':')[0] not in text       # no figure about its sidewalks
     assert 'σκάλες' not in text
     if planned:
@@ -178,10 +180,10 @@ def test_a_street_that_is_partly_for_pedestrians_says_what_it_leaves_out(visit):
             if p['road_class'] in ('pedestrian', 'steps'): foot += p['length_m']
             else: road += p['length_m']
     text = opened(ready(visit(town='mytilene')), 'Ερμού'); assert foot > 100 < road
-    assert abs(int(re.search(r'του δρόμου \((\d+) μ', text)[1]) - road) <= 1 and abs(int(re.search(r'πεζόδρομος ή σκάλες, (\d+) μ', text)[1]) - foot) <= 1
+    assert abs(amount(re.search(r'του δρόμου \(([\d.]+) μ', text)[1]) - road) <= 1 and abs(amount(re.search(r'πεζόδρομος ή σκάλες, ([\d.]+) μ', text)[1]) - foot) <= 1
 
 def test_a_street_that_is_read_in_part_says_for_how_much_a_width_is_missing(visit):
-    page = ready(visit(town='kalamaria')); text = opened(page, 'Αιγαίου'); n, whole = map(int, re.search(r'Για (\d+) από τα (\d+) μ\. του δρόμου', text).groups())
+    page = ready(visit(town='kalamaria')); text = opened(page, 'Αιγαίου'); n, whole = map(amount, re.search(r'Για ([\d.]+) από τα ([\d.]+) μ\. του δρόμου', text).groups())
     assert 0 < n < whole and 'σχέδιο' not in text and 'Πηγή' not in text and not page.problems       # it quotes no width, so it names no source of one
 
 def test_it_fits_on_a_phone_in_greek(visit):

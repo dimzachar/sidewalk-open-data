@@ -5,6 +5,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent; SITE = ROOT / '_site'; sys.path.insert(0, str(ROOT / 'scripts'))
 from figures import figure, put
 
+def amount(text): return int(text.replace('.', ''))      # the whole number that a Greek text writes, for the other tests
+
 @pytest.mark.parametrize('v, d, el, en', [(7, None, '7', '7'), (999, None, '999', '999'), (1187, None, '1.187', '1187'), (1575.0, 1, '1.575,0', '1575.0'), (1.5, None, '1,5', '1.5'), (2.05, 2, '2,05', '2.05'),
                                           (0, 1, '0,0', '0.0'), (12345.6, None, '12.345,6', '12345.6'), (1234567, None, '1.234.567', '1234567'), (-1200, None, '-1.200', '-1200')])
 def test_greek_has_a_point_for_thousands_and_a_comma_for_decimals(v, d, el, en): assert (figure(v, 'el', d), figure(v, 'en', d)) == (el, en)

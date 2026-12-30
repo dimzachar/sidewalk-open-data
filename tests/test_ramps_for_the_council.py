@@ -26,7 +26,7 @@ def crossings(ids, key, lang):
 
 def question_ids(town):
     """The stretches of the five streets of the question where no side is wide enough."""
-    names = re.findall(r'^\d\. (.*): (\d+) ', asked(town)['el'][2], re.M); assert len(names) == 5; out = set()
+    names = re.findall(r'^\d\. (.*): ([\d.]+) ', asked(town)['el'][2], re.M); assert len(names) == 5; out = set()
     bad = lambda p, d: p[f'survey_sidewalk_{d}_class_m'] in ('none', '<1.0') if town == 'athens' else p[f'survey_sidewalk_{d}_min_m'] is not None and p[f'survey_sidewalk_{d}_min_m'] < 1.5
     for name, m in names:
         here = [p for x in STREETS[town] if (p := x['properties'])['street_name'] == name and p['settlement'] == town and p['road_class'] not in ('pedestrian', 'steps') and all(bad(p, d) for d in SIDES)]

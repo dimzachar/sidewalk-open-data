@@ -34,7 +34,7 @@ def test_every_stretch_is_in_the_tables_once(town):
         for f in pages(town, lang):
             text = f
             linked += [html.unescape(i) for i in re.findall(rf'<tr><th scope="row"><a href="/#{town}(?:-\d+)?/([^/]+)/', text)]
-            metres += sum(map(int, re.findall(r'<span class="s">\D*(\d+) ', text)))
+            metres += sum(int(n.replace('.', '')) for n in re.findall(r'<span class="s">\D*(\d[\d.]*) ', text))
         assert len(linked) == len(set(linked)) and set(linked) <= ids
         assert metres == pytest.approx(sum(s['length_m'] for s in S), rel=.01, abs=len(linked) / 2)
     by = {}

@@ -69,12 +69,12 @@ def test_a_letter_says_where_a_path_stops_after_what_is_in_the_way(visit):
 
 def test_a_street_of_many_parts_names_three(visit):
     page = visit(town='athens-2', locale='el-GR'); ready(page, False); stretch(page, '2', lambda p: p['district'] == '2' and p['street_name'] == 'Ανδρέα Συγγρού' and 'none' in (said(p, 'left'), said(p, 'right'))); text = letter(page)
-    block = text[text.index('όδευση τυφλών, δηλαδή'):]; assert TEXT['ask-town.guide_worst']['el'] in block and len(re.findall(r'^- .+ \(\d+ μ\.\): ', block, re.M)) == 3 and not page.problems
+    block = text[text.index('όδευση τυφλών, δηλαδή'):]; assert TEXT['ask-town.guide_worst']['el'] in block and len(re.findall(r'^- .+ \([\d.]+ μ\.\): ', block, re.M)) == 3 and not page.problems
 
 def test_a_letter_that_would_be_too_long_keeps_the_metres_and_leaves_out_the_parts(visit):
     """Acharnon has so much to report that the parts without a path would make its letter longer than 430 words."""
     page = visit(town='athens-6', locale='el-GR'); ready(page, False); stretch(page, '6', lambda p: p['street_name'] == 'Αχαρνών' and 'none' in (said(p, 'left'), said(p, 'right'))); text = letter(page)
-    block = text[text.index('όδευση τυφλών, δηλαδή'):]; assert re.search(TEXT['ask-town.guide_none']['el'].replace('{n}', r'\d+'), block) and not re.search(r'^- .+ \(\d+ μ\.\): ', block, re.M) and len(text.split()) <= 430 and not page.problems
+    block = text[text.index('όδευση τυφλών, δηλαδή'):]; assert re.search(TEXT['ask-town.guide_none']['el'].replace('{n}', r'[\d.]+'), block) and not re.search(r'^- .+ \([\d.]+ μ\.\): ', block, re.M) and len(text.split()) <= 430 and not page.problems
 
 def test_a_street_whose_paths_are_whole_is_not_complained_about(visit):
     fine = lambda p: p['street_name'] in ONCE and walked(p) and p['survey_sidewalk_left_class_m'] == '<1.0' and path(p, 'left') == 'none' and said(p, 'right') == 'whole'

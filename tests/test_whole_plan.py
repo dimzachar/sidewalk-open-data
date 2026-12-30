@@ -6,6 +6,7 @@ import pytest
 from shapely.geometry import LineString
 from conftest import choose, find
 from test_map import ready
+from figures import figure
 
 ROOT = Path(__file__).parent.parent
 TOWNS = json.loads(re.match(r'// (.*)', (ROOT / 'site/features/whole-plan.js').read_text(encoding='utf8'))[1])['towns']
@@ -120,7 +121,7 @@ def test_corfu_speaks_of_property_lines_and_never_of_a_plan(visit):
     metres, low, high, *_ = want[on[0]['id']]
     for locale, words, dot in (('en-GB', 'Between property lines it is', '.'), ('el-GR', 'Ανάμεσα στις ιδιοκτησίες έχει πλάτος', ',')):
         page = ready(visit(390, 844, town='corfu', locale=locale), False); find(page, name); top = page.inner_text('#named'); w = f'{low:.1f}–{high:.1f}'.replace('.', dot)
-        assert words in top and w in top and str(round(metres)) in top and f'{low:.1f}'.replace('.', dot) in page.inner_text('#card dl')
+        assert words in top and w in top and figure(round(metres), locale[:2]) in top and f'{low:.1f}'.replace('.', dot) in page.inner_text('#card dl')
         page.click('#feature-street-whole-lines summary'); page.locator('#feature-street-whole-lines .rk').first.wait_for(); assert page.locator('#feature-street-whole-plan').is_hidden()
         assert w not in page.inner_text('#feature-street-whole-lines > div > p') and page.evaluate('document.documentElement.scrollWidth <= innerWidth') and not page.problems
 

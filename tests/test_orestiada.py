@@ -14,6 +14,7 @@ ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_orestiada as build
 import town_files
+from test_figures import amount
 
 load = lambda n: json.loads((ROOT / n).read_text(encoding='utf8'))
 FEATURES = load('data/orestiada.geojson')['features']
@@ -134,8 +135,8 @@ def test_the_letter_counts_what_is_missing_and_asks_for_it(visit):
     for text, lang, unit in zip(both, ('el', 'en'), ('μ.', 'm')):
         assert TEXT['ask-town.state_surveyed'][lang] in text and TEXT['ask-town.ask_both'][lang] in text
         for k in ('condition.poor', 'condition.fair', 'state.ramps_none', 'state.ramps_not_to_standard', 'state.path_none'):
-            got = re.search(rf'^- {re.escape(TEXT[k][lang])}: (\d+) {re.escape(unit)}$', text, re.M)
-            assert abs(int(got[1]) - metres[k]) <= 1 if metres[k] else not got, (k, metres[k])
+            got = re.search(rf'^- {re.escape(TEXT[k][lang])}: ([\d.]+) {re.escape(unit)}$', text, re.M)
+            assert abs(amount(got[1]) - metres[k]) <= 1 if metres[k] else not got, (k, metres[k])
     assert not page.problems
 
 def test_a_street_in_good_order_that_only_lacks_proper_ramps_is_not_called_worn(visit):

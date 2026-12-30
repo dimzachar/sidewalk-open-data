@@ -13,6 +13,7 @@ ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_chania as chania
+from figures import put
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 FEATURES = json.loads((ROOT / 'data/chania.geojson').read_text(encoding='utf8'))['features']
 ROWS = [f['properties'] for f in FEATURES]
@@ -22,7 +23,7 @@ SIDES = ('left', 'right')
 def read(p, d):
     """{kind: [(from, to)]} of one side."""
     return {k.split(':')[0]: [(int(x.split('-')[0]), int(x.split('-')[-1])) for x in k.split(':')[1].split('|')] for k in (p[f'survey_marks_{d}'] or '').split(';') if k}
-def text(key, lang='el', **v): return re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), TEXT[key][lang])
+def text(key, lang='el', **v): return put(TEXT[key][lang], lang, v)
 def name(kind, n, lang='el'): return text(f"way.{kind}{'.one' if kind in PLACES and n == 1 else ''}.chania", lang, n=n)
 def amount(kind, at): return len(at) if kind in PLACES else sum(b - a for a, b in at)
 ONCE = {n for n, k in Counter(p['street_name'] for p in ROWS).items() if k == 1}

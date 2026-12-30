@@ -128,9 +128,9 @@ def test_a_plan_that_finds_obstacles_is_asked_about_them_and_not_about_narrow_si
 def test_it_says_what_the_picture_and_the_list_say(town):
     page = (SITE / f'worst/{town}.html').read_text(encoding='utf8'); told = read(f'pictures/{town}.json')
     for lang, text in read(f'{town}-question.json').items():
-        text = '\n\n'.join(text); main = re.search(rf'<main lang="{lang}".*?</main>', page, re.S)[0]; rows = re.findall(r'<h2>([^<]*)</h2><b>(\d+) (.*?)</b>', main)[:5]
+        text = '\n\n'.join(text); main = re.search(rf'<main lang="{lang}".*?</main>', page, re.S)[0]; rows = re.findall(r'<h2>([^<]*)</h2><b>([\d.]+) (.*?)</b>', main)[:5]
         assert text.split('\n')[2] == told[lang]['say'].rstrip('.') + '.' and told[lang]['note'] in text and f'{ADDRESS}/worst/{town}' in text
-        assert re.findall(r'^\d\. (.*): (\d+) (.*)$', text, re.M) == rows and len(rows) == 5
+        assert re.findall(r'^\d\. (.*): ([\d.]+) (.*)$', text, re.M) == rows and len(rows) == 5
         assert not re.search(r'\{\w+\}|None|\.\.', text) and not re.search(r'€|\beuro|\bευρώ|planned width|προβλεπόμεν', text.replace('https://data.europa.eu/', ''))      # the address of a source is no sum of money
 
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])

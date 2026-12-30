@@ -8,6 +8,7 @@ import town_files
 from conftest import choose, find
 from test_ends import divided, next_door
 from test_map import ready
+from figures import figure
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
@@ -122,7 +123,7 @@ def test_the_card_of_a_looked_up_street_starts_with_the_whole_street(visit):
     for locale, low, below in (('en-GB', 'Narrowest: under 1.0 m', 'Below is one of'), ('el-GR', 'Στενότερο σημείο: κάτω από 1,0 μ.', 'Πιο κάτω είναι')):
         page = visit(390, 844, locale=locale, town='athens-1'); ready(page, False); find(page, 'Σόλωνος'); said = page.inner_text('#named')
         want = expected('athens', '1')[page.url.split('/')[-2]]; assert want[1] == '<1.0'
-        assert low in said and below in said and all(str(n) in said for n in (want[0], want[2], want[3]))
+        assert low in said and below in said and all(figure(n, locale[:2]) in said for n in (want[0], want[2], want[3]))
         assert page.locator('#card h3').bounding_box()['y'] < page.locator('#named').bounding_box()['y'] < page.locator('#card .t').bounding_box()['y']
         # the fold-out does not say them again. They stay for another stretch of the street, which is not called the narrowest without need
         page.click('#feature-street-whole-street summary'); box = page.locator('#feature-street-whole-street'); box.locator('.rk').first.wait_for()
@@ -132,7 +133,7 @@ def test_the_card_of_a_looked_up_street_starts_with_the_whole_street(visit):
 @pytest.mark.parametrize('district, street', [('6', 'Φωκίωνος Νέγρη'), ('1', 'Ερμού')])      # in one district, and in several
 def test_the_card_says_how_much_of_the_street_is_for_pedestrians(visit, district, street):
     page = visit(390, 844, locale='el-GR', town=f'athens-{district}'); ready(page, False); find(page, street); want = expected('athens')[page.url.split('/')[-2]]; whole, foot = want[0], want[5]
-    assert foot > whole / 2 and f'{whole} μ. Τα {foot} μ. είναι πεζόδρομος ή σκάλες. Στενότερο σημείο:' in page.inner_text('#named') and not page.problems
+    assert foot > whole / 2 and f'{figure(whole, "el")} μ. Τα {figure(foot, "el")} μ. είναι πεζόδρομος ή σκάλες. Στενότερο σημείο:' in page.inner_text('#named') and not page.problems
 
 def test_the_line_in_greek_ends_with_one_full_stop(visit):
     page = visit(locale='el-GR', town='athens-1'); ready(page, False); find(page, 'Διονυσίου Αρεοπαγίτου'); said = page.inner_text('#named'); assert 'ίδια κατηγορία πλάτους: ' in said and 'μ.' in said and '..' not in said and not page.problems

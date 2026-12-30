@@ -11,6 +11,7 @@ from near_ramps import NO_SCHOOLS
 from test_map import ready
 from test_schools import GROUNDS
 from test_stops import at, street
+from figures import figure
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
@@ -59,7 +60,7 @@ def open_school(visit, town, x, **more):
 @pytest.mark.parametrize('town', ['athens', 'agios-nikolaos', 'elefsina'])
 def test_a_school_has_its_picture_and_a_letter_with_the_same_figures(visit, locale, town):
     t = KNOWN[town]; x = max((s for s in t['places'] if s['name']), key=lambda s: s['metres'][0]); page = open_school(visit, town, x, locale=locale); page.locator('.pic img').wait_for(); main = page.locator('main:visible')
-    n = x['metres'][0]; letter = page.input_value('#body'); assert main.locator('.big').inner_text().startswith(str(n)) and f' {n} μ.' in letter and x['name'] in letter and '{' not in letter and 'undefined' not in letter + main.inner_text()
+    n = x['metres'][0]; letter = page.input_value('#body'); assert main.locator('.big').inner_text().startswith(figure(n, locale[:2])) and f' {figure(n, "el")} μ.' in letter and x['name'] in letter and '{' not in letter and 'undefined' not in letter + main.inner_text()
     for name, m, _, w, *_ in x['streets'][:3]: assert f"- {name or 'Δρόμοι χωρίς όνομα'} ({m} μ.): {t['widths'][w]['el']}" in letter
     assert all(t['sources'][i]['url'] in letter for i in x['sources']) and f"/school/{town}/{x['at'][0]}-{x['at'][1]}" in letter and TEXT['ask-town.private'][locale[:2]] in main.inner_text()
     assert (TEXT['school.total']['el'] in letter) == (town != 'elefsina') and page.locator('.pic img').evaluate('e => [e.naturalWidth, e.naturalHeight]') == [1080, 1350]
@@ -74,7 +75,7 @@ def test_a_parent_chooses_the_school_and_sends_the_picture(visit):
     page.add_init_script("window.sent = []; navigator.canShare = d => d.files[0].size > 10000; navigator.share = async d => { sent.push([d.files[0].name, d.text]) }")
     page.goto(page.site + 'schools'); page.select_option('main:visible #town-el', 'rafina')
     x = next(s for s in KNOWN['rafina']['places'] if s['streets']); value = f"{x['at'][0]},{x['at'][1]}"; path = value.replace(',', '-'); page.locator(f'main:visible #place-el option[value="{value}"]').wait_for(state='attached'); page.select_option('main:visible #place-el', value)
-    page.locator('.pic img').wait_for(); page.click('.send'); (name, text), = page.evaluate('sent'); assert name.endswith('.png') and str(x['metres'][0]) in text and text.endswith(f'/school/rafina/{path}')
+    page.locator('.pic img').wait_for(); page.click('.send'); (name, text), = page.evaluate('sent'); assert name.endswith('.png') and figure(x['metres'][0], 'el') in text and text.endswith(f'/school/rafina/{path}')
     page.click('.link'); page.wait_for_function("document.querySelector('.said').textContent"); assert page.evaluate('navigator.clipboard.readText()').endswith(f'/school/rafina/{path}')
     page.go_back(); page.wait_for_url('**/schools'); assert not page.problems
 
@@ -110,7 +111,7 @@ def test_the_link_of_every_school_shows_its_own_name_and_picture():
         there = {'-'.join(map(str, x['at'])): x for x in t['places'] if x['streets']}; assert {f.stem for f in (SITE / 'school' / town).glob('*.html')} == set(there) | {'-'.join(map(str, p)) for x in there.values() for p in x.get('was', [])}
         for path, x in there.items():
             page = html.unescape((SITE / f'school/{town}/{path}.html').read_text(encoding='utf8')); title = re.search('og:title" content="([^"]*(?:"[^>]*)?)">', page)[1]
-            assert (x['name'] or TEXT['schools.unnamed']['el']) in page.split('og:title')[1].split('og:description')[0] and x.get('next', t['name'])['el'] in title and f"{x['metres'][0]} μ." in page.split('og:description')[1].split('og:type')[0], (town, path)
+            assert (x['name'] or TEXT['schools.unnamed']['el']) in page.split('og:title')[1].split('og:description')[0] and x.get('next', t['name'])['el'] in title and f"{figure(x['metres'][0], 'el')} μ." in page.split('og:description')[1].split('og:type')[0], (town, path)
             assert f'/pictures/school/{town}/{path}.png?v=' in page and f"location.replace('/school#{town}/{path.replace('-', ',')}')" in page and not re.search(r'\{\w+\}|None|nan', page), (town, path)
             picture = SITE / f'pictures/school/{town}/{path}.png'; assert picture.stat().st_size < 200_000 and Image.open(picture).size == (1200, 630)
 
