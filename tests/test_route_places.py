@@ -49,6 +49,10 @@ def test_a_guess_is_offered_and_never_taken(visit):
     page.press('#wk-from', 'Enter'); offered(page); assert page.locator('#wk-clear').is_hidden() and page.locator('.wk-mark').count() == 0
     page.locator('#wk-ask-from button', has_text='Σόλωνος').first.click(); taken(page, 'from', 'Σόλωνος'); assert not page.problems
 
+@pytest.mark.parametrize('town, typed, locale', [('chania', 'Παλιά Πόλη', 'el-GR'), ('chania', 'Old Town', 'en-GB'), ('rethymno', 'Παλιά Πόλη', 'el-GR')])
+def test_a_route_starts_in_the_old_town(visit, town, typed, locale):
+    page = panel(visit, town, locale); type_in(page, 'from', typed); taken(page, 'from', typed); assert page.locator('.wk-mark').count() == 1 and not page.problems
+
 @pytest.mark.parametrize('typed, street', [('Σόλονος', 'Σόλωνος'), ('Πατησιον', 'Πατησίων')])
 def test_another_spelling_of_the_same_sound_is_the_street(visit, typed, street):
     page = panel(visit, 'athens-1'); type_in(page, 'from', typed); taken(page, 'from', street); assert not page.problems
