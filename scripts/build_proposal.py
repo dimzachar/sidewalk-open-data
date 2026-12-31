@@ -13,7 +13,7 @@ Law 5354/2026, article 387, changed article 164 only in par. 1 (small payments i
 The streets are the first FIRST of the list "The streets to look at first" of the same report, in its order, with its metres, and the schools and health services beside those metres (passes_by.py): city_lists.fix() on the streets of the district alone. tests/test_proposal.py compares them.
 """
 import json
-import build_districts, city_lists, passes_by, town_files
+import again, build_districts, city_lists, passes_by, town_files
 from address import SITE
 from build_question import city_check, words
 from figures import figure
@@ -52,7 +52,7 @@ def build(data, texts, town, t, about, out, places):
     """One file for each district of a town that has them."""
     import build_health      # here, because it reads build_school.py, which reads build_worst.py and so this file
     file = t['map']['file']
-    with open(f'{data}/{file}.geojson', encoding='utf8') as f: features = town_files.inside(data, json.load(f)['features'])
+    features = town_files.inside(data, again.read(f'{data}/{file}.geojson')['features'])
     with open(f'{data}/places/{file}.json', encoding='utf8') as f: near = json.load(f)
     near = {**near, 'places': build_health.without_practices(near['places'])}
     for part in t['map']['parts']:

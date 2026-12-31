@@ -23,7 +23,7 @@ from collections import defaultdict
 import hashlib, html, json, math, os, re
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
-import build_embed, build_promised, build_proposal, build_question, build_town_pictures as B, in_the_way, kept_pictures, own_finding, page_folds, passes_by, town_files
+import again, build_embed, build_promised, build_proposal, build_question, build_town_pictures as B, in_the_way, kept_pictures, own_finding, page_folds, passes_by, town_files
 from address import SITE
 from city_streets import pieces
 from find_work import divided
@@ -216,7 +216,7 @@ def build(data, page, out, preview):
     with open(f'{page}/worst.html', encoding='utf8') as f: template = page_folds.into(f.read())
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(w0|w1|land|ink|soft|line|planned):(light-dark\([^)]*\))', f.read()))
     for town, t in towns.items():
-        with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: rows = town_files.inside(data, json.load(f)['stretches'])
+        rows = town_files.inside(data, again.read(f'{out}/data/v1/towns/{town}.json')['stretches'])
         found = listed(t, rows)
         if not found and 'obstacles' in t['map']['views']:      # what is left at obstacles is no width of a sidewalk, so there is no list, but there are points to ask about
             with open(f'{out}/pictures/{town}.json', encoding='utf8') as f: build_question.save(out, town, build_question.at_obstacles(data, texts, town, t, json.load(f), index['towns'][town]))

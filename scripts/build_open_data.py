@@ -315,7 +315,7 @@ def pack_squares(out, squares):
 
 def load(data, page):
     """All towns with their stretches, and the sources they use."""
-    read = lambda name: again.read(f'{data}/{name}')
+    read = lambda name: again.read(f'{data}/{name}', as_published=True)      # the names of the streets stay as the sources have them
     texts, towns, about, published = town_files.texts(data, page), town_files.towns(data), town_files.open_data(data), town_files.published(data)
     greek = {w['note']: w['note_el'] for w in published['widths'] if w.get('note')}
     public = {s['from']: name for name, s in about['sources'].items() if 'from' in s and not name.endswith('-city-plan')}

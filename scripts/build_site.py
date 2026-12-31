@@ -180,7 +180,7 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.js
     json.dump({'pages': town_files.pages(DATA), 'unchecked': town_files.unchecked(DATA)}, f)      # what the nightly checks open
 greece=town_files.all_municipalities(DATA)
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.json'), 'w') as f:
-    json.dump({'municipalities':list(greece),'towns':list(towns),'renamed':one_alphabet.read_renamed(DATA)}, f)
+    json.dump({'municipalities':list(greece),'towns':list(towns),'renamed':one_alphabet.read_moved(DATA)}, f)
 import build_town_pictures;pictures=build_town_pictures.build(DATA,PAGE,OUT,SITE)
 import build_embed;build_embed.build(PAGE,OUT,T)        # the map of one town or street that other sites can show, and the rule that they can show nothing else
 # The figure on a town's picture and on its map in articles is also under its headline on the page, where that has another figure (of one district) or none (planned widths).

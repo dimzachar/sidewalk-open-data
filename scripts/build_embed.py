@@ -3,10 +3,12 @@ scripts/build_town_pictures.py calls save() for every town, so the figure, the c
 scripts/build_site.py calls build() after that.
 
 embed/<town>.json   el, en: the words. keys: the legend. lines: the streets, by colour and side. box: west, south, east, north. index: the terms and sources that
-                    site/picture.js needs for the sentence about one street. names: the file with the street names, for a town that keeps them apart
+                    site/picture.js needs for the sentence about one street. names: the file with the street names, for a town that keeps them apart.
+                    accents: the names that the site shows with an accent that the open dataset, like its source, leaves out
 embed/street.json   the texts of that sentence, which only the map of a street needs
 """
 import json, re
+import accents
 from shapely.geometry import LineString
 
 NEAR = .000007      # degrees, about 0.7 m: how far a line may move when it loses points
@@ -53,7 +55,7 @@ def save(out, town, t, lines, box, words, C, about, sources, T):
         'keys': [{'c': c, **{lang: x['keys'][i][1] for lang, x in words.items()}} for i, (c, _) in enumerate(words['el']['keys'])],
         'colours': {c: C[c] for c in ORDER}, 'box': [box[0][0], box[1][0], box[0][1], box[1][1]], 'lines': packed(lines),
         'index': {'towns': {town: {k: about[k] for k in ('licence', 'openstreetmap')}}, 'sources': {n: {k: sources[n][k] for k in ('title', 'title_el', 'published') if k in sources[n]} for n in about['sources']}},
-        **({'names': t['names'] + '.json'} if 'names' in t else {})})
+        **({'names': t['names'] + '.json'} if 'names' in t else {}), **({'accents': shown} if (shown := accents.table().get(town)) else {})})
 
 def build(page, out, T):
     with open(f'{page}/embed.html', encoding='utf8') as f: html = f.read()
