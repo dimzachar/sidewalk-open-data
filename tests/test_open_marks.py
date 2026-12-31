@@ -115,3 +115,11 @@ def test_new_marks_cannot_slip_in_without_a_word_on_their_terms(tmp_path, town, 
     rows = read(file); rows['features'][0]['properties'][column] = 'good'; file.write_text(json.dumps(rows), encoding='utf8')
     r = subprocess.run([sys.executable, ROOT / 'scripts/build_open_data.py', tmp_path / 'data', ROOT / 'site', tmp_path / 'out'], capture_output=True, text=True)
     assert r.returncode and re.search(f'{town} has marks on .*marks_left_out', r.stderr), r.stderr
+
+def test_the_credit_of_a_plan_names_what_was_taken_from_its_second_map():
+    """Nine credits said "Widths" alone beside a rating of the condition or the obstacles. Whoever copies the data copies this line."""
+    word = {'quality': ('condition', 'κατάσταση'), 'obstacles': ('obstacles', 'εμπόδια')}; seen = 0
+    for town in WITH:
+        if not (words := word.get(read(ROOT / f'data/towns/{town}.json')['map'].get('state'))): continue
+        seen += 1; about = INDEX['towns'][town]; assert all(w in about['credit'][lang].split(':')[0] and w in about['terms'][lang] for lang, w in zip(('en', 'el'), words)), town
+    assert seen == 9

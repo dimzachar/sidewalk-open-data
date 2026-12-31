@@ -122,8 +122,8 @@
     "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη και τα εμπόδια, με αναφορά της πηγής."
    },
    "credit": {
-    "en": "Widths: Municipality of Florina, charging point plan, deliverable Π.1.α, September 2021, by I. Kougianos and Associates. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Φλώρινας, Σχέδιο Φόρτισης Ηλεκτρικών Οχημάτων, παραδοτέο Π.1.α, Σεπτέμβριος 2021, από την Ι. Κουγιανός και Συνεργάτες Ε.Ε. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths and obstacles on the sidewalks: Municipality of Florina, charging point plan, deliverable Π.1.α, September 2021, by I. Kougianos and Associates. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη και εμπόδια πεζοδρομίων: Δήμος Φλώρινας, Σχέδιο Φόρτισης Ηλεκτρικών Οχημάτων, παραδοτέο Π.1.α, Σεπτέμβριος 2021, από την Ι. Κουγιανός και Συνεργάτες Ε.Ε. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": [
     "lines",

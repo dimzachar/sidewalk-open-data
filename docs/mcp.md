@@ -33,7 +33,7 @@ claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.de
 | `list_towns` | Which towns there are, and which parts of the street each has widths of, today or planned. With `town`, the lengths, kinds of width, area, credit and terms of that one. With `details` `true`, those of all towns, which was the only answer until 28 December 2026 |
 | `streets_in_area` | Stretches within 225 m of a point, nearest first, and the street length by kind of sidewalk. Can list only those without a sidewalk, with one narrower than you say, or with something in the way, a guide path or a sidewalk in poor condition |
 | `ramps_and_crossings` | Places to cross, ramps, steps, kerbs and guide paths within 225 m of a point, nearest first, with totals. With `lacking`, only crossings without a ramp at one end or both and ramps that the source calls poor or not adequate. Only Athens, Chania, Agios Nikolaos and Elounda have any |
-| `find_street` | One street by its Greek name, with or without accents |
+| `find_street` | One street by its name in Greek or in Latin letters: Ερμού, Ermou, Ελ. Βενιζέλου or Venizelou. When several fit it lists them, and for a name with a slip it offers the nearest ones |
 | `narrowest_streets` | The narrowest streets of one town, by sidewalk, road or whole street, in the town's own width classes |
 | `worst_streets` | The ten worst streets of one town to walk, as on `/worst/<town>`, with links to the map and to a ready letter |
 | `bad_streets_near_place` | The streets within 150 m of one school, health service or bus stop without a good side, as on its own page, with the link to the ready letter |
@@ -43,6 +43,15 @@ claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.de
 A town can be given by its key or by its whole name in English or Greek: `chania`, Chania, Hania, Χανιά or Δήμος Χανίων.
 
 A town or island that has no data here, such as Aegina, is answered with `on_the_map` `false`, the reason (`why`) and the page that explains it. When another town of the same municipality has data, `town_of_the_same_municipality_with_data` names it. That there is no data is not a finding about the streets.
+
+## A street by name
+
+`find_street` follows the rules of the site's search box. Accents, "street" and "avenue" do not matter, a first name can be cut short or left out, and a house number is left out (`left_out`).
+
+- When several streets fit and none has just that name, the answer is a list (`names`, and `names_in_latin_letters` in the same order). Ask again with one of them.
+- When one street has just that name and others fit too, the answer is about that one, and `other_streets_that_fit` names the others.
+- When no street fits, `did_you_mean` has the nearest names. They are guesses: ask before you take one for the answer.
+- `also_called` is a second name of the street, when that is the one that was asked for.
 
 ## Around a place
 
