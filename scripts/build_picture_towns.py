@@ -202,7 +202,7 @@ TOWNS = {
         page=42, width=1489, box=(23.705, 37.87, 23.78, 37.925), start=[[3.39612, .00211], [.00009, 3.39066], [475393.006, 4196596.765]],
         colours=[('>2.1', (35, 184, 232)), ('1.5-2.1', (155, 252, 50)), ('<1.5', (250, 150, 152)), ('none', (225, 25, 32)), ROADS[0]],
         window=(3, 11), block=200, reach=20, least=12, skip=[(0, 620, 365, 1053), (1172, 0, 1489, 1053), (0, 0, 370, 70)], unclear=UNCLEAR['elliniko-argyroupoli'])]),
-    'rethymno': dict(prefix='ret', date='2023-11', road_date='2021-11', maps=[
+    'rethymno': dict(prefix='ret', date='2023', road_date='2021-11', maps=[
         dict(url=PLAN, page=412, width=1490, box=RETHYMNO, ground=False, unclear=MISREAD[412],
              start=[[5.37726, .02788], [-.02762, 6.55845], [540836.6, 3917238.178]],
              colours=[('none', (115, 15, 18)), ('1.0-1.65', (222, 30, 38)), ('1.65-2.05', (45, 35, 190)), ('>2.05', (75, 150, 55))],

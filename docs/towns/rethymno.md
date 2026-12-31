@@ -4,7 +4,7 @@
 
 | | Source | Read | Right on test maps |
 |---|---|---|---|
-| `survey_sidewalk_*_class_m`, `survey_date` | [Accessibility plan](https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf), deliverable 1a, maps X.25 to X.41, PDF pages 412 to 428, recorded on site in November 2023 | 55.8 km of street sides, half of them outside the town | about 95% |
+| `survey_sidewalk_*_class_m`, `survey_date` | [Accessibility plan](https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf), deliverable 1a, maps X.25 to X.41, PDF pages 412 to 428, drawn in November 2023 from visits in September and October 2023 (PDF page 225) | 55.8 km of street sides, half of them outside the town | about 95% |
 | `survey_road_class_m`, `survey_road_date` | [Mobility plan](https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf), stage 2, map 11, PDF page 63, November 2021 | 49.0 km | 99% or more |
 
 - **Test maps** are drawn on the same streets with made-up classes, stored with the same loss of quality, and read back. They are cleaner than the real maps, so take the figure as a best case.

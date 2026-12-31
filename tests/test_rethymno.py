@@ -55,7 +55,7 @@ def test_each_width_has_the_date_and_source_of_its_own_study():
     """The two studies are two years apart."""
     _, towns, sources = build_open_data.load(ROOT / 'data', ROOT / 'site')
     seen = {(w['part'], w['date'], w['source']) for s in towns['rethymno']['stretches'] for w in s['widths']}
-    assert seen == {('sidewalk', '2023-11', 'rethymno-survey'), ('road', '2021-11', 'rethymno-roads')}
+    assert seen == {('sidewalk', '2023', 'rethymno-survey'), ('road', '2021-11', 'rethymno-roads')}
     assert sources['rethymno-roads']['url'] != sources['rethymno-survey']['url']
 
 def test_a_visitor_opens_the_town(visit):

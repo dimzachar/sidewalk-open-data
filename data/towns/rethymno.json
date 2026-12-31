@@ -39,8 +39,8 @@
  "also_called": ["Crete", "Κρήτη"],
  "text": {
   "when.rethymno": {
-   "en": "in November 2023, and the road by November 2021",
-   "el": "τον Νοέμβριο του 2023, και το οδόστρωμα έως τον Νοέμβριο του 2021"
+   "en": "in September and October 2023, and the road by November 2021",
+   "el": "τον Σεπτέμβριο και τον Οκτώβριο του 2023, και το οδόστρωμα έως τον Νοέμβριο του 2021"
   },
   "area.rethymno": {
    "en": "Rethymno",
@@ -51,8 +51,8 @@
    "el": "Στις διαδρομές του Ρεθύμνου που αποτυπώθηκαν, το {n}% των πεζοδρομίων έχει πλάτος έως 1,65 μ. ή λείπει"
   },
   "lead.rethymno": {
-   "en": "Sidewalk widths come from the municipality’s accessibility plan, recorded in November 2023 on chosen routes in the town and other settlements of the municipality. Road widths come from its mobility plan of November 2021 and cover only the town, without the Old Town. Both are given in classes. The maps are pictures, so many sidewalks could not be read and are unknown.",
-   "el": "Τα πλάτη των πεζοδρομίων προέρχονται από το σχέδιο αστικής προσβασιμότητας του δήμου, με καταγραφή τον Νοέμβριο του 2023 σε επιλεγμένες διαδρομές στην πόλη και σε άλλους οικισμούς του δήμου. Τα πλάτη του οδοστρώματος προέρχονται από το ΣΒΑΚ του Νοεμβρίου 2021, μόνο για την πόλη και χωρίς την Παλιά Πόλη. Όλα δίνονται σε κατηγορίες. Οι χάρτες είναι εικόνες, γι’ αυτό πολλά πεζοδρόμια δεν μπόρεσαν να διαβαστούν και είναι άγνωστα."
+   "en": "Sidewalk widths come from the municipality’s accessibility plan, recorded in September and October 2023 on chosen routes in the town and other settlements of the municipality. Road widths come from its mobility plan of November 2021 and cover only the town, without the Old Town. Both are given in classes. The maps are pictures, so many sidewalks could not be read and are unknown.",
+   "el": "Τα πλάτη των πεζοδρομίων προέρχονται από το σχέδιο αστικής προσβασιμότητας του δήμου, με καταγραφή τον Σεπτέμβριο και τον Οκτώβριο του 2023 σε επιλεγμένες διαδρομές στην πόλη και σε άλλους οικισμούς του δήμου. Τα πλάτη του οδοστρώματος προέρχονται από το ΣΒΑΚ του Νοεμβρίου 2021, μόνο για την πόλη και χωρίς την Παλιά Πόλη. Όλα δίνονται σε κατηγορίες. Οι χάρτες είναι εικόνες, γι’ αυτό πολλά πεζοδρόμια δεν μπόρεσαν να διαβαστούν και είναι άγνωστα."
   },
   "from.rethymno": {
    "en": "<b>Sidewalks: <a href=\"https://www.rethymno.gr/files/items/1/13495/paradoteo_p1a.pdf\">accessibility plan, Municipality of Rethymno</a>, deliverable 1a.</b> The maps on PDF pages 412 to 428 show the width class on each side of the chosen routes. <b>Roads: <a href=\"https://www.rethymno.gr/files/items/1/11121/stadio_2.pdf\">mobility plan</a>, stage 2.</b> The map on PDF page 63 shows the width class of the streets of the town. The site names no licence.",
