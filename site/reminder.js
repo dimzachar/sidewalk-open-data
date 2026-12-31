@@ -1,6 +1,6 @@
 /* "No answer yet?": the second letter for somebody whose first letter to the municipality got no answer. The same under the letter about a street (features/ask-town.js) and under those about a school, a hospital and a bus stop (school.js).
    - It names the first letter by its subject. The day and the protocol number of that one are gaps, because nothing about it is kept.
-   - The days, and who has a residents' ombudsman, are those of the law: docs/no-answer.md.
+   - The days, who has a residents' ombudsman, and what that one can put to the council, are those of the law: docs/no-answer.md.
    - Its buttons have names of their own, because a screen reader lists them beside those of the first letter.
    - Nothing is sent from here. */
 
@@ -13,7 +13,7 @@ export const reminder = (t, { subject, point, map, bye }) => ({
 /** What is in the fold. T: the texts of the page, as HTML. row: the class of a row of buttons. mail: whether the municipality takes letters by email. body and english: escaped. */
 export const inside = (T, { row, mail, body, english }) => `<p>${T('ask-town.again_when')}</p><textarea id="again-body" lang="el" rows="10" aria-label="${T('ask-town.again_label')}">${body}</textarea>
   <div class="${row}" style="margin-top:12px"><button id="again-copy">${T('ask-town.again_copy')}</button>${mail ? `<a class="bt" id="again-mail" href="mailto:">${T('ask-town.again_mail')}</a>` : ''}</div><p id="again-msg" class="s" role="status"></p>
-  ${english ? `<p id="again-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${T('ask-town.in_english')}:\n\n${english}</p>` : ''}<p>${T('ask-town.again_next')}</p>`;
+  ${english ? `<p id="again-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${T('ask-town.in_english')}:\n\n${english}</p>` : ''}<p>${T('ask-town.again_next')}</p><p>${T('ask-town.again_council')}</p>`;
 
 /** The buttons under a letter: #<name>-body, #<name>-copy, #<name>-mail and #<name>-msg in box. What the visitor changed goes along. then: runs after either of them. */
 export function buttons(box, name, T, { to = '', subject, then = () => {} }) {
