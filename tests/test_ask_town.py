@@ -19,7 +19,7 @@ load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 SOURCES = load('published_widths.json')['sources']
 BOX = '#feature-street-ask-town'
 LETTERS = town_files.letters(ROOT / 'data')
-GIVEN = ('kos_mayor@kos.gr', 'epikoinonia.ilioupoli.gr@outlook.com', 'neapoli.sykies@ddt.gov.gr', 'dimospyrgou@1489.syzefxis.gov.gr', 'dimosgrevenon@0641.syzefxis.gov.gr',
+GIVEN = ('kos_mayor@kos.gr', 'dpilis@otenet.gr', 'epikoinonia.ilioupoli.gr@outlook.com', 'neapoli.sykies@ddt.gov.gr', 'dimospyrgou@1489.syzefxis.gov.gr', 'dimosgrevenon@0641.syzefxis.gov.gr',
          'dimspart@otenet.gr', 'dimoszak@otenet.gr', 'katerini@katerini.gr', 'egaleo@egaleo.gr', 'ilion@ilion.gr')      # what these websites give as the address of the whole municipality
 
 OUT = {i: n for i, (kind, n) in town_files.across(ROOT / 'data')[0].items() if kind == 'next_town'}

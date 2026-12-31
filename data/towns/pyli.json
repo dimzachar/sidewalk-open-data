@@ -1,0 +1,172 @@
+{
+ "described": {
+  "in": "whole",
+  "en": "Pyli",
+  "el": "στην Πύλη"
+ },
+ "map": {
+  "file": "pyli",
+  "start": [
+   [
+    39.4605,
+    21.6225
+   ],
+   16
+  ],
+  "bounds": [
+   [
+    39.4555,
+    21.612
+   ],
+   [
+    39.4645,
+    21.6318
+   ]
+  ],
+  "views": [
+   "walk"
+  ],
+  "tools": [
+   "routes"
+  ],
+  "walk_classes": "half",
+  "about": "pyli",
+  "source": "pyli",
+  "surveyed": "2025",
+  "download": "pyli"
+ },
+ "text": {
+  "area.pyli": {
+   "en": "Pyli",
+   "el": "Πύλη"
+  },
+  "headline.pyli": {
+   "en": "In Pyli, {n}% of sidewalks are 1.5 m wide or less, or missing",
+   "el": "Στην Πύλη, το {n}% των πεζοδρομίων έχει πλάτος έως 1,5 μ. ή λείπει"
+  },
+  "lead.pyli": {
+   "en": "The widths come from a map in the municipality’s traffic study of 2025. It gives a class for the sidewalk on each side of most streets of the town, and no road widths. The other villages of the municipality are not in it.",
+   "el": "Τα πλάτη προέρχονται από χάρτη της κυκλοφοριακής μελέτης του δήμου, 2025. Δίνει μια κατηγορία για το πεζοδρόμιο σε κάθε πλευρά των περισσότερων δρόμων της πόλης, και κανένα πλάτος οδοστρώματος. Τα άλλα χωριά του δήμου δεν περιλαμβάνονται."
+  },
+  "from.pyli": {
+   "en": "<b><a href=\"https://dimospylis.gr/prosklisi-se-anoichti-diavoulefsi-par/\">Traffic study of the town of Pyli, Municipality of Pyli</a>, phase A, 2025.</b> <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf\">Map Χ.6</a>, drawn at 1:2,000, shows the width class of the sidewalk on each side of a street, and the <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/1%CE%B7-%CE%A4%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%88%CE%BA%CE%B8%CE%B5%CF%83%CE%B7.pdf\">first technical report</a> says on page 38 what the classes mean. By Nikolaos Koutroumpis for the municipality. No reuse terms are stated, so the source is credited and only the width classes and one finding of the study are used.",
+   "el": "<b><a href=\"https://dimospylis.gr/prosklisi-se-anoichti-diavoulefsi-par/\">Κυκλοφοριακή μελέτη οικισμού Πύλης, Δήμος Πύλης</a>, Α΄ φάση, 2025.</b> Ο <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf\">χάρτης Χ.6</a>, σε κλίμακα 1:2.000, δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά του δρόμου, και η <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/1%CE%B7-%CE%A4%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%88%CE%BA%CE%B8%CE%B5%CF%83%CE%B7.pdf\">1η τεχνική έκθεση</a> εξηγεί στη σελίδα 38 τι σημαίνουν οι κατηγορίες. Από τον Νικόλαο Κουτρουμπή για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και μία διαπίστωση της μελέτης."
+  },
+  "read.pyli_classes": {
+   "en": "<b>The classes are the study’s own:</b> 0, 0.1 to 1.0 m, 1.1 to 1.5 m, 1.6 to 2.0 m and over 2.0 m, from the kerb to the building line, with whatever stands in between. Its 0 means no sidewalk, or one that is not paved. Both are shown here as no sidewalk.",
+   "el": "<b>Οι κατηγορίες είναι της μελέτης:</b> 0, 0,1 έως 1,0 μ., 1,1 έως 1,5 μ., 1,6 έως 2,0 μ. και πάνω από 2,0 μ., από το κράσπεδο ως τη ρυμοτομική γραμμή, μαζί με ό,τι βρίσκεται ανάμεσα. Το 0 σημαίνει ότι δεν υπάρχει πεζοδρόμιο ή ότι δεν είναι πλακοστρωμένο. Εδώ και τα δύο εμφανίζονται ως χωρίς πεζοδρόμιο."
+  },
+  "read.pyli_works": {
+   "en": "<b>The sides where the cycle path was being built are unknown.</b> The study did not rate them: parts of 25ης Μαρτίου, Σωκράτους, Ιωάννου Καποδίστρια and Τριών Ιεραρχών. So are the streets on which the map has no colour, mostly in the old part of the town.",
+   "el": "<b>Οι πλευρές όπου κατασκευαζόταν ο ποδηλατόδρομος είναι άγνωστες.</b> Η μελέτη δεν τις αξιολόγησε: τμήματα των οδών 25ης Μαρτίου, Σωκράτους, Ιωάννου Καποδίστρια και Τριών Ιεραρχών. Άγνωστοι είναι και οι δρόμοι χωρίς χρώμα στον χάρτη, κυρίως στο παλιό τμήμα της πόλης."
+  },
+  "read.pyli_drawing": {
+   "en": "<b>The widths were read from the lines of the drawing.</b> It was laid on today’s streets, and half of its streets lie within 1 m of theirs. All stretches were compared with the drawing by eye. By length, the classes have the shares that the study prints.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από τις γραμμές του σχεδίου.</b> Τοποθετήθηκε πάνω στους σημερινούς δρόμους, και οι μισοί δρόμοι του απέχουν έως 1 μ. από αυτούς. Όλα τα τμήματα συγκρίθηκαν με το μάτι με το σχέδιο. Με βάση το μήκος, οι κατηγορίες έχουν τα ποσοστά που γράφει η μελέτη."
+  },
+  "read.pyli_missing": {
+   "en": "<b>Unknown for Pyli:</b> road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για την Πύλη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
+  },
+  "take.credits.pyli": {
+   "en": "Widths: Municipality of Pyli, traffic study of the town of Pyli, map Χ.6, 2025, by Nikolaos Koutroumpis. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Πύλης, κυκλοφοριακή μελέτη οικισμού Πύλης, χάρτης Χ.6, 2025, από τον Νικόλαο Κουτρουμπή. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.pyli",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.pyli_classes",
+   "read.pyli_works",
+   "read.pyli_drawing",
+   "read.pyli_missing"
+  ]
+ },
+ "sources": {
+  "pyli": {
+   "title": "Traffic study of the town of Pyli, Municipality of Pyli, phase A, map Χ.6, sidewalk width",
+   "title_el": "Κυκλοφοριακή μελέτη οικισμού Πύλης, Δήμος Πύλης, Α΄ φάση, χάρτης Χ.6, πλάτος πεζοδρομίου",
+   "url": "https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf",
+   "published": "2025-10"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "Most streets of the town of Pyli, without the other villages of the municipality. Sidewalks only, no road widths.",
+    "el": "Οι περισσότεροι δρόμοι της πόλης της Πύλης, χωρίς τα άλλα χωριά του δήμου. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site and the study state no reuse terms. Only the width classes are used, with credit.",
+    "el": "Ο ιστότοπος και η μελέτη δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Pyli, traffic study of the town of Pyli, map Χ.6, 2025, by Nikolaos Koutroumpis. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Πύλης, κυκλοφοριακή μελέτη οικισμού Πύλης, χάρτης Χ.6, 2025, από τον Νικόλαο Κουτρουμπή. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "pyli-survey"
+   }
+  },
+  "sources": {
+   "pyli-survey": {
+    "from": "pyli",
+    "method": {
+     "en": "Width classes read by program from the coloured lines of the study’s drawing, which was laid on OpenStreetMap streets, and compared with it by eye. The study’s 0 means no sidewalk, or one that is not paved.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τις χρωματιστές γραμμές του σχεδίου της μελέτης, που τοποθετήθηκε πάνω στους δρόμους του OpenStreetMap, και συγκρίθηκαν με το μάτι. Το 0 της μελέτης σημαίνει ότι δεν υπάρχει πεζοδρόμιο ή ότι δεν είναι πλακοστρωμένο."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Pyli sidewalk map": "https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf"
+ },
+ "letter": {
+  "email": "dpilis@otenet.gr",
+  "page": "https://dimospylis.gr/",
+  "seen": "2026-12-31"
+ },
+ "finding_about": {
+  "plan": {
+   "en": "Traffic study of the town of Pyli, phase A, first technical report",
+   "el": "Κυκλοφοριακή μελέτη οικισμού Πύλης, Α΄ φάση, 1η τεχνική έκθεση"
+  },
+  "page": "38",
+  "published": "2025-08",
+  "published_from": "plan",
+  "counts": {
+   "en": "The sidewalks of the study area, which is the town of Pyli, by the study’s own survey, without the sides where the cycle path was being built.",
+   "el": "Τα πεζοδρόμια της περιοχής μελέτης, δηλαδή του οικισμού της Πύλης, από την αποτύπωση της μελέτης, χωρίς τις πλευρές όπου κατασκευαζόταν ο ποδηλατόδρομος."
+  }
+ },
+ "finding": {
+  "en": "The municipality’s own traffic study (first technical report, August 2025, page 38) finds that 27% of the sidewalk network has no sidewalk, or one that is not paved, and that 14% is wider than 2.0 m.",
+  "el": "Η κυκλοφοριακή μελέτη του ίδιου του δήμου (πρώτη τεχνική έκθεση, Αύγουστος 2025, σελίδα 38) βρίσκει ότι στο 27% του δικτύου δεν υπάρχει πεζοδρόμιο ή δεν είναι πλακοστρωμένο, και ότι στο 14% το πλάτος είναι μεγαλύτερο από 2,0 μ.",
+  "url": "https://dimospylis.gr/wp-content/uploads/2025/11/1%CE%B7-%CE%A4%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%88%CE%BA%CE%B8%CE%B5%CF%83%CE%B7.pdf#page=39"
+ },
+ "access_plan": {
+  "approved": false,
+  "en": "The municipality announced a public consultation on its accessibility plan on 23 March 2023.",
+  "el": "Ο δήμος ανακοίνωσε στις 23 Μαρτίου 2023 δημόσια διαβούλευση για το Σχέδιο Αστικής Προσβασιμότητάς του.",
+  "url": "https://dimospylis.gr/prosklisi-symmetochis-sti-dimosia-diavoulefsi-gia-to-schedio-astikis-prosvasimotitas-s-a-p-dimou-pylis/",
+  "seen": "2026-12-31"
+ },
+ "access_plan_about": {
+  "state": "consultation",
+  "source": "municipality",
+  "read": "title"
+ }
+}

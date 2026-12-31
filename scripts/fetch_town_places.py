@@ -31,7 +31,7 @@ CARE = {'nursing_home', 'assisted_living', 'group_home', 'day_care'}
 # Hospitals that OpenStreetMap maps as building=hospital and nothing more. Read on 2026-12-30. Most buildings of that kind are parts of a hospital, so each is named here.
 # Left out because it has closed: the maternity clinic Λητώ in Athens (way/358370606)
 BUILDINGS = {'way/345570119': 'Ιασώ, Maroussi', 'way/169470797': 'Ιασώ Παίδων, Maroussi', 'way/589685224': '404 military hospital, Larissa', 'way/574993719': 'Κυανούς Σταυρός, Thessaloniki',
-             'way/1268132783': 'Κέντρο Υγείας Χανίων'}
+             'way/1268132783': 'Κέντρο Υγείας Χανίων', 'way/1202474212': 'Κέντρο Υγείας Πύλης'}
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 to_ll = Transformer.from_crs(2100, 4326, always_xy=True).transform
 

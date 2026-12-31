@@ -2694,8 +2694,22 @@
   "municipality_el": "Πύλη",
   "regional_unit": "Trikala",
   "population_2021": 12915,
-  "status": "to be decided",
+  "status": "ready",
   "sources": [
+   {
+    "title": "Traffic study of the town of Pyli, phase A, map X.6, sidewalk width",
+    "url": "https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf",
+    "page": null,
+    "kind": "traffic study",
+    "covers": [
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "October 2025",
+    "terms": "no terms found; the site says \"Copyright 2023\"",
+    "checked": "opened",
+    "note": "Drawing at 1:2,000 with a coloured line for each sidewalk, in the same 5 classes as map 3.17 of the report. On the map since 31 December 2026."
+   },
    {
     "title": "Traffic study of the town of Pyli, phase A, 1st report",
     "url": "https://dimospylis.gr/wp-content/uploads/2025/11/1%CE%B7-%CE%A4%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%88%CE%BA%CE%B8%CE%B5%CF%83%CE%B7.pdf",
