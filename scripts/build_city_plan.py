@@ -75,7 +75,6 @@ TOWNS = {
     'kifisia': ('kif', (23.765, 38.057, 23.866, 38.126), (9, 7), chamber((23.765, 38.057, 23.866, 38.126), 6)),
     'neapoli-sykies': ('nea', (22.928, 40.628, 23.013, 40.672), (7, 4), chamber((22.928, 40.628, 23.013, 40.672), 7)),
     'nea-smyrni': ('nsm', (23.694, 37.926, 23.734, 37.96), (4, 4), chamber((23.694, 37.926, 23.734, 37.96), 5)),
-    'corinth': ('cor', (22.903, 37.923, 22.973, 37.953), (6, 3), chamber((22.903, 37.923, 22.973, 37.953), 2)),
     'tripoli': ('trp', (22.353, 37.494, 22.402, 37.531), (4, 4), chamber((22.353, 37.494, 22.402, 37.531), 2)),
     'pyrgos': ('pyr', (21.42, 37.66, 21.468, 37.696), (4, 4), chamber((21.42, 37.66, 21.468, 37.696), 2)),
     'livadeia': ('liv', (22.853, 38.427, 22.902, 38.451), (4, 3), chamber((22.853, 38.427, 22.902, 38.451), 1)),
@@ -95,6 +94,8 @@ TOWNS = {
     'amfissa': ('amf', (22.365, 38.514, 22.391, 38.542), (3, 3), chamber((22.365, 38.514, 22.391, 38.542), 1)),
     'mytilene': ('myt', (26.537, 39.079, 26.573, 39.124), (3, 5), chamber((26.537, 39.079, 26.573, 39.124), 2)),
     'nikaia-rentis': ('nik', (23.608, 37.951, 23.693, 37.999), (4, 3), (NIKAIA + 'ot_polygon_NIKAIA', NIKAIA + 'ot_polygon_RENTI'))}
+# the same for a town that also has widths of today, which a script of its own adds
+SURVEYED = {'corinth': ('cor', (22.903, 37.923, 22.973, 37.953), (6, 3), chamber((22.903, 37.923, 22.973, 37.953), 2))}
 # a layer of streets that carries their planned width, instead of blocks to measure between: the field, and the one with remarks
 STATED = {'peristeri': ('width', 'notes'), 'voula': ('egk_platos', 'type_width')}
 # towns from the national map: the municipality's name there. Only streets beside its own blocks are kept
@@ -280,7 +281,13 @@ def settle(v, n):
     return (round(w, 1), len(v)) if q[2] - q[0] < MAX_SPREAD and not two_widths(v, w) else (None, None)
 
 def main(town, cache, data):
-    start, area, grid, source = TOWNS[town]; os.makedirs(cache, exist_ok=True)
+    feats = features(town, cache); write(data, town, feats)
+    km = lambda test: round(sum(f['properties']['length_m'] for f in feats if test(f['properties'])) / 1000, 1)
+    print(len(feats), 'stretches', km(lambda p: 1), 'km, planned width for', km(lambda p: p['city_plan_street_width_m']), 'km')
+
+def features(town, cache, survey=lambda lines: {}):
+    """The stretches of a town. survey(lines) gives columns of its own for some of them, by number: those belong on its map also where no block of the plan is beside them."""
+    start, area, grid, source = {**TOWNS, **SURVEYED}[town]; os.makedirs(cache, exist_ok=True)
     layers = [source] if isinstance(source, str) else source
     files = [fetch(cache, f'blocks{n or ""}', url) for n, url in enumerate(layers)]
     said = files + ([fetch(cache, 'annulled', ANNULLED[town])] if town in ANNULLED else [])
@@ -295,10 +302,10 @@ def main(town, cache, data):
     btree = STRtree(blocks)
     rings = own_lines if town in DRAWN else [r for b in blocks for g in getattr(b, 'geoms', [b]) if g.geom_type == 'Polygon' for r in (g.exterior, *g.interiors)]
     edges = [LineString(c) for r in rings for c in zip(r.coords, r.coords[1:]) if c[0] != c[1]]; legal = STRtree(edges)
-    cut = list(pieces(*streets(cache, area, grid, near))); lines = [c[4] for c in cut]; network = STRtree(lines); feats = []
+    cut = list(pieces(*streets(cache, area, grid, near))); lines = [c[4] for c in cut]; network = STRtree(lines); feats, own_columns = [], survey(lines)
     for i, (way, t, date, k, line) in enumerate(cut):
         middle = line.interpolate(line.length / 2)
-        if not len(near.query(middle.buffer(NEAR), 'intersects')) or own and not own.contains(middle): continue
+        if i not in own_columns and not len(near.query(middle.buffer(NEAR), 'intersects')) or own and not own.contains(middle): continue
         plan, n = agreed(*alongside(line, own_lines, own_widths, btree)) if known else settle(*readings(line, i, lines, network, edges, legal, blocks, btree)); kind = t['highway'].removesuffix('_link')
         if plan and len(void.query(line.buffer(plan, cap_style='flat'), 'intersects')): plan = n = None
         walk = kind in ('pedestrian', 'steps')
@@ -307,9 +314,7 @@ def main(town, cache, data):
             oneway={'yes': 'forward', '-1': 'backward'}.get(t.get('oneway')), left_side_is=side(line, 1), right_side_is=side(line, -1),
             survey_pedestrian_street=None, survey_road_class_m=None, survey_sidewalk_left_class_m=None, survey_sidewalk_right_class_m=None, survey_date=None,
             clear_passage_m=None, city_plan_street_width_m=plan, plan_state=None if plan is None else 'pedestrian' if walk else 'unknown',
-            plan_readings=n, osm_last_edit=date, best_evidence='unknown', confidence=None), line))
-    write(data, town, feats)
-    km = lambda test: round(sum(f['properties']['length_m'] for f in feats if test(f['properties'])) / 1000, 1)
-    print(len(feats), 'stretches', km(lambda p: 1), 'km, planned width for', km(lambda p: p['city_plan_street_width_m']), 'km')
+            plan_readings=n, osm_last_edit=date, best_evidence='unknown', confidence=None) | own_columns.get(i, {}), line))
+    return feats
 
 if __name__ == '__main__': main(*sys.argv[1:4])
