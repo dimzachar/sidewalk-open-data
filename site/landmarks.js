@@ -8,7 +8,7 @@ const Landmarks = (() => {
     town_hall: 'δημαρχειο δημοσ town city hall', university: 'πανεπιστημιο σχολη university', museum: 'μουσειο πινακοθηκη museum gallery', stadium: 'σταδιο γηπεδο stadium', sight: '', theatre: 'θεατρο theatre theater', beach: 'παραλια πλαζ ακτη beach', park: 'παρκο αλσοσ κηποσ park garden', square: 'πλατεια πλ square',
   };
   const LITTLE = new Set('ο η το οι τα του τησ των στο στη στην the of at in'.split(' ')); // "Πεδίον του Άρεως" and "Πεδίον Άρεως" are one name
-  const LEAST = 3, ENDING = 6; // letters: a shorter word is only the start of a kind, and from ENDING on a word may have another ending beside other words, as in Ακρόπολη for Ακρόπολης. Alone, περίπτερο would find Πλατεία Τουριστικού Περιπτέρου
+  const LEAST = 3, ENDING = 6; // letters: a shorter word is only the start of a kind, and from ENDING on a word may have another ending beside other words, as in Ακρόπολη for Ακρόπολης
   const MEANT = 10, WHOLE = 3, PART = 3, BESIDE = 3; // so many are listed, and at most BESIDE streets go before them
 
   /** streets is Find.names(), once it is loaded, and file landmarks.json. */
@@ -26,10 +26,12 @@ const Landmarks = (() => {
     function find(typed, here, titles) {
       const q = words(plain(typed)).filter(w => !LITTLE.has(w)).map((w, _, typedWords) => {
         const sounds = [...new Set([hear(w), hear(w.replace(/x/g, 'h'))])].filter(x => x.length >= Math.min(w.length, LEAST)), // "qqq" sounds like the start of "quay"
-          ends = new Set(w.length < ENDING || typedWords.length < 2 ? [] : Find.belongs(w).map(hear));
+          single = typedWords.length < 2,
+          ends = new Set(w.length < ENDING || single ? [] : Find.belongs(w).map(hear)),
+          other = single && w.length >= ENDING && w.endsWith('ο') && w + 'υ'; // περίπτερο by itself is not Πλατεία Τουριστικού Περιπτέρου
         const fits = ([p, s]) => p.startsWith(w) || ends.has(s) || sounds.some(x => s.startsWith(x)), is = ([p, s]) => p === w || ends.has(s) || sounds.includes(s);
         const own = new Set(), full = new Set();
-        for (const c of new Set([w, ...sounds].map(s => s[0]))) for (const { word, at } of first[c] || []) if (fits(word)) for (const i of at) { own.add(i); if (is(word)) full.add(i); }
+        for (const c of new Set([w, ...sounds].map(s => s[0]))) for (const { word, at } of first[c] || []) if (word[0] !== other && fits(word)) for (const i of at) { own.add(i); if (is(word)) full.add(i); }
         const long = w.length >= LEAST, some = (o, test) => Object.keys(o).filter(k => o[k].some(test));
         return { own, full, is, fits, kinds: new Set(long ? some(kinds, fits) : []), called: new Set(long ? some(kinds, is) : []), long };
       });
