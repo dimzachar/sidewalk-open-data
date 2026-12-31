@@ -853,8 +853,8 @@
   "en": "Between building lines",
   "el": "Πλάτος σχεδίου πόλης"},
  "survey.2020": {
-  "en": "Surveyed, April 2020",
-  "el": "Αποτύπωση, Απρίλιος 2020"},
+  "en": "Survey, drawings of April 2020",
+  "el": "Αποτύπωση, σχέδια του Απριλίου 2020"},
  "survey.2022.metre": {
   "en": "Surveyed from street images, 2022",
   "el": "Αποτύπωση από εικόνες δρόμων, 2022"},
@@ -1368,11 +1368,11 @@
   "en": "Within 150 m of a school, neither sidewalk is 1.5 m wide on at least {km} km of streets. Only {read} km could be read there, too little to give a share.",
   "el": "Σε απόσταση έως 150 μ. από σχολείο, κανένα πεζοδρόμιο δεν φτάνει το 1,5 μ. σε τουλάχιστον {km} χλμ. δρόμων. Διαβάστηκαν εκεί μόνο {read} χλμ., πολύ λίγα για να δοθεί ποσοστό."},
  "sum.basis": {
-  "en": "Both sides read on {read} of {all} km. Unknown: {unknown} km. Real widths, recorded in April 2020.",
-  "el": "Διαβάστηκαν και οι δύο πλευρές σε {read} από {all} χλμ. Άγνωστα: {unknown} χλμ. Πραγματικά πλάτη, όπως καταγράφηκαν τον Απρίλιο του 2020."},
+  "en": "Both sides read on {read} of {all} km. Unknown: {unknown} km. Real widths, recorded by April 2020.",
+  "el": "Διαβάστηκαν και οι δύο πλευρές σε {read} από {all} χλμ. Άγνωστα: {unknown} χλμ. Πραγματικά πλάτη, όπως καταγράφηκαν έως τον Απρίλιο του 2020."},
  "sum.basis_sides": {
-  "en": "Each side of a street counts separately. Unknown: {unknown} km of street sides, with or without a sidewalk. Real widths, recorded in April 2020.",
-  "el": "Κάθε πλευρά του δρόμου μετρά χωριστά. Άγνωστα: {unknown} χλμ. πλευρών, με ή χωρίς πεζοδρόμιο. Πραγματικά πλάτη, όπως καταγράφηκαν τον Απρίλιο του 2020."},
+  "en": "Each side of a street counts separately. Unknown: {unknown} km of street sides, with or without a sidewalk. Real widths, recorded by April 2020.",
+  "el": "Κάθε πλευρά του δρόμου μετρά χωριστά. Άγνωστα: {unknown} χλμ. πλευρών, με ή χωρίς πεζοδρόμιο. Πραγματικά πλάτη, όπως καταγράφηκαν έως τον Απρίλιο του 2020."},
  "sum.basis_school": {
   "en": "Distance in a straight line. Schools from the municipal map system and OpenStreetMap.",
   "el": "Απόσταση σε ευθεία γραμμή. Σχολεία από το σύστημα χαρτών του δήμου και το OpenStreetMap."},
