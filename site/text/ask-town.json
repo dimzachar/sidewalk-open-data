@@ -152,5 +152,12 @@
   "ask-town.path_none": {"en": "no guide path", "el": "χωρίς όδευση"},
   "ask-town.path_part": {"en": "guide path on only a part of it", "el": "όδευση μόνο σε τμήμα της"},
   "ask-town.path_whole": {"en": "guide path along all of it", "el": "όδευση σε όλο το μήκος της"},
-  "ask-town.state_worst_parked": {"en": "The three parts with the most illegally parked vehicles:", "el": "Τα τρία τμήματα με τα περισσότερα παράνομα σταθμευμένα οχήματα:"}
+  "ask-town.state_worst_parked": {"en": "The three parts with the most illegally parked vehicles:", "el": "Τα τρία τμήματα με τα περισσότερα παράνομα σταθμευμένα οχήματα:"},
+  "ask-town.again": {"en": "No answer yet?", "el": "Δεν πήρατε απάντηση;"},
+  "ask-town.again_when": {"en": "The law gives municipalities 50 days for an answer, and 10 more where several services are involved. After that you can send this. Fill in the date, and add your first letter below it.", "el": "Ο νόμος δίνει στους δήμους 50 ημέρες για να απαντήσουν, και 10 ακόμη όταν εμπλέκονται περισσότερες υπηρεσίες. Μετά μπορείτε να στείλετε αυτό. Συμπληρώστε την ημερομηνία και βάλτε από κάτω το πρώτο σας κείμενο."},
+  "ask-town.again_label": {"en": "Text of the reminder", "el": "Κείμενο της υπενθύμισης"},
+  "ask-town.again_subject": {"en": "Reminder: sidewalks on {street}, {town}", "el": "Υπενθύμιση: πεζοδρόμια στον δρόμο {street}, {town}"},
+  "ask-town.again_about": {"en": "On [date of the first letter] I wrote to you about the sidewalks of this street: {street} ({town}). [Protocol number, if you were given one.] I have had no answer.", "el": "Στις [ημερομηνία του πρώτου κειμένου] σας έγραψα για τα πεζοδρόμια αυτού του δρόμου: {street} ({town}). [Αριθμός πρωτοκόλλου, αν σας δόθηκε.] Δεν έχω λάβει απάντηση."},
+  "ask-town.again_law": {"en": "Article 4 of the Code of Administrative Procedure (law 2690/1999) gives municipalities 50 days to deal with a request, and 10 more where several services are involved.", "el": "Το άρθρο 4 του Κώδικα Διοικητικής Διαδικασίας (ν. 2690/1999) δίνει στους δήμους 50 ημέρες για να διεκπεραιώσουν μια αίτηση, και 10 ακόμη όταν εμπλέκονται περισσότερες υπηρεσίες."},
+  "ask-town.again_ask": {"en": "Please answer my request. If you need more time, please write to me why, and who is dealing with it, with a telephone number.", "el": "Παρακαλώ να απαντήσετε στο αίτημά μου. Αν χρειάζεστε περισσότερο χρόνο, παρακαλώ να μου γράψετε τον λόγο και ποιος χειρίζεται την υπόθεση, με ένα τηλέφωνο."}
 }

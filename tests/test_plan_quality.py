@@ -1,4 +1,4 @@
-"""How the plans of six towns rate the condition of each sidewalk: on the card of a street, in the letter to the municipality, and in the question for the council and the report of the town (scripts/read_quality.py)."""
+"""How the plans of seven towns rate the condition of each sidewalk: on the card of a street, in the letter to the municipality, and in the question for the council and the report of the town (scripts/read_quality.py)."""
 import csv, json, re, sys
 from collections import Counter
 from pathlib import Path
@@ -22,7 +22,7 @@ TOWNS = town_files.towns(ROOT / 'data')
 DATA = {town: json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'] for town in read.MAPS}
 SIDES = ('left', 'right')
 FINE = {'both_good', 'both_high', 'both_excellent', 'high', 'paving_good'}      # no reason to write
-WORST = {'both_not_good', 'both_very_low', 'very_low', 'paving_poor'}
+WORST = {'both_not_good', 'both_very_low', 'very_low', 'paving_poor', 'poor_quality'}
 IN_THE_WAY = {'both_not_good', 'both_very_low', 'both_low'}      # obstacles are part of what these plans rate
 said = lambda p, d: p[f'survey_sidewalk_{d}_quality']
 width = lambda p, d: p[f'survey_sidewalk_{d}_class_m']
@@ -42,7 +42,8 @@ def test_only_a_sidewalk_with_a_width_has_a_word_and_only_the_plan_s_own(town):
 def test_the_length_of_each_word_is_the_one_in_the_notes():
     want = {'acharnes': {'both_good': 11.4, 'both_not_good': 18.5}, 'elefsina': {'both_good': 25.6, 'both_not_good': 34.7}, 'chalkida': {'both_good': 31.3, 'both_not_good': 16.4},
             'agioi-anargyroi-kamatero': {'both_very_low': 1.1, 'both_low': 3.2, 'both_medium': 1.5, 'both_high': 1.4, 'both_excellent': .1},
-            'elliniko-argyroupoli': {'paving_good': 3.7, 'paving_fair': 13.4, 'paving_poor': 13.6}, 'chaidari': {'very_low': .5, 'low': 1.9, 'medium': 3.6, 'high': 1.2}}
+            'elliniko-argyroupoli': {'paving_good': 3.7, 'paving_fair': 13.4, 'paving_poor': 13.6}, 'chaidari': {'very_low': .5, 'low': 1.9, 'medium': 3.6, 'high': 1.2},
+            'pyli': {'poor_quality': 6.4, 'medium': 12.3, 'high': .9}}
     for town, lengths in want.items():
         km = Counter()
         for f in DATA[town]:
@@ -73,7 +74,7 @@ def test_nothing_says_that_a_way_is_free_and_each_town_says_what_its_plan_rates(
 
 GOOD_OR_POOR = {'both_good': 'καλή', 'both_not_good': 'κακή'}
 LEGEND = {'acharnes': GOOD_OR_POOR, 'elefsina': GOOD_OR_POOR, 'chalkida': GOOD_OR_POOR, 'elliniko-argyroupoli': {'paving_good': 'καλή', 'paving_fair': 'μέτρια', 'paving_poor': 'κακή'},
-          'chaidari': {'very_low': 'πολύ χαμηλή', 'low': 'χαμηλή', 'medium': 'μέτρια', 'high': 'καλή'},
+          'chaidari': {'very_low': 'πολύ χαμηλή', 'low': 'χαμηλή', 'medium': 'μέτρια', 'high': 'καλή'}, 'pyli': {'poor_quality': 'κακή', 'medium': 'μέτρια', 'high': 'καλή'},
           'agioi-anargyroi-kamatero': {'both_very_low': 'πολύ χαμηλή', 'both_low': 'χαμηλή', 'both_medium': 'μέτρια', 'both_high': 'καλή', 'both_excellent': 'εξαιρετική'}}
 
 @pytest.mark.parametrize('town', LEGEND)
@@ -132,7 +133,7 @@ def told(town, lang):
     """The sentence of both, with its kilometres counted here from the rows."""
     sides = [(f['properties']['length_m'], said(f['properties'], d)) for f in DATA[town] for d in SIDES if said(f['properties'], d)]
     km = {'all': f'{sum(m for m, _ in sides) / 1000:.1f}', 'bad': f'{sum(m for m, w in sides if w in WORST | {"both_low", "low"}) / 1000:.1f}'}
-    assert (km['bad'], km['all']) == {'acharnes': ('18.5', '29.9'), 'elefsina': ('34.7', '60.3'), 'chalkida': ('16.4', '47.6'), 'agioi-anargyroi-kamatero': ('4.2', '7.2'), 'elliniko-argyroupoli': ('13.6', '30.7'), 'chaidari': ('2.3', '7.1')}[town]
+    assert (km['bad'], km['all']) == {'acharnes': ('18.5', '29.9'), 'elefsina': ('34.7', '60.3'), 'chalkida': ('16.4', '47.6'), 'agioi-anargyroi-kamatero': ('4.2', '7.2'), 'elliniko-argyroupoli': ('13.6', '30.7'), 'chaidari': ('2.3', '7.1'), 'pyli': ('6.4', '19.6')}[town]
     return re.sub(r'\{(\w+)\}', lambda m: km[m[1]].replace('.', ',') if lang == 'el' else km[m[1]], TEXT[f'obstacles.{town}'][lang])
 
 @pytest.mark.parametrize('town', DATA)

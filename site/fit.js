@@ -22,7 +22,7 @@ const Fit = (() => {
   /** What the source of the widths says of obstacles on a whole sidewalk, as a word, or null (Rafina, Kos, Florina, Orestiada). */
   const onIt = (p, d) => p[`survey_sidewalk_${d}_obstacles`] || null;
   const marked = (p, d) => ![null, '0', 'few'].includes(onIt(p, d));
-  /** What the source of the widths says of the condition of a whole sidewalk, as a word, or null (six towns, scripts/read_quality.py). Obstacles are part of it only in the words that begin with "both". */
+  /** What the source of the widths says of the condition of a whole sidewalk, as a word, or null (seven towns, scripts/read_quality.py). Obstacles are part of it only in the words that begin with "both". */
   const quality = (p, d) => p[`survey_sidewalk_${d}_quality`] || null;
   const worn = (p, d) => ['both_not_good', 'both_very_low', 'both_low'].includes(quality(p, d));
   /** The width left at the narrowest obstacle of a side, where the source measured it. */
@@ -90,9 +90,9 @@ const Fit = (() => {
   /** What a survey says of a whole sidewalk, as {ramps, path, obstacles, quality}, each a word or null: ramps and guide path in Orestiada, obstacles as in onIt(), quality as in quality(). A missing guide path is said only where the sidewalk is over 2 m wide, as in guide(). */
   const extras = (p, d) => { const path = p[`survey_sidewalk_${d}_guide_path`]; return { ramps: p[`survey_sidewalk_${d}_ramps`] || null, path: path && (path !== 'none' || range(p, d)?.[0] >= 2) ? path : null, obstacles: onIt(p, d), quality: quality(p, d) }; };
   /** The words of quality() that are a reason to write, the worst first in every town. */
-  const POOR = ['both_not_good', 'both_very_low', 'very_low', 'paving_poor', 'both_low', 'low', 'both_medium', 'medium', 'paving_fair'];
+  const POOR = ['both_not_good', 'both_very_low', 'very_low', 'paving_poor', 'poor_quality', 'both_low', 'low', 'both_medium', 'medium', 'paving_fair'];
   /** Of these, the lowest steps of each plan: what the report of a town counts, as LOW in scripts/in_the_way.py. */
-  const LOW = ['both_not_good', 'both_very_low', 'both_low', 'paving_poor', 'very_low', 'low'];
+  const LOW = ['both_not_good', 'both_very_low', 'both_low', 'paving_poor', 'poor_quality', 'very_low', 'low'];
   /** Whether that is something to repair: no ramps, ramps that are not to standard, no guide path, obstacles, or a condition that is not good. */
   const lacks = (p, d) => { const { ramps, path } = extras(p, d); return ['none', 'not_to_standard'].includes(ramps) || path === 'none' || marked(p, d) || POOR.includes(quality(p, d)); };
   /** What a side has in a wheelchair's way that can be moved, only where the sidewalk itself has the survey's widest class, over 2 m on average: there clearing it can be enough. A narrower class does not show that.

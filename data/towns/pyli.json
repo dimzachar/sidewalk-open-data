@@ -32,6 +32,7 @@
   "walk_classes": "half",
   "about": "pyli",
   "source": "pyli",
+  "state": "quality",
   "surveyed": "2025",
   "download": "pyli"
  },
@@ -49,8 +50,8 @@
    "el": "Τα πλάτη προέρχονται από χάρτη της κυκλοφοριακής μελέτης του δήμου, 2025. Δίνει μια κατηγορία για το πεζοδρόμιο σε κάθε πλευρά των περισσότερων δρόμων της πόλης, και κανένα πλάτος οδοστρώματος. Τα άλλα χωριά του δήμου δεν περιλαμβάνονται."
   },
   "from.pyli": {
-   "en": "<b><a href=\"https://dimospylis.gr/prosklisi-se-anoichti-diavoulefsi-par/\">Traffic study of the town of Pyli, Municipality of Pyli</a>, phase A, 2025.</b> <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf\">Map Χ.6</a>, drawn at 1:2,000, shows the width class of the sidewalk on each side of a street, and the <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/1%CE%B7-%CE%A4%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%88%CE%BA%CE%B8%CE%B5%CF%83%CE%B7.pdf\">first technical report</a> says on page 38 what the classes mean. By Nikolaos Koutroumpis for the municipality. No reuse terms are stated, so the source is credited and only the width classes and one finding of the study are used.",
-   "el": "<b><a href=\"https://dimospylis.gr/prosklisi-se-anoichti-diavoulefsi-par/\">Κυκλοφοριακή μελέτη οικισμού Πύλης, Δήμος Πύλης</a>, Α΄ φάση, 2025.</b> Ο <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf\">χάρτης Χ.6</a>, σε κλίμακα 1:2.000, δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά του δρόμου, και η <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/1%CE%B7-%CE%A4%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%88%CE%BA%CE%B8%CE%B5%CF%83%CE%B7.pdf\">πρώτη τεχνική έκθεση</a> εξηγεί στη σελίδα 38 τι σημαίνουν οι κατηγορίες. Από τον Νικόλαο Κουτρουμπή για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και μία διαπίστωση της μελέτης."
+   "en": "<b><a href=\"https://dimospylis.gr/prosklisi-se-anoichti-diavoulefsi-par/\">Traffic study of the town of Pyli, Municipality of Pyli</a>, phase A, 2025.</b> <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf\">Map Χ.6</a>, drawn at 1:2,000, shows the width class of the sidewalk on each side of a street, and the <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/1%CE%B7-%CE%A4%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%88%CE%BA%CE%B8%CE%B5%CF%83%CE%B7.pdf\">first technical report</a> says on page 38 what the classes mean and rates the condition of the sidewalks in a picture on PDF page 42. By Nikolaos Koutroumpis for the municipality. No reuse terms are stated, so the source is credited and only the width classes, the ratings and one finding of the study are used.",
+   "el": "<b><a href=\"https://dimospylis.gr/prosklisi-se-anoichti-diavoulefsi-par/\">Κυκλοφοριακή μελέτη οικισμού Πύλης, Δήμος Πύλης</a>, Α΄ φάση, 2025.</b> Ο <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf\">χάρτης Χ.6</a>, σε κλίμακα 1:2.000, δείχνει την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά του δρόμου, και η <a href=\"https://dimospylis.gr/wp-content/uploads/2025/11/1%CE%B7-%CE%A4%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%88%CE%BA%CE%B8%CE%B5%CF%83%CE%B7.pdf\">πρώτη τεχνική έκθεση</a> εξηγεί στη σελίδα 38 τι σημαίνουν οι κατηγορίες και χαρακτηρίζει την ποιότητα των πεζοδρομίων σε εικόνα στη σελίδα 42 του PDF. Από τον Νικόλαο Κουτρουμπή για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, οι χαρακτηρισμοί της ποιότητας και μία διαπίστωση της μελέτης."
   },
   "read.pyli_classes": {
    "en": "<b>The classes are the study’s own:</b> 0, 0.1 to 1.0 m, 1.1 to 1.5 m, 1.6 to 2.0 m and over 2.0 m, from the kerb to the building line, with whatever stands in between. Its 0 means no sidewalk, or one that is not paved. Both are shown here as no sidewalk.",
@@ -64,13 +65,33 @@
    "en": "<b>The widths were read from the lines of the drawing.</b> It was laid on today’s streets, and half of its streets lie within 1 m of theirs. All stretches were compared with the drawing by eye. By length, the classes have the shares that the study prints.",
    "el": "<b>Τα πλάτη διαβάστηκαν από τις γραμμές του σχεδίου.</b> Τοποθετήθηκε πάνω στους σημερινούς δρόμους, και οι μισοί δρόμοι του απέχουν έως 1 μ. από αυτούς. Όλα τα τμήματα συγκρίθηκαν με το μάτι με το σχέδιο. Με βάση το μήκος, οι κατηγορίες έχουν τα ποσοστά που γράφει η μελέτη."
   },
+  "read.pyli_quality": {
+   "en": "<b>Where the card speaks of quality, the study rates the sidewalk as of good, medium or poor quality</b> (picture on PDF page 42). It says that irregular stone was laid in much of the part rated medium. Otherwise it does not explain what it rates, or whether obstacles count. It counts places without a sidewalk as poor too. Those are left out here. The map is a small picture, so it was read only where the drawing of the widths has its sidewalks.",
+   "el": "<b>Όπου η καρτέλα μιλά για ποιότητα, η μελέτη χαρακτηρίζει το πεζοδρόμιο ως καλής, μέτριας ή κακής ποιότητας</b> (εικόνα στη σελίδα 42 του PDF). Γράφει ότι σε μεγάλο μέρος όσων χαρακτηρίζει μέτρια έχει τοποθετηθεί ακανόνιστη πέτρα. Κατά τα άλλα δεν εξηγεί τι βαθμολογεί ή αν μετρούν τα εμπόδια. Ως κακή μετρά και τα σημεία χωρίς πεζοδρόμιο. Εκείνα δεν περιλαμβάνονται εδώ. Ο χάρτης είναι μικρή εικόνα, γι’ αυτό διαβάστηκε μόνο εκεί όπου το σχέδιο των πλατών έχει πεζοδρόμια."
+  },
+  "ask-town.state_quality.pyli": {
+   "en": "The study that gives the widths also rates the quality of these sidewalks, without explaining each step. For the whole street, counting each side by itself:",
+   "el": "Η μελέτη που δίνει τα πλάτη χαρακτηρίζει και την ποιότητα αυτών των πεζοδρομίων, χωρίς να εξηγεί κάθε βαθμίδα. Για όλο τον δρόμο, μετρώντας κάθε πλευρά χωριστά:"
+  },
+  "obstacles.pyli": {
+   "en": "The municipality’s own traffic study rates {bad} of the {all} km of sidewalks that could be read as of poor quality.",
+   "el": "Η κυκλοφοριακή μελέτη του ίδιου του δήμου χαρακτηρίζει κακής ποιότητας {bad} από τα {all} χλμ. πεζοδρομίων που διαβάστηκαν."
+  },
+  "question.text.clear_source.pyli": {
+   "en": "The condition of the sidewalks: PDF page 42 of the first technical report of the same study.",
+   "el": "Η κατάσταση των πεζοδρομίων: σελίδα 42 του PDF της πρώτης τεχνικής έκθεσης της ίδιας μελέτης."
+  },
+  "obstacles.basis.pyli": {
+   "en": "From the map on PDF page 42 of the first technical report. The study does not explain each step. Each side of a street counts by itself, and only where it has a sidewalk of known width. The study’s visits were in spring 2025.",
+   "el": "Από τον χάρτη στη σελίδα 42 του PDF της πρώτης τεχνικής έκθεσης. Η μελέτη δεν εξηγεί κάθε βαθμίδα. Κάθε πλευρά του δρόμου μετρά χωριστά, και μόνο όπου έχει πεζοδρόμιο με γνωστό πλάτος. Οι επισκέψεις της μελέτης έγιναν την άνοιξη του 2025."
+  },
   "read.pyli_missing": {
    "en": "<b>Unknown for Pyli:</b> road widths, the city plan, crossings and ramps.",
    "el": "<b>Άγνωστα για την Πύλη:</b> τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
   },
   "take.credits.pyli": {
-   "en": "Widths: Municipality of Pyli, traffic study of the town of Pyli, map Χ.6, 2025, by Nikolaos Koutroumpis. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
-   "el": "Πλάτη: Δήμος Πύλης, κυκλοφοριακή μελέτη οικισμού Πύλης, χάρτης Χ.6, 2025, από τον Νικόλαο Κουτρουμπή. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+   "en": "Widths and condition: Municipality of Pyli, traffic study of the town of Pyli, map Χ.6 and PDF page 42 of the report, 2025, by Nikolaos Koutroumpis. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη και κατάσταση: Δήμος Πύλης, κυκλοφοριακή μελέτη οικισμού Πύλης, χάρτης Χ.6 και σελίδα 42 του PDF της έκθεσης, 2025, από τον Νικόλαο Κουτρουμπή. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
   }
  },
  "about": {
@@ -83,13 +104,14 @@
    "read.pyli_classes",
    "read.pyli_works",
    "read.pyli_drawing",
+   "read.pyli_quality",
    "read.pyli_missing"
   ]
  },
  "sources": {
   "pyli": {
-   "title": "Traffic study of the town of Pyli, Municipality of Pyli, phase A, map Χ.6, sidewalk width",
-   "title_el": "Κυκλοφοριακή μελέτη οικισμού Πύλης, Δήμος Πύλης, Α΄ φάση, χάρτης Χ.6, πλάτος πεζοδρομίου",
+   "title": "Traffic study of the town of Pyli, Municipality of Pyli, phase A, map Χ.6, sidewalk width, and the picture on PDF page 42 of the first technical report",
+   "title_el": "Κυκλοφοριακή μελέτη οικισμού Πύλης, Δήμος Πύλης, Α΄ φάση, χάρτης Χ.6, πλάτος πεζοδρομίου, και εικόνα στη σελίδα 42 του PDF της πρώτης τεχνικής έκθεσης",
    "url": "https://dimospylis.gr/wp-content/uploads/2025/11/A0_X6-%CE%A0%CE%BB%CE%AC%CF%84%CE%BF%CF%82-%CF%80%CE%B5%CE%B6%CE%BF%CE%B4%CF%81%CE%BF%CE%BC%CE%AF%CE%BF%CF%85-1.pdf",
    "published": "2025-10"
   }
@@ -105,23 +127,36 @@
    "commercial_use": "not stated",
    "changes_allowed": "not stated",
    "terms": {
-    "en": "The site and the study state no reuse terms. Only the width classes are used, with credit.",
-    "el": "Ο ιστότοπος και η μελέτη δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+    "en": "The site and the study state no reuse terms. Only the width classes and the rating of the condition are used, with credit.",
+    "el": "Ο ιστότοπος και η μελέτη δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και ο χαρακτηρισμός της κατάστασης, με αναφορά της πηγής."
    },
    "credit": {
-    "en": "Widths: Municipality of Pyli, traffic study of the town of Pyli, map Χ.6, 2025, by Nikolaos Koutroumpis. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Πύλης, κυκλοφοριακή μελέτη οικισμού Πύλης, χάρτης Χ.6, 2025, από τον Νικόλαο Κουτρουμπή. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths and condition of the sidewalks: Municipality of Pyli, traffic study of the town of Pyli, map Χ.6 and PDF page 42 of the report, 2025, by Nikolaos Koutroumpis. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη και κατάσταση πεζοδρομίων: Δήμος Πύλης, κυκλοφοριακή μελέτη οικισμού Πύλης, χάρτης Χ.6 και σελίδα 42 του PDF της έκθεσης, 2025, από τον Νικόλαο Κουτρουμπή. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": [
     "lines",
     "names"
    ],
+   "marks": {
+    "condition": "pyli-marks"
+   },
    "in_combined_file": true,
    "sources": {
     "survey": "pyli-survey"
    }
   },
   "sources": {
+   "pyli-marks": {
+    "title": "Traffic study of the town of Pyli, phase A, first technical report, picture on PDF page 42: condition of the sidewalks",
+    "title_el": "Κυκλοφοριακή μελέτη οικισμού Πύλης, Α΄ φάση, πρώτη τεχνική έκθεση, εικόνα στη σελίδα 42 του PDF: κατάσταση των πεζοδρομίων",
+    "url": "https://dimospylis.gr/wp-content/uploads/2025/11/1%CE%B7-%CE%A4%CE%B5%CF%87%CE%BD%CE%B9%CE%BA%CE%AE-%CE%88%CE%BA%CE%B8%CE%B5%CF%83%CE%B7.pdf",
+    "published": "2025-08",
+    "method": {
+     "en": "One rating for a sidewalk, read by program from a small picture in the report, at the places where the study’s drawing of the widths has its sidewalks, and compared with it by eye. The study does not explain each step, or whether obstacles count. It rates places without a sidewalk as poor too, and those are left out. A side that could not be read is unknown.",
+     "el": "Ένας χαρακτηρισμός για κάθε πεζοδρόμιο, που διαβάστηκε με πρόγραμμα από μικρή εικόνα της έκθεσης, στα σημεία όπου το σχέδιο πλατών της μελέτης έχει πεζοδρόμια, και συγκρίθηκε με το μάτι. Η μελέτη δεν εξηγεί κάθε βαθμίδα ή αν μετρούν τα εμπόδια. Χαρακτηρίζει κακά και τα σημεία χωρίς πεζοδρόμιο, που δεν περιλαμβάνονται. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."
+    }
+   },
    "pyli-survey": {
     "from": "pyli",
     "method": {

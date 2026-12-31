@@ -12,10 +12,11 @@ Any other town has an empty file, {}, and the page shows no question there.
 It always speaks of the whole town, because there is one municipal council. Each district of Athens also has a council of its own, and a proposal for that one: scripts/build_proposal.py. It asks who is responsible for a street and does not say it, because no source here does,
 and it claims neither costs nor room for a wider sidewalk.
 Where the survey marks what hinders a wheelchair (in_the_way.py), it says for how many metres of the sidewalks of those same stretches, and what. Where a source marks exact places instead, it says how many of each kind. Where a source counted the vehicles parked illegally on the sidewalks, it says how many, each count once. None of this ever changes which streets are there.
+Beside a street it names the schools and health services that its metres pass (passes_by.py). They do not change the order either.
 Where a source records ramps, it says how many places to cross those stretches lack one and how many ramps there are in poor condition, or how many ramps beside them are rated not adequate, counted as in the letters.
 """
 import json, os, re
-import build_proposed, in_the_way
+import build_proposed, in_the_way, passes_by
 from address import SITE
 from build_town_pictures import sidewalks
 from figures import figure, put
@@ -69,7 +70,7 @@ def about_works(data, texts, lang, town):
 
 def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=(), own=None, parked=0, path=(), access=([], []), blocked=None, checked=([], []), since=''):
     """since: what counted() in town_files.py says of the share in the headline. It stands with the sources.
-    told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language.
+    told: what the town's picture says. x: what its list says in this language, with the names of what is beside each street ("beside"). limit: the width in metres, written in this language.
     marked: the metres of the sides of these stretches with something in a wheelchair's way, and what it is. year: that of the survey.
     poor: [metres of those sides in poor condition, all with a rating], or nothing. It stands in the same paragraph, and marked then has no serious damage on those sides (told in in_the_way.py).
     spots: what a source marks there at exact places, in words of this language. Its address then stands with the sources.
@@ -87,8 +88,8 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     state = [*([W('poor', year=year, n=poor[0], all=poor[1])] if poor else []), *([W('marked_also' if poor else 'marked', year=year, n=marked[0], kinds=named(marked[1]))] if marked[0] else [])]
     slopes = ' '.join([*([W('crossings', year=year, all=said)] if said else []), *([W('ramps_rated', year=year, bad=bad, all=every)] if bad else [])]) if rated else W('ramps', year=year, all=said) if said else ''
     there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
-    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *checked[0], *mapped(texts, lang, town, blocked), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['metres']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
-            '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *([put_right(texts, town, blocked)] if blocked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *access[0]])]), '\n'.join([W('sources', note=' '.join(filter(None, (told['note'], since, x['note'])))), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *checked[1], *([W(f'clear_source.{town}')] if blocked else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
+    return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *checked[0], *mapped(texts, lang, town, blocked), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(passes_by.line(f"{r['name']}: {r['metres']} {x['m']}", r.get('beside'), W, lang) for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
+            '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *([put_right(texts, town, blocked)] if blocked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *access[0]])]), '\n'.join([W('sources', note=' '.join(filter(None, (told['note'], since, x['note'])))), *([W('beside_source')] if any(r.get('beside') for r in x['rows']) else []), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *checked[1], *([W(f'clear_source.{town}')] if blocked else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def at_obstacles(data, texts, town, t, told, about):
     """{el, en} for a town whose source measured the width left at the narrowest point of each side of a block, on routes that it had chosen (Piraeus). It asks first to clear what can be cleared: never where the sidewalk

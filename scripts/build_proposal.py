@@ -10,10 +10,10 @@ Law 5314/2026, read in the official text on 30 December 2026 with its changes up
 
 Law 5354/2026, article 387, changed article 164 only in par. 1 (small payments in cash). The official site does not show that change.
 
-The streets are the first FIRST of the list "The streets to look at first" of the same report, in its order, with its metres: city_lists.fix() on the streets of the district alone. tests/test_proposal.py compares them.
+The streets are the first FIRST of the list "The streets to look at first" of the same report, in its order, with its metres, and the schools and health services beside those metres (passes_by.py): city_lists.fix() on the streets of the district alone. tests/test_proposal.py compares them.
 """
 import json
-import build_districts, city_lists, town_files
+import build_districts, city_lists, passes_by, town_files
 from address import SITE
 from build_question import city_check, words
 from figures import figure
@@ -32,19 +32,23 @@ def along(row, W):
     m = {n: round(sum(v for c, v in row[8].items() if c // 8 == n)) for n in (3, 2)}
     return ', '.join(W(k, n=m[n]) for n, k in ((3, 'none'), (2, 'thin')) if m[n])
 
-def proposal(data, texts, town, t, part, features, near, about):
-    rows = [x['properties'] for x in features]; sides = [(p['length_m'], w) for p in rows if not (p['survey_pedestrian_street'] or p['survey_steps']) for w in city_lists.widths(p)]
-    share = int(build_districts.by_side(rows) + .5); first, out = ranked(city_lists.fix(features, near, town_files.rebuilt(data))['rows'])[:FIRST], {}
+def beside(row, rows, places, rebuilt):
+    """The schools and health services beside the metres that along() gives. places: what named() in passes_by.py found."""
+    return passes_by.along(places, [p['id'] for p in rows if p['street_name'] == row[0] and p['id'] not in rebuilt and not (p['survey_pedestrian_street'] or p['survey_steps']) and city_lists.need(p) in (2, 3)])
+
+def proposal(data, texts, town, t, part, features, near, about, places):
+    rebuilt = town_files.rebuilt(data); rows = [x['properties'] for x in features]; sides = [(p['length_m'], w) for p in rows if not (p['survey_pedestrian_street'] or p['survey_steps']) for w in city_lists.widths(p)]
+    share = int(build_districts.by_side(rows) + .5); first, out = ranked(city_lists.fix(features, near, rebuilt)['rows'])[:FIRST], {}; by = [beside(r, rows, places, rebuilt) for r in first]
     for lang in ('el', 'en'):
         checked, source = city_check(texts, lang, t, part)      # what the city's own draft plan finds in this district
         W = lambda key, **v: words(texts, lang, f'part.{key}', **v); km = lambda every: figure(sum(m for m, w in sides if every or w) / 1000, lang, 1)
         out[lang] = [W('subject', n=part), '\n'.join([f"{texts[f'headline.{town}'][lang].replace('{part}', part).replace('{n}', str(share))}.", *checked]),
-                     '\n'.join([W('streets'), *(f"{i}. {r[0] if lang == 'el' else latin(r[0])}: {along(r, W)}" for i, r in enumerate(first, 1))]),
+                     '\n'.join([W('streets'), *(passes_by.line(f"{i}. {r[0] if lang == 'el' else latin(r[0])}: {along(r, W)}", b, lambda k, **v: words(texts, lang, k, **v), lang) for i, (r, b) in enumerate(zip(first, by), 1))]),
                      '\n'.join([W('ask'), *(f'{i}. {W(k)}' for i, k in enumerate(('whose', 'plan', 'ramps', 'answer'), 1))]) + f"\n{W('sent')}",
-                     '\n'.join([W('sources', share=share, read=km(False), all=km(True), year=t['map']['surveyed'], credit=about['credit'][lang].rstrip('.')), *source, W('map', url=f'{SITE}/{town}?part={part}' + ('&lang=el' if lang == 'el' else ''))]), W('sign')]
+                     '\n'.join([W('sources', share=share, read=km(False), all=km(True), year=t['map']['surveyed'], credit=about['credit'][lang].rstrip('.')), *([words(texts, lang, 'beside_source')] if any(by) else []), *source, W('map', url=f'{SITE}/{town}?part={part}' + ('&lang=el' if lang == 'el' else ''))]), W('sign')]
     return out
 
-def build(data, texts, town, t, about, out):
+def build(data, texts, town, t, about, out, places):
     """One file for each district of a town that has them."""
     import build_health      # here, because it reads build_school.py, which reads build_worst.py and so this file
     file = t['map']['file']
@@ -53,4 +57,4 @@ def build(data, texts, town, t, about, out):
     near = {**near, 'places': build_health.without_practices(near['places'])}
     for part in t['map']['parts']:
         mine = [x for x in features if str(x['properties']['district']) == part]
-        with open(f'{out}/{file}-{part}-question.json', 'w', encoding='utf8') as f: json.dump(proposal(data, texts, town, t, part, mine, near, about), f, ensure_ascii=False, separators=(',', ':'))
+        with open(f'{out}/{file}-{part}-question.json', 'w', encoding='utf8') as f: json.dump(proposal(data, texts, town, t, part, mine, near, about, places), f, ensure_ascii=False, separators=(',', ':'))

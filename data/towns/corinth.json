@@ -53,8 +53,8 @@
    "el": "Τα πλάτη προέρχονται από σχέδιο της κυκλοφοριακής μελέτης του δήμου, με ημερομηνία Μάιος 2024. Δίνει μέτρα για το οδόστρωμα και τα πεζοδρόμια των κύριων δρόμων. Οι άλλοι δρόμοι έχουν μόνο το πλάτος που ορίζει το σχέδιο πόλης. Από τότε ανακατασκευάστηκαν πεζοδρόμια, μεταξύ άλλων στην Αποστόλου Παύλου και στη Σισύφου, οπότε τα πλάτη εκεί μπορεί να έχουν αλλάξει."
   },
   "from.corinth": {
-   "en": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Traffic study of the city of Corinth, Municipality of Corinth</a>, phase A, drawing Α-2, May 2024.</b> The width of the road for 22 km of main streets, and of at least one sidewalk for 15 km. By DENCO for the municipality. No reuse terms are stated, so the source is credited and only the widths are used.",
-   "el": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Κυκλοφοριακή μελέτη πόλης Κορίνθου, Δήμος Κορινθίων</a>, Α΄ φάση, σχέδιο Α-2, Μάιος 2024.</b> Το πλάτος του οδοστρώματος για 22 χλμ. κύριων δρόμων, και τουλάχιστον ενός πεζοδρομίου για 15 χλμ. Από την DENCO για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+   "en": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Traffic study of the city of Corinth, Municipality of Corinth</a>, phase A, drawing Α-2, May 2024.</b> The width of the road for 22 km of main streets, and of at least one sidewalk for 15 km. By DENCO for the municipality. No reuse terms are stated, so the source is credited and only the widths, ramps and guide paths are used.",
+   "el": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Κυκλοφοριακή μελέτη πόλης Κορίνθου, Δήμος Κορινθίων</a>, Α΄ φάση, σχέδιο Α-2, Μάιος 2024.</b> Το πλάτος του οδοστρώματος για 22 χλμ. κύριων δρόμων, και τουλάχιστον ενός πεζοδρομίου για 15 χλμ. Από την DENCO για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη, οι ράμπες και οι οδεύσεις τυφλών."
   },
   "take.credits.corinth": {
    "en": "Widths: Municipality of Corinth, traffic study, drawing Α-2, May 2024, by DENCO. Planned widths: measured from the city blocks of the national planning map of the Technical Chamber of Greece. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
@@ -80,9 +80,9 @@
    "en": "<b>Some sidewalks may be newer than the drawing.</b> A <a href=\"https://sfedona.gr/98180/\">contract of December 2023</a> covers Sina, Kosti Palama, Notara, Aratou, Adeimantou, Koliatsou and Sisyfou. Sisyfou was <a href=\"https://korinthostv.gr/%CE%BD%CE%B9%CE%BA%CE%BF%CF%83-%CF%83%CF%84%CE%B1%CF%85%CF%81%CE%B5%CE%BB%CE%B7%CF%83-%CE%B1%CF%85%CF%84%CE%AC-%CE%BA%CE%AC%CE%BD%CE%B1%CE%BC%CE%B5-%CF%83%CE%B5-%CF%8C%CE%BB%CE%BF-%CF%84%CE%BF%CE%BD/\">almost finished in February 2025</a>, Apostolou Pavlou <a href=\"https://www.loutrakiblog.gr/2026/09/13/korinthia-2/\">had new sidewalks in September 2026</a>, and <a href=\"https://korinthia24.gr/korinthiaka/article/19915/korinthos-se-exelixi-i-oliki-anaplasi-tis-odoy-adeimantoy-me-nea\">works went on in Adeimantou</a> in November 2026. The council <a href=\"https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-134-2026-%CF%80%CE%B1%CF%81%CE%AC%CF%84%CE%B1%CF%83%CE%B7-%CF%83%CF%85%CE%BC%CE%B2%CE%B1%CF%84%CE%B9/\">extended the contract</a> to 30 June 2026. We found no new widths, so none was changed.",
    "el": "<b>Μερικά πεζοδρόμια μπορεί να είναι νεότερα από το σχέδιο.</b> Μια <a href=\"https://sfedona.gr/98180/\">σύμβαση του Δεκεμβρίου 2023</a> αφορά τις οδούς Σίνα, Κωστή Παλαμά, Νοταρά, Αράτου, Αδειμάντου, Κολιάτσου και Σισύφου. Η Σισύφου <a href=\"https://korinthostv.gr/%CE%BD%CE%B9%CE%BA%CE%BF%CF%83-%CF%83%CF%84%CE%B1%CF%85%CF%81%CE%B5%CE%BB%CE%B7%CF%83-%CE%B1%CF%85%CF%84%CE%AC-%CE%BA%CE%AC%CE%BD%CE%B1%CE%BC%CE%B5-%CF%83%CE%B5-%CF%8C%CE%BB%CE%BF-%CF%84%CE%BF%CE%BD/\">είχε σχεδόν ολοκληρωθεί τον Φεβρουάριο του 2025</a>, η Αποστόλου Παύλου <a href=\"https://www.loutrakiblog.gr/2026/09/13/korinthia-2/\">είχε νέα πεζοδρόμια τον Σεπτέμβριο του 2026</a>, και <a href=\"https://korinthia24.gr/korinthiaka/article/19915/korinthos-se-exelixi-i-oliki-anaplasi-tis-odoy-adeimantoy-me-nea\">στην Αδειμάντου συνεχίζονταν οι εργασίες</a> τον Νοέμβριο του 2026. Το Δημοτικό Συμβούλιο <a href=\"https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-134-2026-%CF%80%CE%B1%CF%81%CE%AC%CF%84%CE%B1%CF%83%CE%B7-%CF%83%CF%85%CE%BC%CE%B2%CE%B1%CF%84%CE%B9/\">παρέτεινε τη σύμβαση</a> έως τις 30 Ιουνίου 2026. Δεν βρήκαμε νέα πλάτη, οπότε κανένα δεν άλλαξε."
   },
-  "read.corinth_missing": {
-   "en": "<b>Not on the map yet for Corinth:</b> the ramps and the guide paths for blind people, which the same drawing marks.",
-   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Κόρινθο:</b> οι ράμπες και οι οδεύσεις τυφλών, που σημειώνει το ίδιο σχέδιο."
+  "read.corinth_marks": {
+   "en": "<b>The ramps and guide paths are those that the drawing marks.</b> It does not say that it has them all, or what state they are in. A street or corner without one is unknown.",
+   "el": "<b>Οι ράμπες και οι οδεύσεις τυφλών είναι όσες σημειώνει το σχέδιο.</b> Δεν λέει ότι τις έχει όλες, ούτε σε τι κατάσταση είναι. Δρόμος ή γωνία χωρίς σημάδι είναι άγνωστα."
   }
  },
  "about": {
@@ -97,7 +97,7 @@
    "read.corinth_blank",
    "read.corinth_rebuilt",
    "read.heraklion_plan",
-   "read.corinth_missing"
+   "read.corinth_marks"
   ]
  },
  "access_plan_about": {
@@ -108,16 +108,16 @@
  "open_data": {
   "town": {
    "coverage": {
-    "en": "Road widths for 22 km of main streets, with at least one sidewalk for 15 km. Planned widths of the whole street for 68 km.",
-    "el": "Πλάτη οδοστρώματος για 22 χλμ. κύριων δρόμων, με τουλάχιστον ένα πεζοδρόμιο για 15 χλμ. Προβλεπόμενα πλάτη όλου του δρόμου για 68 χλμ."
+    "en": "Road widths for 22 km of main streets, with at least one sidewalk for 15 km. 168 ramps and 1.6 km of guide path for blind people. Planned widths of the whole street for 68 km.",
+    "el": "Πλάτη οδοστρώματος για 22 χλμ. κύριων δρόμων, με τουλάχιστον ένα πεζοδρόμιο για 15 χλμ. 168 ράμπες και 1,6 χλμ. όδευσης τυφλών. Προβλεπόμενα πλάτη όλου του δρόμου για 68 χλμ."
    },
    "licence": null,
    "terms_url": null,
    "commercial_use": "not stated",
    "changes_allowed": "not stated",
    "terms": {
-    "en": "The municipality’s page of terms is empty, and neither the study nor the national planning map states reuse terms. Only the widths are used, with credit.",
-    "el": "Η σελίδα όρων χρήσης του δήμου είναι κενή, και ούτε η μελέτη ούτε ο Ενιαίος Ψηφιακός Χάρτης αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, με αναφορά της πηγής."
+    "en": "The municipality’s page of terms is empty, and neither the study nor the national planning map states reuse terms. Only the widths, ramps and guide paths are used, with credit.",
+    "el": "Η σελίδα όρων χρήσης του δήμου είναι κενή, και ούτε η μελέτη ούτε ο Ενιαίος Ψηφιακός Χάρτης αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, οι ράμπες και οι οδεύσεις τυφλών, με αναφορά της πηγής."
    },
    "credit": {
     "en": "Widths: Municipality of Corinth, traffic study, drawing Α-2, May 2024, by DENCO. Planned widths: measured from the city blocks of the Technical Chamber of Greece, national planning map. Street lines and names: © OpenStreetMap contributors",
@@ -131,7 +131,17 @@
    "sources": {
     "survey": "corinth-survey",
     "city_plan": "corinth-city-plan"
-   }
+   },
+   "marks": {
+    "guide_path": "corinth-marks"
+   },
+   "features": {
+    "ramp": "corinth-marks",
+    "guide_path": "corinth-marks"
+   },
+   "features_also": [
+    "corinth-marks"
+   ]
   },
   "sources": {
    "corinth-city-plan": {
@@ -139,6 +149,13 @@
     "method": {
      "en": "Distance between the city blocks on the two sides of a street, measured for this dataset every few metres. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way. The blocks were drawn by the Technical Chamber from plans in the Government Gazette, some of them very old, so a width can be off by about a metre. Plans that a court annulled are not marked.",
      "el": "Απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι. Τα τετράγωνα τα σχεδίασε το Τεχνικό Επιμελητήριο από σχέδια σε ΦΕΚ, μερικά πολύ παλιά, οπότε ένα πλάτος μπορεί να διαφέρει περίπου ένα μέτρο. Σχέδια που ακύρωσε δικαστήριο δεν σημειώνονται."
+    }
+   },
+   "corinth-marks": {
+    "from": "corinth",
+    "method": {
+     "en": "The dots for ramps and the lines for guide paths of the drawing, read by program and laid on OpenStreetMap streets, so they can be a few metres off. The drawing shows what existed. It does not say in what state, or that it has them all, so what is not marked is unknown. A side has a guide path when one is drawn along at least half of the stretch.",
+     "el": "Οι κουκκίδες για τις ράμπες και οι γραμμές για τις οδεύσεις τυφλών του σχεδίου, που διαβάστηκαν με πρόγραμμα και τοποθετήθηκαν στους δρόμους του OpenStreetMap, οπότε μπορεί να απέχουν λίγα μέτρα. Το σχέδιο δείχνει ό,τι υπήρχε. Δεν λέει σε τι κατάσταση, ούτε ότι τα έχει όλα, οπότε ό,τι δεν σημειώνεται είναι άγνωστο. Μια πλευρά έχει όδευση τυφλών όταν είναι σχεδιασμένη τουλάχιστον στο μισό του τμήματος."
     }
    },
    "corinth-survey": {

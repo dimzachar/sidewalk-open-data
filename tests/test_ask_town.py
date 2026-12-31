@@ -97,13 +97,27 @@ def test_a_study_of_one_street_is_named_as_its_source(visit):
 def test_the_visitor_copies_or_mails_the_text_and_the_page_sends_nothing(visit):
     page = visit(); page.context.grant_permissions(['clipboard-read', 'clipboard-write']); ready(page); text = opened(page, 'Νικολάου Πλαστήρα'); asked = []
     assert text.startswith('Προς τον Δήμο,') and page.get_attribute('#ask-body', 'lang') == 'el'
-    page.locator(f'{BOX} details summary').click(); assert 'Source of the widths: ' in page.inner_text('#ask-english') and 'To the municipality,' in page.inner_text('#ask-english') and not re.search('[Α-Ωα-ωά-ώ]', page.inner_text('#ask-english'))      # names in Latin letters
+    page.locator(f'{BOX} #ask-translated summary').click(); assert 'Source of the widths: ' in page.inner_text('#ask-english') and 'To the municipality,' in page.inner_text('#ask-english') and not re.search('[Α-Ωα-ωά-ώ]', page.inner_text('#ask-english'))      # names in Latin letters
     page.on('request', lambda r: asked.append(r.url))
     page.fill('#ask-body', text + '\nΜαρία & Νίκος'); page.click('#ask-copy'); page.wait_for_function("document.getElementById('ask-msg').textContent === 'Copied.'")
     assert page.evaluate('navigator.clipboard.readText()').replace('\r', '') == text + '\nΜαρία & Νίκος'
     page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#ask-mail'); mail = urlparse(page.get_attribute('#ask-mail', 'href')); q = parse_qs(mail.query)
     assert mail.scheme == 'mailto' and mail.path == LETTERS['agios-nikolaos']['email'] and q['body'][0].replace('\r\n', '\n') == text + '\nΜαρία & Νίκος' and 'Πλαστήρα' in q['subject'][0]
     assert not asked and not page.problems
+
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+def test_somebody_without_an_answer_gets_a_reminder_with_the_days_of_the_law(visit, locale):
+    """docs/no-answer.md has the source of the days."""
+    page = visit(locale=locale); page.context.grant_permissions(['clipboard-read', 'clipboard-write']); ready(page); first = opened(page, 'Νικολάου Πλαστήρα'); asked = []
+    assert page.locator('#again-body').is_hidden(); page.on('request', lambda r: asked.append(r.url)); page.click('#ask-again summary')
+    text = page.input_value('#again-body'); assert page.get_attribute('#again-body', 'lang') == 'el' and 'Νικολάου Πλαστήρα (Άγιος Νικόλαος)' in text and '[ημερομηνία του πρώτου κειμένου]' in text and '50 ημέρες' in text and '10 ακόμη' in text and 'ν. 2690/1999' in text and len(text.split()) < 120
+    link = re.search(r'https?://\S+', text)[0]; assert link in first and '{' not in text
+    if locale == 'en-GB': said = page.inner_text('#again-english'); assert '50 days' in said and '10 more' in said and '[date of the first letter]' in said and not re.search('[Α-Ωα-ωά-ώ]', said)
+    else: assert page.locator('#again-english').count() == 0 and '50 ημέρες' in page.inner_text('#ask-again > p')
+    page.fill('#again-body', text + '\nΜαρία & Νίκος'); page.click('#again-copy'); page.wait_for_function("document.getElementById('again-msg').textContent !== ''")
+    assert page.evaluate('navigator.clipboard.readText()').replace('\r', '') == text + '\nΜαρία & Νίκος' and page.input_value('#ask-body') == first and page.inner_text('#ask-msg') == ''
+    page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#again-mail'); mail = urlparse(page.get_attribute('#again-mail', 'href')); q = parse_qs(mail.query)
+    assert mail.path == LETTERS['agios-nikolaos']['email'] and q['body'][0].replace('\r\n', '\n') == text + '\nΜαρία & Νίκος' and q['subject'][0].startswith('Υπενθύμιση: ') and not asked and not page.problems
 
 def test_every_address_is_a_general_one_with_the_page_where_it_stands():
     for town, x in LETTERS.items():
@@ -119,7 +133,7 @@ def test_the_letter_says_where_it_goes_and_works_where_no_address_is_known(visit
     page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#ask-mail'); assert page.get_attribute('#ask-mail', 'href').startswith('mailto:?subject=') and not page.problems
 
 def test_a_source_that_gives_only_the_month_gets_no_day(visit):
-    page = ready(visit()); opened(page, 'Διονυσίου Σολωμού'); page.locator(f'{BOX} details summary').click(); said = page.inner_text('#ask-english'); assert '(January 2021)' in said and '1 January' not in said and not page.problems
+    page = ready(visit()); opened(page, 'Διονυσίου Σολωμού'); page.locator(f'{BOX} #ask-translated summary').click(); said = page.inner_text('#ask-english'); assert '(January 2021)' in said and '1 January' not in said and not page.problems
 
 def test_it_is_not_offered_where_every_width_is_known_and_none_is_narrow(visit):
     page = ready(visit()); want = expected('agios-nikolaos'); by = defaultdict(list)

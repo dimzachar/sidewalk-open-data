@@ -30,7 +30,7 @@ def weigh(street, limit):
     for s in street:
         for w in [] if s['on_foot'] else B.sidewalks(s):
             m = s['length_m']; every += m
-            if w: read += m; bad += m * B.narrow(w, limit); none += m * (w['figure'] == 'none')
+            if w and 'rebuilt_by' not in s: read += m; bad += m * B.narrow(w, limit); none += m * (w['figure'] == 'none')
     return every, read, bad, none
 
 def code(town, s):

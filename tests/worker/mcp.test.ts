@@ -443,7 +443,18 @@ describe("the answers", () => {
 		expect(chania.features.every(({ date }) => date === "2019")).toBe(true);
 		const none = (await ask("ramps_and_crossings", { lat: 38.8985, lon: 22.433 })).body;
 		expect(none.note).toContain("does not mean");
-		expect(none.towns_with_any.toSorted()).toEqual(["agios-nikolaos", "athens", "chania", "elounda"]);
+		expect(none.towns_with_any.toSorted()).toEqual(["agios-nikolaos", "athens", "chania", "corinth", "elounda"]);
+	});
+
+	it("give Corinth's ramps and guide paths without a rating, and find no missing one", async () => {
+		const place = { lat: 37.9385, lon: 22.9505, radius_m: 225 };
+		const { features } = (await ask("ramps_and_crossings", place)).body;
+		expect(new Set(features.map(({ feature }) => feature))).toEqual(new Set(["ramp", "guide_path"]));
+		expect(
+			features.every(({ date, source, rating, condition }) => date === "2024" && source === "corinth-marks" && !rating && !condition),
+		).toBe(true);
+		expect((await ask("ramps_and_crossings", { ...place, lacking: true })).body.features).toEqual([]);
+		expect((await ask("streets_in_area", { ...place, marked: "guide path" })).body.stretches.length).toBeGreaterThan(0);
 	});
 
 	it("do not take a town without marks for one with free sidewalks", async () => {

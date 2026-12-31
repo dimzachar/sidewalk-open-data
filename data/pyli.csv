@@ -1,425 +1,425 @@
-﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,clear_passage_m,osm_last_edit,best_evidence,confidence
-pyl-167350264-0,pyli,167350264,,tertiary,57.4,west,east,2025,,none,,2025-05-30,survey,medium
-pyl-167350264-1,pyli,167350264,,tertiary,57.4,west,east,2025,1.6-2.0,none,,2025-05-30,survey,medium
-pyl-167350264-2,pyli,167350264,,tertiary,40.2,west,east,2025,1.0-1.5,none,,2025-05-30,survey,medium
-pyl-167350264-3,pyli,167350264,,tertiary,40.2,west,east,2025,1.0-1.5,none,,2025-05-30,survey,medium
-pyl-167350264-4,pyli,167350264,,tertiary,50.8,west,east,2025,1.0-1.5,none,,2025-05-30,survey,medium
-pyl-167350264-5,pyli,167350264,,tertiary,50.8,west,east,2025,1.0-1.5,none,,2025-05-30,survey,medium
-pyl-167350264-6,pyli,167350264,,tertiary,34.2,west,east,2025,1.0-1.5,none,,2025-05-30,survey,medium
-pyl-167350264-7,pyli,167350264,,tertiary,34.2,west,east,2025,1.0-1.5,none,,2025-05-30,survey,medium
-pyl-167350271-0,pyli,167350271,,residential,31.8,south-east,north-west,2025,>2.0,,,2022-08-13,survey,medium
-pyl-167350271-1,pyli,167350271,,residential,31.8,south,north,2025,>2.0,,,2022-08-13,survey,medium
-pyl-167350271-2,pyli,167350271,,residential,51.5,south,north,2025,1.0-1.5,,,2022-08-13,survey,medium
-pyl-167350271-3,pyli,167350271,,residential,47.9,south,north,2025,1.0-1.5,,,2022-08-13,survey,medium
-pyl-167350271-4,pyli,167350271,,residential,47.9,south,north,2025,1.0-1.5,,,2022-08-13,survey,medium
-pyl-167350271-5,pyli,167350271,,residential,47.9,south,north,2025,1.0-1.5,,,2022-08-13,survey,medium
-pyl-167350271-6,pyli,167350271,,residential,54.1,south,north,2025,1.0-1.5,,,2022-08-13,survey,medium
-pyl-167350274-0,pyli,167350274,Άγιου Αθανασίου,tertiary,52.5,south-west,north-east,2025,>2.0,>2.0,,2025-05-30,survey,medium
-pyl-167350274-1,pyli,167350274,Άγιου Αθανασίου,tertiary,52.5,west,east,2025,>2.0,>2.0,,2025-05-30,survey,medium
-pyl-167350274-2,pyli,167350274,Άγιου Αθανασίου,tertiary,39.9,west,east,2025,>2.0,>2.0,,2025-05-30,survey,medium
-pyl-167350274-3,pyli,167350274,Άγιου Αθανασίου,tertiary,39.9,west,east,2025,>2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-167352038-54,pyli,167352038,,tertiary,56.9,west,east,2025,none,none,,2026-04-23,survey,medium
-pyl-167352038-55,pyli,167352038,,tertiary,13.6,west,east,,,,,2026-04-23,unknown,
-pyl-238629962-0,pyli,238629962,,tertiary,47.1,south,north,2025,>2.0,>2.0,,2020-07-31,survey,medium
-pyl-238629962-1,pyli,238629962,,tertiary,48.2,south,north,2025,>2.0,>2.0,,2020-07-31,survey,medium
-pyl-238629962-2,pyli,238629962,,tertiary,42.7,south,north,2025,>2.0,>2.0,,2020-07-31,survey,medium
-pyl-238629962-3,pyli,238629962,,tertiary,4.5,south,north,,,,,2020-07-31,unknown,
-pyl-238629962-4,pyli,238629962,,tertiary,46.3,south,north,2025,>2.0,>2.0,,2020-07-31,survey,medium
-pyl-238629962-5,pyli,238629962,,tertiary,31.2,south,north,2025,>2.0,>2.0,,2020-07-31,survey,medium
-pyl-238629962-6,pyli,238629962,,tertiary,16.7,south,north,2025,>2.0,>2.0,,2020-07-31,survey,medium
-pyl-238629962-7,pyli,238629962,,tertiary,47.6,south,north,2025,>2.0,>2.0,,2020-07-31,survey,medium
-pyl-238629962-8,pyli,238629962,,tertiary,47.9,south,north,2025,1.0-1.5,>2.0,,2020-07-31,survey,medium
-pyl-238629967-0,pyli,238629967,,residential,4.7,south-west,north-east,,,,,2025-05-30,unknown,
-pyl-238629967-1,pyli,238629967,,residential,41.9,west,east,2025,1.6-2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238629967-2,pyli,238629967,,residential,41.9,north-west,south-east,2025,>2.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238629967-3,pyli,238629967,,residential,41.9,north-west,south-east,2025,>2.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238629967-4,pyli,238629967,,residential,42.9,north-west,south-east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238629967-5,pyli,238629967,,residential,42.9,north,south,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238629967-6,pyli,238629967,,residential,42.9,north,south,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238629967-7,pyli,238629967,,residential,52.2,north,south,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238629967-8,pyli,238629967,,residential,52.2,north-east,south-west,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238629967-9,pyli,238629967,,residential,55.5,north,south,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238629967-10,pyli,238629967,,residential,56.3,north,south,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238629967-11,pyli,238629967,,residential,56.3,north,south,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238629967-12,pyli,238629967,,residential,56.3,north,south,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238629972-0,pyli,238629972,Ιωάννου Καποδιστρια,tertiary,48.3,west,east,2025,>2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238629972-1,pyli,238629972,Ιωάννου Καποδιστρια,tertiary,12.5,west,east,2025,,1.6-2.0,,2025-05-30,survey,medium
-pyl-238629972-2,pyli,238629972,Ιωάννου Καποδιστρια,tertiary,38.4,west,east,2025,>2.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238629972-3,pyli,238629972,Ιωάννου Καποδιστρια,tertiary,38.4,west,east,2025,>2.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238642210-0,pyli,238642210,,residential,56.7,west,east,2025,1.6-2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238642210-1,pyli,238642210,,residential,56.7,west,east,2025,1.6-2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238642210-2,pyli,238642210,,residential,40.3,west,east,2025,1.6-2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238642210-3,pyli,238642210,,residential,40.3,west,east,2025,<1.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238642210-4,pyli,238642210,,residential,49.9,west,east,2025,1.6-2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238642210-5,pyli,238642210,,residential,50.2,west,east,2025,1.6-2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238642210-6,pyli,238642210,,residential,35.0,west,east,2025,1.6-2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238642210-7,pyli,238642210,,residential,35.0,west,east,2025,1.6-2.0,1.6-2.0,,2025-05-30,survey,medium
-pyl-238642211-0,pyli,238642211,,residential,47.6,south,north,2025,1.6-2.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642211-1,pyli,238642211,,residential,49.1,south,north,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238642211-2,pyli,238642211,,residential,46.1,south,north,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238642211-3,pyli,238642211,,residential,48.0,south,north,2025,,1.6-2.0,,2013-09-19,survey,medium
-pyl-238642211-4,pyli,238642211,,residential,46.5,south,north,2025,1.6-2.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642211-5,pyli,238642211,,residential,46.9,south,north,2025,1.6-2.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642211-6,pyli,238642211,,residential,49.5,south,north,2025,1.0-1.5,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642212-0,pyli,238642212,,residential,40.2,west,east,2025,<1.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642212-1,pyli,238642212,,residential,40.2,west,east,2025,<1.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642213-0,pyli,238642213,,residential,40.3,west,east,2025,<1.0,<1.0,,2013-09-19,survey,medium
-pyl-238642213-1,pyli,238642213,,residential,40.3,west,east,2025,<1.0,<1.0,,2013-09-19,survey,medium
-pyl-238642214-0,pyli,238642214,,residential,40.5,west,east,2025,<1.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642214-1,pyli,238642214,,residential,40.5,west,east,2025,<1.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642214-2,pyli,238642214,,residential,50.0,west,east,2025,1.0-1.5,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642214-3,pyli,238642214,,residential,50.0,west,east,2025,1.0-1.5,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642215-0,pyli,238642215,,residential,40.5,west,east,2025,1.0-1.5,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642215-1,pyli,238642215,,residential,40.5,west,east,2025,1.0-1.5,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642216-0,pyli,238642216,,residential,40.6,west,east,2025,<1.0,<1.0,,2013-09-19,survey,medium
-pyl-238642216-1,pyli,238642216,,residential,40.6,west,east,2025,<1.0,<1.0,,2013-09-19,survey,medium
-pyl-238642216-2,pyli,238642216,,residential,40.5,west,east,2025,<1.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642216-3,pyli,238642216,,residential,40.5,west,east,2025,<1.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642217-0,pyli,238642217,,residential,49.4,west,east,2025,1.0-1.5,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642217-1,pyli,238642217,,residential,51.5,west,east,2025,1.0-1.5,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642217-2,pyli,238642217,,residential,49.6,west,east,2025,1.0-1.5,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642217-3,pyli,238642217,,residential,32.1,west,east,2025,1.0-1.5,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642217-4,pyli,238642217,,residential,32.1,west,east,2025,,1.0-1.5,,2013-09-19,survey,medium
-pyl-238642218-0,pyli,238642218,,residential,40.2,south,north,2025,1.0-1.5,1.6-2.0,,2020-06-25,survey,medium
-pyl-238642218-1,pyli,238642218,,residential,50.2,south,north,2025,1.0-1.5,1.0-1.5,,2020-06-25,survey,medium
-pyl-238642218-2,pyli,238642218,,residential,50.9,south,north,2025,1.0-1.5,1.0-1.5,,2020-06-25,survey,medium
-pyl-238642218-3,pyli,238642218,,residential,31.4,south,north,2025,1.0-1.5,1.0-1.5,,2020-06-25,survey,medium
-pyl-238642218-4,pyli,238642218,,residential,31.4,south,north,2025,1.0-1.5,1.0-1.5,,2020-06-25,survey,medium
-pyl-238642218-5,pyli,238642218,,residential,25.8,south,north,2025,1.0-1.5,1.0-1.5,,2020-06-25,survey,medium
-pyl-238642218-6,pyli,238642218,,residential,56.6,south,north,2025,1.0-1.5,1.0-1.5,,2020-06-25,survey,medium
-pyl-238642218-7,pyli,238642218,,residential,51.0,south,north,2025,1.0-1.5,1.0-1.5,,2020-06-25,survey,medium
-pyl-238642218-8,pyli,238642218,,residential,24.4,south,north,2025,1.0-1.5,1.0-1.5,,2020-06-25,survey,medium
-pyl-238642218-9,pyli,238642218,,residential,10.1,south,north,,,,,2020-06-25,unknown,
-pyl-238642218-10,pyli,238642218,,residential,40.2,south,north,2025,1.0-1.5,1.0-1.5,,2020-06-25,survey,medium
-pyl-238642219-0,pyli,238642219,,residential,45.3,north,south,2025,1.6-2.0,>2.0,,2013-09-19,survey,medium
-pyl-238642219-1,pyli,238642219,,residential,45.3,north,south,2025,1.6-2.0,>2.0,,2013-09-19,survey,medium
-pyl-238642220-0,pyli,238642220,,residential,50.7,west,east,2025,>2.0,>2.0,,2013-09-19,survey,medium
-pyl-238642220-1,pyli,238642220,,residential,55.7,west,east,2025,>2.0,>2.0,,2013-09-19,survey,medium
-pyl-238642221-0,pyli,238642221,,residential,47.1,north,south,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238642221-1,pyli,238642221,,residential,47.1,north,south,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238642221-2,pyli,238642221,,residential,47.1,north,south,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238642222-0,pyli,238642222,,residential,34.9,west,east,2025,>2.0,<1.0,,2013-09-19,survey,medium
-pyl-238642222-1,pyli,238642222,,residential,34.9,west,east,2025,>2.0,<1.0,,2013-09-19,survey,medium
-pyl-238642222-2,pyli,238642222,,residential,50.5,west,east,2025,>2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238642223-0,pyli,238642223,,residential,39.4,north,south,2025,1.6-2.0,1.6-2.0,,2025-04-14,survey,medium
-pyl-238642223-1,pyli,238642223,,residential,47.2,north,south,2025,1.6-2.0,1.6-2.0,,2025-04-14,survey,medium
-pyl-238645146-0,pyli,238645146,,residential,41.1,north,south,2025,1.0-1.5,1.0-1.5,,2021-06-22,survey,medium
-pyl-238645146-1,pyli,238645146,,residential,41.1,north,south,2025,1.0-1.5,1.0-1.5,,2021-06-22,survey,medium
-pyl-238645146-2,pyli,238645146,,residential,39.3,north,south,2025,1.6-2.0,1.0-1.5,,2021-06-22,survey,medium
-pyl-238645146-3,pyli,238645146,,residential,39.3,east,west,2025,1.0-1.5,>2.0,,2021-06-22,survey,medium
-pyl-238645147-0,pyli,238645147,,residential,48.5,west,east,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238645148-0,pyli,238645148,,residential,51.5,west,east,2025,<1.0,1.0-1.5,,2021-06-26,survey,medium
-pyl-238645148-1,pyli,238645148,,residential,42.9,west,east,,,,,2021-06-26,unknown,
-pyl-238645149-0,pyli,238645149,,residential,37.2,north,south,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238645149-1,pyli,238645149,,residential,37.2,north,south,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238645150-0,pyli,238645150,,residential,47.6,west,east,2025,,<1.0,,2013-09-19,survey,medium
-pyl-238645150-1,pyli,238645150,,residential,51.1,west,east,2025,1.0-1.5,<1.0,,2013-09-19,survey,medium
-pyl-238645151-0,pyli,238645151,,residential,28.7,north,south,2025,none,>2.0,,2025-04-14,survey,medium
-pyl-238645151-1,pyli,238645151,,residential,37.6,north,south,2025,,>2.0,,2025-04-14,survey,medium
-pyl-238645151-2,pyli,238645151,,residential,37.6,north,south,2025,,>2.0,,2025-04-14,survey,medium
-pyl-238645151-3,pyli,238645151,,residential,9.7,north,south,,,,,2025-04-14,unknown,
-pyl-238645151-4,pyli,238645151,,residential,44.7,north,south,2025,,1.0-1.5,,2025-04-14,survey,medium
-pyl-238645151-5,pyli,238645151,,residential,39.3,north,south,2025,none,1.6-2.0,,2025-04-14,survey,medium
-pyl-238645151-6,pyli,238645151,,residential,34.3,north,south,2025,1.0-1.5,1.0-1.5,,2025-04-14,survey,medium
-pyl-238645152-0,pyli,238645152,,residential,50.9,west,east,2025,<1.0,1.0-1.5,,2013-09-19,survey,medium
-pyl-238645153-0,pyli,238645153,,residential,49.2,east,west,2025,<1.0,,,2025-04-14,survey,medium
-pyl-238645154-0,pyli,238645154,,residential,59.7,north-west,south-east,2025,<1.0,none,,2025-04-14,survey,medium
-pyl-238645154-1,pyli,238645154,,residential,59.7,north-west,south-east,2025,<1.0,,,2025-04-14,survey,medium
-pyl-238645154-2,pyli,238645154,,residential,59.7,west,east,2025,<1.0,1.0-1.5,,2025-04-14,survey,medium
-pyl-238645154-3,pyli,238645154,,residential,53.2,west,east,2025,<1.0,<1.0,,2025-04-14,survey,medium
-pyl-238645155-0,pyli,238645155,Ερμου,residential,18.0,south-west,north-east,2025,,>2.0,,2025-05-30,survey,medium
-pyl-238645155-1,pyli,238645155,Ερμου,residential,42.5,south-west,north-east,,,,,2025-05-30,unknown,
-pyl-238645155-2,pyli,238645155,Ερμου,residential,42.5,south,north,,,,,2025-05-30,unknown,
-pyl-238645155-3,pyli,238645155,Ερμου,residential,53.0,south,north,,,,,2025-05-30,unknown,
-pyl-238645155-4,pyli,238645155,Ερμου,residential,53.0,south,north,,,,,2025-05-30,unknown,
-pyl-238645155-5,pyli,238645155,Ερμου,residential,46.5,south-east,north-west,,,,,2025-05-30,unknown,
-pyl-238645155-6,pyli,238645155,Ερμου,residential,46.5,south-east,north-west,,,,,2025-05-30,unknown,
-pyl-238645156-0,pyli,238645156,,residential,35.8,north-west,south-east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238645156-1,pyli,238645156,,residential,35.8,north-west,south-east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238645156-2,pyli,238645156,,residential,37.3,north-west,south-east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238645156-3,pyli,238645156,,residential,37.3,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238645157-0,pyli,238645157,,residential,26.6,west,east,2025,1.6-2.0,none,,2013-09-19,survey,medium
-pyl-238645158-0,pyli,238645158,,residential,51.4,west,east,2025,none,none,,2020-07-31,survey,medium
-pyl-238645159-0,pyli,238645159,,residential,55.5,south-east,north-west,,,,,2025-05-30,unknown,
-pyl-238645160-0,pyli,238645160,,residential,38.2,north-west,south-east,2025,>2.0,,,2020-07-31,survey,medium
-pyl-238645160-1,pyli,238645160,,residential,38.2,north-west,south-east,2025,>2.0,none,,2020-07-31,survey,medium
-pyl-238645160-2,pyli,238645160,,residential,48.4,north-west,south-east,2025,>2.0,none,,2020-07-31,survey,medium
-pyl-238645160-3,pyli,238645160,,residential,55.9,north,south,2025,,none,,2020-07-31,survey,medium
-pyl-238645160-4,pyli,238645160,,residential,55.9,north,south,2025,none,1.6-2.0,,2020-07-31,survey,medium
-pyl-238645162-0,pyli,238645162,,residential,47.3,west,east,2025,<1.0,<1.0,,2023-10-25,survey,medium
-pyl-238645162-1,pyli,238645162,,residential,47.3,west,east,2025,<1.0,<1.0,,2023-10-25,survey,medium
-pyl-238645163-0,pyli,238645163,,residential,48.3,south-east,north-west,,,,,2023-10-25,unknown,
-pyl-238645163-1,pyli,238645163,,residential,48.3,south-east,north-west,,,,,2023-10-25,unknown,
-pyl-238645164-0,pyli,238645164,,residential,47.4,south-west,north-east,2025,>2.0,>2.0,,2013-09-19,survey,medium
-pyl-238645164-1,pyli,238645164,,residential,47.4,south-west,north-east,2025,>2.0,none,,2013-09-19,survey,medium
-pyl-238647510-0,pyli,238647510,,residential,49.2,west,east,2025,none,none,,2025-05-30,survey,medium
-pyl-238647510-1,pyli,238647510,,residential,49.2,west,east,2025,none,none,,2025-05-30,survey,medium
-pyl-238647510-2,pyli,238647510,,residential,40.0,west,east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238647510-3,pyli,238647510,,residential,40.0,west,east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238647510-4,pyli,238647510,,residential,54.4,west,east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238647510-5,pyli,238647510,,residential,51.7,west,east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238647510-6,pyli,238647510,,residential,27.6,north-west,south-east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238647512-0,pyli,238647512,,residential,31.8,north-west,south-east,2025,none,<1.0,,2025-05-30,survey,medium
-pyl-238647512-1,pyli,238647512,,residential,31.8,north-west,south-east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647512-2,pyli,238647512,,residential,49.2,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647512-3,pyli,238647512,,residential,53.4,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647513-0,pyli,238647513,,residential,50.2,north-west,south-east,2025,none,none,,2025-05-30,survey,medium
-pyl-238647513-1,pyli,238647513,,residential,50.2,north-west,south-east,2025,none,none,,2025-05-30,survey,medium
-pyl-238647513-2,pyli,238647513,,residential,33.6,north-west,south-east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647513-3,pyli,238647513,,residential,33.6,north-west,south-east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647513-4,pyli,238647513,,residential,26.8,north-west,south-east,2025,,<1.0,,2025-05-30,survey,medium
-pyl-238647513-5,pyli,238647513,,residential,14.1,north-west,south-east,,,,,2025-05-30,unknown,
-pyl-238647513-6,pyli,238647513,,residential,35.0,north-west,south-east,2025,none,1.0-1.5,,2025-05-30,survey,medium
-pyl-238647513-7,pyli,238647513,,residential,30.3,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647513-8,pyli,238647513,,residential,30.3,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647514-0,pyli,238647514,,residential,46.6,west,east,2025,none,none,,2025-05-30,survey,medium
-pyl-238647514-1,pyli,238647514,,residential,46.1,west,east,2025,none,none,,2025-05-30,survey,medium
-pyl-238647514-2,pyli,238647514,,residential,41.5,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647514-3,pyli,238647514,,residential,24.4,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647514-4,pyli,238647514,,residential,50.8,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647514-5,pyli,238647514,,residential,27.1,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647515-0,pyli,238647515,,residential,48.7,west,east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238647515-1,pyli,238647515,,residential,48.7,west,east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238647516-0,pyli,238647516,,residential,48.4,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647516-1,pyli,238647516,,residential,48.4,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238647517-0,pyli,238647517,,residential,13.1,north-west,south-east,,,,,2013-09-19,unknown,
-pyl-238647517-1,pyli,238647517,,residential,30.2,north,south,2025,1.0-1.5,none,,2013-09-19,survey,medium
-pyl-238647517-2,pyli,238647517,,residential,30.2,north,south,2025,1.0-1.5,none,,2013-09-19,survey,medium
-pyl-238647517-3,pyli,238647517,,residential,32.5,north,south,2025,1.6-2.0,none,,2013-09-19,survey,medium
-pyl-238647517-4,pyli,238647517,,residential,32.5,north,south,2025,1.6-2.0,none,,2013-09-19,survey,medium
-pyl-238647517-5,pyli,238647517,,residential,31.2,north,south,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238647517-6,pyli,238647517,,residential,31.2,north,south,2025,1.6-2.0,1.6-2.0,,2013-09-19,survey,medium
-pyl-238647518-0,pyli,238647518,,residential,41.5,north,south,2025,<1.0,<1.0,,2025-04-14,survey,medium
-pyl-238647518-1,pyli,238647518,,residential,41.5,north,south,2025,<1.0,<1.0,,2025-04-14,survey,medium
-pyl-238647518-2,pyli,238647518,,residential,41.5,north,south,2025,<1.0,<1.0,,2025-04-14,survey,medium
-pyl-238647519-0,pyli,238647519,,residential,47.6,north,south,2025,<1.0,<1.0,,2013-09-19,survey,medium
-pyl-238647519-1,pyli,238647519,,residential,47.6,north,south,2025,<1.0,<1.0,,2013-09-19,survey,medium
-pyl-238647520-0,pyli,238647520,,residential,55.8,north,south,2025,,none,,2025-04-14,survey,medium
-pyl-238647520-1,pyli,238647520,,residential,39.5,north,south,2025,,none,,2025-04-14,survey,medium
-pyl-238647520-2,pyli,238647520,,residential,39.5,north,south,2025,none,none,,2025-04-14,survey,medium
-pyl-238647520-3,pyli,238647520,,residential,42.1,north,south,2025,none,1.0-1.5,,2025-04-14,survey,medium
-pyl-238647520-4,pyli,238647520,,residential,42.1,north,south,2025,none,,,2025-04-14,survey,medium
-pyl-238647521-0,pyli,238647521,,residential,45.0,north-east,south-west,2025,<1.0,<1.0,,2013-09-19,survey,medium
-pyl-238647521-1,pyli,238647521,,residential,45.0,north-east,south-west,2025,<1.0,<1.0,,2013-09-19,survey,medium
-pyl-238647522-0,pyli,238647522,,residential,36.8,north-east,south-west,2025,none,1.0-1.5,,2025-04-14,survey,medium
-pyl-238647522-1,pyli,238647522,,residential,36.8,north-east,south-west,2025,1.0-1.5,1.0-1.5,,2025-04-14,survey,medium
-pyl-238647522-2,pyli,238647522,,residential,44.2,north-east,south-west,2025,<1.0,<1.0,,2025-04-14,survey,medium
-pyl-238647522-3,pyli,238647522,,residential,44.2,north-east,south-west,2025,<1.0,<1.0,,2025-04-14,survey,medium
-pyl-238647524-0,pyli,238647524,,residential,41.0,north-east,south-west,,,,,2022-08-24,unknown,
-pyl-238647524-1,pyli,238647524,,residential,41.0,north-east,south-west,,,,,2022-08-24,unknown,
-pyl-238651537-1,pyli,238651537,Σιδηρας Μεραρχιας,residential,35.0,south,north,2025,none,none,,2025-05-30,survey,medium
-pyl-238651537-2,pyli,238651537,Σιδηρας Μεραρχιας,residential,35.0,south,north,2025,none,none,,2025-05-30,survey,medium
-pyl-238651537-3,pyli,238651537,Σιδηρας Μεραρχιας,residential,38.4,south-west,north-east,2025,none,none,,2025-05-30,survey,medium
-pyl-238651537-4,pyli,238651537,Σιδηρας Μεραρχιας,residential,42.5,north,south,2025,none,none,,2025-05-30,survey,medium
-pyl-238651537-5,pyli,238651537,Σιδηρας Μεραρχιας,residential,42.5,north,south,2025,none,none,,2025-05-30,survey,medium
-pyl-238651537-6,pyli,238651537,Σιδηρας Μεραρχιας,residential,31.9,north-west,south-east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238651537-7,pyli,238651537,Σιδηρας Μεραρχιας,residential,31.9,west,east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238651537-8,pyli,238651537,Σιδηρας Μεραρχιας,residential,14.6,west,east,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238651537-9,pyli,238651537,Σιδηρας Μεραρχιας,residential,33.5,west,east,2025,1.0-1.5,1.0-1.5,,2025-05-30,survey,medium
-pyl-238651537-10,pyli,238651537,Σιδηρας Μεραρχιας,residential,33.5,west,east,2025,1.0-1.5,1.0-1.5,,2025-05-30,survey,medium
-pyl-238651538-0,pyli,238651538,,residential,37.9,north,south,2025,none,<1.0,,2013-09-19,survey,medium
-pyl-238651538-1,pyli,238651538,,residential,42.5,north,south,2025,<1.0,,,2013-09-19,survey,medium
-pyl-238651538-2,pyli,238651538,,residential,42.5,north,south,2025,<1.0,none,,2013-09-19,survey,medium
-pyl-238651539-0,pyli,238651539,,residential,23.3,west,east,2025,none,none,,2025-05-30,survey,medium
-pyl-238651539-1,pyli,238651539,,residential,57.4,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238651539-2,pyli,238651539,,residential,33.2,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238651539-3,pyli,238651539,,residential,33.2,west,east,2025,<1.0,<1.0,,2025-05-30,survey,medium
-pyl-238651540-0,pyli,238651540,,residential,38.6,south,north,2025,none,none,,2025-04-14,survey,medium
-pyl-238651540-1,pyli,238651540,,residential,40.5,south-west,north-east,,,,,2025-04-14,unknown,
-pyl-238651540-2,pyli,238651540,,residential,40.5,west,east,,,,,2025-04-14,unknown,
-pyl-238651540-3,pyli,238651540,,residential,40.5,west,east,,,,,2025-04-14,unknown,
-pyl-238651541-0,pyli,238651541,,residential,47.6,south,north,2025,none,none,,2025-04-14,survey,medium
-pyl-238651547-0,pyli,238651547,Ρίγα Φερραιου,residential,47.3,east,west,2025,<1.0,1.0-1.5,,2025-05-30,survey,medium
-pyl-238651547-1,pyli,238651547,Ρίγα Φερραιου,residential,47.3,east,west,2025,none,<1.0,,2025-05-30,survey,medium
-pyl-238651547-2,pyli,238651547,Ρίγα Φερραιου,residential,44.7,south-east,north-west,2025,none,none,,2025-05-30,survey,medium
-pyl-238651550-0,pyli,238651550,Πανάγια Πορταΐτισσας,residential,5.3,south,north,,,,,2025-05-30,unknown,
-pyl-238651550-1,pyli,238651550,Πανάγια Πορταΐτισσας,residential,15.7,south,north,,,,,2025-05-30,unknown,
-pyl-238651550-2,pyli,238651550,Πανάγια Πορταΐτισσας,residential,49.3,west,east,,,,,2025-05-30,unknown,
-pyl-238651551-0,pyli,238651551,,residential,56.1,north-west,south-east,,,,,2013-09-19,unknown,
-pyl-238651552-0,pyli,238651552,,residential,30.9,south,north,,,,,2013-09-19,unknown,
-pyl-238651552-1,pyli,238651552,,residential,30.9,west,east,,,,,2013-09-19,unknown,
-pyl-238651556-0,pyli,238651556,Υψωματος 731,residential,34.1,west,east,,,,,2025-05-30,unknown,
-pyl-238651556-1,pyli,238651556,Υψωματος 731,residential,34.1,west,east,,,,,2025-05-30,unknown,
-pyl-238651557-0,pyli,238651557,,residential,32.0,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651557-1,pyli,238651557,,residential,32.0,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651557-2,pyli,238651557,,residential,50.7,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651557-3,pyli,238651557,,residential,50.7,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651557-4,pyli,238651557,,residential,50.2,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651557-5,pyli,238651557,,residential,50.2,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651557-6,pyli,238651557,,residential,59.1,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651557-7,pyli,238651557,,residential,59.1,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651557-8,pyli,238651557,,residential,6.5,south,north,,,,,2026-07-24,unknown,
-pyl-238651557-9,pyli,238651557,,residential,16.8,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651557-10,pyli,238651557,,residential,40.5,south,north,2025,,none,,2026-07-24,survey,medium
-pyl-238651557-11,pyli,238651557,,residential,40.5,south,north,2025,none,none,,2026-07-24,survey,medium
-pyl-238651558-0,pyli,238651558,,residential,55.3,north,south,2025,none,none,,2019-11-26,survey,medium
-pyl-238651558-1,pyli,238651558,,residential,55.3,north,south,2025,,none,,2019-11-26,survey,medium
-pyl-238651560-0,pyli,238651560,,residential,35.2,north-west,south-east,2025,none,none,,2025-05-30,survey,medium
-pyl-238651560-1,pyli,238651560,,residential,32.8,west,east,2025,none,none,,2025-05-30,survey,medium
-pyl-238651560-2,pyli,238651560,,residential,28.6,west,east,2025,none,none,,2025-05-30,survey,medium
-pyl-238651561-0,pyli,238651561,,residential,42.7,north-west,south-east,,,,,2025-05-30,unknown,
-pyl-238651561-1,pyli,238651561,,residential,32.3,north-west,south-east,,,,,2025-05-30,unknown,
-pyl-238651562-0,pyli,238651562,,residential,34.9,west,east,,,,,2025-05-30,unknown,
-pyl-238651562-1,pyli,238651562,,residential,34.9,west,east,,,,,2025-05-30,unknown,
-pyl-238651563-0,pyli,238651563,,residential,41.5,south,north,,,,,2013-09-19,unknown,
-pyl-238653716-0,pyli,238653716,,residential,42.0,south-west,north-east,,,,,2025-05-30,unknown,
-pyl-238653716-1,pyli,238653716,,residential,42.0,south-west,north-east,,,,,2025-05-30,unknown,
-pyl-238653716-2,pyli,238653716,,residential,42.0,west,east,,,,,2025-05-30,unknown,
-pyl-238653717-0,pyli,238653717,,residential,33.7,west,east,,,,,2025-05-30,unknown,
-pyl-238789072-0,pyli,238789072,,tertiary,32.4,south,north,,,,,2026-04-23,unknown,
-pyl-238789072-1,pyli,238789072,,tertiary,32.4,south,north,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-2,pyli,238789072,,tertiary,48.9,south,north,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-3,pyli,238789072,,tertiary,48.9,south-west,north-east,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-4,pyli,238789072,,tertiary,48.9,south,north,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-5,pyli,238789072,,tertiary,48.9,south,north,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-6,pyli,238789072,,tertiary,43.1,south,north,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-7,pyli,238789072,,tertiary,43.1,south-west,north-east,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-8,pyli,238789072,,tertiary,50.1,south-west,north-east,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-9,pyli,238789072,,tertiary,43.8,south-west,north-east,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-10,pyli,238789072,,tertiary,43.8,south-west,north-east,2025,none,none,,2026-04-23,survey,medium
-pyl-238789072-11,pyli,238789072,,tertiary,50.3,south-west,north-east,2025,<1.0,,,2026-04-23,survey,medium
-pyl-238789072-12,pyli,238789072,,tertiary,50.3,south-west,north-east,2025,<1.0,1.6-2.0,,2026-04-23,survey,medium
-pyl-238789072-13,pyli,238789072,,tertiary,47.7,south-west,north-east,2025,1.6-2.0,1.0-1.5,,2026-04-23,survey,medium
-pyl-238789072-14,pyli,238789072,,tertiary,47.7,south-west,north-east,2025,1.6-2.0,1.0-1.5,,2026-04-23,survey,medium
-pyl-238789072-15,pyli,238789072,,tertiary,47.7,south-west,north-east,2025,1.6-2.0,1.0-1.5,,2026-04-23,survey,medium
-pyl-459103534-0,pyli,459103534,,residential,31.5,south-east,north-west,2025,,none,,2020-07-31,survey,medium
-pyl-459103548-0,pyli,459103548,,tertiary,47.6,south,north,2025,1.6-2.0,>2.0,,2024-03-20,survey,medium
-pyl-459103548-1,pyli,459103548,,tertiary,47.6,east,west,2025,1.0-1.5,>2.0,,2024-03-20,survey,medium
-pyl-459103551-0,pyli,459103551,,residential,12.0,west,east,2025,,none,,2024-06-15,survey,medium
-pyl-459103551-1,pyli,459103551,,residential,10.2,west,east,,,,,2024-06-15,unknown,
-pyl-459103551-2,pyli,459103551,,residential,36.4,west,east,2025,none,none,,2024-06-15,survey,medium
-pyl-459103554-0,pyli,459103554,,residential,26.0,north,south,2025,,1.6-2.0,,2020-07-31,survey,medium
-pyl-746927032-0,pyli,746927032,,residential,42.6,north-west,south-east,2025,none,none,,2022-08-24,survey,medium
-pyl-746927032-1,pyli,746927032,,residential,48.0,north-west,south-east,2025,none,none,,2022-08-24,survey,medium
-pyl-746931545-0,pyli,746931545,,tertiary,58.3,south,north,2025,>2.0,,,2020-07-31,survey,medium
-pyl-746931545-1,pyli,746931545,,tertiary,42.7,south,north,2025,<1.0,,,2020-07-31,survey,medium
-pyl-746931545-2,pyli,746931545,,tertiary,41.9,south,north,2025,<1.0,,,2020-07-31,survey,medium
-pyl-746931545-3,pyli,746931545,,tertiary,41.9,south,north,2025,<1.0,,,2020-07-31,survey,medium
-pyl-746931545-4,pyli,746931545,,tertiary,35.4,south,north,2025,1.6-2.0,,,2020-07-31,survey,medium
-pyl-746931545-5,pyli,746931545,,tertiary,35.4,south,north,2025,1.6-2.0,,,2020-07-31,survey,medium
-pyl-746931546-0,pyli,746931546,,tertiary,54.0,south,north,2025,1.0-1.5,1.6-2.0,,2025-04-14,survey,medium
-pyl-746931546-1,pyli,746931546,,tertiary,36.3,south,north,2025,1.0-1.5,1.0-1.5,,2025-04-14,survey,medium
-pyl-746931546-2,pyli,746931546,,tertiary,36.3,south,north,2025,1.0-1.5,1.0-1.5,,2025-04-14,survey,medium
-pyl-746931546-3,pyli,746931546,,tertiary,42.6,south,north,2025,<1.0,1.0-1.5,,2025-04-14,survey,medium
-pyl-746931546-4,pyli,746931546,,tertiary,46.8,south-east,north-west,2025,none,>2.0,,2025-04-14,survey,medium
-pyl-746931546-5,pyli,746931546,,tertiary,46.8,south,north,2025,none,>2.0,,2025-04-14,survey,medium
-pyl-746931547-0,pyli,746931547,,residential,49.9,west,east,2025,1.0-1.5,1.6-2.0,,2021-08-01,survey,medium
-pyl-746931547-1,pyli,746931547,,residential,50.8,west,east,2025,1.0-1.5,1.6-2.0,,2021-08-01,survey,medium
-pyl-746931547-2,pyli,746931547,,residential,50.1,west,east,2025,1.6-2.0,1.6-2.0,,2021-08-01,survey,medium
-pyl-746931547-3,pyli,746931547,,residential,51.0,west,east,2025,,1.6-2.0,,2021-08-01,survey,medium
-pyl-746931548-0,pyli,746931548,,residential,38.7,west,east,2025,,1.6-2.0,,2025-04-14,survey,medium
-pyl-746931548-1,pyli,746931548,,residential,38.7,west,east,2025,,1.6-2.0,,2025-04-14,survey,medium
-pyl-746931549-0,pyli,746931549,,tertiary,41.4,south,north,2025,>2.0,,,2023-10-25,survey,medium
-pyl-746931549-1,pyli,746931549,,tertiary,41.4,south,north,2025,>2.0,,,2023-10-25,survey,medium
-pyl-746931549-2,pyli,746931549,,tertiary,41.4,south,north,2025,>2.0,,,2023-10-25,survey,medium
-pyl-819372045-0,pyli,819372045,,tertiary,47.0,west,east,2025,1.6-2.0,1.6-2.0,,2025-04-14,survey,medium
-pyl-819372066-0,pyli,819372066,Άρτας - Τρικάλων,primary,50.8,north,south,2025,,none,,2025-06-21,survey,medium
-pyl-819372066-1,pyli,819372066,Άρτας - Τρικάλων,primary,50.8,north-west,south-east,2025,,none,,2025-06-21,survey,medium
-pyl-819372068-0,pyli,819372068,Άρτας - Τρικάλων,primary,27.7,south,north,,,,,2025-06-21,unknown,
-pyl-819372073-0,pyli,819372073,,residential,50.5,west,east,,,,,2021-06-26,unknown,
-pyl-819372074-0,pyli,819372074,,secondary,42.4,west,east,2025,,none,,2025-05-30,survey,medium
-pyl-943960968-0,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.0-1.5,1.6-2.0,,2026-04-23,survey,medium
-pyl-943960968-1,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,,2026-04-23,survey,medium
-pyl-943960968-2,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,,2026-04-23,survey,medium
-pyl-943960968-3,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,,2026-04-23,survey,medium
-pyl-943960968-4,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,,1.6-2.0,,2026-04-23,survey,medium
-pyl-943960968-5,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,,2026-04-23,survey,medium
-pyl-943960968-6,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,,2026-04-23,survey,medium
-pyl-947925792-0,pyli,947925792,Άγιου Βισσαρίωνος,secondary,46.7,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-1,pyli,947925792,Άγιου Βισσαρίωνος,secondary,29.4,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-2,pyli,947925792,Άγιου Βισσαρίωνος,secondary,35.7,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-3,pyli,947925792,Άγιου Βισσαρίωνος,secondary,35.7,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-4,pyli,947925792,Άγιου Βισσαρίωνος,secondary,43.2,south,north,2025,>2.0,1.6-2.0,,2026-04-23,survey,medium
-pyl-947925792-5,pyli,947925792,Άγιου Βισσαρίωνος,secondary,30.2,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-6,pyli,947925792,Άγιου Βισσαρίωνος,secondary,30.2,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-7,pyli,947925792,Άγιου Βισσαρίωνος,secondary,30.5,south,north,2025,>2.0,,,2026-04-23,survey,medium
-pyl-947925792-8,pyli,947925792,Άγιου Βισσαρίωνος,secondary,56.6,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-9,pyli,947925792,Άγιου Βισσαρίωνος,secondary,21.7,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-10,pyli,947925792,Άγιου Βισσαρίωνος,secondary,34.1,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-11,pyli,947925792,Άγιου Βισσαρίωνος,secondary,34.1,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-12,pyli,947925792,Άγιου Βισσαρίωνος,secondary,36.4,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-13,pyli,947925792,Άγιου Βισσαρίωνος,secondary,36.4,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-14,pyli,947925792,Άγιου Βισσαρίωνος,secondary,8.8,south,north,,,,,2026-04-23,unknown,
-pyl-947925792-15,pyli,947925792,Άγιου Βισσαρίωνος,secondary,40.6,south,north,2025,>2.0,>2.0,,2026-04-23,survey,medium
-pyl-947925792-16,pyli,947925792,Άγιου Βισσαρίωνος,secondary,40.6,south,north,2025,1.0-1.5,>2.0,,2026-04-23,survey,medium
-pyl-947925792-17,pyli,947925792,Άγιου Βισσαρίωνος,secondary,40.6,south,north,2025,1.0-1.5,1.6-2.0,,2026-04-23,survey,medium
-pyl-947925792-18,pyli,947925792,Άγιου Βισσαρίωνος,secondary,5.6,south,north,,,,,2026-04-23,unknown,
-pyl-947925792-19,pyli,947925792,Άγιου Βισσαρίωνος,secondary,11.4,south,north,,,,,2026-04-23,unknown,
-pyl-957102953-0,pyli,957102953,,residential,42.0,north,south,2025,<1.0,none,,2025-05-30,survey,medium
-pyl-957102953-1,pyli,957102953,,residential,42.0,north,south,2025,<1.0,none,,2025-05-30,survey,medium
-pyl-957102957-0,pyli,957102957,,residential,54.8,east,west,2025,<1.0,<1.0,,2021-06-22,survey,medium
-pyl-957102957-1,pyli,957102957,,residential,54.8,east,west,2025,<1.0,<1.0,,2021-06-22,survey,medium
-pyl-957117750-0,pyli,957117750,Άρτας - Τρικάλων,primary,59.4,south-east,north-west,2025,1.6-2.0,1.6-2.0,,2025-06-21,survey,medium
-pyl-957117751-0,pyli,957117751,Άρτας - Τρικάλων,primary,21.1,south-east,north-west,2025,,1.6-2.0,,2025-06-21,survey,medium
-pyl-958185274-0,pyli,958185274,,residential,44.5,east,west,,,,,2021-06-28,unknown,
-pyl-958185274-1,pyli,958185274,,residential,44.5,south-east,north-west,,,,,2021-06-28,unknown,
-pyl-958521269-0,pyli,958521269,,tertiary,10.0,west,east,,,,,2025-04-13,unknown,
-pyl-976742725-3,pyli,976742725,Μουζακίου - Πύλης,secondary,45.2,north-west,south-east,2025,1.0-1.5,none,,2026-04-23,survey,medium
-pyl-976742725-4,pyli,976742725,Μουζακίου - Πύλης,secondary,50.5,north-west,south-east,2025,1.0-1.5,none,,2026-04-23,survey,medium
-pyl-976742725-5,pyli,976742725,Μουζακίου - Πύλης,secondary,50.5,west,east,2025,1.0-1.5,none,,2026-04-23,survey,medium
-pyl-976742725-6,pyli,976742725,Μουζακίου - Πύλης,secondary,50.3,south-west,north-east,2025,1.0-1.5,none,,2026-04-23,survey,medium
-pyl-976742725-7,pyli,976742725,Μουζακίου - Πύλης,secondary,50.3,south-west,north-east,2025,1.0-1.5,none,,2026-04-23,survey,medium
-pyl-976742725-8,pyli,976742725,Μουζακίου - Πύλης,secondary,56.0,south-west,north-east,2025,1.0-1.5,none,,2026-04-23,survey,medium
-pyl-976742725-9,pyli,976742725,Μουζακίου - Πύλης,secondary,56.0,south-west,north-east,2025,1.0-1.5,none,,2026-04-23,survey,medium
-pyl-976742725-10,pyli,976742725,Μουζακίου - Πύλης,secondary,49.0,south-west,north-east,2025,1.0-1.5,none,,2026-04-23,survey,medium
-pyl-976742725-11,pyli,976742725,Μουζακίου - Πύλης,secondary,49.0,south-west,north-east,2025,1.0-1.5,none,,2026-04-23,survey,medium
-pyl-1088918975-0,pyli,1088918975,,residential,39.6,east,west,2025,none,none,,2022-08-24,survey,medium
-pyl-1088918975-1,pyli,1088918975,,residential,42.5,east,west,2025,none,>2.0,,2022-08-24,survey,medium
-pyl-1088918975-2,pyli,1088918975,,residential,42.5,east,west,2025,none,>2.0,,2022-08-24,survey,medium
-pyl-1127970906-0,pyli,1127970906,Άρτας - Τρικάλων,primary,41.9,south-east,north-west,2025,,none,,2025-06-21,survey,medium
-pyl-1127970906-1,pyli,1127970906,Άρτας - Τρικάλων,primary,41.9,south,north,2025,,none,,2025-06-21,survey,medium
-pyl-1127970906-2,pyli,1127970906,Άρτας - Τρικάλων,primary,41.9,south,north,2025,,none,,2025-06-21,survey,medium
-pyl-1127970907-0,pyli,1127970907,Άρτας - Τρικάλων,primary,34.0,north,south,2025,,none,,2025-06-21,survey,medium
-pyl-1127970908-0,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,2025-06-21,survey,medium
-pyl-1127970908-1,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,2025-06-21,survey,medium
-pyl-1127970908-2,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,2025-06-21,survey,medium
-pyl-1127970908-3,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,2025-06-21,survey,medium
-pyl-1127970908-4,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,2025-06-21,survey,medium
-pyl-1127970908-5,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,2025-06-21,survey,medium
-pyl-1162315447-0,pyli,1162315447,Άρτας - Τρικάλων,primary,34.0,south-east,north-west,2025,,none,,2025-06-21,survey,medium
-pyl-1162315452-0,pyli,1162315452,Άρτας - Τρικάλων,primary,40.2,north,south,2025,,none,,2025-06-21,survey,medium
-pyl-1162315452-1,pyli,1162315452,Άρτας - Τρικάλων,primary,40.2,north,south,2025,,none,,2025-06-21,survey,medium
-pyl-1162315452-2,pyli,1162315452,Άρτας - Τρικάλων,primary,40.2,north,south,2025,,none,,2025-06-21,survey,medium
-pyl-1202473212-0,pyli,1202473212,,residential,49.6,north,south,2025,,1.0-1.5,,2023-08-27,survey,medium
-pyl-1202473212-1,pyli,1202473212,,residential,37.9,north,south,2025,,1.0-1.5,,2023-08-27,survey,medium
-pyl-1202473212-2,pyli,1202473212,,residential,37.9,north,south,2025,,1.0-1.5,,2023-08-27,survey,medium
-pyl-1264419673-0,pyli,1264419673,Άγιου Νικολάου,tertiary,32.4,east,west,2025,1.0-1.5,1.0-1.5,,2025-05-30,survey,medium
-pyl-1264419673-1,pyli,1264419673,Άγιου Νικολάου,tertiary,30.7,east,west,,,,,2025-05-30,unknown,
-pyl-1264419673-2,pyli,1264419673,Άγιου Νικολάου,tertiary,30.7,east,west,,,,,2025-05-30,unknown,
-pyl-1377219118-0,pyli,1377219118,Άρτας - Τρικάλων,primary,35.4,north,south,2025,,1.0-1.5,,2025-06-21,survey,medium
-pyl-1377219118-1,pyli,1377219118,Άρτας - Τρικάλων,primary,35.4,north,south,2025,,1.0-1.5,,2025-06-21,survey,medium
-pyl-1377219119-0,pyli,1377219119,Άρτας - Τρικάλων,primary,35.9,south,north,2025,,none,,2025-06-21,survey,medium
-pyl-1377219119-1,pyli,1377219119,Άρτας - Τρικάλων,primary,35.9,south,north,2025,,none,,2025-06-21,survey,medium
-pyl-1377219120-0,pyli,1377219120,Άρτας - Τρικάλων,primary,50.8,north,south,2025,,none,,2025-06-21,survey,medium
-pyl-1377219120-1,pyli,1377219120,Άρτας - Τρικάλων,primary,50.8,north,south,2025,,none,,2025-06-21,survey,medium
-pyl-1377219123-0,pyli,1377219123,Άρτας - Τρικάλων,primary,6.5,north,south,,,,,2025-06-21,unknown,
-pyl-1377219124-0,pyli,1377219124,,tertiary,9.7,east,west,,,,,2025-04-13,unknown,
-pyl-1377219125-0,pyli,1377219125,Άρτας - Τρικάλων,primary,57.6,south,north,2025,,1.6-2.0,,2025-06-21,survey,medium
-pyl-1377219125-1,pyli,1377219125,Άρτας - Τρικάλων,primary,57.6,south,north,2025,,1.6-2.0,,2025-06-21,survey,medium
-pyl-1377219125-2,pyli,1377219125,Άρτας - Τρικάλων,primary,57.6,south-east,north-west,2025,,1.6-2.0,,2025-06-21,survey,medium
-pyl-1377219127-0,pyli,1377219127,Άρτας - Τρικάλων,primary,8.0,south,north,,,,,2025-06-21,unknown,
-pyl-1390907342-0,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,32.3,south,north,2025,1.6-2.0,>2.0,,2025-06-21,survey,medium
-pyl-1390907342-1,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,52.7,south,north,2025,1.6-2.0,>2.0,,2025-06-21,survey,medium
-pyl-1390907342-2,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,52.7,south,north,2025,1.6-2.0,>2.0,,2025-06-21,survey,medium
-pyl-1390907342-3,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,14.7,south,north,2025,,>2.0,,2025-06-21,survey,medium
-pyl-1390907342-4,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,21.5,south,north,2025,1.6-2.0,>2.0,,2025-06-21,survey,medium
-pyl-1390907342-5,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,46.2,south,north,2025,1.6-2.0,>2.0,,2025-06-21,survey,medium
-pyl-1390907342-6,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,46.2,south,north,2025,1.6-2.0,>2.0,,2025-06-21,survey,medium
-pyl-1390907342-7,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,10.7,south,north,,,,,2025-06-21,unknown,
-pyl-1390907344-0,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,36.4,south,north,2025,>2.0,,,2025-06-21,survey,medium
-pyl-1390907344-1,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,42.6,south,north,2025,>2.0,1.6-2.0,,2025-06-21,survey,medium
-pyl-1390907344-2,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,7.8,south,north,,,,,2025-06-21,unknown,
-pyl-1390907344-3,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,40.7,south,north,2025,>2.0,1.6-2.0,,2025-06-21,survey,medium
-pyl-1390907344-4,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,40.7,south,north,2025,>2.0,1.6-2.0,,2025-06-21,survey,medium
-pyl-1390907344-5,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,40.7,south,north,2025,>2.0,1.6-2.0,,2025-06-21,survey,medium
-pyl-1390907344-6,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,22.9,south,north,2025,none,1.6-2.0,,2025-06-21,survey,medium
-pyl-1390907344-7,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,52.6,south,north,2025,1.6-2.0,1.0-1.5,,2025-06-21,survey,medium
-pyl-1390907344-8,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,52.6,south,north,2025,1.6-2.0,1.0-1.5,,2025-06-21,survey,medium
-pyl-1390907344-9,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,25.4,south,north,2025,1.6-2.0,1.6-2.0,,2025-06-21,survey,medium
-pyl-1390907348-0,pyli,1390907348,Μουζακίου - Πύλης,secondary,41.0,south-west,north-east,2025,1.0-1.5,,,2025-05-30,survey,medium
-pyl-1390907350-0,pyli,1390907350,,residential,28.8,west,east,,,,,2025-05-30,unknown,
-pyl-1390907352-0,pyli,1390907352,Παλαιά Εθνική Οδός,secondary,33.4,south,north,,,,,2025-06-21,unknown,
-pyl-1393613428-0,pyli,1393613428,,primary,31.6,east,west,,,,,2026-05-09,unknown,
-pyl-1393613430-0,pyli,1393613430,,primary,4.2,north-east,south-west,,,,,2025-06-21,unknown,
-pyl-1543966342-0,pyli,1543966342,,steps,50.6,east,west,,,,,2026-07-24,unknown,
-pyl-1543966343-0,pyli,1543966343,,steps,50.8,east,west,,,,,2026-07-24,unknown,
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,survey_sidewalk_left_quality,survey_sidewalk_right_quality,clear_passage_m,osm_last_edit,best_evidence,confidence
+pyl-167350264-0,pyli,167350264,,tertiary,57.4,west,east,2025,,none,,,,2025-05-30,survey,medium
+pyl-167350264-1,pyli,167350264,,tertiary,57.4,west,east,2025,1.6-2.0,none,medium,,,2025-05-30,survey,medium
+pyl-167350264-2,pyli,167350264,,tertiary,40.2,west,east,2025,1.0-1.5,none,medium,,,2025-05-30,survey,medium
+pyl-167350264-3,pyli,167350264,,tertiary,40.2,west,east,2025,1.0-1.5,none,medium,,,2025-05-30,survey,medium
+pyl-167350264-4,pyli,167350264,,tertiary,50.8,west,east,2025,1.0-1.5,none,medium,,,2025-05-30,survey,medium
+pyl-167350264-5,pyli,167350264,,tertiary,50.8,west,east,2025,1.0-1.5,none,medium,,,2025-05-30,survey,medium
+pyl-167350264-6,pyli,167350264,,tertiary,34.2,west,east,2025,1.0-1.5,none,medium,,,2025-05-30,survey,medium
+pyl-167350264-7,pyli,167350264,,tertiary,34.2,west,east,2025,1.0-1.5,none,medium,,,2025-05-30,survey,medium
+pyl-167350271-0,pyli,167350271,,residential,31.8,south-east,north-west,2025,>2.0,,high,,,2022-08-13,survey,medium
+pyl-167350271-1,pyli,167350271,,residential,31.8,south,north,2025,>2.0,,high,,,2022-08-13,survey,medium
+pyl-167350271-2,pyli,167350271,,residential,51.5,south,north,2025,1.0-1.5,,,,,2022-08-13,survey,medium
+pyl-167350271-3,pyli,167350271,,residential,47.9,south,north,2025,1.0-1.5,,,,,2022-08-13,survey,medium
+pyl-167350271-4,pyli,167350271,,residential,47.9,south,north,2025,1.0-1.5,,high,,,2022-08-13,survey,medium
+pyl-167350271-5,pyli,167350271,,residential,47.9,south,north,2025,1.0-1.5,,high,,,2022-08-13,survey,medium
+pyl-167350271-6,pyli,167350271,,residential,54.1,south,north,2025,1.0-1.5,,high,,,2022-08-13,survey,medium
+pyl-167350274-0,pyli,167350274,Άγιου Αθανασίου,tertiary,52.5,south-west,north-east,2025,>2.0,>2.0,medium,medium,,2025-05-30,survey,medium
+pyl-167350274-1,pyli,167350274,Άγιου Αθανασίου,tertiary,52.5,west,east,2025,>2.0,>2.0,medium,medium,,2025-05-30,survey,medium
+pyl-167350274-2,pyli,167350274,Άγιου Αθανασίου,tertiary,39.9,west,east,2025,>2.0,>2.0,medium,medium,,2025-05-30,survey,medium
+pyl-167350274-3,pyli,167350274,Άγιου Αθανασίου,tertiary,39.9,west,east,2025,>2.0,1.6-2.0,medium,medium,,2025-05-30,survey,medium
+pyl-167352038-54,pyli,167352038,,tertiary,56.9,west,east,2025,none,none,,,,2026-04-23,survey,medium
+pyl-167352038-55,pyli,167352038,,tertiary,13.6,west,east,,,,,,,2026-04-23,unknown,
+pyl-238629962-0,pyli,238629962,,tertiary,47.1,south,north,2025,>2.0,>2.0,medium,medium,,2020-07-31,survey,medium
+pyl-238629962-1,pyli,238629962,,tertiary,48.2,south,north,2025,>2.0,>2.0,medium,medium,,2020-07-31,survey,medium
+pyl-238629962-2,pyli,238629962,,tertiary,42.7,south,north,2025,>2.0,>2.0,medium,medium,,2020-07-31,survey,medium
+pyl-238629962-3,pyli,238629962,,tertiary,4.5,south,north,,,,,,,2020-07-31,unknown,
+pyl-238629962-4,pyli,238629962,,tertiary,46.3,south,north,2025,>2.0,>2.0,medium,medium,,2020-07-31,survey,medium
+pyl-238629962-5,pyli,238629962,,tertiary,31.2,south,north,2025,>2.0,>2.0,medium,medium,,2020-07-31,survey,medium
+pyl-238629962-6,pyli,238629962,,tertiary,16.7,south,north,2025,>2.0,>2.0,medium,medium,,2020-07-31,survey,medium
+pyl-238629962-7,pyli,238629962,,tertiary,47.6,south,north,2025,>2.0,>2.0,medium,medium,,2020-07-31,survey,medium
+pyl-238629962-8,pyli,238629962,,tertiary,47.9,south,north,2025,1.0-1.5,>2.0,medium,medium,,2020-07-31,survey,medium
+pyl-238629967-0,pyli,238629967,,residential,4.7,south-west,north-east,,,,,,,2025-05-30,unknown,
+pyl-238629967-1,pyli,238629967,,residential,41.9,west,east,2025,1.6-2.0,1.6-2.0,,medium,,2025-05-30,survey,medium
+pyl-238629967-2,pyli,238629967,,residential,41.9,north-west,south-east,2025,>2.0,1.0-1.5,,,,2025-05-30,survey,medium
+pyl-238629967-3,pyli,238629967,,residential,41.9,north-west,south-east,2025,>2.0,1.0-1.5,high,medium,,2025-05-30,survey,medium
+pyl-238629967-4,pyli,238629967,,residential,42.9,north-west,south-east,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238629967-5,pyli,238629967,,residential,42.9,north,south,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238629967-6,pyli,238629967,,residential,42.9,north,south,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238629967-7,pyli,238629967,,residential,52.2,north,south,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238629967-8,pyli,238629967,,residential,52.2,north-east,south-west,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238629967-9,pyli,238629967,,residential,55.5,north,south,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238629967-10,pyli,238629967,,residential,56.3,north,south,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238629967-11,pyli,238629967,,residential,56.3,north,south,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238629967-12,pyli,238629967,,residential,56.3,north,south,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238629972-0,pyli,238629972,Ιωάννου Καποδιστρια,tertiary,48.3,west,east,2025,>2.0,1.6-2.0,medium,poor_quality,,2025-05-30,survey,medium
+pyl-238629972-1,pyli,238629972,Ιωάννου Καποδιστρια,tertiary,12.5,west,east,2025,,1.6-2.0,,,,2025-05-30,survey,medium
+pyl-238629972-2,pyli,238629972,Ιωάννου Καποδιστρια,tertiary,38.4,west,east,2025,>2.0,1.0-1.5,medium,poor_quality,,2025-05-30,survey,medium
+pyl-238629972-3,pyli,238629972,Ιωάννου Καποδιστρια,tertiary,38.4,west,east,2025,>2.0,1.0-1.5,medium,poor_quality,,2025-05-30,survey,medium
+pyl-238642210-0,pyli,238642210,,residential,56.7,west,east,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-05-30,survey,medium
+pyl-238642210-1,pyli,238642210,,residential,56.7,west,east,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-05-30,survey,medium
+pyl-238642210-2,pyli,238642210,,residential,40.3,west,east,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-05-30,survey,medium
+pyl-238642210-3,pyli,238642210,,residential,40.3,west,east,2025,<1.0,1.6-2.0,medium,medium,,2025-05-30,survey,medium
+pyl-238642210-4,pyli,238642210,,residential,49.9,west,east,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-05-30,survey,medium
+pyl-238642210-5,pyli,238642210,,residential,50.2,west,east,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-05-30,survey,medium
+pyl-238642210-6,pyli,238642210,,residential,35.0,west,east,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-05-30,survey,medium
+pyl-238642210-7,pyli,238642210,,residential,35.0,west,east,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-05-30,survey,medium
+pyl-238642211-0,pyli,238642211,,residential,47.6,south,north,2025,1.6-2.0,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642211-1,pyli,238642211,,residential,49.1,south,north,2025,1.6-2.0,1.6-2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642211-2,pyli,238642211,,residential,46.1,south,north,2025,1.6-2.0,1.6-2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642211-3,pyli,238642211,,residential,48.0,south,north,2025,,1.6-2.0,,medium,,2013-09-19,survey,medium
+pyl-238642211-4,pyli,238642211,,residential,46.5,south,north,2025,1.6-2.0,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642211-5,pyli,238642211,,residential,46.9,south,north,2025,1.6-2.0,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642211-6,pyli,238642211,,residential,49.5,south,north,2025,1.0-1.5,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642212-0,pyli,238642212,,residential,40.2,west,east,2025,<1.0,1.0-1.5,medium,,,2013-09-19,survey,medium
+pyl-238642212-1,pyli,238642212,,residential,40.2,west,east,2025,<1.0,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642213-0,pyli,238642213,,residential,40.3,west,east,2025,<1.0,<1.0,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642213-1,pyli,238642213,,residential,40.3,west,east,2025,<1.0,<1.0,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642214-0,pyli,238642214,,residential,40.5,west,east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642214-1,pyli,238642214,,residential,40.5,west,east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642214-2,pyli,238642214,,residential,50.0,west,east,2025,1.0-1.5,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642214-3,pyli,238642214,,residential,50.0,west,east,2025,1.0-1.5,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642215-0,pyli,238642215,,residential,40.5,west,east,2025,1.0-1.5,1.0-1.5,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642215-1,pyli,238642215,,residential,40.5,west,east,2025,1.0-1.5,1.0-1.5,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642216-0,pyli,238642216,,residential,40.6,west,east,2025,<1.0,<1.0,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642216-1,pyli,238642216,,residential,40.6,west,east,2025,<1.0,<1.0,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642216-2,pyli,238642216,,residential,40.5,west,east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642216-3,pyli,238642216,,residential,40.5,west,east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238642217-0,pyli,238642217,,residential,49.4,west,east,2025,1.0-1.5,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642217-1,pyli,238642217,,residential,51.5,west,east,2025,1.0-1.5,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642217-2,pyli,238642217,,residential,49.6,west,east,2025,1.0-1.5,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642217-3,pyli,238642217,,residential,32.1,west,east,2025,1.0-1.5,1.0-1.5,medium,medium,,2013-09-19,survey,medium
+pyl-238642217-4,pyli,238642217,,residential,32.1,west,east,2025,,1.0-1.5,,medium,,2013-09-19,survey,medium
+pyl-238642218-0,pyli,238642218,,residential,40.2,south,north,2025,1.0-1.5,1.6-2.0,medium,medium,,2020-06-25,survey,medium
+pyl-238642218-1,pyli,238642218,,residential,50.2,south,north,2025,1.0-1.5,1.0-1.5,medium,medium,,2020-06-25,survey,medium
+pyl-238642218-2,pyli,238642218,,residential,50.9,south,north,2025,1.0-1.5,1.0-1.5,medium,medium,,2020-06-25,survey,medium
+pyl-238642218-3,pyli,238642218,,residential,31.4,south,north,2025,1.0-1.5,1.0-1.5,medium,medium,,2020-06-25,survey,medium
+pyl-238642218-4,pyli,238642218,,residential,31.4,south,north,2025,1.0-1.5,1.0-1.5,medium,medium,,2020-06-25,survey,medium
+pyl-238642218-5,pyli,238642218,,residential,25.8,south,north,2025,1.0-1.5,1.0-1.5,medium,medium,,2020-06-25,survey,medium
+pyl-238642218-6,pyli,238642218,,residential,56.6,south,north,2025,1.0-1.5,1.0-1.5,medium,medium,,2020-06-25,survey,medium
+pyl-238642218-7,pyli,238642218,,residential,51.0,south,north,2025,1.0-1.5,1.0-1.5,poor_quality,medium,,2020-06-25,survey,medium
+pyl-238642218-8,pyli,238642218,,residential,24.4,south,north,2025,1.0-1.5,1.0-1.5,medium,medium,,2020-06-25,survey,medium
+pyl-238642218-9,pyli,238642218,,residential,10.1,south,north,,,,,,,2020-06-25,unknown,
+pyl-238642218-10,pyli,238642218,,residential,40.2,south,north,2025,1.0-1.5,1.0-1.5,poor_quality,medium,,2020-06-25,survey,medium
+pyl-238642219-0,pyli,238642219,,residential,45.3,north,south,2025,1.6-2.0,>2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642219-1,pyli,238642219,,residential,45.3,north,south,2025,1.6-2.0,>2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642220-0,pyli,238642220,,residential,50.7,west,east,2025,>2.0,>2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642220-1,pyli,238642220,,residential,55.7,west,east,2025,>2.0,>2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642221-0,pyli,238642221,,residential,47.1,north,south,2025,1.6-2.0,1.6-2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642221-1,pyli,238642221,,residential,47.1,north,south,2025,1.6-2.0,1.6-2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642221-2,pyli,238642221,,residential,47.1,north,south,2025,1.6-2.0,1.6-2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642222-0,pyli,238642222,,residential,34.9,west,east,2025,>2.0,<1.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642222-1,pyli,238642222,,residential,34.9,west,east,2025,>2.0,<1.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642222-2,pyli,238642222,,residential,50.5,west,east,2025,>2.0,1.6-2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238642223-0,pyli,238642223,,residential,39.4,north,south,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-04-14,survey,medium
+pyl-238642223-1,pyli,238642223,,residential,47.2,north,south,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-04-14,survey,medium
+pyl-238645146-0,pyli,238645146,,residential,41.1,north,south,2025,1.0-1.5,1.0-1.5,medium,medium,,2021-06-22,survey,medium
+pyl-238645146-1,pyli,238645146,,residential,41.1,north,south,2025,1.0-1.5,1.0-1.5,medium,medium,,2021-06-22,survey,medium
+pyl-238645146-2,pyli,238645146,,residential,39.3,north,south,2025,1.6-2.0,1.0-1.5,medium,,,2021-06-22,survey,medium
+pyl-238645146-3,pyli,238645146,,residential,39.3,east,west,2025,1.0-1.5,>2.0,medium,medium,,2021-06-22,survey,medium
+pyl-238645147-0,pyli,238645147,,residential,48.5,west,east,2025,1.6-2.0,1.6-2.0,medium,medium,,2013-09-19,survey,medium
+pyl-238645148-0,pyli,238645148,,residential,51.5,west,east,2025,<1.0,1.0-1.5,medium,poor_quality,,2021-06-26,survey,medium
+pyl-238645148-1,pyli,238645148,,residential,42.9,west,east,,,,,,,2021-06-26,unknown,
+pyl-238645149-0,pyli,238645149,,residential,37.2,north,south,2025,1.6-2.0,1.6-2.0,poor_quality,,,2013-09-19,survey,medium
+pyl-238645149-1,pyli,238645149,,residential,37.2,north,south,2025,1.6-2.0,1.6-2.0,poor_quality,medium,,2013-09-19,survey,medium
+pyl-238645150-0,pyli,238645150,,residential,47.6,west,east,2025,,<1.0,,poor_quality,,2013-09-19,survey,medium
+pyl-238645150-1,pyli,238645150,,residential,51.1,west,east,2025,1.0-1.5,<1.0,,poor_quality,,2013-09-19,survey,medium
+pyl-238645151-0,pyli,238645151,,residential,28.7,north,south,2025,none,>2.0,,,,2025-04-14,survey,medium
+pyl-238645151-1,pyli,238645151,,residential,37.6,north,south,2025,,>2.0,,poor_quality,,2025-04-14,survey,medium
+pyl-238645151-2,pyli,238645151,,residential,37.6,north,south,2025,,>2.0,,poor_quality,,2025-04-14,survey,medium
+pyl-238645151-3,pyli,238645151,,residential,9.7,north,south,,,,,,,2025-04-14,unknown,
+pyl-238645151-4,pyli,238645151,,residential,44.7,north,south,2025,,1.0-1.5,,medium,,2025-04-14,survey,medium
+pyl-238645151-5,pyli,238645151,,residential,39.3,north,south,2025,none,1.6-2.0,,poor_quality,,2025-04-14,survey,medium
+pyl-238645151-6,pyli,238645151,,residential,34.3,north,south,2025,1.0-1.5,1.0-1.5,medium,poor_quality,,2025-04-14,survey,medium
+pyl-238645152-0,pyli,238645152,,residential,50.9,west,east,2025,<1.0,1.0-1.5,poor_quality,medium,,2013-09-19,survey,medium
+pyl-238645153-0,pyli,238645153,,residential,49.2,east,west,2025,<1.0,,poor_quality,,,2025-04-14,survey,medium
+pyl-238645154-0,pyli,238645154,,residential,59.7,north-west,south-east,2025,<1.0,none,poor_quality,,,2025-04-14,survey,medium
+pyl-238645154-1,pyli,238645154,,residential,59.7,north-west,south-east,2025,<1.0,,poor_quality,,,2025-04-14,survey,medium
+pyl-238645154-2,pyli,238645154,,residential,59.7,west,east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2025-04-14,survey,medium
+pyl-238645154-3,pyli,238645154,,residential,53.2,west,east,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-04-14,survey,medium
+pyl-238645155-0,pyli,238645155,Ερμου,residential,18.0,south-west,north-east,2025,,>2.0,,,,2025-05-30,survey,medium
+pyl-238645155-1,pyli,238645155,Ερμου,residential,42.5,south-west,north-east,,,,,,,2025-05-30,unknown,
+pyl-238645155-2,pyli,238645155,Ερμου,residential,42.5,south,north,,,,,,,2025-05-30,unknown,
+pyl-238645155-3,pyli,238645155,Ερμου,residential,53.0,south,north,,,,,,,2025-05-30,unknown,
+pyl-238645155-4,pyli,238645155,Ερμου,residential,53.0,south,north,,,,,,,2025-05-30,unknown,
+pyl-238645155-5,pyli,238645155,Ερμου,residential,46.5,south-east,north-west,,,,,,,2025-05-30,unknown,
+pyl-238645155-6,pyli,238645155,Ερμου,residential,46.5,south-east,north-west,,,,,,,2025-05-30,unknown,
+pyl-238645156-0,pyli,238645156,,residential,35.8,north-west,south-east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238645156-1,pyli,238645156,,residential,35.8,north-west,south-east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238645156-2,pyli,238645156,,residential,37.3,north-west,south-east,2025,<1.0,<1.0,poor_quality,,,2025-05-30,survey,medium
+pyl-238645156-3,pyli,238645156,,residential,37.3,west,east,2025,<1.0,<1.0,poor_quality,medium,,2025-05-30,survey,medium
+pyl-238645157-0,pyli,238645157,,residential,26.6,west,east,2025,1.6-2.0,none,poor_quality,,,2013-09-19,survey,medium
+pyl-238645158-0,pyli,238645158,,residential,51.4,west,east,2025,none,none,,,,2020-07-31,survey,medium
+pyl-238645159-0,pyli,238645159,,residential,55.5,south-east,north-west,,,,,,,2025-05-30,unknown,
+pyl-238645160-0,pyli,238645160,,residential,38.2,north-west,south-east,2025,>2.0,,poor_quality,,,2020-07-31,survey,medium
+pyl-238645160-1,pyli,238645160,,residential,38.2,north-west,south-east,2025,>2.0,none,poor_quality,,,2020-07-31,survey,medium
+pyl-238645160-2,pyli,238645160,,residential,48.4,north-west,south-east,2025,>2.0,none,poor_quality,,,2020-07-31,survey,medium
+pyl-238645160-3,pyli,238645160,,residential,55.9,north,south,2025,,none,,,,2020-07-31,survey,medium
+pyl-238645160-4,pyli,238645160,,residential,55.9,north,south,2025,none,1.6-2.0,,medium,,2020-07-31,survey,medium
+pyl-238645162-0,pyli,238645162,,residential,47.3,west,east,2025,<1.0,<1.0,medium,medium,,2023-10-25,survey,medium
+pyl-238645162-1,pyli,238645162,,residential,47.3,west,east,2025,<1.0,<1.0,medium,medium,,2023-10-25,survey,medium
+pyl-238645163-0,pyli,238645163,,residential,48.3,south-east,north-west,,,,,,,2023-10-25,unknown,
+pyl-238645163-1,pyli,238645163,,residential,48.3,south-east,north-west,,,,,,,2023-10-25,unknown,
+pyl-238645164-0,pyli,238645164,,residential,47.4,south-west,north-east,2025,>2.0,>2.0,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238645164-1,pyli,238645164,,residential,47.4,south-west,north-east,2025,>2.0,none,poor_quality,,,2013-09-19,survey,medium
+pyl-238647510-0,pyli,238647510,,residential,49.2,west,east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238647510-1,pyli,238647510,,residential,49.2,west,east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238647510-2,pyli,238647510,,residential,40.0,west,east,2025,<1.0,1.0-1.5,medium,medium,,2025-05-30,survey,medium
+pyl-238647510-3,pyli,238647510,,residential,40.0,west,east,2025,<1.0,1.0-1.5,medium,medium,,2025-05-30,survey,medium
+pyl-238647510-4,pyli,238647510,,residential,54.4,west,east,2025,<1.0,1.0-1.5,medium,medium,,2025-05-30,survey,medium
+pyl-238647510-5,pyli,238647510,,residential,51.7,west,east,2025,<1.0,1.0-1.5,medium,medium,,2025-05-30,survey,medium
+pyl-238647510-6,pyli,238647510,,residential,27.6,north-west,south-east,2025,<1.0,1.0-1.5,medium,medium,,2025-05-30,survey,medium
+pyl-238647512-0,pyli,238647512,,residential,31.8,north-west,south-east,2025,none,<1.0,,medium,,2025-05-30,survey,medium
+pyl-238647512-1,pyli,238647512,,residential,31.8,north-west,south-east,2025,<1.0,<1.0,medium,medium,,2025-05-30,survey,medium
+pyl-238647512-2,pyli,238647512,,residential,49.2,west,east,2025,<1.0,<1.0,medium,medium,,2025-05-30,survey,medium
+pyl-238647512-3,pyli,238647512,,residential,53.4,west,east,2025,<1.0,<1.0,medium,medium,,2025-05-30,survey,medium
+pyl-238647513-0,pyli,238647513,,residential,50.2,north-west,south-east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238647513-1,pyli,238647513,,residential,50.2,north-west,south-east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238647513-2,pyli,238647513,,residential,33.6,north-west,south-east,2025,<1.0,<1.0,medium,medium,,2025-05-30,survey,medium
+pyl-238647513-3,pyli,238647513,,residential,33.6,north-west,south-east,2025,<1.0,<1.0,medium,medium,,2025-05-30,survey,medium
+pyl-238647513-4,pyli,238647513,,residential,26.8,north-west,south-east,2025,,<1.0,,medium,,2025-05-30,survey,medium
+pyl-238647513-5,pyli,238647513,,residential,14.1,north-west,south-east,,,,,,,2025-05-30,unknown,
+pyl-238647513-6,pyli,238647513,,residential,35.0,north-west,south-east,2025,none,1.0-1.5,,medium,,2025-05-30,survey,medium
+pyl-238647513-7,pyli,238647513,,residential,30.3,west,east,2025,<1.0,<1.0,poor_quality,medium,,2025-05-30,survey,medium
+pyl-238647513-8,pyli,238647513,,residential,30.3,west,east,2025,<1.0,<1.0,,medium,,2025-05-30,survey,medium
+pyl-238647514-0,pyli,238647514,,residential,46.6,west,east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238647514-1,pyli,238647514,,residential,46.1,west,east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238647514-2,pyli,238647514,,residential,41.5,west,east,2025,<1.0,<1.0,poor_quality,medium,,2025-05-30,survey,medium
+pyl-238647514-3,pyli,238647514,,residential,24.4,west,east,2025,<1.0,<1.0,medium,,,2025-05-30,survey,medium
+pyl-238647514-4,pyli,238647514,,residential,50.8,west,east,2025,<1.0,<1.0,medium,medium,,2025-05-30,survey,medium
+pyl-238647514-5,pyli,238647514,,residential,27.1,west,east,2025,<1.0,<1.0,medium,medium,,2025-05-30,survey,medium
+pyl-238647515-0,pyli,238647515,,residential,48.7,west,east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238647515-1,pyli,238647515,,residential,48.7,west,east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238647516-0,pyli,238647516,,residential,48.4,west,east,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238647516-1,pyli,238647516,,residential,48.4,west,east,2025,<1.0,<1.0,poor_quality,medium,,2025-05-30,survey,medium
+pyl-238647517-0,pyli,238647517,,residential,13.1,north-west,south-east,,,,,,,2013-09-19,unknown,
+pyl-238647517-1,pyli,238647517,,residential,30.2,north,south,2025,1.0-1.5,none,poor_quality,,,2013-09-19,survey,medium
+pyl-238647517-2,pyli,238647517,,residential,30.2,north,south,2025,1.0-1.5,none,poor_quality,,,2013-09-19,survey,medium
+pyl-238647517-3,pyli,238647517,,residential,32.5,north,south,2025,1.6-2.0,none,poor_quality,,,2013-09-19,survey,medium
+pyl-238647517-4,pyli,238647517,,residential,32.5,north,south,2025,1.6-2.0,none,poor_quality,,,2013-09-19,survey,medium
+pyl-238647517-5,pyli,238647517,,residential,31.2,north,south,2025,1.6-2.0,1.6-2.0,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238647517-6,pyli,238647517,,residential,31.2,north,south,2025,1.6-2.0,1.6-2.0,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238647518-0,pyli,238647518,,residential,41.5,north,south,2025,<1.0,<1.0,medium,medium,,2025-04-14,survey,medium
+pyl-238647518-1,pyli,238647518,,residential,41.5,north,south,2025,<1.0,<1.0,medium,medium,,2025-04-14,survey,medium
+pyl-238647518-2,pyli,238647518,,residential,41.5,north,south,2025,<1.0,<1.0,medium,medium,,2025-04-14,survey,medium
+pyl-238647519-0,pyli,238647519,,residential,47.6,north,south,2025,<1.0,<1.0,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238647519-1,pyli,238647519,,residential,47.6,north,south,2025,<1.0,<1.0,poor_quality,poor_quality,,2013-09-19,survey,medium
+pyl-238647520-0,pyli,238647520,,residential,55.8,north,south,2025,,none,,,,2025-04-14,survey,medium
+pyl-238647520-1,pyli,238647520,,residential,39.5,north,south,2025,,none,,,,2025-04-14,survey,medium
+pyl-238647520-2,pyli,238647520,,residential,39.5,north,south,2025,none,none,,,,2025-04-14,survey,medium
+pyl-238647520-3,pyli,238647520,,residential,42.1,north,south,2025,none,1.0-1.5,,poor_quality,,2025-04-14,survey,medium
+pyl-238647520-4,pyli,238647520,,residential,42.1,north,south,2025,none,,,,,2025-04-14,survey,medium
+pyl-238647521-0,pyli,238647521,,residential,45.0,north-east,south-west,2025,<1.0,<1.0,poor_quality,medium,,2013-09-19,survey,medium
+pyl-238647521-1,pyli,238647521,,residential,45.0,north-east,south-west,2025,<1.0,<1.0,,medium,,2013-09-19,survey,medium
+pyl-238647522-0,pyli,238647522,,residential,36.8,north-east,south-west,2025,none,1.0-1.5,,medium,,2025-04-14,survey,medium
+pyl-238647522-1,pyli,238647522,,residential,36.8,north-east,south-west,2025,1.0-1.5,1.0-1.5,medium,medium,,2025-04-14,survey,medium
+pyl-238647522-2,pyli,238647522,,residential,44.2,north-east,south-west,2025,<1.0,<1.0,medium,medium,,2025-04-14,survey,medium
+pyl-238647522-3,pyli,238647522,,residential,44.2,north-east,south-west,2025,<1.0,<1.0,medium,medium,,2025-04-14,survey,medium
+pyl-238647524-0,pyli,238647524,,residential,41.0,north-east,south-west,,,,,,,2022-08-24,unknown,
+pyl-238647524-1,pyli,238647524,,residential,41.0,north-east,south-west,,,,,,,2022-08-24,unknown,
+pyl-238651537-1,pyli,238651537,Σιδηρας Μεραρχιας,residential,35.0,south,north,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651537-2,pyli,238651537,Σιδηρας Μεραρχιας,residential,35.0,south,north,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651537-3,pyli,238651537,Σιδηρας Μεραρχιας,residential,38.4,south-west,north-east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651537-4,pyli,238651537,Σιδηρας Μεραρχιας,residential,42.5,north,south,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651537-5,pyli,238651537,Σιδηρας Μεραρχιας,residential,42.5,north,south,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651537-6,pyli,238651537,Σιδηρας Μεραρχιας,residential,31.9,north-west,south-east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238651537-7,pyli,238651537,Σιδηρας Μεραρχιας,residential,31.9,west,east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238651537-8,pyli,238651537,Σιδηρας Μεραρχιας,residential,14.6,west,east,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238651537-9,pyli,238651537,Σιδηρας Μεραρχιας,residential,33.5,west,east,2025,1.0-1.5,1.0-1.5,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238651537-10,pyli,238651537,Σιδηρας Μεραρχιας,residential,33.5,west,east,2025,1.0-1.5,1.0-1.5,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238651538-0,pyli,238651538,,residential,37.9,north,south,2025,none,<1.0,,poor_quality,,2013-09-19,survey,medium
+pyl-238651538-1,pyli,238651538,,residential,42.5,north,south,2025,<1.0,,poor_quality,,,2013-09-19,survey,medium
+pyl-238651538-2,pyli,238651538,,residential,42.5,north,south,2025,<1.0,none,poor_quality,,,2013-09-19,survey,medium
+pyl-238651539-0,pyli,238651539,,residential,23.3,west,east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651539-1,pyli,238651539,,residential,57.4,west,east,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238651539-2,pyli,238651539,,residential,33.2,west,east,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238651539-3,pyli,238651539,,residential,33.2,west,east,2025,<1.0,<1.0,poor_quality,poor_quality,,2025-05-30,survey,medium
+pyl-238651540-0,pyli,238651540,,residential,38.6,south,north,2025,none,none,,,,2025-04-14,survey,medium
+pyl-238651540-1,pyli,238651540,,residential,40.5,south-west,north-east,,,,,,,2025-04-14,unknown,
+pyl-238651540-2,pyli,238651540,,residential,40.5,west,east,,,,,,,2025-04-14,unknown,
+pyl-238651540-3,pyli,238651540,,residential,40.5,west,east,,,,,,,2025-04-14,unknown,
+pyl-238651541-0,pyli,238651541,,residential,47.6,south,north,2025,none,none,,,,2025-04-14,survey,medium
+pyl-238651547-0,pyli,238651547,Ρίγα Φερραιου,residential,47.3,east,west,2025,<1.0,1.0-1.5,medium,,,2025-05-30,survey,medium
+pyl-238651547-1,pyli,238651547,Ρίγα Φερραιου,residential,47.3,east,west,2025,none,<1.0,,poor_quality,,2025-05-30,survey,medium
+pyl-238651547-2,pyli,238651547,Ρίγα Φερραιου,residential,44.7,south-east,north-west,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651550-0,pyli,238651550,Πανάγια Πορταΐτισσας,residential,5.3,south,north,,,,,,,2025-05-30,unknown,
+pyl-238651550-1,pyli,238651550,Πανάγια Πορταΐτισσας,residential,15.7,south,north,,,,,,,2025-05-30,unknown,
+pyl-238651550-2,pyli,238651550,Πανάγια Πορταΐτισσας,residential,49.3,west,east,,,,,,,2025-05-30,unknown,
+pyl-238651551-0,pyli,238651551,,residential,56.1,north-west,south-east,,,,,,,2013-09-19,unknown,
+pyl-238651552-0,pyli,238651552,,residential,30.9,south,north,,,,,,,2013-09-19,unknown,
+pyl-238651552-1,pyli,238651552,,residential,30.9,west,east,,,,,,,2013-09-19,unknown,
+pyl-238651556-0,pyli,238651556,Υψωματος 731,residential,34.1,west,east,,,,,,,2025-05-30,unknown,
+pyl-238651556-1,pyli,238651556,Υψωματος 731,residential,34.1,west,east,,,,,,,2025-05-30,unknown,
+pyl-238651557-0,pyli,238651557,,residential,32.0,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651557-1,pyli,238651557,,residential,32.0,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651557-2,pyli,238651557,,residential,50.7,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651557-3,pyli,238651557,,residential,50.7,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651557-4,pyli,238651557,,residential,50.2,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651557-5,pyli,238651557,,residential,50.2,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651557-6,pyli,238651557,,residential,59.1,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651557-7,pyli,238651557,,residential,59.1,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651557-8,pyli,238651557,,residential,6.5,south,north,,,,,,,2026-07-24,unknown,
+pyl-238651557-9,pyli,238651557,,residential,16.8,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651557-10,pyli,238651557,,residential,40.5,south,north,2025,,none,,,,2026-07-24,survey,medium
+pyl-238651557-11,pyli,238651557,,residential,40.5,south,north,2025,none,none,,,,2026-07-24,survey,medium
+pyl-238651558-0,pyli,238651558,,residential,55.3,north,south,2025,none,none,,,,2019-11-26,survey,medium
+pyl-238651558-1,pyli,238651558,,residential,55.3,north,south,2025,,none,,,,2019-11-26,survey,medium
+pyl-238651560-0,pyli,238651560,,residential,35.2,north-west,south-east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651560-1,pyli,238651560,,residential,32.8,west,east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651560-2,pyli,238651560,,residential,28.6,west,east,2025,none,none,,,,2025-05-30,survey,medium
+pyl-238651561-0,pyli,238651561,,residential,42.7,north-west,south-east,,,,,,,2025-05-30,unknown,
+pyl-238651561-1,pyli,238651561,,residential,32.3,north-west,south-east,,,,,,,2025-05-30,unknown,
+pyl-238651562-0,pyli,238651562,,residential,34.9,west,east,,,,,,,2025-05-30,unknown,
+pyl-238651562-1,pyli,238651562,,residential,34.9,west,east,,,,,,,2025-05-30,unknown,
+pyl-238651563-0,pyli,238651563,,residential,41.5,south,north,,,,,,,2013-09-19,unknown,
+pyl-238653716-0,pyli,238653716,,residential,42.0,south-west,north-east,,,,,,,2025-05-30,unknown,
+pyl-238653716-1,pyli,238653716,,residential,42.0,south-west,north-east,,,,,,,2025-05-30,unknown,
+pyl-238653716-2,pyli,238653716,,residential,42.0,west,east,,,,,,,2025-05-30,unknown,
+pyl-238653717-0,pyli,238653717,,residential,33.7,west,east,,,,,,,2025-05-30,unknown,
+pyl-238789072-0,pyli,238789072,,tertiary,32.4,south,north,,,,,,,2026-04-23,unknown,
+pyl-238789072-1,pyli,238789072,,tertiary,32.4,south,north,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-2,pyli,238789072,,tertiary,48.9,south,north,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-3,pyli,238789072,,tertiary,48.9,south-west,north-east,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-4,pyli,238789072,,tertiary,48.9,south,north,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-5,pyli,238789072,,tertiary,48.9,south,north,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-6,pyli,238789072,,tertiary,43.1,south,north,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-7,pyli,238789072,,tertiary,43.1,south-west,north-east,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-8,pyli,238789072,,tertiary,50.1,south-west,north-east,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-9,pyli,238789072,,tertiary,43.8,south-west,north-east,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-10,pyli,238789072,,tertiary,43.8,south-west,north-east,2025,none,none,,,,2026-04-23,survey,medium
+pyl-238789072-11,pyli,238789072,,tertiary,50.3,south-west,north-east,2025,<1.0,,poor_quality,,,2026-04-23,survey,medium
+pyl-238789072-12,pyli,238789072,,tertiary,50.3,south-west,north-east,2025,<1.0,1.6-2.0,poor_quality,poor_quality,,2026-04-23,survey,medium
+pyl-238789072-13,pyli,238789072,,tertiary,47.7,south-west,north-east,2025,1.6-2.0,1.0-1.5,,poor_quality,,2026-04-23,survey,medium
+pyl-238789072-14,pyli,238789072,,tertiary,47.7,south-west,north-east,2025,1.6-2.0,1.0-1.5,medium,poor_quality,,2026-04-23,survey,medium
+pyl-238789072-15,pyli,238789072,,tertiary,47.7,south-west,north-east,2025,1.6-2.0,1.0-1.5,medium,poor_quality,,2026-04-23,survey,medium
+pyl-459103534-0,pyli,459103534,,residential,31.5,south-east,north-west,2025,,none,,,,2020-07-31,survey,medium
+pyl-459103548-0,pyli,459103548,,tertiary,47.6,south,north,2025,1.6-2.0,>2.0,poor_quality,poor_quality,,2024-03-20,survey,medium
+pyl-459103548-1,pyli,459103548,,tertiary,47.6,east,west,2025,1.0-1.5,>2.0,,high,,2024-03-20,survey,medium
+pyl-459103551-0,pyli,459103551,,residential,12.0,west,east,2025,,none,,,,2024-06-15,survey,medium
+pyl-459103551-1,pyli,459103551,,residential,10.2,west,east,,,,,,,2024-06-15,unknown,
+pyl-459103551-2,pyli,459103551,,residential,36.4,west,east,2025,none,none,,,,2024-06-15,survey,medium
+pyl-459103554-0,pyli,459103554,,residential,26.0,north,south,2025,,1.6-2.0,,medium,,2020-07-31,survey,medium
+pyl-746927032-0,pyli,746927032,,residential,42.6,north-west,south-east,2025,none,none,,,,2022-08-24,survey,medium
+pyl-746927032-1,pyli,746927032,,residential,48.0,north-west,south-east,2025,none,none,,,,2022-08-24,survey,medium
+pyl-746931545-0,pyli,746931545,,tertiary,58.3,south,north,2025,>2.0,,medium,,,2020-07-31,survey,medium
+pyl-746931545-1,pyli,746931545,,tertiary,42.7,south,north,2025,<1.0,,poor_quality,,,2020-07-31,survey,medium
+pyl-746931545-2,pyli,746931545,,tertiary,41.9,south,north,2025,<1.0,,poor_quality,,,2020-07-31,survey,medium
+pyl-746931545-3,pyli,746931545,,tertiary,41.9,south,north,2025,<1.0,,poor_quality,,,2020-07-31,survey,medium
+pyl-746931545-4,pyli,746931545,,tertiary,35.4,south,north,2025,1.6-2.0,,poor_quality,,,2020-07-31,survey,medium
+pyl-746931545-5,pyli,746931545,,tertiary,35.4,south,north,2025,1.6-2.0,,poor_quality,,,2020-07-31,survey,medium
+pyl-746931546-0,pyli,746931546,,tertiary,54.0,south,north,2025,1.0-1.5,1.6-2.0,poor_quality,medium,,2025-04-14,survey,medium
+pyl-746931546-1,pyli,746931546,,tertiary,36.3,south,north,2025,1.0-1.5,1.0-1.5,poor_quality,poor_quality,,2025-04-14,survey,medium
+pyl-746931546-2,pyli,746931546,,tertiary,36.3,south,north,2025,1.0-1.5,1.0-1.5,poor_quality,poor_quality,,2025-04-14,survey,medium
+pyl-746931546-3,pyli,746931546,,tertiary,42.6,south,north,2025,<1.0,1.0-1.5,poor_quality,poor_quality,,2025-04-14,survey,medium
+pyl-746931546-4,pyli,746931546,,tertiary,46.8,south-east,north-west,2025,none,>2.0,,medium,,2025-04-14,survey,medium
+pyl-746931546-5,pyli,746931546,,tertiary,46.8,south,north,2025,none,>2.0,,medium,,2025-04-14,survey,medium
+pyl-746931547-0,pyli,746931547,,residential,49.9,west,east,2025,1.0-1.5,1.6-2.0,medium,medium,,2021-08-01,survey,medium
+pyl-746931547-1,pyli,746931547,,residential,50.8,west,east,2025,1.0-1.5,1.6-2.0,medium,medium,,2021-08-01,survey,medium
+pyl-746931547-2,pyli,746931547,,residential,50.1,west,east,2025,1.6-2.0,1.6-2.0,medium,medium,,2021-08-01,survey,medium
+pyl-746931547-3,pyli,746931547,,residential,51.0,west,east,2025,,1.6-2.0,,medium,,2021-08-01,survey,medium
+pyl-746931548-0,pyli,746931548,,residential,38.7,west,east,2025,,1.6-2.0,,medium,,2025-04-14,survey,medium
+pyl-746931548-1,pyli,746931548,,residential,38.7,west,east,2025,,1.6-2.0,,medium,,2025-04-14,survey,medium
+pyl-746931549-0,pyli,746931549,,tertiary,41.4,south,north,2025,>2.0,,medium,,,2023-10-25,survey,medium
+pyl-746931549-1,pyli,746931549,,tertiary,41.4,south,north,2025,>2.0,,medium,,,2023-10-25,survey,medium
+pyl-746931549-2,pyli,746931549,,tertiary,41.4,south,north,2025,>2.0,,medium,,,2023-10-25,survey,medium
+pyl-819372045-0,pyli,819372045,,tertiary,47.0,west,east,2025,1.6-2.0,1.6-2.0,high,high,,2025-04-14,survey,medium
+pyl-819372066-0,pyli,819372066,Άρτας - Τρικάλων,primary,50.8,north,south,2025,,none,,,,2025-06-21,survey,medium
+pyl-819372066-1,pyli,819372066,Άρτας - Τρικάλων,primary,50.8,north-west,south-east,2025,,none,,,,2025-06-21,survey,medium
+pyl-819372068-0,pyli,819372068,Άρτας - Τρικάλων,primary,27.7,south,north,,,,,,,2025-06-21,unknown,
+pyl-819372073-0,pyli,819372073,,residential,50.5,west,east,,,,,,,2021-06-26,unknown,
+pyl-819372074-0,pyli,819372074,,secondary,42.4,west,east,2025,,none,,,,2025-05-30,survey,medium
+pyl-943960968-0,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.0-1.5,1.6-2.0,high,high,,2026-04-23,survey,medium
+pyl-943960968-1,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,,high,,2026-04-23,survey,medium
+pyl-943960968-2,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,poor_quality,poor_quality,,2026-04-23,survey,medium
+pyl-943960968-3,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,,poor_quality,,2026-04-23,survey,medium
+pyl-943960968-4,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,,1.6-2.0,,poor_quality,,2026-04-23,survey,medium
+pyl-943960968-5,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,poor_quality,poor_quality,,2026-04-23,survey,medium
+pyl-943960968-6,pyli,943960968,Άρτας - Τρικάλων,primary,58.5,south-east,north-west,2025,1.6-2.0,1.6-2.0,poor_quality,poor_quality,,2026-04-23,survey,medium
+pyl-947925792-0,pyli,947925792,Άγιου Βισσαρίωνος,secondary,46.7,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-1,pyli,947925792,Άγιου Βισσαρίωνος,secondary,29.4,south,north,2025,>2.0,>2.0,,medium,,2026-04-23,survey,medium
+pyl-947925792-2,pyli,947925792,Άγιου Βισσαρίωνος,secondary,35.7,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-3,pyli,947925792,Άγιου Βισσαρίωνος,secondary,35.7,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-4,pyli,947925792,Άγιου Βισσαρίωνος,secondary,43.2,south,north,2025,>2.0,1.6-2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-5,pyli,947925792,Άγιου Βισσαρίωνος,secondary,30.2,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-6,pyli,947925792,Άγιου Βισσαρίωνος,secondary,30.2,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-7,pyli,947925792,Άγιου Βισσαρίωνος,secondary,30.5,south,north,2025,>2.0,,medium,,,2026-04-23,survey,medium
+pyl-947925792-8,pyli,947925792,Άγιου Βισσαρίωνος,secondary,56.6,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-9,pyli,947925792,Άγιου Βισσαρίωνος,secondary,21.7,south,north,2025,>2.0,>2.0,,medium,,2026-04-23,survey,medium
+pyl-947925792-10,pyli,947925792,Άγιου Βισσαρίωνος,secondary,34.1,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-11,pyli,947925792,Άγιου Βισσαρίωνος,secondary,34.1,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-12,pyli,947925792,Άγιου Βισσαρίωνος,secondary,36.4,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-13,pyli,947925792,Άγιου Βισσαρίωνος,secondary,36.4,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-14,pyli,947925792,Άγιου Βισσαρίωνος,secondary,8.8,south,north,,,,,,,2026-04-23,unknown,
+pyl-947925792-15,pyli,947925792,Άγιου Βισσαρίωνος,secondary,40.6,south,north,2025,>2.0,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-16,pyli,947925792,Άγιου Βισσαρίωνος,secondary,40.6,south,north,2025,1.0-1.5,>2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-17,pyli,947925792,Άγιου Βισσαρίωνος,secondary,40.6,south,north,2025,1.0-1.5,1.6-2.0,medium,medium,,2026-04-23,survey,medium
+pyl-947925792-18,pyli,947925792,Άγιου Βισσαρίωνος,secondary,5.6,south,north,,,,,,,2026-04-23,unknown,
+pyl-947925792-19,pyli,947925792,Άγιου Βισσαρίωνος,secondary,11.4,south,north,,,,,,,2026-04-23,unknown,
+pyl-957102953-0,pyli,957102953,,residential,42.0,north,south,2025,<1.0,none,medium,,,2025-05-30,survey,medium
+pyl-957102953-1,pyli,957102953,,residential,42.0,north,south,2025,<1.0,none,medium,,,2025-05-30,survey,medium
+pyl-957102957-0,pyli,957102957,,residential,54.8,east,west,2025,<1.0,<1.0,medium,medium,,2021-06-22,survey,medium
+pyl-957102957-1,pyli,957102957,,residential,54.8,east,west,2025,<1.0,<1.0,medium,medium,,2021-06-22,survey,medium
+pyl-957117750-0,pyli,957117750,Άρτας - Τρικάλων,primary,59.4,south-east,north-west,2025,1.6-2.0,1.6-2.0,poor_quality,poor_quality,,2025-06-21,survey,medium
+pyl-957117751-0,pyli,957117751,Άρτας - Τρικάλων,primary,21.1,south-east,north-west,2025,,1.6-2.0,,poor_quality,,2025-06-21,survey,medium
+pyl-958185274-0,pyli,958185274,,residential,44.5,east,west,,,,,,,2021-06-28,unknown,
+pyl-958185274-1,pyli,958185274,,residential,44.5,south-east,north-west,,,,,,,2021-06-28,unknown,
+pyl-958521269-0,pyli,958521269,,tertiary,10.0,west,east,,,,,,,2025-04-13,unknown,
+pyl-976742725-3,pyli,976742725,Μουζακίου - Πύλης,secondary,45.2,north-west,south-east,2025,1.0-1.5,none,medium,,,2026-04-23,survey,medium
+pyl-976742725-4,pyli,976742725,Μουζακίου - Πύλης,secondary,50.5,north-west,south-east,2025,1.0-1.5,none,medium,,,2026-04-23,survey,medium
+pyl-976742725-5,pyli,976742725,Μουζακίου - Πύλης,secondary,50.5,west,east,2025,1.0-1.5,none,medium,,,2026-04-23,survey,medium
+pyl-976742725-6,pyli,976742725,Μουζακίου - Πύλης,secondary,50.3,south-west,north-east,2025,1.0-1.5,none,,,,2026-04-23,survey,medium
+pyl-976742725-7,pyli,976742725,Μουζακίου - Πύλης,secondary,50.3,south-west,north-east,2025,1.0-1.5,none,medium,,,2026-04-23,survey,medium
+pyl-976742725-8,pyli,976742725,Μουζακίου - Πύλης,secondary,56.0,south-west,north-east,2025,1.0-1.5,none,medium,,,2026-04-23,survey,medium
+pyl-976742725-9,pyli,976742725,Μουζακίου - Πύλης,secondary,56.0,south-west,north-east,2025,1.0-1.5,none,medium,,,2026-04-23,survey,medium
+pyl-976742725-10,pyli,976742725,Μουζακίου - Πύλης,secondary,49.0,south-west,north-east,2025,1.0-1.5,none,medium,,,2026-04-23,survey,medium
+pyl-976742725-11,pyli,976742725,Μουζακίου - Πύλης,secondary,49.0,south-west,north-east,2025,1.0-1.5,none,medium,,,2026-04-23,survey,medium
+pyl-1088918975-0,pyli,1088918975,,residential,39.6,east,west,2025,none,none,,,,2022-08-24,survey,medium
+pyl-1088918975-1,pyli,1088918975,,residential,42.5,east,west,2025,none,>2.0,,medium,,2022-08-24,survey,medium
+pyl-1088918975-2,pyli,1088918975,,residential,42.5,east,west,2025,none,>2.0,,medium,,2022-08-24,survey,medium
+pyl-1127970906-0,pyli,1127970906,Άρτας - Τρικάλων,primary,41.9,south-east,north-west,2025,,none,,,,2025-06-21,survey,medium
+pyl-1127970906-1,pyli,1127970906,Άρτας - Τρικάλων,primary,41.9,south,north,2025,,none,,,,2025-06-21,survey,medium
+pyl-1127970906-2,pyli,1127970906,Άρτας - Τρικάλων,primary,41.9,south,north,2025,,none,,,,2025-06-21,survey,medium
+pyl-1127970907-0,pyli,1127970907,Άρτας - Τρικάλων,primary,34.0,north,south,2025,,none,,,,2025-06-21,survey,medium
+pyl-1127970908-0,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,,,2025-06-21,survey,medium
+pyl-1127970908-1,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,,,2025-06-21,survey,medium
+pyl-1127970908-2,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,,,2025-06-21,survey,medium
+pyl-1127970908-3,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,,,2025-06-21,survey,medium
+pyl-1127970908-4,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,,,2025-06-21,survey,medium
+pyl-1127970908-5,pyli,1127970908,Άρτας - Τρικάλων,primary,57.0,north,south,2025,none,none,,,,2025-06-21,survey,medium
+pyl-1162315447-0,pyli,1162315447,Άρτας - Τρικάλων,primary,34.0,south-east,north-west,2025,,none,,,,2025-06-21,survey,medium
+pyl-1162315452-0,pyli,1162315452,Άρτας - Τρικάλων,primary,40.2,north,south,2025,,none,,,,2025-06-21,survey,medium
+pyl-1162315452-1,pyli,1162315452,Άρτας - Τρικάλων,primary,40.2,north,south,2025,,none,,,,2025-06-21,survey,medium
+pyl-1162315452-2,pyli,1162315452,Άρτας - Τρικάλων,primary,40.2,north,south,2025,,none,,,,2025-06-21,survey,medium
+pyl-1202473212-0,pyli,1202473212,,residential,49.6,north,south,2025,,1.0-1.5,,high,,2023-08-27,survey,medium
+pyl-1202473212-1,pyli,1202473212,,residential,37.9,north,south,2025,,1.0-1.5,,high,,2023-08-27,survey,medium
+pyl-1202473212-2,pyli,1202473212,,residential,37.9,north,south,2025,,1.0-1.5,,,,2023-08-27,survey,medium
+pyl-1264419673-0,pyli,1264419673,Άγιου Νικολάου,tertiary,32.4,east,west,2025,1.0-1.5,1.0-1.5,medium,medium,,2025-05-30,survey,medium
+pyl-1264419673-1,pyli,1264419673,Άγιου Νικολάου,tertiary,30.7,east,west,,,,,,,2025-05-30,unknown,
+pyl-1264419673-2,pyli,1264419673,Άγιου Νικολάου,tertiary,30.7,east,west,,,,,,,2025-05-30,unknown,
+pyl-1377219118-0,pyli,1377219118,Άρτας - Τρικάλων,primary,35.4,north,south,2025,,1.0-1.5,,high,,2025-06-21,survey,medium
+pyl-1377219118-1,pyli,1377219118,Άρτας - Τρικάλων,primary,35.4,north,south,2025,,1.0-1.5,,high,,2025-06-21,survey,medium
+pyl-1377219119-0,pyli,1377219119,Άρτας - Τρικάλων,primary,35.9,south,north,2025,,none,,,,2025-06-21,survey,medium
+pyl-1377219119-1,pyli,1377219119,Άρτας - Τρικάλων,primary,35.9,south,north,2025,,none,,,,2025-06-21,survey,medium
+pyl-1377219120-0,pyli,1377219120,Άρτας - Τρικάλων,primary,50.8,north,south,2025,,none,,,,2025-06-21,survey,medium
+pyl-1377219120-1,pyli,1377219120,Άρτας - Τρικάλων,primary,50.8,north,south,2025,,none,,,,2025-06-21,survey,medium
+pyl-1377219123-0,pyli,1377219123,Άρτας - Τρικάλων,primary,6.5,north,south,,,,,,,2025-06-21,unknown,
+pyl-1377219124-0,pyli,1377219124,,tertiary,9.7,east,west,,,,,,,2025-04-13,unknown,
+pyl-1377219125-0,pyli,1377219125,Άρτας - Τρικάλων,primary,57.6,south,north,2025,,1.6-2.0,,high,,2025-06-21,survey,medium
+pyl-1377219125-1,pyli,1377219125,Άρτας - Τρικάλων,primary,57.6,south,north,2025,,1.6-2.0,,high,,2025-06-21,survey,medium
+pyl-1377219125-2,pyli,1377219125,Άρτας - Τρικάλων,primary,57.6,south-east,north-west,2025,,1.6-2.0,,high,,2025-06-21,survey,medium
+pyl-1377219127-0,pyli,1377219127,Άρτας - Τρικάλων,primary,8.0,south,north,,,,,,,2025-06-21,unknown,
+pyl-1390907342-0,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,32.3,south,north,2025,1.6-2.0,>2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907342-1,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,52.7,south,north,2025,1.6-2.0,>2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907342-2,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,52.7,south,north,2025,1.6-2.0,>2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907342-3,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,14.7,south,north,2025,,>2.0,,medium,,2025-06-21,survey,medium
+pyl-1390907342-4,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,21.5,south,north,2025,1.6-2.0,>2.0,,medium,,2025-06-21,survey,medium
+pyl-1390907342-5,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,46.2,south,north,2025,1.6-2.0,>2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907342-6,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,46.2,south,north,2025,1.6-2.0,>2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907342-7,pyli,1390907342,Άγιου Βισσαρίωνος,secondary,10.7,south,north,,,,,,,2025-06-21,unknown,
+pyl-1390907344-0,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,36.4,south,north,2025,>2.0,,medium,,,2025-06-21,survey,medium
+pyl-1390907344-1,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,42.6,south,north,2025,>2.0,1.6-2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907344-2,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,7.8,south,north,,,,,,,2025-06-21,unknown,
+pyl-1390907344-3,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,40.7,south,north,2025,>2.0,1.6-2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907344-4,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,40.7,south,north,2025,>2.0,1.6-2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907344-5,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,40.7,south,north,2025,>2.0,1.6-2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907344-6,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,22.9,south,north,2025,none,1.6-2.0,,medium,,2025-06-21,survey,medium
+pyl-1390907344-7,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,52.6,south,north,2025,1.6-2.0,1.0-1.5,medium,medium,,2025-06-21,survey,medium
+pyl-1390907344-8,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,52.6,south,north,2025,1.6-2.0,1.0-1.5,,medium,,2025-06-21,survey,medium
+pyl-1390907344-9,pyli,1390907344,Παλαιά Εθνική Οδός,secondary,25.4,south,north,2025,1.6-2.0,1.6-2.0,medium,medium,,2025-06-21,survey,medium
+pyl-1390907348-0,pyli,1390907348,Μουζακίου - Πύλης,secondary,41.0,south-west,north-east,2025,1.0-1.5,,medium,,,2025-05-30,survey,medium
+pyl-1390907350-0,pyli,1390907350,,residential,28.8,west,east,,,,,,,2025-05-30,unknown,
+pyl-1390907352-0,pyli,1390907352,Παλαιά Εθνική Οδός,secondary,33.4,south,north,,,,,,,2025-06-21,unknown,
+pyl-1393613428-0,pyli,1393613428,,primary,31.6,east,west,,,,,,,2026-05-09,unknown,
+pyl-1393613430-0,pyli,1393613430,,primary,4.2,north-east,south-west,,,,,,,2025-06-21,unknown,
+pyl-1543966342-0,pyli,1543966342,,steps,50.6,east,west,,,,,,,2026-07-24,unknown,
+pyl-1543966343-0,pyli,1543966343,,steps,50.8,east,west,,,,,,,2026-07-24,unknown,
