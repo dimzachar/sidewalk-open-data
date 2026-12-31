@@ -11,7 +11,7 @@ question = lambda name: '\n\n'.join(json.loads((ROOT / f'_site/{name}-question.j
 
 def fold(visit, town, locale, share=True):
     page = visit(390, 844, town=town, locale=locale); page.add_init_script('navigator.share = async x => { self.shared = x.text; };' if share else 'delete Navigator.prototype.share;')
-    page.reload(); ready(page); page.click('#sum > summary'); page.locator('#sum-ask textarea').wait_for(); return page
+    page.reload(); ready(page); page.click('#sum > summary'); page.locator('#sum-ask > textarea').wait_for(); return page
 
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
 @pytest.mark.parametrize('town, part', [('rafina', ''), ('athens', '2'), ('volos', '')])
