@@ -1,7 +1,8 @@
 """"Where the sidewalk ends": worked out again here, from the data, and compared with the page."""
 from collections import defaultdict
-import json, math, re
+import math, re
 from pathlib import Path
+import again
 import pytest
 from shapely.geometry import LineString
 import town_files
@@ -10,7 +11,7 @@ from test_map import ready
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
-load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / 'data' / n)
 REBUILT = town_files.rebuilt(ROOT / 'data')      # after the recording, so no list of problems counts them (test_rebuilt.py)
 
 def side(p, s):

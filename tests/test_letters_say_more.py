@@ -3,6 +3,7 @@ letter about a street, and only for the streets that the letter names anyway."""
 import json, re
 from collections import Counter, defaultdict
 from pathlib import Path
+import again
 import pytest
 from conftest import plain
 from shapely.geometry import LineString, Point
@@ -15,7 +16,7 @@ ROOT = Path(__file__).parent.parent
 SITE, TEXT, SIDES = ROOT / '_site', town_files.texts(ROOT / 'data', ROOT / 'site'), ('left', 'right')
 KINDS = ('school', 'hospital', 'stop')
 read = lambda kind, town: json.loads((SITE / f'{kind}/{town}.json').read_text(encoding='utf8'))
-rows = lambda town: json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']
+rows = lambda town: again.read(ROOT / f'data/{town}.geojson')['features']
 metres = Transformer.from_crs(4326, 2100, always_xy=True).transform
 PATHS, STATES = ('none', 'part', 'whole'), ('poor', 'worn', 'fair', 'good_obstacles')
 

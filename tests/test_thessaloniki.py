@@ -1,6 +1,7 @@
 """Thessaloniki: widths measured on the municipality's base map, which is neither a survey of widths nor dated."""
+import again
 from conftest import choose, views, details, find
-import csv, json, sys
+import csv, sys
 import town_files
 from pathlib import Path
 import pytest
@@ -12,7 +13,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import build_thessaloniki as build
 from test_map import colours, english, ready
 
-load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / 'data' / n)
 FEATURES = load('thessaloniki.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
 TOWN = town_files.towns(ROOT / 'data')['thessaloniki']

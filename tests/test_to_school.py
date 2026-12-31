@@ -1,6 +1,7 @@
 """A walk from a street to a nearby school: the two routes the map compares, with a school as the end. What the visitor types stays in the browser."""
 import json, re
 from pathlib import Path
+import again
 import pytest
 from shapely.geometry import LineString, Point
 import build_to_school as B, near_ramps, town_files
@@ -26,7 +27,7 @@ def choose(page, n=1):
 
 def test_every_school_offered_is_within_reach_of_a_street():
     for town, t in TOWNS.items():
-        rows = json.loads((ROOT / f"data/{t.get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']
+        rows = again.read(ROOT / f"data/{t.get('file', 'segments')}.geojson")['features']
         near = near_ramps.STRtree(lines := [near_ramps.metres(LineString(x['geometry']['coordinates'])) for x in rows if 'file' in t or x['properties']['settlement'] == town])
         for name, lon, lat, *was in schools(town):
             for at in ((lon, lat), *(was[0] if was else [])): p = near_ramps.metres(Point(at)); assert p.distance(lines[near.nearest(p)]) < B.REACH, (town, name)

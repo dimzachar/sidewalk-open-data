@@ -1,6 +1,6 @@
 """"Where a wheelchair or pram fits": worked out again here, from the data, and compared with the page."""
-import town_files
-import json, re
+import again, town_files
+import re
 from pathlib import Path
 import pytest
 from conftest import choose, painted, tap
@@ -12,7 +12,7 @@ BOX = '#feature-map-who-fits'
 PRESSED = "[...document.querySelectorAll('.views [aria-pressed=true]')].map(e => e.id)"
 REBUILT = town_files.rebuilt(ROOT / 'data')
 NEEDS = {'wheelchair': .9, 'passing': 1.5, 'together': 2}
-rows = lambda town: [f['properties'] for f in town_files.inside(ROOT / 'data', json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'])]
+rows = lambda town: [f['properties'] for f in town_files.inside(ROOT / 'data', again.read(ROOT / f'data/{town}.geojson')['features'])]
 
 def side(p, d, need):
     """'fits', 'narrow' or None when the source leaves it open."""

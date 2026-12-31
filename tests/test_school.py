@@ -2,6 +2,7 @@
 import html, json, re
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
+import again
 import pytest
 from PIL import Image
 from pyproj import Transformer
@@ -35,7 +36,7 @@ def test_the_page_never_says_more_than_the_towns_own_columns():
     """Counted again from the dataset with other code. A divided road is left out here, because it counts half on each carriageway, and so is a street rebuilt after the recording."""
     rebuilt = town_files.rebuilt(ROOT / 'data')
     for town in ('rafina', 'acharnes', 'chalkida'):
-        rows = json.loads((ROOT / f"data/{FILES[town]['map']['file']}.geojson").read_text(encoding='utf8'))['features']; lines = [(x['properties'], LineString([metres(*c) for c in x['geometry']['coordinates']])) for x in rows]
+        rows = again.read(ROOT / f"data/{FILES[town]['map']['file']}.geojson")['features']; lines = [(x['properties'], LineString([metres(*c) for c in x['geometry']['coordinates']])) for x in rows]
         places = {tuple(round(v, 5) for v in reversed(p['xy'])): p for p in json.loads((ROOT / f"data/places/{FILES[town]['map']['file']}.json").read_text(encoding='utf8'))['places'] if p['kind'] == 'school'}
         bad = lambda c: c == 'none' or c and c[0] not in '>≥' and float(re.findall(r'[\d.]+', c)[-1]) <= 1.5
         for x in KNOWN[town]['places']:

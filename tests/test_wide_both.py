@@ -1,14 +1,15 @@
 """"Wide sidewalk on both sides": worked out again here, from the data, and compared with the page."""
 from collections import defaultdict
-import json, re
+import re
 from pathlib import Path
+import again
 import pytest
 import town_files
 from conftest import street_of
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
-rows = lambda town: [{**f['properties'], 'ends': [tuple(round(v, 5) for v in f['geometry']['coordinates'][i]) for i in (0, -1)]} for f in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']]
+rows = lambda town: [{**f['properties'], 'ends': [tuple(round(v, 5) for v in f['geometry']['coordinates'][i]) for i in (0, -1)]} for f in again.read(ROOT / f'data/{town}.geojson')['features']]
 km = lambda some: f"{sum(p['length_m'] for p in some) / 1000:.1f}"
 
 def side(p, d):

@@ -2,13 +2,14 @@
 import json, math
 from collections import Counter
 from pathlib import Path
+import again
 import pytest
 import near_ramps
 from conftest import choose
 from test_map import english, ready
 
 ROOT = Path(__file__).parent.parent
-load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / 'data' / n)
 PLACES, ACCESS, STREETS = load('places/athens.json'), load('athens-access.geojson')['features'], load('athens.geojson')['features']
 FOUND = near_ramps.find(PLACES, STREETS, ACCESS)
 LISTED, STOPS = ([o for o in FOUND['places'] if o['kind'] == k] for k in ('school', 'bus_stop'))

@@ -1,6 +1,7 @@
 """Finding a school or a health service by typing its name in the search box."""
 import json, re
 from pathlib import Path
+import again
 import pytest
 import build_health, town_files
 from conftest import find
@@ -15,7 +16,7 @@ places = lambda page: page.evaluate("[...document.querySelectorAll('#town-list l
 def typed(page, text): look(page, text); return places(page)
 
 def test_every_place_is_in_the_source_and_beside_a_street_of_its_town():
-    streets = {f['properties']['id']: f['properties'] for file in {t.get('file', 'segments') for t in TOWNS.values()} for f in json.loads((ROOT / f'data/{file}.geojson').read_text(encoding='utf8'))['features']}
+    streets = {f['properties']['id']: f['properties'] for file in {t.get('file', 'segments') for t in TOWNS.values()} for f in again.read(ROOT / f'data/{file}.geojson')['features']}
     source = [p for f in (ROOT / 'data/places').glob('*.json') for p in json.loads(f.read_text(encoding='utf8'))['places']] + json.loads((ROOT / 'data/places.json').read_text(encoding='utf8'))
     names = {(p['kind'], p['name']) for p in source}; doctors = {p['name'] for p in source if p.get('osm') in build_health.PRACTICES}
     assert len(DATA['named']) > 800
@@ -94,7 +95,7 @@ def test_choosing_a_place_marks_it_and_opens_the_nearest_street(visit, size):
     row = next(p for p in DATA['named'] if 'Ευαγγελισμός' in p[0])
     assert 'Ευαγγελισμός' in page.inner_text('#near-note') and 'Ευαγγελισμός' in page.inner_text('.at-place') and page.locator('.you').count() == 1
     assert page.get_attribute('#town', 'data-town') == 'athens' and page.input_value('#part') == DATA['places'][row[2]][1]
-    street = next(f['properties']['street_name'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'] if f['properties']['id'] == row[5])
+    street = next(f['properties']['street_name'] for f in again.read(ROOT / 'data/athens.geojson')['features'] if f['properties']['id'] == row[5])
     assert page.inner_text('#card h3') == street and '#athens-' in page.url
     page.click('#lang'); page.wait_for_function("document.documentElement.lang === 'en'"); assert 'Evangelismos' in page.inner_text('#near-note') and 'Evangelismos' in page.inner_text('.at-place') and page.locator('#near-note').count() == 1
     find(page, 'Ερμού'); assert page.locator('.you').count() == 0 and page.locator('#near-note').count() == 0      # it does not stay beside another street

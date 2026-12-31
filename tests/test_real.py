@@ -1,6 +1,7 @@
 """One line in the same words everywhere says whether a width is real, and when somebody recorded it, or only planned: on the card of a street and beside the colours of the map."""
-import json, re
+import re
 from pathlib import Path
+import again
 import pytest
 import town_files
 from conftest import choose, tap
@@ -20,7 +21,7 @@ def test_the_year_is_that_of_the_data():
     """The newest date that a town's streets have is in its text, and "by" stands before one that is only the date of the plan."""
     for n in REAL:
         if f'when.{n}' not in TEXT: continue
-        rows = json.loads((ROOT / f"data/{TOWNS[n].get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']
+        rows = again.read(ROOT / f"data/{TOWNS[n].get('file', 'segments')}.geojson")['features']
         years = {f['properties'][k][:4] for f in rows for k in ('survey_date', 'survey_road_date') if f['properties'].get(k)}
         said = set(re.findall('20[0-9]{2}', TEXT[f'when.{n}']['en']))
         assert years <= said and (years or TOWNS[n]['surveyed'] == 'undated' and TEXT[f'when.{n}']['en'].startswith('by ')), n

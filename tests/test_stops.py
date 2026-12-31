@@ -1,6 +1,7 @@
 """The page of the bus stops with narrow or missing sidewalks: what counts, and that every stop on it follows from the town's own file."""
-import json, re
+import re
 from pathlib import Path
+import again
 import pytest
 from conftest import greek_name
 import build_stops as B, town_files
@@ -51,7 +52,7 @@ def test_every_listed_stop_follows_from_the_towns_own_columns():
     """Read again from the dataset, not through the open dataset. A divided road has its two sides on two rows, so the row of the stop needs one of them."""
     assert sum(len(t['listed']) for t in TOWNS.values()) > 50
     for n, t in TOWNS.items():
-        rows = {f['properties']['id']: f['properties'] for f in json.loads((ROOT / f"data/{FILES[n]['map'].get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']}
+        rows = {f['properties']['id']: f['properties'] for f in again.read(ROOT / f"data/{FILES[n]['map'].get('file', 'segments')}.geojson")['features']}
         def bad(p, side):
             c, high = p.get(f'survey_sidewalk_{side}_class_m'), p.get(f'survey_sidewalk_{side}_max_m')
             if p.get(f'existing_sidewalk_{side}_max_m') is not None: c, high = None, p[f'existing_sidewalk_{side}_max_m']

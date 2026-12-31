@@ -1,6 +1,7 @@
 """The sidewalk figures around a neighbourhood that was looked up: each worked out again from the dataset, with the area that is counted."""
 import json, re
 from pathlib import Path
+import again
 import pytest
 from pyproj import Transformer
 from shapely import transform
@@ -20,7 +21,7 @@ address = lambda a: f"{a['town']}{'-' + a['part'] if a['part'] else ''}/area/{a[
 
 def around(a, limit):
     """Kilometres of street, each side by half: all, read, narrow or missing, and missing, within the circle. All districts of the town are looked at."""
-    lines = {f['properties']['id']: f['geometry']['coordinates'] for f in json.loads((ROOT / f"data/{TOWNS[a['town']]['file']}.geojson").read_text(encoding='utf8'))['features']}
+    lines = {f['properties']['id']: f['geometry']['coordinates'] for f in again.read(ROOT / f"data/{TOWNS[a['town']]['file']}.geojson")['features']}
     ring = flat(Point(a['at'][1], a['at'][0])).buffer(400, 64); out = [0, 0, 0, 0]
     for p in streets(a['town']):
         line = flat(LineString(lines[p['id']])); part = p['length_m'] * line.intersection(ring).length / line.length / 2000 if line.length else 0
@@ -48,7 +49,7 @@ def test_the_figures_are_those_of_the_streets_in_the_circle(visit, name, town, l
 def test_the_districts_that_the_circle_reaches_are_counted_too():
     a = area('Παγκράτι', 'athens'); row = next(r for r in json.loads((ROOT / '_site/neighbourhoods.json').read_text(encoding='utf8'))['named'] if r[0] == 'Παγκράτι')
     ring = flat(Point(a['at'][1], a['at'][0])).buffer(build_neighbourhoods.AROUND)
-    near = {f['properties']['district'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'] if flat(LineString(f['geometry']['coordinates'])).intersects(ring)}
+    near = {f['properties']['district'] for f in again.read(ROOT / 'data/athens.geojson')['features'] if flat(LineString(f['geometry']['coordinates'])).intersects(ring)}
     assert set(row[6]) == near and len(near) > 1
     assert f'RADIUS = {build_neighbourhoods.AROUND}' in (ROOT / 'site/features/around-here.js').read_text(encoding='utf8')
 

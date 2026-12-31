@@ -2,6 +2,7 @@
 import json, re
 from collections import Counter, defaultdict
 from pathlib import Path
+import again
 import pytest
 from pyproj import Transformer
 from shapely import make_valid
@@ -16,7 +17,7 @@ ROOT = Path(__file__).parent.parent
 TEXT, KINDS = town_files.texts(ROOT / 'data', ROOT / 'site'), ('school', 'hospital', 'stop')
 LONGEST = 430      # words, as for the letter about a street (test_ask_town.py)
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
-load = lambda n: json.loads((ROOT / f'data/{n}.geojson').read_text(encoding='utf8'))['features']
+load = lambda n: again.read(ROOT / f'data/{n}.geojson')['features']
 STREETS, RECORDS = ({t: load(t + end) for t in ('athens', 'chania')} for end in ('', '-access'))
 read = lambda kind, town: json.loads((ROOT / f'_site/{kind}/{town}.json').read_text(encoding='utf8'))
 T = lambda key, lang='el', **v: put(TEXT[key][lang], lang, v)

@@ -1,6 +1,7 @@
 """Walking routes in a town whose source covers only some streets: other streets of OpenStreetMap lead from one measured street to the next, and count as unknown."""
-import json, re
+import re
 from pathlib import Path
+import again
 import pytest
 from shapely.geometry import LineString, Point
 import build_walk, town_files
@@ -10,7 +11,7 @@ from test_map import ready
 ROOT = Path(__file__).parent.parent
 TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', ROOT / 'site')
 LINKED = [n for n, t in TOWNS.items() if 'links' in t]
-rows = lambda name: json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']
+rows = lambda name: again.read(ROOT / f'data/{name}.geojson')['features']
 line = lambda f: LineString([build_walk.to_metres(*c) for c in f['geometry']['coordinates']])
 
 def test_there_are_such_towns(): assert {'lamia', 'orestiada', 'serres'} <= set(LINKED)

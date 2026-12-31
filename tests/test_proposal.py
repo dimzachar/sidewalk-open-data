@@ -1,6 +1,7 @@
 """The proposal that the council of a district of Athens can adopt: the streets and metres of the district's own report, what the law gives that council, and the same text to copy and on paper."""
 import json, re
 from pathlib import Path
+import again
 import pytest
 import town_files
 from address import SITE as ADDRESS
@@ -12,7 +13,7 @@ from test_report import flat, report, section, streets
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 PARTS = town_files.files(ROOT / 'data')['athens']['map']['parts']
-ROWS = [f['properties'] for f in town_files.inside(ROOT / 'data', json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'])]
+ROWS = [f['properties'] for f in town_files.inside(ROOT / 'data', again.read(ROOT / 'data/athens.geojson')['features'])]
 SIDES = ('left', 'right')
 read = lambda part: json.loads((ROOT / f'_site/athens-{part}-question.json').read_text(encoding='utf8'))
 line = re.compile(r'^\d\. (.*?): (.*)$', re.M)

@@ -1,5 +1,5 @@
 """Walking routes in the towns whose sidewalks are known today: crossings and ramps, sides of a street, and what is said about gaps."""
-import heapq, json, math, re
+import again, heapq, json, math, re
 from collections import defaultdict
 from pathlib import Path
 import pytest
@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 WITH = [n for n, t in TOWNS.items() if 'routes' in t['tools'] and 'file' in t]
-rows = lambda name: json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']
+rows = lambda name: again.read(ROOT / f'data/{name}.geojson')['features']
 walk = lambda name: json.loads((ROOT / f'_site/{name}-walk.json').read_text(encoding='utf8'))
 # a small town in metres: four streets that meet, and a longer way round to the east. Streets are drawn away from the middle.
 SMALL = """({ramps, kinds, from, to, ...o}) => {

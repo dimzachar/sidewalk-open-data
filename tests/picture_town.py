@@ -2,7 +2,7 @@
 import csv, json, re
 from collections import Counter
 from pathlib import Path
-import town_files
+import again, town_files
 from conftest import choose
 from test_map import colours, english, ready
 
@@ -12,7 +12,7 @@ WALKS, ROADS = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
 class Town:
     def __init__(self, name):
         self.name = name; self.file = json.loads((ROOT / f'data/towns/{name}.json').read_text(encoding='utf8'))
-        self.features = json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']; self.rows = [f['properties'] for f in self.features]
+        self.features = again.read(ROOT / f'data/{name}.geojson')['features']; self.rows = [f['properties'] for f in self.features]
 
     def metres(self, columns, street=None, rows=None):
         m = Counter()
