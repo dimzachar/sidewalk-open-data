@@ -30,7 +30,7 @@ const Pick = (() => {
     const all = Find.names({ get, plain, sound, words }), { load, ready } = all; let sights = marks ? undefined : null, coming;
     const more = () => (coming ||= Promise.all([get('landmarks.json'), bring('/landmarks.js')]).catch(() => null)); // once, although every letter typed meanwhile asks for it
     return Object.assign(all, {
-      titles: a => Object.values(towns[a].name), sights: () => sights, ready: () => ready() && sights !== undefined,
+      titles: (a, wide) => (wide ? towns[a].in : Object.values(towns[a].name)), sights: () => sights, ready: () => ready() && sights !== undefined,
       async load() { const [x] = await Promise.all([sights === undefined && more(), load()]); if (sights === undefined) sights = x && Landmarks.names(x[0], all, { plain, words }); },
     });
   }
@@ -84,7 +84,7 @@ const Pick = (() => {
       const lost = typed.length > 2 ? names.lost(typed, !known.length).slice(0, 1) : []; // a town that is not on the map comes first, because streets are named after it
       found = [...lost.map(o => ({ missing: o })), ...known].slice(0, SHOWN);
       fill();
-      const town = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
+      const town = Object.keys(towns).some(a => [typed, Towns.beforeRegion(typed, towns[a].in)].some(t => t && Towns.matches(t, titles(a)))); // also Χαλκίδα Εύβοιας
       tell(found.length ? '' : W(town ? 'only_town' : names.lacking() ? 'not_loaded' : 'none'));
       if (names.lacking()) names.load().then(() => { if (turn === asked && !names.lacking() && active < 1 && document.activeElement === input) offer(); }, () => {}); // asks again for the names that did not come
       mark(found.length ? 0 : -1);

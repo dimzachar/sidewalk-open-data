@@ -1,9 +1,12 @@
 """Addresses the way people write them: a town with its region behind it, a street with its neighbourhood, and short words such as "Ave" and "Θεσ/νίκη"."""
 import json
 from pathlib import Path
+import pytest
 import ask_places as A, regions, town_files
 from test_find import look
-from test_map import ready
+from test_map import TEXT, ready
+from test_reach import BOX, opened
+from test_route_places import panel, taken, type_in
 
 ROOT = Path(__file__).parent.parent
 TOWNS = json.loads((ROOT / '_site/all-towns.json').read_text(encoding='utf8'))['towns']
@@ -45,3 +48,19 @@ def test_the_page_and_the_build_read_short_words_alike(visit):
 
 def test_older_iphones_can_read_the_scripts():
     for f in ('find.js', 'towns.js'): assert '(?<=' not in (text := (ROOT / 'site' / f).read_text(encoding='utf8')) and '(?<!' not in text.replace('No (?<!,', ''), f      # Safari before 16.4 stops at the whole file
+
+ADDRESSES = {'Κορίνθου Πάτρα Αχαΐας': ('Κορίνθου', 'patras'), 'Αβάντων Χαλκίδα Εύβοιας': ('Αβάντων', 'chalkida'), 'Φωκίωνος Νέγρη Κυψέλη': ('Φωκίωνος Νέγρη', 'athens'), 'Ermou Monastiraki': ('Ερμού', 'athens'), 'Alexandras Ave Athens': ('Αλεξάνδρας', 'athens'), 'Αριστοτέλους Θεσ/νίκη': ('Αριστοτέλους', 'thessaloniki')}
+
+@pytest.mark.parametrize('path, box', [('homes', '#home-a'), ('duel', '#street'), ('compare', None)])
+def test_the_boxes_of_the_other_pages_understand_the_same(visit, path, box):
+    page = visit(town=''); page.goto(page.site + path)
+    if not box: page.locator('main:visible details > summary').first.wait_for(); page.evaluate("document.querySelectorAll('main:not([hidden]) details').forEach(d => d.open = true)"); box = 'main:visible input[id^=mine-] >> nth=0'
+    field = page.locator(box); field.wait_for(); at = field.get_attribute('id'); first = page.locator(f'[id="{at}-list"] li').first
+    for typed, (street, town) in ADDRESSES.items():
+        field.fill(''); field.fill(typed); first.wait_for(); assert (first.get_attribute('data-name'), first.get_attribute('data-town')) == (street, town), typed
+    field.fill('Χαλκίδα Εύβοιας'); page.wait_for_function('([i, t]) => document.getElementById(i).closest(".box").parentElement.querySelector(".msg").textContent === t', arg=[at, TEXT['homes.only_town']['en']]); assert not page.problems
+
+def test_a_route_and_the_10_minutes_start_at_the_street_with_its_neighbourhood(visit):
+    page = panel(visit, 'athens-1')
+    for typed, street in (('Ερμού Μοναστηράκι', 'Ερμού'), ('Alexandras Ave', 'Αλεξάνδρας'), ('Ιπποκράτους Εξάρχεια', 'Ιπποκράτους')): type_in(page, 'from', typed); taken(page, 'from', street)
+    page = visit(town='chalkida'); opened(page); page.locator('#reach-from').wait_for(); page.fill('#reach-from', 'Αβάντων Χαλκίδα Εύβοιας'); page.press('#reach-from', 'Enter'); page.locator(f'{BOX} .k[data-reach=sure]').wait_for(); assert not page.problems
