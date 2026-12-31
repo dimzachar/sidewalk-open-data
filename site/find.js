@@ -135,15 +135,15 @@ const Find = (() => {
       }
       // Only a street with a word that starts as a typed one can fit. There are far fewer different words than streets, so those are looked through first
       /** What stands behind the name of a street and is neither its own nor its town's: a region of the town, or a neighbourhood in it, as in "Φωκίωνος Νέγρη Κυψέλη".
-          Gives, for the words in others, the parts of the town where that neighbourhood is, or null when the town has nothing of that name. The last word typed may not be whole yet.
-          A region with the name of a town, as Θεσσαλονίκη, is that town here: "Εγνατίας Θεσσαλονίκη" means none in Καλαμαριά. */
+          Gives, for the words in others, in: the parts of the town where that neighbourhood is, or null when the town has nothing of that name. The last word typed may not be whole yet.
+          A region with the name of a town, as Θεσσαλονίκη, is that town here: "Εγνατίας Θεσσαλονίκη" means none in Καλαμαριά. Not when the town is typed too, as in "Πασσαλίδη Καλαμαριά Θεσσαλονίκη": named says so. */
       const towned = new Set(places.flatMap(p => titles(p[0])).map(t => hear(plain(t)))), beyond = {}, behind = (town, way, others, end) => {
         const known = beyond[way + others.join(' ')] ||= new Map();
         if (known.has(town)) return known.get(town);
-        const own = [...of(town, way, 1), ...titles(town, 1).filter(t => !towned.has(hear(plain(t)))).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => (way === 'plain' ? w : hear(w)))], left = others.filter(w => !own.includes(w)), at = way === 'plain' ? 0 : 1;
+        const its = of(town, way, 1), named = others.some(w => its.includes(w)), own = [...its, ...titles(town, 1).filter(t => named || !towned.has(hear(plain(t)))).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => (way === 'plain' ? w : hear(w)))], left = others.filter(w => !own.includes(w)), at = way === 'plain' ? 0 : 1;
         const is = (w, n) => w === n[at] || (w === end && w.length > 2 && n[at].startsWith(w));
         const there = left.length ? areas.filter(o => o.town === town && o.names.some(name => left.every(w => name.some(n => is(w, n))) && name.every(n => others.some(w => is(w, n))))) : [];
-        const parts = left.length && !there.length ? null : there.flatMap(o => [o.part, ...(o.near || [])]);
+        const parts = left.length && !there.length ? null : { named: named && !left.length, in: there.flatMap(o => [o.part, ...(o.near || [])]) };
         return known.set(town, parts), parts;
       };
       const some = new Set(), kept = [];
@@ -169,7 +169,7 @@ const Find = (() => {
             if (!loose && !said && !ends(1)) continue;
             exact ||= full && literal;
             // People often leave out a first name. So whole words are enough in the town that is open, and elsewhere when the last word of the name is one of them
-            best = Math.max(best, (full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && last ? 3 : edge ? 2 : 1) - (said || parts?.includes(part) ? 0 : 0.1)); // "Πάροδος Ηρακλείου" is first of all a street with that name
+            best = Math.max(best, (full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && last ? 3 : edge ? 2 : 1) - (said || parts?.named ? 0 : parts?.in.includes(part) ? 0.02 : 0.1)); // the town that was typed before a neighbourhood of that name in another. "Πάροδος Ηρακλείου" is first of all a street with that name
           }
           if (best) out.push({ street: s.name, also: s.also, town, part, long, sure: best > 2, full: exact || best > 3, ...(loose && { loose }), size: exact && !s.also ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
         }
