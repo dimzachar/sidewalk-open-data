@@ -177,7 +177,7 @@ def quoted(rows, lang):
 def test_no_letter_takes_what_the_map_places_for_all_that_the_draft_has():
     """The table has 63 sides of Αλεξάνδρας and the letter about it in the 7th district said that the draft has 23: the others lie in the 1st, or have no clear place."""
     assert (sum(r['street'] == 'Αλεξάνδρας Λεωφ.' for r in TABLE.values()), len(on_street('7', 'Αλεξάνδρας'))) == (63, 23)
-    assert 'mapped here' in LETTER['ask-town.check']['en'] and 'ο χάρτης τοποθετεί εδώ' in LETTER['ask-town.check']['el']
+    assert 'mapped here' in LETTER['ask-town.check']['en'] and 'πεζοδρομίων στον χάρτη' in LETTER['ask-town.check']['el']
 
 @pytest.mark.parametrize('part, name', [('3', 'Αλόπης'), ('3', 'Πειραιώς'), ('1', 'Ιπποκράτους'), ('2', 'Βουλιαγμένης'), ('7', 'Αλεξάνδρας')])
 def test_the_letter_about_a_checked_street_quotes_its_own_check(visit, part, name):
