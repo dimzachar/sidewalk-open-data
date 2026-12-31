@@ -7,7 +7,8 @@ const Towns = (() => {
   // "Θεσ/νίκη" and "Κων/νου" are written so in names of streets too, and "Kon/nou" is how the page writes that in English. The same in scripts/ask_places.py and worker/places.ts. No (?<!, which older iPhones cannot read
   const SHORT = [[/(^|[^α-ω])θεσσ?[/.\s]+νικη/g, '$1θεσσαλονικη'], [/(^|[^a-z])thess?[/.\s]+niki/g, '$1thessaloniki'], [/(^|[^α-ω])αλεξ[/.\s]+πολη/g, '$1αλεξανδρουπολη'], [/(^|[^α-ω])κων[/.\s]+νου(?![α-ω])/g, '$1κωνσταντινου'], [/(^|[^α-ω])κων[/.\s]+πολ(?=[εη])/g, '$1κωνσταντινουπολ'],
     [/(^|[^a-z])kon[/.\s]+nou(?![a-z])/g, '$1konstantinou'], [/(^|[^a-z])kon[/.\s]+pol(?=[ei])/g, '$1konstantinoupol'], [/(^|[^α-ω])κων\/(ν?ο?|πο?λ?)$/, '$1κωνσταντιν'], [/(^|[^a-z])kon\/(n?o?|po?l?)$/, '$1konstantin']]; // the last two while it is being typed
-  const plain = s => SHORT.reduce((so, [from, to]) => so.replace(from, to), s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ'));
+  const ANY = /(θεσσ?|thess?|αλεξ|κων|kon)[/.\s]/; // no text without one of these has any of SHORT, and hardly any has: looking for all nine in every name made each letter typed slower
+  const plain = s => { const so = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ'); return ANY.test(so) ? SHORT.reduce((own, [from, to]) => own.replace(from, to), so) : so; };
   /** How a name sounds, so that Χανιά, Chania and Hania are one name, and so are Αιγάλεω, Aigaleo and Egaleo. */
   const sound = s => plain(s).replace(/θ/g, 'th').replace(/χ/g, 'h').replace(/ψ/g, 'ps').replace(/[α-ω]/g, c => LATIN[GREEK.indexOf(c)]).replace(/ch/g, 'h').replace(/c/g, 'k').replace(/ph/g, 'f').replace(/ks/g, 'x').replace(/o[uy]/g, 'u')
     .replace(/([ae])[uy]/g, '$1v').replace(/ai/g, 'e').replace(/[eo]i/g, 'i').replace(/y/g, 'i').replace(/nt/g, 'd').replace(/mp/g, 'b').replace(/n(?=[gxh])/g, 'g').replace(/gk/g, 'g').replace(/w/g, 'o').replace(/v/g, 'f').replace(/([a-z])\1+/g, '$1');
@@ -22,12 +23,15 @@ const Towns = (() => {
     const starts = (q, n) => q.every(w => n.some(o => o.startsWith(w) || (w.length > 4 && o === w.replace(/n$/, '')))); // Iraklion is also Iraklio
     return names.some(n => { const [letters, sounds] = split(n); return starts(asking[0], letters) || starts(asking[1], sounds) || starts(asking[2], sounds); });
   }
+  let whose, heard; // the text that beforeRegion() was last asked about, and its words with their sounds: it is asked for one town after the other
   const within = new Map(); // {the names of a town's regions: their words as they sound, also in "of Crete"}
   /** What is typed without the regions of a town that stand behind its name, or '' when there is none or nothing else. inside: their names, "in" in all-towns.json. It needs find.js. */
   function beforeRegion(typed, inside) {
-    const of = within.get(inside) || new Set(inside.flatMap(n => Find.belongs(plain(n))).map(sound)), all = words(typed), own = all.filter((w, i) => !i || !of.has(sound(w)));
+    const of = within.get(inside) || new Set(inside.flatMap(n => Find.belongs(plain(n))).map(sound));
     within.set(inside, of);
-    return own.length < all.length ? own.join(' ') : '';
+    if (typed !== whose) whose = typed, heard = words(typed).map(w => [w, sound(w)]);
+    const own = heard.filter(([, s], i) => !i || !of.has(s));
+    return own.length < heard.length ? own.map(([w]) => w).join(' ') : '';
   }
   /** Marks closer than this many pixels become one, at the place of the first, so that every mark can be pressed. */
   function groups(points, reach) {

@@ -194,6 +194,15 @@ def test_a_letter_typed_does_not_go_through_every_street(visit, typed):
         box.value = typed; box.dispatchEvent(new Event('input')); String.prototype.startsWith = own; return n; }""", typed)
     assert page.locator('#town-list li').count() and n <= COMPARED
 
+@pytest.mark.parametrize('typed', ['ermou str. athens', 'Φωκίωνος Νέγρη Κυψέλη'])
+def test_a_letter_typed_does_not_read_every_name_again(visit, typed):
+    """Counts the replacements in texts, which reading a name takes: about 20 for each. The names of the towns are read once and not with every letter."""
+    page = ready(visit()); page.fill('#town', typed[:-1]); page.locator('#town-list li[data-street]').first.wait_for()
+    n = page.evaluate("""typed => { const own = String.prototype.replace, box = document.getElementById('town'); let n = 0;
+        String.prototype.replace = function (...a) { n++; return own.apply(this, a); };
+        box.value = typed; box.dispatchEvent(new Event('input')); String.prototype.replace = own; return n; }""", typed)
+    assert page.locator('#town-list li[data-street]').count() and n <= 10_000
+
 def test_every_town_brings_its_texts(visit):
     page = ready(visit())
     for town in TOWNS:

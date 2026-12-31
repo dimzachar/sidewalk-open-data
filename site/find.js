@@ -64,6 +64,7 @@ const Find = (() => {
     let index, having, loading, places, absent = {}, reasons = {}, others, exact, official, sizes = {}, gone = {}, spots = [], areas = [];
     const BESIDE = ['missing-towns.json', 'named-places.json', 'neighbourhoods.json'], came = new Set(); // files that the search does without when they do not come, and those that are here
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w)), kinds = new Set([...KIND, ...KIND.map(sound)]);
+    const told = new Map(), titled = t => told.get(t) ?? (told.set(t, words(plain(t))), told.get(t)); // the words of a town's name, which every letter typed is compared with
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return inGreek(own.length ? own : all); };
     /** Which of the words that read() gives are cut short by a full stop, as in "Ελ. Βενιζέλου". A visitor may leave the full stop out, so with loose a short word counts too when another follows. */
     const cuts = (s, loose) => {
@@ -120,9 +121,9 @@ const Find = (() => {
       const short = cuts(typed, true), towny = {};
       // "Λ. Αλεξάνδρας" is an avenue, and "Λ. Κατσώνη" is Λάμπρος: the names are looked for with the letter and without it
       if (ways[0][1].length > 1 && /^(λ|l)$/.test(ways[0][1][0])) ways.push(...ways.slice(0, 2).map(([way, q]) => [way, q.slice(1), 1]));
-      const of = (town, way, more) => (towns[town + way + (more || '')] ||= titles(town).flatMap(t => words(plain(t)).flatMap(w => (more ? belongs(w) : w))).map(w => (way === 'plain' ? w : hear(w))));
+      const of = (town, way, more) => (towns[town + way + (more || '')] ||= titles(town).flatMap(t => titled(t).flatMap(w => (more ? belongs(w) : w))).map(w => (way === 'plain' ? w : hear(w))));
       /** Whether a typed word is the name of a town, so that the Πάτρα of "Παπαναστασίου Πάτρα" is not the Π. of another street. */
-      const place = (w, way) => (towny[way + w] ??= [...places.flatMap(p => of(p[0], way)), ...(gone[way] ||= Object.values(absent).flat().flatMap(t => words(plain(t))).map(o => (way === 'plain' ? o : hear(o))))].some(o => o === w));
+      const place = (w, way) => (towny[way + w] ??= [...places.flatMap(p => of(p[0], way)), ...(gone[way] ||= Object.values(absent).flat().flatMap(titled).map(o => (way === 'plain' ? o : hear(o))))].some(o => o === w));
       /** The typed words, with each cut word and the word it stands for made the same: "Ελ." fits Ελευθερίου, and "Ελευθερίου" fits a street that is written "Ελ. Βενιζέλου".
           One whole word, other than "square" or "side street", must fit a whole word of the street, or every "Γεωργίου" would find all the streets with a Γ. */
       function uncut(s, way, q, skipped) {
@@ -137,39 +138,44 @@ const Find = (() => {
       /** What stands behind the name of a street and is neither its own nor its town's: a region of the town, or a neighbourhood in it, as in "Φωκίωνος Νέγρη Κυψέλη".
           Gives, for the words in others, in: the parts of the town where that neighbourhood is, or null when the town has nothing of that name. The last word typed may not be whole yet.
           A region with the name of a town, as Θεσσαλονίκη, is that town here: "Εγνατίας Θεσσαλονίκη" means none in Καλαμαριά. Not when the town is typed too, as in "Πασσαλίδη Καλαμαριά Θεσσαλονίκη": named says so. */
-      const towned = new Set(places.flatMap(p => titles(p[0])).map(t => hear(plain(t)))), beyond = {}, behind = (town, way, others, end) => {
+      let towned; const beyond = {}, behind = (town, way, others, end) => {
+        towned ||= new Set(places.flatMap(p => titles(p[0])).map(t => hear(plain(t))));
         const known = beyond[way + others.join(' ')] ||= new Map();
         if (known.has(town)) return known.get(town);
-        const its = of(town, way, 1), named = others.some(w => its.includes(w)), own = [...its, ...titles(town, 1).filter(t => named || !towned.has(hear(plain(t)))).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => (way === 'plain' ? w : hear(w)))], left = others.filter(w => !own.includes(w)), at = way === 'plain' ? 0 : 1;
+        const its = of(town, way, 1), named = others.some(w => its.includes(w)), own = [...its, ...titles(town, 1).filter(t => named || !towned.has(hear(plain(t)))).flatMap(t => titled(t).flatMap(belongs)).map(w => (way === 'plain' ? w : hear(w)))], left = others.filter(w => !own.includes(w)), at = way === 'plain' ? 0 : 1;
         const is = (w, n) => w === n[at] || (w === end && w.length > 2 && n[at].startsWith(w));
         const there = left.length ? areas.filter(o => o.town === town && o.names.some(name => left.every(w => name.some(n => is(w, n))) && name.every(n => others.some(w => is(w, n))))) : [];
         const parts = left.length && !there.length ? null : { named: named && !left.length, in: there.flatMap(o => [o.part, ...(o.near || [])]) };
         return known.set(town, parts), parts;
       };
-      const some = new Set(), kept = [];
+      /** Whether each of the words in others starts a word of the town's names: 2, or 1 when only as in "of the town", or 0. Kept in at, because hundreds of streets ask the same of one town. */
+      const ends = (at, town, way, others) => at.get(town) ?? (at.set(town, [0, 1].map(more => others.every(w => of(town, way, more).some(o => o.startsWith(w)))).reduce((most, yes, i) => Math.max(most, yes && 2 - i), 0)), at.get(town));
+      const some = new Set(), kept = [], asked = {};
       for (const [way, q] of ways) for (const t of new Set(q)) for (const [w, all] of having[way].get(t[0]) || []) if (w.startsWith(t)) for (const i of all) some.add(i);
       for (const i of Uint32Array.from(some).sort()) {
         const s = index[i], fits = [];
         for (const [way, typedWords, skipped = 0] of ways) {
           const q = uncut(s, way, typedWords, skipped), own = q.filter(w => s[way].some(o => o.startsWith(w)));
           if (!own.length) continue;
-          const whole = own.every(w => s[way].includes(w)), begun = o => own.some(w => o.startsWith(w));
-          fits.push({ way, literal: q === typedWords, others: q.filter(w => !own.includes(w)), whole, full: s[way].every(o => q.includes(o)), end: typedWords.at(-1), named: own.some(w => w.length > 2 && !kinds.has(w)), last: own.includes(s[way].at(-1)), edge: begun(s[way][0]) || begun(s[way].at(-1)) });
+          const whole = own.every(w => s[way].includes(w)), others = q.filter(w => !own.includes(w)), begun = o => own.some(w => o.startsWith(w));
+          fits.push({ way, literal: q === typedWords, others, at: (asked[way + others.join(' ')] ||= new Map()), whole, full: s[way].every(o => q.includes(o)), end: typedWords.at(-1), named: whole && own.some(w => w.length > 2 && !kinds.has(w)), last: own.includes(s[way].at(-1)), edge: begun(s[way][0]) || begun(s[way].at(-1)) });
         }
-        if (fits.length) kept.push([s, fits]), weigh(s, fits);
+        if (!fits.length) continue;
+        weigh(s, fits);
+        if (!out.length && fits.some(o => o.named)) kept.push([s, fits]);
       }
       if (!out.length) for (const [s, fits] of kept) weigh(s, fits, true); // only then, so that it changes nothing that is found without it
       function weigh(s, fits, loose) {
         for (const { town, part, long, size } of s.at) {
           let best = 0, exact = false;
-          for (const { way, literal, others, whole, full, last, edge, named, end } of fits) {
-            const parts = loose && whole && named && behind(town, way, others, end);
+          for (const { way, literal, others, at, whole, full, last, edge, named, end } of fits) {
+            const parts = loose && named && behind(town, way, others, end);
             if (loose && !parts) continue;
-            const ends = more => others.every(w => of(town, way, more).some(o => o.startsWith(w))), said = !loose && ends();
-            if (!loose && !said && !ends(1)) continue;
+            const said = loose ? 0 : ends(at, town, way, others);
+            if (!loose && !said) continue;
             exact ||= full && literal;
             // People often leave out a first name. So whole words are enough in the town that is open, and elsewhere when the last word of the name is one of them
-            best = Math.max(best, (full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && last ? 3 : edge ? 2 : 1) - (said || parts?.named ? 0 : parts?.in.includes(part) ? 0.02 : 0.1)); // the town that was typed before a neighbourhood of that name in another. "Πάροδος Ηρακλείου" is first of all a street with that name
+            best = Math.max(best, (full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && last ? 3 : edge ? 2 : 1) - (said > 1 || parts?.named ? 0 : parts?.in.includes(part) ? 0.02 : 0.1)); // the town that was typed before a neighbourhood of that name in another. "Πάροδος Ηρακλείου" is first of all a street with that name
           }
           if (best) out.push({ street: s.name, also: s.also, town, part, long, sure: best > 2, full: exact || best > 3, ...(loose && { loose }), size: exact && !s.also ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
         }
@@ -205,9 +211,9 @@ const Find = (() => {
       if (!numbers && !ways.some(o => !o.digits)) return { out, whole, ways, kind };
       const has = ({ w, digits, sounds, ends }, [p, s, number]) => (digits ? number === digits : p.startsWith(w) || ends.has(s) || sounds.some(x => s.startsWith(x)));
       const loose = Object.fromEntries(Object.entries(LOOSE).map(([kind, all]) => [kind, new Set(ways.filter(({ w }) => w.length > 1 && all.some(k => hear(k).startsWith(hear(w)))))])); // also the "σχ." of "5ο δημ. σχ."
-      const names = a => (towns[a] ||= titles(a).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]]));
+      const names = a => (towns[a] ||= titles(a).flatMap(t => titled(t).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]]));
       // The words of the towns that may be typed with the name of a place. Few places have a word that was typed, so only those are asked for it: this runs with every letter, for every school
-      const town = o => [o.town, ...(o.beside || [])].flatMap(names).concat((o.next || []).flatMap(t => words(plain(t))).map(w => [w, hear(w)]));
+      const town = o => [o.town, ...(o.beside || [])].flatMap(names).concat((o.next || []).flatMap(titled).map(w => [w, hear(w)]));
       for (const o of list) {
         const fits = o.names.some(name => {
           const own = ways.filter(t => name.some(n => has(t, n)));
@@ -239,7 +245,7 @@ const Find = (() => {
       const fits = ([w, ...sounds], [p, s]) => p.startsWith(w) || sounds.some(x => s.startsWith(x)), is = ([w, ...sounds], [p, s]) => p === w || sounds.includes(s);
       if (!q.length) return out;
       for (const o of areas) {
-        const town = towns[o.town] ||= titles(o.town).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w)]);
+        const town = towns[o.town] ||= titles(o.town).flatMap(t => titled(t).flatMap(belongs)).map(w => [w, hear(w)]);
         const own = o.names.filter(name => q.some(w => name.some(n => fits(w, n))) && q.every(w => name.some(n => fits(w, n)) || town.some(n => fits(w, n))));
         if (own.length) out.push({ ...o, whole: own.some(name => name.every(n => q.some(w => is(w, n)))) });
       }
