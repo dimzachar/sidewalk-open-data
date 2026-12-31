@@ -122,3 +122,22 @@ def test_the_list_of_streets_reads_well_with_one_street_or_one_side_and_gives_it
     for x in said: assert x in paper, x
     for x in unsaid: assert x not in paper, x
     assert not page.problems
+
+@pytest.mark.parametrize('town, pages', [('chaidari', 3), ('elefsina', 4), ('rafina', 4), ('athens-6', 4)])
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+def test_a_report_says_a_thing_once_and_keeps_its_short_tables_whole(visit, town, pages, locale):
+    """Chaidari's last page held four lines, and every report gave the kilometres that were read twice, one under the other."""
+    page = visit(town=town, locale=locale); lang = locale[:2]; pdf = report(page); sheets = [flat(p.get_text()) for p in pdf]; assert len(pdf) <= pages
+    paper = flat(page.evaluate("document.getElementById('paper').textContent")); start = TEXT['brief.basis'][lang].split('{')[0]; assert paper.count(start) == 1
+    assert flat(TEXT['fix.zero'][lang]) not in paper and flat(re.sub('<.*?>', '', TEXT['brief.clear'][lang])) in paper      # the one says of streets that are not listed what the other says of all of them
+    assert paper.count('OpenStreetMap, which may lack' if lang == 'en' else 'OpenStreetMap, όπου μπορεί να λείπουν') == 0 and flat(TEXT['fix.places'][lang].split('{bus_stop}')[1].lstrip('. ')) in paper
+    judged = [list(map(int, re.findall(r'\d+', x.replace('.', '').replace(',', '')))) for x in section(page, 'fix').locator('td .s:not(.hinder)').all_text_contents()]; assert all(n < of for n, of in judged)      # said only where a part is unknown
+    for name in ('gaps', 'schools', 'health', 'unread'):
+        for at in section(page, name).locator('table').all():
+            names = [flat(x) for x in at.locator('tbody b').all_text_contents()]; assert any(all(x in s for x in names) for s in sheets), (name, names)
+    assert not page.problems
+
+def test_the_two_sides_of_a_street_beside_a_school_are_said_once_where_they_are_the_same(visit):
+    page = visit(town='elefsina', locale='en-GB'); report(page); rows = [flat(x) for x in section(page, 'schools').locator('tbody tr').all_text_contents()]
+    assert 'Both sides: under 1.5 m' in rows[1] and 'side: under' not in rows[1].replace('Both sides: under', '')
+    assert 'North side: no sidewalk · South side: under 1.5 m' in rows[0] and not page.problems      # they differ

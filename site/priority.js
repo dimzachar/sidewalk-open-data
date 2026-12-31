@@ -82,8 +82,8 @@ const Priority = (() => {
 
   /** Says that schools are probably missing from the list. It stands above notes(), and never in a fold. */
   const thin = (info, { T, num }) => (info.thin ? `<div class="un">${T('fix.thin', { n: info.count.school, km: num(info.km, 0) })}</div>` : '');
-  // The paragraphs under the list, in a fold on the page. Agios Nikolaos and Elounda have their own.
-  function notes(info, classes, { T, nice, part }) {
+  // The paragraphs under the list, in a fold on the page. Agios Nikolaos and Elounda have their own. paper: the report names no street with 0 points, and says of all of them that no width shows the rule met.
+  function notes(info, classes, { T, nice, part, paper }) {
     const said = [T('fix.points', { list: [3, 2, 1].flatMap((n) => classes.filter((c) => level(c) === n).map((c) => `${nice(c)}: ${n}`)).join(', ') })];
     const vague = classes.find((c) => /^\d/.test(c) && level(c) === 0 && +c.split('-')[0] < 1.5);
     if (!classes.includes('none')) said.push(T('fix.none_missing'));
@@ -92,7 +92,7 @@ const Priority = (() => {
     if (part) said.push(T('fix.part'));
     if (!info.main) said.push(T('fix.no_main'));
     const c = info.count, places = info.read_on ? T('fix.places', { school: c.school, health: c.health, bus_stop: c.bus_stop, date: day(info.read_on) }) : T('fix.no_places');
-    return `<p class="s">${places}</p><p class="s">${said.join(' ')} ${T('fix.rules')}</p>`;
+    return `<p class="s">${places}</p><p class="s">${said.join(' ')} ${T('fix.rules')}${paper ? '' : ' ' + T('fix.zero')}</p>`;
   }
   return { prepare, thin, notes, keys, level, need };
 })();
