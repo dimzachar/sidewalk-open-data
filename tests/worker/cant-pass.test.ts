@@ -148,3 +148,34 @@ it("counts only streets of the map, and tells those with the same name apart", a
 	expect(await rows("cant_pass")).toHaveLength(spots.length);
 	expect((await press(address(8), street, "https://elsewhere.example"))[0]).toBe(403);
 });
+
+it("moves the presses under an old name of a street to its name now, once", async () => {
+	const was = "Kύκνων"; // with a Latin K, as the data had it
+	const now = { town: "kastoria", street: "Κύκνων", spot: "" };
+	await env.REPORTS.batch([
+		env.REPORTS.prepare("INSERT INTO cant_pass VALUES ('kastoria', ?, '', 6, '2026-12-27'), ('kastoria', ?, '', 5, '2026-12-29')").bind(
+			was,
+			now.street,
+		),
+		env.REPORTS.prepare("INSERT INTO cant_pass VALUES ('veria', 'Mυτιλήνης', '', 2, '2026-12-28')"),
+		env.REPORTS.prepare("INSERT INTO cant_pass VALUES ('athens', ?, '', 3, '2026-12-28')").bind(was), // an old name counts only in its town
+		env.REPORTS.prepare(
+			"INSERT INTO cant_pass_days VALUES ('2026-12-29', 'kastoria', ?, '', 6), ('2026-12-29', 'kastoria', ?, '', 5)",
+		).bind(was, now.street),
+	]);
+	for (let night = 0; night < 2; night++) {
+		await env.REPORTS.prepare("DELETE FROM checks").run();
+		await exports.default.fetch(`${SITE}/api/nightly/backup`, { method: "POST" });
+		expect(new Set(await rows("cant_pass"))).toEqual(
+			new Set([
+				{ ...now, count: 11, since: "2026-12-27" },
+				{ town: "veria", street: "Μυτιλήνης", spot: "", count: 2, since: "2026-12-28" },
+				{ town: "athens", street: was, spot: "", count: 3, since: "2026-12-28" },
+			]),
+		);
+		expect(await rows("cant_pass_days")).toEqual([{ ...now, day: "2026-12-29", count: 11 }]);
+	}
+	// a page that was open before, or is kept on a phone, still sends the old name
+	expect(await press(address(50), { ...now, street: was })).toMatchObject([201, { n: 12 }]);
+	expect(await press(address(50), now)).toMatchObject([409, { code: "again" }]);
+});

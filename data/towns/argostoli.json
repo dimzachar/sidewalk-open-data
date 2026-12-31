@@ -31,6 +31,7 @@
   "layer": "https://sdigmap.tee.gov.gr/sdmquery/public/",
   "download": "argostoli"
  },
+ "also_called": ["Kefalonia", "Cephalonia", "Κεφαλονιά"],
  "text": {
   "area.argostoli": {
    "en": "Argostoli",

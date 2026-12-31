@@ -9,6 +9,7 @@ map        what the page does with the town: where it starts, which views it has
            plan_alone: planned widths are shown by themselves although the town has sidewalk widths too, because nothing says how wide the whole street is today
            plan_source: the document of those planned widths, by its name in "sources", when it is not the one in source
 text       its texts in both languages. Every key holds the town's name, as in area.<town> and headline.<town>
+also_called  other names that find the town in the search, once they are typed whole: "Salonica", or the island it is on, as "Crete". Every town of an island has the island's name
 about      the texts below the map, by key: "from" for where the widths come from, "read" for how to read them. "small" lists those in small print.
            Left out when the town shares the section of another, as map.about says: "crete" and "planned" are in site/index.html
 sources    the documents the page links to, by the name that map.source uses
@@ -128,8 +129,8 @@ def every_town(data, texts):
     def at(t):
         c = [p[0] for p in t['parts'].values()] if 'parts' in t else [t['start'][0]]
         return [round(sum(p[i] for p in c) / len(c), 4) for i in (0, 1)]
-    T = towns(data)
-    return {'towns': {n: {'at': at(t), 'widths': 'today' if shows(t) == 'roads' else shows(t)} for n, t in T.items()},
+    T, F = towns(data), files(data)
+    return {'towns': {n: {'at': at(t), 'widths': 'today' if shows(t) == 'roads' else shows(t), **({'also': F[n]['also_called']} if 'also_called' in F[n] else {})} for n, t in T.items()},
             'text': {k: v for k, v in texts.items() if k.startswith(('area.', 'part.'))}}
 
 def known_at_once(data):

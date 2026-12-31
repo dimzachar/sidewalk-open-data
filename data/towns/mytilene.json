@@ -31,6 +31,7 @@
   "layer": "https://sdigmap.tee.gov.gr/sdmquery/public/",
   "download": "mytilene"
  },
+ "also_called": ["Lesvos", "Lesbos", "Λέσβος"],
  "text": {
   "area.mytilene": {
    "en": "Mytilene",
