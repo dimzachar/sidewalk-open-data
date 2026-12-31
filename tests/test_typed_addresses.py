@@ -29,9 +29,11 @@ def test_a_town_with_its_region_comes_first(visit):
 def test_a_street_is_found_with_its_neighbourhood_or_region_behind_it(visit):
     page = ready(visit(town=''))
     for typed, street, town in (('Φωκίωνος Νέγρη Κυψέλη', 'Φωκίωνος Νέγρη', 'athens'), ('Ερμού Μοναστηράκι', 'Ερμού', 'athens'), ('Ermou Monastiraki', 'Ερμού', 'athens'), ('Ερμού 5, Μοναστηράκι', 'Ερμού', 'athens'), ('Πατησίων Κυψέλη', 'Πατησίων', 'athens'),
-                                ('Ιπποκράτους Εξάρχεια', 'Ιπποκράτους', 'athens'), ('Ιπποκράτους Εξάρχ', 'Ιπποκράτους', 'athens'), ('Κορίνθου Πάτρα Αχαΐας', 'Κορίνθου', 'patras')):
+                                ('Ιπποκράτους Εξάρχεια', 'Ιπποκράτους', 'athens'), ('Ιπποκράτους Εξάρχ', 'Ιπποκράτους', 'athens'), ('Κορίνθου Πάτρα Αχαΐας', 'Κορίνθου', 'patras'),
+                                ('Πασσαλίδη Καλαμαριά Θεσσαλονίκη', 'Πασσαλίδη', 'kalamaria'), ('Passalidi 5, Kalamaria, Thessaloniki', 'Πασσαλίδη', 'kalamaria'), ('Σωκράτη Ελεούσα Ιωάννινα', 'Σωκράτη', 'eleousa'), ('Minoos, Agios Nikolaos, Greece', 'Μίνωος', 'agios-nikolaos')):      # a town near a city, and a town before a neighbourhood of the same name
         found = look(page, typed); one = page.locator('#town-list li[data-street]').first
         assert found and street in one.inner_text() and one.get_attribute('data-in') == town, typed
+    look(page, 'Εγνατίας Θεσσαλονίκη'); assert not page.locator('#town-list li[data-in=kalamaria]').count()      # the city, and not every town around it
     look(page, 'Πλατεία Κυψέλη'); assert 'Κυψέλης' in page.locator('#town-list li[data-street]').first.inner_text() and not page.problems      # and not every square of Athens
 
 def test_short_words_are_read_as_what_they_stand_for(visit):
