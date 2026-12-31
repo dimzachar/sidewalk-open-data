@@ -41,6 +41,13 @@ def test_everything_is_on_paper(visit, name, script):
     assert page.evaluate("[...document.querySelectorAll('main:not([hidden]) details')].every(d => d.lastElementChild.getBoundingClientRect().height > 0)")
     if script: page.evaluate("dispatchEvent(new Event('afterprint'))"); assert page.locator('details[open]').count() == 0
 
+@pytest.mark.parametrize('name', ['school', 'hospital', 'stop'])
+def test_the_letters_are_whole_on_paper_as_the_visitor_left_them(visit, name):
+    page = visit(390, 844); page.goto(page.site + one(name)); page.locator('.pic img').wait_for(); page.locator('#body').evaluate("e => { e.value += '\\nΜαρία & <b>Νίκος</b>'; }"); fields = page.locator('main:not([hidden]) textarea'); want = fields.evaluate_all('v => v.map(e => e.value)')
+    page.emulate_media(media='print'); page.evaluate("dispatchEvent(new Event('beforeprint'))"); written = page.locator('main:not([hidden]) .written:visible')
+    assert written.evaluate_all('v => v.map(e => e.textContent)') == want and len(want) == 2 and fields.first.is_hidden() and written.first.get_attribute('lang') == 'el'      # only the lines in the window of the field before
+    page.emulate_media(media='screen'); page.evaluate("dispatchEvent(new Event('afterprint'))"); assert page.locator('.written').count() == 0 and page.locator('#body').is_visible() and not page.problems
+
 @pytest.mark.parametrize('name, place', [('stops', 'stops-chania-en'), ('schools', 'schools-athens-en'), ('space', 'larissa'), ('space', 'larissa-en')])
 def test_a_link_to_a_place_in_a_fold_opens_it(visit, name, place):
     page = visit(390, 844); page.goto(f'{page.site}{name}#{place}')
