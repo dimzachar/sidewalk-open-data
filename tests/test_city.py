@@ -68,7 +68,7 @@ def test_other_towns_have_no_such_choice(visit):
 
 def test_fix_first_ranks_all_athens_and_again_without_a_reason(visit):
     page = visit(town='athens-3'); ready(page); page.click('#m-fix'); page.locator('#fix-city [data-city=all]').wait_for(); asked = []; page.on('request', lambda r: asked.append(r.url.split('/')[-1]))
-    own = page.inner_text('#rank'); assert 'District' not in own and 'district on the map' in page.inner_text('#fix-notes')
+    page.click('#fix-how > summary'); own = page.inner_text('#rank'); assert 'District' not in own and 'district on the map' in page.inner_text('#fix-notes')
     page.click('#fix-city [data-city=all]'); page.locator('#fix-city [data-city=all][aria-pressed=true]').wait_for(); assert [u for u in asked if u.startswith('athens-') and u != 'athens-near-ramps.json'] == ['athens-city-fix.json']
     want = ranking('athens'); assert f'of {len(want)} streets' in page.inner_text('#more'); page.click('#more')
     shown = [(street_of(r), float(r.locator('> span').last.inner_text())) for r in page.locator('#rank .rk').all()]; assert len(shown) == 60

@@ -52,5 +52,6 @@ def test_the_report_of_all_athens_keeps_the_question_for_the_municipal_council(v
 def test_the_fold_has_the_proposal_of_the_open_district(visit):
     page = ready(visit(390, 844, town='athens-2', locale='en-GB')); page.click('#sum > summary'); box = page.locator('#sum-ask'); area = box.locator('textarea'); area.wait_for()
     assert area.input_value() == '\n\n'.join(read('2')['el']) and box.locator('h3').inner_text() == TEXT['question.part.title']['en']
-    assert [a.get_attribute('href').rsplit('-', 1)[1] for a in box.locator('a').all()] == ['164', '166', '170', '150']; box.locator('summary').click(); assert box.locator('details p').text_content() == '\n\n'.join(read('2')['en'])
+    assert [a.get_attribute('href').rsplit('-', 1)[1] for a in box.locator('a').all()] == ['164', '166', '170', '150']; law, english = box.locator('details.rest'), box.locator('details:not(.rest)')
+    law.locator('summary').click(); assert law.locator('a').count() == 4 and law.locator('p').is_visible(); english.locator('summary').click(); assert english.locator('p').text_content() == '\n\n'.join(read('2')['en'])
     page.select_option('#part', '5'); page.wait_for_function("t => document.querySelector('#sum-ask textarea')?.value === t", arg='\n\n'.join(read('5')['el'])); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems

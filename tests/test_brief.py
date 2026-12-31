@@ -29,6 +29,7 @@ def streets(town, part=None):
 def summary(page, town):
     choose(page, town); opened(page, town)
     if not page.locator('#sum').get_attribute('open') == '': page.click('#sum summary')
+    if page.locator('#sum-text > details').count(): page.click('#sum-text > details > summary')      # how to read the figures
     return page.inner_text('#sum-text'), page.locator('#sum-text ul.on > li').all_inner_texts()
 
 def test_every_town_with_sidewalk_widths_has_a_summary_and_the_others_say_that_they_have_none(visit):

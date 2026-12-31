@@ -10,7 +10,7 @@
   },
   "wide-both.nothing": {"en": "The source shows no such street here.", "el": "Η πηγή δεν δείχνει τέτοιον δρόμο εδώ."},
   "wide-both.row": {"en": "Narrowest there: {w}", "el": "Το στενότερο εκεί: {w}"},
-  "wide-both.rest": {"en": "Another {n} m of the street, not joined to this piece", "el": "Άλλα {n} μ. του δρόμου, που δεν ενώνονται με αυτό το κομμάτι"},
+  "wide-both.rest": {"en": "Another {n} m of it, separate from this piece", "el": "Άλλα {n} μ. του, χωριστά από αυτό το κομμάτι"},
   "wide-both.clear": {
     "en": "This is the total width, not clear passage. Trees, poles, parked vehicles and missing ramps can still block the way, and this map does not measure them along the street.",
     "el": "Είναι το συνολικό πλάτος, όχι η ελεύθερη ζώνη όδευσης. Δέντρα, στύλοι, σταθμευμένα οχήματα και ράμπες που λείπουν μπορεί να εμποδίζουν, και αυτός ο χάρτης δεν τα μετρά κατά μήκος του δρόμου."

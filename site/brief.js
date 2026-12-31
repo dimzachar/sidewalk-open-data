@@ -53,14 +53,15 @@ const Brief = (() => {
     return {
       covers: `<p><b>${T('brief.covers')}</b> ${T('brief.covers.'+area)}${part ? ' ' + T('brief.part') : ''}</p>`,
       figures: end(`<ul class="on">${list.join('')}</ul>`),
-      read: end(`${vague}<p>${T('brief.whole')}</p><p>${T('brief.clear')}</p>`),
+      clear: end(`<p>${T('brief.clear')}</p>`),
+      read: end(`${vague}<p>${T('brief.whole')}</p>`),
       how: end(`<p class="s"><b>${T('brief.how')}</b> ${T('brief.method.'+area)} ${T('source')} ${t.source}.</p>`),
     };
   }
   // the summary on the page. report.js puts the same parts on paper
   function town(t, rows) {
     const p = parts(t, rows), { T, area, part } = t;
-    return `<h3>${T('area.' + area)}${part ? ', ' + T(`part.${area}.${part}`) : ''}</h3>${p.covers}${p.figures}${p.read}${p.how}`;
+    return `<h3>${T('area.' + area)}${part ? ', ' + T(`part.${area}.${part}`) : ''}</h3>${p.covers}${p.figures}${p.clear}<details class="rest"><summary>${T('brief.about')}</summary><div>${p.read}${p.how}</div></details>`;
   }
   return { town, parts, figures, limit };
 })();
