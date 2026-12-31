@@ -36,10 +36,14 @@ const Walk = (() => {
     const rows = legend.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([, name, v]) => ({ name, v }));
     return p => {
       if (p.footpath || p.link) return [kindOf(p), kindOf(p)];
-      if (p.rebuilt) return ['unknown', 'unknown']; // its widths are from before the works
       if (p.survey_steps || p.road_class === 'steps') return ['steps', 'steps'];
       if (p.survey_pedestrian_street || p.road_class === 'pedestrian') return ['ped', 'ped'];
       const at = read(p).map(v => (v === 'none' ? 'none' : rows.findIndex(r => r.v.includes(v)))), name = i => (i === 'none' ? i : rows[i]?.name || 'unknown');
+      if (p.rebuilt) {
+        // its widths are from before the works. Where the source does not say on which part they were, a stretch without a recorded sidewalk stays unknown: no detour leads there
+        const k = !p.rebuilt_part || at.some(i => i >= 0) ? 'rebuilt' : 'unknown';
+        return [k, k];
+      }
       if (sided) return at.map(name);
       const best = Math.max(...at.filter(i => i !== 'none'));
       const k = best >= 0 ? name(best) : at.every(i => i === 'none') ? 'none' : 'unknown';
@@ -50,7 +54,7 @@ const Walk = (() => {
   /** What each kind of a town means, also for a round walk (round.js). 1.5 m is the line, as elsewhere on the map. A class that has 1.5 m inside it, such as 1 to 2 m, is "between".
       The kind "part" (one side read, the other not) is left "unknown" here, so that no round walk counts on it. */
   function levels(legend) {
-    const is = { ped: 'good', none: 'none', steps: 'steps', path: 'unknown', unknown: 'unknown' };
+    const is = { ped: 'good', none: 'none', steps: 'steps', path: 'unknown', rebuilt: 'unknown', unknown: 'unknown' };
     if (!legend) return { ...is, wide: 'good', mid: 'narrow', narrow: 'narrow', part: 'unknown' };
     for (const [, name, classes] of legend) {
       if (classes.some(c => ['none', 'ped', '?'].includes(c))) continue;
@@ -67,7 +71,7 @@ const Walk = (() => {
       const xy = [];
       for (let i = 0, x = 0, y = 0; i < at.length; i += 2) (x += at[i]), (y += at[i + 1]), xy.push([x / 1e6, y / 1e6]);
       return { id, settlement: town, district, street_name: names[name], survey_sidewalk_left_class_m: classes[left], survey_sidewalk_right_class_m: classes[right],
-        survey_pedestrian_street: foot === 'p', survey_steps: foot === 's', in_way: [!!(way & 1), !!(way & 2)], rebuilt, left_side_is: points[side], right_side_is: points[(side + 4) % 8], xy };
+        survey_pedestrian_street: foot === 'p', survey_steps: foot === 's', in_way: [!!(way & 1), !!(way & 2)], rebuilt, rebuilt_part: rebuilt === 2, left_side_is: points[side], right_side_is: points[(side + 4) % 8], xy };
     });
   }
 
@@ -234,7 +238,7 @@ const Walk = (() => {
   function find(net, A, B, { sidewalk = false, avoidUnknown = true, noSteps = false, avoidRamps = false } = {}) {
     // between ways of the same length, the tiny amounts choose the one with more sidewalk, fewer crossings and, where the two sides of a street differ, the wider side
     const price = (e, side) => {
-      const k = e.kinds[side], bad = k === 'none' || k === 'steps' || (avoidUnknown && k === 'unknown' && !e.p.rebuilt); // no way round a street for its new sidewalks
+      const k = e.kinds[side], bad = k === 'none' || k === 'steps' || (avoidUnknown && k === 'unknown'); // a rebuilt sidewalk is one, so no way leads round it
       return noSteps && k === 'steps' ? Infinity : (sidewalk && bad ? EXTRA : 1) + (bad ? 1e-6 : TINY[net.levels?.[k]] || 0);
     };
     const over = ({ e, end }) => (foot(e) ? 0 : sidewalk ? CROSS + (avoidRamps ? DETOUR[e.cross[end]] : 0) : 1e-5);
@@ -292,9 +296,9 @@ const Walk = (() => {
     }))).length;
   }
 
-  const KINDS = [['wide', 'w3'], ['mid', 'w2'], ['narrow', 'w1'], ['part', 'outline'], ['ped', 'ped'], ['path', 'osm'], ['steps', 'ink'], ['none', 'w0'], ['unknown', 'unknown']]; // with their colours
+  const KINDS = [['wide', 'w3'], ['mid', 'w2'], ['narrow', 'w1'], ['part', 'outline'], ['ped', 'ped'], ['path', 'osm'], ['steps', 'ink'], ['none', 'w0'], ['rebuilt', 'unknown'], ['unknown', 'unknown']]; // with their colours
   const OVER = [['both_ends', 'w4'], ['adequate', 'ped'], ['level', 'ped'], ['one_end', 'w2'], ['not_adequate', 'w1'], ['none', 'w0'], ['unknown', 'unknown']]; // what is known about a crossing
-  const DASH = { steps: '2 3', path: '12 3', unknown: '6 5' };
+  const DASH = { steps: '2 3', path: '12 3', rebuilt: '6 5', unknown: '6 5' };
 
   /** The panel and the map layer. `roads(town)` gives the data of a town when it is first needed:
       {stretches, footpaths, places, crossings} for Agios Nikolaos and Elounda, {stretches, footpaths, legend, read, ramps} for the others,
@@ -377,7 +381,7 @@ const Walk = (() => {
       const row = (k, c) => [k, c, () => T('route.kind.'+(k === 'none' && ramps ? 'none_here' : k))];
       const small = t => t[0].toLowerCase() + t.slice(1);
       const widths = legend?.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([c, k]) => [k, c, () => T('route.sidewalk', { w: small(T('key.walk.'+k)) })]).reverse();
-      const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
+      const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'rebuilt', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
       return { ...made, levels: levels(legend), read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, lon, lat, was = [], middle]) => ({ name, c: [lon, lat], middle, was, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
     }
 
@@ -606,9 +610,9 @@ const Walk = (() => {
       stroll(true, A, begun(A));
     }
     /** What the round walk consists of, in one paragraph. */
-    function tale({ m, levels: v }) {
+    function tale({ m, levels: v, by: { rebuilt = 0 } }) {
       const part = (key, n) => n >= 5 && T(key, { n: metres(n) });
-      return [T('round.sum', { m: metres(m), n: Math.round(m / Round.PACE) }), T('round.good', { n: metres(v.good), p: Math.round((100 * v.good) / m) }), T('round.narrow', { n: metres(v.narrow + v.none) }), part('round.between', v.between), part('round.steps', v.steps), T('route.sum.dark', { n: metres(v.unknown) })].filter(Boolean).join(' ');
+      return [T('round.sum', { m: metres(m), n: Math.round(m / Round.PACE) }), T('round.good', { n: metres(v.good), p: Math.round((100 * v.good) / m) }), T('round.narrow', { n: metres(v.narrow + v.none) }), part('round.between', v.between), part('round.steps', v.steps), part('route.sum.rebuilt', rebuilt), T('route.sum.dark', { n: metres(v.unknown - rebuilt) })].filter(Boolean).join(' ');
     }
 
     /** The metres in a straight line from a school, hospital, station or square to the street where the route starts or ends, which the route does not count. 0 where they are few,
@@ -678,14 +682,14 @@ const Walk = (() => {
     function draw() {
       const { more, short, same, avoidRamps, noSteps } = routes, r = routes[shown], other = shown === 'more' ? short : more, { rows, ramps, crossings, steps } = net();
       paint(r, same ? null : other);
-      const cols = same ? [short] : [more, short], none = x => (x.by.none || 0) + (x.by.steps || 0), dark = x => x.by.unknown || 0, walk = x => x.m - none(x) - dark(x) - (x.by.path || 0), hindered = r.legs.reduce((n, l) => n + (l.p.in_way?.[l.side] ? l.m : 0), 0), longer = round(more.m) - round(short.m);
+      const cols = same ? [short] : [more, short], none = x => (x.by.none || 0) + (x.by.steps || 0), dark = x => x.by.unknown || 0, works = x => x.by.rebuilt || 0, walk = x => x.m - none(x) - dark(x) - works(x) - (x.by.path || 0), hindered = r.legs.reduce((n, l) => n + (l.p.in_way?.[l.side] && !l.p.rebuilt ? l.m : 0), 0), longer = round(more.m) - round(short.m);
       const name = avoidRamps ? T('route.name.chosen') : T('route.name.more');
       // two figures that read the same are said once: "0 m instead of 0 m" tells nobody anything
       const both = f => { const [n, n2] = [metres(f(more)), metres(f(short))]; return same ? n2 : T(n === n2 ? 'route.sum.both' : 'route.sum.instead', { n, n2 }); };
       // how much of the sidewalk is narrow, and the footpaths, are said where there are any: "sidewalk: 800 m" alone would hide them
       const level = l => x => Object.entries(x.by).reduce((m, [k, v]) => m + ((k === 'part' ? 'between' : net().levels[k]) === l ? v : 0), 0), tight = level('narrow'), maybe = level('between');
       const some = (key, f) => cols.some(x => f(x) >= 5) && T(key, { n: both(f) });
-      const sum = loop ? tale(short) : [same ? T('route.sum.same', { m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { name, m: metres(longer) }) : T('route.sum.equal', { name }), T('route.sum.walk', { n: both(walk) }), some('route.sum.narrow', tight), some('route.sum.between', maybe), T('route.sum.bare', { n: both(none) }), some('route.sum.path', x => x.by.path || 0), T('route.sum.dark', { n: both(dark) })].filter(Boolean).join(' ');
+      const sum = loop ? tale(short) : [same ? T('route.sum.same', { m: metres(short.m) }) : longer > 0 ? T('route.sum.longer', { name, m: metres(longer) }) : T('route.sum.equal', { name }), T('route.sum.walk', { n: both(walk) }), some('route.sum.narrow', tight), some('route.sum.between', maybe), T('route.sum.bare', { n: both(none) }), some('route.sum.path', x => x.by.path || 0), some('route.sum.rebuilt', works), T('route.sum.dark', { n: both(dark) })].filter(Boolean).join(' ');
       $('wk-sum').textContent = sum.replace(/\.\.(?= |$)/g, '.'); // the Greek for metres ends in a full stop
       const head = avoidRamps ? T('route.chosen') : T('route.more');
       $('wk-more').textContent = head;
@@ -701,7 +705,7 @@ const Walk = (() => {
       const count = (key, c, label, f) => `<tr class="cr"><th scope="row">${key}${label}</th>${cols.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;
       const over = ramps ? OVER.filter(([k]) => cols.some(x => x.over[k])).map(([k, c]) => count(`<i class="dot" style="background:var(--${c})"></i>`, c, T('route.cross.'+k), x => x.over[k] || 0)).join('')
         : crossings ? count('', '', T('route.crossings'), x => passed(x, crossings) || T('route.none_recorded')) : '';
-      $('wk-tab').innerHTML = `<thead><tr><th scope="col">${T('route.along')}</th>${same ? '' : `<th scope="col">${head}</th>`}<th scope="col">${T(loop ? 'round.column' : 'route.short')}</th></tr></thead><tbody>${rows.filter(([k]) => cols.some(x => x.by[k])).map(([k, c, label]) => `<tr><th scope="row"><i class="wk-key${k === 'unknown' || k === 'path' ? ' un-key' : k === 'steps' ? ' st-key' : ''}" style="--c:var(--${c})"></i>${label()}</th>${cols.map(x => `<td>${metres(x.by[k] || 0)}</td>`).join('')}</tr>`).join('')}<tr class="sum"><th scope="row">${T(loop ? 'round.whole' : 'route.whole')}</th>${cols.map(x => `<td>${metres(x.m)}</td>`).join('')}</tr>${over}</tbody>`;
+      $('wk-tab').innerHTML = `<thead><tr><th scope="col">${T('route.along')}</th>${same ? '' : `<th scope="col">${head}</th>`}<th scope="col">${T(loop ? 'round.column' : 'route.short')}</th></tr></thead><tbody>${rows.filter(([k]) => cols.some(x => x.by[k])).map(([k, c, label]) => `<tr><th scope="row"><i class="wk-key${['unknown', 'rebuilt', 'path'].includes(k) ? ' un-key' : k === 'steps' ? ' st-key' : ''}" style="--c:var(--${c})"></i>${label()}</th>${cols.map(x => `<td>${metres(x.by[k] || 0)}</td>`).join('')}</tr>`).join('')}<tr class="sum"><th scope="row">${T(loop ? 'round.whole' : 'route.whole')}</th>${cols.map(x => `<td>${metres(x.m)}</td>`).join('')}</tr>${over}</tbody>`;
       $('wk-which').hidden = same;
       for (const k of ['more', 'short']) $(`wk-${k}`).setAttribute('aria-pressed', k === shown);
       // one entry for each street, or for each side of it where the route changes sides
@@ -727,7 +731,7 @@ const Walk = (() => {
       const tell = s => {
         const p = s.top.p, here = bad(r).filter(c => c.leg > s.first - (s.first === 0) && c.leg <= s.last + 1).length;
         const kinds = rows.filter(([k]) => s.by[k]).map(([k, , label]) => (Object.keys(s.by).length > 1 ? `${label()}: ${metres(s.by[k])}` : label()));
-        return [ramps && !['ped', 'steps', 'path'].includes(s.top.kind) && T('route.side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, p.rebuilt && T('route.rebuilt'), here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
+        return [ramps && !['ped', 'steps', 'path'].includes(s.top.kind) && T('route.side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, p.rebuilt && s.by.unknown && T('route.works_somewhere'), here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
       };
       const osm = s => s.top.p.footpath || s.top.p.link; // these have no card
       $('wk-list').innerHTML = list.map((s, i) => `<li>${osm(s) ? '<div class="go">' : `<button class="go" data-i="${i}">`}<b>${s.short ? T('card.unnamed') : road(s.top.p)}</b>, ${metres(s.m)}<br><span class="s">${tell(s)}${osm(s) ? `. <a href="https://www.openstreetmap.org/${esc(s.top.p.id.replace(/-\d+$/, ''))}">OpenStreetMap</a>, ${esc(s.top.p.date)}` : ''}</span>${osm(s) ? '</div>' : '</button>'}</li>`).join('');

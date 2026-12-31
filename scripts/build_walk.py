@@ -8,7 +8,7 @@ streets    only for a town with parts, because the page loads one part at a time
            names, classes: lists that the rows point into. rows: id, district, name, left and right sidewalk, p for a pedestrian street or s for steps,
            the side of the compass that is on the left, the sides where the source marks something in a wheelchair's way (1 left, 2 right, 3 both,
            0 for none marked or not known), and the line in millionths of a degree: the first point, then the step to each next one.
-           A 1 after it where the sidewalks were rebuilt after the recording (data/rebuilt/)
+           A 1 after it where the sidewalks were rebuilt after the recording (data/rebuilt/), and a 2 where the source does not say on which part of the street
 
 Where two records of one place differ, the worse one counts. Nothing is assumed where there is no record.
 """
@@ -78,7 +78,7 @@ def streets(rows, rebuilt=()):
         p = x['properties']; whole = [[round(v * 1e6) for v in c] for c in xy]
         steps = whole[0] + [b[k] - a[k] for a, b in zip(whole, whole[1:]) for k in (0, 1)]
         out.append([p['id'], p['district'], nth(names, p['street_name']), nth(classes, p['survey_sidewalk_left_class_m']), nth(classes, p['survey_sidewalk_right_class_m']),
-                    'p' if p['survey_pedestrian_street'] else 's' if p['survey_steps'] else None, POINTS.index(p['left_side_is']), sum(n for n, k in ((1, 'left'), (2, 'right')) if p.get(f'survey_obstacles_{k}') not in (None, 'none')), steps, *([1] if p['id'] in rebuilt else [])])
+                    'p' if p['survey_pedestrian_street'] else 's' if p['survey_steps'] else None, POINTS.index(p['left_side_is']), sum(n for n, k in ((1, 'left'), (2, 'right')) if p.get(f'survey_obstacles_{k}') not in (None, 'none')), steps, *([1 + rebuilt[p['id']]['part']] if p['id'] in rebuilt else [])])
     return dict(names=list(names), classes=list(classes), rows=out)
 
 def build(town, rows, access, rebuilt=()):

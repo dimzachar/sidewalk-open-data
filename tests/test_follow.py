@@ -59,6 +59,12 @@ def test_unknown_is_never_called_missing_narrower_or_wider(plan):
     assert [e['walk'] for e in street([WIDE, WIDE], [WIDE, THIN], [WIDE, '>2.0'])] == [['narrow_right'], ['wide_right']]
     assert street(['1.5-2.1', WIDE], ['2.1-3.0', '>3.0']) == []      # both are at least 1.5 m: no word needed
 
+def test_the_widths_from_before_the_works_are_not_read_out(plan):
+    legs = [{'name': 'A', 'xy': [[i * 100, 0], [i * 100 + 100, 0]], 'sides': s} for i, s in enumerate([[WIDE, WIDE], ['none', THIN], ['none', 'none']])]
+    legs[1] |= {'kind': 'rebuilt', 'p': {'rebuilt': 1}}; got = plan(legs)['events']
+    assert [(e['walk'], e['on'], e['sides']) for e in got] == [(['rebuilt'], 'rebuilt', [None, None]), (['none'], None, ['none', 'none'])]
+    legs[1]['kind'] = 'unknown'; assert plan(legs)['events'][0]['walk'] == ['unknown']      # nobody says on which part they were
+
 def test_the_middle_of_a_divided_road_is_no_unknown_sidewalk(plan):
     legs = [{'name': 'A', 'xy': [[0, 0], [100, 0]], 'sides': [WIDE, WIDE]}, {'name': 'A', 'xy': [[100, 0], [200, 0]], 'sides': [None, WIDE], 'middle': 0}]
     assert plan(legs)['events'] == []

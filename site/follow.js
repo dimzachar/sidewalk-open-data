@@ -41,9 +41,9 @@ const Follow = (() => {
     const whole = s, starts = [];
     s = 0;
     for (const l of route.legs) {
-      const p = l.p, kind = { steps: 'steps', ped: 'ped', path: 'path' }[l.kind], gap = p.kind === 'gap'; // a gap leads from one street to the next
+      const p = l.p, kind = { steps: 'steps', ped: 'ped', path: 'path', rebuilt: 'rebuilt' }[l.kind], gap = p.kind === 'gap'; // a gap leads from one street to the next
       let [left, right] = [null, null], pair = false;
-      if (!kind && !p.link && !p.footpath) {
+      if (!kind && !p.link && !p.footpath && !p.rebuilt) { // the widths of a rebuilt street are from before the works
         [left, right] = sides(p).map((c, i) => c ?? (middle(p, i) ? 'road' : null));
         pair = p.survey_sidewalk_narrower_m != null; // the source does not say which sidewalk is on which side
         if (l.back && !pair) [left, right] = [right, left];
@@ -97,8 +97,8 @@ const Follow = (() => {
     if (b.kind) return a.kind === b.kind ? null : [b.kind];
     if (b.pair) return a.pair && a.left === b.left && a.right === b.right ? null : ['pair'];
     const [l, r] = [level(b.left), level(b.right)], where = f => { const [x, y] = [f(level(a.left), l, b.left), f(level(a.right), r, b.right)]; return x && y ? 'both' : x ? 'left' : y ? 'right' : null; };
-    if (a.kind) return [`after_${a.kind}`];
-    if (a.pair) return l === null && r === null ? ['unknown'] : l === 0 && r === 0 ? ['none'] : ['sides'];
+    if (a.kind && a.kind !== 'rebuilt') return [`after_${a.kind}`];
+    if (a.pair || a.kind) return l === null && r === null ? ['unknown'] : l === 0 && r === 0 ? ['none'] : ['sides'];
     let side;
     if ((side = where((was, now) => now === 0 && was !== 0))) return l === 0 && r === 0 ? ['none'] : [`${(side === 'left' ? level(a.left) : level(a.right)) === null ? 'bare' : 'ends'}_${side}`]; // what was unknown before does not end
     if ((side = where((was, now) => now !== null && was > now))) return [`narrow_${side}`];

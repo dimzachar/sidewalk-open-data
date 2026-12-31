@@ -26,6 +26,14 @@ def test_narrow_sidewalks_on_a_route_are_said(visit, l, locale):
     got = said(page, 'route.sum.narrow', l); assert got and got[0] > 100 and all(abs(sum(n[i] for n in narrow) - got[i]) <= 10 * len(narrow) for i in (0, 1))
     assert not said(page, 'route.sum.path', l) and '..' not in page.inner_text('#wk-sum') and page.evaluate('document.documentElement.scrollWidth') <= 320 and not page.problems
 
+@pytest.mark.parametrize('l, locale', LANGS)
+def test_sidewalks_with_works_since_the_recording_are_not_called_unknown(visit, l, locale):
+    page = visit(320, 640, town='chalkida', locale=locale); there = [i for i, (name, *_) in rows('chalkida').items() if name == 'Αρεθούσης']
+    trip(page, 'chalkida', there[0], there[-1]); label = TEXT['route.kind.rebuilt'][l]
+    got = said(page, 'route.sum.rebuilt', l); assert min(got) > 100 and got == table(page)[label] and label in page.inner_text('#wk-list')
+    assert max(said(page, 'route.sum.dark', l)) < min(got) and TEXT['route.mostly_unknown'][l] not in page.inner_text('#wk-note')
+    assert page.evaluate('document.documentElement.scrollWidth') <= 320 and not page.problems
+
 def test_a_class_with_the_line_inside_it_and_footpaths_are_said(visit):
     page = visit(390, 844, town='athens'); trip(page, 'athens', 'ath-12604', 'ath-873'); t = table(page)
     assert said(page, 'route.sum.path', 'en') == t[TEXT['route.kind.path']['en']] and min(said(page, 'route.sum.path', 'en')) > 500
