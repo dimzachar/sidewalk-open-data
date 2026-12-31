@@ -43,7 +43,8 @@ The table also has the slope, the direction of traffic, the lanes, the surface, 
 - **Lines**: the plan gives street and cross streets in tables 1 and 2, and draws the works on two maps. A line follows the street in OpenStreetMap where the map has the colour of the work within 10 m. Both maps were laid under the result and compared by eye. The ramps, placed by their numbers, fall on the ramp signs of the maps.
 - The lengths are the plan's own sums and count sidewalks, so a street with works on both sides counts twice. The lines here do not say which side.
 - Not used: the plan's crossings, pedestrian streets, shared streets and better surfaces. The volume with the state of today (P1) is not linked on that page.
-- They are in no letter, question, list or file of the open dataset.
+- The question for the municipal council gives the three sums and asks which of the works were carried out, and when the rest will be (`about_works()` in `scripts/build_question.py`).
+- They are in no letter, list or file of the open dataset.
 
 ## Terms
 
