@@ -70,7 +70,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 2229 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -102,7 +103,8 @@
    "national planning map, layer 6: 1239 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Its map site needs a login (found 2026-12-26)"
+   "Its map site needs a login (found 2026-12-26)",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -180,7 +182,8 @@
    "national planning map, layer 6: 1110 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Accessibility plan under consultation; page read, no document attached"
+   "Accessibility plan under consultation; page read, no document attached",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -211,7 +214,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 843 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -288,7 +292,8 @@
    "national planning map, layer 6: 504 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "The site refuses programs (robots.txt), so nothing was read there. Mobility plan files exist"
+   "The site refuses programs (robots.txt), so nothing was read there. Mobility plan files exist",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -331,7 +336,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 385 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "svak.agiavarvara.gr"
@@ -364,7 +370,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 503 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -440,7 +447,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 229 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -618,7 +626,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1005 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -650,7 +659,8 @@
    "national planning map, layer 6: 1623 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Accessibility plan: only a questionnaire found"
+   "Accessibility plan: only a questionnaire found",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -721,19 +731,19 @@
   "municipality_el": "Ναυπακτία",
   "regional_unit": "Aitoloakarnania",
   "population_2021": 25121,
-  "status": "to open",
+  "status": "planned only",
   "sources": [
    {
-    "title": "Accessibility plan, proposals page",
-    "url": "https://www.nafpaktos.gr/",
+    "title": "Traffic study",
+    "url": "https://www.nafpaktos.gr/sites/default/files/%CE%A0%CE%91%CE%A1%CE%9F%CE%A5%CE%A3%CE%99%CE%91%CE%A3%CE%97_%CE%9A%CE%A5%CE%9A%CE%9B%CE%9F%CE%A6%CE%9F%CE%A1%CE%99%CE%91%CE%9A%CE%97_%CE%9C%CE%95%CE%9B%CE%95%CE%A4%CE%97_%CE%9D%CE%91%CE%A5%CE%A0%CE%91%CE%9A%CE%A4%CE%9F%CE%A3_rev2_0.pdf",
     "page": null,
-    "kind": "accessibility plan",
+    "kind": "traffic study",
     "covers": [],
-    "form": "unknown",
+    "form": "text",
     "date": null,
-    "terms": "not read yet",
-    "checked": "search result only",
-    "note": "Earlier searches found no widths in it (2026-12-27)."
+    "terms": "not read, nothing to use",
+    "checked": "opened",
+    "note": "Road safety study, 37 slides, July 2025: measures at junctions and schools, no widths of today by street."
    },
    {
     "title": "National planning map, layer 6: 801 city blocks filed under ΝΑΥΠΑΚΤΙΑΣ",
@@ -753,11 +763,10 @@
   "looked_at": [
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 801 city blocks",
-   "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks"
+   "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
-  "needs_host": [
-   "www.nafpaktos.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-31"
  },
  {
@@ -786,7 +795,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1637 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -818,7 +828,8 @@
    "national planning map, layer 6: 119 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Accessibility plan consultation page of June 2023; it did not open"
+   "Accessibility plan consultation page of June 2023; it did not open",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -849,7 +860,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 2363 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -892,7 +904,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 623 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.andravida-killini.gr"
@@ -925,7 +938,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1038 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -956,7 +970,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 944 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -987,7 +1002,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 911 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1063,7 +1079,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 503 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1094,7 +1111,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1798 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1125,7 +1143,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 481 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1156,7 +1175,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 2579 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1188,7 +1208,8 @@
    "national planning map, layer 6: 512 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Accessibility plan announced (consultation, technical meeting); page read, no deliverable attached"
+   "Accessibility plan announced (consultation, technical meeting); page read, no deliverable attached",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1198,7 +1219,7 @@
   "municipality_el": "Βόλβη",
   "regional_unit": "Thessaloniki",
   "population_2021": 19812,
-  "status": "to be decided",
+  "status": "official data found, reuse not allowed",
   "sources": [
    {
     "title": "Accessibility plan, deliverable 1",
@@ -1266,7 +1287,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1933 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1297,7 +1319,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 339 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1328,7 +1351,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1096 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1359,7 +1383,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1716 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1447,7 +1472,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1195 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1524,7 +1550,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 820 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1567,7 +1594,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 811 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "dimos-lokron.gov.gr"
@@ -1600,7 +1628,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 126 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1632,7 +1661,8 @@
    "national planning map, layer 6: 1531 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Accessibility plan announced as finished; page read, no document attached"
+   "Accessibility plan announced as finished; page read, no document attached",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1663,7 +1693,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 997 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1694,7 +1725,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 388 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1725,7 +1757,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1123 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1756,7 +1789,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 971 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1787,7 +1821,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 676 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1887,7 +1922,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 717 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.didymoteicho.gr"
@@ -1966,7 +2002,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 472 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -1976,7 +2013,7 @@
   "municipality_el": "Αλμυρός",
   "regional_unit": "Magnisia",
   "population_2021": 16004,
-  "status": "to open",
+  "status": "planned only",
   "sources": [
    {
     "title": "Traffic conditions in Almyros and Efxinoupoli, proposal for consultation",
@@ -1984,11 +2021,11 @@
     "page": null,
     "kind": "traffic study",
     "covers": [],
-    "form": "unknown",
+    "form": "text",
     "date": null,
-    "terms": "not read",
-    "checked": "search result only",
-    "note": "Not opened: host not allowed."
+    "terms": "not read, nothing to use",
+    "checked": "opened",
+    "note": "25 slides, November 2023: one-way streets and proposals. No sidewalk widths."
    },
    {
     "title": "National planning map, layer 6: 570 city blocks filed under ΑΛΜΥΡΟΥ",
@@ -2009,11 +2046,10 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 570 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
-  "needs_host": [
-   "almyros-city.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-31"
  },
  {
@@ -2042,7 +2078,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 126 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2073,7 +2110,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1669 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2104,7 +2142,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 472 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2135,7 +2174,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 190 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2145,7 +2185,7 @@
   "municipality_el": "Βόιο",
   "regional_unit": "Kozani",
   "population_2021": 15080,
-  "status": "to open",
+  "status": "planned only",
   "sources": [
    {
     "title": "Accessibility plan, Π2 proposal",
@@ -2153,11 +2193,11 @@
     "page": null,
     "kind": "accessibility plan",
     "covers": [],
-    "form": "unknown",
+    "form": "text",
     "date": null,
-    "terms": "not read yet",
-    "checked": "search result only",
-    "note": "Not opened: the cloud environment does not allow this host."
+    "terms": "not read, nothing to use",
+    "checked": "opened",
+    "note": "Deliverable 2, 70 pages, 2023: names of the streets of Siatista, Neapoli, Galatini and Tsotyli to widen or rebuild. No widths by street."
    },
    {
     "title": "National planning map, layer 6: 1216 city blocks filed under ΒΟΙΟΥ",
@@ -2178,11 +2218,10 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1216 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
-  "needs_host": [
-   "voio.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-31"
  },
  {
@@ -2223,7 +2262,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 505 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.dimosamfilochias.gr"
@@ -2273,7 +2313,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 997 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2304,7 +2345,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 428 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2366,7 +2408,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1297 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2376,19 +2419,19 @@
   "municipality_el": "Μινώα Πεδιάδος",
   "regional_unit": "Heraklion",
   "population_2021": 14161,
-  "status": "to open",
+  "status": "planned only",
   "sources": [
    {
-    "title": "Accessibility plan, consultation page",
-    "url": "https://dialogos.minoapediadas.gr/debates/se-diavoulefsi-to-schedio-astikis-prosvasimotitas-tou-dimou-minoa-pediadas/",
+    "title": "Accessibility plan",
+    "url": "https://minoapediadas.gr/wp-content/uploads/2024/04/2_%20upd%20siti%20_%CE%A3%CE%91%CE%A0_%CE%94%CE%99%CE%91%CE%92%CE%9F%CE%A5%CE%9B%CE%95%CE%A5%CE%A3%CE%97_%CE%9C%CE%99%CE%9D%CE%A9%CE%91.pdf",
     "page": null,
     "kind": "accessibility plan",
     "covers": [],
-    "form": "unknown",
+    "form": "text",
     "date": null,
-    "terms": "not read yet",
-    "checked": "search result only",
-    "note": "Not opened: the cloud environment does not allow this host."
+    "terms": "not read, nothing to use",
+    "checked": "opened",
+    "note": "Presentation, 79 pages, March 2024: maps grade places as accessible or not. No widths by street."
    },
    {
     "title": "National planning map, layer 6: 300 city blocks filed under ΜΙΝΩΑ ΠΕΔΙΑΔΟΣ",
@@ -2409,11 +2452,10 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 300 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
-  "needs_host": [
-   "minoapediadas.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-31"
  },
  {
@@ -2442,7 +2484,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 67 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2474,7 +2517,8 @@
    "national planning map, layer 6: 1179 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Accessibility plan: only a questionnaire found"
+   "Accessibility plan: only a questionnaire found",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2505,7 +2549,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 140 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2548,7 +2593,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1110 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.palamas.gr"
@@ -2581,7 +2627,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 650 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2606,6 +2653,18 @@
     "note": "Page read: only two consultation presentations and questionnaires are published, no maps."
    },
    {
+    "title": "Mobility plan",
+    "url": "https://www.aegina.gr/svak/SV-AIGINA-2H%20DIAV.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "unknown",
+    "date": null,
+    "terms": "not read",
+    "checked": "search result only",
+    "note": "robots.txt refuses programs; two presentations of the mobility plan, to open by hand."
+   },
+   {
     "title": "National planning map, layer 6: 339 city blocks filed under ΑΙΓΙΝΑΣ",
     "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
     "page": null,
@@ -2624,11 +2683,10 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 339 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
-  "needs_host": [
-   "svak.aegina.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-31"
  },
  {
@@ -2716,7 +2774,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 498 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "dimosmylopotamou.gr"
@@ -2750,7 +2809,8 @@
    "national planning map, layer 6: 91 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Accessibility plan: only a questionnaire found"
+   "Accessibility plan: only a questionnaire found",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2781,7 +2841,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 627 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2793,6 +2854,18 @@
   "population_2021": 12608,
   "status": "planned only",
   "sources": [
+   {
+    "title": "Mobility plan",
+    "url": "https://mwsamos.gr/wp-content/uploads/2023/11/%CE%9C%CE%95%CE%A4%CE%A1%CE%91-%CE%A3%CE%92%CE%91%CE%9A-1.pdf",
+    "page": null,
+    "kind": "mobility plan",
+    "covers": [],
+    "form": "text",
+    "date": null,
+    "terms": "not read, nothing to use",
+    "checked": "opened",
+    "note": "Measures of the mobility plan, 21 pages, November 2023: no widths by street."
+   },
    {
     "title": "National planning map, layer 6: 567 city blocks filed under ΣΑΜΟΥ",
     "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
@@ -2812,7 +2885,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 567 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2843,7 +2917,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1825 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2874,7 +2949,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 229 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2905,7 +2981,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1209 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -2936,7 +3013,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 158 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3024,7 +3102,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 759 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.malian.gov.gr"
@@ -3057,7 +3136,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1196 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3088,7 +3168,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1433 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3131,7 +3212,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 443 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "apokoronas.gov.gr"
@@ -3164,7 +3246,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1411 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3195,7 +3278,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1926 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3226,7 +3310,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 342 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3238,6 +3323,18 @@
   "population_2021": 11417,
   "status": "planned only",
   "sources": [
+   {
+    "title": "Accessibility plan",
+    "url": "https://www.stylida.gr/wp-content/uploads/2024/01/sap_p1_-_analysi_yfistamenis_stylidas.pdf",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "text",
+    "date": null,
+    "terms": "not read, nothing to use",
+    "checked": "opened",
+    "note": "Deliverable 1, today's state, 55 pages, March 2023: says in words that 3 streets of Stylida (Falaron, Lamias, Mitropoleos) have over 1.5 m and that most others are narrow. No table or map of widths."
+   },
    {
     "title": "National planning map, layer 6: 245 city blocks filed under ΣΤΥΛΙΔΑΣ",
     "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
@@ -3257,7 +3354,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 245 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3379,7 +3477,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 173 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3410,7 +3509,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 349 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3441,7 +3541,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 825 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3484,7 +3585,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 414 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "dimospargas.gr"
@@ -3517,7 +3619,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1260 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3606,7 +3709,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 732 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.argosorestiko.gr"
@@ -3639,7 +3743,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 383 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3740,7 +3845,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 495 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.topeiros.gr"
@@ -3773,7 +3879,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 176 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3804,7 +3911,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1220 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3835,7 +3943,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 452 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3878,7 +3987,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 110 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.kalavrita.gr"
@@ -3892,6 +4002,18 @@
   "population_2021": 9178,
   "status": "planned only",
   "sources": [
+   {
+    "title": "Accessibility plan",
+    "url": "https://www.domokos.gr/wp-content/uploads/2022/12/%CE%A02_%CE%94%CE%9F%CE%9C%CE%9F%CE%9A%CE%9F%CE%A3-2.pdf",
+    "page": null,
+    "kind": "accessibility plan",
+    "covers": [],
+    "form": "text",
+    "date": null,
+    "terms": "not read, nothing to use",
+    "checked": "opened",
+    "note": "Deliverable 2, proposals, 221 pages, December 2022: streets to build or rebuild, mostly without a name. No widths of today. Deliverable 1 was not found."
+   },
    {
     "title": "National planning map, layer 6: 257 city blocks filed under ΔΟΜΟΚΟΥ",
     "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
@@ -3911,7 +4033,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 257 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3942,7 +4065,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 400 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3974,7 +4098,8 @@
    "national planning map, layer 6: 65 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Accessibility plan: only a questionnaire found"
+   "Accessibility plan: only a questionnaire found",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -3984,7 +4109,7 @@
   "municipality_el": "Αλίαρτος-Θεσπιές",
   "regional_unit": "Viotia",
   "population_2021": 8778,
-  "status": "to open",
+  "status": "planned only",
   "sources": [
    {
     "title": "Accessibility plan, P2",
@@ -3992,11 +4117,11 @@
     "page": null,
     "kind": "accessibility plan",
     "covers": [],
-    "form": "unknown",
+    "form": "text",
     "date": null,
-    "terms": "not read",
-    "checked": "search result only",
-    "note": "Not opened: host not allowed."
+    "terms": "not read, nothing to use",
+    "checked": "opened",
+    "note": "Deliverable 2, 96 pages, 2023: ramps and works at single places. No widths by street."
    },
    {
     "title": "National planning map, layer 6: 59 city blocks filed under ΑΛΙΑΡΤΟΥ",
@@ -4017,11 +4142,10 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 59 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
-  "needs_host": [
-   "www.aliartos.gov.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-31"
  },
  {
@@ -4062,7 +4186,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 522 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.dimossouliou.gov.gr"
@@ -4095,7 +4220,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 193 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4126,7 +4252,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 273 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4157,7 +4284,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 472 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4188,7 +4316,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 99 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4236,7 +4365,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1008 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4267,7 +4397,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 60 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4310,7 +4441,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 171 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "leros.gr"
@@ -4343,7 +4475,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 446 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4374,7 +4507,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 109 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4405,7 +4539,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 394 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4436,7 +4571,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 302 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4467,7 +4603,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 174 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4498,7 +4635,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 212 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4529,7 +4667,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1140 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4560,7 +4699,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 585 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4591,7 +4731,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 212 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4622,7 +4763,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 151 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4653,7 +4795,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 136 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4701,7 +4844,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 74 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4732,7 +4876,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 208 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4797,7 +4942,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1140 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4817,9 +4963,9 @@
     "covers": [],
     "form": "text",
     "date": null,
-    "terms": "not read yet",
-    "checked": "page read",
-    "note": "Page read: three scenarios and one presentation, no maps or data."
+    "terms": "not read, nothing to use",
+    "checked": "opened",
+    "note": "Presentation of 42 slides and scenario 1, 2023: no widths by street."
    },
    {
     "title": "National planning map, layer 6: 411 city blocks filed under ΣΚΙΑΘΟΥ",
@@ -4840,11 +4986,10 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 411 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
-  "needs_host": [
-   "n-skiathos.gr"
-  ],
+  "needs_host": [],
   "checked_on": "2026-12-31"
  },
  {
@@ -4890,7 +5035,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 529 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4921,7 +5067,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 803 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -4969,7 +5116,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 89 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5000,7 +5148,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 324 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5048,7 +5197,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 411 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5108,7 +5258,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 118 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "www.skopelos.gov.gr"
@@ -5170,7 +5321,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 482 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [
    "spetses.gov.gr"
@@ -5204,7 +5356,8 @@
    "national planning map, layer 6: 376 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "Accessibility plan: only a questionnaire found (May 2023)"
+   "Accessibility plan: only a questionnaire found (May 2023)",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5269,7 +5422,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 636 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5317,7 +5471,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 1220 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5365,7 +5520,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 737 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5413,7 +5569,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 378 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5495,7 +5652,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 62 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5594,7 +5752,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 56 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5659,7 +5818,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 86 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"
@@ -5738,7 +5898,8 @@
    "national catalogue (data.europa.eu): every dataset naming the municipality: none with widths by street",
    "national planning map, layer 6: 268 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
-   "second search: mobility plan, traffic study, widths, parking"
+   "second search: mobility plan, traffic study, widths, parking",
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"

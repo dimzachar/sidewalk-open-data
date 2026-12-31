@@ -206,7 +206,7 @@ A town has no list when fewer than ten of its streets have 100 m of that, when i
 
 - What a town has is read from its widths, so a new town moves to the right place by itself. If its name is not in the name of its municipality, add `"municipality"` to `data/towns/<town>.json`, as for Stavroupoli.
 - The reason comes from `status` in `data/inventory/`, here and in the search box on the map. A new find is written there once, and `REASONS` in the script says which text a status gets. The notes, terms and addresses there are not shown.
-- `nothing found` needs two searches, both in `looked_at`. `planned only` says that the search is not finished, and `to be decided` only that widths were published.
+- `nothing found` needs two searches, both in `looked_at`. `planned only` says that two searches found only the city plan, and `to be decided` only that widths were published.
 
 ## The address of the site
 
