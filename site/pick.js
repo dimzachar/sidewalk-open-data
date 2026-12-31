@@ -38,7 +38,8 @@ const Pick = (() => {
     const box = document.createElement('div'), titles = names.titles;
     box.innerHTML = `<label for="${id}">${title}</label><div class="box"><input id="${id}" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list"><ul id="${id}-list" role="listbox" aria-label="${name}" hidden></ul></div><p class="msg s" role="status"></p>`;
     const input = box.querySelector('input'), list = box.querySelector('ul'), msg = box.querySelector('.msg');
-    let found = [], active = -1, later;
+    let found = [], active = -1, later, asked = 0;
+    let coming = false, waiting = false; // whether the names are on their way, and whether Enter was pressed meanwhile
     const shut = () => { clearTimeout(later); list.hidden = true; active = -1; input.ariaExpanded = 'false'; input.removeAttribute('aria-activedescendant'); };
     const mark = i => {
       active = i; [...list.children].forEach((e, n) => (e.ariaSelected = String(n === i)));
@@ -55,10 +56,13 @@ const Pick = (() => {
       try { await take(o); if (msg.textContent === W('loading')) msg.textContent = ''; } catch (e) { msg.textContent = W('not_loaded'); console.error(e); }
     }
     async function offer() {
-      const typed = input.value.trim(); shut();
+      const typed = input.value.trim(), turn = ++asked; coming = waiting = false; shut();
       if (typed.length < 2) return void tell('');
       if (!names.ready()) { tell(W('loading'));
-        try { await names.load(); } catch (e) { console.error(e); msg.textContent = W('not_loaded'); return; } if (input.value.trim() !== typed) return; }
+        coming = true;
+        try { await names.load(); } catch (e) { if (turn === asked) coming = waiting = false; console.error(e); msg.textContent = W('not_loaded'); return; }
+        if (turn !== asked || input.value.trim() !== typed) return;
+        coming = false; }
       const here = near(), only = areas === 'only', hits = only ? [] : names.search(typed, here, titles).streets, about = areas && typed.length > 2 ? names.around(typed, here, titles) : [], whole = about.filter(o => o.whole);
       const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, only ? SHOWN : 3)];
       const lost = typed.length > 2 && names.missing(typed, !hits.length && !about.length); // a town that is not on the map comes first, because streets are named after it
@@ -67,6 +71,7 @@ const Pick = (() => {
       const town = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
       tell(found.length ? '' : W(town ? 'only_town' : 'none'));
       mark(found.length ? 0 : -1);
+      if (waiting) { waiting = false; if (found.length) return choose(found[0]); } // no guess is taken, as with Enter later on
       if (typed.length > 2 && !found.length && !town) later = setTimeout(nearest, PAUSE, typed);
     }
     /** Offers the nearest names, of what this box takes. None is marked, so Enter takes no guess for the answer. */
@@ -83,10 +88,11 @@ const Pick = (() => {
       if (lead) list.dataset.lead = lead; else delete list.dataset.lead;
       list.hidden = !found.length; input.ariaExpanded = String(!!found.length);
     }
-    input.oninput = offer; input.onfocus = () => input.select(); input.onblur = () => { const said = msg.textContent; shut(); if (shown()) label(), Towns.released(() => { if (msg.textContent === said) msg.textContent = ''; }); };
+    input.oninput = offer; input.onfocus = () => input.select(); input.onblur = () => { waiting = false; const said = msg.textContent; shut(); if (shown()) label(), Towns.released(() => { if (msg.textContent === said) msg.textContent = ''; }); };
     input.onkeydown = e => {
       if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !list.hidden) e.preventDefault(), mark(active < 0 && e.key === 'ArrowUp' ? found.length - 1 : (active + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length);
       else if (e.key === 'Enter' && active >= 0) e.preventDefault(), choose(found[active]);
+      else if (e.key === 'Enter' && coming && input.value.trim().length > 1) e.preventDefault(), (waiting = true);
       else if (e.key === 'Escape' && !list.hidden) e.preventDefault(), shut();
     };
     list.onmousedown = e => e.preventDefault(); // the field keeps the focus, so the list is still there for the click
