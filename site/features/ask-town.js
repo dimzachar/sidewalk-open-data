@@ -62,7 +62,7 @@ const words = l => {
 const surveyKey = town => { const at = TOWNS[town]; return `survey.${at.surveyed}${at.views.includes('obstacles') ? '.blocks' : at.walk_classes ? '.' + at.walk_classes : TEXT[`survey.${at.surveyed}.${town}`] ? '.' + town : ''}`; };
 
 /** Whether since.<town> is about this stretch. Where the towns of a municipality lie far apart, it is only about those that say "built" (map.apart). */
-const builtSince = p => !!TEXT['since.' + p.settlement] && Summary.nearest(TOWNS[p.settlement].apart || [{ built: true }], Summary.middle(p.xy)).built === true;
+const builtSince = p => !!TEXT['since.'+p.settlement] && Summary.nearest(TOWNS[p.settlement].apart || [{ built: true }], Summary.middle(p.xy)).built === true;
 
 /** Where the widths of these stretches come from, as lines of the text. */
 function origin(l, stretches, town, sources) {
