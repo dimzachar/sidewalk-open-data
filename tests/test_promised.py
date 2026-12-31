@@ -95,7 +95,7 @@ def test_the_letter_about_a_proven_street_names_the_promise(visit, street):
     page = ready(visit(town='lamia')); find(page, street); page.click('#feature-street-ask-town > summary'); area = page.locator('#ask-body'); area.wait_for(); text = area.input_value()
     pages = sorted({s[0] for s in PLAN['sections'] if s[2] == street}); assert f'σελίδες {pages[0]}–{pages[-1]}' in text and f'{len(WIDTHS[street])} τμήματα' in text and '50 έως 70 εκ.' in text and 'έχει ετοιμάσει μελέτη' in text
     assert all(PLAN[k]['url'] in text for k in ('plan', 'approved', 'later')); assert_the_deadline_has_its_condition(text, 'el', '2/11/2026')
-    page.click('#feature-street-ask-town details summary'); assert_the_deadline_has_its_condition(page.inner_text('#ask-english'), 'en', '2 November 2026'); assert not page.problems
+    page.click('#feature-street-ask-town #ask-translated summary'); assert_the_deadline_has_its_condition(page.inner_text('#ask-english'), 'en', '2 November 2026'); assert not page.problems
 
 def test_the_letter_about_another_street_does_not(visit):
     page = ready(visit(town='lamia')); find(page, 'Θερμοπυλών'); page.click('#feature-street-ask-town > summary'); page.locator('#ask-body').wait_for()
