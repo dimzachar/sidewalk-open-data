@@ -7,6 +7,7 @@ import build_stops
 import build_worst
 import town_files
 from conftest import ROOT, painted, stretch
+from test_report import report
 
 DATA, OUT = str(ROOT / 'data'), str(ROOT / '_site')
 
@@ -72,3 +73,10 @@ def test_fix_first_ranks_none_of_them(visit):
     assert names and not {'Περ. Σταύρου', 'Αρεθούσης', 'Ελευθερίου Βενιζέλου'} & set(names)
     stretch(page, 'chalkida', lambda p: p['street_name'] == 'Αρεθούσης'); page.locator('#m-fix').click()
     page.get_by_text('Not ranked: the sidewalks were rebuilt after the recording').wait_for()
+
+
+def test_the_printed_report_names_none_of_them(visit):
+    """Its table of short gaps goes through all streets of the town by itself, and Αρεθούσης had one before it was rebuilt."""
+    page = visit(town='chalkida'); report(page); paper = page.locator('#paper').text_content()
+    assert page.locator('#paper-gaps tbody tr').count() and not [w['street'] for w in WORKS['chalkida'] if not w['part'] and w['street'] != 'Αντωνίου' and w['street'] in paper]
+    assert not page.problems
