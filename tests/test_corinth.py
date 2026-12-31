@@ -2,11 +2,13 @@
 import csv, json, re, sys
 from collections import Counter
 import numpy as np
+import pytest
 from shapely.geometry import LineString, Point
 from conftest import choose, views
 from picture_town import ROOT, Town
 from test_map import colours, ready
 from test_ask_town import opened as letter
+from test_report import report
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_city_plan as plans, build_corinth as build, map_layer as ml
 
@@ -96,3 +98,10 @@ def test_what_was_rebuilt_since_the_drawing_is_said_in_the_letters(visit):
     assert all(re.findall(r'href="https://([^/]+)/[^"]*-(\d+)-2026-', x) == [('korinthos.gr', '134'), ('korinthos.gr', '50')] and x.count('href=') == 2 for x in notes.values())      # the municipality's own pages, which name no street
     page = ready(visit(town='corinth', locale='en-GB'), False); letter(page, 'Αποστόλου Παύλου')
     assert since['el'] in page.input_value('#ask-body') and since['en'] in page.locator('#ask-english').text_content() and not page.problems
+
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+def test_the_council_is_asked_whether_the_two_extended_projects_are_finished(visit, locale):
+    lang = locale[:2]; text = json.loads((ROOT / '_site/corinth-question.json').read_text(encoding='utf8'))[lang]; asked = [x for x in text[2].split('\n') if '134/2026' in x]
+    assert len(asked) == 1 and '50/2026' in asked[0] and asked[0].endswith({'el': ';', 'en': '?'}[lang]) and all(f'-{n}-2026-' in text[-2] for n in (134, 50))
+    whole = '\n'.join(text); assert not re.search(r'\blate\b|overdue|unfinished|delay|εκπρόθεσμ|καθυστ|ημιτελ', whole) and 'Παύλου' not in whole      # no page of the municipality says so, or names a street
+    page = ready(visit(town='corinth', locale=locale)); sheets = report(page); assert len(sheets) <= 4 and '134/2026' in ' '.join(p.get_text() for p in sheets) and not page.problems
