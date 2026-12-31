@@ -981,7 +981,7 @@
   "municipality_el": "Λουτράκι-Περαχώρα-Άγιοι Θεόδωροι",
   "regional_unit": "Corinthia",
   "population_2021": 21925,
-  "status": "planned only",
+  "status": "summary only",
   "sources": [
    {
     "title": "National planning map, layer 6: 911 city blocks filed under ΛΟΥΤΡΑΚΙΟΥ-ΑΓΙΩΝ ΘΕΟΔΩΡΩΝ",
@@ -996,6 +996,21 @@
     "terms": "none found",
     "checked": "opened",
     "note": "Counted only, no street measured. Annulled plans are not marked."
+   },
+   {
+    "page": null,
+    "kind": "other study",
+    "form": "text",
+    "date": "2023-01",
+    "terms": "non-commercial use and reproduction with the source named, if the result stays free to read; any other use needs written permission (https://loutraki.gov.gr/terms-of-use/)",
+    "checked": "opened",
+    "title": "Traffic study of central Loutraki, in decision 1/2023 of the Quality of Life Committee",
+    "url": "https://loutraki.gov.gr/wp-content/uploads/2023/01/apofasi-epitropi-poiotitas-zois-2023-1.pdf",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "note": "Widths of the road and of both sidewalks in words, one figure for each side of a whole street, for eight central streets, measured before the rebuild for the open mall. Panagias Giatrissas and Solomou were finished by 30 October 2025, Xenofontos and Boleti were started then, and works on Eleftheriou Venizelou were announced for April 2026. Not used, because the widths would be wrong today."
    }
   ],
   "looked_at": [
@@ -1003,7 +1018,10 @@
    "national planning map, layer 6: 911 city blocks",
    "first search, on the town's own website where its address was known: accessibility plan, widths of sidewalks",
    "second search: mobility plan, traffic study, widths, parking",
-   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study"
+   "search by the municipality's name (31 December 2026): accessibility plan, sidewalks, traffic study",
+   "decision 1/2023 of the Quality of Life Committee, 85 pages, opened: widths of eight streets from before a rebuild",
+   "https://loutraki.gov.gr/deltia-typoy/synechizetai-to-open-mall-loytrakioy-nea-fasi-ergasion-kai-diasfalismeni-chrimatodotisi/ (30 October 2025: two streets rebuilt, two started)",
+   "https://loutraki.gov.gr/deltia-typoy/anoichto-kentro-emporioy-loytrakioy-a-fasi-paremvaseon-stin-odo-el-venizeloy/ (7 April 2026: works on Eleftheriou Venizelou)"
   ],
   "needs_host": [],
   "checked_on": "2026-12-31"

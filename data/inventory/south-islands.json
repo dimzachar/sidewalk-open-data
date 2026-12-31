@@ -471,8 +471,23 @@
   "municipality_el": "Κόρινθος",
   "regional_unit": "Corinthia",
   "population_2021": 56437,
-  "status": "planned only",
+  "status": "ready",
   "sources": [
+   {
+    "title": "Traffic study of the city of Corinth, phase A, drawing Α-2, geometric characteristics of the main road network (DENCO, May 2024)",
+    "url": "https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_",
+    "page": null,
+    "kind": "other study",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "form": "vector",
+    "date": "2024-05",
+    "terms": "none found",
+    "checked": "opened",
+    "note": "251 cross-sections in metres on the main streets, each sidewalk apart. The folder is closed to programs: the drawing was downloaded by hand on 2026-12-31. The page of terms on korinthos.gr is empty."
+   },
    {
     "title": "City blocks, layer 6 of the national planning map of the Technical Chamber of Greece",
     "url": "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer/6",
@@ -523,7 +538,7 @@
    "www.korinthos.gr, 2026-12-27: closes the connection after 13 seconds, as without www"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-28"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Chios",
@@ -604,10 +619,11 @@
   "looked_at": [
    "own GIS site: https://kalymnos.gr/erga-se-charti/, a map of municipal projects only (page not opened)",
    "oldsite.kalymnos.gov.gr: two files could not be read",
-   "tried again 2026-12-27: kalymnos.gr now links deliverable 1 of the accessibility plan and phase A of the mobility plan. Both were read"
+   "tried again 2026-12-27: kalymnos.gr now links deliverable 1 of the accessibility plan and phase A of the mobility plan. Both were read",
+   "first report of the mobility plan, 64 pages, opened: no sidewalk widths"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-27"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Syros-Ermoupoli",
@@ -1124,10 +1140,11 @@
    "Search: Δήμος Άνδρου Μήλου Κέας Καρπάθου Σχέδιο Αστικής Προσβασιμότητας ΣΒΑΚ πλάτος πεζοδρομίων οδών παραδοτέο",
    "data.europa.eu catalogue: all map layers published by Greek municipalities, searched by town: no width layer",
    "second search: data.europa.eu, all Greek datasets naming the town: no street or block layer",
-   "second search: Καρπάθου Πηγάδια ΣΑΠ ΣΒΑΚ παραδοτέο; Κάρπαθος κυκλοφοριακή μελέτη πλάτος"
+   "second search: Καρπάθου Πηγάδια ΣΑΠ ΣΒΑΚ παραδοτέο; Κάρπαθος κυκλοφοριακή μελέτη πλάτος",
+   "karpathos.gr refuses automated readers: nothing on it was opened"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Milos",

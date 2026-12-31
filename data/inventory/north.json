@@ -387,15 +387,31 @@
     "terms": "none found",
     "checked": "opened",
     "note": "Gross sidewalk width was scored on 300 sections, but only the shares are published: 42% up to 1.5 m, 38% between, 20% at least 2.05 m. The section scores are not in the file."
+   },
+   {
+    "page": "1-4: 4; 2-4: 1-38; 3-4: 1-21",
+    "kind": "other study",
+    "form": "text",
+    "date": "2023-08",
+    "terms": "none found",
+    "checked": "opened",
+    "title": "Redesign of central streets, technical descriptions, parts 1 to 3 of 4",
+    "url": "https://www.komotini.gr/sites/default/files/2023-10/tehnikiperigrafi1-4.pdf",
+    "covers": [
+     "carriageway",
+     "sidewalk"
+    ],
+    "note": "Existing sidewalk widths in words for the central streets in the study, as the narrowest and widest of a whole street, such as 0.67 to 2.08 m. No map, and no place for each width. Parts 2-4 and 3-4 are beside it. Part 4-4 holds the planned cross sections."
    }
   ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
    "https://svak.komotini.gr/",
-   "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf"
+   "search: ΣΒΑΚ Δήμος Καβάλας Δράμας Ξάνθης Κομοτηνής Αλεξανδρούπολης πλάτος πεζοδρομίων πλάτος οδών χάρτης παραδοτέο pdf",
+   "four technical descriptions on www.komotini.gr, 111 pages, opened: ranges per street, no widths by stretch"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-27"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Drama",
@@ -493,12 +509,13 @@
   ],
   "looked_at": [
    "own GIS site: none found (homepage links and the public ArcGIS catalogue)",
-   "search: Δήμος Θέρμης ΣΒΑΚ αναθεώρηση παραδοτέο ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων thermi.gov.gr"
+   "search: Δήμος Θέρμης ΣΒΑΚ αναθεώρηση παραδοτέο ανάλυση υφιστάμενης κατάστασης πλάτος πεζοδρομίων thermi.gov.gr",
+   "both summaries on thermi.gov.gr opened, 21 and 70 pages: totals only, no full report linked"
   ],
   "needs_host": [
    "thermi.gov.gr"
   ],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Ampelokipoi-Menemeni",
@@ -524,12 +541,13 @@
   ],
   "looked_at": [
    "own GIS site: survey drawings as PDF on the municipality site, in a folder its robots rules close: not opened",
-   "search: Δήμος Αμπελοκήπων-Μενεμένης ΣΒΑΚ πλάτος πεζοδρομίων χάρτης παραδοτέο"
+   "search: Δήμος Αμπελοκήπων-Μενεμένης ΣΒΑΚ πλάτος πεζοδρομίων χάρτης παραδοτέο",
+   "www.ampelokipi-menemeni.gr closes its folder of files to automated readers: nothing in it was opened"
   ],
   "needs_host": [
    "www.ampelokipi-menemeni.gr"
   ],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Pavlos Melas",
@@ -951,10 +969,11 @@
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
    "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
-   "council decision 435 on traffic rules, January 2025, and a decision of July 2026, both on pilea-hortiatis.gr (failed to open)"
+   "council decision 435 on traffic rules, January 2025, and a decision of July 2026, both on pilea-hortiatis.gr (failed to open)",
+   "pilea-hortiatis.gr refuses automated readers: its two traffic decisions were not opened"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Xanthi",
@@ -1269,10 +1288,11 @@
    "search: Σχέδιο Αστικής Προσβασιμότητας Π1 ανάλυση πλάτος πεζοδρομίων Δήμος Κιλκίς Σερρών Κατερίνης Πολυγύρου Λαγκαδά Θέρμης Ωραιοκάστρου Δέλτα pdf",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md"
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
+   "technical report of 2023 for one road, 32 pages, opened: mostly planned widths"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Thasos",
