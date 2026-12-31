@@ -151,11 +151,11 @@ const Find = (() => {
       return { number, streets: all.slice(0, SHOWN), more: Math.max(0, all.length - SHOWN) };
     }
     /** Of the places in list, those with every typed word in one of their names (as called() writes them), or in the name of their town. A number must be the same: 7 is not 74.
-        ways are the typed words, and kind says that one such as "school" is among them. numbers: a number alone is enough, as in the list of one town's schools (among). */
+        ways are the typed words, and kind says that one such as "school" is among them. numbers: a number alone is enough, as in the list of one town's schools (among), and whole then has those that fit without the name of their town. */
     function fitting(typed, list, titles, numbers) {
-      const q = kindly(typed).filter(w => !['of', 'the'].includes(w)), towns = {}, out = [];
+      const q = kindly(typed).filter(w => !['of', 'the'].includes(w)), towns = {}, out = [], whole = new Set();
       const ways = q.map(w => ({ w, digits: w.match(DIGITS)?.[0], sounds: [...new Set([w, w.replace(/x/g, 'h'), ...(Object.hasOwn(EITHER, w) ? EITHER[w] : [])].map(hear))], ends: new Set(q.length < 2 || w.length < WHOLE ? [] : belongs(w).map(hear)) })), kind = q.some(w => KIND_WORDS.some(k => hear(k) === hear(w)));
-      if (!numbers && !ways.some(o => !o.digits)) return { out, ways, kind };
+      if (!numbers && !ways.some(o => !o.digits)) return { out, whole, ways, kind };
       const has = ({ w, digits, sounds, ends }, [p, s, number]) => (digits ? number === digits : p.startsWith(w) || ends.has(s) || sounds.some(x => s.startsWith(x)));
       const loose = Object.fromEntries(Object.entries(LOOSE).map(([kind, all]) => [kind, new Set(ways.filter(({ w }) => w.length > 1 && all.some(k => hear(k).startsWith(hear(w)))))])); // also the "σχ." of "5ο δημ. σχ."
       const names = a => (towns[a] ||= titles(a).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]]));
@@ -164,11 +164,12 @@ const Find = (() => {
       for (const o of list) {
         const fits = o.names.some(name => {
           const own = ways.filter(t => name.some(n => has(t, n)));
+          if (numbers && own.length === ways.length) whole.add(o);
           return own.some(t => numbers || !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (loose[o.kind]?.has(t) || town(o).some(n => has(t, n)))));
         });
         if (fits) out.push(o);
       }
-      return { out, ways, kind };
+      return { out, whole, ways, kind };
     }
     /** The schools and health services that fit, the likeliest first. kind says that a place is meant and not a street, and own how many of all that fit are in the town here. */
     function near(typed, here, titles) {
@@ -177,8 +178,14 @@ const Find = (() => {
       out.sort((a, b) => (b.town === here) - (a.town === here) || named.get(b) - named.get(a) || !!a.outside - !!b.outside || b.size - a.size || BY_NUMBER.compare(a.place, b.place));
       return { places: out.slice(0, PLACES), more: Math.max(0, out.length - PLACES), own: out.filter(o => o.town === here).length, kind };
     }
-    /** The same for a list that a page has already, in the order of the list: the schools of one town, each {names, kind, next}. It needs no load(). */
-    const among = (typed, list, titles) => fitting(typed, list, titles, true).out;
+    /** The same for a list that a page has already: the schools of one town, each {names, line, kind, next}. It needs no load(). line: all the names of one place in one, which count only when all of it is typed. First the one with just the typed name, because Enter takes it, then those with every word in their own name:
+        in Λυκόβρυση-Πεύκη "1ο Γυμνάσιο Πεύκης" also fits that of Λυκόβρυση, by the name of the town. Otherwise the order of the list stays. */
+    const among = (typed, list, titles) => {
+      const { out, whole, ways } = fitting(typed, list, titles, true), same = ([p, s, number], t) => (t.digits ? number === t.digits : p === t.w || t.sounds.includes(s));
+      const just = o => [...o.names, ...o.line].some(name => ways.every(t => name.some(n => same(n, t))) && name.every(n => n[0] === 'γενικο' || ways.some(t => same(n, t)))); out.push(...list.filter(o => !out.includes(o) && just(o)));
+      const rank = new Map(out.map(o => [o, just(o) ? 0 : whole.has(o) ? 1 : 2]));
+      return out.sort((a, b) => rank.get(a) - rank.get(b));
+    };
     /** The neighbourhoods, squares and villages with every typed word in their name, or in the name of their town. whole ones have no word more than was typed. "Acropolis" is also Ακρόπολη. */
     function around(typed, here, titles) {
       const q = words(plain(typed)).filter(w => !EXTRA.has(w)).map(w => [w, hear(w), hear(w.replace(/x/g, 'h')), ...(w === SQUARE ? [hear('πλατεια')] : w.endsWith('polis') ? [hear(w.slice(0, -1))] : [])]), towns = {}, out = [];
