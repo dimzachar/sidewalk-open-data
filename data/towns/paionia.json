@@ -157,8 +157,8 @@
   }
  },
  "finding": {
-  "en": "The municipality’s own accessibility plan (part 1, page 74) finds a complete lack of accessibility on 25% of the walking routes in Polykastro.",
-  "el": "Το Σχέδιο Αστικής Προσβασιμότητας του ίδιου του δήμου (παραδοτέο Π1, σελίδα 74) βρίσκει πλήρη έλλειψη προσβασιμότητας στο 25% των διαδρομών πεζής μετακίνησης στο Πολύκαστρο.",
+  "en": "The municipality’s own accessibility plan (part 1, February 2023, page 74) finds a complete lack of accessibility on 25% of the walking routes in Polykastro.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας του ίδιου του δήμου (παραδοτέο Π1, Φεβρουάριος 2023, σελίδα 74) βρίσκει πλήρη έλλειψη προσβασιμότητας στο 25% των διαδρομών πεζής μετακίνησης στο Πολύκαστρο.",
   "why": {
    "en": "The share above counts widths only, in all three towns.",
    "el": "Το ποσοστό πιο πάνω μετρά μόνο τα πλάτη, και στις τρεις πόλεις."
@@ -167,7 +167,6 @@
  },
  "access_plan": {
   "approved": false,
-  "online": true,
   "en": "The municipality has published both parts of its accessibility plan, the first of February 2023.",
   "el": "Ο δήμος έχει δημοσιεύσει και τα δύο παραδοτέα του Σχεδίου Αστικής Προσβασιμότητάς του, το πρώτο του Φεβρουαρίου 2023.",
   "url": "https://paionia.gov.gr/%CE%AD%CF%81%CE%B3%CE%B1/2023-03-18_sap",
