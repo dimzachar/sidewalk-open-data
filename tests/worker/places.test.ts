@@ -207,3 +207,14 @@ it("puts the town that is spelt as it was typed first, of two that sound the sam
 	expect(await order("Πυλί")).toEqual(["also_a_town_that_is_not_on_the_map", "also_a_town_with_data"]);
 	expect((await ask("list_towns", { town: "Ηρακλειά" })).not_on_the_map?.[0].name_el).toBe("Ηρακλειά");
 });
+
+it("offers the place for a slip also when a town that is not on the map has a word of its name", async () => {
+	const { on_the_map, did_you_mean, not_on_the_map } = await ask("find_places", { name: "Πλατεία Αγίας Παρακσευής" }); // Αγιά is a town
+	expect(on_the_map).toBeUndefined();
+	expect(did_you_mean?.places?.[0].name).toBe("Πλατεία Αγίας Παρασκευής");
+	expect(not_on_the_map?.[0].name_el).toBe("Αγιά");
+	expect(await ask("find_places", { name: "λιμάνι Αίγινας" })).toMatchObject({
+		on_the_map: false,
+		not_on_the_map: [{ name_el: "Αίγινα" }],
+	});
+});
