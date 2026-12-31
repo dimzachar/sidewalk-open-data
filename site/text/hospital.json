@@ -28,5 +28,6 @@
  "hospital.note.osm": {"en": "The hospitals, health centres, clinics, diagnostic centres, care homes and day centres come from OpenStreetMap. Some may be missing or closed. Pharmacies are not counted, nor are practices of one doctor where OpenStreetMap shows that they are one. Where the entrance is was not recorded.", "el": "Τα νοσοκομεία, τα κέντρα υγείας, οι κλινικές, τα διαγνωστικά κέντρα, οι μονάδες φροντίδας και τα κέντρα ημέρας προέρχονται από το OpenStreetMap. Μερικά μπορεί να λείπουν ή να έχουν κλείσει. Τα φαρμακεία δεν μετρούν, ούτε τα ιατρεία ενός γιατρού όπου φαίνεται στο OpenStreetMap ότι είναι τέτοια. Το πού είναι η είσοδος δεν έχει καταγραφεί."},
  "hospital.osm": {"en": "Health services: © OpenStreetMap contributors.", "el": "Μονάδες υγείας: © συνεισφέροντες του OpenStreetMap."},
  "hospital.counted_none": {"en": "According to the published widths, {bad} m of street within {near} m of the building have no sidewalk on either side.", "el": "Σύμφωνα με τα δημοσιευμένα πλάτη, {bad} μ. δρόμων σε ακτίνα {near} μ. από τη μονάδα δεν έχουν πεζοδρόμιο σε καμία πλευρά."},
- "hospital.place": {"en": "the building", "el": "τη μονάδα"}
+ "hospital.place": {"en": "the building", "el": "τη μονάδα"},
+ "hospital.none": {"en": "No place here has this name. Empty the field to see them all.", "el": "Καμία μονάδα υγείας εδώ δεν έχει αυτό το όνομα. Αδειάστε το πεδίο για να τις δείτε όλες."}
 }

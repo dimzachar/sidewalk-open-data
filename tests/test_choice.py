@@ -25,11 +25,11 @@ def opened(visit, path, **more):
     page = visit(390, 844, town='', **more); page.add_init_script(HEAR); page.goto(page.site + path); page.locator('main:visible #town').wait_for()
     page.wait_for_timeout(100); return page      # HEAR knows a place for messages a moment after it came
 
-@pytest.mark.parametrize('own, lang', [('school', 'el'), ('hospital', 'en'), ('stop', 'en')])
-def test_the_arrow_keys_reach_every_town_and_every_place(visit, own, lang):
+@pytest.mark.parametrize('own, lang, down', [('school', 'el', 4), ('hospital', 'en', 3), ('stop', 'en', 3)])      # to a town with a short list. The long ones are in test_place_field.py
+def test_the_arrow_keys_reach_every_town_and_every_place(visit, own, lang, down):
     page = on_the_list(visit, own, lang); town, place = f'town-{lang}', f'place-{lang}'
-    for _ in range(3): page.keyboard.press('ArrowDown')
-    assert focus(page) == town and page.locator(f'#{place}').is_disabled() and page.evaluate('t => document.getElementById(t).selectedIndex', town) == 3; third = page.input_value(f'#{town}')
+    for _ in range(down): page.keyboard.press('ArrowDown')
+    assert focus(page) == town and page.locator(f'#{place}').is_disabled() and page.evaluate('t => document.getElementById(t).selectedIndex', town) == down; third = page.input_value(f'#{town}')
     assert page.evaluate('heard') == [TEXT['school.enter'][lang]]      # once, and not for every line
     page.keyboard.press('Enter'); page.wait_for_function('p => document.activeElement.id === p', arg=place)
     page.keyboard.press('ArrowDown'); page.keyboard.press('ArrowDown'); second = page.input_value(f'#{place}'); assert focus(page) == place and page.url.endswith(f'/{LIST[own]}')
@@ -62,7 +62,7 @@ def test_a_town_that_does_not_load_leaves_the_focus_in_its_field(visit):
 
 @pytest.mark.parametrize('own', LIST)
 def test_who_chose_on_the_list_starts_at_the_name_of_the_place(visit, own):
-    page = on_the_list(visit, own, 'en'); page.keyboard.type('Ath'); page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.id === 'place-en'"); page.keyboard.press('ArrowDown'); page.keyboard.press('Enter')
+    page = on_the_list(visit, own, 'en'); page.keyboard.type('Ath'); page.keyboard.press('Enter'); page.wait_for_function("document.activeElement.id === 'place-en-name'"); page.keyboard.press('ArrowDown'); page.keyboard.press('Enter')
     page.wait_for_url(f'**/{own}*/**'); page.wait_for_function("document.activeElement.matches('main:not([hidden]) h1')"); assert page.evaluate('scrollY') == 0 and page.locator('main:visible .found').count() == 1 and not page.problems
 
 def test_who_went_on_with_the_keyboard_stays_there(visit):

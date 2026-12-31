@@ -9,6 +9,7 @@
    tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
 import { beside as near_, called as called_, esc, named, placeChoices, townChoices, words as said, written } from './place-names.js';
 import { chosen } from './choice.js';
+import { fieldOf, typed } from './place-field.js';
 import { figure } from './number.js';
 const told = document.getElementById('known'), { page: own, whole: list, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
@@ -202,8 +203,9 @@ async function build(focus) {
   const [one, two] = box.querySelectorAll('select'), go = hash => { history.pushState(null, '', `/${own}${hash}`); build(true); };
   const line = box.querySelector('[role=status]'), say = line.textContent, enter = () => { line.textContent = W('enter'); };
   if (say) { line.textContent = ''; setTimeout(() => { line.textContent = say; }, 100); } // a screen reader reads a message only when its place was there, empty, before it
-  chosen(one, () => { if (one.value) { history.replaceState(null, '', `/${own}#${one.value}`); build().then(() => main.querySelector(main.querySelector('#place:enabled') ? '#place' : '#town')?.focus()); } }, enter);
+  chosen(one, () => { if (one.value) { history.replaceState(null, '', `/${own}#${one.value}`); build().then(() => { const place = main.querySelector('#place:enabled'); (place ? fieldOf(place) : main.querySelector('#town'))?.focus(); }); } }, enter);
   chosen(two, () => two.value && go(`#${town}/${two.value}`), enter);
+  if (t) typed(two, { W, l, own, places: t.places, titles: Object.values(towns[town]), go: at => go(`#${town}/${at}`) });
   const english = document.querySelector('a#lang'); // on a page in Greek only
   if (english) english.href = s ? link(town, s) : `/${own}`;
   if (!s) return;

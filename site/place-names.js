@@ -11,4 +11,6 @@ export const called = (W, l, s) => (s.name ? written(l, s.name) : beside(W, l, s
 export const named = (W, l, s) => (s.name ? beside(W, l, s, called(W, l, s)) : called(W, l, s));
 const byName = new Intl.Collator('el', { numeric: true }).compare, option = (value, label, on) => `<option value="${value}"${on ? ' selected' : ''}>${esc(label)}</option>`;
 export const townChoices = (W, l, towns, town) => (town ? '' : option('', W('choose'), true)) + Object.entries(towns).sort((a, b) => byName(a[1][l], b[1][l])).map(([n, name]) => option(n, name[l], n === town)).join('');
-export const placeChoices = (W, l, places) => option('', W('choose'), true) + places.map(s => [named(W, l, s), s.at.join()]).sort((a, b) => byName(a[0], b[0])).map(([name, at]) => option(at, name)).join('');
+/** The places as they stand in a list: {name, at, place}, in the order of their names and numbers. */
+export const inOrder = (W, l, places) => places.map(place => ({ name: named(W, l, place), at: place.at.join(), place })).sort((a, b) => byName(a.name, b.name));
+export const placeChoices = (W, l, places) => option('', W('choose'), true) + inOrder(W, l, places).map(({ name, at }) => option(at, name)).join('');

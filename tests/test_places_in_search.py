@@ -56,8 +56,8 @@ def test_without_scripts_the_words_are_there(browser, site):
     path, (_, _, s) = next(iter(OWN.items())); context = browser.new_context(java_script_enabled=False); page = context.new_page(); page.goto(f'{site.url}el/{path}'); assert page.inner_text('h1') == s['name'] and figure(s['metres'][0], 'el') in page.inner_text('.big'); context.close()
 
 def test_another_school_chosen_there_changes_the_link_to_english(visit):
-    path, (town, t, s) = next((p, x) for p, x in OWN.items() if p.startswith('school/athens/')); other = next(x for x in t['places'] if x['streets'] and x['at'] != s['at']); value = ','.join(map(str, other['at']))
-    page = visit(390, 844, town='', locale='el-GR'); page.goto(f'{page.site}el/{path}'); page.locator('.pic img').wait_for(); page.select_option('#place', value); page.wait_for_url(f"{page.site}{address('school', town, other)}"); page.locator('.pic img').wait_for()
+    path, (town, t, s) = next((p, x) for p, x in OWN.items() if p.startswith('school/athens/')); other = next(x for x in t['places'] if x['streets'] and x['name'] and x['at'] != s['at'])
+    page = visit(390, 844, town='', locale='el-GR'); page.goto(f'{page.site}el/{path}'); page.locator('.pic img').wait_for(); page.fill('#place-name', other['name']); page.locator('[role=option]:visible').get_by_text(other['name'], exact=True).click(); page.wait_for_url(f"{page.site}{address('school', town, other)}"); page.locator('.pic img').wait_for()
     assert page.get_attribute('#lang', 'href').endswith('/' + address('school', town, other)); page.go_back(); page.wait_for_function('n => document.querySelector("h1").textContent === n', arg=s['name']); assert page.url == f'{page.site}el/{path}' and not page.problems
 
 def test_a_greek_address_of_a_place_that_moved_still_leads_to_it(visit):

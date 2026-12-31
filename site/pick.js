@@ -33,10 +33,11 @@ const Pick = (() => {
 
   /** A search box: {box, msg, label}. box is the element, msg the line under it, and label() writes what is chosen into the field.
       id and label (HTML) of the field, and name for its list. W gives the page's texts. areas: whether neighbourhoods are offered too, or 'only' for no streets. near() is a town whose streets come first.
+      all: for a box over a list that the page has already, instead of the names: all(typed) gives those that fit, each with its name, and all of them for nothing typed. hint is what an empty field says.
       where(o) says in HTML which town a street is in, shown() what is chosen, and choose(o) takes the street or neighbourhood that was picked. */
-  function box({ id, label: title, name, W, lang, towns, names, areas, near, where, shown, choose: take }) {
-    const box = document.createElement('div'), titles = names.titles;
-    box.innerHTML = `<label for="${id}">${title}</label><div class="box"><input id="${id}" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list"><ul id="${id}-list" role="listbox" aria-label="${name}" hidden></ul></div><p class="msg s" role="status"></p>`;
+  function box({ id, label: title, name, W, lang, towns, names, areas, near, all, hint = '', where, shown, choose: take }) {
+    const box = document.createElement('div'), titles = names?.titles;
+    box.innerHTML = `<label for="${id}">${title}</label><div class="box"><input id="${id}" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-list"${hint && ` placeholder="${esc(hint)}"`}><ul id="${id}-list" role="listbox" aria-label="${name}" hidden></ul></div><p class="msg s" role="status"></p>`;
     const input = box.querySelector('input'), list = box.querySelector('ul'), msg = box.querySelector('.msg');
     let found = [], active = -1, later, asked = 0;
     let coming = false, waiting = false; // whether the names are on their way, and whether Enter was pressed meanwhile
@@ -57,6 +58,11 @@ const Pick = (() => {
     }
     async function offer() {
       const typed = input.value.trim(), turn = ++asked; coming = waiting = false; shut();
+      if (all) {
+        found = all(typed); fill();
+        tell(found.length ? '' : W('none')); mark(typed && found.length ? 0 : -1); // with nothing typed none is marked, so that Enter chooses nothing by itself
+        return;
+      }
       if (typed.length < 2) return void tell('');
       if (!names.ready()) { tell(W('loading'));
         coming = true;
@@ -84,12 +90,18 @@ const Pick = (() => {
     }
     /** Writes what was found into the list. lead stands above guesses. */
     function fill(lead) {
-      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="${id}-${i}" aria-selected="false" data-missing="${o.missing.id}">${W('missing', { town: esc(o.missing.names[+(lang() === 'el')]) })}<span class="s"><u>${W('missing_why')}</u></span></li>` : `<li role="option" id="${id}-${i}" aria-selected="false" data-town="${o.town}" data-part="${o.part || ''}" data-name="${esc(o.area || o.street)}">${lang() === 'el' ? esc(o.area || o.street) : esc(o.en || latin(o.area || o.street))}${o.also ? ` (${esc(lang() === 'el' ? o.also : latin(o.also))})` : ''}<span class="s">${o.area ? W('hood') + ', ' : ''}${where({ ...o, part: +o.part || 0 })}</span></li>`).join('');
+      list.innerHTML = found.map((o, i) => all ? `<li role="option" id="${id}-${i}" aria-selected="false">${esc(o.name)}</li>` : o.missing ? `<li role="option" id="${id}-${i}" aria-selected="false" data-missing="${o.missing.id}">${W('missing', { town: esc(o.missing.names[+(lang() === 'el')]) })}<span class="s"><u>${W('missing_why')}</u></span></li>` : `<li role="option" id="${id}-${i}" aria-selected="false" data-town="${o.town}" data-part="${o.part || ''}" data-name="${esc(o.area || o.street)}">${lang() === 'el' ? esc(o.area || o.street) : esc(o.en || latin(o.area || o.street))}${o.also ? ` (${esc(lang() === 'el' ? o.also : latin(o.also))})` : ''}<span class="s">${o.area ? W('hood') + ', ' : ''}${where({ ...o, part: +o.part || 0 })}</span></li>`).join('');
       if (lead) list.dataset.lead = lead; else delete list.dataset.lead;
       list.hidden = !found.length; input.ariaExpanded = String(!!found.length);
     }
     input.oninput = offer; Towns.marked(input); input.onblur = () => { waiting = false; const said = msg.textContent; shut(); if (shown()) label(), Towns.released(() => { if (msg.textContent === said) msg.textContent = ''; }); };
+    if (all) input.onclick = () => { if (list.hidden) offer(); };
     input.onkeydown = e => {
+      if (all && list.hidden && e.key === 'ArrowDown') {
+        e.preventDefault(); offer();
+        if (active < 0 && found.length) mark(0);
+        return;
+      }
       if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !list.hidden) e.preventDefault(), mark(active < 0 && e.key === 'ArrowUp' ? found.length - 1 : (active + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length);
       else if (e.key === 'Enter' && active >= 0) e.preventDefault(), choose(found[active]);
       else if (e.key === 'Enter' && coming && input.value.trim().length > 1) e.preventDefault(), (waiting = true);

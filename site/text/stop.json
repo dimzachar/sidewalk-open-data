@@ -29,5 +29,6 @@
  "stop.note.osm": {"en": "The stops come from OpenStreetMap. Some may be missing or no longer used. The widths at a stop are those of the sidewalks along its street, not of the spot where people wait.", "el": "Οι στάσεις προέρχονται από το OpenStreetMap. Μερικές μπορεί να λείπουν ή να μη χρησιμοποιούνται πια. Τα πλάτη σε μια στάση είναι των πεζοδρομίων κατά μήκος του δρόμου της, όχι του σημείου αναμονής."},
  "stop.osm": {"en": "Stops: © OpenStreetMap contributors.", "el": "Στάσεις: © συνεισφέροντες του OpenStreetMap."},
  "stop.counted_none": {"en": "According to the published widths, {bad} m of street within {near} m of the stop have no sidewalk on either side.", "el": "Σύμφωνα με τα δημοσιευμένα πλάτη, {bad} μ. δρόμων σε ακτίνα {near} μ. από τη στάση δεν έχουν πεζοδρόμιο σε καμία πλευρά."},
- "stop.place": {"en": "the stop", "el": "τη στάση"}
+ "stop.place": {"en": "the stop", "el": "τη στάση"},
+ "stop.none": {"en": "No stop here has this name. Empty the field to see them all.", "el": "Καμία στάση εδώ δεν έχει αυτό το όνομα. Αδειάστε το πεδίο για να τις δείτε όλες."}
 }
