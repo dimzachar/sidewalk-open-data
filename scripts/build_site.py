@@ -24,6 +24,7 @@ def packed(x):
     p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date') and not re.fullmatch('basemap_.*_readings',k)}
     xy=x['geometry']['coordinates'];p['xy']=xy
     if x['properties']['id'] in ACROSS:k,n=ACROSS[x['properties']['id']];p[k]=n      # the municipality next door, where the stretch lies in it or along the boundary
+    if x['properties']['id'] in REBUILT:p['rebuilt']=REBUILT[x['properties']['id']]['n']      # its sidewalks were rebuilt after the recording: the number of the sentence about it
     l=LineString([f(*c) for c in xy])
     for s,k in((1,'left'),(-1,'right')):
         if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'survey_sidewalk_{k}_condition') or p.get(f'outline_sidewalk_{k}_width_m') or f'survey_sidewalk_{k}_min_m' in p or p.get(f'basemap_sidewalk_{k}_m') or p.get(f'visit_sidewalk_{k}_min_m') is not None or p.get('survey_sidewalk_wider_m'):
@@ -38,7 +39,7 @@ def spot(x):
     """Where the page marks it. A ramp drawn as a line round a corner gets one mark, at the middle of the line."""
     xy=x['geometry']['coordinates'];return xy[len(xy)//2] if x['properties']['kind']=='ramp' and x['geometry']['type']=='LineString' else xy
 
-towns=town_files.towns(DATA);ACROSS=town_files.across(DATA)[0]
+towns=town_files.towns(DATA);ACROSS=town_files.across(DATA)[0];REBUILT=town_files.rebuilt(DATA)
 def write_towns():
     """The streets of each town as the page reads them, with the search. A town with a file of its own is loaded only when a visitor opens it, one part at a time when it has parts."""
     S=load('segments');save('segments.json',pack.rows([packed(x) for x in S]));known=[x['properties']['id'] for x in S];search=build_search.Search()
@@ -64,8 +65,8 @@ def write_towns():
         if 'places' in t:near=json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8'));save(t['places']+'.json',{**near,'places':build_health.without_practices(near['places'])})      # loaded with the view "Fix first", and never joined to the widths here
         if t.get('parts'):
             save(f"{t['file']}-city-streets.json",city_streets.build(F))      # what holds for a street in all its districts together
-            for name,rows in city_lists.build(town_files.inside(DATA,F)).items():save(f"{t['file']}-city-{name}.json",rows)      # the lists of problems for all districts together
-            if 'places' in t:save(f"{t['file']}-city-fix.json",city_lists.fix(town_files.inside(DATA,F),{**near,'places':build_health.without_practices(near['places'])}))
+            for name,rows in city_lists.build([x for x in town_files.inside(DATA,F) if x['properties']['id'] not in REBUILT]).items():save(f"{t['file']}-city-{name}.json",rows)      # the lists of problems for all districts together
+            if 'places' in t:save(f"{t['file']}-city-fix.json",city_lists.fix(town_files.inside(DATA,F),{**near,'places':build_health.without_practices(near['places'])},REBUILT))
         if A and 'places' in t:near_ramps.write(f"{OUT}/{t['file']}-near-ramps.json",json.load(open(f"{DATA}/places/{t['file']}.json",encoding='utf8')),F,A,json.load(open(f'{PAGE}/text/near-ramps.json',encoding='utf8')))      # schools and bus stops without a recorded ramp nearby
         if W:=build_promised.build(DATA,PAGE,town):save(t['file']+'-promised.json',W)      # the sidewalks that a plan promised, for the list of those that were not built
         if W:=build_proposed.build(DATA,PAGE,town):save(t['file']+'-proposed.json',W)      # the works that a plan proposes, as its own maps draw them
@@ -130,6 +131,7 @@ only={n:f.pop('towns') for n,(f,_) in features.items() if 'towns' in f}      # a
 for n in only:features[n][0]['only']=1
 entries={**about,'crete':fetched['about-crete']};town_files.with_entries(DATA,entries,only,T)
 for n,x in entries.items():save(f'about-{n}.json',x)
+own|={k for k in T if k.startswith('rebuilt.')}       # these come with the towns that have such streets, see town_files.finished()
 own|={k for k in T if k.startswith('lies.')}       # these come with the towns that have such streets
 own|={k for k in T if k.startswith('embed.')}       # these are only on the page /embed
 own|={k for k in T if k.startswith('health.')}       # these are only on the page /health

@@ -6,6 +6,7 @@ elsewhere). Somebody who walks there has no good side to change to. The street w
 - Only today's widths from a survey count. A planned width, one read from a drawing and an unknown side never do.
 - A street is what "The whole street" on the map calls one: pieces of one name at most 300 m apart, without pedestrian streets and steps. The middle of a divided road is no side to walk on, so
   a stretch where that is one of the two sides is left out.
+- A stretch whose sidewalks were rebuilt after the recording is left out (data/rebuilt/): how wide they are today is unknown.
 - No list for a town with fewer than TOP such streets of LEAST m; where the source measures something else than the others ("compare" with "why" in data/towns/<town>.json); and where the street
   names must stay in a file of their own ("names"), because a list would join them to the widths.
 - Where a source marks what is in the way, the page names it under each street, for the metres that count: at exact places in Chania, and in Athens by whole sides of blocks. It never changes the order.
@@ -50,7 +51,7 @@ def streets(rows, most):
     """Every street of a town with such metres, the worst first. rows: its stretches in the open dataset, most: the width in metres under which a sidewalk counts."""
     by, out = defaultdict(list), []
     for s in rows:
-        if s['street_name'] and not s['on_foot']: by[s['street_name']].append(s)
+        if s['street_name'] and not s['on_foot'] and not s.get('rebuilt_by'): by[s['street_name']].append(s)
     for name, on in sorted(by.items()):
         k = math.cos(math.radians(on[0]['line'][0][1])) * 111320; flat = [LineString([(x * k, y * 110950) for x, y in s['line']]) for s in on]
         for group in pieces(range(len(on)), flat):

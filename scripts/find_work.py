@@ -28,9 +28,10 @@ def rows(data, town, m):
     """The stretches of a town with their lines, and with the names that some towns keep in a file of their own."""
     names = read(f"{data}/{m['names']}.json") if 'names' in m else {}
     # a stretch in the next municipality counts in no list of the page either. data/streets_next_town.json says which these are
+    rebuilt = town_files.rebuilt(data)      # nor does one whose sidewalks were rebuilt after the recording
     counted = lambda found: town_files.inside(data, found) if os.path.exists(f'{data}/streets_next_town.json') else found
     return [{**p, 'street_name': p.get('street_name') or names.get(p.get('id')), 'line': f['geometry']['coordinates']}
-            for f in counted(read(f"{data}/{m.get('file', 'segments')}.geojson")['features']) if (p := f['properties']).get('settlement', town) == town]
+            for f in counted(read(f"{data}/{m.get('file', 'segments')}.geojson")['features']) if (p := f['properties']).get('settlement', town) == town and p.get('id') not in rebuilt]
 
 def known(row, side):
     """Whether a source says anything about the sidewalk on one side, also that there is none. Planned and estimated widths are not looked at."""

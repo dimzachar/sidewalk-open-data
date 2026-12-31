@@ -36,3 +36,5 @@ Not on this map: study 1/2026 for Paionias (450 m, rebuilt) and Alexandrou Panag
 ## Terms
 
 The site and the plan state no reuse terms, and the link "Terms of use" leads nowhere. Only the width classes and one sentence of the plan are used, with credit to the Municipality of Paionia and to Eleni Andreou, who made the plan. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
+
+OpenStreetMap writes two streets of Axioupoli in Latin letters, "Olimpiadas" and "Ritsou". The map has them in Greek, `NAMES` in the script: Ολυμπιάδος, as the municipality's tender of 2022 writes it, and Ρίτσου, which is only the same letters in Greek.
