@@ -19,5 +19,6 @@
   "el": "Άνοιγμα: {town}"},
  "street.number": {
   "en": "The map has no house numbers, so {number} was left out",
-  "el": "Ο χάρτης δεν έχει αριθμούς σπιτιών, οπότε το {number} αγνοήθηκε"}
+  "el": "Ο χάρτης δεν έχει αριθμούς σπιτιών, οπότε το {number} αγνοήθηκε"},
+ "street.some_missing": {"en": "Not all names loaded, so what you look for may be missing here. Check your connection and type it again.", "el": "Δεν φορτώθηκαν όλα τα ονόματα, οπότε μπορεί να λείπει αυτό που ψάχνετε. Ελέγξτε τη σύνδεσή σας και γράψτε το ξανά."}
 }

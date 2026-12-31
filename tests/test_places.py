@@ -111,3 +111,22 @@ def test_streets_are_found_when_the_places_do_not_load(visit):
 def test_a_place_that_was_found_is_not_counted_as_looked_for_in_vain(visit):
     page = ready(visit(town='')); sent = []; page.on('request', lambda r: sent.append(r.url) if 'api/miss' in r.url else None)
     assert typed(page, 'Ευαγγελισμός'); page.wait_for_timeout(2500); page.locator('#ttl').click(); assert sent == []
+
+SIDES = [('named-places.json', 'Ευαγγελισμός', '[data-place*="Ευαγγελισμός"]'), ('neighbourhoods.json', 'Κυψέλη', '[data-area="Κυψέλη"]'), ('missing-towns.json', 'Σκιάθος', '[data-missing]')]
+
+@pytest.mark.parametrize('file, typed, row', SIDES)
+def test_names_that_did_not_come_are_asked_for_again(visit, file, typed, row):
+    """A connection that broke once left the search without them, and it said that no such school is on the map until the page was opened again."""
+    page = ready(visit(town='')); broken = lambda r: r.abort(); page.route(f'**/{file}', broken); look(page, 'Ερμού'); page.fill('#town', 'Qwrtzp')
+    page.wait_for_function("t => document.getElementById('town-none').textContent === t", arg=TEXT['street.some_missing']['en']); assert page.locator(f'#town-list {row}').count() == 0
+    page.unroute(f'**/{file}', broken); page.fill('#town', typed); page.locator(f'#town-list {row}').first.wait_for()
+    page.fill('#town', 'Qwrtzp'); page.wait_for_function("t => document.getElementById('town-none').textContent === t", arg=TEXT['town.none']['en']); assert not page.problems
+
+def test_what_did_not_come_is_not_counted_as_looked_for_in_vain(visit):
+    page = ready(visit(town='', block='named-places.json')); page.clock.install(); sent = []; page.on('request', lambda r: sent.append(r.url) if 'api/miss' in r.url else None)
+    look(page, 'Ερμού'); page.fill('#town', 'Qwrtzp'); page.wait_for_function("t => document.getElementById('town-none').textContent === t", arg=TEXT['street.some_missing']['en']); page.clock.run_for(5000); page.evaluate("document.getElementById('town').blur()")
+    page.evaluate('() => fetch("greece.json")'); assert not sent and not page.problems
+
+def test_the_box_of_two_homes_asks_again_too(visit):
+    page = visit(town=''); broken = lambda r: r.abort(); page.route('**/neighbourhoods.json', broken); page.goto(page.site + 'homes'); box = page.locator('.tool input[role=combobox]').first; box.fill('Qwrtzp'); said = page.locator('.msg', has_text=TEXT['homes.not_loaded']['en']); said.wait_for()
+    page.unroute('**/neighbourhoods.json', broken); box.fill('Κυψέλη'); page.locator('[role=option]', has_text=TEXT['homes.hood']['en']).first.wait_for(); assert not page.problems
