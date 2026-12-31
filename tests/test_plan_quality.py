@@ -147,3 +147,14 @@ def test_the_question_for_the_council_says_how_much_is_in_the_lowest_steps_and_a
 def test_the_report_of_the_town_says_the_same(visit, town, locale):
     page = visit(town=town, locale=locale); lang = locale[:2]; assert len(report(page)) <= 4
     assert flat(page.locator('#paper li.mapped').text_content()) == flat(told(town, lang) + TEXT[f'obstacles.basis.{town}'][lang]) and flat(told(town, lang)) in flat(page.locator('#paper-question').text_content()) and not page.problems
+
+def test_a_street_that_is_the_same_from_end_to_end_is_said_to_be_so_once(visit):
+    """Omirou in Acharnes is rated not good on both sides of every block, so naming three of them says nothing more. Sokratous has a side in good condition, so its letter names the parts."""
+    of = lambda n: [p for f in DATA['acharnes'] if (p := f['properties'])['street_name'] == n]
+    assert {said(p, d) for p in of('Ομήρου') for d in SIDES} == {'both_not_good'} and len(of('Ομήρου')) > 1 and all(walked(p) for p in of('Ομήρου')); assert len({said(p, d) for p in of('Σωκράτους') for d in SIDES}) > 1
+    page = visit(town='acharnes', locale='en-GB'); ready(page, False)
+    for name, same in (('Ομήρου', True), ('Σωκράτους', False)):
+        stretch(page, 'acharnes', lambda p: p['street_name'] == name and any(said(p, d) in WORST for d in SIDES)); page.click(f'{BOX} > summary'); page.wait_for_selector('#ask-body')
+        for l, text in (('el', page.input_value('#ask-body')), ('en', page.locator('#ask-english').text_content())):
+            n = text.count(TEXT['state.quality_both_not_good'][l]); assert (TEXT['ask-town.state_same'][l] in text) == same and (n == 1 if same else n > 1), (name, l, n)
+    assert not page.problems
