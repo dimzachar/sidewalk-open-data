@@ -77,6 +77,7 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     titles = {k for f, _ in town_files.features(ROOT / 'data', ROOT / 'site').values() for k in f['text']}      # features.js asks for these
     starts += ('space.',)      # test_space.py looks after these
     starts += ('fold.',)      # test_page_folds.py looks after these
+    starts += ('committee.',)      # test_school.py looks after these
     starts += ('search.', 'description')      # test_for_engines.py looks after these
     starts += ('whole-plan.', 'whole-lines.')      # test_whole_plan.py looks after these
     starts += ('proper-sidewalk.',)      # test_proper_sidewalk.py looks after these

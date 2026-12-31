@@ -170,3 +170,15 @@ def test_every_text_of_the_page_is_used():
     code = ''.join((ROOT / f'site/{n}.js').read_text(encoding='utf8') for n in ('school', 'place-names', 'place-field', 'pick')) + (ROOT / 'scripts/build_school.py').read_text(encoding='utf8')
     for k in TEXT:
         if k.startswith('school.'): assert any(f'{q}{v}{q}' in code for q in '\'"' for v in (k, k[7:], k.split('.')[-1])) or k.split('.')[-1] in B.STATES, k
+
+@pytest.mark.parametrize('kind, locale', [('school', 'el-GR'), ('school', 'en-GB'), ('hospital', 'en-GB'), ('stop', 'el-GR')])
+def test_the_letter_names_the_committees_that_the_law_asks_for_and_a_parent_reads_of_them(visit, kind, locale):
+    """docs/committees.md. A hospital and a stop have no school committee, and so only the sentence in the letter."""
+    lang = locale[:2]; at = next(p for p in json.loads((SITE / kind / 'elefsina.json').read_text(encoding='utf8'))['places'] if p['streets'])['at']
+    page = visit(390, 844, town='', locale=locale); page.goto(f'{page.site}{kind}#elefsina/{at[0]},{at[1]}'); page.locator('#again').wait_for(); letter = page.input_value('#body')
+    assert letter.count(TEXT['committee.ask_both' if kind == 'school' else 'committee.ask_rights']['el']) == 1 and len(letter.split()) <= 430
+    fold = page.locator('#who-else'); assert fold.count() == (kind == 'school')
+    if kind == 'school':
+        assert fold.locator('p').first.is_hidden(); fold.locator('summary').click(); said = fold.inner_text(); assert TEXT['committee.title'][lang] in said and TEXT['committee.rights'][lang] in said and re.sub('<.*?>', '', TEXT['committee.schools'][lang]) in said and 'undefined' not in said
+        assert fold.locator('a').get_attribute('href').endswith('/kefalaio-st/arthro-153') and page.evaluate('document.documentElement.scrollWidth') <= 390
+    assert not page.problems

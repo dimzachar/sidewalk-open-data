@@ -89,6 +89,11 @@ def words(texts, kind):
     of = lambda name: {k.removeprefix(f'{name}.'): v for k, v in texts.items() if k.startswith(f'{name}.')}
     return of('school') | of(kind.name)
 
+def committees(texts, kind):
+    """The advisory committees that every municipality must have (law 5314/2026, article 153; docs/committees.md), as the page of this kind names them: in the letter, and for a school also in a fold under it."""
+    if kind.name != 'school': return {'committee': texts['committee.ask_rights']}
+    return {'committee': texts['committee.ask_both'], 'who_else': texts['committee.title'], 'who_schools': texts['committee.schools'], 'who_rights': texts['committee.rights']}
+
 def parts(shape): return [g for g in getattr(shape, 'geoms', [shape]) if g.geom_type == 'LineString' and g.length > 1]
 
 def around(streets, ground):
@@ -322,7 +327,7 @@ def build(data, page, out, preview, kind=SCHOOL):
                        'widths': [dict(zip(LANGS, w)) for w in widths], 'places': places}
             json.dump(told[town], f, ensure_ascii=False, separators=(',', ':'))
     addresses(out, texts, told, P.palette(page), preview, kind)
-    own_words = words(texts, kind); said = {k: v for k, v in own_words.items() if not k.startswith('note.')} | {k: texts[f'ask-town.{k}'] for k in SHARED}
+    own_words = words(texts, kind); said = {k: v for k, v in own_words.items() if not k.startswith('note.')} | {k: texts[f'ask-town.{k}'] for k in SHARED} | committees(texts, kind)
     said |= {'unnamed': texts[f'{kind.whole}.unnamed'], 'undated': texts['stops.undated'], 'send': texts['sharing.send'], 'save': texts['sharing.save'], 'failed': texts['sharing.failed'], 'not_sent': texts['sharing.not_sent']}
     known = json.dumps({'page': kind.name, 'whole': kind.whole, 'near': NEAR, 'towns': names, 'text': said}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     with open(f'{page}/index.html', encoding='utf8') as f: colours = ';'.join(f'--{k}:{v}' for k, v in re.findall(r'--(\w+):(light-dark\([^)]*\))', f.read()))
