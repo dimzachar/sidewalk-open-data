@@ -709,7 +709,7 @@ function buildServer(): McpServer {
 							names_found: names.length,
 						})
 					: refuse(
-							`No street in ${town} has "${name}" in its name. Names are in Greek, and some stretches have no name: streets_in_area finds those.`,
+							`No street in ${town} has "${name}" in its name. Names are in Greek, and some stretches have no name: streets_in_area finds those. A station, sight, neighbourhood or other place is found by find_places.`,
 						);
 			}
 			const { tiles, ids } = streets[chosen];
