@@ -105,9 +105,14 @@ def test_a_print_button_that_cannot_load_says_so_and_works_the_next_time(visit):
     page.click('#sum summary'); page.click('#sum-print'); page.wait_for_function("document.getElementById('sum-msg').textContent.includes('did not load')")
     page.unroute('**/report.js', broken); page.click('#sum-print'); page.wait_for_function('window.asked === 1')
 
-def test_a_visit_to_one_town_stays_small(visit):
-    LATE = ['base.json', 'all-towns.json']; names = asked(visit(), '#agios-nikolaos'); town = [n for n in names if n.endswith('json') and n not in LATE]; page = [n for n in names if n not in town + letters(names) + LATE]
-    assert 'segments.json' in town and 'vendor/leaflet/leaflet.js' in page and sorted(names[-2:]) == sorted(LATE)        # the streets go before the buildings and the names of all towns
+@pytest.mark.parametrize('late', [False, True])
+def test_a_visit_to_one_town_stays_small(visit, late):
+    """late: the style sheet of the letters comes after everything else. The page does not wait for it, so on a slow machine the letters are the last files."""
+    LATE = ['base.json', 'all-towns.json']; page, held = visit(), []
+    if late:
+        page.route('**/commissioner.css', held.append); page.on('request', lambda r: held and r.url.endswith('/all-towns.json') and held.pop().continue_())
+    names = asked(page, '#agios-nikolaos'); in_order = [n for n in names if n not in letters(names)]; assert not late or names[-1] in letters(names); town = [n for n in names if n.endswith('json') and n not in LATE]; page = [n for n in names if n not in town + letters(names) + LATE]
+    assert 'segments.json' in town and 'vendor/leaflet/leaflet.js' in page and sorted(in_order[-2:]) == sorted(LATE)        # the streets go before the buildings and the names of all towns
     sizes = {n: round(size(n), 1) for n in names}
     assert sum(size(n) for n in page) <= PAGE, f'load something later, when the visitor asks for it: {sizes}'
     assert sum(size(n) for n in town) <= HOME, sizes
