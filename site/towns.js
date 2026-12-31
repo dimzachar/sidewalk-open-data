@@ -21,6 +21,13 @@ const Towns = (() => {
     const starts = (q, n) => q.every(w => n.some(o => o.startsWith(w) || (w.length > 4 && o === w.replace(/n$/, '')))); // Iraklion is also Iraklio
     return names.some(n => { const [letters, sounds] = split(n); return starts(asking[0], letters) || starts(asking[1], sounds) || starts(asking[2], sounds); });
   }
+  const within = new Map(); // {the names of a town's regions: their words as they sound, also in "of Crete"}
+  /** What is typed without the regions of a town that stand behind its name, or '' when there is none or nothing else. inside: their names, "in" in all-towns.json. It needs find.js. */
+  function beforeRegion(typed, inside) {
+    const of = within.get(inside) || new Set(inside.flatMap(n => Find.belongs(plain(n))).map(sound)), all = words(typed), own = all.filter((w, i) => !i || !of.has(sound(w)));
+    within.set(inside, of);
+    return own.length < all.length ? own.join(' ') : '';
+  }
   /** Marks closer than this many pixels become one, at the place of the first, so that every mark can be pressed. */
   function groups(points, reach) {
     const out = [];
@@ -77,9 +84,7 @@ const Towns = (() => {
     let streets; const search = () => script('find.js').then(() => (streets ||= Find.names({ get, plain, sound, words }))), known = () => !!streets?.ready();
     /** All names of a town, or with wide those of its regions, which are written behind it, as in Ηράκλειο Κρήτης. */
     const titles = (a, wide) => (wide ? towns[a].in : [...both('area.'+a), ...(towns[a].also || [])]);
-    const within = {}; // {town: the words of its regions as they sound, also in "of Crete"}
-    /** What is typed without the regions of the town, or '' when none is in it, nothing else is, or find.js is not here yet. */
-    const bare = (a, typed) => { if (!known()) return ''; const of = within[a] ||= new Set(towns[a].in.flatMap(n => Find.belongs(plain(n))).map(sound)), all = words(typed), own = all.filter((w, i) => !i || !of.has(sound(w))); return own.length < all.length ? own.join(' ') : ''; };
+    const bare = (a, typed) => (known() ? beforeRegion(typed, towns[a].in) : '');
     const choose = o => (o.missing ? toMissing(o.missing) : o.street || o.place || o.area ? toStreet(o) : pick(o.town));
     // The museums, stations and so on, from landmarks.js. They come after the first answer, which does not wait for them: undefined until then, and null when they did not come
     let sights, coming; const NONE = { meant: [], whole: [], part: [] }, look = typed => (sights && typed.trim().length > 2 ? sights.find(typed, current(), titles) : NONE);
@@ -299,5 +304,5 @@ const Towns = (() => {
     label();
     return { label, close, finder, start: () => show(true), relabel() { label(); if (map) { zoomer(); if (!$('greece').hidden) draw(); } } };
   }
-  return { matches, groups, panel, plain, sound, words, released, marked };
+  return { matches, beforeRegion, groups, panel, plain, sound, words, released, marked };
 })();
