@@ -59,6 +59,7 @@ def test_the_page_says_the_figure_with_what_it_covers_and_leaves_out():
     for lang, words in (('en', ['parking', 'traffic', 'trees', 'not a ranking']), ('el', ['στάθμευση', 'κυκλοφορία', 'δέντρα', 'Δεν είναι κατάταξη'])):
         part = re.search(rf'<section id="room-{lang}">.*?</section>', PAGE, re.S)[0]; quote = re.search('<blockquote>.*?</blockquote>', part, re.S)[0].lower()
         assert share in quote and all(w.lower() in part.lower() for w in words) and all(w in quote for w in words[:3]) and f"{100 * m['read'] / m['all']:.0f}%" in quote and not re.search(r'\{|None|€', part)
+        assert f"{m['one']:.0f} {'km of them it keeps room for one direction' if lang == 'en' else 'χλμ. από αυτά μένει χώρος για μία κατεύθυνση'}" in quote      # whoever quotes the figure takes its price along
         assert {n for n in TOWNS if TOWNS[n]['room'].get('read', 0) >= S.LEAST * 1000} == set(re.findall(rf'id="room-([a-z-]+)-{lang}"', part))
 
 def test_a_link_opens_at_the_figure_and_it_can_be_copied(browser, site):
