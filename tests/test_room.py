@@ -19,6 +19,7 @@ def test_every_stretch_is_counted_as_its_picture_shows_it(visit):
         shown = many(page, """async town => { const { plan } = await import('./features/proper-sidewalk.js');
             return (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => { const p = plan(Picture.facts(s)); return [p.is + (p.is === 'fits' ? ' ' + p.to : ''), p.road?.[0]]; }); }""", town)
         for s, (is_, rest) in zip(stretches(town), shown, strict=True):
+            if 'rebuilt_by' in s: assert is_ == 'unknown', s['id']; continue      # the picture takes them for unknown, the share of the town counts them (docs/rebuilt.md)
             w = room.today(s); assert bool(w) == (is_ != 'unknown'), s['id']
             if not w: continue
             name, left = room.outcome(*w); seen[name] += 1; assert is_ in same[name], (s['id'], name, is_)
