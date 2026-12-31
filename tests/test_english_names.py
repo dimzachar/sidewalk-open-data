@@ -6,12 +6,13 @@ from test_map import ready
 first = lambda page: page.locator('#town-list li').first
 AREAS = [('Acropolis', 'Ακρόπολη'), ('Kotzia Square', 'Πλατεία Κοτζιά'), ('Kolonaki Square', 'Κολωνάκι'), ('Syntagma Square', 'Πλατεία Συντάγματος')]
 
-@pytest.mark.parametrize('typed, town', [('Chania old town', 'chania'), ('Kos harbour', 'kos'), ('Kos town', 'kos'), ('Port of Chania', 'chania'), ('Χανιά λιμάνι', 'chania')])
+@pytest.mark.parametrize('typed, town', [('Kos old town', 'kos'), ('Kos harbour', 'kos'), ('Kos town', 'kos'), ('Port of Chania', 'chania'), ('Χανιά λιμάνι', 'chania')])
 def test_a_town_is_found_beside_words_that_say_which_part(visit, typed, town):
     page = ready(visit(town='')); look(page, typed); assert first(page).get_attribute('data-town') == town and not page.problems
 
-def test_a_neighbourhood_of_that_name_goes_before_the_town(visit):
-    page = ready(visit(town='')); look(page, 'Rethymno old town'); assert 'Παλιά Πόλη' in first(page).inner_text()
+@pytest.mark.parametrize('typed, town', [('Rethymno old town', 'rethymno'), ('Chania old town', 'chania'), ('Παλιά Πόλη Χανίων', 'chania')])
+def test_a_neighbourhood_of_that_name_goes_before_the_town(visit, typed, town):
+    page = ready(visit(town='')); look(page, typed); assert 'Παλιά Πόλη' in first(page).inner_text() and first(page).get_attribute('data-in') == town and not page.problems
 
 @pytest.mark.parametrize('typed, name', AREAS)
 def test_a_square_or_a_sight_is_found(visit, typed, name):
