@@ -22,11 +22,16 @@ def test_the_figures_are_those_of_the_pages():
 
 def test_only_recorded_widths_and_every_link_leads_to_a_page():
     sources = read('data/v1/index.json')['towns']
-    for town in {t for k, v in INDEX.items() if k not in ('site', 'unnamed') for t in v}:
+    for town in {t for k, v in INDEX.items() if k not in ('site', 'unnamed', 'question') for t in v}:
         assert any((w['part'], w['state']) == ('sidewalk', 'existing') for w in sources[town]['widths']), town
         if town in INDEX['worst']: assert set(read(f'ask/worst/{town}.json')['en']['sources']) <= set(sources[town]['sources']) and (SITE / f'worst/{town}.html').is_file() and (SITE / f'el/worst/{town}.html').is_file()
         for kind in A.KINDS:
             for p in read(f'ask/{kind.places}/{town}.json')['places'] if town in INDEX[kind.places] else []: assert not p['streets'] or (SITE / f"{kind.name}/{town}/{'-'.join(map(str, p['at']))}.html").is_file(), (town, p['name'])
+
+def test_the_question_for_the_council_is_named_only_where_the_report_has_one():
+    towns = read('data/v1/index.json')['towns']; assert set(INDEX['question']) == {t for t in towns if (SITE / f'{t}-question.json').is_file() and read(f'{t}-question.json')}
+    for town, districts in INDEX['question'].items():
+        assert (SITE / f'{town}.html').is_file() and districts == len(list(SITE.glob(f'{town}-[0-9]*-question.json'))), town
 
 def test_no_two_towns_share_a_name():
     """The tools take the name of a town in place of its key."""
