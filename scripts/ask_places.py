@@ -31,7 +31,8 @@ KINDS = {'metro': 'metro_station', 'train': 'train_station', 'old_train': 'forme
 SCHOOLS = {'γυμνασιο': 'gymnasium high school secondary', 'λυκειο': 'lyceum high school secondary', 'δημοτικο': 'primary elementary school', 'νηπιαγωγειο': 'kindergarten', 'παιδικοσ': 'nursery kindergarten', 'νοσοκομειο': 'hospital', 'κεντρο': 'center centre', 'υγειασ': 'health'}      # as ENGLISH and EITHER in site/find.js
 OWN = {'school': 'σχολειο school', 'health': 'νοσοκομειο κλινικη ιατρειο hospital clinic health', 'neighbourhood': 'συνοικια γειτονια neighbourhood neighborhood area district'}
 
-SHORT = [(re.compile(a), b) for a, b in ((r'(?<![α-ω])θεσσ?[/.\s]+νικη', 'θεσσαλονικη'), (r'(?<![a-z])thess?[/.\s]+niki', 'thessaloniki'), (r'(?<![α-ω])αλεξ[/.\s]+πολη', 'αλεξανδρουπολη'), (r'(?<![α-ω])κων[/.\s]+νου(?![α-ω])', 'κωνσταντινου'), (r'(?<![α-ω])κων[/.\s]+πολ(?=[εη])', 'κωνσταντινουπολ'))]      # as in site/towns.js
+SHORT = [(re.compile(a), b) for a, b in ((r'(?<![α-ω])θεσσ?[/.\s]+νικη', 'θεσσαλονικη'), (r'(?<![a-z])thess?[/.\s]+niki', 'thessaloniki'), (r'(?<![α-ω])αλεξ[/.\s]+πολη', 'αλεξανδρουπολη'), (r'(?<![α-ω])κων[/.\s]+νου(?![α-ω])', 'κωνσταντινου'), (r'(?<![α-ω])κων[/.\s]+πολ(?=[εη])', 'κωνσταντινουπολ'),
+    (r'(?<![a-z])kon[/.\s]+nou(?![a-z])', 'konstantinou'), (r'(?<![a-z])kon[/.\s]+pol(?=[ei])', 'konstantinoupol'), (r'(?<![α-ω])κων/(ν?ο?|πο?λ?)$', 'κωνσταντιν'), (r'(?<![a-z])kon/(n?o?|po?l?)$', 'konstantin'))]      # as in site/towns.js
 def plain(s):
     s = ''.join(c for c in unicodedata.normalize('NFD', s) if not 0x300 <= ord(c) <= 0x36f).lower().replace('ς', 'σ')
     for a, b in SHORT: s = a.sub(b, s)
@@ -72,7 +73,7 @@ def places(out):
     for name, at, lon, lat, _, _, others, near in named['outside']:
         town, part = full(named['places'][at], 2); yield town, 'health', name, latin(name), [name, *others], lat, lon, part, 0, [*english(name), *(a for n in near for a in belongs(named['places'][n][0]))]
 
-EXTRA = {'οδοσ', 'odos', 'street', 'str', 'road', 'rd', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue', 'ave', 'av', 'boulevard', 'blvd'}      # as in site/find.js, and LONGEST_CUT too
+EXTRA = {'οδοσ', 'odos', 'street', 'road', 'rd', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue', 'ave', 'av', 'boulevard', 'blvd'}      # as in site/find.js, and LONGEST_CUT too
 LONGEST_CUT = 6
 
 def spelled(name):

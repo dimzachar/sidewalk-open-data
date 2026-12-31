@@ -46,6 +46,9 @@ it.each([
 	["thessaloniki", "Tsimiski", "Ιωάννη Τσιμισκή"],
 	["athens", "Alexandras Ave", "Αλεξάνδρας"],
 	["athens", "Ermou St", "Ερμού"],
+	["athens", "Ermou Str. 5", "Ερμού"],
+	["chaidari", "Str. Karaiskaki", "Στρ. Καραϊσκάκη"], // the general, and not the street Καραϊσκάκη
+	["patras", "Kon/nou Dimara", "Κων/νου Δημαρά"], // as the site writes it in English
 	["chania", "Volani St.", "Βολάνη Στ."],
 	["Θεσ/νίκη", "Αριστοτέλους", "Αριστοτέλους"],
 	["Ηράκλειο Κρήτης", "25ης Αυγούστου", "25ης Αυγούστου"],

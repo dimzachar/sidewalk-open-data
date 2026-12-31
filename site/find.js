@@ -3,9 +3,9 @@
    scripts/build_search.py, scripts/build_places.py and scripts/build_neighbourhoods.py make the files this reads. Nothing that is typed leaves the browser. */
 const Find = (() => {
   const SHOWN = 30;
-  const EXTRA = new Set(['οδοσ', 'odos', 'street', 'str', 'road', 'rd', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue', 'ave', 'av', 'boulevard', 'blvd']); // often typed, or left out, or shortened
-  // "St" behind a name says that it is a street. Not in "St George" or "1 st", nor where a street has it in its name, as Βολάνη Στ.
-  const ST = /(\p{L}[\s,.]+)st\.?(?=[\s,]|$)/giu, unstreet = s => s.replace(ST, '$1');
+  const EXTRA = new Set(['οδοσ', 'odos', 'street', 'road', 'rd', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue', 'ave', 'av', 'boulevard', 'blvd']); // often typed, or left out, or shortened
+  // "St" or "Str" behind a name says that it is a street. Not in "St George" or "1 st", nor in "Str. Karaiskaki", a general, nor where a street has it in its name, as Βολάνη Στ.
+  const ST = /(\p{L}[\s,.]+)str?\.?(?=[\s,]|$)/giu, unstreet = s => s.replace(ST, '$1');
 
   // "28 October street" and "Kotzia Square" are Greek on the map. A month counts only beside a number, because "may" also starts Greek names
   const SQUARE = 'square', MONTHS = { january: 'ιανουαριου', february: 'φεβρουαριου', march: 'μαρτιου', april: 'απριλιου', may: 'μαιου', june: 'ιουνιου', july: 'ιουλιου', august: 'αυγουστου', september: 'σεπτεμβριου', october: 'οκτωβριου', november: 'νοεμβριου', december: 'δεκεμβριου' };
@@ -188,7 +188,7 @@ const Find = (() => {
     /** number is the house number that was left out, if any. Some streets do have a number in their name, so those that fit it stay in the list. */
     function search(typed, here, titles) {
       let all = look(typed, here, titles), number;
-      const short = unstreet(typed); if (short !== typed && !all.some(s => s.full && words(plain(s.also || s.street)).map(hear).includes('st'))) typed = short, all = look(typed, here, titles);
+      const short = unstreet(typed); if (short !== typed && !all.some(s => s.full && words(plain(s.also || s.street)).map(hear).some(w => w === 'st' || w === 'str'))) typed = short, all = look(typed, here, titles);
       if (!all.some(s => s.sure)) for (const { text, left } of whole(typed)) {
         const more = look(text, here, titles), key = s => [s.street, s.town, s.part].join(), had = new Set(all.map(key)), fresh = more.filter(s => !had.has(key(s)));
         if (!fresh.length) continue;

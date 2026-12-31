@@ -3,9 +3,9 @@ import { plain, sound, spellings } from "./places.ts";
 
 /** Finds the streets of one town by name: in Greek or in Latin letters, cut short, without a first name, or with a slip. The rules are those of the search box, site/find.js and site/guess.js. */
 
-const EXTRA = new Set("οδοσ odos street str road rd λεωφοροσ λεωφ leoforos leof avenue ave av boulevard blvd".split(" "));
-/** "St" behind a name says that it is a street. Not in "St George" or "1 st", nor where a street has it in its name, as Βολάνη Στ. */
-const ST = /(?<=\p{L}[\s,.]+)st\.?(?=[\s,]|$)/giu;
+const EXTRA = new Set("οδοσ odos street road rd λεωφοροσ λεωφ leoforos leof avenue ave av boulevard blvd".split(" "));
+/** "St" or "Str" behind a name says that it is a street. Not in "St George" or "1 st", nor in "Str. Karaiskaki", a general, nor where a street has it in its name, as Βολάνη Στ. */
+const ST = /(?<=\p{L}[\s,.]+)str?\.?(?=[\s,]|$)/giu;
 const MONTHS: Record<string, string | undefined> = {
 	january: "ιανουαριου",
 	february: "φεβρουαριου",
@@ -166,7 +166,7 @@ export function streetsCalled(names: StreetNames, typed: string): Called & { num
 	const literally = look(names, read(typed));
 	const short = typed.replaceAll(ST, "");
 	const asked = read(short);
-	const found = short === typed || literally.some(({ full, latin }) => full && /\bst\b/i.test(latin)) ? literally : look(names, asked);
+	const found = short === typed || literally.some(({ full, latin }) => full && /\bstr?\b/i.test(latin)) ? literally : look(names, asked);
 	if (found.length) {
 		return { found };
 	}
