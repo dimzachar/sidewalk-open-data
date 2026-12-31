@@ -187,8 +187,10 @@ def test_a_visitor_sees_planned_widths_and_no_claim_about_today(visit, town, nam
     km = lambda rows: f"{sum(p['length_m'] for p in rows) / 1000:.1f}"
     assert f"{km([p for p in rows if p['city_plan_street_width_m']])} of the {km(rows)} km" in page.inner_text('#share')
     assert page.locator('#keys .k').count() == 5 and colours(page) > 4
-    for part in ('.views', '#plan', '#walk', '#about-crete', '#about-athens', '#parts'):
+    stepless = 'stepless' in town_files.towns(ROOT / 'data')[town]['tools']        # routes that only avoid steps say nothing about today's sidewalks, see test_stepless.py
+    for part in ('.views', '#plan', *(() if stepless else ('#walk',)), '#about-crete', '#about-athens', '#parts'):
         assert page.locator(part).is_hidden(), part
+    if stepless: assert page.inner_text('#walk > summary') == 'Walking routes that avoid steps'
     card = tap(page, 'Planned widths')
     assert 'Planned widths, only what the city plan foresees' in card and 'Today’s street may be different.' in card and 'sidewalks included' in card and ('This map has no current road or sidewalk width' if town in NOT_HELD else 'No current road or sidewalk width found') in card
     assert 'survey' not in card.lower() and 'Difference' not in card and (town != 'kifisia' or 'Source: City blocks, national planning map of the Technical Chamber of Greece' in card)
