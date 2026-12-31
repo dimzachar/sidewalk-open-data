@@ -59,7 +59,8 @@ const Find = (() => {
 
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
-    let index, having, loading, places, absent = {}, reasons = {}, others, sizes = {}, gone = {}, spots = [], areas = [];
+    let index, having, loading, places, absent = {}, reasons = {}, others, exact, sizes = {}, gone = {}, spots = [], areas = [];
+    const BESIDE = ['missing-towns.json', 'named-places.json', 'neighbourhoods.json'], came = new Set(); // files that the search does without when they do not come, and those that are here
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w)), kinds = new Set([...KIND, ...KIND.map(sound)]);
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return inGreek(own.length ? own : all); };
     /** Which of the words that read() gives are cut short by a full stop, as in "Ελ. Βενιζέλου". A visitor may leave the full stop out, so with loose a short word counts too when another follows. */
@@ -73,15 +74,26 @@ const Find = (() => {
     const called = n => { const own = kindly(n); return !own.includes('γενικο') && !own.includes('επαγγελματικο') && (own.includes('λυκειο') || own.includes('νοσοκομειο')) ? [...own, 'γενικο'] : own; };
     /** Those words of each name, as they are written and as they sound, and the number that a word starts with. */
     const spelled = names => names.map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]]));
-    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(async ([{ places: all, names, km, also }, towns, by, around]) => {
-      places = all; sizes = km; if (towns) absent = towns.names, reasons = towns;
+    /** Asked again after a connection that broke, it fetches only what did not come the first time. */
+    const load = () => loading ||= Promise.all([index ? null : get('street-names.json'), ...BESIDE.map(f => (came.has(f) ? null : get(f).catch(() => null)))]).then(async ([streets, towns, by, around]) => {
+      if (streets) places = streets.places, sizes = streets.km;
+      const km = sizes;
+      if (towns) absent = towns.names, reasons = towns, others = exact = undefined, gone = {};
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
-      const found = [], made = [], lists = { plain: new Map(), sound: new Map() };
+      const found = [];
       if (by) await each(by.named, ([name, kind, i, lon, lat, id, far, letter], n) => found.push({ letter, next: by.towns?.[by.next[n]], place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: spelled(name.split(', ')) })); // several names on the same grounds are one place
       // the hospitals that no mapped street is near are found too, and the list says where they lie. beside: other towns that may be typed with their name
       if (by) for (const [name, i, lon, lat, id, far, others, beside] of by.outside || []) found.push({ outside: true, place: name, kind: 'health', town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         beside: beside.map(n => by.places[n][0]), names: spelled([name, ...others]) });
+      if (by) spots = found;
+      [towns, by, around].forEach((file, i) => file && came.add(BESIDE[i]));
+      if (streets) await list(streets);
+      if (came.size < BESIDE.length) loading = null;
+    }).catch(e => { loading = null; throw e; });
+    /** Makes the list of streets. */
+    async function list({ places: all, names, km, also }) {
+      const made = [], lists = { plain: new Map(), sound: new Map() };
       // a street with a second name is in the list once more, under that name and only in the town that uses it
       const second = also.map(([town, name, other]) => [name, names[name].flatMap((v, i, at) => (all[at[i - i % 2]][0] === town ? [v] : [])), other]);
       await each([...Object.entries(names), ...second], ([name, at, other]) => {
@@ -92,8 +104,8 @@ const Find = (() => {
         made.push({ name, also: other, at: on, plain: w, sound: w.map(hear), cut: cuts(other || name) });
       });
       for (const way in lists) await each(made, (s, i) => { for (const w of new Set(s[way])) lists[way].get(w)?.push(i) ?? lists[way].set(w, [i]); });
-      spots = found; having = lists; index = made; // all at once, because a search may be asked for during a pause
-    }).catch(e => { loading = null; throw e; });
+      having = lists; index = made; // both at once, because a search may be asked for during a pause
+    }
     /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results.
         Names that fit equally well go by size, the length of the street and less so of all streets of its town, so that Τσιμισκή is first the one in Thessaloniki. */
     function look(typed, here, titles) {
@@ -230,7 +242,7 @@ const Find = (() => {
       const beside = names.filter(n => ways.some(q => n.own.every(w => q.includes(w)))), most = Math.max(...beside.map(n => n.own.length));
       return only(beside.filter(n => n.own.length === most));
     }
-    const DIMOS = new Set(['δημοσ', 'municipality', 'of'].map(hear)), AT_MOST = 3, same = w => [...new Set(w)].sort().join(' '); let exact;
+    const DIMOS = new Set(['δημοσ', 'municipality', 'of'].map(hear)), AT_MOST = 3, same = w => [...new Set(w)].sort().join(' ');
     /** All that the typed name can mean and that is not on the map, at most AT_MOST. Beside missing(), whose rules are looser, these are the places of elsewhere(): their name must be typed whole and by itself,
         or, when nothing was found, whole beside other words. taken: a town on the map fits the words too, so missing() is left out. */
     function lost(typed, nothing, taken) {
@@ -245,7 +257,7 @@ const Find = (() => {
     }
     /** What guess.js looks through when nothing was found: the typed words without a house number, and the same with x for χ, and every name there is. split() gives the words of a name, each as [as it is written, as it sounds]. */
     const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: [...Object.keys(absent).map(off), ...elsewhere().map(x => x.o)] });
-    return { load, search, near, among, spelled, around, lost, stock, hear, spots: town => spots.filter(o => o.town === town), size: town => sizes[town], ready: () => !!index };
+    return { load, search, near, among, spelled, around, lost, stock, hear, spots: town => spots.filter(o => o.town === town), size: town => sizes[town], ready: () => !!index, /** Whether names are missing because a file did not come. */ lacking: () => !!index && came.size < BESIDE.length };
   }
 
   /** A distance in words, such as "770 m" or "2.6 km". */

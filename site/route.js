@@ -463,7 +463,7 @@ const Walk = (() => {
         const { elsewhere: o, guesses } = found;
         if (guesses.length) choices(which, guesses, 0, () => Guess.lead(T));
         if (o) say(o.street ? 'route.elsewhere_street' : 'route.elsewhere', { name: called(o), town: o.next?.length ? o.next[+(lang() === 'el')] : T('area.'+o.town), here: T('area.'+a) });
-        else if (!guesses.length) say('route.not_found'), miss('search');
+        else if (!guesses.length) f.lacking ? say('street.some_missing') : (say('route.not_found'), miss('search'));
       } catch (e) {
         if (left()) return;
         fault(e, 'looking for a place of a route'), say('not_loaded');
@@ -505,10 +505,10 @@ const Walk = (() => {
     /** Adds the schools, hospitals and landmarks to the names offered while one types. They come when the visitor goes to a field. */
     async function widen() {
       const a = area;
-      if (!net() || offered[a]) return;
+      if (!net() || offered[a]?.whole) return;
       const [x, f] = await Promise.all([import('./route-places.js'), finder()]);
-      if (offered[a]) return;
-      offered[a] = x.all(f, a);
+      if (offered[a]?.whole) return;
+      offered[a] = Object.assign(x.all(f, a), { whole: !f.lacking }); // asked for again when something did not come
       if (a === area) suggest();
     }
     /** Names the ends of a route that somebody sent, where they are schools, hospitals or landmarks. */

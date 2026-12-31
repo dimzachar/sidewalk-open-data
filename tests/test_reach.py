@@ -196,3 +196,7 @@ def test_a_slip_is_offered_and_what_is_elsewhere_or_unknown_is_said(visit):
     page = visit(town='athens-1'); opened(page); page.locator('#reach-from').wait_for(); line = 't => document.getElementById("reach-line").textContent.includes(t)'
     typed(page, 'Σολωμνος'); assert any(n.startswith('Solonos') for n in offers(page)) and page.locator(f'{BOX} .k[data-reach=sure]').count() == 0
     typed(page, 'Τζάνειο'); page.wait_for_function(line, arg='is in Piraeus'); typed(page, 'qwrtzp'); page.wait_for_function(line, arg=TEXT['who-fits.reach.none']['en']); assert not page.problems
+
+def test_a_place_that_did_not_come_is_not_told_as_unknown(visit):
+    page = visit(town='athens-1', block='landmarks.json'); opened(page); page.locator('#reach-from').wait_for(); typed(page, 'qwrtzp')
+    page.wait_for_function('t => document.getElementById("reach-line").textContent === t', arg=TEXT['street.some_missing']['en']); assert not page.problems

@@ -75,7 +75,8 @@ const Pick = (() => {
       found = [...lost.map(o => ({ missing: o })), ...first, ...rest].slice(0, SHOWN);
       fill();
       const town = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
-      tell(found.length ? '' : W(town ? 'only_town' : 'none'));
+      tell(found.length ? '' : W(town ? 'only_town' : names.lacking() ? 'not_loaded' : 'none'));
+      if (names.lacking()) names.load().then(() => { if (turn === asked && !names.lacking() && active < 1 && document.activeElement === input) offer(); }, () => {}); // asks again for the names that did not come
       mark(found.length ? 0 : -1);
       if (waiting) { waiting = false; if (found.length) return choose(found[0]); } // no guess is taken, as with Enter later on
       if (typed.length > 2 && !found.length && !town) later = setTimeout(nearest, PAUSE, typed);

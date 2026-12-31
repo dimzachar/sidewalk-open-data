@@ -75,7 +75,9 @@ const Towns = (() => {
     let sights, coming; const NONE = { meant: [], whole: [], part: [] }, look = typed => (sights && typed.trim().length > 2 ? sights.find(typed, current(), titles) : NONE);
     const landmarks = () => (coming ||= Promise.all([script('landmarks.js'), get('landmarks.json')]).then(([, file]) => { sights = Landmarks.names(file, streets, { plain, words }); }).catch(() => { sights = null; coming = null; }));
     /** All that the box looks through, for the fields of the walking routes: {streets, sights, titles}. sights is null when the landmarks did not come. */
-    const finder = async () => { await Promise.all([search().then(s => s.load()), load()]); if (!sights) await landmarks(); return { streets, sights, titles }; };
+    const finder = async () => { await Promise.all([search().then(s => s.load()), load()]); if (!sights) await landmarks(); return { streets, sights, titles, lacking: lacking() }; };
+    /** Whether something may be missing from the list because a file did not come. */
+    const lacking = () => sights === null || !!streets?.lacking();
     /** The towns that the typed name can mean and that are not on the map, or none when a town on the map has just that name. nothing: no street or place was found either. */
     const notHere = (typed, nothing, fit = cities(typed)) => {
       const name = typed.trim();
@@ -93,7 +95,7 @@ const Towns = (() => {
     // what is looked for in vain is counted by misses.js, which comes with the first letter typed
     let misses;
     const watch = () => (misses ? misses.type(box.value) : script('misses.js').then(() => { misses ||= Misses.search({ current: () => current() || 'greece', result: typed => {
-      if (!ready() || sights === undefined) return null;
+      if (!ready() || sights === undefined || lacking()) return null;
       const found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length + streets.around(typed, current(), titles).length + Object.values(look(typed)).flat().length;
       const lost = notHere(typed, !found);
       return { towns: lost.length ? 0 : cities(typed).length, streets: found, guessed: guess?.typed === typed && guess.found.length, missing: gone || lost[0]?.id };
@@ -152,7 +154,7 @@ const Towns = (() => {
       const unseen = [more && T('street.more', { n: more }), by.places.length && by.more + by.places.length - some.length && T('spot.more', { n: by.more + by.places.length - some.length })].filter(Boolean).join(' ');
       fill('', numbered, number);
       const late = asked.length > 2 && sights === undefined; // a landmark may still be found
-      tell(asked.length > 1 && !there ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T(late ? 'street.loading' : 'town.none'));
+      tell(asked.length > 1 && !there ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T(late ? 'street.loading' : there && lacking() ? 'street.some_missing' : 'town.none'));
       mark(asked && found.length ? 0 : -1);
       if (asked.length > 2 && there && found.every(o => o.missing) && !late) nearest(typed, found);
     }
@@ -163,19 +165,24 @@ const Towns = (() => {
       list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
       if (lead) tell(lead);
     }
+    const idle = () => document.activeElement === box && active <= 0 && !(list.hidden && !$('town-none').textContent); // the visitor has not moved in the list and not left it
+    let filling;
+    /** Asks again for the names that did not come, as after a connection that broke. */
+    const refill = () => (filling ||= streets.load().catch(() => {}).then(() => { filling = null; if (!streets.lacking() && idle()) offer(box.value); }));
     /** Fetches the landmarks. Once they are there the list is written again, unless the visitor has moved in it or left it. go: Enter was pressed before. */
     function more(go) {
       if (sights !== undefined) return;
       landmarks().then(() => {
-        if (document.activeElement !== box || active > 0 || (list.hidden && !$('town-none').textContent)) return;
+        if (!idle()) return;
         offer(box.value); if (go && found.length) choose(found[0]);
       });
     }
     let names; // the street names, while they are on their way
     /** The street names come with the first letters typed, not with the page. Letters typed while they fail to come have asked for nothing themselves, so they ask once more. */
     function type() {
+      if (sights === null) sights = undefined;
       offer(box.value);
-      if (ready()) return more();
+      if (ready()) { if (streets.lacking()) refill(); return more(); }
       if (box.value.trim().length < 2) return;
       const again = () => {
         const go = waiting, at = active > 0 && found[active].town; waiting = false;
@@ -193,7 +200,7 @@ const Towns = (() => {
         missing = true; fault(e, 'loading the street names', true); again();
       });
     }
-    box.onfocus = () => { if (sights === null) sights = undefined; box.select(); search().catch(() => {}); }; // when it does not come, the first letters ask again and say so
+    box.onfocus = () => { box.select(); search().catch(() => {}); }; // when it does not come, the first letters ask again and say so
     box.onclick = () => { if (list.hidden && box.value === shown()) { box.select(); markAgain(box); offer(''); } }; // not in a name that was typed and not found: there a press puts the caret beside the letter to correct
     box.oninput = () => { waiting = false; watch(); type(); };
     box.onblur = () => { misses?.leave(); shut('keep'); label(); released(() => { if (document.activeElement !== box) tell(''); }); };
