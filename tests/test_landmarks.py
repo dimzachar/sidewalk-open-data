@@ -18,10 +18,23 @@ def test_the_places_come_from_openstreetmap_and_know_their_town():
     assert all(250 < p['far'] <= 1100 for p in PLACES if p['far']) and not [p for p in PLACES if p['far'] and p['kind'] in ('park', 'square')]
     assert {p['town'] for p in PLACES if p['kind'] == 'harbour' and 'Λιμένας Πειραιά' in p['name']} == {'piraeus'}      # and not the next town, whose streets are nearer
 
+def test_a_station_or_harbour_named_after_its_town_is_not_left_out():
+    """Περιστέρι, Αιγάλεω, Μαρούσι and four more metro stations, and the ferry ports of Heraklion and Rhodes, were taken for another entrance of a neighbour up to 2 km away."""
+    of = lambda kind: {(p['name'], p['town']) for p in PLACES if p['kind'] == kind}
+    assert of('metro') >= {('Περιστέρι', 'peristeri'), ('Αιγάλεω', 'egaleo'), ('Μαρούσι', 'maroussi'), ('Χαλάνδρι', 'chalandri'), ('Ηλιούπολη', 'ilioupoli'), ('Καλαμαριά', 'kalamaria'), ('Πειραιάς', 'piraeus')}
+    assert of('harbour') >= {('Ηράκλειο', 'heraklion'), ('Ρόδος', 'rhodes')} and len([p for p in PLACES if p['name'] == 'Ραφήνα']) == 0      # one of ten jetties there
+
+def test_what_is_closed_or_never_built_is_not_offered():
+    from fetch_landmarks import ENGLISH, GONE, KIND
+    rows = {r['osm']: r for r in csv.DictReader((ROOT / 'data/landmarks.csv').open(encoding='utf8'))}
+    assert not set(GONE) & set(rows) and all(rows[i]['kind'] == k for i, k in KIND.items()) and all(rows[i]['name_en'] == n for i, n in ENGLISH.items())
+    assert {p['town'] for p in PLACES if p['kind'] == 'old_train'} == {'argos', 'tripoli', 'kalamata'}
+
 FOUND = {('Μουσείο Ακρόπολης', 'museum', 'athens'): ['Μουσείο Ακρόπολης', 'mouseio akropolis', 'Acropolis museum'], ('Πεδίον Άρεως', 'park', 'athens'): ['Πεδίον του Άρεως', 'pedion areos'],
     ('Λευκός Πύργος', 'sight', 'thessaloniki'): ['Λευκός Πύργος', 'lefkos pirgos', 'White Tower'], ('Επιβατικός Λιμένας Πειραιά', 'harbour', 'piraeus'): ['Λιμάνι Πειραιά', 'limani peiraia'],
     ('Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης', 'university', 'thessaloniki'): ['ΑΠΘ', 'apth', 'Aristotle University'], ('Κεραμεικός', 'metro', 'athens'): ['Μετρό Κεραμεικός', 'metro keramikos', 'Keramikos station'],
     ('ΚΤΕΛ - Σταθμός Υπεραστικών Λεωφορείων Νομού Χανίων', 'bus', 'chania'): ['ΚΤΕΛ Χανιά', 'ktel xania', 'Chania bus station'], ('Δημαρχείο Χανίων', 'town_hall', 'chania'): ['Δημαρχείο Χανιά', 'dimarxeio xania', 'Chania town hall'],
+    ('Περιστέρι', 'metro', 'peristeri'): ['Μετρό Περιστέρι', 'metro peristeri', 'Peristeri station'],
     ('Δημαρχείο Αθηνών', 'town_hall', 'athens'): ['Δημαρχείο Αθήνας', 'dimarxeio athinas', 'Athens town hall']}
 
 def test_a_place_is_first_in_greek_in_latin_letters_and_in_english(visit):
@@ -29,6 +42,8 @@ def test_a_place_is_first_in_greek_in_latin_letters_and_in_english(visit):
     for place, typed in FOUND.items():
         for t in typed: look(page, t); assert shown(page)[0] == list(place), t
     for t in ('Στάδιο Καραϊσκάκη', 'stadio karaiskaki', 'Karaiskakis stadium'): look(page, t); assert shown(page)[0][:2] == ['Γήπεδο Γεώργιος Καραϊσκάκης', 'stadium'], t
+    for t in ('Λιμάνι Ηρακλείου', 'limani irakleiou'): look(page, t); assert ['Ηράκλειο', 'harbour', 'heraklion'] in shown(page)[:2], t      # the ferries, beside the Venetian harbour
+    for t in ('σταθμός Τρίπολης', 'Tripoli station'): look(page, t); assert TEXT['landmark.old_train']['en'] in page.inner_text('#town-list'), t
     for t in ('Παραλία Ραφήνα', 'paralia rafina'): look(page, t); assert shown(page)[0][1:] == ['beach', 'rafina'], t
     for t in ('Rafina beach', 'Piraeus port'): look(page, t); assert shown(page)[0] is None and shown(page)[1], t      # the town itself, and then its beach
     for t in ('Ψυρρή', 'psiri'): look(page, t); assert page.locator('#town-list li').first.get_attribute('data-area') == 'Ψυρρή', t      # a neighbourhood

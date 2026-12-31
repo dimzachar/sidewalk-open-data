@@ -23,8 +23,8 @@ from near_ramps import metres
 
 REACH, FAR, ACROSS, SAME, TWICE = 250, 1000, 1100, 1000, 500      # metres
 BIG = {'metro', 'train', 'harbour', 'bus', 'town_hall', 'university', 'museum', 'stadium'}      # looked for by name also where no mapped street is near
-KINDS = ('metro', 'train', 'harbour', 'bus', 'town_hall', 'university', 'museum', 'stadium', 'sight', 'theatre', 'beach', 'park', 'square')      # of two that fit equally well, the first goes first
-STATION = ('metro', 'train')
+KINDS = ('metro', 'train', 'harbour', 'bus', 'town_hall', 'university', 'museum', 'stadium', 'sight', 'theatre', 'beach', 'park', 'square', 'old_train')      # of two that fit equally well, the first goes first
+STATION = ('metro', 'train', 'old_train')
 to_ll = Transformer.from_crs(2100, 4326, always_xy=True).transform
 plain = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if not unicodedata.combining(c)).replace('ς', 'σ').strip()
 
@@ -54,8 +54,9 @@ def find(data, towns, texts, own=None):
         if far > ACROSS: continue
         other = ((own or {}).get(town, {}).get(r['osm']) or {}).get('town')
         if not called and other in of and at.distance(to(other, at)) <= ACROSS: town = other
-        kind = 'station' if r['kind'] in STATION else r['kind']; itself = [plain(n) for n in texts[f'area.{town}'].values()]
-        if any(at.distance(p) < SAME * 2 and (name == n or name in itself) for n, p in seen[town, kind]): continue      # "Ραφήνα", one of ten jetties, beside the harbour itself
+        kind = 'station' if r['kind'] in STATION else r['kind']; itself = [plain(texts[f'area.{town}'][l]) for l in ('el', 'en')]
+        bare = name in itself; near = lambda n: SAME * 2 if name == n or (bare and kind == 'harbour' and itself[0][:-2] in n) else TWICE if bare else 0
+        if any(at.distance(p) < near(n) for n, p in seen[town, kind]): continue      # "Ραφήνα", one of ten jetties, beside the harbour itself. The metro station Περιστέρι is a place of its own
         if any(at.distance(p) < TWICE and (name in n or n in name) and min(len(n), len(name)) > 5 for n, p in seen[town, kind]): continue
         if kind == 'square' and any(at.distance(l) < SAME / 2 for l in named[town, name]): continue
         seen[town, kind].append((name, at)); part, near = None, ()
