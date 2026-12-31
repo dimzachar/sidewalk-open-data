@@ -12,12 +12,19 @@ AREAS = [dict(name=n, en=en, town=FILE['places'][i][0], part=(FILE['places'][i] 
 shown = lambda page: page.evaluate("[...document.querySelectorAll('#town-list li')].map(e => e.dataset.area ? [e.dataset.area, e.dataset.in, e.dataset.part] : null)")
 
 def test_every_name_is_a_point_of_openstreetmap_beside_a_mapped_street():
-    source = {(float(r['lat']), float(r['lon'])) for r in csv.DictReader((ROOT / 'data/neighbourhoods.csv').open(encoding='utf8')) if r['osm'][0] in 'nwr' and r['osm'][1:].isdigit()}
+    source = {(float(r['lat']), float(r['lon'])) for r in csv.DictReader((ROOT / 'data/neighbourhoods.csv').open(encoding='utf8')) if all(i[0] in 'nwr' and i[1:].isdigit() for i in r['osm'].split('+'))}
     assert len(AREAS) > 800 and {a['at'] for a in AREAS} <= source
     for town in ('athens', 'thessaloniki', 'lamia'):
         points = [c for x in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'] for c in x['geometry']['coordinates']]
         for a in (a for a in AREAS if a['town'] == town):
             assert min(math.hypot((x - a['at'][1]) * 88000, (y - a['at'][0]) * 111320) for x, y in points) < 350, a      # 250 m to the street, and a little more to its corner
+
+def test_a_place_in_parts_stands_in_the_middle_of_points_of_openstreetmap():
+    rows = list(csv.DictReader((ROOT / 'data/neighbourhoods.csv').open(encoding='utf8'))); point = {r['osm']: (float(r['lon']), float(r['lat'])) for r in rows}; whole = [r for r in rows if '+' in r['osm']]
+    assert ('Παλιά Πόλη', 'Old Town') in {(r['name'], r['name_en']) for r in whole}
+    for r in whole:
+        parts = [point[i] for i in r['osm'].split('+')]; assert len(parts) > 1
+        for at, seen in zip(point[r['osm']], zip(*parts)): assert abs(at - sum(seen) / len(seen)) < 0.00001, r
 
 def test_a_town_is_not_its_own_neighbourhood_and_has_no_name_twice_in_one_place():
     assert not [a for a in AREAS if a['name'] in TEXT[f"area.{a['town']}"].values()] and {a['town'] for a in AREAS} <= set(TOWNS)
