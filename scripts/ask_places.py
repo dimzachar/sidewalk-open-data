@@ -81,6 +81,7 @@ def spelled(name):
     return [w for w, _ in own], [i for i, (w, dot) in enumerate(own) if dot and len(w) <= LONGEST_CUT and not re.search(r'\d', w)]
 
 def streets(out, names, within):
+    towned = {sound(b) for t in names for n in names[t] if len(words(n)) == 1 for b in belongs(plain(n))}      # "Εγνατίας Θεσσαλονίκη" means the town, and not its regional unit
     """The streets of each town, with their names in every way that they can be asked for. A name is that of the open dataset, whose files the Worker opens by it, also where the site shows an accent that the source left out (accents.py)."""
     with open(f'{out}/street-names.json', encoding='utf8') as f: file = json.load(f)
     found = defaultdict(list); long = defaultdict(int)
@@ -101,7 +102,7 @@ def streets(out, names, within):
         for name in named(town, shown): long[town, name] = long[town, shown]; add(town, name)
     for town, shown, second in file['also']:
         for name in named(town, shown): add(town, name, second)
-    return {t: {'town': sorted({sound(b) for n in names[t] for w in words(n) for b in belongs(w)}), 'regions': sorted(within[t]), 'areas': sorted(areas[t] - {''}), 'streets': found[t]} for t in names if found[t]}
+    return {t: {'town': sorted({sound(b) for n in names[t] for w in words(n) for b in belongs(w)}), 'regions': sorted(within[t] - towned), 'areas': sorted(areas[t] - {''}), 'streets': found[t]} for t in names if found[t]}
 
 def squares(line):
     """The squares of ZOOM that a line touches, by points that lie closer than a tenth of a square."""

@@ -135,11 +135,12 @@ const Find = (() => {
       }
       // Only a street with a word that starts as a typed one can fit. There are far fewer different words than streets, so those are looked through first
       /** What stands behind the name of a street and is neither its own nor its town's: a region of the town, or a neighbourhood in it, as in "Φωκίωνος Νέγρη Κυψέλη".
-          Gives, for the words in others, the parts of the town where that neighbourhood is, or null when the town has nothing of that name. The last word typed may not be whole yet. */
-      const beyond = {}, behind = (town, way, others, end) => {
+          Gives, for the words in others, the parts of the town where that neighbourhood is, or null when the town has nothing of that name. The last word typed may not be whole yet.
+          A region with the name of a town, as Θεσσαλονίκη, is that town here: "Εγνατίας Θεσσαλονίκη" means none in Καλαμαριά. */
+      const towned = new Set(places.flatMap(p => titles(p[0])).map(t => hear(plain(t)))), beyond = {}, behind = (town, way, others, end) => {
         const known = beyond[way + others.join(' ')] ||= new Map();
         if (known.has(town)) return known.get(town);
-        const own = [...of(town, way, 1), ...titles(town, 1).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => (way === 'plain' ? w : hear(w)))], left = others.filter(w => !own.includes(w)), at = way === 'plain' ? 0 : 1;
+        const own = [...of(town, way, 1), ...titles(town, 1).filter(t => !towned.has(hear(plain(t)))).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => (way === 'plain' ? w : hear(w)))], left = others.filter(w => !own.includes(w)), at = way === 'plain' ? 0 : 1;
         const is = (w, n) => w === n[at] || (w === end && w.length > 2 && n[at].startsWith(w));
         const there = left.length ? areas.filter(o => o.town === town && o.names.some(name => left.every(w => name.some(n => is(w, n))) && name.every(n => others.some(w => is(w, n))))) : [];
         const parts = left.length && !there.length ? null : there.flatMap(o => [o.part, ...(o.near || [])]);
