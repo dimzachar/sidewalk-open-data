@@ -1,0 +1,181 @@
+{
+ "described": {
+  "in": "part",
+  "en": "Paionia",
+  "el": "της Παιονίας"
+ },
+ "map": {
+  "file": "paionia",
+  "start": [
+   [
+    40.9973,
+    22.5748
+   ],
+   15
+  ],
+  "bounds": [
+   [
+    40.93,
+    22.425
+   ],
+   [
+    41.012,
+    22.595
+   ]
+  ],
+  "views": [
+   "walk"
+  ],
+  "tools": [],
+  "walk_classes": "access",
+  "about": "paionia",
+  "source": "paionia",
+  "surveyed": "2023-02",
+  "download": "paionia"
+ },
+ "also_called": [
+  "Polykastro",
+  "Πολύκαστρο",
+  "Axioupoli",
+  "Αξιούπολη",
+  "Goumenissa",
+  "Γουμένισσα"
+ ],
+ "lacks": {
+  "routes": "its streets are in three towns kilometres apart, with only the main ones rated, so they do not join"
+ },
+ "text": {
+  "area.paionia": {
+   "en": "Paionia",
+   "el": "Παιονία"
+  },
+  "headline.paionia": {
+   "en": "On the main streets of Paionia, {n}% of sidewalks are under 1.5 m wide or missing",
+   "el": "Στους κύριους δρόμους της Παιονίας, το {n}% των πεζοδρομίων είναι κάτω από 1,5 μ. ή λείπει"
+  },
+  "lead.paionia": {
+   "en": "The widths come from three maps in the municipality’s accessibility plan of 2023, for Polykastro, Axioupoli and Goumenissa. They rate only the main streets that the plan examined, in classes, and give no road widths. The map opens in Polykastro. The other two towns lie to the west of it.",
+   "el": "Τα πλάτη προέρχονται από τρεις χάρτες του σχεδίου αστικής προσβασιμότητας του δήμου, 2023, για το Πολύκαστρο, την Αξιούπολη και τη Γουμένισσα. Βαθμολογούν μόνο τους κύριους δρόμους που εξέτασε το σχέδιο, σε κατηγορίες, και δεν δίνουν πλάτη οδοστρώματος. Ο χάρτης ανοίγει στο Πολύκαστρο. Οι άλλες δύο πόλεις είναι δυτικά του."
+  },
+  "from.paionia": {
+   "en": "<b><a href=\"https://paionia.gov.gr/%CE%AD%CF%81%CE%B3%CE%B1/2023-03-18_sap\">Accessibility plan, Municipality of Paionia</a>, part 1, February 2023.</b> <a href=\"https://paionia.gov.gr/wp-content/uploads/2025/01/xartes_p1.zip\">Maps Π.1.4.Α, Β and Γ</a> show the width class of the sidewalk on each side of the examined streets, and the <a href=\"https://paionia.gov.gr/wp-content/uploads/2025/01/tefxos_p1.pdf\">report</a> describes the streets on pages 70 to 82. By Eleni Andreou for the municipality. No reuse terms are stated, so the source is credited and only the width classes and one finding of the plan are used.",
+   "el": "<b><a href=\"https://paionia.gov.gr/%CE%AD%CF%81%CE%B3%CE%B1/2023-03-18_sap\">Σχέδιο Αστικής Προσβασιμότητας, Δήμος Παιονίας</a>, παραδοτέο Π1, Φεβρουάριος 2023.</b> Οι <a href=\"https://paionia.gov.gr/wp-content/uploads/2025/01/xartes_p1.zip\">χάρτες Π.1.4.Α, Β και Γ</a> δείχνουν την κατηγορία πλάτους του πεζοδρομίου σε κάθε πλευρά των δρόμων που εξετάστηκαν, και το <a href=\"https://paionia.gov.gr/wp-content/uploads/2025/01/tefxos_p1.pdf\">τεύχος</a> περιγράφει τους δρόμους στις σελίδες 70 έως 82. Από την Ελένη Ανδρέου για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό αναφέρεται η πηγή και χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και ένα εύρημα του σχεδίου."
+  },
+  "read.paionia_classes": {
+   "en": "<b>The classes are the plan’s own:</b> no sidewalk, under 1.50 m, 1.50 to 2.10 m, 2.10 to 3.00 m and over 3.00 m. They are for the whole width of the sidewalk, with whatever stands on it. The report names poles, bins, and café tables that narrow the way.",
+   "el": "<b>Οι κατηγορίες είναι του σχεδίου:</b> χωρίς πεζοδρόμιο, κάτω από 1,50 μ., 1,50 έως 2,10 μ., 2,10 έως 3,00 μ. και πάνω από 3,00 μ. Αφορούν όλο το πλάτος του πεζοδρομίου, μαζί με ό,τι βρίσκεται επάνω του. Το τεύχος αναφέρει στύλους, κάδους και τραπεζοκαθίσματα που στενεύουν το πέρασμα."
+  },
+  "read.paionia_picture": {
+   "en": "<b>The widths were read from pictures.</b> Each map was laid on today’s streets, to within about 1 m, and the colour on each side was read. All stretches were compared with the maps by eye. A side is unknown where a symbol covers its line, where its width changes halfway, and around the roundabout of Polykastro.",
+   "el": "<b>Τα πλάτη διαβάστηκαν από εικόνες.</b> Κάθε χάρτης τοποθετήθηκε πάνω στους σημερινούς δρόμους, με απόκλιση περίπου 1 μ., και διαβάστηκε το χρώμα σε κάθε πλευρά. Όλα τα τμήματα συγκρίθηκαν με το μάτι με τους χάρτες. Μια πλευρά είναι άγνωστη όπου ένα σύμβολο καλύπτει τη γραμμή της, όπου το πλάτος αλλάζει στη μέση, και γύρω από τον κυκλικό κόμβο του Πολυκάστρου."
+  },
+  "read.paionia_missing": {
+   "en": "<b>Unknown for Paionia:</b> all other streets, road widths, the city plan, crossings and ramps.",
+   "el": "<b>Άγνωστα για την Παιονία:</b> όλοι οι άλλοι δρόμοι, τα πλάτη του οδοστρώματος, το σχέδιο πόλης, οι διαβάσεις και οι ράμπες."
+  },
+  "take.credits.paionia": {
+   "en": "Widths: Municipality of Paionia, accessibility plan, part 1, February 2023, by Eleni Andreou. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
+   "el": "Πλάτη: Δήμος Παιονίας, σχέδιο αστικής προσβασιμότητας, παραδοτέο Π1, Φεβρουάριος 2023, από την Ελένη Ανδρέου. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
+  }
+ },
+ "about": {
+  "from": [
+   "from.paionia",
+   "from.osm_streets"
+  ],
+  "read": [
+   "read.clear",
+   "read.paionia_classes",
+   "read.paionia_picture",
+   "read.paionia_missing"
+  ]
+ },
+ "sources": {
+  "paionia": {
+   "title": "Accessibility plan, Municipality of Paionia, part 1, maps Π.1.4.Α, Β and Γ, sidewalk widths",
+   "title_el": "Σχέδιο Αστικής Προσβασιμότητας, Δήμος Παιονίας, παραδοτέο Π1, χάρτες Π.1.4.Α, Β και Γ, πλάτη πεζοδρομίων",
+   "url": "https://paionia.gov.gr/wp-content/uploads/2025/01/xartes_p1.zip",
+   "published": "2023-02"
+  }
+ },
+ "open_data": {
+  "town": {
+   "coverage": {
+    "en": "The main streets that the plan examined in Polykastro, Axioupoli and Goumenissa. Sidewalks only, no road widths.",
+    "el": "Οι κύριοι δρόμοι που εξέτασε το σχέδιο στο Πολύκαστρο, την Αξιούπολη και τη Γουμένισσα. Μόνο πεζοδρόμια, χωρίς πλάτη οδοστρώματος."
+   },
+   "licence": null,
+   "terms_url": null,
+   "commercial_use": "not stated",
+   "changes_allowed": "not stated",
+   "terms": {
+    "en": "The site and the plan state no reuse terms. Only the width classes are used, with credit.",
+    "el": "Ο ιστότοπος και το σχέδιο δεν αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+   },
+   "credit": {
+    "en": "Widths: Municipality of Paionia, accessibility plan, part 1, February 2023, by Eleni Andreou. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Παιονίας, σχέδιο αστικής προσβασιμότητας, παραδοτέο Π1, Φεβρουάριος 2023, από την Ελένη Ανδρέου. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+   },
+   "openstreetmap": [
+    "lines",
+    "names"
+   ],
+   "in_combined_file": true,
+   "sources": {
+    "survey": "paionia-survey"
+   }
+  },
+  "sources": {
+   "paionia-survey": {
+    "from": "paionia",
+    "method": {
+     "en": "Width classes read by program from the plan’s three maps, which are pictures, and compared with them by eye. A side whose line is covered or changes halfway is unknown.",
+     "el": "Κλάσεις πλάτους που διαβάστηκαν με πρόγραμμα από τους τρεις χάρτες του σχεδίου, που είναι εικόνες, και συγκρίθηκαν με το μάτι. Μια πλευρά που η γραμμή της καλύπτεται ή αλλάζει στη μέση είναι άγνωστη."
+    }
+   }
+  }
+ },
+ "pages": {
+  "Paionia accessibility plan": "https://paionia.gov.gr/%CE%AD%CF%81%CE%B3%CE%B1/2023-03-18_sap"
+ },
+ "letter": {
+  "email": "info@paionia.gov.gr",
+  "page": "https://paionia.gov.gr/",
+  "seen": "2026-12-31"
+ },
+ "finding_about": {
+  "plan": {
+   "en": "Accessibility plan of the Municipality of Paionia, part 1",
+   "el": "Σχέδιο Αστικής Προσβασιμότητας Δήμου Παιονίας, παραδοτέο Π1"
+  },
+  "page": "74",
+  "published": "2023-02",
+  "published_from": "plan",
+  "counts": {
+   "en": "The walking routes in the town of Polykastro.",
+   "el": "Οι διαδρομές πεζής μετακίνησης στον οικισμό του Πολυκάστρου."
+  }
+ },
+ "finding": {
+  "en": "The municipality’s own accessibility plan (part 1, page 74) finds a complete lack of accessibility on 25% of the walking routes in Polykastro.",
+  "el": "Το Σχέδιο Αστικής Προσβασιμότητας του ίδιου του δήμου (παραδοτέο Π1, σελίδα 74) βρίσκει πλήρη έλλειψη προσβασιμότητας στο 25% των διαδρομών πεζής μετακίνησης στο Πολύκαστρο.",
+  "why": {
+   "en": "The share above counts widths only, in all three towns.",
+   "el": "Το ποσοστό πιο πάνω μετρά μόνο τα πλάτη, και στις τρεις πόλεις."
+  },
+  "url": "https://paionia.gov.gr/wp-content/uploads/2025/01/tefxos_p1.pdf#page=74"
+ },
+ "access_plan": {
+  "approved": false,
+  "online": true,
+  "en": "The municipality has published both parts of its accessibility plan, the first of February 2023.",
+  "el": "Ο δήμος έχει δημοσιεύσει και τα δύο παραδοτέα του Σχεδίου Αστικής Προσβασιμότητάς του, το πρώτο του Φεβρουαρίου 2023.",
+  "url": "https://paionia.gov.gr/%CE%AD%CF%81%CE%B3%CE%B1/2023-03-18_sap",
+  "seen": "2026-12-31"
+ },
+ "access_plan_about": {
+  "state": "drafted",
+  "source": "municipality",
+  "read": "page"
+ }
+}

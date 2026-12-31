@@ -1,0 +1,171 @@
+﻿id,settlement,osm_way,street_name,road_class,length_m,left_side_is,right_side_is,survey_date,survey_sidewalk_left_class_m,survey_sidewalk_right_class_m,clear_passage_m,osm_last_edit,best_evidence,confidence
+pai-222350406-1,paionia,222350406,Κύπρου,residential,36.1,south,north,2023-02,<1.5,<1.5,,2024-11-08,survey,medium
+pai-222350406-2,paionia,222350406,Κύπρου,residential,36.9,south,north,2023-02,<1.5,<1.5,,2024-11-08,survey,medium
+pai-222350406-3,paionia,222350406,Κύπρου,residential,36.9,south,north,2023-02,<1.5,<1.5,,2024-11-08,survey,medium
+pai-222350406-4,paionia,222350406,Κύπρου,residential,42.5,south,north,2023-02,<1.5,<1.5,,2024-11-08,survey,medium
+pai-222350406-5,paionia,222350406,Κύπρου,residential,42.5,south,north,2023-02,<1.5,<1.5,,2024-11-08,survey,medium
+pai-222350406-6,paionia,222350406,Κύπρου,residential,42.5,south,north,2023-02,<1.5,<1.5,,2024-11-08,survey,medium
+pai-222513194-0,paionia,222513194,,residential,58.6,north-west,south-east,2023-02,<1.5,<1.5,,2020-12-08,survey,medium
+pai-222513194-1,paionia,222513194,,residential,58.6,north-west,south-east,2023-02,<1.5,<1.5,,2020-12-08,survey,medium
+pai-222513194-2,paionia,222513194,,residential,32.5,north-west,south-east,2023-02,<1.5,<1.5,,2020-12-08,survey,medium
+pai-222513194-3,paionia,222513194,,residential,32.5,north-west,south-east,2023-02,<1.5,<1.5,,2020-12-08,survey,medium
+pai-222513194-4,paionia,222513194,,residential,45.0,north,south,2023-02,1.5-2.1,1.5-2.1,,2020-12-08,survey,medium
+pai-222513194-5,paionia,222513194,,residential,45.0,north,south,2023-02,1.5-2.1,1.5-2.1,,2020-12-08,survey,medium
+pai-222513194-6,paionia,222513194,,residential,59.0,north-west,south-east,2023-02,none,1.5-2.1,,2020-12-08,survey,medium
+pai-222513194-7,paionia,222513194,,residential,43.1,north,south,2023-02,1.5-2.1,1.5-2.1,,2020-12-08,survey,medium
+pai-222513194-8,paionia,222513194,,residential,41.5,north,south,2023-02,1.5-2.1,none,,2020-12-08,survey,medium
+pai-222513194-9,paionia,222513194,,residential,41.5,north,south,2023-02,1.5-2.1,none,,2020-12-08,survey,medium
+pai-222513194-10,paionia,222513194,,residential,39.8,north-west,south-east,2023-02,none,none,,2020-12-08,survey,medium
+pai-222513194-11,paionia,222513194,,residential,39.8,north-west,south-east,2023-02,none,none,,2020-12-08,survey,medium
+pai-222513229-0,paionia,222513229,Βενιζέλου,tertiary,32.0,south-west,north-east,2023-02,2.1-3.0,none,,2021-11-05,survey,medium
+pai-222513229-1,paionia,222513229,Βενιζέλου,tertiary,32.0,south-west,north-east,2023-02,2.1-3.0,none,,2021-11-05,survey,medium
+pai-222513229-2,paionia,222513229,Βενιζέλου,tertiary,38.9,south-west,north-east,2023-02,none,,,2021-11-05,survey,medium
+pai-222513229-3,paionia,222513229,Βενιζέλου,tertiary,22.9,south-west,north-east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-4,paionia,222513229,Βενιζέλου,tertiary,31.5,west,east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-5,paionia,222513229,Βενιζέλου,tertiary,31.5,west,east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-6,paionia,222513229,Βενιζέλου,tertiary,36.3,west,east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-7,paionia,222513229,Βενιζέλου,tertiary,36.3,west,east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-8,paionia,222513229,Βενιζέλου,tertiary,57.9,west,east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-9,paionia,222513229,Βενιζέλου,tertiary,35.6,west,east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-10,paionia,222513229,Βενιζέλου,tertiary,35.6,west,east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-11,paionia,222513229,Βενιζέλου,tertiary,56.4,south-west,north-east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-12,paionia,222513229,Βενιζέλου,tertiary,56.4,west,east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513229-13,paionia,222513229,Βενιζέλου,tertiary,56.4,west,east,2023-02,none,none,,2021-11-05,survey,medium
+pai-222513246-13,paionia,222513246,Λεωφόρος Στρατού,tertiary,39.2,north-east,south-west,,,,,2020-12-08,unknown,
+pai-222767799-4,paionia,222767799,Σταδίου,secondary,49.7,south,north,2023-02,2.1-3.0,2.1-3.0,,2022-09-12,survey,medium
+pai-222767799-5,paionia,222767799,Σταδίου,secondary,49.7,south,north,2023-02,2.1-3.0,2.1-3.0,,2022-09-12,survey,medium
+pai-222767799-6,paionia,222767799,Σταδίου,secondary,49.7,south,north,2023-02,2.1-3.0,2.1-3.0,,2022-09-12,survey,medium
+pai-222767799-7,paionia,222767799,Σταδίου,secondary,54.7,south,north,2023-02,2.1-3.0,2.1-3.0,,2022-09-12,survey,medium
+pai-222767799-8,paionia,222767799,Σταδίου,secondary,54.7,south,north,2023-02,2.1-3.0,2.1-3.0,,2022-09-12,survey,medium
+pai-222767799-9,paionia,222767799,Σταδίου,secondary,6.2,south,north,,,,,2022-09-12,unknown,
+pai-222767799-10,paionia,222767799,Σταδίου,secondary,24.2,south,north,2023-02,>3.0,2.1-3.0,,2022-09-12,survey,medium
+pai-245250248-7,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,33.3,east,west,2023-02,none,>3.0,,2025-06-12,survey,medium
+pai-245250248-8,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,33.3,east,west,2023-02,none,>3.0,,2025-06-12,survey,medium
+pai-245250248-9,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,35.6,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-10,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,35.6,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-11,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,34.8,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-12,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,34.8,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-13,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,46.5,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-14,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,18.1,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-15,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,37.6,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-16,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,37.6,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-17,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,42.3,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-18,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,22.6,east,west,2023-02,,>3.0,,2025-06-12,survey,medium
+pai-245250248-19,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,36.8,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-20,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,36.8,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-21,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,59.3,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-22,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,59.3,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-23,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,17.4,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-24,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,39.3,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-25,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,39.3,east,west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-26,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,37.9,east,west,,,,,2025-06-12,unknown,
+pai-245250248-27,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,35.2,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-28,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,35.2,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-29,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,53.1,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-30,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,53.1,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-31,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,6.4,north-east,south-west,,,,,2025-06-12,unknown,
+pai-245250248-32,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,34.6,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-33,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,34.6,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-34,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,32.3,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-35,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,48.9,north-east,south-west,2023-02,,>3.0,,2025-06-12,survey,medium
+pai-245250248-36,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,39.0,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-37,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,39.0,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-38,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,31.7,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-39,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,55.5,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-40,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,48.0,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-41,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,48.0,north-east,south-west,2023-02,>3.0,>3.0,,2025-06-12,survey,medium
+pai-245250248-42,paionia,245250248,Μεγάλου Αλεξάνδρου,secondary,29.6,north-east,south-west,2023-02,>3.0,,,2025-06-12,survey,medium
+pai-770769983-0,paionia,770769983,Εθνικής Αμύνης,secondary,32.1,south,north,2023-02,2.1-3.0,2.1-3.0,,2025-04-07,survey,medium
+pai-770769983-1,paionia,770769983,Εθνικής Αμύνης,secondary,32.1,south,north,2023-02,1.5-2.1,2.1-3.0,,2025-04-07,survey,medium
+pai-770769983-2,paionia,770769983,Εθνικής Αμύνης,secondary,56.1,south,north,2023-02,1.5-2.1,2.1-3.0,,2025-04-07,survey,medium
+pai-770769983-3,paionia,770769983,Εθνικής Αμύνης,secondary,56.1,south,north,2023-02,1.5-2.1,2.1-3.0,,2025-04-07,survey,medium
+pai-770769983-4,paionia,770769983,Εθνικής Αμύνης,secondary,32.3,south,north,2023-02,1.5-2.1,2.1-3.0,,2025-04-07,survey,medium
+pai-999486555-0,paionia,999486555,Εθνικής Αμύνης,secondary,26.4,south-east,north-west,,,,,2025-02-21,unknown,
+pai-999486557-0,paionia,999486557,Βενιζέλου,tertiary,28.8,east,west,,,,,2021-11-05,unknown,
+pai-1375574279-0,paionia,1375574279,Εθνικής Αμύνης,secondary,30.8,south,north,2023-02,2.1-3.0,>3.0,,2025-04-07,survey,medium
+pai-182243066-10,paionia,182243066,Olimpiadas,residential,46.4,east,west,2023-02,none,,,2026-03-14,survey,medium
+pai-182243066-13,paionia,182243066,Olimpiadas,residential,59.5,east,west,2023-02,none,none,,2026-03-14,survey,medium
+pai-182243066-14,paionia,182243066,Olimpiadas,residential,59.5,east,west,2023-02,none,none,,2026-03-14,survey,medium
+pai-182243066-15,paionia,182243066,Olimpiadas,residential,42.9,east,west,2023-02,none,none,,2026-03-14,survey,medium
+pai-182243066-16,paionia,182243066,Olimpiadas,residential,42.9,east,west,2023-02,none,none,,2026-03-14,survey,medium
+pai-182243066-17,paionia,182243066,Olimpiadas,residential,42.9,east,west,2023-02,none,none,,2026-03-14,survey,medium
+pai-182243066-18,paionia,182243066,Olimpiadas,residential,57.5,east,west,2023-02,<1.5,none,,2026-03-14,survey,medium
+pai-182243066-19,paionia,182243066,Olimpiadas,residential,57.5,east,west,2023-02,<1.5,none,,2026-03-14,survey,medium
+pai-182243066-20,paionia,182243066,Olimpiadas,residential,57.5,east,west,2023-02,<1.5,none,,2026-03-14,survey,medium
+pai-222767554-2,paionia,222767554,,tertiary,42.6,north-west,south-east,2023-02,,>3.0,,2022-10-26,survey,medium
+pai-222767564-0,paionia,222767564,Ritsou,residential,41.7,north-west,south-east,2023-02,none,,,2026-03-14,survey,medium
+pai-222767564-1,paionia,222767564,Ritsou,residential,41.7,north,south,2023-02,none,none,,2026-03-14,survey,medium
+pai-222767650-1,paionia,222767650,Σχολείων,residential,58.3,north-east,south-west,2023-02,none,none,,2023-06-19,survey,medium
+pai-222767650-2,paionia,222767650,Σχολείων,residential,39.3,north-east,south-west,2023-02,none,none,,2023-06-19,survey,medium
+pai-222767650-3,paionia,222767650,Σχολείων,residential,40.5,north-east,south-west,2023-02,none,none,,2023-06-19,survey,medium
+pai-222767650-4,paionia,222767650,Σχολείων,residential,40.5,north-east,south-west,2023-02,<1.5,none,,2023-06-19,survey,medium
+pai-222767650-7,paionia,222767650,Σχολείων,residential,38.4,north,south,2023-02,>3.0,,,2023-06-19,survey,medium
+pai-222767650-8,paionia,222767650,Σχολείων,residential,38.4,north,south,2023-02,>3.0,>3.0,,2023-06-19,survey,medium
+pai-222767650-9,paionia,222767650,Σχολείων,residential,31.8,north,south,2023-02,>3.0,,,2023-06-19,survey,medium
+pai-222767650-10,paionia,222767650,Σχολείων,residential,31.8,north,south,2023-02,>3.0,>3.0,,2023-06-19,survey,medium
+pai-222767650-11,paionia,222767650,Σχολείων,residential,48.8,north,south,2023-02,>3.0,1.5-2.1,,2023-06-19,survey,medium
+pai-222767650-12,paionia,222767650,Σχολείων,residential,14.8,north-east,south-west,2023-02,,1.5-2.1,,2023-06-19,survey,medium
+pai-222767650-13,paionia,222767650,Σχολείων,residential,40.2,north,south,2023-02,2.1-3.0,2.1-3.0,,2023-06-19,survey,medium
+pai-222767650-14,paionia,222767650,Σχολείων,residential,40.2,north,south,2023-02,<1.5,2.1-3.0,,2023-06-19,survey,medium
+pai-222767650-15,paionia,222767650,Σχολείων,residential,40.2,north,south,2023-02,,2.1-3.0,,2023-06-19,survey,medium
+pai-222767654-1,paionia,222767654,,residential,6.7,east,west,,,,,2013-05-23,unknown,
+pai-303430184-0,paionia,303430184,,tertiary,21.2,east,west,2023-02,1.5-2.1,1.5-2.1,,2022-09-12,survey,medium
+pai-303430184-1,paionia,303430184,,tertiary,41.8,east,west,2023-02,2.1-3.0,1.5-2.1,,2022-09-12,survey,medium
+pai-303430186-2,paionia,303430186,,tertiary,57.2,north-west,south-east,2023-02,>3.0,>3.0,,2014-09-15,survey,medium
+pai-303430186-3,paionia,303430186,,tertiary,57.2,north,south,,,,,2014-09-15,unknown,
+pai-672877542-3,paionia,672877542,Πολυκάστρου - Αξιούπολης,secondary,30.8,south,north,2023-02,<1.5,,,2022-09-12,survey,medium
+pai-672877542-4,paionia,672877542,Πολυκάστρου - Αξιούπολης,secondary,30.8,south,north,2023-02,<1.5,>3.0,,2022-09-12,survey,medium
+pai-800559765-0,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,34.9,south-east,north-west,2023-02,,>3.0,,2021-01-13,survey,medium
+pai-800559765-1,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,34.9,south-east,north-west,2023-02,none,>3.0,,2021-01-13,survey,medium
+pai-800559765-2,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,40.8,south-east,north-west,2023-02,none,<1.5,,2021-01-13,survey,medium
+pai-800559765-3,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,35.7,south-east,north-west,2023-02,<1.5,<1.5,,2021-01-13,survey,medium
+pai-800559765-4,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,35.7,south-east,north-west,2023-02,<1.5,<1.5,,2021-01-13,survey,medium
+pai-800559765-5,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,49.7,south-east,north-west,2023-02,<1.5,<1.5,,2021-01-13,survey,medium
+pai-800559765-6,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,30.8,south,north,2023-02,<1.5,<1.5,,2021-01-13,survey,medium
+pai-800559765-7,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,30.8,south,north,2023-02,<1.5,<1.5,,2021-01-13,survey,medium
+pai-800559765-8,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,56.6,south,north,2023-02,<1.5,<1.5,,2021-01-13,survey,medium
+pai-800559765-9,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,31.5,south,north,2023-02,1.5-2.1,<1.5,,2021-01-13,survey,medium
+pai-800559765-10,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,32.0,south,north,2023-02,1.5-2.1,<1.5,,2021-01-13,survey,medium
+pai-800559765-11,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,32.0,south,north,2023-02,1.5-2.1,<1.5,,2021-01-13,survey,medium
+pai-800559765-12,paionia,800559765,Πολυκάστρου - Αξιούπολης,secondary,27.8,south-east,north-west,2023-02,1.5-2.1,<1.5,,2021-01-13,survey,medium
+pai-1093960187-0,paionia,1093960187,,residential,34.5,east,west,,,,,2022-09-12,unknown,
+pai-1093960187-1,paionia,1093960187,,residential,34.5,east,west,,,,,2022-09-12,unknown,
+pai-163776106-0,paionia,163776106,Ελευθερίου Βενιζέλου,secondary,46.7,north-west,south-east,2023-02,1.5-2.1,,,2020-11-04,survey,medium
+pai-163776106-1,paionia,163776106,Ελευθερίου Βενιζέλου,secondary,46.7,north-west,south-east,2023-02,,1.5-2.1,,2020-11-04,survey,medium
+pai-163776106-2,paionia,163776106,Ελευθερίου Βενιζέλου,secondary,46.7,north,south,2023-02,,1.5-2.1,,2020-11-04,survey,medium
+pai-163776106-3,paionia,163776106,Ελευθερίου Βενιζέλου,secondary,54.8,north,south,2023-02,<1.5,<1.5,,2020-11-04,survey,medium
+pai-163776106-4,paionia,163776106,Ελευθερίου Βενιζέλου,secondary,54.8,north,south,2023-02,<1.5,,,2020-11-04,survey,medium
+pai-182242980-0,paionia,182242980,Παύλου Μελά,residential,45.8,south-east,north-west,2023-02,1.5-2.1,<1.5,,2022-10-26,survey,medium
+pai-182242980-1,paionia,182242980,Παύλου Μελά,residential,45.8,south,north,2023-02,1.5-2.1,<1.5,,2022-10-26,survey,medium
+pai-340541222-0,paionia,340541222,1ου Λόχου Ταβουλάρη,tertiary,43.0,south-east,north-west,2023-02,2.1-3.0,<1.5,,2019-02-23,survey,medium
+pai-340541222-1,paionia,340541222,1ου Λόχου Ταβουλάρη,tertiary,43.0,south-east,north-west,2023-02,2.1-3.0,none,,2019-02-23,survey,medium
+pai-340541222-2,paionia,340541222,1ου Λόχου Ταβουλάρη,tertiary,43.0,south-east,north-west,2023-02,2.1-3.0,none,,2019-02-23,survey,medium
+pai-340541222-3,paionia,340541222,1ου Λόχου Ταβουλάρη,tertiary,45.0,south-east,north-west,2023-02,2.1-3.0,<1.5,,2019-02-23,survey,medium
+pai-340541222-4,paionia,340541222,1ου Λόχου Ταβουλάρη,tertiary,45.0,south-east,north-west,2023-02,2.1-3.0,<1.5,,2019-02-23,survey,medium
+pai-340541222-5,paionia,340541222,1ου Λόχου Ταβουλάρη,tertiary,48.8,south-east,north-west,2023-02,none,none,,2019-02-23,survey,medium
+pai-340541222-6,paionia,340541222,1ου Λόχου Ταβουλάρη,tertiary,48.8,south-east,north-west,2023-02,none,none,,2019-02-23,survey,medium
+pai-340541222-7,paionia,340541222,1ου Λόχου Ταβουλάρη,tertiary,48.8,south-east,north-west,2023-02,none,none,,2019-02-23,survey,medium
+pai-340541699-0,paionia,340541699,,tertiary,33.1,west,east,2023-02,<1.5,,,2026-04-24,survey,medium
+pai-340541699-1,paionia,340541699,,tertiary,33.1,west,east,,,,,2026-04-24,unknown,
+pai-430591107-0,paionia,430591107,Ροδόπουλου,residential,57.8,south,north,2023-02,,<1.5,,2020-11-04,survey,medium
+pai-430591107-1,paionia,430591107,Ροδόπουλου,residential,57.8,south,north,2023-02,none,,,2020-11-04,survey,medium
+pai-430591107-2,paionia,430591107,Ροδόπουλου,residential,57.8,south,north,2023-02,none,,,2020-11-04,survey,medium
+pai-430591113-0,paionia,430591113,Δραγούμη,secondary,58.8,north-east,south-west,2023-02,,2.1-3.0,,2020-11-04,survey,medium
+pai-430591113-1,paionia,430591113,Δραγούμη,secondary,58.8,north-east,south-west,2023-02,2.1-3.0,2.1-3.0,,2020-11-04,survey,medium
+pai-430591113-2,paionia,430591113,Δραγούμη,secondary,58.8,north-east,south-west,2023-02,2.1-3.0,2.1-3.0,,2020-11-04,survey,medium
+pai-430928326-0,paionia,430928326,Αξιούπολης - Γουμένισσας,secondary,56.3,north-east,south-west,2023-02,,<1.5,,2025-04-07,survey,medium
+pai-430928326-1,paionia,430928326,Αξιούπολης - Γουμένισσας,secondary,56.3,north-east,south-west,2023-02,1.5-2.1,<1.5,,2025-04-07,survey,medium
+pai-430928326-2,paionia,430928326,Αξιούπολης - Γουμένισσας,secondary,56.3,north-east,south-west,2023-02,<1.5,1.5-2.1,,2025-04-07,survey,medium
+pai-430928326-3,paionia,430928326,Αξιούπολης - Γουμένισσας,secondary,41.1,north-east,south-west,2023-02,1.5-2.1,1.5-2.1,,2025-04-07,survey,medium
+pai-430928326-4,paionia,430928326,Αξιούπολης - Γουμένισσας,secondary,41.1,north-east,south-west,2023-02,,1.5-2.1,,2025-04-07,survey,medium
+pai-430928326-5,paionia,430928326,Αξιούπολης - Γουμένισσας,secondary,41.1,north-east,south-west,2023-02,>3.0,1.5-2.1,,2025-04-07,survey,medium
+pai-626782281-0,paionia,626782281,Ελευθερίου Βενιζέλου,secondary,27.2,north,south,2023-02,,<1.5,,2022-01-16,survey,medium
+pai-626782281-1,paionia,626782281,Ελευθερίου Βενιζέλου,secondary,30.2,north,south,2023-02,>3.0,<1.5,,2022-01-16,survey,medium
+pai-626782281-4,paionia,626782281,Ελευθερίου Βενιζέλου,secondary,44.4,north,south,2023-02,<1.5,>3.0,,2022-01-16,survey,medium
+pai-626782281-5,paionia,626782281,Ελευθερίου Βενιζέλου,secondary,25.8,north,south,2023-02,<1.5,>3.0,,2022-01-16,survey,medium
+pai-626782281-6,paionia,626782281,Ελευθερίου Βενιζέλου,secondary,35.0,north,south,2023-02,<1.5,<1.5,,2022-01-16,survey,medium
+pai-626782281-7,paionia,626782281,Ελευθερίου Βενιζέλου,secondary,35.0,north,south,2023-02,2.1-3.0,<1.5,,2022-01-16,survey,medium
+pai-672488439-0,paionia,672488439,Πιψού Α.,residential,46.3,south,north,2023-02,none,none,,2020-11-04,survey,medium
+pai-672488439-1,paionia,672488439,Πιψού Α.,residential,46.3,south-west,north-east,2023-02,none,none,,2020-11-04,survey,medium
+pai-672488439-2,paionia,672488439,Πιψού Α.,residential,46.3,south,north,2023-02,none,none,,2020-11-04,survey,medium
+pai-1570047478-0,paionia,1570047478,Δραγούμη,tertiary,6.6,south-west,north-east,,,,,2026-10-20,unknown,
