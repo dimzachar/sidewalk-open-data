@@ -41,8 +41,9 @@ const Near = (() => {
       await open(n, at, c.accuracy > ROUGH ? Math.round(c.accuracy) : null);
     }
     button.onclick = () => {
-      const was = where(); say('near.looking'); button.disabled = true;
-      const done = () => { button.disabled = false; };
+      if (button.ariaDisabled === 'true') return;
+      const was = where(); say('near.looking'); button.ariaDisabled = 'true'; // "disabled" would take the focus away, and who found no street would start again at the top
+      const done = () => { button.ariaDisabled = 'false'; };
       navigator.geolocation.getCurrentPosition(
         at => found(at, was).catch(e => { fault(e, 'finding the nearest street'); say('near.not_loaded'); }).finally(done),
         e => { say(e.code === 1 ? 'near.refused' : 'near.unknown'); done(); },

@@ -44,10 +44,11 @@ def packed(lines):
     return out
 
 def dated(T, lang, t):
-    """From which year the widths are, as a sentence, because an article is read years later. Nothing for a plan, and nothing where several sources have a year each (Chalandri): the credit names those."""
+    """What the card of a street says of the date of its widths, as a sentence, because an article is read years later. Often it is that of the plan, which does not say when somebody measured.
+    Nothing for a plan's own widths, and nothing where several sources have a year each (Chalandri): the credit names those."""
     if 'surveyed' not in t or 'visits' in t: return ''
-    year = t['surveyed'][:4]
-    return ' ' + (T['embed.year'][lang].replace('{y}', year) if year.isdigit() else T['embed.undated'][lang])
+    kind = 'blocks' if 'obstacles' in t['views'] else t.get('walk_classes') or ('' if 'walk' in t['views'] else 'road')
+    return ' ' + T['embed.dated'][lang].replace('{source}', T[f"survey.{t['surveyed']}{'.' * bool(kind)}{kind}"][lang])
 
 def save(out, town, t, lines, box, words, C, about, sources, T):
     write(f'{out}/embed/{town}.json', {
@@ -60,7 +61,7 @@ def save(out, town, t, lines, box, words, C, about, sources, T):
 def build(page, out, T):
     with open(f'{page}/embed.html', encoding='utf8') as f: html = f.read()
     with open(f'{page}/index.html', encoding='utf8') as f: colours = dict(re.findall(r'--(\w+):light-dark\((#\w{6}),', f.read()))
-    own = {k: v for k, v in T.items() if k.startswith(('embed.', 'zoom.')) and k not in ('embed.year', 'embed.undated')}
+    own = {k: v for k, v in T.items() if k.startswith(('embed.', 'zoom.')) and k != 'embed.dated'}
     for mark, text in (('__COLOURS__', ';'.join(f'--{k}:{colours[k]}' for k in ('ink', 'soft', 'land', 'line', 'planned', 'w0'))), ('__TEXT__', json.dumps(own, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'))):
         assert html.count(mark) == 1; html = html.replace(mark, text)
     with open(f'{out}/embed.html', 'w', encoding='utf8') as f: f.write(html)
