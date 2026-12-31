@@ -14,6 +14,9 @@
  "street.town_why": {
   "en": "More",
   "el": "Περισσότερα"},
+ "street.town_open": {
+  "en": "Open {town}",
+  "el": "Άνοιγμα: {town}"},
  "street.number": {
   "en": "The map has no house numbers, so {number} was left out",
   "el": "Ο χάρτης δεν έχει αριθμούς σπιτιών, οπότε το {number} αγνοήθηκε"}
