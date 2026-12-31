@@ -191,17 +191,17 @@ def content(T, town, t, x, found, file, about, sources, marked, note):
     for n, (s, r) in enumerate(zip(found, x['rows']), 1):
         way = f'<p class="marked">{esc(marked[n - 1])}</p>' if marked[n - 1] else ''
         bars = ''.join(f'<i class="{c}" style="width:{100 * v / most:.1f}%"></i>' for c, v in (('none', s['none']), ('narrow', s['bad'] - s['none'])) if v > 0)
-        rows += (f'<li><details class="fold"><summary><span class="place">{n}</span><h2>{esc(r["name"])}</h2><b>{r["metres"]} {W("m")}</b><span class="bar" aria-hidden="true">{bars}</span><span class="s">{esc(r["widths"])}</span></summary><div>'
-                 f'<p>{W("street", all=round(s["all"]), read=round(s["read"]), bad=r["bad"], missing=T("missing", none=r["none"]) if r["none"] else "")}</p>{way}<p class="act"><a class="first" href="{esc(address(town, t, s, lang, "/here"))}">{shared("cant-pass.button")}</a>'
+        rows += (f'<li><details class="fold"><summary><span class="place">{n}</span><h2>{esc(r["name"])}</h2><b>{r["metres"]} {W("m")}</b><span class="bar" aria-hidden="true">{bars}</span></summary><div>'
+                 f'<p class="widths">{esc(r["widths"][0].upper() + r["widths"][1:])}</p><p>{W("street", all=round(s["all"]), read=round(s["read"]), bad=r["bad"], missing=T("missing", none=r["none"]) if r["none"] else "")}</p>{way}<p class="act"><a class="first" href="{esc(address(town, t, s, lang, "/here"))}">{shared("cant-pass.button")}</a>'
                  f'<a href="{esc(address(town, t, s, lang, "/write"))}">{shared("cant-pass.write")}</a><a href="{esc(address(town, t, s, lang))}">{W("map")}</a></p></div></details></li>')
     notes = ''.join(f'<li>{v}</li>' for v in (W('note.street'), W('note.unknown'), W('note.clear'), *([esc(note)] if note else []), W('note.who'), W('note.fix')))
     source = ''.join(f'<li><a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a></li>' for s in sources)
     return (f'<main lang="{lang}"{"" if lang == "en" else " hidden"}><p><a href="{"/el" if lang == "el" else "/"}#{town}">{W("back")}</a></p><h1>{esc(x["name"])}: {esc(x["page"])}</h1><p>{esc(x["rule"])} {W("lead")}</p>'
-            f'<p class="s key"><span><i class="none"></i>{W("key.none")}</span><span><i class="narrow"></i>{W("key.narrow")}</span></p><ol>{rows}</ol><p class="s" style="margin-top:12px">{esc(x["measured"])}</p>{own_finding.line(T.texts, t.get("finding"), lang, why=False)}'
+            f'<p class="s key"><span><i class="none"></i>{W("key.none")}</span><span><i class="narrow"></i>{W("key.narrow")}</span></p><ol>{rows}</ol><p class="s" style="margin-top:12px">{esc(x["measured"])}</p>'
             f'<h2>{W("share")}</h2><img src="/{esc(file)}" width="1080" height="1350" loading="lazy" alt="{esc(x["alt"])}"><p class="act"><button class="send first" hidden data-file="/{esc(file)}" data-name="{town}-worst.png" data-failed="{shared("sharing.not_sent")}">{shared("sharing.send")}</button>'
             f'<a href="/{esc(file)}" download="{town}-worst.png">{shared("sharing.save")}</a><button class="copy" data-done="{shared("sharing.copied")}">{W("copy")}</button></p><p class="said s" role="status"></p>'
-            + folds(fold(W('embed'), code(T, town, x)), fold(W('same'), f'<!-- others {lang} -->'), fold(W('how'), f'<ul>{notes}</ul>'), fold(W('sources'), f'<ul>{source}</ul><p class="s">{esc(about["coverage"][lang])} {esc(x["credit"])}</p>'))
-            + f'<p style="margin-top:20px"><a href="{"/el" if lang == "el" else ""}/duel">{W("duel")}</a></p><p><a href="{"/el" if lang == "el" else ""}/compare">{W("others")}</a></p></main>\n')
+            + folds(fold(W('own'), own_finding.line(T.texts, t['finding'], lang, why=False)) if 'finding' in t else '', fold(W('embed'), code(T, town, x)), fold(W('same'), f'<!-- others {lang} --><p><a href="{"/el" if lang == "el" else ""}/compare">{W("others")}</a></p>'), fold(W('how'), f'<ul>{notes}</ul>'), fold(W('sources'), f'<ul>{source}</ul><p class="s">{esc(about["coverage"][lang])} {esc(x["credit"])}</p>'))
+            + f'<p style="margin-top:20px"><a href="{"/el" if lang == "el" else ""}/duel">{W("duel")}</a></p></main>\n')
 
 def build(data, page, out, preview):
     """Write the lists, and give the towns that have one. preview: the function of build_site.py that writes what apps read."""

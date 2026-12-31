@@ -19,7 +19,7 @@
  "worst.about.up_to": {"en": "{streets} and more: the streets with the most metres without a sidewalk wider than {w} m on either side, with their widths and the source.", "el": "{streets} κ.ά.: οι δρόμοι με τα περισσότερα μέτρα χωρίς πεζοδρόμιο πάνω από {w} μ. σε καμία πλευρά, με τα πλάτη και την πηγή."},
  "worst.title.centre": {"en": "The 10 worst streets to walk in the centre", "el": "Οι 10 χειρότεροι δρόμοι του κέντρου"},
  "worst.page.centre": {"en": "the 10 streets with the worst sidewalks in the centre", "el": "οι 10 δρόμοι του κέντρου με τα χειρότερα πεζοδρόμια"},
- "worst.lead": {"en": "Press a street you know: say that you can’t pass, or write to the municipality.", "el": "Πατήστε έναν δρόμο που ξέρετε: πείτε ότι δεν μπορείτε να περάσετε ή γράψτε στον δήμο."},
+ "worst.lead": {"en": "Press a street you know to say that you can’t pass, or to write to the municipality.", "el": "Πατήστε έναν δρόμο για να πείτε ότι δεν περνάτε ή να γράψετε στον δήμο."},
  "worst.back": {"en": "To the map of the town", "el": "Στον χάρτη της πόλης"},
  "worst.street": {"en": "The street is {all} m long, and both sides were measured on {read} m. {bad} m have no good side{missing}.", "el": "Ο δρόμος έχει μήκος {all} μ. και μετρήθηκαν και οι δύο πλευρές σε {read} μ. Σε {bad} μ. δεν υπάρχει καλή πλευρά{missing}."},
  "worst.missing": {"en": ", and on {none} m of them there is no sidewalk at all", "el": ", και σε {none} μ. από αυτά δεν υπάρχει καθόλου πεζοδρόμιο"},
@@ -45,6 +45,7 @@
  "worst.note.who": {"en": "The list does not say who is responsible, or what has been built since the survey.", "el": "Η λίστα δεν λέει ποιος ευθύνεται ούτε τι έχει κατασκευαστεί μετά την αποτύπωση."},
  "worst.note.fix": {"en": "“Fix first” on the map has another order, because it also counts schools, health services and bus stops nearby.", "el": "Το «Πού πρώτα» στον χάρτη έχει άλλη σειρά, γιατί μετρά και τα κοντινά σχολεία, υπηρεσίες υγείας και στάσεις."},
  "worst.duel": {"en": "Is your street worse? Compare the two", "el": "Ο δικός σας δρόμος είναι χειρότερος; Συγκρίνετέ τους"},
- "worst.others": {"en": "The lists and grades of other towns", "el": "Οι λίστες και οι βαθμοί άλλων πόλεων"},
- "worst.link": {"en": "The 10 worst streets to walk, with a picture to share", "el": "Οι 10 χειρότεροι δρόμοι για περπάτημα, με εικόνα για κοινοποίηση"}
+ "worst.others": {"en": "The grades of the towns", "el": "Οι βαθμοί των πόλεων"},
+ "worst.link": {"en": "The 10 worst streets to walk, with a picture to share", "el": "Οι 10 χειρότεροι δρόμοι για περπάτημα, με εικόνα για κοινοποίηση"},
+ "worst.own": {"en": "What the municipality’s own plan found", "el": "Τι βρήκε το σχέδιο του ίδιου του δήμου"}
 }

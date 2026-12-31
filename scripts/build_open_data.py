@@ -480,8 +480,9 @@ def described(texts, towns, sources, lang):
     yield 'h2', T('rules')
     yield 'list', [[T(f'rule.{k}')] for k in RULES]
     yield 'h2', T('towns')
+    yield 'short', T('terms.short')
+    yield 'group', T('towns.all'), len(towns)      # a part of the page only, as the line above: the README in the download has no files to list
     yield 'p', [before, link(odbl, 'https://opendatacommons.org/licenses/odbl/1-0/'), after]
-    yield 'group', T('towns.all'), len(towns)      # a part of the page only: the README in the download has no files to list
     for t in sorted(towns.values(), key=lambda t: plain(t['name'][lang])):
         yield 'fold', t['name'][lang]
         own = t.get('without_next_municipality', t); beyond = t.get('next_municipality', [])      # the lengths that the site gives
@@ -545,7 +546,7 @@ def inline(x, h):
 def page_html(texts, blocks, lang, head):
     T = lambda key: html.escape(texts[f'open.{key}'][lang])
     mb = T('save').replace('{mb}', str(head['mb']))
-    out = [f'<p><a href="./">{T("back")}</a></p><h1>{T("title")}</h1><p>{T("lead")}</p><p><a class="bt" href="data/{VERSION}/greece-street-widths.zip" download>{mb}</a></p><p class="s">{T("inside")}</p><p class="s">{T("excel")}</p>']
+    out = [f'<p><a href="./">{T("back")}</a></p><h1>{T("title")}</h1><p>{T("lead")}</p><p><a class="bt" href="data/{VERSION}/greece-street-widths.zip" download>{mb}</a></p>' + page_folds.folds(page_folds.fold(T('download'), f'<p>{T("inside")}</p><p>{T("excel")}</p>'))]
     part = folded = False                                                               # a part holds everything up to the next part, a fold inside it up to the next fold
     for kind, first, *rest in blocks:
         if folded and kind in ('fold', 'part', 'group', 'h2'): out.append('</details>'); folded = False
@@ -555,6 +556,7 @@ def page_html(texts, blocks, lang, head):
         elif kind == 'list': out.append('<ul>' + ''.join(f'<li>{inline(x, True)}</li>' for x in first) + '</ul>')
         elif kind == 'table': out.append('<table><thead><tr>' + ''.join(f'<th scope="col">{inline(c, True)}</th>' for c in first) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{inline(a, True)}</th><td>{inline(b, True)}</td></tr>' for a, b in rest[0]) + '</tbody></table>')
         elif kind == 'files': out.append('<p class="b">' + ''.join(f'<a class="bt" href="data/{VERSION}/{url}" download>{html.escape(name)}</a>' for name, url in first) + '</p>')
+        elif kind == 'short': out.append(f'<p>{inline(first, True)}</p>')
         else: out.append(f'<{kind}>{inline(first, True)}</{kind}>')
     if folded: out.append('</details>')
     if part: out.append('</div></details>')
@@ -566,7 +568,7 @@ def markdown(blocks):
     for kind, first, *rest in blocks:
         if kind == 'list': out.append('\n'.join(f'- {inline(x, False)}' for x in first))
         elif kind == 'table': out.append('\n'.join([f'| {first[0]} | {first[1]} |', '|---|---|', *(f'| {inline(a, False)} | {inline(b, False)} |' for a, b in rest[0])]))
-        elif kind in ('files', 'group'): continue
+        elif kind in ('files', 'group', 'short'): continue
         else: out.append({'h2': '## ', 'part': '## ', 'h3': '### ', 'fold': '### ', 'p': ''}[kind] + inline(first, False))
     return '\n\n'.join(out) + '\n'
 

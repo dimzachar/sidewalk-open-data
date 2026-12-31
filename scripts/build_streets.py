@@ -15,10 +15,11 @@ scripts/build_site.py runs it, from the open dataset that build_open_data.py has
 """
 import html, json, math, os, re, unicodedata
 from collections import defaultdict
-import again, for_engines, nameless, side_by_side, town_files
+import again, for_engines, nameless, page_folds, side_by_side, town_files
 from build_legal import operator
 from build_open_data import middle
 from figures import figure, put
+from page_folds import fold, folds
 from latin import voiced
 
 ROWS = 200
@@ -166,12 +167,13 @@ def build(data, page, out):
     texts, maps = town_files.texts(data, page), town_files.towns(data)
     with open(f'{out}/data/v1/index.json', encoding='utf8') as f: index = json.load(f)
     with open(f'{page}/streets.html', encoding='utf8') as f: template = f.read()
+    folding = page_folds.into(template)      # for the pages without tables: only they have folds
     words = {l: Words(texts, l) for l in LANGS}
     who = operator(data)
     def save(path, lang, title, about, content, head='', script=''):
         fill = {'LANG': lang, 'TITLE': html.escape(title), 'DESCRIPTION': html.escape(about), 'HEAD': head, 'CONTENT': content, 'SCRIPT': script}
         os.makedirs(os.path.dirname(f'{out}/{path}'), exist_ok=True)
-        with open(f'{out}/{path}.html', 'w', encoding='utf8') as f: f.write(re.sub('__([A-Z]+)__', lambda m: fill[m[1]], template))
+        with open(f'{out}/{path}.html', 'w', encoding='utf8') as f: f.write(re.sub('__([A-Z]+)__', lambda m: fill[m[1]], template if '<table' in content else folding))
     global one      # a function that the processes below find by its name
     def one(town): return town, one_town(town, maps[town], index, data, out, words, who, save)
     with side_by_side.FORK.Pool() as pool: sizes = dict(pool.imap_unordered(one, sorted(index['towns'], key=lambda t: -index['towns'][t]['length_km'])))      # the largest first, so that nobody waits for it at the end
@@ -183,7 +185,7 @@ def build(data, page, out):
             return '<ul>' + ''.join(f'<li><a href="/streets/{lang}/{t}">{esc(name(t))}</a> <span class="s">{esc(T("size" if sizes[t][0] else "size_unnamed", streets=sizes[t][0], km=T.num(index["towns"][t]["length_km"])))}</span></li>'
                                     for t in sorted(sizes, key=lambda t: order(name(t))) if sizes[t][1] == which) + '</ul>'
         mains.append(f'<main lang="{lang}"{"" if lang == "en" else " hidden"}><p><a href="/">{esc(T.raw("open.back"))}</a></p><h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p>'
-                     f'<h2>{esc(T("today"))}</h2>{towns(True)}<h2>{esc(T("planned_only"))}</h2>{towns(False)}</main>')
+                     f'<h2>{esc(T("today"))}</h2>{towns(True)}{folds(fold(esc(T("planned_only")), towns(False), figure=sum(not s[1] for s in sizes.values())))}</main>')
     en, el = (html.escape(texts['language.other'][l]) for l in LANGS)
     save('streets', 'en', texts['list.title']['en'], texts['list.lead']['en'], f'<header><button id="lang" hidden data-en="{en}" data-el="{el}"></button></header>\n' + '\n'.join(mains), script=CHOOSE)
 
@@ -253,8 +255,8 @@ def one_town(town, t, index, data, out, words, who, save):
         headline = ' '.join(f"{x.rstrip('.')}." for x in (picture['band'], picture['say']) if x)
         lines = [f'<h2>{esc(T("choose"))}</h2>'] if not apart else [f'<p>{esc(T("names_apart"))}</p>']
         for part in t.get('parts') or [None]:
-            if part: lines.append(f"<h3>{esc(place((part,)))}</h3>")
-            lines.append('<ul>' + ''.join(f'<li><a href="/{path(lang, p)}">{span(p, True)}</a></li>' for p in pages if p[0] == part) + '</ul>')
+            links = '<ul>' + ''.join(f'<li><a href="/{path(lang, p)}">{span(p, True)}</a></li>' for p in pages if p[0] == part) + '</ul>'
+            lines.append(fold(esc(place((part,))), links, 3) if part else links)
         source = lambda s: f'<li><a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a>. {esc(s["method"][lang])}</li>'
         terms = f'<p>{esc(info["terms"][lang])}' + (f' <a href="{esc(info["terms_url"])}">{esc(T.raw("open.town.terms_link"))}</a>' if info['terms_url'] else '') + f'</p><p>{esc(info["credit"][lang])}.</p>'
         missing = ''.join(f'<p>{esc(T(f"no.{c}"))}</p>' for c in ('sidewalk', 'road') if c not in columns)
@@ -264,8 +266,8 @@ def one_town(town, t, index, data, out, words, who, save):
         facts = for_engines.town(words['en'].texts, lang, own, f"{headline} {picture['note']} {info['coverage'][lang]}", info, path(lang), sources, who)
         save(path(lang), lang, own, ('' if has & {'sidewalk', 'road'} else f'{name}. ') + headline + ' ' + T.raw('search.each' if 'sidewalk' in has else 'search.no_sidewalk'),
              f'{switch()}<main><p><a href="/{top}">{esc(T("all"))}</a> · <a href="/#{town}">{esc(T("on_map", town=name))}</a></p><h1>{esc(own)}</h1><p>{esc(headline)}</p><p class="s">{esc(picture["note"])}</p><p>{esc(info["coverage"][lang])}</p>{missing}'
-             + '\n'.join(lines) + f'<h2 id="how">{esc(T("how"))}</h2><p>{esc(T("how.row"))}</p><p>{esc(T("how.unknown"))}</p>{planned}<p>{esc(T("how.clear"))}</p><ul>{how}</ul>'
-             f'<h2>{esc(T("terms"))}</h2><ul>{"".join(map(source, sources))}</ul>{terms}</main>', head(None, facts))
+             + '\n'.join(lines) + folds(fold(esc(T("how")), f'<p>{esc(T("how.row"))}</p><p>{esc(T("how.unknown"))}</p>{planned}<p>{esc(T("how.clear"))}</p><ul>{how}</ul>', of='id="how"'),
+                                        fold(esc(T("terms")), f'<ul>{"".join(map(source, sources))}</ul>{terms}')) + '</main>', head(None, facts))
         for i, p in enumerate(pages):
             about = name + (f', {place(p)}' if p[0] else ''); streets = span(p, False)
             title = ', '.join([streets, name, *([place(p).split(':')[0]] if p[0] else [])]) + f': {holds}'

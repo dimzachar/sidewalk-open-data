@@ -116,14 +116,15 @@ def content(texts, towns, lists, reasons, given, lang, day, worst):
     today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
     ranked = {t['town'] for l in lists for t in l['towns']}
     out = [f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p>{tabs("compare", texts, lang)}<h1>{esc(T("title"))}</h1><p>{esc(T("lead"))}</p><p><b>{esc(G("lead"))}</b> {esc(build_grades.rule(texts, lang))}</p>']
-    second, seen = '', set()
+    second, seen, colours = '', set(), None      # colours: the limit that the last key was written for
     for l in lists:
         limit, at = num(l['limit'], 1), f"{l['area']}-{num(l['limit'], 1).replace(',', '.')}"
         out.append(f'<section><h2 id="{at}-{lang}">{esc(T(l["area"], limit=limit))}</h2>')
         if l['limit'] != LIMITS[0]:
             late = [n for n in (t['town'] for t in l['towns']) if towns[n]['m']['open'][LIMITS[0]] >= .01 * towns[n]['m']['read']]
             second = (f'<p>{esc(T("second", towns=", ".join(map(name, late)), first=num(LIMITS[0], 1), limit=limit))}</p>')
-        out.append(f'<p class="s key"><span><i class="none"></i>{esc(T("none"))}</span><span><i class="under"></i>{esc(T("under", limit=limit))}</span><span><i></i>{esc(T("wider", limit=limit))}</span></p><ol>')
+        if l['limit'] != colours: out.append(f'<p class="s key"><span><i class="none"></i>{esc(T("none"))}</span><span><i class="under"></i>{esc(T("under", limit=limit))}</span><span><i></i>{esc(T("wider", limit=limit))}</span></p>')
+        colours = l['limit']; out.append('<ol>')
         for r in l['towns']:
             t = towns[r['town']]; m = t['m']; total, none = round(r['share']), round(r['none'])
             shares = T('shares', none=none, under=total - none, wider=100 - total, limit=limit)
