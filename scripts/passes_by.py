@@ -1,4 +1,4 @@
-"""The schools and health services beside a stretch, by name, for the question to the municipal council (build_question.py) and the proposals of the districts of Athens (build_proposal.py).
+"""The schools and health services beside a stretch, by name, for the question to the municipal council (build_question.py), the lists of the worst streets (build_worst.py) and the proposals of the districts of Athens (build_proposal.py).
 
 "Beside" and which places count are as on /schools and /health (build_schools.py, build_health.py), so nothing is further than build_schools.REACH m. A place without a name in OpenStreetMap is left out,
 so a street without a place in the text can still have one. Whether a gate opens on that street is not known, and no text says it.

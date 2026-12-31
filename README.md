@@ -191,7 +191,7 @@ Leave out `order`: the town then goes last in each list. A town with today's sid
 
 ### The worst streets of a town
 
-`/worst/<town>` lists the ten worst streets of a town to walk, and is the address to send to people. Each street leads to its card on the map, to "I can't pass here" and to the letter to the municipality. `scripts/build_worst.py` makes the page and its pictures with every build, so a new town needs nothing for it. `/worst` without a town leads on to `/compare`, which links every list. A street stands where its metres put it on which both sides were measured and neither has a sidewalk of 1.5 m (1 m in Athens, whose survey has no class that ends at 1.5 m).
+`/worst/<town>` lists the ten worst streets of a town to walk, and is the address to send to people. Each street leads to its card on the map, to "I can't pass here" and to the letter to the municipality. `scripts/build_worst.py` makes the page and its pictures with every build, so a new town needs nothing for it. Under a street it names the schools and health services at most 25 m from the metres that count, by the same rule as the council question (`scripts/passes_by.py`). They do not change the order. `/worst` without a town leads on to `/compare`, which links every list. A street stands where its metres put it on which both sides were measured and neither has a sidewalk of 1.5 m (1 m in Athens, whose survey has no class that ends at 1.5 m).
 
 A town has no list when fewer than ten of its streets have 100 m of that, when its widths come from a drawing or mean something else than elsewhere, or when its street names must stay in a file of their own, as in Lamia.
 
