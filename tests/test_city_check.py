@@ -174,7 +174,12 @@ def quoted(rows, lang):
     said = lambda k, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), LETTER[k][lang]); free, floor = (sum(SIDES[r][k] == v for r in rows) for k, v in (('free', 'under'), ('floor', 'poor')))
     return said('ask-town.check', all=len(rows), found=said('ask-town.check_and').join([*([said('ask-town.check_free', n=free)] if free else []), *([said('ask-town.check_floor', n=floor)] if floor else [])])) if free or floor else None
 
-@pytest.mark.parametrize('part, name', [('3', 'Αλόπης'), ('3', 'Πειραιώς'), ('1', 'Ιπποκράτους'), ('2', 'Βουλιαγμένης')])
+def test_no_letter_takes_what_the_map_places_for_all_that_the_draft_has():
+    """The table has 63 sides of Αλεξάνδρας and the letter about it in the 7th district said that the draft has 23: the others lie in the 1st, or have no clear place."""
+    assert (sum(r['street'] == 'Αλεξάνδρας Λεωφ.' for r in TABLE.values()), len(on_street('7', 'Αλεξάνδρας'))) == (63, 23)
+    assert 'mapped here' in LETTER['ask-town.check']['en'] and 'πεζοδρομίων στον χάρτη' in LETTER['ask-town.check']['el']
+
+@pytest.mark.parametrize('part, name', [('3', 'Αλόπης'), ('3', 'Πειραιώς'), ('1', 'Ιπποκράτους'), ('2', 'Βουλιαγμένης'), ('7', 'Αλεξάνδρας')])
 def test_the_letter_about_a_checked_street_quotes_its_own_check(visit, part, name):
     # Ιπποκράτους and Βουλιαγμένης have so much else to say that their letters once left the city's own finding out
     page = ready(visit(town=f'athens-{part}'), False); letter(page, name); rows = on_street(part, name)
