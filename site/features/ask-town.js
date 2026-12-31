@@ -34,6 +34,7 @@
    - It is in Greek, because the municipality reads it. The English page has a translation, with the names in Latin letters.
    - Once the text is copied or opened, a link for the neighbours is offered, because several letters weigh more than one.
    - Where the street lies in the municipality next door (fetch_next_towns.py), the text names that one and goes there, and says nothing of this town's plans.
+   - Under it, folded, is a second letter for somebody who got no answer, with the days that the law gives a municipality (again).
    - Nothing is sent from here. The address is the one on the municipality's own website, with a link to it ("letter" in data/towns/<town>.json). Where none is known, the page says so.
    tests/test_ask_town.py works the figures out again from the data. */
 import { whole, classes, unread } from './whole-street.js';
@@ -397,6 +398,12 @@ function shorter(letters, about) {
   for (let cut = 0; about.mine && cut <= 7; cut++) if (fits({ cut, own: about.mine })) return done({ cut, own: about.mine });
   for (let cut = 0; ; cut++) if (cut === last || fits({ cut, own: null })) return done({ cut, own: about.own && fits({ cut }) ? about.own : null });
 }
+/** The second letter, for somebody who got no answer to the first. The day and the protocol number of that one are gaps, because nothing about it is kept.
+    The days are those of article 4 of the Code of Administrative Procedure (docs/no-answer.md). */
+function again(l, p, url) {
+  const { t } = words(l), street = p.street_name || p.block.street(l), town = Share.place(p, l, t);
+  return { subject: t('ask-town.again_subject', { street, town }), body: [t('ask-town.hello'), '', t('ask-town.again_about', { street, town }), ...(p.block ? [p.block.point(l)] : []), '', t('ask-town.again_law'), '', t('ask-town.again_ask'), '', t('ask-town.map', { url }), '', t('ask-town.bye')].join('\n') };
+}
 /** What the plan gives the whole street: {least, most, source}, only where the town has planned widths and none of today, and null where the plan gives this street none. */
 function fromPlan(p, rows, onFoot, documents) {
   const at = TOWNS[p.settlement]; if (!at.views.includes('plan') || at.views.includes('walk') || at.property_lines) return null;
@@ -430,17 +437,25 @@ export default {
     const finding = !next && (await get('findings.json').catch(() => ({})))[p.settlement];
     const about = { p, promise, mine, own: finding, access: next ? null : accessPlan(p.settlement, await get('access-plans.json').catch(() => null), works), part, parts, squeeze, seen, hinders, loose, rated, slopes, paths, spots, stood, told, tight, sources, planned: known ? null : fromPlan(p, rows, app.onFoot, { ...sources, ...undated }), url: Share.link(p, part), pressed: { el: await self.CantPass?.said(p, 'el'), en: await self.CantPass?.said(p, 'en') } }, { cut, own, subject, body } = shorter(letters, about);
     const to = (await get('letter-to.json').catch(() => ({})))[next ? next.town : p.settlement] || {}, where = to.email ? 'ask-town.to' : to.page ? 'ask-town.page' : 'ask-town.no_address'; // the letter is of use without it too
+    const second = again('el', p, about.url);
     box.innerHTML = `<p>${T('ask-town.intro')}${known ? '' : ` ${T(gaps ? 'ask-town.own_words' : 'ask-town.own_words_marked')}`}</p><p id="ask-to" style="overflow-wrap:anywhere">${T(where, { email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: to.seen && day(to.seen, document.documentElement.lang) })}</p><textarea id="ask-body" lang="el" rows="12" aria-label="${T('ask-town.body_label')}">${esc(body)}</textarea>
       <div class="b" style="margin-top:12px"><button id="ask-copy">${T('ask-town.copy')}</button>${where === 'ask-town.page' ? '' : `<a class="bt" id="ask-mail" href="mailto:">${T('ask-town.mail')}</a>`}</div><p id="ask-msg" class="s" role="status"></p><div id="ask-more" style="margin-top:12px" hidden><p>${T('ask-town.more')}</p><button id="ask-neighbour">${T('ask-town.neighbour')}</button><p class="s" role="status"></p></div>
-      ${document.documentElement.lang === 'en' ? `<details><summary>${T('ask-town.in_english')}</summary><p id="ask-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(latin(letters('en', { ...about, cut, own }).body))}</p></details>` : ''}
+      ${document.documentElement.lang === 'en' ? `<details id="ask-translated"><summary>${T('ask-town.in_english')}</summary><p id="ask-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(latin(letters('en', { ...about, cut, own }).body))}</p></details>` : ''}
+      <details id="ask-again"><summary>${T('ask-town.again')}</summary><p>${T('ask-town.again_when')}</p><textarea id="again-body" lang="el" rows="10" aria-label="${T('ask-town.again_label')}">${esc(second.body)}</textarea>
+        <div class="b" style="margin-top:12px"><button id="again-copy">${T('ask-town.copy')}</button>${where === 'ask-town.page' ? '' : `<a class="bt" id="again-mail" href="mailto:">${T('ask-town.mail')}</a>`}</div><p id="again-msg" class="s" role="status"></p>
+        ${document.documentElement.lang === 'en' ? `<p id="again-english" class="s" style="white-space:pre-line;overflow-wrap:anywhere">${T('ask-town.in_english')}:\n\n${esc(latin(again('en', p, about.url).body))}</p>` : ''}</details>
       <p class="s">${T('ask-town.private')}</p>`;
-    const at = id => box.querySelector(id), text = at('#ask-body'), say = key => (at('#ask-msg').textContent = T(key)), more = () => (at('#ask-more').hidden = !self.CantPass);
+    const at = id => box.querySelector(id), more = () => (at('#ask-more').hidden = !self.CantPass);
     at('#ask-neighbour').onclick = () => self.CantPass.invite(p, at('#ask-more').lastElementChild, 'write', 'ask-town.message');
-    at('#ask-copy').onclick = async () => {
-      try { await navigator.clipboard.writeText(text.value); say('ask-town.copied'); } catch { text.focus(); text.select(); say('ask-town.by_hand'); }
-      more();
+    /** The buttons under one of the two letters. What the visitor changed goes along. */
+    const buttons = (name, subject, then) => {
+      const text = at(`#${name}-body`), mail = at(`#${name}-mail`), say = key => (at(`#${name}-msg`).textContent = T(key));
+      at(`#${name}-copy`).onclick = async () => {
+        try { await navigator.clipboard.writeText(text.value); say('ask-town.copied'); } catch { text.focus(); text.select(); say('ask-town.by_hand'); }
+        then();
+      };
+      if (mail) mail.onclick = () => { mail.href = `mailto:${to.email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.value.replace(/\n/g, '\r\n'))}`; then(); };
     };
-    // what the visitor changed goes along
-    if (at('#ask-mail')) at('#ask-mail').onclick = e => { e.currentTarget.href = `mailto:${to.email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.value.replace(/\n/g, '\r\n'))}`; more(); };
+    buttons('ask', subject, more); buttons('again', second.subject, () => {});
   },
 };
