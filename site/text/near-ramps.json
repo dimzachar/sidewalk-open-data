@@ -88,12 +88,12 @@
   "el": "Το ΣΒΑΚ του δήμου σημειώνει ράμπες σε απόσταση έως 100 μ. από {any} από τις {all} στάσεις μέσα ή δίπλα στους δρόμους αυτού του χάρτη. Στάσεις όπου τις χαρακτηρίζει όλες μη επαρκείς: {n}. Στάσεις χωρίς σημειωμένη ράμπα κοντά: {none}. Αυτό σημαίνει άγνωστο, όχι ότι δεν υπάρχει ράμπα."
  },
  "near-ramps.rated_one": {
-  "en": "Ramp marked at 1 place within 100 m, rated not adequate",
-  "el": "Ράμπα σημειωμένη σε 1 σημείο έως 100 μ., μη επαρκής"
+  "en": "1 ramp marked within 100 m, not adequate",
+  "el": "1 σημείο με ράμπα έως 100 μ., μη επαρκής"
  },
  "near-ramps.rated_ramps": {
-  "en": "Ramps marked at {n} places within 100 m, all rated not adequate",
-  "el": "Ράμπες σημειωμένες σε {n} σημεία έως 100 μ., όλες μη επαρκείς"
+  "en": "{n} places with ramps within 100 m, all not adequate",
+  "el": "{n} σημεία με ράμπες έως 100 μ., όλες μη επαρκείς"
  },
  "near-ramps.rated_unknown": {
   "en": "The plan rated the ramps in 2019, and does not say who did it or what counts as adequate. A place that is not listed has at least one ramp nearby that is rated adequate, or none marked. Neither means that a wheelchair can reach it.",

@@ -71,6 +71,10 @@
   "en": "<b>The shares describe only the streets that could be read.</b> The unknown streets may be better or worse. Pedestrian streets and steps are left out.",
   "el": "<b>Τα ποσοστά αφορούν μόνο τους δρόμους που διαβάστηκαν.</b> Οι άγνωστοι δρόμοι μπορεί να είναι καλύτεροι ή χειρότεροι. Οι πεζόδρομοι και τα σκαλοπάτια δεν μετρούν."
  },
+ "brief.about": {
+  "en": "How to read the figures",
+  "el": "Πώς διαβάζονται τα στοιχεία"
+ },
  "brief.how": {
   "en": "How the widths were found:",
   "el": "Πώς βρέθηκαν τα πλάτη:"

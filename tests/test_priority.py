@@ -58,7 +58,7 @@ def test_the_list_is_what_the_data_gives(visit, town, district):
     assert not [(n, s, want[n]) for n, s in shown if not least[n] - .051 <= s <= most[n] + .051]           # one decimal, and the page measures on a plane, so a place at 150 m may fall on either side
     lows, highs = (sorted(x.values(), reverse=True) for x in (least, most))
     assert all(a - .051 <= s <= b + .051 for a, (_, s), b in zip(lows, shown, highs)) and colours(page) > 3
-    note = page.inner_text('#fix-notes')
+    page.click('#fix-how > summary'); note = page.inner_text('#fix-notes')
     assert 'OpenStreetMap' in note and 'not an official method' in note and 'does not mean the street meets the 1.50 m rule' in note and '{' not in note + page.inner_text('#fix')
     assert ('OpenStreetMap is thin here' in note) == (town == 'rafina')
     main = town not in ('athens', 'lamia')
@@ -73,7 +73,7 @@ def test_the_places_are_fetched_only_with_the_view_and_leave_with_the_town(visit
     choose(page, 'chania'); page.wait_for_function("location.hash === '#chania'"); ready(page)       # the view stays, with the new town's own list
     assert 'chania-places.json' in asked and 'main road' in page.inner_text('#rank')
     choose(page, 'agios-nikolaos'); page.wait_for_function("location.hash === '#agios-nikolaos'"); ready(page)
-    assert '1.0–1.5 m 1' in page.inner_text('#fix-notes') and 'Better side under 1.0 m' in page.inner_text('#keys') and page.locator('#r-main').is_visible()
+    page.click('#fix-how > summary'); assert '1.0–1.5 m 1' in page.inner_text('#fix-notes') and 'Better side under 1.0 m' in page.inner_text('#keys') and page.locator('#r-main').is_visible()
     assert not page.problems
 
 def test_a_reason_can_be_switched_off_and_a_street_opened(visit):
@@ -106,7 +106,7 @@ def test_the_practice_of_one_doctor_and_what_is_no_school_are_left_out_and_nothi
 def test_the_view_works_without_places(visit):
     page = ready(visit()); about = json.loads((ROOT / '_site/about-lamia.json').read_text(encoding='utf8')); del about['towns']['lamia']['places']
     page.route('**/about-lamia.json', lambda r: r.fulfill(json=about)); opened(page, 'lamia')
-    assert 'have not been looked up' in page.inner_text('#fix-notes') and page.locator('#r-school').is_hidden() and 'near' not in page.inner_text('#rank').lower()
+    page.click('#fix-how > summary'); assert 'have not been looked up' in page.inner_text('#fix-notes') and page.locator('#r-school').is_hidden() and 'near' not in page.inner_text('#rank').lower()
     assert not page.problems
 
 @pytest.mark.parametrize('town', [n for n in WALKED if 'places' in TOWNS[n]])

@@ -189,7 +189,7 @@ const Report = (() => {
   async function first(t) {
     const { T, num, spell } = t, { R, out } = t.order(t.rows, new Set()), top = R.filter(x => x.s > 0).slice(0, firsts(t)); if (!top.length) return null;
     const km = f => num(metres(t.rows.filter(f)) / 1000, 1), { points } = t, slopes = await ramps(t, top.flatMap(x => x.r));
-    const notes = t.about ? Priority.notes(t.about, t.classes, { ...t, part: t.part }) : `<p class="s">${T('fix.method')}</p>`;
+    const notes = t.about ? Priority.thin(t.about, t) + Priority.notes(t.about, t.classes, { ...t, part: t.part }) : `<p class="s">${T('fix.method')}</p>`;
     return {
       spots: top.map(x => x.r.slice().sort((a, b) => points(b) - points(a) || b.length_m - a.length_m)),
       html: `<section class="new" id="paper-fix"><h2>${T('council.fix')}</h2><p>${T('council.fix_lead')}</p>`
@@ -249,7 +249,7 @@ const Report = (() => {
 
   async function pages(t) {
     const { T, area, part, say } = t, walk = t.sees('walk'), where = part ? T(`part.${area}.${part}`) : '', crete = t.can('summary');
-    const said = part || !t.on.parts ? say.ttl : null, words = !walk ? null : crete ? { ...Summary.parts(t, area, t.rows), covers: '', how: '' }
+    const said = part || !t.on.parts ? say.ttl : null, words = !walk ? null : crete ? { ...Summary.parts(t, area, t.rows), covers: '', clear: '', how: '' }
       : Brief.parts({ ...t, headline: said ? null : n => t.whole[t.lang].replace('{n}', n) }, t.rows.filter(t.walked));
     const { ink, keys } = inks(t), link = target(t);
     const own = (await t.get('findings.json').catch(() => ({})))[area]; // it takes two or three lines of the first page, so the map is that much lower
@@ -266,7 +266,7 @@ const Report = (() => {
       ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang], own.town_hall?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}
       <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>${top.spots.length > 1 ? `1–${top.spots.length}` : 1}</b> ${T(top.spots.length > 1 ? 'council.key.numbers' : 'council.key.number')}</span>` : ''}</figcaption></figure>
       ${walk ? `<h2>${T('council.figures')}</h2>${list.innerHTML}` : ''}${top?.html || ''}${pressed}${gap}${near}${plan}${unknown}${asked}
-      <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;
+      <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + words.clear + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;
     // a figure stays on one line with its unit, and a Greek unit ends in a full stop, as the sentence may
     return { html: html.replace(/μ\.\./g, 'μ.').replace(/(\d) (?=(?:k?m|χλμ|μ)\b|χλμ\.|μ\.)/g, '$1\u00a0'), name: [T('area.' + area), where].filter(Boolean).join(', ') };
   }

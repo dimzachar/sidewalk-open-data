@@ -115,8 +115,8 @@
   "en": "Condition",
   "el": "Κατάσταση"},
  "key.hint": {
-  "en": "Press a row to hide or show it.",
-  "el": "Πατήστε μια γραμμή για να την κρύψετε ή να την εμφανίσετε."},
+  "en": "Press a row to hide it.",
+  "el": "Πατήστε μια γραμμή για να την κρύψετε."},
  "key.halves": {
   "en": "Each side counts as half its street’s length.",
   "el": "Κάθε πλευρά μετρά για το μισό μήκος του δρόμου."},
@@ -375,6 +375,9 @@
  "fix.intro": {
   "en": "Each street gets points for how little sidewalk it has and for what is nearby. Turn a reason off to see the order change.",
   "el": "Κάθε δρόμος παίρνει βαθμούς για το πόσο λείπει το πεζοδρόμιο και για το τι υπάρχει κοντά. Απενεργοποιήστε έναν λόγο για να δείτε πώς αλλάζει η σειρά."},
+ "fix.how": {
+  "en": "How the points are worked out",
+  "el": "Πώς βγαίνουν οι βαθμοί"},
  "fix.reasons": {
   "en": "Reasons that count",
   "el": "Λόγοι που μετρούν"},
@@ -394,8 +397,8 @@
   "en": "Points for the better side of the street: no sidewalk 3, under 1.0 m 2, 1.0–1.5 m 1. A stretch with 1.5 m or more on one side scores 0. Each reason adds its points within 150 m in a straight line. A street’s score is the average along the part that could be judged. The points are this map’s own choice, not an official method. A score of 0 does not mean the street meets the 1.50 m rule, because clear passage was not measured.",
   "el": "Βαθμοί για την καλύτερη πλευρά του δρόμου: χωρίς πεζοδρόμιο 3, κάτω από 1,0 μ. 2, 1,0–1,5 μ. 1. Ένα τμήμα με 1,5 μ. ή περισσότερο στη μία πλευρά παίρνει 0. Κάθε λόγος προσθέτει τους βαθμούς του σε απόσταση έως 150 μ. σε ευθεία γραμμή. Η βαθμολογία του δρόμου είναι ο μέσος όρος στο μήκος που μπορούσε να κριθεί. Οι βαθμοί είναι επιλογή αυτού του χάρτη, όχι επίσημη μέθοδος. Βαθμολογία 0 δεν σημαίνει ότι ο δρόμος τηρεί τον κανόνα του 1,50 μ., γιατί η ελεύθερη ζώνη όδευσης δεν μετρήθηκε."},
  "fix.planned": {
-  "en": "Only planned widths are known here, not today’s sidewalks, so the map can’t say where a wheelchair fits or what to fix first.",
-  "el": "Εδώ είναι γνωστά μόνο προβλεπόμενα πλάτη, όχι τα σημερινά πεζοδρόμια, γι’ αυτό ο χάρτης δεν μπορεί να πει πού χωράει ένα αμαξίδιο ή τι να φτιαχτεί πρώτα."},
+  "en": "Only planned widths are known here, so the map can’t say where a wheelchair fits or what to fix first.",
+  "el": "Εδώ είναι γνωστά μόνο προβλεπόμενα πλάτη, γι’ αυτό ο χάρτης δεν μπορεί να πει πού χωράει ένα αμαξίδιο ή τι να φτιαχτεί πρώτα."},
  "fix.roads": {
   "en": "Only the width of the road is known here, so the map can’t say where a wheelchair fits or what to fix first.",
   "el": "Εδώ είναι γνωστό μόνο το πλάτος του οδοστρώματος, γι’ αυτό ο χάρτης δεν μπορεί να πει πού χωράει ένα αμαξίδιο ή τι να φτιαχτεί πρώτα."},
@@ -413,7 +416,7 @@
   "el": "Η πηγή αυτής της πόλης δεν χωρίζει την κατηγορία «{w}», γι’ αυτό παίρνει τους λιγότερους βαθμούς που της αναλογούν."},
  "fix.part": {
   "en": "The list is for the district on the map. A street that goes on into another district counts only up to its edge.",
-  "el": "Η λίστα αφορά το διαμέρισμα που φαίνεται στον χάρτη. Ένας δρόμος που συνεχίζει σε άλλο διαμέρισμα μετρά μόνο ως το όριό του."},
+  "el": "Η λίστα αφορά την κοινότητα που φαίνεται στον χάρτη. Ένας δρόμος που συνεχίζει σε άλλη κοινότητα μετρά μόνο ως το όριό της."},
  "fix.no_main": {
   "en": "This town’s source does not say which streets are main roads, so that reason is left out.",
   "el": "Η πηγή αυτής της πόλης δεν λέει ποιοι δρόμοι είναι κύριοι, γι’ αυτό αυτός ο λόγος δεν μετρά."},
@@ -493,8 +496,8 @@
   "en": "Show the first {n} of {all} streets",
   "el": "Εμφάνιση των πρώτων {n} από τους {all} δρόμους"},
  "rank.left": {
-  "en": "{out} named streets are not in the list because less than 100 m of them could be judged. Unnamed streets are only on the map. In all, {unknown} of {all} km, pedestrian streets included, could not be judged. One side that is wide enough settles it.",
-  "el": "{out} δρόμοι με όνομα δεν είναι στη λίστα, γιατί μπορούσαν να κριθούν λιγότερα από 100 μ. τους. Οι δρόμοι χωρίς όνομα φαίνονται μόνο στον χάρτη. Συνολικά, {unknown} από {all} χλμ., μαζί με τους πεζόδρομους, δεν μπορούσαν να κριθούν. Αρκεί να είναι γνωστή μία αρκετά φαρδιά πλευρά."},
+  "en": "{out} named streets are not in the list, because under 100 m of them could be judged. Unnamed streets are only on the map. In all, {unknown} of {all} km could not be judged, pedestrian streets included.",
+  "el": "{out} δρόμοι με όνομα λείπουν από τη λίστα, γιατί κρίθηκαν κάτω από 100 μ. τους. Οι δρόμοι χωρίς όνομα είναι μόνο στον χάρτη. Συνολικά {unknown} από {all} χλμ., μαζί με τους πεζόδρομους, δεν μπορούσαν να κριθούν."},
  "plan.title": {
   "en": "Narrower than the city plan",
   "el": "Στενότεροι από το σχέδιο πόλης"},
@@ -943,8 +946,8 @@
   "en": "<b>The source does not say which side each sidewalk is on.</b>",
   "el": "<b>Η πηγή δεν λέει σε ποια πλευρά είναι το κάθε πεζοδρόμιο.</b>"},
  "side_check.unchecked": {
-  "en": "<b>Which side is which is not confirmed.</b> The two widths may be swapped: no other map could show it for this stretch.",
-  "el": "<b>Δεν έχει επιβεβαιωθεί ποια πλευρά είναι ποια.</b> Τα δύο πλάτη μπορεί να είναι αντίστροφα: κανένας άλλος χάρτης δεν μπόρεσε να το δείξει για αυτό το τμήμα."},
+  "en": "<b>Which side is which is not confirmed.</b> The two widths may be swapped.",
+  "el": "<b>Δεν έχει επιβεβαιωθεί ποια πλευρά είναι ποια.</b> Τα δύο πλάτη μπορεί να είναι αντίστροφα."},
  "outline": {
   "en": "Municipal road outline, undated",
   "el": "Περίγραμμα δρόμου του δήμου, χωρίς ημερομηνία"},

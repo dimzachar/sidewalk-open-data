@@ -7,7 +7,7 @@ const Question = {
     const text = await get(`${[town, part].filter(Boolean).join('-')}-question.json`);
     const [title, lead, law] = part ? ['question.part.title', 'question.part.lead', 'question.part.law'] : ['question.title', 'question.lead', 'question.law'];
     if (!now()) return; // another town or district was opened in the meantime
-    box.innerHTML = !text.el ? '' : `<h3>${T(title)}</h3><p>${T(lead)}</p><p class="s">${T(law)}</p><textarea lang="el" rows="12" aria-label="${T(title)}">${esc(text.el.join('\n\n'))}</textarea>
+    box.innerHTML = !text.el ? '' : `<h3>${T(title)}</h3><p>${T(lead)}</p>${part ? `<details class="rest"><summary>${T('question.part.law_title')}</summary><p class="s">${T(law)}</p></details>` : `<p class="s">${T(law)}</p>`}<textarea lang="el" rows="12" aria-label="${T(title)}">${esc(text.el.join('\n\n'))}</textarea>
       <div class="b" style="margin-top:12px"><button>${T('question.copy')}</button></div><p class="s" role="status"></p>
       ${document.documentElement.lang === 'en' ? `<details><summary>${T('question.in_english')}</summary><p class="s" style="white-space:pre-line;overflow-wrap:anywhere">${esc(text.en.join('\n\n'))}</p></details>` : ''}`;
     if (!text.el) return;
