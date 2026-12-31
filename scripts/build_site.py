@@ -1,10 +1,10 @@
 """Build the published site: the page from site/ plus its data files made from the dataset.
 Usage : python scripts/build_site.py <data_dir> <page_dir> <out_dir>     (replaces out_dir)
 Also writes worker/segment-ids.json, so that a report about a stretch that does not exist is refused, worker/town-pages.json, and
-worker/miss-places.json with the only names that worker/misses.ts may count.
+worker/miss-places.json with the only names that worker/misses.ts may count, and the old names of streets for worker/cant-pass.ts.
 """
 import gc, glob, html, json, os, re, shutil, sys
-import again, build_compare, build_coverage, build_health, build_news, build_open_data, build_search, build_promised, build_proposed, build_walk, near_ramps, pack, read_athens_check, town_files
+import again, build_compare, build_coverage, build_health, build_news, build_open_data, build_search, build_promised, build_proposed, build_walk, near_ramps, one_alphabet, pack, read_athens_check, town_files
 DATA, PAGE, OUT = sys.argv[1:4]
 gc.disable()      # Python looks for circles of objects again and again while files are read. There are hardly any here, and it took a tenth of the time
 from pyproj import Transformer
@@ -176,7 +176,7 @@ with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.js
     json.dump({'pages': town_files.pages(DATA), 'unchecked': town_files.unchecked(DATA)}, f)      # what the nightly checks open
 greece=town_files.municipalities(DATA)
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.json'), 'w') as f:
-    json.dump({'municipalities':list(greece),'towns':list(towns)}, f)
+    json.dump({'municipalities':list(greece),'towns':list(towns),'renamed':one_alphabet.read_renamed(DATA)}, f)
 import build_town_pictures;pictures=build_town_pictures.build(DATA,PAGE,OUT,SITE)
 import build_embed;build_embed.build(PAGE,OUT,T)        # the map of one town or street that other sites can show, and the rule that they can show nothing else
 # The figure on a town's picture and on its map in articles is also under its headline on the page, where that has another figure (of one district) or none (planned widths).

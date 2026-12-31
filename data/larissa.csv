@@ -3301,7 +3301,7 @@ lar-5605,larissa,ΜΙΛΤΙΑΔΟΥ,residential,46.7,north-east,south-west,,,5.5
 lar-5606,larissa,ΣΟΦΟΚΛΕΟΥΣ,residential,80.9,north-west,south-east,,,6.0,,,,,0.8,1.0,,7.7,unknown,15,survey,medium
 lar-5607,larissa,ΤΣΑΡΟΥΧΑ,residential,28.3,north-east,south-west,,,,,,,,,,,10.0,unknown,5,unknown,
 lar-5609,larissa,ΕΚΑΒΗΣ,residential,40.4,north-west,south-east,,,4.5,,,,,,,,5.0,unknown,8,survey,medium
-lar-5610,larissa,ΕΡΕXΘΕΩΣ,residential,61.9,north,south,,,,,,,,,,,3.5,unknown,12,unknown,
+lar-5610,larissa,ΕΡΕΧΘΕΩΣ,residential,61.9,north,south,,,,,,,,,,,3.5,unknown,12,unknown,
 lar-5611,larissa,ΓΟΡΓΙΑ,residential,66.1,north,south,,,,,,,,,,,2.9,unknown,13,unknown,
 lar-5614,larissa,ΓΟΡΓΙΑ,residential,26.8,south,north,,,,,,,,,,,6.0,unknown,4,unknown,
 lar-5615,larissa,ΑΝΤΙΓΟΝΗΣ,residential,57.3,south,north,,,5.5,1.0,1.0,1.0,1.0,,,,,,,survey,medium
@@ -3812,7 +3812,7 @@ lar-6372,larissa,ΣΥΚΟΥΤΡΗ ΓΙΑΝ.,residential,29.2,north-west,south-ea
 lar-6373,larissa,ΛΟΪΖΟΥ ΜΑΝ.,residential,53.3,north-east,south-west,,,7.5,,,,,,,,12.0,unknown,10,survey,medium
 lar-6374,larissa,ΑΝΔΡΟΝΙΚΟΥ ΜΑΝ.,residential,54.4,south-east,north-west,,,8.0,,,,,,,,12.0,unknown,10,survey,medium
 lar-6375,larissa,ΘΕΟΔΩΡΑΚΟΠΟΥΛΟΥ ΙΩΑΝ.,residential,59.1,east,west,,,,,,,,,,,3.0,unknown,10,unknown,
-lar-6376,larissa,ΞΕΝΟΥ ΠAN.,residential,71.7,north,south,,,,,,,,,,,6.0,unknown,9,unknown,
+lar-6376,larissa,ΞΕΝΟΥ ΠΑΝ.,residential,71.7,north,south,,,,,,,,,,,6.0,unknown,9,unknown,
 lar-6377,larissa,ΒΡΕΤΤΑΚΟΥ ΝΙΚΗΦ.,residential,50.0,east,west,,,4.5,,,,,,,,6.0,unknown,6,survey,medium
 lar-6378,larissa,ΒΡΕΤΤΑΚΟΥ ΝΙΚΗΦ.,residential,47.4,east,west,,,4.5,,,,,,,,,,,survey,medium
 lar-6379,larissa,ΡΙΤΣΟΥ ΓΙΑΝ.,residential,47.9,west,east,,,,,,,,,,,5.0,unknown,9,unknown,
@@ -4739,10 +4739,10 @@ lar-7878,larissa,ΠΕΝΤΖΙΚΗ Ν. Γ.,residential,64.6,north,south,,,,,,,,,,
 lar-7879,larissa,ΣΙΝΟΠΟΥΛΟΥ ΤΑΚ.,residential,27.5,east,west,,,,,,,,,,,,,,unknown,
 lar-7880,larissa,ΜΑΤΕΣΗ ΑΝΤ.,residential,72.1,north,south,,,6.5,,,,,,,,10.0,unknown,16,survey,medium
 lar-7882,larissa,ΜΑΚΡΗ ΚΙΤΣ.,residential,83.3,east,west,,,6.0,,,,,,,,6.0,unknown,15,survey,medium
-lar-7883,larissa,ΟΥΡΑΝΗ KΩΝ.,residential,109.0,north,south,,,4.5,1.0,1.0,1.0,1.0,,,,7.0,unknown,24,survey,medium
+lar-7883,larissa,ΟΥΡΑΝΗ ΚΩΝ.,residential,109.0,north,south,,,4.5,1.0,1.0,1.0,1.0,,,,7.0,unknown,24,survey,medium
 lar-7884,larissa,ΣΑΡΑΝΤΑΡΗ ΓΙΩΡΓ.,residential,120.6,north,south,,,4.5,,,,,,,,7.0,unknown,26,survey,medium
-lar-7885,larissa,ΟΥΡΑΝΗ KΩΝ.,residential,70.5,north,south,,,4.5,,,,,,,,7.0,unknown,14,survey,medium
-lar-7886,larissa,ΟΥΡΑΝΗ KΩΝ.,residential,49.0,north,south,,,4.5,,,,,,,,7.0,unknown,9,survey,medium
+lar-7885,larissa,ΟΥΡΑΝΗ ΚΩΝ.,residential,70.5,north,south,,,4.5,,,,,,,,7.0,unknown,14,survey,medium
+lar-7886,larissa,ΟΥΡΑΝΗ ΚΩΝ.,residential,49.0,north,south,,,4.5,,,,,,,,7.0,unknown,9,survey,medium
 lar-7887,larissa,ΛΕΙΒΑΔΙΤΗ ΤΑΣ.,residential,34.9,east,west,,,10.0,,,,,,,,14.0,unknown,6,survey,medium
 lar-7888,larissa,ΔΕΛΤΑ ΠΗΝΕΛ.,residential,47.4,north,south,,,5.5,,,,,,,,6.0,unknown,9,survey,medium
 lar-7889,larissa,ΧΡΙΣΤΟΔΟΥΛΟΥ ΔΗΜ.,residential,30.1,east,west,,,6.0,,,,,,,,,,,survey,medium
@@ -6154,7 +6154,7 @@ lar-10104,larissa,ΥΠΕΡΕΙΑΣ,residential,29.4,north-west,south-east,,,5.0,
 lar-10105,larissa,ΧΑΝΙΩΝ,residential,8.6,west,east,,,4.5,,,,,,,,,,,survey,medium
 lar-10106,larissa,ΧΑΝΙΩΝ,residential,35.7,west,east,,,4.5,,,,,,,,7.0,unknown,6,survey,medium
 lar-10107,larissa,ΠΑΡΑΜΥΘΙΑΣ,residential,36.5,east,west,,,,,,,,,,,7.0,unknown,5,unknown,
-lar-10108,larissa,1H ΠΑΡΟΔΟΣ ΑΡΚΑΔΙΟΥ,residential,60.2,east,west,,,,,,,,,,,8.0,unknown,13,unknown,
+lar-10108,larissa,1Η ΠΑΡΟΔΟΣ ΑΡΚΑΔΙΟΥ,residential,60.2,east,west,,,,,,,,,,,8.0,unknown,13,unknown,
 lar-10109,larissa,ΑΜΑΛΙΑΔΟΣ,residential,49.3,west,east,,,4.5,,,,,0.8,1.1,,6.0,unknown,8,survey,medium
 lar-10110,larissa,ΜΕΛΙΣΣΟΧΩΡΙΟΥ,residential,47.6,west,east,,,5.0,,,,,,,,8.0,unknown,7,survey,medium
 lar-10111,larissa,ΑΡΓΟΥΣ,residential,96.9,east,west,,,4.0,,,,,,,,6.5,unknown,22,survey,medium

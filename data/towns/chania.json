@@ -23,6 +23,7 @@
   "download": "chania",
   "maps": "https://gis.chania.gr/"
  },
+ "also_called": ["Crete", "Κρήτη"],
  "text": {
   "area.chania": {
    "en": "Chania",

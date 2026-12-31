@@ -39,6 +39,8 @@ self.CantPass = (() => {
   const pressed = () => { try { return JSON.parse(localStorage.getItem('cannot_pass')) || []; } catch { return []; } };
   const keep = key => { try { localStorage.setItem('cannot_pass', JSON.stringify([...pressed(), key])); } catch { /* the server still counts a connection once a day */ } };
 
+  /** The same key as it was before the name of the street was corrected, or nothing. */
+  const before = async (p, at) => Object.entries((await shared(p.settlement))[''] || {}).filter(([, name]) => name === named(p)).map(([old]) => [p.settlement, old, at].join('|'));
   const id = (p, at) => [p.settlement, named(p), at].join('|'), sending = {};
 
   async function show() {
@@ -66,8 +68,10 @@ self.CantPass = (() => {
     const number = await line(p);
     if (!box.isConnected) return;
     if (number) tally(number);
+    const old = key ? await before(p, key.slice(key.lastIndexOf('|') + 1)).catch(() => []) : [];
+    if (!box.isConnected) return;
     // the numbers can come after a press: then press() has already said what became of it
-    if (pressed().includes(key) && !b.disabled) { b.disabled = true; tell('cant-pass.yours'); next(p, note); }
+    if (pressed().some(k => k === key || old.includes(k)) && !b.disabled) { b.disabled = true; tell('cant-pass.yours'); next(p, note); }
   }
   /** What can follow a press. The letter is only there for a street with a missing or narrow sidewalk (features/ask-town.js). In "What you can do" it already stands right below. */
   const letter = () => document.getElementById('feature-street-ask-town');

@@ -39,15 +39,15 @@ const Towns = (() => {
   function panel({ script, everyTown, current, T, both, esc, get, fault, open, openStreet, openPlace, openArea }) {
     const $ = i => document.getElementById(i), box = $('town'), list = $('town-list');
     const name = a => T('area.'+a), planned = a => towns[a].widths !== 'today', kind = a => (planned(a) ? 'planned' : 'today'), only = a => T(towns[a].widths === 'property' ? 'town.property' : 'town.planned');
-    let towns, sorted = {}; // {town: {at: [latitude, longitude], widths: "today", "planned" or "property"}}, when it has come
+    let towns, sorted = {}; // {town: {at: [latitude, longitude], widths: "today", "planned" or "property", also: other names}}, when it has come
     // an English voice skips Greek letters, unless it is told that they are Greek
     const greek = s => (document.documentElement.lang !== 'el' && latin(s) !== s ? `<span lang="el">${esc(s)}</span>` : esc(s));
     // a message place reads out the same words again when they are written again, and this one is written with every letter typed
     const tell = text => { const e = $('town-none'); if (e.textContent !== text) e.textContent = text; };
     const all = () => (sorted[document.documentElement.lang] ||= Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang)));
-    /** The towns that the typed words fit. When none does, the one whose whole name is left without the words of GENERAL. */
+    /** The towns that the typed words fit. When none does, those whose whole name, or another name such as "Salonica" or "Crete", is left without the words of GENERAL. */
     const cities = typed => {
-      const fit = all().filter(a => matches(typed, titles(a))), rest = fit.length ? '' : sound(words(plain(typed)).filter(w => !GENERAL.has(w)).join(' '));
+      const fit = all().filter(a => matches(typed, both('area.'+a))), rest = fit.length ? '' : sound(words(plain(typed)).filter(w => !GENERAL.has(w)).join(' '));
       return rest ? all().filter(a => titles(a).some(n => sound(n) === rest)) : fit;
     };
     const load = async () => { towns ||= await everyTown(); }, ready = () => !!towns && known();
@@ -57,7 +57,7 @@ const Towns = (() => {
     const arrive = a => { const e = document.activeElement; if (e === document.body || !e.checkVisibility() || (e === box && list.hidden && box.value === name(a))) $('ttl').focus({ preventScroll: true }); };
     // The names of the streets, from find.js. It is asked for when somebody goes to the box, so it is mostly there before the first letters
     let streets; const search = () => script('find.js').then(() => (streets ||= Find.names({ get, plain, sound, words }))), known = () => !!streets?.ready();
-    const titles = a => both('area.'+a);
+    const titles = a => [...both('area.'+a), ...(towns[a].also || [])]; // with its other names
     const choose = o => (o.missing ? toCoverage(o.missing.id) : o.street || o.place || o.area ? toStreet(o) : pick(o.town));
     let gone; // a municipality that was only guessed, and then chosen
     const toCoverage = id => { gone = id; misses?.leave(); location.href = 'coverage#' + id; }; // the town was looked for in vain, so it counts

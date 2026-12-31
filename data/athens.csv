@@ -4905,7 +4905,7 @@ ath-11040.0,athens,2,ΝΕΟΣ ΚΟΣΜΟΣ,Νεοκλέους,one_lane,73.0,nort
 ath-11040.1,athens,2,ΝΕΟΣ ΚΟΣΜΟΣ,Νεοκλέους,one_lane,64.9,north,south,2022,6.0,<1.0,<1.0,poor,poor,damage,damage;levels;buildings,none,none,,,,,,survey,medium
 ath-11041,athens,2,ΠΡΟΦΗΤΗΣ ΗΛΙΑΣ,Νικηφορίδη,two_lanes,81.5,south,north,2022,12.0,,1.0-2.0,,poor,,damage,,none,,,,,,survey,medium
 ath-11042,athens,2,ΠΡΟΦΗΤΗΣ ΗΛΙΑΣ,Νικηφορίδη,two_lanes,58.9,south,north,2022,12.0,,1.0-2.0,,poor,,damage;private,,none,,,,,,survey,medium
-ath-11043,athens,2,ΚΑΛΛΙΡΡΟΗΣ,Νικολάου K.,steps,41.7,east,west,2022,2.0,,,,,,,,,,True,,,,survey,medium
+ath-11043,athens,2,ΚΑΛΛΙΡΡΟΗΣ,Νικολάου Κ.,steps,41.7,east,west,2022,2.0,,,,,,,,,,True,,,,survey,medium
 ath-11044,athens,2,ΑΓΙΟΣ ΙΩΑΝΝΗΣ,Νικομάχου,pedestrian,157.6,east,west,2022,8.0,,,,,,,,,True,,,,,survey,medium
 ath-11045,athens,2,ΑΓΙΟΣ ΙΩΑΝΝΗΣ,Νικομάχου,one_lane,57.3,east,west,2022,6.0,none,<1.0,,poor,,damage,,none,,,,,,survey,medium
 ath-11046.0,athens,2,ΑΓΙΟΣ ΙΩΑΝΝΗΣ,Νικομάχου,one_lane,94.0,west,east,2022,6.0,<1.0,<1.0,poor,poor,damage,damage;levels,none,none,,,,,,survey,medium
@@ -16575,11 +16575,11 @@ ath-9889,athens,7,ΝΕΑ ΦΙΛΟΘΕΗ,Πλατεία Διάκου Αλ.,one_la
 ath-9890.0,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Φιλήμονος Τιμ.,one_lane,26.6,north-west,south-east,2022,9.0,1.0-2.0,1.0-2.0,good,fair,levels,utility_boxes,none,none,,,,,,survey,medium
 ath-9890.1,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Φιλήμονος Τιμ.,one_lane,60.1,north-west,south-east,2022,9.0,1.0-2.0,1.0-2.0,good,fair,poles,utility_boxes,none,none,,,,,,survey,medium
 ath-9890.2,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Φιλήμονος Τιμ.,one_lane,22.3,west,east,2022,9.0,,<1.0,,poor,,none,,none,,,,,,survey,medium
-ath-9890.3,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Τιμoλέοντος Φιλήμονος,one_lane,41.3,west,east,2022,9.0,none,1.0-2.0,,fair,,none,,none,,,,,,survey,medium
-ath-9890.4,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Τιμoλέοντος Φιλήμονος,one_lane,41.2,west,east,2022,9.0,1.0-2.0,1.0-2.0,poor,fair,damage;trees;levels;utility_boxes,none,none,none,,,,,,survey,medium
-ath-9890.5,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Τιμoλέοντος Φιλήμονος,one_lane,41.7,west,east,2022,9.0,1.0-2.0,<1.0,good,fair,none,none,none,none,,,,,,survey,medium
-ath-9890.6,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Τιμoλέοντος Φιλήμονος,one_lane,80.5,west,east,2022,9.0,<1.0,<1.0,good,fair,utility_boxes,none,none,none,,,,,,survey,medium
-ath-9891,athens,7,ΚΟΥΝΤΟΥΡΙΩΤΙΚΑ,Τιμoλέοντος Φιλήμονος,pedestrian,112.2,east,west,2022,12.0,,,,,,,,,True,,,,,survey,medium
+ath-9890.3,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Τιμολέοντος Φιλήμονος,one_lane,41.3,west,east,2022,9.0,none,1.0-2.0,,fair,,none,,none,,,,,,survey,medium
+ath-9890.4,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Τιμολέοντος Φιλήμονος,one_lane,41.2,west,east,2022,9.0,1.0-2.0,1.0-2.0,poor,fair,damage;trees;levels;utility_boxes,none,none,none,,,,,,survey,medium
+ath-9890.5,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Τιμολέοντος Φιλήμονος,one_lane,41.7,west,east,2022,9.0,1.0-2.0,<1.0,good,fair,none,none,none,none,,,,,,survey,medium
+ath-9890.6,athens,7,ΚΟΛΩΝΑΚΙ ΛΥΚΑΒΗΤΤΟΣ,Τιμολέοντος Φιλήμονος,one_lane,80.5,west,east,2022,9.0,<1.0,<1.0,good,fair,utility_boxes,none,none,none,,,,,,survey,medium
+ath-9891,athens,7,ΚΟΥΝΤΟΥΡΙΩΤΙΚΑ,Τιμολέοντος Φιλήμονος,pedestrian,112.2,east,west,2022,12.0,,,,,,,,,True,,,,,survey,medium
 ath-9892,athens,7,ΑΓΙΟΣ ΘΩΜΑΣ,Λυδίας,one_lane,118.0,south-east,north-west,2022,6.0,<1.0,<1.0,poor,poor,damage;levels,poles;damage;levels,none,none,,,,,,survey,medium
 ath-9893,athens,7,ΑΓΙΟΣ ΘΩΜΑΣ,Γουλιαμου Δημ.,pedestrian,100.0,north-east,south-west,2022,8.0,,,,,,,,,True,,,,,survey,medium
 ath-9894,athens,7,ΕΛΛΗΝΟΡΩΣΣΩΝ Ι,,,554.2,north-west,south-east,,,,,,,,,,,,,,,,unknown,

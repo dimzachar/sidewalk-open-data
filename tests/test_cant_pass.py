@@ -26,7 +26,7 @@ def test_every_named_street_can_be_pressed_and_same_names_are_told_apart():
         for f in json.loads((ROOT / f"data/{t.get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']:
             p = f['properties']; name = p.get('street_name') or names.get(p['id'])
             if p['settlement'] == town and name: on[name].add(p['id'])
-        known, same = built(f'names/{town}'), built(town); known.pop('', None); assert known.keys() == on.keys() and {n for n, s in known.items() if s} == same.keys(), town
+        known, same = built(f'names/{town}'), built(town); known.pop('', None); same.pop('', None); assert known.keys() == on.keys() and {n for n, s in known.items() if s} == same.keys(), town
         for name, spots in same.items(): assert len(spots) > 1 and list(spots) == known[name] and sorted(i for ids in spots.values() for i in ids) == sorted(on[name]), (town, name)
 
 def test_the_page_and_the_worker_have_the_same_least_number():
@@ -106,3 +106,8 @@ def test_the_report_lists_the_most_pressed_streets_and_still_fits(visit, town, l
 
 def test_a_report_without_presses_has_no_such_section(visit):
     page = visit(town='rafina'); numbers(page); report(page); assert section(page, 'cant-pass').count() == 0 and not page.problems
+
+def test_a_press_under_the_old_name_of_a_street_is_remembered(visit):
+    page = visit(town='kastoria'); numbers(page); page.evaluate("localStorage.setItem('cannot_pass', '[\"kastoria|Kύκνων|\"]')"); page.reload()
+    stretch(page, 'kastoria', lambda p: p['street_name'] == 'Κύκνων'); page.wait_for_function("document.querySelector('#cant-press')?.disabled")
+    assert page.inner_text('#cant-msg') == TEXT['cant-pass.yours']['en'] and not page.problems

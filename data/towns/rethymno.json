@@ -36,6 +36,7 @@
   "download": "rethymno",
   "road_source": "rethymno-roads"
  },
+ "also_called": ["Crete", "Κρήτη"],
  "text": {
   "area.rethymno": {
    "en": "Rethymno",
