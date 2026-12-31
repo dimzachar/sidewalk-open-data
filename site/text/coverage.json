@@ -24,7 +24,7 @@
  "coverage.found.text": {"en": "We found published widths, and they are not on the map yet.", "el": "Βρήκαμε δημοσιευμένα πλάτη, που δεν έχουν μπει ακόμη στον χάρτη."},
  "coverage.found.short": {"en": "Widths were published, and are not on the map yet.", "el": "Έχουν δημοσιευτεί πλάτη, που δεν έχουν μπει ακόμη στον χάρτη."},
  "coverage.plan": {"en": "Only the city plan", "el": "Μόνο το σχέδιο πόλης"},
- "coverage.plan.text": {"en": "We found only the blocks of the city plan. They show how wide a street should be, not how wide it is today, and they are not on the map. There may be other widths that we missed.", "el": "Βρήκαμε μόνο τα οικοδομικά τετράγωνα του σχεδίου πόλης. Δείχνουν πόσο πλατύς πρέπει να είναι ένας δρόμος, όχι πόσο είναι σήμερα, και δεν είναι στον χάρτη. Ίσως υπάρχουν άλλα πλάτη και μας ξέφυγαν."},
+ "coverage.plan.text": {"en": "We found only the blocks of the city plan. They show how wide a street should be, not how wide it is today, and they are not on the map.", "el": "Βρήκαμε μόνο τα οικοδομικά τετράγωνα του σχεδίου πόλης. Δείχνουν πόσο πλατύς πρέπει να είναι ένας δρόμος, όχι πόσο είναι σήμερα, και δεν είναι στον χάρτη."},
  "coverage.plan.short": {"en": "We found only the city plan, not today’s widths.", "el": "Βρήκαμε μόνο το σχέδιο πόλης, όχι τα σημερινά πλάτη."},
  "coverage.picture": {"en": "Only in a picture", "el": "Μόνο σε εικόνα"},
  "coverage.picture.text": {"en": "The widths are published only as a picture of a map, and have not been turned into a width for each street.", "el": "Τα πλάτη έχουν δημοσιευτεί μόνο ως εικόνα χάρτη και δεν έχουν μετατραπεί σε πλάτος για κάθε δρόμο."},

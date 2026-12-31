@@ -93,6 +93,7 @@ Each night GitHub also prints the new reports, recent faults, changed checks, th
 
 - `worker/open-data.ts` reads the published files under `/data/v1/`, `worker/geometry.ts` turns lines into metres and suggests widths, and `worker/mcp.ts` holds the tools. None of them may use the databases, because everybody can ask.
 - `worst_streets` and `bad_streets_near_place` read `/ask/`, which `scripts/build_ask.py` makes from the files of `/worst`, `/school`, `/hospital` and `/stop`. So the server counts nothing itself, and an answer cannot differ from the page it links to. A new town needs nothing there.
+- `find_places` finds what the search box finds, and every tool that takes a town says why one is not on the map. `scripts/ask_places.py` copies the files of the search box to `/ask/`, with the distance from each place to the nearest mapped street, and `worker/places.ts` looks names up in them. A new town needs nothing there. How a name sounds is written three times, in `site/towns.js`, `scripts/ask_places.py` and `worker/places.ts`: change all, and the tests compare them.
 - What a source recorded and what is suggested for drawing stay in separate fields. A suggestion is never data.
 - An area is at most 450 m wide, so that it lies in four map squares. Reading more would not fit in the 10 ms of processor time that a free Worker has.
 - One address may ask 120 times a minute, one question in each request. Refused requests still count towards the account's 100,000 a day. If strangers use those up, the map and the dataset files stay online, because they are served without the Worker, but single map squares of the dataset, reports, the nightly jobs and a deploy fail until midnight UTC.
@@ -206,7 +207,7 @@ A town has no list when fewer than ten of its streets have 100 m of that, when i
 
 - What a town has is read from its widths, so a new town moves to the right place by itself. If its name is not in the name of its municipality, add `"municipality"` to `data/towns/<town>.json`, as for Stavroupoli.
 - The reason comes from `status` in `data/inventory/`, here and in the search box on the map. A new find is written there once, and `REASONS` in the script says which text a status gets. The notes, terms and addresses there are not shown.
-- `nothing found` needs two searches, both in `looked_at`. So does `planned only` in `other-municipalities.json`, which says that only the city plan was found, and `to be decided` only that widths were published.
+- `nothing found` needs two searches, both in `looked_at`. `planned only` says that two searches found only the city plan, and `to be decided` only that widths were published.
 
 ## The address of the site
 

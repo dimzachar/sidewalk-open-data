@@ -14,9 +14,10 @@ ask/<kind>/<town>.json  {page, near, limit, name, say, says_none, limits, credit
   places                each on a line of its own, because the Worker reads only the lines it needs, the most metres without a good side first. As in school/<town>.json without lines and ground, and with
     latin               its name in Latin letters, as the English page writes it
     streets             [name or null, metres, of them without any sidewalk, number in widths, its address on the map]
+ask/find.json, found.json, towns.json, near.json   places and towns by name, see ask_places.py
 """
 import json, os, re, unicodedata
-import build_hospital, build_school, build_stop, build_worst, nameless, town_files
+import ask_places, build_hospital, build_school, build_stop, build_worst, nameless, town_files
 from address import SITE
 from latin import latin
 
@@ -66,3 +67,4 @@ def build(data, page, out):
         for kind in KINDS:
             if os.path.exists(f'{out}/{kind.name}/{town}.json'): head, found = places(out, texts, kind, town); save(kind.places, town, small(head)[:-1] + ',"places":[\n' + ',\n'.join(map(small, found)) + '\n]}\n')
     with open(f'{out}/ask/index.json', 'w', encoding='utf8') as f: f.write(small(index))
+    ask_places.build(data, page, out, texts)

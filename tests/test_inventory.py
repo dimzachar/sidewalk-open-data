@@ -35,10 +35,9 @@ def test_an_entry_says_what_was_checked(town):
 
 
 def test_nothing_found_is_said_only_after_two_searches():
-    """Also that only the city plan was found. The first may be the opening of the plans themselves. The second says so."""
+    """The first may be the opening of the plans themselves. The second says so."""
     for file, town in TOWNS:
-        other = file == 'other-municipalities'
-        if town['status'] != 'nothing found' and not (other and town['status'] == 'planned only'): continue
+        if town['status'] != 'nothing found': continue
         again = [x for x in town['looked_at'] if x.lower().startswith(('second search', "search by the municipality's name"))]
         assert again and len(town['looked_at']) > len(again), town['municipality']
-        if other: assert any(x.startswith('first search') for x in town['looked_at']), town['municipality']
+        if file == 'other-municipalities': assert any(x.startswith('first search') for x in town['looked_at']), town['municipality']

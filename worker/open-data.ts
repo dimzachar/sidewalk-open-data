@@ -418,3 +418,92 @@ export async function readFeatures(box: Box): Promise<Array<Feature>> {
 export async function readBox(box: Box): Promise<Array<Stretch>> {
 	return [...new Map((await readTiles(squaresOf(box))).map((stretch) => [stretch.id, stretch])).values()];
 }
+
+/** The names of all places, from scripts/ask_places.py. The places of each group follow each other in names, and in the file of what is told of them. */
+export interface Finds {
+	kinds: Record<string, Array<string>>;
+	towns: Record<string, Array<string>>;
+	groups: Array<[town: string, kind: string, places: number]>;
+	names: Array<string>;
+}
+export type Found = [
+	name: string,
+	latin: string,
+	lat: number,
+	lon: number,
+	metres_to_a_street: number,
+	there: [lat: number, lon: number],
+	district: number,
+	municipality: Text | 0,
+];
+/** What a name can mean that is a town: one with data, or one that is not on the map and why. */
+export interface TownNames {
+	known: Record<string, Array<string> | undefined>;
+	missing: Record<string, Array<number> | undefined>;
+	places: Array<[en: string, el: string, municipality: string]>;
+	of: Record<string, [name: [string, string], why: [string, string], page: string, town?: string]>;
+}
+const findLists = once<Finds>();
+const townNames = once<TownNames>();
+const needed = async <T>(file: Promise<T | undefined>, what: string): Promise<T> => {
+	const found = await file;
+	if (found === undefined) {
+		throw new Error(`${what} are missing`);
+	}
+	return found;
+};
+export const readFinds = async (): Promise<Finds> => needed(findLists(`${ASK}find.json`), "the names of the places");
+export const readTownNames = async (): Promise<TownNames> => needed(townNames(`${ASK}towns.json`), "the names of the towns");
+
+/** Files of which only some lines are read as JSON. */
+const byLine = new Map<string, Array<string>>();
+async function readLines(name: string): Promise<Array<string>> {
+	const lines = byLine.get(name) ?? (await (await open(`${ASK}${name}.json`))?.text())?.split("\n");
+	if (!lines) {
+		throw new Error(`${name} is missing`);
+	}
+	byLine.set(name, lines);
+	return lines;
+}
+/** What is told of some places, by their numbers. */
+export async function readFound(at: Array<number>): Promise<Array<Found>> {
+	const lines = await readLines("found");
+	return parsed<Array<Found>>(`[${at.map((i) => lines[i + 1].replace(/,$/, "")).join(",")}]`);
+}
+
+const FINE = 18; // as ZOOM in scripts/ask_places.py
+const AROUND = 4; // so many map squares fit in the 10 ms
+/** The stretches that may be the nearest to a point where no street is, up to so many metres away, or none. Few squares are read: near.json tells which small ones have a street. */
+export async function readNearest(lat: number, lon: number, most: number): Promise<Array<Stretch>> {
+	const lines = await readLines("near");
+	const first = Number.parseInt(lines[0].slice(1), 10);
+	const phi = (lat * Math.PI) / 180;
+	const side = (40_075_017 * Math.cos(phi)) / 2 ** FINE;
+	const x = ((lon + 180) / 360) * 2 ** FINE;
+	const y = ((1 - Math.asinh(Math.tan(phi)) / Math.PI) / 2) * 2 ** FINE;
+	const reach = Math.ceil(most / side);
+	const cells: Array<{ x: number; y: number; from: number; to: number }> = [];
+	for (let row_ = Math.floor(y) - reach; row_ <= Math.floor(y) + reach; row_ += 1) {
+		const line = lines[row_ - first + 1];
+		if (row_ < first || !line?.startsWith("[")) {
+			continue;
+		}
+		let at = 0;
+		for (const step of line.slice(1, line.indexOf("]")).split(",")) {
+			at += Number(step);
+			if (at && Math.abs(at - x) <= reach + 1) {
+				const [dx, dy] = [Math.max(at - x, x - at - 1, 0), Math.max(row_ - y, y - row_ - 1, 0)];
+				cells.push({
+					x: at,
+					y: row_,
+					from: Math.hypot(dx, dy) * side,
+					to: Math.hypot(Math.max(Math.abs(at - x), Math.abs(at + 1 - x)), Math.max(Math.abs(row_ - y), Math.abs(row_ + 1 - y))) * side,
+				});
+			}
+		}
+	}
+	const sure = Math.min(...cells.map(({ to }) => to));
+	const near = cells.filter(({ from }) => from <= Math.min(sure, most)).toSorted((a, b) => a.from - b.from);
+	const up = FINE - ZOOM;
+	return readTiles([...new Set(near.map((cell) => `${cell.x >> up}/${cell.y >> up}`))].slice(0, AROUND));
+}

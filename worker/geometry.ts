@@ -38,18 +38,24 @@ export function middle(line: Array<Point>): Point {
 	return [between(line[i][0], line[i + 1][0]), between(line[i][1], line[i + 1][1])];
 }
 
-/** How far a line passes from the origin. */
-export function distance(line: Array<Metres>): number {
-	let nearest = Math.hypot(...(line[0] ?? [Infinity, 0]));
+/** The point of a line that is nearest to the origin. */
+export function nearest(line: Array<Metres>): Metres {
+	let best: Metres = line[0] ?? [Infinity, 0];
 	for (let i = 1; i < line.length; i += 1) {
 		const [ax, az] = line[i - 1];
 		const [bx, bz] = line[i];
 		const [dx, dz] = [bx - ax, bz - az];
 		const t = Math.min(1, Math.max(0, -(ax * dx + az * dz) / (dx * dx + dz * dz || 1)));
-		nearest = Math.min(nearest, Math.hypot(ax + t * dx, az + t * dz));
+		const [x, z] = [ax + t * dx, az + t * dz];
+		if (Math.hypot(x, z) < Math.hypot(...best)) {
+			best = [x, z];
+		}
 	}
-	return nearest;
+	return best;
 }
+
+/** How far a line passes from the origin. */
+export const distance = (line: Array<Metres>): number => Math.hypot(...nearest(line));
 
 /** Whether a line has any part inside the box, also when it only crosses it (Liang-Barsky). */
 export function touches(line: Array<Point>, box: Box): boolean {
