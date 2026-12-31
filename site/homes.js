@@ -8,6 +8,7 @@ const Homes = (() => {
   const RADIUS = 400, SURE = 2000, HALF = 0.5; // as in around-here.js: metres around a place, metres of street sides that must be read, and their share of all sides
   const MARGIN = 5, LIMITS = [1.5, 1.0], OPEN = 0.01; // as in scripts/build_compare.py: points that are no difference, limits for "narrow", and how much a class may leave open at a limit
   const REACH = 2000, OFF = 100, TRIES = 25; // metres: how far a school may be, how far it may lie from a street, and how many are tried
+  const AWAY = 250, TOLD = 50; // metres: a way starts on a street up to so far from a place, as in scripts/build_landmarks.py, and from TOLD on the page says how far
   const TOUCH = 10, LONG = 150; // metres between two flights of steps that are one place, and how long a street is before a visitor is asked where on it
   const SIDES = ['a', 'b'], KINDS = ['school', 'health'];
   const { towns, text } = JSON.parse(document.getElementById('known').textContent);
@@ -99,14 +100,11 @@ const Homes = (() => {
     const all = t.near.places.filter(p => p[0] === kind).map(p => ({ name: p[1], at: [p[2], p[3]], d: apart(at, [p[2], p[3]]) })).sort((a, b) => a.d - b.d), close = all.filter(p => p.d <= REACH);
     if (!close.length) return { none: all.length ? 'far' : 'no_places' };
     let from = Walk.snap(net, at), best = null;
-    if (!from) { // the point of a neighbourhood may lie away from the streets
-      const [c] = t.rows.filter(p => near(at, p.xy[0], REACH)).flatMap(p => p.xy).map(c => ({ c, d: apart(at, c) })).sort((a, b) => a.d - b.d);
-      from = c && Walk.snap(net, c.c);
-    }
+    from ||= Walk.snap({ edges: net.edges.filter(e => !e.p.footpath), scale: net.scale }, at, false, undefined, AWAY); // the point of a neighbourhood or a large place may lie away from the streets
     if (from) for (const place of close.slice(0, TRIES)) {
       if (best && place.d - from.d - OFF >= best.route.m) break; // no way there can be shorter
       const to = Walk.snap(net, place.at, false, from.e.group), route = to && Walk.find(net, from, to, { avoidUnknown: false });
-      if (route && !(best && best.route.m <= route.m)) best = { place, route };
+      if (route && !(best && best.route.m <= route.m)) best = { place, route, off: from.d };
     }
     return best || { place: close[0], straight: close[0].d };
   }
@@ -177,10 +175,11 @@ const Homes = (() => {
     if (found.none) return `<p>${W(found.none, { km: num(REACH / 1000) })}</p>`;
     const name = found.place.name ? esc(lang() === 'el' ? found.place.name : latin(found.place.name)) : W(`${kind}.unnamed`);
     if (!found.route) return `<b class="big">${W('straight', { m: ten(found.straight) })}</b><p>${name}</p><p class="s">${W('no_way')}</p>`;
-    const { by, m } = found.route;
-    if (m < 10) return `<b class="big">${W('beside')}</b><p>${name}</p>`;
+    const { by, m } = found.route, far = found.off >= TOLD;
+    if (m < 10 || (far && found.off > m)) return `<b class="big">${found.place.d < TOLD ? W('beside') : W('straight', { m: ten(found.place.d) })}</b><p>${name}</p>`; // most of the way is not on the map, or both are beside one spot of the street
+    const off = far ? `<p class="s">${W('off', { m: ten(found.off) })}</p>` : '';
     const parts = WAY.map(([k, c, of]) => [k, c, of.reduce((s, x) => s + (by[x] || 0), 0)]).filter(p => p[2] >= 5);
-    return `<b class="big">${W('walk', { m: ten(m) })}</b><p>${name}</p><div class="bar" aria-hidden="true">${parts.map(([, c, l]) => `<i style="width:${(100 * l) / m}%;background:var(--${c})"></i>`).join('')}</div><ul class="way">${parts.map(([k, c, l]) => `<li><i style="background:var(--${c})"></i>${W(`way.${k === 'wide' && reach === 'up_to' ? 'wide_over' : k}`, { m: Math.max(10, ten(l)), w: width(limit) })}</li>`).join('')}</ul>`;
+    return `<b class="big">${W('walk', { m: ten(m) })}</b><p>${name}</p>${off}<div class="bar" aria-hidden="true">${parts.map(([, c, l]) => `<i style="width:${(100 * l) / m}%;background:var(--${c})"></i>`).join('')}</div><ul class="way">${parts.map(([k, c, l]) => `<li><i style="background:var(--${c})"></i>${W(`way.${k === 'wide' && reach === 'up_to' ? 'wide_over' : k}`, { m: Math.max(10, ten(l)), w: width(limit) })}</li>`).join('')}</ul>`;
   }
   const row = (key, title, cells) => `<section class="row" data-row="${key}"><h3>${title}</h3><div class="two">${cells.map((c, i) => `<div data-home="${SIDES[i]}">${c}</div>`).join('')}</div></section>`;
   const link = o => {
@@ -207,14 +206,14 @@ const Homes = (() => {
   const wording = t => ['up_to', 'usually'].find(r => t.some(x => x.reach === r)) || 'under';
 
   function results(c) {
-    const { t, two, same, limits, sums } = c, km = m => num(m / 2000, 1);
+    const { t, two, same, limits, sums } = c, km = m => num(m / 2000, 1), empty = two.map((o, i) => !t[i].rows.some(p => near(o.at, p.xy[0], RADIUS + 1000 + p.long) && Find.away(o.at, p.xy) <= RADIUS)); // the map ends before the circle does
     const cell = i => {
       const s = sums[i], shown = t[i].how && s.enough && (same.limit || same.own), key = `${t[i].marks ? 'bad' : 'only'}.${same.limit ? wording(t) : t[i].reach}`;
-      return `<b class="big">${shown ? share(s) : W('no_share')}</b>${shown ? `<p>${W(key, { w: width(limits[i]) })}</p>` : ''}<p class="s">${W('known', { read: km(s.read), all: km(s.all) })}</p>${chart(t[i], two[i], limits[i], SIDES[i])}`;
+      return `<b class="big">${shown ? share(s) : W('no_share')}</b>${shown ? `<p>${W(key, { w: width(limits[i]) })}</p>` : ''}<p class="s">${empty[i] ? W('empty', { r: RADIUS }) : W('known', { read: km(s.read), all: km(s.all) })}</p>${chart(t[i], two[i], limits[i], SIDES[i])}`;
     };
     const narrow = [...new Set(t.map((x, i) => (x.how ? W((same.limit ? wording(t) : x.reach) === 'up_to' ? 'key.narrow_to' : 'key.narrow', { w: width(limits[i]) }) : '')).filter(Boolean))].join(' / ');
     const keys = [...(t.some(x => x.marks) ? [['w0', W('key.none')]] : []), ...(narrow ? [['w1', narrow], ['w3', W('key.wide')]] : []), ['ped', W('key.foot')], ['unknown', W('key.open')]];
-    const flights = i => `<b class="big">${c.steps[i]}</b><p class="s">${W(c.steps[i] ? 'steps.some' : 'steps.none')}${t[i].near.looked ? '' : ' ' + W('steps.streets')}</p>`;
+    const flights = i => empty[i] && !c.steps[i] ? `<b class="big">${W('no_share')}</b><p class="s">${W('empty', { r: RADIUS })}</p>` : `<b class="big">${c.steps[i]}</b><p class="s">${W(c.steps[i] ? 'steps.some' : 'steps.none')}${t[i].near.looked ? '' : ' ' + W('steps.streets')}</p>`;
     const sources = [...new Map(t.map((x, i) => [x.town, `<p><b>${town({ town: two[i].town })}</b>${x.sources.length ? `, ${/^\d{4}/.test(x.year || '') ? x.year.slice(0, 4) : W('undated')}: ${x.sources.map(s => `<a href="${esc(s.url)}">${esc(lang() === 'el' ? s.title_el || s.title : s.title)}</a>`).join(', ')}` : ''}. <span class="s">${esc(x.credit[lang()])}</span></p>`])).values()];
     return `<div class="heads two">${two.map(o => `<h2>${named(o)}<br><span class="s">${town(o)}</span></h2>`).join('')}</div>
       ${row('walks', W('walks', { r: RADIUS }), [cell(0), cell(1)]).replace('</section>', `<p class="s key">${keys.map(([k, l]) => `<span><i style="background:var(--${k})"></i>${l}</span>`).join('')}</p></section>`)}

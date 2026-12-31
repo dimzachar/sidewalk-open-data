@@ -44,7 +44,7 @@ def test_the_nearest_school_is_the_nearest_of_all_along_the_streets(visit):
         out.push(Math.min(...t.near.places.filter(p => p[0] === 0).map(p => { const to = Walk.snap(net, [p[2], p[3]], false, from.e.group); return to ? Walk.find(net, from, to).m : Infinity; }))); } return out; }""", [code(a), code(b)])
     shown = [int(re.search(r'(\d+) m', t)[1]) for t in page.locator('[data-row=school] .big').all_inner_texts()]; assert all(abs(g - s) <= 6 for g, s in zip(got, shown)), (got, shown)
     for cell in page.locator('[data-row=school] [data-home]').all():      # the parts of the way add up to it
-        n = [int(v) for v in re.findall(r'(\d+) m ', cell.inner_text())]; assert abs(n[0] - sum(n[1:])) <= 20
+        n = [int(v) for v in re.findall(r'(\d+) m ', ' '.join(cell.locator('.big, .way li').all_inner_texts()))]; assert abs(n[0] - sum(n[1:])) <= 20
 
 def test_a_way_is_narrow_only_when_both_sides_are_known_to_be(visit):
     page = compare(visit, area('Παγκράτι', 'athens'), area('Κυψέλη', 'athens'))
@@ -104,3 +104,13 @@ def test_a_home_is_named_by_the_station_beside_it(visit, locale, width, path, ty
 
 def test_without_the_file_of_the_stations_streets_are_found(visit):
     page = visit(390, 844, town=''); page.route('**/landmarks.json', lambda r: r.abort()); page.goto(page.site + 'homes'); page.fill('#home-a', 'Patision'); page.locator('main:visible li[role=option]:visible').first.wait_for()
+
+def test_a_place_far_from_the_mapped_streets_gets_no_false_way(visit):
+    """The stadium Karaiskakis, 970 m from the nearest mapped street, had a school at 40 m on foot. The way began on that street and nothing said so."""
+    marks = json.loads((ROOT / '_site/landmarks.json').read_text(encoding='utf8')); at = lambda name, town: next(f"{town},l,{r[5]},{r[4]}" for r in marks['named'] if r[0] == name and marks['places'][r[3]][0] == town)
+    page = visit(); page.goto('about:blank'); page.goto(f"{page.site}homes#a={at('Γήπεδο Γεώργιος Καραϊσκάκης', 'piraeus')}&b={at('Αρχαιολογικό Μουσείο Λαμίας', 'lamia')}"); page.locator('.row').first.wait_for()
+    said = lambda row, home: page.locator(f'[data-row={row}] [data-home={home}]').inner_text(); school = said('school', 'a'); assert 'in a straight line' in school and int(re.match(r'\d+', school)[0]) > 900 and 'on foot' not in school
+    assert all('no street within 400 m' in said(row, 'a') and 'Not given' in said(row, 'a') for row in ('walks', 'steps')) and 'Known' in said('walks', 'b')
+    assert re.match(r'3[34]0 m in a straight line', said('school', 'b'))      # 20 m along the streets, and 230 m to them
+    page.goto('about:blank'); page.goto(f"{page.site}homes#a={at('Πάρκο των χρωμάτων', 'kos')}&b={at('Αρχαιολογικό Μουσείο Λαμίας', 'lamia')}"); page.locator('.row').first.wait_for()
+    assert 'on foot' in said('health', 'a') and 'nearest street on the map, about 240 m from the place' in said('health', 'a') and not page.problems

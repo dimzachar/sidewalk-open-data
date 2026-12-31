@@ -324,7 +324,7 @@ New versions go online many times a day, and pages that are open then fetch the 
 - A home can be named by a metro station, a square or another well-known place (`site/landmarks.js`), because ads for flats often name only that. `/duel` takes none, because it compares streets.
 - What is counted around a place is what the map counts around a neighbourhood (`site/features/around-here.js`): 400 m, and a share only where enough was read.
 - Two shares are set against each other only when they mean the same: surveys that both record missing sidewalks, with one limit that the classes of both towns split at. Otherwise the page says why not, and gives no figure. There is no overall score.
-- The way to the nearest school and health service is the shortest one, worked out with `site/route.js`. A stretch is called narrow only when both of its sides are known to be.
+- The way to the nearest school and health service is the shortest one, worked out with `site/route.js`. A stretch is called narrow only when both of its sides are known to be. It starts on a street up to 250 m from the place, and from 50 m on the page says how far. Further away, or when that is more than the way itself, only the straight line is given.
 - The two places stand after `#` in the address, which is never sent to the server.
 - `homes/<town>.json` has the widths and `homes/<town>-near.json` what comes from OpenStreetMap, apart because of the terms of some towns.
 - The search box and the reading of the files are in `site/pick.js`, which `/duel` uses too.

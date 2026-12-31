@@ -203,6 +203,14 @@
   "en": "{m} m <small>in a straight line</small>",
   "el": "{m} μ. <small>σε ευθεία γραμμή</small>"
  },
+ "homes.off": {
+  "en": "Counted from the nearest street on the map, about {m} m from the place.",
+  "el": "Μετρά από τον πιο κοντινό δρόμο του χάρτη, περίπου {m} μ. από το σημείο."
+ },
+ "homes.empty": {
+  "en": "The map has no street within {r} m of this place.",
+  "el": "Ο χάρτης δεν έχει κανέναν δρόμο έως {r} μ. από αυτό το σημείο."
+ },
  "homes.no_way": {
   "en": "The streets on the map do not show a way there.",
   "el": "Οι δρόμοι του χάρτη δεν δείχνουν διαδρομή ως εκεί."
