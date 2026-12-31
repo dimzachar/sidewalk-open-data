@@ -27,6 +27,7 @@
   "about": "athens",
   "source": "athens",
   "surveyed": "2022", "loose": ["private", "stalls", "tables"],
+  "city_check": {"1": [290, 64], "2": [71, 39], "3": [57, 21], "4": [153, 95], "5": [268, 136], "6": [144, 48], "7": [94, 37], "all": [1077, 440]},
   "download": "athens"
  },
  "text": {

@@ -3,8 +3,12 @@ from collections import Counter
 import csv, json, math, re
 from pathlib import Path
 import pytest
+import read_athens_check
 from conftest import unfold
+from figures import figure
+from test_ask_town import WORDS, opened as letter
 from test_map import ready
+from test_report import flat as plain, report
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
@@ -126,3 +130,47 @@ def test_a_street_that_was_not_checked_says_nothing_of_it(visit):
 def test_a_comment_that_is_served_differs_from_the_table_only_in_the_comma():
     served = {s['row']: s.get('note') or '' for s in json.loads((SITE / 'athens-check.json').read_text(encoding='utf8'))['sides']}
     assert served.keys() == SIDES.keys() and served == {n: comma(TABLE[n]['note']) for n in served} and sum(x != TABLE[n]['note'] for n, x in served.items()) > 20
+
+# --- the council question, the proposals of the districts, the report and the letters
+
+COUNT = json.loads((ROOT / 'data/towns/athens.json').read_text(encoding='utf8'))['map']['city_check']
+def test_the_figures_of_the_city_and_its_districts_are_those_of_the_rows():
+    assert COUNT == read_athens_check.counted(CHECK, load('data/athens.geojson')['features']) and COUNT['all'] == [len(SIDES), sum(s['free'] == 'under' for s in SIDES.values())]
+    assert [sum(v[i] for k, v in COUNT.items() if k != 'all') for i in (0, 1)] == COUNT['all'] and set(COUNT) == {'all', *'1234567'}
+
+@pytest.mark.parametrize('part', COUNT)
+def test_the_question_and_each_proposal_quote_the_draft_with_its_source(part):
+    for lang, parts in json.loads((SITE / ('athens-question.json' if part == 'all' else f'athens-{part}-question.json')).read_text(encoding='utf8')).items():
+        said = [x for x in parts[1].split('\n') if '2026' in x]; assert len(said) == 1 and {'en': 'draft', 'el': 'προσχέδιο'}[lang] in said[0]
+        assert f"{COUNT[part][1]} {'of' if lang == 'en' else 'από'} {figure(COUNT[part][0], lang)} " in said[0] and parts[-2].count(CHECK['plan']['page']) == 1 and CHECK['plan']['pages'] in parts[-2]
+
+def test_the_texts_say_that_parts_of_the_table_repeat():
+    n = sum(v > 1 for v in Counter((s['street'], s['part'], s['side']) for s in SIDES.values()).values()); assert n == 15
+    for key, texts in (('question.text.city_check_source', load('site/text/question.json')), ('council.check_basis', load('site/text/council.json'))): assert all(f' {n} ' in v for v in texts[key].values())
+
+def test_no_other_town_quotes_it():
+    assert [f.name for f in SITE.glob('*-question.json') if CHECK['plan']['page'] in f.read_text(encoding='utf8') and not f.name.startswith('athens-')] == []
+
+
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+@pytest.mark.parametrize('town, button, part', [('athens-1', '#sum-all', 'all'), ('athens-5', '#sum-print', '5')])
+def test_the_report_has_the_figure_and_calls_it_a_draft(visit, town, button, part, locale):
+    lang = locale[:2]; page = ready(visit(town=town, locale=locale)); sheets = report(page, button); said = page.locator('#paper li.check'); all_, n = COUNT[part]; texts = load('site/text/council.json')
+    want = texts['council.check'][lang].replace('{n}', str(n)).replace('{all}', figure(all_, lang)); assert said.count() == 1 and plain(want) in plain(said.text_content()) and plain(texts['council.check_basis'][lang]) in plain(said.text_content()) and len(sheets) <= 4 and not page.problems
+
+FINDING = json.loads((ROOT / 'data/towns/athens.json').read_text(encoding='utf8'))['finding']
+def on_street(part, name):
+    """The rows beside a street of a district: what its letter counts."""
+    return {int(n) for f in STREETS if (p := f['properties'])['street_name'] == name and str(p['district']) == part and not p.get('next_town') for d in ('left', 'right') for n in (p[f'city_check_{d}'] or '').split(';') if n}
+
+LETTER = {k: v for k, v in load('site/text/ask-town.json').items() if k.startswith('ask-town.check')}
+def quoted(rows, lang):
+    said = lambda k, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), LETTER[k][lang]); free, floor = (sum(SIDES[r][k] == v for r in rows) for k, v in (('free', 'under'), ('floor', 'poor')))
+    return said('ask-town.check', all=len(rows), found=said('ask-town.check_and').join([*([said('ask-town.check_free', n=free)] if free else []), *([said('ask-town.check_floor', n=floor)] if floor else [])])) if free or floor else None
+
+@pytest.mark.parametrize('part, name', [('3', 'Αλόπης'), ('3', 'Πειραιώς')])
+def test_the_letter_about_a_checked_street_quotes_its_own_check(visit, part, name):
+    page = ready(visit(town=f'athens-{part}'), False); letter(page, name); rows = on_street(part, name)
+    for lang, text in (('el', page.input_value('#ask-body')), ('en', page.locator('#ask-english').text_content())):
+        assert text.count(quoted(rows, lang)) == 1 and text.count(CHECK['plan']['page']) == 1 and len(text.split()) <= WORDS and FINDING[lang] not in text and '{own}' not in text
+    assert not page.problems

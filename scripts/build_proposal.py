@@ -15,7 +15,7 @@ The streets are the first FIRST of the list "The streets to look at first" of th
 import json
 import build_districts, city_lists, town_files
 from address import SITE
-from build_question import words
+from build_question import city_check, words
 from figures import figure
 from latin import latin
 
@@ -36,11 +36,12 @@ def proposal(texts, town, t, part, features, near, about):
     rows = [x['properties'] for x in features]; sides = [(p['length_m'], w) for p in rows if not (p['survey_pedestrian_street'] or p['survey_steps']) for w in city_lists.widths(p)]
     share = int(build_districts.by_side(rows) + .5); first, out = ranked(city_lists.fix(features, near)['rows'])[:FIRST], {}
     for lang in ('el', 'en'):
+        checked, source = city_check(texts, lang, t, part)      # what the city's own draft plan finds in this district
         W = lambda key, **v: words(texts, lang, f'part.{key}', **v); km = lambda every: figure(sum(m for m, w in sides if every or w) / 1000, lang, 1)
-        out[lang] = [W('subject', n=part), f"{texts[f'headline.{town}'][lang].replace('{part}', part).replace('{n}', str(share))}.",
+        out[lang] = [W('subject', n=part), '\n'.join([f"{texts[f'headline.{town}'][lang].replace('{part}', part).replace('{n}', str(share))}.", *checked]),
                      '\n'.join([W('streets'), *(f"{i}. {r[0] if lang == 'el' else latin(r[0])}: {along(r, W)}" for i, r in enumerate(first, 1))]),
                      '\n'.join([W('ask'), *(f'{i}. {W(k)}' for i, k in enumerate(('whose', 'plan', 'ramps', 'answer'), 1))]) + f"\n{W('sent')}",
-                     '\n'.join([W('sources', share=share, read=km(False), all=km(True), year=t['map']['surveyed'], credit=about['credit'][lang].rstrip('.')), W('map', url=f'{SITE}/{town}?part={part}' + ('&lang=el' if lang == 'el' else ''))]), W('sign')]
+                     '\n'.join([W('sources', share=share, read=km(False), all=km(True), year=t['map']['surveyed'], credit=about['credit'][lang].rstrip('.')), *source, W('map', url=f'{SITE}/{town}?part={part}' + ('&lang=el' if lang == 'el' else ''))]), W('sign')]
     return out
 
 def build(data, texts, town, t, about, out):
