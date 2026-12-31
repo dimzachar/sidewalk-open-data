@@ -56,6 +56,9 @@ const words = l => {
   return { t, width };
 };
 
+/** The key of the text that names the survey of a town and its date, as on the page. */
+const surveyKey = town => { const at = TOWNS[town]; return `survey.${at.surveyed}${at.views.includes('obstacles') ? '.blocks' : at.walk_classes ? '.' + at.walk_classes : TEXT[`survey.${at.surveyed}.${town}`] ? '.' + town : ''}`; };
+
 /** Where the widths of these stretches come from, as lines of the text. */
 function origin(l, stretches, town, sources) {
   const { t } = words(l), at = TOWNS[town], has = test => stretches.some(p => SIDES.some(d => test(p, d))), lines = [];
@@ -63,7 +66,7 @@ function origin(l, stretches, town, sources) {
   const studied = (p, d) => p[`existing_sidewalk_${d}_min_m`] != null, outlines = stretches.some(p => SIDES.some(d => p[`outline_sidewalk_${d}_width_m`] != null)), drawn = at.walk_classes === 'outline';
   const visits = stretches.filter(p => SIDES.some(d => p[`visit_sidewalk_${d}_min_m`] != null)), both = at.walk_classes === 'halves' && (outlines || visits.length > 0), read = has((p, d) => p[`survey_sidewalk_${d}_class_m`]); // Chalandri: the map of the plan, its text for the streets that were visited, and the municipality's outlines for a few blocks
   if (stretches.some(p => !SIDES.some(d => studied(p, d))) && (!both || read)) {
-    const mark = !drawn ? `survey.${at.surveyed}${at.views.includes('obstacles') ? '.blocks' : at.walk_classes ? '.' + at.walk_classes : TEXT[`survey.${at.surveyed}.${town}`] ? '.' + town : ''}`
+    const mark = !drawn ? surveyKey(town)
       : TEXT['edges.' + town] ? 'edges.' + town : has((p, d) => p[`basemap_sidewalk_${d}_m`]) ? 'basemap' : 'edges';
     const s = sources[at.source] || { title: TEXT['edges.source'].en, title_el: TEXT['edges.source'].el, url: at.layer };
     lines.push(t('ask-town.source', { source: name(s, t(mark)) }));
@@ -346,7 +349,7 @@ function letter(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, 
 /** The text for a street of which no missing or narrow sidewalk is known, but not every width either, or something that hinders a wheelchair, a sidewalk in poor condition, or a guide path that is missing or stops. */
 function doubt(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, slopes, paths, spots, stood, told, sources, planned, url, pressed, own, access }) {
   const { t } = words(l), town = Share.place(p, l, t), street = p.street_name || p.block.street(l), sum = all => Math.round(all.reduce((s, o) => s + o.m, 0)), walked = parts.filter(o => !o.foot);
-  const hinder = obstacles(l, hinders, p.settlement, sources, false, cut, rated), poor = hinders.some(x => x.metres.poor), exactly = exact(l, spots, p.settlement, cut), s = sources[TOWNS[p.settlement].source], more = state(l, told, p.settlement), path = guides(l, paths, p.settlement, sources, hinder.length > 0, cut), ramp = rampLines(l, slopes, p.settlement, cut), source = () => t('ask-town.marked_source', { source: `${s[l === 'el' ? 'title_el' : 'title']}, ${s.url}` });
+  const hinder = obstacles(l, hinders, p.settlement, sources, false, cut, rated), poor = hinders.some(x => x.metres.poor), exactly = exact(l, spots, p.settlement, cut), s = sources[TOWNS[p.settlement].source], more = state(l, told, p.settlement), path = guides(l, paths, p.settlement, sources, hinder.length > 0, cut), ramp = rampLines(l, slopes, p.settlement, cut), source = date => t('ask-town.marked_source', { source: `${s[l === 'el' ? 'title_el' : 'title']}${date ? ` (${date})` : ''}, ${s.url}` }); // date: where the lines above do not give it
   const slope = ramp.length > 0 || lacking(told, 'ramps'), way = path.length > 0 || lacking(told, 'path'), worse = !!told && (told.bad || told.parked > 0 || lacking(told, 'obstacles') || lacking(told, 'quality'));
   const free = movables(l, loose, p.settlement, cut), metres = w => figure(w, l, 1);
   const body = [
@@ -358,10 +361,10 @@ function doubt(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, s
     ...cited(l, seen, cut, null, p.settlement, sources),
     ...(squeeze ? [...squeezes(l, squeeze, cut).slice(0, -1), source(), ''] : []),
     ...(hinder.length ? [...[...hinder, ...free.lines].slice(0, -1), source(), ''] : exactly),
-    ...(more.length ? [...more.slice(0, -1), source(), ''] : []),
+    ...(more.length ? [...more.slice(0, -1), source(t(surveyKey(p.settlement))), ''] : []),
     ...(ramp.length ? [...ramp.slice(0, -1), ...(hinder.length || TOWNS[p.settlement].crossings ? [] : [source()]), ''] : []),
     ...(path.length ? [...path.slice(0, -1), ...(hinder.length || ramp.length ? [] : [source()]), ''] : []),
-    ...(!walked.some(unread) ? [] : [walked.some(o => classes(o).length) ? t('ask-town.blank_part', { n: sum(walked.filter(unread)), all: sum(walked) }) : t('ask-town.blank_all', { n: sum(walked) })]),
+    ...(!walked.some(unread) ? [] : [walked.every(unread) && walked.some(o => classes(o).length) ? t('ask-town.blank_side') : walked.some(o => classes(o).length) ? t('ask-town.blank_part', { n: sum(walked.filter(unread)), all: sum(walked) }) : t('ask-town.blank_all', { n: sum(walked) })]),
     ...(sum(parts) > sum(walked) ? [t('ask-town.on_foot', { n: sum(parts.filter(o => o.foot)) })] : []),
     ...(planned ? [t('ask-town.plan', { w: [...new Set([planned.least, planned.most].map(metres))].join('–') }), t('ask-town.plan_source', { source: `${planned.source[l === 'el' ? 'title_el' : 'title']}, ${planned.source.url}` })] : []), '',
     ...(access?.known ? [`${access.known[l]} ${t('ask-town.marked_source', { source: access.known.url })}`, ''] : []),
