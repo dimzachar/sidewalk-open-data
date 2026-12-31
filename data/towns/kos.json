@@ -118,8 +118,8 @@
    "commercial_use": "not stated",
    "changes_allowed": "not stated",
    "terms": {
-    "en": "The plan states no reuse terms. The foot of the municipality’s site says “© 2022. All Rights Reserved”. Only the width classes are used, with credit.",
-    "el": "Το σχέδιο δεν αναφέρει όρους χρήσης. Στο κάτω μέρος του ιστότοπου του δήμου γράφει «© 2022. All Rights Reserved». Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά της πηγής."
+    "en": "The plan states no reuse terms. The foot of the municipality’s site says “© 2022. All Rights Reserved”. Only the width classes and the obstacles are used, with credit.",
+    "el": "Το σχέδιο δεν αναφέρει όρους χρήσης. Στο κάτω μέρος του ιστότοπου του δήμου γράφει «© 2022. All Rights Reserved». Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και τα εμπόδια, με αναφορά της πηγής."
    },
    "credit": {
     "en": "Widths: Municipality of Kos, mobility plan, stage 2. Street lines and names: © OpenStreetMap contributors",
@@ -129,13 +129,14 @@
     "lines",
     "names"
    ],
-   "marks_left_out": {"in_the_way": "Cleared for the street cards and the letters only."},
+   "marks": {"in_the_way": "kos-marks"},
    "in_combined_file": true,
    "sources": {
     "survey": "kos-survey"
    }
   },
   "sources": {
+   "kos-marks": {"title": "Mobility plan of the Municipality of Kos, stage 2, figure 30 (PDF page 33): obstacles on the sidewalks", "title_el": "ΣΒΑΚ Δήμου Κω, στάδιο 2, εικόνα 30 (σελίδα 33 του PDF): εμπόδια στα πεζοδρόμια", "url": "https://kos.gov.gr/wp-content/uploads/2021/03/%CE%A3%CF%84%CE%B1%CC%81%CE%B4%CE%B9%CE%BF-2.pdf", "published": "2024-03", "method": {"en": "One rating for a whole sidewalk between two streets, read by program from the plan’s map, which is a picture. Only its class “with obstacles, clear width under 1.5 m” is taken. A sidewalk without it can have obstacles too. The day of the visits is not stated. A side that could not be read is unknown.", "el": "Ένας χαρακτηρισμός για όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους, που διαβάστηκε με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Δίνεται μόνο η κατηγορία «με εμπόδια, καθαρό πλάτος κάτω από 1,5 μ.». Και ένα πεζοδρόμιο χωρίς αυτή μπορεί να έχει εμπόδια. Η ημέρα των επισκέψεων δεν αναφέρεται. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."}},
    "kos-survey": {
     "from": "kos",
     "method": {

@@ -57,9 +57,9 @@ def test_what_the_map_shows_is_left_out_where_it_can_t_be_told():
     assert keep(both, '31955526-0', survey_sidewalk_right_class_m='≥1.5') == ('both_good', None)      # taken out by eye
 
 @pytest.mark.parametrize('town', DATA)
-def test_it_stays_out_of_the_lists_and_the_shared_tables(town):
-    """Cleared for the card, the letter, the question and the report only: no list, letter about a school or shared table has it."""
-    assert json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['open_data']['town']['marks_left_out']['condition']
+def test_it_stays_out_of_the_lists(town):
+    """No list or letter about a school has it. The open dataset has it only for the towns that were cleared for it, and says why it lacks the others (test_open_marks.py)."""
+    own = json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['open_data']['town']; assert ('condition' in own.get('marks', {})) != ('condition' in own.get('marks_left_out', {}))
     said = [t for k, v in TEXT.items() if k.startswith('state.quality_') and k.split('_', 1)[1] in read.WORDS[town] and k != 'state.quality_both_good' for t in v.values()]
     for f in (ROOT / '_site').glob(f'{town}-*.json'):
         if f.name == f'{town}-question.json': continue

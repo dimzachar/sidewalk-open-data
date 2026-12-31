@@ -165,9 +165,9 @@ def test_the_page_describes_it_in_the_readers_language(visit, locale, title, wid
     assert page.problems == []
 
 def test_what_only_the_map_shows_is_named_and_stays_out():
-    """Somebody who asks for the condition of the sidewalks in Acharnes must not hear that nobody recorded it."""
+    """Somebody who asks for the condition of the sidewalks in Dafni-Ymittos must not hear that nobody recorded it."""
     only = {t: {x['subject'] for x in about['only_on_the_map']} for t, about in INDEX['towns'].items() if 'only_on_the_map' in about}
-    assert {'condition'} <= only['acharnes'] and {'in_the_way'} <= only['kos'] and {'visits'} <= only['chalandri'] and {'own_check'} <= only['athens'] and {'proposed_works'} <= only['irakleio'] & only['xanthi']
+    assert {'visits'} <= only['chalandri'] and {'own_check'} <= only['athens'] and {'proposed_works'} <= only['irakleio'] & only['xanthi']
     assert only['dafni-ymittos'] >= {'condition', 'trees', 'illegal_parking', 'guide_path', 'beside'} and 'orestiada' not in only      # all of Orestiada's marks are in the dataset
     for town, subjects in only.items(): assert not subjects & {m['subject'] for m in INDEX['towns'][town].get('marks', [])}, town
     page = (ROOT / '_site/data.html').read_text(encoding='utf8'); assert page.count(TEXT['open.town.only_map']['en']) == len(only)

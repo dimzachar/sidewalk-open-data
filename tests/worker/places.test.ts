@@ -142,6 +142,7 @@ it("lists one kind in one town, and takes no street for a place", async () => {
 	const { places, total } = await ask("find_places", { town: "Athens", kind: "metro_station", limit: 100 });
 	expect(places).toHaveLength(total);
 	expect(places.every(({ kind, town }) => kind === "metro_station" && town === "athens")).toBe(true);
+	expect((await ask("find_street", { town: "athens", name: "Κουκάκι" })).note).toContain("find_places");
 	expect(await ask("find_places", { name: "Ermou" })).toMatchObject({ total: 0, note: expect.stringContaining("find_street") });
 });
 

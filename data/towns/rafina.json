@@ -167,13 +167,14 @@
     "el": "Πλάτη: Δήμος Ραφήνας - Πικερμίου, ΣΒΑΚ, κεφάλαιο 8, Σεπτέμβριος 2021, VMC Techniki. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": ["lines", "names"],
-   "marks_left_out": {"in_the_way": "Cleared for the street cards and the letters only."},
+   "marks": {"in_the_way": "rafina-marks"},
    "in_combined_file": true,
    "sources": {
     "survey": "rafina-survey"
    }
   },
   "sources": {
+   "rafina-marks": {"title": "Mobility plan of the Municipality of Rafina-Pikermi, map on PDF page 10: obstacles on the sidewalks", "title_el": "ΣΒΑΚ Δήμου Ραφήνας - Πικερμίου, χάρτης στη σελίδα 10 του PDF: εμπόδια στα πεζοδρόμια", "url": "https://rafina-pikermi.gr/wp-content/uploads/2023/02/%CE%9A%CE%95%CE%A6-8-%CE%95%CE%9D%CE%91%CE%9B%CE%9B%CE%91%CE%9A%CE%A4%CE%99%CE%9A%CE%97-%CE%9C%CE%95%CE%A4%CE%91%CE%9A__%CE%95%CE%9A%CE%942.pdf", "published": "2021-09", "method": {"en": "One rating for a whole sidewalk between two streets, read by program from the plan’s map, which is a picture. It often rates parts of a block differently: only a step that holds along more than half of a side is given. The day of the visits is not stated. A side that could not be read is unknown.", "el": "Ένας χαρακτηρισμός για όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους, που διαβάστηκε με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Συχνά βαθμολογεί διαφορετικά τμήματα του ίδιου τετραγώνου: δίνεται μόνο η βαθμίδα που ισχύει σε πάνω από το μισό μιας πλευράς. Η ημέρα των επισκέψεων δεν αναφέρεται. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."}},
    "rafina-survey": {
     "from": "rafina",
     "method": {
