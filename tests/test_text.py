@@ -93,7 +93,8 @@ def test_the_page_asks_only_for_texts_that_exist_and_uses_them_all():
     starts += ('obstacles.',)      # test_plan_obstacles.py and test_plan_quality.py look after these
     starts += ('question.text.',)      # test_question.py looks after these
     starts += ('finding.',)      # test_findings.py looks after these
-    starts += ('embed.dated',)      # test_embed.py looks after these: the build writes them
+    starts += ('real.', 'when.')      # test_real.py looks after these
+    starts += ('survey.', 'edges.')      # ask-town.js puts the name together, and test_ask_town.py looks at it for every town
     starts += ('grades.',)      # test_grades.py looks after these
     titles |= {k for k in TEXT if k.startswith(('stops.', 'schools.'))}      # test_stops.py and test_schools.py look after these
     titles |= {k for k in TEXT if k.startswith('health.')}      # test_health.py looks after these

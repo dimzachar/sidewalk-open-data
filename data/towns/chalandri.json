@@ -26,6 +26,14 @@
  },
  "in_question": "none",
  "text": {
+  "when.chalandri": {
+   "en": "by 2018",
+   "el": "έως το 2018"
+  },
+  "when.map.chalandri": {
+   "en": "from 2018 to 2024, a few of them undated",
+   "el": "από το 2018 έως το 2024, λίγα από αυτά χωρίς ημερομηνία"
+  },
   "area.chalandri": {
    "en": "Chalandri",
    "el": "Χαλάνδρι"

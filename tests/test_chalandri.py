@@ -278,7 +278,7 @@ def test_a_card_of_the_plan_names_the_plan(visit):
     page = opened(visit); find(page, 'Ολύμπου')
     page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Ολύμπου')")
     card = details(page)
-    assert 'Mobility plan of 2018' in card and 'over 2.5 m' in card and 'undated' not in card and 'undefined' not in card and '{' not in card
+    assert 'Real widths, recorded by 2018' in card and 'over 2.5 m' in card and 'undated' not in card and 'undefined' not in card and '{' not in card
     assert page.locator('#card a[href$="SAP_Xalandriou_P1.pdf"]').count()
 
 def test_a_card_names_the_visits(visit):
@@ -298,7 +298,7 @@ def test_a_card_shows_the_usual_and_the_widest_width_and_no_date(visit):
     page = opened(visit); find(page, 'Μπιζανίου')
     page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Μπιζανίου')")
     card = details(page)
-    assert 'Municipal sidewalk outlines, undated' in card and 'at the widest point' in card and 'not measured' in card
+    assert 'measured by this site on the municipality’s undated map' in card and 'at the widest point' in card and 'not measured' in card
     assert page.get_attribute('#card a[href*="services.chalandri.gr"]', 'href') == TOWN['layer']
     assert '2018' not in card and 'undefined' not in card and '{' not in card
 

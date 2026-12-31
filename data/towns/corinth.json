@@ -56,6 +56,10 @@
    "en": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Traffic study of the city of Corinth, Municipality of Corinth</a>, phase A, drawing Α-2, May 2024.</b> The width of the road for 22 km of main streets, and of at least one sidewalk for 15 km. By DENCO for the municipality. No reuse terms are stated, so the source is credited and only the widths, ramps and guide paths are used.",
    "el": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Κυκλοφοριακή μελέτη πόλης Κορίνθου, Δήμος Κορινθίων</a>, Α΄ φάση, σχέδιο Α-2, Μάιος 2024.</b> Το πλάτος του οδοστρώματος για 22 χλμ. κύριων δρόμων, και τουλάχιστον ενός πεζοδρομίου για 15 χλμ. Από την DENCO για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη, οι ράμπες και οι οδεύσεις τυφλών."
   },
+  "when.corinth": {
+   "en": "by May 2024",
+   "el": "έως τον Μάιο του 2024"
+  },
   "take.credits.corinth": {
    "en": "Widths: Municipality of Corinth, traffic study, drawing Α-2, May 2024, by DENCO. Planned widths: measured from the city blocks of the national planning map of the Technical Chamber of Greece. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
    "el": "Πλάτη: Δήμος Κορινθίων, κυκλοφοριακή μελέτη, σχέδιο Α-2, Μάιος 2024, από την DENCO. Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Ενιαίου Ψηφιακού Χάρτη του Τεχνικού Επιμελητηρίου Ελλάδας. Δρόμοι: © συνεισφέροντες του OpenStreetMap, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">άδεια Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Κώδικας και δεδομένα στο GitHub</a>."
@@ -120,8 +124,8 @@
     "el": "Η σελίδα όρων χρήσης του δήμου είναι κενή, και ούτε η μελέτη ούτε ο Ενιαίος Ψηφιακός Χάρτης αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, οι ράμπες και οι οδεύσεις τυφλών, με αναφορά της πηγής."
    },
    "credit": {
-    "en": "Widths: Municipality of Corinth, traffic study, drawing Α-2, May 2024, by DENCO. Planned widths: measured from the city blocks of the Technical Chamber of Greece, national planning map. Street lines and names: © OpenStreetMap contributors",
-    "el": "Πλάτη: Δήμος Κορινθίων, κυκλοφοριακή μελέτη, σχέδιο Α-2, Μάιος 2024, από την DENCO. Προβλεπόμενα πλάτη: μετρήθηκαν από τα οικοδομικά τετράγωνα του Τεχνικού Επιμελητηρίου Ελλάδας, Ενιαίος Ψηφιακός Χάρτης. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
+    "en": "Widths: Municipality of Corinth, traffic study, drawing Α-2, May 2024, DENCO. Planned widths: national planning map of the Technical Chamber of Greece. Street lines and names: © OpenStreetMap contributors",
+    "el": "Πλάτη: Δήμος Κορινθίων, κυκλοφοριακή μελέτη, σχέδιο Α-2, Μάιος 2024, DENCO. Προβλεπόμενα πλάτη: Ενιαίος Ψηφιακός Χάρτης του Τεχνικού Επιμελητηρίου Ελλάδας. Γραμμές και ονόματα δρόμων: © συνεισφέροντες του OpenStreetMap"
    },
    "openstreetmap": [
     "lines",

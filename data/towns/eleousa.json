@@ -36,6 +36,10 @@
   "download": "eleousa"
  },
  "text": {
+  "real.eleousa": {
+   "en": "Real widths, measured by this site on the base map of a study of July 2021",
+   "el": "Πραγματικά πλάτη, που μέτρησε αυτός ο ιστότοπος στο υπόβαθρο μελέτης του Ιουλίου 2021"
+  },
   "area.eleousa": {
    "en": "Eleousa (Zitsa)",
    "el": "Ελεούσα (Ζίτσα)"

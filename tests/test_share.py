@@ -105,10 +105,10 @@ def test_the_sentence_and_the_widths_of_every_stretch_hold(visit):
     assert len(said) >= 12 and not page.problems
 
 @pytest.mark.parametrize('town, fits, words', [
-    ('rafina', lambda s: both(s, 'none'), ['No sidewalk on either side', ': none', 'recorded September 2021']),
+    ('rafina', lambda s: both(s, 'none'), ['No sidewalk on either side', ': none', 'recorded by September 2021']),
     ('heraklion', lambda s: s['planned'] == 'known', ['Planned, not today’s width', 'Whole street, sidewalks included', 'published 21 May 2026']),
     ('heraklion', lambda s: s['planned'] == 'unknown', ['No sidewalk width found', 'Road: unknown', 'No source with a width was found']),
-    ('acharnes', lambda s: s['sidewalk_left'] == 'known' and s['sidewalk_right'] == 'unknown', ['sidewalk: unknown', 'recorded 2022']),
+    ('acharnes', lambda s: s['sidewalk_left'] == 'known' and s['sidewalk_right'] == 'unknown', ['sidewalk: unknown', 'recorded by January 2022']),
     ('chania', lambda s: both(s, 'known'), ['Municipality of Chania', 'recorded 2019']),
 ])
 def test_the_picture_names_its_source_and_leaves_the_unknown_unknown(visit, town, fits, words):

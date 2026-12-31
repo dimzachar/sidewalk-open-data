@@ -34,6 +34,10 @@
   "download": "serres"
  },
  "text": {
+  "when.serres": {
+   "en": "by 2023",
+   "el": "έως το 2023"
+  },
   "area.serres": {
    "en": "Serres",
    "el": "Σέρρες"

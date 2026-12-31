@@ -31,6 +31,10 @@
  },
  "also_called": ["Evia", "Euboea", "Εύβοια"],
  "text": {
+  "when.chalkida": {
+   "en": "by June 2022",
+   "el": "έως τον Ιούνιο του 2022"
+  },
   "area.chalkida": {
    "en": "Chalkida",
    "el": "Χαλκίδα"
