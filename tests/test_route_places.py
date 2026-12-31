@@ -67,3 +67,15 @@ def test_what_nobody_knows_is_not_found(visit):
 
 def test_a_missing_file_says_so_and_the_next_try_works(visit):
     page = panel(visit, 'athens-1'); page.route('**/landmarks.js', lambda r: r.abort()); type_in(page, 'from', 'Νοσοκομείο Ευαγγελισμός'); taken(page, 'from', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"')       # hospitals do not need the landmarks
+
+@pytest.mark.parametrize('name, start', [('Γενικό Νοσοκομείο Χανίων', 'Έξω από τους δρόμους με διαδρομές (Χανιά)'), ('Τζάνειο', 'Σε άλλη πόλη (Πειραιάς)'), ('qwrtzp', TEXT['route.not_found']['el']), ('', TEXT['route.press_to']['el'])])
+def test_an_old_route_does_not_stay_under_a_name_that_it_does_not_lead_to(visit, name, start):
+    page = panel(visit, 'chania'); type_in(page, 'from', 'Κισσάμου'); taken(page, 'from', 'Κισσάμου')
+    type_in(page, 'to', 'Γιάνναρη Χατζημιχάλη'); page.locator('#wk-out').wait_for(); assert page.locator('.wk-mark').count() == 2
+    type_in(page, 'to', name); told(page, start); assert page.locator('#wk-out').is_hidden() and page.locator('.wk-mark').count() == 1 and page.input_value('#wk-from') == 'Κισσάμου'
+    type_in(page, 'to', 'Γιάνναρη Χατζημιχάλη'); page.locator('#wk-out').wait_for(); assert page.locator('.wk-mark').count() == 2 and not page.problems
+
+def test_a_list_to_choose_from_takes_the_old_route_away(visit):
+    page = panel(visit, 'chania'); type_in(page, 'from', 'Κισσάμου'); taken(page, 'from', 'Κισσάμου'); type_in(page, 'to', 'Γιάνναρη Χατζημιχάλη'); page.locator('#wk-out').wait_for()
+    type_in(page, 'to', 'Γυμνάσιο'); offered(page, 'to'); assert page.locator('#wk-out').is_hidden()
+    page.locator('#wk-ask-to button').first.click(); page.locator('#wk-out').wait_for(); assert not page.problems

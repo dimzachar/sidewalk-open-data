@@ -425,10 +425,20 @@ const Walk = (() => {
     }
     cover.on('click', e => set(picking, [e.latlng.lng, e.latlng.lat]));
 
+    /** Takes an end away, and the routes with it, because the field names another place now. Otherwise the old route would stand under a name that it does not lead to. */
+    function drop(which) {
+      if (!at[which]) return;
+      delete at[which], marks[which]?.remove(), delete marks[which];
+      nearby(), work(), pick(which);
+      if (location.hash.includes('/route/')) history.replaceState(null, '', home());
+    }
     /** Finds what was typed at one end. The whole name of a street or place of the routes is taken at once. For the rest route-places.js asks the search box. */
     async function named(which) {
       const field = $(`wk-${which}`), text = field.value.trim(), typed = plain(text);
-      if (typed.length < 3 || !net()) return; // start() looks again at what was typed before the streets were there
+      if (!net()) return; // start() looks again at what was typed before the streets were there
+      if (at[which] && text === at[which].label()) return; // the end that is there already
+      drop(which);
+      if (typed.length < 3) return;
       // a name may be typed in Greek or in Latin letters, in either language of the page
       const a = area, forms = o => [plain(o.name), plain(latin(o.name)), plain(o.en || '')], same = o => forms(o).includes(typed), begun = [...names.values()].filter(o => forms(o).some(n => n.includes(typed)));
       const street = typed.replace(/[ ,]+\d{1,4} ?[a-zα-ω]?$/, ''); // the map has no house numbers
