@@ -23,13 +23,13 @@
     const near = await Picture.near(get, [lon, lat]).catch(() => []);
     const s = Share.find(near.filter(s => s.town === town).map(s => ({ ...s, xy: s.line })), { id: q.get('street'), lat, lon });
     if (!s) return null;
+    Object.assign(self, { TEXT, put }); // picture.js and nameless.js find them there, where the map page has them
     const name = s.street_name || names[s.id];
     return { s, ...Picture.texts({ T, num, lang, name: name || T('card.unnamed'), beside: name ? '' : await unnamed(town, s) }, s, Picture.facts(s), x.index) };
   }
 
-  /** Between which streets one without a name lies, in the words of the map. nameless.js finds the texts and put() where the map page has them. */
+  /** Between which streets one without a name lies, in the words of the map. */
   async function unnamed(town, s) {
-    Object.assign(self, { TEXT, put });
     try { await script('latin.js'); return await (await import('./nameless.js')).beside({ id: s.id, settlement: town }, lang); } catch { return ''; }
   }
 

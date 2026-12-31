@@ -25,6 +25,10 @@
  },
  "also_called": ["Crete", "Κρήτη"],
  "text": {
+  "when.chania": {
+   "en": "from summer to autumn 2019",
+   "el": "από καλοκαίρι έως φθινόπωρο 2019"
+  },
   "area.chania": {
    "en": "Chania",
    "el": "Χανιά"

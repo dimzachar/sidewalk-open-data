@@ -85,7 +85,7 @@ def test_every_text_says_what_the_data_gives(visit, town, district):
         if t.get('walk_classes') == 'halves': assert (drawn or i not in outlined) and (not drawn or street[i] in {street[o] for o in outlined}), (i, text)       # only a part of this town has them
         else: assert ('δεν μετρήθηκαν επί τόπου' in text) == (t.get('walk_classes') == 'outline')
         assert len(text.split()) <= WORDS, (i, len(text.split()))       # somebody has to read it to its end, on a phone too
-        assert 'Ο δρόμος μπορεί να έχει αλλάξει' in text and f'/{town}?street=' in text
+        assert 'Μπορεί να έχουν αλλάξει από τότε που καταγράφηκαν' in text and f'/{town}?street=' in text
     assert not page.problems
 
 def opened(page, street):

@@ -63,7 +63,7 @@ def test_the_page_shows_the_classes_and_what_the_plan_covers(visit):
     find(page, 'Κισσάβου')
     page.wait_for_function("document.querySelector('#card h3')?.textContent.includes('Κισσάβου')")
     card = details(page)
-    assert 'Accessibility plan, 2023' in card and 'over 2.05 m' in card and 'under 1.5 m' in card and 'undefined' not in card and '{' not in card and not page.problems
+    assert 'Real widths, recorded by 2023' in card and 'over 2.05 m' in card and 'under 1.5 m' in card and 'undefined' not in card and '{' not in card and not page.problems
 
 @pytest.mark.parametrize('width', [360, 1280])
 def test_the_page_is_all_greek_and_fits(visit, width):

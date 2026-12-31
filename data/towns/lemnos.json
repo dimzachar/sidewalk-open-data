@@ -33,6 +33,10 @@
   "download": "lemnos"
  },
  "text": {
+  "when.lemnos": {
+   "en": "by October 2021",
+   "el": "έως τον Οκτώβριο του 2021"
+  },
   "area.lemnos": {
    "en": "Lemnos (Myrina)",
    "el": "Λήμνος (Μύρινα)"

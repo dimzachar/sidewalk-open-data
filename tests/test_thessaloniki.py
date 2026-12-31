@@ -112,7 +112,7 @@ def test_a_visitor_sees_measured_widths_and_how_much_is_unknown(visit):
     for hidden in ('#about-crete', '#about-chalandri', '#parts'): assert page.locator(hidden).is_hidden(), hidden
     assert page.locator('#walk').is_visible()
     find(page, 'Τσιμισκή'); card = details(page)
-    assert 'Measured on the municipal base map, undated' in card and 'kerb to' in card and 'undefined' not in card and '{' not in card
+    assert 'Real widths, measured by this site on the municipality’s undated map' in card and 'kerb to' in card and 'undefined' not in card and '{' not in card
     page.click('#m-road')
     assert colours(page) > 4 and not page.problems
 

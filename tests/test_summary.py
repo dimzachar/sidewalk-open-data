@@ -71,7 +71,7 @@ def test_a_street_prints_every_stretch_with_its_unknown_part(visit):
     spots = page.locator('#paper tbody td:nth-child(2)').all_inner_texts()
     assert len(set(spots)) == len(spots), 'two stretches at the same place'
     assert 'for these stretches in the table: ' in paper
-    assert f'Unknown: {length(judged) - length(read):.0f} m' in paper and 'Existing, 2021-01' in paper
+    assert f'Unknown: {length(judged) - length(read):.0f} m' in paper and 'recorded in a study, 2021-01' in paper
     assert 'no street here is shown to meet the rule' in paper and not page.problems
 
 def test_a_street_that_was_not_surveyed_prints_as_unknown(visit):

@@ -36,6 +36,10 @@
   "download": "florina"
  },
  "text": {
+  "when.florina": {
+   "en": "by September 2021",
+   "el": "έως τον Σεπτέμβριο του 2021"
+  },
   "area.florina": {
    "en": "Florina",
    "el": "Φλώρινα"
