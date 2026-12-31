@@ -16,12 +16,12 @@
   "el": "Δεν κατατάσσεται: τα πεζοδρόμια ανακατασκευάστηκαν μετά την καταγραφή"
  },
  "rebuilt.counted": {
-  "en": "On {n} of the streets counted, works on the sidewalks were finished after the recording. The shares still count the widths from before the works.",
-  "el": "Σε {n} από τους δρόμους που μετρούν, έργα στα πεζοδρόμια ολοκληρώθηκαν μετά την καταγραφή. Τα ποσοστά μετρούν ακόμη τα πλάτη πριν από τα έργα."
+  "en": "{n} streets are counted by their widths from before their sidewalks were rebuilt.",
+  "el": "Μετρούν και {n} δρόμοι με τα πλάτη πριν ανακατασκευαστούν τα πεζοδρόμιά τους."
  },
  "rebuilt.counted_one": {
-  "en": "On one of the streets counted, works on the sidewalks were finished after the recording. The shares still count the widths from before the works.",
-  "el": "Σε έναν από τους δρόμους που μετρούν, έργα στα πεζοδρόμια ολοκληρώθηκαν μετά την καταγραφή. Τα ποσοστά μετρούν ακόμη τα πλάτη πριν από τα έργα."
+  "en": "One street is counted by its widths from before its sidewalks were rebuilt.",
+  "el": "Μετρά και ένας δρόμος με τα πλάτη πριν ανακατασκευαστούν τα πεζοδρόμιά του."
  },
  "rebuilt.month.01": {
   "en": "January",

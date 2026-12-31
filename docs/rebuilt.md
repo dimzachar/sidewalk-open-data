@@ -21,7 +21,7 @@ One rule: **what is said of one street** takes its sidewalks for unknown or says
 - The card shows the recorded widths with the note. The map's colours, the downloads and `/data/v1/` keep them too, the downloads and the dataset with `rebuilt_by`.
 - Left out: "Fix first", every list of problems, `/worst`, the narrowest streets, `/stops`, `/schools`, `/health`, all letters, "Wide sidewalk on both sides", "A wider sidewalk close by", "See it with proper sidewalks".
 - Unknown: "Wheelchair, pram", "How far in 10 minutes?", the walking routes (which name the street as rebuilt, and make no detour around it), the way to a school on `/homes`, a street on `/duel`, "The whole street", the picture and the poster of the street, and the map of the printed report.
-- Say so beside the figure (`Fit.since()` and `town_files.counted()`): the summary of the town, its report and its question for the council, its grade and its place on `/compare`, the share around a neighbourhood. `/homes`, `/duel`, `/space` and `/athens-districts` say it in their notes, `/streets` in the row.
+- Say so beside the figure (`Fit.since()` and `town_files.counted()`): the summary of the town, its report (under "How to read this", because the first page is full) and its question for the council, its grade and its place on `/compare`, the share around a neighbourhood. `/homes`, `/duel`, `/space` and `/athens-districts` say it in their notes, `/streets` in the row.
 - The MCP server gives `rebuilt_by` with each stretch, and calls its sidewalks "rebuilt since the recording", never missing or narrow.
 - The pictures of towns, neighbourhoods and grades give the recorded share with its date, and do not name the works.
 

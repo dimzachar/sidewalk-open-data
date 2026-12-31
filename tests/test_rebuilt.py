@@ -78,6 +78,7 @@ def test_fix_first_ranks_none_of_them(visit):
 def test_the_printed_report_names_none_of_them(visit):
     """Its table of short gaps goes through all streets of the town by itself, and Αρεθούσης had one before it was rebuilt."""
     page = visit(town='chalkida'); report(page); paper = page.locator('#paper').text_content()
+    assert '5 streets are counted by their widths from before' in page.locator('#paper-read').text_content()
     assert page.locator('#paper-gaps tbody tr').count() and not [w['street'] for w in WORKS['chalkida'] if not w['part'] and w['street'] != 'Αντωνίου' and w['street'] in paper]
     assert not page.problems
 
@@ -93,7 +94,7 @@ def test_a_share_that_counts_them_says_so():
         if note and counts[town] > 1: assert re.search(r'\d+', note[1])[0] == str(counts[town])
         told += bool(note)
     assert told
-    for town, words in (('chalkida', 'Σε 5 από τους δρόμους που μετρούν'), ('rafina', 'Σε έναν από τους δρόμους που μετρούν')):
+    for town, words in (('chalkida', 'Μετρούν και 5 δρόμοι'), ('rafina', 'Μετρά και ένας δρόμος')):
         assert words in json.dumps(json.load(open(f'{OUT}/{town}-question.json', encoding='utf8'))['el'], ensure_ascii=False)
 
 
@@ -115,7 +116,7 @@ def test_nobody_is_told_that_a_rebuilt_street_fits_or_does_not(visit):
     page = visit(town='chalkida'); painted(page); stretch(page, 'chalkida', lambda p: p['street_name'] == 'Αρεθούσης')
     p = {'survey_sidewalk_left_class_m': '≥1.5', 'survey_sidewalk_right_class_m': '≥1.5'}; assert page.evaluate('p => [Fit.judge(p, .9), Fit.judge({ ...p, rebuilt: 1 }, .9)]', p) == ['fits', 'unknown']
     for name in ('proper-sidewalk', 'wider-nearby', 'dare', 'ask-town'): assert not page.locator(f'#feature-street-{name}').is_visible(), name
-    assert page.locator('#g-town .since, #sum-text .since').first.text_content().startswith('On 5 of the streets counted')
+    assert page.locator('#g-town .since, #sum-text .since').first.text_content().startswith('5 streets are counted')
     assert not page.problems
 
 
