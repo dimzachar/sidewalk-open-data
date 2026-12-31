@@ -29,7 +29,7 @@ export async function look({ typed, town, finder, named, same, script, here }) {
   // somebody who types Ευαγγελισμός may mean the hospital and not the station, so a place never hides a hospital. A street does: most streets have a practice named after them
   const hidden = exact[0]?.at && exact[0].kind !== 'spot.health' && found.some(o => o.kind === 'spot.health');
   if (found.length === 1 || (exact.length === 1 && !hidden)) return { sure: exact[0] || found[0] };
-  if (found.length) return { choices: found.slice(0, SHOWN), more: Math.max(0, found.length - SHOWN) + (by.places.length && mine(by.places[0]) ? by.more : 0) };
+  if (found.length) return { choices: found.slice(0, SHOWN), more: Math.max(0, found.length - SHOWN) + by.own - places.length };
   // Nothing here. A place or a whole street name of another town is told, and beside it the names of this town that are nearest to the text
   const far = by.places[0] ? ground(by.places[0]) : [...seen.meant, ...seen.whole][0] && sight([...seen.meant, ...seen.whole][0]), other = by.places[0] || seen.meant[0] || seen.whole[0] || hits.find(s => s.full);
   const elsewhere = other && { ...(far || { name: other.street, street: true }), town: other.town };
