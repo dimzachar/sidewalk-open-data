@@ -40,6 +40,7 @@
   "who-fits.reach.outside": {"en": "{name}: the nearest mapped street is about {far} away. Choose another point.", "el": "{name}: ο πιο κοντινός δρόμος του χάρτη είναι περίπου {far} μακριά. Επιλέξτε άλλο σημείο."},
   "who-fits.reach.gate": {"en": "Start: {name}. Where its entrance is was not recorded, so this starts on the nearest street.", "el": "Αρχή: {name}. Το πού είναι η είσοδος δεν έχει καταγραφεί, γι’ αυτό η αρχή είναι στον πιο κοντινό δρόμο."},
   "who-fits.reach.place": {"en": "Start: {name}, from the nearest street.", "el": "Αρχή: {name}, από τον πιο κοντινό δρόμο."},
+  "who-fits.reach.off": {"en": "That street is about {far} from the place itself.", "el": "Ο δρόμος αυτός απέχει περίπου {far} από το ίδιο το σημείο."},
   "who-fits.reach.too_far": {"en": "No mapped street within 100 m of there.", "el": "Κανένας δρόμος του χάρτη σε απόσταση 100 μ. από εκεί."},
   "who-fits.reach.again": {"en": "Another point", "el": "Άλλο σημείο"},
   "who-fits.reach.back": {"en": "Back to the whole map", "el": "Πίσω σε όλο τον χάρτη"},
