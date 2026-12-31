@@ -1,7 +1,8 @@
 """The count of streets with room for proper sidewalks: the same as the picture of each street, and as the towns' own files counted in another way."""
-import csv, json, re
+import csv, re
 from collections import Counter, defaultdict
 from pathlib import Path
+import again
 import pytest
 import build_space as S, room, town_files
 from test_map import ready
@@ -10,7 +11,7 @@ from conftest import many
 ROOT = Path(__file__).parent.parent
 TOWNS, _ = S.load(ROOT / 'data', ROOT / '_site')
 PAGE = (ROOT / '_site/space.html').read_text(encoding='utf8')
-stretches = lambda town: json.loads((ROOT / f'_site/data/v1/towns/{town}.json').read_text(encoding='utf8'))['stretches']
+stretches = lambda town: again.read(ROOT / f'_site/data/v1/towns/{town}.json')['stretches']
 
 def test_every_stretch_is_counted_as_its_picture_shows_it(visit):
     page = ready(visit()); page.add_script_tag(url='picture.js'); seen = Counter()
