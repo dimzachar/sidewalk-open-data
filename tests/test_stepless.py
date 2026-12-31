@@ -68,3 +68,12 @@ def test_it_reads_well_in_greek_on_a_phone_and_goes_back_in_another_town(visit):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     choose(page, 'lamia'); page.wait_for_function("location.hash.startsWith('#lamia') && document.querySelector('#walk > summary').dataset.t === 'route.title'")
     page.evaluate("document.getElementById('walk').open = true"); page.locator('#wk-kind').wait_for(); assert page.locator('#wk-opts').is_visible() and not page.problems
+
+@pytest.mark.parametrize('name', ['neapoli-sykies', 'syros-ermoupoli', 'mytilene'])
+def test_from_one_end_of_steps_to_the_other_the_shortest_way_still_tells_of_them(visit, name):
+    """The route without steps may start on another street then, but the steps between the two places are not hidden."""
+    F = sorted((f for f in rows(name) if f['properties']['road_class'] == 'steps'), key=lambda f: -f['properties']['length_m'])[0]['geometry']['coordinates']
+    page = ready(visit(town=name)); opened(page, (F[0], F[-1]), name); said = page.inner_text('#wk-sum')
+    assert 'of steps' in said and 'has no steps' not in said and 'about under' not in said and page.locator('#wk-tab .st-key').count() == 1
+    if 'do not connect' not in said: page.click('#wk-short'); assert page.locator('#wk-tab tbody tr').count() > 1
+    assert not page.problems
