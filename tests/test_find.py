@@ -237,3 +237,8 @@ def test_a_letter_typed_does_not_write_a_list_for_every_school(visit):
         try { Array.prototype.flatMap = function (...a) { n++; return own.apply(this, a); }; return all.map(typed => { n = 0; box.value = typed; box.dispatchEvent(new Event('input')); return n; }); }
         finally { Array.prototype.flatMap = own; } }""", ['ermou athens', 'καλαμάτα', 'σχολείο'])
     assert page.locator('#town-list li').count() and max(made) <= LISTS, made
+
+def test_the_keyboard_stays_on_the_button_when_no_street_is_found(visit):
+    page = ready(visit()); page.focus('#near-go'); page.keyboard.press('Enter'); said = "t => document.getElementById('near-msg').textContent.includes(t) && document.getElementById('near-go').ariaDisabled === 'false'"
+    page.wait_for_function(said, arg=TEXT['near.refused']['en']); assert page.evaluate('document.activeElement.id') == 'near-go'
+    stand(page, (40.301, 21.789)); page.keyboard.press('Enter'); page.wait_for_function(said, arg='150'); assert page.evaluate('document.activeElement.id') == 'near-go' and not page.problems
