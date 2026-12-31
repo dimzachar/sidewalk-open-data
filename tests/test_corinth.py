@@ -1,5 +1,5 @@
 """Corinth: metres on the cross-sections of a drawing, beside the widths of the city plan."""
-import csv, json, sys
+import csv, json, re, sys
 from collections import Counter
 import numpy as np
 from shapely.geometry import LineString, Point
@@ -92,6 +92,7 @@ def test_a_visitor_opens_the_town(visit):
 def test_the_town_is_all_greek_on_a_phone(visit): TOWN.check_greek(visit, {'DENCO'})
 
 def test_what_was_rebuilt_since_the_drawing_is_said_in_the_letters(visit):
-    since = TOWN.file['text']['since.corinth']; streets = {p['street_name'] for p in ROWS if known(p)}; assert 'read.corinth_rebuilt' in TOWN.file['about']['read'] and {'Αποστόλου Παύλου', 'Αδειμάντου', 'Σίσυφου'} <= streets
+    since, notes = TOWN.file['text']['since.corinth'], TOWN.file['text']['read.corinth_rebuilt']; assert 'read.corinth_rebuilt' in TOWN.file['about']['read'] and all('134/2026' in x for x in since.values())
+    assert all(set(re.findall(r'href="https://([^/]+)', x)) == {'korinthos.gr'} for x in notes.values())      # the municipality's own page, which names no street
     page = ready(visit(town='corinth', locale='en-GB'), False); letter(page, 'Αποστόλου Παύλου')
     assert since['el'] in page.input_value('#ask-body') and since['en'] in page.locator('#ask-english').text_content() and not page.problems

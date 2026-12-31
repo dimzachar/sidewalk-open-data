@@ -36,12 +36,7 @@ Every street of the town is on the map, so the measured ones join: 92% of the le
 
 ### Rebuilt since
 
-The drawing is of May 2024. "Reconstruction of sidewalks of the city of Corinth" (study 146/2022, contract 68971/2023 with ΑΙΡΚΑΜ ΑΤΕ) is newer in part:
-
-- The [contract of December 2023](https://sfedona.gr/98180/) names Sina, Kosti Palama, Notara, Aratou, Adeimantou, Koliatsou and Sisyfou.
-- [February 2025](https://korinthostv.gr/%CE%BD%CE%B9%CE%BA%CE%BF%CF%83-%CF%83%CF%84%CE%B1%CF%85%CF%81%CE%B5%CE%BB%CE%B7%CF%83-%CE%B1%CF%85%CF%84%CE%AC-%CE%BA%CE%AC%CE%BD%CE%B1%CE%BC%CE%B5-%CF%83%CE%B5-%CF%8C%CE%BB%CE%BF-%CF%84%CE%BF%CE%BD/): Sisyfou almost finished, part of Adeimantou done.
-- [September 2026](https://www.loutrakiblog.gr/2026/09/13/korinthia-2/): Apostolou Pavlou has new sidewalks. [November 2026](https://korinthia24.gr/korinthiaka/article/19915/korinthos-se-exelixi-i-oliki-anaplasi-tis-odoy-adeimantoy-me-nea): works in Adeimantou.
-- The council extended the contract to 30 June 2026 with [decision 134/2026](https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-134-2026-%CF%80%CE%B1%CF%81%CE%AC%CF%84%CE%B1%CF%83%CE%B7-%CF%83%CF%85%CE%BC%CE%B2%CE%B1%CF%84%CE%B9/). It names no street.
+The drawing is of May 2024. "Reconstruction of sidewalks of the city of Corinth" (study 146/2022, 2.8 million euros, contract 68971/2023 with ΑΙΡΚΑΜ ΑΤΕ) went on after it: the council extended the contract to 30 June 2026 with [decision 134/2026](https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-134-2026-%CF%80%CE%B1%CF%81%CE%AC%CF%84%CE%B1%CF%83%CE%B7-%CF%83%CF%85%CE%BC%CE%B2%CE%B1%CF%84%CE%B9/), read on 31 December 2026. The decision names no street, so no street is named here or on the map, and none is in `data/rebuilt/`.
 
 No source gives the new widths, so none was changed. `since.corinth` in `data/towns/corinth.json` says so in the letters, and the introduction and the notes on the map say it too.
 
