@@ -63,3 +63,11 @@ def test_every_street_can_be_asked_for_by_name_and_only_those_that_have_one():
         for name, latin, words, heard, long, cut, *second in file['streets']:
             assert name in known and long > 0 and len(words.split()) == len(heard.split()) > max(cut, default=0); seen |= {(town, name, s) for s in second}
     assert seen == also and A.spelled('Ελ. Βενιζέλου') == (['ελ', 'βενιζελου'], [0]) and A.spelled('Λεωφόρος Αλεξάνδρας') == (['αλεξανδρασ'], [])
+
+def test_the_words_for_slips_are_those_of_the_names_and_towns_that_sound_the_same_are_told_apart():
+    words = read('ask/words.json'); there = {w for n in FIND['names'] for w in n.replace(',', ' ').replace('|', ' ').split()} | {w for part in ('kinds', 'towns') for own in FIND[part].values() for w in own}
+    assert set(words) == there and all(A.sound(w) == h for h, own in words.items() for w in own.split()) and (SITE / 'ask/words.json').stat().st_size < 250_000
+    names = {t: {A.plain(n) for n in x['name'].values()} for t, x in read('data/v1/index.json')['towns'].items()}
+    assert 'Πυλί' in {GONE['places'][i][1] for i in GONE['beside'][A.key('Πύλη')]}
+    for k, at in GONE['beside'].items():
+        for i in at: assert A.key(GONE['places'][i][1]) == k and not any(A.plain(GONE['places'][i][1]) in names[t] for t in GONE['known'][k])

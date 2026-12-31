@@ -440,6 +440,8 @@ export type Found = [
 export interface TownNames {
 	known: Record<string, Array<string> | undefined>;
 	missing: Record<string, Array<number> | undefined>;
+	/** Places that sound like a town with data and are spelt another way, as Πυλί on Kos beside Πύλη. */
+	beside: Record<string, Array<number> | undefined>;
 	places: Array<[en: string, el: string, municipality: string]>;
 	of: Record<string, [name: [string, string], why: [string, string], page: string, town?: string]>;
 }
@@ -455,6 +457,7 @@ export const readStreetNames = async (town: string): Promise<StreetNames> =>
 	(await streetNames(`${ASK}streets/${town}.json`)) ?? { town: [], streets: [] };
 const findLists = once<Finds>();
 const townNames = once<TownNames>();
+const wordLists = once<Record<string, string>>();
 const needed = async <T>(file: Promise<T | undefined>, what: string): Promise<T> => {
 	const found = await file;
 	if (found === undefined) {
@@ -464,6 +467,8 @@ const needed = async <T>(file: Promise<T | undefined>, what: string): Promise<T>
 };
 export const readFinds = async (): Promise<Finds> => needed(findLists(`${ASK}find.json`), "the names of the places");
 export const readTownNames = async (): Promise<TownNames> => needed(townNames(`${ASK}towns.json`), "the names of the towns");
+/** Every word of find.json as it sounds, with the ways it is written. */
+export const readWords = async (): Promise<Record<string, string>> => needed(wordLists(`${ASK}words.json`), "the words of the names");
 
 /** Files of which only some lines are read as JSON. */
 const byLine = new Map<string, Array<string>>();

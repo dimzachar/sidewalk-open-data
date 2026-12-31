@@ -59,6 +59,8 @@ A town or island that has no data here, such as Aegina, is answered with `on_the
 
 `find_places` finds what the search box of the site finds, in Greek, in Latin letters or in English, also by what a place is: Μουσείο Ακρόπολης, metro Keramikos, λιμάνι Ραφήνας. The names come from OpenStreetMap, and the list may lack some.
 
+For a name with a slip, such as Acropolis Musuem, `places` is empty and `did_you_mean` has the nearest places and towns (`places_as_near` says how many places are as near). They are guesses: ask before you take one for the answer. A town with a slip in its name gets the same from every tool. Of two towns that sound the same, as Πύλη and Πυλί on Kos, the one that is spelt as it was typed comes first.
+
 - `nearest_mapped_street_m` is how far the nearest mapped street is from the point given for the place, in a straight line. From 50 m on, say it with the answer. For a neighbourhood the point is where its name stands on the map.
 - Where that is more than 225 m, as at the Karaiskakis stadium, `streets_in_area` finds nothing around the place, and `nearest_mapped_street_at` is the point to ask around.
 - `streets_in_area` around a point without streets says how far the nearest one is (`nearest_mapped_street`), up to 3 km. Beyond that it names the nearest town with data and about how many kilometres away its area begins.
