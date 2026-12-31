@@ -616,7 +616,7 @@ function buildServer(): McpServer {
 			title: "Streets around a point",
 			description:
 				"Road and sidewalk widths of the street stretches within a radius of a point, nearest first, with the total length by kind of sidewalk. " +
-				"In Athens, Chania, Orestiada, Rafina, Florina and Kos also what is in the way on each sidewalk, in Athens and Orestiada the guide path for blind people, in Athens, Irakleio (Attica), Orestiada and the towns whose plan rates it (marks in list_towns) the condition, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on the sidewalk in 2019. " +
+				"In Athens, Chania, Orestiada, Rafina, Florina and Kos also what is in the way on each sidewalk, in Athens, Orestiada and Corinth the guide path for blind people, in Athens, Irakleio (Attica), Orestiada and the towns whose plan rates it (marks in list_towns) the condition, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on the sidewalk in 2019. " +
 				"Use it for questions such as which streets near a school have no sidewalk. The totals count the whole area, not only this page.",
 			inputSchema: z.object({
 				...point,
@@ -694,7 +694,7 @@ function buildServer(): McpServer {
 			description:
 				"Places to cross, kerb ramps, steps, kerbs and pieces of guide path for blind people within a radius of a point, nearest first, each with its street, date and source, and totals for the whole area. " +
 				"Use it for questions such as which crossings near a school have no ramp. " +
-				"Only Athens (crossings and ramps, 2022), Chania (crossings and ramps along the main streets, 2019), Agios Nikolaos and Elounda (mostly OpenStreetMap) have any.",
+				"Only Athens (crossings and ramps, 2022), Chania (crossings and ramps along the main streets, 2019), Corinth (ramps and guide paths of its main streets, May 2024, without their condition), Agios Nikolaos and Elounda (mostly OpenStreetMap) have any.",
 			inputSchema: z.object({
 				...point,
 				radius_m: radius,
@@ -746,7 +746,7 @@ function buildServer(): McpServer {
 		{
 			title: "A street by name",
 			description:
-				"Widths along one street, by its name in Greek or in Latin letters, in Athens, Chania, Orestiada, Rafina, Florina and Kos what is in the way on its sidewalks, in Athens, Irakleio (Attica), Orestiada and the towns whose plan rates it (marks in list_towns) their condition, in Athens and Orestiada the guide path for blind people, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter, and a first name may be left out or cut short. If several names fit, it lists them so that you can choose. For a name with a slip it offers the nearest names. Long streets come in parts.",
+				"Widths along one street, by its name in Greek or in Latin letters, in Athens, Chania, Orestiada, Rafina, Florina and Kos what is in the way on its sidewalks, in Athens, Irakleio (Attica), Orestiada and the towns whose plan rates it (marks in list_towns) their condition, in Athens, Orestiada and Corinth the guide path for blind people, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter, and a first name may be left out or cut short. If several names fit, it lists them so that you can choose. For a name with a slip it offers the nearest names. Long streets come in parts.",
 			inputSchema: z.object({
 				town: townName,
 				name: z.string().min(2).max(80).describe("Name of the street, for example Αβέρωφ, Averof or Ελ. Βενιζέλου"),

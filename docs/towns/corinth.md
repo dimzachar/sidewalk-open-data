@@ -45,7 +45,13 @@ The drawing is of May 2024. "Reconstruction of sidewalks of the city of Corinth"
 
 No source gives the new widths, so none was changed. `since.corinth` in `data/towns/corinth.json` says so in the letters, and the introduction and the notes on the map say it too.
 
-Not used yet: the ramps and the guide paths for blind people, which the drawing marks too.
+### Ramps and guide paths
+
+The legend has a blue dot, «Ράμπα ΑμεΑ», and a violet line, «Όδευση Τυφλών», and the title block says «Α΄ φάση, υφιστάμενη κατάσταση» (existing state). `data/corinth_marks.csv` has all 168 dots and 25 lines (1.6 km) as drawn, and `data/corinth-marks.geojson` the same with their streets.
+
+- They are shown under "More" on the page (`site/features/ramps-drawn.js`). The card of a street names its guide path by side (`survey_sidewalk_*_guide_path`), where the line runs along at least half of the stretch.
+- The drawing does not say in what state they are, or that it has them all. A corner without a dot is unknown, so the ramps are in no route, list, letter or ranking.
+- Check: a dot is at most 14 m from the middle of a street, as a corner is. On Ethnikis Anexartisias, Ionias and Georgiou Papandreou each line stays on one side for its whole length.
 
 ## Planned widths
 
