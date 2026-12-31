@@ -77,6 +77,7 @@ def test_who_gets_no_answer_finds_the_same_reminder_as_for_a_street(visit, kind,
     places = json.loads((SITE / kind / 'elefsina.json').read_text(encoding='utf8')); x = next(p for p in places['places'] if p['streets'] and p['name'])
     page = visit(390, 844, town='', locale=locale); page.goto(f"{page.site}{kind}#elefsina/{x['at'][0]},{x['at'][1]}"); page.locator('#again').wait_for(); assert page.locator('#again-body').is_hidden()
     first = page.input_value('#body'); page.click('#again summary'); text = page.input_value('#again-body'); law = TEXT['ask-town.again_law']
+    names = page.locator('main :is(button, .mail, #again-mail)').evaluate_all('v => v.filter(e => e.checkVisibility()).map(e => e.innerText.trim())'); assert len(names) == len(set(names)) >= 4, names      # the same names twice before
     assert law['el'] in text and TEXT['ask-town.again_ask']['el'] in text and x['name'] in text and '[ημερομηνία του πρώτου κειμένου]' in text and '{' not in text and f'/{kind}/elefsina/' in text and text.endswith(TEXT[f'{kind}.bye']['el'])
     said = page.inner_text('#again'); assert 'undefined' not in said and page.locator('#again a[href$="/kefalaio-st/arthro-152"]').count() == 1 and (law['en'] in said) == (locale == 'en-GB')
     page.fill('#again-body', 'mine'); page.locator('#again-mail').evaluate("e => { e.addEventListener('click', v => v.preventDefault()); e.click(); }"); q = parse_qs(urlparse(page.get_attribute('#again-mail', 'href')).query)

@@ -110,6 +110,7 @@ def test_somebody_without_an_answer_gets_a_reminder_with_the_days_of_the_law(vis
     """docs/no-answer.md has the source of the days."""
     page = visit(locale=locale); page.context.grant_permissions(['clipboard-read', 'clipboard-write']); ready(page); first = opened(page, 'Νικολάου Πλαστήρα'); asked = []
     assert page.locator('#again-body').is_hidden(); page.on('request', lambda r: asked.append(r.url)); page.click('#ask-again summary')
+    names = page.locator(f'{BOX} :is(button, a.bt)').evaluate_all('v => v.filter(e => e.checkVisibility()).map(e => e.innerText.trim())'); assert len(names) == len(set(names)) >= 4, names      # the same names twice before
     text = page.input_value('#again-body'); assert page.get_attribute('#again-body', 'lang') == 'el' and '«Αίτημα ελέγχου πεζοδρομίων στον δρόμο Νικολάου Πλαστήρα, Άγιος Νικόλαος»' in text and '[ημερομηνία του πρώτου κειμένου]' in text and '50 ημέρες' in text and '10 ακόμη' in text and 'ν. 2690/1999' in text and len(text.split()) < 120
     link = re.search(r'https?://\S+', text)[0]; assert link in first and '{' not in text
     if locale == 'en-GB': said = page.inner_text('#again-english'); assert '50 days' in said and '10 more' in said and '[date of the first letter]' in said and not re.search('[Α-Ωα-ωά-ώ]', said)
