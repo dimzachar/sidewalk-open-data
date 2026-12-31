@@ -92,7 +92,9 @@ export async function show(box, app, { state, tell, judge, steps, who, need, aga
   };
   const press = said => {
     says.innerHTML = `${said ? `${T(said)} ` : ''}${T('who-fits.reach.press')}`; tell(says.innerHTML); rest.innerHTML = buttons(); wire();
-    ask(map, marks, c => { state.at = c; again(); });
+    ask(map, marks, c => { state.at = c; state.place = null; again(); });
+    const field = document.createElement('div'); rest.prepend(field);
+    import('./reach-start.js').then(x => x.field(field, app, () => network(town, roads), (c, o) => { state.at = c.map(v => +v.toFixed(5)); state.place = o; again('[data-reach=again]'); })).catch(e => app.fault(e, 'the field for where 10 minutes start')); // the map can still be pressed
   };
   // the visitor can press the map while the streets of the town are still on their way
   if (!state.at) return void (press(), network(town, roads).catch(() => {}));
@@ -111,7 +113,8 @@ export async function show(box, app, { state, tell, judge, steps, who, need, aga
   const head = start === 'narrow' ? 'who-fits.reach.start_narrow' : start === 'steps' && !steps ? 'who-fits.reach.start_steps' : start === 'unknown' ? 'who-fits.reach.start_unknown' : start === 'hindered' ? 'who-fits.reach.start_hindered' : dark ? 'who-fits.reach.dark' : 'who-fits.reach.share';
   const row = (k, v) => `<div class="k" data-reach="${k}"><i style="border-color:var(--${LOOK[k][0]});border-top-width:${LOOK[k][1]}px"></i><b>${T(LOOK[k][2])}</b><b>${km(v)}</b></div>`;
   says.innerHTML = `<b>${T(head, { n: share('sure') })}</b> ${T('who-fits.reach.from', { street, all: km(m.foot) })}${past >= 50 ? ` ${T('who-fits.reach.with', { n: share('past') })}` : ''}${unsure >= 50 ? ` ${T('who-fits.reach.most', { n: share('maybe') })}` : ''}`; tell(says.innerHTML);
-  rest.innerHTML = `${row('sure', m.sure)}${past ? row('past', past) : ''}${row('maybe', unsure)}${row('foot', m.foot - m.maybe)}`
+  const { place } = state, called = place?.at && (document.documentElement.lang === 'el' ? place.name : place.en || latin(place.name));
+  rest.innerHTML = `${called ? `<p class="s">${T(place.gate ? 'who-fits.reach.gate' : 'who-fits.reach.place', { name: esc(called) })}</p>` : ''}${row('sure', m.sure)}${past ? row('past', past) : ''}${row('maybe', unsure)}${row('foot', m.foot - m.maybe)}`
     + `<div class="un">${T('who-fits.reach.clear')}</div>${buttons()}<button class="share" data-reach="share" aria-expanded="false">${T('who-fits.reach.share_it')}</button><div hidden></div><details class="rest"><summary>${T('who-fits.reach.how')}</summary><div><p class="s">${T('who-fits.reach.method')}</p><p class="s">${T('who-fits.reach.kinds')}</p></div></details>`;
   wire();
   const open = rest.querySelector('[data-reach=share]'), sheet = open.nextElementSibling, known = head === 'who-fits.reach.share' || start === 'narrow';
