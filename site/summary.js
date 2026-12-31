@@ -26,6 +26,9 @@ const Summary=(()=>{
   while(i<d.length-1&&rest>d[i])rest-=d[i++];
   const f=d[i]?rest/d[i]:0;return[0,1].map(k=>xy[i][k]+f*(xy[i+1][k]-xy[i][k]))}
 
+ // The town or village of a point [lon, lat], of a municipality whose towns lie far apart (map.apart in data/towns/<town>.json): the nearest. build_school.py does the same.
+ const nearest=(all,[x,y])=>{const c=Math.cos(y*Math.PI/180),far=v=>Math.hypot((v.at[1]-x)*c,v.at[0]-y);return all.reduce((a,b)=>far(b)<far(a)?b:a)};
+
  // Afterwards the page prints as usual again. Not on "afterprint": some phones send that before they have drawn the paper.
  for(const e of ['pointerdown','keydown'])addEventListener(e,()=>document.documentElement.classList.remove('paper'),true);
- return{figures,town,parts,middle,rows:{len,sides,street,none,narrow,of}}})();
+ return{figures,town,parts,middle,nearest,rows:{len,sides,street,none,narrow,of}}})();
