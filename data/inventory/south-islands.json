@@ -560,7 +560,7 @@
   "municipality_el": "Κάλυμνος",
   "regional_unit": "Kalymnos",
   "population_2021": 17797,
-  "status": "nothing found",
+  "status": "summary only",
   "sources": [
    {
     "title": "Accessibility plan, deliverable 2",
@@ -1168,7 +1168,7 @@
  },
  {
   "municipality": "Hersonissos",
-  "municipality_el": "Χερσονήσου",
+  "municipality_el": "Χερσόνησος",
   "regional_unit": "Heraklion",
   "population_2021": null,
   "status": "picture",
@@ -1199,7 +1199,7 @@
  },
  {
   "municipality": "Xylokastro-Evrostini",
-  "municipality_el": "Ξυλοκάστρου-Ευρωστίνης",
+  "municipality_el": "Ξυλόκαστρο-Ευρωστίνη",
   "regional_unit": "Corinthia",
   "population_2021": null,
   "status": "summary only",
@@ -1242,7 +1242,7 @@
  },
  {
   "municipality": "Ios",
-  "municipality_el": "Ιητών",
+  "municipality_el": "Ίος",
   "regional_unit": "Thira",
   "population_2021": null,
   "status": "nothing found",

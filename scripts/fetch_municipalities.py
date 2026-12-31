@@ -22,7 +22,7 @@ CALLED = {'Maroussi': 'Marousi', 'Egaleo': 'Aigaleo', 'Marathon': 'Marathonas', 
           'Nea Filadelfeia-Nea Chalkidona': 'Nea Philadelfia Chalkidona', 'Lykovrysi-Pefki': 'Likovrisi Pefki', 'Messolonghi': 'Mesolongi', 'Livadeia': 'Livadia', 'Delphi (Amfissa)': 'Delphi', 'Alonissos': 'Alonnisos',
           'Ampelokipoi-Menemeni': 'Ampelokipi Menemeni', 'Pella (Giannitsa)': 'Pella', 'Oraiokastro': 'Oreokastro', 'Alexandreia': 'Alexandria', 'Eordaia (Ptolemaida)': 'Eordaia', 'Lagkadas': 'Lagadas', 'Thasos': 'Thassos',
           'Rethymno': 'Rethymnon', 'Naxos and Small Cyclades': 'Naxos and the Lesser Cyclades', 'West Lesvos': 'Western Lesvos', 'East Samos': 'Eastern Samos', 'Ikaria': 'Icaria', 'Hersonissos': 'Chersonissos',
-          'Xylokastro-Evrostini': 'Xylokastro Evrostina'}
+          'Xylokastro-Evrostini': 'Xylokastro Evrostina', 'Kymi-Aliveri': 'Kymi Aliveri Anna'}
 # villages and second names that people know better than the seat: the place as it is in the source, and what else it is called
 MORE = {('Οία', 'thira-santorini'): None, ('Γαλαξίδι', 'delphi-amfissa'): None, ('Μεγίστη', 'meyisti'): ('Καστελλόριζο', 'Kastellorizo'), ('Πάνω Κουφονήσι', 'naxos-and-small-cyclades'): ('Κουφονήσια', 'Koufonisia'), ('Παξός', 'paxos'): ('Παξοί', 'Paxi')}
 LEFT_OUT = 'Χώρα', 'Χωριό', 'Παραλία', 'Ευαγγελισμός'      # somebody who types these means something else

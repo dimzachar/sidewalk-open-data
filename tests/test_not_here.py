@@ -19,13 +19,11 @@ def test_all_of_greece_is_there_and_every_checked_municipality_is_one_of_them():
     counted_ones = set(town_files.all_municipalities(ROOT / 'data')); assert {n for _, _, n, *_ in GREECE['places']} <= set(GREECE['municipalities']) and set(GREECE['municipalities']) - counted_ones == {'athens', 'heraklion'}
     assert set(MORE['of']) | set(FILE['names']) <= counted_ones      # the Worker counts every one that the search can name
 
-def test_only_a_checked_municipality_has_a_reason_and_no_town_of_the_map_is_missing():
-    unchecked = [TEXT['coverage.unchecked.short'][l] for l in ('en', 'el')]
+def test_every_missing_place_has_the_reason_of_its_municipality_and_no_town_of_the_map_is_missing():
     for en, el, n, *_ in MORE['places']:
         name, why, *town = MORE['of'][n]
         if town: assert el not in TEXT[f'area.{town[0]}'].values() and TEXT[f'area.{town[0]}']['en'] in why[0], el
-        elif n in FILE['reason']: assert why == FILE['why'][FILE['reason'][n]], el
-        else: assert why == unchecked and 'inventory' not in GREECE['municipalities'][n], el
+        else: assert why == FILE['why'][FILE['reason'][n]], el
 
 ASKED = {'Σκιάθος': 'skiathos', 'Λαύριο': 'lavreotiki', 'Αίγινα': 'aegina', 'Βουλιαγμένη': 'vari-voula-vouliagmeni', 'Σούδα': 'chania', 'Μοίρες': 'festos', 'Ιεράπετρα': 'ierapetra', 'Σητεία': 'sitia', 'Μάλια': 'hersonissos',
     'Λεωνίδιο': 'south-kynouria', 'Καλαμπάκα': 'meteora', 'Πάργα': 'parga', 'Παιανία': 'paiania', 'Κορωπί': 'kropia', 'Πάρος': 'paros', 'Ζωγράφου': 'zografou', 'lavrio': 'lavreotiki', 'Aegina': 'aegina', 'Λαυρεωτική': 'lavreotiki', 'δήμος Σκιάθου': 'skiathos'}
@@ -49,17 +47,23 @@ def test_one_beside_a_mapped_town_opens_that_town_and_counts(counting):      # n
     page = counting(town=''); look(page, 'Σούδα'); first = page.locator('#town-list li').first.inner_text(); assert 'Souda is not on the map' in first and 'Open Chania' in first
     page.press('#town', 'Enter'); page.wait_for_function("document.getElementById('town').dataset.town === 'chania'"); assert counted(page) == [{'kind': 'town', 'place': 'chania'}] and not page.problems
 
-def test_one_that_nobody_looked_for_counts_and_the_page_of_missing_towns_says_so(counting):      # noqa: F811
-    if 'skiathos' in FILE['names'] or 'skiathos' not in MORE['of']: pytest.skip('somebody has looked for Skiathos')
-    page = counting(town=''); look(page, 'Skiathos'); page.press('#town', 'Enter'); page.wait_for_url('**/coverage#*')
-    assert counted(page) == [{'kind': 'town', 'place': 'skiathos'}] and page.input_value('main:visible input') == 'Δήμος Σκιάθου'
-    assert page.inner_text('main:visible .none') == TEXT['coverage.none']['en'] and page.locator('main:visible [data-find]:visible').count() == 0
+def test_one_counts_and_the_page_of_missing_towns_opens_at_it(counting):      # noqa: F811
+    if 'skiathos' not in FILE['reason']: pytest.skip('Skiathos is on the map now')
+    reason = FILE['reason']['skiathos']; page = counting(town=''); look(page, 'Skiathos'); assert FILE['why'][reason][0] in page.locator('#town-list li').first.inner_text()
+    page.press('#town', 'Enter'); page.wait_for_url('**/coverage#skiathos')
+    assert counted(page) == [{'kind': 'town', 'place': 'skiathos'}] and page.input_value('main:visible input') == 'Skiathos' and not page.inner_text('main:visible .none')
+    assert page.locator('main:visible section:visible').get_attribute('data-group') == reason and TEXT[f'coverage.{reason}.text']['en'] in page.inner_text('main:visible section:visible')
+    page.fill('main:visible input', 'Δήμος Σκιάθου'); assert page.locator('main:visible [data-find]:visible').count() == 1
+
+def test_a_street_named_after_a_person_is_not_taken_for_a_municipality_with_that_name(visit):
+    page = ready(visit(locale='el-GR', town=''))
+    for typed in ('Σκουφά', 'Καραϊσκάκη', 'Παππά', 'Αριστοτέλη', 'Ρήγα Φεραίου', 'Εμμανουήλ Παππά', 'Φεραίου', 'Παλαμά'): look(page, typed); assert not any(missing(page)), typed
 
 def test_a_visitor_who_leaves_after_typing_it_counts_too(counting):      # noqa: F811
     page = counting(); page.fill('#town', 'Λαύριο'); page.press('#town', 'Tab'); assert counted(page) == [{'kind': 'town', 'place': 'lavreotiki'}]
 
 def test_the_whole_name_of_every_municipality_finds_its_town_or_says_that_it_is_missing(visit):
-    """Δήμος Πατρέων and Δήμος Πάρου found nothing, because only the municipalities that nobody checked had this name."""
+    """Δήμος Πατρέων and Δήμος Πάρου found nothing, because the municipalities of missing() did not have this name."""
     page = ready(visit(1000, 900, locale='el-GR', town='')); look(page, 'Σκιάθος'); names = {m['el']: n for n, m in GREECE['municipalities'].items()}
     first = page.evaluate("""names => names.map(n => { const box = document.getElementById('town'); box.value = n; box.dispatchEvent(new Event('input')); const e = document.querySelector('#town-list li'); return e && [e.dataset.missing || null, e.dataset.town || null]; })""", list(names))
     for (name, n), got in zip(names.items(), first):

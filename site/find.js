@@ -223,11 +223,11 @@ const Find = (() => {
       if (!out.length && q.length > 1 && q.some(([w]) => w === SQUARE)) return around(typed.replace(/square/gi, ''), here, titles); // "Omonia Square": the map has the name alone
       return out.sort((a, b) => b.whole - a.whole || (b.town === here) - (a.town === here) || b.big - a.big || b.size - a.size);
     }
-    /** The other towns and islands of Greece that are not on the map, and the municipalities that nobody checked, as off() gives one, with the words of their names as they sound.
-        town: the one of the same municipality that is on the map. page: what /coverage is opened with, where the municipality has no line of its own there. */
+    /** The other towns and islands of Greece that are not on the map, and the municipalities that count only by their whole name, as off() gives one, with the words of their names as they sound.
+        town: the one of the same municipality that is on the map. page: what /coverage is opened with. */
     const elsewhere = () => (others ||= (reasons.more?.places || []).map(([en, el, id, same]) => {
-      const [name, why, town] = reasons.more.of[id], known = !!absent[id];
-      return { own: [...new Set([en, el, ...(same ? [name[1]] : [])])].map(n => words(n).map(hear)), o: { id, town, page: known ? id : name[1], names: [en, el], why: same ? why : name.map((n, i) => `${n}. ${why[i]}`) } };
+      const [name, why, town] = reasons.more.of[id];
+      return { own: [...new Set([en, el, ...(same ? [name[1]] : [])])].map(n => words(n).map(hear)), o: { id, town, page: id, names: [en, el], why: same ? why : name.map((n, i) => `${n}. ${why[i]}`) } };
     }));
     const off = id => ({ id, names: absent[id], why: reasons.why[reasons.reason[id]] }); // a municipality that is not on the map. names and why are in English and Greek
     /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names, why}, or null when none or several have.
