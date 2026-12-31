@@ -1,5 +1,6 @@
 {
  "on-foot.steps": {"en": "This stretch is <b>steps</b>, according to <a href=\"https://www.openstreetmap.org/way/{way}\">OpenStreetMap</a>.", "el": "Αυτό το τμήμα είναι <b>σκαλοπάτια</b>, σύμφωνα με το <a href=\"https://www.openstreetmap.org/way/{way}\">OpenStreetMap</a>."},
  "on-foot.pedestrian": {"en": "This stretch is a <b>pedestrian street</b>, according to <a href=\"https://www.openstreetmap.org/way/{way}\">OpenStreetMap</a>.", "el": "Αυτό το τμήμα είναι <b>πεζόδρομος</b>, σύμφωνα με το <a href=\"https://www.openstreetmap.org/way/{way}\">OpenStreetMap</a>."},
- "on-foot.town": {"en": "OpenStreetMap records {km} km of streets here as steps. Some may be missing there.", "el": "Το OpenStreetMap καταγράφει {km} χλμ. δρόμων ως σκαλοπάτια. Μπορεί να λείπουν μερικά."}
+ "on-foot.town": {"en": "OpenStreetMap records {km} km of streets here as steps. Some may be missing there.", "el": "Το OpenStreetMap καταγράφει {km} χλμ. δρόμων ως σκαλοπάτια. Μπορεί να λείπουν μερικά."},
+ "on-foot.key": {"en": "Steps (OpenStreetMap)", "el": "Σκαλοπάτια (OpenStreetMap)"}
 }

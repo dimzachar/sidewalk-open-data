@@ -63,13 +63,20 @@ const Draw = (() => {
     },
     /** Whether the stretch has a line of its own for the left (1) or the right (2) sidewalk. */
     has(i, side) { return this._plan.from[3 * i + side + 1] > this._plan.from[3 * i + side]; },
-    /** How each line looks: three for each stretch, as [colour, weight, opacity], or null for a line that is not drawn. */
-    style(looks, thickness) { this._looks = looks; this._thickness = thickness; this.redraw(); },
+    /** How each line looks: three for each stretch, as [colour, weight, opacity], or null for a line that is not drawn.
+        stairs: the stretches that get short lines across them, under their own line, as {on: their numbers, ink, land}, or null. */
+    style(looks, thickness, stairs = null) { this._looks = looks; this._thickness = thickness; this._stairs = stairs; this.redraw(); },
     _under(ctx, { zoom, scale, o }, view) {
       const looks = this._looks, plan = this._plan;
       if (!looks) return;
       const f = this._thickness(zoom); let now = null;
       ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+      if (this._stairs?.on.length) {
+        const { on, ink, land } = this._stairs;
+        ctx.beginPath(); for (const i of on) if (!plan.outside(3 * i, view)) plan.trace(ctx, 3 * i, scale, o.x, o.y);
+        ctx.globalAlpha = 1; ctx.strokeStyle = land; ctx.lineWidth = 9.6 * f; ctx.stroke();
+        ctx.setLineDash([2, 3.5]); ctx.strokeStyle = ink; ctx.lineWidth = 8 * f; ctx.stroke(); ctx.setLineDash([]);
+      }
       const stroke = () => { if (now) ctx.strokeStyle = now[0], ctx.lineWidth = now[1] * f, ctx.globalAlpha = now[2], ctx.stroke(); };
       for (let i = 0; i < looks.length; i++) {
         const k = looks[i];
