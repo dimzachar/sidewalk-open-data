@@ -1,0 +1,145 @@
+{
+ "works": [
+  {
+   "street": "Περ. Σταύρου",
+   "part": false,
+   "done": "2024-02",
+   "url": "https://dimoschalkideon.gr/erga-se-exelixi-sti-chalkida-apo-ton-dimo-chalkideon/",
+   "source": {
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
+   },
+   "ids": [
+    "chk-32131172-0",
+    "chk-32131172-1",
+    "chk-32131172-2",
+    "chk-32131172-3",
+    "chk-32131172-4",
+    "chk-32131172-5",
+    "chk-32131172-6",
+    "chk-32131172-7",
+    "chk-32131172-8",
+    "chk-32131172-9",
+    "chk-32131172-10"
+   ]
+  },
+  {
+   "street": "Αντωνίου",
+   "from": "Μιχαήλ Κακαρά",
+   "to": "Μητροπόλεως",
+   "part": false,
+   "done": "2024-04",
+   "url": "https://dimoschalkideon.gr/asfaltostronetai-i-odos-antonioy/",
+   "source": {
+    "en": "Municipality of Chalkida",
+    "el": "Δήμος Χαλκιδέων"
+   },
+   "ids": [
+    "chk-32131158-0",
+    "chk-32131158-1",
+    "chk-32131158-2",
+    "chk-32131158-3",
+    "chk-32131158-4"
+   ]
+  },
+  {
+   "street": "28ης Οκτωβρίου",
+   "part": false,
+   "done": "2025-07",
+   "url": "https://tvstar.gr/2025/07/16/dimos-chalkideon-se-pliri-exelixi-i-anaplasi-tis-leoforou-el-venizelou-foto/",
+   "source": {
+    "en": "announcement of the Municipality of Chalkida on tvstar.gr",
+    "el": "ανακοίνωση του Δήμου Χαλκιδέων στο tvstar.gr"
+   },
+   "ids": [
+    "chk-216904155-10",
+    "chk-216904155-11",
+    "chk-216904155-12",
+    "chk-216904155-13",
+    "chk-263435944-0",
+    "chk-263435944-1",
+    "chk-972695610-0"
+   ]
+  },
+  {
+   "street": "Αρεθούσης",
+   "part": false,
+   "done": "2025-07",
+   "url": "https://tvstar.gr/2025/07/16/dimos-chalkideon-se-pliri-exelixi-i-anaplasi-tis-leoforou-el-venizelou-foto/",
+   "source": {
+    "en": "announcement of the Municipality of Chalkida on tvstar.gr",
+    "el": "ανακοίνωση του Δήμου Χαλκιδέων στο tvstar.gr"
+   },
+   "ids": [
+    "chk-85984825-0",
+    "chk-85984825-1",
+    "chk-85984825-2",
+    "chk-85984825-3",
+    "chk-85984825-4",
+    "chk-85984825-5",
+    "chk-85984825-6",
+    "chk-85984825-7",
+    "chk-85984825-8",
+    "chk-85984825-9",
+    "chk-85984825-10",
+    "chk-85984825-11"
+   ]
+  },
+  {
+   "street": "Ελευθερίου Βενιζέλου",
+   "part": false,
+   "done": "2026-05",
+   "url": "https://www.agrafanews.gr/2026/05/agrafa-news_0581934035.html",
+   "source": {
+    "en": "announcement of the Region of Central Greece on agrafanews.gr",
+    "el": "ανακοίνωση της Περιφέρειας Στερεάς Ελλάδας στο agrafanews.gr"
+   },
+   "ids": [
+    "chk-32130850-0",
+    "chk-32130850-1",
+    "chk-32130850-2",
+    "chk-55892819-10",
+    "chk-55892831-0",
+    "chk-55892831-1",
+    "chk-55892831-2",
+    "chk-55892831-3",
+    "chk-55892831-4",
+    "chk-55892831-5",
+    "chk-55892831-6",
+    "chk-663776390-0",
+    "chk-663776390-1",
+    "chk-663776390-2",
+    "chk-663776390-3",
+    "chk-663776393-0",
+    "chk-663776393-1",
+    "chk-663776393-2",
+    "chk-733069050-0",
+    "chk-733069050-1",
+    "chk-733069050-2",
+    "chk-744270750-0",
+    "chk-744270750-1",
+    "chk-744270750-2",
+    "chk-744270750-3",
+    "chk-744270750-4",
+    "chk-744270750-5",
+    "chk-744270750-6",
+    "chk-744270750-7",
+    "chk-744270750-8",
+    "chk-744270750-9",
+    "chk-744270750-10",
+    "chk-744270751-0",
+    "chk-1579648526-0",
+    "chk-1579648540-0",
+    "chk-1579648540-1",
+    "chk-1579648540-2",
+    "chk-1579648540-3",
+    "chk-1579648540-4",
+    "chk-1579648540-5",
+    "chk-1579648540-6",
+    "chk-1579648540-7",
+    "chk-1579648540-8",
+    "chk-1579648541-0"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "works": [
+  {
+   "street": "Φαίδρου",
+   "part": true,
+   "done": "2024-03",
+   "url": "https://www.cityofathens.gr/deltio-typoy/dimos-athinaion-i-athina-ginetai-prosva/",
+   "source": {
+    "en": "Municipality of Athens",
+    "el": "Δήμος Αθηναίων"
+   },
+   "ids": [
+    "ath-11386.0",
+    "ath-11386.1",
+    "ath-11386.2"
+   ]
+  }
+ ]
+}

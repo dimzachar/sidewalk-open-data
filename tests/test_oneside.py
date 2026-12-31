@@ -2,8 +2,9 @@
 from collections import defaultdict
 import re
 import pytest
+import town_files
 from conftest import choose, details, street_of
-from test_ends import TOWNS, divided, load, side
+from test_ends import REBUILT, ROOT, TOWNS, divided, load, side
 from test_map import ready
 
 def single(town, district=None):
@@ -12,9 +13,9 @@ def single(town, district=None):
     for f in load(TOWNS[town].get('file', 'segments') + '.geojson')['features']:
         p = f['properties']
         if p['settlement'] == town and not (district and p['district'] != district) and p.get('street_name') and not (p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps')): lines[p['street_name']].append(f['geometry']['coordinates'])
-    for f in load(TOWNS[town].get('file', 'segments') + '.geojson')['features']:
+    for f in town_files.inside(ROOT / 'data', load(TOWNS[town].get('file', 'segments') + '.geojson')['features']):      # the page leaves out the next municipality
         p = f['properties']; at = {s: side(p, s) for s in ('left', 'right')}
-        if p['settlement'] != town or district and p['district'] != district or set(at.values()) != {'none', 'some'}: continue
+        if p['id'] in REBUILT or p['settlement'] != town or district and p['district'] != district or set(at.values()) != {'none', 'some'}: continue
         if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): continue
         line = f['geometry']['coordinates']
         if divided(line, next(s for s in at if at[s] == 'none'), [x for x in lines[p.get('street_name')] if x is not line]): continue      # the middle of a divided road

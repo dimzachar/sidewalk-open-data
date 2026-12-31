@@ -6,6 +6,7 @@ from shapely.geometry import LineString, Point
 from conftest import choose, views
 from picture_town import ROOT, Town
 from test_map import colours, ready
+from test_ask_town import opened as letter
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_city_plan as plans, build_corinth as build, map_layer as ml
 
@@ -27,7 +28,7 @@ def test_every_width_of_today_stands_on_its_section_of_the_drawing():
         assert (p['survey_date'], p['best_evidence'], p['confidence']) == (('2024', 'survey', 'medium') if known(p) else ('2024' if p['survey_sidewalk_left_guide_path'] or p['survey_sidewalk_right_guide_path'] else None, 'unknown', None)), p['id']
         if not known(p): assert walks == [None, None] and p[ROAD] is None, p['id']; continue
         ends, parts, widths = SECTIONS[p['survey_section']]; line = LineString([ml.to_metres(*c) for c in f['geometry']['coordinates']])
-        assert line.distance(Point(ends.mean(0))) < build.FAR + 1, p['id']
+        here = Point(ends.mean(0)); assert here.hausdorff_distance(line) < build.FAR + 1 or line.distance(here) < 15, p['id']
         assert p[ROAD] in [None, *(w for k, w in zip(parts, widths) if k == 'R')] and any(w is not None for w in (p[ROAD], *walks))
         # the first end of the section lies on the side whose sidewalk has its first figure
         (ax, ay), (bx, by) = line.coords[0], line.coords[-1]; ux, uy = ends[1] - ends[0]; first, last = walks if (bx - ax) * uy - (by - ay) * ux < 0 else walks[::-1]
@@ -60,11 +61,16 @@ def test_the_figures_of_a_section_are_told_apart():
 
 def survey(parts, widths, *streets, at=30, n=1):
     lines = [LineString(s) for s in streets]; half = sum(widths) / 2
-    return {k: tuple(v[c] for c in (ROAD, LEFT[0], RIGHT[0])) for k, v in build.survey([(n, np.array([[at, -half], [at, half]]), parts, widths)], lines).items()}
+    return {k: tuple(v[c] for c in (ROAD, LEFT[0], RIGHT[0])) for k, v in build.survey([(n, np.array([[at, -half], [at, half]]), parts, widths)], lines).items() if v}
 
 def test_left_and_right_follow_the_direction_of_the_street():
     assert survey('SRS', [2.0, 7.0, 1.5], [(0, 0), (60, 0)]) == {0: (7.0, 1.5, 2.0)}       # the section starts in the south, which is on the right of a street to the east
     assert survey('SRS', [2.0, 7.0, 1.5], [(60, 0), (0, 0)]) == {0: (7.0, 2.0, 1.5)}
+
+def test_a_width_does_not_go_round_a_corner():
+    assert set(survey('SRS', [2.0, 7.0, 1.5], [(0, 0), (60, 0)], [(60, 0), (60, 30)])) == {0}
+    assert set(survey('SRS', [2.0, 7.0, 1.5], [(0, 0), (60, 0)], [(90, 20), (60, 0)])) == {0, 1}      # a bend of 34 degrees
+    where = {p['id']: p['survey_section'] for p in ROWS}; assert where['cor-366812263-0'] == 57 and where['cor-65066708-10'] is None and where['cor-661039173-0'] is None
 
 def test_two_roads_have_only_their_outer_sidewalks():
     assert survey('SRIRS', [2.0, 7.0, 1.0, 6.0, 3.0], [(0, -5), (60, -5)], [(0, 4), (60, 4)]) == {0: (7.0, None, 2.0), 1: (6.0, 3.0, None)}
@@ -73,7 +79,8 @@ def test_two_roads_have_only_their_outer_sidewalks():
 def test_a_section_ends_at_the_junctions_and_after_100_metres():
     side = [(60, 0), (60, 50)]
     assert set(survey('R', [7.0], [(0, 0), (60, 0)], [(60, 0), (120, 0)], side)) == {0}
-    assert set(survey('R', [7.0], *([(x, 0), (x + 60, 0)] for x in range(0, 300, 60)))) == {0, 1, 2}
+    assert set(survey('R', [7.0], *([(x, 0), (x + 60, 0)] for x in range(0, 300, 60)))) == {0, 1}
+    assert set(survey('R', [7.0], [(0, 0), (240, 0)])) == {0}      # the long stretch that the section stands on
     assert not survey('?????', [4.8, 2.2, 5.3, 1.7, 6.0], [(0, 0), (60, 0)]) and not survey('R', [7.0], [(30, -20), (30, 20)])      # a street along the section
 
 # --- the page
@@ -83,3 +90,8 @@ def test_a_visitor_opens_the_town(visit):
     assert {'walk', 'road', 'plan'} <= views(page) and colours(page) > 2 and 'cross-section' in page.inner_text('#about-corinth') and not page.problems
 
 def test_the_town_is_all_greek_on_a_phone(visit): TOWN.check_greek(visit, {'DENCO'})
+
+def test_what_was_rebuilt_since_the_drawing_is_said_in_the_letters(visit):
+    since = TOWN.file['text']['since.corinth']; streets = {p['street_name'] for p in ROWS if known(p)}; assert 'read.corinth_rebuilt' in TOWN.file['about']['read'] and {'Αποστόλου Παύλου', 'Αδειμάντου', 'Σίσυφου'} <= streets
+    page = ready(visit(town='corinth', locale='en-GB'), False); letter(page, 'Αποστόλου Παύλου')
+    assert since['el'] in page.input_value('#ask-body') and since['en'] in page.locator('#ask-english').text_content() and not page.problems

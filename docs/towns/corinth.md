@@ -9,7 +9,7 @@ Drawing Α-2, "geometric characteristics of the main road network", phase A (exi
 - `python scripts/build_corinth.py read <drawing.pdf> data` writes that file from the drawing.
 - `python scripts/build_corinth.py <cache_dir> data` joins it to the streets and writes the dataset.
 
-**The main streets only**: the road for 23 km, and at least one sidewalk for 16 km.
+**The main streets only**: the road for 22 km, and at least one sidewalk for 15 km.
 
 - `survey_road_width_m`, `survey_sidewalk_*_min_m`, `survey_sidewalk_*_max_m`: metres as written on the drawing. There is one figure for a sidewalk, so both of its columns hold the same.
 - `survey_section`: the number of the cross-section in `data/corinth_sections.csv`.
@@ -20,7 +20,7 @@ Drawing Α-2, "geometric characteristics of the main road network", phase A (exi
 
 - The PDF holds lines and no text. Each figure is an outline of digits, always the same ones, and a leader joins it to the dimension that it belongs to. Where a leader is missing or drawn to the wrong dimension, the section was read by eye (`BY_EYE`): five of them. Two roads and one junction were left out for that reason.
 - The title says 1:3,000, but the sheet is drawn at 1:2,500 in the Greek grid. It is laid on today's OpenStreetMap streets by a shift alone, and the middle of half of the sections is then within 1.5 m of its street.
-- A section goes to the street between the junctions around it, up to 100 m away. The width in between can differ.
+- A section goes to the street between the junctions around it, up to 100 m away. The width in between can differ. A stretch that ends farther away keeps no width, unless the section stands on it. A bend of 60° or more ends it too, also where no third street meets: such a corner leads into another street, as from Patron into Notara.
 - Where only the road has a figure, the sidewalks are unknown: the drawing does not say whether there are any.
 - Beside an island only the outer sidewalk of each road is known. A strip of 1.6 to 1.8 m beside a sidewalk is left out: the legend names cycle paths.
 - 248 of the 251 sections are used. One lies on a highway and is not clear. One has no street of OpenStreetMap that it crosses, and one lies nearer to no stretch than its neighbours do.
@@ -32,7 +32,18 @@ Every street of the town is on the map, so the measured ones join: 92% of the le
 ### Checks
 
 - **Length against figure**: the dimensions are drawn to scale, so a figure can be checked against its line. 485 of 641 agree within 0.3 m. Most of the others are roads whose line runs from block to block.
-- **By eye**, 31 December 2026: 12 sections chosen at random, with different sidewalks on the two sides, were compared with the drawing. All figures and sides were right.
+- **By eye**, 31 December 2026: 12 sections chosen at random, with different sidewalks on the two sides, were compared with the drawing. All figures and sides were right. The same day 64 more were looked at, among them the 32 whose dimensions differ most from their figures: all right again.
+
+### Rebuilt since
+
+The drawing is of May 2024. "Reconstruction of sidewalks of the city of Corinth" (study 146/2022, contract 68971/2023 with ΑΙΡΚΑΜ ΑΤΕ) is newer in part:
+
+- The [contract of December 2023](https://sfedona.gr/98180/) names Sina, Kosti Palama, Notara, Aratou, Adeimantou, Koliatsou and Sisyfou.
+- [February 2025](https://korinthostv.gr/%CE%BD%CE%B9%CE%BA%CE%BF%CF%83-%CF%83%CF%84%CE%B1%CF%85%CF%81%CE%B5%CE%BB%CE%B7%CF%83-%CE%B1%CF%85%CF%84%CE%AC-%CE%BA%CE%AC%CE%BD%CE%B1%CE%BC%CE%B5-%CF%83%CE%B5-%CF%8C%CE%BB%CE%BF-%CF%84%CE%BF%CE%BD/): Sisyfou almost finished, part of Adeimantou done.
+- [September 2026](https://www.loutrakiblog.gr/2026/09/13/korinthia-2/): Apostolou Pavlou has new sidewalks. [November 2026](https://korinthia24.gr/korinthiaka/article/19915/korinthos-se-exelixi-i-oliki-anaplasi-tis-odoy-adeimantoy-me-nea): works in Adeimantou.
+- The council extended the contract to 30 June 2026 with [decision 134/2026](https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-134-2026-%CF%80%CE%B1%CF%81%CE%AC%CF%84%CE%B1%CF%83%CE%B7-%CF%83%CF%85%CE%BC%CE%B2%CE%B1%CF%84%CE%B9/). It names no street.
+
+No source gives the new widths, so none was changed. `since.corinth` in `data/towns/corinth.json` says so in the letters, and the introduction and the notes on the map say it too.
 
 ### Ramps and guide paths
 

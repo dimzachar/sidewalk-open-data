@@ -104,6 +104,8 @@ const Find = (() => {
         made.push({ name, also: other, at: on, plain: w, sound: w.map(hear), cut: cuts(other || name) });
       });
       for (const way in lists) await each(made, (s, i) => { for (const w of new Set(s[way])) lists[way].get(w)?.push(i) ?? lists[way].set(w, [i]); });
+      // By their first letter, so that a typed word is compared only with those that begin like it. In "sound" that is the first letter as it is heard, so Ιπείρου still finds Ηπείρου
+      for (const way in lists) { const first = new Map(); for (const entry of lists[way]) first.get(entry[0][0])?.push(entry) ?? first.set(entry[0][0], [entry]); lists[way] = first; }
       having = lists; index = made; // both at once, because a search may be asked for during a pause
     }
     /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results.
@@ -131,7 +133,7 @@ const Find = (() => {
       }
       // Only a street with a word that starts as a typed one can fit. There are far fewer different words than streets, so those are looked through first
       const some = new Set();
-      for (const [way, q] of ways) for (const [w, all] of having[way]) if (q.some(t => w.startsWith(t))) for (const i of all) some.add(i);
+      for (const [way, q] of ways) for (const t of new Set(q)) for (const [w, all] of having[way].get(t[0]) || []) if (w.startsWith(t)) for (const i of all) some.add(i);
       for (const i of Uint32Array.from(some).sort()) {
         const s = index[i], fits = [];
         for (const [way, typedWords, skipped = 0] of ways) {

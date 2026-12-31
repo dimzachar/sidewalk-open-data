@@ -11,6 +11,7 @@ from test_map import ready
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
 load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+REBUILT = town_files.rebuilt(ROOT / 'data')      # after the recording, so no list of problems counts them (test_rebuilt.py)
 
 def side(p, s):
     """'none', 'some' or None for unknown. The study of 2021 is newer than the survey."""
@@ -24,6 +25,7 @@ def streets(town, district=None):
     """The named streets as [(both sides, length, line)], without pedestrian streets and steps."""
     t = TOWNS[town]; names = load(t['names'] + '.json') if 'names' in t else {}; out = defaultdict(list)
     for f in town_files.inside(ROOT / 'data', load(t.get('file', 'segments') + '.geojson')['features']):
+        if f['properties']['id'] in REBUILT: continue
         p = f['properties']; name = p.get('street_name') or names.get(p['id'])
         if p['settlement'] != town or district and p['district'] != district or not name: continue
         if p.get('survey_pedestrian_street') or p.get('survey_steps') or p.get('road_class') in ('pedestrian', 'steps'): continue

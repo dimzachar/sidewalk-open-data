@@ -1,6 +1,7 @@
 """The report of a town for a council meeting: at most four A4 pages that say what the site says, and nothing where the town has no data."""
-import io, json, re
+import base64, io, json, math, re
 from pathlib import Path
+import numpy as np
 import pymupdf
 import pytest
 from PIL import Image
@@ -141,3 +142,21 @@ def test_the_two_sides_of_a_street_beside_a_school_are_said_once_where_they_are_
     page = visit(town='elefsina', locale='en-GB'); report(page); rows = [flat(x) for x in section(page, 'schools').locator('tbody tr').all_text_contents()]
     assert 'Both sides: under 1.5 m' in rows[1] and 'side: under' not in rows[1].replace('Both sides: under', '')
     assert 'North side: no sidewalk · South side: under 1.5 m' in rows[0] and not page.problems      # they differ
+
+# --- towns that lie far apart
+
+APART = {n: t['apart'] for n, t in TOWNS.items() if 'apart' in t}
+
+def test_every_town_with_a_frame_has_streets_in_it():
+    for town, places in APART.items():
+        lines = [f['geometry']['coordinates'] for f in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']]
+        near = [min(range(len(places)), key=lambda i: math.hypot((places[i]['at'][1] - x) * math.cos(math.radians(y)), places[i]['at'][0] - y)) for (x, y), *_ in lines]
+        assert set(near) == set(range(len(places))) and all(p['en'] and p['el'] for p in places), town
+
+@pytest.mark.parametrize('town, frames', [('paionia', 3), ('elefsina', 2), ('rafina', 0)])
+def test_towns_far_apart_have_a_frame_each_on_the_map(visit, town, frames):
+    """A frame is a black line from the top of the picture to its bottom. Streets are never one."""
+    page = visit(town=town); report(page)
+    im = Image.open(io.BytesIO(base64.b64decode(page.locator('#paper figure img').get_attribute('src').split(',')[1]))).convert('L'); dark = np.array(im) < 140
+    inner = np.flatnonzero(dark[:, 24:-24].all(0)); assert (len(np.split(inner, np.flatnonzero(np.diff(inner) > 1) + 1)) + 1 if len(inner) else 0) == frames
+    assert not page.problems

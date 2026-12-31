@@ -26,7 +26,8 @@ OTHER = {'left': 'right', 'right': 'left'}
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 
 def width(s, side):
-    """The width that counts for one side of a stretch, or None when it is unknown."""
+    """The width that counts for one side of a stretch, or None when it is unknown. A street rebuilt after the recording (data/rebuilt/) is unknown today."""
+    if s.get('rebuilt_by'): return None
     found = [w for w in s['widths'] if (w['part'], w['side'], w['state']) == ('sidewalk', side, 'existing') and w['kind'] in KINDS]
     return min(found, key=lambda w: KINDS.index(w['kind']), default=None)
 

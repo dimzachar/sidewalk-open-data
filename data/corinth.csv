@@ -4,10 +4,10 @@ cor-27419850-0,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,41.
 cor-27419850-1,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,41.0,,east,west,2024,,7.0,2.0,2.0,1.4,1.4,217,,,,,,,2026-05-17,survey,medium
 cor-27419850-5,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,42.5,,east,west,2024,,8.0,2.0,2.0,3.0,3.0,226,,,,15.9,unknown,8,2026-05-17,survey,medium
 cor-27419850-6,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,42.5,,east,west,2024,,8.0,2.0,2.0,3.0,3.0,226,,,,15.9,unknown,8,2026-05-17,survey,medium
-cor-27419850-7,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,42.5,,east,west,2024,,8.0,2.0,2.0,3.0,3.0,226,,,,16.0,unknown,8,2026-05-17,survey,medium
+cor-27419850-7,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,42.5,,east,west,,,,,,,,,,,,16.0,unknown,8,2026-05-17,unknown,
 cor-27419850-8,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,51.6,,east,west,2024,,8.3,3.0,3.0,3.5,3.5,248,,,,15.3,unknown,10,2026-05-17,survey,medium
 cor-27419850-9,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,51.6,,east,west,2024,,8.3,3.0,3.0,3.5,3.5,248,,,,14.7,unknown,5,2026-05-17,survey,medium
-cor-27419850-10,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,51.6,,east,west,2024,,8.3,3.0,3.0,3.5,3.5,248,,,,,,,2026-05-17,survey,medium
+cor-27419850-10,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,51.6,,east,west,,,,,,,,,,,,,,,2026-05-17,unknown,
 cor-27419850-12,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,56.5,,north-east,south-west,2024,,7.0,,,2.0,2.0,251,,,,,,,2026-05-17,survey,medium
 cor-27419850-13,corinth,27419850,Κορινθος - Εξαμιλια,tertiary,56.5,,north-east,south-west,2024,,7.0,,,2.0,2.0,251,,,,,,,2026-05-17,survey,medium
 cor-31528740-0,corinth,31528740,Κορίνθου - Νεμέας,secondary,24.4,forward,north-west,south-east,2024,,2.6,,,,,159,,,,,,,2025-06-17,survey,medium
@@ -98,8 +98,8 @@ cor-65066708-5,corinth,65066708,Νοταρά,residential,56.4,forward,north-east
 cor-65066708-6,corinth,65066708,Νοταρά,residential,45.4,forward,north-east,south-west,,,,,,,,,,,,8.2,unknown,9,2026-05-17,unknown,
 cor-65066708-7,corinth,65066708,Νοταρά,residential,32.1,forward,north-east,south-west,,,,,,,,,,,,8.8,unknown,6,2026-05-17,unknown,
 cor-65066708-8,corinth,65066708,Νοταρά,residential,32.1,forward,north-east,south-west,,,,,,,,,,,,9.3,unknown,5,2026-05-17,unknown,
-cor-65066708-9,corinth,65066708,Νοταρά,residential,36.2,forward,north-east,south-west,2024,,8.0,2.45,2.45,2.2,2.2,57,,,,12.1,unknown,6,2026-05-17,survey,medium
-cor-65066708-10,corinth,65066708,Νοταρά,residential,36.2,forward,north-east,south-west,2024,,8.0,2.45,2.45,2.2,2.2,57,,,,,,,2026-05-17,survey,medium
+cor-65066708-9,corinth,65066708,Νοταρά,residential,36.2,forward,north-east,south-west,,,,,,,,,,,,12.1,unknown,6,2026-05-17,unknown,
+cor-65066708-10,corinth,65066708,Νοταρά,residential,36.2,forward,north-east,south-west,,,,,,,,,,,,,,,2026-05-17,unknown,
 cor-65066714-2,corinth,65066714,Πειρήνης,residential,46.7,forward,south-east,north-west,,,,,,,,,,,,11.6,unknown,9,2025-08-16,unknown,
 cor-65066714-3,corinth,65066714,Πειρήνης,residential,46.7,forward,south-east,north-west,,,,,,,,,,,,11.9,unknown,9,2025-08-16,unknown,
 cor-65066714-4,corinth,65066714,Πειρήνης,residential,48.9,forward,south-east,north-west,,,,,,,,,,,,10.6,unknown,8,2025-08-16,unknown,
@@ -270,7 +270,7 @@ cor-65155528-16,corinth,65155528,Αχιλλέως,residential,50.8,,north,south,
 cor-65155528-17,corinth,65155528,Αχιλλέως,residential,50.8,,north,south,2024,,5.0,,,,,168,,,,,,,2026-05-03,survey,medium
 cor-65155528-18,corinth,65155528,Αχιλλέως,residential,50.8,,north,south,2024,,4.5,,,,,166,,,,,,,2026-05-03,survey,medium
 cor-65155528-19,corinth,65155528,Αχιλλέως,residential,50.8,,north,south,2024,,4.5,,,,,166,,,,,,,2026-05-03,survey,medium
-cor-65155528-20,corinth,65155528,Αχιλλέως,residential,50.8,,north,south,2024,,4.5,,,,,166,,,,,,,2026-05-03,survey,medium
+cor-65155528-20,corinth,65155528,Αχιλλέως,residential,50.8,,north,south,,,,,,,,,,,,,,,2026-05-03,unknown,
 cor-65155528-21,corinth,65155528,Αχιλλέως,residential,50.8,,north,south,,,,,,,,,,,,,,,2026-05-03,unknown,
 cor-65155529-0,corinth,65155529,Ζήνωνος,residential,53.2,,east,west,,,,,,,,,,,,10.0,unknown,11,2019-03-09,unknown,
 cor-65155529-1,corinth,65155529,Ζήνωνος,residential,51.7,,east,west,,,,,,,,,,,,10.0,unknown,10,2019-03-09,unknown,
@@ -550,14 +550,14 @@ cor-65165429-2,corinth,65165429,Κοραή,residential,39.1,,east,west,,,,,,,,,,
 cor-65165429-3,corinth,65165429,Κοραή,residential,33.4,,east,west,,,,,,,,,,,,9.0,unknown,5,2024-04-09,unknown,
 cor-65165430-0,corinth,65165430,,residential,39.0,forward,north-east,south-west,,,,,,,,,,,,4.6,unknown,7,2015-09-26,unknown,
 cor-65165430-1,corinth,65165430,,residential,41.3,forward,north-east,south-west,,,,,,,,,,,,4.4,unknown,8,2015-09-26,unknown,
-cor-65165432-3,corinth,65165432,,tertiary,55.4,,north-west,south-east,2024,,7.5,,,,,20,,,,,,,2023-11-26,survey,medium
+cor-65165432-3,corinth,65165432,,tertiary,55.4,,north-west,south-east,,,,,,,,,,,,,,,2023-11-26,unknown,
 cor-65165432-4,corinth,65165432,,tertiary,55.4,,north-west,south-east,2024,,7.5,,,,,20,,,,,,,2023-11-26,survey,medium
 cor-65165432-5,corinth,65165432,,tertiary,55.4,,north-west,south-east,2024,,7.5,,,,,20,,,,,,,2023-11-26,survey,medium
 cor-65165432-6,corinth,65165432,,tertiary,55.4,,north-west,south-east,2024,,7.5,,,,,20,,,,,,,2023-11-26,survey,medium
-cor-65165432-7,corinth,65165432,,tertiary,55.4,,north-west,south-east,2024,,7.7,,,,,8,,,,,,,2023-11-26,survey,medium
+cor-65165432-7,corinth,65165432,,tertiary,55.4,,north-west,south-east,,,,,,,,,,,,,,,2023-11-26,unknown,
 cor-65165432-8,corinth,65165432,,tertiary,55.4,,north-west,south-east,2024,,7.7,,,,,8,,,,,,,2023-11-26,survey,medium
 cor-65165432-9,corinth,65165432,,tertiary,55.4,,north-west,south-east,2024,,7.7,,,,,8,,,,,,,2023-11-26,survey,medium
-cor-65165432-10,corinth,65165432,,tertiary,55.4,,north-west,south-east,2024,,7.7,,,,,8,,,,,,,2023-11-26,survey,medium
+cor-65165432-10,corinth,65165432,,tertiary,55.4,,north-west,south-east,,,,,,,,,,,,,,,2023-11-26,unknown,
 cor-65165432-11,corinth,65165432,,tertiary,50.3,,north-west,south-east,2024,,8.1,,,,,1,,,,,,,2023-11-26,survey,medium
 cor-65165432-12,corinth,65165432,,tertiary,50.3,,north,south,2024,,8.1,,,,,1,,,,,,,2023-11-26,survey,medium
 cor-65165433-0,corinth,65165433,Κυρήνης,residential,52.2,,east,west,,,,,,,,,,,,9.9,unknown,10,2024-04-09,unknown,
@@ -796,7 +796,7 @@ cor-67122778-9,corinth,67122778,Αγίας Άννης,residential,49.6,,east,wes
 cor-67122778-10,corinth,67122778,Αγίας Άννης,residential,49.6,,east,west,2024,,6.3,,,,,222,,,,12.0,unknown,9,2026-05-27,survey,medium
 cor-67122778-11,corinth,67122778,Αγίας Άννης,residential,47.9,,east,west,2024,,7.5,,,,,240,,,,13.0,unknown,7,2026-05-27,survey,medium
 cor-67122778-12,corinth,67122778,Αγίας Άννης,residential,47.9,,east,west,2024,,7.5,,,,,240,,,,13.0,unknown,5,2026-05-27,survey,medium
-cor-67122778-13,corinth,67122778,Αγίας Άννης,residential,47.9,,east,west,2024,,7.5,,,,,240,,,,,,,2026-05-27,survey,medium
+cor-67122778-13,corinth,67122778,Αγίας Άννης,residential,47.9,,east,west,,,,,,,,,,,,,,,2026-05-27,unknown,
 cor-67122778-14,corinth,67122778,Αγίας Άννης,residential,47.9,,east,west,,,,,,,,,,,,,,,2026-05-27,unknown,
 cor-67122778-15,corinth,67122778,Αγίας Άννης,residential,36.4,,east,west,,,,,,,,,,,,,,,2026-05-27,unknown,
 cor-67122783-0,corinth,67122783,,residential,22.4,,east,west,,,,,,,,,,,,,,,2010-07-10,unknown,
@@ -956,12 +956,12 @@ cor-223027114-0,corinth,223027114,Παλαιά Εθνική Οδός,secondary,5
 cor-223027114-3,corinth,223027114,Παλαιά Εθνική Οδός,secondary,40.5,,east,west,2024,,9.0,2.0,2.0,2.1,2.1,221,,,,16.0,unknown,7,2026-05-17,survey,medium
 cor-223027114-7,corinth,223027114,Παλαιά Εθνική Οδός,secondary,45.2,,east,west,2024,,12.0,1.9,1.9,2.0,2.0,245,,,,15.9,unknown,8,2026-05-17,survey,medium
 cor-223027114-8,corinth,223027114,Παλαιά Εθνική Οδός,secondary,45.2,,east,west,2024,,12.0,1.9,1.9,2.0,2.0,245,,,,,,,2026-05-17,survey,medium
-cor-223027114-9,corinth,223027114,Παλαιά Εθνική Οδός,secondary,45.2,,east,west,2024,,12.0,1.9,1.9,2.0,2.0,245,,,,16.0,unknown,8,2026-05-17,survey,medium
+cor-223027114-9,corinth,223027114,Παλαιά Εθνική Οδός,secondary,45.2,,east,west,,,,,,,,,,,,16.0,unknown,8,2026-05-17,unknown,
 cor-223027114-10,corinth,223027114,Παλαιά Εθνική Οδός,secondary,34.8,,east,west,2024,,8.0,1.5,1.5,1.2,1.2,249,,,,16.0,unknown,5,2026-05-17,survey,medium
 cor-223027114-11,corinth,223027114,Παλαιά Εθνική Οδός,secondary,34.8,,east,west,2024,,8.0,1.5,1.5,1.2,1.2,249,,,,16.0,unknown,4,2026-05-17,survey,medium
 cor-223027114-12,corinth,223027114,Παλαιά Εθνική Οδός,secondary,48.2,,east,west,2024,,8.0,1.7,1.7,1.4,1.4,250,,,,16.0,unknown,10,2026-05-17,survey,medium
 cor-223027114-13,corinth,223027114,Παλαιά Εθνική Οδός,secondary,48.2,,east,west,2024,,8.0,1.7,1.7,1.4,1.4,250,,,,,,,2026-05-17,survey,medium
-cor-223027114-14,corinth,223027114,Παλαιά Εθνική Οδός,secondary,48.2,,east,west,2024,,8.0,1.7,1.7,1.4,1.4,250,,,,,,,2026-05-17,survey,medium
+cor-223027114-14,corinth,223027114,Παλαιά Εθνική Οδός,secondary,48.2,,east,west,,,,,,,,,,,,,,,2026-05-17,unknown,
 cor-255490473-0,corinth,255490473,,pedestrian,40.2,,north,south,,,,,,,,,,,,,,,2015-08-27,unknown,
 cor-255490473-1,corinth,255490473,,pedestrian,40.2,,north,south,,,,,,,,,,,,,,,2015-08-27,unknown,
 cor-258938259-0,corinth,258938259,Αθηνών,primary,47.4,,north-east,south-west,2024,,7.0,1.2,1.2,1.6,1.6,85,,,,,,,2025-08-16,survey,medium
@@ -1268,7 +1268,7 @@ cor-306378702-2,corinth,306378702,Στεφάνου,residential,46.3,forward,nort
 cor-306378702-3,corinth,306378702,Στεφάνου,residential,46.3,forward,north-west,south-east,2024,,8.5,1.8,1.8,1.5,1.5,9,,,,11.8,unknown,9,2025-04-05,survey,medium
 cor-307431556-0,corinth,307431556,,residential,34.0,,west,east,,,,,,,,,,,,8.0,unknown,5,2021-01-06,unknown,
 cor-307431556-1,corinth,307431556,,residential,34.0,,west,east,,,,,,,,,,,,7.9,unknown,4,2021-01-06,unknown,
-cor-341365905-0,corinth,341365905,Αθηνών - Κορίνθου,primary,55.8,forward,north,south,2024,,7.5,0.5,0.5,,,90,,,,,,,2026-05-27,survey,medium
+cor-341365905-0,corinth,341365905,Αθηνών - Κορίνθου,primary,55.8,forward,north,south,,,,,,,,,,,,,,,2026-05-27,unknown,
 cor-341365905-1,corinth,341365905,Αθηνών - Κορίνθου,primary,55.8,forward,north-east,south-west,2024,,7.5,0.5,0.5,,,90,,,,,,,2026-05-27,survey,medium
 cor-341365905-2,corinth,341365905,Αθηνών - Κορίνθου,primary,55.8,forward,north-east,south-west,2024,,7.5,0.5,0.5,,,90,,,,,,,2026-05-27,survey,medium
 cor-341365905-3,corinth,341365905,Αθηνών - Κορίνθου,primary,55.8,forward,north-east,south-west,2024,,7.5,0.5,0.5,,,90,,,,,,,2026-05-27,survey,medium
@@ -1862,11 +1862,11 @@ cor-367086631-5,corinth,367086631,Στεφάνου,residential,45.0,forward,nort
 cor-367086631-6,corinth,367086631,Στεφάνου,residential,44.0,forward,north-west,south-east,2024,,8.5,1.35,1.35,1.5,1.5,27,,,,11.6,unknown,8,2025-10-11,survey,medium
 cor-367086631-7,corinth,367086631,Στεφάνου,residential,44.0,forward,north-west,south-east,2024,,8.5,1.35,1.35,1.5,1.5,27,,,,11.4,unknown,8,2025-10-11,survey,medium
 cor-367086631-8,corinth,367086631,Στεφάνου,residential,4.2,forward,north-west,south-east,,,,,,,,,,,,,,,2025-10-11,unknown,
-cor-367086632-0,corinth,367086632,,primary,8.7,,west,east,2024,,5.5,,,3.35,3.35,99,,,,,,,2025-10-11,survey,medium
-cor-367086632-1,corinth,367086632,,primary,7.5,,south-west,north-east,2024,,7.6,1.6,1.6,1.7,1.7,79,,,,,,,2025-10-11,survey,medium
+cor-367086632-0,corinth,367086632,,primary,8.7,,west,east,,,,,,,,,,,,,,,2025-10-11,unknown,
+cor-367086632-1,corinth,367086632,,primary,7.5,,south-west,north-east,,,,,,,,,,,,,,,2025-10-11,unknown,
 cor-367086632-3,corinth,367086632,,primary,7.6,,east,west,,,,,,,,,,,,,,,2025-10-11,unknown,
 cor-367086632-4,corinth,367086632,,primary,12.9,,north-east,south-west,,,,,,,,,,,,,,,2025-10-11,unknown,
-cor-367086632-5,corinth,367086632,,primary,5.8,,north-west,south-east,2024,,5.5,3.35,3.35,,,99,,,,,,,2025-10-11,survey,medium
+cor-367086632-5,corinth,367086632,,primary,5.8,,north-west,south-east,,,,,,,,,,,,,,,2025-10-11,unknown,
 cor-367115189-0,corinth,367115189,Τιτάνων,residential,27.3,,west,east,,,,,,,,,,,,,,,2019-03-09,unknown,
 cor-367115189-1,corinth,367115189,Τιτάνων,residential,33.1,,west,east,,,,,,,,,,,,6.0,unknown,6,2019-03-09,unknown,
 cor-367115189-2,corinth,367115189,Τιτάνων,residential,33.1,,west,east,,,,,,,,,,,,5.4,unknown,6,2019-03-09,unknown,
@@ -1906,7 +1906,7 @@ cor-367597507-4,corinth,367597507,Πατρών,primary,4.6,,north,south,,,,,,,,,
 cor-367597508-0,corinth,367597508,Πέλοπος,residential,32.4,,west,east,,,,,,,,,,,,9.8,unknown,4,2020-07-19,unknown,
 cor-367597508-1,corinth,367597508,Πέλοπος,residential,32.4,,west,east,,,,,,,,,,,,10.5,unknown,6,2020-07-19,unknown,
 cor-367597509-0,corinth,367597509,,residential,15.4,forward,west,east,,,,,,,,,,,,,,,2024-12-02,unknown,
-cor-367597510-0,corinth,367597510,,residential,13.6,forward,north-east,south-west,2024,,9.8,2.5,2.5,2.45,2.45,150,,,,,,,2024-12-02,survey,medium
+cor-367597510-0,corinth,367597510,,residential,13.6,forward,north-east,south-west,,,,,,,,,,,,,,,2024-12-02,unknown,
 cor-367599233-0,corinth,367599233,,pedestrian,15.8,,south,north,,,,,,,,,,,,,,,2015-08-26,unknown,
 cor-367599233-1,corinth,367599233,,pedestrian,18.2,,south,north,,,,,,,,,,,,,,,2015-08-26,unknown,
 cor-367599234-0,corinth,367599234,,pedestrian,17.7,,north,south,,,,,,,,,,,,,,,2015-08-26,unknown,
@@ -2138,7 +2138,7 @@ cor-464337340-1,corinth,464337340,Σ. Πυλαρινού,pedestrian,36.6,,north-
 cor-464337340-2,corinth,464337340,Σ. Πυλαρινού,pedestrian,36.6,,north-east,south-west,,,,,,,,,,,,11.4,pedestrian,5,2025-04-12,unknown,
 cor-464337341-0,corinth,464337341,Ερμού,pedestrian,47.5,,north-west,south-east,,,,,,,,,,,,11.7,pedestrian,8,2025-04-12,unknown,
 cor-464337341-1,corinth,464337341,Ερμού,pedestrian,47.5,,north-west,south-east,,,,,,,,,,,,11.8,pedestrian,9,2025-04-12,unknown,
-cor-484435495-1,corinth,484435495,,secondary,7.0,,south-west,north-east,2024,,7.5,,,3.1,3.1,146,,,,,,,2026-05-17,survey,medium
+cor-484435495-1,corinth,484435495,,secondary,7.0,,south-west,north-east,,,,,,,,,,,,,,,2026-05-17,unknown,
 cor-484435495-2,corinth,484435495,,secondary,3.2,,south,north,,,,,,,,,,,,,,,2026-05-17,unknown,
 cor-493398876-0,corinth,493398876,Κρήνης,pedestrian,34.8,,east,west,,,,,,,,,,,,,,,2024-04-09,unknown,
 cor-493398876-1,corinth,493398876,Κρήνης,pedestrian,34.8,,east,west,,,,,,,,,,,,,,,2024-04-09,unknown,
@@ -2165,7 +2165,7 @@ cor-661039158-0,corinth,661039158,,unclassified,45.7,,south-west,north-east,,,,,
 cor-661039161-0,corinth,661039161,,unclassified,43.3,,south-west,north-east,,,,,,,,,,,,,,,2026-02-16,unknown,
 cor-661039162-0,corinth,661039162,Ποσειδωνίας,tertiary,47.6,,north,south,2024,,10.0,,,,,3,,,,,,,2024-08-08,survey,medium
 cor-661039162-1,corinth,661039162,Ποσειδωνίας,tertiary,47.6,,north,south,2024,,10.0,,,,,3,,,,,,,2024-08-08,survey,medium
-cor-661039162-2,corinth,661039162,Ποσειδωνίας,tertiary,47.6,,north,south,2024,,10.0,,,,,3,,,,,,,2024-08-08,survey,medium
+cor-661039162-2,corinth,661039162,Ποσειδωνίας,tertiary,47.6,,north,south,,,,,,,,,,,,,,,2024-08-08,unknown,
 cor-661039162-6,corinth,661039162,Ποσειδωνίας,tertiary,59.3,,north,south,,,,,,,,,,,,,,,2024-08-08,unknown,
 cor-661039162-7,corinth,661039162,Ποσειδωνίας,tertiary,59.3,,north,south,,,,,,,,,,,,,,,2024-08-08,unknown,
 cor-661039164-0,corinth,661039164,Αδειμάντου,tertiary,54.7,forward,north-east,south-west,2024,,7.2,2.5,2.5,2.0,2.0,110,,,,11.7,unknown,11,2024-05-27,survey,medium
@@ -2189,9 +2189,9 @@ cor-661039172-0,corinth,661039172,Νοταρά,tertiary,54.6,forward,north-east,
 cor-661039172-1,corinth,661039172,Νοταρά,tertiary,54.6,forward,north-east,south-west,,,,,,,,,,,,11.9,unknown,11,2024-05-27,unknown,
 cor-661039172-2,corinth,661039172,Νοταρά,tertiary,58.0,forward,north-east,south-west,,,,,,,,,,,,12.1,unknown,11,2024-05-27,unknown,
 cor-661039172-3,corinth,661039172,Νοταρά,tertiary,58.0,forward,north-east,south-west,,,,,,,,,,,,12.5,unknown,11,2024-05-27,unknown,
-cor-661039173-0,corinth,661039173,Νοταρά,tertiary,53.2,forward,north-east,south-west,2024,,9.3,1.4,1.4,1.4,1.4,52,,,,,,,2024-06-15,survey,medium
-cor-661039173-1,corinth,661039173,Νοταρά,tertiary,53.2,forward,north-east,south-west,2024,,9.3,1.4,1.4,1.4,1.4,52,,,,,,,2024-06-15,survey,medium
-cor-661039173-2,corinth,661039173,Νοταρά,tertiary,53.2,forward,north-east,south-west,2024,,9.3,1.4,1.4,1.4,1.4,52,,,,,,,2024-06-15,survey,medium
+cor-661039173-0,corinth,661039173,Νοταρά,tertiary,53.2,forward,north-east,south-west,,,,,,,,,,,,,,,2024-06-15,unknown,
+cor-661039173-1,corinth,661039173,Νοταρά,tertiary,53.2,forward,north-east,south-west,,,,,,,,,,,,,,,2024-06-15,unknown,
+cor-661039173-2,corinth,661039173,Νοταρά,tertiary,53.2,forward,north-east,south-west,,,,,,,,,,,,,,,2024-06-15,unknown,
 cor-661039174-0,corinth,661039174,Περιάνδρου,residential,46.8,forward,north-west,south-east,,,,,,,,,,,,10.6,unknown,8,2024-06-15,unknown,
 cor-661039174-1,corinth,661039174,Περιάνδρου,residential,46.8,forward,north-west,south-east,,,,,,,,,,,,10.3,unknown,9,2024-06-15,unknown,
 cor-661039176-0,corinth,661039176,Αγίου Γεωργίου,tertiary,32.5,,south,north,2024,,8.0,,,,,192,,,,10.0,unknown,6,2024-08-07,survey,medium
@@ -2371,7 +2371,7 @@ cor-842809085-1,corinth,842809085,Αθηνών,primary,52.3,,north-east,south-we
 cor-842809085-2,corinth,842809085,Αθηνών,primary,33.3,,north-east,south-west,,,,,,,,,,,,,,,2025-10-01,unknown,
 cor-842809085-3,corinth,842809085,Αθηνών,primary,41.6,,north-east,south-west,2024,,8.7,2.8,2.8,2.8,2.8,28,,,,,,,2025-10-01,survey,medium
 cor-842809085-4,corinth,842809085,Αθηνών,primary,41.6,,north-east,south-west,2024,,8.7,2.8,2.8,2.8,2.8,28,,,,,,,2025-10-01,survey,medium
-cor-842809085-5,corinth,842809085,Αθηνών,primary,41.6,,north-east,south-west,2024,,8.7,2.8,2.8,2.8,2.8,28,,,,,,,2025-10-01,survey,medium
+cor-842809085-5,corinth,842809085,Αθηνών,primary,41.6,,north-east,south-west,,,,,,,,,,,,,,,2025-10-01,unknown,
 cor-842809085-6,corinth,842809085,Αθηνών,primary,43.9,,north-east,south-west,2024,,9.6,1.5,1.5,3.0,3.0,39,,,,,,,2025-10-01,survey,medium
 cor-842809085-7,corinth,842809085,Αθηνών,primary,31.5,,north-east,south-west,2024,,9.6,1.5,1.5,2.0,2.0,48,,,,,,,2025-10-01,survey,medium
 cor-842809085-8,corinth,842809085,Αθηνών,primary,31.5,,north-east,south-west,2024,,9.6,1.5,1.5,2.0,2.0,48,,,,,,,2025-10-01,survey,medium
@@ -2440,7 +2440,7 @@ cor-989243049-3,corinth,989243049,Πατρών,primary,22.7,,north,south,,,,,,,,
 cor-989243049-4,corinth,989243049,Πατρών,primary,25.2,,north,south,,,,,,,,,,,,,,,2026-01-22,unknown,
 cor-989243050-0,corinth,989243050,Πατρών,primary,3.9,,north,south,2024,,10.0,5.5,5.5,1.8,1.8,130,,,,,,,2025-06-18,survey,medium
 cor-989243051-0,corinth,989243051,Πατρών,primary,32.1,,north,south,2024,,10.0,5.5,5.5,1.8,1.8,130,,,,16.9,unknown,6,2026-01-22,survey,medium
-cor-989243062-14,corinth,989243062,Κορίνθου - Πατρών,primary,58.3,,north,south,2024,,13.8,,,,,173,,,,,,,2025-06-18,survey,medium
+cor-989243062-14,corinth,989243062,Κορίνθου - Πατρών,primary,58.3,,north,south,,,,,,,,,,,,,,,2025-06-18,unknown,
 cor-989243062-15,corinth,989243062,Κορίνθου - Πατρών,primary,58.3,,north,south,2024,,13.8,,,,,173,,,,,,,2025-06-18,survey,medium
 cor-1013866698-0,corinth,1013866698,Μεγάλου Αλεξάνδρου,residential,33.4,forward,south-east,north-west,,,,,,,,,,,,19.3,unknown,6,2021-12-20,unknown,
 cor-1013866698-1,corinth,1013866698,Μεγάλου Αλεξάνδρου,residential,33.4,forward,south-east,north-west,,,,,,,,,,,,18.7,unknown,6,2021-12-20,unknown,
@@ -2571,7 +2571,7 @@ cor-1522688625-0,corinth,1522688625,,unclassified,27.6,,north,south,,,,,,,,,,,,,
 cor-1522688625-1,corinth,1522688625,,unclassified,30.3,,north,south,,,,,,,,,,,,,,,2026-05-27,unknown,
 cor-1522688630-0,corinth,1522688630,Αθηνών - Κορίνθου,primary,12.9,forward,south,north,,,,,,,,,,,,,,,2026-05-27,unknown,
 cor-1522688631-0,corinth,1522688631,Αθηνών - Κορίνθου,primary,14.3,forward,north-east,south-west,,,,,,,,,,,,,,,2026-05-27,unknown,
-cor-1522688637-0,corinth,1522688637,Αθηνών - Κορίνθου,primary,17.2,forward,north-east,south-west,2024,,7.5,0.5,0.5,,,90,,,,,,,2026-05-27,survey,medium
+cor-1522688637-0,corinth,1522688637,Αθηνών - Κορίνθου,primary,17.2,forward,north-east,south-west,,,,,,,,,,,,,,,2026-05-27,unknown,
 cor-1522693058-0,corinth,1522693058,Ήρωνος,pedestrian,55.0,,south,north,,,,,,,,,,,,6.0,pedestrian,10,2026-05-27,unknown,
 cor-1522693837-0,corinth,1522693837,Σίσυφου,residential,29.2,forward,south-east,north-west,,,,,,,,,,,,10.9,unknown,4,2026-05-27,unknown,
 cor-1522693837-1,corinth,1522693837,Σίσυφου,residential,31.4,forward,south-east,north-west,2024,,7.35,1.8,1.8,2.0,2.0,19,,,,11.1,unknown,5,2026-05-27,survey,medium
