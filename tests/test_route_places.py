@@ -105,3 +105,10 @@ def test_the_hospital_deep_in_its_grounds_says_so_at_either_end_and_a_place_besi
     page.click('#wk-round'); page.wait_for_function("document.getElementById('wk-out').hidden || document.getElementById('wk-sum').textContent"); page.click('#wk-there'); page.locator('#wk-out').wait_for()
     assert far in page.inner_text('#wk-note'); sent = link(page); follow(page, sent); taken(page, 'to', 'Γενικό Νοσοκομείο Νοσημάτων Θώρακος "Η Σωτηρία"'); page.wait_for_function('t => document.getElementById("wk-note").textContent.includes(t)', arg=far)
     type_in(page, 'to', 'Πατησίων'); taken(page, 'to', 'Πατησίων'); page.locator('#wk-out').wait_for(); assert TEXT['route.off']['el'].split('{m}')[0] not in page.inner_text('#wk-note') and not page.problems
+
+@pytest.mark.parametrize('town, few', [('chania', True), ('thessaloniki', False)])
+def test_only_places_of_this_town_are_counted_as_not_listed(visit, town, few):
+    """Greece has 361 of them, and a route stays inside one town."""
+    data = json.loads((ROOT / '_site/named-places.json').read_text(encoding='utf8')); own = sum('Γυμνάσιο' in r[0] and data['places'][r[2]][0] == town for r in data['named'])
+    page = panel(visit, town); type_in(page, 'to', 'Γυμνάσιο'); listed = len(offered(page, 'to')); rest = page.locator('#wk-ask-to p').last.inner_text(); assert few == (own <= 8)
+    n = int(re.search(r'\d+', rest)[0]) if rest else 0; assert listed + n >= own and n < 60 and (not few or not rest) and not page.problems

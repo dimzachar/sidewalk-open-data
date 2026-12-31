@@ -170,12 +170,12 @@ const Find = (() => {
       }
       return { out, ways, kind };
     }
-    /** The schools and health services that fit, the likeliest first. kind says that a place is meant and not a street. */
+    /** The schools and health services that fit, the likeliest first. kind says that a place is meant and not a street, and own how many of all that fit are in the town here. */
     function near(typed, here, titles) {
       const { out, ways, kind } = fitting(typed, spots, titles);
       const named = new Map(out.map(o => [o, ways.every(t => o.names.flat().some(([p, s]) => p === t.w || t.sounds.includes(s)))]));
       out.sort((a, b) => (b.town === here) - (a.town === here) || named.get(b) - named.get(a) || !!a.outside - !!b.outside || b.size - a.size || BY_NUMBER.compare(a.place, b.place));
-      return { places: out.slice(0, PLACES), more: Math.max(0, out.length - PLACES), kind };
+      return { places: out.slice(0, PLACES), more: Math.max(0, out.length - PLACES), own: out.filter(o => o.town === here).length, kind };
     }
     /** The same for a list that a page has already, in the order of the list: the schools of one town, each {names, kind, next}. It needs no load(). */
     const among = (typed, list, titles) => fitting(typed, list, titles, true).out;
