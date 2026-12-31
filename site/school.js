@@ -5,12 +5,14 @@
    - /el/school/<town>/<lat>-<lon> is the same page in Greek only, for search engines, with its text already in it (own_pages() in scripts/build_school.py). The address stays while that school is shown.
    - The page sends nothing and stores nothing.
    - The letter is in Greek, because the municipality reads it. The English page has a translation.
+   - Under it, folded, is a reminder for somebody who got no answer (reminder.js).
    - Where no street is known to be without a good side there is neither a picture nor a letter.
    tests/test_school.py, tests/test_hospital.py and tests/test_stop.py work the figures out again from the data. */
 import { beside as near_, called as called_, esc, named, placeChoices, townChoices, words as said, written } from './place-names.js';
 import { chosen } from './choice.js';
 import { fieldOf, typed } from './place-field.js';
 import { figure } from './number.js';
+import { buttons, inside, reminder } from './reminder.js';
 const told = document.getElementById('known'), { page: own, whole: list, near, towns, text } = told.dataset.from ? await arrived(told.dataset.from, () => fetch(told.dataset.from).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })) : JSON.parse(told.textContent);
 const STATES = ['none', 'narrow', 'fine', 'unknown', 'foot'], COLOUR = { none: 'w0', narrow: 'w1', fine: 'w3', unknown: 'unknown', foot: 'ped' };
 const WORDS = 428, TRIES = [[8, 0], [8, 0.5], [8, 1], [8, 2], [6, 2], [6, 3], [5, 3], [4, 3], [6, 4], [5, 4], [4, 4], [3, 4], [6, 5], [5, 5], [4, 5], [3, 5], [2, 4], [2, 5]], ROWS = 5, MOST = 3, SAME = 60; // about how many words the letter may have, how many streets it names and how short it is about them (compose), the first that fits, streets on the picture, how many streets or kinds of obstacle are named for one more fact, and metres: a school further than this from where the link points is another one
@@ -221,6 +223,9 @@ function pick(l, town, t, s) {
   return `<section class="pick">${s ? `<h2>${W('other')}</h2>` : ''}<p role="status">${failed ? W(failed) : ''}</p><label for="town">${W('town')}</label><select id="town">${townChoices(W, l, towns, town)}</select>
     <label for="place">${W('school')}</label><select id="place"${t ? '' : ' disabled'}>${placeChoices(W, l, t?.places || [])}</select></section>`;
 }
+/** The texts of ask-town that this page has too, by their whole name, for reminder.js. HTML in T, plain in the letter. */
+const T = key => text[key.slice(9)][lang()];
+const again = (l, town, s, subject) => { const W = words(l); return reminder((key, v) => W(key.slice(9), v), { subject, map: W('letter_map', { url: link(town, s) }), bye: W('bye') }); };
 async function result(box, l, town, t, s, current) {
   const W = words(l), [bad, none, fine, unknown] = s.metres, w = number(l, t.limit), url = link(town, s), sources = `<details class="fold"><summary><h2>${W('sources')}</h2></summary><div><ul>${s.sources.map(i => `<li><a href="${esc(t.sources[i].url)}">${esc(source(l, t, i))}</a></li>`).join('')}</ul><p class="s">${esc([t.drawn && W('drawn'), t.note?.[l], !s.same && t.since?.[l], t.credit[l], W('osm')].filter(Boolean).join(' '))}</p></div></details>`;
   const whose = esc([place(l, t, s), side(l, t, s)].filter(Boolean).join('. '));
@@ -228,9 +233,10 @@ async function result(box, l, town, t, s, current) {
   if (!s.streets.length) { box.innerHTML = `<p>${whose}</p><p>${W('nothing', { near })}</p>${rest}<div class="folds">${s.sources.length ? sources : ''}</div>`; return; }
   const say = [W('say', { w }), missing(W, s.metres)].filter(Boolean).join(' '), { subject, body } = letter('el', town, t, s), to = t.letter, where = to.email ? 'to' : to.page ? 'page' : 'no_address';
   const lead = text[where][l].replace(/\{(\w+)\}/g, (_, k) => ({ email: `<b>${esc(to.email)}</b>`, url: esc(to.page), day: to.seen && (l === 'el' ? to.seen.split('-').reverse().join('/') : new Date(to.seen).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })) })[k]);
+  const english = l === 'en' && letter('en', town, t, s), second = again('el', town, s, subject);
   box.innerHTML = `<p>${whose}${s.stop ? `. ${esc(here(l, t, s))}` : ''}</p><p class="big">${W('m', { n: bad })}</p><p>${say}</p>${rest}<div class="pic"></div><div class="act"><button class="first send" hidden>${W('send')}</button><a class="save" hidden>${W('save')}</a><button class="link">${W('copy_link')}</button></div><p class="s said" role="status"></p>
     <h2>${W('letter')}</h2><p>${W('letter_intro')}</p><p class="address">${lead}</p><textarea id="body" lang="el" rows="14" aria-label="${W('body_label')}">${esc(body)}</textarea>
-    <div class="act"><button class="first copy">${W('copy')}</button>${where === 'page' ? '' : `<a class="mail" href="mailto:">${W('mail')}</a>`}</div><p class="s copied" role="status"></p>${l === 'en' ? `<details class="fold"><summary><h2>${W('in_english')}</h2></summary><div><p class="s english">${esc(letter('en', town, t, s).body)}</p></div></details>` : ''}<p class="s">${W('private')}</p>
+    <div class="act"><button class="first copy">${W('copy')}</button>${where === 'page' ? '' : `<a class="mail" href="mailto:">${W('mail')}</a>`}</div><p class="s copied" role="status"></p>${english ? `<details class="fold"><summary><h2>${W('in_english')}</h2></summary><div><p class="s english">${esc(english.body)}</p></div></details>` : ''}<details class="fold" id="again"><summary><h2>${W('again')}</h2></summary><div>${inside(T, { row: 'act', mail: where !== 'page', body: esc(second.body), english: english && esc(again('en', town, s, english.subject).body) })}</div></details><p class="s">${W('private')}</p>
     <div class="folds"><details class="fold streets"><summary><h2>${W('streets')}</h2></summary><div><ul class="rows">${s.streets.map(([name, m, , i, at]) => `<li><a href="/${l === 'el' ? 'el' : ''}#${esc(at)}">${esc(name ? written(l, name) : W('street'))}</a><br>${W('row', { n: m, widths: esc(t.widths[i][l]) })}</li>`).join('')}</ul></div></details>${sources}</div>`;
   const $ = q => box.querySelector(q), field = $('#body');
   const copy = async (what, line, by) => { try { await navigator.clipboard.writeText(what); line.textContent = W('copied'); } catch { by(line); } };
@@ -238,6 +244,7 @@ async function result(box, l, town, t, s, current) {
   $('.copy').onclick = () => copy(field.value, $('.copied'), line => { field.focus(); field.select(); line.textContent = W('by_hand'); });
   // what the visitor changed goes along
   if ($('.mail')) $('.mail').onclick = e => { e.currentTarget.href = `mailto:${to.email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(field.value.replace(/\n/g, '\r\n'))}`; };
+  buttons(box, 'again', T, { to: to.email, subject: second.subject });
   try {
     await Promise.all([600, 800].map(v => document.fonts.load(Picture.drawing.font(v, 40), 'Αα Aa').catch(() => 0)));
     const blob = await new Promise(done => draw(l, t, s).toBlob(done, 'image/png'));
