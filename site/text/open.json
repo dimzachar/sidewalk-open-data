@@ -186,6 +186,7 @@
  "open.only_map.own_check": {"en": "the city’s own check of some of its sidewalks, from the draft of its accessibility plan", "el": "ο έλεγχος μέρους των πεζοδρομίων από τον ίδιο τον δήμο, από το προσωρινό Σχέδιο Αστικής Προσβασιμότητας"},
  "open.only_map.proposed_works": {"en": "the sidewalk works that the accessibility plan proposes, which are not today’s state", "el": "τα έργα σε πεζοδρόμια που προτείνει το Σχέδιο Αστικής Προσβασιμότητας, που δεν είναι η σημερινή κατάσταση"},
  "open.value.finding.very_low_quality": {"en": "Very low quality. The plan does not explain what it rates.", "el": "Πολύ χαμηλή ποιότητα. Το σχέδιο δεν εξηγεί τι βαθμολογεί."},
+ "open.value.finding.poor_quality": {"en": "Poor quality, the lowest of three steps. The plan does not explain what it rates.", "el": "Κακή ποιότητα, η κατώτερη από τρεις βαθμίδες. Το σχέδιο δεν εξηγεί τι βαθμολογεί."},
  "open.value.finding.low_quality": {"en": "Low quality. The plan does not explain what it rates.", "el": "Χαμηλή ποιότητα. Το σχέδιο δεν εξηγεί τι βαθμολογεί."},
  "open.value.finding.medium_quality": {"en": "Medium quality. The plan does not explain what it rates.", "el": "Μέτρια ποιότητα. Το σχέδιο δεν εξηγεί τι βαθμολογεί."},
  "open.value.finding.good_quality": {"en": "Good quality. The plan does not explain what it rates.", "el": "Καλή ποιότητα. Το σχέδιο δεν εξηγεί τι βαθμολογεί."},

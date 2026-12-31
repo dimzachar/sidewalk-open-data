@@ -160,7 +160,7 @@ const MARKS =
 	"in_the_way lists what hinders a wheelchair or a person walking. No width left there is recorded. In Orestiada it is only street_furniture, where the survey says that it gets in the way. " +
 	'extent "side": at one point or more of that side of the block, and nobody recorded where. "none" means that every kind was looked for and none was marked. ' +
 	'extent "place" or "length": places has [kind, metre] or [kind, from, to], in metres along the line of the stretch from its first point, which line_starts gives where the line itself is not shown. ' +
-	"guide_path is the special tiles for blind people along the whole side, a part of it, or none; the word present (Orestiada) means that they are there, and the source does not say along how much. ramps (Orestiada) is what the survey says of the ramps of a whole sidewalk: none, not_to_standard, present (standard not stated) or to_standard, without where they are. Every stretch along that sidewalk repeats the words of Orestiada, so count metres, not stretches as sidewalks. condition is the source's own rating, in its own words, so do not compare towns or add them up. Words that end in by_damage_and_obstacles rate damaged slabs and obstacles together, and the plan does not say which it found. Words that start with paving_ rate the paving alone. Words that end in _quality are from Chaidari's plan, which does not explain what it rates. few_or_no_obstacles does not mean that the way is clear. Sides called narrower and wider are the two sidewalks of a street whose source does not say which is on which side. A date of null means that the source gives none. " +
+	"guide_path is the special tiles for blind people along the whole side, a part of it, or none; the word present (Orestiada) means that they are there, and the source does not say along how much. ramps (Orestiada) is what the survey says of the ramps of a whole sidewalk: none, not_to_standard, present (standard not stated) or to_standard, without where they are. Every stretch along that sidewalk repeats the words of Orestiada, so count metres, not stretches as sidewalks. condition is the source's own rating, in its own words, so do not compare towns or add them up. Words that end in by_damage_and_obstacles rate damaged slabs and obstacles together, and the plan does not say which it found. Words that start with paving_ rate the paving alone. Words that end in _quality are from the plans of Chaidari and Pyli, which do not explain what they rate. few_or_no_obstacles does not mean that the way is clear. Sides called narrower and wider are the two sidewalks of a street whose source does not say which is on which side. A date of null means that the source gives none. " +
 	"parked_on_sidewalk is how many vehicles stood illegally on the sidewalk of a whole side of a block when the source counted them, not how many stand there now. Every stretch along that side repeats the count with the same count_id: never add it up twice. counted_here has the sum for the stretches shown, each count once.";
 
 /** The vehicles on the sidewalks of these stretches, each count once. */
@@ -240,6 +240,7 @@ const POOR = new Set([
 	"paving_poor",
 	"very_low_quality",
 	"low_quality",
+	"poor_quality",
 ]);
 const ON_A_SIDE = {
 	"something in the way": ({ in_the_way }: Marks) => in_the_way?.some((word) => !NOTHING.has(word)) ?? false,
@@ -634,7 +635,7 @@ function buildServer(): McpServer {
 					.enum(["something in the way", "guide path", "poor condition", "vehicles on the sidewalk"])
 					.optional()
 					.describe(
-						'Only stretches where a source marks this on at least one side. "poor condition" is what a source rates low in its own words, such as poor (Athens, Orestiada), worn (Irakleio in Attica) or low_quality (Chaidari). Vehicles were counted in Chania only, in 2019. Few towns have marks: see list_towns',
+						'Only stretches where a source marks this on at least one side. "poor condition" is what a source rates low in its own words, such as poor (Athens, Orestiada), worn (Irakleio in Attica) low_quality (Chaidari) or poor_quality (Pyli). Vehicles were counted in Chania only, in 2019. Few towns have marks: see list_towns',
 					),
 				language: places_language,
 				...paging,

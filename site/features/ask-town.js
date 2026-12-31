@@ -278,7 +278,7 @@ function rampLines(l, found, town, cut) {
   return [t('ask-town.ramps', { year }), ...listed([['ask-town.ramps_none', none, all], ['ask-town.ramps_one', one, all], ['ask-town.ramps_poor', poor, built]]), ''];
 }
 const STEPS = ['c', 'ramps', 'path', 'obstacles', 'quality'], alike = (a, b) => STEPS.every(k => a[k] === b[k]) && ![a, b].some(x => x.trees || x.parked || x.beside.length); // the source says the same of two sides
-const WORST_OF = ['both_not_good', 'both_very_low', 'very_low', 'paving_poor']; // the lowest step of each plan (../fit.js)
+const WORST_OF = ['both_not_good', 'both_very_low', 'very_low', 'paving_poor', 'poor_quality']; // the lowest step of each plan (../fit.js)
 /** What a source with "state" says about the sidewalks beside their widths: the parts where one is not good, vehicles stood illegally, proper ramps or a guide path are missing, or obstacles stand, the worst first. Of two parts with a low quality, the lower one comes first. same: it says one thing of both sides from end to end, so no part has to be named. */
 function noted(p, rows, app) {
   if (!TOWNS[p.settlement].state) return null;

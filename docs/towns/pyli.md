@@ -22,6 +22,18 @@ The PDF holds lines, not a picture: the outline of every city block, and on it o
 - **Compared by eye**, 31 December 2026: all stretches were looked at beside the drawing.
 - **The study's own shares** (page 38): 27% none, 14% over 2.0 m, and "about 20%" for each of the three classes between. The lines of the drawing have 27, 14, 20, 20 and 19% by length, and what was read here has the same within 2 points.
 
+## The condition of the sidewalks
+
+`python scripts/read_quality.py <cache_dir> data pyli` reads figure 3.18 of the report (PDF page 42), "sidewalk quality". `survey_sidewalk_left_quality` and `survey_sidewalk_right_quality` are `poor_quality` (6.4 km of street sides, «Κακή» in the legend), `medium` (12.3 km, «Μέτρια») or `high` (0.9 km, «Καλή»).
+
+- **What it rates**: page 39 of the report calls 52% poor, 44% medium and 4% good. It counts places without a sidewalk as poor, and says that irregular stone was laid in much of the part rated medium. It explains no step and does not say whether obstacles count.
+- A side without a sidewalk, or with an unknown width, has no word here, so the shares above are not the study's.
+- **How it is read**: the picture has 663 by 469 pixels, 2.46 m each. The study's drawing of the widths shows the same sidewalks as lines, so the picture is laid on that drawing, and the colour is read every 2.4 m along its lines (`quality()` in `scripts/build_pyli.py`).
+- **Checked on a map with known answers**: the report has the map of widths as a picture of the same size too (figure 3.17). Read in the same way, 517 of the 520 sides that got a class have the one of the drawing. In figure 3.18, all 165 sides without a sidewalk that could be read are poor, as the report says, and the readings together, with those sides, have the study's shares within 2 points.
+- **Compared by eye**, 31 December 2026: every stretch beside the picture. One side with two colours mixed was taken out (`WRONG`).
+
+The report's other maps (road surface, slope, parking rules, parking places) say nothing of the sidewalks. The two reports record ramps and obstacles for no street, and crossings only as 12 places.
+
 ## Terms
 
-The site and the study state no reuse terms. Only the width classes and one sentence of the study are used, with credit to the Municipality of Pyli and to Nikolaos Koutroumpis, who made the study. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
+The site and the study state no reuse terms. Only the width classes, the rating of the condition and one sentence of the study are used, with credit to the Municipality of Pyli and to Nikolaos Koutroumpis, who made the study. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.

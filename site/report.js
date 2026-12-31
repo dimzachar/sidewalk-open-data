@@ -194,7 +194,7 @@ const Report = (() => {
   /** On how many of the sidewalk sides that the city checked for the draft of its own plan (Athens) less than 1.50 m is free of obstacles, in the whole city or the open district: "city_check" in the town's file, which tests/test_city_check.py counts again. */
   const checked = ({ T, area, part }) => { const [all, n] = TOWNS[area].city_check?.[part || 'all'] || []; return n ? `<li class="check"><b>${T('council.check', { n, all })}</b><br><span class="s">${T('council.check_basis')}</span></li>` : ''; };
 
-  /** On how much of the sidewalks a plan's own map finds obstacles (Rafina, Kos, Florina), or the condition in one of its lowest steps (six towns, scripts/read_quality.py). The map of Kos is used only for where too little is left, so it is held against the sidewalks of 1.5 m or more: on_the_map() in scripts/in_the_way.py is the same. */
+  /** On how much of the sidewalks a plan's own map finds obstacles (Rafina, Kos, Florina), or the condition in one of its lowest steps (seven towns, scripts/read_quality.py). The map of Kos is used only for where too little is left, so it is held against the sidewalks of 1.5 m or more: on_the_map() in scripts/in_the_way.py is the same. */
   function mapped({ T, area, num, rows }) {
     const said = v => `<li class="mapped"><b>${T('obstacles.' + area, v)}</b><br><span class="s">${T('obstacles.basis.' + area)}</span></li>`;
     if (TOWNS[area].state === 'quality') {
