@@ -28,7 +28,7 @@ import {
 	tileOf,
 } from "./open-data.ts";
 import { nearestPlaces, nearestTowns } from "./nearest.ts";
-import { keysOf, placesCalled, told as placeTold } from "./places.ts";
+import { keysOf, placesCalled, spellings, told as placeTold } from "./places.ts";
 import type { Street } from "./streets.ts";
 import { nearestNames, streetsCalled } from "./streets.ts";
 
@@ -394,6 +394,23 @@ async function townsLike(asked: string, towns: Record<string, Town>) {
 		...(near.missing.length ? { towns_not_on_the_map: await goneTold(near.missing, asked) } : null),
 	};
 }
+/** What stands before the regions behind a name, and the towns with data that lie in them: "Ηράκλειο Κρήτης" is Ηράκλειο in Crete. */
+async function beforeRegion(asked: string) {
+	const { regions } = await readTownNames();
+	const words = asked.split(/[\s,()]+/).filter(Boolean);
+	let inside: Array<string> | undefined;
+	while (words.length > 1) {
+		const heard = spellings(words.at(-1) ?? "");
+		const those = regions.filter(([own]) => own.split(" ").some((word) => heard.includes(word))).flatMap(([, towns]) => towns);
+		if (!those.length) {
+			break;
+		}
+		const before = inside;
+		inside = before ? before.filter((town) => those.includes(town)) : those;
+		words.pop();
+	}
+	return inside && { name: words.join(" "), inside };
+}
 const NOT_HERE =
 	"This place is not on the map, so there is no data of its streets here. Say so, and why. That is not a finding about them. Do not answer with a street of the same name in another town.";
 /** A town by any of its names, or the answer that says why there is none. */
@@ -418,6 +435,17 @@ async function townOf(asked: string, towns: Record<string, Town>) {
 	const gone = await notOnTheMap(asked);
 	if (gone.length) {
 		return { none: answer({ on_the_map: false, note: NOT_HERE, not_on_the_map: gone }) };
+	}
+	const region = await beforeRegion(asked);
+	if (region) {
+		const there = firstOf(region.name, (await readTownNames()).known).filter((town) => region.inside.includes(town));
+		if (there.length === 1) {
+			return { town: there[0] };
+		}
+		const missing = there.length ? [] : await notOnTheMap(region.name);
+		if (missing.length) {
+			return { none: answer({ on_the_map: false, note: NOT_HERE, not_on_the_map: missing }) };
+		}
 	}
 	const like = await townsLike(asked, towns);
 	return {
@@ -756,7 +784,7 @@ function buildServer(): McpServer {
 		{
 			title: "A street by name",
 			description:
-				"Widths along one street, by its name in Greek or in Latin letters, in Athens, Chania, Orestiada, Rafina, Florina and Kos what is in the way on its sidewalks, in Athens, Irakleio (Attica), Orestiada and the towns whose plan rates it (marks in list_towns) their condition, in Athens, Orestiada and Corinth the guide path for blind people, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter, and a first name may be left out or cut short. If several names fit, it lists them so that you can choose. For a name with a slip it offers the nearest names. Long streets come in parts.",
+				"Widths along one street, by its name in Greek or in Latin letters, also with its neighbourhood behind it, in Athens, Chania, Orestiada, Rafina, Florina and Kos what is in the way on its sidewalks, in Athens, Irakleio (Attica), Orestiada and the towns whose plan rates it (marks in list_towns) their condition, in Athens, Orestiada and Corinth the guide path for blind people, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter, and a first name may be left out or cut short. If several names fit, it lists them so that you can choose. For a name with a slip it offers the nearest names. Long streets come in parts.",
 			inputSchema: z.object({
 				town: townName,
 				name: z.string().min(2).max(80).describe("Name of the street, for example Αβέρωφ, Averof or Ελ. Βενιζέλου"),
@@ -771,7 +799,7 @@ function buildServer(): McpServer {
 				return none;
 			}
 			const [streets, by_name] = await Promise.all([readStreets(town), readStreetNames(town)]);
-			const { found: fitting, number } = streetsCalled(by_name, name);
+			const { found: fitting, number, area } = streetsCalled(by_name, name);
 			const whole = fitting.filter(({ full }) => full);
 			const just = (one: string) => plain(one) === plain(name);
 			const same_letters = whole.filter(({ latin }) => just(latin));
@@ -780,7 +808,15 @@ function buildServer(): McpServer {
 				whole.find((street) => just(street.name)) ??
 				(same_letters.length === 1 ? same_letters[0] : undefined);
 			const one = exact ?? (whole.length === 1 ? whole[0] : fitting.length === 1 ? fitting[0] : undefined);
-			const left_out = number === undefined ? null : { left_out: `The house number ${number}: the map has none.` };
+			const left_out = {
+				...(number === undefined ? null : { left_out: `The house number ${number}: the map has none.` }),
+				...(area === undefined
+					? null
+					: {
+							neighbourhood:
+								"Left out: this is the whole street in the town, and not only its part in the neighbourhood that was asked for.",
+						}),
+			};
 			if (!one) {
 				if (fitting.length) {
 					return answer({

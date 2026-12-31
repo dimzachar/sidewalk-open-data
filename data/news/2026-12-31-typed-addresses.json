@@ -1,0 +1,6 @@
+{
+ "kind": "feature",
+ "page": ".",
+ "en": "The search understands addresses as people write them: a town with its region (“Heraklion Crete”), a street with its neighbourhood (“Ermou Monastiraki”), and short words such as “Kifisias Ave” and “Θεσ/νίκη”.",
+ "el": "Η αναζήτηση καταλαβαίνει τις διευθύνσεις όπως τις γράφουμε: πόλη με την περιοχή της («Ηράκλειο Κρήτης»), δρόμο με τη γειτονιά του («Ερμού Μοναστηράκι») και συντομογραφίες όπως «Θεσ/νίκη» και «Kifisias Ave»."
+}

@@ -448,17 +448,21 @@ export interface TownNames {
 	beside: Record<string, Array<number> | undefined>;
 	places: Array<[en: string, el: string, municipality: string]>;
 	of: Record<string, [name: [string, string], why: [string, string], page: string, town?: string]>;
+	/** The words of a region as they sound, and its towns with data, as in "Ηράκλειο Κρήτης". */
+	regions: Array<[words: string, towns: Array<string>]>;
 }
 /** The streets of a town by every name that they can be asked for, from scripts/ask_places.py. */
 export interface StreetNames {
 	town: Array<string>;
+	regions: Array<string>;
+	areas: Array<string>;
 	streets: Array<
 		[name: string, latin: string, words: string, heard: string, hundreds_of_metres: number, cut: Array<number>, second?: string]
 	>;
 }
 const streetNames = once<StreetNames>();
 export const readStreetNames = async (town: string): Promise<StreetNames> =>
-	(await streetNames(`${ASK}streets/${town}.json`)) ?? { town: [], streets: [] };
+	(await streetNames(`${ASK}streets/${town}.json`)) ?? { town: [], regions: [], areas: [], streets: [] };
 const findLists = once<Finds>();
 const townNames = once<TownNames>();
 const wordLists = once<Record<string, string>>();

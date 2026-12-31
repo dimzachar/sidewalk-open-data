@@ -8,8 +8,8 @@ ask/find.json    {kinds: {kind: words that mean it}, towns: {town: words of its 
                  " word word, word word| word" are its names, each word after a space, and behind the line other words that may be typed with them. The larger towns come first
 ask/found.json   the same places in the same order, one on each line: [name, English name or in Latin letters, lat, lon, metres to the nearest mapped street, [lat, lon] there, district or 0, {en, el} of the municipality or 0]
 ask/words.json   {every word of find.json as it sounds: the ways it is written}, for a name with a slip (worker/nearest.ts)
-ask/towns.json   {known: {name: [towns]}, missing: {name: [numbers in places]}, beside: {name of a town with data: [numbers of places that sound the same and are spelt another way, as Πυλί beside Πύλη]}, places: [[English name, Greek name, id in of]], of: {id: [[municipality, en, el], [why it is not on the map, en, el], page, its town on the map or left out]}}
-ask/streets/<town>.json   {town: words of its names as they sound, streets: [[name, in Latin letters, its words, the same as they sound, hundreds of metres in the town, numbers of the words that are cut short, second name or left out]]}.
+ask/towns.json   {known: {name: [towns]}, missing: {name: [numbers in places]}, beside: {name of a town with data: [numbers of places that sound the same and are spelt another way, as Πυλί beside Πύλη]}, places: [[English name, Greek name, id in of]], of: {id: [[municipality, en, el], [why it is not on the map, en, el], page, its town on the map or left out]}, regions: [[words of a region as they sound, [its towns with data]]]}
+ask/streets/<town>.json   {town: words of its names as they sound, regions: the same of its regions (regions.py), areas: names of its neighbourhoods as they sound, streets: [[name, in Latin letters, its words, the same as they sound, hundreds of metres in the town, numbers of the words that are cut short, second name or left out]]}.
                  A street with a second name (data/second_names.csv) is there once more under that one. worker/streets.ts looks in it, by the rules of site/find.js and site/guess.js
 ask/near.json    on the first line the number of the first row, and then the squares of ZOOM that a mapped street touches, one row on each line, each square as the step from the one before
 """
@@ -18,7 +18,7 @@ from collections import defaultdict
 from shapely import STRtree
 from shapely.geometry import LineString, Point
 from shapely.ops import nearest_points
-import accents, again, town_files
+import accents, again, regions, town_files
 from build_landmarks import to_ll
 from latin import latin
 from near_ramps import metres
@@ -31,7 +31,11 @@ KINDS = {'metro': 'metro_station', 'train': 'train_station', 'old_train': 'forme
 SCHOOLS = {'γυμνασιο': 'gymnasium high school secondary', 'λυκειο': 'lyceum high school secondary', 'δημοτικο': 'primary elementary school', 'νηπιαγωγειο': 'kindergarten', 'παιδικοσ': 'nursery kindergarten', 'νοσοκομειο': 'hospital', 'κεντρο': 'center centre', 'υγειασ': 'health'}      # as ENGLISH and EITHER in site/find.js
 OWN = {'school': 'σχολειο school', 'health': 'νοσοκομειο κλινικη ιατρειο hospital clinic health', 'neighbourhood': 'συνοικια γειτονια neighbourhood neighborhood area district'}
 
-def plain(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if not 0x300 <= ord(c) <= 0x36f).lower().replace('ς', 'σ')
+SHORT = [(re.compile(a), b) for a, b in ((r'(?<![α-ω])θεσσ?[/.\s]+νικη', 'θεσσαλονικη'), (r'(?<![a-z])thess?[/.\s]+niki', 'thessaloniki'), (r'(?<![α-ω])αλεξ[/.\s]+πολη', 'αλεξανδρουπολη'), (r'(?<![α-ω])κων[/.\s]+νου(?![α-ω])', 'κωνσταντινου'), (r'(?<![α-ω])κων[/.\s]+πολ(?=[εη])', 'κωνσταντινουπολ'))]      # as in site/towns.js
+def plain(s):
+    s = ''.join(c for c in unicodedata.normalize('NFD', s) if not 0x300 <= ord(c) <= 0x36f).lower().replace('ς', 'σ')
+    for a, b in SHORT: s = a.sub(b, s)
+    return s
 def sound(s):
     s = plain(s).replace('θ', 'th').replace('χ', 'h').replace('ψ', 'ps'); s = ''.join(LATIN[GREEK.index(c)] if c in GREEK else c for c in s)
     for a, b in STEPS: s = re.sub(a, b, s)
@@ -68,7 +72,7 @@ def places(out):
     for name, at, lon, lat, _, _, others, near in named['outside']:
         town, part = full(named['places'][at], 2); yield town, 'health', name, latin(name), [name, *others], lat, lon, part, 0, [*english(name), *(a for n in near for a in belongs(named['places'][n][0]))]
 
-EXTRA = {'οδοσ', 'odos', 'street', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue'}      # as in site/find.js, and LONGEST_CUT too
+EXTRA = {'οδοσ', 'odos', 'street', 'str', 'road', 'rd', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue', 'ave', 'av', 'boulevard', 'blvd'}      # as in site/find.js, and LONGEST_CUT too
 LONGEST_CUT = 6
 
 def spelled(name):
@@ -76,7 +80,8 @@ def spelled(name):
     found = re.findall(r'([^\W_]+)(\.?)', plain(name)); own = [x for x in found if x[0] not in EXTRA] or found
     return [w for w, _ in own], [i for i, (w, dot) in enumerate(own) if dot and len(w) <= LONGEST_CUT and not re.search(r'\d', w)]
 
-def streets(out, names):
+def streets(out, names, within):
+    towned = {sound(b) for t in names for n in names[t] if len(words(n)) == 1 for b in belongs(plain(n))}      # "Εγνατίας Θεσσαλονίκη" means the town, and not its regional unit
     """The streets of each town, with their names in every way that they can be asked for. A name is that of the open dataset, whose files the Worker opens by it, also where the site shows an accent that the source left out (accents.py)."""
     with open(f'{out}/street-names.json', encoding='utf8') as f: file = json.load(f)
     found = defaultdict(list); long = defaultdict(int)
@@ -84,6 +89,9 @@ def streets(out, names):
         own, cut = spelled(second or name); found[town].append([name, latin(name), ' '.join(own), ' '.join(map(sound, own)), long[town, name], cut, *([second] if second else [])])
     for name, at in file['names'].items():
         for i, n in zip(at[::2], at[1::2]): long[file['places'][i][0], name] += n
+    with open(f'{out}/neighbourhoods.json', encoding='utf8') as f: hoods = json.load(f)
+    areas = defaultdict(set)
+    for el, en, _, at, *_ in hoods['named']: areas[hoods['places'][at][0]].update(' '.join(w for w in heard(n) if w != 'sinikia') for n in (el, en) if n)
     published = {}
     def named(town, name):
         if not (old := [was for was, now in accents.table().get(town, {}).items() if now == name]): return [name]
@@ -94,7 +102,7 @@ def streets(out, names):
         for name in named(town, shown): long[town, name] = long[town, shown]; add(town, name)
     for town, shown, second in file['also']:
         for name in named(town, shown): add(town, name, second)
-    return {t: {'town': sorted({sound(b) for n in names[t] for w in words(n) for b in belongs(w)}), 'streets': found[t]} for t in names if found[t]}
+    return {t: {'town': sorted({sound(b) for n in names[t] for w in words(n) for b in belongs(w)}), 'regions': sorted(within[t] - towned), 'areas': sorted(areas[t] - {''}), 'streets': found[t]} for t in names if found[t]}
 
 def squares(line):
     """The squares of ZOOM that a line touches, by points that lie closer than a tenth of a square."""
@@ -103,7 +111,7 @@ def squares(line):
         n = int(max(abs(bx - ax), abs(by - ay)) * 10) + 1
         for i in range(n + 1): yield int(ay + (by - ay) * i / n), int(ax + (bx - ax) * i / n)
 
-def missing(data, out, towns):
+def missing(data, out, towns, within):
     with open(f'{out}/missing-towns.json', encoding='utf8') as f: gone = json.load(f)
     known, lost, beside, rows, of = defaultdict(list), defaultdict(list), defaultdict(list), [], {}
     def name(town, n):
@@ -132,10 +140,14 @@ def missing(data, out, towns):
         if ident in gone['names']:
             for w in {w for n in (en, el) for w in heard(n) if len(w) > 3}:
                 if w not in known and w not in lost and {j for k in whole[w] for j in lost.get(k, (-1,))} <= {i}: lost[w].append(i)
-    return {'known': {k: v for k, v in known.items() if v}, 'missing': dict(lost), 'beside': dict(beside), 'places': rows, 'of': {i: v for i, v in of.items() if any(r[2] == i for r in rows)}}
+    # "Ηράκλειο Κρήτης" is the one in Crete: the towns behind each set of words, because the regions of a town are the same for its neighbours
+    behind = defaultdict(list)
+    for w in sorted({w for t in towns for w in within[t]}): behind[tuple(t for t in towns if w in within[t])].append(w)
+    return {'known': {k: v for k, v in known.items() if v}, 'missing': dict(lost), 'beside': dict(beside), 'places': rows, 'of': {i: v for i, v in of.items() if any(r[2] == i for r in rows)}, 'regions': [[' '.join(w), list(t)] for t, w in behind.items()]}
 
 def build(data, page, out, texts):
     files = town_files.files(data); names = {t: [*texts[f'area.{t}'].values(), *f.get('also_called', ())] for t, f in files.items()}
+    within = {t: {sound(b) for n in regions.of(data, t, f.get('municipality')) for w in words(n) for b in belongs(w)} for t, f in files.items()}
     with open(f'{out}/street-names.json', encoding='utf8') as f: km = json.load(f)['km']
     lines, cells = [], defaultdict(set)
     for town in files:
@@ -160,8 +172,8 @@ def build(data, page, out, texts):
     for w in {w for t in spelt for w in words(t)}:
         if (h := sound(w)) in written: written[h][w] = 1
     save('words', small({h: ' '.join(sorted(w)) for h, w in sorted(written.items())}))
-    save('towns', small(missing(data, out, names)))
+    save('towns', small(missing(data, out, names, within)))
     def steps(row): return [b - a for a, b in zip([0, *row], row)]
     first = min(cells); save('near', f'[{first},\n' + ',\n'.join(small(steps(sorted(cells.get(y, ())))) for y in range(first, max(cells) + 1)) + '\n]\n')
     os.makedirs(f'{out}/ask/streets', exist_ok=True)
-    for town, file in streets(out, names).items(): save(f'streets/{town}', small(file))
+    for town, file in streets(out, names, within).items(): save(f'streets/{town}', small(file))
