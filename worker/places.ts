@@ -26,7 +26,7 @@ const LITTLE = new Set("ο η το οι τα του τησ των στο στη 
 const MUNICIPALITY = new Set(["δημοσ", "municipality"]);
 const LONG = 6; // letters: from here on a word may have another ending, when nothing was found as it was typed
 
-const plain = (text: string) => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase().replaceAll("ς", "σ");
+export const plain = (text: string) => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase().replaceAll("ς", "σ");
 /** How a name sounds, by the rules of sound() in site/towns.js, so that Χανιά, Chania and Hania are one name. */
 export function sound(text: string): string {
 	const letters = plain(text)
@@ -42,7 +42,7 @@ const wordsOf = (text: string) =>
 		(word, at, all) => !(at > 0 && /^\d/.test(all[at - 1]) && /^(?:[οηαoia]|os|st|nd|rd|th|οσ|οι)$/.test(word)),
 	);
 /** x is also a common way to type χ. */
-const spellings = (word: string) => [...new Set([sound(word), sound(word.replaceAll("x", "h"))])];
+export const spellings = (word: string) => [...new Set([sound(word), sound(word.replaceAll("x", "h"))])];
 
 /** The ways to look a whole name up in towns.json: its words as they sound, in the order of the alphabet. "Municipality of Paros" is also Paros. */
 export function keysOf(name: string): Array<string> {

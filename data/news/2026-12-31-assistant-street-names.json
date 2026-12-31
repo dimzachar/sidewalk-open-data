@@ -1,0 +1,6 @@
+{
+ "kind": "feature",
+ "page": "data",
+ "en": "AI assistants that are connected to the map now find a street by its name in Latin letters too, such as Ermou. When several streets fit they get a list, and for a name with a slip the nearest names.",
+ "el": "Οι βοηθοί τεχνητής νοημοσύνης που συνδέονται με τον χάρτη βρίσκουν πλέον έναν δρόμο και με λατινικούς χαρακτήρες, όπως Ermou. Όταν ταιριάζουν πολλοί δρόμοι παίρνουν λίστα, και για ένα όνομα με λάθος τα πιο κοντινά ονόματα."
+}

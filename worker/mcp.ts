@@ -18,6 +18,7 @@ import {
 	readRankings,
 	readSpot,
 	readSpots,
+	readStreetNames,
 	readStreets,
 	readTiles,
 	readTownNames,
@@ -26,6 +27,8 @@ import {
 	tileOf,
 } from "./open-data.ts";
 import { keysOf, placesCalled, told as placeTold } from "./places.ts";
+import type { Street } from "./streets.ts";
+import { nearestNames, streetsCalled } from "./streets.ts";
 
 // A tile is at least 455 m wide in Greece, so such an area lies in four at most. Reading more would not fit in the 10 ms of the free plan.
 const MAX_RADIUS = 225;
@@ -483,6 +486,15 @@ async function placed(lacking: Array<{ town: string; id: string }>, lang: Langua
 }
 const nameless = (stretches: Array<Stretch>) => stretches.filter(({ street_name }) => !street_name);
 
+/** Names to choose from, as they stand on the map and in Latin letters. */
+const listed = (streets: Array<Street>) => ({
+	names: streets.map(({ name }) => name),
+	names_in_latin_letters: streets.map(({ latin }) => latin),
+	...(streets.some(({ second }) => second)
+		? { also_called: Object.fromEntries(streets.flatMap(({ name, second }) => (second ? [[name, second]] : []))) }
+		: null),
+});
+
 /** What to say of a town that a list leaves out. */
 function without({ widths }: Town) {
 	const plans = widths.some(({ state }) => state === "planned");
@@ -681,10 +693,10 @@ function buildServer(): McpServer {
 		{
 			title: "A street by name",
 			description:
-				"Widths along one street, by its Greek name, in Athens, Chania, Orestiada, Rafina, Florina and Kos what is in the way on its sidewalks, in Athens, Irakleio (Attica), Orestiada and the towns whose plan rates it (marks in list_towns) their condition, in Athens and Orestiada the guide path for blind people, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter. If several names fit, it lists them so that you can choose. Long streets come in parts.",
+				"Widths along one street, by its name in Greek or in Latin letters, in Athens, Chania, Orestiada, Rafina, Florina and Kos what is in the way on its sidewalks, in Athens, Irakleio (Attica), Orestiada and the towns whose plan rates it (marks in list_towns) their condition, in Athens and Orestiada the guide path for blind people, in Orestiada whether the sidewalk has ramps, and in Chania the vehicles parked illegally on them in 2019. Accents and capitals do not matter, and a first name may be left out or cut short. If several names fit, it lists them so that you can choose. For a name with a slip it offers the nearest names. Long streets come in parts.",
 			inputSchema: z.object({
 				town: townName,
-				name: z.string().min(2).max(80).describe("Name in Greek, for example Αβέρωφ"),
+				name: z.string().min(2).max(80).describe("Name of the street, for example Αβέρωφ, Averof or Ελ. Βενιζέλου"),
 				part: z.number().int().min(1).default(1).describe("next_part of the answer before, to read on"),
 			}),
 			annotations: readOnly,
@@ -695,23 +707,38 @@ function buildServer(): McpServer {
 			if (town === undefined) {
 				return none;
 			}
-			const streets = await readStreets(town);
-			const wanted = plain(name);
-			const all = Object.keys(streets);
-			const simple = plain(all.join("\n")).split("\n"); // in one go: name by name takes most of the 10 ms in a city
-			const names = all.filter((_, i) => simple[i].includes(wanted));
-			const chosen = names.find((n) => n === name) ?? names.find((n) => plain(n) === wanted) ?? (names.length === 1 ? names[0] : undefined);
-			if (!chosen) {
-				return names.length
+			const [streets, by_name] = await Promise.all([readStreets(town), readStreetNames(town)]);
+			const { found: fitting, number } = streetsCalled(by_name, name);
+			const whole = fitting.filter(({ full }) => full);
+			const just = (one: string) => plain(one) === plain(name);
+			const same_letters = whole.filter(({ latin }) => just(latin));
+			const exact =
+				whole.find((street) => street.name === name) ??
+				whole.find((street) => just(street.name)) ??
+				(same_letters.length === 1 ? same_letters[0] : undefined);
+			const one = exact ?? (whole.length === 1 ? whole[0] : fitting.length === 1 ? fitting[0] : undefined);
+			const left_out = number === undefined ? null : { left_out: `The house number ${number}: the map has none.` };
+			if (!one) {
+				if (fitting.length) {
+					return answer({
+						note: "Several streets fit. Ask again with one of these names, or ask the person which one is meant. Those that fit best and are longest come first.",
+						...left_out,
+						...listed(fitting.slice(0, 40)),
+						names_found: fitting.length,
+					});
+				}
+				const near = nearestNames(by_name, name);
+				return near.length
 					? answer({
-							note: "Several streets fit. Ask again with one of these names.",
-							names: names.slice(0, 40),
-							names_found: names.length,
+							note: `No street in ${town} is called "${name}". These names are the nearest. Do not take one for the answer: ask the person whether it is meant.`,
+							did_you_mean: listed(near),
 						})
 					: refuse(
-							`No street in ${town} has "${name}" in its name. Names are in Greek, and some stretches have no name: streets_in_area finds those. A station, sight, neighbourhood or other place is found by find_places.`,
+							`No street in ${town} has "${name}" in its name. Some stretches have no name: streets_in_area finds those. A station, sight, neighbourhood or other place is found by find_places.`,
 						);
 			}
+			const chosen = one.name;
+			const others = fitting.filter((street) => street !== one);
 			const { tiles, ids } = streets[chosen];
 			const from = (part - 1) * TILES_A_PAGE;
 			const here = tiles.slice(from, from + TILES_A_PAGE);
@@ -726,6 +753,18 @@ function buildServer(): McpServer {
 					stretches,
 				)),
 				street: chosen,
+				name_in_latin_letters: one.latin,
+				...(one.second ? { also_called: one.second } : null),
+				...left_out,
+				...(others.length
+					? {
+							other_streets_that_fit: {
+								note: "If the person may mean one of these, say which one this answer is about.",
+								...listed(others.slice(0, 10)),
+								found: others.length,
+							},
+						}
+					: null),
 				stretches_in_all: ids.length,
 				parts: Math.ceil(tiles.length / TILES_A_PAGE),
 				...(from + TILES_A_PAGE < tiles.length ? { next_part: part + 1 } : null),

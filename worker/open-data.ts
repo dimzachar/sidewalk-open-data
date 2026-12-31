@@ -443,6 +443,16 @@ export interface TownNames {
 	places: Array<[en: string, el: string, municipality: string]>;
 	of: Record<string, [name: [string, string], why: [string, string], page: string, town?: string]>;
 }
+/** The streets of a town by every name that they can be asked for, from scripts/ask_places.py. */
+export interface StreetNames {
+	town: Array<string>;
+	streets: Array<
+		[name: string, latin: string, words: string, heard: string, hundreds_of_metres: number, cut: Array<number>, second?: string]
+	>;
+}
+const streetNames = once<StreetNames>();
+export const readStreetNames = async (town: string): Promise<StreetNames> =>
+	(await streetNames(`${ASK}streets/${town}.json`)) ?? { town: [], streets: [] };
 const findLists = once<Finds>();
 const townNames = once<TownNames>();
 const needed = async <T>(file: Promise<T | undefined>, what: string): Promise<T> => {

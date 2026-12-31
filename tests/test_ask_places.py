@@ -53,3 +53,13 @@ def test_the_small_squares_are_those_that_a_street_touches():
 def test_each_place_and_each_row_stands_on_a_line_of_its_own():
     """The Worker reads only the lines it needs, within the 10 ms of the free plan."""
     assert len((SITE / 'ask/found.json').read_text(encoding='utf8').splitlines()) == len(FOUND) + 2 and (SITE / 'ask/find.json').stat().st_size < 400_000 and (SITE / 'ask/towns.json').stat().st_size < 200_000
+
+def test_every_street_can_be_asked_for_by_name_and_only_those_that_have_one():
+    """The names of the tool that reads the widths, and the second ones of the search box."""
+    also = {(t, n, s) for t, n, s in read('street-names.json')['also']}; seen = set()
+    for town in read('data/v1/index.json')['towns']:
+        file = read(f'ask/streets/{town}.json'); known = set(read(f'data/v1/streets/{town}.json'))
+        assert {r[0] for r in file['streets'] if len(r) == 6} == known, town
+        for name, latin, words, heard, long, cut, *second in file['streets']:
+            assert name in known and long > 0 and len(words.split()) == len(heard.split()) > max(cut, default=0); seen |= {(town, name, s) for s in second}
+    assert seen == also and A.spelled('Ελ. Βενιζέλου') == (['ελ', 'βενιζελου'], [0]) and A.spelled('Λεωφόρος Αλεξάνδρας') == (['αλεξανδρασ'], [])
