@@ -28,6 +28,7 @@ school/<town>.json   {name, limit, note, usable, drawn, credit, letter, marks, s
                      marked: the metres of its marked sides of blocks, each side by itself and whole, and what is marked there]], the most metres first, and all without a name as one row at the end
   spots              only with the spots of the town: [[number in streets, metres from the school to the nearest and to the furthest mark on that street, [[kind, how many, or how many
                      metres of sidewalk]]]], within NEAR m in a straight line. Apart from streets, because a page that is open while a new version goes online reads those
+  same               1 where the sentence on what was built since the plan (since of the town) is about other towns of the municipality
   guide, state       what the letter about a street says of the guide path for blind people and of the condition of the sidewalks (in_the_way.py), for the streets of the list that have
                      something to report: [[number in streets, metres without the path, with it on a part of the side, along the whole side]] and [[number in streets, metres of each of
                      CONDITIONS]]. They count every block of such a street near the school, also one with a good side, because a missing path is said only on a wide sidewalk. Each side
@@ -50,7 +51,7 @@ pictures/school/<town>/<lat>-<lon>.png    its preview, 1200 x 630, in Greek as t
 el/school/<town>/<lat>-<lon>.html         the page of the school in Greek, with its text in the file, for search engines. Only where there is enough to say, see own_pages()
 When a school moves in OpenStreetMap its address changes. The page /404 then leads an old address on to /school, which looks for the school near that point.
 """
-import functools, hashlib, html, json, multiprocessing, os, re
+import functools, hashlib, html, json, math, multiprocessing, os, re
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -220,6 +221,11 @@ def addresses(out, texts, towns, C, preview, kind):
         for file in (path, *was):
             with open(f'{out}/{file}.html', 'w', encoding='utf8') as f: f.write(page)
 
+def built_since(file, xy):
+    """Whether since.<town> is about this point (lon, lat): where the towns of a municipality lie far apart, only in those that say "built". nearest() in site/summary.js does the same."""
+    apart = file['map'].get('apart')
+    return not apart or min(apart, key=lambda v: math.hypot((v['at'][1] - xy[0]) * math.cos(math.radians(xy[1])), v['at'][0] - xy[1])).get('built', False)
+
 # ---- the page that search engines show
 def own_pages(places):
     """The schools of a town with enough to say for a page of their own in search results. A name that people search for, and several streets: hundreds of pages with one line each would help nobody.
@@ -248,7 +254,7 @@ def found_pages(out, texts, towns, template, kind):
             rest = f'<p class="s">{esc(rest)}</p>' if rest else ''
             rows = ''.join(f'<li><a href="/el#{esc(at)}">{esc(in_greek(name) or T("street"))}</a><br>{esc(T("row", n=m, widths=width(i)))}</li>' for name, m, _, i, at, *_ in s['streets'])
             source = ''.join(f'<li><a href="{esc(x["url"])}">{esc(x["el"])} ({x["year"] or texts["stops.undated"]["el"]})</a></li>' for x in (t['sources'][i] for i in s['sources']))
-            terms = ' '.join(x for x in (t['drawn'] and texts['ask-town.drawn']['el'], t['note'] and t['note']['el'], 'since' in t and t['since']['el'], t['credit']['el'], T('osm')) if x)
+            terms = ' '.join(x for x in (t['drawn'] and texts['ask-town.drawn']['el'], t['note'] and t['note']['el'], 'since' in t and 'same' not in s and t['since']['el'], t['credit']['el'], T('osm')) if x)
             found = (f'<div class="found"><p>{esc(where)}</p><p class="big">{esc(T("m", n=bad))}</p><p>{esc(" ".join(x for x in (T("say"), missing) if x))}</p>{rest}'
                      + folds(fold(esc(T('streets')), f'<ul class="rows">{rows}</ul>'), fold(esc(T('sources')), f'<ul>{source}</ul><p class="s">{esc(terms)}</p>')) + '</div>')
             page = head_ + re.sub('<noscript>.*?</noscript>', '', start) + tail
@@ -298,7 +304,7 @@ def build(data, page, out, preview, kind=SCHOOL):
             return {**({'slopes': slopes} if slopes else {}), **({'guide': paths} if paths else {}), **({'loose': free} if free else {}), **({'parked': stood} if stood else {}), **({'state': worn} if worn else {}), **({'poor': poor} if poor else {})}
         title = lambda: {'en': index['sources'][used[0][0]]['title'], 'el': index['sources'][used[0][0]]['title_el']}
         twice = Counter(x['name'] for x in t['places'])
-        places = [{'name': x['name'], **next(({'next': border[town][i]} for i in x['osm'] if i in border.get(town, {})), {}), **({'by': x['by']} if x['by'] and (not x['name'] or twice[x['name']] > 1) else {}), 'at': [round(v, 5) for v in reversed(x['xy'])], **({'was': [[round(v, 5) for v in reversed(p)] for p in x['was']]} if x['was'] else {}), **({'stop': [x['stop']['name'], width(x['stop'])]} if x['stop'] else {}), 'metres': [round(m) for m in x['metres']],
+        places = [{'name': x['name'], **next(({'next': border[town][i]} for i in x['osm'] if i in border.get(town, {})), {}), **({'by': x['by']} if x['by'] and (not x['name'] or twice[x['name']] > 1) else {}), 'at': [round(v, 5) for v in reversed(x['xy'])], **({'same': 1} if f'since.{town}' in texts and not built_since(files[town], x['xy']) else {}), **({'was': [[round(v, 5) for v in reversed(p)] for p in x['was']]} if x['was'] else {}), **({'stop': [x['stop']['name'], width(x['stop'])]} if x['stop'] else {}), 'metres': [round(m) for m in x['metres']],
                     'streets': [[r['name'], round(r['bad']), round(r['none']), width(r), B.address(town, t, r['worst']).removeprefix('./#'), *marked(r)] for r in x['streets']],
                     'sources': sorted(numbers[s] for s in x['used']), 'lines': x['lines'], 'ground': x['ground'], **spotted(x), **more(x)} for x in t['places']]
         # what sets a source apart is the first sentence of "why" in the file of its town

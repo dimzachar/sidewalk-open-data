@@ -72,36 +72,63 @@ const Report = (() => {
     });
   }
 
-  /** The streets in grey, with the numbers of the list on them. spots: for each number, the lines where it may stand, the best first. */
-  function map({ rows, T, num, can, own, on }, ink, spots) {
+  /** Frames for boxes of [across, up] metres, side by side in as many rows as show the streets largest, all at one scale k. head: the millimetres that a name takes above the streets. names: how wide each is, in millimetres, because no frame is narrower. */
+  function framed(boxes, most, head, names) {
+    const sum = v => v.reduce((a, b) => a + b, 0), wide = (l, k) => l.map(b => Math.max(b[0] * k, names[boxes.indexOf(b)])); let best;
+    for (let cut = 0; cut < 1 << (boxes.length - 1); cut++) { // each way to break the line of boxes into rows
+      const lines = [[]]; boxes.forEach((b, i) => { lines.at(-1).push(b); if (cut >> i & 1) lines.push([]); });
+      const tall = lines.map(l => Math.max(...l.map(b => b[1]))), fits = Math.min(...lines.map(l => WIDE / sum(l.map(b => b[0]))), (most - head * lines.length) / sum(tall)); let k = fits;
+      while (k > fits / 20 && lines.some(l => sum(wide(l, k)) > WIDE + .01)) k *= .98; // a long name can need more room than the streets under it
+      if (!best || k > best.k) best = { k, lines, tall };
+    }
+    const { k, lines, tall } = best, used = sum(tall) * k + head * lines.length, high = Math.max(Math.min(LEAST, most), used), frames = []; let y = 0;
+    lines.forEach((l, i) => {
+      const h = tall[i] * k + head + (high - used) / lines.length, all = wide(l, k), spare = (WIDE - sum(all)) / l.length; let x = 0;
+      for (const v of all) { const w = v + spare; frames.push({ x, y: y + head, w, h: h - head }); x += w; }
+      y += h;
+    });
+    return { k, high, frames };
+  }
+
+  /** The streets in grey, with the numbers of the list on them. spots: for each number, the lines where it may stand, the best first.
+      Where the towns of a municipality lie far apart (map.apart in data/towns/<town>.json), each has a frame with its name, and all have the same scale. */
+  function map({ rows, T, num, can, own, on, lang }, ink, spots) {
     const [, lat] = rows[0].xy[0], east = 111320 * Math.cos(lat * Math.PI / 180), flat = xy => xy.map(([x, y]) => [x * east, y * 110950]);
-    const lines = rows.map(p => ({ k: ink(p), q: flat(p.xy) })), read = lines.filter(l => l.k !== 'unknown'), [xs, ys] = extent((read.length ? read : lines).flatMap(l => l.q));
-    const across = Math.max(xs[1] - xs[0], 200) * 1.05, up = Math.max(ys[1] - ys[0], 200) * 1.05, high = Math.min(MOST[can('summary') ? 0 : 1] - (own ? 12 : 0) - (on.parts_left ? 20 : ['obstacles', 'quality'].includes(on.state) ? 34 : 0), Math.max(LEAST, WIDE * up / across)), k = Math.min(WIDE / across, high / up);
-    const at = q => q.map(([x, y]) => [WIDE / 2 + (x - (xs[0] + xs[1]) / 2) * k, high / 2 - (y - (ys[0] + ys[1]) / 2) * k]);
+    const towns = on.apart || [null], home = p => (on.apart ? towns.indexOf(Summary.nearest(towns, Summary.middle(p.xy))) : 0), lines = rows.map(p => ({ k: ink(p), q: flat(p.xy), home: home(p) })), HEAD = 6;
+    const spans = towns.map((_, i) => { const here = lines.filter(l => l.home === i), read = here.filter(l => l.k !== 'unknown'); return extent((read.length ? read : here).flatMap(l => l.q)); }), boxes = spans.map(s => s.map(([a, b]) => Math.max(b - a, 200) * (on.apart ? 1.1 : 1.05)));
+    const { k, high, frames } = framed(boxes, MOST[can('summary') ? 0 : 1] - (own ? 12 : 0) - (on.parts_left ? 20 : ['obstacles', 'quality'].includes(on.state) ? 34 : 0), on.apart ? HEAD : 0, towns.map(v => (v ? v[lang].length * 2.1 + 4 : 0)));
+    const at = (q, i) => { const { x, y, w, h } = frames[i], [xs, ys] = spans[i]; return q.map(([a, b]) => [x + w / 2 + (a - (xs[0] + xs[1]) / 2) * k, y + h / 2 - (b - (ys[0] + ys[1]) / 2) * k]); };
     const canvas = document.createElement('canvas'); canvas.width = WIDE * DOTS; canvas.height = Math.round(high * DOTS);
     const c = canvas.getContext('2d'); c.scale(DOTS, DOTS); c.fillStyle = '#fff'; c.fillRect(0, 0, WIDE, high); c.lineCap = c.lineJoin = 'round';
     const thin = Math.min(1, Math.max(.4, k * 35)); // a big town has finer lines
-    for (const which of ['unknown', 'ok', 'mid', 'bad']) {
-      [c.strokeStyle, c.lineWidth] = INK[which]; c.lineWidth *= thin; c.beginPath();
-      for (const l of lines) if (l.k === which) at(l.q).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
-      c.stroke();
-    }
-    const font = (weight, size) => `${weight} ${size}px Commissioner, sans-serif`, R = 2.7, taken = [[WIDE - 6, 8]]; c.textAlign = 'center'; c.textBaseline = 'middle';
-    const free = ([x, y]) => x > R + 1 && x < WIDE - R - 1 && y > R + 1 && y < high - R - 8 && taken.every(o => Math.hypot(o[0] - x, o[1] - y) > 2 * R + .6);
+    frames.forEach(({ x, y, w, h }, i) => {
+      c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+      for (const which of ['unknown', 'ok', 'mid', 'bad']) {
+        [c.strokeStyle, c.lineWidth] = INK[which]; c.lineWidth *= thin; c.beginPath();
+        for (const l of lines) if (l.k === which && l.home === i) at(l.q, i).forEach(([x, y], n) => (n ? c.lineTo(x, y) : c.moveTo(x, y)));
+        c.stroke();
+      }
+      c.restore();
+    });
+    const font = (weight, size) => `${weight} ${size}px Commissioner, sans-serif`, R = 2.7, taken = [[WIDE - 6, 8]]; c.textBaseline = 'middle';
+    if (on.apart) frames.forEach(({ x, y, w, h }, i) => { c.strokeStyle = '#000'; c.lineWidth = .2; c.strokeRect(x, y - HEAD, w, h + HEAD); c.fillStyle = '#000'; c.font = font(700, 3.6); c.fillText(towns[i][lang], x + 2, y - HEAD / 2 + .4); });
+    c.textAlign = 'center';
+    const free = ([x, y], f) => x > f.x + R + 1 && x < f.x + f.w - R - 1 && y > f.y + R + 1 && y < f.y + f.h - R - 8 && taken.every(o => Math.hypot(o[0] - x, o[1] - y) > 2 * R + .6);
     const set = spots.map((on, i) => {
-      const own = on.map(p => at(flat([Summary.middle(p.xy)]))[0]).filter(([x, y]) => x > 0 && x < WIDE && y > 0 && y < high); if (!own.length) return null;
-      let spot = own.find(free);
+      const own = on.map(p => { const f = frames[home(p)]; return { f, at: at(flat([Summary.middle(p.xy)]), home(p))[0] }; }).filter(({ f, at: [x, y] }) => x > f.x && x < f.x + f.w && y > f.y && y < f.y + f.h); if (!own.length) return null;
+      let spot = own.find(o => free(o.at, o.f))?.at; const [{ f, at: from }] = own, there = !!spot;
       // no room on the street itself: the number stands beside it, with a line to it
-      for (let r = 2 * R; !spot && r < 40; r += R) for (let a = 0; a < 16 && !spot; a++) { const o = [own[0][0] + r * Math.cos(a * Math.PI / 8), own[0][1] + r * Math.sin(a * Math.PI / 8)]; if (free(o)) spot = o; }
+      for (let r = 2 * R; !spot && r < 40; r += R) for (let a = 0; a < 16 && !spot; a++) { const o = [from[0] + r * Math.cos(a * Math.PI / 8), from[1] + r * Math.sin(a * Math.PI / 8)]; if (free(o, f)) spot = o; }
       if (!spot) return null;
-      taken.push(spot); return { n: i + 1, spot, from: own.includes(spot) ? null : own[0] };
+      taken.push(spot); return { n: i + 1, spot, from: there ? null : from };
     }).filter(Boolean);
     c.strokeStyle = '#000'; c.lineWidth = .35;
     for (const { spot, from } of set) if (from) { c.beginPath(); c.moveTo(...from); c.lineTo(...spot); c.stroke(); }
     for (const { n, spot: [x, y] } of set) { c.beginPath(); c.arc(x, y, R, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = .55; c.stroke(); c.fillStyle = '#000'; c.font = font(800, 3.6); c.fillText(n, x, y + .15); }
     // north, and the scale
     c.fillStyle = '#fff'; c.fillRect(WIDE - 11, 1, 10, 14); c.fillStyle = '#000'; c.beginPath(); c.moveTo(WIDE - 6, 2); c.lineTo(WIDE - 3.6, 8.4); c.lineTo(WIDE - 6, 7); c.lineTo(WIDE - 8.4, 8.4); c.fill(); c.font = font(800, 4); c.fillText(T('council.north'), WIDE - 6, 11.8);
-    const long = [5000, 2000, 1000, 500, 200, 100, 50].find(m => m * k <= 45) || 50, label = long < 1000 ? T('m', { w: long }) : T('km', { w: num(long / 1000) });
+    const foot = frames.find(f => f.y + f.h > high - 1); // the first frame of the last row holds the scale
+    const long = [5000, 2000, 1000, 500, 200, 100, 50].find(m => m * k <= Math.min(45, foot.w - 10)) || 50, label = long < 1000 ? T('m', { w: long }) : T('km', { w: num(long / 1000) });
     c.fillStyle = '#fff'; c.fillRect(1, high - 8, long * k + 6, 7); c.fillStyle = '#000'; c.fillRect(3, high - 3, long * k, .7); c.fillRect(3, high - 4.4, .4, 2.1); c.fillRect(2.6 + long * k, high - 4.4, .4, 2.1); c.font = font(600, 3.2); c.fillText(label, 3 + long * k / 2, high - 5.6);
     const src = canvas.toDataURL('image/png'); canvas.width = 0; // a phone gets its memory back
     return { src, numbers: set.map(s => s.n) };
