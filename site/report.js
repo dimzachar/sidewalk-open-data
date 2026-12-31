@@ -1,7 +1,7 @@
 /* The report of a town: at most four A4 pages to put on the table at a council meeting. index.html fetches this, with its texts (later-council.json),
    when a visitor asks for the report under "More", and hands over the tools and the streets that the page itself uses.
    - It counts nothing in a way of its own. The headline is the one on the page, the figures are those of brief.js and summary.js, the streets to look at first are the first ten of
-     "Fix first", the gaps are those of features/short-gaps.js, the unread streets those of unread.js, and the schools and health services come from the pages
+     "Fix first", the gaps are those of features/short-gaps.js (without streets rebuilt after the recording, as on the page), the unread streets those of unread.js, and the schools and health services come from the pages
      /schools and /health (scripts/build_report.py), the presses on "I can't pass here" from cant-pass.js, and the question for the council from scripts/build_question.py. tests/test_report.py compares them.
    - A section that the town has no data for is left out. A town with planned widths only gets its plan, called that, and never a list of what to fix.
    - Under the streets to look at first it says for how many metres their sidewalks are rated poor (poor), and how many ramps are missing, in poor condition or rated not adequate there (ramps), for all of them together.
@@ -234,7 +234,7 @@ const Report = (() => {
   async function gaps(t) {
     if (!t.classes.includes('none')) return '';
     const file = await t.use('short-gaps'); if (!file) return '';
-    const { T, num, spell } = t, streets = file.find({ rows: t.rows, sides: t.newest, onFoot: t.onFoot }), m = v => T('m', { w: num(Math.round(v)) }); if (!streets.length) return '';
+    const { T, num, spell } = t, streets = file.find({ rows: t.rows.filter(p => !p.rebuilt), sides: t.newest, onFoot: t.onFoot }), m = v => T('m', { w: num(Math.round(v)) }); if (!streets.length) return '';
     return `<section id="paper-gaps"><h2>${T('short-gaps.title')}</h2><p>${T('council.gaps_lead')}</p>`
       + table([['', 'i'], [T('council.street')], [T('council.side')], [T('council.gap'), 'n'], [T('council.joins'), 'n']], streets.slice(0, gapsShown(t)).map(({ name, gaps: [g] }, i) => {
         const [p, d] = file.longest(g); return [i + 1, `<b>${spell(name)}</b>`, T('walk.' + (d ? p.right_side_is : p.left_side_is)), m(g.m), m(g.joins)];
