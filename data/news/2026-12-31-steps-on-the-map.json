@@ -1,0 +1,6 @@
+{
+ "kind": "feature",
+ "page": ".",
+ "en": "In towns without sidewalk widths, such as Kastoria and Syros, the map draws steps with short lines across the street. They come from OpenStreetMap, where some may be missing.",
+ "el": "Στις πόλεις χωρίς πλάτη πεζοδρομίων, όπως η Καστοριά και η Σύρος, ο χάρτης δείχνει τα σκαλοπάτια με μικρές γραμμές κάθετα στον δρόμο. Προέρχονται από το OpenStreetMap, όπου μπορεί να λείπουν μερικά."
+}

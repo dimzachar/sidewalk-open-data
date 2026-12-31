@@ -4,6 +4,7 @@ from pathlib import Path
 import again
 import pytest
 import town_files
+from conftest import painted
 from test_map import TEXT, english, ready
 from test_streets_next_town import opened
 
@@ -53,3 +54,18 @@ def test_a_plan_is_the_source_only_of_what_it_says(visit, said):
     """Chalandri's plan draws some pedestrian streets. Others are known from OpenStreetMap alone, and the card must not name the plan for them."""
     p = next(p for p in rows('chalandri') if p['road_class'] == 'pedestrian' and p['street_name'] and bool(p['survey_pedestrian_street']) == said); page = opened(visit, 'chalandri', p)
     assert (TEXT['survey.type']['en'] in page.locator('#card dt').all_inner_texts()) == said and page.locator('#on-foot').count() == (not said) and not page.problems
+
+DARK = """() => { const c = document.querySelector('.leaflet-roads-pane canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0;
+  for (let i = 0; i < d.length; i += 4) n += d[i + 3] > 200 && d[i] < 60 && d[i + 1] < 70 && d[i + 2] < 80; return n; }"""
+
+def test_steps_are_drawn_with_short_lines_across_and_can_be_hidden(visit):
+    page = ready(visit(390, 844, locale='el-GR', town='kastoria'), False); key = page.locator('#k-stairs'); km = sum(p['length_m'] for p in rows('kastoria') if p['road_class'] == 'steps') / 1000
+    assert key.locator('b').all_inner_texts() == [TEXT['on-foot.key']['el'], f'{km:.1f} χλμ.'.replace('.', ',', 1)]
+    last = page.locator('#keys .k').last.bounding_box(); assert last['y'] + last['height'] <= 844, 'the colours do not fit on the first screen'
+    painted(page); drawn = page.evaluate(DARK); key.click(); painted(page)
+    assert key.get_attribute('aria-pressed') == 'false' and page.evaluate(DARK) < drawn / 4 and drawn > 500
+    key.click(); painted(page); assert page.evaluate(DARK) == drawn and not page.problems
+
+@pytest.mark.parametrize('town', ['grevena', 'agios-nikolaos'])
+def test_no_line_in_the_key_without_steps_or_beside_measured_sidewalks(visit, town):
+    page = ready(visit(town=town), False); assert page.locator('#keys .k').count() and page.locator('#k-stairs').count() == 0 and not page.problems
