@@ -71,6 +71,9 @@ const Towns = (() => {
     let streets; const search = () => script('find.js').then(() => (streets ||= Find.names({ get, plain, sound, words }))), known = () => !!streets?.ready();
     const titles = a => [...both('area.'+a), ...(towns[a].also || [])]; // with its other names
     const choose = o => (o.missing ? toCoverage(o.missing.id) : o.street || o.place || o.area ? toStreet(o) : pick(o.town));
+    // The museums, stations and so on, from landmarks.js. They come after the first answer, which does not wait for them: undefined until then, and null when they did not come
+    let sights, coming; const NONE = { meant: [], whole: [], part: [] }, look = typed => (sights && typed.trim().length > 2 ? sights.find(typed, current(), titles) : NONE);
+    const landmarks = () => (coming ||= Promise.all([script('landmarks.js'), get('landmarks.json')]).then(([, file]) => { sights = Landmarks.names(file, streets, { plain, words }); }).catch(() => { sights = null; coming = null; }));
     let gone; // a municipality that was only guessed, and then chosen
     const toCoverage = id => { gone = id; misses?.leave(); location.href = 'coverage#' + id; }; // the town was looked for in vain, so it counts
     const toStreet = async o => { misses?.chose(); shut(); if (current()) close(); box.blur(); await (o.area ? openArea : o.place ? openPlace : openStreet)(o); label(); };
@@ -82,8 +85,8 @@ const Towns = (() => {
     // what is looked for in vain is counted by misses.js, which comes with the first letter typed
     let misses;
     const watch = () => (misses ? misses.type(box.value) : script('misses.js').then(() => { misses ||= Misses.search({ current: () => current() || 'greece', result: typed => {
-      if (!ready()) return null;
-      const found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length + streets.around(typed, current(), titles).length;
+      if (!ready() || sights === undefined) return null;
+      const found = streets.search(typed, current(), titles).streets.length + streets.near(typed, current(), titles).places.length + streets.around(typed, current(), titles).length + Object.values(look(typed)).flat().length;
       return { towns: cities(typed).length, streets: found, guessed: guess?.typed === typed && guess.found.length, missing: streets.missing(typed, !found)?.id || gone };
     } }); misses.type(box.value); }).catch(() => {}));
 
@@ -122,37 +125,50 @@ const Towns = (() => {
       const fit = cities(typed).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
       // a whole name goes before the start of one, and a town before a street that has only its last word typed
       const first = s => s.full || (s.sure && !fit.length);
-      const lost = asked.length > 2 && !fit.length && streets?.missing(asked, !hits.length && !by.places.length && !about.length); // before the streets, because many are named after a town
+      const seen = there ? look(typed) : NONE, any = Object.values(seen).some(x => x.length);
+      const lost = asked.length > 2 && !fit.length && streets?.missing(asked, !hits.length && !by.places.length && !about.length && !any); // before the streets, because many are named after a town
       found = [...(lost ? [{ missing: lost }] : []), ...fit.filter(sure), ...here, ...hits.filter(first), ...fit.filter(c => !sure(c)), ...hits.filter(s => !first(s))];
       // Schools and health services go before the streets when a word such as "school" was typed. Otherwise a street is meant, and a few come after the first streets
       const some = by.kind || !hits.length ? by.places : by.places.slice(0, 3), before = found.findIndex(o => o.street);
       found.splice(by.kind ? (before < 0 ? found.length : before) : Math.min(found.length, 5), 0, ...some);
       const from = found.findIndex(o => o.street); // the part of a neighbourhood's name comes after the first streets
       found.splice(from < 0 ? found.length : Math.min(found.length, from + 3), 0, ...part);
+      if (any) Landmarks.put(found, seen, first);
       const unseen = [more && T('street.more', { n: more }), by.places.length && by.more + by.places.length - some.length && T('spot.more', { n: by.more + by.places.length - some.length })].filter(Boolean).join(' ');
       fill('', numbered, number);
-      tell(asked.length > 1 && !there ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T('town.none'));
+      const late = asked.length > 2 && sights === undefined; // a landmark may still be found
+      tell(asked.length > 1 && !there ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T(late ? 'street.loading' : 'town.none'));
       mark(asked && found.length ? 0 : -1);
-      if (asked.length > 2 && there && !found.length) nearest(typed);
+      if (asked.length > 2 && there && !found.length && !late) nearest(typed);
     }
     /** Writes what was found into the list. lead stands above guesses, where the list covers the line below the box, which a screen reader reads out. */
     function fill(lead, numbered, number) {
-      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="a-missing" data-missing="${o.missing.id}" aria-selected="false"><i></i><span>${T('street.town_missing', { town: esc(o.missing.names[+(document.documentElement.lang === 'el')]) })}<br><span class="s">${esc(o.missing.why[+(document.documentElement.lang === 'el')])} <u>${T('street.town_why')}</u></span></span></li>` : o.area ? `<li role="option" id="s-${i}" data-area="${esc(o.area)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.area)}<br><span class="s">${document.documentElement.lang !== 'el' ? esc(o.en || latin(o.area)) + ', ' : ''}${T('hood.area')}, ${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}</span></span></li>` : o.place ? `<li role="option" id="s-${i}" data-place="${esc(o.place)}" data-in="${o.town}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.place)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.place) !== o.place ? esc(latin(o.place)) + '<br>' : ''}${o.outside ? T('spot.outside', { far: Find.far(o.far, T), town: esc(name(o.town)) }) : `${T('spot.'+o.kind)}, ${esc(o.next ? o.next[+(document.documentElement.lang === 'el')] : name(o.town))}`}${o.part && !o.outside && !o.next ? ', ' + T('town.district', { n: o.part }) : ''}</span></span></li>` : o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${greek(o.street)}${o.also ? ` (${greek(o.also)})` : ''}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.street) !== o.street ? esc(latin(o.street) + (o.also ? ` (${latin(o.also)})` : '')) + ', ' : ''}${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}${o === numbered ? `<br>${T('street.number', { number: esc(number) })}` : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
+      list.innerHTML = found.map((o, i) => o.missing ? `<li role="option" id="a-missing" data-missing="${o.missing.id}" aria-selected="false"><i></i><span>${T('street.town_missing', { town: esc(o.missing.names[+(document.documentElement.lang === 'el')]) })}<br><span class="s">${esc(o.missing.why[+(document.documentElement.lang === 'el')])} <u>${T('street.town_why')}</u></span></span></li>` : o.area ? `<li role="option" id="s-${i}" ${o.kind ? `data-kind="${o.kind}" data-landmark` : 'data-area'}="${esc(o.area)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.area)}<br><span class="s">${document.documentElement.lang !== 'el' ? esc(o.en || latin(o.area)) + ', ' : ''}${T(o.kind ? 'landmark.'+o.kind : 'hood.area')}, ${esc(o.beside ? o.beside[document.documentElement.lang] : name(o.town))}${o.part && !o.beside ? ', ' + T('town.district', { n: o.part }) : ''}${o.far ? '. ' + T('landmark.far', { far: Find.far(o.far, T) }) : ''}</span></span></li>` : o.place ? `<li role="option" id="s-${i}" data-place="${esc(o.place)}" data-in="${o.town}" aria-selected="false"><i class="spot-at"></i><span>${greek(o.place)}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.place) !== o.place ? esc(latin(o.place)) + '<br>' : ''}${o.outside ? T('spot.outside', { far: Find.far(o.far, T), town: esc(name(o.town)) }) : `${T('spot.'+o.kind)}, ${esc(o.next ? o.next[+(document.documentElement.lang === 'el')] : name(o.town))}`}${o.part && !o.outside && !o.next ? ', ' + T('town.district', { n: o.part }) : ''}</span></span></li>` : o.street ? `<li role="option" id="s-${i}" data-street="${esc(o.street)}" data-in="${o.town}" data-part="${o.part || ''}" aria-selected="false"><i class="way"></i><span>${greek(o.street)}${o.also ? ` (${greek(o.also)})` : ''}<br><span class="s">${document.documentElement.lang !== 'el' && latin(o.street) !== o.street ? esc(latin(o.street) + (o.also ? ` (${latin(o.also)})` : '')) + ', ' : ''}${esc(name(o.town))}${o.part ? ', ' + T('town.district', { n: o.part }) : ''}${o === numbered ? `<br>${T('street.number', { number: esc(number) })}` : ''}</span></span></li>` : (a => `<li role="option" id="a-${a}" data-town="${a}" aria-selected="false"><i class="mark ${kind(a)}"></i><span>${esc(name(a))}${planned(a) ? `<br><span class="s">${only(a)}</span>` : ''}</span></li>`)(o.town)).join('');
       if (lead) list.dataset.lead = lead; else delete list.dataset.lead;
       list.hidden = !found.length; box.setAttribute('aria-expanded', !!found.length);
       if (lead) tell(lead);
+    }
+    /** Fetches the landmarks. Once they are there the list is written again, unless the visitor has moved in it or left it. go: Enter was pressed before. */
+    function more(go) {
+      if (sights !== undefined) return;
+      landmarks().then(() => {
+        if (document.activeElement !== box || active > 0 || (list.hidden && !$('town-none').textContent)) return;
+        offer(box.value); if (go && found.length) choose(found[0]);
+      });
     }
     let names; // the street names, while they are on their way
     /** The street names come with the first letters typed, not with the page. Letters typed while they fail to come have asked for nothing themselves, so they ask once more. */
     function type() {
       offer(box.value);
-      if (ready() || box.value.trim().length < 2) return;
+      if (ready()) return more();
+      if (box.value.trim().length < 2) return;
       const again = () => {
         const go = waiting, at = active > 0 && found[active].town; waiting = false;
         if (document.activeElement !== box || (list.hidden && !$('town-none').textContent)) return; // the visitor has left the search
         offer(box.value);
         if (at) mark(found.findIndex(o => !o.street && o.town === at));
-        if (go && found.length) choose(found[Math.max(active, 0)]);
+        if (go && found.length) return choose(found[Math.max(active, 0)]);
+        more(go);
       };
       missing = false;
       const typed = box.value;
@@ -162,7 +178,7 @@ const Towns = (() => {
         missing = true; fault(e, 'loading the street names', true); again();
       });
     }
-    box.onfocus = () => { box.select(); search().catch(() => {}); }; // when it does not come, the first letters ask again and say so
+    box.onfocus = () => { if (sights === null) sights = undefined; box.select(); search().catch(() => {}); }; // when it does not come, the first letters ask again and say so
     box.onclick = () => { if (list.hidden && box.value === shown()) { box.select(); markAgain(box); offer(''); } }; // not in a name that was typed and not found: there a press puts the caret beside the letter to correct
     box.oninput = () => { waiting = false; watch(); type(); };
     box.onblur = () => { misses?.leave(); shut('keep'); label(); released(() => { if (document.activeElement !== box) tell(''); }); };
