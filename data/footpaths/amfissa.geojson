@@ -1,0 +1,7 @@
+{"type": "FeatureCollection", "features": [
+{"type": "Feature", "properties": {"id": "way/137841743", "settlement": "amfissa", "kind": "path", "name": null, "source": "osm", "date": "2012-02-01", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[22.378455, 38.527659], [22.378434, 38.527716]]}},
+{"type": "Feature", "properties": {"id": "way/137841749", "settlement": "amfissa", "kind": "path", "name": null, "source": "osm", "date": "2017-12-16", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[22.378925, 38.527303], [22.378974, 38.527308]]}},
+{"type": "Feature", "properties": {"id": "way/1241660803", "settlement": "amfissa", "kind": "path", "name": null, "source": "osm", "date": "2026-02-22", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[22.375622, 38.527794], [22.376029, 38.52789]]}},
+{"type": "Feature", "properties": {"id": "way/1481705538", "settlement": "amfissa", "kind": "path", "name": null, "source": "osm", "date": "2026-02-22", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[22.375249, 38.527925], [22.375548, 38.528095], [22.375608, 38.528106]]}},
+{"type": "Feature", "properties": {"id": "way/1481709938", "settlement": "amfissa", "kind": "path", "name": null, "source": "osm", "date": "2026-02-22", "joins": null}, "geometry": {"type": "LineString", "coordinates": [[22.376938, 38.527475], [22.376663, 38.527526]]}}
+]}

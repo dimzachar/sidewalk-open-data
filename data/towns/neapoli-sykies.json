@@ -26,7 +26,7 @@
   "views": [
    "plan"
   ],
-  "tools": [],
+  "tools": ["stepless"],
   "about": "neapoli-sykies",
   "layer": "https://sdigmap.tee.gov.gr/sdmquery/public/",
   "download": "neapoli-sykies"

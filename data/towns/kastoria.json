@@ -26,7 +26,7 @@
   "views": [
    "plan"
   ],
-  "tools": [],
+  "tools": ["stepless"],
   "about": "kastoria",
   "layer": "https://sdigmap.tee.gov.gr/sdmquery/public/",
   "download": "kastoria"

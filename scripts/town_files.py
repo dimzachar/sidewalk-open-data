@@ -123,9 +123,10 @@ def towns(data):
     def page(town, t):
         m = t['map']; own = {k for k in _sources(town, t) if k not in t.get('sources', {})}
         if own: m = {**m, 'source': own.pop()}
+        if 'file' in m and os.path.exists(f"{data}/links/{m['file']}.geojson") and {'routes', 'stepless'} & {*m['tools']}: m = {**m, 'links': m['file'] + '-links'}
         if 'file' not in m or 'walk' not in m['views']: return m
         after = m['views'].index('walk') + 1; found = f"places/{m['file']}"
-        return {**m, 'views': [*m['views'][:after], 'fix', *m['views'][after:]], **({'places': m['file'] + '-places'} if os.path.exists(f'{data}/{found}.json') else {}), **({'links': m['file'] + '-links'} if os.path.exists(f"{data}/links/{m['file']}.geojson") else {})}
+        return {**m, 'views': [*m['views'][:after], 'fix', *m['views'][after:]], **({'places': m['file'] + '-places'} if os.path.exists(f'{data}/{found}.json') else {})}
     return {town: page(town, t) for town, t in files(data).items()}
 
 def every_town(data, texts):
