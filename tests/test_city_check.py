@@ -2,6 +2,7 @@
 from collections import Counter
 import csv, json, math, re
 from pathlib import Path
+import again
 import pytest
 import read_athens_check
 from conftest import unfold
@@ -12,7 +13,7 @@ from test_report import flat as plain, report
 
 ROOT = Path(__file__).parent.parent
 SITE = ROOT / '_site'
-load = lambda n: json.loads((ROOT / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / n)
 with open(ROOT / 'data/checks/athens.csv', encoding='utf8', newline='') as f: TABLE = {int(r['row']): r for r in csv.DictReader(f)}
 CHECK, T = load('data/checks/athens.json'), load('site/text/city-check.json')
 SIDES = {s['row']: s for s in CHECK['sides']}

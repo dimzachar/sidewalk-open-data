@@ -1,5 +1,6 @@
 """What a phone has to download before it can use the map, and the packed files that keep it small."""
 from conftest import choose, press
+import again
 import gzip, json, re
 from pathlib import Path
 import pytest
@@ -144,7 +145,7 @@ def test_a_link_to_a_town_that_does_not_load_offers_the_others(visit):
 def test_packing_changes_no_value(visit, name, rows):
     page = ready(visit())
     got = page.evaluate("async n => Data.unpack(await (await fetch(n + '.json')).json()).map(p => ({...p, xy: p.xy, sides: [p.xl, p.xr].map(x => x ? x.length : 0)}))", name)
-    want = [f for f in json.loads((ROOT / f'data/{rows}.geojson').read_text(encoding='utf8'))['features'] if rows != 'athens' or f['properties']['district'] == name[-1]]
+    want = [f for f in again.read(ROOT / f'data/{rows}.geojson')['features'] if rows != 'athens' or f['properties']['district'] == name[-1]]
     assert len(got) == len(want) and any(all(g['sides']) for g in got)
     across = town_files.across(ROOT / 'data')[0]
     for g, f in zip(got, want):

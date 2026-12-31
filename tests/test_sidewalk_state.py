@@ -2,6 +2,7 @@
 from collections import Counter
 import json, re, sys
 from pathlib import Path
+import again
 import pytest
 import town_files
 from conftest import unfold
@@ -14,7 +15,7 @@ import build_dafni_ymittos as dafni, build_irakleio as irakleio
 from test_figures import amount
 
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
-load = lambda town: json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']
+load = lambda town: again.read(ROOT / f'data/{town}.geojson')['features']
 DATA = {town: load(town) for town in ('dafni-ymittos', 'irakleio')}
 WAYS = ('left', 'right', 'narrower', 'wider')
 state = lambda p, d: p.get(f'survey_sidewalk_{d}_condition')

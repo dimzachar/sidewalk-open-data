@@ -41,8 +41,8 @@ def unfold(page):
 def stretch(page, town, wanted):
     """Open the first stretch of a town for which wanted(its row in the dataset) holds, by its link. find() opens the narrowest stretch of a street instead.
     The page starts again, on its first view. Not for a town with districts or with its street names in a file of their own."""
-    import town_files
-    rows = json.loads((ROOT / f"data/{town_files.towns(ROOT / 'data')[town].get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']
+    import again, town_files
+    rows = again.read(ROOT / f"data/{town_files.towns(ROOT / 'data')[town].get('file', 'segments')}.geojson")['features']
     f = next(f for f in rows if f['properties']['settlement'] == town and wanted(f['properties'])); (a, b), (c, d) = f['geometry']['coordinates'][0], f['geometry']['coordinates'][-1]
     page.goto('about:blank'); page.goto(f"{page.site}#{town}/{f['properties']['id']}/{(b + d) / 2:.5f},{(a + c) / 2:.5f}")
     page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=f['properties']['street_name']); unfold(page)

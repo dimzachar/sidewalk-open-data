@@ -1,7 +1,8 @@
 """"A wider sidewalk close by": the streets it names are worked out again here, from the data, for every stretch of some towns that gets it."""
 from collections import defaultdict
-import json, math
+import math
 from pathlib import Path
+import again
 import pytest
 from shapely import STRtree
 from shapely.geometry import LineString
@@ -13,7 +14,7 @@ from test_whole_street import in_class, side
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
-load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / 'data' / n)
 BOX = '#feature-street-wider-nearby'
 
 def wide(c): return bool(c) and c[0] not in 'n<≤' and float(c.lstrip('>≥').split('-')[0]) >= 1.5

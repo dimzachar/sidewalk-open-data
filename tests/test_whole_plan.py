@@ -2,6 +2,7 @@
 from collections import defaultdict
 import json, math, re
 from pathlib import Path
+import again
 import pytest
 from shapely.geometry import LineString
 from conftest import choose, find, many
@@ -12,7 +13,7 @@ ROOT = Path(__file__).parent.parent
 TOWNS = json.loads(re.match(r'// (.*)', (ROOT / 'site/features/whole-plan.js').read_text(encoding='utf8'))[1])['towns']
 TEXT = json.loads((ROOT / 'site/text/whole-plan.json').read_text(encoding='utf8'))
 WIDTH, GAP = 'city_plan_street_width_m', 300
-streets = lambda town: json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']
+streets = lambda town: again.read(ROOT / f'data/{town}.geojson')['features']
 on_foot = lambda p: bool(p.get('survey_pedestrian_street')) or p['road_class'] in ('pedestrian', 'steps')
 
 def expected(town, WIDTH=WIDTH):

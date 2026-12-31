@@ -2,6 +2,7 @@
 import json, os, re
 from collections import defaultdict
 from pathlib import Path
+import again
 import pytest
 from conftest import ask_once, many, plain
 from pyproj import Transformer
@@ -13,7 +14,7 @@ from test_map import ready
 
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
-ROWS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']]
+ROWS = [f['properties'] for f in again.read(ROOT / 'data/athens.geojson')['features']]
 CAN, SIDES = {'private', 'stalls', 'tables'}, ('left', 'right')
 LOOSE = {(p['id'], d): (p, kinds) for p in ROWS for d in SIDES if p[f'survey_sidewalk_{d}_class_m'] == '>2.0' and (kinds := CAN & set((p[f'survey_obstacles_{d}'] or '').split(';')))}
 
@@ -75,7 +76,7 @@ def test_the_letter_about_a_place_does_too(visit, kind):
 def test_every_place_with_such_things_nearby_has_them(kind):
     """The blocks of the drawing are those that count, so a place without any has no such block within its 150 m, also counted by straight distance."""
     to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform; t = json.loads((ROOT / f'_site/{kind}/athens.json').read_text(encoding='utf8'))
-    lines = {f['properties']['id']: LineString([to_m(*c) for c in f['geometry']['coordinates']]) for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']}
+    lines = {f['properties']['id']: LineString([to_m(*c) for c in f['geometry']['coordinates']]) for f in again.read(ROOT / 'data/athens.geojson')['features']}
     on = defaultdict(set)
     for i, d in LOOSE: on[LOOSE[i, d][0]['street_name']].add(i)
     for s in t['places']:

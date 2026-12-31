@@ -24,7 +24,7 @@
     const s = Share.find(near.filter(s => s.town === town).map(s => ({ ...s, xy: s.line })), { id: q.get('street'), lat, lon });
     if (!s) return null;
     Object.assign(self, { TEXT, put }); // picture.js and nameless.js find them there, where the map page has them
-    const name = s.street_name || names[s.id];
+    const name = x.accents?.[s.street_name] || s.street_name || names[s.id]; // the open dataset has the name of the source
     return { s, ...Picture.texts({ T, num, lang, name: name || T('card.unnamed'), beside: name ? '' : await unnamed(town, s) }, s, Picture.facts(s), x.index) };
   }
 

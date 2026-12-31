@@ -1,5 +1,5 @@
 """"How far in 10 minutes?" in the tool "Wheelchair, pram": worked out again here from the data, and what the page says about it."""
-import heapq, json, math, re
+import again, heapq, math, re
 from collections import defaultdict
 from pathlib import Path
 import pytest
@@ -13,7 +13,7 @@ TOWNS = town_files.towns(ROOT / 'data')
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 WITH = [n for n, t in TOWNS.items() if 'routes' in t['tools']]
 BOX, FAR = '#feature-map-who-fits', 1.2 * 60 * 10
-load = lambda name: json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']
+load = lambda name: again.read(ROOT / f'data/{name}.geojson')['features']
 near = lambda page: page.evaluate("async () => (await import('./features/who-fits.js')).default.near")
 
 def opened(page, who=None):

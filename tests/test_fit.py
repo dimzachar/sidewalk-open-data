@@ -1,6 +1,7 @@
 """The first line of a street's card: whether a sidewalk of this stretch is wide enough for a wheelchair (site/fit.js). Worked out again here from the dataset."""
-import json, re
+import re
 from pathlib import Path
+import again
 import pytest
 import town_files
 from conftest import press, stretch
@@ -28,7 +29,7 @@ def verdict(p):
     tight = {d for d in least if least[d] is not None and least[d] < NEED}
     return 'wide' if not tight else 'squeezed' if all(d in tight or side(p, d, NEED) == 'narrow' for d in least) else 'squeezed_one'
 
-def rows(name): return [f['properties'] for f in json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']]
+def rows(name): return [f['properties'] for f in again.read(ROOT / f'data/{name}.geojson')['features']]
 
 def test_the_card_judges_every_stretch_as_the_dataset_says(visit):
     page = ready(visit(), False); seen = set()

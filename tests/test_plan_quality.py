@@ -2,6 +2,7 @@
 import csv, json, re, sys
 from collections import Counter
 from pathlib import Path
+import again
 import pytest
 import town_files
 from conftest import unfold
@@ -19,7 +20,7 @@ from shapely.geometry import LineString
 
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 TOWNS = town_files.towns(ROOT / 'data')
-DATA = {town: json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'] for town in read.MAPS}
+DATA = {town: again.read(ROOT / f'data/{town}.geojson')['features'] for town in read.MAPS}
 SIDES = ('left', 'right')
 FINE = {'both_good', 'both_high', 'both_excellent', 'high', 'paving_good'}      # no reason to write
 WORST = {'both_not_good', 'both_very_low', 'very_low', 'paving_poor', 'poor_quality'}

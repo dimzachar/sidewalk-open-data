@@ -2,6 +2,7 @@
 import json, re
 from collections import defaultdict
 from pathlib import Path
+import again
 import pytest
 import town_files
 from conftest import find, stretch
@@ -23,7 +24,7 @@ def answers(page, status, body):
 def test_every_named_street_can_be_pressed_and_same_names_are_told_apart():
     for town, t in TOWNS.items():
         names = json.loads((ROOT / f"data/{t['names']}.json").read_text(encoding='utf8')) if 'names' in t else {}; on = defaultdict(set)
-        for f in json.loads((ROOT / f"data/{t.get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']:
+        for f in again.read(ROOT / f"data/{t.get('file', 'segments')}.geojson")['features']:
             p = f['properties']; name = p.get('street_name') or names.get(p['id'])
             if p['settlement'] == town and name: on[name].add(p['id'])
         known, same = built(f'names/{town}'), built(town); known.pop('', None); same.pop('|', None); assert known.keys() == on.keys() and {n for n, s in known.items() if s} == same.keys(), town

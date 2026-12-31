@@ -1,6 +1,7 @@
 """The page of the schools with only narrow or missing sidewalks: every street beside a school counts, and what is unknown is never listed."""
 import json, re
 from pathlib import Path
+import again
 import pytest
 from conftest import greek_name
 from shapely.geometry import Point, Polygon
@@ -76,7 +77,7 @@ def test_no_listed_school_has_a_wide_side_in_the_towns_own_columns():
     """Read again from the dataset, not through the open dataset."""
     assert sum(len(t['listed']) for t in TOWNS.values()) > 20
     for n, t in TOWNS.items():
-        rows = {f['properties']['id']: f['properties'] for f in json.loads((ROOT / f"data/{FILES[n]['map'].get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']}
+        rows = {f['properties']['id']: f['properties'] for f in again.read(ROOT / f"data/{FILES[n]['map'].get('file', 'segments')}.geojson")['features']}
         for x in t['listed']:
             assert x['streets']
             for s, sides in x['streets']:

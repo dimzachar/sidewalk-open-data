@@ -1,14 +1,14 @@
 """Athens is loaded one district at a time, by the district that the survey gives each record. What lies on a border must not be lost with that.
 The letter about such a street is tested in test_ramps_in_letters.py."""
-import json
 from collections import Counter, defaultdict
 from pathlib import Path
+import again
 from conftest import details, street_of
 from find_work import divided
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
-load = lambda n: json.loads((ROOT / f'data/{n}.geojson').read_text(encoding='utf8'))['features']
+load = lambda n: again.read(ROOT / f'data/{n}.geojson')['features']
 STREETS, RECORDS = load('athens'), load('athens-access')
 
 def test_the_card_and_the_map_show_the_crossings_and_ramps_that_the_next_district_counts(visit):

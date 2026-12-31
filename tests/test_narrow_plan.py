@@ -2,6 +2,7 @@
 from collections import defaultdict
 import json, re
 from pathlib import Path
+import again
 import pytest
 from conftest import street_of
 from test_map import ready
@@ -10,7 +11,7 @@ ROOT = Path(__file__).parent.parent
 TOWNS = json.loads(re.match(r'// (.*)', (ROOT / 'site/features/narrow-plan.js').read_text(encoding='utf8'))[1])['towns']
 TEXT = json.loads((ROOT / 'site/text/narrow-plan.json').read_text(encoding='utf8'))
 WIDTH = 'city_plan_street_width_m'
-rows = lambda town: [f['properties'] for f in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']]
+rows = lambda town: [f['properties'] for f in again.read(ROOT / f'data/{town}.geojson')['features']]
 km = lambda some: f"{sum(p['length_m'] for p in some) / 1000:.1f}"
 
 def planned(town):

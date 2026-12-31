@@ -1,6 +1,7 @@
 """Sidewalks in poor condition by width: counted only where the survey says both, on the same side, and never called accessible."""
+import again
 from conftest import details, painted, street_of
-import json, re
+import re
 from collections import defaultdict
 from pathlib import Path
 import pytest
@@ -9,7 +10,7 @@ from test_map import colours, english, ready
 
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
-ROWS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']]
+ROWS = [f['properties'] for f in again.read(ROOT / 'data/athens.geojson')['features']]
 STREETS = [p for p in ROWS if not p['survey_pedestrian_street'] and not p['survey_steps']]
 sides = lambda p: [(p[f'survey_sidewalk_{d}_class_m'], p[f'survey_sidewalk_{d}_condition']) for d in ('left', 'right')]
 km = lambda rows: sum(p['length_m'] for p in rows) / 1000

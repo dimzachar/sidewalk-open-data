@@ -4,7 +4,7 @@ import json, re, shutil
 from collections import defaultdict
 from pathlib import Path
 import pytest
-import build_health, near_ramps, town_files
+import again, build_health, near_ramps, town_files
 from pyproj import Transformer
 from shapely import STRtree, transform
 from shapely.geometry import LineString, Point, Polygon
@@ -12,7 +12,7 @@ from test_map import colours, ready
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
-load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / 'data' / n)
 WALKED = [n for n, t in TOWNS.items() if 'file' in t and 'walk' in t['views']]
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 metres = lambda g: transform(g, to_m, interleaved=False)

@@ -11,7 +11,7 @@ data/renamed_streets.csv keeps the old names, because the presses on "I can't pa
 tests/test_one_alphabet.py finds a name that this has not been run on.
 """
 import csv, json, os, re
-import town_files
+import accents, town_files
 
 DATA = os.path.join(os.path.dirname(__file__), '..', 'data')
 LOOKS = dict(zip('ABEZHIKMNOPTYXaeikopuvxyoóíáéύúµ', 'ΑΒΕΖΗΙΚΜΝΟΡΤΥΧαεικορυνχγοόίάέύύμ'))
@@ -31,12 +31,17 @@ def english(name):
     return HALF.sub(lambda m: m[0] if re.search(f'[{GREEK}]', out := ''.join(back.get(c, c) for c in m[0])) else out, name)
 
 def read_renamed(data=DATA):
-    """{town: {old name of a street: its name now}}"""
+    """{town: {old name of a street in data/: its name there now}}"""
     out = {}
     if not os.path.exists(f'{data}/renamed_streets.csv'): return out
     with open(f'{data}/renamed_streets.csv', encoding='utf8') as f:
         for r in csv.DictReader(f): out.setdefault(r['town'], {})[r['old']] = r['new']
     return out
+
+def read_moved(data=DATA):
+    """{town: {a name that a street had on the site: the one it has now}}: those of read_renamed(), and the names that got their accents (accents.py)"""
+    shown, old = accents.table(data), read_renamed(data)
+    return {t: {**{was: shown.get(t, {}).get(now, now) for was, now in old.get(t, {}).items()}, **shown.get(t, {})} for t in sorted({*old, *shown})}
 
 def _change(path, find, to):
     """Writes only the names anew, so that everything else in the file stays as it is."""

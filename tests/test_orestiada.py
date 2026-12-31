@@ -2,6 +2,7 @@
 import csv, json, re, sys
 from collections import Counter
 from pathlib import Path
+import again
 import pytest
 from shapely.geometry import LineString
 from shapely.strtree import STRtree
@@ -16,7 +17,7 @@ import build_orestiada as build
 import town_files
 from test_figures import amount
 
-load = lambda n: json.loads((ROOT / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / n)
 FEATURES = load('data/orestiada.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
 TOWN = load('data/towns/orestiada.json')

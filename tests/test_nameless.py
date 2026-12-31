@@ -3,6 +3,7 @@ import html, json, math, re
 from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote
+import again
 import pytest
 import pack_tables, town_files
 from conftest import unfold
@@ -16,7 +17,7 @@ TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', R
 SINCE = '2026-12-27'
 
 def rows(town):
-    t = TOWNS[town]; read = lambda n: json.loads((ROOT / f'data/{n}').read_text(encoding='utf8')); names = read(t['names'] + '.json') if 'names' in t else {}
+    t = TOWNS[town]; read = lambda n: again.read(ROOT / f'data/{n}'); names = read(t['names'] + '.json') if 'names' in t else {}
     return {f['properties']['id']: (f['properties'].get('street_name') or names.get(f['properties']['id']), f['geometry']['coordinates'], f['properties']) for f in read(t.get('file', 'segments') + '.geojson')['features'] if f['properties']['settlement'] == town}
 
 def away(c, line):

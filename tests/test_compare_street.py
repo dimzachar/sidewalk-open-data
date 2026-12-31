@@ -2,13 +2,14 @@
 from collections import defaultdict
 import json, re
 from pathlib import Path
+import again
 import pytest
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
 TEXT = json.loads((ROOT / 'site/text/compare-street.json').read_text(encoding='utf8'))
 AT = '#feature-street-compare-street'
-rows = lambda town: [{**p, 'at': f['geometry']['coordinates'][0]} for f in json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'] for p in [f['properties']]
+rows = lambda town: [{**p, 'at': f['geometry']['coordinates'][0]} for f in again.read(ROOT / f'data/{town}.geojson')['features'] for p in [f['properties']]
                      if p['road_class'] not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street') and not p.get('survey_steps')]
 in_class = lambda w: None if w is None else 'none' if w == 0 else '<1.0' if w < 1 else '1.0-1.5' if w < 1.5 else '1.5-2.1' if w <= 2.1 else '2.1-3.0' if w <= 3 else '>3.0'
 plan = lambda w: None if not w else '<6' if w < 6 else '6-9' if w < 9 else '9-13' if w <= 13 else '>13'
@@ -56,7 +57,7 @@ def test_an_unknown_side_is_not_compared_and_a_pedestrian_street_neither(visit):
     page = visit(); some, widths = of('ilioupoli')
     street = next(p for p in some if widths(p) == [None, None])
     box = opened(page, 'ilioupoli', street); assert box.inner_text().count('cannot be compared') == 2 and box.locator('li[data-here]').count() == 0 and box.locator('li').count() > 2
-    foot = next(f for f in json.loads((ROOT / 'data/ilioupoli.geojson').read_text(encoding='utf8'))['features'] if f['properties']['road_class'] == 'pedestrian')
+    foot = next(f for f in again.read(ROOT / 'data/ilioupoli.geojson')['features'] if f['properties']['road_class'] == 'pedestrian')
     box = opened(page, 'ilioupoli', {**foot['properties'], 'at': foot['geometry']['coordinates'][0]}); assert 'no sidewalk to compare' in box.inner_text() and box.locator('li').count() == 0 and not page.problems
 
 def test_it_works_on_a_phone_in_greek_and_says_what_kind_of_width_it_is(visit):

@@ -1,6 +1,7 @@
 """Thessaloniki: widths measured on the municipality's base map, which is neither a survey of widths nor dated."""
+import again
 from conftest import choose, views, details, find
-import csv, json, sys
+import csv, sys
 import town_files
 from pathlib import Path
 import pytest
@@ -12,7 +13,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import build_thessaloniki as build
 from test_map import colours, english, ready
 
-load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / 'data' / n)
 FEATURES = load('thessaloniki.geojson')['features']
 ROWS = [f['properties'] for f in FEATURES]
 TOWN = town_files.towns(ROOT / 'data')['thessaloniki']
@@ -27,7 +28,7 @@ def test_ids_are_unique_and_places_are_inside_the_municipality():
 
 def test_csv_and_geojson_hold_the_same_data():
     with open(ROOT / 'data/thessaloniki.csv', encoding='utf-8-sig', newline='') as f:
-        assert list(csv.DictReader(f)) == [{k: '' if v is None else str(v) for k, v in p.items()} for p in ROWS]
+        assert list(csv.DictReader(f)) == [{k: '' if v is None else str(v) for k, v in f['properties'].items()} for f in again.read(ROOT / 'data/thessaloniki.geojson', as_published=True)['features']]
 
 def test_every_width_is_from_the_base_map_and_has_enough_readings():
     """A new *_m column fails here until it gets a source of its own."""

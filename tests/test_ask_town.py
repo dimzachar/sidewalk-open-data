@@ -3,6 +3,7 @@ from collections import defaultdict
 import json, math, re
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+import again
 import pytest
 from shapely.geometry import LineString
 import town_files
@@ -15,7 +16,7 @@ from figures import put
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
-load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / 'data' / n)
 SOURCES = load('published_widths.json')['sources']
 BOX = '#feature-street-ask-town'
 LETTERS = town_files.letters(ROOT / 'data')

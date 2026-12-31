@@ -11,7 +11,7 @@ An address holds the Greek name in Latin letters. Renaming a point in OpenStreet
 import collections, functools, hashlib, html, json, math, multiprocessing, os
 import numpy as np
 from PIL import Image, ImageDraw
-import build_town_pictures as B, kept_pictures, town_files
+import again, build_town_pictures as B, kept_pictures, town_files
 from build_neighbourhoods import AROUND
 from latin import latin, slug
 
@@ -67,7 +67,7 @@ def chart(lines, C, lon, lat):
 def draw(job):
     """Some neighbourhoods of one town: {point: what areas.json says}"""
     town, t, areas, out, C, T, credits, host = job; told = {}
-    with open(f'{out}/data/v1/towns/{town}.json', encoding='utf8') as f: stretches = json.load(f)['stretches']
+    stretches = again.read(f'{out}/data/v1/towns/{town}.json')['stretches']
     able = 'walk' in t['views'] and 'obstacles' not in t['views']
     if able:
         limit, upto = B.LIMITS.get(t.get('walk_classes'), 1.5), 'or less' in T[f'headline.{town}']['en']; m = B.measure(town, t, stretches, upto)

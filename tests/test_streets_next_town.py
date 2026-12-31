@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from urllib.parse import quote
+import again
 import pytest
 import town_files
 from test_map import TEXT, english
@@ -9,7 +10,7 @@ from test_ask_town import BOX
 
 ROOT = Path(__file__).parent.parent
 NEXT = json.loads((ROOT / 'data/streets_next_town.json').read_text(encoding='utf8')); PLACES = NEXT['municipalities']; LETTERS = town_files.letters(ROOT / 'data'); TOWNS = town_files.towns(ROOT / 'data')
-features = lambda town: json.loads((ROOT / f'data/{TOWNS[town].get("file", "segments")}.geojson').read_text(encoding='utf8'))['features']
+features = lambda town: again.read(ROOT / f'data/{TOWNS[town].get("file", "segments")}.geojson')['features']
 rows = lambda town: {f['properties']['id']: f['properties'] for f in features(town)}
 
 def one(town, kind, known):

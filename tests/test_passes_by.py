@@ -1,6 +1,7 @@
 """The schools and health services that the question to the municipal council and the proposals of the districts name beside a street: measured again here, without the code that wrote them."""
 import html, json, math, re
 from pathlib import Path
+import again
 import pytest
 from shapely.geometry import LineString, Point, Polygon
 import town_files
@@ -17,7 +18,7 @@ def test_towns_and_districts_name_what_their_streets_pass(): assert {'athens', '
 
 def measure(town, lines):
     """Every place named in these lines is at most 25 m from a stretch of that street without a wide enough side."""
-    most = 1 if town == 'athens' else 1.5; rows = read(f'_site/data/v1/towns/{town}.json')['stretches']
+    most = 1 if town == 'athens' else 1.5; rows = again.read(ROOT / f'_site/data/v1/towns/{town}.json')['stretches']
     k = math.cos(math.radians(rows[0]['line'][0][1])) * 111320; flat = lambda line: [(x * k, y * 110950) for x, y in line]
     file = FILES[town]['map'].get('file'); places = read(f'data/places/{file}.json')['places'] if file else read('data/places.json'); shape = lambda p: Polygon(flat(p['outline'])).buffer(0) if 'outline' in p else Point(flat([p['xy']])[0])
     drawn = [(p['kind'], shape(p)) for p in places if 'outline' in p]; ground = lambda p: [g for kind, g in drawn if kind == p['kind'] and g.distance(shape(p)) <= 1] or [shape(p)]      # a school is often a point in grounds that have no name

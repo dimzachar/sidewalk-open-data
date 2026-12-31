@@ -1,6 +1,7 @@
 """Finding a street by its name, or the one nearest to the visitor."""
 import json, re
 from pathlib import Path
+import again
 import pytest
 from conftest import find, details, tap
 from test_map import TEXT, english, ready
@@ -18,7 +19,7 @@ def look(page, typed):
 
 def rows(town):
     t = TOWNS[town]; names = json.loads((ROOT / f"data/{t['names']}.json").read_text(encoding='utf8')) if 'names' in t else {}
-    for f in json.loads((ROOT / f"data/{t.get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']:
+    for f in again.read(ROOT / f"data/{t.get('file', 'segments')}.geojson")['features']:
         p = f['properties']
         if p['settlement'] == town: yield {**p, 'street_name': names.get(p['id']) or p.get('street_name'), 'line': f['geometry']['coordinates']}
 

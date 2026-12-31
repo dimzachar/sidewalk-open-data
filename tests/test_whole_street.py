@@ -2,6 +2,7 @@
 from collections import defaultdict
 import json, math
 from pathlib import Path
+import again
 import pytest
 from shapely.geometry import LineString
 import town_files
@@ -12,7 +13,7 @@ from figures import figure
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
-load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
+load = lambda n: again.read(ROOT / 'data' / n)
 GAP = 300
 LEAST = lambda c: (-1 if c == 'none' else 0 if c[0] in '<≤' else float(c.strip('>≥').split('-')[0]) + (.01 if c[0] == '>' else 0))
 

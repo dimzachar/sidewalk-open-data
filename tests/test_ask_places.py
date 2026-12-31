@@ -2,7 +2,7 @@
 import json, math
 from collections import Counter
 from pathlib import Path
-import again, ask_places as A
+import accents, again, ask_places as A
 from shapely import STRtree
 from shapely.geometry import LineString, Point
 from near_ramps import metres
@@ -56,12 +56,12 @@ def test_each_place_and_each_row_stands_on_a_line_of_its_own():
 
 def test_every_street_can_be_asked_for_by_name_and_only_those_that_have_one():
     """The names of the tool that reads the widths, and the second ones of the search box."""
-    also = {(t, n, s) for t, n, s in read('street-names.json')['also']}; seen = set()
+    also = {(t, n, s) for t, n, s in read('street-names.json')['also']}; seen = set(); now = lambda town, name: accents.table().get(town, {}).get(name, name)      # the search box has the name with its accent, and this the one of the dataset
     for town in read('data/v1/index.json')['towns']:
         file = read(f'ask/streets/{town}.json'); known = set(read(f'data/v1/streets/{town}.json'))
         assert {r[0] for r in file['streets'] if len(r) == 6} == known, town
         for name, latin, words, heard, long, cut, *second in file['streets']:
-            assert name in known and long > 0 and len(words.split()) == len(heard.split()) > max(cut, default=0); seen |= {(town, name, s) for s in second}
+            assert name in known and long > 0 and len(words.split()) == len(heard.split()) > max(cut, default=0); seen |= {(town, now(town, name), s) for s in second}
     assert seen == also and A.spelled('Ελ. Βενιζέλου') == (['ελ', 'βενιζελου'], [0]) and A.spelled('Λεωφόρος Αλεξάνδρας') == (['αλεξανδρασ'], [])
 
 def test_the_words_for_slips_are_those_of_the_names_and_towns_that_sound_the_same_are_told_apart():

@@ -2,13 +2,14 @@
 from collections import defaultdict
 import json, re
 from pathlib import Path
+import again
 import pytest
 import town_files
 from conftest import street_of
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
-ROWS = [f['properties'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features']]
+ROWS = [f['properties'] for f in again.read(ROOT / 'data/athens.geojson')['features']]
 TEXT = json.loads((ROOT / 'site/text/wide-road.json').read_text(encoding='utf8'))
 sides = lambda p: {p['survey_sidewalk_left_class_m'], p['survey_sidewalk_right_class_m']}
 km = lambda rows: f"{sum(p['length_m'] for p in rows) / 1000:.1f}"
@@ -60,7 +61,7 @@ def widths(p): return [p['survey_sidewalk_narrower_m'], p['survey_sidewalk_wider
 
 @pytest.mark.parametrize('town', ['chania', 'lykovrysi-pefki', 'larissa', 'dafni-ymittos', 'irakleio'])
 def test_other_towns_are_judged_at_a_metre_and_a_half(visit, town):
-    rows = [f['properties'] for f in town_files.inside(ROOT / 'data', json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']) if f['properties']['id'] not in town_files.rebuilt(ROOT / 'data')]      # those in the next municipality and those rebuilt after the recording are in no list of problems
+    rows = [f['properties'] for f in town_files.inside(ROOT / 'data', again.read(ROOT / f'data/{town}.geojson')['features']) if f['properties']['id'] not in town_files.rebuilt(ROOT / 'data')]      # those in the next municipality and those rebuilt after the recording are in no list of problems
     read = [p for p in rows if p['road_class'] not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street') and (p['survey_road_width_m'] or 0) >= 8 and None not in widths(p)]
     thin = [p for p in read if max(widths(p)) < 1.5]; want = defaultdict(float)
     for p in thin: want[p['street_name']] += p['length_m']

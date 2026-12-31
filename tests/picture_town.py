@@ -2,7 +2,7 @@
 import csv, json, re
 from collections import Counter
 from pathlib import Path
-import town_files
+import again, town_files
 from conftest import choose
 from test_map import colours, english, ready
 
@@ -12,7 +12,7 @@ WALKS, ROADS = ('survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m')
 class Town:
     def __init__(self, name):
         self.name = name; self.file = json.loads((ROOT / f'data/towns/{name}.json').read_text(encoding='utf8'))
-        self.features = json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']; self.rows = [f['properties'] for f in self.features]
+        self.features = again.read(ROOT / f'data/{name}.geojson')['features']; self.rows = [f['properties'] for f in self.features]
 
     def metres(self, columns, street=None, rows=None):
         m = Counter()
@@ -36,7 +36,7 @@ class Town:
     def check_data(self, classes):
         """classes: the columns with widths, and the classes that the plan prints for each."""
         with open(ROOT / f'data/{self.name}.csv', encoding='utf-8-sig', newline='') as f:
-            assert list(csv.DictReader(f)) == [{k: '' if v is None else str(v) for k, v in p.items()} for p in self.rows]
+            assert list(csv.DictReader(f)) == [{k: '' if v is None else str(v) for k, v in f['properties'].items()} for f in again.read(ROOT / f'data/{self.name}.geojson', as_published=True)['features']]
         ids = [p['id'] for p in self.rows]; assert len(set(ids)) == len(ids) and max(map(len, ids)) <= 20
         assert {k for p in self.rows for k in p if k.endswith('_m')} == {'length_m', *classes, 'clear_passage_m'}
         for k, v in classes.items(): assert {p[k] for p in self.rows} == set(v) | {None}, k

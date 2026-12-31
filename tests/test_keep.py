@@ -1,12 +1,13 @@
 """A list stops at 60 streets on the page. The button under it saves all of them as a table, which says what the list says."""
-import csv, io, json, re
+import csv, io, re
 from collections import defaultdict
 from pathlib import Path
+import again
 import pytest
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
-rows = lambda name: [f['properties'] for f in json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']]
+rows = lambda name: [f['properties'] for f in again.read(ROOT / f'data/{name}.geojson')['features']]
 
 def saved(page, box, name):
     """The table that the button gives, after the list was opened and shown in full."""

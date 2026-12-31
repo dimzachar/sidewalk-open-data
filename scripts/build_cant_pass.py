@@ -8,7 +8,7 @@ cant-pass/unnamed/<town>.json {spot: {ids, at, how}}: the streets without a name
 
 Stretches with the same name at most 300 m apart are one street, as in city_streets.py. A name that only one street has needs no spot. Otherwise the spot is
 the middle of the street, "lat,lon" to about 100 m. The presses are stored under name and spot, so a street that is moved in the data starts again at nothing.
-A street that is renamed starts at nothing too, unless data/renamed_streets.csv has its old name (one_alphabet.py): the Worker then moves its presses to the new one.
+A street that is renamed starts at nothing too, unless data/renamed_streets.csv or data/accents.csv has its old name (one_alphabet.read_moved): the Worker then moves its presses to the new one.
 """
 from collections import defaultdict
 import json, math, os
@@ -34,7 +34,7 @@ def build(data, out, towns):
     def read(name): return again.read(f'{data}/{name}')
     def write(name, x):
         with open(f'{out}/cant-pass/{name}.json', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
-    renamed = one_alphabet.read_renamed(data)
+    renamed = one_alphabet.read_moved(data)
     os.makedirs(f'{out}/cant-pass/names'); os.makedirs(f'{out}/cant-pass/unnamed')
     for town, t in towns.items():
         names = read(t['names'] + '.json') if 'names' in t else {}; rows = [(f['properties'], f['geometry']['coordinates']) for f in read(t.get('file', 'segments') + '.geojson')['features']]

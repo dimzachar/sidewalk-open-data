@@ -2,6 +2,7 @@
 from collections import Counter
 import csv, json, re
 from pathlib import Path
+import again
 import pytest
 import town_files
 from conftest import choose
@@ -58,7 +59,7 @@ def km(m, lang): return figure(m / 1000, lang, 1)
 def opening(town, lang):
     """The lines about the sidewalks, counted here from the town's own file."""
     if town not in FIGURE: return []
-    T = lambda key: TEXT[key][lang]; rows = [p for f in town_files.inside(ROOT / 'data', json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features']) if (p := f['properties'])['road_class'] not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street')]
+    T = lambda key: TEXT[key][lang]; rows = [p for f in town_files.inside(ROOT / 'data', again.read(ROOT / f'data/{town}.geojson')['features']) if (p := f['properties'])['road_class'] not in ('pedestrian', 'steps') and not p.get('survey_pedestrian_street')]
     sides = [[('none' if p.get(f'visit_sidewalk_{d}_max_m') == 0 else p.get(f'survey_sidewalk_{d}_class_m') or p.get(f'visit_sidewalk_{d}_max_m'), p.get(f'outline_sidewalk_{d}_width_m', p.get(f'basemap_sidewalk_{d}_m'))) for d in ('left', 'right')] for p in rows]; known = lambda v: any(x is not None for x in v); every = sum(p['length_m'] for p in rows)
     if FIGURE[town] == 'none':
         none, both = (sum(p['length_m'] for p, v in zip(rows, sides) if all(f(x) for x in v)) for f in (lambda x: x[0] == 'none', known))
@@ -180,6 +181,6 @@ def test_the_report_prints_the_same_text(visit, town, locale):
 
 @pytest.mark.parametrize('town, button', [('athens-7', '#sum-print'), ('athens-1', '#sum-all')])      # the longest reports there are
 def test_with_presses_too_the_report_still_fits_on_four_pages(visit, town, button):
-    page = visit(town=town, locale='el-GR'); here = {p['street_name'] for f in json.loads((ROOT / 'data/athens.geojson').read_text(encoding='utf8'))['features'] if str((p := f['properties'])['district']) == town[-1]}
+    page = visit(town=town, locale='el-GR'); here = {p['street_name'] for f in again.read(ROOT / 'data/athens.geojson')['features'] if str((p := f['properties'])['district']) == town[-1]}
     numbers(page, *([n, '', 100 - i, '2026-12-27'] for i, n in enumerate([n for n, split in built('names/athens').items() if not split and n in here][:7]))); page.reload()
     assert len(report(page, button)) <= 4 and section(page, 'cant-pass').locator('tbody tr').count() == 5 and section(page, 'question').count() == 1 and not page.problems
