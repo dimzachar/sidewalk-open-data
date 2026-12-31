@@ -156,18 +156,18 @@ def test_it_says_what_the_picture_and_the_list_say(town):
 
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
 def test_a_visitor_copies_it_from_the_fold_of_the_report(visit, locale):
-    page = opened(visit, 390, 844, locale=locale, town='rafina'); box = page.locator('#sum-ask'); area = box.locator('textarea'); area.wait_for(); want = {k: '\n\n'.join(v) for k, v in read('rafina-question.json').items()}
-    assert area.input_value() == want['el'] and area.get_attribute('lang') == 'el' and box.locator('details').count() == (locale == 'en-GB')
-    assert box.locator('a').get_attribute('href').endswith('/arthro-150') and '5314/2026' in box.locator('a').text_content()
-    if locale == 'en-GB': box.locator('summary').click(); assert box.locator('details p').text_content() == want['en']
+    page = opened(visit, 390, 844, locale=locale, town='rafina'); box = page.locator('#sum-ask'); area = box.locator('> textarea'); area.wait_for(); want = {k: '\n\n'.join(v) for k, v in read('rafina-question.json').items()}
+    assert area.input_value() == want['el'] and area.get_attribute('lang') == 'el' and box.locator('details:not(.own)').count() == (locale == 'en-GB')
+    law = box.locator('> p a'); assert law.get_attribute('href').endswith('/arthro-150') and '5314/2026' in law.text_content()
+    if locale == 'en-GB': box.locator('details:not(.own) summary').click(); assert box.locator('details:not(.own) p').text_content() == want['en']
     else: assert english(page) <= {'CC', 'BY', 'VMC'}      # the licence and the name of the source
     page.evaluate("() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.kept = t; } }, configurable: true }); }")
-    area.fill(want['el'] + '!'); box.locator('button').first.click(); page.wait_for_function('window.kept'); assert page.evaluate('window.kept') == want['el'] + '!' and box.locator('[role=status]').text_content()
+    area.fill(want['el'] + '!'); box.locator('button').first.click(); page.wait_for_function('window.kept'); assert page.evaluate('window.kept') == want['el'] + '!' and box.locator('> [role=status]').text_content()
     page.evaluate("() => { navigator.clipboard.writeText = async () => { throw Error('no'); }; }"); box.locator('button').first.click(); page.wait_for_function("getSelection().toString().length > 100 || document.activeElement.tagName === 'TEXTAREA'")
     assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
 
 def test_it_follows_the_town_and_the_language(visit):
-    page = opened(visit, town='rafina'); page.locator('#sum-ask textarea').wait_for(); page.click('#lang'); page.wait_for_function("document.querySelector('#sum-ask textarea') && !document.querySelector('#sum-ask details')")
+    page = opened(visit, town='rafina'); page.locator('#sum-ask > textarea').wait_for(); page.click('#lang'); page.wait_for_function("document.querySelector('#sum-ask textarea') && !document.querySelector('#sum-ask details:not(.own)')")
     choose(page, 'chalandri'); page.wait_for_function("document.getElementById('town').dataset.town === 'chalandri'"); page.wait_for_load_state('networkidle')
     page.wait_for_function("t => document.querySelector('#sum-ask textarea')?.value.startsWith(t)", arg=read('chalandri-question.json')['el'][0]); assert not page.problems
 

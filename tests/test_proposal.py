@@ -67,5 +67,13 @@ def test_a_resident_can_propose_it_with_the_conditions_of_the_law(visit, locale)
     assert kept == TEXT['question.part.own_letter']['el'].replace('{n}', '3') + '\n\n' + '\n\n'.join(read('3')['el']) + '!' and (TEXT['question.part.own_letter']['en'].replace('{n}', '3') in own.text_content()) == (lang == 'en')
     page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
 
-def test_only_a_district_has_the_letter_of_a_resident(visit):
-    page = ready(visit(town='rafina', locale='el-GR')); page.click('#sum > summary'); page.locator('#sum-ask textarea').wait_for(); assert page.locator('#sum-ask .own').count() == 0 and not page.problems
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+@pytest.mark.parametrize('town', ['rafina', 'volos', 'trikala'])      # with an address for email, with a contact page, with neither
+def test_a_resident_of_any_town_can_propose_the_question_to_the_municipal_council(visit, town, locale):
+    lang = locale[:2]; page = ready(visit(390, 844, town=town, locale=locale)); page.click('#sum > summary'); own = page.locator('#sum-ask .own'); own.locator('summary').click(); law = 'https://ta.ypes.gov.gr/vivlio-b/meros-a/kefalaio-c/arthro-'; to = town_files.files(ROOT / 'data')[town].get('letter', {})
+    assert [a.get_attribute('href') for a in own.locator('a').all()] == [law + n for n in ('124', '126', '129')] + ([to['page']] if to else []) and (to.get('email') or '') in own.text_content()
+    assert all(w in own.locator('p').first.text_content() for w in {'el': ('Δεν υποχρεώνει κανέναν', 'τουλάχιστον μία ημέρα πριν', 'μόνο η πλειοψηφία'), 'en': ('obliges nobody', 'at least one day before', 'only a majority')}[lang])
+    page.evaluate("() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.kept = t; } }, configurable: true }); }"); own.locator('button').click(); page.wait_for_function('window.kept'); *asked, sign = json.loads((ROOT / f'_site/{town}-question.json').read_text(encoding='utf8'))['el']
+    letter = TEXT['question.own_letter']['el'].replace('{place}', TEXT[f'area.{town}']['el']); assert page.evaluate('window.kept') == '\n\n'.join([letter, *asked]) and 'συμβούλου' in sign      # a resident does not sign as a councillor
+    page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
+
