@@ -1,0 +1,44 @@
+{
+ "works": [
+  {
+   "street": "Ναπολέωντος Σουκατζίδη",
+   "part": true,
+   "done": "2026-04",
+   "url": "https://rafina-pikermi.gr/deltia-typoy/paremvaseis-gia-ti-veltiosi-ton-pezodromion-apo-ton-dimo-rafinas-pikermioy/",
+   "source": {
+    "en": "Municipality of Rafina-Pikermi",
+    "el": "Δήμος Ραφήνας-Πικερμίου"
+   },
+   "ids": [
+    "raf-115852876-0",
+    "raf-115852876-1",
+    "raf-115852876-2",
+    "raf-115852876-3",
+    "raf-115852876-4",
+    "raf-115852876-5",
+    "raf-115852876-6",
+    "raf-115852876-7",
+    "raf-115852876-8",
+    "raf-115852876-9",
+    "raf-115852876-10",
+    "raf-115852876-11",
+    "raf-115852876-12",
+    "raf-115852876-13",
+    "raf-115852876-14"
+   ]
+  },
+  {
+   "street": "Δημοκρατίας",
+   "part": true,
+   "done": "2026-04",
+   "url": "https://rafina-pikermi.gr/deltia-typoy/paremvaseis-gia-ti-veltiosi-ton-pezodromion-apo-ton-dimo-rafinas-pikermioy/",
+   "source": {
+    "en": "Municipality of Rafina-Pikermi",
+    "el": "Δήμος Ραφήνας-Πικερμίου"
+   },
+   "ids": [
+    "raf-25480940-0"
+   ]
+  }
+ ]
+}

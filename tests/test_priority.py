@@ -16,6 +16,7 @@ load = lambda n: json.loads((ROOT / 'data' / n).read_text(encoding='utf8'))
 WALKED = [n for n, t in TOWNS.items() if 'file' in t and 'walk' in t['views']]
 to_m = Transformer.from_crs(4326, 2100, always_xy=True).transform
 metres = lambda g: transform(g, to_m, interleaved=False)
+REBUILT = town_files.rebuilt(ROOT / 'data')      # after the recording, so what they need today is unknown
 WEIGHT = {'school': 2, 'health': 2, 'bus_stop': 1}
 MAIN = ('trunk', 'primary', 'secondary', 'tertiary')
 
@@ -30,6 +31,7 @@ def level(p, side):
 
 def need(p):
     if p.get('road_class') in ('pedestrian', 'steps') or p.get('survey_pedestrian_street') or p.get('survey_steps'): return 'na'
+    if p['id'] in REBUILT: return None
     known = [n for n in (level(p, 'left'), level(p, 'right')) if n is not None]
     return 0 if 0 in known else min(known) if len(known) == 2 else None
 

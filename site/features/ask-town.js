@@ -414,7 +414,7 @@ export default {
   recorded, sorted,
   async street(box, app) {
     // a street that goes on in the next municipality is two streets here, because the letter goes to one of them
-    const { street: p, part, get, tight, T, esc } = app, next = Share.next(p), rows = app.rows.filter(q => q.next_town === p.next_town), { parts } = whole(p, rows, app);
+    const { street: p, part, get, tight, T, esc } = app, next = Share.next(p), rows = app.rows.filter(q => q.next_town === p.next_town && !q.rebuilt), { parts } = whole(p, rows, app);
     const known = parts.some(o => classes(o).some(tight));
     const gaps = parts.some(unread), squeeze = squeezed(parts), seen = described(parts), hinders = marked(p, rows, app, hindering), loose = marked(p, rows, app, movable), rated = Math.round(marked(p, rows, app, rating).reduce((n, x) => n + x.m, 0)), paths = marked(p, rows, app, guiding), told = noted(p, rows, app), stood = onSidewalk(p, rows, app), spots = self.Spots?.street(parts.flatMap(o => o.on.map(s => s.p)), rows);
     if (!known && !gaps && !squeeze && !seen?.on.length && !hinders.length && !told && !stood && !spots?.on.length && !paths.some(x => x.sides.some(([, v]) => v[0] !== 'whole'))) { box.innerHTML = `<div class="un">${T('ask-town.nothing')}</div>`; return; }

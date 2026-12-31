@@ -70,6 +70,10 @@ export interface Stretch {
 	/** The municipality that the stretch really lies in, only where that is the one next door to the town. The figures of the town leave it out. */
 	lies_in?: string;
 	lies_in_el?: string;
+	/** The month by which the sidewalks were rebuilt after the widths were recorded, whether the source says that it was here, and its address. The widths are then from before. */
+	rebuilt_by?: string;
+	rebuilt_part?: string;
+	rebuilt_source?: string;
 	/** "narrower" and "wider" where the source does not say which sidewalk is on which side. */
 	marks?: Partial<Record<Side | "narrower" | "wider", Marks>>;
 }

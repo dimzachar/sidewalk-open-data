@@ -1,0 +1,62 @@
+{
+ "rebuilt.here": {
+  "en": "<b>Rebuilt since the recording.</b> Works on the sidewalks here were finished by {when} ({source}). The widths shown are from before and may be wrong today, so this stretch is left out of the lists of the worst streets and of the letters.",
+  "el": "<b>Ανακατασκευάστηκε μετά την καταγραφή.</b> Τα έργα στα πεζοδρόμια εδώ είχαν ολοκληρωθεί ως τον {when} ({source}). Τα πλάτη που δείχνουμε είναι από πριν και μπορεί να μην ισχύουν σήμερα, γι’ αυτό το τμήμα δεν μπαίνει στις λίστες με τους χειρότερους δρόμους ούτε στις επιστολές."
+ },
+ "rebuilt.part": {
+  "en": "<b>Partly rebuilt since the recording.</b> Works on sidewalks of this street were finished by {when} ({source}). The source does not say exactly where. The widths shown are from before and may be wrong today, so the street is left out of the lists of the worst streets and of the letters.",
+  "el": "<b>Ανακατασκευάστηκε εν μέρει μετά την καταγραφή.</b> Έργα σε πεζοδρόμια αυτού του δρόμου είχαν ολοκληρωθεί ως τον {when} ({source}). Η πηγή δεν λέει σε ποιο ακριβώς σημείο. Τα πλάτη που δείχνουμε είναι από πριν και μπορεί να μην ισχύουν σήμερα, γι’ αυτό ο δρόμος δεν μπαίνει στις λίστες με τους χειρότερους δρόμους ούτε στις επιστολές."
+ },
+ "rebuilt.unknown": {
+  "en": "Not ranked: the sidewalks were rebuilt after the recording",
+  "el": "Δεν κατατάσσεται: τα πεζοδρόμια ανακατασκευάστηκαν μετά την καταγραφή"
+ },
+ "rebuilt.month.01": {
+  "en": "January",
+  "el": "Ιανουάριο"
+ },
+ "rebuilt.month.02": {
+  "en": "February",
+  "el": "Φεβρουάριο"
+ },
+ "rebuilt.month.03": {
+  "en": "March",
+  "el": "Μάρτιο"
+ },
+ "rebuilt.month.04": {
+  "en": "April",
+  "el": "Απρίλιο"
+ },
+ "rebuilt.month.05": {
+  "en": "May",
+  "el": "Μάιο"
+ },
+ "rebuilt.month.06": {
+  "en": "June",
+  "el": "Ιούνιο"
+ },
+ "rebuilt.month.07": {
+  "en": "July",
+  "el": "Ιούλιο"
+ },
+ "rebuilt.month.08": {
+  "en": "August",
+  "el": "Αύγουστο"
+ },
+ "rebuilt.month.09": {
+  "en": "September",
+  "el": "Σεπτέμβριο"
+ },
+ "rebuilt.month.10": {
+  "en": "October",
+  "el": "Οκτώβριο"
+ },
+ "rebuilt.month.11": {
+  "en": "November",
+  "el": "Νοέμβριο"
+ },
+ "rebuilt.month.12": {
+  "en": "December",
+  "el": "Δεκέμβριο"
+ }
+}
