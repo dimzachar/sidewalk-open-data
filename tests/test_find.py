@@ -249,3 +249,16 @@ def test_a_letter_of_a_name_that_was_not_found_can_be_corrected(visit):
     at = page.locator('#town').bounding_box(); page.mouse.click(at['x'] + 50, at['y'] + at['height'] / 2); a, b = page.evaluate("[document.getElementById('town').selectionStart, document.getElementById('town').selectionEnd]"); assert 0 < a == b < 10
     page.keyboard.press('Backspace'); assert page.input_value('#town') == 'q' * 9 and page.locator('#town-list').is_hidden()
     page.evaluate('document.activeElement.blur()'); page.click('#town'); page.locator('#town-list li').first.wait_for(); page.keyboard.type('Ermou'); assert page.input_value('#town') == 'Ermou' and not page.problems      # the name of the town is still replaced
+
+def test_the_list_of_streets_is_made_in_slices(visit):
+    """Making it takes 0.7 s on a slow phone. In one piece it held up whoever typed meanwhile, in the search box or in the walking routes. A clock that goes on 1 ms each time it is read stands for the slow phone."""
+    page = ready(visit()); page.add_script_tag(url=page.site + 'find.js')
+    got = page.evaluate("""async () => {
+      let ms = 0; const clock = performance.now, tick = setTimeout, seen = [], get = f => fetch('/' + f).then(r => r.json());
+      const all = Find.names({ get, plain: Towns.plain, sound: Towns.sound, words: Towns.words });
+      performance.now = () => ++ms; window.setTimeout = (f, ...a) => (seen.push(all.ready()), tick(f, ...a));
+      if (self.scheduler) scheduler.yield = undefined;
+      try { await all.load(); } finally { performance.now = clock; window.setTimeout = tick; }
+      return { pauses: seen.length, early: seen.some(Boolean), ready: all.ready(), first: all.search('Τσιμισκή', '', a => [a]).streets[0].town, spots: all.spots('lamia').length };
+    }""")
+    assert got['pauses'] > 100 and not got['early'] and got['ready'] and got['first'] == 'thessaloniki' and got['spots'] > 0 and not page.problems

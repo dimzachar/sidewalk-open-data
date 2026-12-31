@@ -46,6 +46,17 @@ const Find = (() => {
     return near && near.d <= MOVED ? near.o : null;
   }
 
+  const SLICE = 40; // ms of work before a pause
+  const pause = () => self.scheduler?.yield?.() || new Promise(go => setTimeout(go)); // yield() goes on right after a key or a press. Safari has none, and each timer costs it some 4 ms
+  /** Goes through a long list with pauses, so that a slow phone still takes what is typed meanwhile. */
+  async function each(list, f) {
+    let since = performance.now(), i = 0;
+    for (const o of list) {
+      if (performance.now() - since > SLICE) await pause(), since = performance.now();
+      f(o, i++);
+    }
+  }
+
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
     let index, having, loading, places, absent = {}, reasons = {}, sizes = {}, gone = {}, spots = [], areas = [];
@@ -62,25 +73,26 @@ const Find = (() => {
     const called = n => { const own = kindly(n); return !own.includes('γενικο') && !own.includes('επαγγελματικο') && (own.includes('λυκειο') || own.includes('νοσοκομειο')) ? [...own, 'γενικο'] : own; };
     /** Those words of each name, as they are written and as they sound, and the number that a word starts with. */
     const spelled = names => names.map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]]));
-    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km, also }, towns, by, around]) => {
+    const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(async ([{ places: all, names, km, also }, towns, by, around]) => {
       places = all; sizes = km; if (towns) absent = towns.names, reasons = towns;
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
-      if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far, letter], n) => ({ letter, next: by.towns?.[by.next[n]], place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
+      const found = [], made = [], lists = { plain: new Map(), sound: new Map() };
+      if (by) await each(by.named, ([name, kind, i, lon, lat, id, far, letter], n) => found.push({ letter, next: by.towns?.[by.next[n]], place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: spelled(name.split(', ')) })); // several names on the same grounds are one place
       // the hospitals that no mapped street is near are found too, and the list says where they lie. beside: other towns that may be typed with their name
-      if (by) for (const [name, i, lon, lat, id, far, others, beside] of by.outside || []) spots.push({ outside: true, place: name, kind: 'health', town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
+      if (by) for (const [name, i, lon, lat, id, far, others, beside] of by.outside || []) found.push({ outside: true, place: name, kind: 'health', town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         beside: beside.map(n => by.places[n][0]), names: spelled([name, ...others]) });
       // a street with a second name is in the list once more, under that name and only in the town that uses it
       const second = also.map(([town, name, other]) => [name, names[name].flatMap((v, i, at) => (all[at[i - i % 2]][0] === town ? [v] : [])), other]);
-      index = [...Object.entries(names), ...second].map(([name, at, other]) => {
+      await each([...Object.entries(names), ...second], ([name, at, other]) => {
         const w = read(other || name);
         // at holds pairs: a place, and the length of the street there. A street in several districts of a town counts with all of its length
         const on = at.flatMap((i, n) => (n % 2 ? [] : [{ town: places[i][0], part: places[i][1], long: at[n + 1] }]));
         for (const o of on) o.size = on.reduce((sum, b) => sum + (b.town === o.town ? b.long : 0), 0) * Math.sqrt(km[o.town]);
-        return { name, also: other, at: on, plain: w, sound: w.map(hear), cut: cuts(other || name) };
+        made.push({ name, also: other, at: on, plain: w, sound: w.map(hear), cut: cuts(other || name) });
       });
-      having = { plain: new Map(), sound: new Map() };
-      for (const way in having) index.forEach((s, i) => { for (const w of new Set(s[way])) having[way].get(w)?.push(i) ?? having[way].set(w, [i]); });
+      for (const way in lists) await each(made, (s, i) => { for (const w of new Set(s[way])) lists[way].get(w)?.push(i) ?? lists[way].set(w, [i]); });
+      spots = found; having = lists; index = made; // all at once, because a search may be asked for during a pause
     }).catch(e => { loading = null; throw e; });
     /** Every typed word starts a word of the street or of its town, and at least one is of the street. The same name in two towns is two results.
         Names that fit equally well go by size, the length of the street and less so of all streets of its town, so that Τσιμισκή is first the one in Thessaloniki. */
