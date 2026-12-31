@@ -10,6 +10,7 @@ from test_who_fits import NEEDS, judge
 
 ROOT = Path(__file__).parent.parent
 TOWNS = town_files.towns(ROOT / 'data')
+TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 WITH = [n for n, t in TOWNS.items() if 'routes' in t['tools']]
 BOX, FAR = '#feature-map-who-fits', 1.2 * 60 * 10
 load = lambda name: json.loads((ROOT / f'data/{name}.geojson').read_text(encoding='utf8'))['features']
@@ -171,3 +172,27 @@ def test_it_fits_a_phone_in_greek_and_promises_nothing(visit, width):
     page = visit(width=width, height=844, locale='el-GR', town='dafni-ymittos'); opened(page); start(page, 23.7355, 37.9500); page.click(f'{BOX} .rest summary'); text = page.inner_text(BOX)
     assert 'δεν σημαίνει ότι μπορείτε να περάσετε' in text and '1,2 μ.' in text and not english(page) - {'Walkable', 'Athens', 'OpenStreetMap'}
     page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth <= innerWidth') and not page.problems
+
+# ---- a start that is typed
+
+def typed(page, name): page.fill('#reach-from', name); page.press('#reach-from', 'Enter')
+def offers(page): page.locator(f'{BOX} .wk-ask .b button').first.wait_for(); return page.locator(f'{BOX} .wk-ask .b button').all_inner_texts()
+
+@pytest.mark.parametrize('locale, width', [('el-GR', 390), ('en-GB', 320)])
+def test_a_hospital_is_a_start_and_the_page_says_that_its_entrance_is_not_recorded(visit, locale, width):
+    lang = locale[:2]; page = visit(width, 844, locale=locale, town='athens-1'); opened(page); typed(page, 'Νοσοκομείο Ευαγγελισμός'); page.locator(f'{BOX} .k[data-reach=sure]').wait_for()
+    before, after = TEXT['who-fits.reach.gate'][lang].split('{name}'); said = page.inner_text(BOX)
+    assert before in said and after in said and ('Ευαγγελισμός' if lang == 'el' else 'Evangelismos') in said and page.evaluate('document.documentElement.scrollWidth') == width
+    assert page.evaluate("document.activeElement.dataset.reach") == 'again'
+    page.click(f'{BOX} [data-reach=again]'); page.locator('#reach-from').wait_for(); page.locator('.wk-pick').wait_for(state='attached'); start(page, 23.7355, 37.9850); assert before not in page.inner_text(BOX) and not page.problems      # a pressed point has no name
+
+def test_a_typed_street_gives_what_its_middle_gives_and_nothing_typed_leaves_the_browser(visit):
+    page = visit(town='dafni-ymittos'); opened(page); page.locator('#reach-from').wait_for(); asked = []; page.on('request', lambda r: asked.append((r.url, r.post_data)))
+    typed(page, 'Μετρό Δάφνη'); page.locator(f'{BOX} .k[data-reach=sure]').wait_for(); station = says(page); page.click(f'{BOX} [data-reach=again]'); page.locator('#reach-from').wait_for(); typed(page, 'Πλατεία')
+    assert len(offers(page)) > 1 and page.inner_text('#reach-line') == TEXT['who-fits.reach.which']['en']; page.locator(f'{BOX} .wk-ask .b button').first.click(); page.locator(f'{BOX} .k[data-reach=sure]').wait_for()
+    assert says(page) != station and all(not data and '%CE' not in url for url, data in asked) and not page.problems
+
+def test_a_slip_is_offered_and_what_is_elsewhere_or_unknown_is_said(visit):
+    page = visit(town='athens-1'); opened(page); page.locator('#reach-from').wait_for(); line = 't => document.getElementById("reach-line").textContent.includes(t)'
+    typed(page, 'Σολωμνος'); assert any(n.startswith('Solonos') for n in offers(page)) and page.locator(f'{BOX} .k[data-reach=sure]').count() == 0
+    typed(page, 'Τζάνειο'); page.wait_for_function(line, arg='is in Piraeus'); typed(page, 'qwrtzp'); page.wait_for_function(line, arg=TEXT['who-fits.reach.none']['en']); assert not page.problems

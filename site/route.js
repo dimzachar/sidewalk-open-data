@@ -471,16 +471,9 @@ const Walk = (() => {
         if (begun.length) choices(which, begun.slice(0, 8), Math.max(0, begun.length - 8));
       }
     }
-    /** Where a route can end for a place: its own point, or when that lies far inside its grounds the nearest point of the street beside them. null when no street is near. */
-    function door(o) {
-      if (!o.at) return o.c;
-      if (snap(net(), o.at)) return o.at;
-      const beside = o.outside ? null : net().edges.filter(e => e.p.id === o.id);
-      return beside?.length ? snap({ edges: beside, scale: net().scale }, o.at, false, undefined, Infinity).c : null;
-    }
     /** Takes a place for an end of the route, or says how far the nearest street with routes is from it. */
     function go(which, o) {
-      const c = door(o);
+      const c = door(net(), o);
       if (c) return set(which, c, end(o, c));
       ask(which), pick(which); // the end can still be pressed on the map
       say('route.outside', { name: called(o), far: Find.far(o.outside || snap(net(), o.at, false, undefined, Infinity).d, T), town: T('area.'+area) });
@@ -524,7 +517,7 @@ const Walk = (() => {
       try { await widen(); } catch { return; } // the route is there, and its ends say which street is near
       if (a !== area) return;
       for (const k of used()) if (at[k] && !at[k].known && turns[k] === was[k]) {
-        const { c } = at[k], near = offered[a].find(o => apart(o.at, c, net().scale) < 500 && apart(door(o) || [0, 0], c, net().scale) < 1);
+        const { c } = at[k], near = offered[a].find(o => apart(o.at, c, net().scale) < 500 && apart(door(net(), o) || [0, 0], c, net().scale) < 1);
         if (near) (at[k].known = end(near, c)), ($(`wk-${k}`).value = at[k].label());
       }
       if (routes) loop ? draw() : route();
@@ -751,14 +744,10 @@ const Walk = (() => {
       if (location.hash.includes('/route/')) history.replaceState(null, '', home());
     }
     function list() {
-      const { stretches, footpaths, places, scale } = net(), streets = new Map();
-      for (const p of stretches) if (p.street_name) streets.has(p.street_name) ? streets.get(p.street_name).push(p) : streets.set(p.street_name, [p]);
+      const { stretches, footpaths, places, scale } = net();
       names = new Map();
       for (const o of places) if (!/^(Bus stop|School or|Health or)/.test(o.name) && snap(net(), o.xy) && !names.has(plain(o.name))) names.set(plain(o.name), { name: o.name, c: o.xy, kind: 'place.'+o.kind, stop: o.kind === 'bus_stop', gate: ['school', 'health'].includes(o.kind) });
-      for (const [name, v] of streets) { // the point of the street nearest its middle
-        const pts = v.flatMap(p => p.xy), mid = [0, 1].map(i => pts.reduce((s, c) => s + c[i], 0) / pts.length);
-        names.set(plain(name), { name, typed: true, c: pts.reduce((a, c) => (apart(c, mid, scale) < apart(a, mid, scale) ? c : a)) });
-      }
+      for (const [k, o] of middles(stretches, scale, plain)) names.set(k, { ...o, typed: true });
       paths.clearLayers();
       const thin = footpaths.map(p => p.xy.map(c => [c[1], c[0]]));
       for (const line of many() ? [thin] : thin) L.polyline(line, {
@@ -872,5 +861,21 @@ const Walk = (() => {
       },
     };
   }
-  return { kindOf, kindsOf, levels, unpack, network, snap, slice, find, ends, aside, queue, told, passed, apart, EXTRA, CROSS, DETOUR, foot, panel };
+  /** Where a route can end for a place (from route-places.js): its own point, or when that lies far inside its grounds the nearest point of the street beside them. null when no street is near. */
+  function door(net, o) {
+    if (!o.at) return o.c;
+    if (snap(net, o.at)) return o.at;
+    const beside = o.outside ? null : net.edges.filter(e => e.p.id === o.id);
+    return beside?.length ? snap({ edges: beside, scale: net.scale }, o.at, false, undefined, Infinity).c : null;
+  }
+  /** Each street by its plain name, {name, c}: c is the point of the street nearest its middle. */
+  function middles(stretches, scale, plain) {
+    const streets = new Map();
+    for (const p of stretches) if (p.street_name) streets.has(p.street_name) ? streets.get(p.street_name).push(p) : streets.set(p.street_name, [p]);
+    return new Map([...streets].map(([name, v]) => {
+      const pts = v.flatMap(p => p.xy), mid = [0, 1].map(i => pts.reduce((s, c) => s + c[i], 0) / pts.length);
+      return [plain(name), { name, c: pts.reduce((a, c) => (apart(c, mid, scale) < apart(a, mid, scale) ? c : a)) }];
+    }));
+  }
+  return { kindOf, kindsOf, levels, unpack, network, snap, door, middles, slice, find, ends, aside, queue, told, passed, apart, EXTRA, CROSS, DETOUR, foot, panel };
 })();
