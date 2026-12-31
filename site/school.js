@@ -138,7 +138,7 @@ function compose(l, town, t, s, most, short, own) {
     s.streets.length > most ? W('worst', { n: most }) : W('where'),
     ...some.map(([name, m, , w]) => `- ${name ? written(l, name) : W('street')} (${W('m', { n: m })}): ${t.widths[w][l]}`), '',
     ...s.sources.map(i => W('source', { source: `${source(l, t, i)}, ${t.sources[i].url}` })),
-    t.drawn && W('drawn'), t.note?.[l], t.since?.[l], W(t.usable ? 'changed' : 'total'), '',
+    t.drawn && W('drawn'), t.note?.[l], !s.same && t.since?.[l], W(t.usable ? 'changed' : 'total'), '',
     ...worn, ...(marks.length || !worn.length ? marks : [W('poor_sides', { near }), '']), ...(free ? free.lines : []), ...stood, ...spotted(l, t, s, some), ...ramps, ...paths, ...state(l, t, s, some), ...(own ? [t.finding[l] + (s.sources.some(i => t.sources[i].url === t.finding.url.split('#')[0]) ? '' : ` ${t.finding.url}`), ''] : []), W('letter_map', { url: link(town, s) }), '', W('bye'),
   ];
   return { asked: !!ramps.length + !!paths.length, subject: W('subject', { school, town: at }), body: body.filter(x => typeof x === 'string').join('\n') };
@@ -222,7 +222,7 @@ function pick(l, town, t, s) {
     <label for="place">${W('school')}</label><select id="place"${t ? '' : ' disabled'}>${placeChoices(W, l, t?.places || [])}</select></section>`;
 }
 async function result(box, l, town, t, s, current) {
-  const W = words(l), [bad, none, fine, unknown] = s.metres, w = number(l, t.limit), url = link(town, s), sources = `<details class="fold"><summary><h2>${W('sources')}</h2></summary><div><ul>${s.sources.map(i => `<li><a href="${esc(t.sources[i].url)}">${esc(source(l, t, i))}</a></li>`).join('')}</ul><p class="s">${esc([t.drawn && W('drawn'), t.note?.[l], t.since?.[l], t.credit[l], W('osm')].filter(Boolean).join(' '))}</p></div></details>`;
+  const W = words(l), [bad, none, fine, unknown] = s.metres, w = number(l, t.limit), url = link(town, s), sources = `<details class="fold"><summary><h2>${W('sources')}</h2></summary><div><ul>${s.sources.map(i => `<li><a href="${esc(t.sources[i].url)}">${esc(source(l, t, i))}</a></li>`).join('')}</ul><p class="s">${esc([t.drawn && W('drawn'), t.note?.[l], !s.same && t.since?.[l], t.credit[l], W('osm')].filter(Boolean).join(' '))}</p></div></details>`;
   const whose = esc([place(l, t, s), side(l, t, s)].filter(Boolean).join('. '));
   const rest = fine || unknown ? `<p class="s">${W(!unknown ? 'rest_fine' : !fine ? 'rest_unknown' : 'rest', { near, fine, unknown })}</p>` : '';
   if (!s.streets.length) { box.innerHTML = `<p>${whose}</p><p>${W('nothing', { near })}</p>${rest}<div class="folds">${s.sources.length ? sources : ''}</div>`; return; }

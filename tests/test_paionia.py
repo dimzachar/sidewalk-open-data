@@ -1,5 +1,5 @@
 """Paionia: a class for each sidewalk of the main streets of three towns, read from the pictures of its accessibility plan."""
-import sys
+import json, sys
 import numpy as np
 from PIL import Image, ImageDraw
 from shapely.geometry import LineString
@@ -73,3 +73,17 @@ def test_what_was_built_since_the_plan_is_said_everywhere(visit):
     for lang in ('el', 'en'): assert all('394/2026' in x for x in [*(v[lang] for v in texts.values()), TOWN.file['finding']['why'][lang]])
     page = ready(visit(town='paionia', locale='en-GB'), False); letter(page, 'Κύπρου')
     assert texts['since']['el'] in page.input_value('#ask-body') and texts['since']['en'] in page.locator('#ask-english').text_content() and not page.problems
+
+def test_a_letter_about_goumenissa_leaves_out_what_was_built_in_the_other_two(visit):
+    since = TOWN.file['text']['since.paionia']; inside = [p for p in TOWN.file['map']['apart'] if p.get('built')]; assert [p['en'] for p in inside] == ['Axioupoli', 'Polykastro'] and 'Goumenissa' not in since['en']
+    page = ready(visit(town='paionia', locale='en-GB'), False); letter(page, 'Ροδόπουλου')
+    assert page.input_value('#ask-body') and '394/2026' not in page.input_value('#ask-body') + page.locator('#ask-english').text_content() and not page.problems
+    for kind in ('school', 'hospital'):
+        town = json.loads((ROOT / f'_site/{kind}/paionia.json').read_text(encoding='utf8')); named = [p for p in town['places'] if p['name']]
+        assert named and all(bool(p.get('same')) == ('Γουμένισσας' in p['name']) for p in named), kind
+        for p in (p for p in town['places'] if p['streets']):
+            page = visit(town=''); page.goto(f"{page.site}{kind}#paionia/{p['at'][0]},{p['at'][1]}"); page.wait_for_function("document.getElementById('body')?.value")
+            assert ('394/2026' in page.input_value('#body')) == ('same' not in p), p['name']
+
+def test_the_names_of_the_streets_are_in_greek_letters():
+    assert not [n for n in {p['street_name'] for p in TOWN.rows if p['street_name']} if any('a' <= c.lower() <= 'z' for c in n)]

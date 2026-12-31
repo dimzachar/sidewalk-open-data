@@ -13,6 +13,7 @@
   "file": "elefsina",
   "start": [[38.0425, 23.542], 16],
   "bounds": [[38.029, 23.511], [38.086, 23.552]],
+  "apart": [{"en": "Magoula", "el": "Μαγούλα", "at": [38.0776, 23.5219]}, {"en": "Elefsina", "el": "Ελευσίνα", "at": [38.0434, 23.5391]}],
   "views": ["walk"],
   "tools": ["routes"],
   "walk_classes": "enough",
