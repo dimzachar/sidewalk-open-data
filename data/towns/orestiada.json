@@ -53,8 +53,8 @@
    "el": "<b><a href=\"https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf\">ΣΑΠ Δήμου Ορεστιάδας</a>, Αύγουστος 2023, από τη Lever Σύμβουλοι Ανάπτυξης Α.Ε.</b> Η τελευταία σελίδα οδηγεί στον <a href=\"https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I\">χάρτη της αποτύπωσης</a>, που έχει μία γραμμή για κάθε πεζοδρόμιο, με την κατηγορία πλάτους του, την κατάσταση του δαπέδου, τις ράμπες, την όδευση τυφλών και αν εμποδίζει ο αστικός εξοπλισμός. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο αυτά τα πέντε."
   },
   "read.orestiada_part": {
-   "en": "<b>Only the plan’s routes were surveyed</b>, about 11 km of sidewalks. A sidewalk without a class here is unknown, not missing.",
-   "el": "<b>Αποτυπώθηκαν μόνο οι διαδρομές του σχεδίου</b>, περίπου 11 χλμ. πεζοδρομίων. Ένα πεζοδρόμιο χωρίς κατηγορία εδώ είναι άγνωστο, δεν σημαίνει ότι λείπει."
+   "en": "<b>Only the plan’s routes were surveyed</b>. A sidewalk without a class here is unknown, not missing.",
+   "el": "<b>Αποτυπώθηκαν μόνο οι διαδρομές του σχεδίου</b>. Ένα πεζοδρόμιο χωρίς κατηγορία εδώ είναι άγνωστο, δεν σημαίνει ότι λείπει."
   },
   "read.orestiada_classes": {
    "en": "<b>The class 1–1.65 m has 1.50 m inside it.</b> A sidewalk of that class can be under or over 1.50 m wide.",
@@ -98,8 +98,8 @@
  "open_data": {
   "town": {
    "coverage": {
-    "en": "The walking routes of the plan, about 11 km of sidewalks, mostly one side of each street. The rest of the town is not covered, and its sidewalks are probably narrower.",
-    "el": "Οι διαδρομές του σχεδίου, περίπου 11 χλμ. πεζοδρομίων, κυρίως στη μία πλευρά κάθε δρόμου. Η υπόλοιπη πόλη δεν καλύπτεται, και τα πεζοδρόμιά της είναι πιθανό να είναι πιο στενά."
+    "en": "The walking routes of the plan, mostly one side of each street. The rest of the town is not covered, and its sidewalks are probably narrower.",
+    "el": "Οι διαδρομές του σχεδίου, κυρίως στη μία πλευρά κάθε δρόμου. Η υπόλοιπη πόλη δεν καλύπτεται, και τα πεζοδρόμιά της είναι πιθανό να είναι πιο στενά."
    },
    "licence": null,
    "terms_url": null,

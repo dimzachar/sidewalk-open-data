@@ -183,3 +183,19 @@ def test_the_report_has_the_counts_and_fits_on_four_pages(visit, lang, locale):
     page = visit(town='orestiada', locale=locale); assert len(report(page)) <= 4
     said = page.locator('#paper li.survey').text_content(); assert flat(said) == flat(filled('council.survey', lang) + filled('council.survey_basis', lang))
     assert filled('question.text.survey', lang)[:60] in flat(page.locator('#paper-question').text_content()) and not page.problems
+
+# --- figures that seemed to contradict each other
+
+def test_the_letter_gives_the_year_of_its_source_and_says_once_that_no_part_has_both_widths(visit):
+    """The letter about Zarifi had "2.142 of the 2.142 m", and no year at all."""
+    page = visit(town='orestiada'); ready(page, False); opened(page, lambda p, d: p['street_name'] == 'Ζαρίφη')
+    for text, lang in zip(letter(page), ('el', 'en')):
+        assert text.count(f"({TEXT['survey.undated.to_165'][lang]}), https://www.google.com/maps/") == 1 and TEXT['ask-town.blank_side'][lang] in text
+        assert not re.search(r'([\d.]+) (?:από τα|of the) \1 ', text)
+    assert not page.problems
+
+def test_no_text_gives_another_length_than_the_report():
+    """The report said 12.1 km read, and "about 11 km" as what the source covers."""
+    read = sum(p['length_m'] for p in ROWS for d in ('left', 'right') if p[f'survey_sidewalk_{d}_class_m']) / 1000; assert 12 < read < 12.5
+    news = json.loads((ROOT / 'data/news/2026-12-26-orestiada.json').read_text(encoding='utf8'))
+    for lang, km in (('en', 'km'), ('el', 'χλμ')): assert f'{read:.0f} {km}' in news[lang] and not re.search(rf'\d+ {km}', json.dumps(TOWN, ensure_ascii=False))

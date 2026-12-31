@@ -1,6 +1,6 @@
 # Orestiada
 
-`python scripts/build_orestiada.py <cache_dir> data` reads [the map of the site survey](https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I) for the municipality's accessibility plan of 2023. The [presentation of the plan](https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf) links to it on PDF page 24. **It covers the walking routes that the plan proposes, about 11 km of sidewalks. The rest of the town is unknown.**
+`python scripts/build_orestiada.py <cache_dir> data` reads [the map of the site survey](https://www.google.com/maps/d/viewer?mid=16Zj2Gfn9KU84yRUWigO7kAsCkukde7I) for the municipality's accessibility plan of 2023. The [presentation of the plan](https://old.orestiada.gr/wp-content/uploads/2023/08/ParousiasiDiktyouProsvasimotitas.pdf) links to it on PDF page 24. **It covers the walking routes that the plan proposes, 12.1 km of sidewalks as they lie on the streets of this map. The rest of the town is unknown.**
 
 - The map has 289 lines, one per surveyed sidewalk between two cross streets. 168 have a width. The other 121 are left out.
 - `survey_sidewalk_*_class_m`: `none` (the map says 0), `<1.0`, `1.0-1.65`, `1.65-2.05` or `>2.05`. The class `1.0-1.65` has 1.50 m inside it.
