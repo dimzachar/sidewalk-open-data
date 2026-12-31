@@ -40,7 +40,7 @@ self.CantPass = (() => {
   const keep = key => { try { localStorage.setItem('cannot_pass', JSON.stringify([...pressed(), key])); } catch { /* the server still counts a connection once a day */ } };
 
   /** The same key as it was before the name of the street was corrected, or nothing. */
-  const before = async (p, at) => Object.entries((await shared(p.settlement))[''] || {}).filter(([, name]) => name === named(p)).map(([old]) => [p.settlement, old, at].join('|'));
+  const before = async (p, at) => Object.entries((await shared(p.settlement))['|'] || {}).filter(([, name]) => name === named(p)).map(([old]) => [p.settlement, old, at].join('|'));
   const id = (p, at) => [p.settlement, named(p), at].join('|'), sending = {};
 
   async function show() {

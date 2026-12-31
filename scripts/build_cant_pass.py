@@ -3,7 +3,7 @@
 cant-pass/names/<town>.json   {name: [spot, ...]}: every street name of the town. The Worker counts nothing else.
                               Under '' are the spots of the streets without a name
 cant-pass/<town>.json         {name: {spot: [id of each stretch]}}: only the names that several streets have, about 3 in 100, so that the page knows which one is open.
-                              Under '' are the old names of streets, {old: new}, because a browser may have pressed under one
+                              Under '|', which is in no name, are the old names of streets, {old: new}, because a browser may have pressed under one
 cant-pass/unnamed/<town>.json {spot: {ids, at, how}}: the streets without a name and where they are (nameless.py), for the page (site/nameless.js)
 
 Stretches with the same name at most 300 m apart are one street, as in city_streets.py. A name that only one street has needs no spot. Otherwise the spot is
@@ -39,4 +39,4 @@ def build(data, out, towns):
     for town, t in towns.items():
         names = read(t['names'] + '.json') if 'names' in t else {}; rows = [(f['properties'], f['geometry']['coordinates']) for f in read(t.get('file', 'segments') + '.geojson')['features']]
         here = [(p['id'], p.get('street_name') or names.get(p['id']), line) for p, line in rows if p['settlement'] == town]; found, blocks = streets(here), nameless.streets(here)
-        write(f'names/{town}', {**{n: [s for s in spots if s] for n, spots in found.items()}, **({'': list(blocks)} if blocks else {})}); write(f'unnamed/{town}', blocks); write(town, {**{n: spots for n, spots in found.items() if len(spots) > 1}, **({'': renamed[town]} if town in renamed else {})})
+        write(f'names/{town}', {**{n: [s for s in spots if s] for n, spots in found.items()}, **({'': list(blocks)} if blocks else {})}); write(f'unnamed/{town}', blocks); write(town, {**{n: spots for n, spots in found.items() if len(spots) > 1}, **({'|': renamed[town]} if town in renamed else {})})

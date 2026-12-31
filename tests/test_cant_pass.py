@@ -26,7 +26,7 @@ def test_every_named_street_can_be_pressed_and_same_names_are_told_apart():
         for f in json.loads((ROOT / f"data/{t.get('file', 'segments')}.geojson").read_text(encoding='utf8'))['features']:
             p = f['properties']; name = p.get('street_name') or names.get(p['id'])
             if p['settlement'] == town and name: on[name].add(p['id'])
-        known, same = built(f'names/{town}'), built(town); known.pop('', None); same.pop('', None); assert known.keys() == on.keys() and {n for n, s in known.items() if s} == same.keys(), town
+        known, same = built(f'names/{town}'), built(town); known.pop('', None); same.pop('|', None); assert known.keys() == on.keys() and {n for n, s in known.items() if s} == same.keys(), town
         for name, spots in same.items(): assert len(spots) > 1 and list(spots) == known[name] and sorted(i for ids in spots.values() for i in ids) == sorted(on[name]), (town, name)
 
 def test_the_page_and_the_worker_have_the_same_least_number():

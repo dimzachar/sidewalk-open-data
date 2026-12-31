@@ -45,7 +45,7 @@ def test_every_old_name_leads_to_a_street_of_today():
     assert set(RENAMED) <= set(TOWNS) and load(ROOT / 'worker/miss-places.json')['renamed'] == RENAMED
     for town, names in RENAMED.items():
         now = streets(town); assert set(names.values()) <= now and not set(names) & now, town
-        assert load(ROOT / f'_site/cant-pass/{town}.json')[''] == names
+        assert load(ROOT / f'_site/cant-pass/{town}.json')['|'] == names
 
 @pytest.mark.parametrize('typed, street, town', [('Κύκνων', 'Κύκνων', 'kastoria'), ('Διαλινομιχάλη', 'Διαλινομιχάλη', 'heraklion'), ('Ευζώνων', 'Ευζώνων', 'maroussi'), ('Βεργίνας Πεντέλη', 'Βεργινας', 'penteli'), ('Κεραμεικού', 'Κεραμεικού', 'ilioupoli')])
 def test_such_a_street_is_found_and_only_once(visit, typed, street, town):
