@@ -10,7 +10,7 @@ from test_map import ready
 
 ROOT = Path(__file__).parent.parent
 TOWNS, TEXT = town_files.towns(ROOT / 'data'), town_files.texts(ROOT / 'data', ROOT / 'site')
-LINKED = [n for n, t in TOWNS.items() if 'links' in t]
+LINKED = [n for n, t in TOWNS.items() if 'links' in t and 'routes' in t['tools']]
 rows = lambda name: again.read(ROOT / f'data/{name}.geojson')['features']
 line = lambda f: LineString([build_walk.to_metres(*c) for c in f['geometry']['coordinates']])
 

@@ -26,7 +26,7 @@
   "views": [
    "plan"
   ],
-  "tools": [],
+  "tools": ["stepless"],
   "about": "igoumenitsa",
   "layer": "https://sdigmap.tee.gov.gr/sdmquery/public/",
   "download": "igoumenitsa"

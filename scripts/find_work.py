@@ -14,7 +14,7 @@ import again, town_files
 
 DATA = os.path.join(os.path.dirname(__file__), '..', 'data')
 FEATURES = os.path.join(os.path.dirname(__file__), '..', 'site', 'features')
-LONGER = ('summary',)      # a tool that only makes something longer: every town with sidewalk widths has a summary, from site/brief.js
+LONGER = ('summary', 'stepless')      # not lacking anywhere: every town with sidewalk widths has a summary, from site/brief.js, and stepless is for towns without such widths
 SIDES = ('left', 'right')
 LONG = 300      # metres of one street with exactly one side unread, from which it is worth a line
 APART = 50      # metres between the two carriageways of a divided road, at most

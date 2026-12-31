@@ -26,7 +26,7 @@
   "views": [
    "plan"
   ],
-  "tools": [],
+  "tools": ["stepless"],
   "about": "planned",
   "source": "syros-ermoupoli",
   "download": "syros-ermoupoli"

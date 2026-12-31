@@ -57,7 +57,7 @@ def write_towns():
             if A and part:mine={x['properties']['id'] for x in rows};save(f"{t['file']}-{part}-border-access.json",slim(x for x in A if x['properties']['district']!=part and mine&set(x['properties']['stretches'])))
             if part and 'walk' in t['views']:save(f"{t['file']}-{part}-wide.json",pack.rows([{k:v for k,v in packed(x).items() if k not in('xl','xr')} for x in city_streets.wide_beside(F,part)]))      # for "A wider sidewalk close by"
         if W:=build_walk.build(t,F,A,REBUILT):save(t['file']+'-walk.json',W)      # for the walking routes, as are the footpaths, which are never joined to the widths
-        if 'routes' in t['tools']:save(t['file']+'-paths.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('footpaths/'+town)]))
+        if {'routes','stepless'}&{*t['tools']}:save(t['file']+'-paths.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('footpaths/'+town)]))
         if 'links' in t:save(t['links']+'.json',pack.rows([{**{k:v for k,v in x['properties'].items() if v is not None and k not in('settlement','source')},'xy':x['geometry']['coordinates']} for x in load('links/'+town)]))      # streets that only lead from one measured street to the next
         if A:shutil.copyfile(f"{DATA}/{t['access']}.geojson",f"{OUT}/{t['access']}.geojson")
         if 'crossings' in t:json.dump({**json.load(open(f"{DATA}/{t['access']}.geojson",encoding='utf8')),'features':drawn},open(f"{OUT}/{t['access']}.geojson",'w',encoding='utf8'),ensure_ascii=False)      # one file to save, as the view shows them together
