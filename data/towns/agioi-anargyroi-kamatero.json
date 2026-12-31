@@ -134,8 +134,8 @@
    "commercial_use": "not stated",
    "changes_allowed": "not stated",
    "terms": {
-    "en": "The site says “all rights reserved” and names no licence. Only the width classes are used, with credit to the municipality.",
-    "el": "Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου."
+    "en": "The site says “all rights reserved” and names no licence. Only the width classes and the rating of the condition are used, with credit to the municipality.",
+    "el": "Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και ο χαρακτηρισμός της κατάστασης, με αναφορά του δήμου."
    },
    "credit": {
     "en": "Widths: Municipality of Agioi Anargyroi-Kamatero, mobility plan, stage 2. Street lines and names: © OpenStreetMap contributors",
@@ -145,15 +145,14 @@
     "lines",
     "names"
    ],
-   "marks_left_out": {
-    "condition": "Cleared for the street cards, the letters, the council question and the report of the town only."
-   },
+   "marks": {"condition": "agioi-anargyroi-kamatero-marks"},
    "in_combined_file": true,
    "sources": {
     "survey": "agioi-anargyroi-kamatero-survey"
    }
   },
   "sources": {
+   "agioi-anargyroi-kamatero-marks": {"title": "Mobility plan of the Municipality of Agioi Anargyroi-Kamatero, stage 2, map 8 (PDF page 33): condition of the sidewalks", "title_el": "ΣΒΑΚ Δήμου Αγίων Αναργύρων-Καματερού, στάδιο 2, χάρτης 8 (σελίδα 33 του PDF): κατάσταση των πεζοδρομίων", "url": "https://agan.gov.gr/assets/images/pages/page_10110/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%202_%CE%A3%CE%92%CE%91%CE%9A%20%CE%91%CE%91%CE%9A.pdf", "published": "2022-11", "method": {"en": "One rating for a whole sidewalk between two streets, read by program from the plan’s map, which is a picture. It rates damaged slabs and obstacles together, without saying which it found. The day of the visits is not stated. A side that could not be read is unknown.", "el": "Ένας χαρακτηρισμός για όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους, που διαβάστηκε με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Βαθμολογεί μαζί τις φθορές στις πλάκες και τα εμπόδια, χωρίς να λέει ποιο βρήκε. Η ημέρα των επισκέψεων δεν αναφέρεται. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."}},
    "agioi-anargyroi-kamatero-survey": {
     "from": "agioi-anargyroi-kamatero",
     "method": {

@@ -122,8 +122,8 @@
    "commercial_use": "not stated",
    "changes_allowed": "not stated",
    "terms": {
-    "en": "The site says “all rights reserved” and names no licence. Only the width classes are used, with credit to the municipality.",
-    "el": "Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους, με αναφορά του δήμου."
+    "en": "The site says “all rights reserved” and names no licence. Only the width classes and the rating of the condition are used, with credit to the municipality.",
+    "el": "Ο ιστότοπος γράφει «all rights reserved» και δεν αναφέρει άδεια. Χρησιμοποιούνται μόνο οι κατηγορίες πλάτους και ο χαρακτηρισμός της κατάστασης, με αναφορά του δήμου."
    },
    "credit": {
     "en": "Widths: Municipality of Elliniko-Argyroupoli, accessibility plan. Street lines and names: © OpenStreetMap contributors",
@@ -133,15 +133,14 @@
     "lines",
     "names"
    ],
-   "marks_left_out": {
-    "condition": "Cleared for the street cards, the letters, the council question and the report of the town only."
-   },
+   "marks": {"condition": "elliniko-argyroupoli-marks"},
    "in_combined_file": true,
    "sources": {
     "survey": "elliniko-argyroupoli-survey"
    }
   },
   "sources": {
+   "elliniko-argyroupoli-marks": {"title": "Accessibility plan of the Municipality of Elliniko-Argyroupoli, map on PDF page 43: condition of the sidewalks", "title_el": "Σχέδιο αστικής προσβασιμότητας Δήμου Ελληνικού-Αργυρούπολης, χάρτης στη σελίδα 43 του PDF: κατάσταση των πεζοδρομίων", "url": "https://www.elliniko-argyroupoli.gr/wp-content/uploads/2023/11/%CE%A0%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7-%CE%94%CE%B9%CE%BA%CF%84%CF%8D%CE%BF%CF%85-%CE%A0%CF%81%CE%BF%CF%83%CE%B2%CE%B1%CF%83%CE%B9%CE%BC%CF%8C%CF%84%CE%B7%CF%84%CE%B1%CF%82-%CE%94%CE%AE%CE%BC%CE%BF%CF%85-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%BF%CF%8D-%CE%91%CF%81%CE%B3%CF%85%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82.pdf", "published": "2023-11", "method": {"en": "One rating for a whole sidewalk between two streets, read by program from the plan’s map, which is a picture. It rates the paving alone. Obstacles do not count. The day of the visits is not stated. A side that could not be read is unknown.", "el": "Ένας χαρακτηρισμός για όλο το πεζοδρόμιο ανάμεσα σε δύο δρόμους, που διαβάστηκε με πρόγραμμα από τον χάρτη του σχεδίου, που είναι εικόνα. Βαθμολογεί μόνο το δάπεδο. Τα εμπόδια δεν μετρούν. Η ημέρα των επισκέψεων δεν αναφέρεται. Μια πλευρά που δεν μπόρεσε να διαβαστεί είναι άγνωστη."}},
    "elliniko-argyroupoli-survey": {
     "from": "elliniko-argyroupoli",
     "method": {

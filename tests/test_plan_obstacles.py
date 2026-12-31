@@ -60,8 +60,8 @@ def test_what_the_map_shows_is_left_out_where_it_can_t_be_told():
     assert keep('kos', {1: 'under_1.5', -1: None}, length_m=80.0) == (None, None)                                    # another stretch today under the same number
     assert keep('kos', {1: 'under_1.5', -1: None}, '2-0') == (None, None) and keep('rafina', {1: 'some', -1: None}, '84679728-18') == (None, None)
 
-def test_the_open_dataset_leaves_it_out_and_says_why():
-    for town in DATA: assert json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['open_data']['town']['marks_left_out']['in_the_way']
+def test_the_open_dataset_has_it_or_says_why_not():
+    for town in DATA: own = json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['open_data']['town']; assert ('in_the_way' in own.get('marks', {})) != ('in_the_way' in own.get('marks_left_out', {})), town
 
 def test_nothing_says_that_a_way_is_free():
     texts = [v for k, t in TEXT.items() if k.startswith('state.obstacles_') or k in {f'read.{t}_obstacles' for t in DATA} or k.endswith('state_obstacles') for v in t.values()]

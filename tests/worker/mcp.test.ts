@@ -204,7 +204,7 @@ describe("the answers", () => {
 	});
 
 	it("name what only the map shows of a town", async () => {
-		const { stretches } = await read<{ stretches: Array<Stretch> }>("towns/acharnes.json");
+		const { stretches } = await read<{ stretches: Array<Stretch> }>("towns/dafni-ymittos.json");
 		const [lon, lat] = middle(stretches[0].line);
 		const { body, text } = await ask("streets_in_area", { lat, lon, marked: "poor condition" });
 		expect(body.important).toContain("only_on_the_map");

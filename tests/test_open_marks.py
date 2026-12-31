@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 import pytest
 from shapely.geometry import LineString, Point
+import build_open_data as B
 
 ROOT = Path(__file__).parent.parent
 V1 = ROOT / '_site/data/v1'
@@ -72,6 +73,19 @@ def test_orestiada_has_every_word_of_the_survey_that_is_on_a_side():
     for r in ROWS['orestiada']: assert (r['extent'], r['date'], r['source']) == ('side', '', 'orestiada-marks'), r      # the plan does not state the day
     assert not any(r['subject'] == 'ramps' for t, rows in ROWS.items() if t != 'orestiada' for r in rows)
 
+PLANS = {t: WITH[t]['marks'][0]['subject'] for t in ('acharnes', 'elefsina', 'chalkida', 'agioi-anargyroi-kamatero', 'elliniko-argyroupoli', 'chaidari', 'rafina', 'florina', 'kos') if t in WITH}
+
+@pytest.mark.parametrize('town', PLANS)
+def test_a_plan_s_second_map_is_there_in_the_plan_s_own_steps(town):
+    """Each word stands for one step of one kind of plan, so that nobody adds up what the plans rate differently."""
+    subject = PLANS[town]; column = {'condition': 'quality', 'in_the_way': 'obstacles'}[subject]
+    want = {(i, side): v for i, p in OWN[town].items() for side in ('left', 'right') if (v := p.get(f'survey_sidewalk_{side}_{column}'))}; got = {(r['stretch_id'], r['side']): r['finding'] for r in ROWS[town]}
+    assert set(got) == set(want) and len(got) == len(ROWS[town]) > 0 and {r['subject'] for r in ROWS[town]} == {subject} and {(r['extent'], r['source']) for r in ROWS[town]} == {('side', f'{town}-marks')}
+    pairs = {(want[k], got[k]) for k in want}; assert len(pairs) == len({a for a, _ in pairs}) == len({b for _, b in pairs})
+    kind = lambda w: 'both' if w.startswith('both_') else 'paving' if w.startswith('paving_') else 'plain'; ends = {'both': '_by_damage_and_obstacles', 'plain': '_quality'}
+    for own, word in pairs if subject == 'condition' else (): assert word == own if kind(own) == 'paving' else word.endswith(ends[kind(own)]), (own, word)
+    for own, word in pairs if subject == 'in_the_way' else (): assert (word in B.NOTHING) == (own in ('0', 'few')), (own, word)
+
 def test_the_json_the_tables_and_the_index_say_the_same():
     for town, rows in ROWS.items():
         found, counted = Counter(), {}
@@ -86,7 +100,7 @@ def test_the_json_the_tables_and_the_index_say_the_same():
         assert counted == {(r['stretch_id'], r['side']): {'vehicles': int(r['vehicles']), 'count_id': r['count_id']} for r in rows if r['count_id']}
         for m in WITH[town]['marks']:
             own = [r for r in rows if r['subject'] == m['subject']]; sides = lambda rs: len({(r['stretch_id'], r['side']) for r in rs})
-            assert (m['sides'], m['found_on_sides'], m['stretches']) == (sides(own), sides(r for r in own if r['finding'] != 'none'), len({r['stretch_id'] for r in own}))
+            assert (m['sides'], m['found_on_sides'], m['stretches']) == (sides(own), sides(r for r in own if r['finding'] not in B.NOTHING), len({r['stretch_id'] for r in own}))
             assert {r['date'] or None for r in own} == {m['date']} and {r['source'] for r in own} == {m['source']} and {r['extent'] for r in own} == set(m['extents'])
     with zipfile.ZipFile(V1 / 'greece-street-widths.zip') as z: assert table(z.read('greece-street-widths/marks.csv').decode('utf8')) == [r for t, rows in ROWS.items() if WITH[t]['in_combined_file'] for r in rows]
 

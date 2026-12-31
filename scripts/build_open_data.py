@@ -91,11 +91,12 @@ FINDINGS = {
     'in_the_way': {'none': 'none', 'poles': 'poles', 'damage': 'broken_paving', 'trees': 'tree_rows', 'levels': 'level_differences', 'buildings': 'jutting_buildings', 'private': 'private_objects',
                    'utility_boxes': 'utility_boxes', 'stalls': 'shop_stands', 'stops': 'transport_stops', 'kiosks': 'kiosks', 'tables': 'cafe_tables', 'benches': 'benches',
                    'obstacle': 'obstacle', 'steps': 'steps', 'raised': 'raised_edge', 'kiosk': 'kiosks', 'furniture': 'street_furniture',
-                   'problem': 'problem_sidewalk', 'rough': 'hard_to_walk', 'bad': 'bad_condition', 'taken': 'occupied', 'broken_off': 'interrupted', 'missing': 'no_sidewalk'},
+                   'problem': 'problem_sidewalk', 'rough': 'hard_to_walk', 'bad': 'bad_condition', 'taken': 'occupied', 'broken_off': 'interrupted', 'missing': 'no_sidewalk', 'under_1.5': 'obstacles_leave_under_1_5_m', 'over_7': 'over_7_per_100m', 'up_to_4': 'up_to_4_per_100m', '0': 'none_counted_per_100m', 'few': 'few_or_no_obstacles', 'some': 'obstacles_with_good_slabs', 'many': 'many_obstacles_and_broken_slabs'},
     'guide_path': {v: v for v in ('whole', 'part', 'present', 'none')},
     'ramps': {v: v for v in ('none', 'not_to_standard', 'present', 'to_standard')},
-    'condition': {**{v: v for v in ('poor', 'fair', 'good', 'works', 'worn')}, 'good_obstacles': 'good_with_obstacles'},
+    'condition': {**{v: v for v in ('poor', 'fair', 'good', 'works', 'worn')}, 'good_obstacles': 'good_with_obstacles', 'paving_poor': 'paving_poor', 'paving_fair': 'paving_fair', 'paving_good': 'paving_good', 'both_excellent': 'excellent_by_damage_and_obstacles', 'both_high': 'high_by_damage_and_obstacles', 'both_medium': 'medium_by_damage_and_obstacles', 'both_low': 'low_by_damage_and_obstacles', 'both_very_low': 'very_low_by_damage_and_obstacles', 'both_not_good': 'poor_by_damage_and_obstacles', 'both_good': 'good_by_damage_and_obstacles', 'high': 'good_quality', 'medium': 'medium_quality', 'low': 'low_quality', 'very_low': 'very_low_quality'},
 }
+NOTHING = {'none', 'few_or_no_obstacles', 'none_counted_per_100m'}      # words that name nothing in the way, so the side does not count as one where something was found
 
 # ramps, crossings and what else has a place of its own: the column of the town's file, by the name that the dataset gives it, and the words that differ. A word without a text stops the build
 FEATURES = {'setting': 'place', 'ramps': 'ramps', 'markings': 'markings', 'condition': 'condition', 'turning_space': 'turning_space', 'rating': 'rating', 'kerb': 'kerb',
@@ -184,7 +185,7 @@ def marked(town, S, F, sources):
         dates = {x['properties'].get('survey_date') for x in F if x['properties']['id'] in ids}
         if len(dates) != 1: sys.exit(f'{town} has marks of {len(dates)} dates for {subject}. The open dataset gives one for a town.')
         rows = [r for s in with_it for r in mark_rows(s, {k: {'date': None, 'source': None} for k in sources}) if r['subject'] == subject]
-        out.append({'subject': subject, 'extents': sorted({r['extent'] for r in rows}), 'stretches': len(ids), 'sides': len({(r['stretch_id'], r['side']) for r in rows}), 'found_on_sides': len({(r['stretch_id'], r['side']) for r in rows if r['finding'] != 'none'}), 'date': dates.pop(), 'source': source})
+        out.append({'subject': subject, 'extents': sorted({r['extent'] for r in rows}), 'stretches': len(ids), 'sides': len({(r['stretch_id'], r['side']) for r in rows}), 'found_on_sides': len({(r['stretch_id'], r['side']) for r in rows if r['finding'] not in NOTHING}), 'date': dates.pop(), 'source': source})
         once = {r['count_id']: r['vehicles'] for r in rows if 'count_id' in r}
         if once: out[-1] |= {'vehicles': sum(once.values()), 'counts': len(once)}
     return out
