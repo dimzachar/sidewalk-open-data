@@ -665,6 +665,7 @@ A town has it when `tools` in its file holds `routes`. It needs today's sidewalk
 **What can be typed under "from" and "to".** The name of a street of the routes is taken at once. For everything else `site/route-places.js` asks the code of the search box (`site/find.js`, `site/landmarks.js`, `site/guess.js`), so both find the same.
 
 - One place is taken by itself only when no other fits as well. Otherwise the visitor chooses from a list under the field, and always after a spelling mistake that changes the sound. A station or square never hides a hospital of the same name.
+- "Κέντρο", "City centre" or "Κέντρο Λάρισας" is the neighbourhood of that name. Where OpenStreetMap has none, the page says so and offers no health centre or street that only sounds alike.
 - No source says where the entrance of a school, a hospital or a station is. The route ends on the nearest street that it can reach, and the page says so. A place far inside its grounds is reached from the street beside it. From 20 m on, the page also says how far that street is, in a straight line, from the point that the map has for the place, because the figures of the route leave that out.
 - A hospital outside the mapped streets, and a place in another town, are named with the reason why no route leads there.
 - `place` in the `with` of a link means that an end is such a place, and the page then looks up its name again.

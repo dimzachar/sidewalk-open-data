@@ -70,6 +70,19 @@ def test_what_nobody_knows_is_not_found(visit):
     page = panel(visit, 'athens-1'); type_in(page, 'from', 'qwrtzp'); told(page, TEXT['route.not_found']['el']); assert page.locator('#wk-ask-from button').count() == 0
     page.click('#wk-from'); page.wait_for_function("[...document.querySelectorAll('#wk-names option')].some(o => o.value.includes('Ευαγγελισμός'))"); assert not page.problems       # the list of the browser has the places too
 
+@pytest.mark.parametrize('town, typed, locale', [('rafina', 'Κέντρο', 'el-GR'), ('pyli', 'City centre', 'en-GB'), ('athens-1', 'Κέντρο Αθήνας', 'el-GR')])
+def test_a_centre_without_a_point_is_told_and_no_street_or_clinic_is_offered(visit, town, typed, locale):
+    page = panel(visit, town, locale); type_in(page, 'from', typed); told(page, TEXT['street.no_centre'][locale[:2]])
+    assert page.locator('#wk-ask-from button').count() == 0 and page.locator('.wk-mark').count() == 0 and not page.problems
+
+@pytest.mark.parametrize('typed', ['Κέντρο', 'κεντρο πόλης', 'Centre'])
+def test_a_centre_that_openstreetmap_has_is_an_end(visit, typed):
+    page = panel(visit, 'kalamaria'); type_in(page, 'from', typed); taken(page, 'from', 'Κέντρο'); assert page.locator('.wk-mark').count() == 1 and not page.problems
+
+@pytest.mark.parametrize('town, typed, name', [('pyli', 'Κέντρο Υγείας', 'Κέντρο Υγείας Πύλης'), ('chania', 'Κέντρο Χαλέπας', 'Κέντρο Χαλέπας'), ('rafina', 'Κέδρων', 'Κέδρων')])
+def test_a_longer_name_with_the_word_centre_is_still_found(visit, town, typed, name):
+    page = panel(visit, town); type_in(page, 'from', typed); taken(page, 'from', name); assert not page.problems
+
 def test_a_missing_file_says_so_and_the_next_try_works(visit):
     page = panel(visit, 'athens-1'); page.route('**/landmarks.js', lambda r: r.abort()); type_in(page, 'from', 'Νοσοκομείο Ευαγγελισμός'); taken(page, 'from', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"')       # hospitals do not need the landmarks
 

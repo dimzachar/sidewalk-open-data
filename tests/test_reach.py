@@ -206,3 +206,8 @@ def test_how_far_the_street_is_from_a_place_deep_in_its_grounds_is_told(visit, l
 def test_a_place_that_did_not_come_is_not_told_as_unknown(visit):
     page = visit(town='athens-1', block='landmarks.json'); opened(page); page.locator('#reach-from').wait_for(); typed(page, 'qwrtzp')
     page.wait_for_function('t => document.getElementById("reach-line").textContent === t', arg=TEXT['street.some_missing']['en']); assert not page.problems
+
+def test_the_centre_of_a_town_without_a_point_for_it_is_told(visit):
+    page = visit(town='athens-1'); opened(page); page.locator('#reach-from').wait_for(); typed(page, 'Κέντρο')
+    page.wait_for_function('t => document.getElementById("reach-line").textContent === t', arg=TEXT['street.no_centre']['en'])
+    assert page.locator('#reach-line + [role=group] button').count() == 0 and not page.problems

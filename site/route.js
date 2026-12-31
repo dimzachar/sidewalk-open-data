@@ -460,6 +460,7 @@ const Walk = (() => {
         const found = await x.look({ typed: text, town: a, finder: f, script, named: n => names.get(plain(n)), same: n => same({ name: n }), here: (p, q) => apart(p, q, net().scale) });
         if (left()) return;
         say();
+        if (found.centre && !known) return say(f.lacking ? 'street.some_missing' : 'street.no_centre'), miss('search');
         const begun = found.sure || found.choices ? [] : begin();
         // a name of the routes that the search does not have, or has only from another letter on
         if (begun.length) return known || begun.length === 1 ? go(which, known || begun[0]) : choices(which, begun.slice(0, 8), Math.max(0, begun.length - 8));

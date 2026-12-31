@@ -34,6 +34,7 @@ export function field(box, { town, T, esc, script, finder, written, fault }, net
         say(T('who-fits.reach.outside', { name: name(o), far: Find.far(o.outside || Walk.snap(n, o.at, false, undefined, Infinity).d, T) }));
       };
       const offer = (text, places, more) => { say(text, places, more); [...list.children].forEach((b, i) => (b.onclick = () => go(places[i]))); };
+      if (found.centre) return say(T(f.lacking ? 'street.some_missing' : 'street.no_centre'));
       if (found.sure) return go(found.sure);
       if (found.choices) return offer(T('who-fits.reach.which'), found.choices, found.more);
       if (found.guesses.length) return offer(Guess.lead(T), found.guesses);
