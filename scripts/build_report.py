@@ -15,7 +15,7 @@ def save(out, page, texts, towns, closed):
     """The file of each town for one of the two pages."""
     for town in {**towns, **closed}:
         count = town in towns and towns[town]['count']
-        held = {'closed': True} if town in closed else _about(page, texts, towns[town]) if count['listed'] + count['fine'] else {}
+        held = {'closed': True} if town in closed else _about(page, texts, town, towns[town]) if count['listed'] + count['fine'] else {}
         with open(f'{out}/{town}-{page}-beside.json', 'w', encoding='utf8') as f: json.dump(held, f, ensure_ascii=False, separators=(',', ':'))
 
 def _said(texts, both, sides, lang):
@@ -23,8 +23,8 @@ def _said(texts, both, sides, lang):
     widths = {both([s]).split(': ', 1)[1] for s in sides}
     return f"{texts['stops.side.both'][lang]}: {widths.pop()}" if len(sides) > 1 == len(widths) else both(sides)
 
-def _about(page, texts, t):
-    count = t['count']; says = {l: B.words(texts, page, l) for l in LANGS}
-    return {'about': {l: T('town', n=len(t['listed']), all=count['listed'] + count['fine'], unknown=count['unknown'], limit=num(t['limit'])) for l, (T, num, *_) in says.items()},
+def _about(page, texts, town, t):
+    says = {l: B.words(texts, page, l) for l in LANGS}
+    return {'about': {l: B.counted(texts, page, l, town, t) for l in LANGS},
             'rows': [{'name': x['name'], **({'part': t['part'][x['streets'][0][0]['id']]} if 'part' in t else {}),
                       'streets': [[nameless.called(s), {l: _said(texts, both, sides, l) for l, (*_, both) in says.items()}] for s, sides in x['streets']]} for x in t['listed']]}

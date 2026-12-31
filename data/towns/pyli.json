@@ -81,6 +81,10 @@
    "en": "The municipality’s own traffic study rates {bad} of the {all} km of sidewalks that could be read as of poor quality.",
    "el": "Η κυκλοφοριακή μελέτη του ίδιου του δήμου χαρακτηρίζει κακής ποιότητας {bad} από τα {all} χλμ. πεζοδρομίων που διαβάστηκαν."
   },
+  "question.text.mend.pyli": {
+   "en": "When will the sidewalks that the study rates as of poor quality be put right, and on which streets first?",
+   "el": "Πότε θα αποκατασταθούν τα πεζοδρόμια που η μελέτη χαρακτηρίζει κακής ποιότητας, και σε ποιους δρόμους πρώτα;"
+  },
   "question.text.clear_source.pyli": {
    "en": "The condition of the sidewalks: PDF page 42 of the first technical report of the same study.",
    "el": "Η κατάσταση των πεζοδρομίων: σελίδα 42 του PDF της πρώτης τεχνικής έκθεσης της ίδιας μελέτης."

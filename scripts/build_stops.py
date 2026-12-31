@@ -172,6 +172,12 @@ def words(texts, name, lang):
     S = T if name == 'stops' else words(texts, 'stops', lang)[0]
     return T, num, date, lambda sides: ' · '.join(f'{S("side." + c)}: {size(w)}' for c, _, w in sides)
 
+def counted(texts, page, lang, town, t):
+    """How many places of a town are listed, what narrow means there and how many cannot be judged, on the pages and in the town's report. The limit itself is narrow where the town's own classes end with it ("1.5 m or less" in its headline)."""
+    T, num, *_ = words(texts, page, lang); S = words(texts, 'stops', lang)[0]; n, unknown = len(t['listed']), t['count']['unknown']; judged = n + t['count']['fine']
+    return ' '.join([*([T('town_one'), S('one_bad' if n else 'one_fine')] if judged == 1 else [T('town', n=n, all=judged)]),
+                     S('narrow_to' if f'{t["limit"]:.1f} m wide or less' in texts[f'headline.{town}']['en'] else 'narrow', limit=num(t['limit'])), *([T('town_unknown', unknown=unknown)] if unknown else [])])
+
 def choose(texts, one, lang):
     """The choice of a town and one of its places, which opens the page of that one (site/place-pick.js). one: that page, whose texts it takes, or those of the school."""
     T = lambda key: html.escape(texts.get(f'{one}.{key}', texts[f'school.{key}'])[lang]); empty = f'<option value="">{T("choose")}</option>'
@@ -190,7 +196,7 @@ def content(texts, lang, towns, closed, day, read_on):
         t = towns[n]; year = t['year'] if (t['year'] or '')[:4].isdigit() else T('undated')
         source = ', '.join(f'<a href="{esc(s["url"])}">{esc(s["title" if lang == "en" else "title_el"])}</a>' for s in t['sources'])
         rows = []
-        about = (f'<p>{esc(T("town", n=len(t["listed"]), all=judged(t), unknown=t["count"]["unknown"], limit=num(t["limit"])))}'
+        about = (f'<p>{esc(counted(texts, "stops", lang, n, t))}'
                    + (f' {esc(T("coarse", first=num(LIMITS[0]), limit=num(t["limit"])))}' if t['limit'] != LIMITS[0] else '') + (f' {esc(t["why"][lang])}' if t['why'] else '') + ('' if t['says_none'] else f' {esc(T("no_none"))}') + f'</p><p class="s">{esc(T("source", year=year))} {source}</p><p><a href="./#{n}">{esc(texts["fold.map"][lang])}</a></p>')
         page = {tuple(x['xy']): first['xy'] for first, all_of_them in together(t['listed']) for x in all_of_them}
         for x in t['listed']:
