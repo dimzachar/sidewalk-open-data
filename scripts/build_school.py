@@ -11,7 +11,7 @@ What it counts, for every school of /schools and also for those that are not on 
 - pedestrian streets are drawn and not counted, and steps are left out. Planned widths never count.
 
 school/<town>.json   {name, limit, note, usable, drawn, credit, letter, marks, sources, widths: [{en, el}], places: [...]}, each school as
-  note is what the letter must say about the source, and usable whether its widths are not those of the whole sidewalk
+  note is what the letter must say about the source, since what was built after the survey, with widths that nobody published (the letter and the sources say it, the picture has no room), and usable whether its widths are not those of the whole sidewalk
   marks is {source, year, kinds: {name: {en, el}}}, only where the survey says what hinders a wheelchair (in_the_way.py)
   finding is {en, el, url}, what the municipality's own plan says of its sidewalks, only in such a town (town_files.py)
   spots is {source, kinds: {name: {en, el}}}, only where the source marks exact places
@@ -248,7 +248,7 @@ def found_pages(out, texts, towns, template, kind):
             rest = f'<p class="s">{esc(rest)}</p>' if rest else ''
             rows = ''.join(f'<li><a href="/el#{esc(at)}">{esc(in_greek(name) or T("street"))}</a><br>{esc(T("row", n=m, widths=width(i)))}</li>' for name, m, _, i, at, *_ in s['streets'])
             source = ''.join(f'<li><a href="{esc(x["url"])}">{esc(x["el"])} ({x["year"] or texts["stops.undated"]["el"]})</a></li>' for x in (t['sources'][i] for i in s['sources']))
-            terms = ' '.join(x for x in (t['drawn'] and texts['ask-town.drawn']['el'], t['note'] and t['note']['el'], t['credit']['el'], T('osm')) if x)
+            terms = ' '.join(x for x in (t['drawn'] and texts['ask-town.drawn']['el'], t['note'] and t['note']['el'], 'since' in t and t['since']['el'], t['credit']['el'], T('osm')) if x)
             found = (f'<div class="found"><p>{esc(where)}</p><p class="big">{esc(T("m", n=bad))}</p><p>{esc(" ".join(x for x in (T("say"), missing) if x))}</p>{rest}'
                      + folds(fold(esc(T('streets')), f'<ul class="rows">{rows}</ul>'), fold(esc(T('sources')), f'<ul>{source}</ul><p class="s">{esc(terms)}</p>')) + '</div>')
             page = head_ + re.sub('<noscript>.*?</noscript>', '', start) + tail
@@ -304,7 +304,7 @@ def build(data, page, out, preview, kind=SCHOOL):
         # what sets a source apart is the first sentence of "why" in the file of its town
         note = {l: texts['school.no_none'][l] for l in LANGS} if not t['says_none'] else {l: t['why'][l].split('. ')[0] + '.' for l in LANGS} if t['why'] else None
         with open(f'{out}/{kind.name}/{town}.json', 'w', encoding='utf8') as f:
-            told[town] = {'name': t['name'], 'limit': t['limit'], 'note': note, 'usable': bool(t['why'] and t['says_none']), 'drawn': t['drawn'], 'letter': letters.get(town, {}), **({'finding': {k: files[town]['finding'][k] for k in ('en', 'el', 'url')}} if 'finding' in files[town] else {}),
+            told[town] = {'name': t['name'], 'limit': t['limit'], 'note': note, **({'since': texts[f'since.{town}']} if f'since.{town}' in texts else {}), 'usable': bool(t['why'] and t['says_none']), 'drawn': t['drawn'], 'letter': letters.get(town, {}), **({'finding': {k: files[town]['finding'][k] for k in ('en', 'el', 'url')}} if 'finding' in files[town] else {}),
                        **({'spots': {'year': year, 'source': texts[f'way.source.{town}'], 'kinds': {k: texts[f'way.{k}.{town}'] for kind in sorted({k for v in spots.values() for k, _ in v}) for k in (kind, f'{kind}.one') if f'way.{k}.{town}' in texts}}} if spots else {}),
                        **({'marks': {'source': title(), 'year': year, 'kinds': {k: texts[f'way.{k}.{town}'] for k in sorted({k for _, some in [*marks.values(), *loose.values()] for k in some})}}} if marks else {}),
                        **({'parked': texts[f'way.parked_source.{town}']} if parked else {}),

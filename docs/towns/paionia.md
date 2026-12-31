@@ -21,6 +21,12 @@
 - **Made-up maps**: random classes were drawn on the same streets in the same way. All 531 sides that were read had the right class, and 55 stayed blank.
 - **The report's text** (pages 70 to 82) gives average widths for some streets. They agree with the maps for Megalou Alexandrou (3.85 m), Kyprou (0.60 to 0.80 m) and Stadiou (2.90 m) in Polykastro. For 1ou Lochou Tavoulari in Goumenissa the text speaks of a sidewalk on one part and one side only, and the map draws more. The site follows the map.
 
+## Built since the plan
+
+"Construction of sidewalks at the entrances of Polykastro and Axioupoli" (study 28/2022): the municipal committee approved the handover on 10 November 2026 (decision 394/2026, item 13 of its [decisions of that day](https://paionia.gov.gr/news/proskliseis-apofaseis/pa_de/%ce%b1%cf%80%ce%bf%cf%86%ce%ac%cf%83%ce%b5%ce%b9%cf%82-%ce%b4%ce%b7%ce%bc%ce%bf%cf%84%ce%b9%ce%ba%ce%ae%cf%82-%ce%b5%cf%80%ce%b9%cf%84%cf%81%ce%bf%cf%80%ce%ae%cf%82-10-%ce%bd%ce%bf%ce%b5%ce%bc-2026)) and amended it on 16 December (444/2026). The summaries name no street. The [tender of November 2022](https://www.eidisis.gr/aytodioikisi/dimopratisi-ergoy-kataskeyi-pezodromion-stis-eisodoys-ton-oikismon-polykastroy-aksioypolis.html) does: Ethnikis Amynis up to Megalou Alexandrou, the southern entrance up to the junction of Megalou Alexandrou and Gogousi and the northern one up to the camp in Polykastro; Thessalonikis from Olympiados to the junction for Gorgopi and the road to Skra in Axioupoli. Only Ethnikis Amynis and Megalou Alexandrou are on this map. What was built in the end, and how wide, is not published, so no width was changed. `since.paionia` in `data/towns/paionia.json` says so in the letters, and the introduction, the report and the council question say it too. Venizelou, the street to the Health Centre, is not named in the tender.
+
+Not on this map: study 1/2026 for Paionias (450 m, rebuilt) and Alexandrou Panagouli (180 m, new) in Axioupoli.
+
 ## Terms
 
 The site and the plan state no reuse terms, and the link "Terms of use" leads nowhere. Only the width classes and one sentence of the plan are used, with credit to the Municipality of Paionia and to Eleni Andreou, who made the plan. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.
