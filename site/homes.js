@@ -120,7 +120,7 @@ const Homes = (() => {
   }
 
   // ---- the two places
-  const chosen = { a: null, b: null }; // {town, kind: "s" for a street or "n" for a neighbourhood, name, en, part, at, and for a street all its points and which one is chosen}
+  const chosen = { a: null, b: null }; // {town, kind: "s" for a street, "n" for a neighbourhood or "l" for a station, square or other well-known place, name, en, part, at, and for a street all its points and which one is chosen}
   const middle = xy => {
     const long = xy.slice(1).map((c, i) => apart(xy[i], c)); let left = long.reduce((s, m) => s + m, 0) / 2, i = 0;
     while (i < long.length - 1 && left > long[i]) left -= long[i++];
@@ -138,7 +138,7 @@ const Homes = (() => {
     return { town: t.town, kind: 's', name, part, points, long, nth, at: points[nth] };
   };
   async function take(o) {
-    if (o.area) return { town: o.town, kind: 'n', name: o.area, en: o.en, part: +o.part || 0, at: o.at, next: o.next };
+    if (o.area) return { town: o.town, kind: o.kind ? 'l' : 'n', name: o.area, en: o.en, part: +o.part || 0, at: o.at, next: o.kind ? o.beside : o.next };
     return street(await load(o.town), o.street, +o.part || 0);
   }
   const code = o => [o.town, o.kind, o.at[1], o.at[0]].join();
@@ -146,15 +146,15 @@ const Homes = (() => {
   async function read(said) {
     const [town, kind, lat, lon] = (said || '').split(','), at = [+lon, +lat];
     if (!towns[town] || !lat || !at.every(Number.isFinite)) return null;
-    if (kind === 'n') {
-      const o = Find.areaAt(await get('neighbourhoods.json'), town, [at[1], at[0]]);
+    if (kind === 'n' || kind === 'l') {
+      const o = Find.areaAt(await get(kind === 'l' ? 'landmarks.json' : 'neighbourhoods.json'), town, [at[1], at[0]]);
       if (o) return take(o);
     }
     const t = await load(town), [best] = t.rows.filter(p => p.name && near(at, p.xy[0], 1000)).map(p => ({ p, d: apart(at, middle(p.xy)) })).sort((a, b) => a.d - b.d);
     return best && best.d < 300 ? street(t, best.p.name, best.p.part, at) : null;
   }
   const called = o => (lang() === 'el' ? o.name : o.en || latin(o.name)), named = o => esc(called(o));
-  const town = o => esc(towns[o.town].name[lang()] + (o.part && !(o.area || o.kind === 'n') && towns[o.town].parts ? ', ' + towns[o.town].parts[o.part][lang()] : ''));
+  const town = o => esc(towns[o.town].name[lang()] + (o.part && !(o.area || o.kind === 'n' || o.kind === 'l') && towns[o.town].parts ? ', ' + towns[o.town].parts[o.part][lang()] : ''));
 
   // ---- what is shown
   const COLOUR = { none: 'w0', narrow: 'w1', wide: 'w3' };
@@ -185,7 +185,7 @@ const Homes = (() => {
   const row = (key, title, cells) => `<section class="row" data-row="${key}"><h3>${title}</h3><div class="two">${cells.map((c, i) => `<div data-home="${SIDES[i]}">${c}</div>`).join('')}</div></section>`;
   const link = o => {
     const at = `${o.at[1]},${o.at[0]}`, part = o.part ? `-${o.part}` : '';
-    if (o.kind === 'n') return `#${o.town}${part}/area/${at}`;
+    if (o.kind !== 's') return `#${o.town}${part}/${o.kind === 'l' ? 'place' : 'area'}/${at}`;
     return `#${o.town}${part}/${encodeURIComponent(o.id)}/${at}`;
   };
 
@@ -253,7 +253,7 @@ const Homes = (() => {
     }
   }
 
-  const names = Pick.names(get, towns);
+  const names = Pick.names(get, towns, true);
   /** One field: the search box of pick.js, and for a long street where on it. */
   function field(k) {
     const id = `home-${k}`, first = W(k === 'a' ? 'first' : 'second');

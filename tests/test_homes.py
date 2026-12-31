@@ -90,3 +90,17 @@ def test_every_text_is_used():
     assert {f'homes.{k}' for k in re.findall(r"\bW\('([^']+)'[,)]", code)} <= set(TEXT)
     for k in TEXT:
         k = k.removeprefix('homes.'); start, _, end = k.rpartition('.'); assert k == 'link' or f"'{k}'" in code or f"'{end}'" in code or f'"{k}"' in code or f'`{end}`' in code or re.search(rf"\b{end}\b", code), k
+
+@pytest.mark.parametrize('locale, width, path, typed, shown, kind', [('en-GB', 320, 'homes', 'metro Keramikos', 'Kerameikos', 'Metro station'), ('el-GR', 390, 'el/homes', 'Μετρό Κεραμεικός', 'Κεραμεικός', 'Σταθμός μετρό')])
+def test_a_home_is_named_by_the_station_beside_it(visit, locale, width, path, typed, shown, kind):
+    """An ad for a flat often names only that."""
+    page = visit(width, 844, town='', locale=locale); page.goto(page.site + path); option = page.locator('main:visible li[role=option]:visible')
+    page.fill('#home-a', typed); option.first.wait_for(); assert kind in option.first.inner_text(); page.press('#home-a', 'Enter'); page.wait_for_function('n => document.getElementById("home-a").value.startsWith(n)', arg=shown)
+    page.fill('#home-b', 'Δημαρχείο Γαλατσίου'); page.locator('main:visible li[role=option]', has_text='Δήμος Γαλατσίου' if locale == 'el-GR' else 'Galatsi').first.wait_for(); assert '()' not in option.first.inner_text()       # a place beyond the boundary has its own municipality
+    page.fill('#home-b', 'Πεδίον του Άρεως'); option.first.wait_for(); option.first.click(); page.locator('.row').first.wait_for()
+    assert re.search(r'#a=athens,l,[\d.]+,[\d.]+&b=athens,l,', page.url) and None not in shares(page) and page.evaluate('document.documentElement.scrollWidth') == width
+    assert re.search(r'#athens-\d/place/[\d.]+,[\d.]+$', page.locator('[data-row=open] a').first.get_attribute('href'))
+    link, said = page.url, page.locator('.out').inner_text(); page.goto('about:blank'); page.goto(link); page.locator('.row').first.wait_for(); assert page.locator('.out').inner_text() == said and page.input_value('#home-a').startswith(shown) and not page.problems
+
+def test_without_the_file_of_the_stations_streets_are_found(visit):
+    page = visit(390, 844, town=''); page.route('**/landmarks.json', lambda r: r.abort()); page.goto(page.site + 'homes'); page.fill('#home-a', 'Patision'); page.locator('main:visible li[role=option]:visible').first.wait_for()

@@ -24,8 +24,8 @@
   "el": "Δεύτερο σπίτι"
  },
  "homes.field": {
-  "en": "Street or neighbourhood",
-  "el": "Δρόμος ή γειτονιά"
+  "en": "Street, neighbourhood, station or square",
+  "el": "Δρόμος, γειτονιά, σταθμός ή πλατεία"
  },
  "homes.hood": {
   "en": "Neighbourhood",

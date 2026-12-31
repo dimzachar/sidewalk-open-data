@@ -23,13 +23,22 @@ const Pick = (() => {
     return `${lang === 'el' ? '/el' : '/'}#${town}${r.part ? `-${r.part}` : ''}/${encodeURIComponent(r.id)}/${middle(r.xy).reverse().join()}${bad(r) || unknown ? '/write' : ''}`;
   }
   const { plain, sound, words } = Towns;
-  /** The names that the box looks through. get: fetches a file, once. */
-  const names = (get, towns) => Object.assign(Find.names({ get, plain, sound, words }), { titles: a => Object.values(towns[a].name) });
+  /** Loads a script that this page does not name. It may bring its texts into TEXT, which only the map has already. */
+  const bring = file => { self.TEXT ??= {}; return arrived(file, () => new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src: file, onload: done, onerror: no })))); };
+  /** The names that the box looks through. get: fetches a file, once. marks: whether stations, squares and other well-known places (landmarks.js) are found too. Without their file the rest is. */
+  function names(get, towns, marks) {
+    const all = Find.names({ get, plain, sound, words }), { load, ready } = all; let sights = marks ? undefined : null, coming;
+    const more = () => (coming ||= Promise.all([get('landmarks.json'), bring('/landmarks.js')]).catch(() => null)); // once, although every letter typed meanwhile asks for it
+    return Object.assign(all, {
+      titles: a => Object.values(towns[a].name), sights: () => sights, ready: () => ready() && sights !== undefined,
+      async load() { const [x] = await Promise.all([sights === undefined && more(), load()]); if (sights === undefined) sights = x && Landmarks.names(x[0], all, { plain, words }); },
+    });
+  }
 
   const PAUSE = 400, FILE = '/guess.js'; // ms without a letter before the nearest names are looked for, as on the map
   let guessing;
   /** The file that finds the nearest names for "Did you mean". It is fetched when nothing was found, and brings its text into TEXT, which only the map has already. */
-  const guesser = () => { self.TEXT ??= {}; return (guessing ||= arrived(FILE, () => new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src: FILE, onload: done, onerror: no })))).catch(e => { guessing = null; throw e; })); };
+  const guesser = () => (guessing ||= bring(FILE).catch(e => { guessing = null; throw e; }));
 
   /** A search box: {box, msg, label}. box is the element, msg the line under it, and label() writes what is chosen into the field.
       id and label (HTML) of the field, and name for its list. W gives the page's texts. areas: whether neighbourhoods are offered too, or 'only' for no streets. near() is a town whose streets come first.
@@ -71,8 +80,9 @@ const Pick = (() => {
         coming = false; }
       const here = near(), only = areas === 'only', hits = only ? [] : names.search(typed, here, titles).streets, about = areas && typed.length > 2 ? names.around(typed, here, titles) : [], whole = about.filter(o => o.whole);
       const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, only ? SHOWN : 3)];
-      const lost = typed.length > 2 ? names.lost(typed, !hits.length && !about.length).slice(0, 1) : []; // a town that is not on the map comes first, because streets are named after it
-      found = [...lost.map(o => ({ missing: o })), ...first, ...rest].slice(0, SHOWN);
+      const known = [...first, ...rest], marks = typed.length > 2 && names.sights?.()?.find(typed, here, titles); if (marks) Landmarks.put(known, marks, s => s.full);
+      const lost = typed.length > 2 ? names.lost(typed, !known.length).slice(0, 1) : []; // a town that is not on the map comes first, because streets are named after it
+      found = [...lost.map(o => ({ missing: o })), ...known].slice(0, SHOWN);
       fill();
       const town = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
       tell(found.length ? '' : W(town ? 'only_town' : 'none'));
@@ -90,7 +100,7 @@ const Pick = (() => {
     }
     /** Writes what was found into the list. lead stands above guesses. */
     function fill(lead) {
-      list.innerHTML = found.map((o, i) => all ? `<li role="option" id="${id}-${i}" aria-selected="false">${esc(o.name)}</li>` : o.missing ? `<li role="option" id="${id}-${i}" aria-selected="false" data-missing="${o.missing.id}">${W('missing', { town: esc(o.missing.names[+(lang() === 'el')]) })}<span class="s"><u>${W('missing_why')}</u></span></li>` : `<li role="option" id="${id}-${i}" aria-selected="false" data-town="${o.town}" data-part="${o.part || ''}" data-name="${esc(o.area || o.street)}">${lang() === 'el' ? esc(o.area || o.street) : esc(o.en || latin(o.area || o.street))}${o.also ? ` (${esc(lang() === 'el' ? o.also : latin(o.also))})` : ''}<span class="s">${o.area ? W('hood') + ', ' : ''}${where({ ...o, part: +o.part || 0 })}</span></li>`).join('');
+      list.innerHTML = found.map((o, i) => all ? `<li role="option" id="${id}-${i}" aria-selected="false">${esc(o.name)}</li>` : o.missing ? `<li role="option" id="${id}-${i}" aria-selected="false" data-missing="${o.missing.id}">${W('missing', { town: esc(o.missing.names[+(lang() === 'el')]) })}<span class="s"><u>${W('missing_why')}</u></span></li>` : `<li role="option" id="${id}-${i}" aria-selected="false" data-town="${o.town}" data-part="${o.part || ''}" data-name="${esc(o.area || o.street)}">${lang() === 'el' ? esc(o.area || o.street) : esc(o.en || latin(o.area || o.street))}${o.also && !o.kind ? ` (${esc(lang() === 'el' ? o.also : latin(o.also))})` : ''}<span class="s">${o.kind ? TEXT['landmark.'+o.kind][lang()] + ', ' : o.area ? W('hood') + ', ' : ''}${o.kind && o.next.length ? esc(o.next[+(lang() !== 'el')]) : where({ ...o, part: +o.part || 0 })}</span></li>`).join('');
       if (lead) list.dataset.lead = lead; else delete list.dataset.lead;
       list.hidden = !found.length; input.ariaExpanded = String(!!found.length);
     }
