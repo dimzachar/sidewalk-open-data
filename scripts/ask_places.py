@@ -8,9 +8,11 @@ ask/find.json    {kinds: {kind: words that mean it}, towns: {town: words of its 
                  " word word, word word| word" are its names, each word after a space, and behind the line other words that may be typed with them. The larger towns come first
 ask/found.json   the same places in the same order, one on each line: [name, English name or in Latin letters, lat, lon, metres to the nearest mapped street, [lat, lon] there, district or 0, {en, el} of the municipality or 0]
 ask/towns.json   {known: {name: [towns]}, missing: {name: [numbers in places]}, places: [[English name, Greek name, id in of]], of: {id: [[municipality, en, el], [why it is not on the map, en, el], page, its town on the map or left out]}}
+ask/streets/<town>.json   {town: words of its names as they sound, streets: [[name, in Latin letters, its words, the same as they sound, hundreds of metres in the town, numbers of the words that are cut short, second name or left out]]}.
+                 A street with a second name (data/second_names.csv) is there once more under that one. worker/streets.ts looks in it, by the rules of site/find.js and site/guess.js
 ask/near.json    on the first line the number of the first row, and then the squares of ZOOM that a mapped street touches, one row on each line, each square as the step from the one before
 """
-import json, math, re, unicodedata
+import json, math, os, re, unicodedata
 from collections import defaultdict
 from shapely import STRtree
 from shapely.geometry import LineString, Point
@@ -64,6 +66,26 @@ def places(out):
         yield town, named['kinds'][kind], name, latin(name), name.split(', '), lat, lon, part, beside, [*english(name), *(beside or {}).values()]
     for name, at, lon, lat, _, _, others, near in named['outside']:
         town, part = full(named['places'][at], 2); yield town, 'health', name, latin(name), [name, *others], lat, lon, part, 0, [*english(name), *(a for n in near for a in belongs(named['places'][n][0]))]
+
+EXTRA = {'οδοσ', 'odos', 'street', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue'}      # as in site/find.js, and LONGEST_CUT too
+LONGEST_CUT = 6
+
+def spelled(name):
+    """The words of a street's name without "street" or "avenue", and which of them a full stop cuts short, as in "Ελ. Βενιζέλου". As read() and cuts() in site/find.js, which writes numbers as they are."""
+    found = re.findall(r'([^\W_]+)(\.?)', plain(name)); own = [x for x in found if x[0] not in EXTRA] or found
+    return [w for w, _ in own], [i for i, (w, dot) in enumerate(own) if dot and len(w) <= LONGEST_CUT and not re.search(r'\d', w)]
+
+def streets(out, names):
+    """The streets of each town, with their names in every way that they can be asked for."""
+    with open(f'{out}/street-names.json', encoding='utf8') as f: file = json.load(f)
+    found = defaultdict(list); long = defaultdict(int)
+    def add(town, name, second=None):
+        own, cut = spelled(second or name); found[town].append([name, latin(name), ' '.join(own), ' '.join(map(sound, own)), long[town, name], cut, *([second] if second else [])])
+    for name, at in file['names'].items():
+        for i, n in zip(at[::2], at[1::2]): long[file['places'][i][0], name] += n
+    for town, name in [*long]: add(town, name)
+    for town, name, second in file['also']: add(town, name, second)
+    return {t: {'town': sorted({sound(b) for n in names[t] for w in words(n) for b in belongs(w)}), 'streets': found[t]} for t in names if found[t]}
 
 def squares(line):
     """The squares of ZOOM that a line touches, by points that lie closer than a tenth of a square."""
@@ -124,3 +146,5 @@ def build(data, page, out, texts):
     save('towns', small(missing(data, out, names)))
     def steps(row): return [b - a for a, b in zip([0, *row], row)]
     first = min(cells); save('near', f'[{first},\n' + ',\n'.join(small(steps(sorted(cells.get(y, ())))) for y in range(first, max(cells) + 1)) + '\n]\n')
+    os.makedirs(f'{out}/ask/streets', exist_ok=True)
+    for town, file in streets(out, names).items(): save(f'streets/{town}', small(file))
