@@ -4,7 +4,7 @@
  "coverage.lead": {"en": "Every municipality we have checked: what the map has for it, or the reason it is missing.", "el": "Όλοι οι δήμοι που έχουμε ελέγξει: τι έχει ο χάρτης για τον καθένα ή γιατί λείπει."},
  "coverage.count": {"en": "{here} of the {all} municipalities checked are on the map, with {towns} towns. {missing} are not yet.", "el": "Από τους {all} δήμους που ελέγχθηκαν, οι {here} είναι στον χάρτη, με {towns} πόλεις. Οι {missing} δεν είναι ακόμη."},
  "coverage.find": {"en": "Find your town", "el": "Βρείτε την πόλη σας"},
- "coverage.none": {"en": "No municipality with this name is on our list, so we have not checked it yet. Try the name of the municipality, not of the village or neighbourhood.", "el": "Δεν υπάρχει δήμος με αυτό το όνομα στη λίστα μας, άρα δεν τον έχουμε ελέγξει ακόμη. Δοκιμάστε το όνομα του δήμου και όχι του χωριού ή της γειτονιάς."},
+ "coverage.none": {"en": "We have not checked a municipality with this name yet. If it is a village or a neighbourhood, try the name of its municipality.", "el": "Δεν έχουμε ελέγξει ακόμη δήμο με αυτό το όνομα. Αν είναι χωριό ή γειτονιά, δοκιμάστε το όνομα του δήμου του."},
  "coverage.here": {"en": "On the map", "el": "Στον χάρτη"},
  "coverage.sidewalk": {"en": "Sidewalk widths", "el": "Πλάτη πεζοδρομίων"},
  "coverage.sidewalk.text": {"en": "The width of today’s sidewalks, on all streets or on some of them.", "el": "Το σημερινό πλάτος των πεζοδρομίων, σε όλους τους δρόμους ή σε μερικούς."},
