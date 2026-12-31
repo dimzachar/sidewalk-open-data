@@ -1,0 +1,44 @@
+"""The card says that a street is steps or a pedestrian street, with its source, and a town without sidewalk widths says how many km are steps."""
+import re
+from pathlib import Path
+import again
+import pytest
+import town_files
+from test_map import TEXT, english, ready
+from test_streets_next_town import opened
+
+ROOT = Path(__file__).parent.parent
+TOWNS = town_files.towns(ROOT / 'data')
+def rows(town): return [p for f in again.read(ROOT / f"data/{TOWNS[town].get('file', 'segments')}.geojson")['features'] if (p := f['properties'])['settlement'] == town]
+def surveyed(p): return p.get('survey_steps') or p.get('survey_pedestrian_street')
+
+def test_every_such_stretch_has_a_line_in_openstreetmap():
+    for town in TOWNS:
+        assert all(re.fullmatch('[0-9]+', str(p['osm_way'])) for p in rows(town) if p.get('road_class') in ('steps', 'pedestrian') and not surveyed(p)), town
+
+@pytest.mark.parametrize('town, kind, locale', [('kastoria', 'steps', 'el-GR'), ('mytilene', 'steps', 'en-GB'), ('patras', 'pedestrian', 'el-GR'), ('agios-nikolaos', 'steps', 'en-GB')])
+def test_the_card_says_it_and_names_its_source(visit, town, kind, locale):
+    p = next(p for p in rows(town) if p.get('road_class') == kind and p['street_name'] and not surveyed(p)); page = opened(visit, town, p, locale=locale)
+    line = page.locator('#on-foot'); assert line.is_visible() and TEXT[f'class.{kind}'][locale[:2]] in line.inner_text()
+    assert line.locator('a').get_attribute('href') == f"https://www.openstreetmap.org/way/{p['osm_way']}"
+    assert (locale == 'en-GB' or not english(page)) and not page.problems
+
+def test_a_street_for_cars_has_no_such_line(visit):
+    page = opened(visit, 'kastoria', next(p for p in rows('kastoria') if p['street_name'] and p['road_class'] not in ('steps', 'pedestrian')))
+    assert page.locator('#on-foot').count() == 0 and not page.problems
+
+def test_what_a_survey_says_itself_is_not_said_twice(visit):
+    page = opened(visit, 'athens', next(p for p in rows('athens') if p.get('survey_steps') and p.get('road_class') == 'steps' and p['street_name']))
+    assert page.locator('#on-foot').count() == 0 and 'steps' in page.inner_text('#card') and not page.problems
+
+@pytest.mark.parametrize('town, locale', [('kastoria', 'el-GR'), ('syros-ermoupoli', 'en-GB')])
+def test_a_town_without_sidewalk_widths_says_how_many_km_are_steps(visit, town, locale):
+    page = ready(visit(locale=locale, town=town), False); km = sum(p['length_m'] for p in rows(town) if p['road_class'] == 'steps') / 1000
+    for lang in (locale[:2], 'en' if locale[:2] == 'el' else 'el'):
+        said = page.inner_text('#no-fix'); assert said == f"{TEXT['fix.planned'][lang]} {TEXT['on-foot.town'][lang].replace('{km}', f'{km:.1f}'.replace('.', ',' if lang == 'el' else '.'))}"       # once, also after the language changes
+        page.click('#lang')
+    assert not page.problems
+
+def test_no_figure_where_no_steps_are_recorded_and_none_beside_measured_sidewalks(visit):
+    page = ready(visit(town='grevena'), False); assert page.inner_text('#no-fix') == TEXT['fix.planned']['en'] and not page.problems
+    page = ready(visit(town='athens-1'), False); assert page.locator('#no-fix').is_hidden()

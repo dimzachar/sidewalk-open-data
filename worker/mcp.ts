@@ -56,6 +56,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - only_on_the_map, in the conditions of a town, names what the map of the site shows and these answers do not have, such as the condition of the sidewalks. Never say that nobody recorded it: send the person to the map.
 - lies_in names the municipality of a stretch that is in the file of the town next door. Speak of that municipality for it, not of the town, and leave it out of the town's totals, as list_towns and narrowest_streets do. A stretch without lies_in is the town's, also along the boundary. The totals of streets_in_area are of the area, whichever municipality a street lies in.
 - rebuilt_by is the month by which the sidewalks of a stretch were rebuilt, after its widths were recorded. Those widths are from before and may be wrong today: always say so, with rebuilt_source. rebuilt_part "not stated" means that the source names the street and not the part. worst_streets, narrowest_streets and bad_streets_near_place leave such stretches out. In streets_in_area they are "rebuilt since the recording", with metres of their own in the totals, and never among the missing, narrow or marked ones. A stretch without it may have been rebuilt too.
+- for_the_council, in worst_streets and in list_towns with a town, links to the town's report, with a ready question for the municipal council and a letter with which a resident proposes it. Offer it when somebody asks what they can do about the sidewalks of a town.
 - This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
 - Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so. "covers" there says which streets the town's widths are of. A total or a share from an answer is only of those, never of the whole town: say so with the figure.
@@ -578,6 +579,28 @@ const listed = (streets: Array<Street>) => ({
 		: null),
 });
 
+/** Where the texts are that a resident or a councillor can take to the council of a town. */
+async function forTheCouncil(town: string) {
+	const { site, question } = await readAskIndex();
+	const districts = question[town];
+	if (districts === undefined) {
+		return null;
+	}
+	return {
+		for_the_council: {
+			report: `${site}/${town}?report`,
+			report_in_greek: `${site}/${town}?report&lang=el`,
+			has: "The town's report to print for a council meeting, a question about its sidewalks that a councillor can hand in to the municipal council, and a letter with which a resident proposes that question to the council. The texts are in Greek and ready to copy, with a translation on the English page.",
+			...(districts
+				? {
+						districts: `The link opens district 1 of ${districts}. Each district has a proposal for its own council in place of the question: the person chooses the district there. The question for the municipal council is in the report for all of the city, which has a button of its own there.`,
+					}
+				: null),
+			note: "What the question asks depends on what is known of the town, so read it before saying what is in it. Nothing is sent from there or from here, and a council does not have to discuss a resident's proposal.",
+		},
+	};
+}
+
 /** What to say of a town that a list leaves out. */
 function without({ widths }: Town) {
 	const plans = widths.some(({ state }) => state === "planned");
@@ -620,6 +643,7 @@ function buildServer(): McpServer {
 				return answer({
 					whole_dataset,
 					towns: [detailed(key, towns[key])],
+					...(await forTheCouncil(key)),
 					...(gone.length ? { sounds_the_same_and_is_not_on_the_map: gone } : null),
 				});
 			}
@@ -938,7 +962,7 @@ function buildServer(): McpServer {
 		{
 			title: "The worst streets of a town to walk",
 			description:
-				"The ten streets of a town with the most metres where neither side has a wide enough sidewalk, worst first, with their widths, the source, the limits, and links to the map and to a ready letter to the municipality. " +
+				"The ten streets of a town with the most metres where neither side has a wide enough sidewalk, worst first, with their widths, the source, the limits, and links to the map, to a ready letter to the municipality and to the town's report with a ready question for the municipal council. " +
 				"The same list as the page /worst/<town>. Use it for questions such as where a town should start. Only towns whose sidewalks were surveyed have a list; for the others it says which do.",
 			inputSchema: z.object({ town: townName, language }),
 			annotations: readOnly,
@@ -957,6 +981,7 @@ function buildServer(): McpServer {
 						`There is no list of worst streets for ${town}. That is not a finding about its streets. ` +
 						"A list needs a survey of today's sidewalks with at least ten streets of 100 m without a good side.",
 					...without(towns[town]),
+					...(await forTheCouncil(town)),
 					towns_with_a_list: listed,
 				});
 			}
@@ -984,6 +1009,7 @@ function buildServer(): McpServer {
 					map: `${site}${row.href}`,
 					ready_letter: `${site}${row.href}/write`,
 				})),
+				...(await forTheCouncil(town)),
 			});
 		},
 	);
