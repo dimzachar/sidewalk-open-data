@@ -1048,15 +1048,16 @@ function buildServer(): McpServer {
 			const found = usual.length || name === undefined || known_town ? usual : placesCalled(finds, { name, town, kind, alone: true });
 			if (found.length === 0) {
 				const gone = name === undefined ? [] : await townIn(name);
-				if (name !== undefined && !gone.length && !known_town) {
-					const like = town === undefined && kind === undefined ? await townsLike(name, towns) : {};
+				if (name !== undefined && !known_town) {
+					const like = town === undefined && kind === undefined && !gone.length ? await townsLike(name, towns) : {};
+					const like_a_town = Object.keys(like).length > 0;
 					// beside a town that may be meant, a place that only has it in its name is left out
-					const whole = Object.keys(like).length > 0;
+					const whole = like_a_town || gone.length > 0;
 					const near = nearestPlaces(finds, await readWords(), { name, town, kind, whole });
-					if (near.found || whole) {
+					if (near.found || like_a_town) {
 						const lines = await readFound(near.places.map(({ at }) => at));
 						return answer({
-							note: `No place in the list is called "${name}". Those under did_you_mean are the nearest names. Do not take one for the answer: ask the person whether it is meant. If a street is meant, ask find_street.`,
+							note: `No place in the list is called "${name}". Those under did_you_mean are the nearest names. Do not take one for the answer: ask the person whether it is meant. If a street is meant, ask find_street.${gone.length ? " A town that is not on the map has a part of this name too: if that one is meant, there is no data of its streets here, and not_on_the_map says why." : ""}`,
 							credit: "© OpenStreetMap contributors (ODbL), partly by way of Overture Maps",
 							total: 0,
 							places: [],
@@ -1066,6 +1067,7 @@ function buildServer(): McpServer {
 									? { places: lines.map((row, i) => placeTold(row, near.places[i], MAX_RADIUS)), places_as_near: near.found }
 									: null),
 							},
+							...(gone.length ? { not_on_the_map: gone } : null),
 						});
 					}
 				}
