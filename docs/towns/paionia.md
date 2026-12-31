@@ -21,6 +21,12 @@
 - **Made-up maps**: random classes were drawn on the same streets in the same way. All 531 sides that were read had the right class, and 55 stayed blank.
 - **The report's text** (pages 70 to 82) gives average widths for some streets. They agree with the maps for Megalou Alexandrou (3.85 m), Kyprou (0.60 to 0.80 m) and Stadiou (2.90 m) in Polykastro. For 1ou Lochou Tavoulari in Goumenissa the text speaks of a sidewalk on one part and one side only, and the map draws more. The site follows the map.
 
+## Looked at and left out
+
+- **Maps Π.1.2, "assessment of the accessibility infrastructure"**, colour each side as "no accessibility infrastructure" or "infrastructure that needs improvement (partly accessible)". The second colour cannot be passed on: it covers Kyprou in Polykastro and Thessalonikis in Axioupoli, where the report itself finds no ramps and no guide path (pages 71, 80 and 81).
+- **Maps Π.1.1 and Π.1.3** show the class of each road and the routes to places of refuge.
+- **The text of pages 70 to 82** calls some streets "medium to poor", names obstacles and says where ramps are missing, mostly for a whole street and without saying on which side or from where to where.
+
 ## Terms
 
 The site and the plan state no reuse terms, and the link "Terms of use" leads nowhere. Only the width classes and one sentence of the plan are used, with credit to the Municipality of Paionia and to Eleni Andreou, who made the plan. Streets: © OpenStreetMap contributors, ODbL, straight from OpenStreetMap.

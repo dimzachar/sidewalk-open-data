@@ -1,4 +1,4 @@
-"""Add what a second map in the same plan says of the condition of each sidewalk in six towns, to the widths that are there already.
+"""Add what a second map in the same plan says of the condition of each sidewalk in seven towns, to the widths that are there already.
 
 The plan of each of these towns draws one more map of the same streets, with a colour for each side. It is placed and read like the map of widths
 (build_picture_towns.py), and only the new columns are written: the widths stay as they are. Run it after that script.
@@ -11,7 +11,8 @@ A word says what the plan rates, because the plans do not rate the same thing:
 both_*   : damaged slabs and obstacles together. Acharnes (figure 48, PDF page 119), Elefsina (figures 19 and 20, pages 47 and 48) and Chalkida (figure 17, page 65)
            say good or poor (καλή, κακή in the legend; both_not_good here). Agioi Anargyroi-Kamatero (map 8, page 33) has five steps, from very low to excellent.
 paving_* : the paving alone: good, fair or poor. Elliniko-Argyroupoli (PDF page 43).
-the rest : a quality of four steps of which the plan does not say what it rates. Chaidari (figure 12, PDF page 22).
+the rest : a quality of which the plan does not say what it rates. Chaidari has four steps (figure 12, PDF page 22), Pyli three (figure 3.18, PDF page 42).
+           Pyli's picture is small, but its map of widths is a drawing, so the picture is read where the drawing has its sidewalks (build_pyli.py).
 
 It is a column of its own, not survey_sidewalk_*_condition, because it is for the card of a street, the letter about it, the question for the council
 and the report of the town only: no list or grade reads it. Nothing is kept on a side whose width is unknown, because its place in the picture is as unclear here, nor on one that has no sidewalk. WRONG are
@@ -19,7 +20,7 @@ the sides whose colour belongs to another street or that show two colours, found
 """
 import copy, json, sys
 from collections import Counter
-import build_picture_towns, map_layer
+import build_picture_towns, build_pyli, map_layer
 from read_obstacles import NEAR, SIDES
 
 ELEFSINA = [('both_good', (8, 110, 20)), ('both_not_good', (230, 246, 110)), ('none', (205, 8, 20)), (None, (60, 120, 160))]
@@ -33,10 +34,12 @@ MAPS = {
     'elliniko-argyroupoli': [dict(page=43, width=1489, colours=[('paving_good', (50, 160, 45)), ('paving_fair', (248, 184, 60)), ('paving_poor', (225, 28, 34)), build_picture_towns.ROADS[0]])],
     'chaidari': [dict(page=22, width=895, start=[[3.34, 0], [0, 3.34], [468437, 4207701]], skip=[(770, 450, 895, 604), (0, 560, 230, 604)], block=190, reach=20,
                       colours=[('very_low', (150, 20, 60)), ('low', (216, 56, 216)), ('medium', (40, 40, 152)), ('high', (56, 152, 56))])],
+    'pyli': [dict(page=42, xref=362, pixel=2.456, corner=(-56, -55), skip=[(0, 380, 130, 469), (0, 0, 240, 30)], colours=[('poor_quality', (200, 40, 55)), ('medium', (225, 225, 60)), ('high', (50, 205, 75))])],
 }
 WORDS = {town: tuple(dict.fromkeys(w for m in maps for w, _ in m['colours'] if w not in (None, 'none'))) for town, maps in MAPS.items()}
 WRONG = {
     'acharnes': {}, 'elliniko-argyroupoli': {},
+    'pyli': {'238642212-0': (-1,)},
     'elefsina': {'31955526-0': (-1,), '91888569-0': (1,), '966519860-7': (-1,), '89661991-6': (-1,)},
     'chalkida': {'32243530-0': (1, -1), '693839008-1': (-1,), '693837812-5': (-1,), '663776393-1': (-1,), '689114131-0': (1,)},
     'agioi-anargyroi-kamatero': {'42769973-2': (-1,), '48068292-0': (-1,), '48068292-1': (-1,), '48068294-0': (-1,), '48068294-1': (-1,), '679421555-0': (1, -1), '868873033-0': (-1,)},
@@ -53,6 +56,7 @@ def scaled(m, new):
 
 def drawn(town, cache):
     """{number of a stretch: (its line, {1: left, -1: right})}, every colour of the maps as a word."""
+    if town == 'pyli': return build_pyli.quality(cache, MAPS[town][0])
     t = build_picture_towns.TOWNS[town]; found = {}
     for m, new in zip(t['maps'], MAPS[town]):
         for way, _, _, count, line, got in build_picture_towns.read(town, t, scaled(m, new), f'{cache}/{town}'): found.setdefault(f'{way}-{count}', (line, {}))[1].update({s: w for s, w in got.items() if w})
