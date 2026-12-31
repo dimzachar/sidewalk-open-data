@@ -82,7 +82,7 @@ def test_the_first_answer_does_not_wait_for_the_places(visit):
 
 def test_the_search_works_when_the_places_do_not_load(visit):
     page = ready(visit(town='', block='landmarks.json')); assert any(s == 'Ερμού' for s, _, _ in look(page, 'Ερμού'))
-    look(page, 'Qwrtzp'); assert page.inner_text('#town-none') == TEXT['town.none']['en'] and not any(shown(page))
+    look(page, 'Qwrtzp'); assert page.inner_text('#town-none') == TEXT['street.some_missing']['en'] and not any(shown(page))      # not that there is no such place
 
 @pytest.mark.parametrize('typed', ['Μουσείο Ακρόπολης', 'metro keramikos', 'λιμάνι', 'παρκο'])
 def test_a_letter_typed_does_not_go_through_every_place(visit, typed):

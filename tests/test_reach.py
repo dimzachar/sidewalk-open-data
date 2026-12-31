@@ -202,3 +202,7 @@ def test_how_far_the_street_is_from_a_place_deep_in_its_grounds_is_told(visit, l
     """Σωτηρία lies in a park, and the page said only that it starts on the nearest street."""
     page = visit(town='athens-1', locale=locale); opened(page); typed(page, 'Νοσοκομείο Σωτηρία'); page.locator(f'{BOX} .k[data-reach=sure]').wait_for(); assert far in page.inner_text(BOX)
     page.click(f'{BOX} [data-reach=again]'); page.locator('#reach-from').wait_for(); typed(page, 'Σόλωνος'); page.locator(f'{BOX} .k[data-reach=sure]').wait_for(); assert far[-9:] not in page.inner_text(BOX) and not page.problems      # a street is its own start
+
+def test_a_place_that_did_not_come_is_not_told_as_unknown(visit):
+    page = visit(town='athens-1', block='landmarks.json'); opened(page); page.locator('#reach-from').wait_for(); typed(page, 'qwrtzp')
+    page.wait_for_function('t => document.getElementById("reach-line").textContent === t', arg=TEXT['street.some_missing']['en']); assert not page.problems

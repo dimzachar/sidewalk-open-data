@@ -37,7 +37,7 @@ export function field(box, { town, T, esc, script, finder, written, fault }, net
       if (found.sure) return go(found.sure);
       if (found.choices) return offer(T('who-fits.reach.which'), found.choices, found.more);
       if (found.guesses.length) return offer(Guess.lead(T), found.guesses);
-      say(found.elsewhere ? T('who-fits.reach.elsewhere', { name: name(found.elsewhere), town: other(found.elsewhere) }) : T('who-fits.reach.none'));
+      say(found.elsewhere ? T('who-fits.reach.elsewhere', { name: name(found.elsewhere), town: other(found.elsewhere) }) : T(f.lacking ? 'street.some_missing' : 'who-fits.reach.none'));
     } catch (e) {
       if (!left()) fault(e, 'looking for where 10 minutes start'), say(T('not_loaded'));
     }

@@ -13,7 +13,7 @@ TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
 def panel(visit, town, locale='el-GR', width=390):
     page = ready(visit(width, 844, locale=locale, town=town)); page.click('#walk > summary'); page.wait_for_function("document.querySelector('#wk-names option')"); return page
 def type_in(page, end, name): page.click(f'#wk-{end}'); page.fill(f'#wk-{end}', name); page.press(f'#wk-{end}', 'Enter')
-def taken(page, end, name): page.wait_for_function('([i, n]) => document.getElementById(i).value === n', arg=[f'wk-{end}', name]); page.wait_for_function("!document.getElementById('wk-clear').hidden")
+def taken(page, end, name): page.wait_for_function('([i, n]) => document.getElementById(i)?.value === n', arg=[f'wk-{end}', name]); page.wait_for_function("!document.getElementById('wk-clear').hidden")
 def offered(page, end='from'): page.locator(f'#wk-ask-{end} button').first.wait_for(); return page.locator(f'#wk-ask-{end} button').all_inner_texts()
 def told(page, start): page.wait_for_function('t => document.getElementById("wk-msg").textContent.startsWith(t)', arg=start); return page.inner_text('#wk-msg')
 
@@ -68,6 +68,10 @@ def test_what_nobody_knows_is_not_found(visit):
 
 def test_a_missing_file_says_so_and_the_next_try_works(visit):
     page = panel(visit, 'athens-1'); page.route('**/landmarks.js', lambda r: r.abort()); type_in(page, 'from', 'Νοσοκομείο Ευαγγελισμός'); taken(page, 'from', 'Γενικό Νοσοκομείο Αθηνών "Ευαγγελισμός"')       # hospitals do not need the landmarks
+
+def test_places_that_did_not_come_are_not_told_as_unknown_and_come_with_the_next_try(visit):
+    page = panel(visit, 'athens-1'); broken = lambda r: r.abort(); page.route('**/landmarks.json', broken); type_in(page, 'from', 'Μουσείο Ακρόπολης'); told(page, TEXT['street.some_missing']['el']); assert page.locator('.wk-mark').count() == 0
+    page.unroute('**/landmarks.json', broken); type_in(page, 'from', 'Μουσείο της Ακρόπολης'); taken(page, 'from', 'Μουσείο Ακρόπολης'); page.click('#wk-to'); page.wait_for_function("[...document.querySelectorAll('#wk-names option')].some(o => o.value === 'Μουσείο Ακρόπολης')"); assert not page.problems
 
 @pytest.mark.parametrize('name, start', [('Γενικό Νοσοκομείο Χανίων', 'Έξω από τους δρόμους με διαδρομές (Χανιά)'), ('Τζάνειο', 'Σε άλλη πόλη (Πειραιάς)'), ('qwrtzp', TEXT['route.not_found']['el']), ('', TEXT['route.press_to']['el'])])
 def test_an_old_route_does_not_stay_under_a_name_that_it_does_not_lead_to(visit, name, start):
