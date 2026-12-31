@@ -34,7 +34,13 @@ Every street of the town is on the map, so the measured ones join: 92% of the le
 - **Length against figure**: the dimensions are drawn to scale, so a figure can be checked against its line. 485 of 641 agree within 0.3 m. Most of the others are roads whose line runs from block to block.
 - **By eye**, 31 December 2026: 12 sections chosen at random, with different sidewalks on the two sides, were compared with the drawing. All figures and sides were right.
 
-Not used yet: the ramps and the guide paths for blind people, which the drawing marks too.
+### Ramps and guide paths
+
+The legend has a blue dot, «Ράμπα ΑμεΑ», and a violet line, «Όδευση Τυφλών», and the title block says «Α΄ φάση, υφιστάμενη κατάσταση» (existing state). `data/corinth_marks.csv` has all 168 dots and 25 lines (1.6 km) as drawn, and `data/corinth-marks.geojson` the same with their streets.
+
+- They are shown under "More" on the page (`site/features/ramps-drawn.js`). The card of a street names its guide path by side (`survey_sidewalk_*_guide_path`), where the line runs along at least half of the stretch.
+- The drawing does not say in what state they are, or that it has them all. A corner without a dot is unknown, so the ramps are in no route, list, letter or ranking.
+- Check: a dot is at most 14 m from the middle of a street, as a corner is. On Ethnikis Anexartisias, Ionias and Georgiou Papandreou each line stays on one side for its whole length.
 
 ## Planned widths
 

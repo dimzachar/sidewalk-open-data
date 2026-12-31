@@ -1,7 +1,7 @@
 """Build the dataset of Corinth: road and sidewalk widths of its main streets, from drawing Α-2 of the municipality's traffic study, beside the planned widths.
 
-Usage : python scripts/build_corinth.py read <drawing.pdf> <data_dir>     (writes corinth_sections.csv, the cross-sections as the drawing gives them)
-        python scripts/build_corinth.py <cache_dir> <data_dir>            (writes corinth.geojson and corinth.csv)
+Usage : python scripts/build_corinth.py read <drawing.pdf> <data_dir>     (writes corinth_sections.csv and corinth_marks.csv, the cross-sections, ramps and guide paths as the drawing gives them)
+        python scripts/build_corinth.py <cache_dir> <data_dir>            (writes corinth.geojson, corinth.csv and corinth-marks.geojson)
 The drawing lies in a Google Drive folder that no program can open (FOLDER), so its cross-sections are kept in data/corinth_sections.csv.
 
 The drawing (QGIS, May 2024) has no text, only lines. A cross-section is a row of dimensions across a street: for each one a line from end to end, a leader
@@ -19,22 +19,29 @@ piece, each stretch takes the nearer one, and none that is farther than FAR. The
 survey_road_width_m                    the road. Blank where the drawing has two roads and OpenStreetMap one line
 survey_sidewalk_left/right_min/max_m   the sidewalk, one figure in both columns
 survey_section                         the number of the section in corinth_sections.csv
+survey_sidewalk_left/right_guide_path  "present" where a guide path for blind people is drawn along at least HALF of the stretch on that side. A blank says nothing
+
+The legend has two more marks of what exists: a blue dot, "ramp for disabled people", and a violet line, "route for the blind". corinth-marks.geojson holds each of them as drawn,
+with the streets that it is on. The drawing does not say in what state they are, nor that it has them all, so a street without a mark is unknown.
 """
-import csv, sys
-from collections import defaultdict
+import csv, json, sys
+from collections import Counter, defaultdict
 import numpy as np
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
-import build_city_plan as plans, map_layer as ml
+import build_city_plan as plans, build_walk, map_layer as ml
 
 TOWN, DATE = 'corinth', '2024'
 FOLDER = 'https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_'
 SCALE = 2500 * .0254 / 72                       # metres in one point of the page
 AT = (403760.7, 4197709.8)                      # EPSG:2100 of the page's lower left corner
+LEGEND = 4650                                    # where the legend begins on the page, in points
 HALO, BLUE = (.98, .98, .98), (.1, 0, 1)        # the colour of the outline around each figure, and of the dimension lines
 # number of steps in the outline of a digit, and where its first two points lie from the digit's left edge
 DIGITS = {'0': (13, 0, -6.4, 0, -7.9), '1': (10, 4.7, 0, 3.2, 0), '2': (23, 8.5, -1.5, 8.5, 0), '3': (31, 0, -3.4, 1.6, -3.6), '4': (12, 5.6, 0, 5.6, -3.1), '5': (23, 0, -3.4, 1.7, -3.5),
           '6': (20, 8.3, -9.7, 6.7, -9.6), '7': (12, 0, -11.2, 0, -12.7), '8': (17, 2.5, -7, 1.8, -7.2), '9': (23, .2, -3, 1.8, -3.1), '.': (5, 0, 0, 0, -1.8)}
+DOT, PATH = (0, 0, 1), (.25, 0, .5)              # the colour of a ramp's dot, and of a guide path
+AT_CORNER, BESIDE, TURN, HALF, PASSING = 12, 14, .94, .5, 5   # metres from a ramp to the streets of its corner; from a guide path to the middle of its street; how parallel the two are (cosine); share of the stretch; metres below which it only passes a corner
 CROSS, BEYOND = .35, 5                          # how far from square a street may cross a section (cosine), and metres looked for it past the ends
 FAR = 100                                       # metres from a section to the farthest stretch that takes its widths
 STRIP, ROAD = (1.6, 1.8), 3                     # metres: a strip beside a sidewalk; no road is narrower
@@ -45,8 +52,8 @@ size = lambda v: float(np.hypot(*v))
 # --- the drawing
 
 def strokes(content):
-    """The figures, (matrix, outline), and the dimension lines of a page, from its own drawing commands."""
-    here, stack, colour, width, path, figures, lines = np.array([[1., 0], [0, 1], [0, 0]]), [], None, 0, [], [], []
+    """The figures, (matrix, outline), the dimension lines, the middles of the ramps' dots and the guide paths of a page, from its own drawing commands."""
+    here, stack, colour, width, path, figures, lines = np.array([[1., 0], [0, 1], [0, 0]]), [], None, 0, [], [], []; dots, paths = [], []
     for row in content.split('\n'):
         s = row.split()
         if not s: continue
@@ -62,8 +69,11 @@ def strokes(content):
         elif s[-1] in ('S', 'f', 'f*', 'B', 'B*', 'n'):
             if s[-1] == 'S' and colour == HALO and abs(width - 5.906) < .01: figures.append((here, path))
             if s[-1] == 'S' and colour == BLUE: lines.append(np.array([p for _, p in path]) @ here[:2] + here[2])
+            if s[-1] in ('S', 'B*') and colour in (DOT, PATH) and path and abs(width - 11.811) < .01:
+                at = np.array([p for _, p in path if p]) @ here[:2] + here[2]
+                if at[0][0] < LEGEND: (dots if s[-1] == 'B*' else paths).append(at.mean(0) if s[-1] == 'B*' else at)
             path = []
-    return figures, lines
+    return figures, lines, dots, paths
 
 def figure(path):
     """The number that an outline draws, and its left and right edge. None for the name of a street."""
@@ -123,17 +133,39 @@ def kinds(v):
 
 def read(pdf, data):
     import pymupdf
-    figures, lines = strokes(pymupdf.open(pdf)[0].read_contents().decode('latin1')); dims, none = dimensions(figures, lines)
+    figures, lines, dots, paths = strokes(pymupdf.open(pdf)[0].read_contents().decode('latin1')); dims, none = dimensions(figures, lines)
     found = sorted(rows(dims), key=lambda r: (-round(r[1][1]), r[1][0]))
     with open(f'{data}/corinth_sections.csv', 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f); w.writerow(['section', 'x0', 'y0', 'x1', 'y1', 'parts', 'widths_m'])
         for n, (v, a, b, _) in enumerate(found, 1): w.writerow([n, *(round(float(c), 1) for p in (a, b) for c in np.array(p) * SCALE + AT), kinds(v), ' '.join(map(str, v))])
+    with open(f'{data}/corinth_marks.csv', 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f); w.writerow(['mark', 'kind', 'points'])
+        for n, (kind, g) in enumerate([*(('ramp', [d]) for d in dots), *(('guide_path', p) for p in paths)], 1): w.writerow([n, kind, ' '.join(f'{x:.1f},{y:.1f}' for x, y in np.array(g) * SCALE + AT)])
+    print(len(dots), 'ramps', len(paths), 'guide paths')
     off = [abs(a - b) for v, _, _, d in found if d for a, b in zip(v, d)]
     print(f'{len(found)} sections; {none} figures without a leader; {sum(o < .3 for o in off)} of {len(off)} drawn as long as they say')
 
 def sections(data):
     with open(f'{data}/corinth_sections.csv', encoding='utf-8-sig', newline='') as f:
         return [(int(r['section']), np.array([[r['x0'], r['y0']], [r['x1'], r['y1']]], float), r['parts'], [float(w) for w in r['widths_m'].split()]) for r in csv.DictReader(f)]
+
+def drawn(data):
+    """[(number, kind, points)] of the ramps and guide paths."""
+    with open(f'{data}/corinth_marks.csv', encoding='utf-8-sig', newline='') as f:
+        return [(int(r['mark']), r['kind'], [tuple(map(float, p.split(','))) for p in r['points'].split()]) for r in csv.DictReader(f)]
+
+def along(paths, lines):
+    """What each guide path lies beside: {number of the path: [stretches]}, and {(stretch, side): share of the stretch}. Every metre of a path goes to the nearest street that runs the same way."""
+    tree, on, reach = STRtree(lines), defaultdict(Counter), defaultdict(set)
+    for n, points in paths:
+        path = LineString(points)
+        for d in np.arange(.5, path.length, 1):
+            a, b = (np.array(path.interpolate(x).coords[0]) for x in (max(0, d - .5), min(path.length, d + .5))); u = (b - a) / size(b - a); q = Point((a + b) / 2); best = None
+            for i in tree.query(q, 'dwithin', BESIDE):
+                at = lines[i].project(q); e, f = (np.array(lines[i].interpolate(x).coords[0]) for x in (max(0, at - 1), min(lines[i].length, at + 1))); v = (f - e) / size(f - e)
+                if abs(u @ v) > TURN and (best is None or lines[i].distance(q) < best[0]): best = lines[i].distance(q), int(i), at, 'left' if v[0] * (q.y - e[1]) - v[1] * (q.x - e[0]) > 0 else 'right'
+            if best: on[n][best[1]] += 1; reach[best[1], best[3]].add(int(best[2]))
+    return {n: [i for i, metres in c.items() if metres >= PASSING] for n, c in on.items()}, {k: len(v) / max(1, lines[k[0]].length) for k, v in reach.items()}
 
 def crossings(sections, lines):
     """{section: [(where along it, number of the line)]}: the streets that a section crosses squarely, from its first end."""
@@ -176,17 +208,26 @@ def survey(every, lines):
     return {k: v for k, (_, v) in taken.items()}
 
 ORDER = ['id', 'settlement', 'osm_way', 'street_name', 'road_class', 'length_m', 'oneway', 'left_side_is', 'right_side_is', 'survey_date', 'survey_pedestrian_street', 'survey_road_width_m', 'survey_sidewalk_left_min_m', 'survey_sidewalk_left_max_m',
-         'survey_sidewalk_right_min_m', 'survey_sidewalk_right_max_m', 'survey_section', 'clear_passage_m', 'city_plan_street_width_m', 'plan_state', 'plan_readings', 'osm_last_edit', 'best_evidence', 'confidence']
+         'survey_sidewalk_right_min_m', 'survey_sidewalk_right_max_m', 'survey_section', 'survey_sidewalk_left_guide_path', 'survey_sidewalk_right_guide_path', 'clear_passage_m', 'city_plan_street_width_m', 'plan_state', 'plan_readings', 'osm_last_edit', 'best_evidence', 'confidence']
 
 def main(cache, data):
-    every = sections(data); feats = plans.features(TOWN, cache, lambda lines: survey(every, lines))
+    every = sections(data); feats = plans.features(TOWN, cache, lambda lines: survey(every, lines)); marks = drawn(data)
+    lines = [LineString([build_walk.to_metres(*c) for c in f['geometry']['coordinates']]) for f in feats]; on, share = along([(n, p) for n, kind, p in marks if kind == 'guide_path'], lines)
+    for (i, side), s in share.items():
+        if s >= HALF and feats[i]['properties']['road_class'] not in ('pedestrian', 'steps'): feats[i]['properties'][f'survey_sidewalk_{side}_guide_path'] = 'present'
     for f in feats:
-        p = f['properties']; known = p.get('survey_section') is not None
-        f['properties'] = {k: p.get(k) for k in ORDER} | dict(survey_date=DATE if known else None, best_evidence='survey' if known else 'unknown', confidence='medium' if known else None)
+        p = f['properties']; known = p.get('survey_section') is not None; path = p.get('survey_sidewalk_left_guide_path') or p.get('survey_sidewalk_right_guide_path')
+        f['properties'] = {k: p.get(k) for k in ORDER} | dict(survey_date=DATE if known or path else None, best_evidence='survey' if known else 'unknown', confidence='medium' if known else None)
     ml.write(data, TOWN, feats); rows = [f['properties'] for f in feats]; walk = lambda p, s: p[f'survey_sidewalk_{s}_min_m']
     km = lambda test: round(sum(p['length_m'] for p in rows if test(p)) / 1000, 1); used = {p['survey_section'] for p in rows} - {None}
     print(f"{len(rows)} stretches, {km(lambda p: 1)} km; {len(used)} of {len(every)} sections used, on {km(lambda p: p['survey_section'])} km and {len({p['street_name'] for p in rows if p['survey_section']})} street names; "
           f"road {km(lambda p: p['survey_road_width_m'])} km, a sidewalk {km(lambda p: walk(p, 'left') or walk(p, 'right'))} km, both {km(lambda p: walk(p, 'left') and walk(p, 'right'))} km; planned {km(lambda p: p['city_plan_street_width_m'])} km")
+    tree = STRtree(lines); out = []
+    for n, kind, points in marks:
+        near = sorted(int(i) for i in tree.query(Point(points[0]), 'dwithin', AT_CORNER)) if kind == 'ramp' else sorted(on[n]); g = Point(points[0]) if kind == 'ramp' else LineString(points)
+        near = near or [int(tree.nearest(g))]; out.append(ml.feature(dict(id=f'cor-m{n}', kind=kind, settlement=TOWN, source=TOWN, date=DATE, stretches=[rows[i]['id'] for i in near]), g))
+    with open(f'{data}/corinth-marks.geojson', 'w', encoding='utf8') as f: f.write('{"type": "FeatureCollection", "features": [\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in out) + '\n]}\n')
+    path = lambda p: p['survey_sidewalk_left_guide_path'] or p['survey_sidewalk_right_guide_path']; print(sum(k == 'ramp' for _, k, _ in marks), 'ramps;', f"{sum(LineString(p).length for _, k, p in marks if k != 'ramp') / 1000:.2f} km of guide paths, on the card of {km(path)} km:", *sorted({str(p['street_name']) for p in rows if path(p)}), sep=' ')
     print('not used:', *(f'{n} {parts} {ends.mean(0).round()}' for n, ends, parts, _ in every if n not in used), sep='\n  ')
 
 if __name__ == '__main__': read(*sys.argv[2:4]) if sys.argv[1] == 'read' else main(*sys.argv[1:3])

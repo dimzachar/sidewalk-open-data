@@ -72,9 +72,9 @@
    "en": "<b>Where the drawing gives only the road, the sidewalks are unknown.</b> It does not say whether there are any. On streets with an island, only the outer sidewalk of each road is known.",
    "el": "<b>Όπου το σχέδιο δίνει μόνο το οδόστρωμα, τα πεζοδρόμια είναι άγνωστα.</b> Δεν λέει αν υπάρχουν. Σε δρόμους με νησίδα είναι γνωστό μόνο το εξωτερικό πεζοδρόμιο κάθε οδοστρώματος."
   },
-  "read.corinth_missing": {
-   "en": "<b>Not on the map yet for Corinth:</b> the ramps and the guide paths for blind people, which the same drawing marks.",
-   "el": "<b>Δεν υπάρχουν ακόμη στον χάρτη για την Κόρινθο:</b> οι ράμπες και οι οδεύσεις τυφλών, που σημειώνει το ίδιο σχέδιο."
+  "read.corinth_marks": {
+   "en": "<b>The ramps and guide paths are those that the drawing marks.</b> It does not say that it has them all, or what state they are in. A street or corner without one is unknown.",
+   "el": "<b>Οι ράμπες και οι οδεύσεις τυφλών είναι όσες σημειώνει το σχέδιο.</b> Δεν λέει ότι τις έχει όλες, ούτε σε τι κατάσταση είναι. Δρόμος ή γωνία χωρίς σημάδι είναι άγνωστα."
   }
  },
  "about": {
@@ -88,7 +88,7 @@
    "read.corinth_sections",
    "read.corinth_blank",
    "read.heraklion_plan",
-   "read.corinth_missing"
+   "read.corinth_marks"
   ]
  },
  "access_plan_about": {
@@ -99,16 +99,16 @@
  "open_data": {
   "town": {
    "coverage": {
-    "en": "Road widths for 23 km of main streets, with at least one sidewalk for 16 km. Planned widths of the whole street for 68 km.",
-    "el": "Πλάτη οδοστρώματος για 23 χλμ. κύριων δρόμων, με τουλάχιστον ένα πεζοδρόμιο για 16 χλμ. Προβλεπόμενα πλάτη όλου του δρόμου για 68 χλμ."
+    "en": "Road widths for 23 km of main streets, with at least one sidewalk for 16 km. 168 ramps and 1.6 km of guide path for blind people. Planned widths of the whole street for 68 km.",
+    "el": "Πλάτη οδοστρώματος για 23 χλμ. κύριων δρόμων, με τουλάχιστον ένα πεζοδρόμιο για 16 χλμ. 168 ράμπες και 1,6 χλμ. όδευσης τυφλών. Προβλεπόμενα πλάτη όλου του δρόμου για 68 χλμ."
    },
    "licence": null,
    "terms_url": null,
    "commercial_use": "not stated",
    "changes_allowed": "not stated",
    "terms": {
-    "en": "The municipality’s page of terms is empty, and neither the study nor the national planning map states reuse terms. Only the widths are used, with credit.",
-    "el": "Η σελίδα όρων χρήσης του δήμου είναι κενή, και ούτε η μελέτη ούτε ο Ενιαίος Ψηφιακός Χάρτης αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, με αναφορά της πηγής."
+    "en": "The municipality’s page of terms is empty, and neither the study nor the national planning map states reuse terms. Only the widths, ramps and guide paths are used, with credit.",
+    "el": "Η σελίδα όρων χρήσης του δήμου είναι κενή, και ούτε η μελέτη ούτε ο Ενιαίος Ψηφιακός Χάρτης αναφέρουν όρους χρήσης. Χρησιμοποιούνται μόνο τα πλάτη, οι ράμπες και οι οδεύσεις τυφλών, με αναφορά της πηγής."
    },
    "credit": {
     "en": "Widths: Municipality of Corinth, traffic study, drawing Α-2, May 2024, by DENCO. Planned widths: measured from the city blocks of the Technical Chamber of Greece, national planning map. Street lines and names: © OpenStreetMap contributors",
@@ -122,7 +122,17 @@
    "sources": {
     "survey": "corinth-survey",
     "city_plan": "corinth-city-plan"
-   }
+   },
+   "marks": {
+    "guide_path": "corinth-marks"
+   },
+   "features": {
+    "ramp": "corinth-marks",
+    "guide_path": "corinth-marks"
+   },
+   "features_also": [
+    "corinth-marks"
+   ]
   },
   "sources": {
    "corinth-city-plan": {
@@ -130,6 +140,13 @@
     "method": {
      "en": "Distance between the city blocks on the two sides of a street, measured for this dataset every few metres. The figure is the middle reading. It is the whole street as planned, sidewalks included, and may not be built that way. The blocks were drawn by the Technical Chamber from plans in the Government Gazette, some of them very old, so a width can be off by about a metre. Plans that a court annulled are not marked.",
      "el": "Απόσταση ανάμεσα στα οικοδομικά τετράγωνα των δύο πλευρών του δρόμου, μετρημένη για αυτά τα δεδομένα ανά λίγα μέτρα. Η τιμή είναι η μεσαία μέτρηση. Είναι όλο το πλάτος του δρόμου όπως προβλέπεται, μαζί με τα πεζοδρόμια, και μπορεί να μην έχει υλοποιηθεί έτσι. Τα τετράγωνα τα σχεδίασε το Τεχνικό Επιμελητήριο από σχέδια σε ΦΕΚ, μερικά πολύ παλιά, οπότε ένα πλάτος μπορεί να διαφέρει περίπου ένα μέτρο. Σχέδια που ακύρωσε δικαστήριο δεν σημειώνονται."
+    }
+   },
+   "corinth-marks": {
+    "from": "corinth",
+    "method": {
+     "en": "The dots for ramps and the lines for guide paths of the drawing, read by program and laid on OpenStreetMap streets, so they can be a few metres off. The drawing shows what existed. It does not say in what state, or that it has them all, so what is not marked is unknown. A side has a guide path when one is drawn along at least half of the stretch.",
+     "el": "Οι κουκκίδες για τις ράμπες και οι γραμμές για τις οδεύσεις τυφλών του σχεδίου, που διαβάστηκαν με πρόγραμμα και τοποθετήθηκαν στους δρόμους του OpenStreetMap, οπότε μπορεί να απέχουν λίγα μέτρα. Το σχέδιο δείχνει ό,τι υπήρχε. Δεν λέει σε τι κατάσταση, ούτε ότι τα έχει όλα, οπότε ό,τι δεν σημειώνεται είναι άγνωστο. Μια πλευρά έχει όδευση τυφλών όταν είναι σχεδιασμένη τουλάχιστον στο μισό του τμήματος."
     }
    },
    "corinth-survey": {

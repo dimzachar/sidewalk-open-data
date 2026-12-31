@@ -1,0 +1,26 @@
+{
+ "ramps-drawn.title": {
+  "en": "Ramps and guide paths for blind people",
+  "el": "Ράμπες και όδευση τυφλών"
+ },
+ "ramps-drawn.unknown": {
+  "en": "<b>A corner without a mark is unknown.</b> The drawing does not say that it has every ramp, or what state they are in.",
+  "el": "<b>Μια γωνία χωρίς σημάδι είναι άγνωστη.</b> Το σχέδιο δεν λέει ότι έχει όλες τις ράμπες, ούτε σε τι κατάσταση είναι."
+ },
+ "ramps-drawn.ramps": {
+  "en": "Ramps for disabled people",
+  "el": "Ράμπες ΑμεΑ"
+ },
+ "ramps-drawn.paths": {
+  "en": "Guide path for blind people",
+  "el": "Όδευση τυφλών"
+ },
+ "ramps-drawn.streets": {
+  "en": "Streets with a guide path on some part: {names}.",
+  "el": "Δρόμοι με όδευση τυφλών σε κάποιο τμήμα: {names}."
+ },
+ "ramps-drawn.source": {
+  "en": "From the drawing of existing conditions in the <a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">municipality’s traffic study</a>, May 2024, by DENCO. The places can be a few metres off.",
+  "el": "Από το σχέδιο υφιστάμενης κατάστασης της <a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">κυκλοφοριακής μελέτης του δήμου</a>, Μάιος 2024, από την DENCO. Οι θέσεις μπορεί να απέχουν λίγα μέτρα."
+ }
+}
