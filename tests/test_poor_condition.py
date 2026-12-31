@@ -32,7 +32,7 @@ def test_the_letter_about_a_street_says_it_once(visit, damage):
     """With and without the mark "serious damage": the condition is there, and the mark is not named beside it."""
     fits = lambda p: p['street_name'] in ONCE and driven(p) and all(is_poor(p, d) and ('damage' in kinds(p, d)) == damage and told(p, d) for d in SIDES)
     p = next(p for p in ROWS if fits(p)); page = visit(town=f"athens-{p['district']}"); ready(page, False); stretch(page, p['district'], fits); said = letter(page); m = round(2 * p['length_m'])
-    page.locator('#feature-street-ask-town details summary').click(); english = page.inner_text('#ask-english')
+    page.locator('#feature-street-ask-town #ask-translated summary').click(); english = page.inner_text('#ask-english')
     for lang, body in (('el', said), ('en', english)):
         found = re.search(re.escape(WHY[lang]), body); assert found and body.count(WHY[lang]) == 1 and re.search(rf'\b{m} (?:από|of) {m} ', body) and TEXT['condition.poor'][lang] + ', ' in body and TEXT['way.damage.athens'][lang] not in body
         assert len(body.split()) <= 430 and not re.search(r'undefined|NaN|null|[{}<>]|\n\n\n', body)

@@ -84,7 +84,7 @@ def walked(p): return p['road_class'] not in ('pedestrian', 'steps') and not p['
 @pytest.mark.parametrize('wanted', [{'none', 'one_end'}, {'none'}, {'one_end'}])
 def test_the_letter_about_a_street_counts_the_places_to_cross_it(visit, wanted):
     fits = lambda p: p['district'] == '6' and p['street_name'] in ONCE and walked(p) and set(count('athens', p)) - {'both_ends'} == wanted and 'none' != p['survey_obstacles_left'] != None
-    page = visit(town='athens-6'); ready(page, False); p = stretch(page, '6', fits); text = letter(page); n = count('athens', p); page.locator('#feature-street-ask-town details summary').click(); english = page.inner_text('#ask-english')
+    page = visit(town='athens-6'); ready(page, False); p = stretch(page, '6', fits); text = letter(page); n = count('athens', p); page.locator('#feature-street-ask-town #ask-translated summary').click(); english = page.inner_text('#ask-english')
     for lang, said in (('el', text), ('en', english)):
         assert T('ask-town.ramps', lang, year='2022') in said and T('ask-town.ask_both' if TEXT['ask-town.guide_again'][lang] in said else 'ask-town.ask_ramps', lang) in said
         for v, key in (('none', 'ramps_none'), ('one_end', 'ramps_one')): line = '- ' + T(f'ask-town.{key}', lang, n=n[v], all=sum(n.values())); assert (line in said) == bool(n[v]), (line, said)

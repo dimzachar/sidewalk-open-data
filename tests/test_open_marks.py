@@ -73,7 +73,7 @@ def test_orestiada_has_every_word_of_the_survey_that_is_on_a_side():
     for r in ROWS['orestiada']: assert (r['extent'], r['date'], r['source']) == ('side', '', 'orestiada-marks'), r      # the plan does not state the day
     assert not any(r['subject'] == 'ramps' for t, rows in ROWS.items() if t != 'orestiada' for r in rows)
 
-PLANS = {t: WITH[t]['marks'][0]['subject'] for t in ('acharnes', 'elefsina', 'chalkida', 'agioi-anargyroi-kamatero', 'elliniko-argyroupoli', 'chaidari', 'rafina', 'florina', 'kos') if t in WITH}
+PLANS = {t: WITH[t]['marks'][0]['subject'] for t in ('acharnes', 'elefsina', 'chalkida', 'agioi-anargyroi-kamatero', 'elliniko-argyroupoli', 'chaidari', 'pyli', 'rafina', 'florina', 'kos') if t in WITH}
 
 @pytest.mark.parametrize('town', PLANS)
 def test_a_plan_s_second_map_is_there_in_the_plan_s_own_steps(town):
@@ -122,4 +122,4 @@ def test_the_credit_of_a_plan_names_what_was_taken_from_its_second_map():
     for town in WITH:
         if not (words := word.get(read(ROOT / f'data/towns/{town}.json')['map'].get('state'))): continue
         seen += 1; about = INDEX['towns'][town]; assert all(w in about['credit'][lang].split(':')[0] and w in about['terms'][lang] for lang, w in zip(('en', 'el'), words)), town
-    assert seen == 9
+    assert seen == 10

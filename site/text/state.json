@@ -17,6 +17,7 @@
   "state.quality_both_very_low": {"en": "very low quality", "el": "πολύ χαμηλή ποιότητα"},
   "state.quality_very_low": {"en": "very low quality", "el": "πολύ χαμηλή ποιότητα"},
   "state.quality_both_low": {"en": "low quality", "el": "χαμηλή ποιότητα"},
+  "state.quality_poor_quality": {"en": "poor quality", "el": "κακή ποιότητα"},
   "state.quality_low": {"en": "low quality", "el": "χαμηλή ποιότητα"},
   "state.quality_both_medium": {"en": "medium quality", "el": "μέτρια ποιότητα"},
   "state.quality_medium": {"en": "medium quality", "el": "μέτρια ποιότητα"},

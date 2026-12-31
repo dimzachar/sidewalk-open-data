@@ -37,7 +37,7 @@ def test_the_view_and_the_card_say_what_the_plan_shows(visit):
 @pytest.mark.parametrize('rated', [True, False])
 def test_the_letter_about_a_street_counts_them_apart_from_the_ramps(visit, rated):
     fits = lambda p: known(p) and p['street_name'] and plan(p)['none'] + plan(p)['one_end'] and bool(ramps_of(p['street_name'])['not_adequate']) == rated
-    page = visit(town='chania'); ready(page, False); p = next(x['properties'] for x in STREETS['chania'] if fits(x['properties'])); open_stretch(page, 'chania', fits); n, ramps, text = crossings_of(p['street_name']), ramps_of(p['street_name']), letter(page); page.locator('#feature-street-ask-town details summary').click()
+    page = visit(town='chania'); ready(page, False); p = next(x['properties'] for x in STREETS['chania'] if fits(x['properties'])); open_stretch(page, 'chania', fits); n, ramps, text = crossings_of(p['street_name']), ramps_of(p['street_name']), letter(page); page.locator('#feature-street-ask-town #ask-translated summary').click()
     for lang, said in (('el', text), ('en', page.inner_text('#ask-english'))):
         crossings, source = (SOURCE[k][lang] for k in ('crossings', 'ramps')); intro = T('ask-town.crossings_rated', lang, year='2019', crossings=crossings, source=source) if rated else T('ask-town.crossings', lang, year='2019', source=crossings)
         lines = said.split(intro + '\n')[1].split('\n\n')[0].split('\n'); want = [T(f'ask-town.{k}', lang, n=m, all=of) for k, m, of in (('plan_none', n['none'], sum(n.values())), ('plan_one', n['one_end'], sum(n.values())), ('plan_bad', ramps['not_adequate'], sum(ramps.values()))) if m]

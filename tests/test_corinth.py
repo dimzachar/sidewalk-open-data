@@ -25,7 +25,7 @@ def test_every_width_of_today_stands_on_its_section_of_the_drawing():
     for f in TOWN.features:
         p = f['properties']; walks = [p[LEFT[0]], p[RIGHT[0]]]
         assert p['clear_passage_m'] is None and walks == [p[LEFT[1]], p[RIGHT[1]]]
-        assert (p['survey_date'], p['best_evidence'], p['confidence']) == (('2024', 'survey', 'medium') if known(p) else (None, 'unknown', None)), p['id']
+        assert (p['survey_date'], p['best_evidence'], p['confidence']) == (('2024', 'survey', 'medium') if known(p) else ('2024' if p['survey_sidewalk_left_guide_path'] or p['survey_sidewalk_right_guide_path'] else None, 'unknown', None)), p['id']
         if not known(p): assert walks == [None, None] and p[ROAD] is None, p['id']; continue
         ends, parts, widths = SECTIONS[p['survey_section']]; line = LineString([ml.to_metres(*c) for c in f['geometry']['coordinates']])
         here = Point(ends.mean(0)); assert here.hausdorff_distance(line) < build.FAR + 1 or line.distance(here) < 15, p['id']

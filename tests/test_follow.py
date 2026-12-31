@@ -28,7 +28,8 @@ def enter(page, address, start, end=None, round_walk=False):
     if round_walk: page.click('#wk-round')
     for i, v in (('#wk-from', start), ('#wk-to', end)):
         if v: page.fill(i, v); page.press(i, 'Enter')
-    page.locator('#wk-go').wait_for(); return page
+    page.locator('#wk-go').wait_for()
+    page.wait_for_function("performance.getEntriesByType('resource').some(e => e.name.endsWith('/landmarks.json'))"); return page      # the names for the fields may come after the route, and belong to typing it
 
 def stand(points): return points + points[-1:] * 3      # who arrives stands there for a few seconds
 

@@ -1,6 +1,7 @@
 """Pyli: a class for each sidewalk, read from the lines of the town's own drawing."""
 import sys
 import numpy as np
+from PIL import Image, ImageDraw
 from shapely.geometry import LineString
 from shapely.strtree import STRtree
 from picture_town import ROOT, WALKS, Town
@@ -51,6 +52,26 @@ def test_the_middle_of_a_street_lies_between_two_sidewalks_that_face_each_other(
     found = build.middles([beside(5, '<1.0'), beside(-5, '>2.0'), beside(60, 'none')], [])
     assert len(found) > 20 and np.allclose([m[1] for m, _ in found], 0)
     assert not build.middles([beside(5, '<1.0'), beside(-5, '>2.0')], [beside(0)])                                   # an outline between them
+
+# --- the condition, from the small picture of the report
+
+def test_a_picture_is_read_where_the_drawing_has_its_sidewalks():
+    """A made-up town of straight streets, drawn at the size of the report's picture with one pixel for a line, and laid beside its place."""
+    colours = [('poor_quality', (200, 40, 55)), ('medium', (225, 225, 60)), ('high', (50, 205, 75))]; paint = dict(colours); names = list(paint); rng = np.random.default_rng(3)
+    picture = Image.fromarray(rng.integers(90, 130, (300, 400, 1), dtype=np.uint8).repeat(3, 2)); pen = ImageDraw.Draw(picture); walks = []; want = []
+    for i in range(12):
+        for y in (0, 9):
+            a, b = (40 + 7 * i, -(60 + 45 * i + y)), (700 + 7 * i, -(90 + 45 * i + y)); word = names[(i + (y > 0) * (i % 3)) % 3]
+            walks.append((LineString([a, b]), None)); want.append(word); pen.line([(x / 2.5 + 11, -z / 2.5 + 7) for x, z in (a, b)], fill=paint[word])
+    found = build.seen(np.array(picture), dict(colours=colours, pixel=2.48, corner=(10, 7), skip=[(0, 0, 5, 5)]), walks); n = len(found) // len(walks)
+    for k, word in enumerate(want):
+        got = [w for p, w in found if walks[k][0].distance(p.centroid) < .1]; assert len(got) > 200 and got.count(word) > .75 * len(got) and sum(w not in (word, None) for w in got) < .03 * len(got), (k, word)
+
+def test_the_sides_that_were_looked_at_have_the_colour_of_the_picture():
+    """The street of Agios Vissarionas is medium from end to end."""
+    of = lambda name: {p[f'survey_sidewalk_{d}_quality'] for p in TOWN.rows if p['street_name'] == name for d in ('left', 'right')} - {None}
+    assert of('Άγιου Βισσαρίωνος') == {'medium'}
+    assert {p['id']: p['survey_sidewalk_right_quality'] for p in TOWN.rows}['pyl-238642212-0'] is None      # two colours mixed
 
 # --- the page
 
