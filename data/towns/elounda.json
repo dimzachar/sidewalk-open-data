@@ -22,16 +22,16 @@
  "also_called": ["Crete", "Κρήτη"],
  "text": {
   "when.elounda": {
-   "en": "in April 2020",
-   "el": "τον Απρίλιο του 2020"
+   "en": "by April 2020",
+   "el": "έως τον Απρίλιο του 2020"
   },
   "when.road.elounda": {
-   "en": "in April 2020, or from the municipality’s undated map",
-   "el": "τον Απρίλιο του 2020, ή από χάρτη του δήμου χωρίς ημερομηνία"
+   "en": "by April 2020, or from the municipality’s undated map",
+   "el": "έως τον Απρίλιο του 2020, ή από χάρτη του δήμου χωρίς ημερομηνία"
   },
   "when.plan.elounda": {
-   "en": "in April 2020, or from the municipality’s undated map",
-   "el": "τον Απρίλιο του 2020, ή από χάρτη του δήμου χωρίς ημερομηνία"
+   "en": "by April 2020, or from the municipality’s undated map",
+   "el": "έως τον Απρίλιο του 2020, ή από χάρτη του δήμου χωρίς ημερομηνία"
   },
   "area.elounda": {
    "en": "Elounda",
