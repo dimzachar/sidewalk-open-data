@@ -177,7 +177,7 @@ def test_the_question_gives_the_counts_and_asks_for_repairs():
     asked = json.loads((ROOT / '_site/orestiada-question.json').read_text(encoding='utf8'))
     for lang in ('el', 'en'):
         subject, says, ask, sources, sign = asked[lang]; assert says.split('\n')[1] == filled('question.text.survey', lang) and '2023' in says and '160' in says
-        assert [x[3:] for x in ask.split('\n')[1:]] == [*(TEXT[f'question.text.{k}'][lang] for k in ('survey_since', 'survey_plan')), f"{TOWN['access_plan'][lang]} {TEXT['question.text.measure.approved'][lang]}"] and build.MAP in sources and not re.search(r'[{}]|None|\.\.', '\n'.join(asked[lang]))
+        assert [x[3:] for x in ask.split('\n')[1:]] == [TEXT['question.text.survey_since'][lang], ' '.join(TEXT[f'question.text.{k}'][lang] for k in ('survey_plan', 'budget')), f"{TOWN['access_plan'][lang]} {TEXT['question.text.measure.approved'][lang]}"] and build.MAP in sources and not re.search(r'[{}]|None|\.\.', '\n'.join(asked[lang]))
 
 @pytest.mark.parametrize('lang, locale', [('en', 'en-GB'), ('el', 'el-GR')])
 def test_the_report_has_the_counts_and_fits_on_four_pages(visit, lang, locale):

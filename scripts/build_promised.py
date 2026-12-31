@@ -19,7 +19,7 @@ sections  [page, route, street, side, from, to, metres] for every sidewalk that 
 """
 import json, os
 import town_files
-from build_question import finding, words
+from build_question import finding, planned, words
 from figures import figure
 
 def load(data, town):
@@ -62,7 +62,7 @@ def question(data, texts, town):
         cm = {tuple(d['later']['streets'][n]['cm']) for n in not_built(d)}; assert len(cm) == 1; a, b = cm.pop()
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([*([finding(own, lang, False)] if own else []), W('promise.plan', streets=len(names) - squares, squares=squares)]),
                      '\n'.join([W('promise.approved'), '', W('promise.said', a=a, b=b), *numbered(words(texts, lang, 'promise.street', **street(n)) for n in not_built(d)), W('promise.nearly', streets=(' και ' if lang == 'el' else ' and ').join(done), n=nearly.pop())]),
-                     '\n'.join([W('ask'), *numbered(W(f'promise.{k}') for k in ('when', 'which', 'money'))]), '\n'.join([W('promise.sources'), *([W('own_source', url=own['url'])] if own else [])]), W('sign')]
+                     '\n'.join([W('ask'), *numbered([W('promise.when'), W('promise.which'), planned(W, 'promise.money')])]), '\n'.join([W('promise.sources'), *([W('own_source', url=own['url'])] if own else [])]), W('sign')]
     return out
 
 def build(data, page, town):

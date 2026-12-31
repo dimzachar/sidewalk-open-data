@@ -35,6 +35,10 @@ MOST = 3      # kinds of obstacle that are named, those with the most metres, as
 
 def words(texts, lang, key, **v): return put(texts[f'question.text.{key}'][lang], lang, v)
 
+def planned(W, key):
+    """The question what is planned, and whether it is in the municipality's budget or will be in the next draft. Law 5314/2026, article 368 par. 2, read in the official text on 31 December 2026: the mayor draws up the draft by the end of September. The council votes on it by 15 November (par. 5). No text names a cost."""
+    return f"{W(key)} {W('budget')}"
+
 def finding(own, lang, why=True): return ' '.join([own[lang], *([own['why'][lang]] if why and 'why' in own else [])])
 
 def put_right(texts, town, km):
@@ -106,7 +110,7 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     slopes = ' '.join([*([W('crossings', year=year, all=said)] if said else []), *([W('ramps_rated', year=year, bad=bad, all=every)] if bad else [])]) if rated else W('ramps', year=year, all=said) if said else ''
     there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
     return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *checked[0], *mapped(texts, lang, town, blocked), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(passes_by.line(f"{r['name']}: {r['metres']} {x['m']}", r.get('beside'), W, lang) for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
-            '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *([put_right(texts, town, blocked)] if blocked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *done[0], *access[0]])]), '\n'.join([W('sources', note=' '.join(filter(None, (told['note'], since, x['note'])))), *([W('beside_source')] if any(r.get('beside') for r in x['rows']) else []), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *done[1], *checked[1], *([W(f'clear_source.{town}')] if blocked else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
+            '\n'.join([W('ask'), *numbered([W('since'), planned(W, 'plan_ramps' if slopes else 'plan'), *(W(k) for k in (*(['stop_parking'] if parked else []), *([put_right(texts, town, blocked)] if blocked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *done[0], *access[0]])]), '\n'.join([W('sources', note=' '.join(filter(None, (told['note'], since, x['note'])))), *([W('beside_source')] if any(r.get('beside') for r in x['rows']) else []), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *done[1], *checked[1], *([W(f'clear_source.{town}')] if blocked else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def at_obstacles(data, texts, town, t, told, about):
     """{el, en} for a town whose source measured the width left at the narrowest point of each side of a block, on routes that it had chosen (Piraeus). It asks first to clear what can be cleared: never where the sidewalk
@@ -117,7 +121,7 @@ def at_obstacles(data, texts, town, t, told, about):
         W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); need = figure(in_the_way.NEED, lang)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([f"{told[lang]['say'].rstrip('.')}.", W('left', n=tight, none=none, room=room, w=need, year=t['map']['surveyed'])]),
                      '\n'.join([W('left_streets'), *(f"{i}. {n if lang == 'el' else latin(n)}: {W('left_of', n=a, all=b)}" for i, (a, b, n) in enumerate(first, 1))]),
-                     '\n'.join([W('ask'), *(f'{i}. {x}' for i, x in enumerate([*(W(k) for k in ('left_since', 'left_clear', 'left_plan')), *(line or [W('left_rest')])], 1))]),
+                     '\n'.join([W('ask'), *(f'{i}. {x}' for i, x in enumerate([W('left_since'), W('left_clear'), planned(W, 'left_plan'), *(line or [W('left_rest')])], 1))]),
                      '\n'.join([W('sources', note=f"{about['credit'][lang].rstrip('.')}."), t['sources'][town]['url'], *(address if t.get('access_plan', {}).get('url') != t['sources'][town]['url'] else []), W('left_map', url=f'{SITE}/{town}')]), W('sign')]
     return out
 
@@ -132,7 +136,7 @@ def about_finding(texts, town, t, blocked=None, done=None):
         W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t); own_words = lambda k: f'{k}.{town}' if f'question.text.{k}.{town}' in texts else k
         year, month = about['published'].split('-') if about['published_from'] == 'file' else ('', '')      # a date that the plan prints is in the finding itself
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([finding(own, lang, False), *mapped(texts, lang, town, blocked), *([W('finding.dated', month=f'{MONTHS[lang][int(month) - 1]} {year}')] if month else []), *([own['town_hall'][lang]] if 'town_hall' in own else []), *([W(f'built.{town}')] if f'question.text.built.{town}' in texts else [])]),
-                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in (own_words('finding.since'), own_words('finding.plan'), own_words('finding.others'), *([put_right(texts, town, blocked)] if blocked else []))), *(done[lang][0] if done else []), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *([W(f'clear_source.{town}')] if blocked else []), *([W(f'built_source.{town}')] if f'question.text.built.{town}' in texts else []), *(done[lang][1] if done else []), *address]), W('sign')]
+                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([W(own_words('finding.since')), planned(W, own_words('finding.plan')), *(W(k) for k in (own_words('finding.others'), *([put_right(texts, town, blocked)] if blocked else []))), *(done[lang][0] if done else []), *line], 1))]), '\n'.join([W('own_source', url=own['url']), *([W(f'clear_source.{town}')] if blocked else []), *([W(f'built_source.{town}')] if f'question.text.built.{town}' in texts else []), *(done[lang][1] if done else []), *address]), W('sign')]
     return out
 
 def of_the_town(texts, town, t, told, rows, lang):
@@ -155,7 +159,7 @@ def about_plan_only(texts, town, t, told, rows, about, done):
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v); known = t['access_plan']; first = of_the_town(texts, town, t, told, rows, lang)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([*first, *([W('parts', w=figure(in_the_way.NEED, lang), **parts)] if parts else []), W('measure.law'), known[lang]]),
-                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate((W(asked(known)), *([W('parts_clear')] if parts else []), W('measure.next'), *([W(f'extended.{town}')] if extended else []), *done[lang][0], *([W('unread')] if first else [])), 1))]),
+                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate((W(asked(known)), *([W('parts_clear')] if parts else []), planned(W, 'measure.next'), *([W(f'extended.{town}')] if extended else []), *done[lang][0], *([W('unread')] if first else [])), 1))]),
                      '\n'.join([W('measure.sources', url=DEADLINE), W('measure.plan_source', url=known['url']), *([W(f'extended_source.{town}')] if extended else []), *done[lang][1], *([f"{about['credit'][lang].rstrip('.')}.", t['sources'][t['map']['source']]['url'], W('left_map', url=f'{SITE}/{town}')] if first else [])]), W('sign')]
     return out
 
@@ -166,7 +170,7 @@ def about_survey(texts, town, t, told, about):
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([f"{told[lang]['say'].rstrip('.')}.", W('survey', **t['map']['found'])]),
-                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('survey_since', 'survey_plan')), *(line or [W('measure.approved')])], 1))]),
+                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([W('survey_since'), planned(W, 'survey_plan'), *(line or [W('measure.approved')])], 1))]),
                      '\n'.join([W('sources', note=f"{told[lang]['counted']} {about['credit'][lang].rstrip('.')}."), t['sources'][t['map']['source']]['url'], *address, W('left_map', url=f'{SITE}/{town}')]), W('sign')]
     return out
 
@@ -180,7 +184,7 @@ def about_measuring(data, texts, town, t):
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([W('measure.law'), *([known[lang]] if known else []), *([W('measure.proposed', **build_proposed.said(works, lang))] if works else []), *([held[lang]] if held else []), W('measure.none', url=SITE)]),
-                     '\n'.join([W('ask'), *(f'{n}. {W(k)}' for n, k in enumerate(('measure.recorded' if held else 'measure.data', plan, 'measure.next'), 1))]),
+                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate((W('measure.recorded' if held else 'measure.data'), W(plan), planned(W, 'measure.next')), 1))]),
                      '\n'.join([W('measure.sources', url=DEADLINE), *([W('measure.plan_source', url=known['url'])] if known else []), *([W('measure.proposed_source', url=works['plan']['page'])] if works else []), *([W('measure.recorded_source', url=held['url'])] if held else [])]), W('sign')]
     return out
 
