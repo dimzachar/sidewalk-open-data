@@ -111,6 +111,7 @@ Ask, for example:
 - What they do not have is not known to be good. `not_known_well_enough` counts the metres nearby that no source tells enough about.
 - `of_them_without_any_sidewalk` is left out where the source does not say where a sidewalk is missing.
 - `worst_streets` has the towns whose sidewalks were surveyed and that have ten such streets of 100 m. For any other town it names those that have a list.
+- `for_the_council`, in `worst_streets` for every town and in `list_towns` with a town, links to the town's report. There are a question that a councillor can hand in to the municipal council and a letter with which a resident proposes it, both in Greek and ready to copy. In Athens each district has a proposal for its own council. Nothing is sent, and a council does not have to discuss a resident's proposal.
 - `bad_streets_near_place` finds a place by its name in Greek or in Latin letters, or by a part of it: 66ο Γυμνάσιο, 66 Γυμνάσιο and Gymnasio 66 are the same. If several fit, it lists them, each with an `id` to ask again with. Without a name it lists the places of the town. Of bus stops it has only those where both sides at the stop itself are narrow or missing.
 - `language` `el` gives the texts and links in Greek.
 - The server only reads. It does not press "I can't pass here" and sends no letter. `ready_letter` and `page_with_the_ready_letter` open a letter that the person changes and sends.

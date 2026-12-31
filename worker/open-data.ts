@@ -271,7 +271,7 @@ export type Kind = "school" | "health" | "bus_stop";
 
 // What the pages of the worst streets and of one school, hospital or stop say, from scripts/build_ask.py.
 const ASK = "https://assets.local/ask/";
-const askIndexes = once<{ site: string } & Record<Kind | "worst", Array<string>>>();
+const askIndexes = once<AskIndex>();
 const worstLists = once<Record<Language, Worst>>();
 const spotLists = new Map<string, Spots>();
 /** The files of the streets without a name, as text: the number of the words for each stretch, then the words in each language. */
@@ -296,7 +296,12 @@ export async function readUnnamed(town: string, language: Language): Promise<(id
 	};
 }
 
-export async function readAskIndex(): Promise<{ site: string } & Record<Kind | "worst", Array<string>>> {
+/** question: the towns whose report has a question for the municipal council, and how many of their districts have a proposal of their own. */
+interface AskIndex extends Record<Kind | "worst", Array<string>> {
+	site: string;
+	question: Record<string, number | undefined>;
+}
+export async function readAskIndex(): Promise<AskIndex> {
 	const index = await askIndexes(`${ASK}index.json`);
 	if (!index) {
 		throw new Error("the lists of bad streets are missing");

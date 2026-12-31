@@ -60,6 +60,7 @@ interface Answer {
 		own_finding?: Cited | true;
 		accessibility_plan: Plan | string;
 	}>;
+	for_the_council?: { report: string; report_in_greek: string; districts?: string };
 	own_finding: Cited;
 	conditions: Array<object>;
 	sources: Record<string, { title: string; method: string }>;
@@ -548,6 +549,20 @@ describe("the answers", () => {
 		expect(body.streets.every(({ map, ready_letter }) => map.includes("/el#athens-") && ready_letter === `${map}/write`)).toBe(true);
 		expect(body.limits.join(" ")).toContain("ελεύθερη ζώνη όδευσης");
 		expect(Object.keys(body.sources)).toEqual(["athens-survey"]);
+	});
+
+	it("link to the question for the council of a town, with or without a list of worst streets", async () => {
+		const kos = (await ask("worst_streets", { town: "kos" })).body;
+		expect(kos.for_the_council).toMatchObject({
+			report: expect.stringMatching(/^https:.*\/kos\?report$/),
+			report_in_greek: expect.stringMatching(/\/kos\?report&lang=el$/),
+		});
+		expect(kos.for_the_council?.districts).toBeUndefined();
+		expect((await ask("worst_streets", { town: "athens" })).body.for_the_council?.districts).toContain("district 1 of 7");
+		const { body } = await ask("worst_streets", { town: "glyfada" });
+		expect(body.streets).toBeUndefined();
+		expect(body.for_the_council?.report).toContain("/glyfada?report");
+		expect((await ask("list_towns", { town: "glyfada" })).body.for_the_council).toEqual(body.for_the_council);
 	});
 
 	it("say with every figure which streets it is of, so that a share is not taken for the town's", async () => {
