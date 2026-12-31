@@ -230,11 +230,13 @@ const Find = (() => {
       const beside = names.filter(n => ways.some(q => n.own.every(w => q.includes(w)))), most = Math.max(...beside.map(n => n.own.length));
       return only(beside.filter(n => n.own.length === most));
     }
-    const DIMOS = new Set(['δημοσ', 'municipality', 'of'].map(hear)), AT_MOST = 3, same = w => [...new Set(w)].sort().join(' '); let exact;
+    const DIMOS = new Set(['δημοσ', 'municipality', 'of'].map(hear)), AT_MOST = 3, same = w => [...new Set(w)].sort().join(' '); let exact, official;
+    /** What "Δήμος Πατρέων" stands for, the whole name of a municipality: its towns that are on the map, or the id of one that was checked and is not. */
+    const whose = typed => (official ||= new Map(Object.entries(reasons.more?.called || {}).map(([name, of]) => [same(words(name).map(hear)), of]))).get(same(words(typed).map(hear)));
     /** All that the typed name can mean and that is not on the map, at most AT_MOST. Beside missing(), whose rules are looser, these are the places of elsewhere(): their name must be typed whole and by itself,
         or, when nothing was found, whole beside other words. taken: a town on the map fits the words too, so missing() is left out. */
     function lost(typed, nothing, taken) {
-      const one = taken ? null : missing(typed, nothing), found = one ? [one] : [];
+      const by = whose(typed), one = absent[by] ? off(by) : taken ? null : missing(typed, nothing), found = one ? [one] : [];
       const ways = [typed, typed.replace(/x/gi, 'h')].map(t => words(t).filter(w => !HOUSE.test(plain(w))).map(hear)).flatMap(q => [q, q.filter(w => !DIMOS.has(w))]).filter(q => q.length); // "δήμος Αίγινας" is a name too, and Αίγινας by itself a street
       const has = (q, own) => own.every(w => q.includes(w)), fits = test => elsewhere().filter(x => x.own.some(own => own.length && ways.some(q => test(q, own))));
       if (!exact) { exact = new Map(); for (const x of elsewhere()) for (const own of x.own) { const k = same(own); if (exact.has(k)) exact.get(k).add(x); else exact.set(k, new Set([x])); } } // so that a letter typed does not go through all of them
@@ -245,7 +247,7 @@ const Find = (() => {
     }
     /** What guess.js looks through when nothing was found: the typed words without a house number, and the same with x for χ, and every name there is. split() gives the words of a name, each as [as it is written, as it sounds]. */
     const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: [...Object.keys(absent).map(off), ...elsewhere().map(x => x.o)] });
-    return { load, search, near, among, spelled, around, lost, stock, hear, spots: town => spots.filter(o => o.town === town), size: town => sizes[town], ready: () => !!index };
+    return { load, search, near, among, spelled, around, lost, whose, stock, hear, spots: town => spots.filter(o => o.town === town), size: town => sizes[town], ready: () => !!index };
   }
 
   /** A distance in words, such as "770 m" or "2.6 km". */

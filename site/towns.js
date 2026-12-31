@@ -57,10 +57,12 @@ const Towns = (() => {
     // a message place reads out the same words again when they are written again, and this one is written with every letter typed
     const tell = text => { const e = $('town-none'); if (e.textContent !== text) e.textContent = text; };
     const all = () => (sorted[document.documentElement.lang] ||= Object.keys(towns).sort((a, b) => name(a).localeCompare(name(b), document.documentElement.lang)));
+    /** The towns of the municipality with just that name, as Δήμος Πατρέων, or undefined. */
+    const official = typed => { const of = known() && streets.whose(typed); return Array.isArray(of) ? of : undefined; };
     /** The towns that the typed words fit. When none does, those whose whole name, or another name such as "Salonica" or "Crete", is left without the words of GENERAL. */
     const cities = typed => {
       const fit = all().filter(a => matches(typed, both('area.'+a))), rest = fit.length ? '' : sound(words(plain(typed)).filter(w => !GENERAL.has(w)).join(' '));
-      return rest ? all().filter(a => titles(a).some(n => sound(n) === rest)) : fit;
+      return !rest ? fit : official(typed) || all().filter(a => titles(a).some(n => sound(n) === rest));
     };
     const load = async () => { towns ||= await everyTown(); }, ready = () => !!towns && known();
     const pick = async a => { misses?.chose(); shut(); if (current()) close(); if (matchMedia('(pointer:coarse)').matches) box.blur(); // puts the phone's keyboard away
@@ -137,7 +139,7 @@ const Towns = (() => {
       const by = asked.length > 2 && there ? streets.near(typed, current(), titles) : { places: [], more: 0 };
       const about = asked.length > 2 && there ? streets.around(typed, current(), titles) : [], here = about.filter(o => o.whole).slice(0, AREAS), part = about.filter(o => !o.whole).slice(0, 3);
       const numbered = number && hits[0]; // the first street says that the house number was left out
-      const fit = cities(typed).map(town => ({ town })), sure = c => !asked || is(titles(c.town));
+      const fit = cities(typed).map(town => ({ town })), sure = c => !asked || is(titles(c.town)) || !!official(typed);
       // a whole name goes before the start of one, and a town before a street that has only its last word typed
       const first = s => s.full || (s.sure && !fit.length);
       const seen = there ? look(typed) : NONE, any = Object.values(seen).some(x => x.length);
