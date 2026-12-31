@@ -321,6 +321,7 @@ New versions go online many times a day, and pages that are open then fetch the 
 
 `scripts/build_homes.py` writes [`/homes`](https://sidewalk-map.q2wz0v.workers.dev/homes): somebody who chooses between two places to live types two streets or neighbourhoods and sees them side by side. `site/homes.js` does the comparing in the browser. A new town needs nothing here.
 
+- A home can be named by a metro station, a square or another well-known place (`site/landmarks.js`), because ads for flats often name only that. `/duel` takes none, because it compares streets.
 - What is counted around a place is what the map counts around a neighbourhood (`site/features/around-here.js`): 400 m, and a share only where enough was read.
 - Two shares are set against each other only when they mean the same: surveys that both record missing sidewalks, with one limit that the classes of both towns split at. Otherwise the page says why not, and gives no figure. There is no overall score.
 - The way to the nearest school and health service is the shortest one, worked out with `site/route.js`. A stretch is called narrow only when both of its sides are known to be.
