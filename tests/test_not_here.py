@@ -57,3 +57,11 @@ def test_one_that_nobody_looked_for_counts_and_the_page_of_missing_towns_says_so
 
 def test_a_visitor_who_leaves_after_typing_it_counts_too(counting):      # noqa: F811
     page = counting(); page.fill('#town', 'Λαύριο'); page.press('#town', 'Tab'); assert counted(page) == [{'kind': 'town', 'place': 'lavreotiki'}]
+
+
+def test_streets_named_after_it_with_another_ending_follow_below(visit):
+    page = ready(visit(360, 780, locale='el-GR', town=''))
+    for typed, street in (('Σκιάθος', 'Σκιάθου'), ('Πάρος', 'Πάρου')):
+        look(page, typed); page.locator('#town-list [data-street]').first.wait_for()
+        assert page.locator('#town-list li').first.get_attribute('data-missing') and page.locator('#town-list li').first.get_attribute('aria-selected') == 'true'
+        assert street in page.locator('#town-list [data-street]').first.inner_text() and not page.locator('#town-list').get_attribute('data-lead')

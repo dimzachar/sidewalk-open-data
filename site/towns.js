@@ -103,10 +103,16 @@ const Towns = (() => {
     let found = [], active = -1, missing = false, waiting = false, wanted = null;
     let guess, later; // the last {typed, found} of guess.js, which is only asked when nothing was found and the visitor stops typing for PAUSE ms
     const PAUSE = 400;
-    function nearest(typed) {
+    /** lost: the towns that are not on the map and are all the list has. The streets named after them, as Σκιάθου for Σκιάθος, then come below, and no other guess. */
+    function nearest(typed, lost) {
       later = setTimeout(async () => {
         try { await script('guess.js'); } catch { return; } // then the line says that nothing was found, as before
-        if (box.value !== typed || document.activeElement !== box || !list.hidden) return;
+        if (box.value !== typed || document.activeElement !== box || (lost.length ? found !== lost : !list.hidden)) return;
+        if (lost.length) {
+          const named = Guess.near(streets.stock(typed), current(), all(), titles).filter(o => o.street && o.cost < 1);
+          if (named.length) { found = [...lost, ...named]; fill(''); mark(0); }
+          return;
+        }
         guess = { typed, found: Guess.near(streets.stock(typed), current(), all(), titles) };
         if (guess.found.length) { found = guess.found; fill(Guess.lead(T)); mark(-1); } // none is marked, so Enter takes no guess for the answer
       }, PAUSE);
@@ -148,7 +154,7 @@ const Towns = (() => {
       const late = asked.length > 2 && sights === undefined; // a landmark may still be found
       tell(asked.length > 1 && !there ? T(missing ? 'street.not_loaded' : 'street.loading') : unseen ? unseen : found.length ? '' : T(late ? 'street.loading' : 'town.none'));
       mark(asked && found.length ? 0 : -1);
-      if (asked.length > 2 && there && !found.length && !late) nearest(typed);
+      if (asked.length > 2 && there && found.every(o => o.missing) && !late) nearest(typed, found);
     }
     /** Writes what was found into the list. lead stands above guesses, where the list covers the line below the box, which a screen reader reads out. */
     function fill(lead, numbered, number) {
