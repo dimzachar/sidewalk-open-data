@@ -14,7 +14,7 @@ A section has a figure for each part of the street, in order: sidewalk, road, si
 A section with the road alone says nothing about the sidewalks: they stay unknown.
 
 A section is measured at one place. It is given to the street from the junction before it to the junction after it. Where two sections lie on one such
-piece, each stretch takes the nearer one, and none that is farther than FAR. The left and right of the section are turned to those of the street line by geometry.
+piece, each stretch takes the nearer one. Farther than FAR nothing is given, and nothing round a corner (TURN), which leads into another street. The left and right of the section are turned to those of the street line by geometry.
 
 survey_road_width_m                    the road. Blank where the drawing has two roads and OpenStreetMap one line
 survey_sidewalk_left/right_min/max_m   the sidewalk, one figure in both columns
@@ -36,7 +36,8 @@ HALO, BLUE = (.98, .98, .98), (.1, 0, 1)        # the colour of the outline arou
 DIGITS = {'0': (13, 0, -6.4, 0, -7.9), '1': (10, 4.7, 0, 3.2, 0), '2': (23, 8.5, -1.5, 8.5, 0), '3': (31, 0, -3.4, 1.6, -3.6), '4': (12, 5.6, 0, 5.6, -3.1), '5': (23, 0, -3.4, 1.7, -3.5),
           '6': (20, 8.3, -9.7, 6.7, -9.6), '7': (12, 0, -11.2, 0, -12.7), '8': (17, 2.5, -7, 1.8, -7.2), '9': (23, .2, -3, 1.8, -3.1), '.': (5, 0, 0, 0, -1.8)}
 CROSS, BEYOND = .35, 5                          # how far from square a street may cross a section (cosine), and metres looked for it past the ends
-FAR = 100                                       # metres from a section to the farthest stretch that takes its widths
+FAR = 100                                       # metres from a section to the farthest point of a stretch that takes its widths. The stretch that it stands on always does
+TURN, ARM = 60, 15                              # degrees: a sharper bend between two stretches is a corner. Metres of each stretch that show its direction
 STRIP, ROAD = (1.6, 1.8), 3                     # metres: a strip beside a sidewalk; no road is narrower
 # sections with a figure whose leader is missing or drawn onto another dimension, read by eye: their middle on the page, in points, and the figures. None: a junction, not a street
 BY_EYE = {(2391, 1541): [3.0, 1.8, 6.2, 1.9, 7.5, 3.0], (2247, 1381): [3.5, 1.8, 6.0, 2.0, 7.6, 3.0], (1927, 1946): [1.35, 8.5, 1.5], (1232, 1461): [3.6, 10.0, 1.7], (2202, 2034): [3.9, 7.3, 1.5, 7.25, 4.0], (2105, 1231): None}
@@ -147,12 +148,17 @@ def crossings(sections, lines):
     return out
 
 def runs(lines):
-    """For each stretch, all those between the same two junctions."""
+    """For each stretch, all those between the same two junctions or corners."""
     group, at = list(range(len(lines))), defaultdict(list)
     for i, l in enumerate(lines):
         for p in (l.coords[0], l.coords[-1]): at[tuple(np.round(p, 1))].append(i)
-    for both in at.values():
-        if len(both) == 2 and group[both[0]] != group[both[1]]: old, new = (group[i] for i in both); group = [new if g == old else g for g in group]
+    def bend(at, both):
+        """Degrees that somebody turns who goes from one stretch into the other."""
+        ways = []
+        for l in (lines[i] for i in both): d = l.project(Point(at)); ways.append(np.subtract(l.interpolate(ARM if d < l.length / 2 else max(0, l.length - ARM)).coords[0], l.interpolate(d).coords[0]))
+        return 180 - np.degrees(np.arccos(np.clip(ways[0] @ ways[1] / size(ways[0]) / size(ways[1]), -1, 1)))
+    for p, both in at.items():
+        if len(both) == 2 and both[0] != both[1] and bend(p, both) < TURN and group[both[0]] != group[both[1]]: old, new = (group[i] for i in both); group = [new if g == old else g for g in group]
     out = defaultdict(list)
     for i, g in enumerate(group): out[g].append(i)
     return {i: v for v in out.values() for i in v}
@@ -163,17 +169,17 @@ def given(kinds, widths, crossed):
     return [(i, roads[k] if n == len(roads) else None, first if k == 0 else None, last if k == n - 1 else None) for k, (_, i) in enumerate(crossed)]
 
 def survey(every, lines):
-    """{stretch: its columns}. A stretch takes the nearest section on its piece of street."""
-    crossed, piece, taken = crossings(every, lines), runs(lines), {}
+    """{stretch: its columns}. A stretch takes the nearest section on its piece of street. One that begins within FAR of a section and ends beyond it stays on the map, with nothing known."""
+    crossed, piece, taken, seen = crossings(every, lines), runs(lines), {}, set()
     for n, ends, parts, widths in every:
         if '?' in parts: continue
         for i, *found in given(parts, widths, crossed[n]):
             if found == [None] * 3: continue
             for k in piece[i]:
-                (ax, ay), (bx, by) = lines[k].coords[0], lines[k].coords[-1]; ux, uy = ends[1] - ends[0]; off = lines[k].distance(Point(ends.mean(0)))
+                (ax, ay), (bx, by) = lines[k].coords[0], lines[k].coords[-1]; ux, uy = ends[1] - ends[0]; here = Point(ends.mean(0)); off = lines[k].distance(here); seen |= {k} if off < FAR else set()
                 road, first, last = found; left, right = (first, last) if (bx - ax) * uy - (by - ay) * ux < 0 else (last, first)      # the section runs from the left to the right of the street
-                if off < FAR and (k not in taken or off < taken[k][0]): taken[k] = off, dict(survey_road_width_m=road, survey_sidewalk_left_min_m=left, survey_sidewalk_left_max_m=left, survey_sidewalk_right_min_m=right, survey_sidewalk_right_max_m=right, survey_section=n)
-    return {k: v for k, (_, v) in taken.items()}
+                if (k == i or here.hausdorff_distance(lines[k]) <= FAR) and (k not in taken or off < taken[k][0]): taken[k] = off, dict(survey_road_width_m=road, survey_sidewalk_left_min_m=left, survey_sidewalk_left_max_m=left, survey_sidewalk_right_min_m=right, survey_sidewalk_right_max_m=right, survey_section=n)
+    return {k: taken[k][1] if k in taken else {} for k in seen | set(taken)}
 
 ORDER = ['id', 'settlement', 'osm_way', 'street_name', 'road_class', 'length_m', 'oneway', 'left_side_is', 'right_side_is', 'survey_date', 'survey_pedestrian_street', 'survey_road_width_m', 'survey_sidewalk_left_min_m', 'survey_sidewalk_left_max_m',
          'survey_sidewalk_right_min_m', 'survey_sidewalk_right_max_m', 'survey_section', 'clear_passage_m', 'city_plan_street_width_m', 'plan_state', 'plan_readings', 'osm_last_edit', 'best_evidence', 'confidence']

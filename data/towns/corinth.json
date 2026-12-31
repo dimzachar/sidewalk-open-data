@@ -53,8 +53,8 @@
    "el": "Τα πλάτη προέρχονται από σχέδιο της κυκλοφοριακής μελέτης του δήμου, με ημερομηνία Μάιος 2024. Δίνει μέτρα για το οδόστρωμα και τα πεζοδρόμια των κύριων δρόμων. Οι άλλοι δρόμοι έχουν μόνο το πλάτος που ορίζει το σχέδιο πόλης."
   },
   "from.corinth": {
-   "en": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Traffic study of the city of Corinth, Municipality of Corinth</a>, phase A, drawing Α-2, May 2024.</b> The width of the road for 23 km of main streets, and of at least one sidewalk for 16 km. By DENCO for the municipality. No reuse terms are stated, so the source is credited and only the widths are used.",
-   "el": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Κυκλοφοριακή μελέτη πόλης Κορίνθου, Δήμος Κορινθίων</a>, Α΄ φάση, σχέδιο Α-2, Μάιος 2024.</b> Το πλάτος του οδοστρώματος για 23 χλμ. κύριων δρόμων, και τουλάχιστον ενός πεζοδρομίου για 16 χλμ. Από την DENCO για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
+   "en": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Traffic study of the city of Corinth, Municipality of Corinth</a>, phase A, drawing Α-2, May 2024.</b> The width of the road for 22 km of main streets, and of at least one sidewalk for 15 km. By DENCO for the municipality. No reuse terms are stated, so the source is credited and only the widths are used.",
+   "el": "<b><a href=\"https://drive.google.com/drive/folders/1yZNTG6PVDkjZGDSY0EEQGDcIE2TRktw_\">Κυκλοφοριακή μελέτη πόλης Κορίνθου, Δήμος Κορινθίων</a>, Α΄ φάση, σχέδιο Α-2, Μάιος 2024.</b> Το πλάτος του οδοστρώματος για 22 χλμ. κύριων δρόμων, και τουλάχιστον ενός πεζοδρομίου για 15 χλμ. Από την DENCO για τον δήμο. Δεν αναφέρονται όροι χρήσης, γι’ αυτό δηλώνεται η πηγή και χρησιμοποιούνται μόνο τα πλάτη."
   },
   "take.credits.corinth": {
    "en": "Widths: Municipality of Corinth, traffic study, drawing Α-2, May 2024, by DENCO. Planned widths: measured from the city blocks of the national planning map of the Technical Chamber of Greece. Streets: © OpenStreetMap contributors, <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL)</a>. <a href=\"https://github.com/dimzachar/sidewalk-open-data\">Code and data on GitHub</a>.",
@@ -99,8 +99,8 @@
  "open_data": {
   "town": {
    "coverage": {
-    "en": "Road widths for 23 km of main streets, with at least one sidewalk for 16 km. Planned widths of the whole street for 68 km.",
-    "el": "Πλάτη οδοστρώματος για 23 χλμ. κύριων δρόμων, με τουλάχιστον ένα πεζοδρόμιο για 16 χλμ. Προβλεπόμενα πλάτη όλου του δρόμου για 68 χλμ."
+    "en": "Road widths for 22 km of main streets, with at least one sidewalk for 15 km. Planned widths of the whole street for 68 km.",
+    "el": "Πλάτη οδοστρώματος για 22 χλμ. κύριων δρόμων, με τουλάχιστον ένα πεζοδρόμιο για 15 χλμ. Προβλεπόμενα πλάτη όλου του δρόμου για 68 χλμ."
    },
    "licence": null,
    "terms_url": null,
