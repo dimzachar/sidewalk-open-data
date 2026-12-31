@@ -51,7 +51,7 @@ const Pick = (() => {
     // a message place reads out the same words again when they are written again, and it is written with every letter typed
     const tell = text => { if (msg.textContent !== text) msg.textContent = text; };
     async function choose(o) {
-      if (o.missing) return location.assign(`${lang() === 'el' ? '/el' : ''}/coverage#${o.missing.id}`);
+      if (o.missing) return location.assign(o.missing.town ? `/#${o.missing.town}` : `${lang() === 'el' ? '/el' : ''}/coverage#${encodeURIComponent(o.missing.page || o.missing.id)}`);
       shut(); if (matchMedia('(pointer:coarse)').matches) input.blur(); // puts the phone's keyboard away. A keyboard goes on from the field
       msg.textContent = W('loading');
       try { await take(o); if (msg.textContent === W('loading')) msg.textContent = ''; } catch (e) { msg.textContent = W('not_loaded'); console.error(e); }
@@ -71,8 +71,8 @@ const Pick = (() => {
         coming = false; }
       const here = near(), only = areas === 'only', hits = only ? [] : names.search(typed, here, titles).streets, about = areas && typed.length > 2 ? names.around(typed, here, titles) : [], whole = about.filter(o => o.whole);
       const full = hits.filter(s => s.full), first = [...whole.slice(0, 5), ...full.slice(0, 5)], rest = [...hits.filter(s => !first.includes(s)), ...about.filter(o => !o.whole).slice(0, only ? SHOWN : 3)];
-      const lost = typed.length > 2 && names.missing(typed, !hits.length && !about.length); // a town that is not on the map comes first, because streets are named after it
-      found = [...(lost ? [{ missing: lost }] : []), ...first, ...rest].slice(0, SHOWN);
+      const lost = typed.length > 2 ? names.lost(typed, !hits.length && !about.length).slice(0, 1) : []; // a town that is not on the map comes first, because streets are named after it
+      found = [...lost.map(o => ({ missing: o })), ...first, ...rest].slice(0, SHOWN);
       fill();
       const town = Object.keys(towns).some(a => Towns.matches(typed, titles(a)));
       tell(found.length ? '' : W(town ? 'only_town' : 'none'));

@@ -175,7 +175,7 @@ for name, x in (('towns.json', towns), ('published_widths.json', town_files.publ
     with open(f'{OUT}/{name}', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'town-pages.json'), 'w') as f:
     json.dump({'pages': town_files.pages(DATA), 'unchecked': town_files.unchecked(DATA)}, f)      # what the nightly checks open
-greece=town_files.municipalities(DATA)
+greece=town_files.all_municipalities(DATA)
 with open(os.path.join(os.path.dirname(__file__), '..', 'worker', 'miss-places.json'), 'w') as f:
     json.dump({'municipalities':list(greece),'towns':list(towns),'renamed':one_alphabet.read_renamed(DATA)}, f)
 import build_town_pictures;pictures=build_town_pictures.build(DATA,PAGE,OUT,SITE)

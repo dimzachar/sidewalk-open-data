@@ -217,6 +217,12 @@ def municipalities(data):
             found[town] = [m['municipality'], m['municipality_el']]
     return found
 
+def all_municipalities(data):
+    """The names, in English and Greek, of all municipalities of Greece. Those that nobody checked come after the others."""
+    found = municipalities(data)
+    for n, m in _json(f'{data}/municipalities.json')['municipalities'].items(): found.setdefault(n, [m['en'], m['el']])
+    return found
+
 def _features(page):
     """The texts of each feature that has a file of its own, site/text/<feature>.json. Every key starts with the feature's name, so two features never use the same one."""
     found = {}

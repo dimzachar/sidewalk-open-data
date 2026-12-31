@@ -6,7 +6,7 @@ import town_files
 from test_map import ready
 
 ROOT = Path(__file__).parent.parent
-GREECE = town_files.municipalities(ROOT / 'data')
+GREECE = town_files.all_municipalities(ROOT / 'data')
 APART = 'Αριάδνης', 'Ηλία Σωτήρχου'      # no mapped street joins these two
 
 @pytest.fixture

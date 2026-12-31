@@ -38,6 +38,8 @@
  "coverage.nothing": {"en": "Nothing found", "el": "Δεν βρέθηκε κάτι"},
  "coverage.nothing.text": {"en": "We searched and found no published widths of streets or sidewalks. There may be some that we missed.", "el": "Ψάξαμε και δεν βρήκαμε δημοσιευμένα πλάτη δρόμων ή πεζοδρομίων. Ίσως υπάρχουν και μας ξέφυγαν."},
  "coverage.nothing.short": {"en": "We searched and found no published widths.", "el": "Ψάξαμε και δεν βρήκαμε δημοσιευμένα πλάτη."},
+ "coverage.unchecked.short": {"en": "We have not looked for widths there yet.", "el": "Δεν έχουμε ψάξει ακόμη για πλάτη εκεί."},
+ "coverage.part.short": {"en": "There, the map has only: {towns}.", "el": "Από εκεί ο χάρτης έχει μόνο: {towns}."},
  "coverage.about": {"en": "About this list", "el": "Για αυτή τη λίστα"},
  "coverage.scope": {"en": "Greece has 332 municipalities and {all} have been checked, mostly regional capitals and those with 30,000 residents or more. A municipality that is not on this page has not been checked yet.", "el": "Η Ελλάδα έχει 332 δήμους και έχουν ελεγχθεί οι {all}, κυρίως πρωτεύουσες περιφερειακών ενοτήτων και δήμοι με 30.000 κατοίκους και πάνω. Όποιος δήμος δεν είναι σε αυτή τη σελίδα δεν έχει ελεγχθεί ακόμη."},
  "coverage.change": {"en": "Being missing says nothing good or bad about a town’s streets. It only says what we could find and use.", "el": "Το ότι λείπει μια πόλη δεν λέει τίποτα καλό ή κακό για τους δρόμους της. Λέει μόνο τι μπορέσαμε να βρούμε και να χρησιμοποιήσουμε."},

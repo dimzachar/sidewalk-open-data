@@ -48,7 +48,7 @@ const Find = (() => {
 
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
-    let index, having, loading, places, absent = {}, reasons = {}, sizes = {}, gone = {}, spots = [], areas = [];
+    let index, having, loading, places, absent = {}, reasons = {}, others, sizes = {}, gone = {}, spots = [], areas = [];
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w)), kinds = new Set([...KIND, ...KIND.map(sound)]);
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return inGreek(own.length ? own : all); };
     /** Which of the words that read() gives are cut short by a full stop, as in "Ελ. Βενιζέλου". A visitor may leave the full stop out, so with loose a short word counts too when another follows. */
@@ -192,6 +192,12 @@ const Find = (() => {
       if (!out.length && q.length > 1 && q.some(([w]) => w === SQUARE)) return around(typed.replace(/square/gi, ''), here, titles); // "Omonia Square": the map has the name alone
       return out.sort((a, b) => b.whole - a.whole || (b.town === here) - (a.town === here) || b.big - a.big || b.size - a.size);
     }
+    /** The other towns and islands of Greece that are not on the map, and the municipalities that nobody checked, as off() gives one, with the words of their names as they sound.
+        town: the one of the same municipality that is on the map. page: what /coverage is opened with, where the municipality has no line of its own there. */
+    const elsewhere = () => (others ||= (reasons.more?.places || []).map(([en, el, id, same]) => {
+      const [name, why, town] = reasons.more.of[id], known = !!absent[id];
+      return { own: [...new Set([en, el, ...(same ? [name[1]] : [])])].map(n => words(n).map(hear)), o: { id, town, page: known ? id : name[1], names: [en, el], why: same ? why : name.map((n, i) => `${n}. ${why[i]}`) } };
+    }));
     const off = id => ({ id, names: absent[id], why: reasons.why[reasons.reason[id]] }); // a municipality that is not on the map. names and why are in English and Greek
     /** The one checked municipality that is not on the map and has every typed word in its name, as {id, names, why}, or null when none or several have.
         Only whole words count: "Kifisia" is a town, and "Kifisias" a street that several towns have.
@@ -205,9 +211,22 @@ const Find = (() => {
       const beside = names.filter(n => ways.some(q => n.own.every(w => q.includes(w)))), most = Math.max(...beside.map(n => n.own.length));
       return only(beside.filter(n => n.own.length === most));
     }
+    const DIMOS = new Set(['δημοσ', 'municipality', 'of'].map(hear)), AT_MOST = 3, same = w => [...new Set(w)].sort().join(' '); let exact;
+    /** All that the typed name can mean and that is not on the map, at most AT_MOST. Beside missing(), whose rules are looser, these are the places of elsewhere(): their name must be typed whole and by itself,
+        or, when nothing was found, whole beside other words. taken: a town on the map fits the words too, so missing() is left out. */
+    function lost(typed, nothing, taken) {
+      const one = taken ? null : missing(typed, nothing), found = one ? [one] : [];
+      const ways = [typed, typed.replace(/x/gi, 'h')].map(t => words(t).filter(w => !HOUSE.test(plain(w))).map(hear)).flatMap(q => [q, q.filter(w => !DIMOS.has(w))]).filter(q => q.length); // "δήμος Αίγινας" is a name too, and Αίγινας by itself a street
+      const has = (q, own) => own.every(w => q.includes(w)), fits = test => elsewhere().filter(x => x.own.some(own => own.length && ways.some(q => test(q, own))));
+      if (!exact) { exact = new Map(); for (const x of elsewhere()) for (const own of x.own) { const k = same(own); if (exact.has(k)) exact.get(k).add(x); else exact.set(k, new Set([x])); } } // so that a letter typed does not go through all of them
+      let all = [...new Set(ways.flatMap(q => [...(exact.get(same(q)) || [])]))];
+      if (!all.length && nothing && !one) { all = fits(has); const long = x => Math.max(...x.own.filter(own => ways.some(q => has(q, own))).map(own => own.length)), most = Math.max(...all.map(long)); all = all.filter(x => long(x) === most); }
+      for (const { o } of all) if (!found.some(f => f.id === o.id)) found.push(o);
+      return found.slice(0, AT_MOST);
+    }
     /** What guess.js looks through when nothing was found: the typed words without a house number, and the same with x for χ, and every name there is. split() gives the words of a name, each as [as it is written, as it sounds]. */
-    const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: Object.keys(absent).map(off) });
-    return { load, search, near, among, spelled, around, missing, stock, hear, spots: town => spots.filter(o => o.town === town), size: town => sizes[town], ready: () => !!index };
+    const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: [...Object.keys(absent).map(off), ...elsewhere().map(x => x.o)] });
+    return { load, search, near, among, spelled, around, lost, stock, hear, spots: town => spots.filter(o => o.town === town), size: town => sizes[town], ready: () => !!index };
   }
 
   /** A distance in words, such as "770 m" or "2.6 km". */
