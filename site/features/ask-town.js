@@ -125,7 +125,7 @@ function obstacles(l, all, town, sources, again, cut, rated) {
   const sum = f => Math.round(all.reduce((n, x) => n + (f(x) || 0), 0)), poor = sum(x => x.metres.poor), way = sum(x => x.way), from = { source: s[l === 'el' ? 'title_el' : 'title'], year: TOWNS[town].surveyed };
   return [
     [poor && t(again ? 'ask-town.poor_again' : 'ask-town.poor', { ...from, n: poor, all: rated }), way && t(poor ? 'ask-town.marked_also' : again ? 'ask-town.marked_again' : 'ask-town.marked', { ...from, n: way })].filter(Boolean).join(' '),
-    ...(cut > 3 && way ? [t('ask-town.marked_kinds', { kinds: most(all).map(k => t(`way.${k}.${town}`)).join(', ') })] : [
+    ...(cut > 6 && way ? [] : cut > 3 && way ? [t('ask-town.marked_kinds', { kinds: most(all).map(k => t(`way.${k}.${town}`)).join(', ') })] : [
       t(cut > 1 && all.length > FEWER ? 'ask-town.marked_two' : all.length > WORST ? 'ask-town.marked_worst' : 'ask-town.parts'),
       ...all.slice(0, cut > 1 ? FEWER : WORST).map(({ o, sides }) => `- ${place(l, o)} (${figure(Math.round(o.m), l)} ${l === 'el' ? 'μ.' : 'm'}): ${bySide(t, sides.map(([d, kinds]) => [d, kinds.map(k => t(k === 'poor' ? 'condition.poor' : `way.${k}.${town}`)).join(', ')]))}`),
     ]), '',
@@ -148,7 +148,7 @@ function guides(l, all, town, sources, again, cut) {
   const sum = v => Math.round(all.reduce((n, x) => n + (x.metres[v] || 0), 0)), weight = x => x.m - (x.metres.whole || 0), worst = lacks.sort((a, b) => weight(b) - weight(a));
   return [
     t(again ? 'ask-town.guide_again' : 'ask-town.guide', { source: s[l === 'el' ? 'title_el' : 'title'], year: TOWNS[town].surveyed }),
-    ...[['none', 'ask-town.guide_none'], ['part', 'ask-town.guide_part'], ['whole', 'ask-town.guide_whole']].filter(([v]) => sum(v) && !(cut > 4 && v === 'whole')).map(([v, key]) => `- ${t(key, { n: sum(v) })}`), '',
+    ...[['none', 'ask-town.guide_none'], ['part', 'ask-town.guide_part'], ['whole', 'ask-town.guide_whole']].filter(([v]) => sum(v) && !(cut > 4 && v === 'whole') && !(cut > 6 && v === 'part' && sum('none'))).map(([v, key]) => `- ${t(key, { n: sum(v) })}`), '',
     ...(cut > 0 ? [] : [t(worst.length > WORST ? 'ask-town.guide_worst' : 'ask-town.parts'),
       ...worst.slice(0, WORST).map(({ o, sides }) => `- ${place(l, o)} (${figure(Math.round(o.m), l)} ${unit}): ${bySide(t, sides.map(([d, v]) => [d, v.map(k => t(`ask-town.path_${k}`)).join(', ')]), ', ', 'ask-town.side')}`), '']),
   ];
@@ -384,11 +384,11 @@ function doubt(l, { cut, p, part, parts, squeeze, seen, hinders, loose, rated, s
   ];
   return { subject: t('ask-town.subject', { street, town }), body: joined(l, body, own) };
 }
-/** The Greek text with as much as fits. The totals and the parts with the narrowest sidewalks always stay. Left out are first where the things that can be moved are, but for the part with the most, and the parts without a guide path, then the third part with something in the way, then the streets where a ramp is missing, and then where in the street each obstacle is. Only a text that also says what can be moved may go on to name two of the narrowest parts instead of three, and to leave out where the guide path is complete. What the municipality's own plan finds comes last, and only where nothing has to go for it, but what the city noted of this very street itself stays as the widths do: details go for it first. One that also counts vehicles on the sidewalk, or in a town whose plan gives both crossings and ramps, names two of them too, and only the part with the most obstacles or, last, none. */
+/** The Greek text with as much as fits. The totals and the parts with the narrowest sidewalks always stay. Left out are first where the things that can be moved are, but for the part with the most, and the parts without a guide path, then the third part with something in the way, then the streets where a ramp is missing, and then where in the street each obstacle is. Only a text that also says what can be moved may go on to name two of the narrowest parts instead of three, and to leave out where the guide path is complete. What the municipality's own plan finds comes last, and only where nothing has to go for it, but what the city noted of this very street itself stays as the widths do: details go for it first, up to the kinds of obstacle, of which the metres stay, and the metres with a guide path on a part of the side. One that also counts vehicles on the sidewalk, or in a town whose plan gives both crossings and ramps, names two of them too, and only the part with the most obstacles or, last, none. */
 function shorter(letters, about) {
   const fits = more => ['el', 'en'].every(l => letters(l, { ...about, ...more }).body.split(/\s+/).length <= WORDS);
   const last = about.stood || TOWNS[about.p.settlement].crossings ? 6 : about.loose.length ? 5 : 4, done = more => ({ ...letters('el', { ...about, ...more }), ...more });
-  for (let cut = 0; about.mine && cut <= last; cut++) if (fits({ cut, own: about.mine })) return done({ cut, own: about.mine });
+  for (let cut = 0; about.mine && cut <= 7; cut++) if (fits({ cut, own: about.mine })) return done({ cut, own: about.mine });
   for (let cut = 0; ; cut++) if (cut === last || fits({ cut, own: null })) return done({ cut, own: about.own && fits({ cut }) ? about.own : null });
 }
 /** What the plan gives the whole street: {least, most, source}, only where the town has planned widths and none of today, and null where the plan gives this street none. */
