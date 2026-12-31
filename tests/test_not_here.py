@@ -16,7 +16,8 @@ missing = lambda page: page.evaluate("[...document.querySelectorAll('#town-list 
 def test_all_of_greece_is_there_and_every_checked_municipality_is_one_of_them():
     checked = {town_files.municipality_id(m['municipality']) for f in (ROOT / 'data/inventory').glob('*.json') for m in json.loads(f.read_text(encoding='utf8'))}
     assert len(GREECE['municipalities']) == 332 and {n for n, m in GREECE['municipalities'].items() if 'inventory' in m} == checked, 'run python scripts/fetch_municipalities.py'
-    assert {n for _, _, n, *_ in GREECE['places']} <= set(GREECE['municipalities']) == set(town_files.all_municipalities(ROOT / 'data'))
+    counted_ones = set(town_files.all_municipalities(ROOT / 'data')); assert {n for _, _, n, *_ in GREECE['places']} <= set(GREECE['municipalities']) and set(GREECE['municipalities']) - counted_ones == {'athens', 'heraklion'}
+    assert set(MORE['of']) | set(FILE['names']) <= counted_ones      # the Worker counts every one that the search can name
 
 def test_only_a_checked_municipality_has_a_reason_and_no_town_of_the_map_is_missing():
     unchecked = [TEXT['coverage.unchecked.short'][l] for l in ('en', 'el')]
