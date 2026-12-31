@@ -29,7 +29,7 @@ const Share = (() => {
   function offer(box, { T, esc }, url, id, label, done = T('sharing.copied')) {
     box.innerHTML = `<label class="f" for="${id}-link">${label}</label><div class="pick"><input id="${id}-link" readonly value="${esc(url)}"><button id="${id}-copy">${T('sharing.copy')}</button></div><p id="${id}-msg" class="s" role="status"></p>`;
     const field = box.querySelector('input'), line = box.querySelector('.s'), say = text => (line.textContent = text);
-    field.onfocus = () => field.select();
+    Towns.marked(field);
     box.querySelector('button').onclick = async () => {
       try { await navigator.clipboard.writeText(url); say(done); } catch { field.focus(); field.select(); say(T('sharing.copy_by_hand')); }
     };

@@ -37,6 +37,17 @@ def test_enter_takes_a_name_that_is_in_the_list(phone, locale):
         page.click(box); page.keyboard.type(name if locale == 'el-GR' else page.evaluate('n => latin(n)', name)); page.keyboard.press('Enter')
     page.locator('#wk-tab tr').first.wait_for(); assert not page.problems
 
+@pytest.mark.parametrize('path, box', [('#lamia', '#town'), ('homes', '#home-a')])
+def test_what_is_typed_replaces_the_name_in_the_search_box(phone, path, box):
+    """At the end of a press WebKit takes the mark off the text again, and a street typed with a town open was added to its name."""
+    page = phone(path, 'en-GB')
+    if path == 'homes': page.fill(box, 'Ακαδημίας'); page.locator('[role=option][aria-selected=true]').wait_for(); page.press(box, 'Enter'); page.wait_for_function("document.getElementById('home-a').value.startsWith('Akadimias')")
+    else: ready(page, False)
+    for press in (page.tap, page.click):
+        page.evaluate('document.activeElement.blur()'); before = page.input_value(box); assert before; press(box); page.wait_for_function('n => document.activeElement.selectionEnd - document.activeElement.selectionStart === n', arg=len(before))
+        page.keyboard.type('Ερμού'); assert page.input_value(box) == 'Ερμού'; page.locator('[role=option]', has_text='Ermou').first.wait_for()
+    assert not page.problems
+
 def test_a_town_is_kept_removed_and_kept_again(phone):
     page = ready(phone('#rafina'), False); page.evaluate("document.getElementById('g-town').open = document.getElementById('feature-town-offline').open = true")
     for _ in range(2): page.click('#offline-keep'); page.click('#offline-drop', timeout=60000)
