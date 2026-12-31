@@ -23,6 +23,7 @@
     22.595
    ]
   ],
+  "apart": [{"en": "Goumenissa", "el": "Γουμένισσα", "at": [40.9475, 22.452]}, {"en": "Axioupoli", "el": "Αξιούπολη", "at": [40.9867, 22.5424], "built": true}, {"en": "Polykastro", "el": "Πολύκαστρο", "at": [40.9964, 22.5737], "built": true}],
   "views": [
    "walk"
   ],

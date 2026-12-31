@@ -16,7 +16,7 @@ DATA = {t: json.loads((ROOT / f'data/{t}.geojson').read_text(encoding='utf8'))['
 KM = {'heraklion': 280, 'patras': 400, 'agrinio': 190, 'messolonghi': 65, 'kalamata': 130, 'nikaia-rentis': 160, 'ilion': 95, 'egaleo': 110, 'agia-paraskevi': 90, 'keratsini-drapetsona': 120, 'maroussi': 135, 'delta': 160, 'oraiokastro': 65, 'syros-ermoupoli': 3.9, 'peristeri': 280, 'voula': 85, 'katerini': 195, 'penteli': 95, 'volos': 165,
       'rhodes': 70, 'ioannina': 230, 'kordelio-evosmos': 128, 'kallithea': 70, 'glyfada': 160,
       'trikala': 160, 'alexandroupoli': 101, 'karditsa': 130, 'veria': 109, 'drama': 112, 'xanthi': 78, 'komotini': 73, 'kifisia': 235, 'neapoli-sykies': 89, 'nea-smyrni': 63,
-      'corinth': 62, 'tripoli': 73, 'pyrgos': 48, 'livadeia': 44, 'preveza': 44, 'arta': 36, 'lefkada': 20, 'zakynthos': 24, 'sparta': 38, 'nafplio': 34, 'argostoli': 29, 'kastoria': 55, 'grevena': 28, 'igoumenitsa': 40, 'edessa': 39, 'kilkis': 51, 'karpenisi': 28, 'amfissa': 23, 'mytilene': 38}         # planned widths in each are at least this long
+      'tripoli': 73, 'pyrgos': 48, 'livadeia': 44, 'preveza': 44, 'arta': 36, 'lefkada': 20, 'zakynthos': 24, 'sparta': 38, 'nafplio': 34, 'argostoli': 29, 'kastoria': 55, 'grevena': 28, 'igoumenitsa': 40, 'edessa': 39, 'kilkis': 51, 'karpenisi': 28, 'amfissa': 23, 'mytilene': 38}         # planned widths in each are at least this long
 ROWS = {t: [f['properties'] for f in fs] for t, fs in DATA.items()}
 WIDTHS = {'survey_road_class_m', 'survey_sidewalk_left_class_m', 'survey_sidewalk_right_class_m', 'city_plan_street_width_m'}
 bad = lambda town, test: [p['id'] for p in ROWS[town] if not test(p)][:10]

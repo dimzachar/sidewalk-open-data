@@ -32,6 +32,7 @@ SHEETS = {'Α': ('polykastro', (22.550, 40.978, 22.595, 41.012), (378761, 454038
 RATED = {222350406, 222513194, 222513229, 222767799, 245250248, 770769983, 1375574279,
          182243066, 222767554, 222767564, 222767650, 303430184, 303430186, 672877542, 800559765,
          163776106, 182242980, 340541222, 340541699, 430591107, 430591113, 430928326, 626782281, 672488439}
+NAMES = {182243066: 'Ολυμπιάδος', 222767564: 'Ρίτσου'}      # OpenStreetMap has these two in Latin letters. The municipality's tender of 2022 writes the first so
 FRAME = (30, 20, 2695, 3480)       # the part of the picture with the map, in pixels; the legend lies to the right of it
 BAR = (30, 3270, 760, 3480)        # the scale bar
 DOTS = (255, 0, 255)               # a colour that the maps do not have
@@ -75,7 +76,7 @@ def build(cache, data):
             way, tags, edited, count, line = S[i]; known = any(v.values())
             if not known and not area.contains(line): continue
             rows.append(map_layer.feature(dict(
-                id=f'pai-{way}-{count}', settlement=TOWN, osm_way=int(way), street_name=tags.get('name'), road_class=tags['highway'].removesuffix('_link'), length_m=round(line.length, 1),
+                id=f'pai-{way}-{count}', settlement=TOWN, osm_way=int(way), street_name=NAMES.get(int(way), tags.get('name')), road_class=tags['highway'].removesuffix('_link'), length_m=round(line.length, 1),
                 left_side_is=map_layer.side(line, 1), right_side_is=map_layer.side(line, -1), survey_date='2023-02' if known else None,
                 survey_sidewalk_left_class_m=v[1], survey_sidewalk_right_class_m=v[-1], clear_passage_m=None, osm_last_edit=edited,
                 best_evidence='survey' if known else 'unknown', confidence='medium' if known else None), line))

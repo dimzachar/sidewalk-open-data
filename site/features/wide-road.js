@@ -1,4 +1,4 @@
-// {"on": ["problem"], "view": "walk", "towns": ["athens", "chania", "dafni-ymittos", "irakleio", "larissa", "lykovrysi-pefki"]}
+// {"on": ["problem"], "view": "walk", "towns": ["athens", "chania", "corinth", "dafni-ymittos", "irakleio", "larissa", "lykovrysi-pefki"]}
 /* "Wide road, thin sidewalk": streets where the road is at least 8 m wide, and the sidewalk on each side is thin or missing.
    - Thin is under 1 m in Athens, which has no class that splits at 1.5 m, and under 1.5 m in the other towns. A class that ends at 1.5 m counts.
    - A stretch counts only when the source gives the road and both sides. Larissa gives both widths of some streets without saying which side has which: the wider one decides.

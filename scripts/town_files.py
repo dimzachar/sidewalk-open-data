@@ -7,6 +7,8 @@ map        what the page does with the town: where it starts, which views it has
            loose: the kinds of obstacle in its survey that can be moved without building work, such as shop stands. Letters ask to clear them first where the sidewalk is wide (loose in site/fit.js).
                   Not poles, utility boxes, kiosks or trees, and no kind of which the source does not say what it is
            plan_alone: planned widths are shown by themselves although the town has sidewalk widths too, because nothing says how wide the whole street is today
+           apart: the towns and villages of a municipality that lie so far apart that one map of them shows no streets: the name in both languages and "at", latitude and longitude. A street belongs to the nearest.
+                  The printed report then gives each a frame of its own (site/report.js). "built" where since.<town>, in "text", is about it: letters about the others leave that sentence out
            plan_source: the document of those planned widths, by its name in "sources", when it is not the one in source
 text       its texts in both languages. Every key holds the town's name, as in area.<town> and headline.<town>
            when.<town>, for a town with recorded widths: when they were recorded, as in "in 2025". Only "by January 2022" where the source gives no more than the date of its plan.
