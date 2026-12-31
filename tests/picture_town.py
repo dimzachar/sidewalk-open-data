@@ -36,7 +36,7 @@ class Town:
     def check_data(self, classes):
         """classes: the columns with widths, and the classes that the plan prints for each."""
         with open(ROOT / f'data/{self.name}.csv', encoding='utf-8-sig', newline='') as f:
-            assert list(csv.DictReader(f)) == [{k: '' if v is None else str(v) for k, v in p.items()} for p in self.rows]
+            assert list(csv.DictReader(f)) == [{k: '' if v is None else str(v) for k, v in f['properties'].items()} for f in again.read(ROOT / f'data/{self.name}.geojson', as_published=True)['features']]
         ids = [p['id'] for p in self.rows]; assert len(set(ids)) == len(ids) and max(map(len, ids)) <= 20
         assert {k for p in self.rows for k in p if k.endswith('_m')} == {'length_m', *classes, 'clear_passage_m'}
         for k, v in classes.items(): assert {p[k] for p in self.rows} == set(v) | {None}, k
