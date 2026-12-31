@@ -20,7 +20,7 @@ homes/<town>-near.json   what OpenStreetMap adds, apart from the widths because 
     looked      whether footpaths were looked up in this town. Elsewhere only streets that are steps are known
 """
 import html, json, os, re
-import again, build_health, build_town_pictures as B, build_to_school, build_walk, page_folds, town_files
+import again, build_health, build_town_pictures as B, build_to_school, build_walk, page_folds, regions, town_files
 from address import SITE
 from page_folds import fold, folds, tabs
 
@@ -92,7 +92,7 @@ def files(data, page, out):
         for name, x in ((town, streets(town, t, rows, [line[s['id']] for s in rows], districts, texts.get(f'headline.{town}', {'en': ''})['en'], index['towns'][town], index['sources'])),
                         (f'{town}-near', around(data, town, t, features))):
             with open(f'{out}/homes/{name}.json', 'w', encoding='utf8') as f: json.dump(x, f, ensure_ascii=False, separators=(',', ':'))
-        known[town] = {'name': index['towns'][town]['name'], **({'parts': {p: texts[f'part.{town}.{p}'] for p in parts}} if parts else {}), **({'names': f"{t['map']['names']}.json"} if 'names' in t['map'] else {})}
+        known[town] = {'name': index['towns'][town]['name'], 'in': regions.of(data, town, t.get('municipality')), **({'parts': {p: texts[f'part.{town}.{p}'] for p in parts}} if parts else {}), **({'names': f"{t['map']['names']}.json"} if 'names' in t['map'] else {})}
     return texts, known
 
 def build(data, page, out):
