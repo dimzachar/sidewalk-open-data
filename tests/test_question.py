@@ -80,7 +80,7 @@ def left_on_parts(town, lang):
 def test_a_town_without_a_list_is_asked_about_its_plan_and_the_figure_of_the_whole_town_opens_the_question_where_it_is_fair(town):
     for lang, parts in read(f'{town}-question.json').items():
         T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; ask = without_works(ask); plan = PLANS[town]; first = opening(town, lang); assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and known.split('\n') == [*first, *left_on_parts(town, lang), T('measure.law'), plan[lang]]
-        assert ask.split('\n') == [T('ask'), *(f'{n}. {T(k)}' for n, k in enumerate((asked(plan, False), *(['parts_clear'] if town == 'chalandri' else []), 'measure.next', *(['unread'] if first else [])), 1))] and plan['url'] in sources and ('/' + town in sources) == bool(first)
+        assert ask.split('\n') == [T('ask'), *(f'{n}. {T(k)}' for n, k in enumerate((asked(plan, False), *(['parts_clear'] if town == 'chalandri' else []), 'measure.next', *([f'extended.{town}'] if f'question.text.extended.{town}' in TEXT else []), *(['unread'] if first else [])), 1))] and plan['url'] in sources and ('/' + town in sources) == bool(first)
         assert town != 'chalandri' or '%' not in known      # streets with one good and one bad side are left out there, so its share is not the town's
 
 def test_lamia_asks_about_its_plan_already(): assert 'lamia' not in PLANS and 'με ποια απόφαση' in read('lamia-question.json')['el'][-3]

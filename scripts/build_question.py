@@ -148,14 +148,15 @@ def of_the_town(texts, town, t, told, rows, lang):
 def about_plan_only(texts, town, t, told, rows, about, done):
     """{el, en} for a town that has sidewalk widths and none of the other questions: a figure for the whole town where of_the_town() has one, what is known of its accessibility plan, and what is planned. It names no street. Where the plan's
     text gives the width left at the narrowest point of whole parts of streets ("parts_left" in the map of its file, Chalandri), it says on how many parts that is too little, and asks to clear these points. With a figure
-    it also asks when the unknown streets will be measured. told: what the town's picture says. rows: its stretches in the open dataset. about: its entry there, for the credit. done: what works_done() gives. {} where nothing is known of the plan."""
+    it also asks when the unknown streets will be measured. Where the municipal council gave works on sidewalks more time, it asks whether they are finished and how wide the new sidewalks are: question.text.extended.<town> in data/towns/<town>.json, with its addresses in extended_source.<town> (Corinth). It does not say that they are late.
+    told: what the town's picture says. rows: its stretches in the open dataset. about: its entry there, for the credit. done: what works_done() gives. {} where nothing is known of the plan."""
     if 'access_plan' not in t: return {}
-    out, parts = {}, t['map'].get('parts_left')
+    out, parts, extended = {}, t['map'].get('parts_left'), f'question.text.extended.{town}' in texts
     for lang in ('el', 'en'):
         W = lambda key, **v: words(texts, lang, key, **v); known = t['access_plan']; first = of_the_town(texts, town, t, told, rows, lang)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([*first, *([W('parts', w=figure(in_the_way.NEED, lang), **parts)] if parts else []), W('measure.law'), known[lang]]),
-                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate((W(asked(known)), *([W('parts_clear')] if parts else []), W('measure.next'), *done[lang][0], *([W('unread')] if first else [])), 1))]),
-                     '\n'.join([W('measure.sources', url=DEADLINE), W('measure.plan_source', url=known['url']), *done[lang][1], *([f"{about['credit'][lang].rstrip('.')}.", t['sources'][t['map']['source']]['url'], W('left_map', url=f'{SITE}/{town}')] if first else [])]), W('sign')]
+                     '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate((W(asked(known)), *([W('parts_clear')] if parts else []), W('measure.next'), *([W(f'extended.{town}')] if extended else []), *done[lang][0], *([W('unread')] if first else [])), 1))]),
+                     '\n'.join([W('measure.sources', url=DEADLINE), W('measure.plan_source', url=known['url']), *([W(f'extended_source.{town}')] if extended else []), *done[lang][1], *([f"{about['credit'][lang].rstrip('.')}.", t['sources'][t['map']['source']]['url'], W('left_map', url=f'{SITE}/{town}')] if first else [])]), W('sign')]
     return out
 
 def about_survey(texts, town, t, told, about):
