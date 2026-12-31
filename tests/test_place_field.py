@@ -63,3 +63,14 @@ def test_the_checker_finds_nothing_and_it_fits_a_small_phone(visit, path, field,
     if path == 'schools': page.wait_for_function("!document.getElementById('town-en').disabled"); page.select_option('#town-en', 'athens')
     page.locator(field).wait_for(); page.click(field); page.keyboard.type('high school'); assert names(page) and page.evaluate('document.documentElement.scrollWidth') <= 320
     page.evaluate(AXE.read_text(encoding='utf8')); found = page.evaluate('r => axe.run({ runOnly: r })', RULES); assert [(v['id'], v['nodes'][0]['html'][:150]) for v in found['violations']] == [] and not page.problems
+
+@pytest.mark.parametrize('town', ['lykovrysi-pefki', 'elliniko-argyroupoli', 'stavroupoli'])
+def test_enter_after_a_whole_name_takes_that_school(visit, town):
+    """Enter takes the first of the list. In Λυκόβρυση-Πεύκη the name of the town made "1ο Γυμνάσιο Πεύκης" fit that of Λυκόβρυση too, which came first. The whole line counts, also with the names of several schools on the same grounds."""
+    page = chosen(visit, 'school', town); page.click('#place-el-name'); wrong = page.evaluate("""() => {
+      const box = document.getElementById('place-el-name'), all = [...document.querySelectorAll('#place-el-name-list li')].map(e => e.textContent), first = n => { box.value = n; box.dispatchEvent(new Event('input')); return document.querySelector('#place-el-name-list li')?.textContent; };
+      return all.map(n => [n, first(n)]).filter(([n, got]) => n !== got); }""")
+    assert wrong == [] and not page.problems
+
+def test_part_of_a_name_leaves_the_order_of_the_list(visit):
+    page = chosen(visit, 'school', 'lykovrysi-pefki'); page.keyboard.type('δημοτικό'); found = names(page); order = [int(re.match(r'\d+', n)[0]) for n in found if re.match(r'\d', n)]; assert len(order) > 4 and order == sorted(order) and not page.problems
