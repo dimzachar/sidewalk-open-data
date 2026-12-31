@@ -40,10 +40,10 @@ def test_the_page_never_says_more_than_the_towns_own_columns():
         places = {tuple(round(v, 5) for v in reversed(p['xy'])): p for p in json.loads((ROOT / f"data/places/{FILES[town]['map']['file']}.json").read_text(encoding='utf8'))['places'] if p['kind'] == 'school'}
         bad = lambda c: c == 'none' or c and c[0] not in '>≥' and float(re.findall(r'[\d.]+', c)[-1]) <= 1.5
         for x in KNOWN[town]['places']:
-            p = places[tuple(x['at'])]; ground = Polygon([metres(*c) for c in p['outline']]) if 'outline' in p else Point(metres(*p['xy'])); area = ground.buffer(B.NEAR); again = 0
+            p = places[tuple(x['at'])]; ground = Polygon([metres(*c) for c in p['outline']]) if 'outline' in p else Point(metres(*p['xy'])); area = ground.buffer(B.NEAR); summed = 0
             for q, line in lines:
-                if q['id'] not in rebuilt and all(bad(q.get(f'survey_sidewalk_{side}_class_m')) for side in ('left', 'right')) and not q.get('survey_steps') and q.get('road_class') not in ('pedestrian', 'steps') and not q.get('survey_pedestrian_street'): again += line.intersection(area).length
-            assert x['metres'][0] <= again + 2 and x['metres'][0] >= again * .85 - 12, (town, x['name'], again)
+                if q['id'] not in rebuilt and all(bad(q.get(f'survey_sidewalk_{side}_class_m')) for side in ('left', 'right')) and not q.get('survey_steps') and q.get('road_class') not in ('pedestrian', 'steps') and not q.get('survey_pedestrian_street'): summed += line.intersection(area).length
+            assert x['metres'][0] <= summed + 2 and x['metres'][0] >= summed * .85 - 12, (town, x['name'], summed)
 
 def test_every_school_of_the_list_is_there_and_no_town_whose_terms_forbid_it():
     towns, closed, _, _ = build_schools.load(ROOT / 'data', SITE); assert not set(closed) & set(KNOWN) and set(KNOWN) <= set(towns)

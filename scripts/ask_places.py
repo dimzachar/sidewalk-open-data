@@ -18,7 +18,7 @@ from collections import defaultdict
 from shapely import STRtree
 from shapely.geometry import LineString, Point
 from shapely.ops import nearest_points
-import again, town_files
+import accents, again, town_files
 from build_landmarks import to_ll
 from latin import latin
 from near_ramps import metres
@@ -77,15 +77,23 @@ def spelled(name):
     return [w for w, _ in own], [i for i, (w, dot) in enumerate(own) if dot and len(w) <= LONGEST_CUT and not re.search(r'\d', w)]
 
 def streets(out, names):
-    """The streets of each town, with their names in every way that they can be asked for."""
+    """The streets of each town, with their names in every way that they can be asked for. A name is that of the open dataset, whose files the Worker opens by it, also where the site shows an accent that the source left out (accents.py)."""
     with open(f'{out}/street-names.json', encoding='utf8') as f: file = json.load(f)
     found = defaultdict(list); long = defaultdict(int)
     def add(town, name, second=None):
         own, cut = spelled(second or name); found[town].append([name, latin(name), ' '.join(own), ' '.join(map(sound, own)), long[town, name], cut, *([second] if second else [])])
     for name, at in file['names'].items():
         for i, n in zip(at[::2], at[1::2]): long[file['places'][i][0], name] += n
-    for town, name in [*long]: add(town, name)
-    for town, name, second in file['also']: add(town, name, second)
+    published = {}
+    def named(town, name):
+        if not (old := [was for was, now in accents.table().get(town, {}).items() if now == name]): return [name]
+        if town not in published:
+            with open(f'{out}/data/v1/streets/{town}.json', encoding='utf8') as f: published[town] = set(json.load(f))
+        return [n for n in (name, *old) if n in published[town]]
+    for town, shown in [*long]:
+        for name in named(town, shown): long[town, name] = long[town, shown]; add(town, name)
+    for town, shown, second in file['also']:
+        for name in named(town, shown): add(town, name, second)
     return {t: {'town': sorted({sound(b) for n in names[t] for w in words(n) for b in belongs(w)}), 'streets': found[t]} for t in names if found[t]}
 
 def squares(line):

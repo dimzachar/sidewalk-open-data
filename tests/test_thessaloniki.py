@@ -28,7 +28,7 @@ def test_ids_are_unique_and_places_are_inside_the_municipality():
 
 def test_csv_and_geojson_hold_the_same_data():
     with open(ROOT / 'data/thessaloniki.csv', encoding='utf-8-sig', newline='') as f:
-        assert list(csv.DictReader(f)) == [{k: '' if v is None else str(v) for k, v in p.items()} for p in ROWS]
+        assert list(csv.DictReader(f)) == [{k: '' if v is None else str(v) for k, v in f['properties'].items()} for f in again.read(ROOT / 'data/thessaloniki.geojson', as_published=True)['features']]
 
 def test_every_width_is_from_the_base_map_and_has_enough_readings():
     """A new *_m column fails here until it gets a source of its own."""
