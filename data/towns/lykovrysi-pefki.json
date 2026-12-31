@@ -39,6 +39,10 @@
   "download": "lykovrysi-pefki"
  },
  "text": {
+  "when.lykovrysi-pefki": {
+   "en": "by November 2022",
+   "el": "έως τον Νοέμβριο του 2022"
+  },
   "area.lykovrysi-pefki": {
    "en": "Lykovrysi-Pefki",
    "el": "Λυκόβρυση-Πεύκη"

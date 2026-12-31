@@ -11,6 +11,8 @@ map        what the page does with the town: where it starts, which views it has
                   The printed report then gives each a frame of its own (site/report.js). "built" where since.<town>, in "text", is about it: letters about the others leave that sentence out
            plan_source: the document of those planned widths, by its name in "sources", when it is not the one in source
 text       its texts in both languages. Every key holds the town's name, as in area.<town> and headline.<town>
+           when.<town>, for a town with recorded widths: when they were recorded, as in "in 2025". Only "by January 2022" where the source gives no more than the date of its plan.
+           It stands on every street's card, beside the colours and under the pictures (site/text/real.json), so a year that the source does not give has no place in it
 also_called  other names that find the town in the search, once they are typed whole: "Salonica", or the island it is on, as "Crete". Every town of an island has the island's name
 about      the texts below the map, by key: "from" for where the widths come from, "read" for how to read them. "small" lists those in small print.
            Left out when the town shares the section of another, as map.about says: "crete" and "planned" are in site/index.html

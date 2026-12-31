@@ -33,7 +33,7 @@ def test_a_street_shows_its_widths_with_source_and_no_clear_passage(visit):
     card = page.locator('#card')
     assert 'Πλαστήρα' in card.locator('h3').inner_text()
     text = details(page)
-    assert 'Existing, 2021-01' in text and 'Planned, 2021-01' in text and 'Surveyed, April 2020' in text
+    assert 'recorded in a study, 2021-01' in text and 'only what a study proposed, 2021-01' in text and 'Real widths, recorded in April 2020' in text
     assert card.locator('a[href^="https://www.cna.gr/"]').count() == 2
     assert card.locator('dt:text-is("Clear passage") + dd').inner_text() == 'not measured'
     assert not page.problems

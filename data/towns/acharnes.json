@@ -26,6 +26,10 @@
   "download": "acharnes"
  },
  "text": {
+  "when.acharnes": {
+   "en": "by January 2022",
+   "el": "έως τον Ιανουάριο του 2022"
+  },
   "area.acharnes": {
    "en": "Acharnes",
    "el": "Αχαρνές"

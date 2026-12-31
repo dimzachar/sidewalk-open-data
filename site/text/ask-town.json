@@ -33,7 +33,7 @@
   "ask-town.from": {"en": "{a} m or more", "el": "{a} μ. ή περισσότερο"},
   "ask-town.between": {"en": "{a} to {b} m", "el": "{a} έως {b} μ."},
   "ask-town.source": {"en": "Source of the widths: {source}", "el": "Πηγή για τα πλάτη: {source}"},
-  "ask-town.total": {"en": "These are widths of the whole sidewalk, obstacles included. The street may have changed since the survey.", "el": "Είναι πλάτη ολόκληρου του πεζοδρομίου, μαζί με τα εμπόδια. Ο δρόμος μπορεί να έχει αλλάξει μετά την αποτύπωση."},
+  "ask-town.total": {"en": "These are widths of the whole sidewalk, obstacles included. They may have changed since they were recorded.", "el": "Είναι πλάτη ολόκληρου του πεζοδρομίου, μαζί με τα εμπόδια. Μπορεί να έχουν αλλάξει από τότε που καταγράφηκαν."},
   "ask-town.map": {"en": "The street on the map: {url}", "el": "Ο δρόμος στον χάρτη: {url}"},
   "ask-town.ask": {"en": "Please check the street on site, and tell me whether work on its sidewalks is planned, and when.", "el": "Παρακαλώ να ελέγξετε τον δρόμο επί τόπου και να με ενημερώσετε αν προβλέπονται εργασίες στα πεζοδρόμιά του, και πότε."},
   "ask-town.bye": {"en": "Thank you,\n[your name and how to reach you]", "el": "Ευχαριστώ,\n[το όνομά σας και πώς να επικοινωνήσουν μαζί σας]"},

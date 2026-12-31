@@ -147,14 +147,14 @@ def test_the_plan_is_shown_by_itself(visit):
     p = first(lambda p: p['street_name'] and p[PLAN] and p[PLAN] >= 6 and pair(p)[0]); page = only(visit, p); find(page, p['street_name'])
     assert page.inner_text('#m-plan') == 'Planned widths'; page.click('#m-plan')
     assert 'Planned 6 to under 9 m' in page.inner_text('#keys') and page.locator('#plan').is_hidden()
-    card = details(page); assert 'City plan, planned' in card and f'{p[PLAN]:.1f} m, sidewalks included' in card and 'undefined' not in card
+    card = details(page); assert 'Planned widths, only what the city plan foresees' in card and f'{p[PLAN]:.1f} m, sidewalks included' in card and 'undefined' not in card
     assert page.locator(f'#card a[href="{L.BLOCKS}"]').count() and page.locator(f'#card a[href="{L.LAYER}"]').count() and not page.problems
 
 @pytest.mark.parametrize('test, named, neither', [(lambda p: pair(p)[0] and pair(p)[1] < 1.5, False, True), (lambda p: pair(p)[0] and pair(p)[0] < 1.5 < pair(p)[1], False, False),
                                                   (lambda p: p[SIDES[0]] == 1, True, True)])
 def test_the_card_names_a_side_only_when_it_is_known(visit, test, named, neither):
     p = first(lambda p: p['street_name'] and test(p)); page = only(visit, p); find(page, p['street_name']); text = details(page)
-    assert 'date not stated' in text and all(f'{w:g} m' in text or f'{w:.1f} m' in text or f'{w:.2f} m' in text for w in both(p))
+    assert 'which has no date' in text and all(f'{w:g} m' in text or f'{w:.1f} m' in text or f'{w:.2f} m' in text for w in both(p))
     assert ('does not say which side' in text) != named and ('Neither sidewalk reaches' in text) == neither
     assert (page.locator('#card dt:text-is("One sidewalk")').count() == 1) != named and not page.problems
 

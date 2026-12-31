@@ -33,6 +33,10 @@
   "download": "mykonos"
  },
  "text": {
+  "when.mykonos": {
+   "en": "by 2020, and missing sidewalks by December 2023",
+   "el": "έως το 2020, και όπου λείπει πεζοδρόμιο έως τον Δεκέμβριο του 2023"
+  },
   "question.text.finding.plan.mykonos": {"en": "What is planned for the narrow sidewalks and for the streets that have none, in which places, by when and with what money?", "el": "Τι προβλέπεται για τα στενά πεζοδρόμια και για τους δρόμους χωρίς πεζοδρόμιο, σε ποια σημεία, έως πότε και με ποια χρήματα;"},
   "area.mykonos": {
    "en": "Mykonos",
