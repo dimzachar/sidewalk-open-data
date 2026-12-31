@@ -25,6 +25,10 @@ Drawing Α-2, "geometric characteristics of the main road network", phase A (exi
 - Beside an island only the outer sidewalk of each road is known. A strip of 1.6 to 1.8 m beside a sidewalk is left out: the legend names cycle paths.
 - 248 of the 251 sections are used. One lies on a highway and is not clear. One has no street of OpenStreetMap that it crosses, and one lies nearer to no stretch than its neighbours do.
 
+### Walking routes
+
+Every street of the town is on the map, so the measured ones join: 92% of the length is in one group. Of 224 routes between measured streets, 4% are mostly unknown, and on average 19% of a route is.
+
 ### Checks
 
 - **Length against figure**: the dimensions are drawn to scale, so a figure can be checked against its line. 485 of 641 agree within 0.3 m. Most of the others are roads whose line runs from block to block.
