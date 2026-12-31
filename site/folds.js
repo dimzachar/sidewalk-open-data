@@ -2,6 +2,7 @@
    - A fold-out that the visitor opens moves up under the map, so that its choices and not only its title are in view.
    - A tool may recolour the map, so it closes when another tool, a list of problems or the routes are opened, and it closes those lists. Two lists can be open together.
    - Closing a group closes what is in it. Otherwise its colours stay on the map with nothing that explains them.
+   - A text field that gets the focus from the keyboard or a script comes out from under the map: browsers bring only the line with the cursor into view, and not past what covers it.
    - A street opened from a list leads back to its row in the list when its card is closed. */
 const Folds = (() => {
   const aside = document.querySelector('aside'), TOOLS = '#g-town .find,#features-map .find', LISTS = '#g-problems .find', phone = matchMedia('(max-width:680px)');
@@ -24,6 +25,9 @@ const Folds = (() => {
     if (!target.closest?.('#card,#features-street')) row = target.closest?.('aside .go');
   }, true);
   document.addEventListener('keydown', ({ key, target }) => { if (key === 'Enter' && target.matches?.('input')) row = null; }, true); // a street that is searched for
+  aside.addEventListener('focusin', ({ target: e }) => {
+    if (e.matches('textarea:not(:active)') && phone.matches && e.getBoundingClientRect().top < parseFloat(getComputedStyle(e).scrollMarginTop)) e.scrollIntoView({ block: 'start' }); // :active is a press on it, where it must stay
+  });
   // "toggle" does not bubble, so it is caught on its way down
   aside.addEventListener('toggle', ({ target: e }) => {
     if (!e.open) { if (e.matches('.group')) for (const f of e.querySelectorAll('.find[open]')) f.open = false; return; }
