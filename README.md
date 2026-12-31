@@ -299,6 +299,7 @@ New versions go online many times a day, and pages that are open then fetch the 
 - A street of a town's file that lies in the next municipality stays in that file, with its id and its links. Its card names the other municipality, and so do its letter, poster and messages; the letter takes that municipality's address, if we have one. `data/streets_next_town.json`, written by `scripts/fetch_next_towns.py`, says which these are: the whole stretch is more than 30 m outside. They stay on the map with their widths and in the dataset, but the town's figures, grade, lists and report leave them out (`town_files.inside()` and `next_town` on the page). A stretch that runs for at least half its length within 10 m of the boundary, or over it, stays with its town, and its card says that it may belong to both.
 - Where the source rates the condition of the sidewalks (Irakleio in Attica, Orestiada), the letter names the three streets in the worst condition, of those that it already lists. Dafni-Ymittos has such ratings too, but its terms keep it out of these pages.
 - The ways in are `/schools`, which has the choice of a town and a school on top (`site/place-pick.js`), and the note on the card after a school was looked up on the map.
+- A list of more than 12 names is a box to type in (`site/place-field.js`), which takes the short forms of the search, such as "5ο ΔΣ". The same holds for health services and stops.
 
 ## Health services
 

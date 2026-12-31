@@ -60,14 +60,16 @@ const Find = (() => {
     const kindly = s => plain(s).split(/\s+/).flatMap(t => SAME.get(t.replace(/[^\p{L}]/gu, ''))?.split(' ') || words(t).flatMap(w => SAME.get(w)?.split(' ') || w));
     /** The same for a name. A lyceum is a general one unless it says that it is a vocational one, and so is a hospital. */
     const called = n => { const own = kindly(n); return !own.includes('γενικο') && !own.includes('επαγγελματικο') && (own.includes('λυκειο') || own.includes('νοσοκομειο')) ? [...own, 'γενικο'] : own; };
+    /** Those words of each name, as they are written and as they sound, and the number that a word starts with. */
+    const spelled = names => names.map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]]));
     const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km, also }, towns, by, around]) => {
       places = all; sizes = km; if (towns) absent = towns.names, reasons = towns;
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far, letter], n) => ({ letter, next: by.towns?.[by.next[n]], place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
-        names: name.split(', ').map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) })); // several names on the same grounds are one place
+        names: spelled(name.split(', ')) })); // several names on the same grounds are one place
       // the hospitals that no mapped street is near are found too, and the list says where they lie. beside: other towns that may be typed with their name
       if (by) for (const [name, i, lon, lat, id, far, others, beside] of by.outside || []) spots.push({ outside: true, place: name, kind: 'health', town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
-        beside: beside.map(n => by.places[n][0]), names: [name, ...others].map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]])) });
+        beside: beside.map(n => by.places[n][0]), names: spelled([name, ...others]) });
       // a street with a second name is in the list once more, under that name and only in the town that uses it
       const second = also.map(([town, name, other]) => [name, names[name].flatMap((v, i, at) => (all[at[i - i % 2]][0] === town ? [v] : [])), other]);
       index = [...Object.entries(names), ...second].map(([name, at, other]) => {
@@ -148,28 +150,35 @@ const Find = (() => {
       }
       return { number, streets: all.slice(0, SHOWN), more: Math.max(0, all.length - SHOWN) };
     }
-    /** The schools and health services with every typed word in one of their names, or in the name of their town. A number must be the same: 7 is not 74.
-        kind says that a word such as "school" was typed, so that a place is meant and not a street. */
-    function near(typed, here, titles) {
+    /** Of the places in list, those with every typed word in one of their names (as called() writes them), or in the name of their town. A number must be the same: 7 is not 74.
+        ways are the typed words, and kind says that one such as "school" is among them. numbers: a number alone is enough, as in the list of one town's schools (among). */
+    function fitting(typed, list, titles, numbers) {
       const q = kindly(typed).filter(w => !['of', 'the'].includes(w)), towns = {}, out = [];
       const ways = q.map(w => ({ w, digits: w.match(DIGITS)?.[0], sounds: [...new Set([w, w.replace(/x/g, 'h'), ...(Object.hasOwn(EITHER, w) ? EITHER[w] : [])].map(hear))], ends: new Set(q.length < 2 || w.length < WHOLE ? [] : belongs(w).map(hear)) })), kind = q.some(w => KIND_WORDS.some(k => hear(k) === hear(w)));
-      if (!ways.some(o => !o.digits)) return { places: [], more: 0, kind };
+      if (!numbers && !ways.some(o => !o.digits)) return { out, ways, kind };
       const has = ({ w, digits, sounds, ends }, [p, s, number]) => (digits ? number === digits : p.startsWith(w) || ends.has(s) || sounds.some(x => s.startsWith(x)));
       const loose = Object.fromEntries(Object.entries(LOOSE).map(([kind, all]) => [kind, new Set(ways.filter(({ w }) => w.length > 1 && all.some(k => hear(k).startsWith(hear(w)))))])); // also the "σχ." of "5ο δημ. σχ."
       const names = a => (towns[a] ||= titles(a).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => [w, hear(w), w.match(DIGITS)?.[0]]));
       // The words of the towns that may be typed with the name of a place. Few places have a word that was typed, so only those are asked for it: this runs with every letter, for every school
       const town = o => [o.town, ...(o.beside || [])].flatMap(names).concat((o.next || []).flatMap(t => words(plain(t))).map(w => [w, hear(w)]));
-      for (const o of spots) {
+      for (const o of list) {
         const fits = o.names.some(name => {
           const own = ways.filter(t => name.some(n => has(t, n)));
-          return own.some(t => !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (loose[o.kind].has(t) || town(o).some(n => has(t, n)))));
+          return own.some(t => numbers || !t.digits) && ways.every(t => own.includes(t) || (!t.digits && (loose[o.kind]?.has(t) || town(o).some(n => has(t, n)))));
         });
         if (fits) out.push(o);
       }
+      return { out, ways, kind };
+    }
+    /** The schools and health services that fit, the likeliest first. kind says that a place is meant and not a street. */
+    function near(typed, here, titles) {
+      const { out, ways, kind } = fitting(typed, spots, titles);
       const named = new Map(out.map(o => [o, ways.every(t => o.names.flat().some(([p, s]) => p === t.w || t.sounds.includes(s)))]));
       out.sort((a, b) => (b.town === here) - (a.town === here) || named.get(b) - named.get(a) || !!a.outside - !!b.outside || b.size - a.size || BY_NUMBER.compare(a.place, b.place));
       return { places: out.slice(0, PLACES), more: Math.max(0, out.length - PLACES), kind };
     }
+    /** The same for a list that a page has already, in the order of the list: the schools of one town, each {names, kind, next}. It needs no load(). */
+    const among = (typed, list, titles) => fitting(typed, list, titles, true).out;
     /** The neighbourhoods, squares and villages with every typed word in their name, or in the name of their town. whole ones have no word more than was typed. "Acropolis" is also Ακρόπολη. */
     function around(typed, here, titles) {
       const q = words(plain(typed)).filter(w => !EXTRA.has(w)).map(w => [w, hear(w), hear(w.replace(/x/g, 'h')), ...(w === SQUARE ? [hear('πλατεια')] : w.endsWith('polis') ? [hear(w.slice(0, -1))] : [])]), towns = {}, out = [];
@@ -198,7 +207,7 @@ const Find = (() => {
     }
     /** What guess.js looks through when nothing was found: the typed words without a house number, and the same with x for χ, and every name there is. split() gives the words of a name, each as [as it is written, as it sounds]. */
     const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: Object.keys(absent).map(off) });
-    return { load, search, near, around, missing, stock, hear, size: town => sizes[town], ready: () => !!index };
+    return { load, search, near, among, spelled, around, missing, stock, hear, size: town => sizes[town], ready: () => !!index };
   }
 
   /** A distance in words, such as "770 m" or "2.6 km". */

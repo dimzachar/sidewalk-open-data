@@ -108,5 +108,8 @@
  "school.place": {"en": "the school", "el": "το σχολείο"},
  "school.next_letter": {"en": "This letter is only about the streets on your side of the boundary: {town}.", "el": "Το γράμμα αφορά μόνο τους δρόμους στη δική σας πλευρά των ορίων: {town}."},
  "school.forward": {"en": "If another authority is responsible, please pass this on.", "el": "Αν αρμόδια είναι άλλη υπηρεσία, παρακαλούμε διαβιβάστε το."},
- "school.spots_at": {"en": "{a} m away", "el": "σε απόσταση {a} μ."}
+ "school.spots_at": {"en": "{a} m away", "el": "σε απόσταση {a} μ."},
+ "school.type": {"en": "Type its name, or choose", "el": "Γράψτε το όνομα ή επιλέξτε"},
+ "school.none": {"en": "No school here has this name. Empty the field to see them all.", "el": "Κανένα σχολείο εδώ δεν έχει αυτό το όνομα. Αδειάστε το πεδίο για να τα δείτε όλα."},
+ "school.loading": {"en": "Loading…", "el": "Φόρτωση…"}
 }

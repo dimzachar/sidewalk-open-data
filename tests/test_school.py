@@ -81,7 +81,7 @@ def test_a_parent_chooses_the_school_and_sends_the_picture(visit):
 
 @pytest.mark.parametrize('whole, one', [('schools', 'school'), ('health', 'hospital'), ('stops', 'stop')])
 def test_who_comes_from_the_greek_list_stays_in_greek(visit, whole, one):
-    page = visit(390, 844, town='', locale='en-GB'); page.goto(f'{page.site}el/{whole}'); page.select_option('#town-el', 'chania'); page.wait_for_function("!document.querySelector('#place-el').disabled"); page.select_option('#place-el', index=1); page.wait_for_url(f'**/{one}*/**'); page.locator('main:visible .found p').first.wait_for()
+    page = visit(390, 844, town='', locale='en-GB'); page.goto(f'{page.site}el/{whole}'); page.select_option('#town-el', 'rafina'); page.wait_for_function("!document.querySelector('#place-el').disabled"); page.select_option('#place-el', index=1); page.wait_for_url(f'**/{one}*/**'); page.locator('main:visible .found p').first.wait_for()
     assert page.locator('main:visible').get_attribute('lang') == 'el'
     page.click('#lang'); page.reload(); assert page.locator('main:visible').get_attribute('lang') == 'en'      # what the visitor chose wins
     assert not page.problems
@@ -153,6 +153,6 @@ def test_only_schools_with_something_to_send_are_linked_from_the_map():
     assert len(linked) > 300 and linked <= {(town, *s['at']) for town, t in KNOWN.items() for s in t['places'] if s['streets']}
 
 def test_every_text_of_the_page_is_used():
-    code = ''.join((ROOT / f'site/{n}.js').read_text(encoding='utf8') for n in ('school', 'place-names')) + (ROOT / 'scripts/build_school.py').read_text(encoding='utf8')
+    code = ''.join((ROOT / f'site/{n}.js').read_text(encoding='utf8') for n in ('school', 'place-names', 'place-field', 'pick')) + (ROOT / 'scripts/build_school.py').read_text(encoding='utf8')
     for k in TEXT:
         if k.startswith('school.'): assert any(f'{q}{v}{q}' in code for q in '\'"' for v in (k, k[7:], k.split('.')[-1])) or k.split('.')[-1] in B.STATES, k
