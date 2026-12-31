@@ -86,6 +86,7 @@ def test_what_a_source_marks_counts_alike_in_every_town(visit):
 def test_it_says_what_counts_as_in_the_way_and_what_does_not(visit, town, marked):
     page = visit(); box = opened(page, town); said = box.text_content()
     assert ('what this town’s source marked' in said) == ('same in every town' in said) == marked and ('Poles, trees, parked vehicles and missing ramps are not counted' in said) != marked
+    assert ('There can be more.' in said) == marked and 'missing ramps' in said      # nobody may have looked where nothing is marked
     assert ('counted the trees' in said) == (town == 'dafni-ymittos') and 'does not mean that you can pass' in said and not page.problems
 
 @pytest.mark.parametrize('c, need, says', [('1.0-2.0', .9, 'fits'), ('1.0-2.0', 1.5, 'unknown'), ('1.0-2.0', 2, 'narrow'), ('>2.0', 2, 'fits'), ('<1.0', .9, 'unknown'), ('≤0.8', .9, 'narrow'), ('<1.5', 1.5, 'narrow'), ('≥1.5', 1.5, 'fits'), ('≥1.5', 2, 'unknown')])

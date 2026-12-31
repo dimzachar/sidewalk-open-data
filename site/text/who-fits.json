@@ -15,7 +15,7 @@
     "en": "Wide enough does not mean that you can pass. Poles, trees, parked vehicles and missing ramps are not counted.",
     "el": "Αρκετά φαρδύ δεν σημαίνει ότι μπορείτε να περάσετε. Στύλοι, δέντρα, σταθμευμένα οχήματα και ράμπες που λείπουν δεν υπολογίζονται."
   },
-  "who-fits.counted": {"en": "Wide enough does not mean that you can pass. “In the way” is only what this town’s source marked, and it may leave too little room. Parked vehicles are not counted.", "el": "Αρκετά φαρδύ δεν σημαίνει ότι μπορείτε να περάσετε. Μετρούν μόνο εμπόδια που σημείωσε η πηγή, και μπορεί να αφήνουν λίγο χώρο. Σταθμευμένα οχήματα δεν υπολογίζονται."},
+  "who-fits.counted": {"en": "Wide enough does not mean that you can pass. “In the way” is only what this town’s source marked, and it may leave too little room. There can be more. Parked vehicles and missing ramps are not counted.", "el": "Αρκετά φαρδύ δεν σημαίνει ότι μπορείτε να περάσετε. Τα εμπόδια είναι όσα σημείωσε η πηγή, και μπορεί να αφήνουν λίγο χώρο. Μπορεί να υπάρχουν και άλλα. Σταθμευμένα οχήματα και ράμπες που λείπουν δεν υπολογίζονται."},
   "who-fits.how": {"en": "Where the widths come from", "el": "Από πού είναι τα πλάτη"},
   "who-fits.method": {
     "en": "0.9 m is the minimum for an unobstructed path in the <a href=\"https://static.un.org/esa/socdev/enable/designm/AD1-04.htm\">United Nations design manual</a>. 1.5 m, for a wheelchair or a pram and another person to pass each other, and 2.0 m, for people to walk alongside each other, are from <a href=\"https://assets.vlaanderen.be/image/upload/v1689241446/CEUD-1-External-Environment_iok6zf.pdf\">Ireland’s National Disability Authority</a>. All three are about clear space, and this map only has the total width of the sidewalk.",
