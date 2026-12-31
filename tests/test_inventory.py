@@ -8,7 +8,7 @@ FILES = sorted((Path(__file__).parent.parent / 'data' / 'inventory').glob('*.jso
 TOWNS = [(f.stem, t) for f in FILES for t in json.loads(f.read_text(encoding='utf8'))]
 FIELDS = {'municipality', 'municipality_el', 'regional_unit', 'population_2021', 'status', 'sources', 'looked_at', 'needs_host', 'checked_on'}
 SOURCE_FIELDS = {'title', 'url', 'page', 'kind', 'covers', 'form', 'date', 'terms', 'checked', 'note'}
-STATUSES = {'ready', 'official data found, reuse not allowed', 'picture', 'planned only', 'summary only', 'to open', 'unreachable', 'nothing found'}
+STATUSES = {'ready', 'official data found, reuse not allowed', 'picture', 'planned only', 'summary only', 'to open', 'to be decided', 'unreachable', 'nothing found'}
 
 
 def test_each_municipality_is_listed_once():
@@ -32,3 +32,12 @@ def test_an_entry_says_what_was_checked(town):
         assert opened & {'vector', 'data'}, 'ready needs a file that was opened and holds widths as lines or figures'
     if town['status'] == 'picture':
         assert 'picture' in opened
+
+
+def test_nothing_found_is_said_only_after_two_searches():
+    """The first may be the opening of the plans themselves. The second says so."""
+    for file, town in TOWNS:
+        if town['status'] != 'nothing found': continue
+        again = [x for x in town['looked_at'] if x.lower().startswith(('second search', "search by the municipality's name"))]
+        assert again and len(town['looked_at']) > len(again), town['municipality']
+        if file == 'other-municipalities': assert any(x.startswith('first search') for x in town['looked_at']), town['municipality']

@@ -1,10 +1,10 @@
 """Write the page that says which towns are on the map and why the others are not, <out_dir>/coverage.html,
 and the names of those that are not, with the reason in one sentence, <out_dir>/missing-towns.json, so that the search box
 can say so at once (site/find.js). /coverage#<id of a missing municipality> opens the page at that one.
-It has the other municipalities of Greece and their main towns too (data/municipalities.json, see fetch_municipalities.py), so that a town nobody looked for is not taken for a street of that name.
+It has the main towns of all municipalities too (data/municipalities.json, see fetch_municipalities.py), so that a town that is missing is not taken for a street of that name.
 scripts/build_site.py runs it after the open dataset, so the page is right again with every build.
 
-The unit is the municipality. Those that were checked are in data/inventory/. A town on the map belongs to
+The unit is the municipality. All of Greece's are in data/inventory/, but Athens and Heraklion. The page and the search box both read them there, so a new find is written there once. A town on the map belongs to
 - the municipality that its file names in "municipality" (Stavroupoli is in Pavlos Melas), or
 - the one with the same name, or the only one whose name holds all its words (nikaia-rentis: Nikaia-Agios Ioannis Rentis).
 A town that belongs to none, such as Athens, stands for a municipality of its own.
@@ -21,9 +21,10 @@ from page_folds import fold, folds
 from figures import put
 from latin import latin
 
+EXACT = 'other-municipalities.json'      # in data/inventory/. The search takes these only by their whole name, because several are named after a person, as many streets are: Εμμανουήλ Παππάς, Νικόλαος Σκουφάς
 HAVE = ('sidewalk', 'road', 'street', 'planned')      # a municipality stands under the first that it has
-REASONS = {'found': ('ready', 'planned only', 'to open'), 'picture': ('picture',), 'terms': ('official data found, reuse not allowed',),
-           'totals': ('summary only',), 'closed': ('unreachable',), 'nothing': ('nothing found',)}
+REASONS = {'found': ('ready', 'to be decided'), 'plan': ('planned only',), 'picture': ('picture',), 'terms': ('official data found, reuse not allowed',),
+           'totals': ('summary only',), 'closed': ('unreachable', 'to open'), 'nothing': ('nothing found',)}
 
 def plain(name):
     """Small letters without accents, for sorting."""
@@ -75,16 +76,14 @@ def load(data, out):
     for n, t in town_files.files(data).items():
         found = has(again.read(f'{base}/towns/{n}.json')['stretches'])
         towns[n] = {'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'], 'has': found, 'municipality': t.get('municipality')}
-    inventory = []
-    for n in sorted(os.listdir(f'{data}/inventory')):
-        with open(f'{data}/inventory/{n}', encoding='utf8') as f: inventory += json.load(f)
-    return join(inventory, towns), towns, index['built_on']
+    files = {n: again.read(f'{data}/inventory/{n}') for n in sorted(os.listdir(f'{data}/inventory'))}; exact = {m['municipality'] for m in files[EXACT]}
+    return [{**m, 'exact': m['name']['en'] in exact} for m in join(sum(files.values(), []), towns)], towns, index['built_on']
 
 def build(data, page, out):
     places, towns, day = load(data, out)
-    texts = town_files.texts(data, page)
+    texts = town_files.texts(data, page); official = {m['inventory']: m['el'] for m in again.read(f'{data}/municipalities.json')['municipalities'].values() if 'inventory' in m}
     with open(f'{out}/missing-towns.json', 'w', encoding='utf8') as f: json.dump({**missing(texts, places), 'more': more(data, texts, places)}, f, ensure_ascii=False, separators=(',', ':'))
-    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, places, towns, l, day)}</main>\n' for l in ('en', 'el'))
+    main = ''.join(f'<main lang="{l}"{"" if l == "en" else " hidden"}>{content(texts, places, towns, official, l, day)}</main>\n' for l in ('en', 'el'))
     with open(f'{page}/coverage.html', encoding='utf8') as f: template = page_folds.into(f.read())
     fill = {'TITLE': texts['coverage.title']['en'], 'DESCRIPTION': texts['coverage.lead']['en'], 'SITE': SITE, 'CONTENT': main,
             'OTHER_EN': texts['language.other']['en'], 'OTHER_EL': texts['language.other']['el']}
@@ -92,16 +91,16 @@ def build(data, page, out):
         f.write(re.sub(r'__([A-Z]+(?:_E[NL])?)__', lambda x: fill[x[1]] if x[1] == 'CONTENT' else html.escape(fill[x[1]]), template))
 
 def missing(texts, places):
-    """What the search box needs: the names and the reason of each missing municipality, by id, and each reason in one sentence."""
+    """What the search box needs: the reason of each missing municipality, by id, each reason in one sentence, and the names of those that count when typed in part. more() has the others."""
     gone = {town_files.municipality_id(m['name']['en']): m for m in places if m['reason']}
-    return {'names': {n: [m['name']['en'], m['name']['el']] for n, m in gone.items()}, 'reason': {n: m['reason'] for n, m in gone.items()},
+    return {'names': {n: [m['name']['en'], m['name']['el']] for n, m in gone.items() if not m['exact']}, 'reason': {n: m['reason'] for n, m in gone.items()},
             'why': {r: [texts[f'coverage.{r}.short'][l] for l in ('en', 'el')] for r in REASONS}}
 
 def more(data, texts, places):
-    """The places that the search box says are not on the map, beside the municipalities of missing(): the main towns and islands of all, and the municipalities that nobody checked.
+    """The places that the search box says are not on the map, beside the municipalities of missing(): the main towns and islands of all, and the municipalities of EXACT.
     of      {id: [[name of the municipality in English, in Greek], [why, in English, in Greek], one of its towns that is on the map, or left out]}
     places  [English name, Greek name, id, 1 when its municipality has the same name and need not be said]
-    called  {what a municipality is called in Greek, as Δήμος Πατρέων: its towns that are on the map, or its id when it was checked and is not}. The others are in places"""
+    called  {what a municipality is called in Greek, as Δήμος Πατρέων: its towns that are on the map, or its id when it is in missing()}. The others are in places"""
     with open(f'{data}/municipalities.json', encoding='utf8') as f: greece = json.load(f)
     towns, files = town_files.towns(data), town_files.files(data); by_name = {m['name']['en']: m for m in places}; own = {t: {plain(n) for n in (*texts[f'area.{t}'].values(), *files[t].get('also_called', ()))} for t in towns}; lines = {}
     for file in dict.fromkeys(t.get('file') for t in towns.values()):
@@ -111,24 +110,24 @@ def more(data, texts, places):
     for n, m in greece['municipalities'].items():
         listed = by_name.get(m.get('inventory')); mapped = listed['towns'] if listed else [n] if n in towns else []
         name = {l: ' / '.join(texts[f'area.{t}'][l] for t in mapped) for l in ('en', 'el')}
-        of[n] = [[m['en'], m['el']], text('coverage.part.short', towns=name) if mapped else text(f'coverage.{listed["reason"] if listed else "unchecked"}.short'), *mapped[:1]]
-        if listed or mapped: called[m['el']] = mapped or n
+        of[n] = [[m['en'], m['el']], text('coverage.part.short', towns=name) if mapped else text(f'coverage.{listed["reason"]}.short'), *mapped[:1]]
+        if mapped or not listed['exact']: called[m['el']] = mapped or n
         else: found.append([m['en'].removeprefix('Municipality of '), m['el'], n, 1])
     for el, en, n, _, *at in greece['places']:
         mapped = of[n][2:]; m = greece['municipalities'][n]; listed = by_name.get(m.get('inventory'))
         if mapped:
             all_of = listed['towns'] if listed else mapped; spot = box(at[0], lat(at[1]), at[2], lat(at[3])) if len(at) == 4 else Point(at[0], lat(at[1])).buffer(NEAR / METRES)
             if any({plain(el), plain(en)} & own[t] or plain(el) in re.split('[- ]+', plain(texts[f'area.{t}']['el'])) and '-' in texts[f'area.{t}']['el'] or len(trees[t].query(spot, 'intersects')) for t in all_of): continue
-        elif listed and el == listed['name']['el']: continue      # missing() has it
+        elif not listed['exact'] and el == listed['name']['el']: continue      # missing() has it
         found.append([en or latin(el), el, n, *([1] if words(en or latin(el)) == words(m['en'].removeprefix('Municipality of ')) else [])])
     used = {x[2] for x in found}
     found.sort(key=lambda x: x[1] == greece['municipalities'][x[2]]['el'])      # a town goes before its municipality, whose name would be shown in its place: Σκιάθος, and not Δήμος Σκιάθου
     return {'of': {n: v for n, v in of.items() if n in used}, 'places': found, 'called': called}
 
-def content(texts, places, towns, lang, day):
+def content(texts, places, towns, official, lang, day):
     esc = html.escape
     def T(key, **v): return put(texts[f'coverage.{key}'][lang], lang, v)
-    def find(m): return esc(' '.join([*m['name'].values(), m['also'], *(v for n in m['towns'] for v in towns[n]['name'].values())]))      # a visitor may type any of its names
+    def find(m): return esc(' '.join([*m['name'].values(), official.get(m['name']['en'], ''), *(v for n in m['towns'] for v in towns[n]['name'].values())])) + (f'" data-unit="{esc(m["also"])}' if m['also'] else '')      # a visitor may type any of its names, or its regional unit
     link = lambda n: f'<a href="./#{n}">{esc(towns[n]["name"][lang])}</a>'
     today = '/'.join(reversed(day.split('-'))) if lang == 'el' else day
     here = sum(not m['reason'] for m in places)

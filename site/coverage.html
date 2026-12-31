@@ -21,12 +21,12 @@ __CONTENT__<script>
 const b=document.getElementById('lang'),show=l=>{for(const m of document.querySelectorAll('main')){m.hidden=m.lang!==l;if(!m.hidden)document.title=m.querySelector('h1').textContent}document.documentElement.lang=l;b.textContent=b.dataset[l];b.lang=l=='el'?'en':'el';b.onclick=()=>{const n=l=='el'?'en':'el';try{localStorage.setItem('lang',n)}catch{}show(n)}};
 let l=(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l=='el'||l=='en')||'en';try{const s=localStorage.getItem('lang');if(s=='el'||s=='en')l=s}catch{}
 b.hidden=false;show(l);
-// the letters of a name without accents, so that "ιωαννινα" finds Ιωάννινα. Every word that is typed has to start a word of the name
+// the letters of a name without accents, so that "ιωαννινα" finds Ιωάννινα. Every word that is typed has to start a word of the name. The regional unit counts when no name fits, so that Kavala is the town and not all of its unit
 const words=v=>v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ').split(/[^\p{L}]+/u).filter(Boolean);
-for(const m of document.querySelectorAll('main')){const box=m.querySelector('input'),none=m.querySelector('.none'),rows=[...m.querySelectorAll('[data-find]')].map(e=>[e,words(e.dataset.find)]);
-box.oninput=()=>{const q=words(box.value);for(const[e,w]of rows)e.hidden=!q.every(x=>w.some(y=>y.startsWith(x)));
+for(const m of document.querySelectorAll('main')){const box=m.querySelector('input'),none=m.querySelector('.none'),rows=[...m.querySelectorAll('[data-find]')].map(e=>[e,words(e.dataset.find),words(e.dataset.unit||'')]);
+box.oninput=()=>{const q=words(box.value);const fits=w=>q.every(x=>w.some(y=>y.startsWith(x))),named=rows.some(([,w])=>fits(w));for(const[e,w,unit]of rows)e.hidden=!fits(named?w:unit);
 for(const s of[...m.querySelectorAll('section'),...m.querySelectorAll('.part')])s.hidden=!s.querySelector('[data-find]:not([hidden])');
 for(const n of m.querySelectorAll('.n'))n.hidden=q.length>0;for(const d of m.querySelectorAll('section>details'))d.open=q.length>0;none.textContent=q.length&&rows.every(([e])=>e.hidden)?none.dataset.none:''};if(box.value)box.oninput()}
-// #Δήμος Αίγινας, one that nobody checked, is written in the box, and the page says so. #kavala, from the search on the map, shows that municipality and its reason. The rest is back when the box is emptied
+// #kavala, from the search on the map, shows that municipality and its reason. #Δήμος Αίγινας, as older links have it, is typed into the box. The rest is back when the box is emptied
 const at=()=>{const id=decodeURIComponent(location.hash.slice(1));if(id)for(const m of document.querySelectorAll('main')){const e=[...m.querySelectorAll('[data-id]')].find(e=>e.dataset.id===id),box=m.querySelector('input');if(e||/\P{ASCII}/u.test(id)){box.value=e?e.textContent:id;box.oninput()}}};addEventListener('hashchange',at);at();
 </script></body></html>

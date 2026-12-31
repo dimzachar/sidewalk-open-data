@@ -52,11 +52,25 @@ def test_a_tag_or_an_estimate_is_not_a_width_the_map_has():
 
 def test_the_search_says_the_same_reason_as_the_page():
     file = json.loads((ROOT / '_site/missing-towns.json').read_text(encoding='utf8')); gone = {town_files.municipality_id(m['name']['en']): m for m in PLACES if m['reason']}
-    assert file['reason'] == {n: m['reason'] for n, m in gone.items()} and set(file['names']) == set(gone)
+    assert file['reason'] == {n: m['reason'] for n, m in gone.items()} and set(file['names']) == {n for n, m in gone.items() if not m['exact']}
     for main in MAIN.values():
         on_page = {n: group for group, rows in re.findall(r'<section data-group="(\w+)">(.*?)</section>', main, re.S) for n in re.findall(r'data-id="([^"]+)"', rows)}
         assert on_page == file['reason']
+    of = file['more']['of']; exact = {n for n, m in gone.items() if m['exact']}; assert exact and exact <= set(of)
+    for n in set(of) & set(gone): assert of[n][1:] == [file['why'][gone[n]['reason']]], n      # the municipalities that count by their whole name, and the towns of all
     assert all(len(set(file['why'][r])) == 2 and all(file['why'][r]) for r in file['reason'].values())
+
+def test_every_municipality_of_greece_is_on_the_page_with_the_state_of_its_row():
+    """Row by row from data/inventory/, in both languages: the heading it stands under and its text."""
+    TEXTS = json.loads((ROOT / 'site/text/coverage.json').read_text(encoding='utf8')); assert len(PLACES) == 332
+    group = {'ready': 'found', 'to be decided': 'found', 'planned only': 'plan', 'to open': 'closed', 'unreachable': 'closed', 'picture': 'picture', 'summary only': 'totals', 'nothing found': 'nothing', 'official data found, reuse not allowed': 'terms'}
+    here = {m['name']['en'] for m in PLACES if m['towns']}
+    for lang, main in MAIN.items():
+        for m in INVENTORY:
+            if m['municipality'] in here: continue
+            name = m['municipality'] if lang == 'en' else m['municipality_el']; want = group[m['status']]
+            section = re.search(rf'<section data-group="{want}">.*?</section>', main, re.S)[0]
+            assert f'>{html.escape(name)}</li>' in section and html.escape(TEXTS[f'coverage.{want}.text'][lang]) in section, name
 
 def test_every_status_has_one_plain_reason_and_working_notes_stay_off_the_page():
     assert sorted(s for r in C.REASONS.values() for s in r) == sorted(STATUSES)
