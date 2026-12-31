@@ -40,11 +40,16 @@ def line(town, lang):
 def test_only_towns_with_a_list_a_promise_a_finding_no_widths_or_a_known_plan_have_a_question():      # and Piraeus, below
     assert [t for t in sorted(TOWNS) if read(f'{t}-question.json')] == sorted({*LISTS, *PROMISED, *FOUND, *UNMEASURED, *ONLY, *SURVEYED, 'piraeus'})
 
+DONE = re.compile(r'^\d\. (?:Έργα σε πεζοδρόμια που ολοκληρώθηκαν|Finished works on sidewalks): ')
+def without_works(ask):
+    """The questions without the one about finished works, which tests/test_works_done.py checks, numbered again."""
+    first, *rest = ask.split('\n'); rest = [x for x in rest if not DONE.match(x)]; return '\n'.join([first, *(re.sub(r'^\d+', str(n), x) for n, x in enumerate(rest, 1))])
+
 @pytest.mark.parametrize('town', sorted({*PLANS} - {*UNMEASURED, *ONLY}))
 def test_the_question_has_one_line_about_the_accessibility_plan_in_place_of_the_unknown_streets(town):
     """The last one, or the one before where a plan's works are asked about too (Irakleio, tests/test_plan_works.py)."""
     for lang, parts in read(f'{town}-question.json').items():
-        ask, sources = parts[-3], parts[-2]; more = (ROOT / f'data/works/{town}.json').exists(); assert ask.split('\n')[-1 - more] == f"{ask.count(chr(10)) - more}. {line(town, lang)}" and '\n\n'.join(parts).count(PLANS[town][lang]) == 1
+        ask, sources = without_works(parts[-3]), parts[-2]; more = (ROOT / f'data/works/{town}.json').exists(); assert ask.split('\n')[-1 - more] == f"{ask.count(chr(10)) - more}. {line(town, lang)}" and '\n\n'.join(parts).count(PLANS[town][lang]) == 1
         assert PLANS[town]['url'] in sources and sources.count(PLANS[town]['url']) == 1 and all(TEXT[f'question.text.{k}'][lang] not in ask for k in ('unread', 'left_rest')) and len(ask.split('\n')) <= 6
 
 FIGURE = {'thessaloniki': 'headline', 'kalamaria': 'headline', 'stavroupoli': 'headline', 'chalandri': 'none'}      # the figure of the whole town that opens the question
@@ -74,7 +79,7 @@ def left_on_parts(town, lang):
 @pytest.mark.parametrize('town', ONLY)
 def test_a_town_without_a_list_is_asked_about_its_plan_and_the_figure_of_the_whole_town_opens_the_question_where_it_is_fair(town):
     for lang, parts in read(f'{town}-question.json').items():
-        T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; plan = PLANS[town]; first = opening(town, lang); assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and known.split('\n') == [*first, *left_on_parts(town, lang), T('measure.law'), plan[lang]]
+        T = lambda key: TEXT[f'question.text.{key}'][lang]; subject, known, ask, sources, sign = parts; ask = without_works(ask); plan = PLANS[town]; first = opening(town, lang); assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and known.split('\n') == [*first, *left_on_parts(town, lang), T('measure.law'), plan[lang]]
         assert ask.split('\n') == [T('ask'), *(f'{n}. {T(k)}' for n, k in enumerate((asked(plan, False), *(['parts_clear'] if town == 'chalandri' else []), 'measure.next', *(['unread'] if first else [])), 1))] and plan['url'] in sources and ('/' + town in sources) == bool(first)
         assert town != 'chalandri' or '%' not in known      # streets with one good and one bad side are left out there, so its share is not the town's
 
@@ -113,7 +118,7 @@ def test_what_only_a_news_site_says_of_a_plan_is_marked_as_a_report(): assert {t
 def test_a_question_about_the_finding_has_the_words_page_and_date_of_the_plan_and_nothing_of_the_map(town):
     own, about = FINDINGS[town], json.loads((ROOT / f'data/towns/{town}.json').read_text(encoding='utf8'))['finding_about']; year, month = about['published'].split('-')
     for lang, parts in read(f'{town}-question.json').items():
-        subject, found, ask, source, sign = parts; T = lambda key: TEXT[f'question.text.{key}'][lang]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and source.split('\n')[0].endswith(own['url'])
+        subject, found, ask, source, sign = parts; ask = without_works(ask); T = lambda key: TEXT[f'question.text.{key}'][lang]; assert TEXT[f'area.{town}'][lang] in subject and sign == T('sign') and source.split('\n')[0].endswith(own['url'])
         if built := TEXT.get(f'question.text.built.{town}'): assert found.endswith(f'\n{built[lang]}') and T(f'built_source.{town}') in source; found = found.removesuffix(f'\n{built[lang]}')      # what was built since the plan, with its sources
         first, *dated = found.split('\n'); hall = own.get('town_hall', {}).get(lang); dated = dated[:-1] if hall and dated[-1] == hall else dated; blocked = TOWNS[town].get('state') in ('obstacles', 'quality'); dated = dated[1:] if blocked else dated      # the line on obstacles: tests/test_plan_obstacles.py and test_plan_quality.py
         assert first == own[lang] and year in found and (len(dated) == 1 and dated[0].endswith(f' {year}.') if about['published_from'] == 'file' else not dated)
