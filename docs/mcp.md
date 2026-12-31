@@ -37,10 +37,22 @@ claude mcp add --transport http sidewalks https://sidewalk-map.q2wz0v.workers.de
 | `narrowest_streets` | The narrowest streets of one town, by sidewalk, road or whole street, in the town's own width classes |
 | `worst_streets` | The ten worst streets of one town to walk, as on `/worst/<town>`, with links to the map and to a ready letter |
 | `bad_streets_near_place` | The streets within 150 m of one school, health service or bus stop without a good side, as on its own page, with the link to the ready letter |
-| `find_places` | Schools, health services and bus stops, for Agios Nikolaos and Elounda only |
+| `find_places` | Museums, stations, harbours, town halls, sights, squares, neighbourhoods, schools, health services and more by name, in every town, with their coordinates for `streets_in_area` and the distance to the nearest mapped street. With `town` or `kind` and no name, a list. Bus stops only of Agios Nikolaos and Elounda |
 | `street_model` | Street lines in metres with road, left and right sidewalk widths, for games and 3D models. At most 450 by 450 m at a time |
 
-A town can be given by its key or by its whole name in English or Greek: `chania`, Chania or Χανιά.
+A town can be given by its key or by its whole name in English or Greek: `chania`, Chania, Hania, Χανιά or Δήμος Χανίων.
+
+A town or island that has no data here, such as Aegina, is answered with `on_the_map` `false`, the reason (`why`) and the page that explains it. When another town of the same municipality has data, `town_of_the_same_municipality_with_data` names it. That there is no data is not a finding about the streets.
+
+## Around a place
+
+> How are the sidewalks around the Acropolis Museum?
+
+`find_places` finds what the search box of the site finds, in Greek, in Latin letters or in English, also by what a place is: Μουσείο Ακρόπολης, metro Keramikos, λιμάνι Ραφήνας. The names come from OpenStreetMap, and the list may lack some.
+
+- `nearest_mapped_street_m` is how far the nearest mapped street is from the point given for the place, in a straight line. From 50 m on, say it with the answer. For a neighbourhood the point is where its name stands on the map.
+- Where that is more than 225 m, as at the Karaiskakis stadium, `streets_in_area` finds nothing around the place, and `nearest_mapped_street_at` is the point to ask around.
+- `streets_in_area` around a point without streets says how far the nearest one is (`nearest_mapped_street`), up to 3 km. Beyond that it names the nearest town with data and about how many kilometres away its area begins.
 
 ## Reading an answer
 
