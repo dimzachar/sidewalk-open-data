@@ -90,6 +90,17 @@ def test_the_map_never_covers_what_has_the_focus(visit, size):
     while focus(page) != 'town':
         page.keyboard.press('Shift+Tab'); assert page.evaluate(SEEN) is True
 
+def test_the_map_does_not_cover_the_text_of_a_letter_that_gets_the_focus(visit):
+    page = ready(visit(390, 800, town='athens-1/ath-130.7/37.97867,23.73669')); page.click('#feature-street-ask-town > summary'); page.click('#ask-again > summary')
+    page.evaluate("() => { navigator.clipboard.writeText = async () => { throw Error('no'); }; }")
+    for name in ('ask', 'again'):
+        for button in (True, False):      # a browser that refuses to copy, and Shift+Tab from the button below
+            page.evaluate("n => { document.activeElement.blur(); scrollBy(0, document.getElementById(`${n}-copy`).getBoundingClientRect().top - document.getElementById('maps').getBoundingClientRect().bottom - 20); }", name)
+            assert page.evaluate("n => document.getElementById(`${n}-body`).getBoundingClientRect().top < document.getElementById('maps').getBoundingClientRect().bottom", name)
+            page.locator(f'#{name}-copy').focus(); page.keyboard.press('Enter' if button else 'Shift+Tab'); page.wait_for_function("n => document.activeElement.id === `${n}-body`", arg=name)
+            assert page.evaluate("document.activeElement.getBoundingClientRect().top >= document.getElementById('maps').getBoundingClientRect().bottom"), (name, button)      # wholly behind the map before
+    assert not page.problems
+
 def test_the_wheelchair_tool_and_a_route_work_with_the_keyboard_alone(visit):
     page = ready(visit(390, 844), False)
     page.focus('#m-who-fits'); page.keyboard.press('Enter')
