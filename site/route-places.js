@@ -2,6 +2,7 @@
    landmarks.js for stations, museums and so on, and guess.js for names with a slip. route.js fetches this file when the text is not simply the name of a street.
    - Only the open town counts, because a route stays inside one town. What another town has is told and not offered.
    - One place is taken by itself only when nothing else fits as well (sure). Otherwise the visitor chooses, and always after a slip.
+   - The word for the centre of a town means that and nothing else (centred), or "Κέντρο" would be a health centre, or Κέδρων, which sounds alike.
    Nothing that is typed leaves the browser. */
 const SHOWN = 8, SAME = 150, SPREAD = 500; // so many are offered, and metres within which a neighbourhood and a square or station with its whole name are one place. SPREAD: the same for a square and the street around it, when both have the very same name
 
@@ -11,13 +12,26 @@ const ground = o => ({ name: o.place, at: o.at, kind: 'spot.'+o.kind, id: o.id, 
 const sight = o => ({ name: o.area, en: o.en, at: o.at, kind: 'landmark.'+o.kind, part: o.part, next: o.beside && [o.beside.en, o.beside.el], gate: !OPEN.includes(o.kind) });
 const area = o => ({ name: o.area, en: o.en, at: o.at, kind: 'hood.area', part: o.part });
 
+const CENTRE = new Set(['κεντρο', 'kentro', 'centre', 'center', 'downtown']), ROUND = new Set(['ιστορικο', 'historic', 'πολησ', 'πολη', 'city', 'town', 'τησ', 'του', 'των', 'of', 'the']);
+/** Whether a text says the centre of the town with these names and nothing more, as "Κέντρο", "City centre" or "Κέντρο Λάρισας". */
+export function centred(text, names) {
+  const { plain, sound, words } = Towns, all = words(plain(text));
+  if (!all.some(w => CENTRE.has(w))) return false;
+  const own = new Set(names.flatMap(n => words(plain(n))).flatMap(Find.belongs).map(sound));
+  return all.every(w => CENTRE.has(w) || ROUND.has(w) || own.has(sound(w)));
+}
+
 /** The schools, hospitals and landmarks of a town, for the names offered while one types, and for the ends of a route that somebody sent. */
 export const all = ({ streets, sights }, town) => [...streets.spots(town).map(ground), ...(sights?.all(town) || []).map(sight)];
 
-/** What fits the typed text: {sure} the one place meant, {choices, more} to choose from, {guesses} the nearest names, or {elsewhere} what only another town has.
+/** What fits the typed text: {sure} the one place meant, {choices, more} to choose from, {guesses} the nearest names, {elsewhere} what only another town has, or {centre} when the centre is meant and OpenStreetMap has no point for it.
     finder: what the search box looks through (towns.js). named(street) gives the street as an end of a route, or undefined when the routes do not have it. same(name) says whether a name is what was typed. */
 export async function look({ typed, town, finder, named, same, script, here }) {
   const { streets, sights, titles } = finder, mine = o => o.town === town;
+  if (centred(typed, titles(town))) {
+    const there = streets.around('Κέντρο', town, titles).filter(mine).map(area).filter(o => centred(o.name, titles(town)));
+    return there.length > 1 ? { choices: there, more: 0 } : there.length ? { sure: there[0] } : { centre: true, guesses: [] };
+  }
   const hits = streets.search(typed, town, titles).streets, by = streets.near(typed, town, titles), about = streets.around(typed, town, titles), seen = sights?.find(typed, town, titles) || { meant: [], whole: [], part: [] };
   const ways = (list, test = () => true) => [...new Set(list.filter(mine).filter(test).map(s => named(s.street)).filter(Boolean))];
   const areas = about.filter(mine), full = ways(hits, s => s.full), places = by.places.filter(mine).map(ground);

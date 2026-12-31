@@ -20,5 +20,6 @@
  "street.number": {
   "en": "The map has no house numbers, so {number} was left out",
   "el": "Ο χάρτης δεν έχει αριθμούς σπιτιών, οπότε το {number} αγνοήθηκε"},
+ "street.no_centre": {"en": "The map has no point for the centre of this town. Type a street or a square there.", "el": "Ο χάρτης δεν έχει σημείο για το κέντρο αυτού του οικισμού. Γράψτε έναν δρόμο ή μια πλατεία εκεί."},
  "street.some_missing": {"en": "Not all names loaded, so what you look for may be missing here. Check your connection and type it again.", "el": "Δεν φορτώθηκαν όλα τα ονόματα, οπότε μπορεί να λείπει αυτό που ψάχνετε. Ελέγξτε τη σύνδεσή σας και γράψτε το ξανά."}
 }
