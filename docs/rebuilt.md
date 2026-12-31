@@ -12,6 +12,7 @@ The widths on the map are from the day of a survey or a plan. Where a street's s
 - `source` is how the card names the source. A news report is called one.
 - `done` must be after the recording: the day of the survey, or that of publication where the survey has no date. Larissa and Thessaloniki have no date, so nothing can be said there.
 - A tender, a contract, "in progress" and "will be ready by" are not enough.
+- The question for the municipal council names the newest of them (`works_done()` in `scripts/build_question.py`). It says that works on sidewalks of the street were finished, and not how much was built.
 - **No width is ever changed here.** New widths, such as those in the drawings of the works, are a new source and need a yes first.
 
 ## How some were read
