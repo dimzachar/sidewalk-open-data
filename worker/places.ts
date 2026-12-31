@@ -26,7 +26,19 @@ const LITTLE = new Set("ο η το οι τα του τησ των στο στη 
 const MUNICIPALITY = new Set(["δημοσ", "municipality"]);
 const LONG = 6; // letters: from here on a word may have another ending, when nothing was found as it was typed
 
-export const plain = (text: string) => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase().replaceAll("ς", "σ");
+/** "Θεσ/νίκη" and "Κων/νου", as in site/towns.js. */
+const SHORT: Array<[RegExp, string]> = [
+	[/(?<![α-ω])θεσσ?[/.\s]+νικη/g, "θεσσαλονικη"],
+	[/(?<![a-z])thess?[/.\s]+niki/g, "thessaloniki"],
+	[/(?<![α-ω])αλεξ[/.\s]+πολη/g, "αλεξανδρουπολη"],
+	[/(?<![α-ω])κων[/.\s]+νου(?![α-ω])/g, "κωνσταντινου"],
+	[/(?<![α-ω])κων[/.\s]+πολ(?=[εη])/g, "κωνσταντινουπολ"],
+];
+export const plain = (text: string) =>
+	SHORT.reduce(
+		(so_far, [from, to]) => so_far.replace(from, to),
+		text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase().replaceAll("ς", "σ"),
+	);
 /** How a name sounds, by the rules of sound() in site/towns.js, so that Χανιά, Chania and Hania are one name. */
 export function sound(text: string): string {
 	const letters = plain(text)

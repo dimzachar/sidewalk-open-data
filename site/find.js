@@ -3,7 +3,9 @@
    scripts/build_search.py, scripts/build_places.py and scripts/build_neighbourhoods.py make the files this reads. Nothing that is typed leaves the browser. */
 const Find = (() => {
   const SHOWN = 30;
-  const EXTRA = new Set(['οδοσ', 'odos', 'street', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue']); // often typed, or left out, or shortened
+  const EXTRA = new Set(['οδοσ', 'odos', 'street', 'str', 'road', 'rd', 'λεωφοροσ', 'λεωφ', 'leoforos', 'leof', 'avenue', 'ave', 'av', 'boulevard', 'blvd']); // often typed, or left out, or shortened
+  // "St" behind a name says that it is a street. Not in "St George" or "1 st", nor where a street has it in its name, as Βολάνη Στ.
+  const ST = /(\p{L}[\s,.]+)st\.?(?=[\s,]|$)/giu, unstreet = s => s.replace(ST, '$1');
 
   // "28 October street" and "Kotzia Square" are Greek on the map. A month counts only beside a number, because "may" also starts Greek names
   const SQUARE = 'square', MONTHS = { january: 'ιανουαριου', february: 'φεβρουαριου', march: 'μαρτιου', april: 'απριλιου', may: 'μαιου', june: 'ιουνιου', july: 'ιουλιου', august: 'αυγουστου', september: 'σεπτεμβριου', october: 'οκτωβριου', november: 'νοεμβριου', december: 'δεκεμβριου' };
@@ -132,7 +134,18 @@ const Find = (() => {
         return fit.some((o, i) => o !== q[i]) ? fit : q;
       }
       // Only a street with a word that starts as a typed one can fit. There are far fewer different words than streets, so those are looked through first
-      const some = new Set();
+      /** What stands behind the name of a street and is neither its own nor its town's: a region of the town, or a neighbourhood in it, as in "Φωκίωνος Νέγρη Κυψέλη".
+          Gives, for the words in others, the parts of the town where that neighbourhood is, or null when the town has nothing of that name. The last word typed may not be whole yet. */
+      const beyond = {}, behind = (town, way, others, end) => {
+        const known = beyond[way + others.join(' ')] ||= new Map();
+        if (known.has(town)) return known.get(town);
+        const own = [...of(town, way, 1), ...titles(town, 1).flatMap(t => words(plain(t)).flatMap(belongs)).map(w => (way === 'plain' ? w : hear(w)))], left = others.filter(w => !own.includes(w)), at = way === 'plain' ? 0 : 1;
+        const is = (w, n) => w === n[at] || (w === end && w.length > 2 && n[at].startsWith(w));
+        const there = left.length ? areas.filter(o => o.town === town && o.names.some(name => left.every(w => name.some(n => is(w, n))) && name.every(n => others.some(w => is(w, n))))) : [];
+        const parts = left.length && !there.length ? null : there.flatMap(o => [o.part, ...(o.near || [])]);
+        return known.set(town, parts), parts;
+      };
+      const some = new Set(), kept = [];
       for (const [way, q] of ways) for (const t of new Set(q)) for (const [w, all] of having[way].get(t[0]) || []) if (w.startsWith(t)) for (const i of all) some.add(i);
       for (const i of Uint32Array.from(some).sort()) {
         const s = index[i], fits = [];
@@ -140,18 +153,24 @@ const Find = (() => {
           const q = uncut(s, way, typedWords, skipped), own = q.filter(w => s[way].some(o => o.startsWith(w)));
           if (!own.length) continue;
           const whole = own.every(w => s[way].includes(w)), begun = o => own.some(w => o.startsWith(w));
-          fits.push({ way, literal: q === typedWords, others: q.filter(w => !own.includes(w)), whole, full: s[way].every(o => q.includes(o)), last: own.includes(s[way].at(-1)), edge: begun(s[way][0]) || begun(s[way].at(-1)) });
+          fits.push({ way, literal: q === typedWords, others: q.filter(w => !own.includes(w)), whole, full: s[way].every(o => q.includes(o)), end: typedWords.at(-1), named: own.some(w => w.length > 2 && !kinds.has(w)), last: own.includes(s[way].at(-1)), edge: begun(s[way][0]) || begun(s[way].at(-1)) });
         }
-        if (fits.length) for (const { town, part, long, size } of s.at) {
+        if (fits.length) kept.push([s, fits]), weigh(s, fits);
+      }
+      if (!out.length) for (const [s, fits] of kept) weigh(s, fits, true); // only then, so that it changes nothing that is found without it
+      function weigh(s, fits, loose) {
+        for (const { town, part, long, size } of s.at) {
           let best = 0, exact = false;
-          for (const { way, literal, others, whole, full, last, edge } of fits) {
-            const ends = more => others.every(w => of(town, way, more).some(o => o.startsWith(w))), said = ends();
-            if (!said && !ends(1)) continue;
+          for (const { way, literal, others, whole, full, last, edge, named, end } of fits) {
+            const parts = loose && whole && named && behind(town, way, others, end);
+            if (loose && !parts) continue;
+            const ends = more => others.every(w => of(town, way, more).some(o => o.startsWith(w))), said = !loose && ends();
+            if (!loose && !said && !ends(1)) continue;
             exact ||= full && literal;
             // People often leave out a first name. So whole words are enough in the town that is open, and elsewhere when the last word of the name is one of them
-            best = Math.max(best, (full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && last ? 3 : edge ? 2 : 1) - (said ? 0 : 0.1)); // "Πάροδος Ηρακλείου" is first of all a street with that name
+            best = Math.max(best, (full ? (town === here ? (literal ? 5 : 4.5) : 3) : whole && town === here ? 4 : whole && last ? 3 : edge ? 2 : 1) - (said || parts?.includes(part) ? 0 : 0.1)); // "Πάροδος Ηρακλείου" is first of all a street with that name
           }
-          if (best) out.push({ street: s.name, also: s.also, town, part, long, sure: best > 2, full: exact || best > 3, size: exact && !s.also ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
+          if (best) out.push({ street: s.name, also: s.also, town, part, long, sure: best > 2, full: exact || best > 3, ...(loose && { loose }), size: exact && !s.also ? size * 2 : size, rank: best + (town === here ? 0.5 : 0) }); // the whole name weighs twice as much as a part of it
         }
       }
       const had = new Set(), key = s => [s.street, s.town, s.part].join();
@@ -160,7 +179,7 @@ const Find = (() => {
     }
     /** What was typed without its house number, which no street of the map has. A number that comes first is part of a name, as in "28 Οκτωβρίου". */
     function whole(typed) {
-      const all = words(typed), number = read(typed).slice(1).filter(w => HOUSE.test(w)), is = w => number.includes(plain(w));
+      const all = words(/[/.]/.test(typed) ? plain(typed) : typed), number = read(typed).slice(1).filter(w => HOUSE.test(w)), is = w => number.includes(plain(w));
       if (!number.length) return [];
       const last = is(all.at(-1)) ? [{ text: all.slice(0, -1).join(' '), left: all.at(-1) }] : [];
       return [...last, { text: all.filter(w => !is(w)).join(' '), left: all.filter(is).join(' ') }];
@@ -168,6 +187,7 @@ const Find = (() => {
     /** number is the house number that was left out, if any. Some streets do have a number in their name, so those that fit it stay in the list. */
     function search(typed, here, titles) {
       let all = look(typed, here, titles), number;
+      const short = unstreet(typed); if (short !== typed && !all.some(s => s.full && words(plain(s.also || s.street)).map(hear).includes('st'))) typed = short, all = look(typed, here, titles);
       if (!all.some(s => s.sure)) for (const { text, left } of whole(typed)) {
         const more = look(text, here, titles), key = s => [s.street, s.town, s.part].join(), had = new Set(all.map(key)), fresh = more.filter(s => !had.has(key(s)));
         if (!fresh.length) continue;
@@ -214,7 +234,7 @@ const Find = (() => {
     };
     /** The neighbourhoods, squares and villages with every typed word in their name, or in the name of their town. whole ones have no word more than was typed. "Acropolis" is also Ακρόπολη. */
     function around(typed, here, titles) {
-      const q = words(plain(typed)).filter(w => !EXTRA.has(w)).map(w => [w, hear(w), hear(w.replace(/x/g, 'h')), ...(w === SQUARE ? [hear('πλατεια')] : w.endsWith('polis') ? [hear(w.slice(0, -1))] : [])]), towns = {}, out = [];
+      const q = words(plain(unstreet(typed))).filter(w => !EXTRA.has(w)).map(w => [w, hear(w), hear(w.replace(/x/g, 'h')), ...(w === SQUARE ? [hear('πλατεια')] : w.endsWith('polis') ? [hear(w.slice(0, -1))] : [])]), towns = {}, out = [];
       const fits = ([w, ...sounds], [p, s]) => p.startsWith(w) || sounds.some(x => s.startsWith(x)), is = ([w, ...sounds], [p, s]) => p === w || sounds.includes(s);
       if (!q.length) return out;
       for (const o of areas) {

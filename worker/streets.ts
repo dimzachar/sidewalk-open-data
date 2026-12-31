@@ -3,7 +3,9 @@ import { plain, sound, spellings } from "./places.ts";
 
 /** Finds the streets of one town by name: in Greek or in Latin letters, cut short, without a first name, or with a slip. The rules are those of the search box, site/find.js and site/guess.js. */
 
-const EXTRA = new Set(["οδοσ", "odos", "street", "λεωφοροσ", "λεωφ", "leoforos", "leof", "avenue"]);
+const EXTRA = new Set("οδοσ odos street str road rd λεωφοροσ λεωφ leoforos leof avenue ave av boulevard blvd".split(" "));
+/** "St" behind a name says that it is a street. Not in "St George" or "1 st", nor where a street has it in its name, as Βολάνη Στ. */
+const ST = /(?<=\p{L}[\s,.]+)st\.?(?=[\s,]|$)/giu;
 const MONTHS: Record<string, string | undefined> = {
 	january: "ιανουαριου",
 	february: "φεβρουαριου",
@@ -84,6 +86,8 @@ export interface Street {
 	second?: string;
 	/** The whole name was asked for, and not only a part of it. */
 	full: boolean;
+	/** Each word that was asked for is a whole word of the name, and one of them more than "square". */
+	whole?: boolean;
 }
 interface Ranked extends Street {
 	rank: number;
@@ -106,6 +110,7 @@ function look({ town, streets }: StreetNames, { words, cut }: Read): Array<Stree
 	for (const street of streets) {
 		const [name, latin, , , size, own_cut, second] = street;
 		let rank = 0;
+		let solid = false;
 		for (const way of ways) {
 			const text = ` ${street[way.at]}`;
 			// few streets have any of the words, so the others are passed over quickly
@@ -124,31 +129,59 @@ function look({ town, streets }: StreetNames, { words, cut }: Read): Array<Stree
 			const begun = (other: string) => mine.some((word) => other.startsWith(word));
 			const full = own.every((other) => asked.includes(other));
 			const whole = mine.every((word) => own.includes(word));
+			solid ||= whole && mine.some((word) => word.length > 2 && !KIND.has(word));
 			rank = Math.max(rank, full ? 5 : whole ? 4 : begun(own[0]) || begun(own.at(-1) ?? "") ? 2 : 1);
 		}
 		const had = best.get(name);
 		if (rank && (!had || rank > had.rank)) {
-			best.set(name, { name, latin, second, full: rank === 5, rank, size });
+			best.set(name, { name, latin, second, full: rank === 5, whole: solid, rank, size });
 		}
 	}
 	return [...best.values()]
 		.toSorted((a, b) => b.rank - a.rank || b.size - a.size)
-		.map(({ name, latin, second, full }) => ({ name, latin, full, ...(second ? { second } : null) }));
+		.map(({ name, latin, second, full, whole }) => ({ name, latin, full, whole, ...(second ? { second } : null) }));
+}
+
+interface Called {
+	found: Array<Street>;
+	/** The neighbourhood that was typed behind the street, as it sounds. */
+	area?: string;
+}
+/** What fits when the words behind the street are a neighbourhood or a region of the town, as in "Φωκίωνος Νέγρη Κυψέλη". Asked only when nothing fits without it, and the words of the street must be whole. */
+function beside(names: StreetNames, asked: Read): Called {
+	const heard = new Set(asked.words.flatMap(spellings));
+	const there = names.areas.filter((area) => area.split(" ").every((word) => heard.has(word)));
+	for (const area of [undefined, ...there.toSorted((a, b) => b.length - a.length)]) {
+		const town = [...names.town, ...names.regions, ...(area?.split(" ") ?? [])];
+		const found = look({ ...names, town }, asked).filter(({ whole }) => whole);
+		if (found.length) {
+			return { found, ...(area === undefined ? null : { area }) };
+		}
+	}
+	return { found: [] };
 }
 
 /** The streets with that name, and the house number that was left out, which no street of the map has. A number that comes first is part of a name, as in "28 Οκτωβρίου". */
-export function streetsCalled(names: StreetNames, typed: string): { found: Array<Street>; number?: string } {
-	const asked = read(typed);
-	const found = look(names, asked);
+export function streetsCalled(names: StreetNames, typed: string): Called & { number?: string } {
+	const literally = look(names, read(typed));
+	const short = typed.replaceAll(ST, "");
+	const asked = read(short);
+	const found = short === typed || literally.some(({ full, latin }) => full && /\bst\b/i.test(latin)) ? literally : look(names, asked);
 	if (found.length) {
 		return { found };
+	}
+	const near = beside(names, asked);
+	if (near.found.length) {
+		return near;
 	}
 	const kept = asked.words.flatMap((word, i) => (i > 0 && HOUSE.test(word) ? [] : [i]));
 	if (kept.length === asked.words.length) {
 		return { found };
 	}
 	const without = { words: kept.map((i) => asked.words[i]), cut: kept.map((i) => asked.cut[i]) };
-	return { found: look(names, without), number: asked.words.filter((_, i) => !kept.includes(i)).join(" ") };
+	const number = asked.words.filter((_, i) => !kept.includes(i)).join(" ");
+	const those = look(names, without);
+	return those.length ? { found: those, number } : { ...beside(names, without), number };
 }
 
 export const SHOWN = 5;
@@ -198,7 +231,7 @@ export function cost([typed, heard]: [string, string], word: string, other: stri
 
 /** The names nearest to one that no street has, to be offered and never taken for the answer. Its first letter must be right, and the last word of the name must be meant, because many streets share a first name. */
 export function nearestNames({ town, streets }: StreetNames, typed: string): Array<Street> {
-	const { words } = read(typed);
+	const { words } = read(typed.replaceAll(ST, ""));
 	const asked = words.filter((word, i) => i === 0 || !HOUSE.test(word)).map((word): [string, string] => [word, sound(word)]);
 	const costs = asked.map(() => new Map<string, number>());
 	const of = (i: number, word: string, heard: string) => {

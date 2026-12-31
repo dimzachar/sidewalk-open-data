@@ -44,6 +44,12 @@ it.each([
 	["athens", "Eleftheriou Venizelou", "Ελευθερίου Βενιζέλου"],
 	["athens", "Leoforos Alexandras", "Αλεξάνδρας"],
 	["thessaloniki", "Tsimiski", "Ιωάννη Τσιμισκή"],
+	["athens", "Alexandras Ave", "Αλεξάνδρας"],
+	["athens", "Ermou St", "Ερμού"],
+	["chania", "Volani St.", "Βολάνη Στ."],
+	["Θεσ/νίκη", "Αριστοτέλους", "Αριστοτέλους"],
+	["Ηράκλειο Κρήτης", "25ης Αυγούστου", "25ης Αυγούστου"],
+	["Patra, Achaia", "Korinthou", "Κορίνθου"],
 ])("in %s finds %s", async (town, name, found) => {
 	const answer = await street(town, name);
 	expect(answer.street).toBe(found);
@@ -67,6 +73,18 @@ it("offers the nearest names for a slip, and never takes one for the answer", as
 	expect(slip.did_you_mean?.names).toContain("Πανεπιστημίου");
 	expect((await street("athens", "Πατισίων")).did_you_mean?.names ?? (await street("athens", "Πατισίων")).street).toContain("Πατησίων");
 	expect(await street("athens", "qqqq")).toEqual({});
+});
+
+it("finds a street with its neighbourhood behind it, and says that the answer is about the whole street", async () => {
+	for (const [typed, found] of [
+		["Φωκίωνος Νέγρη Κυψέλη", "Φωκίωνος Νέγρη"],
+		["Ermou 5 Monastiraki", "Ερμού"],
+		["Ιπποκράτους Εξάρχεια", "Ιπποκράτους"],
+	]) {
+		expect(await street("athens", typed)).toMatchObject({ street: found, neighbourhood: expect.stringContaining("whole street") });
+	}
+	expect(await street("athens", "Ερμού")).not.toHaveProperty("neighbourhood");
+	expect(streetsCalled(await file("athens"), "Πλατεία Qqqq").found).toEqual([]);
 });
 
 it("leaves out a house number, and says so", async () => {

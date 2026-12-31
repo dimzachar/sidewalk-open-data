@@ -49,6 +49,7 @@ order      where the town stands in lists: "list" and "described". Without it, a
 described  its place in the description of the open dataset for search engines (scripts/for_engines.py): in is "whole", "part", "crete" or "planned", and the words in both languages
 """
 import functools, html, json, os, re, sys
+import regions
 
 def _json(path):
     def once(pairs):
@@ -128,13 +129,13 @@ def towns(data):
     return {town: page(town, t) for town, t in files(data).items()}
 
 def every_town(data, texts):
-    """all-towns.json: what the search and the map of Greece need of all towns, which is their names, those of their parts, where their mark goes and what kind of widths they have.
+    """all-towns.json: what the search and the map of Greece need of all towns, which is their names, those of their parts, where their mark goes, what kind of widths they have and in which regions they are (regions.py).
     The mark is where the map of the town starts, or the middle of its parts."""
     def at(t):
         c = [p[0] for p in t['parts'].values()] if 'parts' in t else [t['start'][0]]
         return [round(sum(p[i] for p in c) / len(c), 4) for i in (0, 1)]
     T, F = towns(data), files(data)
-    return {'towns': {n: {'at': at(t), 'widths': 'today' if shows(t) == 'roads' else shows(t), **({'also': F[n]['also_called']} if 'also_called' in F[n] else {})} for n, t in T.items()},
+    return {'towns': {n: {'at': at(t), 'widths': 'today' if shows(t) == 'roads' else shows(t), **({'also': F[n]['also_called']} if 'also_called' in F[n] else {}), 'in': regions.of(data, n, F[n].get('municipality'))} for n, t in T.items()},
             'text': {k: v for k, v in texts.items() if k.startswith(('area.', 'part.'))}}
 
 def known_at_once(data):
