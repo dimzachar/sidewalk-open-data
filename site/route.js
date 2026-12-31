@@ -36,6 +36,7 @@ const Walk = (() => {
     const rows = legend.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([, name, v]) => ({ name, v }));
     return p => {
       if (p.footpath || p.link) return [kindOf(p), kindOf(p)];
+      if (p.rebuilt) return ['unknown', 'unknown']; // its widths are from before the works
       if (p.survey_steps || p.road_class === 'steps') return ['steps', 'steps'];
       if (p.survey_pedestrian_street || p.road_class === 'pedestrian') return ['ped', 'ped'];
       const at = read(p).map(v => (v === 'none' ? 'none' : rows.findIndex(r => r.v.includes(v)))), name = i => (i === 'none' ? i : rows[i]?.name || 'unknown');
@@ -62,11 +63,11 @@ const Walk = (() => {
   /** The streets of a town that the page loads in parts, as build_walk.py packed them. */
   function unpack({ names, classes, rows }, town) {
     const points = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
-    return rows.map(([id, district, name, left, right, foot, side, way, at]) => {
+    return rows.map(([id, district, name, left, right, foot, side, way, at, rebuilt]) => {
       const xy = [];
       for (let i = 0, x = 0, y = 0; i < at.length; i += 2) (x += at[i]), (y += at[i + 1]), xy.push([x / 1e6, y / 1e6]);
       return { id, settlement: town, district, street_name: names[name], survey_sidewalk_left_class_m: classes[left], survey_sidewalk_right_class_m: classes[right],
-        survey_pedestrian_street: foot === 'p', survey_steps: foot === 's', in_way: [!!(way & 1), !!(way & 2)], left_side_is: points[side], right_side_is: points[(side + 4) % 8], xy };
+        survey_pedestrian_street: foot === 'p', survey_steps: foot === 's', in_way: [!!(way & 1), !!(way & 2)], rebuilt, left_side_is: points[side], right_side_is: points[(side + 4) % 8], xy };
     });
   }
 
@@ -233,7 +234,7 @@ const Walk = (() => {
   function find(net, A, B, { sidewalk = false, avoidUnknown = true, noSteps = false, avoidRamps = false } = {}) {
     // between ways of the same length, the tiny amounts choose the one with more sidewalk, fewer crossings and, where the two sides of a street differ, the wider side
     const price = (e, side) => {
-      const k = e.kinds[side], bad = k === 'none' || k === 'steps' || (avoidUnknown && k === 'unknown');
+      const k = e.kinds[side], bad = k === 'none' || k === 'steps' || (avoidUnknown && k === 'unknown' && !e.p.rebuilt); // no way round a street for its new sidewalks
       return noSteps && k === 'steps' ? Infinity : (sidewalk && bad ? EXTRA : 1) + (bad ? 1e-6 : TINY[net.levels?.[k]] || 0);
     };
     const over = ({ e, end }) => (foot(e) ? 0 : sidewalk ? CROSS + (avoidRamps ? DETOUR[e.cross[end]] : 0) : 1e-5);
@@ -726,7 +727,7 @@ const Walk = (() => {
       const tell = s => {
         const p = s.top.p, here = bad(r).filter(c => c.leg > s.first - (s.first === 0) && c.leg <= s.last + 1).length;
         const kinds = rows.filter(([k]) => s.by[k]).map(([k, , label]) => (Object.keys(s.by).length > 1 ? `${label()}: ${metres(s.by[k])}` : label()));
-        return [ramps && !['ped', 'steps', 'path'].includes(s.top.kind) && T('route.side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
+        return [ramps && !['ped', 'steps', 'path'].includes(s.top.kind) && T('route.side.'+p[s.top.side ? 'right_side_is' : 'left_side_is']), ...kinds, p.rebuilt && T('route.rebuilt'), here && T('route.here.'+area, { n: here })].filter(Boolean).join('. ').replace(/\.\.(?= |$)/g, '.');
       };
       const osm = s => s.top.p.footpath || s.top.p.link; // these have no card
       $('wk-list').innerHTML = list.map((s, i) => `<li>${osm(s) ? '<div class="go">' : `<button class="go" data-i="${i}">`}<b>${s.short ? T('card.unnamed') : road(s.top.p)}</b>, ${metres(s.m)}<br><span class="s">${tell(s)}${osm(s) ? `. <a href="https://www.openstreetmap.org/${esc(s.top.p.id.replace(/-\d+$/, ''))}">OpenStreetMap</a>, ${esc(s.top.p.date)}` : ''}</span>${osm(s) ? '</div>' : '</button>'}</li>`).join('');

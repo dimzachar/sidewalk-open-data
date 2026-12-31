@@ -3,6 +3,7 @@ from collections import defaultdict
 import json, re
 from pathlib import Path
 import pytest
+import town_files
 from conftest import street_of
 from test_map import ready
 
@@ -16,7 +17,10 @@ def side(p, d):
     if c: return float(re.sub('[>≥]', '', c).split('-')[0]) if c[0] in '>≥0123456789' else 0
     return next((p[k] for k in (f'outline_sidewalk_{d}_width_m', f'visit_sidewalk_{d}_min_m', f'basemap_sidewalk_{d}_m', f'survey_sidewalk_{d}_min_m') if p.get(k) is not None), None)
 
+REBUILT = town_files.rebuilt(ROOT / 'data')      # their widths are from before the works
+
 def least(p):
+    if p['id'] in REBUILT: return None
     if p.get('survey_sidewalk_narrower_m') is not None: return p['survey_sidewalk_narrower_m']
     both = [side(p, d) for d in ('left', 'right')]; return None if None in both else min(both)
 

@@ -58,6 +58,6 @@ def content(texts, districts, sides, source, lang):
         out.append(f'<li data-district="{d}"><details class="fold"><summary><span class="place">{place}</span><h2>{T("name", n=d)}</h2><b>{n}%</b><span class="bar" aria-hidden="true"><i class="under" style="width:{n}%"></i></span><span class="s">{esc(areas)}</span></summary><div>'
                    f'<p>{T("read", narrow=km(m["narrow"]), read=km(m["read"]), all=km(m["all"]), unknown=round(100 - 100 * m["read"] / m["all"]))}</p>'
                    f'<p class="s">{T("broken", narrow=km(m["narrow_poor"]), wide=km(m["wide_poor"]))}</p><p><a href="./#athens-{d}">{T("map")}</a></p></div></details></li>')
-    out.append('</ol>' + folds(fold(T('notes'), '<ul>' + ''.join(f'<li>{T("note." + k, n=build_compare.MARGIN, sides=sides)}</li>' for k in ('share', 'sides', 'limit', 'clear', 'margin', 'date')) + '</ul>')))
+    out.append('</ol>' + folds(fold(T('notes'), '<ul>' + ''.join(f'<li>{T("note." + k, n=build_compare.MARGIN, sides=sides)}</li>' for k in ('share', 'rebuilt', 'sides', 'limit', 'clear', 'margin', 'date')) + '</ul>')))
     out.append(f'<p class="s">{T("source")} <a href="{esc(source["url"])}">{esc(source["title" if lang == "en" else "title_el"])}</a></p><p><a href="compare">{T("towns")}</a></p>')
     return '\n'.join(out)

@@ -154,7 +154,7 @@ def with_entries(data, about, only, texts):
         if set(here) & set(beside): x['text'].update({k: v for k, v in texts.items() if k.startswith('lies.')})
         x['text'].update({f'area.{n}': texts[f'area.{n}'] for n in here})
         x['text'].update({f"rebuilt.{w['town']}.{w['n']}": {l: finished(w, texts, l) for l in ('en', 'el')} for w in rebuilt(data).values() if w['town'] in here})
-        if any(w['town'] in here for w in rebuilt(data).values()): x['text']['rebuilt.unknown'] = texts['rebuilt.unknown']
+        if any(w['town'] in here for w in rebuilt(data).values()): x['text'].update({k: texts[k] for k in ('rebuilt.unknown', 'rebuilt.counted', 'rebuilt.counted_one')})
         x['sources'] = {k: v for n in here for k, v in _sources(n, F[n]).items()}
         if name not in T: x['sources'].update(shared['sources']); x['widths'] = shared['widths']
         lost = [n for n in here for k in ('source', 'road_source', 'plan_source') if k in T[n] and T[n][k] not in x['sources']]
@@ -208,6 +208,14 @@ def finished(work, texts, lang):
     link = lambda url, name: f'<a href="{html.escape(url)}">{html.escape(name)}</a>'; named = work.get('named')
     return (texts['rebuilt.' + ('part' if work['part'] else 'here')][lang].replace('{when}', f"{texts['rebuilt.month.' + month][lang]} {year}").replace('{source}', link(work['url'], work['source'][lang]))
             + (' ' + texts['rebuilt.named'][lang].replace('{source}', link(named['url'], named[lang])) if named else ''))
+
+def works(data, stretches):
+    """How many works on sidewalks after the recording lie on these stretches: the streets of data/rebuilt/."""
+    return len({(w['town'], w['n']) for s in stretches if (w := rebuilt(data).get(s['id']))})
+
+def counted(n, texts, lang):
+    """n: from works(). What stands beside a share that still counts streets rebuilt after the recording, or nothing where there are none. Fit.since() in site/fit.js says the same."""
+    return texts['rebuilt.counted' if n > 1 else 'rebuilt.counted_one'][lang].replace('{n}', str(n)) if n else ''
 
 def letters(data):
     """Where the letter to the municipality goes, for each town that has it."""

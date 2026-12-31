@@ -61,7 +61,7 @@ const Brief = (() => {
   // the summary on the page. report.js puts the same parts on paper
   function town(t, rows) {
     const p = parts(t, rows), { T, area, part } = t;
-    return `<h3>${T('area.' + area)}${part ? ', ' + T(`part.${area}.${part}`) : ''}</h3>${p.covers}${p.figures}${p.clear}<details class="rest"><summary>${T('brief.about')}</summary><div>${p.read}${p.how}</div></details>`;
+    return `<h3>${T('area.' + area)}${part ? ', ' + T(`part.${area}.${part}`) : ''}</h3>${p.covers}${p.figures}${Fit.since(rows, T)}${p.clear}<details class="rest"><summary>${T('brief.about')}</summary><div>${p.read}${p.how}</div></details>`;
   }
   return { town, parts, figures, limit };
 })();

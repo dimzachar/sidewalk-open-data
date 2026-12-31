@@ -80,6 +80,7 @@
  "sharing.say.one_known": {
   "en": "How wide one of its sidewalks is",
   "el": "Πόσο φαρδύ είναι το ένα του πεζοδρόμιο"},
+ "sharing.say.rebuilt": {"en": "Sidewalk works finished by {w}, new width not known", "el": "Έργα στα πεζοδρόμια ως τον {w}, νέο πλάτος άγνωστο"},
  "sharing.say.unknown": {
   "en": "No sidewalk width found",
   "el": "Δεν βρέθηκε πλάτος πεζοδρομίου"},

@@ -14,6 +14,17 @@ The widths on the map are from the day of a survey or a plan. Where a street's s
 - A tender, a contract, "in progress" and "will be ready by" are not enough.
 - **No width is ever changed here.** New widths, such as those in the drawings of the works, are a new source and need a yes first.
 
+## What each place does with them
+
+One rule: **what is said of one street** takes its sidewalks for unknown or says when they were rebuilt, and **a share of a whole town or neighbourhood** still counts the recorded widths and says so beside it. Without them the share of a town could rise because it rebuilt streets: Chalkida's 80% would become 83%.
+
+- The card shows the recorded widths with the note. The map's colours, the downloads and `/data/v1/` keep them too, the downloads and the dataset with `rebuilt_by`.
+- Left out: "Fix first", every list of problems, `/worst`, the narrowest streets, `/stops`, `/schools`, `/health`, all letters, "Wide sidewalk on both sides", "A wider sidewalk close by", "See it with proper sidewalks".
+- Unknown: "Wheelchair, pram", "How far in 10 minutes?", the walking routes (which name the street as rebuilt, and make no detour around it), the way to a school on `/homes`, a street on `/duel`, "The whole street", the picture and the poster of the street, and the map of the printed report.
+- Say so beside the figure (`Fit.since()` and `town_files.counted()`): the summary of the town, its report and its question for the council, its grade and its place on `/compare`, the share around a neighbourhood. `/homes`, `/duel`, `/space` and `/athens-districts` say it in their notes, `/streets` in the row.
+- The MCP server gives `rebuilt_by` with each stretch, and calls its sidewalks "rebuilt since the recording", never missing or narrow.
+- The pictures of towns, neighbourhoods and grades give the recorded share with its date, and do not name the works.
+
 ## How some were read
 
 - Chalandri, Evripidou, Kallisperi and Filippou Litsa: the notice of December 2026 says that 11,000 m² of the green route between six schools are finished and names no street. The notice of the start (November 2025) says that the works are on parts of these three and of Roumpesi, which has no widths here.

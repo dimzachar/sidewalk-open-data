@@ -581,7 +581,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
  const goTo=(p,whole)=>{if(p.far)return land(p.settlement,p.district,()=>segs.map(s=>s.p).find(o=>o.id===p.id),1);show(p,whole);meet()};
  // Fills the open ones of a kind. loaded() gives what fills them
  const fillOpen=(kind,loaded,put)=>{const open=ofKind(kind).filter(([,e])=>e.open&&!e.hidden);if(open.length)loaded().then(x=>{return Promise.all(open.map(([k,e])=>e.open&&!e.hidden&&put(x,k,e.lastElementChild)))}).catch(x=>{fault(x,'loading '+kind);for(const [,e] of open)e.lastElementChild.textContent=T('not_loaded')})};
- const broken=()=>fillOpen('broken-',()=>script('broken.js'),(_,k,box)=>Broken.fill(box,k,{rows:here.filter(p=>!onFoot(p)),area,part,get,fault,T,num,spell,paint,keep,open:p=>goTo(p,1)}));
+ const broken=()=>fillOpen('broken-',()=>script('broken.js'),(_,k,box)=>Broken.fill(box,k,{rows:here.filter(p=>!onFoot(p)&&!p.rebuilt),area,part,get,fault,T,num,spell,paint,keep,open:p=>goTo(p,1)}));
  const rampLists=()=>rampPanel||=script('near-ramps.js').then(()=>NearRamps.panel({map,T,esc,spell,voiced,get,write:(id,n)=>land(area,n,()=>{const p=segs.map(s=>s.p).find(p=>p.id===id);if(p)sent=[p,'write'];return p},1)})).catch(e=>{rampPanel=null;throw e}),ramps=()=>{const at=[town(area).file,part];rampPanel?.then(x=>x.clear()).catch(()=>{});fillOpen('near-',()=>rampLists().then(async x=>(await x.load(at[0]),x)),(x,k,box)=>at[1]===part&&x.fill(k,box,...at))};
  for(const [k,e] of ofKind('broken-'))e.ontoggle=()=>{if(e.open)broken();else if(self.Broken?.close(k))paint()};
  for(const [k,e] of ofKind('near-'))e.ontoggle=()=>{if(e.open)ramps();else rampPanel?.then(x=>x.clear(k)).catch(()=>{})};

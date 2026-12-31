@@ -35,7 +35,7 @@ const Round = (() => {
       metre(e, side) {
         const l = is[e.kinds[side]] || 'unknown';
         if (l === 'steps' && noSteps) return Infinity;
-        return e.kinds[side] === 'path' || (l === 'unknown' && !avoidUnknown) ? PRICE.between : PRICE[l];
+        return e.kinds[side] === 'path' || (l === 'unknown' && (!avoidUnknown || e.p.rebuilt)) ? PRICE.between : PRICE[l];
       },
       over: ({ e, end }) => (Walk.foot(e) ? 0 : Walk.CROSS + (avoidRamps ? Walk.DETOUR[e.cross[end]] : 0)),
     };

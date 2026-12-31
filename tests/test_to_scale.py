@@ -32,6 +32,7 @@ def test_who_fits_follows_from_the_widths_of_every_stretch(visit):
             return (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => { const f = Picture.facts(s); return [f.state, !!f.unsided, needs.map(n => [f.left, f.right].map((w, i) => verdict(w, f.least[i], n)))]; }); }""", [town, list(NEED.values())])
         for s, (state, unsided, found) in zip(stretches(town), got, strict=True):
             if s['on_foot'] or unsided or state == 'planned': continue
+            if 'rebuilt_by' in s: assert {is_ for two in found for is_ in two} == {'unknown'}, s['id']; continue      # its widths are from before the works
             for need, two in zip(NEED.values(), found):
                 for side, is_ in zip(('left', 'right'), two):
                     want = expected(s, side, need); said[is_] += 1

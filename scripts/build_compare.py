@@ -76,9 +76,9 @@ def load(data, out):
     with open(f'{base}/index.json', encoding='utf8') as f: index = json.load(f)
     towns = {}
     for n, t in files.items():
-        m = measure(town_files.inside(data, again.read(f'{base}/towns/{n}.json')['stretches']))
+        stretches = town_files.inside(data, again.read(f'{base}/towns/{n}.json')['stretches']); m = measure(stretches)
         c = t.get('compare', {})
-        towns[n] = {'m': m, 'area': c.get('area', 'whole' if t['described']['in'] == 'whole' else 'part'), 'own': c.get('why'), 'note': c.get('note'), 'finding': t.get('finding'), 'year': t['map'].get('surveyed'),
+        towns[n] = {'m': m, 'since': town_files.works(data, stretches), 'area': c.get('area', 'whole' if t['described']['in'] == 'whole' else 'part'), 'own': c.get('why'), 'note': c.get('note'), 'finding': t.get('finding'), 'year': t['map'].get('surveyed'),
                     'name': index['towns'][n]['name'], 'coverage': index['towns'][n]['coverage'], 'sources': [index['sources'][s] for s in sorted(m['sources'])]}
     return towns, index['built_on']
 
@@ -134,6 +134,7 @@ def content(texts, towns, lists, reasons, given, lang, day, worst):
             card = '' if not graded else (f'<p><img src="/{esc(g["file"])}" width="1200" height="630" loading="lazy" alt="{esc(g["alt"])}"></p><p><a href="/{esc(g["file"].split("?")[0])}" download="{n}-grade.png">{esc(G("save"))}</a></p>')
             note = f'<p>{esc(t["note"][lang])}</p>' if graded and t['note'] else ''
             if graded: note = own_finding.line(texts, t['finding'], lang) + note
+            if t['since']: note += f'<p class="since">{esc(town_files.counted(t["since"], texts, lang))}</p>'
             if not graded and 'why' in g: card = f'<p>{esc(g["why"])}</p>'
             if n in worst: card = f'<p><a href="/worst/{n}">{esc(texts["worst.link"][lang])}</a></p>{card}'
             out.append(f'<li data-town="{n}"{own}><details class="fold"><summary><span class="place">{r["place"]}</span><h3>{esc(name(r["town"]))}</h3>{mark}<b>{num(total)}%</b>'

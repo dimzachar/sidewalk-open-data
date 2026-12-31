@@ -41,7 +41,8 @@ const halfway = xy => {
   while (i < long.length - 1 && left > long[i]) left -= long[i++];
   const k = long[i] ? left / long[i] : 0; return [0, 1].map(j => xy[i][j] + k * (xy[i + 1][j] - xy[i][j]));
 };
-const tools = t => ({ onFoot: p => p.foot, sides: p => p.sides.map(w => (!w ? null : t.widths[w][0] === 'none' ? 'none' : String(w))) });
+const today = p => (p.rebuilt ? [0, 0] : p.sides); // the widths from before the works say nothing about a street (docs/rebuilt.md). The share of a neighbourhood counts them, as its picture does
+const tools = t => ({ onFoot: p => p.foot, sides: p => today(p).map(w => (!w ? null : t.widths[w][0] === 'none' ? 'none' : String(w))) });
 
 /** All streets of a town that share a name, the longest first. Each is {t, town, name, part, parts, rows, long, at}. */
 function streets(t, name) {
@@ -75,7 +76,7 @@ async function hood(town, at) {
   if (!o) return null;
   const me = { area: true, town, name: o.area, en: o.en, part: 0, at: o.at, next: o.next };
   if (!towns[town].how) return { ...me, unmeasured: true };
-  const [t, pages] = await Promise.all([load(town), get(`pictures/${town}/areas.json`)]), says = tools(t).sides, rows = [], parts = [];
+  const [t, pages] = await Promise.all([load(town), get(`pictures/${town}/areas.json`)]), says = p => tools(t).sides({ ...p, rebuilt: 0 }), rows = [], parts = [];
   for (const p of t.rows) {
     const [x, y] = flat(p.xy[0], o.at); if (Math.max(Math.abs(x), Math.abs(y)) > RADIUS + 1000 + p.length_m) continue; // a long stretch can start far away and still pass here
     const m = p.length_m * inside(p.xy, o.at); if (!m) continue;
@@ -184,7 +185,7 @@ function chart(o, limit) {
   for (const r of o.rows) {
     const line = r.xy.map(at);
     if (r.foot) by.ped += beside(line, 0);
-    else r.sides.forEach((w, i) => (by[{ none: 'w0', narrow: 'w1', wide: 'w3' }[says[w]] || 'unknown'] += beside(line, i ? 4 : -4))); // y grows downwards, so the left side is on the minus side
+    else today(r).forEach((w, i) => (by[{ none: 'w0', narrow: 'w1', wide: 'w3' }[says[w]] || 'unknown'] += beside(line, i ? 4 : -4))); // y grows downwards, so the left side is on the minus side
   }
   return `<svg class="chart" viewBox="0 0 ${WIDE} ${HIGH}" role="img" aria-label="${esc(W('map', { name: called(o) }))}">${Object.entries(by).filter(([, d]) => d).map(([c, d]) => `<path d="${d}" stroke="var(--${c})" stroke-width="5"/>`).join('')}</svg>`;
 }

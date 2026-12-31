@@ -95,6 +95,7 @@
  "route.gap": {"en": "For {n}% of the route shown, no source says whether there is a sidewalk.", "el": "Για το {n}% της διαδρομής που φαίνεται, καμία πηγή δεν λέει αν υπάρχει πεζοδρόμιο."},
  "route.sidewalk": {"en": "Sidewalk, {w}", "el": "Πεζοδρόμιο, {w}"},
  "route.kind.none_here": {"en": "No sidewalk on that side", "el": "Χωρίς πεζοδρόμιο σε αυτή την πλευρά"},
+ "route.rebuilt": {"en": "Rebuilt since the recording", "el": "Ανακατασκευάστηκε μετά την καταγραφή"},
  "route.cross.both_ends": {"en": "Crossings, ramps at both ends", "el": "Διασχίσεις με ράμπες στις δύο άκρες"},
  "route.cross.one_end": {"en": "Crossings, ramp at one end", "el": "Διασχίσεις με ράμπα στη μία άκρη"},
  "route.cross.none": {"en": "Crossings, no ramp at either end", "el": "Διασχίσεις χωρίς ράμπα σε καμία άκρη"},

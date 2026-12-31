@@ -43,6 +43,7 @@
   "en": "How to read this",
   "el": "Πώς διαβάζεται"
  },
+ "districts.note.rebuilt": {"en": "Streets whose sidewalks were rebuilt after the survey still count with the widths from before.", "el": "Δρόμοι με πεζοδρόμια που ανακατασκευάστηκαν μετά την αποτύπωση μετρούν ακόμη με τα πλάτη πριν από τα έργα."},
  "districts.note.share": {
   "en": "The share is of the streets where the survey describes both sides, not of the whole district. Pedestrian streets and steps are left out.",
   "el": "Το ποσοστό αφορά τους δρόμους όπου η αποτύπωση περιγράφει και τις δύο πλευρές, όχι όλη την κοινότητα. Δεν περιλαμβάνονται πεζόδρομοι και σκάλες."

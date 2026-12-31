@@ -106,7 +106,7 @@ def links(out, texts, known, about, C, preview):
 def content(texts, lang, shown):
     """shown: the end of the address of a game between two neighbourhoods to look at, or nothing."""
     esc = html.escape; T = lambda key: esc(texts[f'duel.{key}'][lang].replace('{n}', str(MARGIN)))
-    notes = ''.join(f'<li>{T("note." + k)}</li>' for k in ('rounds', 'limit', 'unknown', 'fair', 'area', 'clear', 'link'))
+    notes = ''.join(f'<li>{T("note." + k)}</li>' for k in ('rounds', 'limit', 'unknown', 'rebuilt', 'fair', 'area', 'clear', 'link'))
     look = f'<p class="intro"><a href="{esc(shown)}">{T("example")}</a></p>' if shown else ''
     return (f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p>{tabs("duel", texts, lang)}<h1>{T("title")}</h1><p class="intro">{T("lead")}</p><div class="tool"></div>{look}<noscript><p>{T("script")}</p></noscript>'
             + folds(fold(T('how'), f'<ul>{notes}</ul>')))

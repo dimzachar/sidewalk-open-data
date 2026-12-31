@@ -10,7 +10,8 @@ homes/<town>.json        the streets and their widths, from the open dataset, in
     alike       whether the source was read only where both sides of a street are alike ("alike_only" in the map of the town's file). Then no share is given around a place
     widths      [figure, least, most] of each different width. rows point into it, and 0 is unknown
     names       street names. rows point into it, and 0 is a street without a name
-    rows        [id, name, district or 0, metres, left, right, 1 for a pedestrian street or 2 for steps, line], and the line is in millionths of a degree: the first point, then each step
+    rows        [id, name, district or 0, metres, left, right, 1 for a pedestrian street or 2 for steps, line], and the line is in millionths of a degree: the first point, then each step. A 1 after it
+                where the sidewalks were rebuilt after the recording (data/rebuilt/): the share around a place counts these widths, and nothing about the street itself does
     sources, credit, year
 homes/<town>-near.json   what OpenStreetMap adds, apart from the widths because some towns do not allow them in one file:
     places      [0 for a school or 1 for a health service, name or null, longitude, latitude], as for the walks to school
@@ -39,7 +40,7 @@ def streets(town, t, rows, lines, districts, headline, about, sources):
         pair = [None, None] if s['on_foot'] else B.sidewalks(s)
         for w in pair:
             if w: kinds.add(w['kind']); used.add(w['source'])
-        out.append([s['id'], names.setdefault(s['street_name'], len(names)), int(districts.get(s['id'], 0)), round(s['length_m'], 1), *map(width, pair), FOOT[s['on_foot']], steps(line)])
+        out.append([s['id'], names.setdefault(s['street_name'], len(names)), int(districts.get(s['id'], 0)), round(s['length_m'], 1), *map(width, pair), FOOT[s['on_foot']], steps(line), *([1] if 'rebuilt_by' in s else [])])
     how = 'survey' if 'surveyed' in kinds else 'drawing' if kinds else None; upto = 'or less' in headline
     return {'how': how, 'limit': B.LIMITS.get(t['map'].get('walk_classes'), 1.5), 'reach': 'up_to' if upto else 'usually' if 'outline' in kinds else 'under',
             'marks': any(w and w[0] == 'none' for w in widths), 'own': t.get('compare', {}).get('why'), 'alike': t['map'].get('alike_only', False), 'year': t['map'].get('surveyed'),
@@ -71,7 +72,7 @@ def example(out):
 def content(texts, lang, shown):
     esc = html.escape; T = lambda key: esc(texts[f'homes.{key}'][lang])
     look = f'<p id="example-{lang}"><a href="{esc(shown)}">{T("example")}</a></p>' if shown else ''
-    notes = ''.join(f'<li>{T("note." + k)}</li>' for k in ('circle', 'share', 'fair', 'clear', 'way', 'places', 'steps', 'private'))
+    notes = ''.join(f'<li>{T("note." + k)}</li>' for k in ('circle', 'share', 'rebuilt', 'fair', 'clear', 'way', 'places', 'steps', 'private'))
     return (f'<p><a href="./">{esc(texts["open.back"][lang])}</a></p>{tabs("homes", texts, lang)}<h1>{T("title")}</h1><p>{T("lead")}</p><div class="tool"></div>{look}<noscript><p>{T("script")}</p></noscript>'
             + folds(fold(T('how'), f'<ul>{notes}</ul>')))
 

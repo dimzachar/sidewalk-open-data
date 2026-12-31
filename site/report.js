@@ -56,7 +56,7 @@ const Report = (() => {
     const { T, num, walks, walked, narrow, sees, wide, road } = t;
     if (sees('walk')) {
       const own = Summary.rows, crete = t.can('summary'), sides = crete ? own.sides : walks, needs = crete ? own.street : walked, thin = crete ? own.narrow : p => sides(p).every(c => c && narrow.includes(c));
-      const ink = p => !needs(p) ? 'unknown' : thin(p) ? 'bad' : sides(p).some(c => c && c !== 'none' && !narrow.includes(c)) && !(crete && own.narrow(p)) ? 'ok' : 'unknown';
+      const ink = p => !needs(p) || p.rebuilt ? 'unknown' : thin(p) ? 'bad' : sides(p).some(c => c && c !== 'none' && !narrow.includes(c)) && !(crete && own.narrow(p)) ? 'ok' : 'unknown';
       const none = t.classes.includes('none'), limit = num(crete ? 1.5 : Brief.limit(narrow, t.classes).at);
       return { ink, keys: [['bad', T(none ? 'council.key.bad' : 'council.key.bad_only', { w: limit })], ['ok', T('council.key.ok')], ['unknown', T('council.key.unknown')]] };
     }
@@ -294,7 +294,7 @@ const Report = (() => {
     list.querySelector('ul')?.insertAdjacentHTML('beforeend', guide(t) + surveyed(t) + partsLeft(t) + checked(t) + mapped(t));
     const swatch = k => `<svg viewBox="0 0 9 3" aria-hidden="true"><path d="M0 1.5h9" stroke="${INK[k][0]}" stroke-width="${INK[k][1] * 1.3}"/></svg>`;
     const html = `<div class="top"><div><p class="kind">${T(walk ? 'council.kind' : 'council.kind_streets')}</p><h1>${T('area.' + area)}</h1><p>${where ? where + '<br>' : ''}${T('council.made', { day })}<br>${T('council.scan')} ${link.replace('https://', '').split('?')[0]}</p></div>${qr}</div>
-      ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang], own.town_hall?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}
+      ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}${walk ? ` ${Fit.since(t.rows, T).replace(/<.*?>/g, '')}` : ''}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang], own.town_hall?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}
       <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>${top.spots.length > 1 ? `1–${top.spots.length}` : 1}</b> ${T(top.spots.length > 1 ? 'council.key.numbers' : 'council.key.number')}</span>` : ''}</figcaption></figure>
       ${walk ? `<h2>${T('council.figures')}</h2>${list.innerHTML}` : ''}${top?.html || ''}${pressed}${gap}${near}${plan}${unknown}${asked}
       <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + words.clear + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;
