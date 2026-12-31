@@ -1,0 +1,17 @@
+{
+ "kind": "feature",
+ "towns": [
+  "acharnes",
+  "agios-nikolaos",
+  "athens",
+  "chaidari",
+  "chania",
+  "dafni-ymittos",
+  "irakleio",
+  "larissa",
+  "lykovrysi-pefki",
+  "rethymno"
+ ],
+ "en": "The lists of the ten worst streets now name the school, hospital or other health service beside a street, where there is one. The order of the streets is the same as before.",
+ "el": "Οι λίστες με τους δέκα χειρότερους δρόμους γράφουν πλέον ποιο σχολείο, νοσοκομείο ή άλλη μονάδα υγείας είναι δίπλα σε έναν δρόμο, όπου υπάρχει. Η σειρά των δρόμων είναι ίδια με πριν."
+}
