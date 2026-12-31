@@ -8,7 +8,7 @@ Overture leaves out a museum or a town hall that is mapped only as a point. A ne
 name        as OpenStreetMap has it in Greek. A place without a Greek name is left out
 name_en     its English name there, blank when it has none
 also        its other Greek names and its short ones, with ";" between them, and those of SAID
-kind        what it is: metro, train, bus (the long-distance coaches), harbour, town_hall, university, museum, theatre, stadium, beach, park, square or sight
+kind        what it is: metro, train, old_train (a station without trains), bus (the long-distance coaches), harbour, town_hall, university, museum, theatre, stadium, beach, park, square or sight
 osm         the OpenStreetMap element, such as w24353997
 lon, lat    the middle of the place, and wide, high: its size in degrees, blank for a point
 
@@ -41,6 +41,19 @@ KINDS = [('metro', 'infrastructure', 'transit', ('subway_station',), None),
            for where in (('building', None, None), ('land_use', 'developed', None), ('infrastructure', 'barrier', None), ('land', None, None)))]
 BARE = re.compile(r'^(το |δημοτικό )?(πάρκο|παρκο|κήπος|άλσος|αλσος|παιδική χαρά|πλατεία|παρκάκι|αγορά)$', re.I)      # says only what it is, and not which
 MIXED = re.compile('[A-Za-z][α-ωά-ώΑ-Ω]|[α-ωά-ώΑ-Ω][A-Za-z]')      # what greek() could not put right, as a Greek letter in an English name
+# what OpenStreetMap says of a place and is not so, or not so any more. Overture does not tell that a place is closed or being built. Looked up on 31 December 2026
+GONE = {'w179579431': 'Θέατρο Badminton, pulled down in 2026', 'w308927765': 'a stadium in Evosmos that was never finished', 'w279408568': 'the new town hall of Chalandri, still being built', 'w344670353': 'a restaurant called Το Λιμάνι',
+        'w556550468': 'the coast guard of Igoumenitsa', 'w550933373': 'an events hall called Νέο Κάστρο', 'n2706024761': 'the quay of a company', 'n11186522012': 'a company with launches', 'n3780689833': 'the garage of the city buses of Larissa',
+        'r8404688': 'the whole Messenian Gulf, as a beach', 'w176783561': 'the halls of residence in Patras'}
+KIND = {'w933605132': 'sight',      # the lake of Agios Nikolaos, mapped as a marina
+        **dict.fromkeys(('w98651223', 'w920233327', 'w122991715', 'n13951071525', 'n13951071535'), 'old_train')}      # Argos, Tripoli and Kalamata: the regular trains stopped in 2010 and 2011 and had not come back (To Vima, 8 June 2026)
+ENGLISH = {'n525511598': 'KTEL - Athens Intercity Bus Station Terminal B (Liosion)', 'w256889678': 'KTEL Attikis', 'w1069616183': 'Firka Fortress'}      # they had the name of another place
+SLIPS = {'Παρακσευής': 'Παρασκευής', 'Αρχαιολογκό': 'Αρχαιολογικό', 'Λεοφορείων': 'Λεωφορείων', 'Λεωφορείω': 'Λεωφορείων', 'Λεωφορέων': 'Λεωφορείων', 'Νοελληνικης': 'Νεοελληνικής', 'ΒΕΝΙΧΕΛΟΥ': 'ΒΕΝΙΖΕΛΟΥ', 'Ορεστάδας': 'Ορεστιάδας', 'ΠαλΑιός': 'Παλαιός',
+         'Unevrsity': 'University', 'Archaelogical': 'Archaeological', 'Forum, Thessaloni': 'Forum, Thessaloniki'}
+def spelt(s):
+    s = ' '.join(s.replace('´Ο', 'Ό').replace('`', '').split())
+    for wrong, right in SLIPS.items(): s = re.sub(rf'\b{re.escape(wrong)}\b', right, s)
+    return s
 OTHER = re.compile('ΧΥΤΑ|Φυλακών|Αστεροσκοπείου|Eat & Meet')      # called a government house or a market, and neither
 
 def table(theme, kind, release):
@@ -54,11 +67,12 @@ def kind_of(what, x, name):
 
 def rows(what, found):
     for x in found:
-        source, names, common = x['sources'][0], x['names'], dict(x['names']['common'] or []); name = ' '.join(greek(next((n for n in (common.get('el'), names['primary']) if n and GREEK.search(n)), '')).replace('´Ο', 'Ό').replace('`', '').split())
-        if source['dataset'] != 'OpenStreetMap' or not name or BARE.match(name) or OTHER.search(name) or MIXED.search(name) or not (kind := kind_of(what, x, name)): continue
-        also = [' '.join(greek(n).split()) for n in (names['primary'], *(r['value'] for r in names['rules'] or [] if r['variant'] in ('short', 'alternate', 'official')), *SAID.get(name, '').split(';')) if n and GREEK.search(n) and not MIXED.search(greek(n))]
+        source, names, common = x['sources'][0], x['names'], dict(x['names']['common'] or []); osm = source['record_id'].split('@')[0]
+        name = spelt(greek(next((n for n in (common.get('el'), names['primary']) if n and GREEK.search(n)), '')))
+        if source['dataset'] != 'OpenStreetMap' or osm in GONE or not name or BARE.match(name) or OTHER.search(name) or MIXED.search(name) or not (kind := kind_of(what, x, name)): continue
+        also = [spelt(greek(n)) for n in (names['primary'], *(r['value'] for r in names['rules'] or [] if r['variant'] in ('short', 'alternate', 'official')), *SAID.get(name, '').split(';')) if n and GREEK.search(n) and not MIXED.search(greek(n))]
         b = x['bbox']; wide, high = b['xmax'] - b['xmin'], b['ymax'] - b['ymin']
-        yield {'name': name, 'name_en': english(common.get('en', '')), 'also': ';'.join(n for n in dict.fromkeys(also) if n != name), 'kind': kind, 'osm': source['record_id'].split('@')[0],
+        yield {'name': name, 'name_en': ENGLISH.get(osm) or spelt(english(common.get('en', ''))), 'also': ';'.join(n for n in dict.fromkeys(also) if n != name), 'kind': KIND.get(osm, kind), 'osm': osm,
                'lon': round((b['xmin'] + b['xmax']) / 2, 5), 'lat': round((b['ymin'] + b['ymax']) / 2, 5), 'wide': round(wide, 5) or '', 'high': round(high, 5) or ''}
 
 if __name__ == '__main__':

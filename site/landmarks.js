@@ -5,6 +5,7 @@ const Landmarks = (() => {
   // what a kind of place is called. The Greek words are found in Latin letters too
   const CALLED = {
     metro: 'μετρο ηλεκτρικοσ σταθμοσ metro subway station', train: 'σταθμοσ τρενο οσε σιδηροδρομικοσ train railway station', harbour: 'λιμανι λιμενασ μαρινα harbour harbor port marina', bus: 'κτελ λεωφορεια σταθμοσ υπεραστικα bus coach station',
+    old_train: 'σταθμοσ τρενο οσε σιδηροδρομικοσ train railway station',
     town_hall: 'δημαρχειο δημοσ town city hall', university: 'πανεπιστημιο σχολη university', museum: 'μουσειο πινακοθηκη museum gallery', stadium: 'σταδιο γηπεδο stadium', sight: '', theatre: 'θεατρο theatre theater', beach: 'παραλια πλαζ ακτη beach', park: 'παρκο αλσοσ κηποσ park garden', square: 'πλατεια πλ square',
   };
   const LITTLE = new Set('ο η το οι τα του τησ των στο στη στην the of at in'.split(' ')); // "Πεδίον του Άρεως" and "Πεδίον Άρεως" are one name
