@@ -139,7 +139,7 @@ def test_a_visitor_goes_from_the_map_to_a_street_as_text_and_back(visit):
     page.click('#g-town > summary'); page.click('#g-pages > summary'); page.click('a[data-t="list.link"]'); page.wait_for_url('**/streets')
     assert page.get_attribute('html', 'lang') == 'el' and page.locator('main:visible').count() == 1
     page.get_by_role('link', name='Αθήνα', exact=True).click(); page.wait_for_url('**/streets/el/athens')
-    page.locator('main ul a').first.click(); page.wait_for_selector('main table')
+    page.locator('main .fold > summary').first.click(); page.locator('main ul a').first.click(); page.wait_for_selector('main table')
     page.click('#lang'); page.wait_for_url('**/streets/en/athens/1-1')
     row = page.get_by_role('rowheader').get_by_role('link').first; street = page.locator('main h2').first.inner_text()
     row.click(); page.wait_for_function("n => document.querySelector('#card h3')?.textContent === n", arg=street)

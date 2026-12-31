@@ -1,6 +1,6 @@
 {
  "open.towns.all": {"en": "Files, terms and credit of each town", "el": "Αρχεία, όροι και αναφορά πηγής κάθε πόλης"},
- "open.rule.marks": {"en": "What is in the way is not a width. No source says what width is left there. A side without a mark is unknown, not free.", "el": "Το τι εμποδίζει δεν είναι πλάτος. Καμία πηγή δεν λέει πόσο πλάτος μένει εκεί. Μια πλευρά χωρίς σημείωση είναι άγνωστη, όχι ελεύθερη."},
+ "open.rule.marks": {"en": "What is in the way is not a width: no source says what is left there. A side without a mark is unknown, not free.", "el": "Το τι εμποδίζει δεν είναι πλάτος: καμία πηγή δεν λέει πόσο μένει εκεί. Μια πλευρά χωρίς σημείωση είναι άγνωστη, όχι ελεύθερη."},
  "open.marks": {"en": "Table: obstacles, guide path, condition, ramps and vehicles on the sidewalk: marks.csv", "el": "Πίνακας: εμπόδια, όδευση τυφλών, κατάσταση, ράμπες και οχήματα στο πεζοδρόμιο: marks.csv"},
  "open.marks.lead": {"en": "One row for each thing that a source marks on a sidewalk beside its width. Only the towns that say so in the list above have such rows. The sources looked for different things in different ways, so do not compare towns.", "el": "Μία γραμμή για καθετί που σημειώνει μια πηγή σε ένα πεζοδρόμιο, πέρα από το πλάτος. Τέτοιες γραμμές έχουν μόνο οι πόλεις που το αναφέρουν στη λίστα πιο πάνω. Οι πηγές έψαξαν διαφορετικά πράγματα με διαφορετικούς τρόπους, γι’ αυτό μη συγκρίνετε πόλεις."},
  "open.town.marks": {"en": "Also marked:", "el": "Σημειώνονται επίσης:"},
@@ -181,5 +181,7 @@
  "open.only_map.beside": {"en": "where the municipality’s plan marks bins or a kiosk", "el": "πού σημειώνει το σχέδιο του δήμου κάδους ή περίπτερο"},
  "open.only_map.visits": {"en": "what the accessibility plan’s visits found on some streets: the width that obstacles leave, the paving, trees and poles", "el": "τι βρήκαν σε ορισμένους δρόμους οι επισκέψεις του Σχεδίου Αστικής Προσβασιμότητας: το πλάτος που αφήνουν τα εμπόδια, το δάπεδο, τα δέντρα και οι στύλοι"},
  "open.only_map.own_check": {"en": "the city’s own check of some of its sidewalks, from the draft of its accessibility plan", "el": "ο έλεγχος μέρους των πεζοδρομίων από τον ίδιο τον δήμο, από το προσωρινό Σχέδιο Αστικής Προσβασιμότητας"},
- "open.only_map.proposed_works": {"en": "the sidewalk works that the accessibility plan proposes, which are not today’s state", "el": "τα έργα σε πεζοδρόμια που προτείνει το Σχέδιο Αστικής Προσβασιμότητας, που δεν είναι η σημερινή κατάσταση"}
+ "open.only_map.proposed_works": {"en": "the sidewalk works that the accessibility plan proposes, which are not today’s state", "el": "τα έργα σε πεζοδρόμια που προτείνει το Σχέδιο Αστικής Προσβασιμότητας, που δεν είναι η σημερινή κατάσταση"},
+ "open.terms.short": {"en": "Each town has terms of its own. Name the source of every town you use.", "el": "Κάθε πόλη έχει δικούς της όρους. Αναφέρετε την πηγή κάθε πόλης που χρησιμοποιείτε."},
+ "open.download": {"en": "What is inside, and files for Excel", "el": "Τι περιέχει, και αρχεία για το Excel"}
 }

@@ -1,11 +1,11 @@
 {
- "compare.data": {"en": "All towns in one format, also for programs", "el": "Όλες οι πόλεις σε μία μορφή, και για προγράμματα"},
+ "compare.data": {"en": "All towns as open data", "el": "Όλες οι πόλεις ως ανοικτά δεδομένα"},
  "compare.link": {"en": "Grades of the towns", "el": "Οι βαθμοί των πόλεων"},
  "compare.title": {"en": "Sidewalks graded A to F: Greek towns compared", "el": "Βαθμοί A έως F για τα πεζοδρόμια: σύγκριση ελληνικών πόλεων"},
- "compare.lead": {"en": "How much of each town has no sidewalk, or a narrow one. Only towns that were measured in the same way are graded and ranked.", "el": "Σε πόσο μέρος κάθε πόλης δεν υπάρχει πεζοδρόμιο ή είναι στενό. Βαθμό και θέση παίρνουν μόνο πόλεις που μετρήθηκαν με τον ίδιο τρόπο."},
+ "compare.lead": {"en": "How much of each town has no sidewalk, or a narrow one. Only towns measured in the same way are graded.", "el": "Πόσο μέρος κάθε πόλης δεν έχει πεζοδρόμιο ή το έχει στενό. Βαθμό παίρνουν μόνο πόλεις που μετρήθηκαν με τον ίδιο τρόπο."},
  "compare.count": {"en": "{n} of the {all} towns on the map can be compared fairly today. The others are listed below, each with the reason.", "el": "Από τις {all} πόλεις του χάρτη, δίκαια μπορούν να συγκριθούν σήμερα οι {n}. Οι άλλες αναφέρονται πιο κάτω, καθεμία με τον λόγο."},
- "compare.whole": {"en": "Whole towns: no sidewalk, or one under {limit} m", "el": "Ολόκληρες πόλεις: χωρίς πεζοδρόμιο ή με πεζοδρόμιο κάτω από {limit} μ."},
- "compare.centre": {"en": "Town centres: no sidewalk, or one under {limit} m", "el": "Κέντρα πόλεων: χωρίς πεζοδρόμιο ή με πεζοδρόμιο κάτω από {limit} μ."},
+ "compare.whole": {"en": "Whole towns: no sidewalk, or under {limit} m", "el": "Ολόκληρες πόλεις: χωρίς πεζοδρόμιο ή κάτω από {limit} μ."},
+ "compare.centre": {"en": "Town centres: no sidewalk, or under {limit} m", "el": "Κέντρα πόλεων: χωρίς πεζοδρόμιο ή κάτω από {limit} μ."},
  "compare.second": {"en": "The widths of {towns} do not split at {first} m, so there is also a list with the limit {limit} m. Its figures cannot be set beside those of the other lists.", "el": "Τα πλάτη για: {towns} δεν χωρίζονται στο {first} μ., γι’ αυτό υπάρχει και λίστα με όριο το {limit} μ. Τα ποσοστά της δεν συγκρίνονται με αυτά των άλλων λιστών."},
  "compare.none": {"en": "No sidewalk", "el": "Χωρίς πεζοδρόμιο"},
  "compare.under": {"en": "Under {limit} m", "el": "Κάτω από {limit} μ."},
@@ -37,5 +37,5 @@
  "compare.why.unread": {"en": "Less than half of the street sides were measured.", "el": "Μετρήθηκαν λιγότερες από τις μισές πλευρές δρόμων."},
  "compare.why.classes": {"en": "The survey does not say which sidewalks are under {first} m, and no other town can be compared at another limit.", "el": "Η αποτύπωση δεν λέει ποια πεζοδρόμια είναι κάτω από {first} μ., και καμία άλλη πόλη δεν συγκρίνεται σε άλλο όριο."},
  "compare.why.alone": {"en": "No other town was measured in the same way yet.", "el": "Καμία άλλη πόλη δεν μετρήθηκε ακόμη με τον ίδιο τρόπο."},
- "compare.built": {"en": "Made on {day}. The page updates itself when a town is added.", "el": "Δημιουργήθηκε στις {day}. Η σελίδα ανανεώνεται μόνη της όταν προστίθεται πόλη."}
+ "compare.built": {"en": "Made on {day}.", "el": "Δημιουργήθηκε στις {day}."}
 }

@@ -1,5 +1,5 @@
 {
- "grades.rule": {"en": "A when at most {A}% of the measured street sides have no sidewalk or one under {w} m, B up to {B}%, C up to {C}%, D up to {D}%, and F above that.", "el": "A όταν έως το {A}% των πλευρών δρόμου που μετρήθηκαν δεν έχει πεζοδρόμιο ή έχει πλάτος κάτω από {w} μ., B έως {B}%, C έως {C}%, D έως {D}% και F πάνω από αυτό."},
+ "grades.rule": {"en": "A when at most {A}% of the measured street sides have no sidewalk or one under {w} m, B up to {B}%, C up to {C}%, D up to {D}%, F above that.", "el": "A όταν έως το {A}% των πλευρών δρόμου που μετρήθηκαν δεν έχει πεζοδρόμιο ή το έχει κάτω από {w} μ., B έως {B}%, C έως {C}%, D έως {D}%, F πάνω από αυτό."},
  "grades.lead": {"en": "The grade:", "el": "Ο βαθμός:"},
  "grades.grade": {"en": "Grade", "el": "Βαθμός"},
  "grades.title": {"en": "{town}: grade {grade} for its sidewalks", "el": "{town}: βαθμός {grade} για τα πεζοδρόμια"},

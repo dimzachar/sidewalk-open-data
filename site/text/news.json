@@ -1,7 +1,7 @@
 {
  "news.link": {"en": "What is new", "el": "Τι νέο υπάρχει"},
  "news.title": {"en": "What is new on the sidewalk map", "el": "Τι νέο υπάρχει στον χάρτη πεζοδρομίων"},
- "news.lead": {"en": "Towns that were added, and new things to do with the map. The newest day comes first.", "el": "Πόλεις που προστέθηκαν και νέες δυνατότητες του χάρτη. Πρώτη εμφανίζεται η πιο πρόσφατη ημέρα."},
+ "news.lead": {"en": "New towns and new things to do with the map, the newest first.", "el": "Νέες πόλεις και νέες δυνατότητες του χάρτη, με πρώτες τις πιο πρόσφατες."},
  "news.feed": {"en": "Follow with a feed reader (RSS)", "el": "Παρακολούθηση με πρόγραμμα ανάγνωσης ροών (RSS)"},
  "news.feature": {"en": "New features", "el": "Νέες δυνατότητες"},
  "news.town": {"en": "New towns", "el": "Νέες πόλεις"},

@@ -83,7 +83,7 @@ def test_without_a_town_the_address_leads_to_the_lists_of_all_towns(visit, addre
 
 @pytest.mark.parametrize('locale, to', [('en-GB', '/compare'), ('el-GR', '/el/compare')])
 def test_a_list_leads_to_those_of_other_towns(visit, locale, to):
-    page = visit(390, 844, town='', locale=locale); page.goto(page.site + 'worst/rafina'); page.get_by_role('link', name=TEXT['worst.others'][locale[:2]]).click(); page.wait_for_url(f'**{to}')
+    page = visit(390, 844, town='', locale=locale); page.goto(page.site + 'worst/rafina'); page.locator('main:visible .fold > summary', has_text=TEXT['worst.same'][locale[:2]]).click(); page.get_by_role('link', name=TEXT['worst.others'][locale[:2]]).click(); page.wait_for_url(f'**{to}')
     assert page.locator('main:visible h1').inner_text() == TEXT['compare.title'][locale[:2]] and not page.problems
 
 def test_metres_without_any_sidewalk_are_named_only_where_there_are_some():

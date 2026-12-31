@@ -13,7 +13,7 @@ from address import SITE
 from page_folds import fold
 
 KINDS = ('feature', 'town')
-FIRST = 5      # so many of the newest are open to read. The others wait in folds, by day and kind
+FIRST = 3      # so many of the newest are open to read. The others wait in folds, by day and kind
 MONTHS = {'en': 'January February March April May June July August September October November December'.split(),
           'el': 'Ιανουαρίου Φεβρουαρίου Μαρτίου Απριλίου Μαΐου Ιουνίου Ιουλίου Αυγούστου Σεπτεμβρίου Οκτωβρίου Νοεμβρίου Δεκεμβρίου'.split()}
 

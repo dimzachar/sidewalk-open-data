@@ -17,7 +17,7 @@ def test_it_says_what_the_page_of_the_list_says():
         page, x = (SITE / f'worst/{town}.html').read_text(encoding='utf8'), read(f'embed/worst/{town}.json')
         for lang in ('el', 'en'):
             main = W.html.unescape(re.search(rf'<main lang="{lang}".*?</main>', page, re.S)[0]); w = x[lang]
-            assert re.findall(r'<h2>([^<]*)</h2><b>([\d.]+) .*?<span class="s">(.*?)</span>', main) == [(r['name'], figure(r['bad'], lang), r['widths']) for r in w['rows']] and len(w['rows']) == W.TOP, town
+            assert re.findall(r'<h2>([^<]*)</h2><b>([\d.]+) .*?<p class="widths">(.*?)</p>', main) == [(r['name'], figure(r['bad'], lang), r['widths'][0].upper() + r['widths'][1:]) for r in w['rows']] and len(w['rows']) == W.TOP, town
             assert w['rule'] in main and TEXT['worst.unread'][lang] in w['from']
             for part in w['from'].split(TEXT['worst.unread'][lang]): assert part.strip() and part.strip() in main, (town, part)
             assert all(r['href'][1:] in main for r in w['rows'])

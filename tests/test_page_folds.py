@@ -5,17 +5,27 @@ import pytest
 import town_files
 
 ROOT = Path(__file__).parent.parent
-PAGES = ['stops', 'schools', 'health', 'homes', 'duel', 'compare', 'space', 'coverage', 'athens-districts', 'data', 'news', 'terms', 'privacy']
+PAGES = ['stops', 'schools', 'health', 'homes', 'duel', 'compare', 'space', 'coverage', 'athens-districts', 'data', 'news', 'terms', 'privacy', 'worst/rafina', 'streets/en/athens']
 CHOICES = "[...document.querySelectorAll('main:not([hidden]) :is(a, button, input, summary)')].filter(e => e.checkVisibility()).length"
 
 @pytest.mark.parametrize('name', PAGES)
 @pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
 def test_a_page_opens_short_and_every_fold_opens_and_fits(visit, name, locale):
     page = visit(390, 844, locale=locale); page.goto(page.site + name); main = page.locator('main:visible')
-    assert len(main.inner_text().split()) <= 420 and page.evaluate(CHOICES) <= 32 and page.evaluate('document.documentElement.scrollHeight') <= 844 * 3.5
+    assert len(main.inner_text().split()) <= 280 and page.evaluate(CHOICES) <= 32 and page.evaluate('document.documentElement.scrollHeight') <= 844 * 3.5
     for fold in main.locator('.fold > summary').all(): fold.click()
     assert main.locator('.fold:not([open])').count() == 0
     page.set_viewport_size({'width': 320, 'height': 640}); assert page.evaluate('document.documentElement.scrollWidth') <= 320 and not page.problems
+
+@pytest.mark.parametrize('lang', ['en', 'el'])
+def test_the_list_of_towns_opens_with_those_that_have_widths_of_today(visit, lang):
+    page = visit(390, 844, locale={'en': 'en-GB', 'el': 'el-GR'}[lang]); page.goto(page.site + 'streets'); main = page.locator('main:visible'); fold = main.locator('.fold')
+    assert main.locator('ul a:visible').count() and len(main.inner_text().split()) <= 400 and not fold.locator('a').first.is_visible()
+    fold.locator('> summary').click(); assert fold.locator('a:visible').count() == int(fold.locator('summary b').inner_text()) and not page.problems
+
+def test_the_guide_of_the_tables_opens_from_a_table(visit):
+    page = visit(390, 844); page.goto(page.site + 'streets/en/athens/1-1'); page.locator('main > p > a[href$="#how"]').click(); page.wait_for_url('**/streets/en/athens#how')
+    page.wait_for_selector('#how[open]'); assert page.locator('details[open]').count() == 1
 
 def one(name):
     """The address of one school, hospital or stop, whose page also has folds."""

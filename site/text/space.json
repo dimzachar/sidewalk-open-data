@@ -1,6 +1,6 @@
 {
  "space.title": {"en": "How much of the street is sidewalk?", "el": "Πόσο από τον δρόμο είναι πεζοδρόμιο;"},
- "space.lead": {"en": "How the width of a street is shared between the road and its two sidewalks, in the towns where all three were measured in metres.", "el": "Πώς μοιράζεται το πλάτος ενός δρόμου ανάμεσα στο οδόστρωμα και τα δύο πεζοδρόμια, στις πόλεις όπου και τα τρία μετρήθηκαν σε μέτρα."},
+ "space.lead": {"en": "The road’s and the two sidewalks’ share of a street’s width, in the towns where all three were measured in metres.", "el": "Τι μερίδιο του πλάτους έχουν το οδόστρωμα και τα δύο πεζοδρόμια, στις πόλεις όπου και τα τρία μετρήθηκαν σε μέτρα."},
  "space.order": {"en": "This is not a ranking. The towns were measured in different ways and on different kinds of streets, so they are in alphabetical order, and a higher figure does not prove that a town gives more space to people on foot.", "el": "Αυτή δεν είναι κατάταξη. Οι πόλεις μετρήθηκαν με διαφορετικούς τρόπους και σε διαφορετικά είδη δρόμων. Γι’ αυτό είναι σε αλφαβητική σειρά, και ένα μεγαλύτερο ποσοστό δεν αποδεικνύει ότι μια πόλη δίνει περισσότερο χώρο στους πεζούς."},
  "space.order.short": {"en": "This is not a ranking: the towns were measured in different ways.", "el": "Δεν είναι κατάταξη: οι πόλεις μετρήθηκαν με διαφορετικούς τρόπους."},
  "space.surveyed": {"en": "From the municipality’s own figures", "el": "Από τα στοιχεία του ίδιου του δήμου"},
@@ -34,11 +34,10 @@
  "space.little.about": {"en": "Less than {least} km of streets have an exact width for the road and both sidewalks.", "el": "Λιγότερα από {least} χλμ. δρόμων έχουν ακριβές πλάτος για το οδόστρωμα και τα δύο πεζοδρόμια."},
  "space.none": {"en": "No exact widths for the whole street", "el": "Χωρίς ακριβή πλάτη για όλο τον δρόμο"},
  "space.none.about": {"en": "Here the map has ranges, such as 1 to 2 m, planned widths, or widths of only a part of the street.", "el": "Εδώ ο χάρτης έχει εύρη, όπως 1 έως 2 μ., προβλεπόμενα πλάτη ή πλάτη μόνο για ένα μέρος του δρόμου."},
- "space.compare": {"en": "See which towns can be ranked by narrow sidewalks", "el": "Δείτε ποιες πόλεις μπορούν να καταταγούν ως προς τα στενά πεζοδρόμια"},
  "space.shares": {"en": "The share of the sidewalks, town by town", "el": "Το μερίδιο των πεζοδρομίων, ανά πόλη"},
  "space.room.title": {"en": "Is there room for proper sidewalks?", "el": "Υπάρχει χώρος για σωστά πεζοδρόμια;"},
  "space.room.quote": {"en": "On {share}% of the measured streets there is room for sidewalks of 2.05 m on both sides without widening the street: {room} of {read} km.", "el": "Στο {share}% των μετρημένων δρόμων υπάρχει χώρος για πεζοδρόμια 2,05 μ. και στις δύο πλευρές χωρίς να φαρδύνει ο δρόμος: {room} από {read} χλμ."},
- "space.room.gives": {"en": "{already} km have about that already. On {fits} km the road would give the space: on {two} km it keeps room for two directions, on {one} km for one.", "el": "{already} χλμ. τα έχουν ήδη περίπου. Σε {fits} χλμ. τον χώρο θα τον έδινε το οδόστρωμα: σε {two} χλμ. μένει χώρος για δύο κατευθύνσεις, σε {one} χλμ. για μία."},
+ "space.room.gives": {"en": "{already} km have about that already. On the other {fits} km the road would give the space.", "el": "{already} χλμ. τα έχουν ήδη περίπου. Στα άλλα {fits} χλμ. τον χώρο θα τον έδινε το οδόστρωμα."},
  "space.room.credit": {"en": "By total width. All three widths are known on {of}% of the streets on the map, most of them in {town}. Parking, traffic and trees were not counted. Worked out by the sidewalk map on {day}:", "el": "Με βάση το συνολικό πλάτος. Και τα τρία πλάτη είναι γνωστά στο {of}% των δρόμων του χάρτη, οι περισσότεροι στην πόλη: {town}. Δεν υπολογίστηκαν στάθμευση, κυκλοφορία και δέντρα. Υπολογισμός από τον χάρτη πεζοδρομίων στις {day}:"},
  "space.room.towns": {"en": "Room in each town", "el": "Ο χώρος σε κάθε πόλη"},
  "space.room.towns.lead": {"en": "In alphabetical order. This is not a ranking: some towns were measured only on main streets, which are wider. Where the source gives ranges, as in Agios Nikolaos and Athens, the figure is the least that is certain.", "el": "Με αλφαβητική σειρά. Δεν είναι κατάταξη: σε μερικές πόλεις μετρήθηκαν μόνο κεντρικοί δρόμοι, που είναι φαρδύτεροι. Όπου η πηγή δίνει εύρη, όπως στον Άγιο Νικόλαο και την Αθήνα, το ποσοστό είναι το λιγότερο που είναι βέβαιο."},
@@ -62,5 +61,5 @@
  "space.room.not.drawing": {"en": "In Thessaloniki, Kalamaria and Stavroupoli, streets where the municipality’s drawing shows no sidewalk. It does not say whether one is missing there.", "el": "Στη Θεσσαλονίκη, την Καλαμαριά και τη Σταυρούπολη, δρόμους όπου το σχέδιο του δήμου δεν δείχνει πεζοδρόμιο. Δεν λέει αν εκεί λείπει."},
  "space.room.not.divided": {"en": "Pedestrian streets, steps and {km} km of divided roads, whose two halves are separate on the map.", "el": "Πεζοδρόμους, σκάλες και {km} χλμ. δρόμων με διαχωρισμό, που τα δύο ρεύματά τους είναι χωριστά στον χάρτη."},
  "space.room.see": {"en": "To check a street, press it on the map and open “See it with proper sidewalks”.", "el": "Για να ελέγξετε έναν δρόμο, πατήστε τον στον χάρτη και ανοίξτε το «Δείτε τον με σωστά πεζοδρόμια»."},
- "space.built": {"en": "Made on {day}. The page updates itself when a town is added.", "el": "Δημιουργήθηκε στις {day}. Η σελίδα ανανεώνεται μόνη της όταν προστίθεται πόλη."}
+ "space.built": {"en": "Made on {day}.", "el": "Δημιουργήθηκε στις {day}."}
 }
