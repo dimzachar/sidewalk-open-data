@@ -33,6 +33,10 @@ const SHORT: Array<[RegExp, string]> = [
 	[/(?<![α-ω])αλεξ[/.\s]+πολη/g, "αλεξανδρουπολη"],
 	[/(?<![α-ω])κων[/.\s]+νου(?![α-ω])/g, "κωνσταντινου"],
 	[/(?<![α-ω])κων[/.\s]+πολ(?=[εη])/g, "κωνσταντινουπολ"],
+	[/(?<![a-z])kon[/.\s]+nou(?![a-z])/g, "konstantinou"],
+	[/(?<![a-z])kon[/.\s]+pol(?=[ei])/g, "konstantinoupol"],
+	[/(?<![α-ω])κων\/(ν?ο?|πο?λ?)$/, "κωνσταντιν"],
+	[/(?<![a-z])kon\/(n?o?|po?l?)$/, "konstantin"],
 ];
 export const plain = (text: string) =>
 	SHORT.reduce(

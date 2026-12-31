@@ -96,4 +96,4 @@ def test_the_side_that_was_pressed_is_chosen_when_the_form_opens(visit):
 def test_a_town_with_planned_widths_only_shows_the_numbers_with_the_form(visit):
     page = ready(visit()); choose(page, 'heraklion'); page.wait_for_function("document.getElementById('ttl').textContent.includes('Heraklion')"); ready(page)
     tap(page); assert not page.locator(MARKS).count()
-    page.click('.rep summary'); page.locator(MARKS).nth(1).wait_for(); page.locator('#map .side').first.click(); assert part(page) == 'left' and not page.problems
+    page.click('.rep summary'); page.locator(MARKS).nth(1).wait_for(); still(page); page.locator('#map .side').first.click(); assert part(page) == 'left' and not page.problems

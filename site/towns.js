@@ -4,8 +4,9 @@
 const Towns = (() => {
   const AREAS = 5; // neighbourhoods with the same name in many towns do not push the streets away
   const GREEK = 'αβγδεζηικλμνξοπρστυφω', LATIN = 'avgdeziiklmnxoprstyfo';
-  // "Θεσ/νίκη" and "Κων/νου" are written so in names of streets too. The same in scripts/ask_places.py and worker/places.ts. No (?<!, which older iPhones cannot read
-  const SHORT = [[/(^|[^α-ω])θεσσ?[/.\s]+νικη/g, '$1θεσσαλονικη'], [/(^|[^a-z])thess?[/.\s]+niki/g, '$1thessaloniki'], [/(^|[^α-ω])αλεξ[/.\s]+πολη/g, '$1αλεξανδρουπολη'], [/(^|[^α-ω])κων[/.\s]+νου(?![α-ω])/g, '$1κωνσταντινου'], [/(^|[^α-ω])κων[/.\s]+πολ(?=[εη])/g, '$1κωνσταντινουπολ']];
+  // "Θεσ/νίκη" and "Κων/νου" are written so in names of streets too, and "Kon/nou" is how the page writes that in English. The same in scripts/ask_places.py and worker/places.ts. No (?<!, which older iPhones cannot read
+  const SHORT = [[/(^|[^α-ω])θεσσ?[/.\s]+νικη/g, '$1θεσσαλονικη'], [/(^|[^a-z])thess?[/.\s]+niki/g, '$1thessaloniki'], [/(^|[^α-ω])αλεξ[/.\s]+πολη/g, '$1αλεξανδρουπολη'], [/(^|[^α-ω])κων[/.\s]+νου(?![α-ω])/g, '$1κωνσταντινου'], [/(^|[^α-ω])κων[/.\s]+πολ(?=[εη])/g, '$1κωνσταντινουπολ'],
+    [/(^|[^a-z])kon[/.\s]+nou(?![a-z])/g, '$1konstantinou'], [/(^|[^a-z])kon[/.\s]+pol(?=[ei])/g, '$1konstantinoupol'], [/(^|[^α-ω])κων\/(ν?ο?|πο?λ?)$/, '$1κωνσταντιν'], [/(^|[^a-z])kon\/(n?o?|po?l?)$/, '$1konstantin']]; // the last two while it is being typed
   const plain = s => SHORT.reduce((so, [from, to]) => so.replace(from, to), s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ'));
   /** How a name sounds, so that Χανιά, Chania and Hania are one name, and so are Αιγάλεω, Aigaleo and Egaleo. */
   const sound = s => plain(s).replace(/θ/g, 'th').replace(/χ/g, 'h').replace(/ψ/g, 'ps').replace(/[α-ω]/g, c => LATIN[GREEK.indexOf(c)]).replace(/ch/g, 'h').replace(/c/g, 'k').replace(/ph/g, 'f').replace(/ks/g, 'x').replace(/o[uy]/g, 'u')

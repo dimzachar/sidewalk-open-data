@@ -36,14 +36,15 @@ def test_a_street_is_found_with_its_neighbourhood_or_region_behind_it(visit):
 
 def test_short_words_are_read_as_what_they_stand_for(visit):
     page = ready(visit(town=''))
-    for typed, street, town in (('Kifisias Ave', 'Κηφισίας', None), ('Alexandras Ave Athens', 'Αλεξάνδρας', 'athens'), ('Αριστοτέλους Θεσ/νίκη', 'Αριστοτέλους', 'thessaloniki'), ('Ermou St', 'Ερμού', None), ('Ermou Str.', 'Ερμού', None), ('Volani St.', 'Βολάνη Στ.', 'chania'), ('Κων/νου Καβάφη', 'Κωνσταντίνου Καβάφη', None)):
+    for typed, street, town in (('Kifisias Ave', 'Κηφισίας', None), ('Alexandras Ave Athens', 'Αλεξάνδρας', 'athens'), ('Αριστοτέλους Θεσ/νίκη', 'Αριστοτέλους', 'thessaloniki'), ('Ermou St', 'Ερμού', None), ('Ermou Str.', 'Ερμού', None), ('Volani St.', 'Βολάνη Στ.', 'chania'), ('Κων/νου Καβάφη', 'Κωνσταντίνου Καβάφη', None),
+                                ('Kon/nou Dimara', 'Κων/νου Δημαρά', 'patras'), ('Kon/nou Tsaldari Ilioupoli', 'Κων/νου Τσαλδάρη', 'ilioupoli'), ('Πατριάρχου Κων/πό', 'Ανθίμου Πατριάρχου Κωνσταντινουπόλεως', None), ('Str. Karaiskaki', 'Στρ. Καραϊσκάκη', 'chaidari')):
         look(page, typed); one = page.locator('#town-list li[data-street]').first
         assert one.get_attribute('data-street') == street and town in (None, one.get_attribute('data-in')), typed
     look(page, 'Θεσ/νίκη'); assert first(page).get_attribute('data-town') == 'thessaloniki'
     look(page, 'St George'); assert 'Γεωργίου' in page.locator('#town-list li[data-street]').first.inner_text() and not page.problems      # not a street called George
 
 def test_the_page_and_the_build_read_short_words_alike(visit):
-    said = ['Θεσ/νίκης', 'Θεσσ. νίκη', 'Thes/niki', 'Αλεξ/πολη', 'Κων/νου', 'Κων νου', 'ΚΩΝ/ΠΟΛΕΩΣ', 'Κων/νος', 'Εκων/νου', 'Αμθυπ/γου']
+    said = ['Θεσ/νίκης', 'Θεσσ. νίκη', 'Thes/niki', 'Αλεξ/πολη', 'Κων/νου', 'Κων νου', 'ΚΩΝ/ΠΟΛΕΩΣ', 'Κων/νος', 'Εκων/νου', 'Αμθυπ/γου', 'Kon/nou', 'KON/POLEOS', 'Kon/no', 'Κων/', 'Κων/πόλ', 'Ikon/nou']
     page = ready(visit()); assert page.evaluate('all => all.map(Towns.plain)', said) == [A.plain(s) for s in said] and A.plain(said[0]) == 'θεσσαλονικησ' and A.plain(said[6]) == 'κωνσταντινουπολεωσ'
 
 def test_older_iphones_can_read_the_scripts():
