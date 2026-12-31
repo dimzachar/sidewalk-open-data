@@ -4,7 +4,7 @@ One list for each part of the street, state and kind of source, so a survey, a m
 - A street stands where its typical width puts it: half of the metres read are as narrow or narrower. It is always a width or class that the source gives.
 - Streets with the same typical width share a place. The one with more metres that narrow comes first. A range is placed by its lower end.
 - A missing sidewalk has no width. Its metres are in missing_m, apart from unread_m, where this source says nothing.
-- Left out: pedestrian streets and steps, streets without a name, those with under LEAST metres read, estimates, OpenStreetMap and figures of low confidence.
+- Left out: streets rebuilt after the recording (rebuilt_by), pedestrian streets and steps, streets without a name, those with under LEAST metres read, estimates, OpenStreetMap and figures of low confidence.
 """
 from collections import Counter
 from math import fsum

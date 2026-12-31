@@ -32,7 +32,8 @@ def test_only_the_metres_near_the_school_count_and_pedestrian_streets_never_do()
     assert one([long, foot])['metres'][0] == pytest.approx(B.NEAR - 6, abs=3) and one([foot]) is None and one([street('a', (0, -400), (60, -400), 'none', 'none')]) is None
 
 def test_the_page_never_says_more_than_the_towns_own_columns():
-    """Counted again from the dataset with other code. A divided road is left out here, because it counts half on each carriageway."""
+    """Counted again from the dataset with other code. A divided road is left out here, because it counts half on each carriageway, and so is a street rebuilt after the recording."""
+    rebuilt = town_files.rebuilt(ROOT / 'data')
     for town in ('rafina', 'acharnes', 'chalkida'):
         rows = json.loads((ROOT / f"data/{FILES[town]['map']['file']}.geojson").read_text(encoding='utf8'))['features']; lines = [(x['properties'], LineString([metres(*c) for c in x['geometry']['coordinates']])) for x in rows]
         places = {tuple(round(v, 5) for v in reversed(p['xy'])): p for p in json.loads((ROOT / f"data/places/{FILES[town]['map']['file']}.json").read_text(encoding='utf8'))['places'] if p['kind'] == 'school'}
@@ -40,7 +41,7 @@ def test_the_page_never_says_more_than_the_towns_own_columns():
         for x in KNOWN[town]['places']:
             p = places[tuple(x['at'])]; ground = Polygon([metres(*c) for c in p['outline']]) if 'outline' in p else Point(metres(*p['xy'])); area = ground.buffer(B.NEAR); again = 0
             for q, line in lines:
-                if all(bad(q.get(f'survey_sidewalk_{side}_class_m')) for side in ('left', 'right')) and not q.get('survey_steps') and q.get('road_class') not in ('pedestrian', 'steps') and not q.get('survey_pedestrian_street'): again += line.intersection(area).length
+                if q['id'] not in rebuilt and all(bad(q.get(f'survey_sidewalk_{side}_class_m')) for side in ('left', 'right')) and not q.get('survey_steps') and q.get('road_class') not in ('pedestrian', 'steps') and not q.get('survey_pedestrian_street'): again += line.intersection(area).length
             assert x['metres'][0] <= again + 2 and x['metres'][0] >= again * .85 - 12, (town, x['name'], again)
 
 def test_every_school_of_the_list_is_there_and_no_town_whose_terms_forbid_it():

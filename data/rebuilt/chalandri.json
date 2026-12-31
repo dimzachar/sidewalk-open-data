@@ -1,0 +1,180 @@
+{
+ "works": [
+  {
+   "street": "Ανδρέα Παπανδρέου",
+   "from": "Κωνσταντίνου Παλαιολόγου",
+   "to": "Αγίου Γεωργίου",
+   "part": false,
+   "done": "2026-11",
+   "url": "https://www.chalandri.gr/deltia_typou/124049/",
+   "source": {
+    "en": "Municipality of Chalandri",
+    "el": "Δήμος Χαλανδρίου"
+   },
+   "named": {
+    "url": "https://www.chalandri.gr/dhmotarxh/100594/",
+    "en": "notice of February 2024",
+    "el": "ανακοίνωση Φεβρουαρίου 2024"
+   },
+   "ids": [
+    "chal-32474197-0",
+    "chal-32474197-1",
+    "chal-32474197-2",
+    "chal-32474197-3",
+    "chal-32474197-4",
+    "chal-32474197-5",
+    "chal-32474197-6",
+    "chal-32474197-7",
+    "chal-32474197-8",
+    "chal-32474197-9",
+    "chal-32474197-10",
+    "chal-32474197-11",
+    "chal-32474197-12",
+    "chal-32474197-13",
+    "chal-332575045-0",
+    "chal-332575045-1",
+    "chal-332575045-2",
+    "chal-332575045-3",
+    "chal-332575045-4",
+    "chal-464316100-0"
+   ]
+  },
+  {
+   "street": "Ευριπίδου",
+   "part": true,
+   "done": "2026-12",
+   "url": "https://www.chalandri.gr/deltia_typou/124570/",
+   "source": {
+    "en": "Municipality of Chalandri",
+    "el": "Δήμος Χαλανδρίου"
+   },
+   "named": {
+    "url": "https://www.chalandri.gr/deltia_typou/115640/",
+    "en": "notice of November 2025",
+    "el": "ανακοίνωση Νοεμβρίου 2025"
+   },
+   "ids": [
+    "chal-32118645-0",
+    "chal-32118645-1",
+    "chal-32118645-2",
+    "chal-32118645-3",
+    "chal-32118645-4",
+    "chal-32118645-5",
+    "chal-32118645-6",
+    "chal-32118645-7",
+    "chal-32118645-8",
+    "chal-32118645-9",
+    "chal-32118645-10",
+    "chal-32118645-11",
+    "chal-331637296-0",
+    "chal-331637297-0"
+   ]
+  },
+  {
+   "street": "Καλλισπέρη",
+   "part": true,
+   "done": "2026-12",
+   "url": "https://www.chalandri.gr/deltia_typou/124570/",
+   "source": {
+    "en": "Municipality of Chalandri",
+    "el": "Δήμος Χαλανδρίου"
+   },
+   "named": {
+    "url": "https://www.chalandri.gr/deltia_typou/115640/",
+    "en": "notice of November 2025",
+    "el": "ανακοίνωση Νοεμβρίου 2025"
+   },
+   "ids": [
+    "chal-32134544-0",
+    "chal-32134544-1",
+    "chal-98773524-0",
+    "chal-98773524-1",
+    "chal-98773524-2",
+    "chal-98773524-3",
+    "chal-98773524-4",
+    "chal-98773524-5",
+    "chal-98773524-6",
+    "chal-98773524-7",
+    "chal-98773524-8",
+    "chal-98773524-9",
+    "chal-98773524-10",
+    "chal-98773524-11",
+    "chal-98773524-12",
+    "chal-98773524-13",
+    "chal-98773524-14",
+    "chal-98773524-15",
+    "chal-98773524-16",
+    "chal-98773524-17",
+    "chal-98773524-18"
+   ]
+  },
+  {
+   "street": "Λίτσα Φιλίππου",
+   "part": true,
+   "done": "2026-12",
+   "url": "https://www.chalandri.gr/deltia_typou/124570/",
+   "source": {
+    "en": "Municipality of Chalandri",
+    "el": "Δήμος Χαλανδρίου"
+   },
+   "named": {
+    "url": "https://www.chalandri.gr/deltia_typou/115640/",
+    "en": "notice of November 2025",
+    "el": "ανακοίνωση Νοεμβρίου 2025"
+   },
+   "ids": [
+    "chal-32118656-0",
+    "chal-32118656-1",
+    "chal-32118656-2",
+    "chal-32118656-3",
+    "chal-32118656-4",
+    "chal-32118656-5",
+    "chal-32118656-6",
+    "chal-32118656-7",
+    "chal-32118656-8",
+    "chal-32118656-9",
+    "chal-32118656-10",
+    "chal-897324605-0",
+    "chal-897324605-1",
+    "chal-897324605-2",
+    "chal-897324605-3",
+    "chal-897324605-4",
+    "chal-897324605-5",
+    "chal-897324605-6",
+    "chal-897324605-7"
+   ]
+  },
+  {
+   "street": "Ηρώων Πολυτεχνείου",
+   "from": "Ιωάννου Αποστολόπουλου",
+   "to": "Σοφοκλή Βενιζέλου",
+   "part": false,
+   "done": "2024-10",
+   "url": "https://www.chalandri.gr/uncategorized/105982/",
+   "source": {
+    "en": "Municipality of Chalandri",
+    "el": "Δήμος Χαλανδρίου"
+   },
+   "named": {
+    "url": "https://www.chalandri.gr/uncategorized/77469/",
+    "en": "notice of 2021",
+    "el": "ανακοίνωση του 2021"
+   },
+   "ids": [
+    "chal-520692856-0",
+    "chal-520692856-1",
+    "chal-520692856-2",
+    "chal-520692856-3",
+    "chal-520692856-4",
+    "chal-520692856-5",
+    "chal-520692856-6",
+    "chal-520692856-7",
+    "chal-1500287582-0",
+    "chal-1500287582-1",
+    "chal-1500287582-2",
+    "chal-1500287582-4",
+    "chal-1500287582-5"
+   ]
+  }
+ ]
+}

@@ -46,14 +46,14 @@ def need(p):
     known = [POINTS[w] for w in widths(p) if w]
     return 0 if 0 in known else min(known) if len(known) == 2 else None
 
-def fix(features, near):
-    """{'rows', 'about'} of "Fix first" for the whole town. near is what data/places/ has for it."""
+def fix(features, near, rebuilt=()):
+    """{'rows', 'about'} of "Fix first" for the whole town. near is what data/places/ has for it. rebuilt: the stretches rebuilt after the recording, whose need is unknown today."""
     shapes = [metres(Polygon(o['outline']) if 'outline' in o else Point(o['xy'])) for o in near['places']]; tree = STRtree(shapes)
     by, used, length = defaultdict(list), set(), defaultdict(float)
     for x in features:
         p, xy = x['properties'], x['geometry']['coordinates']; length['all'] += p['length_m']
         if p['survey_pedestrian_street'] or p['survey_steps']: continue
-        n, code = need(p), None
+        n, code = None if p['id'] in rebuilt else need(p), None
         if n is None: length['unknown'] += p['length_m']
         else:
             found = tree.query(metres(LineString(xy)), 'dwithin', NEAR); used.update(found); length['judged'] += p['length_m']

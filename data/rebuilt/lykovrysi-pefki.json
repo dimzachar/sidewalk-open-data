@@ -1,0 +1,25 @@
+{
+ "works": [
+  {
+   "street": "Αγίας Βαρβάρας",
+   "from": "Γρηγορίου Λαμπράκη",
+   "to": "Νικολάου Πλαστήρα",
+   "part": false,
+   "done": "2025-12",
+   "url": "https://www.likovrisipefki.gr/nea-anakoinoseis/deltia-typou/oloklerothekan-ta-erga-sten-kentrike-plateia-tes-lykobryses.html",
+   "source": {
+    "en": "Municipality of Lykovrysi-Pefki",
+    "el": "Δήμος Λυκόβρυσης-Πεύκης"
+   },
+   "named": {
+    "url": "https://www.likovrisipefki.gr/nea-anakoinoseis/deltia-typou/ta-pezodromia-tes-kentrikes-plateias-lykobryses-megalonoun.html",
+    "en": "notice of November 2025",
+    "el": "ανακοίνωση Νοεμβρίου 2025"
+   },
+   "ids": [
+    "lyk-219040375-0",
+    "lyk-219040375-1"
+   ]
+  }
+ ]
+}

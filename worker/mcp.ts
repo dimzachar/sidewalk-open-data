@@ -55,6 +55,7 @@ const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official s
 - accessibility_plan, in list_towns, is how far the municipality's accessibility plan (Σχέδιο Αστικής Προσβασιμότητας) is by one source, with its address and the day it was seen. Say when that source is a news report. The plan may be further on since. nothing_found and unconfirmed are about the search: never say that a municipality has no plan, that a plan was not approved, or that it is late. approved does not mean that works were built.
 - only_on_the_map, in the conditions of a town, names what the map of the site shows and these answers do not have, such as the condition of the sidewalks. Never say that nobody recorded it: send the person to the map.
 - lies_in names the municipality of a stretch that is in the file of the town next door. Speak of that municipality for it, not of the town, and leave it out of the town's totals, as list_towns and narrowest_streets do. A stretch without lies_in is the town's, also along the boundary. The totals of streets_in_area are of the area, whichever municipality a street lies in.
+- rebuilt_by is the month by which the sidewalks of a stretch were rebuilt, after its widths were recorded. Those widths are from before and may be wrong today: always say so, with rebuilt_source. rebuilt_part "not stated" means that the source names the street and not the part. worst_streets and narrowest_streets leave such stretches out. A stretch without it may have been rebuilt too.
 - This server only reads. It cannot press "I can't pass here", write a report or send a letter. Give the link: the person changes the ready letter there and sends it.
 - Left and right follow the direction in which the line is drawn. left_faces and right_faces give the compass side.
 - Every answer has "conditions" with the credit and terms of each town in it. Pass them on. commercial_use "no" means non-commercial use only: say so. "covers" there says which streets the town's widths are of. A total or a share from an answer is only of those, never of the whole town: say so with the figure.
@@ -1163,7 +1164,15 @@ function model(zero: { lat: number; lon: number }) {
 		return {
 			id: stretch.id,
 			town: stretch.town,
-			...filled({ street_name: stretch.street_name, road_class: stretch.road_class, on_foot: stretch.on_foot, lies_in: stretch.lies_in }),
+			...filled({
+				street_name: stretch.street_name,
+				road_class: stretch.road_class,
+				on_foot: stretch.on_foot,
+				lies_in: stretch.lies_in,
+				rebuilt_by: stretch.rebuilt_by,
+				rebuilt_part: stretch.rebuilt_part,
+				rebuilt_source: stretch.rebuilt_source,
+			}),
 			line,
 			recorded: {
 				road: stretch.road,
