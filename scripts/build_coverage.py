@@ -100,18 +100,20 @@ def missing(texts, places):
 def more(data, texts, places):
     """The places that the search box says are not on the map, beside the municipalities of missing(): the main towns and islands of all, and the municipalities that nobody checked.
     of      {id: [[name of the municipality in English, in Greek], [why, in English, in Greek], one of its towns that is on the map, or left out]}
-    places  [English name, Greek name, id, 1 when its municipality has the same name and need not be said]"""
+    places  [English name, Greek name, id, 1 when its municipality has the same name and need not be said]
+    called  {what a municipality is called in Greek, as Δήμος Πατρέων: its towns that are on the map, or its id when it was checked and is not}. The others are in places"""
     with open(f'{data}/municipalities.json', encoding='utf8') as f: greece = json.load(f)
     towns, files = town_files.towns(data), town_files.files(data); by_name = {m['name']['en']: m for m in places}; own = {t: {plain(n) for n in (*texts[f'area.{t}'].values(), *files[t].get('also_called', ()))} for t in towns}; lines = {}
     for file in dict.fromkeys(t.get('file') for t in towns.values()):
         for x in again.read(f'{data}/{file or "segments"}.geojson')['features']: lines.setdefault(x['properties']['settlement'], []).append(LineString(x['geometry']['coordinates']))
     lat = lambda y: y * LAT_AS_LON; trees = {t: STRtree([LineString([(x, lat(y)) for x, y in l.coords]) for l in ls]) for t, ls in lines.items()}
-    of, found = {}, []; text = lambda key, **v: [put(texts[key][l], l, {k: x[l] for k, x in v.items()}) for l in ('en', 'el')]
+    of, found, called = {}, [], {}; text = lambda key, **v: [put(texts[key][l], l, {k: x[l] for k, x in v.items()}) for l in ('en', 'el')]
     for n, m in greece['municipalities'].items():
         listed = by_name.get(m.get('inventory')); mapped = listed['towns'] if listed else [n] if n in towns else []
         name = {l: ' / '.join(texts[f'area.{t}'][l] for t in mapped) for l in ('en', 'el')}
         of[n] = [[m['en'], m['el']], text('coverage.part.short', towns=name) if mapped else text(f'coverage.{listed["reason"] if listed else "unchecked"}.short'), *mapped[:1]]
-        if not listed and not mapped: found.append([m['en'].removeprefix('Municipality of '), m['el'], n, 1])
+        if listed or mapped: called[m['el']] = mapped or n
+        else: found.append([m['en'].removeprefix('Municipality of '), m['el'], n, 1])
     for el, en, n, _, *at in greece['places']:
         mapped = of[n][2:]; m = greece['municipalities'][n]; listed = by_name.get(m.get('inventory'))
         if mapped:
@@ -121,7 +123,7 @@ def more(data, texts, places):
         found.append([en or latin(el), el, n, *([1] if words(en or latin(el)) == words(m['en'].removeprefix('Municipality of ')) else [])])
     used = {x[2] for x in found}
     found.sort(key=lambda x: x[1] == greece['municipalities'][x[2]]['el'])      # a town goes before its municipality, whose name would be shown in its place: Σκιάθος, and not Δήμος Σκιάθου
-    return {'of': {n: v for n, v in of.items() if n in used}, 'places': found}
+    return {'of': {n: v for n, v in of.items() if n in used}, 'places': found, 'called': called}
 
 def content(texts, places, towns, lang, day):
     esc = html.escape

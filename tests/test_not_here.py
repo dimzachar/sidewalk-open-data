@@ -58,6 +58,15 @@ def test_one_that_nobody_looked_for_counts_and_the_page_of_missing_towns_says_so
 def test_a_visitor_who_leaves_after_typing_it_counts_too(counting):      # noqa: F811
     page = counting(); page.fill('#town', 'Λαύριο'); page.press('#town', 'Tab'); assert counted(page) == [{'kind': 'town', 'place': 'lavreotiki'}]
 
+def test_the_whole_name_of_every_municipality_finds_its_town_or_says_that_it_is_missing(visit):
+    """Δήμος Πατρέων and Δήμος Πάρου found nothing, because only the municipalities that nobody checked had this name."""
+    page = ready(visit(1000, 900, locale='el-GR', town='')); look(page, 'Σκιάθος'); names = {m['el']: n for n, m in GREECE['municipalities'].items()}
+    first = page.evaluate("""names => names.map(n => { const box = document.getElementById('town'); box.value = n; box.dispatchEvent(new Event('input')); const e = document.querySelector('#town-list li'); return e && [e.dataset.missing || null, e.dataset.town || null]; })""", list(names))
+    for (name, n), got in zip(names.items(), first):
+        of = MORE['called'].get(name, n); assert got and (got[1] in of if isinstance(of, list) else got[0] == of == n), (name, got)
+    assert MORE['called']['Δήμος Πατρέων'] == ['patras'] and MORE['called']['Δήμος Αθηναίων'] == ['athens'] and MORE['called']['Δήμος Πάρου'] == 'paros' and not page.problems
+    look(page, 'Χανίων'); assert page.locator('#town-list li').first.get_attribute('data-street')      # by itself it is a street, as before
+
 
 def test_streets_named_after_it_with_another_ending_follow_below(visit):
     page = ready(visit(360, 780, locale='el-GR', town=''))
