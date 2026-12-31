@@ -398,6 +398,7 @@ function show(p,fly){const at=document.activeElement,f=p===sel&&$('card').queryS
  const ok=!p.rebuilt&&!outlined(p)&&!p.survey_road_width_min_m&&walks(p).every(Boolean)&&walks(p).every(x=>['none','<0.8','<1.0','1.0-1.5','<1.5','≤0.8','0.85-1.5'].includes(x))?`<p>${town(p.settlement).surveyed=='map'?T('survey.neither_map'):town(p.settlement).walk_classes=='exact'?T('survey.neither_exact'):town(p.settlement).surveyed=='undated'?T('survey.neither_undated'):visited(p).length?T('visits.neither'):T('survey.neither',{year:town(p.settlement).surveyed.slice(0,4)})}</p>`:'';
  const now=cross(p,'existing'),law=city(p),later=cross(p,'planned'),first=survey(p)+now+(['plan','road','src'].includes(mode)||!(survey(p)+now)?law:'')||later; // what the map shows comes first
  const kind=[m(Math.round(p.length_m)),p.road_class&&T('class.'+p.road_class),p.oneway&&T('card.oneway'),p.lanes&&T(p.lanes=='1'?'card.lane':'card.lanes',{n:esc(p.lanes)}),p.surface&&T('surface.'+p.surface)].filter(Boolean).join(', ');
+ const ways={steps:'on-foot.steps',pedestrian:'on-foot.pedestrian'}[p.road_class];
  const fits=!p.rebuilt&&walked(p)&&sees(p.settlement,'walk')&&Fit.card(p,.9),group=(id,key,inside)=>`<details class="group" id="${id}"${full[id]?' open':''}><summary>${T(key)}</summary><div>${inside}</div></details>`;
  const rest=ok+`<dl><dt>${T('panel.stretch')}</dt><dd>${kind}</dd><dt>${T('clear')}</dt><dd>${T(left(p).some(w=>w!=null)?'clear.obstacles':known.some(d=>p[`visit_at_obstacles_${d}_m`]!=null)?'visits.clear':'clear.none')}</dd></dl>`+[law,later].filter(x=>!first.includes(x)).join('')
  +(p.osm_width_m||g?`<dl>${p.osm_width_m?`<dt>${T('osm')}</dt><dd>${T('osm.width',{w:p.osm_width_m})}</dd>`:''}${g?`<dt>${T('gap')}</dt><dd>${T('gap.width',{w:g,least:p.estimated_frontage_gap_narrowest_m,n:p.estimate_transects})}</dd>`:''}</dl>`:'')+conflict
@@ -405,6 +406,7 @@ function show(p,fly){const at=document.activeElement,f=p===sel&&$('card').queryS
  $('card').innerHTML=`<div class="top"><h3 tabindex="-1" aria-describedby="near-note named nameless"${lang!='el'&&/[Ͱ-Ͽ]/.test(p.street_name)?' lang="el"':''}>${road(p)}</h3><button id="street-close" aria-label="${T('panel.close')}">×</button></div><p class="s"${p.street_name?'':' role="status"'}>${inLatin(p.street_name)&&`<b>${inLatin(p.street_name)}</b>${named?.on.has(p)?'':', '}`}${named?.on.has(p)?`</p><p id="named"${named.same?' data-same':''}>${named.says(part,p)}</p>`:T('card.stretch',{n:Math.round(p.length_m)})+'</p>'}`
  +(fits?`<p id="fits">${T('fit.'+fits)}${fits=='none'?'':` ${T(fits.startsWith('blocked')?'fit.note_blocked':fits.startsWith('squeezed')||['wide','wide_part','free_here'].includes(fits)?'fit.note_part':left(p).some(w=>w!=null)?'fit.note_obstacles':Fit.looked(p)?'fit.note_marked':'fit.note',{w:num(.9,1)})}`}</p>`:'')+inWay(p)
  +(p.next_town||p.edge_town?`<p id="lies" class="s">${T(p.next_town?'lies.in':'lies.edge',{town:esc(town(p.settlement).beside[p.next_town||p.edge_town][lang])})}</p>`:'')
+ +(ways&&!p.survey_steps&&!p.survey_pedestrian_street?`<p id="on-foot">${T(ways,{way:esc(p.osm_way)})}</p>`:'') // a survey that says so itself is quoted below, with its widths
  +(p.best_evidence=='unknown'?`<div class="un">${(town(p.settlement).partly?T('card.not_held'):T('card.nothing'))}</div>`:'')
  +(p.rebuilt?`<div class="un" id="rebuilt">${T(`rebuilt.${p.settlement}.${p.rebuilt}`)}</div>`:'')+why(p)+found(p)+first
  +group('street-act','panel.act',Share.button(T)+report(p))+group('street-more','panel.details',rest);
@@ -469,6 +471,7 @@ const get=async u=>{const e=early[u];delete early[u];const r=await arrived(u,n=>
  // the figures and lists of a town leave out its stretches that lie in the next municipality. A street's own card, letter and picture need them: inTown()
  const inTown=()=>segs.map(s=>s.p).filter(p=>p.settlement===area);
  const head=()=>{here=inTown().filter(p=>!p.next_town);$('figure').textContent=TEXT['whole.'+area]?T('whole.'+area):'';
+  const stairs=km(p=>p.road_class=='steps');if(!sees(area,'walk')&&stairs>=.1)$('no-fix').append(' '+T('on-foot.town',{km:num(stairs,1)})); // dress() has just written what the map can't say
   if(alone(area)){$('ttl').textContent=T('headline.'+area);$('share').textContent=T(town(area).property_lines?'share.property':'share.planned',{n:num(km(whole),1),all:num(km(()=>1),1)});return}
   if(!sees(area,'walk')){const read=km(p=>p.survey_road_class_m),n=Math.round(100*km(p=>p.survey_road_class_m=='<5.5')/read); // road widths only
    $('ttl').textContent=T('headline.'+area,{n});$('share').textContent=T('share.roads',{n,read:num(read,1),all:num(km(()=>1),1)});return}
