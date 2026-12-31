@@ -68,6 +68,7 @@ def test_the_ends_of_a_class_are_not_rounded(visit):
         got = many(page, """async town => { const index = await (await fetch('data/v1/index.json')).json(), t = { T: (k, v) => v?.w || '', num: (v, d) => d == null ? String(v) : v.toFixed(d), lang: 'en', name: '' };
             return (await (await fetch(`data/v1/towns/${town}.json`)).json()).stretches.map(s => { const f = Picture.facts(s); return f.whole || f.foot ? [] : Picture.texts(t, s, f, index).labels.map(l => l[1]); }); }""", town)
         for s, labels in zip(stretches(town), got, strict=True):
+            if 'rebuilt_by' in s: assert not re.search(r'\d', ''.join(labels)), s['id']; continue      # its widths are from before the works
             for w, label in zip([next((w for w in s['widths'] if (w['part'], w['side']) == ('sidewalk', d)), None) for d in ('left', 'right')], labels[::2]):
                 if w and w['figure'] == 'class': assert re.findall(r'[\d.]+', label) == re.findall(r'[\d.]+', w['as_published']), (s['id'], label); seen.add(w['as_published'])
     assert {'2.05-3.7', '1.55-2.0', '1.65-2.05', '1.0-2.0'} <= seen and not page.problems
@@ -80,6 +81,8 @@ def test_the_sentence_and_the_widths_of_every_stretch_hold(visit):
             return [Picture.message(f), f.state, [f.left, f.right, f.road, f.whole, ...f.least].filter(Boolean).map(w => [w.state, w.kind])]})""", town)
         for s, ((say, *n), state, used) in zip(stretches(town), got, strict=True):
             say = say.removeprefix('sharing.say.'); said[say] += 1
+            if 'rebuilt_by' in s and not s['on_foot']: assert say == 'rebuilt' and n == ['/'.join(reversed(s['rebuilt_by'].split('-')))] and not used, s['id']; continue      # its widths are from before the works
+            assert say != 'rebuilt', s['id']
             walks = [s['sidewalk_left'], s['sidewalk_right']]
             unsided = sorted((w for w in s['widths'] if w['part'] == 'sidewalk' and not w['side']), key=lambda w: w['min_m'])      # Larissa does not say which side these are on
             if unsided and not s['on_foot']: assert walks == ['unknown', 'unknown']; walks = ['known', 'known']; s = {**s, 'widths': [w for w in s['widths'] if w not in unsided] + [{**w, 'side': d} for w, d in zip(unsided, ('left', 'right'), strict=True)]}

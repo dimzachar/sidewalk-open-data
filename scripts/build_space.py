@@ -120,7 +120,7 @@ def content(texts, towns, lang, day):
                        f'<blockquote><p>{esc(T("quote", town=name(n), read=num(km), share=part, walk=walk, road=road))}</p><p class="s">{esc(T("credit." + kind, day=today))} {SITE}/space#{n}</p></blockquote>'
                        f'<button class="copy" data-done="{esc(T("copied"))}" data-failed="{esc(T("failed"))}">{esc(T("copy"))}</button><p class="on"><a href="./#{n}">{esc(texts["fold.map"][lang])}</a></p></div></details></li>')
         out.append('</ol></section>')
-    read = f'<p>{esc(T("order"))}</p><ul>' + ''.join(f'<li><b>{esc(T(k))}.</b> {esc(T(k + ".about"))}</li>' for k in KINDS if any(towns[n]['m']['kind'] == k for n in shown)) + ''.join(f'<li>{esc(T("note." + k))}</li>' for k in ('share', 'streets', 'road', 'clear')) + '</ul>'
+    read = f'<p>{esc(T("order"))}</p><ul>' + ''.join(f'<li><b>{esc(T(k))}.</b> {esc(T(k + ".about"))}</li>' for k in KINDS if any(towns[n]['m']['kind'] == k for n in shown)) + ''.join(f'<li>{esc(T("note." + k))}</li>' for k in ('share', 'streets', 'rebuilt', 'road', 'clear')) + '</ul>'
     left = f'<p>{esc(T("out_lead"))}</p>'
     for key, names in (('little', [n for n, t in towns.items() if t['m'] and not has_figure(t)]), ('none', [n for n, t in towns.items() if not t['m']])):
         if names: left += (f'<h3>{esc(T(key))}</h3><p>{esc(T(key + ".about", least=LEAST))}</p><p>{", ".join(map(link, by_name(towns, names, lang)))}</p>')

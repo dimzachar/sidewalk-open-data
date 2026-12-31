@@ -9,6 +9,8 @@ const Picture = (() => {
     const all = state => ({ state, left: s.on_foot ? null : best('sidewalk', 'left', state), right: s.on_foot ? null : best('sidewalk', 'right', state), road: best('road', null, state),
       whole: best('street', null, state), foot: s.on_foot });
     const today = all('existing');
+    // rebuilt after the recording: the widths are from before the works, so no picture shows them (docs/rebuilt.md)
+    if (s.rebuilt_by && !s.on_foot) return { ...today, left: null, right: null, road: null, whole: null, least: [], rebuilt: s.rebuilt_by.split('-').reverse().join('/') };
     // two sidewalks whose sides the source does not state, the narrower first
     const unsided = s.on_foot ? [] : s.widths.filter(w => w.part === 'sidewalk' && !w.side && w.state === 'existing' && KINDS.includes(w.kind)).sort((a, b) => a.min_m - b.min_m);
     if (unsided.length === 2 && !today.left && !today.right) { [today.left, today.right] = unsided; today.unsided = true; }
@@ -20,6 +22,7 @@ const Picture = (() => {
   /** The one sentence of the picture: which text, and the figure in it. */
   function message(f) {
     const { left: a, right: b } = f, none = w => w?.figure === 'none', least = f.least.filter(Boolean).map(w => w.min_m);
+    if (f.rebuilt) return ['sharing.say.rebuilt', f.rebuilt];
     if (f.whole) return [f.whole.kind === 'property_lines' ? 'sharing.say.property' : 'sharing.say.whole'];
     if (f.foot) return [f.foot === 'steps' ? 'sharing.say.steps' : 'sharing.say.pedestrian'];
     if (f.state === 'planned') return ['sharing.say.planned'];
@@ -161,7 +164,7 @@ const Picture = (() => {
     const labels = f.whole ? [[T('sharing.whole'), words(t, f.whole)]] : f.foot ? [[T('sharing.say.' + (f.foot === 'steps' ? 'steps' : 'pedestrian')), words(t, f.road)]]
       : [[T(f.unsided ? 'walk.one' : 'walk.' + s.left_faces) + least(0), words(t, f.left)], [T('road'), words(t, f.road)], [T(f.unsided ? 'walk.other' : 'walk.' + s.right_faces) + least(1), words(t, f.right)]];
     return {
-      name: t.name, where: `${T('area.' + s.town)}${t.beside ? `, ${t.beside}` : ''}, ${T('card.stretch', { n: Math.round(s.length_m) })}`, beside: t.beside, say: T(say, { w: n == null ? '' : num(n) }), labels,
+      name: t.name, where: `${T('area.' + s.town)}${t.beside ? `, ${t.beside}` : ''}, ${T('card.stretch', { n: Math.round(s.length_m) })}`, beside: t.beside, say: T(say, { w: n == null ? '' : f.rebuilt || num(n) }), labels,
       plan: f.state === 'planned' ? T('sharing.planned') : '',
       notes: [T('sharing.size'), f.unsided && T('sharing.unsided'), f.state === 'existing' && [f.left, f.right].some(w => w && w.figure !== 'none') && T('sharing.total'), [f.left, f.right, f.road].some(w => w && w.min_m !== w.max_m) && T('sharing.range'), !(f.whole || f.road && (f.foot || f.left && f.right)) && T('sharing.not_to_scale')].filter(Boolean).join(' '),
       used: named, unsided: f.unsided && T('sharing.unsided'), sources: [named,

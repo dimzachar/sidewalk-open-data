@@ -10,6 +10,7 @@ from test_map import TEXT, english, ready
 ROOT = Path(__file__).parent.parent
 BOX = '#feature-map-who-fits'
 PRESSED = "[...document.querySelectorAll('.views [aria-pressed=true]')].map(e => e.id)"
+REBUILT = town_files.rebuilt(ROOT / 'data')
 NEEDS = {'wheelchair': .9, 'passing': 1.5, 'together': 2}
 rows = lambda town: [f['properties'] for f in town_files.inside(ROOT / 'data', json.loads((ROOT / f'data/{town}.geojson').read_text(encoding='utf8'))['features'])]
 
@@ -35,6 +36,7 @@ def in_the_way(p, d, need):
     return p.get(f'survey_sidewalk_{d}_obstacles') in ('many', 'some', 'under_1.5', 'up_to_4', 'over_7', 'furniture') or p.get(f'survey_obstacles_{d}') not in (None, 'none') or bool(p.get(f'survey_marks_{d}')) or p.get(f'survey_sidewalk_{d}_condition') == 'good_obstacles'
 
 def judge(p, need):
+    if p.get('id') in REBUILT: return 'unknown'      # its widths are from before the works
     if p.get('survey_sidewalk_narrower_m') is not None:      # nobody says which is on which side
         wide = [d for d in ('narrower', 'wider') if p[f'survey_sidewalk_{d}_m'] >= need]
         return 'narrow' if not wide else 'hindered' if all(p.get(f'survey_sidewalk_{d}_condition') == 'good_obstacles' for d in wide) else 'fits'

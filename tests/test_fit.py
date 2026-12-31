@@ -5,7 +5,7 @@ import pytest
 import town_files
 from conftest import press, stretch
 from test_map import ready
-from test_who_fits import judge, side
+from test_who_fits import REBUILT, judge, side
 
 ROOT = Path(__file__).parent.parent
 TEXT = town_files.texts(ROOT / 'data', ROOT / 'site')
@@ -33,7 +33,7 @@ def rows(name): return [f['properties'] for f in json.loads((ROOT / f'data/{name
 def test_the_card_judges_every_stretch_as_the_dataset_says(visit):
     page = ready(visit(), False); seen = set()
     for name in ('segments', 'athens', 'chania', 'piraeus', 'larissa', 'rafina', 'kos', 'florina', 'thessaloniki', 'heraklion', 'irakleio', 'dafni-ymittos', 'orestiada'):
-        data = rows(name); keep = [{k: v for k, v in p.items() if 'sidewalk' in k or 'obstacles' in k or 'marks' in k} for p in data]
+        data = rows(name); keep = [{**{k: v for k, v in p.items() if 'sidewalk' in k or 'obstacles' in k or 'marks' in k}, 'rebuilt': p['id'] in REBUILT} for p in data]
         found = page.evaluate('([rows, need]) => rows.map(p => Fit.card(p, need))', [keep, NEED]); assert found == [verdict(p) for p in data], name
         seen |= set(found)
     assert seen == {None, 'none', 'blocked', 'blocked_one', 'narrow', 'fits', 'wide', 'squeezed', 'unknown'} | seen & {'squeezed_one'}

@@ -299,6 +299,7 @@
   "en": "Counted are the streets within 400 m of the place you chose, the circle on each small map. For a neighbourhood that is the point OpenStreetMap has for it, not its official borders. Only streets of the same town count.",
   "el": "Μετρούν οι δρόμοι έως 400 μ. από το σημείο που διαλέξατε, δηλαδή ο κύκλος σε κάθε μικρό χάρτη. Για μια γειτονιά είναι το σημείο που έχει το OpenStreetMap, όχι τα επίσημα όριά της. Μετρούν μόνο δρόμοι της ίδιας πόλης."
  },
+ "homes.note.rebuilt": {"en": "A street whose sidewalks were rebuilt after the recording counts as unknown on the way to a school. The shares around a home still count its widths from before.", "el": "Δρόμος με πεζοδρόμια που ανακατασκευάστηκαν μετά την καταγραφή μετρά ως άγνωστος στη διαδρομή προς ένα σχολείο. Τα ποσοστά γύρω από ένα σπίτι μετρούν ακόμη τα πλάτη πριν από τα έργα."},
  "homes.note.share": {
   "en": "Each side of a street counts by its length. The share is of the sides that were measured. It is given only where at least 1 km of streets and half of them are known. Pedestrian streets and steps are left out.",
   "el": "Κάθε πλευρά δρόμου μετρά με το μήκος της. Το ποσοστό αφορά τις πλευρές που μετρήθηκαν. Δίνεται μόνο όπου είναι γνωστό τουλάχιστον 1 χλμ. δρόμων και οι μισοί από αυτούς. Πεζόδρομοι και σκαλοπάτια δεν μετρούν."

@@ -40,6 +40,7 @@ def test_what_fits_follows_from_the_widths_of_every_stretch_and_the_total_stays(
               return { is: p.is, to: p.to, state: f.state, road: p.road?.map(end), sides: p.sides?.map(x => x && x.map(end)), gives: p.gives }; }); }""", town)
         for s, p in zip(stretches(town), got, strict=True):
             if p['is'] != 'unknown': assert p['state'] == 'existing' and not s['on_foot'], s['id']
+            if 'rebuilt_by' in s: assert p['is'] == 'unknown', s['id']; continue      # its widths are from before the works
             if not (w := parts(s)): continue
             want = expected(*w); assert want == (f"fits {p['to']}" if p['is'] == 'fits' else p['is']), (s['id'], w, p); seen[want] += 1
             if p['is'] != 'fits': continue

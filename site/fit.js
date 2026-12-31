@@ -43,6 +43,7 @@ const Fit = (() => {
   const looked = p => !!p.visit_date || ['left', 'right', 'narrower', 'wider'].some(d => atObstacle(p, d) != null || onIt(p, d) || quality(p, d)?.startsWith('both') || p[`survey_obstacles_${d}`] || p[`survey_marks_${d}`] || p[`survey_sidewalk_${d}_condition`] === 'good_obstacles');
   /** One wide side with nothing marked in the way is enough: 'fits'. 'hindered' when every wide side has something. The street is too narrow only when both sides are known to be. */
   function judge(p, need) {
+    if (p.rebuilt) return 'unknown'; // rebuilt after the recording: nobody knows how wide its sidewalks are today
     const s = both(p), wide = [0, 1].filter(i => s[i] && s[i][0] >= need);
     if (wide.length) return wide.every(i => inWay(p, i, need)) ? 'hindered' : 'fits';
     return s.every(r => r && short(r, need)) ? 'narrow' : 'unknown';
@@ -97,5 +98,10 @@ const Fit = (() => {
   /** What a side has in a wheelchair's way that can be moved, only where the sidewalk itself has the survey's widest class, over 2 m on average: there clearing it can be enough. A narrower class does not show that.
       loose() in scripts/in_the_way.py is the same. */
   const loose = (p, d) => (p[`survey_sidewalk_${d}_class_m`] === '>2.0' ? (p[`survey_obstacles_${d}`] || '').split(';').filter(k => TOWNS[p.settlement].loose?.includes(k)) : []);
-  return { judge, card, part, wide, inWay, looked, guide, extras, lacks, atObstacle, cramped, loose, POOR, LOW };
+  /** What stands beside a share that still counts streets rebuilt after the recording (docs/rebuilt.md), or nothing. counted() in scripts/town_files.py says the same. */
+  function since(rows, T) {
+    const n = new Set(rows.filter((p) => p.rebuilt).map((p) => p.rebuilt)).size;
+    return n ? `<p class="since">${T(n > 1 ? 'rebuilt.counted' : 'rebuilt.counted_one', { n })}</p>` : '';
+  }
+  return { judge, since, card, part, wide, inWay, looked, guide, extras, lacks, atObstacle, cramped, loose, POOR, LOW };
 })();

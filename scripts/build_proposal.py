@@ -32,13 +32,13 @@ def along(row, W):
     m = {n: round(sum(v for c, v in row[8].items() if c // 8 == n)) for n in (3, 2)}
     return ', '.join(W(k, n=m[n]) for n, k in ((3, 'none'), (2, 'thin')) if m[n])
 
-def beside(row, rows, places):
+def beside(row, rows, places, rebuilt):
     """The schools and health services beside the metres that along() gives. places: what named() in passes_by.py found."""
-    return passes_by.along(places, [p['id'] for p in rows if p['street_name'] == row[0] and not (p['survey_pedestrian_street'] or p['survey_steps']) and city_lists.need(p) in (2, 3)])
+    return passes_by.along(places, [p['id'] for p in rows if p['street_name'] == row[0] and p['id'] not in rebuilt and not (p['survey_pedestrian_street'] or p['survey_steps']) and city_lists.need(p) in (2, 3)])
 
-def proposal(texts, town, t, part, features, near, about, places):
-    rows = [x['properties'] for x in features]; sides = [(p['length_m'], w) for p in rows if not (p['survey_pedestrian_street'] or p['survey_steps']) for w in city_lists.widths(p)]
-    share = int(build_districts.by_side(rows) + .5); first, out = ranked(city_lists.fix(features, near)['rows'])[:FIRST], {}; by = [beside(r, rows, places) for r in first]
+def proposal(data, texts, town, t, part, features, near, about, places):
+    rebuilt = town_files.rebuilt(data); rows = [x['properties'] for x in features]; sides = [(p['length_m'], w) for p in rows if not (p['survey_pedestrian_street'] or p['survey_steps']) for w in city_lists.widths(p)]
+    share = int(build_districts.by_side(rows) + .5); first, out = ranked(city_lists.fix(features, near, rebuilt)['rows'])[:FIRST], {}; by = [beside(r, rows, places, rebuilt) for r in first]
     for lang in ('el', 'en'):
         checked, source = city_check(texts, lang, t, part)      # what the city's own draft plan finds in this district
         W = lambda key, **v: words(texts, lang, f'part.{key}', **v); km = lambda every: figure(sum(m for m, w in sides if every or w) / 1000, lang, 1)
@@ -57,4 +57,4 @@ def build(data, texts, town, t, about, out, places):
     near = {**near, 'places': build_health.without_practices(near['places'])}
     for part in t['map']['parts']:
         mine = [x for x in features if str(x['properties']['district']) == part]
-        with open(f'{out}/{file}-{part}-question.json', 'w', encoding='utf8') as f: json.dump(proposal(texts, town, t, part, mine, near, about, places), f, ensure_ascii=False, separators=(',', ':'))
+        with open(f'{out}/{file}-{part}-question.json', 'w', encoding='utf8') as f: json.dump(proposal(data, texts, town, t, part, mine, near, about, places), f, ensure_ascii=False, separators=(',', ':'))

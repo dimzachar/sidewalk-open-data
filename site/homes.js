@@ -26,7 +26,7 @@ const Homes = (() => {
   const ready = {};
   const load = town => (ready[town] ||= Promise.all([get(`homes/${town}.json`), get(`homes/${town}-near.json`), towns[town].names ? get(towns[town].names) : {}]).then(([t, near, names]) => ({
     ...t, near, town,
-    rows: t.rows.map(([id, name, part, long, left, right, foot, at]) => ({ id, name: names[id] ?? t.names[name], part, long, sides: [left, right], foot, xy: line(at) })),
+    rows: t.rows.map(([id, name, part, long, left, right, foot, at, rebuilt]) => ({ id, rebuilt, name: names[id] ?? t.names[name], part, long, sides: [left, right], foot, xy: line(at) })),
     extra: [...near.paths.map(([id, kind, joins, at]) => ({ id, kind, joins: joins || undefined, footpath: true, xy: line(at) })), ...near.links.map(([id, kind, joins, at]) => ({ id, kind, joins: joins || undefined, link: true, xy: line(at) }))],
     stairs: near.stairs.map(d => line(d)),
   })).catch(e => { delete ready[town]; throw e; }));
@@ -90,6 +90,7 @@ const Homes = (() => {
       if (p.link) return p.kind === 'pedestrian' ? 'ped' : 'unknown';
       if (p.footpath) return { path: 'path', steps: 'steps', pedestrian: 'ped' }[p.kind];
       if (p.foot) return p.foot === 2 ? 'steps' : 'ped';
+      if (p.rebuilt) return 'unknown'; // its widths are from before the works
       const both = p.sides.map(w => says[w]);
       return both.includes('wide') ? 'wide' : both.every(s => s === 'none' || s === 'narrow') ? 'bad' : 'unknown';
     };

@@ -56,7 +56,7 @@ const Report = (() => {
     const { T, num, walks, walked, narrow, sees, wide, road } = t;
     if (sees('walk')) {
       const own = Summary.rows, crete = t.can('summary'), sides = crete ? own.sides : walks, needs = crete ? own.street : walked, thin = crete ? own.narrow : p => sides(p).every(c => c && narrow.includes(c));
-      const ink = p => !needs(p) ? 'unknown' : thin(p) ? 'bad' : sides(p).some(c => c && c !== 'none' && !narrow.includes(c)) && !(crete && own.narrow(p)) ? 'ok' : 'unknown';
+      const ink = p => !needs(p) || p.rebuilt ? 'unknown' : thin(p) ? 'bad' : sides(p).some(c => c && c !== 'none' && !narrow.includes(c)) && !(crete && own.narrow(p)) ? 'ok' : 'unknown';
       const none = t.classes.includes('none'), limit = num(crete ? 1.5 : Brief.limit(narrow, t.classes).at);
       return { ink, keys: [['bad', T(none ? 'council.key.bad' : 'council.key.bad_only', { w: limit })], ['ok', T('council.key.ok')], ['unknown', T('council.key.unknown')]] };
     }
@@ -297,7 +297,7 @@ const Report = (() => {
       ${!walk && t.sees('plan') && !t.on.property_lines ? `<p class="planned">${T('council.planned_band')}</p>` : ''}<p class="say">${headline.replace(/\d+%/, '<b>$&</b>')}.</p><p class="s">${basis}</p>${own ? `<p class="own">${T('council.own', { text: [own[t.lang], own.why?.[t.lang], own.town_hall?.[t.lang]].filter(Boolean).join(' ') })}</p>` : ''}
       <figure><img src="${picture.src}" alt="${T('council.map')}"><figcaption>${keys.map(([k, text]) => `<span>${swatch(k)}${text}</span>`).join('')}${picture.numbers.length ? `<span><b>${top.spots.length > 1 ? `1–${top.spots.length}` : 1}</b> ${T(top.spots.length > 1 ? 'council.key.numbers' : 'council.key.number')}</span>` : ''}</figcaption></figure>
       ${walk ? `<h2>${T('council.figures')}</h2>${list.innerHTML}` : ''}${top?.html || ''}${pressed}${gap}${near}${plan}${unknown}${asked}
-      <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + words.clear + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;
+      <section id="paper-read"><h2>${T('council.read')}</h2>${walk ? words.covers + words.read + Fit.since(t.rows, T) + words.clear + words.how : `<p>${T(t.sees('plan') ? 'council.no_walks' : 'council.no_walks_road')}</p>`}<p>${T('council.not_said')}</p>${crete ? `<p class="s">${T('council.crete')}</p>` : ''}<p class="s">${t.credits}</p></section>`;
     // a figure stays on one line with its unit, and a Greek unit ends in a full stop, as the sentence may
     return { html: html.replace(/μ\.\./g, 'μ.').replace(/(\d) (?=(?:k?m|χλμ|μ)\b|χλμ\.|μ\.)/g, '$1\u00a0'), name: [T('area.' + area), where].filter(Boolean).join(', ') };
   }

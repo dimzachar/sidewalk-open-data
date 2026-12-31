@@ -14,12 +14,12 @@ const Pick = (() => {
   }
   const LETTER = 1.5; // metres: up to here the map has a letter to the municipality about a street ("needs": "narrow" in features.js)
   /** The rows of a town's file in homes/, as whole-street.js reads them. names: those of the town that come in a file of their own. */
-  const rows = (t, names) => t.rows.map(([id, name, part, long, left, right, foot, at]) => ({ id, street_name: names[id] ?? t.names[name], part, length_m: long, sides: [left, right], foot, xy: line(at) }));
+  const rows = (t, names) => t.rows.map(([id, name, part, long, left, right, foot, at, rebuilt]) => ({ id, rebuilt, street_name: names[id] ?? t.names[name], part, length_m: long, sides: [left, right], foot, xy: line(at) }));
   const middle = xy => { const [a, b] = xy.length > 2 ? [xy[(xy.length - 1) >> 1], xy[((xy.length - 1) >> 1) + 1]] : xy; return [0, 1].map(i => +((a[i] + b[i]) / 2).toFixed(5)); };
   /** Where the map opens the worst stretch among these rows, with its letter to the municipality when a sidewalk is missing or narrow there, or when no width of these rows is known. t: the town's file. */
   function letter(t, town, rows, lang) {
-    const says = t.widths.map(w => judge(w, LETTER)), bad = r => (r.foot ? 0 : r.sides.filter(w => ['none', 'narrow'].includes(says[w])).length * r.length_m);
-    const beside = rows.filter(r => !r.foot), r = (beside.length ? beside : rows).reduce((x, y) => (bad(y) > bad(x) ? y : x)), unknown = beside.length > 0 && beside.every(r => r.sides.every(w => !w)); // the parts on foot have no sidewalk to write about
+    const says = t.widths.map(w => judge(w, LETTER)), bad = r => (r.foot || r.rebuilt ? 0 : r.sides.filter(w => ['none', 'narrow'].includes(says[w])).length * r.length_m);
+    const beside = rows.filter(r => !r.foot), r = (beside.length ? beside : rows).reduce((x, y) => (bad(y) > bad(x) ? y : x)), unknown = beside.length > 0 && beside.every(r => !r.rebuilt && r.sides.every(w => !w)); // the parts on foot have no sidewalk to write about
     return `${lang === 'el' ? '/el' : '/'}#${town}${r.part ? `-${r.part}` : ''}/${encodeURIComponent(r.id)}/${middle(r.xy).reverse().join()}${bad(r) || unknown ? '/write' : ''}`;
   }
   const { plain, sound, words } = Towns;

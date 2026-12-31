@@ -78,5 +78,70 @@ def test_fix_first_ranks_none_of_them(visit):
 def test_the_printed_report_names_none_of_them(visit):
     """Its table of short gaps goes through all streets of the town by itself, and Αρεθούσης had one before it was rebuilt."""
     page = visit(town='chalkida'); report(page); paper = page.locator('#paper').text_content()
+    assert '5 streets are counted by their widths from before' in page.locator('#paper-read').text_content()
     assert page.locator('#paper-gaps tbody tr').count() and not [w['street'] for w in WORKS['chalkida'] if not w['part'] and w['street'] != 'Αντωνίου' and w['street'] in paper]
     assert not page.problems
+
+
+# ---- the other pages and tools, docs/rebuilt.md
+
+def test_a_share_that_counts_them_says_so():
+    counts = {t: len(w) for t, w in WORKS.items()}
+    compare = open(f'{OUT}/compare.html', encoding='utf8').read(); told = 0
+    for item in re.findall(r'<li data-town=.*?</details>', compare, re.S):
+        town, note = re.match(r'<li data-town="([a-z-]+)"', item)[1], re.search(r'<p class="since">(.*?)</p>', item)
+        assert bool(note) == (town in WORKS), town
+        if note and counts[town] > 1: assert re.search(r'\d+', note[1])[0] == str(counts[town])
+        told += bool(note)
+    assert told
+    for town, words in (('chalkida', 'Μετρούν και 5 δρόμοι'), ('rafina', 'Μετρά και ένας δρόμος')):
+        assert words in json.dumps(json.load(open(f'{OUT}/{town}-question.json', encoding='utf8'))['el'], ensure_ascii=False)
+
+
+def test_the_files_of_homes_and_routes_mark_them():
+    for town in WORKS:
+        rows = json.load(open(f'{OUT}/homes/{town}.json', encoding='utf8'))['rows']
+        assert {r[0] for r in rows if len(r) > 8} == {i for i, w in REBUILT.items() if w['town'] == town}
+    rows = json.load(open(f'{OUT}/athens-walk.json', encoding='utf8'))['streets']['rows']
+    assert {r[0] for r in rows if len(r) > 9} == {i for i, w in REBUILT.items() if w['town'] == 'athens'}
+
+
+def test_the_streets_as_text_say_so_in_the_row():
+    text = open(f'{OUT}/tables/chalkida/0.txt', encoding='utf8').read(); marked = 0
+    for i in re.findall(r'<tr><th scope="row"><a href="/#chalkida/([^/]+)/(?:(?!</th>).)*class="s since"', text): assert i in REBUILT; marked += 1
+    assert marked and not [i for i in re.findall(r'href="/#chalkida/([^/]+)/[\d.,]+/here"', text) if i in REBUILT]
+
+
+def test_nobody_is_told_that_a_rebuilt_street_fits_or_does_not(visit):
+    page = visit(town='chalkida'); painted(page); stretch(page, 'chalkida', lambda p: p['street_name'] == 'Αρεθούσης')
+    p = {'survey_sidewalk_left_class_m': '≥1.5', 'survey_sidewalk_right_class_m': '≥1.5'}; assert page.evaluate('p => [Fit.judge(p, .9), Fit.judge({ ...p, rebuilt: 1 }, .9)]', p) == ['fits', 'unknown']
+    for name in ('proper-sidewalk', 'wider-nearby', 'dare', 'ask-town'): assert not page.locator(f'#feature-street-{name}').is_visible(), name
+    assert page.locator('#g-town .since, #sum-text .since').first.text_content().startswith('5 streets are counted')
+    assert not page.problems
+
+
+def test_the_picture_of_the_street_gives_no_width(visit):
+    page = visit(town='chalkida'); painted(page); s = next(s for s in v1('towns/chalkida.json')['stretches'] if s['street_name'] == 'Αρεθούσης' and s['widths'])
+    page.add_script_tag(url='/picture.js')
+    said = page.evaluate('s => { const f = Picture.facts(s); return [f.left, f.right, f.road, ...Picture.message(f)]; }', s)
+    assert said == [None, None, None, 'sharing.say.rebuilt', '/'.join(reversed(s['rebuilt_by'].split('-')))]
+
+
+def test_a_route_takes_them_for_unknown_and_goes_there_all_the_same(visit):
+    page = visit(town='chalkida'); painted(page); page.add_script_tag(url='/route.js')
+    kinds, there = page.evaluate("""() => {
+      const read = p => p.w, of = Walk.kindsOf([['w1', 'under', ['<1.5']]], read, true), way = (id, xy, w, rebuilt) => ({ id, xy, w, rebuilt });
+      // a square: along the bottom a rebuilt street, around it a longer way with sidewalks
+      const xy = [[23.6, 38.46], [23.601, 38.46], [23.601, 38.461], [23.6, 38.461]], w = ['<1.5', '<1.5'];
+      const net = r => Walk.network([way('a', [[23.599, 38.46], xy[0]], w), way('b', [xy[0], xy[1]], [null, null], r), way('c', [xy[0], [23.6, 38.4603], [23.601, 38.4603], xy[1]], w), way('d', [xy[1], [23.602, 38.46]], w)], { kinds: of });
+      const by = r => { const n = net(r), f = Walk.find(n, Walk.snap(n, [23.5995, 38.46]), Walk.snap(n, [23.6015, 38.46]), { sidewalk: true }); return f.legs.some(l => l.p.id === 'b'); };
+      return [of({ w, rebuilt: 1 }), [by(1), by(0)]];
+    }""")
+    assert kinds == ['unknown', 'unknown'] and there == [True, False]
+
+
+def test_a_rebuilt_street_does_not_play(visit):
+    page = visit(town=''); s = max((s for s in v1('towns/chalkida.json')['stretches'] if s['street_name'] == 'Αρεθούσης'), key=lambda s: s['length_m'])
+    (a, b), (c, d) = s['line'][(len(s['line']) - 1) // 2], s['line'][(len(s['line']) - 1) // 2 + 1]
+    page.goto(f'{page.site}duel#mine=chalkida,{(b + d) / 2:.5f},{(a + c) / 2:.5f}'); page.locator('.say p').first.wait_for()
+    assert 'measured' in page.locator('.say').inner_text() and not page.locator('.figure').count()

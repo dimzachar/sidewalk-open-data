@@ -15,6 +15,14 @@
   "en": "Not ranked: the sidewalks were rebuilt after the recording",
   "el": "Δεν κατατάσσεται: τα πεζοδρόμια ανακατασκευάστηκαν μετά την καταγραφή"
  },
+ "rebuilt.counted": {
+  "en": "{n} streets are counted by their widths from before their sidewalks were rebuilt.",
+  "el": "Μετρούν και {n} δρόμοι με τα πλάτη πριν ανακατασκευαστούν τα πεζοδρόμιά τους."
+ },
+ "rebuilt.counted_one": {
+  "en": "One street is counted by its widths from before its sidewalks were rebuilt.",
+  "el": "Μετρά και ένας δρόμος με τα πλάτη πριν ανακατασκευαστούν τα πεζοδρόμιά του."
+ },
  "rebuilt.month.01": {
   "en": "January",
   "el": "Ιανουάριο"

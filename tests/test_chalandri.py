@@ -92,7 +92,7 @@ def test_visits_stand_on_the_side_that_the_plan_names():
 
 def test_where_the_plan_names_an_obstacle_a_wide_sidewalk_is_not_called_wide_enough(visit):
     """By the rule for every town: on the card, in the tool and in the drawing, also where the width is from another source. What the text measured at the narrowest point decides."""
-    described = [p for p in ROWS if p['visit_date']]; assert {'Επίκουρου', 'Πολύδροσου', 'Δαναΐδων', 'Σαρανταπόρου'} <= {p['street_name'] for p in described if not any(p[page] for *_, page in VISIT)}
+    described = [p for p in ROWS if p['visit_date'] and p['id'] not in town_files.rebuilt(ROOT / 'data')]; assert {'Επίκουρου', 'Πολύδροσου', 'Δαναΐδων', 'Σαρανταπόρου'} <= {p['street_name'] for p in described if not any(p[page] for *_, page in VISIT)}
     page = ready(visit(town='chalandri', locale='en-GB'), False); judge = lambda some: page.evaluate('rows => rows.map(p => [Fit.card(p, .9), ...[.9, 1.5, 2].map(n => Fit.judge(p, n))])', some)
     said = judge(described); assert [s[1:] for s in said] == [[tool(p, n) for n in (.9, 1.5, 2)] for p in described] and {'wide', 'wide_part', 'squeezed', 'squeezed_one', 'squeezed_some', 'narrow', 'none'} <= {s[0] for s in said}
     # the card never says more than the tool

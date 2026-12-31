@@ -32,6 +32,7 @@
      place       the neighbourhood, for area(): {name} as HTML, {at} its point as [lon, lat], and {near} the districts of the town that lie around it
      district    district(n) fetches the stretches of another district of the town
      walked, walks, narrow, classes   whether a stretch needs sidewalks, the classes of its two sides, and the classes that the town's headline counts and that its source has
+     sides       the classes of the two sides of a stretch as they are today: unknown where it was rebuilt after the recording, whose widths walks() still gives
      tight       whether a width class is "none" or ends at 1.5 m or less
      marks       a Leaflet layer for what the feature draws. It is emptied before each call and when the fold-out is closed */
 const Features = (() => {
@@ -55,7 +56,8 @@ const Features = (() => {
   const tight = c => c === 'none' || (!/^[>≥]/.test(c) && parseFloat(c.replace(/^[<≤]/, '').split('-').at(-1)) <= 1.5);
 
   function panel({ map, towns, ...page }) {
-    const tools = { ...page, tight }, { T, get, fault, sides, onFoot } = tools, folds = [];
+    // what is said of one street takes the widths from before its works for unknown (docs/rebuilt.md). walks() has them as they were recorded, for the shares of a whole area
+    const tools = { ...page, tight, sides: p => (p.rebuilt ? [null, null] : page.sides(p)) }, { T, get, fault, sides, onFoot } = tools, folds = [];
     const called = p => !!(p.street_name || p.block); // a street without a name counts once nameless.js knows where it is
     const narrow = p => !p.rebuilt && called(p) && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && (sides(p).some(c => c && tight(c)) || (p.survey_sidewalk_narrower_m ?? 9) < 1.5);
     // whether a source that also rates the sidewalks says more than "good" of one, counted vehicles parked illegally there, or found no proper ramps or guide path
@@ -63,7 +65,7 @@ const Features = (() => {
     const poor = p => ['left', 'right'].some(d => p[`survey_sidewalk_${d}_condition`] === 'poor');
     const doubt = p => narrow(p) || (!p.rebuilt && called(p) && !onFoot(p) && !['pedestrian', 'steps'].includes(p.road_class) && ((p.survey_sidewalk_narrower_m == null && sides(p).some(c => !c)) || [p.survey_obstacles_left, p.survey_obstacles_right, p.survey_marks_left, p.survey_marks_right, p.survey_parked_on_sidewalk_left, p.survey_parked_on_sidewalk_right].some(o => o && o !== 'none') || ['left', 'right'].some(d => ['none', 'part'].includes(Fit.guide(p, d)) || Fit.cramped(p, d) || p[`visit_obstacles_${d}`] === 'unmeasured' || p[`visit_at_obstacles_${d}_m`] < 0.9) || poor(p) || told(p)));
     // whether today's width of the road and of both sidewalks is known
-    const measured = p => ['road_(width|class)', 'sidewalk_(left|narrower)', 'sidewalk_(right|wider)'].every(w => Object.keys(p).some(k => p[k] != null && RegExp(`^(survey|outline|basemap|existing)_${w}`).test(k))) && !onFoot(p);
+    const measured = p => ['road_(width|class)', 'sidewalk_(left|narrower)', 'sidewalk_(right|wider)'].every(w => Object.keys(p).some(k => p[k] != null && RegExp(`^(survey|outline|basemap|existing)_${w}`).test(k))) && !onFoot(p) && !p.rebuilt;
     let now = {};
     for (const [name, feature] of Object.entries(all)) for (const on of feature.on) {
       const e = document.createElement('details');

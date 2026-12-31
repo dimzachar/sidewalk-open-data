@@ -40,7 +40,7 @@ def said(s):
     """What the sources say about a stretch, by compass side, so that it does not matter which way its line is drawn."""
     face = {'left': s['left_faces'], 'right': s['right_faces'], None: None}
     widths = frozenset((column(w), w['part'], face[w['side']], w['kind'], w['figure'], w['min_m'], w['max_m'], (w['as_published'] or '')[:1] in ('≤', '≥')) for w in s['widths'])
-    return s['on_foot'], frozenset((s['left_faces'], s['right_faces'])), widths
+    return s['on_foot'], frozenset((s['left_faces'], s['right_faces'])), widths, s.get('rebuilt_by'), s.get('rebuilt_part')
 
 ends = lambda s: [tuple(round(v, 5) for v in s['line'][k]) for k in (0, -1)]       # about a metre
 
@@ -108,7 +108,7 @@ class Words:
 
     def cell(self, col, s):
         """One cell: every width of this kind, each with its source, and what is unknown."""
-        on_foot, faces, widths = said(s)
+        on_foot, faces, widths, *_ = said(s)
         by = defaultdict(list)
         for w in sorted((w for w in widths if w[0] == col), key=lambda w: (KINDS.index(w[3]), w[1], w[5] or 0, w[6] or 0)):
             _, part, side, kind, *size = w
@@ -134,7 +134,7 @@ SIDES = ('north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'we
 LIMIT = 1.5
 def tight(s):
     """Whether today's sidewalk is missing or at most LIMIT metres wide on a side. The link of such a row ends in "here": the map then has "I can't pass here" on top of the card (site/share.js)."""
-    return not s['on_foot'] and any(w['part'] == 'sidewalk' and w['state'] != 'planned' and (w['figure'] == 'none' or w['max_m'] is not None and w['max_m'] <= LIMIT) for w in s['widths'])
+    return not s['on_foot'] and 'rebuilt_by' not in s and any(w['part'] == 'sidewalk' and w['state'] != 'planned' and (w['figure'] == 'none' or w['max_m'] is not None and w['max_m'] <= LIMIT) for w in s['widths'])
 
 def beside(T, street, run, ends):
     """Where a part without a name is: what the map says of the whole street, and which end this part is at when it is only a piece of a street between two others."""
@@ -159,7 +159,8 @@ def table(T, town, name, rows, columns, id, district, names_apart, start=1):
         apart = f' data-id="{esc(s["id"])}"' if names_apart else ''
         here = '/here' if tight(s) else ''
         cells = ''.join(f'<td>{"<br>".join(map(esc, T.cell(c, s)))}</td>' for c in columns)
-        body.append(f'<tr><th scope="row"><a href="/#{town}{part}/{esc(s["id"])}/{lat:.5f},{lon:.5f}{here}"{apart}>{where}</a> <span class="s">{T("length", m=max(1, round(r["length"])))}</span></th>{cells}</tr>')
+        since = f'<br><span class="s since">{esc(T("rebuilt_part" if s["rebuilt_part"] == "not stated" else "rebuilt", when="/".join(reversed(s["rebuilt_by"].split("-")))))}</span>' if 'rebuilt_by' in s else ''
+        body.append(f'<tr><th scope="row"><a href="/#{town}{part}/{esc(s["id"])}/{lat:.5f},{lon:.5f}{here}"{apart}>{where}</a> <span class="s">{T("length", m=max(1, round(r["length"])))}</span>{since}</th>{cells}</tr>')
     head = ''.join(f'<th scope="col">{esc(T(f"col.{c}"))}</th>' for c in ('part', *columns))
     return (f'<h2 id="s{id}">{title}</h2>' if title else '') + f'<table aria-labelledby="{f"s{id}" if title else "top"}"><thead><tr>{head}</tr></thead><tbody>\n' + '\n'.join(body) + '\n</tbody></table>'
 

@@ -29,9 +29,9 @@ def test_a_street_without_a_narrow_sidewalk_opens_its_card(visit):
     page.wait_for_function('n => document.querySelector("#card h3")?.textContent === n', arg=name); assert page.locator(LETTER).get_attribute('open') is None and not page.problems
 
 def test_who_loses_a_challenge_is_led_to_their_own_street(visit):
-    worse, better = street('rafina', 100, 100), street('chalkida', 20, 60)
-    page = play(visit, worse[1]); page.fill('#street', better[0] + ' Χαλκίδα'); page.locator('#street-list li').first.wait_for(); page.press('#street', 'Enter'); page.locator('.act a').wait_for()
-    assert 'crown goes to' in page.inner_text('.say') and 'your own street' in page.inner_text('.act'); link = page.get_attribute('.act a', 'href'); assert '#chalkida/' in link and link.endswith('/write')
+    worse, better = street('rafina', 100, 100), street('florina', 20, 60)
+    page = play(visit, worse[1]); page.fill('#street', better[0] + ' Φλώρινα'); page.locator('#street-list li').first.wait_for(); page.press('#street', 'Enter'); page.locator('.act a').wait_for()
+    assert 'crown goes to' in page.inner_text('.say') and 'your own street' in page.inner_text('.act'); link = page.get_attribute('.act a', 'href'); assert '#florina/' in link and link.endswith('/write')
     page.evaluate("location.reload()"); page.locator('.act a').wait_for(); assert '#rafina/' in page.get_attribute('.act a', 'href')       # for anybody else it is the worse one
     page.locator('.act a').click(); page.wait_for_selector('#ask-body'); assert worse[0] in page.input_value('#ask-body') and not page.problems
 

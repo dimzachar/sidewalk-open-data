@@ -27,6 +27,7 @@ async function connect(mode: "legacy" | "auto") {
 	return made;
 }
 interface Told extends Stretch {
+	sidewalks: string;
 	line_starts: { lat: number; lon: number };
 	distance_m: number;
 	where?: string;
@@ -63,7 +64,7 @@ interface Answer {
 	conditions: Array<object>;
 	sources: Record<string, { title: string; method: string }>;
 	stretches: Array<Told>;
-	metres_of_street_in_the_area: object;
+	metres_of_street_in_the_area: Record<string, number>;
 	features: Array<Feature & { distance_m: number; date?: string }>;
 	in_the_area: Record<string, Record<string, number>>;
 	how_to_read: string;
@@ -326,6 +327,25 @@ describe("the answers", () => {
 		expect(unknown.some((s) => [s.sidewalk_left, s.sidewalk_right].includes("none"))).toBe(false);
 	});
 
+	it("never call a street missing or narrow that was rebuilt after its widths were recorded", async () => {
+		const place = { lat: 38.4624, lon: 23.5961, radius_m: 225, limit: 100 };
+		const { body } = await ask("streets_in_area", place);
+		const all = [...body.stretches];
+		for (let next = body.next_offset; next;) {
+			const more = (await ask("streets_in_area", { ...place, offset: next })).body;
+			all.push(...more.stretches);
+			next = more.next_offset;
+		}
+		const rebuilt = all.filter((s: Told) => s.rebuilt_by);
+		expect(rebuilt.length).toBeGreaterThan(10);
+		expect(rebuilt.every((s: Told) => s.sidewalks === "rebuilt since the recording")).toBe(true);
+		expect(body.metres_of_street_in_the_area["rebuilt since the recording"]).toBeGreaterThan(500);
+		for (const only of [{ sidewalk: "missing" }, { narrower_than_m: 1.5 }, { marked: "poor condition" }]) {
+			const some = (await ask("streets_in_area", { ...place, ...only })).body.stretches;
+			expect(some.length).toBeGreaterThan(0);
+			expect(some.some((s: Told) => s.rebuilt_by)).toBe(false);
+		}
+	});
 	it("say what is in the way, with its year, its source and its limits", async () => {
 		const place = { lat: 37.9868, lon: 23.7343, radius_m: 200, limit: 100 };
 		const { body } = await ask("streets_in_area", { ...place, marked: "something in the way" });
