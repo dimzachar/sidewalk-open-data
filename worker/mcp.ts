@@ -3,24 +3,29 @@ import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { matching, option, shown as spotShown } from "./bad-streets.ts";
 import type { Metres } from "./geometry.ts";
-import { RULES, boxAround, distance, flat, middle, scale, suggestions, today, touches } from "./geometry.ts";
+import { RULES, boxAround, distance, flat, middle, nearest, scale, suggestions, today, touches } from "./geometry.ts";
 import { visitorOf } from "./limits.ts";
 import type { Feature, Language, Marks, Ranking, Stretch, Totals, Town, Width } from "./open-data.ts";
 import {
 	readAskIndex,
 	readBox,
 	readFeatures,
+	readFinds,
+	readFound,
 	readIndex,
+	readNearest,
 	readPlaces,
 	readRankings,
 	readSpot,
 	readSpots,
 	readStreets,
 	readTiles,
+	readTownNames,
 	readUnnamed,
 	readWorst,
 	tileOf,
 } from "./open-data.ts";
+import { keysOf, placesCalled, told as placeTold } from "./places.ts";
 
 // A tile is at least 455 m wide in Greece, so such an area lies in four at most. Reading more would not fit in the 10 ms of the free plan.
 const MAX_RADIUS = 225;
@@ -30,7 +35,8 @@ const MAX_BODY = 8192;
 const GUIDE = "https://github.com/dimzachar/sidewalk-open-data/blob/master/docs/mcp.md";
 
 const INSTRUCTIONS = `Street and sidewalk widths in Greek towns, from official sources, one record per street stretch. Read-only.
-- When the question names a town, ask the other tools at once with its name. list_towns says which towns there are, and with a town the details of that one. A place outside them has no data here.
+- When the question names a town, ask the other tools at once with its name. list_towns says which towns there are, and with a town the details of that one. A place outside them has no data here: for such a town or island each tool says that it is not on the map, and why. Pass that on.
+- When the question names a place, such as a museum, station, harbour, town hall, school or neighbourhood, ask find_places with its name for the coordinates, and then streets_in_area around them. Do not guess coordinates. Where the nearest mapped street is 50 m or more from the place, say how far. What lies between is unknown.
 - A state "none" means that a source recorded that there is no sidewalk. "unknown" means that no source says. Never report unknown as missing, or as zero.
 - Many widths are classes: min_m 1 and max_m 2 is "between 1 and 2 m", and a null end is open. Give the range, not an exact figure.
 - state "planned" is a plan, and kind "estimated" is an estimate. Neither is the street today.
@@ -66,6 +72,28 @@ const language = z
 	.describe("Language of the person who asks: el for Greek. The words of the site and the links come in it. The letter is always in Greek");
 
 const places_language = language.describe("Language of the words in where: el for Greek, en with street names in Latin letters");
+
+/** The kinds of scripts/ask_places.py, and the bus stops that only Agios Nikolaos has. */
+const KINDS = [
+	"school",
+	"health",
+	"bus_stop",
+	"neighbourhood",
+	"metro_station",
+	"train_station",
+	"harbour",
+	"coach_station",
+	"town_hall",
+	"university",
+	"museum",
+	"stadium",
+	"sight",
+	"theatre",
+	"beach",
+	"park",
+	"square",
+	"former_train_station",
+] as const;
 
 const RECORDED = "recorded widths of today. Planned and estimated widths are never counted here";
 
@@ -276,15 +304,131 @@ const page = (total: number, offset: number, shown: number) => ({
 const plain = (text: string) => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase().replaceAll("ς", "σ").trim();
 
 const called = ({ state, part, kind }: Pick<Ranking, "part" | "state" | "kind">) => `${state} ${part}, ${kind}`;
-const noTown = (town: string, towns: Record<string, Town>) =>
-	refuse(`There is no town "${town}". Known: ${Object.keys(towns).join(", ")}.`);
 /** People say Χανιά or Chania. Only a whole name counts, because Irakleio in Attica is not Heraklion. */
-function keyOf(town: string, towns: Record<string, Town>): string {
+function keyOf(town: string, towns: Record<string, Town>): string | undefined {
 	const wanted = plain(town);
-	const found = Object.keys(towns).find(
-		(key) => key === wanted || plain(towns[key].name.en) === wanted || plain(towns[key].name.el) === wanted,
-	);
-	return found ?? town;
+	return Object.keys(towns).find((key) => key === wanted || plain(towns[key].name.en) === wanted || plain(towns[key].name.el) === wanted);
+}
+/** The towns and islands with that name that are not on the map, and why. */
+async function notOnTheMap(asked: string, page_of: string) {
+	const { missing, places, of } = await readTownNames();
+	const at =
+		keysOf(asked)
+			.map((key) => missing[key])
+			.find((some) => some !== undefined) ?? [];
+	// a town stands before its municipality of the same name, and one of the two is enough
+	const one_each = at.filter((i, n) => at.findIndex((other) => places[other][2] === places[i][2]) === n);
+	return one_each.map((i) => {
+		const [en, el, id] = places[i];
+		const [name, why, page_id, town] = of[id];
+		return {
+			name: en,
+			name_el: el,
+			municipality: { en: name[0], el: name[1] },
+			why: { en: why[0], el: why[1] },
+			...(town ? { town_of_the_same_municipality_with_data: town } : { page: `${page_of}/coverage#${encodeURIComponent(page_id)}` }),
+		};
+	});
+}
+const NOT_HERE =
+	"This place is not on the map, so there is no data of its streets here. Say so, and why. That is not a finding about them. Do not answer with a street of the same name in another town.";
+/** A town by any of its names, or the answer that says why there is none. */
+async function townOf(asked: string, towns: Record<string, Town>) {
+	const key = keyOf(asked, towns);
+	if (key !== undefined) {
+		return { town: key };
+	}
+	const { known } = await readTownNames();
+	const named_so =
+		keysOf(asked)
+			.map((one) => known[one])
+			.find((some) => some !== undefined) ?? [];
+	if (named_so.length === 1) {
+		return { town: named_so[0] };
+	}
+	if (named_so.length) {
+		return { none: refuse(`"${asked}" can mean several towns here: ${named_so.join(", ")}. Ask again with one of them.`) };
+	}
+	const { site } = await readAskIndex();
+	const gone = await notOnTheMap(asked, site);
+	return {
+		none: gone.length
+			? answer({ on_the_map: false, note: NOT_HERE, not_on_the_map: gone })
+			: refuse(
+					`There is no town "${asked}". If it is a neighbourhood, station, sight or other place, find_places finds it by name. Known towns: ${Object.keys(towns).join(", ")}.`,
+				),
+	};
+}
+
+/** The missing town that stands beside other words, as in "λιμάνι Αίγινας". */
+async function townIn(name: string) {
+	const { site } = await readAskIndex();
+	const words = name.split(/\s+/);
+	for (const some of [name, words.slice(1).join(" "), words.slice(0, -1).join(" "), ...words.toReversed()]) {
+		for (const one of [some, some.replace(/[sς]$/, "")]) {
+			const gone = one.length > 3 ? await notOnTheMap(one, site) : [];
+			if (gone.length) {
+				return gone;
+			}
+		}
+	}
+	return [];
+}
+
+/** The town that has just the name of a place that was asked for, as Πλάκα is a neighbourhood of Athens and a village elsewhere. */
+async function alsoATown(name: string) {
+	const { known } = await readTownNames();
+	const towns = keysOf(name).flatMap((key) => known[key] ?? []);
+	if (towns.length) {
+		return { also_a_town_with_data: [...new Set(towns)] };
+	}
+	const { site } = await readAskIndex();
+	const gone = await notOnTheMap(name, site);
+	return gone.length ? { also_a_town_that_is_not_on_the_map: gone } : null;
+}
+
+const six = (n: number) => Math.round(n * 1e6) / 1e6;
+const FAR = 3000; // metres: no mapped street further away is looked for
+/** Where the nearest mapped street is, for a point that has none around it. */
+async function nearestTo(lat: number, lon: number, towns: Record<string, Town>) {
+	const here = scale(lat);
+	const [first] = (await readNearest(lat, lon, FAR))
+		.map((stretch) => {
+			const at = nearest(flat(stretch.line, { lat, lon }));
+			return { stretch, at, away: Math.hypot(...at) };
+		})
+		.toSorted((a, b) => a.away - b.away);
+	if (first && first.away <= FAR) {
+		const {
+			stretch: { town, street_name },
+			at: [x, z],
+			away,
+		} = first;
+		return {
+			nearest_mapped_street: {
+				distance_m: Math.round(away),
+				town,
+				...(street_name ? { street_name } : null),
+				lat: six(lat - z / here.lat),
+				lon: six(lon + x / here.lon),
+				note: "In a straight line. Ask around this point if that helps, and say how far it is from the place that the person asked about.",
+			},
+		};
+	}
+	const [[key, km]] = Object.entries(towns)
+		.map(([name, { bounds }]): [string, number] => {
+			const [[south, west], [north, east]] = bounds;
+			return [name, Math.hypot(Math.max(south - lat, lat - north, 0) * here.lat, Math.max(west - lon, lon - east, 0) * here.lon) / 1000];
+		})
+		.toSorted((a, b) => a[1] - b[1]);
+	return {
+		nearest_mapped_street: {
+			further_than_m: FAR,
+			nearest_town_with_data: key,
+			...(km >= 1 ? { about_km: Math.round(km) } : null),
+			note: "The kilometres are to the edge of that town's area, in a straight line. It does not stand in for the place that the person asked about.",
+		},
+	};
 }
 
 /** Names whose terms keep them apart from the widths are only joined in the answer. */
@@ -360,8 +504,8 @@ function buildServer(): McpServer {
 			const { towns } = await readIndex();
 			const whole_dataset = "The address of this server with /data in place of /mcp";
 			if (asked !== undefined) {
-				const key = keyOf(asked, towns);
-				return Object.hasOwn(towns, key) ? answer({ whole_dataset, towns: [detailed(key, towns[key])] }) : noTown(asked, towns);
+				const { town: key, none } = await townOf(asked, towns);
+				return key === undefined ? none : answer({ whole_dataset, towns: [detailed(key, towns[key])] });
 			}
 			const all = Object.entries(towns);
 			if (details) {
@@ -449,7 +593,10 @@ function buildServer(): McpServer {
 				)),
 				...(all.length
 					? null
-					: { note: "No street in the dataset here. That is not a finding about the streets: see list_towns for the places covered." }),
+					: {
+							note: "No street in the dataset here. That is not a finding about the streets: see list_towns for the places covered.",
+							...(await nearestTo(lat, lon, towns)),
+						}),
 				...(marked !== undefined && all.length && !all.some((stretch) => looked(stretch, SUBJECT[marked]))
 					? {
 							important: `No source here records "${marked}" for these streets. That does not mean that there is none.${all.some(({ town }) => towns[town].only_on_the_map) ? " only_on_the_map in conditions says what the map has beyond these answers." : ""}`,
@@ -531,9 +678,9 @@ function buildServer(): McpServer {
 		},
 		async ({ town: asked, name, part }) => {
 			const { towns } = await readIndex();
-			const town = keyOf(asked, towns);
-			if (!Object.hasOwn(towns, town)) {
-				return noTown(town, towns);
+			const { town, none } = await townOf(asked, towns);
+			if (town === undefined) {
+				return none;
 			}
 			const streets = await readStreets(town);
 			const wanted = plain(name);
@@ -600,9 +747,9 @@ function buildServer(): McpServer {
 		},
 		async ({ town: asked, part, kind, offset, limit }) => {
 			const { towns } = await readIndex();
-			const town = keyOf(asked, towns);
-			if (!Object.hasOwn(towns, town)) {
-				return noTown(town, towns);
+			const { town, none } = await townOf(asked, towns);
+			if (town === undefined) {
+				return none;
 			}
 			const { least_read_m, lists } = await readRankings(town);
 			// the file has the survey first, which covers most streets. A plan never stands in for today
@@ -647,9 +794,9 @@ function buildServer(): McpServer {
 		},
 		async ({ town: asked, language: lang }) => {
 			const { towns } = await readIndex();
-			const town = keyOf(asked, towns);
-			if (!Object.hasOwn(towns, town)) {
-				return noTown(town, towns);
+			const { town, none } = await townOf(asked, towns);
+			if (town === undefined) {
+				return none;
 			}
 			const { site, worst: listed } = await readAskIndex();
 			const list = listed.includes(town) ? (await readWorst(town))?.[lang] : undefined;
@@ -716,9 +863,9 @@ function buildServer(): McpServer {
 		},
 		async ({ town: asked, kind, name, id, language: lang, offset, limit }) => {
 			const { towns } = await readIndex();
-			const town = keyOf(asked, towns);
-			if (!Object.hasOwn(towns, town)) {
-				return noTown(town, towns);
+			const { town, none } = await townOf(asked, towns);
+			if (town === undefined) {
+				return none;
 			}
 			const { site, [kind]: covered } = await readAskIndex();
 			const spots = covered.includes(town) ? await readSpots(kind, town) : undefined;
@@ -758,20 +905,62 @@ function buildServer(): McpServer {
 	server.registerTool(
 		"find_places",
 		{
-			title: "Schools, health services and bus stops",
+			title: "Places by name",
 			description:
-				"Places to use as the middle of streets_in_area. Only Agios Nikolaos and Elounda have them, and the list may not be complete. " +
-				"For the schools, health services and bus stops of other towns, and the bad streets around them, use bad_streets_near_place.",
-			inputSchema: z.object({ kind: z.enum(["school", "health", "bus_stop"]).optional(), ...paging }),
+				"Finds a museum, station, harbour, town hall, stadium, university, sight, theatre, beach, park, square, neighbourhood, school or health service by name, in all towns with data, with its coordinates and how far the nearest mapped street is. " +
+				"Use lat and lon as the middle of streets_in_area. The name can be in Greek, in Latin letters or in English, with what it is or the town beside it: Μουσείο Ακρόπολης, metro Keramikos, λιμάνι Ραφήνας. " +
+				"With a town or a kind and no name, it lists those. The list comes from OpenStreetMap and may not be complete. For the bad streets around a school, health service or bus stop, use bad_streets_near_place.",
+			inputSchema: z.object({
+				name: z.string().min(2).max(120).optional().describe("Name of the place, or what it is and where"),
+				town: townName.optional(),
+				kind: z
+					.enum(KINDS)
+					.optional()
+					.describe("Only this kind. coach_station is a station of KTEL. bus_stop has only those of Agios Nikolaos and Elounda"),
+				...paging,
+			}),
 			annotations: readOnly,
 		},
-		async ({ kind, offset, limit }) => {
-			const places = (await readPlaces()).filter((place) => !kind || place.kind === kind);
-			const shown = places.slice(offset, offset + limit);
+		async ({ name, town: asked, kind, offset, limit }) => {
+			const all_towns = name === undefined && asked === undefined;
+			if (kind === "bus_stop" || (all_towns && (kind === undefined || kind === "school" || kind === "health"))) {
+				const places = (await readPlaces()).filter((place) => !kind || place.kind === kind);
+				const shown = places.slice(offset, offset + limit);
+				return answer({
+					note: "These are the places of Agios Nikolaos and Elounda only. Give a name or a town for those of all towns. bad_streets_near_place has the bus stops of other towns.",
+					credit: "Municipality of Agios Nikolaos; © OpenStreetMap contributors (ODbL)",
+					...page(places.length, offset, shown.length),
+					places: shown.map(({ xy: [lon, lat], ...place }) => ({ ...place, lat, lon })),
+				});
+			}
+			const { towns } = await readIndex();
+			const { town, none } = asked === undefined ? {} : await townOf(asked, towns);
+			if (none) {
+				return none;
+			}
+			const found = placesCalled(await readFinds(), { name, town, kind });
+			const itself = name === undefined ? null : await alsoATown(name);
+			if (found.length === 0) {
+				const gone = name === undefined ? [] : await townIn(name);
+				return answer({
+					note: gone.length
+						? NOT_HERE
+						: "No such place in the list. OpenStreetMap may lack it or name it differently, or it is far from every mapped street. Try one word of its name, or its name in Greek. A street is found by find_street. That is not a finding about the streets around it.",
+					...(gone.length ? { on_the_map: false, not_on_the_map: gone } : itself),
+					total: 0,
+					places: [],
+				});
+			}
+			const some = found.slice(offset, offset + limit);
+			const rows = await readFound(some.map(({ at }) => at));
 			return answer({
-				credit: "Municipality of Agios Nikolaos; © OpenStreetMap contributors (ODbL)",
-				...page(places.length, offset, shown.length),
-				places: shown.map(({ xy: [lon, lat], ...place }) => ({ ...place, lat, lon })),
+				note:
+					"nearest_mapped_street_m is in a straight line from the point here. That point is the middle of the place or a side of it, and for a neighbourhood where its name stands on the map. From 50 m on, say how far the streets of an answer are from the place. " +
+					"If several places fit, choose by kind and town, or ask the person which one is meant.",
+				credit: "© OpenStreetMap contributors (ODbL), partly by way of Overture Maps",
+				...itself,
+				...page(found.length, offset, some.length),
+				places: rows.map((row, i) => placeTold(row, some[i], MAX_RADIUS)),
 			});
 		},
 	);
