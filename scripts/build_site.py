@@ -24,7 +24,7 @@ def packed(x):
     p={k:v for k,v in x['properties'].items() if v not in(None,'') and k not in('overture_id','left_side_is_','survey_date') and not re.fullmatch('basemap_.*_readings',k)}
     xy=x['geometry']['coordinates'];p['xy']=xy
     if x['properties']['id'] in ACROSS:k,n=ACROSS[x['properties']['id']];p[k]=n      # the municipality next door, where the stretch lies in it or along the boundary
-    if x['properties']['id'] in REBUILT:p['rebuilt']=REBUILT[x['properties']['id']]['n']      # its sidewalks were rebuilt after the recording: the number of the sentence about it
+    if x['properties']['id'] in REBUILT:p['rebuilt'],p['rebuilt_part']=REBUILT[x['properties']['id']]['n'],int(REBUILT[x['properties']['id']]['part'])      # its sidewalks were rebuilt after the recording: the number of the sentence about it
     l=LineString([f(*c) for c in xy])
     for s,k in((1,'left'),(-1,'right')):
         if p.get(f'survey_sidewalk_{k}_class_m') or p.get(f'survey_sidewalk_{k}_condition') or p.get(f'outline_sidewalk_{k}_width_m') or f'survey_sidewalk_{k}_min_m' in p or p.get(f'basemap_sidewalk_{k}_m') or p.get(f'visit_sidewalk_{k}_min_m') is not None or p.get('survey_sidewalk_wider_m'):

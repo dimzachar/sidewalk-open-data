@@ -127,17 +127,17 @@ def test_the_picture_of_the_street_gives_no_width(visit):
     assert said == [None, None, None, 'sharing.say.rebuilt', '/'.join(reversed(s['rebuilt_by'].split('-')))]
 
 
-def test_a_route_takes_them_for_unknown_and_goes_there_all_the_same(visit):
+def test_a_route_goes_there_unless_nobody_knows_of_a_sidewalk(visit):
     page = visit(town='chalkida'); painted(page); page.add_script_tag(url='/route.js')
     kinds, there = page.evaluate("""() => {
-      const read = p => p.w, of = Walk.kindsOf([['w1', 'under', ['<1.5']]], read, true), way = (id, xy, w, rebuilt) => ({ id, xy, w, rebuilt });
+      const read = p => p.w, of = Walk.kindsOf([['w1', 'under', ['<1.5']]], read, true), way = (id, xy, w, rebuilt, rebuilt_part) => ({ id, xy, w, rebuilt, rebuilt_part });
       // a square: along the bottom a rebuilt street, around it a longer way with sidewalks
       const xy = [[23.6, 38.46], [23.601, 38.46], [23.601, 38.461], [23.6, 38.461]], w = ['<1.5', '<1.5'];
-      const net = r => Walk.network([way('a', [[23.599, 38.46], xy[0]], w), way('b', [xy[0], xy[1]], [null, null], r), way('c', [xy[0], [23.6, 38.4603], [23.601, 38.4603], xy[1]], w), way('d', [xy[1], [23.602, 38.46]], w)], { kinds: of });
-      const by = r => { const n = net(r), f = Walk.find(n, Walk.snap(n, [23.5995, 38.46]), Walk.snap(n, [23.6015, 38.46]), { sidewalk: true }); return f.legs.some(l => l.p.id === 'b'); };
-      return [of({ w, rebuilt: 1 }), [by(1), by(0)]];
+      const net = (r, part) => Walk.network([way('a', [[23.599, 38.46], xy[0]], w), way('b', [xy[0], xy[1]], [null, null], r, part), way('c', [xy[0], [23.6, 38.4603], [23.601, 38.4603], xy[1]], w), way('d', [xy[1], [23.602, 38.46]], w)], { kinds: of });
+      const by = (r, part) => { const n = net(r, part), f = Walk.find(n, Walk.snap(n, [23.5995, 38.46]), Walk.snap(n, [23.6015, 38.46]), { sidewalk: true }); return f.legs.some(l => l.p.id === 'b'); };
+      return [[of({ w, rebuilt: 1 }), of({ w: [null, null], rebuilt: 1 }), of({ w: ['<1.5', null], rebuilt: 1, rebuilt_part: 1 }), of({ w: ['none', null], rebuilt: 1, rebuilt_part: 1 })].map(k => k.join()), [by(1), by(0), by(1, 1)]];
     }""")
-    assert kinds == ['unknown', 'unknown'] and there == [True, False]
+    assert kinds == ['rebuilt,rebuilt'] * 3 + ['unknown,unknown'] and there == [True, False, False]      # the source names the street and not the part, and no sidewalk was recorded there
 
 
 def test_a_rebuilt_street_does_not_play(visit):
