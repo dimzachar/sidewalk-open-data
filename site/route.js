@@ -6,6 +6,7 @@ const Walk = (() => {
   // Metres on a flat plane, which is close enough inside one town.
   const flat = c => [111320 * Math.cos((Math.round(c[1] * 10) * Math.PI) / 1800), 110950];
   const apart = (a, b, [x, y]) => Math.hypot((a[0] - b[0]) * x, (a[1] - b[1]) * y);
+  const IN_ORDER = new Intl.Collator('el'); // made once, because a comparison that names its language makes one each time
   const EXTRA = 3; // each metre without a recorded sidewalk or pedestrian street counts as this many
   const CROSS = 10; // crossing a street counts as this many metres, so that a route does not change sides for a few steps
   const DETOUR = { both_ends: 0, adequate: 0, level: 0, unknown: 75, one_end: 100, none: 150, not_adequate: 150 }; // metres added to a crossing when ramps matter
@@ -441,7 +442,7 @@ const Walk = (() => {
       drop(which);
       if (typed.length < 3) return;
       // a name may be typed in Greek or in Latin letters, in either language of the page
-      const a = area, forms = o => [plain(o.name), plain(latin(o.name)), plain(o.en || '')], same = o => forms(o).includes(typed), begun = [...names.values()].filter(o => forms(o).some(n => n.includes(typed)));
+      const a = area, forms = o => [plain(o.name), plain(latin(o.name)), plain(o.en || '')], same = o => forms(o).includes(typed), begin = () => [...names.values()].filter(o => forms(o).some(n => n.includes(typed)));
       const street = typed.replace(/[ ,]+\d{1,4} ?[a-zα-ω]?$/, ''); // the map has no house numbers
       const known = [...names.values()].find(same) || (street !== typed && [...names.values()].find(o => forms(o).includes(street))), more = (offered[a] || []).filter(same);
       // a bus stop called Νοσοκομείο is not what somebody means who types that, unless nothing else has the name
@@ -454,8 +455,9 @@ const Walk = (() => {
         const found = await x.look({ typed: text, town: a, finder: f, script, named: n => names.get(plain(n)), same: n => same({ name: n }), here: (p, q) => apart(p, q, net().scale) });
         if (left()) return;
         say();
+        const begun = found.sure || found.choices ? [] : begin();
         // a name of the routes that the search does not have, or has only from another letter on
-        if (!found.sure && !found.choices && begun.length) return known || begun.length === 1 ? go(which, known || begun[0]) : choices(which, begun.slice(0, 8), Math.max(0, begun.length - 8));
+        if (begun.length) return known || begun.length === 1 ? go(which, known || begun[0]) : choices(which, begun.slice(0, 8), Math.max(0, begun.length - 8));
         if (found.sure) return go(which, found.sure);
         if (found.choices) return choices(which, found.choices, found.more);
         const { elsewhere: o, guesses } = found;
@@ -465,6 +467,7 @@ const Walk = (() => {
       } catch (e) {
         if (left()) return;
         fault(e, 'looking for a place of a route'), say('not_loaded');
+        const begun = begin();
         if (begun.length) choices(which, begun.slice(0, 8), Math.max(0, begun.length - 8));
       }
     }
@@ -764,7 +767,7 @@ const Walk = (() => {
       suggest();
     }
     /** The names offered while one types, as the page writes them. Two that are spelled alike in Latin letters are one. */
-    const suggest = () => ($('wk-names').innerHTML = [...new Set([...names.values(), ...(offered[area] || [])].map(called))].sort((a, b) => a.localeCompare(b, 'el')).map(n => `<option value="${esc(n)}">`).join(''));
+    const suggest = () => ($('wk-names').innerHTML = [...new Set([...names.values(), ...(offered[area] || [])].map(called))].sort(IN_ORDER.compare).map(n => `<option value="${esc(n)}">`).join(''));
     /** What the panel offers and explains depends on what the town's data holds. */
     function dress() {
       const { ramps, steps, footpaths, between, legend } = net(), put = (i, show, key) => (($(i).hidden = !show), show && key && (($(i).dataset.t = key), ($(i).innerHTML = T(key))));
