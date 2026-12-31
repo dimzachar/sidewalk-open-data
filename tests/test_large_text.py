@@ -67,6 +67,7 @@ def test_and_stand_beside_each_other_with_the_usual_text(visit):
     for path in ('el/schools', 'el/homes', 'el/compare'): page.goto(page.site + path); assert len({a.bounding_box()['y'] for a in page.locator('.tabs a:visible').all()}) == 1, path
 
 # each width beside its sidewalk on a street's card: the text that needs more room than its place has, or leaves the page
+REBUILT = 'chalandri/chal-32474197-0/38.01834,23.79626'
 CARD = """() => [...document.querySelectorAll('#card :is(h3, dt, dd)')].filter(e => { const words = document.createRange(); words.selectNodeContents(e); const w = words.getBoundingClientRect(), b = e.getBoundingClientRect(); return w.width && (w.right > b.right + 1 || w.right > innerWidth); }).map(e => e.innerText)"""
 
 @pytest.mark.parametrize('width', [180, 360])
@@ -76,6 +77,13 @@ def test_the_widths_on_the_card_of_a_street_can_be_read(visit, town, width):
     if width == 360: page.evaluate(BIG)
     assert page.evaluate(CARD) == [] and page.locator('#card dl').count() and not page.problems
     assert min(page.locator('#card dd').evaluate_all('v => v.map(e => e.getBoundingClientRect().width)')) >= 100      # nothing at all was left for them before
+
+@pytest.mark.parametrize('width', [180, 360])
+def test_the_note_on_a_rebuilt_street_stays_in_its_box(visit, width):
+    page = ready(visit(width, 740, town=REBUILT, locale='el-GR')); page.locator('#rebuilt').wait_for()
+    if width == 360: page.evaluate(BIG)
+    assert page.evaluate("""() => { const e = document.getElementById('rebuilt'), words = document.createRange(), s = getComputedStyle(e); words.selectNodeContents(e);
+      return Math.max(...[...words.getClientRects()].map(r => r.right)) - (e.getBoundingClientRect().right - parseFloat(s.paddingRight)); }""") <= 1 and not page.problems      # the long first word was cut at the edge of the card before
 
 def test_and_stand_beside_their_sidewalks_with_the_usual_text(visit):
     page = ready(visit(320, 740, town='athens-1/ath-130.7/37.97867,23.73669', locale='el-GR')); page.locator('#card dd').first.wait_for()
