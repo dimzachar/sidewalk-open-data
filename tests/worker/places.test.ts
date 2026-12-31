@@ -20,6 +20,7 @@ interface Place {
 }
 interface Missing {
 	name: string;
+	name_el: string;
 	why: { en: string; el: string };
 	page?: string;
 	town_of_the_same_municipality_with_data?: string;
@@ -31,6 +32,9 @@ interface Answer {
 	on_the_map?: boolean;
 	not_on_the_map?: Array<Missing>;
 	also_a_town_with_data?: Array<string>;
+	also_a_town_that_is_not_on_the_map?: Array<Missing>;
+	sounds_the_same_and_is_not_on_the_map?: Array<Missing>;
+	did_you_mean?: { places?: Array<Place>; towns_with_data?: Array<{ town: string }>; towns_not_on_the_map?: Array<Missing> };
 	towns: Array<{ town: string }>;
 	stretches: Array<object>;
 	nearest_mapped_street?: {
@@ -161,4 +165,45 @@ it("finds every place by its own name in its town", async () => {
 	}
 	expect(lost).toEqual([]);
 	expect(keysOf("Χανιά")).toEqual(keysOf("Hania"));
+});
+
+it.each([
+	["Acropolis Musuem", "Μουσείο Ακρόπολης", "athens"],
+	["Μουσίο Ακρόπλης", "Μουσείο Ακρόπολης", "athens"],
+	["Keramiekos", "Κεραμεικός", "athens"],
+	["Monastriaki", "Μοναστηράκι", "athens"],
+	["5ο Δημοτικό Σχολείο Θεσσαλνοίκης", "5ο Δημοτικό Σχολείο Θεσσαλονίκης", "thessaloniki"],
+])("for the slip in %s offers %s, and does not take it for the answer", async (typed, name, town) => {
+	const { places, total, note, did_you_mean } = await ask("find_places", { name: typed });
+	expect({ places, total }).toEqual({ places: [], total: 0 });
+	expect(note).toContain("Do not take one for the answer");
+	expect(did_you_mean?.places?.[0]).toMatchObject({ name, town, lat: expect.any(Number) });
+});
+
+it("offers the nearest town for a slip, with data or not on the map, and nothing for a name that is like no other", async () => {
+	expect((await ask("find_places", { name: "Athnes" })).did_you_mean).toEqual({
+		towns_with_data: [{ town: "athens", name: "Athens", name_el: "Αθήνα" }],
+	});
+	expect((await ask("list_towns", { town: "Skiatos" })).did_you_mean?.towns_not_on_the_map?.[0].name).toBe("Skiathos");
+	expect((await ask("find_street", { town: "Thesalonkii", name: "Tsimiski" })).did_you_mean?.towns_with_data?.[0].town).toBe(
+		"thessaloniki",
+	);
+	for (const name of ["Xyzzyq", "Tsimiski"]) {
+		expect((await ask("find_places", { name })).did_you_mean).toBeUndefined();
+	}
+});
+
+it("finds a neighbourhood that has just the name of its town, when no town is called just that", async () => {
+	expect((await ask("find_places", { name: "Καματερό" })).places[0]).toMatchObject({ name: "Καματερό", kind: "neighbourhood" });
+});
+
+it("puts the town that is spelt as it was typed first, of two that sound the same", async () => {
+	const here = await ask("list_towns", { town: "Πύλη" });
+	expect(here.towns[0].town).toBe("pyli");
+	expect(here.sounds_the_same_and_is_not_on_the_map).toMatchObject([{ name_el: "Πυλί", town_of_the_same_municipality_with_data: "kos" }]);
+	expect(await ask("list_towns", { town: "Πυλί" })).toMatchObject({ on_the_map: false, not_on_the_map: [{ name_el: "Πυλί" }] });
+	const order = async (name: string) => Object.keys(await ask("find_places", { name })).filter((key) => key.startsWith("also_a_town"));
+	expect(await order("Πύλη")).toEqual(["also_a_town_with_data", "also_a_town_that_is_not_on_the_map"]);
+	expect(await order("Πυλί")).toEqual(["also_a_town_that_is_not_on_the_map", "also_a_town_with_data"]);
+	expect((await ask("list_towns", { town: "Ηρακλειά" })).not_on_the_map?.[0].name_el).toBe("Ηρακλειά");
 });

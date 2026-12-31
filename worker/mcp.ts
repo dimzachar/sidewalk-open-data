@@ -22,10 +22,12 @@ import {
 	readStreets,
 	readTiles,
 	readTownNames,
+	readWords,
 	readUnnamed,
 	readWorst,
 	tileOf,
 } from "./open-data.ts";
+import { nearestPlaces, nearestTowns } from "./nearest.ts";
 import { keysOf, placesCalled, told as placeTold } from "./places.ts";
 import type { Street } from "./streets.ts";
 import { nearestNames, streetsCalled } from "./streets.ts";
@@ -325,26 +327,60 @@ function keyOf(town: string, towns: Record<string, Town>): string | undefined {
 	const wanted = plain(town);
 	return Object.keys(towns).find((key) => key === wanted || plain(towns[key].name.en) === wanted || plain(towns[key].name.el) === wanted);
 }
-/** The towns and islands with that name that are not on the map, and why. */
-async function notOnTheMap(asked: string, page_of: string) {
-	const { missing, places, of } = await readTownNames();
-	const at =
-		keysOf(asked)
-			.map((key) => missing[key])
-			.find((some) => some !== undefined) ?? [];
+/** What is said of places that are not on the map, by their numbers in the file of names. The one that is spelt as it was typed goes first. */
+async function goneTold(at: Array<number>, asked: string) {
+	const { places, of } = await readTownNames();
+	const { site } = await readAskIndex();
+	const rank = ([en, el]: [string, string, ...Array<string>]) => {
+		const typed = asked.trim();
+		return [en, el].some((name) => name.toLowerCase() === typed.toLowerCase())
+			? 0
+			: [en, el].some((name) => plain(name) === plain(typed))
+				? 1
+				: 2;
+	};
 	// a town stands before its municipality of the same name, and one of the two is enough
 	const one_each = at.filter((i, n) => at.findIndex((other) => places[other][2] === places[i][2]) === n);
-	return one_each.map((i) => {
-		const [en, el, id] = places[i];
-		const [name, why, page_id, town] = of[id];
-		return {
-			name: en,
-			name_el: el,
-			municipality: { en: name[0], el: name[1] },
-			why: { en: why[0], el: why[1] },
-			...(town ? { town_of_the_same_municipality_with_data: town } : { page: `${page_of}/coverage#${encodeURIComponent(page_id)}` }),
-		};
-	});
+	return one_each
+		.toSorted((a, b) => rank(places[a]) - rank(places[b]))
+		.map((i) => {
+			const [en, el, id] = places[i];
+			const [name, why, page_id, town] = of[id];
+			return {
+				name: en,
+				name_el: el,
+				municipality: { en: name[0], el: name[1] },
+				why: { en: why[0], el: why[1] },
+				...(town ? { town_of_the_same_municipality_with_data: town } : { page: `${site}/coverage#${encodeURIComponent(page_id)}` }),
+			};
+		});
+}
+const firstOf = <T>(asked: string, by: Record<string, Array<T> | undefined>): Array<T> =>
+	keysOf(asked)
+		.map((key) => by[key])
+		.find((some) => some !== undefined) ?? [];
+/** The towns and islands with that name that are not on the map, and why. */
+const notOnTheMap = async (asked: string) => goneTold(firstOf(asked, (await readTownNames()).missing), asked);
+/** Those that sound like a town with data and are spelt another way, as Πυλί on Kos beside Πύλη. ahead: that is how the name was typed, and not as the town. */
+async function besideATown(asked: string, towns: Record<string, Town>) {
+	const { beside, places } = await readTownNames();
+	const at = firstOf(asked, beside);
+	const typed = plain(asked.trim());
+	return {
+		gone: at.length ? await goneTold(at, asked) : [],
+		ahead: keyOf(asked, towns) === undefined && at.some((i) => plain(places[i][1]) === typed || plain(places[i][0]) === typed),
+	};
+}
+/** The towns whose name is nearest to one that nothing has. */
+async function townsLike(asked: string, towns: Record<string, Town>) {
+	const titles = Object.entries(towns).map(([key, { name }]): [string, Array<string>] => [key, [name.en, name.el]]);
+	const near = nearestTowns(await readTownNames(), titles, asked);
+	return {
+		...(near.towns.length
+			? { towns_with_data: near.towns.map((town) => ({ town, name: towns[town].name.en, name_el: towns[town].name.el })) }
+			: null),
+		...(near.missing.length ? { towns_not_on_the_map: await goneTold(near.missing, asked) } : null),
+	};
 }
 const NOT_HERE =
 	"This place is not on the map, so there is no data of its streets here. Say so, and why. That is not a finding about them. Do not answer with a street of the same name in another town.";
@@ -354,22 +390,30 @@ async function townOf(asked: string, towns: Record<string, Town>) {
 	if (key !== undefined) {
 		return { town: key };
 	}
-	const { known } = await readTownNames();
-	const named_so =
-		keysOf(asked)
-			.map((one) => known[one])
-			.find((some) => some !== undefined) ?? [];
+	const named_so = firstOf(asked, (await readTownNames()).known);
+	const beside = await besideATown(asked, towns);
+	if (beside.ahead) {
+		return {
+			none: answer({ on_the_map: false, note: NOT_HERE, not_on_the_map: beside.gone, a_town_with_data_that_sounds_the_same: named_so }),
+		};
+	}
 	if (named_so.length === 1) {
 		return { town: named_so[0] };
 	}
 	if (named_so.length) {
 		return { none: refuse(`"${asked}" can mean several towns here: ${named_so.join(", ")}. Ask again with one of them.`) };
 	}
-	const { site } = await readAskIndex();
-	const gone = await notOnTheMap(asked, site);
+	const gone = await notOnTheMap(asked);
+	if (gone.length) {
+		return { none: answer({ on_the_map: false, note: NOT_HERE, not_on_the_map: gone }) };
+	}
+	const like = await townsLike(asked, towns);
 	return {
-		none: gone.length
-			? answer({ on_the_map: false, note: NOT_HERE, not_on_the_map: gone })
+		none: Object.keys(like).length
+			? answer({
+					note: `There is no town "${asked}". These names are the nearest. Do not take one for the answer: ask the person whether it is meant.`,
+					did_you_mean: like,
+				})
 			: refuse(
 					`There is no town "${asked}". If it is a neighbourhood, station, sight or other place, find_places finds it by name. Known towns: ${Object.keys(towns).join(", ")}.`,
 				),
@@ -378,11 +422,10 @@ async function townOf(asked: string, towns: Record<string, Town>) {
 
 /** The missing town that stands beside other words, as in "λιμάνι Αίγινας". */
 async function townIn(name: string) {
-	const { site } = await readAskIndex();
 	const words = name.split(/\s+/);
 	for (const some of [name, words.slice(1).join(" "), words.slice(0, -1).join(" "), ...words.toReversed()]) {
 		for (const one of [some, some.replace(/[sς]$/, "")]) {
-			const gone = one.length > 3 ? await notOnTheMap(one, site) : [];
+			const gone = one.length > 3 ? await notOnTheMap(one) : [];
 			if (gone.length) {
 				return gone;
 			}
@@ -392,15 +435,15 @@ async function townIn(name: string) {
 }
 
 /** The town that has just the name of a place that was asked for, as Πλάκα is a neighbourhood of Athens and a village elsewhere. */
-async function alsoATown(name: string) {
+async function alsoATown(name: string, all: Record<string, Town>) {
 	const { known } = await readTownNames();
-	const towns = keysOf(name).flatMap((key) => known[key] ?? []);
-	if (towns.length) {
-		return { also_a_town_with_data: [...new Set(towns)] };
-	}
-	const { site } = await readAskIndex();
-	const gone = await notOnTheMap(name, site);
-	return gone.length ? { also_a_town_that_is_not_on_the_map: gone } : null;
+	const towns = [...new Set(keysOf(name).flatMap((key) => known[key] ?? []))];
+	const { gone, ahead } = towns.length ? await besideATown(name, all) : { gone: await notOnTheMap(name), ahead: false };
+	const [here, away] = [
+		towns.length ? { also_a_town_with_data: towns } : null,
+		gone.length ? { also_a_town_that_is_not_on_the_map: gone } : null,
+	];
+	return ahead ? { ...away, ...here } : { ...here, ...away };
 }
 
 const six = (n: number) => Math.round(n * 1e6) / 1e6;
@@ -530,7 +573,15 @@ function buildServer(): McpServer {
 			const whole_dataset = "The address of this server with /data in place of /mcp";
 			if (asked !== undefined) {
 				const { town: key, none } = await townOf(asked, towns);
-				return key === undefined ? none : answer({ whole_dataset, towns: [detailed(key, towns[key])] });
+				if (key === undefined) {
+					return none;
+				}
+				const { gone } = await besideATown(asked, towns);
+				return answer({
+					whole_dataset,
+					towns: [detailed(key, towns[key])],
+					...(gone.length ? { sounds_the_same_and_is_not_on_the_map: gone } : null),
+				});
 			}
 			const all = Object.entries(towns);
 			if (details) {
@@ -961,7 +1012,7 @@ function buildServer(): McpServer {
 			description:
 				"Finds a museum, station, harbour, town hall, stadium, university, sight, theatre, beach, park, square, neighbourhood, school or health service by name, in all towns with data, with its coordinates and how far the nearest mapped street is. " +
 				"Use lat and lon as the middle of streets_in_area. The name can be in Greek, in Latin letters or in English, with what it is or the town beside it: Μουσείο Ακρόπολης, metro Keramikos, λιμάνι Ραφήνας. " +
-				"With a town or a kind and no name, it lists those. The list comes from OpenStreetMap and may not be complete. For the bad streets around a school, health service or bus stop, use bad_streets_near_place.",
+				"With a town or a kind and no name, it lists those. For a name with a slip, did_you_mean has the nearest names, which are guesses. The list comes from OpenStreetMap and may not be complete. For the bad streets around a school, health service or bus stop, use bad_streets_near_place.",
 			inputSchema: z.object({
 				name: z.string().min(2).max(120).optional().describe("Name of the place, or what it is and where"),
 				town: townName.optional(),
@@ -990,10 +1041,34 @@ function buildServer(): McpServer {
 			if (none) {
 				return none;
 			}
-			const found = placesCalled(await readFinds(), { name, town, kind });
-			const itself = name === undefined ? null : await alsoATown(name);
+			const itself = name === undefined ? null : await alsoATown(name, towns);
+			const known_town = itself !== null && Object.keys(itself).length > 0;
+			const finds = await readFinds();
+			const usual = placesCalled(finds, { name, town, kind });
+			const found = usual.length || name === undefined || known_town ? usual : placesCalled(finds, { name, town, kind, alone: true });
 			if (found.length === 0) {
 				const gone = name === undefined ? [] : await townIn(name);
+				if (name !== undefined && !gone.length && !known_town) {
+					const like = town === undefined && kind === undefined ? await townsLike(name, towns) : {};
+					// beside a town that may be meant, a place that only has it in its name is left out
+					const whole = Object.keys(like).length > 0;
+					const near = nearestPlaces(finds, await readWords(), { name, town, kind, whole });
+					if (near.found || whole) {
+						const lines = await readFound(near.places.map(({ at }) => at));
+						return answer({
+							note: `No place in the list is called "${name}". Those under did_you_mean are the nearest names. Do not take one for the answer: ask the person whether it is meant. If a street is meant, ask find_street.`,
+							credit: "© OpenStreetMap contributors (ODbL), partly by way of Overture Maps",
+							total: 0,
+							places: [],
+							did_you_mean: {
+								...like,
+								...(near.found
+									? { places: lines.map((row, i) => placeTold(row, near.places[i], MAX_RADIUS)), places_as_near: near.found }
+									: null),
+							},
+						});
+					}
+				}
 				return answer({
 					note: gone.length
 						? NOT_HERE
