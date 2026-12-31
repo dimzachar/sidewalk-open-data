@@ -74,6 +74,8 @@ def test_a_browser_that_refuses_to_copy_selects_the_letter_with_the_question(vis
     for _ in range(2):      # once more adds nothing
         page.evaluate("() => { window.kept = ''; getSelection().removeAllRanges(); }"); own.locator('button').click(); page.wait_for_function("e => document.activeElement === e && e.selectionEnd === e.value.length && e.selectionStart === 0 && e.value === window.kept", arg=field.element_handle())
         text = field.input_value(); assert text.startswith(first + '\n\n') and len(text) > len(first) + 300 and text.count(page.input_value('#sum-ask > textarea')[:60]) == 1      # the letter alone before, and it ends with "The question:"
+    changed = field.input_value().rstrip(']') + ' Μ. Παπαδοπούλου'; field.fill(changed)      # as the gap for the president's name at the end of a district's proposal
+    page.evaluate("window.kept = ''"); own.locator('button').click(); page.wait_for_function('window.kept'); assert page.evaluate('window.kept') == changed == field.input_value()      # the question does not come a second time
     assert not page.problems
 
 @pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
