@@ -68,7 +68,7 @@ def about_works(data, texts, lang, town):
     return [words(texts, lang, f'works.{town}', **d['plan']['metres'], ramps=len(d['points']['ramp']))]
 
 def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots='', ramps=None, poor=(), own=None, parked=0, path=(), access=([], []), blocked=None, checked=([], [])):
-    """told: what the town's picture says. x: what its list says in this language. limit: the width in metres, written in this language.
+    """told: what the town's picture says, and counted, its note without the date that the question gives itself. x: what its list says in this language. limit: the width in metres, written in this language.
     marked: the metres of the sides of these stretches with something in a wheelchair's way, and what it is. year: that of the survey.
     poor: [metres of those sides in poor condition, all with a rating], or nothing. It stands in the same paragraph, and marked then has no serious damage on those sides (told in in_the_way.py).
     spots: what a source marks there at exact places, in words of this language. Its address then stands with the sources.
@@ -87,7 +87,7 @@ def text(texts, lang, town, told, x, limit, upto, marked=(0, []), year='', spots
     slopes = ' '.join([*([W('crossings', year=year, all=said)] if said else []), *([W('ramps_rated', year=year, bad=bad, all=every)] if bad else [])]) if rated else W('ramps', year=year, all=said) if said else ''
     there = ' '.join([*([W('spots', year=year, all=spots).replace('..', '.')] if spots else []), *([W('parked', year=year, n=parked)] if parked else [])])
     return [W('subject', name=x['name']), '\n'.join([f"{told['say'].rstrip('.')}.", *([finding(own, lang)] if own else []), *checked[0], *mapped(texts, lang, town, blocked), *([W('guide', year=year, n=path[0], all=path[1])] if path else [])]), '\n'.join([W('up_to' if upto else 'under', w=limit), *numbered(f"{r['name']}: {r['metres']} {x['m']}" for r in x['rows'])]), *([' '.join(state)] if state else []), *([there] if there else []), *([slopes] if slopes else []),
-            '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *([put_right(texts, town, blocked)] if blocked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *access[0]])]), '\n'.join([W('sources', note=f"{told['note']} {x['note']}"), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *checked[1], *([W(f'clear_source.{town}')] if blocked else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
+            '\n'.join([W('ask'), *numbered([*(W(k) for k in ('since', 'plan_ramps' if slopes else 'plan', *(['stop_parking'] if parked else []), *([put_right(texts, town, blocked)] if blocked else []), *(['plan_guide'] if path else [] if access[0] else ['unread']))), *access[0]])]), '\n'.join([W('sources', note=f"{told['counted']} {x['note']}"), *([W('guide_source')] if path else []), *([W('spots_source', source=texts[f'way.source.{town}'][lang])] if spots else []), *([W('parked_source', source=texts[f'way.parked_source.{town}'][lang])] if parked else []), *([W('ramps_source', source='; '.join(texts[f'ramps.{k}.{town}'][lang] for k, on in (('source', bad), ('crossings', said)) if on))] if slopes and rated else []), *([W('own_source', url=own['url'])] if own else []), *checked[1], *([W(f'clear_source.{town}')] if blocked else []), *access[1], W('list', url=f'{SITE}/worst/{town}')]), W('sign')]
 
 def at_obstacles(data, texts, town, t, told, about):
     """{el, en} for a town whose source measured the width left at the narrowest point of each side of a block, on routes that it had chosen (Piraeus). It asks first to clear what can be cleared: never where the sidewalk
@@ -122,7 +122,7 @@ def of_the_town(texts, town, t, told, rows, lang):
     share of the headline would mislead because streets with two different sides could not be read (Chalandri). Serres, whose plan mostly picked wide sidewalks, and Eleousa, whose terms are the strictest, have none."""
     kind, W = t.get('in_question'), lambda key, **v: words(texts, lang, key, **v)
     if not kind: return []
-    if kind == 'headline': return [f"{told[lang]['say'].rstrip('.')}.", told[lang]['note'], W('drawn')]
+    if kind == 'headline': return [f"{told[lang]['say'].rstrip('.')}.", told[lang]['counted'], W('drawn')]
     cars = [(s['length_m'], sidewalks(s)) for s in rows if not s['on_foot']]; km = lambda f: figure(sum(m for m, pair in cars if f(pair)) / 1000, lang, 1)
     return [W(f'no_sidewalk.{town}', n=km(lambda p: all(w and w['figure'] == 'none' for w in p)), read=km(all), all=km(lambda p: True))]
 
@@ -147,7 +147,7 @@ def about_survey(texts, town, t, told, about):
         W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([f"{told[lang]['say'].rstrip('.')}.", W('survey', **t['map']['found'])]),
                      '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('survey_since', 'survey_plan')), *(line or [W('measure.approved')])], 1))]),
-                     '\n'.join([W('sources', note=f"{told[lang]['note']} {about['credit'][lang].rstrip('.')}."), t['sources'][t['map']['source']]['url'], *address, W('left_map', url=f'{SITE}/{town}')]), W('sign')]
+                     '\n'.join([W('sources', note=f"{told[lang]['counted']} {about['credit'][lang].rstrip('.')}."), t['sources'][t['map']['source']]['url'], *address, W('left_map', url=f'{SITE}/{town}')]), W('sign')]
     return out
 
 DEADLINE = 'https://prasinotameio.gr/paratasi-prothesmias-tis-drasis-schedia-astikis-prosvasimotitas-s-a-p-eos-31-dekemvriou-2025/'      # who says the date (docs/accessibility-plans.md)

@@ -75,8 +75,8 @@
   "en": "of the sidewalks within {r} m are {w}",
   "el": "από τα πεζοδρόμια σε ακτίνα {r} μ. είναι {w}"},
  "preview.area.note": {
-  "en": "Known: {read} of {all} km of streets, without pedestrian streets and steps. Total widths, not clear passage.",
-  "el": "Γνωστά: {read} από {all} χλμ. δρόμων, χωρίς πεζοδρόμους και σκαλοπάτια. Συνολικά πλάτη, όχι ελεύθερη ζώνη όδευσης."},
+  "en": "Known within {r} m: {read} of {all} km of streets, without pedestrian streets and steps. Total widths, not clear passage.",
+  "el": "Γνωστά σε {r} μ.: {read} από {all} χλμ. δρόμων, χωρίς πεζοδρόμους και σκαλοπάτια. Συνολικά πλάτη, όχι ελεύθερη ζώνη όδευσης."},
  "preview.area.osm": {
   "en": "Neighbourhood: © OpenStreetMap.",
   "el": "Γειτονιά: © OpenStreetMap."}

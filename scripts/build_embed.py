@@ -43,13 +43,13 @@ def packed(lines):
         out.append({'c': colour, 's': side, 'n': n, 'd': d})
     return out
 
-def dated(T, lang, x):
-    """After the date of the widths, which the note already has: that the street may be different today, because an article is read years later. A plan's own widths have their band."""
-    return '' if x['band'] else ' ' + T['real.since'][lang]
+def dated(T, lang, t):
+    """After the date of the widths, which the note already has: that the street may be different today, because an article is read years later. A plan's own widths have none, nor have those between property lines."""
+    return ' ' + T['real.since'][lang] if {'walk', 'road'} & {*t['views']} else ''
 
 def save(out, town, t, lines, box, words, C, about, sources, T):
     write(f'{out}/embed/{town}.json', {
-        **{lang: {**{k: x[k] for k in ('name', 'figure', 'say', 'band', 'credit')}, 'note': x['note'] + dated(T, lang, x)} for lang, x in words.items()},
+        **{lang: {**{k: x[k] for k in ('name', 'figure', 'say', 'band', 'credit')}, 'note': x['note'] + dated(T, lang, t)} for lang, x in words.items()},
         'keys': [{'c': c, **{lang: x['keys'][i][1] for lang, x in words.items()}} for i, (c, _) in enumerate(words['el']['keys'])],
         'colours': {c: C[c] for c in ORDER}, 'box': [box[0][0], box[1][0], box[0][1], box[1][1]], 'lines': packed(lines),
         'index': {'towns': {town: {k: about[k] for k in ('licence', 'openstreetmap')}}, 'sources': {n: {k: sources[n][k] for k in ('title', 'title_el', 'published') if k in sources[n]} for n in about['sources']}},

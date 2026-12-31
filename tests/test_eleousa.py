@@ -67,7 +67,7 @@ def test_the_page_shows_sidewalks_and_the_plan_apart(visit):
     assert f'{share}%' in page.inner_text('#ttl') and 'All other sides are unknown' in page.inner_text('#lead') and {'walk', 'plan'} <= views(page)
     assert colours(page) > 3 and 'No sidewalk' not in page.inner_text('#keys')
     card = details(page, 'at the widest point')
-    assert 'Sidewalk outlines in the traffic study, July 2021' in card and 'at the widest point' in card and 'undefined' not in card and '{' not in card
+    assert 'Real widths, measured by this site on the base map of a study of July 2021' in card and 'at the widest point' in card and 'undefined' not in card and '{' not in card
     assert page.locator(f'#card a[href="{build.URL}"]').count()
     assert page.inner_text('#m-plan') == 'Planned widths'
     page.click('#m-plan')
