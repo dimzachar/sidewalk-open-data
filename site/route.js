@@ -14,6 +14,7 @@ const Walk = (() => {
   const SCHOOLS = 12; // so many schools near the start are offered
   const SHORT = 30; // metres: a piece of a street without a name that is shorter is only called "Unnamed street"
   const TWICE = 50; // two schools of one name closer than this are one that OpenStreetMap has twice
+  const OFF = 20; // from so many metres on, the page says how far a place is from the street where its route starts or ends
   const REACH = 100; // a start or end further than this from every street is refused
   const ASIDE = 10; // metres: when a place lies on steps, and a street without them is this much further, the page says how far away the route starts or ends
 
@@ -375,7 +376,7 @@ const Walk = (() => {
       const small = t => t[0].toLowerCase() + t.slice(1);
       const widths = legend?.filter(([, , v]) => !['none', 'ped', '?'].includes(v[0])).map(([c, k]) => [k, c, () => T('route.sidewalk', { w: small(T('key.walk.'+k)) })]).reverse();
       const rows = legend ? [...widths, ...KINDS.filter(([k]) => ['ped', 'path', 'steps', 'none', 'unknown'].includes(k)).map(([k, c]) => row(k, c))] : KINDS.map(([k, c]) => row(k, c));
-      return { ...made, levels: levels(legend), read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, lon, lat, was = []]) => ({ name, c: [lon, lat], was, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
+      return { ...made, levels: levels(legend), read, legend: !!legend, classes: legend, stretches, footpaths, between, places, schools: schools.map(([name, lon, lat, was = [], middle]) => ({ name, c: [lon, lat], middle, was, school: true })), crossings, ramps, rows, steps: made.edges.some(e => e.kinds[0] === 'steps') };
     }
 
     function pick(which) {
@@ -584,13 +585,17 @@ const Walk = (() => {
         walks = found.walks;
         if (!walks.length) return found.best === null ? say('round.none', { n: minutes }) : say('round.none_good', { n: minutes, p: Math.floor(100 * found.best) });
       }
-      begun(A), stroll(fit), result();
+      stroll(fit, A, begun(A)), result();
     }
-    /** A round walk without steps, from a place on steps, starts on another street. */
-    const begun = A => (aside(net(), at.from.c, A, on('steps')) ? say(null, null, ['route.moved_from', { m: metres(A.d) }]) : say());
-    function stroll(fit) {
+    /** Says so when a round walk without steps, from a place on steps, starts on another street, and returns whether it does. */
+    const begun = A => {
+      const moved = aside(net(), at.from.c, A, on('steps'));
+      moved ? say(null, null, ['route.moved_from', { m: metres(A.d) }]) : say();
+      return moved;
+    };
+    function stroll(fit, A, said) {
       const walk = walks[nth];
-      routes = { more: walk, short: walk, same: true, avoidRamps: on('ramps'), noSteps: on('steps') };
+      routes = { more: walk, short: walk, same: true, ends: { from: { ...A, said } }, avoidRamps: on('ramps'), noSteps: on('steps') };
       draw(), through();
       if (fit) frame(walk);
     }
@@ -600,12 +605,20 @@ const Walk = (() => {
       if (walks.length === 1) walks = [first, ...Round.suggest(net(), net().levels, snap(net(), at.from.c, o.noSteps), Round.MINUTES[time], o).walks.filter(w => !Round.same(w, first))];
       if (walks.length === 1) return say('round.no_other');
       nth = (nth + 1) % walks.length;
-      begun(snap(net(), at.from.c, o.noSteps)), stroll(true);
+      const A = snap(net(), at.from.c, o.noSteps);
+      stroll(true, A, begun(A));
     }
     /** What the round walk consists of, in one paragraph. */
     function tale({ m, levels: v }) {
       const part = (key, n) => n >= 5 && T(key, { n: metres(n) });
       return [T('round.sum', { m: metres(m), n: Math.round(m / Round.PACE) }), T('round.good', { n: metres(v.good), p: Math.round((100 * v.good) / m) }), T('round.narrow', { n: metres(v.narrow + v.none) }), part('round.between', v.between), part('round.steps', v.steps), T('route.sum.dark', { n: metres(v.unknown) })].filter(Boolean).join(' ');
+    }
+
+    /** The metres in a straight line from a school, hospital, station or square to the street where the route starts or ends, which the route does not count. 0 where they are few,
+        and where the message above the routes has them (said). A neighbourhood has no such point: where its name stands on the map says little. */
+    function off(which) {
+      const { c, d, said } = routes.ends[which], o = at[which].known, point = o && o.kind !== 'hood.area' && (o.at || o.middle || ((o.school || o.kind) && o.c)), m = point ? apart(point, c, net().scale) : 0;
+      return round(m) < OFF || (said && Math.abs(d - m) < 10) ? 0 : m;
     }
 
     function route(fit) {
@@ -621,7 +634,7 @@ const Walk = (() => {
       moved.length ? say(noWay, {}, ...moved) : say();
       const more = find(net(), A, B, { ...o, sidewalk: true, avoidRamps });
       const alike = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].every(k => Math.abs((a[k] || 0) - (b[k] || 0)) < 1);
-      routes = { more, short, avoidRamps, noSteps, same: more.m - short.m < 1 && (!net().ramps || (alike(more.by, short.by) && alike(more.over, short.over))) };
+      routes = { more, short, avoidRamps, noSteps, ends: { from: { ...A, said: both.from }, to: { ...B, said: both.to && !school } }, same: more.m - short.m < 1 && (!net().ramps || (alike(more.by, short.by) && alike(more.over, short.over))) };
       draw();
       if (fit) frame(more, short);
     }
@@ -683,7 +696,8 @@ const Walk = (() => {
       $('wk-another').hidden = !loop;
       $('wk-go').hidden = $('wk-go-note').hidden = !navigator.geolocation || !matchMedia('(any-pointer:coarse)').matches; // for what one carries while walking
       const middle = ENDS.some(k => at[k]?.known?.typed), school = !loop && at.to.known?.school;
-      $('wk-note').innerHTML = [loop && short.twice * short.m >= 20 && T('round.twice', { n: metres(short.twice * short.m) }), !loop && at.from.known?.gate && T('route.entrance_from', { name: esc(called(at.from.known)) }), school && T('route.school_gate'), !loop && !school && at.to.known?.gate && T('route.entrance_to', { name: esc(called(at.to.known)) }), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && !wheels && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
+      const away = k => { const o = at[k].known, m = off(k); return m && T(!loop && (o.gate || (o.school && k === 'to')) ? 'route.off' : k === 'to' ? 'route.off_to' : 'route.off_from', { name: esc(called(o)), m: metres(m) }); }; // the sentence before has the name already
+      $('wk-note').innerHTML = [loop && short.twice * short.m >= 20 && T('round.twice', { n: metres(short.twice * short.m) }), !loop && at.from.known?.gate && T('route.entrance_from', { name: esc(called(at.from.known)) }), away('from'), school && T('route.school_gate'), !loop && !school && at.to.known?.gate && T('route.entrance_to', { name: esc(called(at.to.known)) }), !loop && away('to'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && !wheels && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
         hindered >= 5 && T('route.way.'+area, { n: metres(hindered) }),
         dark(r) * 2 >= r.m && `<b>${T('route.mostly_unknown')}</b>`,
         dark(r) >= 5 && T('route.gap', { n: Math.max(1, Math.round((100 * dark(r)) / r.m)) })].filter(Boolean).map(t => `<span>${t}</span>`).join(' ');
