@@ -819,10 +819,11 @@
    "own GIS site: none found (links on marathon.gr and the public ArcGIS catalogue)",
    "https://svak.marathon.gr/ (all 12 files listed)",
    "Π.Α.1 and Π.Α.3, 12 pages each: no width map",
-   "all files on svak.marathon.gr: drawings A-1 and A-2 are not there"
+   "all files on svak.marathon.gr: drawings A-1 and A-2 are not there",
+   "Π.Α.2 opened again, 194 pages: the drawings A-1 and A-2 are still not on the site"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Glyfada",
@@ -1176,16 +1177,16 @@
    {
     "title": "Consultation slides, 25 June 2020: sidewalk length per width category",
     "url": "https://dialogos.zografou.gov.gr/wp-content/uploads/2020/09/4e7906_26b667fd1956445fb57bb2b5c37511fe.pdf",
-    "page": "unknown",
+    "page": "30",
     "kind": "other study",
     "covers": [
      "sidewalk"
     ],
-    "form": "unknown",
+    "form": "picture",
     "date": "2020-06-25",
     "terms": "none found",
-    "checked": "page read",
-    "note": "A total for the municipality per width category. The figures are not in the text, and no width per street was seen."
+    "checked": "opened",
+    "note": "A table for the whole municipality, 114 km of sidewalks: 1.1% none, 29.1% up to 1 m, 28.7% from 1 to 1.5 m, 20.5% from 1.5 to 2 m, 11.9% from 2 to 3 m, 8.7% over 3 m. No widths by street. Page 31 maps a walkability score, not widths."
    }
   ],
   "looked_at": [
@@ -1194,10 +1195,12 @@
    "https://www.eoty.gr/schedio-astikis-prosvasimotitas-tou-dimou-zografou/ (search result: plan completed, no files seen)",
    "second search: data.europa.eu, every dataset naming the town: no widths and no usable city blocks",
    "second search: the town's name with mobility, accessibility and traffic studies, paving quantity tables and tenders, also limited to the town's own website",
-   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md"
+   "second search: layer 19 of the Technical Chamber's planning map, which holds building conditions, not city blocks. The blocks are in layer 6: see docs/national-planning-map.md",
+   "both slide files of the consultation of June 2020, 42 and 24 pages, opened: totals only",
+   "https://www.zografou.gov.gr/h-polh/viosimi-kinitikotita-prosvasimotita/ (no plan files linked)"
   ],
   "needs_host": [],
-  "checked_on": "2026-12-26"
+  "checked_on": "2026-12-31"
  },
  {
   "municipality": "Palaio Faliro",
