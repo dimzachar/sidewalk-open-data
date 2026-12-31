@@ -116,7 +116,7 @@ def test_somebody_without_an_answer_gets_a_reminder_with_the_days_of_the_law(vis
     link = re.search(r'https?://\S+', text)[0]; assert link in first and '{' not in text
     if locale == 'en-GB': said = page.inner_text('#again-english'); assert '50 days' in said and '10 more' in said and '[date of the first letter]' in said and not re.search('[Α-Ωα-ωά-ώ]', said)
     else: assert page.locator('#again-english').count() == 0 and '50 ημέρες' in page.inner_text('#ask-again')
-    assert ('20,000' if locale == 'en-GB' else '20.000') in page.inner_text('#ask-again') and page.locator('#ask-again a[href$="/kefalaio-st/arthro-152"]').count() == 1
+    assert ('20,000' if locale == 'en-GB' else '20.000') in page.inner_text('#ask-again') and page.locator('#ask-again a[href$="/kefalaio-st/arthro-152"]').count() == 1 and page.locator('#ask-again a[href$="/kefalaio-e/arthro-150"]').count() == 1 and {'en-GB': 'Nobody obliges the ombudsman', 'el-GR': 'Κανείς δεν τον υποχρεώνει'}[locale] in page.inner_text('#ask-again')
     page.fill('#again-body', text + '\nΜαρία & Νίκος'); page.click('#again-copy'); page.wait_for_function("document.getElementById('again-msg').textContent !== ''")
     assert page.evaluate('navigator.clipboard.readText()').replace('\r', '') == text + '\nΜαρία & Νίκος' and page.input_value('#ask-body') == first and page.inner_text('#ask-msg') == ''
     page.evaluate("document.addEventListener('click', e => e.preventDefault())"); page.click('#again-mail'); mail = urlparse(page.get_attribute('#again-mail', 'href')); q = parse_qs(mail.query)
