@@ -41,8 +41,8 @@
    "el": "Διαβάσεις και ράμπες"
   },
   "few.chania": {
-   "en": "The mobility plan marks ramps at {all} places, mostly at street corners, and rates {bad} of them, {n}%, as not adequate. It draws {crossings} pedestrian crossings.",
-   "el": "Το ΣΒΑΚ σημειώνει ράμπες σε {all} σημεία, κυρίως σε γωνίες δρόμων, και χαρακτηρίζει μη επαρκείς τις {bad}, δηλαδή το {n}%. Σχεδιάζει και {crossings} διαβάσεις πεζών."
+   "en": "The mobility plan marks ramps at {all} places, mostly at street corners, and rates {bad} of them, {n}%, as not adequate. It draws {crossings} pedestrian crossings: at {none} it shows no ramp at either end, and at {one} a ramp at one end only.",
+   "el": "Το ΣΒΑΚ σημειώνει ράμπες σε {all} σημεία, κυρίως σε γωνίες δρόμων, και χαρακτηρίζει μη επαρκείς τις {bad}, δηλαδή το {n}%. Σχεδιάζει και {crossings} διαβάσεις πεζών: σε {none} δεν δείχνει ράμπα σε καμία άκρη, και σε {one} δείχνει μόνο στη μία."
   },
   "steps.unknown.chania": {
    "en": "<b>An adequate ramp does not mean that the street is accessible:</b> clear passage and slope were not measured. <b>No ramp or crossing drawn means unknown,</b> not that there is none.",
