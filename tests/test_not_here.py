@@ -35,6 +35,7 @@ def test_a_town_that_is_not_on_the_map_is_said_before_the_streets_of_that_name(v
     for typed, town in ASKED.items():
         if town not in {**MORE['of'], **FILE['names']}: continue      # its municipality is whole on the map by now
         look(page, typed); assert missing(page)[0] == town and not english(page), typed
+    for typed in ('Σκιάθος', 'Αίγινα', 'Νάουσα'): look(page, typed); assert page.locator('#town-list li').first.inner_text().startswith(TEXT['street.town_missing']['el'].replace('{town}', typed)), typed      # and not Δήμος Σκιάθου
     look(page, 'Λαύριο'); assert page.locator('#town-list li[data-street="Λαυρίου"]').count() and page.evaluate('document.documentElement.scrollWidth') <= 360 and not page.problems
 
 def test_streets_neighbourhoods_and_towns_that_are_here_keep_their_place(visit):

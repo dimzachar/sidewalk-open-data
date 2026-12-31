@@ -120,6 +120,7 @@ def more(data, texts, places):
         elif listed and el == listed['name']['el']: continue      # missing() has it
         found.append([en or latin(el), el, n, *([1] if words(en or latin(el)) == words(m['en'].removeprefix('Municipality of ')) else [])])
     used = {x[2] for x in found}
+    found.sort(key=lambda x: x[1] == greece['municipalities'][x[2]]['el'])      # a town goes before its municipality, whose name would be shown in its place: Σκιάθος, and not Δήμος Σκιάθου
     return {'of': {n: v for n, v in of.items() if n in used}, 'places': found}
 
 def content(texts, places, towns, lang, day):
