@@ -63,64 +63,79 @@ export interface Hit {
 	kind: string;
 }
 
-/** The places with every typed word in their name, in what they are or in the name of their town, the likeliest first. Without a name, all of a town or of a kind. */
-export function placesCalled(
+/** What a place gets when its whole name was asked for: more than all else together. */
+export const WHOLE_SCORE = 4;
+interface Asked {
+	town?: string;
+	kind?: string;
+	/** Also a place that is named after its town and nothing else, as the neighbourhood Καματερό, when no town is called just that. */
+	alone?: boolean;
+}
+/** The words to look for in the name of a place: without "the" and "of", and numbers without their ending. */
+export const wordsFor = (name: string) => wordsOf(name).filter((word) => !LITTLE.has(word));
+/** The places that have each asked word, in one of its ways, in their name, in what they are or in the name of their town. */
+export function placesWith(
 	{ kinds, towns, groups, names }: Finds,
-	{ name, town, kind }: { name?: string; town?: string; kind?: string },
-): Array<Hit> {
-	const typed = wordsOf(name ?? "").filter((word) => !LITTLE.has(word));
+	{ town, kind, alone = false }: Asked,
+	asked: Array<Array<string>>,
+): Array<Hit & { score: number }> {
+	const chosen = alone || town !== undefined || kind !== undefined; // then the station Αιγάλεω is meant, and not the town
+	const looked = asked.map((ways) => ways.map((way) => ({ start: ` ${way}`, exact: /^\d/.test(way) || way.length < 3 })));
+	const has = (text: string) =>
+		looked.map((ways) =>
+			ways.some(({ start, exact }) => text.includes(start) && (!exact || `${text} `.replaceAll(",", " ").includes(`${start} `))),
+		);
+	const out: Array<Hit & { score: number }> = [];
+	let start = 0;
+	for (const [its_town, its_kind, count] of groups) {
+		const from = start;
+		start += count;
+		if ((town !== undefined && its_town !== town) || (kind !== undefined && its_kind !== kind)) {
+			continue;
+		}
+		const is = (there: Array<string>) =>
+			asked.map((ways) => ways.some((way) => way.length > 2 && there.some((word) => word.startsWith(way) && !/^\d/.test(way))));
+		const [in_town, in_kind] = [is(towns[its_town]), is(kinds[its_kind])];
+		const meant = in_kind.includes(true);
+		// of the town halls of Athens and its neighbours, the one that is named after Athens goes first
+		const after = (own: string) => in_town.includes(true) && towns[its_town].some((word) => own.includes(` ${word}`));
+		const here = town !== undefined || in_town.includes(true);
+		for (let at = from; at < start; at += 1) {
+			const line = names[at];
+			const bar = line.indexOf("|");
+			const own = bar < 0 ? line : line.slice(0, bar);
+			const named = has(own);
+			const beside = bar < 0 ? [] : has(line.slice(bar + 1));
+			if (!asked.every((_, i) => named[i] || in_kind[i] || in_town[i] || beside[i])) {
+				continue;
+			}
+			// a word of its own name, or what it is and where: "Λιμάνι" alone, or the name of a town alone, means no place
+			if (asked.length && !named.some((yes, i) => yes && (chosen || !in_town[i])) && !((meant || beside.includes(true)) && here)) {
+				continue;
+			}
+			const whole = own.split(",").some(
+				(one) =>
+					one.trim() !== "" &&
+					one
+						.trim()
+						.split(" ")
+						.every((word) => LITTLE_HEARD.has(word) || asked.some((ways) => ways.includes(word))),
+			);
+			out.push({ at, town: its_town, kind: its_kind, score: (whole ? WHOLE_SCORE : 0) + (meant ? 2 : 0) + (after(own) ? 1 : 0) });
+		}
+	}
+	return out.toSorted((a, b) => b.score - a.score || a.at - b.at);
+}
+
+/** The places with every typed word in their name, in what they are or in the name of their town, the likeliest first. Without a name, all of a town or of a kind. */
+export function placesCalled(finds: Finds, { name, town, kind, alone }: Asked & { name?: string }): Array<Hit> {
+	const typed = wordsFor(name ?? "");
 	if (name !== undefined && typed.length === 0) {
 		return [];
 	}
-	const chosen = town !== undefined || kind !== undefined; // then the station Αιγάλεω is meant, and not the town
-	const search = (asked: Array<Array<string>>) => {
-		const out: Array<Hit & { score: number }> = [];
-		let start = 0;
-		for (const [its_town, its_kind, count] of groups) {
-			const from = start;
-			start += count;
-			if ((town !== undefined && its_town !== town) || (kind !== undefined && its_kind !== kind)) {
-				continue;
-			}
-			const is = (there: Array<string>) =>
-				asked.map((ways) => ways.some((way) => way.length > 2 && there.some((word) => word.startsWith(way) && !/^\d/.test(way))));
-			const [in_town, in_kind] = [is(towns[its_town]), is(kinds[its_kind])];
-			const meant = in_kind.includes(true);
-			// of the town halls of Athens and its neighbours, the one that is named after Athens goes first
-			const after = (own: string) => in_town.includes(true) && towns[its_town].some((word) => own.includes(` ${word}`));
-			const here = town !== undefined || in_town.includes(true);
-			for (let at = from; at < start; at += 1) {
-				const line = names[at];
-				const bar = line.indexOf("|");
-				const own = bar < 0 ? line : line.slice(0, bar);
-				const has = (text: string) =>
-					asked.map((ways) =>
-						ways.some((way) =>
-							/^\d/.test(way) || way.length < 3 ? `${text} `.replaceAll(",", " ").includes(` ${way} `) : text.includes(` ${way}`),
-						),
-					);
-				const named = has(own);
-				const beside = bar < 0 ? [] : has(line.slice(bar + 1));
-				if (!asked.every((_, i) => named[i] || in_kind[i] || in_town[i] || beside[i])) {
-					continue;
-				}
-				// a word of its own name, or what it is and where: "Λιμάνι" alone, or the name of a town alone, means no place
-				if (asked.length && !named.some((yes, i) => yes && (chosen || !in_town[i])) && !((meant || beside.includes(true)) && here)) {
-					continue;
-				}
-				const whole = own.split(",").some(
-					(one) =>
-						one.trim() !== "" &&
-						one
-							.trim()
-							.split(" ")
-							.every((word) => LITTLE_HEARD.has(word) || asked.some((ways) => ways.includes(word))),
-				);
-				out.push({ at, town: its_town, kind: its_kind, score: (whole ? 4 : 0) + (meant ? 2 : 0) + (after(own) ? 1 : 0) });
-			}
-		}
-		return out.toSorted((a, b) => b.score - a.score || a.at - b.at);
-	};
+	const all = (asked: Array<Array<string>>) => placesWith(finds, { town, kind, alone }, asked);
+	// Ermou starts the name of Ermoupoli, and is none of its places
+	const search = (asked: Array<Array<string>>) => (alone ? all(asked).filter(({ score }) => score >= WHOLE_SCORE) : all(asked));
 	const found = search(typed.map(spellings));
 	// another ending, as in Ερυθρός Σταυρός for the hospital of the Ερυθρού Σταυρού
 	if ((found.length && typed.length < 2) || !typed.some((word) => word.length >= LONG)) {

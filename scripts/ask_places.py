@@ -7,7 +7,8 @@ and has only 10 ms for a question, so the files are read by lines and all that c
 ask/find.json    {kinds: {kind: words that mean it}, towns: {town: words of its names, also in "of the town"}, groups: [[town, kind, how many places]], names: [...]}, "names" with one place on each line, by group:
                  " word word, word word| word" are its names, each word after a space, and behind the line other words that may be typed with them. The larger towns come first
 ask/found.json   the same places in the same order, one on each line: [name, English name or in Latin letters, lat, lon, metres to the nearest mapped street, [lat, lon] there, district or 0, {en, el} of the municipality or 0]
-ask/towns.json   {known: {name: [towns]}, missing: {name: [numbers in places]}, places: [[English name, Greek name, id in of]], of: {id: [[municipality, en, el], [why it is not on the map, en, el], page, its town on the map or left out]}}
+ask/words.json   {every word of find.json as it sounds: the ways it is written}, for a name with a slip (worker/nearest.ts)
+ask/towns.json   {known: {name: [towns]}, missing: {name: [numbers in places]}, beside: {name of a town with data: [numbers of places that sound the same and are spelt another way, as Πυλί beside Πύλη]}, places: [[English name, Greek name, id in of]], of: {id: [[municipality, en, el], [why it is not on the map, en, el], page, its town on the map or left out]}}
 ask/streets/<town>.json   {town: words of its names as they sound, streets: [[name, in Latin letters, its words, the same as they sound, hundreds of metres in the town, numbers of the words that are cut short, second name or left out]]}.
                  A street with a second name (data/second_names.csv) is there once more under that one. worker/streets.ts looks in it, by the rules of site/find.js and site/guess.js
 ask/near.json    on the first line the number of the first row, and then the squares of ZOOM that a mapped street touches, one row on each line, each square as the step from the one before
@@ -96,7 +97,7 @@ def squares(line):
 
 def missing(data, out, towns):
     with open(f'{out}/missing-towns.json', encoding='utf8') as f: gone = json.load(f)
-    known, lost, rows, of = defaultdict(list), defaultdict(list), [], {}
+    known, lost, beside, rows, of = defaultdict(list), defaultdict(list), defaultdict(list), [], {}
     def name(town, n):
         if key(n) and town not in known[key(n)]: known[key(n)].append(town)
     for town, names in towns.items():
@@ -105,6 +106,8 @@ def missing(data, out, towns):
         rows.append([*names, ident])
         for k in dict.fromkeys(key(n) for n in (*names, *also)):
             if k and k not in known: lost[k].append(len(rows) - 1)
+        k = key(names[1])
+        if k in known and not any(plain(n) == plain(names[1]) for t in known[k] for n in towns[t]): beside[k].append(len(rows) - 1)
     more = gone['more']
     for n, called_ in more['called'].items():
         if isinstance(called_, list):
@@ -121,7 +124,7 @@ def missing(data, out, towns):
         if ident in gone['names']:
             for w in {w for n in (en, el) for w in heard(n) if len(w) > 3}:
                 if w not in known and w not in lost and {j for k in whole[w] for j in lost.get(k, (-1,))} <= {i}: lost[w].append(i)
-    return {'known': {k: v for k, v in known.items() if v}, 'missing': dict(lost), 'places': rows, 'of': {i: v for i, v in of.items() if any(r[2] == i for r in rows)}}
+    return {'known': {k: v for k, v in known.items() if v}, 'missing': dict(lost), 'beside': dict(beside), 'places': rows, 'of': {i: v for i, v in of.items() if any(r[2] == i for r in rows)}}
 
 def build(data, page, out, texts):
     files = town_files.files(data); names = {t: [*texts[f'area.{t}'].values(), *f.get('also_called', ())] for t, f in files.items()}
@@ -131,10 +134,13 @@ def build(data, page, out, texts):
         for s in again.read(f'{out}/data/v1/towns/{town}.json')['stretches']:
             lines.append(metres(LineString(s['line'])))
             for y, x in squares(s['line']): cells[y].add(x)
-    tree, kinds = STRtree(lines), called(page); order = {k: i for i, k in enumerate(kinds)}; groups = defaultdict(list)
+    tree, kinds = STRtree(lines), called(page); order = {k: i for i, k in enumerate(kinds)}; groups = defaultdict(list); written = defaultdict(dict); spelt = []
+    def note(texts):
+        for w in (w for t in texts if t for w in words(t)): written[sound(w)][w] = 1
+    note(kinds.values()); note(b for t in names for n in names[t] for w in words(n) for b in belongs(w))
     for town, kind, name, latin_, all_names, lat, lon, part, beside, other in places(out):
         at = metres(Point(lon, lat)); line = lines[tree.nearest(at)]; there = nearest_points(line, at)[0]; there = to_ll(there.x, there.y)
-        heard_as = dict.fromkeys(' '.join(heard(n)) for n in all_names if n); extra = dict.fromkeys(w for o in other for w in heard(o))
+        note([*all_names, *other]); spelt.append(latin_); heard_as = dict.fromkeys(' '.join(heard(n)) for n in all_names if n); extra = dict.fromkeys(w for o in other for w in heard(o))
         text = ','.join(' ' + n for n in heard_as if n) + ('| ' + ' '.join(extra) if extra else '')
         groups[town, kind].append((text, [name, latin_, lat, lon, round(line.distance(at)), [round(there[1], 5), round(there[0], 5)], int(part) if part else 0, beside or 0]))
     found = sorted(groups, key=lambda g: (-km.get(g[0], 0), g[0], order[g[1]]))
@@ -143,6 +149,9 @@ def build(data, page, out, texts):
         with open(f'{out}/ask/{name}.json', 'w', encoding='utf8') as f: f.write(text)
     save('find', small(head)[:-1] + ',"names":[\n' + ',\n'.join(small(text) for g in found for text, _ in groups[g]) + '\n]}\n')
     save('found', '[\n' + ',\n'.join(small(row) for g in found for _, row in groups[g]) + '\n]\n')
+    for w in {w for t in spelt for w in words(t)}:
+        if (h := sound(w)) in written: written[h][w] = 1
+    save('words', small({h: ' '.join(sorted(w)) for h, w in sorted(written.items())}))
     save('towns', small(missing(data, out, names)))
     def steps(row): return [b - a for a, b in zip([0, *row], row)]
     first = min(cells); save('near', f'[{first},\n' + ',\n'.join(small(steps(sorted(cells.get(y, ())))) for y in range(first, max(cells) + 1)) + '\n]\n')

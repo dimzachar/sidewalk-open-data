@@ -151,10 +151,10 @@ export function streetsCalled(names: StreetNames, typed: string): { found: Array
 	return { found: look(names, without), number: asked.words.filter((_, i) => !kept.includes(i)).join(" ") };
 }
 
-const SHOWN = 5;
+export const SHOWN = 5;
 const ONE = 6; // letters: a word may have one slip from ONE on, and two from TWO on
 const TWO = 12;
-const HALF = 0.5; // another ending, as Ερμός for Ερμού. A name that is more than this worse than the nearest one is left out
+export const HALF = 0.5; // another ending, as Ερμός for Ερμού. A name that is more than this worse than the nearest one is left out
 const stem = (heard: string) => heard.replace(/(?:us|un|os|on|as|is|es|u|o|a|i|e)$/, "");
 
 /** How many letters must be added, left out, changed or swapped with the next one to make b of a, or Infinity when there are more than most. */
@@ -185,7 +185,7 @@ function slip(a: string, b: string): number {
 	return a[0] !== b[0] || long < ONE || (a.startsWith(b) && /[aeiouαεηιουω]$/.test(a)) ? Infinity : slips(a, b, long < TWO ? 1 : 2);
 }
 /** What it costs to read a typed word as another: 0 for the same, Infinity when it is another word. */
-function cost([typed, heard]: [string, string], word: string, other: string): number {
+export function cost([typed, heard]: [string, string], word: string, other: string): number {
 	if (heard === other) {
 		return 0;
 	}
