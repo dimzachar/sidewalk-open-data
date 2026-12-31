@@ -9,6 +9,8 @@
   "council.north": {"en": "N", "el": "Β"},
   "council.key.bad": {"en": "Both sidewalks under {w} m or missing", "el": "Και τα δύο πεζοδρόμια κάτω από {w} μ. ή ανύπαρκτα"},
   "council.key.bad_only": {"en": "Both sidewalks under {w} m", "el": "Και τα δύο πεζοδρόμια κάτω από {w} μ."},
+  "council.key.bad_to": {"en": "Both sidewalks up to {w} m or missing", "el": "Και τα δύο πεζοδρόμια έως {w} μ. ή ανύπαρκτα"},
+  "council.key.bad_only_to": {"en": "Both sidewalks up to {w} m", "el": "Και τα δύο πεζοδρόμια έως {w} μ."},
   "council.key.ok": {"en": "At least one side wider", "el": "Τουλάχιστον μία πλευρά φαρδύτερη"},
   "council.key.unknown": {"en": "Unknown, or a pedestrian street", "el": "Άγνωστο ή πεζόδρομος"},
   "council.key.under": {"en": "Under {w} m in all", "el": "Συνολικά κάτω από {w} μ."},

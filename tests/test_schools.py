@@ -92,7 +92,7 @@ def test_the_page_has_every_town_and_school_in_both_languages():
         assert main.count('<li data-missing') == sum(len(t['listed']) for t in TOWNS.values()) and '{' not in main and 'None' not in main
         for link in ('href="stops"', 'href="./#athens"', *(f'href="./#{n}"' for n in CLOSED)): assert link in main
     assert not re.search('accessible|προσβάσιμ', PAGE) and '/schools"' in PAGE
-    script = (ROOT / 'scripts/build_schools.py').read_text(encoding='utf8')
+    script = ''.join((ROOT / f'scripts/{n}.py').read_text(encoding='utf8') for n in ('build_schools', 'build_stops'))      # counted() is there
     for k in TEXT:
         if k.startswith('schools.'): assert k.removeprefix('schools.') in script or f"'{k.split('.')[-1]}'" in script, k
 

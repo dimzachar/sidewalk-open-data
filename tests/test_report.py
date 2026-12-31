@@ -160,3 +160,24 @@ def test_towns_far_apart_have_a_frame_each_on_the_map(visit, town, frames):
     im = Image.open(io.BytesIO(base64.b64decode(page.locator('#paper figure img').get_attribute('src').split(',')[1]))).convert('L'); dark = np.array(im) < 140
     inner = np.flatnonzero(dark[:, 24:-24].all(0)); assert (len(np.split(inner, np.flatnonzero(np.diff(inner) > 1) + 1)) + 1 if len(inner) else 0) == frames
     assert not page.problems
+
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+def test_a_town_with_planned_widths_only_fits_on_one_sheet(visit, locale):
+    page = ready(visit(town='patras', locale=locale)); assert len(report(page)) == 2 and section(page, 'plan').locator('tbody tr').count() == 10 and not page.problems
+
+def test_no_street_to_look_at_first_shows_zero_points(visit):
+    page = ready(visit(town='corinth')); report(page); points = section(page, 'fix').locator('td.n').all_text_contents()      # Athinon, 21 of 1170 m under 1.5 m, once stood there with 0.0
+    assert points and '0.0' not in points and page.locator('#paper figcaption b').text_content() == f'1–{len(points)}' and not page.problems
+
+@pytest.mark.parametrize('town, narrow', [('pyli', 'up to 1.5 m'), ('chalkida', 'under 1.5 m')])
+def test_the_limit_is_said_as_in_the_headline_and_an_address_can_be_typed(visit, town, narrow):
+    page = ready(visit(town=town)); report(page); key = text(page.locator('#paper figcaption'))
+    assert f'Both sidewalks {narrow} or missing' in key and f'Narrow here means {narrow}.' in text(section(page, 'schools'))
+    printed = section(page, 'read').locator('a').evaluate_all("v => v.map(a => [a.href, getComputedStyle(a, '::after').content, a.dataset.typed])")
+    greek = [typed for href, _, typed in printed if '%CE' in href.upper()]; assert greek and all('%' not in typed for typed in greek)
+    assert all(page.evaluate('t => new URL(t).href', typed).lower() == href.lower() for href, _, typed in printed)      # typed as printed, it opens the same page
+    assert not page.problems
+
+def test_a_single_place_is_not_counted_as_of_the_1():
+    for f in (ROOT / '_site').glob('*-beside.json'):
+        about = json.loads(f.read_text(encoding='utf8')).get('about', {}); assert not re.search(r'of the 1 |judged: 0\b', about.get('en', '')) and not re.search(r'(?:τα|τις) 1 |κριθούν: 0\b', about.get('el', '')), f.name

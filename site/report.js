@@ -32,7 +32,7 @@ const Report = (() => {
 #paper figcaption span{display:inline-flex;align-items:center;gap:2mm}#paper figcaption svg{width:9mm;height:3mm}
 #paper table{font-size:9pt;margin:2mm 0 3mm}#paper :is(#paper-gaps,#paper-schools,#paper-health,#paper-unread) table{break-inside:avoid}#paper th{font-weight:600;border-bottom:1pt solid #000}#paper td{border-bottom:.4pt solid #999;padding:1.2mm 3mm 1.2mm 0}#paper :is(th,td).n{text-align:right;white-space:nowrap;padding-right:0;font-variant-numeric:tabular-nums}#paper td:first-child.i{width:8mm;font-weight:800}
 #paper .s{color:#333;font-size:8pt;line-height:1.35}#paper p{margin:0 0 2mm;break-inside:avoid}#paper ul.on{font-size:10pt;margin:2mm 0;padding-left:5mm}#paper ul.on .s{font-size:8.5pt}#paper .un{border:.8pt solid #000;padding:2mm 3mm;margin:2mm 0}#paper-question .un{break-inside:avoid;font-size:9.5pt}#paper-question .un>div{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}#paper-question .un>div.few{grid-template-columns:5fr 8fr}#paper-question p{white-space:pre-line}#paper-question .un>div>:last-child,#paper-question div p:last-child{margin:0}#paper thead{display:table-header-group}
-#paper .s a::after{font-size:7.5pt}}`;
+#paper .s a[data-typed]::after{content:" (" attr(data-typed) ")"}#paper .s a::after{font-size:7.5pt}}`;
 
   /** Where the list names what is in a wheelchair's way, the lines stand a little closer. So no list gets shorter for it, and the report still fits on four pages. */
   const CLOSE = `@page{margin:12mm 16mm 14mm}@media print{.paper #paper{font-size:9.7pt;line-height:1.33}#paper section{margin-top:4mm}#paper h2{font-size:14pt;margin-bottom:1.5mm}#paper table{margin:1.5mm 0 2mm;line-height:1.32}#paper td{padding-block:.8mm}#paper .s{line-height:1.25}#paper p{margin-bottom:1.4mm}#paper-question .un{font-size:9pt}#paper-read{font-size:9pt;line-height:1.3}#paper-question .un>div{grid-template-columns:8fr 9fr}}`;
@@ -57,8 +57,8 @@ const Report = (() => {
     if (sees('walk')) {
       const own = Summary.rows, crete = t.can('summary'), sides = crete ? own.sides : walks, needs = crete ? own.street : walked, thin = crete ? own.narrow : p => sides(p).every(c => c && narrow.includes(c));
       const ink = p => !needs(p) || p.rebuilt ? 'unknown' : thin(p) ? 'bad' : sides(p).some(c => c && c !== 'none' && !narrow.includes(c)) && !(crete && own.narrow(p)) ? 'ok' : 'unknown';
-      const none = t.classes.includes('none'), limit = num(crete ? 1.5 : Brief.limit(narrow, t.classes).at);
-      return { ink, keys: [['bad', T(none ? 'council.key.bad' : 'council.key.bad_only', { w: limit })], ['ok', T('council.key.ok')], ['unknown', T('council.key.unknown')]] };
+      const none = t.classes.includes('none'), { at, upTo } = crete ? { at: 1.5 } : Brief.limit(narrow, t.classes);
+      return { ink, keys: [['bad', T(upTo ? (none ? 'council.key.bad_to' : 'council.key.bad_only_to') : none ? 'council.key.bad' : 'council.key.bad_only', { w: num(at) })], ['ok', T('council.key.ok')], ['unknown', T('council.key.unknown')]] };
     }
     if (sees('plan')) return { ink: p => { const w = wide(p); return !w ? 'unknown' : w < 6 ? 'bad' : w < 9 ? 'mid' : 'ok'; }, keys: [['bad', T('council.key.under', { w: 6 })], ['mid', T('council.key.between', { a: 6, b: 9 })], ['ok', T('council.key.from', { w: 9 })], ['unknown', T('council.key.no_width')]] };
     return { ink: p => { const c = road(p); return !c ? 'unknown' : c === '<5.5' ? 'bad' : 'ok'; }, keys: [['bad', T('council.key.road_under', { w: num(5.5) })], ['ok', T('council.key.road_from', { w: num(5.5) })], ['unknown', T('council.key.no_width')]] };
@@ -217,7 +217,7 @@ const Report = (() => {
   }
 
   async function first(t) {
-    const { T, num, spell } = t, { R, out } = t.order(t.rows, new Set()), top = R.filter(x => x.s > 0).slice(0, firsts(t)); if (!top.length) return null;
+    const { T, num, spell } = t, { R, out } = t.order(t.rows, new Set()), top = R.filter(x => x.s >= .05).slice(0, firsts(t)); if (!top.length) return null;
     const km = f => num(metres(t.rows.filter(f)) / 1000, 1), { points } = t, slopes = await ramps(t, top.flatMap(x => x.r));
     const notes = t.about ? Priority.thin(t.about, t) + Priority.notes(t.about, t.classes, { ...t, part: t.part, paper: true }) : `<p class="s">${T('fix.method')}</p>`;
     return {
@@ -266,7 +266,7 @@ const Report = (() => {
   async function planned(t) {
     const file = t.sees('plan') && !t.sees('walk') && await t.use('narrow-plan'); if (!file) return '';
     const { T, num, spell } = t, plan = file.find(t), { read, found, streets } = plan, km = r => num(metres(r) / 1000, 1);
-    return `<section class="new" id="paper-plan"><h2>${T('narrow-plan.title')}</h2><p class="un">${T('narrow-plan.planned')}</p><p>${T('council.plan_lead', { km: km(found), all: km(read) })}</p>${file.rest(plan, t)}`
+    return `<section id="paper-plan"><h2>${T('narrow-plan.title')}</h2><p class="un">${T('narrow-plan.planned')}</p><p>${T('council.plan_lead', { km: km(found), all: km(read) })}</p>${file.rest(plan, t)}`
       + (streets.length ? table([['', 'i'], [T('council.street')], [T('council.planned')], [T('council.mean'), 'n']], streets.slice(0, TOP).map((o, i) => [i + 1, `<b>${spell(o.name)}</b>`, file.along(o, t), T('m', { w: num(o.w, 1) })])) + more(t, TOP, streets.length) : '')
       + `<p class="s">${T('narrow-plan.list')} ${T('narrow-plan.unknown')}</p></section>`;
   }
@@ -307,7 +307,9 @@ const Report = (() => {
     const { html, name } = await pages(t), paper = document.getElementById('paper'), style = document.createElement('style'), was = document.title;
     const foot = JSON.stringify(`${name}. ${t.site.replace('https://', '')}`).replace(/</g, '');
     style.textContent = STYLE + (html.includes('hinder"') ? CLOSE : '') + `@page{@bottom-left{content:${foot};font:8pt Commissioner,sans-serif}@bottom-right{content:counter(page) " / " counter(pages);font:8pt Commissioner,sans-serif}}`;
-    paper.innerHTML = html; await Promise.all([...paper.querySelectorAll('img')].map(i => i.decode())); await document.fonts.ready;
+    paper.innerHTML = html;
+    for (const a of paper.querySelectorAll('.s a')) try { a.dataset.typed = decodeURI(a.href).replace(/\s/g, encodeURIComponent); } catch { a.dataset.typed = a.href; } // an address in Greek is typed in Greek, not as %CE%A0
+    await Promise.all([...paper.querySelectorAll('img')].map(i => i.decode())); await document.fonts.ready;
     document.head.append(style); document.documentElement.classList.add('paper'); document.title = `${t.T('council.file')} ${name}`; // the name of a saved file
     // not on "afterprint", for the reason that summary.js gives
     for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { style.remove(); document.title = was; }, { once: true, capture: true });
