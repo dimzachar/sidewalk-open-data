@@ -29,6 +29,10 @@
   "download": "larissa"
  },
  "text": {
+  "real.larissa": {
+   "en": "Widths on the municipality’s map, which has no date. Some may come from the city plan alone",
+   "el": "Πλάτη στον χάρτη του δήμου, που δεν έχει ημερομηνία. Μερικά ίσως προέρχονται μόνο από το σχέδιο πόλης"
+  },
   "area.larissa": {
    "en": "Larissa",
    "el": "Λάρισα"

@@ -71,7 +71,7 @@ def test_the_page_shows_metres_and_says_where_they_come_from(visit):
     assert {'walk', 'fix', 'road'} <= views(page)
     stretch(page, 'dafni-ymittos', lambda p: 'Παπαναστασίου' in (p['street_name'] or '') and p['survey_road_width_m'])
     card = details(page)
-    assert 'Mobility plan, February 2021' in card and 'kerb to kerb' in card and 'undefined' not in card and '{' not in card
+    assert 'Real widths, recorded by February 2021' in card and 'kerb to kerb' in card and 'undefined' not in card and '{' not in card
     page.click('#m-road'); assert '7.5–11 m' in page.inner_text('#keys') and not page.problems
 
 @pytest.mark.parametrize('width', [360, 1280])

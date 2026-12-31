@@ -26,6 +26,10 @@
   "download": "kos"
  },
  "text": {
+  "when.kos": {
+   "en": "by March 2024",
+   "el": "έως τον Μάρτιο του 2024"
+  },
   "area.kos": {
    "en": "Kos",
    "el": "Κως"

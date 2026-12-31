@@ -21,6 +21,18 @@
  },
  "also_called": ["Crete", "Κρήτη"],
  "text": {
+  "when.agios-nikolaos": {
+   "en": "in April 2020",
+   "el": "τον Απρίλιο του 2020"
+  },
+  "when.road.agios-nikolaos": {
+   "en": "in April 2020, or from the municipality’s undated map",
+   "el": "τον Απρίλιο του 2020, ή από χάρτη του δήμου χωρίς ημερομηνία"
+  },
+  "when.plan.agios-nikolaos": {
+   "en": "in April 2020, or from the municipality’s undated map",
+   "el": "τον Απρίλιο του 2020, ή από χάρτη του δήμου χωρίς ημερομηνία"
+  },
   "area.agios-nikolaos": {
    "en": "Agios Nikolaos",
    "el": "Άγιος Νικόλαος"

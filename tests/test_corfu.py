@@ -52,10 +52,10 @@ def open_corfu(page):
     return ready(page)
 
 def test_a_visitor_opens_corfu(visit):
-    page = open_corfu(ready(visit())); card = details(page, 'Between property lines')
+    page = open_corfu(ready(visit())); card = details(page, 'between property lines')
     km = lambda rows: f"{sum(p['length_m'] for p in rows) / 1000:.1f}"
     assert f"{km([p for p in ROWS if p[WIDTH]])} of the {km(ROWS)} km" in page.inner_text('#share') and colours(page) > 4
-    assert 'Between property lines' in card and 'sidewalks included' in card and 'City plan' not in card and 'lanned' not in card
+    assert 'Widths between property lines, not of the road or a sidewalk' in card and 'sidewalks included' in card and 'City plan' not in card and 'lanned' not in card
     assert 'lanned' not in page.inner_text('#ttl') + page.inner_text('#share') + page.inner_text('#keys')
     assert page.locator('#about-corfu').is_visible() and page.locator('#about-planned').is_hidden() and not page.problems
     page.click('#town')

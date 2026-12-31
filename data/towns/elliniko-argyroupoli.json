@@ -35,6 +35,10 @@
   "download": "elliniko-argyroupoli"
  },
  "text": {
+  "when.elliniko-argyroupoli": {
+   "en": "by November 2023",
+   "el": "έως τον Νοέμβριο του 2023"
+  },
   "question.text.finding.plan.elliniko-argyroupoli": {"en": "What is planned to clear the obstacles from the sidewalks, on which streets, by when and with what money?", "el": "Τι προβλέπεται για να ελευθερωθούν τα πεζοδρόμια από τα εμπόδια, σε ποιους δρόμους, έως πότε και με ποια χρήματα;"},
   "area.elliniko-argyroupoli": {
    "en": "Elliniko-Argyroupoli",

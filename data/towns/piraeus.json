@@ -25,6 +25,10 @@
   "download": "piraeus"
  },
  "text": {
+  "when.piraeus": {
+   "en": "by November 2023",
+   "el": "έως τον Νοέμβριο του 2023"
+  },
   "area.piraeus": {
    "en": "Piraeus",
    "el": "Πειραιάς"

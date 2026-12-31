@@ -120,11 +120,11 @@ def about_finding(texts, town, t, blocked=None):
 
 def of_the_town(texts, town, t, told, rows, lang):
     """One paragraph's first lines about a town that has widths and no list of streets: a figure for the whole town, what it covers and how it was read. [] unless its file asks for one ("in_question"):
-    "headline" is the headline of the town's picture, with the note that a drawing gave the widths. "none" is the kilometres of streets without a sidewalk on either side, as in the town's report, where the
+    "headline" is the headline of the town's picture, with its note without the date ("counted") and the note that a drawing gave the widths. "none" is the kilometres of streets without a sidewalk on either side, as in the town's report, where the
     share of the headline would mislead because streets with two different sides could not be read (Chalandri). Serres, whose plan mostly picked wide sidewalks, and Eleousa, whose terms are the strictest, have none."""
     kind, W = t.get('in_question'), lambda key, **v: words(texts, lang, key, **v)
     if not kind: return []
-    if kind == 'headline': return [f"{told[lang]['say'].rstrip('.')}.", told[lang]['note'], W('drawn')]
+    if kind == 'headline': return [f"{told[lang]['say'].rstrip('.')}.", told[lang]['counted'], W('drawn')]
     cars = [(s['length_m'], sidewalks(s)) for s in rows if not s['on_foot']]; km = lambda f: figure(sum(m for m, pair in cars if f(pair)) / 1000, lang, 1)
     return [W(f'no_sidewalk.{town}', n=km(lambda p: all(w and w['figure'] == 'none' for w in p)), read=km(all), all=km(lambda p: True))]
 
@@ -149,7 +149,7 @@ def about_survey(texts, town, t, told, about):
         W = lambda key, **v: words(texts, lang, key, **v); line, address = about_plan(texts, lang, t)
         out[lang] = [W('subject', name=texts[f'area.{town}'][lang]), '\n'.join([f"{told[lang]['say'].rstrip('.')}.", W('survey', **t['map']['found'])]),
                      '\n'.join([W('ask'), *(f'{n}. {x}' for n, x in enumerate([*(W(k) for k in ('survey_since', 'survey_plan')), *(line or [W('measure.approved')])], 1))]),
-                     '\n'.join([W('sources', note=f"{told[lang]['note']} {about['credit'][lang].rstrip('.')}."), t['sources'][t['map']['source']]['url'], *address, W('left_map', url=f'{SITE}/{town}')]), W('sign')]
+                     '\n'.join([W('sources', note=f"{told[lang]['counted']} {about['credit'][lang].rstrip('.')}."), t['sources'][t['map']['source']]['url'], *address, W('left_map', url=f'{SITE}/{town}')]), W('sign')]
     return out
 
 DEADLINE = 'https://prasinotameio.gr/paratasi-prothesmias-tis-drasis-schedia-astikis-prosvasimotitas-s-a-p-eos-31-dekemvriou-2025/'      # who says the date (docs/accessibility-plans.md)
