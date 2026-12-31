@@ -32,6 +32,18 @@ const Towns = (() => {
   let pressing = false;
   addEventListener('mousedown', () => (pressing = true), true);
   addEventListener('mouseup', () => (pressing = false), true);
+  /** Marks all the text of a field again when the press on it is over. WebKit, the engine of iPhones, puts the caret back into the text at the end of the press, and what is typed was then added to the old name. */
+  function markAgain(field) {
+    const { value } = field;
+    setTimeout(() => { if (document.activeElement === field && field.value === value && field.selectionStart === field.selectionEnd) field.select(); });
+  }
+  /** A field whose text is marked when somebody goes to it, so that what is typed replaces it. A second press puts the caret where one wants it. */
+  function marked(field) {
+    let first = false;
+    field.addEventListener('pointerdown', () => { first = document.activeElement !== field; });
+    field.addEventListener('focus', () => field.select());
+    field.addEventListener('click', () => { if (first) markAgain(field); first = false; });
+  }
   /** Takes away the line under a search box that is left, with clear(). When a press leaves the box, the line stays until that press has ended:
       otherwise what is below moves up under the finger or the mouse, and a button there never gets its press. A tap sends the same two events. */
   const released = clear => (pressing ? addEventListener('mouseup', () => setTimeout(clear), { once: true }) : clear());
@@ -151,7 +163,7 @@ const Towns = (() => {
       });
     }
     box.onfocus = () => { box.select(); search().catch(() => {}); }; // when it does not come, the first letters ask again and say so
-    box.onclick = () => { if (list.hidden) { box.select(); offer(''); } };
+    box.onclick = () => { if (list.hidden) { box.select(); markAgain(box); offer(''); } };
     box.oninput = () => { waiting = false; watch(); type(); };
     box.onblur = () => { misses?.leave(); shut('keep'); label(); released(() => { if (document.activeElement !== box) tell(''); }); };
     box.onkeydown = e => {
@@ -234,5 +246,5 @@ const Towns = (() => {
     label();
     return { label, close, start: () => show(true), relabel() { label(); if (map) { zoomer(); if (!$('greece').hidden) draw(); } } };
   }
-  return { matches, groups, panel, plain, sound, words, released };
+  return { matches, groups, panel, plain, sound, words, released, marked };
 })();

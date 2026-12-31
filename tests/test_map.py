@@ -121,6 +121,12 @@ def test_a_broken_map_leaves_a_fault_to_read(visit, site):
     assert sent.value.status == 204
     assert site.sql('reports', "SELECT count(*) AS n FROM faults WHERE source = 'page' AND place = 'loading the map'")[0]['n'] == 1
 
+def test_leaving_while_a_file_is_coming_is_no_fault(visit):
+    """Firefox tells a page that is left of every file that did not come any more."""
+    page = ready(visit(), False); told = []; page.on('request', lambda r: told.append(r.post_data_json['message']) if r.url.endswith('/api/fault') else None)
+    page.evaluate("() => { fault(new DOMException('The operation was aborted.', 'AbortError'), 'a test'); fault('Error: kept', 'a test'); }"); page.evaluate('() => fetch("greece.json")')
+    assert told == ['Error: kept']
+
 def test_the_nightly_backup_runs_and_restores(site):
     assert json.load(site.post('api/nightly/backup'))['ok']
     assert site.sql('reports', "SELECT value, problem FROM checks WHERE name = 'backup'") == [{'value': 'restored and compared', 'problem': None}]

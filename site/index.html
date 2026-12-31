@@ -212,7 +212,8 @@ main{display:contents}#skip{position:fixed;z-index:9;top:8px;left:8px;padding:12
 // A new version of the site reaches Cloudflare's machines within seconds, not at once. This page can come from one that has it, and a script of it be asked of one that does not.
 // The addresses of scripts and their texts say which version they are of (scripts/build_versions.py). arrived() asks again for one that is not there yet, or for the data of a town that is new, and a page that misses one of its first scripts opens again.
 const arrived=async(u,go)=>{for(let n=0;;n++)try{return await go(n)}catch(e){if(n>2||!await fetch(u,{method:'HEAD'}).then(r=>r.ok||r.status==404,()=>0))throw e;await new Promise(r=>setTimeout(r,1000<<n))}};
-let reopening=0;const told=new Set,fault=(message,place)=>{if(reopening)return;message=String(message).slice(0,300);if(told.has(message)||told.size>4)return;told.add(message);fetch('api/fault',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({message,place})}).catch(()=>{})};
+// AbortError: the visitor left the page while a file was on its way, which Firefox tells the page
+let reopening=0;const told=new Set,fault=(message,place)=>{if(reopening)return;message=String(message).slice(0,300);if(message.startsWith('AbortError')||told.has(message)||told.size>4)return;told.add(message);fetch('api/fault',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({message,place})}).catch(()=>{})};
 // a script that comes later is async, and what asked for it says what happened
 const versioned=e=>e.src?.includes('/v/');
 addEventListener('error',e=>{const u=e.target.src,n=history.state?.again||0;if(reopening||!versioned(e.target)||e.target.async||n>2)return;reopening=1;
