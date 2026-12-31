@@ -197,6 +197,12 @@ def test_a_slip_is_offered_and_what_is_elsewhere_or_unknown_is_said(visit):
     typed(page, 'Σολωμνος'); assert any(n.startswith('Solonos') for n in offers(page)) and page.locator(f'{BOX} .k[data-reach=sure]').count() == 0
     typed(page, 'Τζάνειο'); page.wait_for_function(line, arg='is in Piraeus'); typed(page, 'qwrtzp'); page.wait_for_function(line, arg=TEXT['who-fits.reach.none']['en']); assert not page.problems
 
+@pytest.mark.parametrize('locale, far', [('en-GB', 'about 360 m from the place'), ('el-GR', 'περίπου 360 μ. από το ίδιο')])
+def test_how_far_the_street_is_from_a_place_deep_in_its_grounds_is_told(visit, locale, far):
+    """Σωτηρία lies in a park, and the page said only that it starts on the nearest street."""
+    page = visit(town='athens-1', locale=locale); opened(page); typed(page, 'Νοσοκομείο Σωτηρία'); page.locator(f'{BOX} .k[data-reach=sure]').wait_for(); assert far in page.inner_text(BOX)
+    page.click(f'{BOX} [data-reach=again]'); page.locator('#reach-from').wait_for(); typed(page, 'Σόλωνος'); page.locator(f'{BOX} .k[data-reach=sure]').wait_for(); assert far[-9:] not in page.inner_text(BOX) and not page.problems      # a street is its own start
+
 def test_a_place_that_did_not_come_is_not_told_as_unknown(visit):
     page = visit(town='athens-1', block='landmarks.json'); opened(page); page.locator('#reach-from').wait_for(); typed(page, 'qwrtzp')
     page.wait_for_function('t => document.getElementById("reach-line").textContent === t', arg=TEXT['street.some_missing']['en']); assert not page.problems
