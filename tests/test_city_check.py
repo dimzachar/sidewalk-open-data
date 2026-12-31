@@ -148,6 +148,12 @@ def test_the_texts_say_that_parts_of_the_table_repeat():
     n = sum(v > 1 for v in Counter((s['street'], s['part'], s['side']) for s in SIDES.values()).values()); assert n == 15
     for key, texts in (('question.text.city_check_source', load('site/text/question.json')), ('council.check_basis', load('site/text/council.json'))): assert all(f' {n} ' in v for v in texts[key].values())
 
+def test_the_main_figure_the_question_and_the_proposals_name_the_draft_and_say_that_the_city_chose_the_routes():
+    council, question = load('site/text/council.json'), load('site/text/question.json')
+    for lang, draft, chose in (('en', 'draft', 'chose'), ('el', 'προσχέδιο', 'επέλεξε')):
+        assert draft in council['council.check'][lang] and chose in council['council.check_basis'][lang]
+        for key in ('question.text.city_check', 'question.text.part.city_check'): assert draft in question[key][lang] and chose in question[key][lang]
+
 def test_no_other_town_quotes_it():
     assert [f.name for f in SITE.glob('*-question.json') if CHECK['plan']['page'] in f.read_text(encoding='utf8') and not f.name.startswith('athens-')] == []
 
@@ -168,8 +174,9 @@ def quoted(rows, lang):
     said = lambda k, **v: re.sub(r'\{(\w+)\}', lambda m: str(v[m[1]]), LETTER[k][lang]); free, floor = (sum(SIDES[r][k] == v for r in rows) for k, v in (('free', 'under'), ('floor', 'poor')))
     return said('ask-town.check', all=len(rows), found=said('ask-town.check_and').join([*([said('ask-town.check_free', n=free)] if free else []), *([said('ask-town.check_floor', n=floor)] if floor else [])])) if free or floor else None
 
-@pytest.mark.parametrize('part, name', [('3', 'Αλόπης'), ('3', 'Πειραιώς')])
+@pytest.mark.parametrize('part, name', [('3', 'Αλόπης'), ('3', 'Πειραιώς'), ('1', 'Ιπποκράτους'), ('2', 'Βουλιαγμένης')])
 def test_the_letter_about_a_checked_street_quotes_its_own_check(visit, part, name):
+    # Ιπποκράτους and Βουλιαγμένης have so much else to say that their letters once left the city's own finding out
     page = ready(visit(town=f'athens-{part}'), False); letter(page, name); rows = on_street(part, name)
     for lang, text in (('el', page.input_value('#ask-body')), ('en', page.locator('#ask-english').text_content())):
         assert text.count(quoted(rows, lang)) == 1 and text.count(CHECK['plan']['page']) == 1 and len(text.split()) <= WORDS and FINDING[lang] not in text and '{own}' not in text
