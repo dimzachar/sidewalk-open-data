@@ -36,7 +36,9 @@ Every street of the town is on the map, so the measured ones join: 92% of the le
 
 ### Rebuilt since
 
-The drawing is of May 2024. "Reconstruction of sidewalks of the city of Corinth" (study 146/2022, 2.8 million euros, contract 68971/2023 with ΑΙΡΚΑΜ ΑΤΕ) went on after it: the council extended the contract to 30 June 2026 with [decision 134/2026](https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-134-2026-%CF%80%CE%B1%CF%81%CE%AC%CF%84%CE%B1%CF%83%CE%B7-%CF%83%CF%85%CE%BC%CE%B2%CE%B1%CF%84%CE%B9/), read on 31 December 2026. The decision names no street, so no street is named here or on the map, and none is in `data/rebuilt/`.
+The drawing is of May 2024. "Reconstruction of sidewalks of the city of Corinth" (study 146/2022, 2.8 million euros, contract 68971/2023 with ΑΙΡΚΑΜ ΑΤΕ) went on after it: the council extended the contract to 30 June 2026 with [decision 134/2026](https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-134-2026-%CF%80%CE%B1%CF%81%CE%AC%CF%84%CE%B1%CF%83%CE%B7-%CF%83%CF%85%CE%BC%CE%B2%CE%B1%CF%84%CE%B9/), read on 31 December 2026. A second project, "Reconstruction of sidewalks from the suburban railway station to the centre of the city of Corinth, near the migrants' facility" (study 101/2023, contract 14492 of 6 May 2025, 562,210.16 euros with VAT), was extended to 6 May 2026 with [decision 50/2026](https://korinthos.gr/%CE%B1%CF%81%CE%B9%CE%B8%CE%BC%CF%8C%CF%82-%CE%B1%CF%80%CF%8C%CF%86%CE%B1%CF%83%CE%B7%CF%82-50-2026-%CF%80%CE%B1%CF%81%CE%AC%CF%84%CE%B1%CF%83%CE%B7-%CF%83%CF%85%CE%BC%CE%B2%CE%B1%CF%84%CE%B9/), read the same day. No page of the municipality was found that says either is finished.
+
+Neither decision names a street, so no street is named here or on the map, and none is in `data/rebuilt/`.
 
 No source gives the new widths, so none was changed. `since.corinth` in `data/towns/corinth.json` says so in the letters, and the introduction and the notes on the map say it too.
 

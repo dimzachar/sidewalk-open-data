@@ -161,8 +161,8 @@ def test_a_visitor_copies_it_from_the_fold_of_the_report(visit, locale):
     if locale == 'en-GB': box.locator('summary').click(); assert box.locator('details p').text_content() == want['en']
     else: assert english(page) <= {'CC', 'BY', 'VMC'}      # the licence and the name of the source
     page.evaluate("() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.kept = t; } }, configurable: true }); }")
-    area.fill(want['el'] + '!'); box.locator('button').click(); page.wait_for_function('window.kept'); assert page.evaluate('window.kept') == want['el'] + '!' and box.locator('[role=status]').text_content()
-    page.evaluate("() => { navigator.clipboard.writeText = async () => { throw Error('no'); }; }"); box.locator('button').click(); page.wait_for_function("getSelection().toString().length > 100 || document.activeElement.tagName === 'TEXTAREA'")
+    area.fill(want['el'] + '!'); box.locator('button').first.click(); page.wait_for_function('window.kept'); assert page.evaluate('window.kept') == want['el'] + '!' and box.locator('[role=status]').text_content()
+    page.evaluate("() => { navigator.clipboard.writeText = async () => { throw Error('no'); }; }"); box.locator('button').first.click(); page.wait_for_function("getSelection().toString().length > 100 || document.activeElement.tagName === 'TEXTAREA'")
     assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
 
 def test_it_follows_the_town_and_the_language(visit):

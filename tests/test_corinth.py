@@ -92,7 +92,7 @@ def test_a_visitor_opens_the_town(visit):
 def test_the_town_is_all_greek_on_a_phone(visit): TOWN.check_greek(visit, {'DENCO'})
 
 def test_what_was_rebuilt_since_the_drawing_is_said_in_the_letters(visit):
-    since, notes = TOWN.file['text']['since.corinth'], TOWN.file['text']['read.corinth_rebuilt']; assert 'read.corinth_rebuilt' in TOWN.file['about']['read'] and all('134/2026' in x for x in since.values())
-    assert all(set(re.findall(r'href="https://([^/]+)', x)) == {'korinthos.gr'} for x in notes.values())      # the municipality's own page, which names no street
+    since, notes = TOWN.file['text']['since.corinth'], TOWN.file['text']['read.corinth_rebuilt']; assert 'read.corinth_rebuilt' in TOWN.file['about']['read'] and all(d in x for x in since.values() for d in ('50/2026', '134/2026'))
+    assert all(re.findall(r'href="https://([^/]+)/[^"]*-(\d+)-2026-', x) == [('korinthos.gr', '134'), ('korinthos.gr', '50')] and x.count('href=') == 2 for x in notes.values())      # the municipality's own pages, which name no street
     page = ready(visit(town='corinth', locale='en-GB'), False); letter(page, 'Αποστόλου Παύλου')
     assert since['el'] in page.input_value('#ask-body') and since['en'] in page.locator('#ask-english').text_content() and not page.problems
