@@ -619,7 +619,7 @@ const Walk = (() => {
     /** The metres in a straight line from a school, hospital, station or square to the street where the route starts or ends, which the route does not count. 0 where they are few,
         and where the message above the routes has them (said). A neighbourhood has no such point: where its name stands on the map says little. */
     function off(which) {
-      const { c, d, said } = routes.ends[which], o = at[which].known, point = o && o.kind !== 'hood.area' && (o.at || o.middle || ((o.school || o.kind) && o.c)), m = point ? apart(point, c, net().scale) : 0;
+      const { c, d, said } = (routes[shown].ends || routes.ends)[which], o = at[which].known, point = o && o.kind !== 'hood.area' && (o.at || o.middle || ((o.school || o.kind) && o.c)), m = point ? apart(point, c, net().scale) : 0;
       return round(m) < OFF || (said && Math.abs(d - m) < 10) ? 0 : m;
     }
 
@@ -642,28 +642,26 @@ const Walk = (() => {
       if (fit) frame(more, short);
     }
 
-    /** The two routes of a town of which only planned widths are known: one without the steps that the data marks, and the shortest one from the same places.
-        stuck: every way has steps, so only the shortest is shown. */
+    /** The two routes of a town of which only planned widths are known: the shortest one, and one without the steps that the data marks. A place on steps moves
+        the ends of the second one only (moved), so that the first still tells of the steps there. stuck: every way has steps, so only the shortest is shown. */
     function stepless(fit) {
-      const flat = { noSteps: true, avoidUnknown: false }, any = { avoidUnknown: false }, { from, to } = at;
-      let both = ends(net(), from.c, to.c, flat), more = both && find(net(), both.A, both.B, flat);
-      const stuck = !more;
-      if (stuck) both = ends(net(), from.c, to.c, any);
-      const short = both && find(net(), both.A, both.B, any);
+      const way = o => { const e = ends(net(), from.c, to.c, o), r = e && find(net(), e.A, e.B, o); return r && { ...r, ends: { from: { ...e.A, said: e.from }, to: { ...e.B, said: e.to } } }; }, { from, to } = at;
+      const short = way({ avoidUnknown: false }), flat = way({ noSteps: true, avoidUnknown: false });
       if (!short) return miss('route'), say('route.no_way');
       if (short.m < 1) return say('route.same_place');
-      more ||= short;
-      say(null, null, ...ENDS.flatMap((k, i) => (both[k] ? [['route.moved_'+k, { m: metres([both.A, both.B][i].d) }]] : [])));
-      routes = { more, short, stuck, noSteps: true, ends: { from: { ...both.A, said: both.from }, to: { ...both.B, said: both.to } }, same: stuck || !short.by.steps };
+      const moved = flat && ENDS.some(k => flat.ends[k].said), stuck = !!short.by.steps && (!flat || (moved && flat.m < 10)); // both ends moved to one place: there is no walk left
+      const same = stuck || !short.by.steps, more = same ? short : flat;
+      say(null, null, ...ENDS.flatMap(k => (more.ends[k].said ? [['route.moved_'+k, { m: metres(more.ends[k].d) }]] : [])));
+      routes = { more, short, stuck, same, moved: moved && !same, noSteps: true, ends: more.ends };
       draw();
       if (fit) frame(more, short);
     }
     /** Whether the route that is shown leaves out steps. */
     const spared = () => on('steps') && !routes.stuck && !(net().plan && shown === 'short' && !routes.same);
     /** What the two routes of such a town differ in, in one paragraph. */
-    function apartBy({ more, short, same, stuck }) {
+    function apartBy({ more, short, same, stuck, moved }) {
       const n = metres(short.by.steps || 0), longer = round(more.m) - round(short.m);
-      return stuck ? T('route.plan.stuck', { m: metres(short.m), n }) : same ? T('route.plan.same', { m: metres(short.m) }) : longer > 0 ? T('route.plan.longer', { m: metres(longer), n }) : T('route.plan.equal', { n });
+      return stuck ? T('route.plan.stuck', { m: metres(short.m), n }) : same ? T('route.plan.same', { m: metres(short.m) }) : moved ? T('route.plan.moved', { m: metres(more.m), m2: metres(short.m), n }) : longer > 0 ? T('route.plan.longer', { m: metres(longer), n }) : T('route.plan.equal', { n });
     }
 
     const good = s => ['both_ends', 'adequate', 'level'].includes(s), bad = x => x.crossed.filter(c => !good(c.state) && c.state !== 'unknown'); // crossings where a ramp is missing

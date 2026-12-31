@@ -121,6 +121,7 @@
  "route.plan.intro": {"en": "The shortest way between two points, and one without the steps that OpenStreetMap marks.", "el": "Η συντομότερη διαδρομή ανάμεσα σε δύο σημεία, και μία χωρίς τα σκαλοπάτια που σημειώνει το OpenStreetMap."},
  "route.plan.flat": {"en": "Avoids steps", "el": "Αποφεύγει σκαλοπάτια"},
  "route.plan.longer": {"en": "The route that avoids steps is about {m} longer than the shortest, which has {n} of steps.", "el": "Η διαδρομή που αποφεύγει τα σκαλοπάτια είναι περίπου {m} μακρύτερη από τη συντομότερη, που έχει {n} με σκαλοπάτια."},
+ "route.plan.moved": {"en": "The route that avoids steps is {m}. The shortest one, between the points you chose, is {m2} and has {n} of steps.", "el": "Η διαδρομή που αποφεύγει τα σκαλοπάτια είναι {m} Η συντομότερη, ανάμεσα στα σημεία που διαλέξατε, είναι {m2} και έχει {n} με σκαλοπάτια."},
  "route.plan.equal": {"en": "The route that avoids steps is about as long as the shortest, which has {n} of steps.", "el": "Η διαδρομή που αποφεύγει τα σκαλοπάτια έχει περίπου το ίδιο μήκος με τη συντομότερη, που έχει {n} με σκαλοπάτια."},
  "route.plan.same": {"en": "The shortest route, about {m}, has no steps that the data marks.", "el": "Η συντομότερη διαδρομή, περίπου {m}, δεν έχει σκαλοπάτια που να σημειώνουν τα δεδομένα."},
  "route.plan.stuck": {"en": "The mapped streets do not connect these two points without steps. The shortest route, about {m}, has {n} of steps.", "el": "Οι δρόμοι του χάρτη δεν συνδέουν αυτά τα δύο σημεία χωρίς σκαλοπάτια. Η συντομότερη διαδρομή, περίπου {m}, έχει {n} με σκαλοπάτια."},
