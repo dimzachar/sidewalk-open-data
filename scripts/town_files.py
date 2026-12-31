@@ -203,7 +203,9 @@ def rebuilt(data):
 def finished(work, texts, lang):
     """The sentence about a work for the card of a street, with a link to its source."""
     year, month = work['done'].split('-')
-    return texts['rebuilt.' + ('part' if work['part'] else 'here')][lang].replace('{when}', f"{texts['rebuilt.month.' + month][lang]} {year}").replace('{source}', f'<a href="{html.escape(work["url"])}">{html.escape(work["source"][lang])}</a>')
+    link = lambda url, name: f'<a href="{html.escape(url)}">{html.escape(name)}</a>'; named = work.get('named')
+    return (texts['rebuilt.' + ('part' if work['part'] else 'here')][lang].replace('{when}', f"{texts['rebuilt.month.' + month][lang]} {year}").replace('{source}', link(work['url'], work['source'][lang]))
+            + (' ' + texts['rebuilt.named'][lang].replace('{source}', link(named['url'], named[lang])) if named else ''))
 
 def letters(data):
     """Where the letter to the municipality goes, for each town that has it."""

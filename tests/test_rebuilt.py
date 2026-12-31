@@ -58,7 +58,7 @@ def test_the_list_for_the_whole_of_athens_leaves_them_out():
 def test_the_card_says_so_and_offers_no_letter(visit, locale, says, month):
     page = visit(town='chalandri', locale=locale); stretch(page, 'chalandri', lambda p: p['id'] == 'chal-32474197-2'); note = page.locator('#rebuilt')
     assert says in note.inner_text() and month in note.inner_text()
-    assert note.locator('a').get_attribute('href') == 'https://www.chalandri.gr/deltia_typou/124049/'
+    assert [a.get_attribute('href') for a in note.locator('a').all()] == ['https://www.chalandri.gr/deltia_typou/124049/', 'https://www.chalandri.gr/dhmotarxh/100594/']
     assert page.locator('#visits').is_visible() and not page.locator('#fits').count() and not page.locator('#feature-street-ask-town').is_visible()
     stretch(page, 'chalandri', lambda p: p['id'] == 'chal-520687486-2')
     assert not page.locator('#rebuilt').count() and page.locator('#fits').count()

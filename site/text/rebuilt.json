@@ -7,6 +7,10 @@
   "en": "<b>Partly rebuilt since the recording.</b> Works on sidewalks of this street were finished by {when} ({source}). The source does not say exactly where. The widths shown are from before and may be wrong today, so the street is left out of the lists of the worst streets and of the letters.",
   "el": "<b>Ανακατασκευάστηκε εν μέρει μετά την καταγραφή.</b> Έργα σε πεζοδρόμια αυτού του δρόμου είχαν ολοκληρωθεί ως τον {when} ({source}). Η πηγή δεν λέει σε ποιο ακριβώς σημείο. Τα πλάτη που δείχνουμε είναι από πριν και μπορεί να μην ισχύουν σήμερα, γι’ αυτό ο δρόμος δεν μπαίνει στις λίστες με τους χειρότερους δρόμους ούτε στις επιστολές."
  },
+ "rebuilt.named": {
+  "en": "An earlier page of the municipality says which street or part the works were for ({source}).",
+  "el": "Για ποιον δρόμο ή ποιο τμήμα ήταν τα έργα το λέει παλαιότερη σελίδα του δήμου ({source})."
+ },
  "rebuilt.unknown": {
   "en": "Not ranked: the sidewalks were rebuilt after the recording",
   "el": "Δεν κατατάσσεται: τα πεζοδρόμια ανακατασκευάστηκαν μετά την καταγραφή"

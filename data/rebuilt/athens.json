@@ -2,7 +2,7 @@
  "works": [
   {
    "street": "Φαίδρου",
-   "part": false,
+   "part": true,
    "done": "2024-03",
    "url": "https://www.cityofathens.gr/deltio-typoy/dimos-athinaion-i-athina-ginetai-prosva/",
    "source": {

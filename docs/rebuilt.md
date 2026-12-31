@@ -8,10 +8,19 @@ The widths on the map are from the day of a survey or a plan. Where a street's s
 
 - `done` is the month of the source that says so, or the month it names. The works ended by then, perhaps earlier.
 - `part` is `true` where the source names the street and not the part. All its stretches then carry the note, because nobody can say which widths still hold.
+- `named`, only where the notice that says "finished" does not name the street or its ends: the earlier page of the municipality that does. The card links to both.
 - `source` is how the card names the source. A news report is called one.
 - `done` must be after the recording: the day of the survey, or that of publication where the survey has no date. Larissa and Thessaloniki have no date, so nothing can be said there.
 - A tender, a contract, "in progress" and "will be ready by" are not enough.
 - **No width is ever changed here.** New widths, such as those in the drawings of the works, are a new source and need a yes first.
+
+## How some were read
+
+- Chalandri, Evripidou, Kallisperi and Filippou Litsa: the notice of December 2026 says that 11,000 m² of the green route between six schools are finished and names no street. The notice of the start (November 2025) says that the works are on parts of these three and of Roumpesi, which has no widths here.
+- Chalandri, Andrea Papandreou: the ends are those of the notice of February 2024.
+- Chalandri, Iroon Polytechneiou: the works began on 25 October 2021 and were finished by October 2024. The widths of this part are of 2018, so they are from before. The part west of Ioannou Apostolopoulou was visited in 2023 and was not in the works.
+- Lykovrysi, Agias Varvaras: the notice of December 2025 names only the central square, and that of November 2025 the street, without its ends. From Grigoriou Lampraki to Nikolaou Plastira is our reading: the part along the square.
+- Athens, Faidrou: the notice says 249 m² and not where.
 
 ## Looked at on 2026-12-31 and left out
 
@@ -24,5 +33,6 @@ No dated source says that these are finished, or the place is not on the map:
 - Florina, the road along the river: finished, but its stretches could not be told apart on the map.
 - Lamia, Leonidou: in works in December 2026.
 - Piraeus, Tsamadou from Ethnikis Antistaseos to Dimitriou Gounari: finished by September 2026, but the map has only the part beyond Iroon Polytechneiou.
+- Rafina, Napoleontos Soukatzidi: a notice of April 2026 names one new sidewalk "on Neapoleos and Soukatzidi". Where on its 706 m is unknown, and the known gaps of the street would leave the lists.
 - Larissa, Georgiadou: finished in July 2026, but the town's widths have no date.
 - Pavlos Melas and Kalamaria: their sites do not let programs read them.
