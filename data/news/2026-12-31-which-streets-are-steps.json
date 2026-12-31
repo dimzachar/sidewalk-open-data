@@ -1,0 +1,6 @@
+{
+ "kind": "feature",
+ "page": ".",
+ "en": "Press a street and its card says when it is steps or a pedestrian street, according to OpenStreetMap. Towns with only planned widths, such as Kastoria and Mytilene, also say how many kilometres of their streets are steps.",
+ "el": "Πατήστε έναν δρόμο και η κάρτα του λέει αν είναι σκαλοπάτια ή πεζόδρομος, σύμφωνα με το OpenStreetMap. Πόλεις με μόνο προβλεπόμενα πλάτη, όπως η Καστοριά και η Μυτιλήνη, λένε και πόσα χιλιόμετρα των δρόμων τους είναι σκαλοπάτια."
+}
