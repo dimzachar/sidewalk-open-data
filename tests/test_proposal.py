@@ -50,8 +50,21 @@ def test_the_report_of_all_athens_keeps_the_question_for_the_municipal_council(v
     assert flat(section(page, 'question').locator('h2').text_content()) == TEXT['council.question']['el'] and flat(want[0]) in flat(section(page, 'question').text_content()) and not page.problems
 
 def test_the_fold_has_the_proposal_of_the_open_district(visit):
-    page = ready(visit(390, 844, town='athens-2', locale='en-GB')); page.click('#sum > summary'); box = page.locator('#sum-ask'); area = box.locator('textarea'); area.wait_for()
+    page = ready(visit(390, 844, town='athens-2', locale='en-GB')); page.click('#sum > summary'); box = page.locator('#sum-ask'); area = box.locator('textarea').first; area.wait_for()
     assert area.input_value() == '\n\n'.join(read('2')['el']) and box.locator('h3').inner_text() == TEXT['question.part.title']['en']
-    assert [a.get_attribute('href').rsplit('-', 1)[1] for a in box.locator('a').all()] == ['164', '166', '170', '150']; law, english = box.locator('details.rest'), box.locator('details:not(.rest)')
+    assert [a.get_attribute('href').rsplit('-', 1)[1] for a in box.locator('.rest a').all()] == ['164', '166', '170', '150']; law, english = box.locator('details.rest'), box.locator('details:not(.rest, .own)')
     law.locator('summary').click(); assert law.locator('a').count() == 4 and law.locator('p').is_visible(); english.locator('summary').click(); assert english.locator('p').text_content() == '\n\n'.join(read('2')['en'])
     page.select_option('#part', '5'); page.wait_for_function("t => document.querySelector('#sum-ask textarea')?.value === t", arg='\n\n'.join(read('5')['el'])); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
+
+@pytest.mark.parametrize('locale', ['el-GR', 'en-GB'])
+def test_a_resident_can_propose_it_with_the_conditions_of_the_law(visit, locale):
+    lang = locale[:2]; page = ready(visit(390, 844, town='athens-3', locale=locale)); page.click('#sum > summary'); own = page.locator('#sum-ask .own'); own.locator('summary').click(); said = own.locator('p').first; law = 'https://ta.ypes.gov.gr/vivlio-b/meros-a/'
+    assert [a.get_attribute('href') for a in said.locator('a').all()] == [law + 'kefalaio-c/arthro-124', law + 'kefalaio-h/arthro-167', law + 'kefalaio-h/arthro-163', 'https://www.cityofathens.gr/who/symvoylio-3is-dimotikis-koinotitas/']
+    assert all(w in said.text_content() for w in {'el': ('Δεν υποχρεώνει κανέναν', 'τουλάχιστον μία ημέρα πριν'), 'en': ('obliges nobody', 'at least one day before')}[lang])
+    page.evaluate("() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.kept = t; } }, configurable: true }); }"); area = page.locator('#sum-ask > textarea'); area.fill(area.input_value() + '!')
+    own.locator('button').click(); page.wait_for_function('window.kept'); kept = page.evaluate('window.kept')      # in Greek, with the proposal as the visitor changed it
+    assert kept == TEXT['question.part.own_letter']['el'].replace('{n}', '3') + '\n\n' + '\n\n'.join(read('3')['el']) + '!' and (TEXT['question.part.own_letter']['en'].replace('{n}', '3') in own.text_content()) == (lang == 'en')
+    page.add_style_tag(content='body{font-family:monospace!important}'); assert page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
+
+def test_only_a_district_has_the_letter_of_a_resident(visit):
+    page = ready(visit(town='rafina', locale='el-GR')); page.click('#sum > summary'); page.locator('#sum-ask textarea').wait_for(); assert page.locator('#sum-ask .own').count() == 0 and not page.problems
