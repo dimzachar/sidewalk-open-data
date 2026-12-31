@@ -1,0 +1,16 @@
+{
+ "landmark.metro": {"en": "Metro station", "el": "Σταθμός μετρό ή ηλεκτρικού"},
+ "landmark.train": {"en": "Railway station", "el": "Σιδηροδρομικός σταθμός"},
+ "landmark.bus": {"en": "Coach station", "el": "Σταθμός υπεραστικών λεωφορείων"},
+ "landmark.harbour": {"en": "Harbour", "el": "Λιμάνι"},
+ "landmark.town_hall": {"en": "Town hall", "el": "Δημαρχείο"},
+ "landmark.university": {"en": "University", "el": "Πανεπιστήμιο"},
+ "landmark.museum": {"en": "Museum", "el": "Μουσείο"},
+ "landmark.theatre": {"en": "Theatre", "el": "Θέατρο"},
+ "landmark.stadium": {"en": "Stadium", "el": "Στάδιο"},
+ "landmark.beach": {"en": "Beach", "el": "Παραλία"},
+ "landmark.park": {"en": "Park", "el": "Πάρκο"},
+ "landmark.square": {"en": "Square", "el": "Πλατεία"},
+ "landmark.sight": {"en": "Well-known place", "el": "Γνωστό σημείο"},
+ "landmark.far": {"en": "The nearest street on this map is {far} away", "el": "Ο πιο κοντινός δρόμος του χάρτη είναι {far} μακριά"}
+}

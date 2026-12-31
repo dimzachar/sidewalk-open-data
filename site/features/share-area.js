@@ -4,7 +4,8 @@
    Those with a figure can also meet another one on /duel, so a link leads there. */
 export default {
   async area(box, app) {
-    const { town, place, T, esc, get } = app, lang = document.documentElement.lang, found = (await get(`pictures/${town}/areas.json`))[`${place.at[1]},${place.at[0]}`];
+    const { town, place, T, esc, get } = app; if (place.kind) return void Share.offer(box, app, location.href, 'area', T('share-area.link_place')); // a museum or a station has no picture of its own
+    const lang = document.documentElement.lang, found = (await get(`pictures/${town}/areas.json`))[`${place.at[1]},${place.at[0]}`];
     const url = `${location.origin}/${town}/${found.slug}`, x = found[lang];
     if (!x) { Share.offer(box, app, url, 'area', T('share-area.link_only')); box.insertAdjacentHTML('beforeend', `<p class="s">${T('share-area.few')}</p>`); return; }
     const file = `pictures/${town}/${found.slug}-${lang}.png?v=${x.v}`, name = `${found.slug}.png`, title = `${place.name}, ${T('area.' + town)}`;

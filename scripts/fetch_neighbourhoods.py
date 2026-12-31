@@ -11,8 +11,9 @@ name_en     its English name there, blank when it has none
 kind        suburb, quarter or neighbourhood (from large to small), town, village or hamlet
 osm         the OpenStreetMap element, such as n6451400978
 """
-import csv, os, sys
+import csv, json, os, subprocess, sys
 RELEASE = '2026-12-16.0'
+MISSED = ('n2096026721',)      # Ψυρρή, a neighbourhood that Overture leaves out, perhaps because it is mapped as a sight too. Asked for by itself
 KIND = {'macrohood': 'suburb', 'neighborhood': 'quarter', 'microhood': 'neighbourhood'}      # Overture's word: OpenStreetMap's
 
 def rows(release):
@@ -28,8 +29,13 @@ def rows(release):
         yield {'name': x['names']['primary'], 'name_en': dict(x['names']['common'] or []).get('en', ''), 'kind': kind, 'osm': source['record_id'].split('@')[0],
                'lon': round((b['xmin'] + b['xmax']) / 2, 5), 'lat': round((b['ymin'] + b['ymax']) / 2, 5)}
 
+def missed():
+    for i in MISSED:
+        x = json.loads(subprocess.run(['curl', '-sSf', '--compressed', '-m', '60', '-A', 'sidewalk-width-map', f'https://api.openstreetmap.org/api/0.6/node/{i[1:]}.json'], capture_output=True, check=True).stdout)['elements'][0]; tags = x['tags']
+        yield {'name': tags['name'], 'name_en': tags.get('name:en', ''), 'kind': tags['place'], 'osm': i, 'lon': round(x['lon'], 5), 'lat': round(x['lat'], 5)}
+
 if __name__ == '__main__':
-    found = sorted(rows(*(sys.argv[1:] or [RELEASE])), key=lambda r: (r['name'], r['osm']))
+    found = sorted([*rows(*(sys.argv[1:] or [RELEASE])), *missed()], key=lambda r: (r['name'], r['osm']))
     with open(os.path.join(os.path.dirname(__file__), '..', 'data', 'neighbourhoods.csv'), 'w', encoding='utf8', newline='') as f:
         w = csv.DictWriter(f, found[0], lineterminator='\n'); w.writeheader(); w.writerows(found)
     print(len(found), 'names')

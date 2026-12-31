@@ -32,7 +32,7 @@ def test_no_name_mixes_two_alphabets():
     for town, t in TOWNS.items():
         for n in streets(town): found[town].add(n)
         if (f := DATA / f"places/{t.get('file', 'segments')}.json").exists(): found[town] |= {p['name'] for p in load(f)['places'] if p.get('name')}
-    for name, columns in (('neighbourhoods.csv', ('name', 'name_en')), ('second_names.csv', ('street', 'name'))): found[name] = {r[c] for r in table(name) for c in columns}
+    for name, columns in (('neighbourhoods.csv', ('name', 'name_en')), ('landmarks.csv', ('name', 'also')), ('second_names.csv', ('street', 'name'))): found[name] = {r[c] for r in table(name) for c in columns}
     wrong = {(where, n) for where, all_ in found.items() for n in all_ if set(MIXED.findall(n)) - BRANDS or (greek(n) != n and where in TOWNS)}
     assert not wrong, f'run python scripts/one_alphabet.py: {sorted(wrong)[:20]}'
 
