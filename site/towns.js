@@ -163,7 +163,7 @@ const Towns = (() => {
       });
     }
     box.onfocus = () => { box.select(); search().catch(() => {}); }; // when it does not come, the first letters ask again and say so
-    box.onclick = () => { if (list.hidden) { box.select(); markAgain(box); offer(''); } };
+    box.onclick = () => { if (list.hidden && box.value === shown()) { box.select(); markAgain(box); offer(''); } }; // not in a name that was typed and not found: there a press puts the caret beside the letter to correct
     box.oninput = () => { waiting = false; watch(); type(); };
     box.onblur = () => { misses?.leave(); shut('keep'); label(); released(() => { if (document.activeElement !== box) tell(''); }); };
     box.onkeydown = e => {
