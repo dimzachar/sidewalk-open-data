@@ -56,7 +56,7 @@ const Landmarks = (() => {
       for (const [k, most] of [['meant', MEANT], ['whole', WHOLE], ['part', PART]]) out[k] = out[k].sort(sort).slice(0, most).map(x => x.o);
       return out;
     }
-    return { find };
+    return { find, all: town => all.filter(o => o.town === town) };
   }
   /** Puts them into the list that was found without them. Streets that have the whole name stay first, and others that fit stay beside it. first says which those are. */
   function put(found, { meant, whole, part }, first) {

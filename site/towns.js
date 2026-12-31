@@ -74,6 +74,8 @@ const Towns = (() => {
     // The museums, stations and so on, from landmarks.js. They come after the first answer, which does not wait for them: undefined until then, and null when they did not come
     let sights, coming; const NONE = { meant: [], whole: [], part: [] }, look = typed => (sights && typed.trim().length > 2 ? sights.find(typed, current(), titles) : NONE);
     const landmarks = () => (coming ||= Promise.all([script('landmarks.js'), get('landmarks.json')]).then(([, file]) => { sights = Landmarks.names(file, streets, { plain, words }); }).catch(() => { sights = null; coming = null; }));
+    /** All that the box looks through, for the fields of the walking routes: {streets, sights, titles}. sights is null when the landmarks did not come. */
+    const finder = async () => { await Promise.all([search().then(s => s.load()), load()]); if (!sights) await landmarks(); return { streets, sights, titles }; };
     let gone; // a municipality that was only guessed, and then chosen
     const toCoverage = id => { gone = id; misses?.leave(); location.href = 'coverage#' + id; }; // the town was looked for in vain, so it counts
     const toStreet = async o => { misses?.chose(); shut(); if (current()) close(); box.blur(); await (o.area ? openArea : o.place ? openPlace : openStreet)(o); label(); };
@@ -260,7 +262,7 @@ const Towns = (() => {
     $('greece-all').onclick = whole;
     $('greece').addEventListener('keydown', e => { if (e.key === 'Escape' && current()) close(true); });
     label();
-    return { label, close, start: () => show(true), relabel() { label(); if (map) { zoomer(); if (!$('greece').hidden) draw(); } } };
+    return { label, close, finder, start: () => show(true), relabel() { label(); if (map) { zoomer(); if (!$('greece').hidden) draw(); } } };
   }
   return { matches, groups, panel, plain, sound, words, released, marked };
 })();

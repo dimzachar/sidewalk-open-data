@@ -14,6 +14,10 @@ schools = lambda town: json.loads((ROOT / f'_site/{town}-schools.json').read_tex
 def opened(page):
     page.wait_for_function("document.querySelector('#wk-names option')"); return page
 
+def places_too(page, name):
+    """The first press on a field brings the lists of the search box, the same ones whatever is typed."""
+    page.focus('#wk-from'); page.wait_for_function("n => [...document.querySelectorAll('#wk-names option')].some(o => o.value.includes(n))", arg=name)
+
 def start(page, street):
     page.fill('#wk-from', street); page.press('#wk-from', 'Enter')
 
@@ -63,7 +67,7 @@ def test_a_house_number_and_a_typed_school_are_understood(visit):
 
 def test_what_is_typed_stays_in_the_browser(visit):
     page = ready(visit(town='athens-1'), False)      # with the other groups closed, because the lists of problems fetch files of their own
-    page.click('#walk summary'); opened(page); page.wait_for_load_state('networkidle')
+    page.click('#walk summary'); opened(page); places_too(page, 'Evangelismos'); page.wait_for_load_state('networkidle')
     sent = []; page.on('request', lambda r: sent.append(r.url)); before = page.evaluate('JSON.stringify(localStorage)')
     start(page, 'Αχαρνών 25'); choose(page); page.wait_for_timeout(300)
     # a route into another district fetches the streets of that whole district, and its file name is all that the site learns
@@ -94,7 +98,7 @@ def test_a_town_without_schools_and_a_wrong_link_do_no_harm(visit):
     assert page.input_value('#wk-to') == '' and page.locator('#wk-school').is_visible() and not page.problems
 
 def test_a_town_without_districts_asks_for_nothing_while_one_types(visit):
-    page = ready(visit(town='thessaloniki')); page.click('#walk summary'); opened(page); page.wait_for_load_state('networkidle')
+    page = ready(visit(town='thessaloniki')); page.click('#walk summary'); opened(page); places_too(page, 'ACHEPA'); page.wait_for_load_state('networkidle')
     sent = []; page.on('request', lambda r: sent.append(r.url)); start(page, 'Εγνατία 25'); choose(page); page.wait_for_timeout(300); assert sent == []
 
 def test_no_walk_is_called_safe():

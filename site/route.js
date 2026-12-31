@@ -154,7 +154,7 @@ const Walk = (() => {
 
   /** The nearest place on a street or footpath. A street that only links the measured ones is no place to start or end.
       With a group, only the streets of that group count (see groupOf). null when none is within reach. */
-  function snap(net, c, noSteps, group) {
+  function snap(net, c, noSteps, group, reach = REACH) {
     const [MX, MY] = net.scale;
     let best = null;
     for (const e of net.edges) {
@@ -163,7 +163,7 @@ const Walk = (() => {
         const [a, b] = [e.xy[i - 1], e.xy[i]], dx = (b[0] - a[0]) * MX, dy = (b[1] - a[1]) * MY;
         const t = Math.max(0, Math.min(1, ((c[0] - a[0]) * MX * dx + (c[1] - a[1]) * MY * dy) / (dx * dx + dy * dy || 1)));
         const q = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])], d = apart(c, q, net.scale);
-        if (d <= REACH && (!best || d < best.d)) best = { e, d, t: e.at[i - 1] + t * (e.at[i] - e.at[i - 1]), c: q };
+        if (d <= reach && (!best || d < best.d)) best = { e, d, t: e.at[i - 1] + t * (e.at[i] - e.at[i - 1]), c: q };
       }
     }
     return best;
@@ -298,11 +298,12 @@ const Walk = (() => {
       and between where the source covers only some streets (scripts/fetch_town_links.py).
       `words` has what follow.js writes with: {num, nice}. `open(p)` shows the card of a stretch, and `miss(kind)` counts what was not found (misses.js). `part()` is the open part of the town, and `way` the route of a link that the visitor followed:
       its two points as lat,lon,lat,lon, and the choices that are on.
+      `finder()` gives what the search box looks through (towns.js), for route-places.js.
       `script(file)` loads a script, here round.js, and `spot()` is the street or neighbourhood that is open: {name, c}, or null.
       With six numbers in the link it is a round walk: its start and two junctions on the way (round.js), and its time is among the choices.
       `passes(parts)` draws the streets of these parts of the town as well, and says whether all of them loaded.
       For a walk to a school it is {school}, with the point of the school as lat,lon, or empty when the visitor has yet to choose one. */
-  function panel({ map, miss, roads, words, town, part, way, passes, open, script, get, spot, esc, spell, written, plain, sound, fault, T }) {
+  function panel({ map, miss, roads, words, town, part, way, passes, open, script, get, spot, esc, spell, written, plain, finder, fault, T }) {
     const $ = i => document.getElementById(i), nets = {}, group = L.layerGroup().addTo(map);
     const round = m => Math.round(m / 10) * 10, metres = m => (m && round(m) === 0 ? T('route.under') : T('m', { w: round(m) }));
     const CHOICES = ['unknown', 'steps', 'ramps'], ENDS = ['from', 'to'], at = {}, marks = {};
@@ -311,6 +312,7 @@ const Walk = (() => {
     const lines = L.svg({ pane: 'route', padding: 0.4 });
     const cover = L.rectangle([[34, 19], [42, 30]], { pane: 'pick', renderer: L.svg({ pane: 'pick' }), stroke: false, fillOpacity: 0, bubblingMouseEvents: false, className: 'wk-pick' });
     let wheels = false, carried = false; // whether the visitor chose "Wheelchair, pram", and whether that is why steps are left out
+    const turns = { from: 0, to: 0 }, asks = {}, offered = {}; // how often each end was changed, the lists to choose from under the fields, and the schools, hospitals and landmarks of each town
     let toOne = false; // whether the visitor came for a walk to a school, whose list otherwise waits for the start
     let linked = false; // whether the address of the page is that of a route
     const net = () => nets[area], on = k => !$(`wk-${k}`).hidden && $(`wk-${k}`).getAttribute('aria-pressed') === 'true';
@@ -327,7 +329,8 @@ const Walk = (() => {
     map.on('zoomend', showPaths);
 
     /** The two points of the route, and the choices that are on, as a link says them. */
-    const trip = () => [(loop ? [at.from.c, ...walks[nth].via] : ENDS.map(k => at[k].c)).flatMap(c => [c[1], c[0]]).map(v => +v.toFixed(6)).join(), [...CHOICES.filter(on), ...(loop ? [time] : shown === 'short' ? ['short'] : [])].join('-')];
+    const trip = () => [(loop ? [at.from.c, ...walks[nth].via] : ENDS.map(k => at[k].c)).flatMap(c => [c[1], c[0]]).map(v => +v.toFixed(6)).join(), [...CHOICES.filter(on), ...(loop ? [time] : shown === 'short' ? ['short'] : []), ...(used().some(k => at[k].known?.at && at[k].known.kind !== 'hood.area') ? ['place'] : [])].join('-')];
+    const used = () => (loop ? ['from'] : ENDS); // "place" tells the page of who opens the link to look for the name of the school, hospital or landmark at an end
     function address() {
       const [points, chosen] = trip();
       return `${location.origin}/${area}?route=${points}&with=${chosen}${part() ? '&part=' + part() : ''}`;
@@ -352,7 +355,7 @@ const Walk = (() => {
         length(/twenty|forty-five/.exec(chosen)?.[0] || 'thirty');
         $('walk').scrollIntoView();
         const o = known(stops[0]);
-        if (put('from', o?.c || stops[0], o)) pick(null), tour(true, stops.slice(1));
+        if (put('from', o?.c || stops[0], o)) pick(null), tour(true, stops.slice(1)), now.includes('place') && again();
         else pick('from');
         return;
       }
@@ -360,6 +363,7 @@ const Walk = (() => {
       if (!at.from || !at.to) pick(null), say(net().between.length ? 'route.too_far_measured' : 'route.too_far');
       $('walk').scrollIntoView();
       result();
+      if (now.includes('place')) again();
     }
     /** The answer is under the choices, which on a phone is below the screen. */
     const result = () => routes && $('wk-sum').scrollIntoView({ block: 'nearest' });
@@ -388,7 +392,7 @@ const Walk = (() => {
       pick('from'), say('route.school_start');
       $('walk').querySelector('.f').scrollIntoView(); // the fields matter here, not the lines above them
     }
-    const called = s => (s.name ? written(s.name) : s.street ? T('route.school_near', { street: written(s.street) }) : T('route.school_unnamed'));
+    const called = s => (s.name ? (lang() !== 'el' && s.en) || written(s.name) : s.street ? T('route.school_near', { street: written(s.street) }) : T('route.school_unnamed'));
     const meets = (s, group) => { const to = snap(net(), s.c, false, group); if (to) s.street = to.e.p.street_name; return to; };
     /** The schools nearest to the start, in a straight line. Those that no street leads to from there are left out. Without a start the list says what to do first. */
     function nearby() {
@@ -403,8 +407,9 @@ const Walk = (() => {
     /** Puts an end of the route at a point. known is the street, place or school there, when the panel has its name. false when no street is near. */
     function put(which, c, known) {
       const s = snap(net(), c);
+      turns[which]++, ask(which);
       if (!s) return say(net().between.length ? 'route.too_far_measured' : 'route.too_far'), false;
-      at[which] = { c, known, label: () => (known && called(known)) || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : block(s.e.p) ? T('route.near_unnamed_at', { where: block(s.e.p).where(lang(), written) }) : T('route.near_unnamed')) };
+      const end = (at[which] = { c, known, label: () => (end.known && called(end.known)) || (s.e.p.street_name ? T('route.near', { street: written(s.e.p.street_name) }) : s.e.p.footpath ? T('route.near_path') : block(s.e.p) ? T('route.near_unnamed_at', { where: block(s.e.p).where(lang(), written) }) : T('route.near_unnamed')) });
       $(`wk-${which}`).value = at[which].label();
       marks[which]?.remove();
       marks[which] = L.marker([c[1], c[0]], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'wk-mark', html: which === 'from' ? 'A' : 'B', iconSize: [28, 28] }) }).addTo(map);
@@ -420,26 +425,96 @@ const Walk = (() => {
     }
     cover.on('click', e => set(picking, [e.latlng.lng, e.latlng.lat]));
 
-    function named(which) {
-      const typed = plain($(`wk-${which}`).value.trim());
+    /** Finds what was typed at one end. The whole name of a street or place of the routes is taken at once. For the rest route-places.js asks the search box. */
+    async function named(which) {
+      const field = $(`wk-${which}`), text = field.value.trim(), typed = plain(text);
       if (typed.length < 3 || !net()) return; // start() looks again at what was typed before the streets were there
       // a name may be typed in Greek or in Latin letters, in either language of the page
-      const all = [...names], roman = o => plain(latin(o.name));
-      const look = q => names.get(q) || all.find(([, o]) => roman(o) === q)?.[1] || all.find(([n, o]) => n.includes(q) || roman(o).includes(q))?.[1];
-      const near = at.from?.c, school = which === 'to' && net().schools.filter(s => s.name && (plain(s.name).includes(typed) || roman(s).includes(typed))).sort((a, b) => (near ? apart(a.c, near, net().scale) - apart(b.c, near, net().scale) : 0))[0];
-      const street = typed.replace(/[ ,]+\d{1,4} ?[a-zα-ω]?$/, ''), numbered = street !== typed && street.length > 2; // the map has no house numbers
-      const hit = look(typed) || school || (numbered && look(street));
-      if (hit) return set(which, hit.c, hit);
-      say('route.not_found');
-      quarter(which, typed).then(found => found || miss('search'), e => fault(e, 'loading the neighbourhoods'));
+      const a = area, forms = o => [plain(o.name), plain(latin(o.name)), plain(o.en || '')], same = o => forms(o).includes(typed), begun = [...names.values()].filter(o => forms(o).some(n => n.includes(typed)));
+      const street = typed.replace(/[ ,]+\d{1,4} ?[a-zα-ω]?$/, ''); // the map has no house numbers
+      const known = [...names.values()].find(same) || (street !== typed && [...names.values()].find(o => forms(o).includes(street))), more = (offered[a] || []).filter(same);
+      // a bus stop called Νοσοκομείο is not what somebody means who types that, unless nothing else has the name
+      if (known && !known.stop && !more.length) return set(which, known.c, known);
+      const turn = ++turns[which], left = () => turn !== turns[which] || a !== area || !$('walk').open;
+      say('route.loading');
+      try {
+        const [x, f] = await Promise.all([import('./route-places.js'), finder()]);
+        if (left()) return;
+        const found = await x.look({ typed: text, town: a, finder: f, script, named: n => names.get(plain(n)), same: n => same({ name: n }), here: (p, q) => apart(p, q, net().scale) });
+        if (left()) return;
+        say();
+        // a name of the routes that the search does not have, or has only from another letter on
+        if (!found.sure && !found.choices && begun.length) return known || begun.length === 1 ? go(which, known || begun[0]) : choices(which, begun.slice(0, 8), Math.max(0, begun.length - 8));
+        if (found.sure) return go(which, found.sure);
+        if (found.choices) return choices(which, found.choices, found.more);
+        const { elsewhere: o, guesses } = found;
+        if (guesses.length) choices(which, guesses, 0, () => Guess.lead(T));
+        if (o) say(o.street ? 'route.elsewhere_street' : 'route.elsewhere', { name: called(o), town: o.next?.length ? o.next[+(lang() === 'el')] : T('area.'+o.town), here: T('area.'+a) });
+        else if (!guesses.length) say('route.not_found'), miss('search');
+      } catch (e) {
+        if (left()) return;
+        fault(e, 'looking for a place of a route'), say('not_loaded');
+        if (begun.length) choices(which, begun.slice(0, 8), Math.max(0, begun.length - 8));
+      }
     }
-    /** Looks for a neighbourhood of that name, once no street or place has it. */
-    async function quarter(which, typed) {
-      const a = area, before = $(`wk-${which}`).value, { places, named } = await get('neighbourhoods.json');
-      const own = named.filter(([, , , i]) => places[i][0] === a), like = ([el, en]) => [plain(el), plain(latin(el)), plain(en || '')], heard = sound(typed);
-      const o = own.find(n => like(n).includes(typed)) || own.find(n => like(n).some(x => x.includes(typed))) || own.find(n => like(n).some(x => sound(x) === heard));
-      if (!o || a !== area || before !== $(`wk-${which}`).value) return !!o;
-      return set(which, [o[4], o[5]], { name: o[0] }), true;
+    /** Where a route can end for a place: its own point, or when that lies far inside its grounds the nearest point of the street beside them. null when no street is near. */
+    function door(o) {
+      if (!o.at) return o.c;
+      if (snap(net(), o.at)) return o.at;
+      const beside = o.outside ? null : net().edges.filter(e => e.p.id === o.id);
+      return beside?.length ? snap({ edges: beside, scale: net().scale }, o.at, false, undefined, Infinity).c : null;
+    }
+    /** Takes a place for an end of the route, or says how far the nearest street with routes is from it. */
+    function go(which, o) {
+      const c = door(o);
+      if (c) return set(which, c, end(o, c));
+      ask(which), pick(which); // the end can still be pressed on the map
+      say('route.outside', { name: called(o), far: Find.far(o.outside || snap(net(), o.at, false, undefined, Infinity).d, T), town: T('area.'+area) });
+    }
+    /** The place as this panel keeps it: a school is the one that the list under the fields has, where that has it. */
+    const end = (o, c) => (o.at ? (o.school && net().schools.find(s => s.name === o.name && apart(s.c, c, net().scale) < TWICE)) || { ...o, c } : o);
+    /** The list under a field, empty without places. lead() gives the line above it. */
+    function ask(which, places, more, lead) {
+      const box = asks[which], [line, list, rest] = box.children;
+      box.show = places && (() => {
+        line.textContent = lead();
+        list.innerHTML = places.map(o => `<button>${esc(called(o))}<br><span class="s">${esc([T(o.kind || 'route.street'), o.next?.length ? o.next[+(lang() === 'el')] : o.part && T('town.district', { n: o.part }), o.outside && T('route.far', { far: Find.far(o.outside, T) })].filter(Boolean).join(', '))}</span></button>`).join('');
+        rest.textContent = more ? T('route.more_places', { n: more }) : '';
+        [...list.children].forEach((b, i) => (b.onclick = () => (go(which, places[i]), $(`wk-pick-${which}`).focus({ preventScroll: true }))));
+      });
+      box.show ? box.show() : (line.textContent = list.innerHTML = rest.textContent = '');
+      list.hidden = !places;
+    }
+    function choices(which, places, more, lead = () => T('route.which')) {
+      ask(which, places, more, lead), asks[which].scrollIntoView({ block: 'nearest' });
+    }
+    for (const k of ENDS) {
+      asks[k] = document.createElement('div');
+      asks[k].id = `wk-ask-${k}`, asks[k].className = 'wk-ask';
+      asks[k].innerHTML = `<p class="s" role="status"></p><div class="b" role="group" aria-labelledby="wk-ask-${k}-line" hidden></div><p class="s"></p>`;
+      asks[k].firstChild.id = `wk-ask-${k}-line`;
+      $(`wk-${k}`).parentNode.after(asks[k]);
+    }
+    /** Adds the schools, hospitals and landmarks to the names offered while one types. They come when the visitor goes to a field. */
+    async function widen() {
+      const a = area;
+      if (!net() || offered[a]) return;
+      const [x, f] = await Promise.all([import('./route-places.js'), finder()]);
+      if (offered[a]) return;
+      offered[a] = x.all(f, a);
+      if (a === area) suggest();
+    }
+    /** Names the ends of a route that somebody sent, where they are schools, hospitals or landmarks. */
+    async function again() {
+      const a = area, was = { ...turns };
+      try { await widen(); } catch { return; } // the route is there, and its ends say which street is near
+      if (a !== area) return;
+      for (const k of used()) if (at[k] && !at[k].known && turns[k] === was[k]) {
+        const { c } = at[k], near = offered[a].find(o => apart(o.at, c, net().scale) < 500 && apart(door(o) || [0, 0], c, net().scale) < 1);
+        if (near) (at[k].known = end(near, c)), ($(`wk-${k}`).value = at[k].label());
+      }
+      if (routes) loop ? draw() : route();
+      linked && offer();
     }
 
     function work(fit) {
@@ -527,7 +602,7 @@ const Walk = (() => {
       wipe();
       if (!at.from || !at.to || !net()) return;
       const noSteps = on('steps'), avoidUnknown = on('unknown'), avoidRamps = on('ramps');
-      const o = { noSteps, avoidUnknown }, school = !!at.to.known?.school, both = ends(net(), at.from.c, at.to.c, o, school), { A, B } = both || {};
+      const o = { noSteps, avoidUnknown }, school = !!(at.to.known?.school || at.to.known?.gate), both = ends(net(), at.from.c, at.to.c, o, school), { A, B } = both || {};
       const short = both && find(net(), A, B, o);
       const noWay = noSteps ? 'route.no_way_steps' : 'route.no_way';
       if (!short) return miss('route'), say(noWay);
@@ -598,7 +673,7 @@ const Walk = (() => {
       $('wk-another').hidden = !loop;
       $('wk-go').hidden = $('wk-go-note').hidden = !navigator.geolocation || !matchMedia('(any-pointer:coarse)').matches; // for what one carries while walking
       const middle = ENDS.some(k => at[k]?.known?.typed), school = !loop && at.to.known?.school;
-      $('wk-note').innerHTML = [loop && short.twice * short.m >= 20 && T('round.twice', { n: metres(short.twice * short.m) }), school && T('route.school_gate'), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && !wheels && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
+      $('wk-note').innerHTML = [loop && short.twice * short.m >= 20 && T('round.twice', { n: metres(short.twice * short.m) }), !loop && at.from.known?.gate && T('route.entrance_from', { name: esc(called(at.from.known)) }), school && T('route.school_gate'), !loop && !school && at.to.known?.gate && T('route.entrance_to', { name: esc(called(at.to.known)) }), middle && T('route.middle'), noSteps && T('route.left_out'), !steps && !wheels && T('route.no_steps_marked'), ramps && T('route.over.'+area, { all: r.crossed.length, bad: bad(r).length, level: r.over.level || 0, dark: r.over.unknown || 0 }),
         hindered >= 5 && T('route.way.'+area, { n: metres(hindered) }),
         dark(r) * 2 >= r.m && `<b>${T('route.mostly_unknown')}</b>`,
         dark(r) >= 5 && T('route.gap', { n: Math.max(1, Math.round((100 * dark(r)) / r.m)) })].filter(Boolean).map(t => `<span>${t}</span>`).join(' ');
@@ -642,7 +717,7 @@ const Walk = (() => {
     }
 
     function clear() {
-      for (const k of ENDS) delete at[k], marks[k]?.remove(), delete marks[k], ($(`wk-${k}`).value = '');
+      for (const k of ENDS) turns[k]++, ask(k), delete at[k], marks[k]?.remove(), delete marks[k], ($(`wk-${k}`).value = '');
       net() ? nearby() : ($('wk-school').hidden = $('wk-clear').hidden = true); // the streets of another town are still to come
       shown = 'more', (walks = []), pick(null), say(), work();
       toOne = false, linked = false, ($('wk-way').hidden = true), $('wk-share').setAttribute('aria-expanded', 'false');
@@ -652,7 +727,7 @@ const Walk = (() => {
       const { stretches, footpaths, places, scale } = net(), streets = new Map();
       for (const p of stretches) if (p.street_name) streets.has(p.street_name) ? streets.get(p.street_name).push(p) : streets.set(p.street_name, [p]);
       names = new Map();
-      for (const o of places) if (!/^(Bus stop|School or|Health or)/.test(o.name) && snap(net(), o.xy) && !names.has(plain(o.name))) names.set(plain(o.name), { name: o.name, c: o.xy });
+      for (const o of places) if (!/^(Bus stop|School or|Health or)/.test(o.name) && snap(net(), o.xy) && !names.has(plain(o.name))) names.set(plain(o.name), { name: o.name, c: o.xy, kind: 'place.'+o.kind, stop: o.kind === 'bus_stop', gate: ['school', 'health'].includes(o.kind) });
       for (const [name, v] of streets) { // the point of the street nearest its middle
         const pts = v.flatMap(p => p.xy), mid = [0, 1].map(i => pts.reduce((s, c) => s + c[i], 0) / pts.length);
         names.set(plain(name), { name, typed: true, c: pts.reduce((a, c) => (apart(c, mid, scale) < apart(a, mid, scale) ? c : a)) });
@@ -665,7 +740,7 @@ const Walk = (() => {
       suggest();
     }
     /** The names offered while one types, as the page writes them. Two that are spelled alike in Latin letters are one. */
-    const suggest = () => ($('wk-names').innerHTML = [...new Set([...names.values()].map(o => written(o.name)))].sort((a, b) => a.localeCompare(b, 'el')).map(n => `<option value="${esc(n)}">`).join(''));
+    const suggest = () => ($('wk-names').innerHTML = [...new Set([...names.values(), ...(offered[area] || [])].map(called))].sort((a, b) => a.localeCompare(b, 'el')).map(n => `<option value="${esc(n)}">`).join(''));
     /** What the panel offers and explains depends on what the town's data holds. */
     function dress() {
       const { ramps, steps, footpaths, between, legend } = net(), put = (i, show, key) => (($(i).hidden = !show), show && key && (($(i).dataset.t = key), ($(i).innerHTML = T(key))));
@@ -722,7 +797,8 @@ const Walk = (() => {
       // a name counts once, when the visitor is done with it. The engine of iPhones sends no change for Enter while it offers names from the list
       let typed = false;
       const done = () => { if (typed) (typed = false), named(k); };
-      $(`wk-${k}`).oninput = () => (typed = true);
+      $(`wk-${k}`).oninput = () => ((typed = true), turns[k]++, ask(k));
+      $(`wk-${k}`).addEventListener('focus', () => widen().catch(() => {})); // without them the names of the streets are offered
       $(`wk-${k}`).onchange = done;
       $(`wk-${k}`).onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) setTimeout(done); }; // after a name that Enter takes from the list
       $(`wk-pick-${k}`).onclick = () => (pick(picking === k ? null : k), picking || say());
@@ -756,6 +832,7 @@ const Walk = (() => {
       },
       relabel() {
         suggest(), net() && nearby();
+        for (const k of ENDS) asks[k].show?.();
         for (const k of ENDS) if (at[k]) $(`wk-${k}`).value = at[k].label();
         say(...said);
         if (routes && !guide) draw();
