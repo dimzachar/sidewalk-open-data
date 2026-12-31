@@ -71,7 +71,8 @@ STREETS, METRES = 3, 100      # what a school needs for a page that search engin
 REACH = 100      # metres: a school further than this from every street of the town is not on the page, as for the walking routes
 STATES = ('none', 'narrow', 'fine', 'unknown', 'foot')
 LANGS = ('en', 'el')
-SHARED = ('source', 'drawn', 'to', 'page', 'no_address', 'copy', 'mail', 'copied', 'by_hand', 'in_english', 'private', 'body_label', 'guide_none', 'guide_part', 'guide_whole')      # texts of "Write to the municipality"
+SHARED = ('source', 'drawn', 'to', 'page', 'no_address', 'copy', 'mail', 'copied', 'by_hand', 'in_english', 'private', 'body_label', 'guide_none', 'guide_part', 'guide_whole',
+          'again', 'again_when', 'again_label', 'again_subject', 'again_about', 'again_law', 'again_ask', 'again_next')      # texts of "Write to the municipality"
 
 @dataclass(frozen=True)
 class Kind:

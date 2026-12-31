@@ -71,6 +71,17 @@ def test_a_school_has_its_picture_and_a_letter_with_the_same_figures(visit, loca
     page.set_viewport_size({'width': 320, 'height': 640}); assert page.evaluate('document.documentElement.scrollWidth') <= 320 and not re.search('accessible|safe|προσβάσιμ|ασφαλ', main.inner_text()) and not page.problems
     page.click('#lang'); page.wait_for_function("l => document.documentElement.lang !== l && document.querySelector('main:not([hidden]) .pic img')", arg=locale[:2]); assert page.input_value('main:visible textarea') and not page.problems
 
+@pytest.mark.parametrize('kind', ['school', 'hospital', 'stop'])
+@pytest.mark.parametrize('locale', ['en-GB', 'el-GR'])
+def test_who_gets_no_answer_finds_the_same_reminder_as_for_a_street(visit, kind, locale):
+    places = json.loads((SITE / kind / 'elefsina.json').read_text(encoding='utf8')); x = next(p for p in places['places'] if p['streets'] and p['name'])
+    page = visit(390, 844, town='', locale=locale); page.goto(f"{page.site}{kind}#elefsina/{x['at'][0]},{x['at'][1]}"); page.locator('#again').wait_for(); assert page.locator('#again-body').is_hidden()
+    first = page.input_value('#body'); page.click('#again summary'); text = page.input_value('#again-body'); law = TEXT['ask-town.again_law']
+    assert law['el'] in text and TEXT['ask-town.again_ask']['el'] in text and x['name'] in text and '[ημερομηνία του πρώτου κειμένου]' in text and '{' not in text and f'/{kind}/elefsina/' in text and text.endswith(TEXT[f'{kind}.bye']['el'])
+    said = page.inner_text('#again'); assert 'undefined' not in said and page.locator('#again a[href$="/kefalaio-st/arthro-152"]').count() == 1 and (law['en'] in said) == (locale == 'en-GB')
+    page.fill('#again-body', 'mine'); page.locator('#again-mail').evaluate("e => { e.addEventListener('click', v => v.preventDefault()); e.click(); }"); q = parse_qs(urlparse(page.get_attribute('#again-mail', 'href')).query)
+    assert q['body'] == ['mine'] and q['subject'][0].startswith('Υπενθύμιση: Αίτημα ') and page.input_value('#body') == first and page.evaluate('document.documentElement.scrollWidth') <= 390 and not page.problems
+
 def test_a_parent_chooses_the_school_and_sends_the_picture(visit):
     page = visit(390, 844, town='', locale='el-GR'); page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
     page.add_init_script("window.sent = []; navigator.canShare = d => d.files[0].size > 10000; navigator.share = async d => { sent.push([d.files[0].name, d.text]) }")
