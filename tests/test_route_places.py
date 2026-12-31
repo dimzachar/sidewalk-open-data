@@ -1,8 +1,9 @@
 """The fields "from" and "to" of the walking routes find what the search box finds (site/route-places.js): schools, hospitals, stations and so on, and names with a slip."""
-import re
+import csv, json, re
 from pathlib import Path
 import pytest
-import town_files
+from shapely.geometry import LineString, Point
+import again, near_ramps, town_files
 from test_map import ready
 from test_route_link import follow, link
 
@@ -79,3 +80,28 @@ def test_a_list_to_choose_from_takes_the_old_route_away(visit):
     page = panel(visit, 'chania'); type_in(page, 'from', 'Κισσάμου'); taken(page, 'from', 'Κισσάμου'); type_in(page, 'to', 'Γιάνναρη Χατζημιχάλη'); page.locator('#wk-out').wait_for()
     type_in(page, 'to', 'Γυμνάσιο'); offered(page, 'to'); assert page.locator('#wk-out').is_hidden()
     page.locator('#wk-ask-to button').first.click(); page.locator('#wk-out').wait_for(); assert not page.problems
+
+def away(town, at):
+    """Metres in a straight line from a point to the nearest street of a town, from the data."""
+    streets = again.read(ROOT / f'data/{town}.geojson')['features']; p = near_ramps.metres(Point(at)); return min(p.distance(near_ramps.metres(LineString(x['geometry']['coordinates']))) for x in streets)
+def middle(town, name): return next(p['xy'] for p in json.loads((ROOT / f'data/places/{town}.json').read_text(encoding='utf8'))['places'] if name in (p['name'] or ''))
+def square(name): return next([float(r['lon']), float(r['lat'])] for r in csv.DictReader((ROOT / 'data/landmarks.csv').open(encoding='utf8')) if r['name'] == name)
+
+@pytest.mark.parametrize('town, start, end, at, key', [
+    ('chaidari', 'Στρ. Καραϊσκάκη', '2ο Γυμνάσιο Χαιδαρίου', middle('chaidari', '2ο Γυμνάσιο'), 'route.off'),        # the route ends at the edge of its grounds
+    ('chalkida', 'Αβάντων', '2ο Δημοτικό Σχολείο Χαλκίδας', middle('chalkida', '2ο Δημοτικό Σχολείο Χαλκίδας'), 'route.off'),
+    ('acharnes', 'Αριστοτέλους', 'Πλατεία Μουστακάτου', square('Πλατεία Μουστακάτου'), 'route.off_to'),        # a square has no entrance, and is no less far for that
+])
+def test_how_far_a_place_is_from_the_end_of_the_route_is_told(visit, town, start, end, at, key):
+    page = panel(visit, town, 'en-GB'); type_in(page, 'from', start); page.locator('.wk-mark').first.wait_for(); type_in(page, 'to', end); page.locator('#wk-out').wait_for()
+    before, after = TEXT[key]['en'].format(name=page.input_value('#wk-to'), m='|').split('|'); said = re.search(re.escape(before) + r'([\d,]+) m' + re.escape(after), page.inner_text('#wk-note'))
+    assert said and int(said[1]) == pytest.approx(away(town, at), abs=6) and int(said[1]) > 90 and not page.problems
+
+def test_the_hospital_deep_in_its_grounds_says_so_at_either_end_and_a_place_beside_the_street_does_not(visit):
+    page = panel(visit, 'athens-7'); far = TEXT['route.off']['el'].format(m='360 μ.')
+    type_in(page, 'to', 'Νοσοκομείο Σωτηρία'); page.locator('#wk-ask-to button', has_text='Νοσημάτων Θώρακος').or_(page.locator('.wk-mark')).first.wait_for()
+    if page.locator('#wk-ask-to button').count(): page.locator('#wk-ask-to button', has_text='Νοσημάτων Θώρακος').click()
+    type_in(page, 'from', 'Σόλωνος'); page.locator('#wk-out').wait_for(); assert far in page.inner_text('#wk-note')
+    page.click('#wk-round'); page.wait_for_function("document.getElementById('wk-out').hidden || document.getElementById('wk-sum').textContent"); page.click('#wk-there'); page.locator('#wk-out').wait_for()
+    assert far in page.inner_text('#wk-note'); sent = link(page); follow(page, sent); taken(page, 'to', 'Γενικό Νοσοκομείο Νοσημάτων Θώρακος "Η Σωτηρία"'); page.wait_for_function('t => document.getElementById("wk-note").textContent.includes(t)', arg=far)
+    type_in(page, 'to', 'Πατησίων'); taken(page, 'to', 'Πατησίων'); page.locator('#wk-out').wait_for(); assert TEXT['route.off']['el'].split('{m}')[0] not in page.inner_text('#wk-note') and not page.problems
