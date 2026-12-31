@@ -1,4 +1,4 @@
-"""Move the site to a new address: change data/site.json and the links in README.md, docs/ and LICENSE-DATA.txt.
+"""Move the site to a new address: change data/site.json and the links in README.md, CONTRIBUTING.md, docs/ and LICENSE-DATA.txt.
 Usage : python scripts/move_site.py example.gr
 
 First connect example.gr and www.example.gr to the Worker sidewalk-map in Cloudflare (Workers & Pages, sidewalk-map, Domains). Then run this, and merge the change:
@@ -16,7 +16,7 @@ def move(root, host):
     site['address'] = f'https://{host}'
     site['before'] = [h for h in dict.fromkeys([*site['before'], old, f'www.{host}']) if h != host]
     file.write_text(json.dumps(site, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
-    for f in (root / 'README.md', root / 'LICENSE-DATA.txt', *sorted((root / 'docs').rglob('*.md'))):
+    for f in (root / 'README.md', root / 'CONTRIBUTING.md', root / 'LICENSE-DATA.txt', *sorted((root / 'docs').rglob('*.md'))):
         text = f.read_text(encoding='utf8')
         if f'https://{old}' in text: f.write_text(text.replace(f'https://{old}', f'https://{host}'), encoding='utf8'); print(f.relative_to(root))
 

@@ -11,7 +11,7 @@ OLD, NEW = 'map.before.example', 'https://map.example'
 KIND = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml'}
 
 def test_the_move_changes_the_address_and_every_link(tmp_path):
-    for f in ('README.md', 'LICENSE-DATA.txt', 'data/site.json'): (tmp_path / f).parent.mkdir(exist_ok=True); shutil.copy2(ROOT / f, tmp_path / f)
+    for f in ('README.md', 'CONTRIBUTING.md', 'LICENSE-DATA.txt', 'data/site.json'): (tmp_path / f).parent.mkdir(exist_ok=True); shutil.copy2(ROOT / f, tmp_path / f)
     shutil.copytree(ROOT / 'docs', tmp_path / 'docs'); old = address.SITE.removeprefix('https://')
     move_site.move(tmp_path, 'example.gr'); site = json.loads((tmp_path / 'data/site.json').read_text())
     assert site == {'address': 'https://example.gr', 'before': [*address.BEFORE, old, 'www.example.gr'], 'google': address.GOOGLE}

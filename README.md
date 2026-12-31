@@ -33,6 +33,8 @@ One record per street stretch of at most 60 m. Each town has its own page in [`d
 
 ## How a change goes online
 
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to send a change of your own, in Greek and English.
+
 1. Each change is a pull request. GitHub joins it with `master` as it is at that moment, builds the site and runs all the tests. A branch without a pull request is not tested.
 2. After a merge into `master` the tests run again, and only then does that same build go to Cloudflare. If a test fails or does not run, the site stays as it was. When nothing else was merged since the pull request was tested, `master` holds exactly the same files (`scripts/tested_run.sh`): then the build that passed goes to Cloudflare at once.
 3. The deploy checks the live site, asks the MCP server for a street, and sends a test report, which it then deletes. If the new version is not healthy, it puts the version before it back.
