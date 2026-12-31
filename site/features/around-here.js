@@ -48,6 +48,6 @@ export default {
     const figures = !enough ? `<div class="un">${place.next ? T('around-here.next', { name, at: place.next[document.documentElement.lang] }) : T(alike ? 'around-here.alike' : 'around-here.few')}</div>`
       : `<p style="font-size:18px;line-height:1.4">${T(missing ? 'around-here.share' : 'around-here.share_only', { n: `<b>${share(F.bad)}</b>`, w: limit })}</p>${missing ? `<p>${T('around-here.none', { n: `<b>${share(F.none)}</b>` })}</p>` : ''}`;
     box.innerHTML = `${figures}<p>${T('around-here.known', { read: km(F.read), all: km(F.all) })}</p>
-      <details class="rest"><summary>${T('around-here.how')}</summary><p class="s">${T('around-here.counted', { r: RADIUS, name })}</p><p class="s">${T(missing || !enough ? 'around-here.note' : 'around-here.note_unmarked')}</p></details>`;
+      <details class="rest"><summary>${T('around-here.how')}</summary><p class="s">${T(place.kind ? 'around-here.counted_place' : 'around-here.counted', { r: RADIUS, name })}</p><p class="s">${T(missing || !enough ? 'around-here.note' : 'around-here.note_unmarked')}</p></details>`;
   },
 };

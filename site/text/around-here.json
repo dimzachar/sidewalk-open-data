@@ -41,6 +41,9 @@
  "around-here.counted": {
   "en": "Counted are the streets within {r} m of the point that OpenStreetMap has for {name}, the dashed circle on the map. These are not official borders. Only streets of the same town are counted.",
   "el": "Μετρούν οι δρόμοι έως {r} μ. από το σημείο που έχει το OpenStreetMap για: {name}, δηλαδή ο διακεκομμένος κύκλος στον χάρτη. Δεν είναι επίσημα όρια. Μετρούν μόνο δρόμοι της ίδιας πόλης."},
+ "around-here.counted_place": {
+  "en": "Counted are the streets within {r} m of {name}, the dashed circle on the map. Only streets of the same town are counted.",
+  "el": "Μετρούν οι δρόμοι έως {r} μ. από: {name}, δηλαδή ο διακεκομμένος κύκλος στον χάρτη. Μετρούν μόνο δρόμοι της ίδιας πόλης."},
  "around-here.note": {
   "en": "Pedestrian streets and steps are left out. These are total widths, not clear passage.",
   "el": "Πεζόδρομοι και σκαλοπάτια δεν μετρούν. Είναι συνολικά πλάτη, όχι η ελεύθερη ζώνη όδευσης."},

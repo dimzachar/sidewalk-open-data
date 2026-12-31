@@ -1,0 +1,224 @@
+{"read_on": "2026-12-31", "towns": {
+"agia-paraskevi": {
+ "w289005615": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"},
+ "w59626393": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"}
+},
+"agioi-anargyroi-kamatero": {
+ "n6222934811": {"el": "Δήμος Φυλής", "en": "Municipality of Fyli"},
+ "n6245525849": {"el": "Δήμος Αχαρνών", "en": "Municipality of Acharnes", "town": "acharnes"},
+ "n936622796": {"el": "Δήμος Φυλής", "en": "Municipality of Fyli"},
+ "w100528802": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w100528806": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w100694380": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w101817086": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w101817141": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w102389086": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w106367792": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w41959818": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"}
+},
+"athens": {
+ "n957178135": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "n957178322": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "n987485685": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
+ "r2989418": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "r3568068": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "r3720800": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "w101817097": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w101817174": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w101817211": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w101923113": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w102388344": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w102411253": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w103763135": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w104243256": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w1155869110": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "w119049174": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w1380990770": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "w142896455": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "w210587939": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w210587944": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w215770666": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w217683499": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
+ "w225916599": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "w226947348": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "w227106244": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "w25258675": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w265960986": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "w272277598": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "w280217118": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "w316351378": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "w373975244": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "w408514696": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w425059793": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "w492861053": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "w494470211": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "w498634801": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "w50292483": {"el": "Δήμος Νέας Φιλαδέλφειας - Νέας Χαλκηδόνας", "en": "Municipality of Nea Philadelfia - Nea Chalkidona"},
+ "w51516061": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "w62331508": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "w656208315": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "w780288205": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"},
+ "w85396448": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"},
+ "w89943252": {"el": "Δήμος Γαλατσίου", "en": "Municipality of Galatsi"},
+ "w969818517": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "w969818518": {"el": "Δήμος Καισαριανής", "en": "Municipality of Kaisariani"},
+ "w992553931": {"el": "Δήμος Ζωγράφου", "en": "Municipality of Zografos"}
+},
+"chalandri": {
+ "n1236161917": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"},
+ "r3000647": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "w56384602": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "w84579593": {"el": "Δήμος Παπάγου - Χολαργού", "en": "Municipality of Papagos - Cholargos"}
+},
+"dafni-ymittos": {
+ "n2482323248": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "w118043388": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w223454979": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "w493409988": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"}
+},
+"delta": {
+ "n4813093284": {"el": "Δήμος Ωραιοκάστρου", "en": "Oreokastro Municipality", "town": "oraiokastro"}
+},
+"egaleo": {
+ "n2162896901": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "n7690300217": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "w1009577047": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "w1009697184": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "w45018435": {"el": "Δήμος Χαϊδαρίου", "en": "Municipality of Chaidari", "town": "chaidari"},
+ "w59217925": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "w59279955": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "w59280123": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "w59280127": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "w962413325": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "w962413328": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"},
+ "w962413330": {"el": "Δήμος Αγίας Βαρβάρας", "en": "Municipality of Agia Varvara"}
+},
+"elliniko-argyroupoli": {
+ "w428157576": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"}
+},
+"glyfada": {
+ "w172844057": {"el": "Δήμος Ελληνικού - Αργυρούπολης", "en": "Municipality of Elliniko - Argyroupoli", "town": "elliniko-argyroupoli"},
+ "w452935107": {"el": "Δήμος Ελληνικού - Αργυρούπολης", "en": "Municipality of Elliniko - Argyroupoli", "town": "elliniko-argyroupoli"}
+},
+"ilion": {
+ "w1176130153": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "w1276738767": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "w1290764835": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "w279849873": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "w280014354": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "w280014644": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "w382994538": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "w666340326": {"el": "Δήμος Αγίων Αναργύρων – Καματερού", "en": "Municipality of Agioi Anargyroi-Kamatero", "town": "agioi-anargyroi-kamatero"},
+ "w723556708": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"}
+},
+"ilioupoli": {
+ "n2200308961": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"},
+ "r18562206": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"},
+ "r3003918": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w132165883": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w132222377": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w175006243": {"el": "Δήμος Αγίου Δημητρίου", "en": "Municipality of Agios Dimitrios"},
+ "w216992034": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"},
+ "w408151480": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w520023863": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w520025705": {"el": "Δήμος Βύρωνα", "en": "Municipality of Vyronas"},
+ "w608429108": {"el": "Δήμος Αλίμου", "en": "Municipality of Alimos"}
+},
+"irakleio": {
+ "n13152139705": {"el": "Δήμος Μεταμορφώσεως", "en": "Municipality of Metamorfosi"},
+ "n957178165": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w106367780": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w210580077": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w272793027": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w291316220": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w385123414": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w747097312": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w948095928": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"}
+},
+"kalamaria": {
+ "r2803614": {"el": "Δήμος Πυλαίας - Χορτιάτη", "en": "Municipality of Pylaia - Chortiatis"},
+ "w576271545": {"el": "Δήμος Πυλαίας - Χορτιάτη", "en": "Municipality of Pylaia - Chortiatis"}
+},
+"kallithea": {
+ "n2278849834": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
+ "r11285026": {"el": "Δήμος Παλαιού Φαλήρου", "en": "Municipality of Palaio Faliro"},
+ "r6693233": {"el": "Δήμος Παλαιού Φαλήρου", "en": "Municipality of Palaio Faliro"},
+ "w400051398": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
+ "w402373090": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"}
+},
+"keratsini-drapetsona": {
+ "n575364896": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
+ "w1311846920": {"el": "Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη", "en": "Municipality of Nikaia-Agios Ioannis Rentis", "town": "nikaia-rentis"},
+ "w140759794": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
+ "w192243880": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
+ "w210662342": {"el": "Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη", "en": "Municipality of Nikaia-Agios Ioannis Rentis", "town": "nikaia-rentis"},
+ "w217168885": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
+ "w65250770": {"el": "Δήμος Νίκαιας - Αγίου Ιωάννη Ρέντη", "en": "Municipality of Nikaia-Agios Ioannis Rentis", "town": "nikaia-rentis"}
+},
+"kifisia": {
+ "n5985426212": {"el": "Δήμος Αχαρνών", "en": "Municipality of Acharnes", "town": "acharnes"},
+ "w651912603": {"el": "Δήμος Διονύσου", "en": "Municipality of Dionysos"}
+},
+"kordelio-evosmos": {
+ "w19869408": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "w564435208": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "w973943651": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"}
+},
+"maroussi": {
+ "w100520399": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"},
+ "w202528676": {"el": "Δήμος Φιλοθέης - Ψυχικού", "en": "Municipality of Filothei - Psychiko"},
+ "w44001426": {"el": "Δήμος Νέας Ιωνίας", "en": "Municipality of Nea Ionia"}
+},
+"nea-smyrni": {
+ "w1324692653": {"el": "Δήμος Παλαιού Φαλήρου", "en": "Municipality of Palaio Faliro"},
+ "w23215245": {"el": "Δήμος Παλαιού Φαλήρου", "en": "Municipality of Palaio Faliro"},
+ "w472064884": {"el": "Δήμος Παλαιού Φαλήρου", "en": "Municipality of Palaio Faliro"}
+},
+"neapoli-sykies": {
+ "w561184490": {"el": "Δήμος Παύλου Μελά", "en": "Pavlos Melas Municipality", "town": "stavroupoli"},
+ "w561235944": {"el": "Δήμος Παύλου Μελά", "en": "Pavlos Melas Municipality", "town": "stavroupoli"},
+ "w649747204": {"el": "Δήμος Θεσσαλονίκης", "en": "Municipality of Thessaloniki", "town": "thessaloniki"},
+ "w973432209": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"}
+},
+"nikaia-rentis": {
+ "n2148380652": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
+ "n5369290564": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
+ "n7690300218": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "n9664750374": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
+ "r1626833": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
+ "w100064418": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "w100144600": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "w187951286": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "w194562367": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
+ "w211340533": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
+ "w215474707": {"el": "Δήμος Πειραιώς", "en": "Municipality of Piraeus", "town": "piraeus"},
+ "w33650554": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "w33650723": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "w393015192": {"el": "Δήμος Μοσχάτου-Ταύρου", "en": "Municipality of Moschato-Tavros"},
+ "w699611645": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "w85271306": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"},
+ "w85271310": {"el": "Δήμος Κορυδαλλού", "en": "Municipality of Korydallos"}
+},
+"penteli": {
+ "w104617984": {"el": "Δήμος Βριλησσίων", "en": "Municipality of Vrilissia"},
+ "w107948747": {"el": "Δήμος Βριλησσίων", "en": "Municipality of Vrilissia"}
+},
+"peristeri": {
+ "w280015584": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"},
+ "w49928609": {"el": "Δήμος Αθηναίων", "en": "Municipality of Athens", "town": "athens"},
+ "w569468689": {"el": "Δήμος Πετρούπολης", "en": "Municipality of Petroupoli"}
+},
+"stavroupoli": {
+ "w1150652873": {"el": "Δήμος Κορδελιού - Ευόσμου", "en": "Kordelio - Evosmos Municipality", "town": "kordelio-evosmos"},
+ "w1225035833": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "w19879142": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "w20377402": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"}
+},
+"thessaloniki": {
+ "n5337486556": {"el": "Δήμος Καλαμαριάς", "en": "Kalamaria Municipality", "town": "kalamaria"},
+ "w103982788": {"el": "Δήμος Πυλαίας - Χορτιάτη", "en": "Municipality of Pylaia - Chortiatis"},
+ "w180790944": {"el": "Δήμος Αμπελοκήπων - Μενεμένης", "en": "Ampelokipi - Menemeni Municipality"},
+ "w315692634": {"el": "Δήμος Πυλαίας - Χορτιάτη", "en": "Municipality of Pylaia - Chortiatis"},
+ "w677918102": {"el": "Δήμος Καλαμαριάς", "en": "Kalamaria Municipality", "town": "kalamaria"}
+}
+}}

@@ -37,16 +37,18 @@ const Find = (() => {
 
   const areaOf = ({ places }, [area, en, big, i, lon, lat, near = [], next]) => ({ area, en, big, near, next, town: places[i][0], part: places[i][1], at: [lon, lat] });
   const MOVED = 300; // metres: OpenStreetMap may move the point of a neighbourhood a little after somebody has copied its address
-  /** The end of a neighbourhood's address, and the neighbourhood of the town that such an address means, or null. file is neighbourhoods.json. */
-  const areaEnd = o => `/area/${o.at[1]},${o.at[0]}`;
+  /** The end of a neighbourhood's address, and the neighbourhood of the town that such an address means, or null. file is neighbourhoods.json, or landmarks.json for a well-known place. */
+  const areaEnd = o => `/${o.kind ? 'place' : 'area'}/${o.at[1]},${o.at[0]}`;
+  /** The same for a well-known place of landmarks.json, which has a kind (landmarks.js). */
+  const markOf = ({ places, kinds }, [area, en, kind, i, lon, lat, also, near, next, far]) => ({ area, en, kind: kinds[kind], rank: kind, also: also || [], near: near || [], next: next ? [next.el, next.en] : [], beside: next, far, town: places[i][0], part: places[i][1], at: [lon, lat] });
   function areaAt(file, town, [lat, lon]) {
-    const near = file.named.map(a => areaOf(file, a)).filter(o => o.town === town).map(o => ({ o, d: away([lon, lat], [o.at]) })).sort((a, b) => a.d - b.d)[0];
+    const near = file.named.map(a => (file.kinds ? markOf : areaOf)(file, a)).filter(o => o.town === town).map(o => ({ o, d: away([lon, lat], [o.at]) })).sort((a, b) => a.d - b.d)[0];
     return near && near.d <= MOVED ? near.o : null;
   }
 
   /** Street names of all towns. plain, sound and words are those of the town search, so both spell alike. */
   function names({ get, plain, sound, words }) {
-    let index, having, loading, places, absent = {}, reasons = {}, gone = {}, spots = [], areas = [];
+    let index, having, loading, places, absent = {}, reasons = {}, sizes = {}, gone = {}, spots = [], areas = [];
     const heard = new Map(), hear = w => heard.get(w) ?? (heard.set(w, sound(w)), heard.get(w)), kinds = new Set([...KIND, ...KIND.map(sound)]);
     const read = s => { const all = words(plain(s)), own = all.filter(w => !EXTRA.has(w)); return inGreek(own.length ? own : all); };
     /** Which of the words that read() gives are cut short by a full stop, as in "Ελ. Βενιζέλου". A visitor may leave the full stop out, so with loose a short word counts too when another follows. */
@@ -61,7 +63,7 @@ const Find = (() => {
     /** Those words of each name, as they are written and as they sound, and the number that a word starts with. */
     const spelled = names => names.map(n => called(n).map(w => [w, hear(w), w.match(DIGITS)?.[0]]));
     const load = () => loading ||= Promise.all([get('street-names.json'), get('missing-towns.json').catch(() => null), get('named-places.json').catch(() => null), get('neighbourhoods.json').catch(() => null)]).then(([{ places: all, names, km, also }, towns, by, around]) => {
-      places = all; if (towns) absent = towns.names, reasons = towns;
+      places = all; sizes = km; if (towns) absent = towns.names, reasons = towns;
       if (around) areas = around.named.map(a => areaOf(around, a)).map(o => ({ ...o, size: km[o.town], names: [o.area, o.en].filter(Boolean).map(n => words(plain(n)).filter(w => w !== 'συνοικια').map(w => [w, hear(w)])) }));
       if (by) spots = by.named.map(([name, kind, i, lon, lat, id, far, letter], n) => ({ letter, next: by.towns?.[by.next[n]], place: name, kind: by.kinds[kind], town: by.places[i][0], part: by.places[i][1], at: [lon, lat], id, far, size: km[by.places[i][0]],
         names: spelled(name.split(', ')) })); // several names on the same grounds are one place
@@ -205,7 +207,7 @@ const Find = (() => {
     }
     /** What guess.js looks through when nothing was found: the typed words without a house number, and the same with x for χ, and every name there is. split() gives the words of a name, each as [as it is written, as it sounds]. */
     const split = own => own.map(w => [w, hear(w)]), stock = typed => ({ typed: [...new Set([typed, typed.replace(/x/gi, 'h')])].map(t => split(read(t).filter((w, i) => !i || !HOUSE.test(w)))), split: name => split(words(plain(name))), streets: index, areas, gone: Object.keys(absent).map(off) });
-    return { load, search, near, among, spelled, around, missing, stock, ready: () => !!index };
+    return { load, search, near, among, spelled, around, missing, stock, hear, size: town => sizes[town], ready: () => !!index };
   }
 
   /** A distance in words, such as "770 m" or "2.6 km". */
@@ -223,5 +225,5 @@ const Find = (() => {
     }
     return least;
   }
-  return { names, far, away, areaEnd, areaAt };
+  return { names, far, away, areaEnd, areaAt, belongs, markOf };
 })();

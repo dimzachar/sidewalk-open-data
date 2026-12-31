@@ -12,7 +12,7 @@ import build_streets
 import for_engines
 from address import GOOGLE, SITE
 from shapely.geometry import LineString
-import build_area_pages, build_cant_pass, build_districts, build_hospital, build_legal, build_neighbourhoods, build_notfound, build_places, build_school, build_schools, build_space, build_stop, build_stops, build_to_school, build_worst, side_by_side
+import build_area_pages, build_cant_pass, build_districts, build_hospital, build_landmarks, build_legal, build_neighbourhoods, build_notfound, build_places, build_school, build_schools, build_space, build_stop, build_stops, build_to_school, build_worst, side_by_side
 import build_duel, build_duel_areas, build_homes, build_kept
 import city_lists, city_streets
 f=Transformer.from_crs(4326,2100,always_xy=True).transform;g=Transformer.from_crs(2100,4326,always_xy=True).transform
@@ -81,7 +81,8 @@ def write_towns():
 early=side_by_side.start(
     towns=[write_towns],
     unnamed=[lambda:build_cant_pass.build(DATA,OUT,towns),        # the streets for which "I can't pass here" can be pressed
-             lambda:build_neighbourhoods.build(DATA,OUT,towns,town_files.texts(DATA,PAGE))])        # the neighbourhoods that the search box finds by name
+             lambda:build_neighbourhoods.build(DATA,OUT,towns,town_files.texts(DATA,PAGE)),        # the neighbourhoods that the search box finds by name
+             lambda:build_landmarks.build(DATA,OUT,towns,town_files.texts(DATA,PAGE))])        # and the museums, stations and so on
 # the same widths for every town in one format, for other people's programs. Many steps below read them; those in open_data are only for the download
 open_data=build_open_data.begin(DATA,PAGE,OUT);again.keep(glob.glob(f'{OUT}/data/v1/towns/*.json'))
 
@@ -99,7 +100,7 @@ fetched['later-council']={'site':SITE,'text':{**alone('council.',script=('report
 fetched['later-poster']={'site':SITE,'text':alone('poster.',script=('poster.js',))}
 for n,x in fetched.items():save(n+'.json',x)
 # a script that is fetched later brings the texts that only it asks for, so the first visit does not carry them. The second part is how the keys begin that it puts together
-WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'cant-pass.js':(),'city.js':(),'guess.js':(),'keep.js':(),'nameless.js':('nameless.',),'near.js':(),'paper.js':('paper.',),'priority.js':(),'question.js':()}
+WITH_TEXTS={'broken.js':('broken.lead.','broken.town.'),'cant-pass.js':(),'city.js':(),'guess.js':(),'keep.js':(),'landmarks.js':('landmark.',),'nameless.js':('nameless.',),'near.js':(),'paper.js':('paper.',),'priority.js':(),'question.js':()}
 def brought(script,starts):
     code=open(f'{PAGE}/{script}',encoding='utf8').read();others=''.join(x for f in os.listdir(f'{PAGE}/features') if script not in(x:=open(f'{PAGE}/features/{f}',encoding='utf8').read()))
     rest=page+others+''.join(x['html'] for x in about.values())+''.join(open(f'{PAGE}/{f}',encoding='utf8').read() for f in os.listdir(PAGE) if f.endswith('.js') and f!=script)
